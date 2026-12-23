@@ -1,0 +1,74 @@
+641 Falta poco|Se repite|Lo que vendrá|Lo que ya pasó|Pierde el juicio|Aquí y ahora|Aguarda el turno|Da su palabra|Traza los pasos|Elige un camino
+651 Actúa sin pensar|Palabra dada|Salta de gozo|Llora una pérdida|Aprieta los puños|Cesa la pelea|Tiene fortuna|Espera con calma|Hace el bien|Supera su miedo
+661 Huye por miedo|Da buen consejo|Cuesta poco|No oye consejos|Dice la verdad|Se fía del guía|Deja el rencor|Siente miedo|Cuesta mucho|Se llena de gozo
+671 Tiene fe|Usa la mente|Da su opinión|Está en lo cierto|De gran longitud|Comete un error|Tal vez|Es muy posible|Casi seguro|Pero aun así
+681 De poca longitud|Por esa causa|También|A pesar de que|Con certeza|Lo que es real|Mira el riesgo|Engaño|Labor diaria|Puesto pagado
+691 Hace la labor|Manda al grupo|Nadie lo sabe|Sirve a otro|Pago del mes|Labor asignada|Obligación|Responde por ello|Norma|Hace lo acordado
+701 Da una mano|Atiende al otro|Guía al grupo|Sigue la orden|Lo recuerda|Usa sus fuerzas|Todo salió bien|Falló el plan|Alcanza la meta|Todos se juntan
+711 Una sola vocal|El barrio unido|Templo|Vive al lado|Da al necesitado|Ofrece su casa|Una voz escrita|Duerme de visita|Se reúnen|Habla con Dios
+721 Entona una melodía|Honra con su voz|Varias palabras|Predica al grupo|Entrega un don|Servicio religioso|Labor de servicio|Todos como uno|Español o inglés|La otra persona
+731 Todo el planeta|Suelo fértil|Agua salada|Sobre las nubes|Sirve para hablar|Viento y rayos|Caen gotas|Ruido tras el rayo|Destello en nubes|Meses sin lluvia
+741 Percibe sonidos|Grano recogido|Entierra semillas|Recoge el trigo|Nace en la rama|Inicia una planta|Prepara la comida|Bajo la tierra|Aumenta de tamaño|Abre sus pétalos
+751 Nace algo nuevo|Hay un obstáculo|Cuarto para dormir|Se halla la salida|Paso equivocado|Cuesta avanzar|Halla la respuesta|Hace la prueba|Cuarto con sofá|Repara la rueda
+761 Parte en dos|Queda sin premio|Recibe el trofeo|Desea lo prohibido|Sale del tronco|No cede|Pierde el apoyo|Reto que superar|Aguanta el peso|Duelo
+771 Sirve para escribir|Se enfrenta al reto|Derrota al rival|Defiende una idea|Explica por qué|Lo que sucede luego|Parte de la rama|Lo que lo provocó|La intención|Lo prueba con hechos
+781 Dice que sí|Dice que no|Guarda objetos|Acepta su error|Identifica al guía|Da respaldo|No acepta|Cambia otra opinión|Tiene asas|Prueba visible
+791 Idea final|Dice lo contrario|Lo da por cierto|Propone una idea|Metal amarillo|Avisa del riesgo|Da su palabra|Favor inmerecido|Perdona al débil|Lamenta su falta
+801 Metal gris|Cambia tras fallar|Voz moral interior|Pesa su falta|Escapa del peligro|Rescate que libera|Expone arte|Obra contra Dios|Vida consagrada|No presume
+811 Agradece el favor|Mantiene su palabra|Escenario y público|Borra la ofensa|Buen juicio|Distingue el bien|Sin fin|Reparte por igual|Casa del rey|Trato desigual
+821 Lo que le corresponde|Norma legal|Decide el caso|Pena por una falta|Edificio alto|Rompe las cadenas|Vive sin libertad|Le falta pan|Tesoro abundante|Escasez de recursos
+831 Tiene varios pisos|Dirige el país|Lleva la corona|Gente de la nación|Lucha entre países|Perdió a sus padres|Extraen metales|Perdió al esposo|Protege al débil|Abusa de su poder
+841 Se fía del guía|Duda del guía|Realiza su labor|Quiere lo ajeno|Teme perder afecto|Sin compañía|Alivio en la pena|Alivia al triste|Repasa la lección|Esperaba más
+851 Vuelve a unir|Sigue siendo fiel|Rompe la confianza|Falla a su amigo|Pide una respuesta|Guarda la ofensa|Siente el dolor ajeno|Abrazo suave|Mucha inquietud|Calma interior
+861 Relata una historia|Deseo profundo|A pesar de ello|Como resultado|En realidad|Así es|Vuelve al inicio|Con intención|En resumen|Aunque
+871 Ya que|Porque|Alza la carga|Por tanto|Pero hay un detalle|Decide por sí mismo|Lugar de llegada|Cuidado divino|Da el primer paso|Enigma sin resolver
+881 Lo que parece|Lo fundamental|Significado|Contradicción aparente|Llega al final|Dos opciones difíciles|Buena cualidad|Mal hábito|Comprueba el riesgo|Modera sus deseos
+891 Acepta un regalo|Sigue tras fallar|Deja algo atrás|Da algo que le cuesta|Nada le falta|Sin aviso|Manda una carta|Por accidente|Sin mirar el libro|Esfuerzo sin resultado
+901 Espera sin enfado|Produce resultados|Transforma algo|Sin compañía|Atiende al consejo|Viaja con fe|Viaje de fe|Paso estrecho|Desplaza la carga|Camino pequeño
+911 Punto más alto|Caída profunda|Pena intensa|Gran alegría|Percibe la emoción|Canto de alabanza|Poema de oración|Relato con lección|Anuncia lo divino|Anuncio del futuro
+921 Termina la vida|Honor y esplendor|Brillo intenso|Añade una distinción|Aclara una duda|Distingue opciones|Comienza la vida|Valora con cuidado|Compara dos pesos|Resta valor
+931 Elogia con fuerza|Da mucho honor|Hace algo nuevo|Impulsa el crecimiento|Respeta la orden|Deja de intentar|Sigue insistiendo|No se rinde|Levanta una casa|Piensa largo rato
+941 Profundiza|Deduce por pistas|Menciona sin nombrar|Anuncia en público|Sesenta segundos|Anima a actuar|Corrige una falta|Actúa con juicio|Evita los excesos|Actúa sin pensar
+951 Instante del reloj|Se cree superior|Responde con calma|Vive con lo mínimo|Reduce el castigo|Actúa con justicia|Cien años|Hace lo correcto|Firme ante el dolor|Calma y reposo
+961 No encuentra calma|Exceso de confianza|Indica cantidad|Quiere cada vez más|No quiere compartir|Da en abundancia|Suelta sus bienes|Serie ordenada|Cara de una hoja|Texto de prensa
+971 Diario impreso|Publicación periódica|Suceso reciente|Recado|Red mundial|Trepa y come fruta
+11 Ilumina el túnel|Agua que fluye|Llega y saluda|Saluda al amanecer|Saluda tras comer|Saluda al anochecer|Se despide|Se verán pronto|Pide con cortesía|Agradece el favor
+21 Se presentan|Sirve para comer|Tiene respaldo|Aquí se duerme|Deja pasar la luz|Permite entrar|Vende productos|Dinero redondo|Sirve para cocinar|Recoge la fruta
+157 Se verán otro día|Dice su nombre|Es para comer|Trato formal|Hablo de mí|Hablo de ti|Agradece mucho|Hay celebración|Responde al gracias|Pide que lo perdonen
+167 Pide permiso|Lamenta el daño|Padres e hijos|Obsequio|Mamá|Papá|Hijo de mis padres|Hija de mis padres|Niño de la familia|Suenan notas
+279 Pide una cosa|Pregunta la manera|Pregunta el lugar|Pregunta la persona|Mi madre|Pregunta el momento|Pide elegir|Existe|Indica posición|Es mío
+291 Observa|Habla|Sin peleas|Habla con Dios|Menor de edad|Partimos juntos|Tengo mi hogar|Lo deseas|Jugamos en grupo|Realiza una tarea
+301 Varón joven|Además|En gran medida|En este momento|Aumenta de tamaño|Joven mujer|Yo tomo alimento|Yo tomo agua|Yo descanso|Transporta algo
+311 Tamaño mayor|Pocos años|Tamaño menor|Bella|En este sitio|Pon la mano|Indica con el dedo|Mayor de edad|Quita el cierre|Entre las casas
+321 Muchas personas|Barrera de piedra|Camino a la ruina|Mujer con corona|Varios en un sitio|Adquiere saber|Toma alimento|Toma agua|Tiene su hogar|Se va a casar
+331 Usa el lápiz|Sigue el texto|Elige|Tiene fe|Sigue la orden|Mujer casada|En el agua|Ni una persona|En ningún momento|También en negativo
+341 Descansa de noche|Susto|Pregunta la causa|Explica la causa|Sobre la casa|Bajo los pies|Toma alimento|Da luz|Cubre el suelo|Al aire libre
+351 Una persona posee|Varias poseen|Toma líquido|Pide la cantidad|Nos pertenece|Va muy rápido|Me pertenece|Encima|Más abajo|En el interior
+361 Deja el suelo|En medio|A la espalda|Al frente|A poca distancia|A gran distancia|Sigue el ritmo|Al lado|Lugar con casas|Centro del pueblo
+371 Lugar de venta|Hacia la derecha|Caen lágrimas|Hacia la izquierda|Sin girar|Hacia el cielo|Hacia el suelo|Animal de carga|Muestra alegría|Tiene joroba
+381 Va por carretera|Va de un lugar a otro|Yo me dirijo|Va a pie|Ellos se dirigen|Acércate|Gira|Ve tras el guía|Va por el aire|Pasa al otro lado
+391 Aguarda|Cuna con paja|Usa el lápiz|Persona que vende|Yo pago y recibo|Cobra y entrega|Valor de venta|Vale esa cantidad|Echa el cerrojo|Precio alto
+401 Precio bajo|Sirve para pagar|Prendas|Prenda de una pieza|Hacia la cima|Con mangas|Cubre dos piernas|Desde la cintura|Cubre un pie|Sobre la cabeza
+411 Hacia el valle|Rodea la cintura|Material de ropa|Protege del frío|Violeta|Tono de pintura|Pasa al interior|Cerca, una|Cerca, sin género|Cerca, varios
+421 Cerca, varias|Más lejos, uno|Usa los ojos|Más lejos, una|Yo dejo la cama|Tú dejas la cama|Él deja la cama|Dejamos la cama|Presta oído|Uso agua y jabón
+431 Me pongo la ropa|Arreglo mi pelo|Voy a la cama|Abro los ojos|Pago y recibo|A primera hora|En todo momento|Más tarde|Antes de todos|Comida de mañana
+441 Cobrar y dar|Comida de noche|Nos pertenece|De pies a cabeza|Sobre el cuello|Frente de la cabeza|Quita el cierre|Sirve para ver|Sirve para comer|Tiene cinco dedos
+451 Del hombro a la mano|De cadera a pie|Emplea algo|Dentro del zapato|Late|No se siente bien|Sin enfermedad|Atiende al enfermo|Usa el teléfono|Molestia física
+461 Padece lepra|Yo siento dolor|Tú sientes dolor|Él siente dolor|Pide una respuesta|Padre de mi madre|Madre de mi padre|Hermano de mi madre|Hermana de mi padre|Hijo de mi tía
+471 Contesta|Hija de mi tío|Compañero cercano|Compañera cercana|Vive al lado, él|Vive al lado, ella|Se le ocurre algo|Míos o mías|Tuyos o tuyas|De otra persona
+481 De nosotros, una|De nosotros, varios|Visión al dormir|Hace daño|Trata bien|Da mucho|No presume|Presume|Se juega|Teme perder afecto
+491 Sabe esperar|Te pertenece|Le pertenece|No traiciona|Se divierte|Con ira|No comparte|Dijo algo|Prestó oído|Tiró la pelota
+501 Entra en el juego|Fue al suelo|Obtuvo el premio|Festejó|Habló con Dios|Alzó la voz|Grupo de jugadores|Pasó al interior|Se enfrentó|Contestó
+511 Dejó el interior|Regresó|Balón y portería|Fue hacia arriba|Fue hacia abajo|Yo alcancé la meta|Tú alcanzaste la meta|Él alcanzó la meta|Actividad física|Alcanzaron la meta
+521 Enorme rival|Entre montes|Grupo de soldados|Da protección|Balón en la red|Punta y asta|Cuida ovejas|Lleva corona|Lanza piedras|Un día antes
+531 Recompensa|En ese momento|Después|Al final|Usó el teléfono|Atrapa peces|Quedó primero|Atrapa peces en el mar|Enseña|Hizo su labor
+541 Prestaron oído|Tú te diriges|Rodeada de agua|Valen esa cantidad|Dejan la cama|Hora avanzada|De vez en cuando|Comida de mediodía|Borde del mar|Sirve para oler
+551 Trata la enfermedad|Temperatura alta|Sirve para morder|Recorre lugares|Llegan barcos|Lleva equipaje|Guarda la ropa|Llegan trenes|Alcanzar la meta|Ir afuera
+561 Itinerario|Regresar|No halla el camino|Da con la pista|Intenta hallar|Riesgo|Pasan coches|Sin riesgo|Con riesgo|Sin prisa
+571 A gran velocidad|Sin energía|Parte de la ciudad|Recupera energía|Alojamiento|Viaja contigo|Sobre el cuello|Late|Ser vivo|Tiene dedos
+581 Dentro del zapato|Sirve para ver|Sirve para comer|Sirve para oír|Grupo de vacas|Detrás del pecho|Causar dolor|Remedio|Atiende al enfermo|Recuperar la salud
+591 Se respira|Daño en la piel|Temperatura alta|Con mucho poder|Poco vigor|Permite levantar|Estado del tiempo|Toma aire|Comida de mañana|Comida de mediodía
+601 Comida de noche|Necesita comer|Alta temperatura|Necesita beber|Viene del mar|Viene del ganado|Caldo|Bebida de uva|Agradable a la vista|Gran comida
+611 Total a pagar|Toma un bocado|Prepara alimentos|Sabe muy bien|De gran belleza|Con mucho sabor|Como café sin azúcar|Con azúcar|Reparte con otros|Palabras de bien
+621 Agradable a la vista|Muestra gratitud|Prendas|Con mangas|Cubren los pies|Protege del frío|Con alegría|Cubre la cabeza|Valor de venta|Entrega dinero
+631 Usa el dinero|Guarda el dinero|Con pena|Sirve para pagar|Precio reducido|Se pone para ver si cabe|Medida de ropa|Prenda larga|Sin agitación|Cubre los hombros

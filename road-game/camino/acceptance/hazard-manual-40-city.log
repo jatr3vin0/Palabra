@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(silent.city.bellFall===1&&!silent.city.message)
+
+    at choir (/workspace/road-game/camino/acceptance/game40-city.cjs:207:4)
+    at async run (/workspace/road-game/camino/acceptance/game40-city.cjs:269:3) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

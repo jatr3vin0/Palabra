@@ -1,0 +1,3056 @@
+{
+  "build": "bef0745837124e874736142d84e6defe0ab13b712261adfc77c717c98b5ef117",
+  "observations": {
+    "walking-keeps-duro-shut": {
+      "active": true,
+      "inChallenge": true,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 0,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "casa"
+      },
+      "state": {
+        "lean": 0,
+        "logTime": 0,
+        "crumbFlight": 0,
+        "liftY": 0,
+        "relic": false,
+        "momentum": 0,
+        "dyed": 0,
+        "deflect": -11.521666666666654,
+        "flipped": -9.833333333333416,
+        "waitFuse": false,
+        "fuse": 0,
+        "t": 16.683333333333028,
+        "z": 77.50666666666451,
+        "x": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "jumps": 0,
+        "spin": -1.6949999999999965,
+        "cool": -1.5549999999999964,
+        "double": false,
+        "slam": false,
+        "dye": 0,
+        "guide": 0,
+        "waiting": false,
+        "slide": -16.683333333333028,
+        "boost": -4.466666666666678,
+        "check": 67,
+        "bank": 21,
+        "gold": 21,
+        "deaths": 0,
+        "cart": -30,
+        "tunnel": false,
+        "tx": 1,
+        "feathers": 1,
+        "elapsed": 0,
+        "crumbs": 0,
+        "freeze": 0,
+        "gates": 0,
+        "saved": 0,
+        "grace": -16.683333333333028,
+        "flash": "Punto guardado",
+        "ttl": -1.241666666666662,
+        "tip": "Gira en punto. Cae con fuerza sobre la losa dura.",
+        "done": false,
+        "gem": false,
+        "roof": -16.683333333333028,
+        "slow": -16.683333333333028,
+        "blastAt": {
+          "u": 0.5,
+          "v": 0.5630964291875412
+        }
+      },
+      "objects": [
+        {
+          "z": 9,
+          "x": 0,
+          "k": "spin",
+          "label": "gira",
+          "art": "sign",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": -1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 22,
+          "x": 0,
+          "k": "rock",
+          "label": "desvía",
+          "art": "boulder",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": 0,
+          "k": "shell",
+          "label": "alto",
+          "art": "",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": -1.9,
+          "k": "shell",
+          "label": "rebota",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 35.5,
+          "x": 0,
+          "k": "roof",
+          "label": "tejado",
+          "art": "star",
+          "y": 3.6,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 40,
+          "x": 0,
+          "k": "bounce",
+          "label": "rebota",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 43,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 2,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 52,
+          "x": 0,
+          "k": "bomb",
+          "label": "explota",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 13.066666666666736
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "iron",
+          "label": "hierro",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "stack",
+          "label": "",
+          "art": "crate",
+          "y": 1.12,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 66,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": 0,
+          "k": "well",
+          "label": "duro",
+          "art": "well",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": -1.86,
+          "k": "pit",
+          "label": "",
+          "art": "pool",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 86,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 94,
+          "x": 0,
+          "k": "dye",
+          "label": "rojo",
+          "art": "redDye",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": 1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": -1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 110,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "feather",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": -1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": 1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 124,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": -2,
+          "k": "mud",
+          "label": "lento",
+          "art": "mud",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 138,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 148,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 1,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 155,
+          "x": 0,
+          "k": "rock",
+          "label": "gira",
+          "art": "boulder",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 161,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 168,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 180,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        }
+      ],
+      "prompt": "Gira en punto.",
+      "overlay": "",
+      "effects": null,
+      "speech": [
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "at": 1627
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "at": 4427.899999999907
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "at": 4947.699999999953
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "at": 6833.100000000093
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "at": 8580.800000000047
+        },
+        {
+          "text": "rebota",
+          "language": "es-ES",
+          "at": 9780.800000000047
+        },
+        {
+          "text": "pluma",
+          "language": "es-ES",
+          "at": 10580.699999999953
+        },
+        {
+          "text": "¡Explota! Gira o esquiva.",
+          "language": "es-ES",
+          "at": 12697.399999999907
+        },
+        {
+          "text": "hierro",
+          "language": "es-ES",
+          "at": 14549.800000000047
+        },
+        {
+          "text": "punto",
+          "language": "es-ES",
+          "at": 16447.199999999953
+        },
+        {
+          "text": "duro",
+          "language": "es-ES",
+          "at": 19217
+        }
+      ]
+    },
+    "duro-pound-opens-well": {
+      "active": true,
+      "inChallenge": true,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 0,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "casa"
+      },
+      "state": {
+        "lean": 0,
+        "logTime": 0,
+        "crumbFlight": 0,
+        "liftY": 0,
+        "relic": false,
+        "momentum": 0,
+        "dyed": 0,
+        "deflect": -11.105000000000011,
+        "flipped": -9.425000000000106,
+        "waitFuse": false,
+        "fuse": 0,
+        "t": 16.266666666666385,
+        "z": 75.58999999999817,
+        "x": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "jumps": 1,
+        "spin": -1.2866666666666646,
+        "cool": -1.1466666666666645,
+        "double": false,
+        "slam": false,
+        "dye": 0,
+        "guide": 0,
+        "waiting": false,
+        "slide": -16.266666666666385,
+        "boost": -4.049999999999991,
+        "check": 67,
+        "bank": 21,
+        "gold": 21,
+        "deaths": 0,
+        "cart": -30,
+        "tunnel": true,
+        "tx": 1.6,
+        "feathers": 1,
+        "elapsed": 0,
+        "crumbs": 0,
+        "freeze": 0,
+        "gates": 0,
+        "saved": 0,
+        "grace": -16.266666666666385,
+        "flash": "Punto guardado",
+        "ttl": -0.8249999999999967,
+        "tip": "Gira en punto. Cae con fuerza sobre la losa dura.",
+        "done": false,
+        "gem": false,
+        "roof": -16.266666666666385,
+        "slow": -16.266666666666385,
+        "blastAt": {
+          "u": 0.5,
+          "v": 0.5630964291875412
+        }
+      },
+      "objects": [
+        {
+          "z": 9,
+          "x": 0,
+          "k": "spin",
+          "label": "gira",
+          "art": "sign",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": -1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 22,
+          "x": 0,
+          "k": "rock",
+          "label": "desvía",
+          "art": "boulder",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": 0,
+          "k": "shell",
+          "label": "alto",
+          "art": "",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": -1.9,
+          "k": "shell",
+          "label": "rebota",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 35.5,
+          "x": 0,
+          "k": "roof",
+          "label": "tejado",
+          "art": "star",
+          "y": 3.6,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 40,
+          "x": 0,
+          "k": "bounce",
+          "label": "rebota",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 43,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 2,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 52,
+          "x": 0,
+          "k": "bomb",
+          "label": "explota",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 13.066666666666736
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "iron",
+          "label": "hierro",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "stack",
+          "label": "",
+          "art": "crate",
+          "y": 1.12,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 66,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": 0,
+          "k": "well",
+          "label": "duro",
+          "art": "well",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": -1.86,
+          "k": "pit",
+          "label": "",
+          "art": "pool",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 86,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 94,
+          "x": 0,
+          "k": "dye",
+          "label": "rojo",
+          "art": "redDye",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": 1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": -1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 110,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "feather",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": -1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": 1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 124,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": -2,
+          "k": "mud",
+          "label": "lento",
+          "art": "mud",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 138,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 148,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 1,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 155,
+          "x": 0,
+          "k": "rock",
+          "label": "gira",
+          "art": "boulder",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 161,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 168,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 180,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        }
+      ],
+      "prompt": "Gira en punto.",
+      "overlay": "",
+      "effects": null,
+      "speech": [
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "at": 1627
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "at": 4427.899999999907
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "at": 4947.699999999953
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "at": 6833.100000000093
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "at": 8580.800000000047
+        },
+        {
+          "text": "rebota",
+          "language": "es-ES",
+          "at": 9780.800000000047
+        },
+        {
+          "text": "pluma",
+          "language": "es-ES",
+          "at": 10580.699999999953
+        },
+        {
+          "text": "¡Explota! Gira o esquiva.",
+          "language": "es-ES",
+          "at": 12697.399999999907
+        },
+        {
+          "text": "hierro",
+          "language": "es-ES",
+          "at": 14549.800000000047
+        },
+        {
+          "text": "punto",
+          "language": "es-ES",
+          "at": 16447.199999999953
+        },
+        {
+          "text": "duro",
+          "language": "es-ES",
+          "at": 19217
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "at": 22180.600000000093
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "at": 24438
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "at": 24880.199999999953
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "at": 26396.800000000047
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "at": 27773.899999999907
+        },
+        {
+          "text": "rebota",
+          "language": "es-ES",
+          "at": 28713.600000000093
+        },
+        {
+          "text": "pluma",
+          "language": "es-ES",
+          "at": 29330
+        },
+        {
+          "text": "¡Explota! Gira o esquiva.",
+          "language": "es-ES",
+          "at": 30929.899999999907
+        },
+        {
+          "text": "hierro",
+          "language": "es-ES",
+          "at": 32347.199999999953
+        },
+        {
+          "text": "punto",
+          "language": "es-ES",
+          "at": 33796.5
+        },
+        {
+          "text": "duro",
+          "language": "es-ES",
+          "at": 36229.69999999995
+        }
+      ]
+    },
+    "entrada-goes-behind": {
+      "active": true,
+      "inChallenge": true,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 0,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "casa"
+      },
+      "state": {
+        "lean": 0,
+        "logTime": 0,
+        "crumbFlight": 0,
+        "liftY": 0,
+        "relic": false,
+        "momentum": 0,
+        "dyed": 0,
+        "deflect": -11.454999999999991,
+        "flipped": -9.775000000000086,
+        "waitFuse": false,
+        "fuse": 0,
+        "t": 16.616666666666365,
+        "z": 68.03833333333333,
+        "x": -0.0050555555555555545,
+        "vx": -0.6066666666666666,
+        "y": 0,
+        "v": 0,
+        "jumps": 0,
+        "spin": -1.6366666666666634,
+        "cool": -1.4966666666666633,
+        "double": false,
+        "slam": false,
+        "dye": 0,
+        "guide": 0,
+        "waiting": false,
+        "slide": -16.616666666666365,
+        "boost": -4.400000000000008,
+        "check": 67,
+        "bank": 21,
+        "gold": 21,
+        "deaths": 0,
+        "cart": -30,
+        "tunnel": false,
+        "tx": 0.23333333333333184,
+        "feathers": 1,
+        "elapsed": 0,
+        "crumbs": 0,
+        "freeze": 0,
+        "gates": 0,
+        "saved": 0,
+        "grace": -16.616666666666365,
+        "flash": "Punto guardado",
+        "ttl": -1.1749999999999956,
+        "tip": "Gira en punto. Cae con fuerza sobre la losa dura.",
+        "done": false,
+        "gem": false,
+        "roof": -16.616666666666365,
+        "slow": -16.616666666666365,
+        "blastAt": {
+          "u": 0.5,
+          "v": 0.5630964291875412
+        }
+      },
+      "objects": [
+        {
+          "z": 9,
+          "x": 0,
+          "k": "spin",
+          "label": "gira",
+          "art": "sign",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": -1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 22,
+          "x": 0,
+          "k": "rock",
+          "label": "desvía",
+          "art": "boulder",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": 0,
+          "k": "shell",
+          "label": "alto",
+          "art": "",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": -1.9,
+          "k": "shell",
+          "label": "rebota",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 35.5,
+          "x": 0,
+          "k": "roof",
+          "label": "tejado",
+          "art": "star",
+          "y": 3.6,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 40,
+          "x": 0,
+          "k": "bounce",
+          "label": "rebota",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 43,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 2,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 52,
+          "x": 0,
+          "k": "bomb",
+          "label": "explota",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 13.066666666666736
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "iron",
+          "label": "hierro",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "stack",
+          "label": "",
+          "art": "crate",
+          "y": 1.12,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 66,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": 0,
+          "k": "well",
+          "label": "duro",
+          "art": "well",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": -1.86,
+          "k": "pit",
+          "label": "",
+          "art": "pool",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 86,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 94,
+          "x": 0,
+          "k": "dye",
+          "label": "rojo",
+          "art": "redDye",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": 1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": -1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 110,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "feather",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": -1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": 1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 124,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": -2,
+          "k": "mud",
+          "label": "lento",
+          "art": "mud",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 138,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 148,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 1,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 155,
+          "x": 0,
+          "k": "rock",
+          "label": "gira",
+          "art": "boulder",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 161,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 168,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 180,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        }
+      ],
+      "prompt": "Gira en punto.",
+      "overlay": "",
+      "effects": null,
+      "speech": [
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "at": 1627
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "at": 4427.899999999907
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "at": 4947.699999999953
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "at": 6833.100000000093
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "at": 8580.800000000047
+        },
+        {
+          "text": "rebota",
+          "language": "es-ES",
+          "at": 9780.800000000047
+        },
+        {
+          "text": "pluma",
+          "language": "es-ES",
+          "at": 10580.699999999953
+        },
+        {
+          "text": "¡Explota! Gira o esquiva.",
+          "language": "es-ES",
+          "at": 12697.399999999907
+        },
+        {
+          "text": "hierro",
+          "language": "es-ES",
+          "at": 14549.800000000047
+        },
+        {
+          "text": "punto",
+          "language": "es-ES",
+          "at": 16447.199999999953
+        },
+        {
+          "text": "duro",
+          "language": "es-ES",
+          "at": 19217
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "at": 22180.600000000093
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "at": 24438
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "at": 24880.199999999953
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "at": 26396.800000000047
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "at": 27773.899999999907
+        },
+        {
+          "text": "rebota",
+          "language": "es-ES",
+          "at": 28713.600000000093
+        },
+        {
+          "text": "pluma",
+          "language": "es-ES",
+          "at": 29330
+        },
+        {
+          "text": "¡Explota! Gira o esquiva.",
+          "language": "es-ES",
+          "at": 30929.899999999907
+        },
+        {
+          "text": "hierro",
+          "language": "es-ES",
+          "at": 32347.199999999953
+        },
+        {
+          "text": "punto",
+          "language": "es-ES",
+          "at": 33796.5
+        },
+        {
+          "text": "duro",
+          "language": "es-ES",
+          "at": 36229.69999999995
+        }
+      ]
+    },
+    "unmarked-pit": {
+      "active": true,
+      "inChallenge": true,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 0,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "casa"
+      },
+      "state": {
+        "lean": 0,
+        "logTime": 0,
+        "crumbFlight": 0,
+        "liftY": 0,
+        "relic": false,
+        "momentum": 0,
+        "dyed": 0,
+        "deflect": -12.946666666666573,
+        "flipped": -11.266666666666667,
+        "waitFuse": false,
+        "fuse": 0,
+        "t": 18.108333333332947,
+        "z": 74.89999999999884,
+        "x": -1.9599999488478015,
+        "vx": -7.457703437244578e-7,
+        "y": 0,
+        "v": 0,
+        "jumps": 0,
+        "spin": -3.128333333333325,
+        "cool": -2.988333333333325,
+        "double": false,
+        "slam": false,
+        "dye": 0,
+        "guide": 0,
+        "waiting": false,
+        "slide": -18.108333333332947,
+        "boost": -5.891666666666749,
+        "check": 67,
+        "bank": 21,
+        "gold": 21,
+        "deaths": 0,
+        "cart": -30,
+        "tunnel": true,
+        "tx": 1.6,
+        "feathers": 1,
+        "elapsed": 0,
+        "crumbs": 0,
+        "freeze": 0,
+        "gates": 0,
+        "saved": 0,
+        "grace": -18.108333333332947,
+        "flash": "Punto guardado",
+        "ttl": -2.666666666666657,
+        "tip": "Gira en punto. Cae con fuerza sobre la losa dura.",
+        "done": false,
+        "gem": false,
+        "roof": -18.108333333332947,
+        "slow": -18.108333333332947,
+        "blastAt": {
+          "u": 0.5,
+          "v": 0.5630964291875412
+        }
+      },
+      "objects": [
+        {
+          "z": 9,
+          "x": 0,
+          "k": "spin",
+          "label": "gira",
+          "art": "sign",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": -1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 22,
+          "x": 0,
+          "k": "rock",
+          "label": "desvía",
+          "art": "boulder",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": 0,
+          "k": "shell",
+          "label": "alto",
+          "art": "",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": -1.9,
+          "k": "shell",
+          "label": "rebota",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 35.5,
+          "x": 0,
+          "k": "roof",
+          "label": "tejado",
+          "art": "star",
+          "y": 3.6,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 40,
+          "x": 0,
+          "k": "bounce",
+          "label": "rebota",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 43,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 2,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 52,
+          "x": 0,
+          "k": "bomb",
+          "label": "explota",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 13.066666666666736
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "iron",
+          "label": "hierro",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "stack",
+          "label": "",
+          "art": "crate",
+          "y": 1.12,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 66,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": 0,
+          "k": "well",
+          "label": "duro",
+          "art": "well",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": -1.86,
+          "k": "pit",
+          "label": "",
+          "art": "pool",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 86,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 94,
+          "x": 0,
+          "k": "dye",
+          "label": "rojo",
+          "art": "redDye",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": 1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": -1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 110,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "feather",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": -1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": 1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 124,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": -2,
+          "k": "mud",
+          "label": "lento",
+          "art": "mud",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 138,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 148,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 1,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 155,
+          "x": 0,
+          "k": "rock",
+          "label": "gira",
+          "art": "boulder",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 161,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 168,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 180,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        }
+      ],
+      "prompt": "Gira en punto.",
+      "overlay": "",
+      "effects": null,
+      "speech": [
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "at": 1627
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "at": 4427.899999999907
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "at": 4947.699999999953
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "at": 6833.100000000093
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "at": 8580.800000000047
+        },
+        {
+          "text": "rebota",
+          "language": "es-ES",
+          "at": 9780.800000000047
+        },
+        {
+          "text": "pluma",
+          "language": "es-ES",
+          "at": 10580.699999999953
+        },
+        {
+          "text": "¡Explota! Gira o esquiva.",
+          "language": "es-ES",
+          "at": 12697.399999999907
+        },
+        {
+          "text": "hierro",
+          "language": "es-ES",
+          "at": 14549.800000000047
+        },
+        {
+          "text": "punto",
+          "language": "es-ES",
+          "at": 16447.199999999953
+        },
+        {
+          "text": "duro",
+          "language": "es-ES",
+          "at": 19217
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "at": 22180.600000000093
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "at": 24438
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "at": 24880.199999999953
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "at": 26396.800000000047
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "at": 27773.899999999907
+        },
+        {
+          "text": "rebota",
+          "language": "es-ES",
+          "at": 28713.600000000093
+        },
+        {
+          "text": "pluma",
+          "language": "es-ES",
+          "at": 29330
+        },
+        {
+          "text": "¡Explota! Gira o esquiva.",
+          "language": "es-ES",
+          "at": 30929.899999999907
+        },
+        {
+          "text": "hierro",
+          "language": "es-ES",
+          "at": 32347.199999999953
+        },
+        {
+          "text": "punto",
+          "language": "es-ES",
+          "at": 33796.5
+        },
+        {
+          "text": "duro",
+          "language": "es-ES",
+          "at": 36229.69999999995
+        }
+      ]
+    },
+    "salida-goes-ahead": {
+      "active": true,
+      "inChallenge": true,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 0,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "casa"
+      },
+      "state": {
+        "lean": 0,
+        "logTime": 0,
+        "crumbFlight": 0,
+        "liftY": 0,
+        "relic": false,
+        "momentum": 0,
+        "dyed": 0,
+        "deflect": -15.504999999999761,
+        "flipped": -13.824999999999855,
+        "waitFuse": false,
+        "fuse": 0,
+        "t": 20.666666666666135,
+        "z": 84.03833333333333,
+        "x": 0.0050555500140675854,
+        "vx": 0.6066660016881102,
+        "y": 0,
+        "v": 0,
+        "jumps": 0,
+        "spin": -5.686666666666739,
+        "cool": -5.546666666666732,
+        "double": false,
+        "slam": false,
+        "dye": 0,
+        "guide": 2,
+        "waiting": false,
+        "slide": -20.666666666666135,
+        "boost": -8.450000000000161,
+        "check": 67,
+        "bank": 21,
+        "gold": 27,
+        "deaths": 0,
+        "cart": -30,
+        "tunnel": false,
+        "tx": 11.73333333333331,
+        "feathers": 1,
+        "elapsed": 0,
+        "crumbs": 0,
+        "freeze": 0,
+        "gates": 0,
+        "saved": 0,
+        "grace": -20.666666666666135,
+        "flash": "Manantial +6",
+        "ttl": 1.4916666666666667,
+        "tip": "Caja · Mantén Gira",
+        "done": false,
+        "gem": false,
+        "roof": -20.666666666666135,
+        "slow": -20.666666666666135,
+        "blastAt": {
+          "u": 0.5,
+          "v": 0.5630964291875412
+        }
+      },
+      "objects": [
+        {
+          "z": 9,
+          "x": 0,
+          "k": "spin",
+          "label": "gira",
+          "art": "sign",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": -1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 22,
+          "x": 0,
+          "k": "rock",
+          "label": "desvía",
+          "art": "boulder",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": 0,
+          "k": "shell",
+          "label": "alto",
+          "art": "",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": -1.9,
+          "k": "shell",
+          "label": "rebota",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 35.5,
+          "x": 0,
+          "k": "roof",
+          "label": "tejado",
+          "art": "star",
+          "y": 3.6,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 40,
+          "x": 0,
+          "k": "bounce",
+          "label": "rebota",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 43,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 2,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 52,
+          "x": 0,
+          "k": "bomb",
+          "label": "explota",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 13.066666666666736
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "iron",
+          "label": "hierro",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "stack",
+          "label": "",
+          "art": "crate",
+          "y": 1.12,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 66,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": 0,
+          "k": "well",
+          "label": "duro",
+          "art": "well",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": -1.86,
+          "k": "pit",
+          "label": "",
+          "art": "pool",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 86,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 94,
+          "x": 0,
+          "k": "dye",
+          "label": "rojo",
+          "art": "redDye",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": 1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": -1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 110,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "feather",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": -1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": 1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 124,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": -2,
+          "k": "mud",
+          "label": "lento",
+          "art": "mud",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 138,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 148,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 1,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 155,
+          "x": 0,
+          "k": "rock",
+          "label": "gira",
+          "art": "boulder",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 161,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 168,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 180,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        }
+      ],
+      "prompt": "Caja · Mantén Gira",
+      "overlay": "",
+      "effects": null,
+      "speech": [
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "at": 1627
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "at": 4427.899999999907
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "at": 4947.699999999953
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "at": 6833.100000000093
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "at": 8580.800000000047
+        },
+        {
+          "text": "rebota",
+          "language": "es-ES",
+          "at": 9780.800000000047
+        },
+        {
+          "text": "pluma",
+          "language": "es-ES",
+          "at": 10580.699999999953
+        },
+        {
+          "text": "¡Explota! Gira o esquiva.",
+          "language": "es-ES",
+          "at": 12697.399999999907
+        },
+        {
+          "text": "hierro",
+          "language": "es-ES",
+          "at": 14549.800000000047
+        },
+        {
+          "text": "punto",
+          "language": "es-ES",
+          "at": 16447.199999999953
+        },
+        {
+          "text": "duro",
+          "language": "es-ES",
+          "at": 19217
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "at": 22180.600000000093
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "at": 24438
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "at": 24880.199999999953
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "at": 26396.800000000047
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "at": 27773.899999999907
+        },
+        {
+          "text": "rebota",
+          "language": "es-ES",
+          "at": 28713.600000000093
+        },
+        {
+          "text": "pluma",
+          "language": "es-ES",
+          "at": 29330
+        },
+        {
+          "text": "¡Explota! Gira o esquiva.",
+          "language": "es-ES",
+          "at": 30929.899999999907
+        },
+        {
+          "text": "hierro",
+          "language": "es-ES",
+          "at": 32347.199999999953
+        },
+        {
+          "text": "punto",
+          "language": "es-ES",
+          "at": 33796.5
+        },
+        {
+          "text": "duro",
+          "language": "es-ES",
+          "at": 36229.69999999995
+        },
+        {
+          "text": "Salta al arco de salida.",
+          "language": "es-ES",
+          "at": 40462.89999999991
+        }
+      ]
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,10 @@
+P|The size door worked but the cavity did not check size. Giants now break the crate and cannot enter the crawlspace. Small players can move the puzzle crate.
+M|The painting did not obstruct the view and could not be set down. Added both actions.
+C|Moving interrupts the five-second stillness test during the mouse patrol.
+P|Holding a direction against a boundary prevented heat. Standing against the wall now triggers rising fire.
+C|Each descending stomp shrinks the giant and counts aloud from uno to tres.
+P|The mouse had a flat corridor. Added two upper ledges, a low central opening and a warning.
+P|Breaking a crate activated the plate at a distance. Giants now need to step on it or small players can push the crate onto it.
+C|A ten-second lock prevents repeated size changes.
+P|Crooked attempts revived the giant without showing the fall. The picture now tumbles off the hook.
+P|The exit always shrank the player. The other-room plate now sets and announces the remote size.

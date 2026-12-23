@@ -1,0 +1,508 @@
+[
+  {
+    "word": "pan",
+    "prompt": "Recoge el pan. Toca para lanzar migas a los patos.",
+    "correction": "Los patos comen pan. Lánzalo por el centro.",
+    "actions": [
+      {
+        "art": "bread",
+        "move": "touch",
+        "recovery": "pan · ← Izquierda"
+      },
+      {
+        "art": "duck",
+        "move": "toss",
+        "recovery": "pan · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "milk"
+    ]
+  },
+  {
+    "word": "árbol",
+    "prompt": "Riega el árbol pequeño. Salta a su rama.",
+    "correction": "El cactus no tiene ramas. Busca el tronco del árbol.",
+    "actions": [
+      {
+        "art": "sapling",
+        "move": "press",
+        "recovery": "árbol · Derecha →"
+      },
+      {
+        "art": "branch",
+        "move": "jump",
+        "recovery": "árbol · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "cactus"
+    ]
+  },
+  {
+    "word": "oveja",
+    "prompt": "Guía a la oveja al corral. Pasa por la cerca baja.",
+    "correction": "La vaca se queda en el prado. Busca la lana blanca.",
+    "actions": [
+      {
+        "art": "sheep",
+        "move": "touch",
+        "recovery": "oveja · ← Izquierda"
+      },
+      {
+        "art": "rail",
+        "move": "jump",
+        "recovery": "oveja · ← Izquierda"
+      },
+      {
+        "art": "pen",
+        "move": "wide",
+        "recovery": "oveja · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "cow"
+    ]
+  },
+  {
+    "word": "blanco",
+    "prompt": "Salta para izar la vela de color blanco.",
+    "correction": "La vela violeta te aleja del muelle.",
+    "actions": [
+      {
+        "art": "whiteSail",
+        "move": "jump",
+        "recovery": "blanco · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "purpleSail"
+    ]
+  },
+  {
+    "word": "planta",
+    "prompt": "Tira de la planta y trasplántala al islote.",
+    "correction": "Tira hacia abajo junto a las hojas, no junto a las piedras.",
+    "actions": [
+      {
+        "art": "leaves",
+        "move": "press",
+        "recovery": "planta · ← Izquierda"
+      },
+      {
+        "art": "soil",
+        "move": "deliver",
+        "recovery": "planta · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "stone"
+    ]
+  },
+  {
+    "word": "queso",
+    "prompt": "Salta hacia el queso y dáselo al ratón del muelle.",
+    "correction": "El ratón quiere la cuña amarilla.",
+    "actions": [
+      {
+        "art": "cheese",
+        "move": "jump",
+        "recovery": "queso · Derecha →"
+      },
+      {
+        "art": "mouse",
+        "move": "deliver",
+        "recovery": "queso · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "bread"
+    ]
+  },
+  {
+    "word": "bosque",
+    "prompt": "Mantén el rumbo bajo los árboles del bosque.",
+    "correction": "Busca la sombra de los pinos.",
+    "actions": [
+      {
+        "art": "pine",
+        "move": "wide",
+        "recovery": "bosque · ← Izquierda"
+      },
+      {
+        "art": "pine",
+        "move": "wide",
+        "recovery": "bosque · ← Izquierda"
+      },
+      {
+        "art": "pine",
+        "move": "wide",
+        "recovery": "bosque · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "buenos días",
+    "prompt": "Di «buenos días» al amanecer. Salta al salir el sol.",
+    "correction": "La luna sale de noche. Busca el sol.",
+    "actions": [
+      {
+        "art": "sunrise",
+        "move": "jump",
+        "recovery": "buenos días · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "moon"
+    ]
+  },
+  {
+    "word": "hasta luego",
+    "prompt": "Dile «hasta luego» a la barquera y vuelve a su embarcadero.",
+    "correction": "Frena con la barquera y regresa a su bandera.",
+    "actions": [
+      {
+        "art": "wave",
+        "move": "press",
+        "recovery": "hasta luego · Derecha →"
+      },
+      {
+        "art": "buoy",
+        "move": "wide",
+        "recovery": "hasta luego · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "wide",
+        "recovery": "hasta luego · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "mesa",
+    "prompt": "Sirve la comida. Lanza el pan sobre la mesa.",
+    "correction": "La silla es para sentarse. Apunta a la mesa.",
+    "actions": [
+      {
+        "art": "bread",
+        "move": "touch",
+        "recovery": "mesa · ← Izquierda"
+      },
+      {
+        "art": "table",
+        "move": "toss",
+        "recovery": "mesa · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "chair"
+    ]
+  },
+  {
+    "word": "puerta",
+    "prompt": "Abre la puerta de la esclusa para bajar el agua.",
+    "correction": "La ventana no vacía el canal. Baja el pestillo de la puerta.",
+    "actions": [
+      {
+        "art": "sluice",
+        "move": "press",
+        "recovery": "puerta · ← Izquierda"
+      },
+      {
+        "art": "arch",
+        "move": "door",
+        "recovery": "puerta · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "window"
+    ]
+  },
+  {
+    "word": "cesta",
+    "prompt": "Zambúllete hasta la cesta y llévala al muelle.",
+    "correction": "Sumérgete con ↓ y toca para salir a la superficie.",
+    "actions": [
+      {
+        "art": "basket",
+        "move": "dive",
+        "recovery": "cesta · Derecha →"
+      },
+      {
+        "art": "dock",
+        "move": "surface",
+        "recovery": "cesta · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "fruta",
+    "prompt": "Atrapa la fruta que cae y llévala al puesto.",
+    "correction": "Solo recogemos fruta. Salta hacia la manzana.",
+    "actions": [
+      {
+        "art": "apple",
+        "move": "jump",
+        "recovery": "fruta · ← Izquierda"
+      },
+      {
+        "art": "table",
+        "move": "deliver",
+        "recovery": "fruta · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "cheese"
+    ]
+  },
+  {
+    "word": "hielo",
+    "prompt": "Toca el hielo, deslízate y frena en la boya.",
+    "correction": "El fuego derrite el hielo. Frena con ↓ junto a la boya.",
+    "actions": [
+      {
+        "art": "ice",
+        "move": "touch",
+        "recovery": "hielo · Derecha →"
+      },
+      {
+        "art": "buoy",
+        "move": "press",
+        "recovery": "hielo · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "fire"
+    ]
+  },
+  {
+    "word": "sur",
+    "prompt": "Traza el rumbo al sur. Reúne S, U y R en orden.",
+    "correction": "Sigue las letras de SUR. La N marca el norte.",
+    "actions": [
+      {
+        "art": "S",
+        "move": "touch",
+        "recovery": "sur · ← Izquierda"
+      },
+      {
+        "art": "U",
+        "move": "jump",
+        "recovery": "sur · ← Izquierda"
+      },
+      {
+        "art": "R",
+        "move": "touch",
+        "recovery": "sur · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "N"
+    ]
+  },
+  {
+    "word": "cueva",
+    "prompt": "Bucea por la entrada de la cueva y sal por el claro.",
+    "correction": "Busca la abertura oscura bajo el agua.",
+    "actions": [
+      {
+        "art": "grotto",
+        "move": "dive",
+        "recovery": "cueva · ← Izquierda"
+      },
+      {
+        "art": "sunrise",
+        "move": "surface",
+        "recovery": "cueva · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "stone"
+    ]
+  },
+  {
+    "word": "negro",
+    "prompt": "Busca el color negro y deja dos huellas de tinta.",
+    "correction": "La tinta violeta no sirve. Busca la tinta negra.",
+    "actions": [
+      {
+        "art": "ink",
+        "move": "dip",
+        "recovery": "negro · Derecha →"
+      },
+      {
+        "art": "paper",
+        "move": "dip",
+        "recovery": "negro · ← Izquierda"
+      },
+      {
+        "art": "paper",
+        "move": "dip",
+        "recovery": "negro · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "purple"
+    ]
+  },
+  {
+    "word": "caballo",
+    "prompt": "Monta el caballo de un salto y salta la valla.",
+    "correction": "El buey no galopa. Busca al caballo con crin.",
+    "actions": [
+      {
+        "art": "horse",
+        "move": "jump",
+        "recovery": "caballo · ← Izquierda"
+      },
+      {
+        "art": "rail",
+        "move": "jump",
+        "recovery": "caballo · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "cow"
+    ]
+  },
+  {
+    "word": "pájaro",
+    "prompt": "Frena bajo el pájaro y llévalo a su nido.",
+    "correction": "La mariposa no necesita nido.",
+    "actions": [
+      {
+        "art": "dove",
+        "move": "press",
+        "recovery": "pájaro · Derecha →"
+      },
+      {
+        "art": "nest",
+        "move": "jump",
+        "recovery": "pájaro · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "butterfly"
+    ]
+  },
+  {
+    "word": "flor",
+    "prompt": "Saca la semilla y cultiva una flor junto al agua.",
+    "correction": "Plántala en tierra húmeda y salta a la flor.",
+    "actions": [
+      {
+        "art": "leaves",
+        "move": "press",
+        "recovery": "flor · ← Izquierda"
+      },
+      {
+        "art": "soil",
+        "move": "deliver",
+        "recovery": "flor · Derecha →"
+      },
+      {
+        "art": "flower",
+        "move": "jump",
+        "recovery": "flor · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "playa",
+    "prompt": "Desembarca en la playa de arena y recoge la concha.",
+    "correction": "Evita las piedras. Sigue la arena clara.",
+    "actions": [
+      {
+        "art": "sand",
+        "move": "dip",
+        "recovery": "playa · ← Izquierda"
+      },
+      {
+        "art": "shell",
+        "move": "press",
+        "recovery": "playa · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "stone"
+    ]
+  },
+  {
+    "word": "montaña",
+    "prompt": "Escala la montaña por las dos rocas nevadas.",
+    "correction": "Salta de la roca blanca a la cima.",
+    "actions": [
+      {
+        "art": "snow",
+        "move": "jump",
+        "recovery": "montaña · Derecha →"
+      },
+      {
+        "art": "mount",
+        "move": "jump",
+        "recovery": "montaña · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "el mosquito",
+    "prompt": "El mosquito te sigue. Espántalo y escapa bajo el agua.",
+    "correction": "El mosquito te sigue. Sumérgete después de saltar.",
+    "actions": [
+      {
+        "art": "mosquito",
+        "move": "jump",
+        "recovery": "el mosquito · ← Izquierda"
+      },
+      {
+        "art": "pool",
+        "move": "dive",
+        "recovery": "el mosquito · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "tren",
+    "prompt": "Haz sonar el silbato y sube al tren de la orilla.",
+    "correction": "Tira hacia abajo y salta al vagón.",
+    "actions": [
+      {
+        "art": "whistle",
+        "move": "press",
+        "recovery": "tren · ← Izquierda"
+      },
+      {
+        "art": "engine",
+        "move": "jump",
+        "recovery": "tren · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la bota",
+    "prompt": "Ponte la bota y pisa el último charco de barro.",
+    "correction": "El sombrero no protege los pies. Busca la bota.",
+    "actions": [
+      {
+        "art": "boot",
+        "move": "touch",
+        "recovery": "la bota · Derecha →"
+      },
+      {
+        "art": "mud",
+        "move": "dip",
+        "recovery": "la bota · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "hat"
+    ]
+  }
+]

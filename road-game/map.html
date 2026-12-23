@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Camino · Palabra</title>
+  <link rel="stylesheet" href="./map.css">
+  <script type="module" src="./dist/map.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <span class="brand"><span aria-hidden="true">✦</span> Palabra</span>
+    <h1 id="map-title"></h1>
+    <nav>
+      <button id="chapter-left" type="button"><span aria-hidden="true">‹</span></button>
+      <strong id="chapter-name"></strong>
+      <button id="chapter-right" type="button"><span aria-hidden="true">›</span></button>
+    </nav>
+  </header>
+  <section class="sheet">
+    <canvas id="diagram" width="760" height="560" aria-hidden="true"></canvas>
+    <div id="nodes"></div>
+  </section>
+  <section class="selection">
+    <div id="selected-text" aria-live="polite"></div>
+    <a id="open" hidden></a>
+  </section>
+</main>
+</body>
+</html>

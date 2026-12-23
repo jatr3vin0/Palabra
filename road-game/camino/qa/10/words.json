@@ -1,0 +1,598 @@
+[
+  {
+    "word": "español",
+    "es": "Busca la carta en español. Sube a la balsa al oír la señal y dásela al cartero.",
+    "hint": "La otra carta está en inglés. Busca «hola».",
+    "actions": [
+      {
+        "k": "@hola",
+        "op": "take",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "k": "raft",
+        "op": "board",
+        "x": 15,
+        "y": 2.2
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 43,
+        "y": 2.2
+      }
+    ],
+    "wrong": [
+      "@hello"
+    ]
+  },
+  {
+    "word": "años",
+    "es": "Celebra tres años de viaje. Enciende las tres velas y lleva la tarta al muelle.",
+    "hint": "Cuenta las velas, una por cada año.",
+    "actions": [
+      {
+        "k": "candle",
+        "op": "light",
+        "x": 52,
+        "y": 4
+      },
+      {
+        "k": "candle",
+        "op": "light",
+        "x": 59,
+        "y": 4
+      },
+      {
+        "k": "candle",
+        "op": "light",
+        "x": 66,
+        "y": 4
+      },
+      {
+        "k": "cake",
+        "op": "take",
+        "x": 70,
+        "y": 2.3
+      },
+      {
+        "k": "dock",
+        "op": "serve",
+        "x": 40,
+        "y": 2.2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "dos",
+    "es": "Reúne dos patos en la orilla y salta sobre su nido.",
+    "hint": "El pez se queda en el agua.",
+    "actions": [
+      {
+        "k": "duck",
+        "op": "take",
+        "x": 74,
+        "y": 0
+      },
+      {
+        "k": "duck",
+        "op": "use",
+        "x": 84,
+        "y": 0
+      },
+      {
+        "k": "nest",
+        "op": "land",
+        "x": 93,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "fish"
+    ]
+  },
+  {
+    "word": "miércoles",
+    "es": "Abre la ducha del miércoles y recoge la toalla de arriba.",
+    "hint": "El martes viene antes del miércoles.",
+    "actions": [
+      {
+        "k": "@miércoles",
+        "op": "date",
+        "x": 108,
+        "y": 0
+      },
+      {
+        "k": "linen",
+        "op": "take",
+        "x": 117,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "@martes"
+    ]
+  },
+  {
+    "word": "cinco",
+    "es": "Golpea el cinco y recoge la moneda de la quinta baldosa.",
+    "hint": "Cuenta los dedos de una mano.",
+    "actions": [
+      {
+        "k": "#5",
+        "op": "bump",
+        "x": 122,
+        "y": 0
+      },
+      {
+        "k": "coin",
+        "op": "land",
+        "x": 130,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "#4"
+    ]
+  },
+  {
+    "word": "domingo",
+    "es": "Abre la válvula del domingo de descanso. Sube con el agua hasta la balsa.",
+    "hint": "El sábado no abre el baño. Busca el domingo.",
+    "actions": [
+      {
+        "k": "@domingo",
+        "op": "flood",
+        "x": 13,
+        "y": 0
+      },
+      {
+        "k": "raft",
+        "op": "board",
+        "x": 21,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "@sábado"
+    ]
+  },
+  {
+    "word": "nueve",
+    "es": "Bucea hasta el nueve y toca la boya de nueve rayas.",
+    "hint": "El seis está al revés. Sumérgete con ↓.",
+    "actions": [
+      {
+        "k": "#9",
+        "op": "dive",
+        "x": 51,
+        "y": 0
+      },
+      {
+        "k": "buoy",
+        "op": "use",
+        "x": 66,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "#6"
+    ]
+  },
+  {
+    "word": "hora",
+    "es": "Espera la hora en el reloj y abre la compuerta al sonar.",
+    "hint": "La aguja debe pasar por la zona dorada.",
+    "actions": [
+      {
+        "k": "clock",
+        "op": "clock",
+        "x": 73,
+        "y": 3
+      },
+      {
+        "k": "valve",
+        "op": "drain",
+        "x": 84,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "hace frío",
+    "es": "Hace frío. Recoge la bufanda, patina y frena en la estufa.",
+    "hint": "La gorra no cubre el cuello.",
+    "actions": [
+      {
+        "k": "scarf",
+        "op": "take",
+        "x": 90,
+        "y": 0
+      },
+      {
+        "k": "ice",
+        "op": "freeze",
+        "x": 101,
+        "y": 0
+      },
+      {
+        "k": "fire",
+        "op": "stop",
+        "x": 115,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "hat"
+    ]
+  },
+  {
+    "word": "doce",
+    "es": "Ajusta las doce en el reloj y llega a la campana.",
+    "hint": "Busca el doce, justo después del once.",
+    "actions": [
+      {
+        "k": "#12",
+        "op": "bump",
+        "x": 121,
+        "y": 0
+      },
+      {
+        "k": "bell",
+        "op": "bounce",
+        "x": 128,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "#11"
+    ]
+  },
+  {
+    "word": "marzo",
+    "es": "Abre el canal de marzo y nada por debajo de la rejilla.",
+    "hint": "Mayo abre otro canal. Busca marzo.",
+    "actions": [
+      {
+        "k": "@marzo",
+        "op": "flood",
+        "x": 8,
+        "y": 0
+      },
+      {
+        "k": "tunnel",
+        "op": "dive",
+        "x": 24,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "@mayo"
+    ]
+  },
+  {
+    "word": "llueve",
+    "es": "Cuando llueve, recoge una gota bajo el agua y sal a respirar.",
+    "hint": "Baja con ↓ y vuelve a la superficie con ↑.",
+    "actions": [
+      {
+        "k": "water",
+        "op": "dive",
+        "x": 36,
+        "y": 0
+      },
+      {
+        "k": "cloud",
+        "op": "air",
+        "x": 51,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "viejo",
+    "es": "Recupera el cántaro viejo. Muéstralo en la primera burbuja y llévalo al anciano.",
+    "hint": "La jarra brillante es nueva. Busca las grietas.",
+    "actions": [
+      {
+        "k": "pot",
+        "op": "dive",
+        "x": 65,
+        "y": 0
+      },
+      {
+        "k": "buoy",
+        "op": "air",
+        "x": 50,
+        "y": 4
+      },
+      {
+        "k": "neighbor",
+        "op": "air",
+        "x": 83,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "jar"
+    ]
+  },
+  {
+    "word": "frío",
+    "es": "Atrapa el copo frío en el fondo y congela la salida.",
+    "hint": "El sol calienta. Busca el copo.",
+    "actions": [
+      {
+        "k": "snow",
+        "op": "dive",
+        "x": 91,
+        "y": 0
+      },
+      {
+        "k": "ice",
+        "op": "drain",
+        "x": 103,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "sunset"
+    ]
+  },
+  {
+    "word": "quince",
+    "es": "Da un salto bajo el quince para soltar la escalera.",
+    "hint": "No confundas el quince y el cincuenta.",
+    "actions": [
+      {
+        "k": "#15",
+        "op": "bump",
+        "x": 112,
+        "y": 0
+      },
+      {
+        "k": "steps",
+        "op": "land",
+        "x": 121,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "#50"
+    ]
+  },
+  {
+    "word": "julio",
+    "es": "Abre los baños de julio y rodea la fuente en las balsas.",
+    "hint": "Junio todavía es temprano.",
+    "actions": [
+      {
+        "k": "@julio",
+        "op": "flood",
+        "x": 14,
+        "y": 0
+      },
+      {
+        "k": "raft",
+        "op": "board",
+        "x": 20,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "@junio"
+    ]
+  },
+  {
+    "word": "mojado",
+    "es": "Saca el paño mojado del fondo, enjuágalo en la fuente y cuélgalo al sol.",
+    "hint": "El paño del tendedero ya está seco.",
+    "actions": [
+      {
+        "k": "linen",
+        "op": "dive",
+        "x": 61,
+        "y": 0
+      },
+      {
+        "k": "fountain",
+        "op": "air",
+        "x": 36,
+        "y": 3
+      },
+      {
+        "k": "redLine",
+        "op": "serve",
+        "x": 75,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "linen"
+    ]
+  },
+  {
+    "word": "verano",
+    "es": "Elige la puerta de verano y deja que el chorro te lleve al jardín.",
+    "hint": "La nieve bloquea la salida.",
+    "actions": [
+      {
+        "k": "sunGate",
+        "op": "thaw",
+        "x": 88,
+        "y": 3
+      },
+      {
+        "k": "fountain",
+        "op": "spout",
+        "x": 99,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "snow"
+    ]
+  },
+  {
+    "word": "tiempo",
+    "es": "Deja pasar el tiempo a la sombra y vacía el estanque al atardecer.",
+    "hint": "Descansa bajo la palmera.",
+    "actions": [
+      {
+        "k": "palm",
+        "op": "wait",
+        "x": 108,
+        "y": 6
+      },
+      {
+        "k": "valve",
+        "op": "drain",
+        "x": 117,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "diecinueve",
+    "es": "Golpea el diecinueve y salta el último chorro.",
+    "hint": "El diecinueve está entre el dieciocho y el veinte.",
+    "actions": [
+      {
+        "k": "#19",
+        "op": "bump",
+        "x": 125,
+        "y": 0
+      },
+      {
+        "k": "gust",
+        "op": "bounce",
+        "x": 133,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "#20"
+    ]
+  },
+  {
+    "word": "octubre",
+    "es": "Abre el riego de octubre y lleva la hoja caída a la superficie.",
+    "hint": "Septiembre abre el canal vecino.",
+    "actions": [
+      {
+        "k": "@octubre",
+        "op": "flood",
+        "x": 10,
+        "y": 0
+      },
+      {
+        "k": "leaves",
+        "op": "dive",
+        "x": 22,
+        "y": 0
+      },
+      {
+        "k": "buoy",
+        "op": "air",
+        "x": 33,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "@septiembre"
+    ]
+  },
+  {
+    "word": "quién",
+    "es": "¿Quién cuida las ovejas? Saluda al pastor del embarcadero.",
+    "hint": "El rey lleva corona. Busca el cayado.",
+    "actions": [
+      {
+        "k": "shepherd",
+        "op": "use",
+        "x": 49,
+        "y": 3
+      },
+      {
+        "k": "sheep",
+        "op": "use",
+        "x": 60,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "king"
+    ]
+  },
+  {
+    "word": "hay",
+    "es": "¿Hay un cofre bajo el muelle? Baja, ábrelo y sal a la otra orilla.",
+    "hint": "Busca el cofre bajo la balsa.",
+    "actions": [
+      {
+        "k": "chest",
+        "op": "dive",
+        "x": 75,
+        "y": 0
+      },
+      {
+        "k": "dock",
+        "op": "air",
+        "x": 87,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "me gusta",
+    "es": "Di «me gusta» con una flor. Elige la rosa o el girasol y llévaselo al guía.",
+    "hint": "Puedes elegir cualquiera de las dos flores.",
+    "actions": [
+      {
+        "k": "flower",
+        "op": "either",
+        "x": 94,
+        "y": 3
+      },
+      {
+        "k": "wave",
+        "op": "serve",
+        "x": 110,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "ora",
+    "es": "Ora en la terraza. Vacía el estanque o nada a la puerta de arriba. Arrodíllate.",
+    "hint": "Descansa en la terraza al otro lado de la puerta.",
+    "actions": [
+      {
+        "k": "valve",
+        "op": "route",
+        "x": 115,
+        "y": 3
+      },
+      {
+        "k": "door",
+        "op": "exit",
+        "x": 124,
+        "y": 0
+      },
+      {
+        "k": "chapel",
+        "op": "wait",
+        "x": 136,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  }
+]

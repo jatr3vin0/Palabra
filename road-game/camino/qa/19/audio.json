@@ -1,0 +1,194 @@
+[
+  {
+    "target": "compro",
+    "text": "Compro un imán. Recógelo",
+    "lang": "es-ES",
+    "request": 1797563247662,
+    "start": 1797563247742,
+    "end": 1797563250415
+  },
+  {
+    "target": "ropa",
+    "text": "Elige la ropa de trabajo",
+    "lang": "es-ES",
+    "request": 1797563250818,
+    "start": 1797563250916,
+    "end": 1797563252976
+  },
+  {
+    "target": "cerrar",
+    "text": "Para cerrar toma la llave cuadrada",
+    "lang": "es-ES",
+    "request": 1797563253374,
+    "start": 1797563253454,
+    "end": 1797563256067
+  },
+  {
+    "target": "comprar",
+    "text": "Para comprar elige tres monedas",
+    "lang": "es-ES",
+    "request": 1797563256458,
+    "start": 1797563256508,
+    "end": 1797563259053
+  },
+  {
+    "target": "bajar",
+    "text": "Para bajar salta a la roca",
+    "lang": "es-ES",
+    "request": 1797563259445,
+    "start": 1797563259526,
+    "end": 1797563261785
+  },
+  {
+    "target": "púrpura",
+    "text": "Para crear púrpura toma rojo",
+    "lang": "es-ES",
+    "request": 1797563262181,
+    "start": 1797563262256,
+    "end": 1797563264623
+  },
+  {
+    "target": "pantalón",
+    "text": "Ponte el pantalón grueso",
+    "lang": "es-ES",
+    "request": 1797563265058,
+    "start": 1797563265112,
+    "end": 1797563267192
+  },
+  {
+    "target": "esto",
+    "text": "¿Qué es esto? Tira de la tela",
+    "lang": "es-ES",
+    "request": 1797563267613,
+    "start": 1797563267665,
+    "end": 1797563270290
+  },
+  {
+    "target": "mirar",
+    "text": "Para mirar enciende la lámpara",
+    "lang": "es-ES",
+    "request": 1797563270853,
+    "start": 1797563270912,
+    "end": 1797563273128
+  },
+  {
+    "target": "se levanta",
+    "text": "Gira la rueda. Se levanta el tramo",
+    "lang": "es-ES",
+    "request": 1797563273545,
+    "start": 1797563273617,
+    "end": 1797563276621
+  },
+  {
+    "target": "primero",
+    "text": "Primero abre la ventana",
+    "lang": "es-ES",
+    "request": 1797563277037,
+    "start": 1797563277105,
+    "end": 1797563278886
+  },
+  {
+    "target": "me visto",
+    "text": "Me visto con el abrigo",
+    "lang": "es-ES",
+    "request": 1797563279309,
+    "start": 1797563279373,
+    "end": 1797563281089
+  },
+  {
+    "target": "tenemos",
+    "text": "Tenemos un regalo. Tómalo",
+    "lang": "es-ES",
+    "request": 1797563281526,
+    "start": 1797563281612,
+    "end": 1797563284169
+  },
+  {
+    "target": "abrir",
+    "text": "Para abrir mueve la palanca",
+    "lang": "es-ES",
+    "request": 1797563284559,
+    "start": 1797563284625,
+    "end": 1797563286677
+  },
+  {
+    "target": "brazo",
+    "text": "Levanta el brazo. Libera al primero",
+    "lang": "es-ES",
+    "request": 1797563287091,
+    "start": 1797563287163,
+    "end": 1797563290132
+  },
+  {
+    "target": "corazón",
+    "text": "Toma el corazón",
+    "lang": "es-ES",
+    "request": 1797563290548,
+    "start": 1797563290637,
+    "end": 1797563292178
+  },
+  {
+    "target": "llamar",
+    "text": "Para llamar salta bajo la campana",
+    "lang": "es-ES",
+    "request": 1797563292589,
+    "start": 1797563292637,
+    "end": 1797563295207
+  },
+  {
+    "target": "te duele",
+    "text": "¿Te duele? Toma la venda",
+    "lang": "es-ES",
+    "request": 1797563295631,
+    "start": 1797563295689,
+    "end": 1797563297977
+  },
+  {
+    "target": "abuela",
+    "text": "Toma el bastón de la abuela",
+    "lang": "es-ES",
+    "request": 1797563298422,
+    "start": 1797563298482,
+    "end": 1797563300574
+  },
+  {
+    "target": "respuesta",
+    "text": "Recoge la respuesta",
+    "lang": "es-ES",
+    "request": 1797563300990,
+    "start": 1797563301050,
+    "end": 1797563302899
+  },
+  {
+    "target": "vecino",
+    "text": "Espera al vecino",
+    "lang": "es-ES",
+    "request": 1797563303308,
+    "start": 1797563303364,
+    "end": 1797563304876
+  },
+  {
+    "target": "tus",
+    "text": "Busca tus maletas",
+    "lang": "es-ES",
+    "request": 1797563305296,
+    "start": 1797563305356,
+    "end": 1797563307061
+  },
+  {
+    "target": "sueño",
+    "text": "Tiene sueño. Pasa en verde",
+    "lang": "es-ES",
+    "request": 1797563307462,
+    "start": 1797563307618,
+    "end": 1797563310460
+  },
+  {
+    "target": "humilde",
+    "text": "Elige el pan humilde",
+    "lang": "es-ES",
+    "request": 1797563310854,
+    "start": 1797563310910,
+    "end": 1797563312766
+  }
+]

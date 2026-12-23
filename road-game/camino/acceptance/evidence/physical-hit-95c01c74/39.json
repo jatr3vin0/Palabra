@@ -1,0 +1,25 @@
+{
+  "game": 39,
+  "build": "95c01c748a1935df5ee5b4779be733ff0754e132f25d78c8a3b4980bc1ab0e97",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 4
+    },
+    "before": {
+      "lives": 5,
+      "shield": 0,
+      "deaths": 0,
+      "time": 10.92500000000002,
+      "tip": "Derecha · Esquiva la roca y busca el tesoro."
+    },
+    "after": {
+      "lives": 4,
+      "shield": 0,
+      "deaths": 1,
+      "time": 10.933333333333353,
+      "tip": "Derecha · Esquiva la roca y busca el tesoro."
+    }
+  },
+  "passed": true
+}

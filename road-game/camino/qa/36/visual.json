@@ -1,0 +1,909 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "convencer",
+      "art": "map",
+      "voice": "★ +6 · convencer · 1/24 Recto · Para convencer al guía toma el mapa · Acción\nto convince",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para convencer al guía toma el mapa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "convencer",
+      "art": "dove",
+      "voice": "★ +6 · convencer · 1/24 Recto · Envíalo con la paloma\nto convince",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para convencer al guía toma el mapa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "la culpa",
+      "art": "dragon",
+      "voice": "la culpa · 2/24 Recto · Deja la culpa atrás. Huye del dragón",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Deja la culpa atrás. Huye del dragón"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "la culpa",
+      "art": "log",
+      "voice": "la culpa · 2/24 Recto · Salta el tronco",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Deja la culpa atrás. Huye del dragón"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "la culpa",
+      "art": "lamp",
+      "voice": "la culpa · 2/24 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Deja la culpa atrás. Huye del dragón"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "el discernimiento",
+      "art": "sealed",
+      "voice": "el discernimiento · 3/24 Recto · Usa el discernimiento. Hoja sellada · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Usa el discernimiento. Hoja sellada · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "el discernimiento",
+      "art": "stamp",
+      "voice": "el discernimiento · 3/24 Recto · Pon otro sello · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Usa el discernimiento. Hoja sellada · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "el discernimiento",
+      "art": "castle",
+      "voice": "el discernimiento · 3/24 Recto · Entrega en la torre",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Usa el discernimiento. Hoja sellada · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "contradecir",
+      "art": "firefly",
+      "voice": "contradecir · 4/24 Recto · Para contradecir al guía busca luz · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Para contradecir al guía busca luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "contradecir",
+      "art": "darkLamp",
+      "voice": "contradecir · 4/24 Recto · Enciende la lámpara · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Para contradecir al guía busca luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "el arrepentimiento",
+      "art": "balloon",
+      "voice": "★ +6 · el arrepentimiento · 5/24 Recto · Muestra arrepentimiento. Libera al niño · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "el arrepentimiento. Muestra arrepentimiento. Libera al niño · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "el arrepentimiento",
+      "art": "balloon",
+      "voice": "★ +6 · el arrepentimiento · 5/24 Recto · Baja el otro globo · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "el arrepentimiento. Muestra arrepentimiento. Libera al niño · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "la fidelidad",
+      "art": "bandage",
+      "voice": "la fidelidad · 6/24 Recto · Demuestra tu fidelidad. Venda · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "la fidelidad. Demuestra tu fidelidad. Venda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "la fidelidad",
+      "art": "spring",
+      "voice": "la fidelidad · 6/24 Recto · Salta en el resorte",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "la fidelidad. Demuestra tu fidelidad. Venda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "la fidelidad",
+      "art": "hospital",
+      "voice": "la fidelidad · 6/24 Recto · Llévala al hospital",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "la fidelidad. Demuestra tu fidelidad. Venda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "el pecado",
+      "art": "snake",
+      "voice": "el pecado · 7/24 Recto · Huye del pecado. Evita el tesoro",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Huye del pecado. Evita el tesoro"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "el pecado",
+      "art": "crate",
+      "voice": "el pecado · 7/24 Recto · Salta la caja",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Huye del pecado. Evita el tesoro"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "el pecado",
+      "art": "lamp",
+      "voice": "el pecado · 7/24 Recto · Busca la luz · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Huye del pecado. Evita el tesoro"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "la injusticia",
+      "art": "statue",
+      "voice": "la injusticia · 8/24 Recto · Corrige la injusticia. Empuja la estatua · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Corrige la injusticia. Empuja la estatua · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "la injusticia",
+      "art": "pad",
+      "voice": "la injusticia · 8/24 Recto · Sigue hasta la placa",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Corrige la injusticia. Empuja la estatua · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "el castigo",
+      "art": "bigKey",
+      "voice": "el castigo · 9/24 Recto · Termina el castigo. Llave grande · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Termina el castigo. Llave grande · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "el castigo",
+      "art": "stairs",
+      "voice": "el castigo · 9/24 Recto · Salta la escalera",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Termina el castigo. Llave grande · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "el castigo",
+      "art": "lock",
+      "voice": "el castigo · 9/24 Recto · Abre el candado",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Termina el castigo. Llave grande · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "por consiguiente",
+      "art": "mail",
+      "voice": "★ +6 · por consiguiente · 10/24 Recto · Cayó el puente. Por consiguiente avisa · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Cayó el puente. Por consiguiente avisa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "por consiguiente",
+      "art": "dove",
+      "voice": "★ +6 · por consiguiente · 10/24 Recto · Envía la carta con la paloma",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Cayó el puente. Por consiguiente avisa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "advertir",
+      "art": "bell",
+      "voice": "advertir · 11/24 Recto · Para advertir del peligro salta a la campana",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Para advertir del peligro salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "advertir",
+      "art": "bell",
+      "voice": "advertir · 11/24 Recto · Salta a la otra",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Para advertir del peligro salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "la envidia",
+      "art": "lion",
+      "voice": "la envidia · 12/24 Recto · La envidia despierta al león. Corre",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "La envidia despierta al león. Corre"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "la envidia",
+      "art": "sack",
+      "voice": "la envidia · 12/24 Recto · Salta el saco",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "La envidia despierta al león. Corre"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "la envidia",
+      "art": "pine",
+      "voice": "la envidia · 12/24 Recto · Busca el pino",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "La envidia despierta al león. Corre"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "el pobre",
+      "art": "water",
+      "voice": "el pobre · 13/24 Recto · Agua para el pobre · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Agua para el pobre · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "el pobre",
+      "art": "injured",
+      "voice": "el pobre · 13/24 Recto · Cura al herido · Mantén Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Agua para el pobre · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "el gobierno",
+      "art": "guard",
+      "voice": "el gobierno · 14/24 Recto · Sigue al guardia del gobierno",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Sigue al guardia del gobierno"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "el gobierno",
+      "art": "stone",
+      "voice": "el gobierno · 14/24 Recto · Salta la piedra",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Sigue al guardia del gobierno"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "el gobierno",
+      "art": "rail",
+      "voice": "el gobierno · 14/24 Recto · Salta la vía",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Sigue al guardia del gobierno"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "el huérfano",
+      "art": "bread",
+      "voice": "★ +6 · el huérfano · 15/24 Recto · Pan para el huérfano · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Pan para el huérfano · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "el huérfano",
+      "art": "child",
+      "voice": "★ +6 · el huérfano · 15/24 Recto · Dáselo al niño",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Pan para el huérfano · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "el huérfano",
+      "art": "mother",
+      "voice": "★ +6 · el huérfano · 15/24 Recto · Comparte con la madre",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Pan para el huérfano · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "oprimir",
+      "art": "crate",
+      "voice": "oprimir · 16/24 Recto · Para oprimir la placa empuja la caja · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para oprimir la placa empuja la caja · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "oprimir",
+      "art": "pad",
+      "voice": "oprimir · 16/24 Recto · Llévala al centro",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para oprimir la placa empuja la caja · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "consolar",
+      "art": "balloon",
+      "voice": "consolar · 17/24 Recto · Para consolar al niño baja el globo · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Para consolar al niño baja el globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "consolar",
+      "art": "balloon",
+      "voice": "consolar · 17/24 Recto · Baja el segundo · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Para consolar al niño baja el globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "la lealtad",
+      "art": "medicine",
+      "voice": "la lealtad · 18/24 Recto · Muestra lealtad. Medicina · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "la lealtad. Muestra lealtad. Medicina · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "la lealtad",
+      "art": "bridge",
+      "voice": "la lealtad · 18/24 Recto · Salta en el puente",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "la lealtad. Muestra lealtad. Medicina · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "la lealtad",
+      "art": "hospital",
+      "voice": "la lealtad · 18/24 Recto · Entrega en la clínica",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "la lealtad. Muestra lealtad. Medicina · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "el rencor",
+      "art": "maul",
+      "voice": "el rencor · 19/24 Recto · Deja atrás el rencor. Huye del gigante",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Deja atrás el rencor. Huye del gigante"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "el rencor",
+      "art": "wagon",
+      "voice": "el rencor · 19/24 Recto · Salta el carro",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Deja atrás el rencor. Huye del gigante"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "el rencor",
+      "art": "tunnel",
+      "voice": "el rencor · 19/24 Recto · Entra al túnel",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Deja atrás el rencor. Huye del gigante"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "la serenidad",
+      "art": "chair",
+      "voice": "★ +6 · la serenidad · 20/24 Recto · Busca serenidad. Descansa · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "la serenidad. Busca serenidad. Descansa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "la serenidad",
+      "art": "sunset",
+      "voice": "★ +6 · la serenidad · 20/24 Recto · Contempla el ocaso",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "la serenidad. Busca serenidad. Descansa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "a propósito",
+      "art": "firefly",
+      "voice": "a propósito · 21/24 Recto · Apagaron la luz a propósito. Luciérnaga · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Apagaron la luz a propósito. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "a propósito",
+      "art": "darkLamp",
+      "voice": "a propósito · 21/24 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Apagaron la luz a propósito. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "puesto que",
+      "art": "mail",
+      "voice": "puesto que · 22/24 Recto · Puesto que falta el sello toma la carta · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Puesto que falta el sello toma la carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "puesto que",
+      "art": "stamp",
+      "voice": "puesto que · 22/24 Recto · Séllala · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Puesto que falta el sello toma la carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "puesto que",
+      "art": "castle",
+      "voice": "puesto que · 22/24 Recto · Entrega en la torre",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Puesto que falta el sello toma la carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "la voluntad",
+      "art": "paper",
+      "voice": "la voluntad · 23/24 Recto · Expresa tu voluntad por escrito · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "la voluntad. Expresa tu voluntad por escrito · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "la voluntad",
+      "art": "dove",
+      "voice": "la voluntad · 23/24 Recto · Envíala con la paloma",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "la voluntad. Expresa tu voluntad por escrito · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "el misterio",
+      "art": "lamp",
+      "voice": "el misterio · 24/24 Recto · Resuelve el misterio. Farol · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Resuelve el misterio. Farol · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "el misterio",
+      "art": "steps",
+      "voice": "el misterio · 24/24 Recto · Salta los escalones",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Resuelve el misterio. Farol · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "el misterio",
+      "art": "arch",
+      "voice": "el misterio · 24/24 Recto · Cruza el arco",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Resuelve el misterio. Farol · Acción"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Para convencer al guía toma el mapa · Acción"
+    ],
+    [
+      1,
+      "es-ES",
+      "Deja la culpa atrás. Huye del dragón"
+    ],
+    [
+      2,
+      "es-ES",
+      "Usa el discernimiento. Hoja sellada · Acción"
+    ],
+    [
+      3,
+      "es-ES",
+      "Para contradecir al guía busca luz · Acción"
+    ],
+    [
+      4,
+      "es-ES",
+      "el arrepentimiento. Muestra arrepentimiento. Libera al niño · Acción"
+    ],
+    [
+      5,
+      "es-ES",
+      "la fidelidad. Demuestra tu fidelidad. Venda · Acción"
+    ],
+    [
+      6,
+      "es-ES",
+      "Huye del pecado. Evita el tesoro"
+    ],
+    [
+      7,
+      "es-ES",
+      "Corrige la injusticia. Empuja la estatua · Acción"
+    ],
+    [
+      8,
+      "es-ES",
+      "Termina el castigo. Llave grande · Acción"
+    ],
+    [
+      9,
+      "es-ES",
+      "Cayó el puente. Por consiguiente avisa · Acción"
+    ],
+    [
+      10,
+      "es-ES",
+      "Para advertir del peligro salta a la campana"
+    ],
+    [
+      11,
+      "es-ES",
+      "La envidia despierta al león. Corre"
+    ],
+    [
+      12,
+      "es-ES",
+      "Agua para el pobre · Acción"
+    ],
+    [
+      13,
+      "es-ES",
+      "Sigue al guardia del gobierno"
+    ],
+    [
+      14,
+      "es-ES",
+      "Pan para el huérfano · Acción"
+    ],
+    [
+      15,
+      "es-ES",
+      "Para oprimir la placa empuja la caja · Acción"
+    ],
+    [
+      16,
+      "es-ES",
+      "Para consolar al niño baja el globo · Acción"
+    ],
+    [
+      17,
+      "es-ES",
+      "la lealtad. Muestra lealtad. Medicina · Acción"
+    ],
+    [
+      18,
+      "es-ES",
+      "Deja atrás el rencor. Huye del gigante"
+    ],
+    [
+      19,
+      "es-ES",
+      "la serenidad. Busca serenidad. Descansa · Acción"
+    ],
+    [
+      20,
+      "es-ES",
+      "Apagaron la luz a propósito. Luciérnaga · Acción"
+    ],
+    [
+      21,
+      "es-ES",
+      "Puesto que falta el sello toma la carta · Acción"
+    ],
+    [
+      22,
+      "es-ES",
+      "la voluntad. Expresa tu voluntad por escrito · Acción"
+    ],
+    [
+      23,
+      "es-ES",
+      "Resuelve el misterio. Farol · Acción"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 210
+}

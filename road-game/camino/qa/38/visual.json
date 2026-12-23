@@ -1,0 +1,935 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "la paradoja",
+      "art": "sealed",
+      "voice": "★ +6 · la paradoja · 1/24 Recto · La paradoja está en la hoja sellada · Acción\nthe paradox",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "La paradoja está en la hoja sellada · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "la paradoja",
+      "art": "dove",
+      "voice": "★ +6 · la paradoja · 1/24 Recto · Envíala con la paloma\nthe paradox",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "La paradoja está en la hoja sellada · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "de repente",
+      "art": "bell",
+      "voice": "de repente · 2/24 Recto · De repente suena la campana. Salta",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "De repente suena la campana. Salta"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "de repente",
+      "art": "neighbor",
+      "voice": "de repente · 2/24 Recto · Busca al vecino",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "De repente suena la campana. Salta"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "el vicio",
+      "art": "snake",
+      "voice": "el vicio · 3/24 Recto · Huye del vicio. Evita el cofre",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Huye del vicio. Evita el cofre"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "el vicio",
+      "art": "crate",
+      "voice": "el vicio · 3/24 Recto · Salta la caja",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Huye del vicio. Evita el cofre"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "el vicio",
+      "art": "flower",
+      "voice": "el vicio · 3/24 Recto · Busca la flor",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Huye del vicio. Evita el cofre"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "la perseverancia",
+      "art": "spring",
+      "voice": "la perseverancia · 4/24 Recto · Salta con perseverancia en el resorte",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "la perseverancia. Salta con perseverancia en el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "la perseverancia",
+      "art": "spring",
+      "voice": "la perseverancia · 4/24 Recto · Salta otra vez",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "la perseverancia. Salta con perseverancia en el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "la perseverancia",
+      "art": "flag",
+      "voice": "la perseverancia · 4/24 Recto · Alcanza la bandera",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "la perseverancia. Salta con perseverancia en el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "en vano",
+      "art": "statue",
+      "voice": "★ +6 · en vano · 5/24 Recto · No empujes en vano. Estatua · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "No empujes en vano. Estatua · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "en vano",
+      "art": "pad",
+      "voice": "★ +6 · en vano · 5/24 Recto · Empuja hasta la placa",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "No empujes en vano. Estatua · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "a solas",
+      "art": "pine",
+      "voice": "a solas · 6/24 Recto · Descansa a solas bajo el pino · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Descansa a solas bajo el pino · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "a solas",
+      "art": "sunset",
+      "voice": "a solas · 6/24 Recto · Mira el ocaso",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Descansa a solas bajo el pino · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "el sendero",
+      "art": "stone",
+      "voice": "el sendero · 7/24 Recto · Sigue el sendero. Salta a la piedra",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Sigue el sendero. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "el sendero",
+      "art": "flower",
+      "voice": "el sendero · 7/24 Recto · Salta a la flor",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Sigue el sendero. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "el sendero",
+      "art": "apple",
+      "voice": "el sendero · 7/24 Recto · Recoge la manzana",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Sigue el sendero. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "el cántico",
+      "art": "bell",
+      "voice": "el cántico · 8/24 Recto · Inicia el cántico. Salta a la campana",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Inicia el cántico. Salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "el cántico",
+      "art": "bell",
+      "voice": "el cántico · 8/24 Recto · Salta a la segunda",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Inicia el cántico. Salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "la profecía",
+      "art": "firefly",
+      "voice": "la profecía · 9/24 Recto · Ilumina la profecía. Luciérnaga · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Ilumina la profecía. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "la profecía",
+      "art": "darkLamp",
+      "voice": "la profecía · 9/24 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Ilumina la profecía. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "la profecía",
+      "art": "stone",
+      "voice": "la profecía · 9/24 Recto · Lee la piedra",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Ilumina la profecía. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "matizar",
+      "art": "paper",
+      "voice": "★ +6 · matizar · 10/24 Recto · Para matizar el dibujo toma papel · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Para matizar el dibujo toma papel · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "matizar",
+      "art": "ink",
+      "voice": "★ +6 · matizar · 10/24 Recto · Añade tinta · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Para matizar el dibujo toma papel · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "matizar",
+      "art": "stamp",
+      "voice": "★ +6 · matizar · 10/24 Recto · Pon el sello",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Para matizar el dibujo toma papel · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "desistir",
+      "art": "signal",
+      "voice": "desistir · 11/24 Recto · Sin desistir espera el verde",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Sin desistir espera el verde"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "desistir",
+      "art": "bridge",
+      "voice": "desistir · 11/24 Recto · Cruza el puente",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Sin desistir espera el verde"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "desistir",
+      "art": "flag",
+      "voice": "desistir · 11/24 Recto · Busca la bandera",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Sin desistir espera el verde"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "el abismo",
+      "art": "rock",
+      "voice": "el abismo · 12/24 Recto · Cruza el abismo. Salta a la roca",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Cruza el abismo. Salta a la roca"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "el abismo",
+      "art": "stone",
+      "voice": "el abismo · 12/24 Recto · Salta a la piedra",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Cruza el abismo. Salta a la roca"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "el abismo",
+      "art": "island",
+      "voice": "el abismo · 12/24 Recto · Salta a la isla",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Cruza el abismo. Salta a la roca"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "ponderar",
+      "art": "crate",
+      "voice": "ponderar · 13/24 Recto · Para ponderar la carga empuja la caja · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para ponderar la carga empuja la caja · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "ponderar",
+      "art": "pad",
+      "voice": "ponderar · 13/24 Recto · Sigue hasta la placa",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para ponderar la carga empuja la caja · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "enaltecer",
+      "art": "crown",
+      "voice": "enaltecer · 14/24 Recto · Para enaltecer al rey toma la corona · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para enaltecer al rey toma la corona · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "enaltecer",
+      "art": "steps",
+      "voice": "enaltecer · 14/24 Recto · Salta los escalones",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para enaltecer al rey toma la corona · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "enaltecer",
+      "art": "flag",
+      "voice": "enaltecer · 14/24 Recto · Alza la bandera",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para enaltecer al rey toma la corona · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "cavilar",
+      "art": "mail",
+      "voice": "★ +6 · cavilar · 15/24 Recto · Tras cavilar toma la carta · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Tras cavilar toma la carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "cavilar",
+      "art": "dove",
+      "voice": "★ +6 · cavilar · 15/24 Recto · Elige la paloma",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Tras cavilar toma la carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "pregonar",
+      "art": "bell",
+      "voice": "pregonar · 16/24 Recto · Para pregonar salta a la campana",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para pregonar salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "pregonar",
+      "art": "signal",
+      "voice": "pregonar · 16/24 Recto · Activa la señal · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para pregonar salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "la sensatez",
+      "art": "chair",
+      "voice": "la sensatez · 17/24 Recto · Actúa con sensatez. Descansa · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "la sensatez. Actúa con sensatez. Descansa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "la sensatez",
+      "art": "sunset",
+      "voice": "la sensatez · 17/24 Recto · Contempla el ocaso",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "la sensatez. Actúa con sensatez. Descansa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "la soberbia",
+      "art": "maul",
+      "voice": "la soberbia · 18/24 Recto · Huye de la soberbia del gigante",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Huye de la soberbia del gigante"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "la soberbia",
+      "art": "wagon",
+      "voice": "la soberbia · 18/24 Recto · Salta el carro",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Huye de la soberbia del gigante"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "la soberbia",
+      "art": "arch",
+      "voice": "la soberbia · 18/24 Recto · Cruza el arco sin saltar",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Huye de la soberbia del gigante"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "la rectitud",
+      "art": "chain",
+      "voice": "la rectitud · 19/24 Recto · Sigue con rectitud. Salta a la cadena",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "la rectitud. Sigue con rectitud. Salta a la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "la rectitud",
+      "art": "flag",
+      "voice": "la rectitud · 19/24 Recto · Llega a la bandera",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "la rectitud. Sigue con rectitud. Salta a la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "el sosiego",
+      "art": "chair",
+      "voice": "★ +6 · el sosiego · 20/24 Recto · Busca el sosiego. Descansa · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Busca el sosiego. Descansa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "el sosiego",
+      "art": "signal",
+      "voice": "★ +6 · el sosiego · 20/24 Recto · Espera la luz verde",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Busca el sosiego. Descansa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "el sosiego",
+      "art": "flower",
+      "voice": "★ +6 · el sosiego · 20/24 Recto · Ve a la flor",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Busca el sosiego. Descansa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "la codicia",
+      "art": "magnet",
+      "voice": "la codicia · 21/24 Recto · La codicia atrae monedas. Imán · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "La codicia atrae monedas. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "la codicia",
+      "art": "coin",
+      "voice": "la codicia · 21/24 Recto · Busca la moneda",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "La codicia atrae monedas. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "la codicia",
+      "art": "chest",
+      "voice": "la codicia · 21/24 Recto · Abre el cofre · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "La codicia atrae monedas. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "lista",
+      "art": "firefly",
+      "voice": "lista · 22/24 Recto · Para leer la lista toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para leer la lista toma la luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "lista",
+      "art": "lamp",
+      "voice": "lista · 22/24 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para leer la lista toma la luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "lista",
+      "art": "paper",
+      "voice": "lista · 22/24 Recto · Lee la hoja",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para leer la lista toma la luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "revista",
+      "art": "book",
+      "voice": "revista · 23/24 Recto · Toma la revista · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toma la revista · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "revista",
+      "art": "stamp",
+      "voice": "revista · 23/24 Recto · Pon el sello · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toma la revista · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "revista",
+      "art": "slot",
+      "voice": "revista · 23/24 Recto · Entrega en el buzón",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toma la revista · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "mono",
+      "art": "apple",
+      "voice": "mono · 24/24 Recto · Manzana para el mono · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Manzana para el mono · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "mono",
+      "art": "monkey",
+      "voice": "mono · 24/24 Recto · Rebota sobre el mono",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Manzana para el mono · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "mono",
+      "art": "scope",
+      "voice": "mono · 24/24 Recto · Busca el mirador",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Manzana para el mono · Acción"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "La paradoja está en la hoja sellada · Acción"
+    ],
+    [
+      1,
+      "es-ES",
+      "De repente suena la campana. Salta"
+    ],
+    [
+      2,
+      "es-ES",
+      "Huye del vicio. Evita el cofre"
+    ],
+    [
+      3,
+      "es-ES",
+      "la perseverancia. Salta con perseverancia en el resorte"
+    ],
+    [
+      4,
+      "es-ES",
+      "No empujes en vano. Estatua · Acción"
+    ],
+    [
+      5,
+      "es-ES",
+      "Descansa a solas bajo el pino · Acción"
+    ],
+    [
+      6,
+      "es-ES",
+      "Sigue el sendero. Salta a la piedra"
+    ],
+    [
+      7,
+      "es-ES",
+      "Inicia el cántico. Salta a la campana"
+    ],
+    [
+      8,
+      "es-ES",
+      "Ilumina la profecía. Luciérnaga · Acción"
+    ],
+    [
+      9,
+      "es-ES",
+      "Para matizar el dibujo toma papel · Acción"
+    ],
+    [
+      10,
+      "es-ES",
+      "Sin desistir espera el verde"
+    ],
+    [
+      11,
+      "es-ES",
+      "Cruza el abismo. Salta a la roca"
+    ],
+    [
+      12,
+      "es-ES",
+      "Para ponderar la carga empuja la caja · Acción"
+    ],
+    [
+      13,
+      "es-ES",
+      "Para enaltecer al rey toma la corona · Acción"
+    ],
+    [
+      14,
+      "es-ES",
+      "Tras cavilar toma la carta · Acción"
+    ],
+    [
+      15,
+      "es-ES",
+      "Para pregonar salta a la campana"
+    ],
+    [
+      16,
+      "es-ES",
+      "la sensatez. Actúa con sensatez. Descansa · Acción"
+    ],
+    [
+      17,
+      "es-ES",
+      "Huye de la soberbia del gigante"
+    ],
+    [
+      18,
+      "es-ES",
+      "la rectitud. Sigue con rectitud. Salta a la cadena"
+    ],
+    [
+      19,
+      "es-ES",
+      "Busca el sosiego. Descansa · Acción"
+    ],
+    [
+      20,
+      "es-ES",
+      "La codicia atrae monedas. Imán · Acción"
+    ],
+    [
+      21,
+      "es-ES",
+      "Para leer la lista toma la luciérnaga · Acción"
+    ],
+    [
+      22,
+      "es-ES",
+      "Toma la revista · Acción"
+    ],
+    [
+      23,
+      "es-ES",
+      "Manzana para el mono · Acción"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 222
+}

@@ -1,0 +1,10 @@
+M|Only one cabin existed. Added an opposing cabin carrying a hazardous passenger and direction signs.
+P|Action only registered on floor three. Lower floors now pause with named stops before continuing.
+P|The bouncing heart disappeared on a timer without moving. It now rolls toward the edge.
+P|The windy jump had no moving platform. Added a moving rebound platform in the gap.
+P|Birds attacked even after opening and gave no warning. Added cuidado and limited attacks to the queue.
+C|Choosing the shield absorbs one hit at a movement penalty.
+P|The lamp lacked a creak and projected shadow. Added both.
+P|The route split was only at the base. Lower stops now lead to stairs or the continuing lift.
+C|The key follows behind the patrolling guard and requires a timed grab.
+P|The sky changed color without sunrise. Added a climbing sun to the existing dawn bonus.

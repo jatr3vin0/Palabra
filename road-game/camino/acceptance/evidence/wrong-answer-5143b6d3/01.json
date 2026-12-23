@@ -1,0 +1,19 @@
+{
+  "game": 1,
+  "build": "5143b6d306bdfa470909fed58603026fafaa18a04464e3a36be7e444d0c3debe",
+  "errors": [],
+  "before": {
+    "word": "pez",
+    "lives": 13,
+    "shield": 1
+  },
+  "after": {
+    "lives": 12,
+    "hints": 1,
+    "shield": 1,
+    "revive": 0,
+    "enemySlow": 1,
+    "coinBonus": 1
+  },
+  "passed": true
+}

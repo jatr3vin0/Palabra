@@ -1,0 +1,1468 @@
+{
+  "build": "e57e7f8af1c72af0e48ed3be23c033995e5e254fbed6b53f2c6cbbba1593267f",
+  "demoHash": "d4493ebce4fb94b71d86670a259c4992abff444da861e391853ec068d6813e57",
+  "game": 36,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": false,
+    "message": "rgb(115, 227, 206)",
+    "errors": [],
+    "last": {
+      "active": true,
+      "viewing": false,
+      "ending": false,
+      "record": {
+        "active": true,
+        "bonus": false,
+        "n": 0,
+        "x": 1.2016666666666669,
+        "y": 0,
+        "z": 10.99541666666664,
+        "v": 0,
+        "t": 3.8916666666666555,
+        "task": "convencer"
+      },
+      "stats": {
+        "lives": 7,
+        "hints": 8,
+        "shield": 5,
+        "revive": 3,
+        "enemySlow": 0.7,
+        "coinBonus": 2
+      },
+      "lives": 7,
+      "shield": 5,
+      "revive": 3,
+      "hints": 8,
+      "stageEntered": false,
+      "stageExited": false,
+      "pace": 0.81,
+      "reportCount": 0,
+      "moves": [
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.06416666666666666,
+          "v": 0,
+          "t": 0.016666666666666666,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.25666666666666665,
+          "v": 0,
+          "t": 0.06666666666666667,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.3529166666666667,
+          "v": 0,
+          "t": 0.09166666666666666,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.4812500000000001,
+          "v": 0,
+          "t": 0.12499999999999999,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.5133333333333334,
+          "v": 0,
+          "t": 0.13333333333333333,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.6416666666666668,
+          "v": 0,
+          "t": 0.16666666666666666,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.7379166666666669,
+          "v": 0,
+          "t": 0.19166666666666665,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.7700000000000002,
+          "v": 0,
+          "t": 0.19999999999999998,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.834166666666667,
+          "v": 0,
+          "t": 0.21666666666666665,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.8983333333333337,
+          "v": 0,
+          "t": 0.2333333333333333,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.930416666666667,
+          "v": 0,
+          "t": 0.24166666666666664,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.0587500000000003,
+          "v": 0,
+          "t": 0.275,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.0908333333333335,
+          "v": 0,
+          "t": 0.2833333333333334,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.155,
+          "v": 0,
+          "t": 0.3000000000000001,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.1870833333333333,
+          "v": 0,
+          "t": 0.30833333333333346,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.3474999999999995,
+          "v": 0,
+          "t": 0.35000000000000026,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.411666666666666,
+          "v": 0,
+          "t": 0.366666666666667,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.4437499999999992,
+          "v": 0,
+          "t": 0.37500000000000033,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.5720833333333322,
+          "v": 0,
+          "t": 0.40833333333333377,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.7324999999999984,
+          "v": 0,
+          "t": 0.45000000000000057,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.7645833333333316,
+          "v": 0,
+          "t": 0.4583333333333339,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.828749999999998,
+          "v": 0,
+          "t": 0.47500000000000064,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.8608333333333313,
+          "v": 0,
+          "t": 0.483333333333334,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.0212499999999975,
+          "v": 0,
+          "t": 0.5250000000000006,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.1495833333333314,
+          "v": 0,
+          "t": 0.5583333333333338,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.181666666666665,
+          "v": 0,
+          "t": 0.5666666666666671,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.342083333333332,
+          "v": 0,
+          "t": 0.6083333333333336,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.5024999999999995,
+          "v": 0,
+          "t": 0.6500000000000001,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.662916666666667,
+          "v": 0,
+          "t": 0.6916666666666667,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.6950000000000003,
+          "v": 0,
+          "t": 0.7,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.823333333333334,
+          "v": 0,
+          "t": 0.7333333333333332,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.9195833333333345,
+          "v": 0,
+          "t": 0.7583333333333331,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.015833333333335,
+          "v": 0,
+          "t": 0.783333333333333,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.1120833333333353,
+          "v": 0,
+          "t": 0.8083333333333329,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.2725000000000026,
+          "v": 0,
+          "t": 0.8499999999999994,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.368750000000003,
+          "v": 0,
+          "t": 0.8749999999999993,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.6254166666666707,
+          "v": 0,
+          "t": 0.9416666666666658,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.8820833333333384,
+          "v": 0,
+          "t": 1.0083333333333322,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.138750000000006,
+          "v": 0,
+          "t": 1.0749999999999986,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.2350000000000065,
+          "v": 0,
+          "t": 1.0999999999999985,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.427500000000007,
+          "v": 0,
+          "t": 1.1499999999999984,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.555833333333341,
+          "v": 0,
+          "t": 1.1833333333333316,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.748333333333342,
+          "v": 0,
+          "t": 1.2333333333333314,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.908750000000009,
+          "v": 0,
+          "t": 1.274999999999998,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 5.165416666666677,
+          "v": 0,
+          "t": 1.3416666666666643,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 5.422083333333345,
+          "v": 0,
+          "t": 1.4083333333333308,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 5.6145833333333455,
+          "v": 0,
+          "t": 1.4583333333333306,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 5.710833333333346,
+          "v": 0,
+          "t": 1.4833333333333305,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.036458333333333336,
+          "y": 0,
+          "z": 5.871250000000013,
+          "v": 0,
+          "t": 1.524999999999997,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.13368055555555555,
+          "y": 0,
+          "z": 6.0316666666666805,
+          "v": 0,
+          "t": 1.5666666666666635,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.22118055555555555,
+          "y": 0,
+          "z": 6.127916666666681,
+          "v": 0,
+          "t": 1.5916666666666635,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.4147916666666666,
+          "y": 0,
+          "z": 6.288333333333348,
+          "v": 0,
+          "t": 1.63333333333333,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.500625,
+          "y": 0,
+          "z": 6.352500000000015,
+          "v": 0,
+          "t": 1.6499999999999966,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.7152083333333336,
+          "y": 0,
+          "z": 6.5129166666666825,
+          "v": 0,
+          "t": 1.691666666666663,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.8439583333333337,
+          "y": 0,
+          "z": 6.609166666666683,
+          "v": 0,
+          "t": 1.716666666666663,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.8844444444444448,
+          "y": 0,
+          "z": 6.641250000000016,
+          "v": 0,
+          "t": 1.7249999999999963,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.099791666666667,
+          "y": 0,
+          "z": 6.8658333333333506,
+          "v": 0,
+          "t": 1.7833333333333294,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.1394444444444447,
+          "y": 0,
+          "z": 6.9300000000000175,
+          "v": 0,
+          "t": 1.799999999999996,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.1806944444444447,
+          "y": 0,
+          "z": 7.026250000000018,
+          "v": 0,
+          "t": 1.824999999999996,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.218750000000019,
+          "v": 0,
+          "t": 1.8749999999999958,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.379166666666686,
+          "v": 0,
+          "t": 1.9166666666666623,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.539583333333353,
+          "v": 0,
+          "t": 1.9583333333333288,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.635833333333354,
+          "v": 0,
+          "t": 1.9833333333333287,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.74,
+          "v": 0,
+          "t": 2.016666666666662,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.74,
+          "v": 0,
+          "t": 2.016666666666662,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.74,
+          "v": 0,
+          "t": 2.016666666666662,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.74,
+          "v": 0,
+          "t": 2.016666666666662,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.74,
+          "v": 0,
+          "t": 2.016666666666662,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.74,
+          "v": 0,
+          "t": 2.016666666666662,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.74,
+          "v": 0,
+          "t": 2.016666666666662,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.74,
+          "v": 0,
+          "t": 2.0833333333333286,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.74,
+          "v": 0,
+          "t": 2.1333333333333284,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0.284375,
+          "z": 7.74,
+          "v": 6.508333333333334,
+          "t": 2.174999999999995,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0.5820833333333334,
+          "z": 7.74,
+          "v": 5.5583333333333345,
+          "t": 2.2249999999999948,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0.793888888888889,
+          "z": 7.74,
+          "v": 4.766666666666668,
+          "t": 2.2666666666666613,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0.9395833333333335,
+          "z": 7.74,
+          "v": 4.1333333333333355,
+          "t": 2.2999999999999945,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 1.118541666666667,
+          "z": 7.74,
+          "v": 3.1833333333333362,
+          "t": 2.3499999999999943,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 1.2832638888888892,
+          "z": 7.74,
+          "v": 1.9166666666666705,
+          "t": 2.4166666666666607,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 1.3513888888888896,
+          "z": 7.74,
+          "v": 0.9666666666666711,
+          "t": 2.4666666666666606,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 1.368333333333334,
+          "z": 7.74,
+          "v": -0.2999999999999955,
+          "t": 2.533333333333327,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 1.3256250000000014,
+          "z": 7.74,
+          "v": -1.2499999999999956,
+          "t": 2.583333333333327,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 1.2707638888888901,
+          "z": 7.74,
+          "v": -1.8833333333333284,
+          "t": 2.61666666666666,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 1.2157638888888902,
+          "z": 7.74,
+          "v": -2.358333333333328,
+          "t": 2.64166666666666,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 1.1725000000000014,
+          "z": 7.74,
+          "v": -2.6749999999999945,
+          "t": 2.6583333333333266,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 1.0110416666666686,
+          "z": 7.74,
+          "v": -3.624999999999994,
+          "t": 2.7083333333333264,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0.9466666666666688,
+          "z": 7.74,
+          "v": -3.94166666666666,
+          "t": 2.724999999999993,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0.8402083333333357,
+          "z": 7.74,
+          "v": -4.41666666666666,
+          "t": 2.749999999999993,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0.5072916666666689,
+          "z": 7.791249999999999,
+          "v": -13.475,
+          "t": 2.774999999999993,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.876666666666663,
+          "v": 0,
+          "t": 2.8166666666666593,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 7.962083333333328,
+          "v": 0,
+          "t": 2.858333333333326,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.013333333333327,
+          "v": 0,
+          "t": 2.8833333333333258,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.064583333333328,
+          "v": 0,
+          "t": 2.9083333333333257,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.149999999999997,
+          "v": 0,
+          "t": 2.949999999999992,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.235416666666666,
+          "v": 0,
+          "t": 2.9916666666666587,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.286666666666667,
+          "v": 0,
+          "t": 3.0166666666666586,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.355000000000002,
+          "v": 0,
+          "t": 3.049999999999992,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.406250000000004,
+          "v": 0,
+          "t": 3.0749999999999917,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.457500000000005,
+          "v": 0,
+          "t": 3.0999999999999917,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.508750000000006,
+          "v": 0,
+          "t": 3.1249999999999916,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.594166666666675,
+          "v": 0,
+          "t": 3.166666666666658,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.679583333333344,
+          "v": 0,
+          "t": 3.2083333333333246,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.765000000000013,
+          "v": 0,
+          "t": 3.249999999999991,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.782083333333347,
+          "v": 0,
+          "t": 3.2583333333333244,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.901666666666683,
+          "v": 0,
+          "t": 3.3166666666666575,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 8.987083333333352,
+          "v": 0,
+          "t": 3.358333333333324,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 9.198750000000016,
+          "v": 0,
+          "t": 3.4249999999999905,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 9.327083333333347,
+          "v": 0,
+          "t": 3.4583333333333237,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 9.455416666666677,
+          "v": 0,
+          "t": 3.491666666666657,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 9.61583333333334,
+          "v": 0,
+          "t": 3.5333333333333234,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 9.74416666666667,
+          "v": 0,
+          "t": 3.5666666666666567,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 9.8725,
+          "v": 0,
+          "t": 3.59999999999999,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 10.032916666666663,
+          "v": 0,
+          "t": 3.6416666666666564,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 10.257499999999991,
+          "v": 0,
+          "t": 3.6999999999999895,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 10.385833333333322,
+          "v": 0,
+          "t": 3.7333333333333227,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 10.578333333333317,
+          "v": 0,
+          "t": 3.7833333333333226,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 10.674583333333315,
+          "v": 0,
+          "t": 3.8083333333333225,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 10.73874999999998,
+          "v": 0,
+          "t": 3.824999999999989,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 10.770833333333313,
+          "v": 0,
+          "t": 3.8333333333333224,
+          "task": "convencer"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.2016666666666669,
+          "y": 0,
+          "z": 10.99541666666664,
+          "v": 0,
+          "t": 3.8916666666666555,
+          "task": "convencer"
+        }
+      ],
+      "prompt": "convencer Intenta convencer al guía. Manda el mapa de las raíces con la paloma.\nto convince",
+      "panel": "",
+      "clock": 3.8916666666666555,
+      "t": 3.8916666666666555,
+      "audioState": "running",
+      "speech": [
+        {
+          "text": "Para convencer al guía toma el mapa · Acción",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "Para convencer al guía toma el mapa · Acción",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "convencer. Envíalo con la paloma",
+          "language": "es-ES",
+          "volume": 1
+        }
+      ],
+      "input": [
+        {
+          "type": "pointerdown",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerup",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerdown",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerdown",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerup",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerdown",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerup",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerdown",
+          "id": 6,
+          "target": ""
+        },
+        {
+          "type": "pointerup",
+          "id": 6,
+          "target": ""
+        },
+        {
+          "type": "pointerdown",
+          "id": 7,
+          "target": "jumpKey"
+        },
+        {
+          "type": "pointerup",
+          "id": 7,
+          "target": "jumpKey"
+        },
+        {
+          "type": "pointerdown",
+          "id": 8,
+          "target": ""
+        },
+        {
+          "type": "pointerup",
+          "id": 8,
+          "target": ""
+        },
+        {
+          "type": "pointerdown",
+          "id": 9,
+          "target": "pause"
+        },
+        {
+          "type": "pointerup",
+          "id": 9,
+          "target": "pause"
+        },
+        {
+          "type": "pointerdown",
+          "id": 10,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 10,
+          "target": "start"
+        }
+      ]
+    }
+  }
+}

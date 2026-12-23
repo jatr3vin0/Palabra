@@ -1,0 +1,103 @@
+{
+  "game": 6,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 10.216666666666727,
+        "room": 1,
+        "x": 1,
+        "y": 0,
+        "tip": "Lanza junto a la grieta · Acción",
+        "msg": "Se acabó la mecha"
+      }
+    },
+    "actions": 1226
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 10.416666666666716,
+        "room": 1,
+        "x": 1,
+        "y": 0,
+        "tip": "Elige una mecha · Acción",
+        "msg": "Se acabó la mecha"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 10.216666666666727,
+        "room": 1,
+        "x": 0.2,
+        "y": 0,
+        "tip": "Lanza junto a la grieta · Acción",
+        "msg": "Se acabó la mecha"
+      }
+    },
+    "actions": 1226
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 10.216666666666727,
+        "room": 1,
+        "x": 0.2,
+        "y": 0,
+        "tip": "Lanza junto a la grieta · Acción",
+        "msg": "Se acabó la mecha"
+      }
+    },
+    "actions": 1226
+  },
+  "restart": true,
+  "passed": true
+}

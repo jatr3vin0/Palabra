@@ -1,0 +1,98 @@
+{
+  "game": 34,
+  "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Destellos",
+        "lives": 2,
+        "frame": 1053
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Destellos",
+        "lives": 3,
+        "frame": 1399
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "la redención",
+        "lives": 5,
+        "frame": 1631
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la gracia",
+        "lives": 6,
+        "frame": 3313
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "la ley",
+        "lives": 8,
+        "frame": 7120
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "el perdón",
+        "lives": 10,
+        "frame": 9314
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "la libertad",
+        "lives": 12,
+        "frame": 11943
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "el pueblo",
+        "lives": 13,
+        "frame": 14089
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la soledad",
+        "lives": 15,
+        "frame": 17007
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "traicionar",
+        "lives": 16,
+        "frame": 19818
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "si bien",
+        "lives": 18,
+        "frame": 22252
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "la providencia",
+        "lives": 19,
+        "frame": 23688
+      }
+    ],
+    "lives": 20,
+    "awarded": 25,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

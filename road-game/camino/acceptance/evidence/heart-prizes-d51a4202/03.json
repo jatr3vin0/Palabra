@@ -1,0 +1,98 @@
+{
+  "game": 3,
+  "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Horno y fuego",
+        "lives": 4,
+        "frame": 97
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Horno y fuego",
+        "lives": 5,
+        "frame": 377
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "fuego",
+        "lives": 8,
+        "frame": 816
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "gato",
+        "lives": 9,
+        "frame": 1867
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "luz",
+        "lives": 10,
+        "frame": 5255
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "buenas tardes",
+        "lives": 11,
+        "frame": 6193
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "tienda",
+        "lives": 13,
+        "frame": 9259
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "huevo",
+        "lives": 14,
+        "frame": 10386
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "este",
+        "lives": 15,
+        "frame": 12553
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "vaca",
+        "lives": 17,
+        "frame": 14294
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "espada",
+        "lives": 18,
+        "frame": 16632
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "la llave",
+        "lives": 20,
+        "frame": 20731
+      }
+    ],
+    "lives": 20,
+    "awarded": 24,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

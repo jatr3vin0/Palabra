@@ -1,0 +1,1577 @@
+{
+  "build": "e57e7f8af1c72af0e48ed3be23c033995e5e254fbed6b53f2c6cbbba1593267f",
+  "demoHash": "d4493ebce4fb94b71d86670a259c4992abff444da861e391853ec068d6813e57",
+  "game": 21,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": false,
+    "message": "rgb(115, 227, 206)",
+    "errors": [],
+    "last": {
+      "active": true,
+      "viewing": false,
+      "ending": false,
+      "record": {
+        "active": true,
+        "bonus": true,
+        "n": 0,
+        "x": 5.866666666666664,
+        "y": 0,
+        "v": 0,
+        "t": 2.941666666666659,
+        "dir": 1,
+        "task": "paciente"
+      },
+      "stats": {
+        "lives": 7,
+        "hints": 8,
+        "shield": 5,
+        "revive": 3,
+        "enemySlow": 0.7,
+        "coinBonus": 2
+      },
+      "lives": 7,
+      "shield": 5,
+      "revive": 3,
+      "hints": 8,
+      "stageEntered": true,
+      "stageExited": false,
+      "pace": 0.81,
+      "reportCount": 0,
+      "moves": [
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.075,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.09999999999999999,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.14166666666666666,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.18333333333333332,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.24999999999999997,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.3166666666666668,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.3416666666666669,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.3833333333333337,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.39166666666666705,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.4250000000000005,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.43333333333333385,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.4583333333333339,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.49166666666666736,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.5166666666666673,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.5416666666666672,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.5583333333333338,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.5833333333333337,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.6000000000000003,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.6333333333333335,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.6500000000000001,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.6666666666666667,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.7166666666666666,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.7333333333333332,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.7583333333333331,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.8083333333333329,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.8249999999999995,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.8416666666666661,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.866666666666666,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.8916666666666659,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.9083333333333325,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.9333333333333325,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.9583333333333324,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.9916666666666656,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 0.9999999999999989,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 1.0249999999999988,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 1.058333333333332,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 1.083333333333332,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 1.0999999999999985,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5,
+          "y": 0,
+          "v": 0,
+          "t": 1.1249999999999984,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.033333333333333,
+          "y": 0,
+          "v": 0,
+          "t": 1.1333333333333317,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.1,
+          "y": 0,
+          "v": 0,
+          "t": 1.1499999999999984,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.166666666666666,
+          "y": 0,
+          "v": 0,
+          "t": 1.166666666666665,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.266666666666666,
+          "y": 0,
+          "v": 0,
+          "t": 1.1916666666666649,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.299999999999999,
+          "y": 0,
+          "v": 0,
+          "t": 1.1999999999999982,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.366666666666665,
+          "y": 0,
+          "v": 0,
+          "t": 1.2166666666666648,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.433333333333332,
+          "y": 0,
+          "v": 0,
+          "t": 1.2333333333333314,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.466666666666665,
+          "y": 0,
+          "v": 0,
+          "t": 1.2416666666666647,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.633333333333331,
+          "y": 0,
+          "v": 0,
+          "t": 1.2833333333333312,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.6999999999999975,
+          "y": 0,
+          "v": 0,
+          "t": 1.2999999999999978,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.799999999999997,
+          "y": 0,
+          "v": 0,
+          "t": 1.3249999999999977,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.3416666666666643,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.3499999999999976,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.3666666666666643,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.3833333333333309,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.3916666666666642,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.4083333333333308,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.4333333333333307,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.4583333333333306,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.4749999999999972,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.4999999999999971,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.524999999999997,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.5583333333333302,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.5666666666666635,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 1.60833333333333,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0.12916666666666665,
+          "v": 7.666666666666666,
+          "t": 1.6249999999999967,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0.3125,
+          "v": 7.166666666666665,
+          "t": 1.6499999999999966,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0.4833333333333333,
+          "v": 6.666666666666664,
+          "t": 1.6749999999999965,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0.6416666666666664,
+          "v": 6.166666666666663,
+          "t": 1.6999999999999964,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0.7402777777777774,
+          "v": 5.8333333333333295,
+          "t": 1.716666666666663,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0.8333333333333328,
+          "v": 5.499999999999996,
+          "t": 1.7333333333333296,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0.9624999999999994,
+          "v": 4.999999999999995,
+          "t": 1.7583333333333295,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.0416666666666659,
+          "v": 4.666666666666661,
+          "t": 1.7749999999999961,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.1499999999999988,
+          "v": 4.16666666666666,
+          "t": 1.799999999999996,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.183333333333332,
+          "v": 3.9999999999999933,
+          "t": 1.8083333333333294,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.2458333333333318,
+          "v": 3.6666666666666603,
+          "t": 1.824999999999996,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.3291666666666648,
+          "v": 3.1666666666666607,
+          "t": 1.8499999999999959,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.3777777777777758,
+          "v": 2.8333333333333277,
+          "t": 1.8666666666666625,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.4402777777777755,
+          "v": 2.333333333333328,
+          "t": 1.8916666666666624,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.4902777777777754,
+          "v": 1.8333333333333282,
+          "t": 1.9166666666666623,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.5374999999999974,
+          "v": 1.1666666666666612,
+          "t": 1.9499999999999955,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.5583333333333307,
+          "v": 0.6666666666666613,
+          "t": 1.9749999999999954,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.5624999999999973,
+          "v": -0.3333333333333386,
+          "t": 2.0249999999999955,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.5374999999999974,
+          "v": -1.000000000000005,
+          "t": 2.0583333333333287,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.4902777777777754,
+          "v": -1.666666666666672,
+          "t": 2.091666666666662,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.458333333333331,
+          "v": -2.0000000000000053,
+          "t": 2.1083333333333285,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.3999999999999977,
+          "v": -2.500000000000005,
+          "t": 2.1333333333333284,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.329166666666664,
+          "v": -3.0000000000000044,
+          "t": 2.1583333333333283,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.2152777777777746,
+          "v": -3.6666666666666705,
+          "t": 2.1916666666666615,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.18333333333333,
+          "v": -3.833333333333337,
+          "t": 2.199999999999995,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 1.002777777777774,
+          "v": -4.666666666666671,
+          "t": 2.2416666666666614,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0.8777777777777738,
+          "v": -5.166666666666672,
+          "t": 2.2666666666666613,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0.7874999999999959,
+          "v": -5.500000000000006,
+          "t": 2.283333333333328,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0.42777777777777326,
+          "v": -6.666666666666675,
+          "t": 2.341666666666661,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0.25277777777777305,
+          "v": -7.166666666666676,
+          "t": 2.366666666666661,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.4083333333333274,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.4333333333333274,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.449999999999994,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.4583333333333273,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.483333333333327,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.499999999999994,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.5166666666666604,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.5249999999999937,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.5416666666666603,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.5499999999999936,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.583333333333327,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.6083333333333267,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.6249999999999933,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.6333333333333266,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.6583333333333266,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.6916666666666598,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.699999999999993,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.7166666666666597,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.7416666666666596,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.758333333333326,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.7666666666666595,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.783333333333326,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.7999999999999927,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.8249999999999926,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.833333333333326,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.8499999999999925,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.866666666666659,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.8749999999999925,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.891666666666659,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.9083333333333257,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.916666666666659,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.9333333333333256,
+          "dir": 1,
+          "task": "paciente"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 5.866666666666664,
+          "y": 0,
+          "v": 0,
+          "t": 2.941666666666659,
+          "dir": 1,
+          "task": "paciente"
+        }
+      ],
+      "prompt": "Acción · ¿Dónde?",
+      "panel": "",
+      "clock": 0,
+      "t": 2.941666666666659,
+      "audioState": "running",
+      "speech": [
+        {
+          "text": "Mantén cerca al viajero y escapa del agua trepando con ambas manos.",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "Acción · Ven",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "Acción · Ven",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "¿Dónde?",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "Acción · ¿Dónde?",
+          "language": "es-ES",
+          "volume": 1
+        }
+      ],
+      "input": [
+        {
+          "type": "pointerdown",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerup",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerdown",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerdown",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerup",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerdown",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerup",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerdown",
+          "id": 6,
+          "target": ""
+        },
+        {
+          "type": "pointerup",
+          "id": 6,
+          "target": ""
+        },
+        {
+          "type": "pointerdown",
+          "id": 7,
+          "target": "jumpKey"
+        },
+        {
+          "type": "pointerup",
+          "id": 7,
+          "target": "jumpKey"
+        },
+        {
+          "type": "pointerdown",
+          "id": 8,
+          "target": ""
+        },
+        {
+          "type": "pointerup",
+          "id": 8,
+          "target": ""
+        },
+        {
+          "type": "pointerdown",
+          "id": 9,
+          "target": "pause"
+        },
+        {
+          "type": "pointerup",
+          "id": 9,
+          "target": "pause"
+        },
+        {
+          "type": "pointerdown",
+          "id": 10,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 10,
+          "target": "start"
+        }
+      ]
+    }
+  }
+}

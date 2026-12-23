@@ -1,0 +1,194 @@
+[
+  {
+    "target": "agua",
+    "text": "Llena el cubo de agua",
+    "lang": "es-ES",
+    "request": 1797559706797,
+    "start": 1797559706876,
+    "end": 1797559708680
+  },
+  {
+    "target": "fuego",
+    "text": "Apaga el fuego",
+    "lang": "es-ES",
+    "request": 1797559709090,
+    "start": 1797559709172,
+    "end": 1797559710645
+  },
+  {
+    "target": "lago",
+    "text": "Ve al lago",
+    "lang": "es-ES",
+    "request": 1797559711033,
+    "start": 1797559711116,
+    "end": 1797559712255
+  },
+  {
+    "target": "gato",
+    "text": "Toma leche para el gato",
+    "lang": "es-ES",
+    "request": 1797559712657,
+    "start": 1797559712733,
+    "end": 1797559714610
+  },
+  {
+    "target": "sal",
+    "text": "Recoge la sal",
+    "lang": "es-ES",
+    "request": 1797559714999,
+    "start": 1797559715071,
+    "end": 1797559716563
+  },
+  {
+    "target": "piedra",
+    "text": "Empuja la piedra a la derecha",
+    "lang": "es-ES",
+    "request": 1797559716994,
+    "start": 1797559717085,
+    "end": 1797559719319
+  },
+  {
+    "target": "luz",
+    "text": "Enciende la luz",
+    "lang": "es-ES",
+    "request": 1797559719736,
+    "start": 1797559719799,
+    "end": 1797559721310
+  },
+  {
+    "target": "pantano",
+    "text": "Cruza el pantano",
+    "lang": "es-ES",
+    "request": 1797559721720,
+    "start": 1797559721795,
+    "end": 1797559723358
+  },
+  {
+    "target": "buenas tardes",
+    "text": "Di buenas tardes",
+    "lang": "es-ES",
+    "request": 1797559723835,
+    "start": 1797559723911,
+    "end": 1797559725499
+  },
+  {
+    "target": "por favor",
+    "text": "Pide pan por favor",
+    "lang": "es-ES",
+    "request": 1797559725915,
+    "start": 1797559726079,
+    "end": 1797559727862
+  },
+  {
+    "target": "silla",
+    "text": "Empuja la silla",
+    "lang": "es-ES",
+    "request": 1797559728250,
+    "start": 1797559728323,
+    "end": 1797559729869
+  },
+  {
+    "target": "tienda",
+    "text": "Compra en la tienda",
+    "lang": "es-ES",
+    "request": 1797559730269,
+    "start": 1797559730354,
+    "end": 1797559731987
+  },
+  {
+    "target": "saco",
+    "text": "Salta sobre el saco",
+    "lang": "es-ES",
+    "request": 1797559732381,
+    "start": 1797559732431,
+    "end": 1797559734224
+  },
+  {
+    "target": "huevo",
+    "text": "Recoge el huevo",
+    "lang": "es-ES",
+    "request": 1797559734635,
+    "start": 1797559734687,
+    "end": 1797559736206
+  },
+  {
+    "target": "trigo",
+    "text": "Arranca el trigo",
+    "lang": "es-ES",
+    "request": 1797559736600,
+    "start": 1797559736664,
+    "end": 1797559738181
+  },
+  {
+    "target": "serpiente",
+    "text": "Despierta a la serpiente",
+    "lang": "es-ES",
+    "request": 1797559738596,
+    "start": 1797559738658,
+    "end": 1797559740603
+  },
+  {
+    "target": "este",
+    "text": "Ve al este por el tubo",
+    "lang": "es-ES",
+    "request": 1797559741013,
+    "start": 1797559741068,
+    "end": 1797559742879
+  },
+  {
+    "target": "naranja",
+    "text": "Recoge la naranja",
+    "lang": "es-ES",
+    "request": 1797559743279,
+    "start": 1797559743362,
+    "end": 1797559745024
+  },
+  {
+    "target": "vaca",
+    "text": "Toma hierba para la vaca",
+    "lang": "es-ES",
+    "request": 1797559745420,
+    "start": 1797559745474,
+    "end": 1797559747418
+  },
+  {
+    "target": "sol",
+    "text": "Abre la puerta del sol",
+    "lang": "es-ES",
+    "request": 1797559747841,
+    "start": 1797559747894,
+    "end": 1797559749858
+  },
+  {
+    "target": "espada",
+    "text": "Recoge la espada",
+    "lang": "es-ES",
+    "request": 1797559750248,
+    "start": 1797559750319,
+    "end": 1797559751929
+  },
+  {
+    "target": "el barro",
+    "text": "Saca el barro",
+    "lang": "es-ES",
+    "request": 1797559752336,
+    "start": 1797559752457,
+    "end": 1797559753878
+  },
+  {
+    "target": "la carga",
+    "text": "Empuja la carga",
+    "lang": "es-ES",
+    "request": 1797559754278,
+    "start": 1797559754381,
+    "end": 1797559756011
+  },
+  {
+    "target": "la llave",
+    "text": "Toma la llave de flecha",
+    "lang": "es-ES",
+    "request": 1797559756409,
+    "start": 1797559756509,
+    "end": 1797559758412
+  }
+]

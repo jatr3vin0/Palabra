@@ -1,0 +1,98 @@
+{
+  "game": 36,
+  "build": "c5d257e3e7d9dbaca20ea27653dded7133793bae8bf1b1e59e784492f223b5f8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Hierbas",
+        "lives": 4,
+        "frame": 54
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Hierbas",
+        "lives": 4,
+        "frame": 525
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "la culpa",
+        "lives": 5,
+        "frame": 1571
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "contradecir",
+        "lives": 7,
+        "frame": 3531
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el pecado",
+        "lives": 8,
+        "frame": 6451
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "el castigo",
+        "lives": 8,
+        "frame": 8439
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "la envidia",
+        "lives": 9,
+        "frame": 11193
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "el gobierno",
+        "lives": 10,
+        "frame": 13155
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "consolar",
+        "lives": 12,
+        "frame": 15958
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "el rencor",
+        "lives": 13,
+        "frame": 17791
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "a propósito",
+        "lives": 13,
+        "frame": 19810
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "el misterio",
+        "lives": 13,
+        "frame": 22999
+      }
+    ],
+    "lives": 13,
+    "awarded": 24,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

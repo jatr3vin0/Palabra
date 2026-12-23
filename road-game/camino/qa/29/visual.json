@@ -1,0 +1,1070 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "cuidado",
+      "art": "helm",
+      "voice": "★ +6 · cuidado · 1/25 Derecha → · Sube · Ten cuidado. Ponte el casco · Acción\ncareful",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Ten cuidado. Ponte el casco"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "cuidado",
+      "art": "branch",
+      "voice": "★ +6 · cuidado · 1/25 Derecha → · Pasa bajo la rama\ncareful",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Ten cuidado. Ponte el casco"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "regla",
+      "art": "sign",
+      "voice": "regla · 2/25 Derecha → · Lee la regla. Espera en el cartel",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Lee la regla. Espera en el cartel"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "regla",
+      "art": "mail",
+      "voice": "regla · 2/25 Derecha → · Toma el aviso · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Lee la regla. Espera en el cartel"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "regla",
+      "art": "dove",
+      "voice": "regla · 2/25 Derecha → · Entrégalo a la paloma · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Lee la regla. Espera en el cartel"
+        ]
+      ]
+    },
+    {
+      "key": "02-3",
+      "word": "regla",
+      "art": "raft",
+      "voice": "regla · 2/25 Derecha → · Sube a la balsa · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Lee la regla. Espera en el cartel"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "el éxito",
+      "art": "star",
+      "voice": "el éxito · 3/25 Derecha → · Sube · La estrella trae el éxito. Tómala · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "La estrella trae el éxito. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "el éxito",
+      "art": "thorn",
+      "voice": "el éxito · 3/25 Derecha → · Cruza las espinas",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "La estrella trae el éxito. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "letra",
+      "art": "firefly",
+      "voice": "letra · 4/25 Derecha → · Baja · Busca cada letra. Toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Busca cada letra. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "letra",
+      "art": "lamp",
+      "voice": "letra · 4/25 Derecha → · Sube · Enciende la lámpara · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Busca cada letra. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "letra",
+      "art": "L",
+      "voice": "letra · 4/25 Derecha → · Toma la L · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Busca cada letra. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "04-3",
+      "word": "letra",
+      "art": "U",
+      "voice": "letra · 4/25 Derecha → · Toma la U · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Busca cada letra. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "04-4",
+      "word": "letra",
+      "art": "Z",
+      "voice": "letra · 4/25 Derecha → · Completa LUZ con la Z · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Busca cada letra. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "frase",
+      "art": "book",
+      "voice": "frase · 5/25 Derecha → · Lee la frase. Espera en el libro",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Lee la frase. Espera en el libro"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "frase",
+      "art": "paper",
+      "voice": "frase · 5/25 Derecha → · Toma la hoja · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Lee la frase. Espera en el libro"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "frase",
+      "art": "stamp",
+      "voice": "frase · 5/25 Derecha → · Séllala · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Lee la frase. Espera en el libro"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "sembrar",
+      "art": "seed",
+      "voice": "★ +6 · sembrar · 6/25 Derecha → · Sube · Para sembrar toma la semilla · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para sembrar toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "sembrar",
+      "art": "soil",
+      "voice": "★ +6 · sembrar · 6/25 Derecha → · Plántala en la tierra · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para sembrar toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "sembrar",
+      "art": "flower",
+      "voice": "★ +6 · sembrar · 6/25 Derecha → · Cae sobre la flor",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para sembrar toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "06-3",
+      "word": "sembrar",
+      "art": "raft",
+      "voice": "★ +6 · sembrar · 6/25 Derecha → · Baja · Sube y salta en verde · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para sembrar toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "el error",
+      "art": "chalk",
+      "voice": "el error · 7/25 Derecha → · Corrige el error. Toma la tiza · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Corrige el error. Toma la tiza"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "el error",
+      "art": "paper",
+      "voice": "el error · 7/25 Derecha → · Corrige el papel · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Corrige el error. Toma la tiza"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "el error",
+      "art": "dove",
+      "voice": "el error · 7/25 Derecha → · Envíalo con la paloma · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Corrige el error. Toma la tiza"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "el trabajador",
+      "art": "neighbor",
+      "voice": "el trabajador · 8/25 Derecha → · Salta dos veces frente al trabajador",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "el trabajador. Salta dos veces frente al trabajador"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "el trabajador",
+      "art": "bell",
+      "voice": "el trabajador · 8/25 Derecha → · Toca la campana · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "el trabajador. Salta dos veces frente al trabajador"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "el salario",
+      "art": "magnet",
+      "voice": "el salario · 9/25 Derecha → · Para cobrar el salario toma el imán · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para cobrar el salario toma el imán"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "el salario",
+      "art": "coin",
+      "voice": "el salario · 9/25 Derecha → · Espera bajo las monedas",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para cobrar el salario toma el imán"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "el salario",
+      "art": "bag",
+      "voice": "el salario · 9/25 Derecha → · Guarda cinco en la bolsa · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para cobrar el salario toma el imán"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "dirigir",
+      "art": "east",
+      "voice": "dirigir · 10/25 Derecha → · Baja · Para dirigir el viaje elige el este · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Para dirigir el viaje elige el este"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "dirigir",
+      "art": "chain",
+      "voice": "dirigir · 10/25 Derecha → · Sube la cadena · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Para dirigir el viaje elige el este"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "dirigir",
+      "art": "flag",
+      "voice": "dirigir · 10/25 Derecha → · Ve a la bandera",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Para dirigir el viaje elige el este"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "la limosna",
+      "art": "bread",
+      "voice": "★ +6 · la limosna · 11/25 Derecha → · Sube · Pan para la limosna. Tómalo · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Pan para la limosna. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "la limosna",
+      "art": "child",
+      "voice": "★ +6 · la limosna · 11/25 Derecha → · Dáselo al niño · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Pan para la limosna. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "la limosna",
+      "art": "neighbor",
+      "voice": "★ +6 · la limosna · 11/25 Derecha → · Sube · Comparte con el vecino · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Pan para la limosna. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "congregarse",
+      "art": "child",
+      "voice": "congregarse · 12/25 Derecha → · Para congregarse espera al niño",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para congregarse espera al niño"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "congregarse",
+      "art": "pad",
+      "voice": "congregarse · 12/25 Derecha → · Corre a la placa",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para congregarse espera al niño"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "congregarse",
+      "art": "bell",
+      "voice": "congregarse · 12/25 Derecha → · Toca la campana · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para congregarse espera al niño"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "el ministerio",
+      "art": "medicine",
+      "voice": "el ministerio · 13/25 Derecha → · Baja · Medicina para el ministerio. Tómala · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Medicina para el ministerio. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "el ministerio",
+      "art": "hospital",
+      "voice": "el ministerio · 13/25 Derecha → · Sube · Entrégala en el hospital · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Medicina para el ministerio. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "el mundo",
+      "art": "map",
+      "voice": "el mundo · 14/25 Derecha → · Baja · Recoge el mapa del mundo · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge el mapa del mundo"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "el mundo",
+      "art": "bell",
+      "voice": "el mundo · 14/25 Derecha → · Baja · Llama a la barca · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge el mapa del mundo"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "el mundo",
+      "art": "raft",
+      "voice": "el mundo · 14/25 Derecha → · Cruza en la balsa · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge el mapa del mundo"
+        ]
+      ]
+    },
+    {
+      "key": "14-3",
+      "word": "el mundo",
+      "art": "table",
+      "voice": "el mundo · 14/25 Derecha → · Sube · Deja el mapa en la mesa · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge el mapa del mundo"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "lengua",
+      "art": "bell",
+      "voice": "lengua · 15/25 Derecha → · Salta bajo la lengua de la campana",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Salta bajo la lengua de la campana"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "lengua",
+      "art": "bell",
+      "voice": "lengua · 15/25 Derecha → · Golpea la otra desde abajo",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Salta bajo la lengua de la campana"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "el relámpago",
+      "art": "darkLamp",
+      "voice": "★ +6 · el relámpago · 16/25 Derecha → · Sube · Tras el relámpago enciende el farol · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Tras el relámpago enciende el farol"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "el relámpago",
+      "art": "hidden",
+      "voice": "★ +6 · el relámpago · 16/25 Derecha → · Sube · Abre el paso oculto · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Tras el relámpago enciende el farol"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "el relámpago",
+      "art": "gear",
+      "voice": "★ +6 · el relámpago · 16/25 Derecha → · Baja · Gira la rueda · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Tras el relámpago enciende el farol"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "cocina",
+      "art": "pot",
+      "voice": "cocina · 17/25 Derecha → · Sube · En la cocina usa la olla · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "En la cocina usa la olla"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "cocina",
+      "art": "soup",
+      "voice": "cocina · 17/25 Derecha → · Toma la sopa · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "En la cocina usa la olla"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "cocina",
+      "art": "crate",
+      "voice": "cocina · 17/25 Derecha → · Salta sobre la caja",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "En la cocina usa la olla"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "la creación",
+      "art": "seed",
+      "voice": "la creación · 18/25 Derecha → · Baja · La creación comienza con la semilla. Tómala · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "La creación comienza con la semilla. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "la creación",
+      "art": "soil",
+      "voice": "la creación · 18/25 Derecha → · Siembra · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "La creación comienza con la semilla. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "la creación",
+      "art": "water",
+      "voice": "la creación · 18/25 Derecha → · Toma agua · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "La creación comienza con la semilla. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "18-3",
+      "word": "la creación",
+      "art": "flower",
+      "voice": "la creación · 18/25 Derecha → · Rebota en la flor",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "La creación comienza con la semilla. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "sala",
+      "art": "door",
+      "voice": "sala · 19/25 Derecha → · Sube · Entra en la sala por arriba · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Entra en la sala por arriba"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "sala",
+      "art": "star",
+      "voice": "sala · 19/25 Derecha → · Rebota en la estrella",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Entra en la sala por arriba"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "ganar",
+      "art": "shield",
+      "voice": "ganar · 20/25 Derecha → · Baja · Para ganar elige el escudo · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Para ganar elige el escudo"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "ganar",
+      "art": "thorn",
+      "voice": "ganar · 20/25 Derecha → · Cruza las espinas",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Para ganar elige el escudo"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "caer",
+      "art": "stone",
+      "voice": "★ +6 · caer · 21/25 Derecha → · Sube · Evita caer. Aterriza en la piedra",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Evita caer. Aterriza en la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "caer",
+      "art": "rock",
+      "voice": "★ +6 · caer · 21/25 Derecha → · Salta a la roca",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Evita caer. Aterriza en la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "caer",
+      "art": "raft",
+      "voice": "★ +6 · caer · 21/25 Derecha → · Sube y salta en verde · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Evita caer. Aterriza en la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "papel",
+      "art": "firefly",
+      "voice": "papel · 22/25 Derecha → · Busca el papel. Toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Busca el papel. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "papel",
+      "art": "darkLamp",
+      "voice": "papel · 22/25 Derecha → · Enciende la luz · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Busca el papel. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "papel",
+      "art": "paper",
+      "voice": "papel · 22/25 Derecha → · Recoge el papel · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Busca el papel. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "la razón",
+      "art": "book",
+      "voice": "la razón · 23/25 Derecha → · Busca la razón. Espera en el libro",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Busca la razón. Espera en el libro"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "la razón",
+      "art": "paper",
+      "voice": "la razón · 23/25 Derecha → · Sube · Toma la hoja · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Busca la razón. Espera en el libro"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "la razón",
+      "art": "stamp",
+      "voice": "la razón · 23/25 Derecha → · Séllala · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Busca la razón. Espera en el libro"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "el propósito",
+      "art": "mail",
+      "voice": "el propósito · 24/25 Derecha → · El propósito es enviar la carta. Tómala · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "El propósito es enviar la carta. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "el propósito",
+      "art": "dove",
+      "voice": "el propósito · 24/25 Derecha → · Baja · Dásela a la paloma · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "El propósito es enviar la carta. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "caja",
+      "art": "crate",
+      "voice": "caja · 25/25 Derecha → · Recoge la caja · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Recoge la caja"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "caja",
+      "art": "wagon",
+      "voice": "caja · 25/25 Derecha → · Lanza desde la marca dorada · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Recoge la caja"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Ten cuidado. Ponte el casco"
+    ],
+    [
+      1,
+      "es-ES",
+      "Lee la regla. Espera en el cartel"
+    ],
+    [
+      2,
+      "es-ES",
+      "La estrella trae el éxito. Tómala"
+    ],
+    [
+      3,
+      "es-ES",
+      "Busca cada letra. Toma la luciérnaga"
+    ],
+    [
+      4,
+      "es-ES",
+      "Lee la frase. Espera en el libro"
+    ],
+    [
+      5,
+      "es-ES",
+      "Para sembrar toma la semilla"
+    ],
+    [
+      6,
+      "es-ES",
+      "Corrige el error. Toma la tiza"
+    ],
+    [
+      7,
+      "es-ES",
+      "el trabajador. Salta dos veces frente al trabajador"
+    ],
+    [
+      8,
+      "es-ES",
+      "Para cobrar el salario toma el imán"
+    ],
+    [
+      9,
+      "es-ES",
+      "Para dirigir el viaje elige el este"
+    ],
+    [
+      10,
+      "es-ES",
+      "Pan para la limosna. Tómalo"
+    ],
+    [
+      11,
+      "es-ES",
+      "Para congregarse espera al niño"
+    ],
+    [
+      12,
+      "es-ES",
+      "Medicina para el ministerio. Tómala"
+    ],
+    [
+      13,
+      "es-ES",
+      "Recoge el mapa del mundo"
+    ],
+    [
+      14,
+      "es-ES",
+      "Salta bajo la lengua de la campana"
+    ],
+    [
+      15,
+      "es-ES",
+      "Tras el relámpago enciende el farol"
+    ],
+    [
+      16,
+      "es-ES",
+      "En la cocina usa la olla"
+    ],
+    [
+      17,
+      "es-ES",
+      "La creación comienza con la semilla. Tómala"
+    ],
+    [
+      18,
+      "es-ES",
+      "Entra en la sala por arriba"
+    ],
+    [
+      19,
+      "es-ES",
+      "Para ganar elige el escudo"
+    ],
+    [
+      20,
+      "es-ES",
+      "Evita caer. Aterriza en la piedra"
+    ],
+    [
+      21,
+      "es-ES",
+      "Busca el papel. Toma la luciérnaga"
+    ],
+    [
+      22,
+      "es-ES",
+      "Busca la razón. Espera en el libro"
+    ],
+    [
+      23,
+      "es-ES",
+      "El propósito es enviar la carta. Tómala"
+    ],
+    [
+      24,
+      "es-ES",
+      "Recoge la caja"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 225
+}

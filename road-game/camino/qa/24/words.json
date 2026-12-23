@@ -1,0 +1,560 @@
+[
+  {
+    "word": "fiel",
+    "prompt": "El perro fiel busca a sus amigos. Activa las estrellas bajo los dos globos.",
+    "correction": "Sigue al perro de la entrada.",
+    "actions": [
+      {
+        "art": "dog",
+        "move": "touch",
+        "recovery": "fiel · ← Izquierda"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "fiel · ← Izquierda"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "fiel · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "cat"
+    ]
+  },
+  {
+    "word": "llegó",
+    "prompt": "Llegó el correo. Sube al poste y recoge la carta de la cuerda.",
+    "correction": "Elige el buzón y no la tienda.",
+    "actions": [
+      {
+        "art": "slot",
+        "move": "touch",
+        "recovery": "llegó · Derecha →"
+      },
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "llegó · ← Izquierda"
+      },
+      {
+        "art": "mail",
+        "move": "press",
+        "recovery": "llegó · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "shop"
+    ]
+  },
+  {
+    "word": "ayer",
+    "prompt": "Ayer cerraron al atardecer. Busca la hoja de ayer y espera la puesta del sol.",
+    "correction": "Hoy es martes.",
+    "actions": [
+      {
+        "art": "@lunes",
+        "move": "touch",
+        "recovery": "ayer · ← Izquierda"
+      },
+      {
+        "art": "pine",
+        "move": "press",
+        "recovery": "ayer · ← Izquierda"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "ayer · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "@martes"
+    ]
+  },
+  {
+    "word": "habló",
+    "prompt": "El pregonero habló de la campana roja. Hazla sonar con la cabeza.",
+    "correction": "Busca el color rojo antes de saltar.",
+    "actions": [
+      {
+        "art": "redDye",
+        "move": "touch",
+        "recovery": "habló · Derecha →"
+      },
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "habló · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "blueDye"
+    ]
+  },
+  {
+    "word": "cayó",
+    "prompt": "El premio cayó en el estanque. Recupera la estrella saltando por las piedras.",
+    "correction": "La flor no es el premio.",
+    "actions": [
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "cayó · ← Izquierda"
+      },
+      {
+        "art": "rock",
+        "move": "jump",
+        "recovery": "cayó · ← Izquierda"
+      },
+      {
+        "art": "star",
+        "move": "press",
+        "recovery": "cayó · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "flower"
+    ]
+  },
+  {
+    "word": "por fin",
+    "prompt": "Por fin se abre el paso. Cruza en verde y rebota al toldo.",
+    "correction": "Espera el verde antes del globo.",
+    "actions": [
+      {
+        "art": "signal",
+        "move": "green",
+        "recovery": "por fin · ← Izquierda"
+      },
+      {
+        "art": "balloon",
+        "move": "jump",
+        "recovery": "por fin · Derecha →"
+      },
+      {
+        "art": "shop",
+        "move": "touch",
+        "recovery": "por fin · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "vas",
+    "prompt": "Vas a la derecha. Trepa por la cadena del puesto azul.",
+    "correction": "La cadena de la izquierda lleva abajo.",
+    "actions": [
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "vas · Derecha →"
+      },
+      {
+        "art": "blueDye",
+        "move": "touch",
+        "recovery": "vas · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "chain"
+    ]
+  },
+  {
+    "word": "tarde",
+    "prompt": "Pasa la tarde bajo el toldo de rayas y espera hasta el ocaso.",
+    "correction": "El mostrador al sol está cerrado.",
+    "actions": [
+      {
+        "art": "shop",
+        "move": "press",
+        "recovery": "tarde · Derecha →"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "tarde · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "table"
+    ]
+  },
+  {
+    "word": "gritó",
+    "prompt": "El niño gritó dos veces. Repite su aviso con dos campanadas.",
+    "correction": "Busca al niño y salta dos veces.",
+    "actions": [
+      {
+        "art": "child",
+        "move": "touch",
+        "recovery": "gritó · ← Izquierda"
+      },
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "gritó · ← Izquierda"
+      },
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "gritó · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "respondió",
+    "prompt": "La niña respondió con una carta. Entrega el mensaje al ave blanca.",
+    "correction": "El cuervo lleva otro encargo.",
+    "actions": [
+      {
+        "art": "mail",
+        "move": "press",
+        "recovery": "respondió · ← Izquierda"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "respondió · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "crow"
+    ]
+  },
+  {
+    "word": "subió",
+    "prompt": "El carro subió por los escalones. Pisa la placa y salta hasta la bandera.",
+    "correction": "Usa la placa verde.",
+    "actions": [
+      {
+        "art": "greenTile",
+        "move": "press",
+        "recovery": "subió · Derecha →"
+      },
+      {
+        "art": "steps",
+        "move": "jump",
+        "recovery": "subió · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "subió · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "redTile"
+    ]
+  },
+  {
+    "word": "valle",
+    "prompt": "Atraviesa el valle saltando las rocas hasta el arco bajo.",
+    "correction": "El tronco rueda cuesta abajo.",
+    "actions": [
+      {
+        "art": "rock",
+        "move": "jump",
+        "recovery": "valle · ← Izquierda"
+      },
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "valle · ← Izquierda"
+      },
+      {
+        "art": "arch",
+        "move": "touch",
+        "recovery": "valle · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "log"
+    ]
+  },
+  {
+    "word": "lanza",
+    "prompt": "Recoge la pelota. Desde la marca dorada, lanza la pelota por el aro.",
+    "correction": "Toca antes de pasar el aro.",
+    "actions": [
+      {
+        "art": "ball",
+        "move": "press",
+        "recovery": "lanza · Derecha →"
+      },
+      {
+        "art": "ring",
+        "move": "toss",
+        "recovery": "lanza · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "apple"
+    ]
+  },
+  {
+    "word": "pescador",
+    "prompt": "Ayuda al pescador. Llama al pez con el silbato y rebota hasta la red.",
+    "correction": "El pato no te impulsará.",
+    "actions": [
+      {
+        "art": "whistle",
+        "move": "press",
+        "recovery": "pescador · ← Izquierda"
+      },
+      {
+        "art": "fish",
+        "move": "jump",
+        "recovery": "pescador · ← Izquierda"
+      },
+      {
+        "art": "net",
+        "move": "touch",
+        "recovery": "pescador · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "duck"
+    ]
+  },
+  {
+    "word": "nariz",
+    "prompt": "Al acróbata le sangra la nariz. Sube con una venda a la clínica.",
+    "correction": "El pañuelo está sucio.",
+    "actions": [
+      {
+        "art": "bandage",
+        "move": "press",
+        "recovery": "nariz · Derecha →"
+      },
+      {
+        "art": "stairs",
+        "move": "jump",
+        "recovery": "nariz · ← Izquierda"
+      },
+      {
+        "art": "hospital",
+        "move": "deliver",
+        "recovery": "nariz · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "linen"
+    ]
+  },
+  {
+    "word": "viajar",
+    "prompt": "Para viajar por la galería llama al ascensor y rebota tres veces.",
+    "correction": "Toca cada plataforma de premio.",
+    "actions": [
+      {
+        "art": "bell",
+        "move": "press",
+        "recovery": "viajar · ← Izquierda"
+      },
+      {
+        "art": "spring",
+        "move": "jump",
+        "recovery": "viajar · ← Izquierda"
+      },
+      {
+        "art": "spring",
+        "move": "jump",
+        "recovery": "viajar · Derecha →"
+      },
+      {
+        "art": "spring",
+        "move": "jump",
+        "recovery": "viajar · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la estación",
+    "prompt": "Entra en la estación del tren y salta por la estrella de salida.",
+    "correction": "La tienda de la izquierda es de ropa.",
+    "actions": [
+      {
+        "art": "engine",
+        "move": "door",
+        "recovery": "la estación · Derecha →"
+      },
+      {
+        "art": "gate",
+        "move": "touch",
+        "recovery": "la estación · ← Izquierda"
+      },
+      {
+        "art": "star",
+        "move": "jump",
+        "recovery": "la estación · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "shirt"
+    ]
+  },
+  {
+    "word": "volver",
+    "prompt": "Para volver sigue el oeste y sube al cable de regreso.",
+    "correction": "El este lleva a los premios.",
+    "actions": [
+      {
+        "art": "west",
+        "move": "touch",
+        "recovery": "volver · ← Izquierda"
+      },
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "volver · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "touch",
+        "recovery": "volver · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "east"
+    ]
+  },
+  {
+    "word": "el peligro",
+    "prompt": "Evita el peligro. Despierta al monstruo y salta el cargamento hasta la salida.",
+    "correction": "No te detengas en las cajas.",
+    "actions": [
+      {
+        "art": "dragon",
+        "move": "touch",
+        "recovery": "el peligro · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "jump",
+        "recovery": "el peligro · ← Izquierda"
+      },
+      {
+        "art": "gate",
+        "move": "door",
+        "recovery": "el peligro · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "despacio",
+    "prompt": "Ve despacio junto a los puestos. Detente en rojo y cruza en verde.",
+    "correction": "Espera junto al banco.",
+    "actions": [
+      {
+        "art": "chair",
+        "move": "press",
+        "recovery": "despacio · ← Izquierda"
+      },
+      {
+        "art": "signal",
+        "move": "green",
+        "recovery": "despacio · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "despacio · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "descansar",
+    "prompt": "Elige la zona tranquila para descansar. Espera allí hasta que oscurezca.",
+    "correction": "Lejos del tambor está el banco.",
+    "actions": [
+      {
+        "art": "chair",
+        "move": "press",
+        "recovery": "descansar · Derecha →"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "descansar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "drum"
+    ]
+  },
+  {
+    "word": "el corazón",
+    "prompt": "El corazón del corredor late deprisa. Dale agua y mantén Acción para ayudarlo.",
+    "correction": "El café no lo tranquiliza.",
+    "actions": [
+      {
+        "art": "water",
+        "move": "press",
+        "recovery": "el corazón · ← Izquierda"
+      },
+      {
+        "art": "injured",
+        "move": "heal",
+        "recovery": "el corazón · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "coffee"
+    ]
+  },
+  {
+    "word": "el ojo",
+    "prompt": "Comparte pan con el viajero que lleva un parche en el ojo y luego con su hija.",
+    "correction": "Empieza en el puesto del pan.",
+    "actions": [
+      {
+        "art": "bread",
+        "move": "press",
+        "recovery": "el ojo · Derecha →"
+      },
+      {
+        "art": "injured",
+        "move": "deliver",
+        "recovery": "el ojo · ← Izquierda"
+      },
+      {
+        "art": "child",
+        "move": "deliver",
+        "recovery": "el ojo · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "cake"
+    ]
+  },
+  {
+    "word": "la espalda",
+    "prompt": "El guía lleva la cuerda a la espalda. Ayúdalo a liberar los dos globos.",
+    "correction": "Recoge primero la cuerda.",
+    "actions": [
+      {
+        "art": "chain",
+        "move": "press",
+        "recovery": "la espalda · ← Izquierda"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "la espalda · ← Izquierda"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "la espalda · Derecha →"
+      }
+    ],
+    "alternatives": []
+  }
+]

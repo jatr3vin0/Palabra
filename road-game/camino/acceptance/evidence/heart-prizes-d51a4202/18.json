@@ -1,0 +1,98 @@
+{
+  "game": 18,
+  "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Leones superados",
+        "lives": 4,
+        "frame": 92
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Leones superados",
+        "lives": 5,
+        "frame": 182
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "camisa",
+        "lives": 5,
+        "frame": 1606
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "esta",
+        "lives": 6,
+        "frame": 3175
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "sombrero",
+        "lives": 8,
+        "frame": 5648
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "dinero",
+        "lives": 10,
+        "frame": 7442
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "abrigo",
+        "lives": 10,
+        "frame": 9954
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "me despierto",
+        "lives": 10,
+        "frame": 11706
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "mano",
+        "lives": 11,
+        "frame": 14715
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "me duele",
+        "lives": 11,
+        "frame": 16640
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "mis",
+        "lives": 10,
+        "frame": 19160
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "generoso",
+        "lives": 11,
+        "frame": 20683
+      }
+    ],
+    "lives": 11,
+    "awarded": 25,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

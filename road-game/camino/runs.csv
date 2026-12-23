@@ -1,0 +1,41 @@
+index,name,seconds,words,shards,picked,available,deaths
+0,El Campo del Evangelista,145.4,25,0,61,100,0
+1,El Pantano del Desánimo,155.8,25,1,55,100,0
+2,La Aldea de la Moralidad,172.8,24,3,103,155,0
+3,El Monte Sinaí,165.4,24,3,179,248,3
+4,La Puerta Estrecha,163.4,25,3,60,100,0
+5,La Casa del Intérprete,184.3,25,3,37,110,0
+6,La Sala del Polvo,172.2,24,3,138,208,0
+7,El Cuarto de Pasión y Paciencia,169.8,24,3,89,191,0
+8,El Fuego tras el Muro,150.6,25,3,139,240,0
+9,El Baño del Jardín,154.2,25,3,106,218,0
+10,El Cuarto del Hombre del Rastrillo,161.5,24,3,154,233,0
+11,El Camino del Muro de la Salvación,165.3,24,3,57,96,0
+12,La Cruz,148.9,25,3,161,228,0
+13,La Hondonada de los Tres Durmientes,169.3,25,3,150,236,0
+14,La Colina Dificultad,148.8,24,3,157,314,0
+15,El Cenador de la Colina,203.8,24,3,240,464,0
+16,El Paso del Gigante Maul,160.0,25,3,188,240,0
+17,El Paso de los Leones Encadenados,179.5,25,3,64,100,0
+18,El Palacio Hermoso,143.0,24,3,129,213,0
+19,El Valle de la Humillación,188.1,24,3,66,96,0
+20,El Valle de Sombra de Muerte,178.0,25,3,64,100,0
+21,La Cueva a la Salida del Valle,183.4,25,3,167,229,2
+22,La Posada de Gayo,166.2,24,3,177,236,0
+23,La Feria de la Vanidad,181.7,24,3,60,96,0
+24,El Tribunal de la Feria,167.7,25,3,171,247,0
+25,La Casa de Mnasón,148.9,25,3,166,243,0
+26,La Mina de Plata de Demas,194.5,24,3,72,96,0
+27,El Pilar de Sal,184.6,24,3,52,96,0
+28,El Río de Dios,173.9,25,3,165,235,0
+29,El Prado del Atajo,193.2,25,3,59,100,0
+30,El Castillo de la Desesperación,197.0,24,3,201,248,0
+31,Los Montes Deleitables,197.0,24,3,268,477,0
+32,El Precipicio del Error,201.1,25,3,244,486,1
+33,Las Tumbas del Monte Cautela,202.2,25,3,134,192,0
+34,La Encrucijada del Adulador,190.9,24,3,70,96,0
+35,La Tierra Encantada,192.8,24,3,56,96,0
+36,El Cenador del Perezoso,198.1,24,3,213,468,0
+37,Los Jardines de Beulah,199.4,24,3,57,96,0
+38,El Río de la Muerte,208.2,23,3,49,92,0
+39,La Ciudad Celestial,206.6,23,3,158,232,0

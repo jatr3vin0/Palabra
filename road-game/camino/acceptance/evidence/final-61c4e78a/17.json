@@ -1,0 +1,313 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 17,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.6166666666666669,
+      "dir": 1,
+      "task": "escribir"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.7591666666666654,
+      "y": 0,
+      "v": 0,
+      "t": 1.033333333333332,
+      "dir": 1,
+      "task": "escribir"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 2 pts · 0/25\nSeguir · escribir\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nLos refugios\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · El Palacio y los Gigantes\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Toma tinta para escribir",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Toma tinta para escribir",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 10,
+      "words": 25,
+      "total": 25,
+      "coins": 333,
+      "settled": 331,
+      "reportLog": [
+        "489 · juego · Acierto",
+        "489 · juego · Escuchado",
+        "485 · amable · Acierto",
+        "485 · amable · Escuchado",
+        "481 · nuestra · Acierto",
+        "481 · nuestra · Escuchado",
+        "477 · idea · Acierto",
+        "477 · idea · Escuchado",
+        "473 · amigo · Acierto",
+        "473 · amigo · Escuchado",
+        "469 · tía · Acierto",
+        "469 · tía · Escuchado",
+        "465 · pregunta · Acierto",
+        "465 · pregunta · Escuchado",
+        "461 · leproso · Acierto",
+        "461 · leproso · Escuchado",
+        "457 · sano · Acierto",
+        "457 · sano · Escuchado",
+        "453 · usar · Acierto",
+        "453 · usar · Escuchado",
+        "449 · boca · Acierto",
+        "449 · boca · Escuchado",
+        "441 · vender · Acierto",
+        "441 · vender · Escuchado",
+        "437 · siempre · Acierto",
+        "437 · siempre · Escuchado",
+        "433 · me acuesto · Acierto",
+        "433 · me acuesto · Escuchado",
+        "429 · escuchar · Acierto",
+        "429 · escuchar · Escuchado",
+        "425 · me levanto · Acierto",
+        "425 · me levanto · Escuchado",
+        "421 · estas · Acierto",
+        "421 · estas · Escuchado",
+        "417 · entrar · Acierto",
+        "417 · entrar · Escuchado",
+        "409 · zapato · Acierto",
+        "409 · zapato · Escuchado",
+        "445 · cabeza · Acierto",
+        "445 · cabeza · Escuchado",
+        "413 · tela · Acierto",
+        "413 · tela · Escuchado",
+        "405 · subir · Acierto",
+        "405 · subir · Escuchado",
+        "401 · barato · Acierto",
+        "401 · barato · Escuchado",
+        "397 · precio · Acierto",
+        "397 · precio · Escuchado",
+        "393 · escribir · Acierto",
+        "393 · escribir · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "juego",
+      "amable",
+      "nuestra",
+      "idea",
+      "amigo",
+      "tía",
+      "pregunta",
+      "leproso",
+      "sano",
+      "usar",
+      "boca",
+      "vender",
+      "siempre",
+      "me acuesto",
+      "escuchar",
+      "me levanto",
+      "estas",
+      "entrar",
+      "zapato",
+      "cabeza",
+      "tela",
+      "subir",
+      "barato",
+      "precio",
+      "escribir"
+    ],
+    "heard": [
+      "juego",
+      "amable",
+      "nuestra",
+      "idea",
+      "amigo",
+      "tía",
+      "pregunta",
+      "leproso",
+      "sano",
+      "usar",
+      "boca",
+      "vender",
+      "siempre",
+      "me acuesto",
+      "escuchar",
+      "me levanto",
+      "estas",
+      "entrar",
+      "zapato",
+      "cabeza",
+      "tela",
+      "subir",
+      "barato",
+      "precio",
+      "escribir"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Sube · Toma tinta para escribir · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "uno",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "dos",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "tres",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Toma la llave · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para subir usa la escalera · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Elige el zapato reforzado · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Me levanto al amanecer. Elige el sol · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Pasa siempre en verde",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para usar el carro acciona el freno · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Ilumina la pregunta. Toma la luciérnaga · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Nuestra cesta lleva manzanas. Toma una · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Termina el juego. Rebota en el resorte",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

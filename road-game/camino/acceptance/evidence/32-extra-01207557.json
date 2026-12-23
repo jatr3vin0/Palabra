@@ -1,0 +1,5935 @@
+{
+  "build": "01207557275112a8ffd657c8487009de18511542d787037b8d39a423ceb91213",
+  "route": "extra",
+  "observations": {
+    "herding-round-3-0": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 31,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": true,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": true,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.13333333333333333,
+          "v": 0.6045483870967743
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "el empleo"
+      },
+      "state": {
+        "x": 2.58929747662391,
+        "y": 0,
+        "v": 0,
+        "vx": -0.247706733009228,
+        "t": 9.841666666666748,
+        "a": 9.841666666666748,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 2,
+        "inv": -9.841666666666748,
+        "tip": "Guía tres ovejas al corral. Cuenta y cierra.",
+        "msg": "Abre · Se cierra en siete segundos",
+        "ttl": -5.383333333333389,
+        "done": false,
+        "camera": 5,
+        "sky": "#a4c2ce",
+        "ground": "#cfe4e6",
+        "strike": -6.321666666666771,
+        "score": "1/3 · Abierto 1",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "origin": {
+          "u": 0.2704092834879914,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "carga",
+        "lastLabel": "carga"
+      },
+      "sheepField": {
+        "herd": [
+          {
+            "id": 0,
+            "x": 5.638430310592758,
+            "v": 1.0524595277154027,
+            "spook": 0,
+            "admitted": false,
+            "caught": 0,
+            "lane": 0,
+            "inside": false
+          },
+          {
+            "id": 1,
+            "x": 8.241855711136719,
+            "v": -0.30646356126889324,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 1,
+            "inside": true
+          },
+          {
+            "id": 2,
+            "x": 5.218567388793548,
+            "v": 0.9002940237767286,
+            "spook": 0,
+            "admitted": false,
+            "caught": 0,
+            "lane": 2,
+            "inside": false
+          },
+          {
+            "id": 3,
+            "x": 6.562637178966661,
+            "v": -0.08075918787630922,
+            "spook": 0,
+            "admitted": false,
+            "caught": 0,
+            "lane": 0,
+            "inside": false
+          }
+        ],
+        "count": 1,
+        "gate": 0.16666666666653931,
+        "gateSwing": 1,
+        "locked": false,
+        "openedLeft": 1,
+        "openedRight": 0,
+        "closing": 0,
+        "miscounts": 0,
+        "slipped": 0,
+        "pluggedStops": 0,
+        "sheepEntries": 1,
+        "command": "",
+        "voice": 0,
+        "called": 0,
+        "deniedCalls": 0,
+        "brakes": 35,
+        "damped": "hielo",
+        "wolf": 6.760250000000102,
+        "wolfDirection": -1,
+        "wolfSpeed": 1.19,
+        "wolfTarget": 0,
+        "scare": 0,
+        "wolfCatches": 0,
+        "dog": 1.31,
+        "dogGoal": 1.31,
+        "dogCommand": "",
+        "dogTime": 0,
+        "dogNudges": 0,
+        "ballX": 1.61,
+        "ballV": 0,
+        "ballSize": 0.21,
+        "ballExit": false,
+        "ballArmed": false,
+        "counterforce": 0,
+        "pushBall": 0,
+        "parked": false,
+        "lamb": false,
+        "delivered": false,
+        "dusk": false,
+        "radius": 7,
+        "avalanche": -1.05,
+        "slideStarted": false,
+        "avalancheFails": 0,
+        "rockBlocked": 0,
+        "rockJumped": false
+      },
+      "prompt": "Guía tres ovejas al corral. Cuenta y cierra.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 1910.3999999985099
+        },
+        {
+          "text": "La campana",
+          "language": "es-ES",
+          "at": 4201.89999999851
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 5915.800000000745
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 7550.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 2.457312925170068,
+          "at": 4201.89999999851
+        },
+        {
+          "value": 168,
+          "time": 4.056587301587301,
+          "at": 5799.699999999255
+        },
+        {
+          "value": 546,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 644,
+          "time": 4.166882086167801,
+          "at": 5915.89999999851
+        },
+        {
+          "value": 546,
+          "time": 4.187199546485261,
+          "at": 5933.10000000149
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.39999999851
+        }
+      ],
+      "buffers": []
+    },
+    "herding-round-3-1": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 31,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": true,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": true,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.13333333333333333,
+          "v": 0.6045483870967743
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "el empleo"
+      },
+      "state": {
+        "x": 0.5921695886760051,
+        "y": 0,
+        "v": 0,
+        "vx": -0.19493831157140792,
+        "t": 18.133333333332946,
+        "a": 18.133333333332946,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 2,
+        "inv": -18.133333333332946,
+        "tip": "Guía tres ovejas al corral. Cuenta y cierra.",
+        "msg": "Se salió una oveja · Cuenta otra vez",
+        "ttl": 0.8916666666666679,
+        "done": false,
+        "camera": 5,
+        "sky": "#a4c2ce",
+        "ground": "#cfe4e6",
+        "strike": -6.371666666666774,
+        "score": "0/3 · Abierto 1",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "origin": {
+          "u": 0.11000000000000001,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "carga",
+        "lastLabel": "carga"
+      },
+      "sheepField": {
+        "herd": [
+          {
+            "id": 0,
+            "x": 5.607348771207754,
+            "v": -0.37862211168496934,
+            "spook": 0,
+            "admitted": false,
+            "caught": 0,
+            "lane": 0,
+            "inside": false
+          },
+          {
+            "id": 1,
+            "x": 7.768108939860806,
+            "v": 0.3605994583307177,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 1,
+            "inside": false
+          },
+          {
+            "id": 2,
+            "x": 0.63,
+            "v": -0.9311594055034107,
+            "spook": 0,
+            "admitted": false,
+            "caught": 0,
+            "lane": 2,
+            "inside": false
+          },
+          {
+            "id": 3,
+            "x": 6.525543310570614,
+            "v": -0.001625430367950802,
+            "spook": 0,
+            "admitted": false,
+            "caught": 0,
+            "lane": 0,
+            "inside": false
+          }
+        ],
+        "count": 0,
+        "gate": 0.11666666666653933,
+        "gateSwing": 1,
+        "locked": false,
+        "openedLeft": 2,
+        "openedRight": 0,
+        "closing": 1,
+        "miscounts": 1,
+        "slipped": 1,
+        "pluggedStops": 0,
+        "sheepEntries": 2,
+        "command": "",
+        "voice": 0,
+        "called": 0,
+        "deniedCalls": 0,
+        "brakes": 71,
+        "damped": "hielo",
+        "wolf": 7.95450000000006,
+        "wolfDirection": -1,
+        "wolfSpeed": 0.93,
+        "wolfTarget": -1,
+        "scare": 0,
+        "wolfCatches": 2,
+        "dog": 1.31,
+        "dogGoal": 1.31,
+        "dogCommand": "",
+        "dogTime": 0,
+        "dogNudges": 0,
+        "ballX": 1.61,
+        "ballV": 0,
+        "ballSize": 0.21,
+        "ballExit": false,
+        "ballArmed": false,
+        "counterforce": 0,
+        "pushBall": 0,
+        "parked": false,
+        "lamb": false,
+        "delivered": false,
+        "dusk": false,
+        "radius": 7,
+        "avalanche": -1.05,
+        "slideStarted": false,
+        "avalancheFails": 0,
+        "rockBlocked": 0,
+        "rockJumped": false
+      },
+      "prompt": "Guía tres ovejas al corral. Cuenta y cierra.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 1910.3999999985099
+        },
+        {
+          "text": "La campana",
+          "language": "es-ES",
+          "at": 4201.89999999851
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 5915.800000000745
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 7550.699999999255
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 14817.699999999255
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 16049.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 2.457312925170068,
+          "at": 4201.89999999851
+        },
+        {
+          "value": 168,
+          "time": 4.056587301587301,
+          "at": 5799.699999999255
+        },
+        {
+          "value": 546,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 644,
+          "time": 4.166882086167801,
+          "at": 5915.89999999851
+        },
+        {
+          "value": 546,
+          "time": 4.187199546485261,
+          "at": 5933.10000000149
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 168,
+          "time": 12.436088435374149,
+          "at": 14182.39999999851
+        },
+        {
+          "value": 33,
+          "time": 13.031972789115647,
+          "at": 14516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.456224489795918,
+          "at": 16198.60000000149
+        },
+        {
+          "value": 168,
+          "time": 14.505566893424037,
+          "at": 16249.39999999851
+        },
+        {
+          "value": 33,
+          "time": 18.35224489795918,
+          "at": 19832.60000000149
+        },
+        {
+          "value": 168,
+          "time": 19.58783446712018,
+          "at": 21332.39999999851
+        },
+        {
+          "value": 168,
+          "time": 21.715362811791383,
+          "at": 23464.89999999851
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 14517.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 19834.199999999255
+        }
+      ]
+    },
+    "herding-round-3-2": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 31,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": true,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": true,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.13333333333333333,
+          "v": 0.6045483870967743
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "el empleo"
+      },
+      "state": {
+        "x": 5.569484964831264,
+        "y": 0,
+        "v": 0,
+        "vx": 0.3285173505926768,
+        "t": 27.624999999999073,
+        "a": 27.624999999999073,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 4,
+        "inv": -27.624999999999073,
+        "tip": "Guía tres ovejas al corral. Cuenta y cierra.",
+        "msg": "Faltan ovejas · Abre otra vez",
+        "ttl": 1.1083333333333338,
+        "done": false,
+        "camera": 5,
+        "sky": "#a4c2ce",
+        "ground": "#cfe4e6",
+        "strike": -6.63000000000012,
+        "score": "2/3 · Abre",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "origin": {
+          "u": 0.5542366633172632,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "lobo",
+        "lastLabel": "lobo"
+      },
+      "sheepField": {
+        "herd": [
+          {
+            "id": 0,
+            "x": 8.029792713707263,
+            "v": 1.9373442507822658,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": true
+          },
+          {
+            "id": 1,
+            "x": 8.27793043972492,
+            "v": 0.3505138117018417,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 1,
+            "inside": true
+          },
+          {
+            "id": 2,
+            "x": 7.675708579740751,
+            "v": -0.07199584673854076,
+            "spook": 0,
+            "admitted": false,
+            "caught": 0,
+            "lane": 2,
+            "inside": false
+          },
+          {
+            "id": 3,
+            "x": 6.564866476811237,
+            "v": -0.08438876820602405,
+            "spook": 0,
+            "admitted": false,
+            "caught": 0,
+            "lane": 0,
+            "inside": false
+          }
+        ],
+        "count": 2,
+        "gate": 0,
+        "gateSwing": 0.4599999999999995,
+        "locked": false,
+        "openedLeft": 3,
+        "openedRight": 0,
+        "closing": 3,
+        "miscounts": 3,
+        "slipped": 2,
+        "pluggedStops": 0,
+        "sheepEntries": 5,
+        "command": "",
+        "voice": 0,
+        "called": 0,
+        "deniedCalls": 0,
+        "brakes": 109,
+        "damped": "hielo",
+        "wolf": 4.637500000000188,
+        "wolfDirection": -1,
+        "wolfSpeed": 0.93,
+        "wolfTarget": -1,
+        "scare": 0,
+        "wolfCatches": 3,
+        "dog": 1.31,
+        "dogGoal": 1.31,
+        "dogCommand": "",
+        "dogTime": 0,
+        "dogNudges": 0,
+        "ballX": 1.61,
+        "ballV": 0,
+        "ballSize": 0.21,
+        "ballExit": false,
+        "ballArmed": false,
+        "counterforce": 0,
+        "pushBall": 0,
+        "parked": false,
+        "lamb": false,
+        "delivered": false,
+        "dusk": false,
+        "radius": 7,
+        "avalanche": -1.05,
+        "slideStarted": false,
+        "avalancheFails": 0,
+        "rockBlocked": 0,
+        "rockJumped": false
+      },
+      "prompt": "Guía tres ovejas al corral. Cuenta y cierra.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 1910.3999999985099
+        },
+        {
+          "text": "La campana",
+          "language": "es-ES",
+          "at": 4201.89999999851
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 5915.800000000745
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 7550.699999999255
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 14817.699999999255
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 16049.10000000149
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 23883.800000000745
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 24849.800000000745
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 31148.39999999851
+        },
+        {
+          "text": "lobo",
+          "language": "es-ES",
+          "at": 32333.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 33298.199999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 2.457312925170068,
+          "at": 4201.89999999851
+        },
+        {
+          "value": 168,
+          "time": 4.056587301587301,
+          "at": 5799.699999999255
+        },
+        {
+          "value": 546,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 644,
+          "time": 4.166882086167801,
+          "at": 5915.89999999851
+        },
+        {
+          "value": 546,
+          "time": 4.187199546485261,
+          "at": 5933.10000000149
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 168,
+          "time": 12.436088435374149,
+          "at": 14182.39999999851
+        },
+        {
+          "value": 33,
+          "time": 13.031972789115647,
+          "at": 14516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.456224489795918,
+          "at": 16198.60000000149
+        },
+        {
+          "value": 168,
+          "time": 14.505566893424037,
+          "at": 16249.39999999851
+        },
+        {
+          "value": 33,
+          "time": 18.35224489795918,
+          "at": 19832.60000000149
+        },
+        {
+          "value": 168,
+          "time": 19.58783446712018,
+          "at": 21332.39999999851
+        },
+        {
+          "value": 168,
+          "time": 21.715362811791383,
+          "at": 23464.89999999851
+        },
+        {
+          "value": 168,
+          "time": 22.226201814058957,
+          "at": 23977.300000000745
+        },
+        {
+          "value": 33,
+          "time": 24.850929705215417,
+          "at": 26331.60000000149
+        },
+        {
+          "value": 168,
+          "time": 24.986473922902494,
+          "at": 26731.300000000745
+        },
+        {
+          "value": 168,
+          "time": 25.98783446712018,
+          "at": 27731.39999999851
+        },
+        {
+          "value": 168,
+          "time": 28.896133786848072,
+          "at": 30637.89999999851
+        },
+        {
+          "value": 168,
+          "time": 31.517086167800453,
+          "at": 33264.60000000149
+        },
+        {
+          "value": 546,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 644,
+          "time": 31.54611111111111,
+          "at": 33298.300000000745
+        },
+        {
+          "value": 546,
+          "time": 31.56642857142857,
+          "at": 33314.300000000745
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 14517.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 19834.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 26332.60000000149
+        }
+      ]
+    },
+    "herding-round-3-3": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 4,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 31,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": true,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": true,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.13333333333333333,
+          "v": 0.6045483870967743
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "el empleo"
+      },
+      "state": {
+        "x": 6.5921583529525405,
+        "y": 0,
+        "v": 0,
+        "vx": -0.3357738237337215,
+        "t": 30.433333333332246,
+        "a": 30.433333333332246,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -30.433333333332246,
+        "tip": "Guía tres ovejas al corral. Cuenta y cierra.",
+        "msg": "Sobran ovejas · La cuenta no coincide",
+        "ttl": 0.9333333333333345,
+        "done": false,
+        "camera": 5,
+        "sky": "#a4c2ce",
+        "ground": "#cfe4e6",
+        "strike": -0.16333333333333347,
+        "score": "4/3 · Abierto 7",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "origin": {
+          "u": 0.6516341288526228,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "lobo",
+        "lastLabel": "lobo"
+      },
+      "sheepField": {
+        "herd": [
+          {
+            "id": 0,
+            "x": 9.33226116432445,
+            "v": -0.46439805001715384,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": true
+          },
+          {
+            "id": 1,
+            "x": 8.787956613494224,
+            "v": -0.7285438429373328,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 1,
+            "inside": true
+          },
+          {
+            "id": 2,
+            "x": 8.174238290176481,
+            "v": 1.47002951516383,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 2,
+            "inside": true
+          },
+          {
+            "id": 3,
+            "x": 8.314523219566288,
+            "v": 1.8642619630548134,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": true
+          }
+        ],
+        "count": 4,
+        "gate": 6.324999999999976,
+        "gateSwing": 1,
+        "locked": false,
+        "openedLeft": 4,
+        "openedRight": 0,
+        "closing": 3,
+        "miscounts": 3,
+        "slipped": 2,
+        "pluggedStops": 0,
+        "sheepEntries": 7,
+        "command": "",
+        "voice": 0,
+        "called": 0,
+        "deniedCalls": 0,
+        "brakes": 145,
+        "damped": "hielo",
+        "wolf": 6.675916666666791,
+        "wolfDirection": 1,
+        "wolfSpeed": 0.93,
+        "wolfTarget": -1,
+        "scare": 0,
+        "wolfCatches": 3,
+        "dog": 1.31,
+        "dogGoal": 1.31,
+        "dogCommand": "",
+        "dogTime": 0,
+        "dogNudges": 0,
+        "ballX": 1.61,
+        "ballV": 0,
+        "ballSize": 0.21,
+        "ballExit": false,
+        "ballArmed": false,
+        "counterforce": 0,
+        "pushBall": 0,
+        "parked": false,
+        "lamb": false,
+        "delivered": false,
+        "dusk": false,
+        "radius": 7,
+        "avalanche": -1.05,
+        "slideStarted": false,
+        "avalancheFails": 0,
+        "rockBlocked": 0,
+        "rockJumped": false
+      },
+      "prompt": "Guía tres ovejas al corral. Cuenta y cierra.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 1910.3999999985099
+        },
+        {
+          "text": "La campana",
+          "language": "es-ES",
+          "at": 4201.89999999851
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 5915.800000000745
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 7550.699999999255
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 14817.699999999255
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 16049.10000000149
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 23883.800000000745
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 24849.800000000745
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 31148.39999999851
+        },
+        {
+          "text": "lobo",
+          "language": "es-ES",
+          "at": 32333.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 33298.199999999255
+        },
+        {
+          "text": "tres",
+          "language": "es-ES",
+          "at": 35681.39999999851
+        },
+        {
+          "text": "cuatro",
+          "language": "es-ES",
+          "at": 35747.800000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 2.457312925170068,
+          "at": 4201.89999999851
+        },
+        {
+          "value": 168,
+          "time": 4.056587301587301,
+          "at": 5799.699999999255
+        },
+        {
+          "value": 546,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 644,
+          "time": 4.166882086167801,
+          "at": 5915.89999999851
+        },
+        {
+          "value": 546,
+          "time": 4.187199546485261,
+          "at": 5933.10000000149
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 168,
+          "time": 12.436088435374149,
+          "at": 14182.39999999851
+        },
+        {
+          "value": 33,
+          "time": 13.031972789115647,
+          "at": 14516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.456224489795918,
+          "at": 16198.60000000149
+        },
+        {
+          "value": 168,
+          "time": 14.505566893424037,
+          "at": 16249.39999999851
+        },
+        {
+          "value": 33,
+          "time": 18.35224489795918,
+          "at": 19832.60000000149
+        },
+        {
+          "value": 168,
+          "time": 19.58783446712018,
+          "at": 21332.39999999851
+        },
+        {
+          "value": 168,
+          "time": 21.715362811791383,
+          "at": 23464.89999999851
+        },
+        {
+          "value": 168,
+          "time": 22.226201814058957,
+          "at": 23977.300000000745
+        },
+        {
+          "value": 33,
+          "time": 24.850929705215417,
+          "at": 26331.60000000149
+        },
+        {
+          "value": 168,
+          "time": 24.986473922902494,
+          "at": 26731.300000000745
+        },
+        {
+          "value": 168,
+          "time": 25.98783446712018,
+          "at": 27731.39999999851
+        },
+        {
+          "value": 168,
+          "time": 28.896133786848072,
+          "at": 30637.89999999851
+        },
+        {
+          "value": 168,
+          "time": 31.517086167800453,
+          "at": 33264.60000000149
+        },
+        {
+          "value": 546,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 644,
+          "time": 31.54611111111111,
+          "at": 33298.300000000745
+        },
+        {
+          "value": 546,
+          "time": 31.56642857142857,
+          "at": 33314.300000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.89999999851
+        },
+        {
+          "value": 168,
+          "time": 33.85649659863946,
+          "at": 35597.60000000149
+        },
+        {
+          "value": 546,
+          "time": 33.937766439909296,
+          "at": 35681.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 33.937766439909296,
+          "at": 35681.300000000745
+        },
+        {
+          "value": 644,
+          "time": 33.937766439909296,
+          "at": 35684.699999999255
+        },
+        {
+          "value": 546,
+          "time": 33.955181405895694,
+          "at": 35697.5
+        },
+        {
+          "value": 546,
+          "time": 34.00742630385488,
+          "at": 35747.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 34.00742630385488,
+          "at": 35747.800000000745
+        },
+        {
+          "value": 840,
+          "time": 34.00742630385488,
+          "at": 35747.89999999851
+        },
+        {
+          "value": 546,
+          "time": 34.01613378684807,
+          "at": 35764.300000000745
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 14517.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 19834.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 26332.60000000149
+        }
+      ]
+    },
+    "herding-round-3-5": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 31,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": true,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": true,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.13333333333333333,
+          "v": 0.6045483870967743
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "el empleo"
+      },
+      "state": {
+        "x": 4.843919784021616,
+        "y": 0,
+        "v": 0,
+        "vx": 0.13076321077382574,
+        "t": 37.066666666665206,
+        "a": 37.066666666665206,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": -1,
+        "coins": 8,
+        "inv": -37.066666666665206,
+        "tip": "Guía tres ovejas al corral. Cuenta y cierra.",
+        "msg": "Faltan ovejas · Abre otra vez",
+        "ttl": 0.9416666666666678,
+        "done": false,
+        "camera": 5,
+        "sky": "#a4c2ce",
+        "ground": "#cfe4e6",
+        "strike": -6.796666666666795,
+        "score": "2/3 · Abre",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "origin": {
+          "u": 0.4851352175258682,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "lobo",
+        "lastLabel": "lobo"
+      },
+      "sheepField": {
+        "herd": [
+          {
+            "id": 0,
+            "x": 8.728287333419566,
+            "v": 0.6675016338958969,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": true
+          },
+          {
+            "id": 1,
+            "x": 7.679910717904084,
+            "v": -0.010713851509880523,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 1,
+            "inside": false
+          },
+          {
+            "id": 2,
+            "x": 8.501738593191549,
+            "v": -0.9010525343209704,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 2,
+            "inside": true
+          },
+          {
+            "id": 3,
+            "x": 6.478280544568621,
+            "v": 0.16968123948121192,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": false
+          }
+        ],
+        "count": 2,
+        "gate": 0,
+        "gateSwing": 0,
+        "locked": false,
+        "openedLeft": 4,
+        "openedRight": 0,
+        "closing": 4,
+        "miscounts": 4,
+        "slipped": 5,
+        "pluggedStops": 0,
+        "sheepEntries": 8,
+        "command": "",
+        "voice": 0,
+        "called": 0,
+        "deniedCalls": 0,
+        "brakes": 161,
+        "damped": "hielo",
+        "wolf": 3.9822500000001644,
+        "wolfDirection": -1,
+        "wolfSpeed": 0.93,
+        "wolfTarget": -1,
+        "scare": 0,
+        "wolfCatches": 3,
+        "dog": 1.31,
+        "dogGoal": 1.31,
+        "dogCommand": "",
+        "dogTime": 0,
+        "dogNudges": 0,
+        "ballX": 1.61,
+        "ballV": 0,
+        "ballSize": 0.21,
+        "ballExit": false,
+        "ballArmed": false,
+        "counterforce": 0,
+        "pushBall": 0,
+        "parked": false,
+        "lamb": false,
+        "delivered": false,
+        "dusk": false,
+        "radius": 7,
+        "avalanche": -1.05,
+        "slideStarted": false,
+        "avalancheFails": 0,
+        "rockBlocked": 0,
+        "rockJumped": false
+      },
+      "prompt": "Guía tres ovejas al corral. Cuenta y cierra.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 1910.3999999985099
+        },
+        {
+          "text": "La campana",
+          "language": "es-ES",
+          "at": 4201.89999999851
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 5915.800000000745
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 7550.699999999255
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 14817.699999999255
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 16049.10000000149
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 23883.800000000745
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 24849.800000000745
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 31148.39999999851
+        },
+        {
+          "text": "lobo",
+          "language": "es-ES",
+          "at": 32333.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 33298.199999999255
+        },
+        {
+          "text": "tres",
+          "language": "es-ES",
+          "at": 35681.39999999851
+        },
+        {
+          "text": "cuatro",
+          "language": "es-ES",
+          "at": 35747.800000000745
+        },
+        {
+          "text": "visitante",
+          "language": "es-ES",
+          "at": 36951.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 41731.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 2.457312925170068,
+          "at": 4201.89999999851
+        },
+        {
+          "value": 168,
+          "time": 4.056587301587301,
+          "at": 5799.699999999255
+        },
+        {
+          "value": 546,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 644,
+          "time": 4.166882086167801,
+          "at": 5915.89999999851
+        },
+        {
+          "value": 546,
+          "time": 4.187199546485261,
+          "at": 5933.10000000149
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 168,
+          "time": 12.436088435374149,
+          "at": 14182.39999999851
+        },
+        {
+          "value": 33,
+          "time": 13.031972789115647,
+          "at": 14516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.456224489795918,
+          "at": 16198.60000000149
+        },
+        {
+          "value": 168,
+          "time": 14.505566893424037,
+          "at": 16249.39999999851
+        },
+        {
+          "value": 33,
+          "time": 18.35224489795918,
+          "at": 19832.60000000149
+        },
+        {
+          "value": 168,
+          "time": 19.58783446712018,
+          "at": 21332.39999999851
+        },
+        {
+          "value": 168,
+          "time": 21.715362811791383,
+          "at": 23464.89999999851
+        },
+        {
+          "value": 168,
+          "time": 22.226201814058957,
+          "at": 23977.300000000745
+        },
+        {
+          "value": 33,
+          "time": 24.850929705215417,
+          "at": 26331.60000000149
+        },
+        {
+          "value": 168,
+          "time": 24.986473922902494,
+          "at": 26731.300000000745
+        },
+        {
+          "value": 168,
+          "time": 25.98783446712018,
+          "at": 27731.39999999851
+        },
+        {
+          "value": 168,
+          "time": 28.896133786848072,
+          "at": 30637.89999999851
+        },
+        {
+          "value": 168,
+          "time": 31.517086167800453,
+          "at": 33264.60000000149
+        },
+        {
+          "value": 546,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 644,
+          "time": 31.54611111111111,
+          "at": 33298.300000000745
+        },
+        {
+          "value": 546,
+          "time": 31.56642857142857,
+          "at": 33314.300000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.89999999851
+        },
+        {
+          "value": 168,
+          "time": 33.85649659863946,
+          "at": 35597.60000000149
+        },
+        {
+          "value": 546,
+          "time": 33.937766439909296,
+          "at": 35681.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 33.937766439909296,
+          "at": 35681.300000000745
+        },
+        {
+          "value": 644,
+          "time": 33.937766439909296,
+          "at": 35684.699999999255
+        },
+        {
+          "value": 546,
+          "time": 33.955181405895694,
+          "at": 35697.5
+        },
+        {
+          "value": 546,
+          "time": 34.00742630385488,
+          "at": 35747.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 34.00742630385488,
+          "at": 35747.800000000745
+        },
+        {
+          "value": 840,
+          "time": 34.00742630385488,
+          "at": 35747.89999999851
+        },
+        {
+          "value": 546,
+          "time": 34.01613378684807,
+          "at": 35764.300000000745
+        },
+        {
+          "value": 728,
+          "time": 34.9971768707483,
+          "at": 36742.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 34.9971768707483,
+          "at": 36742.199999999255
+        },
+        {
+          "value": 728,
+          "time": 34.9971768707483,
+          "at": 36742.300000000745
+        },
+        {
+          "value": 728,
+          "time": 35.08715419501134,
+          "at": 36841.699999999255
+        },
+        {
+          "value": 1484,
+          "time": 35.09586167800454,
+          "at": 36842.800000000745
+        },
+        {
+          "value": 728,
+          "time": 35.09586167800454,
+          "at": 36843.10000000149
+        },
+        {
+          "value": 168,
+          "time": 36.26556689342404,
+          "at": 38014.5
+        },
+        {
+          "value": 168,
+          "time": 36.2858843537415,
+          "at": 38032.5
+        },
+        {
+          "value": 168,
+          "time": 36.486156462585036,
+          "at": 38234.699999999255
+        },
+        {
+          "value": 168,
+          "time": 40.38710884353742,
+          "at": 42130.699999999255
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 14517.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 19834.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 26332.60000000149
+        }
+      ]
+    },
+    "herding-round-3-6": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 31,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": true,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": true,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.13333333333333333,
+          "v": 0.6045483870967743
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "el empleo"
+      },
+      "state": {
+        "x": 6.645603222941324,
+        "y": 0,
+        "v": 0,
+        "vx": -0.30843201071708654,
+        "t": 38.749999999998444,
+        "a": 38.749999999998444,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -38.749999999998444,
+        "tip": "Guía tres ovejas al corral. Cuenta y cierra.",
+        "msg": "Abre · Se cierra en siete segundos",
+        "ttl": 0.7750000000000017,
+        "done": false,
+        "camera": 5,
+        "sky": "#a4c2ce",
+        "ground": "#cfe4e6",
+        "strike": -0.16333333333333347,
+        "score": "3/3 · Abierto 7",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "origin": {
+          "u": 0.6567241164706024,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "visitante",
+        "lastLabel": "visitante"
+      },
+      "sheepField": {
+        "herd": [
+          {
+            "id": 0,
+            "x": 9.102300852064465,
+            "v": 0.29638965903841025,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": true
+          },
+          {
+            "id": 1,
+            "x": 8.322106153714971,
+            "v": 1.7384592173561677,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 1,
+            "inside": true
+          },
+          {
+            "id": 2,
+            "x": 8.990814324490737,
+            "v": 1.1747272802424236,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 2,
+            "inside": true
+          },
+          {
+            "id": 3,
+            "x": 6.911583485307595,
+            "v": 0.3597133055748423,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": false
+          }
+        ],
+        "count": 3,
+        "gate": 6.324999999999976,
+        "gateSwing": 1,
+        "locked": false,
+        "openedLeft": 5,
+        "openedRight": 0,
+        "closing": 4,
+        "miscounts": 4,
+        "slipped": 5,
+        "pluggedStops": 0,
+        "sheepEntries": 9,
+        "command": "",
+        "voice": 0,
+        "called": 0,
+        "deniedCalls": 0,
+        "brakes": 183,
+        "damped": "hielo",
+        "wolf": 4.748583333333468,
+        "wolfDirection": 1,
+        "wolfSpeed": 0.93,
+        "wolfTarget": -1,
+        "scare": 0,
+        "wolfCatches": 3,
+        "dog": 1.31,
+        "dogGoal": 1.31,
+        "dogCommand": "",
+        "dogTime": 0,
+        "dogNudges": 0,
+        "ballX": 1.61,
+        "ballV": 0,
+        "ballSize": 0.21,
+        "ballExit": false,
+        "ballArmed": false,
+        "counterforce": 0,
+        "pushBall": 0,
+        "parked": false,
+        "lamb": false,
+        "delivered": false,
+        "dusk": false,
+        "radius": 7,
+        "avalanche": -1.05,
+        "slideStarted": false,
+        "avalancheFails": 0,
+        "rockBlocked": 0,
+        "rockJumped": false
+      },
+      "prompt": "Guía tres ovejas al corral. Cuenta y cierra.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 1910.3999999985099
+        },
+        {
+          "text": "La campana",
+          "language": "es-ES",
+          "at": 4201.89999999851
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 5915.800000000745
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 7550.699999999255
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 14817.699999999255
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 16049.10000000149
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 23883.800000000745
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 24849.800000000745
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 31148.39999999851
+        },
+        {
+          "text": "lobo",
+          "language": "es-ES",
+          "at": 32333.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 33298.199999999255
+        },
+        {
+          "text": "tres",
+          "language": "es-ES",
+          "at": 35681.39999999851
+        },
+        {
+          "text": "cuatro",
+          "language": "es-ES",
+          "at": 35747.800000000745
+        },
+        {
+          "text": "visitante",
+          "language": "es-ES",
+          "at": 36951.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 41731.10000000149
+        },
+        {
+          "text": "visitante",
+          "language": "es-ES",
+          "at": 42781.800000000745
+        },
+        {
+          "text": "tres",
+          "language": "es-ES",
+          "at": 43764
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 2.457312925170068,
+          "at": 4201.89999999851
+        },
+        {
+          "value": 168,
+          "time": 4.056587301587301,
+          "at": 5799.699999999255
+        },
+        {
+          "value": 546,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 644,
+          "time": 4.166882086167801,
+          "at": 5915.89999999851
+        },
+        {
+          "value": 546,
+          "time": 4.187199546485261,
+          "at": 5933.10000000149
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 168,
+          "time": 12.436088435374149,
+          "at": 14182.39999999851
+        },
+        {
+          "value": 33,
+          "time": 13.031972789115647,
+          "at": 14516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.456224489795918,
+          "at": 16198.60000000149
+        },
+        {
+          "value": 168,
+          "time": 14.505566893424037,
+          "at": 16249.39999999851
+        },
+        {
+          "value": 33,
+          "time": 18.35224489795918,
+          "at": 19832.60000000149
+        },
+        {
+          "value": 168,
+          "time": 19.58783446712018,
+          "at": 21332.39999999851
+        },
+        {
+          "value": 168,
+          "time": 21.715362811791383,
+          "at": 23464.89999999851
+        },
+        {
+          "value": 168,
+          "time": 22.226201814058957,
+          "at": 23977.300000000745
+        },
+        {
+          "value": 33,
+          "time": 24.850929705215417,
+          "at": 26331.60000000149
+        },
+        {
+          "value": 168,
+          "time": 24.986473922902494,
+          "at": 26731.300000000745
+        },
+        {
+          "value": 168,
+          "time": 25.98783446712018,
+          "at": 27731.39999999851
+        },
+        {
+          "value": 168,
+          "time": 28.896133786848072,
+          "at": 30637.89999999851
+        },
+        {
+          "value": 168,
+          "time": 31.517086167800453,
+          "at": 33264.60000000149
+        },
+        {
+          "value": 546,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 644,
+          "time": 31.54611111111111,
+          "at": 33298.300000000745
+        },
+        {
+          "value": 546,
+          "time": 31.56642857142857,
+          "at": 33314.300000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.89999999851
+        },
+        {
+          "value": 168,
+          "time": 33.85649659863946,
+          "at": 35597.60000000149
+        },
+        {
+          "value": 546,
+          "time": 33.937766439909296,
+          "at": 35681.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 33.937766439909296,
+          "at": 35681.300000000745
+        },
+        {
+          "value": 644,
+          "time": 33.937766439909296,
+          "at": 35684.699999999255
+        },
+        {
+          "value": 546,
+          "time": 33.955181405895694,
+          "at": 35697.5
+        },
+        {
+          "value": 546,
+          "time": 34.00742630385488,
+          "at": 35747.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 34.00742630385488,
+          "at": 35747.800000000745
+        },
+        {
+          "value": 840,
+          "time": 34.00742630385488,
+          "at": 35747.89999999851
+        },
+        {
+          "value": 546,
+          "time": 34.01613378684807,
+          "at": 35764.300000000745
+        },
+        {
+          "value": 728,
+          "time": 34.9971768707483,
+          "at": 36742.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 34.9971768707483,
+          "at": 36742.199999999255
+        },
+        {
+          "value": 728,
+          "time": 34.9971768707483,
+          "at": 36742.300000000745
+        },
+        {
+          "value": 728,
+          "time": 35.08715419501134,
+          "at": 36841.699999999255
+        },
+        {
+          "value": 1484,
+          "time": 35.09586167800454,
+          "at": 36842.800000000745
+        },
+        {
+          "value": 728,
+          "time": 35.09586167800454,
+          "at": 36843.10000000149
+        },
+        {
+          "value": 168,
+          "time": 36.26556689342404,
+          "at": 38014.5
+        },
+        {
+          "value": 168,
+          "time": 36.2858843537415,
+          "at": 38032.5
+        },
+        {
+          "value": 168,
+          "time": 36.486156462585036,
+          "at": 38234.699999999255
+        },
+        {
+          "value": 168,
+          "time": 40.38710884353742,
+          "at": 42130.699999999255
+        },
+        {
+          "value": 168,
+          "time": 41.93704081632653,
+          "at": 43680.699999999255
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 14517.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 19834.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 26332.60000000149
+        }
+      ]
+    },
+    "visitor-walks-into-the-corral-and-overfills-it": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 4,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 31,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": true,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": true,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.13333333333333333,
+          "v": 0.6045483870967743
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "el empleo"
+      },
+      "state": {
+        "x": 7.2462734068077905,
+        "y": 0,
+        "v": 0,
+        "vx": 0.23208597937161832,
+        "t": 39.5499999999984,
+        "a": 39.5499999999984,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -39.5499999999984,
+        "tip": "Carga · Recoge el cordero en la cornisa.",
+        "msg": "Sobran ovejas · La cuenta no coincide",
+        "ttl": 1.1500000000000004,
+        "done": false,
+        "camera": 5,
+        "sky": "#a4c2ce",
+        "ground": "#cfe4e6",
+        "strike": 0.07833333333333317,
+        "score": "4/3 · Abierto 7",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "origin": {
+          "u": 0.713930800648361,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "visitante",
+        "lastLabel": "visitante"
+      },
+      "sheepField": {
+        "herd": [
+          {
+            "id": 0,
+            "x": 9.000289447400112,
+            "v": 0.04660322270187662,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": true
+          },
+          {
+            "id": 1,
+            "x": 9.215285138210747,
+            "v": 0.47242009694795606,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 1,
+            "inside": true
+          },
+          {
+            "id": 2,
+            "x": 9.499868282988059,
+            "v": 0.31163018799321085,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 2,
+            "inside": true
+          },
+          {
+            "id": 3,
+            "x": 7.974141842643934,
+            "v": 1.982000326975817,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": true
+          }
+        ],
+        "count": 4,
+        "gate": 6.566666666666655,
+        "gateSwing": 1,
+        "locked": false,
+        "openedLeft": 6,
+        "openedRight": 0,
+        "closing": 5,
+        "miscounts": 4,
+        "slipped": 5,
+        "pluggedStops": 0,
+        "sheepEntries": 10,
+        "command": "",
+        "voice": 0,
+        "called": 0,
+        "deniedCalls": 0,
+        "brakes": 183,
+        "damped": "hielo",
+        "wolf": 5.49258333333344,
+        "wolfDirection": 1,
+        "wolfSpeed": 0.93,
+        "wolfTarget": -1,
+        "scare": 0,
+        "wolfCatches": 3,
+        "dog": 1.31,
+        "dogGoal": 1.31,
+        "dogCommand": "",
+        "dogTime": 0,
+        "dogNudges": 0,
+        "ballX": 1.61,
+        "ballV": 0,
+        "ballSize": 0.21,
+        "ballExit": false,
+        "ballArmed": false,
+        "counterforce": 0,
+        "pushBall": 0,
+        "parked": true,
+        "lamb": false,
+        "delivered": false,
+        "dusk": false,
+        "radius": 7,
+        "avalanche": -1.05,
+        "slideStarted": false,
+        "avalancheFails": 0,
+        "rockBlocked": 0,
+        "rockJumped": false
+      },
+      "prompt": "Carga · Recoge el cordero en la cornisa.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 1910.3999999985099
+        },
+        {
+          "text": "La campana",
+          "language": "es-ES",
+          "at": 4201.89999999851
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 5915.800000000745
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 7550.699999999255
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 14817.699999999255
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 16049.10000000149
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 23883.800000000745
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 24849.800000000745
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 31148.39999999851
+        },
+        {
+          "text": "lobo",
+          "language": "es-ES",
+          "at": 32333.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 33298.199999999255
+        },
+        {
+          "text": "tres",
+          "language": "es-ES",
+          "at": 35681.39999999851
+        },
+        {
+          "text": "cuatro",
+          "language": "es-ES",
+          "at": 35747.800000000745
+        },
+        {
+          "text": "visitante",
+          "language": "es-ES",
+          "at": 36951.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 41731.10000000149
+        },
+        {
+          "text": "visitante",
+          "language": "es-ES",
+          "at": 42781.800000000745
+        },
+        {
+          "text": "tres",
+          "language": "es-ES",
+          "at": 43764
+        },
+        {
+          "text": "Carga · Recoge el cordero en la cornisa.",
+          "language": "es-ES",
+          "at": 44731
+        },
+        {
+          "text": "cuatro",
+          "language": "es-ES",
+          "at": 44898
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 2.457312925170068,
+          "at": 4201.89999999851
+        },
+        {
+          "value": 168,
+          "time": 4.056587301587301,
+          "at": 5799.699999999255
+        },
+        {
+          "value": 546,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 644,
+          "time": 4.166882086167801,
+          "at": 5915.89999999851
+        },
+        {
+          "value": 546,
+          "time": 4.187199546485261,
+          "at": 5933.10000000149
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 168,
+          "time": 12.436088435374149,
+          "at": 14182.39999999851
+        },
+        {
+          "value": 33,
+          "time": 13.031972789115647,
+          "at": 14516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.456224489795918,
+          "at": 16198.60000000149
+        },
+        {
+          "value": 168,
+          "time": 14.505566893424037,
+          "at": 16249.39999999851
+        },
+        {
+          "value": 33,
+          "time": 18.35224489795918,
+          "at": 19832.60000000149
+        },
+        {
+          "value": 168,
+          "time": 19.58783446712018,
+          "at": 21332.39999999851
+        },
+        {
+          "value": 168,
+          "time": 21.715362811791383,
+          "at": 23464.89999999851
+        },
+        {
+          "value": 168,
+          "time": 22.226201814058957,
+          "at": 23977.300000000745
+        },
+        {
+          "value": 33,
+          "time": 24.850929705215417,
+          "at": 26331.60000000149
+        },
+        {
+          "value": 168,
+          "time": 24.986473922902494,
+          "at": 26731.300000000745
+        },
+        {
+          "value": 168,
+          "time": 25.98783446712018,
+          "at": 27731.39999999851
+        },
+        {
+          "value": 168,
+          "time": 28.896133786848072,
+          "at": 30637.89999999851
+        },
+        {
+          "value": 168,
+          "time": 31.517086167800453,
+          "at": 33264.60000000149
+        },
+        {
+          "value": 546,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 644,
+          "time": 31.54611111111111,
+          "at": 33298.300000000745
+        },
+        {
+          "value": 546,
+          "time": 31.56642857142857,
+          "at": 33314.300000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.89999999851
+        },
+        {
+          "value": 168,
+          "time": 33.85649659863946,
+          "at": 35597.60000000149
+        },
+        {
+          "value": 546,
+          "time": 33.937766439909296,
+          "at": 35681.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 33.937766439909296,
+          "at": 35681.300000000745
+        },
+        {
+          "value": 644,
+          "time": 33.937766439909296,
+          "at": 35684.699999999255
+        },
+        {
+          "value": 546,
+          "time": 33.955181405895694,
+          "at": 35697.5
+        },
+        {
+          "value": 546,
+          "time": 34.00742630385488,
+          "at": 35747.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 34.00742630385488,
+          "at": 35747.800000000745
+        },
+        {
+          "value": 840,
+          "time": 34.00742630385488,
+          "at": 35747.89999999851
+        },
+        {
+          "value": 546,
+          "time": 34.01613378684807,
+          "at": 35764.300000000745
+        },
+        {
+          "value": 728,
+          "time": 34.9971768707483,
+          "at": 36742.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 34.9971768707483,
+          "at": 36742.199999999255
+        },
+        {
+          "value": 728,
+          "time": 34.9971768707483,
+          "at": 36742.300000000745
+        },
+        {
+          "value": 728,
+          "time": 35.08715419501134,
+          "at": 36841.699999999255
+        },
+        {
+          "value": 1484,
+          "time": 35.09586167800454,
+          "at": 36842.800000000745
+        },
+        {
+          "value": 728,
+          "time": 35.09586167800454,
+          "at": 36843.10000000149
+        },
+        {
+          "value": 168,
+          "time": 36.26556689342404,
+          "at": 38014.5
+        },
+        {
+          "value": 168,
+          "time": 36.2858843537415,
+          "at": 38032.5
+        },
+        {
+          "value": 168,
+          "time": 36.486156462585036,
+          "at": 38234.699999999255
+        },
+        {
+          "value": 168,
+          "time": 40.38710884353742,
+          "at": 42130.699999999255
+        },
+        {
+          "value": 168,
+          "time": 41.93704081632653,
+          "at": 43680.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 42.987743764172336,
+          "at": 44730.699999999255
+        },
+        {
+          "value": 168,
+          "time": 43.016768707482996,
+          "at": 44763.800000000745
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 14517.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 19834.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 26332.60000000149
+        }
+      ]
+    },
+    "overfilled-pen-refuses-the-lock": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 4,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 31,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": true,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": true,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.13333333333333333,
+          "v": 0.6045483870967743
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "el empleo"
+      },
+      "state": {
+        "x": 7.056200311765758,
+        "y": 0,
+        "v": 0,
+        "vx": -0.16994953363485515,
+        "t": 39.96666666666504,
+        "a": 39.96666666666504,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -39.96666666666504,
+        "tip": "Carga · Recoge el cordero en la cornisa.",
+        "msg": "Sobran ovejas · Vuelve a abrir",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#a4c2ce",
+        "ground": "#cfe4e6",
+        "strike": 0.31166666666666665,
+        "score": "4/3 · Abre",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "origin": {
+          "u": 0.6958286011205483,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "lobo",
+        "lastLabel": "lobo"
+      },
+      "sheepField": {
+        "herd": [
+          {
+            "id": 0,
+            "x": 9.133218305159943,
+            "v": 0.17760987563821892,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": true
+          },
+          {
+            "id": 1,
+            "x": 9.340576017639636,
+            "v": 0.16595939104030247,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 1,
+            "inside": true
+          },
+          {
+            "id": 2,
+            "x": 9.52,
+            "v": 0.20355032349827157,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 2,
+            "inside": true
+          },
+          {
+            "id": 3,
+            "x": 8.883874708992524,
+            "v": 2.3206322345483894,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": true
+          }
+        ],
+        "count": 4,
+        "gate": 0,
+        "gateSwing": 1,
+        "locked": false,
+        "openedLeft": 6,
+        "openedRight": 0,
+        "closing": 6,
+        "miscounts": 5,
+        "slipped": 5,
+        "pluggedStops": 0,
+        "sheepEntries": 10,
+        "command": "",
+        "voice": 0,
+        "called": 0,
+        "deniedCalls": 0,
+        "brakes": 183,
+        "damped": "hielo",
+        "wolf": 5.880083333333425,
+        "wolfDirection": 1,
+        "wolfSpeed": 0.93,
+        "wolfTarget": -1,
+        "scare": 0,
+        "wolfCatches": 3,
+        "dog": 1.31,
+        "dogGoal": 1.31,
+        "dogCommand": "",
+        "dogTime": 0,
+        "dogNudges": 0,
+        "ballX": 1.61,
+        "ballV": 0,
+        "ballSize": 0.21,
+        "ballExit": false,
+        "ballArmed": false,
+        "counterforce": 0,
+        "pushBall": 0,
+        "parked": true,
+        "lamb": false,
+        "delivered": false,
+        "dusk": false,
+        "radius": 7,
+        "avalanche": -1.05,
+        "slideStarted": false,
+        "avalancheFails": 0,
+        "rockBlocked": 0,
+        "rockJumped": false
+      },
+      "prompt": "Carga · Recoge el cordero en la cornisa.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 1910.3999999985099
+        },
+        {
+          "text": "La campana",
+          "language": "es-ES",
+          "at": 4201.89999999851
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 5915.800000000745
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 7550.699999999255
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 14817.699999999255
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 16049.10000000149
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 23883.800000000745
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 24849.800000000745
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 31148.39999999851
+        },
+        {
+          "text": "lobo",
+          "language": "es-ES",
+          "at": 32333.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 33298.199999999255
+        },
+        {
+          "text": "tres",
+          "language": "es-ES",
+          "at": 35681.39999999851
+        },
+        {
+          "text": "cuatro",
+          "language": "es-ES",
+          "at": 35747.800000000745
+        },
+        {
+          "text": "visitante",
+          "language": "es-ES",
+          "at": 36951.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 41731.10000000149
+        },
+        {
+          "text": "visitante",
+          "language": "es-ES",
+          "at": 42781.800000000745
+        },
+        {
+          "text": "tres",
+          "language": "es-ES",
+          "at": 43764
+        },
+        {
+          "text": "Carga · Recoge el cordero en la cornisa.",
+          "language": "es-ES",
+          "at": 44731
+        },
+        {
+          "text": "cuatro",
+          "language": "es-ES",
+          "at": 44898
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 2.457312925170068,
+          "at": 4201.89999999851
+        },
+        {
+          "value": 168,
+          "time": 4.056587301587301,
+          "at": 5799.699999999255
+        },
+        {
+          "value": 546,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 644,
+          "time": 4.166882086167801,
+          "at": 5915.89999999851
+        },
+        {
+          "value": 546,
+          "time": 4.187199546485261,
+          "at": 5933.10000000149
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 168,
+          "time": 12.436088435374149,
+          "at": 14182.39999999851
+        },
+        {
+          "value": 33,
+          "time": 13.031972789115647,
+          "at": 14516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.456224489795918,
+          "at": 16198.60000000149
+        },
+        {
+          "value": 168,
+          "time": 14.505566893424037,
+          "at": 16249.39999999851
+        },
+        {
+          "value": 33,
+          "time": 18.35224489795918,
+          "at": 19832.60000000149
+        },
+        {
+          "value": 168,
+          "time": 19.58783446712018,
+          "at": 21332.39999999851
+        },
+        {
+          "value": 168,
+          "time": 21.715362811791383,
+          "at": 23464.89999999851
+        },
+        {
+          "value": 168,
+          "time": 22.226201814058957,
+          "at": 23977.300000000745
+        },
+        {
+          "value": 33,
+          "time": 24.850929705215417,
+          "at": 26331.60000000149
+        },
+        {
+          "value": 168,
+          "time": 24.986473922902494,
+          "at": 26731.300000000745
+        },
+        {
+          "value": 168,
+          "time": 25.98783446712018,
+          "at": 27731.39999999851
+        },
+        {
+          "value": 168,
+          "time": 28.896133786848072,
+          "at": 30637.89999999851
+        },
+        {
+          "value": 168,
+          "time": 31.517086167800453,
+          "at": 33264.60000000149
+        },
+        {
+          "value": 546,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 644,
+          "time": 31.54611111111111,
+          "at": 33298.300000000745
+        },
+        {
+          "value": 546,
+          "time": 31.56642857142857,
+          "at": 33314.300000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.89999999851
+        },
+        {
+          "value": 168,
+          "time": 33.85649659863946,
+          "at": 35597.60000000149
+        },
+        {
+          "value": 546,
+          "time": 33.937766439909296,
+          "at": 35681.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 33.937766439909296,
+          "at": 35681.300000000745
+        },
+        {
+          "value": 644,
+          "time": 33.937766439909296,
+          "at": 35684.699999999255
+        },
+        {
+          "value": 546,
+          "time": 33.955181405895694,
+          "at": 35697.5
+        },
+        {
+          "value": 546,
+          "time": 34.00742630385488,
+          "at": 35747.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 34.00742630385488,
+          "at": 35747.800000000745
+        },
+        {
+          "value": 840,
+          "time": 34.00742630385488,
+          "at": 35747.89999999851
+        },
+        {
+          "value": 546,
+          "time": 34.01613378684807,
+          "at": 35764.300000000745
+        },
+        {
+          "value": 728,
+          "time": 34.9971768707483,
+          "at": 36742.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 34.9971768707483,
+          "at": 36742.199999999255
+        },
+        {
+          "value": 728,
+          "time": 34.9971768707483,
+          "at": 36742.300000000745
+        },
+        {
+          "value": 728,
+          "time": 35.08715419501134,
+          "at": 36841.699999999255
+        },
+        {
+          "value": 1484,
+          "time": 35.09586167800454,
+          "at": 36842.800000000745
+        },
+        {
+          "value": 728,
+          "time": 35.09586167800454,
+          "at": 36843.10000000149
+        },
+        {
+          "value": 168,
+          "time": 36.26556689342404,
+          "at": 38014.5
+        },
+        {
+          "value": 168,
+          "time": 36.2858843537415,
+          "at": 38032.5
+        },
+        {
+          "value": 168,
+          "time": 36.486156462585036,
+          "at": 38234.699999999255
+        },
+        {
+          "value": 168,
+          "time": 40.38710884353742,
+          "at": 42130.699999999255
+        },
+        {
+          "value": 168,
+          "time": 41.93704081632653,
+          "at": 43680.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 42.987743764172336,
+          "at": 44730.699999999255
+        },
+        {
+          "value": 168,
+          "time": 43.016768707482996,
+          "at": 44763.800000000745
+        },
+        {
+          "value": 114.8,
+          "time": 43.70756235827665,
+          "at": 45447.39999999851
+        },
+        {
+          "value": 137.2,
+          "time": 43.70756235827665,
+          "at": 45447.5
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 14517.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 19834.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 26332.60000000149
+        }
+      ]
+    },
+    "reopened-visitor-leaves-through-moving-gate": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 31,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": true,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": true,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.13333333333333333,
+          "v": 0.6045483870967743
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "el empleo"
+      },
+      "state": {
+        "x": 8.38127005924311,
+        "y": 0,
+        "v": 0,
+        "vx": -0.11994927008935012,
+        "t": 42.133333333331585,
+        "a": 42.133333333331585,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -42.133333333331585,
+        "tip": "Carga · Recoge el cordero en la cornisa.",
+        "msg": "Se salió una oveja · Cuenta otra vez",
+        "ttl": 1.1583333333333337,
+        "done": false,
+        "camera": 5,
+        "sky": "#a4c2ce",
+        "ground": "#cfe4e6",
+        "strike": -1.846666666666663,
+        "score": "3/3 · Abierto 5",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "origin": {
+          "u": 0.8220257199279153,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "lobo",
+        "lastLabel": "lobo"
+      },
+      "sheepField": {
+        "herd": [
+          {
+            "id": 0,
+            "x": 9.52,
+            "v": 1.5229574399488544,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": true
+          },
+          {
+            "id": 1,
+            "x": 9.52,
+            "v": 2.4593284584432697,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 1,
+            "inside": true
+          },
+          {
+            "id": 2,
+            "x": 9.52,
+            "v": 2.84,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 2,
+            "inside": true
+          },
+          {
+            "id": 3,
+            "x": 7.456905327687597,
+            "v": -2.754395624053673,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": false
+          }
+        ],
+        "count": 3,
+        "gate": 4.641666666666559,
+        "gateSwing": 1,
+        "locked": false,
+        "openedLeft": 7,
+        "openedRight": 0,
+        "closing": 6,
+        "miscounts": 5,
+        "slipped": 6,
+        "pluggedStops": 0,
+        "sheepEntries": 10,
+        "command": "",
+        "voice": 0,
+        "called": 0,
+        "deniedCalls": 0,
+        "brakes": 183,
+        "damped": "hielo",
+        "wolf": 7.895083333333347,
+        "wolfDirection": 1,
+        "wolfSpeed": 0.93,
+        "wolfTarget": -1,
+        "scare": 0,
+        "wolfCatches": 3,
+        "dog": 1.31,
+        "dogGoal": 1.31,
+        "dogCommand": "",
+        "dogTime": 0,
+        "dogNudges": 0,
+        "ballX": 1.61,
+        "ballV": 0,
+        "ballSize": 0.21,
+        "ballExit": false,
+        "ballArmed": false,
+        "counterforce": 0,
+        "pushBall": 0,
+        "parked": true,
+        "lamb": false,
+        "delivered": false,
+        "dusk": false,
+        "radius": 7,
+        "avalanche": -1.05,
+        "slideStarted": false,
+        "avalancheFails": 0,
+        "rockBlocked": 0,
+        "rockJumped": false
+      },
+      "prompt": "Carga · Recoge el cordero en la cornisa.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 1910.3999999985099
+        },
+        {
+          "text": "La campana",
+          "language": "es-ES",
+          "at": 4201.89999999851
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 5915.800000000745
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 7550.699999999255
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 14817.699999999255
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 16049.10000000149
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 23883.800000000745
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 24849.800000000745
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 31148.39999999851
+        },
+        {
+          "text": "lobo",
+          "language": "es-ES",
+          "at": 32333.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 33298.199999999255
+        },
+        {
+          "text": "tres",
+          "language": "es-ES",
+          "at": 35681.39999999851
+        },
+        {
+          "text": "cuatro",
+          "language": "es-ES",
+          "at": 35747.800000000745
+        },
+        {
+          "text": "visitante",
+          "language": "es-ES",
+          "at": 36951.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 41731.10000000149
+        },
+        {
+          "text": "visitante",
+          "language": "es-ES",
+          "at": 42781.800000000745
+        },
+        {
+          "text": "tres",
+          "language": "es-ES",
+          "at": 43764
+        },
+        {
+          "text": "Carga · Recoge el cordero en la cornisa.",
+          "language": "es-ES",
+          "at": 44731
+        },
+        {
+          "text": "cuatro",
+          "language": "es-ES",
+          "at": 44898
+        },
+        {
+          "text": "lobo",
+          "language": "es-ES",
+          "at": 47182
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 2.457312925170068,
+          "at": 4201.89999999851
+        },
+        {
+          "value": 168,
+          "time": 4.056587301587301,
+          "at": 5799.699999999255
+        },
+        {
+          "value": 546,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 644,
+          "time": 4.166882086167801,
+          "at": 5915.89999999851
+        },
+        {
+          "value": 546,
+          "time": 4.187199546485261,
+          "at": 5933.10000000149
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 168,
+          "time": 12.436088435374149,
+          "at": 14182.39999999851
+        },
+        {
+          "value": 33,
+          "time": 13.031972789115647,
+          "at": 14516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.456224489795918,
+          "at": 16198.60000000149
+        },
+        {
+          "value": 168,
+          "time": 14.505566893424037,
+          "at": 16249.39999999851
+        },
+        {
+          "value": 33,
+          "time": 18.35224489795918,
+          "at": 19832.60000000149
+        },
+        {
+          "value": 168,
+          "time": 19.58783446712018,
+          "at": 21332.39999999851
+        },
+        {
+          "value": 168,
+          "time": 21.715362811791383,
+          "at": 23464.89999999851
+        },
+        {
+          "value": 168,
+          "time": 22.226201814058957,
+          "at": 23977.300000000745
+        },
+        {
+          "value": 33,
+          "time": 24.850929705215417,
+          "at": 26331.60000000149
+        },
+        {
+          "value": 168,
+          "time": 24.986473922902494,
+          "at": 26731.300000000745
+        },
+        {
+          "value": 168,
+          "time": 25.98783446712018,
+          "at": 27731.39999999851
+        },
+        {
+          "value": 168,
+          "time": 28.896133786848072,
+          "at": 30637.89999999851
+        },
+        {
+          "value": 168,
+          "time": 31.517086167800453,
+          "at": 33264.60000000149
+        },
+        {
+          "value": 546,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 644,
+          "time": 31.54611111111111,
+          "at": 33298.300000000745
+        },
+        {
+          "value": 546,
+          "time": 31.56642857142857,
+          "at": 33314.300000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.89999999851
+        },
+        {
+          "value": 168,
+          "time": 33.85649659863946,
+          "at": 35597.60000000149
+        },
+        {
+          "value": 546,
+          "time": 33.937766439909296,
+          "at": 35681.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 33.937766439909296,
+          "at": 35681.300000000745
+        },
+        {
+          "value": 644,
+          "time": 33.937766439909296,
+          "at": 35684.699999999255
+        },
+        {
+          "value": 546,
+          "time": 33.955181405895694,
+          "at": 35697.5
+        },
+        {
+          "value": 546,
+          "time": 34.00742630385488,
+          "at": 35747.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 34.00742630385488,
+          "at": 35747.800000000745
+        },
+        {
+          "value": 840,
+          "time": 34.00742630385488,
+          "at": 35747.89999999851
+        },
+        {
+          "value": 546,
+          "time": 34.01613378684807,
+          "at": 35764.300000000745
+        },
+        {
+          "value": 728,
+          "time": 34.9971768707483,
+          "at": 36742.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 34.9971768707483,
+          "at": 36742.199999999255
+        },
+        {
+          "value": 728,
+          "time": 34.9971768707483,
+          "at": 36742.300000000745
+        },
+        {
+          "value": 728,
+          "time": 35.08715419501134,
+          "at": 36841.699999999255
+        },
+        {
+          "value": 1484,
+          "time": 35.09586167800454,
+          "at": 36842.800000000745
+        },
+        {
+          "value": 728,
+          "time": 35.09586167800454,
+          "at": 36843.10000000149
+        },
+        {
+          "value": 168,
+          "time": 36.26556689342404,
+          "at": 38014.5
+        },
+        {
+          "value": 168,
+          "time": 36.2858843537415,
+          "at": 38032.5
+        },
+        {
+          "value": 168,
+          "time": 36.486156462585036,
+          "at": 38234.699999999255
+        },
+        {
+          "value": 168,
+          "time": 40.38710884353742,
+          "at": 42130.699999999255
+        },
+        {
+          "value": 168,
+          "time": 41.93704081632653,
+          "at": 43680.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 42.987743764172336,
+          "at": 44730.699999999255
+        },
+        {
+          "value": 168,
+          "time": 43.016768707482996,
+          "at": 44763.800000000745
+        },
+        {
+          "value": 114.8,
+          "time": 43.70756235827665,
+          "at": 45447.39999999851
+        },
+        {
+          "value": 137.2,
+          "time": 43.70756235827665,
+          "at": 45447.5
+        },
+        {
+          "value": 168,
+          "time": 44.01522675736962,
+          "at": 45758.60000000149
+        },
+        {
+          "value": 168,
+          "time": 46.23563492063492,
+          "at": 47997.5
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 14517.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 19834.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 26332.60000000149
+        }
+      ]
+    },
+    "exact-count-recovers-after-overfill": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 31,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": true,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": true,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.13333333333333333,
+          "v": 0.6045483870967743
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "el empleo"
+      },
+      "state": {
+        "x": 8.969231140974488,
+        "y": 0,
+        "v": 0,
+        "vx": 0.43166581722677705,
+        "t": 42.774999999998215,
+        "a": 42.774999999998215,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -42.774999999998215,
+        "tip": "Carga · Recoge el cordero en la cornisa.",
+        "msg": "Tres · Rebaño a salvo en el corral lateral",
+        "ttl": 1.225,
+        "done": false,
+        "camera": 5,
+        "sky": "#a4c2ce",
+        "ground": "#cfe4e6",
+        "strike": 0.28666666666666657,
+        "score": "3/3 · Cerrado",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "origin": {
+          "u": 0.8780220134261417,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "lobo",
+        "lastLabel": "lobo"
+      },
+      "sheepField": {
+        "herd": [
+          {
+            "id": 0,
+            "x": 9.52,
+            "v": 1.3598434460737523,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": true
+          },
+          {
+            "id": 1,
+            "x": 9.52,
+            "v": 2.470880427480165,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 1,
+            "inside": true
+          },
+          {
+            "id": 2,
+            "x": 9.52,
+            "v": 2.7027847836820524,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 2,
+            "inside": true
+          },
+          {
+            "id": 3,
+            "x": 6.203013615596467,
+            "v": -1.2207636718674797,
+            "spook": 0,
+            "admitted": true,
+            "caught": 0,
+            "lane": 0,
+            "inside": false
+          }
+        ],
+        "count": 3,
+        "gate": 0,
+        "gateSwing": 0.9099999999999999,
+        "locked": true,
+        "openedLeft": 7,
+        "openedRight": 0,
+        "closing": 7,
+        "miscounts": 5,
+        "slipped": 6,
+        "pluggedStops": 0,
+        "sheepEntries": 10,
+        "command": "",
+        "voice": 0,
+        "called": 0,
+        "deniedCalls": 0,
+        "brakes": 183,
+        "damped": "hielo",
+        "wolf": 8.491833333333325,
+        "wolfDirection": 1,
+        "wolfSpeed": 0.93,
+        "wolfTarget": -1,
+        "scare": 0,
+        "wolfCatches": 3,
+        "dog": 1.31,
+        "dogGoal": 1.31,
+        "dogCommand": "",
+        "dogTime": 0,
+        "dogNudges": 0,
+        "ballX": 1.61,
+        "ballV": 0,
+        "ballSize": 0.21,
+        "ballExit": false,
+        "ballArmed": false,
+        "counterforce": 0,
+        "pushBall": 0,
+        "parked": true,
+        "lamb": false,
+        "delivered": false,
+        "dusk": false,
+        "radius": 7,
+        "avalanche": -1.05,
+        "slideStarted": false,
+        "avalancheFails": 0,
+        "rockBlocked": 0,
+        "rockJumped": false
+      },
+      "prompt": "Carga · Recoge el cordero en la cornisa.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 1910.3999999985099
+        },
+        {
+          "text": "La campana",
+          "language": "es-ES",
+          "at": 4201.89999999851
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 5915.800000000745
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 7550.699999999255
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 14817.699999999255
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 16049.10000000149
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 23883.800000000745
+        },
+        {
+          "text": "campana",
+          "language": "es-ES",
+          "at": 24849.800000000745
+        },
+        {
+          "text": "uno",
+          "language": "es-ES",
+          "at": 31148.39999999851
+        },
+        {
+          "text": "lobo",
+          "language": "es-ES",
+          "at": 32333.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 33298.199999999255
+        },
+        {
+          "text": "tres",
+          "language": "es-ES",
+          "at": 35681.39999999851
+        },
+        {
+          "text": "cuatro",
+          "language": "es-ES",
+          "at": 35747.800000000745
+        },
+        {
+          "text": "visitante",
+          "language": "es-ES",
+          "at": 36951.300000000745
+        },
+        {
+          "text": "dos",
+          "language": "es-ES",
+          "at": 41731.10000000149
+        },
+        {
+          "text": "visitante",
+          "language": "es-ES",
+          "at": 42781.800000000745
+        },
+        {
+          "text": "tres",
+          "language": "es-ES",
+          "at": 43764
+        },
+        {
+          "text": "Carga · Recoge el cordero en la cornisa.",
+          "language": "es-ES",
+          "at": 44731
+        },
+        {
+          "text": "cuatro",
+          "language": "es-ES",
+          "at": 44898
+        },
+        {
+          "text": "lobo",
+          "language": "es-ES",
+          "at": 47182
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 2.457312925170068,
+          "at": 4201.89999999851
+        },
+        {
+          "value": 168,
+          "time": 4.056587301587301,
+          "at": 5799.699999999255
+        },
+        {
+          "value": 546,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 4.166882086167801,
+          "at": 5915.699999999255
+        },
+        {
+          "value": 644,
+          "time": 4.166882086167801,
+          "at": 5915.89999999851
+        },
+        {
+          "value": 546,
+          "time": 4.187199546485261,
+          "at": 5933.10000000149
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 728,
+          "time": 5.235,
+          "at": 6983.39999999851
+        },
+        {
+          "value": 168,
+          "time": 12.436088435374149,
+          "at": 14182.39999999851
+        },
+        {
+          "value": 33,
+          "time": 13.031972789115647,
+          "at": 14516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.456224489795918,
+          "at": 16198.60000000149
+        },
+        {
+          "value": 168,
+          "time": 14.505566893424037,
+          "at": 16249.39999999851
+        },
+        {
+          "value": 33,
+          "time": 18.35224489795918,
+          "at": 19832.60000000149
+        },
+        {
+          "value": 168,
+          "time": 19.58783446712018,
+          "at": 21332.39999999851
+        },
+        {
+          "value": 168,
+          "time": 21.715362811791383,
+          "at": 23464.89999999851
+        },
+        {
+          "value": 168,
+          "time": 22.226201814058957,
+          "at": 23977.300000000745
+        },
+        {
+          "value": 33,
+          "time": 24.850929705215417,
+          "at": 26331.60000000149
+        },
+        {
+          "value": 168,
+          "time": 24.986473922902494,
+          "at": 26731.300000000745
+        },
+        {
+          "value": 168,
+          "time": 25.98783446712018,
+          "at": 27731.39999999851
+        },
+        {
+          "value": 168,
+          "time": 28.896133786848072,
+          "at": 30637.89999999851
+        },
+        {
+          "value": 168,
+          "time": 31.517086167800453,
+          "at": 33264.60000000149
+        },
+        {
+          "value": 546,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 31.54611111111111,
+          "at": 33298.10000000149
+        },
+        {
+          "value": 644,
+          "time": 31.54611111111111,
+          "at": 33298.300000000745
+        },
+        {
+          "value": 546,
+          "time": 31.56642857142857,
+          "at": 33314.300000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 32.686791383219955,
+          "at": 34432.800000000745
+        },
+        {
+          "value": 728,
+          "time": 32.686791383219955,
+          "at": 34432.89999999851
+        },
+        {
+          "value": 168,
+          "time": 33.85649659863946,
+          "at": 35597.60000000149
+        },
+        {
+          "value": 546,
+          "time": 33.937766439909296,
+          "at": 35681.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 33.937766439909296,
+          "at": 35681.300000000745
+        },
+        {
+          "value": 644,
+          "time": 33.937766439909296,
+          "at": 35684.699999999255
+        },
+        {
+          "value": 546,
+          "time": 33.955181405895694,
+          "at": 35697.5
+        },
+        {
+          "value": 546,
+          "time": 34.00742630385488,
+          "at": 35747.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 34.00742630385488,
+          "at": 35747.800000000745
+        },
+        {
+          "value": 840,
+          "time": 34.00742630385488,
+          "at": 35747.89999999851
+        },
+        {
+          "value": 546,
+          "time": 34.01613378684807,
+          "at": 35764.300000000745
+        },
+        {
+          "value": 728,
+          "time": 34.9971768707483,
+          "at": 36742.199999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 34.9971768707483,
+          "at": 36742.199999999255
+        },
+        {
+          "value": 728,
+          "time": 34.9971768707483,
+          "at": 36742.300000000745
+        },
+        {
+          "value": 728,
+          "time": 35.08715419501134,
+          "at": 36841.699999999255
+        },
+        {
+          "value": 1484,
+          "time": 35.09586167800454,
+          "at": 36842.800000000745
+        },
+        {
+          "value": 728,
+          "time": 35.09586167800454,
+          "at": 36843.10000000149
+        },
+        {
+          "value": 168,
+          "time": 36.26556689342404,
+          "at": 38014.5
+        },
+        {
+          "value": 168,
+          "time": 36.2858843537415,
+          "at": 38032.5
+        },
+        {
+          "value": 168,
+          "time": 36.486156462585036,
+          "at": 38234.699999999255
+        },
+        {
+          "value": 168,
+          "time": 40.38710884353742,
+          "at": 42130.699999999255
+        },
+        {
+          "value": 168,
+          "time": 41.93704081632653,
+          "at": 43680.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 42.987743764172336,
+          "at": 44730.699999999255
+        },
+        {
+          "value": 168,
+          "time": 43.016768707482996,
+          "at": 44763.800000000745
+        },
+        {
+          "value": 114.8,
+          "time": 43.70756235827665,
+          "at": 45447.39999999851
+        },
+        {
+          "value": 137.2,
+          "time": 43.70756235827665,
+          "at": 45447.5
+        },
+        {
+          "value": 168,
+          "time": 44.01522675736962,
+          "at": 45758.60000000149
+        },
+        {
+          "value": 168,
+          "time": 46.23563492063492,
+          "at": 47997.5
+        },
+        {
+          "value": 1078,
+          "time": 46.97577097505669,
+          "at": 48730.39999999851
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 14517.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 19834.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 26332.60000000149
+        }
+      ]
+    }
+  },
+  "errors": []
+}

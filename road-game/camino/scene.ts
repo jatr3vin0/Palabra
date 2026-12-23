@@ -1,0 +1,144 @@
+import {ink,world} from './art.ts'
+import {robe} from './costume.ts'
+import {resolveHeartHit,wrongAnswer} from './armor.ts'
+import {clamp} from './route.ts'
+export function scene(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
+ const s={x:1,y:0,v:0,vx:0,t:0,a:0,room:0,dir:1,scale:1,action:false,tap:false,held:false,axis:0,coins:0,inv:0,tip:'',msg:'',ttl:0,done:false,camera:5,sky:'#ab7553',ground:'#563c39',strike:0,score:'',art:'',water:0,free:false,pace:1,rise:0,front:false,back:false}
+ const state={
+  s,main,emit,measure:()=>0,
+  near:(x:number,r=.85)=>Math.abs(s.x-x)<r,
+  say(str:string){if(s.tip!==str){s.tip=str;emit('speak',str)}},
+  note(str:string){s.msg=str;s.ttl=1.25;emit('note')},
+  gain(n=1){s.coins+=n;emit('coin')},
+  reject(answer:string){
+   if(!wrongAnswer(main,emit,answer))return false
+   s.done=true;return true
+  },
+  damage(fall=false){
+   if(s.inv>0)return 'immune'
+   s.inv=1.25
+   const result=resolveHeartHit(main,emit,fall)
+   if(result==='ended')s.done=true
+   return result
+  },
+  hit(x:number,kind:'contact'|'fall'|'retry'='contact'){
+   if(s.inv>0||s.done)return
+   if(kind==='retry')s.inv=1.25
+   const result=kind==='retry'?'retry':state.damage(kind==='fall')
+   if(result==='ended'||result==='shield'&&kind!=='fall')return
+   if(result==='heart')emit('bad')
+   if(!main.engaged)s.coins=Math.max(0,s.coins-1)
+   s.x=x;s.y=s.v=0
+  },
+  next(x=1){s.x=x;s.y=s.v=s.a=0;s.room++;emit('good')},
+  win(){if(s.done||main.done)return;s.done=true;main.coins+=s.coins;emit('good');finish()},
+  logic:(dt:number)=>{},paint:(p:ReturnType<typeof brush>)=>{},over:(p:ReturnType<typeof brush>)=>{},
+  jump(){s.tap=true;if(!s.y&&!s.free){s.v=8;emit('jump')}},
+  down(){s.action=true;s.strike=.32},
+  step(dt:number,axis:number,held:boolean){
+   if(s.done)return
+   s.t+=dt;s.a+=dt;s.ttl-=dt;s.inv-=dt;s.strike-=dt;s.axis=axis;s.held=held
+   if(axis)s.dir=Math.sign(axis)
+   if(!s.free){s.x=clamp(s.x+dt*axis*4*s.pace,.2,9.8);s.v-=20*dt;s.y=Math.max(0,s.y+s.v*dt);if(!s.y)s.v=0}
+   state.logic(dt);s.action=s.tap=false
+  },
+  get tip(){return s.tip}
+ }
+ return state
+}
+function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,t:number}}){
+ const {s}=g,{at,box,text,line,draw,oval,poly,star}=ink(c)
+ const u=Math.min(w/10.5,h/8.9),person=g.s as any
+ const camera=clamp(s.camera,person.x-w*.39/u,person.x+w*.39/u)
+ const floor=clamp(h*.71-(person.rise||0)*u,person.y*u+h*.23,person.y*u+h*.81)
+ const X=(x:number)=>w/2+(x-camera)*u,Y=(y:number)=>floor-y*u
+ const label=(x:number,y:number,str:string,color='#27233c')=>{
+  const width=str.length*7.6+12,a=clamp(X(x),width/2,w-width/2)
+  const desired=Y(y)
+  const avatar=(g.s as any)
+  const playerY=Y(avatar.y)
+  const nearby=Math.abs(a-X(avatar.x))<width/2+u*.56&&desired>playerY-u*2.3&&desired<playerY+16
+  const baseline=clamp(nearby?playerY-u*2.45:desired,18,h*.755);const caption=()=>{box(a-width/2,baseline-15,width,22,color,6);text(str,a,baseline+1,13)}
+  if(!world('caption',c,caption))caption()
+ }
+ function icon(k:string,x:number,y=0,str='',size=1){
+  at(X(x),Y(y),u*.011*size,()=>draw(k,s.t))
+  if(str&&Math.abs(x-person.x)<1.55&&Math.abs(y-person.y)<1.7&&!/\d|^[-+×]/.test(str))person.nearLabel=str
+  if(str&&X(x)>=-u*.35&&X(x)<=w+u*.35&&Y(y)>0&&Y(y)<h+u*.4)label(x,y+1.25*size,str)
+ }
+ const rect=(x:number,y:number,b:number,d:number,color:string)=>{box(X(x),Y(y+d),b*u,d*u,color,3);if(b>=.55&&d>=.15)world('platform',c,X(x),Y(y+d),b*u,d*u,u,color)}
+ return {c,u,w,h,X,Y,label,icon,rect,at,box,text,line,draw,oval,poly,star}
+}
+export function paintScene(c:CanvasRenderingContext2D,g:ReturnType<typeof scene>,main:any,w:number,h:number){
+ const {s}=g,p=brush(c,w,h,g),{box,at,X,Y,u,draw,text}=p
+ c.save()
+ const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,s.sky);sky.addColorStop(1,'#f2c992');c.fillStyle=sky;c.fillRect(0,0,w,h)
+ box(0,Y(0),w,h,s.ground);box(0,Y(0),w,5,'#ecb870')
+ if(!world('backdrop',c,w,h,main.level,s.x+s.room*6,[5,6,7,8,10,16,18,21,22,24,26,30,33,39].includes(main.level),true))scenery(p,main.level,s.t,s.x)
+ ;(s as any).origin={u:X(s.x)/w,v:Y(s.y+.8)/h}
+ ;(s as any).nearLabel=''
+ g.paint(p)
+ p.oval(X(s.x),Y(0),u*.39,u*.092,"#28142655")
+ at(X(s.x),Y(s.y),u*.014*s.scale,()=>{
+  if(s.inv>0)c.globalAlpha=.6
+  c.scale(s.dir,1)
+  if(!robe(c,{...main,ground:!s.y,clock:s.t,v:s.v,vx:s.front?(s.held?.45:1):s.axis,front:s.front||main.front},s.back))draw('runner',s.t)
+ })
+ if(s.art)p.icon(s.art,s.x+.42*s.dir,s.y+.85*s.scale,'',.65)
+ world("flush",c,true)
+ g.over(p)
+ box(w*.05,h*.83,w*.9,33,'#24223dee',10)
+ text(s.ttl>0?s.msg:s.score+'   ·   '+s.coins+' monedas',w/2,h*.83+22,Math.min(15,w/28))
+ c.restore()
+}
+const landscapeMotifs=[
+ '', '', '', '', '',
+ 'library','mill','picture','valve','palm',
+ 'gear','castle','pine','sapling','hill',
+ 'pine','castle','hill','chapel','grotto',
+ 'pine','grotto','shelf','shop','pillar',
+ 'house','rail','ice','palm','storm',
+ 'castle','pine','cloud','grave','hill',
+ 'pine','sapling','flower','island','city'
+]
+function scenery(p:ReturnType<typeof brush>,id:number,t:number,x:number){
+ const {c,w,h,at,draw,oval,poly,box,line,u,Y}=p
+ const motif=landscapeMotifs[id],room=[5,6,7,8,10,16,18,21,22,24,26,30,33,39].includes(id)
+ const night=[8,16,19,20,21,26,30,33,35].includes(id)
+ const base=Y(0)
+ c.save()
+ if(room){
+  const stone=id===39?'#ffde96':night?'#282439':'#705263'
+  c.globalAlpha=.36
+  for(let j=0;j<15;j++){
+   const y=base-j*u*.63
+   for(let i=-1;i<w/(1.6*u)+1;i++)box((i+.5*(j%2))*1.6*u,y,u*1.6-2,.63*u-2,stone,4)
+  }
+  for(let j=0;j<4;j++){
+   const a=(j+.5)*w/4
+   box(a-.87*u,base-5.9*u,1.74*u,5.9*u,'#261e32',u*.87)
+   box(a-.68*u,base-5.65*u,1.36*u,5.65*u,night?'#676188':'#f8db90',u*.68)
+   at(a,base-2*u,u*.013,()=>draw(motif==='pillar'?'statue':motif,t))
+  }
+ }else{
+  c.globalAlpha=.58
+  at(w*.79,h*.36,u*.021,()=>draw(night?'moon':'sunrise',t))
+  for(let j=0;j<3;j++){
+   for(let i=-1;i<7;i++){
+    const a=(i+.2*j)*w/5-x*j*.02*u
+    const top=base-u*(.5+(2.8-j*.66)*(.8+.45*Math.cos(id*3+i*4+j)))
+    const tint=(night?['#585077','#473562','#2b2e4e']:['#718b96','#528384','#37706a'])[j]
+    if(id===14||id===27||id===31||id===32)poly(tint,a-w*.24,base,a,top,a+w*.25,base)
+    else oval(a,base,w*.22,base-top,tint)
+   }
+  }
+  c.globalAlpha=.42
+  for(let j=0;j<7;j++){
+   const a=(j+.25)*w/7-x*.055*u
+   at(a,base-.18*u,u*(.009+.01*Math.abs(Math.sin(j*13+id))),()=>draw(motif,t))
+  }
+ }
+ c.globalAlpha=.2
+ for(let j=0;j<4;j++)for(let i=-1;i<w/u;i++)box((i+.5*(j%2))*u,base+7+j*u*.45,u-2,.45*u-2,'#0d2035',4)
+ c.restore()
+}

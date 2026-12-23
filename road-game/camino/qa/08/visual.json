@@ -1,0 +1,997 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "el cuadro",
+      "art": "picture",
+      "voice": "★ +6 · el cuadro · 1/24 Derecha → · Recoge el cuadro · Acción\nthe painting",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Recoge el cuadro"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "el cuadro",
+      "art": "portal",
+      "voice": "★ +6 · el cuadro · 1/24 Derecha → · Entra en la sala roja · Acción\nthe painting",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Recoge el cuadro"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "el cuadro",
+      "art": "frame",
+      "voice": "★ +6 · el cuadro · 1/24 Derecha → · Sube · Cuélgalo en el marco · Acción\nthe painting",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Recoge el cuadro"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "me llamo",
+      "art": "mirror",
+      "voice": "me llamo · 2/24 Derecha → · Baja · Di «me llamo» al espejo · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Di «me llamo» al espejo"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "me llamo",
+      "art": "portal",
+      "voice": "me llamo · 2/24 Derecha → · Cambia de sala · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Di «me llamo» al espejo"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "me llamo",
+      "art": "chair",
+      "voice": "me llamo · 2/24 ← Izquierda · Sube · Pisa la silla azul",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Di «me llamo» al espejo"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "aeropuerto",
+      "art": "arch",
+      "voice": "aeropuerto · 3/24 Derecha → · Baja · Entra en el aeropuerto · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Entra en el aeropuerto"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "aeropuerto",
+      "art": "plane",
+      "voice": "aeropuerto · 3/24 Derecha → · Sube · Sube al avión · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Entra en el aeropuerto"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "la hierba",
+      "art": "leaves",
+      "voice": "la hierba · 4/24 Derecha → · Sube · Arranca la hierba · Mantén Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Arranca la hierba"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "la hierba",
+      "art": "portal",
+      "voice": "la hierba · 4/24 ← Izquierda · Baja · Cambia de sala · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Arranca la hierba"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "la hierba",
+      "art": "rabbit",
+      "voice": "la hierba · 4/24 ← Izquierda · Sube · Alimenta al conejo · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Arranca la hierba"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "el dulce",
+      "art": "candy",
+      "voice": "★ +6 · el dulce · 5/24 Derecha → · Baja · Come el dulce · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Come el dulce"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "el dulce",
+      "art": "crate",
+      "voice": "★ +6 · el dulce · 5/24 Derecha → · Salta sobre la caja",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Come el dulce"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "el dulce",
+      "art": "crate",
+      "voice": "★ +6 · el dulce · 5/24 Derecha → · Rompe la otra caja",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Come el dulce"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "eres",
+      "art": "mirror",
+      "voice": "eres · 6/24 Derecha → · Sube · Mira quién eres · Espera",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Mira quién eres"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "eres",
+      "art": "pad",
+      "voice": "eres · 6/24 Derecha → · Corre a la placa",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Mira quién eres"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "perdón",
+      "art": "neighbor",
+      "voice": "perdón · 7/24 Derecha → · Baja · Pide perdón · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Pide perdón"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "perdón",
+      "art": "chair",
+      "voice": "perdón · 7/24 Derecha → · Empuja la silla a la marca",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Pide perdón"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "el sudor",
+      "art": "linen",
+      "voice": "el sudor · 8/24 Derecha → · Sube · Seca el sudor con el paño · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Seca el sudor con el paño"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "el sudor",
+      "art": "portal",
+      "voice": "el sudor · 8/24 ← Izquierda · Baja · Pasa a la sala fresca · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Seca el sudor con el paño"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "el sudor",
+      "art": "chair",
+      "voice": "el sudor · 8/24 ← Izquierda · Sube · Descansa en la silla",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Seca el sudor con el paño"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "coche",
+      "art": "bell",
+      "voice": "coche · 9/24 Derecha → · Baja · Llama al coche · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Llama al coche"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "coche",
+      "art": "car",
+      "voice": "coche · 9/24 Derecha → · Sube al coche · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Llama al coche"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "coche",
+      "art": "flag",
+      "voice": "coche · 9/24 Derecha → · Cruza la bandera",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Llama al coche"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "la batalla",
+      "art": "crest",
+      "voice": "★ +6 · la batalla · 10/24 ← Izquierda · Sube · Toma el escudo para la batalla · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Toma el escudo para la batalla"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "la batalla",
+      "art": "portal",
+      "voice": "★ +6 · la batalla · 10/24 Derecha → · Baja · Pasa al otro lado · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Toma el escudo para la batalla"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "la batalla",
+      "art": "child",
+      "voice": "★ +6 · la batalla · 10/24 Derecha → · Protege al niño",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Toma el escudo para la batalla"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "la fe",
+      "art": "spring",
+      "voice": "la fe · 11/24 Derecha → · Sube · Salta con la fe en el resorte",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Salta con la fe en el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "la fe",
+      "art": "star",
+      "voice": "la fe · 11/24 Derecha → · Alcanza la estrella",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Salta con la fe en el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "piso",
+      "art": "rock",
+      "voice": "piso · 12/24 Derecha → · Baja · Lleva la piedra al otro piso · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Lleva la piedra al otro piso"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "piso",
+      "art": "portal",
+      "voice": "piso · 12/24 Derecha → · Cambia de sala · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Lleva la piedra al otro piso"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "piso",
+      "art": "pad",
+      "voice": "piso · 12/24 Derecha → · Equilibra la bandeja · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Lleva la piedra al otro piso"
+        ]
+      ]
+    },
+    {
+      "key": "12-3",
+      "word": "piso",
+      "art": "stairs",
+      "voice": "piso · 12/24 ← Izquierda · Sube · Sube las escaleras",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Lleva la piedra al otro piso"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "la bandera",
+      "art": "flag",
+      "voice": "la bandera · 13/24 Derecha → · Rebota en la bandera",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Rebota en la bandera"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "la bandera",
+      "art": "pad",
+      "voice": "la bandera · 13/24 Derecha → · Baja · Pisa la placa",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Rebota en la bandera"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "carta",
+      "art": "mail",
+      "voice": "carta · 14/24 Derecha → · Recoge la carta · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge la carta"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "carta",
+      "art": "portal",
+      "voice": "carta · 14/24 Derecha → · Baja · Ve a la sala azul · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge la carta"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "carta",
+      "art": "slot",
+      "voice": "carta · 14/24 ← Izquierda · Usa el buzón · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge la carta"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "la esperanza",
+      "art": "star",
+      "voice": "★ +6 · la esperanza · 15/24 Derecha → · Toma la luz de la esperanza · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma la luz de la esperanza"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "la esperanza",
+      "art": "thorn",
+      "voice": "★ +6 · la esperanza · 15/24 Derecha → · Cruza los espinos",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma la luz de la esperanza"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "la esperanza",
+      "art": "darkLamp",
+      "voice": "★ +6 · la esperanza · 15/24 Derecha → · Sube · Enciende el farol · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma la luz de la esperanza"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "la manzana",
+      "art": "apple",
+      "voice": "la manzana · 16/24 Derecha → · Come la manzana · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Come la manzana"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "la manzana",
+      "art": "branch",
+      "voice": "la manzana · 16/24 Derecha → · Cruza bajo las ramas",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Come la manzana"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "café",
+      "art": "coffee",
+      "voice": "café · 17/24 Derecha → · Toma el café · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma el café"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "café",
+      "art": "portal",
+      "voice": "café · 17/24 Derecha → · Pasa a la sala roja · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma el café"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "café",
+      "art": "lever",
+      "voice": "café · 17/24 Derecha → · Tira de la palanca · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma el café"
+        ]
+      ]
+    },
+    {
+      "key": "17-3",
+      "word": "café",
+      "art": "table",
+      "voice": "café · 17/24 Derecha → · Sube · Corre a la mesa",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma el café"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "regalo",
+      "art": "gift",
+      "voice": "regalo · 18/24 Derecha → · Baja · Abre el regalo · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Abre el regalo"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "regalo",
+      "art": "balloon",
+      "voice": "regalo · 18/24 Derecha → · Sube · Libera el globo · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Abre el regalo"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "regalo",
+      "art": "balloon",
+      "voice": "regalo · 18/24 Derecha → · Libera el otro globo · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Abre el regalo"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "hermana",
+      "art": "child",
+      "voice": "hermana · 19/24 Derecha → · Baja · Busca a tu hermana · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Busca a tu hermana"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "hermana",
+      "art": "portal",
+      "voice": "hermana · 19/24 ← Izquierda · Cambia de sala · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Busca a tu hermana"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "hermana",
+      "art": "chair",
+      "voice": "hermana · 19/24 ← Izquierda · Sube · Espérala junto a la silla",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Busca a tu hermana"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "bueno",
+      "art": "bandage",
+      "voice": "★ +6 · bueno · 20/24 ← Izquierda · Baja · Haz algo bueno. Toma la venda · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Haz algo bueno. Toma la venda"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "bueno",
+      "art": "injured",
+      "voice": "★ +6 · bueno · 20/24 Derecha → · Sube · Cura al caminante · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Haz algo bueno. Toma la venda"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "tierra",
+      "art": "seed",
+      "voice": "tierra · 21/24 Derecha → · Toma la semilla para la tierra · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Toma la semilla para la tierra"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "tierra",
+      "art": "soil",
+      "voice": "tierra · 21/24 Derecha → · Planta la semilla · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Toma la semilla para la tierra"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "tierra",
+      "art": "sprout",
+      "voice": "tierra · 21/24 Derecha → · Sube · Salta sobre el brote",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Toma la semilla para la tierra"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "principio",
+      "art": "portal",
+      "voice": "principio · 22/24 Derecha → · Baja · Vuelve al principio · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Vuelve al principio"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "principio",
+      "art": "chair",
+      "voice": "principio · 22/24 ← Izquierda · Espera en la silla",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Vuelve al principio"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "era",
+      "art": "mirror",
+      "voice": "era · 23/24 Derecha → · Mira cómo era la sala · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Mira cómo era la sala"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "era",
+      "art": "signal",
+      "voice": "era · 23/24 Derecha → · Avanza en verde",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Mira cómo era la sala"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "era",
+      "art": "portal",
+      "voice": "era · 23/24 Derecha → · Cambia de sala · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Mira cómo era la sala"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "hombre",
+      "art": "neighbor",
+      "voice": "hombre · 24/24 Derecha → · Sube · Salta dos veces con el hombre",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Salta dos veces con el hombre"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "hombre",
+      "art": "chair",
+      "voice": "hombre · 24/24 Derecha → · Pisa la silla",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Salta dos veces con el hombre"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "hombre",
+      "art": "arch",
+      "voice": "hombre · 24/24 Derecha → · Baja · Cruza el arco",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Salta dos veces con el hombre"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "grande"
+    ],
+    [
+      0,
+      "es-ES",
+      "¡Recto! · Acción"
+    ],
+    [
+      0,
+      "es-ES",
+      "Recoge el cuadro"
+    ],
+    [
+      1,
+      "es-ES",
+      "Di «me llamo» al espejo"
+    ],
+    [
+      2,
+      "es-ES",
+      "Entra en el aeropuerto"
+    ],
+    [
+      3,
+      "es-ES",
+      "Arranca la hierba"
+    ],
+    [
+      4,
+      "es-ES",
+      "Come el dulce"
+    ],
+    [
+      5,
+      "es-ES",
+      "Mira quién eres"
+    ],
+    [
+      6,
+      "es-ES",
+      "Pide perdón"
+    ],
+    [
+      7,
+      "es-ES",
+      "Seca el sudor con el paño"
+    ],
+    [
+      8,
+      "es-ES",
+      "Llama al coche"
+    ],
+    [
+      9,
+      "es-ES",
+      "Toma el escudo para la batalla"
+    ],
+    [
+      10,
+      "es-ES",
+      "Salta con la fe en el resorte"
+    ],
+    [
+      11,
+      "es-ES",
+      "Lleva la piedra al otro piso"
+    ],
+    [
+      12,
+      "es-ES",
+      "Rebota en la bandera"
+    ],
+    [
+      13,
+      "es-ES",
+      "Recoge la carta"
+    ],
+    [
+      14,
+      "es-ES",
+      "Toma la luz de la esperanza"
+    ],
+    [
+      15,
+      "es-ES",
+      "Come la manzana"
+    ],
+    [
+      16,
+      "es-ES",
+      "Toma el café"
+    ],
+    [
+      17,
+      "es-ES",
+      "Abre el regalo"
+    ],
+    [
+      18,
+      "es-ES",
+      "Busca a tu hermana"
+    ],
+    [
+      19,
+      "es-ES",
+      "Haz algo bueno. Toma la venda"
+    ],
+    [
+      20,
+      "es-ES",
+      "Toma la semilla para la tierra"
+    ],
+    [
+      21,
+      "es-ES",
+      "Vuelve al principio"
+    ],
+    [
+      22,
+      "es-ES",
+      "Mira cómo era la sala"
+    ],
+    [
+      23,
+      "es-ES",
+      "Salta dos veces con el hombre"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 218
+}

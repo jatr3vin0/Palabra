@@ -1,0 +1,10 @@
+P|Marked the falling lane and safe side during the one-second rumble and added an audible cae warning.
+P|Added a fixed chain alongside the swaying chain. Peak release now launches toward a ledge.
+P|Plate weight now changes the direction of both counterweight platforms.
+C|Verified charge consumption and rest-ledge recovery.
+P|Added flags that show wind direction and strength without hiding the rest label.
+C|Tested hard and cushioned landings, soup retention and the resulting coin reward.
+C|Tested angle, force, moving wagon, warning during aim and kitchen return on a miss.
+C|Verified the 1.5-second fragile grip, solid ledge and fallback.
+P|Remember shrine payment after missed shots so resetting the lamp cannot earn the no-checkpoint bonus.
+P|Added frena warnings ahead of each descent gap. Tested braking, steering, seals and recovery.

@@ -1,0 +1,293 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 26,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": true,
+      "n": 0,
+      "x": 1,
+      "y": 0,
+      "v": 0,
+      "t": 1.0499999999999987,
+      "dir": 1,
+      "task": "curar"
+    },
+    "movement": {
+      "active": true,
+      "bonus": true,
+      "n": 0,
+      "x": 1.3333333333333344,
+      "y": 0,
+      "v": 0,
+      "t": 1.4499999999999973,
+      "dir": 1,
+      "task": "curar"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/25\nSeguir · El tejado del vecino\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nLas ventanas rojas\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · Las Tentaciones del Camino\nElegir entre los 40 caminos\nRestart challengeResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Toma la medicina · Acción.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Toma la medicina · Acción.",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": "voice"
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": "voice"
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 11,
+      "words": 25,
+      "total": 25,
+      "coins": 280,
+      "settled": 275,
+      "reportLog": [
+        "686 · la verdad · Acierto",
+        "686 · la verdad · Escuchado",
+        "682 · por eso · Acierto",
+        "682 · por eso · Escuchado",
+        "678 · probablemente · Acierto",
+        "678 · probablemente · Escuchado",
+        "670 · alegrarse · Acierto",
+        "670 · alegrarse · Escuchado",
+        "666 · confiar · Acierto",
+        "666 · confiar · Escuchado",
+        "618 · dulce · Acierto",
+        "618 · dulce · Escuchado",
+        "658 · la paciencia · Acierto",
+        "658 · la paciencia · Escuchado",
+        "654 · la tristeza · Acierto",
+        "654 · la tristeza · Escuchado",
+        "646 · el presente · Acierto",
+        "646 · el presente · Escuchado",
+        "638 · la túnica · Acierto",
+        "638 · la túnica · Escuchado",
+        "614 · delicioso · Acierto",
+        "614 · delicioso · Escuchado",
+        "634 · el dinero · Acierto",
+        "634 · el dinero · Escuchado",
+        "630 · pagar · Acierto",
+        "630 · pagar · Escuchado",
+        "622 · dar gracias · Acierto",
+        "622 · dar gracias · Escuchado",
+        "598 · respirar · Acierto",
+        "598 · respirar · Escuchado",
+        "610 · el banquete · Acierto",
+        "610 · el banquete · Escuchado",
+        "674 · tener razón · Acierto",
+        "674 · tener razón · Escuchado",
+        "662 · sabio · Acierto",
+        "662 · sabio · Escuchado",
+        "650 · decidir · Acierto",
+        "650 · decidir · Escuchado",
+        "606 · la carne · Acierto",
+        "606 · la carne · Escuchado",
+        "642 · muchas veces · Acierto",
+        "642 · muchas veces · Escuchado",
+        "602 · tener hambre · Acierto",
+        "602 · tener hambre · Escuchado",
+        "626 · el abrigo · Acierto",
+        "626 · el abrigo · Escuchado",
+        "594 · fuerte · Acierto",
+        "594 · fuerte · Escuchado",
+        "590 · curar · Acierto",
+        "590 · curar · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "la verdad",
+      "por eso",
+      "probablemente",
+      "alegrarse",
+      "confiar",
+      "dulce",
+      "la paciencia",
+      "la tristeza",
+      "el presente",
+      "la túnica",
+      "delicioso",
+      "el dinero",
+      "pagar",
+      "dar gracias",
+      "respirar",
+      "el banquete",
+      "tener razón",
+      "sabio",
+      "decidir",
+      "la carne",
+      "muchas veces",
+      "tener hambre",
+      "el abrigo",
+      "fuerte",
+      "curar"
+    ],
+    "heard": [
+      "la verdad",
+      "por eso",
+      "probablemente",
+      "alegrarse",
+      "confiar",
+      "dulce",
+      "la paciencia",
+      "la tristeza",
+      "el presente",
+      "la túnica",
+      "delicioso",
+      "el dinero",
+      "pagar",
+      "dar gracias",
+      "respirar",
+      "el banquete",
+      "tener razón",
+      "sabio",
+      "decidir",
+      "la carne",
+      "muchas veces",
+      "tener hambre",
+      "el abrigo",
+      "fuerte",
+      "curar"
+    ],
+    "speech": [
+      {
+        "text": "Toma la medicina · Acción.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para curar abre la ventana · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · ¿Vuelves a tener hambre? Come pan · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Hay que decidir. Toma la carta · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Come en el banquete · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Para pagar toma el imán · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Prueba algo delicioso. Toma la miel · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Practica la paciencia. Espera bajo la palma",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Probablemente llegue hoy. Toma la carta · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

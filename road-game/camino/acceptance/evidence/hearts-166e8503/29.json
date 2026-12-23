@@ -1,0 +1,103 @@
+{
+  "game": 29,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 5.933333333333418,
+        "room": 1,
+        "x": 1.13,
+        "y": 0,
+        "tip": "Salta a las hojas al subir. Recoge L, U y Z.",
+        "msg": "La corriente te llevó a la roca"
+      }
+    },
+    "actions": 712
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 6.133333333333428,
+        "room": 1,
+        "x": 1.13,
+        "y": 0,
+        "tip": "Salta a las hojas al subir. Recoge L, U y Z.",
+        "msg": "La corriente te llevó a la roca"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 5.933333333333418,
+        "room": 1,
+        "x": 1.3614166666666676,
+        "y": 0,
+        "tip": "Salta a las hojas al subir. Recoge L, U y Z.",
+        "msg": "La corriente te llevó a la roca"
+      }
+    },
+    "actions": 712
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 5.933333333333418,
+        "room": 1,
+        "x": 1.3614166666666676,
+        "y": 0,
+        "tip": "Salta a las hojas al subir. Recoge L, U y Z.",
+        "msg": "La corriente te llevó a la roca"
+      }
+    },
+    "actions": 712
+  },
+  "restart": true,
+  "passed": true
+}

@@ -1,0 +1,2178 @@
+{
+  "build": "17b347568f0292b1df421afd3ee6f749bb47c5f820f42930f636e3017e82976f",
+  "observations": {
+    "ordinary-jump-below-coin-beam": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 6,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": true,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la vela"
+      },
+      "state": {
+        "x": 1,
+        "y": 1.302777777777776,
+        "v": 3.3333333333333273,
+        "vx": 0,
+        "t": 0.366666666666667,
+        "a": 0.366666666666667,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -0.366666666666667,
+        "tip": "Barre el polvo · Acción",
+        "msg": "",
+        "ttl": -0.366666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#907565",
+        "ground": "#563c39",
+        "strike": -0.366666666666667,
+        "score": "Polvo 0%",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.11904761904761901,
+          "v": 0.5710263797096538
+        },
+        "nearLabel": "tira",
+        "lastLabel": "tira"
+      },
+      "prompt": "Barre el polvo · Acción",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "tira",
+          "language": "es-ES",
+          "at": 1215.4000000003725
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.25722222222222224,
+          "at": 1322.4000000003725
+        }
+      ]
+    },
+    "barrel-rebound": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 6,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": true,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la vela"
+      },
+      "state": {
+        "x": 2.9666666666666663,
+        "y": 0.9680555555555516,
+        "v": 10.833333333333334,
+        "vx": 0,
+        "t": 1.908333333333329,
+        "a": 1.908333333333329,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -1.908333333333329,
+        "tip": "Barre el polvo · Acción",
+        "msg": "",
+        "ttl": -1.908333333333329,
+        "done": false,
+        "camera": 5,
+        "sky": "#907565",
+        "ground": "#563c39",
+        "strike": -1.908333333333329,
+        "score": "Polvo 14%",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.3063492063492063,
+          "v": 0.5931483364401516
+        },
+        "nearLabel": "vacío",
+        "lastLabel": "vacío"
+      },
+      "prompt": "Barre el polvo · Acción",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "tira",
+          "language": "es-ES",
+          "at": 1215.4000000003725
+        },
+        {
+          "text": "Barre el polvo · Acción",
+          "language": "es-ES",
+          "at": 2575.2000000001863
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.25722222222222224,
+          "at": 1322.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.6155895691609978,
+          "at": 2682.7000000001863
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 2.436995464852608,
+          "at": 3502.2999999998137
+        }
+      ]
+    },
+    "rebound-reaches-first-letter": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 6,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": true,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la vela"
+      },
+      "state": {
+        "x": 3.499999999999998,
+        "y": 2.8805555555555524,
+        "v": 6.333333333333341,
+        "vx": 0,
+        "t": 2.1333333333333284,
+        "a": 2.1333333333333284,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 2,
+        "inv": -2.1333333333333284,
+        "tip": "Barre el polvo · Acción",
+        "msg": "S",
+        "ttl": 1.1750000000000003,
+        "done": false,
+        "camera": 5,
+        "sky": "#907565",
+        "ground": "#563c39",
+        "strike": -2.1333333333333284,
+        "score": "Polvo 18%",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.35714285714285693,
+          "v": 0.4667502683161048
+        },
+        "nearLabel": "U",
+        "lastLabel": "U"
+      },
+      "prompt": "Barre el polvo · Acción",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "tira",
+          "language": "es-ES",
+          "at": 1215.4000000003725
+        },
+        {
+          "text": "Barre el polvo · Acción",
+          "language": "es-ES",
+          "at": 2575.2000000001863
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.25722222222222224,
+          "at": 1322.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.6155895691609978,
+          "at": 2682.7000000001863
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 2.436995464852608,
+          "at": 3502.2999999998137
+        },
+        {
+          "value": 546,
+          "time": 2.6256575963718825,
+          "at": 3691.7999999998137
+        },
+        {
+          "value": 1204,
+          "time": 2.6256575963718825,
+          "at": 3691.7999999998137
+        },
+        {
+          "value": 546,
+          "time": 2.6459750566893425,
+          "at": 3708.2999999998137
+        }
+      ]
+    },
+    "coins-spell-SU": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 6,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": true,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la vela"
+      },
+      "state": {
+        "x": 4.799999999999994,
+        "y": 3.71111111111111,
+        "v": -2.333333333333328,
+        "vx": 0,
+        "t": 2.56666666666666,
+        "a": 2.56666666666666,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 4,
+        "inv": -2.56666666666666,
+        "tip": "Barre el polvo · Acción",
+        "msg": "SU",
+        "ttl": 1.1083333333333338,
+        "done": false,
+        "camera": 5,
+        "sky": "#907565",
+        "ground": "#563c39",
+        "strike": -2.56666666666666,
+        "score": "Polvo 26%",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.48095238095238035,
+          "v": 0.4118584420719652
+        },
+        "nearLabel": "B",
+        "lastLabel": "B"
+      },
+      "prompt": "Barre el polvo · Acción",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "tira",
+          "language": "es-ES",
+          "at": 1215.4000000003725
+        },
+        {
+          "text": "Barre el polvo · Acción",
+          "language": "es-ES",
+          "at": 2575.2000000001863
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.25722222222222224,
+          "at": 1322.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.6155895691609978,
+          "at": 2682.7000000001863
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 2.436995464852608,
+          "at": 3502.2999999998137
+        },
+        {
+          "value": 546,
+          "time": 2.6256575963718825,
+          "at": 3691.7999999998137
+        },
+        {
+          "value": 1204,
+          "time": 2.6256575963718825,
+          "at": 3691.7999999998137
+        },
+        {
+          "value": 546,
+          "time": 2.6459750566893425,
+          "at": 3708.2999999998137
+        },
+        {
+          "value": 546,
+          "time": 3.075544217687075,
+          "at": 4141.9000000003725
+        },
+        {
+          "value": 1204,
+          "time": 3.075544217687075,
+          "at": 4142
+        },
+        {
+          "value": 546,
+          "time": 3.0958616780045354,
+          "at": 4158.200000000186
+        }
+      ]
+    },
+    "coins-spell-SUB": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 6,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": true,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la vela"
+      },
+      "state": {
+        "x": 6.099999999999989,
+        "y": 2.4,
+        "v": 0,
+        "vx": 0,
+        "t": 2.999999999999992,
+        "a": 2.999999999999992,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 6,
+        "inv": -2.999999999999992,
+        "tip": "Recoge SUBE →",
+        "msg": "SUB",
+        "ttl": 1.1083333333333338,
+        "done": false,
+        "camera": 5,
+        "sky": "#907565",
+        "ground": "#563c39",
+        "strike": -2.999999999999992,
+        "score": "Polvo 35%",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.6047619047619037,
+          "v": 0.49851042196237916
+        },
+        "nearLabel": "E",
+        "lastLabel": "E"
+      },
+      "prompt": "Recoge SUBE →",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "tira",
+          "language": "es-ES",
+          "at": 1215.4000000003725
+        },
+        {
+          "text": "Barre el polvo · Acción",
+          "language": "es-ES",
+          "at": 2575.2000000001863
+        },
+        {
+          "text": "E",
+          "language": "es-ES",
+          "at": 4778.5
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.25722222222222224,
+          "at": 1322.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.6155895691609978,
+          "at": 2682.7000000001863
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 2.436995464852608,
+          "at": 3502.2999999998137
+        },
+        {
+          "value": 546,
+          "time": 2.6256575963718825,
+          "at": 3691.7999999998137
+        },
+        {
+          "value": 1204,
+          "time": 2.6256575963718825,
+          "at": 3691.7999999998137
+        },
+        {
+          "value": 546,
+          "time": 2.6459750566893425,
+          "at": 3708.2999999998137
+        },
+        {
+          "value": 546,
+          "time": 3.075544217687075,
+          "at": 4141.9000000003725
+        },
+        {
+          "value": 1204,
+          "time": 3.075544217687075,
+          "at": 4142
+        },
+        {
+          "value": 546,
+          "time": 3.0958616780045354,
+          "at": 4158.200000000186
+        },
+        {
+          "value": 546,
+          "time": 3.606700680272109,
+          "at": 4675
+        },
+        {
+          "value": 1204,
+          "time": 3.606700680272109,
+          "at": 4675.4000000003725
+        },
+        {
+          "value": 546,
+          "time": 3.6270181405895694,
+          "at": 4691.700000000186
+        },
+        {
+          "value": 728,
+          "time": 3.6966780045351477,
+          "at": 4758.5
+        },
+        {
+          "value": 728,
+          "time": 3.6966780045351477,
+          "at": 4759
+        }
+      ]
+    },
+    "coins-spell-SUBE": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 6,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 1,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": true,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la vela"
+      },
+      "state": {
+        "x": 7.399999999999984,
+        "y": 2.4,
+        "v": 0,
+        "vx": 0,
+        "t": 3.433333333333324,
+        "a": 3.433333333333324,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 8,
+        "inv": -3.433333333333324,
+        "tip": "Recoge SUBE →",
+        "msg": "SUBE",
+        "ttl": 1.1083333333333338,
+        "done": false,
+        "camera": 5,
+        "sky": "#907565",
+        "ground": "#563c39",
+        "strike": -3.433333333333324,
+        "score": "Polvo 43%",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.728571428571427,
+          "v": 0.49851042196237916
+        },
+        "nearLabel": "",
+        "lastLabel": "E"
+      },
+      "prompt": "Recoge SUBE →",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "tira",
+          "language": "es-ES",
+          "at": 1215.4000000003725
+        },
+        {
+          "text": "Barre el polvo · Acción",
+          "language": "es-ES",
+          "at": 2575.2000000001863
+        },
+        {
+          "text": "E",
+          "language": "es-ES",
+          "at": 4778.5
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.25722222222222224,
+          "at": 1322.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.6155895691609978,
+          "at": 2682.7000000001863
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 2.436995464852608,
+          "at": 3502.2999999998137
+        },
+        {
+          "value": 546,
+          "time": 2.6256575963718825,
+          "at": 3691.7999999998137
+        },
+        {
+          "value": 1204,
+          "time": 2.6256575963718825,
+          "at": 3691.7999999998137
+        },
+        {
+          "value": 546,
+          "time": 2.6459750566893425,
+          "at": 3708.2999999998137
+        },
+        {
+          "value": 546,
+          "time": 3.075544217687075,
+          "at": 4141.9000000003725
+        },
+        {
+          "value": 1204,
+          "time": 3.075544217687075,
+          "at": 4142
+        },
+        {
+          "value": 546,
+          "time": 3.0958616780045354,
+          "at": 4158.200000000186
+        },
+        {
+          "value": 546,
+          "time": 3.606700680272109,
+          "at": 4675
+        },
+        {
+          "value": 1204,
+          "time": 3.606700680272109,
+          "at": 4675.4000000003725
+        },
+        {
+          "value": 546,
+          "time": 3.6270181405895694,
+          "at": 4691.700000000186
+        },
+        {
+          "value": 728,
+          "time": 3.6966780045351477,
+          "at": 4758.5
+        },
+        {
+          "value": 728,
+          "time": 3.6966780045351477,
+          "at": 4759
+        },
+        {
+          "value": 728,
+          "time": 4.14656462585034,
+          "at": 5208.100000000559
+        },
+        {
+          "value": 728,
+          "time": 4.14656462585034,
+          "at": 5208.200000000186
+        },
+        {
+          "value": 546,
+          "time": 4.14656462585034,
+          "at": 5208.200000000186
+        },
+        {
+          "value": 1204,
+          "time": 4.14656462585034,
+          "at": 5208.200000000186
+        },
+        {
+          "value": 546,
+          "time": 4.155272108843538,
+          "at": 5225
+        },
+        {
+          "value": 546,
+          "time": 4.155272108843538,
+          "at": 5225
+        }
+      ]
+    },
+    "last-frame": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 6,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": true,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la vela"
+      },
+      "state": {
+        "x": 0.3,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 25.483333333332528,
+        "a": 25.483333333332528,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": 0.8583333333333347,
+        "tip": "Barre el polvo · Acción",
+        "msg": "¡Achís!",
+        "ttl": 1.0916666666666672,
+        "done": false,
+        "camera": 5,
+        "sky": "#907565",
+        "ground": "#563c39",
+        "strike": -13.92999999999985,
+        "score": "Polvo 0%",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.11000000000000001,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "aire",
+        "lastLabel": "aire"
+      },
+      "prompt": "Barre el polvo · Acción",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "tira",
+          "language": "es-ES",
+          "at": 1215.4000000003725
+        },
+        {
+          "text": "Barre el polvo · Acción",
+          "language": "es-ES",
+          "at": 2575.2000000001863
+        },
+        {
+          "text": "E",
+          "language": "es-ES",
+          "at": 4778.5
+        },
+        {
+          "text": "vacío",
+          "language": "es-ES",
+          "at": 9659.700000000186
+        },
+        {
+          "text": "aire",
+          "language": "es-ES",
+          "at": 15359.299999999814
+        },
+        {
+          "text": "Mantén Acción · tira del agua",
+          "language": "es-ES",
+          "at": 18640.900000000373
+        },
+        {
+          "text": "aire",
+          "language": "es-ES",
+          "at": 25376.60000000056
+        },
+        {
+          "text": "aire",
+          "language": "es-ES",
+          "at": 33209
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.25722222222222224,
+          "at": 1322.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.6155895691609978,
+          "at": 2682.7000000001863
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 2.436995464852608,
+          "at": 3502.2999999998137
+        },
+        {
+          "value": 546,
+          "time": 2.6256575963718825,
+          "at": 3691.7999999998137
+        },
+        {
+          "value": 1204,
+          "time": 2.6256575963718825,
+          "at": 3691.7999999998137
+        },
+        {
+          "value": 546,
+          "time": 2.6459750566893425,
+          "at": 3708.2999999998137
+        },
+        {
+          "value": 546,
+          "time": 3.075544217687075,
+          "at": 4141.9000000003725
+        },
+        {
+          "value": 1204,
+          "time": 3.075544217687075,
+          "at": 4142
+        },
+        {
+          "value": 546,
+          "time": 3.0958616780045354,
+          "at": 4158.200000000186
+        },
+        {
+          "value": 546,
+          "time": 3.606700680272109,
+          "at": 4675
+        },
+        {
+          "value": 1204,
+          "time": 3.606700680272109,
+          "at": 4675.4000000003725
+        },
+        {
+          "value": 546,
+          "time": 3.6270181405895694,
+          "at": 4691.700000000186
+        },
+        {
+          "value": 728,
+          "time": 3.6966780045351477,
+          "at": 4758.5
+        },
+        {
+          "value": 728,
+          "time": 3.6966780045351477,
+          "at": 4759
+        },
+        {
+          "value": 728,
+          "time": 4.14656462585034,
+          "at": 5208.100000000559
+        },
+        {
+          "value": 728,
+          "time": 4.14656462585034,
+          "at": 5208.200000000186
+        },
+        {
+          "value": 546,
+          "time": 4.14656462585034,
+          "at": 5208.200000000186
+        },
+        {
+          "value": 1204,
+          "time": 4.14656462585034,
+          "at": 5208.200000000186
+        },
+        {
+          "value": 546,
+          "time": 4.155272108843538,
+          "at": 5225
+        },
+        {
+          "value": 546,
+          "time": 4.155272108843538,
+          "at": 5225
+        },
+        {
+          "value": 728,
+          "time": 4.677721088435375,
+          "at": 5741.600000000559
+        },
+        {
+          "value": 728,
+          "time": 4.677721088435375,
+          "at": 5741.700000000186
+        },
+        {
+          "value": 728,
+          "time": 5.197267573696146,
+          "at": 6258.100000000559
+        },
+        {
+          "value": 728,
+          "time": 5.197267573696146,
+          "at": 6258.299999999814
+        },
+        {
+          "value": 728,
+          "time": 5.197267573696146,
+          "at": 6258.299999999814
+        },
+        {
+          "value": 114.8,
+          "time": 7.995272108843538,
+          "at": 9058.200000000186
+        },
+        {
+          "value": 137.2,
+          "time": 7.995272108843538,
+          "at": 9058.200000000186
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 8.72670068027211,
+          "at": 9791.299999999814
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 10.076360544217687,
+          "at": 11141.200000000186
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 11.426020408163266,
+          "at": 12491.200000000186
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 12.775680272108843,
+          "at": 13841.200000000186
+        },
+        {
+          "value": 114.8,
+          "time": 13.79735827664399,
+          "at": 14857.799999999814
+        },
+        {
+          "value": 137.2,
+          "time": 13.79735827664399,
+          "at": 14857.799999999814
+        },
+        {
+          "value": 644,
+          "time": 15.907471655328798,
+          "at": 16974.5
+        },
+        {
+          "value": 114.8,
+          "time": 17.297766439909296,
+          "at": 18357.700000000186
+        },
+        {
+          "value": 137.2,
+          "time": 17.297766439909296,
+          "at": 18357.799999999814
+        },
+        {
+          "value": 114.8,
+          "time": 18.946383219954647,
+          "at": 20030.900000000373
+        },
+        {
+          "value": 137.2,
+          "time": 18.946383219954647,
+          "at": 20031
+        },
+        {
+          "value": 114.8,
+          "time": 20.595,
+          "at": 21677.60000000056
+        },
+        {
+          "value": 137.2,
+          "time": 20.595,
+          "at": 21677.700000000186
+        },
+        {
+          "value": 114.8,
+          "time": 22.205884353741496,
+          "at": 23290.799999999814
+        },
+        {
+          "value": 137.2,
+          "time": 22.205884353741496,
+          "at": 23290.799999999814
+        },
+        {
+          "value": 114.8,
+          "time": 23.77613378684807,
+          "at": 24857.299999999814
+        },
+        {
+          "value": 137.2,
+          "time": 23.77613378684807,
+          "at": 24857.299999999814
+        },
+        {
+          "value": 114.8,
+          "time": 24.286972789115644,
+          "at": 25374.200000000186
+        },
+        {
+          "value": 137.2,
+          "time": 24.286972789115644,
+          "at": 25374.200000000186
+        },
+        {
+          "value": 114.8,
+          "time": 25.636632653061223,
+          "at": 26724.10000000056
+        },
+        {
+          "value": 137.2,
+          "time": 25.636632653061223,
+          "at": 26724.200000000186
+        },
+        {
+          "value": 114.8,
+          "time": 27.2068820861678,
+          "at": 28293.60000000056
+        },
+        {
+          "value": 137.2,
+          "time": 27.2068820861678,
+          "at": 28293.60000000056
+        },
+        {
+          "value": 114.8,
+          "time": 28.707471655328796,
+          "at": 29790.60000000056
+        },
+        {
+          "value": 137.2,
+          "time": 28.707471655328796,
+          "at": 29790.60000000056
+        },
+        {
+          "value": 114.8,
+          "time": 30.17613378684807,
+          "at": 31257.299999999814
+        },
+        {
+          "value": 137.2,
+          "time": 30.17613378684807,
+          "at": 31257.299999999814
+        },
+        {
+          "value": 114.8,
+          "time": 31.62738095238095,
+          "at": 32707.200000000186
+        },
+        {
+          "value": 137.2,
+          "time": 31.62738095238095,
+          "at": 32707.200000000186
+        },
+        {
+          "value": 114.8,
+          "time": 32.126609977324264,
+          "at": 33207
+        },
+        {
+          "value": 137.2,
+          "time": 32.126609977324264,
+          "at": 33207.10000000056
+        }
+      ]
+    }
+  },
+  "errors": []
+}

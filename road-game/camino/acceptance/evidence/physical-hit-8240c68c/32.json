@@ -1,0 +1,25 @@
+{
+  "game": 32,
+  "build": "8240c68c9271b0f5fdc447a5370865c89dcf946d9ceab23bc0574e4ced4bf080",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 4.008333333333322,
+      "tip": "Guía tres ovejas al corral. Cuenta y cierra."
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 4.016666666666656,
+      "tip": "Guía tres ovejas al corral. Cuenta y cierra."
+    }
+  },
+  "passed": true
+}

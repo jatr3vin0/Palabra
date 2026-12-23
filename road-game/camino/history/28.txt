@@ -1,0 +1,10 @@
+C|Sliding speed controls braking distance and overshooting reaches spikes.
+C|The wind flag follows the steering force and opposing a gust changes velocity.
+P|Stopping on thin crust already broke it. Marked the safe thick salt duro.
+P|A remote button could stop the block on the plate. Catching it now requires proximity, with visible push strength.
+P|Generic fires became red crystal clusters with a second blast and a spin penalty.
+P|The shell oscillated on a fixed path. It now approaches the player, flips into a platform and warns before rising.
+P|The harder route had an extra hazard but no visible bridge or prize. Added both.
+C|The sunny surface grips and leaving it restores the slick slide.
+P|The heart detour existed but dangerous spins had no life cost. An unshielded spin now loses a spare life and returns to the block.
+C|Wind grows by height and weak holds break without granting duplicate rewards.

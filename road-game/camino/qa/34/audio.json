@@ -1,0 +1,202 @@
+[
+  {
+    "target": "apoyar",
+    "text": "Para apoyar a los cautivos lanza la estrella",
+    "lang": "es-ES",
+    "request": 1797566062898,
+    "start": 1797566062942,
+    "end": 1797566066131
+  },
+  {
+    "target": "la redención",
+    "text": "La redención requiere la llave de flecha. Tómala",
+    "lang": "es-ES",
+    "request": 1797566066529,
+    "start": 1797566066576,
+    "end": 1797566070380
+  },
+  {
+    "target": "la evidencia",
+    "text": "Busca la evidencia en el cuadro",
+    "lang": "es-ES",
+    "request": 1797566070797,
+    "start": 1797566070858,
+    "end": 1797566073272
+  },
+  {
+    "target": "la gracia",
+    "text": "Comparte la gracia. Toma medicina",
+    "lang": "es-ES",
+    "request": 1797566073665,
+    "start": 1797566073717,
+    "end": 1797566076771
+  },
+  {
+    "target": "sugerir",
+    "text": "Para sugerir una salida toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797566077180,
+    "start": 1797566077247,
+    "end": 1797566080399
+  },
+  {
+    "target": "arrepentirse",
+    "text": "Tras arrepentirse necesita una venda. Tómala",
+    "lang": "es-ES",
+    "request": 1797566080842,
+    "start": 1797566080920,
+    "end": 1797566084797
+  },
+  {
+    "target": "la ley",
+    "text": "Recoge la ley escrita",
+    "lang": "es-ES",
+    "request": 1797566085209,
+    "start": 1797566085474,
+    "end": 1797566087421
+  },
+  {
+    "target": "la humildad",
+    "text": "la humildad. Sirve con humildad. Toma pan",
+    "lang": "es-ES",
+    "request": 1797566087812,
+    "start": 1797566087899,
+    "end": 1797566091962
+  },
+  {
+    "target": "el perdón",
+    "text": "El perdón libera. Lanza la estrella",
+    "lang": "es-ES",
+    "request": 1797566092369,
+    "start": 1797566092470,
+    "end": 1797566095570
+  },
+  {
+    "target": "la pobreza",
+    "text": "Alivia la pobreza. Toma la cesta",
+    "lang": "es-ES",
+    "request": 1797566095963,
+    "start": 1797566096028,
+    "end": 1797566098983
+  },
+  {
+    "target": "en efecto",
+    "text": "En efecto falta luz. Enciende el farol",
+    "lang": "es-ES",
+    "request": 1797566099380,
+    "start": 1797566099446,
+    "end": 1797566103050
+  },
+  {
+    "target": "la libertad",
+    "text": "Busca la libertad. Toma la llave grande",
+    "lang": "es-ES",
+    "request": 1797566103457,
+    "start": 1797566103551,
+    "end": 1797566106905
+  },
+  {
+    "target": "la justicia",
+    "text": "Equilibra la justicia. Empuja desde la izquierda",
+    "lang": "es-ES",
+    "request": 1797566107298,
+    "start": 1797566107391,
+    "end": 1797566111489
+  },
+  {
+    "target": "el pueblo",
+    "text": "el pueblo. Vuelve al pueblo",
+    "lang": "es-ES",
+    "request": 1797566111905,
+    "start": 1797566111971,
+    "end": 1797566114677
+  },
+  {
+    "target": "la viuda",
+    "text": "Para la viuda toma agua del pozo",
+    "lang": "es-ES",
+    "request": 1797566115078,
+    "start": 1797566115125,
+    "end": 1797566117654
+  },
+  {
+    "target": "la desconfianza",
+    "text": "Supera la desconfianza. Toma el escudo",
+    "lang": "es-ES",
+    "request": 1797566118091,
+    "start": 1797566118148,
+    "end": 1797566121585
+  },
+  {
+    "target": "la soledad",
+    "text": "En la soledad espera bajo el pino",
+    "lang": "es-ES",
+    "request": 1797566121979,
+    "start": 1797566122015,
+    "end": 1797566124546
+  },
+  {
+    "target": "la decepción",
+    "text": "Alivia la decepción. Toma el pan",
+    "lang": "es-ES",
+    "request": 1797566124964,
+    "start": 1797566125014,
+    "end": 1797566128140
+  },
+  {
+    "target": "traicionar",
+    "text": "Te quiere traicionar. Huye del guardia",
+    "lang": "es-ES",
+    "request": 1797566128669,
+    "start": 1797566128730,
+    "end": 1797566132044
+  },
+  {
+    "target": "la ternura",
+    "text": "la ternura. Muestra ternura. Lanza una estrella",
+    "lang": "es-ES",
+    "request": 1797566132449,
+    "start": 1797566132496,
+    "end": 1797566136601
+  },
+  {
+    "target": "el anhelo",
+    "text": "Sigue el anhelo de luz. Toma el farol",
+    "lang": "es-ES",
+    "request": 1797566137042,
+    "start": 1797566137103,
+    "end": 1797566140253
+  },
+  {
+    "target": "si bien",
+    "text": "Si bien hay sombra toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797566140648,
+    "start": 1797566140725,
+    "end": 1797566143537
+  },
+  {
+    "target": "así pues",
+    "text": "Así pues toma la hoja",
+    "lang": "es-ES",
+    "request": 1797566143930,
+    "start": 1797566143992,
+    "end": 1797566145873
+  },
+  {
+    "target": "la providencia",
+    "text": "La providencia da agua. Toma la jarra",
+    "lang": "es-ES",
+    "request": 1797566146282,
+    "start": 1797566146381,
+    "end": 1797566149644
+  },
+  {
+    "target": "la esencia",
+    "text": "Extrae la esencia",
+    "lang": "es-ES",
+    "request": 1797566150054,
+    "start": 1797566150131,
+    "end": 1797566151794
+  }
+]

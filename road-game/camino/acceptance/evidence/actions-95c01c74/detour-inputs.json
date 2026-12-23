@@ -1,0 +1,1922 @@
+[
+  {
+    "game": 1,
+    "stage": 1,
+    "kind": "root",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Mantén Acción para arrancar"
+      }
+    ]
+  },
+  {
+    "game": 1,
+    "stage": 2,
+    "kind": "toss",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge el proyectil primero"
+      }
+    ]
+  },
+  {
+    "game": 1,
+    "stage": 3,
+    "kind": "spring",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 1,
+    "stage": 4,
+    "kind": "question",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 1,
+    "stage": 5,
+    "kind": "bean",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Mantén Acción para subir"
+      }
+    ]
+  },
+  {
+    "game": 1,
+    "stage": 6,
+    "kind": "pole",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 2,
+    "stage": 1,
+    "kind": "swim",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 2,
+    "stage": 2,
+    "kind": "drain",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 2,
+    "stage": 3,
+    "kind": "ice",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 2,
+    "stage": 4,
+    "kind": "pipe",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 2,
+    "stage": 5,
+    "kind": "hook",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 2,
+    "stage": 6,
+    "kind": "heart",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 3,
+    "stage": 1,
+    "kind": "chest",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 3,
+    "stage": 2,
+    "kind": "shop",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Te faltan monedas"
+      }
+    ]
+  },
+  {
+    "game": 3,
+    "stage": 3,
+    "kind": "forge",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge el mineral primero"
+      }
+    ]
+  },
+  {
+    "game": 3,
+    "stage": 4,
+    "kind": "race",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 3,
+    "stage": 5,
+    "kind": "horse",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 3,
+    "stage": 6,
+    "kind": "exit",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Salta hasta la salida alta"
+      }
+    ]
+  },
+  {
+    "game": 4,
+    "stage": 1,
+    "kind": "charge",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 4,
+    "stage": 2,
+    "kind": "wall",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 4,
+    "stage": 3,
+    "kind": "bomb",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge la carga antes de lanzar"
+      }
+    ]
+  },
+  {
+    "game": 4,
+    "stage": 4,
+    "kind": "roll",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 4,
+    "stage": 5,
+    "kind": "brick",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 4,
+    "stage": 6,
+    "kind": "glide",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 5,
+    "stage": 1,
+    "kind": "torch",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Enciende la antorcha primero"
+      }
+    ]
+  },
+  {
+    "game": 5,
+    "stage": 2,
+    "kind": "cloak",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 5,
+    "stage": 3,
+    "kind": "hidden",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 5,
+    "stage": 4,
+    "kind": "key",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Cerrado · Busca la llave"
+      }
+    ]
+  },
+  {
+    "game": 5,
+    "stage": 5,
+    "kind": "boss",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 5,
+    "stage": 6,
+    "kind": "lock",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Cerrado · Busca la llave"
+      }
+    ]
+  },
+  {
+    "game": 6,
+    "stage": 1,
+    "kind": "block",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Camina contra el bloque para empujarlo"
+      }
+    ]
+  },
+  {
+    "game": 6,
+    "stage": 2,
+    "kind": "lever",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Tira de la primera palanca"
+      }
+    ]
+  },
+  {
+    "game": 6,
+    "stage": 3,
+    "kind": "lift",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 6,
+    "stage": 4,
+    "kind": "stamp",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Salta antes de pisar la placa"
+      }
+    ]
+  },
+  {
+    "game": 6,
+    "stage": 5,
+    "kind": "giant",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 6,
+    "stage": 6,
+    "kind": "rescue",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Habla antes con el guardia"
+      }
+    ]
+  },
+  {
+    "game": 7,
+    "stage": 1,
+    "kind": "shrink",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 7,
+    "stage": 2,
+    "kind": "statue",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Camina contra el bloque para empujarlo"
+      }
+    ]
+  },
+  {
+    "game": 7,
+    "stage": 3,
+    "kind": "rock",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge la carga antes de lanzar"
+      }
+    ]
+  },
+  {
+    "game": 7,
+    "stage": 4,
+    "kind": "cart",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 7,
+    "stage": 5,
+    "kind": "slide",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 7,
+    "stage": 6,
+    "kind": "warp",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 8,
+    "stage": 1,
+    "kind": "double",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 8,
+    "stage": 2,
+    "kind": "vine",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 8,
+    "stage": 3,
+    "kind": "tail",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 8,
+    "stage": 4,
+    "kind": "spell",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 8,
+    "stage": 5,
+    "kind": "life",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 8,
+    "stage": 6,
+    "kind": "stomp",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 9,
+    "stage": 1,
+    "kind": "brick",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 9,
+    "stage": 2,
+    "kind": "rock",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge la carga antes de lanzar"
+      }
+    ]
+  },
+  {
+    "game": 9,
+    "stage": 3,
+    "kind": "giant",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 9,
+    "stage": 4,
+    "kind": "bomb",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge la carga antes de lanzar"
+      }
+    ]
+  },
+  {
+    "game": 9,
+    "stage": 5,
+    "kind": "cart",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 9,
+    "stage": 6,
+    "kind": "roll",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 10,
+    "stage": 1,
+    "kind": "glide",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 10,
+    "stage": 2,
+    "kind": "swim",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 10,
+    "stage": 3,
+    "kind": "spell",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 10,
+    "stage": 4,
+    "kind": "drain",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 10,
+    "stage": 5,
+    "kind": "ice",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 10,
+    "stage": 6,
+    "kind": "pipe",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 11,
+    "stage": 1,
+    "kind": "chest",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 11,
+    "stage": 2,
+    "kind": "forge",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge el mineral primero"
+      }
+    ]
+  },
+  {
+    "game": 11,
+    "stage": 3,
+    "kind": "block",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Camina contra el bloque para empujarlo"
+      }
+    ]
+  },
+  {
+    "game": 11,
+    "stage": 4,
+    "kind": "lever",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Tira de la primera palanca"
+      }
+    ]
+  },
+  {
+    "game": 11,
+    "stage": 5,
+    "kind": "stamp",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Salta antes de pisar la placa"
+      }
+    ]
+  },
+  {
+    "game": 11,
+    "stage": 6,
+    "kind": "lift",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 12,
+    "stage": 1,
+    "kind": "race",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 12,
+    "stage": 2,
+    "kind": "horse",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 12,
+    "stage": 3,
+    "kind": "pole",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 12,
+    "stage": 4,
+    "kind": "hook",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 12,
+    "stage": 5,
+    "kind": "tail",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 12,
+    "stage": 6,
+    "kind": "life",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 13,
+    "stage": 1,
+    "kind": "slide",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 13,
+    "stage": 2,
+    "kind": "charge",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 13,
+    "stage": 3,
+    "kind": "wall",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 13,
+    "stage": 4,
+    "kind": "bean",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Mantén Acción para subir"
+      }
+    ]
+  },
+  {
+    "game": 13,
+    "stage": 5,
+    "kind": "spring",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 13,
+    "stage": 6,
+    "kind": "exit",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Salta hasta la salida alta"
+      }
+    ]
+  },
+  {
+    "game": 14,
+    "stage": 1,
+    "kind": "root",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Mantén Acción para arrancar"
+      }
+    ]
+  },
+  {
+    "game": 14,
+    "stage": 2,
+    "kind": "question",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 14,
+    "stage": 3,
+    "kind": "shrink",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 14,
+    "stage": 4,
+    "kind": "vine",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 14,
+    "stage": 5,
+    "kind": "toss",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge el proyectil primero"
+      }
+    ]
+  },
+  {
+    "game": 14,
+    "stage": 6,
+    "kind": "double",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 15,
+    "stage": 1,
+    "kind": "torch",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Enciende la antorcha primero"
+      }
+    ]
+  },
+  {
+    "game": 15,
+    "stage": 2,
+    "kind": "key",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Cerrado · Busca la llave"
+      }
+    ]
+  },
+  {
+    "game": 15,
+    "stage": 3,
+    "kind": "statue",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Camina contra el bloque para empujarlo"
+      }
+    ]
+  },
+  {
+    "game": 15,
+    "stage": 4,
+    "kind": "lock",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Cerrado · Busca la llave"
+      }
+    ]
+  },
+  {
+    "game": 15,
+    "stage": 5,
+    "kind": "boss",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 15,
+    "stage": 6,
+    "kind": "rescue",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Habla antes con el guardia"
+      }
+    ]
+  },
+  {
+    "game": 16,
+    "stage": 1,
+    "kind": "hidden",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 16,
+    "stage": 2,
+    "kind": "shop",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Te faltan monedas"
+      }
+    ]
+  },
+  {
+    "game": 16,
+    "stage": 3,
+    "kind": "cloak",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 16,
+    "stage": 4,
+    "kind": "stomp",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 16,
+    "stage": 5,
+    "kind": "heart",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 16,
+    "stage": 6,
+    "kind": "warp",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 17,
+    "stage": 1,
+    "kind": "toss",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge el proyectil primero"
+      }
+    ]
+  },
+  {
+    "game": 17,
+    "stage": 2,
+    "kind": "stomp",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 17,
+    "stage": 3,
+    "kind": "boss",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 17,
+    "stage": 4,
+    "kind": "lock",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Cerrado · Busca la llave"
+      }
+    ]
+  },
+  {
+    "game": 17,
+    "stage": 5,
+    "kind": "giant",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 17,
+    "stage": 6,
+    "kind": "heart",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 18,
+    "stage": 1,
+    "kind": "cloak",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 18,
+    "stage": 2,
+    "kind": "torch",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Enciende la antorcha primero"
+      }
+    ]
+  },
+  {
+    "game": 18,
+    "stage": 3,
+    "kind": "rescue",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Habla antes con el guardia"
+      }
+    ]
+  },
+  {
+    "game": 18,
+    "stage": 4,
+    "kind": "key",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Cerrado · Busca la llave"
+      }
+    ]
+  },
+  {
+    "game": 18,
+    "stage": 5,
+    "kind": "hidden",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 18,
+    "stage": 6,
+    "kind": "exit",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Salta hasta la salida alta"
+      }
+    ]
+  },
+  {
+    "game": 19,
+    "stage": 1,
+    "kind": "statue",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Camina contra el bloque para empujarlo"
+      }
+    ]
+  },
+  {
+    "game": 19,
+    "stage": 2,
+    "kind": "block",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Camina contra el bloque para empujarlo"
+      }
+    ]
+  },
+  {
+    "game": 19,
+    "stage": 3,
+    "kind": "shop",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Te faltan monedas"
+      }
+    ]
+  },
+  {
+    "game": 19,
+    "stage": 4,
+    "kind": "forge",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge el mineral primero"
+      }
+    ]
+  },
+  {
+    "game": 19,
+    "stage": 5,
+    "kind": "stamp",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Salta antes de pisar la placa"
+      }
+    ]
+  },
+  {
+    "game": 19,
+    "stage": 6,
+    "kind": "chest",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 20,
+    "stage": 1,
+    "kind": "horse",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 20,
+    "stage": 2,
+    "kind": "race",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 20,
+    "stage": 3,
+    "kind": "bomb",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge la carga antes de lanzar"
+      }
+    ]
+  },
+  {
+    "game": 20,
+    "stage": 4,
+    "kind": "roll",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 20,
+    "stage": 5,
+    "kind": "rock",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge la carga antes de lanzar"
+      }
+    ]
+  },
+  {
+    "game": 20,
+    "stage": 6,
+    "kind": "hook",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 21,
+    "stage": 1,
+    "kind": "ice",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 21,
+    "stage": 2,
+    "kind": "swim",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 21,
+    "stage": 3,
+    "kind": "drain",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 21,
+    "stage": 4,
+    "kind": "shrink",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 21,
+    "stage": 5,
+    "kind": "warp",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 21,
+    "stage": 6,
+    "kind": "pipe",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 22,
+    "stage": 1,
+    "kind": "wall",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 22,
+    "stage": 2,
+    "kind": "cart",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 22,
+    "stage": 3,
+    "kind": "brick",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 22,
+    "stage": 4,
+    "kind": "question",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 22,
+    "stage": 5,
+    "kind": "slide",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 22,
+    "stage": 6,
+    "kind": "charge",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 23,
+    "stage": 1,
+    "kind": "root",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Mantén Acción para arrancar"
+      }
+    ]
+  },
+  {
+    "game": 23,
+    "stage": 2,
+    "kind": "bean",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Mantén Acción para subir"
+      }
+    ]
+  },
+  {
+    "game": 23,
+    "stage": 3,
+    "kind": "glide",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 23,
+    "stage": 4,
+    "kind": "pole",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 23,
+    "stage": 5,
+    "kind": "life",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 23,
+    "stage": 6,
+    "kind": "spell",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 24,
+    "stage": 1,
+    "kind": "vine",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 24,
+    "stage": 2,
+    "kind": "double",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 24,
+    "stage": 3,
+    "kind": "lever",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Tira de la primera palanca"
+      }
+    ]
+  },
+  {
+    "game": 24,
+    "stage": 4,
+    "kind": "lift",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 24,
+    "stage": 5,
+    "kind": "spring",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 24,
+    "stage": 6,
+    "kind": "tail",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 25,
+    "stage": 1,
+    "kind": "rescue",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Habla antes con el guardia"
+      }
+    ]
+  },
+  {
+    "game": 25,
+    "stage": 2,
+    "kind": "shrink",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 25,
+    "stage": 3,
+    "kind": "hidden",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 25,
+    "stage": 4,
+    "kind": "cloak",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 25,
+    "stage": 5,
+    "kind": "key",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Cerrado · Busca la llave"
+      }
+    ]
+  },
+  {
+    "game": 25,
+    "stage": 6,
+    "kind": "lock",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Cerrado · Busca la llave"
+      }
+    ]
+  },
+  {
+    "game": 26,
+    "stage": 1,
+    "kind": "shop",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Te faltan monedas"
+      }
+    ]
+  },
+  {
+    "game": 26,
+    "stage": 2,
+    "kind": "chest",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 26,
+    "stage": 3,
+    "kind": "horse",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 26,
+    "stage": 4,
+    "kind": "race",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 26,
+    "stage": 5,
+    "kind": "toss",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge el proyectil primero"
+      }
+    ]
+  },
+  {
+    "game": 26,
+    "stage": 6,
+    "kind": "forge",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge el mineral primero"
+      }
+    ]
+  },
+  {
+    "game": 27,
+    "stage": 1,
+    "kind": "cart",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 27,
+    "stage": 2,
+    "kind": "rock",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge la carga antes de lanzar"
+      }
+    ]
+  },
+  {
+    "game": 27,
+    "stage": 3,
+    "kind": "brick",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 27,
+    "stage": 4,
+    "kind": "bomb",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge la carga antes de lanzar"
+      }
+    ]
+  },
+  {
+    "game": 27,
+    "stage": 5,
+    "kind": "roll",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 27,
+    "stage": 6,
+    "kind": "slide",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 28,
+    "stage": 1,
+    "kind": "pipe",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 28,
+    "stage": 2,
+    "kind": "ice",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 28,
+    "stage": 3,
+    "kind": "swim",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 28,
+    "stage": 4,
+    "kind": "drain",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 28,
+    "stage": 5,
+    "kind": "statue",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Camina contra el bloque para empujarlo"
+      }
+    ]
+  },
+  {
+    "game": 28,
+    "stage": 6,
+    "kind": "torch",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Enciende la antorcha primero"
+      }
+    ]
+  },
+  {
+    "game": 29,
+    "stage": 1,
+    "kind": "bean",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Mantén Acción para subir"
+      }
+    ]
+  },
+  {
+    "game": 29,
+    "stage": 2,
+    "kind": "root",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Mantén Acción para arrancar"
+      }
+    ]
+  },
+  {
+    "game": 29,
+    "stage": 3,
+    "kind": "vine",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 29,
+    "stage": 4,
+    "kind": "spell",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 29,
+    "stage": 5,
+    "kind": "heart",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 29,
+    "stage": 6,
+    "kind": "spring",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 30,
+    "stage": 1,
+    "kind": "life",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 30,
+    "stage": 2,
+    "kind": "glide",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 30,
+    "stage": 3,
+    "kind": "charge",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 30,
+    "stage": 4,
+    "kind": "tail",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 30,
+    "stage": 5,
+    "kind": "pole",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 30,
+    "stage": 6,
+    "kind": "double",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 31,
+    "stage": 1,
+    "kind": "lever",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Tira de la primera palanca"
+      }
+    ]
+  },
+  {
+    "game": 31,
+    "stage": 2,
+    "kind": "block",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Camina contra el bloque para empujarlo"
+      }
+    ]
+  },
+  {
+    "game": 31,
+    "stage": 3,
+    "kind": "stamp",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Salta antes de pisar la placa"
+      }
+    ]
+  },
+  {
+    "game": 31,
+    "stage": 4,
+    "kind": "boss",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 31,
+    "stage": 5,
+    "kind": "stomp",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 31,
+    "stage": 6,
+    "kind": "giant",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 32,
+    "stage": 1,
+    "kind": "hook",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 32,
+    "stage": 2,
+    "kind": "lift",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 32,
+    "stage": 3,
+    "kind": "wall",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 32,
+    "stage": 4,
+    "kind": "question",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 32,
+    "stage": 5,
+    "kind": "warp",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 32,
+    "stage": 6,
+    "kind": "exit",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Salta hasta la salida alta"
+      }
+    ]
+  },
+  {
+    "game": 33,
+    "stage": 1,
+    "kind": "tail",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 33,
+    "stage": 2,
+    "kind": "glide",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 33,
+    "stage": 3,
+    "kind": "vine",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 33,
+    "stage": 4,
+    "kind": "charge",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 33,
+    "stage": 5,
+    "kind": "spring",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 33,
+    "stage": 6,
+    "kind": "double",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 34,
+    "stage": 1,
+    "kind": "statue",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Camina contra el bloque para empujarlo"
+      }
+    ]
+  },
+  {
+    "game": 34,
+    "stage": 2,
+    "kind": "torch",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Enciende la antorcha primero"
+      }
+    ]
+  },
+  {
+    "game": 34,
+    "stage": 3,
+    "kind": "hidden",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 34,
+    "stage": 4,
+    "kind": "rock",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge la carga antes de lanzar"
+      }
+    ]
+  },
+  {
+    "game": 34,
+    "stage": 5,
+    "kind": "shrink",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 34,
+    "stage": 6,
+    "kind": "key",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Cerrado · Busca la llave"
+      }
+    ]
+  },
+  {
+    "game": 35,
+    "stage": 1,
+    "kind": "cart",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 35,
+    "stage": 2,
+    "kind": "slide",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 35,
+    "stage": 3,
+    "kind": "bomb",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge la carga antes de lanzar"
+      }
+    ]
+  },
+  {
+    "game": 35,
+    "stage": 4,
+    "kind": "race",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 35,
+    "stage": 5,
+    "kind": "roll",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 35,
+    "stage": 6,
+    "kind": "horse",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 36,
+    "stage": 1,
+    "kind": "root",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Mantén Acción para arrancar"
+      }
+    ]
+  },
+  {
+    "game": 36,
+    "stage": 2,
+    "kind": "bean",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Mantén Acción para subir"
+      }
+    ]
+  },
+  {
+    "game": 36,
+    "stage": 3,
+    "kind": "question",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 36,
+    "stage": 4,
+    "kind": "spell",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 36,
+    "stage": 5,
+    "kind": "pipe",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 36,
+    "stage": 6,
+    "kind": "warp",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 37,
+    "stage": 1,
+    "kind": "lift",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 37,
+    "stage": 2,
+    "kind": "drain",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 37,
+    "stage": 3,
+    "kind": "swim",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 37,
+    "stage": 4,
+    "kind": "ice",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 37,
+    "stage": 5,
+    "kind": "hook",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 37,
+    "stage": 6,
+    "kind": "lever",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Tira de la primera palanca"
+      }
+    ]
+  },
+  {
+    "game": 38,
+    "stage": 1,
+    "kind": "heart",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 38,
+    "stage": 2,
+    "kind": "shop",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Te faltan monedas"
+      }
+    ]
+  },
+  {
+    "game": 38,
+    "stage": 3,
+    "kind": "forge",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge el mineral primero"
+      }
+    ]
+  },
+  {
+    "game": 38,
+    "stage": 4,
+    "kind": "chest",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 38,
+    "stage": 5,
+    "kind": "giant",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 38,
+    "stage": 6,
+    "kind": "brick",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 39,
+    "stage": 1,
+    "kind": "cloak",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 39,
+    "stage": 2,
+    "kind": "rescue",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Habla antes con el guardia"
+      }
+    ]
+  },
+  {
+    "game": 39,
+    "stage": 3,
+    "kind": "block",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Camina contra el bloque para empujarlo"
+      }
+    ]
+  },
+  {
+    "game": 39,
+    "stage": 4,
+    "kind": "stamp",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Salta antes de pisar la placa"
+      }
+    ]
+  },
+  {
+    "game": 39,
+    "stage": 5,
+    "kind": "toss",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Recoge el proyectil primero"
+      }
+    ]
+  },
+  {
+    "game": 39,
+    "stage": 6,
+    "kind": "stomp",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 40,
+    "stage": 1,
+    "kind": "wall",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 40,
+    "stage": 2,
+    "kind": "boss",
+    "result": "HAZARD IN detour-contact.mjs"
+  },
+  {
+    "game": 40,
+    "stage": 3,
+    "kind": "lock",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Cerrado · Busca la llave"
+      }
+    ]
+  },
+  {
+    "game": 40,
+    "stage": 4,
+    "kind": "pole",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 40,
+    "stage": 5,
+    "kind": "life",
+    "result": "OUT-OF-RANGE SAFE"
+  },
+  {
+    "game": 40,
+    "stage": 6,
+    "kind": "exit",
+    "result": "BLOCKED WITH CUE",
+    "events": [
+      {
+        "kind": "contact",
+        "value": "Salta hasta la salida alta"
+      }
+    ]
+  }
+]

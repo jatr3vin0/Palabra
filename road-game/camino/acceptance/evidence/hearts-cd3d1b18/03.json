@@ -1,0 +1,73 @@
+{
+  "game": 3,
+  "build": "cd3d1b18c967fb7f23e0c8b86f530494cd3006cd69aeed31cc4fe84f3b0f4db3",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "x": 13.053333333333386,
+        "y": 0,
+        "tip": "Corre hasta la cerradura. Suelta la llave para frenar al guardia.",
+        "msg": "Guardián · −1 moneda"
+      }
+    },
+    "actions": 1278
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "x": 15.053333333333386,
+        "y": 0,
+        "tip": "Corre hasta la cerradura. Suelta la llave para frenar al guardia.",
+        "msg": "Escudo"
+      }
+    },
+    "actions": 1278
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "x": 15.053333333333386,
+        "y": 0,
+        "tip": "Corre hasta la cerradura. Suelta la llave para frenar al guardia.",
+        "msg": "llave"
+      }
+    },
+    "actions": 1278
+  },
+  "restart": true,
+  "passed": true
+}

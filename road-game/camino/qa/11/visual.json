@@ -1,0 +1,883 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "televisión",
+      "art": "aerial",
+      "voice": "★ +6 · televisión · 1/24 Derecha → · Sube a la antena de televisión · Acción\ntelevision",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Sube a la antena de televisión"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "televisión",
+      "art": "tv",
+      "voice": "★ +6 · televisión · 1/24 Derecha → · Sube · Sintoniza la pantalla · Acción\ntelevision",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Sube a la antena de televisión"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "lunes",
+      "art": "@lunes",
+      "voice": "lunes · 2/24 Derecha → · Baja · Toma la hoja del lunes · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Toma la hoja del lunes"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "lunes",
+      "art": "hook",
+      "voice": "lunes · 2/24 Derecha → · Sube · Cuélgala del gancho · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Toma la hoja del lunes"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "tres",
+      "art": "brick",
+      "voice": "tres · 3/24 Derecha → · Baja · Rompe tres ladrillos. Salta debajo",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Rompe tres ladrillos. Salta debajo"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "tres",
+      "art": "brick",
+      "voice": "tres · 3/24 Derecha → · Golpea el segundo",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Rompe tres ladrillos. Salta debajo"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "tres",
+      "art": "brick",
+      "voice": "tres · 3/24 Derecha → · Golpea el tercero",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Rompe tres ladrillos. Salta debajo"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "jueves",
+      "art": "@jueves",
+      "voice": "jueves · 4/24 Derecha → · Sube · Elige jueves · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Elige jueves"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "jueves",
+      "art": "slope",
+      "voice": "jueves · 4/24 Derecha → · Desliza el paquete · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Elige jueves"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "profesor",
+      "art": "chalk",
+      "voice": "★ +6 · profesor · 5/24 ← Izquierda · Busca la tiza del profesor · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Busca la tiza del profesor"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "profesor",
+      "art": "board",
+      "voice": "★ +6 · profesor · 5/24 Derecha → · Recoge la pizarra · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Busca la tiza del profesor"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "profesor",
+      "art": "teacher",
+      "voice": "★ +6 · profesor · 5/24 Derecha → · Sube · Entrégala al profesor · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Busca la tiza del profesor"
+        ]
+      ]
+    },
+    {
+      "key": "05-3",
+      "word": "profesor",
+      "art": "teacher",
+      "voice": "★ +6 · profesor · 5/24 Derecha → · Baja · Imita sus dos saltos",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Busca la tiza del profesor"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "hace calor",
+      "art": "window",
+      "voice": "hace calor · 6/24 Derecha → · Sube · Hace calor. Abre la ventana · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Hace calor. Abre la ventana"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "hace calor",
+      "art": "vine",
+      "voice": "hace calor · 6/24 Derecha → · Balancéate en la cesta · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Hace calor. Abre la ventana"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "hace calor",
+      "art": "basket",
+      "voice": "hace calor · 6/24 Derecha → · Salta a la cesta",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Hace calor. Abre la ventana"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "seis",
+      "art": "#6",
+      "voice": "seis · 7/24 Derecha → · Baja · Salta bajo el seis",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Salta bajo el seis"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "seis",
+      "art": "pile",
+      "voice": "seis · 7/24 Derecha → · Excava por las monedas · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Salta bajo el seis"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "enero",
+      "art": "@enero",
+      "voice": "enero · 8/24 Derecha → · Sube · Elige enero · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Elige enero"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "enero",
+      "art": "chest",
+      "voice": "enero · 8/24 Derecha → · Sube · Abre la caja · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Elige enero"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "radio",
+      "art": "radio",
+      "voice": "radio · 9/24 Derecha → · Baja · Sintoniza la radio al oír la señal · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Sintoniza la radio al oír la señal"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "radio",
+      "art": "note",
+      "voice": "radio · 9/24 Derecha → · Sube · Rebota en la nota",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Sintoniza la radio al oír la señal"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "cine",
+      "art": "film",
+      "voice": "★ +6 · cine · 10/24 ← Izquierda · Sube · Toma la película de cine · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Toma la película de cine"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "cine",
+      "art": "projector",
+      "voice": "★ +6 · cine · 10/24 Derecha → · Baja · Usa el proyector · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Toma la película de cine"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "universidad",
+      "art": "lever",
+      "voice": "universidad · 11/24 Derecha → · Frena el rastrillo de la universidad · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Frena el rastrillo de la universidad"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "universidad",
+      "art": "paper",
+      "voice": "universidad · 11/24 Derecha → · Sube · Recoge el diploma · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Frena el rastrillo de la universidad"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "universidad",
+      "art": "school",
+      "voice": "universidad · 11/24 Derecha → · Sube · Llévalo a la universidad · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Frena el rastrillo de la universidad"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "trece",
+      "art": "@13",
+      "voice": "trece · 12/24 Derecha → · Baja · Abre el cajón trece · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Abre el cajón trece"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "trece",
+      "art": "lever",
+      "voice": "trece · 12/24 Derecha → · Sube · Recoge el tirador · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Abre el cajón trece"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "abril",
+      "art": "@abril",
+      "voice": "abril · 13/24 Derecha → · Baja · Riega los brotes de abril · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Riega los brotes de abril"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "abril",
+      "art": "flower",
+      "voice": "abril · 13/24 Derecha → · Sube · Rebota sobre la flor",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Riega los brotes de abril"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "policía",
+      "art": "guard",
+      "voice": "policía · 14/24 Derecha → · Baja · Espera a la policía",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Espera a la policía"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "policía",
+      "art": "chair",
+      "voice": "policía · 14/24 Derecha → · Baja · Corre al banco",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Espera a la policía"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "caliente",
+      "art": "pot",
+      "voice": "★ +6 · caliente · 15/24 Derecha → · Sube · Toma la olla caliente · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma la olla caliente"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "caliente",
+      "art": "fountain",
+      "voice": "★ +6 · caliente · 15/24 Derecha → · Baja · Enfríala en la fuente · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma la olla caliente"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "limpio",
+      "art": "water",
+      "voice": "limpio · 16/24 Derecha → · Deja el eje limpio. Toma agua · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Deja el eje limpio. Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "limpio",
+      "art": "gear",
+      "voice": "limpio · 16/24 Derecha → · Sube · Lava el eje · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Deja el eje limpio. Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "limpio",
+      "art": "well",
+      "voice": "limpio · 16/24 ← Izquierda · Baja · Devuelve el cubo · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Deja el eje limpio. Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "16-3",
+      "word": "limpio",
+      "art": "statue",
+      "voice": "limpio · 16/24 Derecha → · Sube · Empuja la estatua",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Deja el eje limpio. Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "16-4",
+      "word": "limpio",
+      "art": "gear",
+      "voice": "limpio · 16/24 Derecha → · Salta al engranaje",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Deja el eje limpio. Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "dieciséis",
+      "art": "#16",
+      "voice": "dieciséis · 17/24 Derecha → · Baja · Salta bajo el dieciséis",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Salta bajo el dieciséis"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "dieciséis",
+      "art": "crate",
+      "voice": "dieciséis · 17/24 Derecha → · Sube · Pisa la caja",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Salta bajo el dieciséis"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "noviembre",
+      "art": "@noviembre",
+      "voice": "noviembre · 18/24 Derecha → · Baja · Busca noviembre · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Busca noviembre"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "noviembre",
+      "art": "leaves",
+      "voice": "noviembre · 18/24 Derecha → · Sube · Guarda las hojas · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Busca noviembre"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "cerebro",
+      "art": "blueDye",
+      "voice": "cerebro · 19/24 Derecha → · Usa el cerebro. Primero azul · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Usa el cerebro. Primero azul"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "cerebro",
+      "art": "redDye",
+      "voice": "cerebro · 19/24 Derecha → · Baja · Ahora rojo · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Usa el cerebro. Primero azul"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "cerebro",
+      "art": "greenTile",
+      "voice": "cerebro · 19/24 Derecha → · Sube · Salta al verde",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Usa el cerebro. Primero azul"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "otoño",
+      "art": "leaves",
+      "voice": "★ +6 · otoño · 20/24 Derecha → · Recoge la hoja de otoño · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Recoge la hoja de otoño"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "otoño",
+      "art": "slope",
+      "voice": "★ +6 · otoño · 20/24 Derecha → · Deslízate · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Recoge la hoja de otoño"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "qué",
+      "art": "bell",
+      "voice": "qué · 21/24 Derecha → · Sube · ¿Qué suena? Toca la campana · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "¿Qué suena? Toca la campana"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "qué",
+      "art": "mail",
+      "voice": "qué · 21/24 Derecha → · Sube · Toma el mensaje · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "¿Qué suena? Toca la campana"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "qué",
+      "art": "slot",
+      "voice": "qué · 21/24 Derecha → · Baja · Entrégalo al buzón · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "¿Qué suena? Toca la campana"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "mamá",
+      "art": "basket",
+      "voice": "mamá · 22/24 Derecha → · Baja · Toma la cesta de mamá · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma la cesta de mamá"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "mamá",
+      "art": "mother",
+      "voice": "mamá · 22/24 Derecha → · Sube · Entrégasela · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma la cesta de mamá"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "está",
+      "art": "north",
+      "voice": "está · 23/24 Derecha → · ¿Dónde está el rastrillo? Sube · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "¿Dónde está el rastrillo? Sube"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "está",
+      "art": "lever",
+      "voice": "está · 23/24 Derecha → · Frena el rastrillo · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "¿Dónde está el rastrillo? Sube"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "mira",
+      "art": "crown",
+      "voice": "mira · 24/24 Derecha → · Mira arriba. Toma la corona · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Mira arriba. Toma la corona"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "mira",
+      "art": "star",
+      "voice": "mira · 24/24 Derecha → · Baja · Toca la estrella · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Mira arriba. Toma la corona"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Sube a la antena de televisión"
+    ],
+    [
+      1,
+      "es-ES",
+      "Toma la hoja del lunes"
+    ],
+    [
+      2,
+      "es-ES",
+      "Rompe tres ladrillos. Salta debajo"
+    ],
+    [
+      3,
+      "es-ES",
+      "Elige jueves"
+    ],
+    [
+      4,
+      "es-ES",
+      "Busca la tiza del profesor"
+    ],
+    [
+      5,
+      "es-ES",
+      "Hace calor. Abre la ventana"
+    ],
+    [
+      6,
+      "es-ES",
+      "Salta bajo el seis"
+    ],
+    [
+      7,
+      "es-ES",
+      "Elige enero"
+    ],
+    [
+      8,
+      "es-ES",
+      "Sintoniza la radio al oír la señal"
+    ],
+    [
+      9,
+      "es-ES",
+      "Toma la película de cine"
+    ],
+    [
+      10,
+      "es-ES",
+      "Frena el rastrillo de la universidad"
+    ],
+    [
+      11,
+      "es-ES",
+      "Abre el cajón trece"
+    ],
+    [
+      12,
+      "es-ES",
+      "Riega los brotes de abril"
+    ],
+    [
+      13,
+      "es-ES",
+      "Espera a la policía"
+    ],
+    [
+      14,
+      "es-ES",
+      "Toma la olla caliente"
+    ],
+    [
+      15,
+      "es-ES",
+      "Deja el eje limpio. Toma agua"
+    ],
+    [
+      16,
+      "es-ES",
+      "Salta bajo el dieciséis"
+    ],
+    [
+      17,
+      "es-ES",
+      "Busca noviembre"
+    ],
+    [
+      18,
+      "es-ES",
+      "Usa el cerebro. Primero azul"
+    ],
+    [
+      19,
+      "es-ES",
+      "Recoge la hoja de otoño"
+    ],
+    [
+      20,
+      "es-ES",
+      "¿Qué suena? Toca la campana"
+    ],
+    [
+      21,
+      "es-ES",
+      "Toma la cesta de mamá"
+    ],
+    [
+      22,
+      "es-ES",
+      "¿Dónde está el rastrillo? Sube"
+    ],
+    [
+      23,
+      "es-ES",
+      "Mira arriba. Toma la corona"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 187
+}

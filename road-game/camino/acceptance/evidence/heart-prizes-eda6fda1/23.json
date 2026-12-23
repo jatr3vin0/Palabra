@@ -1,0 +1,98 @@
+{
+  "game": 23,
+  "build": "eda6fda1105e31b6b402a0ddbbe3a8b03e4fb876c9671028db0da08e7318329b",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Platos servidos",
+        "lives": 4,
+        "frame": 1141
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Platos servidos",
+        "lives": 5,
+        "frame": 2073
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "egoísta",
+        "lives": 5,
+        "frame": 1643
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "jugador",
+        "lives": 6,
+        "frame": 3029
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "gigante",
+        "lives": 9,
+        "frame": 5702
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "peleó",
+        "lives": 10,
+        "frame": 6979
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "escucharon",
+        "lives": 12,
+        "frame": 9289
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "se levantan",
+        "lives": 13,
+        "frame": 11400
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la maleta",
+        "lives": 15,
+        "frame": 15360
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "buscar",
+        "lives": 16,
+        "frame": 16230
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "barrio",
+        "lives": 17,
+        "frame": 17535
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "ganado",
+        "lives": 17,
+        "frame": 19925
+      }
+    ],
+    "lives": 17,
+    "awarded": 24,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

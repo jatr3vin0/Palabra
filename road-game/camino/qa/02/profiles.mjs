@@ -1,0 +1,51 @@
+import {run,clamp} from '../../route.ts'
+import {marsh} from '../../paths/01.ts'
+import assert from 'node:assert/strict'
+const equipped={crossStoryComplete:true,help:{lives:7,hints:8,shield:5,revive:3,enemySlow:.7,coinBonus:2}}
+for(const profile of ['beginner','skilled','straight','random','wrong','explorer','speed','armored','base','distracted']){
+ let hits=0,stops=0
+ const g=run(marsh,1,k=>{if(k==='impact')hits++},profile==='armored'?equipped:{}),s=g.s
+ s.engaged=true;g.reveal()
+ const tried=new Set(),late=new Set()
+ let rng=42
+ function random(){rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296}
+ for(let tick=0;!s.done&&tick<65000;tick++){
+  const b=g.goal(),key=s.n+'-'+s.phase,d=s.z-s.n*28
+  if(profile==='straight'&&tick<1200){
+   g.step(1/120,0)
+   if(tick===1199)assert(s.stopReason&&s.z<16&&!s.awarded)
+   continue
+  }
+  if(profile==='random'&&tick<2400){
+   if(random()<.04)g.jump()
+   if(random()<.04)g.down()
+   g.step(1/120,random()*2-1,random()<.3);assert(Number.isFinite(s.z+s.x+s.y))
+   continue
+  }
+  if(profile==='distracted'&&tick%320===0){stops++;continue}
+  let x=b?.x||0
+  const wrong=profile==='wrong'&&b&&!tried.has(key)
+  if(wrong)x=x>0?-2.35:2.35
+  if(profile==='explorer'){
+   if(s.n===0&&!b||s.n===1&&d<4)x=1.45
+   if(s.n===1&&d>1.9&&d<2.4&&!s.brake)g.down()
+   if(s.n===11&&!b||s.n===12&&d<6.8)x=-1.55*Math.sin(s.clock*1.35+12)
+   if(s.n===15&&!b||s.n===16&&d<5)x=-1.6
+  }
+  if(s.stopReason){
+   if(/Cofre|Obstáculo/.test(s.stopReason))g.down()
+   else if(b&&b.z-d<1.25){tried.add(key);late.add(key)}
+  }
+  if(b&&!wrong&&Math.abs(s.x-b.x)<.85&&b.z-d<(profile==='beginner'?.87:1.7)){
+   if(['surface','jump'].includes(b.move)&&!s.y&&!s.jumps)g.jump()
+   if(['dive','press','toss'].includes(b.move))g.down()
+  }
+  const input=profile==='speed'?Math.sign(x-s.x):clamp((x-s.x)*3-s.vx*.07,-1,1)
+  g.step(1/120,input)
+ }
+ assert(s.done&&s.awarded===25,JSON.stringify([profile,s.n,s.phase,s.z,s.stopReason]))
+ if(profile==='wrong')assert.equal(tried.size,54)
+ if(profile==='explorer')assert.equal(s.shards,3)
+ if(profile==='armored')assert.equal(s.lives>=7,true)
+ console.log(profile,s.awarded,hits,stops,s.shards,s.settled)
+}

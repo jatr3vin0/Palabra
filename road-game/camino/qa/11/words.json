@@ -1,0 +1,582 @@
+[
+  {
+    "word": "televisión",
+    "es": "Sube a la antena y sintoniza la televisión para ver cuándo pasa el rastrillo.",
+    "hint": "La radio solo da sonido. Busca la pantalla.",
+    "actions": [
+      {
+        "k": "aerial",
+        "op": "use",
+        "x": 9,
+        "y": 2.3
+      },
+      {
+        "k": "tv",
+        "op": "scan",
+        "x": 29,
+        "y": 3.5
+      }
+    ],
+    "wrong": [
+      "radio"
+    ]
+  },
+  {
+    "word": "lunes",
+    "es": "Cuelga la hoja del lunes en el primer gancho de trabajo.",
+    "hint": "El domingo es de descanso.",
+    "actions": [
+      {
+        "k": "@lunes",
+        "op": "take",
+        "x": 39,
+        "y": 0
+      },
+      {
+        "k": "hook",
+        "op": "serve",
+        "x": 55,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "@domingo"
+    ]
+  },
+  {
+    "word": "tres",
+    "es": "Rompe tres ladrillos con la cabeza para abrir el paso.",
+    "hint": "Salta bajo los tres ladrillos.",
+    "actions": [
+      {
+        "k": "brick",
+        "op": "bump",
+        "x": 62,
+        "y": 0
+      },
+      {
+        "k": "brick",
+        "op": "bump",
+        "x": 72,
+        "y": 0
+      },
+      {
+        "k": "brick",
+        "op": "bump",
+        "x": 80,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "jueves",
+    "es": "Marca la entrega del jueves y desliza el paquete por la pendiente.",
+    "hint": "El viernes llega tarde.",
+    "actions": [
+      {
+        "k": "@jueves",
+        "op": "take",
+        "x": 92,
+        "y": 2.4
+      },
+      {
+        "k": "slope",
+        "op": "slide",
+        "x": 106,
+        "y": 2.4
+      }
+    ],
+    "wrong": [
+      "@viernes"
+    ]
+  },
+  {
+    "word": "profesor",
+    "es": "Recoge la tiza y entrega la pizarra al profesor y copia sus dos saltos.",
+    "hint": "La pantalla es de la televisión. Busca la pizarra.",
+    "actions": [
+      {
+        "k": "chalk",
+        "op": "take",
+        "x": 91,
+        "y": 0
+      },
+      {
+        "k": "board",
+        "op": "take",
+        "x": 123,
+        "y": 0
+      },
+      {
+        "k": "teacher",
+        "op": "serve",
+        "x": 133,
+        "y": 3.5
+      },
+      {
+        "k": "teacher",
+        "op": "echo",
+        "x": 139,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "tv"
+    ]
+  },
+  {
+    "word": "hace calor",
+    "es": "Hace calor. Abre la ventana y balancéate en la cesta hasta el altillo.",
+    "hint": "La estufa da más calor. Busca aire fresco.",
+    "actions": [
+      {
+        "k": "window",
+        "op": "use",
+        "x": 14,
+        "y": 2
+      },
+      {
+        "k": "vine",
+        "op": "swing",
+        "x": 21,
+        "y": 2
+      },
+      {
+        "k": "basket",
+        "op": "land",
+        "x": 50,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "fire"
+    ]
+  },
+  {
+    "word": "seis",
+    "es": "Golpea el seis y saca las seis monedas del montón.",
+    "hint": "El nueve apunta hacia abajo.",
+    "actions": [
+      {
+        "k": "#6",
+        "op": "bump",
+        "x": 59,
+        "y": 0
+      },
+      {
+        "k": "pile",
+        "op": "dig",
+        "x": 72,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "#9"
+    ]
+  },
+  {
+    "word": "enero",
+    "es": "Abre la caja de enero. Saca los guantes de invierno.",
+    "hint": "Julio es de verano.",
+    "actions": [
+      {
+        "k": "@enero",
+        "op": "use",
+        "x": 84,
+        "y": 2.6
+      },
+      {
+        "k": "chest",
+        "op": "open",
+        "x": 101,
+        "y": 4.6
+      }
+    ],
+    "wrong": [
+      "@julio"
+    ]
+  },
+  {
+    "word": "radio",
+    "es": "Gira el dial de la radio cuando se oiga la señal.",
+    "hint": "Espera a que la luz esté encendida.",
+    "actions": [
+      {
+        "k": "radio",
+        "op": "clock",
+        "x": 113,
+        "y": 0
+      },
+      {
+        "k": "note",
+        "op": "bounce",
+        "x": 123,
+        "y": 2.4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "cine",
+    "es": "Lleva la película al cine y proyecta una escena.",
+    "hint": "La foto no se mueve.",
+    "actions": [
+      {
+        "k": "film",
+        "op": "take",
+        "x": 107,
+        "y": 4.6
+      },
+      {
+        "k": "projector",
+        "op": "serve",
+        "x": 135,
+        "y": 2.4
+      }
+    ],
+    "wrong": [
+      "picture"
+    ]
+  },
+  {
+    "word": "universidad",
+    "es": "Detén el rastrillo con la palanca. Lleva el diploma a la universidad.",
+    "hint": "El hotel no da clases.",
+    "actions": [
+      {
+        "k": "lever",
+        "op": "halt",
+        "x": 8,
+        "y": 0
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 20,
+        "y": 3
+      },
+      {
+        "k": "school",
+        "op": "serve",
+        "x": 39,
+        "y": 4.5
+      }
+    ],
+    "wrong": [
+      "hotel"
+    ]
+  },
+  {
+    "word": "trece",
+    "es": "Abre el cajón trece y recoge el tirador de repuesto.",
+    "hint": "El treinta y uno tiene los números al revés.",
+    "actions": [
+      {
+        "k": "@13",
+        "op": "open",
+        "x": 46,
+        "y": 0
+      },
+      {
+        "k": "lever",
+        "op": "halt",
+        "x": 62,
+        "y": 2.2
+      }
+    ],
+    "wrong": [
+      "@31"
+    ]
+  },
+  {
+    "word": "abril",
+    "es": "Riega los brotes de abril y sube a la flor.",
+    "hint": "El campo de diciembre está helado.",
+    "actions": [
+      {
+        "k": "@abril",
+        "op": "use",
+        "x": 69,
+        "y": 0
+      },
+      {
+        "k": "flower",
+        "op": "bounce",
+        "x": 84,
+        "y": 3.2
+      }
+    ],
+    "wrong": [
+      "@diciembre"
+    ]
+  },
+  {
+    "word": "policía",
+    "es": "Espera la señal de la policía y cruza hasta el banco.",
+    "hint": "El guardia debe levantar la mano.",
+    "actions": [
+      {
+        "k": "guard",
+        "op": "wait",
+        "x": 94,
+        "y": 2.1
+      },
+      {
+        "k": "chair",
+        "op": "dash",
+        "x": 114,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "caliente",
+    "es": "Saca la olla caliente y enfríala en la fuente.",
+    "hint": "La jarra azul está fría.",
+    "actions": [
+      {
+        "k": "pot",
+        "op": "take",
+        "x": 121,
+        "y": 3.5
+      },
+      {
+        "k": "fountain",
+        "op": "serve",
+        "x": 141,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "jug"
+    ]
+  },
+  {
+    "word": "limpio",
+    "es": "Deja limpio el eje y devuelve el cubo. Vierte agua y empuja la estatua sobre el tablón.",
+    "hint": "El polvo atasca el eje. Busca el cubo.",
+    "actions": [
+      {
+        "k": "water",
+        "op": "take",
+        "x": 8,
+        "y": 0
+      },
+      {
+        "k": "gear",
+        "op": "pour",
+        "x": 24,
+        "y": 4
+      },
+      {
+        "k": "well",
+        "op": "use",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "k": "statue",
+        "op": "push",
+        "x": 30,
+        "y": 4
+      },
+      {
+        "k": "gear",
+        "op": "land",
+        "x": 64,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "dust"
+    ]
+  },
+  {
+    "word": "dieciséis",
+    "es": "Golpea el dieciséis y suelta la caja colgada.",
+    "hint": "Dieciséis termina en seis.",
+    "actions": [
+      {
+        "k": "#16",
+        "op": "bump",
+        "x": 73,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 81,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "#61"
+    ]
+  },
+  {
+    "word": "noviembre",
+    "es": "Escoge la caja de noviembre y guárdala en el estante de otoño.",
+    "hint": "Octubre es el mes anterior.",
+    "actions": [
+      {
+        "k": "@noviembre",
+        "op": "take",
+        "x": 88,
+        "y": 0
+      },
+      {
+        "k": "leaves",
+        "op": "serve",
+        "x": 108,
+        "y": 4.2
+      }
+    ],
+    "wrong": [
+      "@octubre"
+    ]
+  },
+  {
+    "word": "cerebro",
+    "es": "Usa el cerebro. Recuerda la secuencia de luces y repítela en las placas.",
+    "hint": "Primero azul, después rojo y al final verde.",
+    "actions": [
+      {
+        "k": "blueDye",
+        "op": "use",
+        "x": 114,
+        "y": 4.2
+      },
+      {
+        "k": "redDye",
+        "op": "use",
+        "x": 120,
+        "y": 0
+      },
+      {
+        "k": "greenTile",
+        "op": "land",
+        "x": 129,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "otoño",
+    "es": "Recoge una hoja de otoño y deslízate hasta el montón.",
+    "hint": "Los copos caen en invierno.",
+    "actions": [
+      {
+        "k": "leaves",
+        "op": "take",
+        "x": 135,
+        "y": 2
+      },
+      {
+        "k": "slope",
+        "op": "slide",
+        "x": 140,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "snow"
+    ]
+  },
+  {
+    "word": "qué",
+    "es": "¿Qué se oye? Busca la campana que suena y lleva su mensaje.",
+    "hint": "El tambor tiene otro sonido.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 18,
+        "y": 2
+      },
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 30,
+        "y": 3.6
+      },
+      {
+        "k": "slot",
+        "op": "serve",
+        "x": 45,
+        "y": 2.4
+      }
+    ],
+    "wrong": [
+      "drum"
+    ]
+  },
+  {
+    "word": "mamá",
+    "es": "Lleva a mamá la cesta que está junto al banco.",
+    "hint": "El saco es del taller.",
+    "actions": [
+      {
+        "k": "basket",
+        "op": "take",
+        "x": 65,
+        "y": 0
+      },
+      {
+        "k": "mother",
+        "op": "serve",
+        "x": 79,
+        "y": 3.7
+      }
+    ],
+    "wrong": [
+      "sack"
+    ]
+  },
+  {
+    "word": "está",
+    "es": "¿Dónde está el rastrillo? Sube a la flecha que indica su posición y páralo.",
+    "hint": "La otra flecha apunta al banco.",
+    "actions": [
+      {
+        "k": "north",
+        "op": "climb",
+        "x": 102,
+        "y": 0
+      },
+      {
+        "k": "lever",
+        "op": "halt",
+        "x": 114,
+        "y": 3.8
+      }
+    ],
+    "wrong": [
+      "south"
+    ]
+  },
+  {
+    "word": "mira",
+    "es": "Mira hacia arriba. Descubre la corona y toca la luz de la salida.",
+    "hint": "Elige la corona de arriba, no el montón del suelo.",
+    "actions": [
+      {
+        "k": "crown",
+        "op": "take",
+        "x": 122,
+        "y": 3.8
+      },
+      {
+        "k": "star",
+        "op": "serve",
+        "x": 132,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "pile"
+    ]
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "target": "el médico",
+    "text": "El médico espera. Ve a la clínica",
+    "lang": "es-ES",
+    "request": 1797564315258,
+    "start": 1797564315333,
+    "end": 1797564318374
+  },
+  {
+    "target": "la cena",
+    "text": "Toma el pan de la cena",
+    "lang": "es-ES",
+    "request": 1797564318771,
+    "start": 1797564318825,
+    "end": 1797564320704
+  },
+  {
+    "target": "bonito",
+    "text": "Elige el farol bonito",
+    "lang": "es-ES",
+    "request": 1797564321100,
+    "start": 1797564321152,
+    "end": 1797564323040
+  },
+  {
+    "target": "los zapatos",
+    "text": "Ponte los zapatos",
+    "lang": "es-ES",
+    "request": 1797564323435,
+    "start": 1797564323485,
+    "end": 1797564325197
+  },
+  {
+    "target": "loco",
+    "text": "Activa el carro loco",
+    "lang": "es-ES",
+    "request": 1797564325601,
+    "start": 1797564325665,
+    "end": 1797564327537
+  },
+  {
+    "target": "planear",
+    "text": "Para planear toma el mapa",
+    "lang": "es-ES",
+    "request": 1797564327937,
+    "start": 1797564327981,
+    "end": 1797564330043
+  },
+  {
+    "target": "el pescado",
+    "text": "Come el pescado",
+    "lang": "es-ES",
+    "request": 1797564330431,
+    "start": 1797564330479,
+    "end": 1797564332065
+  },
+  {
+    "target": "la fiebre",
+    "text": "Agua para la fiebre. Tómala",
+    "lang": "es-ES",
+    "request": 1797564332468,
+    "start": 1797564332508,
+    "end": 1797564335086
+  },
+  {
+    "target": "clima",
+    "text": "Cambió el clima. Usa el viento",
+    "lang": "es-ES",
+    "request": 1797564335491,
+    "start": 1797564335587,
+    "end": 1797564338524
+  },
+  {
+    "target": "lindo",
+    "text": "Busca el ramo lindo",
+    "lang": "es-ES",
+    "request": 1797564338938,
+    "start": 1797564339013,
+    "end": 1797564340761
+  },
+  {
+    "target": "el precio",
+    "text": "El precio es cinco. Usa el imán",
+    "lang": "es-ES",
+    "request": 1797564341165,
+    "start": 1797564341228,
+    "end": 1797564344274
+  },
+  {
+    "target": "cocinar",
+    "text": "Para cocinar toma la sartén",
+    "lang": "es-ES",
+    "request": 1797564344703,
+    "start": 1797564344762,
+    "end": 1797564347073
+  },
+  {
+    "target": "triste",
+    "text": "Ayuda al niño triste",
+    "lang": "es-ES",
+    "request": 1797564347483,
+    "start": 1797564347531,
+    "end": 1797564349517
+  },
+  {
+    "target": "la talla",
+    "text": "Elige la talla tres",
+    "lang": "es-ES",
+    "request": 1797564349917,
+    "start": 1797564349962,
+    "end": 1797564351749
+  },
+  {
+    "target": "pronto",
+    "text": "Llegaste pronto. Espera en la silla",
+    "lang": "es-ES",
+    "request": 1797564352174,
+    "start": 1797564352237,
+    "end": 1797564355255
+  },
+  {
+    "target": "la alegría",
+    "text": "Comparte la alegría. Toma el pan",
+    "lang": "es-ES",
+    "request": 1797564355699,
+    "start": 1797564355761,
+    "end": 1797564358763
+  },
+  {
+    "target": "amargo",
+    "text": "Toma el café amargo",
+    "lang": "es-ES",
+    "request": 1797564359189,
+    "start": 1797564359253,
+    "end": 1797564361088
+  },
+  {
+    "target": "rico",
+    "text": "Visita al mercader rico",
+    "lang": "es-ES",
+    "request": 1797564361498,
+    "start": 1797564361551,
+    "end": 1797564363661
+  },
+  {
+    "target": "cobarde",
+    "text": "No seas cobarde. Activa al león",
+    "lang": "es-ES",
+    "request": 1797564364066,
+    "start": 1797564364288,
+    "end": 1797564367389
+  },
+  {
+    "target": "honesto",
+    "text": "El testigo honesto señala el globo. Libéralo",
+    "lang": "es-ES",
+    "request": 1797564367796,
+    "start": 1797564367854,
+    "end": 1797564371526
+  },
+  {
+    "target": "difícil",
+    "text": "Es difícil. Busca la llave grande",
+    "lang": "es-ES",
+    "request": 1797564371932,
+    "start": 1797564371988,
+    "end": 1797564375140
+  },
+  {
+    "target": "opinar",
+    "text": "Para opinar toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797564375547,
+    "start": 1797564375599,
+    "end": 1797564377956
+  },
+  {
+    "target": "quizás",
+    "text": "Quizás sea el papel. Tómalo",
+    "lang": "es-ES",
+    "request": 1797564378360,
+    "start": 1797564378444,
+    "end": 1797564381265
+  },
+  {
+    "target": "corto",
+    "text": "El camino corto pasa por la piedra",
+    "lang": "es-ES",
+    "request": 1797564381697,
+    "start": 1797564381787,
+    "end": 1797564384448
+  },
+  {
+    "target": "sin duda",
+    "text": "Sin duda es la carta. Tómala",
+    "lang": "es-ES",
+    "request": 1797564384853,
+    "start": 1797564384901,
+    "end": 1797564387610
+  }
+]

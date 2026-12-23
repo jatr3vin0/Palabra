@@ -1,0 +1,304 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 35,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0,
+      "y": 0,
+      "z": 3.250833333333338,
+      "v": 0,
+      "t": 0.783333333333333,
+      "task": "rechazar"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0,
+      "y": 0,
+      "z": 3.9079166666666727,
+      "v": 0,
+      "t": 0.9416666666666658,
+      "task": "rechazar"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/24\nSeguir · rechazar\n\nArrastra para girar, toca para saltar y desliza hacia abajo para actuar. Toca la palabra para volver a escucharla.\n\nBeginner\nOriginal pace\nHow to play\n\nArrastra para girar o mantén un lado. Toca para saltar. Desliza hacia abajo para frenar o usa Acción.\n\nDos sendas\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · El Castillo y los Montes\nElegir entre los 40 caminos\nResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Para rechazar el oro toma la carta · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Para rechazar el oro toma la carta · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 8,
+      "words": 24,
+      "total": 24,
+      "coins": 173,
+      "settled": 173,
+      "reportLog": [
+        "879 · empezar · Acierto",
+        "879 · empezar · Escuchado",
+        "875 · ahora bien · Acierto",
+        "875 · ahora bien · Escuchado",
+        "871 · dado que · Acierto",
+        "871 · dado que · Escuchado",
+        "867 · regresar · Acierto",
+        "867 · regresar · Escuchado",
+        "863 · no obstante · Acierto",
+        "863 · no obstante · Escuchado",
+        "859 · la angustia · Acierto",
+        "859 · la angustia · Escuchado",
+        "851 · reconciliar · Acierto",
+        "851 · reconciliar · Escuchado",
+        "847 · el consuelo · Acierto",
+        "847 · el consuelo · Escuchado",
+        "843 · trabajar · Acierto",
+        "843 · trabajar · Escuchado",
+        "839 · defender · Acierto",
+        "839 · defender · Escuchado",
+        "831 · edificio · Acierto",
+        "831 · edificio · Escuchado",
+        "823 · el juez · Acierto",
+        "823 · el juez · Escuchado",
+        "811 · la gratitud · Acierto",
+        "811 · la gratitud · Escuchado",
+        "799 · la misericordia · Acierto",
+        "799 · la misericordia · Escuchado",
+        "795 · oro · Acierto",
+        "795 · oro · Escuchado",
+        "819 · palacio · Acierto",
+        "819 · palacio · Escuchado",
+        "827 · la esclavitud · Acierto",
+        "827 · la esclavitud · Escuchado",
+        "855 · preguntar · Acierto",
+        "855 · preguntar · Escuchado",
+        "815 · la sabiduría · Acierto",
+        "815 · la sabiduría · Escuchado",
+        "835 · la guerra · Acierto",
+        "835 · la guerra · Escuchado",
+        "807 · museo · Acierto",
+        "807 · museo · Escuchado",
+        "803 · la conciencia · Acierto",
+        "803 · la conciencia · Escuchado",
+        "791 · la conclusión · Acierto",
+        "791 · la conclusión · Escuchado",
+        "787 · rechazar · Acierto",
+        "787 · rechazar · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "empezar",
+      "ahora bien",
+      "dado que",
+      "regresar",
+      "no obstante",
+      "la angustia",
+      "reconciliar",
+      "el consuelo",
+      "trabajar",
+      "defender",
+      "edificio",
+      "el juez",
+      "la gratitud",
+      "la misericordia",
+      "oro",
+      "palacio",
+      "la esclavitud",
+      "preguntar",
+      "la sabiduría",
+      "la guerra",
+      "museo",
+      "la conciencia",
+      "la conclusión",
+      "rechazar"
+    ],
+    "heard": [
+      "empezar",
+      "ahora bien",
+      "dado que",
+      "regresar",
+      "no obstante",
+      "la angustia",
+      "reconciliar",
+      "el consuelo",
+      "trabajar",
+      "defender",
+      "edificio",
+      "el juez",
+      "la gratitud",
+      "la misericordia",
+      "oro",
+      "palacio",
+      "la esclavitud",
+      "preguntar",
+      "la sabiduría",
+      "la guerra",
+      "museo",
+      "la conciencia",
+      "la conclusión",
+      "rechazar"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Para rechazar el oro toma la carta · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "La salida está libre.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Escucha a la conciencia. Nota · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Evita la guerra. Escudo · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para preguntar toma la luz · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Entra en el palacio",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Muestra misericordia. Suelta el globo · Acción, la misericordia",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Busca el ladrillo del edificio",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Dale consuelo. Toma las sábanas · Acción, el consuelo",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · No obstante toma la nota · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Dado que hay correo toma la carta · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Para empezar salta a la campana",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

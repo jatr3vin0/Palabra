@@ -1,0 +1,1130 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "perro",
+      "art": "whistle",
+      "voice": "★ +6 · perro · 1/24 Derecha → · Silba para llamar al perro · Acción\ndog",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Silba para llamar al perro"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "perro",
+      "art": "dog",
+      "voice": "★ +6 · perro · 1/24 Derecha → · Sube · Rebota sobre el perro\ndog",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Silba para llamar al perro"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "río",
+      "art": "stone",
+      "voice": "río · 2/24 Derecha → · Salta sobre el río",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Salta sobre el río"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "río",
+      "art": "stone",
+      "voice": "río · 2/24 Derecha → · Sube · Salta a la otra piedra",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Salta sobre el río"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "río",
+      "art": "dock",
+      "voice": "río · 2/24 Derecha → · Sube · Aterriza en el muelle",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Salta sobre el río"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "azul",
+      "art": "blueDye",
+      "voice": "azul · 3/24 ← Izquierda · Toma el tinte azul · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Toma el tinte azul"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "azul",
+      "art": "darkLamp",
+      "voice": "azul · 3/24 ← Izquierda · Sube · Salta al primer farol",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Toma el tinte azul"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "azul",
+      "art": "darkLamp",
+      "voice": "azul · 3/24 ← Izquierda · Sube · Pinta el segundo de un salto",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Toma el tinte azul"
+        ]
+      ]
+    },
+    {
+      "key": "03-3",
+      "word": "azul",
+      "art": "darkLamp",
+      "voice": "azul · 3/24 ← Izquierda · Sube · Salta al último farol",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Toma el tinte azul"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "oeste",
+      "art": "west",
+      "voice": "oeste · 4/24 ← Izquierda · Sube · Trepa por el oeste · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Trepa por el oeste"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "oeste",
+      "art": "flag",
+      "voice": "oeste · 4/24 Derecha → · Alcanza la bandera",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Trepa por el oeste"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "oeste",
+      "art": "bell",
+      "voice": "oeste · 4/24 ← Izquierda · Toca la campana · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Trepa por el oeste"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "buenas noches",
+      "art": "guard",
+      "voice": "★ +6 · buenas noches · 5/24 Derecha → · Di buenas noches con dos saltos",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Di buenas noches con dos saltos"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "gracias",
+      "art": "wave",
+      "voice": "gracias · 6/24 ← Izquierda · Da las gracias al guía · Espera",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Da las gracias al guía"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "gracias",
+      "art": "pad",
+      "voice": "gracias · 6/24 ← Izquierda · Corre a la placa",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Da las gracias al guía"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "camino",
+      "art": "sign",
+      "voice": "camino · 7/24 Derecha → · Sube · Busca el camino · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Busca el camino"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "camino",
+      "art": "stone",
+      "voice": "camino · 7/24 Derecha → · Sube · Salta a la piedra",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Busca el camino"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "camino",
+      "art": "stone",
+      "voice": "camino · 7/24 Derecha → · Sube · Salta a la siguiente",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Busca el camino"
+        ]
+      ]
+    },
+    {
+      "key": "07-3",
+      "word": "camino",
+      "art": "flag",
+      "voice": "camino · 7/24 Derecha → · Sube · Ve a la bandera",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Busca el camino"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "cama",
+      "art": "bed",
+      "voice": "cama · 8/24 ← Izquierda · Sube · Descansa en la cama · Espera",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Descansa en la cama"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "moneda",
+      "art": "magnet",
+      "voice": "moneda · 9/24 ← Izquierda · Sube · Usa el imán para atraer cada moneda · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Usa el imán para atraer cada moneda"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "moneda",
+      "art": "coin",
+      "voice": "moneda · 9/24 Derecha → · Sube · Acércate a la moneda",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Usa el imán para atraer cada moneda"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "moneda",
+      "art": "coin",
+      "voice": "moneda · 9/24 Derecha → · Acércate a la moneda",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Usa el imán para atraer cada moneda"
+        ]
+      ]
+    },
+    {
+      "key": "09-3",
+      "word": "moneda",
+      "art": "coin",
+      "voice": "moneda · 9/24 Derecha → · Sube · Acércate a la moneda",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Usa el imán para atraer cada moneda"
+        ]
+      ]
+    },
+    {
+      "key": "09-4",
+      "word": "moneda",
+      "art": "coin",
+      "voice": "moneda · 9/24 Derecha → · Acércate a la moneda",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Usa el imán para atraer cada moneda"
+        ]
+      ]
+    },
+    {
+      "key": "09-5",
+      "word": "moneda",
+      "art": "coin",
+      "voice": "moneda · 9/24 Derecha → · Acércate a la moneda",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Usa el imán para atraer cada moneda"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "pared",
+      "art": "sparkBomb",
+      "voice": "★ +6 · pared · 10/24 ← Izquierda · Sube · Toma la bomba para la pared · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Toma la bomba para la pared"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "pared",
+      "art": "cracked",
+      "voice": "★ +6 · pared · 10/24 ← Izquierda · Sube · Rompe la pared · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Toma la bomba para la pared"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "miel",
+      "art": "honey",
+      "voice": "miel · 11/24 Derecha → · Recoge la miel · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Recoge la miel"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "miel",
+      "art": "crate",
+      "voice": "miel · 11/24 Derecha → · Pisa la primera caja",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Recoge la miel"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "miel",
+      "art": "crate",
+      "voice": "miel · 11/24 Derecha → · Baja · Pisa la segunda caja",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Recoge la miel"
+        ]
+      ]
+    },
+    {
+      "key": "11-3",
+      "word": "miel",
+      "art": "crate",
+      "voice": "miel · 11/24 Derecha → · Baja · Pisa la última caja",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Recoge la miel"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "plato",
+      "art": "plate",
+      "voice": "plato · 12/24 Derecha → · Sube · Recoge el plato · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Recoge el plato"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "plato",
+      "art": "soup",
+      "voice": "plato · 12/24 ← Izquierda · Llénalo de sopa · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Recoge el plato"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "plato",
+      "art": "wagon",
+      "voice": "plato · 12/24 ← Izquierda · Lanza desde la raya · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Recoge el plato"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "maíz",
+      "art": "corn",
+      "voice": "maíz · 13/24 ← Izquierda · Sube · Planta el maíz · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Planta el maíz"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "maíz",
+      "art": "sprout",
+      "voice": "maíz · 13/24 Derecha → · Sube · Rebota en el brote",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Planta el maíz"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "maíz",
+      "art": "sprout",
+      "voice": "maíz · 13/24 Derecha → · Sube · Rebota más alto",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Planta el maíz"
+        ]
+      ]
+    },
+    {
+      "key": "13-3",
+      "word": "maíz",
+      "art": "sprout",
+      "voice": "maíz · 13/24 Derecha → · Sube · Rebota de nuevo",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Planta el maíz"
+        ]
+      ]
+    },
+    {
+      "key": "13-4",
+      "word": "maíz",
+      "art": "corn",
+      "voice": "maíz · 13/24 Derecha → · Sube · Salta al maíz",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Planta el maíz"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "roca",
+      "art": "rock",
+      "voice": "roca · 14/24 ← Izquierda · Sube · Empuja la roca a la izquierda",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Empuja la roca a la izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "desierto",
+      "art": "sand",
+      "voice": "★ +6 · desierto · 15/24 ← Izquierda · Sube · Entra en el desierto · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Entra en el desierto"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "desierto",
+      "art": "palm",
+      "voice": "★ +6 · desierto · 15/24 Derecha → · Sube · Salta a la primera palmera",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Entra en el desierto"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "desierto",
+      "art": "palm",
+      "voice": "★ +6 · desierto · 15/24 Derecha → · Sube · Salta a la segunda",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Entra en el desierto"
+        ]
+      ]
+    },
+    {
+      "key": "15-3",
+      "word": "desierto",
+      "art": "palm",
+      "voice": "★ +6 · desierto · 15/24 Derecha → · Sube · Salta a la última",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Entra en el desierto"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "santuario",
+      "art": "chapel",
+      "voice": "santuario · 16/24 Derecha → · Entra en el santuario · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Entra en el santuario"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "santuario",
+      "art": "bell",
+      "voice": "santuario · 16/24 Derecha → · Sube · Toca la campana · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Entra en el santuario"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "santuario",
+      "art": "star",
+      "voice": "santuario · 16/24 Derecha → · Sube · Salta a la estrella",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Entra en el santuario"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "morado",
+      "art": "redDye",
+      "voice": "morado · 17/24 ← Izquierda · Baja · Prepara morado con rojo · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Prepara morado con rojo"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "morado",
+      "art": "blueDye",
+      "voice": "morado · 17/24 ← Izquierda · Baja · Añade el azul · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Prepara morado con rojo"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "morado",
+      "art": "darkLamp",
+      "voice": "morado · 17/24 ← Izquierda · Salta al primer farol",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Prepara morado con rojo"
+        ]
+      ]
+    },
+    {
+      "key": "17-3",
+      "word": "morado",
+      "art": "darkLamp",
+      "voice": "morado · 17/24 ← Izquierda · Baja · Salta al segundo",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Prepara morado con rojo"
+        ]
+      ]
+    },
+    {
+      "key": "17-4",
+      "word": "morado",
+      "art": "darkLamp",
+      "voice": "morado · 17/24 ← Izquierda · Salta al último",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Prepara morado con rojo"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "león",
+      "art": "chain",
+      "voice": "león · 18/24 ← Izquierda · Baja · Trepa hacia el león · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Trepa hacia el león"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "león",
+      "art": "lion",
+      "voice": "león · 18/24 Derecha → · Despierta al león · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Trepa hacia el león"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "león",
+      "art": "crate",
+      "voice": "león · 18/24 Derecha → · Sube · Salta a la caja",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Trepa hacia el león"
+        ]
+      ]
+    },
+    {
+      "key": "18-3",
+      "word": "león",
+      "art": "crate",
+      "voice": "león · 18/24 Derecha → · Sube · Salta a la otra caja",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Trepa hacia el león"
+        ]
+      ]
+    },
+    {
+      "key": "18-4",
+      "word": "león",
+      "art": "grotto",
+      "voice": "león · 18/24 Derecha → · Sube · Escapa a la cueva",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Trepa hacia el león"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "luna",
+      "art": "moon",
+      "voice": "luna · 19/24 ← Izquierda · Sube · Gira la luna · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Gira la luna"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "luna",
+      "art": "steps",
+      "voice": "luna · 19/24 ← Izquierda · Sube · Salta al peldaño",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Gira la luna"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "luna",
+      "art": "steps",
+      "voice": "luna · 19/24 ← Izquierda · Sube · Salta al siguiente",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Gira la luna"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "libro",
+      "art": "book",
+      "voice": "★ +6 · libro · 20/24 Derecha → · Sube · Toma el libro · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Toma el libro"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "libro",
+      "art": "dove",
+      "voice": "★ +6 · libro · 20/24 Derecha → · Entrégalo a la paloma · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Toma el libro"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "barco",
+      "art": "bell",
+      "voice": "barco · 21/24 Derecha → · Llama al barco · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Llama al barco"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "barco",
+      "art": "boat",
+      "voice": "barco · 21/24 Derecha → · Sube al barco · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Llama al barco"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "barco",
+      "art": "dock",
+      "voice": "barco · 21/24 Derecha → · Ve al puerto",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Llama al barco"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "parque",
+      "art": "gate",
+      "voice": "parque · 22/24 ← Izquierda · Sube · Abre el parque · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Abre el parque"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "parque",
+      "art": "pine",
+      "voice": "parque · 22/24 ← Izquierda · Sube · Salta sobre el pino",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Abre el parque"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "parque",
+      "art": "pine",
+      "voice": "parque · 22/24 ← Izquierda · Sube · Salta al otro pino",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Abre el parque"
+        ]
+      ]
+    },
+    {
+      "key": "22-3",
+      "word": "parque",
+      "art": "flag",
+      "voice": "parque · 22/24 ← Izquierda · Sube · Alcanza la bandera",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Abre el parque"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "la ayuda",
+      "art": "star",
+      "voice": "la ayuda · 23/24 Derecha → · Sube · Recoge la estrella de la ayuda · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Recoge la estrella de la ayuda"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "la ayuda",
+      "art": "balloon",
+      "voice": "la ayuda · 23/24 Derecha → · Sube · Rescata el primer globo · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Recoge la estrella de la ayuda"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "la ayuda",
+      "art": "balloon",
+      "voice": "la ayuda · 23/24 Derecha → · Sube · Rescata el segundo globo · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Recoge la estrella de la ayuda"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "la flecha",
+      "art": "north",
+      "voice": "la flecha · 24/24 ← Izquierda · Sube · Sigue la flecha hacia arriba · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sigue la flecha hacia arriba"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "la flecha",
+      "art": "lift",
+      "voice": "la flecha · 24/24 ← Izquierda · Sube en el ascensor · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sigue la flecha hacia arriba"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "la flecha",
+      "art": "flag",
+      "voice": "la flecha · 24/24 Derecha → · Pasa la bandera",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sigue la flecha hacia arriba"
+        ]
+      ]
+    },
+    {
+      "key": "24-3",
+      "word": "la flecha",
+      "art": "bell",
+      "voice": "la flecha · 24/24 ← Izquierda · Toca la campana · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sigue la flecha hacia arriba"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Silba para llamar al perro"
+    ],
+    [
+      1,
+      "es-ES",
+      "Salta sobre el río"
+    ],
+    [
+      2,
+      "es-ES",
+      "Toma el tinte azul"
+    ],
+    [
+      3,
+      "es-ES",
+      "Trepa por el oeste"
+    ],
+    [
+      4,
+      "es-ES",
+      "Di buenas noches con dos saltos"
+    ],
+    [
+      5,
+      "es-ES",
+      "Da las gracias al guía"
+    ],
+    [
+      6,
+      "es-ES",
+      "Busca el camino"
+    ],
+    [
+      7,
+      "es-ES",
+      "Descansa en la cama"
+    ],
+    [
+      8,
+      "es-ES",
+      "Usa el imán para atraer cada moneda"
+    ],
+    [
+      9,
+      "es-ES",
+      "Toma la bomba para la pared"
+    ],
+    [
+      10,
+      "es-ES",
+      "Recoge la miel"
+    ],
+    [
+      11,
+      "es-ES",
+      "Recoge el plato"
+    ],
+    [
+      12,
+      "es-ES",
+      "Planta el maíz"
+    ],
+    [
+      13,
+      "es-ES",
+      "Empuja la roca a la izquierda"
+    ],
+    [
+      14,
+      "es-ES",
+      "Entra en el desierto"
+    ],
+    [
+      15,
+      "es-ES",
+      "Entra en el santuario"
+    ],
+    [
+      16,
+      "es-ES",
+      "Prepara morado con rojo"
+    ],
+    [
+      17,
+      "es-ES",
+      "Trepa hacia el león"
+    ],
+    [
+      18,
+      "es-ES",
+      "Gira la luna"
+    ],
+    [
+      19,
+      "es-ES",
+      "Toma el libro"
+    ],
+    [
+      20,
+      "es-ES",
+      "Llama al barco"
+    ],
+    [
+      21,
+      "es-ES",
+      "Abre el parque"
+    ],
+    [
+      22,
+      "es-ES",
+      "Recoge la estrella de la ayuda"
+    ],
+    [
+      23,
+      "es-ES",
+      "Sigue la flecha hacia arriba"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 250
+}

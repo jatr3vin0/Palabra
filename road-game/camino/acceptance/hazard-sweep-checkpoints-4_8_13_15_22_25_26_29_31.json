@@ -1,0 +1,271 @@
+[
+  {
+    "game": 4,
+    "name": "El Monte Sinaí",
+    "build": "c6cba655b84796e75c729fd6a16140fe4954e64af881f32f6f8617a8a85b7c5b",
+    "rows": [
+      {
+        "callsite": "sinai-ascent.ts:95 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:92 ← side.ts:87 ← side.ts:362",
+        "level": "path/1",
+        "fall": false,
+        "heart": 19,
+        "shield": 18,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:92 ← side.ts:87 ← side.ts:413",
+        "level": "path/4",
+        "fall": true,
+        "heart": 1,
+        "shield": 1,
+        "revive": 3,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "platform": 42
+    }
+  },
+  {
+    "game": 8,
+    "name": "El Cuarto de Pasión y Paciencia",
+    "build": "c6cba655b84796e75c729fd6a16140fe4954e64af881f32f6f8617a8a85b7c5b",
+    "rows": [
+      {
+        "callsite": "scene.ts:20 ← scene.ts:34 ← scene.ts:27",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "challenge scene": 1
+    }
+  },
+  {
+    "game": 13,
+    "name": "La Cruz",
+    "build": "c6cba655b84796e75c729fd6a16140fe4954e64af881f32f6f8617a8a85b7c5b",
+    "rows": [
+      {
+        "callsite": "scene.ts:20 ← grace.ts:28 ← scene.ts:50",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "scene.ts:20 ← grace.ts:48 ← scene.ts:50",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {}
+  },
+  {
+    "game": 15,
+    "name": "La Colina Dificultad",
+    "build": "c6cba655b84796e75c729fd6a16140fe4954e64af881f32f6f8617a8a85b7c5b",
+    "rows": [
+      {
+        "callsite": "scene.ts:20 ← scene.ts:34 ← scene.ts:27",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "challenge scene": 1
+    }
+  },
+  {
+    "game": 22,
+    "name": "La Cueva a la Salida del Valle",
+    "build": "c6cba655b84796e75c729fd6a16140fe4954e64af881f32f6f8617a8a85b7c5b",
+    "rows": [
+      {
+        "callsite": "scene.ts:20 ← scene.ts:34 ← scene.ts:27",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:92 ← side.ts:87 ← side.ts:362",
+        "level": "path/4",
+        "fall": false,
+        "heart": 1,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "platform": 1,
+      "challenge scene": 1
+    }
+  },
+  {
+    "game": 25,
+    "name": "El Tribunal de la Feria",
+    "build": "c6cba655b84796e75c729fd6a16140fe4954e64af881f32f6f8617a8a85b7c5b",
+    "rows": [
+      {
+        "callsite": "scene.ts:20 ← scene.ts:34 ← scene.ts:27",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:341",
+        "level": "path/1",
+        "fall": false,
+        "heart": 38,
+        "shield": 36,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:341",
+        "level": "path/2",
+        "fall": false,
+        "heart": 13,
+        "shield": 12,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "challenge scene": 1
+    }
+  },
+  {
+    "game": 26,
+    "name": "La Casa de Mnasón",
+    "build": "c6cba655b84796e75c729fd6a16140fe4954e64af881f32f6f8617a8a85b7c5b",
+    "rows": [
+      {
+        "callsite": "scene.ts:20 ← scene.ts:34 ← scene.ts:27",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "challenge scene": 1
+    }
+  },
+  {
+    "game": 29,
+    "name": "El Río de Dios",
+    "build": "c6cba655b84796e75c729fd6a16140fe4954e64af881f32f6f8617a8a85b7c5b",
+    "rows": [
+      {
+        "callsite": "scene.ts:20 ← scene.ts:34 ← scene.ts:27",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:485",
+        "level": "path/0",
+        "fall": false,
+        "heart": 25,
+        "shield": 24,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:530",
+        "level": "path/2",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "challenge scene": 1
+    }
+  },
+  {
+    "game": 31,
+    "name": "El Castillo de la Desesperación",
+    "build": "c6cba655b84796e75c729fd6a16140fe4954e64af881f32f6f8617a8a85b7c5b",
+    "rows": [
+      {
+        "callsite": "scene.ts:20 ← scene.ts:34 ← scene.ts:27",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:335",
+        "level": "path/0",
+        "fall": false,
+        "heart": 77,
+        "shield": 74,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:335",
+        "level": "path/1",
+        "fall": false,
+        "heart": 3,
+        "shield": 3,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:335",
+        "level": "path/2",
+        "fall": false,
+        "heart": 26,
+        "shield": 24,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "challenge scene": 1
+    }
+  }
+]

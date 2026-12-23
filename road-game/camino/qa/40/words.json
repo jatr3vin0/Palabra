@@ -1,0 +1,602 @@
+[
+  {
+    "word": "el dilema",
+    "es": "Resuelve el dilema del correo. Entrega la carta sellada a la paloma de la galería.",
+    "hint": "No elijas la hoja en blanco.",
+    "actions": [
+      {
+        "k": "sealed",
+        "op": "take",
+        "x": 10,
+        "y": 3
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 26,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "paper"
+    ]
+  },
+  {
+    "word": "dar fruto",
+    "es": "Para dar fruto planta la semilla junto al ascensor. Rebota sobre la flor hasta el manzano.",
+    "hint": "Siembra en la tierra del balcón.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "take",
+        "x": 35,
+        "y": 3
+      },
+      {
+        "k": "soil",
+        "op": "plant",
+        "x": 42,
+        "y": 3
+      },
+      {
+        "k": "flower",
+        "op": "bounce",
+        "x": 51,
+        "y": 6
+      },
+      {
+        "k": "apple",
+        "op": "take",
+        "x": 64,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el júbilo",
+    "es": "Comparte el júbilo de la llegada. Haz sonar las dos campanas de marfil.",
+    "hint": "Salta debajo de cada una.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 77,
+        "y": 9
+      },
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 57,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la parábola",
+    "es": "Guía la luz al farol alto para leer la parábola del sembrador.",
+    "hint": "La luciérnaga ilumina el libro.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 45,
+        "y": 9
+      },
+      {
+        "k": "lamp",
+        "op": "light",
+        "x": 33,
+        "y": 12
+      },
+      {
+        "k": "book",
+        "op": "wait",
+        "x": 23,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "discernir",
+    "es": "Hay que discernir el mensaje real del reflejo. Recoge el papel y séllalo en la torre.",
+    "hint": "El espejo solo es una copia.",
+    "actions": [
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 17,
+        "y": 12
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 32,
+        "y": 15
+      },
+      {
+        "k": "slot",
+        "op": "serve",
+        "x": 44,
+        "y": 15
+      }
+    ],
+    "wrong": [
+      "mirror"
+    ]
+  },
+  {
+    "word": "la insensatez",
+    "es": "Escapa de la insensatez de correr sin mirar. Salta la carga y detente ante el ascensor.",
+    "hint": "Cruza por encima de los sacos.",
+    "actions": [
+      {
+        "k": "lion",
+        "op": "chase",
+        "x": 9,
+        "y": 0
+      },
+      {
+        "k": "sack",
+        "op": "land",
+        "x": 23,
+        "y": 3
+      },
+      {
+        "k": "chair",
+        "op": "land",
+        "x": 35,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la templanza",
+    "es": "Practica la templanza. Sube en la primera cabina y espera a la sombra hasta el ocaso.",
+    "hint": "Usa Acción cuando baje la cabina.",
+    "actions": [
+      {
+        "k": "lift",
+        "op": "cage",
+        "x": 38,
+        "y": 3
+      },
+      {
+        "k": "pine",
+        "op": "wait",
+        "x": 53,
+        "y": 6
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 63,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el sacrificio",
+    "es": "Sube en la segunda cabina. Haz el sacrificio de volver por los viajeros y libera ambos globos.",
+    "hint": "Activa las dos señales de rescate.",
+    "actions": [
+      {
+        "k": "lift",
+        "op": "cage",
+        "x": 66,
+        "y": 6
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 83,
+        "y": 9
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 98,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "sin querer",
+    "es": "Sin querer se cerró la galería. Lanza el saco contra la barrera antes de llegar al muro.",
+    "hint": "Deja espacio para lanzar el saco.",
+    "actions": [
+      {
+        "k": "sack",
+        "op": "take",
+        "x": 112,
+        "y": 3
+      },
+      {
+        "k": "cracked",
+        "op": "throw",
+        "x": 127,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el peregrino",
+    "es": "El peregrino te saluda con dos saltos. Imítalo y acompáñalo a la siguiente galería.",
+    "hint": "Busca al hombre del bastón.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "echo",
+        "x": 138,
+        "y": 3
+      },
+      {
+        "k": "arch",
+        "op": "walk",
+        "x": 149,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la senda",
+    "es": "Sigue la senda de tres piedras y toca la palanca para extender la escalera.",
+    "hint": "Salta en orden desde la piedra clara.",
+    "actions": [
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 9,
+        "y": 3
+      },
+      {
+        "k": "rock",
+        "op": "land",
+        "x": 20,
+        "y": 3
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 31,
+        "y": 6
+      },
+      {
+        "k": "lever",
+        "op": "timed",
+        "x": 39,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la gloria",
+    "es": "Recoge la luz de la gloria en la escalera y atraviesa los espinos del corredor.",
+    "hint": "Si se cierra el paso vuelve a la palanca.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "protect",
+        "x": 48,
+        "y": 9
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 64,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "menoscabar",
+    "es": "No dejes que el peso pueda menoscabar el puente. Empuja la carga hasta el soporte.",
+    "hint": "Empuja desde el lado de la lámpara.",
+    "actions": [
+      {
+        "k": "crate",
+        "op": "push",
+        "x": 72,
+        "y": 3
+      },
+      {
+        "k": "lever",
+        "op": "use",
+        "x": 91,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "fomentar",
+    "es": "Para fomentar la vida en la galería planta una flor y rebota hacia la ventana.",
+    "hint": "Planta la semilla antes de saltar.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "take",
+        "x": 96,
+        "y": 6
+      },
+      {
+        "k": "soil",
+        "op": "plant",
+        "x": 103,
+        "y": 6
+      },
+      {
+        "k": "flower",
+        "op": "bounce",
+        "x": 113,
+        "y": 6
+      },
+      {
+        "k": "window",
+        "op": "open",
+        "x": 123,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "perseverar",
+    "es": "Para perseverar vuelve a impulsarte sobre el estanque y aterriza en la piedra de salida.",
+    "hint": "Usa el resorte junto al agua.",
+    "actions": [
+      {
+        "k": "spring",
+        "op": "bounce",
+        "x": 128,
+        "y": 3
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 144,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "inferir",
+    "es": "Debes inferir el destino por el sello. Envía la carta de la corona a la paloma.",
+    "hint": "Elige la marca de la corona.",
+    "actions": [
+      {
+        "k": "crown",
+        "op": "take",
+        "x": 9,
+        "y": 3
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 22,
+        "y": 3
+      },
+      {
+        "k": "lift",
+        "op": "cage",
+        "x": 26,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "ring"
+    ]
+  },
+  {
+    "word": "exhortar",
+    "es": "Toca la campana para exhortar a los viajeros. Salta la onda y sube en la cabina.",
+    "hint": "La señal roja se acerca antes del salto.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 33,
+        "y": 6
+      },
+      {
+        "k": "pad",
+        "op": "quake",
+        "x": 39,
+        "y": 6
+      },
+      {
+        "k": "lift",
+        "op": "cage",
+        "x": 45,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la austeridad",
+    "es": "Practica la austeridad. Guarda solo el pan y lanza la bolsa sobrante al carro.",
+    "hint": "Usa la franja dorada a la derecha del carro.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 56,
+        "y": 9
+      },
+      {
+        "k": "bag",
+        "op": "take",
+        "x": 75,
+        "y": 9
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 60,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la integridad",
+    "es": "Demuestra la integridad de un mensajero. Entrega el botiquín completo en la clínica del último piso.",
+    "hint": "Usa el frasco sellado.",
+    "actions": [
+      {
+        "k": "medicine",
+        "op": "take",
+        "x": 87,
+        "y": 6
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 104,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "bottle"
+    ]
+  },
+  {
+    "word": "la presunción",
+    "es": "Escapa de la presunción. Salta sobre los cajones y llega al arco de la ciudad.",
+    "hint": "No te detengas delante de la carga.",
+    "actions": [
+      {
+        "k": "dragon",
+        "op": "chase",
+        "x": 112,
+        "y": 3
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 126,
+        "y": 6
+      },
+      {
+        "k": "stack",
+        "op": "land",
+        "x": 141,
+        "y": 6
+      },
+      {
+        "k": "arch",
+        "op": "walk",
+        "x": 150,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la generosidad",
+    "es": "Celebra la generosidad repartiendo pan entre el niño y el guardián de la ciudad.",
+    "hint": "Da una porción a cada uno.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 9,
+        "y": 3
+      },
+      {
+        "k": "child",
+        "op": "serve",
+        "x": 21,
+        "y": 3
+      },
+      {
+        "k": "guard",
+        "op": "serve",
+        "x": 35,
+        "y": 6
+      },
+      {
+        "k": "wave",
+        "op": "bow",
+        "x": 43,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "artículo",
+    "es": "Ilumina el artículo del libro de la ciudad. Lleva la luciérnaga al farol y lee la página.",
+    "hint": "Busca la luz entre las columnas.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 54,
+        "y": 6
+      },
+      {
+        "k": "lamp",
+        "op": "light",
+        "x": 66,
+        "y": 9
+      },
+      {
+        "k": "book",
+        "op": "wait",
+        "x": 84,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "mensaje",
+    "es": "Sella el mensaje, entrégalo al rey y cruza a pie la puerta de luz.",
+    "hint": "Lleva el mensaje sellado al anfitrión.",
+    "actions": [
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 92,
+        "y": 6
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 106,
+        "y": 3
+      },
+      {
+        "k": "king",
+        "op": "serve",
+        "x": 119,
+        "y": 3
+      },
+      {
+        "k": "gate",
+        "op": "walk",
+        "x": 133,
+        "y": 0
+      },
+      {
+        "k": "sunrise",
+        "op": "land",
+        "x": 155,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  }
+]

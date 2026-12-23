@@ -1,0 +1,10 @@
+P|Added explicit open and closed cues to distinguish the flat and bouncing states.
+P|Added a visible climbing vine to distinguish the ladder route from the watered bridge.
+C|The sunlight control switches between fixed sun and intermittent shade.
+C|Standing in pollen slows the bee and restores calm.
+P|Left turns now visibly misalign the bridge with a spoken direction and no damage.
+C|Leading the nectar-following bee to the flower permanently opens it.
+M|The leaf bridge now wilts on a timer after first use and requires watering again.
+C|Shears cut the thorns and the wall returns on a two-second timer.
+P|Added an actual changing light and rising gate to the timed lantern state.
+P|The finale now descends a terrace on a miss and prevents farming repeated blooms.

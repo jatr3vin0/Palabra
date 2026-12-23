@@ -1,0 +1,202 @@
+[
+  {
+    "target": "paciente",
+    "text": "Sé paciente. Descansa bajo el pino · Acción",
+    "lang": "es-ES",
+    "request": 1797563661729,
+    "start": 1797563661863,
+    "end": 1797563666428
+  },
+  {
+    "target": "jugar",
+    "text": "Para jugar salta al resorte",
+    "lang": "es-ES",
+    "request": 1797563666844,
+    "start": 1797563666928,
+    "end": 1797563669263
+  },
+  {
+    "target": "salió",
+    "text": "Salió de la casa. Entra a pie",
+    "lang": "es-ES",
+    "request": 1797563669658,
+    "start": 1797563669740,
+    "end": 1797563672554
+  },
+  {
+    "target": "bajó",
+    "text": "Bajó a la piedra. Salta",
+    "lang": "es-ES",
+    "request": 1797563672959,
+    "start": 1797563673176,
+    "end": 1797563675599
+  },
+  {
+    "target": "escuchó",
+    "text": "Escuchó la campana. Salta para tocarla",
+    "lang": "es-ES",
+    "request": 1797563676013,
+    "start": 1797563676137,
+    "end": 1797563679657
+  },
+  {
+    "target": "medicina",
+    "text": "Toma la medicina · Acción",
+    "lang": "es-ES",
+    "request": 1797563680069,
+    "start": 1797563680162,
+    "end": 1797563683043
+  },
+  {
+    "target": "deporte",
+    "text": "Haz deporte. Toca la bandera",
+    "lang": "es-ES",
+    "request": 1797563683452,
+    "start": 1797563683543,
+    "end": 1797563686201
+  },
+  {
+    "target": "puerto",
+    "text": "Entra en la casa del puerto",
+    "lang": "es-ES",
+    "request": 1797563686691,
+    "start": 1797563686767,
+    "end": 1797563688944
+  },
+  {
+    "target": "isla",
+    "text": "Para ir a la isla salta a la piedra",
+    "lang": "es-ES",
+    "request": 1797563689353,
+    "start": 1797563689403,
+    "end": 1797563691927
+  },
+  {
+    "target": "llegar",
+    "text": "Para llegar sigue el oeste",
+    "lang": "es-ES",
+    "request": 1797563692345,
+    "start": 1797563692433,
+    "end": 1797563694510
+  },
+  {
+    "target": "ganó",
+    "text": "Toma la luz que ganó · Acción",
+    "lang": "es-ES",
+    "request": 1797563694929,
+    "start": 1797563694989,
+    "end": 1797563698123
+  },
+  {
+    "target": "equipo",
+    "text": "Rescata al equipo. Suelta el globo · Acción",
+    "lang": "es-ES",
+    "request": 1797563698545,
+    "start": 1797563698600,
+    "end": 1797563703101
+  },
+  {
+    "target": "ejército",
+    "text": "Toma el escudo del ejército · Acción",
+    "lang": "es-ES",
+    "request": 1797563703488,
+    "start": 1797563703528,
+    "end": 1797563707211
+  },
+  {
+    "target": "pastor",
+    "text": "Sigue al pastor",
+    "lang": "es-ES",
+    "request": 1797563707623,
+    "start": 1797563707669,
+    "end": 1797563709120
+  },
+  {
+    "target": "premio",
+    "text": "Recoge el premio con el imán · Acción",
+    "lang": "es-ES",
+    "request": 1797563709508,
+    "start": 1797563709577,
+    "end": 1797563713230
+  },
+  {
+    "target": "llamó",
+    "text": "Llamó con dos campanadas. Salta",
+    "lang": "es-ES",
+    "request": 1797563713640,
+    "start": 1797563713704,
+    "end": 1797563716722
+  },
+  {
+    "target": "maestro",
+    "text": "Ayuda al maestro · Acción",
+    "lang": "es-ES",
+    "request": 1797563717175,
+    "start": 1797563717247,
+    "end": 1797563720163
+  },
+  {
+    "target": "a veces",
+    "text": "A veces sale vapor. Espera · Acción",
+    "lang": "es-ES",
+    "request": 1797563720565,
+    "start": 1797563720614,
+    "end": 1797563724678
+  },
+  {
+    "target": "perderse",
+    "text": "Para no perderse toma el mapa · Acción",
+    "lang": "es-ES",
+    "request": 1797563725074,
+    "start": 1797563725118,
+    "end": 1797563728900
+  },
+  {
+    "target": "carretera",
+    "text": "Cruza la carretera. Salta la roca",
+    "lang": "es-ES",
+    "request": 1797563729302,
+    "start": 1797563729354,
+    "end": 1797563732455
+  },
+  {
+    "target": "rápido",
+    "text": "Corre rápido desde la roca",
+    "lang": "es-ES",
+    "request": 1797563732871,
+    "start": 1797563732938,
+    "end": 1797563735223
+  },
+  {
+    "target": "la posada",
+    "text": "Entra a pie en la posada",
+    "lang": "es-ES",
+    "request": 1797563735639,
+    "start": 1797563735702,
+    "end": 1797563737610
+  },
+  {
+    "target": "animal",
+    "text": "Llama al animal · Acción",
+    "lang": "es-ES",
+    "request": 1797563738006,
+    "start": 1797563738059,
+    "end": 1797563740799
+  },
+  {
+    "target": "la boca",
+    "text": "Agua para la boca · Acción",
+    "lang": "es-ES",
+    "request": 1797563741206,
+    "start": 1797563741283,
+    "end": 1797563744219
+  },
+  {
+    "target": "doler",
+    "text": "El hambre puede doler. Toma pan · Acción",
+    "lang": "es-ES",
+    "request": 1797563744620,
+    "start": 1797563744681,
+    "end": 1797563748877
+  }
+]

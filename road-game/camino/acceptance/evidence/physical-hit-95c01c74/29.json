@@ -1,0 +1,25 @@
+{
+  "game": 29,
+  "build": "95c01c748a1935df5ee5b4779be733ff0754e132f25d78c8a3b4980bc1ab0e97",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 5.925000000000084,
+      "tip": "Salta a las hojas al subir. Recoge L, U y Z."
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 5.933333333333418,
+      "tip": "Salta a las hojas al subir. Recoge L, U y Z."
+    }
+  },
+  "passed": true
+}

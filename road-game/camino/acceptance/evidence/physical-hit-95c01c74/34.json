@@ -1,0 +1,25 @@
+{
+  "game": 34,
+  "build": "95c01c748a1935df5ee5b4779be733ff0754e132f25d78c8a3b4980bc1ab0e97",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 2.6499999999999932,
+      "tip": "Gira el espejo para abrir el sello."
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 2.6583333333333266,
+      "tip": "Gira el espejo para abrir el sello."
+    }
+  },
+  "passed": true
+}

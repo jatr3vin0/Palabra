@@ -1,0 +1,25 @@
+{
+  "game": 12,
+  "build": "eda6fda1105e31b6b402a0ddbbe3a8b03e4fb876c9671028db0da08e7318329b",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 1.7749999999999961,
+      "tip": "Rodillo · izquierda · Salta y pulsa Acción"
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 1.7833333333333294,
+      "tip": "Rodillo · izquierda · Salta y pulsa Acción"
+    }
+  },
+  "passed": true
+}

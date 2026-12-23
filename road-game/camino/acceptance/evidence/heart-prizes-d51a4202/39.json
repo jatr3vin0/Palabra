@@ -1,0 +1,98 @@
+{
+  "game": 39,
+  "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Compuertas",
+        "lives": 4,
+        "frame": 266
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Compuertas",
+        "lives": 5,
+        "frame": 887
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "la prudencia",
+        "lives": 8,
+        "frame": 1937
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "tener paciencia",
+        "lives": 9,
+        "frame": 3921
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "minuto",
+        "lives": 11,
+        "frame": 7139
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "hacer caso",
+        "lives": 12,
+        "frame": 9305
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "esclarecer",
+        "lives": 13,
+        "frame": 12609
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "crear",
+        "lives": 14,
+        "frame": 14996
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la mesura",
+        "lives": 15,
+        "frame": 18592
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "siglo",
+        "lives": 16,
+        "frame": 20735
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "la avaricia",
+        "lives": 17,
+        "frame": 22640
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "noticia",
+        "lives": 18,
+        "frame": 24820
+      }
+    ],
+    "lives": 18,
+    "awarded": 23,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

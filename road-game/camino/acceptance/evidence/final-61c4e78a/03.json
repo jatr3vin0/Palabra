@@ -1,0 +1,294 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 3,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.3583333333333336,
+      "dir": 1,
+      "task": "agua"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.2491666666666674,
+      "y": 0,
+      "v": 0,
+      "t": 0.6333333333333335,
+      "dir": 1,
+      "task": "agua"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/24\nSeguir · agua\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nLa plaza del agua\n\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · La Huida\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Llena el cubo de agua",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Llena el cubo de agua",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 8,
+      "words": 24,
+      "total": 24,
+      "coins": 227,
+      "settled": 224,
+      "reportLog": [
+        "95 · la llave · Acierto",
+        "95 · la llave · Escuchado",
+        "91 · la carga · Acierto",
+        "91 · la carga · Escuchado",
+        "87 · el barro · Acierto",
+        "87 · el barro · Escuchado",
+        "83 · espada · Acierto",
+        "83 · espada · Escuchado",
+        "75 · sol · Acierto",
+        "75 · sol · Escuchado",
+        "71 · vaca · Acierto",
+        "71 · vaca · Escuchado",
+        "67 · naranja · Acierto",
+        "67 · naranja · Escuchado",
+        "55 · este · Acierto",
+        "55 · este · Escuchado",
+        "51 · serpiente · Acierto",
+        "51 · serpiente · Escuchado",
+        "43 · trigo · Acierto",
+        "43 · trigo · Escuchado",
+        "39 · huevo · Acierto",
+        "39 · huevo · Escuchado",
+        "31 · saco · Acierto",
+        "31 · saco · Escuchado",
+        "27 · tienda · Acierto",
+        "27 · tienda · Escuchado",
+        "23 · silla · Acierto",
+        "23 · silla · Escuchado",
+        "19 · por favor · Acierto",
+        "19 · por favor · Escuchado",
+        "15 · buenas tardes · Acierto",
+        "15 · buenas tardes · Escuchado",
+        "63 · pantano · Acierto",
+        "63 · pantano · Escuchado",
+        "11 · luz · Acierto",
+        "11 · luz · Escuchado",
+        "47 · piedra · Acierto",
+        "47 · piedra · Escuchado",
+        "35 · sal · Acierto",
+        "35 · sal · Escuchado",
+        "7 · gato · Acierto",
+        "7 · gato · Escuchado",
+        "59 · lago · Acierto",
+        "59 · lago · Escuchado",
+        "79 · fuego · Acierto",
+        "79 · fuego · Escuchado",
+        "3 · agua · Acierto",
+        "3 · agua · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "la llave",
+      "la carga",
+      "el barro",
+      "espada",
+      "sol",
+      "vaca",
+      "naranja",
+      "este",
+      "serpiente",
+      "trigo",
+      "huevo",
+      "saco",
+      "tienda",
+      "silla",
+      "por favor",
+      "buenas tardes",
+      "pantano",
+      "luz",
+      "piedra",
+      "sal",
+      "gato",
+      "lago",
+      "fuego",
+      "agua"
+    ],
+    "heard": [
+      "la llave",
+      "la carga",
+      "el barro",
+      "espada",
+      "sol",
+      "vaca",
+      "naranja",
+      "este",
+      "serpiente",
+      "trigo",
+      "huevo",
+      "saco",
+      "tienda",
+      "silla",
+      "por favor",
+      "buenas tardes",
+      "pantano",
+      "luz",
+      "piedra",
+      "sal",
+      "gato",
+      "lago",
+      "fuego",
+      "agua"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Sube · Llena el cubo de agua · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Atrapa el huevo · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Toma leche para el gato · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Empuja la piedra a la derecha",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Di buenas tardes · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Compra en la tienda · 3 monedas · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Despierta a la serpiente · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Abre la puerta del sol · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Baja · Saca el barro · Mantén Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sube · Toma la llave de flecha · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

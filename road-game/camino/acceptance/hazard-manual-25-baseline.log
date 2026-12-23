@@ -1,0 +1,7 @@
+page.waitForFunction: Timeout 16000ms exceeded.
+    at wait (/workspace/road-game/camino/acceptance/game25-baseline.cjs:10:28)
+    at go (/workspace/road-game/camino/acceptance/game25-baseline.cjs:22:10)
+    at async run (/workspace/road-game/camino/acceptance/game25-baseline.cjs:43:4) {
+  log: [],
+  name: 'TimeoutError'
+}

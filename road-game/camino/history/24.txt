@@ -1,0 +1,10 @@
+P|Added advance opening and closing flashes to the cycling shutter.
+P|The crowd applied invisible drift. Added moving guests and direction banners.
+P|The first bounce erased the awning. It now weakens and tears on the second landing.
+P|Carts lacked a ride and pitch had no direction. Added alternating arrivals, shouts and roof riding.
+P|The thief awarded bonus coins without stealing anything. He now takes up to three coins and drops a recoverable trail.
+P|The moving hoop lacked a wheel arm. The arm now follows the target and the shot accounts for travel.
+P|The guard was a fixed toll. He now pursues the player on a solid roof opposite the fragile cheap roof.
+P|The optional route lacked a visible entrance. Added a difícil door, tighter visual passage and reward marker.
+P|Sparse confetti gave no reason to risk running. A denser volley rewards continued movement once.
+C|The marching formation opens a lane on each spoken drum count.

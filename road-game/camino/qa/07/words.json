@@ -1,0 +1,622 @@
+[
+  {
+    "word": "la vela",
+    "es": "Enciende la vela. Empuja el barril para despejar el polvo y prende la mecha.",
+    "hint": "La pluma no da luz. Empuja el barril hacia la vela.",
+    "actions": [
+      {
+        "k": "fire",
+        "op": "take",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "k": "barrel",
+        "op": "push",
+        "x": 12,
+        "y": 0
+      },
+      {
+        "k": "candle",
+        "op": "light",
+        "x": 30,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "feather"
+    ]
+  },
+  {
+    "word": "el dragón",
+    "es": "Haz que el dragón despierte y salta las dos cajas antes de que te alcance.",
+    "hint": "El dragón sopla polvo. Corre por las vigas.",
+    "actions": [
+      {
+        "k": "dragon",
+        "op": "chase",
+        "x": 35,
+        "y": 4
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 46,
+        "y": 4
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 58,
+        "y": 3
+      },
+      {
+        "k": "window",
+        "op": "walk",
+        "x": 69,
+        "y": 1.8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "hasta mañana",
+    "es": "Despídete hasta mañana. Cierra la ventana y saluda dos veces.",
+    "hint": "La ventana abierta deja entrar polvo.",
+    "actions": [
+      {
+        "k": "window",
+        "op": "use",
+        "x": 79,
+        "y": 1.8
+      },
+      {
+        "k": "wave",
+        "op": "echo",
+        "x": 89,
+        "y": 3.7
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "soy",
+    "es": "Di «soy yo» al espejo. Pisa la placa que sigue tus pasos.",
+    "hint": "Tu reflejo es el del caminante.",
+    "actions": [
+      {
+        "k": "mirror",
+        "op": "use",
+        "x": 102,
+        "y": 0
+      },
+      {
+        "k": "pad",
+        "op": "land",
+        "x": 94,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "king"
+    ]
+  },
+  {
+    "word": "el piano",
+    "es": "Toca el piano saltando sobre tres teclas.",
+    "hint": "El tambor es de percusión. Busca las teclas.",
+    "actions": [
+      {
+        "k": "piano",
+        "op": "bounce",
+        "x": 99,
+        "y": 0
+      },
+      {
+        "k": "piano",
+        "op": "bounce",
+        "x": 111,
+        "y": 2
+      },
+      {
+        "k": "piano",
+        "op": "bounce",
+        "x": 120,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "drum"
+    ]
+  },
+  {
+    "word": "el telescopio",
+    "es": "Sube con el aire y apunta el telescopio a la estrella.",
+    "hint": "El espejo refleja la sala. Busca el tubo largo.",
+    "actions": [
+      {
+        "k": "scope",
+        "op": "use",
+        "x": 17,
+        "y": 4
+      },
+      {
+        "k": "star",
+        "op": "land",
+        "x": 33,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "mirror"
+    ]
+  },
+  {
+    "word": "el miedo",
+    "es": "Vence el miedo a la sombra. Enciende la luz y acércate al ratón.",
+    "hint": "La sombra crece con la oscuridad. Busca el interruptor.",
+    "actions": [
+      {
+        "k": "switch",
+        "op": "light",
+        "x": 43,
+        "y": 0
+      },
+      {
+        "k": "mouse",
+        "op": "wait",
+        "x": 55,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "de nada",
+    "es": "El guía dice «gracias». Responde «de nada» y devuélvele su sombrero.",
+    "hint": "Ese sombrero con corona es del rey.",
+    "actions": [
+      {
+        "k": "hat",
+        "op": "take",
+        "x": 64,
+        "y": 2
+      },
+      {
+        "k": "wave",
+        "op": "serve",
+        "x": 75,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "crown"
+    ]
+  },
+  {
+    "word": "familia",
+    "es": "Reúne a la familia en la mesa bajo las vigas.",
+    "hint": "Falta alguien en la mesa. Busca al niño.",
+    "actions": [
+      {
+        "k": "child",
+        "op": "take",
+        "x": 88,
+        "y": 2
+      },
+      {
+        "k": "mother",
+        "op": "use",
+        "x": 103,
+        "y": 4
+      },
+      {
+        "k": "table",
+        "op": "serve",
+        "x": 118,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el aceite",
+    "es": "Vierte el aceite en el eje del ventilador para abrir la salida.",
+    "hint": "La leche se estropea. Usa el aceite.",
+    "actions": [
+      {
+        "k": "oil",
+        "op": "take",
+        "x": 130,
+        "y": 2
+      },
+      {
+        "k": "fan",
+        "op": "pour",
+        "x": 102,
+        "y": 0
+      },
+      {
+        "k": "door",
+        "op": "walk",
+        "x": 132,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "milk"
+    ]
+  },
+  {
+    "word": "noche",
+    "es": "Cierra las cortinas de noche. Vierte agua en el canal para que repose el polvo.",
+    "hint": "Es de noche. Busca la luna y el cántaro.",
+    "actions": [
+      {
+        "k": "moon",
+        "op": "use",
+        "x": 9,
+        "y": 2
+      },
+      {
+        "k": "jug",
+        "op": "take",
+        "x": 22,
+        "y": 0
+      },
+      {
+        "k": "trough",
+        "op": "settle",
+        "x": 36,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "sunrise"
+    ]
+  },
+  {
+    "word": "el bastón",
+    "es": "Recoge el bastón y ayúdate con él para cruzar las baldosas.",
+    "hint": "La escoba no sirve de apoyo.",
+    "actions": [
+      {
+        "k": "stick",
+        "op": "take",
+        "x": 43,
+        "y": 2.1
+      },
+      {
+        "k": "greenTile",
+        "op": "bounce",
+        "x": 56,
+        "y": 4
+      },
+      {
+        "k": "greenTile",
+        "op": "bounce",
+        "x": 67,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "broom"
+    ]
+  },
+  {
+    "word": "el cactus",
+    "es": "Riega el cactus con otra jarra de agua y salta sobre su flor.",
+    "hint": "La roca no necesita agua.",
+    "actions": [
+      {
+        "k": "jug",
+        "op": "take",
+        "x": 46,
+        "y": 0
+      },
+      {
+        "k": "cactus",
+        "op": "pour",
+        "x": 76,
+        "y": 2.4
+      },
+      {
+        "k": "flower",
+        "op": "bounce",
+        "x": 82,
+        "y": 2.4
+      }
+    ],
+    "wrong": [
+      "rock"
+    ]
+  },
+  {
+    "word": "las joyas",
+    "es": "Acércate al imán mágico y rescata las joyas del desagüe.",
+    "hint": "Las monedas son redondas. Busca las gemas.",
+    "actions": [
+      {
+        "k": "magnet",
+        "op": "take",
+        "x": 96,
+        "y": 0
+      },
+      {
+        "k": "shard",
+        "op": "attract",
+        "x": 80,
+        "y": 0
+      },
+      {
+        "k": "shard",
+        "op": "attract",
+        "x": 69,
+        "y": 0
+      },
+      {
+        "k": "shard",
+        "op": "attract",
+        "x": 59,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "coin"
+    ]
+  },
+  {
+    "word": "el globo",
+    "es": "Infla el globo, sube por la corriente y sal por la ventana.",
+    "hint": "El saco pesa demasiado. Usa el globo.",
+    "actions": [
+      {
+        "k": "balloon",
+        "op": "float",
+        "x": 91,
+        "y": 0
+      },
+      {
+        "k": "window",
+        "op": "walk",
+        "x": 113,
+        "y": 8.8
+      }
+    ],
+    "wrong": [
+      "sack"
+    ]
+  },
+  {
+    "word": "el reloj",
+    "es": "Espera la campanada del reloj y acciona el desagüe.",
+    "hint": "El tambor no marca las horas.",
+    "actions": [
+      {
+        "k": "clock",
+        "op": "clock",
+        "x": 10,
+        "y": 4
+      },
+      {
+        "k": "switch",
+        "op": "drain",
+        "x": 29,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "drum"
+    ]
+  },
+  {
+    "word": "el candado",
+    "es": "Baja a la rejilla seca. Encuentra la llave pequeña y abre el candado.",
+    "hint": "La llave grande no cabe en el candado.",
+    "actions": [
+      {
+        "k": "key",
+        "op": "take",
+        "x": 37,
+        "y": 0
+      },
+      {
+        "k": "lock",
+        "op": "unlock",
+        "x": 55,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "arrowKey"
+    ]
+  },
+  {
+    "word": "el gigante",
+    "es": "Prueba la fruta del gigante y derriba los dos muros.",
+    "hint": "Esa semilla te hace pequeño. Busca el fruto grande.",
+    "actions": [
+      {
+        "k": "apple",
+        "op": "giant",
+        "x": 61,
+        "y": 0
+      },
+      {
+        "k": "cracked",
+        "op": "crush",
+        "x": 72,
+        "y": 0
+      },
+      {
+        "k": "cracked",
+        "op": "crush",
+        "x": 83,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "seed"
+    ]
+  },
+  {
+    "word": "el arcoíris",
+    "es": "Rebota sobre el arcoíris y recoge sus colores.",
+    "hint": "Usa el trampolín para alcanzar el arco de colores.",
+    "actions": [
+      {
+        "k": "spring",
+        "op": "bounce",
+        "x": 90,
+        "y": 4
+      },
+      {
+        "k": "rainbow",
+        "op": "land",
+        "x": 101,
+        "y": 4
+      },
+      {
+        "k": "rainbow",
+        "op": "land",
+        "x": 119,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "hermano",
+    "es": "Pasa por el agujero pequeño y ayuda a tu hermano a salir.",
+    "hint": "El gigante no cabe. Busca la semilla pequeña.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "tiny",
+        "x": 111,
+        "y": 0
+      },
+      {
+        "k": "tunnel",
+        "op": "crawl",
+        "x": 120,
+        "y": 0
+      },
+      {
+        "k": "child",
+        "op": "use",
+        "x": 131,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "apple"
+    ]
+  },
+  {
+    "word": "hija",
+    "es": "Lleva a la hija del alfarero hasta el taller de su madre.",
+    "hint": "Esa es la maestra. Busca a la niña.",
+    "actions": [
+      {
+        "k": "child",
+        "op": "take",
+        "x": 9,
+        "y": 2
+      },
+      {
+        "k": "mother",
+        "op": "serve",
+        "x": 29,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "guard"
+    ]
+  },
+  {
+    "word": "canción",
+    "es": "Completa la canción. Salta sobre las notas cuando se iluminen.",
+    "hint": "El altavoz está apagado. Toca las notas.",
+    "actions": [
+      {
+        "k": "note",
+        "op": "bounce",
+        "x": 38,
+        "y": 4
+      },
+      {
+        "k": "note",
+        "op": "bounce",
+        "x": 50,
+        "y": 3.7
+      },
+      {
+        "k": "note",
+        "op": "bounce",
+        "x": 61,
+        "y": 3.7
+      }
+    ],
+    "wrong": [
+      "speaker"
+    ]
+  },
+  {
+    "word": "vio",
+    "es": "Descubre qué vio el viajero. Limpia la ventana y sigue al pájaro.",
+    "hint": "La pared no deja pasar la luz.",
+    "actions": [
+      {
+        "k": "window",
+        "op": "sweep",
+        "x": 70,
+        "y": 2
+      },
+      {
+        "k": "dove",
+        "op": "land",
+        "x": 91,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "cracked"
+    ]
+  },
+  {
+    "word": "foto",
+    "es": "Lava el suelo junto a la puerta y entrega la foto limpia al fotógrafo.",
+    "hint": "Ese es el mapa. Busca la foto enmarcada.",
+    "actions": [
+      {
+        "k": "jug",
+        "op": "take",
+        "x": 92,
+        "y": 0
+      },
+      {
+        "k": "trough",
+        "op": "settle",
+        "x": 110,
+        "y": 0
+      },
+      {
+        "k": "picture",
+        "op": "take",
+        "x": 82,
+        "y": 0
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 117,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "map"
+    ]
+  }
+]

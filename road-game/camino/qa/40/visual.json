@@ -1,0 +1,1008 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "el dilema",
+      "art": "sealed",
+      "voice": "★ +6 · el dilema · 1/23 Derecha → · Sube · Resuelve el dilema. Toma la hoja sellada · Acción\nthe dilemma",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Resuelve el dilema. Toma la hoja sellada"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "el dilema",
+      "art": "dove",
+      "voice": "★ +6 · el dilema · 1/23 Derecha → · Envíala con la paloma · Acción\nthe dilemma",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Resuelve el dilema. Toma la hoja sellada"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "dar fruto",
+      "art": "seed",
+      "voice": "dar fruto · 2/23 Derecha → · Para dar fruto toma semillas · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Para dar fruto toma semillas"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "dar fruto",
+      "art": "soil",
+      "voice": "dar fruto · 2/23 Derecha → · Plántalas en la tierra · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Para dar fruto toma semillas"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "dar fruto",
+      "art": "flower",
+      "voice": "dar fruto · 2/23 Derecha → · Sube · Rebota en la flor",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Para dar fruto toma semillas"
+        ]
+      ]
+    },
+    {
+      "key": "02-3",
+      "word": "dar fruto",
+      "art": "apple",
+      "voice": "dar fruto · 2/23 Derecha → · Baja · Recoge la manzana · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Para dar fruto toma semillas"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "el júbilo",
+      "art": "bell",
+      "voice": "el júbilo · 3/23 Derecha → · Sube · Salta a la campana con júbilo",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "el júbilo. Salta a la campana con júbilo"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "el júbilo",
+      "art": "bell",
+      "voice": "el júbilo · 3/23 ← Izquierda · Salta a la segunda",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "el júbilo. Salta a la campana con júbilo"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "la parábola",
+      "art": "firefly",
+      "voice": "la parábola · 4/23 ← Izquierda · Para leer la parábola toma luz · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Para leer la parábola toma luz"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "la parábola",
+      "art": "lamp",
+      "voice": "la parábola · 4/23 ← Izquierda · Sube · Enciende el farol · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Para leer la parábola toma luz"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "la parábola",
+      "art": "book",
+      "voice": "la parábola · 4/23 ← Izquierda · Lee el libro sin moverte",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Para leer la parábola toma luz"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "discernir",
+      "art": "paper",
+      "voice": "★ +6 · discernir · 5/23 ← Izquierda · Para discernir elige papel · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Para discernir elige papel"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "discernir",
+      "art": "stamp",
+      "voice": "★ +6 · discernir · 5/23 Derecha → · Sube · Sella la hoja · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Para discernir elige papel"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "discernir",
+      "art": "slot",
+      "voice": "★ +6 · discernir · 5/23 Derecha → · Entrégala en la ranura · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Para discernir elige papel"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "la insensatez",
+      "art": "lion",
+      "voice": "la insensatez · 6/23 Derecha → · Huye de la insensatez. Despierta al león · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Huye de la insensatez. Despierta al león"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "la insensatez",
+      "art": "sack",
+      "voice": "la insensatez · 6/23 Derecha → · Sube · Aterriza en el saco",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Huye de la insensatez. Despierta al león"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "la insensatez",
+      "art": "chair",
+      "voice": "la insensatez · 6/23 Derecha → · Llega al asiento",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Huye de la insensatez. Despierta al león"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "la templanza",
+      "art": "lift",
+      "voice": "la templanza · 7/23 Derecha → · Con templanza espera la cabina · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "la templanza. Con templanza espera la cabina"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "la templanza",
+      "art": "pine",
+      "voice": "la templanza · 7/23 Derecha → · Descansa bajo el pino",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "la templanza. Con templanza espera la cabina"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "la templanza",
+      "art": "sunset",
+      "voice": "la templanza · 7/23 Derecha → · Camina al ocaso",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "la templanza. Con templanza espera la cabina"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "el sacrificio",
+      "art": "lift",
+      "voice": "el sacrificio · 8/23 Derecha → · El sacrificio empieza en la cabina · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "El sacrificio empieza en la cabina"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "el sacrificio",
+      "art": "star",
+      "voice": "el sacrificio · 8/23 Derecha → · Libera el primer globo · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "El sacrificio empieza en la cabina"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "el sacrificio",
+      "art": "star",
+      "voice": "el sacrificio · 8/23 Derecha → · Baja · Rescata el otro · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "El sacrificio empieza en la cabina"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "sin querer",
+      "art": "sack",
+      "voice": "sin querer · 9/23 Derecha → · Baja · Sin querer cayó un muro. Toma el saco · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Sin querer cayó un muro. Toma el saco"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "sin querer",
+      "art": "cracked",
+      "voice": "sin querer · 9/23 Derecha → · Lánzalo desde la izquierda · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Sin querer cayó un muro. Toma el saco"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "el peregrino",
+      "art": "neighbor",
+      "voice": "★ +6 · el peregrino · 10/23 Derecha → · Imita al peregrino. Salta dos veces",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "el peregrino. Imita al peregrino. Salta dos veces"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "el peregrino",
+      "art": "arch",
+      "voice": "★ +6 · el peregrino · 10/23 Derecha → · Cruza el arco a pie",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "el peregrino. Imita al peregrino. Salta dos veces"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "la senda",
+      "art": "stone",
+      "voice": "la senda · 11/23 Derecha → · Sube · Sigue la senda. Salta a la piedra",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Sigue la senda. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "la senda",
+      "art": "rock",
+      "voice": "la senda · 11/23 Derecha → · Aterriza en la roca",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Sigue la senda. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "la senda",
+      "art": "stone",
+      "voice": "la senda · 11/23 Derecha → · Sube · Salta a la última piedra",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Sigue la senda. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "11-3",
+      "word": "la senda",
+      "art": "lever",
+      "voice": "la senda · 11/23 Derecha → · Activa la palanca · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Sigue la senda. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "la gloria",
+      "art": "star",
+      "voice": "la gloria · 12/23 Derecha → · Sube · Busca la gloria. Toma la estrella · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Busca la gloria. Toma la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "la gloria",
+      "art": "thorn",
+      "voice": "la gloria · 12/23 Derecha → · Baja · Cruza las espinas",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Busca la gloria. Toma la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "menoscabar",
+      "art": "crate",
+      "voice": "menoscabar · 13/23 Derecha → · Para no menoscabar el puente empuja la caja",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para no menoscabar el puente empuja la caja"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "menoscabar",
+      "art": "lever",
+      "voice": "menoscabar · 13/23 Derecha → · Activa la palanca · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para no menoscabar el puente empuja la caja"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "fomentar",
+      "art": "seed",
+      "voice": "★ +6 · fomentar · 14/23 Derecha → · Sube · Para fomentar el crecimiento toma semillas · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para fomentar el crecimiento toma semillas"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "fomentar",
+      "art": "soil",
+      "voice": "★ +6 · fomentar · 14/23 Derecha → · Siembra en la tierra · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para fomentar el crecimiento toma semillas"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "fomentar",
+      "art": "flower",
+      "voice": "★ +6 · fomentar · 14/23 Derecha → · Rebota en la flor",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para fomentar el crecimiento toma semillas"
+        ]
+      ]
+    },
+    {
+      "key": "14-3",
+      "word": "fomentar",
+      "art": "window",
+      "voice": "★ +6 · fomentar · 14/23 Derecha → · Baja · Abre la ventana · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para fomentar el crecimiento toma semillas"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "perseverar",
+      "art": "spring",
+      "voice": "perseverar · 15/23 Derecha → · Hay que perseverar. Rebota en el resorte",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Hay que perseverar. Rebota en el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "perseverar",
+      "art": "stone",
+      "voice": "perseverar · 15/23 Derecha → · Baja · Aterriza en la piedra",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Hay que perseverar. Rebota en el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "inferir",
+      "art": "crown",
+      "voice": "inferir · 16/23 Derecha → · Sube · Para inferir quién reina toma la corona · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para inferir quién reina toma la corona"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "inferir",
+      "art": "dove",
+      "voice": "inferir · 16/23 Derecha → · Dásela a la paloma · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para inferir quién reina toma la corona"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "inferir",
+      "art": "lift",
+      "voice": "inferir · 16/23 Derecha → · Sube en la cabina · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para inferir quién reina toma la corona"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "exhortar",
+      "art": "bell",
+      "voice": "exhortar · 17/23 Derecha → · Para exhortar salta a la campana",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Para exhortar salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "exhortar",
+      "art": "pad",
+      "voice": "exhortar · 17/23 Derecha → · Salta la onda roja",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Para exhortar salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "exhortar",
+      "art": "lift",
+      "voice": "exhortar · 17/23 Derecha → · Baja · Sube en la cabina · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Para exhortar salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "la austeridad",
+      "art": "bread",
+      "voice": "la austeridad · 18/23 Derecha → · Practica la austeridad. Toma pan · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Practica la austeridad. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "la austeridad",
+      "art": "bag",
+      "voice": "la austeridad · 18/23 Derecha → · Recoge la bolsa · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Practica la austeridad. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "la austeridad",
+      "art": "wagon",
+      "voice": "la austeridad · 18/23 ← Izquierda · Lánzala desde la franja dorada · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Practica la austeridad. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "la integridad",
+      "art": "medicine",
+      "voice": "★ +6 · la integridad · 19/23 Derecha → · Baja · Actúa con integridad. Toma la medicina · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "la integridad. Actúa con integridad. Toma la medicina"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "la integridad",
+      "art": "hospital",
+      "voice": "★ +6 · la integridad · 19/23 Derecha → · Entrega en la clínica · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "la integridad. Actúa con integridad. Toma la medicina"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "la presunción",
+      "art": "dragon",
+      "voice": "la presunción · 20/23 Derecha → · Baja · Huye de la presunción. Despierta al dragón · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Huye de la presunción. Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "la presunción",
+      "art": "crate",
+      "voice": "la presunción · 20/23 Derecha → · Sube · Salta a la caja",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Huye de la presunción. Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "la presunción",
+      "art": "stack",
+      "voice": "la presunción · 20/23 Derecha → · Aterriza en la pila",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Huye de la presunción. Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "20-3",
+      "word": "la presunción",
+      "art": "arch",
+      "voice": "la presunción · 20/23 Derecha → · Cruza el arco a pie",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Huye de la presunción. Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "la generosidad",
+      "art": "bread",
+      "voice": "la generosidad · 21/23 Derecha → · Sube · Practica la generosidad. Toma pan · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Practica la generosidad. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "la generosidad",
+      "art": "child",
+      "voice": "la generosidad · 21/23 Derecha → · Dale pan al niño · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Practica la generosidad. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "la generosidad",
+      "art": "guard",
+      "voice": "la generosidad · 21/23 Derecha → · Sube · Comparte con el guardia · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Practica la generosidad. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "21-3",
+      "word": "la generosidad",
+      "art": "wave",
+      "voice": "la generosidad · 21/23 Derecha → · Haz una reverencia · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Practica la generosidad. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "artículo",
+      "art": "firefly",
+      "voice": "artículo · 22/23 Derecha → · Para leer el artículo toma luz · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para leer el artículo toma luz"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "artículo",
+      "art": "lamp",
+      "voice": "artículo · 22/23 Derecha → · Sube · Enciende el farol · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para leer el artículo toma luz"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "artículo",
+      "art": "book",
+      "voice": "artículo · 22/23 Derecha → · Lee sin moverte",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para leer el artículo toma luz"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "mensaje",
+      "art": "paper",
+      "voice": "mensaje · 23/23 Derecha → · Baja · Recoge el mensaje · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Recoge el mensaje"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "mensaje",
+      "art": "stamp",
+      "voice": "mensaje · 23/23 Derecha → · Baja · Pon el sello · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Recoge el mensaje"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "mensaje",
+      "art": "king",
+      "voice": "mensaje · 23/23 Derecha → · Entrega al rey · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Recoge el mensaje"
+        ]
+      ]
+    },
+    {
+      "key": "23-3",
+      "word": "mensaje",
+      "art": "gate",
+      "voice": "mensaje · 23/23 Derecha → · Baja · Cruza la puerta a pie",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Recoge el mensaje"
+        ]
+      ]
+    },
+    {
+      "key": "23-4",
+      "word": "mensaje",
+      "art": "sunrise",
+      "voice": "mensaje · 23/23 Derecha → · Aterriza en el amanecer",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Recoge el mensaje"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Resuelve el dilema. Toma la hoja sellada"
+    ],
+    [
+      1,
+      "es-ES",
+      "Para dar fruto toma semillas"
+    ],
+    [
+      2,
+      "es-ES",
+      "el júbilo. Salta a la campana con júbilo"
+    ],
+    [
+      3,
+      "es-ES",
+      "Para leer la parábola toma luz"
+    ],
+    [
+      4,
+      "es-ES",
+      "Para discernir elige papel"
+    ],
+    [
+      5,
+      "es-ES",
+      "Huye de la insensatez. Despierta al león"
+    ],
+    [
+      6,
+      "es-ES",
+      "la templanza. Con templanza espera la cabina"
+    ],
+    [
+      7,
+      "es-ES",
+      "El sacrificio empieza en la cabina"
+    ],
+    [
+      8,
+      "es-ES",
+      "Sin querer cayó un muro. Toma el saco"
+    ],
+    [
+      9,
+      "es-ES",
+      "el peregrino. Imita al peregrino. Salta dos veces"
+    ],
+    [
+      10,
+      "es-ES",
+      "Sigue la senda. Salta a la piedra"
+    ],
+    [
+      11,
+      "es-ES",
+      "Busca la gloria. Toma la estrella"
+    ],
+    [
+      12,
+      "es-ES",
+      "Para no menoscabar el puente empuja la caja"
+    ],
+    [
+      13,
+      "es-ES",
+      "Para fomentar el crecimiento toma semillas"
+    ],
+    [
+      14,
+      "es-ES",
+      "Hay que perseverar. Rebota en el resorte"
+    ],
+    [
+      15,
+      "es-ES",
+      "Para inferir quién reina toma la corona"
+    ],
+    [
+      16,
+      "es-ES",
+      "Para exhortar salta a la campana"
+    ],
+    [
+      17,
+      "es-ES",
+      "Practica la austeridad. Toma pan"
+    ],
+    [
+      18,
+      "es-ES",
+      "la integridad. Actúa con integridad. Toma la medicina"
+    ],
+    [
+      19,
+      "es-ES",
+      "Huye de la presunción. Despierta al dragón"
+    ],
+    [
+      20,
+      "es-ES",
+      "Practica la generosidad. Toma pan"
+    ],
+    [
+      21,
+      "es-ES",
+      "Para leer el artículo toma luz"
+    ],
+    [
+      22,
+      "es-ES",
+      "Recoge el mensaje"
+    ]
+  ],
+  "done": true,
+  "awarded": 23,
+  "shots": 229
+}

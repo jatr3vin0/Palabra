@@ -1,0 +1,507 @@
+[
+  {
+    "word": "terminar",
+    "prompt": "Para terminar el embarcadero lleva la llave cuadrada al cierre alto del muelle.",
+    "correction": "Elige la llave cuadrada y sube el escalón.",
+    "actions": [
+      {
+        "art": "squareKey",
+        "move": "press",
+        "recovery": "terminar · Derecha →"
+      },
+      {
+        "art": "stairs",
+        "move": "jump",
+        "recovery": "terminar · ← Izquierda"
+      },
+      {
+        "art": "lock",
+        "move": "deliver",
+        "recovery": "terminar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "arrowKey"
+    ]
+  },
+  {
+    "word": "la prudencia",
+    "prompt": "Practica la prudencia. Espera en el muelle de la palmera hasta el ocaso.",
+    "correction": "Busca la palmera y no el pino.",
+    "actions": [
+      {
+        "art": "palm",
+        "move": "press",
+        "recovery": "la prudencia · ← Izquierda"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "la prudencia · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "pine"
+    ]
+  },
+  {
+    "word": "enviar",
+    "prompt": "Para enviar noticias a la otra orilla lleva la carta a la paloma del tercer muelle.",
+    "correction": "El cuervo no cruza el río.",
+    "actions": [
+      {
+        "art": "mail",
+        "move": "press",
+        "recovery": "enviar · Derecha →"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "enviar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "crow"
+    ]
+  },
+  {
+    "word": "tener paciencia",
+    "prompt": "Hay que tener paciencia. Espera al verde para embarcar en la balsa.",
+    "correction": "Elige la balsa de madera.",
+    "actions": [
+      {
+        "art": "signal",
+        "move": "green",
+        "recovery": "tener paciencia · ← Izquierda"
+      },
+      {
+        "art": "raft",
+        "move": "press",
+        "recovery": "tener paciencia · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "crate"
+    ]
+  },
+  {
+    "word": "mover",
+    "prompt": "Para mover la compuerta empuja la caja hasta el botón del centro.",
+    "correction": "No dejes la caja en la orilla.",
+    "actions": [
+      {
+        "art": "crate",
+        "move": "press",
+        "recovery": "mover · ← Izquierda"
+      },
+      {
+        "art": "pad",
+        "move": "pushEnd",
+        "recovery": "mover · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "morir",
+    "prompt": "Evita que la luz llegue a morir. Huye de la ola y salta hasta el farol.",
+    "correction": "Busca el fuego sobre la roca.",
+    "actions": [
+      {
+        "art": "storm",
+        "move": "touch",
+        "recovery": "morir · Derecha →"
+      },
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "morir · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "morir · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "minuto",
+    "prompt": "Tómate un minuto de descanso. Frena junto al reloj y espera la puesta del sol.",
+    "correction": "Busca el reloj sobre la roca.",
+    "actions": [
+      {
+        "art": "clock",
+        "move": "press",
+        "recovery": "minuto · ← Izquierda"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "minuto · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "bell"
+    ]
+  },
+  {
+    "word": "la renuncia",
+    "prompt": "Tras la renuncia al tesoro libera los dos globos que sostienen a tus amigos.",
+    "correction": "Deja el cofre y ayuda al primero.",
+    "actions": [
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "la renuncia · Derecha →"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "la renuncia · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "chest"
+    ]
+  },
+  {
+    "word": "hacer caso",
+    "prompt": "Debes hacer caso al guía. Sube por la cuerda de la izquierda hasta el arco azul.",
+    "correction": "Usa la cuerda occidental.",
+    "actions": [
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "hacer caso · ← Izquierda"
+      },
+      {
+        "art": "arch",
+        "move": "press",
+        "recovery": "hacer caso · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "chain"
+    ]
+  },
+  {
+    "word": "la aflicción",
+    "prompt": "Alivia la aflicción del enfermo. Lleva el frasco por las piedras hasta la clínica.",
+    "correction": "No confundas la medicina con el aceite.",
+    "actions": [
+      {
+        "art": "medicine",
+        "move": "press",
+        "recovery": "la aflicción · Derecha →"
+      },
+      {
+        "art": "rock",
+        "move": "jump",
+        "recovery": "la aflicción · ← Izquierda"
+      },
+      {
+        "art": "hospital",
+        "move": "deliver",
+        "recovery": "la aflicción · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "oil"
+    ]
+  },
+  {
+    "word": "el salmo",
+    "prompt": "Guía la luciérnaga al farol de la isla y abre el libro del salmo.",
+    "correction": "La mariposa no alumbra la página.",
+    "actions": [
+      {
+        "art": "firefly",
+        "move": "press",
+        "recovery": "el salmo · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "el salmo · ← Izquierda"
+      },
+      {
+        "art": "book",
+        "move": "touch",
+        "recovery": "el salmo · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "butterfly"
+    ]
+  },
+  {
+    "word": "esclarecer",
+    "prompt": "Para esclarecer la ruta enciende la lámpara y sube por el peldaño oculto.",
+    "correction": "La lámpara está en la derecha.",
+    "actions": [
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "esclarecer · Derecha →"
+      },
+      {
+        "art": "steps",
+        "move": "jump",
+        "recovery": "esclarecer · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "moon"
+    ]
+  },
+  {
+    "word": "sopesar",
+    "prompt": "Hay que sopesar la carga. Desliza la pesa al centro de la balsa hasta hundir la placa.",
+    "correction": "Mantén el bloque frente a ti.",
+    "actions": [
+      {
+        "art": "statue",
+        "move": "press",
+        "recovery": "sopesar · ← Izquierda"
+      },
+      {
+        "art": "pad",
+        "move": "pushEnd",
+        "recovery": "sopesar · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "crear",
+    "prompt": "Para crear un paso vivo planta una semilla y rebota en la flor flotante.",
+    "correction": "Planta en el barro y no en la roca.",
+    "actions": [
+      {
+        "art": "seed",
+        "move": "press",
+        "recovery": "crear · ← Izquierda"
+      },
+      {
+        "art": "mud",
+        "move": "deliver",
+        "recovery": "crear · ← Izquierda"
+      },
+      {
+        "art": "flower",
+        "move": "jump",
+        "recovery": "crear · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "rock"
+    ]
+  },
+  {
+    "word": "persistir",
+    "prompt": "Debes persistir. Salta del resorte al segundo islote y toca la señal.",
+    "correction": "Usa el impulso del resorte.",
+    "actions": [
+      {
+        "art": "spring",
+        "move": "jump",
+        "recovery": "persistir · Derecha →"
+      },
+      {
+        "art": "island",
+        "move": "touch",
+        "recovery": "persistir · ← Izquierda"
+      },
+      {
+        "art": "sign",
+        "move": "press",
+        "recovery": "persistir · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "stump"
+    ]
+  },
+  {
+    "word": "ahondar",
+    "prompt": "Para ahondar el canal recoge la piedra y lánzala contra la barrera de ramas.",
+    "correction": "Lanza desde la marca del canal.",
+    "actions": [
+      {
+        "art": "stone",
+        "move": "press",
+        "recovery": "ahondar · ← Izquierda"
+      },
+      {
+        "art": "branch",
+        "move": "toss",
+        "recovery": "ahondar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "leaves"
+    ]
+  },
+  {
+    "word": "la mesura",
+    "prompt": "Practica la mesura al cruzar. Detente ante la luz roja y sigue en verde hacia la roca grande.",
+    "correction": "Espera en la balsa ancha.",
+    "actions": [
+      {
+        "art": "raft",
+        "move": "press",
+        "recovery": "la mesura · Derecha →"
+      },
+      {
+        "art": "signal",
+        "move": "green",
+        "recovery": "la mesura · ← Izquierda"
+      },
+      {
+        "art": "rock",
+        "move": "touch",
+        "recovery": "la mesura · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la mansedumbre",
+    "prompt": "Demuestra la mansedumbre al ayudar al pasajero herido. Mantén la venda sobre su brazo.",
+    "correction": "Busca el vendaje limpio.",
+    "actions": [
+      {
+        "art": "bandage",
+        "move": "press",
+        "recovery": "la mansedumbre · ← Izquierda"
+      },
+      {
+        "art": "injured",
+        "move": "heal",
+        "recovery": "la mansedumbre · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "linen"
+    ]
+  },
+  {
+    "word": "siglo",
+    "prompt": "La espera parece un siglo. Descansa a la sombra del árbol hasta el atardecer.",
+    "correction": "La balsa del centro no tiene sombra.",
+    "actions": [
+      {
+        "art": "pine",
+        "move": "press",
+        "recovery": "siglo · Derecha →"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "siglo · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "raft"
+    ]
+  },
+  {
+    "word": "el desasosiego",
+    "prompt": "Escapa del desasosiego de la tormenta. Salta desde la roca firme y llega a tierra.",
+    "correction": "Alcanza la roca antes de saltar.",
+    "actions": [
+      {
+        "art": "storm",
+        "move": "touch",
+        "recovery": "el desasosiego · ← Izquierda"
+      },
+      {
+        "art": "rock",
+        "move": "jump",
+        "recovery": "el desasosiego · ← Izquierda"
+      },
+      {
+        "art": "sand",
+        "move": "touch",
+        "recovery": "el desasosiego · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la avaricia",
+    "prompt": "Evita la avaricia. Reúne cinco monedas con el imán y dónalas al peregrino.",
+    "correction": "No abras el cofre.",
+    "actions": [
+      {
+        "art": "magnet",
+        "move": "press",
+        "recovery": "la avaricia · Derecha →"
+      },
+      {
+        "art": "coin",
+        "move": "touch",
+        "recovery": "la avaricia · ← Izquierda"
+      },
+      {
+        "art": "neighbor",
+        "move": "press",
+        "recovery": "la avaricia · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "chest"
+    ]
+  },
+  {
+    "word": "página",
+    "prompt": "Recupera la página perdida, salta a la repisa y sella el libro en la torre.",
+    "correction": "Usa la hoja de papel.",
+    "actions": [
+      {
+        "art": "paper",
+        "move": "press",
+        "recovery": "página · ← Izquierda"
+      },
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "página · ← Izquierda"
+      },
+      {
+        "art": "stamp",
+        "move": "deliver",
+        "recovery": "página · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "leaves"
+    ]
+  },
+  {
+    "word": "noticia",
+    "prompt": "Envía la noticia de tu llegada con la paloma y enciende el farol de la orilla.",
+    "correction": "Elige la paloma blanca.",
+    "actions": [
+      {
+        "art": "mail",
+        "move": "press",
+        "recovery": "noticia · Derecha →"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "noticia · Derecha →"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "noticia · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "crow"
+    ]
+  }
+]

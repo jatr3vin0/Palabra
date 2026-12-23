@@ -1,0 +1,103 @@
+{
+  "game": 34,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 2.6583333333333266,
+        "room": 0,
+        "x": 4.99,
+        "y": 0,
+        "tip": "Gira el espejo para abrir el sello.",
+        "msg": "Guardián · Vio la lámpara"
+      }
+    },
+    "actions": 319
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 2.858333333333326,
+        "room": 0,
+        "x": 4.99,
+        "y": 0,
+        "tip": "Gira el espejo para abrir el sello.",
+        "msg": "Guardián · Vio la lámpara"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 2.6583333333333266,
+        "room": 0,
+        "x": 5.720000000000001,
+        "y": 0,
+        "tip": "Gira el espejo para abrir el sello.",
+        "msg": "Guardián · Vio la lámpara"
+      }
+    },
+    "actions": 319
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 2.6583333333333266,
+        "room": 0,
+        "x": 5.720000000000001,
+        "y": 0,
+        "tip": "Gira el espejo para abrir el sello.",
+        "msg": "Guardián · Vio la lámpara"
+      }
+    },
+    "actions": 319
+  },
+  "restart": true,
+  "passed": true
+}

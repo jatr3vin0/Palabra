@@ -1,0 +1,940 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "aire",
+      "art": "gust",
+      "voice": "★ +6 · aire · 1/24 Recto · Salta al aire fresco\nair",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Salta al aire fresco"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "aire",
+      "art": "rail",
+      "voice": "★ +6 · aire · 1/24 Recto · Aterriza en la vía\nair",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Salta al aire fresco"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "compartir",
+      "art": "bread",
+      "voice": "compartir · 2/24 Recto · Pan para compartir · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Pan para compartir · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "compartir",
+      "art": "child",
+      "voice": "compartir · 2/24 Recto · Da pan al niño",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Pan para compartir · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "compartir",
+      "art": "guard",
+      "voice": "compartir · 2/24 Recto · Comparte con el guardia",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Pan para compartir · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "el desayuno",
+      "art": "egg",
+      "voice": "el desayuno · 3/24 Recto · Come el huevo del desayuno · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Come el huevo del desayuno · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "el desayuno",
+      "art": "crate",
+      "voice": "el desayuno · 3/24 Recto · Rompe la caja",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Come el huevo del desayuno · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "el desayuno",
+      "art": "stack",
+      "voice": "el desayuno · 3/24 Recto · Rompe la pila",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Come el huevo del desayuno · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "la cuenta",
+      "art": "magnet",
+      "voice": "la cuenta · 4/24 Recto · La cuenta es cinco. Imán · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "La cuenta es cinco. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "la cuenta",
+      "art": "coin",
+      "voice": "la cuenta · 4/24 Recto · Recoge cinco monedas",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "La cuenta es cinco. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "la cuenta",
+      "art": "#5",
+      "voice": "la cuenta · 4/24 Recto · Paga cinco · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "La cuenta es cinco. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "hermoso",
+      "art": "crystal",
+      "voice": "★ +6 · hermoso · 5/24 Recto · Toma el hermoso cristal · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Toma el hermoso cristal · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "hermoso",
+      "art": "thorn",
+      "voice": "★ +6 · hermoso · 5/24 Recto · Cruza las espinas",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Toma el hermoso cristal · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "tranquilo",
+      "art": "chair",
+      "voice": "tranquilo · 6/24 Recto · Siéntate tranquilo · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Siéntate tranquilo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "tranquilo",
+      "art": "sunset",
+      "voice": "tranquilo · 6/24 Recto · Ve al atardecer",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Siéntate tranquilo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "tonto",
+      "art": "wagon",
+      "voice": "tonto · 7/24 Recto · No seas tonto. Huye del carro",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "No seas tonto. Huye del carro"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "tonto",
+      "art": "crate",
+      "voice": "tonto · 7/24 Recto · Salta las cajas",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "No seas tonto. Huye del carro"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "tonto",
+      "art": "flag",
+      "voice": "tonto · 7/24 Recto · Cruza la bandera",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "No seas tonto. Huye del carro"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "la bondad",
+      "art": "bread",
+      "voice": "la bondad · 8/24 Recto · Muestra bondad. Toma el pan · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "la bondad. Muestra bondad. Toma el pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "la bondad",
+      "art": "helm",
+      "voice": "la bondad · 8/24 Recto · Da pan al minero",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "la bondad. Muestra bondad. Toma el pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "la bondad",
+      "art": "neighbor",
+      "voice": "la bondad · 8/24 Recto · Comparte con el vecino",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "la bondad. Muestra bondad. Toma el pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "débil",
+      "art": "seed",
+      "voice": "débil · 9/24 Recto · Techo débil. Toma la semilla · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Techo débil. Toma la semilla · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "débil",
+      "art": "branch",
+      "voice": "débil · 9/24 Recto · Pasa bajo la rama",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Techo débil. Toma la semilla · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "débil",
+      "art": "arch",
+      "voice": "débil · 9/24 Recto · Cruza el arco",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Techo débil. Toma la semilla · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "calor",
+      "art": "sunGate",
+      "voice": "★ +6 · calor · 10/24 Recto · Busca calor en el sol",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Busca calor en el sol"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "calor",
+      "art": "ice",
+      "voice": "★ +6 · calor · 10/24 Recto · Derrite el hielo · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Busca calor en el sol"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "la sopa",
+      "art": "soup",
+      "voice": "la sopa · 11/24 Recto · Toma la sopa · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la sopa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "la sopa",
+      "art": "crate",
+      "voice": "la sopa · 11/24 Recto · Rompe el cajón",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la sopa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "la ropa",
+      "art": "shirt",
+      "voice": "la ropa · 12/24 Recto · Elige la ropa de trabajo · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Elige la ropa de trabajo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "la ropa",
+      "art": "fire",
+      "voice": "la ropa · 12/24 Recto · Cruza el fuego",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Elige la ropa de trabajo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "feliz",
+      "art": "gift",
+      "voice": "feliz · 13/24 Recto · Haz feliz al niño. Regalo · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Haz feliz al niño. Regalo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "feliz",
+      "art": "boards",
+      "voice": "feliz · 13/24 Recto · Salta las tablas",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Haz feliz al niño. Regalo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "feliz",
+      "art": "hospital",
+      "voice": "feliz · 13/24 Recto · Entrégalo en la clínica",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Haz feliz al niño. Regalo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "gastar",
+      "art": "#2",
+      "voice": "gastar · 14/24 Recto · Vas a gastar dos. Elige dos · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Vas a gastar dos. Elige dos · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "gastar",
+      "art": "rail",
+      "voice": "gastar · 14/24 Recto · Salta la vía",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Vas a gastar dos. Elige dos · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "gastar",
+      "art": "rail",
+      "voice": "gastar · 14/24 Recto · Salta la segunda",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Vas a gastar dos. Elige dos · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "la oferta",
+      "art": "magnet",
+      "voice": "★ +6 · la oferta · 15/24 Recto · La oferta de plata. Imán · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "La oferta de plata. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "la oferta",
+      "art": "coin",
+      "voice": "★ +6 · la oferta · 15/24 Recto · Recoge cinco monedas",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "La oferta de plata. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "el futuro",
+      "art": "signal",
+      "voice": "el futuro · 16/24 Elige el futuro. Centro paseo, derecha carrera",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Elige el futuro. Centro paseo, derecha carrera"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "el futuro",
+      "art": "gate",
+      "voice": "el futuro · 16/24 Recto · Pasa la puerta",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Elige el futuro. Centro paseo, derecha carrera"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "esperar",
+      "art": "clock",
+      "voice": "esperar · 17/24 Recto · Para esperar usa el reloj · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Para esperar usa el reloj · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "esperar",
+      "art": "sunset",
+      "voice": "esperar · 17/24 Recto · Ve al atardecer",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Para esperar usa el reloj · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "el enojo",
+      "art": "dragon",
+      "voice": "el enojo · 18/24 Recto · Huye del enojo del dragón",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Huye del enojo del dragón"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "el enojo",
+      "art": "stack",
+      "voice": "el enojo · 18/24 Recto · Salta las cajas",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Huye del enojo del dragón"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "el enojo",
+      "art": "lamp",
+      "voice": "el enojo · 18/24 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Huye del enojo del dragón"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "fácil",
+      "art": "spring",
+      "voice": "fácil · 19/24 Recto · Ruta fácil. Salta al resorte",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Ruta fácil. Salta al resorte"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "fácil",
+      "art": "pool",
+      "voice": "fácil · 19/24 Recto · Cruza el agua",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Ruta fácil. Salta al resorte"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "fácil",
+      "art": "flag",
+      "voice": "fácil · 19/24 Recto · Ve a la bandera",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Ruta fácil. Salta al resorte"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "perdonar",
+      "art": "bread",
+      "voice": "★ +6 · perdonar · 20/24 Recto · Para perdonar toma el pan · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Para perdonar toma el pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "perdonar",
+      "art": "guard",
+      "voice": "★ +6 · perdonar · 20/24 Recto · Dáselo al guardia",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Para perdonar toma el pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "perdonar",
+      "art": "neighbor",
+      "voice": "★ +6 · perdonar · 20/24 Recto · Comparte con el vecino",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Para perdonar toma el pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "creer",
+      "art": "lamp",
+      "voice": "creer · 21/24 Recto · Vuelve a creer. Luz · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Vuelve a creer. Luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "creer",
+      "art": "thorn",
+      "voice": "creer · 21/24 Recto · Cruza las espinas",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Vuelve a creer. Luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "creer",
+      "art": "lift",
+      "voice": "creer · 21/24 Recto · Sube en ascensor · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Vuelve a creer. Luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "largo",
+      "art": "stone",
+      "voice": "largo · 22/24 Recto · Paso largo. Salta a la piedra",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Paso largo. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "largo",
+      "art": "rock",
+      "voice": "largo · 22/24 Recto · Salta a la roca",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Paso largo. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "largo",
+      "art": "stone",
+      "voice": "largo · 22/24 Recto · Última piedra. Salta",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Paso largo. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "seguramente",
+      "art": "mail",
+      "voice": "seguramente · 23/24 Recto · Seguramente espera correo. Carta · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Seguramente espera correo. Carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "seguramente",
+      "art": "dove",
+      "voice": "seguramente · 23/24 Recto · Dásela a la paloma",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Seguramente espera correo. Carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "además",
+      "art": "firefly",
+      "voice": "además · 24/24 Recto · Además del farol toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Además del farol toma la luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "además",
+      "art": "darkLamp",
+      "voice": "además · 24/24 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Además del farol toma la luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "además",
+      "art": "gate",
+      "voice": "además · 24/24 Recto · Cruza la puerta",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Además del farol toma la luciérnaga · Acción"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Salta al aire fresco"
+    ],
+    [
+      1,
+      "es-ES",
+      "Pan para compartir · Acción"
+    ],
+    [
+      2,
+      "es-ES",
+      "Come el huevo del desayuno · Acción"
+    ],
+    [
+      3,
+      "es-ES",
+      "La cuenta es cinco. Imán · Acción"
+    ],
+    [
+      4,
+      "es-ES",
+      "Toma el hermoso cristal · Acción"
+    ],
+    [
+      5,
+      "es-ES",
+      "Siéntate tranquilo · Acción"
+    ],
+    [
+      6,
+      "es-ES",
+      "No seas tonto. Huye del carro"
+    ],
+    [
+      7,
+      "es-ES",
+      "la bondad. Muestra bondad. Toma el pan · Acción"
+    ],
+    [
+      8,
+      "es-ES",
+      "Techo débil. Toma la semilla · Acción"
+    ],
+    [
+      9,
+      "es-ES",
+      "Busca calor en el sol"
+    ],
+    [
+      10,
+      "es-ES",
+      "Toma la sopa · Acción"
+    ],
+    [
+      11,
+      "es-ES",
+      "Elige la ropa de trabajo · Acción"
+    ],
+    [
+      12,
+      "es-ES",
+      "Haz feliz al niño. Regalo · Acción"
+    ],
+    [
+      13,
+      "es-ES",
+      "Vas a gastar dos. Elige dos · Acción"
+    ],
+    [
+      14,
+      "es-ES",
+      "La oferta de plata. Imán · Acción"
+    ],
+    [
+      15,
+      "es-ES",
+      "Treinta monedas. ¡Una vida más!"
+    ],
+    [
+      15,
+      "es-ES",
+      "Elige el futuro. Centro paseo, derecha carrera"
+    ],
+    [
+      16,
+      "es-ES",
+      "Para esperar usa el reloj · Acción"
+    ],
+    [
+      17,
+      "es-ES",
+      "Huye del enojo del dragón"
+    ],
+    [
+      18,
+      "es-ES",
+      "Ruta fácil. Salta al resorte"
+    ],
+    [
+      19,
+      "es-ES",
+      "Para perdonar toma el pan · Acción"
+    ],
+    [
+      20,
+      "es-ES",
+      "Vuelve a creer. Luz · Acción"
+    ],
+    [
+      21,
+      "es-ES",
+      "Paso largo. Salta a la piedra"
+    ],
+    [
+      22,
+      "es-ES",
+      "Seguramente espera correo. Carta · Acción"
+    ],
+    [
+      23,
+      "es-ES",
+      "Además del farol toma la luciérnaga · Acción"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 235
+}

@@ -1,0 +1,531 @@
+[
+  {
+    "word": "la herida",
+    "prompt": "Cubre la herida con la venda y mantén Acción para curarla.",
+    "correction": "No pongas sal en la herida.",
+    "actions": [
+      {
+        "art": "bandage",
+        "move": "press",
+        "recovery": "la herida · ← Izquierda"
+      },
+      {
+        "art": "injured",
+        "move": "heal",
+        "recovery": "la herida · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "salt"
+    ]
+  },
+  {
+    "word": "el almuerzo",
+    "prompt": "Recoge el almuerzo en la mesa y rompe el cajón de agua.",
+    "correction": "Elige la comida preparada.",
+    "actions": [
+      {
+        "art": "meal",
+        "move": "press",
+        "recovery": "el almuerzo · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "smash",
+        "recovery": "el almuerzo · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "pan"
+    ]
+  },
+  {
+    "word": "la camisa",
+    "prompt": "Elige la camisa azul para cruzar la primera ráfaga.",
+    "correction": "El abrigo rojo pesa más.",
+    "actions": [
+      {
+        "art": "shirt",
+        "move": "press",
+        "recovery": "la camisa · ← Izquierda"
+      },
+      {
+        "art": "gust",
+        "move": "shield",
+        "recovery": "la camisa · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "coat"
+    ]
+  },
+  {
+    "word": "tener sed",
+    "prompt": "Al tener sed bebe agua para recuperar fuerzas y romper las cajas.",
+    "correction": "La sal aumenta la sed.",
+    "actions": [
+      {
+        "art": "water",
+        "move": "press",
+        "recovery": "tener sed · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "smash",
+        "recovery": "tener sed · ← Izquierda"
+      },
+      {
+        "art": "stack",
+        "move": "smash",
+        "recovery": "tener sed · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "salt"
+    ]
+  },
+  {
+    "word": "el sombrero",
+    "prompt": "Atrapa el sombrero que vuela y protégete del sol.",
+    "correction": "La bota no cubre la cabeza.",
+    "actions": [
+      {
+        "art": "hat",
+        "move": "press",
+        "recovery": "el sombrero · ← Izquierda"
+      },
+      {
+        "art": "sunrise",
+        "move": "shield",
+        "recovery": "el sombrero · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "boot"
+    ]
+  },
+  {
+    "word": "necio",
+    "prompt": "El gigante necio te persigue. Deslízate y salta el saco de sal.",
+    "correction": "Evita la carga y llega al refugio.",
+    "actions": [
+      {
+        "art": "maul",
+        "move": "touch",
+        "recovery": "necio · Derecha →"
+      },
+      {
+        "art": "sack",
+        "move": "jump",
+        "recovery": "necio · ← Izquierda"
+      },
+      {
+        "art": "arch",
+        "move": "door",
+        "recovery": "necio · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "pensar",
+    "prompt": "Para pensar en la respuesta frena junto al libro. Entrega la nota a la paloma.",
+    "correction": "La abeja no lleva mensajes.",
+    "actions": [
+      {
+        "art": "book",
+        "move": "press",
+        "recovery": "pensar · ← Izquierda"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "pensar · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "bee"
+    ]
+  },
+  {
+    "word": "el vino",
+    "prompt": "Protege el vino de la bodega. Come uvas para romper la caja y guardar la botella.",
+    "correction": "Busca las uvas de la vid.",
+    "actions": [
+      {
+        "art": "grape",
+        "move": "press",
+        "recovery": "el vino · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "smash",
+        "recovery": "el vino · ← Izquierda"
+      },
+      {
+        "art": "bottle",
+        "move": "press",
+        "recovery": "el vino · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "apple"
+    ]
+  },
+  {
+    "word": "probarse",
+    "prompt": "Para probarse las botas hay que pisar el cuero. Cruza la sal afilada.",
+    "correction": "Elige las botas del puesto.",
+    "actions": [
+      {
+        "art": "boot",
+        "move": "press",
+        "recovery": "probarse · ← Izquierda"
+      },
+      {
+        "art": "thorn",
+        "move": "shield",
+        "recovery": "probarse · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "hat"
+    ]
+  },
+  {
+    "word": "la fuerza",
+    "prompt": "Usa la fuerza para empujar el bloque central hasta la placa.",
+    "correction": "Conserva el centro detrás del bloque.",
+    "actions": [
+      {
+        "art": "crate",
+        "move": "press",
+        "recovery": "la fuerza · ← Izquierda"
+      },
+      {
+        "art": "pad",
+        "move": "pushEnd",
+        "recovery": "la fuerza · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la bendición",
+    "prompt": "Lleva la bendición escrita hasta la clínica sobre la abertura.",
+    "correction": "Recoge el mensaje y salta la grieta.",
+    "actions": [
+      {
+        "art": "paper",
+        "move": "press",
+        "recovery": "la bendición · Derecha →"
+      },
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "la bendición · ← Izquierda"
+      },
+      {
+        "art": "hospital",
+        "move": "deliver",
+        "recovery": "la bendición · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "rock"
+    ]
+  },
+  {
+    "word": "ahorrar",
+    "prompt": "Para ahorrar recoge cinco monedas con el imán y deposítalas en el cofre.",
+    "correction": "No busques la llave.",
+    "actions": [
+      {
+        "art": "magnet",
+        "move": "press",
+        "recovery": "ahorrar · ← Izquierda"
+      },
+      {
+        "art": "coin",
+        "move": "touch",
+        "recovery": "ahorrar · ← Izquierda"
+      },
+      {
+        "art": "chest",
+        "move": "press",
+        "recovery": "ahorrar · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "key"
+    ]
+  },
+  {
+    "word": "probar",
+    "prompt": "Puedes probar el queso del pastor. Rompe el cajón para compartirlo.",
+    "correction": "El jabón no se come.",
+    "actions": [
+      {
+        "art": "cheese",
+        "move": "press",
+        "recovery": "probar · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "smash",
+        "recovery": "probar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "soap"
+    ]
+  },
+  {
+    "word": "el manto",
+    "prompt": "Sujeta el manto y pasa por el viento entre las dos rocas.",
+    "correction": "La camisa no llega a cubrirte.",
+    "actions": [
+      {
+        "art": "cloak",
+        "move": "press",
+        "recovery": "el manto · ← Izquierda"
+      },
+      {
+        "art": "gust",
+        "move": "shield",
+        "recovery": "el manto · ← Izquierda"
+      },
+      {
+        "art": "rock",
+        "move": "touch",
+        "recovery": "el manto · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "shirt"
+    ]
+  },
+  {
+    "word": "el pasado",
+    "prompt": "El pasado está en el libro. Léelo a la sombra hasta el ocaso.",
+    "correction": "La hoja nueva está vacía.",
+    "actions": [
+      {
+        "art": "book",
+        "move": "press",
+        "recovery": "el pasado · Derecha →"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "el pasado · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "paper"
+    ]
+  },
+  {
+    "word": "prometer",
+    "prompt": "Después de prometer ayuda busca agua y mantén Acción junto al herido.",
+    "correction": "Evita el agua salada.",
+    "actions": [
+      {
+        "art": "fountain",
+        "move": "press",
+        "recovery": "prometer · ← Izquierda"
+      },
+      {
+        "art": "injured",
+        "move": "heal",
+        "recovery": "prometer · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "salt"
+    ]
+  },
+  {
+    "word": "la promesa",
+    "prompt": "Cumple la promesa de llevar pan a los dos vigías del anillo.",
+    "correction": "Elige la hogaza sin cortar.",
+    "actions": [
+      {
+        "art": "bread",
+        "move": "press",
+        "recovery": "la promesa · Derecha →"
+      },
+      {
+        "art": "guard",
+        "move": "deliver",
+        "recovery": "la promesa · ← Izquierda"
+      },
+      {
+        "art": "neighbor",
+        "move": "deliver",
+        "recovery": "la promesa · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "cheese"
+    ]
+  },
+  {
+    "word": "sabroso",
+    "prompt": "El pastel sabroso te da fuerza. Rompe la caja en la curva.",
+    "correction": "No tomes harina cruda.",
+    "actions": [
+      {
+        "art": "cake",
+        "move": "press",
+        "recovery": "sabroso · ← Izquierda"
+      },
+      {
+        "art": "crate",
+        "move": "smash",
+        "recovery": "sabroso · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "sack"
+    ]
+  },
+  {
+    "word": "la paz",
+    "prompt": "Sigue la paloma de la paz y libera los dos globos.",
+    "correction": "El cuervo no trae paz.",
+    "actions": [
+      {
+        "art": "dove",
+        "move": "touch",
+        "recovery": "la paz · Derecha →"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "la paz · ← Izquierda"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "la paz · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "crow"
+    ]
+  },
+  {
+    "word": "valiente",
+    "prompt": "Sé valiente. Recoge el escudo y cruza la última ráfaga.",
+    "correction": "Busca la estrella del escudo.",
+    "actions": [
+      {
+        "art": "shield",
+        "move": "press",
+        "recovery": "valiente · ← Izquierda"
+      },
+      {
+        "art": "gust",
+        "move": "shield",
+        "recovery": "valiente · ← Izquierda"
+      },
+      {
+        "art": "arch",
+        "move": "jump",
+        "recovery": "valiente · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "bag"
+    ]
+  },
+  {
+    "word": "temer",
+    "prompt": "No hay que temer a la roca. Salta el cargamento y alcanza el pilar.",
+    "correction": "Busca la salida firme.",
+    "actions": [
+      {
+        "art": "boulder",
+        "move": "touch",
+        "recovery": "temer · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "jump",
+        "recovery": "temer · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "temer · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "equivocarse",
+    "prompt": "Para no equivocarse guía la luz al farol del oeste.",
+    "correction": "Busca la luciérnaga y gira a la izquierda.",
+    "actions": [
+      {
+        "art": "firefly",
+        "move": "press",
+        "recovery": "equivocarse · ← Izquierda"
+      },
+      {
+        "art": "darkLamp",
+        "move": "press",
+        "recovery": "equivocarse · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "darkLamp"
+    ]
+  },
+  {
+    "word": "sin embargo",
+    "prompt": "El viento borró la nota. Sin embargo queda otra. Recógela y séllala en la torre.",
+    "correction": "Busca el papel junto al pilar.",
+    "actions": [
+      {
+        "art": "paper",
+        "move": "press",
+        "recovery": "sin embargo · Derecha →"
+      },
+      {
+        "art": "stamp",
+        "move": "press",
+        "recovery": "sin embargo · ← Izquierda"
+      },
+      {
+        "art": "castle",
+        "move": "deliver",
+        "recovery": "sin embargo · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "book"
+    ]
+  },
+  {
+    "word": "aunque",
+    "prompt": "Aunque sople el viento entrega el mensaje al ave blanca.",
+    "correction": "Evita el pájaro negro.",
+    "actions": [
+      {
+        "art": "mail",
+        "move": "press",
+        "recovery": "aunque · ← Izquierda"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "aunque · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "crow"
+    ]
+  }
+]

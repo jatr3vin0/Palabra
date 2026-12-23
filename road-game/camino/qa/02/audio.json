@@ -1,0 +1,202 @@
+[
+  {
+    "target": "pan",
+    "text": "Recoge el pan",
+    "lang": "es-ES",
+    "request": 1797559098855,
+    "start": 1797559098977,
+    "end": 1797559100523
+  },
+  {
+    "target": "árbol",
+    "text": "Riega el árbol · Acción",
+    "lang": "es-ES",
+    "request": 1797559100933,
+    "start": 1797559101028,
+    "end": 1797559103878
+  },
+  {
+    "target": "oveja",
+    "text": "Guía a la oveja",
+    "lang": "es-ES",
+    "request": 1797559104281,
+    "start": 1797559104344,
+    "end": 1797559105728
+  },
+  {
+    "target": "blanco",
+    "text": "Salta a la vela de color blanco",
+    "lang": "es-ES",
+    "request": 1797559106124,
+    "start": 1797559106181,
+    "end": 1797559108664
+  },
+  {
+    "target": "planta",
+    "text": "Saca la planta · Acción",
+    "lang": "es-ES",
+    "request": 1797559109058,
+    "start": 1797559109130,
+    "end": 1797559112016
+  },
+  {
+    "target": "queso",
+    "text": "Salta por el queso",
+    "lang": "es-ES",
+    "request": 1797559112407,
+    "start": 1797559112492,
+    "end": 1797559114160
+  },
+  {
+    "target": "bosque",
+    "text": "Cruza el bosque",
+    "lang": "es-ES",
+    "request": 1797559114556,
+    "start": 1797559114652,
+    "end": 1797559116136
+  },
+  {
+    "target": "buenos días",
+    "text": "Salta y di buenos días",
+    "lang": "es-ES",
+    "request": 1797559116526,
+    "start": 1797559116579,
+    "end": 1797559118712
+  },
+  {
+    "target": "hasta luego",
+    "text": "Di hasta luego · Acción",
+    "lang": "es-ES",
+    "request": 1797559119111,
+    "start": 1797559119162,
+    "end": 1797559121891
+  },
+  {
+    "target": "mesa",
+    "text": "Recoge pan para la mesa",
+    "lang": "es-ES",
+    "request": 1797559122302,
+    "start": 1797559122384,
+    "end": 1797559124468
+  },
+  {
+    "target": "puerta",
+    "text": "Abre la puerta · Acción",
+    "lang": "es-ES",
+    "request": 1797559124858,
+    "start": 1797559124925,
+    "end": 1797559127730
+  },
+  {
+    "target": "cesta",
+    "text": "Bucea por la cesta",
+    "lang": "es-ES",
+    "request": 1797559128125,
+    "start": 1797559128180,
+    "end": 1797559129857
+  },
+  {
+    "target": "fruta",
+    "text": "Salta por la fruta",
+    "lang": "es-ES",
+    "request": 1797559130256,
+    "start": 1797559130304,
+    "end": 1797559131904
+  },
+  {
+    "target": "hielo",
+    "text": "Toca el hielo",
+    "lang": "es-ES",
+    "request": 1797559132314,
+    "start": 1797559132365,
+    "end": 1797559133699
+  },
+  {
+    "target": "sur",
+    "text": "Ve al sur por la S",
+    "lang": "es-ES",
+    "request": 1797559134100,
+    "start": 1797559134155,
+    "end": 1797559135842
+  },
+  {
+    "target": "cueva",
+    "text": "Bucea en la cueva",
+    "lang": "es-ES",
+    "request": 1797559136240,
+    "start": 1797559136295,
+    "end": 1797559137876
+  },
+  {
+    "target": "negro",
+    "text": "Pisa el tinte negro",
+    "lang": "es-ES",
+    "request": 1797559138282,
+    "start": 1797559138339,
+    "end": 1797559140084
+  },
+  {
+    "target": "caballo",
+    "text": "Salta al caballo",
+    "lang": "es-ES",
+    "request": 1797559140485,
+    "start": 1797559140545,
+    "end": 1797559142152
+  },
+  {
+    "target": "pájaro",
+    "text": "Rescata al pájaro · Acción",
+    "lang": "es-ES",
+    "request": 1797559142544,
+    "start": 1797559142594,
+    "end": 1797559145623
+  },
+  {
+    "target": "flor",
+    "text": "Saca la semilla de flor · Acción",
+    "lang": "es-ES",
+    "request": 1797559146026,
+    "start": 1797559146086,
+    "end": 1797559149487
+  },
+  {
+    "target": "playa",
+    "text": "Ve a la playa",
+    "lang": "es-ES",
+    "request": 1797559149898,
+    "start": 1797559149959,
+    "end": 1797559151275
+  },
+  {
+    "target": "montaña",
+    "text": "Salta a la montaña",
+    "lang": "es-ES",
+    "request": 1797559151676,
+    "start": 1797559151734,
+    "end": 1797559153367
+  },
+  {
+    "target": "el mosquito",
+    "text": "Salta para espantar el mosquito",
+    "lang": "es-ES",
+    "request": 1797559153761,
+    "start": 1797559153817,
+    "end": 1797559156222
+  },
+  {
+    "target": "tren",
+    "text": "Llama al tren · Acción",
+    "lang": "es-ES",
+    "request": 1797559156620,
+    "start": 1797559156665,
+    "end": 1797559159252
+  },
+  {
+    "target": "la bota",
+    "text": "Recoge la bota",
+    "lang": "es-ES",
+    "request": 1797559159652,
+    "start": 1797559159705,
+    "end": 1797559161180
+  }
+]

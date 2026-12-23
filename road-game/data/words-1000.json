@@ -1,0 +1,14642 @@
+[
+{
+"id": "casa",
+"rank": 1,
+"es": "casa",
+"en": "house",
+"emoji": "🏠",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "pan",
+"rank": 2,
+"es": "pan",
+"en": "bread",
+"emoji": "🍞",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "agua",
+"rank": 3,
+"es": "agua",
+"en": "water",
+"emoji": "💧",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "perro",
+"rank": 4,
+"es": "perro",
+"en": "dog",
+"emoji": "🐶",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "rojo",
+"rank": 5,
+"es": "rojo",
+"en": "red",
+"emoji": "🔴",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "arbol",
+"rank": 6,
+"es": "árbol",
+"en": "tree",
+"emoji": "🌳",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "gato",
+"rank": 7,
+"es": "gato",
+"en": "cat",
+"emoji": "🐱",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "azul",
+"rank": 8,
+"es": "azul",
+"en": "blue",
+"emoji": "🔵",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "castillo",
+"rank": 9,
+"es": "castillo",
+"en": "castle",
+"emoji": "🏰",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "oveja",
+"rank": 10,
+"es": "oveja",
+"en": "sheep",
+"emoji": "🐑",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "luz",
+"rank": 11,
+"es": "luz",
+"en": "light",
+"emoji": "💡",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "rio",
+"rank": 12,
+"es": "río",
+"en": "river",
+"emoji": "🏞️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "hola",
+"rank": 13,
+"es": "hola",
+"en": "hello",
+"emoji": "👋",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "buenos-dias",
+"rank": 14,
+"es": "buenos días",
+"en": "good morning",
+"emoji": "🌅",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "buenas-tardes",
+"rank": 15,
+"es": "buenas tardes",
+"en": "good afternoon",
+"emoji": "🌇",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "buenas-noches",
+"rank": 16,
+"es": "buenas noches",
+"en": "good evening / good night",
+"emoji": "🌙",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "adios",
+"rank": 17,
+"es": "adiós",
+"en": "goodbye",
+"emoji": "🚶",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "hasta-luego",
+"rank": 18,
+"es": "hasta luego",
+"en": "see you later",
+"emoji": "🔜",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "por-favor",
+"rank": 19,
+"es": "por favor",
+"en": "please",
+"emoji": "🥺",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "gracias",
+"rank": 20,
+"es": "gracias",
+"en": "thank you",
+"emoji": "🙏",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mucho-gusto",
+"rank": 21,
+"es": "mucho gusto",
+"en": "pleased to meet you",
+"emoji": "🤝",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "mesa",
+"rank": 22,
+"es": "mesa",
+"en": "table",
+"emoji": "🪑",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "silla",
+"rank": 23,
+"es": "silla",
+"en": "chair",
+"emoji": "🪑",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "cama",
+"rank": 24,
+"es": "cama",
+"en": "bed",
+"emoji": "🛏️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "ventana",
+"rank": 25,
+"es": "ventana",
+"en": "window",
+"emoji": "🪟",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "puerta",
+"rank": 26,
+"es": "puerta",
+"en": "door",
+"emoji": "🚪",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "tienda",
+"rank": 27,
+"es": "tienda",
+"en": "shop",
+"emoji": "🏪",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "moneda",
+"rank": 28,
+"es": "moneda",
+"en": "coin",
+"emoji": "🪙",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "olla",
+"rank": 29,
+"es": "olla",
+"en": "pot",
+"emoji": "🍲",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "cesta",
+"rank": 30,
+"es": "cesta",
+"en": "basket",
+"emoji": "🧺",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "saco",
+"rank": 31,
+"es": "saco",
+"en": "sack",
+"emoji": "🎒",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "pared",
+"rank": 32,
+"es": "pared",
+"en": "wall (inside)",
+"emoji": "🧱",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "verde",
+"rank": 33,
+"es": "verde",
+"en": "green",
+"emoji": "🟢",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "blanco",
+"rank": 34,
+"es": "blanco",
+"en": "white",
+"emoji": "⚪",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "sal",
+"rank": 35,
+"es": "sal",
+"en": "salt",
+"emoji": "🧂",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "miel",
+"rank": 36,
+"es": "miel",
+"en": "honey",
+"emoji": "🍯",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "leche",
+"rank": 37,
+"es": "leche",
+"en": "milk",
+"emoji": "🥛",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "queso",
+"rank": 38,
+"es": "queso",
+"en": "cheese",
+"emoji": "🧀",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "huevo",
+"rank": 39,
+"es": "huevo",
+"en": "egg",
+"emoji": "🥚",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "plato",
+"rank": 40,
+"es": "plato",
+"en": "plate",
+"emoji": "🍽️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "uva",
+"rank": 41,
+"es": "uva",
+"en": "grape",
+"emoji": "🍇",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "fruta",
+"rank": 42,
+"es": "fruta",
+"en": "fruit",
+"emoji": "🍎",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "trigo",
+"rank": 43,
+"es": "trigo",
+"en": "wheat",
+"emoji": "🌾",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "maiz",
+"rank": 44,
+"es": "maíz",
+"en": "corn",
+"emoji": "🌽",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "campo",
+"rank": 45,
+"es": "campo",
+"en": "field",
+"emoji": "🌄",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "planta",
+"rank": 46,
+"es": "planta",
+"en": "plant",
+"emoji": "🌱",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "piedra",
+"rank": 47,
+"es": "piedra",
+"en": "stone",
+"emoji": "🪨",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "roca",
+"rank": 48,
+"es": "roca",
+"en": "rock",
+"emoji": "🏔️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "barro",
+"rank": 49,
+"es": "barro",
+"en": "mud",
+"emoji": "🟤",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "hielo",
+"rank": 50,
+"es": "hielo",
+"en": "ice",
+"emoji": "🧊",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "serpiente",
+"rank": 51,
+"es": "serpiente",
+"en": "snake",
+"emoji": "🐍",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "camino",
+"rank": 52,
+"es": "camino",
+"en": "path",
+"emoji": "🛤️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "norte",
+"rank": 53,
+"es": "norte",
+"en": "north",
+"emoji": "⬆️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "sur",
+"rank": 54,
+"es": "sur",
+"en": "south",
+"emoji": "⬇️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "este",
+"rank": 55,
+"es": "este",
+"en": "this (m.)",
+"emoji": "➡️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "oeste",
+"rank": 56,
+"es": "oeste",
+"en": "west",
+"emoji": "⬅️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "ciudad",
+"rank": 57,
+"es": "ciudad",
+"en": "city",
+"emoji": "🏙️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "bosque",
+"rank": 58,
+"es": "bosque",
+"en": "forest",
+"emoji": "🌲",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "lago",
+"rank": 59,
+"es": "lago",
+"en": "lake",
+"emoji": "🛶",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "desierto",
+"rank": 60,
+"es": "desierto",
+"en": "desert",
+"emoji": "🏜️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "colina",
+"rank": 61,
+"es": "colina",
+"en": "hill",
+"emoji": "⛰️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "cueva",
+"rank": 62,
+"es": "cueva",
+"en": "cave",
+"emoji": "🕳️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "pantano",
+"rank": 63,
+"es": "pantano",
+"en": "swamp",
+"emoji": "🐸",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "santuario",
+"rank": 64,
+"es": "santuario",
+"en": "sanctuary",
+"emoji": "⛪",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "amarillo",
+"rank": 65,
+"es": "amarillo",
+"en": "yellow",
+"emoji": "🟡",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "negro",
+"rank": 66,
+"es": "negro",
+"en": "black",
+"emoji": "⚫",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "naranja",
+"rank": 67,
+"es": "naranja",
+"en": "orange",
+"emoji": "🟠",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "morado",
+"rank": 68,
+"es": "morado",
+"en": "purple",
+"emoji": "🟣",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "pez",
+"rank": 69,
+"es": "pez",
+"en": "fish",
+"emoji": "🐟",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "caballo",
+"rank": 70,
+"es": "caballo",
+"en": "horse",
+"emoji": "🐴",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "vaca",
+"rank": 71,
+"es": "vaca",
+"en": "cow",
+"emoji": "🐄",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "leon",
+"rank": 72,
+"es": "león",
+"en": "lion",
+"emoji": "🦁",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "paloma",
+"rank": 73,
+"es": "paloma",
+"en": "dove",
+"emoji": "🕊️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "pajaro",
+"rank": 74,
+"es": "pájaro",
+"en": "bird",
+"emoji": "🐦",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "sol",
+"rank": 75,
+"es": "sol",
+"en": "sun",
+"emoji": "☀️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "luna",
+"rank": 76,
+"es": "luna",
+"en": "moon",
+"emoji": "🌙",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "estrella",
+"rank": 77,
+"es": "estrella",
+"en": "star",
+"emoji": "⭐",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "flor",
+"rank": 78,
+"es": "flor",
+"en": "flower",
+"emoji": "🌷",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "fuego",
+"rank": 79,
+"es": "fuego",
+"en": "fire",
+"emoji": "🔥",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "libro",
+"rank": 80,
+"es": "libro",
+"en": "book",
+"emoji": "📖",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "corona",
+"rank": 81,
+"es": "corona",
+"en": "crown",
+"emoji": "👑",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "playa",
+"rank": 82,
+"es": "playa",
+"en": "beach",
+"emoji": "🏖️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "espada",
+"rank": 83,
+"es": "espada",
+"en": "sword",
+"emoji": "🗡️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "barco",
+"rank": 84,
+"es": "barco",
+"en": "boat",
+"emoji": "⛵",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "puente",
+"rank": 85,
+"es": "puente",
+"en": "bridge",
+"emoji": "🌉",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "montana",
+"rank": 86,
+"es": "montaña",
+"en": "mountain",
+"emoji": "🗻",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "el-barro",
+"rank": 87,
+"es": "el barro",
+"en": "the mud",
+"emoji": "🟫💦",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "parque",
+"rank": 88,
+"es": "parque",
+"en": "park",
+"emoji": "🏞️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "la-niebla",
+"rank": 89,
+"es": "la niebla",
+"en": "the fog",
+"emoji": "🌫️",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "el-mosquito",
+"rank": 90,
+"es": "el mosquito",
+"en": "the mosquito",
+"emoji": "🦟",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "la-carga",
+"rank": 91,
+"es": "la carga",
+"en": "the burden",
+"emoji": "🎒",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "la-ayuda",
+"rank": 92,
+"es": "la ayuda",
+"en": "the help",
+"emoji": "🤝",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "la-campana",
+"rank": 93,
+"es": "la campana",
+"en": "the bell",
+"emoji": "🔔",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "tren",
+"rank": 94,
+"es": "tren",
+"en": "train",
+"emoji": "🚆",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "la-llave",
+"rank": 95,
+"es": "la llave",
+"en": "the key",
+"emoji": "🔑",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "la-flecha",
+"rank": 96,
+"es": "la flecha",
+"en": "the arrow",
+"emoji": "🏹",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "el-guardia",
+"rank": 97,
+"es": "el guardia",
+"en": "the guard",
+"emoji": "💂",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "la-bota",
+"rank": 98,
+"es": "la bota",
+"en": "the boot",
+"emoji": "🥾",
+"tier": 1,
+"band": "A1",
+"stretches": [
+0,
+1,
+2,
+3
+]
+},
+{
+"id": "el-mapa",
+"rank": 99,
+"es": "el mapa",
+"en": "the map",
+"emoji": "🗺️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "avion",
+"rank": 100,
+"es": "avión",
+"en": "airplane",
+"emoji": "🛩️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-vela",
+"rank": 101,
+"es": "la vela",
+"en": "the candle",
+"emoji": "🕯️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-cuadro",
+"rank": 102,
+"es": "el cuadro",
+"en": "the painting",
+"emoji": "🖼️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-polvo",
+"rank": 103,
+"es": "el polvo",
+"en": "the dust",
+"emoji": "💨",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-escoba",
+"rank": 104,
+"es": "la escoba",
+"en": "the broom",
+"emoji": "🧹",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-aceite",
+"rank": 105,
+"es": "el aceite",
+"en": "the oil",
+"emoji": "🛢️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "aeropuerto",
+"rank": 106,
+"es": "aeropuerto",
+"en": "airport",
+"emoji": "🛫",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-lampara",
+"rank": 107,
+"es": "la lámpara",
+"en": "the lamp",
+"emoji": "🪔",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-fuente",
+"rank": 108,
+"es": "la fuente",
+"en": "the spring",
+"emoji": "⛲",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-baston",
+"rank": 109,
+"es": "el bastón",
+"en": "the walking stick",
+"emoji": "🦯",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-sudor",
+"rank": 110,
+"es": "el sudor",
+"en": "the sweat",
+"emoji": "💦",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-viento",
+"rank": 111,
+"es": "el viento",
+"en": "the wind",
+"emoji": "💨",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "hotel",
+"rank": 112,
+"es": "hotel",
+"en": "hotel",
+"emoji": "🏩",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-cactus",
+"rank": 113,
+"es": "el cactus",
+"en": "the cactus",
+"emoji": "🌵",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-hierba",
+"rank": 114,
+"es": "la hierba",
+"en": "the grass",
+"emoji": "🌿",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-escudo",
+"rank": 115,
+"es": "el escudo",
+"en": "the shield",
+"emoji": "🛡️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-biblioteca",
+"rank": 116,
+"es": "la biblioteca",
+"en": "the library",
+"emoji": "📚",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-piano",
+"rank": 117,
+"es": "el piano",
+"en": "the piano",
+"emoji": "🎹",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "coche",
+"rank": 118,
+"es": "coche",
+"en": "car",
+"emoji": "🚗",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-violin",
+"rank": 119,
+"es": "el violín",
+"en": "the violin",
+"emoji": "🎻",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-casco",
+"rank": 120,
+"es": "el casco",
+"en": "the helmet",
+"emoji": "⛑️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-dragon",
+"rank": 121,
+"es": "el dragón",
+"en": "the dragon",
+"emoji": "🐉",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-batalla",
+"rank": 122,
+"es": "la batalla",
+"en": "the battle",
+"emoji": "⚔️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-venda",
+"rank": 123,
+"es": "la venda",
+"en": "the bandage",
+"emoji": "🩹",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "bano",
+"rank": 124,
+"es": "baño",
+"en": "bathroom",
+"emoji": "🚽",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-miedo",
+"rank": 125,
+"es": "el miedo",
+"en": "the fear",
+"emoji": "😨",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-fe",
+"rank": 126,
+"es": "la fe",
+"en": "the faith",
+"emoji": "✝️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-nube",
+"rank": 127,
+"es": "la nube",
+"en": "the cloud",
+"emoji": "☁️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-murcielago",
+"rank": 128,
+"es": "el murciélago",
+"en": "the bat",
+"emoji": "🦇",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "las-joyas",
+"rank": 129,
+"es": "las joyas",
+"en": "the jewels",
+"emoji": "💎",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "piso",
+"rank": 130,
+"es": "piso",
+"en": "apartment",
+"emoji": "🏢",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-vestido",
+"rank": 131,
+"es": "el vestido",
+"en": "the dress",
+"emoji": "👗",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-anillo",
+"rank": 132,
+"es": "el anillo",
+"en": "the ring",
+"emoji": "💍",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-globo",
+"rank": 133,
+"es": "el globo",
+"en": "the balloon",
+"emoji": "🎈",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-bandera",
+"rank": 134,
+"es": "la bandera",
+"en": "the flag",
+"emoji": "🚩",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-mascara",
+"rank": 135,
+"es": "la máscara",
+"en": "the mask",
+"emoji": "🎭",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "correo",
+"rank": 136,
+"es": "correo",
+"en": "mail",
+"emoji": "📬",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-reloj",
+"rank": 137,
+"es": "el reloj",
+"en": "the clock",
+"emoji": "⏰",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-dulce",
+"rank": 138,
+"es": "el dulce",
+"en": "the candy",
+"emoji": "🍬",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-tambor",
+"rank": 139,
+"es": "el tambor",
+"en": "the drum",
+"emoji": "🥁",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-cadena",
+"rank": 140,
+"es": "la cadena",
+"en": "the chain",
+"emoji": "⛓️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-candado",
+"rank": 141,
+"es": "el candado",
+"en": "the padlock",
+"emoji": "🔒",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "carta",
+"rank": 142,
+"es": "carta",
+"en": "letter",
+"emoji": "✉️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-arana",
+"rank": 143,
+"es": "la araña",
+"en": "the spider",
+"emoji": "🕷️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-celda",
+"rank": 144,
+"es": "la celda",
+"en": "the cell",
+"emoji": "⛓️🏚️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-gigante",
+"rank": 145,
+"es": "el gigante",
+"en": "the giant",
+"emoji": "👹",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-esperanza",
+"rank": 146,
+"es": "la esperanza",
+"en": "the hope",
+"emoji": "✨",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-pastor",
+"rank": 147,
+"es": "el pastor",
+"en": "the shepherd",
+"emoji": "🧑‍🌾",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "tarjeta",
+"rank": 148,
+"es": "tarjeta",
+"en": "card",
+"emoji": "💌",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-telescopio",
+"rank": 149,
+"es": "el telescopio",
+"en": "the telescope",
+"emoji": "🔭",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-manzana",
+"rank": 150,
+"es": "la manzana",
+"en": "the apple",
+"emoji": "🍏",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-girasol",
+"rank": 151,
+"es": "el girasol",
+"en": "the sunflower",
+"emoji": "🌻",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-mariposa",
+"rank": 152,
+"es": "la mariposa",
+"en": "the butterfly",
+"emoji": "🦋",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "el-arcoiris",
+"rank": 153,
+"es": "el arcoíris",
+"en": "the rainbow",
+"emoji": "🌈",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "cafe",
+"rank": 154,
+"es": "café",
+"en": "coffee",
+"emoji": "☕",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-abeja",
+"rank": 155,
+"es": "la abeja",
+"en": "the bee",
+"emoji": "🐝",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "la-zanahoria",
+"rank": 156,
+"es": "la zanahoria",
+"en": "the carrot",
+"emoji": "🥕",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "hasta-manana",
+"rank": 157,
+"es": "hasta mañana",
+"en": "see you tomorrow",
+"emoji": "📆",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "me-llamo",
+"rank": 158,
+"es": "me llamo",
+"en": "my name is",
+"emoji": "📛",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "comida",
+"rank": 159,
+"es": "comida",
+"en": "food",
+"emoji": "🍱",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "usted",
+"rank": 160,
+"es": "usted",
+"en": "you",
+"emoji": "🧑‍💼",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "soy",
+"rank": 161,
+"es": "soy",
+"en": "I am",
+"emoji": "🙋",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "eres",
+"rank": 162,
+"es": "eres",
+"en": "you are",
+"emoji": "👉🟰",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "muchas-gracias",
+"rank": 163,
+"es": "muchas gracias",
+"en": "thank you very much",
+"emoji": "💐",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "fiesta",
+"rank": 164,
+"es": "fiesta",
+"en": "party",
+"emoji": "🪅",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "de-nada",
+"rank": 165,
+"es": "de nada",
+"en": "you're welcome",
+"emoji": "😊",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "perdon",
+"rank": 166,
+"es": "perdón",
+"en": "sorry / pardon me",
+"emoji": "🙇",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "disculpe",
+"rank": 167,
+"es": "disculpe",
+"en": "excuse me",
+"emoji": "✋",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "lo-siento",
+"rank": 168,
+"es": "lo siento",
+"en": "I am sorry",
+"emoji": "😔",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "familia",
+"rank": 169,
+"es": "familia",
+"en": "family",
+"emoji": "👨‍👩‍👧‍👦",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "regalo",
+"rank": 170,
+"es": "regalo",
+"en": "gift",
+"emoji": "🎀",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "madre",
+"rank": 171,
+"es": "madre",
+"en": "mother",
+"emoji": "👩",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "padre",
+"rank": 172,
+"es": "padre",
+"en": "father",
+"emoji": "👨",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "hermano",
+"rank": 173,
+"es": "hermano",
+"en": "brother",
+"emoji": "👦",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "hermana",
+"rank": 174,
+"es": "hermana",
+"en": "sister",
+"emoji": "👧",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "hijo",
+"rank": 175,
+"es": "hijo",
+"en": "son",
+"emoji": "👨‍👦",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "musica",
+"rank": 176,
+"es": "música",
+"en": "music",
+"emoji": "🎵",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "hija",
+"rank": 177,
+"es": "hija",
+"en": "daughter",
+"emoji": "👩‍👧",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "bueno",
+"rank": 178,
+"es": "bueno",
+"en": "good",
+"emoji": "😇",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "dios",
+"rank": 179,
+"es": "Dios",
+"en": "God",
+"emoji": "🌟✝️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "amor",
+"rank": 180,
+"es": "amor",
+"en": "love",
+"emoji": "❤️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "cancion",
+"rank": 181,
+"es": "canción",
+"en": "song",
+"emoji": "🎤",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "tierra",
+"rank": 182,
+"es": "tierra",
+"en": "earth",
+"emoji": "🌍",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "cielo",
+"rank": 183,
+"es": "cielo",
+"en": "sky",
+"emoji": "🌤️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "dia",
+"rank": 184,
+"es": "día",
+"en": "day",
+"emoji": "🌞",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "noche",
+"rank": 185,
+"es": "noche",
+"en": "night",
+"emoji": "🌃",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "principio",
+"rank": 186,
+"es": "principio",
+"en": "beginning",
+"emoji": "🔰",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "pelicula",
+"rank": 187,
+"es": "película",
+"en": "movie",
+"emoji": "🎬",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "creo",
+"rank": 188,
+"es": "creó",
+"en": "he created",
+"emoji": "🛠️🌍",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "vio",
+"rank": 189,
+"es": "vio",
+"en": "he saw",
+"emoji": "👁️✨",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "era",
+"rank": 190,
+"es": "era",
+"en": "it was",
+"emoji": "⏪",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "tinieblas",
+"rank": 191,
+"es": "tinieblas",
+"en": "darkness",
+"emoji": "🌫️🌑",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "imagen",
+"rank": 192,
+"es": "imagen",
+"en": "image",
+"emoji": "🪞",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "foto",
+"rank": 193,
+"es": "foto",
+"en": "photo",
+"emoji": "📷",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "hombre",
+"rank": 194,
+"es": "hombre",
+"en": "man",
+"emoji": "🧔",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "llave",
+"rank": 195,
+"es": "llave",
+"en": "key",
+"emoji": "🗝️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "manana",
+"rank": 196,
+"es": "mañana",
+"en": "morning",
+"emoji": "📅➡️",
+"tier": 2,
+"band": "A1",
+"stretches": [
+4,
+5,
+6,
+7
+]
+},
+{
+"id": "jardin",
+"rank": 197,
+"es": "jardín",
+"en": "garden",
+"emoji": "🏡🌷",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "espanol",
+"rank": 198,
+"es": "español",
+"en": "Spanish",
+"emoji": "🇪🇸",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "television",
+"rank": 199,
+"es": "televisión",
+"en": "television",
+"emoji": "📺",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "cero",
+"rank": 200,
+"es": "cero",
+"en": "zero",
+"emoji": "0️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "uno",
+"rank": 201,
+"es": "uno",
+"en": "one",
+"emoji": "1️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "dos",
+"rank": 202,
+"es": "dos",
+"en": "two",
+"emoji": "2️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "tres",
+"rank": 203,
+"es": "tres",
+"en": "three",
+"emoji": "3️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "cuatro",
+"rank": 204,
+"es": "cuatro",
+"en": "four",
+"emoji": "4️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "telefono",
+"rank": 205,
+"es": "teléfono",
+"en": "telephone",
+"emoji": "☎️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "cinco",
+"rank": 206,
+"es": "cinco",
+"en": "five",
+"emoji": "5️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "seis",
+"rank": 207,
+"es": "seis",
+"en": "six",
+"emoji": "6️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "siete",
+"rank": 208,
+"es": "siete",
+"en": "seven",
+"emoji": "7️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "ocho",
+"rank": 209,
+"es": "ocho",
+"en": "eight",
+"emoji": "8️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "nueve",
+"rank": 210,
+"es": "nueve",
+"en": "nine",
+"emoji": "9️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "radio",
+"rank": 211,
+"es": "radio",
+"en": "radio",
+"emoji": "📻",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "diez",
+"rank": 212,
+"es": "diez",
+"en": "ten",
+"emoji": "🔟",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "once",
+"rank": 213,
+"es": "once",
+"en": "eleven",
+"emoji": "1️⃣1️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "doce",
+"rank": 214,
+"es": "doce",
+"en": "twelve",
+"emoji": "1️⃣2️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "trece",
+"rank": 215,
+"es": "trece",
+"en": "thirteen",
+"emoji": "1️⃣3️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "catorce",
+"rank": 216,
+"es": "catorce",
+"en": "fourteen",
+"emoji": "1️⃣4️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "camara",
+"rank": 217,
+"es": "cámara",
+"en": "camera",
+"emoji": "📸",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "quince",
+"rank": 218,
+"es": "quince",
+"en": "fifteen",
+"emoji": "1️⃣5️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "dieciseis",
+"rank": 219,
+"es": "dieciséis",
+"en": "sixteen",
+"emoji": "1️⃣6️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "diecisiete",
+"rank": 220,
+"es": "diecisiete",
+"en": "seventeen",
+"emoji": "1️⃣7️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "dieciocho",
+"rank": 221,
+"es": "dieciocho",
+"en": "eighteen",
+"emoji": "1️⃣8️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "diecinueve",
+"rank": 222,
+"es": "diecinueve",
+"en": "nineteen",
+"emoji": "1️⃣9️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "cine",
+"rank": 223,
+"es": "cine",
+"en": "cinema",
+"emoji": "🍿",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "veinte",
+"rank": 224,
+"es": "veinte",
+"en": "twenty",
+"emoji": "2️⃣0️⃣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "tienes",
+"rank": 225,
+"es": "tienes",
+"en": "you have",
+"emoji": "👉🤲",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "anos",
+"rank": 226,
+"es": "años",
+"en": "years",
+"emoji": "🎂",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "lunes",
+"rank": 227,
+"es": "lunes",
+"en": "Monday",
+"emoji": "1️⃣📅",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "martes",
+"rank": 228,
+"es": "martes",
+"en": "Tuesday",
+"emoji": "2️⃣📅",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "escuela",
+"rank": 229,
+"es": "escuela",
+"en": "school",
+"emoji": "🏫",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "miercoles",
+"rank": 230,
+"es": "miércoles",
+"en": "Wednesday",
+"emoji": "3️⃣📅",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "jueves",
+"rank": 231,
+"es": "jueves",
+"en": "Thursday",
+"emoji": "4️⃣📅",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "viernes",
+"rank": 232,
+"es": "viernes",
+"en": "Friday",
+"emoji": "5️⃣📅",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "sabado",
+"rank": 233,
+"es": "sábado",
+"en": "Saturday",
+"emoji": "6️⃣📅",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "domingo",
+"rank": 234,
+"es": "domingo",
+"en": "Sunday",
+"emoji": "7️⃣📅",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "profesor",
+"rank": 235,
+"es": "profesor",
+"en": "teacher",
+"emoji": "👩‍🏫",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "hoy",
+"rank": 236,
+"es": "hoy",
+"en": "today",
+"emoji": "📍",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "fecha",
+"rank": 237,
+"es": "fecha",
+"en": "date",
+"emoji": "📆",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "hora",
+"rank": 238,
+"es": "hora",
+"en": "hour",
+"emoji": "🕐",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "enero",
+"rank": 239,
+"es": "enero",
+"en": "January",
+"emoji": "1️⃣🗓️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "febrero",
+"rank": 240,
+"es": "febrero",
+"en": "February",
+"emoji": "2️⃣🗓️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "estudiante",
+"rank": 241,
+"es": "estudiante",
+"en": "student",
+"emoji": "🎓",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "marzo",
+"rank": 242,
+"es": "marzo",
+"en": "March",
+"emoji": "3️⃣🗓️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "abril",
+"rank": 243,
+"es": "abril",
+"en": "April",
+"emoji": "4️⃣🗓️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "mayo",
+"rank": 244,
+"es": "mayo",
+"en": "May",
+"emoji": "5️⃣🗓️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "junio",
+"rank": 245,
+"es": "junio",
+"en": "June",
+"emoji": "6️⃣🗓️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "julio",
+"rank": 246,
+"es": "julio",
+"en": "July",
+"emoji": "7️⃣🗓️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "universidad",
+"rank": 247,
+"es": "universidad",
+"en": "university",
+"emoji": "🏛️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "agosto",
+"rank": 248,
+"es": "agosto",
+"en": "August",
+"emoji": "8️⃣🗓️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "septiembre",
+"rank": 249,
+"es": "septiembre",
+"en": "September",
+"emoji": "9️⃣🗓️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "octubre",
+"rank": 250,
+"es": "octubre",
+"en": "October",
+"emoji": "🔟🗓️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "noviembre",
+"rank": 251,
+"es": "noviembre",
+"en": "November",
+"emoji": "1️⃣1️⃣🗓️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "diciembre",
+"rank": 252,
+"es": "diciembre",
+"en": "December",
+"emoji": "1️⃣2️⃣🗓️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "hospital",
+"rank": 253,
+"es": "hospital",
+"en": "hospital",
+"emoji": "🏥",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "hace-frio",
+"rank": 254,
+"es": "hace frío",
+"en": "it is cold",
+"emoji": "🥶",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "hace-calor",
+"rank": 255,
+"es": "hace calor",
+"en": "it is hot",
+"emoji": "🥵",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "hace-sol",
+"rank": 256,
+"es": "hace sol",
+"en": "the sun is out",
+"emoji": "😎",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "hace-viento",
+"rank": 257,
+"es": "hace viento",
+"en": "it is windy",
+"emoji": "🌬️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "llueve",
+"rank": 258,
+"es": "llueve",
+"en": "it is raining",
+"emoji": "🌧️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "policia",
+"rank": 259,
+"es": "policía",
+"en": "police officer",
+"emoji": "👮",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "nieve",
+"rank": 260,
+"es": "nieve",
+"en": "snow",
+"emoji": "❄️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "nublado",
+"rank": 261,
+"es": "nublado",
+"en": "cloudy",
+"emoji": "🌥️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "frio",
+"rank": 262,
+"es": "frío",
+"en": "cold",
+"emoji": "🧣",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "caliente",
+"rank": 263,
+"es": "caliente",
+"en": "hot",
+"emoji": "♨️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "nuevo",
+"rank": 264,
+"es": "nuevo",
+"en": "new",
+"emoji": "🆕",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "salud",
+"rank": 265,
+"es": "salud",
+"en": "health",
+"emoji": "⚕️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "viejo",
+"rank": 266,
+"es": "viejo",
+"en": "old",
+"emoji": "🕰️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "limpio",
+"rank": 267,
+"es": "limpio",
+"en": "clean",
+"emoji": "🧼",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "sucio",
+"rank": 268,
+"es": "sucio",
+"en": "dirty",
+"emoji": "🐖",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "oscuro",
+"rank": 269,
+"es": "oscuro",
+"en": "dark",
+"emoji": "🌑",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "mojado",
+"rank": 270,
+"es": "mojado",
+"en": "wet",
+"emoji": "💧🧍",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "cerebro",
+"rank": 271,
+"es": "cerebro",
+"en": "brain",
+"emoji": "🧠",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "seco",
+"rank": 272,
+"es": "seco",
+"en": "dry",
+"emoji": "🏜️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "invierno",
+"rank": 273,
+"es": "invierno",
+"en": "winter",
+"emoji": "⛄",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "verano",
+"rank": 274,
+"es": "verano",
+"en": "summer",
+"emoji": "🏖️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "otono",
+"rank": 275,
+"es": "otoño",
+"en": "autumn",
+"emoji": "🍂",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "primavera",
+"rank": 276,
+"es": "primavera",
+"en": "spring",
+"emoji": "🌸",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "bebe",
+"rank": 277,
+"es": "bebé",
+"en": "baby",
+"emoji": "👶",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "tiempo",
+"rank": 278,
+"es": "tiempo",
+"en": "weather",
+"emoji": "⛅",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "que",
+"rank": 279,
+"es": "qué",
+"en": "what",
+"emoji": "❓",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "como",
+"rank": 280,
+"es": "cómo",
+"en": "how",
+"emoji": "🤷",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "donde",
+"rank": 281,
+"es": "dónde",
+"en": "where",
+"emoji": "📍❓",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "quien",
+"rank": 282,
+"es": "quién",
+"en": "who",
+"emoji": "👤❓",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "mama",
+"rank": 283,
+"es": "mamá",
+"en": "mom",
+"emoji": "🤱",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "cuando",
+"rank": 284,
+"es": "cuándo",
+"en": "when",
+"emoji": "⏰❓",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "cual",
+"rank": 285,
+"es": "cuál",
+"en": "which",
+"emoji": "☝️❓",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "hay",
+"rank": 286,
+"es": "hay",
+"en": "there is / there are",
+"emoji": "👀📦",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "esta",
+"rank": 287,
+"es": "está",
+"en": "is",
+"emoji": "📍",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "tengo",
+"rank": 288,
+"es": "tengo",
+"en": "I have",
+"emoji": "🙋🤲",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "papa",
+"rank": 289,
+"es": "papá",
+"en": "dad",
+"emoji": "👨‍👧",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "me-gusta",
+"rank": 290,
+"es": "me gusta",
+"en": "I like",
+"emoji": "😍",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "mira",
+"rank": 291,
+"es": "mira",
+"en": "look!",
+"emoji": "👀",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "dice",
+"rank": 292,
+"es": "dice",
+"en": "says",
+"emoji": "💬",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "paz",
+"rank": 293,
+"es": "paz",
+"en": "peace",
+"emoji": "☮️",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "ora",
+"rank": 294,
+"es": "ora",
+"en": "prays",
+"emoji": "🙏🏽",
+"tier": 3,
+"band": "A2",
+"stretches": [
+8,
+9,
+10,
+11
+]
+},
+{
+"id": "nina",
+"rank": 295,
+"es": "niña",
+"en": "girl",
+"emoji": "👧🏽",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "vamos",
+"rank": 296,
+"es": "vamos",
+"en": "let's go / we go",
+"emoji": "🚶‍♂️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "vivo",
+"rank": 297,
+"es": "vivo",
+"en": "I live",
+"emoji": "🏡",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "quieres",
+"rank": 298,
+"es": "quieres",
+"en": "you want",
+"emoji": "👉💭",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "jugamos",
+"rank": 299,
+"es": "jugamos",
+"en": "we play",
+"emoji": "🎲",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "hacer",
+"rank": 300,
+"es": "hacer",
+"en": "to do",
+"emoji": "🔨",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "chico",
+"rank": 301,
+"es": "chico",
+"en": "boy",
+"emoji": "👦🏽",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "tambien",
+"rank": 302,
+"es": "también",
+"en": "also",
+"emoji": "➕",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "muy",
+"rank": 303,
+"es": "muy",
+"en": "very",
+"emoji": "💯",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "ahora",
+"rank": 304,
+"es": "ahora",
+"en": "now",
+"emoji": "⏱️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "crece",
+"rank": 305,
+"es": "crece",
+"en": "grows",
+"emoji": "📈",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "chica",
+"rank": 306,
+"es": "chica",
+"en": "young woman",
+"emoji": "👩🏽",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "como",
+"rank": 307,
+"es": "como",
+"en": "I eat",
+"emoji": "🙋🍴",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "bebo",
+"rank": 308,
+"es": "bebo",
+"en": "I drink",
+"emoji": "🥤",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "duermo",
+"rank": 309,
+"es": "duermo",
+"en": "I sleep",
+"emoji": "😴",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "lleva",
+"rank": 310,
+"es": "lleva",
+"en": "carries",
+"emoji": "🛍️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "grande",
+"rank": 311,
+"es": "grande",
+"en": "big",
+"emoji": "🐘",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "joven",
+"rank": 312,
+"es": "joven",
+"en": "young",
+"emoji": "🧑",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "pequena",
+"rank": 313,
+"es": "pequeña",
+"en": "small",
+"emoji": "🐜",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "bonita",
+"rank": 314,
+"es": "bonita",
+"en": "pretty",
+"emoji": "🌺",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "aqui",
+"rank": 315,
+"es": "aquí",
+"en": "here",
+"emoji": "📌",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "toca",
+"rank": 316,
+"es": "toca",
+"en": "touch",
+"emoji": "☝️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "senala",
+"rank": 317,
+"es": "señala",
+"en": "point at",
+"emoji": "👆",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "adulto",
+"rank": 318,
+"es": "adulto",
+"en": "adult",
+"emoji": "🧑‍🦱",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "abre",
+"rank": 319,
+"es": "abre",
+"en": "open",
+"emoji": "🔓",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "calle",
+"rank": 320,
+"es": "calle",
+"en": "street",
+"emoji": "🛣️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "gente",
+"rank": 321,
+"es": "gente",
+"en": "people",
+"emoji": "👥",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "muro",
+"rank": 322,
+"es": "muro",
+"en": "wall",
+"emoji": "🧱🧱",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "perdicion",
+"rank": 323,
+"es": "perdición",
+"en": "perdition",
+"emoji": "🔥🏙️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "reina",
+"rank": 324,
+"es": "reina",
+"en": "queen",
+"emoji": "👸",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "estan",
+"rank": 325,
+"es": "están",
+"en": "are",
+"emoji": "📍📍",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "aprende",
+"rank": 326,
+"es": "aprende",
+"en": "learns",
+"emoji": "🧑‍🎓",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "come",
+"rank": 327,
+"es": "come",
+"en": "eats",
+"emoji": "🍴",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "bebe",
+"rank": 328,
+"es": "bebe",
+"en": "drinks",
+"emoji": "🍹",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "vive",
+"rank": 329,
+"es": "vive",
+"en": "lives",
+"emoji": "🏡🙂",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "novia",
+"rank": 330,
+"es": "novia",
+"en": "girlfriend",
+"emoji": "💑",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "escribe",
+"rank": 331,
+"es": "escribe",
+"en": "writes",
+"emoji": "✍️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "lee",
+"rank": 332,
+"es": "lee",
+"en": "reads",
+"emoji": "👓📖",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "escoge",
+"rank": 333,
+"es": "escoge",
+"en": "chooses",
+"emoji": "☑️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "cree",
+"rank": 334,
+"es": "cree",
+"en": "believes",
+"emoji": "🙏💭",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "obedece",
+"rank": 335,
+"es": "obedece",
+"en": "obeys",
+"emoji": "🙇‍♀️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "esposa",
+"rank": 336,
+"es": "esposa",
+"en": "wife",
+"emoji": "👰",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "nada",
+"rank": 337,
+"es": "nada",
+"en": "nothing",
+"emoji": "🚫",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "nadie",
+"rank": 338,
+"es": "nadie",
+"en": "nobody",
+"emoji": "👤🚫",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "nunca",
+"rank": 339,
+"es": "nunca",
+"en": "never",
+"emoji": "🔁🚫",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "tampoco",
+"rank": 340,
+"es": "tampoco",
+"en": "neither",
+"emoji": "➖➖",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "dormir",
+"rank": 341,
+"es": "dormir",
+"en": "to sleep",
+"emoji": "💤",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "miedo",
+"rank": 342,
+"es": "miedo",
+"en": "fear",
+"emoji": "😱",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "por-que",
+"rank": 343,
+"es": "por qué",
+"en": "why",
+"emoji": "🤔❓",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "porque",
+"rank": 344,
+"es": "porque",
+"en": "because",
+"emoji": "🔗",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "techo",
+"rank": 345,
+"es": "techo",
+"en": "ceiling",
+"emoji": "🛖",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "suelo",
+"rank": 346,
+"es": "suelo",
+"en": "floor",
+"emoji": "🟫",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "comer",
+"rank": 347,
+"es": "comer",
+"en": "to eat",
+"emoji": "🥄",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "lampara",
+"rank": 348,
+"es": "lámpara",
+"en": "lamp",
+"emoji": "🪔",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "alfombra",
+"rank": 349,
+"es": "alfombra",
+"en": "rug",
+"emoji": "🧶",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "patio",
+"rank": 350,
+"es": "patio",
+"en": "courtyard",
+"emoji": "🏛️⛲",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "tiene",
+"rank": 351,
+"es": "tiene",
+"en": "he / she has",
+"emoji": "🙂🤲",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "tienen",
+"rank": 352,
+"es": "tienen",
+"en": "they have",
+"emoji": "👥🤲",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "beber",
+"rank": 353,
+"es": "beber",
+"en": "to drink",
+"emoji": "🧃",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "cuantos",
+"rank": 354,
+"es": "cuántos",
+"en": "how many",
+"emoji": "🔢❓",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "nuestro",
+"rank": 355,
+"es": "nuestro",
+"en": "our",
+"emoji": "👨‍👩‍👧🔗",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "correr",
+"rank": 356,
+"es": "correr",
+"en": "to run",
+"emoji": "🏃",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "mio",
+"rank": 357,
+"es": "mío",
+"en": "mine",
+"emoji": "🙋✅",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "sobre",
+"rank": 358,
+"es": "sobre",
+"en": "on",
+"emoji": "⏫",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "debajo",
+"rank": 359,
+"es": "debajo",
+"en": "under",
+"emoji": "⏬",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "dentro",
+"rank": 360,
+"es": "dentro",
+"en": "inside",
+"emoji": "📥",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "saltar",
+"rank": 361,
+"es": "saltar",
+"en": "to jump",
+"emoji": "🦘",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "entre",
+"rank": 362,
+"es": "entre",
+"en": "between",
+"emoji": "↔️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "detras",
+"rank": 363,
+"es": "detrás",
+"en": "behind",
+"emoji": "🔙🧍",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "delante",
+"rank": 364,
+"es": "delante",
+"en": "in front of",
+"emoji": "🔜🧍",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "cerca",
+"rank": 365,
+"es": "cerca",
+"en": "near",
+"emoji": "🔎",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "lejos",
+"rank": 366,
+"es": "lejos",
+"en": "far",
+"emoji": "🏔️↔️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "bailar",
+"rank": 367,
+"es": "bailar",
+"en": "to dance",
+"emoji": "💃",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "junto-a",
+"rank": 368,
+"es": "junto a",
+"en": "next to",
+"emoji": "👫",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "pueblo",
+"rank": 369,
+"es": "pueblo",
+"en": "town",
+"emoji": "🏘️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "plaza",
+"rank": 370,
+"es": "plaza",
+"en": "square",
+"emoji": "🏛️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "mercado",
+"rank": 371,
+"es": "mercado",
+"en": "market",
+"emoji": "🛒",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "derecha",
+"rank": 372,
+"es": "derecha",
+"en": "right",
+"emoji": "↪️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "llorar",
+"rank": 373,
+"es": "llorar",
+"en": "to cry",
+"emoji": "😭",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "izquierda",
+"rank": 374,
+"es": "izquierda",
+"en": "left",
+"emoji": "👈",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "recto",
+"rank": 375,
+"es": "recto",
+"en": "straight",
+"emoji": "⏩",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "arriba",
+"rank": 376,
+"es": "arriba",
+"en": "up",
+"emoji": "🔼",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "abajo",
+"rank": 377,
+"es": "abajo",
+"en": "down",
+"emoji": "🔽",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "burro",
+"rank": 378,
+"es": "burro",
+"en": "donkey",
+"emoji": "🧑‍🌾🐴",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "reir",
+"rank": 379,
+"es": "reír",
+"en": "to laugh",
+"emoji": "😂",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "camello",
+"rank": 380,
+"es": "camello",
+"en": "camel",
+"emoji": "🐪",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "carro",
+"rank": 381,
+"es": "carro",
+"en": "cart",
+"emoji": "🛻",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "viaje",
+"rank": 382,
+"es": "viaje",
+"en": "journey",
+"emoji": "🧳",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "voy",
+"rank": 383,
+"es": "voy",
+"en": "I go",
+"emoji": "🚶➡️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "caminar",
+"rank": 384,
+"es": "caminar",
+"en": "to walk",
+"emoji": "👣",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "van",
+"rank": 385,
+"es": "van",
+"en": "they go",
+"emoji": "👥➡️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "ven",
+"rank": 386,
+"es": "ven",
+"en": "come!",
+"emoji": "🤙",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "dobla",
+"rank": 387,
+"es": "dobla",
+"en": "turn!",
+"emoji": "🔀",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "sigue",
+"rank": 388,
+"es": "sigue",
+"en": "keep going",
+"emoji": "⏭️",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "volar",
+"rank": 389,
+"es": "volar",
+"en": "to fly",
+"emoji": "🪁",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "cruza",
+"rank": 390,
+"es": "cruza",
+"en": "cross!",
+"emoji": "🚸",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "espera",
+"rank": 391,
+"es": "espera",
+"en": "wait!",
+"emoji": "✋⏳",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "pesebre",
+"rank": 392,
+"es": "pesebre",
+"en": "manger",
+"emoji": "👶🌾",
+"tier": 4,
+"band": "A2",
+"stretches": [
+12,
+13,
+14,
+15
+]
+},
+{
+"id": "escribir",
+"rank": 393,
+"es": "escribir",
+"en": "to write",
+"emoji": "✏️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "mercader",
+"rank": 394,
+"es": "mercader",
+"en": "merchant",
+"emoji": "🧑‍💼",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "compro",
+"rank": 395,
+"es": "compro",
+"en": "I buy",
+"emoji": "🛍️💰",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "vende",
+"rank": 396,
+"es": "vende",
+"en": "he / she sells",
+"emoji": "🏪💰",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "precio",
+"rank": 397,
+"es": "precio",
+"en": "price",
+"emoji": "🏷️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "cuesta",
+"rank": 398,
+"es": "cuesta",
+"en": "it costs",
+"emoji": "🏷️❓",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "cerrar",
+"rank": 399,
+"es": "cerrar",
+"en": "to close",
+"emoji": "🚪🔒",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "caro",
+"rank": 400,
+"es": "caro",
+"en": "expensive",
+"emoji": "💎💲",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "barato",
+"rank": 401,
+"es": "barato",
+"en": "cheap",
+"emoji": "🏷️✂️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "dinero",
+"rank": 402,
+"es": "dinero",
+"en": "money",
+"emoji": "💰",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "ropa",
+"rank": 403,
+"es": "ropa",
+"en": "clothes",
+"emoji": "👕",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "vestido",
+"rank": 404,
+"es": "vestido",
+"en": "dress",
+"emoji": "👗",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "subir",
+"rank": 405,
+"es": "subir",
+"en": "to go up",
+"emoji": "🪜",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "camisa",
+"rank": 406,
+"es": "camisa",
+"en": "shirt",
+"emoji": "👔",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "pantalon",
+"rank": 407,
+"es": "pantalón",
+"en": "trousers",
+"emoji": "👖",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "falda",
+"rank": 408,
+"es": "falda",
+"en": "skirt",
+"emoji": "🩳",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "zapato",
+"rank": 409,
+"es": "zapato",
+"en": "shoe",
+"emoji": "👞",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "sombrero",
+"rank": 410,
+"es": "sombrero",
+"en": "hat",
+"emoji": "🎩",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "bajar",
+"rank": 411,
+"es": "bajar",
+"en": "to go down",
+"emoji": "🔻",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "cinturon",
+"rank": 412,
+"es": "cinturón",
+"en": "belt",
+"emoji": "🪢",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "tela",
+"rank": 413,
+"es": "tela",
+"en": "cloth",
+"emoji": "🧵",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "abrigo",
+"rank": 414,
+"es": "abrigo",
+"en": "coat",
+"emoji": "🧥",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "purpura",
+"rank": 415,
+"es": "púrpura",
+"en": "purple",
+"emoji": "🟪",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "color",
+"rank": 416,
+"es": "color",
+"en": "colour",
+"emoji": "🎨",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "entrar",
+"rank": 417,
+"es": "entrar",
+"en": "to enter",
+"emoji": "🔑🚪",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "esta",
+"rank": 418,
+"es": "esta",
+"en": "this",
+"emoji": "👇♀️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "esto",
+"rank": 419,
+"es": "esto",
+"en": "this",
+"emoji": "👇",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "estos",
+"rank": 420,
+"es": "estos",
+"en": "these",
+"emoji": "👇👇",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "estas",
+"rank": 421,
+"es": "estas",
+"en": "these",
+"emoji": "👇👇♀️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "ese",
+"rank": 422,
+"es": "ese",
+"en": "that",
+"emoji": "👉🔸",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "mirar",
+"rank": 423,
+"es": "mirar",
+"en": "to watch",
+"emoji": "🔭",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "esa",
+"rank": 424,
+"es": "esa",
+"en": "that",
+"emoji": "👉🔹",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "me-levanto",
+"rank": 425,
+"es": "me levanto",
+"en": "I get up",
+"emoji": "🛏️⬆️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "te-levantas",
+"rank": 426,
+"es": "te levantas",
+"en": "you get up",
+"emoji": "👉🛏️⬆️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "se-levanta",
+"rank": 427,
+"es": "se levanta",
+"en": "he / she gets up",
+"emoji": "🧑🛏️⬆️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "nos-levantamos",
+"rank": 428,
+"es": "nos levantamos",
+"en": "we get up",
+"emoji": "👥🛏️⬆️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "escuchar",
+"rank": 429,
+"es": "escuchar",
+"en": "to listen",
+"emoji": "🎧",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "me-lavo",
+"rank": 430,
+"es": "me lavo",
+"en": "I wash myself",
+"emoji": "🚿",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "me-visto",
+"rank": 431,
+"es": "me visto",
+"en": "I get dressed",
+"emoji": "👚",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "me-peino",
+"rank": 432,
+"es": "me peino",
+"en": "I comb my hair",
+"emoji": "💇",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "me-acuesto",
+"rank": 433,
+"es": "me acuesto",
+"en": "I go to bed",
+"emoji": "🛌",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "me-despierto",
+"rank": 434,
+"es": "me despierto",
+"en": "I wake up",
+"emoji": "😴➡️😃",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "comprar",
+"rank": 435,
+"es": "comprar",
+"en": "to buy",
+"emoji": "🛍️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "temprano",
+"rank": 436,
+"es": "temprano",
+"en": "early",
+"emoji": "🐓",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "siempre",
+"rank": 437,
+"es": "siempre",
+"en": "always",
+"emoji": "♾️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "despues",
+"rank": 438,
+"es": "después",
+"en": "after",
+"emoji": "⏭️🕐",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "primero",
+"rank": 439,
+"es": "primero",
+"en": "first",
+"emoji": "🥇",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "desayuno",
+"rank": 440,
+"es": "desayuno",
+"en": "breakfast",
+"emoji": "🥞",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "vender",
+"rank": 441,
+"es": "vender",
+"en": "to sell",
+"emoji": "🏷️🤝",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "cena",
+"rank": 442,
+"es": "cena",
+"en": "dinner",
+"emoji": "🍝",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "tenemos",
+"rank": 443,
+"es": "tenemos",
+"en": "we have",
+"emoji": "👥🤲🤲",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "cuerpo",
+"rank": 444,
+"es": "cuerpo",
+"en": "body",
+"emoji": "🧍",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "cabeza",
+"rank": 445,
+"es": "cabeza",
+"en": "head",
+"emoji": "🗣️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "cara",
+"rank": 446,
+"es": "cara",
+"en": "face",
+"emoji": "🙂",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "abrir",
+"rank": 447,
+"es": "abrir",
+"en": "to open",
+"emoji": "🗝️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "ojo",
+"rank": 448,
+"es": "ojo",
+"en": "eye",
+"emoji": "👁️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "boca",
+"rank": 449,
+"es": "boca",
+"en": "mouth",
+"emoji": "👄",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "mano",
+"rank": 450,
+"es": "mano",
+"en": "hand",
+"emoji": "🤚",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "brazo",
+"rank": 451,
+"es": "brazo",
+"en": "arm",
+"emoji": "💪",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "pierna",
+"rank": 452,
+"es": "pierna",
+"en": "leg",
+"emoji": "🦵",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "usar",
+"rank": 453,
+"es": "usar",
+"en": "to use",
+"emoji": "🧰",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "pie",
+"rank": 454,
+"es": "pie",
+"en": "foot",
+"emoji": "🦶",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "corazon",
+"rank": 455,
+"es": "corazón",
+"en": "heart",
+"emoji": "🫀",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "enfermo",
+"rank": 456,
+"es": "enfermo",
+"en": "sick",
+"emoji": "🤒",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "sano",
+"rank": 457,
+"es": "sano",
+"en": "healthy",
+"emoji": "😄",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "medico",
+"rank": 458,
+"es": "médico",
+"en": "doctor",
+"emoji": "🧑‍⚕️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "llamar",
+"rank": 459,
+"es": "llamar",
+"en": "to call",
+"emoji": "📲",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "dolor",
+"rank": 460,
+"es": "dolor",
+"en": "pain",
+"emoji": "🤕",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "leproso",
+"rank": 461,
+"es": "leproso",
+"en": "leper",
+"emoji": "🤢",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "me-duele",
+"rank": 462,
+"es": "me duele",
+"en": "it hurts me / I have",
+"emoji": "😖",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "te-duele",
+"rank": 463,
+"es": "te duele",
+"en": "it hurts you",
+"emoji": "👉😖",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "le-duele",
+"rank": 464,
+"es": "le duele",
+"en": "it hurts him / her",
+"emoji": "🧑😖",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "pregunta",
+"rank": 465,
+"es": "pregunta",
+"en": "question",
+"emoji": "🙋‍♀️❓",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "abuelo",
+"rank": 466,
+"es": "abuelo",
+"en": "grandfather",
+"emoji": "👴",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "abuela",
+"rank": 467,
+"es": "abuela",
+"en": "grandmother",
+"emoji": "👵",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "tio",
+"rank": 468,
+"es": "tío",
+"en": "uncle",
+"emoji": "👨‍🦱",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "tia",
+"rank": 469,
+"es": "tía",
+"en": "aunt",
+"emoji": "👩‍🦰",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "primo",
+"rank": 470,
+"es": "primo",
+"en": "cousin",
+"emoji": "🧑‍🤝‍🧑👦",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "respuesta",
+"rank": 471,
+"es": "respuesta",
+"en": "answer",
+"emoji": "💬✅",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "prima",
+"rank": 472,
+"es": "prima",
+"en": "cousin",
+"emoji": "🧑‍🤝‍🧑👧",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "amigo",
+"rank": 473,
+"es": "amigo",
+"en": "friend",
+"emoji": "🧑‍🤝‍🧑",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "amiga",
+"rank": 474,
+"es": "amiga",
+"en": "friend",
+"emoji": "👭",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "vecino",
+"rank": 475,
+"es": "vecino",
+"en": "neighbour",
+"emoji": "🏘️👨",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "vecina",
+"rank": 476,
+"es": "vecina",
+"en": "neighbour",
+"emoji": "🏘️👩",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "idea",
+"rank": 477,
+"es": "idea",
+"en": "idea",
+"emoji": "🧠💡",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "mis",
+"rank": 478,
+"es": "mis",
+"en": "my",
+"emoji": "👈🙋🙋",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "tus",
+"rank": 479,
+"es": "tus",
+"en": "your",
+"emoji": "☝️🙂🙂",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "sus",
+"rank": 480,
+"es": "sus",
+"en": "his / her / their",
+"emoji": "🧑🔗🔗",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "nuestra",
+"rank": 481,
+"es": "nuestra",
+"en": "our",
+"emoji": "👨‍👩‍👧🔗♀️",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "nuestros",
+"rank": 482,
+"es": "nuestros",
+"en": "our",
+"emoji": "👨‍👩‍👧🔗🔗",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "sueno",
+"rank": 483,
+"es": "sueño",
+"en": "dream",
+"emoji": "😴💭",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "malo",
+"rank": 484,
+"es": "malo",
+"en": "bad",
+"emoji": "😈",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "amable",
+"rank": 485,
+"es": "amable",
+"en": "kind",
+"emoji": "🤗",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "generoso",
+"rank": 486,
+"es": "generoso",
+"en": "generous",
+"emoji": "🎁🙂",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "humilde",
+"rank": 487,
+"es": "humilde",
+"en": "humble",
+"emoji": "🙏🌾",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "orgulloso",
+"rank": 488,
+"es": "orgulloso",
+"en": "proud",
+"emoji": "🦚",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "juego",
+"rank": 489,
+"es": "juego",
+"en": "game",
+"emoji": "🎮",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "celoso",
+"rank": 490,
+"es": "celoso",
+"en": "jealous",
+"emoji": "😒",
+"tier": 5,
+"band": "B1",
+"stretches": [
+16,
+17,
+18,
+19
+]
+},
+{
+"id": "paciente",
+"rank": 491,
+"es": "paciente",
+"en": "patient",
+"emoji": "⏳",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "tuyo",
+"rank": 492,
+"es": "tuyo",
+"en": "yours",
+"emoji": "👉✅",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "suyo",
+"rank": 493,
+"es": "suyo",
+"en": "his / hers / yours",
+"emoji": "🧑✅",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "fiel",
+"rank": 494,
+"es": "fiel",
+"en": "faithful",
+"emoji": "🐕",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "jugar",
+"rank": 495,
+"es": "jugar",
+"en": "to play",
+"emoji": "🕹️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "enojado",
+"rank": 496,
+"es": "enojado",
+"en": "angry",
+"emoji": "😡",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "egoista",
+"rank": 497,
+"es": "egoísta",
+"en": "selfish",
+"emoji": "🙄",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "hablo",
+"rank": 498,
+"es": "habló",
+"en": "spoke",
+"emoji": "🗣️⏪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "escucho",
+"rank": 499,
+"es": "escuchó",
+"en": "listened",
+"emoji": "👂⏪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "lanzo",
+"rank": 500,
+"es": "lanzó",
+"en": "threw",
+"emoji": "🤾⏪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "jugador",
+"rank": 501,
+"es": "jugador",
+"en": "player",
+"emoji": "🏅",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "cayo",
+"rank": 502,
+"es": "cayó",
+"en": "fell",
+"emoji": "⬇️🍂",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "gano",
+"rank": 503,
+"es": "ganó",
+"en": "won",
+"emoji": "🏆⏪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "celebro",
+"rank": 504,
+"es": "celebró",
+"en": "celebrated",
+"emoji": "🥳⏪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "oro",
+"rank": 505,
+"es": "oró",
+"en": "prayed",
+"emoji": "🙏⏪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "grito",
+"rank": 506,
+"es": "gritó",
+"en": "shouted",
+"emoji": "📢⏪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "equipo",
+"rank": 507,
+"es": "equipo",
+"en": "team",
+"emoji": "🏐",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "entro",
+"rank": 508,
+"es": "entró",
+"en": "entered",
+"emoji": "🚪➡️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "peleo",
+"rank": 509,
+"es": "peleó",
+"en": "fought",
+"emoji": "🥊⏪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "respondio",
+"rank": 510,
+"es": "respondió",
+"en": "answered",
+"emoji": "💬↩️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "salio",
+"rank": 511,
+"es": "salió",
+"en": "went out",
+"emoji": "🚪⬅️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "volvio",
+"rank": 512,
+"es": "volvió",
+"en": "returned",
+"emoji": "🔙🚶",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "futbol",
+"rank": 513,
+"es": "fútbol",
+"en": "football",
+"emoji": "⚽",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "subio",
+"rank": 514,
+"es": "subió",
+"en": "went up",
+"emoji": "⬆️🧗",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "bajo",
+"rank": 515,
+"es": "bajó",
+"en": "went down",
+"emoji": "⬇️🚶",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "llegue",
+"rank": 516,
+"es": "llegué",
+"en": "I arrived",
+"emoji": "🙋🏁",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "llegaste",
+"rank": 517,
+"es": "llegaste",
+"en": "you arrived",
+"emoji": "👉🏁",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "llego",
+"rank": 518,
+"es": "llegó",
+"en": "he / she arrived",
+"emoji": "🧑🏁",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "deporte",
+"rank": 519,
+"es": "deporte",
+"en": "sport",
+"emoji": "🏀",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "llegaron",
+"rank": 520,
+"es": "llegaron",
+"en": "they arrived",
+"emoji": "👥🏁",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "gigante",
+"rank": 521,
+"es": "gigante",
+"en": "giant",
+"emoji": "🧌",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "valle",
+"rank": 522,
+"es": "valle",
+"en": "valley",
+"emoji": "🏞️🌫️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "ejercito",
+"rank": 523,
+"es": "ejército",
+"en": "army",
+"emoji": "🪖⚔️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "escudo",
+"rank": 524,
+"es": "escudo",
+"en": "shield",
+"emoji": "🛡️🔶",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "gol",
+"rank": 525,
+"es": "gol",
+"en": "goal",
+"emoji": "🥅",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "lanza",
+"rank": 526,
+"es": "lanza",
+"en": "spear",
+"emoji": "🔱",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "pastor",
+"rank": 527,
+"es": "pastor",
+"en": "shepherd",
+"emoji": "🐑🧑‍🌾",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "rey",
+"rank": 528,
+"es": "rey",
+"en": "king",
+"emoji": "🤴",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "honda",
+"rank": 529,
+"es": "honda",
+"en": "sling",
+"emoji": "🎯",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "ayer",
+"rank": 530,
+"es": "ayer",
+"en": "yesterday",
+"emoji": "📅⏪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "premio",
+"rank": 531,
+"es": "premio",
+"en": "prize",
+"emoji": "🎖️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "entonces",
+"rank": 532,
+"es": "entonces",
+"en": "then",
+"emoji": "⏺️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "luego",
+"rank": 533,
+"es": "luego",
+"en": "then",
+"emoji": "🔜",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "por-fin",
+"rank": 534,
+"es": "por fin",
+"en": "at last",
+"emoji": "🏁😅",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "llamo",
+"rank": 535,
+"es": "llamó",
+"en": "called",
+"emoji": "📞",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "red",
+"rank": 536,
+"es": "red",
+"en": "net",
+"emoji": "🕸️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "campeon",
+"rank": 537,
+"es": "campeón",
+"en": "champion",
+"emoji": "🏅",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "pescador",
+"rank": 538,
+"es": "pescador",
+"en": "fisherman",
+"emoji": "🎣",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "maestro",
+"rank": 539,
+"es": "maestro",
+"en": "teacher",
+"emoji": "👨‍🏫",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "trabajo",
+"rank": 540,
+"es": "trabajó",
+"en": "worked",
+"emoji": "🛠️⏪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "escucharon",
+"rank": 541,
+"es": "escucharon",
+"en": "they listened",
+"emoji": "👥👂⏪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "vas",
+"rank": 542,
+"es": "vas",
+"en": "you go",
+"emoji": "👉🚶➡️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "isla",
+"rank": 543,
+"es": "isla",
+"en": "island",
+"emoji": "🏝️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "cuestan",
+"rank": 544,
+"es": "cuestan",
+"en": "they cost",
+"emoji": "🏷️🏷️❓",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "se-levantan",
+"rank": 545,
+"es": "se levantan",
+"en": "they get up",
+"emoji": "👥⬆️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "tarde",
+"rank": 546,
+"es": "tarde",
+"en": "late",
+"emoji": "🌆",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "a-veces",
+"rank": 547,
+"es": "a veces",
+"en": "sometimes",
+"emoji": "🌗",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "almuerzo",
+"rank": 548,
+"es": "almuerzo",
+"en": "lunch",
+"emoji": "🥪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "costa",
+"rank": 549,
+"es": "costa",
+"en": "coast",
+"emoji": "🏖️🌊",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "nariz",
+"rank": 550,
+"es": "nariz",
+"en": "nose",
+"emoji": "👃",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "medicina",
+"rank": 551,
+"es": "medicina",
+"en": "medicine",
+"emoji": "💊",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "fiebre",
+"rank": 552,
+"es": "fiebre",
+"en": "fever",
+"emoji": "🌡️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "diente",
+"rank": 553,
+"es": "diente",
+"en": "tooth",
+"emoji": "🦷",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "viajar",
+"rank": 554,
+"es": "viajar",
+"en": "to travel",
+"emoji": "✈️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "puerto",
+"rank": 555,
+"es": "puerto",
+"en": "port",
+"emoji": "⚓",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "el-viajero",
+"rank": 556,
+"es": "el viajero",
+"en": "the traveler",
+"emoji": "🧳🚶",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "la-maleta",
+"rank": 557,
+"es": "la maleta",
+"en": "the suitcase",
+"emoji": "🧳📦",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "la-estacion",
+"rank": 558,
+"es": "la estación",
+"en": "the station",
+"emoji": "🚉",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "llegar",
+"rank": 559,
+"es": "llegar",
+"en": "to arrive",
+"emoji": "🏁",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "salir",
+"rank": 560,
+"es": "salir",
+"en": "to leave",
+"emoji": "🚶‍♂️🚪",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "ruta",
+"rank": 561,
+"es": "ruta",
+"en": "route",
+"emoji": "🧭🛣️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "volver",
+"rank": 562,
+"es": "volver",
+"en": "to return",
+"emoji": "↩️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "perderse",
+"rank": 563,
+"es": "perderse",
+"en": "to get lost",
+"emoji": "🧭",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "encontrar",
+"rank": 564,
+"es": "encontrar",
+"en": "to find",
+"emoji": "🔍",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "buscar",
+"rank": 565,
+"es": "buscar",
+"en": "to look for",
+"emoji": "🔎👀",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "el-peligro",
+"rank": 566,
+"es": "el peligro",
+"en": "the danger",
+"emoji": "⚠️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "carretera",
+"rank": 567,
+"es": "carretera",
+"en": "highway",
+"emoji": "🚧🛣️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "seguro",
+"rank": 568,
+"es": "seguro",
+"en": "safe",
+"emoji": "🔐",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "peligroso",
+"rank": 569,
+"es": "peligroso",
+"en": "dangerous",
+"emoji": "☠️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "despacio",
+"rank": 570,
+"es": "despacio",
+"en": "slowly",
+"emoji": "🐢",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "rapido",
+"rank": 571,
+"es": "rápido",
+"en": "fast",
+"emoji": "🐇",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "cansado",
+"rank": 572,
+"es": "cansado",
+"en": "tired",
+"emoji": "🥱",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "barrio",
+"rank": 573,
+"es": "barrio",
+"en": "neighbourhood",
+"emoji": "🏙️🏘️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "descansar",
+"rank": 574,
+"es": "descansar",
+"en": "to rest",
+"emoji": "🛋️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "la-posada",
+"rank": 575,
+"es": "la posada",
+"en": "the inn",
+"emoji": "🏨",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "el-companero",
+"rank": 576,
+"es": "el compañero",
+"en": "the companion",
+"emoji": "🚶🚶",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "la-cabeza",
+"rank": 577,
+"es": "la cabeza",
+"en": "the head",
+"emoji": "🗣️👤",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "el-corazon",
+"rank": 578,
+"es": "el corazón",
+"en": "the heart",
+"emoji": "🫀",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "animal",
+"rank": 579,
+"es": "animal",
+"en": "animal",
+"emoji": "🐾",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "la-mano",
+"rank": 580,
+"es": "la mano",
+"en": "the hand",
+"emoji": "🤲",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "el-pie",
+"rank": 581,
+"es": "el pie",
+"en": "the foot",
+"emoji": "🦶🦶",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "el-ojo",
+"rank": 582,
+"es": "el ojo",
+"en": "the eye",
+"emoji": "👁️👁️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "la-boca",
+"rank": 583,
+"es": "la boca",
+"en": "the mouth",
+"emoji": "👄🗣️",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "la-oreja",
+"rank": 584,
+"es": "la oreja",
+"en": "the ear",
+"emoji": "👂",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "ganado",
+"rank": 585,
+"es": "ganado",
+"en": "cattle",
+"emoji": "🐂",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "la-espalda",
+"rank": 586,
+"es": "la espalda",
+"en": "the back",
+"emoji": "🔙",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "doler",
+"rank": 587,
+"es": "doler",
+"en": "to hurt",
+"emoji": "😣",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "la-medicina",
+"rank": 588,
+"es": "la medicina",
+"en": "the medicine",
+"emoji": "💊💉",
+"tier": 6,
+"band": "B1",
+"stretches": [
+20,
+21,
+22,
+23
+]
+},
+{
+"id": "el-medico",
+"rank": 589,
+"es": "el médico",
+"en": "the doctor",
+"emoji": "👨‍⚕️",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "curar",
+"rank": 590,
+"es": "curar",
+"en": "to heal",
+"emoji": "🩺",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "aire",
+"rank": 591,
+"es": "aire",
+"en": "air",
+"emoji": "🫧",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-herida",
+"rank": 592,
+"es": "la herida",
+"en": "the wound",
+"emoji": "🩸",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-fiebre",
+"rank": 593,
+"es": "la fiebre",
+"en": "the fever",
+"emoji": "🤒🌡️",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "fuerte",
+"rank": 594,
+"es": "fuerte",
+"en": "strong",
+"emoji": "🏋️",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "debil",
+"rank": 595,
+"es": "débil",
+"en": "weak",
+"emoji": "🥀",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-fuerza",
+"rank": 596,
+"es": "la fuerza",
+"en": "the strength",
+"emoji": "💪💥",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "clima",
+"rank": 597,
+"es": "clima",
+"en": "climate",
+"emoji": "🌡️🌍",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "respirar",
+"rank": 598,
+"es": "respirar",
+"en": "to breathe",
+"emoji": "😮‍💨",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-desayuno",
+"rank": 599,
+"es": "el desayuno",
+"en": "breakfast",
+"emoji": "🥞☕",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-almuerzo",
+"rank": 600,
+"es": "el almuerzo",
+"en": "lunch",
+"emoji": "🥗🍗",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-cena",
+"rank": 601,
+"es": "la cena",
+"en": "dinner",
+"emoji": "🍝🌙",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "tener-hambre",
+"rank": 602,
+"es": "tener hambre",
+"en": "to be hungry",
+"emoji": "🤤🍴",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "calor",
+"rank": 603,
+"es": "calor",
+"en": "heat",
+"emoji": "🥵☀️",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "tener-sed",
+"rank": 604,
+"es": "tener sed",
+"en": "to be thirsty",
+"emoji": "🥵💧",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-pescado",
+"rank": 605,
+"es": "el pescado",
+"en": "the fish",
+"emoji": "🐠",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-carne",
+"rank": 606,
+"es": "la carne",
+"en": "the meat",
+"emoji": "🥩",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-sopa",
+"rank": 607,
+"es": "la sopa",
+"en": "the soup",
+"emoji": "🍜",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-vino",
+"rank": 608,
+"es": "el vino",
+"en": "the wine",
+"emoji": "🍷",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "bonito",
+"rank": 609,
+"es": "bonito",
+"en": "pretty",
+"emoji": "🌈",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-banquete",
+"rank": 610,
+"es": "el banquete",
+"en": "the banquet",
+"emoji": "🍖",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-cuenta",
+"rank": 611,
+"es": "la cuenta",
+"en": "the bill",
+"emoji": "🧾",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "probar",
+"rank": 612,
+"es": "probar",
+"en": "to taste",
+"emoji": "👅",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "cocinar",
+"rank": 613,
+"es": "cocinar",
+"en": "to cook",
+"emoji": "👨‍🍳",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "delicioso",
+"rank": 614,
+"es": "delicioso",
+"en": "delicious",
+"emoji": "😋🍰",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "hermoso",
+"rank": 615,
+"es": "hermoso",
+"en": "beautiful",
+"emoji": "🦋",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "sabroso",
+"rank": 616,
+"es": "sabroso",
+"en": "tasty",
+"emoji": "😋",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "amargo",
+"rank": 617,
+"es": "amargo",
+"en": "bitter",
+"emoji": "🍋",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "dulce",
+"rank": 618,
+"es": "dulce",
+"en": "sweet",
+"emoji": "🍭",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "compartir",
+"rank": 619,
+"es": "compartir",
+"en": "to share",
+"emoji": "🤲",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-bendicion",
+"rank": 620,
+"es": "la bendición",
+"en": "the blessing",
+"emoji": "🙌✨",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "lindo",
+"rank": 621,
+"es": "lindo",
+"en": "cute",
+"emoji": "🐰",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "dar-gracias",
+"rank": 622,
+"es": "dar gracias",
+"en": "to give thanks",
+"emoji": "🙏🏼",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-ropa",
+"rank": 623,
+"es": "la ropa",
+"en": "clothes",
+"emoji": "👚👖",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-camisa",
+"rank": 624,
+"es": "la camisa",
+"en": "the shirt",
+"emoji": "👕",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "los-zapatos",
+"rank": 625,
+"es": "los zapatos",
+"en": "the shoes",
+"emoji": "👟👟",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-abrigo",
+"rank": 626,
+"es": "el abrigo",
+"en": "the coat",
+"emoji": "🧥❄️",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "feliz",
+"rank": 627,
+"es": "feliz",
+"en": "happy",
+"emoji": "🥰",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-sombrero",
+"rank": 628,
+"es": "el sombrero",
+"en": "the hat",
+"emoji": "👒",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-precio",
+"rank": 629,
+"es": "el precio",
+"en": "the price",
+"emoji": "💲",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "pagar",
+"rank": 630,
+"es": "pagar",
+"en": "to pay",
+"emoji": "💳",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "gastar",
+"rank": 631,
+"es": "gastar",
+"en": "to spend",
+"emoji": "💸",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "ahorrar",
+"rank": 632,
+"es": "ahorrar",
+"en": "to save",
+"emoji": "🏦",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "triste",
+"rank": 633,
+"es": "triste",
+"en": "sad",
+"emoji": "☹️",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-dinero",
+"rank": 634,
+"es": "el dinero",
+"en": "the money",
+"emoji": "💵",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-oferta",
+"rank": 635,
+"es": "la oferta",
+"en": "the offer",
+"emoji": "🏷️🔥",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "probarse",
+"rank": 636,
+"es": "probarse",
+"en": "to try on",
+"emoji": "👗🪞",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-talla",
+"rank": 637,
+"es": "la talla",
+"en": "the size",
+"emoji": "📏",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-tunica",
+"rank": 638,
+"es": "la túnica",
+"en": "the tunic",
+"emoji": "👘",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "tranquilo",
+"rank": 639,
+"es": "tranquilo",
+"en": "calm",
+"emoji": "🧘",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-manto",
+"rank": 640,
+"es": "el manto",
+"en": "the cloak",
+"emoji": "🧣",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "pronto",
+"rank": 641,
+"es": "pronto",
+"en": "soon",
+"emoji": "⌚",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "muchas-veces",
+"rank": 642,
+"es": "muchas veces",
+"en": "often",
+"emoji": "🔁🔁🔁",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-futuro",
+"rank": 643,
+"es": "el futuro",
+"en": "the future",
+"emoji": "🔮",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-pasado",
+"rank": 644,
+"es": "el pasado",
+"en": "the past",
+"emoji": "📜",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "loco",
+"rank": 645,
+"es": "loco",
+"en": "crazy",
+"emoji": "🥴",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-presente",
+"rank": 646,
+"es": "el presente",
+"en": "the present",
+"emoji": "📍🕐",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "esperar",
+"rank": 647,
+"es": "esperar",
+"en": "to wait",
+"emoji": "⌛",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "prometer",
+"rank": 648,
+"es": "prometer",
+"en": "to promise",
+"emoji": "🤞",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "planear",
+"rank": 649,
+"es": "planear",
+"en": "to plan",
+"emoji": "📝🗺️",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "decidir",
+"rank": 650,
+"es": "decidir",
+"en": "to decide",
+"emoji": "✅",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "tonto",
+"rank": 651,
+"es": "tonto",
+"en": "silly",
+"emoji": "🙃",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-promesa",
+"rank": 652,
+"es": "la promesa",
+"en": "the promise",
+"emoji": "🤙📜",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-alegria",
+"rank": 653,
+"es": "la alegría",
+"en": "joy",
+"emoji": "😁",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-tristeza",
+"rank": 654,
+"es": "la tristeza",
+"en": "sadness",
+"emoji": "😢",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "el-enojo",
+"rank": 655,
+"es": "el enojo",
+"en": "anger",
+"emoji": "💢",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-paz",
+"rank": 656,
+"es": "la paz",
+"en": "peace",
+"emoji": "🕊️☮️",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "rico",
+"rank": 657,
+"es": "rico",
+"en": "rich",
+"emoji": "💰🎩",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-paciencia",
+"rank": 658,
+"es": "la paciencia",
+"en": "patience",
+"emoji": "🐌⏳",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-bondad",
+"rank": 659,
+"es": "la bondad",
+"en": "kindness",
+"emoji": "🤗❤️",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "valiente",
+"rank": 660,
+"es": "valiente",
+"en": "brave",
+"emoji": "🦸",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "cobarde",
+"rank": 661,
+"es": "cobarde",
+"en": "cowardly",
+"emoji": "🐔",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "sabio",
+"rank": 662,
+"es": "sabio",
+"en": "wise",
+"emoji": "🦉",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "facil",
+"rank": 663,
+"es": "fácil",
+"en": "easy",
+"emoji": "🟢",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "necio",
+"rank": 664,
+"es": "necio",
+"en": "foolish",
+"emoji": "🤡",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "honesto",
+"rank": 665,
+"es": "honesto",
+"en": "honest",
+"emoji": "⚖️",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "confiar",
+"rank": 666,
+"es": "confiar",
+"en": "to trust",
+"emoji": "🤝🏽",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "perdonar",
+"rank": 667,
+"es": "perdonar",
+"en": "to forgive",
+"emoji": "🤝💞",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "temer",
+"rank": 668,
+"es": "temer",
+"en": "to fear",
+"emoji": "😰",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "dificil",
+"rank": 669,
+"es": "difícil",
+"en": "difficult",
+"emoji": "🔴",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "alegrarse",
+"rank": 670,
+"es": "alegrarse",
+"en": "to rejoice",
+"emoji": "🎉",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "creer",
+"rank": 671,
+"es": "creer",
+"en": "to believe",
+"emoji": "🙏🤍",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "pensar",
+"rank": 672,
+"es": "pensar",
+"en": "to think",
+"emoji": "💭",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "opinar",
+"rank": 673,
+"es": "opinar",
+"en": "to have an opinion",
+"emoji": "🗨️💭",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "tener-razon",
+"rank": 674,
+"es": "tener razón",
+"en": "to be right",
+"emoji": "✅🧠",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "largo",
+"rank": 675,
+"es": "largo",
+"en": "long",
+"emoji": "↔️🪢",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "equivocarse",
+"rank": 676,
+"es": "equivocarse",
+"en": "to be mistaken",
+"emoji": "🙈❌",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "quizas",
+"rank": 677,
+"es": "quizás",
+"en": "perhaps",
+"emoji": "🤔",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "probablemente",
+"rank": 678,
+"es": "probablemente",
+"en": "probably",
+"emoji": "🎲🤔",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "seguramente",
+"rank": 679,
+"es": "seguramente",
+"en": "surely",
+"emoji": "✅💯",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "sin-embargo",
+"rank": 680,
+"es": "sin embargo",
+"en": "however",
+"emoji": "↩️⚡",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "corto",
+"rank": 681,
+"es": "corto",
+"en": "short",
+"emoji": "🤏",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "por-eso",
+"rank": 682,
+"es": "por eso",
+"en": "that is why",
+"emoji": "👉🔚",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "ademas",
+"rank": 683,
+"es": "además",
+"en": "besides",
+"emoji": "➕➕",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "aunque",
+"rank": 684,
+"es": "aunque",
+"en": "although",
+"emoji": "🌧️☀️",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "sin-duda",
+"rank": 685,
+"es": "sin duda",
+"en": "without a doubt",
+"emoji": "💯😌",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "la-verdad",
+"rank": 686,
+"es": "la verdad",
+"en": "the truth",
+"emoji": "🌟💎",
+"tier": 7,
+"band": "B1",
+"stretches": [
+24,
+25,
+26,
+27
+]
+},
+{
+"id": "cuidado",
+"rank": 687,
+"es": "cuidado",
+"en": "careful",
+"emoji": "🚸",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-mentira",
+"rank": 688,
+"es": "la mentira",
+"en": "the lie",
+"emoji": "🤥",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-trabajo",
+"rank": 689,
+"es": "el trabajo",
+"en": "the work",
+"emoji": "🛠️",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-empleo",
+"rank": 690,
+"es": "el empleo",
+"en": "the job",
+"emoji": "💼",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-trabajador",
+"rank": 691,
+"es": "el trabajador",
+"en": "the worker",
+"emoji": "👷",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-jefe",
+"rank": 692,
+"es": "el jefe",
+"en": "the boss",
+"emoji": "🧑‍💼👔",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "secreto",
+"rank": 693,
+"es": "secreto",
+"en": "secret",
+"emoji": "🤫",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-siervo",
+"rank": 694,
+"es": "el siervo",
+"en": "the servant",
+"emoji": "🙇‍♂️",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-salario",
+"rank": 695,
+"es": "el salario",
+"en": "the wages",
+"emoji": "💵📅",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-tarea",
+"rank": 696,
+"es": "la tarea",
+"en": "the task",
+"emoji": "📋✅",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-deber",
+"rank": 697,
+"es": "el deber",
+"en": "the duty",
+"emoji": "📌🫡",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-responsabilidad",
+"rank": 698,
+"es": "la responsabilidad",
+"en": "the responsibility",
+"emoji": "🎒⚖️",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "regla",
+"rank": 699,
+"es": "regla",
+"en": "rule",
+"emoji": "📏",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "cumplir",
+"rank": 700,
+"es": "cumplir",
+"en": "to fulfil",
+"emoji": "✔️🤝",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "ayudar",
+"rank": 701,
+"es": "ayudar",
+"en": "to help",
+"emoji": "🆘",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "servir",
+"rank": 702,
+"es": "servir",
+"en": "to serve",
+"emoji": "🍵",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "dirigir",
+"rank": 703,
+"es": "dirigir",
+"en": "to lead",
+"emoji": "🧭🏽",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "obedecer",
+"rank": 704,
+"es": "obedecer",
+"en": "to obey",
+"emoji": "🧒👍",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "memoria",
+"rank": 705,
+"es": "memoria",
+"en": "memory",
+"emoji": "🐘",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-esfuerzo",
+"rank": 706,
+"es": "el esfuerzo",
+"en": "the effort",
+"emoji": "😤💪",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-exito",
+"rank": 707,
+"es": "el éxito",
+"en": "the success",
+"emoji": "🥇🎉",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-fracaso",
+"rank": 708,
+"es": "el fracaso",
+"en": "the failure",
+"emoji": "😞💔",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "lograr",
+"rank": 709,
+"es": "lograr",
+"en": "to achieve",
+"emoji": "🎯✅",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-reunion",
+"rank": 710,
+"es": "la reunión",
+"en": "the meeting",
+"emoji": "👥🪑",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "letra",
+"rank": 711,
+"es": "letra",
+"en": "letter (of the alphabet)",
+"emoji": "🔤",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-comunidad",
+"rank": 712,
+"es": "la comunidad",
+"en": "the community",
+"emoji": "🏘️🤝",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-iglesia",
+"rank": 713,
+"es": "la iglesia",
+"en": "the church",
+"emoji": "⛪🔔",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-vecino",
+"rank": 714,
+"es": "el vecino",
+"en": "the neighbor",
+"emoji": "🏠👨",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-limosna",
+"rank": 715,
+"es": "la limosna",
+"en": "alms",
+"emoji": "🪙🤲",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-hospitalidad",
+"rank": 716,
+"es": "la hospitalidad",
+"en": "hospitality",
+"emoji": "🚪🫖",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "palabra",
+"rank": 717,
+"es": "palabra",
+"en": "word",
+"emoji": "🔤💬",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-huesped",
+"rank": 718,
+"es": "el huésped",
+"en": "the guest",
+"emoji": "🛎️",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "congregarse",
+"rank": 719,
+"es": "congregarse",
+"en": "to gather",
+"emoji": "👥⛪",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-oracion",
+"rank": 720,
+"es": "la oración",
+"en": "the prayer",
+"emoji": "🙏🏾",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "cantar",
+"rank": 721,
+"es": "cantar",
+"en": "to sing",
+"emoji": "🎤",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-alabanza",
+"rank": 722,
+"es": "la alabanza",
+"en": "the praise",
+"emoji": "🙌🎶",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "frase",
+"rank": 723,
+"es": "frase",
+"en": "sentence",
+"emoji": "🗨️",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-sermon",
+"rank": 724,
+"es": "el sermón",
+"en": "the sermon",
+"emoji": "🗣️📖",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-ofrenda",
+"rank": 725,
+"es": "la ofrenda",
+"en": "the offering",
+"emoji": "🧺🏽",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-culto",
+"rank": 726,
+"es": "el culto",
+"en": "the worship service",
+"emoji": "⛪🕯️",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-ministerio",
+"rank": 727,
+"es": "el ministerio",
+"en": "the ministry",
+"emoji": "🕊️🛠️",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-unidad",
+"rank": 728,
+"es": "la unidad",
+"en": "the unity",
+"emoji": "🔗👥",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "idioma",
+"rank": 729,
+"es": "idioma",
+"en": "language",
+"emoji": "🗣️🌐",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-projimo",
+"rank": 730,
+"es": "el prójimo",
+"en": "the neighbor",
+"emoji": "🤝🧍",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-mundo",
+"rank": 731,
+"es": "el mundo",
+"en": "the world",
+"emoji": "🌐",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-tierra",
+"rank": 732,
+"es": "la tierra",
+"en": "the earth",
+"emoji": "🌍",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-mar",
+"rank": 733,
+"es": "el mar",
+"en": "the sea",
+"emoji": "🌊",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-cielo",
+"rank": 734,
+"es": "el cielo",
+"en": "the sky",
+"emoji": "🌌",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "lengua",
+"rank": 735,
+"es": "lengua",
+"en": "tongue",
+"emoji": "👅💬",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-tormenta",
+"rank": 736,
+"es": "la tormenta",
+"en": "the storm",
+"emoji": "⛈️",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-lluvia",
+"rank": 737,
+"es": "la lluvia",
+"en": "the rain",
+"emoji": "☔",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-trueno",
+"rank": 738,
+"es": "el trueno",
+"en": "the thunder",
+"emoji": "🌩️",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-relampago",
+"rank": 739,
+"es": "el relámpago",
+"en": "the lightning",
+"emoji": "⚡",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-sequia",
+"rank": 740,
+"es": "la sequía",
+"en": "the drought",
+"emoji": "🏜️🔥",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "oir",
+"rank": 741,
+"es": "oír",
+"en": "to hear",
+"emoji": "🦻",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-cosecha",
+"rank": 742,
+"es": "la cosecha",
+"en": "the harvest",
+"emoji": "🌾🧺",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "sembrar",
+"rank": 743,
+"es": "sembrar",
+"en": "to sow",
+"emoji": "🌱🤲",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "cosechar",
+"rank": 744,
+"es": "cosechar",
+"en": "to reap",
+"emoji": "✂️",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-fruto",
+"rank": 745,
+"es": "el fruto",
+"en": "the fruit",
+"emoji": "🍑",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-semilla",
+"rank": 746,
+"es": "la semilla",
+"en": "the seed",
+"emoji": "🌰",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "cocina",
+"rank": 747,
+"es": "cocina",
+"en": "kitchen",
+"emoji": "🍳",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-raiz",
+"rank": 748,
+"es": "la raíz",
+"en": "the root",
+"emoji": "🌿🪴",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "crecer",
+"rank": 749,
+"es": "crecer",
+"en": "to grow",
+"emoji": "📈🌱",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "florecer",
+"rank": 750,
+"es": "florecer",
+"en": "to bloom",
+"emoji": "🌺",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-creacion",
+"rank": 751,
+"es": "la creación",
+"en": "the creation",
+"emoji": "🌍🌟",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-problema",
+"rank": 752,
+"es": "el problema",
+"en": "the problem",
+"emoji": "❗",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "habitacion",
+"rank": 753,
+"es": "habitación",
+"en": "room",
+"emoji": "🛏️🚪",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-solucion",
+"rank": 754,
+"es": "la solución",
+"en": "the solution",
+"emoji": "💡✅",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-error",
+"rank": 755,
+"es": "el error",
+"en": "the mistake",
+"emoji": "❌",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-dificultad",
+"rank": 756,
+"es": "la dificultad",
+"en": "the difficulty",
+"emoji": "⛰️😓",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "resolver",
+"rank": 757,
+"es": "resolver",
+"en": "to solve",
+"emoji": "🧩✅",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "intentar",
+"rank": 758,
+"es": "intentar",
+"en": "to try",
+"emoji": "🔁💪",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "sala",
+"rank": 759,
+"es": "sala",
+"en": "living room",
+"emoji": "🖼️🛋️",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "arreglar",
+"rank": 760,
+"es": "arreglar",
+"en": "to fix",
+"emoji": "🔧",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "romper",
+"rank": 761,
+"es": "romper",
+"en": "to break",
+"emoji": "💔",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "perder",
+"rank": 762,
+"es": "perder",
+"en": "to lose",
+"emoji": "📉",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "ganar",
+"rank": 763,
+"es": "ganar",
+"en": "to win",
+"emoji": "🏆",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-tentacion",
+"rank": 764,
+"es": "la tentación",
+"en": "the temptation",
+"emoji": "🍎🐍",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "madera",
+"rank": 765,
+"es": "madera",
+"en": "wood",
+"emoji": "🪵",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "resistir",
+"rank": 766,
+"es": "resistir",
+"en": "to resist",
+"emoji": "🛡️😤",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "caer",
+"rank": 767,
+"es": "caer",
+"en": "to fall",
+"emoji": "🍃",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-prueba",
+"rank": 768,
+"es": "la prueba",
+"en": "the trial",
+"emoji": "📝🔥",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "soportar",
+"rank": 769,
+"es": "soportar",
+"en": "to endure",
+"emoji": "🏋️😣",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-lucha",
+"rank": 770,
+"es": "la lucha",
+"en": "the struggle",
+"emoji": "🥊",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "papel",
+"rank": 771,
+"es": "papel",
+"en": "paper",
+"emoji": "📄",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "luchar",
+"rank": 772,
+"es": "luchar",
+"en": "to fight",
+"emoji": "🤺",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "vencer",
+"rank": 773,
+"es": "vencer",
+"en": "to overcome",
+"emoji": "🥇",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-argumento",
+"rank": 774,
+"es": "el argumento",
+"en": "the argument",
+"emoji": "🗣️📌",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-razon",
+"rank": 775,
+"es": "la razón",
+"en": "the reason",
+"emoji": "🧠💡",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-consecuencia",
+"rank": 776,
+"es": "la consecuencia",
+"en": "the consequence",
+"emoji": "🎳💥",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "hoja",
+"rank": 777,
+"es": "hoja",
+"en": "leaf",
+"emoji": "🍁",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "la-causa",
+"rank": 778,
+"es": "la causa",
+"en": "the cause",
+"emoji": "🔙💡",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "el-proposito",
+"rank": 779,
+"es": "el propósito",
+"en": "the purpose",
+"emoji": "🎯🧭",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "demostrar",
+"rank": 780,
+"es": "demostrar",
+"en": "to demonstrate",
+"emoji": "📊👆",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "afirmar",
+"rank": 781,
+"es": "afirmar",
+"en": "to claim",
+"emoji": "☝️✅",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "negar",
+"rank": 782,
+"es": "negar",
+"en": "to deny",
+"emoji": "🙅",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "caja",
+"rank": 783,
+"es": "caja",
+"en": "box",
+"emoji": "📦",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "admitir",
+"rank": 784,
+"es": "admitir",
+"en": "to admit",
+"emoji": "🙋✋",
+"tier": 8,
+"band": "B2",
+"stretches": [
+28,
+29,
+30,
+31
+]
+},
+{
+"id": "reconocer",
+"rank": 785,
+"es": "reconocer",
+"en": "to acknowledge",
+"emoji": "👀🤝",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "apoyar",
+"rank": 786,
+"es": "apoyar",
+"en": "to support",
+"emoji": "🤝🧱",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "rechazar",
+"rank": 787,
+"es": "rechazar",
+"en": "to reject",
+"emoji": "🙅‍♂️✋",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "convencer",
+"rank": 788,
+"es": "convencer",
+"en": "to convince",
+"emoji": "🗣️🤝",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "bolsa",
+"rank": 789,
+"es": "bolsa",
+"en": "bag",
+"emoji": "👜",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-evidencia",
+"rank": 790,
+"es": "la evidencia",
+"en": "the evidence",
+"emoji": "🔍📄",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-conclusion",
+"rank": 791,
+"es": "la conclusión",
+"en": "the conclusion",
+"emoji": "🏁📝",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "contradecir",
+"rank": 792,
+"es": "contradecir",
+"en": "to contradict",
+"emoji": "⚡🗣️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "suponer",
+"rank": 793,
+"es": "suponer",
+"en": "to suppose",
+"emoji": "🤔🎲",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "sugerir",
+"rank": 794,
+"es": "sugerir",
+"en": "to suggest",
+"emoji": "💡👉",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "oro",
+"rank": 795,
+"es": "oro",
+"en": "gold",
+"emoji": "💛",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "advertir",
+"rank": 796,
+"es": "advertir",
+"en": "to warn",
+"emoji": "⚠️🗣️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-compromiso",
+"rank": 797,
+"es": "el compromiso",
+"en": "the commitment",
+"emoji": "🤝🔒",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-gracia",
+"rank": 798,
+"es": "la gracia",
+"en": "the grace",
+"emoji": "🎁👑",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-misericordia",
+"rank": 799,
+"es": "la misericordia",
+"en": "the mercy",
+"emoji": "🤲💗",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-arrepentimiento",
+"rank": 800,
+"es": "el arrepentimiento",
+"en": "the repentance",
+"emoji": "😢🔙",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "plata",
+"rank": 801,
+"es": "plata",
+"en": "silver",
+"emoji": "🥈",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "arrepentirse",
+"rank": 802,
+"es": "arrepentirse",
+"en": "to repent",
+"emoji": "🙇💔",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-conciencia",
+"rank": 803,
+"es": "la conciencia",
+"en": "the conscience",
+"emoji": "🧠⚖️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-culpa",
+"rank": 804,
+"es": "la culpa",
+"en": "the guilt",
+"emoji": "😔🔨",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-salvacion",
+"rank": 805,
+"es": "la salvación",
+"en": "the salvation",
+"emoji": "🛟✝️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-redencion",
+"rank": 806,
+"es": "la redención",
+"en": "the redemption",
+"emoji": "⛓️🔓",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "museo",
+"rank": 807,
+"es": "museo",
+"en": "museum",
+"emoji": "🏺",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-pecado",
+"rank": 808,
+"es": "el pecado",
+"en": "the sin",
+"emoji": "🍎❌",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-santidad",
+"rank": 809,
+"es": "la santidad",
+"en": "the holiness",
+"emoji": "😇✨",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-humildad",
+"rank": 810,
+"es": "la humildad",
+"en": "the humility",
+"emoji": "🙇🌱",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-gratitud",
+"rank": 811,
+"es": "la gratitud",
+"en": "the gratitude",
+"emoji": "🙏💛",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-fidelidad",
+"rank": 812,
+"es": "la fidelidad",
+"en": "the faithfulness",
+"emoji": "🐕❤️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "teatro",
+"rank": 813,
+"es": "teatro",
+"en": "theatre",
+"emoji": "🎭🎟️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-perdon",
+"rank": 814,
+"es": "el perdón",
+"en": "the forgiveness",
+"emoji": "🕊️🤍",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-sabiduria",
+"rank": 815,
+"es": "la sabiduría",
+"en": "the wisdom",
+"emoji": "🦉📚",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-discernimiento",
+"rank": 816,
+"es": "el discernimiento",
+"en": "the discernment",
+"emoji": "🔍⚖️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-eternidad",
+"rank": 817,
+"es": "la eternidad",
+"en": "the eternity",
+"emoji": "♾️🌌",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-justicia",
+"rank": 818,
+"es": "la justicia",
+"en": "the justice",
+"emoji": "⚖️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "palacio",
+"rank": 819,
+"es": "palacio",
+"en": "palace",
+"emoji": "🏰👑",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-injusticia",
+"rank": 820,
+"es": "la injusticia",
+"en": "the injustice",
+"emoji": "⚖️❌",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-derecho",
+"rank": 821,
+"es": "el derecho",
+"en": "the right",
+"emoji": "📜🛡️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-ley",
+"rank": 822,
+"es": "la ley",
+"en": "the law",
+"emoji": "📜⚖️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-juez",
+"rank": 823,
+"es": "el juez",
+"en": "the judge",
+"emoji": "👨‍⚖️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-castigo",
+"rank": 824,
+"es": "el castigo",
+"en": "the punishment",
+"emoji": "⛓️🔒",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "torre",
+"rank": 825,
+"es": "torre",
+"en": "tower",
+"emoji": "🗼",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-libertad",
+"rank": 826,
+"es": "la libertad",
+"en": "the freedom",
+"emoji": "🕊️🔓",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-esclavitud",
+"rank": 827,
+"es": "la esclavitud",
+"en": "the slavery",
+"emoji": "⛓️👤",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-pobre",
+"rank": 828,
+"es": "el pobre",
+"en": "the poor person",
+"emoji": "🥣",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-riqueza",
+"rank": 829,
+"es": "la riqueza",
+"en": "the wealth",
+"emoji": "💎💰",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-pobreza",
+"rank": 830,
+"es": "la pobreza",
+"en": "the poverty",
+"emoji": "🥣🕳️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "edificio",
+"rank": 831,
+"es": "edificio",
+"en": "building",
+"emoji": "🏬",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-gobierno",
+"rank": 832,
+"es": "el gobierno",
+"en": "the government",
+"emoji": "🏛️🏳️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-rey",
+"rank": 833,
+"es": "el rey",
+"en": "the king",
+"emoji": "👑",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-pueblo",
+"rank": 834,
+"es": "el pueblo",
+"en": "the people",
+"emoji": "👥🏘️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-guerra",
+"rank": 835,
+"es": "la guerra",
+"en": "the war",
+"emoji": "💣",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-huerfano",
+"rank": 836,
+"es": "el huérfano",
+"en": "the orphan",
+"emoji": "🧒🏿",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "mina",
+"rank": 837,
+"es": "mina",
+"en": "mine",
+"emoji": "⛏️🪨",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-viuda",
+"rank": 838,
+"es": "la viuda",
+"en": "the widow",
+"emoji": "🖤",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "defender",
+"rank": 839,
+"es": "defender",
+"en": "to defend",
+"emoji": "🛡️🙌",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "oprimir",
+"rank": 840,
+"es": "oprimir",
+"en": "to oppress",
+"emoji": "⬇️⛓️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-confianza",
+"rank": 841,
+"es": "la confianza",
+"en": "the trust",
+"emoji": "🤝🔒💚",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-desconfianza",
+"rank": 842,
+"es": "la desconfianza",
+"en": "the distrust",
+"emoji": "🤨🔒",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "trabajar",
+"rank": 843,
+"es": "trabajar",
+"en": "to work",
+"emoji": "💼",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-envidia",
+"rank": 844,
+"es": "la envidia",
+"en": "the envy",
+"emoji": "😒💚",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "los-celos",
+"rank": 845,
+"es": "los celos",
+"en": "the jealousy",
+"emoji": "👀💔",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-soledad",
+"rank": 846,
+"es": "la soledad",
+"en": "the loneliness",
+"emoji": "🧍🌫️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-consuelo",
+"rank": 847,
+"es": "el consuelo",
+"en": "the comfort",
+"emoji": "🫂",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "consolar",
+"rank": 848,
+"es": "consolar",
+"en": "to comfort",
+"emoji": "🤗🏽",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "estudiar",
+"rank": 849,
+"es": "estudiar",
+"en": "to study",
+"emoji": "📚✏️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-decepcion",
+"rank": 850,
+"es": "la decepción",
+"en": "the disappointment",
+"emoji": "😞🎈",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "reconciliar",
+"rank": 851,
+"es": "reconciliar",
+"en": "to reconcile",
+"emoji": "🤝💕",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-lealtad",
+"rank": 852,
+"es": "la lealtad",
+"en": "the loyalty",
+"emoji": "🐕‍🦺",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-traicion",
+"rank": 853,
+"es": "la traición",
+"en": "the betrayal",
+"emoji": "🗡️👤",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "traicionar",
+"rank": 854,
+"es": "traicionar",
+"en": "to betray",
+"emoji": "🗡️🤝",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "preguntar",
+"rank": 855,
+"es": "preguntar",
+"en": "to ask",
+"emoji": "🙋❓",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-rencor",
+"rank": 856,
+"es": "el rencor",
+"en": "the grudge",
+"emoji": "😠🧱",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-compasion",
+"rank": 857,
+"es": "la compasión",
+"en": "the compassion",
+"emoji": "🥺🤲",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-ternura",
+"rank": 858,
+"es": "la ternura",
+"en": "the tenderness",
+"emoji": "🧸💗",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-angustia",
+"rank": 859,
+"es": "la angustia",
+"en": "the anguish",
+"emoji": "😫🌀",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-serenidad",
+"rank": 860,
+"es": "la serenidad",
+"en": "the serenity",
+"emoji": "😌🏞️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "contar",
+"rank": 861,
+"es": "contar",
+"en": "to count",
+"emoji": "🔢🗣️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-anhelo",
+"rank": 862,
+"es": "el anhelo",
+"en": "the longing",
+"emoji": "🌠💭",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "no-obstante",
+"rank": 863,
+"es": "no obstante",
+"en": "nevertheless",
+"emoji": "🚧➡️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "por-consiguiente",
+"rank": 864,
+"es": "por consiguiente",
+"en": "consequently",
+"emoji": "➡️🔚",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "de-hecho",
+"rank": 865,
+"es": "de hecho",
+"en": "in fact",
+"emoji": "✔️🔎",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "en-efecto",
+"rank": 866,
+"es": "en efecto",
+"en": "indeed",
+"emoji": "✔️👍",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "regresar",
+"rank": 867,
+"es": "regresar",
+"en": "to come back",
+"emoji": "🔙",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "a-proposito",
+"rank": 868,
+"es": "a propósito",
+"en": "by the way",
+"emoji": "💡➡️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "en-definitiva",
+"rank": 869,
+"es": "en definitiva",
+"en": "ultimately",
+"emoji": "🏁🔚",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "si-bien",
+"rank": 870,
+"es": "si bien",
+"en": "although",
+"emoji": "⚖️☝️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "dado-que",
+"rank": 871,
+"es": "dado que",
+"en": "given that",
+"emoji": "🔗📌",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "puesto-que",
+"rank": 872,
+"es": "puesto que",
+"en": "since",
+"emoji": "🔗✅",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "levantar",
+"rank": 873,
+"es": "levantar",
+"en": "to lift",
+"emoji": "🏋️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "asi-pues",
+"rank": 874,
+"es": "así pues",
+"en": "thus",
+"emoji": "👉🔚",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "ahora-bien",
+"rank": 875,
+"es": "ahora bien",
+"en": "now then",
+"emoji": "⏱️➡️",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-voluntad",
+"rank": 876,
+"es": "la voluntad",
+"en": "the will",
+"emoji": "💪🧠",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-destino",
+"rank": 877,
+"es": "el destino",
+"en": "the destiny",
+"emoji": "🛤️🔮",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-providencia",
+"rank": 878,
+"es": "la providencia",
+"en": "the providence",
+"emoji": "👁️🙏",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "empezar",
+"rank": 879,
+"es": "empezar",
+"en": "to begin",
+"emoji": "🚦",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-misterio",
+"rank": 880,
+"es": "el misterio",
+"en": "the mystery",
+"emoji": "🕵️❓",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-apariencia",
+"rank": 881,
+"es": "la apariencia",
+"en": "the appearance",
+"emoji": "🎭",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "la-esencia",
+"rank": 882,
+"es": "la esencia",
+"en": "the essence",
+"emoji": "💎🫀",
+"tier": 9,
+"band": "B2",
+"stretches": [
+32,
+33,
+34,
+35
+]
+},
+{
+"id": "el-sentido",
+"rank": 883,
+"es": "el sentido",
+"en": "the meaning",
+"emoji": "🧭💬",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-paradoja",
+"rank": 884,
+"es": "la paradoja",
+"en": "the paradox",
+"emoji": "♾️🔄",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "terminar",
+"rank": 885,
+"es": "terminar",
+"en": "to finish",
+"emoji": "🔚",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-dilema",
+"rank": 886,
+"es": "el dilema",
+"en": "the dilemma",
+"emoji": "🔀❓",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-virtud",
+"rank": 887,
+"es": "la virtud",
+"en": "the virtue",
+"emoji": "🌟🧑",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-vicio",
+"rank": 888,
+"es": "el vicio",
+"en": "the vice",
+"emoji": "🚬❌",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-prudencia",
+"rank": 889,
+"es": "la prudencia",
+"en": "the prudence",
+"emoji": "🐍👀",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-templanza",
+"rank": 890,
+"es": "la templanza",
+"en": "the temperance",
+"emoji": "⚖️🍷",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "recibir",
+"rank": 891,
+"es": "recibir",
+"en": "to receive",
+"emoji": "📥",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-perseverancia",
+"rank": 892,
+"es": "la perseverancia",
+"en": "the perseverance",
+"emoji": "🧗🔁",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-renuncia",
+"rank": 893,
+"es": "la renuncia",
+"en": "the renunciation",
+"emoji": "🚪👋",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-sacrificio",
+"rank": 894,
+"es": "el sacrificio",
+"en": "the sacrifice",
+"emoji": "🔥🙏",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-plenitud",
+"rank": 895,
+"es": "la plenitud",
+"en": "the fullness",
+"emoji": "🌕",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "de-repente",
+"rank": 896,
+"es": "de repente",
+"en": "suddenly",
+"emoji": "⚡",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "enviar",
+"rank": 897,
+"es": "enviar",
+"en": "to send",
+"emoji": "📨",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "sin-querer",
+"rank": 898,
+"es": "sin querer",
+"en": "unintentionally",
+"emoji": "🙈🤷",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "de-memoria",
+"rank": 899,
+"es": "de memoria",
+"en": "by heart",
+"emoji": "🧠📖",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "en-vano",
+"rank": 900,
+"es": "en vano",
+"en": "in vain",
+"emoji": "🕳️🏃",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "tener-paciencia",
+"rank": 901,
+"es": "tener paciencia",
+"en": "to be patient",
+"emoji": "⏳😌",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "dar-fruto",
+"rank": 902,
+"es": "dar fruto",
+"en": "to bear fruit",
+"emoji": "🌳🍎",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "cambiar",
+"rank": 903,
+"es": "cambiar",
+"en": "to change",
+"emoji": "🔄",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "a-solas",
+"rank": 904,
+"es": "a solas",
+"en": "alone",
+"emoji": "🧍🌌",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "hacer-caso",
+"rank": 905,
+"es": "hacer caso",
+"en": "to pay attention",
+"emoji": "👂✅",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-peregrino",
+"rank": 906,
+"es": "el peregrino",
+"en": "the pilgrim",
+"emoji": "🥾🧳",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-peregrinacion",
+"rank": 907,
+"es": "la peregrinación",
+"en": "the pilgrimage",
+"emoji": "🛤️🥾",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-sendero",
+"rank": 908,
+"es": "el sendero",
+"en": "the path",
+"emoji": "🌲🛤️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "mover",
+"rank": 909,
+"es": "mover",
+"en": "to move",
+"emoji": "↔️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-senda",
+"rank": 910,
+"es": "la senda",
+"en": "the trail",
+"emoji": "🌲🥾",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-cumbre",
+"rank": 911,
+"es": "la cumbre",
+"en": "the summit",
+"emoji": "🏔️🚩",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-abismo",
+"rank": 912,
+"es": "el abismo",
+"en": "the abyss",
+"emoji": "🕳️⬇️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-afliccion",
+"rank": 913,
+"es": "la aflicción",
+"en": "the affliction",
+"emoji": "😢⛈️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-jubilo",
+"rank": 914,
+"es": "el júbilo",
+"en": "the jubilation",
+"emoji": "🎉🎶",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "sentir",
+"rank": 915,
+"es": "sentir",
+"en": "to feel",
+"emoji": "💓",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-cantico",
+"rank": 916,
+"es": "el cántico",
+"en": "the canticle",
+"emoji": "🎶",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-salmo",
+"rank": 917,
+"es": "el salmo",
+"en": "the psalm",
+"emoji": "🎼",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-parabola",
+"rank": 918,
+"es": "la parábola",
+"en": "the parable",
+"emoji": "📖🌾",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-profeta",
+"rank": 919,
+"es": "el profeta",
+"en": "the prophet",
+"emoji": "🧙",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-profecia",
+"rank": 920,
+"es": "la profecía",
+"en": "the prophecy",
+"emoji": "🔮📜",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "morir",
+"rank": 921,
+"es": "morir",
+"en": "to die",
+"emoji": "🥀",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-gloria",
+"rank": 922,
+"es": "la gloria",
+"en": "the glory",
+"emoji": "🌟",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-resplandor",
+"rank": 923,
+"es": "el resplandor",
+"en": "the radiance",
+"emoji": "✨🌟",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "matizar",
+"rank": 924,
+"es": "matizar",
+"en": "to nuance",
+"emoji": "🎨🔍",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "esclarecer",
+"rank": 925,
+"es": "esclarecer",
+"en": "to clarify",
+"emoji": "💡🔦",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "discernir",
+"rank": 926,
+"es": "discernir",
+"en": "to discern",
+"emoji": "🔍🤔",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "nacer",
+"rank": 927,
+"es": "nacer",
+"en": "to be born",
+"emoji": "🐣",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "ponderar",
+"rank": 928,
+"es": "ponderar",
+"en": "to weigh up",
+"emoji": "⚖️💭",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "sopesar",
+"rank": 929,
+"es": "sopesar",
+"en": "to weigh",
+"emoji": "⚖️🤲",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "menoscabar",
+"rank": 930,
+"es": "menoscabar",
+"en": "to undermine",
+"emoji": "🪓📉",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "ensalzar",
+"rank": 931,
+"es": "ensalzar",
+"en": "to exalt",
+"emoji": "👑🙌",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "enaltecer",
+"rank": 932,
+"es": "enaltecer",
+"en": "to extol",
+"emoji": "🏆🙌",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "crear",
+"rank": 933,
+"es": "crear",
+"en": "to create",
+"emoji": "🎨",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "fomentar",
+"rank": 934,
+"es": "fomentar",
+"en": "to foster",
+"emoji": "🌱💦",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "acatar",
+"rank": 935,
+"es": "acatar",
+"en": "to comply with",
+"emoji": "🧎📜",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "desistir",
+"rank": 936,
+"es": "desistir",
+"en": "to give up",
+"emoji": "🏳️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "persistir",
+"rank": 937,
+"es": "persistir",
+"en": "to persist",
+"emoji": "🧗💪",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "perseverar",
+"rank": 938,
+"es": "perseverar",
+"en": "to persevere",
+"emoji": "🏃‍♂️🔁",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "construir",
+"rank": 939,
+"es": "construir",
+"en": "to build",
+"emoji": "🏗️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "cavilar",
+"rank": 940,
+"es": "cavilar",
+"en": "to ponder",
+"emoji": "🤔💭",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "ahondar",
+"rank": 941,
+"es": "ahondar",
+"en": "to delve deeper",
+"emoji": "⛏️⬇️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "inferir",
+"rank": 942,
+"es": "inferir",
+"en": "to infer",
+"emoji": "🔎➡️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "aludir",
+"rank": 943,
+"es": "aludir",
+"en": "to allude",
+"emoji": "☝️💬",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "pregonar",
+"rank": 944,
+"es": "pregonar",
+"en": "to proclaim",
+"emoji": "📣",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "minuto",
+"rank": 945,
+"es": "minuto",
+"en": "minute",
+"emoji": "⏱️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "exhortar",
+"rank": 946,
+"es": "exhortar",
+"en": "to exhort",
+"emoji": "📣🤝",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "amonestar",
+"rank": 947,
+"es": "amonestar",
+"en": "to admonish",
+"emoji": "☝️⚠️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-sensatez",
+"rank": 948,
+"es": "la sensatez",
+"en": "good sense",
+"emoji": "🧠⚖️🙂",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-mesura",
+"rank": 949,
+"es": "la mesura",
+"en": "moderation",
+"emoji": "📏🙂",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-insensatez",
+"rank": 950,
+"es": "la insensatez",
+"en": "folly",
+"emoji": "🤪",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "segundo",
+"rank": 951,
+"es": "segundo",
+"en": "second",
+"emoji": "⏲️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-soberbia",
+"rank": 952,
+"es": "la soberbia",
+"en": "arrogance",
+"emoji": "🦚👑",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-mansedumbre",
+"rank": 953,
+"es": "la mansedumbre",
+"en": "meekness",
+"emoji": "🐑😌",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-austeridad",
+"rank": 954,
+"es": "la austeridad",
+"en": "austerity",
+"emoji": "🥖💧",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-clemencia",
+"rank": 955,
+"es": "la clemencia",
+"en": "clemency",
+"emoji": "🕊️⚖️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-rectitud",
+"rank": 956,
+"es": "la rectitud",
+"en": "uprightness",
+"emoji": "📏✔️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "siglo",
+"rank": 957,
+"es": "siglo",
+"en": "century",
+"emoji": "🕰️💯",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-integridad",
+"rank": 958,
+"es": "la integridad",
+"en": "integrity",
+"emoji": "🧱💎",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-entereza",
+"rank": 959,
+"es": "la entereza",
+"en": "fortitude",
+"emoji": "🏔️🙂",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-sosiego",
+"rank": 960,
+"es": "el sosiego",
+"en": "calm",
+"emoji": "🛋️😌",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-desasosiego",
+"rank": 961,
+"es": "el desasosiego",
+"en": "restlessness",
+"emoji": "🌪️😟",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-presuncion",
+"rank": 962,
+"es": "la presunción",
+"en": "presumption",
+"emoji": "🦚",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "numero",
+"rank": 963,
+"es": "número",
+"en": "number",
+"emoji": "🔢",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-codicia",
+"rank": 964,
+"es": "la codicia",
+"en": "greed",
+"emoji": "🤑",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-avaricia",
+"rank": 965,
+"es": "la avaricia",
+"en": "avarice",
+"emoji": "💰🔒",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "la-generosidad",
+"rank": 966,
+"es": "la generosidad",
+"en": "generosity",
+"emoji": "🎁🤲",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "el-desprendimiento",
+"rank": 967,
+"es": "el desprendimiento",
+"en": "selflessness",
+"emoji": "🎁👋",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "lista",
+"rank": 968,
+"es": "lista",
+"en": "list",
+"emoji": "📋",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "pagina",
+"rank": 969,
+"es": "página",
+"en": "page",
+"emoji": "📃",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "articulo",
+"rank": 970,
+"es": "artículo",
+"en": "article",
+"emoji": "📰",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "periodico",
+"rank": 971,
+"es": "periódico",
+"en": "newspaper",
+"emoji": "🗞️",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "revista",
+"rank": 972,
+"es": "revista",
+"en": "magazine",
+"emoji": "📕",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "noticia",
+"rank": 973,
+"es": "noticia",
+"en": "news",
+"emoji": "📰📢",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "mensaje",
+"rank": 974,
+"es": "mensaje",
+"en": "message",
+"emoji": "💬",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "internet",
+"rank": 975,
+"es": "internet",
+"en": "internet",
+"emoji": "🌐",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+},
+{
+"id": "mono",
+"rank": 976,
+"es": "mono",
+"en": "monkey",
+"emoji": "🐒",
+"tier": 10,
+"band": "B2",
+"stretches": [
+36,
+37,
+38,
+39
+]
+}
+]

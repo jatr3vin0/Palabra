@@ -1,0 +1,634 @@
+[
+  {
+    "word": "el médico",
+    "es": "El médico necesita ayuda. Rescata a los dos pacientes de los globos.",
+    "hint": "Busca la señal de la clínica.",
+    "actions": [
+      {
+        "k": "hospital",
+        "op": "walk",
+        "x": 9,
+        "y": 9
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 17,
+        "y": 9
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 29,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la cena",
+    "es": "Comparte la cena. Come el pan y rompe las cajas de provisiones.",
+    "hint": "La taza está vacía.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "power",
+        "x": 37,
+        "y": 6
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 52,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "jug"
+    ]
+  },
+  {
+    "word": "bonito",
+    "es": "Elige el farol bonito de colores. Usa su luz para cruzar las espinas.",
+    "hint": "El otro no tiene luz.",
+    "actions": [
+      {
+        "k": "lamp",
+        "op": "protect",
+        "x": 60,
+        "y": 3
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 75,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "darkLamp"
+    ]
+  },
+  {
+    "word": "los zapatos",
+    "es": "Busca los zapatos reforzados y pisa los cristales.",
+    "hint": "El sombrero no protege los pies.",
+    "actions": [
+      {
+        "k": "boot",
+        "op": "protect",
+        "x": 84,
+        "y": 0
+      },
+      {
+        "k": "ice",
+        "op": "guard",
+        "x": 103,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "hat"
+    ]
+  },
+  {
+    "word": "loco",
+    "es": "El carro loco se soltó. Salta la carga y corre al banco.",
+    "hint": "Pasa sobre los sacos.",
+    "actions": [
+      {
+        "k": "wagon",
+        "op": "chase",
+        "x": 110,
+        "y": 0
+      },
+      {
+        "k": "sack",
+        "op": "land",
+        "x": 122,
+        "y": 4
+      },
+      {
+        "k": "chair",
+        "op": "land",
+        "x": 137,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "planear",
+    "es": "Antes de planear la defensa toma el mapa y pásaselo a la paloma.",
+    "hint": "La carta está en blanco.",
+    "actions": [
+      {
+        "k": "map",
+        "op": "take",
+        "x": 9,
+        "y": 2
+      },
+      {
+        "k": "vine",
+        "op": "swing",
+        "x": 20,
+        "y": 2
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 40,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "paper"
+    ]
+  },
+  {
+    "word": "el pescado",
+    "es": "Toma el pescado de la bandeja y rompe la caja del muelle.",
+    "hint": "El pan es de los guardias.",
+    "actions": [
+      {
+        "k": "fish",
+        "op": "power",
+        "x": 49,
+        "y": 4
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 66,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "bread"
+    ]
+  },
+  {
+    "word": "la fiebre",
+    "es": "Lleva agua fría a la clínica para bajar la fiebre.",
+    "hint": "El café está caliente.",
+    "actions": [
+      {
+        "k": "water",
+        "op": "take",
+        "x": 76,
+        "y": 2
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 94,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "coffee"
+    ]
+  },
+  {
+    "word": "clima",
+    "es": "El clima cambió. Aprovecha la corriente de aire para subir a la cornisa.",
+    "hint": "Busca el viento y no el fuego.",
+    "actions": [
+      {
+        "k": "gust",
+        "op": "float",
+        "x": 108,
+        "y": 4
+      },
+      {
+        "k": "cloud",
+        "op": "land",
+        "x": 121,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "fire"
+    ]
+  },
+  {
+    "word": "lindo",
+    "es": "La lámpara del dibujo lindo protege del espino. Toma su luz.",
+    "hint": "La luz está en la flor.",
+    "actions": [
+      {
+        "k": "flower",
+        "op": "protect",
+        "x": 132,
+        "y": 6
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 149,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "stump"
+    ]
+  },
+  {
+    "word": "el precio",
+    "es": "El precio es de cinco monedas. Usa el imán y mueve la pesa hasta la placa.",
+    "hint": "Empuja el peso desde el lado izquierdo.",
+    "actions": [
+      {
+        "k": "magnet",
+        "op": "take",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "k": "coin",
+        "op": "harvest",
+        "x": 14,
+        "y": 3
+      },
+      {
+        "k": "statue",
+        "op": "push",
+        "x": 20,
+        "y": 3
+      },
+      {
+        "k": "shop",
+        "op": "pay",
+        "x": 35,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "cocinar",
+    "es": "Para cocinar usa la sartén y el huevo. Come y rompe la caja.",
+    "hint": "El cubo no sirve de sartén.",
+    "actions": [
+      {
+        "k": "pan",
+        "op": "take",
+        "x": 48,
+        "y": 6
+      },
+      {
+        "k": "egg",
+        "op": "power",
+        "x": 63,
+        "y": 3
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 78,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "jug"
+    ]
+  },
+  {
+    "word": "triste",
+    "es": "El niño triste se lastimó. Mantén Acción para ayudarlo y luego salúdalo.",
+    "hint": "Busca al niño sentado.",
+    "actions": [
+      {
+        "k": "injured",
+        "op": "pull",
+        "x": 88,
+        "y": 4
+      },
+      {
+        "k": "wave",
+        "op": "bow",
+        "x": 97,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la talla",
+    "es": "Elige la talla tres y usa el abrigo contra el viento.",
+    "hint": "La talla cinco es grande.",
+    "actions": [
+      {
+        "k": "#3",
+        "op": "protect",
+        "x": 106,
+        "y": 4
+      },
+      {
+        "k": "gust",
+        "op": "guard",
+        "x": 121,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "#5"
+    ]
+  },
+  {
+    "word": "pronto",
+    "es": "Llegaste pronto. Espera a la sombra hasta que se ponga el sol.",
+    "hint": "Busca el banco cubierto.",
+    "actions": [
+      {
+        "k": "chair",
+        "op": "wait",
+        "x": 128,
+        "y": 6
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 139,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la alegría",
+    "es": "Comparte la alegría dando pan a dos viajeros. Salta la onda de la primera baldosa.",
+    "hint": "Salta cuando llegue la raya roja.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "k": "child",
+        "op": "serve",
+        "x": 14,
+        "y": 3
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 22,
+        "y": 3
+      },
+      {
+        "k": "pad",
+        "op": "gavel",
+        "x": 30,
+        "y": 3
+      },
+      {
+        "k": "steps",
+        "op": "bounce",
+        "x": 39,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "amargo",
+    "es": "El café amargo te da fuerza. Rompe la caja y evita el segundo golpe.",
+    "hint": "El zumo es dulce.",
+    "actions": [
+      {
+        "k": "coffee",
+        "op": "power",
+        "x": 50,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 58,
+        "y": 3
+      },
+      {
+        "k": "pad",
+        "op": "gavel",
+        "x": 68,
+        "y": 3
+      },
+      {
+        "k": "steps",
+        "op": "bounce",
+        "x": 75,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "juice"
+    ]
+  },
+  {
+    "word": "rico",
+    "es": "El mercader rico te presta su carro. Supera las dos barreras.",
+    "hint": "Sube al carro y salta las vallas.",
+    "actions": [
+      {
+        "k": "shop",
+        "op": "walk",
+        "x": 79,
+        "y": 0
+      },
+      {
+        "k": "wagon",
+        "op": "railRun",
+        "x": 85,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "cobarde",
+    "es": "No seas cobarde. Escapa del león y salta la última onda.",
+    "hint": "Aléjate del león y salta al llegar la luz.",
+    "actions": [
+      {
+        "k": "lion",
+        "op": "chase",
+        "x": 127,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 137,
+        "y": 3
+      },
+      {
+        "k": "pad",
+        "op": "gavel",
+        "x": 148,
+        "y": 3
+      },
+      {
+        "k": "steps",
+        "op": "bounce",
+        "x": 157,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "honesto",
+    "es": "El testigo honesto señala dos globos. Libera a sus amigos y toma la llave.",
+    "hint": "Lanza las estrellas y sube la escalera.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 162,
+        "y": 6
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 170,
+        "y": 6
+      },
+      {
+        "k": "bigKey",
+        "op": "take",
+        "x": 180,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "difícil",
+    "es": "Abre la puerta difícil con la llave grande y levanta la escalera hasta la bandera.",
+    "hint": "La llave pequeña no gira.",
+    "actions": [
+      {
+        "k": "bigKey",
+        "op": "take",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "k": "lock",
+        "op": "unlock",
+        "x": 19,
+        "y": 3
+      },
+      {
+        "k": "steps",
+        "op": "climb",
+        "x": 23,
+        "y": 3
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 29,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "key"
+    ]
+  },
+  {
+    "word": "opinar",
+    "es": "Antes de opinar guía la luciérnaga hasta la lámpara del testigo.",
+    "hint": "La abeja no ilumina el texto.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 37,
+        "y": 6
+      },
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 56,
+        "y": 9
+      }
+    ],
+    "wrong": [
+      "bee"
+    ]
+  },
+  {
+    "word": "quizás",
+    "es": "El mensaje dice «quizás». Recógelo y séllalo en la torre.",
+    "hint": "Busca el papel y no el libro.",
+    "actions": [
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 62,
+        "y": 6
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 81,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "book"
+    ]
+  },
+  {
+    "word": "corto",
+    "es": "Busca el camino corto. Salta por las piedras hasta la puerta pequeña.",
+    "hint": "El camino largo pasa por el arco.",
+    "actions": [
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 88,
+        "y": 3
+      },
+      {
+        "k": "rock",
+        "op": "land",
+        "x": 94,
+        "y": 3
+      },
+      {
+        "k": "door",
+        "op": "open",
+        "x": 101,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "sin duda",
+    "es": "Sin duda la paloma blanca lleva el veredicto. Entrégale la carta.",
+    "hint": "El cuervo no lleva el sello.",
+    "actions": [
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 106,
+        "y": 3
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 118,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "crow"
+    ]
+  }
+]

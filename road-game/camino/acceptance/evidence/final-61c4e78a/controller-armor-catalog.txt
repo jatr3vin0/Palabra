@@ -1,0 +1,40 @@
+1 El Campo del Evangelista OPEN equipped challenge did not finish
+2 El Pantano del Desánimo PASS 25 228
+3 La Aldea de la Moralidad OPEN equipped challenge did not finish
+4 El Monte Sinaí PASS 24 484
+5 La Puerta Estrecha OPEN equipped challenge did not finish
+6 La Casa del Intérprete PASS 25 224
+7 La Sala del Polvo PASS 24 362
+8 El Cuarto de Pasión y Paciencia PASS 24 288
+9 El Fuego tras el Muro PASS 25 388
+10 El Baño del Jardín OPEN equipped challenge did not finish
+11 El Cuarto del Hombre del Rastrillo OPEN equipped challenge did not finish
+12 El Camino del Muro de la Salvación PASS 24 262
+13 La Cruz PASS 25 436
+14 La Hondonada de los Tres Durmientes PASS 25 400
+15 La Colina Dificultad PASS 24 466
+16 El Cenador de la Colina PASS 24 618
+17 El Paso del Gigante Maul OPEN equipped challenge did not finish
+18 El Paso de los Leones Encadenados OPEN equipped word route did not finish
+19 El Palacio Hermoso PASS 24 390
+20 El Valle de la Humillación OPEN equipped challenge did not finish
+21 El Valle de Sombra de Muerte PASS 25 222
+22 La Cueva a la Salida del Valle PASS 25 502
+23 La Posada de Gayo PASS 24 496
+24 La Feria de la Vanidad OPEN equipped word route did not finish
+25 El Tribunal de la Feria OPEN equipped challenge did not finish
+26 La Casa de Mnasón PASS 25 450
+27 La Mina de Plata de Demas OPEN equipped challenge did not finish
+28 El Pilar de Sal PASS 24 184
+29 El Río de Dios PASS 25 480
+30 El Prado del Atajo PASS 25 192
+31 El Castillo de la Desesperación OPEN equipped challenge did not finish
+32 Los Montes Deleitables PASS 24 710
+33 El Precipicio del Error PASS 25 630
+34 Las Tumbas del Monte Cautela OPEN equipped challenge did not finish
+35 La Encrucijada del Adulador PASS 24 246
+36 La Tierra Encantada PASS 24 190
+37 El Cenador del Perezoso PASS 24 560
+38 Los Jardines de Beulah PASS 24 206
+39 El Río de la Muerte PASS 23 198
+40 La Ciudad Celestial OPEN equipped word route did not finish

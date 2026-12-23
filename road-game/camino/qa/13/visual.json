@@ -1,0 +1,927 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "niña",
+      "art": "child",
+      "voice": "★ +6 · niña · 1/25 Derecha → · Sube · Salta dos veces con la niña\ngirl",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Salta dos veces con la niña"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "niña",
+      "art": "flag",
+      "voice": "★ +6 · niña · 1/25 Derecha → · Sube · Salta a la bandera\ngirl",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Salta dos veces con la niña"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "aquí",
+      "art": "wave",
+      "voice": "aquí · 2/25 Derecha → · Sube · Aquí está la mano. Saluda · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Aquí está la mano. Saluda"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "aquí",
+      "art": "bell",
+      "voice": "aquí · 2/25 Derecha → · Baja · Rebota en la campana",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Aquí está la mano. Saluda"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "como",
+      "art": "bread",
+      "voice": "como · 3/25 Derecha → · Baja · Como pan. Tómalo · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Como pan. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "como",
+      "art": "crate",
+      "voice": "como · 3/25 Derecha → · Salta sobre la caja",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Como pan. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "como",
+      "art": "crate",
+      "voice": "como · 3/25 Derecha → · Rompe la otra caja",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Como pan. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "obedece",
+      "art": "guard",
+      "voice": "obedece · 4/25 Derecha → · Baja · Obedece al guía. Espera",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Obedece al guía. Espera"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "obedece",
+      "art": "signal",
+      "voice": "obedece · 4/25 Derecha → · Baja · Avanza en verde",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Obedece al guía. Espera"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "grande",
+      "art": "apple",
+      "voice": "grande · 5/25 Derecha → · Hazte grande con la manzana · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Hazte grande con la manzana"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "grande",
+      "art": "cracked",
+      "voice": "grande · 5/25 Derecha → · Sube · Derriba el muro",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Hazte grande con la manzana"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "debajo",
+      "art": "grape",
+      "voice": "★ +6 · debajo · 6/25 Derecha → · Toma las uvas de debajo · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Toma las uvas de debajo"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "debajo",
+      "art": "barrel",
+      "voice": "★ +6 · debajo · 6/25 Derecha → · Sube · Llévalas al lagar · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Toma las uvas de debajo"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "come",
+      "art": "leaves",
+      "voice": "come · 7/25 Derecha → · Baja · El conejo come hierba · Mantén Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "El conejo come hierba"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "come",
+      "art": "rabbit",
+      "voice": "come · 7/25 Derecha → · Alimenta al conejo · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "El conejo come hierba"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "detrás",
+      "art": "hidden",
+      "voice": "detrás · 8/25 Derecha → · Baja · Entra por detrás · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Entra por detrás"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "detrás",
+      "art": "lever",
+      "voice": "detrás · 8/25 Derecha → · Sube · Abre el cerrojo · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Entra por detrás"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "jugamos",
+      "art": "vine",
+      "voice": "jugamos · 9/25 Derecha → · Jugamos con la cuerda · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Jugamos con la cuerda"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "jugamos",
+      "art": "child",
+      "voice": "jugamos · 9/25 Derecha → · Rebota con el primer niño",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Jugamos con la cuerda"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "jugamos",
+      "art": "child",
+      "voice": "jugamos · 9/25 Derecha → · Baja · Rebota con el segundo",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Jugamos con la cuerda"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "recto",
+      "art": "east",
+      "voice": "recto · 10/25 Derecha → · Baja · Sigue recto por el pasillo · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Sigue recto por el pasillo"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "recto",
+      "art": "sign",
+      "voice": "recto · 10/25 Derecha → · Llega al letrero",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Sigue recto por el pasillo"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "muy",
+      "art": "gust",
+      "voice": "★ +6 · muy · 11/25 Derecha → · Sube · Sube muy alto con el viento · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Sube muy alto con el viento"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "muy",
+      "art": "cloud",
+      "voice": "★ +6 · muy · 11/25 Derecha → · Salta a la nube",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Sube muy alto con el viento"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "abre",
+      "art": "arrowKey",
+      "voice": "abre · 12/25 Derecha → · Baja · Abre con la llave de flecha · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Abre con la llave de flecha"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "abre",
+      "art": "lock",
+      "voice": "abre · 12/25 Derecha → · Baja · Abre el candado · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Abre con la llave de flecha"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "perdición",
+      "art": "boulder",
+      "voice": "perdición · 13/25 Derecha → · Huye de perdición · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Huye de perdición"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "perdición",
+      "art": "crate",
+      "voice": "perdición · 13/25 Derecha → · Salta a la caja",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Huye de perdición"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "perdición",
+      "art": "crate",
+      "voice": "perdición · 13/25 Derecha → · Baja · Salta a la otra caja",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Huye de perdición"
+        ]
+      ]
+    },
+    {
+      "key": "13-3",
+      "word": "perdición",
+      "art": "grotto",
+      "voice": "perdición · 13/25 Derecha → · Entra en la gruta",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Huye de perdición"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "escribe",
+      "art": "feather",
+      "voice": "escribe · 14/25 Derecha → · Baja · Escribe con la pluma · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Escribe con la pluma"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "escribe",
+      "art": "paper",
+      "voice": "escribe · 14/25 Derecha → · Marca el papel · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Escribe con la pluma"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "escribe",
+      "art": "dove",
+      "voice": "escribe · 14/25 Derecha → · Envía la carta · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Escribe con la pluma"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "voy",
+      "art": "chain",
+      "voice": "voy · 15/25 ← Izquierda · Voy por la cadena · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Voy por la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "voy",
+      "art": "flag",
+      "voice": "voy · 15/25 Derecha → · Salta a la bandera",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Voy por la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "nunca",
+      "art": "slope",
+      "voice": "★ +6 · nunca · 16/25 Derecha → · El pozo nunca se seca. Deslízate · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "El pozo nunca se seca. Deslízate"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "nunca",
+      "art": "well",
+      "voice": "★ +6 · nunca · 16/25 Derecha → · Saca agua · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "El pozo nunca se seca. Deslízate"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "nunca",
+      "art": "jug",
+      "voice": "★ +6 · nunca · 16/25 Derecha → · Llena la jarra · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "El pozo nunca se seca. Deslízate"
+        ]
+      ]
+    },
+    {
+      "key": "16-3",
+      "word": "nunca",
+      "art": "well",
+      "voice": "★ +6 · nunca · 16/25 ← Izquierda · Vuelve al pozo · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "El pozo nunca se seca. Deslízate"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "por qué",
+      "art": "jug",
+      "voice": "por qué · 17/25 Derecha → · Sube · ¿Por qué no crece? Toma agua · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "¿Por qué no crece? Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "por qué",
+      "art": "soil",
+      "voice": "por qué · 17/25 Derecha → · Sube · Riega la tierra · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "¿Por qué no crece? Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "por qué",
+      "art": "flower",
+      "voice": "por qué · 17/25 Derecha → · Salta a la flor",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "¿Por qué no crece? Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "comer",
+      "art": "bread",
+      "voice": "comer · 18/25 Derecha → · Baja · Lleva pan para comer · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Lleva pan para comer"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "comer",
+      "art": "child",
+      "voice": "comer · 18/25 Derecha → · Sube · Entrégalo al niño · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Lleva pan para comer"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "tiene",
+      "art": "gear",
+      "voice": "tiene · 19/25 Derecha → · Baja · El carro tiene una avería. Toma la pieza · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "El carro tiene una avería. Toma la pieza"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "tiene",
+      "art": "wagon",
+      "voice": "tiene · 19/25 Derecha → · Sube · Repara el carro · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "El carro tiene una avería. Toma la pieza"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "nuestro",
+      "art": "star",
+      "voice": "nuestro · 20/25 Derecha → · Toma nuestro premio · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Toma nuestro premio"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "nuestro",
+      "art": "balloon",
+      "voice": "nuestro · 20/25 ← Izquierda · Baja · Libera el primer globo · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Toma nuestro premio"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "nuestro",
+      "art": "balloon",
+      "voice": "nuestro · 20/25 Derecha → · Libera el segundo · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Toma nuestro premio"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "bailar",
+      "art": "drum",
+      "voice": "★ +6 · bailar · 21/25 Derecha → · Sube · Para bailar salta al tambor",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para bailar salta al tambor"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "bailar",
+      "art": "bell",
+      "voice": "★ +6 · bailar · 21/25 Derecha → · Salta a la campana",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para bailar salta al tambor"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "bailar",
+      "art": "drum",
+      "voice": "★ +6 · bailar · 21/25 Derecha → · Salta al tambor",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para bailar salta al tambor"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "mercado",
+      "art": "shop",
+      "voice": "mercado · 22/25 Derecha → · Baja · Compra en el mercado · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Compra en el mercado"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "mercado",
+      "art": "grape",
+      "voice": "mercado · 22/25 Derecha → · Baja · Ve al puesto de uvas · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Compra en el mercado"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "reír",
+      "art": "feather",
+      "voice": "reír · 23/25 Derecha → · Toma la pluma para hacerlo reír · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toma la pluma para hacerlo reír"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "reír",
+      "art": "child",
+      "voice": "reír · 23/25 Derecha → · Sube · Hazle cosquillas · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toma la pluma para hacerlo reír"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "reír",
+      "art": "child",
+      "voice": "reír · 23/25 Derecha → · Salta dos veces",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toma la pluma para hacerlo reír"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "dobla",
+      "art": "sign",
+      "voice": "dobla · 24/25 Derecha → · Baja · Dobla junto al letrero",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Dobla junto al letrero"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "dobla",
+      "art": "arch",
+      "voice": "dobla · 24/25 ← Izquierda · Baja · Vuelve por el arco",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Dobla junto al letrero"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "espera",
+      "art": "cross",
+      "voice": "espera · 25/25 Derecha → · Espera dos segundos sin moverte",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Espera dos segundos sin moverte"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "espera",
+      "art": "star",
+      "voice": "espera · 25/25 Derecha → · Camina a la luz",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Espera dos segundos sin moverte"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Salta dos veces con la niña"
+    ],
+    [
+      1,
+      "es-ES",
+      "Aquí está la mano. Saluda"
+    ],
+    [
+      2,
+      "es-ES",
+      "Como pan. Tómalo"
+    ],
+    [
+      3,
+      "es-ES",
+      "Obedece al guía. Espera"
+    ],
+    [
+      4,
+      "es-ES",
+      "Hazte grande con la manzana"
+    ],
+    [
+      5,
+      "es-ES",
+      "Toma las uvas de debajo"
+    ],
+    [
+      6,
+      "es-ES",
+      "El conejo come hierba"
+    ],
+    [
+      7,
+      "es-ES",
+      "Entra por detrás"
+    ],
+    [
+      8,
+      "es-ES",
+      "Jugamos con la cuerda"
+    ],
+    [
+      9,
+      "es-ES",
+      "Sigue recto por el pasillo"
+    ],
+    [
+      10,
+      "es-ES",
+      "Sube muy alto con el viento"
+    ],
+    [
+      11,
+      "es-ES",
+      "Abre con la llave de flecha"
+    ],
+    [
+      12,
+      "es-ES",
+      "Huye de perdición"
+    ],
+    [
+      13,
+      "es-ES",
+      "Escribe con la pluma"
+    ],
+    [
+      14,
+      "es-ES",
+      "Voy por la cadena"
+    ],
+    [
+      15,
+      "es-ES",
+      "El pozo nunca se seca. Deslízate"
+    ],
+    [
+      16,
+      "es-ES",
+      "¿Por qué no crece? Toma agua"
+    ],
+    [
+      17,
+      "es-ES",
+      "Lleva pan para comer"
+    ],
+    [
+      18,
+      "es-ES",
+      "El carro tiene una avería. Toma la pieza"
+    ],
+    [
+      19,
+      "es-ES",
+      "Toma nuestro premio"
+    ],
+    [
+      20,
+      "es-ES",
+      "Para bailar salta al tambor"
+    ],
+    [
+      21,
+      "es-ES",
+      "Compra en el mercado"
+    ],
+    [
+      22,
+      "es-ES",
+      "Toma la pluma para hacerlo reír"
+    ],
+    [
+      23,
+      "es-ES",
+      "Dobla junto al letrero"
+    ],
+    [
+      24,
+      "es-ES",
+      "Espera dos segundos sin moverte"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 202
+}

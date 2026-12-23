@@ -1,0 +1,25 @@
+{
+  "game": 7,
+  "build": "8552e5d092c74ff7ac70eb0d73b3c42f1b1145b259dba75f9af714fd3c038f5a",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 6.38333333333344,
+      "tip": "Barre el polvo · Acción"
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 6.391666666666774,
+      "tip": "Barre el polvo · Acción"
+    }
+  },
+  "passed": true
+}

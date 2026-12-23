@@ -1,0 +1,604 @@
+[
+  {
+    "word": "tuyo",
+    "es": "El bulto azul es tuyo. Lánzalo desde la marca al carro.",
+    "hint": "El regalo rojo es del guía.",
+    "actions": [
+      {
+        "k": "blueDye",
+        "op": "take",
+        "x": 9,
+        "y": 3
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 19,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "gift"
+    ]
+  },
+  {
+    "word": "volvió",
+    "es": "El guía volvió por su farol. Sube al cable, recógelo y vuelve a la entrada.",
+    "hint": "Busca la luz sobre la cuerda.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 39,
+        "y": 0
+      },
+      {
+        "k": "lamp",
+        "op": "take",
+        "x": 43,
+        "y": 5
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 29,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "lanzó",
+    "es": "El viajero lanzó un saco al muro. Repite su lanzamiento antes de llegar al borde.",
+    "hint": "Suelta el saco antes de la pared.",
+    "actions": [
+      {
+        "k": "sack",
+        "op": "take",
+        "x": 57,
+        "y": 2
+      },
+      {
+        "k": "cracked",
+        "op": "throw",
+        "x": 70,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "entró",
+    "es": "La niña entró en la casa de piedra. Pasa tras ella y salta sobre la estrella.",
+    "hint": "El túnel lleva al agua.",
+    "actions": [
+      {
+        "k": "house",
+        "op": "open",
+        "x": 82,
+        "y": 4
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 103,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "tunnel"
+    ]
+  },
+  {
+    "word": "escudo",
+    "es": "Alza el escudo azul y pasa bajo las piedras.",
+    "hint": "El cinturón no cubre la cabeza.",
+    "actions": [
+      {
+        "k": "shield",
+        "op": "protect",
+        "x": 118,
+        "y": 2
+      },
+      {
+        "k": "rock",
+        "op": "guard",
+        "x": 139,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "belt"
+    ]
+  },
+  {
+    "word": "rey",
+    "es": "Saluda al rey y repite sus saltos sobre la pizarra. Rompe el ladrillo inferior con la cabeza.",
+    "hint": "Busca al hombre con corona.",
+    "actions": [
+      {
+        "k": "king",
+        "op": "echo",
+        "x": 11,
+        "y": 9
+      },
+      {
+        "k": "brick",
+        "op": "bump",
+        "x": 24,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "guard"
+    ]
+  },
+  {
+    "word": "llegué",
+    "es": "Llegué al segundo piso. Sube por la cuerda por última vez y baja por la rampa.",
+    "hint": "La cuerda sale del suelo de piedra.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 41,
+        "y": 6
+      },
+      {
+        "k": "slope",
+        "op": "slide",
+        "x": 43,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la oreja",
+    "es": "Cura la oreja del conejo. Recoge la venda y mantén Acción a su lado.",
+    "hint": "El ratón no está herido.",
+    "actions": [
+      {
+        "k": "bandage",
+        "op": "take",
+        "x": 70,
+        "y": 0
+      },
+      {
+        "k": "rabbit",
+        "op": "pull",
+        "x": 86,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "mousePet"
+    ]
+  },
+  {
+    "word": "enojado",
+    "es": "El dragón enojado te sigue. Salta las cajas y busca refugio.",
+    "hint": "Corre sin parar hacia el arco.",
+    "actions": [
+      {
+        "k": "dragon",
+        "op": "chase",
+        "x": 94,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 113,
+        "y": 3
+      },
+      {
+        "k": "arch",
+        "op": "land",
+        "x": 125,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "celebró",
+    "es": "El pueblo celebró la victoria. Haz sonar las dos campanas con la cabeza.",
+    "hint": "Busca las campanas encima de la piedra.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 132,
+        "y": 4
+      },
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 143,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "entonces",
+    "es": "Espera bajo la roca hasta que caiga el sol. Entonces abre el pasadizo.",
+    "hint": "Detente en la sombra antes de seguir.",
+    "actions": [
+      {
+        "k": "rock",
+        "op": "wait",
+        "x": 12,
+        "y": 3
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 23,
+        "y": 3
+      },
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 28,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "llegaron",
+    "es": "Llegaron los viajeros. Sube por la cuerda y guía al grupo hasta la columna.",
+    "hint": "Usa el cable del lado seco.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 30,
+        "y": 3
+      },
+      {
+        "k": "neighbor",
+        "op": "walk",
+        "x": 46,
+        "y": 9
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 53,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "red",
+    "es": "Recoge la red, baja al túnel y lánzala contra la telaraña.",
+    "hint": "Lanza la red a unos pasos de la pared.",
+    "actions": [
+      {
+        "k": "net",
+        "op": "take",
+        "x": 55,
+        "y": 9
+      },
+      {
+        "k": "seed",
+        "op": "tiny",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "k": "branch",
+        "op": "crawl",
+        "x": 67,
+        "y": 0
+      },
+      {
+        "k": "web",
+        "op": "throw",
+        "x": 78,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "trabajó",
+    "es": "El cantero trabajó toda la noche. Empuja su estatua sobre la placa.",
+    "hint": "Empieza a la izquierda de la estatua.",
+    "actions": [
+      {
+        "k": "statue",
+        "op": "push",
+        "x": 91,
+        "y": 2
+      },
+      {
+        "k": "lever",
+        "op": "use",
+        "x": 110,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "cuestan",
+    "es": "Las provisiones cuestan cinco monedas. Atráelas al imán y paga al mercader.",
+    "hint": "Reúne las cinco con el imán.",
+    "actions": [
+      {
+        "k": "magnet",
+        "op": "take",
+        "x": 114,
+        "y": 2
+      },
+      {
+        "k": "coin",
+        "op": "harvest",
+        "x": 120,
+        "y": 2
+      },
+      {
+        "k": "shop",
+        "op": "pay",
+        "x": 125,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "almuerzo",
+    "es": "Come el pan del almuerzo, rompe la caja y hazte pequeño para buscar el atajo.",
+    "hint": "La jarra no te da fuerza.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "power",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 22,
+        "y": 3
+      },
+      {
+        "k": "seed",
+        "op": "tiny",
+        "x": 10,
+        "y": 0
+      },
+      {
+        "k": "branch",
+        "op": "crawl",
+        "x": 18,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "jug"
+    ]
+  },
+  {
+    "word": "fiebre",
+    "es": "Los niños tienen fiebre. Libera los globos para que puedan bajar al médico.",
+    "hint": "Activa una estrella por niño.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 35,
+        "y": 5
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 51,
+        "y": 5
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el viajero",
+    "es": "El viajero levanta la viga. Corre con la piedra lisa y sujeta la puerta.",
+    "hint": "Deja la piedra en la placa.",
+    "actions": [
+      {
+        "k": "stone",
+        "op": "take",
+        "x": 61,
+        "y": 2
+      },
+      {
+        "k": "neighbor",
+        "op": "wait",
+        "x": 69,
+        "y": 2
+      },
+      {
+        "k": "pad",
+        "op": "dash",
+        "x": 83,
+        "y": 2
+      },
+      {
+        "k": "door",
+        "op": "balance",
+        "x": 90,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "salir",
+    "es": "Entra en la caseta y activa la estrella para salir por detrás.",
+    "hint": "La salida está tras la caseta.",
+    "actions": [
+      {
+        "k": "house",
+        "op": "open",
+        "x": 96,
+        "y": 4
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 104,
+        "y": 4
+      },
+      {
+        "k": "door",
+        "op": "walk",
+        "x": 115,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "encontrar",
+    "es": "Para encontrar la escalera oculta enciende las dos antorchas.",
+    "hint": "No sigas el reflejo del agua.",
+    "actions": [
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 121,
+        "y": 3
+      },
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 135,
+        "y": 3
+      },
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 140,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "water"
+    ]
+  },
+  {
+    "word": "seguro",
+    "es": "Ponte el casco para pasar seguro por el primer canal.",
+    "hint": "El sombrero no detiene las piedras.",
+    "actions": [
+      {
+        "k": "helm",
+        "op": "protect",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "k": "rock",
+        "op": "guard",
+        "x": 24,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "hat"
+    ]
+  },
+  {
+    "word": "cansado",
+    "es": "Estás cansado. Descansa en rojo y sigue en verde hasta el banco.",
+    "hint": "Espera la señal.",
+    "actions": [
+      {
+        "k": "signal",
+        "op": "traffic",
+        "x": 33,
+        "y": 6
+      },
+      {
+        "k": "chair",
+        "op": "wait",
+        "x": 47,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el compañero",
+    "es": "El compañero de viaje salta dos veces. Síguelo hasta la repisa.",
+    "hint": "Espera al viajero de la mochila.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "echo",
+        "x": 58,
+        "y": 9
+      },
+      {
+        "k": "bag",
+        "op": "land",
+        "x": 70,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la mano",
+    "es": "Lleva agua limpia a la clínica para lavar la mano del niño.",
+    "hint": "El aceite mancha.",
+    "actions": [
+      {
+        "k": "water",
+        "op": "take",
+        "x": 79,
+        "y": 12
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 99,
+        "y": 15
+      }
+    ],
+    "wrong": [
+      "oil"
+    ]
+  },
+  {
+    "word": "la medicina",
+    "es": "Busca la medicina y mantén Acción para curar al guía antes de salir al sol.",
+    "hint": "Usa el frasco marcado.",
+    "actions": [
+      {
+        "k": "medicine",
+        "op": "take",
+        "x": 107,
+        "y": 15
+      },
+      {
+        "k": "injured",
+        "op": "pull",
+        "x": 119,
+        "y": 15
+      },
+      {
+        "k": "sunrise",
+        "op": "land",
+        "x": 128,
+        "y": 15
+      }
+    ],
+    "wrong": []
+  }
+]

@@ -1,0 +1,632 @@
+[
+  {
+    "word": "avión",
+    "es": "Toca el timbre y vuela sobre la fuente en el avión de madera.",
+    "hint": "El barco necesita agua. Elige las alas.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 7,
+        "y": 0
+      },
+      {
+        "k": "plane",
+        "op": "ferry",
+        "x": 10,
+        "y": 0
+      },
+      {
+        "k": "arch",
+        "op": "walk",
+        "x": 48,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "boat"
+    ]
+  },
+  {
+    "word": "la cadena",
+    "es": "Busca el eslabón en el cofre y repara la cadena de la primera puerta.",
+    "hint": "La llave abre una celda. Busca el eslabón.",
+    "actions": [
+      {
+        "k": "chest",
+        "op": "link",
+        "x": 53,
+        "y": 0
+      },
+      {
+        "k": "chain",
+        "op": "latch",
+        "x": 24,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "key"
+    ]
+  },
+  {
+    "word": "la escoba",
+    "es": "Recoge la escoba y barre el polvo de las dos entradas.",
+    "hint": "La pluma no limpia el suelo.",
+    "actions": [
+      {
+        "k": "broom",
+        "op": "take",
+        "x": 18,
+        "y": 0
+      },
+      {
+        "k": "dust",
+        "op": "sweep",
+        "x": 34,
+        "y": 0
+      },
+      {
+        "k": "dust",
+        "op": "sweep",
+        "x": 51,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "feather"
+    ]
+  },
+  {
+    "word": "la fuente",
+    "es": "Llena un cubo en la fuente y riega las flores del patio.",
+    "hint": "La jarra está vacía. Busca el agua que brota.",
+    "actions": [
+      {
+        "k": "fountain",
+        "op": "fill",
+        "x": 34,
+        "y": 0
+      },
+      {
+        "k": "plant",
+        "op": "pour",
+        "x": 21,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "jug"
+    ]
+  },
+  {
+    "word": "hotel",
+    "es": "Entra al hotel por la puerta con cama y salta hacia la estrella.",
+    "hint": "La puerta de los libros va a la biblioteca.",
+    "actions": [
+      {
+        "k": "hotel",
+        "op": "latch",
+        "x": 49,
+        "y": 0
+      },
+      {
+        "k": "star",
+        "op": "land",
+        "x": 59,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "book"
+    ]
+  },
+  {
+    "word": "usted",
+    "es": "Salude de usted al visitante. Haga dos reverencias con ↓.",
+    "hint": "Espera a que el visitante responda al saludo.",
+    "actions": [
+      {
+        "k": "guard",
+        "op": "bow",
+        "x": 46,
+        "y": 4
+      },
+      {
+        "k": "guard",
+        "op": "bow",
+        "x": 46,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la celda",
+    "es": "Baja al sótano. Saca la llave y abre la celda del músico.",
+    "hint": "La llave redonda no encaja. Busca la de flecha.",
+    "actions": [
+      {
+        "k": "arrowKey",
+        "op": "take",
+        "x": 28,
+        "y": 0
+      },
+      {
+        "k": "cell",
+        "op": "free",
+        "x": 8,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "key"
+    ]
+  },
+  {
+    "word": "fiesta",
+    "es": "Sube por la placa o la cadena. Haz sonar las campanas para la fiesta.",
+    "hint": "Salta bajo las campanas de la galería.",
+    "actions": [
+      {
+        "k": "pad",
+        "op": "choice",
+        "x": 12,
+        "y": 0
+      },
+      {
+        "k": "bell",
+        "op": "bounce",
+        "x": 21,
+        "y": 4
+      },
+      {
+        "k": "bell",
+        "op": "bounce",
+        "x": 33,
+        "y": 4
+      },
+      {
+        "k": "balloon",
+        "op": "land",
+        "x": 43,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el casco",
+    "es": "Ponte el casco para pasar bajo las tejas que caen.",
+    "hint": "El sombrero de paja no protege la cabeza.",
+    "actions": [
+      {
+        "k": "helm",
+        "op": "protect",
+        "x": 54,
+        "y": 4
+      },
+      {
+        "k": "rock",
+        "op": "guard",
+        "x": 63,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "hat"
+    ]
+  },
+  {
+    "word": "la biblioteca",
+    "es": "Entra en la biblioteca. Devuelve el libro al estante alto.",
+    "hint": "Esa puerta lleva al hotel.",
+    "actions": [
+      {
+        "k": "library",
+        "op": "latch",
+        "x": 34,
+        "y": 4
+      },
+      {
+        "k": "book",
+        "op": "take",
+        "x": 22,
+        "y": 4
+      },
+      {
+        "k": "library",
+        "op": "serve",
+        "x": 19,
+        "y": 8
+      }
+    ],
+    "wrong": [
+      "hotel"
+    ]
+  },
+  {
+    "word": "baño",
+    "es": "Baja al baño y abre el grifo hasta llenar la bañera.",
+    "hint": "El dormitorio no tiene grifo.",
+    "actions": [
+      {
+        "k": "bath",
+        "op": "use",
+        "x": 20,
+        "y": 4
+      },
+      {
+        "k": "lever",
+        "op": "wait",
+        "x": 23,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "bed"
+    ]
+  },
+  {
+    "word": "el murciélago",
+    "es": "El murciélago busca la sombra. Cierra las cortinas y guíalo hasta la viga.",
+    "hint": "La paloma prefiere la luz.",
+    "actions": [
+      {
+        "k": "window",
+        "op": "light",
+        "x": 8,
+        "y": 4
+      },
+      {
+        "k": "bat",
+        "op": "take",
+        "x": 17,
+        "y": 4
+      },
+      {
+        "k": "boards",
+        "op": "serve",
+        "x": 31,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "dove"
+    ]
+  },
+  {
+    "word": "el anillo",
+    "es": "Usa el taburete para tirar de la palanca. Sube y busca el anillo en el cofre.",
+    "hint": "El collar pertenece al músico. Busca el aro de oro.",
+    "actions": [
+      {
+        "k": "stool",
+        "op": "take",
+        "x": 19,
+        "y": 4
+      },
+      {
+        "k": "lever",
+        "op": "stool",
+        "x": 38,
+        "y": 4
+      },
+      {
+        "k": "lift",
+        "op": "climb",
+        "x": 39,
+        "y": 4
+      },
+      {
+        "k": "chest",
+        "op": "open",
+        "x": 57,
+        "y": 8
+      },
+      {
+        "k": "ring",
+        "op": "take",
+        "x": 45,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "correo",
+    "es": "Lleva el correo al palomar y entrégaselo a la paloma.",
+    "hint": "El libro es para la biblioteca.",
+    "actions": [
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 28,
+        "y": 8
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 16,
+        "y": 8
+      }
+    ],
+    "wrong": [
+      "book"
+    ]
+  },
+  {
+    "word": "tarjeta",
+    "es": "Estampa la tarjeta y pásala por la ranura del ascensor.",
+    "hint": "La carta de correo no es una tarjeta.",
+    "actions": [
+      {
+        "k": "card",
+        "op": "take",
+        "x": 22,
+        "y": 8
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 52,
+        "y": 8
+      },
+      {
+        "k": "slot",
+        "op": "latch",
+        "x": 39,
+        "y": 8
+      }
+    ],
+    "wrong": [
+      "mail"
+    ]
+  },
+  {
+    "word": "la mariposa",
+    "es": "Sigue a la mariposa por la galería alta hasta la flor.",
+    "hint": "La abeja vuelve al panal. Sigue las alas de colores.",
+    "actions": [
+      {
+        "k": "butterfly",
+        "op": "land",
+        "x": 34,
+        "y": 10.2
+      },
+      {
+        "k": "butterfly",
+        "op": "walk",
+        "x": 19,
+        "y": 8
+      },
+      {
+        "k": "flower",
+        "op": "land",
+        "x": 13,
+        "y": 8
+      }
+    ],
+    "wrong": [
+      "bee"
+    ]
+  },
+  {
+    "word": "la zanahoria",
+    "es": "Arranca la zanahoria y dásela al conejo junto a la ventana.",
+    "hint": "El trigo no es la raíz naranja.",
+    "actions": [
+      {
+        "k": "carrot",
+        "op": "pull",
+        "x": 18,
+        "y": 4
+      },
+      {
+        "k": "rabbit",
+        "op": "serve",
+        "x": 32,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "wheat"
+    ]
+  },
+  {
+    "word": "lo siento",
+    "es": "Di «lo siento» y arregla el jarrón roto antes de que caiga el último trozo.",
+    "hint": "Recoge primero los pedazos y corre al pedestal.",
+    "actions": [
+      {
+        "k": "jar",
+        "op": "wait",
+        "x": 48,
+        "y": 4
+      },
+      {
+        "k": "table",
+        "op": "dash",
+        "x": 23,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "padre",
+    "es": "Llama al ascensor con la cuerda y lleva al niño hasta su padre.",
+    "hint": "La puerta sigue abierta. Vuelve por el niño.",
+    "actions": [
+      {
+        "k": "child",
+        "op": "take",
+        "x": 12,
+        "y": 4
+      },
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 39,
+        "y": 4
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 61,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "música",
+    "es": "Salta de nota en nota para completar la música de la sala.",
+    "hint": "Escucha la nota y salta al siguiente instrumento.",
+    "actions": [
+      {
+        "k": "violin",
+        "op": "bounce",
+        "x": 53,
+        "y": 8
+      },
+      {
+        "k": "drum",
+        "op": "bounce",
+        "x": 27,
+        "y": 8
+      },
+      {
+        "k": "bell",
+        "op": "bounce",
+        "x": 18,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "amor",
+    "es": "Muestra amor a los viajeros. Comparte el pan y libera sus globos.",
+    "hint": "Busca la cesta de pan para los dos viajeros.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 22,
+        "y": 8
+      },
+      {
+        "k": "balloon",
+        "op": "rescue",
+        "x": 47,
+        "y": 8
+      },
+      {
+        "k": "balloon",
+        "op": "rescue",
+        "x": 62,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "día",
+    "es": "Elige el día para derretir el hielo del taller y entra.",
+    "hint": "La luna mantiene congelada la entrada.",
+    "actions": [
+      {
+        "k": "sunGate",
+        "op": "thaw",
+        "x": 45,
+        "y": 4
+      },
+      {
+        "k": "door",
+        "op": "latch",
+        "x": 24,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "moonGate"
+    ]
+  },
+  {
+    "word": "creó",
+    "es": "El artesano creó una escalera. Coloca el último peldaño y sube a la bandera.",
+    "hint": "La tela no aguanta el peso. Usa madera.",
+    "actions": [
+      {
+        "k": "boards",
+        "op": "take",
+        "x": 9,
+        "y": 4
+      },
+      {
+        "k": "steps",
+        "op": "serve",
+        "x": 31,
+        "y": 4
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 38,
+        "y": 8
+      }
+    ],
+    "wrong": [
+      "linen"
+    ]
+  },
+  {
+    "word": "imagen",
+    "es": "Encuentra la imagen del patio y ponla en el marco del mirador.",
+    "hint": "El mapa muestra los caminos. Busca la imagen del patio.",
+    "actions": [
+      {
+        "k": "picture",
+        "op": "take",
+        "x": 56,
+        "y": 8
+      },
+      {
+        "k": "frame",
+        "op": "serve",
+        "x": 23,
+        "y": 8
+      }
+    ],
+    "wrong": [
+      "map"
+    ]
+  },
+  {
+    "word": "mañana",
+    "es": "Descansa hasta la mañana y cruza el patio al salir el sol.",
+    "hint": "La luna sigue alta. Espera en la cama.",
+    "actions": [
+      {
+        "k": "bed",
+        "op": "wait",
+        "x": 18,
+        "y": 8
+      },
+      {
+        "k": "sunrise",
+        "op": "walk",
+        "x": 34,
+        "y": 4
+      },
+      {
+        "k": "arch",
+        "op": "latch",
+        "x": 57,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  }
+]

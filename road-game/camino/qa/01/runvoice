@@ -1,0 +1,12 @@
+. ./service
+date +%s%3N > start.ms
+parec -d qa.monitor --rate=22050 --channels=1 --file-format=wav run.wav &
+rec=$!
+sleep 1
+timeout 240 node /workspace/road-game/camino/qa/01/spoken.cjs > events.out 2>&1
+code=$?
+sleep .6
+kill -TERM "$rec"
+wait "$rec"
+tail events.out
+exit "$code"

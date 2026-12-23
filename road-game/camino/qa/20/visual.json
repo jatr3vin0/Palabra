@@ -1,0 +1,961 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "vende",
+      "art": "magnet",
+      "voice": "★ +6 · vende · 1/24 Recto · La tienda vende imanes · Acción\nhe / she sells",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "La tienda vende imanes · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "vende",
+      "art": "coin",
+      "voice": "★ +6 · vende · 1/24 Recto · Atrae las monedas\nhe / she sells",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "La tienda vende imanes · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "vestido",
+      "art": "dress",
+      "voice": "vestido · 2/24 Recto · Ponte el vestido · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Ponte el vestido · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "vestido",
+      "art": "ice",
+      "voice": "vestido · 2/24 Recto · Cruza el hielo",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Ponte el vestido · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "estos",
+      "art": "redDye",
+      "voice": "estos · 3/24 Recto · Sigue estos colores. Toca el rojo",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Sigue estos colores. Toca el rojo"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "estos",
+      "art": "lamp",
+      "voice": "estos · 3/24 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Sigue estos colores. Toca el rojo"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "estos",
+      "art": "chain",
+      "voice": "estos · 3/24 Recto · Salta a la cadena",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Sigue estos colores. Toca el rojo"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "cuerpo",
+      "art": "balloon",
+      "voice": "cuerpo · 4/24 Recto · Mueve el cuerpo. Libera el globo · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Mueve el cuerpo. Libera el globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "cuerpo",
+      "art": "balloon",
+      "voice": "cuerpo · 4/24 Recto · Rescata al otro · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Mueve el cuerpo. Libera el globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "ojo",
+      "art": "bandage",
+      "voice": "★ +6 · ojo · 5/24 Recto · Toma la venda para el ojo · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Toma la venda para el ojo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "ojo",
+      "art": "rock",
+      "voice": "★ +6 · ojo · 5/24 Recto · Salta la roca",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Toma la venda para el ojo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "ojo",
+      "art": "hospital",
+      "voice": "★ +6 · ojo · 5/24 Recto · Lleva la venda a la clínica",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Toma la venda para el ojo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "tío",
+      "art": "neighbor",
+      "voice": "tío · 6/24 Recto · Sigue a tu tío",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Sigue a tu tío"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "tío",
+      "art": "log",
+      "voice": "tío · 6/24 Recto · Salta el tronco",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Sigue a tu tío"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "tío",
+      "art": "log",
+      "voice": "tío · 6/24 Recto · Salta el otro",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Sigue a tu tío"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "falda",
+      "art": "skirt",
+      "voice": "falda · 7/24 Recto · Ponte la falda · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Ponte la falda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "falda",
+      "art": "thorn",
+      "voice": "falda · 7/24 Recto · Cruza las espinas",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Ponte la falda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "malo",
+      "art": "dragon",
+      "voice": "malo · 8/24 Recto · Despierta al dragón malo · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Despierta al dragón malo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "malo",
+      "art": "crate",
+      "voice": "malo · 8/24 Recto · Salta la caja",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Despierta al dragón malo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "malo",
+      "art": "gate",
+      "voice": "malo · 8/24 Recto · Entra por la puerta sin saltar",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Despierta al dragón malo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "caro",
+      "art": "#10",
+      "voice": "caro · 9/24 Recto · Elige el carro caro · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Elige el carro caro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "caro",
+      "art": "rail",
+      "voice": "caro · 9/24 Recto · Salta la valla",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Elige el carro caro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "caro",
+      "art": "log",
+      "voice": "caro · 9/24 Recto · Salta el tronco",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Elige el carro caro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "color",
+      "art": "blueDye",
+      "voice": "★ +6 · color · 10/24 ← Izquierda · Elige el color azul",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Elige el color azul"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "color",
+      "art": "lamp",
+      "voice": "★ +6 · color · 10/24 Recto · Salta al primer farol",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Elige el color azul"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "color",
+      "art": "lamp",
+      "voice": "★ +6 · color · 10/24 Recto · Salta al segundo",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Elige el color azul"
+        ]
+      ]
+    },
+    {
+      "key": "10-3",
+      "word": "color",
+      "art": "lamp",
+      "voice": "★ +6 · color · 10/24 Recto · Salta al tercero",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Elige el color azul"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "esa",
+      "art": "stone",
+      "voice": "esa · 11/24 Recto · Pisa esa roca blanca",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Pisa esa roca blanca"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "esa",
+      "art": "chain",
+      "voice": "esa · 11/24 Recto · Salta a la cadena",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Pisa esa roca blanca"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "esa",
+      "art": "lamp",
+      "voice": "esa · 11/24 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Pisa esa roca blanca"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "cinturón",
+      "art": "belt",
+      "voice": "cinturón · 12/24 Recto · Ajusta el cinturón · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Ajusta el cinturón · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "cinturón",
+      "art": "gust",
+      "voice": "cinturón · 12/24 Recto · Cruza el viento",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Ajusta el cinturón · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "cinturón",
+      "art": "bag",
+      "voice": "cinturón · 12/24 Recto · Recoge la bolsa · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Ajusta el cinturón · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "nos levantamos",
+      "art": "greenTile",
+      "voice": "nos levantamos · 13/24 Recto · Nos levantamos. Activa el verde · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Nos levantamos. Activa el verde · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "nos levantamos",
+      "art": "steps",
+      "voice": "nos levantamos · 13/24 Recto · Salta los escalones",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Nos levantamos. Activa el verde · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "nos levantamos",
+      "art": "flag",
+      "voice": "nos levantamos · 13/24 Recto · Llega a la bandera",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Nos levantamos. Activa el verde · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "temprano",
+      "art": "pine",
+      "voice": "temprano · 14/24 Recto · Llegas temprano. Descansa · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Llegas temprano. Descansa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "temprano",
+      "art": "sunset",
+      "voice": "temprano · 14/24 Recto · Camina al atardecer",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Llegas temprano. Descansa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "desayuno",
+      "art": "bread",
+      "voice": "★ +6 · desayuno · 15/24 Recto · Toma el desayuno · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma el desayuno · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "desayuno",
+      "art": "crate",
+      "voice": "★ +6 · desayuno · 15/24 Recto · Rompe la caja",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma el desayuno · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "desayuno",
+      "art": "lamp",
+      "voice": "★ +6 · desayuno · 15/24 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma el desayuno · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "pierna",
+      "art": "boot",
+      "voice": "pierna · 16/24 Recto · Busca la pierna junto a la bota",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Busca la pierna junto a la bota"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "pierna",
+      "art": "injured",
+      "voice": "pierna · 16/24 Recto · Cura la pierna · Mantén Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Busca la pierna junto a la bota"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "me peino",
+      "art": "comb",
+      "voice": "me peino · 17/24 Recto · Me peino con el peine · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Me peino con el peine · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "me peino",
+      "art": "helm",
+      "voice": "me peino · 17/24 Recto · Ponte el casco · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Me peino con el peine · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "me peino",
+      "art": "fire",
+      "voice": "me peino · 17/24 Recto · Cruza las chispas",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Me peino con el peine · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "enfermo",
+      "art": "bread",
+      "voice": "enfermo · 18/24 Recto · Toma pan para el enfermo · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Toma pan para el enfermo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "enfermo",
+      "art": "injured",
+      "voice": "enfermo · 18/24 Recto · Dale pan",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Toma pan para el enfermo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "enfermo",
+      "art": "neighbor",
+      "voice": "enfermo · 18/24 Recto · Comparte con el vecino",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Toma pan para el enfermo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "dolor",
+      "art": "balloon",
+      "voice": "dolor · 19/24 Recto · Alivia el dolor. Libera el globo · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Alivia el dolor. Libera el globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "dolor",
+      "art": "balloon",
+      "voice": "dolor · 19/24 Recto · Suelta el otro · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Alivia el dolor. Libera el globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "le duele",
+      "art": "bandage",
+      "voice": "★ +6 · le duele · 20/24 Recto · Le duele el brazo. Toma la venda · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Le duele el brazo. Toma la venda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "le duele",
+      "art": "stone",
+      "voice": "★ +6 · le duele · 20/24 Recto · Salta la piedra",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Le duele el brazo. Toma la venda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "le duele",
+      "art": "hospital",
+      "voice": "★ +6 · le duele · 20/24 Recto · Entrega en la clínica",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Le duele el brazo. Toma la venda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "prima",
+      "art": "child",
+      "voice": "prima · 21/24 Recto · Pide ayuda a tu prima · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Pide ayuda a tu prima · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "prima",
+      "art": "sunGate",
+      "voice": "prima · 21/24 Recto · Corre al sol",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Pide ayuda a tu prima · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "vecina",
+      "art": "mother",
+      "voice": "vecina · 22/24 Recto · Sigue a la vecina",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Sigue a la vecina"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "vecina",
+      "art": "pool",
+      "voice": "vecina · 22/24 Recto · Salta el arroyo",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Sigue a la vecina"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "vecina",
+      "art": "pool",
+      "voice": "vecina · 22/24 Recto · Salta el otro",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Sigue a la vecina"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "sus",
+      "art": "linen",
+      "voice": "sus · 23/24 Recto · Recoge sus mantas · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Recoge sus mantas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "sus",
+      "art": "wagon",
+      "voice": "sus · 23/24 Recto · Lanza al carro · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Recoge sus mantas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "orgulloso",
+      "art": "guard",
+      "voice": "orgulloso · 24/24 Recto · Reta al corredor orgulloso",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Reta al corredor orgulloso"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "orgulloso",
+      "art": "stack",
+      "voice": "orgulloso · 24/24 Recto · Salta la carga",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Reta al corredor orgulloso"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "orgulloso",
+      "art": "flag",
+      "voice": "orgulloso · 24/24 Recto · Alcanza la bandera",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Reta al corredor orgulloso"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "La tienda vende imanes · Acción"
+    ],
+    [
+      1,
+      "es-ES",
+      "Ponte el vestido · Acción"
+    ],
+    [
+      2,
+      "es-ES",
+      "Sigue estos colores. Toca el rojo"
+    ],
+    [
+      3,
+      "es-ES",
+      "Mueve el cuerpo. Libera el globo · Acción"
+    ],
+    [
+      4,
+      "es-ES",
+      "Toma la venda para el ojo · Acción"
+    ],
+    [
+      5,
+      "es-ES",
+      "Sigue a tu tío"
+    ],
+    [
+      6,
+      "es-ES",
+      "Ponte la falda · Acción"
+    ],
+    [
+      7,
+      "es-ES",
+      "Despierta al dragón malo · Acción"
+    ],
+    [
+      8,
+      "es-ES",
+      "Elige el carro caro · Acción"
+    ],
+    [
+      9,
+      "es-ES",
+      "Elige el color azul"
+    ],
+    [
+      10,
+      "es-ES",
+      "Pisa esa roca blanca"
+    ],
+    [
+      11,
+      "es-ES",
+      "Ajusta el cinturón · Acción"
+    ],
+    [
+      12,
+      "es-ES",
+      "Nos levantamos. Activa el verde · Acción"
+    ],
+    [
+      13,
+      "es-ES",
+      "Llegas temprano. Descansa · Acción"
+    ],
+    [
+      14,
+      "es-ES",
+      "Toma el desayuno · Acción"
+    ],
+    [
+      15,
+      "es-ES",
+      "Busca la pierna junto a la bota"
+    ],
+    [
+      16,
+      "es-ES",
+      "Me peino con el peine · Acción"
+    ],
+    [
+      17,
+      "es-ES",
+      "Toma pan para el enfermo · Acción"
+    ],
+    [
+      18,
+      "es-ES",
+      "Alivia el dolor. Libera el globo · Acción"
+    ],
+    [
+      19,
+      "es-ES",
+      "Le duele el brazo. Toma la venda · Acción"
+    ],
+    [
+      20,
+      "es-ES",
+      "Pide ayuda a tu prima · Acción"
+    ],
+    [
+      21,
+      "es-ES",
+      "Sigue a la vecina"
+    ],
+    [
+      22,
+      "es-ES",
+      "Recoge sus mantas · Acción"
+    ],
+    [
+      23,
+      "es-ES",
+      "Reta al corredor orgulloso"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 250
+}

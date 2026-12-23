@@ -1,0 +1,416 @@
+{
+  "build": "06a4ade962f7aeaafb124de06c464801adfd0d1f4933378655fd06201c9fbedd",
+  "route": "red",
+  "observations": {
+    "last-frame": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 32,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": true,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": true,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.13333333333333333,
+          "v": 0.6045483870967743
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "reconocer"
+      },
+      "state": {
+        "x": 5.226500000000013,
+        "y": 1.637527777777777,
+        "v": 2.103333333333328,
+        "vx": 0,
+        "t": 4.975000000000037,
+        "a": 1.166666666666665,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 1,
+        "inv": -4.975000000000037,
+        "tip": "Sube al minutero. La aguja roja es peligrosa.",
+        "msg": "Minutero · Sube al reloj",
+        "ttl": 0.08333333333333526,
+        "done": false,
+        "camera": 5,
+        "sky": "#90738f",
+        "ground": "#544760",
+        "strike": -4.975000000000037,
+        "score": "Arena 4.0 s · Sin parar 23%",
+        "art": "",
+        "water": 0,
+        "free": true,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "origin": {
+          "u": 0.5215714285714298,
+          "v": 0.5513112184375529
+        },
+        "nearLabel": "",
+        "lastLabel": "arena"
+      },
+      "precipice": {
+        "sand": 3.96,
+        "picked": true,
+        "slowing": false,
+        "clock": 4.921592653589763,
+        "bell": -1,
+        "minute": {
+          "x": 5.679657484954964,
+          "y": 0.5218329540602458
+        },
+        "hourTip": {
+          "x": 5.503581323060539,
+          "y": 2.9625185673437135
+        },
+        "support": -1,
+        "safe": 2,
+        "ledges": [
+          {
+            "x": 1.02,
+            "y": 0,
+            "w": 1.72,
+            "kind": "orilla",
+            "age": 0,
+            "broken": false,
+            "fall": 0,
+            "cue": 0
+          },
+          {
+            "x": 3.04,
+            "y": 0.08,
+            "w": 1.4472666666666665,
+            "kind": "peligro",
+            "age": 0.8711666666666724,
+            "broken": true,
+            "fall": 0.052,
+            "cue": 3
+          },
+          {
+            "x": 5.26,
+            "y": 0.11,
+            "w": 1.4092066666666667,
+            "kind": "seguro",
+            "age": 0.6170000000000012,
+            "broken": false,
+            "fall": 0,
+            "cue": 1
+          },
+          {
+            "x": 7.71,
+            "y": 0.05,
+            "w": 1.4949016666666668,
+            "kind": "seguro",
+            "age": 0.2666666666666661,
+            "broken": false,
+            "fall": 0,
+            "cue": 0
+          },
+          {
+            "x": 9.43,
+            "y": 0,
+            "w": 1.47,
+            "kind": "orilla",
+            "age": 0,
+            "broken": false,
+            "fall": 0,
+            "cue": 0
+          }
+        ],
+        "falling": false,
+        "ropeDir": 0,
+        "ropeX": 0,
+        "ropeTime": 0,
+        "ropeSpent": false,
+        "ropePull": 0,
+        "ropeTarget": 0,
+        "grabs": 0,
+        "tries": 0,
+        "clockHits": 1,
+        "rides": 0,
+        "dismounts": 0,
+        "ride": false,
+        "marker": false,
+        "slide": 0,
+        "falseSummits": 0,
+        "combo": 0.4266666666666665,
+        "bestCombo": 0.9546666666666663,
+        "noWaitReward": false,
+        "nightfall": 0,
+        "dark": -1.41,
+        "shadowHits": 0,
+        "sun": 1,
+        "settled": 0,
+        "finished": false,
+        "column": "calma",
+        "gravity": 20,
+        "fallGhostLength": 0,
+        "goodGhostLength": 100,
+        "goodGhostTip": [
+          9.72,
+          0
+        ]
+      },
+      "prompt": "Sube al minutero.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Lee la cornisa.",
+          "language": "es-ES",
+          "at": 842.8000000007451
+        },
+        {
+          "text": "arena",
+          "language": "es-ES",
+          "at": 2083.5
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1038.8999999985099
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.3659750566893425,
+          "at": 2053.5
+        },
+        {
+          "value": 546,
+          "time": 1.696859410430839,
+          "at": 2383.099999997765
+        },
+        {
+          "value": 1204,
+          "time": 1.696859410430839,
+          "at": 2383.199999999255
+        },
+        {
+          "value": 546,
+          "time": 1.696859410430839,
+          "at": 2383.5
+        },
+        {
+          "value": 1204,
+          "time": 1.696859410430839,
+          "at": 2383.599999997765
+        },
+        {
+          "value": 546,
+          "time": 1.7171768707482993,
+          "at": 2398.699999999255
+        },
+        {
+          "value": 728,
+          "time": 2.776587301587302,
+          "at": 3461.5
+        },
+        {
+          "value": 728,
+          "time": 2.776587301587302,
+          "at": 3461.599999997765
+        },
+        {
+          "value": 728,
+          "time": 2.776587301587302,
+          "at": 3462.099999997765
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 2.915907029478458,
+          "at": 3603.800000000745
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 3.786655328798186,
+          "at": 4470.39999999851
+        },
+        {
+          "value": 644,
+          "time": 4.817040816326531,
+          "at": 5500.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.867743764172336,
+          "at": 6548.800000000745
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.867743764172336,
+          "at": 6553.89999999851
+        }
+      ],
+      "buffers": []
+    }
+  },
+  "errors": [
+    "hit is not defined"
+  ]
+}

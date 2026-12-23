@@ -1,0 +1,59 @@
+{
+  "build": "1afb5b2e748366dc22fe7f690f1cc65262cfb6d1d00e06a93cb920d153cfb8bf",
+  "observedLiftFrames": [
+    {
+      "t": 23.499999999999307,
+      "x": 0.308173594205063,
+      "y": 0,
+      "z": 129.0049999999966,
+      "v": 0,
+      "gold": 6,
+      "flash": "Reloj congelado · 3 s",
+      "flipped": -23.499999999999307,
+      "deaths": 0,
+      "fuse": 0,
+      "elapsed": 21.38333333333276,
+      "freeze": 1.7500000000000044,
+      "liftY": 0,
+      "normal": false,
+      "alto": false,
+      "rooftop": false
+    },
+    {
+      "t": 23.516666666665973,
+      "x": 0.308173594205063,
+      "y": 0.09034722222222222,
+      "z": 129.10499999999664,
+      "v": 10.841666666666667,
+      "gold": 6,
+      "flash": "¡Arriba!",
+      "flipped": -23.516666666665973,
+      "deaths": 0,
+      "fuse": 0,
+      "elapsed": 21.38333333333276,
+      "freeze": 1.7333333333333378,
+      "liftY": 0,
+      "normal": false,
+      "alto": false,
+      "rooftop": false
+    },
+    {
+      "t": 23.53333333333264,
+      "x": 0.308173594205063,
+      "y": 0.26708333333333334,
+      "z": 129.20499999999666,
+      "v": 10.525,
+      "gold": 6,
+      "flash": "¡Arriba!",
+      "flipped": -23.53333333333264,
+      "deaths": 0,
+      "fuse": 0,
+      "elapsed": 21.38333333333276,
+      "freeze": 1.7166666666666712,
+      "liftY": 0,
+      "normal": false,
+      "alto": false,
+      "rooftop": false
+    }
+  ]
+}

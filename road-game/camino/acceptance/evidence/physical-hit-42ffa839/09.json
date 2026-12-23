@@ -1,0 +1,25 @@
+{
+  "game": 9,
+  "build": "42ffa839babfa6340d4c98586eeeb4d8d0bc28f0dd532f29744144a4bf5fec27",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 3.083333333333325,
+      "tip": "Toma hielo · Acción"
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 3.0916666666666583,
+      "tip": "Toma hielo · Acción"
+    }
+  },
+  "passed": true
+}

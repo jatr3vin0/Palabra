@@ -1,0 +1,8 @@
+. ./env
+pulseaudio --daemonize=no -n --exit-idle-time=-1 --dl-search-path="$USR/lib/pulse-17.0+dfsg1/modules" -L 'module-null-sink sink_name=qa rate=22050 channels=1' -L "module-native-protocol-unix socket=$BASE/rt/sink-$$" >pulse.log 2>&1 &
+pa=$!
+sleep .6
+speech-dispatcher -s -S $BASE/rt/speech-$$.sock -t 0 -P $BASE/rt/speech-$$.pid -L $BASE/rt/log -C $BASE/configD -m $USR/lib/speech-dispatcher-modules >speech.log 2>&1 &
+sd=$!
+trap 'kill "$sd" "$pa" 2>/dev/null || true' EXIT
+sleep .6

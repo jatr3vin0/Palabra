@@ -1,0 +1,10 @@
+P|The five stations worked but a hazard could leave a stale stamp flag. Recovery now restores the message and clears the unfinished stamp.
+P|Four skill rooms had working cues but the misleading gallery revealed its trap. Restored the deceptive sign and true tracks.
+P|A bad transfer only reset the elevator. It now drops the player one gallery without repeated race rewards.
+P|The lock now checks the active light, correct message, square key and all five stamps, with recovery for incomplete cargo.
+P|Added con la gente and contra la gente alongside the speed-changing flow.
+P|Added a lit platform only under the sounding bell and a timed launch.
+P|The no-wait check was invisible. The light bridge now dissolves while stationary.
+P|Aligned rival arrival to the three-second race and marked shortcut versus safe outcomes.
+C|A timed gust strips progress outside the two pillar shelters.
+P|The final staircase now scrolls with widening forks and returning vocabulary. Repeated forks cannot farm coins.

@@ -1,0 +1,538 @@
+[
+  {
+    "word": "la paradoja",
+    "prompt": "La paradoja está escrita en dos hojas. Envía la que tiene el sello del jardín.",
+    "correction": "Busca la hoja marcada.",
+    "actions": [
+      {
+        "art": "sealed",
+        "move": "press",
+        "recovery": "la paradoja · Derecha →"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "la paradoja · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "paper"
+    ]
+  },
+  {
+    "word": "de repente",
+    "prompt": "De repente sonó la alarma. Salta bajo la campana para responder al jardinero.",
+    "correction": "Toca la campana sobre el arco.",
+    "actions": [
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "de repente · ← Izquierda"
+      },
+      {
+        "art": "neighbor",
+        "move": "touch",
+        "recovery": "de repente · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "drum"
+    ]
+  },
+  {
+    "word": "el vicio",
+    "prompt": "Escapa del vicio que te persigue y salta la carga para llegar a las flores.",
+    "correction": "No pares a recoger el tesoro.",
+    "actions": [
+      {
+        "art": "snake",
+        "move": "touch",
+        "recovery": "el vicio · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "jump",
+        "recovery": "el vicio · ← Izquierda"
+      },
+      {
+        "art": "flower",
+        "move": "touch",
+        "recovery": "el vicio · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "chest"
+    ]
+  },
+  {
+    "word": "la perseverancia",
+    "prompt": "Demuestra la perseverancia encadenando dos saltos de resorte sobre el estanque.",
+    "correction": "Salta en el centro del resorte.",
+    "actions": [
+      {
+        "art": "spring",
+        "move": "jump",
+        "recovery": "la perseverancia · ← Izquierda"
+      },
+      {
+        "art": "spring",
+        "move": "jump",
+        "recovery": "la perseverancia · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "la perseverancia · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "en vano",
+    "prompt": "No empujes en vano. Guía la estatua hasta la placa central del puente.",
+    "correction": "No dejes la estatua antes del botón.",
+    "actions": [
+      {
+        "art": "statue",
+        "move": "press",
+        "recovery": "en vano · ← Izquierda"
+      },
+      {
+        "art": "pad",
+        "move": "pushEnd",
+        "recovery": "en vano · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "a solas",
+    "prompt": "Pasa un rato a solas en el huerto. Descansa bajo el árbol hasta el atardecer.",
+    "correction": "Evita el banco ocupado.",
+    "actions": [
+      {
+        "art": "pine",
+        "move": "press",
+        "recovery": "a solas · Derecha →"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "a solas · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "child"
+    ]
+  },
+  {
+    "word": "el sendero",
+    "prompt": "Sigue el sendero de piedra y salta al huerto por la flor alta.",
+    "correction": "La madera resbala.",
+    "actions": [
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "el sendero · ← Izquierda"
+      },
+      {
+        "art": "flower",
+        "move": "jump",
+        "recovery": "el sendero · ← Izquierda"
+      },
+      {
+        "art": "apple",
+        "move": "touch",
+        "recovery": "el sendero · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "log"
+    ]
+  },
+  {
+    "word": "el cántico",
+    "prompt": "Reproduce el cántico. Toca con la cabeza las campanas a ambos lados del coro.",
+    "correction": "Escucha el orden de las dos notas.",
+    "actions": [
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "el cántico · Derecha →"
+      },
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "el cántico · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la profecía",
+    "prompt": "La profecía está grabada en la piedra. Guía la luz al farol para leerla.",
+    "correction": "Sigue al insecto amarillo.",
+    "actions": [
+      {
+        "art": "firefly",
+        "move": "press",
+        "recovery": "la profecía · ← Izquierda"
+      },
+      {
+        "art": "darkLamp",
+        "move": "press",
+        "recovery": "la profecía · ← Izquierda"
+      },
+      {
+        "art": "stone",
+        "move": "touch",
+        "recovery": "la profecía · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "butterfly"
+    ]
+  },
+  {
+    "word": "matizar",
+    "prompt": "Para matizar la respuesta añade una nota al margen y sella el documento.",
+    "correction": "Recoge la hoja primero.",
+    "actions": [
+      {
+        "art": "paper",
+        "move": "press",
+        "recovery": "matizar · Derecha →"
+      },
+      {
+        "art": "ink",
+        "move": "press",
+        "recovery": "matizar · ← Izquierda"
+      },
+      {
+        "art": "stamp",
+        "move": "deliver",
+        "recovery": "matizar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "map"
+    ]
+  },
+  {
+    "word": "desistir",
+    "prompt": "No vas a desistir. Espera al verde antes de cruzar la terraza.",
+    "correction": "La señal cambia al terminar la cuenta.",
+    "actions": [
+      {
+        "art": "signal",
+        "move": "green",
+        "recovery": "desistir · ← Izquierda"
+      },
+      {
+        "art": "bridge",
+        "move": "touch",
+        "recovery": "desistir · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "desistir · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "el abismo",
+    "prompt": "Cruza el abismo por las piedras de la terraza alta.",
+    "correction": "Salta por la piedra y no el tronco.",
+    "actions": [
+      {
+        "art": "rock",
+        "move": "jump",
+        "recovery": "el abismo · Derecha →"
+      },
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "el abismo · ← Izquierda"
+      },
+      {
+        "art": "island",
+        "move": "jump",
+        "recovery": "el abismo · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "log"
+    ]
+  },
+  {
+    "word": "ponderar",
+    "prompt": "Hay que ponderar la carga. Empuja el bloque de peso hasta la balanza.",
+    "correction": "Conserva el centro hasta llegar.",
+    "actions": [
+      {
+        "art": "crate",
+        "move": "press",
+        "recovery": "ponderar · ← Izquierda"
+      },
+      {
+        "art": "pad",
+        "move": "pushEnd",
+        "recovery": "ponderar · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "enaltecer",
+    "prompt": "Para enaltecer al rey alza el estandarte sobre la escalera.",
+    "correction": "Busca la corona del rey.",
+    "actions": [
+      {
+        "art": "crown",
+        "move": "press",
+        "recovery": "enaltecer · ← Izquierda"
+      },
+      {
+        "art": "steps",
+        "move": "jump",
+        "recovery": "enaltecer · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "enaltecer · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "hat"
+    ]
+  },
+  {
+    "word": "cavilar",
+    "prompt": "Antes de cavilar más entrega la carta al mensajero de plumas blancas.",
+    "correction": "El cuervo lleva otras noticias.",
+    "actions": [
+      {
+        "art": "mail",
+        "move": "press",
+        "recovery": "cavilar · Derecha →"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "cavilar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "crow"
+    ]
+  },
+  {
+    "word": "pregonar",
+    "prompt": "Para pregonar la llegada salta bajo la campana y activa la señal del puente.",
+    "correction": "El tambor está roto.",
+    "actions": [
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "pregonar · ← Izquierda"
+      },
+      {
+        "art": "signal",
+        "move": "press",
+        "recovery": "pregonar · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "drum"
+    ]
+  },
+  {
+    "word": "la sensatez",
+    "prompt": "Demuestra la sensatez de esperar en la sombra hasta que baje el sol.",
+    "correction": "Elige el banco de la izquierda.",
+    "actions": [
+      {
+        "art": "chair",
+        "move": "press",
+        "recovery": "la sensatez · ← Izquierda"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "la sensatez · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "spring"
+    ]
+  },
+  {
+    "word": "la soberbia",
+    "prompt": "La soberbia te persigue. Salta sobre el carro y cruza al otro jardín.",
+    "correction": "No te detengas en el puente.",
+    "actions": [
+      {
+        "art": "maul",
+        "move": "touch",
+        "recovery": "la soberbia · Derecha →"
+      },
+      {
+        "art": "wagon",
+        "move": "jump",
+        "recovery": "la soberbia · ← Izquierda"
+      },
+      {
+        "art": "arch",
+        "move": "door",
+        "recovery": "la soberbia · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la rectitud",
+    "prompt": "Sigue la rectitud del poste vertical. Salta para subir por la cuerda al banderín.",
+    "correction": "Usa la cuerda que sube recta.",
+    "actions": [
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "la rectitud · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "la rectitud · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "slope"
+    ]
+  },
+  {
+    "word": "el sosiego",
+    "prompt": "Recobra el sosiego. Frena en el banco y cruza solo con el verde.",
+    "correction": "No te adelantes a la señal.",
+    "actions": [
+      {
+        "art": "chair",
+        "move": "press",
+        "recovery": "el sosiego · Derecha →"
+      },
+      {
+        "art": "signal",
+        "move": "green",
+        "recovery": "el sosiego · ← Izquierda"
+      },
+      {
+        "art": "flower",
+        "move": "touch",
+        "recovery": "el sosiego · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la codicia",
+    "prompt": "Evita la codicia. Toma cinco monedas con el imán y deja el resto en la caja.",
+    "correction": "Escoge el imán en lugar del saco.",
+    "actions": [
+      {
+        "art": "magnet",
+        "move": "press",
+        "recovery": "la codicia · ← Izquierda"
+      },
+      {
+        "art": "coin",
+        "move": "touch",
+        "recovery": "la codicia · ← Izquierda"
+      },
+      {
+        "art": "chest",
+        "move": "press",
+        "recovery": "la codicia · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "sack"
+    ]
+  },
+  {
+    "word": "lista",
+    "prompt": "Guía la luz al farol para leer la lista de viajeros.",
+    "correction": "Busca el papel junto a la lámpara.",
+    "actions": [
+      {
+        "art": "firefly",
+        "move": "press",
+        "recovery": "lista · Derecha →"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "lista · ← Izquierda"
+      },
+      {
+        "art": "paper",
+        "move": "touch",
+        "recovery": "lista · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "map"
+    ]
+  },
+  {
+    "word": "revista",
+    "prompt": "Recupera la revista de la mesa. Pon el sello en la portada y deposítala en el buzón.",
+    "correction": "Busca la publicación encuadernada.",
+    "actions": [
+      {
+        "art": "book",
+        "move": "press",
+        "recovery": "revista · ← Izquierda"
+      },
+      {
+        "art": "stamp",
+        "move": "press",
+        "recovery": "revista · ← Izquierda"
+      },
+      {
+        "art": "slot",
+        "move": "deliver",
+        "recovery": "revista · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "paper"
+    ]
+  },
+  {
+    "word": "mono",
+    "prompt": "Llama al mono con fruta y rebota sobre su espalda hasta el mirador.",
+    "correction": "El conejo no trepa.",
+    "actions": [
+      {
+        "art": "apple",
+        "move": "press",
+        "recovery": "mono · Derecha →"
+      },
+      {
+        "art": "monkey",
+        "move": "jump",
+        "recovery": "mono · ← Izquierda"
+      },
+      {
+        "art": "scope",
+        "move": "touch",
+        "recovery": "mono · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "rabbit"
+    ]
+  }
+]

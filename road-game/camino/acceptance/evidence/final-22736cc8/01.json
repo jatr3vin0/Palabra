@@ -1,0 +1,302 @@
+{
+  "build": "22736cc83111cd84c65e4d498e632fc4e753c89c08b0a2b31cbbb042c3874b48",
+  "demoHash": "75f37ce243ffd1c629b6207c0c9d5fe917cac8c8fc5193a00a5abb64cdff3f36",
+  "game": 1,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "v": 0,
+      "t": 0,
+      "task": "casa"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1.1362500000000002,
+      "v": 0,
+      "t": 0.22499999999999998,
+      "task": "casa"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 2 pts · 0/25\nSeguir · casa\n\nMantén Run para avanzar. Desliza hacia un lado para girar. Pulsa Jump para saltar.\n\nBeginner\nOriginal pace\nHow to play\n\nHold Run and slide left or right. Tap Jump or Acción with your other thumb.\n\nEl tendedero\n\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · La Huida\nElegir entre los 40 caminos\nResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Entra en la casa",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Entra en la casa",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": "thumb"
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": "thumb"
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 10,
+      "words": 25,
+      "total": 25,
+      "coins": 186,
+      "settled": 186,
+      "reportLog": [
+        "97 · el guardia · Acierto",
+        "97 · el guardia · Escuchado",
+        "93 · la campana · Acierto",
+        "93 · la campana · Escuchado",
+        "89 · la niebla · Acierto",
+        "89 · la niebla · Escuchado",
+        "85 · puente · Acierto",
+        "85 · puente · Escuchado",
+        "81 · corona · Acierto",
+        "81 · corona · Escuchado",
+        "77 · estrella · Acierto",
+        "77 · estrella · Escuchado",
+        "73 · paloma · Acierto",
+        "73 · paloma · Escuchado",
+        "69 · pez · Acierto",
+        "69 · pez · Escuchado",
+        "65 · amarillo · Acierto",
+        "65 · amarillo · Escuchado",
+        "57 · ciudad · Acierto",
+        "57 · ciudad · Escuchado",
+        "61 · colina · Acierto",
+        "61 · colina · Escuchado",
+        "53 · norte · Acierto",
+        "53 · norte · Escuchado",
+        "49 · barro · Acierto",
+        "49 · barro · Escuchado",
+        "41 · uva · Acierto",
+        "41 · uva · Escuchado",
+        "25 · ventana · Acierto",
+        "25 · ventana · Escuchado",
+        "29 · olla · Acierto",
+        "29 · olla · Escuchado",
+        "21 · mucho gusto · Acierto",
+        "21 · mucho gusto · Escuchado",
+        "45 · campo · Acierto",
+        "45 · campo · Escuchado",
+        "33 · verde · Acierto",
+        "33 · verde · Escuchado",
+        "9 · castillo · Acierto",
+        "9 · castillo · Escuchado",
+        "37 · leche · Acierto",
+        "37 · leche · Escuchado",
+        "17 · adiós · Acierto",
+        "17 · adiós · Escuchado",
+        "13 · hola · Acierto",
+        "13 · hola · Escuchado",
+        "5 · rojo · Acierto",
+        "5 · rojo · Escuchado",
+        "1 · casa · Acierto",
+        "1 · casa · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "correct": [
+      "97 · el guardia · Acierto",
+      "93 · la campana · Acierto",
+      "89 · la niebla · Acierto",
+      "85 · puente · Acierto",
+      "81 · corona · Acierto",
+      "77 · estrella · Acierto",
+      "73 · paloma · Acierto",
+      "69 · pez · Acierto",
+      "65 · amarillo · Acierto",
+      "57 · ciudad · Acierto",
+      "61 · colina · Acierto",
+      "53 · norte · Acierto",
+      "49 · barro · Acierto",
+      "41 · uva · Acierto",
+      "25 · ventana · Acierto",
+      "29 · olla · Acierto",
+      "21 · mucho gusto · Acierto",
+      "45 · campo · Acierto",
+      "33 · verde · Acierto",
+      "9 · castillo · Acierto",
+      "37 · leche · Acierto",
+      "17 · adiós · Acierto",
+      "13 · hola · Acierto",
+      "5 · rojo · Acierto",
+      "1 · casa · Acierto"
+    ],
+    "heard": [
+      "97 · el guardia · Escuchado",
+      "93 · la campana · Escuchado",
+      "89 · la niebla · Escuchado",
+      "85 · puente · Escuchado",
+      "81 · corona · Escuchado",
+      "77 · estrella · Escuchado",
+      "73 · paloma · Escuchado",
+      "69 · pez · Escuchado",
+      "65 · amarillo · Escuchado",
+      "57 · ciudad · Escuchado",
+      "61 · colina · Escuchado",
+      "53 · norte · Escuchado",
+      "49 · barro · Escuchado",
+      "41 · uva · Escuchado",
+      "25 · ventana · Escuchado",
+      "29 · olla · Escuchado",
+      "21 · mucho gusto · Escuchado",
+      "45 · campo · Escuchado",
+      "33 · verde · Escuchado",
+      "9 · castillo · Escuchado",
+      "37 · leche · Escuchado",
+      "17 · adiós · Escuchado",
+      "13 · hola · Escuchado",
+      "5 · rojo · Escuchado",
+      "1 · casa · Escuchado"
+    ],
+    "speech": [
+      {
+        "text": "Izquierda · Entra en la casa",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Caja · Mantén Gira",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Roca · Mantén Gira",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Recto · Salta para decir hola",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Salta al castillo",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Pulsa Acción para saludar, mucho gusto",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Salta por la uva",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sube la colina",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Libera al pez · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Toma la corona",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Salta a la campana",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "errors": []
+  }
+}

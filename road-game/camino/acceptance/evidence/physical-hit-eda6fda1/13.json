@@ -1,0 +1,25 @@
+{
+  "game": 13,
+  "build": "eda6fda1105e31b6b402a0ddbbe3a8b03e4fb876c9671028db0da08e7318329b",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 1.2083333333333315,
+      "tip": "Sube a la luz de la Cruz →"
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 1.2166666666666648,
+      "tip": "Sube a la luz de la Cruz →"
+    }
+  },
+  "passed": true
+}

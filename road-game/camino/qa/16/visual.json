@@ -1,0 +1,1091 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "quieres",
+      "art": "mail",
+      "voice": "★ +6 · quieres · 1/24 Derecha → · Sube · ¿Quieres enviar la carta? Tómala · Acción\nyou want",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "¿Quieres enviar la carta? Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "quieres",
+      "art": "dove",
+      "voice": "★ +6 · quieres · 1/24 Derecha → · Sube · Dásela a la paloma · Acción\nyou want",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "¿Quieres enviar la carta? Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "sobre",
+      "art": "chain",
+      "voice": "sobre · 2/24 Derecha → · Sube por la cadena · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "sobre. Sube por la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "sobre",
+      "art": "mail",
+      "voice": "sobre · 2/24 Derecha → · Recoge la carta · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "sobre. Sube por la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "sobre",
+      "art": "chair",
+      "voice": "sobre · 2/24 Derecha → · Déjala sobre el banco · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "sobre. Sube por la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "chica",
+      "art": "mother",
+      "voice": "chica · 3/24 ← Izquierda · Sube · Salta dos veces con la chica",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Salta dos veces con la chica"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "chica",
+      "art": "scarf",
+      "voice": "chica · 3/24 ← Izquierda · Toma la cinta · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Salta dos veces con la chica"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "entre",
+      "art": "pine",
+      "voice": "entre · 4/24 ← Izquierda · Sube · Pasa entre los pinos",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Pasa entre los pinos"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "entre",
+      "art": "chain",
+      "voice": "entre · 4/24 ← Izquierda · Sube por el centro · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Pasa entre los pinos"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "entre",
+      "art": "pine",
+      "voice": "entre · 4/24 ← Izquierda · Llega al otro pino",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Pasa entre los pinos"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "suelo",
+      "art": "stone",
+      "voice": "★ +6 · suelo · 5/24 Derecha → · Sube · Salta al suelo firme",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Salta al suelo firme"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "suelo",
+      "art": "rock",
+      "voice": "★ +6 · suelo · 5/24 Derecha → · Pisa la roca",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Salta al suelo firme"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "suelo",
+      "art": "stone",
+      "voice": "★ +6 · suelo · 5/24 Derecha → · Cae en la última piedra",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Salta al suelo firme"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "patio",
+      "art": "house",
+      "voice": "patio · 6/24 Derecha → · Sube · Entra al patio por la casa · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Entra al patio por la casa"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "patio",
+      "art": "window",
+      "voice": "patio · 6/24 Derecha → · Abre la ventana · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Entra al patio por la casa"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "patio",
+      "art": "star",
+      "voice": "patio · 6/24 Derecha → · Sube · Rebota en la estrella",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Entra al patio por la casa"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "lejos",
+      "art": "chain",
+      "voice": "lejos · 7/24 Derecha → · Baja · Sube por la cadena que está lejos · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Sube por la cadena que está lejos"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "lejos",
+      "art": "nest",
+      "voice": "lejos · 7/24 Derecha → · Aterriza en el nido",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Sube por la cadena que está lejos"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "también",
+      "art": "firefly",
+      "voice": "también · 8/24 ← Izquierda · También brilla la luciérnaga. Tómala · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "También brilla la luciérnaga. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "también",
+      "art": "darkLamp",
+      "voice": "también · 8/24 ← Izquierda · Sube · Enciende la lámpara · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "También brilla la luciérnaga. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "también",
+      "art": "lamp",
+      "voice": "también · 8/24 ← Izquierda · Sube · Pasa por la luz",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "También brilla la luciérnaga. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "lleva",
+      "art": "plate",
+      "voice": "lleva · 9/24 Derecha → · Sube · Lleva el plato al carro · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Lleva el plato al carro"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "lleva",
+      "art": "wagon",
+      "voice": "lleva · 9/24 Derecha → · Sube · Lanza desde la raya dorada · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Lleva el plato al carro"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "bonita",
+      "art": "flower",
+      "voice": "★ +6 · bonita · 10/24 Derecha → · Elige la flor bonita · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Elige la flor bonita"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "bonita",
+      "art": "star",
+      "voice": "★ +6 · bonita · 10/24 ← Izquierda · Sube · Libera a la primera amiga · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Elige la flor bonita"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "bonita",
+      "art": "star",
+      "voice": "★ +6 · bonita · 10/24 ← Izquierda · Sube · Libera a la segunda · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Elige la flor bonita"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "adulto",
+      "art": "neighbor",
+      "voice": "adulto · 11/24 Derecha → · Sube · Espera al adulto",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Espera al adulto"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "adulto",
+      "art": "pad",
+      "voice": "adulto · 11/24 Derecha → · Corre al botón",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Espera al adulto"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "adulto",
+      "art": "crate",
+      "voice": "adulto · 11/24 Derecha → · Empuja la caja desde la izquierda",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Espera al adulto"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "izquierda",
+      "art": "west",
+      "voice": "izquierda · 12/24 Derecha → · Sube · Toma la flecha izquierda · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Toma la flecha izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "izquierda",
+      "art": "chain",
+      "voice": "izquierda · 12/24 Derecha → · Sube la cadena · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Toma la flecha izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "izquierda",
+      "art": "flag",
+      "voice": "izquierda · 12/24 ← Izquierda · Toca la bandera · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Toma la flecha izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "muro",
+      "art": "sack",
+      "voice": "muro · 13/24 ← Izquierda · Sube · Toma el saco para romper el muro · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Toma el saco para romper el muro"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "muro",
+      "art": "cracked",
+      "voice": "muro · 13/24 Derecha → · Lanza antes del muro · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Toma el saco para romper el muro"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "aprende",
+      "art": "book",
+      "voice": "aprende · 14/24 Derecha → · Sube · Aprende el mensaje. Espera junto al libro",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Aprende el mensaje. Espera junto al libro"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "aprende",
+      "art": "paper",
+      "voice": "aprende · 14/24 Derecha → · Toma el papel · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Aprende el mensaje. Espera junto al libro"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "aprende",
+      "art": "stamp",
+      "voice": "aprende · 14/24 Derecha → · Sube · Sella el mensaje · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Aprende el mensaje. Espera junto al libro"
+        ]
+      ]
+    },
+    {
+      "key": "14-3",
+      "word": "aprende",
+      "art": "slot",
+      "voice": "aprende · 14/24 ← Izquierda · Sube · Entrégalo · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Aprende el mensaje. Espera junto al libro"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "novia",
+      "art": "flower",
+      "voice": "★ +6 · novia · 15/24 ← Izquierda · Sube · Saca flores para la novia · Mantén Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Saca flores para la novia"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "novia",
+      "art": "mother",
+      "voice": "★ +6 · novia · 15/24 ← Izquierda · Sube · Salta dos veces con la novia",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Saca flores para la novia"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "novia",
+      "art": "ring",
+      "voice": "★ +6 · novia · 15/24 ← Izquierda · Entrega el anillo · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Saca flores para la novia"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "cree",
+      "art": "star",
+      "voice": "cree · 16/24 Derecha → · Sube · Cree en la promesa. Toma la luz · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Cree en la promesa. Toma la luz"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "cree",
+      "art": "thorn",
+      "voice": "cree · 16/24 Derecha → · Cruza las espinas",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Cree en la promesa. Toma la luz"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "cree",
+      "art": "lamp",
+      "voice": "cree · 16/24 Derecha → · Sube · Cae junto al farol",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Cree en la promesa. Toma la luz"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "nadie",
+      "art": "pine",
+      "voice": "nadie · 17/24 Derecha → · Aquí no hay nadie. Espera bajo el pino",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Aquí no hay nadie. Espera bajo el pino"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "nadie",
+      "art": "sunset",
+      "voice": "nadie · 17/24 Derecha → · Sube · Ve al atardecer",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Aquí no hay nadie. Espera bajo el pino"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "nadie",
+      "art": "slope",
+      "voice": "nadie · 17/24 Derecha → · Sube · Baja la rampa · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Aquí no hay nadie. Espera bajo el pino"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "miedo",
+      "art": "dragon",
+      "voice": "miedo · 18/24 ← Izquierda · ¡Qué miedo! Despierta al dragón · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "¡Qué miedo! Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "miedo",
+      "art": "crate",
+      "voice": "miedo · 18/24 Derecha → · Sube · Salta a la caja",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "¡Qué miedo! Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "miedo",
+      "art": "stack",
+      "voice": "miedo · 18/24 Derecha → · Cae sobre la pila",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "¡Qué miedo! Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "18-3",
+      "word": "miedo",
+      "art": "gate",
+      "voice": "miedo · 18/24 Derecha → · Cruza la puerta",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "¡Qué miedo! Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "cuántos",
+      "art": "egg",
+      "voice": "cuántos · 19/24 ← Izquierda · ¿Cuántos huevos hay? Pisa uno",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "¿Cuántos huevos hay? Pisa uno"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "cuántos",
+      "art": "egg",
+      "voice": "cuántos · 19/24 Derecha → · Cuenta dos",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "¿Cuántos huevos hay? Pisa uno"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "cuántos",
+      "art": "egg",
+      "voice": "cuántos · 19/24 Derecha → · Cuenta tres",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "¿Cuántos huevos hay? Pisa uno"
+        ]
+      ]
+    },
+    {
+      "key": "19-3",
+      "word": "cuántos",
+      "art": "#3",
+      "voice": "cuántos · 19/24 Derecha → · Elige el tres · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "¿Cuántos huevos hay? Pisa uno"
+        ]
+      ]
+    },
+    {
+      "key": "19-4",
+      "word": "cuántos",
+      "art": "dove",
+      "voice": "cuántos · 19/24 ← Izquierda · Sube · Díselo a la paloma · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "¿Cuántos huevos hay? Pisa uno"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "plaza",
+      "art": "shop",
+      "voice": "★ +6 · plaza · 20/24 ← Izquierda · Entra al mercado de la plaza · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Entra al mercado de la plaza"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "plaza",
+      "art": "clock",
+      "voice": "★ +6 · plaza · 20/24 ← Izquierda · Sube · Activa el reloj · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Entra al mercado de la plaza"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "plaza",
+      "art": "star",
+      "voice": "★ +6 · plaza · 20/24 ← Izquierda · Rebota en la estrella",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Entra al mercado de la plaza"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "burro",
+      "art": "whistle",
+      "voice": "burro · 21/24 Derecha → · Sube · Llama al burro con el silbato · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Llama al burro con el silbato"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "burro",
+      "art": "donkey",
+      "voice": "burro · 21/24 Derecha → · Rebota en el burro",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Llama al burro con el silbato"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "burro",
+      "art": "wheat",
+      "voice": "burro · 21/24 Derecha → · Sube · Aterriza en el heno",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Llama al burro con el silbato"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "viaje",
+      "art": "card",
+      "voice": "viaje · 22/24 Derecha → · Toma el billete de viaje · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma el billete de viaje"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "viaje",
+      "art": "lift",
+      "voice": "viaje · 22/24 Derecha → · Sube en el ascensor · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma el billete de viaje"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "viaje",
+      "art": "bag",
+      "voice": "viaje · 22/24 Derecha → · Entrega la maleta · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma el billete de viaje"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "ven",
+      "art": "neighbor",
+      "voice": "ven · 23/24 ← Izquierda · Sube · ¡Ven! Espera al viajero",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "¡Ven! Espera al viajero"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "ven",
+      "art": "bell",
+      "voice": "ven · 23/24 ← Izquierda · Toca la campana · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "¡Ven! Espera al viajero"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "ven",
+      "art": "chain",
+      "voice": "ven · 23/24 ← Izquierda · Sube por la cuerda · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "¡Ven! Espera al viajero"
+        ]
+      ]
+    },
+    {
+      "key": "23-3",
+      "word": "ven",
+      "art": "wave",
+      "voice": "ven · 23/24 ← Izquierda · Saluda · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "¡Ven! Espera al viajero"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "cruza",
+      "art": "stone",
+      "voice": "cruza · 24/24 Derecha → · Sube · Cruza por las piedras. Salta a la primera",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Cruza por las piedras. Salta a la primera"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "cruza",
+      "art": "rock",
+      "voice": "cruza · 24/24 Derecha → · Cae en la segunda",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Cruza por las piedras. Salta a la primera"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "cruza",
+      "art": "stone",
+      "voice": "cruza · 24/24 Derecha → · Pisa la tercera",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Cruza por las piedras. Salta a la primera"
+        ]
+      ]
+    },
+    {
+      "key": "24-3",
+      "word": "cruza",
+      "art": "rock",
+      "voice": "cruza · 24/24 Derecha → · Salta a la última",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Cruza por las piedras. Salta a la primera"
+        ]
+      ]
+    },
+    {
+      "key": "24-4",
+      "word": "cruza",
+      "art": "chair",
+      "voice": "cruza · 24/24 Derecha → · Descansa en el banco",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Cruza por las piedras. Salta a la primera"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "¿Quieres enviar la carta? Tómala"
+    ],
+    [
+      1,
+      "es-ES",
+      "sobre. Sube por la cadena"
+    ],
+    [
+      2,
+      "es-ES",
+      "Salta dos veces con la chica"
+    ],
+    [
+      3,
+      "es-ES",
+      "Pasa entre los pinos"
+    ],
+    [
+      4,
+      "es-ES",
+      "Salta al suelo firme"
+    ],
+    [
+      5,
+      "es-ES",
+      "Entra al patio por la casa"
+    ],
+    [
+      6,
+      "es-ES",
+      "Sube por la cadena que está lejos"
+    ],
+    [
+      7,
+      "es-ES",
+      "También brilla la luciérnaga. Tómala"
+    ],
+    [
+      8,
+      "es-ES",
+      "Lleva el plato al carro"
+    ],
+    [
+      9,
+      "es-ES",
+      "Elige la flor bonita"
+    ],
+    [
+      10,
+      "es-ES",
+      "Espera al adulto"
+    ],
+    [
+      11,
+      "es-ES",
+      "Toma la flecha izquierda"
+    ],
+    [
+      12,
+      "es-ES",
+      "Toma el saco para romper el muro"
+    ],
+    [
+      13,
+      "es-ES",
+      "Aprende el mensaje. Espera junto al libro"
+    ],
+    [
+      14,
+      "es-ES",
+      "Saca flores para la novia"
+    ],
+    [
+      15,
+      "es-ES",
+      "Cree en la promesa. Toma la luz"
+    ],
+    [
+      16,
+      "es-ES",
+      "Aquí no hay nadie. Espera bajo el pino"
+    ],
+    [
+      17,
+      "es-ES",
+      "¡Qué miedo! Despierta al dragón"
+    ],
+    [
+      18,
+      "es-ES",
+      "¿Cuántos huevos hay? Pisa uno"
+    ],
+    [
+      19,
+      "es-ES",
+      "Entra al mercado de la plaza"
+    ],
+    [
+      20,
+      "es-ES",
+      "Llama al burro con el silbato"
+    ],
+    [
+      21,
+      "es-ES",
+      "Toma el billete de viaje"
+    ],
+    [
+      22,
+      "es-ES",
+      "¡Ven! Espera al viajero"
+    ],
+    [
+      23,
+      "es-ES",
+      "Cruza por las piedras. Salta a la primera"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 229
+}

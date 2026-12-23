@@ -1,0 +1,2131 @@
+[
+  {
+    "location": "route.ts:75",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "const result=resolveHeartHit(s,send)",
+    "observation": {
+      "games": [
+        5,
+        12,
+        18,
+        20,
+        21,
+        24,
+        27,
+        36
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:84",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if((danger||failedTrial)&&resolveHeartHit(s,send)==='ended'){report(false);return}",
+    "observation": {
+      "games": [
+        20,
+        21,
+        30
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:175",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor');return}",
+    "observation": null
+  },
+  {
+    "location": "route.ts:184",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor');return}",
+    "observation": null
+  },
+  {
+    "location": "route.ts:198",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor');return}",
+    "observation": null
+  },
+  {
+    "location": "route.ts:201",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(dist>3.2&&!s.dive&&s.x>-.95&&s.y<.7&&!s.hit){s.hit=.68;if(contact('Enjambre')){s.slow=1.2;s.v=4;flash('Abejas · Cava o ve a la izquierda')}if(s.done)return}",
+    "observation": {
+      "games": [
+        36
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:209",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor');return}",
+    "observation": null
+  },
+  {
+    "location": "route.ts:220",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.front){s.wave+=dt*3.46*s.stats.enemySlow;if(s.wave>dist+6){fail('La ola te alcanzó');return}}",
+    "observation": {
+      "games": [
+        30
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:223",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.25){fail(s.pushing?'':'Te alcanzó el perseguidor');return}",
+    "observation": null
+  },
+  {
+    "location": "route.ts:232",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor');return}",
+    "observation": null
+  },
+  {
+    "location": "route.ts:242",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(Math.abs(dist-4)<.5&&Math.abs(s.x-3*Math.sin(s.enemyTime*2))<.75&&!s.y&&!s.brake&&!s.hit){s.hit=.68;if(contact('Vagón · Frena o salta')){s.slow=2;send('buzz')}if(s.done)return}",
+    "observation": {
+      "games": [
+        27
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:245",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor');return}",
+    "observation": null
+  },
+  {
+    "location": "route.ts:254",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor');return}",
+    "observation": null
+  },
+  {
+    "location": "route.ts:259",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(dist>3&&dist<4&&Math.abs(s.x-1.94*Math.sin(angle))<.78&&!s.y&&!s.hit){s.hit=.6;if(contact(s.cart?'Pelota · Salta':'Puesto móvil · Salta')){s.slow=1.6;s.v=4;send('buzz')}if(s.done)return}",
+    "observation": {
+      "games": [
+        24
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:270",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor');return}",
+    "observation": null
+  },
+  {
+    "location": "route.ts:271",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.front){s.wave+=dt*(3.4*s.stats.enemySlow);if(s.wave>dist+5){fail('La ola te alcanzó');return}}",
+    "observation": {
+      "games": [
+        21
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:272",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.n>=15&&s.n<20&&dist>3&&dist<4&&s.clock%4>2.45&&!s.y&&!s.hit){s.hit=.65;if(contact('Vapor · Salta')){s.v=5;s.slow=1;send('buzz')}if(s.done)return}",
+    "observation": {
+      "games": [
+        21
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:287",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(contact(['Muévete a la izquierda','Salta la onda','Mantén Acción'][s.counters], 'arena/'+s.counters+'/'+Math.floor(s.clock/3))){",
+    "observation": {
+      "games": [
+        20
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:305",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "s.hit=.7;if(contact('Fuego · Salta o mantén Acción')){s.slow=1.3;s.v=4;send('buzz')}if(s.done)return",
+    "observation": {
+      "games": [
+        20
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:307",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor');return}",
+    "observation": {
+      "games": [
+        20
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:315",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor');return}",
+    "observation": null
+  },
+  {
+    "location": "route.ts:322",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "else if(contact('León · Salta o cambia de lado',p.z)){",
+    "observation": {
+      "games": [
+        18
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:337",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor');return}",
+    "observation": null
+  },
+  {
+    "location": "route.ts:363",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "p.taken=true;if(contact('Rodillo · Salta o usa el borde',p.z)){s.slow=1.2;s.hit=.32;s.v=4;s.jumps=1;send('buzz')}if(s.done)return",
+    "observation": {
+      "games": [
+        12
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:367",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.mask||s.edge){s.mask=0;flash('¡Bloqueado!')}else if(contact('Onda · Salta',p.z)){s.hit=.5;s.slow=1;if(!s.engaged)s.coins=Math.max(0,s.coins-2);flash(s.engaged?'Salta la onda':'−2 monedas');send('buzz')}",
+    "observation": {
+      "games": [
+        5
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "route.ts:423",
+    "games": "Runner levels",
+    "disposition": "Damaging branch",
+    "source": "if(resolveHeartHit(s,send)==='ended')return",
+    "observation": null
+  },
+  {
+    "location": "side.ts:67",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "const result=resolveHeartHit(s,send)",
+    "observation": {
+      "games": [
+        9,
+        11,
+        14,
+        16,
+        17,
+        23,
+        25,
+        29,
+        31,
+        32,
+        34,
+        40
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "side.ts:74",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "const damage=cost?resolveHeartHit(s,send,fall):null",
+    "observation": {
+      "games": [
+        3,
+        4,
+        7,
+        13,
+        14,
+        16,
+        22,
+        23,
+        25,
+        32,
+        33,
+        34,
+        40
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": true
+    }
+  },
+  {
+    "location": "side.ts:302",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "if(!s.stun)for(const p of items[s.room])if(p.art==='snowRoll'&&near(p.x+8*tray(p.x),p.y,.76)&&s.ground){s.stun=2;if(contact('Bola de nieve · Salta','Bola de nieve/'+p.x)){s.v=5;s.ground=false;s.vx=-6;send('buzz')}if(s.done)return}",
+    "observation": {
+      "games": [
+        32
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "side.ts:310",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "else{s.pulses=0;if(contact('Onda · Salta')){send('buzz');flash('¡Salta el pulso!')}if(s.done)return}",
+    "observation": {
+      "games": [
+        31,
+        40
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "side.ts:313",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "if(!s.stun&&(s.room!==2||s.promise))for(const p of items[s.room])if(p.art==='patrol'&&near(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,.65)){s.stun=2;if(contact('Guardia · Salta','Guardia/'+p.x)){s.vx=-8;s.v=5;s.ground=false;s.wind=.45;send('buzz')}if(s.done)return}",
+    "observation": {
+      "games": [
+        31
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "side.ts:317",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.inn&&!s.halt)for(const p of items[s.room])if(p.art===\"platter\"&&near(p.x+6*tray(p.x),p.y,.68)&&s.ground){s.halt=2;if(contact('Bandeja caliente · Salta','Bandeja caliente/'+p.x)){s.v=6;s.vx=-5;s.ground=false;flash('¡Bandeja caliente!');send('buzz')}if(s.done)return}",
+    "observation": {
+      "games": [
+        23
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "side.ts:319",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "s.stun=2.5;if(contact('Cadena · Mantén Acción','Cadena/'+p.x)){s.wind=.9;s.vx=-8;flash('Mantén Acción')}if(s.done)return",
+    "observation": {
+      "games": [
+        14,
+        25,
+        34
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "side.ts:323",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "s.stun=2.3;if(contact('Salta sobre el rastrillo','Salta sobre el rastrillo/'+p.x)){s.vx=-9;s.wind=.46;s.v=4.5;s.ground=false;flash('¡Salta sobre el rastrillo!');send('buzz')}if(s.done)return",
+    "observation": {
+      "games": [
+        11
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "side.ts:327",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "for(const p of items[s.room])if(p.art==='burner'&&heat(p.x)>3.15&&near(p.x,p.y,.7)){s.clean=1.5;if(contact('¡Calor!','¡Calor!/'+p.x)){s.wind=.52;s.v=6.8;s.ground=false;flash('¡Calor!')}if(s.done)return}",
+    "observation": {
+      "games": [
+        9
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "side.ts:340",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "for(const p of items[s.room])if(p.art==='fall'&&!(s.cavern&&s.helmet)&&!s.stun&&s.y>=p.y-.3&&near(p.x,fallY(p),.72)&&fallY(p)<p.opt!-.1){s.stun=9;miss(true,course.id===3||peak||s.maul||s.cavern||s.abyss?'Roca que cae':'');return}",
+    "observation": {
+      "games": [
+        4,
+        22,
+        33
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "side.ts:379",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.y< -2){miss(true,'Caída',true);return}",
+    "observation": {
+      "games": [
+        4
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": true
+    }
+  },
+  {
+    "location": "side.ts:380",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:s.hill&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(climb||s.hill||s.dust||s.y<1.2)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}",
+    "observation": {
+      "games": [
+        3,
+        4,
+        7,
+        13,
+        14,
+        16,
+        22,
+        23,
+        25,
+        32,
+        33,
+        34,
+        40
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "side.ts:381",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "if(op===\"gavel\"&&Math.abs(x-s.x)<1.4){s.chaser=-1;s.shock+=dt*s.stats.enemySlow;if(s.shock>1.66){s.shock=0;if(s.y>y+.7){s.v=13;s.steady=x===148;earn()}else if(contact('Onda · Salta al ver la señal')){flash('¡Salta cuando llegue la onda!');send('buzz')}return}}",
+    "observation": {
+      "games": [
+        25
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "side.ts:385",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.shock<s.x+.3){if(!s.ground&&s.y>.65){s.counter=1;s.shock=0;earn()}else {s.shock=65;if(contact('Onda roja · Salta')){position(50,0);send('bad');flash('¡Salta la onda roja!')}}return}",
+    "observation": {
+      "games": [
+        17
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "side.ts:389",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "if(s.shock>2.6){if(s.x<60&&s.x>54&&Math.abs(s.y-2)<1){s.counter=2;s.shock=0;earn()}else{s.shock=0;if(contact('Peso · Retrocede')){position(66,2);send('bad');flash('Retrocede hasta el escudo')}}return}",
+    "observation": null
+  },
+  {
+    "location": "side.ts:450",
+    "games": "Platform levels",
+    "disposition": "Damaging branch",
+    "source": "else if(!s.stun){s.stun=.33;if(contact('Espinas · Salta o usa la luz','Espinas/'+p.x))send('bad');if(s.done)return}",
+    "observation": {
+      "games": [
+        16,
+        29
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "house-act.ts:38",
+    "games": "6",
+    "disposition": "Damaging branch",
+    "source": "hit(1)",
+    "observation": {
+      "games": [
+        6
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "house-act.ts:53",
+    "games": "6",
+    "disposition": "Coverage depends on contact mode",
+    "source": "if(s.a>10&&lever<2){note('Mantén Acción dos segundos');hit(4,'retry');s.a=0;lever=.01;perfect=false}",
+    "observation": null
+  },
+  {
+    "location": "house-act.ts:63",
+    "games": "6",
+    "disposition": "Damaging branch",
+    "source": "else if(!s.y){hit(1);perfect=false}",
+    "observation": {
+      "games": [
+        6
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "house-act.ts:74",
+    "games": "6",
+    "disposition": "Damaging branch",
+    "source": "hit(5)",
+    "observation": {
+      "games": [
+        6
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "house-act.ts:91",
+    "games": "6",
+    "disposition": "Damaging branch",
+    "source": "if(!s.done&&stunned<=0&&foes&&near(enemy())&&!s.y){if(s.strike>0){s.strike=0;foes--;gain()}else hit(5)}",
+    "observation": {
+      "games": [
+        6
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "dust-act.ts:39",
+    "games": "7",
+    "disposition": "Damaging branch",
+    "source": "if(clear<=0&&near(enemy,.45)&&!s.y&&s.inv<=0){note('¡Polvo! Usa agua');hit(2)}",
+    "observation": {
+      "games": [
+        7
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "twins-act.ts:31",
+    "games": "8",
+    "disposition": "Damaging branch",
+    "source": "if(mice().some(x=>near(x,.4))&&s.y<.5&&s.inv<=0){hit(2);note('Salta sobre el ratón');perfect=false}",
+    "observation": {
+      "games": [
+        8
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "twins-act.ts:39",
+    "games": "8",
+    "disposition": "Damaging branch",
+    "source": "if(heat>1.75){note('¡Calor! Sigue en movimiento');hit(1);heat=0;perfect=false}",
+    "observation": {
+      "games": [
+        8
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "forge-act.ts:15",
+    "games": "9",
+    "disposition": "Damaging branch",
+    "source": "if(heat>1){note('¡Calor! Vuelve al frío');hit(1);heat=0;cool=false}",
+    "observation": {
+      "games": [
+        9
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "forge-act.ts:23",
+    "games": "9",
+    "disposition": "Damaging branch",
+    "source": "else{note('¡Barril! Usa el refugio');hit(1);cool=false}",
+    "observation": {
+      "games": [
+        9
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "forge-act.ts:36",
+    "games": "9",
+    "disposition": "Damaging branch",
+    "source": "if(foes&&near(5+3*Math.sin(s.t*2))&&!s.y){if(s.strike>0){s.strike=0;foes--;gain()}else if(s.inv<=0){note('Usa Acción contra el fuego');hit(1);cool=false}}",
+    "observation": {
+      "games": [
+        9
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "forge-act.ts:48",
+    "games": "9",
+    "disposition": "Damaging branch",
+    "source": "if(blast>0&&(blast-=dt)<=0){g.emit('blast',{strike:false});if(near(7,1.4)){hit(4);cool=false;note('¡Explosión! Aléjate')}else{gain(3);note('¡A salvo! +3')}blast=-1;chain=2}",
+    "observation": {
+      "games": [
+        9
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "forge-act.ts:50",
+    "games": "9",
+    "disposition": "Coverage depends on contact mode",
+    "source": "if(s.x>7.5&&blast>=0){s.x=7.5;if(!blast&&!s.y&&s.inv<=0){hit(5,'retry');note('Explota los barriles');cool=false}}",
+    "observation": null
+  },
+  {
+    "location": "forge-act.ts:57",
+    "games": "9",
+    "disposition": "Damaging branch",
+    "source": "if(s.x<wall){note('¡Te alcanzó el fuego!');hit(1);wall=0;cool=false}",
+    "observation": {
+      "games": [
+        9
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "bath-act.ts:29",
+    "games": "10",
+    "disposition": "Damaging branch",
+    "source": "if(air<0){hit(3);s.x=3;s.y=level;s.v=0;air=9;full=false;note('Sin aire · respira arriba')}",
+    "observation": {
+      "games": [
+        10
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "bath-act.ts:36",
+    "games": "10",
+    "disposition": "Coverage depends on contact mode",
+    "source": "if(exposed&&near(fish(),.52)&&s.inv<=0){hit(3,'stagger');full=false;note('¡Pez! Usa el nenúfar')}",
+    "observation": null
+  },
+  {
+    "location": "axle.ts:22",
+    "games": "11",
+    "disposition": "Damaging branch",
+    "source": "hit(2);note('¡Rastrillo! Espera ¡ahora!')",
+    "observation": {
+      "games": [
+        11
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "axle.ts:30",
+    "games": "11",
+    "disposition": "Damaging branch",
+    "source": "if(steam>2){steam=0;steamBurst=.7;note('¡Vapor! Suelta al llegar a mucho');hit(1)}",
+    "observation": {
+      "games": [
+        11
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "axle.ts:49",
+    "games": "11",
+    "disposition": "Damaging branch",
+    "source": "if(!fast&&near(6)&&height<.4&&!s.y&&height>0&&s.inv<=0){hit(3);note('¡Chatarra! Salta')}",
+    "observation": {
+      "games": [
+        11
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": false
+    }
+  },
+  {
+    "location": "axle.ts:51",
+    "games": "11",
+    "disposition": "Damaging branch",
+    "source": "if(fast&&near(5)&&b!==3&&!s.y)hit(3)",
+    "observation": {
+      "games": [
+        11
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": false
+    }
+  },
+  {
+    "location": "axle.ts:53",
+    "games": "11",
+    "disposition": "Damaging branch",
+    "source": "if(closing>3.95){hit(6.95);closing=turn=count=0;note('¡Dientes! Vuelve a girar')}",
+    "observation": {
+      "games": [
+        11
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": false
+    }
+  },
+  {
+    "location": "parapet.ts:17",
+    "games": "12",
+    "disposition": "Damaging branch",
+    "source": "if(edge>.9){broken=s.x<2?1:2;emit('shatter','¡Cuidado!');g.note('¡Borde! Vuelve al centro');hit(5,'fall');edge=0}",
+    "observation": {
+      "games": [
+        12
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": true
+    }
+  },
+  {
+    "location": "parapet.ts:20",
+    "games": "12",
+    "disposition": "Damaging branch",
+    "source": "hit(5);g.note('¡Rodillo! '+names[n])",
+    "observation": {
+      "games": [
+        12
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "parapet.ts:26",
+    "games": "12",
+    "disposition": "Damaging branch",
+    "source": "if(s.a>6&&near(2)&&s.inv<=0){g.note('Peligro · ve a la derecha');hit(5)}",
+    "observation": {
+      "games": [
+        12
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "parapet.ts:34",
+    "games": "12",
+    "disposition": "Damaging branch",
+    "source": "if(chase>=2.1){if(!s.y&&swing<=0){hit(5);g.note('¡Barriles! Salta o toma la cuerda')}escaped=true}",
+    "observation": {
+      "games": [
+        12
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "parapet.ts:40",
+    "games": "12",
+    "disposition": "Damaging branch",
+    "source": "if((s.a>=9&&s.a<9.32||s.a>=11.7&&s.a<12.63)&&!s.y){s.a-=1.5;g.note('Grieta · salta antes');hit(5,'fall')}",
+    "observation": {
+      "games": [
+        12
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": true
+    }
+  },
+  {
+    "location": "parapet.ts:56",
+    "games": "12",
+    "disposition": "Coverage depends on contact mode",
+    "source": "if(s.a%2>1.95&&!near(lanes[n],1.5)){s.a-=1.4;g.note('Ve al arco '+words[n]);hit(5,'retry')}",
+    "observation": null
+  },
+  {
+    "location": "grace.ts:44",
+    "games": "13",
+    "disposition": "Damaging branch",
+    "source": "if(roll>0){roll-=dt*3.3;if(near(roll,.65)&&!s.y&&s.inv<=0){const result=g.damage()",
+    "observation": {
+      "games": [
+        13
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "slumber.ts:32",
+    "games": "14",
+    "disposition": "Damaging branch",
+    "source": "const result=g.damage(true)",
+    "observation": {
+      "games": [
+        14
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": true
+    }
+  },
+  {
+    "location": "slumber.ts:55",
+    "games": "14",
+    "disposition": "Damaging branch",
+    "source": "const result=g.damage(true)",
+    "observation": {
+      "games": [
+        14
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": true
+    }
+  },
+  {
+    "location": "spiral.ts:16",
+    "games": "15",
+    "disposition": "Damaging branch",
+    "source": "if((near(rock(),.6)||short&&near(rock()-5,.45))&&!s.y&&!(s.held&&near(5))&&s.inv<=0){const protectedHit=main.shield>0;note('¡Roca! Otra vez');hit(Math.max(.5,s.x-2));perfect=false;if(lap&&!protectedHit&&s.x<4){lap=0;brokenSide=1;retry=1.4;s.x=6;short=false}}",
+    "observation": {
+      "games": [
+        15
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "timber.ts:24",
+    "games": "16",
+    "disposition": "Damaging branch",
+    "source": "else hit(2)",
+    "observation": {
+      "games": [
+        16
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "timber.ts:48",
+    "games": "16",
+    "disposition": "Damaging branch",
+    "source": "if(bench&&near(3+.6*Math.sin(s.t),.4)&&!s.y&&s.inv<=0){hit(1);note('¡Salta la máscara!')}",
+    "observation": null
+  },
+  {
+    "location": "timber.ts:52",
+    "games": "16",
+    "disposition": "Damaging branch",
+    "source": "if(s.x>5.5&&s.x<8.5&&(!s.y||!flight)){if(g.damage(true)==='ended')return;s.x=1;s.y=s.v=0;flight=false;running=0;note(\"Corre y salta en la franja dorada\");g.emit(\"bad\")}",
+    "observation": {
+      "games": [
+        16
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": true
+    }
+  },
+  {
+    "location": "maul-act.ts:44",
+    "games": "17",
+    "disposition": "Damaging branch",
+    "source": "if(cycle>.42&&cycle<1.8&&Math.abs(Math.abs(s.x-ringCenter)-(cycle-.42)*4)<.25&&!s.y&&s.inv<=0){hit(2);g.note('¡Onda! Salta al ver el anillo')}",
+    "observation": {
+      "games": [
+        17
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "maul-act.ts:45",
+    "games": "17",
+    "disposition": "Damaging branch",
+    "source": "if(cycle>1.8&&cycle<2.2&&near(7,.55)&&s.inv<=0){hit(4);g.note('¡Escombro! Espera entre caídas')}",
+    "observation": {
+      "games": [
+        17
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "maul-act.ts:48",
+    "games": "17",
+    "disposition": "Damaging branch",
+    "source": "hit(2);g.note('Abajo · agáchate en la zanja')",
+    "observation": {
+      "games": [
+        17
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "maul-act.ts:51",
+    "games": "17",
+    "disposition": "Damaging branch",
+    "source": "if(cracks>=2&&near(6,.35)&&!s.y&&fall<=0){drops++;fall=.6;hit(3);noteDrop()}",
+    "observation": {
+      "games": [
+        17
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "maul-act.ts:63",
+    "games": "17",
+    "disposition": "Damaging branch",
+    "source": "if(chase>s.x){chase=-3;hit(1);g.note('¡Huye de Maul!')}",
+    "observation": {
+      "games": [
+        17
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": false
+    }
+  },
+  {
+    "location": "chain-act.ts:26",
+    "games": "18",
+    "disposition": "Damaging branch",
+    "source": "if(l.t>2&&l.t<2.32&&near(l.position,.7)&&!s.y&&bait<=0&&tangle<=0&&s.inv<=0){hit(1);note('¡Salta el zarpazo!')}",
+    "observation": {
+      "games": [
+        18
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "chain-act.ts:54",
+    "games": "18",
+    "disposition": "Damaging branch",
+    "source": "if(near(6,.42)&&!s.y&&s.inv<=0){hit(4);note('¡Salta la roca!')}",
+    "observation": {
+      "games": [
+        18
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "chain-act.ts:55",
+    "games": "18",
+    "disposition": "Damaging branch",
+    "source": "if(chase>s.x&&dust<=0){hit(2);chase=-3;note('¡León! Usa el polvo')}",
+    "observation": {
+      "games": [
+        18
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "clinic.ts:12",
+    "games": "19",
+    "disposition": "Damaging branch",
+    "source": "const drop=()=>{if(s.inv>0)return;if(armor){armor=false;s.inv=1;note('¡Escudo roto!');emit('guarded');return}if(s.art&&s.inv<=0){const result=g.damage();if(result!=='heart')return;heart=Math.max(.5,s.x-1);loose=2;s.art='';loss++;note('← Recupera el corazón');emit('bad')}}",
+    "observation": {
+      "games": [
+        19
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "seals.ts:49",
+    "games": "20",
+    "disposition": "Coverage depends on contact mode",
+    "source": "hit(5,wound?'contact':'stagger')",
+    "observation": {
+      "games": [
+        20
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": false
+    }
+  },
+  {
+    "location": "seals.ts:54",
+    "games": "20",
+    "disposition": "Coverage depends on contact mode",
+    "source": "if(s.action&&near(target)&&time>0&&s.inv<=0){if(!main.shield)stuns++;hit(5,'retry');g.note('Espera la señal')}",
+    "observation": null
+  },
+  {
+    "location": "night.ts:30",
+    "games": "21",
+    "disposition": "Damaging branch",
+    "source": "hit(5)",
+    "observation": {
+      "games": [
+        21
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "night.ts:65",
+    "games": "21",
+    "disposition": "Damaging branch",
+    "source": "if(s.x<3.65&&s.y<.65)hazard('¡Agua! · Salta a la piedra')",
+    "observation": null
+  },
+  {
+    "location": "night.ts:71",
+    "games": "21",
+    "disposition": "Damaging branch",
+    "source": "if(bat>0&&bat<.55&&s.y<.56&&s.inv<=0)hazard('Murciélago · Salta')",
+    "observation": null
+  },
+  {
+    "location": "night.ts:81",
+    "games": "21",
+    "disposition": "Damaging branch",
+    "source": "hazard('Uno · Se rompió')",
+    "observation": null
+  },
+  {
+    "location": "night.ts:90",
+    "games": "21",
+    "disposition": "Damaging branch",
+    "source": "if(!atBridge&&d>1.45&&s.y<.65)hazard('Faltó la piedra · '+names[i])",
+    "observation": null
+  },
+  {
+    "location": "night.ts:115",
+    "games": "21",
+    "disposition": "Damaging branch",
+    "source": "if(hand<4&&water>hand+2){hand=Math.max(0,hand-1);water=hand;s.a=0;hit(5);note('El agua subió · Recupera el paso')}",
+    "observation": {
+      "games": [
+        21
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "cavern-act.ts:72",
+    "games": "22",
+    "disposition": "Damaging branch",
+    "source": "hit(1);s.y=.2;s.v=-5;ledge=false;emit('impact');note('¡Estalactita! · Reduce la carga')",
+    "observation": {
+      "games": [
+        22
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "cavern-act.ts:106",
+    "games": "22",
+    "disposition": "Damaging branch",
+    "source": "if(phase>3.12&&phase<3.58&&near(7,.6)&&!s.held&&s.inv<=0){hit(4);note('¡Derrumbe! · Cúbrete en el refugio')}",
+    "observation": null
+  },
+  {
+    "location": "cavern-act.ts:109",
+    "games": "22",
+    "disposition": "Damaging branch",
+    "source": "if(!air){if(g.damage()==='ended')return;air=7;s.x=1;s.v=s.y=weak=0;ghost=.2;note('Sin aire · Busca el respiradero');emit('bad')}",
+    "observation": {
+      "games": [
+        22
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "cavern-act.ts:123",
+    "games": "22",
+    "disposition": "Damaging branch",
+    "source": "if(near(ghost,.5)&&!s.y&&s.inv<=0){hit(1);ghost=.2;note('Guardián · Suelta la llave')}",
+    "observation": {
+      "games": [
+        22
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "cavern-act.ts:130",
+    "games": "22",
+    "disposition": "Damaging branch",
+    "source": "emit('shatter','Frágil');hit(4,'fall');weak=0;floorDown=1.3;note('¡Suelo frágil! · Cruza rápido')",
+    "observation": null
+  },
+  {
+    "location": "supper.ts:97",
+    "games": "23",
+    "disposition": "Damaging branch",
+    "source": "const result=g.damage();if(result==='ended')return",
+    "observation": null
+  },
+  {
+    "location": "supper.ts:137",
+    "games": "23",
+    "disposition": "Damaging branch",
+    "source": "g.hit(4.65)",
+    "observation": {
+      "games": [
+        23
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "parade.ts:101",
+    "games": "24",
+    "disposition": "Damaging branch",
+    "source": "cartHit++;if(fog())blindFault=true;hit(1.36);note('¡Carro! · Salta o espera')",
+    "observation": {
+      "games": [
+        24
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "parade.ts:129",
+    "games": "24",
+    "disposition": "Coverage depends on contact mode",
+    "source": "toll=0;hit(7.07,'retry');note('Caro · El guardia cobra peaje')",
+    "observation": null
+  },
+  {
+    "location": "parade.ts:164",
+    "games": "24",
+    "disposition": "Coverage depends on contact mode",
+    "source": "else{hit(5,'retry');note('Busca el hueco · '+clue(lane))}",
+    "observation": null
+  },
+  {
+    "location": "verdict.ts:28",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "clean=false;hit(x);note(message)",
+    "observation": {
+      "games": [
+        25
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "verdict.ts:43",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "if(timer<=0){timer=28;strike('Tiempo · Reintenta sin premio perfecto',s.room===3?5:1)}",
+    "observation": null
+  },
+  {
+    "location": "verdict.ts:48",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "for(let i=0;i<guardCount;i++)if(near(guardX(i),.38)&&s.y<.24&&s.inv<=0)strike('Guardia de apelación · Salta',s.room===1?3.43:1.05)",
+    "observation": null
+  },
+  {
+    "location": "verdict.ts:55",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "trapped=true;strike('¡Testigo falso!',1.13);return",
+    "observation": null
+  },
+  {
+    "location": "verdict.ts:68",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "if(playerHit)strike('Onda del mazo · Salta tras ¡Orden!',1.13)",
+    "observation": null
+  },
+  {
+    "location": "verdict.ts:81",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "if(near(wave(),.39)&&s.y<.34&&s.inv<=0){rider=-1;strike('Onda del mazo · Salta',3.45)}",
+    "observation": null
+  },
+  {
+    "location": "verdict.ts:141",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "else{strike('Tarde · Espera el próximo banco',1.3);s.y=s.v=0}",
+    "observation": null
+  },
+  {
+    "location": "verdict.ts:144",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "if(near(unsafe,.62)&&s.y<.34&&s.inv<=0)strike('Fuego · Cambió el refugio seguro',dismounted?7.24:1.27)",
+    "observation": null
+  },
+  {
+    "location": "verdict.ts:145",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "if(!dismounted&&s.x>2.94&&s.x<7.14&&s.y<.16&&s.inv<=0)strike('Foso · Sube al banco',1.52)",
+    "observation": null
+  },
+  {
+    "location": "verdict.ts:148",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "else if(s.y===0&&s.x<7.2){dismounted=false;strike('Foso · Salta más tarde',1.52)}",
+    "observation": null
+  },
+  {
+    "location": "verdict.ts:156",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "fault=true;strike('Suelo · Salta la onda del mazo',5)",
+    "observation": null
+  },
+  {
+    "location": "verdict.ts:159",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "fault=true;strike('Libros · Sal del centro',5)",
+    "observation": null
+  },
+  {
+    "location": "verdict.ts:163",
+    "games": "25",
+    "disposition": "Damaging branch",
+    "source": "if(s.a>2.65&&!near(5,1.03)){fault=true;strike('Balanza · Regresa a la franja dorada',5)}",
+    "observation": null
+  },
+  {
+    "location": "windows.ts:42",
+    "games": "26",
+    "disposition": "Damaging branch",
+    "source": "hit(x);note(message)",
+    "observation": {
+      "games": [
+        26
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "silver.ts:30",
+    "games": "27",
+    "disposition": "Damaging branch",
+    "source": "const result=g.damage()",
+    "observation": {
+      "games": [
+        27
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "silver.ts:80",
+    "games": "27",
+    "disposition": "Damaging branch",
+    "source": "if(pursuer>position()&&near(guardX,.67)){guard=false;damageCart('Guardia de la señal')}",
+    "observation": {
+      "games": [
+        27
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "silver.ts:115",
+    "games": "27",
+    "disposition": "Damaging branch",
+    "source": "if(turbo&&speed>8.18&&s.x<6.14)damageCart('Curva final · Demasiado rápido')",
+    "observation": null
+  },
+  {
+    "location": "silver.ts:124",
+    "games": "27",
+    "disposition": "Damaging branch",
+    "source": "if(passed(34)&&speed>6.5)damageCart('Curva rápida · Descarriló')",
+    "observation": null
+  },
+  {
+    "location": "silver.ts:126",
+    "games": "27",
+    "disposition": "Damaging branch",
+    "source": "if(speed<3.5){damageCart('Caída · Lento');fall=.44}",
+    "observation": {
+      "games": [
+        27
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "silver.ts:127",
+    "games": "27",
+    "disposition": "Damaging branch",
+    "source": "else if(speed>6.5)damageCart('Muro · Rápido')",
+    "observation": null
+  },
+  {
+    "location": "silver.ts:128",
+    "games": "27",
+    "disposition": "Damaging branch",
+    "source": "else if(s.y<.19){damageCart('Faltó saltar');fall=.44}",
+    "observation": {
+      "games": [
+        27
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "silver.ts:132",
+    "games": "27",
+    "disposition": "Damaging branch",
+    "source": "if(!s.held||s.y>.45)damageCart('Tronco · Agáchate')",
+    "observation": {
+      "games": [
+        27
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "brine.ts:31",
+    "games": "28",
+    "disposition": "Damaging branch",
+    "source": "const result=g.damage(true)",
+    "observation": {
+      "games": [
+        28
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": false
+    }
+  },
+  {
+    "location": "brine.ts:79",
+    "games": "28",
+    "disposition": "Damaging branch",
+    "source": "hit(1,'fall');note('Frágil · Se quebró la sal');emit('shatter')",
+    "observation": null
+  },
+  {
+    "location": "brine.ts:82",
+    "games": "28",
+    "disposition": "Damaging branch",
+    "source": "flatFaults++;s.vx=0;hit(1);note('Espinas · Frenaste tarde');emit('impact','Espinas')",
+    "observation": {
+      "games": [
+        28
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "brine.ts:150",
+    "games": "28",
+    "disposition": "Damaging branch",
+    "source": "hit(s.x<crabX?Math.max(4.59,crabX-1.02):Math.min(8.18,crabX+1.02));note('Cangrejo · Salta sobre la concha')",
+    "observation": {
+      "games": [
+        28
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "brine.ts:162",
+    "games": "28",
+    "disposition": "Damaging branch",
+    "source": "if(blast<=0){restartCavern();return}",
+    "observation": {
+      "games": [
+        28
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": false
+    }
+  },
+  {
+    "location": "brine.ts:166",
+    "games": "28",
+    "disposition": "Damaging branch",
+    "source": "if(main.shield&&s.strike<=0){hit(s.x);note('Escudo · Protegido del nitro')}",
+    "observation": {
+      "games": [
+        28
+      ],
+      "heart": false,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "glow.ts:51",
+    "games": "29",
+    "disposition": "Damaging branch",
+    "source": "hit(shore)",
+    "observation": {
+      "games": [
+        29
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "glow.ts:78",
+    "games": "29",
+    "disposition": "Damaging branch",
+    "source": "hit(finishing?6.48:s.room===2?1.67:4.61)",
+    "observation": {
+      "games": [
+        29
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "glow.ts:120",
+    "games": "29",
+    "disposition": "Damaging branch",
+    "source": "dockHits++;raftSpeed*=-.56;hit(1.64);note('Rama · Acércate despacio');emit('impact','Muelle')",
+    "observation": null
+  },
+  {
+    "location": "rush.ts:44",
+    "games": "30",
+    "disposition": "Damaging branch",
+    "source": "const result=g.damage()",
+    "observation": {
+      "games": [
+        30
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "rush.ts:106",
+    "games": "30",
+    "disposition": "Damaging branch",
+    "source": "if(!edge&&s.y<.12){edge=true;fall=.53;fallKind='edge';penalty('Borde roto · Vuelve a la piedra',1.05);emit('shatter')}",
+    "observation": {
+      "games": [
+        30
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "rush.ts:134",
+    "games": "30",
+    "disposition": "Damaging branch",
+    "source": "const result=g.damage(true)",
+    "observation": {
+      "games": [
+        30
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": true
+    }
+  },
+  {
+    "location": "rush.ts:144",
+    "games": "30",
+    "disposition": "Damaging branch",
+    "source": "else penalty('Costado del carro · Tarde',1.37)",
+    "observation": {
+      "games": [
+        30
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "rush.ts:148",
+    "games": "30",
+    "disposition": "Damaging branch",
+    "source": "if(near(active.x||5,short?1.83:1.16))penalty('Árbol · Busca un lado',1.2)",
+    "observation": {
+      "games": [
+        30
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "rush.ts:152",
+    "games": "30",
+    "disposition": "Damaging branch",
+    "source": "if(near(active.x||8,1.27)){flash=.44;penalty('Rayo · Zona alcanzada',1.65)}",
+    "observation": {
+      "games": [
+        30
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "rush.ts:156",
+    "games": "30",
+    "disposition": "Damaging branch",
+    "source": "if(!s.held||s.y>.18){fallenTrees++;penalty(s.y>.18?'Ramas · Saltaste demasiado alto':'Ramas · Agáchate',1.44)}",
+    "observation": {
+      "games": [
+        30
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "rush.ts:164",
+    "games": "30",
+    "disposition": "Damaging branch",
+    "source": "const result=g.damage()",
+    "observation": null
+  },
+  {
+    "location": "promise-act.ts:91",
+    "games": "31",
+    "disposition": "Damaging branch",
+    "source": "hit(clamp(s.x-p.dir*1.01,.52,9.39))",
+    "observation": {
+      "games": [
+        31
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "flock.ts:193",
+    "games": "32",
+    "disposition": "Damaging branch",
+    "source": "const result=g.damage()",
+    "observation": {
+      "games": [
+        32
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "flock.ts:222",
+    "games": "32",
+    "disposition": "Damaging branch",
+    "source": "const result=g.damage(true)",
+    "observation": {
+      "games": [
+        32
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": true
+    }
+  },
+  {
+    "location": "hour.ts:41",
+    "games": "33",
+    "disposition": "Damaging branch",
+    "source": "if(g.damage(true)==='ended')return",
+    "observation": {
+      "games": [
+        33
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": true
+    }
+  },
+  {
+    "location": "hour.ts:68",
+    "games": "33",
+    "disposition": "Damaging branch",
+    "source": "if(s.y<-(ropeSpent?1.82:2.78)&&ropePull<=0)retryRidge()",
+    "observation": {
+      "games": [
+        33
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": true
+    }
+  },
+  {
+    "location": "hour.ts:178",
+    "games": "33",
+    "disposition": "Damaging branch",
+    "source": "clockHits++;ride=false;hit(2.04);support=0",
+    "observation": {
+      "games": [
+        33
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "hour.ts:202",
+    "games": "33",
+    "disposition": "Damaging branch",
+    "source": "if(g.damage(!caught)==='ended')return",
+    "observation": {
+      "games": [
+        33
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": true
+    }
+  },
+  {
+    "location": "mirrors.ts:60",
+    "games": "34",
+    "disposition": "Damaging branch",
+    "source": "guardHits++;hit(s.room===1?Math.max(rubble+.23,s.x-.83):Math.max(.69,s.x-.73))",
+    "observation": {
+      "games": [
+        34
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "mirrors.ts:151",
+    "games": "34",
+    "disposition": "Damaging branch",
+    "source": "trapHits++;hit(5.72);note('Trampa · Usa el eco');emit('impact','Trampa')",
+    "observation": null
+  },
+  {
+    "location": "flatter.ts:96",
+    "games": "35",
+    "disposition": "Damaging branch",
+    "source": "trapHits++;hit(spot-.71);note(index===0?'Púas · ¡Cuidado!':'Hoyo · ¡Cae!');emit('impact',index===0?'Púas':'Hoyo')",
+    "observation": {
+      "games": [
+        35
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "dream.ts:41",
+    "games": "36",
+    "disposition": "Damaging branch",
+    "source": "hit(s.room===1?3.09:2.56);note(reason)",
+    "observation": null
+  },
+  {
+    "location": "dream.ts:55",
+    "games": "36",
+    "disposition": "Damaging branch",
+    "source": "const result=g.damage()",
+    "observation": {
+      "games": [
+        36
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "dream.ts:84",
+    "games": "36",
+    "disposition": "Damaging branch",
+    "source": "swarmHits++;hit(s.room===1?Math.max(1.08,s.x-.82):Math.max(1.04,s.x-.91))",
+    "observation": {
+      "games": [
+        36
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "dream.ts:188",
+    "games": "36",
+    "disposition": "Damaging branch",
+    "source": "giantHits++;hit(6.13);note('Gigante · Salta su golpe');emit('impact','Gigante')",
+    "observation": {
+      "games": [
+        36
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "elastic.ts:100",
+    "games": "37",
+    "disposition": "Damaging branch",
+    "source": "contact(index)",
+    "observation": null
+  },
+  {
+    "location": "elastic.ts:119",
+    "games": "37",
+    "disposition": "Damaging branch",
+    "source": "if(g.damage(true)==='ended')return",
+    "observation": {
+      "games": [
+        37
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": true
+    }
+  },
+  {
+    "location": "elastic.ts:126",
+    "games": "37",
+    "disposition": "Damaging branch",
+    "source": "next(3);atTop=true;contact(0);lastPerfect=-1;combo=0;lastBounce=-1",
+    "observation": null
+  },
+  {
+    "location": "elastic.ts:165",
+    "games": "37",
+    "disposition": "Damaging branch",
+    "source": "thorns++;resetCount();lastBounce=-1;mounted=-1;g.hit(3)",
+    "observation": {
+      "games": [
+        37
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "elastic.ts:196",
+    "games": "37",
+    "disposition": "Damaging branch",
+    "source": "if(g.damage(true)==='ended')return",
+    "observation": {
+      "games": [
+        37
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": true
+    }
+  },
+  {
+    "location": "elastic.ts:197",
+    "games": "37",
+    "disposition": "Damaging branch",
+    "source": "falls++;resetCount();s.x=3;s.y=s.v=0;lastBounce=-1;contact(0)",
+    "observation": null
+  },
+  {
+    "location": "bloom.ts:79",
+    "games": "38",
+    "disposition": "Damaging branch",
+    "source": "channelFalls++;hit(3.86,'fall');s.x=3.86",
+    "observation": {
+      "games": [
+        38
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": true
+    }
+  },
+  {
+    "location": "bloom.ts:89",
+    "games": "38",
+    "disposition": "Damaging branch",
+    "source": "if(s.inv<=0){wiltFalls++;hit(7.16,'fall');note('Hojas hundidas · Riega otra vez');emit('splash')}",
+    "observation": {
+      "games": [
+        38
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": true
+    }
+  },
+  {
+    "location": "bloom.ts:115",
+    "games": "38",
+    "disposition": "Damaging branch",
+    "source": "beeHits++;hit(Math.max(1.15,s.x-.75));note('Abeja · Busca polen');emit('impact','Abeja')",
+    "observation": {
+      "games": [
+        38
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "bloom.ts:185",
+    "games": "38",
+    "disposition": "Damaging branch",
+    "source": "if(g.damage(true)==='ended')return",
+    "observation": null
+  },
+  {
+    "location": "locks.ts:166",
+    "games": "39",
+    "disposition": "Damaging branch",
+    "source": "branchRock=true;branchHits++;s.vx=0;hit(7.86)",
+    "observation": {
+      "games": [
+        39
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "relay.ts:36",
+    "games": "40",
+    "disposition": "Damaging branch",
+    "source": "if(wound&&g.damage(wound==='fall')==='ended')return",
+    "observation": {
+      "games": [
+        40
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": true
+    }
+  },
+  {
+    "location": "relay.ts:126",
+    "games": "40",
+    "disposition": "Damaging branch",
+    "source": "bridgeDrops++;lose('Puente de luz · Sigue en movimiento','fall')",
+    "observation": null
+  },
+  {
+    "location": "relay.ts:137",
+    "games": "40",
+    "disposition": "Damaging branch",
+    "source": "currHits++;lose('Roca · Salta antes de la corriente','hit')",
+    "observation": {
+      "games": [
+        40
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "relay.ts:150",
+    "games": "40",
+    "disposition": "Damaging branch",
+    "source": "guardHits++;lose('Guardia · Apaga el farol y pasa en sombra','hit')",
+    "observation": {
+      "games": [
+        40
+      ],
+      "heart": true,
+      "shield": true,
+      "revive": false
+    }
+  },
+  {
+    "location": "relay.ts:178",
+    "games": "40",
+    "disposition": "Damaging branch",
+    "source": "liftDrops++;switching=false;ride=0;lose(reason,'fall')",
+    "observation": {
+      "games": [
+        40
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": true
+    }
+  },
+  {
+    "location": "relay.ts:238",
+    "games": "40",
+    "disposition": "Damaging branch",
+    "source": "bellFall++;airBell=-1;lose('Campana muda · Caíste bajo la galería','fall');bellFlight=0;restStone=0",
+    "observation": {
+      "games": [
+        40
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": true
+    }
+  },
+  {
+    "location": "relay.ts:241",
+    "games": "40",
+    "disposition": "Damaging branch",
+    "source": "bellFall++;airBell=-1;lose('Campana · Vuelve al último sello','fall');bellFlight=0;restStone=0",
+    "observation": {
+      "games": [
+        40
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": true
+    }
+  },
+  {
+    "location": "relay.ts:251",
+    "games": "40",
+    "disposition": "Damaging branch",
+    "source": "bellFall++;lose('Campana muda · Caíste bajo la galería','fall');bellFlight=0;restStone=0",
+    "observation": {
+      "games": [
+        40
+      ],
+      "heart": true,
+      "shield": false,
+      "revive": true
+    }
+  }
+]

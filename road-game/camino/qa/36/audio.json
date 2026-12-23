@@ -1,0 +1,194 @@
+[
+  {
+    "target": "convencer",
+    "text": "Para convencer al guía toma el mapa · Acción",
+    "lang": "es-ES",
+    "request": 1797566468402,
+    "start": 1797566468455,
+    "end": 1797566472447
+  },
+  {
+    "target": "la culpa",
+    "text": "Deja la culpa atrás. Huye del dragón",
+    "lang": "es-ES",
+    "request": 1797566472846,
+    "start": 1797566472899,
+    "end": 1797566476182
+  },
+  {
+    "target": "el discernimiento",
+    "text": "Usa el discernimiento. Hoja sellada · Acción",
+    "lang": "es-ES",
+    "request": 1797566476580,
+    "start": 1797566476630,
+    "end": 1797566481277
+  },
+  {
+    "target": "contradecir",
+    "text": "Para contradecir al guía busca luz · Acción",
+    "lang": "es-ES",
+    "request": 1797566481685,
+    "start": 1797566481729,
+    "end": 1797566485712
+  },
+  {
+    "target": "el arrepentimiento",
+    "text": "el arrepentimiento. Muestra arrepentimiento. Libera al niño · Acción",
+    "lang": "es-ES",
+    "request": 1797566486132,
+    "start": 1797566486205,
+    "end": 1797566492491
+  },
+  {
+    "target": "la fidelidad",
+    "text": "la fidelidad. Demuestra tu fidelidad. Venda · Acción",
+    "lang": "es-ES",
+    "request": 1797566492893,
+    "start": 1797566492945,
+    "end": 1797566498506
+  },
+  {
+    "target": "el pecado",
+    "text": "Huye del pecado. Evita el tesoro",
+    "lang": "es-ES",
+    "request": 1797566498902,
+    "start": 1797566499024,
+    "end": 1797566502199
+  },
+  {
+    "target": "la injusticia",
+    "text": "Corrige la injusticia. Empuja la estatua · Acción",
+    "lang": "es-ES",
+    "request": 1797566502597,
+    "start": 1797566502676,
+    "end": 1797566507697
+  },
+  {
+    "target": "el castigo",
+    "text": "Termina el castigo. Llave grande · Acción",
+    "lang": "es-ES",
+    "request": 1797566508096,
+    "start": 1797566508167,
+    "end": 1797566512403
+  },
+  {
+    "target": "por consiguiente",
+    "text": "Cayó el puente. Por consiguiente avisa · Acción",
+    "lang": "es-ES",
+    "request": 1797566512798,
+    "start": 1797566512866,
+    "end": 1797566517716
+  },
+  {
+    "target": "advertir",
+    "text": "Para advertir del peligro salta a la campana",
+    "lang": "es-ES",
+    "request": 1797566518109,
+    "start": 1797566518159,
+    "end": 1797566521351
+  },
+  {
+    "target": "la envidia",
+    "text": "La envidia despierta al león. Corre",
+    "lang": "es-ES",
+    "request": 1797566521746,
+    "start": 1797566521811,
+    "end": 1797566525056
+  },
+  {
+    "target": "el pobre",
+    "text": "Agua para el pobre · Acción",
+    "lang": "es-ES",
+    "request": 1797566525609,
+    "start": 1797566525672,
+    "end": 1797566528642
+  },
+  {
+    "target": "el gobierno",
+    "text": "Sigue al guardia del gobierno",
+    "lang": "es-ES",
+    "request": 1797566529074,
+    "start": 1797566529140,
+    "end": 1797566531756
+  },
+  {
+    "target": "el huérfano",
+    "text": "Pan para el huérfano · Acción",
+    "lang": "es-ES",
+    "request": 1797566532236,
+    "start": 1797566532313,
+    "end": 1797566535435
+  },
+  {
+    "target": "oprimir",
+    "text": "Para oprimir la placa empuja la caja · Acción",
+    "lang": "es-ES",
+    "request": 1797566535843,
+    "start": 1797566535888,
+    "end": 1797566540092
+  },
+  {
+    "target": "consolar",
+    "text": "Para consolar al niño baja el globo · Acción",
+    "lang": "es-ES",
+    "request": 1797566540557,
+    "start": 1797566540615,
+    "end": 1797566544757
+  },
+  {
+    "target": "la lealtad",
+    "text": "la lealtad. Muestra lealtad. Medicina · Acción",
+    "lang": "es-ES",
+    "request": 1797566545166,
+    "start": 1797566545251,
+    "end": 1797566550264
+  },
+  {
+    "target": "el rencor",
+    "text": "Deja atrás el rencor. Huye del gigante",
+    "lang": "es-ES",
+    "request": 1797566550677,
+    "start": 1797566550727,
+    "end": 1797566554165
+  },
+  {
+    "target": "la serenidad",
+    "text": "la serenidad. Busca serenidad. Descansa · Acción",
+    "lang": "es-ES",
+    "request": 1797566554575,
+    "start": 1797566554627,
+    "end": 1797566559930
+  },
+  {
+    "target": "a propósito",
+    "text": "Apagaron la luz a propósito. Luciérnaga · Acción",
+    "lang": "es-ES",
+    "request": 1797566560325,
+    "start": 1797566560368,
+    "end": 1797566565160
+  },
+  {
+    "target": "puesto que",
+    "text": "Puesto que falta el sello toma la carta · Acción",
+    "lang": "es-ES",
+    "request": 1797566565610,
+    "start": 1797566565657,
+    "end": 1797566569991
+  },
+  {
+    "target": "la voluntad",
+    "text": "la voluntad. Expresa tu voluntad por escrito · Acción",
+    "lang": "es-ES",
+    "request": 1797566570402,
+    "start": 1797566570444,
+    "end": 1797566575537
+  },
+  {
+    "target": "el misterio",
+    "text": "Resuelve el misterio. Farol · Acción",
+    "lang": "es-ES",
+    "request": 1797566575957,
+    "start": 1797566575997,
+    "end": 1797566580089
+  }
+]

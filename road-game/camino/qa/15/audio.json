@@ -1,0 +1,194 @@
+[
+  {
+    "target": "vivo",
+    "text": "Vivo en la casa. Entra",
+    "lang": "es-ES",
+    "request": 1797562194873,
+    "start": 1797562194933,
+    "end": 1797562197181
+  },
+  {
+    "target": "señala",
+    "text": "Señala el este. Sube por la cuerda",
+    "lang": "es-ES",
+    "request": 1797562197577,
+    "start": 1797562197627,
+    "end": 1797562200723
+  },
+  {
+    "target": "crece",
+    "text": "Riega el brote que crece",
+    "lang": "es-ES",
+    "request": 1797562201114,
+    "start": 1797562201163,
+    "end": 1797562203184
+  },
+  {
+    "target": "nada",
+    "text": "El pato nada. Síguelo",
+    "lang": "es-ES",
+    "request": 1797562203596,
+    "start": 1797562203671,
+    "end": 1797562205960
+  },
+  {
+    "target": "vive",
+    "text": "¿Dónde vive la paloma? Síguela",
+    "lang": "es-ES",
+    "request": 1797562206367,
+    "start": 1797562206450,
+    "end": 1797562209068
+  },
+  {
+    "target": "están",
+    "text": "Están arriba. Elige la cuerda o las rocas",
+    "lang": "es-ES",
+    "request": 1797562209470,
+    "start": 1797562209529,
+    "end": 1797562213114
+  },
+  {
+    "target": "chico",
+    "text": "Imita dos saltos del chico",
+    "lang": "es-ES",
+    "request": 1797562213501,
+    "start": 1797562213545,
+    "end": 1797562215846
+  },
+  {
+    "target": "duermo",
+    "text": "Duermo bajo el pino. Espera",
+    "lang": "es-ES",
+    "request": 1797562216245,
+    "start": 1797562216317,
+    "end": 1797562218901
+  },
+  {
+    "target": "pequeña",
+    "text": "Elige la semilla pequeña",
+    "lang": "es-ES",
+    "request": 1797562219317,
+    "start": 1797562219385,
+    "end": 1797562221532
+  },
+  {
+    "target": "gente",
+    "text": "Espera a la gente",
+    "lang": "es-ES",
+    "request": 1797562221935,
+    "start": 1797562221997,
+    "end": 1797562223493
+  },
+  {
+    "target": "cerca",
+    "text": "Sube por la cuerda que está cerca",
+    "lang": "es-ES",
+    "request": 1797562223893,
+    "start": 1797562223945,
+    "end": 1797562226581
+  },
+  {
+    "target": "escoge",
+    "text": "Escoge la carta",
+    "lang": "es-ES",
+    "request": 1797562226997,
+    "start": 1797562227063,
+    "end": 1797562228641
+  },
+  {
+    "target": "dormir",
+    "text": "Deja dormir al guardia. Avanza en verde",
+    "lang": "es-ES",
+    "request": 1797562229045,
+    "start": 1797562229105,
+    "end": 1797562232639
+  },
+  {
+    "target": "techo",
+    "text": "Sube al techo",
+    "lang": "es-ES",
+    "request": 1797562233041,
+    "start": 1797562233101,
+    "end": 1797562234461
+  },
+  {
+    "target": "alfombra",
+    "text": "Recoge la alfombra",
+    "lang": "es-ES",
+    "request": 1797562234854,
+    "start": 1797562234910,
+    "end": 1797562236656
+  },
+  {
+    "target": "beber",
+    "text": "Toma zumo para beber",
+    "lang": "es-ES",
+    "request": 1797562237060,
+    "start": 1797562237122,
+    "end": 1797562238911
+  },
+  {
+    "target": "mío",
+    "text": "Ese vagón es mío. Sube",
+    "lang": "es-ES",
+    "request": 1797562239304,
+    "start": 1797562239358,
+    "end": 1797562241764
+  },
+  {
+    "target": "saltar",
+    "text": "Para saltar usa el resorte",
+    "lang": "es-ES",
+    "request": 1797562242180,
+    "start": 1797562242251,
+    "end": 1797562244497
+  },
+  {
+    "target": "pueblo",
+    "text": "Tira de la campana del pueblo",
+    "lang": "es-ES",
+    "request": 1797562244948,
+    "start": 1797562245013,
+    "end": 1797562247343
+  },
+  {
+    "target": "llorar",
+    "text": "Dejan de llorar. Libera la primera estrella",
+    "lang": "es-ES",
+    "request": 1797562247744,
+    "start": 1797562247802,
+    "end": 1797562251222
+  },
+  {
+    "target": "abajo",
+    "text": "Mira abajo. Pisa la roca",
+    "lang": "es-ES",
+    "request": 1797562251632,
+    "start": 1797562251710,
+    "end": 1797562254399
+  },
+  {
+    "target": "carro",
+    "text": "Llama al carro",
+    "lang": "es-ES",
+    "request": 1797562254798,
+    "start": 1797562254904,
+    "end": 1797562256202
+  },
+  {
+    "target": "van",
+    "text": "Van al oeste. Sigue a los viajeros",
+    "lang": "es-ES",
+    "request": 1797562256600,
+    "start": 1797562256696,
+    "end": 1797562259645
+  },
+  {
+    "target": "volar",
+    "text": "Usa la capa para volar",
+    "lang": "es-ES",
+    "request": 1797562260072,
+    "start": 1797562260143,
+    "end": 1797562262130
+  }
+]

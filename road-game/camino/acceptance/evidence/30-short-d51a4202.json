@@ -1,0 +1,7925 @@
+{
+  "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+  "route": "short",
+  "observations": {
+    "fork-chosen-by-real-steering": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0.40306172839506177,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira"
+      },
+      "state": {
+        "x": 3.266666666666673,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 1.7666666666666628,
+        "a": 1.7666666666666628,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -1.7666666666666628,
+        "tip": "Tesoro · Cargarlo te frena.",
+        "msg": "Atajo · 81 m en total",
+        "ttl": 1.2166666666666668,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -1.7666666666666628,
+        "score": "73 m · Agua 15 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.3349206349206355,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "atajo"
+      },
+      "floodChase": {
+        "z": 8.162,
+        "water": -7.666000524195108,
+        "gap": 15.828000524195108,
+        "speed": 4.62,
+        "floodSpeed": 2.2826438074331197,
+        "grade": 0.9976394576490002,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 0,
+        "upcoming": {
+          "key": "crate",
+          "z": 14.8,
+          "x": 7.36
+        },
+        "visible": false,
+        "warning": 0,
+        "driver": false,
+        "flash": 0,
+        "cartX": 2.6930468777271197,
+        "carry": 0,
+        "victim": false,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 0,
+        "lastEvent": "",
+        "greedStops": 0,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 0,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "Tesoro · Cargarlo te frena.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        }
+      ],
+      "buffers": []
+    },
+    "approaching-off-path-tesoro": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0.6825432098765496,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira"
+      },
+      "state": {
+        "x": 7.366666666666658,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 2.9916666666666587,
+        "a": 2.9916666666666587,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -2.9916666666666587,
+        "tip": "Tesoro · Cargarlo te frena.",
+        "msg": "Atajo · 81 m en total",
+        "ttl": -0.008333333333331394,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -2.9916666666666587,
+        "score": "68 m · Agua 17 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.7253968253968246,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "tesoro",
+        "lastLabel": "tesoro"
+      },
+      "floodChase": {
+        "z": 13.821500000000128,
+        "water": -4.164598062017201,
+        "gap": 17.98609806201733,
+        "speed": 4.62,
+        "floodSpeed": 3.7405640484796976,
+        "grade": -0.30407504328544444,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 0,
+        "upcoming": {
+          "key": "crate",
+          "z": 14.8,
+          "x": 7.36
+        },
+        "visible": true,
+        "warning": 0,
+        "driver": false,
+        "flash": 0,
+        "cartX": 6.9548677472101135,
+        "carry": 0,
+        "victim": false,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 0,
+        "lastEvent": "",
+        "greedStops": 0,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 0,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "Tesoro · Cargarlo te frena.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        }
+      ],
+      "buffers": []
+    },
+    "treasure-slows-and-flood-closes": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0.7667195473251107,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira"
+      },
+      "state": {
+        "x": 7.366666666666658,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 3.466666666666657,
+        "a": 3.466666666666657,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -3.466666666666657,
+        "tip": "¡Hoyo! Salta.",
+        "msg": "Tesoro · +5 al llegar. Pierdes paso",
+        "ttl": 0.9916666666666676,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -3.466666666666657,
+        "score": "66 m · Agua 17 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.7253968253968246,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "tesoro"
+      },
+      "floodChase": {
+        "z": 15.526070833333492,
+        "water": -2.2421081120674935,
+        "gap": 17.768178945400987,
+        "speed": 2.7235000000000005,
+        "floodSpeed": 4.248408947583778,
+        "grade": -0.7575079889140879,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 1,
+        "upcoming": {
+          "key": "pit",
+          "z": 20.6
+        },
+        "visible": false,
+        "warning": 1,
+        "driver": false,
+        "flash": 0,
+        "cartX": 7.130828329074116,
+        "carry": 1,
+        "victim": false,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0.261666666666666,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 0,
+        "lastEvent": "crate",
+        "greedStops": 1,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 0,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "¡Hoyo! Salta.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        }
+      ],
+      "buffers": []
+    },
+    "pit-shout-before-pit-enters-view": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0.7790481481481561,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira"
+      },
+      "state": {
+        "x": 7.366666666666658,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 3.5583333333333234,
+        "a": 3.5583333333333234,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -3.5583333333333234,
+        "tip": "¡Hoyo! Salta.",
+        "msg": "Tesoro · +5 al llegar. Pierdes paso",
+        "ttl": 0.9000000000000012,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -3.5583333333333234,
+        "score": "66 m · Agua 17 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.7253968253968246,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "tesoro"
+      },
+      "floodChase": {
+        "z": 15.775725000000161,
+        "water": -1.8498460212816568,
+        "gap": 17.625571021281818,
+        "speed": 2.7235000000000005,
+        "floodSpeed": 4.304053154733581,
+        "grade": -0.8071903167264116,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 1,
+        "upcoming": {
+          "key": "pit",
+          "z": 20.6
+        },
+        "visible": false,
+        "warning": 1,
+        "driver": false,
+        "flash": 0,
+        "cartX": 6.85987311677923,
+        "carry": 1,
+        "victim": false,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0.16999999999999932,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 0,
+        "lastEvent": "crate",
+        "greedStops": 1,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 0,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "¡Hoyo! Salta.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        }
+      ],
+      "buffers": []
+    },
+    "first-pit-result": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1.0256201646090677,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 7.366666666666658,
+        "y": 1.399999999999998,
+        "v": 2.666666666666661,
+        "vx": 0,
+        "t": 4.808333333333362,
+        "a": 4.808333333333362,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -4.808333333333362,
+        "tip": "¡Carro! Salta alto sobre el techo.",
+        "msg": "Hoyo · Salto limpio",
+        "ttl": 1.2166666666666668,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -4.808333333333362,
+        "score": "61 m · Agua 17 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.7253968253968246,
+          "v": 0.5854355400696865
+        },
+        "nearLabel": "",
+        "lastLabel": "tesoro"
+      },
+      "floodChase": {
+        "z": 20.76880833333362,
+        "water": 3.6358301064014142,
+        "gap": 17.132978226932206,
+        "speed": 4.19,
+        "floodSpeed": 4.040086758368236,
+        "grade": -0.5715060342573538,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 2,
+        "upcoming": {
+          "key": "wagon",
+          "z": 26.5
+        },
+        "visible": false,
+        "warning": 2,
+        "driver": false,
+        "flash": 0,
+        "cartX": 2.7871355468735812,
+        "carry": 1,
+        "victim": false,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 0,
+        "lastEvent": "pit",
+        "greedStops": 1,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 0,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "¡Carro! Salta alto sobre el techo.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        }
+      ],
+      "buffers": []
+    },
+    "driver-calls-before-wagon-crosses": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1.0928670781893164,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 7.199999999999992,
+        "y": 1.18333333333333,
+        "v": -3.833333333333337,
+        "vx": 0,
+        "t": 5.133333333333378,
+        "a": 5.133333333333378,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -5.133333333333378,
+        "tip": "¡Carro! Salta alto sobre el techo.",
+        "msg": "Hoyo · Salto limpio",
+        "ttl": 0.8916666666666679,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -5.133333333333378,
+        "score": "59 m · Agua 17 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.7095238095238088,
+          "v": 0.5977032520325205
+        },
+        "nearLabel": "",
+        "lastLabel": "tesoro"
+      },
+      "floodChase": {
+        "z": 22.130558333333656,
+        "water": 4.876412906328041,
+        "gap": 17.254145427005614,
+        "speed": 4.19,
+        "floodSpeed": 3.5923315140397447,
+        "grade": -0.17172456610691486,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 2,
+        "upcoming": {
+          "key": "wagon",
+          "z": 26.5
+        },
+        "visible": false,
+        "warning": 2,
+        "driver": true,
+        "flash": 0,
+        "cartX": 3.9768814304543123,
+        "carry": 1,
+        "victim": false,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 0,
+        "lastEvent": "pit",
+        "greedStops": 1,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 0,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "¡Carro! Salta alto sobre el techo.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        }
+      ],
+      "buffers": []
+    },
+    "early-jump-lands-on-roof": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1.3259987654321206,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 7.199999999999992,
+        "y": 1.8268055555555534,
+        "v": 3.983333333333332,
+        "vx": 0,
+        "t": 6.241666666666767,
+        "a": 6.241666666666767,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -6.241666666666767,
+        "tip": "Corre al refugio. Mira las señales del camino.",
+        "msg": "Techo del carro · Impulso",
+        "ttl": 1.1916666666666669,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -6.241666666666767,
+        "score": "55 m · Agua 18 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.7095238095238088,
+          "v": 0.5612697202864887
+        },
+        "nearLabel": "",
+        "lastLabel": "carro"
+      },
+      "floodChase": {
+        "z": 26.85147500000044,
+        "water": 8.028925136010905,
+        "gap": 18.822549863989536,
+        "speed": 5.510000000000001,
+        "floodSpeed": 2.311098440549807,
+        "grade": 0.9722335352233862,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 3,
+        "upcoming": {
+          "key": "tree",
+          "z": 39.7,
+          "x": 5
+        },
+        "visible": false,
+        "warning": 2,
+        "driver": true,
+        "flash": 0,
+        "cartX": 7.081371864211565,
+        "carry": 1,
+        "victim": false,
+        "sprint": 0,
+        "roof": 1.061666666666667,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 1,
+        "lastEvent": "wagon",
+        "greedStops": 1,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 0,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "Corre al refugio.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        }
+      ],
+      "buffers": []
+    },
+    "on-lodo-surface": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1.6486676131687423,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 2.333333333333343,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 7.550000000000165,
+        "a": 7.550000000000165,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -7.550000000000165,
+        "tip": "¡Árbol! Esquiva por un lado.",
+        "msg": "Techo del carro · Impulso",
+        "ttl": -0.11666666666666471,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -7.550000000000165,
+        "score": "48 m · Agua 21 m · lodo",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.2460317460317469,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "carro"
+      },
+      "floodChase": {
+        "z": 33.38551916666703,
+        "water": 11.7648696406373,
+        "gap": 21.62064952602973,
+        "speed": 2.6397000000000004,
+        "floodSpeed": 3.721928515932059,
+        "grade": -0.2874361749393386,
+        "surface": "lodo",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 3,
+        "upcoming": {
+          "key": "tree",
+          "z": 39.7,
+          "x": 5
+        },
+        "visible": false,
+        "warning": 3,
+        "driver": false,
+        "flash": 0,
+        "cartX": 2.759224670974749,
+        "carry": 1,
+        "victim": false,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 1,
+        "lastEvent": "wagon",
+        "greedStops": 1,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 0,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "¡Árbol! Esquiva por un lado.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        },
+        {
+          "text": "¡Árbol!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10616.400000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        }
+      ],
+      "buffers": []
+    },
+    "lateral-swerve-passes-tree": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1.969400905349814,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 7.266666666666659,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 9.216666666666784,
+        "a": 9.216666666666784,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -9.216666666666784,
+        "tip": "¡Ayuda! Acércate con Acción.",
+        "msg": "Árbol · Esquivado",
+        "ttl": 1.2083333333333335,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -9.216666666666784,
+        "score": "42 m · Agua 20 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.7158730158730152,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "árbol"
+      },
+      "floodChase": {
+        "z": 39.880368333333735,
+        "water": 18.88214256381073,
+        "gap": 20.998225769523003,
+        "speed": 4.19,
+        "floodSpeed": 4.184342726936745,
+        "grade": -0.700306006193522,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 4,
+        "upcoming": {
+          "key": "rescue",
+          "z": 44.5,
+          "x": 8.04
+        },
+        "visible": false,
+        "warning": 4,
+        "driver": false,
+        "flash": 0,
+        "cartX": 6.2637558963349385,
+        "carry": 1,
+        "victim": false,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 1,
+        "lastEvent": "tree",
+        "greedStops": 1,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 0,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "¡Ayuda! Acércate con Acción.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        },
+        {
+          "text": "¡Árbol!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10616.400000000373
+        },
+        {
+          "text": "árbol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12200
+        },
+        {
+          "text": "¡Ayuda!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13181.400000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        },
+        {
+          "value": 168,
+          "time": 11.356360544217686,
+          "at": 13165
+        }
+      ],
+      "buffers": []
+    },
+    "ayuda-and-stranded-traveler-on-the-rock": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2.1056190123457026,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 8.066666666666656,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 9.87500000000008,
+        "a": 9.87500000000008,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -9.87500000000008,
+        "tip": "¡Ayuda! Acércate con Acción.",
+        "msg": "Árbol · Esquivado",
+        "ttl": 0.5500000000000025,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -9.87500000000008,
+        "score": "39 m · Agua 21 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.7920634920634911,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "ayuda",
+        "lastLabel": "ayuda"
+      },
+      "floodChase": {
+        "z": 42.638785000000475,
+        "water": 21.35097568084988,
+        "gap": 21.287809319150593,
+        "speed": 4.19,
+        "floodSpeed": 3.2805363720009293,
+        "grade": 0.1066639535705989,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 4,
+        "upcoming": {
+          "key": "rescue",
+          "z": 44.5,
+          "x": 8.04
+        },
+        "visible": true,
+        "warning": 4,
+        "driver": false,
+        "flash": 0,
+        "cartX": 3.064521525209411,
+        "carry": 1,
+        "victim": false,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 1,
+        "lastEvent": "tree",
+        "greedStops": 1,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 0,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "¡Ayuda! Acércate con Acción.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        },
+        {
+          "text": "¡Árbol!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10616.400000000373
+        },
+        {
+          "text": "árbol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12200
+        },
+        {
+          "text": "¡Ayuda!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13181.400000000373
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13499.400000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        },
+        {
+          "value": 168,
+          "time": 11.356360544217686,
+          "at": 13165
+        },
+        {
+          "value": 644,
+          "time": 11.605975056689342,
+          "at": 13414.800000000745
+        }
+      ],
+      "buffers": []
+    },
+    "actual-rescue-adds-visible-load-and-slows": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2.181639588477391,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 8.066666666666656,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 10.28333333333339,
+        "a": 10.28333333333339,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -10.28333333333339,
+        "tip": "¡Ayuda! Acércate con Acción.",
+        "msg": "Rescate · Pesa más. Vida al llegar",
+        "ttl": 0.9000000000000012,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -0.038333333333333476,
+        "score": "37 m · Agua 21 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.7920634920634911,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "ayuda",
+        "lastLabel": "ayuda"
+      },
+      "floodChase": {
+        "z": 44.178201666667164,
+        "water": 22.578415214028468,
+        "gap": 21.599786452638696,
+        "speed": 3.7,
+        "floodSpeed": 2.7668729087911395,
+        "grade": 0.5652920457221968,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 4,
+        "upcoming": {
+          "key": "rescue",
+          "z": 44.5,
+          "x": 8.04
+        },
+        "visible": true,
+        "warning": 4,
+        "driver": false,
+        "flash": 0,
+        "cartX": 2.7196286444034885,
+        "carry": 1,
+        "victim": true,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 1,
+        "lastEvent": "tree",
+        "greedStops": 1,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 21.343754282502267,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "¡Ayuda! Acércate con Acción.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        },
+        {
+          "text": "¡Árbol!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10616.400000000373
+        },
+        {
+          "text": "árbol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12200
+        },
+        {
+          "text": "¡Ayuda!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13181.400000000373
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13499.400000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        },
+        {
+          "value": 168,
+          "time": 11.356360544217686,
+          "at": 13165
+        },
+        {
+          "value": 644,
+          "time": 11.605975056689342,
+          "at": 13414.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 12.325793650793651,
+          "at": 14154.300000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 12.665385487528345,
+          "at": 14481.400000000373
+        }
+      ],
+      "buffers": []
+    },
+    "rayo-warns-and-flashes-marked-lane": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2.269952345679038,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 8.066666666666656,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 10.766666666666696,
+        "a": 10.766666666666696,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -10.766666666666696,
+        "tip": "¡Rayo! Sal de la zona quemada.",
+        "msg": "Rescate · Pesa más. Vida al llegar",
+        "ttl": 0.41666666666666907,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -0.5216666666666675,
+        "score": "36 m · Agua 22 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.7920634920634911,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "ayuda"
+      },
+      "floodChase": {
+        "z": 45.96653500000052,
+        "water": 23.806186193415833,
+        "gap": 22.160348806584686,
+        "speed": 3.7,
+        "floodSpeed": 2.3674296708711022,
+        "grade": 0.9219377938650871,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 5,
+        "upcoming": {
+          "key": "lightning",
+          "z": 50.6,
+          "x": 7.86
+        },
+        "visible": false,
+        "warning": 5,
+        "driver": false,
+        "flash": 0.30499999999999977,
+        "cartX": 4.608047005683142,
+        "carry": 1,
+        "victim": true,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 1,
+        "lastEvent": "rescue",
+        "greedStops": 1,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 21.343754282502267,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "¡Rayo! Sal de la zona quemada.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        },
+        {
+          "text": "¡Árbol!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10616.400000000373
+        },
+        {
+          "text": "árbol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12200
+        },
+        {
+          "text": "¡Ayuda!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13181.400000000373
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13499.400000000373
+        },
+        {
+          "text": "¡Rayo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 14664.800000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        },
+        {
+          "value": 168,
+          "time": 11.356360544217686,
+          "at": 13165
+        },
+        {
+          "value": 644,
+          "time": 11.605975056689342,
+          "at": 13414.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 12.325793650793651,
+          "at": 14154.300000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 12.665385487528345,
+          "at": 14481.400000000373
+        }
+      ],
+      "buffers": []
+    },
+    "left-scorched-lane-without-stopping": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2.507483209876572,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 5.066666666666666,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 12.066666666666622,
+        "a": 12.066666666666622,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -12.066666666666622,
+        "tip": "¡Agáchate! Mantén Acción bajo las ramas.",
+        "msg": "Rayo · Cambiaste de carril",
+        "ttl": 1.2083333333333335,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -1.821666666666663,
+        "score": "31 m · Agua 23 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.5063492063492063,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "ayuda"
+      },
+      "floodChase": {
+        "z": 50.77653500000058,
+        "water": 27.00206210476165,
+        "gap": 23.77447289523893,
+        "speed": 3.7,
+        "floodSpeed": 2.933777999006642,
+        "grade": 0.4162696437440697,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 6,
+        "upcoming": {
+          "key": "slide",
+          "z": 56.3
+        },
+        "visible": false,
+        "warning": 6,
+        "driver": false,
+        "flash": 0,
+        "cartX": 5.802290640177766,
+        "carry": 1,
+        "victim": true,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 1,
+        "lastEvent": "lightning",
+        "greedStops": 1,
+        "fallenTrees": 0,
+        "safeSlides": 0,
+        "rescueGap": 21.343754282502267,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "¡Agáchate! Mantén Acción bajo las ramas.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        },
+        {
+          "text": "¡Árbol!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10616.400000000373
+        },
+        {
+          "text": "árbol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12200
+        },
+        {
+          "text": "¡Ayuda!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13181.400000000373
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13499.400000000373
+        },
+        {
+          "text": "¡Rayo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 14664.800000000745
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16702.800000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        },
+        {
+          "value": 168,
+          "time": 11.356360544217686,
+          "at": 13165
+        },
+        {
+          "value": 644,
+          "time": 11.605975056689342,
+          "at": 13414.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 12.325793650793651,
+          "at": 14154.300000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 12.665385487528345,
+          "at": 14481.400000000373
+        },
+        {
+          "value": 168,
+          "time": 14.86547619047619,
+          "at": 16687
+        }
+      ],
+      "buffers": []
+    },
+    "held-slide-crouches-under-fallen-trunk": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2.790693086419785,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 5,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 5.066666666666666,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 13.616666666666534,
+        "a": 13.616666666666534,
+        "room": 0,
+        "dir": -1,
+        "scale": 0.66,
+        "action": false,
+        "tap": false,
+        "held": true,
+        "axis": 0,
+        "coins": 0,
+        "inv": -13.616666666666534,
+        "tip": "Tesoro · Cargarlo te frena.",
+        "msg": "Agachado · Pasaste bajo el tronco",
+        "ttl": 1.2000000000000002,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -0.1466666666666668,
+        "score": "25 m · Agua 23 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.5063492063492063,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "ayuda"
+      },
+      "floodChase": {
+        "z": 56.51153500000065,
+        "water": 32.98338212153807,
+        "gap": 23.528152878462578,
+        "speed": 3.7,
+        "floodSpeed": 4.504800501930936,
+        "grade": -0.986429019581193,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 7,
+        "upcoming": {
+          "key": "crate",
+          "z": 60.1,
+          "x": 2.04
+        },
+        "visible": true,
+        "warning": 7,
+        "driver": false,
+        "flash": 0,
+        "cartX": 5.119625574009358,
+        "carry": 1,
+        "victim": true,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0.16,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 1,
+        "lastEvent": "slide",
+        "greedStops": 1,
+        "fallenTrees": 0,
+        "safeSlides": 1,
+        "rescueGap": 21.343754282502267,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "Tesoro · Cargarlo te frena.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        },
+        {
+          "text": "¡Árbol!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10616.400000000373
+        },
+        {
+          "text": "árbol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12200
+        },
+        {
+          "text": "¡Ayuda!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13181.400000000373
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13499.400000000373
+        },
+        {
+          "text": "¡Rayo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 14664.800000000745
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16702.800000000745
+        },
+        {
+          "text": "Tesoro · Cargarlo te frena.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 18490.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        },
+        {
+          "value": 168,
+          "time": 11.356360544217686,
+          "at": 13165
+        },
+        {
+          "value": 644,
+          "time": 11.605975056689342,
+          "at": 13414.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 12.325793650793651,
+          "at": 14154.300000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 12.665385487528345,
+          "at": 14481.400000000373
+        },
+        {
+          "value": 168,
+          "time": 14.86547619047619,
+          "at": 16687
+        },
+        {
+          "value": 168,
+          "time": 16.6359977324263,
+          "at": 18489.900000000373
+        },
+        {
+          "value": 1078,
+          "time": 16.6359977324263,
+          "at": 18490
+        }
+      ],
+      "buffers": []
+    },
+    "second-crate-actual-route-result": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2.987209753086456,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 5,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 2.033333333333344,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 14.766666666666469,
+        "a": 14.766666666666469,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -14.766666666666469,
+        "tip": "¡Hoyo! Salta.",
+        "msg": "Tesoro · +5 al llegar. Pierdes paso",
+        "ttl": 1.0750000000000006,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -1.2966666666666649,
+        "score": "21 m · Agua 22 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.21746031746031844,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "tesoro"
+      },
+      "floodChase": {
+        "z": 60.49099750000073,
+        "water": 37.93364782304215,
+        "gap": 22.55734967695858,
+        "speed": 2.1255,
+        "floodSpeed": 3.8953189266311004,
+        "grade": -0.44224904163491097,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 8,
+        "upcoming": {
+          "key": "pit",
+          "z": 65.1
+        },
+        "visible": false,
+        "warning": 8,
+        "driver": false,
+        "flash": 0,
+        "cartX": 6.081373562763839,
+        "carry": 2,
+        "victim": true,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0.3449999999999996,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 1,
+        "lastEvent": "crate",
+        "greedStops": 2,
+        "fallenTrees": 0,
+        "safeSlides": 1,
+        "rescueGap": 21.343754282502267,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "¡Hoyo! Salta.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        },
+        {
+          "text": "¡Árbol!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10616.400000000373
+        },
+        {
+          "text": "árbol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12200
+        },
+        {
+          "text": "¡Ayuda!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13181.400000000373
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13499.400000000373
+        },
+        {
+          "text": "¡Rayo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 14664.800000000745
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16702.800000000745
+        },
+        {
+          "text": "Tesoro · Cargarlo te frena.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 18490.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 19065.60000000149
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 19565.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        },
+        {
+          "value": 168,
+          "time": 11.356360544217686,
+          "at": 13165
+        },
+        {
+          "value": 644,
+          "time": 11.605975056689342,
+          "at": 13414.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 12.325793650793651,
+          "at": 14154.300000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 12.665385487528345,
+          "at": 14481.400000000373
+        },
+        {
+          "value": 168,
+          "time": 14.86547619047619,
+          "at": 16687
+        },
+        {
+          "value": 168,
+          "time": 16.6359977324263,
+          "at": 18489.900000000373
+        },
+        {
+          "value": 1078,
+          "time": 16.6359977324263,
+          "at": 18490
+        },
+        {
+          "value": 546,
+          "time": 16.65631519274376,
+          "at": 18506.900000000373
+        },
+        {
+          "value": 728,
+          "time": 17.695408163265306,
+          "at": 19548
+        },
+        {
+          "value": 546,
+          "time": 17.715725623582763,
+          "at": 19564.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 17.715725623582763,
+          "at": 19564.900000000373
+        }
+      ],
+      "buffers": []
+    },
+    "safe-jump-before-final-sprint": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3.224923950617323,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 5,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 2.033333333333344,
+        "y": 1.5458333333333307,
+        "v": 0.9999999999999946,
+        "vx": 0,
+        "t": 16.358333333333047,
+        "a": 16.358333333333047,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -16.358333333333047,
+        "tip": "Corre al refugio. Mira las señales del camino.",
+        "msg": "Hoyo · Salto limpio",
+        "ttl": 1.1916666666666669,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -2.888333333333326,
+        "score": "16 m · Agua 22 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.21746031746031844,
+          "v": 0.5771784262485483
+        },
+        "nearLabel": "",
+        "lastLabel": "tesoro"
+      },
+      "floodChase": {
+        "z": 65.3047100000008,
+        "water": 42.929895883295075,
+        "gap": 22.37481411670572,
+        "speed": 3.2700000000000005,
+        "floodSpeed": 2.412613346805522,
+        "grade": 0.881595226066498,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 9,
+        "visible": false,
+        "warning": 8,
+        "driver": false,
+        "flash": 0,
+        "cartX": 5.042750415034538,
+        "carry": 2,
+        "victim": true,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 1,
+        "lastEvent": "pit",
+        "greedStops": 2,
+        "fallenTrees": 0,
+        "safeSlides": 1,
+        "rescueGap": 21.343754282502267,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "Corre al refugio.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        },
+        {
+          "text": "¡Árbol!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10616.400000000373
+        },
+        {
+          "text": "árbol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12200
+        },
+        {
+          "text": "¡Ayuda!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13181.400000000373
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13499.400000000373
+        },
+        {
+          "text": "¡Rayo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 14664.800000000745
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16702.800000000745
+        },
+        {
+          "text": "Tesoro · Cargarlo te frena.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 18490.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 19065.60000000149
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 19565.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        },
+        {
+          "value": 168,
+          "time": 11.356360544217686,
+          "at": 13165
+        },
+        {
+          "value": 644,
+          "time": 11.605975056689342,
+          "at": 13414.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 12.325793650793651,
+          "at": 14154.300000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 12.665385487528345,
+          "at": 14481.400000000373
+        },
+        {
+          "value": 168,
+          "time": 14.86547619047619,
+          "at": 16687
+        },
+        {
+          "value": 168,
+          "time": 16.6359977324263,
+          "at": 18489.900000000373
+        },
+        {
+          "value": 1078,
+          "time": 16.6359977324263,
+          "at": 18490
+        },
+        {
+          "value": 546,
+          "time": 16.65631519274376,
+          "at": 18506.900000000373
+        },
+        {
+          "value": 728,
+          "time": 17.695408163265306,
+          "at": 19548
+        },
+        {
+          "value": 546,
+          "time": 17.715725623582763,
+          "at": 19564.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 17.715725623582763,
+          "at": 19564.900000000373
+        },
+        {
+          "value": 644,
+          "time": 18.046609977324263,
+          "at": 19897.800000000745
+        },
+        {
+          "value": 728,
+          "time": 18.815770975056687,
+          "at": 20682.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.106020408163264,
+          "at": 20964.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 19.26565759637188,
+          "at": 21124.5
+        },
+        {
+          "value": 168,
+          "time": 19.576224489795916,
+          "at": 21431.10000000149
+        }
+      ],
+      "buffers": []
+    },
+    "shelter-door-starts-to-narrow": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3.3648745679012486,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 5,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 5.1,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 17.224999999999664,
+        "a": 17.224999999999664,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 0,
+        "inv": -17.224999999999664,
+        "tip": "Centro · Pulsa Acción. Mantén para soltar el tesoro.",
+        "msg": "Hoyo · Salto limpio",
+        "ttl": 0.3250000000000021,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": -3.7549999999999897,
+        "score": "13 m · Agua 22 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.5095238095238095,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "tesoro"
+      },
+      "floodChase": {
+        "z": 68.13871000000029,
+        "water": 45.98549035344342,
+        "gap": 22.15321964655687,
+        "speed": 3.2700000000000005,
+        "floodSpeed": 5.38,
+        "grade": 0.9149892897689881,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 9,
+        "visible": false,
+        "warning": 8,
+        "driver": false,
+        "flash": 0,
+        "cartX": 7.179259006217233,
+        "carry": 2,
+        "victim": true,
+        "sprint": 0,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 1,
+        "lastEvent": "pit",
+        "greedStops": 2,
+        "fallenTrees": 0,
+        "safeSlides": 1,
+        "rescueGap": 21.343754282502267,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "Centro · Pulsa Acción.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        },
+        {
+          "text": "¡Árbol!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10616.400000000373
+        },
+        {
+          "text": "árbol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12200
+        },
+        {
+          "text": "¡Ayuda!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13181.400000000373
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13499.400000000373
+        },
+        {
+          "text": "¡Rayo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 14664.800000000745
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16702.800000000745
+        },
+        {
+          "text": "Tesoro · Cargarlo te frena.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 18490.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 19065.60000000149
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 19565.10000000149
+        },
+        {
+          "text": "Centro · Pulsa Acción.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 22064.60000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        },
+        {
+          "value": 168,
+          "time": 11.356360544217686,
+          "at": 13165
+        },
+        {
+          "value": 644,
+          "time": 11.605975056689342,
+          "at": 13414.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 12.325793650793651,
+          "at": 14154.300000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 12.665385487528345,
+          "at": 14481.400000000373
+        },
+        {
+          "value": 168,
+          "time": 14.86547619047619,
+          "at": 16687
+        },
+        {
+          "value": 168,
+          "time": 16.6359977324263,
+          "at": 18489.900000000373
+        },
+        {
+          "value": 1078,
+          "time": 16.6359977324263,
+          "at": 18490
+        },
+        {
+          "value": 546,
+          "time": 16.65631519274376,
+          "at": 18506.900000000373
+        },
+        {
+          "value": 728,
+          "time": 17.695408163265306,
+          "at": 19548
+        },
+        {
+          "value": 546,
+          "time": 17.715725623582763,
+          "at": 19564.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 17.715725623582763,
+          "at": 19564.900000000373
+        },
+        {
+          "value": 644,
+          "time": 18.046609977324263,
+          "at": 19897.800000000745
+        },
+        {
+          "value": 728,
+          "time": 18.815770975056687,
+          "at": 20682.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.106020408163264,
+          "at": 20964.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 19.26565759637188,
+          "at": 21124.5
+        },
+        {
+          "value": 168,
+          "time": 19.576224489795916,
+          "at": 21431.10000000149
+        }
+      ],
+      "buffers": []
+    },
+    "taps-pump-speed-toward-door": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3.5272809465020694,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 5,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 5.1,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 17.88333333333296,
+        "a": 17.88333333333296,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -17.88333333333296,
+        "tip": "Centro · Pulsa Acción. Mantén para soltar el tesoro.",
+        "msg": "Hoyo · Salto limpio",
+        "ttl": -0.3333333333333316,
+        "done": false,
+        "camera": 5,
+        "sky": "#485b76",
+        "ground": "#536846",
+        "strike": 0.1949999999999998,
+        "score": "10 m · Agua 21 m · hierba",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": true,
+        "back": false,
+        "origin": {
+          "u": 0.5095238095238095,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "tesoro"
+      },
+      "floodChase": {
+        "z": 71.4274391666669,
+        "water": 49.52732368677701,
+        "gap": 21.90011547988989,
+        "speed": 6.158750000000005,
+        "floodSpeed": 5.38,
+        "grade": 0.11056485851411209,
+        "surface": "hierba",
+        "short": true,
+        "chosen": true,
+        "courseEnd": 81,
+        "mud": [
+          30.8,
+          35.2
+        ],
+        "events": [
+          {
+            "key": "crate",
+            "z": 14.8,
+            "x": 7.36
+          },
+          {
+            "key": "pit",
+            "z": 20.6
+          },
+          {
+            "key": "wagon",
+            "z": 26.5
+          },
+          {
+            "key": "tree",
+            "z": 39.7,
+            "x": 5
+          },
+          {
+            "key": "rescue",
+            "z": 44.5,
+            "x": 8.04
+          },
+          {
+            "key": "lightning",
+            "z": 50.6,
+            "x": 7.86
+          },
+          {
+            "key": "slide",
+            "z": 56.3
+          },
+          {
+            "key": "crate",
+            "z": 60.1,
+            "x": 2.04
+          },
+          {
+            "key": "pit",
+            "z": 65.1
+          }
+        ],
+        "mark": 9,
+        "visible": false,
+        "warning": 8,
+        "driver": false,
+        "flash": 0,
+        "cartX": 4.173079966621661,
+        "carry": 2,
+        "victim": true,
+        "sprint": 2.888750000000005,
+        "roof": 0,
+        "slow": 0,
+        "fall": 0,
+        "edge": false,
+        "stance": 0,
+        "closed": 0,
+        "retry": 0,
+        "hits": 0,
+        "repelled": 0,
+        "roofLandings": 1,
+        "lastEvent": "pit",
+        "greedStops": 2,
+        "fallenTrees": 0,
+        "safeSlides": 1,
+        "rescueGap": 21.343754282502267,
+        "waterCatches": 0,
+        "gateMiss": false,
+        "door": 0
+      },
+      "prompt": "Centro · Pulsa Acción.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        },
+        {
+          "text": "¡Árbol!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10616.400000000373
+        },
+        {
+          "text": "árbol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12200
+        },
+        {
+          "text": "¡Ayuda!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13181.400000000373
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13499.400000000373
+        },
+        {
+          "text": "¡Rayo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 14664.800000000745
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16702.800000000745
+        },
+        {
+          "text": "Tesoro · Cargarlo te frena.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 18490.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 19065.60000000149
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 19565.10000000149
+        },
+        {
+          "text": "Centro · Pulsa Acción.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 22064.60000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        },
+        {
+          "value": 168,
+          "time": 11.356360544217686,
+          "at": 13165
+        },
+        {
+          "value": 644,
+          "time": 11.605975056689342,
+          "at": 13414.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 12.325793650793651,
+          "at": 14154.300000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 12.665385487528345,
+          "at": 14481.400000000373
+        },
+        {
+          "value": 168,
+          "time": 14.86547619047619,
+          "at": 16687
+        },
+        {
+          "value": 168,
+          "time": 16.6359977324263,
+          "at": 18489.900000000373
+        },
+        {
+          "value": 1078,
+          "time": 16.6359977324263,
+          "at": 18490
+        },
+        {
+          "value": 546,
+          "time": 16.65631519274376,
+          "at": 18506.900000000373
+        },
+        {
+          "value": 728,
+          "time": 17.695408163265306,
+          "at": 19548
+        },
+        {
+          "value": 546,
+          "time": 17.715725623582763,
+          "at": 19564.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 17.715725623582763,
+          "at": 19564.900000000373
+        },
+        {
+          "value": 644,
+          "time": 18.046609977324263,
+          "at": 19897.800000000745
+        },
+        {
+          "value": 728,
+          "time": 18.815770975056687,
+          "at": 20682.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.106020408163264,
+          "at": 20964.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 19.26565759637188,
+          "at": 21124.5
+        },
+        {
+          "value": 168,
+          "time": 19.576224489795916,
+          "at": 21431.10000000149
+        }
+      ],
+      "buffers": []
+    },
+    "shelter-finishes-and-awards-cargo-and-rescue": {
+      "active": true,
+      "inChallenge": false,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 6,
+        "hints": 2,
+        "shield": 1,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.11666666666666665,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.4013333333333334,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.11666666666666665,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 14,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7380441717791411
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {},
+        "marker": {
+          "x": 252.944293050948,
+          "y": 295.1821162859104,
+          "l": 22.541915874105307
+        }
+      },
+      "state": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": true,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 29,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 6,
+        "hints": 2,
+        "shield": 1,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.11666666666666665,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.4013333333333334,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.11666666666666665,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 14,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7380441717791411
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la mentira",
+        "heartPrizes": {},
+        "marker": {
+          "x": 252.944293050948,
+          "y": 295.1821162859104,
+          "l": 22.541915874105307
+        }
+      },
+      "wind": 0.3274869070407363,
+      "prompt": "la mentira Corrige la mentira con tiza · Acción",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Elige el atajo o el camino largo y escapa con el viajero.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1788.9000000003725
+        },
+        {
+          "text": "Izquierda · Atajo.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1894.6000000014901
+        },
+        {
+          "text": "atajo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 3050.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4901.5
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5765.4000000003725
+        },
+        {
+          "text": "¡Carro!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7750.9000000003725
+        },
+        {
+          "text": "¡Cuidado!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 7932.10000000149
+        },
+        {
+          "text": "carro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8567.300000000745
+        },
+        {
+          "text": "¡Árbol!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10616.400000000373
+        },
+        {
+          "text": "árbol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12200
+        },
+        {
+          "text": "¡Ayuda!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13181.400000000373
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13499.400000000373
+        },
+        {
+          "text": "¡Rayo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 14664.800000000745
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16702.800000000745
+        },
+        {
+          "text": "Tesoro · Cargarlo te frena.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 18490.10000000149
+        },
+        {
+          "text": "tesoro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 19065.60000000149
+        },
+        {
+          "text": "¡Hoyo!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 19565.10000000149
+        },
+        {
+          "text": "Centro · Pulsa Acción.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 22064.60000000149
+        },
+        {
+          "text": "Corrige la mentira con tiza · Acción",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 24698.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.2570408163265308,
+          "at": 3934.10000000149
+        },
+        {
+          "value": 546,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 4.0275623582766436,
+          "at": 5749.300000000745
+        },
+        {
+          "value": 728,
+          "time": 5.075362811791384,
+          "at": 6801.200000001118
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.687789115646258,
+          "at": 7460
+        },
+        {
+          "value": 644,
+          "time": 5.867743764172336,
+          "at": 7631.9000000003725
+        },
+        {
+          "value": 168,
+          "time": 5.966428571428572,
+          "at": 7731.9000000003725
+        },
+        {
+          "value": 1078,
+          "time": 5.966428571428572,
+          "at": 7732.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.975136054421769,
+          "at": 7750.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.886519274376417,
+          "at": 8698.300000000745
+        },
+        {
+          "value": 728,
+          "time": 6.985204081632653,
+          "at": 8798.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.217403628117914,
+          "at": 9026
+        },
+        {
+          "value": 168,
+          "time": 7.725340136054422,
+          "at": 9539.10000000149
+        },
+        {
+          "value": 168,
+          "time": 11.356360544217686,
+          "at": 13165
+        },
+        {
+          "value": 644,
+          "time": 11.605975056689342,
+          "at": 13414.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 12.325793650793651,
+          "at": 14154.300000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 12.665385487528345,
+          "at": 14481.400000000373
+        },
+        {
+          "value": 168,
+          "time": 14.86547619047619,
+          "at": 16687
+        },
+        {
+          "value": 168,
+          "time": 16.6359977324263,
+          "at": 18489.900000000373
+        },
+        {
+          "value": 1078,
+          "time": 16.6359977324263,
+          "at": 18490
+        },
+        {
+          "value": 546,
+          "time": 16.65631519274376,
+          "at": 18506.900000000373
+        },
+        {
+          "value": 728,
+          "time": 17.695408163265306,
+          "at": 19548
+        },
+        {
+          "value": 546,
+          "time": 17.715725623582763,
+          "at": 19564.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 17.715725623582763,
+          "at": 19564.900000000373
+        },
+        {
+          "value": 644,
+          "time": 18.046609977324263,
+          "at": 19897.800000000745
+        },
+        {
+          "value": 728,
+          "time": 18.815770975056687,
+          "at": 20682.60000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.106020408163264,
+          "at": 20964.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 19.26565759637188,
+          "at": 21124.5
+        },
+        {
+          "value": 168,
+          "time": 19.576224489795916,
+          "at": 21431.10000000149
+        },
+        {
+          "value": 546,
+          "time": 22.835725623582764,
+          "at": 24698.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 22.835725623582764,
+          "at": 24698.200000001118
+        },
+        {
+          "value": 1078,
+          "time": 22.835725623582764,
+          "at": 24698.200000001118
+        },
+        {
+          "value": 854,
+          "time": 22.835725623582764,
+          "at": 24698.400000000373
+        },
+        {
+          "value": 840,
+          "time": 22.835725623582764,
+          "at": 24699
+        },
+        {
+          "value": 546,
+          "time": 22.867653061224487,
+          "at": 24730.400000000373
+        },
+        {
+          "value": 546,
+          "time": 22.867653061224487,
+          "at": 24730.5
+        },
+        {
+          "value": 546,
+          "time": 22.867653061224487,
+          "at": 24730.5
+        },
+        {
+          "value": 546,
+          "time": 22.867653061224487,
+          "at": 24730.5
+        }
+      ],
+      "buffers": []
+    }
+  },
+  "errors": []
+}

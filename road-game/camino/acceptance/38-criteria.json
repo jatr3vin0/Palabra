@@ -1,0 +1,12 @@
+{
+ "38.01": ["Observe se abre and se cierra in a natural cycle and both shapes.", "Land on the open flower and stand on its surface. Land on the same closed flower and measure the actual upward rebound."],
+ "38.02": ["Pick up Agua, spend it only at a sprout, and observe physical growth of each route.", "Complete the vine climb and the leaf crossing in separate browser runs. Refill water after crossing the first hazard."],
+ "38.03": ["Move the parasol or mirror into sol and into sombra, see the same platform become stably open or closed, and compare its support.", "Check the different platform behavior while the player's input and the state of the mechanism are observable."],
+ "38.04": ["Enter pollen and measure both enemy bee slowdown and composure recovery.", "Leave pollen and check that movement speed and composure change outside its protection."],
+ "38.05": ["Step on the izquierda switch and visibly turn the terrace to the wrong alignment. Verify the bridge is blocked and no life is spent.", "Step on derecha, observe a real change in the bridge alignment and cross it."],
+ "38.06": ["Approach the closed flower without nectar, then carry nectar and verify the bee follows the player to it.", "Bring the bee to the flower, see it pollinate and remain open after the bee moves away."],
+ "38.07": ["Grow a cut-leaf route, use it and visibly trigger its wilting timer. Wait through wilting, attempt crossing and observe the blocked or lowered route and recovery.", "Cross in a committed attempt before it wilts."],
+ "38.08": ["Contact thorns without tools, collect and use tijeras, and pass during the opening.", "Wait for physical regrowth behind the player, then try to return and see that a second pruning is needed."],
+ "38.09": ["Approach the red gate without light or after the time runs out and verify it is physically closed.", "Carry the green flame, see the gate change when approached, then cross while it lasts using normal touch for a relevant interaction."],
+ "38.10": ["Activate the final terrace, miss the timing and observe a fall to the physical lower route with playable recovery and no life reset.", "Cross all four flowers in sequence, verify their feedback, rewards and completion."]
+}

@@ -1,0 +1,871 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "pan",
+      "art": "bread",
+      "voice": "★ +6 · pan · 1/25 Recto · Recoge el pan\nbread · Take the bread on the left",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Dale pan al segundo pato."
+        ],
+        [
+          0,
+          "es-ES",
+          "Recoge el pan"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "pan",
+      "art": "duck",
+      "voice": "★ +6 · pan · 1/25 Recto · Lanza pan a los patos\nbread · Move closer to the ducks",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Dale pan al segundo pato."
+        ],
+        [
+          0,
+          "es-ES",
+          "Recoge el pan"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "árbol",
+      "art": "sapling",
+      "voice": "árbol · 2/25 Recto · Riega el árbol · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Riega el árbol · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "árbol",
+      "art": "branch",
+      "voice": "árbol · 2/25 Recto · Salta a la rama",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Riega el árbol · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "oveja",
+      "art": "sheep",
+      "voice": "oveja · 3/25 Recto · Guía a la oveja",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Guía a la oveja"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "oveja",
+      "art": "rail",
+      "voice": "oveja · 3/25 Recto · Salta la cerca",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Guía a la oveja"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "oveja",
+      "art": "pen",
+      "voice": "oveja · 3/25 Recto · Entra al corral",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Guía a la oveja"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "blanco",
+      "art": "whiteSail",
+      "voice": "blanco · 4/25 Recto · Salta a la vela de color blanco",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Salta a la vela de color blanco"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "planta",
+      "art": "leaves",
+      "voice": "planta · 5/25 Recto · Saca la planta · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Saca la planta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "planta",
+      "art": "soil",
+      "voice": "planta · 5/25 Recto · Plántala en la isla",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Saca la planta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "queso",
+      "art": "cheese",
+      "voice": "★ +6 · queso · 6/25 Recto · Salta por el queso",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Salta por el queso"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "queso",
+      "art": "mouse",
+      "voice": "★ +6 · queso · 6/25 Recto · Dáselo al ratón",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Salta por el queso"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "bosque",
+      "art": "pine",
+      "voice": "bosque · 7/25 Recto · Cruza el bosque",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Cruza el bosque"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "bosque",
+      "art": "pine",
+      "voice": "bosque · 7/25 Recto · Sigue a la sombra",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Cruza el bosque"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "bosque",
+      "art": "pine",
+      "voice": "bosque · 7/25 Recto · Pasa bajo el pino",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Cruza el bosque"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "buenos días",
+      "art": "sunrise",
+      "voice": "buenos días · 8/25 Recto · Salta y di buenos días",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Salta y di buenos días"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "hasta luego",
+      "art": "wave",
+      "voice": "hasta luego · 9/25 Recto · Di hasta luego · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Di hasta luego · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "hasta luego",
+      "art": "buoy",
+      "voice": "hasta luego · 9/25 Recto · Rodea la boya",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Di hasta luego · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "hasta luego",
+      "art": "flag",
+      "voice": "hasta luego · 9/25 Recto · Regresa al muelle",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Di hasta luego · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "mesa",
+      "art": "bread",
+      "voice": "mesa · 10/25 Recto · Recoge pan para la mesa",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Recoge pan para la mesa"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "mesa",
+      "art": "table",
+      "voice": "mesa · 10/25 Recto · Lánzalo a la mesa",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Recoge pan para la mesa"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "puerta",
+      "art": "sluice",
+      "voice": "★ +6 · puerta · 11/25 Recto · Abre la puerta · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Abre la puerta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "puerta",
+      "art": "arch",
+      "voice": "★ +6 · puerta · 11/25 Recto · Cruza el arco",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Abre la puerta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "cesta",
+      "art": "basket",
+      "voice": "cesta · 12/25 Recto · Bucea por la cesta",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Bucea por la cesta"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "cesta",
+      "art": "dock",
+      "voice": "cesta · 12/25 Recto · Salta al muelle",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Bucea por la cesta"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "fruta",
+      "art": "apple",
+      "voice": "fruta · 13/25 Recto · Salta por la fruta",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Salta por la fruta"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "fruta",
+      "art": "table",
+      "voice": "fruta · 13/25 Recto · Llévala al puesto",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Salta por la fruta"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "hielo",
+      "art": "ice",
+      "voice": "hielo · 14/25 Recto · Toca el hielo",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Toca el hielo"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "hielo",
+      "art": "buoy",
+      "voice": "hielo · 14/25 Recto · Frena en la boya · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Toca el hielo"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "sur",
+      "art": "S",
+      "voice": "sur · 15/25 Recto · Ve al sur por la S",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Ve al sur por la S"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "sur",
+      "art": "U",
+      "voice": "sur · 15/25 Recto · Salta por la U",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Ve al sur por la S"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "sur",
+      "art": "R",
+      "voice": "sur · 15/25 Recto · Recoge la R",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Ve al sur por la S"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "cueva",
+      "art": "grotto",
+      "voice": "★ +6 · cueva · 16/25 Recto · Bucea en la cueva",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Bucea en la cueva"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "cueva",
+      "art": "sunrise",
+      "voice": "★ +6 · cueva · 16/25 Recto · Salta hacia la luz",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Bucea en la cueva"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "negro",
+      "art": "ink",
+      "voice": "negro · 17/25 Recto · Pisa el tinte negro",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Pisa el tinte negro"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "negro",
+      "art": "paper",
+      "voice": "negro · 17/25 Recto · Deja una huella",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Pisa el tinte negro"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "negro",
+      "art": "paper",
+      "voice": "negro · 17/25 Recto · Deja otra huella",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Pisa el tinte negro"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "caballo",
+      "art": "horse",
+      "voice": "caballo · 18/25 Recto · Salta al caballo",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Salta al caballo"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "caballo",
+      "art": "rail",
+      "voice": "caballo · 18/25 Recto · Salta la valla",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Salta al caballo"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "pájaro",
+      "art": "dove",
+      "voice": "pájaro · 19/25 Recto · Rescata al pájaro · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Rescata al pájaro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "pájaro",
+      "art": "nest",
+      "voice": "pájaro · 19/25 Recto · Salta al nido",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Rescata al pájaro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "flor",
+      "art": "leaves",
+      "voice": "flor · 20/25 Recto · Saca la semilla de flor · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Saca la semilla de flor · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "flor",
+      "art": "soil",
+      "voice": "flor · 20/25 Recto · Planta la semilla",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Saca la semilla de flor · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "flor",
+      "art": "flower",
+      "voice": "flor · 20/25 Recto · Salta a la flor",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Saca la semilla de flor · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "playa",
+      "art": "sand",
+      "voice": "★ +6 · playa · 21/25 Recto · Ve a la playa",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Ve a la playa"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "playa",
+      "art": "shell",
+      "voice": "★ +6 · playa · 21/25 Recto · Recoge la concha · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Ve a la playa"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "montaña",
+      "art": "snow",
+      "voice": "montaña · 22/25 Recto · Salta a la montaña",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Salta a la montaña"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "montaña",
+      "art": "mount",
+      "voice": "montaña · 22/25 Recto · Salta a la cima",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Salta a la montaña"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "el mosquito",
+      "art": "mosquito",
+      "voice": "el mosquito · 23/25 Recto · Salta para espantar el mosquito",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Salta para espantar el mosquito"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "el mosquito",
+      "art": "pool",
+      "voice": "el mosquito · 23/25 Recto · Bucea para escapar",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Salta para espantar el mosquito"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "tren",
+      "art": "whistle",
+      "voice": "tren · 24/25 Recto · Llama al tren · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Llama al tren · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "tren",
+      "art": "engine",
+      "voice": "tren · 24/25 Recto · Salta al tren",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Llama al tren · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "la bota",
+      "art": "boot",
+      "voice": "la bota · 25/25 Recto · Recoge la bota",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Recoge la bota"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "la bota",
+      "art": "mud",
+      "voice": "la bota · 25/25 Recto · Pisa el barro",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Recoge la bota"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Inclina la balsa hacia las banderas."
+    ],
+    [
+      0,
+      "es-ES",
+      "izquierda"
+    ],
+    [
+      0,
+      "es-ES",
+      "¡cuidado!"
+    ],
+    [
+      0,
+      "es-ES",
+      "Dale pan al segundo pato."
+    ],
+    [
+      0,
+      "es-ES",
+      "encima"
+    ],
+    [
+      0,
+      "es-ES",
+      "Recoge el pan"
+    ],
+    [
+      1,
+      "es-ES",
+      "Riega el árbol · Acción"
+    ],
+    [
+      2,
+      "es-ES",
+      "Guía a la oveja"
+    ],
+    [
+      3,
+      "es-ES",
+      "Salta a la vela de color blanco"
+    ],
+    [
+      4,
+      "es-ES",
+      "Saca la planta · Acción"
+    ],
+    [
+      5,
+      "es-ES",
+      "Salta por el queso"
+    ],
+    [
+      6,
+      "es-ES",
+      "Cruza el bosque"
+    ],
+    [
+      7,
+      "es-ES",
+      "Salta y di buenos días"
+    ],
+    [
+      8,
+      "es-ES",
+      "Di hasta luego · Acción"
+    ],
+    [
+      9,
+      "es-ES",
+      "Recoge pan para la mesa"
+    ],
+    [
+      10,
+      "es-ES",
+      "Abre la puerta · Acción"
+    ],
+    [
+      11,
+      "es-ES",
+      "Bucea por la cesta"
+    ],
+    [
+      12,
+      "es-ES",
+      "Salta por la fruta"
+    ],
+    [
+      13,
+      "es-ES",
+      "Toca el hielo"
+    ],
+    [
+      14,
+      "es-ES",
+      "Ve al sur por la S"
+    ],
+    [
+      15,
+      "es-ES",
+      "Bucea en la cueva"
+    ],
+    [
+      16,
+      "es-ES",
+      "Pisa el tinte negro"
+    ],
+    [
+      17,
+      "es-ES",
+      "Salta al caballo"
+    ],
+    [
+      18,
+      "es-ES",
+      "Rescata al pájaro · Acción"
+    ],
+    [
+      19,
+      "es-ES",
+      "Saca la semilla de flor · Acción"
+    ],
+    [
+      20,
+      "es-ES",
+      "Ve a la playa"
+    ],
+    [
+      21,
+      "es-ES",
+      "Salta a la montaña"
+    ],
+    [
+      22,
+      "es-ES",
+      "Salta para espantar el mosquito"
+    ],
+    [
+      23,
+      "es-ES",
+      "Llama al tren · Acción"
+    ],
+    [
+      24,
+      "es-ES",
+      "Recoge la bota"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 197
+}

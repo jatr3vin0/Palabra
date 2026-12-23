@@ -1,0 +1,10 @@
+P|Added visible lean to the 3D raft and kept a gate boost at least as fast as the central channel.
+C|Ramp launch, in-air steering to the lily pad and jump versus duck cues already worked. Tested the landing.
+P|Added visible log descent and a countdown that continues while stopped on the log.
+P|Added a solid rock bank with impact feedback opposite orilla. Retested repeated paddling.
+P|Added a surfacing shell. Closed shells now bounce on contact and open jaws punish contact.
+P|Removed free duck refills. Show flying crumbs and remaining bread. Empty inventory returns the player to the basket.
+P|Added a corriente indicator to distinguish fast center from slower coin banks.
+P|Added the visible time crate, freeze and relic countdown and explicit relic award under 36 seconds.
+P|Built a rising platform and water jets synchronized with the launch cycle. Tested waiting and reaching treasure.
+P|Replaced full-width fixed barriers with rotating logs advancing in alternating lanes.

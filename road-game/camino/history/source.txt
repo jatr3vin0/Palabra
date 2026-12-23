@@ -1,0 +1,1322 @@
+EL CAMINO  /  400 HISTORICAL UPGRADE SUGGESTIONS
+Original proposals grouped by game. Implementation status is tracked separately.
+
+01 · El Campo del Evangelista
+Reference · Crash 2 Turtle Woods
+
+1. Spin attack with cooldown
+   spin breaks crates and deflects thrown stones; spinning a sign reading gira charges a double-spin that clears a whole crate row.
+
+2. Flip-and-bounce enemies
+   stomp marsh tortoises to flip them, bounce off shells for height; a shell marked alto bounces twice as high to a rooftop shortcut.
+
+3. Crate types with rules
+   normal, bounce, TNT-style explota crates with 3-second fuse, and iron crates only a belly-flop breaks — reading the label tells you how to touch it.
+
+4. Belly-flop ground pound
+   mid-air flop smashes cracked roofs and stacked crates; flopping a duro slab opens the hidden well instead of a menu prompt.
+
+5. Hidden pit secret route
+   falling into an unmarked well drops to a side-scrolling bonus tunnel; exit sign salida vs decoy entrada decides which pipe returns you ahead or behind.
+
+6. Dye as timed state
+   red dye fades in 20 seconds; laundry lines are checkpoints that refresh it only if you duck under the line labeled rojo, forcing route planning.
+
+7. Checkpoint crates
+   breaking a punto crate sets respawn; dying loses unbanked coins, so pushing past a checkpoint is a risk/reward call.
+
+8. Gem for no-death + all crates
+   clear with every crate broken for a gem; a counter sign faltan tres (three left) teaches numbers under pressure.
+
+9. Chase pressure segment
+   a rolling hay cart pursues the last third; signs ¡corre! / ¡salta! flash before gaps so reading speed is survival.
+
+10. Slide + slide-jump momentum
+   sliding downhill builds speed, slide-jumping clears long roof gaps; rápido ramps give boost, lento mud strips kill momentum.
+
+02 · El Pantano del Desánimo
+Reference · Crash 2 Hang Eight
+
+1. Rideable raft steering
+   stand on a raft you steer left/right with lean; leaning into izquierda/derecha gates keeps you in the fast channel.
+
+2. Ramp jumps with air control
+   hitting ramps launches you; mid-air tilt lands you on lily pads, and a mid-air sign salta vs agáchate decides jump or duck under branches.
+
+3. Sinking log timers
+   logs sink in 2 seconds, faster ones labeled rápido; hesitating is death, so word recognition sets your pace.
+
+4. Whirlpool pull zones
+   whirlpools drag the raft sideways; paddling (mash) toward the bank signed orilla escapes, wrong bank is a rock wall.
+
+5. Mine-equivalent snapping turtles
+   turtles surface and snap on a rhythm; bouncing off a closed shell is safe, open mouth signed ¡cuidado! is not.
+
+6. Crumb trail economy
+   throwing pan crumbs distracts ducks that otherwise block the channel; crumbs are limited, refilled only at bread baskets.
+
+7. Current speed lanes
+   center current is fast with more hazards, edges slow with more coins; signs corriente mark entry so choosing speed is a readable decision.
+
+8. Time trial relic mode
+   finish under par for a relic; time crates −3 segundos freeze the clock, teaching numbers as pickups.
+
+9. Moving raft elevators
+   rafts rise/fall with swamp geysers; riding one up reaches a tesoro alcove, missing the cycle costs time, not a reset.
+
+10. Final log-jam gauntlet
+   logs roll toward you in lanes; ducking under a log signed debajo vs jumping one signed encima alternates every few seconds.
+
+03 · La Aldea de la Moralidad
+Reference · SMB2 World 1-3
+
+1. Pick up and throw anything
+   pots, barrels, enemies; throwing a pesado barrel breaks cracked oven doors, a ligero pot only stuns.
+
+2. Carry weight slows you
+   carrying a full agua bucket cuts jump height; setting it down to fight, then retrieving it, is the loop.
+
+3. Phanto-style pursuer
+   taking the market key wakes a masked guard who chases until you unlock; dropping the key pauses him — risk management, not a quiz.
+
+4. Charged super jump
+   crouch-charge launches to rooftops; a sign carga over a chimney marks where the charge is required.
+
+5. Sub-space potion doors
+   throwing a potion opens a flipped mirror market where coins/hearts hide; espejo doors only exist in mirror side, teaching spatial memory.
+
+6. Diggable ash piles
+   dig through oven ash to find buried llaves; digging too deep drops you into a cellar enemy room.
+
+7. Enemy stacking
+   stand on enemies and ride them across market stalls; a vendor shouting ¡fuera! shakes you off on a timer.
+
+8. Fire spread system
+   the fire spreads stall to stall every 15 seconds; dousing order matters and fuego signs show which stall ignites next.
+
+9. Warp jar shortcut
+   a hidden jar in a chimney warps past the market if entered carrying pan; empty-handed it just loops you back.
+
+10. Birdo-style gatekeeper
+   a gatekeeper spits eggs/fireballs you catch and throw back; egg color + shout huevo/fuego tells you catchable vs dodge.
+
+04 · El Monte Sinaí
+Reference · SMB2 World 3-1
+
+1. Falling rock lanes
+   rocks tumble down marked chutes; a rumble + sign ¡cae! gives 1 second to move to a recess.
+
+2. Chain climbing with swing
+   chains sway; releasing at swing peak throws you to ledges, signs balancea mark swing chains vs static ones.
+
+3. Elevator counterweights
+   standing on one platform raises the other; carrying plato (heavy) vs empty changes which side wins.
+
+4. Stamina for charged jumps
+   charge jump drains a meter refilled at rest ledges descansa; chaining charges up the cliff is a resource decision.
+
+5. Wind gust bands
+   altitude bands push you sideways; flags labeled viento show direction/strength before you jump.
+
+6. Soup spill meter
+   carrying filled plato spills on hard landings; soft-landing (hold down) preserves soup for a better reward.
+
+7. Launch trajectory skill
+   plate launch uses angle/power you set while rocks fall — aiming under pressure, wagon moves, miss costs a refill trip down.
+
+8. Collapsing handholds
+   crumbling grips break after 1.5s, solid ones signed firme; reading grip type while climbing is the skill.
+
+9. Checkpoint shrines
+   lighting a shrine sets respawn but costs coins; skipping it for a no-checkpoint bonus is risk/reward.
+
+10. Descent shortcut
+   after summit, a scree slide down with steering and jump gaps; signs frena mark braking zones before drops.
+
+05 · La Puerta Estrecha
+Reference · Crash 2 The Pits
+
+1. True two-route structure
+   left pit = combat route, right pit = platform route, both rejoin; signs lucha vs salta let players choose their strength.
+
+2. Armored armadillo enemies
+   roll toward you; spin only works when they unroll, timing window shown by a ¡ahora! flash.
+
+3. Nitro hedge thorns
+   touching thorn crates explodes after a hiss; reading peligro vs safe seguro crates at speed is the test.
+
+4. Narrow gate squeeze
+   the narrow door only fits without your burden pack; dropping/collecting pack changes jump and width — estrecha literally mechanics.
+
+5. Musical note platforms
+   striking notes in pitch order builds a bridge; violín passage plays a 3-note sequence you repeat by jumping, memory under no timer.
+
+6. Shortcut risk path
+   a collapsing hedge bridge skips a third of level but one fall = death; sign atajo marks it honestly.
+
+7. Enemy generators
+   hedge burrows spawn moles until plugged with a rock; tapa signs mark pluggable holes.
+
+8. Timed gate race
+   gate closes in 90s, time crates extend it; prisa zones double closing speed.
+
+9. Gem path backtrack
+   gem route requires entering a pit from the far side, teaching level knowledge on replay.
+
+10. Boss-lite gatekeeper duel
+   dodge/spin duel at gate; he shouts izquierda/derecha feints — sometimes lying, so watch his feet, not just words.
+
+06 · La Casa del Intérprete
+Reference · SMB2 World 3-3
+
+1. Rideable bird/platforms between floors
+   moving platforms on tracks; switching track at junctions labeled sube/baja routes you.
+
+2. Bob-omb fuse carrying
+   light bombs, carry to cracked walls, throw before fuse ends; sign mecha length shows fuse time in words corta/larga.
+
+3. Elevator room puzzle
+   elevators only move when you stand on pressure plate peso; leaving a crate on it frees you to ride.
+
+4. Locked door key economy
+   3 keys, 4 doors, one optional treasure; choosing which door tesoro vs salida spends a key is strategy.
+
+5. Falling ceiling rooms
+   ceiling lowers in celda basement; freeing musician requires holding a lever aguanta while he escapes.
+
+6. Mirror room orientation
+   one room flips controls left/right with sign al revés; short, signposted, teaches adaptation.
+
+7. Enemy room ambushes
+   entering certain rooms locks doors until cleared; wave count sign quedan dos counts down in Spanish.
+
+8. Secret wall passages
+   cracked walls hinted by draft particles; bombing one finds secreto heart, bombing wrong wall wastes bomb.
+
+9. Vertical shaft drop with air control
+   long fall dodging beams; collecting coins in a line signed sigue rewards steering skill.
+
+10. Interpreter boss-lite
+   he throws picture cards; catching the card matching his spoken word stuns him, wrong catch spawns enemy — action never stops.
+
+07 · La Sala del Polvo
+Reference · SMB2 World 1-1
+
+1. Pluckable floor tufts
+   pull turnips/tools from dust piles; tuft color hints contents, sign tira teaches pull timing (hold vs tap).
+
+2. Dust cloud visibility
+   dust vents periodically white-out the room; memorizing layout and following floor signs izquierda during white-out is the skill.
+
+3. Sneeze meter
+   staying in dust builds sneeze that launches you backward; fresh-air vents aire reset it, forcing movement.
+
+4. Barrel rolling physics
+   push barrels that roll and crush enemies/block vents; barrel labeled lleno is heavy/slow, vacío light/fast.
+
+5. Beam balancing
+   narrow beams over dust pits; wind from vents pushes you, crouching agáchate stabilizes.
+
+6. Candle lighting chain
+   vela must be lit from a brazier and carried without running (flame dies if you sprint); walking pace is a mechanic.
+
+7. Dust devil enemies
+   spinning dust devils chase; throwing a agua pot disperses them temporarily.
+
+8. Hidden floor switches under dust
+   sweeping (spin) reveals switches; sign barre marks sweepable piles vs solid floor.
+
+9. Elevated coin trails
+   bounce on barrels/enemies to reach beams; coin arcs spell direction words as you collect.
+
+10. Timed escape
+   after lighting vela, dust ignites slowly and room fills with smoke; exit route reuses beams in reverse under time pressure.
+
+08 · El Cuarto de Pasión y Paciencia
+Reference · SMB3 Giant Land 4-6
+
+1. Size-switch doors
+   doors toggle Peregrino giant/tiny; giant smashes blocks but can't fit gaps, tiny fits but can't push — sign grande/pequeño over each door.
+
+2. Carrying painting blocks view
+   cuadro covers half screen while carried; setting it down to scout is a real decision.
+
+3. Patience room timer
+   one room only opens if you stand still 5 seconds while enemies patrol; moving resets — paciencia as literal mechanic.
+
+4. Passion room rush
+   opposite room floods with fire unless you keep moving; pasión = never stop, contrasting previous room.
+
+5. Giant enemy stomp timing
+   giant foes take 3 stomps, shrink after each; counting stomps aloud in Spanish uno, dos, tres on HUD.
+
+6. Tiny passage maze
+   tiny form navigates wall cavities with patrolling mice; signs cuidado mark mouse holes.
+
+7. Weight plates by size
+   giant form holds heavy plates, tiny form needs crates; same puzzle solved two ways.
+
+8. Door cooldown
+   size doors lock for 10s after use, preventing spam; planning order matters.
+
+9. Painting placement precision
+   hang cuadro straight using tilt controls; crooked = falls and enemies respawn.
+
+10. Two-room simultaneous switch
+   hitting switch in one room changes other room's size state; sign otro cuarto teaches remote cause/effect.
+
+09 · El Fuego tras el Muro
+Reference · Crash 2 Sewer or Later
+
+1. Rolling fire barrel lanes
+   barrels roll down corridors; alcoves signed refugio are safe, rhythm is move-hide-move.
+
+2. Valve turning under fire
+   hold valve to shut jet while jets sweep; releasing early restarts pressure — commitment mechanic.
+
+3. Ice chamber melt timer
+   ice block shield melts near fire; carrying hielo through jets is a timed escort of your own protection.
+
+4. Numbered block sequence
+   hit blocks dieciocho etc. in spoken order to open wall; wrong block spawns fire enemy, sequence continues.
+
+5. Fan/wind tunnels
+   fans push you toward jets; crouching or grabbing grates agárrate resists.
+
+6. Water valve flooding
+   opening agua valve floods low corridor extinguishing floor fire but raising eel-equivalent steam hazards.
+
+7. Heat meter
+   proximity to fire builds heat; cooling pools frío reset it, routing through pools is planning.
+
+8. Explosive barrel chain
+   shooting/spinning explota barrels clears enemy groups but can chain into you.
+
+9. Dark sewer section
+   only jet flames light the path; timing movement to flame bursts is visibility gameplay.
+
+10. Escape flood of fire
+   final corridor fire wall advances; valve shortcuts atajo vs coin detours under pursuit.
+
+10 · El Baño del Jardín
+Reference · SMB3 Water Land 3-1
+
+1. Air meter with bubble vents
+   diving drains air, bubble vents burbujas refill; deeper treasure = longer dive risk.
+
+2. Predator fish chase
+   giant fish lunges at surface; staying deep or under lily pads debajo avoids it, surfacing is timed.
+
+3. Swim stroke physics
+   tap rhythm = speed, holding = sink; sign nada tutorializes stroke timing in first pool.
+
+4. Current channels
+   underwater currents push through gates; swimming against corriente drains air faster.
+
+5. Water level switches
+   raising/lowering water opens high/low routes; signs sube el agua / baja el agua are the controls you must read.
+
+6. Diving for droplet with weight
+   carrying droplet gota makes you sink faster; dropping it to surface for air, then re-diving, is the loop.
+
+7. Underwater enemy shells
+   stomp-equivalent spin flips turtles underwater for bounce to surface.
+
+8. Rain collection
+   llueve segment — catch raindrops in bucket on surface while fish lunges; positioning under clouds nube matters.
+
+9. Frog-suit equivalent
+   rana suit improves swim speed/control but worsens land jump; choosing to keep/remove it per section.
+
+10. Drawbridge timing exit
+   exit bridge opens/closes on cycle; missed cycle means another lap with faster fish.
+
+11 · El Cuarto del Hombre del Rastrillo
+Reference · Crash 2: Sewer or Later
+
+1. Rake-tooth metronome
+   Teeth sweep in a fixed 4-beat pattern with a creak on beat 3; signs flash ¡ahora! on the safe beat, so reading the word is the timing cue.
+
+2. Grease slicks
+   Dirty axle drips sucio slicks that make Peregrino slide; washing it (limpio) stops new slicks, so the word visibly changes floor friction.
+
+3. Counterweight balancing
+   Platforms tilt based on where Peregrino stands plus crate weight; a hanging sign reads izquierda/derecha toward the heavy side, teaching direction through physics.
+
+4. Valve pressure
+   Turning a valve builds steam that lifts a platform, but over-turning bursts a pipe; a gauge labeled poco/mucho makes quantity words the risk control.
+
+5. Statue as shield
+   The repositioned statue blocks rake teeth in its shadow lane; pushing it to the detrás (behind) marker creates a safe pocket, teaching prepositions by placement.
+
+6. Chain-pull stops
+   Pulling a chain pauses machinery for 3 seconds counted aloud tres, dos, uno; the countdown is the window to cross, not a quiz.
+
+7. Mud weight
+   Stepping in mud slows jumps until Peregrino crosses a water trough; the pesado/ligero (heavy/light) state is felt in jump height.
+
+8. Two-gear choice
+   A fast gear (rápido) opens a shortcut with faster teeth, a slow gear (lento) opens the safe long route; speed words become route selection.
+
+9. Falling tools
+   Wrenches drop from above with a shadow telegraph; catching one repairs a broken lever, dodging wrong falling junk costs a heart.
+
+10. Escape crank
+   Final exit needs cranking while teeth close in; each full crank rotation shouts a number word, and stopping early lets the gate slam, creating pressure without a reset.
+
+12 · El Camino del Muro de la Salvación
+Reference · Crash 3: Orient Express
+
+1. Roller lanes
+   Rollers occupy lanes on the wall top; lane signs izquierda/centro/derecha flash one second before a roller commits, making reading a dodge input.
+
+2. Crumbling edge
+   Wall edges crack under Peregrino's feet with ¡cuidado! carved in the stone; lingering breaks the tile, forcing forward momentum.
+
+3. Recess timing
+   Safe recesses are alcoves that close on a timer; entering the one marked seguro vs peligro is a split-second word read under pressure.
+
+4. Roller redirect lever
+   Instead of hitting a numbered block, Peregrino spin-jumps a switch that sends the roller down a chute; the chute sign abajo confirms where it will go.
+
+5. Wind gusts
+   Gusts push Peregrino sideways with flags snapping viento; crouching reduces push, teaching the word through body control.
+
+6. Broken span jumps
+   Gaps require running jumps; distance signs cerca/lejos (near/far) tell whether a normal jump or charged jump is needed.
+
+7. Rolling barrel chain
+   One roller knocks barrels loose behind Peregrino, creating a chase; grabbing a cuerda (rope) lets him swing over the next gap instead of outrunning.
+
+8. Narrow beam balance
+   On beams, left/right taps correct lean; a tilting sign equilibrio wobbles with him, and overcorrecting drops him to a lower ledge, not death.
+
+9. Gate counter
+   Three portcullises drop in sequence counted uno, dos, tres by a bell; passing under on the wrong count bounces Peregrino back.
+
+10. Final sprint
+   Wall collapses behind him tile by tile while signs shout ¡corre!; speed itself is the lesson, and stumbling costs distance, not a reset.
+
+13 · La Cruz
+Reference · SMB3 Grass Land 1-1
+
+1. Burden physics
+   With the burden, Peregrino runs slower, jumps lower, and slides longer; signs pesado mark slopes he cannot climb until it falls.
+
+2. Stomp with weight
+   Stomping enemies with the burden cracks the ground and can break weak floors to secrets; after the Cross he is too ligero to break them, so route choice changes.
+
+3. Uphill struggle
+   The approach is a long hill where momentum matters; stopping makes him slide back slowly, so sube (climb) is effort, not instruction text.
+
+4. Waiting under pressure
+   At the Cross, espera means staying in the light circle while wind and rolling stones try to push him out; stillness becomes active defense.
+
+5. Burden roll-away
+   The fallen burden rolls downhill and Peregrino must dodge it once; the word carga is learned as the thing that nearly hits him.
+
+6. New movement unlock
+   Afterward he gains a higher jump and can reach previously visible ledges; backtracking 20 meters with libre (free) signs shows transformation through controls.
+
+7. ? block equivalent
+   Stone markers stamped gracia release hearts only after the burden falls; before, hitting them does nothing, teaching sequence.
+
+8. Enemy behavior flip
+   Enemies that chased the burdened Peregrino flee from the unburdened one; stomping them now launches him higher, rewarding aggression.
+
+9. Slope slide
+   The descent is a slide section where steering left/right collects coins in lines; signs izquierda/derecha are steering cues at speed.
+
+10. Gate of light timer
+   The exit light narrows slowly; arriving with hearts remaining converts them to score, so careful play before the Cross still matters after it.
+
+14 · La Hondonada de los Tres Durmientes
+Reference · SMB2 World 3-1
+
+1. Anchor swing physics
+   Grapple points swing Peregrino like a pendulum; releasing early/late changes distance, and signs suelta (let go) mark ideal release zones.
+
+2. Sleepers as platforms
+   The three sleepers' bellies rise and fall with breathing; bouncing on the inhale gives height, with respira puffed as visible breath.
+
+3. Wake meter
+   Loud actions (stomping, dropping crates) fill a ruido meter; if a sleeper wakes, he rolls over and blocks the path for 10 seconds.
+
+4. Quiet routes
+   Grass patches muffle footsteps (silencio) while gravel is loud; route choice is stealth gameplay, not a word test.
+
+5. Suspended crate pulley
+   Riding a crate down raises a counter-crate with a key; signs sube/baja on each crate show which way each moves.
+
+6. Underground current
+   A stream pushes Peregrino while swimming between anchors; grabbing raíz (root) handholds stops the drift.
+
+7. Falling acorn telegraphs
+   Acorns drop with shadows; catching one gives a throw item, getting hit bounces Peregrino down a level.
+
+8. Chain climb stamina
+   Long chains drain grip shown as a shrinking fuerza bar; resting on ledges refills it, pacing the climb.
+
+9. Flag wind read
+   The elevated flag flutters toward the safe anchor; following viento direction is navigation, not decoration.
+
+10. Sleeper snore gusts
+   Snores periodically blow Peregrino sideways in the shaft; timing grapple shots between snores, cued by ronca sound bubbles, is the final challenge.
+
+15 · La Colina Dificultad
+Reference · SMB3 Sky Land Spiral Tower
+
+1. Falling as cost
+   Missing a jump drops Peregrino to a lower loop, not death; signs otra vez (again) mark retry loops, keeping tension without reset.
+
+2. Rock channel dodging
+   Rocks roll down spiral channels in lanes; alcoves marked refugio are safe, and rock speed increases each loop.
+
+3. Chimney wall-jumps
+   Inside the chimney, alternating wall-jumps climb; soot patches labeled resbala (slippery) cannot be gripped, forcing route planning.
+
+4. Spring strength choice
+   Springs compress based on fall height; signs suave/fuerte indicate soft vs strong springs, and overshooting hits a ceiling hazard.
+
+5. Cliff railway switches
+   The rail cart switches tracks at junctions; signs izquierda/derecha must be read early because the cart cannot stop.
+
+6. Wind at altitude
+   Higher loops have stronger wind pushing jumps; flags and the word viento scale with height, teaching intensity.
+
+7. Two-path spiral
+   Inner spiral is shorter with more rocks, outer is longer with hearts; signs corto/largo make the tradeoff readable.
+
+8. Crumble ledges
+   Ledges crack after 1 second with ¡rápido! etched; hesitation drops Peregrino a loop.
+
+9. Boulder pushback
+   A boulder periodically rolls down the main path; ducking in a cueva (cave) niche or jumping it are both viable, player choice.
+
+10. Summit bell
+   Reaching the top rings a bell that opens a slide shortcut down for collectibles; the descent is a fast steering section, rewarding the climb.
+
+16 · El Cenador de la Colina
+Reference · SMB2 World 7-1
+
+1. Collapse sequencing
+   Walkway planks fall in a pattern after being stepped on; signs primero/segundo hint safe order without stopping play.
+
+2. Stone sinking timers
+   Each of the four stones sinks at a different speed; the word hunde (sinks) appears with bubbles as warning.
+
+3. Bench as checkpoint risk
+   The resting bench restores a heart but respawns enemies; choosing descansa vs pushing on is a real decision.
+
+4. Bird gusts
+   Birds fly through and flap gusts that push jumps; their cry ¡viento! precedes the push by a beat.
+
+5. Vine sway
+   Hanging vines sway with momentum; grabbing at peak swing reaches farther, and signs balancea mark swing zones.
+
+6. Falling plank platforms
+   Fallen planks become floating platforms below, creating a lower recovery route instead of death.
+
+7. Coin arc guidance
+   Coin arcs trace the safe jump trajectory; collecting a full arc grants estrella brief invincibility.
+
+8. Two-level crossing
+   Upper route is fast with collapses, lower route is slow with enemies; signs arriba/abajo at the fork make the choice legible.
+
+9. Rain slick
+   A brief rain shower makes stones slippery; a lluvia cloud telegraphs it, and crouching prevents sliding off.
+
+10. Final leap of faith
+   Last gap is too wide without a running start; a sign ¡corre y salta! is the literal instruction the player performs.
+
+17 · El Paso del Gigante Maul
+Reference · SMB3 Bowser's Castle
+
+1. Shockwave jump timing
+   Ground shockwaves travel in rings; jumping the ring is the dodge, and Maul's stomp is telegraphed by ¡pisa! dust.
+
+2. Bell as distraction
+   Ringing bells at different pitches draws Maul's attention to that side; signs escucha over the bell he is currently facing show where he will strike.
+
+3. Latch under pressure
+   The latch needs three pulls, each pull makes Maul faster; numbers uno, dos, tres count progress while he closes in.
+
+4. Falling debris shadows
+   Ceiling rocks fall with shadows; standing under a peligro sign zone is safe only between falls.
+
+5. Giant hand sweep
+   Maul sweeps an arm across the arena; ducking in a trench marked abajo avoids it, jumping into it costs a heart.
+
+6. Key carry slowdown
+   Carrying the big key slows Peregrino and disables double jump; pesado is felt, and dropping it to fight is an option.
+
+7. Cracked floor traps
+   Maul's stomps crack floor tiles; cracked tiles labeled frágil break on second stomp, opening lava pits that also hurt Maul if he steps there.
+
+8. Bell combo
+   Ringing two bells in sequence stuns Maul for a latch pull; order signs primero/segundo teach sequence through action.
+
+9. Roar pushback
+   Maul's roar pushes Peregrino toward the edge; holding a columna (pillar) anchors him, teaching the noun by use.
+
+10. Escape chase
+   After the key, Maul chases through a collapsing corridor; signs ¡huye! and closing gates make the exit a sprint, not a cutscene.
+
+18 · El Paso de los Leones Encadenados
+Reference · Crash 2: Crash Dash
+
+1. Chain radius reads
+   Each lion's chain length is drawn as a scratched arc on the ground; signs cerca/lejos mark inside vs outside strike range.
+
+2. Lunge baiting
+   Stepping into range triggers a lunge that leaves the lion tangled briefly; baiting it on purpose is the skill, cued by ¡ataca! growl.
+
+3. Chain tangle routes
+   Baiting two lions to cross chains tangles them longer, opening a shortcut; the word enredo appears when it works.
+
+4. Meat distraction
+   Throwing carne found in crates draws a lion to one side for 5 seconds; carrying meat slows Peregrino, creating tradeoff.
+
+5. Roar startle
+   Periodic roars make Peregrino flinch unless crouched; rugido sound waves show the timing window.
+
+6. Injured traveler carry
+   Instead of hold-to-heal, Peregrino carries the injured traveler, losing jump height; setting him down in seguro zones to fight is the decision.
+
+7. Paw swipe arcs
+   Swipe attacks cover a lane; lane signs izquierda/derecha flash where the paw will land.
+
+8. Chain break escalation
+   One lion's chain snaps halfway, turning the rest into a chase; signs flip to ¡corre! and the pace changes completely.
+
+9. Dust cloud cover
+   Kicking up dust (polvo) blinds lions briefly but also hides ground hazards from the player.
+
+10. Gate slam finish
+   Exit gate lowers slowly; lions lunging at the gate can jam it open longer if baited correctly, rewarding mastery.
+
+19 · El Palacio Hermoso
+Reference · SMB3 Sky Land Spiral Tower
+
+1. Elevator counterweights
+   Cabins move opposite each other; riding one up sends the other down with enemies, signs sube/baja on each cabin.
+
+2. Mechanical stop timing
+   Stops must be hit to pause a cabin at a floor; missing means riding past and looping, with floor numbers in Spanish primero, segundo, tercero.
+
+3. Heart as fragile cargo
+   Carrying the corazón means one hit drops it and it bounces; recovering it before it falls off the tower is the challenge.
+
+4. Tower transfer jumps
+   Between towers, wind bridges and moving platforms require timed leaps; signs cruza mark transfer points.
+
+5. Clinic queue
+   The upper clinic only opens when a bell rings; arriving early means defending the heart from birds that try to steal it, cued by ¡cuidado!
+
+6. Armor room choice
+   A side room offers armor that slows movement; signs protección vs velocidad frame the tradeoff before a hazard floor.
+
+7. Falling chandelier
+   Chandeliers drop with chain-creak telegraphs; their shadows and the word ¡cae! warn where.
+
+8. Staircase shortcuts
+   Spiral stairs inside are safe but slow, exterior platforms fast but windy; dentro/fuera signs mark the choice each floor.
+
+9. Key keeper patrol
+   A guard patrols with the clinic key; following his route signs patrulla and slipping behind him is stealth timing.
+
+10. Dawn timer
+   Sun rises during the climb; reaching the clinic before full light grants an extra heart, with sky signs amanecer tracking progress.
+
+20 · El Valle de la Humillación
+Reference · SMB3 Bowser's Castle (Apolión boss)
+
+1. Seal as shield state
+   Each seal changes Apolión's attack type — fire, ice, wind — announced by its word fuego/hielo/viento so reading predicts the pattern.
+
+2. Leg injury movement
+   Peregrino's injured pierna makes one direction slower; favoring the strong leg is movement strategy until treated.
+
+3. Treatment under fire
+   Healing requires standing in a light circle while dodging; leaving pauses progress, so cura is risk management, not holding a button safely.
+
+4. Dart telegraphs
+   Apolión's darts are preceded by a hiss and ¡dardo! glint; blocking with a shield or dodging are both answers.
+
+5. Arena terrain shift
+   Each seal phase reshapes the floor — lava cracks, ice slick, wind gusts — matching its word, so vocabulary equals terrain.
+
+6. Counterattack window
+   After a combo, Apolión kneels with ¡ahora! over his seal; striking then breaks it, striking early bounces off.
+
+7. Minion summons
+   Small enemies carry hearts but also block shots; choosing to farm hearts vs focus the boss is a live decision marked ayuda.
+
+8. Seal order choice
+   Player chooses which seal to break first by attacking that side; order changes phase difficulty, signs elige (choose) frame it.
+
+9. Low-health enrage
+   Below half health Apolión speeds up and combos lengthen; his shout ¡furia! signals the shift.
+
+10. Victory descent
+   After the fight, the valley exit is a controlled slide collecting coins; victoria banners and steering make the reward playable.
+
+21 · El Valle de Sombra de Muerte
+Reference · Crash 3: Bone Yard
+
+1. Lamp radius as speed control
+   Peregrino's lamp reveals ground 3 tiles ahead; running shrinks the lit radius, walking widens it. Signs rápido/lento appear on safe stones, so choosing speed is choosing how much warning you get before a pit.
+
+2. Flood surge telegraphs
+   Every 20 seconds the flood roars and a banner flashes ¡viene el agua! 2 seconds before a surge fills the lowest lane, forcing an immediate jump to high ground instead of a scripted escape.
+
+3. Paciente as a timing gate, not idle waiting
+   Under the tree, debris falls in a rhythm; you must stay still through espera… espera… ¡ahora! and move only on ahora, or falling branches knock you into the flood lane.
+
+4. Backward-camera lane memory
+   Obstacles are announced by Spanish direction shouts from ahead — ¡izquierda! ¡derecha! ¡centro! — half a second before they enter view, turning listening into steering.
+
+5. Tar/mud slow zones
+   Dark mud patches grab your feet; mashing jump frees you but splashes lamp oil, dimming light. A dry path marked seco is longer but keeps full visibility — a real route tradeoff.
+
+6. Companion pace pressure
+   A slower traveler runs beside you; if you outrun him by a screen he panics and slows, if you stay near and tap ven at markers he keeps pace and drops oil refills.
+
+7. Cracked-bridge weight limit
+   Bridges show uno or dos — cross alone or wait for companion; crossing together on uno collapses it mid-span and costs a life, teaching numbers through load, not flashcards.
+
+8. Echo-location pings
+   Pressing shout emits ¿dónde? and safe stones briefly glow in sequence; each ping attracts shadow bats, so information costs danger.
+
+9. Near-miss score multiplier
+   Grazing a flood wave, falling rock, or pit edge without damage builds cerca ×2, ×3…; taking the safe center lane resets the multiplier, rewarding brave lines.
+
+10. Final climb with rising water timer
+   The exit slope floods from below at increasing speed; handholds are labeled mano izquierda/derecha and only the called handhold is solid for the next grab, making body words the climbing controls.
+
+22 · La Cueva a la Salida del Valle
+Reference · SMB2 World 3-2
+
+1. Carry-or-climb tradeoff
+   Peregrino can carry one rock/key/torch at a time and cannot climb vines while carrying; signs lleva vs sube at forks force dropping, climbing, then retrieving from another route.
+
+2. Charged super-jump shafts
+   Crouch-charge jumps reach high ledges; overshooting hits stalactites. Height markers alto/muy alto show charge tiers, so judging charge is judging the word.
+
+3. Enemy-as-platform riding
+   Cave beetles patrol pits; standing on one carries you across, but it shakes after 3 seconds with ¡se mueve! warning, forcing a timed dismount.
+
+4. Throw arc with weight classes
+   Light stones (ligero) fly far and crack thin walls; heavy stones (pesado) drop fast and smash thick walls but slow movement. Lanzó is learned by choosing the right throw, not copying one.
+
+5. Falling-debris sound cues
+   Pebbles fall before a cave-in, with dust and a shout ¡arriba!; looking/moving up-route vs ducking into alcoves becomes a reaction choice.
+
+6. One-way drop commitment
+   Several shafts are one-way falls with a sign sin regreso; dropping commits you to a harder lower route with better treasure, while the upper route is safer and slower.
+
+7. Torch oxygen pockets
+   Deep rooms dim over time; air vents labeled aire restore light when you stand in them, but vents also push you upward, complicating precise jumps.
+
+8. Key-carrier Phanto pressure
+   Picking up the exit key wakes a cave guardian that chases only while you hold it; dropping the key (suelta) makes it sleep, enabling bait-and-switch routing around locked doors.
+
+9. Cracked-floor sound tiles
+   Floors labeled duro hold, frágil crack after one step; running across fragile tiles is safe, standing is not — speed becomes the solution.
+
+10. Exit-door counterweight
+   The exit door opens only while a stone sits on a plate; you must throw/roll a stone onto la placa from a ledge, then sprint through before it rolls off, combining aim + timer.
+
+23 · La Posada de Gayo
+Reference · SMB2 World 7-2
+
+1. Tray-carrying balance
+   Carry a tray of cups across tables; running/jumping tilts it, walking steadies it. Orders call despacio on narrow beams, making speed itself the risk.
+
+2. Flour-sack stacking stairs
+   Push/stack sacks to reach shelves; sacks compress over time (se hunde) so stacked routes are temporary and must be used quickly.
+
+3. Guest traffic lanes
+   Guests walk fixed routes carrying soup; colliding spills it and costs score/time. Lane signs entrada/salida predict traffic direction before you cross.
+
+4. Shelf-reach charged jumps
+   High shelves need crouch-charged jumps from table tops; low shelves need normal jumps. Labels bajo/alto tell you which jump, and overshooting knocks items down.
+
+5. Ball as reusable tool
+   The gol ball can be kicked to hit switches, rolled under gates, or carried; each use changes its bounce, so one object serves traversal, combat, and scoring.
+
+6. Kitchen timer orders
+   Orders appear as pictures+words (pan, sopa, agua) with a countdown; delivering in order builds combo tips, delivering out of order still works but breaks the combo — no hard fail, only score pressure.
+
+7. Slippery spilled-soup zones
+   Spills make floors slide; throwing flour (harina) on a spill dries it. Creating/cleaning hazards becomes route management.
+
+8. Ladder congestion
+   Ladders are one-person wide; climbing while a guest descends forces one to wait on a landing marked espera, turning vertical movement into timing.
+
+9. Secret dumbwaiter shortcut
+   A dumbwaiter lifts Peregrino one floor but only when loaded with weight equal to a called number (tres panes), teaching counting by loading objects.
+
+10. Closing-time rush finale
+   Bells ring, guests speed up, lights dim floor by floor; you must finish deliveries and reach the door before the last floor goes dark, with ¡cerramos! as the timer warning.
+
+24 · La Feria de la Vanidad
+Reference · Crash 3: Future Frenzy
+
+1. Cycling gate stalls
+   Stall shutters open/close on timers like laser gates; signs abierto/cerrado flash before each change, so reading the word is timing your run.
+
+2. Crowd current lanes
+   Crowds flow left or right in lanes and push Peregrino; swimming against the current is slow, riding it is fast but carries you past exits. Lane banners con la gente / contra la gente make flow readable.
+
+3. Awning bounce vs tear
+   Awnings bounce you to rooftops, but each bounce weakens fabric; a second bounce on débil awnings tears through to the street, forcing varied routes.
+
+4. Cart traffic with bells
+   Vendor carts roll across intersections ringing bells; bell pitch + shout ¡carro! warns direction, and jumping on a cart roof rides it as a moving platform.
+
+5. Pickpocket chase
+   A thief steals your coin pouch and runs a loop through stalls; catching him requires shortcuts over awnings. He drops coins (monedas) as a trail, rewarding pursuit over wandering.
+
+6. Hoop throw under pressure
+   The lanza hoop moves on a Ferris-wheel arm; throwing while standing still is easy but the crowd pushes you, so you must time throw + position, not just aim.
+
+7. Price-tag platform choice
+   Stalls display barato/caro; cheap stalls have fragile roofs, expensive stalls have solid roofs but guards who chase you off. Route choice is vocabulary + risk.
+
+8. Optional gem-route alley
+   A narrow back alley marked difícil has tighter gates and no checkpoints but holds a big reward; entering is voluntary, exactly like Future Frenzy's gem path.
+
+9. Confetti blind moments
+   Confetti cannons burst and briefly obscure hazards; a warning ¡confeti! lets you stop on safe ground or memorize the next 2 seconds and run blind for bonus score.
+
+10. Closing parade finale
+   A parade marches toward camera filling lanes in formation; gaps open on drum beats called uno, dos, tres, and you weave through the formation to the exit.
+
+25 · El Tribunal de la Feria
+Reference · SMB3 Bowser's Castle
+
+1. Gavel shockwave jumps
+   The judge's gavel slams on a rhythm; shockwaves travel along the floor and must be jumped. He calls ¡orden! before each slam, turning the word into the jump cue.
+
+2. Scale-platform balancing
+   Two scale pans are platforms; standing on one lowers it and raises the other. Weights labeled pesado/ligero can be carried to tilt scales and reach high doors.
+
+3. Witness escort under fire
+   The honest witness follows slowly and stops when hazards activate; you must clear/pause hazards and call ven at safe points, or he retreats to the last bench.
+
+4. Evidence throw targets
+   Throw evidence bundles onto scale pans to tip the verdict meter; correct pan (culpable/inocente side called by the judge) advances the meter, wrong pan tips it back — aim under gavel pressure.
+
+5. Swinging pendulum benches
+   Benches swing over a pit; boarding at the low point is safe, boarding late throws you. Signs espera / ¡ahora! teach timing words in motion.
+
+6. Fire-bar courtroom pillars
+   Rotating fire bars sweep the floor; safe alcoves are marked seguro but only one alcove is safe per rotation phase, forcing repositioning.
+
+7. Two-traveler split rescue
+   Two travelers are caged on opposite scales; freeing one lowers the other toward spikes, so order and counterweights matter. Primero/segundo signs hint the safe sequence.
+
+8. False-witness decoys
+   Decoys shout directions (¡por aquí!) toward traps; the honest witness says la verdad and points correctly. Following shouts blindly costs lives — listening critically is the mechanic.
+
+9. Verdict timer with appeals
+   A verdict countdown runs; hitting appeal bells (apelación) adds time but spawns guards. Choosing time vs danger is a resource decision.
+
+10. Boss gavel arena
+   Final phase: the judge slams three patterns — floor wave, falling books, scale tilt — each announced by a word (suelo, libros, balanza); surviving all three and tipping the scale wins, mirroring Bowser stomping his own floor.
+
+26 · La Casa de Mnasón
+Reference · SMB3 Pipe Land 7-1
+
+1. Window/balcony warp network
+   Each window exits at a different balcony; shutters labeled dentro/fuera and floor numbers (primero, segundo, tercero) make the network learnable instead of random.
+
+2. Plant-guarded window timing
+   Vines/plants snap at windows on cycles; entering during cerrado phase bites you, entering on abierto is safe — Pipe Land Piranha timing in house form.
+
+3. Return-route unlocking
+   Balcony doors start locked from inside; reaching a room lets you unlatch (abre) its door, creating permanent shortcuts back — progression you can feel on the map.
+
+4. Carry medicine across routes
+   Curar requires carrying medicine with both hands: no climbing, slower jumps. Choosing the long safe stairs vs short balcony jumps while carrying is the challenge.
+
+5. Neighbor call direction system
+   Injured neighbors call ¡aquí! with distance words cerca/lejos; following volume/word changes navigates the maze without a minimap arrow.
+
+6. Laundry-line ziplines
+   Clotheslines connect balconies; riding one is fast but laundry obstacles must be ducked/jumped. Line signs rápido warn you cannot stop mid-line.
+
+7. Falling-object balconies
+   Pots fall from upper balconies with shadow warnings and a shout ¡cuidado, arriba!; standing under awnings is safe but slower.
+
+8. Key-and-latch chain
+   Each floor's key opens the next floor but locks the previous shortcut, forcing commitment; signs sin regreso mark points of no return before you turn the key.
+
+9. Guest-room stealth timing
+   Some rooms have sleeping guests; running wakes them and they block doors, walking (despacio) passes quietly. Speed choice changes route availability.
+
+10. Roof exit with wind gusts
+   Final roof crossing has wind that pushes toward edges; gust warnings viento precede pushes, and crouching (agáchate) anchors you at the cost of progress.
+
+27 · La Mina de Plata de Demas
+Reference · Crash 3: Hog Ride
+
+1. Wheelie/pump boost economy
+   Pumping the cart lever builds boost; boosting on straights gains places, boosting into curves derails. Track signs recto/curva tell you where boost is safe.
+
+2. Opponent carts with blocking
+   Rival carts swerve to block overtaking lanes; a shout ¡permiso! when you are alongside makes some yield, others speed up — reading rival color/word cues decides passes.
+
+3. Track-switch timing
+   Switches flip rails left/right; hitting a switch lever at speed changes your track. Signs izquierda/derecha appear before junctions, and late switches cause a spark-slowdown.
+
+4. Silver load weight tradeoff
+   Collecting silver (plata) adds score but makes the cart heavier: slower acceleration, stronger downhill speed, longer braking. Dropping silver (suelta) lightens you for climbs.
+
+5. Broken-rail jumps
+   Gaps require ramp speed; too slow falls, too fast overshoots into a wall. Speedometer zones labeled lento/bien/rápido teach speed words by feel.
+
+6. Tunnel height ducking
+   Low beams require ducking; warning signs ¡agáchate! appear with decreasing lead time as speed rises, tying reaction to vocabulary.
+
+7. Signal-light gates
+   Red/green mine signals (rojo/verde) gate shortcuts; running a red closes the shortcut and spawns a guard cart, waiting costs race position.
+
+8. Demas temptation detours
+   Glittering side tunnels labeled más plata are longer but rich; main track labeled salida is shorter. Futuro becomes a live decision: wealth now vs finish position.
+
+9. Cart damage and repair pits
+   Hitting walls damages wheels, causing wobble steering; repair sidings marked repara fix damage but cost places. Damage state words bien/roto show urgency.
+
+10. Final downhill photo-finish
+   Last stretch is a steep descent with no brakes except leaning; position at the finish determines reward tier, and a rival neck-and-neck forces one last boost-or-derail gamble.
+
+28 · El Pilar de Sal
+Reference · Crash 2: Cold Hard Crash
+
+1. Slide-stop precision pads
+   Salt flats have stopping pads marked para; overshooting slides into spikes, undershooting leaves you exposed. Braking distance grows with speed, teaching momentum control.
+
+2. Wind gust steering
+   Gusts push sideways with flags and a warning viento →; leaning into wind slows you, riding wind speeds you but ruins stopping precision.
+
+3. Cracked salt crust
+   Thin crust labeled frágil breaks if you stand still, holds if you keep moving; thick salt duro is safe to stop on. Route planning is reading crust words at speed.
+
+4. Block-pushing on ice
+   The fuerza block slides farther than intended; you must push, then run around to stop it before it crushes a switch or falls. Push strength words suave/fuerte control slide distance.
+
+5. Nitro salt crystals
+   Red crystals explode on contact and chain-react; spinning one is death, jumping over is safe. Crystal clusters guard shortcuts, making the fast line the dangerous line.
+
+6. Penguin-like salt crabs
+   Crabs slide toward you in straight lines; jumping on one flips it into a temporary platform, but it rights itself with a ¡se levanta! warning.
+
+7. Optional hard gem route
+   A narrow salt bridge marked difícil has no checkpoints and denser crystals; completing it earns the big reward, mirroring Cold Hard Crash's gem path.
+
+8. Melt/freeze state changes
+   Sun patches melt salt into slush that grips (agarra), shade refreezes it slick (resbala); alternating surfaces force constant speed adjustment.
+
+9. Checkpoint scarcity with lives economy
+   Checkpoints are far apart; collecting salt hearts (corazón) between them is risky detours. Death sends you back far enough to respect the level.
+
+10. Final pillar climb with crumbling holds
+   Climbing the pillar, handholds crumble after seconds; holds labeled seguro last, débil crumble fast, and wind gusts intensify with height.
+
+29 · El Río de Dios
+Reference · Crash 1: Upstream
+
+1. Hippo/leaf platform timing
+   Platforms submerge on cycles; signs sube/baja predict rising/sinking, and standing too long on a sinking leaf (se hunde) dumps you in the river.
+
+2. Current lanes
+   River lanes flow at different speeds/directions; falling in does not kill instantly but sweeps you downstream toward rocks. Lane arrows with rápido/lento make current readable before you jump.
+
+3. Fish jump arcs
+   Fish leap in fixed arcs between platforms; their splash warning ¡pez! precedes the leap, so crossing timing is listening + watching.
+
+4. Raft steering with poles
+   On raft sections, poling left/right (izquierda/derecha) steers, poling too hard spins the raft. Orchard islands are optional stops with fruit and risk.
+
+5. Firefly escort in wind
+   Guiding the firefly to the lamp, wind gusts blow it off course; standing upwind blocks wind. Direction words viento + arrows show where to position your body as a shield.
+
+6. Letter order under pressure
+   L-U-Z letters appear on platforms that sink; collecting out of order is allowed but resets the combo, collecting in order while platforms cycle is the skill.
+
+7. Waterfall drop commitment
+   One section drops down small falls; each drop is one-way (sin regreso) with a choice of left/right pools, one with treasure and fish, one safe and empty.
+
+8. Orchard fruit weight
+   Carrying fruit (fruta) makes jumps shorter; delivering fruit to islands scores, but crossing with a full load risks short jumps. Load words ligero/pesado show jump impact.
+
+9. Rain-swollen river phases
+   Rain bursts raise water and speed platforms; a warning ¡llueve! gives 3 seconds to reach high ground or ride it out on a raft.
+
+10. Final lamp lighting sequence
+   Lighting the lamp requires holding the firefly near it while fish leap at the light; defending position without falling in combines platforming + protection.
+
+30 · El Prado del Atajo
+Reference · Crash 1: Boulder Dash
+
+1. Greed crates in the chase path
+   Coin/fruit crates sit off the safe line; grabbing them slows you a half-step while the flood gains. Signs tesoro mark greed detours — Boulder Dash's core temptation.
+
+2. Shortcut that is truly shorter but harder
+   The meadow shortcut (atajo) cuts distance but has denser hazards; the long road (camino largo) is safer but the flood is faster there. Choice is live, not a cutscene.
+
+3. Toward-camera hazard warnings
+   Hazards enter view late; Spanish shouts warn type before sight: ¡hoyo! (pit), ¡carro! (wagon), ¡árbol! (tree), each demanding a different move — jump, jump higher, swerve.
+
+4. Mud slow patches vs stone path
+   Mud (lodo) slows running and lets flood close in; stone paths (piedra) are fast but narrow with drop edges. Surface reading at speed is the skill.
+
+5. Wagon jump with moving timing
+   The wagon rolls across the path; jumping early lands on its roof for a boost, jumping late hits its side. A driver shout ¡cuidado! marks its entry.
+
+6. Flood surge rhythm
+   Flood speed pulses: it falls back on uphills, surges on downhills. Banners sube/baja predict surge, letting you plan greed grabs on safe phases.
+
+7. Fallen-tree slide-under
+   Some obstacles require sliding under (agáchate) instead of jumping; jumping into branches costs speed. Obstacle silhouettes + word signs teach move selection.
+
+8. Companion rescue detour
+   A stranded traveler on a rock calls ¡ayuda!; detouring to grab him adds weight (slower) but earns a life at shelter. Ignoring him is faster and colder — a real tradeoff.
+
+9. Lightning strike lanes
+   Lightning strikes marked lanes after a flash and ¡rayo!; lanes are telegraphed by scorch marks, forcing lane changes without stopping.
+
+10. Shelter door final sprint
+   Shelter door closes slowly as flood arrives; final stretch has no hazards but pure speed — pumping run, dropping carried treasure (suelta) to sprint faster, choosing score vs survival at the door.
+
+31 · El Castillo de la Desesperación
+Reference · SMB2 Phanto key mechanic
+
+1. Key heat tiers
+   the longer you carry la llave de la promesa, the faster patrols move and the more doors slam; dropping it cools the meter but patrols converge on where you left it, so suelta (let go) and agarra (grab) become survival verbs.
+
+2. Guard vision cones
+   guards patrol with flashlight cones; crossing a cone while holding the key triggers pursuit, crossing empty-handed only draws a warning shout — ¡alto! means freeze behind cover until the cone passes.
+
+3. Noisy floors
+   cracked tiles creak and attract guards unless you walk slowly; signs reading silencio mark quiet carpet routes that are longer but safe, teaching the word by route choice.
+
+4. Decoy keys
+   fake keys labeled falsa can be thrown to pull patrols away; the real key is verdadera — reading the tag under pressure, while moving, is the skill.
+
+5. Cell-block shortcuts
+   freeing a prisoner with a side key opens a one-way chute back to the entrance; prisoners whisper directions — izquierda, derecha, arriba — that are only true if you freed them before the bell.
+
+6. Bell cycle
+   every 45 seconds a bell rings (la campana) and all guards rotate posts; planning your key run around the bell is the core loop, and antes/después de la campana appears on the HUD timer.
+
+7. Weight of despair
+   carrying the key disables your double jump and slows your run; dropping it restores speed, so escape sections alternate carry-slow / drop-sprint — pesado and ligero label the two states on screen.
+
+8. Cracked wall, new verb
+   replace throw-to-break with empuja: a loose wall section you push from behind while a patrol approaches, choosing push speed vs. noise — fast is loud, slow is safe.
+
+9. Dark cellar lantern
+   the basement is dark; your lantern radius shrinks while carrying the key, forcing you to memorize the route on a safe first pass — la linterna is a resource you refill at wall sconces.
+
+10. Escape chase finale
+   once the main gate opens, the castle floods with guards and you run a Crash-style behind-camera corridor, key in hand, choosing forks signed salida vs. celda at speed.
+
+32 · Los Montes Deleitables
+Reference · SMB3 Ice Land 6-1
+
+1. Sheep flock AI
+   sheep wander, bunch, and flee from your position; standing on the correct side moves them toward the pen — ven (come) and ve (go) buttons call or drive the flock, with opposite effects.
+
+2. Count them in
+   the pen counter announces numbers in Spanish as sheep enter — uno, dos, tres… — and the gate only locks at the exact count on the sign, so miscounting means reopening under time pressure.
+
+3. Ice-slide herding
+   on ice you cannot stop quickly, so you use your sliding body as a moving fence; resbala (slide) zones are marked, and braking patches of gravel labeled frena are scarce resources.
+
+4. Wolf pressure
+   a wolf circles the flock and snatches stragglers; ringing la campana scares it off but also scatters the sheep — a risk/reward button, not a cutscene.
+
+5. Lost lamb rescue
+   one lamb is stuck on a ledge; you carry it back (carga) but carrying disables herding calls, so you must park the flock in a side pen first.
+
+6. Gate timing
+   the pen gate swings shut on a timer after opening; abre/cierra levers on both sides force a run-around loop while sheep try to slip out.
+
+7. Snowball blocks
+   rolling snowballs grow and can plug gaps in the fence; pushing one (empuja la bola) while sheep push back from inside is a physics tug-of-war.
+
+8. Shepherd dog whistle
+   a dog you direct with two whistle commands — aquí (here) and allá (over there) — herds the far side while you work the near side, a two-front puzzle.
+
+9. Avalanche slope
+   a slope section where sliding triggers a small avalanche behind you; you must outrun it while steering sheep ahead of it — ¡avalancha! is the warning sign you learn to obey instantly.
+
+10. Night fold finale
+   dusk falls, visibility drops, and sheep glow faintly; you finish the count by lantern light with the wolf faster — same systems, higher pressure, no new rules.
+
+33 · El Precipicio del Error
+Reference · SMB2 World 7-1
+
+1. Cracking ledges with timers
+   ledges crack in stages labeled pronto… ya — you learn the words as the exact moment to jump, and standing still is death, never the solution.
+
+2. Slow-time sand
+   collecting arena (sand) lets you hold a button to slow falling platforms and your own fall; the meter is an hourglass, so tiempo is literally a spendable resource.
+
+3. Falling rescue
+   if you fall, you get one mid-air grab at a rope if you press toward the sign that flashes ¡agarra! — recovery skill instead of instant reset.
+
+4. Wind columns
+   updrafts labeled sube lift you, downdrafts labeled baja push you down; reading the column before entering is route planning at speed.
+
+5. Error ghosts
+   translucent ghosts replay your previous failed jumps; following a ghost that fell teaches nothing, but a ghost that landed shows the line — error becomes information, not punishment.
+
+6. Shrinking safe zones
+   safe ledges shrink over time while hazard ledges grow; the words seguro and peligro swap places between attempts, forcing reading over memorization.
+
+7. Clock hands as platforms
+   a giant clock face is a level section; the minute hand is a moving platform and the hour hand a hazard — la hora positions are called out as you ride.
+
+8. No-wait bonus
+   a combo meter builds only while you keep moving forward; stopping drains it, directly rewarding the opposite of the old waiting design — sin parar is the bonus name.
+
+9. False summit
+   an apparent top ledge crumbles into a slide back down unless you grabbed the verdadera cumbre marker earlier, teaching skepticism through level geometry.
+
+10. Sunset race finale
+   the sun sets in real time and darkness eats the ledges behind you; finishing before dark is the win, and eternidad is earned as the sun stops at the horizon when you arrive.
+
+34 · Las Tumbas del Monte Cautela
+Reference · SMB3 Pipe Land 7-1
+
+1. Lamp oil economy
+   your lamp burns oil (aceite) faster when you run; walking conserves it, so speed vs. sight is a constant trade, and oil jars are placed off the safe path.
+
+2. Mirror light puzzles
+   rotatable mirrors bounce your lamp beam to burn away darkness seals; gira (turn) prompts appear on mirrors, and the beam path is visible gameplay, not a cutscene.
+
+3. Pipe network mapping
+   tomb pipes connect chambers; each pipe mouth is labeled with a place word (entrada, salida, tumba, tesoro) and some labels lie after the first use, forcing you to build a mental map.
+
+4. Prisoner as partner
+   the freed prisoner follows and can hold a second lamp, stand on switches, or be sent through small gaps — libertad pays off as co-op mechanics with an AI partner.
+
+5. Weight traps
+   floor plates labeled peso need two bodies; before freeing the prisoner you use a stone block, after freeing him he stands there while you cross — same puzzle, two solutions.
+
+6. Echo location
+   in pitch-black rooms, clapping (¡escucha!) sends a visible sound ring that briefly outlines walls and traps; overusing it wakes tomb guardians.
+
+7. Guardian patrols by light
+   guardians chase light, not you; dousing your lamp (apaga) makes you invisible but blind, relighting (enciende) restores sight and danger — a stealth toggle with real cost.
+
+8. Crumbling return route
+   the path back collapses behind you in sections, so the exit is a different pipe route than the entrance — no backtracking through solved rooms.
+
+9. Treasure vs. exit choice
+   a gold chamber (oro) is visible but taking it wakes all guardians; skipping it keeps the escape quiet — greed as a difficulty selector.
+
+10. Dawn escape finale
+   you and the prisoner ride a rising platform out of the tomb while guardians climb the walls; you defend with lamp flashes timed to ¡ahora! prompts.
+
+35 · La Encrucijada del Adulador
+Reference · Crash 2 The Pits
+
+1. Lying signs, true tracks
+   signs say seguro on trapped paths, but footprints, broken branches, and scratch marks show where others actually went — reading evidence beats reading words, then the words get re-taught honestly.
+
+2. Flatterer companion
+   a character follows and praises whichever fork you approach — ¡excelente! — but his praise is louder on the wrong path; learning to distrust praise is the mechanic.
+
+3. Fork commitment
+   forks lock behind you, but each path has a mid-point bail-out that costs a life token; regresa is a priced decision, not a free reset.
+
+4. Trap telegraphs in Spanish
+   traps announce themselves a half-second early — ¡cuidado! before spikes, ¡cae! before a pit opens — so vocabulary becomes reflex, and faster telegraphs raise difficulty.
+
+5. Cable car control
+   the return cable is player-driven: you pump to gain speed, brake (frena) for curves, and lean to dodge hanging traps — a vehicle section, not a ride.
+
+6. Mirror fork
+   one crossroads is mirrored, so izquierda/derecha signs point opposite to the camera; you must navigate by the words, not screen position.
+
+7. Shortcut tolls
+   the short path costs coins, the long path costs time under a rising hazard; corto/largo signs with prices make the trade explicit and repeatable.
+
+8. Decoy treasure
+   chests labeled tesoro on flattering paths contain springs that launch you backward; real chests are plain and labeled with contents — pan, llave, vida — teaching honest labels.
+
+9. Path memory map
+   a simple map fills in only paths you have actually walked; completing the map is optional mastery, and mapa updates are your reward for exploring wrong turns.
+
+10. Flatterer boss fork
+   the finale is a three-way fork where the flatterer blocks the true path with compliments and gift boxes; you win by walking past him while he escalates — no, gracias is the button that refuses each gift.
+
+36 · La Tierra Encantada
+Reference · Crash 2 Diggin' It
+
+1. Drowsiness meter
+   standing still or hiding too long fills sueño; at full, Peregrino falls asleep and loses a life — hiding from the swarm is now timed by your own eyelids.
+
+2. Dig-to-hide with air
+   underground pockets have limited air (aire); you dig between pockets while the swarm passes, turning shelter into a resource route.
+
+3. Bitter herb pickups
+   hierba amarga resets drowsiness but grows only in exposed clearings, forcing risky detours out of cover.
+
+4. Swarm sound cues
+   the swarm's buzz rises in pitch before it turns toward you; signs flash ¡vienen! (they're coming) so the word is a timing warning.
+
+5. Soft vs. hard earth
+   soft earth (blanda) digs fast but collapses; hard earth (dura) digs slow but holds tunnels — choosing dig routes is terrain reading.
+
+6. Sleeping giants as platforms
+   enchanted sleepers breathe, raising and lowering their bellies as moving platforms; waking one by landing hard (¡despierta!) turns him into a hazard.
+
+7. Box switch, reworked
+   instead of pushing a box onto a switch, you dig under a box so it drops onto the switch — debajo is the solution word, and digging is the verb.
+
+8. Dream bubbles
+   falling asleep briefly (not death) spawns a dream version of the room with reversed controls for 10 seconds; surviving it wakes you with bonus coins — failure becomes a mini-level.
+
+9. Alarm bells
+   ringing a bell (despierta a todos) wakes sleepers who clear swarm nests for you, but also wakes the giant — a powerful, dangerous tool.
+
+10. Enchanted fog finale
+   fog thickens and drowsiness rises twice as fast; you chain herb pickups and dig pockets to reach the exit gate before sleep wins.
+
+37 · El Cenador del Perezoso
+Reference · SMB2 World 3-1
+
+1. Bounce timing
+   landing on a hammock at its lowest point (¡ahora!) gives a super bounce; early or late gives a weak one — rhythm skill, taught by a shrinking ring.
+
+2. Combo height
+   consecutive perfect bounces stack — uno, dos, tres called out as you climb — and a missed bounce resets the combo, not the level.
+
+3. Hammock steering
+   you lean left/right mid-bounce to aim the rebound; signs izquierda/derecha on cliff faces mark safe landing hammocks vs. thorn bushes.
+
+4. Sloth blockers
+   sleeping sloths occupy hammocks; you must bounce gently (suave) to slip past or wait for their slow roll — waking one (¡ruido!) makes him shake the hammock.
+
+5. Rope raising, reworked
+   pulling a rope raises steps, but steps sink back over time; you pull, then sprint the staircase before it drops — sube rápido is the instruction and the challenge.
+
+6. Wind gusts at height
+   higher sections have gusts announced by flags and the word viento; bouncing during a gust drifts you, so timing bounces between gusts is the skill.
+
+7. Fruit collection lines
+   arcs of fruit trace the perfect bounce trajectory; collecting a full arc (toda la fruta) grants a life, teaching aim through reward placement.
+
+8. Breakable hammocks
+   old hammocks labeled vieja survive one bounce then tear; new ones labeled nueva are permanent — reading the label decides your route.
+
+9. Two-hammock seesaw
+   paired hammocks share tension; bouncing hard on one raises the other, letting you launch a carried key upward — sube/baja as a physics pair.
+
+10. Summit bell finale
+   the final climb is a vertical bounce chain with no ground; ringing la campana de la cumbre at the top ends the level, and your combo count is your score.
+
+38 · Los Jardines de Beulah
+Reference · Crash 1 Upstream
+
+1. Opening flower platforms
+   flower platforms open (se abre) and close (se cierra) on cycles; a closed flower is a bud you can bounce on, an open one is a flat platform — both states are usable differently.
+
+2. Watering growth
+   carrying water (agua) to a sprout grows a vine ladder or leaf bridge; choosing which sprout to grow is route building, and water refills are placed across hazards.
+
+3. Sun/shade zones
+   flowers in sun (sol) stay open, flowers in shade (sombra) close; moving a parasol or mirror changes which platforms exist.
+
+4. Pollen calm zones
+   standing in pollen clouds (polen) slows enemy bees and restores composure meter — sosiego is a resource you collect by positioning, while still moving.
+
+5. Rotating terraces with direction words
+   terraces rotate when you step on switches labeled gira a la izquierda/derecha; you choose rotation direction to align bridges, and wrong choices cost time, not lives.
+
+6. Bee pollination
+   bees follow you if you carry nectar (néctar); leading a bee to a closed flower pollinates it open permanently — escort mechanics with a purpose.
+
+7. Wilting timer
+   cut-flower platforms wilt (se marchita) after first use; you must cross garden sections in one committed run, planning the order of platforms.
+
+8. Thorn pruning
+   thorn walls block paths; pruning shears (tijeras) cut them, but thorns regrow behind you, making return trips a new puzzle.
+
+9. Green-light crossing, reworked
+   instead of waiting for green, you carry a green lantern that turns red-light gates green only while its flame lasts — verde is a carried state, not a wait.
+
+10. Bloom finale
+   the final terrace blooms in sequence as you cross, each flower opening under your feet; missing the rhythm drops you to a lower terrace to retry the sequence, not to a reset screen.
+
+39 · El Río de la Muerte
+Reference · Crash 2 Hang Eight
+
+1. Current lanes
+   visible current streaks push you downstream at different speeds; lanes labeled rápido and lento are route choices — fast lanes hold coins and hazards, slow lanes hold safety.
+
+2. Eddy rest spots
+   whirlpool eddies (remolino) spin you in place safely to plan, but spinning too long makes Peregrino dizzy with reversed controls for a few seconds.
+
+3. Key as cargo weight
+   carrying the square key makes your raft sit lower and turn slower; dropping it on an island to scout ahead, then returning, is a real decision — pesada handling teaches the word.
+
+4. Key shape gates
+   mid-river gates accept only the matching key shape; square (cuadrada), round (redonda), and arrow (flecha) keys are carried one at a time, so gate order is a logistics puzzle.
+
+5. Depth reading
+   shallow water shows rocks (rocas) that ground your raft; deep channels (hondo) are safe but faster — color and word cues together teach navigation.
+
+6. Ferry rope crossings
+   rope ferries cross the current; you pull hand-over-hand (tira) against the flow, and letting go slides you back — effort as gameplay.
+
+7. Island rest economy
+   islands restore stamina but the river rises over time, shrinking them; la isla se hunde warnings force you to keep moving between rests.
+
+8. Rescue swimmers
+   stranded travelers cling to debris; picking one up adds weight and slows turning, delivering them to a dock earns a life — rescue as handling trade-off.
+
+9. Waterfall split
+   the river forks around a waterfall; signs izquierda (calm) and derecha (rapids with treasure) are honest, but the calm fork is longer under the rising-water timer.
+
+10. Final lock approach
+   the elevated lock is reached by riding a rising lock chamber — you open sluice gates in order (abre, llena, sube) while the raft rises, a three-verb sequence performed, not quizzed.
+
+40 · La Ciudad Celestial
+Reference · SMB2 World 7-2
+
+1. Relay stations
+   the message is stamped at five stations (sello), each in a different gallery; carrying it between stations is the level, and dropping it in hazards returns it to the last stamp.
+
+2. Skill remix rooms
+   each gallery reuses one earlier signature system — key heat, bounce combos, current steering, light stealth, lying signs — at finale difficulty, so mastery is tested, not new rules.
+
+3. Elevator timing
+   twin elevators move in opposite phases; switching between them mid-shaft (cambia) is required, and the wrong switch drops you a gallery.
+
+4. Golden gate word lock
+   the final gate opens only when you arrive carrying the message and a lit lantern and the square key — three carried states earned across the level, checked by the world, not a menu.
+
+5. Crowd navigation
+   celestial crowds flow through galleries like traffic lanes; moving with the flow (con la gente) is fast, against it (contra) is slow — reading crowd direction is traversal.
+
+6. Bell choir platforms
+   bells ring in sequence and become solid only while sounding; crossing them is a rhythm section where escucha (listen) is literal gameplay.
+
+7. No-fall galleries
+   some floors are light bridges that hold only while you keep moving; stopping dissolves them — the anti-waiting rule as a finale test.
+
+8. Messenger rivals
+   rival messengers race you to stations; beating one earns a shortcut, losing closes it — rápido vs. seguro routes under race pressure.
+
+9. Message protection
+   wind gusts in open galleries can blow the message from your hands; sheltering behind pillars during ¡viento! warnings, then sprinting between gusts, is the rhythm.
+
+10. Delivery finale
+   the final approach is a Crash-style behind-camera run up a light staircase, message in hand, forks signed with earlier vocabulary at speed — arriving delivers el mensaje and ends the journey in motion, not in a dialogue box.

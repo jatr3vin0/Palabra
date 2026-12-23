@@ -1,0 +1,194 @@
+[
+  {
+    "target": "rechazar",
+    "text": "Para rechazar el oro toma la carta · Acción",
+    "lang": "es-ES",
+    "request": 1797566217643,
+    "start": 1797566217692,
+    "end": 1797566221586
+  },
+  {
+    "target": "la conclusión",
+    "text": "Busca la conclusión. Luciérnaga · Acción",
+    "lang": "es-ES",
+    "request": 1797566221973,
+    "start": 1797566222042,
+    "end": 1797566226468
+  },
+  {
+    "target": "la conciencia",
+    "text": "Escucha a la conciencia. Nota · Acción",
+    "lang": "es-ES",
+    "request": 1797566226903,
+    "start": 1797566226959,
+    "end": 1797566231169
+  },
+  {
+    "target": "museo",
+    "text": "Busca el cuadro del museo",
+    "lang": "es-ES",
+    "request": 1797566231576,
+    "start": 1797566231632,
+    "end": 1797566233812
+  },
+  {
+    "target": "la guerra",
+    "text": "Evita la guerra. Escudo · Acción",
+    "lang": "es-ES",
+    "request": 1797566234210,
+    "start": 1797566234258,
+    "end": 1797566238021
+  },
+  {
+    "target": "la sabiduría",
+    "text": "Busca la sabiduría en el libro · Acción",
+    "lang": "es-ES",
+    "request": 1797566238423,
+    "start": 1797566238486,
+    "end": 1797566242178
+  },
+  {
+    "target": "preguntar",
+    "text": "Para preguntar toma la luz · Acción",
+    "lang": "es-ES",
+    "request": 1797566242580,
+    "start": 1797566242637,
+    "end": 1797566246080
+  },
+  {
+    "target": "la esclavitud",
+    "text": "Acaba con la esclavitud. Llave grande · Acción",
+    "lang": "es-ES",
+    "request": 1797566246473,
+    "start": 1797566246530,
+    "end": 1797566251313
+  },
+  {
+    "target": "palacio",
+    "text": "Entra en el palacio",
+    "lang": "es-ES",
+    "request": 1797566251717,
+    "start": 1797566251830,
+    "end": 1797566253508
+  },
+  {
+    "target": "oro",
+    "text": "Busca oro. Imán · Acción",
+    "lang": "es-ES",
+    "request": 1797566253909,
+    "start": 1797566254000,
+    "end": 1797566257238
+  },
+  {
+    "target": "la misericordia",
+    "text": "la misericordia. Muestra misericordia. Suelta el globo · Acción",
+    "lang": "es-ES",
+    "request": 1797566257666,
+    "start": 1797566257753,
+    "end": 1797566264253
+  },
+  {
+    "target": "la gratitud",
+    "text": "la gratitud. Muestra gratitud. Sigue al niño",
+    "lang": "es-ES",
+    "request": 1797566264665,
+    "start": 1797566264749,
+    "end": 1797566268945
+  },
+  {
+    "target": "el juez",
+    "text": "Activa la señal del juez · Acción",
+    "lang": "es-ES",
+    "request": 1797566269336,
+    "start": 1797566269403,
+    "end": 1797566273090
+  },
+  {
+    "target": "edificio",
+    "text": "Busca el ladrillo del edificio",
+    "lang": "es-ES",
+    "request": 1797566273487,
+    "start": 1797566273564,
+    "end": 1797566276026
+  },
+  {
+    "target": "defender",
+    "text": "Para defender al niño toma luz · Acción",
+    "lang": "es-ES",
+    "request": 1797566276427,
+    "start": 1797566276474,
+    "end": 1797566280260
+  },
+  {
+    "target": "trabajar",
+    "text": "Vamos a trabajar. Empuja · Acción",
+    "lang": "es-ES",
+    "request": 1797566280669,
+    "start": 1797566280723,
+    "end": 1797566284673
+  },
+  {
+    "target": "el consuelo",
+    "text": "el consuelo. Dale consuelo. Toma las sábanas · Acción",
+    "lang": "es-ES",
+    "request": 1797566285073,
+    "start": 1797566285139,
+    "end": 1797566290687
+  },
+  {
+    "target": "reconciliar",
+    "text": "Para reconciliar toma la venda · Acción",
+    "lang": "es-ES",
+    "request": 1797566291123,
+    "start": 1797566291174,
+    "end": 1797566294963
+  },
+  {
+    "target": "la angustia",
+    "text": "Huye de la angustia del gigante",
+    "lang": "es-ES",
+    "request": 1797566295372,
+    "start": 1797566295440,
+    "end": 1797566297870
+  },
+  {
+    "target": "no obstante",
+    "text": "No obstante toma la nota · Acción",
+    "lang": "es-ES",
+    "request": 1797566298283,
+    "start": 1797566298328,
+    "end": 1797566301685
+  },
+  {
+    "target": "regresar",
+    "text": "Para regresar ve al norte",
+    "lang": "es-ES",
+    "request": 1797566302107,
+    "start": 1797566302185,
+    "end": 1797566304239
+  },
+  {
+    "target": "dado que",
+    "text": "Dado que hay correo toma la carta · Acción",
+    "lang": "es-ES",
+    "request": 1797566304645,
+    "start": 1797566304712,
+    "end": 1797566308479
+  },
+  {
+    "target": "ahora bien",
+    "text": "Ahora bien busca la luciérnaga · Acción",
+    "lang": "es-ES",
+    "request": 1797566308881,
+    "start": 1797566308947,
+    "end": 1797566312708
+  },
+  {
+    "target": "empezar",
+    "text": "Para empezar salta a la campana",
+    "lang": "es-ES",
+    "request": 1797566313121,
+    "start": 1797566313187,
+    "end": 1797566315628
+  }
+]

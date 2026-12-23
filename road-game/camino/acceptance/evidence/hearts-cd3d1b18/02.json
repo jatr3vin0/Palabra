@@ -1,0 +1,76 @@
+{
+  "game": 2,
+  "build": "cd3d1b18c967fb7f23e0c8b86f530494cd3006cd69aeed31cc4fe84f3b0f4db3",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "tip": "Salta por la rampa y aterriza a la izquierda.",
+        "flash": "Tronco · Salta"
+      }
+    },
+    "actions": 963
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "x": -2.45,
+        "y": 0,
+        "z": 31.472500000000014,
+        "tip": "Salta por la rampa y aterriza a la izquierda.",
+        "flash": "Escudo"
+      }
+    },
+    "actions": 963
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "x": -2.45,
+        "y": 0,
+        "z": 31.472500000000014,
+        "tip": "Salta por la rampa y aterriza a la izquierda.",
+        "flash": ""
+      }
+    },
+    "actions": 963
+  },
+  "restart": true,
+  "passed": true
+}

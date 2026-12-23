@@ -1,0 +1,10 @@
+P|Climbing was instantaneous with no handoff. Store the torch below, climb empty-handed and reclaim it above for slower air loss.
+P|A high launch could attach to a beetle before striking the ceiling. Very high launches now reach the hazard.
+P|The beetle waited motionless. Added patrol and shaking before the timed dismount.
+P|Different ranges shared a nearly flat path. Heavy rocks now fall faster in flight.
+M|Added a debris warning, dust and falling rocks on the deep route with Action cover.
+C|Dropping commits to the darker timed route for bonus coins and protection.
+P|The meter drained without dimming. Vents now restore illumination and lift the player.
+C|The guardian pursues the carried key and stops when it is released.
+P|The brittle tile counted airborne time. Added contact sound, cracks and a marked solid tile.
+P|The exit timer had no visible weight. The rock now rolls across the pressure plate.

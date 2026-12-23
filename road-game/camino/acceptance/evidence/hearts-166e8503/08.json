@@ -1,0 +1,103 @@
+{
+  "game": 8,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 2.674999999999993,
+        "room": 1,
+        "x": 2,
+        "y": 0,
+        "tip": "Salta sobre el ratón →",
+        "msg": "Salta sobre el ratón"
+      }
+    },
+    "actions": 321
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 2.8749999999999925,
+        "room": 1,
+        "x": 2,
+        "y": 0,
+        "tip": "Salta sobre el ratón →",
+        "msg": "Salta sobre el ratón"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 2.674999999999993,
+        "room": 1,
+        "x": 3.666666666666664,
+        "y": 0,
+        "tip": "Salta sobre el ratón →",
+        "msg": "Salta sobre el ratón"
+      }
+    },
+    "actions": 321
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 2.674999999999993,
+        "room": 1,
+        "x": 3.666666666666664,
+        "y": 0,
+        "tip": "Salta sobre el ratón →",
+        "msg": "Salta sobre el ratón"
+      }
+    },
+    "actions": 321
+  },
+  "restart": true,
+  "passed": true
+}

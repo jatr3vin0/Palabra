@@ -1,0 +1,10 @@
+P|A global timer broke untouched boards. Each stepped plank now has an alternating delay and numbered signs.
+P|The four sinking speeds worked. Added bubble warnings on active stones.
+C|Rest grants one heart and brings the enemy back.
+P|The bird gust had no spoken warning. Added a callout ahead of each push.
+P|The vine always ended at the same spot. The grab phase now changes reach and the vine follows the swing.
+P|The lower path reused the same flat walkway. Fallen planks now float below with a lowered camera.
+C|Completing the three-coin arc grants five seconds of protection.
+P|The slow enemy path lacked a fork label. Both upper and lower routes are now signed.
+P|The slick worked but used dust as its warning. Added a rain cloud and falling drops.
+C|The exit gap requires a run before jumping inside the gold band.

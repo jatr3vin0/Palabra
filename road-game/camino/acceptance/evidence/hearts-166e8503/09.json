@@ -1,0 +1,103 @@
+{
+  "game": 9,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 3.0916666666666583,
+        "room": 0,
+        "x": 1,
+        "y": 0,
+        "tip": "Toma hielo · Acción",
+        "msg": "¡Barril! Usa el refugio"
+      }
+    },
+    "actions": 371
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 3.2916666666666576,
+        "room": 0,
+        "x": 1,
+        "y": 0,
+        "tip": "Toma hielo · Acción",
+        "msg": "¡Barril! Usa el refugio"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 3.0916666666666583,
+        "room": 0,
+        "x": 0.2,
+        "y": 0,
+        "tip": "Toma hielo · Acción",
+        "msg": "¡Barril! Usa el refugio"
+      }
+    },
+    "actions": 371
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 3.0916666666666583,
+        "room": 0,
+        "x": 0.2,
+        "y": 0,
+        "tip": "Toma hielo · Acción",
+        "msg": "¡Barril! Usa el refugio"
+      }
+    },
+    "actions": 371
+  },
+  "restart": true,
+  "passed": true
+}

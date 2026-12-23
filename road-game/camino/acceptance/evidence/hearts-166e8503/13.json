@@ -1,0 +1,103 @@
+{
+  "game": 13,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 7.31666666666682,
+        "room": 0,
+        "x": 7.83517757455834,
+        "y": 0,
+        "tip": "Salta la carga",
+        "msg": "¡Cuidado! La carga"
+      }
+    },
+    "actions": 878
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 7.51666666666683,
+        "room": 0,
+        "x": 7.835177574696147,
+        "y": 0,
+        "tip": "Salta la carga",
+        "msg": "¡Cuidado! La carga"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 7.31666666666682,
+        "room": 0,
+        "x": 7.83517757455834,
+        "y": 0,
+        "tip": "Salta la carga",
+        "msg": "¡Libre!"
+      }
+    },
+    "actions": 878
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 7.31666666666682,
+        "room": 0,
+        "x": 7.83517757455834,
+        "y": 0,
+        "tip": "Salta la carga",
+        "msg": "¡Libre!"
+      }
+    },
+    "actions": 878
+  },
+  "restart": true,
+  "passed": true
+}

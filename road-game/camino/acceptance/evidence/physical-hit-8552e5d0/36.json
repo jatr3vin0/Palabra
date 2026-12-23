@@ -1,0 +1,25 @@
+{
+  "game": 36,
+  "build": "8552e5d092c74ff7ac70eb0d73b3c42f1b1145b259dba75f9af714fd3c038f5a",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 5.266666666666718,
+      "tip": "Cava debajo de la caja para pulsar el interruptor."
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 5.275000000000052,
+      "tip": "Cava debajo de la caja para pulsar el interruptor."
+    }
+  },
+  "passed": true
+}

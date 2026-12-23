@@ -1,0 +1,194 @@
+[
+  {
+    "target": "cero",
+    "text": "Vacía el saco hasta cero · Acción",
+    "lang": "es-ES",
+    "request": 1797561687061,
+    "start": 1797561687139,
+    "end": 1797561690574
+  },
+  {
+    "target": "martes",
+    "text": "Entra por martes",
+    "lang": "es-ES",
+    "request": 1797561690975,
+    "start": 1797561691034,
+    "end": 1797561692504
+  },
+  {
+    "target": "cuatro",
+    "text": "Salta al cuatro",
+    "lang": "es-ES",
+    "request": 1797561693016,
+    "start": 1797561693094,
+    "end": 1797561694553
+  },
+  {
+    "target": "viernes",
+    "text": "Toma el regalo del viernes",
+    "lang": "es-ES",
+    "request": 1797561694959,
+    "start": 1797561695017,
+    "end": 1797561697261
+  },
+  {
+    "target": "siete",
+    "text": "Salta al siete",
+    "lang": "es-ES",
+    "request": 1797561697773,
+    "start": 1797561697846,
+    "end": 1797561699315
+  },
+  {
+    "target": "hoy",
+    "text": "Recoge la carta de hoy",
+    "lang": "es-ES",
+    "request": 1797561699707,
+    "start": 1797561699788,
+    "end": 1797561701710
+  },
+  {
+    "target": "diez",
+    "text": "Forma diez. Toma cinco",
+    "lang": "es-ES",
+    "request": 1797561702154,
+    "start": 1797561702236,
+    "end": 1797561704708
+  },
+  {
+    "target": "febrero",
+    "text": "Elige febrero · Acción",
+    "lang": "es-ES",
+    "request": 1797561705103,
+    "start": 1797561705173,
+    "end": 1797561707901
+  },
+  {
+    "target": "hace sol",
+    "text": "Hace sol. Cruza por el sol",
+    "lang": "es-ES",
+    "request": 1797561708349,
+    "start": 1797561708653,
+    "end": 1797561711472
+  },
+  {
+    "target": "catorce",
+    "text": "Salta al catorce",
+    "lang": "es-ES",
+    "request": 1797561711901,
+    "start": 1797561711983,
+    "end": 1797561713708
+  },
+  {
+    "target": "mayo",
+    "text": "Elige mayo · Acción",
+    "lang": "es-ES",
+    "request": 1797561714124,
+    "start": 1797561714249,
+    "end": 1797561716914
+  },
+  {
+    "target": "nieve",
+    "text": "Toma la nieve",
+    "lang": "es-ES",
+    "request": 1797561717311,
+    "start": 1797561717370,
+    "end": 1797561718692
+  },
+  {
+    "target": "nuevo",
+    "text": "Toma el cántaro nuevo",
+    "lang": "es-ES",
+    "request": 1797561719111,
+    "start": 1797561719179,
+    "end": 1797561721122
+  },
+  {
+    "target": "sucio",
+    "text": "Recoge el paño sucio",
+    "lang": "es-ES",
+    "request": 1797561721534,
+    "start": 1797561721601,
+    "end": 1797561723665
+  },
+  {
+    "target": "diecisiete",
+    "text": "Salta al diecisiete",
+    "lang": "es-ES",
+    "request": 1797561724078,
+    "start": 1797561724177,
+    "end": 1797561726087
+  },
+  {
+    "target": "agosto",
+    "text": "Elige agosto · Acción",
+    "lang": "es-ES",
+    "request": 1797561726598,
+    "start": 1797561726681,
+    "end": 1797561729451
+  },
+  {
+    "target": "seco",
+    "text": "Pisa el suelo seco",
+    "lang": "es-ES",
+    "request": 1797561729855,
+    "start": 1797561729929,
+    "end": 1797561731742
+  },
+  {
+    "target": "primavera",
+    "text": "Siembra en primavera · Acción",
+    "lang": "es-ES",
+    "request": 1797561732155,
+    "start": 1797561732222,
+    "end": 1797561735296
+  },
+  {
+    "target": "cómo",
+    "text": "¿Cómo llega la carta? Recógela",
+    "lang": "es-ES",
+    "request": 1797561735725,
+    "start": 1797561735780,
+    "end": 1797561738655
+  },
+  {
+    "target": "veinte",
+    "text": "Forma veinte. Pulsa diez · Acción",
+    "lang": "es-ES",
+    "request": 1797561739068,
+    "start": 1797561739124,
+    "end": 1797561743078
+  },
+  {
+    "target": "diciembre",
+    "text": "Entra por diciembre",
+    "lang": "es-ES",
+    "request": 1797561743486,
+    "start": 1797561743548,
+    "end": 1797561745269
+  },
+  {
+    "target": "cuándo",
+    "text": "¿Cuándo anochece? · Acción",
+    "lang": "es-ES",
+    "request": 1797561745674,
+    "start": 1797561745729,
+    "end": 1797561749103
+  },
+  {
+    "target": "tengo",
+    "text": "Tengo un billete. Recógelo",
+    "lang": "es-ES",
+    "request": 1797561749502,
+    "start": 1797561749551,
+    "end": 1797561752344
+  },
+  {
+    "target": "dice",
+    "text": "Escucha lo que dice el guardia",
+    "lang": "es-ES",
+    "request": 1797561752743,
+    "start": 1797561752809,
+    "end": 1797561755278
+  }
+]

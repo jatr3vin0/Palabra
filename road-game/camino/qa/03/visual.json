@@ -1,0 +1,844 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "agua",
+      "art": "fountain",
+      "voice": "★ +6 · agua · 1/24 Derecha → · Sube · Llena el cubo de agua · Acción\nwater",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Llena el cubo de agua"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "agua",
+      "art": "well",
+      "voice": "★ +6 · agua · 1/24 Derecha → · Baja · Llévalo al pozo · Acción\nwater",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Llena el cubo de agua"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "fuego",
+      "art": "fire",
+      "voice": "fuego · 2/24 Derecha → · Sube · Apaga el fuego · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Apaga el fuego"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "lago",
+      "art": "dock",
+      "voice": "lago · 3/24 Derecha → · Ve al lago",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Ve al lago"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "lago",
+      "art": "stone",
+      "voice": "lago · 3/24 Derecha → · Salta a la primera piedra",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Ve al lago"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "lago",
+      "art": "stone",
+      "voice": "lago · 3/24 Derecha → · Salta a la otra piedra",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Ve al lago"
+        ]
+      ]
+    },
+    {
+      "key": "03-3",
+      "word": "lago",
+      "art": "buoy",
+      "voice": "lago · 3/24 Derecha → · Toca la boya · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Ve al lago"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "gato",
+      "art": "milk",
+      "voice": "gato · 4/24 Derecha → · Sube · Toma leche para el gato · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Toma leche para el gato"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "gato",
+      "art": "cat",
+      "voice": "gato · 4/24 Derecha → · Salta sobre el gato",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Toma leche para el gato"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "gato",
+      "art": "fish",
+      "voice": "gato · 4/24 Derecha → · Sube · Alcanza el pez",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Toma leche para el gato"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "sal",
+      "art": "salt",
+      "voice": "★ +6 · sal · 5/24 Derecha → · Baja · Recoge la sal · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Recoge la sal"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "sal",
+      "art": "pot",
+      "voice": "★ +6 · sal · 5/24 ← Izquierda · Baja · Añade sal a la olla · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Recoge la sal"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "sal",
+      "art": "soup",
+      "voice": "★ +6 · sal · 5/24 Derecha → · Recoge la sopa · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Recoge la sal"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "piedra",
+      "art": "rock",
+      "voice": "piedra · 6/24 Derecha → · Empuja la piedra a la derecha",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Empuja la piedra a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "luz",
+      "art": "switch",
+      "voice": "luz · 7/24 Derecha → · Sube · Enciende la luz · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Enciende la luz"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "luz",
+      "art": "lamp",
+      "voice": "luz · 7/24 ← Izquierda · Sube · Salta a la lámpara",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Enciende la luz"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "luz",
+      "art": "stairs",
+      "voice": "luz · 7/24 Derecha → · Sube · Cruza el desván",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Enciende la luz"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "pantano",
+      "art": "pine",
+      "voice": "pantano · 8/24 Derecha → · Baja · Cruza el pantano",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Cruza el pantano"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "pantano",
+      "art": "lily",
+      "voice": "pantano · 8/24 Derecha → · Salta al nenúfar",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Cruza el pantano"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "pantano",
+      "art": "lily",
+      "voice": "pantano · 8/24 Derecha → · Salta al otro nenúfar",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Cruza el pantano"
+        ]
+      ]
+    },
+    {
+      "key": "08-3",
+      "word": "pantano",
+      "art": "leaves",
+      "voice": "pantano · 8/24 Derecha → · Alcanza la orilla",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Cruza el pantano"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "buenas tardes",
+      "art": "sunset",
+      "voice": "buenas tardes · 9/24 Derecha → · Baja · Di buenas tardes · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Di buenas tardes"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "buenas tardes",
+      "art": "wave",
+      "voice": "buenas tardes · 9/24 ← Izquierda · Saluda con dos saltos",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Di buenas tardes"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "por favor",
+      "art": "apprentice",
+      "voice": "★ +6 · por favor · 10/24 ← Izquierda · Pide pan por favor · Espera",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Pide pan por favor"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "por favor",
+      "art": "pad",
+      "voice": "★ +6 · por favor · 10/24 Derecha → · Corre a la placa",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Pide pan por favor"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "por favor",
+      "art": "bread",
+      "voice": "★ +6 · por favor · 10/24 ← Izquierda · Vuelve por el pan · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Pide pan por favor"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "silla",
+      "art": "chair",
+      "voice": "silla · 11/24 Derecha → · Empuja la silla",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Empuja la silla"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "silla",
+      "art": "crate",
+      "voice": "silla · 11/24 Derecha → · Empuja la caja",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Empuja la silla"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "silla",
+      "art": "hatch",
+      "voice": "silla · 11/24 ← Izquierda · Sube · Sube a la trampilla",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Empuja la silla"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "tienda",
+      "art": "shop",
+      "voice": "tienda · 12/24 Derecha → · Baja · Compra en la tienda · 3 monedas · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Compra en la tienda"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "tienda",
+      "art": "basket",
+      "voice": "tienda · 12/24 ← Izquierda · Sube · Salta a la cesta",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Compra en la tienda"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "saco",
+      "art": "sack",
+      "voice": "saco · 13/24 Derecha → · Baja · Salta sobre el saco",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Salta sobre el saco"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "saco",
+      "art": "target",
+      "voice": "saco · 13/24 Derecha → · Baja · Lanza el saco al blanco · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Salta sobre el saco"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "huevo",
+      "art": "egg",
+      "voice": "huevo · 14/24 Derecha → · Sube · Recoge el huevo · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge el huevo"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "huevo",
+      "art": "pan",
+      "voice": "huevo · 14/24 Derecha → · Llévalo sin saltar · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge el huevo"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "trigo",
+      "art": "wheat",
+      "voice": "★ +6 · trigo · 15/24 ← Izquierda · Baja · Arranca el trigo · Mantén Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Arranca el trigo"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "trigo",
+      "art": "mill",
+      "voice": "★ +6 · trigo · 15/24 ← Izquierda · Llévalo al molino · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Arranca el trigo"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "serpiente",
+      "art": "snake",
+      "voice": "serpiente · 16/24 Derecha → · Sube · Despierta a la serpiente · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Despierta a la serpiente"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "serpiente",
+      "art": "pot",
+      "voice": "serpiente · 16/24 Derecha → · Baja · Huye hasta la maceta",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Despierta a la serpiente"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "este",
+      "art": "pipe",
+      "voice": "este · 17/24 Derecha → · Sube · Ve al este por el tubo · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Ve al este por el tubo"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "este",
+      "art": "east",
+      "voice": "este · 17/24 Derecha → · Sube · Toca la E · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Ve al este por el tubo"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "naranja",
+      "art": "orange",
+      "voice": "naranja · 18/24 ← Izquierda · Sube · Recoge la naranja · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Recoge la naranja"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "naranja",
+      "art": "jug",
+      "voice": "naranja · 18/24 ← Izquierda · Baja · Exprímela en la jarra · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Recoge la naranja"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "vaca",
+      "art": "leaves",
+      "voice": "vaca · 19/24 ← Izquierda · Sube · Toma hierba para la vaca · Mantén Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Toma hierba para la vaca"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "vaca",
+      "art": "cow",
+      "voice": "vaca · 19/24 ← Izquierda · Baja · Alimenta a la vaca · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Toma hierba para la vaca"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "vaca",
+      "art": "milk",
+      "voice": "vaca · 19/24 Derecha → · Recoge la leche · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Toma hierba para la vaca"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "sol",
+      "art": "sunGate",
+      "voice": "★ +6 · sol · 20/24 ← Izquierda · Abre la puerta del sol · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Abre la puerta del sol"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "sol",
+      "art": "arch",
+      "voice": "★ +6 · sol · 20/24 ← Izquierda · Baja · Cruza el arco",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Abre la puerta del sol"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "espada",
+      "art": "relic",
+      "voice": "espada · 21/24 Derecha → · Sube · Recoge la espada · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Recoge la espada"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "espada",
+      "art": "crest",
+      "voice": "espada · 21/24 Derecha → · Sube · Toca el escudo · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Recoge la espada"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "el barro",
+      "art": "mud",
+      "voice": "el barro · 22/24 ← Izquierda · Baja · Saca el barro · Mantén Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Saca el barro"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "el barro",
+      "art": "fire",
+      "voice": "el barro · 22/24 Derecha → · Sube · Seca la vasija al fuego · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Saca el barro"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "la carga",
+      "art": "crate",
+      "voice": "la carga · 23/24 Derecha → · Baja · Empuja la carga",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Empuja la carga"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "la llave",
+      "art": "arrowKey",
+      "voice": "la llave · 24/24 ← Izquierda · Sube · Toma la llave de flecha · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Toma la llave de flecha"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "la llave",
+      "art": "lock",
+      "voice": "la llave · 24/24 Derecha → · Baja · Abre el arco · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Toma la llave de flecha"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Llena el cubo de agua"
+    ],
+    [
+      1,
+      "es-ES",
+      "Apaga el fuego"
+    ],
+    [
+      2,
+      "es-ES",
+      "Ve al lago"
+    ],
+    [
+      3,
+      "es-ES",
+      "Toma leche para el gato"
+    ],
+    [
+      4,
+      "es-ES",
+      "Recoge la sal"
+    ],
+    [
+      5,
+      "es-ES",
+      "Empuja la piedra a la derecha"
+    ],
+    [
+      6,
+      "es-ES",
+      "Enciende la luz"
+    ],
+    [
+      7,
+      "es-ES",
+      "Cruza el pantano"
+    ],
+    [
+      8,
+      "es-ES",
+      "Di buenas tardes"
+    ],
+    [
+      9,
+      "es-ES",
+      "Pide pan por favor"
+    ],
+    [
+      10,
+      "es-ES",
+      "Empuja la silla"
+    ],
+    [
+      11,
+      "es-ES",
+      "Compra en la tienda"
+    ],
+    [
+      12,
+      "es-ES",
+      "Salta sobre el saco"
+    ],
+    [
+      13,
+      "es-ES",
+      "Recoge el huevo"
+    ],
+    [
+      14,
+      "es-ES",
+      "Arranca el trigo"
+    ],
+    [
+      15,
+      "es-ES",
+      "Despierta a la serpiente"
+    ],
+    [
+      16,
+      "es-ES",
+      "Ve al este por el tubo"
+    ],
+    [
+      17,
+      "es-ES",
+      "Recoge la naranja"
+    ],
+    [
+      18,
+      "es-ES",
+      "Toma hierba para la vaca"
+    ],
+    [
+      19,
+      "es-ES",
+      "Abre la puerta del sol"
+    ],
+    [
+      20,
+      "es-ES",
+      "Recoge la espada"
+    ],
+    [
+      21,
+      "es-ES",
+      "Saca el barro"
+    ],
+    [
+      22,
+      "es-ES",
+      "Empuja la carga"
+    ],
+    [
+      23,
+      "es-ES",
+      "Toma la llave de flecha"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 187
+}

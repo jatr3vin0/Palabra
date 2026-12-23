@@ -1,0 +1,98 @@
+{
+  "game": 20,
+  "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Sellos rotos",
+        "lives": 4,
+        "frame": 601
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Sellos rotos",
+        "lives": 4,
+        "frame": 1852
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "vestido",
+        "lives": 3,
+        "frame": 1604
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "cuerpo",
+        "lives": 5,
+        "frame": 3440
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "falda",
+        "lives": 6,
+        "frame": 6208
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "caro",
+        "lives": 7,
+        "frame": 7901
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "cinturón",
+        "lives": 8,
+        "frame": 10614
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "temprano",
+        "lives": 7,
+        "frame": 12592
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "me peino",
+        "lives": 8,
+        "frame": 15712
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "dolor",
+        "lives": 10,
+        "frame": 17789
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "prima",
+        "lives": 11,
+        "frame": 19831
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "orgulloso",
+        "lives": 13,
+        "frame": 22406
+      }
+    ],
+    "lives": 13,
+    "awarded": 24,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

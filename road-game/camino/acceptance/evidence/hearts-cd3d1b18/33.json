@@ -1,0 +1,76 @@
+{
+  "game": 33,
+  "build": "cd3d1b18c967fb7f23e0c8b86f530494cd3006cd69aeed31cc4fe84f3b0f4db3",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "room": 1,
+        "x": 2.04,
+        "y": 0,
+        "tip": "Sube al minutero. La aguja roja es peligrosa.",
+        "msg": "Aguja roja · Retrocede"
+      }
+    },
+    "actions": 1753
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "room": 1,
+        "x": 4.689500000000007,
+        "y": 1.5416666666666639,
+        "tip": "Sube al minutero. La aguja roja es peligrosa.",
+        "msg": "Aguja roja · Retrocede"
+      }
+    },
+    "actions": 1753
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "room": 1,
+        "x": 4.689500000000007,
+        "y": 1.5416666666666639,
+        "tip": "Sube al minutero. La aguja roja es peligrosa.",
+        "msg": "Aguja roja · Retrocede"
+      }
+    },
+    "actions": 1753
+  },
+  "restart": true,
+  "passed": true
+}

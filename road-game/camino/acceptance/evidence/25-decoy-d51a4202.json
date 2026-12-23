@@ -1,0 +1,28 @@
+{
+  "unprotected": {
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "before": {
+      "x": 5.79999999999999,
+      "lives": 3,
+      "shield": 0
+    },
+    "after": {
+      "x": 1.13,
+      "lives": 2,
+      "shield": 0
+    }
+  },
+  "protectedHit": {
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "before": {
+      "x": 5.79999999999999,
+      "lives": 3,
+      "shield": 1
+    },
+    "after": {
+      "x": 5.79999999999999,
+      "lives": 3,
+      "shield": 0
+    }
+  }
+}

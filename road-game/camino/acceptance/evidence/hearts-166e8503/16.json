@@ -1,0 +1,103 @@
+{
+  "game": 16,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 1.7666666666666628,
+        "room": 0,
+        "x": 2,
+        "y": 0,
+        "tip": "Cruza por arriba de un salto o baja con Acción a los tablones caídos.",
+        "msg": "Abajo · Salta la máscara"
+      }
+    },
+    "actions": 212
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 1.9666666666666621,
+        "room": 0,
+        "x": 2,
+        "y": 0,
+        "tip": "Cruza por arriba de un salto o baja con Acción a los tablones caídos.",
+        "msg": "Abajo · Salta la máscara"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 1.7666666666666628,
+        "room": 0,
+        "x": 5.394000000000019,
+        "y": 0,
+        "tip": "Cruza por arriba de un salto o baja con Acción a los tablones caídos.",
+        "msg": "Abajo · Salta la máscara"
+      }
+    },
+    "actions": 212
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 1.7666666666666628,
+        "room": 0,
+        "x": 5.394000000000019,
+        "y": 0,
+        "tip": "Cruza por arriba de un salto o baja con Acción a los tablones caídos.",
+        "msg": "Abajo · Salta la máscara"
+      }
+    },
+    "actions": 212
+  },
+  "restart": true,
+  "passed": true
+}

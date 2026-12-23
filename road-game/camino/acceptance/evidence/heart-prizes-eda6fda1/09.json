@@ -1,0 +1,98 @@
+{
+  "game": 9,
+  "build": "eda6fda1105e31b6b402a0ddbbe3a8b03e4fb876c9671028db0da08e7318329b",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Cifras del horno",
+        "lives": 4,
+        "frame": 541
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Cifras del horno",
+        "lives": 5,
+        "frame": 1013
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "uno",
+        "lives": 6,
+        "frame": 1244
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "escuela",
+        "lives": 8,
+        "frame": 2948
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "ocho",
+        "lives": 9,
+        "frame": 4715
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "teléfono",
+        "lives": 11,
+        "frame": 6362
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "once",
+        "lives": 11,
+        "frame": 8761
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "hospital",
+        "lives": 13,
+        "frame": 10272
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "dieciocho",
+        "lives": 11,
+        "frame": 12630
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "oscuro",
+        "lives": 13,
+        "frame": 14096
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "dónde",
+        "lives": 14,
+        "frame": 16014
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "papá",
+        "lives": 15,
+        "frame": 17534
+      }
+    ],
+    "lives": 16,
+    "awarded": 25,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

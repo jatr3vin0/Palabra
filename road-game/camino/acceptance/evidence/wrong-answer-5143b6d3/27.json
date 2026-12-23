@@ -1,0 +1,19 @@
+{
+  "game": 27,
+  "build": "5143b6d306bdfa470909fed58603026fafaa18a04464e3a36be7e444d0c3debe",
+  "errors": [],
+  "before": {
+    "word": "aire",
+    "lives": 3,
+    "shield": 0
+  },
+  "after": {
+    "lives": 2,
+    "hints": 1,
+    "shield": 0,
+    "revive": 0,
+    "enemySlow": 1,
+    "coinBonus": 1
+  },
+  "passed": true
+}

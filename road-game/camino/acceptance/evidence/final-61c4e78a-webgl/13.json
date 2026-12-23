@@ -1,0 +1,12 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 13,
+  "renderer": "WebGL requested",
+  "touch": {
+    "passed": false,
+    "message": "page.evaluate: Target page, context or browser has been closed",
+    "errors": [],
+    "last": null
+  }
+}

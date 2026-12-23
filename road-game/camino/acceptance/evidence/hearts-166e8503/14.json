@@ -1,0 +1,103 @@
+{
+  "game": 14,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 4.391666666666675,
+        "room": 1,
+        "x": 3,
+        "y": -0.63,
+        "tip": "Mantén Acción · toca al caer la bellota",
+        "msg": "¡Bellota! Caíste al cauce"
+      }
+    },
+    "actions": 527
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 4.5916666666666845,
+        "room": 1,
+        "x": 2.6000000000000014,
+        "y": -0.63,
+        "tip": "Mantén Acción · toca al caer la bellota",
+        "msg": "¡Bellota! Caíste al cauce"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 4.391666666666675,
+        "room": 1,
+        "x": 4.983333333333326,
+        "y": 0,
+        "tip": "Mantén Acción · toca al caer la bellota",
+        "msg": ""
+      }
+    },
+    "actions": 527
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 4.391666666666675,
+        "room": 1,
+        "x": 4.983333333333326,
+        "y": 0,
+        "tip": "Mantén Acción · toca al caer la bellota",
+        "msg": ""
+      }
+    },
+    "actions": 527
+  },
+  "restart": true,
+  "passed": true
+}

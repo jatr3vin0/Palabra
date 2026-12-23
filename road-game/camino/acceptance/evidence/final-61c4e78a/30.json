@@ -1,0 +1,308 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 30,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0,
+      "y": 0,
+      "z": 1.5479999999999983,
+      "v": 0,
+      "t": 0.45000000000000057,
+      "task": "la mentira"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0,
+      "y": 0,
+      "z": 2.235999999999997,
+      "v": 0,
+      "t": 0.6500000000000001,
+      "task": "la mentira"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/25\nSeguir · la mentira\n\nArrastra para girar, toca para saltar y desliza hacia abajo para actuar. Toca la palabra para volver a escucharla.\n\nBeginner\nOriginal pace\nHow to play\n\nArrastra para girar o mantén un lado. Toca para saltar. Desliza hacia abajo para frenar o usa Acción.\n\nLa hierba seca\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · Las Tentaciones del Camino\nElegir entre los 40 caminos\nResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Corrige la mentira con tiza · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Corrige la mentira con tiza · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 4,
+      "words": 25,
+      "total": 25,
+      "coins": 146,
+      "settled": 146,
+      "reportLog": [
+        "784 · admitir · Acierto",
+        "784 · admitir · Escuchado",
+        "780 · demostrar · Acierto",
+        "780 · demostrar · Escuchado",
+        "776 · la consecuencia · Acierto",
+        "776 · la consecuencia · Escuchado",
+        "772 · luchar · Acierto",
+        "772 · luchar · Escuchado",
+        "768 · la prueba · Acierto",
+        "768 · la prueba · Escuchado",
+        "764 · la tentación · Acierto",
+        "764 · la tentación · Escuchado",
+        "760 · arreglar · Acierto",
+        "760 · arreglar · Escuchado",
+        "756 · la dificultad · Acierto",
+        "756 · la dificultad · Escuchado",
+        "748 · la raíz · Acierto",
+        "748 · la raíz · Escuchado",
+        "744 · cosechar · Acierto",
+        "744 · cosechar · Escuchado",
+        "740 · la sequía · Acierto",
+        "740 · la sequía · Escuchado",
+        "728 · la unidad · Acierto",
+        "728 · la unidad · Escuchado",
+        "724 · el sermón · Acierto",
+        "724 · el sermón · Escuchado",
+        "720 · la oración · Acierto",
+        "720 · la oración · Escuchado",
+        "716 · la hospitalidad · Acierto",
+        "716 · la hospitalidad · Escuchado",
+        "712 · la comunidad · Acierto",
+        "712 · la comunidad · Escuchado",
+        "704 · obedecer · Acierto",
+        "704 · obedecer · Escuchado",
+        "696 · la tarea · Acierto",
+        "696 · la tarea · Escuchado",
+        "736 · la tormenta · Acierto",
+        "736 · la tormenta · Escuchado",
+        "692 · el jefe · Acierto",
+        "692 · el jefe · Escuchado",
+        "752 · el problema · Acierto",
+        "752 · el problema · Escuchado",
+        "732 · la tierra · Acierto",
+        "732 · la tierra · Escuchado",
+        "700 · cumplir · Acierto",
+        "700 · cumplir · Escuchado",
+        "708 · el fracaso · Acierto",
+        "708 · el fracaso · Escuchado",
+        "688 · la mentira · Acierto",
+        "688 · la mentira · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "admitir",
+      "demostrar",
+      "la consecuencia",
+      "luchar",
+      "la prueba",
+      "la tentación",
+      "arreglar",
+      "la dificultad",
+      "la raíz",
+      "cosechar",
+      "la sequía",
+      "la unidad",
+      "el sermón",
+      "la oración",
+      "la hospitalidad",
+      "la comunidad",
+      "obedecer",
+      "la tarea",
+      "la tormenta",
+      "el jefe",
+      "el problema",
+      "la tierra",
+      "cumplir",
+      "el fracaso",
+      "la mentira"
+    ],
+    "heard": [
+      "admitir",
+      "demostrar",
+      "la consecuencia",
+      "luchar",
+      "la prueba",
+      "la tentación",
+      "arreglar",
+      "la dificultad",
+      "la raíz",
+      "cosechar",
+      "la sequía",
+      "la unidad",
+      "el sermón",
+      "la oración",
+      "la hospitalidad",
+      "la comunidad",
+      "obedecer",
+      "la tarea",
+      "la tormenta",
+      "el jefe",
+      "el problema",
+      "la tierra",
+      "cumplir",
+      "el fracaso",
+      "la mentira"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Corrige la mentira con tiza · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Agáchate! Mantén Acción bajo las ramas.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Evita el fracaso. Huye del dragón",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Semilla para la tierra · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sigue al jefe, el jefe",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Para obedecer ve al oeste",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Muestra hospitalidad. Sábanas · Acción, la hospitalidad",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · La unidad nos ayuda. Venda · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Tira de la raíz · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Resiste la tentación. Huye del mazo",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Lee la consecuencia. Nota · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para admitir el error busca luz · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

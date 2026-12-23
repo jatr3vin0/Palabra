@@ -1,0 +1,194 @@
+[
+  {
+    "target": "el sentido",
+    "text": "Elige el sentido hacia el este",
+    "lang": "es-ES",
+    "request": 1797566630945,
+    "start": 1797566630986,
+    "end": 1797566633295
+  },
+  {
+    "target": "cambiar",
+    "text": "Para cambiar de ruta empuja la caja a la derecha",
+    "lang": "es-ES",
+    "request": 1797566633705,
+    "start": 1797566633759,
+    "end": 1797566637242
+  },
+  {
+    "target": "de memoria",
+    "text": "De memoria busca la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797566637640,
+    "start": 1797566637696,
+    "end": 1797566639999
+  },
+  {
+    "target": "la cumbre",
+    "text": "Hacia la cumbre. Tira de la cadena",
+    "lang": "es-ES",
+    "request": 1797566640389,
+    "start": 1797566640436,
+    "end": 1797566643334
+  },
+  {
+    "target": "el resplandor",
+    "text": "Busca el resplandor de la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797566643724,
+    "start": 1797566643774,
+    "end": 1797566646602
+  },
+  {
+    "target": "la virtud",
+    "text": "Practica la virtud. Rescata la estrella",
+    "lang": "es-ES",
+    "request": 1797566647010,
+    "start": 1797566647062,
+    "end": 1797566650493
+  },
+  {
+    "target": "construir",
+    "text": "Para construir empuja la caja a la derecha",
+    "lang": "es-ES",
+    "request": 1797566650903,
+    "start": 1797566650947,
+    "end": 1797566653994
+  },
+  {
+    "target": "recibir",
+    "text": "Para recibir el premio toma el regalo",
+    "lang": "es-ES",
+    "request": 1797566654402,
+    "start": 1797566654451,
+    "end": 1797566657305
+  },
+  {
+    "target": "la plenitud",
+    "text": "Busca la plenitud. Protégete con la estrella",
+    "lang": "es-ES",
+    "request": 1797566657721,
+    "start": 1797566657767,
+    "end": 1797566661436
+  },
+  {
+    "target": "la peregrinación",
+    "text": "La peregrinación empieza en la piedra",
+    "lang": "es-ES",
+    "request": 1797566661843,
+    "start": 1797566661895,
+    "end": 1797566664612
+  },
+  {
+    "target": "sentir",
+    "text": "Para sentir alivio toma la medicina",
+    "lang": "es-ES",
+    "request": 1797566665020,
+    "start": 1797566665089,
+    "end": 1797566667735
+  },
+  {
+    "target": "el profeta",
+    "text": "el profeta. Imita al profeta. Salta dos veces",
+    "lang": "es-ES",
+    "request": 1797566668142,
+    "start": 1797566668185,
+    "end": 1797566672552
+  },
+  {
+    "target": "nacer",
+    "text": "Para ver nacer la flor toma semillas",
+    "lang": "es-ES",
+    "request": 1797566672943,
+    "start": 1797566673018,
+    "end": 1797566675926
+  },
+  {
+    "target": "ensalzar",
+    "text": "Para ensalzar la bandera activa el engranaje",
+    "lang": "es-ES",
+    "request": 1797566676321,
+    "start": 1797566676381,
+    "end": 1797566679559
+  },
+  {
+    "target": "acatar",
+    "text": "Para acatar la orden elige el este",
+    "lang": "es-ES",
+    "request": 1797566679963,
+    "start": 1797566680056,
+    "end": 1797566682581
+  },
+  {
+    "target": "aludir",
+    "text": "Para aludir al bosque toma hojas",
+    "lang": "es-ES",
+    "request": 1797566682977,
+    "start": 1797566683022,
+    "end": 1797566685508
+  },
+  {
+    "target": "amonestar",
+    "text": "Para amonestar salta bajo la campana",
+    "lang": "es-ES",
+    "request": 1797566685913,
+    "start": 1797566685972,
+    "end": 1797566688737
+  },
+  {
+    "target": "segundo",
+    "text": "Usa el segundo asiento. Espera dos segundos",
+    "lang": "es-ES",
+    "request": 1797566689140,
+    "start": 1797566689216,
+    "end": 1797566693150
+  },
+  {
+    "target": "la clemencia",
+    "text": "la clemencia. Muestra clemencia. Toma la venda",
+    "lang": "es-ES",
+    "request": 1797566693553,
+    "start": 1797566693659,
+    "end": 1797566697921
+  },
+  {
+    "target": "la entereza",
+    "text": "la entereza. Con entereza empuja la estatua a la derecha",
+    "lang": "es-ES",
+    "request": 1797566698321,
+    "start": 1797566698377,
+    "end": 1797566702647
+  },
+  {
+    "target": "número",
+    "text": "Toma el número siete",
+    "lang": "es-ES",
+    "request": 1797566703059,
+    "start": 1797566703104,
+    "end": 1797566704836
+  },
+  {
+    "target": "el desprendimiento",
+    "text": "Practica el desprendimiento. Toma pan",
+    "lang": "es-ES",
+    "request": 1797566705253,
+    "start": 1797566705302,
+    "end": 1797566708738
+  },
+  {
+    "target": "periódico",
+    "text": "Para leer el periódico toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797566709139,
+    "start": 1797566709208,
+    "end": 1797566712280
+  },
+  {
+    "target": "internet",
+    "text": "Activa internet en la antena",
+    "lang": "es-ES",
+    "request": 1797566712708,
+    "start": 1797566712763,
+    "end": 1797566714952
+  }
+]

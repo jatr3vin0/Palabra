@@ -1,0 +1,582 @@
+[
+  {
+    "word": "el empleo",
+    "es": "Acepta el empleo de pastor. Cierra el redil. Empuja la caja a la placa y baja la puerta.",
+    "hint": "Empuja desde la izquierda del cajón.",
+    "actions": [
+      {
+        "k": "crate",
+        "op": "push",
+        "x": 9,
+        "y": 3
+      },
+      {
+        "k": "gate",
+        "op": "shutter",
+        "x": 26,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el siervo",
+    "es": "El siervo te enseña cómo frenar. Salta dos veces con él y detente junto a la oveja.",
+    "hint": "Busca al ayudante del pastor.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "echo",
+        "x": 33,
+        "y": 6
+      },
+      {
+        "k": "sheep",
+        "op": "wait",
+        "x": 23,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la cosecha",
+    "es": "Prepara la cosecha. Siembra el grano y rebota sobre la flor hasta el trigo.",
+    "hint": "Busca tierra junto a la nieve.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "take",
+        "x": 34,
+        "y": 9
+      },
+      {
+        "k": "soil",
+        "op": "plant",
+        "x": 43,
+        "y": 9
+      },
+      {
+        "k": "flower",
+        "op": "bounce",
+        "x": 53,
+        "y": 9
+      },
+      {
+        "k": "wheat",
+        "op": "land",
+        "x": 63,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la reunión",
+    "es": "No faltes a la reunión. Espera al pastor y corre a la segunda placa.",
+    "hint": "Cruza el hielo sin detenerte.",
+    "actions": [
+      {
+        "k": "shepherd",
+        "op": "wait",
+        "x": 69,
+        "y": 12
+      },
+      {
+        "k": "pad",
+        "op": "dash",
+        "x": 82,
+        "y": 15
+      },
+      {
+        "k": "house",
+        "op": "walk",
+        "x": 92,
+        "y": 15
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la alabanza",
+    "es": "Para iniciar la alabanza toca las dos campanas del redil con la cabeza.",
+    "hint": "Salta desde la piedra caliente.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 99,
+        "y": 15
+      },
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 107,
+        "y": 15
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la solución",
+    "es": "La solución está en la carta. Dásela al pájaro de la primera repisa.",
+    "hint": "Busca el sobre y no el libro.",
+    "actions": [
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 25,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "book"
+    ]
+  },
+  {
+    "word": "el vecino",
+    "es": "El vecino te espera en el refugio. Imita sus saltos y cierra la ventana.",
+    "hint": "Aterriza junto al vecino para repetir.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "echo",
+        "x": 46,
+        "y": 6
+      },
+      {
+        "k": "window",
+        "op": "shutter",
+        "x": 33,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la semilla",
+    "es": "Planta la semilla junto al refugio y rebota en el brote hasta el escalón seco.",
+    "hint": "No plantes la piedra.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "take",
+        "x": 19,
+        "y": 9
+      },
+      {
+        "k": "soil",
+        "op": "plant",
+        "x": 10,
+        "y": 12
+      },
+      {
+        "k": "flower",
+        "op": "bounce",
+        "x": 27,
+        "y": 12
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 34,
+        "y": 15
+      }
+    ],
+    "wrong": [
+      "rock"
+    ]
+  },
+  {
+    "word": "resistir",
+    "es": "Para resistir el frío busca el abrigo de lana y pasa la ráfaga.",
+    "hint": "La camisa no basta.",
+    "actions": [
+      {
+        "k": "coat",
+        "op": "protect",
+        "x": 44,
+        "y": 15
+      },
+      {
+        "k": "gust",
+        "op": "guard",
+        "x": 59,
+        "y": 18
+      }
+    ],
+    "wrong": [
+      "shirt"
+    ]
+  },
+  {
+    "word": "la responsabilidad",
+    "es": "Tienes la responsabilidad de entregar la manta. Lánzala al carro desde la marca dorada.",
+    "hint": "Colócate a la derecha del carro.",
+    "actions": [
+      {
+        "k": "linen",
+        "op": "take",
+        "x": 42,
+        "y": 21
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 17,
+        "y": 21
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "servir",
+    "es": "Para servir al pueblo libera a los dos viajeros atrapados en los globos.",
+    "hint": "Busca las estrellas entre las bolas de nieve.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 10,
+        "y": 3
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 35,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el esfuerzo",
+    "es": "Haz el esfuerzo de empujar la estatua sobre la placa helada.",
+    "hint": "Empuja sin saltar hasta que se cierre.",
+    "actions": [
+      {
+        "k": "statue",
+        "op": "push",
+        "x": 44,
+        "y": 6
+      },
+      {
+        "k": "gate",
+        "op": "walk",
+        "x": 72,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el huésped",
+    "es": "Cuando llegue el huésped, corre al botón que abre su refugio.",
+    "hint": "No te detengas en la canal.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "wait",
+        "x": 81,
+        "y": 9
+      },
+      {
+        "k": "pad",
+        "op": "dash",
+        "x": 94,
+        "y": 12
+      },
+      {
+        "k": "house",
+        "op": "open",
+        "x": 113,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el culto",
+    "es": "Empieza el culto. Regresa a la capilla y repite los dos saltos del pastor.",
+    "hint": "El pastor está sobre la canal.",
+    "actions": [
+      {
+        "k": "chapel",
+        "op": "walk",
+        "x": 94,
+        "y": 15
+      },
+      {
+        "k": "shepherd",
+        "op": "echo",
+        "x": 73,
+        "y": 15
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el prójimo",
+    "es": "El prójimo necesita tu ayuda. Lleva el botiquín al puesto médico de arriba.",
+    "hint": "Busca el frasco con la cruz.",
+    "actions": [
+      {
+        "k": "medicine",
+        "op": "take",
+        "x": 52,
+        "y": 15
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 31,
+        "y": 18
+      },
+      {
+        "k": "neighbor",
+        "op": "bow",
+        "x": 12,
+        "y": 18
+      }
+    ],
+    "wrong": [
+      "jar"
+    ]
+  },
+  {
+    "word": "el cielo",
+    "es": "Sube hacia el cielo por la corriente de viento y alcanza la nube.",
+    "hint": "Usa la corriente que sube.",
+    "actions": [
+      {
+        "k": "gust",
+        "op": "float",
+        "x": 11,
+        "y": 4
+      },
+      {
+        "k": "cloud",
+        "op": "land",
+        "x": 29,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el trueno",
+    "es": "Imita el trueno con la campana y pasa a la segunda cabina cuando se igualen.",
+    "hint": "Salta cuando las cabinas estén a la misma altura.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 44,
+        "y": 12
+      },
+      {
+        "k": "lift",
+        "op": "transfer",
+        "x": 53,
+        "y": 16
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 31,
+        "y": 20
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "florecer",
+    "es": "Para ver florecer la montaña planta la flor y rebota hasta el borde.",
+    "hint": "Usa semillas y agua.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "take",
+        "x": 20,
+        "y": 20
+      },
+      {
+        "k": "soil",
+        "op": "plant",
+        "x": 10,
+        "y": 24
+      },
+      {
+        "k": "flower",
+        "op": "bounce",
+        "x": 23,
+        "y": 24
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 34,
+        "y": 27
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "intentar",
+    "es": "Vuelve a intentar el salto del lago. Pisa el resorte para llegar a la barca.",
+    "hint": "Espera a caer sobre el resorte.",
+    "actions": [
+      {
+        "k": "spring",
+        "op": "bounce",
+        "x": 44,
+        "y": 27
+      },
+      {
+        "k": "boat",
+        "op": "land",
+        "x": 62,
+        "y": 27
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "perder",
+    "es": "No dejes perder al rebaño. Escapa del león y salta las cajas con las ovejas.",
+    "hint": "Corre por el último escalón.",
+    "actions": [
+      {
+        "k": "lion",
+        "op": "chase",
+        "x": 69,
+        "y": 27
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 83,
+        "y": 30
+      },
+      {
+        "k": "sheep",
+        "op": "walk",
+        "x": 97,
+        "y": 30
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la lucha",
+    "es": "Para la lucha contra el frío toma el manto, atraviesa el viento y deslízate.",
+    "hint": "La bufanda se suelta.",
+    "actions": [
+      {
+        "k": "cloak",
+        "op": "protect",
+        "x": 11,
+        "y": 9
+      },
+      {
+        "k": "gust",
+        "op": "guard",
+        "x": 31,
+        "y": 9
+      },
+      {
+        "k": "slope",
+        "op": "slide",
+        "x": 42,
+        "y": 9
+      }
+    ],
+    "wrong": [
+      "scarf"
+    ]
+  },
+  {
+    "word": "el argumento",
+    "es": "Ilumina el argumento del libro. Acompaña la luciérnaga hasta la lámpara y lee.",
+    "hint": "La abeja no ilumina el libro.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 74,
+        "y": 0
+      },
+      {
+        "k": "lamp",
+        "op": "light",
+        "x": 83,
+        "y": 3
+      },
+      {
+        "k": "book",
+        "op": "wait",
+        "x": 90,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la causa",
+    "es": "Investiga la causa del ruido en el informe y séllalo para el pastor.",
+    "hint": "Recoge el papel de la entrada.",
+    "actions": [
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 96,
+        "y": 3
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 108,
+        "y": 6
+      },
+      {
+        "k": "slot",
+        "op": "serve",
+        "x": 114,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "negar",
+    "es": "El pastor no puede negar la ayuda. Entrega la respuesta a la paloma del refugio.",
+    "hint": "Busca el ave sobre el camino.",
+    "actions": [
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 119,
+        "y": 6
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 129,
+        "y": 6
+      },
+      {
+        "k": "house",
+        "op": "open",
+        "x": 134,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  }
+]

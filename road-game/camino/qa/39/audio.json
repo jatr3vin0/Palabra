@@ -1,0 +1,186 @@
+[
+  {
+    "target": "terminar",
+    "text": "Para terminar elige la llave cuadrada · Acción",
+    "lang": "es-ES",
+    "request": 1797566961927,
+    "start": 1797566961978,
+    "end": 1797566966086
+  },
+  {
+    "target": "la prudencia",
+    "text": "la prudencia. Descansa con prudencia bajo la palmera · Acción",
+    "lang": "es-ES",
+    "request": 1797566966477,
+    "start": 1797566966522,
+    "end": 1797566972078
+  },
+  {
+    "target": "enviar",
+    "text": "Para enviar toma la carta · Acción",
+    "lang": "es-ES",
+    "request": 1797566972479,
+    "start": 1797566972523,
+    "end": 1797566975979
+  },
+  {
+    "target": "tener paciencia",
+    "text": "Hay que tener paciencia. Espera el verde",
+    "lang": "es-ES",
+    "request": 1797566976390,
+    "start": 1797566976444,
+    "end": 1797566979799
+  },
+  {
+    "target": "mover",
+    "text": "Para mover la caja pulsa Acción",
+    "lang": "es-ES",
+    "request": 1797566980198,
+    "start": 1797566980251,
+    "end": 1797566982878
+  },
+  {
+    "target": "morir",
+    "text": "Para no morir huye de la tormenta",
+    "lang": "es-ES",
+    "request": 1797566983277,
+    "start": 1797566983347,
+    "end": 1797566985685
+  },
+  {
+    "target": "minuto",
+    "text": "Descansa un minuto junto al reloj · Acción",
+    "lang": "es-ES",
+    "request": 1797566986077,
+    "start": 1797566986138,
+    "end": 1797566990194
+  },
+  {
+    "target": "la renuncia",
+    "text": "La renuncia al tesoro salva al niño · Acción",
+    "lang": "es-ES",
+    "request": 1797566990591,
+    "start": 1797566990643,
+    "end": 1797566994745
+  },
+  {
+    "target": "hacer caso",
+    "text": "Para hacer caso salta a la cadena izquierda",
+    "lang": "es-ES",
+    "request": 1797566995162,
+    "start": 1797566995214,
+    "end": 1797566998519
+  },
+  {
+    "target": "la aflicción",
+    "text": "Medicina para la aflicción · Acción",
+    "lang": "es-ES",
+    "request": 1797566998911,
+    "start": 1797566999002,
+    "end": 1797567002643
+  },
+  {
+    "target": "el salmo",
+    "text": "Ilumina el salmo. Luciérnaga · Acción",
+    "lang": "es-ES",
+    "request": 1797567003045,
+    "start": 1797567003112,
+    "end": 1797567007255
+  },
+  {
+    "target": "esclarecer",
+    "text": "Para esclarecer el camino toma luz · Acción",
+    "lang": "es-ES",
+    "request": 1797567007660,
+    "start": 1797567007709,
+    "end": 1797567011710
+  },
+  {
+    "target": "sopesar",
+    "text": "Para sopesar empuja la estatua · Acción",
+    "lang": "es-ES",
+    "request": 1797567012106,
+    "start": 1797567012176,
+    "end": 1797567016024
+  },
+  {
+    "target": "crear",
+    "text": "Para crear vida toma semillas · Acción",
+    "lang": "es-ES",
+    "request": 1797567016423,
+    "start": 1797567016463,
+    "end": 1797567020277
+  },
+  {
+    "target": "persistir",
+    "text": "Hay que persistir. Salta al resorte",
+    "lang": "es-ES",
+    "request": 1797567020677,
+    "start": 1797567020729,
+    "end": 1797567023878
+  },
+  {
+    "target": "ahondar",
+    "text": "Para ahondar el canal toma la piedra · Acción",
+    "lang": "es-ES",
+    "request": 1797567024284,
+    "start": 1797567024329,
+    "end": 1797567028305
+  },
+  {
+    "target": "la mesura",
+    "text": "la mesura. Navega con mesura. Balsa · Acción",
+    "lang": "es-ES",
+    "request": 1797567028719,
+    "start": 1797567028768,
+    "end": 1797567033617
+  },
+  {
+    "target": "la mansedumbre",
+    "text": "la mansedumbre. Con mansedumbre toma la venda · Acción",
+    "lang": "es-ES",
+    "request": 1797567034027,
+    "start": 1797567034081,
+    "end": 1797567039185
+  },
+  {
+    "target": "siglo",
+    "text": "Parece un siglo. Descansa bajo el pino · Acción",
+    "lang": "es-ES",
+    "request": 1797567039592,
+    "start": 1797567039636,
+    "end": 1797567044461
+  },
+  {
+    "target": "el desasosiego",
+    "text": "Huye del desasosiego de la tormenta",
+    "lang": "es-ES",
+    "request": 1797567044875,
+    "start": 1797567044919,
+    "end": 1797567047664
+  },
+  {
+    "target": "la avaricia",
+    "text": "Evita la avaricia. Imán · Acción",
+    "lang": "es-ES",
+    "request": 1797567048075,
+    "start": 1797567048119,
+    "end": 1797567051939
+  },
+  {
+    "target": "página",
+    "text": "Toma la página · Acción",
+    "lang": "es-ES",
+    "request": 1797567052342,
+    "start": 1797567052446,
+    "end": 1797567055345
+  },
+  {
+    "target": "noticia",
+    "text": "Toma la noticia · Acción",
+    "lang": "es-ES",
+    "request": 1797567055741,
+    "start": 1797567055821,
+    "end": 1797567058700
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "target": "suyo",
+    "text": "El pan es suyo. Tómalo",
+    "lang": "es-ES",
+    "request": 1797563982683,
+    "start": 1797563982769,
+    "end": 1797563985293
+  },
+  {
+    "target": "egoísta",
+    "text": "Persigue al ratón egoísta",
+    "lang": "es-ES",
+    "request": 1797563985701,
+    "start": 1797563985771,
+    "end": 1797563987906
+  },
+  {
+    "target": "fútbol",
+    "text": "Toma el balón de fútbol",
+    "lang": "es-ES",
+    "request": 1797563988298,
+    "start": 1797563988370,
+    "end": 1797563990328
+  },
+  {
+    "target": "jugador",
+    "text": "Rebota como un jugador",
+    "lang": "es-ES",
+    "request": 1797563990732,
+    "start": 1797563990790,
+    "end": 1797563992825
+  },
+  {
+    "target": "llegaste",
+    "text": "Llegaste. Sube la cadena",
+    "lang": "es-ES",
+    "request": 1797563993228,
+    "start": 1797563993303,
+    "end": 1797563995782
+  },
+  {
+    "target": "oró",
+    "text": "El niño oró. Inclínate",
+    "lang": "es-ES",
+    "request": 1797563996182,
+    "start": 1797563996339,
+    "end": 1797563998774
+  },
+  {
+    "target": "gigante",
+    "text": "Despierta al gigante",
+    "lang": "es-ES",
+    "request": 1797563999184,
+    "start": 1797563999242,
+    "end": 1797564001035
+  },
+  {
+    "target": "gol",
+    "text": "Para marcar gol toma el balón",
+    "lang": "es-ES",
+    "request": 1797564001460,
+    "start": 1797564001518,
+    "end": 1797564003950
+  },
+  {
+    "target": "peleó",
+    "text": "Peleó con el escudo. Tómalo",
+    "lang": "es-ES",
+    "request": 1797564004344,
+    "start": 1797564004416,
+    "end": 1797564007073
+  },
+  {
+    "target": "luego",
+    "text": "Espera y luego avanza",
+    "lang": "es-ES",
+    "request": 1797564007482,
+    "start": 1797564007552,
+    "end": 1797564009471
+  },
+  {
+    "target": "campeón",
+    "text": "Toma la luz del campeón",
+    "lang": "es-ES",
+    "request": 1797564009878,
+    "start": 1797564009934,
+    "end": 1797564011955
+  },
+  {
+    "target": "escucharon",
+    "text": "Escucharon la campana. Toma el plato",
+    "lang": "es-ES",
+    "request": 1797564012378,
+    "start": 1797564012444,
+    "end": 1797564015708
+  },
+  {
+    "target": "honda",
+    "text": "Elige la cesta honda",
+    "lang": "es-ES",
+    "request": 1797564016113,
+    "start": 1797564016169,
+    "end": 1797564017928
+  },
+  {
+    "target": "se levantan",
+    "text": "Se levantan los escalones. Toma la cena",
+    "lang": "es-ES",
+    "request": 1797564018332,
+    "start": 1797564018385,
+    "end": 1797564021732
+  },
+  {
+    "target": "costa",
+    "text": "Salta hacia la costa",
+    "lang": "es-ES",
+    "request": 1797564022137,
+    "start": 1797564022194,
+    "end": 1797564023950
+  },
+  {
+    "target": "diente",
+    "text": "Perdió un diente. Libera el globo",
+    "lang": "es-ES",
+    "request": 1797564024356,
+    "start": 1797564024427,
+    "end": 1797564027630
+  },
+  {
+    "target": "la maleta",
+    "text": "Toma la maleta",
+    "lang": "es-ES",
+    "request": 1797564028105,
+    "start": 1797564028177,
+    "end": 1797564029522
+  },
+  {
+    "target": "ruta",
+    "text": "Sube por la ruta alta",
+    "lang": "es-ES",
+    "request": 1797564029954,
+    "start": 1797564030029,
+    "end": 1797564031903
+  },
+  {
+    "target": "buscar",
+    "text": "Para buscar usa la vela",
+    "lang": "es-ES",
+    "request": 1797564032314,
+    "start": 1797564032387,
+    "end": 1797564034320
+  },
+  {
+    "target": "peligroso",
+    "text": "El gato es peligroso. Despiértalo",
+    "lang": "es-ES",
+    "request": 1797564034713,
+    "start": 1797564034791,
+    "end": 1797564037845
+  },
+  {
+    "target": "barrio",
+    "text": "Entra en la casa del barrio",
+    "lang": "es-ES",
+    "request": 1797564038301,
+    "start": 1797564038384,
+    "end": 1797564040512
+  },
+  {
+    "target": "la cabeza",
+    "text": "Toma la venda para la cabeza",
+    "lang": "es-ES",
+    "request": 1797564040920,
+    "start": 1797564040967,
+    "end": 1797564043181
+  },
+  {
+    "target": "el pie",
+    "text": "Trae agua para el pie",
+    "lang": "es-ES",
+    "request": 1797564043586,
+    "start": 1797564043645,
+    "end": 1797564045459
+  },
+  {
+    "target": "ganado",
+    "text": "Llama al ganado",
+    "lang": "es-ES",
+    "request": 1797564045872,
+    "start": 1797564045924,
+    "end": 1797564047326
+  }
+]

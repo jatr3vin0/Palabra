@@ -1,0 +1,98 @@
+{
+  "game": 29,
+  "build": "dc0d8516768a1e4863d2ef32a04a0b68c992ab156a6597761d1ee4d7434b18f1",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Letras de LUZ",
+        "lives": 3,
+        "frame": 457
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Letras de LUZ",
+        "lives": 4,
+        "frame": 748
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "regla",
+        "lives": 6,
+        "frame": 2492
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "letra",
+        "lives": 8,
+        "frame": 4090
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el error",
+        "lives": 10,
+        "frame": 6673
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "el salario",
+        "lives": 11,
+        "frame": 8296
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "congregarse",
+        "lives": 13,
+        "frame": 10269
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "el mundo",
+        "lives": 15,
+        "frame": 12005
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "cocina",
+        "lives": 17,
+        "frame": 14436
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "sala",
+        "lives": 19,
+        "frame": 16367
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "papel",
+        "lives": 20,
+        "frame": 18894
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "el propósito",
+        "lives": 22,
+        "frame": 20260
+      }
+    ],
+    "lives": 22,
+    "awarded": 25,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

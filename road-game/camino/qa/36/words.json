@@ -1,0 +1,526 @@
+[
+  {
+    "word": "convencer",
+    "prompt": "Intenta convencer al guía. Manda el mapa de las raíces con la paloma.",
+    "correction": "Usa el mapa y no el libro.",
+    "actions": [
+      {
+        "art": "map",
+        "move": "press",
+        "recovery": "convencer · Derecha →"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "convencer · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "book"
+    ]
+  },
+  {
+    "word": "la culpa",
+    "prompt": "Deja la culpa atrás. Escapa de la sombra y salta el tronco hasta el farol.",
+    "correction": "No pares en el tronco.",
+    "actions": [
+      {
+        "art": "dragon",
+        "move": "touch",
+        "recovery": "la culpa · ← Izquierda"
+      },
+      {
+        "art": "log",
+        "move": "jump",
+        "recovery": "la culpa · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "la culpa · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "el discernimiento",
+    "prompt": "Usa el discernimiento para escoger el documento con sello y llevarlo a la torre.",
+    "correction": "La otra hoja está en blanco.",
+    "actions": [
+      {
+        "art": "sealed",
+        "move": "press",
+        "recovery": "el discernimiento · Derecha →"
+      },
+      {
+        "art": "stamp",
+        "move": "press",
+        "recovery": "el discernimiento · ← Izquierda"
+      },
+      {
+        "art": "castle",
+        "move": "deliver",
+        "recovery": "el discernimiento · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "paper"
+    ]
+  },
+  {
+    "word": "contradecir",
+    "prompt": "Para contradecir al guía que dice que no hay luz, lleva el insecto luminoso a la lámpara.",
+    "correction": "Busca el insecto que brilla.",
+    "actions": [
+      {
+        "art": "firefly",
+        "move": "press",
+        "recovery": "contradecir · ← Izquierda"
+      },
+      {
+        "art": "darkLamp",
+        "move": "press",
+        "recovery": "contradecir · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "bee"
+    ]
+  },
+  {
+    "word": "el arrepentimiento",
+    "prompt": "Muestra el arrepentimiento. Regresa a liberar a los dos niños de los globos.",
+    "correction": "Busca las estrellas del rescate.",
+    "actions": [
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "el arrepentimiento · Derecha →"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "el arrepentimiento · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la fidelidad",
+    "prompt": "Demuestra la fidelidad al médico. Cruza con la venda hasta la clínica alta.",
+    "correction": "Elige la venda limpia.",
+    "actions": [
+      {
+        "art": "bandage",
+        "move": "press",
+        "recovery": "la fidelidad · ← Izquierda"
+      },
+      {
+        "art": "spring",
+        "move": "jump",
+        "recovery": "la fidelidad · ← Izquierda"
+      },
+      {
+        "art": "hospital",
+        "move": "deliver",
+        "recovery": "la fidelidad · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "scarf"
+    ]
+  },
+  {
+    "word": "el pecado",
+    "prompt": "Huye del pecado. Evita la tentación del tesoro y salta las cajas.",
+    "correction": "Corre hacia la luz entre las ramas.",
+    "actions": [
+      {
+        "art": "snake",
+        "move": "touch",
+        "recovery": "el pecado · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "jump",
+        "recovery": "el pecado · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "el pecado · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "chest"
+    ]
+  },
+  {
+    "word": "la injusticia",
+    "prompt": "Corrige la injusticia de la balanza. Empuja la pesa hasta la placa central.",
+    "correction": "No abandones el peso.",
+    "actions": [
+      {
+        "art": "statue",
+        "move": "press",
+        "recovery": "la injusticia · ← Izquierda"
+      },
+      {
+        "art": "pad",
+        "move": "pushEnd",
+        "recovery": "la injusticia · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "el castigo",
+    "prompt": "Termina el castigo. Sube con la llave grande y abre la celda.",
+    "correction": "La llave de flecha es pequeña.",
+    "actions": [
+      {
+        "art": "bigKey",
+        "move": "press",
+        "recovery": "el castigo · ← Izquierda"
+      },
+      {
+        "art": "stairs",
+        "move": "jump",
+        "recovery": "el castigo · ← Izquierda"
+      },
+      {
+        "art": "lock",
+        "move": "deliver",
+        "recovery": "el castigo · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "arrowKey"
+    ]
+  },
+  {
+    "word": "por consiguiente",
+    "prompt": "El puente se hundió. Por consiguiente envía el aviso con la paloma.",
+    "correction": "El cuervo va hacia el puente.",
+    "actions": [
+      {
+        "art": "mail",
+        "move": "press",
+        "recovery": "por consiguiente · Derecha →"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "por consiguiente · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "crow"
+    ]
+  },
+  {
+    "word": "advertir",
+    "prompt": "Para advertir del enjambre toca las campanas sobre el camino.",
+    "correction": "Salta bajo las dos campanas.",
+    "actions": [
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "advertir · ← Izquierda"
+      },
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "advertir · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la envidia",
+    "prompt": "La envidia despierta al león. Salta el cargamento y refúgiate en el árbol.",
+    "correction": "Salta frente al saco.",
+    "actions": [
+      {
+        "art": "lion",
+        "move": "touch",
+        "recovery": "la envidia · Derecha →"
+      },
+      {
+        "art": "sack",
+        "move": "jump",
+        "recovery": "la envidia · ← Izquierda"
+      },
+      {
+        "art": "pine",
+        "move": "touch",
+        "recovery": "la envidia · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "el pobre",
+    "prompt": "El pobre viajero está herido. Busca agua y mantén Acción para ayudarlo.",
+    "correction": "Usa agua limpia.",
+    "actions": [
+      {
+        "art": "water",
+        "move": "press",
+        "recovery": "el pobre · ← Izquierda"
+      },
+      {
+        "art": "injured",
+        "move": "heal",
+        "recovery": "el pobre · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "mud"
+    ]
+  },
+  {
+    "word": "el gobierno",
+    "prompt": "El gobierno manda un guía. Salta dos veces como el guardia de la ciudad.",
+    "correction": "Busca al guardia uniformado.",
+    "actions": [
+      {
+        "art": "guard",
+        "move": "touch",
+        "recovery": "el gobierno · Derecha →"
+      },
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "el gobierno · ← Izquierda"
+      },
+      {
+        "art": "rail",
+        "move": "jump",
+        "recovery": "el gobierno · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "child"
+    ]
+  },
+  {
+    "word": "el huérfano",
+    "prompt": "El huérfano tiene hambre. Dale pan y comparte el resto con su cuidadora.",
+    "correction": "Primero busca la hogaza en el claro.",
+    "actions": [
+      {
+        "art": "bread",
+        "move": "press",
+        "recovery": "el huérfano · ← Izquierda"
+      },
+      {
+        "art": "child",
+        "move": "deliver",
+        "recovery": "el huérfano · ← Izquierda"
+      },
+      {
+        "art": "mother",
+        "move": "deliver",
+        "recovery": "el huérfano · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "egg"
+    ]
+  },
+  {
+    "word": "oprimir",
+    "prompt": "Para oprimir el interruptor empuja la caja de la escalera hasta el centro.",
+    "correction": "No dejes la caja a un lado.",
+    "actions": [
+      {
+        "art": "crate",
+        "move": "press",
+        "recovery": "oprimir · ← Izquierda"
+      },
+      {
+        "art": "pad",
+        "move": "pushEnd",
+        "recovery": "oprimir · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "consolar",
+    "prompt": "Para consolar a los niños baja los dos globos atrapados en el árbol.",
+    "correction": "Activa las estrellas a ambos lados.",
+    "actions": [
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "consolar · Derecha →"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "consolar · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la lealtad",
+    "prompt": "Muestra la lealtad de un amigo. Lleva la medicina a la clínica por el puente.",
+    "correction": "Salta en el centro de la pasarela.",
+    "actions": [
+      {
+        "art": "medicine",
+        "move": "press",
+        "recovery": "la lealtad · ← Izquierda"
+      },
+      {
+        "art": "bridge",
+        "move": "jump",
+        "recovery": "la lealtad · ← Izquierda"
+      },
+      {
+        "art": "hospital",
+        "move": "deliver",
+        "recovery": "la lealtad · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "oil"
+    ]
+  },
+  {
+    "word": "el rencor",
+    "prompt": "Deja el rencor. Escapa del gigante y salta el carro de ramas.",
+    "correction": "Busca la salida del túnel.",
+    "actions": [
+      {
+        "art": "maul",
+        "move": "touch",
+        "recovery": "el rencor · Derecha →"
+      },
+      {
+        "art": "wagon",
+        "move": "jump",
+        "recovery": "el rencor · ← Izquierda"
+      },
+      {
+        "art": "tunnel",
+        "move": "touch",
+        "recovery": "el rencor · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la serenidad",
+    "prompt": "Recupera la serenidad. Descansa junto al arroyo hasta el ocaso.",
+    "correction": "El banco está lejos del enjambre.",
+    "actions": [
+      {
+        "art": "chair",
+        "move": "press",
+        "recovery": "la serenidad · ← Izquierda"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "la serenidad · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "bee"
+    ]
+  },
+  {
+    "word": "a propósito",
+    "prompt": "Apagaron el farol a propósito. Busca una luciérnaga para encenderlo.",
+    "correction": "No sigas a las abejas.",
+    "actions": [
+      {
+        "art": "firefly",
+        "move": "press",
+        "recovery": "a propósito · Derecha →"
+      },
+      {
+        "art": "darkLamp",
+        "move": "press",
+        "recovery": "a propósito · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "bee"
+    ]
+  },
+  {
+    "word": "puesto que",
+    "prompt": "Puesto que falta el sello, recupera la carta y llévala a la torre.",
+    "correction": "Necesitas el correo del guía.",
+    "actions": [
+      {
+        "art": "mail",
+        "move": "press",
+        "recovery": "puesto que · ← Izquierda"
+      },
+      {
+        "art": "stamp",
+        "move": "press",
+        "recovery": "puesto que · ← Izquierda"
+      },
+      {
+        "art": "castle",
+        "move": "deliver",
+        "recovery": "puesto que · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "book"
+    ]
+  },
+  {
+    "word": "la voluntad",
+    "prompt": "Expresa la voluntad de seguir. Envía la respuesta con la paloma del claro.",
+    "correction": "Elige el ave de plumas blancas.",
+    "actions": [
+      {
+        "art": "paper",
+        "move": "press",
+        "recovery": "la voluntad · Derecha →"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "la voluntad · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "crow"
+    ]
+  },
+  {
+    "word": "el misterio",
+    "prompt": "Resuelve el misterio. Ilumina la escalera escondida y salta hasta el arco.",
+    "correction": "La luz descubre los escalones.",
+    "actions": [
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "el misterio · ← Izquierda"
+      },
+      {
+        "art": "steps",
+        "move": "jump",
+        "recovery": "el misterio · ← Izquierda"
+      },
+      {
+        "art": "arch",
+        "move": "touch",
+        "recovery": "el misterio · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "moon"
+    ]
+  }
+]

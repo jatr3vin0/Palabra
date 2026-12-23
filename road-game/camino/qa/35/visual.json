@@ -1,0 +1,935 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "rechazar",
+      "art": "mail",
+      "voice": "★ +6 · rechazar · 1/24 Recto · Para rechazar el oro toma la carta · Acción\nto reject",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para rechazar el oro toma la carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "rechazar",
+      "art": "dove",
+      "voice": "★ +6 · rechazar · 1/24 Recto · Devuélvela a la paloma\nto reject",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para rechazar el oro toma la carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "la conclusión",
+      "art": "firefly",
+      "voice": "la conclusión · 2/24 Recto · Busca la conclusión. Luciérnaga · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Busca la conclusión. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "la conclusión",
+      "art": "lamp",
+      "voice": "la conclusión · 2/24 Recto · Enciende la luz · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Busca la conclusión. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "la conclusión",
+      "art": "book",
+      "voice": "la conclusión · 2/24 Recto · Lee el libro",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Busca la conclusión. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "la conciencia",
+      "art": "paper",
+      "voice": "la conciencia · 3/24 Recto · Escucha a la conciencia. Nota · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Escucha a la conciencia. Nota · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "la conciencia",
+      "art": "stamp",
+      "voice": "la conciencia · 3/24 Recto · Sella el papel · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Escucha a la conciencia. Nota · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "la conciencia",
+      "art": "castle",
+      "voice": "la conciencia · 3/24 Recto · Entrégalo en el castillo",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Escucha a la conciencia. Nota · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "museo",
+      "art": "picture",
+      "voice": "museo · 4/24 Recto · Busca el cuadro del museo",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Busca el cuadro del museo"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "museo",
+      "art": "door",
+      "voice": "museo · 4/24 Recto · Entra sin saltar",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Busca el cuadro del museo"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "museo",
+      "art": "star",
+      "voice": "museo · 4/24 Recto · Salta a la estrella",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Busca el cuadro del museo"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "la guerra",
+      "art": "shield",
+      "voice": "★ +6 · la guerra · 5/24 Recto · Evita la guerra. Escudo · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Evita la guerra. Escudo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "la guerra",
+      "art": "thorn",
+      "voice": "★ +6 · la guerra · 5/24 Recto · Cruza las espinas",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Evita la guerra. Escudo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "la guerra",
+      "art": "dove",
+      "voice": "★ +6 · la guerra · 5/24 Recto · Sigue a la paloma",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Evita la guerra. Escudo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "la sabiduría",
+      "art": "book",
+      "voice": "la sabiduría · 6/24 Recto · Busca la sabiduría en el libro · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Busca la sabiduría en el libro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "la sabiduría",
+      "art": "dove",
+      "voice": "la sabiduría · 6/24 Recto · Dáselo a la paloma",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Busca la sabiduría en el libro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "preguntar",
+      "art": "firefly",
+      "voice": "preguntar · 7/24 Recto · Para preguntar toma la luz · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Para preguntar toma la luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "preguntar",
+      "art": "lamp",
+      "voice": "preguntar · 7/24 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Para preguntar toma la luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "preguntar",
+      "art": "neighbor",
+      "voice": "preguntar · 7/24 Recto · Habla con el vecino",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Para preguntar toma la luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "la esclavitud",
+      "art": "bigKey",
+      "voice": "la esclavitud · 8/24 Recto · Acaba con la esclavitud. Llave grande · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Acaba con la esclavitud. Llave grande · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "la esclavitud",
+      "art": "stairs",
+      "voice": "la esclavitud · 8/24 Recto · Salta la escalera",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Acaba con la esclavitud. Llave grande · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "la esclavitud",
+      "art": "lock",
+      "voice": "la esclavitud · 8/24 Recto · Abre la cerradura",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Acaba con la esclavitud. Llave grande · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "palacio",
+      "art": "castle",
+      "voice": "palacio · 9/24 Recto · Entra en el palacio",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Entra en el palacio"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "palacio",
+      "art": "star",
+      "voice": "palacio · 9/24 Recto · Salta a la estrella",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Entra en el palacio"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "oro",
+      "art": "magnet",
+      "voice": "★ +6 · oro · 10/24 Recto · Busca oro. Imán · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Busca oro. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "oro",
+      "art": "coin",
+      "voice": "★ +6 · oro · 10/24 Recto · Recoge cinco monedas",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Busca oro. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "la misericordia",
+      "art": "balloon",
+      "voice": "la misericordia · 11/24 Recto · Muestra misericordia. Suelta el globo · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "la misericordia. Muestra misericordia. Suelta el globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "la misericordia",
+      "art": "spring",
+      "voice": "la misericordia · 11/24 Recto · Salta al resorte",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "la misericordia. Muestra misericordia. Suelta el globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "la misericordia",
+      "art": "balloon",
+      "voice": "la misericordia · 11/24 Recto · Libera el otro · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "la misericordia. Muestra misericordia. Suelta el globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "la gratitud",
+      "art": "child",
+      "voice": "la gratitud · 12/24 Recto · Muestra gratitud. Sigue al niño",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "la gratitud. Muestra gratitud. Sigue al niño"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "la gratitud",
+      "art": "chain",
+      "voice": "la gratitud · 12/24 Recto · Salta la cuerda",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "la gratitud. Muestra gratitud. Sigue al niño"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "la gratitud",
+      "art": "chain",
+      "voice": "la gratitud · 12/24 Recto · Salta la segunda",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "la gratitud. Muestra gratitud. Sigue al niño"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "el juez",
+      "art": "guard",
+      "voice": "el juez · 13/24 Recto · Activa la señal del juez · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Activa la señal del juez · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "el juez",
+      "art": "statue",
+      "voice": "el juez · 13/24 Recto · Corre a la estatua",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Activa la señal del juez · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "edificio",
+      "art": "brick",
+      "voice": "edificio · 14/24 Recto · Busca el ladrillo del edificio",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Busca el ladrillo del edificio"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "edificio",
+      "art": "door",
+      "voice": "edificio · 14/24 Recto · Entra sin saltar",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Busca el ladrillo del edificio"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "edificio",
+      "art": "star",
+      "voice": "edificio · 14/24 Recto · Salta a la estrella",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Busca el ladrillo del edificio"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "defender",
+      "art": "lamp",
+      "voice": "★ +6 · defender · 15/24 Recto · Para defender al niño toma luz · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Para defender al niño toma luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "defender",
+      "art": "thorn",
+      "voice": "★ +6 · defender · 15/24 Recto · Cruza las espinas",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Para defender al niño toma luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "defender",
+      "art": "child",
+      "voice": "★ +6 · defender · 15/24 Recto · Busca al niño",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Para defender al niño toma luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "trabajar",
+      "art": "rock",
+      "voice": "trabajar · 16/24 Recto · Vamos a trabajar. Empuja · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Vamos a trabajar. Empuja · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "trabajar",
+      "art": "pad",
+      "voice": "trabajar · 16/24 Recto · Lleva la piedra al centro",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Vamos a trabajar. Empuja · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "el consuelo",
+      "art": "linen",
+      "voice": "el consuelo · 17/24 Recto · Dale consuelo. Toma las sábanas · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "el consuelo. Dale consuelo. Toma las sábanas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "el consuelo",
+      "art": "stairs",
+      "voice": "el consuelo · 17/24 Recto · Salta los escalones",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "el consuelo. Dale consuelo. Toma las sábanas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "el consuelo",
+      "art": "hospital",
+      "voice": "el consuelo · 17/24 Recto · Entrega en la clínica",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "el consuelo. Dale consuelo. Toma las sábanas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "reconciliar",
+      "art": "bandage",
+      "voice": "reconciliar · 18/24 Recto · Para reconciliar toma la venda · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para reconciliar toma la venda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "reconciliar",
+      "art": "injured",
+      "voice": "reconciliar · 18/24 Recto · Cura al herido · Mantén Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para reconciliar toma la venda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "la angustia",
+      "art": "maul",
+      "voice": "la angustia · 19/24 Recto · Huye de la angustia del gigante",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Huye de la angustia del gigante"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "la angustia",
+      "art": "sack",
+      "voice": "la angustia · 19/24 Recto · Salta el saco",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Huye de la angustia del gigante"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "la angustia",
+      "art": "flag",
+      "voice": "la angustia · 19/24 Recto · Llega a la bandera",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Huye de la angustia del gigante"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "no obstante",
+      "art": "paper",
+      "voice": "★ +6 · no obstante · 20/24 Recto · No obstante toma la nota · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "No obstante toma la nota · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "no obstante",
+      "art": "stamp",
+      "voice": "★ +6 · no obstante · 20/24 Recto · Séllala · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "No obstante toma la nota · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "no obstante",
+      "art": "castle",
+      "voice": "★ +6 · no obstante · 20/24 Recto · Entrégala al castillo",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "No obstante toma la nota · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "regresar",
+      "art": "north",
+      "voice": "regresar · 21/24 Recto · Para regresar ve al norte",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para regresar ve al norte"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "regresar",
+      "art": "chain",
+      "voice": "regresar · 21/24 Recto · Salta la cadena",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para regresar ve al norte"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "regresar",
+      "art": "arch",
+      "voice": "regresar · 21/24 Recto · Cruza el arco",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para regresar ve al norte"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "dado que",
+      "art": "mail",
+      "voice": "dado que · 22/24 Recto · Dado que hay correo toma la carta · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Dado que hay correo toma la carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "dado que",
+      "art": "dove",
+      "voice": "dado que · 22/24 Recto · Dásela a la paloma",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Dado que hay correo toma la carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "ahora bien",
+      "art": "firefly",
+      "voice": "ahora bien · 23/24 Recto · Ahora bien busca la luciérnaga · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Ahora bien busca la luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "ahora bien",
+      "art": "darkLamp",
+      "voice": "ahora bien · 23/24 Recto · Enciende la lámpara · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Ahora bien busca la luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "empezar",
+      "art": "bell",
+      "voice": "empezar · 24/24 Recto · Para empezar salta a la campana",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Para empezar salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "empezar",
+      "art": "gate",
+      "voice": "empezar · 24/24 Recto · Pasa la puerta sin saltar",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Para empezar salta a la campana"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Para rechazar el oro toma la carta · Acción"
+    ],
+    [
+      1,
+      "es-ES",
+      "Busca la conclusión. Luciérnaga · Acción"
+    ],
+    [
+      2,
+      "es-ES",
+      "Escucha a la conciencia. Nota · Acción"
+    ],
+    [
+      3,
+      "es-ES",
+      "Busca el cuadro del museo"
+    ],
+    [
+      4,
+      "es-ES",
+      "Evita la guerra. Escudo · Acción"
+    ],
+    [
+      5,
+      "es-ES",
+      "Busca la sabiduría en el libro · Acción"
+    ],
+    [
+      6,
+      "es-ES",
+      "Para preguntar toma la luz · Acción"
+    ],
+    [
+      7,
+      "es-ES",
+      "Acaba con la esclavitud. Llave grande · Acción"
+    ],
+    [
+      8,
+      "es-ES",
+      "Entra en el palacio"
+    ],
+    [
+      9,
+      "es-ES",
+      "Busca oro. Imán · Acción"
+    ],
+    [
+      10,
+      "es-ES",
+      "la misericordia. Muestra misericordia. Suelta el globo · Acción"
+    ],
+    [
+      11,
+      "es-ES",
+      "la gratitud. Muestra gratitud. Sigue al niño"
+    ],
+    [
+      12,
+      "es-ES",
+      "Activa la señal del juez · Acción"
+    ],
+    [
+      13,
+      "es-ES",
+      "Busca el ladrillo del edificio"
+    ],
+    [
+      14,
+      "es-ES",
+      "Para defender al niño toma luz · Acción"
+    ],
+    [
+      15,
+      "es-ES",
+      "Vamos a trabajar. Empuja · Acción"
+    ],
+    [
+      16,
+      "es-ES",
+      "el consuelo. Dale consuelo. Toma las sábanas · Acción"
+    ],
+    [
+      17,
+      "es-ES",
+      "Para reconciliar toma la venda · Acción"
+    ],
+    [
+      18,
+      "es-ES",
+      "Huye de la angustia del gigante"
+    ],
+    [
+      19,
+      "es-ES",
+      "No obstante toma la nota · Acción"
+    ],
+    [
+      20,
+      "es-ES",
+      "Para regresar ve al norte"
+    ],
+    [
+      21,
+      "es-ES",
+      "Dado que hay correo toma la carta · Acción"
+    ],
+    [
+      22,
+      "es-ES",
+      "Ahora bien busca la luciérnaga · Acción"
+    ],
+    [
+      23,
+      "es-ES",
+      "Para empezar salta a la campana"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 225
+}

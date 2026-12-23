@@ -1,0 +1,202 @@
+[
+  {
+    "target": "la mentira",
+    "text": "Corrige la mentira con tiza · Acción",
+    "lang": "es-ES",
+    "request": 1797565402736,
+    "start": 1797565402805,
+    "end": 1797565406523
+  },
+  {
+    "target": "el fracaso",
+    "text": "Evita el fracaso. Huye del dragón",
+    "lang": "es-ES",
+    "request": 1797565406934,
+    "start": 1797565407039,
+    "end": 1797565410316
+  },
+  {
+    "target": "cumplir",
+    "text": "Para cumplir el encargo elige norte · Acción",
+    "lang": "es-ES",
+    "request": 1797565410705,
+    "start": 1797565410773,
+    "end": 1797565414878
+  },
+  {
+    "target": "la tierra",
+    "text": "Semilla para la tierra · Acción",
+    "lang": "es-ES",
+    "request": 1797565415273,
+    "start": 1797565415325,
+    "end": 1797565418543
+  },
+  {
+    "target": "el problema",
+    "text": "Resuelve el problema. Luciérnaga · Acción",
+    "lang": "es-ES",
+    "request": 1797565418942,
+    "start": 1797565419010,
+    "end": 1797565423425
+  },
+  {
+    "target": "el jefe",
+    "text": "el jefe. Sigue al jefe",
+    "lang": "es-ES",
+    "request": 1797565423820,
+    "start": 1797565423877,
+    "end": 1797565426318
+  },
+  {
+    "target": "la tormenta",
+    "text": "Escapa de la tormenta",
+    "lang": "es-ES",
+    "request": 1797565426720,
+    "start": 1797565426767,
+    "end": 1797565428606
+  },
+  {
+    "target": "la tarea",
+    "text": "Recoge la tarea · Acción",
+    "lang": "es-ES",
+    "request": 1797565429029,
+    "start": 1797565429083,
+    "end": 1797565432016
+  },
+  {
+    "target": "obedecer",
+    "text": "Para obedecer ve al oeste",
+    "lang": "es-ES",
+    "request": 1797565432416,
+    "start": 1797565432463,
+    "end": 1797565434530
+  },
+  {
+    "target": "la comunidad",
+    "text": "Ayuda a la comunidad. Suelta un globo · Acción",
+    "lang": "es-ES",
+    "request": 1797565434946,
+    "start": 1797565434998,
+    "end": 1797565439787
+  },
+  {
+    "target": "la hospitalidad",
+    "text": "la hospitalidad. Muestra hospitalidad. Sábanas · Acción",
+    "lang": "es-ES",
+    "request": 1797565440188,
+    "start": 1797565440228,
+    "end": 1797565445816
+  },
+  {
+    "target": "la oración",
+    "text": "Empieza la oración con el niño · Acción",
+    "lang": "es-ES",
+    "request": 1797565446209,
+    "start": 1797565446252,
+    "end": 1797565450028
+  },
+  {
+    "target": "el sermón",
+    "text": "Para el sermón salta a la campana",
+    "lang": "es-ES",
+    "request": 1797565450437,
+    "start": 1797565450494,
+    "end": 1797565452984
+  },
+  {
+    "target": "la unidad",
+    "text": "La unidad nos ayuda. Venda · Acción",
+    "lang": "es-ES",
+    "request": 1797565453426,
+    "start": 1797565453574,
+    "end": 1797565457544
+  },
+  {
+    "target": "la sequía",
+    "text": "la sequía. Hay sequía. Cruza al sol",
+    "lang": "es-ES",
+    "request": 1797565457956,
+    "start": 1797565458016,
+    "end": 1797565461677
+  },
+  {
+    "target": "cosechar",
+    "text": "Para cosechar toma semillas · Acción",
+    "lang": "es-ES",
+    "request": 1797565462076,
+    "start": 1797565462139,
+    "end": 1797565465835
+  },
+  {
+    "target": "la raíz",
+    "text": "Tira de la raíz · Acción",
+    "lang": "es-ES",
+    "request": 1797565466238,
+    "start": 1797565466308,
+    "end": 1797565469112
+  },
+  {
+    "target": "la dificultad",
+    "text": "Supera la dificultad. Verde · Acción",
+    "lang": "es-ES",
+    "request": 1797565469508,
+    "start": 1797565469572,
+    "end": 1797565473821
+  },
+  {
+    "target": "arreglar",
+    "text": "Para arreglar la cerca empuja · Acción",
+    "lang": "es-ES",
+    "request": 1797565474253,
+    "start": 1797565474381,
+    "end": 1797565478153
+  },
+  {
+    "target": "la tentación",
+    "text": "Resiste la tentación. Huye del mazo",
+    "lang": "es-ES",
+    "request": 1797565478560,
+    "start": 1797565478735,
+    "end": 1797565482032
+  },
+  {
+    "target": "la prueba",
+    "text": "Para la prueba salta al resorte",
+    "lang": "es-ES",
+    "request": 1797565482419,
+    "start": 1797565482475,
+    "end": 1797565484885
+  },
+  {
+    "target": "luchar",
+    "text": "Para luchar ponte la capa · Acción",
+    "lang": "es-ES",
+    "request": 1797565485346,
+    "start": 1797565485418,
+    "end": 1797565488887
+  },
+  {
+    "target": "la consecuencia",
+    "text": "Lee la consecuencia. Nota · Acción",
+    "lang": "es-ES",
+    "request": 1797565489309,
+    "start": 1797565489370,
+    "end": 1797565493477
+  },
+  {
+    "target": "demostrar",
+    "text": "Para demostrar tu valor toma el escudo · Acción",
+    "lang": "es-ES",
+    "request": 1797565493872,
+    "start": 1797565493936,
+    "end": 1797565498161
+  },
+  {
+    "target": "admitir",
+    "text": "Para admitir el error busca luz · Acción",
+    "lang": "es-ES",
+    "request": 1797565498555,
+    "start": 1797565498660,
+    "end": 1797565502437
+  }
+]

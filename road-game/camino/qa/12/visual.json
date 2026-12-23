@@ -1,0 +1,968 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "cero",
+      "art": "bag",
+      "voice": "★ +6 · cero · 1/24 Recto · Vacía el saco hasta cero · Acción\nzero",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Vacía el saco hasta cero · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "cero",
+      "art": "#0",
+      "voice": "★ +6 · cero · 1/24 Recto · Salta al cero\nzero",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Vacía el saco hasta cero · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "martes",
+      "art": "@martes",
+      "voice": "martes · 2/24 Recto · Entra por martes",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Entra por martes"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "martes",
+      "art": "tunnel",
+      "voice": "martes · 2/24 Recto · Agáchate · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Entra por martes"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "cuatro",
+      "art": "#4",
+      "voice": "cuatro · 3/24 Recto · Salta al cuatro",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Salta al cuatro"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "cuatro",
+      "art": "chest",
+      "voice": "cuatro · 3/24 Recto · Abre el cofre · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Salta al cuatro"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "viernes",
+      "art": "gift",
+      "voice": "viernes · 4/24 Recto · Toma el regalo del viernes",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Toma el regalo del viernes"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "viernes",
+      "art": "@viernes",
+      "voice": "viernes · 4/24 Recto · Entrégalo el viernes",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Toma el regalo del viernes"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "viernes",
+      "art": "bell",
+      "voice": "viernes · 4/24 Recto · Salta a la campana",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Toma el regalo del viernes"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "siete",
+      "art": "#7",
+      "voice": "★ +6 · siete · 5/24 Recto · Salta al siete",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Salta al siete"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "siete",
+      "art": "drum",
+      "voice": "★ +6 · siete · 5/24 Recto · Rebota en el tambor",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Salta al siete"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "siete",
+      "art": "star",
+      "voice": "★ +6 · siete · 5/24 ← Izquierda · Toca la estrella",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Salta al siete"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "hoy",
+      "art": "@hoy",
+      "voice": "hoy · 6/24 Recto · Recoge la carta de hoy",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Recoge la carta de hoy"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "hoy",
+      "art": "slot",
+      "voice": "hoy · 6/24 Recto · Entrégala al buzón",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Recoge la carta de hoy"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "diez",
+      "art": "#5",
+      "voice": "diez · 7/24 Recto · Forma diez. Toma cinco",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Forma diez. Toma cinco"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "diez",
+      "art": "#5",
+      "voice": "diez · 7/24 ← Izquierda · Suma otros cinco",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Forma diez. Toma cinco"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "diez",
+      "art": "#10",
+      "voice": "diez · 7/24 Derecha → · Salta al diez",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Forma diez. Toma cinco"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "febrero",
+      "art": "@febrero",
+      "voice": "febrero · 8/24 Recto · Elige febrero · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Elige febrero · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "febrero",
+      "art": "@28",
+      "voice": "febrero · 8/24 Recto · Salta al veintiocho",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Elige febrero · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "hace sol",
+      "art": "sunGate",
+      "voice": "hace sol · 9/24 Recto · Hace sol. Cruza por el sol",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Hace sol. Cruza por el sol"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "hace sol",
+      "art": "linen",
+      "voice": "hace sol · 9/24 Recto · Salta por la ropa",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Hace sol. Cruza por el sol"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "hace sol",
+      "art": "redLine",
+      "voice": "hace sol · 9/24 Recto · Llévala al tendedero",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Hace sol. Cruza por el sol"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "catorce",
+      "art": "#14",
+      "voice": "★ +6 · catorce · 10/24 Recto · Salta al catorce",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Salta al catorce"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "catorce",
+      "art": "bell",
+      "voice": "★ +6 · catorce · 10/24 Recto · Toca la primera campana",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Salta al catorce"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "catorce",
+      "art": "bell",
+      "voice": "★ +6 · catorce · 10/24 Recto · Salta a la segunda",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Salta al catorce"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "mayo",
+      "art": "@mayo",
+      "voice": "mayo · 11/24 Recto · Elige mayo · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Elige mayo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "mayo",
+      "art": "jug",
+      "voice": "mayo · 11/24 Recto · Recoge la jarra",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Elige mayo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "mayo",
+      "art": "flower",
+      "voice": "mayo · 11/24 Recto · Riega la flor",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Elige mayo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "nieve",
+      "art": "snow",
+      "voice": "nieve · 12/24 Recto · Toma la nieve",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Toma la nieve"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "nieve",
+      "art": "pool",
+      "voice": "nieve · 12/24 Recto · Cruza el estanque",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Toma la nieve"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "nieve",
+      "art": "pad",
+      "voice": "nieve · 12/24 Recto · Frena · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Toma la nieve"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "nuevo",
+      "art": "jug",
+      "voice": "nuevo · 13/24 Recto · Toma el cántaro nuevo",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Toma el cántaro nuevo"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "nuevo",
+      "art": "wagon",
+      "voice": "nuevo · 13/24 Recto · Lanza al carro · Salta",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Toma el cántaro nuevo"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "sucio",
+      "art": "dirty",
+      "voice": "sucio · 14/24 Recto · Recoge el paño sucio",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge el paño sucio"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "sucio",
+      "art": "bath",
+      "voice": "sucio · 14/24 Recto · Lanza al baño · Salta",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge el paño sucio"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "diecisiete",
+      "art": "#17",
+      "voice": "★ +6 · diecisiete · 15/24 Recto · Salta al diecisiete",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Salta al diecisiete"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "diecisiete",
+      "art": "pad",
+      "voice": "★ +6 · diecisiete · 15/24 Recto · Frena el rodillo · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Salta al diecisiete"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "agosto",
+      "art": "@agosto",
+      "voice": "agosto · 16/24 Recto · Elige agosto · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Elige agosto · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "agosto",
+      "art": "spring",
+      "voice": "agosto · 16/24 Recto · Pisa el resorte",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Elige agosto · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "agosto",
+      "art": "star",
+      "voice": "agosto · 16/24 Recto · Salta a la estrella",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Elige agosto · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "seco",
+      "art": "sand",
+      "voice": "seco · 17/24 Recto · Pisa el suelo seco",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Pisa el suelo seco"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "seco",
+      "art": "boards",
+      "voice": "seco · 17/24 Recto · Recoge la leña",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Pisa el suelo seco"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "seco",
+      "art": "fire",
+      "voice": "seco · 17/24 Recto · Alimenta el fuego",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Pisa el suelo seco"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "primavera",
+      "art": "seed",
+      "voice": "primavera · 18/24 Recto · Siembra en primavera · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Siembra en primavera · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "primavera",
+      "art": "flower",
+      "voice": "primavera · 18/24 Recto · Rebota en la flor",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Siembra en primavera · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "primavera",
+      "art": "flower",
+      "voice": "primavera · 18/24 Derecha → · Salta a la segunda",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Siembra en primavera · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "cómo",
+      "art": "mail",
+      "voice": "cómo · 19/24 Recto · ¿Cómo llega la carta? Recógela",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "¿Cómo llega la carta? Recógela"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "cómo",
+      "art": "dove",
+      "voice": "cómo · 19/24 Recto · Salta a la paloma",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "¿Cómo llega la carta? Recógela"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "cómo",
+      "art": "slot",
+      "voice": "cómo · 19/24 Recto · Llévala al buzón",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "¿Cómo llega la carta? Recógela"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "veinte",
+      "art": "#10",
+      "voice": "★ +6 · veinte · 20/24 Recto · Forma veinte. Pulsa diez · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Forma veinte. Pulsa diez · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "veinte",
+      "art": "#10",
+      "voice": "★ +6 · veinte · 20/24 Recto · Suma diez · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Forma veinte. Pulsa diez · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "veinte",
+      "art": "#20",
+      "voice": "★ +6 · veinte · 20/24 Recto · Salta al veinte",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Forma veinte. Pulsa diez · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "diciembre",
+      "art": "@diciembre",
+      "voice": "diciembre · 21/24 Recto · Entra por diciembre",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Entra por diciembre"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "diciembre",
+      "art": "pine",
+      "voice": "diciembre · 21/24 Recto · Adorna el pino",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Entra por diciembre"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "cuándo",
+      "art": "sunset",
+      "voice": "cuándo · 22/24 Recto · ¿Cuándo anochece? · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "¿Cuándo anochece? · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "cuándo",
+      "art": "moonGate",
+      "voice": "cuándo · 22/24 Recto · Cruza por la luna",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "¿Cuándo anochece? · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "tengo",
+      "art": "card",
+      "voice": "tengo · 23/24 ← Izquierda · Tengo un billete. Recógelo",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Tengo un billete. Recógelo"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "tengo",
+      "art": "wagon",
+      "voice": "tengo · 23/24 Derecha → · Sube al carro",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Tengo un billete. Recógelo"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "tengo",
+      "art": "crate",
+      "voice": "tengo · 23/24 Recto · Salta la caja",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Tengo un billete. Recógelo"
+        ]
+      ]
+    },
+    {
+      "key": "23-3",
+      "word": "tengo",
+      "art": "crate",
+      "voice": "tengo · 23/24 Recto · Salta la última",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Tengo un billete. Recógelo"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "dice",
+      "art": "guard",
+      "voice": "dice · 24/24 Recto · Escucha lo que dice el guardia",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Escucha lo que dice el guardia"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "dice",
+      "art": "bell",
+      "voice": "dice · 24/24 Recto · Salta a la campana",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Escucha lo que dice el guardia"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "dice",
+      "art": "arch",
+      "voice": "dice · 24/24 Recto · Cruza el arco",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Escucha lo que dice el guardia"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Vacía el saco hasta cero · Acción"
+    ],
+    [
+      1,
+      "es-ES",
+      "Entra por martes"
+    ],
+    [
+      2,
+      "es-ES",
+      "Salta al cuatro"
+    ],
+    [
+      3,
+      "es-ES",
+      "Toma el regalo del viernes"
+    ],
+    [
+      4,
+      "es-ES",
+      "Salta al siete"
+    ],
+    [
+      5,
+      "es-ES",
+      "Recoge la carta de hoy"
+    ],
+    [
+      6,
+      "es-ES",
+      "Forma diez. Toma cinco"
+    ],
+    [
+      7,
+      "es-ES",
+      "Elige febrero · Acción"
+    ],
+    [
+      8,
+      "es-ES",
+      "Hace sol. Cruza por el sol"
+    ],
+    [
+      9,
+      "es-ES",
+      "Salta al catorce"
+    ],
+    [
+      10,
+      "es-ES",
+      "Elige mayo · Acción"
+    ],
+    [
+      11,
+      "es-ES",
+      "Toma la nieve"
+    ],
+    [
+      12,
+      "es-ES",
+      "Toma el cántaro nuevo"
+    ],
+    [
+      13,
+      "es-ES",
+      "Recoge el paño sucio"
+    ],
+    [
+      14,
+      "es-ES",
+      "uno. Pasa por izquierda."
+    ],
+    [
+      14,
+      "es-ES",
+      "tres"
+    ],
+    [
+      14,
+      "es-ES",
+      "dos. Pasa por derecha."
+    ],
+    [
+      14,
+      "es-ES",
+      "tres. Pasa por centro."
+    ],
+    [
+      14,
+      "es-ES",
+      "Salta al diecisiete"
+    ],
+    [
+      15,
+      "es-ES",
+      "Elige agosto · Acción"
+    ],
+    [
+      16,
+      "es-ES",
+      "Pisa el suelo seco"
+    ],
+    [
+      17,
+      "es-ES",
+      "Siembra en primavera · Acción"
+    ],
+    [
+      18,
+      "es-ES",
+      "¿Cómo llega la carta? Recógela"
+    ],
+    [
+      19,
+      "es-ES",
+      "Forma veinte. Pulsa diez · Acción"
+    ],
+    [
+      20,
+      "es-ES",
+      "Entra por diciembre"
+    ],
+    [
+      21,
+      "es-ES",
+      "¿Cuándo anochece? · Acción"
+    ],
+    [
+      22,
+      "es-ES",
+      "Tengo un billete. Recógelo"
+    ],
+    [
+      23,
+      "es-ES",
+      "Escucha lo que dice el guardia"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 243
+}

@@ -1,0 +1,3922 @@
+[
+  {
+    "game": 1,
+    "name": "El Campo del Evangelista",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Sábanas rojas",
+        "time": 23.30833333333265,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Sábanas rojas",
+        "time": 26.349999999999145,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "rojo",
+        "time": 9.858333333333414,
+        "lives": 7
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "adiós",
+        "time": 20.908333333332788,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "verde",
+        "time": 39.26666666666508,
+        "lives": 10
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "mucho gusto",
+        "time": 50.66666666666443,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "uva",
+        "time": 68.4416666666672,
+        "lives": 14
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "norte",
+        "time": 80.00000000000973,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "amarillo",
+        "time": 97.77500000002388,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "paloma",
+        "time": 109.81666666670013,
+        "lives": 16
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "puente",
+        "time": 126.5750000000468,
+        "lives": 18
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "la campana",
+        "time": 137.06666666670634,
+        "lives": 19
+      }
+    ]
+  },
+  {
+    "game": 2,
+    "name": "El Pantano del Desánimo",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Patos alimentados",
+        "time": 18.299999999999603,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Patos alimentados",
+        "time": 19.466666666666203,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "árbol",
+        "time": 10.758333333333363,
+        "lives": 7
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "blanco",
+        "time": 21.96666666666606,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "bosque",
+        "time": 40.43333333333168,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "hasta luego",
+        "time": 53.72499999999759,
+        "lives": 10
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "cesta",
+        "time": 72.60000000000385,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "hielo",
+        "time": 84.69166666668013,
+        "lives": 13
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "negro",
+        "time": 104.40000000002915,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "pájaro",
+        "time": 115.6083333333714,
+        "lives": 16
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "montaña",
+        "time": 135.54166666670773,
+        "lives": 17
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "tren",
+        "time": 148.72500000002907,
+        "lives": 17
+      }
+    ]
+  },
+  {
+    "game": 3,
+    "name": "La Aldea de la Moralidad",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Horno y fuego",
+        "time": 0.8166666666666662,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Horno y fuego",
+        "time": 3.1499999999999915,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "fuego",
+        "time": 6.800000000000128,
+        "lives": 8
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "gato",
+        "time": 15.566666666666423,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "luz",
+        "time": 43.79999999999816,
+        "lives": 11
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "buenas tardes",
+        "time": 51.61666666666438,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "tienda",
+        "time": 77.16666666667415,
+        "lives": 13
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "huevo",
+        "time": 86.55000000001495,
+        "lives": 15
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "este",
+        "time": 104.60833333336265,
+        "lives": 16
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "vaca",
+        "time": 119.11666666670753,
+        "lives": 18
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "espada",
+        "time": 138.60000000003828,
+        "lives": 20
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "la llave",
+        "time": 172.75833333334054,
+        "lives": 21
+      }
+    ]
+  },
+  {
+    "game": 4,
+    "name": "El Monte Sinaí",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Cornisas",
+        "time": 1.2916666666666645,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Cornisas",
+        "time": 4.15833333333333,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "río",
+        "time": 7.05000000000014,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "oeste",
+        "time": 20.133333333332832,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "camino",
+        "time": 40.97499999999832,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "moneda",
+        "time": 52.508333333330995,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "plato",
+        "time": 68.64166666666736,
+        "lives": 13
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "roca",
+        "time": 83.3916666666791,
+        "lives": 15
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "morado",
+        "time": 102.2833333333608,
+        "lives": 17
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "luna",
+        "time": 116.00833333337172,
+        "lives": 19
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "barco",
+        "time": 127.66666666671433,
+        "lives": 20
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "la flecha",
+        "time": 155.58333333335617,
+        "lives": 23
+      }
+    ]
+  },
+  {
+    "game": 5,
+    "name": "La Puerta Estrecha",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Notas correctas",
+        "time": 8.616666666666818,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Notas correctas",
+        "time": 12.016666666666625,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "el viento",
+        "time": 11.724999999999975,
+        "lives": 7
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "el pastor",
+        "time": 26.149999999999157,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el violín",
+        "time": 44.2416666666648,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "el vestido",
+        "time": 57.50833333333071,
+        "lives": 10
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "madre",
+        "time": 75.81666666667307,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "la venda",
+        "time": 88.3333333333497,
+        "lives": 12
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "el girasol",
+        "time": 109.08333333336621,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "comida",
+        "time": 121.78333333337632,
+        "lives": 15
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "cielo",
+        "time": 140.25000000003678,
+        "lives": 16
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "tinieblas",
+        "time": 154.65000000002368,
+        "lives": 17
+      }
+    ]
+  },
+  {
+    "game": 6,
+    "name": "La Casa del Intérprete",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Cartas atrapadas",
+        "time": 22.98333333333267,
+        "lives": 5
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Cartas atrapadas",
+        "time": 28.19999999999904,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "la cadena",
+        "time": 15.366666666666434,
+        "lives": 8
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la fuente",
+        "time": 27.624999999999073,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "la celda",
+        "time": 44.63333333333144,
+        "lives": 10
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "el casco",
+        "time": 56.816666666664084,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "el murciélago",
+        "time": 74.8416666666723,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "correo",
+        "time": 94.11666666668764,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la zanahoria",
+        "time": 111.49166666670146,
+        "lives": 15
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "padre",
+        "time": 131.40000000004483,
+        "lives": 16
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "día",
+        "time": 156.62500000002188,
+        "lives": 18
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "imagen",
+        "time": 173.7833333333396,
+        "lives": 19
+      }
+    ]
+  },
+  {
+    "game": 7,
+    "name": "La Sala del Polvo",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Letras de SAL",
+        "time": 6.950000000000135,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Letras de SAL",
+        "time": 10.600000000000039,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "el dragón",
+        "time": 13.158333333333227,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "soy",
+        "time": 22.116666666666053,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el miedo",
+        "time": 39.74999999999839,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "familia",
+        "time": 51.48333333333105,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "el bastón",
+        "time": 77.68333333334122,
+        "lives": 13
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "las joyas",
+        "time": 97.7166666666905,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "el candado",
+        "time": 121.27500000004258,
+        "lives": 16
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "el arcoíris",
+        "time": 134.1083333333757,
+        "lives": 17
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "hija",
+        "time": 144.76666666669934,
+        "lives": 19
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "foto",
+        "time": 172.44166666667417,
+        "lives": 21
+      }
+    ]
+  },
+  {
+    "game": 8,
+    "name": "El Cuarto de Pasión y Paciencia",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Paciencia",
+        "time": 4.900000000000033,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Paciencia",
+        "time": 7.900000000000182,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "me llamo",
+        "time": 9.958333333333409,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la hierba",
+        "time": 26.01666666666583,
+        "lives": 7
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "perdón",
+        "time": 43.99166666666481,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "coche",
+        "time": 63.058333333330395,
+        "lives": 10
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "piso",
+        "time": 80.92500000001047,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "carta",
+        "time": 91.43333333335217,
+        "lives": 13
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "café",
+        "time": 111.65833333336826,
+        "lives": 15
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "hermana",
+        "time": 125.65000000004606,
+        "lives": 16
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "tierra",
+        "time": 139.00833333337124,
+        "lives": 18
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "hombre",
+        "time": 170.55000000000922,
+        "lives": 19
+      }
+    ]
+  },
+  {
+    "game": 9,
+    "name": "El Fuego tras el Muro",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Cifras del horno",
+        "time": 4.516666666666681,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Cifras del horno",
+        "time": 8.450000000000161,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "uno",
+        "time": 10.375000000000052,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "escuela",
+        "time": 24.574999999999246,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "ocho",
+        "time": 39.29999999999841,
+        "lives": 10
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "teléfono",
+        "time": 53.02499999999763,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "once",
+        "time": 73.01666666667084,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "hospital",
+        "time": 85.60000000001419,
+        "lives": 13
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "dieciocho",
+        "time": 105.25833333336317,
+        "lives": 12
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "oscuro",
+        "time": 117.46666666670622,
+        "lives": 14
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "dónde",
+        "time": 133.45000000004296,
+        "lives": 15
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "papá",
+        "time": 146.1166666666981,
+        "lives": 17
+      }
+    ]
+  },
+  {
+    "game": 10,
+    "name": "El Baño del Jardín",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Gotas de lluvia",
+        "time": 3.933333333333322,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Gotas de lluvia",
+        "time": 6.075000000000092,
+        "lives": 4
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "años",
+        "time": 18.891666666666236,
+        "lives": 3
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "miércoles",
+        "time": 34.39999999999869,
+        "lives": 5
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "nueve",
+        "time": 49.89999999999781,
+        "lives": 6
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "hace frío",
+        "time": 59.416666666663936,
+        "lives": 7
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "llueve",
+        "time": 71.32500000000283,
+        "lives": 9
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "frío",
+        "time": 86.30833333334809,
+        "lives": 10
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "mojado",
+        "time": 112.48333333336892,
+        "lives": 12
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "tiempo",
+        "time": 124.18333333337823,
+        "lives": 13
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "quién",
+        "time": 138.0583333333721,
+        "lives": 15
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "me gusta",
+        "time": 146.90833333336406,
+        "lives": 17
+      }
+    ]
+  },
+  {
+    "game": 11,
+    "name": "El Cuarto del Hombre del Rastrillo",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Giros del eje",
+        "time": 9.23333333333345,
+        "lives": 3
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Giros del eje",
+        "time": 10.233333333333393,
+        "lives": 4
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "lunes",
+        "time": 10.183333333333396,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "jueves",
+        "time": 21.824999999999402,
+        "lives": 6
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "seis",
+        "time": 49.54999999999783,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "radio",
+        "time": 60.55833333333054,
+        "lives": 8
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "trece",
+        "time": 80.77500000001035,
+        "lives": 8
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "policía",
+        "time": 92.25000000001948,
+        "lives": 9
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "dieciséis",
+        "time": 124.60000000004523,
+        "lives": 9
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "cerebro",
+        "time": 134.6916666667085,
+        "lives": 10
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "qué",
+        "time": 146.52500000003107,
+        "lives": 9
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "mira",
+        "time": 164.12500000001506,
+        "lives": 10
+      }
+    ]
+  },
+  {
+    "game": 12,
+    "name": "El Camino del Muro de la Salvación",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Refugios",
+        "time": 18.008333333332953,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Refugios",
+        "time": 22.008333333332725,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "martes",
+        "time": 11.50833333333332,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "viernes",
+        "time": 26.733333333332457,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "diez",
+        "time": 46.20833333333135,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "hace sol",
+        "time": 60.03333333333057,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "nieve",
+        "time": 80.59166666667687,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "sucio",
+        "time": 93.76666666668736,
+        "lives": 13
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "seco",
+        "time": 116.0666666667051,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "cómo",
+        "time": 129.9333333333795,
+        "lives": 15
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "diciembre",
+        "time": 143.4916666667005,
+        "lives": 16
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "dice",
+        "time": 164.0416666666818,
+        "lives": 16
+      }
+    ]
+  },
+  {
+    "game": 13,
+    "name": "La Cruz",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Luces de la cruz",
+        "time": 10.266666666666724,
+        "lives": 2
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Luces de la cruz",
+        "time": 14.583333333333146,
+        "lives": 3
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "aquí",
+        "time": 9.775000000000086,
+        "lives": 4
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "obedece",
+        "time": 22.324999999999374,
+        "lives": 6
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "come",
+        "time": 36.61666666666523,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "jugamos",
+        "time": 47.258333333331294,
+        "lives": 10
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "abre",
+        "time": 63.97499999999701,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "escribe",
+        "time": 76.90833333334061,
+        "lives": 13
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "por qué",
+        "time": 94.85833333335489,
+        "lives": 15
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "tiene",
+        "time": 104.65000000002935,
+        "lives": 16
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "mercado",
+        "time": 122.54166666671026,
+        "lives": 18
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "dobla",
+        "time": 136.16666666670716,
+        "lives": 19
+      }
+    ]
+  },
+  {
+    "game": 14,
+    "name": "La Hondonada de los Tres Durmientes",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Altura de polea",
+        "time": 5.108333333333377,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Altura de polea",
+        "time": 6.066666666666758,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "calle",
+        "time": 13.099999999999897,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "bebo",
+        "time": 27.141666666665767,
+        "lives": 6
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "junto a",
+        "time": 51.23333333333107,
+        "lives": 7
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "ahora",
+        "time": 63.32499999999705,
+        "lives": 9
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "derecha",
+        "time": 91.91666666668588,
+        "lives": 9
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "lee",
+        "time": 108.65000000003253,
+        "lives": 9
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "porque",
+        "time": 122.69166666671038,
+        "lives": 10
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "tienen",
+        "time": 133.4583333333763,
+        "lives": 12
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "camello",
+        "time": 152.83333333335867,
+        "lives": 12
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "sigue",
+        "time": 164.89166666668103,
+        "lives": 12
+      }
+    ]
+  },
+  {
+    "game": 15,
+    "name": "La Colina Dificultad",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Vías del tren",
+        "time": 11.758333333333306,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Vías del tren",
+        "time": 17.33333333333299,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "señala",
+        "time": 12.741666666666584,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "nada",
+        "time": 27.49999999999908,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "chico",
+        "time": 48.94166666666453,
+        "lives": 10
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "pequeña",
+        "time": 58.08333333333068,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "escoge",
+        "time": 74.86666666667232,
+        "lives": 13
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "techo",
+        "time": 84.12500000001302,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "mío",
+        "time": 99.00000000002485,
+        "lives": 16
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "pueblo",
+        "time": 112.17500000003534,
+        "lives": 18
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "abajo",
+        "time": 127.97500000004791,
+        "lives": 20
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "volar",
+        "time": 148.8333333333623,
+        "lives": 22
+      }
+    ]
+  },
+  {
+    "game": 16,
+    "name": "El Cenador de la Colina",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Tramos del salto",
+        "time": 2.008333333333329,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Tramos del salto",
+        "time": 5.033333333333373,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "sobre",
+        "time": 13.433333333333211,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "entre",
+        "time": 24.249999999999265,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "lejos",
+        "time": 44.54166666666478,
+        "lives": 11
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "lleva",
+        "time": 57.36666666666405,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "izquierda",
+        "time": 84.8500000000136,
+        "lives": 15
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "aprende",
+        "time": 101.71666666669368,
+        "lives": 17
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "nadie",
+        "time": 129.00833333338034,
+        "lives": 19
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "cuántos",
+        "time": 159.6750000000191,
+        "lives": 20
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "burro",
+        "time": 170.63333333334248,
+        "lives": 22
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "cruza",
+        "time": 203.75833333331235,
+        "lives": 25
+      }
+    ]
+  },
+  {
+    "game": 17,
+    "name": "El Paso del Gigante Maul",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Tirones",
+        "time": 2.8833333333333258,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Tirones",
+        "time": 12.983333333333237,
+        "lives": 3
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "precio",
+        "time": 10.150000000000064,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "subir",
+        "time": 23.441666666665977,
+        "lives": 6
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "zapato",
+        "time": 44.7499999999981,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "estas",
+        "time": 55.566666666664155,
+        "lives": 10
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "me acuesto",
+        "time": 74.14166666667174,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "vender",
+        "time": 91.27500000001871,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "sano",
+        "time": 109.40833333336647,
+        "lives": 16
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "pregunta",
+        "time": 123.96666666671139,
+        "lives": 18
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "idea",
+        "time": 139.10833333337115,
+        "lives": 19
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "amable",
+        "time": 154.67500000002366,
+        "lives": 21
+      }
+    ]
+  },
+  {
+    "game": 18,
+    "name": "El Paso de los Leones Encadenados",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Leones superados",
+        "time": 0.7749999999999997,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Leones superados",
+        "time": 1.524999999999997,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "camisa",
+        "time": 13.391666666666547,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "esta",
+        "time": 26.466666666665805,
+        "lives": 6
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "sombrero",
+        "time": 47.07499999999797,
+        "lives": 7
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "dinero",
+        "time": 62.02499999999712,
+        "lives": 10
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "abrigo",
+        "time": 82.95833333334542,
+        "lives": 10
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "me despierto",
+        "time": 97.55833333335704,
+        "lives": 10
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "mano",
+        "time": 122.633333333377,
+        "lives": 10
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "me duele",
+        "time": 138.6750000000382,
+        "lives": 9
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "mis",
+        "time": 159.6750000000191,
+        "lives": 8
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "generoso",
+        "time": 172.36666666667423,
+        "lives": 9
+      }
+    ]
+  },
+  {
+    "game": 19,
+    "name": "El Palacio Hermoso",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Cruza con el corazón",
+        "time": 2.6583333333333266,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Llave del guardia",
+        "time": 4.616666666666686,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "ropa",
+        "time": 9.516666666666767,
+        "lives": 8
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "comprar",
+        "time": 23.24999999999932,
+        "lives": 10
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "pantalón",
+        "time": 37.8249999999985,
+        "lives": 12
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "mirar",
+        "time": 50.24999999999779,
+        "lives": 13
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "me visto",
+        "time": 67.51666666666647,
+        "lives": 15
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "abrir",
+        "time": 80.04166666667643,
+        "lives": 16
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "llamar",
+        "time": 99.97500000002563,
+        "lives": 19
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "abuela",
+        "time": 110.08333333336701,
+        "lives": 20
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "vecino",
+        "time": 122.62500000004366,
+        "lives": 22
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "humilde",
+        "time": 143.09166666670086,
+        "lives": 24
+      }
+    ]
+  },
+  {
+    "game": 20,
+    "name": "El Valle de la Humillación",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Sellos rotos",
+        "time": 5.016666666666706,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Sellos rotos",
+        "time": 15.44166666666643,
+        "lives": 3
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "vestido",
+        "time": 13.374999999999881,
+        "lives": 2
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "cuerpo",
+        "time": 28.674999999999013,
+        "lives": 4
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "falda",
+        "time": 51.74166666666437,
+        "lives": 5
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "caro",
+        "time": 65.84999999999847,
+        "lives": 5
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "cinturón",
+        "time": 88.4583333333498,
+        "lives": 7
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "temprano",
+        "time": 104.94166666669625,
+        "lives": 6
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "me peino",
+        "time": 130.9416666667119,
+        "lives": 6
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "dolor",
+        "time": 148.2500000000295,
+        "lives": 8
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "prima",
+        "time": 165.2666666666807,
+        "lives": 10
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "orgulloso",
+        "time": 186.7249999999945,
+        "lives": 11
+      }
+    ]
+  },
+  {
+    "game": 21,
+    "name": "El Valle de Sombra de Muerte",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Agarres",
+        "time": 40.383333333331684,
+        "lives": 3
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Agarres",
+        "time": 43.36666666666485,
+        "lives": 4
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "jugar",
+        "time": 14.091666666666507,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "bajó",
+        "time": 28.483333333332357,
+        "lives": 6
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "deporte",
+        "time": 48.658333333331214,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "isla",
+        "time": 61.399999999997156,
+        "lives": 9
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "equipo",
+        "time": 81.07500000001059,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "pastor",
+        "time": 94.58333333335467,
+        "lives": 12
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "maestro",
+        "time": 114.84166666670413,
+        "lives": 12
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "perderse",
+        "time": 133.58333333337617,
+        "lives": 13
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "la posada",
+        "time": 153.38333333335817,
+        "lives": 13
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "la boca",
+        "time": 168.10833333334477,
+        "lives": 14
+      }
+    ]
+  },
+  {
+    "game": 22,
+    "name": "La Cueva a la Salida del Valle",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Puertas de piedra",
+        "time": 0.7583333333333331,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Puertas de piedra",
+        "time": 2.9916666666666587,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "volvió",
+        "time": 15.199999999999777,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "entró",
+        "time": 31.74999999999884,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "llegué",
+        "time": 50.874999999997755,
+        "lives": 10
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "enojado",
+        "time": 64.22499999999718,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "llegaron",
+        "time": 81.74166666667779,
+        "lives": 13
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "trabajó",
+        "time": 99.3000000000251,
+        "lives": 15
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "fiebre",
+        "time": 119.94166666670819,
+        "lives": 17
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "salir",
+        "time": 134.8500000000417,
+        "lives": 19
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "cansado",
+        "time": 153.77500000002448,
+        "lives": 21
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "la mano",
+        "time": 165.7583333333469,
+        "lives": 23
+      }
+    ]
+  },
+  {
+    "game": 23,
+    "name": "La Posada de Gayo",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Platos servidos",
+        "time": 9.516666666666767,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Platos servidos",
+        "time": 17.283333333332994,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "egoísta",
+        "time": 13.69166666666653,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "jugador",
+        "time": 25.249999999999208,
+        "lives": 7
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "gigante",
+        "time": 47.524999999997945,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "peleó",
+        "time": 58.16666666666401,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "escucharon",
+        "time": 77.41666666667435,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "se levantan",
+        "time": 95.00833333335501,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la maleta",
+        "time": 128.00833333338124,
+        "lives": 15
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "buscar",
+        "time": 135.25000000004133,
+        "lives": 16
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "barrio",
+        "time": 146.13333333336476,
+        "lives": 17
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "ganado",
+        "time": 166.04166666668,
+        "lives": 18
+      }
+    ]
+  },
+  {
+    "game": 24,
+    "name": "La Feria de la Vanidad",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Pasos del desfile",
+        "time": 5.541666666666732,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Pasos del desfile",
+        "time": 9.81666666666675,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "llegó",
+        "time": 14.924999999999793,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "habló",
+        "time": 30.341666666665585,
+        "lives": 7
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "vas",
+        "time": 53.28333333333095,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "gritó",
+        "time": 70.05000000000182,
+        "lives": 10
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "valle",
+        "time": 89.85000000001757,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "pescador",
+        "time": 100.9083333333597,
+        "lives": 12
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la estación",
+        "time": 122.00000000004316,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "el peligro",
+        "time": 135.86666666670743,
+        "lives": 15
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "descansar",
+        "time": 154.7250000000236,
+        "lives": 17
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "la espalda",
+        "time": 180.07500000000056,
+        "lives": 18
+      }
+    ]
+  },
+  {
+    "game": 25,
+    "name": "El Tribunal de la Feria",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Testigos libres",
+        "time": 10.616666666666704,
+        "lives": 3
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Testigos libres",
+        "time": 12.108333333333286,
+        "lives": 4
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "la cena",
+        "time": 12.49999999999993,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "los zapatos",
+        "time": 21.883333333332732,
+        "lives": 7
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el pescado",
+        "time": 42.974999999998204,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "clima",
+        "time": 56.21666666666412,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "cocinar",
+        "time": 82.06666666667805,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "la talla",
+        "time": 92.96666666668672,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "amargo",
+        "time": 117.76666666670646,
+        "lives": 16
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "cobarde",
+        "time": 133.56666666670952,
+        "lives": 17
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "opinar",
+        "time": 152.8083333333587,
+        "lives": 19
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "corto",
+        "time": 163.63333333334884,
+        "lives": 21
+      }
+    ]
+  },
+  {
+    "game": 26,
+    "name": "La Casa de Mnasón",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Curación",
+        "time": 9.925000000000077,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Curación",
+        "time": 10.425000000000049,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "fuerte",
+        "time": 10.51666666666671,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "tener hambre",
+        "time": 22.791666666666014,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "decidir",
+        "time": 39.5499999999984,
+        "lives": 10
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "tener razón",
+        "time": 53.5499999999976,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "dar gracias",
+        "time": 70.42500000000211,
+        "lives": 13
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "el dinero",
+        "time": 84.7250000000135,
+        "lives": 15
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "el presente",
+        "time": 101.9916666666939,
+        "lives": 17
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "la paciencia",
+        "time": 117.3583333333728,
+        "lives": 18
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "alegrarse",
+        "time": 133.3000000000431,
+        "lives": 20
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "por eso",
+        "time": 142.86666666670106,
+        "lives": 22
+      }
+    ]
+  },
+  {
+    "game": 27,
+    "name": "La Mina de Plata de Demas",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Cambio de vía",
+        "time": 4.833333333333363,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Pasa bajo el tronco",
+        "time": 11.291666666666666,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "compartir",
+        "time": 15.26666666666644,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la cuenta",
+        "time": 32.62499999999879,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "tonto",
+        "time": 56.37499999999744,
+        "lives": 10
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "débil",
+        "time": 71.89166666666995,
+        "lives": 9
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "la ropa",
+        "time": 96.57500000002292,
+        "lives": 10
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "gastar",
+        "time": 115.03333333337095,
+        "lives": 11
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "esperar",
+        "time": 135.1083333333748,
+        "lives": 12
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "fácil",
+        "time": 145.90000000003164,
+        "lives": 14
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "creer",
+        "time": 161.81666666668383,
+        "lives": 15
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "además",
+        "time": 193.16666666665532,
+        "lives": 17
+      }
+    ]
+  },
+  {
+    "game": 28,
+    "name": "El Pilar de Sal",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Altura de sal",
+        "time": 10.541666666666709,
+        "lives": 5
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Altura de sal",
+        "time": 15.141666666666447,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "el almuerzo",
+        "time": 12.316666666666608,
+        "lives": 7
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "tener sed",
+        "time": 26.441666666665807,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "pensar",
+        "time": 47.058333333331305,
+        "lives": 10
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "probarse",
+        "time": 63.699999999997026,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "ahorrar",
+        "time": 87.3333333333489,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "el manto",
+        "time": 103.25000000002824,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la promesa",
+        "time": 128.17500000004776,
+        "lives": 15
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "la paz",
+        "time": 144.5250000000329,
+        "lives": 16
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "temer",
+        "time": 158.5750000000201,
+        "lives": 17
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "aunque",
+        "time": 182.64999999999822,
+        "lives": 19
+      }
+    ]
+  },
+  {
+    "game": 29,
+    "name": "El Río de Dios",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Letras de LUZ",
+        "time": 3.8166666666666558,
+        "lives": 3
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Letras de LUZ",
+        "time": 6.241666666666767,
+        "lives": 4
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "regla",
+        "time": 20.774999999999462,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "letra",
+        "time": 34.08333333333204,
+        "lives": 7
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el error",
+        "time": 55.60833333333082,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "el salario",
+        "time": 69.13333333333442,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "congregarse",
+        "time": 85.57500000001417,
+        "lives": 13
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "el mundo",
+        "time": 100.04166666669235,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "cocina",
+        "time": 120.30833333337515,
+        "lives": 17
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "sala",
+        "time": 136.40000000004028,
+        "lives": 19
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "papel",
+        "time": 157.45000000002113,
+        "lives": 21
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "el propósito",
+        "time": 168.83333333334411,
+        "lives": 22
+      }
+    ]
+  },
+  {
+    "game": 30,
+    "name": "El Prado del Atajo",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Salta el hoyo",
+        "time": 5.200000000000048,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Agáchate bajo el tronco",
+        "time": 15.84999999999974,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "el fracaso",
+        "time": 13.199999999999891,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la tierra",
+        "time": 29.791666666665616,
+        "lives": 7
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "la tormenta",
+        "time": 52.383333333331,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "obedecer",
+        "time": 69.51666666666806,
+        "lives": 10
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "la oración",
+        "time": 90.15000000001781,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "la unidad",
+        "time": 104.65833333336269,
+        "lives": 13
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la raíz",
+        "time": 126.87500000004704,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "arreglar",
+        "time": 141.38333333336908,
+        "lives": 15
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "luchar",
+        "time": 164.28333333334825,
+        "lives": 16
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "demostrar",
+        "time": 181.75833333333236,
+        "lives": 18
+      }
+    ]
+  },
+  {
+    "game": 31,
+    "name": "El Castillo de la Desesperación",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Guardias distraídos",
+        "time": 17.366666666666323,
+        "lives": 2
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Guardias distraídos",
+        "time": 24.691666666665906,
+        "lives": 3
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "memoria",
+        "time": 24.666666666665908,
+        "lives": 2
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la iglesia",
+        "time": 39.46666666666507,
+        "lives": 3
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el mar",
+        "time": 64.00833333333034,
+        "lives": 6
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "el deber",
+        "time": 77.9916666666748,
+        "lives": 8
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "idioma",
+        "time": 99.37500000002515,
+        "lives": 9
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "oír",
+        "time": 114.90000000003751,
+        "lives": 10
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "habitación",
+        "time": 143.70000000003364,
+        "lives": 12
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "romper",
+        "time": 159.6416666666858,
+        "lives": 14
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "soportar",
+        "time": 178.7333333333351,
+        "lives": 15
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "afirmar",
+        "time": 200.54999999998194,
+        "lives": 17
+      }
+    ]
+  },
+  {
+    "game": 32,
+    "name": "Los Montes Deleitables",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Corderos",
+        "time": 2.5166666666666604,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Corderos",
+        "time": 10.066666666666736,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "el siervo",
+        "time": 15.466666666666429,
+        "lives": 7
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la reunión",
+        "time": 32.70833333333212,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el vecino",
+        "time": 54.88333333333086,
+        "lives": 11
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "resistir",
+        "time": 71.38333333333621,
+        "lives": 13
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "el esfuerzo",
+        "time": 98.77500000002468,
+        "lives": 14
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "el culto",
+        "time": 120.53333333337532,
+        "lives": 13
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "el trueno",
+        "time": 148.441666666696,
+        "lives": 16
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "intentar",
+        "time": 162.90000000001618,
+        "lives": 18
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "la lucha",
+        "time": 180.8333333333332,
+        "lives": 20
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "negar",
+        "time": 197.45833333331808,
+        "lives": 22
+      }
+    ]
+  },
+  {
+    "game": 33,
+    "name": "El Precipicio del Error",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Relojes cruzados",
+        "time": 3.683333333333323,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Relojes cruzados",
+        "time": 5.700000000000073,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "suponer",
+        "time": 12.691666666666586,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "mina",
+        "time": 30.433333333332246,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "bolsa",
+        "time": 55.55833333333082,
+        "lives": 11
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "plata",
+        "time": 76.39166666667353,
+        "lives": 14
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "teatro",
+        "time": 93.60000000002056,
+        "lives": 16
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "el derecho",
+        "time": 118.14166666670675,
+        "lives": 18
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la confianza",
+        "time": 138.08333333337208,
+        "lives": 19
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "la compasión",
+        "time": 153.6500000000246,
+        "lives": 21
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "en definitiva",
+        "time": 176.52500000000379,
+        "lives": 24
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "el destino",
+        "time": 197.51666666665136,
+        "lives": 26
+      }
+    ]
+  },
+  {
+    "game": 34,
+    "name": "Las Tumbas del Monte Cautela",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Destellos",
+        "time": 8.783333333333475,
+        "lives": 2
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Destellos",
+        "time": 11.666666666666645,
+        "lives": 3
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "la redención",
+        "time": 13.591666666666535,
+        "lives": 4
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la gracia",
+        "time": 27.608333333332407,
+        "lives": 6
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "la ley",
+        "time": 59.33333333333061,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "el perdón",
+        "time": 77.6166666666745,
+        "lives": 9
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "la libertad",
+        "time": 99.52500000002527,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "el pueblo",
+        "time": 117.41666666670618,
+        "lives": 13
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la soledad",
+        "time": 141.72500000003544,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "traicionar",
+        "time": 165.15833333334746,
+        "lives": 15
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "si bien",
+        "time": 185.43333333332902,
+        "lives": 16
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "la providencia",
+        "time": 197.3999999999848,
+        "lives": 18
+      }
+    ]
+  },
+  {
+    "game": 35,
+    "name": "La Encrucijada del Adulador",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Regalos evitados",
+        "time": 11.674999999999978,
+        "lives": 5
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Regalos evitados",
+        "time": 12.724999999999918,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "la conclusión",
+        "time": 14.416666666666488,
+        "lives": 7
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "museo",
+        "time": 29.4833333333323,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "preguntar",
+        "time": 55.20833333333084,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "palacio",
+        "time": 70.80833333333575,
+        "lives": 9
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "la gratitud",
+        "time": 96.56666666668958,
+        "lives": 10
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "edificio",
+        "time": 110.59166666670075,
+        "lives": 11
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "el consuelo",
+        "time": 133.0083333333767,
+        "lives": 13
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "la angustia",
+        "time": 146.68333333336426,
+        "lives": 14
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "regresar",
+        "time": 162.81666666668292,
+        "lives": 15
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "empezar",
+        "time": 188.88333333332588,
+        "lives": 15
+      }
+    ]
+  },
+  {
+    "game": 36,
+    "name": "La Tierra Encantada",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Hierbas",
+        "time": 0.4583333333333339,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Hierbas",
+        "time": 4.383333333333341,
+        "lives": 4
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "la culpa",
+        "time": 13.099999999999897,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "contradecir",
+        "time": 29.433333333332303,
+        "lives": 7
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el pecado",
+        "time": 53.76666666666426,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "el castigo",
+        "time": 70.33333333333537,
+        "lives": 8
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "la envidia",
+        "time": 93.28333333335364,
+        "lives": 8
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "el gobierno",
+        "time": 109.63333333336665,
+        "lives": 10
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "consolar",
+        "time": 132.99166666671005,
+        "lives": 11
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "el rencor",
+        "time": 148.26666666669615,
+        "lives": 12
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "a propósito",
+        "time": 165.09166666668085,
+        "lives": 12
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "el misterio",
+        "time": 191.66666666665668,
+        "lives": 13
+      }
+    ]
+  },
+  {
+    "game": 37,
+    "name": "El Cenador del Perezoso",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Rebotes seguidos",
+        "time": 1.3083333333333311,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Rebotes seguidos",
+        "time": 9.483333333333436,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "cambiar",
+        "time": 17.166666666666334,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la cumbre",
+        "time": 36.00833333333193,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "construir",
+        "time": 60.15833333333056,
+        "lives": 10
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "la plenitud",
+        "time": 77.35833333334097,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "el profeta",
+        "time": 100.74166666669291,
+        "lives": 14
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "ensalzar",
+        "time": 120.61666666670872,
+        "lives": 16
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "amonestar",
+        "time": 140.30833333337006,
+        "lives": 18
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "la clemencia",
+        "time": 159.45000000001932,
+        "lives": 19
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "número",
+        "time": 174.84166666667198,
+        "lives": 21
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "internet",
+        "time": 198.0749999999842,
+        "lives": 24
+      }
+    ]
+  },
+  {
+    "game": 38,
+    "name": "Los Jardines de Beulah",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Flores abiertas",
+        "time": 2.8249999999999926,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Flores abiertas",
+        "time": 8.21666666666684,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "de repente",
+        "time": 13.816666666666523,
+        "lives": 6
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la perseverancia",
+        "time": 29.758333333332285,
+        "lives": 8
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el sendero",
+        "time": 54.84999999999753,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "la profecía",
+        "time": 71.62500000000307,
+        "lives": 10
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "el abismo",
+        "time": 96.8416666666898,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "enaltecer",
+        "time": 113.0416666667027,
+        "lives": 13
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la sensatez",
+        "time": 138.6750000000382,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "la rectitud",
+        "time": 152.38333333335908,
+        "lives": 15
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "la codicia",
+        "time": 171.69166666667485,
+        "lives": 17
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "mono",
+        "time": 198.03333333331756,
+        "lives": 18
+      }
+    ]
+  },
+  {
+    "game": 39,
+    "name": "El Río de la Muerte",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Compuertas",
+        "time": 2.2249999999999948,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Compuertas",
+        "time": 7.400000000000158,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "la prudencia",
+        "time": 16.149999999999725,
+        "lives": 8
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "tener paciencia",
+        "time": 32.68333333333212,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "minuto",
+        "time": 59.499999999997264,
+        "lives": 10
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "hacer caso",
+        "time": 77.55000000000778,
+        "lives": 11
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "esclarecer",
+        "time": 105.08333333336303,
+        "lives": 13
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "crear",
+        "time": 124.97500000004553,
+        "lives": 14
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la mesura",
+        "time": 154.94166666669008,
+        "lives": 15
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "siglo",
+        "time": 172.80000000000717,
+        "lives": 16
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "la avaricia",
+        "time": 188.67499999999274,
+        "lives": 18
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "noticia",
+        "time": 206.84166666664288,
+        "lives": 19
+      }
+    ]
+  },
+  {
+    "game": 40,
+    "name": "La Ciudad Celestial",
+    "levels": [
+      "challenge",
+      "path/0",
+      "path/1",
+      "path/2",
+      "path/3",
+      "path/4"
+    ],
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Sellos del rey",
+        "time": 1.6999999999999964,
+        "lives": 4
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Sellos del rey",
+        "time": 7.258333333333484,
+        "lives": 5
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "dar fruto",
+        "time": 16.449999999999708,
+        "lives": 7
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la parábola",
+        "time": 35.15833333333198,
+        "lives": 9
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "la templanza",
+        "time": 60.466666666663876,
+        "lives": 10
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "sin querer",
+        "time": 78.40000000000846,
+        "lives": 12
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "la gloria",
+        "time": 100.94166666669307,
+        "lives": 14
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "fomentar",
+        "time": 117.92500000003992,
+        "lives": 16
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "exhortar",
+        "time": 139.50000000003746,
+        "lives": 18
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "la integridad",
+        "time": 158.8000000000199,
+        "lives": 19
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "la generosidad",
+        "time": 177.50833333333622,
+        "lives": 21
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "mensaje",
+        "time": 206.9416666666428,
+        "lives": 23
+      }
+    ]
+  }
+]

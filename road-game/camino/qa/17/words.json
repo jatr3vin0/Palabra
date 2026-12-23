@@ -1,0 +1,624 @@
+[
+  {
+    "word": "escribir",
+    "es": "Para escribir una carta busca tinta y papel. Pásasela a la paloma.",
+    "hint": "No puedes escribir con el agua.",
+    "actions": [
+      {
+        "k": "ink",
+        "op": "take",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 16,
+        "y": 3
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 24,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "water"
+    ]
+  },
+  {
+    "word": "precio",
+    "es": "El precio del viaje es de cinco monedas. Atráelas con el imán.",
+    "hint": "Usa el imán bajo las monedas.",
+    "actions": [
+      {
+        "k": "magnet",
+        "op": "take",
+        "x": 32,
+        "y": 0
+      },
+      {
+        "k": "coin",
+        "op": "harvest",
+        "x": 41,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "barato",
+    "es": "Elige el viaje barato de dos monedas y salta las dos barreras.",
+    "hint": "El billete de diez cuesta más.",
+    "actions": [
+      {
+        "k": "#2",
+        "op": "pay",
+        "x": 47,
+        "y": 0
+      },
+      {
+        "k": "wagon",
+        "op": "railRun",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "#10"
+    ]
+  },
+  {
+    "word": "subir",
+    "es": "Extiende la escalera para subir a la bandera verde.",
+    "hint": "La cuerda corta no llega.",
+    "actions": [
+      {
+        "k": "steps",
+        "op": "climb",
+        "x": 94,
+        "y": 0
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 103,
+        "y": 4
+      },
+      {
+        "k": "greenTile",
+        "op": "land",
+        "x": 120,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "tela",
+    "es": "Toma la tela y lánzala al carro desde la franja dorada.",
+    "hint": "Las tablas son de madera.",
+    "actions": [
+      {
+        "k": "linen",
+        "op": "take",
+        "x": 134,
+        "y": 3
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 146,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "boards"
+    ]
+  },
+  {
+    "word": "cabeza",
+    "es": "Mira por encima de tu cabeza y libera los dos globos.",
+    "hint": "Lanza estrellas desde las marcas del suelo.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 18,
+        "y": 2
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 31,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "zapato",
+    "es": "Elige el zapato reforzado. Cruza las espinas y pasa por arriba o por abajo.",
+    "hint": "La sandalia de tela no protege.",
+    "actions": [
+      {
+        "k": "boot",
+        "op": "protect",
+        "x": 36,
+        "y": 4
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 49,
+        "y": 0
+      },
+      {
+        "k": "shield",
+        "op": "take",
+        "x": 61,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "linen"
+    ]
+  },
+  {
+    "word": "entrar",
+    "es": "Debes entrar por la puerta del taller y saltar sobre la estrella interior.",
+    "hint": "La ventana es muy estrecha.",
+    "actions": [
+      {
+        "k": "door",
+        "op": "open",
+        "x": 71,
+        "y": 3
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 82,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "window"
+    ]
+  },
+  {
+    "word": "estas",
+    "es": "Estas dos cuerdas son azules. Usa la de la derecha para recoger la señal.",
+    "hint": "Mira cuál está más cerca de la torre.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 96,
+        "y": 0
+      },
+      {
+        "k": "sign",
+        "op": "take",
+        "x": 108,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "chain"
+    ]
+  },
+  {
+    "word": "me levanto",
+    "es": "Me levanto al amanecer. Levanta los escalones al salir el sol y llega al banderín.",
+    "hint": "La luna aún no se ha ocultado.",
+    "actions": [
+      {
+        "k": "sunrise",
+        "op": "clock",
+        "x": 116,
+        "y": 0
+      },
+      {
+        "k": "steps",
+        "op": "climb",
+        "x": 122,
+        "y": 0
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 138,
+        "y": 5
+      }
+    ],
+    "wrong": [
+      "moon"
+    ]
+  },
+  {
+    "word": "escuchar",
+    "es": "Salta bajo la campana para escuchar la señal de trabajo.",
+    "hint": "Toca la campana con la cabeza.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 11,
+        "y": 2
+      },
+      {
+        "k": "note",
+        "op": "walk",
+        "x": 24,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "me acuesto",
+    "es": "Me acuesto bajo el pino. Espera allí hasta que se oculte el sol.",
+    "hint": "El banco está al sol.",
+    "actions": [
+      {
+        "k": "pine",
+        "op": "wait",
+        "x": 39,
+        "y": 4
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 51,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "chair"
+    ]
+  },
+  {
+    "word": "siempre",
+    "es": "Pasa siempre en verde y baja las dos palancas del puente en el orden que quieras.",
+    "hint": "Falta una palanca. Mira al otro lado.",
+    "actions": [
+      {
+        "k": "signal",
+        "op": "traffic",
+        "x": 62,
+        "y": 2
+      },
+      {
+        "k": "lever",
+        "op": "winches",
+        "x": 72,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "vender",
+    "es": "Para vender el trigo llévalo al puesto. Recoge las cinco monedas de la venta.",
+    "hint": "La harina ya está vendida.",
+    "actions": [
+      {
+        "k": "wheat",
+        "op": "pull",
+        "x": 85,
+        "y": 4
+      },
+      {
+        "k": "shop",
+        "op": "serve",
+        "x": 102,
+        "y": 3
+      },
+      {
+        "k": "magnet",
+        "op": "take",
+        "x": 112,
+        "y": 3
+      },
+      {
+        "k": "coin",
+        "op": "harvest",
+        "x": 118,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "boca",
+    "es": "Al niño le duele la boca. Lleva el vendaje a la clínica y ayuda al niño.",
+    "hint": "No lleves azúcar a la clínica.",
+    "actions": [
+      {
+        "k": "bandage",
+        "op": "take",
+        "x": 122,
+        "y": 0
+      },
+      {
+        "k": "hospital",
+        "op": "walk",
+        "x": 128,
+        "y": 4
+      },
+      {
+        "k": "child",
+        "op": "serve",
+        "x": 138,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "sugar"
+    ]
+  },
+  {
+    "word": "usar",
+    "es": "Para usar el carro activa el freno y salta los dos topes. Salta la onda al bajar.",
+    "hint": "Toca para saltar al llegar la onda roja.",
+    "actions": [
+      {
+        "k": "lever",
+        "op": "use",
+        "x": 7,
+        "y": 0
+      },
+      {
+        "k": "wagon",
+        "op": "railRun",
+        "x": 14,
+        "y": 0
+      },
+      {
+        "k": "signal",
+        "op": "waveJump",
+        "x": 54,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "sano",
+    "es": "Mantén la mano sobre el viajero hasta que esté sano. Retrocede cuando baje el peso.",
+    "hint": "Mantén Acción para curarlo. Luego vuelve al escudo.",
+    "actions": [
+      {
+        "k": "injured",
+        "op": "pull",
+        "x": 66,
+        "y": 2
+      },
+      {
+        "k": "shield",
+        "op": "retreat",
+        "x": 57,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "leproso",
+    "es": "Comparte el pan con el leproso y su compañero. Salta sobre el resorte y cae sobre el cierre.",
+    "hint": "Golpea el cierre desde arriba.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 71,
+        "y": 0
+      },
+      {
+        "k": "injured",
+        "op": "serve",
+        "x": 77,
+        "y": 0
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 82,
+        "y": 0
+      },
+      {
+        "k": "spring",
+        "op": "bounce",
+        "x": 87,
+        "y": 0
+      },
+      {
+        "k": "pad",
+        "op": "bossLatch",
+        "x": 95,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "pregunta",
+    "es": "Hay una pregunta en el muro. Guía la luz hasta el signo y recoge la llave de Maul.",
+    "hint": "La luciérnaga ilumina la pregunta.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 101,
+        "y": 2
+      },
+      {
+        "k": "mystery",
+        "op": "light",
+        "x": 109,
+        "y": 2
+      },
+      {
+        "k": "bigKey",
+        "op": "take",
+        "x": 119,
+        "y": 4
+      },
+      {
+        "k": "lock",
+        "op": "unlock",
+        "x": 130,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "tía",
+    "es": "Tu tía te espera en el puente. Salta dos veces con ella y vuelve al refugio.",
+    "hint": "Busca a la mujer junto al banco.",
+    "actions": [
+      {
+        "k": "mother",
+        "op": "echo",
+        "x": 123,
+        "y": 4
+      },
+      {
+        "k": "chair",
+        "op": "wait",
+        "x": 106,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "amigo",
+    "es": "Tu amigo sostiene la primera placa. Espera su señal y corre a pisar la otra.",
+    "hint": "Vuelve junto a tu amigo antes de salir.",
+    "actions": [
+      {
+        "k": "child",
+        "op": "wait",
+        "x": 6,
+        "y": 2
+      },
+      {
+        "k": "pad",
+        "op": "dash",
+        "x": 22,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "idea",
+    "es": "¡Qué buena idea! Enciende el farol para descubrir la escalera secreta.",
+    "hint": "Busca la luz del balcón.",
+    "actions": [
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 29,
+        "y": 4
+      },
+      {
+        "k": "steps",
+        "op": "climb",
+        "x": 33,
+        "y": 4
+      },
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 42,
+        "y": 7
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "nuestra",
+    "es": "Nuestra cesta es la de manzanas. Lánzala desde el borde dorado.",
+    "hint": "Las naranjas son del vecino.",
+    "actions": [
+      {
+        "k": "apple",
+        "op": "take",
+        "x": 53,
+        "y": 3
+      },
+      {
+        "k": "basket",
+        "op": "take",
+        "x": 60,
+        "y": 3
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 66,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "orange"
+    ]
+  },
+  {
+    "word": "amable",
+    "es": "Sé amable con los viajeros. Libera a los dos y acompáñalos al final del puente.",
+    "hint": "Activa las dos estrellas bajo los globos.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 82,
+        "y": 4
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 96,
+        "y": 4
+      },
+      {
+        "k": "wave",
+        "op": "bow",
+        "x": 114,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "juego",
+    "es": "Termina el juego saltando en el resorte sobre el estanque para abrir el cofre.",
+    "hint": "Salta sobre el resorte junto al agua.",
+    "actions": [
+      {
+        "k": "spring",
+        "op": "bounce",
+        "x": 121,
+        "y": 3
+      },
+      {
+        "k": "chest",
+        "op": "open",
+        "x": 135,
+        "y": 4
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 144,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  }
+]

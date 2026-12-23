@@ -1,0 +1,4778 @@
+[
+  {
+    "game": 1,
+    "level": 1,
+    "word": "casa",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 1,
+    "word": "rojo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 1,
+    "word": "hola",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 1,
+    "word": "adiós",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 1,
+    "word": "leche",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 2,
+    "word": "castillo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 2,
+    "word": "verde",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 2,
+    "word": "verde",
+    "point": 4,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 2,
+    "word": "campo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 2,
+    "word": "campo",
+    "point": 4,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 2,
+    "word": "olla",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 3,
+    "word": "ventana",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 3,
+    "word": "uva",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 3,
+    "word": "norte",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 4,
+    "word": "ciudad",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 4,
+    "word": "amarillo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 4,
+    "word": "pez",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 4,
+    "word": "paloma",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 5,
+    "word": "corona",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 5,
+    "word": "la niebla",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 5,
+    "word": "la campana",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "level": 5,
+    "word": "el guardia",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 1,
+    "word": "pan",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 1,
+    "word": "árbol",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 1,
+    "word": "oveja",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 1,
+    "word": "blanco",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 1,
+    "word": "planta",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 2,
+    "word": "queso",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 2,
+    "word": "buenos días",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 2,
+    "word": "mesa",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 3,
+    "word": "puerta",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 3,
+    "word": "fruta",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 3,
+    "word": "hielo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 3,
+    "word": "sur",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 4,
+    "word": "cueva",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 4,
+    "word": "negro",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 4,
+    "word": "caballo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 4,
+    "word": "pájaro",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 5,
+    "word": "playa",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "level": 5,
+    "word": "la bota",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 1,
+    "word": "agua",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 1,
+    "word": "fuego",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 1,
+    "word": "gato",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 1,
+    "word": "sal",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 2,
+    "word": "piedra",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 2,
+    "word": "luz",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 2,
+    "word": "buenas tardes",
+    "point": 3,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 3,
+    "word": "silla",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 3,
+    "word": "tienda",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 3,
+    "word": "trigo",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 4,
+    "word": "este",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 4,
+    "word": "naranja",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 4,
+    "word": "vaca",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 4,
+    "word": "sol",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 5,
+    "word": "espada",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 5,
+    "word": "el barro",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 5,
+    "word": "la carga",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "level": 5,
+    "word": "la llave",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 1,
+    "word": "perro",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 1,
+    "word": "azul",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 1,
+    "word": "oeste",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 2,
+    "word": "camino",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 2,
+    "word": "cama",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 2,
+    "word": "moneda",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 2,
+    "word": "pared",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 3,
+    "word": "miel",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 3,
+    "word": "maíz",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 3,
+    "word": "desierto",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 4,
+    "word": "santuario",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 4,
+    "word": "morado",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 4,
+    "word": "luna",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 5,
+    "word": "parque",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "level": 5,
+    "word": "la flecha",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 1,
+    "word": "el mapa",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 1,
+    "word": "el viento",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 1,
+    "word": "el escudo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 1,
+    "word": "el pastor",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 2,
+    "word": "la lámpara",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 2,
+    "word": "el violín",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 2,
+    "word": "el violín",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 2,
+    "word": "la nube",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 2,
+    "word": "el vestido",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 3,
+    "word": "disculpe",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 3,
+    "word": "madre",
+    "point": 4,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 3,
+    "word": "el polvo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 3,
+    "word": "la venda",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 3,
+    "word": "la máscara",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 4,
+    "word": "el tambor",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 4,
+    "word": "el girasol",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 4,
+    "word": "la abeja",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 4,
+    "word": "comida",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 4,
+    "word": "hijo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 5,
+    "word": "Dios",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 5,
+    "word": "cielo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 5,
+    "word": "película",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 5,
+    "level": 5,
+    "word": "llave",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 1,
+    "word": "avión",
+    "point": 3,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 1,
+    "word": "la cadena",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 1,
+    "word": "la escoba",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 1,
+    "word": "la fuente",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 1,
+    "word": "hotel",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 2,
+    "word": "la celda",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 2,
+    "word": "el casco",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 2,
+    "word": "la biblioteca",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 3,
+    "word": "baño",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 3,
+    "word": "el murciélago",
+    "point": 3,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 3,
+    "word": "correo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 3,
+    "word": "tarjeta",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 4,
+    "word": "la mariposa",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 4,
+    "word": "la zanahoria",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 5,
+    "word": "día",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 5,
+    "word": "creó",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "level": 5,
+    "word": "imagen",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 1,
+    "word": "la vela",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 1,
+    "word": "soy",
+    "point": 3,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 1,
+    "word": "el piano",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 2,
+    "word": "el telescopio",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 2,
+    "word": "de nada",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 2,
+    "word": "el aceite",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 3,
+    "word": "noche",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 3,
+    "word": "el bastón",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 3,
+    "word": "el cactus",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 3,
+    "word": "las joyas",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 3,
+    "word": "el globo",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 4,
+    "word": "el reloj",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 4,
+    "word": "el candado",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 4,
+    "word": "el gigante",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 4,
+    "word": "hermano",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 5,
+    "word": "hija",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 5,
+    "word": "canción",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 5,
+    "word": "vio",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 7,
+    "level": 5,
+    "word": "foto",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 1,
+    "word": "el cuadro",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 1,
+    "word": "aeropuerto",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 1,
+    "word": "la hierba",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 1,
+    "word": "el dulce",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 2,
+    "word": "el sudor",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 2,
+    "word": "coche",
+    "point": 3,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 2,
+    "word": "la batalla",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 3,
+    "word": "piso",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 3,
+    "word": "carta",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 4,
+    "word": "la manzana",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 4,
+    "word": "regalo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 4,
+    "word": "bueno",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 5,
+    "word": "tierra",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 8,
+    "level": 5,
+    "word": "hombre",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 1,
+    "word": "jardín",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 1,
+    "word": "uno",
+    "point": 2,
+    "kind": "falseBlock",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 1,
+    "word": "sábado",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 1,
+    "word": "escuela",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 2,
+    "word": "hace viento",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 2,
+    "word": "ocho",
+    "point": 2,
+    "kind": "falseBlock",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 2,
+    "word": "fecha",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 2,
+    "word": "teléfono",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 2,
+    "word": "cámara",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 3,
+    "word": "once",
+    "point": 2,
+    "kind": "falseBlock",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 3,
+    "word": "junio",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 3,
+    "word": "hospital",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 4,
+    "word": "salud",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 4,
+    "word": "dieciocho",
+    "point": 2,
+    "kind": "falseBlock",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 4,
+    "word": "septiembre",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 4,
+    "word": "invierno",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 5,
+    "word": "bebé",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 5,
+    "word": "dónde",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 5,
+    "word": "cuál",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 9,
+    "level": 5,
+    "word": "paz",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 1,
+    "word": "español",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 1,
+    "word": "dos",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 1,
+    "word": "miércoles",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 1,
+    "word": "cinco",
+    "point": 2,
+    "kind": "falseBlock",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 2,
+    "word": "domingo",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 2,
+    "word": "nueve",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 2,
+    "word": "hace frío",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 2,
+    "word": "doce",
+    "point": 2,
+    "kind": "falseBlock",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 3,
+    "word": "marzo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 3,
+    "word": "viejo",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 3,
+    "word": "frío",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 3,
+    "word": "quince",
+    "point": 2,
+    "kind": "falseBlock",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 4,
+    "word": "julio",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 4,
+    "word": "mojado",
+    "point": 3,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 4,
+    "word": "verano",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 4,
+    "word": "diecinueve",
+    "point": 2,
+    "kind": "falseBlock",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 5,
+    "word": "octubre",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 5,
+    "word": "quién",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 10,
+    "level": 5,
+    "word": "me gusta",
+    "point": 2,
+    "kind": "other",
+    "result": "valid alternative"
+  },
+  {
+    "game": 11,
+    "level": 1,
+    "word": "televisión",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 1,
+    "word": "lunes",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 1,
+    "word": "jueves",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 1,
+    "word": "profesor",
+    "point": 3,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 2,
+    "word": "hace calor",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 2,
+    "word": "seis",
+    "point": 2,
+    "kind": "falseBlock",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 2,
+    "word": "enero",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 2,
+    "word": "cine",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 3,
+    "word": "universidad",
+    "point": 3,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 3,
+    "word": "trece",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 3,
+    "word": "abril",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 3,
+    "word": "caliente",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 4,
+    "word": "limpio",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 4,
+    "word": "dieciséis",
+    "point": 2,
+    "kind": "falseBlock",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 4,
+    "word": "noviembre",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 4,
+    "word": "otoño",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 5,
+    "word": "qué",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 5,
+    "word": "mamá",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 5,
+    "word": "está",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 11,
+    "level": 5,
+    "word": "mira",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 1,
+    "word": "cero",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 1,
+    "word": "martes",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 1,
+    "word": "cuatro",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 1,
+    "word": "viernes",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 1,
+    "word": "siete",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 2,
+    "word": "hoy",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 2,
+    "word": "diez",
+    "point": 4,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 2,
+    "word": "febrero",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 2,
+    "word": "febrero",
+    "point": 4,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 2,
+    "word": "hace sol",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 2,
+    "word": "catorce",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 3,
+    "word": "mayo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 3,
+    "word": "nieve",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 3,
+    "word": "nuevo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 3,
+    "word": "sucio",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 3,
+    "word": "diecisiete",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 4,
+    "word": "agosto",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 4,
+    "word": "seco",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 4,
+    "word": "primavera",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 4,
+    "word": "cómo",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 4,
+    "word": "veinte",
+    "point": 4,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 5,
+    "word": "diciembre",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 5,
+    "word": "cuándo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 12,
+    "level": 5,
+    "word": "dice",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 1,
+    "word": "aquí",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 1,
+    "word": "como",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 1,
+    "word": "grande",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 2,
+    "word": "debajo",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 2,
+    "word": "come",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 2,
+    "word": "recto",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 3,
+    "word": "abre",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 3,
+    "word": "escribe",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 3,
+    "word": "voy",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 4,
+    "word": "por qué",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 4,
+    "word": "comer",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 4,
+    "word": "tiene",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 5,
+    "word": "mercado",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "level": 5,
+    "word": "reír",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 1,
+    "word": "vamos",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 1,
+    "word": "calle",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 1,
+    "word": "bebo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 1,
+    "word": "joven",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 2,
+    "word": "dentro",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 2,
+    "word": "hacer",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 2,
+    "word": "toca",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 3,
+    "word": "reina",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 3,
+    "word": "derecha",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 3,
+    "word": "bebe",
+    "point": 3,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 3,
+    "word": "lee",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 4,
+    "word": "porque",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 4,
+    "word": "lámpara",
+    "point": 1,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 4,
+    "word": "tienen",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 5,
+    "word": "camello",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 5,
+    "word": "sigue",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 14,
+    "level": 5,
+    "word": "pesebre",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 15,
+    "level": 1,
+    "word": "vivo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 15,
+    "level": 1,
+    "word": "señala",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 15,
+    "level": 1,
+    "word": "nada",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 15,
+    "level": 2,
+    "word": "chico",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 15,
+    "level": 2,
+    "word": "duermo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 15,
+    "level": 2,
+    "word": "pequeña",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 15,
+    "level": 3,
+    "word": "cerca",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 15,
+    "level": 3,
+    "word": "escoge",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 15,
+    "level": 4,
+    "word": "beber",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 15,
+    "level": 4,
+    "word": "mío",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "level": 1,
+    "word": "quieres",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "level": 2,
+    "word": "patio",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "level": 2,
+    "word": "lejos",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "level": 2,
+    "word": "también",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "level": 2,
+    "word": "bonita",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "level": 3,
+    "word": "izquierda",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "level": 4,
+    "word": "nadie",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "level": 5,
+    "word": "burro",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "level": 5,
+    "word": "viaje",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 17,
+    "level": 1,
+    "word": "escribir",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 17,
+    "level": 1,
+    "word": "barato",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 17,
+    "level": 1,
+    "word": "tela",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 17,
+    "level": 2,
+    "word": "zapato",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 17,
+    "level": 2,
+    "word": "entrar",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 17,
+    "level": 2,
+    "word": "estas",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 17,
+    "level": 2,
+    "word": "me levanto",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 17,
+    "level": 3,
+    "word": "me acuesto",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 17,
+    "level": 3,
+    "word": "boca",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 17,
+    "level": 5,
+    "word": "nuestra",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 1,
+    "word": "mercader",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 1,
+    "word": "camisa",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 1,
+    "word": "esta",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 1,
+    "word": "cara",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 2,
+    "word": "médico",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 2,
+    "word": "sombrero",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 2,
+    "word": "abuelo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 2,
+    "word": "dinero",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 2,
+    "word": "ese",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 3,
+    "word": "te levantas",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 3,
+    "word": "abrigo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 3,
+    "word": "me lavo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 3,
+    "word": "me despierto",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 4,
+    "word": "cena",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 4,
+    "word": "mano",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 4,
+    "word": "pie",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 4,
+    "word": "me duele",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 4,
+    "word": "primo",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 5,
+    "word": "amiga",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 5,
+    "word": "mis",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 5,
+    "word": "nuestros",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 18,
+    "level": 5,
+    "word": "generoso",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 1,
+    "word": "compro",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 1,
+    "word": "ropa",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 1,
+    "word": "cerrar",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 1,
+    "word": "comprar",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 2,
+    "word": "púrpura",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 2,
+    "word": "pantalón",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 2,
+    "word": "esto",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 2,
+    "word": "se levanta",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 3,
+    "word": "primero",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 3,
+    "word": "me visto",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 3,
+    "word": "tenemos",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 4,
+    "word": "llamar",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 4,
+    "word": "abuela",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 5,
+    "word": "tus",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 19,
+    "level": 5,
+    "word": "humilde",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 1,
+    "word": "vende",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 1,
+    "word": "vestido",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 1,
+    "word": "estos",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 1,
+    "word": "ojo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 2,
+    "word": "tío",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 2,
+    "word": "falda",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 2,
+    "word": "caro",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 2,
+    "word": "color",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 3,
+    "word": "esa",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 3,
+    "word": "cinturón",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 3,
+    "word": "nos levantamos",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 3,
+    "word": "temprano",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 3,
+    "word": "desayuno",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 4,
+    "word": "me peino",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 4,
+    "word": "enfermo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 4,
+    "word": "le duele",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 5,
+    "word": "prima",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 20,
+    "level": 5,
+    "word": "sus",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 1,
+    "word": "paciente",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 1,
+    "word": "jugar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 1,
+    "word": "salió",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 1,
+    "word": "bajó",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 1,
+    "word": "escuchó",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 2,
+    "word": "medicina",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 2,
+    "word": "puerto",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 2,
+    "word": "isla",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 2,
+    "word": "llegar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 3,
+    "word": "ganó",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 3,
+    "word": "ejército",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 3,
+    "word": "premio",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 4,
+    "word": "maestro",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 4,
+    "word": "perderse",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 4,
+    "word": "carretera",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 5,
+    "word": "la posada",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 5,
+    "word": "animal",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 5,
+    "word": "la boca",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 21,
+    "level": 5,
+    "word": "doler",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 22,
+    "level": 1,
+    "word": "tuyo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 22,
+    "level": 1,
+    "word": "entró",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 22,
+    "level": 1,
+    "word": "escudo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 22,
+    "level": 2,
+    "word": "rey",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 22,
+    "level": 2,
+    "word": "la oreja",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 22,
+    "level": 4,
+    "word": "almuerzo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 22,
+    "level": 4,
+    "word": "encontrar",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 22,
+    "level": 5,
+    "word": "seguro",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 22,
+    "level": 5,
+    "word": "la mano",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 23,
+    "level": 1,
+    "word": "suyo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 23,
+    "level": 1,
+    "word": "fútbol",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 23,
+    "level": 2,
+    "word": "gol",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 23,
+    "level": 2,
+    "word": "peleó",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 23,
+    "level": 3,
+    "word": "honda",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 23,
+    "level": 3,
+    "word": "se levantan",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 23,
+    "level": 4,
+    "word": "la maleta",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 23,
+    "level": 5,
+    "word": "barrio",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 23,
+    "level": 5,
+    "word": "la cabeza",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 23,
+    "level": 5,
+    "word": "el pie",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 23,
+    "level": 5,
+    "word": "ganado",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 1,
+    "word": "fiel",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 1,
+    "word": "llegó",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 1,
+    "word": "ayer",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 1,
+    "word": "habló",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 1,
+    "word": "cayó",
+    "point": 4,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 2,
+    "word": "vas",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 2,
+    "word": "tarde",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 2,
+    "word": "respondió",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 3,
+    "word": "subió",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 3,
+    "word": "valle",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 3,
+    "word": "lanza",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 3,
+    "word": "pescador",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 3,
+    "word": "nariz",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 4,
+    "word": "la estación",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 4,
+    "word": "volver",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 5,
+    "word": "descansar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 5,
+    "word": "el corazón",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 24,
+    "level": 5,
+    "word": "el ojo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 1,
+    "word": "la cena",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 1,
+    "word": "bonito",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 1,
+    "word": "los zapatos",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 2,
+    "word": "planear",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 2,
+    "word": "el pescado",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 2,
+    "word": "la fiebre",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 2,
+    "word": "clima",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 2,
+    "word": "lindo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 3,
+    "word": "cocinar",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 3,
+    "word": "la talla",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 4,
+    "word": "amargo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 5,
+    "word": "difícil",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 5,
+    "word": "opinar",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 5,
+    "word": "quizás",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 25,
+    "level": 5,
+    "word": "sin duda",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 26,
+    "level": 1,
+    "word": "fuerte",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 26,
+    "level": 1,
+    "word": "el abrigo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 26,
+    "level": 1,
+    "word": "tener hambre",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 26,
+    "level": 2,
+    "word": "la carne",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 26,
+    "level": 2,
+    "word": "sabio",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 26,
+    "level": 3,
+    "word": "dar gracias",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 26,
+    "level": 3,
+    "word": "delicioso",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 26,
+    "level": 4,
+    "word": "la túnica",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 26,
+    "level": 4,
+    "word": "la tristeza",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 26,
+    "level": 4,
+    "word": "dulce",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 26,
+    "level": 5,
+    "word": "por eso",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 1,
+    "word": "aire",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 1,
+    "word": "compartir",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 1,
+    "word": "el desayuno",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 1,
+    "word": "la cuenta",
+    "point": 4,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 1,
+    "word": "hermoso",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 2,
+    "word": "tranquilo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 2,
+    "word": "la bondad",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 2,
+    "word": "débil",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 2,
+    "word": "calor",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 3,
+    "word": "la sopa",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 3,
+    "word": "la ropa",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 3,
+    "word": "feliz",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 3,
+    "word": "gastar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 3,
+    "word": "la oferta",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 4,
+    "word": "esperar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 4,
+    "word": "fácil",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 4,
+    "word": "perdonar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 5,
+    "word": "creer",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 5,
+    "word": "largo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 5,
+    "word": "seguramente",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 27,
+    "level": 5,
+    "word": "además",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 1,
+    "word": "la herida",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 1,
+    "word": "el almuerzo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 1,
+    "word": "la camisa",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 1,
+    "word": "tener sed",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 1,
+    "word": "el sombrero",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 2,
+    "word": "pensar",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 2,
+    "word": "el vino",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 2,
+    "word": "probarse",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 3,
+    "word": "la bendición",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 3,
+    "word": "ahorrar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 3,
+    "word": "probar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 3,
+    "word": "el manto",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 3,
+    "word": "el pasado",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 4,
+    "word": "prometer",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 4,
+    "word": "la promesa",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 4,
+    "word": "sabroso",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 4,
+    "word": "la paz",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 4,
+    "word": "valiente",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 5,
+    "word": "equivocarse",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 5,
+    "word": "sin embargo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 28,
+    "level": 5,
+    "word": "aunque",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 29,
+    "level": 1,
+    "word": "cuidado",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 29,
+    "level": 1,
+    "word": "el éxito",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 29,
+    "level": 2,
+    "word": "el salario",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 29,
+    "level": 2,
+    "word": "dirigir",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 29,
+    "level": 3,
+    "word": "el ministerio",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 29,
+    "level": 4,
+    "word": "sala",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 29,
+    "level": 4,
+    "word": "ganar",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 1,
+    "word": "la mentira",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 1,
+    "word": "cumplir",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 1,
+    "word": "la tierra",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 1,
+    "word": "el problema",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 2,
+    "word": "el jefe",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 2,
+    "word": "la tarea",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 2,
+    "word": "obedecer",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 3,
+    "word": "la hospitalidad",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 3,
+    "word": "la oración",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 3,
+    "word": "el sermón",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 3,
+    "word": "la unidad",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 3,
+    "word": "la sequía",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 4,
+    "word": "cosechar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 4,
+    "word": "la raíz",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 4,
+    "word": "la dificultad",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 4,
+    "word": "la tentación",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 5,
+    "word": "la prueba",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 5,
+    "word": "luchar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 5,
+    "word": "la consecuencia",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 5,
+    "word": "demostrar",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 30,
+    "level": 5,
+    "word": "admitir",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 31,
+    "level": 1,
+    "word": "lograr",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 31,
+    "level": 1,
+    "word": "la iglesia",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 31,
+    "level": 2,
+    "word": "ayudar",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 31,
+    "level": 3,
+    "word": "idioma",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 31,
+    "level": 3,
+    "word": "el fruto",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 31,
+    "level": 5,
+    "word": "vencer",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 32,
+    "level": 2,
+    "word": "la solución",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 32,
+    "level": 2,
+    "word": "la semilla",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 32,
+    "level": 2,
+    "word": "resistir",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 32,
+    "level": 3,
+    "word": "el prójimo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 32,
+    "level": 5,
+    "word": "la lucha",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 33,
+    "level": 1,
+    "word": "suponer",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 33,
+    "level": 2,
+    "word": "la salvación",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 33,
+    "level": 3,
+    "word": "la santidad",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 33,
+    "level": 5,
+    "word": "el destino",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 34,
+    "level": 1,
+    "word": "la redención",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 34,
+    "level": 1,
+    "word": "la gracia",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 34,
+    "level": 3,
+    "word": "la libertad",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 34,
+    "level": 4,
+    "word": "la desconfianza",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 34,
+    "level": 5,
+    "word": "el anhelo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 34,
+    "level": 5,
+    "word": "si bien",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 1,
+    "word": "rechazar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 1,
+    "word": "la conclusión",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 1,
+    "word": "la conciencia",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 1,
+    "word": "museo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 1,
+    "word": "la guerra",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 2,
+    "word": "la sabiduría",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 2,
+    "word": "la esclavitud",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 2,
+    "word": "palacio",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 2,
+    "word": "oro",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 3,
+    "word": "el juez",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 3,
+    "word": "edificio",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 3,
+    "word": "defender",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 4,
+    "word": "el consuelo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 4,
+    "word": "reconciliar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 4,
+    "word": "no obstante",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 5,
+    "word": "regresar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 5,
+    "word": "dado que",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 5,
+    "word": "ahora bien",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 35,
+    "level": 5,
+    "word": "empezar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 1,
+    "word": "convencer",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 1,
+    "word": "el discernimiento",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 1,
+    "word": "contradecir",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 2,
+    "word": "la fidelidad",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 2,
+    "word": "el pecado",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 2,
+    "word": "el castigo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 2,
+    "word": "por consiguiente",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 3,
+    "word": "el pobre",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 3,
+    "word": "el gobierno",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 3,
+    "word": "el huérfano",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 4,
+    "word": "la lealtad",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 4,
+    "word": "la serenidad",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 5,
+    "word": "a propósito",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 5,
+    "word": "puesto que",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 5,
+    "word": "la voluntad",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 36,
+    "level": 5,
+    "word": "el misterio",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 37,
+    "level": 1,
+    "word": "el sentido",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 37,
+    "level": 3,
+    "word": "sentir",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 37,
+    "level": 3,
+    "word": "acatar",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 37,
+    "level": 4,
+    "word": "segundo",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 37,
+    "level": 5,
+    "word": "número",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 1,
+    "word": "la paradoja",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 1,
+    "word": "de repente",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 1,
+    "word": "el vicio",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 2,
+    "word": "a solas",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 2,
+    "word": "el sendero",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 2,
+    "word": "la profecía",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 2,
+    "word": "matizar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 3,
+    "word": "el abismo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 3,
+    "word": "enaltecer",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 3,
+    "word": "cavilar",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 4,
+    "word": "pregonar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 4,
+    "word": "la sensatez",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 4,
+    "word": "la rectitud",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 5,
+    "word": "la codicia",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 5,
+    "word": "lista",
+    "point": 4,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 5,
+    "word": "revista",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 38,
+    "level": 5,
+    "word": "mono",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 1,
+    "word": "terminar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 1,
+    "word": "la prudencia",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 1,
+    "word": "enviar",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 1,
+    "word": "tener paciencia",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 2,
+    "word": "minuto",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 2,
+    "word": "la renuncia",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 2,
+    "word": "hacer caso",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 2,
+    "word": "la aflicción",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 3,
+    "word": "el salmo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 3,
+    "word": "esclarecer",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 3,
+    "word": "crear",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 3,
+    "word": "persistir",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 4,
+    "word": "ahondar",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 4,
+    "word": "la mansedumbre",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 4,
+    "word": "siglo",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 5,
+    "word": "la avaricia",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 5,
+    "word": "página",
+    "point": 2,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 39,
+    "level": 5,
+    "word": "noticia",
+    "point": 3,
+    "kind": "miss",
+    "result": "passed"
+  },
+  {
+    "game": 40,
+    "level": 1,
+    "word": "el dilema",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 40,
+    "level": 1,
+    "word": "discernir",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 40,
+    "level": 4,
+    "word": "inferir",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  },
+  {
+    "game": 40,
+    "level": 4,
+    "word": "la integridad",
+    "point": 2,
+    "kind": "wrong",
+    "result": "passed"
+  }
+]

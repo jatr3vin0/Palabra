@@ -1,0 +1,194 @@
+[
+  {
+    "target": "la herida",
+    "text": "Venda para la herida · Acción",
+    "lang": "es-ES",
+    "request": 1797564963614,
+    "start": 1797564963701,
+    "end": 1797564966729
+  },
+  {
+    "target": "el almuerzo",
+    "text": "Come el almuerzo · Acción",
+    "lang": "es-ES",
+    "request": 1797564967158,
+    "start": 1797564967312,
+    "end": 1797564970230
+  },
+  {
+    "target": "la camisa",
+    "text": "Ponte la camisa · Acción",
+    "lang": "es-ES",
+    "request": 1797564970625,
+    "start": 1797564970697,
+    "end": 1797564973583
+  },
+  {
+    "target": "tener sed",
+    "text": "¿Vuelves a tener sed? Agua · Acción",
+    "lang": "es-ES",
+    "request": 1797564973977,
+    "start": 1797564974085,
+    "end": 1797564978129
+  },
+  {
+    "target": "el sombrero",
+    "text": "Ponte el sombrero · Acción",
+    "lang": "es-ES",
+    "request": 1797564978525,
+    "start": 1797564978613,
+    "end": 1797564981554
+  },
+  {
+    "target": "necio",
+    "text": "Huye del necio",
+    "lang": "es-ES",
+    "request": 1797564981977,
+    "start": 1797564982035,
+    "end": 1797564983527
+  },
+  {
+    "target": "pensar",
+    "text": "Para pensar lee el libro · Acción",
+    "lang": "es-ES",
+    "request": 1797564983952,
+    "start": 1797564984012,
+    "end": 1797564987429
+  },
+  {
+    "target": "el vino",
+    "text": "Uvas para el vino · Acción",
+    "lang": "es-ES",
+    "request": 1797564987849,
+    "start": 1797564987908,
+    "end": 1797564990827
+  },
+  {
+    "target": "probarse",
+    "text": "Hora de probarse la bota · Acción",
+    "lang": "es-ES",
+    "request": 1797564991250,
+    "start": 1797564991321,
+    "end": 1797564994704
+  },
+  {
+    "target": "la fuerza",
+    "text": "Usa la fuerza. Empuja · Acción",
+    "lang": "es-ES",
+    "request": 1797564995106,
+    "start": 1797564995177,
+    "end": 1797564999089
+  },
+  {
+    "target": "la bendición",
+    "text": "Toma la bendición · Acción",
+    "lang": "es-ES",
+    "request": 1797564999494,
+    "start": 1797564999553,
+    "end": 1797565002551
+  },
+  {
+    "target": "ahorrar",
+    "text": "Para ahorrar usa el imán · Acción",
+    "lang": "es-ES",
+    "request": 1797565003005,
+    "start": 1797565003071,
+    "end": 1797565006296
+  },
+  {
+    "target": "probar",
+    "text": "Vamos a probar el queso · Acción",
+    "lang": "es-ES",
+    "request": 1797565006691,
+    "start": 1797565006749,
+    "end": 1797565010055
+  },
+  {
+    "target": "el manto",
+    "text": "Ponte el manto · Acción",
+    "lang": "es-ES",
+    "request": 1797565010464,
+    "start": 1797565010517,
+    "end": 1797565013294
+  },
+  {
+    "target": "el pasado",
+    "text": "Lee sobre el pasado · Acción",
+    "lang": "es-ES",
+    "request": 1797565013707,
+    "start": 1797565013947,
+    "end": 1797565017035
+  },
+  {
+    "target": "prometer",
+    "text": "Vas a prometer ayuda. Agua · Acción",
+    "lang": "es-ES",
+    "request": 1797565017440,
+    "start": 1797565017497,
+    "end": 1797565021541
+  },
+  {
+    "target": "la promesa",
+    "text": "Cumple la promesa. Pan · Acción",
+    "lang": "es-ES",
+    "request": 1797565021944,
+    "start": 1797565022088,
+    "end": 1797565026027
+  },
+  {
+    "target": "sabroso",
+    "text": "Come el pastel sabroso · Acción",
+    "lang": "es-ES",
+    "request": 1797565026421,
+    "start": 1797565026494,
+    "end": 1797565029979
+  },
+  {
+    "target": "la paz",
+    "text": "Sigue la paloma de la paz",
+    "lang": "es-ES",
+    "request": 1797565030380,
+    "start": 1797565030464,
+    "end": 1797565032464
+  },
+  {
+    "target": "valiente",
+    "text": "Sé valiente. Escudo · Acción",
+    "lang": "es-ES",
+    "request": 1797565032852,
+    "start": 1797565032941,
+    "end": 1797565036596
+  },
+  {
+    "target": "temer",
+    "text": "Sin temer a la roca, huye",
+    "lang": "es-ES",
+    "request": 1797565036998,
+    "start": 1797565037123,
+    "end": 1797565039470
+  },
+  {
+    "target": "equivocarse",
+    "text": "Para no equivocarse toma la luz · Acción",
+    "lang": "es-ES",
+    "request": 1797565039871,
+    "start": 1797565039952,
+    "end": 1797565043878
+  },
+  {
+    "target": "sin embargo",
+    "text": "Sin embargo queda otra nota. Tómala · Acción",
+    "lang": "es-ES",
+    "request": 1797565044297,
+    "start": 1797565044371,
+    "end": 1797565048907
+  },
+  {
+    "target": "aunque",
+    "text": "Aunque sople el viento toma la carta · Acción",
+    "lang": "es-ES",
+    "request": 1797565049329,
+    "start": 1797565049398,
+    "end": 1797565053579
+  }
+]

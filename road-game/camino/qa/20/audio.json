@@ -1,0 +1,194 @@
+[
+  {
+    "target": "vende",
+    "text": "La tienda vende imanes · Acción",
+    "lang": "es-ES",
+    "request": 1797563419536,
+    "start": 1797563419594,
+    "end": 1797563422830
+  },
+  {
+    "target": "vestido",
+    "text": "Ponte el vestido · Acción",
+    "lang": "es-ES",
+    "request": 1797563423223,
+    "start": 1797563423318,
+    "end": 1797563426219
+  },
+  {
+    "target": "estos",
+    "text": "Sigue estos colores. Toca el rojo",
+    "lang": "es-ES",
+    "request": 1797563426626,
+    "start": 1797563426701,
+    "end": 1797563429945
+  },
+  {
+    "target": "cuerpo",
+    "text": "Mueve el cuerpo. Libera el globo · Acción",
+    "lang": "es-ES",
+    "request": 1797563430384,
+    "start": 1797563430486,
+    "end": 1797563434866
+  },
+  {
+    "target": "ojo",
+    "text": "Toma la venda para el ojo · Acción",
+    "lang": "es-ES",
+    "request": 1797563435266,
+    "start": 1797563435391,
+    "end": 1797563438785
+  },
+  {
+    "target": "tío",
+    "text": "Sigue a tu tío",
+    "lang": "es-ES",
+    "request": 1797563439187,
+    "start": 1797563439233,
+    "end": 1797563440568
+  },
+  {
+    "target": "falda",
+    "text": "Ponte la falda · Acción",
+    "lang": "es-ES",
+    "request": 1797563441035,
+    "start": 1797563441110,
+    "end": 1797563443903
+  },
+  {
+    "target": "malo",
+    "text": "Despierta al dragón malo · Acción",
+    "lang": "es-ES",
+    "request": 1797563444320,
+    "start": 1797563444389,
+    "end": 1797563447706
+  },
+  {
+    "target": "caro",
+    "text": "Elige el carro caro · Acción",
+    "lang": "es-ES",
+    "request": 1797563448122,
+    "start": 1797563448181,
+    "end": 1797563451359
+  },
+  {
+    "target": "color",
+    "text": "Elige el color azul",
+    "lang": "es-ES",
+    "request": 1797563451826,
+    "start": 1797563451938,
+    "end": 1797563453821
+  },
+  {
+    "target": "esa",
+    "text": "Pisa esa roca blanca",
+    "lang": "es-ES",
+    "request": 1797563454246,
+    "start": 1797563454315,
+    "end": 1797563456278
+  },
+  {
+    "target": "cinturón",
+    "text": "Ajusta el cinturón · Acción",
+    "lang": "es-ES",
+    "request": 1797563456694,
+    "start": 1797563456750,
+    "end": 1797563459872
+  },
+  {
+    "target": "nos levantamos",
+    "text": "Nos levantamos. Activa el verde · Acción",
+    "lang": "es-ES",
+    "request": 1797563460355,
+    "start": 1797563460496,
+    "end": 1797563464794
+  },
+  {
+    "target": "temprano",
+    "text": "Llegas temprano. Descansa · Acción",
+    "lang": "es-ES",
+    "request": 1797563465212,
+    "start": 1797563465277,
+    "end": 1797563469182
+  },
+  {
+    "target": "desayuno",
+    "text": "Toma el desayuno · Acción",
+    "lang": "es-ES",
+    "request": 1797563469603,
+    "start": 1797563469663,
+    "end": 1797563472623
+  },
+  {
+    "target": "pierna",
+    "text": "Busca la pierna junto a la bota",
+    "lang": "es-ES",
+    "request": 1797563473015,
+    "start": 1797563473059,
+    "end": 1797563475513
+  },
+  {
+    "target": "me peino",
+    "text": "Me peino con el peine · Acción",
+    "lang": "es-ES",
+    "request": 1797563475911,
+    "start": 1797563475985,
+    "end": 1797563479052
+  },
+  {
+    "target": "enfermo",
+    "text": "Toma pan para el enfermo · Acción",
+    "lang": "es-ES",
+    "request": 1797563479456,
+    "start": 1797563479518,
+    "end": 1797563483022
+  },
+  {
+    "target": "dolor",
+    "text": "Alivia el dolor. Libera el globo · Acción",
+    "lang": "es-ES",
+    "request": 1797563483417,
+    "start": 1797563483487,
+    "end": 1797563487774
+  },
+  {
+    "target": "le duele",
+    "text": "Le duele el brazo. Toma la venda · Acción",
+    "lang": "es-ES",
+    "request": 1797563488165,
+    "start": 1797563488229,
+    "end": 1797563492424
+  },
+  {
+    "target": "prima",
+    "text": "Pide ayuda a tu prima · Acción",
+    "lang": "es-ES",
+    "request": 1797563492823,
+    "start": 1797563492928,
+    "end": 1797563496232
+  },
+  {
+    "target": "vecina",
+    "text": "Sigue a la vecina",
+    "lang": "es-ES",
+    "request": 1797563496633,
+    "start": 1797563496695,
+    "end": 1797563498227
+  },
+  {
+    "target": "sus",
+    "text": "Recoge sus mantas · Acción",
+    "lang": "es-ES",
+    "request": 1797563498645,
+    "start": 1797563498700,
+    "end": 1797563501795
+  },
+  {
+    "target": "orgulloso",
+    "text": "Reta al corredor orgulloso",
+    "lang": "es-ES",
+    "request": 1797563502205,
+    "start": 1797563502519,
+    "end": 1797563504785
+  }
+]

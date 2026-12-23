@@ -1,0 +1,194 @@
+[
+  {
+    "target": "quieres",
+    "text": "¿Quieres enviar la carta? Tómala",
+    "lang": "es-ES",
+    "request": 1797562512302,
+    "start": 1797562512356,
+    "end": 1797562515160
+  },
+  {
+    "target": "sobre",
+    "text": "sobre. Sube por la cadena",
+    "lang": "es-ES",
+    "request": 1797562515561,
+    "start": 1797562515712,
+    "end": 1797562518323
+  },
+  {
+    "target": "chica",
+    "text": "Salta dos veces con la chica",
+    "lang": "es-ES",
+    "request": 1797562518721,
+    "start": 1797562518791,
+    "end": 1797562521177
+  },
+  {
+    "target": "entre",
+    "text": "Pasa entre los pinos",
+    "lang": "es-ES",
+    "request": 1797562521576,
+    "start": 1797562521644,
+    "end": 1797562523505
+  },
+  {
+    "target": "suelo",
+    "text": "Salta al suelo firme",
+    "lang": "es-ES",
+    "request": 1797562523914,
+    "start": 1797562524002,
+    "end": 1797562525907
+  },
+  {
+    "target": "patio",
+    "text": "Entra al patio por la casa",
+    "lang": "es-ES",
+    "request": 1797562526306,
+    "start": 1797562526417,
+    "end": 1797562528518
+  },
+  {
+    "target": "lejos",
+    "text": "Sube por la cadena que está lejos",
+    "lang": "es-ES",
+    "request": 1797562528958,
+    "start": 1797562529012,
+    "end": 1797562531629
+  },
+  {
+    "target": "también",
+    "text": "También brilla la luciérnaga. Tómala",
+    "lang": "es-ES",
+    "request": 1797562532039,
+    "start": 1797562532090,
+    "end": 1797562535318
+  },
+  {
+    "target": "lleva",
+    "text": "Lleva el plato al carro",
+    "lang": "es-ES",
+    "request": 1797562535827,
+    "start": 1797562535917,
+    "end": 1797562537796
+  },
+  {
+    "target": "bonita",
+    "text": "Elige la flor bonita",
+    "lang": "es-ES",
+    "request": 1797562538205,
+    "start": 1797562538268,
+    "end": 1797562540125
+  },
+  {
+    "target": "adulto",
+    "text": "Espera al adulto",
+    "lang": "es-ES",
+    "request": 1797562540542,
+    "start": 1797562540605,
+    "end": 1797562542117
+  },
+  {
+    "target": "izquierda",
+    "text": "Toma la flecha izquierda",
+    "lang": "es-ES",
+    "request": 1797562542543,
+    "start": 1797562542605,
+    "end": 1797562544668
+  },
+  {
+    "target": "muro",
+    "text": "Toma el saco para romper el muro",
+    "lang": "es-ES",
+    "request": 1797562545074,
+    "start": 1797562545164,
+    "end": 1797562547673
+  },
+  {
+    "target": "aprende",
+    "text": "Aprende el mensaje. Espera junto al libro",
+    "lang": "es-ES",
+    "request": 1797562548070,
+    "start": 1797562548118,
+    "end": 1797562551664
+  },
+  {
+    "target": "novia",
+    "text": "Saca flores para la novia",
+    "lang": "es-ES",
+    "request": 1797562552071,
+    "start": 1797562552125,
+    "end": 1797562554210
+  },
+  {
+    "target": "cree",
+    "text": "Cree en la promesa. Toma la luz",
+    "lang": "es-ES",
+    "request": 1797562554602,
+    "start": 1797562554660,
+    "end": 1797562557461
+  },
+  {
+    "target": "nadie",
+    "text": "Aquí no hay nadie. Espera bajo el pino",
+    "lang": "es-ES",
+    "request": 1797562557871,
+    "start": 1797562557934,
+    "end": 1797562561149
+  },
+  {
+    "target": "miedo",
+    "text": "¡Qué miedo! Despierta al dragón",
+    "lang": "es-ES",
+    "request": 1797562561595,
+    "start": 1797562561689,
+    "end": 1797562564699
+  },
+  {
+    "target": "cuántos",
+    "text": "¿Cuántos huevos hay? Pisa uno",
+    "lang": "es-ES",
+    "request": 1797562565085,
+    "start": 1797562565198,
+    "end": 1797562567890
+  },
+  {
+    "target": "plaza",
+    "text": "Entra al mercado de la plaza",
+    "lang": "es-ES",
+    "request": 1797562568347,
+    "start": 1797562568413,
+    "end": 1797562570626
+  },
+  {
+    "target": "burro",
+    "text": "Llama al burro con el silbato",
+    "lang": "es-ES",
+    "request": 1797562571030,
+    "start": 1797562571097,
+    "end": 1797562573466
+  },
+  {
+    "target": "viaje",
+    "text": "Toma el billete de viaje",
+    "lang": "es-ES",
+    "request": 1797562573868,
+    "start": 1797562573968,
+    "end": 1797562576016
+  },
+  {
+    "target": "ven",
+    "text": "¡Ven! Espera al viajero",
+    "lang": "es-ES",
+    "request": 1797562576421,
+    "start": 1797562576564,
+    "end": 1797562578962
+  },
+  {
+    "target": "cruza",
+    "text": "Cruza por las piedras. Salta a la primera",
+    "lang": "es-ES",
+    "request": 1797562579356,
+    "start": 1797562579436,
+    "end": 1797562582903
+  }
+]

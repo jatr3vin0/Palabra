@@ -1,0 +1,10 @@
+C|Full sleep consumes protection or a spare life and returns to the start.
+P|The underground meter lacked refill pockets. Added two underground air vents.
+C|Exposed bitter herbs reset sleep and are unavailable while digging.
+P|The pitch ramp lacked the spoken swarm warning. Added ¡vienen! ahead of contact.
+P|Soft ground now collapses independently of air loss. Hard earth takes longer to enter and holds.
+P|Hard landings now wake the breathing giant and turn it into a hazard.
+P|The underground switch removed the box instantly. It now falls onto the plate.
+P|The reversed ten-second dream could be skipped through the exit. The gate now waits for waking.
+C|The alarm clears the swarm and activates the giant.
+P|The fog was static. Added thickening fog and a second herb for the accelerated sleep phase.

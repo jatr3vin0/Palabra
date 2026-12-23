@@ -1,0 +1,720 @@
+{
+  "build": "e57e7f8af1c72af0e48ed3be23c033995e5e254fbed6b53f2c6cbbba1593267f",
+  "demoHash": "d4493ebce4fb94b71d86670a259c4992abff444da861e391853ec068d6813e57",
+  "game": 40,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": false,
+    "message": "rgb(115, 227, 206)",
+    "errors": [],
+    "last": {
+      "active": true,
+      "viewing": false,
+      "ending": false,
+      "record": {
+        "active": true,
+        "bonus": false,
+        "n": 0,
+        "x": 2.605999999999999,
+        "y": 0,
+        "v": 0,
+        "t": 0.7083333333333333,
+        "dir": 1,
+        "task": "el dilema"
+      },
+      "stats": {
+        "lives": 7,
+        "hints": 8,
+        "shield": 5,
+        "revive": 3,
+        "enemySlow": 0.7,
+        "coinBonus": 2
+      },
+      "lives": 7,
+      "shield": 5,
+      "revive": 3,
+      "hints": 8,
+      "stageEntered": false,
+      "stageExited": false,
+      "pace": 0.81,
+      "reportCount": 0,
+      "moves": [
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.016666666666666666,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.03333333333333333,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.041666666666666664,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.05833333333333333,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.075,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.08333333333333333,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.09999999999999999,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.10833333333333332,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.12499999999999999,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.14166666666666666,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.15,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.16666666666666666,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.175,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.19166666666666665,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.20833333333333331,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.21666666666666665,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2,
+          "y": 0,
+          "v": 0,
+          "t": 0.2333333333333333,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.0095833333333335,
+          "y": 0,
+          "v": 0,
+          "t": 0.24999999999999997,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.019166666666667,
+          "y": 0,
+          "v": 0,
+          "t": 0.2583333333333333,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.047916666666667,
+          "y": 0,
+          "v": 0,
+          "t": 0.275,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.0670833333333336,
+          "y": 0,
+          "v": 0,
+          "t": 0.2833333333333334,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.115,
+          "y": 0,
+          "v": 0,
+          "t": 0.3000000000000001,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.175694444444445,
+          "y": 0,
+          "v": 0,
+          "t": 0.3166666666666668,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.2093611111111113,
+          "y": 0,
+          "v": 0,
+          "t": 0.3250000000000002,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.2766944444444444,
+          "y": 0,
+          "v": 0,
+          "t": 0.3416666666666669,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.3440277777777774,
+          "y": 0,
+          "v": 0,
+          "t": 0.3583333333333336,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.377694444444444,
+          "y": 0,
+          "v": 0,
+          "t": 0.366666666666667,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.445027777777777,
+          "y": 0,
+          "v": 0,
+          "t": 0.3833333333333337,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.475499999999999,
+          "y": 0,
+          "v": 0,
+          "t": 0.39166666666666705,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.5268611111111103,
+          "y": 0,
+          "v": 0,
+          "t": 0.40833333333333377,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.5654444444444438,
+          "y": 0,
+          "v": 0,
+          "t": 0.4250000000000005,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.5799444444444437,
+          "y": 0,
+          "v": 0,
+          "t": 0.43333333333333385,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.59936111111111,
+          "y": 0,
+          "v": 0,
+          "t": 0.45000000000000057,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.6042777777777766,
+          "y": 0,
+          "v": 0,
+          "t": 0.4583333333333339,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0.19,
+          "v": 11.3,
+          "t": 0.47500000000000064,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0.3733333333333334,
+          "v": 10.900000000000002,
+          "t": 0.49166666666666736,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0.4625000000000001,
+          "v": 10.700000000000003,
+          "t": 0.5000000000000007,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0.6358333333333335,
+          "v": 10.300000000000004,
+          "t": 0.5166666666666673,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0.8025000000000002,
+          "v": 9.900000000000006,
+          "t": 0.5333333333333339,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0.6675000000000002,
+          "v": -16.2,
+          "t": 0.5416666666666672,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0.3925000000000002,
+          "v": -16.599999999999998,
+          "t": 0.5583333333333338,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0.25250000000000017,
+          "v": -16.799999999999997,
+          "t": 0.5666666666666671,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0,
+          "v": 0,
+          "t": 0.5833333333333337,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0,
+          "v": 0,
+          "t": 0.6000000000000003,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0,
+          "v": 0,
+          "t": 0.6083333333333336,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0,
+          "v": 0,
+          "t": 0.6250000000000002,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0,
+          "v": 0,
+          "t": 0.6500000000000001,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0,
+          "v": 0,
+          "t": 0.6666666666666667,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0,
+          "v": 0,
+          "t": 0.675,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0,
+          "v": 0,
+          "t": 0.6916666666666667,
+          "dir": 1,
+          "task": "el dilema"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 2.605999999999999,
+          "y": 0,
+          "v": 0,
+          "t": 0.7083333333333333,
+          "dir": 1,
+          "task": "el dilema"
+        }
+      ],
+      "prompt": "el dilema Resuelve el dilema del correo. Entrega la carta sellada a la paloma de la galería.\nthe dilemma",
+      "panel": "",
+      "clock": 0.7083333333333333,
+      "t": 0.7083333333333333,
+      "audioState": "running",
+      "speech": [
+        {
+          "text": "Resuelve el dilema. Toma la hoja sellada",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "Resuelve el dilema. Toma la hoja sellada",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "Resuelve el dilema. Toma la hoja sellada",
+          "language": "es-ES",
+          "volume": 1
+        }
+      ],
+      "input": [
+        {
+          "type": "pointerdown",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerup",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerdown",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerdown",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerup",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerdown",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerup",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerdown",
+          "id": 6,
+          "target": ""
+        },
+        {
+          "type": "pointerup",
+          "id": 6,
+          "target": ""
+        },
+        {
+          "type": "pointerdown",
+          "id": 7,
+          "target": "jumpKey"
+        },
+        {
+          "type": "pointerup",
+          "id": 7,
+          "target": "jumpKey"
+        },
+        {
+          "type": "pointerdown",
+          "id": 8,
+          "target": ""
+        },
+        {
+          "type": "pointerup",
+          "id": 8,
+          "target": ""
+        },
+        {
+          "type": "pointerdown",
+          "id": 9,
+          "target": "pause"
+        },
+        {
+          "type": "pointerup",
+          "id": 9,
+          "target": "pause"
+        },
+        {
+          "type": "pointerdown",
+          "id": 10,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 10,
+          "target": "start"
+        }
+      ]
+    }
+  }
+}

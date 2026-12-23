@@ -1,0 +1,596 @@
+[
+  {
+    "word": "niña",
+    "es": "Imita los dos saltos de la niña y sube con ella a la terraza.",
+    "hint": "Salta junto a la niña y sube los peldaños.",
+    "actions": [
+      {
+        "k": "child",
+        "op": "echo",
+        "x": 8,
+        "y": 2
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 19,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "aquí",
+    "es": "«Aquí», dice el guía. Salta hasta su señal y toca la campana.",
+    "hint": "Busca la mano que te llama.",
+    "actions": [
+      {
+        "k": "wave",
+        "op": "use",
+        "x": 31,
+        "y": 6
+      },
+      {
+        "k": "bell",
+        "op": "bounce",
+        "x": 49,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "sign"
+    ]
+  },
+  {
+    "word": "como",
+    "es": "Di «como pan» y salta sobre las cajas después de comer.",
+    "hint": "La jarra es para beber.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "power",
+        "x": 62,
+        "y": 2
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 74,
+        "y": 2
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 86,
+        "y": 3.6
+      }
+    ],
+    "wrong": [
+      "jug"
+    ]
+  },
+  {
+    "word": "obedece",
+    "es": "Obedece al guía. Detente ante el rojo y avanza en verde.",
+    "hint": "Espera la luz verde.",
+    "actions": [
+      {
+        "k": "guard",
+        "op": "wait",
+        "x": 95,
+        "y": 3.6
+      },
+      {
+        "k": "signal",
+        "op": "traffic",
+        "x": 109,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "grande",
+    "es": "Hazte grande con la fruta y derriba el muro del huerto.",
+    "hint": "La semilla te haría pequeño.",
+    "actions": [
+      {
+        "k": "apple",
+        "op": "giant",
+        "x": 121,
+        "y": 2
+      },
+      {
+        "k": "cracked",
+        "op": "crush",
+        "x": 131,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "seed"
+    ]
+  },
+  {
+    "word": "debajo",
+    "es": "Busca debajo de la parra y lleva las uvas hasta el lagar.",
+    "hint": "Baja al pie de la parra.",
+    "actions": [
+      {
+        "k": "grape",
+        "op": "take",
+        "x": 16,
+        "y": 0
+      },
+      {
+        "k": "barrel",
+        "op": "serve",
+        "x": 33,
+        "y": 5.2
+      }
+    ],
+    "wrong": [
+      "leaves"
+    ]
+  },
+  {
+    "word": "come",
+    "es": "El conejo come hierba. Arráncala y dale de comer.",
+    "hint": "Las uvas se quedan en el lagar.",
+    "actions": [
+      {
+        "k": "leaves",
+        "op": "pull",
+        "x": 44,
+        "y": 3
+      },
+      {
+        "k": "rabbit",
+        "op": "serve",
+        "x": 59,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "grape"
+    ]
+  },
+  {
+    "word": "detrás",
+    "es": "Entra por detrás de la puerta del viñedo y abre el cerrojo.",
+    "hint": "Busca la entrada baja.",
+    "actions": [
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 69,
+        "y": 0
+      },
+      {
+        "k": "lever",
+        "op": "latch",
+        "x": 76,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "jugamos",
+    "es": "Jugamos a saltar. Llega por la cuerda y rebota con los niños.",
+    "hint": "Pulsa ↓ en la cuerda y aterriza junto a los niños.",
+    "actions": [
+      {
+        "k": "vine",
+        "op": "swing",
+        "x": 80,
+        "y": 2
+      },
+      {
+        "k": "child",
+        "op": "bounce",
+        "x": 97,
+        "y": 4
+      },
+      {
+        "k": "child",
+        "op": "bounce",
+        "x": 111,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "recto",
+    "es": "Sigue recto por el pasillo bajo hasta el letrero.",
+    "hint": "No subas al altillo. Busca la flecha recta.",
+    "actions": [
+      {
+        "k": "east",
+        "op": "use",
+        "x": 117,
+        "y": 0
+      },
+      {
+        "k": "sign",
+        "op": "walk",
+        "x": 133,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "north"
+    ]
+  },
+  {
+    "word": "muy",
+    "es": "Salta muy alto. Sube con la corriente hasta la nube.",
+    "hint": "Sube por el viento o toma el ascensor.",
+    "actions": [
+      {
+        "k": "gust",
+        "op": "float",
+        "x": 13,
+        "y": 2
+      },
+      {
+        "k": "cloud",
+        "op": "land",
+        "x": 35,
+        "y": 7
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "abre",
+    "es": "Encuentra la llave y abre la cancela del monte.",
+    "hint": "La cuadrada no entra en esta cerradura.",
+    "actions": [
+      {
+        "k": "arrowKey",
+        "op": "take",
+        "x": 50,
+        "y": 4
+      },
+      {
+        "k": "lock",
+        "op": "unlock",
+        "x": 66,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "squareKey"
+    ]
+  },
+  {
+    "word": "perdición",
+    "es": "Escapa del camino de perdición. Corre delante de la roca y salta los obstáculos.",
+    "hint": "La roca rueda deprisa. Busca el refugio.",
+    "actions": [
+      {
+        "k": "boulder",
+        "op": "chase",
+        "x": 74,
+        "y": 2
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 87,
+        "y": 3
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 99,
+        "y": 1.8
+      },
+      {
+        "k": "grotto",
+        "op": "walk",
+        "x": 111,
+        "y": 1.8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "escribe",
+    "es": "Escribe una carta con la pluma y dásela a la paloma.",
+    "hint": "El pincel es para pintar.",
+    "actions": [
+      {
+        "k": "feather",
+        "op": "take",
+        "x": 120,
+        "y": 0
+      },
+      {
+        "k": "paper",
+        "op": "stamp",
+        "x": 127,
+        "y": 0
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 135,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "broom"
+    ]
+  },
+  {
+    "word": "voy",
+    "es": "Di «voy arriba». Sube por la cadena hasta el mástil.",
+    "hint": "La flecha hacia abajo vuelve al valle.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 130,
+        "y": 0
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 141,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "south"
+    ]
+  },
+  {
+    "word": "nunca",
+    "es": "El pozo nunca se seca. Deslízate hasta él y saca agua dos veces.",
+    "hint": "Toma la pendiente y baja al pozo.",
+    "actions": [
+      {
+        "k": "slope",
+        "op": "slide",
+        "x": 15,
+        "y": 6
+      },
+      {
+        "k": "well",
+        "op": "fill",
+        "x": 35,
+        "y": 0
+      },
+      {
+        "k": "jug",
+        "op": "serve",
+        "x": 41,
+        "y": 0
+      },
+      {
+        "k": "well",
+        "op": "fill",
+        "x": 35,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "por qué",
+    "es": "¿Por qué no crece la flor? Busca agua y riega la tierra seca.",
+    "hint": "La tierra seca necesita agua.",
+    "actions": [
+      {
+        "k": "jug",
+        "op": "take",
+        "x": 45,
+        "y": 2
+      },
+      {
+        "k": "soil",
+        "op": "pour",
+        "x": 61,
+        "y": 4
+      },
+      {
+        "k": "flower",
+        "op": "land",
+        "x": 71,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "sand"
+    ]
+  },
+  {
+    "word": "comer",
+    "es": "Lleva algo de comer al niño del arco.",
+    "hint": "La pluma no se come.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 87,
+        "y": 2
+      },
+      {
+        "k": "child",
+        "op": "serve",
+        "x": 97,
+        "y": 3.8
+      }
+    ],
+    "wrong": [
+      "feather"
+    ]
+  },
+  {
+    "word": "tiene",
+    "es": "El carro tiene una rueda suelta. Devuelve el eje a su lugar.",
+    "hint": "Busca la pieza redonda.",
+    "actions": [
+      {
+        "k": "gear",
+        "op": "take",
+        "x": 110,
+        "y": 0
+      },
+      {
+        "k": "wagon",
+        "op": "serve",
+        "x": 121,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "boards"
+    ]
+  },
+  {
+    "word": "nuestro",
+    "es": "Nuestro viaje continúa. Libera los dos globos del patio.",
+    "hint": "Recoge primero la estrella.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "take",
+        "x": 126,
+        "y": 2
+      },
+      {
+        "k": "balloon",
+        "op": "rescue",
+        "x": 117,
+        "y": 0
+      },
+      {
+        "k": "balloon",
+        "op": "rescue",
+        "x": 139,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "bailar",
+    "es": "Aprende a bailar. Salta al compás del tambor y de la campana.",
+    "hint": "Cae sobre cada instrumento.",
+    "actions": [
+      {
+        "k": "drum",
+        "op": "bounce",
+        "x": 9,
+        "y": 2
+      },
+      {
+        "k": "bell",
+        "op": "bounce",
+        "x": 19,
+        "y": 2
+      },
+      {
+        "k": "drum",
+        "op": "bounce",
+        "x": 31,
+        "y": 3.5
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "mercado",
+    "es": "Compra una cesta en el mercado y llévala al puesto de uvas.",
+    "hint": "Busca el toldo del mercado.",
+    "actions": [
+      {
+        "k": "shop",
+        "op": "buy",
+        "x": 39,
+        "y": 3.5
+      },
+      {
+        "k": "grape",
+        "op": "serve",
+        "x": 53,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "house"
+    ]
+  },
+  {
+    "word": "reír",
+    "es": "Haz reír al niño con la pluma y salta dos veces con él.",
+    "hint": "Elige la pluma suave.",
+    "actions": [
+      {
+        "k": "feather",
+        "op": "take",
+        "x": 63,
+        "y": 2
+      },
+      {
+        "k": "child",
+        "op": "serve",
+        "x": 77,
+        "y": 3.5
+      },
+      {
+        "k": "child",
+        "op": "echo",
+        "x": 85,
+        "y": 3.5
+      }
+    ],
+    "wrong": [
+      "rock"
+    ]
+  },
+  {
+    "word": "dobla",
+    "es": "Dobla a la izquierda junto a la señal y vuelve por el arco inferior.",
+    "hint": "Regresa por debajo del camino.",
+    "actions": [
+      {
+        "k": "sign",
+        "op": "land",
+        "x": 97,
+        "y": 1.7
+      },
+      {
+        "k": "arch",
+        "op": "walk",
+        "x": 70,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "espera",
+    "es": "Espera en silencio ante la Cruz. Deja caer la carga y camina hasta la luz.",
+    "hint": "Detente bajo la Cruz hasta que caiga la carga.",
+    "actions": [
+      {
+        "k": "cross",
+        "op": "release",
+        "x": 106,
+        "y": 0
+      },
+      {
+        "k": "star",
+        "op": "walk",
+        "x": 129,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  }
+]

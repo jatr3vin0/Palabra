@@ -1,0 +1,289 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 15,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.15833333333333333,
+      "dir": 1,
+      "task": "vivo"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.2491666666666674,
+      "y": 0,
+      "v": 0,
+      "t": 0.41666666666666713,
+      "dir": 1,
+      "task": "vivo"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/24\nSeguir · vivo\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nEl primer cable\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · La Cruz y la Colina\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Vivo en la casa. Entra",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Vivo en la casa. Entra",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 13,
+      "words": 24,
+      "total": 24,
+      "coins": 282,
+      "settled": 282,
+      "reportLog": [
+        "389 · volar · Acierto",
+        "389 · volar · Escuchado",
+        "385 · van · Acierto",
+        "385 · van · Escuchado",
+        "381 · carro · Acierto",
+        "381 · carro · Escuchado",
+        "377 · abajo · Acierto",
+        "377 · abajo · Escuchado",
+        "373 · llorar · Acierto",
+        "373 · llorar · Escuchado",
+        "369 · pueblo · Acierto",
+        "369 · pueblo · Escuchado",
+        "361 · saltar · Acierto",
+        "361 · saltar · Escuchado",
+        "357 · mío · Acierto",
+        "357 · mío · Escuchado",
+        "353 · beber · Acierto",
+        "353 · beber · Escuchado",
+        "349 · alfombra · Acierto",
+        "349 · alfombra · Escuchado",
+        "345 · techo · Acierto",
+        "345 · techo · Escuchado",
+        "341 · dormir · Acierto",
+        "341 · dormir · Escuchado",
+        "333 · escoge · Acierto",
+        "333 · escoge · Escuchado",
+        "365 · cerca · Acierto",
+        "365 · cerca · Escuchado",
+        "321 · gente · Acierto",
+        "321 · gente · Escuchado",
+        "313 · pequeña · Acierto",
+        "313 · pequeña · Escuchado",
+        "309 · duermo · Acierto",
+        "309 · duermo · Escuchado",
+        "301 · chico · Acierto",
+        "301 · chico · Escuchado",
+        "325 · están · Acierto",
+        "325 · están · Escuchado",
+        "329 · vive · Acierto",
+        "329 · vive · Escuchado",
+        "337 · nada · Acierto",
+        "337 · nada · Escuchado",
+        "305 · crece · Acierto",
+        "305 · crece · Escuchado",
+        "317 · señala · Acierto",
+        "317 · señala · Escuchado",
+        "297 · vivo · Acierto",
+        "297 · vivo · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "volar",
+      "van",
+      "carro",
+      "abajo",
+      "llorar",
+      "pueblo",
+      "saltar",
+      "mío",
+      "beber",
+      "alfombra",
+      "techo",
+      "dormir",
+      "escoge",
+      "cerca",
+      "gente",
+      "pequeña",
+      "duermo",
+      "chico",
+      "están",
+      "vive",
+      "nada",
+      "crece",
+      "señala",
+      "vivo"
+    ],
+    "heard": [
+      "volar",
+      "van",
+      "carro",
+      "abajo",
+      "llorar",
+      "pueblo",
+      "saltar",
+      "mío",
+      "beber",
+      "alfombra",
+      "techo",
+      "dormir",
+      "escoge",
+      "cerca",
+      "gente",
+      "pequeña",
+      "duermo",
+      "chico",
+      "están",
+      "vive",
+      "nada",
+      "crece",
+      "señala",
+      "vivo"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Sube · Vivo en la casa. Entra · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Vía izquierda",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Señala el este. Sube por la cuerda · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · ¿Dónde vive la paloma? Síguela",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Duermo bajo el pino. Espera",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Sube por la cuerda que está cerca · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Aquí · Sube · Recoge la alfombra · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sube · Tira de la campana del pueblo · Mantén Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Llama al carro · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

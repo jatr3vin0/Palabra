@@ -1,0 +1,98 @@
+{
+  "game": 7,
+  "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Letras de SAL",
+        "lives": 4,
+        "frame": 833
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Letras de SAL",
+        "lives": 5,
+        "frame": 1271
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "el dragón",
+        "lives": 7,
+        "frame": 1578
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "soy",
+        "lives": 8,
+        "frame": 2653
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el miedo",
+        "lives": 10,
+        "frame": 4769
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "familia",
+        "lives": 11,
+        "frame": 6178
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "el bastón",
+        "lives": 13,
+        "frame": 9321
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "las joyas",
+        "lives": 15,
+        "frame": 11725
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "el candado",
+        "lives": 17,
+        "frame": 14553
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "el arcoíris",
+        "lives": 18,
+        "frame": 16092
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "hija",
+        "lives": 19,
+        "frame": 17372
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "foto",
+        "lives": 21,
+        "frame": 20693
+      }
+    ],
+    "lives": 21,
+    "awarded": 24,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

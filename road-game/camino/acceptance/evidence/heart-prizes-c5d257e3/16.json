@@ -1,0 +1,98 @@
+{
+  "game": 16,
+  "build": "c5d257e3e7d9dbaca20ea27653dded7133793bae8bf1b1e59e784492f223b5f8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Tramos del salto",
+        "lives": 4,
+        "frame": 240
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Tramos del salto",
+        "lives": 5,
+        "frame": 603
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "sobre",
+        "lives": 6,
+        "frame": 1612
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "entre",
+        "lives": 9,
+        "frame": 2909
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "lejos",
+        "lives": 11,
+        "frame": 5344
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "lleva",
+        "lives": 12,
+        "frame": 6883
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "izquierda",
+        "lives": 14,
+        "frame": 10182
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "aprende",
+        "lives": 15,
+        "frame": 12206
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "nadie",
+        "lives": 17,
+        "frame": 15480
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "cuántos",
+        "lives": 19,
+        "frame": 19161
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "burro",
+        "lives": 22,
+        "frame": 20475
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "cruza",
+        "lives": 24,
+        "frame": 24450
+      }
+    ],
+    "lives": 24,
+    "awarded": 24,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

@@ -1,0 +1,8161 @@
+{
+  "build": "41ce680675f8a2d4c25b2ab68213d5f0fec8a03f8e7b521a888628fbaa6217d8",
+  "armor": {
+    "crossStoryComplete": true,
+    "help": {
+      "shield": 1
+    }
+  },
+  "touch": true,
+  "observations": {
+    "elige-seal-viento": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 1,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 8.207730353158205,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 2.233333333333328,
+        "a": 2.233333333333328,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -2.233333333333328,
+        "tip": "viento ¡Dardo!",
+        "msg": "",
+        "ttl": -2.233333333333328,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": 0.18666666666666648,
+        "score": "0/3 sellos · Cura 0% · 3 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.80549812887221,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "ayuda",
+        "lastLabel": "ayuda"
+      },
+      "seals": {
+        "active": 2,
+        "heal": 0,
+        "time": 0.12499999999999999,
+        "drift": 0,
+        "minion": true,
+        "health": 3,
+        "slide": 0,
+        "streak": 0,
+        "shot": 0,
+        "blocked": false,
+        "mob": 7.743149444705978,
+        "dart": 10
+      },
+      "prompt": "viento ¡Dardo!",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        }
+      ]
+    },
+    "first-attack-combo-clock-start": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 1,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 8.317106341686696,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 2.316666666666661,
+        "a": 2.316666666666661,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -2.316666666666661,
+        "tip": "viento ¡Dardo!",
+        "msg": "",
+        "ttl": -2.316666666666661,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": 0.10333333333333317,
+        "score": "0/3 sellos · Cura 0% · 3 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.8159148896844473,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "ayuda",
+        "lastLabel": "ayuda"
+      },
+      "seals": {
+        "active": 2,
+        "heal": 0,
+        "time": 0.20833333333333331,
+        "drift": 0,
+        "minion": true,
+        "health": 3,
+        "slide": 0,
+        "streak": 0,
+        "shot": 0,
+        "blocked": false,
+        "mob": 7.3573871517910145,
+        "dart": 10
+      },
+      "prompt": "viento ¡Dardo!",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        }
+      ]
+    },
+    "first-attack-combo-clock-end": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 1,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 8.706098629639786,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 2.508333333333327,
+        "a": 2.508333333333327,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -2.508333333333327,
+        "tip": "viento ¡Dardo!",
+        "msg": "",
+        "ttl": -2.508333333333327,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": -0.08833333333333347,
+        "score": "0/3 sellos · Cura 0% · 3 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.8529617742514082,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "viento",
+        "lastLabel": "viento"
+      },
+      "seals": {
+        "active": 2,
+        "heal": 0,
+        "time": 0.4000000000000004,
+        "drift": 0,
+        "minion": true,
+        "health": 3,
+        "slide": 0,
+        "streak": 0,
+        "shot": 0,
+        "blocked": false,
+        "mob": 5.969238329457574,
+        "dart": 9.749999999999996
+      },
+      "prompt": "viento ¡Dardo!",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        }
+      ]
+    },
+    "dart-consumes-equipped-shield-charge": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 6.848495403515078,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 3.6666666666666563,
+        "a": 3.6666666666666563,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": true,
+        "axis": 0,
+        "coins": 0,
+        "inv": 0.1750000000000019,
+        "tip": "viento Salta o usa el escudo.",
+        "msg": "Escudo · Protegido",
+        "ttl": 0.1750000000000019,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": 0.29499999999999993,
+        "score": "0/3 sellos · Cura 0% · 3 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.6760471812871504,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "viento",
+        "lastLabel": "viento"
+      },
+      "seals": {
+        "active": 2,
+        "heal": 0,
+        "time": 1.5583333333333302,
+        "drift": 0,
+        "minion": true,
+        "health": 3,
+        "slide": 0,
+        "streak": 0,
+        "shot": 0,
+        "blocked": true,
+        "mob": 5.0132770939640565,
+        "dart": 2.5104166666666865
+      },
+      "prompt": "viento Salta o usa el escudo.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        }
+      ]
+    },
+    "kneeling-counter-window-viento": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 8.119539985814027,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 7.091666666666809,
+        "a": 7.091666666666809,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 0,
+        "inv": -1.2333333333333296,
+        "tip": "¡Ahora! Pulsa Acción sobre viento.",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": -1.2333333333333296,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": -3.129999999999992,
+        "score": "0/3 sellos · Cura 35% · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.7970990462680027,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "viento",
+        "lastLabel": "viento"
+      },
+      "seals": {
+        "active": 2,
+        "heal": 0.7,
+        "time": 4.983333333333371,
+        "drift": 0,
+        "minion": true,
+        "health": 2,
+        "slide": 0,
+        "streak": 0,
+        "shot": 1,
+        "blocked": true,
+        "mob": 2.7369808476502526,
+        "dart": 6.104166666666433
+      },
+      "prompt": "¡Ahora! Pulsa Acción sobre viento.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        }
+      ]
+    },
+    "seal-broken-once-viento": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 8.119539985814027,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 7.308333333333486,
+        "a": 7.308333333333486,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 4,
+        "inv": -1.4499999999999955,
+        "tip": "Elige un sello · Cura en el centro",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": -1.4499999999999955,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": 0.25333333333333313,
+        "score": "1/3 sellos · Cura 35% · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.7970990462680027,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "viento"
+      },
+      "seals": {
+        "active": -1,
+        "heal": 0.7,
+        "time": 5.141666666666712,
+        "drift": 0,
+        "minion": true,
+        "health": 2,
+        "slide": 0,
+        "streak": 0,
+        "shot": 1,
+        "blocked": true,
+        "mob": 2.006561058064654,
+        "dart": 5.114583333333051
+      },
+      "prompt": "Elige un sello · Cura en el centro",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        }
+      ]
+    },
+    "elige-seal-fuego": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 1.932873319147407,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 10.57500000000004,
+        "a": 10.57500000000004,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 4,
+        "inv": -4.716666666666689,
+        "tip": "fuego ¡Dardo!",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": -4.716666666666689,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": 0.22833333333333314,
+        "score": "1/3 sellos · Cura 35% · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.20789269706165778,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "fuego",
+        "lastLabel": "fuego"
+      },
+      "seals": {
+        "active": 0,
+        "heal": 0.7,
+        "time": 0.08333333333333333,
+        "drift": 0,
+        "minion": true,
+        "health": 2,
+        "slide": 0,
+        "streak": 0,
+        "shot": 0,
+        "blocked": false,
+        "mob": 7.857847426545769,
+        "dart": 10
+      },
+      "prompt": "fuego ¡Dardo!",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        }
+      ]
+    },
+    "kneeling-counter-window-fuego": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 1.9248733191474072,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 14.674999999999807,
+        "a": 14.674999999999807,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": -1,
+        "coins": 4,
+        "inv": -8.816666666666805,
+        "tip": "¡Ahora! Pulsa Acción sobre fuego.",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": -8.816666666666805,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": -3.871666666666656,
+        "score": "1/3 sellos · Cura 35% · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0.52,
+        "origin": {
+          "u": 0.20713079229975304,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "fuego",
+        "lastLabel": "fuego"
+      },
+      "seals": {
+        "active": 0,
+        "heal": 0.7,
+        "time": 4.183333333333331,
+        "drift": 0,
+        "minion": true,
+        "health": 2,
+        "slide": 0,
+        "streak": 0,
+        "shot": 1,
+        "blocked": true,
+        "mob": 7.997265115569809,
+        "dart": 10
+      },
+      "prompt": "¡Ahora! Pulsa Acción sobre fuego.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        }
+      ]
+    },
+    "seal-broken-once-fuego": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 1.9248733191474072,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 14.91666666666646,
+        "a": 14.91666666666646,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -9.058333333333458,
+        "tip": "Elige un sello · Cura en el centro",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": -9.058333333333458,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": 0.22833333333333314,
+        "score": "2/3 sellos · Cura 35% · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.20713079229975304,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "fuego"
+      },
+      "seals": {
+        "active": -1,
+        "heal": 0.7,
+        "time": 4.341666666666672,
+        "drift": 0,
+        "minion": true,
+        "health": 2,
+        "slide": 0,
+        "streak": 0,
+        "shot": 1,
+        "blocked": true,
+        "mob": 7.158523703831111,
+        "dart": 10
+      },
+      "prompt": "Elige un sello · Cura en el centro",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        }
+      ]
+    },
+    "elige-seal-hielo": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 5.1248733191473965,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 16.024999999999732,
+        "a": 16.024999999999732,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -10.166666666666728,
+        "tip": "Furia · hielo ¡Dardo!",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": -10.166666666666728,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": 0.2449999999999998,
+        "score": "2/3 sellos · Cura 37% · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.5118926970616569,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "hielo",
+        "lastLabel": "hielo"
+      },
+      "seals": {
+        "active": 1,
+        "heal": 0.7666666666666664,
+        "time": 0.09,
+        "drift": 0,
+        "minion": true,
+        "health": 2,
+        "slide": 0,
+        "streak": 0,
+        "shot": 0,
+        "blocked": false,
+        "mob": 3.2576609587602023,
+        "dart": 10
+      },
+      "prompt": "Furia · hielo ¡Dardo!",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        },
+        {
+          "text": "Furia · hielo ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.5
+        },
+        {
+          "text": "¡Furia! hielo. ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 168,
+          "time": 19.477539682539682,
+          "at": 20889.400000000373
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        },
+        {
+          "duration": 0.31,
+          "at": 20889.900000000373
+        }
+      ]
+    },
+    "furia-starts-at-one-remaining-seal": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 5.1248733191473965,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 16.091666666666395,
+        "a": 16.091666666666395,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -10.233333333333391,
+        "tip": "Furia · hielo ¡Dardo!",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": -10.233333333333391,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": 0.17833333333333315,
+        "score": "2/3 sellos · Cura 41% · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.5118926970616569,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "ayuda",
+        "lastLabel": "ayuda"
+      },
+      "seals": {
+        "active": 1,
+        "heal": 0.8333333333333328,
+        "time": 0.18000000000000002,
+        "drift": 0,
+        "minion": true,
+        "health": 2,
+        "slide": 0,
+        "streak": 0,
+        "shot": 0,
+        "blocked": false,
+        "mob": 3.777578472979123,
+        "dart": 10
+      },
+      "prompt": "Furia · hielo ¡Dardo!",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        },
+        {
+          "text": "Furia · hielo ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.5
+        },
+        {
+          "text": "¡Furia! hielo. ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 168,
+          "time": 19.477539682539682,
+          "at": 20889.400000000373
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        },
+        {
+          "duration": 0.31,
+          "at": 20889.900000000373
+        }
+      ]
+    },
+    "furia-attack-combo-clock-start": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 5.1248733191473965,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 16.183333333333056,
+        "a": 16.183333333333056,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -10.325000000000053,
+        "tip": "Furia · hielo ¡Dardo!",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": -10.325000000000053,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": 0.0866666666666665,
+        "score": "2/3 sellos · Cura 45% · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.5118926970616569,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "ayuda",
+        "lastLabel": "ayuda"
+      },
+      "seals": {
+        "active": 1,
+        "heal": 0.9249999999999992,
+        "time": 0.30375,
+        "drift": 0,
+        "minion": true,
+        "health": 2,
+        "slide": 0,
+        "streak": 0,
+        "shot": 0,
+        "blocked": false,
+        "mob": 4.567454458953301,
+        "dart": 10
+      },
+      "prompt": "Furia · hielo ¡Dardo!",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        },
+        {
+          "text": "Furia · hielo ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.5
+        },
+        {
+          "text": "¡Furia! hielo. ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 168,
+          "time": 19.477539682539682,
+          "at": 20889.400000000373
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        },
+        {
+          "duration": 0.31,
+          "at": 20889.900000000373
+        }
+      ]
+    },
+    "furia-attack-combo-clock-end": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 5.1248733191473965,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 16.36666666666638,
+        "a": 16.36666666666638,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -10.508333333333375,
+        "tip": "Furia · hielo ¡Dardo!",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": -10.508333333333375,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": -0.0966666666666668,
+        "score": "2/3 sellos · Cura 54% · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.5118926970616569,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "ayuda",
+        "lastLabel": "ayuda"
+      },
+      "seals": {
+        "active": 1,
+        "heal": 1.1083333333333318,
+        "time": 0.5512499999999997,
+        "drift": 0,
+        "minion": true,
+        "health": 2,
+        "slide": 0,
+        "streak": 0,
+        "shot": 0,
+        "blocked": false,
+        "mob": 6.182921657109803,
+        "dart": 8.804687500000002
+      },
+      "prompt": "Furia · hielo ¡Dardo!",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        },
+        {
+          "text": "Furia · hielo ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.5
+        },
+        {
+          "text": "¡Furia! hielo. ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 168,
+          "time": 19.477539682539682,
+          "at": 20889.400000000373
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        },
+        {
+          "duration": 0.31,
+          "at": 20889.900000000373
+        }
+      ]
+    },
+    "hielo-slick-at-movement-release": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 3.770166579389785,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 17.816666666666297,
+        "a": 17.816666666666297,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": -1,
+        "coins": 8,
+        "inv": -11.958333333333293,
+        "tip": "Furia · hielo ¡Dardo!",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": -11.958333333333293,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": -1.546666666666664,
+        "score": "2/3 sellos · Cura 100% · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.3828730075609319,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "hielo",
+        "lastLabel": "hielo"
+      },
+      "seals": {
+        "active": 1,
+        "heal": 2,
+        "time": 2.508749999999997,
+        "drift": -0.9176453858388004,
+        "minion": true,
+        "health": 2,
+        "slide": 0,
+        "streak": 0,
+        "shot": 1,
+        "blocked": false,
+        "mob": 2.0027633947939907,
+        "dart": 9.07031250000002
+      },
+      "prompt": "Furia · hielo ¡Dardo!",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        },
+        {
+          "text": "Furia · hielo ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.5
+        },
+        {
+          "text": "¡Furia! hielo. ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 22478
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 168,
+          "time": 19.477539682539682,
+          "at": 20889.400000000373
+        },
+        {
+          "value": 168,
+          "time": 20.075453514739227,
+          "at": 21489
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        },
+        {
+          "duration": 0.31,
+          "at": 20889.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 22477.900000000373
+        }
+      ]
+    },
+    "hielo-keeps-sliding-after-release": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 3.567295360733964,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 18.108333333332947,
+        "a": 18.108333333332947,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -12.249999999999943,
+        "tip": "Furia · hielo Salta o usa el escudo.",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": -12.249999999999943,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": -1.8383333333333296,
+        "score": "2/3 sellos · Cura 100% · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.36355193911752043,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "ayuda",
+        "lastLabel": "ayuda"
+      },
+      "seals": {
+        "active": 1,
+        "heal": 2,
+        "time": 2.9024999999999963,
+        "drift": -0.5217991055347606,
+        "minion": true,
+        "health": 2,
+        "slide": 0,
+        "streak": 0,
+        "shot": 1,
+        "blocked": false,
+        "mob": 3.177590561607083,
+        "dart": 6.609375000000023
+      },
+      "prompt": "Furia · hielo Salta o usa el escudo.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        },
+        {
+          "text": "Furia · hielo ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.5
+        },
+        {
+          "text": "¡Furia! hielo. ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 22478
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 168,
+          "time": 19.477539682539682,
+          "at": 20889.400000000373
+        },
+        {
+          "value": 168,
+          "time": 20.075453514739227,
+          "at": 21489
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        },
+        {
+          "duration": 0.31,
+          "at": 20889.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 22477.900000000373
+        }
+      ]
+    },
+    "kneeling-counter-window-hielo": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 5,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 19.77499999999952,
+        "a": 19.77499999999952,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": 1.1333333333333337,
+        "tip": "¡Ahora! Pulsa Acción sobre hielo.",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": 1.1333333333333337,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": -3.5049999999999906,
+        "score": "2/3 sellos · Cura 100% · 1 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.5,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "hielo",
+        "lastLabel": "hielo"
+      },
+      "seals": {
+        "active": 1,
+        "heal": 2,
+        "time": 5.152500000000038,
+        "drift": 0.49552126789371753,
+        "minion": true,
+        "health": 1,
+        "slide": 0,
+        "streak": 0,
+        "shot": 2,
+        "blocked": false,
+        "mob": 2.1979076798142634,
+        "dart": 5.046874999999762
+      },
+      "prompt": "¡Ahora! Pulsa Acción sobre hielo.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        },
+        {
+          "text": "Furia · hielo ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.5
+        },
+        {
+          "text": "¡Furia! hielo. ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 22478
+        },
+        {
+          "text": "hielo",
+          "language": "es-ES",
+          "at": 23400.400000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 24017.400000000373
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 25085.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 168,
+          "time": 19.477539682539682,
+          "at": 20889.400000000373
+        },
+        {
+          "value": 168,
+          "time": 20.075453514739227,
+          "at": 21489
+        },
+        {
+          "value": 168,
+          "time": 21.875,
+          "at": 23386.900000000373
+        },
+        {
+          "value": 114.8,
+          "time": 23.137585034013604,
+          "at": 24778.400000000373
+        },
+        {
+          "value": 137.2,
+          "time": 23.137585034013604,
+          "at": 24778.5
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        },
+        {
+          "duration": 0.31,
+          "at": 20889.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 22477.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 24017.300000000745
+        }
+      ]
+    },
+    "seal-broken-once-hielo": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 5,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 20.47499999999948,
+        "a": 0.19999999999999998,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 12,
+        "inv": 0.4333333333333358,
+        "tip": "← Izquierda · Moneda",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": 0.4333333333333358,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": 0.1116666666666665,
+        "score": "3/3 sellos · Cura 100% · 1 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.5,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "hielo"
+      },
+      "seals": {
+        "active": -1,
+        "heal": 2,
+        "time": 5.827500000000064,
+        "drift": 0.49552126789371753,
+        "minion": true,
+        "health": 1,
+        "slide": 0,
+        "streak": 0,
+        "shot": 2,
+        "blocked": false,
+        "mob": 5.489629540417902,
+        "dart": 0.8281249999996021
+      },
+      "prompt": "← Izquierda · Moneda",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        },
+        {
+          "text": "Furia · hielo ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.5
+        },
+        {
+          "text": "¡Furia! hielo. ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 22478
+        },
+        {
+          "text": "hielo",
+          "language": "es-ES",
+          "at": 23400.400000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 24017.400000000373
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 25085.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 168,
+          "time": 19.477539682539682,
+          "at": 20889.400000000373
+        },
+        {
+          "value": 168,
+          "time": 20.075453514739227,
+          "at": 21489
+        },
+        {
+          "value": 168,
+          "time": 21.875,
+          "at": 23386.900000000373
+        },
+        {
+          "value": 114.8,
+          "time": 23.137585034013604,
+          "at": 24778.400000000373
+        },
+        {
+          "value": 137.2,
+          "time": 23.137585034013604,
+          "at": 24778.5
+        },
+        {
+          "value": 546,
+          "time": 23.94738095238095,
+          "at": 25644.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 23.94738095238095,
+          "at": 25644.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 23.94738095238095,
+          "at": 25644.900000000373
+        },
+        {
+          "value": 854,
+          "time": 23.94738095238095,
+          "at": 25645
+        },
+        {
+          "value": 840,
+          "time": 23.94738095238095,
+          "at": 25645.099999999627
+        },
+        {
+          "value": 546,
+          "time": 23.97640589569161,
+          "at": 25685.400000000373
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        },
+        {
+          "duration": 0.31,
+          "at": 20889.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 22477.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 24017.300000000745
+        }
+      ]
+    },
+    "victoria-slide-opens-after-third-seal": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 5,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 20.724999999999465,
+        "a": 0.45000000000000057,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 12,
+        "inv": 0.18333333333333524,
+        "tip": "← Izquierda · Moneda",
+        "msg": "¡Dardo! · Menos premio",
+        "ttl": 0.18333333333333524,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": -0.13833333333333347,
+        "score": "3/3 sellos · Cura 100% · 1 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.5,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "hielo"
+      },
+      "seals": {
+        "active": -1,
+        "heal": 2,
+        "time": 5.827500000000064,
+        "drift": 0.49552126789371753,
+        "minion": true,
+        "health": 1,
+        "slide": 0,
+        "streak": 0,
+        "shot": 2,
+        "blocked": false,
+        "mob": 7.375753253961017,
+        "dart": 0.8281249999996021
+      },
+      "prompt": "← Izquierda · Moneda",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        },
+        {
+          "text": "Furia · hielo ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.5
+        },
+        {
+          "text": "¡Furia! hielo. ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 22478
+        },
+        {
+          "text": "hielo",
+          "language": "es-ES",
+          "at": 23400.400000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 24017.400000000373
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 25085.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 168,
+          "time": 19.477539682539682,
+          "at": 20889.400000000373
+        },
+        {
+          "value": 168,
+          "time": 20.075453514739227,
+          "at": 21489
+        },
+        {
+          "value": 168,
+          "time": 21.875,
+          "at": 23386.900000000373
+        },
+        {
+          "value": 114.8,
+          "time": 23.137585034013604,
+          "at": 24778.400000000373
+        },
+        {
+          "value": 137.2,
+          "time": 23.137585034013604,
+          "at": 24778.5
+        },
+        {
+          "value": 546,
+          "time": 23.94738095238095,
+          "at": 25644.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 23.94738095238095,
+          "at": 25644.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 23.94738095238095,
+          "at": 25644.900000000373
+        },
+        {
+          "value": 854,
+          "time": 23.94738095238095,
+          "at": 25645
+        },
+        {
+          "value": 840,
+          "time": 23.94738095238095,
+          "at": 25645.099999999627
+        },
+        {
+          "value": 546,
+          "time": 23.97640589569161,
+          "at": 25685.400000000373
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        },
+        {
+          "duration": 0.31,
+          "at": 20889.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 22477.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 24017.300000000745
+        }
+      ]
+    },
+    "left-coin-line-rewards-steering": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 1.8037665018437317,
+        "y": 0,
+        "v": 0,
+        "vx": -6.431998201931642,
+        "t": 21.483333333332755,
+        "a": 0.049999999999999996,
+        "room": 1,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 14,
+        "inv": -0.5749999999999985,
+        "tip": "Derecha → Moneda",
+        "msg": "Moneda +2",
+        "ttl": 1.2000000000000002,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": -0.8966666666666662,
+        "score": "3/3 sellos · Cura 100% · 1 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.19559680969940296,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "hielo"
+      },
+      "seals": {
+        "active": -1,
+        "heal": 2,
+        "time": 5.827500000000064,
+        "drift": 0.49552126789371753,
+        "minion": true,
+        "health": 1,
+        "slide": 1,
+        "streak": 1,
+        "shot": 2,
+        "blocked": false,
+        "mob": 4.858001271732369,
+        "dart": 0.8281249999996021
+      },
+      "prompt": "Derecha → Moneda",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        },
+        {
+          "text": "Furia · hielo ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.5
+        },
+        {
+          "text": "¡Furia! hielo. ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 22478
+        },
+        {
+          "text": "hielo",
+          "language": "es-ES",
+          "at": 23400.400000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 24017.400000000373
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 25085.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 168,
+          "time": 19.477539682539682,
+          "at": 20889.400000000373
+        },
+        {
+          "value": 168,
+          "time": 20.075453514739227,
+          "at": 21489
+        },
+        {
+          "value": 168,
+          "time": 21.875,
+          "at": 23386.900000000373
+        },
+        {
+          "value": 114.8,
+          "time": 23.137585034013604,
+          "at": 24778.400000000373
+        },
+        {
+          "value": 137.2,
+          "time": 23.137585034013604,
+          "at": 24778.5
+        },
+        {
+          "value": 546,
+          "time": 23.94738095238095,
+          "at": 25644.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 23.94738095238095,
+          "at": 25644.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 23.94738095238095,
+          "at": 25644.900000000373
+        },
+        {
+          "value": 854,
+          "time": 23.94738095238095,
+          "at": 25645
+        },
+        {
+          "value": 840,
+          "time": 23.94738095238095,
+          "at": 25645.099999999627
+        },
+        {
+          "value": 546,
+          "time": 23.97640589569161,
+          "at": 25685.400000000373
+        },
+        {
+          "value": 728,
+          "time": 24.977766439909296,
+          "at": 26689.599999999627
+        },
+        {
+          "value": 1484,
+          "time": 24.977766439909296,
+          "at": 26689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 24.977766439909296,
+          "at": 26689.800000000745
+        },
+        {
+          "value": 546,
+          "time": 25.067743764172334,
+          "at": 26773.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 25.067743764172334,
+          "at": 26773.099999999627
+        },
+        {
+          "value": 546,
+          "time": 25.076451247165533,
+          "at": 26789.800000000745
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        },
+        {
+          "duration": 0.31,
+          "at": 20889.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 22477.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 24017.300000000745
+        }
+      ]
+    },
+    "missed-right-line-does-not-reset-fight": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06516666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende"
+      },
+      "state": {
+        "x": 1.2141717586877627,
+        "y": 0,
+        "v": 0,
+        "vx": -0.00005554932104952059,
+        "t": 22.59999999999936,
+        "a": 0.008333333333333333,
+        "room": 1,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 14,
+        "inv": -1.6916666666666613,
+        "tip": "← Izquierda · Moneda",
+        "msg": "Moneda perdida",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#4a395b",
+        "ground": "#563c39",
+        "strike": -2.013333333333329,
+        "score": "3/3 sellos · Cura 100% · 1 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.13944492939883454,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "hielo"
+      },
+      "seals": {
+        "active": -1,
+        "heal": 2,
+        "time": 5.827500000000064,
+        "drift": 0.49552126789371753,
+        "minion": true,
+        "health": 1,
+        "slide": 2,
+        "streak": 1,
+        "shot": 2,
+        "blocked": false,
+        "mob": 5.7589363231749005,
+        "dart": 0.8281249999996021
+      },
+      "prompt": "← Izquierda · Moneda",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        },
+        {
+          "text": "Furia · hielo ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.5
+        },
+        {
+          "text": "¡Furia! hielo. ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 22478
+        },
+        {
+          "text": "hielo",
+          "language": "es-ES",
+          "at": 23400.400000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 24017.400000000373
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 25085.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 168,
+          "time": 19.477539682539682,
+          "at": 20889.400000000373
+        },
+        {
+          "value": 168,
+          "time": 20.075453514739227,
+          "at": 21489
+        },
+        {
+          "value": 168,
+          "time": 21.875,
+          "at": 23386.900000000373
+        },
+        {
+          "value": 114.8,
+          "time": 23.137585034013604,
+          "at": 24778.400000000373
+        },
+        {
+          "value": 137.2,
+          "time": 23.137585034013604,
+          "at": 24778.5
+        },
+        {
+          "value": 546,
+          "time": 23.94738095238095,
+          "at": 25644.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 23.94738095238095,
+          "at": 25644.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 23.94738095238095,
+          "at": 25644.900000000373
+        },
+        {
+          "value": 854,
+          "time": 23.94738095238095,
+          "at": 25645
+        },
+        {
+          "value": 840,
+          "time": 23.94738095238095,
+          "at": 25645.099999999627
+        },
+        {
+          "value": 546,
+          "time": 23.97640589569161,
+          "at": 25685.400000000373
+        },
+        {
+          "value": 728,
+          "time": 24.977766439909296,
+          "at": 26689.599999999627
+        },
+        {
+          "value": 1484,
+          "time": 24.977766439909296,
+          "at": 26689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 24.977766439909296,
+          "at": 26689.800000000745
+        },
+        {
+          "value": 546,
+          "time": 25.067743764172334,
+          "at": 26773.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 25.067743764172334,
+          "at": 26773.099999999627
+        },
+        {
+          "value": 546,
+          "time": 25.076451247165533,
+          "at": 26789.800000000745
+        },
+        {
+          "value": 728,
+          "time": 26.115544217687074,
+          "at": 27840
+        },
+        {
+          "value": 728,
+          "time": 26.115544217687074,
+          "at": 27840
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        },
+        {
+          "duration": 0.31,
+          "at": 20889.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 22477.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 24017.300000000745
+        }
+      ]
+    },
+    "victory-descent-finishes": {
+      "active": true,
+      "inChallenge": false,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.025,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.09775,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.025,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 21,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7231208955223881
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende",
+        "marker": {
+          "x": 250.73079020459988,
+          "y": 229.5492182724085,
+          "l": 20.57004814709188
+        }
+      },
+      "state": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": true,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 19,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "hints": 1,
+          "shield": 1,
+          "revive": 0,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.025,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.09775,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.025,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 21,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7231208955223881
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "vende",
+        "marker": {
+          "x": 250.73079020459988,
+          "y": 229.5492182724085,
+          "l": 20.57004814709188
+        }
+      },
+      "wind": 0.07099302361221417,
+      "prompt": "★ +6 · vende · 1/24 Derecha → · La tienda vende imanes · Acción",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 1525.0999999996275
+        },
+        {
+          "text": "viento ¡Dardo!",
+          "language": "es-ES",
+          "at": 4104.5
+        },
+        {
+          "text": "viento. ¡Dardo!",
+          "language": "es-ES",
+          "at": 4107
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 6024.5
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 6558
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 9290
+        },
+        {
+          "text": "viento",
+          "language": "es-ES",
+          "at": 9974
+        },
+        {
+          "text": "fuego",
+          "language": "es-ES",
+          "at": 13706.900000000373
+        },
+        {
+          "text": "fuego. ¡Dardo!",
+          "language": "es-ES",
+          "at": 14709.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 17093.699999999255
+        },
+        {
+          "text": "ayuda",
+          "language": "es-ES",
+          "at": 17923.800000000745
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 19306.099999999627
+        },
+        {
+          "text": "Furia · hielo ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.5
+        },
+        {
+          "text": "¡Furia! hielo. ¡Dardo!",
+          "language": "es-ES",
+          "at": 20889.900000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 22478
+        },
+        {
+          "text": "hielo",
+          "language": "es-ES",
+          "at": 23400.400000000373
+        },
+        {
+          "text": "¡Dardo!",
+          "language": "es-ES",
+          "at": 24017.400000000373
+        },
+        {
+          "text": "¡Ahora",
+          "language": "es-ES",
+          "at": 25085.699999999255
+        },
+        {
+          "text": "La tienda vende imanes · Acción",
+          "language": "es-ES",
+          "at": 31206.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 2.6953174603174603,
+          "at": 4104.4000000003725
+        },
+        {
+          "value": 644,
+          "time": 3.2671088435374154,
+          "at": 4673.199999999255
+        },
+        {
+          "value": 168,
+          "time": 4.367154195011338,
+          "at": 5773
+        },
+        {
+          "value": 114.8,
+          "time": 5.745839002267574,
+          "at": 7156.699999999255
+        },
+        {
+          "value": 137.2,
+          "time": 5.745839002267574,
+          "at": 7156.800000000745
+        },
+        {
+          "value": 168,
+          "time": 7.165158730158731,
+          "at": 8572.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 1078,
+          "time": 9.275272108843538,
+          "at": 10689.699999999255
+        },
+        {
+          "value": 644,
+          "time": 9.275272108843538,
+          "at": 10689.900000000373
+        },
+        {
+          "value": 546,
+          "time": 9.295589569160997,
+          "at": 10706.300000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 728,
+          "time": 10.325975056689343,
+          "at": 11739.800000000745
+        },
+        {
+          "value": 168,
+          "time": 13.286519274376417,
+          "at": 14699.300000000745
+        },
+        {
+          "value": 168,
+          "time": 14.967063492063492,
+          "at": 16372.599999999627
+        },
+        {
+          "value": 168,
+          "time": 17.24552154195011,
+          "at": 18655.900000000373
+        },
+        {
+          "value": 546,
+          "time": 18.26719954648526,
+          "at": 19672.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 1078,
+          "time": 18.26719954648526,
+          "at": 19673
+        },
+        {
+          "value": 644,
+          "time": 18.26719954648526,
+          "at": 19673.099999999627
+        },
+        {
+          "value": 546,
+          "time": 18.275907029478457,
+          "at": 19689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 728,
+          "time": 19.32660997732426,
+          "at": 20739.099999999627
+        },
+        {
+          "value": 168,
+          "time": 19.477539682539682,
+          "at": 20889.400000000373
+        },
+        {
+          "value": 168,
+          "time": 20.075453514739227,
+          "at": 21489
+        },
+        {
+          "value": 168,
+          "time": 21.875,
+          "at": 23386.900000000373
+        },
+        {
+          "value": 114.8,
+          "time": 23.137585034013604,
+          "at": 24778.400000000373
+        },
+        {
+          "value": 137.2,
+          "time": 23.137585034013604,
+          "at": 24778.5
+        },
+        {
+          "value": 546,
+          "time": 23.94738095238095,
+          "at": 25644.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 23.94738095238095,
+          "at": 25644.800000000745
+        },
+        {
+          "value": 1078,
+          "time": 23.94738095238095,
+          "at": 25644.900000000373
+        },
+        {
+          "value": 854,
+          "time": 23.94738095238095,
+          "at": 25645
+        },
+        {
+          "value": 840,
+          "time": 23.94738095238095,
+          "at": 25645.099999999627
+        },
+        {
+          "value": 546,
+          "time": 23.97640589569161,
+          "at": 25685.400000000373
+        },
+        {
+          "value": 728,
+          "time": 24.977766439909296,
+          "at": 26689.599999999627
+        },
+        {
+          "value": 1484,
+          "time": 24.977766439909296,
+          "at": 26689.699999999255
+        },
+        {
+          "value": 728,
+          "time": 24.977766439909296,
+          "at": 26689.800000000745
+        },
+        {
+          "value": 546,
+          "time": 25.067743764172334,
+          "at": 26773.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 25.067743764172334,
+          "at": 26773.099999999627
+        },
+        {
+          "value": 546,
+          "time": 25.076451247165533,
+          "at": 26789.800000000745
+        },
+        {
+          "value": 728,
+          "time": 26.115544217687074,
+          "at": 27840
+        },
+        {
+          "value": 728,
+          "time": 26.115544217687074,
+          "at": 27840
+        },
+        {
+          "value": 546,
+          "time": 27.285249433106575,
+          "at": 29007
+        },
+        {
+          "value": 1204,
+          "time": 27.285249433106575,
+          "at": 29007.199999999255
+        },
+        {
+          "value": 546,
+          "time": 27.305566893424036,
+          "at": 29030.5
+        },
+        {
+          "value": 728,
+          "time": 28.35626984126984,
+          "at": 30072.199999999255
+        },
+        {
+          "value": 728,
+          "time": 28.35626984126984,
+          "at": 30072.199999999255
+        },
+        {
+          "value": 546,
+          "time": 28.3852947845805,
+          "at": 30105.400000000373
+        },
+        {
+          "value": 1204,
+          "time": 28.3852947845805,
+          "at": 30105.5
+        },
+        {
+          "value": 546,
+          "time": 28.40561224489796,
+          "at": 30122.099999999627
+        },
+        {
+          "value": 728,
+          "time": 29.456315192743762,
+          "at": 31172
+        },
+        {
+          "value": 728,
+          "time": 29.456315192743762,
+          "at": 31172
+        },
+        {
+          "value": 546,
+          "time": 29.485340136054422,
+          "at": 31205.5
+        },
+        {
+          "value": 1204,
+          "time": 29.485340136054422,
+          "at": 31205.599999999627
+        },
+        {
+          "value": 546,
+          "time": 29.485340136054422,
+          "at": 31205.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 29.485340136054422,
+          "at": 31205.599999999627
+        },
+        {
+          "value": 854,
+          "time": 29.485340136054422,
+          "at": 31206
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.31,
+          "at": 4107
+        },
+        {
+          "duration": 0.31,
+          "at": 6557.9000000003725
+        },
+        {
+          "duration": 0.31,
+          "at": 14709.699999999255
+        },
+        {
+          "duration": 0.31,
+          "at": 17093.5
+        },
+        {
+          "duration": 0.31,
+          "at": 20889.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 22477.900000000373
+        },
+        {
+          "duration": 0.31,
+          "at": 24017.300000000745
+        }
+      ]
+    }
+  },
+  "errors": []
+}

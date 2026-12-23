@@ -1,0 +1,1007 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "avión",
+      "art": "bell",
+      "voice": "★ +6 · avión · 1/25 Derecha → · Llama al avión · Acción\nairplane",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Llama al avión"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "avión",
+      "art": "plane",
+      "voice": "★ +6 · avión · 1/25 Derecha → · Sube al avión · Acción\nairplane",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Llama al avión"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "avión",
+      "art": "arch",
+      "voice": "★ +6 · avión · 1/25 Derecha → · Cruza el arco\nairplane",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Llama al avión"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "la cadena",
+      "art": "chest",
+      "voice": "la cadena · 2/25 Derecha → · Toma el eslabón de la cadena · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Toma el eslabón de la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "la cadena",
+      "art": "chain",
+      "voice": "la cadena · 2/25 ← Izquierda · Repara la cadena · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Toma el eslabón de la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "la escoba",
+      "art": "broom",
+      "voice": "la escoba · 3/25 ← Izquierda · Toma la escoba · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Toma la escoba"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "la escoba",
+      "art": "dust",
+      "voice": "la escoba · 3/25 Derecha → · Barre el polvo · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Toma la escoba"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "la escoba",
+      "art": "dust",
+      "voice": "la escoba · 3/25 Derecha → · Barre el último montón · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Toma la escoba"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "la fuente",
+      "art": "fountain",
+      "voice": "la fuente · 4/25 ← Izquierda · Llena el cubo en la fuente · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Llena el cubo en la fuente"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "la fuente",
+      "art": "plant",
+      "voice": "la fuente · 4/25 ← Izquierda · Riega las plantas · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Llena el cubo en la fuente"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "hotel",
+      "art": "hotel",
+      "voice": "hotel · 5/25 Derecha → · Entra al hotel · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Entra al hotel"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "hotel",
+      "art": "star",
+      "voice": "hotel · 5/25 Derecha → · Sube · Salta a la estrella",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Entra al hotel"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "usted",
+      "art": "guard",
+      "voice": "★ +6 · usted · 6/25 ← Izquierda · Saluda de usted · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Saluda de usted"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "usted",
+      "art": "guard",
+      "voice": "★ +6 · usted · 6/25 ← Izquierda · Repite la reverencia · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Saluda de usted"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "la celda",
+      "art": "arrowKey",
+      "voice": "la celda · 7/25 ← Izquierda · Baja · Toma la llave de la celda · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Toma la llave de la celda"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "la celda",
+      "art": "cell",
+      "voice": "la celda · 7/25 ← Izquierda · Libera al músico · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Toma la llave de la celda"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "fiesta",
+      "art": "pad",
+      "voice": "fiesta · 8/25 Derecha → · Sube a la fiesta · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Sube a la fiesta"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "fiesta",
+      "art": "bell",
+      "voice": "fiesta · 8/25 Derecha → · Rebota en la campana",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Sube a la fiesta"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "fiesta",
+      "art": "bell",
+      "voice": "fiesta · 8/25 Derecha → · Baja · Rebota en la otra",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Sube a la fiesta"
+        ]
+      ]
+    },
+    {
+      "key": "08-3",
+      "word": "fiesta",
+      "art": "balloon",
+      "voice": "fiesta · 8/25 Derecha → · Baja · Salta al globo",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Sube a la fiesta"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "el casco",
+      "art": "helm",
+      "voice": "el casco · 9/25 Derecha → · Ponte el casco · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Ponte el casco"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "el casco",
+      "art": "rock",
+      "voice": "el casco · 9/25 Derecha → · Cruza bajo las tejas",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Ponte el casco"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "la biblioteca",
+      "art": "library",
+      "voice": "la biblioteca · 10/25 ← Izquierda · Entra en la biblioteca · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Entra en la biblioteca"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "la biblioteca",
+      "art": "book",
+      "voice": "la biblioteca · 10/25 ← Izquierda · Recoge el libro · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Entra en la biblioteca"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "la biblioteca",
+      "art": "library",
+      "voice": "la biblioteca · 10/25 ← Izquierda · Sube · Devuélvelo al estante · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Entra en la biblioteca"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "baño",
+      "art": "bath",
+      "voice": "★ +6 · baño · 11/25 Derecha → · Baja · Abre el grifo del baño · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Abre el grifo del baño"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "baño",
+      "art": "lever",
+      "voice": "★ +6 · baño · 11/25 Derecha → · Espera junto a la palanca",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Abre el grifo del baño"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "el murciélago",
+      "art": "window",
+      "voice": "el murciélago · 12/25 ← Izquierda · Cierra la cortina para el murciélago · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Cierra la cortina para el murciélago"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "el murciélago",
+      "art": "bat",
+      "voice": "el murciélago · 12/25 Derecha → · Toma el murciélago · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Cierra la cortina para el murciélago"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "el murciélago",
+      "art": "boards",
+      "voice": "el murciélago · 12/25 Derecha → · Guíalo a las tablas · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Cierra la cortina para el murciélago"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "el anillo",
+      "art": "stool",
+      "voice": "el anillo · 13/25 ← Izquierda · Busca el anillo con el taburete · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Busca el anillo con el taburete"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "el anillo",
+      "art": "lever",
+      "voice": "el anillo · 13/25 Derecha → · Alcanza la palanca · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Busca el anillo con el taburete"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "el anillo",
+      "art": "lift",
+      "voice": "el anillo · 13/25 Derecha → · Sube en el ascensor · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Busca el anillo con el taburete"
+        ]
+      ]
+    },
+    {
+      "key": "13-3",
+      "word": "el anillo",
+      "art": "chest",
+      "voice": "el anillo · 13/25 Derecha → · Abre el cofre · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Busca el anillo con el taburete"
+        ]
+      ]
+    },
+    {
+      "key": "13-4",
+      "word": "el anillo",
+      "art": "ring",
+      "voice": "el anillo · 13/25 ← Izquierda · Recoge el anillo · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Busca el anillo con el taburete"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "correo",
+      "art": "mail",
+      "voice": "correo · 14/25 ← Izquierda · Recoge el correo · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge el correo"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "correo",
+      "art": "dove",
+      "voice": "correo · 14/25 ← Izquierda · Entrégalo a la paloma · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge el correo"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "tarjeta",
+      "art": "card",
+      "voice": "tarjeta · 15/25 Derecha → · Toma la tarjeta · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma la tarjeta"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "tarjeta",
+      "art": "stamp",
+      "voice": "tarjeta · 15/25 Derecha → · Estampa la tarjeta · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma la tarjeta"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "tarjeta",
+      "art": "slot",
+      "voice": "tarjeta · 15/25 ← Izquierda · Pásala por la ranura · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma la tarjeta"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "la mariposa",
+      "art": "butterfly",
+      "voice": "★ +6 · la mariposa · 16/25 ← Izquierda · Sube · Salta hacia la mariposa",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Salta hacia la mariposa"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "la mariposa",
+      "art": "butterfly",
+      "voice": "★ +6 · la mariposa · 16/25 ← Izquierda · Baja · Sigue a la mariposa",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Salta hacia la mariposa"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "la mariposa",
+      "art": "flower",
+      "voice": "★ +6 · la mariposa · 16/25 ← Izquierda · Salta a la flor",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Salta hacia la mariposa"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "la zanahoria",
+      "art": "carrot",
+      "voice": "la zanahoria · 17/25 Derecha → · Baja · Arranca la zanahoria · Mantén Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Arranca la zanahoria"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "la zanahoria",
+      "art": "rabbit",
+      "voice": "la zanahoria · 17/25 Derecha → · Dásela al conejo · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Arranca la zanahoria"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "lo siento",
+      "art": "jar",
+      "voice": "lo siento · 18/25 Derecha → · Di lo siento · Espera",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Di lo siento"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "lo siento",
+      "art": "table",
+      "voice": "lo siento · 18/25 ← Izquierda · Corre a la placa",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Di lo siento"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "padre",
+      "art": "child",
+      "voice": "padre · 19/25 ← Izquierda · Lleva al niño con su padre · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Lleva al niño con su padre"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "padre",
+      "art": "chain",
+      "voice": "padre · 19/25 Derecha → · Tira de la cuerda · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Lleva al niño con su padre"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "padre",
+      "art": "neighbor",
+      "voice": "padre · 19/25 Derecha → · Reúne al niño con su padre · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Lleva al niño con su padre"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "música",
+      "art": "violin",
+      "voice": "música · 20/25 ← Izquierda · Haz música sobre el violín",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Haz música sobre el violín"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "música",
+      "art": "drum",
+      "voice": "música · 20/25 ← Izquierda · Baja · Rebota en el tambor",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Haz música sobre el violín"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "música",
+      "art": "bell",
+      "voice": "música · 20/25 ← Izquierda · Baja · Rebota en la campana",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Haz música sobre el violín"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "amor",
+      "art": "bread",
+      "voice": "★ +6 · amor · 21/25 Derecha → · Comparte el pan con amor · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Comparte el pan con amor"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "amor",
+      "art": "balloon",
+      "voice": "★ +6 · amor · 21/25 Derecha → · Libera el primer globo · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Comparte el pan con amor"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "amor",
+      "art": "balloon",
+      "voice": "★ +6 · amor · 21/25 Derecha → · Libera el segundo globo · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Comparte el pan con amor"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "día",
+      "art": "sunGate",
+      "voice": "día · 22/25 ← Izquierda · Baja · Elige el día · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Elige el día"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "día",
+      "art": "door",
+      "voice": "día · 22/25 ← Izquierda · Entra en el taller · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Elige el día"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "creó",
+      "art": "boards",
+      "voice": "creó · 23/25 ← Izquierda · El artesano creó escalones · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "El artesano creó escalones"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "creó",
+      "art": "steps",
+      "voice": "creó · 23/25 Derecha → · Coloca el último peldaño · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "El artesano creó escalones"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "creó",
+      "art": "flag",
+      "voice": "creó · 23/25 Derecha → · Sube · Salta a la bandera",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "El artesano creó escalones"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "imagen",
+      "art": "picture",
+      "voice": "imagen · 24/25 Derecha → · Toma la imagen · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Toma la imagen"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "imagen",
+      "art": "frame",
+      "voice": "imagen · 24/25 ← Izquierda · Colócala en el marco · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Toma la imagen"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "mañana",
+      "art": "bed",
+      "voice": "mañana · 25/25 ← Izquierda · Descansa hasta la mañana · Espera",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Descansa hasta la mañana"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "mañana",
+      "art": "sunrise",
+      "voice": "mañana · 25/25 Derecha → · Baja · Cruza al amanecer",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Descansa hasta la mañana"
+        ]
+      ]
+    },
+    {
+      "key": "25-2",
+      "word": "mañana",
+      "art": "arch",
+      "voice": "mañana · 25/25 Derecha → · Baja · Abre el arco · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Descansa hasta la mañana"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Llama al avión"
+    ],
+    [
+      1,
+      "es-ES",
+      "Toma el eslabón de la cadena"
+    ],
+    [
+      2,
+      "es-ES",
+      "Toma la escoba"
+    ],
+    [
+      3,
+      "es-ES",
+      "Llena el cubo en la fuente"
+    ],
+    [
+      4,
+      "es-ES",
+      "Entra al hotel"
+    ],
+    [
+      5,
+      "es-ES",
+      "Saluda de usted"
+    ],
+    [
+      6,
+      "es-ES",
+      "Atrapa la carta de casa."
+    ],
+    [
+      6,
+      "es-ES",
+      "Atrapa la carta de pan."
+    ],
+    [
+      6,
+      "es-ES",
+      "Atrapa la carta de llave."
+    ],
+    [
+      6,
+      "es-ES",
+      "Toma la llave de la celda"
+    ],
+    [
+      7,
+      "es-ES",
+      "Sube a la fiesta"
+    ],
+    [
+      8,
+      "es-ES",
+      "Ponte el casco"
+    ],
+    [
+      9,
+      "es-ES",
+      "Entra en la biblioteca"
+    ],
+    [
+      10,
+      "es-ES",
+      "Abre el grifo del baño"
+    ],
+    [
+      11,
+      "es-ES",
+      "Cierra la cortina para el murciélago"
+    ],
+    [
+      12,
+      "es-ES",
+      "Busca el anillo con el taburete"
+    ],
+    [
+      13,
+      "es-ES",
+      "Recoge el correo"
+    ],
+    [
+      14,
+      "es-ES",
+      "Toma la tarjeta"
+    ],
+    [
+      15,
+      "es-ES",
+      "Salta hacia la mariposa"
+    ],
+    [
+      16,
+      "es-ES",
+      "Arranca la zanahoria"
+    ],
+    [
+      17,
+      "es-ES",
+      "Di lo siento"
+    ],
+    [
+      18,
+      "es-ES",
+      "Lleva al niño con su padre"
+    ],
+    [
+      19,
+      "es-ES",
+      "Haz música sobre el violín"
+    ],
+    [
+      20,
+      "es-ES",
+      "Comparte el pan con amor"
+    ],
+    [
+      21,
+      "es-ES",
+      "Elige el día"
+    ],
+    [
+      22,
+      "es-ES",
+      "El artesano creó escalones"
+    ],
+    [
+      23,
+      "es-ES",
+      "Toma la imagen"
+    ],
+    [
+      24,
+      "es-ES",
+      "Descansa hasta la mañana"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 230
+}

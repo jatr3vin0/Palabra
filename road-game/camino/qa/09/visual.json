@@ -1,0 +1,939 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "jardín",
+      "art": "seed",
+      "voice": "★ +6 · jardín · 1/25 Derecha → · Toma la semilla para el jardín · Acción\ngarden",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Toma la semilla para el jardín"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "jardín",
+      "art": "soil",
+      "voice": "★ +6 · jardín · 1/25 Derecha → · Sube · Planta la semilla · Acción\ngarden",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Toma la semilla para el jardín"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "jardín",
+      "art": "flower",
+      "voice": "★ +6 · jardín · 1/25 Derecha → · Rebota en la flor\ngarden",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Toma la semilla para el jardín"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "uno",
+      "art": "#1",
+      "voice": "uno · 2/25 Derecha → · Baja · Salta bajo el uno",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Salta bajo el uno"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "uno",
+      "art": "drum",
+      "voice": "uno · 2/25 Derecha → · Sube · Pisa el tambor",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Salta bajo el uno"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "sábado",
+      "art": "@sábado",
+      "voice": "sábado · 3/25 Derecha → · Baja · Elige el sábado · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Elige el sábado"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "sábado",
+      "art": "bell",
+      "voice": "sábado · 3/25 Derecha → · Rebota en la campana",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Elige el sábado"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "escuela",
+      "art": "book",
+      "voice": "escuela · 4/25 Derecha → · Baja · Toma el libro para la escuela · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Toma el libro para la escuela"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "escuela",
+      "art": "school",
+      "voice": "escuela · 4/25 Derecha → · Entrégalo en la escuela · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Toma el libro para la escuela"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "escuela",
+      "art": "star",
+      "voice": "escuela · 4/25 Derecha → · Sube · Alcanza la estrella",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Toma el libro para la escuela"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "estudiante",
+      "art": "child",
+      "voice": "estudiante · 5/25 Derecha → · Salta dos veces con el estudiante",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Salta dos veces con el estudiante"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "estudiante",
+      "art": "table",
+      "voice": "estudiante · 5/25 Derecha → · Ve a la mesa",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Salta dos veces con el estudiante"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "hace viento",
+      "art": "gust",
+      "voice": "★ +6 · hace viento · 6/25 Derecha → · Hace viento. Salta en la corriente",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Hace viento. Salta en la corriente"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "hace viento",
+      "art": "flag",
+      "voice": "★ +6 · hace viento · 6/25 Derecha → · Sube · Alcanza la bandera",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Hace viento. Salta en la corriente"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "ocho",
+      "art": "#8",
+      "voice": "ocho · 7/25 Derecha → · Baja · Salta bajo el ocho",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Salta bajo el ocho"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "ocho",
+      "art": "brick",
+      "voice": "ocho · 7/25 Derecha → · Golpea el ladrillo desde abajo",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Salta bajo el ocho"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "fecha",
+      "art": "@14 MAY",
+      "voice": "fecha · 8/25 Derecha → · Busca la fecha del 14 de mayo · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Busca la fecha del 14 de mayo"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "fecha",
+      "art": "@14 MAY",
+      "voice": "fecha · 8/25 Derecha → · Marca el 14 de mayo · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Busca la fecha del 14 de mayo"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "fecha",
+      "art": "slot",
+      "voice": "fecha · 8/25 Derecha → · Ve al buzón",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Busca la fecha del 14 de mayo"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "teléfono",
+      "art": "phone",
+      "voice": "teléfono · 9/25 Derecha → · Contesta el teléfono · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Contesta el teléfono"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "teléfono",
+      "art": "neighbor",
+      "voice": "teléfono · 9/25 Derecha → · Ve con el vecino",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Contesta el teléfono"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "cámara",
+      "art": "camera",
+      "voice": "cámara · 10/25 Derecha → · Baja · Recoge la cámara · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Recoge la cámara"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "cámara",
+      "art": "dove",
+      "voice": "cámara · 10/25 Derecha → · Fotografía la paloma · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Recoge la cámara"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "tienes",
+      "art": "pot",
+      "voice": "★ +6 · tienes · 11/25 Derecha → · ¿Tienes la vasija? Recógela · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "¿Tienes la vasija? Recógela"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "tienes",
+      "art": "belt",
+      "voice": "★ +6 · tienes · 11/25 Derecha → · Ponla en la cinta · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "¿Tienes la vasija? Recógela"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "tienes",
+      "art": "tunnel",
+      "voice": "★ +6 · tienes · 11/25 Derecha → · Cruza el túnel",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "¿Tienes la vasija? Recógela"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "once",
+      "art": "#11",
+      "voice": "once · 12/25 Derecha → · Salta bajo el once",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Salta bajo el once"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "once",
+      "art": "drum",
+      "voice": "once · 12/25 Derecha → · Sube · Rebota en el primer tambor",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Salta bajo el once"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "once",
+      "art": "drum",
+      "voice": "once · 12/25 Derecha → · Baja · Rebota en el segundo",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Salta bajo el once"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "junio",
+      "art": "@junio",
+      "voice": "junio · 13/25 Derecha → · Baja · Elige junio · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Elige junio"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "junio",
+      "art": "sunrise",
+      "voice": "junio · 13/25 Derecha → · Sube hacia el sol",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Elige junio"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "hospital",
+      "art": "bandage",
+      "voice": "hospital · 14/25 Derecha → · Baja · Toma la venda para el hospital · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Toma la venda para el hospital"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "hospital",
+      "art": "hospital",
+      "voice": "hospital · 14/25 Derecha → · Entra al hospital · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Toma la venda para el hospital"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "hospital",
+      "art": "injured",
+      "voice": "hospital · 14/25 Derecha → · Sube · Cura al paciente · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Toma la venda para el hospital"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "nublado",
+      "art": "lever",
+      "voice": "nublado · 15/25 Derecha → · Baja · Deja el cielo nublado con vapor · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Deja el cielo nublado con vapor"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "nublado",
+      "art": "cloud",
+      "voice": "nublado · 15/25 Derecha → · Rebota en la nube",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Deja el cielo nublado con vapor"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "nublado",
+      "art": "cloud",
+      "voice": "nublado · 15/25 Derecha → · Sube · Pisa la otra nube",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Deja el cielo nublado con vapor"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "salud",
+      "art": "hospital",
+      "voice": "★ +6 · salud · 16/25 Derecha → · Cuida la salud. Abre el botiquín · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Cuida la salud. Abre el botiquín"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "salud",
+      "art": "balloon",
+      "voice": "★ +6 · salud · 16/25 Derecha → · Sube · Libera el globo · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Cuida la salud. Abre el botiquín"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "salud",
+      "art": "balloon",
+      "voice": "★ +6 · salud · 16/25 Derecha → · Libera el otro globo · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Cuida la salud. Abre el botiquín"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "dieciocho",
+      "art": "#18",
+      "voice": "dieciocho · 17/25 Derecha → · Baja · Salta bajo el dieciocho",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Golpea el dieciocho de un salto."
+        ],
+        [
+          16,
+          "es-ES",
+          "Salta bajo el dieciocho"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "dieciocho",
+      "art": "pad",
+      "voice": "dieciocho · 17/25 Derecha → · Sube · Pisa la placa",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Golpea el dieciocho de un salto."
+        ],
+        [
+          16,
+          "es-ES",
+          "Salta bajo el dieciocho"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "septiembre",
+      "art": "@septiembre",
+      "voice": "septiembre · 18/25 Derecha → · Baja · Elige septiembre · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Elige septiembre"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "septiembre",
+      "art": "chimney",
+      "voice": "septiembre · 18/25 Derecha → · Sube a la chimenea",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Elige septiembre"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "oscuro",
+      "art": "darkLamp",
+      "voice": "oscuro · 19/25 Derecha → · Baja · Ilumina el pasadizo oscuro · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Ilumina el pasadizo oscuro"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "oscuro",
+      "art": "fire",
+      "voice": "oscuro · 19/25 Derecha → · Enciende la antorcha · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Ilumina el pasadizo oscuro"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "invierno",
+      "art": "snow",
+      "voice": "invierno · 20/25 Derecha → · Trae el invierno. Congela el agua · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Trae el invierno. Congela el agua"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "invierno",
+      "art": "pad",
+      "voice": "invierno · 20/25 Derecha → · Frena en la placa · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Trae el invierno. Congela el agua"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "bebé",
+      "art": "linen",
+      "voice": "★ +6 · bebé · 21/25 Derecha → · Recoge la manta del bebé · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Recoge la manta del bebé"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "bebé",
+      "art": "valve",
+      "voice": "★ +6 · bebé · 21/25 Derecha → · Sube · Cierra la primera válvula · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Recoge la manta del bebé"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "bebé",
+      "art": "baby",
+      "voice": "★ +6 · bebé · 21/25 Derecha → · Baja · Abriga al bebé · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Recoge la manta del bebé"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "dónde",
+      "art": "north",
+      "voice": "dónde · 22/25 Derecha → · ¿Dónde está la válvula? Sube · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "¿Dónde está la válvula? Sube"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "dónde",
+      "art": "valve",
+      "voice": "dónde · 22/25 Derecha → · Cierra la segunda válvula · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "¿Dónde está la válvula? Sube"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "cuál",
+      "art": "squareKey",
+      "voice": "cuál · 23/25 Derecha → · Baja · ¿Cuál es la llave cuadrada? · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "¿Cuál es la llave cuadrada?"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "cuál",
+      "art": "valve",
+      "voice": "cuál · 23/25 Derecha → · Sube · Cierra la tercera válvula · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "¿Cuál es la llave cuadrada?"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "papá",
+      "art": "neighbor",
+      "voice": "papá · 24/25 Derecha → · Salta dos veces con papá",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Salta dos veces con papá"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "papá",
+      "art": "lever",
+      "voice": "papá · 24/25 Derecha → · Apaga el fuego · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Salta dos veces con papá"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "paz",
+      "art": "dove",
+      "voice": "paz · 25/25 Derecha → · Baja · Trae la paz. Toma la paloma · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Trae la paz. Toma la paloma"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "paz",
+      "art": "nest",
+      "voice": "paz · 25/25 Derecha → · Sube · Llévala al nido · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Trae la paz. Toma la paloma"
+        ]
+      ]
+    },
+    {
+      "key": "25-2",
+      "word": "paz",
+      "art": "chair",
+      "voice": "paz · 25/25 Derecha → · Descansa en la silla",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Trae la paz. Toma la paloma"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Toma la semilla para el jardín"
+    ],
+    [
+      1,
+      "es-ES",
+      "Salta bajo el uno"
+    ],
+    [
+      2,
+      "es-ES",
+      "Elige el sábado"
+    ],
+    [
+      3,
+      "es-ES",
+      "Toma el libro para la escuela"
+    ],
+    [
+      4,
+      "es-ES",
+      "Salta dos veces con el estudiante"
+    ],
+    [
+      5,
+      "es-ES",
+      "Hace viento. Salta en la corriente"
+    ],
+    [
+      6,
+      "es-ES",
+      "Salta bajo el ocho"
+    ],
+    [
+      7,
+      "es-ES",
+      "Busca la fecha del 14 de mayo"
+    ],
+    [
+      8,
+      "es-ES",
+      "Contesta el teléfono"
+    ],
+    [
+      9,
+      "es-ES",
+      "Recoge la cámara"
+    ],
+    [
+      10,
+      "es-ES",
+      "¿Tienes la vasija? Recógela"
+    ],
+    [
+      11,
+      "es-ES",
+      "Salta bajo el once"
+    ],
+    [
+      12,
+      "es-ES",
+      "Elige junio"
+    ],
+    [
+      13,
+      "es-ES",
+      "Toma la venda para el hospital"
+    ],
+    [
+      14,
+      "es-ES",
+      "Deja el cielo nublado con vapor"
+    ],
+    [
+      15,
+      "es-ES",
+      "Cuida la salud. Abre el botiquín"
+    ],
+    [
+      16,
+      "es-ES",
+      "Golpea el dieciocho de un salto."
+    ],
+    [
+      16,
+      "es-ES",
+      "Golpea el doce de un salto."
+    ],
+    [
+      16,
+      "es-ES",
+      "Golpea el veinte de un salto."
+    ],
+    [
+      16,
+      "es-ES",
+      "Salta bajo el dieciocho"
+    ],
+    [
+      17,
+      "es-ES",
+      "Elige septiembre"
+    ],
+    [
+      18,
+      "es-ES",
+      "Ilumina el pasadizo oscuro"
+    ],
+    [
+      19,
+      "es-ES",
+      "Trae el invierno. Congela el agua"
+    ],
+    [
+      20,
+      "es-ES",
+      "Recoge la manta del bebé"
+    ],
+    [
+      21,
+      "es-ES",
+      "¿Dónde está la válvula? Sube"
+    ],
+    [
+      22,
+      "es-ES",
+      "¿Cuál es la llave cuadrada?"
+    ],
+    [
+      23,
+      "es-ES",
+      "Salta dos veces con papá"
+    ],
+    [
+      24,
+      "es-ES",
+      "Trae la paz. Toma la paloma"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 197
+}

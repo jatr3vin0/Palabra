@@ -1,0 +1,309 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 8,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": true,
+      "n": 0,
+      "x": 1,
+      "y": 0,
+      "v": 0,
+      "t": 0.24999999999999997,
+      "dir": 1,
+      "task": "el cuadro"
+    },
+    "movement": {
+      "active": true,
+      "bonus": true,
+      "n": 0,
+      "x": 1.2666666666666675,
+      "y": 0,
+      "v": 0,
+      "t": 0.5250000000000006,
+      "dir": 1,
+      "task": "el cuadro"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/24\nSeguir · El cuadro de los dos cuartos\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nEl cristal\n\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · Las Salas del Intérprete\nElegir entre los 40 caminos\nRestart challengeResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "grande",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Crece · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": "voice"
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": "voice"
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 8,
+      "words": 24,
+      "total": 24,
+      "coins": 194,
+      "settled": 194,
+      "reportLog": [
+        "194 · hombre · Acierto",
+        "194 · hombre · Escuchado",
+        "190 · era · Acierto",
+        "190 · era · Escuchado",
+        "186 · principio · Acierto",
+        "186 · principio · Escuchado",
+        "182 · tierra · Acierto",
+        "182 · tierra · Escuchado",
+        "178 · bueno · Acierto",
+        "178 · bueno · Escuchado",
+        "174 · hermana · Acierto",
+        "174 · hermana · Escuchado",
+        "170 · regalo · Acierto",
+        "170 · regalo · Escuchado",
+        "154 · café · Acierto",
+        "154 · café · Escuchado",
+        "150 · la manzana · Acierto",
+        "150 · la manzana · Escuchado",
+        "146 · la esperanza · Acierto",
+        "146 · la esperanza · Escuchado",
+        "142 · carta · Acierto",
+        "142 · carta · Escuchado",
+        "134 · la bandera · Acierto",
+        "134 · la bandera · Escuchado",
+        "130 · piso · Acierto",
+        "130 · piso · Escuchado",
+        "126 · la fe · Acierto",
+        "126 · la fe · Escuchado",
+        "122 · la batalla · Acierto",
+        "122 · la batalla · Escuchado",
+        "118 · coche · Acierto",
+        "118 · coche · Escuchado",
+        "110 · el sudor · Acierto",
+        "110 · el sudor · Escuchado",
+        "166 · perdón · Acierto",
+        "166 · perdón · Escuchado",
+        "162 · eres · Acierto",
+        "162 · eres · Escuchado",
+        "138 · el dulce · Acierto",
+        "138 · el dulce · Escuchado",
+        "114 · la hierba · Acierto",
+        "114 · la hierba · Escuchado",
+        "106 · aeropuerto · Acierto",
+        "106 · aeropuerto · Escuchado",
+        "158 · me llamo · Acierto",
+        "158 · me llamo · Escuchado",
+        "102 · el cuadro · Acierto",
+        "102 · el cuadro · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "hombre",
+      "era",
+      "principio",
+      "tierra",
+      "bueno",
+      "hermana",
+      "regalo",
+      "café",
+      "la manzana",
+      "la esperanza",
+      "carta",
+      "la bandera",
+      "piso",
+      "la fe",
+      "la batalla",
+      "coche",
+      "el sudor",
+      "perdón",
+      "eres",
+      "el dulce",
+      "la hierba",
+      "aeropuerto",
+      "me llamo",
+      "el cuadro"
+    ],
+    "heard": [
+      "hombre",
+      "era",
+      "principio",
+      "tierra",
+      "bueno",
+      "hermana",
+      "regalo",
+      "café",
+      "la manzana",
+      "la esperanza",
+      "carta",
+      "la bandera",
+      "piso",
+      "la fe",
+      "la batalla",
+      "coche",
+      "el sudor",
+      "perdón",
+      "eres",
+      "el dulce",
+      "la hierba",
+      "aeropuerto",
+      "me llamo",
+      "el cuadro"
+    ],
+    "speech": [
+      {
+        "text": "Crece · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "uno",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "dos",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "tres",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Cuelga · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Arranca la hierba · Mantén Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Pide perdón · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sube · Toma el escudo para la batalla · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Rebota en la bandera",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Come la manzana · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Busca a tu hermana · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Vuelve al principio · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Salta dos veces con el hombre",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "game": 40,
+  "build": "8240c68c9271b0f5fdc447a5370865c89dcf946d9ceab23bc0574e4ced4bf080",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 4
+    },
+    "before": {
+      "lives": 5,
+      "shield": 0,
+      "deaths": 0,
+      "time": 16.683333333333028,
+      "tip": "Espera a que se crucen las cabinas."
+    },
+    "after": {
+      "lives": 4,
+      "shield": 0,
+      "deaths": 1,
+      "time": 16.683333333333028,
+      "tip": "Espera a que se crucen las cabinas."
+    }
+  },
+  "passed": true
+}

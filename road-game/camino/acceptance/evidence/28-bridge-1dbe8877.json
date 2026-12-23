@@ -1,0 +1,2799 @@
+{
+  "build": "1dbe8877373ebbe86cc094c1fa3978d1108bd9ffbce7e7330bf18a54ff2c4122",
+  "mode": "bridge",
+  "observations": {
+    "para-stops-on-pad-and-checkpoint-appears": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": true,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 27,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0.0005918278325307468,
+        "z": 0.07083333333333333,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la herida"
+      },
+      "state": {
+        "x": 1.65,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 2.8833333333333258,
+        "a": 0.041666666666666664,
+        "room": 1,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 2,
+        "inv": -2.8833333333333258,
+        "tip": "Pulsa suave o mantén fuerte. Pasa al otro lado del bloque y detenlo en la placa.",
+        "msg": "Para · Bandera de control",
+        "ttl": 1.2083333333333335,
+        "done": false,
+        "camera": 5,
+        "sky": "#8aafc9",
+        "ground": "#cebfdb",
+        "strike": -1.4716666666666642,
+        "score": "Fuerza · suave",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.18095238095238092,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "suave",
+        "lastLabel": "suave"
+      },
+      "salt": {
+        "crust": 0,
+        "phaseTime": 2.8416666666666592,
+        "wind": 0,
+        "upcoming": 0,
+        "onSurface": "agarra",
+        "braked": true,
+        "brakeStart": 4.284573611111112,
+        "brakePeak": 6.246833333333333,
+        "brakeDistance": 3.140062499999998,
+        "flatFaults": 0,
+        "brakeStops": 1,
+        "block": 2.12,
+        "blockSpeed": 0,
+        "blockCharge": 0,
+        "blockFaults": 0,
+        "intercepted": false,
+        "push": "",
+        "crabX": 7.38,
+        "crabTime": 0,
+        "crabWarned": false,
+        "standingOnCrab": false,
+        "lit": [],
+        "blast": 0,
+        "spinDeath": false,
+        "chain": 0,
+        "deaths": 0,
+        "hearts": false,
+        "hard": false,
+        "height": 0,
+        "gripTime": 0,
+        "loosened": false,
+        "climbWind": 0,
+        "best": 0
+      },
+      "prompt": "Pulsa suave o mantén fuerte.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Cruza la sal frágil. Mantén Acción en Para.",
+          "language": "es-ES",
+          "at": 8154.10000000149
+        },
+        {
+          "text": "para",
+          "language": "es-ES",
+          "at": 9785.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 854,
+          "time": 3.586383219954649,
+          "at": 11585.800000000745
+        },
+        {
+          "value": 546,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1204,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1078,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 546,
+          "time": 3.606700680272109,
+          "at": 11600.39999999851
+        }
+      ],
+      "buffers": []
+    },
+    "suave-launch-distance": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": true,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 27,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 2,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0.0005918278325307468,
+        "z": 0.07083333333333333,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la herida"
+      },
+      "state": {
+        "x": 1.65,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 6.975000000000136,
+        "a": 0.008333333333333333,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 5,
+        "inv": 0.6416666666666667,
+        "tip": "Pulsa suave o mantén fuerte. Pasa al otro lado del bloque y detenlo en la placa.",
+        "msg": "Suave · Detén el bloque en la placa",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#8aafc9",
+        "ground": "#cebfdb",
+        "strike": 0.31166666666666665,
+        "score": "Fuerza · suave",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.18095238095238092,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "suave",
+        "lastLabel": "suave"
+      },
+      "salt": {
+        "crust": 0,
+        "phaseTime": 2.8416666666666592,
+        "wind": 0,
+        "upcoming": 0,
+        "onSurface": "agarra",
+        "braked": true,
+        "brakeStart": 4.284573611111112,
+        "brakePeak": 6.246833333333333,
+        "brakeDistance": 3.140062499999998,
+        "flatFaults": 0,
+        "brakeStops": 1,
+        "block": 2.1468333333333334,
+        "blockSpeed": 3.22,
+        "blockCharge": 0,
+        "blockFaults": 0,
+        "intercepted": false,
+        "push": "suave",
+        "crabX": 7.38,
+        "crabTime": 0,
+        "crabWarned": false,
+        "standingOnCrab": false,
+        "lit": [],
+        "blast": 0,
+        "spinDeath": false,
+        "chain": 0,
+        "deaths": 1,
+        "hearts": false,
+        "hard": false,
+        "height": 0,
+        "gripTime": 0,
+        "loosened": false,
+        "climbWind": 0,
+        "best": 0
+      },
+      "prompt": "Pulsa suave o mantén fuerte.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Cruza la sal frágil. Mantén Acción en Para.",
+          "language": "es-ES",
+          "at": 8154.10000000149
+        },
+        {
+          "text": "para",
+          "language": "es-ES",
+          "at": 9785.10000000149
+        },
+        {
+          "text": "difícil",
+          "language": "es-ES",
+          "at": 13586.800000000745
+        },
+        {
+          "text": "Difícil",
+          "language": "es-ES",
+          "at": 14179.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 854,
+          "time": 3.586383219954649,
+          "at": 11585.800000000745
+        },
+        {
+          "value": 546,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1204,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1078,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 546,
+          "time": 3.606700680272109,
+          "at": 11600.39999999851
+        },
+        {
+          "value": 168,
+          "time": 3.896950113378685,
+          "at": 11908.699999999255
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.5
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.60000000149
+        },
+        {
+          "value": 546,
+          "time": 5.557176870748299,
+          "at": 13582.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 854,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 1078,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 546,
+          "time": 5.577494331065759,
+          "at": 13605.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 6.497585034013606,
+          "at": 14608
+        },
+        {
+          "value": 728,
+          "time": 6.515000000000001,
+          "at": 14629.10000000149
+        },
+        {
+          "value": 728,
+          "time": 6.515000000000001,
+          "at": 14629.10000000149
+        },
+        {
+          "value": 33,
+          "time": 7.682675736961452,
+          "at": 15545.300000000745
+        },
+        {
+          "value": 33,
+          "time": 7.830702947845805,
+          "at": 15698.199999999255
+        },
+        {
+          "value": 33,
+          "time": 7.830702947845805,
+          "at": 15698.60000000149
+        },
+        {
+          "value": 114.8,
+          "time": 8.607698412698413,
+          "at": 16877.60000000149
+        },
+        {
+          "value": 137.2,
+          "time": 8.607698412698413,
+          "at": 16877.60000000149
+        },
+        {
+          "value": 168,
+          "time": 8.895045351473923,
+          "at": 17165.699999999255
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.76,
+          "at": 15550.39999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 15698.60000000149
+        },
+        {
+          "duration": 0.76,
+          "at": 15700
+        }
+      ]
+    },
+    "ran-around-moving-block-to-plate": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": true,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 27,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 2,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0.0005918278325307468,
+        "z": 0.07083333333333333,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la herida"
+      },
+      "state": {
+        "x": 7.314774999999995,
+        "y": 0,
+        "v": 0,
+        "vx": 5.796833333333333,
+        "t": 8.366666666666832,
+        "a": 1.3999999999999975,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 5,
+        "inv": -0.75,
+        "tip": "Pulsa suave o mantén fuerte. Pasa al otro lado del bloque y detenlo en la placa.",
+        "msg": "Suave · Detén el bloque en la placa",
+        "ttl": -0.14166666666666472,
+        "done": false,
+        "camera": 5,
+        "sky": "#8aafc9",
+        "ground": "#cebfdb",
+        "strike": -1.079999999999999,
+        "score": "Fuerza · suave · En marcha",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.7204547619047613,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "suave",
+        "lastLabel": "suave"
+      },
+      "salt": {
+        "crust": 0,
+        "phaseTime": 2.8416666666666592,
+        "wind": 0,
+        "upcoming": 0,
+        "onSurface": "resbala",
+        "braked": true,
+        "brakeStart": 4.284573611111112,
+        "brakePeak": 6.246833333333333,
+        "brakeDistance": 3.140062499999998,
+        "flatFaults": 0,
+        "brakeStops": 1,
+        "block": 6.627999999999989,
+        "blockSpeed": 3.22,
+        "blockCharge": 0,
+        "blockFaults": 0,
+        "intercepted": false,
+        "push": "suave",
+        "crabX": 7.38,
+        "crabTime": 0,
+        "crabWarned": false,
+        "standingOnCrab": false,
+        "lit": [],
+        "blast": 0,
+        "spinDeath": false,
+        "chain": 0,
+        "deaths": 1,
+        "hearts": false,
+        "hard": false,
+        "height": 0,
+        "gripTime": 0,
+        "loosened": false,
+        "climbWind": 0,
+        "best": 0
+      },
+      "prompt": "Pulsa suave o mantén fuerte.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Cruza la sal frágil. Mantén Acción en Para.",
+          "language": "es-ES",
+          "at": 8154.10000000149
+        },
+        {
+          "text": "para",
+          "language": "es-ES",
+          "at": 9785.10000000149
+        },
+        {
+          "text": "difícil",
+          "language": "es-ES",
+          "at": 13586.800000000745
+        },
+        {
+          "text": "Difícil",
+          "language": "es-ES",
+          "at": 14179.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 854,
+          "time": 3.586383219954649,
+          "at": 11585.800000000745
+        },
+        {
+          "value": 546,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1204,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1078,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 546,
+          "time": 3.606700680272109,
+          "at": 11600.39999999851
+        },
+        {
+          "value": 168,
+          "time": 3.896950113378685,
+          "at": 11908.699999999255
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.5
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.60000000149
+        },
+        {
+          "value": 546,
+          "time": 5.557176870748299,
+          "at": 13582.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 854,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 1078,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 546,
+          "time": 5.577494331065759,
+          "at": 13605.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 6.497585034013606,
+          "at": 14608
+        },
+        {
+          "value": 728,
+          "time": 6.515000000000001,
+          "at": 14629.10000000149
+        },
+        {
+          "value": 728,
+          "time": 6.515000000000001,
+          "at": 14629.10000000149
+        },
+        {
+          "value": 33,
+          "time": 7.682675736961452,
+          "at": 15545.300000000745
+        },
+        {
+          "value": 33,
+          "time": 7.830702947845805,
+          "at": 15698.199999999255
+        },
+        {
+          "value": 33,
+          "time": 7.830702947845805,
+          "at": 15698.60000000149
+        },
+        {
+          "value": 114.8,
+          "time": 8.607698412698413,
+          "at": 16877.60000000149
+        },
+        {
+          "value": 137.2,
+          "time": 8.607698412698413,
+          "at": 16877.60000000149
+        },
+        {
+          "value": 168,
+          "time": 8.895045351473923,
+          "at": 17165.699999999255
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.76,
+          "at": 15550.39999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 15698.60000000149
+        },
+        {
+          "duration": 0.76,
+          "at": 15700
+        }
+      ]
+    },
+    "block-contacts-switch-and-opens-exit": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": true,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 27,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 2,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0.0005918278325307468,
+        "z": 0.07083333333333333,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la herida"
+      },
+      "state": {
+        "x": 1,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 8.400000000000164,
+        "a": 0.016666666666666666,
+        "room": 2,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -0.7833333333333332,
+        "tip": "Salta el nitro. Pisa la concha. Busca el puente difícil.",
+        "msg": "Carga detenida · Placa abierta",
+        "ttl": 1.2333333333333334,
+        "done": false,
+        "camera": 5,
+        "sky": "#8aafc9",
+        "ground": "#cebfdb",
+        "strike": 0.29499999999999993,
+        "score": "Cornisa · 2 vidas",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.11904761904761901,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "difícil",
+        "lastLabel": "difícil"
+      },
+      "salt": {
+        "crust": 0,
+        "phaseTime": 2.8416666666666592,
+        "wind": 0,
+        "upcoming": 0,
+        "onSurface": "resbala",
+        "braked": true,
+        "brakeStart": 4.284573611111112,
+        "brakePeak": 6.246833333333333,
+        "brakeDistance": 3.140062499999998,
+        "flatFaults": 0,
+        "brakeStops": 1,
+        "block": 6.654833333333322,
+        "blockSpeed": 0,
+        "blockCharge": 0,
+        "blockFaults": 0,
+        "intercepted": true,
+        "push": "suave",
+        "crabX": 7.342,
+        "crabTime": 0,
+        "crabWarned": false,
+        "standingOnCrab": false,
+        "lit": [],
+        "blast": 0,
+        "spinDeath": false,
+        "chain": 0,
+        "deaths": 1,
+        "hearts": false,
+        "hard": false,
+        "height": 0,
+        "gripTime": 0,
+        "loosened": false,
+        "climbWind": 0,
+        "best": 0
+      },
+      "prompt": "Salta el nitro.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Cruza la sal frágil. Mantén Acción en Para.",
+          "language": "es-ES",
+          "at": 8154.10000000149
+        },
+        {
+          "text": "para",
+          "language": "es-ES",
+          "at": 9785.10000000149
+        },
+        {
+          "text": "difícil",
+          "language": "es-ES",
+          "at": 13586.800000000745
+        },
+        {
+          "text": "Difícil",
+          "language": "es-ES",
+          "at": 14179.10000000149
+        },
+        {
+          "text": "difícil",
+          "language": "es-ES",
+          "at": 19103.39999999851
+        }
+      ],
+      "tones": [
+        {
+          "value": 854,
+          "time": 3.586383219954649,
+          "at": 11585.800000000745
+        },
+        {
+          "value": 546,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1204,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1078,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 546,
+          "time": 3.606700680272109,
+          "at": 11600.39999999851
+        },
+        {
+          "value": 168,
+          "time": 3.896950113378685,
+          "at": 11908.699999999255
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.5
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.60000000149
+        },
+        {
+          "value": 546,
+          "time": 5.557176870748299,
+          "at": 13582.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 854,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 1078,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 546,
+          "time": 5.577494331065759,
+          "at": 13605.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 6.497585034013606,
+          "at": 14608
+        },
+        {
+          "value": 728,
+          "time": 6.515000000000001,
+          "at": 14629.10000000149
+        },
+        {
+          "value": 728,
+          "time": 6.515000000000001,
+          "at": 14629.10000000149
+        },
+        {
+          "value": 33,
+          "time": 7.682675736961452,
+          "at": 15545.300000000745
+        },
+        {
+          "value": 33,
+          "time": 7.830702947845805,
+          "at": 15698.199999999255
+        },
+        {
+          "value": 33,
+          "time": 7.830702947845805,
+          "at": 15698.60000000149
+        },
+        {
+          "value": 114.8,
+          "time": 8.607698412698413,
+          "at": 16877.60000000149
+        },
+        {
+          "value": 137.2,
+          "time": 8.607698412698413,
+          "at": 16877.60000000149
+        },
+        {
+          "value": 168,
+          "time": 8.895045351473923,
+          "at": 17165.699999999255
+        },
+        {
+          "value": 546,
+          "time": 10.767154195011338,
+          "at": 19095.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 10.767154195011338,
+          "at": 19095.300000000745
+        },
+        {
+          "value": 854,
+          "time": 10.767154195011338,
+          "at": 19095.39999999851
+        },
+        {
+          "value": 1078,
+          "time": 10.767154195011338,
+          "at": 19095.39999999851
+        },
+        {
+          "value": 546,
+          "time": 10.7874716553288,
+          "at": 19111.300000000745
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.76,
+          "at": 15550.39999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 15698.60000000149
+        },
+        {
+          "duration": 0.76,
+          "at": 15700
+        }
+      ]
+    },
+    "optional-dificil-bridge": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": true,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 27,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0.0005918278325307468,
+        "z": 0.07083333333333333,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la herida"
+      },
+      "state": {
+        "x": 0.75,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 4.975000000000037,
+        "a": 0.025,
+        "room": 4,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 5,
+        "inv": -4.975000000000037,
+        "tip": "Difícil · Salta sobre cada grupo de nitro.",
+        "msg": "Difícil · Puente de nitro",
+        "ttl": 1.225,
+        "done": false,
+        "camera": 5,
+        "sky": "#8aafc9",
+        "ground": "#cebfdb",
+        "strike": 0.28666666666666657,
+        "score": "Puente sin bandera · Gema al final",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1.1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.11000000000000001,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "difícil"
+      },
+      "salt": {
+        "crust": 0,
+        "phaseTime": 2.8416666666666592,
+        "wind": 0,
+        "upcoming": 0,
+        "onSurface": "resbala",
+        "braked": true,
+        "brakeStart": 4.284573611111112,
+        "brakePeak": 6.246833333333333,
+        "brakeDistance": 3.140062499999998,
+        "flatFaults": 0,
+        "brakeStops": 1,
+        "block": 6.547499999999989,
+        "blockSpeed": 0,
+        "blockCharge": 0.016666666666666666,
+        "blockFaults": 0,
+        "intercepted": true,
+        "push": "suave",
+        "crabX": 6.2779999999999925,
+        "crabTime": 0,
+        "crabWarned": false,
+        "standingOnCrab": false,
+        "lit": [],
+        "blast": 0,
+        "spinDeath": false,
+        "chain": 0,
+        "deaths": 0,
+        "hearts": false,
+        "hard": false,
+        "height": 0,
+        "gripTime": 0,
+        "loosened": false,
+        "climbWind": 0,
+        "best": 0
+      },
+      "prompt": "Difícil · Salta sobre cada grupo de nitro.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Cruza la sal frágil. Mantén Acción en Para.",
+          "language": "es-ES",
+          "at": 8154.10000000149
+        },
+        {
+          "text": "para",
+          "language": "es-ES",
+          "at": 9785.10000000149
+        },
+        {
+          "text": "difícil",
+          "language": "es-ES",
+          "at": 13586.800000000745
+        },
+        {
+          "text": "Difícil",
+          "language": "es-ES",
+          "at": 14179.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 854,
+          "time": 3.586383219954649,
+          "at": 11585.800000000745
+        },
+        {
+          "value": 546,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1204,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1078,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 546,
+          "time": 3.606700680272109,
+          "at": 11600.39999999851
+        },
+        {
+          "value": 168,
+          "time": 3.896950113378685,
+          "at": 11908.699999999255
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.5
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.60000000149
+        },
+        {
+          "value": 546,
+          "time": 5.557176870748299,
+          "at": 13582.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 854,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 1078,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 546,
+          "time": 5.577494331065759,
+          "at": 13605.5
+        }
+      ],
+      "buffers": []
+    },
+    "late-bridge-contact-propagates-chain": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": true,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 27,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0.0005918278325307468,
+        "z": 0.07083333333333333,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la herida"
+      },
+      "state": {
+        "x": 7.753333333333371,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 6.733333333333458,
+        "a": 1.7833333333333294,
+        "room": 4,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 5,
+        "inv": -6.733333333333458,
+        "tip": "Difícil · Salta sobre cada grupo de nitro.",
+        "msg": "¡Nitro! · Salta los cristales",
+        "ttl": 0.5666666666666691,
+        "done": false,
+        "camera": 5,
+        "sky": "#8aafc9",
+        "ground": "#cebfdb",
+        "strike": -1.4716666666666642,
+        "score": "Puente sin bandera · Gema al final",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1.1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.7622222222222258,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "difícil"
+      },
+      "salt": {
+        "crust": 0,
+        "phaseTime": 2.8416666666666592,
+        "wind": 0,
+        "upcoming": 0,
+        "onSurface": "resbala",
+        "braked": true,
+        "brakeStart": 4.284573611111112,
+        "brakePeak": 6.246833333333333,
+        "brakeDistance": 3.140062499999998,
+        "flatFaults": 0,
+        "brakeStops": 1,
+        "block": 6.547499999999989,
+        "blockSpeed": 0,
+        "blockCharge": 0.016666666666666666,
+        "blockFaults": 0,
+        "intercepted": true,
+        "push": "suave",
+        "crabX": 6.2779999999999925,
+        "crabTime": 0,
+        "crabWarned": false,
+        "standingOnCrab": false,
+        "lit": [
+          5.07,
+          5.42
+        ],
+        "blast": 0.22666666666666738,
+        "spinDeath": false,
+        "chain": 1,
+        "deaths": 0,
+        "hearts": false,
+        "hard": false,
+        "height": 0,
+        "gripTime": 0,
+        "loosened": false,
+        "climbWind": 0,
+        "best": 0
+      },
+      "prompt": "Difícil · Salta sobre cada grupo de nitro.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Cruza la sal frágil. Mantén Acción en Para.",
+          "language": "es-ES",
+          "at": 8154.10000000149
+        },
+        {
+          "text": "para",
+          "language": "es-ES",
+          "at": 9785.10000000149
+        },
+        {
+          "text": "difícil",
+          "language": "es-ES",
+          "at": 13586.800000000745
+        },
+        {
+          "text": "Difícil",
+          "language": "es-ES",
+          "at": 14179.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 854,
+          "time": 3.586383219954649,
+          "at": 11585.800000000745
+        },
+        {
+          "value": 546,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1204,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1078,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 546,
+          "time": 3.606700680272109,
+          "at": 11600.39999999851
+        },
+        {
+          "value": 168,
+          "time": 3.896950113378685,
+          "at": 11908.699999999255
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.5
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.60000000149
+        },
+        {
+          "value": 546,
+          "time": 5.557176870748299,
+          "at": 13582.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 854,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 1078,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 546,
+          "time": 5.577494331065759,
+          "at": 13605.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 6.497585034013606,
+          "at": 14608
+        },
+        {
+          "value": 728,
+          "time": 6.515000000000001,
+          "at": 14629.10000000149
+        },
+        {
+          "value": 728,
+          "time": 6.515000000000001,
+          "at": 14629.10000000149
+        },
+        {
+          "value": 33,
+          "time": 7.682675736961452,
+          "at": 15545.300000000745
+        },
+        {
+          "value": 33,
+          "time": 7.830702947845805,
+          "at": 15698.199999999255
+        },
+        {
+          "value": 33,
+          "time": 7.830702947845805,
+          "at": 15698.60000000149
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.76,
+          "at": 15550.39999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 15698.60000000149
+        },
+        {
+          "duration": 0.76,
+          "at": 15700
+        }
+      ]
+    },
+    "late-bridge-death-returns-to-distant-checkpoint": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": true,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 27,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 2,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0.0005918278325307468,
+        "z": 0.07083333333333333,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la herida"
+      },
+      "state": {
+        "x": 1.65,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 6.966666666666803,
+        "a": 0,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 5,
+        "inv": 0.65,
+        "tip": "Difícil · Salta sobre cada grupo de nitro.",
+        "msg": "Vida perdida · Vuelve a la bandera",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#8aafc9",
+        "ground": "#cebfdb",
+        "strike": -1.7049999999999967,
+        "score": "Puente sin bandera · Gema al final",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.18095238095238092,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "suave",
+        "lastLabel": "suave"
+      },
+      "salt": {
+        "crust": 0,
+        "phaseTime": 2.8416666666666592,
+        "wind": 0,
+        "upcoming": 0,
+        "onSurface": "agarra",
+        "braked": true,
+        "brakeStart": 4.284573611111112,
+        "brakePeak": 6.246833333333333,
+        "brakeDistance": 3.140062499999998,
+        "flatFaults": 0,
+        "brakeStops": 1,
+        "block": 2.12,
+        "blockSpeed": 0,
+        "blockCharge": 0,
+        "blockFaults": 0,
+        "intercepted": false,
+        "push": "",
+        "crabX": 7.38,
+        "crabTime": 0,
+        "crabWarned": false,
+        "standingOnCrab": false,
+        "lit": [],
+        "blast": 0,
+        "spinDeath": false,
+        "chain": 0,
+        "deaths": 1,
+        "hearts": false,
+        "hard": false,
+        "height": 0,
+        "gripTime": 0,
+        "loosened": false,
+        "climbWind": 0,
+        "best": 0
+      },
+      "prompt": "Difícil · Salta sobre cada grupo de nitro.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Cruza la sal frágil. Mantén Acción en Para.",
+          "language": "es-ES",
+          "at": 8154.10000000149
+        },
+        {
+          "text": "para",
+          "language": "es-ES",
+          "at": 9785.10000000149
+        },
+        {
+          "text": "difícil",
+          "language": "es-ES",
+          "at": 13586.800000000745
+        },
+        {
+          "text": "Difícil",
+          "language": "es-ES",
+          "at": 14179.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 854,
+          "time": 3.586383219954649,
+          "at": 11585.800000000745
+        },
+        {
+          "value": 546,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1204,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1078,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 546,
+          "time": 3.606700680272109,
+          "at": 11600.39999999851
+        },
+        {
+          "value": 168,
+          "time": 3.896950113378685,
+          "at": 11908.699999999255
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.5
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.60000000149
+        },
+        {
+          "value": 546,
+          "time": 5.557176870748299,
+          "at": 13582.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 854,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 1078,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 546,
+          "time": 5.577494331065759,
+          "at": 13605.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 6.497585034013606,
+          "at": 14608
+        },
+        {
+          "value": 728,
+          "time": 6.515000000000001,
+          "at": 14629.10000000149
+        },
+        {
+          "value": 728,
+          "time": 6.515000000000001,
+          "at": 14629.10000000149
+        },
+        {
+          "value": 33,
+          "time": 7.682675736961452,
+          "at": 15545.300000000745
+        },
+        {
+          "value": 33,
+          "time": 7.830702947845805,
+          "at": 15698.199999999255
+        },
+        {
+          "value": 33,
+          "time": 7.830702947845805,
+          "at": 15698.60000000149
+        },
+        {
+          "value": 114.8,
+          "time": 8.607698412698413,
+          "at": 16877.60000000149
+        },
+        {
+          "value": 137.2,
+          "time": 8.607698412698413,
+          "at": 16877.60000000149
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.76,
+          "at": 15550.39999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 15698.60000000149
+        },
+        {
+          "duration": 0.76,
+          "at": 15700
+        }
+      ]
+    },
+    "last-frame": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": true,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 27,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 1,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0.0005918278325307468,
+        "z": 0.07083333333333333,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la herida"
+      },
+      "state": {
+        "x": 9.77,
+        "y": 0,
+        "v": 0,
+        "vx": 5.796833333333333,
+        "t": 24.749999999999236,
+        "a": 14.133333333333171,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 8,
+        "inv": -13.483333333333208,
+        "tip": "Pulsa suave o mantén fuerte. Pasa al otro lado del bloque y detenlo en la placa.",
+        "msg": "Vida perdida · Vuelve a la bandera",
+        "ttl": -12.88333333333324,
+        "done": false,
+        "camera": 5,
+        "sky": "#8aafc9",
+        "ground": "#cebfdb",
+        "strike": -15.729999999999748,
+        "score": "Fuerza · suave",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.89,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "placa"
+      },
+      "salt": {
+        "crust": 0,
+        "phaseTime": 2.8416666666666592,
+        "wind": 0,
+        "upcoming": 0,
+        "onSurface": "resbala",
+        "braked": true,
+        "brakeStart": 4.284573611111112,
+        "brakePeak": 6.246833333333333,
+        "brakeDistance": 3.140062499999998,
+        "flatFaults": 0,
+        "brakeStops": 1,
+        "block": 2.12,
+        "blockSpeed": 0,
+        "blockCharge": 0,
+        "blockFaults": 0,
+        "intercepted": false,
+        "push": "",
+        "crabX": 7.38,
+        "crabTime": 0,
+        "crabWarned": false,
+        "standingOnCrab": false,
+        "lit": [],
+        "blast": 0,
+        "spinDeath": false,
+        "chain": 0,
+        "deaths": 2,
+        "hearts": false,
+        "hard": false,
+        "height": 0,
+        "gripTime": 0,
+        "loosened": false,
+        "climbWind": 0,
+        "best": 0
+      },
+      "prompt": "Pulsa suave o mantén fuerte.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Cruza la sal frágil. Mantén Acción en Para.",
+          "language": "es-ES",
+          "at": 8154.10000000149
+        },
+        {
+          "text": "para",
+          "language": "es-ES",
+          "at": 9785.10000000149
+        },
+        {
+          "text": "difícil",
+          "language": "es-ES",
+          "at": 13586.800000000745
+        },
+        {
+          "text": "Difícil",
+          "language": "es-ES",
+          "at": 14179.10000000149
+        },
+        {
+          "text": "difícil",
+          "language": "es-ES",
+          "at": 19103.39999999851
+        },
+        {
+          "text": "Difícil",
+          "language": "es-ES",
+          "at": 19497.300000000745
+        },
+        {
+          "text": "placa",
+          "language": "es-ES",
+          "at": 23829.60000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 854,
+          "time": 3.586383219954649,
+          "at": 11585.800000000745
+        },
+        {
+          "value": 546,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1204,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 1078,
+          "time": 3.586383219954649,
+          "at": 11586
+        },
+        {
+          "value": 546,
+          "time": 3.606700680272109,
+          "at": 11600.39999999851
+        },
+        {
+          "value": 168,
+          "time": 3.896950113378685,
+          "at": 11908.699999999255
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.5
+        },
+        {
+          "value": 728,
+          "time": 4.637086167800454,
+          "at": 12650.60000000149
+        },
+        {
+          "value": 546,
+          "time": 5.557176870748299,
+          "at": 13582.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 854,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 1078,
+          "time": 5.557176870748299,
+          "at": 13582.199999999255
+        },
+        {
+          "value": 546,
+          "time": 5.577494331065759,
+          "at": 13605.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 6.497585034013606,
+          "at": 14608
+        },
+        {
+          "value": 728,
+          "time": 6.515000000000001,
+          "at": 14629.10000000149
+        },
+        {
+          "value": 728,
+          "time": 6.515000000000001,
+          "at": 14629.10000000149
+        },
+        {
+          "value": 33,
+          "time": 7.682675736961452,
+          "at": 15545.300000000745
+        },
+        {
+          "value": 33,
+          "time": 7.830702947845805,
+          "at": 15698.199999999255
+        },
+        {
+          "value": 33,
+          "time": 7.830702947845805,
+          "at": 15698.60000000149
+        },
+        {
+          "value": 114.8,
+          "time": 8.607698412698413,
+          "at": 16877.60000000149
+        },
+        {
+          "value": 137.2,
+          "time": 8.607698412698413,
+          "at": 16877.60000000149
+        },
+        {
+          "value": 168,
+          "time": 8.895045351473923,
+          "at": 17165.699999999255
+        },
+        {
+          "value": 546,
+          "time": 10.767154195011338,
+          "at": 19095.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 10.767154195011338,
+          "at": 19095.300000000745
+        },
+        {
+          "value": 854,
+          "time": 10.767154195011338,
+          "at": 19095.39999999851
+        },
+        {
+          "value": 1078,
+          "time": 10.767154195011338,
+          "at": 19095.39999999851
+        },
+        {
+          "value": 546,
+          "time": 10.7874716553288,
+          "at": 19111.300000000745
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 11.475362811791383,
+          "at": 19804.10000000149
+        },
+        {
+          "value": 728,
+          "time": 11.835272108843538,
+          "at": 20160.39999999851
+        },
+        {
+          "value": 728,
+          "time": 11.835272108843538,
+          "at": 20160.5
+        },
+        {
+          "value": 33,
+          "time": 12.651746031746033,
+          "at": 20710.5
+        },
+        {
+          "value": 33,
+          "time": 12.81138321995465,
+          "at": 20880
+        },
+        {
+          "value": 33,
+          "time": 12.81138321995465,
+          "at": 20880.60000000149
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 13.597086167800454,
+          "at": 22002
+        },
+        {
+          "value": 114.8,
+          "time": 13.875725623582767,
+          "at": 22281.39999999851
+        },
+        {
+          "value": 137.2,
+          "time": 13.875725623582767,
+          "at": 22281.5
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.76,
+          "at": 15550.39999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 15698.60000000149
+        },
+        {
+          "duration": 0.76,
+          "at": 15700
+        },
+        {
+          "duration": 0.76,
+          "at": 20712.5
+        },
+        {
+          "duration": 0.19,
+          "at": 20880.60000000149
+        },
+        {
+          "duration": 0.76,
+          "at": 20882.39999999851
+        }
+      ]
+    }
+  },
+  "errors": []
+}

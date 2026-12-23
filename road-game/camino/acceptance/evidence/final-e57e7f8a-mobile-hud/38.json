@@ -1,0 +1,1413 @@
+{
+  "build": "e57e7f8af1c72af0e48ed3be23c033995e5e254fbed6b53f2c6cbbba1593267f",
+  "demoHash": "d4493ebce4fb94b71d86670a259c4992abff444da861e391853ec068d6813e57",
+  "game": 38,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": false,
+    "message": "rgb(115, 227, 206)",
+    "errors": [],
+    "last": {
+      "active": true,
+      "viewing": false,
+      "ending": false,
+      "record": {
+        "active": true,
+        "bonus": false,
+        "n": 0,
+        "x": 0.6222222222222222,
+        "y": 0,
+        "z": 7.710249999999963,
+        "v": 0,
+        "t": 2.308333333333328,
+        "task": "la paradoja"
+      },
+      "stats": {
+        "lives": 7,
+        "hints": 8,
+        "shield": 5,
+        "revive": 3,
+        "enemySlow": 0.7,
+        "coinBonus": 2
+      },
+      "lives": 7,
+      "shield": 5,
+      "revive": 3,
+      "hints": 8,
+      "stageEntered": false,
+      "stageExited": false,
+      "pace": 0.81,
+      "reportCount": 0,
+      "moves": [
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.06183333333333333,
+          "v": 0,
+          "t": 0.016666666666666666,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.30916666666666665,
+          "v": 0,
+          "t": 0.08333333333333333,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.43283333333333324,
+          "v": 0,
+          "t": 0.11666666666666665,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.49466666666666653,
+          "v": 0,
+          "t": 0.13333333333333333,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.64925,
+          "v": 0,
+          "t": 0.175,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.7110833333333334,
+          "v": 0,
+          "t": 0.19166666666666665,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.8038333333333335,
+          "v": 0,
+          "t": 0.21666666666666665,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.958416666666667,
+          "v": 0,
+          "t": 0.2583333333333333,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.051166666666667,
+          "v": 0,
+          "t": 0.2833333333333334,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.1439166666666671,
+          "v": 0,
+          "t": 0.30833333333333346,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.2985000000000007,
+          "v": 0,
+          "t": 0.35000000000000026,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.360333333333334,
+          "v": 0,
+          "t": 0.366666666666667,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.4530833333333342,
+          "v": 0,
+          "t": 0.39166666666666705,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.5458333333333343,
+          "v": 0,
+          "t": 0.41666666666666713,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.6385833333333344,
+          "v": 0,
+          "t": 0.4416666666666672,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.7622500000000012,
+          "v": 0,
+          "t": 0.47500000000000064,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.793166666666668,
+          "v": 0,
+          "t": 0.483333333333334,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.885916666666668,
+          "v": 0,
+          "t": 0.508333333333334,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.9477500000000014,
+          "v": 0,
+          "t": 0.5250000000000006,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.009583333333335,
+          "v": 0,
+          "t": 0.5416666666666672,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.0405000000000015,
+          "v": 0,
+          "t": 0.5500000000000005,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.1641666666666683,
+          "v": 0,
+          "t": 0.5833333333333337,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.195083333333335,
+          "v": 0,
+          "t": 0.591666666666667,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.2569166666666685,
+          "v": 0,
+          "t": 0.6083333333333336,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.287833333333335,
+          "v": 0,
+          "t": 0.6166666666666669,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.3496666666666686,
+          "v": 0,
+          "t": 0.6333333333333335,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.4424166666666687,
+          "v": 0,
+          "t": 0.6583333333333334,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.504250000000002,
+          "v": 0,
+          "t": 0.675,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.535166666666669,
+          "v": 0,
+          "t": 0.6833333333333333,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.597000000000002,
+          "v": 0,
+          "t": 0.7,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.6588333333333356,
+          "v": 0,
+          "t": 0.7166666666666666,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.7515833333333357,
+          "v": 0,
+          "t": 0.7416666666666665,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.813416666666669,
+          "v": 0,
+          "t": 0.7583333333333331,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.937083333333336,
+          "v": 0,
+          "t": 0.7916666666666663,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.0916666666666694,
+          "v": 0,
+          "t": 0.8333333333333328,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.153500000000003,
+          "v": 0,
+          "t": 0.8499999999999994,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.246250000000003,
+          "v": 0,
+          "t": 0.8749999999999993,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.339000000000003,
+          "v": 0,
+          "t": 0.8999999999999992,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.46266666666667,
+          "v": 0,
+          "t": 0.9333333333333325,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.55541666666667,
+          "v": 0,
+          "t": 0.9583333333333324,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.64816666666667,
+          "v": 0,
+          "t": 0.9833333333333323,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.74091666666667,
+          "v": 0,
+          "t": 1.0083333333333322,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.8027500000000036,
+          "v": 0,
+          "t": 1.0249999999999988,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.864583333333337,
+          "v": 0,
+          "t": 1.0416666666666654,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.8955000000000037,
+          "v": 0,
+          "t": 1.0499999999999987,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.988250000000004,
+          "v": 0,
+          "t": 1.0749999999999986,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.050083333333337,
+          "v": 0,
+          "t": 1.0916666666666652,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.007291666666666667,
+          "y": 0,
+          "z": 4.111916666666669,
+          "v": 0,
+          "t": 1.1083333333333318,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.014583333333333334,
+          "y": 0,
+          "z": 4.142833333333336,
+          "v": 0,
+          "t": 1.1166666666666651,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.08750000000000001,
+          "y": 0,
+          "z": 4.297416666666667,
+          "v": 0,
+          "t": 1.1583333333333317,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.13368055555555555,
+          "y": 0,
+          "z": 4.359249999999999,
+          "v": 0,
+          "t": 1.1749999999999983,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.16041666666666665,
+          "y": 0,
+          "z": 4.390166666666666,
+          "v": 0,
+          "t": 1.1833333333333316,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.22118055555555555,
+          "y": 0,
+          "z": 4.451999999999998,
+          "v": 0,
+          "t": 1.1999999999999982,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.3305555555555555,
+          "y": 0,
+          "z": 4.544749999999997,
+          "v": 0,
+          "t": 1.224999999999998,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.4010416666666666,
+          "y": 0,
+          "z": 4.6065833333333295,
+          "v": 0,
+          "t": 1.2416666666666647,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.4326388888888888,
+          "y": 0,
+          "z": 4.637499999999996,
+          "v": 0,
+          "t": 1.249999999999998,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.4885416666666666,
+          "y": 0,
+          "z": 4.699333333333328,
+          "v": 0,
+          "t": 1.2666666666666646,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.5857638888888889,
+          "y": 0,
+          "z": 4.8539166666666596,
+          "v": 0,
+          "t": 1.3083333333333311,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6149305555555555,
+          "y": 0,
+          "z": 4.946666666666658,
+          "v": 0,
+          "t": 1.333333333333331,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 5.008499999999991,
+          "v": 0,
+          "t": 1.3499999999999976,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 5.039416666666657,
+          "v": 0,
+          "t": 1.358333333333331,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 5.163083333333322,
+          "v": 0,
+          "t": 1.3916666666666642,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 5.255833333333321,
+          "v": 0,
+          "t": 1.416666666666664,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 5.317666666666653,
+          "v": 0,
+          "t": 1.4333333333333307,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 5.34858333333332,
+          "v": 0,
+          "t": 1.441666666666664,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 5.4413333333333185,
+          "v": 0,
+          "t": 1.466666666666664,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 5.503166666666651,
+          "v": 0,
+          "t": 1.4833333333333305,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 5.59591666666665,
+          "v": 0,
+          "t": 1.5083333333333304,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 5.812333333333314,
+          "v": 0,
+          "t": 1.5666666666666635,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.05951388888888889,
+          "z": 5.84324999999998,
+          "v": 7.141666666666667,
+          "t": 1.5749999999999968,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.17458333333333334,
+          "z": 5.905083333333312,
+          "v": 6.825,
+          "t": 1.5916666666666635,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.284375,
+          "z": 5.966916666666645,
+          "v": 6.508333333333334,
+          "t": 1.60833333333333,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.33729166666666666,
+          "z": 5.997833333333311,
+          "v": 6.3500000000000005,
+          "t": 1.6166666666666634,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.48812500000000003,
+          "z": 6.09058333333331,
+          "v": 5.875000000000001,
+          "t": 1.6416666666666633,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.5820833333333334,
+          "z": 6.152416666666642,
+          "v": 5.5583333333333345,
+          "t": 1.6583333333333299,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.670763888888889,
+          "z": 6.214249999999975,
+          "v": 5.241666666666668,
+          "t": 1.6749999999999965,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.7131250000000001,
+          "z": 6.245166666666641,
+          "v": 5.083333333333335,
+          "t": 1.6833333333333298,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.793888888888889,
+          "z": 6.306999999999974,
+          "v": 4.766666666666668,
+          "t": 1.6999999999999964,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.905138888888889,
+          "z": 6.3997499999999725,
+          "v": 4.291666666666669,
+          "t": 1.7249999999999963,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.9727083333333335,
+          "z": 6.461583333333305,
+          "v": 3.9750000000000023,
+          "t": 1.741666666666663,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 1.0045138888888892,
+          "z": 6.492499999999971,
+          "v": 3.816666666666669,
+          "t": 1.7499999999999962,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 1.0641666666666671,
+          "z": 6.554333333333304,
+          "v": 3.5000000000000027,
+          "t": 1.7666666666666628,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 1.1437500000000003,
+          "z": 6.647083333333303,
+          "v": 3.025000000000003,
+          "t": 1.7916666666666627,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 1.231388888888889,
+          "z": 6.770749999999968,
+          "v": 2.39166666666667,
+          "t": 1.824999999999996,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 1.2500000000000002,
+          "z": 6.801666666666634,
+          "v": 2.233333333333337,
+          "t": 1.8333333333333293,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 1.3232638888888895,
+          "z": 6.956249999999965,
+          "v": 1.4416666666666709,
+          "t": 1.8749999999999958,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 1.1026388888888894,
+          "z": 6.985249999999965,
+          "v": -13.316666666666666,
+          "t": 1.8916666666666624,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.9903472222222227,
+          "z": 6.999749999999965,
+          "v": -13.475,
+          "t": 1.8999999999999957,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.7618055555555561,
+          "z": 7.028749999999965,
+          "v": -13.791666666666666,
+          "t": 1.9166666666666623,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.6455555555555561,
+          "z": 7.043249999999965,
+          "v": -13.95,
+          "t": 1.9249999999999956,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.40909722222222283,
+          "z": 7.072249999999965,
+          "v": -14.266666666666666,
+          "t": 1.9416666666666622,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0.04451388888888956,
+          "z": 7.115749999999965,
+          "v": -14.741666666666665,
+          "t": 1.9666666666666621,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.144749999999965,
+          "v": 0,
+          "t": 1.9833333333333287,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.1737499999999645,
+          "v": 0,
+          "t": 1.9999999999999953,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.1882499999999645,
+          "v": 0,
+          "t": 2.008333333333329,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.217249999999964,
+          "v": 0,
+          "t": 2.0249999999999955,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.231749999999964,
+          "v": 0,
+          "t": 2.0333333333333288,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.260749999999964,
+          "v": 0,
+          "t": 2.0499999999999954,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.289749999999964,
+          "v": 0,
+          "t": 2.066666666666662,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.304249999999964,
+          "v": 0,
+          "t": 2.0749999999999953,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.333249999999964,
+          "v": 0,
+          "t": 2.091666666666662,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.362249999999964,
+          "v": 0,
+          "t": 2.1083333333333285,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.376749999999964,
+          "v": 0,
+          "t": 2.116666666666662,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.405749999999964,
+          "v": 0,
+          "t": 2.1333333333333284,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.420249999999964,
+          "v": 0,
+          "t": 2.1416666666666617,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.449249999999964,
+          "v": 0,
+          "t": 2.1583333333333283,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.478249999999964,
+          "v": 0,
+          "t": 2.174999999999995,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.5217499999999635,
+          "v": 0,
+          "t": 2.199999999999995,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.550749999999963,
+          "v": 0,
+          "t": 2.2166666666666615,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.565249999999963,
+          "v": 0,
+          "t": 2.2249999999999948,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.594249999999963,
+          "v": 0,
+          "t": 2.2416666666666614,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.608749999999963,
+          "v": 0,
+          "t": 2.2499999999999947,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.681249999999963,
+          "v": 0,
+          "t": 2.291666666666661,
+          "task": "la paradoja"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6222222222222222,
+          "y": 0,
+          "z": 7.710249999999963,
+          "v": 0,
+          "t": 2.308333333333328,
+          "task": "la paradoja"
+        }
+      ],
+      "prompt": "la paradoja La paradoja está escrita en dos hojas. Envía la que tiene el sello del jardín.\nthe paradox",
+      "panel": "",
+      "clock": 2.308333333333328,
+      "t": 2.308333333333328,
+      "audioState": "running",
+      "speech": [
+        {
+          "text": "La paradoja está en la hoja sellada · Acción",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "La paradoja está en la hoja sellada · Acción",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "La paradoja está en la hoja sellada · Acción",
+          "language": "es-ES",
+          "volume": 1
+        }
+      ],
+      "input": [
+        {
+          "type": "pointerdown",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerup",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerdown",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerdown",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerup",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerdown",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerup",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerdown",
+          "id": 6,
+          "target": ""
+        },
+        {
+          "type": "pointerup",
+          "id": 6,
+          "target": ""
+        },
+        {
+          "type": "pointerdown",
+          "id": 7,
+          "target": "jumpKey"
+        },
+        {
+          "type": "pointerup",
+          "id": 7,
+          "target": "jumpKey"
+        },
+        {
+          "type": "pointerdown",
+          "id": 8,
+          "target": ""
+        },
+        {
+          "type": "pointerup",
+          "id": 8,
+          "target": ""
+        },
+        {
+          "type": "pointerdown",
+          "id": 9,
+          "target": "pause"
+        },
+        {
+          "type": "pointerup",
+          "id": 9,
+          "target": "pause"
+        },
+        {
+          "type": "pointerdown",
+          "id": 10,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 10,
+          "target": "start"
+        }
+      ]
+    }
+  }
+}

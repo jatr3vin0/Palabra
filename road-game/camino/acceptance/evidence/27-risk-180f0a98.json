@@ -1,0 +1,5577 @@
+{
+  "build": "180f0a98ece4ca417a22985591ba558d949f62e8ea39f979dd3a1c6796480d6b",
+  "route": "risk",
+  "observations": {
+    "straight-before-pumping": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0.09244278873596286,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 5.966666666666663,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 0.41666666666666713,
+        "a": 0.41666666666666713,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 0,
+        "inv": -0.41666666666666713,
+        "tip": "Recto · Bombea y recoge plata.",
+        "msg": "",
+        "ttl": -0.41666666666666713,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -0.41666666666666713,
+        "score": "2 m · bien · bien · Plata 0 · 2.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.5920634920634917,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": ""
+      },
+      "mine": {
+        "z": 1.8488557747192573,
+        "speed": 4.744459644662562,
+        "load": 0,
+        "turbo": 0,
+        "damage": 0,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          0,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 3.238515900603366,
+            "z": 3.7375000000000065,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 7.451344514766205,
+            "z": 0.8749999999999992,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 1.8488557747192573,
+        "green": true,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 0,
+        "beam": false,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Recto · Bombea y recoge plata.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        }
+      ],
+      "tones": [],
+      "buffers": []
+    },
+    "pumping-builds-real-boost": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0.18585016421018394,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 5.966666666666663,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 0.7666666666666664,
+        "a": 0.7666666666666664,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -0.7666666666666664,
+        "tip": "Recto · Bombea y recoge plata.",
+        "msg": "Impulso · 5",
+        "ttl": 1.1750000000000003,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": 0.22833333333333314,
+        "score": "4 m · bien · bien · Plata 0 · 2.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.5920634920634917,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": ""
+      },
+      "mine": {
+        "z": 3.7170032842036793,
+        "speed": 6.225916416491601,
+        "load": 0,
+        "turbo": 2.273333333333334,
+        "damage": 0,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          0,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 3.4898780098719877,
+            "z": 5.5750000000000135,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 7.701222791777072,
+            "z": 2.659999999999999,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 3.7170032842036793,
+        "green": true,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 0,
+        "beam": false,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Recto · Bombea y recoge plata.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        }
+      ],
+      "buffers": []
+    },
+    "straight-boost-gains-distance-on-rival": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0.4482818783650867,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 5.966666666666663,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 1.4833333333333305,
+        "a": 1.4833333333333305,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -1.4833333333333305,
+        "tip": "Recto · Bombea y recoge plata.",
+        "msg": "Impulso · 5",
+        "ttl": 0.45833333333333587,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -0.4883333333333342,
+        "score": "9 m · rápido · bien · Plata 0 · 2.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.5920634920634917,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "plata",
+        "lastLabel": "plata"
+      },
+      "mine": {
+        "z": 8.965637567301734,
+        "speed": 7.953925118115593,
+        "load": 0,
+        "turbo": 1.5566666666666698,
+        "damage": 0,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          0,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 3.8309815441651707,
+            "z": 9.337500000000002,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 8.143169543267641,
+            "z": 6.315000000000022,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 8.965637567301734,
+        "green": false,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 0,
+        "beam": false,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Recto · Bombea y recoge plata.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        }
+      ],
+      "buffers": []
+    },
+    "plata-increases-carried-load": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0.623953640173047,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 5,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 1.9166666666666623,
+        "a": 1.9166666666666623,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": -1,
+        "coins": 0,
+        "inv": -1.9166666666666623,
+        "tip": "Izquierda · Palanca a tiempo.",
+        "msg": "Plata +1 · Más peso",
+        "ttl": 1.1916666666666669,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -0.9216666666666661,
+        "score": "12 m · rápido · bien · Plata 1 · 1.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.5,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "plata"
+      },
+      "mine": {
+        "z": 12.47907280346094,
+        "speed": 8.181571672206482,
+        "load": 1,
+        "turbo": 1.123333333333338,
+        "damage": 0,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          0,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 3.719953520362586,
+            "z": 11.612499999999965,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 8.230842511773806,
+            "z": 8.525000000000043,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 12.47907280346094,
+        "green": false,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 0,
+        "beam": false,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Izquierda · Palanca a tiempo.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        }
+      ],
+      "buffers": []
+    },
+    "sign-before-junction-0": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1.1980313264687756,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 1.9666666666666772,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 3.3666666666666574,
+        "a": 3.3666666666666574,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -3.3666666666666574,
+        "tip": "Izquierda · Palanca a tiempo.",
+        "msg": "Plata +1 · Más peso",
+        "ttl": -0.25833333333333136,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -2.3716666666666613,
+        "score": "24 m · rápido · bien · Plata 1 · 1.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.2111111111111121,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "izquierda",
+        "lastLabel": "izquierda"
+      },
+      "mine": {
+        "z": 23.960626529375514,
+        "speed": 6.77075939160748,
+        "load": 1,
+        "turbo": 0,
+        "damage": 0,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          0,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 2.4095176185936333,
+            "z": 19.22499999999984,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 7.372703835693012,
+            "z": 15.920000000000117,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 23.960626529375514,
+        "green": true,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 0,
+        "beam": false,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Izquierda · Palanca a tiempo.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        }
+      ],
+      "buffers": []
+    },
+    "late-sparks-at-junction-0": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1.2008423821343919,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 1.9666666666666772,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 3.3749999999999907,
+        "a": 3.3749999999999907,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": true,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -3.3749999999999907,
+        "tip": "Curva · Frena antes del giro.",
+        "msg": "Faltó la palanca · Chispas",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": 0.32,
+        "score": "24 m · lento · bien · Plata 1 · 1.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.2111111111111121,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "izquierda"
+      },
+      "mine": {
+        "z": 24.01684764268784,
+        "speed": 2.2,
+        "load": 1,
+        "turbo": 0,
+        "damage": 0,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          2,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 2.4050799328083854,
+            "z": 19.26874999999984,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 7.365061011724361,
+            "z": 15.962500000000118,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 24.01684764268784,
+        "green": true,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 0,
+        "beam": false,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Curva · Frena antes del giro.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        },
+        {
+          "value": 33,
+          "time": 4.5915192743764175,
+          "at": 7027.699999999255
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 7029.5
+        }
+      ]
+    },
+    "boosted-curve-derails-and-breaks-wheel": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1.701081297802784,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 1.9666666666666772,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 5.175000000000047,
+        "a": 5.175000000000047,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -5.175000000000047,
+        "tip": "Suelta plata a la izquierda.",
+        "msg": "Curva rápida · Descarriló · Rueda rota",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -0.11333333333333347,
+        "score": "34 m · lento · roto · Plata 1 · 1.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.2111111111111121,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "izquierda"
+      },
+      "mine": {
+        "z": 34.02162595605568,
+        "speed": 2,
+        "load": 1,
+        "turbo": 1.9316666666666684,
+        "damage": 1,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          2,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 3.4375739074355485,
+            "z": 28.718749999999687,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 6.678330185624796,
+            "z": 25.142500000000208,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 34.02162595605568,
+        "green": true,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 1,
+        "beam": false,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Suelta plata a la izquierda.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        },
+        {
+          "value": 33,
+          "time": 4.5915192743764175,
+          "at": 7027.699999999255
+        },
+        {
+          "value": 168,
+          "time": 4.6167687074829935,
+          "at": 7315.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 4.686428571428571,
+          "at": 7382.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.137675736961452,
+          "at": 8831.89999999851
+        },
+        {
+          "value": 168,
+          "time": 6.216043083900227,
+          "at": 8915.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.297312925170068,
+          "at": 8998.89999999851
+        },
+        {
+          "value": 33,
+          "time": 7.081859410430839,
+          "at": 9515.60000000149
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 7029.5
+        },
+        {
+          "duration": 0.19,
+          "at": 9516.60000000149
+        }
+      ]
+    },
+    "roto-wheels-no-steering-start": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1.701081297802784,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 1.9666666666666772,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 5.175000000000047,
+        "a": 5.175000000000047,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -5.175000000000047,
+        "tip": "Suelta plata a la izquierda.",
+        "msg": "Curva rápida · Descarriló · Rueda rota",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -0.11333333333333347,
+        "score": "34 m · lento · roto · Plata 1 · 1.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.2111111111111121,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "izquierda"
+      },
+      "mine": {
+        "z": 34.02162595605568,
+        "speed": 2,
+        "load": 1,
+        "turbo": 1.9316666666666684,
+        "damage": 1,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          2,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 3.4375739074355485,
+            "z": 28.718749999999687,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 6.678330185624796,
+            "z": 25.142500000000208,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 34.02162595605568,
+        "green": true,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 1,
+        "beam": false,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Suelta plata a la izquierda.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        },
+        {
+          "value": 33,
+          "time": 4.5915192743764175,
+          "at": 7027.699999999255
+        },
+        {
+          "value": 168,
+          "time": 4.6167687074829935,
+          "at": 7315.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 4.686428571428571,
+          "at": 7382.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.137675736961452,
+          "at": 8831.89999999851
+        },
+        {
+          "value": 168,
+          "time": 6.216043083900227,
+          "at": 8915.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.297312925170068,
+          "at": 8998.89999999851
+        },
+        {
+          "value": 33,
+          "time": 7.081859410430839,
+          "at": 9515.60000000149
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 7029.5
+        },
+        {
+          "duration": 0.19,
+          "at": 9516.60000000149
+        }
+      ]
+    },
+    "broken-wheel-wobbles-without-input": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1.7498220245364313,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 1.9941964410306148,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 5.483333333333396,
+        "a": 5.483333333333396,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -5.483333333333396,
+        "tip": "Suelta plata a la izquierda.",
+        "msg": "Curva rápida · Descarriló · Rueda rota",
+        "ttl": 0.9416666666666678,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -0.4216666666666673,
+        "score": "35 m · bien · roto · Plata 1 · 1.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.21373299438386806,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "izquierda"
+      },
+      "mine": {
+        "z": 34.99644049072863,
+        "speed": 4.10245582276412,
+        "load": 1,
+        "turbo": 1.6233333333333362,
+        "damage": 1,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          2,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 3.6730834115208557,
+            "z": 30.33749999999966,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 6.8510479311130155,
+            "z": 26.715000000000224,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 34.99644049072863,
+        "green": true,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 1,
+        "beam": false,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Suelta plata a la izquierda.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        },
+        {
+          "value": 33,
+          "time": 4.5915192743764175,
+          "at": 7027.699999999255
+        },
+        {
+          "value": 168,
+          "time": 4.6167687074829935,
+          "at": 7315.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 4.686428571428571,
+          "at": 7382.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.137675736961452,
+          "at": 8831.89999999851
+        },
+        {
+          "value": 168,
+          "time": 6.216043083900227,
+          "at": 8915.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.297312925170068,
+          "at": 8998.89999999851
+        },
+        {
+          "value": 33,
+          "time": 7.081859410430839,
+          "at": 9515.60000000149
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 7029.5
+        },
+        {
+          "duration": 0.19,
+          "at": 9516.60000000149
+        }
+      ]
+    },
+    "actual-ramp-jump-input-and-speed": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2.1296322286767078,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 1.8866063523202725,
+        "y": 0,
+        "v": 8,
+        "vx": 0,
+        "t": 6.733333333333458,
+        "a": 6.733333333333458,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": true,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -6.733333333333458,
+        "tip": "Salta el riel con velocidad bien.",
+        "msg": "Impulso · 5",
+        "ttl": 1.1916666666666669,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": 0.23666666666666647,
+        "score": "43 m · rápido · roto · Plata 0 · 1.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.20348631926859734,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "izquierda"
+      },
+      "mine": {
+        "z": 42.59264457353415,
+        "speed": 7.263196273652344,
+        "load": 0,
+        "turbo": 2.0333333333333408,
+        "damage": 1,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          2,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 3.279232618459698,
+            "z": 36.89999999999995,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 7.903924965977608,
+            "z": 33.090000000000195,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 42.59264457353415,
+        "green": false,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 1,
+        "beam": false,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Salta el riel con velocidad bien.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        },
+        {
+          "value": 33,
+          "time": 4.5915192743764175,
+          "at": 7027.699999999255
+        },
+        {
+          "value": 168,
+          "time": 4.6167687074829935,
+          "at": 7315.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 4.686428571428571,
+          "at": 7382.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.137675736961452,
+          "at": 8831.89999999851
+        },
+        {
+          "value": 168,
+          "time": 6.216043083900227,
+          "at": 8915.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.297312925170068,
+          "at": 8998.89999999851
+        },
+        {
+          "value": 33,
+          "time": 7.081859410430839,
+          "at": 9515.60000000149
+        },
+        {
+          "value": 644,
+          "time": 8.567063492063493,
+          "at": 11265.5
+        },
+        {
+          "value": 168,
+          "time": 8.915362811791383,
+          "at": 11615.199999999255
+        },
+        {
+          "value": 168,
+          "time": 9.016950113378686,
+          "at": 11715.199999999255
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.09531746031746,
+          "at": 11795.300000000745
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 7029.5
+        },
+        {
+          "duration": 0.19,
+          "at": 9516.60000000149
+        }
+      ]
+    },
+    "too-fast-ramp-overshoots-into-wall": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2.252931684767316,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 1.982964512898683,
+        "y": 1.5374999999999974,
+        "v": 1.1666666666666612,
+        "vx": 0,
+        "t": 7.075000000000141,
+        "a": 7.075000000000141,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -7.075000000000141,
+        "tip": "¡Agáchate! Mantén Acción bajo el tronco.",
+        "msg": "Muro · Rápido · Rueda rota",
+        "ttl": 1.2333333333333334,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -0.10500000000000013,
+        "score": "45 m · lento · roto · Plata 0 · 1.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.21266328694273168,
+          "v": 0.5555134722928318
+        },
+        "nearLabel": "",
+        "lastLabel": "izquierda"
+      },
+      "mine": {
+        "z": 45.058633695346316,
+        "speed": 2.20637568,
+        "load": 0,
+        "turbo": 1.6916666666666753,
+        "damage": 2,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          2,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 2.9148549363265572,
+            "z": 38.693750000000065,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 8.107946111977727,
+            "z": 34.83250000000007,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 45.058633695346316,
+        "green": false,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 2,
+        "beam": false,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "¡Agáchate! Mantén Acción bajo el tronco.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        },
+        {
+          "value": 33,
+          "time": 4.5915192743764175,
+          "at": 7027.699999999255
+        },
+        {
+          "value": 168,
+          "time": 4.6167687074829935,
+          "at": 7315.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 4.686428571428571,
+          "at": 7382.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.137675736961452,
+          "at": 8831.89999999851
+        },
+        {
+          "value": 168,
+          "time": 6.216043083900227,
+          "at": 8915.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.297312925170068,
+          "at": 8998.89999999851
+        },
+        {
+          "value": 33,
+          "time": 7.081859410430839,
+          "at": 9515.60000000149
+        },
+        {
+          "value": 644,
+          "time": 8.567063492063493,
+          "at": 11265.5
+        },
+        {
+          "value": 168,
+          "time": 8.915362811791383,
+          "at": 11615.199999999255
+        },
+        {
+          "value": 168,
+          "time": 9.016950113378686,
+          "at": 11715.199999999255
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.09531746031746,
+          "at": 11795.300000000745
+        },
+        {
+          "value": 33,
+          "time": 9.75215419501134,
+          "at": 12182.10000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 9.635181405895691,
+          "at": 12331.89999999851
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 7029.5
+        },
+        {
+          "duration": 0.19,
+          "at": 9516.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 12182.800000000745
+        }
+      ]
+    },
+    "agachate-spoken-before-low-beam": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2.416631428558883,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 1.7635670163171893,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 7.750000000000175,
+        "a": 7.750000000000175,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -7.750000000000175,
+        "tip": "¡Agáchate! Mantén Acción bajo el tronco.",
+        "msg": "Impulso · 5",
+        "ttl": 1.0083333333333342,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": 0.06999999999999984,
+        "score": "48 m · bien · roto · Plata 0 · 1.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.19176828726830375,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "izquierda"
+      },
+      "mine": {
+        "z": 48.33262857117766,
+        "speed": 6.412093898211086,
+        "load": 0,
+        "turbo": 2.258333333333334,
+        "damage": 2,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          2,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 2.3691623376745796,
+            "z": 42.237500000000296,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 8.19585587938601,
+            "z": 38.274999999999814,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 48.33262857117766,
+        "green": true,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 2,
+        "beam": true,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "¡Agáchate! Mantén Acción bajo el tronco.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "at": 13300.300000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        },
+        {
+          "value": 33,
+          "time": 4.5915192743764175,
+          "at": 7027.699999999255
+        },
+        {
+          "value": 168,
+          "time": 4.6167687074829935,
+          "at": 7315.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 4.686428571428571,
+          "at": 7382.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.137675736961452,
+          "at": 8831.89999999851
+        },
+        {
+          "value": 168,
+          "time": 6.216043083900227,
+          "at": 8915.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.297312925170068,
+          "at": 8998.89999999851
+        },
+        {
+          "value": 33,
+          "time": 7.081859410430839,
+          "at": 9515.60000000149
+        },
+        {
+          "value": 644,
+          "time": 8.567063492063493,
+          "at": 11265.5
+        },
+        {
+          "value": 168,
+          "time": 8.915362811791383,
+          "at": 11615.199999999255
+        },
+        {
+          "value": 168,
+          "time": 9.016950113378686,
+          "at": 11715.199999999255
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.09531746031746,
+          "at": 11795.300000000745
+        },
+        {
+          "value": 33,
+          "time": 9.75215419501134,
+          "at": 12182.10000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 9.635181405895691,
+          "at": 12331.89999999851
+        },
+        {
+          "value": 168,
+          "time": 10.146020408163265,
+          "at": 12848.5
+        },
+        {
+          "value": 168,
+          "time": 10.235997732426304,
+          "at": 12934.10000000149
+        },
+        {
+          "value": 168,
+          "time": 10.317267573696146,
+          "at": 13015.10000000149
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 7029.5
+        },
+        {
+          "duration": 0.19,
+          "at": 9516.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 12182.800000000745
+        }
+      ]
+    },
+    "beam-hits-upright-cart": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2.70425873150902,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 1.8602993986997258,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 8.583333333333487,
+        "a": 8.583333333333487,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -8.583333333333487,
+        "tip": "Verde · Atajo a la derecha.",
+        "msg": "Tronco · Agáchate · Rueda rota",
+        "ttl": 1.225,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -0.7633333333333333,
+        "score": "54 m · lento · roto · Plata 0 · 1.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.2009808951142596,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "izquierda"
+      },
+      "mine": {
+        "z": 54.0851746301804,
+        "speed": 2.2846988655881484,
+        "load": 0,
+        "turbo": 1.4250000000000038,
+        "damage": 3,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          2,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 2.5427437604759056,
+            "z": 46.61250000000058,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 7.722676261615894,
+            "z": 42.5249999999995,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 54.0851746301804,
+        "green": true,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 3,
+        "beam": true,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Verde · Atajo a la derecha.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "at": 13300.300000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        },
+        {
+          "value": 33,
+          "time": 4.5915192743764175,
+          "at": 7027.699999999255
+        },
+        {
+          "value": 168,
+          "time": 4.6167687074829935,
+          "at": 7315.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 4.686428571428571,
+          "at": 7382.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.137675736961452,
+          "at": 8831.89999999851
+        },
+        {
+          "value": 168,
+          "time": 6.216043083900227,
+          "at": 8915.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.297312925170068,
+          "at": 8998.89999999851
+        },
+        {
+          "value": 33,
+          "time": 7.081859410430839,
+          "at": 9515.60000000149
+        },
+        {
+          "value": 644,
+          "time": 8.567063492063493,
+          "at": 11265.5
+        },
+        {
+          "value": 168,
+          "time": 8.915362811791383,
+          "at": 11615.199999999255
+        },
+        {
+          "value": 168,
+          "time": 9.016950113378686,
+          "at": 11715.199999999255
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.09531746031746,
+          "at": 11795.300000000745
+        },
+        {
+          "value": 33,
+          "time": 9.75215419501134,
+          "at": 12182.10000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 9.635181405895691,
+          "at": 12331.89999999851
+        },
+        {
+          "value": 168,
+          "time": 10.146020408163265,
+          "at": 12848.5
+        },
+        {
+          "value": 168,
+          "time": 10.235997732426304,
+          "at": 12934.10000000149
+        },
+        {
+          "value": 168,
+          "time": 10.317267573696146,
+          "at": 13015.10000000149
+        },
+        {
+          "value": 33,
+          "time": 11.862267573696146,
+          "at": 14298.60000000149
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 7029.5
+        },
+        {
+          "duration": 0.19,
+          "at": 9516.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 12182.800000000745
+        },
+        {
+          "duration": 0.19,
+          "at": 14299.199999999255
+        }
+      ]
+    },
+    "red-signal-stops-cart-before-shortcut": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3.1395,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 7.988121267750195,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 11.083333333333345,
+        "a": 11.083333333333345,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": true,
+        "axis": 0,
+        "coins": 0,
+        "inv": -11.083333333333345,
+        "tip": "Rojo · Frena y espera a la derecha.",
+        "msg": "Tronco · Agáchate · Rueda rota",
+        "ttl": -1.2749999999999961,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -0.4800000000000008,
+        "score": "63 m · lento · roto · Plata 0 · 1.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.784582977880971,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "derecha",
+        "lastLabel": "derecha"
+      },
+      "mine": {
+        "z": 62.79,
+        "speed": 0,
+        "load": 0,
+        "turbo": 0,
+        "damage": 3,
+        "guard": false,
+        "guardX": 8,
+        "pursuer": -10,
+        "repair": 0,
+        "waiting": true,
+        "rail": 1,
+        "switches": [
+          2,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 3.2310423099159378,
+            "z": 59.73750000000143,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 6.844265560017347,
+            "z": 55.27499999999856,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 62.79,
+        "green": false,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 3,
+        "beam": true,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Rojo · Frena y espera a la derecha.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "at": 13300.300000000745
+        },
+        {
+          "text": "rojo",
+          "language": "es-ES",
+          "at": 16136.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        },
+        {
+          "value": 33,
+          "time": 4.5915192743764175,
+          "at": 7027.699999999255
+        },
+        {
+          "value": 168,
+          "time": 4.6167687074829935,
+          "at": 7315.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 4.686428571428571,
+          "at": 7382.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.137675736961452,
+          "at": 8831.89999999851
+        },
+        {
+          "value": 168,
+          "time": 6.216043083900227,
+          "at": 8915.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.297312925170068,
+          "at": 8998.89999999851
+        },
+        {
+          "value": 33,
+          "time": 7.081859410430839,
+          "at": 9515.60000000149
+        },
+        {
+          "value": 644,
+          "time": 8.567063492063493,
+          "at": 11265.5
+        },
+        {
+          "value": 168,
+          "time": 8.915362811791383,
+          "at": 11615.199999999255
+        },
+        {
+          "value": 168,
+          "time": 9.016950113378686,
+          "at": 11715.199999999255
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.09531746031746,
+          "at": 11795.300000000745
+        },
+        {
+          "value": 33,
+          "time": 9.75215419501134,
+          "at": 12182.10000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 9.635181405895691,
+          "at": 12331.89999999851
+        },
+        {
+          "value": 168,
+          "time": 10.146020408163265,
+          "at": 12848.5
+        },
+        {
+          "value": 168,
+          "time": 10.235997732426304,
+          "at": 12934.10000000149
+        },
+        {
+          "value": 168,
+          "time": 10.317267573696146,
+          "at": 13015.10000000149
+        },
+        {
+          "value": 33,
+          "time": 11.862267573696146,
+          "at": 14298.60000000149
+        },
+        {
+          "value": 644,
+          "time": 13.315544217687075,
+          "at": 16021.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 14.377857142857144,
+          "at": 17081.89999999851
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 7029.5
+        },
+        {
+          "duration": 0.19,
+          "at": 9516.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 12182.800000000745
+        },
+        {
+          "duration": 0.19,
+          "at": 14299.199999999255
+        }
+      ]
+    },
+    "running-red-spawns-guard-and-loses-shortcut": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3.2062562390476343,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 8.385803692626961,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 11.8583333333333,
+        "a": 11.8583333333333,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -11.8583333333333,
+        "tip": "Derecha · Palanca del segundo cruce.",
+        "msg": "Rojo · Atajo cerrado · Guardia",
+        "ttl": 1.2166666666666668,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -1.2549999999999983,
+        "score": "64 m · lento · roto · Plata 0 · 1.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.8224574945359011,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "derecha",
+        "lastLabel": "derecha"
+      },
+      "mine": {
+        "z": 64.12512478095269,
+        "speed": 3.1462912608688964,
+        "load": 0,
+        "turbo": 0,
+        "damage": 3,
+        "guard": true,
+        "guardX": 8.208748764502909,
+        "pursuer": 59.89508996638822,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          2,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 2.477915486271617,
+            "z": 63.8062500000017,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 7.49852241759486,
+            "z": 59.22749999999827,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 64.12512478095269,
+        "green": false,
+        "down": false,
+        "end": 100,
+        "shortcut": false,
+        "detour": false,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 3,
+        "beam": true,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Derecha · Palanca del segundo cruce.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "at": 13300.300000000745
+        },
+        {
+          "text": "rojo",
+          "language": "es-ES",
+          "at": 16136.10000000149
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        },
+        {
+          "value": 33,
+          "time": 4.5915192743764175,
+          "at": 7027.699999999255
+        },
+        {
+          "value": 168,
+          "time": 4.6167687074829935,
+          "at": 7315.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 4.686428571428571,
+          "at": 7382.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.137675736961452,
+          "at": 8831.89999999851
+        },
+        {
+          "value": 168,
+          "time": 6.216043083900227,
+          "at": 8915.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.297312925170068,
+          "at": 8998.89999999851
+        },
+        {
+          "value": 33,
+          "time": 7.081859410430839,
+          "at": 9515.60000000149
+        },
+        {
+          "value": 644,
+          "time": 8.567063492063493,
+          "at": 11265.5
+        },
+        {
+          "value": 168,
+          "time": 8.915362811791383,
+          "at": 11615.199999999255
+        },
+        {
+          "value": 168,
+          "time": 9.016950113378686,
+          "at": 11715.199999999255
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.09531746031746,
+          "at": 11795.300000000745
+        },
+        {
+          "value": 33,
+          "time": 9.75215419501134,
+          "at": 12182.10000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 9.635181405895691,
+          "at": 12331.89999999851
+        },
+        {
+          "value": 168,
+          "time": 10.146020408163265,
+          "at": 12848.5
+        },
+        {
+          "value": 168,
+          "time": 10.235997732426304,
+          "at": 12934.10000000149
+        },
+        {
+          "value": 168,
+          "time": 10.317267573696146,
+          "at": 13015.10000000149
+        },
+        {
+          "value": 33,
+          "time": 11.862267573696146,
+          "at": 14298.60000000149
+        },
+        {
+          "value": 644,
+          "time": 13.315544217687075,
+          "at": 16021.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 14.377857142857144,
+          "at": 17081.89999999851
+        },
+        {
+          "value": 33,
+          "time": 16.070884353741498,
+          "at": 18516.10000000149
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 7029.5
+        },
+        {
+          "duration": 0.19,
+          "at": 9516.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 12182.800000000745
+        },
+        {
+          "duration": 0.19,
+          "at": 14299.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 18516.300000000745
+        }
+      ]
+    },
+    "mas-plata-branch-adds-ten-meters-and-three-silver": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3.32682657622374,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 2.757976037916117,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 14.208333333333167,
+        "a": 14.208333333333167,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -14.208333333333167,
+        "tip": "Izquierda · Repara las ruedas.",
+        "msg": "Más plata · +3 plata y +10 m",
+        "ttl": 1.2083333333333335,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -3.60499999999999,
+        "score": "73 m · bien · roto · Plata 3 · 2.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.2864739083729635,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "más plata"
+      },
+      "mine": {
+        "z": 73.19018467692227,
+        "speed": 3.9736371068713345,
+        "load": 3,
+        "turbo": 0,
+        "damage": 3,
+        "guard": true,
+        "guardX": 5.287238974217386,
+        "pursuer": 75.68708996638749,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          2,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 3.513704764493891,
+            "z": 76.1437500000025,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 7.709996859744214,
+            "z": 71.2124999999986,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 73,
+        "green": false,
+        "down": false,
+        "end": 110,
+        "shortcut": false,
+        "detour": true,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 3,
+        "beam": true,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Izquierda · Repara las ruedas.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "at": 13300.300000000745
+        },
+        {
+          "text": "rojo",
+          "language": "es-ES",
+          "at": 16136.10000000149
+        },
+        {
+          "text": "Más plata a la izquierda · Salida a la derecha.",
+          "language": "es-ES",
+          "at": 19998.60000000149
+        },
+        {
+          "text": "más plata",
+          "language": "es-ES",
+          "at": 20236.89999999851
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        },
+        {
+          "value": 33,
+          "time": 4.5915192743764175,
+          "at": 7027.699999999255
+        },
+        {
+          "value": 168,
+          "time": 4.6167687074829935,
+          "at": 7315.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 4.686428571428571,
+          "at": 7382.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.137675736961452,
+          "at": 8831.89999999851
+        },
+        {
+          "value": 168,
+          "time": 6.216043083900227,
+          "at": 8915.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.297312925170068,
+          "at": 8998.89999999851
+        },
+        {
+          "value": 33,
+          "time": 7.081859410430839,
+          "at": 9515.60000000149
+        },
+        {
+          "value": 644,
+          "time": 8.567063492063493,
+          "at": 11265.5
+        },
+        {
+          "value": 168,
+          "time": 8.915362811791383,
+          "at": 11615.199999999255
+        },
+        {
+          "value": 168,
+          "time": 9.016950113378686,
+          "at": 11715.199999999255
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.09531746031746,
+          "at": 11795.300000000745
+        },
+        {
+          "value": 33,
+          "time": 9.75215419501134,
+          "at": 12182.10000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 9.635181405895691,
+          "at": 12331.89999999851
+        },
+        {
+          "value": 168,
+          "time": 10.146020408163265,
+          "at": 12848.5
+        },
+        {
+          "value": 168,
+          "time": 10.235997732426304,
+          "at": 12934.10000000149
+        },
+        {
+          "value": 168,
+          "time": 10.317267573696146,
+          "at": 13015.10000000149
+        },
+        {
+          "value": 33,
+          "time": 11.862267573696146,
+          "at": 14298.60000000149
+        },
+        {
+          "value": 644,
+          "time": 13.315544217687075,
+          "at": 16021.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 14.377857142857144,
+          "at": 17081.89999999851
+        },
+        {
+          "value": 33,
+          "time": 16.070884353741498,
+          "at": 18516.10000000149
+        },
+        {
+          "value": 546,
+          "time": 18.717086167800453,
+          "at": 21432.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 18.717086167800453,
+          "at": 21432.199999999255
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 7029.5
+        },
+        {
+          "duration": 0.19,
+          "at": 9516.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 12182.800000000745
+        },
+        {
+          "duration": 0.19,
+          "at": 14299.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 18516.300000000745
+        }
+      ]
+    },
+    "last-frame": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3.3461216500443767,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": true,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 26,
+        "seed": 1,
+        "wall": false,
+        "cart": true,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.056666666666666664,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "aire"
+      },
+      "state": {
+        "x": 2.7273818987268426,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 14.316666666666494,
+        "a": 14.316666666666494,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -14.316666666666494,
+        "tip": "Izquierda · Repara las ruedas.",
+        "msg": "Más plata · +3 plata y +10 m",
+        "ttl": 1.1000000000000005,
+        "done": false,
+        "camera": 5,
+        "sky": "#372b45",
+        "ground": "#563c39",
+        "strike": -3.713333333333323,
+        "score": "74 m · bien · roto · Plata 3 · 2.º",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.2835601808311279,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "más plata"
+      },
+      "mine": {
+        "z": 73.61467630097629,
+        "speed": 3.872576573605513,
+        "load": 3,
+        "turbo": 0,
+        "damage": 3,
+        "guard": true,
+        "guardX": 5.135572307550719,
+        "pursuer": 76.41508996638746,
+        "repair": 0,
+        "waiting": false,
+        "rail": 1,
+        "switches": [
+          2,
+          0
+        ],
+        "rivals": [
+          {
+            "x": 3.5858282825352066,
+            "z": 76.71250000000254,
+            "base": 5.25,
+            "yielding": true,
+            "reply": 0,
+            "block": 0
+          },
+          {
+            "x": 7.616130621871646,
+            "z": 71.76499999999865,
+            "base": 5.1,
+            "yielding": false,
+            "reply": 0,
+            "block": 0
+          }
+        ],
+        "position": 73,
+        "green": false,
+        "down": false,
+        "end": 110,
+        "shortcut": false,
+        "detour": true,
+        "pit": false,
+        "lastPlace": 0,
+        "payout": 0,
+        "permitted": 0,
+        "hits": 3,
+        "beam": true,
+        "finishCurve": false,
+        "fall": 0
+      },
+      "prompt": "Izquierda · Repara las ruedas.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Recto · Bombea y recoge plata.",
+          "language": "es-ES",
+          "at": 2909.39999999851
+        },
+        {
+          "text": "plata",
+          "language": "es-ES",
+          "at": 4053
+        },
+        {
+          "text": "¡Agáchate!",
+          "language": "es-ES",
+          "at": 13300.300000000745
+        },
+        {
+          "text": "rojo",
+          "language": "es-ES",
+          "at": 16136.10000000149
+        },
+        {
+          "text": "Más plata a la izquierda · Salida a la derecha.",
+          "language": "es-ES",
+          "at": 19998.60000000149
+        },
+        {
+          "text": "más plata",
+          "language": "es-ES",
+          "at": 20236.89999999851
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.8057936507936508,
+          "at": 3508.800000000745
+        },
+        {
+          "value": 168,
+          "time": 0.8870634920634921,
+          "at": 3582.5
+        },
+        {
+          "value": 168,
+          "time": 0.9857482993197278,
+          "at": 3687.300000000745
+        },
+        {
+          "value": 546,
+          "time": 2.4166780045351475,
+          "at": 5115.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 2.4166780045351475,
+          "at": 5116
+        },
+        {
+          "value": 728,
+          "time": 3.4876984126984127,
+          "at": 6182.39999999851
+        },
+        {
+          "value": 644,
+          "time": 3.6357256235827666,
+          "at": 6332.39999999851
+        },
+        {
+          "value": 33,
+          "time": 4.5915192743764175,
+          "at": 7027.699999999255
+        },
+        {
+          "value": 168,
+          "time": 4.6167687074829935,
+          "at": 7315.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 4.686428571428571,
+          "at": 7382.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.137675736961452,
+          "at": 8831.89999999851
+        },
+        {
+          "value": 168,
+          "time": 6.216043083900227,
+          "at": 8915.60000000149
+        },
+        {
+          "value": 168,
+          "time": 6.297312925170068,
+          "at": 8998.89999999851
+        },
+        {
+          "value": 33,
+          "time": 7.081859410430839,
+          "at": 9515.60000000149
+        },
+        {
+          "value": 644,
+          "time": 8.567063492063493,
+          "at": 11265.5
+        },
+        {
+          "value": 168,
+          "time": 8.915362811791383,
+          "at": 11615.199999999255
+        },
+        {
+          "value": 168,
+          "time": 9.016950113378686,
+          "at": 11715.199999999255
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.09531746031746,
+          "at": 11795.300000000745
+        },
+        {
+          "value": 33,
+          "time": 9.75215419501134,
+          "at": 12182.10000000149
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 9.635181405895691,
+          "at": 12331.89999999851
+        },
+        {
+          "value": 168,
+          "time": 10.146020408163265,
+          "at": 12848.5
+        },
+        {
+          "value": 168,
+          "time": 10.235997732426304,
+          "at": 12934.10000000149
+        },
+        {
+          "value": 168,
+          "time": 10.317267573696146,
+          "at": 13015.10000000149
+        },
+        {
+          "value": 33,
+          "time": 11.862267573696146,
+          "at": 14298.60000000149
+        },
+        {
+          "value": 644,
+          "time": 13.315544217687075,
+          "at": 16021.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 14.377857142857144,
+          "at": 17081.89999999851
+        },
+        {
+          "value": 33,
+          "time": 16.070884353741498,
+          "at": 18516.10000000149
+        },
+        {
+          "value": 546,
+          "time": 18.717086167800453,
+          "at": 21432.10000000149
+        },
+        {
+          "value": 1204,
+          "time": 18.717086167800453,
+          "at": 21432.199999999255
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 7029.5
+        },
+        {
+          "duration": 0.19,
+          "at": 9516.60000000149
+        },
+        {
+          "duration": 0.19,
+          "at": 12182.800000000745
+        },
+        {
+          "duration": 0.19,
+          "at": 14299.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 18516.300000000745
+        }
+      ]
+    }
+  },
+  "errors": []
+}

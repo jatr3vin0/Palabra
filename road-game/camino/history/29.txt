@@ -1,0 +1,10 @@
+P|Added a sinking warning and downstream impact to the timed leaf cycle.
+P|The water only pulled left. Opposing currents now show speed arrows and a downstream rock.
+P|The fish moved only vertically. It now follows an arc with advance splash and spoken warning.
+P|The raft spun on oversteer but lacked visible poles. Added directional poling and an island choice.
+C|Standing upwind shields the drifting firefly under the wind arrow.
+P|Out-of-order letters were discarded. They are now retained with a broken combo.
+P|The falls had one exit. Added a committed treasure pool with a fish versus the safe passage.
+P|Added load labels and corrected the fruit jump at lower frame rates.
+P|The rain accelerated leaves without warning. Added a three-second storm cue and rising water drift.
+C|Holding the light in place while jumping fish secures the final lamp.

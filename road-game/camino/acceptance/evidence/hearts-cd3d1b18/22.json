@@ -1,0 +1,76 @@
+{
+  "game": 22,
+  "build": "cd3d1b18c967fb7f23e0c8b86f530494cd3006cd69aeed31cc4fe84f3b0f4db3",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "room": 1,
+        "x": 1,
+        "y": 0.2,
+        "tip": "Mantén Acción para cargar. Salta hacia alto.",
+        "msg": "¡Estalactita! · Reduce la carga"
+      }
+    },
+    "actions": 866
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "room": 1,
+        "x": 1,
+        "y": 0.2,
+        "tip": "Mantén Acción para cargar. Salta hacia alto.",
+        "msg": "¡Estalactita! · Reduce la carga"
+      }
+    },
+    "actions": 866
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "room": 1,
+        "x": 1,
+        "y": 0.2,
+        "tip": "Mantén Acción para cargar. Salta hacia alto.",
+        "msg": "¡Estalactita! · Reduce la carga"
+      }
+    },
+    "actions": 866
+  },
+  "restart": true,
+  "passed": true
+}

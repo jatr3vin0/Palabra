@@ -1,0 +1,11 @@
+{
+  "name": "palabra-road-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "strings": "node build.mjs",
+    "check:strings": "node build.mjs --check-strings",
+    "test": "node build.mjs && node tests/aventura.mjs && node tests/practice.mjs && node tests/trail.mjs && node tests/swamp.mjs && node tests/hedges.mjs && node tests/wall-run.mjs && node tests/valley.mjs && node tests/fog-fair.mjs && node tests/word-fork.mjs && node tests/encounter.mjs && node tests/solvability.mjs"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "game": 32,
+  "build": "c5d257e3e7d9dbaca20ea27653dded7133793bae8bf1b1e59e784492f223b5f8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Corderos",
+        "lives": 4,
+        "frame": 301
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Corderos",
+        "lives": 5,
+        "frame": 1207
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "el siervo",
+        "lives": 7,
+        "frame": 1855
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la reunión",
+        "lives": 9,
+        "frame": 3924
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el vecino",
+        "lives": 11,
+        "frame": 6586
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "resistir",
+        "lives": 13,
+        "frame": 8565
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "el esfuerzo",
+        "lives": 15,
+        "frame": 11852
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "el culto",
+        "lives": 14,
+        "frame": 14463
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "el trueno",
+        "lives": 17,
+        "frame": 17812
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "intentar",
+        "lives": 19,
+        "frame": 19547
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "la lucha",
+        "lives": 21,
+        "frame": 21699
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "negar",
+        "lives": 23,
+        "frame": 23695
+      }
+    ],
+    "lives": 23,
+    "awarded": 24,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

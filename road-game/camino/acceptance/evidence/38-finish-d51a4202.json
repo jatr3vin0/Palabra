@@ -1,0 +1,7834 @@
+{
+  "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+  "route": "finish",
+  "observations": {
+    "agua-carried": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja"
+      },
+      "state": {
+        "x": 1,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 0.14166666666666666,
+        "a": 0.14166666666666666,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -0.14166666666666666,
+        "tip": "Riega un brote.",
+        "msg": "Agua · Llena la jarra",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": 0.31166666666666665,
+        "score": "Agua · Jarra llena",
+        "art": "water",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Riega",
+        "origin": {
+          "u": 0.11904761904761901,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "agua",
+        "lastLabel": "agua"
+      },
+      "garden": {
+        "water": true,
+        "refills": 1,
+        "sprouts": [
+          false,
+          false
+        ],
+        "growth": [
+          0,
+          0
+        ],
+        "climb": 0,
+        "vineDone": false,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 0,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0.19,
+        "inside": false,
+        "beeX": 4.77,
+        "beeSpeed": 0,
+        "beeSeen": 0,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": false,
+        "pollinate": 0,
+        "angle": 0,
+        "rotation": 0,
+        "leftTurns": 0,
+        "rightTurns": 0,
+        "bridgeDenied": 0,
+        "shears": false,
+        "thornOpen": 0,
+        "thornCuts": 0,
+        "regrowths": 0,
+        "thornBlocks": 0,
+        "lamp": 0,
+        "ignitions": 0,
+        "expired": 0,
+        "gateGreen": false,
+        "gateBlocks": 0,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Riega un brote.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        }
+      ],
+      "tones": [],
+      "buffers": []
+    },
+    "vine-grows-after-spending-water": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja"
+      },
+      "state": {
+        "x": 2.733333333333334,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 1.466666666666664,
+        "a": 1.466666666666664,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 2,
+        "inv": -1.466666666666664,
+        "tip": "Mantén Sube y da un paso a la derecha.",
+        "msg": "Riega · Crece la enredadera",
+        "ttl": 0.4916666666666693,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -0.4466666666666674,
+        "score": "Agua · Jarra vacía",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Agua",
+        "origin": {
+          "u": 0.2841269841269842,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "gira",
+        "lastLabel": "gira"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          0.8493333333333329,
+          0
+        ],
+        "climb": 0,
+        "vineDone": false,
+        "leafDone": false,
+        "light": 0,
+        "opened": false,
+        "changes": 1,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.65,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0.19,
+        "inside": false,
+        "beeX": 4.77,
+        "beeSpeed": 0,
+        "beeSeen": 0,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": false,
+        "pollinate": 0,
+        "angle": 0,
+        "rotation": 0,
+        "leftTurns": 0,
+        "rightTurns": 0,
+        "bridgeDenied": 0,
+        "shears": false,
+        "thornOpen": 0,
+        "thornCuts": 0,
+        "regrowths": 0,
+        "thornBlocks": 0,
+        "lamp": 0,
+        "ignitions": 0,
+        "expired": 0,
+        "gateGreen": false,
+        "gateBlocks": 0,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Mantén Sube y da un paso a la derecha.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        }
+      ],
+      "buffers": []
+    },
+    "physical-vine-climb": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja"
+      },
+      "state": {
+        "x": 2.733333333333334,
+        "y": 2.943416666666662,
+        "v": 0,
+        "vx": 0,
+        "t": 2.941666666666659,
+        "a": 2.941666666666659,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": true,
+        "axis": 0,
+        "coins": 2,
+        "inv": -2.941666666666659,
+        "tip": "Mantén Sube y da un paso a la derecha.",
+        "msg": "Riega · Crece la enredadera",
+        "ttl": -0.9833333333333304,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -1.0883333333333323,
+        "score": "Agua · Jarra vacía",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Agua",
+        "origin": {
+          "u": 0.2841269841269842,
+          "v": 0.4980469657375148
+        },
+        "nearLabel": "",
+        "lastLabel": "gira"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 2.943416666666662,
+        "vineDone": false,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0.19,
+        "inside": false,
+        "beeX": 4.77,
+        "beeSpeed": 0,
+        "beeSeen": 0,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": false,
+        "pollinate": 0,
+        "angle": 0,
+        "rotation": 0,
+        "leftTurns": 0,
+        "rightTurns": 0,
+        "bridgeDenied": 0,
+        "shears": false,
+        "thornOpen": 0,
+        "thornCuts": 0,
+        "regrowths": 0,
+        "thornBlocks": 0,
+        "lamp": 0,
+        "ignitions": 0,
+        "expired": 0,
+        "gateGreen": false,
+        "gateBlocks": 0,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Mantén Sube y da un paso a la derecha.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        }
+      ],
+      "buffers": []
+    },
+    "vine-lands-upper-route": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 1,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 3.383333333333324,
+        "a": 0.016666666666666666,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 4,
+        "inv": -3.383333333333324,
+        "tip": "Recoge néctar o descansa en el polen.",
+        "msg": "Enredadera · Terraza alta",
+        "ttl": 1.2333333333333334,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -1.5299999999999974,
+        "score": "Sosiego 19%",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Néctar",
+        "origin": {
+          "u": 0.11904761904761901,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "néctar",
+        "lastLabel": "néctar"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0.18853333333333333,
+        "inside": false,
+        "beeX": 4.731,
+        "beeSpeed": -2.34,
+        "beeSeen": 0,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": false,
+        "pollinate": 0,
+        "angle": 0,
+        "rotation": 0,
+        "leftTurns": 0,
+        "rightTurns": 0,
+        "bridgeDenied": 0,
+        "shears": false,
+        "thornOpen": 0,
+        "thornCuts": 0,
+        "regrowths": 0,
+        "thornBlocks": 0,
+        "lamp": 0,
+        "ignitions": 0,
+        "expired": 0,
+        "gateGreen": false,
+        "gateBlocks": 0,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Recoge néctar o descansa en el polen.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        }
+      ],
+      "buffers": []
+    },
+    "nectar-carried": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 1.233333333333334,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 3.4749999999999903,
+        "a": 0.10833333333333332,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 4,
+        "inv": -3.4749999999999903,
+        "tip": "Lleva la abeja hacia la flor cerrada.",
+        "msg": "Néctar · Guía una abeja",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": 0.31166666666666665,
+        "score": "Sosiego 18%",
+        "art": "honey",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Néctar",
+        "origin": {
+          "u": 0.14126984126984135,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "néctar",
+        "lastLabel": "néctar"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0.18046666666666664,
+        "inside": false,
+        "beeX": 4.5165000000000015,
+        "beeSpeed": -2.34,
+        "beeSeen": 0,
+        "beeHits": 0,
+        "nectar": true,
+        "openByBee": false,
+        "pollinate": 0,
+        "angle": 0,
+        "rotation": 0,
+        "leftTurns": 0,
+        "rightTurns": 0,
+        "bridgeDenied": 0,
+        "shears": false,
+        "thornOpen": 0,
+        "thornCuts": 0,
+        "regrowths": 0,
+        "thornBlocks": 0,
+        "lamp": 0,
+        "ignitions": 0,
+        "expired": 0,
+        "gateGreen": false,
+        "gateBlocks": 0,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Lleva la abeja hacia la flor cerrada.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        }
+      ],
+      "buffers": []
+    },
+    "escort-opens-flower": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 5.89999999999999,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 5.6500000000000705,
+        "a": 2.283333333333328,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 7,
+        "inv": -5.6500000000000705,
+        "tip": "Pisa derecha hasta alinear el puente.",
+        "msg": "Polinizada · La flor queda abierta",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -1.8633333333333295,
+        "score": "Sosiego 20%",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "",
+        "origin": {
+          "u": 0.5857142857142847,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "abierta",
+        "lastLabel": "cerrada"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0.20140000000000255,
+        "inside": false,
+        "beeX": 5.731052010046695,
+        "beeSpeed": 0.5198399690870614,
+        "beeSeen": 107,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": true,
+        "pollinate": 0.3416666666666669,
+        "angle": 0,
+        "rotation": 0,
+        "leftTurns": 0,
+        "rightTurns": 0,
+        "bridgeDenied": 0,
+        "shears": false,
+        "thornOpen": 0,
+        "thornCuts": 0,
+        "regrowths": 0,
+        "thornBlocks": 0,
+        "lamp": 0,
+        "ignitions": 0,
+        "expired": 0,
+        "gateGreen": false,
+        "gateBlocks": 0,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Pisa derecha hasta alinear el puente.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        },
+        {
+          "text": "polen",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6940.89999999851
+        },
+        {
+          "text": "cerrada",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8057.39999999851
+        },
+        {
+          "text": "Se abre",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8639.799999998882
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6872.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.266927437641724,
+          "at": 6873.199999999255
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 546,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 644,
+          "time": 7.037448979591837,
+          "at": 8639.89999999851
+        }
+      ],
+      "buffers": []
+    },
+    "left-turn-misaligns-bridge": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 6.766666666666653,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 6.233333333333433,
+        "a": 2.866666666666659,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 7,
+        "inv": -6.233333333333433,
+        "tip": "Pisa derecha hasta alinear el puente.",
+        "msg": "Gira a la izquierda · Puente desviado",
+        "ttl": 0.9083333333333345,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -2.446666666666661,
+        "score": "Sosiego 15%",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "",
+        "origin": {
+          "u": 0.668253968253967,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "abierta",
+        "lastLabel": "abierta"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0.15006666666666904,
+        "inside": false,
+        "beeX": 4.3660520100467055,
+        "beeSpeed": -2.34,
+        "beeSeen": 107,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": true,
+        "pollinate": 0,
+        "angle": -0.7063004128932118,
+        "rotation": -1,
+        "leftTurns": 1,
+        "rightTurns": 0,
+        "bridgeDenied": 0,
+        "shears": false,
+        "thornOpen": 0,
+        "thornCuts": 0,
+        "regrowths": 0,
+        "thornBlocks": 0,
+        "lamp": 0,
+        "ignitions": 0,
+        "expired": 0,
+        "gateGreen": false,
+        "gateBlocks": 0,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Pisa derecha hasta alinear el puente.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        },
+        {
+          "text": "polen",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6940.89999999851
+        },
+        {
+          "text": "cerrada",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8057.39999999851
+        },
+        {
+          "text": "Se abre",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8639.799999998882
+        },
+        {
+          "text": "Gira a la izquierda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8939.599999999627
+        },
+        {
+          "text": "abierta",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 9174.099999999627
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6872.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.266927437641724,
+          "at": 6873.199999999255
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 546,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 644,
+          "time": 7.037448979591837,
+          "at": 8639.89999999851
+        },
+        {
+          "value": 546,
+          "time": 7.057766439909297,
+          "at": 8656.599999999627
+        }
+      ],
+      "buffers": []
+    },
+    "wrong-alignment-blocks-without-life-loss": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 8.08,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 7.150000000000145,
+        "a": 3.7833333333333226,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 7,
+        "inv": -7.150000000000145,
+        "tip": "Pisa derecha hasta alinear el puente.",
+        "msg": "Puente desviado · Pisa derecha",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -3.3633333333333244,
+        "score": "Sosiego 7%",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "",
+        "origin": {
+          "u": 0.7933333333333332,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "abierta"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0.0694000000000021,
+        "inside": false,
+        "beeX": 3.5958239086770996,
+        "beeSpeed": 0.48,
+        "beeSeen": 107,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": true,
+        "pollinate": 0,
+        "angle": -0.9881336587110956,
+        "rotation": -1,
+        "leftTurns": 1,
+        "rightTurns": 0,
+        "bridgeDenied": 1,
+        "shears": false,
+        "thornOpen": 0,
+        "thornCuts": 0,
+        "regrowths": 0,
+        "thornBlocks": 0,
+        "lamp": 0,
+        "ignitions": 0,
+        "expired": 0,
+        "gateGreen": false,
+        "gateBlocks": 0,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Pisa derecha hasta alinear el puente.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        },
+        {
+          "text": "polen",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6940.89999999851
+        },
+        {
+          "text": "cerrada",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8057.39999999851
+        },
+        {
+          "text": "Se abre",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8639.799999998882
+        },
+        {
+          "text": "Gira a la izquierda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8939.599999999627
+        },
+        {
+          "text": "abierta",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 9174.099999999627
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6872.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.266927437641724,
+          "at": 6873.199999999255
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 546,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 644,
+          "time": 7.037448979591837,
+          "at": 8639.89999999851
+        },
+        {
+          "value": 546,
+          "time": 7.057766439909297,
+          "at": 8656.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.835634920634921,
+          "at": 9436.199999999255
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 168,
+          "time": 8.886337868480727,
+          "at": 10489.699999999255
+        }
+      ],
+      "buffers": []
+    },
+    "right-turn-aligns-and-flower-stays-open": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 7.546666666666669,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 7.91666666666685,
+        "a": 4.550000000000016,
+        "room": 1,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 7,
+        "inv": -7.91666666666685,
+        "tip": "Pisa derecha hasta alinear el puente.",
+        "msg": "Gira a la derecha · Puente alineado",
+        "ttl": 0.6333333333333355,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -4.1299999999999955,
+        "score": "Sosiego 0%",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "",
+        "origin": {
+          "u": 0.7425396825396826,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "abierta"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0.001933333333335333,
+        "inside": false,
+        "beeX": 4.535391019608418,
+        "beeSpeed": 1.5272863905157914,
+        "beeSeen": 107,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": true,
+        "pollinate": 0,
+        "angle": 0.7764960177015133,
+        "rotation": 1,
+        "leftTurns": 1,
+        "rightTurns": 1,
+        "bridgeDenied": 1,
+        "shears": false,
+        "thornOpen": 0,
+        "thornCuts": 0,
+        "regrowths": 0,
+        "thornBlocks": 0,
+        "lamp": 0,
+        "ignitions": 0,
+        "expired": 0,
+        "gateGreen": false,
+        "gateBlocks": 0,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Pisa derecha hasta alinear el puente.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        },
+        {
+          "text": "polen",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6940.89999999851
+        },
+        {
+          "text": "cerrada",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8057.39999999851
+        },
+        {
+          "text": "Se abre",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8639.799999998882
+        },
+        {
+          "text": "Gira a la izquierda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8939.599999999627
+        },
+        {
+          "text": "abierta",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 9174.099999999627
+        },
+        {
+          "text": "Gira a la derecha",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10673.099999999627
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6872.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.266927437641724,
+          "at": 6873.199999999255
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 546,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 644,
+          "time": 7.037448979591837,
+          "at": 8639.89999999851
+        },
+        {
+          "value": 546,
+          "time": 7.057766439909297,
+          "at": 8656.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.835634920634921,
+          "at": 9436.199999999255
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 168,
+          "time": 8.886337868480727,
+          "at": 10489.699999999255
+        }
+      ],
+      "buffers": []
+    },
+    "unpruned-wall-blocks-path": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 3.66,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 9.100000000000124,
+        "a": 0.6666666666666667,
+        "room": 2,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 7,
+        "inv": -9.100000000000124,
+        "tip": "Recoge las tijeras.",
+        "msg": "Espinas · Poda con las tijeras",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -5.313333333333388,
+        "score": "Farol apagado",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Tijeras",
+        "origin": {
+          "u": 0.37238095238095237,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "espinas",
+        "lastLabel": "tijeras"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0,
+        "inside": false,
+        "beeX": 4.441079487730607,
+        "beeSpeed": -1.6330820411134375,
+        "beeSeen": 107,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": true,
+        "pollinate": 0,
+        "angle": 0.9633723346347228,
+        "rotation": 1,
+        "leftTurns": 1,
+        "rightTurns": 1,
+        "bridgeDenied": 1,
+        "shears": false,
+        "thornOpen": 0,
+        "thornCuts": 0,
+        "regrowths": 0,
+        "thornBlocks": 1,
+        "lamp": 0,
+        "ignitions": 0,
+        "expired": 0,
+        "gateGreen": false,
+        "gateBlocks": 0,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Recoge las tijeras.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        },
+        {
+          "text": "polen",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6940.89999999851
+        },
+        {
+          "text": "cerrada",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8057.39999999851
+        },
+        {
+          "text": "Se abre",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8639.799999998882
+        },
+        {
+          "text": "Gira a la izquierda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8939.599999999627
+        },
+        {
+          "text": "abierta",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 9174.099999999627
+        },
+        {
+          "text": "Gira a la derecha",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10673.099999999627
+        },
+        {
+          "text": "tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12074.599999999627
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6872.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.266927437641724,
+          "at": 6873.199999999255
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 546,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 644,
+          "time": 7.037448979591837,
+          "at": 8639.89999999851
+        },
+        {
+          "value": 546,
+          "time": 7.057766439909297,
+          "at": 8656.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.835634920634921,
+          "at": 9436.199999999255
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 168,
+          "time": 8.886337868480727,
+          "at": 10489.699999999255
+        },
+        {
+          "value": 854,
+          "time": 10.465294784580498,
+          "at": 12072.799999998882
+        },
+        {
+          "value": 33,
+          "time": 11.57201814058957,
+          "at": 12907.299999998882
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 12908.89999999851
+        }
+      ]
+    },
+    "shears-open-real-path": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 4.893333333333329,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 10.75000000000003,
+        "a": 2.316666666666661,
+        "room": 2,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 7,
+        "inv": -10.75000000000003,
+        "tip": "Poda las espinas con las tijeras.",
+        "msg": "Tijeras · Espinas podadas",
+        "ttl": 0.8916666666666679,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -0.04666666666666681,
+        "score": "Farol apagado",
+        "art": "shears",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Poda",
+        "origin": {
+          "u": 0.48984126984126947,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "farol",
+        "lastLabel": "farol"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0,
+        "inside": false,
+        "beeX": 4.441079487730607,
+        "beeSpeed": -1.6330820411134375,
+        "beeSeen": 107,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": true,
+        "pollinate": 0,
+        "angle": 0.9633723346347228,
+        "rotation": 1,
+        "leftTurns": 1,
+        "rightTurns": 1,
+        "bridgeDenied": 1,
+        "shears": true,
+        "thornOpen": 1.001666666666668,
+        "thornCuts": 1,
+        "regrowths": 0,
+        "thornBlocks": 1,
+        "lamp": 0,
+        "ignitions": 0,
+        "expired": 0,
+        "gateGreen": false,
+        "gateBlocks": 0,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Poda las espinas con las tijeras.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        },
+        {
+          "text": "polen",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6940.89999999851
+        },
+        {
+          "text": "cerrada",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8057.39999999851
+        },
+        {
+          "text": "Se abre",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8639.799999998882
+        },
+        {
+          "text": "Gira a la izquierda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8939.599999999627
+        },
+        {
+          "text": "abierta",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 9174.099999999627
+        },
+        {
+          "text": "Gira a la derecha",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10673.099999999627
+        },
+        {
+          "text": "tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12074.599999999627
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13190.89999999851
+        },
+        {
+          "text": "Tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13989.699999999255
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 15142
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6872.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.266927437641724,
+          "at": 6873.199999999255
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 546,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 644,
+          "time": 7.037448979591837,
+          "at": 8639.89999999851
+        },
+        {
+          "value": 546,
+          "time": 7.057766439909297,
+          "at": 8656.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.835634920634921,
+          "at": 9436.199999999255
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 168,
+          "time": 8.886337868480727,
+          "at": 10489.699999999255
+        },
+        {
+          "value": 854,
+          "time": 10.465294784580498,
+          "at": 12072.799999998882
+        },
+        {
+          "value": 33,
+          "time": 11.57201814058957,
+          "at": 12907.299999998882
+        },
+        {
+          "value": 33,
+          "time": 13.452834467120182,
+          "at": 14789.5
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 12908.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 14790.199999999255
+        }
+      ]
+    },
+    "regrowth-blocks-return": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 4.36,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 11.899999999999965,
+        "a": 3.466666666666657,
+        "room": 2,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": -1,
+        "coins": 7,
+        "inv": -11.899999999999965,
+        "tip": "Poda las espinas con las tijeras.",
+        "msg": "Espinas · Poda con las tijeras",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -1.1966666666666652,
+        "score": "Farol apagado",
+        "art": "shears",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Poda",
+        "origin": {
+          "u": 0.439047619047619,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "espinas",
+        "lastLabel": "espinas"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0,
+        "inside": false,
+        "beeX": 4.441079487730607,
+        "beeSpeed": -1.6330820411134375,
+        "beeSeen": 107,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": true,
+        "pollinate": 0,
+        "angle": 0.9633723346347228,
+        "rotation": 1,
+        "leftTurns": 1,
+        "rightTurns": 1,
+        "bridgeDenied": 1,
+        "shears": true,
+        "thornOpen": 0,
+        "thornCuts": 1,
+        "regrowths": 1,
+        "thornBlocks": 2,
+        "lamp": 0,
+        "ignitions": 0,
+        "expired": 0,
+        "gateGreen": false,
+        "gateBlocks": 0,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Poda las espinas con las tijeras.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        },
+        {
+          "text": "polen",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6940.89999999851
+        },
+        {
+          "text": "cerrada",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8057.39999999851
+        },
+        {
+          "text": "Se abre",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8639.799999998882
+        },
+        {
+          "text": "Gira a la izquierda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8939.599999999627
+        },
+        {
+          "text": "abierta",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 9174.099999999627
+        },
+        {
+          "text": "Gira a la derecha",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10673.099999999627
+        },
+        {
+          "text": "tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12074.599999999627
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13190.89999999851
+        },
+        {
+          "text": "Tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13989.699999999255
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 15142
+        },
+        {
+          "text": "Espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16472.699999999255
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16590.39999999851
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6872.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.266927437641724,
+          "at": 6873.199999999255
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 546,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 644,
+          "time": 7.037448979591837,
+          "at": 8639.89999999851
+        },
+        {
+          "value": 546,
+          "time": 7.057766439909297,
+          "at": 8656.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.835634920634921,
+          "at": 9436.199999999255
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 168,
+          "time": 8.886337868480727,
+          "at": 10489.699999999255
+        },
+        {
+          "value": 854,
+          "time": 10.465294784580498,
+          "at": 12072.799999998882
+        },
+        {
+          "value": 33,
+          "time": 11.57201814058957,
+          "at": 12907.299999998882
+        },
+        {
+          "value": 33,
+          "time": 13.452834467120182,
+          "at": 14789.5
+        },
+        {
+          "value": 33,
+          "time": 15.301723356009072,
+          "at": 16639.299999998882
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 12908.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 14790.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 16639.89999999851
+        }
+      ]
+    },
+    "expired-flame-and-red-gate": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 8.74,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 15.416666666666432,
+        "a": 6.98333333333347,
+        "room": 2,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 7,
+        "inv": -15.416666666666432,
+        "tip": "Enciende el farol y cruza mientras brille.",
+        "msg": "Rojo · Trae el farol verde",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -2.2383333333333284,
+        "score": "Farol apagado",
+        "art": "shears",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Poda",
+        "origin": {
+          "u": 0.8561904761904762,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "rojo",
+        "lastLabel": "rojo"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0,
+        "inside": false,
+        "beeX": 4.441079487730607,
+        "beeSpeed": -1.6330820411134375,
+        "beeSeen": 107,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": true,
+        "pollinate": 0,
+        "angle": 0.9633723346347228,
+        "rotation": 1,
+        "leftTurns": 1,
+        "rightTurns": 1,
+        "bridgeDenied": 1,
+        "shears": true,
+        "thornOpen": 0,
+        "thornCuts": 2,
+        "regrowths": 2,
+        "thornBlocks": 2,
+        "lamp": 0,
+        "ignitions": 1,
+        "expired": 1,
+        "gateGreen": false,
+        "gateBlocks": 1,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Enciende el farol y cruza mientras brille.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        },
+        {
+          "text": "polen",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6940.89999999851
+        },
+        {
+          "text": "cerrada",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8057.39999999851
+        },
+        {
+          "text": "Se abre",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8639.799999998882
+        },
+        {
+          "text": "Gira a la izquierda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8939.599999999627
+        },
+        {
+          "text": "abierta",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 9174.099999999627
+        },
+        {
+          "text": "Gira a la derecha",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10673.099999999627
+        },
+        {
+          "text": "tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12074.599999999627
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13190.89999999851
+        },
+        {
+          "text": "Tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13989.699999999255
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 15142
+        },
+        {
+          "text": "Espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16472.699999999255
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16590.39999999851
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 17696.5
+        },
+        {
+          "text": "Verde",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 17989.199999999255
+        },
+        {
+          "text": "Espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 18439.39999999851
+        },
+        {
+          "text": "Rojo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 20072.89999999851
+        },
+        {
+          "text": "rojo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 20424
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6872.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.266927437641724,
+          "at": 6873.199999999255
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 546,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 644,
+          "time": 7.037448979591837,
+          "at": 8639.89999999851
+        },
+        {
+          "value": 546,
+          "time": 7.057766439909297,
+          "at": 8656.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.835634920634921,
+          "at": 9436.199999999255
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 168,
+          "time": 8.886337868480727,
+          "at": 10489.699999999255
+        },
+        {
+          "value": 854,
+          "time": 10.465294784580498,
+          "at": 12072.799999998882
+        },
+        {
+          "value": 33,
+          "time": 11.57201814058957,
+          "at": 12907.299999998882
+        },
+        {
+          "value": 33,
+          "time": 13.452834467120182,
+          "at": 14789.5
+        },
+        {
+          "value": 33,
+          "time": 15.301723356009072,
+          "at": 16639.299999998882
+        },
+        {
+          "value": 33,
+          "time": 15.580362811791383,
+          "at": 16922.599999999627
+        },
+        {
+          "value": 168,
+          "time": 19.166972789115643,
+          "at": 20772.799999998882
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 12908.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 14790.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 16639.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 16922.89999999851
+        }
+      ]
+    },
+    "touch-lit-flame-turns-gate-green": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 8.10666666666667,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 16.77499999999969,
+        "a": 8.341666666666834,
+        "room": 2,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 7,
+        "inv": -16.77499999999969,
+        "tip": "Verde · Corre a la puerta.",
+        "msg": "Farol verde · Cruza antes de que se apague",
+        "ttl": 0.7416666666666685,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -0.1966666666666668,
+        "score": "Luz verde · 1.4 s",
+        "art": "lamp",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Poda",
+        "origin": {
+          "u": 0.7958730158730162,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "verde",
+        "lastLabel": "farol"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0,
+        "inside": false,
+        "beeX": 4.441079487730607,
+        "beeSpeed": -1.6330820411134375,
+        "beeSeen": 107,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": true,
+        "pollinate": 0,
+        "angle": 0.9633723346347228,
+        "rotation": 1,
+        "leftTurns": 1,
+        "rightTurns": 1,
+        "bridgeDenied": 1,
+        "shears": true,
+        "thornOpen": 0,
+        "thornCuts": 2,
+        "regrowths": 2,
+        "thornBlocks": 2,
+        "lamp": 1.383333333333335,
+        "ignitions": 2,
+        "expired": 1,
+        "gateGreen": true,
+        "gateBlocks": 1,
+        "lampPassed": false,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Verde · Corre a la puerta.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        },
+        {
+          "text": "polen",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6940.89999999851
+        },
+        {
+          "text": "cerrada",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8057.39999999851
+        },
+        {
+          "text": "Se abre",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8639.799999998882
+        },
+        {
+          "text": "Gira a la izquierda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8939.599999999627
+        },
+        {
+          "text": "abierta",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 9174.099999999627
+        },
+        {
+          "text": "Gira a la derecha",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10673.099999999627
+        },
+        {
+          "text": "tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12074.599999999627
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13190.89999999851
+        },
+        {
+          "text": "Tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13989.699999999255
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 15142
+        },
+        {
+          "text": "Espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16472.699999999255
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16590.39999999851
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 17696.5
+        },
+        {
+          "text": "Verde",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 17989.199999999255
+        },
+        {
+          "text": "Espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 18439.39999999851
+        },
+        {
+          "text": "Rojo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 20072.89999999851
+        },
+        {
+          "text": "rojo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 20424
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 21524.099999999627
+        },
+        {
+          "text": "Verde",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 21689.199999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6872.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.266927437641724,
+          "at": 6873.199999999255
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 546,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 644,
+          "time": 7.037448979591837,
+          "at": 8639.89999999851
+        },
+        {
+          "value": 546,
+          "time": 7.057766439909297,
+          "at": 8656.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.835634920634921,
+          "at": 9436.199999999255
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 168,
+          "time": 8.886337868480727,
+          "at": 10489.699999999255
+        },
+        {
+          "value": 854,
+          "time": 10.465294784580498,
+          "at": 12072.799999998882
+        },
+        {
+          "value": 33,
+          "time": 11.57201814058957,
+          "at": 12907.299999998882
+        },
+        {
+          "value": 33,
+          "time": 13.452834467120182,
+          "at": 14789.5
+        },
+        {
+          "value": 33,
+          "time": 15.301723356009072,
+          "at": 16639.299999998882
+        },
+        {
+          "value": 33,
+          "time": 15.580362811791383,
+          "at": 16922.599999999627
+        },
+        {
+          "value": 168,
+          "time": 19.166972789115643,
+          "at": 20772.799999998882
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 12908.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 14790.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 16639.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 16922.89999999851
+        }
+      ]
+    },
+    "green-gate-opens-final-terrace": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 5,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 1.05,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 17.116666666666337,
+        "a": 0,
+        "room": 3,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 10,
+        "inv": -17.116666666666337,
+        "tip": "Verde · Corre a la puerta.",
+        "msg": "Farol verde · Cruza antes de que se apague",
+        "ttl": 0.40000000000000235,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -0.5383333333333341,
+        "score": "Flores 0/4",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "",
+        "origin": {
+          "u": 0.12380952380952379,
+          "v": 0.6647038327526132
+        },
+        "nearLabel": "",
+        "lastLabel": "farol"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0,
+        "inside": false,
+        "beeX": 4.441079487730607,
+        "beeSpeed": -1.6330820411134375,
+        "beeSeen": 107,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": true,
+        "pollinate": 0,
+        "angle": 0.9633723346347228,
+        "rotation": 1,
+        "leftTurns": 1,
+        "rightTurns": 1,
+        "bridgeDenied": 1,
+        "shears": true,
+        "thornOpen": 0,
+        "thornCuts": 2,
+        "regrowths": 2,
+        "thornBlocks": 2,
+        "lamp": 1.0416666666666696,
+        "ignitions": 2,
+        "expired": 1,
+        "gateGreen": true,
+        "gateBlocks": 1,
+        "lampPassed": true,
+        "flowers": 0,
+        "best": 0,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": false,
+        "falls": 0,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Verde · Corre a la puerta.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        },
+        {
+          "text": "polen",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6940.89999999851
+        },
+        {
+          "text": "cerrada",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8057.39999999851
+        },
+        {
+          "text": "Se abre",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8639.799999998882
+        },
+        {
+          "text": "Gira a la izquierda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8939.599999999627
+        },
+        {
+          "text": "abierta",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 9174.099999999627
+        },
+        {
+          "text": "Gira a la derecha",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10673.099999999627
+        },
+        {
+          "text": "tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12074.599999999627
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13190.89999999851
+        },
+        {
+          "text": "Tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13989.699999999255
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 15142
+        },
+        {
+          "text": "Espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16472.699999999255
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16590.39999999851
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 17696.5
+        },
+        {
+          "text": "Verde",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 17989.199999999255
+        },
+        {
+          "text": "Espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 18439.39999999851
+        },
+        {
+          "text": "Rojo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 20072.89999999851
+        },
+        {
+          "text": "rojo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 20424
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 21524.099999999627
+        },
+        {
+          "text": "Verde",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 21689.199999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6872.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.266927437641724,
+          "at": 6873.199999999255
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 546,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 644,
+          "time": 7.037448979591837,
+          "at": 8639.89999999851
+        },
+        {
+          "value": 546,
+          "time": 7.057766439909297,
+          "at": 8656.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.835634920634921,
+          "at": 9436.199999999255
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 168,
+          "time": 8.886337868480727,
+          "at": 10489.699999999255
+        },
+        {
+          "value": 854,
+          "time": 10.465294784580498,
+          "at": 12072.799999998882
+        },
+        {
+          "value": 33,
+          "time": 11.57201814058957,
+          "at": 12907.299999998882
+        },
+        {
+          "value": 33,
+          "time": 13.452834467120182,
+          "at": 14789.5
+        },
+        {
+          "value": 33,
+          "time": 15.301723356009072,
+          "at": 16639.299999998882
+        },
+        {
+          "value": 33,
+          "time": 15.580362811791383,
+          "at": 16922.599999999627
+        },
+        {
+          "value": 168,
+          "time": 19.166972789115643,
+          "at": 20772.799999998882
+        },
+        {
+          "value": 546,
+          "time": 20.986836734693878,
+          "at": 22589.799999998882
+        },
+        {
+          "value": 1204,
+          "time": 20.986836734693878,
+          "at": 22589.799999998882
+        },
+        {
+          "value": 854,
+          "time": 20.986836734693878,
+          "at": 22589.799999998882
+        },
+        {
+          "value": 1078,
+          "time": 20.986836734693878,
+          "at": 22589.89999999851
+        },
+        {
+          "value": 644,
+          "time": 20.986836734693878,
+          "at": 22589.89999999851
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 12908.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 14790.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 16639.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 16922.89999999851
+        }
+      ]
+    },
+    "out-of-rhythm-falls-to-lower-terrace": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 1,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {}
+      },
+      "state": {
+        "x": 2.1500000000000026,
+        "y": 0.07,
+        "v": 0,
+        "vx": 0,
+        "t": 18.108333333332947,
+        "a": 0.9916666666666656,
+        "room": 3,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 11,
+        "inv": 1.25,
+        "tip": "Corre al ritmo de las cuatro flores.",
+        "msg": "Flor perdida · Caíste a la terraza baja",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#78a99a",
+        "ground": "#466e52",
+        "strike": -1.5299999999999974,
+        "score": "Flores 0/4",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": -0.38,
+        "front": false,
+        "back": false,
+        "actionLabel": "",
+        "origin": {
+          "u": 0.2285714285714288,
+          "v": 0.6822560975609755
+        },
+        "nearLabel": "sube",
+        "lastLabel": "sube"
+      },
+      "garden": {
+        "water": false,
+        "refills": 1,
+        "sprouts": [
+          true,
+          false
+        ],
+        "growth": [
+          1,
+          0
+        ],
+        "climb": 3.16,
+        "vineDone": true,
+        "leafDone": false,
+        "light": 0,
+        "opened": true,
+        "changes": 2,
+        "budBounces": 0,
+        "flatLandings": 0,
+        "onFlower": false,
+        "flowerHeight": 0.52,
+        "wilt": 0,
+        "wilted": false,
+        "wiltFalls": 0,
+        "channelFalls": 0,
+        "calm": 0,
+        "inside": false,
+        "beeX": 4.441079487730607,
+        "beeSpeed": -1.6330820411134375,
+        "beeSeen": 107,
+        "beeHits": 0,
+        "nectar": false,
+        "openByBee": true,
+        "pollinate": 0,
+        "angle": 0.9633723346347228,
+        "rotation": 1,
+        "leftTurns": 1,
+        "rightTurns": 1,
+        "bridgeDenied": 1,
+        "shears": true,
+        "thornOpen": 0,
+        "thornCuts": 2,
+        "regrowths": 2,
+        "thornBlocks": 2,
+        "lamp": 1.0416666666666696,
+        "ignitions": 2,
+        "expired": 1,
+        "gateGreen": true,
+        "gateBlocks": 1,
+        "lampPassed": true,
+        "flowers": 0,
+        "best": 1,
+        "beatTime": 0,
+        "activeBloom": false,
+        "lower": true,
+        "falls": 1,
+        "backClimbs": 0,
+        "beatWindow": false
+      },
+      "prompt": "Corre al ritmo de las cuatro flores.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        },
+        {
+          "text": "polen",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6940.89999999851
+        },
+        {
+          "text": "cerrada",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8057.39999999851
+        },
+        {
+          "text": "Se abre",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8639.799999998882
+        },
+        {
+          "text": "Gira a la izquierda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8939.599999999627
+        },
+        {
+          "text": "abierta",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 9174.099999999627
+        },
+        {
+          "text": "Gira a la derecha",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10673.099999999627
+        },
+        {
+          "text": "tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12074.599999999627
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13190.89999999851
+        },
+        {
+          "text": "Tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13989.699999999255
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 15142
+        },
+        {
+          "text": "Espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16472.699999999255
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16590.39999999851
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 17696.5
+        },
+        {
+          "text": "Verde",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 17989.199999999255
+        },
+        {
+          "text": "Espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 18439.39999999851
+        },
+        {
+          "text": "Rojo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 20072.89999999851
+        },
+        {
+          "text": "rojo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 20424
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 21524.099999999627
+        },
+        {
+          "text": "Verde",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 21689.199999999255
+        },
+        {
+          "text": "Uno",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 22856
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 23627.099999999627
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6872.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.266927437641724,
+          "at": 6873.199999999255
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 546,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 644,
+          "time": 7.037448979591837,
+          "at": 8639.89999999851
+        },
+        {
+          "value": 546,
+          "time": 7.057766439909297,
+          "at": 8656.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.835634920634921,
+          "at": 9436.199999999255
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 168,
+          "time": 8.886337868480727,
+          "at": 10489.699999999255
+        },
+        {
+          "value": 854,
+          "time": 10.465294784580498,
+          "at": 12072.799999998882
+        },
+        {
+          "value": 33,
+          "time": 11.57201814058957,
+          "at": 12907.299999998882
+        },
+        {
+          "value": 33,
+          "time": 13.452834467120182,
+          "at": 14789.5
+        },
+        {
+          "value": 33,
+          "time": 15.301723356009072,
+          "at": 16639.299999998882
+        },
+        {
+          "value": 33,
+          "time": 15.580362811791383,
+          "at": 16922.599999999627
+        },
+        {
+          "value": 168,
+          "time": 19.166972789115643,
+          "at": 20772.799999998882
+        },
+        {
+          "value": 546,
+          "time": 20.986836734693878,
+          "at": 22589.799999998882
+        },
+        {
+          "value": 1204,
+          "time": 20.986836734693878,
+          "at": 22589.799999998882
+        },
+        {
+          "value": 854,
+          "time": 20.986836734693878,
+          "at": 22589.799999998882
+        },
+        {
+          "value": 1078,
+          "time": 20.986836734693878,
+          "at": 22589.89999999851
+        },
+        {
+          "value": 644,
+          "time": 20.986836734693878,
+          "at": 22589.89999999851
+        },
+        {
+          "value": 546,
+          "time": 21.007154195011335,
+          "at": 22605.799999998882
+        },
+        {
+          "value": 546,
+          "time": 21.007154195011335,
+          "at": 22605.799999998882
+        },
+        {
+          "value": 546,
+          "time": 21.25676870748299,
+          "at": 22855.799999998882
+        },
+        {
+          "value": 1204,
+          "time": 21.25676870748299,
+          "at": 22855.89999999851
+        },
+        {
+          "value": 546,
+          "time": 21.26547619047619,
+          "at": 22872.39999999851
+        },
+        {
+          "value": 33,
+          "time": 22.28222222222222,
+          "at": 23623.39999999851
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 12908.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 14790.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 16639.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 16922.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 23623.799999998882
+        }
+      ]
+    },
+    "four-flower-sequence-awards-and-completes": {
+      "active": true,
+      "inChallenge": false,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.025,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.09275,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.025,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 17,
+        "shards": 0,
+        "deaths": 1,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7380441717791411
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {},
+        "marker": {
+          "x": 252.63225359245956,
+          "y": 291.13521156231457,
+          "l": 22.04174081863776
+        }
+      },
+      "state": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": true,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 37,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 4,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.025,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.09275,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.025,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 17,
+        "shards": 0,
+        "deaths": 1,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7380441717791411
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "la paradoja",
+        "heartPrizes": {},
+        "marker": {
+          "x": 252.63225359245956,
+          "y": 291.13521156231457,
+          "l": 22.04174081863776
+        }
+      },
+      "wind": 0.07099302361221417,
+      "prompt": "la paradoja La paradoja está en la hoja sellada · Acción",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Riega los brotes, guía a la abeja y cruza con luz verde.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1721.5999999996275
+        },
+        {
+          "text": "agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1770.2999999988824
+        },
+        {
+          "text": "Agua",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1840.0999999996275
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 2859.199999999255
+        },
+        {
+          "text": "Gira el parasol · Sol o sombra.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5556.5
+        },
+        {
+          "text": "néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5827.299999998882
+        },
+        {
+          "text": "Néctar",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5956.5
+        },
+        {
+          "text": "polen",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6940.89999999851
+        },
+        {
+          "text": "cerrada",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8057.39999999851
+        },
+        {
+          "text": "Se abre",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8639.799999998882
+        },
+        {
+          "text": "Gira a la izquierda",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8939.599999999627
+        },
+        {
+          "text": "abierta",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 9174.099999999627
+        },
+        {
+          "text": "Gira a la derecha",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 10673.099999999627
+        },
+        {
+          "text": "tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12074.599999999627
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13190.89999999851
+        },
+        {
+          "text": "Tijeras",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 13989.699999999255
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 15142
+        },
+        {
+          "text": "Espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16472.699999999255
+        },
+        {
+          "text": "espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16590.39999999851
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 17696.5
+        },
+        {
+          "text": "Verde",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 17989.199999999255
+        },
+        {
+          "text": "Espinas",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 18439.39999999851
+        },
+        {
+          "text": "Rojo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 20072.89999999851
+        },
+        {
+          "text": "rojo",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 20424
+        },
+        {
+          "text": "farol",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 21524.099999999627
+        },
+        {
+          "text": "Verde",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 21689.199999999255
+        },
+        {
+          "text": "Uno",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 22856
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 23627.099999999627
+        },
+        {
+          "text": "Uno",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 24222.39999999851
+        },
+        {
+          "text": "Dos",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 24689
+        },
+        {
+          "text": "ahora",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 24974.199999999255
+        },
+        {
+          "text": "Tres",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 25139.299999998882
+        },
+        {
+          "text": "Cuatro",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 25605.799999998882
+        },
+        {
+          "text": "La paradoja está en la hoja sellada · Acción",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 25643
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.9364058956916099,
+          "at": 2544.5999999996275
+        },
+        {
+          "value": 1204,
+          "time": 0.9364058956916099,
+          "at": 2545
+        },
+        {
+          "value": 546,
+          "time": 0.9567233560090703,
+          "at": 2557.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590
+        },
+        {
+          "value": 728,
+          "time": 1.987108843537415,
+          "at": 3590.0999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.216224489795919,
+          "at": 5823
+        },
+        {
+          "value": 1204,
+          "time": 4.216224489795919,
+          "at": 5823.0999999996275
+        },
+        {
+          "value": 854,
+          "time": 4.216224489795919,
+          "at": 5823.299999998882
+        },
+        {
+          "value": 1078,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 644,
+          "time": 4.216224489795919,
+          "at": 5823.5999999996275
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.799999998882
+        },
+        {
+          "value": 546,
+          "time": 4.236541950113379,
+          "at": 5839.89999999851
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6872.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.266927437641724,
+          "at": 6873.199999999255
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 728,
+          "time": 5.266927437641724,
+          "at": 6873.299999998882
+        },
+        {
+          "value": 546,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 7.037448979591837,
+          "at": 8639.599999999627
+        },
+        {
+          "value": 644,
+          "time": 7.037448979591837,
+          "at": 8639.89999999851
+        },
+        {
+          "value": 546,
+          "time": 7.057766439909297,
+          "at": 8656.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.835634920634921,
+          "at": 9436.199999999255
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 728,
+          "time": 8.105566893424037,
+          "at": 9706.5
+        },
+        {
+          "value": 168,
+          "time": 8.886337868480727,
+          "at": 10489.699999999255
+        },
+        {
+          "value": 854,
+          "time": 10.465294784580498,
+          "at": 12072.799999998882
+        },
+        {
+          "value": 33,
+          "time": 11.57201814058957,
+          "at": 12907.299999998882
+        },
+        {
+          "value": 33,
+          "time": 13.452834467120182,
+          "at": 14789.5
+        },
+        {
+          "value": 33,
+          "time": 15.301723356009072,
+          "at": 16639.299999998882
+        },
+        {
+          "value": 33,
+          "time": 15.580362811791383,
+          "at": 16922.599999999627
+        },
+        {
+          "value": 168,
+          "time": 19.166972789115643,
+          "at": 20772.799999998882
+        },
+        {
+          "value": 546,
+          "time": 20.986836734693878,
+          "at": 22589.799999998882
+        },
+        {
+          "value": 1204,
+          "time": 20.986836734693878,
+          "at": 22589.799999998882
+        },
+        {
+          "value": 854,
+          "time": 20.986836734693878,
+          "at": 22589.799999998882
+        },
+        {
+          "value": 1078,
+          "time": 20.986836734693878,
+          "at": 22589.89999999851
+        },
+        {
+          "value": 644,
+          "time": 20.986836734693878,
+          "at": 22589.89999999851
+        },
+        {
+          "value": 546,
+          "time": 21.007154195011335,
+          "at": 22605.799999998882
+        },
+        {
+          "value": 546,
+          "time": 21.007154195011335,
+          "at": 22605.799999998882
+        },
+        {
+          "value": 546,
+          "time": 21.25676870748299,
+          "at": 22855.799999998882
+        },
+        {
+          "value": 1204,
+          "time": 21.25676870748299,
+          "at": 22855.89999999851
+        },
+        {
+          "value": 546,
+          "time": 21.26547619047619,
+          "at": 22872.39999999851
+        },
+        {
+          "value": 33,
+          "time": 22.28222222222222,
+          "at": 23623.39999999851
+        },
+        {
+          "value": 728,
+          "time": 22.05785714285714,
+          "at": 23655.599999999627
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 22.05785714285714,
+          "at": 23655.599999999627
+        },
+        {
+          "value": 728,
+          "time": 22.05785714285714,
+          "at": 23655.599999999627
+        },
+        {
+          "value": 728,
+          "time": 22.05785714285714,
+          "at": 23655.699999999255
+        },
+        {
+          "value": 728,
+          "time": 22.327789115646258,
+          "at": 23928.699999999255
+        },
+        {
+          "value": 728,
+          "time": 22.327789115646258,
+          "at": 23928.89999999851
+        },
+        {
+          "value": 168,
+          "time": 22.43518140589569,
+          "at": 24039.099999999627
+        },
+        {
+          "value": 546,
+          "time": 23.08534013605442,
+          "at": 24688.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 23.08534013605442,
+          "at": 24688.89999999851
+        },
+        {
+          "value": 546,
+          "time": 23.10565759637188,
+          "at": 24706.299999998882
+        },
+        {
+          "value": 546,
+          "time": 23.535226757369614,
+          "at": 25139
+        },
+        {
+          "value": 1204,
+          "time": 23.535226757369614,
+          "at": 25139.099999999627
+        },
+        {
+          "value": 546,
+          "time": 23.546836734693876,
+          "at": 25155.699999999255
+        },
+        {
+          "value": 546,
+          "time": 23.99672335600907,
+          "at": 25605.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 23.99672335600907,
+          "at": 25605.699999999255
+        },
+        {
+          "value": 546,
+          "time": 24.005430839002265,
+          "at": 25606
+        },
+        {
+          "value": 1204,
+          "time": 24.005430839002265,
+          "at": 25606
+        },
+        {
+          "value": 1078,
+          "time": 24.005430839002265,
+          "at": 25606
+        },
+        {
+          "value": 854,
+          "time": 24.005430839002265,
+          "at": 25606.199999999255
+        },
+        {
+          "value": 840,
+          "time": 24.005430839002265,
+          "at": 25606.699999999255
+        },
+        {
+          "value": 546,
+          "time": 24.025748299319726,
+          "at": 25628.099999999627
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 12908.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 14790.199999999255
+        },
+        {
+          "duration": 0.19,
+          "at": 16639.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 16922.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 23623.799999998882
+        }
+      ]
+    }
+  },
+  "errors": []
+}

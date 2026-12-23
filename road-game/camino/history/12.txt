@@ -1,0 +1,10 @@
+P|Rollers moved while their warnings appeared. The named lane now gets a full second before the drop.
+P|A hidden timer caused hits. Added cracks, a cuidado sign and a breaking tile.
+P|The recesses had timed rewards but no closing shutters. Both doors now visibly close.
+P|The switch deleted the roller. It now sends it down a marked chute.
+P|Wind and resistance existed. Added the snapping flag and visible crouch.
+C|Normal jumps clear the short gap and charging clears the long one.
+P|A rope existed without pursuit and could release too early. Added the roller and barrel chase and extended the swing.
+P|Overcorrection imposed a delay with no ledge. Added a recovery ledge and moving balance sign.
+P|The counted bell sequence worked but gates popped shut. Gates now visibly descend.
+P|The wall used one rectangle and could advance a fallen player. Individual tiles now collapse and a stumble costs distance.

@@ -1,0 +1,602 @@
+[
+  {
+    "word": "jardín",
+    "es": "Planta un jardín sobre la galería y rebota en la primera flor.",
+    "hint": "El carbón es para el fuego. Busca la semilla.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "take",
+        "x": 7,
+        "y": 0
+      },
+      {
+        "k": "soil",
+        "op": "plant",
+        "x": 17,
+        "y": 3
+      },
+      {
+        "k": "flower",
+        "op": "bounce",
+        "x": 26,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "rock"
+    ]
+  },
+  {
+    "word": "uno",
+    "es": "Salta y golpea el bloque con el número uno por debajo. Sube al tambor.",
+    "hint": "Cuenta un solo punto. Golpea el bloque desde abajo.",
+    "actions": [
+      {
+        "k": "#1",
+        "op": "bump",
+        "x": 35,
+        "y": 0
+      },
+      {
+        "k": "drum",
+        "op": "land",
+        "x": 51,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "#2"
+    ]
+  },
+  {
+    "word": "sábado",
+    "es": "Elige sábado en el calendario y sube al timbre.",
+    "hint": "El domingo viene después. Busca el sábado.",
+    "actions": [
+      {
+        "k": "@sábado",
+        "op": "date",
+        "x": 62,
+        "y": 0
+      },
+      {
+        "k": "bell",
+        "op": "bounce",
+        "x": 74,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "@domingo"
+    ]
+  },
+  {
+    "word": "escuela",
+    "es": "Lleva el libro a la escuela y alcanza la estrella de la clase.",
+    "hint": "El hotel es para dormir. Busca la escuela.",
+    "actions": [
+      {
+        "k": "book",
+        "op": "take",
+        "x": 85,
+        "y": 0
+      },
+      {
+        "k": "school",
+        "op": "serve",
+        "x": 102,
+        "y": 0
+      },
+      {
+        "k": "star",
+        "op": "land",
+        "x": 118,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "hotel"
+    ]
+  },
+  {
+    "word": "estudiante",
+    "es": "Muestra al estudiante cómo saltar la última rejilla y acompáñalo al pupitre.",
+    "hint": "Salta dos veces con el estudiante.",
+    "actions": [
+      {
+        "k": "child",
+        "op": "echo",
+        "x": 128,
+        "y": 3
+      },
+      {
+        "k": "table",
+        "op": "walk",
+        "x": 143,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "hace viento",
+    "es": "Cuando hace viento, salta dentro de la corriente para alcanzar la veleta.",
+    "hint": "La piedra no se mueve. Sigue las cintas.",
+    "actions": [
+      {
+        "k": "gust",
+        "op": "bounce",
+        "x": 10,
+        "y": 0
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 26,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "rock"
+    ]
+  },
+  {
+    "word": "ocho",
+    "es": "Busca el ocho y salta bajo el bloque. Rompe el ladrillo del pasillo.",
+    "hint": "El tres tiene dos lados abiertos. Busca el ocho.",
+    "actions": [
+      {
+        "k": "#8",
+        "op": "bump",
+        "x": 35,
+        "y": 0
+      },
+      {
+        "k": "brick",
+        "op": "bump",
+        "x": 50,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "#3"
+    ]
+  },
+  {
+    "word": "fecha",
+    "es": "Marca la fecha de la carta en el calendario. Sube hasta el buzón.",
+    "hint": "La carta dice catorce de mayo.",
+    "actions": [
+      {
+        "k": "@14 MAY",
+        "op": "take",
+        "x": 61,
+        "y": 0
+      },
+      {
+        "k": "@14 MAY",
+        "op": "date",
+        "x": 78,
+        "y": 0
+      },
+      {
+        "k": "slot",
+        "op": "walk",
+        "x": 89,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "@14 JUN"
+    ]
+  },
+  {
+    "word": "teléfono",
+    "es": "Sigue el sonido del teléfono y descuelga antes de la última llamada.",
+    "hint": "La campana no recibe llamadas.",
+    "actions": [
+      {
+        "k": "phone",
+        "op": "use",
+        "x": 107,
+        "y": 3
+      },
+      {
+        "k": "neighbor",
+        "op": "walk",
+        "x": 119,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "bell"
+    ]
+  },
+  {
+    "word": "cámara",
+    "es": "Toma la cámara y fotografía a la paloma al pasar.",
+    "hint": "El telescopio no guarda fotos.",
+    "actions": [
+      {
+        "k": "camera",
+        "op": "take",
+        "x": 126,
+        "y": 0
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 139,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "scope"
+    ]
+  },
+  {
+    "word": "tienes",
+    "es": "¿Tienes una vasija? Ponla en la cinta y pulsa ↓ cuando esté sobre la rejilla.",
+    "hint": "Otra vasija espera junto a la cinta. Suelta sobre la marca.",
+    "actions": [
+      {
+        "k": "pot",
+        "op": "take",
+        "x": 7,
+        "y": 0
+      },
+      {
+        "k": "belt",
+        "op": "belt",
+        "x": 14,
+        "y": 0
+      },
+      {
+        "k": "tunnel",
+        "op": "walk",
+        "x": 32,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "once",
+    "es": "Golpea el once. Rebota sobre los dos tambores del horno.",
+    "hint": "El once tiene dos unos juntos.",
+    "actions": [
+      {
+        "k": "#11",
+        "op": "bump",
+        "x": 38,
+        "y": 0
+      },
+      {
+        "k": "drum",
+        "op": "bounce",
+        "x": 53,
+        "y": 3
+      },
+      {
+        "k": "drum",
+        "op": "bounce",
+        "x": 64,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "#1"
+    ]
+  },
+  {
+    "word": "junio",
+    "es": "Gira el calendario hasta junio para activar el elevador de verano.",
+    "hint": "Julio llega después de junio.",
+    "actions": [
+      {
+        "k": "@junio",
+        "op": "date",
+        "x": 78,
+        "y": 0
+      },
+      {
+        "k": "sunrise",
+        "op": "land",
+        "x": 90,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "@julio"
+    ]
+  },
+  {
+    "word": "hospital",
+    "es": "Recoge las vendas y entra al hospital por la cruz. Cura al paciente.",
+    "hint": "El libro es para la escuela.",
+    "actions": [
+      {
+        "k": "bandage",
+        "op": "take",
+        "x": 101,
+        "y": 0
+      },
+      {
+        "k": "hospital",
+        "op": "use",
+        "x": 111,
+        "y": 0
+      },
+      {
+        "k": "injured",
+        "op": "serve",
+        "x": 119,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "book"
+    ]
+  },
+  {
+    "word": "nublado",
+    "es": "Deja el cielo nublado soltando vapor. Sube por la nube hasta la salida.",
+    "hint": "El sol se esconde tras las nubes.",
+    "actions": [
+      {
+        "k": "lever",
+        "op": "use",
+        "x": 129,
+        "y": 0
+      },
+      {
+        "k": "cloud",
+        "op": "bounce",
+        "x": 133,
+        "y": 0
+      },
+      {
+        "k": "cloud",
+        "op": "land",
+        "x": 143,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "salud",
+    "es": "Lleva salud a los viajeros. Abre el botiquín y libera los dos globos.",
+    "hint": "La vasija no tiene vendas.",
+    "actions": [
+      {
+        "k": "hospital",
+        "op": "take",
+        "x": 8,
+        "y": 0
+      },
+      {
+        "k": "balloon",
+        "op": "rescue",
+        "x": 23,
+        "y": 3
+      },
+      {
+        "k": "balloon",
+        "op": "rescue",
+        "x": 34,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "pot"
+    ]
+  },
+  {
+    "word": "dieciocho",
+    "es": "Golpea el dieciocho y aterriza en la placa detrás del fuego.",
+    "hint": "Busca el uno seguido de un ocho.",
+    "actions": [
+      {
+        "k": "#18",
+        "op": "bump",
+        "x": 44,
+        "y": 0
+      },
+      {
+        "k": "pad",
+        "op": "land",
+        "x": 60,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "#81"
+    ]
+  },
+  {
+    "word": "septiembre",
+    "es": "Elige septiembre y sube al tejado por el elevador.",
+    "hint": "Elige el mes que viene después de agosto.",
+    "actions": [
+      {
+        "k": "@septiembre",
+        "op": "date",
+        "x": 75,
+        "y": 0
+      },
+      {
+        "k": "chimney",
+        "op": "land",
+        "x": 89,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "@agosto"
+    ]
+  },
+  {
+    "word": "oscuro",
+    "es": "Ilumina el pasadizo oscuro. Enciende la antorcha del fondo.",
+    "hint": "Usa la lámpara, no la sombra.",
+    "actions": [
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 102,
+        "y": 0
+      },
+      {
+        "k": "fire",
+        "op": "use",
+        "x": 112,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "invierno",
+    "es": "Trae el invierno al depósito. Congela el agua y frena en la placa.",
+    "hint": "El sol derrite el hielo. Busca la nieve.",
+    "actions": [
+      {
+        "k": "snow",
+        "op": "freeze",
+        "x": 119,
+        "y": 0
+      },
+      {
+        "k": "pad",
+        "op": "stop",
+        "x": 140,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "sunset"
+    ]
+  },
+  {
+    "word": "bebé",
+    "es": "Recoge la manta, cierra la primera válvula y abriga al bebé.",
+    "hint": "El papel no abriga al bebé.",
+    "actions": [
+      {
+        "k": "linen",
+        "op": "take",
+        "x": 7,
+        "y": 0
+      },
+      {
+        "k": "valve",
+        "op": "valve",
+        "x": 20,
+        "y": 3
+      },
+      {
+        "k": "baby",
+        "op": "serve",
+        "x": 31,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "paper"
+    ]
+  },
+  {
+    "word": "dónde",
+    "es": "¿Dónde está la segunda válvula? Sigue la flecha hacia arriba y ciérrala.",
+    "hint": "La otra flecha baja al sótano.",
+    "actions": [
+      {
+        "k": "north",
+        "op": "climb",
+        "x": 41,
+        "y": 0
+      },
+      {
+        "k": "valve",
+        "op": "valve",
+        "x": 56,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "south"
+    ]
+  },
+  {
+    "word": "cuál",
+    "es": "¿Cuál de las dos llaves abre el paso? Elige la cuadrada y gira la tercera válvula.",
+    "hint": "La llave de flecha no encaja.",
+    "actions": [
+      {
+        "k": "squareKey",
+        "op": "take",
+        "x": 73,
+        "y": 0
+      },
+      {
+        "k": "valve",
+        "op": "valve",
+        "x": 87,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "arrowKey"
+    ]
+  },
+  {
+    "word": "papá",
+    "es": "Llama a papá. Salta con él y apaga la última llama.",
+    "hint": "Espera a papá junto a la palanca.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "echo",
+        "x": 100,
+        "y": 3
+      },
+      {
+        "k": "lever",
+        "op": "cool",
+        "x": 113,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "paz",
+    "es": "Devuelve la paz al patio. Lleva la paloma hasta su nido y descansa.",
+    "hint": "El cuervo prefiere la torre.",
+    "actions": [
+      {
+        "k": "dove",
+        "op": "take",
+        "x": 126,
+        "y": 0
+      },
+      {
+        "k": "nest",
+        "op": "serve",
+        "x": 136,
+        "y": 3
+      },
+      {
+        "k": "chair",
+        "op": "wait",
+        "x": 144,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "crow"
+    ]
+  }
+]

@@ -1,0 +1,298 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 5,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0,
+      "y": 0,
+      "z": 3.1850000000000036,
+      "v": 0,
+      "t": 0.7,
+      "task": "el mapa"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0.37187499999999996,
+      "y": 0,
+      "z": 4.6962500000000125,
+      "v": 0,
+      "t": 1.0916666666666652,
+      "task": "el mapa"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 4 pts · 0/25\nSeguir · el mapa\n\nArrastra para girar, toca para saltar y desliza hacia abajo para actuar. Toca la palabra para volver a escucharla.\n\nBeginner\nOriginal pace\nHow to play\n\nArrastra para girar o mantén un lado. Toca para saltar. Desliza hacia abajo para frenar o usa Acción.\n\nLa explanada\n\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · La Huida\nElegir entre los 40 caminos\nResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Abre el mapa · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Abre el mapa · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 6,
+      "words": 25,
+      "total": 25,
+      "coins": 168,
+      "settled": 168,
+      "reportLog": [
+        "195 · llave · Acierto",
+        "195 · llave · Escuchado",
+        "191 · tinieblas · Acierto",
+        "191 · tinieblas · Escuchado",
+        "187 · película · Acierto",
+        "187 · película · Escuchado",
+        "183 · cielo · Acierto",
+        "183 · cielo · Escuchado",
+        "179 · Dios · Acierto",
+        "179 · Dios · Escuchado",
+        "175 · hijo · Acierto",
+        "175 · hijo · Escuchado",
+        "159 · comida · Acierto",
+        "159 · comida · Escuchado",
+        "155 · la abeja · Acierto",
+        "155 · la abeja · Escuchado",
+        "151 · el girasol · Acierto",
+        "151 · el girasol · Escuchado",
+        "139 · el tambor · Acierto",
+        "139 · el tambor · Escuchado",
+        "135 · la máscara · Acierto",
+        "135 · la máscara · Escuchado",
+        "123 · la venda · Acierto",
+        "123 · la venda · Escuchado",
+        "103 · el polvo · Acierto",
+        "103 · el polvo · Escuchado",
+        "171 · madre · Acierto",
+        "171 · madre · Escuchado",
+        "167 · disculpe · Acierto",
+        "167 · disculpe · Escuchado",
+        "143 · la araña · Acierto",
+        "143 · la araña · Escuchado",
+        "131 · el vestido · Acierto",
+        "131 · el vestido · Escuchado",
+        "127 · la nube · Acierto",
+        "127 · la nube · Escuchado",
+        "119 · el violín · Acierto",
+        "119 · el violín · Escuchado",
+        "107 · la lámpara · Acierto",
+        "107 · la lámpara · Escuchado",
+        "163 · muchas gracias · Acierto",
+        "163 · muchas gracias · Escuchado",
+        "147 · el pastor · Acierto",
+        "147 · el pastor · Escuchado",
+        "115 · el escudo · Acierto",
+        "115 · el escudo · Escuchado",
+        "111 · el viento · Acierto",
+        "111 · el viento · Escuchado",
+        "99 · el mapa · Acierto",
+        "99 · el mapa · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "llave",
+      "tinieblas",
+      "película",
+      "cielo",
+      "Dios",
+      "hijo",
+      "comida",
+      "la abeja",
+      "el girasol",
+      "el tambor",
+      "la máscara",
+      "la venda",
+      "el polvo",
+      "madre",
+      "disculpe",
+      "la araña",
+      "el vestido",
+      "la nube",
+      "el violín",
+      "la lámpara",
+      "muchas gracias",
+      "el pastor",
+      "el escudo",
+      "el viento",
+      "el mapa"
+    ],
+    "heard": [
+      "llave",
+      "tinieblas",
+      "película",
+      "cielo",
+      "Dios",
+      "hijo",
+      "comida",
+      "la abeja",
+      "el girasol",
+      "el tambor",
+      "la máscara",
+      "la venda",
+      "el polvo",
+      "madre",
+      "disculpe",
+      "la araña",
+      "el vestido",
+      "la nube",
+      "el violín",
+      "la lámpara",
+      "muchas gracias",
+      "el pastor",
+      "el escudo",
+      "el viento",
+      "el mapa"
+    ],
+    "speech": [
+      {
+        "text": "Izquierda · Abre el mapa · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Izquierda!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Toma el escudo",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Enciende la lámpara · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Salta por el vestido",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Guía al niño hasta su madre",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Ponte la máscara",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sigue a la abeja",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Entra para dar gracias a Dios",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Disipa las tinieblas · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

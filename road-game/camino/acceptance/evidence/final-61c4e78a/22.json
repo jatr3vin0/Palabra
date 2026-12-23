@@ -1,0 +1,299 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 22,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.24166666666666664,
+      "dir": 1,
+      "task": "tuyo"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.3288333333333338,
+      "y": 0,
+      "v": 0,
+      "t": 0.5250000000000006,
+      "dir": 1,
+      "task": "tuyo"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/25\nSeguir · tuyo\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nLa entrada húmeda\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · De la Sombra a la Feria\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "El bulto azul es tuyo. Tómalo",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "El bulto azul es tuyo. Tómalo",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 12,
+      "words": 25,
+      "total": 25,
+      "coins": 306,
+      "settled": 301,
+      "reportLog": [
+        "588 · la medicina · Acierto",
+        "588 · la medicina · Error",
+        "588 · la medicina · Escuchado",
+        "580 · la mano · Acierto",
+        "580 · la mano · Escuchado",
+        "576 · el compañero · Acierto",
+        "576 · el compañero · Escuchado",
+        "572 · cansado · Acierto",
+        "572 · cansado · Escuchado",
+        "568 · seguro · Acierto",
+        "568 · seguro · Escuchado",
+        "564 · encontrar · Acierto",
+        "564 · encontrar · Escuchado",
+        "560 · salir · Acierto",
+        "560 · salir · Escuchado",
+        "556 · el viajero · Acierto",
+        "556 · el viajero · Escuchado",
+        "552 · fiebre · Acierto",
+        "552 · fiebre · Escuchado",
+        "548 · almuerzo · Acierto",
+        "548 · almuerzo · Escuchado",
+        "544 · cuestan · Acierto",
+        "544 · cuestan · Escuchado",
+        "540 · trabajó · Acierto",
+        "540 · trabajó · Escuchado",
+        "536 · red · Acierto",
+        "536 · red · Escuchado",
+        "520 · llegaron · Acierto",
+        "520 · llegaron · Escuchado",
+        "532 · entonces · Acierto",
+        "532 · entonces · Escuchado",
+        "504 · celebró · Acierto",
+        "504 · celebró · Escuchado",
+        "496 · enojado · Acierto",
+        "496 · enojado · Escuchado",
+        "584 · la oreja · Acierto",
+        "584 · la oreja · Escuchado",
+        "516 · llegué · Acierto",
+        "516 · llegué · Escuchado",
+        "528 · rey · Acierto",
+        "528 · rey · Escuchado",
+        "524 · escudo · Acierto",
+        "524 · escudo · Escuchado",
+        "508 · entró · Acierto",
+        "508 · entró · Escuchado",
+        "500 · lanzó · Acierto",
+        "500 · lanzó · Escuchado",
+        "512 · volvió · Acierto",
+        "512 · volvió · Escuchado",
+        "492 · tuyo · Acierto",
+        "492 · tuyo · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "la medicina",
+      "la mano",
+      "el compañero",
+      "cansado",
+      "seguro",
+      "encontrar",
+      "salir",
+      "el viajero",
+      "fiebre",
+      "almuerzo",
+      "cuestan",
+      "trabajó",
+      "red",
+      "llegaron",
+      "entonces",
+      "celebró",
+      "enojado",
+      "la oreja",
+      "llegué",
+      "rey",
+      "escudo",
+      "entró",
+      "lanzó",
+      "volvió",
+      "tuyo"
+    ],
+    "heard": [
+      "la medicina",
+      "la mano",
+      "el compañero",
+      "cansado",
+      "seguro",
+      "encontrar",
+      "salir",
+      "el viajero",
+      "fiebre",
+      "almuerzo",
+      "cuestan",
+      "trabajó",
+      "red",
+      "llegaron",
+      "entonces",
+      "celebró",
+      "enojado",
+      "la oreja",
+      "llegué",
+      "rey",
+      "escudo",
+      "entró",
+      "lanzó",
+      "volvió",
+      "tuyo"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Sube · El bulto azul es tuyo. Tómalo · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Volvió el viajero. Sube la cadena · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Entró en la casa. Abre la puerta · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Salta dos veces con el rey",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Despierta al dragón enojado · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Llegaron los viajeros. Sube · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Cuestan cinco. Toma el imán · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · El viajero espera. Toma la piedra · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Ponte el casco para ir seguro · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Lava la mano. Recoge agua · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

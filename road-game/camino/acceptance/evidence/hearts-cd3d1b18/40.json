@@ -1,0 +1,76 @@
+{
+  "game": 40,
+  "build": "cd3d1b18c967fb7f23e0c8b86f530494cd3006cd69aeed31cc4fe84f3b0f4db3",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "room": 4,
+        "x": 2.874166666666666,
+        "y": 1.181111111111111,
+        "tip": "Espera a que se crucen las cabinas.",
+        "msg": "Ascensor · Saltaste fuera de fase"
+      }
+    },
+    "actions": 2003
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "room": 4,
+        "x": 2.874166666666666,
+        "y": 1.181111111111111,
+        "tip": "Espera a que se crucen las cabinas.",
+        "msg": "Ascensor · Saltaste fuera de fase"
+      }
+    },
+    "actions": 2003
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "room": 4,
+        "x": 3.0233333333333325,
+        "y": 1.23,
+        "tip": "Espera a que se crucen las cabinas.",
+        "msg": "Ascensor izquierdo · Cambia al cruzarse"
+      }
+    },
+    "actions": 2002
+  },
+  "restart": true,
+  "passed": true
+}

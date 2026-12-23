@@ -1,0 +1,25 @@
+{
+  "game": 8,
+  "build": "8240c68c9271b0f5fdc447a5370865c89dcf946d9ceab23bc0574e4ced4bf080",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 2.66666666666666,
+      "tip": "Salta sobre el ratón →"
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 2.674999999999993,
+      "tip": "Salta sobre el ratón →"
+    }
+  },
+  "passed": true
+}

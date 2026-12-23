@@ -1,0 +1,550 @@
+[
+  {
+    "word": "vende",
+    "prompt": "La tienda vende imanes. Atrae las cinco monedas del mostrador.",
+    "correction": "La otra tienda vende flores.",
+    "actions": [
+      {
+        "art": "magnet",
+        "move": "press",
+        "recovery": "vende · Derecha →"
+      },
+      {
+        "art": "coin",
+        "move": "touch",
+        "recovery": "vende · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "flower"
+    ]
+  },
+  {
+    "word": "vestido",
+    "prompt": "Ponte el vestido de lana y pasa sobre el hielo.",
+    "correction": "La camisa no abriga bastante.",
+    "actions": [
+      {
+        "art": "dress",
+        "move": "press",
+        "recovery": "vestido · ← Izquierda"
+      },
+      {
+        "art": "ice",
+        "move": "shield",
+        "recovery": "vestido · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "shirt"
+    ]
+  },
+  {
+    "word": "estos",
+    "prompt": "Sigue estos dos faroles rojos y trepa por la cuerda del fondo.",
+    "correction": "Sigue el rojo desde la primera marca.",
+    "actions": [
+      {
+        "art": "redDye",
+        "move": "touch",
+        "recovery": "estos · Derecha →"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "estos · Derecha →"
+      },
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "estos · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "blueDye"
+    ]
+  },
+  {
+    "word": "cuerpo",
+    "prompt": "Mueve el cuerpo de lado a lado y dispara las estrellas hacia los dos globos.",
+    "correction": "Empieza por la izquierda.",
+    "actions": [
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "cuerpo · ← Izquierda"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "cuerpo · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "ojo",
+    "prompt": "Cubre el ojo del viajero. Lleva una venda al dispensario de la colina.",
+    "correction": "El pañuelo no está limpio.",
+    "actions": [
+      {
+        "art": "bandage",
+        "move": "press",
+        "recovery": "ojo · Derecha →"
+      },
+      {
+        "art": "rock",
+        "move": "jump",
+        "recovery": "ojo · ← Izquierda"
+      },
+      {
+        "art": "hospital",
+        "move": "deliver",
+        "recovery": "ojo · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "scarf"
+    ]
+  },
+  {
+    "word": "tío",
+    "prompt": "Tu tío salta por la entrada de la cueva. Repite sus dos saltos.",
+    "correction": "El niño espera junto al río.",
+    "actions": [
+      {
+        "art": "neighbor",
+        "move": "touch",
+        "recovery": "tío · ← Izquierda"
+      },
+      {
+        "art": "log",
+        "move": "jump",
+        "recovery": "tío · ← Izquierda"
+      },
+      {
+        "art": "log",
+        "move": "jump",
+        "recovery": "tío · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "child"
+    ]
+  },
+  {
+    "word": "falda",
+    "prompt": "Elige la falda de cuero y pasa sobre la maleza.",
+    "correction": "El pantalón es de seda.",
+    "actions": [
+      {
+        "art": "skirt",
+        "move": "press",
+        "recovery": "falda · Derecha →"
+      },
+      {
+        "art": "thorn",
+        "move": "shield",
+        "recovery": "falda · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "pants"
+    ]
+  },
+  {
+    "word": "malo",
+    "prompt": "El dragón malo vigila la cueva. Despiértalo y escapa saltando el cargamento.",
+    "correction": "Salta antes de tocar la carga.",
+    "actions": [
+      {
+        "art": "dragon",
+        "move": "press",
+        "recovery": "malo · ← Izquierda"
+      },
+      {
+        "art": "crate",
+        "move": "jump",
+        "recovery": "malo · ← Izquierda"
+      },
+      {
+        "art": "gate",
+        "move": "door",
+        "recovery": "malo · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "caro",
+    "prompt": "El carro caro cuesta diez. Sube y evita los dos obstáculos.",
+    "correction": "Dos monedas pagan el viaje barato.",
+    "actions": [
+      {
+        "art": "#10",
+        "move": "press",
+        "recovery": "caro · Derecha →"
+      },
+      {
+        "art": "rail",
+        "move": "jump",
+        "recovery": "caro · ← Izquierda"
+      },
+      {
+        "art": "log",
+        "move": "jump",
+        "recovery": "caro · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "#2"
+    ]
+  },
+  {
+    "word": "color",
+    "prompt": "Dale color al camino. Salta por tres faroles con el tinte azul.",
+    "correction": "Evita el rojo.",
+    "actions": [
+      {
+        "art": "blueDye",
+        "move": "touch",
+        "recovery": "color · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "jump",
+        "recovery": "color · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "jump",
+        "recovery": "color · Derecha →"
+      },
+      {
+        "art": "lamp",
+        "move": "jump",
+        "recovery": "color · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "redDye"
+    ]
+  },
+  {
+    "word": "esa",
+    "prompt": "Esa roca blanca es el primer escalón. Sube por la cadena y enciende el farol.",
+    "correction": "El tronco no sostiene la cuerda.",
+    "actions": [
+      {
+        "art": "stone",
+        "move": "touch",
+        "recovery": "esa · Derecha →"
+      },
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "esa · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "esa · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "log"
+    ]
+  },
+  {
+    "word": "cinturón",
+    "prompt": "Ajusta el cinturón para cruzar el vendaval sin perder la bolsa.",
+    "correction": "La bufanda se suelta.",
+    "actions": [
+      {
+        "art": "belt",
+        "move": "press",
+        "recovery": "cinturón · ← Izquierda"
+      },
+      {
+        "art": "gust",
+        "move": "shield",
+        "recovery": "cinturón · ← Izquierda"
+      },
+      {
+        "art": "bag",
+        "move": "press",
+        "recovery": "cinturón · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "scarf"
+    ]
+  },
+  {
+    "word": "nos levantamos",
+    "prompt": "Nos levantamos juntos. Pisa la placa y sube las escaleras hasta la bandera.",
+    "correction": "La placa verde sube las losas.",
+    "actions": [
+      {
+        "art": "greenTile",
+        "move": "press",
+        "recovery": "nos levantamos · Derecha →"
+      },
+      {
+        "art": "steps",
+        "move": "jump",
+        "recovery": "nos levantamos · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "nos levantamos · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "redTile"
+    ]
+  },
+  {
+    "word": "temprano",
+    "prompt": "Llegaste temprano. Descansa a la sombra hasta que se ponga el sol.",
+    "correction": "Elige el árbol alto.",
+    "actions": [
+      {
+        "art": "pine",
+        "move": "press",
+        "recovery": "temprano · ← Izquierda"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "temprano · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "stump"
+    ]
+  },
+  {
+    "word": "desayuno",
+    "prompt": "Come el pan del desayuno para romper las cajas y llegar al farol.",
+    "correction": "El agua no basta.",
+    "actions": [
+      {
+        "art": "bread",
+        "move": "press",
+        "recovery": "desayuno · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "smash",
+        "recovery": "desayuno · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "desayuno · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "water"
+    ]
+  },
+  {
+    "word": "pierna",
+    "prompt": "Cura la pierna herida. Mantén Acción hasta terminar la venda.",
+    "correction": "La bota indica dónde está la lesión.",
+    "actions": [
+      {
+        "art": "boot",
+        "move": "touch",
+        "recovery": "pierna · ← Izquierda"
+      },
+      {
+        "art": "injured",
+        "move": "heal",
+        "recovery": "pierna · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "me peino",
+    "prompt": "Me peino con el peine y me pongo el casco antes de pasar las chispas.",
+    "correction": "Primero el peine.",
+    "actions": [
+      {
+        "art": "comb",
+        "move": "press",
+        "recovery": "me peino · Derecha →"
+      },
+      {
+        "art": "helm",
+        "move": "press",
+        "recovery": "me peino · ← Izquierda"
+      },
+      {
+        "art": "fire",
+        "move": "shield",
+        "recovery": "me peino · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "hat"
+    ]
+  },
+  {
+    "word": "enfermo",
+    "prompt": "Lleva pan al enfermo y comparte el resto con su vecino.",
+    "correction": "Elige pan blando.",
+    "actions": [
+      {
+        "art": "bread",
+        "move": "press",
+        "recovery": "enfermo · ← Izquierda"
+      },
+      {
+        "art": "injured",
+        "move": "deliver",
+        "recovery": "enfermo · ← Izquierda"
+      },
+      {
+        "art": "neighbor",
+        "move": "deliver",
+        "recovery": "enfermo · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "apple"
+    ]
+  },
+  {
+    "word": "dolor",
+    "prompt": "Alivia el dolor de los niños. Activa las estrellas de rescate en ambos lados.",
+    "correction": "Libera a los dos.",
+    "actions": [
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "dolor · Derecha →"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "dolor · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "le duele",
+    "prompt": "Le duele el brazo. Lleva la venda por las losas hasta la clínica.",
+    "correction": "No uses una cuerda.",
+    "actions": [
+      {
+        "art": "bandage",
+        "move": "press",
+        "recovery": "le duele · Derecha →"
+      },
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "le duele · ← Izquierda"
+      },
+      {
+        "art": "hospital",
+        "move": "deliver",
+        "recovery": "le duele · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "chain"
+    ]
+  },
+  {
+    "word": "prima",
+    "prompt": "Tu prima sujeta la palanca. Corre a la placa antes de que se cierre.",
+    "correction": "Elige la placa del sol.",
+    "actions": [
+      {
+        "art": "child",
+        "move": "press",
+        "recovery": "prima · Derecha →"
+      },
+      {
+        "art": "sunGate",
+        "move": "dash",
+        "recovery": "prima · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "moonGate"
+    ]
+  },
+  {
+    "word": "vecina",
+    "prompt": "La vecina quiere cruzar. Imita sus saltos sobre los dos arroyos.",
+    "correction": "Salta antes de llegar al agua.",
+    "actions": [
+      {
+        "art": "mother",
+        "move": "touch",
+        "recovery": "vecina · ← Izquierda"
+      },
+      {
+        "art": "pool",
+        "move": "jump",
+        "recovery": "vecina · ← Izquierda"
+      },
+      {
+        "art": "pool",
+        "move": "jump",
+        "recovery": "vecina · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "sus",
+    "prompt": "Recoge sus mantas y lánzalas al carro que espera junto a la cresta.",
+    "correction": "Son las mantas blancas.",
+    "actions": [
+      {
+        "art": "linen",
+        "move": "press",
+        "recovery": "sus · Derecha →"
+      },
+      {
+        "art": "wagon",
+        "move": "toss",
+        "recovery": "sus · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "shirt"
+    ]
+  },
+  {
+    "word": "orgulloso",
+    "prompt": "El corredor orgulloso te reta. Salta la carga y cruza la meta antes que él.",
+    "correction": "Mantén el ritmo hasta la bandera.",
+    "actions": [
+      {
+        "art": "guard",
+        "move": "touch",
+        "recovery": "orgulloso · ← Izquierda"
+      },
+      {
+        "art": "stack",
+        "move": "jump",
+        "recovery": "orgulloso · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "orgulloso · Derecha →"
+      }
+    ],
+    "alternatives": []
+  }
+]

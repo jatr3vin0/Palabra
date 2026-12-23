@@ -1,0 +1,314 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 20,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0,
+      "y": 0,
+      "z": 2.802166666666665,
+      "v": 0,
+      "t": 0.7166666666666666,
+      "task": "vende"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0.007291666666666667,
+      "y": 0.09208333333333334,
+      "z": 3.087749999999997,
+      "v": 3.5250000000000004,
+      "t": 0.7999999999999996,
+      "task": "vende"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/24\nSeguir · vende\n\nArrastra para girar, toca para saltar y desliza hacia abajo para actuar. Toca la palabra para volver a escucharla.\n\nBeginner\nOriginal pace\nHow to play\n\nArrastra para girar o mantén un lado. Toca para saltar. Desliza hacia abajo para frenar o usa Acción.\n\nAscuas\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · El Palacio y los Gigantes\nElegir entre los 40 caminos\nResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "La tienda vende imanes · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "La tienda vende imanes · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 9,
+      "words": 24,
+      "total": 24,
+      "coins": 181,
+      "settled": 181,
+      "reportLog": [
+        "488 · orgulloso · Acierto",
+        "488 · orgulloso · Escuchado",
+        "480 · sus · Acierto",
+        "480 · sus · Escuchado",
+        "476 · vecina · Acierto",
+        "476 · vecina · Escuchado",
+        "472 · prima · Acierto",
+        "472 · prima · Escuchado",
+        "464 · le duele · Acierto",
+        "464 · le duele · Escuchado",
+        "460 · dolor · Acierto",
+        "460 · dolor · Escuchado",
+        "456 · enfermo · Acierto",
+        "456 · enfermo · Escuchado",
+        "432 · me peino · Acierto",
+        "432 · me peino · Escuchado",
+        "452 · pierna · Acierto",
+        "452 · pierna · Escuchado",
+        "440 · desayuno · Acierto",
+        "440 · desayuno · Escuchado",
+        "436 · temprano · Acierto",
+        "436 · temprano · Escuchado",
+        "428 · nos levantamos · Acierto",
+        "428 · nos levantamos · Escuchado",
+        "412 · cinturón · Acierto",
+        "412 · cinturón · Escuchado",
+        "424 · esa · Acierto",
+        "424 · esa · Escuchado",
+        "416 · color · Acierto",
+        "416 · color · Escuchado",
+        "400 · caro · Acierto",
+        "400 · caro · Escuchado",
+        "484 · malo · Acierto",
+        "484 · malo · Escuchado",
+        "408 · falda · Acierto",
+        "408 · falda · Escuchado",
+        "468 · tío · Acierto",
+        "468 · tío · Escuchado",
+        "448 · ojo · Acierto",
+        "448 · ojo · Escuchado",
+        "444 · cuerpo · Acierto",
+        "444 · cuerpo · Escuchado",
+        "420 · estos · Acierto",
+        "420 · estos · Escuchado",
+        "404 · vestido · Acierto",
+        "404 · vestido · Escuchado",
+        "396 · vende · Acierto",
+        "396 · vende · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "orgulloso",
+      "sus",
+      "vecina",
+      "prima",
+      "le duele",
+      "dolor",
+      "enfermo",
+      "me peino",
+      "pierna",
+      "desayuno",
+      "temprano",
+      "nos levantamos",
+      "cinturón",
+      "esa",
+      "color",
+      "caro",
+      "malo",
+      "falda",
+      "tío",
+      "ojo",
+      "cuerpo",
+      "estos",
+      "vestido",
+      "vende"
+    ],
+    "heard": [
+      "orgulloso",
+      "sus",
+      "vecina",
+      "prima",
+      "le duele",
+      "dolor",
+      "enfermo",
+      "me peino",
+      "pierna",
+      "desayuno",
+      "temprano",
+      "nos levantamos",
+      "cinturón",
+      "esa",
+      "color",
+      "caro",
+      "malo",
+      "falda",
+      "tío",
+      "ojo",
+      "cuerpo",
+      "estos",
+      "vestido",
+      "vende"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · La tienda vende imanes · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Furia · viento Salta o usa el escudo.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Ponte el vestido · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Mueve el cuerpo. Libera el globo · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Ponte la falda · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Elige el color azul",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Nos levantamos. Activa el verde · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Busca la pierna junto a la bota",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Toma pan para el enfermo · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Le duele el brazo. Toma la venda · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sigue a la vecina",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

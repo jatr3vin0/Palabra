@@ -1,0 +1,127 @@
+{
+  "game": 19,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 1.1833333333333316,
+        "room": 0,
+        "x": 5.733333333333324,
+        "y": 0.5974454030042426,
+        "tip": "Escudo o cabina · Acción",
+        "msg": "← Recupera el corazón"
+      }
+    },
+    "actions": 142
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 1.3833333333333309,
+        "room": 0,
+        "x": 5.733333333333324,
+        "y": 0,
+        "tip": "Escudo o cabina · Acción",
+        "msg": "← Recupera el corazón"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 1.1833333333333316,
+        "room": 0,
+        "x": 5.733333333333324,
+        "y": 0.5974454030042426,
+        "tip": "Escudo o cabina · Acción",
+        "msg": ""
+      }
+    },
+    "actions": 142
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 1.1833333333333316,
+        "room": 0,
+        "x": 5.733333333333324,
+        "y": 0.5974454030042426,
+        "tip": "Escudo o cabina · Acción",
+        "msg": ""
+      }
+    },
+    "actions": 142
+  },
+  "restart": true,
+  "earned": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 5,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 7.658333333333504,
+        "room": 2,
+        "x": 8.966666666666645,
+        "y": 0,
+        "tip": "Mantén Acción contra el ave",
+        "msg": "Corazón entregado · +2 vidas"
+      }
+    },
+    "actions": 919
+  },
+  "passed": true
+}

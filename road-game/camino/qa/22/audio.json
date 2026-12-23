@@ -1,0 +1,202 @@
+[
+  {
+    "target": "tuyo",
+    "text": "El bulto azul es tuyo. Tómalo",
+    "lang": "es-ES",
+    "request": 1797563830918,
+    "start": 1797563831003,
+    "end": 1797563833929
+  },
+  {
+    "target": "volvió",
+    "text": "Volvió el viajero. Sube la cadena",
+    "lang": "es-ES",
+    "request": 1797563834322,
+    "start": 1797563834441,
+    "end": 1797563837443
+  },
+  {
+    "target": "lanzó",
+    "text": "Lanzó el saco. Recógelo",
+    "lang": "es-ES",
+    "request": 1797563837836,
+    "start": 1797563837906,
+    "end": 1797563840464
+  },
+  {
+    "target": "entró",
+    "text": "Entró en la casa. Abre la puerta",
+    "lang": "es-ES",
+    "request": 1797563840853,
+    "start": 1797563840915,
+    "end": 1797563843841
+  },
+  {
+    "target": "escudo",
+    "text": "Toma el escudo",
+    "lang": "es-ES",
+    "request": 1797563844266,
+    "start": 1797563844339,
+    "end": 1797563845739
+  },
+  {
+    "target": "rey",
+    "text": "Salta dos veces con el rey",
+    "lang": "es-ES",
+    "request": 1797563846228,
+    "start": 1797563846409,
+    "end": 1797563848764
+  },
+  {
+    "target": "llegué",
+    "text": "Llegué al segundo piso. Sube",
+    "lang": "es-ES",
+    "request": 1797563849158,
+    "start": 1797563849247,
+    "end": 1797563851989
+  },
+  {
+    "target": "la oreja",
+    "text": "Recoge la venda para la oreja",
+    "lang": "es-ES",
+    "request": 1797563852386,
+    "start": 1797563852470,
+    "end": 1797563854802
+  },
+  {
+    "target": "enojado",
+    "text": "Despierta al dragón enojado",
+    "lang": "es-ES",
+    "request": 1797563855202,
+    "start": 1797563855338,
+    "end": 1797563857480
+  },
+  {
+    "target": "celebró",
+    "text": "El pueblo celebró. Salta a la campana",
+    "lang": "es-ES",
+    "request": 1797563857921,
+    "start": 1797563857987,
+    "end": 1797563861267
+  },
+  {
+    "target": "entonces",
+    "text": "Espera bajo la roca. Entonces avanza",
+    "lang": "es-ES",
+    "request": 1797563861667,
+    "start": 1797563861708,
+    "end": 1797563865048
+  },
+  {
+    "target": "llegaron",
+    "text": "Llegaron los viajeros. Sube",
+    "lang": "es-ES",
+    "request": 1797563865463,
+    "start": 1797563865509,
+    "end": 1797563868119
+  },
+  {
+    "target": "red",
+    "text": "Toma la red",
+    "lang": "es-ES",
+    "request": 1797563868572,
+    "start": 1797563868646,
+    "end": 1797563869862
+  },
+  {
+    "target": "trabajó",
+    "text": "Trabajó en la estatua. Empújala",
+    "lang": "es-ES",
+    "request": 1797563870250,
+    "start": 1797563870297,
+    "end": 1797563873193
+  },
+  {
+    "target": "cuestan",
+    "text": "Cuestan cinco. Toma el imán",
+    "lang": "es-ES",
+    "request": 1797563873586,
+    "start": 1797563873635,
+    "end": 1797563876464
+  },
+  {
+    "target": "almuerzo",
+    "text": "Come el pan del almuerzo",
+    "lang": "es-ES",
+    "request": 1797563876863,
+    "start": 1797563876934,
+    "end": 1797563879000
+  },
+  {
+    "target": "fiebre",
+    "text": "Tienen fiebre. Libera el globo",
+    "lang": "es-ES",
+    "request": 1797563879408,
+    "start": 1797563879488,
+    "end": 1797563882284
+  },
+  {
+    "target": "el viajero",
+    "text": "El viajero espera. Toma la piedra",
+    "lang": "es-ES",
+    "request": 1797563882684,
+    "start": 1797563882735,
+    "end": 1797563885644
+  },
+  {
+    "target": "salir",
+    "text": "Para salir entra en la casa",
+    "lang": "es-ES",
+    "request": 1797563886033,
+    "start": 1797563886108,
+    "end": 1797563888190
+  },
+  {
+    "target": "encontrar",
+    "text": "Para encontrar el paso enciende el farol",
+    "lang": "es-ES",
+    "request": 1797563888584,
+    "start": 1797563888628,
+    "end": 1797563891714
+  },
+  {
+    "target": "seguro",
+    "text": "Ponte el casco para ir seguro",
+    "lang": "es-ES",
+    "request": 1797563892122,
+    "start": 1797563892195,
+    "end": 1797563894611
+  },
+  {
+    "target": "cansado",
+    "text": "Estás cansado. Cruza en verde",
+    "lang": "es-ES",
+    "request": 1797563894999,
+    "start": 1797563895045,
+    "end": 1797563898090
+  },
+  {
+    "target": "el compañero",
+    "text": "El compañero salta. Imítalo dos veces",
+    "lang": "es-ES",
+    "request": 1797563898547,
+    "start": 1797563898611,
+    "end": 1797563902082
+  },
+  {
+    "target": "la mano",
+    "text": "Lava la mano. Recoge agua",
+    "lang": "es-ES",
+    "request": 1797563902532,
+    "start": 1797563902601,
+    "end": 1797563905177
+  },
+  {
+    "target": "la medicina",
+    "text": "Lleva la medicina al enfermo",
+    "lang": "es-ES",
+    "request": 1797563905584,
+    "start": 1797563905636,
+    "end": 1797563907813
+  }
+]

@@ -1,0 +1,10 @@
+P|The tray gauge ignored jumping. Added jump instability, visible tray tilt and a despacio cue.
+P|Sacks compressed without pushing. They now slide toward the stack before the timed ascent.
+P|The guest lacked soup, lane signs and a time cost. Added all three.
+P|There was no low reward or overshoot. Added the low shelf coin and a dropped stack for excessive charge.
+P|The ball was single-use. It now rolls under a gate or bounces high, clears a defender and can be retrieved without farming tips.
+P|The kitchen rejected out-of-order delivery. It now accepts any outstanding dish and breaks the tip chain for serving out of order.
+P|The floor dried without a flour animation. Added a thrown sack and dust over the slick.
+C|The descending guest blocks the ladder until the waiting window ends.
+P|Three presses skipped floors invisibly. Added a loaded bread lift and audible count.
+P|The final timer renewed with no consequence. A missed exit now sends the player back across the darkening room with deliveries retained.

@@ -1,0 +1,25 @@
+{
+  "game": 33,
+  "build": "8240c68c9271b0f5fdc447a5370865c89dcf946d9ceab23bc0574e4ced4bf080",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 3
+    },
+    "before": {
+      "lives": 4,
+      "shield": 0,
+      "deaths": 0,
+      "time": 14.599999999999811,
+      "tip": "Sube al minutero. La aguja roja es peligrosa."
+    },
+    "after": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 1,
+      "time": 14.608333333333144,
+      "tip": "Sube al minutero. La aguja roja es peligrosa."
+    }
+  },
+  "passed": true
+}

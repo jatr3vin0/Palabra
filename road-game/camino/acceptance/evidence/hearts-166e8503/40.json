@@ -1,0 +1,103 @@
+{
+  "game": 40,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 16.69166666666636,
+        "room": 4,
+        "x": 2.874166666666666,
+        "y": 1.181111111111111,
+        "tip": "Espera a que se crucen las cabinas.",
+        "msg": "Ascensor · Saltaste fuera de fase"
+      }
+    },
+    "actions": 2003
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 16.89166666666635,
+        "room": 4,
+        "x": 1.07,
+        "y": -0.0475,
+        "tip": "Espera a que se crucen las cabinas.",
+        "msg": "Ascensor · Saltaste fuera de fase"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 16.69166666666636,
+        "room": 4,
+        "x": 2.874166666666666,
+        "y": 1.181111111111111,
+        "tip": "Espera a que se crucen las cabinas.",
+        "msg": "Ascensor · Saltaste fuera de fase"
+      }
+    },
+    "actions": 2003
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 16.683333333333028,
+        "room": 4,
+        "x": 3.0233333333333325,
+        "y": 1.23,
+        "tip": "Espera a que se crucen las cabinas.",
+        "msg": "Ascensor izquierdo · Cambia al cruzarse"
+      }
+    },
+    "actions": 2002
+  },
+  "restart": true,
+  "passed": true
+}

@@ -1,0 +1,308 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 9,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 3,
+      "y": 0,
+      "v": 0,
+      "t": 0.26666666666666666,
+      "dir": 1,
+      "task": "jardín"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 3.290694444444445,
+      "y": 0,
+      "v": 0,
+      "t": 0.5250000000000006,
+      "dir": 1,
+      "task": "jardín"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/25\nSeguir · jardín\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nLas chimeneas\n\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · Las Salas del Intérprete\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Toma la semilla para el jardín",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Toma la semilla para el jardín",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 8,
+      "words": 25,
+      "total": 25,
+      "coins": 244,
+      "settled": 244,
+      "reportLog": [
+        "293 · paz · Acierto",
+        "293 · paz · Escuchado",
+        "289 · papá · Acierto",
+        "289 · papá · Escuchado",
+        "285 · cuál · Acierto",
+        "285 · cuál · Escuchado",
+        "281 · dónde · Acierto",
+        "281 · dónde · Escuchado",
+        "277 · bebé · Acierto",
+        "277 · bebé · Escuchado",
+        "273 · invierno · Acierto",
+        "273 · invierno · Escuchado",
+        "269 · oscuro · Acierto",
+        "269 · oscuro · Escuchado",
+        "249 · septiembre · Acierto",
+        "249 · septiembre · Escuchado",
+        "221 · dieciocho · Acierto",
+        "221 · dieciocho · Escuchado",
+        "265 · salud · Acierto",
+        "265 · salud · Escuchado",
+        "261 · nublado · Acierto",
+        "261 · nublado · Escuchado",
+        "253 · hospital · Acierto",
+        "253 · hospital · Escuchado",
+        "245 · junio · Acierto",
+        "245 · junio · Escuchado",
+        "213 · once · Acierto",
+        "213 · once · Escuchado",
+        "225 · tienes · Acierto",
+        "225 · tienes · Escuchado",
+        "217 · cámara · Acierto",
+        "217 · cámara · Escuchado",
+        "205 · teléfono · Acierto",
+        "205 · teléfono · Escuchado",
+        "237 · fecha · Acierto",
+        "237 · fecha · Escuchado",
+        "209 · ocho · Acierto",
+        "209 · ocho · Escuchado",
+        "257 · hace viento · Acierto",
+        "257 · hace viento · Escuchado",
+        "241 · estudiante · Acierto",
+        "241 · estudiante · Escuchado",
+        "229 · escuela · Acierto",
+        "229 · escuela · Escuchado",
+        "233 · sábado · Acierto",
+        "233 · sábado · Escuchado",
+        "201 · uno · Acierto",
+        "201 · uno · Escuchado",
+        "197 · jardín · Acierto",
+        "197 · jardín · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "paz",
+      "papá",
+      "cuál",
+      "dónde",
+      "bebé",
+      "invierno",
+      "oscuro",
+      "septiembre",
+      "dieciocho",
+      "salud",
+      "nublado",
+      "hospital",
+      "junio",
+      "once",
+      "tienes",
+      "cámara",
+      "teléfono",
+      "fecha",
+      "ocho",
+      "hace viento",
+      "estudiante",
+      "escuela",
+      "sábado",
+      "uno",
+      "jardín"
+    ],
+    "heard": [
+      "paz",
+      "papá",
+      "cuál",
+      "dónde",
+      "bebé",
+      "invierno",
+      "oscuro",
+      "septiembre",
+      "dieciocho",
+      "salud",
+      "nublado",
+      "hospital",
+      "junio",
+      "once",
+      "tienes",
+      "cámara",
+      "teléfono",
+      "fecha",
+      "ocho",
+      "hace viento",
+      "estudiante",
+      "escuela",
+      "sábado",
+      "uno",
+      "jardín"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Toma la semilla para el jardín · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Golpea el dieciocho de un salto.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Golpea el doce de un salto.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Golpea el veinte de un salto.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Elige el sábado · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Hace viento. Salta en la corriente",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Contesta el teléfono · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Salta bajo el once",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Deja el cielo nublado con vapor · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Elige septiembre · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Recoge la manta del bebé · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Trae la paz. Toma la paloma · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

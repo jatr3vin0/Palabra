@@ -1,0 +1,309 @@
+{
+  "build": "22736cc83111cd84c65e4d498e632fc4e753c89c08b0a2b31cbbb042c3874b48",
+  "demoHash": "75f37ce243ffd1c629b6207c0c9d5fe917cac8c8fc5193a00a5abb64cdff3f36",
+  "game": 40,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.5333333333333339,
+      "dir": 1,
+      "task": "el dilema"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.2766944444444444,
+      "y": 0,
+      "v": 0,
+      "t": 0.9499999999999991,
+      "dir": 1,
+      "task": "el dilema"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/23\nSeguir · el dilema\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nEl pozo de marfil\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · La Última Jornada\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Resuelve el dilema. Toma la hoja sellada",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Resuelve el dilema. Toma la hoja sellada",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 11,
+      "words": 23,
+      "total": 23,
+      "coins": 300,
+      "settled": 300,
+      "reportLog": [
+        "974 · mensaje · Acierto",
+        "974 · mensaje · Escuchado",
+        "970 · artículo · Acierto",
+        "970 · artículo · Escuchado",
+        "966 · la generosidad · Acierto",
+        "966 · la generosidad · Escuchado",
+        "962 · la presunción · Acierto",
+        "962 · la presunción · Escuchado",
+        "958 · la integridad · Acierto",
+        "958 · la integridad · Escuchado",
+        "954 · la austeridad · Acierto",
+        "954 · la austeridad · Escuchado",
+        "946 · exhortar · Acierto",
+        "946 · exhortar · Escuchado",
+        "942 · inferir · Acierto",
+        "942 · inferir · Escuchado",
+        "938 · perseverar · Acierto",
+        "938 · perseverar · Escuchado",
+        "934 · fomentar · Acierto",
+        "934 · fomentar · Escuchado",
+        "930 · menoscabar · Acierto",
+        "930 · menoscabar · Escuchado",
+        "922 · la gloria · Acierto",
+        "922 · la gloria · Escuchado",
+        "910 · la senda · Acierto",
+        "910 · la senda · Escuchado",
+        "906 · el peregrino · Acierto",
+        "906 · el peregrino · Escuchado",
+        "898 · sin querer · Acierto",
+        "898 · sin querer · Escuchado",
+        "894 · el sacrificio · Acierto",
+        "894 · el sacrificio · Escuchado",
+        "890 · la templanza · Acierto",
+        "890 · la templanza · Escuchado",
+        "950 · la insensatez · Acierto",
+        "950 · la insensatez · Escuchado",
+        "926 · discernir · Acierto",
+        "926 · discernir · Escuchado",
+        "918 · la parábola · Acierto",
+        "918 · la parábola · Escuchado",
+        "914 · el júbilo · Acierto",
+        "914 · el júbilo · Escuchado",
+        "902 · dar fruto · Acierto",
+        "902 · dar fruto · Escuchado",
+        "886 · el dilema · Acierto",
+        "886 · el dilema · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "correct": [
+      "974 · mensaje · Acierto",
+      "970 · artículo · Acierto",
+      "966 · la generosidad · Acierto",
+      "962 · la presunción · Acierto",
+      "958 · la integridad · Acierto",
+      "954 · la austeridad · Acierto",
+      "946 · exhortar · Acierto",
+      "942 · inferir · Acierto",
+      "938 · perseverar · Acierto",
+      "934 · fomentar · Acierto",
+      "930 · menoscabar · Acierto",
+      "922 · la gloria · Acierto",
+      "910 · la senda · Acierto",
+      "906 · el peregrino · Acierto",
+      "898 · sin querer · Acierto",
+      "894 · el sacrificio · Acierto",
+      "890 · la templanza · Acierto",
+      "950 · la insensatez · Acierto",
+      "926 · discernir · Acierto",
+      "918 · la parábola · Acierto",
+      "914 · el júbilo · Acierto",
+      "902 · dar fruto · Acierto",
+      "886 · el dilema · Acierto"
+    ],
+    "heard": [
+      "974 · mensaje · Escuchado",
+      "970 · artículo · Escuchado",
+      "966 · la generosidad · Escuchado",
+      "962 · la presunción · Escuchado",
+      "958 · la integridad · Escuchado",
+      "954 · la austeridad · Escuchado",
+      "946 · exhortar · Escuchado",
+      "942 · inferir · Escuchado",
+      "938 · perseverar · Escuchado",
+      "934 · fomentar · Escuchado",
+      "930 · menoscabar · Escuchado",
+      "922 · la gloria · Escuchado",
+      "910 · la senda · Escuchado",
+      "906 · el peregrino · Escuchado",
+      "898 · sin querer · Escuchado",
+      "894 · el sacrificio · Escuchado",
+      "890 · la templanza · Escuchado",
+      "950 · la insensatez · Escuchado",
+      "926 · discernir · Escuchado",
+      "918 · la parábola · Escuchado",
+      "914 · el júbilo · Escuchado",
+      "902 · dar fruto · Escuchado",
+      "886 · el dilema · Escuchado"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Sube · Resuelve el dilema. Toma la hoja sellada · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Espera la cabina izquierda.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Treinta monedas. ¡Una vida más!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Salta a la campana con júbilo, el júbilo",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Para discernir elige papel · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · El sacrificio empieza en la cabina · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Imita al peregrino. Salta dos veces, el peregrino",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Busca la gloria. Toma la estrella · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Hay que perseverar. Rebota en el resorte",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Practica la austeridad. Toma pan · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Huye de la presunción. Despierta al dragón · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para leer el artículo toma luz · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "errors": []
+  }
+}

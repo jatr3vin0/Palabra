@@ -1,0 +1,357 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 2,
+  "renderer": "WebGL requested",
+  "touch": {
+    "passed": false,
+    "message": "locator.tap: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#voice')\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"voice\"> Inclina la balsa hacia las banderas.</button>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing tap action\u001b[22m\n",
+    "errors": [],
+    "last": {
+      "active": true,
+      "viewing": false,
+      "ending": false,
+      "record": {
+        "active": true,
+        "bonus": true,
+        "n": 0,
+        "x": 0,
+        "y": 0,
+        "z": 0.05,
+        "v": 0,
+        "t": 0.008333333333333333,
+        "task": "pan"
+      },
+      "stats": {
+        "lives": 7,
+        "hints": 8,
+        "shield": 5,
+        "revive": 3,
+        "enemySlow": 0.7,
+        "coinBonus": 2
+      },
+      "lives": 7,
+      "shield": 5,
+      "revive": 3,
+      "hints": 8,
+      "stageEntered": true,
+      "stageExited": false,
+      "pace": 0.81,
+      "reportCount": 0,
+      "moves": [
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "v": 0,
+          "t": 0,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        },
+        {
+          "active": true,
+          "bonus": true,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "task": "pan"
+        }
+      ],
+      "prompt": "Inclina la balsa hacia las banderas.",
+      "panel": "",
+      "clock": 0,
+      "t": 0.008333333333333333,
+      "audioState": "running",
+      "speech": [
+        {
+          "text": "Inclina la balsa hacia las banderas.",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "Inclina la balsa hacia las banderas. Corriente rápida en el centro.",
+          "language": "es-ES",
+          "volume": 1
+        }
+      ],
+      "input": [
+        {
+          "type": "pointerdown",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerup",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerdown",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerdown",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerup",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerdown",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerup",
+          "id": 5,
+          "target": "voice"
+        }
+      ]
+    }
+  }
+}

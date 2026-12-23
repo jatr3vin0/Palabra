@@ -1,0 +1,117 @@
+plain gate.mjs passed
+plain inn.mjs passed
+plain lions.mjs FAILED
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 3
+
+    at drive (file:///workspace/road-game/camino/tests/depth.ts:31:25)
+    at file:///workspace/road-game/camino/tests/lions.mjs:1:71
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 3,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
+
+plain marsh.mjs passed
+plain maul.mjs passed
+plain meadow.mjs passed
+plain mine.mjs passed
+plain mounts.mjs passed
+plain palace.mjs passed
+plain prison.mjs passed
+plain rake.mjs passed
+plain ravine.mjs passed
+plain replay.mjs passed
+plain roofs.mjs passed
+plain roots.mjs FAILED
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 3
+
+    at check (file:///workspace/road-game/camino/tests/check.ts:34:24)
+    at file:///workspace/road-game/camino/tests/roots.mjs:3:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 3,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
+
+plain salt.mjs passed
+plain shadow.mjs passed
+plain side.mjs passed
+plain tombs.mjs passed
+plain touch.mjs passed
+plain trellis.mjs passed
+plain trial.mjs passed
+plain twins.mjs passed
+plain valley.mjs passed
+plain wall.mjs passed
+plain yard.mjs passed
+armored abyss.mjs passed
+armored arbor.mjs passed
+armored armor.mjs passed
+armored baths.mjs passed
+armored beulah.mjs passed
+armored bonus.mjs passed
+armored catalog.mjs passed
+armored cavern.mjs passed
+armored city.mjs passed
+armored climb.mjs passed
+armored court.mjs passed
+armored cross.mjs passed
+armored crossing.mjs passed
+armored difficulty.mjs passed
+armored dust.mjs passed
+armored enchanted.mjs passed
+armored fair.mjs passed
+armored forge.mjs passed
+armored garden.mjs passed
+armored gate.mjs passed
+armored inn.mjs passed
+armored lions.mjs passed
+armored marsh.mjs passed
+armored maul.mjs passed
+armored meadow.mjs passed
+armored mine.mjs passed
+armored mounts.mjs passed
+armored palace.mjs passed
+armored prison.mjs passed
+armored rake.mjs passed
+armored ravine.mjs passed
+armored replay.mjs passed
+armored roofs.mjs passed
+armored roots.mjs passed
+armored salt.mjs passed
+armored shadow.mjs passed
+armored side.mjs passed
+armored tombs.mjs passed
+armored touch.mjs passed
+armored trellis.mjs passed
+armored trial.mjs passed
+armored twins.mjs passed
+armored valley.mjs passed
+armored wall.mjs passed
+armored yard.mjs passed

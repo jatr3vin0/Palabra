@@ -1,0 +1,1091 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "el trabajo",
+      "art": "crate",
+      "voice": "★ +6 · el trabajo · 1/24 Derecha → · Sube · Empieza el trabajo. Empuja desde la izquierda\nthe work",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Empieza el trabajo. Empuja desde la izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "el trabajo",
+      "art": "lever",
+      "voice": "★ +6 · el trabajo · 1/24 Derecha → · Baja la palanca · Acción\nthe work",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Empieza el trabajo. Empuja desde la izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "memoria",
+      "art": "book",
+      "voice": "memoria · 2/24 Derecha → · Ejercita la memoria. Espera en el libro",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Ejercita la memoria. Espera en el libro"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "memoria",
+      "art": "paper",
+      "voice": "memoria · 2/24 Derecha → · Toma la hoja · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Ejercita la memoria. Espera en el libro"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "memoria",
+      "art": "dove",
+      "voice": "memoria · 2/24 Derecha → · Dásela a la paloma · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Ejercita la memoria. Espera en el libro"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "lograr",
+      "art": "gear",
+      "voice": "lograr · 3/24 Derecha → · Para lograr salir gira la rueda · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Para lograr salir gira la rueda"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "lograr",
+      "art": "steps",
+      "voice": "lograr · 3/24 Derecha → · Sube la escalera · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Para lograr salir gira la rueda"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "lograr",
+      "art": "flag",
+      "voice": "lograr · 3/24 Derecha → · Cae en la bandera",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Para lograr salir gira la rueda"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "la iglesia",
+      "art": "chapel",
+      "voice": "la iglesia · 4/24 Derecha → · Baja · Entra en la iglesia · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Entra en la iglesia"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "la iglesia",
+      "art": "star",
+      "voice": "la iglesia · 4/24 Derecha → · Rebota en la estrella",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Entra en la iglesia"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "palabra",
+      "art": "firefly",
+      "voice": "★ +6 · palabra · 5/24 Derecha → · Forma la palabra SUR. Toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Forma la palabra SUR. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "palabra",
+      "art": "lamp",
+      "voice": "★ +6 · palabra · 5/24 Derecha → · Enciende la luz · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Forma la palabra SUR. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "palabra",
+      "art": "S",
+      "voice": "★ +6 · palabra · 5/24 Derecha → · Busca la S · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Forma la palabra SUR. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "05-3",
+      "word": "palabra",
+      "art": "U",
+      "voice": "★ +6 · palabra · 5/24 Derecha → · Añade la U · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Forma la palabra SUR. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "05-4",
+      "word": "palabra",
+      "art": "R",
+      "voice": "★ +6 · palabra · 5/24 Derecha → · Completa SUR con la R · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Forma la palabra SUR. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "05-5",
+      "word": "palabra",
+      "art": "door",
+      "voice": "★ +6 · palabra · 5/24 Derecha → · Baja · Abre la puerta · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Forma la palabra SUR. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "cantar",
+      "art": "bell",
+      "voice": "cantar · 6/24 Derecha → · Sube · Para cantar salta bajo la campana",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para cantar salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "cantar",
+      "art": "bell",
+      "voice": "cantar · 6/24 Derecha → · Golpea la otra desde abajo",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para cantar salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "cantar",
+      "art": "note",
+      "voice": "cantar · 6/24 Derecha → · Sube · Toma la nota · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para cantar salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "el mar",
+      "art": "stone",
+      "voice": "el mar · 7/24 Derecha → · Cruza el mar. Salta a la piedra",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Cruza el mar. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "el mar",
+      "art": "island",
+      "voice": "el mar · 7/24 Derecha → · Baja · Cae en la isla",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Cruza el mar. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "el mar",
+      "art": "sand",
+      "voice": "el mar · 7/24 Derecha → · Aterriza en la arena",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Cruza el mar. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "secreto",
+      "art": "darkLamp",
+      "voice": "secreto · 8/24 Derecha → · Descubre el secreto. Enciende la luz · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Descubre el secreto. Enciende la luz"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "secreto",
+      "art": "lever",
+      "voice": "secreto · 8/24 Derecha → · Sube · Tira de la palanca · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Descubre el secreto. Enciende la luz"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "secreto",
+      "art": "hidden",
+      "voice": "secreto · 8/24 Derecha → · Abre el paso · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Descubre el secreto. Enciende la luz"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "el deber",
+      "art": "star",
+      "voice": "el deber · 9/24 Derecha → · Baja · Tu deber es rescatar. Lanza la estrella · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "el deber. Tu deber es rescatar. Lanza la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "el deber",
+      "art": "star",
+      "voice": "el deber · 9/24 Derecha → · Libera el segundo globo · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "el deber. Tu deber es rescatar. Lanza la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "el deber",
+      "art": "lock",
+      "voice": "el deber · 9/24 Derecha → · Abre el candado · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "el deber. Tu deber es rescatar. Lanza la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "ayudar",
+      "art": "bandage",
+      "voice": "★ +6 · ayudar · 10/24 Derecha → · Baja · Para ayudar toma la venda · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Para ayudar toma la venda"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "ayudar",
+      "art": "hospital",
+      "voice": "★ +6 · ayudar · 10/24 Derecha → · Sube · Entrégala en la clínica · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Para ayudar toma la venda"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "ayudar",
+      "art": "lever",
+      "voice": "★ +6 · ayudar · 10/24 Derecha → · Activa la palanca · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Para ayudar toma la venda"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "la ofrenda",
+      "art": "bigKey",
+      "voice": "la ofrenda · 11/24 Derecha → · Sube · Lleva la ofrenda. Toma la llave",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Lleva la ofrenda. Toma la llave"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "la ofrenda",
+      "art": "medicine",
+      "voice": "la ofrenda · 11/24 Derecha → · Recoge la medicina · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Lleva la ofrenda. Toma la llave"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "la ofrenda",
+      "art": "injured",
+      "voice": "la ofrenda · 11/24 Derecha → · Cura al viajero · Mantén Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Lleva la ofrenda. Toma la llave"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "idioma",
+      "art": "book",
+      "voice": "idioma · 12/24 Derecha → · El idioma es español. Lee el libro",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "El idioma es español. Lee el libro"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "idioma",
+      "art": "paper",
+      "voice": "idioma · 12/24 Derecha → · Toma la hoja · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "El idioma es español. Lee el libro"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "idioma",
+      "art": "stamp",
+      "voice": "idioma · 12/24 Derecha → · Séllala · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "El idioma es español. Lee el libro"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "la lluvia",
+      "art": "stone",
+      "voice": "la lluvia · 13/24 Derecha → · Evita la lluvia. Salta a la piedra",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Evita la lluvia. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "la lluvia",
+      "art": "rock",
+      "voice": "la lluvia · 13/24 Derecha → · Cae en la roca",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Evita la lluvia. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "la lluvia",
+      "art": "house",
+      "voice": "la lluvia · 13/24 Derecha → · Salta al tejado",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Evita la lluvia. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "oír",
+      "art": "bell",
+      "voice": "oír · 14/24 Derecha → · Para oír salta bajo la campana",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para oír salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "oír",
+      "art": "bell",
+      "voice": "oír · 14/24 Derecha → · Golpea la segunda",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para oír salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "el fruto",
+      "art": "apple",
+      "voice": "★ +6 · el fruto · 15/24 Derecha → · Baja · Come el fruto rojo · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Come el fruto rojo"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "el fruto",
+      "art": "crate",
+      "voice": "★ +6 · el fruto · 15/24 Derecha → · Salta sobre la caja",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Come el fruto rojo"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "el fruto",
+      "art": "lock",
+      "voice": "★ +6 · el fruto · 15/24 Derecha → · Baja · Abre con la llave",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Come el fruto rojo"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "crecer",
+      "art": "water",
+      "voice": "crecer · 16/24 Derecha → · Sube · Haz crecer la planta. Toma agua · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Haz crecer la planta. Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "crecer",
+      "art": "sprout",
+      "voice": "crecer · 16/24 Derecha → · Trepa por el brote · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Haz crecer la planta. Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "crecer",
+      "art": "flag",
+      "voice": "crecer · 16/24 Derecha → · Aterriza en la bandera",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Haz crecer la planta. Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "16-3",
+      "word": "crecer",
+      "art": "pad",
+      "voice": "crecer · 16/24 Derecha → · Salta la onda en la placa",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Haz crecer la planta. Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "16-4",
+      "word": "crecer",
+      "art": "lever",
+      "voice": "crecer · 16/24 Derecha → · Baja · Tira de la palanca · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Haz crecer la planta. Toma agua"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "habitación",
+      "art": "door",
+      "voice": "habitación · 17/24 Derecha → · Baja · Entra en la habitación · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Entra en la habitación"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "habitación",
+      "art": "star",
+      "voice": "habitación · 17/24 Derecha → · Rebota en la estrella",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Entra en la habitación"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "habitación",
+      "art": "pad",
+      "voice": "habitación · 17/24 Derecha → · Baja · Salta la onda",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Entra en la habitación"
+        ]
+      ]
+    },
+    {
+      "key": "17-3",
+      "word": "habitación",
+      "art": "lever",
+      "voice": "habitación · 17/24 Derecha → · Baja · Tira de la palanca · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Entra en la habitación"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "resolver",
+      "art": "mail",
+      "voice": "resolver · 18/24 Derecha → · Para resolver el acertijo toma la carta · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para resolver el acertijo toma la carta"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "resolver",
+      "art": "dove",
+      "voice": "resolver · 18/24 Derecha → · Dásela a la paloma · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para resolver el acertijo toma la carta"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "resolver",
+      "art": "pad",
+      "voice": "resolver · 18/24 Derecha → · Salta dos ondas en la placa",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para resolver el acertijo toma la carta"
+        ]
+      ]
+    },
+    {
+      "key": "18-3",
+      "word": "resolver",
+      "art": "lever",
+      "voice": "resolver · 18/24 Derecha → · Baja · Baja la palanca · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para resolver el acertijo toma la carta"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "romper",
+      "art": "sack",
+      "voice": "romper · 19/24 Derecha → · Para romper el muro toma el saco · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Para romper el muro toma el saco"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "romper",
+      "art": "cracked",
+      "voice": "romper · 19/24 Derecha → · Lanza antes del muro · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Para romper el muro toma el saco"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "madera",
+      "art": "boards",
+      "voice": "★ +6 · madera · 20/24 Derecha → · Toma la madera · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Toma la madera"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "madera",
+      "art": "wagon",
+      "voice": "★ +6 · madera · 20/24 Derecha → · Lanza desde la marca · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Toma la madera"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "soportar",
+      "art": "bigKey",
+      "voice": "soportar · 21/24 Derecha → · Sube · Para soportar el peso toma la llave",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para soportar el peso toma la llave"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "soportar",
+      "art": "statue",
+      "voice": "soportar · 21/24 Derecha → · Empuja la estatua desde la izquierda",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para soportar el peso toma la llave"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "soportar",
+      "art": "lock",
+      "voice": "soportar · 21/24 Derecha → · Abre la cerradura",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para soportar el peso toma la llave"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "vencer",
+      "art": "lamp",
+      "voice": "vencer · 22/24 Derecha → · Sube · Para vencer toma el farol encendido · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para vencer toma el farol encendido"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "vencer",
+      "art": "thorn",
+      "voice": "vencer · 22/24 Derecha → · Cruza las espinas",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para vencer toma el farol encendido"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "hoja",
+      "art": "seed",
+      "voice": "hoja · 23/24 Derecha → · Baja · Haz brotar una hoja. Toma la semilla · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Haz brotar una hoja. Toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "hoja",
+      "art": "leaves",
+      "voice": "hoja · 23/24 Derecha → · Planta la semilla · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Haz brotar una hoja. Toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "hoja",
+      "art": "flower",
+      "voice": "hoja · 23/24 Derecha → · Rebota en la flor",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Haz brotar una hoja. Toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "23-3",
+      "word": "hoja",
+      "art": "flag",
+      "voice": "hoja · 23/24 Derecha → · Sube · Aterriza en la bandera",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Haz brotar una hoja. Toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "afirmar",
+      "art": "firefly",
+      "voice": "afirmar · 24/24 Derecha → · Para afirmar tu fe toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Para afirmar tu fe toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "afirmar",
+      "art": "lamp",
+      "voice": "afirmar · 24/24 Derecha → · Sube · Enciende el farol · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Para afirmar tu fe toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "afirmar",
+      "art": "door",
+      "voice": "afirmar · 24/24 Derecha → · Abre la puerta · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Para afirmar tu fe toma la luciérnaga"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Empieza el trabajo. Empuja desde la izquierda"
+    ],
+    [
+      1,
+      "es-ES",
+      "Ejercita la memoria. Espera en el libro"
+    ],
+    [
+      2,
+      "es-ES",
+      "Para lograr salir gira la rueda"
+    ],
+    [
+      3,
+      "es-ES",
+      "Entra en la iglesia"
+    ],
+    [
+      4,
+      "es-ES",
+      "Forma la palabra SUR. Toma la luciérnaga"
+    ],
+    [
+      5,
+      "es-ES",
+      "Para cantar salta bajo la campana"
+    ],
+    [
+      6,
+      "es-ES",
+      "Cruza el mar. Salta a la piedra"
+    ],
+    [
+      7,
+      "es-ES",
+      "Descubre el secreto. Enciende la luz"
+    ],
+    [
+      8,
+      "es-ES",
+      "el deber. Tu deber es rescatar. Lanza la estrella"
+    ],
+    [
+      9,
+      "es-ES",
+      "Para ayudar toma la venda"
+    ],
+    [
+      10,
+      "es-ES",
+      "Lleva la ofrenda. Toma la llave"
+    ],
+    [
+      11,
+      "es-ES",
+      "El idioma es español. Lee el libro"
+    ],
+    [
+      12,
+      "es-ES",
+      "Evita la lluvia. Salta a la piedra"
+    ],
+    [
+      13,
+      "es-ES",
+      "Para oír salta bajo la campana"
+    ],
+    [
+      14,
+      "es-ES",
+      "Come el fruto rojo"
+    ],
+    [
+      15,
+      "es-ES",
+      "Haz crecer la planta. Toma agua"
+    ],
+    [
+      16,
+      "es-ES",
+      "Entra en la habitación"
+    ],
+    [
+      17,
+      "es-ES",
+      "Para resolver el acertijo toma la carta"
+    ],
+    [
+      18,
+      "es-ES",
+      "Para romper el muro toma el saco"
+    ],
+    [
+      19,
+      "es-ES",
+      "Toma la madera"
+    ],
+    [
+      20,
+      "es-ES",
+      "Para soportar el peso toma la llave"
+    ],
+    [
+      21,
+      "es-ES",
+      "Para vencer toma el farol encendido"
+    ],
+    [
+      22,
+      "es-ES",
+      "Haz brotar una hoja. Toma la semilla"
+    ],
+    [
+      23,
+      "es-ES",
+      "Para afirmar tu fe toma la luciérnaga"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 237
+}

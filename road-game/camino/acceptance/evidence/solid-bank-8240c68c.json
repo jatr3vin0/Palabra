@@ -1,0 +1,18 @@
+{
+  "normal": {
+    "build": "8240c68c9271b0f5fdc447a5370865c89dcf946d9ceab23bc0574e4ced4bf080",
+    "begin": 5,
+    "afterImpact": 4,
+    "remainingShield": 0,
+    "boxCleared": true,
+    "checkpoint": 125
+  },
+  "protectedHit": {
+    "build": "8240c68c9271b0f5fdc447a5370865c89dcf946d9ceab23bc0574e4ced4bf080",
+    "begin": 5,
+    "afterImpact": 5,
+    "remainingShield": 0,
+    "boxCleared": true,
+    "checkpoint": 125
+  }
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "target": "niña",
+    "text": "Salta dos veces con la niña",
+    "lang": "es-ES",
+    "request": 1797561879781,
+    "start": 1797561879837,
+    "end": 1797561882227
+  },
+  {
+    "target": "aquí",
+    "text": "Aquí está la mano. Saluda",
+    "lang": "es-ES",
+    "request": 1797561882615,
+    "start": 1797561882712,
+    "end": 1797561885267
+  },
+  {
+    "target": "como",
+    "text": "Como pan. Tómalo",
+    "lang": "es-ES",
+    "request": 1797561885663,
+    "start": 1797561885736,
+    "end": 1797561887734
+  },
+  {
+    "target": "obedece",
+    "text": "Obedece al guía. Espera",
+    "lang": "es-ES",
+    "request": 1797561888129,
+    "start": 1797561888199,
+    "end": 1797561890536
+  },
+  {
+    "target": "grande",
+    "text": "Hazte grande con la manzana",
+    "lang": "es-ES",
+    "request": 1797561890929,
+    "start": 1797561890986,
+    "end": 1797561893117
+  },
+  {
+    "target": "debajo",
+    "text": "Toma las uvas de debajo",
+    "lang": "es-ES",
+    "request": 1797561893572,
+    "start": 1797561893655,
+    "end": 1797561895655
+  },
+  {
+    "target": "come",
+    "text": "El conejo come hierba",
+    "lang": "es-ES",
+    "request": 1797561896099,
+    "start": 1797561896163,
+    "end": 1797561898084
+  },
+  {
+    "target": "detrás",
+    "text": "Entra por detrás",
+    "lang": "es-ES",
+    "request": 1797561898497,
+    "start": 1797561898547,
+    "end": 1797561900072
+  },
+  {
+    "target": "jugamos",
+    "text": "Jugamos con la cuerda",
+    "lang": "es-ES",
+    "request": 1797561900488,
+    "start": 1797561900547,
+    "end": 1797561902515
+  },
+  {
+    "target": "recto",
+    "text": "Sigue recto por el pasillo",
+    "lang": "es-ES",
+    "request": 1797561902918,
+    "start": 1797561902990,
+    "end": 1797561905215
+  },
+  {
+    "target": "muy",
+    "text": "Sube muy alto con el viento",
+    "lang": "es-ES",
+    "request": 1797561905613,
+    "start": 1797561905671,
+    "end": 1797561907841
+  },
+  {
+    "target": "abre",
+    "text": "Abre con la llave de flecha",
+    "lang": "es-ES",
+    "request": 1797561908246,
+    "start": 1797561908312,
+    "end": 1797561910434
+  },
+  {
+    "target": "perdición",
+    "text": "Huye de perdición",
+    "lang": "es-ES",
+    "request": 1797561910831,
+    "start": 1797561910878,
+    "end": 1797561912627
+  },
+  {
+    "target": "escribe",
+    "text": "Escribe con la pluma",
+    "lang": "es-ES",
+    "request": 1797561913038,
+    "start": 1797561913100,
+    "end": 1797561914839
+  },
+  {
+    "target": "voy",
+    "text": "Voy por la cadena",
+    "lang": "es-ES",
+    "request": 1797561915242,
+    "start": 1797561915304,
+    "end": 1797561916827
+  },
+  {
+    "target": "nunca",
+    "text": "El pozo nunca se seca. Deslízate",
+    "lang": "es-ES",
+    "request": 1797561917243,
+    "start": 1797561917306,
+    "end": 1797561920463
+  },
+  {
+    "target": "por qué",
+    "text": "¿Por qué no crece? Toma agua",
+    "lang": "es-ES",
+    "request": 1797561920877,
+    "start": 1797561920923,
+    "end": 1797561923600
+  },
+  {
+    "target": "comer",
+    "text": "Lleva pan para comer",
+    "lang": "es-ES",
+    "request": 1797561924029,
+    "start": 1797561924168,
+    "end": 1797561925908
+  },
+  {
+    "target": "tiene",
+    "text": "El carro tiene una avería. Toma la pieza",
+    "lang": "es-ES",
+    "request": 1797561926339,
+    "start": 1797561926430,
+    "end": 1797561929763
+  },
+  {
+    "target": "nuestro",
+    "text": "Toma nuestro premio",
+    "lang": "es-ES",
+    "request": 1797561930162,
+    "start": 1797561930242,
+    "end": 1797561931928
+  },
+  {
+    "target": "bailar",
+    "text": "Para bailar salta al tambor",
+    "lang": "es-ES",
+    "request": 1797561932327,
+    "start": 1797561932403,
+    "end": 1797561934583
+  },
+  {
+    "target": "mercado",
+    "text": "Compra en el mercado",
+    "lang": "es-ES",
+    "request": 1797561934994,
+    "start": 1797561935051,
+    "end": 1797561936807
+  },
+  {
+    "target": "reír",
+    "text": "Toma la pluma para hacerlo reír",
+    "lang": "es-ES",
+    "request": 1797561937194,
+    "start": 1797561937237,
+    "end": 1797561939580
+  },
+  {
+    "target": "dobla",
+    "text": "Dobla junto al letrero",
+    "lang": "es-ES",
+    "request": 1797561939988,
+    "start": 1797561940033,
+    "end": 1797561941849
+  },
+  {
+    "target": "espera",
+    "text": "Espera dos segundos sin moverte",
+    "lang": "es-ES",
+    "request": 1797561942252,
+    "start": 1797561942298,
+    "end": 1797561944870
+  }
+]

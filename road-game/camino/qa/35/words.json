@@ -1,0 +1,542 @@
+[
+  {
+    "word": "rechazar",
+    "prompt": "Para rechazar la oferta devuelve la carta con el ave blanca.",
+    "correction": "No aceptes las monedas.",
+    "actions": [
+      {
+        "art": "mail",
+        "move": "press",
+        "recovery": "rechazar · Derecha →"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "rechazar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "coin"
+    ]
+  },
+  {
+    "word": "la conclusión",
+    "prompt": "La conclusión aparece bajo la luz. Guía la luciérnaga hasta el libro.",
+    "correction": "Busca el insecto luminoso.",
+    "actions": [
+      {
+        "art": "firefly",
+        "move": "press",
+        "recovery": "la conclusión · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "la conclusión · ← Izquierda"
+      },
+      {
+        "art": "book",
+        "move": "touch",
+        "recovery": "la conclusión · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "bee"
+    ]
+  },
+  {
+    "word": "la conciencia",
+    "prompt": "Escucha la conciencia. Recupera el mensaje perdido y séllalo en la torre.",
+    "correction": "La nota no está en la bolsa.",
+    "actions": [
+      {
+        "art": "paper",
+        "move": "press",
+        "recovery": "la conciencia · Derecha →"
+      },
+      {
+        "art": "stamp",
+        "move": "press",
+        "recovery": "la conciencia · ← Izquierda"
+      },
+      {
+        "art": "castle",
+        "move": "deliver",
+        "recovery": "la conciencia · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "bag"
+    ]
+  },
+  {
+    "word": "museo",
+    "prompt": "Entra por el salón de cuadros del museo y salta para alcanzar la estrella del arco.",
+    "correction": "La escuela tiene un pizarrón.",
+    "actions": [
+      {
+        "art": "picture",
+        "move": "touch",
+        "recovery": "museo · ← Izquierda"
+      },
+      {
+        "art": "door",
+        "move": "door",
+        "recovery": "museo · ← Izquierda"
+      },
+      {
+        "art": "star",
+        "move": "jump",
+        "recovery": "museo · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "board"
+    ]
+  },
+  {
+    "word": "la guerra",
+    "prompt": "Cruza el campo de la guerra con el escudo alzado hasta la puerta de la paz.",
+    "correction": "Usa el escudo y no la corona.",
+    "actions": [
+      {
+        "art": "shield",
+        "move": "press",
+        "recovery": "la guerra · Derecha →"
+      },
+      {
+        "art": "thorn",
+        "move": "shield",
+        "recovery": "la guerra · ← Izquierda"
+      },
+      {
+        "art": "dove",
+        "move": "touch",
+        "recovery": "la guerra · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "crown"
+    ]
+  },
+  {
+    "word": "la sabiduría",
+    "prompt": "Busca la sabiduría en el libro y envía el consejo con el mensajero.",
+    "correction": "Escoge el libro antes de entregar el papel.",
+    "actions": [
+      {
+        "art": "book",
+        "move": "press",
+        "recovery": "la sabiduría · ← Izquierda"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "la sabiduría · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "coin"
+    ]
+  },
+  {
+    "word": "preguntar",
+    "prompt": "Para preguntar por el camino llama al guía con la luz del farol.",
+    "correction": "Sigue la luciérnaga por la vía de madera.",
+    "actions": [
+      {
+        "art": "firefly",
+        "move": "press",
+        "recovery": "preguntar · Derecha →"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "preguntar · ← Izquierda"
+      },
+      {
+        "art": "neighbor",
+        "move": "touch",
+        "recovery": "preguntar · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la esclavitud",
+    "prompt": "Libera al viajero de la esclavitud. Toma la llave grande y abre el cierre alto.",
+    "correction": "La llave cuadrada no sirve.",
+    "actions": [
+      {
+        "art": "bigKey",
+        "move": "press",
+        "recovery": "la esclavitud · ← Izquierda"
+      },
+      {
+        "art": "stairs",
+        "move": "jump",
+        "recovery": "la esclavitud · ← Izquierda"
+      },
+      {
+        "art": "lock",
+        "move": "deliver",
+        "recovery": "la esclavitud · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "squareKey"
+    ]
+  },
+  {
+    "word": "palacio",
+    "prompt": "Busca el palacio detrás de la red. Entra en el arco y salta a la estrella.",
+    "correction": "La cabaña es la otra entrada.",
+    "actions": [
+      {
+        "art": "castle",
+        "move": "door",
+        "recovery": "palacio · Derecha →"
+      },
+      {
+        "art": "star",
+        "move": "jump",
+        "recovery": "palacio · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "house"
+    ]
+  },
+  {
+    "word": "oro",
+    "prompt": "Atrapa cinco monedas de oro con el imán antes de pasar la red.",
+    "correction": "No recojas el cristal de plata.",
+    "actions": [
+      {
+        "art": "magnet",
+        "move": "press",
+        "recovery": "oro · ← Izquierda"
+      },
+      {
+        "art": "coin",
+        "move": "touch",
+        "recovery": "oro · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "crystal"
+    ]
+  },
+  {
+    "word": "la misericordia",
+    "prompt": "Practica la misericordia. Rescata al primer viajero y cruza para liberar al segundo.",
+    "correction": "Rebota sobre la división.",
+    "actions": [
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "la misericordia · Derecha →"
+      },
+      {
+        "art": "spring",
+        "move": "jump",
+        "recovery": "la misericordia · ← Izquierda"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "la misericordia · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la gratitud",
+    "prompt": "Expresa la gratitud siguiendo los dos saltos del niño sobre la cuerda.",
+    "correction": "Salta después del niño.",
+    "actions": [
+      {
+        "art": "child",
+        "move": "touch",
+        "recovery": "la gratitud · ← Izquierda"
+      },
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "la gratitud · ← Izquierda"
+      },
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "la gratitud · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "el juez",
+    "prompt": "El juez sostiene la palanca. Corre hasta el botón con la balanza.",
+    "correction": "Busca la placa junto a la estatua.",
+    "actions": [
+      {
+        "art": "guard",
+        "move": "press",
+        "recovery": "el juez · Derecha →"
+      },
+      {
+        "art": "statue",
+        "move": "dash",
+        "recovery": "el juez · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "chest"
+    ]
+  },
+  {
+    "word": "edificio",
+    "prompt": "Entra en el edificio de ladrillo y activa la estrella de salida.",
+    "correction": "El techo de madera es falso.",
+    "actions": [
+      {
+        "art": "brick",
+        "move": "touch",
+        "recovery": "edificio · ← Izquierda"
+      },
+      {
+        "art": "door",
+        "move": "door",
+        "recovery": "edificio · ← Izquierda"
+      },
+      {
+        "art": "star",
+        "move": "jump",
+        "recovery": "edificio · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "boards"
+    ]
+  },
+  {
+    "word": "defender",
+    "prompt": "Para defender a tu compañero toma la luz y cruza las espinas hasta él.",
+    "correction": "Elige el farol encendido.",
+    "actions": [
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "defender · Derecha →"
+      },
+      {
+        "art": "thorn",
+        "move": "shield",
+        "recovery": "defender · ← Izquierda"
+      },
+      {
+        "art": "child",
+        "move": "touch",
+        "recovery": "defender · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "darkLamp"
+    ]
+  },
+  {
+    "word": "trabajar",
+    "prompt": "Ponte a trabajar en el puente. Empuja la piedra central al interruptor.",
+    "correction": "Sigue el centro hasta la placa.",
+    "actions": [
+      {
+        "art": "rock",
+        "move": "press",
+        "recovery": "trabajar · ← Izquierda"
+      },
+      {
+        "art": "pad",
+        "move": "pushEnd",
+        "recovery": "trabajar · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "el consuelo",
+    "prompt": "Lleva el consuelo de la manta al enfermo que espera en la clínica.",
+    "correction": "Sube el peldaño junto a la señal.",
+    "actions": [
+      {
+        "art": "linen",
+        "move": "press",
+        "recovery": "el consuelo · ← Izquierda"
+      },
+      {
+        "art": "stairs",
+        "move": "jump",
+        "recovery": "el consuelo · ← Izquierda"
+      },
+      {
+        "art": "hospital",
+        "move": "deliver",
+        "recovery": "el consuelo · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "paper"
+    ]
+  },
+  {
+    "word": "reconciliar",
+    "prompt": "Para reconciliar a los viajeros cura primero al herido. Evita el espejo.",
+    "correction": "Sigue el dibujo del vendaje.",
+    "actions": [
+      {
+        "art": "bandage",
+        "move": "press",
+        "recovery": "reconciliar · Derecha →"
+      },
+      {
+        "art": "injured",
+        "move": "heal",
+        "recovery": "reconciliar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "mirror"
+    ]
+  },
+  {
+    "word": "la angustia",
+    "prompt": "Deja atrás la angustia. Huye del gigante y salta la carga del puente.",
+    "correction": "No te detengas junto al saco.",
+    "actions": [
+      {
+        "art": "maul",
+        "move": "touch",
+        "recovery": "la angustia · ← Izquierda"
+      },
+      {
+        "art": "sack",
+        "move": "jump",
+        "recovery": "la angustia · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "la angustia · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "no obstante",
+    "prompt": "El mapa está roto. No obstante queda una nota. Recógela y séllala.",
+    "correction": "Escoge la hoja sin romper.",
+    "actions": [
+      {
+        "art": "paper",
+        "move": "press",
+        "recovery": "no obstante · Derecha →"
+      },
+      {
+        "art": "stamp",
+        "move": "press",
+        "recovery": "no obstante · ← Izquierda"
+      },
+      {
+        "art": "castle",
+        "move": "deliver",
+        "recovery": "no obstante · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "map"
+    ]
+  },
+  {
+    "word": "regresar",
+    "prompt": "Para regresar sigue la señal norte y sube por el cable de la derecha.",
+    "correction": "El sur lleva otra vez a la red.",
+    "actions": [
+      {
+        "art": "north",
+        "move": "touch",
+        "recovery": "regresar · Derecha →"
+      },
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "regresar · Derecha →"
+      },
+      {
+        "art": "arch",
+        "move": "touch",
+        "recovery": "regresar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "south"
+    ]
+  },
+  {
+    "word": "dado que",
+    "prompt": "Dado que el puente se cierra, entrega la carta a la paloma antes de la curva.",
+    "correction": "No uses al cuervo.",
+    "actions": [
+      {
+        "art": "mail",
+        "move": "press",
+        "recovery": "dado que · ← Izquierda"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "dado que · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "crow"
+    ]
+  },
+  {
+    "word": "ahora bien",
+    "prompt": "Ahora bien, falta luz. Guía la luciérnaga hasta el último farol del puente.",
+    "correction": "La mariposa busca flores.",
+    "actions": [
+      {
+        "art": "firefly",
+        "move": "press",
+        "recovery": "ahora bien · Derecha →"
+      },
+      {
+        "art": "darkLamp",
+        "move": "press",
+        "recovery": "ahora bien · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "butterfly"
+    ]
+  },
+  {
+    "word": "empezar",
+    "prompt": "Para empezar la próxima jornada toca la campana alta y cruza la puerta.",
+    "correction": "Salta justo bajo la campana.",
+    "actions": [
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "empezar · ← Izquierda"
+      },
+      {
+        "art": "gate",
+        "move": "door",
+        "recovery": "empezar · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "clock"
+    ]
+  }
+]

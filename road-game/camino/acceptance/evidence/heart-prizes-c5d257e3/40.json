@@ -1,0 +1,98 @@
+{
+  "game": 40,
+  "build": "c5d257e3e7d9dbaca20ea27653dded7133793bae8bf1b1e59e784492f223b5f8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Sellos del rey",
+        "lives": 4,
+        "frame": 203
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Sellos del rey",
+        "lives": 5,
+        "frame": 870
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "dar fruto",
+        "lives": 7,
+        "frame": 1974
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la parábola",
+        "lives": 9,
+        "frame": 4218
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "la templanza",
+        "lives": 11,
+        "frame": 7255
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "sin querer",
+        "lives": 12,
+        "frame": 9407
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "la gloria",
+        "lives": 15,
+        "frame": 12112
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "fomentar",
+        "lives": 16,
+        "frame": 14151
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "exhortar",
+        "lives": 17,
+        "frame": 16739
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "la integridad",
+        "lives": 19,
+        "frame": 19056
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "la generosidad",
+        "lives": 21,
+        "frame": 21301
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "mensaje",
+        "lives": 22,
+        "frame": 24832
+      }
+    ],
+    "lives": 23,
+    "awarded": 23,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

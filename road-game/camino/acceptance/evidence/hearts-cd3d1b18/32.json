@@ -1,0 +1,76 @@
+{
+  "game": 32,
+  "build": "cd3d1b18c967fb7f23e0c8b86f530494cd3006cd69aeed31cc4fe84f3b0f4db3",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "room": 0,
+        "x": 0.34,
+        "y": 0,
+        "tip": "Guía tres ovejas al corral. Cuenta y cierra.",
+        "msg": "¡Lobo! Atrapó a una rezagada"
+      }
+    },
+    "actions": 482
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "room": 0,
+        "x": 0.34,
+        "y": 0,
+        "tip": "Guía tres ovejas al corral. Cuenta y cierra.",
+        "msg": "Escudo · El lobo retrocede"
+      }
+    },
+    "actions": 482
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "room": 0,
+        "x": 0.34,
+        "y": 0,
+        "tip": "Guía tres ovejas al corral. Cuenta y cierra.",
+        "msg": ""
+      }
+    },
+    "actions": 482
+  },
+  "restart": true,
+  "passed": true
+}

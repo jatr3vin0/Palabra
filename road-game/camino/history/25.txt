@@ -1,0 +1,10 @@
+P|Added an advance orden call even before the witness starts following.
+P|The scale was a drawing. Added rideable pans, movable heavy and light weights and a high-door reward.
+P|A hit canceled following without retreat. The witness now returns to the last bench.
+P|Evidence registered instantly and the wrong side only removed time. Added a throw arc, wave pressure and verdict reversal.
+P|The bench previously skipped the pit instantly. Added an actual crossing and a late-boarding penalty.
+P|A single safe spot never changed. The rotating bar now alternates its marked safe alcove.
+P|The rescues ignored scale position. Lowering the second traveler starts a spike risk that a counterweight prevents.
+M|Added a false witness and misleading call, a heart penalty and a contrasting truthful direction.
+C|The appeal bell adds twelve seconds and summons a patrolling guard.
+P|The final balance attack lacked visible tilt. The beam now responds to the player during the third pattern.

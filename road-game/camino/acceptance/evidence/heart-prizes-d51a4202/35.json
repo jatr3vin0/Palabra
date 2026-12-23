@@ -1,0 +1,98 @@
+{
+  "game": 35,
+  "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Regalos evitados",
+        "lives": 5,
+        "frame": 1400
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Regalos evitados",
+        "lives": 6,
+        "frame": 1526
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "la conclusión",
+        "lives": 7,
+        "frame": 1729
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "museo",
+        "lives": 9,
+        "frame": 3537
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "preguntar",
+        "lives": 10,
+        "frame": 6624
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "palacio",
+        "lives": 12,
+        "frame": 8496
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "la gratitud",
+        "lives": 14,
+        "frame": 11587
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "edificio",
+        "lives": 15,
+        "frame": 13270
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "el consuelo",
+        "lives": 17,
+        "frame": 15960
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "la angustia",
+        "lives": 18,
+        "frame": 17601
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "regresar",
+        "lives": 19,
+        "frame": 19537
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "empezar",
+        "lives": 20,
+        "frame": 22665
+      }
+    ],
+    "lives": 20,
+    "awarded": 24,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

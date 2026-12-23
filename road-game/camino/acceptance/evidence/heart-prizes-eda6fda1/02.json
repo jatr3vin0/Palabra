@@ -1,0 +1,98 @@
+{
+  "game": 2,
+  "build": "eda6fda1105e31b6b402a0ddbbe3a8b03e4fb876c9671028db0da08e7318329b",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Patos alimentados",
+        "lives": 4,
+        "frame": 2195
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Patos alimentados",
+        "lives": 5,
+        "frame": 2335
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "árbol",
+        "lives": 6,
+        "frame": 1290
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "blanco",
+        "lives": 7,
+        "frame": 2635
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "bosque",
+        "lives": 9,
+        "frame": 4851
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "hasta luego",
+        "lives": 10,
+        "frame": 6446
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "cesta",
+        "lives": 11,
+        "frame": 8711
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "hielo",
+        "lives": 13,
+        "frame": 10162
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "negro",
+        "lives": 14,
+        "frame": 12527
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "pájaro",
+        "lives": 15,
+        "frame": 13872
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "montaña",
+        "lives": 18,
+        "frame": 16264
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "tren",
+        "lives": 18,
+        "frame": 17846
+      }
+    ],
+    "lives": 18,
+    "awarded": 25,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

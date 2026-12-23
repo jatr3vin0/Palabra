@@ -1,0 +1,560 @@
+[
+  {
+    "word": "agua",
+    "es": "Llena el cubo de agua en la fuente y llévalo al pozo.",
+    "hint": "El aceite no apaga el fuego.",
+    "actions": [
+      {
+        "k": "fountain",
+        "op": "fill",
+        "x": 8,
+        "y": 1.7
+      },
+      {
+        "k": "well",
+        "op": "use",
+        "x": 25,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "oil"
+    ]
+  },
+  {
+    "word": "fuego",
+    "es": "Lleva el cubo hasta el fuego y vierte el agua.",
+    "hint": "Echa agua a las llamas. Puedes volver a la fuente.",
+    "actions": [
+      {
+        "k": "fire",
+        "op": "pour",
+        "x": 40,
+        "y": 1.4
+      }
+    ],
+    "wrong": [
+      "ice"
+    ]
+  },
+  {
+    "word": "lago",
+    "es": "Cruza el lago por las piedras. Toca la boya de la orilla.",
+    "hint": "El lago está entre los dos muelles. Vuelve a la piedra.",
+    "actions": [
+      {
+        "k": "dock",
+        "op": "walk",
+        "x": 43,
+        "y": 1.4
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 50,
+        "y": 1
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 56,
+        "y": 1.8
+      },
+      {
+        "k": "buoy",
+        "op": "use",
+        "x": 64,
+        "y": 1
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "gato",
+    "es": "Llama al gato con leche y rebota sobre su lomo.",
+    "hint": "Ese perro prefiere un hueso.",
+    "actions": [
+      {
+        "k": "milk",
+        "op": "take",
+        "x": 69,
+        "y": 2.8
+      },
+      {
+        "k": "cat",
+        "op": "bounce",
+        "x": 76,
+        "y": 2.8
+      },
+      {
+        "k": "fish",
+        "op": "land",
+        "x": 84,
+        "y": 5
+      }
+    ],
+    "wrong": [
+      "dog"
+    ]
+  },
+  {
+    "word": "sal",
+    "es": "Saca la sal de la bolsa y sazona la olla y recoge la sopa del mostrador.",
+    "hint": "El azúcar se guarda para el pastel.",
+    "actions": [
+      {
+        "k": "salt",
+        "op": "take",
+        "x": 95,
+        "y": 1.6
+      },
+      {
+        "k": "pot",
+        "op": "serve",
+        "x": 67,
+        "y": 0
+      },
+      {
+        "k": "soup",
+        "op": "take",
+        "x": 100,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "sugar"
+    ]
+  },
+  {
+    "word": "piedra",
+    "es": "Empuja la piedra hasta la placa de la panadería.",
+    "hint": "La pluma no pesa lo suficiente.",
+    "actions": [
+      {
+        "k": "rock",
+        "op": "push",
+        "x": 10,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "feather"
+    ]
+  },
+  {
+    "word": "luz",
+    "es": "Enciende la luz del sótano. Sube a la lámpara y cruza el desván.",
+    "hint": "El altavoz da sonido. Pulsa el interruptor.",
+    "actions": [
+      {
+        "k": "switch",
+        "op": "light",
+        "x": 29,
+        "y": 1.6
+      },
+      {
+        "k": "lamp",
+        "op": "land",
+        "x": 13,
+        "y": 5
+      },
+      {
+        "k": "stairs",
+        "op": "walk",
+        "x": 46,
+        "y": 6.4
+      }
+    ],
+    "wrong": [
+      "speaker"
+    ]
+  },
+  {
+    "word": "pantano",
+    "es": "Cruza el pantano sobre juncos y nenúfares.",
+    "hint": "El lodo te devuelve al horno.",
+    "actions": [
+      {
+        "k": "pine",
+        "op": "walk",
+        "x": 54,
+        "y": 1.6
+      },
+      {
+        "k": "lily",
+        "op": "land",
+        "x": 61,
+        "y": 1
+      },
+      {
+        "k": "lily",
+        "op": "land",
+        "x": 67,
+        "y": 1.5
+      },
+      {
+        "k": "leaves",
+        "op": "walk",
+        "x": 74,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "buenas tardes",
+    "es": "Di «buenas tardes» al panadero. Salta dos veces junto al panadero.",
+    "hint": "La luna ya es de noche. Busca la tarde.",
+    "actions": [
+      {
+        "k": "sunset",
+        "op": "use",
+        "x": 79,
+        "y": 2
+      },
+      {
+        "k": "wave",
+        "op": "echo",
+        "x": 76,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "moon"
+    ]
+  },
+  {
+    "word": "por favor",
+    "es": "Pide el pan por favor. Espera y corre a la placa. Vuelve por el pan.",
+    "hint": "No lo arrebates. Espera junto al mostrador.",
+    "actions": [
+      {
+        "k": "apprentice",
+        "op": "wait",
+        "x": 73,
+        "y": 2
+      },
+      {
+        "k": "pad",
+        "op": "dash",
+        "x": 83,
+        "y": 2
+      },
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 75,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "silla",
+    "es": "Empuja la silla y la caja sobre las dos placas de la balanza. Sube a la trampilla.",
+    "hint": "La mesa no cabe. Busca la silla.",
+    "actions": [
+      {
+        "k": "chair",
+        "op": "push",
+        "x": 10,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "push",
+        "x": 36,
+        "y": 0
+      },
+      {
+        "k": "hatch",
+        "op": "land",
+        "x": 25,
+        "y": 3.7
+      }
+    ],
+    "wrong": [
+      "table"
+    ]
+  },
+  {
+    "word": "tienda",
+    "es": "Entra en la tienda y compra una cesta por tres monedas. Recógela en el tejado.",
+    "hint": "La tienda tiene un toldo. Busca monedas en la calle.",
+    "actions": [
+      {
+        "k": "shop",
+        "op": "buy",
+        "x": 41,
+        "y": 2
+      },
+      {
+        "k": "basket",
+        "op": "land",
+        "x": 32,
+        "y": 8.3
+      }
+    ],
+    "wrong": [
+      "arch"
+    ]
+  },
+  {
+    "word": "saco",
+    "es": "Salta sobre el saco que camina y lánzalo al blanco.",
+    "hint": "Cae sobre el saco y luego pulsa ↓ para lanzarlo.",
+    "actions": [
+      {
+        "k": "sack",
+        "op": "catch",
+        "x": 54,
+        "y": 1
+      },
+      {
+        "k": "target",
+        "op": "throw",
+        "x": 62,
+        "y": 1
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "huevo",
+    "es": "Lleva el huevo del nido a la sartén. Camina con cuidado.",
+    "hint": "Se rompió el huevo. Recoge otro en el nido.",
+    "actions": [
+      {
+        "k": "egg",
+        "op": "take",
+        "x": 69,
+        "y": 2.7
+      },
+      {
+        "k": "pan",
+        "op": "fragile",
+        "x": 76,
+        "y": 2.7
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "trigo",
+    "es": "Arranca el trigo y llévalo al molino.",
+    "hint": "Las hojas no sirven para hacer harina.",
+    "actions": [
+      {
+        "k": "wheat",
+        "op": "pull",
+        "x": 52,
+        "y": 1
+      },
+      {
+        "k": "mill",
+        "op": "serve",
+        "x": 8,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "leaves"
+    ]
+  },
+  {
+    "word": "serpiente",
+    "es": "Despierta a la serpiente y escapa hasta la maceta de rayas.",
+    "hint": "La serpiente te alcanzó. Salta las cajas.",
+    "actions": [
+      {
+        "k": "snake",
+        "op": "chase",
+        "x": 7,
+        "y": 1.3
+      },
+      {
+        "k": "pot",
+        "op": "walk",
+        "x": 27,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "este",
+    "es": "Sal por el este. Usa el tubo para entrar en el espejo.",
+    "hint": "El oeste queda a la izquierda. Busca la E.",
+    "actions": [
+      {
+        "k": "pipe",
+        "op": "warp",
+        "x": 30,
+        "y": 1.5
+      },
+      {
+        "k": "east",
+        "op": "use",
+        "x": 101,
+        "y": 1.8
+      }
+    ],
+    "wrong": [
+      "west"
+    ]
+  },
+  {
+    "word": "naranja",
+    "es": "Exprime una naranja y sirve el zumo.",
+    "hint": "La manzana es roja. Busca el cítrico.",
+    "actions": [
+      {
+        "k": "orange",
+        "op": "take",
+        "x": 79,
+        "y": 3.7
+      },
+      {
+        "k": "jug",
+        "op": "serve",
+        "x": 66,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "apple"
+    ]
+  },
+  {
+    "word": "vaca",
+    "es": "Trae hierba fresca a la vaca y recoge la leche.",
+    "hint": "El caballo no da la leche que buscamos.",
+    "actions": [
+      {
+        "k": "leaves",
+        "op": "pull",
+        "x": 59,
+        "y": 4
+      },
+      {
+        "k": "cow",
+        "op": "serve",
+        "x": 43,
+        "y": 1.7
+      },
+      {
+        "k": "milk",
+        "op": "take",
+        "x": 69,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "horse"
+    ]
+  },
+  {
+    "word": "sol",
+    "es": "Abre la puerta del sol para derretir el hielo y cruza el arco.",
+    "hint": "La luna enfría el mercado. Busca el sol.",
+    "actions": [
+      {
+        "k": "sunGate",
+        "op": "thaw",
+        "x": 21,
+        "y": 2.7
+      },
+      {
+        "k": "arch",
+        "op": "walk",
+        "x": 6,
+        "y": 1.3
+      }
+    ],
+    "wrong": [
+      "moonGate"
+    ]
+  },
+  {
+    "word": "espada",
+    "es": "Lleva la espada de madera al escudo de la feria.",
+    "hint": "La bufanda va al perchero.",
+    "actions": [
+      {
+        "k": "relic",
+        "op": "take",
+        "x": 15,
+        "y": 1.8
+      },
+      {
+        "k": "crest",
+        "op": "serve",
+        "x": 43,
+        "y": 7.3
+      }
+    ],
+    "wrong": [
+      "scarf"
+    ]
+  },
+  {
+    "word": "el barro",
+    "es": "Haz una vasija con el barro y sécala en el horno.",
+    "hint": "La arena se deshace. Recoge el barro húmedo.",
+    "actions": [
+      {
+        "k": "mud",
+        "op": "pull",
+        "x": 10,
+        "y": 0
+      },
+      {
+        "k": "fire",
+        "op": "serve",
+        "x": 62,
+        "y": 4.6
+      }
+    ],
+    "wrong": [
+      "sand"
+    ]
+  },
+  {
+    "word": "la carga",
+    "es": "Empuja la carga hasta el montacargas.",
+    "hint": "Esa maleta es del viajero.",
+    "actions": [
+      {
+        "k": "crate",
+        "op": "push",
+        "x": 66,
+        "y": 1.7
+      }
+    ],
+    "wrong": [
+      "bag"
+    ]
+  },
+  {
+    "word": "la llave",
+    "es": "Agarra la llave de flecha y abre el arco de la aldea.",
+    "hint": "La llave cuadrada no encaja.",
+    "actions": [
+      {
+        "k": "arrowKey",
+        "op": "take",
+        "x": 49,
+        "y": 3.1
+      },
+      {
+        "k": "lock",
+        "op": "unlock",
+        "x": 97,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "squareKey"
+    ]
+  }
+]

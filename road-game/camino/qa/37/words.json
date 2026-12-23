@@ -1,0 +1,588 @@
+[
+  {
+    "word": "el sentido",
+    "es": "Descubre el sentido de la flecha. Lleva el mapa al pájaro del este.",
+    "hint": "Busca la flecha que apunta a la derecha.",
+    "actions": [
+      {
+        "k": "east",
+        "op": "use",
+        "x": 8,
+        "y": 4
+      },
+      {
+        "k": "map",
+        "op": "take",
+        "x": 19,
+        "y": 4
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 34,
+        "y": 8
+      }
+    ],
+    "wrong": [
+      "west"
+    ]
+  },
+  {
+    "word": "cambiar",
+    "es": "Para cambiar la altura de la hamaca empuja la caja sobre el interruptor.",
+    "hint": "Empuja desde el lado del poste.",
+    "actions": [
+      {
+        "k": "crate",
+        "op": "push",
+        "x": 43,
+        "y": 8
+      },
+      {
+        "k": "lever",
+        "op": "use",
+        "x": 62,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "de memoria",
+    "es": "Recorre de memoria la ruta. Guía la luciérnaga al farol detrás de la primera hamaca.",
+    "hint": "Toma la luz de la rama.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 49,
+        "y": 12
+      },
+      {
+        "k": "lamp",
+        "op": "light",
+        "x": 38,
+        "y": 12
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 24,
+        "y": 16
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la cumbre",
+    "es": "Tira de la cuerda para elevar los peldaños hasta la cumbre y sube a la bandera.",
+    "hint": "Sube por el tallo de la izquierda.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "pull",
+        "x": 12,
+        "y": 16
+      },
+      {
+        "k": "sprout",
+        "op": "climb",
+        "x": 24,
+        "y": 16
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 43,
+        "y": 20
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el resplandor",
+    "es": "Sigue el resplandor de la luciérnaga y descubre el paso iluminado.",
+    "hint": "La estrella apagada no marca el camino.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 54,
+        "y": 20
+      },
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 60,
+        "y": 24
+      },
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 71,
+        "y": 24
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la virtud",
+    "es": "Practica la virtud del rescate. Libera los dos globos desde los postes.",
+    "hint": "Salta a las dos marcas altas.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 9,
+        "y": 3
+      },
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 23,
+        "y": 3
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 37,
+        "y": 7
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "construir",
+    "es": "Para construir la pasarela empuja la caja al soporte y eleva la cuerda.",
+    "hint": "Mueve la carga hacia la derecha.",
+    "actions": [
+      {
+        "k": "crate",
+        "op": "push",
+        "x": 46,
+        "y": 7
+      },
+      {
+        "k": "lever",
+        "op": "use",
+        "x": 66,
+        "y": 11
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "recibir",
+    "es": "Vas a recibir un paquete. Recógelo arriba y lánzalo al carro de la izquierda.",
+    "hint": "Lanza desde la marca de oro.",
+    "actions": [
+      {
+        "k": "gift",
+        "op": "take",
+        "x": 53,
+        "y": 15
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 29,
+        "y": 15
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la plenitud",
+    "es": "Recoge la plenitud de la luz, atraviesa el espino y sube por el cable.",
+    "hint": "La estrella protege de las espinas.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "protect",
+        "x": 16,
+        "y": 15
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 27,
+        "y": 19
+      },
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 37,
+        "y": 19
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la peregrinación",
+    "es": "Continúa la peregrinación por las tres piedras del camino alto.",
+    "hint": "Pisa primero la piedra lisa.",
+    "actions": [
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 46,
+        "y": 23
+      },
+      {
+        "k": "rock",
+        "op": "land",
+        "x": 56,
+        "y": 27
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 69,
+        "y": 27
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "sentir",
+    "es": "Para sentir alivio lleva la medicina al puesto médico del mirador.",
+    "hint": "Busca el frasco de la cruz.",
+    "actions": [
+      {
+        "k": "medicine",
+        "op": "take",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 31,
+        "y": 7
+      }
+    ],
+    "wrong": [
+      "jar"
+    ]
+  },
+  {
+    "word": "el profeta",
+    "es": "El profeta salta dos veces sobre la rama. Repite sus saltos y escucha su mensaje.",
+    "hint": "Detente en el libro al final.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "echo",
+        "x": 51,
+        "y": 7
+      },
+      {
+        "k": "book",
+        "op": "wait",
+        "x": 63,
+        "y": 11
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "nacer",
+    "es": "Ayuda a nacer una flor. Planta la semilla y rebota sobre la hoja.",
+    "hint": "Usa la tierra bajo el emparrado.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "take",
+        "x": 52,
+        "y": 11
+      },
+      {
+        "k": "soil",
+        "op": "plant",
+        "x": 38,
+        "y": 15
+      },
+      {
+        "k": "flower",
+        "op": "bounce",
+        "x": 25,
+        "y": 15
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "ensalzar",
+    "es": "Para ensalzar la victoria iza el estandarte y sube por los peldaños.",
+    "hint": "Gira la rueda de la izquierda.",
+    "actions": [
+      {
+        "k": "gear",
+        "op": "use",
+        "x": 11,
+        "y": 19
+      },
+      {
+        "k": "steps",
+        "op": "climb",
+        "x": 29,
+        "y": 19
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 42,
+        "y": 23
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "acatar",
+    "es": "Debes acatar la señal. Sube por la cuerda que mira al este.",
+    "hint": "La cuerda izquierda no sigue la señal.",
+    "actions": [
+      {
+        "k": "east",
+        "op": "use",
+        "x": 49,
+        "y": 23
+      },
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 55,
+        "y": 23
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 63,
+        "y": 27
+      }
+    ],
+    "wrong": [
+      "west"
+    ]
+  },
+  {
+    "word": "aludir",
+    "es": "El guía quiere aludir al jardín. Copia la hoja en el papel y sella el dibujo.",
+    "hint": "Busca la hoja verde del poste.",
+    "actions": [
+      {
+        "k": "leaves",
+        "op": "take",
+        "x": 9,
+        "y": 4
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 20,
+        "y": 4
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 34,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "amonestar",
+    "es": "Para amonestar a los dormidos haz sonar las campanas de las dos hamacas.",
+    "hint": "Salta justo debajo de cada campana.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 48,
+        "y": 8
+      },
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 64,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "segundo",
+    "es": "Busca el segundo banco. Espera allí hasta la puesta del sol.",
+    "hint": "Es el banco más alejado de la campana.",
+    "actions": [
+      {
+        "k": "chair",
+        "op": "wait",
+        "x": 79,
+        "y": 12
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 57,
+        "y": 16
+      }
+    ],
+    "wrong": [
+      "chair"
+    ]
+  },
+  {
+    "word": "la clemencia",
+    "es": "Muestra la clemencia del guía. Cura al herido debajo de las hojas.",
+    "hint": "Mantén Acción mientras aplicas la venda.",
+    "actions": [
+      {
+        "k": "bandage",
+        "op": "take",
+        "x": 41,
+        "y": 16
+      },
+      {
+        "k": "injured",
+        "op": "pull",
+        "x": 27,
+        "y": 20
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la entereza",
+    "es": "Mantén la entereza. Empuja la estatua por la repisa hasta la placa del poste.",
+    "hint": "Párate a la izquierda de la estatua.",
+    "actions": [
+      {
+        "k": "statue",
+        "op": "push",
+        "x": 33,
+        "y": 20
+      },
+      {
+        "k": "lever",
+        "op": "use",
+        "x": 55,
+        "y": 24
+      },
+      {
+        "k": "gate",
+        "op": "open",
+        "x": 70,
+        "y": 24
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "número",
+    "es": "Busca el número siete y envíalo con el pájaro del último emparrado.",
+    "hint": "El otro número es nueve.",
+    "actions": [
+      {
+        "k": "#7",
+        "op": "take",
+        "x": 11,
+        "y": 9
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 27,
+        "y": 9
+      }
+    ],
+    "wrong": [
+      "#9"
+    ]
+  },
+  {
+    "word": "el desprendimiento",
+    "es": "Muestra el desprendimiento compartiendo tu pan con ambos viajeros antes de bajar.",
+    "hint": "Entrega una porción a cada uno.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 35,
+        "y": 9
+      },
+      {
+        "k": "child",
+        "op": "serve",
+        "x": 43,
+        "y": 9
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 51,
+        "y": 9
+      },
+      {
+        "k": "slope",
+        "op": "slide",
+        "x": 54,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "periódico",
+    "es": "Para leer el periódico guía la luciérnaga hasta la lámpara del jardín.",
+    "hint": "Abre la página bajo la luz.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 84,
+        "y": 0
+      },
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 98,
+        "y": 4
+      },
+      {
+        "k": "paper",
+        "op": "wait",
+        "x": 109,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "internet",
+    "es": "Sin internet el mapa está oscuro. Enciende la señal y descubre la escalera hacia el arco de la derecha.",
+    "hint": "Usa la antena de la terraza.",
+    "actions": [
+      {
+        "k": "aerial",
+        "op": "light",
+        "x": 119,
+        "y": 4
+      },
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 128,
+        "y": 0
+      },
+      {
+        "k": "arch",
+        "op": "open",
+        "x": 132,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  }
+]

@@ -1,0 +1,304 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 27,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0,
+      "y": 0,
+      "z": 6.119999999999998,
+      "v": 0,
+      "t": 1.799999999999996,
+      "task": "aire"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0.109375,
+      "y": 0,
+      "z": 7.083333333333331,
+      "v": 0,
+      "t": 2.0833333333333286,
+      "task": "aire"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/24\nSeguir · aire\n\nArrastra para girar, toca para saltar y desliza hacia abajo para actuar. Toca la palabra para volver a escucharla.\n\nBeginner\nOriginal pace\nHow to play\n\nArrastra para girar o mantén un lado. Toca para saltar. Desliza hacia abajo para frenar o usa Acción.\n\nEl freno\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · Las Tentaciones del Camino\nElegir entre los 40 caminos\nResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Salta al aire fresco",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Salta al aire fresco",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 8,
+      "words": 24,
+      "total": 24,
+      "coins": 178,
+      "settled": 178,
+      "reportLog": [
+        "683 · además · Acierto",
+        "683 · además · Escuchado",
+        "679 · seguramente · Acierto",
+        "679 · seguramente · Escuchado",
+        "675 · largo · Acierto",
+        "675 · largo · Escuchado",
+        "671 · creer · Acierto",
+        "671 · creer · Escuchado",
+        "667 · perdonar · Acierto",
+        "667 · perdonar · Escuchado",
+        "663 · fácil · Acierto",
+        "663 · fácil · Escuchado",
+        "655 · el enojo · Acierto",
+        "655 · el enojo · Escuchado",
+        "647 · esperar · Acierto",
+        "647 · esperar · Escuchado",
+        "643 · el futuro · Acierto",
+        "643 · el futuro · Escuchado",
+        "635 · la oferta · Acierto",
+        "635 · la oferta · Escuchado",
+        "631 · gastar · Acierto",
+        "631 · gastar · Escuchado",
+        "627 · feliz · Acierto",
+        "627 · feliz · Escuchado",
+        "623 · la ropa · Acierto",
+        "623 · la ropa · Escuchado",
+        "607 · la sopa · Acierto",
+        "607 · la sopa · Escuchado",
+        "603 · calor · Acierto",
+        "603 · calor · Escuchado",
+        "595 · débil · Acierto",
+        "595 · débil · Escuchado",
+        "659 · la bondad · Acierto",
+        "659 · la bondad · Escuchado",
+        "651 · tonto · Acierto",
+        "651 · tonto · Escuchado",
+        "639 · tranquilo · Acierto",
+        "639 · tranquilo · Escuchado",
+        "615 · hermoso · Acierto",
+        "615 · hermoso · Escuchado",
+        "611 · la cuenta · Acierto",
+        "611 · la cuenta · Escuchado",
+        "599 · el desayuno · Acierto",
+        "599 · el desayuno · Escuchado",
+        "619 · compartir · Acierto",
+        "619 · compartir · Escuchado",
+        "591 · aire · Acierto",
+        "591 · aire · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "además",
+      "seguramente",
+      "largo",
+      "creer",
+      "perdonar",
+      "fácil",
+      "el enojo",
+      "esperar",
+      "el futuro",
+      "la oferta",
+      "gastar",
+      "feliz",
+      "la ropa",
+      "la sopa",
+      "calor",
+      "débil",
+      "la bondad",
+      "tonto",
+      "tranquilo",
+      "hermoso",
+      "la cuenta",
+      "el desayuno",
+      "compartir",
+      "aire"
+    ],
+    "heard": [
+      "además",
+      "seguramente",
+      "largo",
+      "creer",
+      "perdonar",
+      "fácil",
+      "el enojo",
+      "esperar",
+      "el futuro",
+      "la oferta",
+      "gastar",
+      "feliz",
+      "la ropa",
+      "la sopa",
+      "calor",
+      "débil",
+      "la bondad",
+      "tonto",
+      "tranquilo",
+      "hermoso",
+      "la cuenta",
+      "el desayuno",
+      "compartir",
+      "aire"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Salta al aire fresco",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Rojo · Frena y espera a la derecha.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Come el huevo del desayuno · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Toma el hermoso cristal · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · No seas tonto. Huye del carro",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Busca calor en el sol",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Elige la ropa de trabajo · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Vas a gastar dos. Elige dos · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Para esperar usa el reloj · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para perdonar toma el pan · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Paso largo. Salta a la piedra",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Además del farol toma la luciérnaga · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

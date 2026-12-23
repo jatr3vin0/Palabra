@@ -1,0 +1,618 @@
+[
+  {
+    "word": "suyo",
+    "es": "El plato con pan es suyo. Cárgalo y lánzalo al carro desde la marca.",
+    "hint": "Deja la sopa para Gayo.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "k": "plate",
+        "op": "take",
+        "x": 21,
+        "y": 3
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 29,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "soup"
+    ]
+  },
+  {
+    "word": "egoísta",
+    "es": "El ratón egoísta quiere todo el queso. Huye y salta la caja con la última ración.",
+    "hint": "Salta al mantel y escapa por la derecha.",
+    "actions": [
+      {
+        "k": "mouse",
+        "op": "chase",
+        "x": 42,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 56,
+        "y": 3
+      },
+      {
+        "k": "cheese",
+        "op": "take",
+        "x": 68,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "fútbol",
+    "es": "Para jugar al fútbol recoge el balón y lánzalo a través de la red.",
+    "hint": "La naranja no es un balón.",
+    "actions": [
+      {
+        "k": "ball",
+        "op": "take",
+        "x": 77,
+        "y": 0
+      },
+      {
+        "k": "net",
+        "op": "throw",
+        "x": 97,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "orange"
+    ]
+  },
+  {
+    "word": "jugador",
+    "es": "El jugador tiene que saltar sobre el charco. Rebota hasta la portería.",
+    "hint": "Cae en el centro del resorte.",
+    "actions": [
+      {
+        "k": "spring",
+        "op": "bounce",
+        "x": 106,
+        "y": 3
+      },
+      {
+        "k": "net",
+        "op": "land",
+        "x": 124,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "llegaste",
+    "es": "Llegaste al comedor. Sube por la cuerda del extremo y toca la campana.",
+    "hint": "Busca el cable junto al banco.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 136,
+        "y": 0
+      },
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 149,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "oró",
+    "es": "El niño oró antes de la cena. Inclínate junto a él y repite sus dos saltos.",
+    "hint": "Busca al niño que espera junto al pan.",
+    "actions": [
+      {
+        "k": "child",
+        "op": "bow",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "k": "bread",
+        "op": "echo",
+        "x": 14,
+        "y": 3
+      },
+      {
+        "k": "sack",
+        "op": "bounce",
+        "x": 19,
+        "y": 3
+      },
+      {
+        "k": "sack",
+        "op": "bounce",
+        "x": 27,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "gigante",
+    "es": "Despierta al gigante de la despensa. Salta la carga y hazte gigante con la manzana para romper la puerta.",
+    "hint": "Busca la fruta antes de atravesar la puerta.",
+    "actions": [
+      {
+        "k": "maul",
+        "op": "chase",
+        "x": 41,
+        "y": 0
+      },
+      {
+        "k": "stack",
+        "op": "land",
+        "x": 53,
+        "y": 3
+      },
+      {
+        "k": "apple",
+        "op": "giant",
+        "x": 62,
+        "y": 3
+      },
+      {
+        "k": "cracked",
+        "op": "crush",
+        "x": 70,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "gol",
+    "es": "Marca un gol desde la izquierda. Recoge el balón blanco y lánzalo a la red alta.",
+    "hint": "Usa el balón redondo.",
+    "actions": [
+      {
+        "k": "ball",
+        "op": "take",
+        "x": 87,
+        "y": 4
+      },
+      {
+        "k": "net",
+        "op": "throw",
+        "x": 102,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "egg"
+    ]
+  },
+  {
+    "word": "peleó",
+    "es": "El guardia peleó con el viento. Toma su escudo y cruza la ráfaga.",
+    "hint": "La escoba no sirve de escudo.",
+    "actions": [
+      {
+        "k": "shield",
+        "op": "protect",
+        "x": 111,
+        "y": 0
+      },
+      {
+        "k": "gust",
+        "op": "guard",
+        "x": 121,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "broom"
+    ]
+  },
+  {
+    "word": "luego",
+    "es": "Primero espera en la sombra y luego entra en la despensa al ponerse el sol.",
+    "hint": "Descansa al lado de la ventana.",
+    "actions": [
+      {
+        "k": "window",
+        "op": "wait",
+        "x": 129,
+        "y": 3
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 138,
+        "y": 3
+      },
+      {
+        "k": "door",
+        "op": "open",
+        "x": 143,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "campeón",
+    "es": "El campeón lleva la bandeja dorada. Toma su luz y cruza las espinas con la cena.",
+    "hint": "El plato vacío no pesa suficiente.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "protect",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "meal",
+        "op": "take",
+        "x": 15,
+        "y": 3
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 27,
+        "y": 3
+      },
+      {
+        "k": "pad",
+        "op": "balance",
+        "x": 37,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "escucharon",
+    "es": "Los cocineros escucharon una campana arriba. Devuelve la bandeja y toca la campana con la cabeza.",
+    "hint": "Lleva el plato al ascensor.",
+    "actions": [
+      {
+        "k": "plate",
+        "op": "take",
+        "x": 41,
+        "y": 6
+      },
+      {
+        "k": "lift",
+        "op": "serve",
+        "x": 24,
+        "y": 6
+      },
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 18,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "honda",
+    "es": "Escoge la cesta honda y lanza el balón por su red.",
+    "hint": "El plato es plano.",
+    "actions": [
+      {
+        "k": "basket",
+        "op": "use",
+        "x": 39,
+        "y": 3
+      },
+      {
+        "k": "ball",
+        "op": "take",
+        "x": 52,
+        "y": 4
+      },
+      {
+        "k": "net",
+        "op": "throw",
+        "x": 68,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "plate"
+    ]
+  },
+  {
+    "word": "se levantan",
+    "es": "Al poner la comida en la balanza se levantan los peldaños. Alcanza la bandera.",
+    "hint": "Usa la bandeja llena.",
+    "actions": [
+      {
+        "k": "meal",
+        "op": "take",
+        "x": 81,
+        "y": 3
+      },
+      {
+        "k": "pad",
+        "op": "balance",
+        "x": 88,
+        "y": 3
+      },
+      {
+        "k": "steps",
+        "op": "climb",
+        "x": 95,
+        "y": 3
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 108,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "plate"
+    ]
+  },
+  {
+    "word": "costa",
+    "es": "Cruza el estanque por las piedras que llevan a la costa.",
+    "hint": "Evita el fondo mojado.",
+    "actions": [
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 114,
+        "y": 6
+      },
+      {
+        "k": "rock",
+        "op": "land",
+        "x": 122,
+        "y": 6
+      },
+      {
+        "k": "sand",
+        "op": "land",
+        "x": 132,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "diente",
+    "es": "Al niño le falta un diente. Libera los dos globos y abre la trampilla del ratón.",
+    "hint": "Activa las estrellas y baja por la rampa.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 23,
+        "y": 6
+      },
+      {
+        "k": "hatch",
+        "op": "shutter",
+        "x": 34,
+        "y": 6
+      },
+      {
+        "k": "slope",
+        "op": "slide",
+        "x": 38,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la maleta",
+    "es": "Carga la maleta y sube al carro. Salta los dos obstáculos del almacén.",
+    "hint": "La cesta se queda en la cocina.",
+    "actions": [
+      {
+        "k": "bag",
+        "op": "take",
+        "x": 62,
+        "y": 0
+      },
+      {
+        "k": "wagon",
+        "op": "railRun",
+        "x": 71,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "basket"
+    ]
+  },
+  {
+    "word": "ruta",
+    "es": "Sigue la ruta alta. Sube por la cadena hasta el mapa.",
+    "hint": "Mira sobre el pasillo.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 111,
+        "y": 0
+      },
+      {
+        "k": "map",
+        "op": "walk",
+        "x": 119,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "buscar",
+    "es": "Para buscar la escalera secreta usa la vela del estante.",
+    "hint": "La lámpara está apagada.",
+    "actions": [
+      {
+        "k": "candle",
+        "op": "light",
+        "x": 125,
+        "y": 6
+      },
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 134,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "peligroso",
+    "es": "Es peligroso despertar al gato. Escapa por encima de los sacos.",
+    "hint": "Corre hacia la puerta.",
+    "actions": [
+      {
+        "k": "cat",
+        "op": "chase",
+        "x": 139,
+        "y": 0
+      },
+      {
+        "k": "sack",
+        "op": "land",
+        "x": 151,
+        "y": 3
+      },
+      {
+        "k": "gate",
+        "op": "walk",
+        "x": 160,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "barrio",
+    "es": "Entra en la casa de Gayo al final del barrio. Salta para ver la estrella.",
+    "hint": "Busca la puerta de la casa pequeña.",
+    "actions": [
+      {
+        "k": "house",
+        "op": "open",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 26,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "castle"
+    ]
+  },
+  {
+    "word": "la cabeza",
+    "es": "Lleva la venda para la cabeza al médico de arriba.",
+    "hint": "Busca la venda del botiquín.",
+    "actions": [
+      {
+        "k": "bandage",
+        "op": "take",
+        "x": 33,
+        "y": 0
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 53,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "scarf"
+    ]
+  },
+  {
+    "word": "el pie",
+    "es": "Lava el pie del visitante. Trae agua y mantén Acción para ayudarlo.",
+    "hint": "No uses leche.",
+    "actions": [
+      {
+        "k": "water",
+        "op": "take",
+        "x": 66,
+        "y": 3
+      },
+      {
+        "k": "injured",
+        "op": "pull",
+        "x": 87,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "milk"
+    ]
+  },
+  {
+    "word": "ganado",
+    "es": "Llama al ganado con la campana y rebota en la vaca. Comparte la cena con Gayo.",
+    "hint": "La oveja está dormida.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 94,
+        "y": 0
+      },
+      {
+        "k": "cow",
+        "op": "bounce",
+        "x": 105,
+        "y": 4
+      },
+      {
+        "k": "meal",
+        "op": "take",
+        "x": 113,
+        "y": 4
+      },
+      {
+        "k": "table",
+        "op": "serve",
+        "x": 120,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "sheep"
+    ]
+  }
+]

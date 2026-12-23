@@ -1,0 +1,870 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "terminar",
+      "art": "squareKey",
+      "voice": "★ +6 · terminar · 1/23 Recto · Para terminar elige la llave cuadrada · Acción\nto finish",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para terminar elige la llave cuadrada · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "terminar",
+      "art": "stairs",
+      "voice": "★ +6 · terminar · 1/23 Recto · Salta la escalera\nto finish",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para terminar elige la llave cuadrada · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "terminar",
+      "art": "lock",
+      "voice": "★ +6 · terminar · 1/23 Recto · Abre el candado\nto finish",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para terminar elige la llave cuadrada · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "la prudencia",
+      "art": "palm",
+      "voice": "la prudencia · 2/23 Recto · Descansa con prudencia bajo la palmera · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "la prudencia. Descansa con prudencia bajo la palmera · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "la prudencia",
+      "art": "sunset",
+      "voice": "la prudencia · 2/23 Recto · Mira el ocaso",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "la prudencia. Descansa con prudencia bajo la palmera · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "enviar",
+      "art": "mail",
+      "voice": "enviar · 3/23 Recto · Para enviar toma la carta · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Para enviar toma la carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "enviar",
+      "art": "dove",
+      "voice": "enviar · 3/23 Recto · Dásela a la paloma",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Para enviar toma la carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "tener paciencia",
+      "art": "signal",
+      "voice": "tener paciencia · 4/23 Recto · Hay que tener paciencia. Espera el verde",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Hay que tener paciencia. Espera el verde"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "tener paciencia",
+      "art": "raft",
+      "voice": "tener paciencia · 4/23 Recto · Sube a la balsa · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Hay que tener paciencia. Espera el verde"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "mover",
+      "art": "crate",
+      "voice": "★ +6 · mover · 5/23 Recto · Para mover la caja pulsa Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Para mover la caja pulsa Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "mover",
+      "art": "pad",
+      "voice": "★ +6 · mover · 5/23 Recto · Sigue hasta la placa",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Para mover la caja pulsa Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "morir",
+      "art": "storm",
+      "voice": "morir · 6/23 Recto · Para no morir huye de la tormenta",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para no morir huye de la tormenta"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "morir",
+      "art": "stone",
+      "voice": "morir · 6/23 Recto · Salta a la piedra",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para no morir huye de la tormenta"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "morir",
+      "art": "lamp",
+      "voice": "morir · 6/23 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para no morir huye de la tormenta"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "minuto",
+      "art": "clock",
+      "voice": "minuto · 7/23 Recto · Descansa un minuto junto al reloj · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Descansa un minuto junto al reloj · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "minuto",
+      "art": "sunset",
+      "voice": "minuto · 7/23 Recto · Contempla el ocaso",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Descansa un minuto junto al reloj · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "la renuncia",
+      "art": "balloon",
+      "voice": "la renuncia · 8/23 Recto · La renuncia al tesoro salva al niño · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "La renuncia al tesoro salva al niño · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "la renuncia",
+      "art": "balloon",
+      "voice": "la renuncia · 8/23 Recto · Libera el otro globo · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "La renuncia al tesoro salva al niño · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "hacer caso",
+      "art": "chain",
+      "voice": "hacer caso · 9/23 Recto · Para hacer caso salta a la cadena izquierda",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para hacer caso salta a la cadena izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "hacer caso",
+      "art": "arch",
+      "voice": "hacer caso · 9/23 Recto · Activa el arco · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para hacer caso salta a la cadena izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "la aflicción",
+      "art": "medicine",
+      "voice": "★ +6 · la aflicción · 10/23 Recto · Medicina para la aflicción · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Medicina para la aflicción · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "la aflicción",
+      "art": "rock",
+      "voice": "★ +6 · la aflicción · 10/23 Recto · Salta la roca",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Medicina para la aflicción · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "la aflicción",
+      "art": "hospital",
+      "voice": "★ +6 · la aflicción · 10/23 Recto · Entrega en la clínica",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Medicina para la aflicción · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "el salmo",
+      "art": "firefly",
+      "voice": "el salmo · 11/23 Recto · Ilumina el salmo. Luciérnaga · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Ilumina el salmo. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "el salmo",
+      "art": "lamp",
+      "voice": "el salmo · 11/23 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Ilumina el salmo. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "el salmo",
+      "art": "book",
+      "voice": "el salmo · 11/23 Recto · Lee el libro",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Ilumina el salmo. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "esclarecer",
+      "art": "lamp",
+      "voice": "esclarecer · 12/23 Recto · Para esclarecer el camino toma luz · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para esclarecer el camino toma luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "esclarecer",
+      "art": "steps",
+      "voice": "esclarecer · 12/23 Recto · Salta los escalones",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para esclarecer el camino toma luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "sopesar",
+      "art": "statue",
+      "voice": "sopesar · 13/23 Recto · Para sopesar empuja la estatua · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para sopesar empuja la estatua · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "sopesar",
+      "art": "pad",
+      "voice": "sopesar · 13/23 Recto · Sigue hasta la placa",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para sopesar empuja la estatua · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "crear",
+      "art": "seed",
+      "voice": "★ +6 · crear · 14/23 Recto · Para crear vida toma semillas · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para crear vida toma semillas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "crear",
+      "art": "mud",
+      "voice": "★ +6 · crear · 14/23 Recto · Siembra en el barro",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para crear vida toma semillas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "crear",
+      "art": "flower",
+      "voice": "★ +6 · crear · 14/23 Recto · Salta a la flor",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para crear vida toma semillas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "persistir",
+      "art": "spring",
+      "voice": "persistir · 15/23 Recto · Hay que persistir. Salta al resorte",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Hay que persistir. Salta al resorte"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "persistir",
+      "art": "island",
+      "voice": "persistir · 15/23 Recto · Alcanza la isla",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Hay que persistir. Salta al resorte"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "persistir",
+      "art": "sign",
+      "voice": "persistir · 15/23 Recto · Activa la señal · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Hay que persistir. Salta al resorte"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "ahondar",
+      "art": "stone",
+      "voice": "ahondar · 16/23 Recto · Para ahondar el canal toma la piedra · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para ahondar el canal toma la piedra · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "ahondar",
+      "art": "branch",
+      "voice": "ahondar · 16/23 Recto · Lanza a las ramas · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para ahondar el canal toma la piedra · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "la mesura",
+      "art": "raft",
+      "voice": "la mesura · 17/23 Recto · Navega con mesura. Balsa · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "la mesura. Navega con mesura. Balsa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "la mesura",
+      "art": "signal",
+      "voice": "la mesura · 17/23 Recto · Espera el verde",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "la mesura. Navega con mesura. Balsa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "la mesura",
+      "art": "rock",
+      "voice": "la mesura · 17/23 Recto · Llega a la roca",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "la mesura. Navega con mesura. Balsa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "la mansedumbre",
+      "art": "bandage",
+      "voice": "la mansedumbre · 18/23 Recto · Con mansedumbre toma la venda · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "la mansedumbre. Con mansedumbre toma la venda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "la mansedumbre",
+      "art": "injured",
+      "voice": "la mansedumbre · 18/23 Recto · Cura al herido · Mantén Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "la mansedumbre. Con mansedumbre toma la venda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "siglo",
+      "art": "pine",
+      "voice": "★ +6 · siglo · 19/23 Recto · Parece un siglo. Descansa bajo el pino · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Parece un siglo. Descansa bajo el pino · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "siglo",
+      "art": "sunset",
+      "voice": "★ +6 · siglo · 19/23 Recto · Mira el atardecer",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Parece un siglo. Descansa bajo el pino · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "el desasosiego",
+      "art": "storm",
+      "voice": "el desasosiego · 20/23 Recto · Huye del desasosiego de la tormenta",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Huye del desasosiego de la tormenta"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "el desasosiego",
+      "art": "rock",
+      "voice": "el desasosiego · 20/23 Recto · Salta a la roca",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Huye del desasosiego de la tormenta"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "el desasosiego",
+      "art": "sand",
+      "voice": "el desasosiego · 20/23 Recto · Alcanza la arena",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Huye del desasosiego de la tormenta"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "la avaricia",
+      "art": "magnet",
+      "voice": "la avaricia · 21/23 Recto · Evita la avaricia. Imán · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Evita la avaricia. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "la avaricia",
+      "art": "coin",
+      "voice": "la avaricia · 21/23 Recto · Reúne cinco monedas",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Evita la avaricia. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "la avaricia",
+      "art": "neighbor",
+      "voice": "la avaricia · 21/23 Recto · Dónalas al viajero · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Evita la avaricia. Imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "página",
+      "art": "paper",
+      "voice": "página · 22/23 Recto · Toma la página · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma la página · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "página",
+      "art": "stone",
+      "voice": "página · 22/23 Recto · Salta a la piedra",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma la página · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "página",
+      "art": "stamp",
+      "voice": "página · 22/23 Recto · Llévala al sello",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma la página · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "noticia",
+      "art": "mail",
+      "voice": "noticia · 23/23 Recto · Toma la noticia · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toma la noticia · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "noticia",
+      "art": "dove",
+      "voice": "noticia · 23/23 Recto · Envíala con la paloma",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toma la noticia · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "noticia",
+      "art": "lamp",
+      "voice": "noticia · 23/23 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toma la noticia · Acción"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "redonda"
+    ],
+    [
+      0,
+      "es-ES",
+      "Para terminar elige la llave cuadrada · Acción"
+    ],
+    [
+      1,
+      "es-ES",
+      "la prudencia. Descansa con prudencia bajo la palmera · Acción"
+    ],
+    [
+      2,
+      "es-ES",
+      "Para enviar toma la carta · Acción"
+    ],
+    [
+      3,
+      "es-ES",
+      "Hay que tener paciencia. Espera el verde"
+    ],
+    [
+      4,
+      "es-ES",
+      "Para mover la caja pulsa Acción"
+    ],
+    [
+      5,
+      "es-ES",
+      "Para no morir huye de la tormenta"
+    ],
+    [
+      6,
+      "es-ES",
+      "Descansa un minuto junto al reloj · Acción"
+    ],
+    [
+      7,
+      "es-ES",
+      "La renuncia al tesoro salva al niño · Acción"
+    ],
+    [
+      8,
+      "es-ES",
+      "Para hacer caso salta a la cadena izquierda"
+    ],
+    [
+      9,
+      "es-ES",
+      "Medicina para la aflicción · Acción"
+    ],
+    [
+      10,
+      "es-ES",
+      "Ilumina el salmo. Luciérnaga · Acción"
+    ],
+    [
+      11,
+      "es-ES",
+      "Para esclarecer el camino toma luz · Acción"
+    ],
+    [
+      12,
+      "es-ES",
+      "Para sopesar empuja la estatua · Acción"
+    ],
+    [
+      13,
+      "es-ES",
+      "Para crear vida toma semillas · Acción"
+    ],
+    [
+      14,
+      "es-ES",
+      "Hay que persistir. Salta al resorte"
+    ],
+    [
+      15,
+      "es-ES",
+      "Para ahondar el canal toma la piedra · Acción"
+    ],
+    [
+      16,
+      "es-ES",
+      "la mesura. Navega con mesura. Balsa · Acción"
+    ],
+    [
+      17,
+      "es-ES",
+      "la mansedumbre. Con mansedumbre toma la venda · Acción"
+    ],
+    [
+      18,
+      "es-ES",
+      "Parece un siglo. Descansa bajo el pino · Acción"
+    ],
+    [
+      19,
+      "es-ES",
+      "Huye del desasosiego de la tormenta"
+    ],
+    [
+      20,
+      "es-ES",
+      "Evita la avaricia. Imán · Acción"
+    ],
+    [
+      21,
+      "es-ES",
+      "Toma la página · Acción"
+    ],
+    [
+      22,
+      "es-ES",
+      "Toma la noticia · Acción"
+    ]
+  ],
+  "done": true,
+  "awarded": 23,
+  "shots": 209
+}

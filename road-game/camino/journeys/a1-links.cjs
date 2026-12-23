@@ -1,0 +1,33 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+;(async()=>{
+ const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--disable-webgl']})
+ try{
+ const p=await b.newPage({viewport:{width:390,height:680},hasTouch:true,isMobile:true})
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ await p.goto('http://localhost:3000/paths40/')
+ assert.equal(await p.locator('a[href*=bot]').count(),40)
+ await p.getByText('Review 40 runs').tap()
+ await p.waitForURL('**/review-a1.html');await p.waitForSelector('#pick')
+ assert.equal(await p.locator('option').count(),40)
+ for(let i=0;i<40;i++){await p.selectOption('#pick',String(i));assert.equal(await p.locator('#checks li').count(),15)}
+ await p.selectOption('#pick','39')
+ await p.locator('#seek').fill('35')
+ assert((await p.locator('#stats').innerText()).includes('23 words'))
+ await p.locator('#watch').tap()
+ await p.locator('#raceBar').waitFor({state:'visible',timeout:5000})
+ await p.waitForTimeout(1300)
+ await p.goBack()
+ await p.selectOption('#pick','0')
+ await p.locator('#play').tap()
+ await p.locator('#start').tap()
+ await p.locator('#skipHelp').tap()
+ await p.locator('#passWord').waitFor({state:'visible',timeout:12000})
+ await p.locator('#passWord').tap()
+ await p.waitForTimeout(300)
+ await p.locator('#detour').tap();await p.waitForFunction(()=>document.getElementById('voice').innerText.includes('rojo'),null,{timeout:3000})
+ assert((await p.locator('#voice').innerText()).includes('rojo'))
+ assert.deepEqual(errors,[])
+ console.log('40 selections, replay 40, Game 1 phone launch and no-credit bypass OK')
+ }finally{await b.close()}
+})()
