@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Conecta. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Buscaminas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -272,3 +272,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Run a magnetic freight yard where the radio dispatch energizes a crate and its matching berth for a long push.
 - Replaced the upfront menu with directional couplers beside the worker. Pickups open shutters and power a shove with a landing preview. Added floor and crate taps, large undo and reset, collision feedback, five yard palettes across 40 layouts and pictorial controls in the two-worker finale.
 - Replayed 1/5/10, moved crates and confirmed the long slide. Controller tests now steer toward a physical coupler instead of cycling the old menu. Contracts 70/70, WebKit taps and phone 10/10 each, listening 20/20. Reviewed 40 captures.
+
+### Conecta · complete
+
+- Plays 1/5/10. The lightning prompt gives no visible starting word. Choosing a valid pair out of order loses a heart. At 10 every pair hugs one side of a huge empty board and distant taps seem to do nothing.
+- Hook. Power a city at night by routing spoken circuits around each other, firing a light train through every finished cable.
+- Made the Spanish call and live source visible, replaced the edge pile with rotating spiral blocks, kept endpoints stable, and added one-way junctions, animated current and detour repair. Trace by hand or tap the picture per straight run. Completing a feeder jumps the load to the opposite circuit.
+- Replayed 1/5/10, including a wrong connection and recovery. A level 2 blind sweep won before the feeder fix. Added the reverse sweep and ran three 80/80 contracts. WebKit picture taps and phone 10/10 each, idle checks 20/20. Reviewed 40 captures.

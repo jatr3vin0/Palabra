@@ -54,6 +54,9 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                     a = n.answer,
                     voice = n.say;
                   n.say = function (line) {
+                    if(id==="conecta" && W.cards){
+                      const word=W.cards.find(w=>w.es===line);if(word)W.t=word.id;
+                    }
                     if (id === "simon" && W.cards) {
                       const card = W.cards.find((w) => w.es === line);
                       if (card) W.sequence.push(card.id);
@@ -72,13 +75,13 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                   };
                   n.answer = function (ok) {
                     W.ans.push(ok);
-                    if (ok) W.index++;
+                    if(ok && id==="conecta")W.t=null; if (ok) W.index++;
                     return a.apply(this, arguments);
                   };
                   n.item = function (g, w, m, x, y) {
                     const v = i.apply(this, arguments),
                       c = g.canvas;
-                    if (c && c.isConnected) {
+                    if (c && c.isConnected && !(id==="conecta" && m==="p2w")) {
                       const k = g.getTransform(),
                         bb = c.getBoundingClientRect();
                       W.pos[w.id] = {
@@ -139,7 +142,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           const w = a.filter((x) => !x).length;
           if (
             w ||
-            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja"].includes(id) && !a.length) ||
+            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja", "conecta"].includes(id) && !a.length) ||
             (id === "simon" && a.length < 3)
           )
             process.exitCode = 1;

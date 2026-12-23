@@ -345,8 +345,7 @@ export const conecta: GameDef = mission({
         ? -1
         : Math.floor((x - 40) / unit) + size * Math.floor((y - 260) / unit);
     const power = ["#29e3c4", "#ffae46", "#87bcff", "#fc86d5"];
-    let rail = 0,
-      decoy = -1,
+    let decoy = -1,
       repair = false;
     const tint = power.slice();
     const widths = [10, 10, 10, 10];
@@ -373,21 +372,37 @@ export const conecta: GameDef = mission({
       request = 0,
       asked = 0;
     const level = Number((ctx as { level?: number }).level);
-    let tracing = false;
+    const district = Math.min(4, Math.floor((level - 1) / 2));
+    const roofs = ["#193652", "#193f48", "#42305f", "#502c45", "#223766"];
+    let tracing = false,
+      pulse = -1,
+      train = 0,
+      guide = -1,
+      armed = -1;
+    const sameRow = (a: number, b: number) => Math.floor(a / size) === Math.floor(b / size);
     function announce() {
       tracing = false;
+      armed = -1;
       asked = ctx.t;
       if (request < 0) {
         ctx.setPrompt({ say: "", sub: "⚡" });
         return;
       }
       const w = rd.options[request];
-      ctx.setPrompt({ say: w.es, sub: "⚡" });
+      ctx.setPrompt({ say: w.es, sub: w.es });
       ctx.say(w.es);
     }
     function start() {
       rd = ctx.round(board >= 2 ? 5 : 4, { speak: false });
-      request = Math.max(0, rd.options.indexOf(rd.target) % 4);
+      // A fifth decoy may never take the actual target off the playable board.
+      if (rd.options.indexOf(rd.target) === 4) {
+        const options = rd.options.slice();
+        [options[0], options[4]] = [options[4], options[0]];
+        rd = { ...rd, options };
+      }
+      request = rd.options.indexOf(rd.target);
+      pulse = guide = -1;
+      train = 0;
       announce();
       cursor = 0;
       ends.fill(-1);
@@ -397,11 +412,20 @@ export const conecta: GameDef = mission({
       night = 0;
       live = -1;
       board++;
-      const order = [];
-      for (let i = 0; i < N; i++) {
-        const row = Math.floor(i / size),
-          col = row % 2 ? size - 1 - (i % size) : i % size;
-        order.push((level + board) % 2 ? row * size + col : col * size + row);
+      // Peel concentric blocks into one continuous, non-crossing route.
+      // Rotate and mirror the street plan between boards.
+      const order: number[] = [];
+      function block(x: number, y: number) {
+        if ((district + board) % 2 === 0) [x, y] = [y, x];
+        if ((level + board) % 2) x = size - 1 - x;
+        if ((district + board) % 3 === 0) y = size - 1 - y;
+        order.push(y * size + x);
+      }
+      for (let l = 0, r = size - 1; l <= r; l++, r--) {
+        for (let x = l; x <= r; x++) block(x, l);
+        for (let y = l + 1; y <= r; y++) block(r, y);
+        for (let x = r - 1; x >= l; x--) block(x, r);
+        for (let y = r - 1; y > l; y--) block(l, y);
       }
       barriers.clear();
       valves.clear();
@@ -416,14 +440,14 @@ export const conecta: GameDef = mission({
       }
       repair = board % 3 === 1 && board > 1;
       decoy = rd.options.length > 4 ? (barriers.values().next().value ?? -1) : -1;
-      rail = 3;
+
       paths = [];
       route = [];
       for (let i = 0; i < 4; i++) {
         const a = order.slice(Math.floor((i * order.length) / 4), Math.floor(((i + 1) * order.length) / 4));
-        if (board >= 3 && a.length > 3) valves.set(a[2], a[1]);
+        if ((board >= 3 || district >= 2) && a.length > 3) valves.set(a[2], a[1]);
         const w = rd.options[i];
-        tint[i] = w.cat ? power[w.cat.charCodeAt(0) % 4] : power[i];
+        tint[i] = power[(i + district) % 4];
         widths[i] = Math.min(20, 6 + w.es.length * 1.4);
         route.push(a);
         paths.push([]);
@@ -449,7 +473,7 @@ export const conecta: GameDef = mission({
       if (j >= 0 && live >= 0 && j === decoy) {
         const k = last(paths[live]);
         if (Math.abs((j % size) - (k % size)) + Math.abs(Math.floor(j / size) - Math.floor(k / size)) === 1) {
-          ctx.answer(false, X(j), Y(j), rd.options[live]);
+          short(j, live);
           night += 0.08;
           clear(live);
           live = -1;
@@ -472,12 +496,13 @@ export const conecta: GameDef = mission({
       if (Math.abs((j % size) - (k % size)) + Math.abs(Math.floor(j / size) - Math.floor(k / size)) !== 1) return;
       if (owner[j] >= 0) return;
       if (valves.has(j) && valves.get(j) !== k) {
-        ctx.fx.popup(X(j), Y(j), "entrada", "#ffc444");
+        ctx.fx.burst(X(j), Y(j), "#ffac48", 12);
+        ctx.sfx("tick");
         return;
       }
       if (ends[j] >= 0 && ends[j] !== i + 4) {
         if (ends[j] >= 4) {
-          ctx.answer(false, X(j), Y(j), rd.options[i]);
+          short(j, i);
           clear(i);
           live = -1;
           cut = true;
@@ -493,13 +518,26 @@ export const conecta: GameDef = mission({
             freeze = 4;
             bonus++;
             ctx.extraCoins++;
-            ctx.fx.popup(360, 545, "¡cadena!", "#fdc45c");
+            ctx.fx.burst(360, 545, "#ffd85a", 34);
           }
           if (load >= 4 && surge > 0 && cut) night += 0.12;
           surge = 2;
           ctx.answer(true, X(j), Y(j), rd.options[i]);
+          pulse = i;
+          train = 1.55;
+          ctx.sfx("good");
           paid[i] = 1;
-          request = paid.findIndex((v) => !v);
+          request = -1;
+          // Route power to the opposite feeder first so a sweep along
+          // the streets cannot complete a board by following the last wire.
+          const side = (district + board) % 2 ? 3 : 1;
+          for (const shift of [2, side, 4 - side]) {
+            const next = (i + shift) % 4;
+            if (!paid[next]) {
+              request = next;
+              break;
+            }
+          }
           announce();
           night = Math.max(0, night - 0.12);
         }
@@ -508,12 +546,37 @@ export const conecta: GameDef = mission({
           if (!cut) {
             bonus += 3;
             ctx.extraCoins += 3;
-            ctx.fx.popup(360, 520, "¡cadena! +3", "#fff");
+            ctx.fx.burst(360, 520, "#ffd85a", 42);
           }
           wait = 1.25;
           ctx.fx.confetti(720);
+        } else if (request < 0 && paths.every((p, h) => last(p) === last(route[h]))) {
+          // A shortcut can strand dark blocks. Keep every earned answer,
+          // reopen only the cables that need rerouting and show the detour.
+          for (let h = 0; h < 4; h++)
+            if (paths[h].length !== route[h].length || paths[h].some((v, j) => v !== route[h][j])) clear(h);
+          freeze = 6;
+          guide = paths.findIndex((p) => !p.length);
         }
       }
+    }
+    function cableLine(g: CanvasRenderingContext2D, a: number[]) {
+      if (a.length < 2) return;
+      for (let h = 0; h < a.length; h++) {
+        const j = a[h],
+          k = ends[j] < 0 ? j : a[h === 0 ? 1 : h - 1];
+        g.lineTo(X(j) + (X(k) - X(j)) * 0.44, Y(j) + (Y(k) - Y(j)) * 0.44);
+      }
+    }
+    function short(j: number, i: number) {
+      if (paid[i]) return;
+      ctx.answer(false, X(j), Y(j), rd.options[i]);
+      ctx.sfx("bad");
+      for (const a of paths[i]) ctx.fx.burst(X(a), Y(a), "#ff7150", 7);
+      ctx.fx.burst(X(j), Y(j), "#ff675a", 22);
+      tracing = false;
+      armed = -1;
+      load = 0;
     }
     function begin(j: number) {
       if (j < 0 || wait > 0) return;
@@ -521,7 +584,7 @@ export const conecta: GameDef = mission({
       const i = ends[j];
       if (i >= 0 && i < 4) {
         if (!paid[i] && i !== request && request >= 0) {
-          ctx.answer(false, X(j), Y(j), rd.options[request]);
+          short(j, request);
           return;
         }
         if (live >= 0 && live !== i) clear(live);
@@ -533,8 +596,49 @@ export const conecta: GameDef = mission({
         count++;
       } else trace(j);
     }
+    // A destination tap sends current as far as the next bend. Manual
+    // dragging, backtracking and the directional cursor remain free-form.
+    function contact(j: number) {
+      if (j < 0 || wait > 0) return;
+      const k = ends[j] - 4;
+      if (k < 0) {
+        if (live >= 0 && ends[j] < 0) {
+          const start = last(paths[live]);
+          if (sameRow(start, j) || start % size === j % size) {
+            const inc = (sameRow(start, j) ? 1 : size) * Math.sign(j - start);
+            if (inc)
+              for (let a = start + inc; a !== j + inc && live >= 0; a += inc) {
+                trace(a);
+                if (live < 0 || last(paths[live]) !== a) break;
+              }
+            return;
+          }
+        }
+        begin(j);
+        return;
+      }
+      if (paid[k] && request >= 0) return;
+      if (request >= 0 && request !== k) {
+        short(j, request);
+        if (live >= 0) clear(live);
+        live = -1;
+        return;
+      }
+      const r = route[k];
+      if (live !== k || paths[k].some((v, n) => v !== r[n])) begin(r[0]);
+      if (live !== k) return;
+      const n = paths[k].length,
+        inc = r[n] - r[n - 1];
+      for (let h = n; h < r.length && live === k && r[h] - r[h - 1] === inc; h++) trace(r[h]);
+      if (live === k) {
+        armed = k;
+        cursor = last(paths[k]);
+        ctx.sfx("tick");
+      }
+    }
     return {
       update(dt) {
+        train = Math.max(0, train - dt);
         if (wait > 0) {
           if ((wait -= dt) <= 0) {
             if (ctx.progress >= ctx.goal) ctx.finish(true);
@@ -542,24 +646,9 @@ export const conecta: GameDef = mission({
           }
           return;
         }
-        if (rank > 0 && !count && !repair && freeze <= 0 && (rail -= dt) <= 0) {
-          // Shift the shared boundary by a cell while preserving a complete solution.
-          rail = 3;
-          const left = route[0],
-            right = route[1];
-          ends[last(left)] = ends[right[0]] = -1;
-          if (left.length <= right.length) left.push(right.shift()!);
-          else right.unshift(left.pop()!);
-          ends[last(left)] = 4;
-          ends[right[0]] = 1;
-          if (board >= 3) {
-            valves.clear();
-            for (const a of route) valves.set(a[2], a[1]);
-          }
-          ctx.sfx("tick");
-        }
         surge -= dt;
-        if (tracing && (freeze -= dt) <= 0) night += dt / (50 + rank * 5);
+        freeze -= dt;
+        if (tracing && freeze <= 0) night += dt / (50 + rank * 5);
         if (night >= 1) {
           night = 0;
           ctx.hurt(360, 490);
@@ -568,22 +657,20 @@ export const conecta: GameDef = mission({
       draw(g) {
         g.fillStyle = "#0b162e";
         g.fillRect(0, 0, 720, 1000);
-        txt(
-          g,
-          wait > 0
-            ? "¡luz!"
-            : owner.includes(-1)
-              ? "Luz   " + count + " / " + (N - barriers.size) + "    +" + bonus
-              : "conecta",
-          360,
-          221,
-          { size: 26, color: "#b2ffed" },
-        );
+        const lit = count / (N - barriers.size);
+        for (let i = 0; i < 22; i++) {
+          const h = 15 + ((i * 43 + level * 17) % 52),
+            x = 43 + 29 * i;
+          g.fillStyle = i / 22 < lit ? "#3196bf" : "#25375d";
+          g.fillRect(x, 248 - h, 25, h);
+          g.fillStyle = i / 22 < lit ? "#fff3a8" : "#486286";
+          for (let y = 241; y > 252 - h; y -= 10) g.fillRect(x + 6, y, 12, 4);
+        }
         for (let j = 0; j < N; j++) {
           const x = X(j),
             y = Y(j),
             e = ends[j];
-          g.fillStyle = owner[j] >= 0 ? "#244960" : night > j / N ? "#101b31" : "#203256";
+          g.fillStyle = owner[j] >= 0 ? "#275b6f" : night > j / N ? "#101b31" : roofs[district];
           rr(g, x - unit / 2 + 2, y - unit / 2 + 2, unit - 4, unit - 4, 11);
           g.fill();
           if (j === decoy) {
@@ -591,7 +678,7 @@ export const conecta: GameDef = mission({
             rr(g, x - unit * 0.46, y - unit * 0.46, unit * 0.92, unit * 0.92, 14);
             g.fill();
             const w = rd.options[4];
-            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * .9 });
+            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * 0.9 });
             continue;
           }
           if (owner[j] === -2) {
@@ -606,15 +693,28 @@ export const conecta: GameDef = mission({
             txt(g, d === 1 ? "→" : d === -1 ? "←" : d > 0 ? "↓" : "↑", x, y, { size: 32, color: "#f4dd7b" });
           }
           if (e >= 0) {
-            g.fillStyle = e < 4 ? "#ffdc8c" : "#e2f4ff";
+            if (e === request || (request < 0 && e === guide)) {
+              g.strokeStyle = "#4bf9e1";
+              g.lineWidth = 6 + 2 * Math.sin(ctx.t * 7);
+              rr(g, x - unit * 0.48, y - unit * 0.48, unit * 0.96, unit * 0.96, 15);
+              g.stroke();
+            }
+            g.fillStyle = e < 4 ? (request === e ? "#86ffe6" : "#ffdc8c") : "#e2f4ff";
             rr(g, x - unit * 0.46, y - unit * 0.46, unit * 0.92, unit * 0.92, 14);
             g.fill();
             const w = rd.options[e % 4];
-            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * .9 });
+            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * 0.9 });
           }
         }
         for (let i = 0; i < 4; i++) {
           const a = ctx.hintOn || freeze > 0 ? route[i] : paths[i];
+          if (a.length > 1) {
+            g.strokeStyle = "#060e23";
+            g.lineWidth = widths[i] + 8;
+            g.beginPath();
+            cableLine(g, a);
+            g.stroke();
+          }
           if (repair && !paths[i].length && !ctx.hintOn && freeze <= 0) {
             const wire = route[i];
             g.strokeStyle = i < 2 ? "#fc754d" : "#466c84";
@@ -630,18 +730,41 @@ export const conecta: GameDef = mission({
           g.lineWidth = widths[i];
           g.lineJoin = "round";
           g.beginPath();
-          for (let h = 0; h < a.length; h++) {
-            const j = a[h];
-            g.lineTo(X(j), Y(j) + (ends[j] >= 0 ? unit * 0.37 : 0));
+          cableLine(g, a);
+          g.stroke();
+        }
+        if (train > 0 && pulse >= 0 && paths[pulse].length) {
+          const cable = paths[pulse];
+          for (let k = 0; k < 4; k++) {
+            const a = cable[Math.floor((1 - train / 1.55) * cable.length) - k];
+            if (a == null || ends[a] >= 0) continue;
+            g.fillStyle = k ? tint[pulse] : "#fff";
+            g.beginPath();
+            g.arc(X(a), Y(a), 13 - 2 * k, 0, Math.PI * 2);
+            g.fill();
           }
+        }
+        if (armed >= 0 && live === armed) {
+          const v = last(paths[live]),
+            end = last(route[live]);
+          g.strokeStyle = tint[live];
+          g.lineWidth = 6;
+          rr(g, X(end) - unit * 0.47, Y(end) - unit * 0.47, unit * 0.94, unit * 0.94, 13);
+          g.stroke();
+          g.strokeStyle = "#fff";
+          g.lineWidth = 4;
+          g.beginPath();
+          g.arc(X(v), Y(v), 14 + Math.sin(ctx.t * 7) * 4, 0, 7);
           g.stroke();
         }
         g.lineWidth = 4;
         g.strokeStyle = "#ffcb42";
         rr(g, X(cursor) - unit * 0.47, Y(cursor) - unit * 0.47, unit * 0.94, unit * 0.94, 11);
         g.stroke();
-        if (repair && wait <= 0) txt(g, "repara", 360, 965, { size: 24, color: "#ffde97" });
-        if (load === 3 && surge > 0 && cut) txt(g, "¡sobrecarga!", 360, 914, { size: 22, color: "#ff9e35" });
+        txt(g, "⚡ " + count + " / " + (N - barriers.size) + "    ★ " + bonus, 159, 964, {
+          size: 29,
+          color: "#96fff2",
+        });
         g.fillStyle = "#fc784d";
         g.fillRect(40, 928, night * 640, 10);
       },
@@ -662,7 +785,7 @@ export const conecta: GameDef = mission({
       },
       dbg: () => ({ cursor, request, live, route, paths, paid: Array.from(paid), wait, size, age: ctx.t - asked }),
       down(p) {
-        begin(cell(p.x, p.y));
+        contact(cell(p.x, p.y));
       },
       move(p) {
         if (ctx.ptr.down && live >= 0) {

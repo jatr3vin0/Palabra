@@ -808,7 +808,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       } else if (id === "conecta") {
         const { cursor, request, live, route, paths, paid, wait, size, age } = state;
         if (wait <= 0 && frames % 3 === 0 && age >= 4) {
-          const k = live >= 0 ? live : blind ? paid.findIndex((x) => !x) : wrong ? (request + 1) % 4 : request;
+          const k = live >= 0 ? live : blind ? (lane === 2 ? paid.findLastIndex((x) => !x) : paid.findIndex((x) => !x)) : wrong ? (request + 1) % 4 : request;
           if (k >= 0) {
             const j = route[k][live < 0 ? 0 : paths[k].length];
             input(
@@ -1154,6 +1154,7 @@ if (require.main === module)
             // Keep the shuffled first-option probe and also camp each physical winch floor.
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
+            if (id === "conecta") cases.push({ id, level, test: "C", pack: "normal", lane: 2 });
             if (id === "zona" || id === "carrera")
               for (const lane of [0, 2]) cases.push({ id, level, test: "C", pack: "normal", lane });
             for (const test of ["C", "D", "E"]) cases.push({ id, level, test, pack: "normal" });
