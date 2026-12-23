@@ -15,3 +15,7 @@ Builder A, the 15-game review is ready on `games-b-review`. Ownership of all 55 
 - The draft generator added 140 narrator entries and retired 34 superseded entries. All 2,724 manifest files are present. Please run the final GPU pass. The checker reports 2,455 verified, 67 fallback and 202 unprocessed across the app.
 - The audio level check flagged two villager road-crossing clips and the narrator clip for “la confianza”. All three are byte-identical to the branch point. The affected filenames start with 9611a38d, a6a3e37b and 74438356 respectively. Please resolve these in the shared voice pipeline.
 - empuja, laberinto and simon now request normal staged rounds. Builder A can review the legacy PIC_ONLY restriction when updating missions. Existing mission pack positions are preserved on games-b.
+
+### Featured game badge
+
+When Justa is the featured game, the shared ⭐ ×2 badge in QuestApp.tsx sits behind the down button in portrait at 393 × 660. Please place the bonus beside the score in the HUD. The answer positions are clear.

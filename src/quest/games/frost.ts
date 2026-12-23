@@ -479,10 +479,9 @@ export function frost(c: GameCtx, radio = false) {
         line(g, x, a.y, x, a.y + 23 + Math.abs(Math.sin(x) * 22), "#639cdb", 9);
       slab(g, a.left, a.y - 6, a.right - a.left, 15, "#dafaff");
     }
-    for (const b of ice) drawText(g, "borde", b.left + 31, b.y + 18, 16);
-    if (potion) drawText(g, "🧪 " + colors[potion.kind] + " " + Math.ceil(potion.ttl), potion.x, potion.y, 21);
-    if (power >= 0) drawText(g, colors[power] + " " + Math.ceil(duration), 125, 255, 21);
-    if (!gate && rolls.length) drawText(g, "🚪 puerta", 360, rolls[0].y - 79, 21);
+    if (potion) drawText(g, "🧪", potion.x, potion.y, 34);
+    if (power >= 0) drawText(g, colors[power] + " " + Math.ceil(duration), 128, 255, 28);
+    if (!gate && rolls.length) drawText(g, "🚪", 360, rolls[0].y - 79, 32);
     if (supply)
       for (let i = 0; i < supply.options.length; i++) {
         const b = boxes[i],
@@ -503,10 +502,10 @@ export function frost(c: GameCtx, radio = false) {
         oval(g, x + 11 * k + 4 * a.dir, y - 4, 4, 5, "#282141");
       }
       if (a.mark) drawText(g, "🐧", x, y - 45, 23);
-      if (a.snow && a.thaw > 1.3) drawText(g, a.snow === a.max ? "congelado" : "lento", x, y + 46, 17);
-      if (a.max > 3) drawText(g, a.timer < 1 ? weather[a.attack ?? 0] : "♛ " + a.hp, x, y - 44, 32, "#ffda61");
+      if (a.max > 3)
+        drawText(g, a.timer < 1 ? weather[a.attack ?? 0] : "♛ " + a.hp, clamp(x, 130, 590), y - 44, 32, "#ffda61");
       if (a.snow) {
-        if (radio && a.thaw < 1.3 && a.snow === a.max) drawText(g, T.thaw, clamp(x, 90, 630), y - 60, 21, "#ffc580");
+        if (radio && a.thaw < 1.3 && a.snow === a.max) drawText(g, "!", x, y - 60, 32, "#ffc580");
         oval(g, x, y + 22 - (a.snow / a.max) * 22, 34, 10 + (23 * a.snow) / a.max, "#dcf7ff");
         ring(g, x, y, 37, a.thaw < 1.25 ? "#ffa05d" : "#9be4ff", a.snow === a.max ? a.thaw / 5 : a.snow / a.max);
         if (a.snow === a.max) drawText(g, "↔", x, y, 33, "#315784");

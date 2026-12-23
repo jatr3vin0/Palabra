@@ -266,13 +266,13 @@ async function play({ id, level, test, pack, lane = 1, realtime = false, replay 
       }
       if (id === "carrera") {
         if (state.gap <= 0 && state.finish <= 0) {
-          let lane = blind ? 1 : pick();
+          let desired = blind ? lane : state.fuelLanes.indexOf(options[pick()]);
           if (state.barY < 750) {
-            if (state.second >= 0) lane = 3 - state.block - state.second;
-            else if (state.split % 3 === 1) lane = state.block === 0 ? 2 : 0;
-            else if (lane === state.block) lane = (lane + 1) % 3;
+            if (state.second >= 0) desired = 3 - state.block - state.second;
+            else if (state.split % 3 === 1) desired = state.block === 0 ? 2 : 0;
+            else if (desired === state.block) desired = (desired + 1) % 3;
           }
-          if (state.aim !== lane) input(lane < state.aim ? "left" : "right");
+          if (state.aim !== desired) input(desired < state.aim ? "left" : "right");
         }
       } else if (id === "barriles") {
         const { read, wait, prizes, LAD, lad, rank, barrels, hammer, inv, L, x, clim, vy, saved } = state;
@@ -1125,7 +1125,8 @@ if (require.main === module)
           cases.push({ id, level, test: "A", pack: "normal" });
           if ([1, 5, 10].includes(level)) {
             for (const pack of ["long", "short", "text"]) cases.push({ id, level, test: "B", pack });
-            if (id === "zona") for (const lane of [0, 2]) cases.push({ id, level, test: "C", pack: "normal", lane });
+            if (id === "zona" || id === "carrera")
+              for (const lane of [0, 2]) cases.push({ id, level, test: "C", pack: "normal", lane });
             for (const test of ["C", "D", "E"]) cases.push({ id, level, test, pack: "normal" });
           }
         }

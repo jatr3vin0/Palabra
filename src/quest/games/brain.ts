@@ -1134,6 +1134,7 @@ export const bandejas: GameDef = mission({
       offer = -1,
       bargain = 0,
       conveyor = -1;
+    let firstCustomer = -1;
     let wave: Round,
       hot = 0,
       chain = 0,
@@ -1171,7 +1172,16 @@ export const bandejas: GameDef = mission({
       bargain = 0;
       conveyor = -1;
       blocked = !inspector && day % 3 === 0 ? 1 : -1;
-      wave = ctx.round(3, { speak: false });
+      const round = ctx.round(3, { speak: false });
+      // Vary who calls first so a fixed service route cannot clear the market.
+      const options = round.options.slice();
+      const target = options.indexOf(round.target);
+      if (target === firstCustomer) {
+        const other = (target + 1 + Math.floor(Math.random() * 2)) % 3;
+        [options[target], options[other]] = [options[other], options[target]];
+      }
+      wave = { ...round, options };
+      firstCustomer = options.indexOf(round.target);
       order.splice(0, 3, ...shuffle([0, 1, 2]));
       for (let i = 0; i < 3; i++) {
         qty[i] =
@@ -1183,7 +1193,7 @@ export const bandejas: GameDef = mission({
         x[i] = [175, 360, 545][order[i]];
         y[i] = order[i] === 1 ? 820 : 606;
       }
-      request(wave.options.indexOf(wave.target));
+      request(firstCustomer);
     }
     deal();
     onSurge(ctx, () => {
@@ -1238,7 +1248,8 @@ export const bandejas: GameDef = mission({
           ctx.fx.popup(360, 515, "¡perfecto! +5", "#ffdc57");
         }
         ctx.answer(true, 120 + i * 240, 385, wave.options[i]);
-        request(qty.findIndex((n) => n > 0));
+        const waiting = [0, 1, 2].filter((k) => qty[k] > 0);
+        request(waiting.length ? shuffle(waiting)[0] : -1);
         ctx.extraCoins += Math.floor(receipt / 3);
         if (chain % 4 === 0) freeze = 4;
       } else ctx.sfx("good");
@@ -1312,7 +1323,11 @@ export const bandejas: GameDef = mission({
             if (held >= 0 && cursor === i) txt(g, "▼", X, 251, { size: 26, color: "#ffc740" });
             person(g, X, 490, 0.86, suit, ctx.t, { walk: 0 });
             card(g, X - 105, 260, 210, 125, { fill: "#fff", fill2: "#ffddae", r: 20 });
-            ctx.item(g, wave.options[i], "p2w", X, 310, 82);
+            const orderWord = wave.options[i];
+            if (ctx.level === 1) {
+              if (orderWord.emoji) ctx.item(g, orderWord, "w2p", X, 306, 76);
+              else txt(g, "🔊", X, 306, { size: 48 });
+            } else ctx.item(g, orderWord, "p2w", X, 310, 82, {box: 156});
             txt(g, "×" + qty[i], X, 363, { size: 22, color: "#503321" });
             g.fillStyle = timer[i] < 0.3 ? "#ff4f55" : "#21ce98";
             g.fillRect(X - 95, 385, 190 * timer[i], 9);
@@ -1654,7 +1669,6 @@ export const frases: GameDef = mission({
         }
         person(g, x, 498, 0.74, suit, ctx.t * 4, { walk: filled - step > 0.05 ? 1 : 0, glow: cloak > 0 });
         txt(g, "RESCATE  " + agents + " / " + ctx.goal + "     ×" + chain, 360, 229, { size: 26, color: "#83fadd" });
-        txt(g, ph.en, 360, 278, { size: 20, color: "#fff" });
         g.fillStyle = "#f95d54";
         g.fillRect(40, 532, 640 * alarm, 10);
         txt(g, message + " …", 360, 585, { size: 24, color: "#fbd077" });

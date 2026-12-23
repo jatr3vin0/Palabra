@@ -20,11 +20,12 @@ export const buscaminas: GameDef = {
 const n = 6,
   N = n * n,
   size = 106,
+  rowHeight = 96,
   X = (i: number) => 95 + (i % n) * size,
-  Y = (i: number) => 277 + Math.floor(i / n) * size;
+  Y = (i: number) => 272 + Math.floor(i / n) * rowHeight;
 const near = Array.from({ length: N }, (_, p) =>
   Array.from({ length: N }, (_, i) => i).filter(
-    (i) => i !== p && Math.abs(X(i) - X(p)) <= size && Math.abs(Y(i) - Y(p)) <= size,
+    (i) => i !== p && Math.abs(X(i) - X(p)) <= size && Math.abs(Y(i) - Y(p)) <= rowHeight,
   ),
 );
 const colors = ["", "#61e4ff", "#79e7b3", "#ff9478", "#edb6ff", "#ffde72", "#ff88a4", "#fff", "#ddd"];
@@ -387,18 +388,18 @@ export function survey(c: GameCtx, radio = false) {
       const x = X(i),
         y = Y(i),
         open = visible[i] === 1;
-      slab(g, x - 51, y - 51, 102, 102, open ? "#20384c" : "#265668", 13);
+      slab(g, x - 51, y - 46, 102, 92, open ? "#20384c" : "#265668", 13);
       if (!open) {
-        slab(g, x - 51, y - 51, 102, 94, "#388097", 13);
-        line(g, x - 34, y - 44, x + 33, y - 44, "#59a6b7", 4);
+        slab(g, x - 51, y - 46, 102, 86, "#388097", 13);
+        line(g, x - 34, y - 39, x + 33, y - 39, "#59a6b7", 4);
         oval(g, x, y, 6, 6, "#9de1de55");
       }
       if ((retry || clear) && clue[i] < 0) {
         oval(g, x, y, 31, 31, clear ? "#51dba4" : "#f7826e");
         label(g, "✹", x, y, 44, "#361f38");
       } else if (open && clue[i]) label(g, String(clue[i]), x, y, 55, colors[clue[i]]);
-      else if (visible[i] === 2) label(g, i === chest ? "📦 tesoro" : "⚑ seguro", x, y, 18, "#ffe589");
-      else if (maybe.has(i)) label(g, "? quizás", x, y, 18);
+      else if (visible[i] === 2) label(g, i === chest ? "📦" : "⚑", x, y, 32, "#ffe589");
+      else if (maybe.has(i)) label(g, "?", x, y, 32);
       if (!started && board === 3 && i === 14) label(g, "DIARIO", x, y, 19);
       if (
         open &&
@@ -420,7 +421,7 @@ export function survey(c: GameCtx, radio = false) {
       }
       if (i === cursor || i === fail) ring(g, x, y, 44, i === fail ? "#ff6153" : "#d3ffe5");
     }
-    if (!scanning()) label(g, mark ? "⚑" : "◎", 360, 904, 48);
+    if (!scanning()) label(g, mark ? "⚑" : "◎", 360, 841, 42);
     if (clear || retry) {
       slab(g, 142, 426, 436, 94, "#122032f2");
       label(g, clear ? "✦ ✓ ✦" : left <= 0 ? "⌛" : "✹", 360, 473, 32);
@@ -439,12 +440,12 @@ export function survey(c: GameCtx, radio = false) {
     dir: control,
     down(p: Pt) {
       if (clear || retry) return;
-      if (p.y >= 870) {
+      if (p.y >= 808) {
         if (!scanning()) mark = !mark;
         return;
       }
       const x = Math.floor((p.x - 42) / size),
-        y = Math.floor((p.y - 224) / size);
+        y = Math.floor((p.y - 224) / rowHeight);
       if (x < 0 || x >= 6 || y < 0 || y >= 6) return;
       cursor = hold = y * 6 + x;
       heldFor = 0;

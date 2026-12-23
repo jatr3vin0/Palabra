@@ -515,10 +515,9 @@ export function mine(c: GameCtx, radio = false) {
         slab(g, x - 15, y - 45, 30, 8, "#c2ffff", 3);
         c.item(g, w, kit!.mode, x, y, 68, { box: 71, hl: +(c.hintOn && w === kit!.target) });
       });
-    if (bridge >= 0) caption(g, "rompe", X(bridge), Y(bridge), 19);
+    if (bridge >= 0) caption(g, "⚒", X(bridge), Y(bridge), 32);
     if (food > 0) caption(g, (depth % 2 ? "🥕" : "🍅") + Math.ceil(food), X(at(4, 4)), Y(at(4, 4)), 32);
     if (gem >= 0) caption(g, "💎", X(gem), Y(gem), 32);
-    for (let i = 0; i < 3; i++) caption(g, ["arriba", "en medio", "abajo"][i], 360, Y(i * 3 * W) - 24, 17, "#ffeab1");
     const open = saved && !beasts.length && (!radio || c.progress >= quota());
     slab(g, X(entry) - 36, Y(entry) - 33, 72, 67, open ? "#1a996b" : "#35415c");
     caption(g, open ? "↑" : "▥", X(entry), Y(entry), 46, open ? "#a8ffda" : "#ddddfc");
@@ -536,19 +535,17 @@ export function mine(c: GameCtx, radio = false) {
       oval(g, x, y, 37, 34, "#2e273a");
       oval(g, x - 3, y - 3, 31, 27, "#716377");
       oval(g, x - 9, y - 13, 18, 10, "#ae9b95");
-      if (a === treasure) caption(g, "roca", x, y - 20, 19);
       if (a.warn) {
-        caption(g, radio ? T.mineRock : "!", x, y, radio ? 21 : 35, "#fff077");
+        caption(g, "!", x, y, 35, "#fff077");
         ring(g, x, y, 38, "#ff9951", a.warn / 1.65);
       }
     }
     for (const b of beasts) {
       const x = X(b.pos) + (X(b.from) - X(b.pos)) * b.tween,
         y = Y(b.pos) + (Y(b.from) - Y(b.pos)) * b.tween;
-      if (b.ghost || b === tank) caption(g, b.ghost ? "fantasma" : "tanque", x, y - 32, 18);
       const color = ["#bc7bec", "#fd8e4c", "#ff4b68"][b.kind];
       if (b.fire > 0) {
-        if (radio) caption(g, T.mineFire, x, y - 36, 23, "#fff58a");
+        if (radio) caption(g, "🔥", x, y - 36, 30, "#fff58a");
         let j = b.pos;
         for (let n = 0; n < 3; n++) {
           const i = adjacent(j, b.dir);

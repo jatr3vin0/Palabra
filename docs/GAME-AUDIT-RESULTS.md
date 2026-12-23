@@ -1,8 +1,16 @@
 # Palabra game review
 
+## Phone review after f3789c3a
+
+- The working branch already included 91ecc69c and e44e6036. Rechecked the control clearance in Comando, Excava, Bombas and Comecocos and confirmed the stray box behind ⚡ was gone in the seven reported games. Raised the last Buscaminas row and aligned its touch and flag positions. Moved Justa nests inward and Meteoros crystals higher after inspecting the screenshots. Phone QA now checks badge bounds in these seven collision cases.
+- Parejas and Conecta shrink complete words and wrap at spaces. The check covers long words and phrases. Bandejas uses pictures or a speaker on level 1 and Frases keeps one English meaning. Simplified scenery labels in Excava, Hamburguesa, Comecocos, Laberinto, Bombas, Misiles, Flipper and Nieve. Misiles shows city health beside ammo, clear of fire.
+- Blind play won once in Carrera and once in Bandejas during successive sweeps. Carrera now changes the correct fuel lane after two pickups there and tests all three blind lanes. Bandejas varies the first customer between waves and shuffles the remaining calls. Both retain the engine's vocabulary. Each failed case passed three consecutive reruns after the fix. The final full run passed A 550, B 495, C 177, D 165 and E 165.
+- Phone QA passed 165/165 at 1, 5 and 10. Reviewed all 660 images plus 60 replacement captures from five game reruns. Verified the existing 550 normal-speed results and reran 200/200 distinct checks across the 17 reported games plus Carrera, Justa and Meteoros, including a repeat of Bandejas after changing service order. Reviewed the normal-speed captures including mistakes, wins and chest rewards. The table below combines the latest runs with earlier coverage.
+- The daily ×2 badge can sit behind Justa’s down control. See docs/REQUESTS-B.md. The static build passed with ALLOW_MISSING_VOICE=1. TypeScript reported no src/ diagnostics and 22 outside src/.
+
 ## Final verification
 
-All 55 games passed 1,546 learned-word cases. A requires a win on each level, B tests long, short and pictureless words at 1, 5 and 10, C ignores meaning, D deliberately chooses wrong and E wins full levels using simulated gamepad input. The win check uses session.endWin. C and D must never win. The 165 controller runs completed the objective. This measures the tested strategies, not the impossibility of a lucky guess.
+All 55 games passed 1,552 learned-word cases. A requires a win on each level, B tests long, short and pictureless words at 1, 5 and 10, C ignores meaning, D deliberately chooses wrong and E wins full levels using simulated gamepad input. The win check uses session.endWin. C and D must never win. The 165 controller runs completed the objective. This measures the tested strategies, not the impossibility of a lucky guess.
 
 The phone column counts distinct levels with passing phone-check results after fixes, combining the original sweeps and reruns. Real time counts one fresh-save first miss plus loss, replay with halfway exit and full win at each of levels 1, 5 and 10. These are scripted browser runs on the normal animation clock. Screenshots of starts, questions, successes, mistakes and results were reviewed using contact sheets and targeted full-size checks. Chromium with an iPhone profile is not physical Safari. Human difficulty, pronunciation and hardware controls remain unverified.
 
@@ -28,7 +36,7 @@ The phone column counts distinct levels with passing phone-check results after f
 | conecta | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
 | bandejas | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
 | frases | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
-| carrera | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| carrera | 10/10 | 9/9 | 9/9 | 3/3 | 3/3 | 10/10 | 10/10 |
 | barriles | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
 | tuberias | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
 | comando | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
@@ -232,7 +240,7 @@ Each level changes the runner's obstacle sequence, the invaders' formation and f
 
 Build with `ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh`. Serve dist-quest on port 8123 or set QUEST_URL. With Playwright and Chromium installed, run the following commands.
 
-- `node scripts/qa/game-contract.cjs` runs 1,546 cases and prints JSON with session.endWin, goal, progress, elapsed game time and wrong-answer penalties. Each case uses learned words. A covers ten levels. B runs long, short and pictureless packs separately at levels 1, 5 and 10. C, D and E also use levels 1, 5 and 10. C continues with a fixed lane, weaves between bunkers or taps the same picture position. D deliberately chooses a distractor. E starts the selected scene and plays through the end using simulated controller buttons. The Simón driver maps the announced words back to the current pictures.
+- `node scripts/qa/game-contract.cjs` runs 1,552 cases and prints JSON with session.endWin, goal, progress, elapsed game time and wrong-answer penalties. Each case uses learned words. A covers ten levels. B runs long, short and pictureless packs separately at levels 1, 5 and 10. C, D and E also use levels 1, 5 and 10. C continues with a fixed lane, weaves between bunkers or taps the same picture position. D deliberately chooses a distractor. E starts the selected scene and plays through the end using simulated controller buttons. The Simón driver maps the announced words back to the current pictures.
 - `node scripts/qa/pilot-phone.cjs` plays level 1 at standard speed using browser animation frames and automated scene inputs. It captures the three 390 × 844 CSS-pixel screenshots at 2× resolution. It also holds two buttons together with Chromium touch events and checks the runner's actual movement and jump. A separate real-time session tests speaker taps, the six-second reminder and silence after wrong and right answers.
 
 The tests measure browser behavior and speech requests. Physical phone and controller use, recorded pronunciation and subjective sound quality need human review. The build succeeded. TypeScript reported zero diagnostics under src and 22 outside src. The [voice inventory](MISSING-VOICE.md) lists the two new Simón lines and all 428 missing narrator entries. No voice clips changed.

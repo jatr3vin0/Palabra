@@ -375,22 +375,19 @@ export function skyline(c: GameCtx, radio = false) {
             slab(g, xx + 17, 860 - h + k, 6, 9, "#8be8fa", 1);
           }
       }
-      slab(g, x - 87, 831, 174, 35, "#16172e");
-      label(g, districts[j], x, 811, 21, j === priority ? "#ffe762" : "#fff");
-      label(g, ["×", "◆", "◆ ◆"][cities[j]], x, 847, 22, cities[j] ? "#ffda78" : "#ff645c");
     }
     for (const s of stars) {
       line(g, s.ox, s.oy, s.x, s.y, "#f18e684d", 4);
       line(g, s.x - s.vx * 0.21, s.y - s.vy * 0.21, s.x, s.y, "#ff9045", 9);
       oval(g, s.x, s.y, 15, 15, "#f85442");
       oval(g, s.x, s.y, 9, 9, "#fff6a3");
-      if (s.smart) label(g, "listo", s.x, s.y - 32, 19);
-      if (s.warn && s.split) label(g, T.powerRed, s.x, s.y + 42, 19);
+      if (s.smart) ring(g, s.x, s.y, 24, "#ffc967");
+      if (s.warn && s.split) ring(g, s.x, s.y, 32, "#ff4f66");
       if (s.split) ring(g, s.x, s.y, 22, "#ee8bff");
     }
-    if (plane > -60) label(g, "✈️ + reparación", plane, 368, 23);
+    if (plane > -60) label(g, "✈️", plane, 368, 36);
 
-    label(g, districts[priority] + "   ★ " + points, 360, 236, 21);
+    label(g, districts[priority] + "   ★ " + points, 360, 238, 28);
     for (const o of orbs) {
       line(g, o.ox, o.oy, o.x, o.y, "#70fbff88", 4);
       oval(g, o.x, o.y, 10, 10, "#aaffff");
@@ -412,7 +409,9 @@ export function skyline(c: GameCtx, radio = false) {
       glass(g, x - 98, 691, 196, 114, j === chosen ? "#196676" : "#33345c");
       const w = call?.options[j];
       if (w && call) c.item(g, w, call.mode, x - 24, 748, 84, { box: 98, hl: +(c.hintOn && call.target === w) });
-      label(g, "×" + ammo[j], x + (w ? 59 : 0), 750, 26);
+      // Keep city health inside the pad, above the right thumb.
+      label(g, "×" + ammo[j], x + 59, 728, 26);
+      label(g, ["×", "◆", "◆◆"][cities[j]], x + 59, 768, 26, cities[j] ? "#ffda78" : "#ff645c");
       if (chosen === j) label(g, "▼", x, 672, 34, "#ffe587");
     }
     if (aim.y >= 873) ring(g, aim.x, aim.y, 23, "#ffe687");

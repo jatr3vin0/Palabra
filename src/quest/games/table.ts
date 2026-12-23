@@ -1,7 +1,6 @@
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Dir, Round } from "../engine";
 import { clamp } from "../draw";
 import { actor, line, slab, ring, oval, type G } from "./field";
@@ -84,7 +83,6 @@ export function table(c: GameCtx, radio = false) {
     radioDelay = 0;
   const multi: (typeof b)[] = [],
     letters = "LUNAS",
-    phrase = [T.firstEgg, T.thenT, T.finalT],
     steps = ["puente", "puerta", "ciudad"];
   let locks = 0,
     mode = 0,
@@ -431,13 +429,12 @@ export function table(c: GameCtx, radio = false) {
       if (charge > 0 && lit === i) ring(g, x, y, 64, "#ffdf78", charge / 1.75);
     }
 
-    for (let j = 0; j < 5; j++) label(g, letters[j], 216 + j * 72, 651, 22, j < spell ? "#5cfbbc" : "#d8a2ff");
-    for (let i = 0; i < 2; i++)
-      label(g, i ? T.moonL : T.sunT, 202 + i * 316, 455, 17, locks & (1 << i) ? "#f7e768" : "#fff");
-    label(g, phrase[mode] + " · " + steps[mode] + " ×" + mult, 360, 593, 19);
-    label(g, kick ? "escudo" : "fuera", 171, 818, 20);
-    label(g, magnet ? T.grabT : "—", 555, 816, 20);
-    label(g, ["◆", "✦", "☾"][spin], 360, 351, 18);
+    for (let j = 0; j < 5; j++) label(g, letters[j], 216 + j * 72, 670, 26, j < spell ? "#5cfbbc" : "#d8a2ff");
+    for (let i = 0; i < 2; i++) label(g, i ? "☾" : "☀", 202 + i * 316, 455, 31, locks & (1 << i) ? "#f7e768" : "#fff");
+    label(g, steps[mode] + " ×" + mult, 360, 590, 28);
+    label(g, kick ? "🛡" : "↓", 171, 818, 30);
+    label(g, magnet ? "🧲" : "—", 495, 816, 30);
+    label(g, ["◆", "✦", "☾"][spin], 360, 351, 26);
     for (const a of multi) oval(g, a.x, a.y, 17, 17, "#ffd979");
     if (save > 0 || tilt > 0 || bonus > 0)
       label(

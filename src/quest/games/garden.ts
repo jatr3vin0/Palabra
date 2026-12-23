@@ -65,8 +65,7 @@ export function garden(c: GameCtx, radio = false) {
     lunging = 0,
     found = 0,
     hum = 0;
-  const colors = ["roja", "azul"],
-    cracks = [82, 38];
+  const cracks = [82, 38];
   const arenas = [14, 18, 16],
     signs = [T.escapeLeft, T.escapeRight, T.jetUp];
   let chests: number[] = [],
@@ -337,7 +336,7 @@ export function garden(c: GameCtx, radio = false) {
     g.fillStyle = "#10292d";
     g.fillRect(0, 0, 720, 1000);
     label(g, "◆ " + floor + " / 3", 112, 167, 24);
-    label(g, "→ " + hops, 360, 167, 23);
+    if (!(keys === 2 && floor === 3 && duel < 3)) label(g, "→ " + hops, 360, 167, 23);
     label(g, "◆ " + keys + " / 2", 597, 167, 24, "#ffda65");
     for (let n = 0; n < 121; n++) {
       const x = X(n),
@@ -376,20 +375,19 @@ export function garden(c: GameCtx, radio = false) {
       [82, "martillo"],
       [38, "martillo"],
     ] as const)
-      label(g, t, X(a), Y(a), t.length > 3 ? 14 : 23);
+      label(g, t === "ruido" ? "🔊" : t === "silencio" ? "🔇" : t === "martillo" ? "🔨" : t, X(a), Y(a), 29);
     if (floor === 2) {
       slab(g, 30, Math.max(370, 849 - water * 60), 660, Math.min(510, water * 60), "#12b7ffaa");
-      label(g, "arriba", 360, 333, 18);
+      label(g, "↑", 360, 333, 34);
     }
     if (keys === 2 && floor === 3 && duel < 3) {
-      label(g, signs[duel], 360, 170, 21);
+      label(g, signs[duel], 360, 170, 26);
       label(g, ["🍎", "🏡", "🌞"][duel], X(arenas[duel]), Y(arenas[duel]), 33);
       ring(g, X(arenas[duel]), Y(arenas[duel]), 30, "#ff6565", 1 - lunging / 4.8);
     }
     for (let j = 0; j < 2; j++) {
       const x = X(gates[j]),
         y = Y(gates[j]);
-      label(g, colors[j], x, y + 22, 15);
 
       if (j < keys) label(g, "↑", x, y, 37, "#72ebaf");
       else {
@@ -418,7 +416,6 @@ export function garden(c: GameCtx, radio = false) {
     for (const r of patrols) {
       const x = 60 + 60 * guard(r, t),
         y = 217 + 60 * r;
-      label(g, r === 1 ? "vigila" : r === 5 ? "persigue" : "patrulla", x, y - 27, 15);
       actor(g, x);
       oval(g, x, y, 27, 24, alarm ? "#ff3128" : "#b44855");
       oval(g, x, y - 6, 23, 18, "#ff755e");

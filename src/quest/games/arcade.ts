@@ -151,6 +151,8 @@ export const carrera: GameDef = mission({
       guard = 0,
       gap = 0;
     let approach = 0;
+    let lastFuel = -1,
+      sameLane = 0;
     let block = 0,
       second = -1,
       barY = 550;
@@ -259,7 +261,14 @@ export const carrera: GameDef = mission({
         if (gap > 0) {
           gap -= dt;
           if (gap <= 0) {
-            rd = ctx.round(3);
+            const round = ctx.round(3);
+            // Never let the same fuel lane carry a driver through the race.
+            const options = round.options.slice();
+            if (sameLane >= 2 && options[lastFuel] === round.target) {
+              const other = (lastFuel + 1 + Math.floor(Math.random() * 2)) % 3;
+              [options[lastFuel], options[other]] = [options[other], options[lastFuel]];
+            }
+            rd = { ...round, options };
             y = 349;
             barricades();
             split = ctx.progress;
@@ -352,6 +361,8 @@ export const carrera: GameDef = mission({
             const ok = rd.options[i] === rd.target;
             ctx.answer(ok, x, 800);
             if (ok) {
+              sameLane = i === lastFuel ? sameLane + 1 : 1;
+              lastFuel = i;
               boost = 2;
               guard = 0.85;
               fuel = Math.min(100, fuel + 19);
@@ -520,7 +531,7 @@ export const carrera: GameDef = mission({
       hint() {
         ctx.sfx("flip");
       },
-      dbg: () => ({ aim, x, y, barY, rival, boost, split, block, second, gap, finish }),
+      dbg: () => ({ fuelLanes: rd.options, aim, x, y, barY, rival, boost, split, block, second, gap, finish }),
       solve() {
         if (gap > 0) return;
         let i = rd.options.indexOf(rd.target);

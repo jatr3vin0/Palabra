@@ -513,15 +513,13 @@ export function vault(c: GameCtx, radio = false) {
         if (i === exit) {
           ring(g, x, y, 30, "#ffea87");
           slab(g, x - 26, y - 15, 52, 30, "#50234c");
-          label(g, "salida", x, y, 19, "#fff8b2");
-        } else if (prize[i]) label(g, prize[i] === 3 ? "aquí" : prize[i] === 1 ? "📦" : "🛢️", x, y, 21);
+          label(g, "➜", x, y, 32, "#fff8b2");
+        } else if (prize[i]) label(g, prize[i] === 3 ? "📡" : prize[i] === 1 ? "📦" : "🛢️", x, y, 30);
       } else if (i === exit) {
         slab(g, x - 28, y - 31, 56, 62, masks.length ? "#82455b" : "#16b997");
         label(g, masks.length ? "▥" : "➜", x, y, 36);
-      } else if (prize[i])
-        label(g, prize[i] === 3 ? "📡" : prize[i] === 1 ? "🔥 fuego" : "💣 bomba", x, y, 14, "#ffdd73");
+      } else if (prize[i]) label(g, prize[i] === 3 ? "📡" : prize[i] === 1 ? "🔥" : "💣", x, y, 30, "#ffdd73");
       if (i === 36 && wall[i]) label(g, "⚠", x, y, 21);
-      if (i === (stage === 1 ? 22 : 58)) label(g, stage === 1 ? "rojo" : "azul", x, y, 18);
       if (glow[i]) {
         oval(g, x, y, 36, 36, "#ffd66c");
         label(g, "✦", x, y, 46);
@@ -545,7 +543,7 @@ export function vault(c: GameCtx, radio = false) {
     for (const a of masks) {
       const x = X(a.pos) + (X(a.prev) - X(a.pos)) * a.slide,
         y = Y(a.pos) + (Y(a.prev) - Y(a.pos)) * a.slide;
-      if (a.kind === 2) label(g, T.followsV, x, y - 34, 17);
+      if (a.kind === 2) ring(g, x, y, 28, "#ff916b");
       oval(g, x, y, 30, 27, a.kind ? "#ee9841" : "#cb508b");
       slab(g, x - 25, y - 12, 50, 21, "#40224e");
       for (const k of [-1, 1]) oval(g, x + k * 10, y - 2, 6, 7, "#ffefa7");

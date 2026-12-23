@@ -60,8 +60,7 @@ export function chase(c: GameCtx, radio = false) {
     eaten = 0;
   const rate = 0.205,
     slow = () => (fright ? 0.4 : 0.36 - level * 0.008);
-  const traits = ["te persigue", "te espera", "te rodea", "se aleja"],
-    palette = ["#ff7856", "#fe84ba", "#8deaff", "#ffce59"];
+  const palette = ["#ff7856", "#fe84ba", "#8deaff", "#ffce59"];
   const quadrant = (i: number) => +(i % 13 >= 6) + 2 * +(i >= 84);
   let bonus = 0,
     appear = 0,
@@ -401,11 +400,7 @@ export function chase(c: GameCtx, radio = false) {
         c.item(g, w, call!.mode, X(fruit[i]), Y(fruit[i]), 68, { box: 79, hl: +(c.hintOn && w === call!.target) }),
       );
     for (const u of [18, 702]) label(g, "↔", u, Y(84), 28, "#75ebd8");
-    label(g, "la casa", X(84), Y(84) + 23, 15);
     if (bonus > 0) label(g, appear === 1 ? "🍒" : "🍓", X(110), Y(110), 37);
-    for (const u of [48, 672]) label(g, "túnel", u, Y(84) + 22, 15);
-    label(g, "por aquí", safe % 2 ? 540 : 180, safe < 2 ? 348 : 695, 17, "#75ffea");
-    label(g, mode ? T.scatterMaze : T.huntMaze, 360, 801, 17);
     function render(n: number, prev: number, f: number) {
       g.save();
       const k = Math.abs(n - prev) === 12 ? 1 : Math.min(1, f);
@@ -419,7 +414,6 @@ export function chase(c: GameCtx, radio = false) {
         label(g, "👀", X(q) + (X(84) - X(q)) * k, Y(q) + (Y(84) - Y(q)) * k, 19);
         continue;
       }
-      if (!call && t < 3) label(g, traits[i], Math.max(71, Math.min(649, X(h.a))), Y(h.a) - 26, 17, palette[i]);
       render(h.a, h.from, enemyT / slow());
       // The game is paused during the listening preview. Keep all cards readable.
       if (read > 0 && fruit.some((v) => Math.min(dist[h.a][v], dist[h.from][v]) <= 1)) g.globalAlpha = 0.17;

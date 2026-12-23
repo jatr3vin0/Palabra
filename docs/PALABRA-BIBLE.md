@@ -327,3 +327,7 @@ Baseline on 2026-12-23, level 1, before the other 52 games are reworked: 28/55 p
 ### §9q Games-final verification
 
 The 55-game report is in docs/GAME-AUDIT-RESULTS.md. The expanded contract has 1,546 cases including three stationary lanes in Zona. Use scripts/qa/game-life.cjs for real-time browser wins, losses, replay, exit and the first-miss waiver. Use scripts/qa/phone-check.cjs for phone-size sampling. The latter intentionally ends the sample and cannot certify a win. The 550 level checks use Chromium emulation. Device play and listening review are separate. The exact narrator inventory is in docs/MISSING-VOICE.md.
+
+### §9r Phone review on games-final
+
+The contract now covers 1,552 cases including all three blind lanes in Carrera and Zona. The follow-up phone sweep covered levels 1, 5 and 10 in all 55 games. See docs/GAME-AUDIT-RESULTS.md for the visual fixes, normal-speed coverage and limitations. No new speech.

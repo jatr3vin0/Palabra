@@ -72,7 +72,7 @@ export function orbit(c: GameCtx, radio = false) {
   const remove = controls(c, "meteoros", ["▲", "✧"]);
   const crystals: Pt[] = [];
   function place() {
-    const edge = ship.y < 322 ? 550 : 87;
+    const edge = ship.y < 322 ? 526 : 87;
     crystals.length = 0;
     for (let i = 0; i < 3; i++) crystals.push({ x: 78 + i * 282, y: edge + (i === 1 ? ((level % 3) - 1) * 26 : 0) });
     selected = -1;

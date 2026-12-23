@@ -47,7 +47,12 @@ function watch([id, level, src]) {
   let chipWidth, chipToken;
   let own = false; // inside item(): a word's own label
   CanvasRenderingContext2D.prototype.fillText = function (t) {
-    if (own && chipToken && t !== chipToken && !W.covered.includes("Broken word: " + chipToken))
+    if (
+      own &&
+      chipToken &&
+      !(" " + chipToken + " ").includes(" " + t + " ") &&
+      !W.covered.includes("Broken word: " + chipToken)
+    )
       W.covered.push("Broken word: " + chipToken);
     if (own && chipWidth && this.measureText(t).width > chipWidth) W.covered.push("Text wider than cell: " + t);
     if (tiles && this.canvas.isConnected) {
@@ -155,6 +160,7 @@ function watch([id, level, src]) {
       }
     }, 500);
     s.item = function (g, w, mode, x, y, size) {
+      if (id === "bandejas" && level === 1 && y < 400 && mode !== "w2p") W.text[w.es] = mode;
       const r = W.rounds.at(-1),
         cv = g.canvas;
       if (r && !r.done && r.ids.includes(w.id) && cv && cv.isConnected) {
@@ -167,7 +173,13 @@ function watch([id, level, src]) {
           px = size * Math.hypot(m.a, m.b) * kx;
         const inside = X > 4 && X < innerWidth - 4 && Y > 4 && Y < innerHeight - 4;
         if (px >= 34 && inside) r.seen[w.id] ??= performance.now();
-        const n = boxes.find((o) => X > o.r.left && X < o.r.right && Y > o.r.top && Y < o.r.bottom)?.n;
+        // Check the full badge near thumb controls, not only its center.
+        const radius = ["justa", "meteoros"].includes(id)
+          ? px * 0.7
+          : ["comando", "excava", "bombas", "buscaminas", "comecocos"].includes(id) ? px * 0.56 : 0;
+        const n = boxes.find(
+          ({ r: b }) => X + radius > b.left && X - radius < b.right && Y + radius > b.top && Y - radius < b.bottom,
+        )?.n;
         if (n) W.cover[n] = (W.cover[n] || 0) + 1;
         if (w.emoji && mode === "w2e") W.text[w.es] = mode;
       }
@@ -179,7 +191,7 @@ function watch([id, level, src]) {
             ? 640 / s.scene.dbg().size
             : undefined;
       const token = mode === "w2e" ? w.en : w.es;
-      chipToken = chipWidth && /^\S{1,10}$/u.test(token) ? token : undefined;
+      chipToken = chipWidth ? token.trim().replace(/\s+/g, " ") : undefined;
       own = true;
       try {
         const value = item.apply(this, arguments);

@@ -88,9 +88,7 @@ export function kitchen(c: GameCtx, radio = false) {
     wait = 0,
     earned = 0;
   const enemies = [T.kS, T.kE, T.kP],
-    food = [T.kC, T.kF, T.kI],
-    zones = ["la cocina", "el horno", "la mesa"],
-    items = [T.kB, T.kM, T.kL, T.kB];
+    food = [T.kC, T.kF, T.kI];
   let bonus = 0,
     snack = 0,
     nextSnack = 7,
@@ -415,7 +413,6 @@ export function kitchen(c: GameCtx, radio = false) {
     }
     for (let j = 0; j < 3; j++) {
       const x = X(2 + 4 * j);
-      label(g, zones[j], x, 874, 17);
       oval(g, x, 860, 98, 14, "#87a1cb");
       oval(g, x, 855, 98, 10, "#e3f8ff");
     }
@@ -423,14 +420,7 @@ export function kitchen(c: GameCtx, radio = false) {
       for (let i = 0; i < 3; i++) {
         const x = X(center(l) + i - 1),
           y = l.y + (l.mask ? Math.sin(14 * time + i) * 3 : 0) + (l.mask & (1 << i) ? 6 : 0);
-        if (i === 1 && l.row < base)
-          label(
-            g,
-            l.warning && l.warning > 0 ? "¡cuidado, cae!" : l.mask ? "casi" : l.kind === shift ? items[l.kind] : "",
-            x,
-            y + 15,
-            17,
-          );
+        if (i === 1 && l.warning && l.warning > 0) label(g, "↓", x, y + 21, 31, "#ffda70");
         const bun = !l.kind || l.kind === orders - 1;
         slab(g, x - 26, y - 17, 52, 18, bun ? "#d0713a" : l.kind === 2 ? "#459952" : "#732c2a", 7);
         slab(g, x - 26, y - 20, 52, 13, bun ? "#ffb646" : l.kind === 2 ? "#94d744" : "#bf5042", 6);
@@ -442,7 +432,6 @@ export function kitchen(c: GameCtx, radio = false) {
       const x = px(a),
         y = (a.riding?.y ?? py(a)) - 27;
       g.save();
-      label(g, enemies[foes.indexOf(a)], x, y - 64, 17);
       g.translate(x, y);
       if (a.stun > 0) g.rotate(Math.sin(time * 15) * 0.32);
       oval(g, 0, 17, 25, 8, "#17162c");

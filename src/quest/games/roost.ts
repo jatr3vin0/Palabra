@@ -124,7 +124,8 @@ export function roost(c: GameCtx, radio = false) {
     ordinal = 1,
     perfect = true,
     rescue = 0;
-  const nest = (i: number) => 128 + 232 * i;
+  const nestSpacing = 172;
+  const nest = (i: number) => 360 + (i - 1) * nestSpacing;
   function mark() {
     if (!radio || wind || c.progress >= Math.floor((wave * c.goal) / waves) || respawn > 0) return;
     wind = c.round(3);
@@ -135,7 +136,7 @@ export function roost(c: GameCtx, radio = false) {
     dive = 0.43;
     hero.vy = 246;
     if (!wind || hero.y > 710) return;
-    const i = clamp(Math.round((hero.x - 128) / 232), 0, 2);
+    const i = clamp(Math.round((hero.x - nest(0)) / nestSpacing), 0, 2);
     if (Math.abs(hero.x - nest(i)) > 85) return;
     const ok = wind.options[i] === wind.target;
     c.answer(ok, nest(i), 766);
