@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Piedras. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Zona. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -31,3 +31,10 @@ In order by type. Only entries marked complete have passed their release checks.
 - Hook. Lead a convoy of rescued frogs across moving traffic, then launch from the bank onto a raft bound for the spoken dock.
 - Pick a dock and tap the launch arrow on gold for coins and extra time. Correct deliveries shield a crossing. Wrong ones scatter the convoy and return to the bank. Long trucks, extra diving rafts, pulsing traffic and a night storm lead to a rescue parade. Clear reward cards before the next call.
 - Replayed 1/5/10. Fixed damage while waiting on the bank and landed all three with full hearts. Contract 28/28. WebKit taps 10/10 and phone 10/10. Reviewed 40 captures. Listening check repeats the selected dock for launch and passed 60/60.
+
+### Piedras · complete
+
+- Plays 1/5/10. After a docked jump the last prompt lingered above empty stones. A second tap left the runner standing still for seconds. Tiny warnings and two conflicting progress counters made the river hard to read.
+- Hook. Chain springboard landings to surf a crest through reefs toward the waterfall.
+- Each right jump launches a shielded wave. Steer for pearls and jump over reefs. Misses break the chain and return to shore. Levels add rocks, switchbacks, paired hazards and whirlpools. One count tracks the waterfall finish.
+- Caught both pearls at 1/5/10 from screenshots. The old test stood still on the wave and died. All strategies now steer for visible pearls. Contracts 28/28 three times, WebKit taps and phone both 10/10, listening 20/20. Reviewed 40 captures.

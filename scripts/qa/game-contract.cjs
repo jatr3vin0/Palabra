@@ -435,7 +435,11 @@ async function play({ id, level, test, pack, lane = 1, realtime = false, replay 
           if (n != null) input(["left", "up", "down", "right"][n]);
         }
       } else if (id === "piedras") {
-        if (!state.read && !state.wet && !state.flight) {
+        // During a surge all strategies steer toward the visible gold pearl.
+        // Only the jump from the bank requires choosing a vocabulary item.
+        if(state.ride) {
+          if(state.lane!==state.pearl)input(state.lane<state.pearl?"right":"left");
+        } else if (!state.wet && !state.flight && state.marked) {
           const dest = state.marked && !blind ? pick() : 0;
           input(dest === state.lane ? undefined : dest > state.lane ? "right" : "left");
         }

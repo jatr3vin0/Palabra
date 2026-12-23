@@ -2,7 +2,7 @@ import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import { T } from "../spoken";
+
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { clamp } from "../draw";
 import { line, oval, ring, slab, runner, type G } from "./field";
@@ -17,9 +17,8 @@ export const piedras: GameDef = {
     es: "Apunta, mantén y suelta. Las piedras nombradas guardan tu avance.",
     en: "Aim, hold and release. Named stones save your progress.",
   },
-  make: (c) => guided(c, "piedras", () => rapids(c, true)),
+  make: (c) => guided(c, "piedras", () => rapids(c)),
 };
-type Rock = { n: number; lane: number; h: number; base: number; amp: number; bank: boolean };
 function label(g: G, t: string, x: number, y: number, size = 27, col = "#fff9e1") {
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
@@ -27,381 +26,269 @@ function label(g: G, t: string, x: number, y: number, size = 27, col = "#fff9e1"
   g.fillStyle = col;
   g.fillText(t, x, y);
 }
-const air = 0.67;
-export function rapids(c: GameCtx, radio = false) {
+// Each crossing starts with a precision jump. A named stone releases a
+// steerable surge through two rows of rapids. The far side is a checkpoint.
+export function rapids(c: GameCtx) {
   c.manualEnd = true;
   const remove = controls(c, "piedras", ["↥"]);
-  let read = 0,
-    lane = 1;
-  const level = (c as GameCtx & { level?: number }).level ?? 1;
-  const end = 30,
-    rows: Rock[][] = [];
-  let height = 0;
-  for (let n = 0; n <= end; n++) {
-    const bank = n % 10 === 0;
-    if (n) height += n % 4 === 1 ? 148 : 169 + Math.floor((40 * (1 + Math.sin(n * 11 + level))) / 2);
-    rows.push(
-      (bank ? [0] : [0, 1, 2]).map((lane) => ({
-        n,
-        lane,
-        h: height,
-        bank,
-        base: bank ? 360 : 146 + 214 * lane,
-        amp: bank ? 0 : 24 + level * 2 + (n % 3) * 5,
-      })),
-    );
-  }
-  let rock = rows[0][0],
-    t = 0,
+  const zone = Math.min(4, Math.floor((c.level - 1) / 2)),
+    finish = c.goal * 3;
+  const color = ["#0b6980", "#1f6958", "#294477", "#773758", "#251849"][zone];
+  const foam = ["#59e4ee", "#abef93", "#b3d7ff", "#ffd092", "#c6acff"][zone];
+  let rock = 0,
+    lane = 1,
     x = 360,
-    h = 0,
-    view = 0,
-    aim = 360,
-    power = 148,
-    charging = false,
+    startX = 360,
     flight = 0,
-    ox = 0,
-    oh = 0,
-    tx = 0,
-    th = 0,
-    age = 0,
     wet = 0,
-    home = 0,
-    jumps = 0,
-    landed = 0;
-  let call: Round | undefined,
-    beacon = 0,
-    checkpoint = rock,
-    grip = 0,
-    weak = -1;
-  let gust = 0,
-    poison = 0,
-    streak = 0,
+    t = 0,
+    view = 0,
+    ride = 0,
+    chain = 0,
     shield = false,
-    soft = 0,
-    frog = false;
-  const wind = () => (rock.n > 1 ? Math.sin(rock.n + t * 0.8) * 42 : 0);
-  const tilt = (a: Rock) => !a.bank && (a.n + level) % 5 === 2;
-  const bug = () => rock.n % 10 === 8 && !call;
-  const mirror = (u: number) => (poison > 0 ? 720 - u : u);
-  function station(a: Rock) {
-    if (!radio) return;
-    if (a.bank) {
-      checkpoint = a;
-      home = a.n;
-    }
-    if (call && a.n === beacon) {
-      const ok = call.target === call.options[a.lane];
-      c.answer(ok, x, 788);
-      call = undefined;
-      if (ok) {
-        grip = 8;
-        checkpoint = a;
-        home = a.n;
-      } else {
-        weak = a.n;
-        rock = checkpoint;
-        view = h = rock.h;
-        x = aim = px(rock, t);
-        c.fx.burst(x, 785, "#da493c", 24);
-      }
-    }
-    if (
-      !call &&
-      !c.over &&
-      rock.n < end &&
-      rock.n % 10 !== 9 &&
-      c.progress < Math.floor(((1 + Math.floor(rock.n / 10)) * c.goal) / 3)
-    ) {
-      beacon = rock.n + 1;
-      call = c.round(3);
-      read = 3.2;
-    }
+    boost = 0,
+    splashX = 360;
+  let call: Round | undefined;
+  const step = 175;
+  const point = (row: number, k: number) => {
+    const phase = (zone === 1 ? k * 2 : row * 1.7) + c.level;
+    const sweep = zone >= 3 ? Math.sin(row + t) * 16 : 0;
+    return (
+      140 + k * 220 + sweep + (row % 3 === 1 ? 20 : 24 + zone * 5) * Math.sin(phase + t * (k === 1 ? -1.14 : 1.05))
+    );
+  };
+  const duration = () => 3.35 - 0.038 * c.level - (0.43 * rock) / finish;
+  const pearl = (r: number) => (c.level + Math.floor(r / 3) + (r % 3 === 2 ? 1 : zone >= 2 ? 2 : 1)) % 3;
+  const danger = (r: number) =>
+    zone >= 1 && r % 3 !== 1 && (zone >= 3 || r % 3 === 2) ? (pearl(r) + 1 + (r % 2)) % 3 : -1;
+  function ask() {
+    lane = 1;
+    call = c.round(3);
+    reading(c, 0);
   }
-  station(rock);
-  const px = (a: Rock, time: number) =>
-    a.base + a.amp * Math.sin(a.n * 1.82 + level + time * (a.lane === 1 ? 1.4 : -1.18));
-  const fragile = (a: Rock) => !a.bank && a.n % 3 === 0 && a.lane === (a.n / 3 + level) % 2;
-  const life = () => (grip > 0 ? 3 : 0) + (weak === rock.n || fragile(rock) ? 1.9 : normal());
-  const normal = () => Math.max(2.8, 5.5 - level * 0.17 - rock.n * 0.036);
-  const radius = (a: Rock) => (a.bank ? 290 : 87 - level * 2);
-  const dy = (a: Rock) => (a.bank ? 62 : 49 - level * 0.8);
-  const guide = () => clamp(aim, 28, 692);
-  function down(p: Pt) {
-    if (c.over || wet || flight || read > 0) return;
-    charging = true;
-    aim = mirror(p.x);
-    power = 56;
+  ask();
+  function steer(k: number) {
+    lane = clamp(k, 0, 2);
+    c.sfx("tick");
   }
-  function launch() {
-    if (wet || flight || c.over || read > 0) return;
-    charging = false;
-    flight = 0.001;
-    ox = x;
-    oh = h;
-    gust = wind();
-    tx = guide() + gust;
-    th = h + power;
-    if (bug() && Math.abs(tx - 360) < 54 && power > 120) {
-      tx = 360;
-      th = rows[rock.n + 2][0].h;
-      c.extraCoins += 2;
-      c.sfx("good");
-    }
-    if (!call && rock.n % 5 === 3 && Math.abs(tx - 360) < 72) {
-      if (tx < 360) {
-        th += 106;
-        tx = px(rows[rock.n + 1][0], t + air);
-      } else poison = 3.2;
-    }
-    jumps++;
-    c.sfx("jump");
-  }
-  function splash() {
-    streak = 0;
-    if (shield) {
-      shield = false;
-      flight = 0;
-      h = rock.h;
-      x = aim = px(rock, t);
-      charging = false;
-      age = 0;
+  function jump() {
+    if (c.over || wet || flight) return;
+    if (ride) {
+      boost = 0.7;
+      c.sfx("jump");
       return;
     }
-    wet = 1.18;
-    charging = false;
-    c.fx.burst(x, 803 - h + view, "#bcfaff", 18);
-    c.hurt(x, 803 - h + view);
+    if (!call) return;
+    startX = x;
+    flight = 0.001;
+    c.sfx("jump");
   }
-  function land() {
-    for (let n = rock.n + 1; n <= end; n++)
-      for (const a of rows[n]) {
-        if (call && n !== beacon) continue;
-        if (((x - px(a, t)) / radius(a)) ** 2 + ((h - a.h) / dy(a)) ** 2 > 1) continue;
-        soft = Math.abs(h - a.h) < 18 ? 1.1 : 0;
-        if (soft && Math.abs(x - px(a, t)) < 35) {
-          c.extraCoins += Math.min(4, ++streak);
-          if (streak % 4 === 0) shield = true;
-        } else streak = 0;
-        if (frog && a.lane === 0) {
-          c.extraCoins++;
-          shield = true;
-        }
-        frog = a.n % 10 === 5;
-        rock = a;
-
-        age = 0;
-        landed++;
-        h = a.h;
-        x = a.bank ? x : px(a, t);
-        aim = x;
-        power = 165;
-        station(a);
-        if (a.bank) {
-          home = n;
-          c.sfx("good");
-        } else c.sfx("pop");
-        if (n === end) c.finish(c.progress >= c.goal);
-        return;
-      }
-    splash();
+  navigate(c, (word) => {
+    if (!call || flight || wet) return;
+    const k = call.options.indexOf(word);
+    if (k >= 0) {
+      lane = k;
+      jump();
+    }
+  });
+  function nearest(p: Pt, row: number) {
+    let best = 0;
+    for (let i = 1; i < 3; i++) if (Math.abs(p.x - point(row, i)) < Math.abs(p.x - point(row, best))) best = i;
+    return best;
+  }
+  function collect(row: number) {
+    const k = pearl(row);
+    if (Math.abs(x - point(row, k)) < 83) {
+      chain++;
+      c.extraCoins += 1 + Math.min(3, chain);
+      if (chain >= 2) shield = true;
+      c.sfx(chain % 2 ? "pop" : "good");
+      c.fx.burst(x, 756, "#fff290", 16 + Math.min(chain, 8) * 2);
+    } else if (danger(row) >= 0 && Math.abs(x - point(row, danger(row))) < 70 && boost <= 0) {
+      chain = 0;
+      c.fx.burst(x, 756, shield ? foam : "#ff8051", 30);
+      if (!shield) c.hurt(x, 756);
+      else c.sfx("bad");
+      shield = false;
+    }
   }
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
-    if (read > 0) {
-      read = reading(c, read - dt);
-      view += (h - view) * Math.min(1, dt * 8);
-      return;
-    }
     t += dt;
-    grip -= dt;
-    poison -= dt;
-    soft -= dt;
+    boost = Math.max(0, boost - dt);
     if (wet) {
       wet = Math.max(0, wet - dt);
+      view = rock + wet / 1.25;
       if (!wet) {
-        rock = radio ? checkpoint : rows[home][0];
-        view = h = rock.h;
-        x = aim = px(rock, t);
-        age = 0;
-        power = 148;
-        if (call) beacon = rock.n + 1;
+        x = startX;
+        ask();
       }
       return;
     }
     if (flight) {
-      flight = Math.min(1, flight + dt / air);
-      x = ox + (tx - ox) * flight;
-      h = oh + (th - oh) * flight;
-      if (flight === 1) {
+      flight = Math.min(1, flight + dt / 0.66);
+      x = startX + (point(rock + 1, lane) - startX) * flight;
+      view = rock + flight;
+      if (flight === 1 && call) {
         flight = 0;
-        land();
-      }
-    } else {
-      if (!rock.bank) {
-        age += dt * (frog ? 1.65 : soft > 0 ? 0.55 : 1);
-        x = px(rock, t) + (tilt(rock) ? (rock.lane ? 1 : -1) * Math.min(114, age ** 2 * 17) : 0);
-        if (tilt(rock) && age > 2.28 && rock !== checkpoint) splash();
-        else if (rock !== checkpoint && age > life()) splash();
-      }
-      if (charging) power = 56 + ((power - 56 + dt * 237) % 313);
-      else {
-        aim = clamp(aim + dt * (poison > 0 ? -350 : 350) * (+c.held("right") - +c.held("left")), 30, 690);
-        power = clamp(power + dt * 190 * (+c.held("up") - +c.held("down")), 55, 368);
-      }
-    }
-    view += Math.min(1, dt * 7) * (h - view);
-  }
-  function jump() {
-    if (wet || flight || read || rock.n >= end || c.over) return;
-    const row = rows[rock.n + 1],
-      a = row[lane] ?? row[0];
-    aim = px(a, t + air) - wind();
-    power = a.h - h;
-    launch();
-  }
-  function solve() {
-    if (wet || flight || read || c.over) return;
-    lane = call ? call.options.indexOf(call.target) : 0;
-    jump();
-  }
-  navigate(c, (word) => {
-    const i = call?.options.indexOf(word) ?? -1;
-    if (i >= 0) {
-      if (!flight && !wet) {
-        lane = i;
-        jump();
-      }
-    }
-  });
-  function draw(g: G) {
-    g.fillStyle = "#0d637c";
-    g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 74; i++) {
-      const u = ((i * 141 + t * (30 + (i % 4) * 28)) % 800) - 50,
-        v = ((i * 97 + view) % 1060) - 32;
-      line(g, u, v, u + 23 + (i % 5) * 7, v, "#56cbd046", 4);
-    }
-    for (const pair of rows)
-      for (const a of pair) {
-        const v = 803 - a.h + view;
-        if (v < 120 || v > 1090) continue;
-        const u = px(a, t),
-          r = radius(a);
-        if (a.bank) {
-          slab(g, 25, v - 61, 670, 138, "#376254", 40);
-          slab(g, 25, v - 68, 670, 122, "#7bb969", 40);
-          label(g, a.n === end ? "⚑" : a.n ? "◆ " + a.n : "↑", 95, v, 29);
+        const ok = call.options[lane] === call.target;
+        c.answer(ok, x, 756);
+        call = undefined;
+        c.setPrompt({ say: "", sub: ok ? "←   ◆   →" : "↶" });
+        if (!ok) {
+          chain = 0;
+          shield = false;
+          wet = 1.25;
+          splashX = x;
+          c.fx.burst(x, 756, "#ff7154", 40);
         } else {
-          oval(g, u, v + 23, r + 16, 50, "#56d6d8");
-          oval(g, u, v + 12, r, 51, "#354964");
-          oval(g, u, v, r, 48, "#97b4aa");
-          oval(g, u - 9, v - 10, r * 0.8, 30, "#c3d4bd");
-          if (tilt(a)) {
-            line(g, u - 56, v - 9, u + 56, v - 9 + (rock === a ? age * 10 : 2), "#f7ffff", 5);
-            label(g, "resbala", u, v + 24, 19, "#195973");
-          }
-          if (fragile(a)) {
-            line(g, u - 28, v - 37, u + 6, v - 5, "#894936", 8);
-            line(g, u + 6, v - 5, u - 8, v + 11, "#894936", 8);
-            line(g, u - 8, v + 11, u + 27, v + 39, "#894936", 8);
-            label(
-              g,
-              a === rock ? [T.chargeThree, T.chargeTwo, T.chargeOne][Math.min(2, Math.floor(age / 0.63))] : "!",
-              u + 28,
-              v,
-              21,
-              "#ac3b24",
-            );
-          }
-          if (call && a.n === beacon) {
-            const w = call.options[a.lane];
-            c.item(g, w, call.mode, u, v, 85, { box: 103, hl: +(c.hintOn && w === call.target) });
-          }
-          if (a === checkpoint) label(g, "⚑", u - 49, v - 32, 32, "#ffce68");
-          if (a === rock && a !== checkpoint && !flight)
-            ring(g, u, v, 55, life() - age < 1.7 ? "#ff674e" : "#ffda65", 1 - age / life());
+          ride = 0.001;
+          shield = true;
+          boost = 0;
+          c.sfx("good");
+          c.fx.burst(x, 756, foam, 34);
         }
       }
-    const v = 803 - h + view;
-    if (!flight && !wet) {
-      const u = charging ? guide() + wind() : px(rows[rock.n + 1]?.[lane] ?? rows[rock.n + 1]?.[0] ?? rock, t + air);
-      if (!call && frog) label(g, "🍃", px(rows[rock.n + 1][0], t), v - 160, 30);
-      if (bug()) label(g, "🪰 " + T.dragonR, 360, v - 171, 23);
-      if (!call && rock.n % 5 === 3) {
-        label(g, "🟢 sube", 318, v - 86, 18);
-        label(g, "🟣 veneno", 417, v - 86, 18);
+      return;
+    }
+    if (ride) {
+      const old = ride;
+      ride = Math.min(1, ride + dt / duration());
+      const row = rock + (ride < 0.4 ? 2 : 3);
+      const pull =
+        zone === 4 && boost <= 0 && Math.abs(x - point(row, (pearl(row) + 3 - (1 + (row % 2))) % 3)) < 72 ? 410 : 660;
+      x += clamp(point(row, lane) - x, -dt * pull, dt * pull);
+      view = rock + 1 + Math.min(2, ride * 2.55);
+      if (old < 0.3922 && ride >= 0.3922) collect(rock + 2);
+      if (old < 0.7844 && ride >= 0.7844) collect(rock + 3);
+      if (c.over) return;
+      if (ride === 1) {
+        rock += 3;
+        ride = 0;
+        view = rock;
+        startX = x;
+        if (rock >= finish) {
+          for (let i = 0; i < 5; i++) c.fx.burst(100 + 130 * i, 420 + (i % 2) * 120, "#ffdf76", 32);
+          c.sfx("win");
+          c.finish(c.progress >= c.goal);
+        } else ask();
       }
-      for (let j = 0; j < 4; j++) line(g, 66 + j * 11, 860, 66 + j * 11 + wind(), 769, "#a9e082", 5);
-      for (let i = 1; i <= 9; i++) oval(g, x + ((u - x) * i) / 10, v - (power * i) / 10, 5, 5, "#fff8cc");
-      ring(g, u, v - power, 24, "#ffec67");
-      line(g, u - 15, v - power, u + 15, v - power, "#fff", 4);
-      line(g, u, v - power - 15, u, v - power + 15, "#fff", 4);
     }
-    if (!wet) {
-      oval(g, x, v, 22, 10, "#11354688");
-      runner(g, x, v - 94 * Math.sin(Math.PI * flight), t);
+  }
+  function draw(g: G) {
+    const v = 765;
+    const now = c.t;
+    g.fillStyle = color;
+    g.fillRect(0, 0, 720, 1000);
+    for (let i = 0; i < 76; i++) {
+      const u = (i * 173) % 730,
+        y = 210 + ((i * 91 + view * step + now * (40 + (i % 5) * 12)) % 810);
+      line(g, u, y, u + 3, y + 14 + (i % 5) * 6, foam + "4a", 4);
     }
-    slab(g, 19, 153, 682, 58, "#112f46", 16);
-    label(g, "⚑  " + rock.n + " / " + end, 145, 182);
-    label(g, "◆ " + home, 556, 182);
-
-    label(
-      g,
-      poison > 0 ? "veneno" : (wind() > 0 ? "viento →" : "← viento") + " ×" + streak + (shield ? " ◈" : ""),
-      360,
-      182,
-      21,
-    );
-    if (wet) label(g, "↶  ◆ " + home, 360, 867, 37);
+    for (let j = 0; j < 25; j++)
+      for (let side = 0; side < 2; side++) {
+        const y = 190 + j * 35 + Math.sin(now * 2 + j) * 8;
+        oval(g, side * 720, y, 33 + 14 * Math.sin(j * 23 + view), 36, "#123145");
+        oval(g, side * 720, y - 6, 28, 20, zone === 2 ? "#c9edff" : "#448c78");
+      }
+    for (let row = rock + 3; row > rock; row--) {
+      const y = v + (view - row) * step;
+      if (y > 935) continue;
+      for (let k = 0; k < 3; k++) {
+        const u = point(row, k);
+        if (row === rock + 1) {
+          if (!call) continue;
+          oval(g, u, y + 17, 96, 51, foam);
+          oval(g, u, y + 10, 87, 52, "#263952");
+          oval(g, u, y, 85, 50, "#91b2b5");
+          oval(g, u, y - 8, 75, 40, "#e0e7ce");
+          const w = call.options[k];
+          c.item(g, w, call.mode, u, y, 91, { box: 124, hl: +(c.hintOn && w === call.target) });
+          if (lane === k) ring(g, u, y, 61 + 4 * Math.sin(now * 7), "#ffe888");
+        } else if (y < v) {
+          if (k === pearl(row)) {
+            ring(g, u, y, 34 + 4 * Math.sin(now * 5), "#ffc133");
+            oval(g, u, y, 23, 23, "#ffbe30");
+            oval(g, u - 6, y - 7, 13, 12, "#fff9c9");
+          } else if (k === danger(row)) {
+            for (let j = -1; j <= 1; j++) {
+              const a = u + j * 29;
+              g.fillStyle = "#8d2244";
+              g.beginPath();
+              g.moveTo(a - 21, y + 22);
+              g.lineTo(a, y - 44 + Math.abs(j) * 23);
+              g.lineTo(a + 21, y + 22);
+              g.fill();
+              line(g, a - 12, y + 4, a, y - 39 + Math.abs(j) * 23, "#ff8663", 7);
+            }
+          } else if (zone === 4) {
+            for (let j = 1; j <= 3; j++) ring(g, u, y, 11 * j + 6 * Math.sin(now * 5 + j), "#c8aaff72", 0.72);
+          } else oval(g, u, y, 33, 9, foam + "60");
+        }
+      }
+    }
+    if (rock + 3 === finish && ride) {
+      const y = v + (view - finish) * step - 80;
+      for (let j = 0; j < 20; j++)
+        line(g, j * 38, y - 65, j * 38, y + 10 * Math.sin(now * 9 + j), j % 2 ? foam : "#f3fcff", 36);
+      label(g, "⚑", 360, y - 20, 62, "#183253");
+    }
+    if (!ride && !wet) {
+      const y = v + (view - rock) * step;
+      oval(g, startX, y + 12, 87, 37, "#21425c");
+      oval(g, startX, y, 89, 33, "#8ccda0");
+      if (!flight)
+        for (let i = 1; i < 7; i++)
+          oval(g, x + ((point(rock + 1, lane) - x) * i) / 10, v - (step * i) / 10, 5, 5, "#ffe888");
+    }
+    if (ride) {
+      for (let i = 0; i < 14; i++) {
+        const y = v + Math.sin(now * 8 + i) * 13 + Math.abs(i - 7) * 5;
+        oval(g, x + (i - 7) * 18, y + 27, 30, 39, foam);
+        oval(g, x + (i - 7) * 18, y, 24, 14, "#e5ffff");
+      }
+      if (shield) ring(g, x, v - 49, 62, "#97ffdf");
+      for (const d of [-1, 1])
+        for (const j of [-1, 1]) line(g, x + d * 92, v - 44 + j * 16, x + d * 111, v - 44, "#fff", 7);
+    }
+    if (!wet) runner(g, x, v - 108 * Math.sin(Math.PI * flight) - 50 * Math.sin((Math.PI * boost) / 0.7), now);
+    else for (let i = 1; i <= 4; i++) ring(g, splashX, v, 15 * i + 60 * (1.25 - wet), foam);
+    const edge = 989 - (90 * rock) / finish;
+    for (let i = 0; i < 20; i++) oval(g, i * 39, edge + Math.sin(now * 6 + i) * 15, 42, 54, foam);
+    slab(g, 30, 157, 660, 52, "#102841", 18);
+    label(g, "⚑ " + c.progress + " / " + c.goal, 135, 183);
+    for (let i = 0; i < 5; i++) oval(g, 275 + 42 * i, 184, 12, 12, i < chain ? "#ffd058" : "#365774");
+    label(g, ride ? "←  ◆  →" : shield ? "◈" : "↥", 581, 183, 34, foam);
   }
   onSurge(c, () => {
-    poison = 0;
-    weak = -1;
-    grip = 12;
+    shield = true;
+    boost = 0.7;
+    c.fx.burst(x, 765, foam, 30);
   });
   return {
     draw,
     update,
-    solve,
-    down,
-    move(p: Pt) {
-      if (charging) aim = mirror(p.x);
+    destroy: remove,
+    solve() {
+      if (call && !flight) {
+        lane = call.options.indexOf(call.target);
+        jump();
+      } else if (ride) lane = pearl(rock + (ride < 0.4 ? 2 : 3));
     },
-    up(p: Pt) {
-      if (charging) {
-        aim = mirror(p.x);
-        launch();
+    down(p: Pt) {
+      if (ride) steer(nearest(p, rock + (ride < 0.4 ? 2 : 3)));
+      else if (!flight && call) {
+        steer(nearest(p, rock + 1));
+        jump();
       }
     },
-    destroy: remove,
     dir(d: Dir) {
       if (flight || wet) return;
-      if (d === "left" || d === "right") lane = clamp(lane + (d === "right" ? 1 : -1), 0, 2);
+      if (d === "left" || d === "right") steer(lane + (d === "left" ? -1 : 1));
       else jump();
     },
     act: jump,
-    dbg: () => ({
-      rock,
-      beacon,
-      weak,
-      x,
-      h,
-      aim,
-      power,
-      home,
-      jumps,
-      landed,
-      wet,
-      flight,
-      ox,
-      oh,
-      age,
-      t,
-      read,
-      lane,
-      marked: !!call,
-    }),
+    dbg: () => ({ rock, wet, flight, ride, lane, pearl: pearl(rock + (ride < 0.4 ? 2 : 3)), marked: !!call }),
   };
 }
