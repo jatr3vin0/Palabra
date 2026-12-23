@@ -1,9 +1,10 @@
 // What a person does first: tap the right picture (level 1, iPhone profile). It must never be scored as wrong.
 // WRONG = fault. "none" = taps are not an answer in this game (fine for steering games, but look at it).  Usage: node scripts/qa/tap-check.cjs [ids]
-const { chromium, devices } = require("playwright");
+const { chromium, webkit, devices } = require("playwright");
+const browser = process.env.BROWSER === "webkit" ? webkit : chromium;
 const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
 (async () => {
-  const b = await chromium.launch();
+  const b = await browser.launch();
   let ids = process.argv.slice(2);
   if (!ids.length) {
     const p = await b.newPage();
@@ -12,10 +13,16 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
     ids = await p.evaluate(() => __quest.games);
     await p.close();
   }
-  const q = [...ids];
+  const levels = (process.env.LEVELS || "1").split(",").flatMap((range) => {
+    const [a, z = a] = range.split("-").map(Number);
+    if (!Number.isInteger(a) || a < 1 || !Number.isInteger(z) || z < a || z > 10) throw Error("Bad level range");
+    return Array.from({ length: z - a + 1 }, (_, i) => a + i);
+  });
+  const q = ids.flatMap((id) => levels.map((level) => ({ id, level })));
   await Promise.all(
-    [0, 1, 2, 3].map(async () => {
-      for (let id; (id = q.shift());) {
+    Array.from({ length: Math.min(4, Number(process.env.JOBS || 4)) }, async () => {
+      for (let task; (task = q.shift());) {
+        const { id, level } = task;
         const cx = await b.newContext({
           ...devices["iPhone 14 Pro"],
           defaultBrowserType: undefined,
@@ -25,82 +32,78 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
         try {
           await p.goto(URL);
           await p.waitForFunction(() => window.__quest);
-          await p.evaluate((id) => {
-            const q = __quest,
-              s0 = q.save();
-            s0.gender = "boy";
-            s0.stage = 2;
-            for (let i = 0; i < 3; i++) q.learn(i);
-            q.closeAll();
-            window.W = { ans: [], pos: {}, t: null };
-            const e = q.engine;
-            let s = e.session;
-            Object.defineProperty(e, "session", {
-              configurable: true,
-              get: () => s,
-              set(n) {
-                s = n;
-                if (!n) return;
-                const r = n.round,
-                  i = n.item,
-                  a = n.answer,
-                  voice = n.say;
-                n.say = function (line) {
-                  if (id === "simon" && W.cards) {
-                    const card = W.cards.find((w) => w.es === line);
-                    if (card) W.sequence.push(card.id);
-                  }
-                  return voice.apply(this, arguments);
-                };
-                n.round = function () {
-                  const z = r.apply(this, arguments);
-                  W.cards = z.options;
-                  W.sequence = [];
-                  W.index = 0;
-                  W.t = z.target.id;
-                  W.opts = z.options.map((o) => o.id);
-                  W.pos = {};
-                  return z;
-                };
-                n.answer = function (ok) {
-                  W.ans.push(ok);
-                  if (ok) W.index++;
-                  return a.apply(this, arguments);
-                };
-                n.item = function (g, w, m, x, y) {
-                  const v = i.apply(this, arguments),
-                    c = g.canvas;
-                  if (c && c.isConnected) {
-                    const k = g.getTransform(),
-                      bb = c.getBoundingClientRect();
-                    W.pos[w.id] = {
-                      x:
-                        bb.left +
-                        ((k.a * x + k.c * y + k.e) * bb.width) / c.width,
-                      y:
-                        bb.top +
-                        ((k.b * x + k.d * y + k.f) * bb.height) / c.height,
-                      at: performance.now(),
-                    };
-                  }
-                  return v;
-                };
-              },
-            });
-            if (id === "aventura") q.pickLevel(0, 0);
-            else q.play(id, undefined, undefined, 1);
-          }, id);
+          await p.evaluate(
+            ({ id, level }) => {
+              const q = __quest,
+                s0 = q.save();
+              s0.gender = "boy";
+              s0.stage = 2;
+              for (let i = 0; i < 3; i++) q.learn(i);
+              q.closeAll();
+              window.W = { ans: [], pos: {}, t: null };
+              const e = q.engine;
+              let s = e.session;
+              Object.defineProperty(e, "session", {
+                configurable: true,
+                get: () => s,
+                set(n) {
+                  s = n;
+                  if (!n) return;
+                  const r = n.round,
+                    i = n.item,
+                    a = n.answer,
+                    voice = n.say;
+                  n.say = function (line) {
+                    if (id === "simon" && W.cards) {
+                      const card = W.cards.find((w) => w.es === line);
+                      if (card) W.sequence.push(card.id);
+                    }
+                    return voice.apply(this, arguments);
+                  };
+                  n.round = function () {
+                    const z = r.apply(this, arguments);
+                    W.cards = z.options;
+                    W.sequence = [];
+                    W.index = 0;
+                    W.t = z.target.id;
+                    W.opts = z.options.map((o) => o.id);
+                    W.pos = {};
+                    return z;
+                  };
+                  n.answer = function (ok) {
+                    W.ans.push(ok);
+                    if (ok) W.index++;
+                    return a.apply(this, arguments);
+                  };
+                  n.item = function (g, w, m, x, y) {
+                    const v = i.apply(this, arguments),
+                      c = g.canvas;
+                    if (c && c.isConnected) {
+                      const k = g.getTransform(),
+                        bb = c.getBoundingClientRect();
+                      W.pos[w.id] = {
+                        x: bb.left + ((k.a * x + k.c * y + k.e) * bb.width) / c.width,
+                        y: bb.top + ((k.b * x + k.d * y + k.f) * bb.height) / c.height,
+                        at: performance.now(),
+                      };
+                    }
+                    return v;
+                  };
+                },
+              });
+              if (id === "aventura") q.pickLevel(Math.floor((level - 1) / 4), (level - 1) % 4);
+              else q.play(id, undefined, undefined, level);
+              if (q.session().level !== level) throw Error("Wrong level");
+            },
+            { id, level },
+          );
           await p.waitForTimeout(5500);
           let taps = 0;
           for (let k = 0; k < (id === "simon" ? 10 : 5); k++) {
             const o = await p.evaluate((id) => {
               // A Simón round contains several spoken answers. Follow speech in order,
               // never the private solution or the round's original target after each tap.
-              if (
-                id === "simon" &&
-                __quest.session().scene.dbg().phase !== "echo"
-              )
-                return null;
+              if (id === "simon" && __quest.session().scene.dbg().phase !== "echo") return null;
               const z = W.pos[id === "simon" ? W.sequence[W.index] : W.t];
               return z &&
                 performance.now() - z.at < 300 &&
@@ -119,9 +122,9 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           }
           const a = await p.evaluate(() => W.ans);
           const w = a.filter((x) => !x).length;
-          if (w || (id === "simon" && a.length < 3)) process.exitCode = 1;
+          if (w || (id === "carriles" && !a.length) || (id === "simon" && a.length < 3)) process.exitCode = 1;
           console.log(
-            (w ? "WRONG " : a.length ? "ok    " : "none  ") + id,
+            (w ? "WRONG " : a.length ? "ok    " : "none  ") + id + "@" + level,
             "taps",
             taps,
             "answers",
@@ -129,7 +132,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           );
         } catch (e) {
           process.exitCode = 1;
-          console.log("ERR", id, e.message.slice(0, 80));
+          console.log("ERR", id, level, e.message.slice(0, 80));
         }
         await cx.close();
       }

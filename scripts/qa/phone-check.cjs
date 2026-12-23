@@ -10,7 +10,8 @@
  *                ENGLISH no English instructions drawn on the board or on buttons (a word's own meaning is fine).
  * It cannot judge fun, looks or sound quality: also LOOK at the screenshots (-0 start, -1 question, -2 results).
  */
-const { chromium, devices } = require("playwright");
+const { chromium, webkit, devices } = require("playwright");
+const browser = process.env.BROWSER === "webkit" ? webkit : chromium;
 const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/",
   SHOTS = process.env.SHOTS,
   SECS = +(process.env.SECS || 24);
@@ -405,7 +406,7 @@ async function check(b, id, level) {
     !atlas.headers.get("content-type")?.includes("webp")
   )
     throw Error("Preview is missing the voice manifest or picture atlas");
-  const b = await chromium.launch();
+  const b = await browser.launch();
   let ids = process.argv.slice(2);
   if (!ids.length) {
     const p = await b.newPage();

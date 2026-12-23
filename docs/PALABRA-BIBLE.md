@@ -335,3 +335,7 @@ The contract now covers 1,552 cases including all three blind lanes in Carrera a
 ### §9s Zona and first actions
 
 On games-final, zona-fix (dd23a04d) is integrated with the existing stationary-lane protection. Picture taps now use the locations painted on screen and a scene-specific action. Keep the listening hold, early direction and action buffers, and the separation between automatic fire and word selection when editing a scene. Run scripts/qa/tap-check.cjs and the 330 cases in LEVELS=1,5,10 node scripts/qa/listen-check.cjs alongside the contract and phone checks. A tap result of "none" needs separate evidence. See docs/GAME-AUDIT-RESULTS.md.
+
+### §9t Individual game rebuilds
+
+The games-final branch incorporates engine-fixes at 3d933dca. Track hooks, screenshot observations, fixes and verification in docs/GAMES-PROGRESS.md. Run phone-check.cjs and tap-check.cjs with BROWSER=webkit LEVELS=1-10 in addition to game-contract.cjs. Push each finished game separately. Do not change the voice files, word selection or scoring.
