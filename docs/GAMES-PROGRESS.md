@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Serpiente. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Empuja. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -256,3 +256,12 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Bank a spoken charge, preview its fuse and bend a chain blast around cover to clear a way to the exit.
 - Five charge patterns bend blasts around pillars. Countdown, red warnings and path planning use the same footprint. Fixed damage while waiting beside a mask, ranked routes by patrol distance, and backtracked when the first crate placement blocked a complete set.
 - Replayed 1/5/10 by picture. Three consecutive 70/70 contracts after fixing a 13/14 stall. WebKit taps and phone 10/10 each, three clean level 7 and 8 phone runs after first pickup damage. Listening 20/20 now rejects that damage. Reviewed 40 final captures.
+
+### Serpiente · complete
+
+- Plays 1/5/10. The launch box hides the head. A correct tap waits and then runs off an edge, costing a heart even as the word succeeds. A separate apple and tiny labels compete with the picture targets.
+- Hook. Thread a growing serpent through paired portals, turning spoken pickups into a banked wall ride that saves a lethal turn.
+- Open directly on pictures, dim the apple during calls, steer immediately and ride paired portals in five layouts. A match banks emergency turns. A miss now hands control back with safe arrows before growth, preventing a second loss. Tapping the lit apple steers to it.
+- Replayed 1/5/10 by picture including misses and recovery. Contracts 70/70. WebKit tap and phone 10/10 each. Reviewed 40 final captures. New recovery check caught six double penalties before the fix. Three subsequent 30/30 listening and recovery runs. Eleven clip gaps including repeats.
+
+## Puzzles

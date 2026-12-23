@@ -2,7 +2,7 @@
 // Check idle survival and taps at the positions actually painted on screen.
 const { play } = require("./game-contract.cjs");
 const { chromium, devices } = require("playwright");
-async function probe({ id, level, late, arrival, pulse }) {
+async function probe({ id, level, late, arrival, pulse, recover=false }) {
   const q = __quest,
     engine = q.engine;
   if (!arrival) {
@@ -93,7 +93,7 @@ async function probe({ id, level, late, arrival, pulse }) {
     s.fx.update(1 / 60);
     if (frame % 6 === 0) {
       draw();
-      const pos = marks.get(target);
+      const pos = recover ? Array.from(marks.entries()).find(([w])=>w!==target)?.[1] : marks.get(target);
       if (
         start < 0 &&
         ((board && frame >= 240) ||
@@ -129,6 +129,15 @@ async function probe({ id, level, late, arrival, pulse }) {
       }
     }
   }
+  if (recover) {
+    // After choosing a distractor the player may put the phone down to
+    // study the correction. Movement must not inflict a second penalty.
+    const remaining=s.lives;
+    for(let frame=0;frame<300 && !s.over;frame++){
+      s.tick(1/60);scene.update(1/60);s.fx.update(1/60);
+    }
+    return {id,level,recover,answers,damage,pass:tap && answers.length===1 && answers[0]===false && damage===0 && remaining===s.lives};
+  }
   const covered = start >= 0;
   const pass =
     covered && !waitingDamage && (id !== "bombas" || !damage) && !answers.includes(false) && (board ? s.lives >= life : tap && answers.includes(true));
@@ -157,6 +166,11 @@ async function probe({ id, level, late, arrival, pulse }) {
             const route = await p.evaluate(play, { id, level, test: "approach", pack: "normal" });
             if (!route?.target) throw Error("No initial call for " + id);
             arrival = route.target;
+          }
+          if(id==="serpiente" && late){
+            const result=await p.evaluate(probe,{id,level,late:false,recover:true});
+            console.log(JSON.stringify(result));
+            if(!result.pass)process.exitCode=1;
           }
           for (const pulse of id === "rayo" || id === "tuberias" ? [false, true] : [false]) {
             const result = await p.evaluate(probe, { id, level, late, arrival, pulse });
