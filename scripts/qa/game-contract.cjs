@@ -408,6 +408,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           signal,
         } = state;
         if (signal) {
+          // No supply stop on a crumbling bridge, including the automatic post-answer dash.
+          if (pits.some(b => hero.x >= b.x && hero.x <= b.end))
+            throw Error("Supply stop over pit");
           hold(0, 0);
           if (!read) input(focus === (blind ? 0 : pick()) ? undefined : "up");
         } else if (zone) {
@@ -431,7 +434,8 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         }
       } else if (id === "empuja") {
         if (state.dock) {
-          if (!state.read && frames % 10 === 0) input(state.fork === (blind ? 1 : pick()) ? "down" : "right");
+          // The coupler is on the adjacent tile, so steer in its actual direction.
+          if (!state.read && frames % 10 === 0) input(["left","up","down","right"][state.sockets[blind?1:pick()]]);
         } else if (!state.clock && !state.clear) {
           const n = scene.next();
           if (n != null) input(["left", "up", "down", "right"][n]);
@@ -804,7 +808,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       } else if (id === "conecta") {
         const { cursor, request, live, route, paths, paid, wait, size, age } = state;
         if (wait <= 0 && frames % 3 === 0 && age >= 4) {
-          const k = live >= 0 ? live : blind ? paid.findIndex((x) => !x) : wrong ? (request + 1) % 4 : request;
+          const k = live >= 0 ? live : blind ? (lane === 2 ? paid.findLastIndex((x) => !x) : paid.findIndex((x) => !x)) : wrong ? (request + 1) % 4 : request;
           if (k >= 0) {
             const j = route[k][live < 0 ? 0 : paths[k].length];
             input(
@@ -1150,6 +1154,7 @@ if (require.main === module)
             // Keep the shuffled first-option probe and also camp each physical winch floor.
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
+            if (id === "conecta") cases.push({ id, level, test: "C", pack: "normal", lane: 2 });
             if (id === "zona" || id === "carrera")
               for (const lane of [0, 2]) cases.push({ id, level, test: "C", pack: "normal", lane });
             for (const test of ["C", "D", "E"]) cases.push({ id, level, test, pack: "normal" });

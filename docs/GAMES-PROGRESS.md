@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Arcoíris. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Columnas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -205,3 +205,98 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Catch a whole column of enemies in rising bubbles and surf a chain of pops to the moon.
 - Raised the floor above the thumb controls, reserved the streak rail and separated sustained fire from the next call. Correct hits launch a column of traps, chained pops boost the rider and trapped enemies can be tapped. Five moonlit palettes accompany shifting ledges, current reversals, crossfire and larger swarms. Moon armor breaks by matching bubble color in the last room.
 - Replayed 1/5/10 by picture. Rode the current up three platforms and saw the chain burst. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 captures. Existing clip gaps remain.
+
+### Arcoíris · complete
+
+- Plays 1/5/10. The flood took a heart during my recovery after tapping maíz, a right answer left me stranded on the starting ledge, and tiny scenery labels ran under the HUD.
+- Hook. Race a flood by riding spoken rainbows across the gaps, then shatter the bridge under pursuing bugs.
+- Correct landings freeze the tide, clear a ledge and bank another crossing. Buffered an early tap on the next island and paused flood damage during recovery and selection. Replaced tiny labels with landing arrows. Sky, tier count, routes, drifting rocks and fire direction vary. The summit guard bursts into seven colors.
+- Replayed 1/5/10 and recovered from a deliberate miss after six seconds. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 final captures. Phone QA now taps the requested gem and checks first-hit health because the old Enter wake-up cast at the middle gem. Existing clip gaps remain.
+
+### Nieve · complete
+
+- Plays 1/5/10. Buttons and streaks hide two enemy rows, firing beside an enemy seems to miss, and the snowflake bonus barely changes the fight against identical red blobs.
+- Hook. Freeze a slope with a spoken blizzard and kick its snowballs into a downhill avalanche that grows with every enemy it rolls up.
+- Raised the floor and moved the streak. Correct orders freeze a ledge. Tap frozen foes to kick them into growing snowballs or ride them through a gate. Buffered throws auto-face nearby attackers. Five ridgelines vary gaps, angry patrols and the starting boss attack.
+- Replayed 1/5/10 and kicked a rolling chain through the lower floor. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Phone QA touches the actual picture since Enter targets the nearest crate. Reviewed 40 captures. Existing clip gaps remain.
+
+### Selva · complete
+
+- Plays 1/5/10. Off-screen commands compete with the pictures, the same green trail opens every level, and a stream of small shots crosses the next targets while the runner stands still.
+- Hook. Dash through a jungle blockade behind a weaponized drone convoy whose flight pattern you choose by ear.
+- Spaced drops along the trail. A correct landing adds a drone, chooses its firing height and starts a short dash that brakes before pits. Removed stray fire during calls, swapped clipped directions for symbols and added five canopy palettes, weaving patrols, split volleys and a tower detonation.
+- Replayed 1/5/10. Found and fixed a level 5 pit death and added a contract check. Replaced shield and pickup chatter after a missed planta call. Level 9 passed three WebKit runs after the change with randomized words. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 captures. Existing clip gaps remain.
+
+## Mazes
+
+### Comecocos · complete
+
+- Plays 1/5/10. Enemies cover answer pictures, a tap can sit for seconds before movement, and the same blue corridors give little indication of what the power timer enables.
+- Hook. Hunt the hunters with a spoken pulse that races down corridors, harvesting dots and turning the gears into prey.
+- Taps leave preview immediately. Cards draw over gears. Five different tunnel networks and palettes change the escape routes. Chains widen the pulse, the last word on each board launches the widest sweep and a miss gives a brief escape window.
+- Replayed 1/5/10 by picture, triggered pulses, steered and collected the next words. Contracts 70/70, WebKit taps and phone 10/10 each with first pickup damage checks, listening 20/20. Reviewed 40 captures.
+
+### Laberinto · complete
+
+- Plays 1/5/10. A correct tap can wait and then run into danger, streaks obscure the route and the same dark rooms are cluttered with tiny unexplained icons.
+- Hook. Steal a path through three guarded vaults by using each spoken seal to blast a shortcut and dash through the patrol.
+- Correct picks stun patrols and drain floodwater. Completed seals cut a dash lane straight to the patrol above. Five districts change the walls, chests, guards and final crystal routes. Moved streaks off the board, cleared clutter, marked and enabled taps on the next beacon.
+- Replayed 1/5/10 by picture and reached the flood vault at 1. Removed a stale timer caught on the first build. Three consecutive 70/70 contracts. WebKit taps and phone 10/10 each, listening 20/20. Reviewed 40 captures.
+
+### Excava · complete
+
+- Plays 1/5/10. A monster hid an answer, the star button had no obvious job and the miner stalled far from a tapped picture while enemies crowded the tunnel.
+- Hook. Drill across a living mine, then use a spoken charge to split a seam and send boulders crashing into the pack.
+- Five mine palettes and fracture patterns open tunnels, stun creatures and drop nearby rock supports. Cards draw last and win priority over auto-attacks. Added a targeting reticle and matching hose control, return and rescue taps, and moved the streak off the tunnels.
+- Replayed 1/5/10 by picture, caused collapses and picked up trapped miners. Contracts 70/70, WebKit taps and phone 10/10 each, listening 20/20. Reviewed 40 captures. Three calls lacked clips including any repeats.
+
+### Bombas · complete
+
+- Plays 1/5/10. The miner hides a bomb underfoot, there is no clear blast boundary before detonation and collecting a picture leaves the same board with little sense of power.
+- Hook. Bank a spoken charge, preview its fuse and bend a chain blast around cover to clear a way to the exit.
+- Five charge patterns bend blasts around pillars. Countdown, red warnings and path planning use the same footprint. Fixed damage while waiting beside a mask, ranked routes by patrol distance, and backtracked when the first crate placement blocked a complete set.
+- Replayed 1/5/10 by picture. Three consecutive 70/70 contracts after fixing a 13/14 stall. WebKit taps and phone 10/10 each, three clean level 7 and 8 phone runs after first pickup damage. Listening 20/20 now rejects that damage. Reviewed 40 final captures.
+
+### Serpiente · complete
+
+- Plays 1/5/10. The launch box hides the head. A correct tap waits and then runs off an edge, costing a heart even as the word succeeds. A separate apple and tiny labels compete with the picture targets.
+- Hook. Thread a growing serpent through paired portals, turning spoken pickups into a banked wall ride that saves a lethal turn.
+- Open directly on pictures, dim the apple during calls, steer immediately and ride paired portals in five layouts. A match banks emergency turns. A miss now hands control back with safe arrows before growth, preventing a second loss. Tapping the lit apple steers to it.
+- Replayed 1/5/10 by picture including misses and recovery. Contracts 70/70. WebKit tap and phone 10/10 each. Reviewed 40 final captures. New recovery check caught six double penalties before the fix. Three subsequent 30/30 listening and recovery runs. Eleven clip gaps including repeats.
+
+## Puzzles
+
+### Empuja · complete
+
+- Plays 1/5/10. Repeated picture prompts block walking, the answer and streak banners cover the next cargo and docks, and tiny undo symbols make mistakes look permanent.
+- Hook. Run a magnetic freight yard where the radio dispatch energizes a crate and its matching berth for a long push.
+- Replaced the upfront menu with directional couplers beside the worker. Pickups open shutters and power a shove with a landing preview. Added floor and crate taps, large undo and reset, collision feedback, five yard palettes across 40 layouts and pictorial controls in the two-worker finale.
+- Replayed 1/5/10, moved crates and confirmed the long slide. Controller tests now steer toward a physical coupler instead of cycling the old menu. Contracts 70/70, WebKit taps and phone 10/10 each, listening 20/20. Reviewed 40 captures.
+
+### Conecta · complete
+
+- Plays 1/5/10. The lightning prompt gives no visible starting word. Choosing a valid pair out of order loses a heart. At 10 every pair hugs one side of a huge empty board and distant taps seem to do nothing.
+- Hook. Power a city at night by routing spoken circuits around each other, firing a light train through every finished cable.
+- Made the Spanish call and live source visible, replaced the edge pile with rotating spiral blocks, kept endpoints stable, and added one-way junctions, animated current and detour repair. Trace by hand or tap the picture per straight run. Completing a feeder jumps the load to the opposite circuit.
+- Replayed 1/5/10, including a wrong connection and recovery. A level 2 blind sweep won before the feeder fix. Added the reverse sweep and ran three 80/80 contracts. WebKit picture taps and phone 10/10 each, idle checks 20/20. Reviewed 40 captures.
+
+### Buscaminas · complete
+
+- Plays 1/5/10. The blank opening grid gives no clue what is safe. A tapped picture can sit pending and disappear on the next board tap. Scan numbers fade behind a streak, leaving little evidence for a deduction.
+- Hook. Sweep a submerged minefield with spoken sonar, then use its echoes to mark mines and trigger a safe chain of salvaged tiles.
+- Added a pulsing first dig, immediate picture selection, persistent safe numbers and stored sonar for cascades. Five basins vary scan footprints. The last board is a shared daily field. Separated the streak from its counters after replay.
+- Replayed 1/5/10 and used a zero echo to clear a frontier. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 captures.
+
+### Burbujas · complete
+
+- Plays 1/5/10. A correct choice leaves the same plain bubble and a tiny label. The little ring and predicted landing change in ways that are hard to follow. All three towers feel like the same ceiling with more colors and a cramped row of numbers.
+- Hook. Load a picture into a deep-sea cannon and ricochet a charged bubble into the weak point that drops a whole hanging reef.
+- Drag from the picture to shoot or load two shots and aim separately. Added a cannon, ammunition indicators, a shared landing calculation and starred supports. Bank shots cut deeper. Five reef shapes lead to a descending roof and final collapse.
+- Replayed 1/5/10 by dragging then firing during reload. Contract 70/70, listening 20/20, WebKit tap and phone 10/10 each. Tap now requires a second load. Reviewed 40 captures plus 12 on a repeat after delaying the right shot for repaint.
+
+### Bloques · complete
+
+- Plays 1/5/10. Side modes compete for the opening tap. The shadow almost disappears on the skyline. Pressing down leaves the piece drifting and the word seems unrelated to the structure.
+- Hook. Drive steel shapes home with a charged pile driver and turn completed rows into spans of a rising suspension bridge.
+- Replaced side labels with symbols and outlined the landing. Drag or turn before charging. A charged slam welds the last gap in a struck row. Five foundations require three to seven spans, with a truck crossing at the finish.
+- Replayed 1/5/10 with drags and down presses. Contracts 70/70, listening 20/20, WebKit tap and phone each 10/10. Required two drops and a second load in the tap test. Reviewed 40 screenshots.

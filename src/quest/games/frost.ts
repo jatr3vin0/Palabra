@@ -50,6 +50,15 @@ export function frost(c: GameCtx, radio = false) {
   const remove = controls(c, "nieve", ["↑", "↓"]);
   let read = 0;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const zone = Math.floor((level - 1) / 2);
+  const sky = ["#162544", "#103d51", "#241849", "#432548", "#411627"][zone];
+  const ridge = ["#274872", "#266779", "#543d83", "#713960", "#802b43"][zone];
+  const screenY = (y: number) => 119 + 0.77 * y;
+  const size = (b: Ball) => 39 + Math.min(24, 7 * b.hits);
+  let gust = 0,
+    gustY = 0,
+    kick = false,
+    locked = -1;
   const hero = { x: 360, y: floor, vx: 0, vy: 0, dir: 1 };
   const ice: Ice[] = [],
     foes: Foe[] = [],
@@ -92,6 +101,8 @@ export function frost(c: GameCtx, radio = false) {
   const quota = () => Math.floor((round * c.goal) / stages);
   function stock(r: number) {
     if (!radio || supply || c.progress >= quota()) return;
+    locked = -1;
+    kick = false;
     supply = c.round(3);
     read = 3.2;
     firing = false;
@@ -108,15 +119,30 @@ export function frost(c: GameCtx, radio = false) {
       if (Math.abs(b.y - hero.y + 36) > 18 || Math.abs(hero.x - b.x) > 43) continue;
       const w = supply.target,
         ok = w === supply.options[i];
-      c.answer(ok, b.x, b.y);
+      locked = -1;
+      c.answer(ok, b.x, screenY(b.y - 55));
       if (ok) {
         boost = 10;
+        gust = 1.1;
+        gustY = ice[shelf].y - 32;
+        for (const a of foes)
+          if (a.ice === ice[shelf] && !a.gone) {
+            a.snow = a.max;
+            a.thaw = 6;
+            c.fx.burst(a.x, screenY(gustY), "#72ddff", 14);
+          }
+        shots.length = 0;
+        c.sfx("win");
         blink = Math.max(2, blink);
         shield = true;
-        c.fx.burst(b.x, b.y, "#fff25e", 15);
-      } else boost = 0;
+        c.fx.burst(b.x, screenY(b.y), "#fff25e", 15);
+      } else {
+        boost = 0;
+        blink = 2.4;
+        c.fx.burst(b.x, screenY(b.y), "#ff7544", 27);
+      }
       supply = undefined;
-      voice = 1.9;
+      voice = 2.5;
       break;
     }
   }
@@ -132,6 +158,7 @@ export function frost(c: GameCtx, radio = false) {
   }
   function setup() {
     round++;
+    gust = 0;
     start();
     ice.length = foes.length = snow.length = shots.length = rolls.length = loot.length = 0;
     for (let i = 0; i < 4; i++) {
@@ -149,7 +176,8 @@ export function frost(c: GameCtx, radio = false) {
           snow: 0,
           max: boss ? 6 : 3,
           hp: boss ? 3 : 1,
-          attack: 0,
+          attack: (level + round) % 3,
+          angry: zone >= 2 && i === zone - 1 && !j,
           mark: i === 2 && !j,
           thaw: 0,
           gone: false,
@@ -160,7 +188,8 @@ export function frost(c: GameCtx, radio = false) {
     shelf = 0;
     boost = 0;
     supply = undefined;
-    stock(1);
+    voice = 0.85;
+    shelf = 2;
     ride = potion = undefined;
     gate = false;
     duration = 0;
@@ -176,7 +205,7 @@ export function frost(c: GameCtx, radio = false) {
       c.sfx("bad");
       return;
     }
-    c.hurt(hero.x, hero.y - 30);
+    c.hurt(hero.x, screenY(hero.y - 30));
     retry = 0.85;
   }
   function launch(a: Foe) {
@@ -198,16 +227,27 @@ export function frost(c: GameCtx, radio = false) {
   function fire() {
     if (read || clear || retry || c.over) return;
     if (supply) {
-      grab();
+      if (locked < 0)
+        locked = boxes.reduce(
+          (best, b, i) => (Math.abs(b.x - hero.x) < Math.abs(boxes[best].x - hero.x) ? i : best),
+          0,
+        );
+      if (Math.abs(boxes[locked].x - hero.x) < 43) grab();
       return;
     }
-    if (throwTime > 0) return;
+    if (throwTime > 0) {
+      kick = true;
+      return;
+    }
+    kick = false;
     for (const a of foes)
       if (!a.gone && a.snow >= a.max && Math.abs(a.x - hero.x) < 83 && Math.abs(a.ice.y - hero.y) < 55) {
         launch(a);
         throwTime = 0.26;
         return;
       }
+    const close = foes.find((a) => !a.gone && Math.abs(a.ice.y - hero.y) < 43 && Math.abs(a.x - hero.x) < 79);
+    if (close) hero.dir = Math.sign(close.x - hero.x) || hero.dir;
     snow.push({ x: hero.x, y: hero.y - 32, speed: hero.dir * 540, life: power === 2 ? 0.98 : 0.55 });
     throwTime = 0.205;
     c.sfx("tick");
@@ -230,18 +270,18 @@ export function frost(c: GameCtx, radio = false) {
           b.y = bar.y;
         }
       for (const a of foes)
-        if (!a.gone && a.max <= 3 && Math.abs(b.y - a.ice.y) < 53 && Math.abs(b.x - a.x) < 59) {
+        if (!a.gone && a.max <= 3 && Math.abs(b.y - a.ice.y) < 53 && Math.abs(b.x - a.x) < size(b) + 20) {
           a.gone = true;
           b.hits++;
           c.extraCoins += b.hits;
-          if (b.hits >= 2 && radio) c.say(b.hits >= 3 ? T.snowThree : T.chargeTwo);
+          if (b.hits >= 2 && radio && !supply) c.say(b.hits >= 3 ? T.snowThree : T.chargeTwo);
           if (b.hits >= 1) {
             potion = { x: a.x, y: a.ice.y - 32, kind: b.marked ? 3 : (round + launches) % 4, ttl: 6 };
-            if (radio) c.say(colors[potion.kind]);
+            if (radio && !supply) c.say(colors[potion.kind]);
           }
           chain = Math.max(chain, b.hits);
           loot.push({ x: a.x, y: a.ice.y - 30 });
-          c.fx.burst(a.x, a.ice.y - 33, "#cafbff", 14);
+          c.fx.burst(a.x, screenY(a.ice.y - 33), "#cafbff", 18 + b.hits * 4);
           c.sfx("good");
           if (b.hits >= 2) shield = true;
         }
@@ -256,6 +296,8 @@ export function frost(c: GameCtx, radio = false) {
       return;
     }
     clock += dt;
+    gust = Math.max(0, gust - dt);
+    if (locked >= 0 && supply) travelTo(locked);
     voice -= dt;
     boost -= dt;
     blink -= dt;
@@ -324,7 +366,7 @@ export function frost(c: GameCtx, radio = false) {
       ride = rolls.find((b) => Math.abs(hero.x - b.x) < 43 && old <= b.y - 66 && hero.y >= b.y - 78);
     if (ride) {
       hero.x = ride.x;
-      hero.y = ride.y - 74;
+      hero.y = ride.y - 2 * size(ride) + 4;
       hero.vy = 0;
       ground = 0.12;
       if (!gate && Math.abs(hero.x - 360) < 39) {
@@ -333,14 +375,14 @@ export function frost(c: GameCtx, radio = false) {
         shield = true;
         boost = 6;
         c.fx.popup(360, hero.y - 80, "🚪 +5", "#fff");
-        if (radio) c.say(T.gateF);
+        if (radio && !supply) c.say(T.gateF);
       }
     }
-    if (!supply && voice <= 0 && c.progress < quota()) {
+    if (!supply && !ride && voice <= 0 && c.progress < quota()) {
       stock(shelf === 1 ? 2 : 1);
       if (supply) return;
     }
-    if (firing) fire();
+    if ((firing || kick) && !supply) fire();
     for (const p of snow) {
       p.x += dt * p.speed;
       p.life -= dt;
@@ -349,7 +391,7 @@ export function frost(c: GameCtx, radio = false) {
           p.life = 0;
           a.snow = Math.min(a.max, a.snow + (boost > 0 || power === 1 ? 2 : 1));
           a.thaw = a.snow === a.max ? 5 - (3 - (a.hp ?? 3)) * 0.8 : 2.2;
-          c.fx.burst(p.x, p.y, "#faffff", 4);
+          c.fx.burst(p.x, screenY(p.y), "#faffff", 8);
           break;
         }
     }
@@ -358,7 +400,7 @@ export function frost(c: GameCtx, radio = false) {
     retain(foes, (a) => !a.gone);
     for (const a of foes) {
       if (a.snow) {
-        if (radio && a.snow === a.max && a.thaw > 1.3 && a.thaw - dt <= 1.3 && voice <= 0) {
+        if (radio && !supply && a.snow === a.max && a.thaw > 1.3 && a.thaw - dt <= 1.3 && voice <= 0) {
           c.say(T.thaw);
           voice = 1.7;
         }
@@ -370,7 +412,7 @@ export function frost(c: GameCtx, radio = false) {
           thaws++;
         }
       }
-      if (a.snow >= a.max) continue;
+      if (a.snow >= a.max || supply) continue;
       a.x += dt * a.dir * (a.snow ? 22 : (a.angry ? 120 : 70) + level * 4 + round * 6);
       if (a.x > a.ice.right - 33) a.dir = -1;
       if (a.x < a.ice.left + 33) a.dir = 1;
@@ -396,7 +438,7 @@ export function frost(c: GameCtx, radio = false) {
         c.sfx("tick");
         continue;
       }
-      if (Math.hypot(p.x - hero.x, p.y - hero.y + 32) < 31) {
+      if (!supply && Math.hypot(p.x - hero.x, p.y - hero.y + 32) < 31) {
         p.life = 0;
         damage();
       }
@@ -409,7 +451,11 @@ export function frost(c: GameCtx, radio = false) {
         c.sfx("good");
       }
     retain(loot, (p) => p.y > 0);
-    if (!foes.length && (!radio || c.progress >= quota())) clear = 1.45;
+    if (!foes.length && (!radio || c.progress >= quota())) {
+      clear = 1.45;
+      c.sfx("win");
+      for (let j = 1; j <= 6; j++) c.fx.burst(100 * j, 360 + (j % 2) * 166, "#9eeaff", 22);
+    }
   }
   function steer(d: Dir) {
     if (d === "up") jump = 0.22;
@@ -454,10 +500,18 @@ export function frost(c: GameCtx, radio = false) {
       fire,
     };
   }
-  navigate(c, (word) => {
-    const i = supply?.options.indexOf(word) ?? -1;
-    if (i >= 0) travelTo(i);
-  });
+  navigate(
+    c,
+    (word) => {
+      const i = supply?.options.indexOf(word) ?? -1;
+      if (i >= 0) travelTo(i);
+    },
+    () => {
+      locked = -1;
+      firing = kick = false;
+      read = reading(c, 0);
+    },
+  );
   function pilot() {
     travelTo(supply ? supply.options.indexOf(supply.target) : 0);
   }
@@ -469,11 +523,11 @@ export function frost(c: GameCtx, radio = false) {
     if (p?.fire) fire();
   }
   function draw(g: G) {
-    g.fillStyle = "#162544";
+    g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
     for (let i = 0; i < 11; i++) {
       const x = (i * 149) % 720;
-      g.fillStyle = i % 2 ? "#203b62" : "#274872";
+      g.fillStyle = i % 2 ? "#203b62" : ridge;
       g.beginPath();
       g.moveTo(x - 230, 870);
       g.lineTo(x, 220 + i * 45);
@@ -482,6 +536,9 @@ export function frost(c: GameCtx, radio = false) {
     }
     for (let i = 0; i < 110; i++)
       oval(g, (i * 273 + 12 * Math.sin(clock + i)) % 720, 200 + ((i * 97 + clock * 48) % 669), 2, 2, "#cceaffaa");
+    g.save();
+    g.translate(0, 119);
+    g.scale(1, 0.77);
     for (const a of ice) {
       slab(g, a.left, a.y, a.right - a.left, 23, "#417ec3");
       for (let x = a.left + 19; x < a.right - 9; x += 53)
@@ -489,40 +546,58 @@ export function frost(c: GameCtx, radio = false) {
       slab(g, a.left, a.y - 6, a.right - a.left, 15, "#dafaff");
     }
     if (potion) drawText(g, "🧪", potion.x, potion.y, 34);
-    if (power >= 0) drawText(g, colors[power] + " " + Math.ceil(duration), 128, 255, 28);
-    if (!gate && rolls.length) drawText(g, "🚪", 360, rolls[0].y - 79, 32);
-    if (supply)
-      for (let i = 0; i < supply.options.length; i++) {
-        const b = boxes[i],
-          w = supply.options[i];
-        slab(g, b.x - 40, b.y - 86, 80, 73, "#28578c");
-        line(g, b.x, b.y - 12, b.x, b.y + 25, "#ffcf73", 4);
-        c.item(g, w, supply.mode, b.x, b.y - 51, 72, { box: 92, hl: +(c.hintOn && w === supply.target) });
+    if (power >= 0) slab(g, 16, 229, duration * 50, 9, ["#fc535c", "#58a8ff", "#ffdb55", "#58ffaa"][power], 4);
+    if (gust > 0) {
+      g.save();
+      g.globalAlpha = gust * 0.76;
+      slab(g, 0, gustY - 41, 720, 82, "#73e8ff66", 8);
+      for (let j = 0; j < 30; j++) {
+        const x = (j * 83 + clock * 610) % 784;
+        line(g, x - 63, gustY + j * 3 - 44, x, gustY + j * 3 - 44, "white", 3);
       }
+      g.restore();
+    }
+    if (!gate && rolls.length) drawText(g, "🚪", 360, rolls[0].y - 79, 32);
     if (boost > 0) drawText(g, "❄ ×2", 359, 258, 26, "#ffec8a");
     for (const p of loot) drawText(g, "✦", p.x, p.y, 41, "#ffde6d");
     for (const a of foes) {
       const x = a.x,
         y = a.ice.y - 33;
       oval(g, x, y + 23, 30, 9, "#162243");
-      oval(g, x, y, 29, 30, a.max > 3 ? "#a473f6" : "#ef6554");
+      const fur = a.max > 3 ? "#a473f6" : a.angry ? "#ff8b29" : a.mark ? "#4476b8" : "#d84b61";
+      for (const k of [-1, 1]) {
+        oval(g, x + k * 18, y - 23, 9, 12, fur);
+        oval(g, x + k * 15, y + 22, 13, 8, "#343454");
+      }
+      oval(g, x, y, 29, 30, fur);
+      oval(g, x, y + 13, 15, 9, "#fff0ce");
+      oval(g, x, y + 9, 6, 4, "#382844");
       for (const k of [-1, 1]) {
         oval(g, x + 11 * k, y - 4, 10, 11, "#fff");
         oval(g, x + 11 * k + 4 * a.dir, y - 4, 4, 5, "#282141");
       }
-      if (a.mark) drawText(g, "🐧", x, y - 45, 23);
+
       if (a.max > 3)
-        drawText(g, a.timer < 1 ? weather[a.attack ?? 0] : "♛ " + a.hp, clamp(x, 130, 590), y - 44, 32, "#ffda61");
+        drawText(
+          g,
+          a.timer < 1 ? ["⇢", "☄", "✦✦"][a.attack ?? 0] : "♛ " + a.hp,
+          clamp(x, 72, 648),
+          y - 54,
+          32,
+          "#ffda61",
+        );
       if (a.snow) {
-        if (radio && a.thaw < 1.3 && a.snow === a.max) drawText(g, "!", x, y - 60, 32, "#ffc580");
+        if (radio && !supply && a.thaw < 1.3 && a.snow === a.max) drawText(g, "!", x, y - 60, 32, "#ffc580");
         oval(g, x, y + 22 - (a.snow / a.max) * 22, 34, 10 + (23 * a.snow) / a.max, "#dcf7ff");
         ring(g, x, y, 37, a.thaw < 1.25 ? "#ffa05d" : "#9be4ff", a.snow === a.max ? a.thaw / 5 : a.snow / a.max);
         if (a.snow === a.max) drawText(g, "↔", x, y, 33, "#315784");
       }
     }
     for (const a of rolls) {
-      oval(g, a.x, a.y - 37, 39, 39, "#bfe2ff");
-      oval(g, a.x, a.y - 43, 33, 31, "white");
+      const r = size(a);
+      for (let j = 1; j <= 5; j++) oval(g, a.x - j * a.dx * 0.026, a.y - 10 - j * 2, 22 - j * 3, 11, "#c7f8ff88");
+      oval(g, a.x, a.y - r, r, r, "#bfe2ff");
+      oval(g, a.x, a.y - r - 5, r - 6, r - 7, "white");
       line(g, a.x, a.y - 37, a.x + 26 * Math.cos(clock * 15), a.y - 37 + 26 * Math.sin(clock * 15), "#75c2f4", 9);
     }
     for (const p of snow) oval(g, p.x, p.y, 13, 13, "#fff");
@@ -536,6 +611,15 @@ export function frost(c: GameCtx, radio = false) {
       g.restore();
       if (shield || blink > 0) ring(g, hero.x, hero.y - 36, 43, shield ? "#ffc853" : "#bafeff99");
     }
+    if (supply)
+      for (let i = 0; i < supply.options.length; i++) {
+        const b = boxes[i],
+          w = supply.options[i];
+        slab(g, b.x - 40, b.y - 86, 80, 73, "#28578c");
+        line(g, b.x, b.y - 12, b.x, b.y + 25, "#ffcf73", 4);
+        c.item(g, w, supply.mode, b.x, b.y - 51, 72, { box: 92, hl: +(c.hintOn && w === supply.target) });
+      }
+    g.restore();
     slab(g, 0, 160, 720, 54, "#14213d", 0);
     drawText(g, "❄ " + round + " / " + stages, 110, 187);
     drawText(g, "◉ " + foes.length, 352, 187);
@@ -554,10 +638,24 @@ export function frost(c: GameCtx, radio = false) {
     draw,
     update,
     solve: pilot,
-    dir: steer,
+    dir(d: Dir) {
+      locked = -1;
+      steer(d);
+    },
     plan,
     act: fire,
     down(p: Pt) {
+      if (supply) {
+        locked = -1;
+        steer(p.x > hero.x ? "right" : "left");
+        return;
+      }
+      for (const a of foes)
+        if (!a.gone && a.snow >= a.max && Math.hypot(p.x - a.x, p.y - screenY(a.ice.y - 33)) < 47) {
+          hero.dir = a.x < hero.x ? -1 : 1;
+          launch(a);
+          return;
+        }
       if (p.y < 880) {
         hero.dir = p.x > hero.x ? 1 : -1;
         fire();

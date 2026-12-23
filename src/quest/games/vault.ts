@@ -34,7 +34,7 @@ function adj(p: number, d: number) {
     return -1;
   return p + [-1, -9, 9, 1][d];
 }
-type Seed = { pos: number; wait: number; size: number; dir?: number; kicked?: boolean; delay?: number };
+type Seed = { bend: number; pos: number; wait: number; size: number; dir?: number; kicked?: boolean; delay?: number };
 type Mask = { pos: number; prev: number; delay: number; slide: number; kind: number; gone: boolean };
 function label(g: G, t: string, x: number, y: number, size = 26, col = "#fff") {
   g.textAlign = "center";
@@ -47,6 +47,9 @@ export function vault(c: GameCtx, radio = false) {
   const remove = controls(c, "bombas", ["↑", "↓"]);
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const sector = Math.min(4, Math.floor((level - 1) / 2));
+  const tones = ["#32305a", "#15505c", "#5b365e", "#214775", "#632e43"];
+  let charge = 0;
   const wall = new Uint8Array(N),
     glow = new Float32Array(N),
     prize = new Uint8Array(N);
@@ -104,25 +107,38 @@ export function vault(c: GameCtx, radio = false) {
     slots = [];
     const n = paths(pos, true);
     // Only offer crates that can each be reached without walking over another.
-    const candidates = Array.from(q.slice(1, n)).reverse();
-    for (const p of candidates) {
-      if (p === exit || prize[p] || glow[p] || slots.some((a) => Math.hypot(X(a) - X(p), Y(a) - Y(p)) < 145)) continue;
-      slots.push(p);
-      let valid = true;
-      for (const goal of slots) {
-        paths(pos, true, goal);
-        if (step[goal] === -1) {
-          valid = false;
-          break;
+    // A distant corner behind a closing patrol is a trap even when the
+    // static maze has a path. Rank by both travel time and interception.
+    const cost = (p: number) => {
+      const tiles = (a: number) => Math.abs((p % 9) - (a % 9)) + Math.abs(Math.floor(p / 9) - Math.floor(a / 9));
+      let intercept = N;
+      for (const m of masks) intercept = Math.min(intercept, tiles(m.pos));
+      const distance = tiles(pos);
+      return Math.abs(distance - (4 + ((tool + sector) % 3))) + Math.max(0, 3 + distance / 3 - intercept) * 3;
+    };
+    const candidates = Array.from(q.slice(1, n)).sort((a, b) => cost(a) - cost(b));
+    // A locally good choice can cut off both remaining pockets. Try another
+    // branch instead of leaving the board without a call.
+    function place(start: number): boolean {
+      for (let index = start; index < candidates.length; index++) {
+        const p = candidates[index];
+        if (p === exit || prize[p] || glow[p] || slots.some((a) => Math.hypot(X(a) - X(p), Y(a) - Y(p)) < 145))
+          continue;
+        slots.push(p);
+        let valid = true;
+        for (const goal of slots) {
+          paths(pos, true, goal);
+          if (step[goal] === -1) {
+            valid = false;
+            break;
+          }
         }
-      }
-      if (!valid) {
+        if (valid && (slots.length === 3 || place(index + 1))) return true;
         slots.pop();
-        continue;
       }
-      if (slots.length === 3) break;
+      return false;
     }
-    if (slots.length === 3) {
+    if (place(0)) {
       call = c.round(3);
       read = 3.2;
     } else slots = [];
@@ -138,8 +154,16 @@ export function vault(c: GameCtx, radio = false) {
     if (ok) capacity = 2;
     if (ok) {
       kick = true;
+      charge = 1 + ((sector + stage - 1) % 5);
+      flash = 1.55;
+      for (const m of masks) m.delay = Math.max(m.delay, 1.1);
       left += 9;
       c.fx.burst(X(pos), Y(pos), "#8af8fb", 12);
+    }
+    if (!ok) {
+      charge = 0;
+      blink = Math.max(blink, 1.75);
+      c.fx.burst(X(pos), Y(pos), "#ff653a", 35);
     }
     call = undefined;
     slots = [];
@@ -148,6 +172,7 @@ export function vault(c: GameCtx, radio = false) {
   }
   function setup() {
     stage++;
+    charge = 0;
     remote = kick = glove = trap = false;
     ringStep = 10;
     perfect = true;
@@ -190,16 +215,33 @@ export function vault(c: GameCtx, radio = false) {
       masks.push({ pos: p, prev: p, delay: 1 + i * 0.5, slide: 0, kind: i % 3, gone: false });
     }
   }
-  function rays(p: number, n: number, visit: (i: number) => void) {
+  // One footprint for the fuse, navigation and actual damage. Secondary
+  // arms turn from the last open tile, never through a solid pillar.
+  function rays(p: number, n: number, visit: (i: number) => void, bend = 0) {
     visit(p);
     for (let d = 0; d < 4; d++) {
-      let i = p;
+      let end = p;
       for (let k = 0; k < n; k++) {
-        i = adj(i, d);
-        if (i < 0 || wall[i] === 1) break;
-        const stop = wall[i] === 2;
-        visit(i);
+        const tile = adj(end, d);
+        if (tile < 0 || wall[tile] === 1) break;
+        const stop = wall[tile] === 2;
+        visit(tile);
         if (stop) break;
+        end = tile;
+      }
+      if (!bend || end === p) continue;
+      const clockwise = [1, 3, 0, 2][d];
+      for (let side = 0; side < 2; side++) {
+        if ((bend === 1 && side === 1) || (bend === 2 && side === 0)) continue;
+        if ((bend === 3 && (d === 1 || d === 2)) || (bend === 4 && (d === 0 || d === 3))) continue;
+        let branch = end;
+        for (let k = 0; k < (bend === 5 ? 2 : 1); k++) {
+          branch = adj(branch, side ? 3 - clockwise : clockwise);
+          if (branch < 0 || wall[branch] === 1) break;
+          const stop = wall[branch] === 2;
+          visit(branch);
+          if (stop) break;
+        }
       }
     }
   }
@@ -226,8 +268,14 @@ export function vault(c: GameCtx, radio = false) {
         return;
       }
     }
-    if (retry || clear || c.over || seeds.length >= capacity || seeds.some((s) => s.pos === pos)) return;
-    seeds.push({ pos, wait: 1.85, size: range });
+    if (retry || clear || c.over) return;
+    if (seeds.length >= capacity || seeds.some((s) => s.pos === pos)) {
+      c.sfx("tick");
+      for (const s of seeds) c.fx.burst(X(s.pos), Y(s.pos), "#ffb952", 8);
+      return;
+    }
+    seeds.push({ pos, wait: 1.85, size: range, bend: charge });
+    charge = 0;
     c.sfx("tick");
   }
   function burst(a: Seed, n = 1) {
@@ -237,29 +285,35 @@ export function vault(c: GameCtx, radio = false) {
       if (radio && !call) c.say(numbers[Math.min(10, n)]);
     }
     a.wait = -1;
-    rays(a.pos, a.size, (i) => {
-      glow[i] = 0.48;
-      if (wall[i] === 2) {
-        wall[i] = 0;
-        broke++;
-        if (i === 42) remote = true;
-        if (a.kicked && i === (stage === 1 ? 3 : 27)) {
-          protect = true;
-          capacity = 2;
+    c.fx.burst(X(a.pos), Y(a.pos), a.bend ? "#55fff5" : "#ff9852", a.bend ? 38 : 19);
+    rays(
+      a.pos,
+      a.size,
+      (i) => {
+        glow[i] = 0.48;
+        if (wall[i] === 2) {
+          wall[i] = 0;
+          broke++;
+          if (i === 42) remote = true;
+          if (a.kicked && i === (stage === 1 ? 3 : 27)) {
+            protect = true;
+            capacity = 2;
+          }
+          if (!masks.length && i === 36 && !trap) {
+            trap = true;
+            masks.push({ pos: i, prev: i, kind: 2, gone: false, slide: 0, delay: 1.6 });
+            glow[i] = 0;
+          }
+          c.fx.burst(X(i), Y(i), "#e19c5a", 7);
         }
-        if (!masks.length && i === 36 && !trap) {
-          trap = true;
-          masks.push({ pos: i, prev: i, kind: 2, gone: false, slide: 0, delay: 1.6 });
-          glow[i] = 0;
-        }
-        c.fx.burst(X(i), Y(i), "#e19c5a", 7);
-      }
-      for (const b of seeds)
-        if (b.wait > 0 && b.pos === i) {
-          linked++;
-          burst(b, n + 1);
-        }
-    });
+        for (const b of seeds)
+          if (b.wait > 0 && b.pos === i) {
+            linked++;
+            burst(b, n + 1);
+          }
+      },
+      a.bend,
+    );
     c.sfx("pop");
   }
   const blocked = (p: number) => p < 0 || wall[p] || seeds.some((a) => a.pos === p);
@@ -398,6 +452,7 @@ export function vault(c: GameCtx, radio = false) {
         if (perfect) c.extraCoins += 3;
         if (left >= 40) c.extraCoins++;
         clear = 1.4;
+        for (const k of [18, 26, 54, 62, exit]) c.fx.burst(X(k), Y(k), "#ffdb48", 25);
         c.sfx("good");
         return;
       }
@@ -448,10 +503,17 @@ export function vault(c: GameCtx, radio = false) {
     retain(masks, (a) => !a.gone);
   }
   setup();
-  navigate(c, (word) => {
-    const i = call?.options.indexOf(word) ?? -1;
-    if (i >= 0) travelTo(slots[i]);
-  });
+  navigate(
+    c,
+    (word) => {
+      const i = call?.options.indexOf(word) ?? -1;
+      if (i >= 0) travelTo(slots[i]);
+    },
+    () => {
+      read = reading(c, 0);
+      tap = hold = -1;
+    },
+  );
   function pilot() {
     travelTo(call ? slots[call.options.indexOf(call.target)] : -1);
   }
@@ -464,7 +526,7 @@ export function vault(c: GameCtx, radio = false) {
     if (read) return;
     if (walk || retry || clear) return;
     danger.fill(0);
-    for (const s of seeds) rays(s.pos, s.size, (i) => (danger[i] = 1));
+    for (const s of seeds) rays(s.pos, s.size, (i) => (danger[i] = 1), s.bend);
     const n = paths(pos, true, goal);
     if (danger[pos] || glow[pos]) {
       for (let j = 1; j < n; j++)
@@ -473,13 +535,32 @@ export function vault(c: GameCtx, radio = false) {
         }
       return;
     }
-    if (seeds.length) return;
+    // A safe tile can become a trap while a fuse is burning. Keep moving
+    // toward the chosen seal when safe, or retreat from an adjacent mask.
+    if (seeds.length) {
+      const heading = step[goal];
+      if (call && heading >= 0 && heading < 4 && !danger[adj(pos, heading)]) return heading;
+      if (masks.some((m) => Math.abs(X(m.pos) - X(pos)) + Math.abs(Y(m.pos) - Y(pos)) <= 72)) {
+        for (let j = 1; j < n; j++) {
+          const cell = q[j];
+          if (
+            !danger[cell] &&
+            !danger[adj(pos, step[cell])] &&
+            !masks.some((m) => Math.abs(X(m.pos) - X(cell)) + Math.abs(Y(m.pos) - Y(cell)) <= 72)
+          )
+            return step[cell];
+        }
+      }
+      return;
+    }
     if (call) {
       const t = goal;
       if (step[t] >= 0 && step[t] < 4) {
         return step[t];
       }
     }
+    // Let the previous blast clear before deciding that the route needs another bomb.
+    if (call && glow.some((value) => value > 0 && value <= 0.48)) return;
     if (!masks.length && !wall[exit] && step[exit] >= 0) {
       return step[exit] < 4 ? step[exit] : undefined;
     }
@@ -489,10 +570,15 @@ export function vault(c: GameCtx, radio = false) {
       const t = q[j];
       if (glow[t]) continue;
       let score = Infinity;
-      rays(t, range, (i) => {
-        if (masks.some((a) => a.pos === i)) score = -105;
-        else if (wall[i] === 2) score = Math.min(score, i === exit ? -70 : 6);
-      });
+      rays(
+        t,
+        range,
+        (i) => {
+          if (masks.some((a) => a.pos === i)) score = -105;
+          else if (wall[i] === 2) score = Math.min(score, i === exit ? -70 : 6);
+        },
+        charge,
+      );
       if (score === Infinity) continue;
       score += j * 0.44 + Math.abs(X(t) - X(exit)) / 174 + Math.abs(Y(t) - Y(exit)) / 174;
       if (score < best) {
@@ -509,7 +595,7 @@ export function vault(c: GameCtx, radio = false) {
     for (let i = 0; i < N; i++) {
       const x = X(i),
         y = Y(i);
-      slab(g, x - 35, y - 30, 70, 60, i % 2 ? "#32305a" : "#2b2a50", 8);
+      slab(g, x - 35, y - 30, 70, 60, i % 2 ? tones[(sector + stage - 1) % 5] : "#242342", 8);
       if (wall[i] === 1) {
         slab(g, x - 33, y - 29, 66, 59, "#555b89");
         slab(g, x - 30, y - 27, 60, 45, "#8491bf");
@@ -529,9 +615,25 @@ export function vault(c: GameCtx, radio = false) {
       } else if (prize[i]) label(g, prize[i] === 3 ? "📡" : prize[i] === 1 ? "🔥" : "💣", x, y, 30, "#ffdd73");
       if (i === 36 && wall[i]) label(g, "⚠", x, y, 21);
       if (glow[i]) {
-        oval(g, x, y, 36, 36, "#ffd66c");
+        oval(g, x, y, 35, 30, "#ff6330");
+        oval(g, x, y, 26 + Math.sin(time * 28) * 4, 26, "#ffd66c");
         label(g, "✦", x, y, 46);
       }
+    }
+    for (const s of seeds) {
+      g.save();
+      g.globalAlpha = 0.86 + 0.14 * Math.sin(time * (s.wait < 0.65 ? 24 : 10));
+      rays(
+        s.pos,
+        s.size,
+        (i) => {
+          slab(g, X(i) - 32, Y(i) - 25, 64, 50, "#ad1d32cf", 8);
+          line(g, X(i) - 20, Y(i) + 21, X(i) + 20, Y(i) + 21, s.bend ? "#4dfff1" : "#ffb229", 6);
+          label(g, "!", X(i), Y(i), 36, "#fff7cd");
+        },
+        s.bend,
+      );
+      g.restore();
     }
     if (call)
       for (let i = 0; i < call.options.length; i++) {
@@ -566,10 +668,32 @@ export function vault(c: GameCtx, radio = false) {
       g.restore();
       if (blink > 0 || protect) ring(g, x, y, 33, protect ? "#fff17e" : "#acfaff");
     }
+    if (charge && !retry) {
+      const x = X(pos),
+        y = Y(pos);
+      ring(g, x, y, 34 + 3 * Math.sin(c.t * 10), "#5cffef");
+      label(g, "✦", x + 23, y - 18, 30, "#7afff5");
+    }
+    for (const s of seeds) {
+      const x = X(s.pos),
+        y = Y(s.pos),
+        r = 35 + 3 * Math.sin(time * 19);
+      ring(g, x, y, r, "#ff7637");
+      ring(g, x, y, r + 3, "#ffef92", s.wait / 1.85);
+      oval(g, x + 22, y - 19, 16, 16, "#9b1641");
+      label(g, String(Math.ceil(s.wait)), x + 22, y - 19, 24);
+    }
     slab(g, 0, 159, 720, 58, "#171734", 0);
     label(g, "◆ " + stage + " / " + stages, 89, 191);
     label(g, (remote ? "📡" : "") + (glove ? "🧤" : "") + (kick ? "👟" : "") + "◉ " + masks.length, 269, 191);
-    label(g, flash > 0 ? T.vaultRange : "✦ " + range, 435, 191, flash > 0 ? 21 : 26);
+    label(
+      g,
+      (charge ? ["", "↱", "↰", "↔", "↕", "✥"][charge] : "✦") + " " + range,
+      435,
+      191,
+      flash > 0 ? 32 : 26,
+      charge ? "#66fff1" : "#ffffff",
+    );
     label(g, Math.ceil(left) + " s", 621, 191, 26, left < 10 ? "#ff8051" : "#ffdd92");
     if (retry || clear) {
       slab(g, 138, 445, 444, 84, "#171642");
