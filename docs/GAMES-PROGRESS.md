@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Misiles. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Comando. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -133,3 +133,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Turn the mushroom barricade into a chain of explosive spores that severs the centipede wherever it bends.
 - Direct shots detonate nearby caps in waves, cutting segments and spawning independent tails. Errors poison the board and call a spider. Added diagonal growth, healing mushrooms, side walls and poison columns. Repositioned the playfield, streak and touch coordinates.
 - Replayed two volleys on 1/5/10. Contract 70/70, WebKit taps 10/10 and phone 10/10, listening 20/20. Reviewed 40 captures.
+
+### Misiles · complete
+
+- Plays 1/5/10. The city label and streak obscure inbound missiles. The second tap looks frozen while the game waits. Identical batteries give little reason to aim differently. I mistook folded hands for the lamp and lost a heart.
+- Hook. Choose a city battery by ear and use its distinctive blast pattern to set up a sky-wide cascade before the raid hits.
+- Sky taps set a safe aim point. Picture taps immediately launch horizontal, radial or vertical interceptors, with city repairs on hits. Removed the city label, moved the streak and brought impacts above the batteries. Splitters, evasive missiles, mirrored and paired strikes enter at levels 3, 5, 7 and 9.
+- Aimed and fired twice on 1/5/10, saw all three blasts. Contract 70/70, WebKit taps and phone each 10/10, listening 20/20. Reviewed 40 captures.
