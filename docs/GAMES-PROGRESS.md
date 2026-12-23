@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Túnel. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Ciempiés. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -119,3 +119,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Snatch a stranded traveler from a descending saucer, route the rescue beam by Spanish and race home with a shielded convoy.
 - Tap a traveler or radar contact to pursue it. A visible beam lifts the passenger. A spoken shelter steers the delivery and earns temporary escorts. Errors strip the escort. Later valleys add weaving abductors, drifting lifts and split fire.
 - Two deliveries and radar pursuit at 1/5/10. Contract 70/70, WebKit pickup and tap 10/10 and phone 10/10, listening 20/20. Reviewed 40 captures.
+
+### Túnel · complete
+
+- Plays 1/5/10. The ship is cut off under the top panel. Progress goes negative after firing. The tap lands but the ship waits on the picture while threats approach.
+- Hook. Slingshot around the rim to a spoken rail, then drill through its center to wipe out climbers on the way back out.
+- A quick lock launches a drilling pass, shield and split fire. Wrong rails leave spikes and disable the split. Kept five tube profiles and added twisted tracks, lane changes and paired spike growth. Separated kills from progress and moved the ship and streak clear of pictures.
+- Replayed two dives at 1/5/10. Contract 70/70, WebKit taps 10/10 and phone 10/10, listening 20/20. Reviewed 40 captures.

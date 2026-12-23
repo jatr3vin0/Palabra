@@ -1,3 +1,4 @@
+// CONTRACT fixed: [] swappable: [rail ports]
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -68,12 +69,38 @@ export function descent(c: GameCtx, radio = false) {
     flash = 0,
     kills = 0,
     drag = false;
+  const palette = ["#58f5ff", "#98ffb3", "#ffd574", "#ff90c9", "#ad9aff"];
+  const color = palette[shape];
+  let rush = 0,
+    rail = 0,
+    tapped = -1,
+    broken = 0,
+    queued = false;
+  function drill(dt: number) {
+    rush -= dt;
+    const depth = Math.abs(rush * 2 - 1);
+    for (const m of bugs) {
+      const distance = Math.abs(diff(rail, m.a));
+      if (!m.alive || (distance > 1.1 && m.d > 0.22) || Math.abs(m.d - depth) > 0.16) continue;
+      const p = point(m.a, m.d);
+      m.alive = false;
+      kills++;
+      chain++;
+      c.fx.burst(p.x, p.y, color, 12);
+      c.sfx("pop");
+    }
+    if (rush <= 0.5 && rush + dt > 0.5) {
+      spikes[wrap(rail + 1)] = spikes[wrap(rail - 1)] = 0;
+      c.sfx("jump");
+      c.fx.burst(360, 515, color, 24);
+    }
+  }
   const wrap = (a: number) => (open ? clamp(a, 0, n - 1) : (a + n) % n);
   const diff = (a: number, b: number) => (open ? a - b : ((a - b + n * 1.5) % n) - n / 2);
   const angle = (a: number) => (open ? (a / (n - 1) - 0.5) * 4.95 : (a * Math.PI * 2) / n);
   const point = (a: number, d: number) => {
-    const r = 44 + 257 * d ** 1.6,
-      b = angle(a);
+    const r = 54 + 223 * d ** 1.6,
+      b = angle(a) + (l >= 6 ? (1 - d) * 0.57 : 0);
     let x = Math.sin(b),
       y = -Math.cos(b);
     if (open) {
@@ -93,10 +120,11 @@ export function descent(c: GameCtx, radio = false) {
       x = Math.sin((i * 2 * Math.PI) / 3) * (1 - f) + Math.sin(((i + 1) * 2 * Math.PI) / 3) * f;
       y = -Math.cos((i * 2 * Math.PI) / 3) * (1 - f) - Math.cos(((i + 1) * 2 * Math.PI) / 3) * f + 0.18;
     }
-    if (shape === 4) y *= 0.43 + Math.abs(x);
-    return { x: 360 + r * x, y: 510 + r * y };
+    if (shape === 4) y *= 0.6 + 0.72 * Math.abs(x);
+    return { x: 360 + r * x, y: 522 + r * y };
   };
   function turn(p: Pt) {
+    tapped = -1;
     let best = Infinity;
     for (let i = 0; i < n; i++) {
       const q = point(i, 0.95),
@@ -124,7 +152,18 @@ export function descent(c: GameCtx, radio = false) {
 
       return;
     }
-    if (!charges || dive) return;
+    if (dive) {
+      spikes[wrap(Math.round(lane))] = 0;
+      flash = 0.45;
+      c.sfx("tick");
+      return;
+    }
+    if (!charges) {
+      queued = true;
+      c.sfx("tick");
+      return;
+    }
+    queued = false;
     used = true;
     charges--;
     flash = 0.56;
@@ -135,7 +174,7 @@ export function descent(c: GameCtx, radio = false) {
     }
   }
   function damage() {
-    if (immune > 0) return;
+    if (immune > 0 || (vent && (wait < 3.2 || tapped >= 0))) return;
     chain = 0;
     if (shield) {
       shield = false;
@@ -161,36 +200,51 @@ export function descent(c: GameCtx, radio = false) {
       vent = c.round(3);
       rays.length = 0;
       wait = 0;
+      tapped = -1;
       hold = 0;
       const start = (spawn + l + c.progress) % n;
       for (let i = 0; i < 3; i++) ports[i] = (start + Math.floor((i * n) / 3)) % n;
     }
     if (!vent) return;
     wait += dt;
-    if (k !== last || wait < 3.2 || !ports.includes(k)) hold = 0;
+    if (k !== last || (tapped < 0 ? wait < 3.2 : tapped !== k || Math.abs(diff(lane, k)) > 0.1) || !ports.includes(k))
+      hold = 0;
     else hold += dt;
     last = k;
-    if (hold < 0.42) return;
+    if (hold < (tapped >= 0 ? 0.105 : 0.42)) return;
+    tapped = -1;
     const w = vent.target,
       ok = w === vent.options[ports.indexOf(k)];
     const p = point(k, 0.82);
     c.answer(ok, p.x, p.y);
     if (ok) {
+      rush = 1;
+      rail = k;
+      shield = true;
+      c.sfx("flip");
       split = 14;
       charges = Math.max(charges, 1);
       spikes[k] = 0;
       immune = 1.5;
     } else {
       spikes[k] = 0.8;
+      broken = 0.81;
+      shield = false;
+      split = 0;
+      immune = 1.2;
+      c.fx.burst(p.x, p.y, "#ff436a", 24);
       charges = 0;
     }
     vent = undefined;
-    next = age + 1.2;
+    next = age + 2.05;
   }
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
     t += dt;
+    broken -= dt;
+    if (rush > 0) drill(dt);
+    if (queued && charges && bugs.some((m) => m.d > 0.45)) burst();
     cooldown -= dt;
     split -= dt;
     const prev = lane;
@@ -202,8 +256,9 @@ export function descent(c: GameCtx, radio = false) {
     flash -= dt;
     cool -= dt;
     const v = +c.held("right") - +c.held("left");
-    if (v && Math.abs(diff(target, lane)) < 0.11) target = wrap(Math.round(lane) + v);
-    lane = wrap(lane + clamp(diff(target, lane), -dt * 10, dt * 10));
+    if (tapped < 0 && v && Math.abs(diff(target, lane)) < 0.11) target = wrap(Math.round(lane) + v);
+    const pace = dt * (tapped >= 0 ? 22 : 10);
+    lane = wrap(lane + clamp(diff(target, lane), -pace, pace));
     lap += diff(lane, prev);
     const k = wrap(Math.round(lane));
     if (dive) {
@@ -216,7 +271,10 @@ export function descent(c: GameCtx, radio = false) {
         dive = 0.01;
         return;
       }
-      if (dive >= 3.2) c.finish(c.progress >= c.goal);
+      if (dive >= 3.2) {
+        c.fx.burst(360, 515, color, 44);
+        c.finish(c.progress >= c.goal);
+      }
       return;
     }
     age += dt;
@@ -229,8 +287,8 @@ export function descent(c: GameCtx, radio = false) {
         a,
         d: 0.04,
         v: 0.174 + 0.008 * l + (spawn % 3) * 0.019,
-        kind: spawn % 4,
-        flip: spawn % 4 === 0 ? (spawn % 3 ? 1 : -1) : 0,
+        kind: l >= 8 && spawn % 6 === 0 ? 2 : spawn % 4,
+        flip: spawn % 4 === 0 || (l >= 6 && spawn % 7 === 1) ? (spawn % 3 ? 1 : -1) : 0,
         alive: true,
       });
 
@@ -257,6 +315,7 @@ export function descent(c: GameCtx, radio = false) {
           m.timer = (m.timer ?? 0) + dt;
 
           if (m.timer > 1.55) {
+            if (l >= 9 && m.kind === 3) spikes[wrap(m.a + 1)] = Math.max(spikes[wrap(m.a + 1)], 0.42);
             if (m.kind === 2 && k === m.a && m.timer < 1.98) damage();
             if (m.kind === 3) spikes[m.a] = Math.max(spikes[m.a], m.d * 0.82);
           }
@@ -335,19 +394,38 @@ export function descent(c: GameCtx, radio = false) {
       }
     }
   }
-  navigate(c, (word) => {
+  function pin(word: Round["target"]) {
     const i = vent?.options.indexOf(word) ?? -1;
     if (i < 0) return;
-    target = ports[i];
-  });
+    target = tapped = ports[i];
+  }
+  navigate(c, pin, pin);
   function draw(g: G) {
     g.fillStyle = "#0a0c27";
     g.fillRect(0, 0, 720, 1000);
+    const halo = g.createRadialGradient(360, 522, 9, 360, 522, 334);
+    halo.addColorStop(0, color + "80");
+    halo.addColorStop(0.35, color + "23");
+    halo.addColorStop(1, "#12112b00");
+    g.fillStyle = halo;
+    g.fillRect(0, 199, 720, 650);
+    oval(g, 360, 522, 39, 39, "#050722");
+    for (let j = 0; j < 4; j++) ring(g, 360, 522, 18 + ((t * 68 + j * 12) % 48), color + "6a", 0.68);
+    if (dive) for (let j = 0; j < 8; j++) ring(g, 360, 522, (dive * 301 + j * 52) % 416, color + "66");
+    if (broken > 0) ring(g, 360, 522, broken * 340, "#ff514f");
     for (let i = 0; i < n; i++) {
       const a = point(i, 0),
         b = point(i, 1),
         active = i === wrap(Math.round(lane));
-      line(g, a.x, a.y, b.x, b.y, active ? "#ffeb7e" : "#5260ad", active ? 6 : 3);
+      if (l >= 6) {
+        let prev = a;
+        for (let j = 1; j <= 8; j++) {
+          const next = point(i, j / 8);
+          line(g, prev.x, prev.y, next.x, next.y, active ? "#ffeb7e" : color + "74", active ? 6 : 3);
+          prev = next;
+        }
+      } else line(g, a.x, a.y, b.x, b.y, active ? "#ffeb7e" : color + "74", active ? 6 : 3);
+      oval(g, b.x, b.y, 7, 7, color);
       if (i !== n - 1 || !open)
         for (let j = 0; j < 7; j++) {
           const d = ((j + t * 0.86) % 7) / 7,
@@ -395,15 +473,39 @@ export function descent(c: GameCtx, radio = false) {
       });
     if (flash > 0) ring(g, 360, 510, flash * 560, "#a6ffff");
     const p = point(lane, Math.max(0, 1 - dive / 3.3));
+    if (vent) {
+      // The small central sections of the lobed and triangular tubes compress
+      // a normal lane. Render a short outrigger so the ship never hides the icon.
+      for (const port of ports) {
+        const a = point(port, 0.82);
+        const d = Math.hypot(p.x - a.x, p.y - a.y);
+        if (d >= 100) continue;
+        const X = clamp(a.x + ((p.x - a.x) * 100) / Math.max(1, d), 39, 681);
+        const Y = clamp(a.y + ((p.y - a.y) * 100) / Math.max(1, d), 241, 815);
+        line(g, p.x, p.y, X, Y, color, 4);
+        p.x = X;
+        p.y = Y;
+      }
+    }
+    if (rush > 0) {
+      const f = 1 - Math.abs(rush * 2 - 1),
+        b = point(rail, 0);
+      p.x += (b.x - p.x) * f;
+      p.y += (b.y - p.y) * f;
+      const origin = point(rail, 1);
+      line(g, origin.x, origin.y, p.x, p.y, color + "55", 42);
+      line(g, origin.x, origin.y, p.x, p.y, color, 12);
+      ring(g, p.x, p.y, 49, color);
+    }
     g.save();
     g.translate(p.x, p.y);
-    g.rotate(angle(lane));
+    g.rotate(angle(lane) + Math.max(0, rush) * 6.28);
     for (const j of [-1, 1]) line(g, 0, 14, j * 34, -12, "#8ffcf6", 14);
     oval(g, 0, -5, 11, 18, "#fbffff");
-    if (immune > 0 || shield) ring(g, 0, 0, 42, "#fff");
+    if (immune > 0 || shield) ring(g, 0, 0, vent ? 35 : 42, "#fff");
     g.restore();
     slab(g, 0, 149, 720, 51, "#141737", 12);
-    label(g, "✦  " + (spawn - bugs.length) + " / " + full, 182, 176);
+    label(g, "✦  " + kills + "   ◈ " + c.progress + " / " + c.goal, 182, 176);
     label(g, "✹ " + charges + "   ×" + chain, 540, 176);
   }
   onSurge(c, () => {
@@ -418,7 +520,10 @@ export function descent(c: GameCtx, radio = false) {
     act: burst,
     dir(d: string) {
       if (d === "up") burst();
-      if (d === "right" || d === "left") target = wrap(Math.round(lane) + (d === "right" ? 1 : -1));
+      if (d === "right" || d === "left") {
+        tapped = -1;
+        target = wrap(Math.round(lane) + (d === "right" ? 1 : -1));
+      }
     },
     down(p: Pt) {
       drag = p.y < 846;
