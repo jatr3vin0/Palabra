@@ -4220,12 +4220,14 @@ function settleCoins(s                                  ){
 }
 
 // Install on the final wallet (spreading equipment would discard accessors).
-function limitHearts(s                            ,emit                                ){
+function limitHearts(s                            ,emit                                ,remaining=Infinity){
  let hearts=Math.min(5,s.lives)
  Object.defineProperty(s,'lives',{enumerable:true,get:()=>hearts,set(value       ){
-  hearts=Math.max(0,Math.min(5,value))
-  if(value>5){
-   const gold=5*(value-5)
+  const next=Math.max(0,Math.min(5,value,hearts+remaining))
+  remaining-=Math.max(0,next-hearts)
+  hearts=next
+  if(value>hearts){
+   const gold=5*(value-hearts)
    s.coins+=gold
    emit('burst','♥ → +'+gold+' monedas')
   }
@@ -4242,9 +4244,9 @@ function awardHeartPrize(wallet            ,level       ,point       ,action    
  const claimed=wallet.heartPrizes??=new Set()
  if(claimed.has(key))return
  claimed.add(key)
- const full=wallet.lives>=5
+ const before=wallet.lives
  wallet.lives++
- if(full)return
+ if(wallet.lives===before)return
  announce('heartPrize',{level,point,action})
 }
 
@@ -4334,6 +4336,51 @@ function clipFor(bank                   ,line       ){
  if(hazard)return bank.get(voiceKey(hazard)) 
  const verb=/\b(salta|sube|baja|espera|avanza|gira|acción|agáchate|corre|explota|rescata|cambia|enciende|apaga)\b/i.exec(key)
  return verb?bank.get(voiceKey(verb[0]))||'':''
+}
+
+// The market and gatehouse teach through their own interactive scenery.
+function fieldMode(id       ){return id===2||id===4}
+
+function fieldCourse                       (source  ,random=Math.random)   {
+ if(!source||!fieldMode(source.id))return source
+ const copy    =structuredClone(source)
+ if(copy.id===2){
+  for(const room of copy.sections)for(const [,,,points] of room.words){
+   const right=points.find((p    )=>p[3]!=='wrong')
+   const wrong=points.find((p    )=>p[3]==='wrong')
+   if(random()<.5)for(const i of [0,1])[right[i],wrong[i]]=[wrong[i],right[i]]
+  }
+ }else{
+  for(const [,,,beats] of copy.words){
+   for(const goal of beats.filter((b    )=>b.move!=='miss')){
+    const lanes=[goal,...beats.filter((b    )=>b.move==='miss'&&b.z===goal.z)]
+    for(let i=lanes.length-1;i>0;i--){
+     const j=Math.floor(random()*(i+1))
+     ;[lanes[i].x,lanes[j].x]=[lanes[j].x,lanes[i].x]
+    }
+   }
+  }
+ }
+ return copy
+}
+
+const fieldMemory=new Set        ()
+function fieldLesson(game    ,say                    ){
+ const s=game.s
+ if(s.done||s.delay||s.lessonIndex===s.n)return false
+ s.lessonIndex=s.n
+ const [word,,,points]=game.task()
+ const key='camino.object.v1.'+word
+ if(fieldMemory.has(key)){say(word);return false}
+ try{if(localStorage.getItem(key)){say(word);return false}}catch{}
+ const choice=s.level===2?points.find((p    )=>p[3]!=='wrong')[2]:
+  points.find((b    )=>b.move!=='miss'&&points.some((p    )=>p.move==='miss'&&p.z===b.z)).art
+ s.sample=choice
+ s.sampleUntil=s.clock+1.15
+ say(word)
+ fieldMemory.add(key)
+ try{localStorage.setItem(key,'1')}catch{}
+ return false
 }
 
 
@@ -4644,10 +4691,10 @@ function run(course       ,seed       ,send      ,armor           ={}){
  const wet=course.id===1;
  const maze=course.id===4;
  const wall=course.id===11;
- const s={engaged:false,stopReason:'',echoes:[]          ,wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
+ const s={sample:"",sampleUntil:0,engaged:false,stopReason:'',echoes:[]          ,wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
   shards:0,deaths:0,done:false,carry:'',effect:'',fx:0,slow:0,mask:0,loft:0,hop:0,awarded:0,pickedCoins:0,secret:0,workshop:false,well:false,planks:0,
   recall:false,notice:'',note:0,reported:[]                    ,footprints:[]              };
- limitHearts(s,send)
+ limitHearts(s,send,course.id===4?2:Infinity)
  const raftX=(i       ,d       )=>Math.sin(s.clock*1.56+i+(i>=10&&i<15&&d>=3?Math.PI:0))*1.78;
  const petal=()=>.5+.5*Math.sin(s.clock*2+s.n);
  const rain=()=>.5+.5*Math.cos(s.clock*1.63);
@@ -4669,7 +4716,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
  function reveal(){report(null);send('speak',task()[1])}
  function flash(note       ){s.note=1.6;s.notice=note}
  function collect(n       ){
-  if(Math.floor((s.coins+n)/30)>Math.floor(s.coins/30)){const full=s.lives===5;s.lives++;if(!full)flash('30 monedas · Una vida más')}
+  if(Math.floor((s.coins+n)/30)>Math.floor(s.coins/30)){const before=s.lives;s.lives++;if(s.lives>before)flash('30 monedas · Una vida más')}
   s.coins+=n;send('coin')
  }
  function gem(){if(s.shards>=3){s.coins+=5;return}s.shards++;flash('Fragmento de luz  '+s.shards+' / 3');send('gem')}
@@ -4701,9 +4748,10 @@ function run(course       ,seed       ,send      ,armor           ={}){
  function submitDecoy(){
   const choice=answerDecoy()
   if(!choice)return false
+  if(maze&&s.engaged&&wrongChoice===choice)return true
   submitted=false
   wrongChoice=choice
-  if(maze&&s.n===6&&!s.phase)s.practice=true
+  if(maze&&!s.engaged&&s.n===6&&!s.phase)s.practice=true
   loseAnswer()
   return true
  }
@@ -4723,6 +4771,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
  }
  function loseAnswer(){
   report(false)
+  if(course.id===4)s.trace=6
   const ended=wrongAnswer(s,send,task()[0])
   if(!ended)send('speak',task()[2])
   return ended
@@ -4768,7 +4817,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
   if(s.mine&&b.move==='press'&&['#2','#5'].includes(b.art)){
    const paid=Math.min(Number(b.art.slice(1)),s.coins);s.coins-=paid;flash('Pago · −'+paid)
   }
-  s.phase++;s.fx=1.5;s.effect=b.after;send('effect',b.after);
+  s.phase++;if(course.id===4)s.trace=0;s.fx=1.5;s.effect=b.after;send('effect',b.after);
   switch(b.after){
    case 'rest':s.slow=2.4;break;
    case 'magnet':s.carry='magnet';break;
@@ -5074,7 +5123,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
     case 'boards':if(s.y>.5||!(s.slam||s.brake||!course.id&&hold))continue;send('wood');s.brake=0;s.v=9.3;s.jumps=1;collect(3);if(s.n===5){s.workshop=true;flash('¡Taller secreto!')}break;
     case 'chest':if(!s.brake&&s.y<=.25&&!hold){block(p.z,'Cofre · Pulsa Acción o salta');return}if(s.y>.25)continue;send('burst','¡Tesoro! +6 monedas');impression(s,s.n,p.x,p.z%28,p.art,'open');collect(6);flash('Tesoro · +6');break;
     case 'well':if(!s.brake||s.y>.45)continue;s.secret=s.z;s.well=true;s.z=0;resetBody();send('well');break;
-    case 'mana':if(s.lives<5)flash('Maná · Una vida más');s.lives++;send('gem');break;
+    case 'mana':{const before=s.lives++;if(s.lives>before)flash('Maná · Una vida más');send('gem');break}
     case 'bug':if(s.y>1.1)continue;if(s.v<0&&s.y>.18||s.slam){s.v=7.3;s.jumps=1;collect(3);send('pop')}else{if(!contact('Bicho · Salta',p.z))return;s.slow=.4;send('buzz')}break;
     case 'skylight':if(s.y>=.2)continue;if(!contact('Tragaluz · Salta',p.z))return;s.slow=.5;break;
     default:got=false;
@@ -5086,12 +5135,14 @@ function run(course       ,seed       ,send      ,armor           ={}){
   if(blockedBeat&&(blockedBeat!==b||Math.abs(blockedBeat.x-s.x)>1.2||d<blockedBeat.z-1.4))blockedBeat=undefined
   if(b&&d>=b.z-1.12&&d<=b.z+.65){
    const choice=answerDecoy()
-   if(choice&&(choice!==wrongChoice||attempt)){
+   // On the three-lane gate a correction can cross another instrument.
+   // Count the initial approach once, then allow steering to the indicated lane.
+   if(choice&&!(maze&&s.engaged&&wrongChoice&&s.trace)&&(choice!==wrongChoice||attempt)){
     wrongChoice=choice
-    if(maze&&s.n===6&&!s.phase)s.practice=true
+    if(maze&&!s.engaged&&s.n===6&&!s.phase)s.practice=true
     if(loseAnswer())return
     attempt=false
-   }else if(!choice)wrongChoice=undefined
+   }else if(!choice&&!(maze&&s.engaged&&s.trace))wrongChoice=undefined
   }else wrongChoice=undefined
 
   if(b&&b.z-d<6&&b.z-d>0&&s.phase>0&&(s       ).called!==b){
@@ -5109,6 +5160,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
     answerBlock(s.n*length+b.z,task()[0]+' · '+(gap<0?'← Izquierda':'Derecha →'));return
    }
    if(d>=b.z-.24&&b.move==='slam'&&(!s.slamTime||s.y>=.45)){
+    if(s.slamTime&&s.v<0){s.z=s.n*length+b.z-.26;return}
     answerBlock(s.n*length+b.z,s.y>.06?'Pulsa Acción al caer':'Salta y pulsa Acción');s.z+=.59;return
    }
    if(d>=b.z-.24&&(b.move==='shield'||b.move==='smash')&&!s.mask){fail('Obstáculo · Usa Acción',true);return}
@@ -5470,6 +5522,23 @@ function ink(c                         ){
  case 'feather':oval(0,-45,15,38,cream);line(wood,3,0,-62,-9,-9);break;
  case 'rock':poly('#4e4655',-39,-3,-36,-41,-13,-63,17,-60,35,-34,37,-2);poly('#877e89',-36,-41,-13,-63,17,-60,35,-34,-6,-24);break;
  case 'switch':case 'speaker':box(-28,-62,56,61,dark,7);if(k==='switch'){box(-14,-49,28,32,cream);box(-12,-44,24,11,red)}else{oval(0,-31,21,21,wood);oval(0,-31,12,12,dark)}break;
+ case 'lakePool':case 'reedPool':{
+  const reeds=k==='reedPool'
+  oval(0,-8,65,22,reeds?'#785633':'#d7b375')
+  oval(0,-13,62,19,reeds?'#61954b':'#249ce9')
+  if(reeds){
+   for(const x of [-40,-26,32,45]){
+    line('#325732',5,x,-15,x-6,-61)
+    box(x-11,-76,10,24,'#844421',5)
+   }
+   at(0,-12,.36,()=>draw('lily'))
+  }else{
+   for(const x of [-32,8])line(cream,4,x,-16,x+23,-16)
+   poly(cream,-4,-30,-4,-76,29,-30)
+   poly(wood,-26,-28,35,-28,21,-17,-15,-17)
+  }
+  break
+ }
  case 'lily':oval(0,0,69,16,leaf);at(0,-2,.43,()=>draw('flower'));break;
  case 'sunset':oval(0,-58,50,50,'#bf536f');oval(0,-39,32,32,gold);box(-47,-42,94,27,wood);line(red,5,-37,-35,37,-35);break;
  case 'hatch':case 'pad':box(-55,-12,110,15,dark);box(-45,-18,90,12,red);break;
@@ -5729,7 +5798,7 @@ const market         ={
  words:[
  ['agua','Llena el cubo de agua en la fuente y llévalo al pozo.','El aceite no apaga el fuego.',[[8,1.7,'fountain','fill'],[14,1.7,'oil','wrong'],[25,0,'well','use']]],
  ['fuego','Lleva el cubo hasta el fuego y vierte el agua.','Echa agua a las llamas. Puedes volver a la fuente.',[[40,1.4,'fire','pour'],[29,1.6,'ice','wrong']]],
- ['lago','Cruza el lago por las piedras. Toca la boya de la orilla.','El lago está entre los dos muelles. Vuelve a la piedra.',[[43,1.4,'dock','walk'],[50,1,'stone','land'],[56,1.8,'stone','land'],[64,1,'buoy','use']]],
+ ['lago','Cruza el lago por las piedras. Toca la boya de la orilla.','El lago está entre los dos muelles. Vuelve a la piedra.',[[43,1.4,'lakePool','use'],[39,1.4,'reedPool','wrong'],[50,1,'stone','land'],[56,1.8,'stone','land'],[64,1,'buoy','use']]],
  ['gato','Llama al gato con leche y rebota sobre su lomo.','Ese perro prefiere un hueso.',[[69,2.8,'milk','take'],[73,2.8,'dog','wrong'],[76,2.8,'cat','bounce'],[84,5,'fish','land']]],
  ['sal','Saca la sal de la bolsa y sazona la olla y recoge la sopa del mostrador.','El azúcar se guarda para el pastel.',[[91,0,'sugar','wrong'],[95,1.6,'salt','take'],[67,0,'pot','serve'],[100,0,'soup','take']]]
  ]},
@@ -5738,23 +5807,23 @@ const market         ={
  words:[
  ['piedra','Empuja la piedra hasta la placa de la panadería.','La pluma no pesa lo suficiente.',[[6,0,'feather','wrong'],[10,0,'rock','push',21]]],
  ['luz','Enciende la luz del sótano. Sube a la lámpara y cruza el desván.','El altavoz da sonido. Pulsa el interruptor.',[[29,1.6,'switch','light'],[32,1.6,'speaker','wrong'],[13,5,'lamp','land'],[46,6.4,'stairs','walk']]],
- ['pantano','Cruza el pantano sobre juncos y nenúfares.','El lodo te devuelve al horno.',[[54,1.6,'pine','walk'],[61,1,'lily','land'],[67,1.5,'lily','land'],[74,2,'leaves','walk']]],
+ ['pantano','Cruza el pantano sobre juncos y nenúfares.','El lodo te devuelve al horno.',[[54,1.6,'reedPool','use'],[49,1.6,'lakePool','wrong'],[61,1,'lily','land'],[67,1.5,'lily','land'],[74,2,'leaves','walk']]],
  ['buenas tardes','Di «buenas tardes» al panadero. Salta dos veces junto al panadero.','La luna ya es de noche. Busca la tarde.',[[79,2,'sunset','use'],[76,2,'wave','echo',2],[84,2,'moon','wrong']]],
- ['por favor','Pide el pan por favor. Espera y corre a la placa. Vuelve por el pan.','No lo arrebates. Espera junto al mostrador.',[[73,2,'apprentice','wait',1.15],[83,2,'pad','dash',3],[75,2,'bread','take']]]
+ ['por favor','Pide el pan por favor. Espera y corre a la placa. Vuelve por el pan.','No lo arrebates. Espera junto al mostrador.',[[73,2,'apprentice','wait',1.15],[78,2,'guard','wrong'],[83,2,'pad','dash',3],[75,2,'bread','take']]]
  ]},
  {name:'La balanza',width:87,spawn:[2,0],shelves:[[0,28,0],[19,33,3.7,1],[23,29,6,1],[25,40,8.3,1],[35,48,2],[51,63,1],[64,77,2.7,2],[79,85,4.2]],
  props:[[26,8.3,'shard'],[29,3.7,'crate'],[46,2,'chest'],[63,1,'sackMob'],[72,2.7,'pad']],
  words:[
  ['silla','Empuja la silla y la caja sobre las dos placas de la balanza. Sube a la trampilla.','La mesa no cabe. Busca la silla.',[[6,0,'table','wrong'],[10,0,'chair','push',19],[36,0,'crate','push',44],[25,3.7,'hatch','land']]],
- ['tienda','Entra en la tienda y compra una cesta por tres monedas. Recógela en el tejado.','La tienda tiene un toldo. Busca monedas en la calle.',[[31,3.7,'arch','wrong'],[41,2,'shop','buy',3],[32,8.3,'basket','land']]],
- ['saco','Salta sobre el saco que camina y lánzalo al blanco.','Cae sobre el saco y luego pulsa ↓ para lanzarlo.',[[54,1,'sack','catch'],[62,1,'target','throw']]],
- ['huevo','Lleva el huevo del nido a la sartén. Camina con cuidado.','Se rompió el huevo. Recoge otro en el nido.',[[69,2.7,'egg','take'],[76,2.7,'pan','fragile']]],
+ ['tienda','Entra en la tienda y compra una cesta por tres monedas. Recógela en el tejado.','La tienda tiene un toldo. Busca monedas en la calle.',[[37,2,'arch','wrong'],[41,2,'shop','buy',3],[32,8.3,'basket','land']]],
+ ['saco','Salta sobre el saco que camina y lánzalo al blanco.','Cae sobre el saco y luego pulsa ↓ para lanzarlo.',[[54,1,'sack','catch'],[58,1,'basket','wrong'],[62,1,'target','throw']]],
+ ['huevo','Lleva el huevo del nido a la sartén. Camina con cuidado.','Se rompió el huevo. Recoge otro en el nido.',[[69,2.7,'egg','take'],[73,2.7,'apple','wrong'],[76,2.7,'pan','fragile']]],
  ['trigo','Arranca el trigo y llévalo al molino.','Las hojas no sirven para hacer harina.',[[60,1,'leaves','wrong'],[52,1,'wheat','pull'],[8,0,'mill','serve']]]
  ]},
  {name:'El mercado del espejo',width:103,spawn:[3,0],shelves:[[4,13,1.3],[15,26,2.7],[29,36,1.5],[41,54,1.7],[49,62,4],[65,73,2],[77,88,3.7],[85,93,5.8],[95,103,1.8]],
  props:[[12,1.3,'crate'],[94,0,'ladder',5.8],[90,5.8,'shard'],[70,0,'ladder',2],[45,1.7,'chest']],
  words:[
- ['serpiente','Despierta a la serpiente y escapa hasta la maceta de rayas.','La serpiente te alcanzó. Salta las cajas.',[[7,1.3,'snake','chase'],[27,0,'pot','walk']]],
+ ['serpiente','Despierta a la serpiente y escapa hasta la maceta de rayas.','La serpiente te alcanzó. Salta las cajas.',[[7,1.3,'snake','chase'],[10,1.3,'rabbit','wrong'],[27,0,'pot','walk']]],
  ['este','Sal por el este. Usa el tubo para entrar en el espejo.','El oeste queda a la izquierda. Busca la E.',[[26,0,'west','wrong'],[30,1.5,'pipe','warp',98],[101,1.8,'east','use']]],
  ['naranja','Exprime una naranja y sirve el zumo.','La manzana es roja. Busca el cítrico.',[[83,3.7,'apple','wrong'],[79,3.7,'orange','take'],[66,2,'jug','serve']]],
  ['vaca','Trae hierba fresca a la vaca y recoge la leche.','El caballo no da la leche que buscamos.',[[59,4,'leaves','pull'],[51,4,'horse','wrong'],[43,1.7,'cow','serve'],[69,2,'milk','take']]],
@@ -5764,9 +5833,9 @@ const market         ={
  props:[[46,0,'ladder',3.1],[85,0,'ladder',3.5],[102,2,'jar'],[94,2,'arch'],[99,2,'arch'],[97,0,'ladder',2],[71,1.7,'crate']],
  words:[
  ['espada','Lleva la espada de madera al escudo de la feria.','La bufanda va al perchero.',[[8,1.8,'scarf','wrong'],[15,1.8,'relic','take'],[43,7.3,'crest','serve']]],
- ['el barro','Haz una vasija con el barro y sécala en el horno.','La arena se deshace. Recoge el barro húmedo.',[[29,0,'sand','wrong'],[10,0,'mud','pull'],[62,4.6,'fire','serve']]],
- ['la carga','Empuja la carga hasta el montacargas.','Esa maleta es del viajero.',[[57,3.1,'bag','wrong'],[66,1.7,'crate','push',74]]],
- ['la llave','Agarra la llave de flecha y abre el arco de la aldea.','La llave cuadrada no encaja.',[[78,3.5,'squareKey','wrong'],[49,3.1,'arrowKey','take'],[97,2,'lock','unlock']]]
+ ['el barro','Haz una vasija con el barro y sécala en el horno.','La arena se deshace. Recoge el barro húmedo.',[[16,0,'sand','wrong'],[10,0,'mud','pull'],[62,4.6,'fire','serve']]],
+ ['la carga','Empuja la carga hasta el montacargas.','Esa maleta es del viajero.',[[61,1.7,'bag','wrong'],[66,1.7,'crate','push',74]]],
+ ['la llave','Agarra la llave de flecha y abre el arco de la aldea.','La llave cuadrada no encaja.',[[54,3.1,'squareKey','wrong'],[49,3.1,'arrowKey','take'],[97,2,'lock','unlock']]]
  ]}
  ]};
 
@@ -5830,13 +5899,13 @@ words:[
 ['el viento','Salta donde ondean las cintas. Deja que el viento te lleve al balcón.','Las cintas quietas indican que no sopla el viento.',[hedge(10,1.6,'gust','jump','wind'),decoy(10,-1.6,'ice'),hedge(13,1,'balcony','jump','step'),hedge(21,-1,'flag')]],
 ['el escudo','Toma el escudo y protege a la oveja de las espinas.','El sombrero no cubre las espinas.',[hedge(9,-1.5,'crest','touch','aura'),decoy(9,1.5,'hat'),hedge(17,-.5,'thorn','shield','pop'),hedge(23,1,'sheep')]],
 ['el pastor','Imita los saltos del pastor para reunir el rebaño.','Salta junto al pastor y su cayado.',[hedge(9,1.6,'shepherd','jump','wave'),decoy(9,-1.6,'king'),hedge(16,-1.5,'sheep','jump','flock'),hedge(23,0,'pen','door','flock')]],
-['muchas gracias','Di «muchas gracias» al jardinero. Pisa la segunda placa antes de que suelte la suya.','Saluda bajando la cabeza y corre hasta la otra placa.',[hedge(9,0,'wave','press','dash'),hedge(19,2,'pad','dash','bell')]],
+['muchas gracias','Di «muchas gracias» al jardinero. Pisa la segunda placa antes de que suelte la suya.','Saluda bajando la cabeza y corre hasta la otra placa.',[hedge(9,-1.6,'wave','press','dash'),decoy(9,1.6,'guard'),hedge(19,2,'pad','dash','bell')]],
 ['la lámpara','Enciende la lámpara para ver los escalones y salta al mirador.','El sol ya se ha puesto. Busca la lámpara.',[hedge(8,-1.6,'darkLamp','press','torch'),decoy(8,1.6,'sunset'),hedge(17,0,'steps','jump','step'),hedge(23,1.6,'flag')]],
-['el violín','Entra por el violín y salta para tocar la nota alta. Arriesgas una vida.','Busca el violín a la derecha.',[hedge(13,1.9,'violin','door','aura'),decoy(13,-1.9,'drum'),decoy(13,0,'bell'),hedge(21,.6,'note','jump','song',.9)]],
+['el violín','Entra por el violín y salta para tocar la nota alta. Arriesgas una vida.','Busca el violín de cuerdas.',[hedge(13,1.9,'violin','door','aura'),decoy(13,-1.9,'drum'),decoy(13,0,'bell'),hedge(21,.6,'note','jump','song',.9)]],
 ['la nube','Sube a la nube blanca y abre la capa para flotar entre las nubes.','La nube gris trae lluvia. Salta sobre la blanca.',[hedge(8,-1.6,'cloud','jump','cape'),decoy(8,1.6,'storm'),hedge(13,0,'cloud','jump','glide'),hedge(17,1.6,'cloud','jump','glide')]],
 ['el vestido','Saca el vestido del tendedero y llévalo a la costurera antes de que llueva.','La bufanda se queda en la cuerda.',[hedge(8,1.7,'dress','jump','dress'),decoy(8,-1.7,'scarf'),hedge(16,-1.2,'storm','deliver','dry'),hedge(23,1,'neighbor','deliver','wave')]],
-['la araña','Despierta a la araña y escapa saltando las telarañas.','Te atrapó la red. Salta las dos telarañas.',[hedge(7,-1.5,'spider','touch','pursuit'),hedge(14,0,'web','jump'),hedge(22,1,'web','jump','free')]],
-['disculpe','Di «disculpe», inclínate y deja pasar al viajero por la derecha.','Inclínate con ↓ y pasa por la izquierda.',[hedge(9,1,'neighbor','press','bow'),hedge(18,-1.7,'tunnel','duck','bow'),decoy(18,1.7,'bag')]],
+['la araña','Despierta a la araña y escapa saltando las telarañas.','Te atrapó la red. Salta las dos telarañas.',[hedge(7,-1.5,'spider','touch','pursuit'),decoy(7,1.5,'bee'),hedge(14,0,'web','jump'),hedge(22,1,'web','jump','free')]],
+['disculpe','Di «disculpe», inclínate y deja pasar al viajero.','Inclínate con ↓ y pasa por el túnel.',[hedge(9,1,'neighbor','press','bow'),hedge(18,-1.7,'tunnel','duck','bow'),decoy(18,1.7,'bag')]],
 ['madre','Busca a la madre y guía a su hijo hasta ella por las dos placas.','El pastor busca sus ovejas. Reúne a la familia.',[hedge(8,-1.5,'child','touch','child'),hedge(15,0,'pad','press','dash'),hedge(23,1.6,'mother','dash','hug'),decoy(23,-1.6,'shepherd')]],
 ['el polvo','Recoge la escoba. Barre el polvo hacia la salida con dos golpes hacia abajo.','La pluma levanta más polvo. Usa la escoba.',[hedge(8,1.5,'broom','touch','broom'),decoy(8,-1.5,'feather'),hedge(15,-1,'dust','press','clear'),hedge(22,1.5,'dust','press','clear')]],
 ['la venda','Recoge la venda y mantén ↓ junto al viajero herido.','El papel se rompe. Busca una venda enrollada.',[hedge(8,-1.6,'bandage','touch','bandage'),decoy(8,1.6,'paper'),hedge(19,0,'injured','heal','cure')]],
@@ -5849,7 +5918,7 @@ words:[
 ['Dios','Entra en la capilla para dar gracias a Dios. Arrodíllate ante la luz.','Sigue la campana de la capilla.',[hedge(9,1.6,'chapel','door','torch'),decoy(9,-1.6,'castle'),hedge(19,0,'star','press','prayer')]],
 ['cielo','Eleva la cometa hacia el cielo. Planea sobre las dos estrellas.','El pozo baja a la tierra. Busca la cometa.',[hedge(8,-1.6,'kite','jump','cape'),decoy(8,1.6,'well'),hedge(12,0,'star','jump','glide',1),hedge(17,1.5,'star','jump','glide',1)]],
 ['película','Recoge el rollo de película y guía la luciérnaga hasta el proyector.','El libro no cabe en el proyector.',[hedge(9,1.6,'film','touch','film'),decoy(9,-1.6,'book'),hedge(16,0,'firefly','deliver','torch'),hedge(23,-1.6,'projector','deliver','show')]],
-['tinieblas','Disipa las tinieblas encendiendo las tres antorchas de la escalera.','La sombra vuelve. Baja la mano con ↓ para prender el fuego.',[hedge(8,-1.6,'darkLamp','press','torch'),hedge(15,1.6,'darkLamp','press','torch'),hedge(22,0,'darkLamp','press','torch')]],
+['tinieblas','Disipa las tinieblas encendiendo las tres antorchas de la escalera.','La sombra vuelve. Baja la mano con ↓ para prender el fuego.',[hedge(8,-1.6,'darkLamp','press','torch'),decoy(8,1.6,'lamp'),hedge(15,1.6,'darkLamp','press','torch'),hedge(22,0,'darkLamp','press','torch')]],
 ['llave','Toma la llave de flecha y salta a la cerradura alta de la Puerta Estrecha.','La llave cuadrada no gira en esta puerta.',[hedge(9,1.6,'arrowKey','touch','arrowKey'),decoy(9,-1.6,'squareKey'),hedge(22,0,'lock','jump','unlock',1)]]],
 extras:[[1,21,-1.1,'hidden'],[3,3,1.3,'chest'],[4,24,-2,'mana'],[5,4,0,'pulse'],[6,6,0,'pulse'],[7,21,0,'pulse'],[8,4,0,'pulse'],[9,5,0,'pulse'],[12,25,-2,'chest'],[15,24,2,'spring'],[16,3,-2,'spring'],[17,10,-1.2,'spring'],[17,14,1.55,'shard',1.8],[21,23,-2,'chest'],[23,25,-2,'stairGem'],[24,16,0,'pulse']]
 };
@@ -7234,21 +7303,21 @@ mensaje|Sella el mensaje, entrégalo al rey y cruza a pie la puerta de luz.|Llev
                                                                                        
 function platform(course         ,seed       ,send                               ,armor           ={}){
  const peak=course.id===14,climb=course.id===3||course.id===31||course.id===32||course.id===36||peak||course.id===15;
- const s={engaged:false,ghost:0,echoes:[]          ,level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map               (),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[]           ,lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
+ const s={sample:"",sampleUntil:0,engaged:false,ghost:0,echoes:[]          ,level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map               (),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[]           ,lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
   coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[]                    ,
   pushed:0,charge:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
   awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
- limitHearts(s,send)
+ limitHearts(s,send,course.id===2?2:Infinity)
  const shortcuts=[[24,0,1,49,0],[49,0,2,34,4],[34,4,4,24,0],[39,8,8,39,4],[24,4,16,57,0]];
  const zone=()=>course.sections[s.room],task=()=>zone().words[s.index];
  const goals=()=>task()[3].filter(p=>p[3]!=='wrong'&&p[3]!=='falseBlock'&&p[3]!=='other');
  const goal=()      =>{
-  const a=goals()[s.phase];if(task()[0]==='fuego'&&!s.carry)return [8,1.7,'fountain','refill'];
+  const a=goals()[s.phase];if(task()[0]==='fuego'&&!s.carry)return [zone().words[0][3][0][0],1.7,'fountain','refill'];
   if(a?.[3]==='exit'&&s.water)return [a[0],3,a[2],a[3]];
   if(a?.[3]==='choice'&&s.x<7)return [4,0,'chain','climb',4];
   if(a?.[3]==='winches'&&s.winch===1)return [a[4] ,4,a[2],a[3],a[0]];
   if(a?.[3]==='bird')return [a[0]+5*Math.sin(s.clock*2),a[1],a[2],a[3]];
-  return a?.[3]==='catch'?[a[0]+Math.sin(s.enemyTime*1.55)*1.8,...a.slice(1)]         :a
+  return a?.[3]==='catch'?[a[0]+Math.sin(s.enemyTime*1.55)*(course.id===2?.65:1.8),...a.slice(1)]         :a
  };
  const tray=(x       )=>Math.cos(s.clock*2.25+x*.24);
  const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
@@ -7289,7 +7358,7 @@ function platform(course         ,seed       ,send                              
  load();
  function flash(t       ){s.note=1.45;s.notice=t}
  function coin(n       ){
-  if(Math.floor(s.coins/30)<Math.floor((s.coins+n)/30)){const full=s.lives===5;s.lives++;if(!full)flash('Una vida más')}
+  if(Math.floor(s.coins/30)<Math.floor((s.coins+n)/30)){const before=s.lives;s.lives++;if(s.lives>before)flash('Una vida más')}
   s.coins+=n;send('coin')
  }
  const contactHits=new Set        ()
@@ -7303,6 +7372,7 @@ function platform(course         ,seed       ,send                              
  }
  function rejectAnswer(cue=''){
   report(false)
+  if(course.id===2)s.trace=6
   const ended=wrongAnswer(s,send,task()[0])
   if(!ended){
    flash(cue||task()[2].split('.')[0])
@@ -7325,13 +7395,13 @@ function platform(course         ,seed       ,send                              
   s.cart=s.pair=s.belt=s.dive=0;s.frozen=false;s.body=1;s.aid=true;if(!answer)report(false);send('bad');s.delay=s.engaged?0:1.25;send('speak',task()[2]);
   if(task()[0]==='silla')s.hatch=false;
   s.carry='';
-  if(task()[0]==='fuego'){position(8,1.7);s.checkpoint=[8,1.7]}
+  if(task()[0]==='fuego'){s.checkpoint=[zone().words[0][3][0][0],1.7]}
   s.pushed=s.charge=s.echo=s.race=0;s.phase=0;s.chaser=-1;s.projectile='';
   contactHits.clear();position(s.checkpoint[0],s.checkpoint[1])
  }
  function earn(){
   const point=goal();impression(s,s.room,point[0]+s.pushed,point[1],point[2],point[3]);
-  if(goal()[3]==='paint')s.paint.push(goal());s.fx=.44;send('good');if(goal()[3]==='throw')s.awning=true;s.phase++;s.pushed=s.hold=s.charge=0;
+  if(goal()[3]==='paint')s.paint.push(goal());s.fx=.44;send('good');if(goal()[3]==='throw')s.awning=true;s.phase++;if(course.id===2)s.trace=0;s.pushed=s.hold=s.charge=0;
   if(goal())return;if(s.inn)s.halt=2;if(s.cavern)s.stun=3;if(s.arbor)s.brace=true;
   pathHeartPrize(s,s.room,s.index,zone().words.length,task()[0],send)
   s.body=1;s.stroll=false;if(s.dust||s.forge||s.roots)s.clean=Math.max(s.clean,2.6);report(true);coin(s.edge?2:1);s.awarded++;s.phase=0;
@@ -7365,7 +7435,7 @@ function platform(course         ,seed       ,send                              
  function near(x       ,y       ,r=1.23){return Math.abs(s.x-x)<r&&Math.abs(s.y-y)<1.1}
  function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  function down(){
-  if(s.done||s.delay||s.ladder||s.boat)return;
+  if(s.done||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil)return;
   const [x,y,k,op,arg]=goal();
   if(op==='either'&&near(99,3)){s.carry='sunflower';earn();return}
   if(s.belt){if(Math.abs(s.belt-arg )<1.55){s.jam=true;s.belt=0;earn()}else{miss(false,s.belt<arg ?'Demasiado pronto':'Demasiado tarde',false,true)};return}
@@ -7377,6 +7447,7 @@ function platform(course         ,seed       ,send                              
    s.projectile=s.carry;s.throwX=s.x;s.throwY=s.y+1;s.carry='';return
   }
   if(!s.phase&&task()[3].some(([a,b,,move])=>['wrong','other'].includes(move)&&near(a,b)&&Math.hypot(a-s.x,b-s.y)<Math.hypot(x-s.x,y-s.y))){
+   selectedPush=-1
    rejectAnswer()
    return
   }
@@ -7385,6 +7456,7 @@ function platform(course         ,seed       ,send                              
     if(s.winch===3){s.steady=true;earn()}else flash('Otra palanca');return
   }
   if(near(x,y)){
+   if(course.id===2&&s.engaged&&!s.phase&&op==='push'){selectedPush=s.n;return}
    switch(op){
     case 'loop':s.loop=.01;s.buffer=0;return;
     case 'spell':s.letters+=k;flash(s.letters);if(s.letters===(s.prison?'SUR':'LUZ'))coin(9);break;
@@ -7512,6 +7584,7 @@ function platform(course         ,seed       ,send                              
  let lastContact='',announced='',hazardContact=''
  let solidProp                                         
  const solidActions=new Set(['fill','use','pour','take','serve','light','buy','open','unlock','latch','shutter','valve','drain','plant','mix','dig','link','free','stamp','pay','keyGate','stop','thaw','drink','climb','protect','refill','swap','power','dish','halt','healHeart','freeze','promise','giant','tiny'])
+ let wrongTime=0,selectedPush=-1
  function step(dt       ,axis       ,hold=false){
   if(s.done)return;s.clock+=dt;tickGear(s,dt);
   for(const k of ['ghost','halt','stroke','dive','wallTime','clean','wind','bow','returnLift','delay','buffer','coyote','fx','note','mirror','hold','stun']         )s[k]=Math.max(0,s[k]-dt);
@@ -7628,10 +7701,10 @@ function platform(course         ,seed       ,send                              
     if(result==='heart')send('impact',barrier)
    }
   }
-  if(solidActions.has(op)&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
+  if((course.id!==2||s.phase)&&solidActions.has(op)&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
    announced=contactKey;send('callout',task()[0]+' · Acción')
   }
-  if(!s.cart&&!s.travel&&!s.ghost&&s.ground&&Math.abs(s.y-y)<.7&&solidActions.has(op)&&
+  if((course.id!==2||s.phase)&&!s.cart&&!s.travel&&!s.ghost&&s.ground&&Math.abs(s.y-y)<.7&&solidActions.has(op)&&
      Math.abs(priorX-x)>=.559999&&Math.abs(s.x-x)<.56){
    s.x=x+Math.sign(priorX-x)*.56;s.vx=0
    if(lastContact!==contactKey){lastContact=contactKey;send('contact',task()[0]+' · Pulsa Acción')}
@@ -7677,7 +7750,17 @@ function platform(course         ,seed       ,send                              
     if(s.throwX>zone().width)s.projectile=''
    }
   }
-  if(op==='push'){
+  if(s.clock<s.sampleUntil)return
+  if(course.id===2&&!s.phase&&(op==='wait'||op==='catch')){
+   const other=task()[3].find(p=>p[3]==='wrong') ;
+   const onWrong=near(other[0],other[1])
+   if(!onWrong)wrongTime=0
+   else if(op==='wait'?Math.abs(s.vx)<.1:s.v<0&&s.y>y+.14&&Math.abs(s.x-other[0])<.75){
+    wrongTime+=dt
+    if(wrongTime>=(arg??0)&&wrongTime<10){wrongTime=10;rejectAnswer();return}
+   }
+  }
+  if(op==='push'&&(course.id!==2||!s.engaged||s.phase||selectedPush===s.n)){
    const bx=x+s.pushed,d=Math.sign(arg -x);
    if(Math.abs(s.y-y)<.75&&s.vx*d>0&&(s.x-bx)*d>=-.89&&(s.x-bx)*d<.25){
     s.pushed+=dt*s.vx*.65;s.x=x+s.pushed-.87*d;
@@ -7785,11 +7868,15 @@ function platform(course         ,seed       ,send                              
 
 function sideView(c                         ,g                            ,W       ,H       ){
  const {s,zone,task,goal,items}=g,{box,line,oval,draw,at,text,star,poly}=ink(c);
- const [goalX,goalY,,move]=goal()
+ let [goalX,goalY,,move]=goal()
+ if(s.level===2&&!s.phase&&!s.trace){
+  const other=task()[3].find(p=>p[3]==='wrong') ;
+  goalX=(goalX+other[0])/2;goalY=(goalY+other[1])/2
+ }
  const a=zone(),t=s.clock,baseSize=s.palace?Math.min(H/15,W/16):s.court?Math.min(H/20,W/16):s.climb?Math.min(H/12,W/15):Math.min(H/12,W/12)
  // A throw can start ten units from the receiver. Keep both ends on screen.
  const throwing=move==='throw'||move==='toss'
- const size=throwing?Math.min(baseSize,W/16):baseSize,v=W/size;
+ const size=throwing||s.level===2&&!s.phase?Math.min(baseSize,W/16):baseSize,v=W/size;
  // Favor the direction of the objective, including throws and backtracking.
  const anchor=s.belt||s.x
  const riding=s.cart&&move==='railRun'
@@ -8456,7 +8543,8 @@ function sideView(c                         ,g                            ,W    
  const alternatives=task()[3].filter(([,,,m])=>((m==='other'||m==='wrong')&&!s.phase)||m==='falseBlock'&&op==='bump'&&art!=='brick')
  ;(s       ).origin={u:X(s.x)/W,v:Y(s.y+.9)/H}
  if(s.engaged)(s       ).marker={x:X(gx),y:Y(ty)}
- for(const [x,y,k,m] of [...alternatives,goal()]){
+ if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
+ else for(const [x,y,k,m] of [...alternatives,goal()]){
   if(s.garden&&s.loop&&m==='loop')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;
   oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
@@ -9009,7 +9097,8 @@ function vista(c                         ,g                       ,W       ,H   
  const current=goal();
  if(s.engaged)(s       ).marker=current?project(current.x,current.height||0,current.z+s.n*length-z):null
  for(const e of s.echoes){const age=t-e.time,d=e.room*28+e.y-z;if(age<3&&d> -1.6)place(e.x,0,d,1,()=>response(c,e,age))}
- for(const b of task()[3]){
+ if(t<s.sampleUntil)place(0,.65,3,1.25,()=>draw(s.sample,t))
+ else for(const b of task()[3]){
   const d=s.n*length+b.z-z;
   if((!current||b.z<current.z)&&(!['house','castle','gate','city','linen','wave','neighbor','tree','bridge','redDye','blueDye'].includes(b.art)||d< -1.8))continue
   const active=b.z===current?.z&&b===current;
@@ -17959,7 +18048,7 @@ function village(main    ,emit                        ,finish         ){
   else s.onRoof=false
   if(!s.y)s.v=0
   if(s.cellar){if(near(13+Math.sin(s.t*3),.4)&&s.y<.6)hit();return}
-  if(s.mirror){for(let j=0;j<3;j++)if(near(13+j,.52)&&!(s.mirrorCoins&1<<j)){s.mirrorCoins|=1<<j;s.gold++;note('Espejo +1')}if(near(11)&&!s.secret){s.secret=true;main.lives++;s.gold+=6;note('Vida +1')}return}
+  if(s.mirror){for(let j=0;j<3;j++)if(near(13+j,.52)&&!(s.mirrorCoins&1<<j)){s.mirrorCoins|=1<<j;s.gold++;note('Espejo +1')}if(near(11)&&!s.secret){s.secret=true;const before=main.lives++;s.gold+=6;note(main.lives>before?'Vida +1':'Espejo +6')}return}
   if(s.shot){
    s.sx+=dt*s.dx*11
    if(s.shot==='pot'&&s.sx>5.7&&!s.gate){
@@ -19347,6 +19436,7 @@ function pathCall(g    ,side        ,id       ){
  const b=g.goal(),s=g.s
  if(!s.trace&&b&&g.task()[3].some((p    )=>side?(!s.phase&&['other','wrong'].includes(p[3])||p[3]==='falseBlock'&&b[3]==='bump'):p.move==='miss'&&p.z===b.z)){
   const move=side?b[3]:b.move
+  if(id===2&&['wait','push','catch'].includes(move))return g.task()[0]+' · '+(move==='wait'?'Espera':move==='push'?'Acción y empuja':'Salta encima')
   if(s.cart&&side&&s.rails?.some((x       )=>x>s.x&&x-s.x<3.6))return '¡Salta la barrera!'
   if(move==='green'||move==='traffic')return s.clock%4<2.45?'Pasa':'Espera'
   if(move==='clock')return s.clock%2<=1?'¡Ahora! · Acción':'Espera la señal'
@@ -19582,6 +19672,7 @@ function drawContact(c                         ,b      ,t       ,w       ,h     
 
 
 
+
                                             
 
 
@@ -19643,7 +19734,7 @@ const workshop=course===interpreter&&selected.has('taller');
 const count=workshop?5:sideMode?(course                 ).sections.flatMap(a=>a.words).length:(course               ).words.length;
 let kit           ={};
 const seed=Number(selected.get('semilla'))||1;
-function newGame(){return sideMode?platform(workshop?{...interpreter,sections:[interpreter.sections[4]]}:course                 ,seed,emit,kit):run(course               ,seed,emit,kit)}
+function newGame(replay=false){const layout=replay?course:fieldCourse(course);return sideMode?platform(workshop?{...interpreter,sections:[interpreter.sections[4]]}:layout                 ,seed,emit,kit):run(layout               ,seed,emit,kit)}
 
 
 const el=(id       )=>document.getElementById(id) ;
@@ -19790,7 +19881,7 @@ function narrate(es       ){
   if(!kit.exam&&!travelled.has(game.s)&&(selected.has('reto')||game.task()[0]===journeyGuide[course.id][0]&&!dyePractice))return
   spokenAt=race?.s.time||0
   priorityUntil=performance.now()+2300
-  speak(targetVoice(),true,2)
+  if(!fieldMode(course.id)||game.s.lessonIndex===game.s.n)speak(targetVoice(),true,2)
   return
  }
  if(bonus&&/^(uno|dos|tres)( ·.*)?$|^¡Furia!|^¡Dardo!|^¡Ahora!|^¡Orden!|^Mano (izquierda|derecha)|^¡(Libros|Balanza|Suelo)!/.test(es)){speak(es.split(/[.!] /)[0].slice(0,35),false);return}
@@ -19986,7 +20077,7 @@ function startRace(){
  if(owner===game)return
  clearBursts();priorityUntil=0;lastStagePromptAt=-1e5;lastCallAt=-1e5;lastCall='';owner=game;atWord=0;spokenAt=-100;expandedUntil=0;game.s.seals=0;observedMoney=balance();game.s.observing=viewing
  const eligible=!workshop&&!kit.exam&&!dyePractice&&!selected.has('carrera')
- game.s.engaged=eligible&&!viewing&&!reviewRun
+ game.s.engaged=fieldMode(course.id)?!viewing:eligible&&!viewing&&!reviewRun
  race=eligible?trailRace(course.id,count,game.s.engaged?storeA:undefined,who,nextMix,sound):undefined
  nextMix=false
 }
@@ -20160,7 +20251,7 @@ if(dashboard){
  if(selected.has('bot'))queueMicrotask(()=>el('bot').click())
 }
 function watchNew(){
- bonus=null;const savedKit=kit;kit={};game=newGame();kit=savedKit
+ bonus=null;const savedKit=kit;kit={};game=newGame(true);kit=savedKit
  trace=JSON.parse(el('journeyReplay').textContent )[course.id];cursor=0
  viewing=playingNew=reviewRun=true
  el('start').click();enterRoad()
@@ -20400,6 +20491,10 @@ function setCaption(id       ,value       ){
 let studying                                         ,studyOwner    
 function studyingWord(){
  if(!active||viewing||bonus||game.s.done)return false
+ if(fieldMode(course.id)){
+  if(!travelled.has(game.s)&&!kit.exam&&game.task()[0]===journeyGuide[course.id][0])return false
+  return fieldLesson(game,word=>speak(word,false,3))
+ }
  if(studyOwner!==game){
   studying?.hide();studyOwner=game
   const model=recognition(game,studyDeck(course,meanings),emit)

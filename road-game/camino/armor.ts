@@ -73,12 +73,14 @@ export function settleCoins(s:Gear&{coins:number,spent?:number}){
 }
 
 // Install on the final wallet (spreading equipment would discard accessors).
-export function limitHearts(s:{lives:number,coins:number},emit:(event:string,value?:any)=>void){
+export function limitHearts(s:{lives:number,coins:number},emit:(event:string,value?:any)=>void,remaining=Infinity){
  let hearts=Math.min(5,s.lives)
  Object.defineProperty(s,'lives',{enumerable:true,get:()=>hearts,set(value:number){
-  hearts=Math.max(0,Math.min(5,value))
-  if(value>5){
-   const gold=5*(value-5)
+  const next=Math.max(0,Math.min(5,value,hearts+remaining))
+  remaining-=Math.max(0,next-hearts)
+  hearts=next
+  if(value>hearts){
+   const gold=5*(value-hearts)
    s.coins+=gold
    emit('burst','♥ → +'+gold+' monedas')
   }

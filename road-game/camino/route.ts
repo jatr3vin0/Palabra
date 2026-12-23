@@ -19,10 +19,10 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  const wet=course.id===1;
  const maze=course.id===4;
  const wall=course.id===11;
- const s={engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
+ const s={sample:"",sampleUntil:0,engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
   shards:0,deaths:0,done:false,carry:'',effect:'',fx:0,slow:0,mask:0,loft:0,hop:0,awarded:0,pickedCoins:0,secret:0,workshop:false,well:false,planks:0,
   recall:false,notice:'',note:0,reported:[] as (boolean|null)[],footprints:[] as number[][]};
- limitHearts(s,send)
+ limitHearts(s,send,course.id===4?2:Infinity)
  const raftX=(i:number,d:number)=>Math.sin(s.clock*1.56+i+(i>=10&&i<15&&d>=3?Math.PI:0))*1.78;
  const petal=()=>.5+.5*Math.sin(s.clock*2+s.n);
  const rain=()=>.5+.5*Math.cos(s.clock*1.63);
@@ -44,7 +44,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  function reveal(){report(null);send('speak',task()[1])}
  function flash(note:string){s.note=1.6;s.notice=note}
  function collect(n:number){
-  if(Math.floor((s.coins+n)/30)>Math.floor(s.coins/30)){const full=s.lives===5;s.lives++;if(!full)flash('30 monedas · Una vida más')}
+  if(Math.floor((s.coins+n)/30)>Math.floor(s.coins/30)){const before=s.lives;s.lives++;if(s.lives>before)flash('30 monedas · Una vida más')}
   s.coins+=n;send('coin')
  }
  function gem(){if(s.shards>=3){s.coins+=5;return}s.shards++;flash('Fragmento de luz  '+s.shards+' / 3');send('gem')}
@@ -76,9 +76,10 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  function submitDecoy(){
   const choice=answerDecoy()
   if(!choice)return false
+  if(maze&&s.engaged&&wrongChoice===choice)return true
   submitted=false
   wrongChoice=choice
-  if(maze&&s.n===6&&!s.phase)s.practice=true
+  if(maze&&!s.engaged&&s.n===6&&!s.phase)s.practice=true
   loseAnswer()
   return true
  }
@@ -98,6 +99,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  }
  function loseAnswer(){
   report(false)
+  if(course.id===4)s.trace=6
   const ended=wrongAnswer(s,send,task()[0])
   if(!ended)send('speak',task()[2])
   return ended
@@ -143,7 +145,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   if(s.mine&&b.move==='press'&&['#2','#5'].includes(b.art)){
    const paid=Math.min(Number(b.art.slice(1)),s.coins);s.coins-=paid;flash('Pago · −'+paid)
   }
-  s.phase++;s.fx=1.5;s.effect=b.after;send('effect',b.after);
+  s.phase++;if(course.id===4)s.trace=0;s.fx=1.5;s.effect=b.after;send('effect',b.after);
   switch(b.after){
    case 'rest':s.slow=2.4;break;
    case 'magnet':s.carry='magnet';break;
@@ -449,7 +451,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
     case 'boards':if(s.y>.5||!(s.slam||s.brake||!course.id&&hold))continue;send('wood');s.brake=0;s.v=9.3;s.jumps=1;collect(3);if(s.n===5){s.workshop=true;flash('¡Taller secreto!')}break;
     case 'chest':if(!s.brake&&s.y<=.25&&!hold){block(p.z,'Cofre · Pulsa Acción o salta');return}if(s.y>.25)continue;send('burst','¡Tesoro! +6 monedas');impression(s,s.n,p.x,p.z%28,p.art,'open');collect(6);flash('Tesoro · +6');break;
     case 'well':if(!s.brake||s.y>.45)continue;s.secret=s.z;s.well=true;s.z=0;resetBody();send('well');break;
-    case 'mana':if(s.lives<5)flash('Maná · Una vida más');s.lives++;send('gem');break;
+    case 'mana':{const before=s.lives++;if(s.lives>before)flash('Maná · Una vida más');send('gem');break}
     case 'bug':if(s.y>1.1)continue;if(s.v<0&&s.y>.18||s.slam){s.v=7.3;s.jumps=1;collect(3);send('pop')}else{if(!contact('Bicho · Salta',p.z))return;s.slow=.4;send('buzz')}break;
     case 'skylight':if(s.y>=.2)continue;if(!contact('Tragaluz · Salta',p.z))return;s.slow=.5;break;
     default:got=false;
@@ -461,12 +463,14 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   if(blockedBeat&&(blockedBeat!==b||Math.abs(blockedBeat.x-s.x)>1.2||d<blockedBeat.z-1.4))blockedBeat=undefined
   if(b&&d>=b.z-1.12&&d<=b.z+.65){
    const choice=answerDecoy()
-   if(choice&&(choice!==wrongChoice||attempt)){
+   // On the three-lane gate a correction can cross another instrument.
+   // Count the initial approach once, then allow steering to the indicated lane.
+   if(choice&&!(maze&&s.engaged&&wrongChoice&&s.trace)&&(choice!==wrongChoice||attempt)){
     wrongChoice=choice
-    if(maze&&s.n===6&&!s.phase)s.practice=true
+    if(maze&&!s.engaged&&s.n===6&&!s.phase)s.practice=true
     if(loseAnswer())return
     attempt=false
-   }else if(!choice)wrongChoice=undefined
+   }else if(!choice&&!(maze&&s.engaged&&s.trace))wrongChoice=undefined
   }else wrongChoice=undefined
 
   if(b&&b.z-d<6&&b.z-d>0&&s.phase>0&&(s as any).called!==b){
@@ -484,6 +488,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
     answerBlock(s.n*length+b.z,task()[0]+' · '+(gap<0?'← Izquierda':'Derecha →'));return
    }
    if(d>=b.z-.24&&b.move==='slam'&&(!s.slamTime||s.y>=.45)){
+    if(s.slamTime&&s.v<0){s.z=s.n*length+b.z-.26;return}
     answerBlock(s.n*length+b.z,s.y>.06?'Pulsa Acción al caer':'Salta y pulsa Acción');s.z+=.59;return
    }
    if(d>=b.z-.24&&(b.move==='shield'||b.move==='smash')&&!s.mask){fail('Obstáculo · Usa Acción',true);return}

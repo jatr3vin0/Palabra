@@ -1,4 +1,6 @@
+import {pathCall} from './feedback.ts'
 import {actionClip,clipFor,voiceBank} from './speech.ts'
+import {fieldMode,fieldCourse,fieldLesson} from './field.ts'
 import {studyScreen,recognition,studyDeck} from './recognition.ts'
 declare const HOST_GLOSS:Record<string,string>
 import {stages,journeyGuide} from './stages.ts'
@@ -37,7 +39,7 @@ export interface RoadGame {
 
 declare function preparePilgrim():Promise<void>
 export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r:RoadResult)=>void):RoadGame {
- const course=entries[cfg.stretch];
+ const course=fieldCourse(entries[cfg.stretch]);
  if(!course)throw new RangeError('stretch');
  const side=!('words' in course);
  const tasks='words' in course?course.words:course.sections.flatMap(z=>z.words);
@@ -51,7 +53,11 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const s=game.s;s.hero=cfg.hero;
  const bank=voiceBank(entries)
  const say=(line:string)=>{const clip=clipFor(bank,line);if(clip)host.speak(clip)}
- const study=studyScreen(recognition(game,studyDeck(course,HOST_GLOSS),notify),say,()=>{clear();acc=0},()=>{if(!s.done){say(game.task()[0]);say(actionClip(game.task()))}})
+ if(fieldMode(course.id))s.engaged=true
+ const study=fieldMode(course.id)?{open:false,hide(){},blocking(){
+  if(!seenStage&&game.task()[0]===journeyGuide[course.id][0])return false
+  return fieldLesson(game,say)
+ }}:studyScreen(recognition(game,studyDeck(course,HOST_GLOSS),notify),say,()=>{clear();acc=0},()=>{if(!s.done){say(game.task()[0]);say(actionClip(game.task()))}})
  if(course.id>=1&&cfg.hero.gender==='boy'&&typeof preparePilgrim==='function')void preparePilgrim().catch(()=>{});
  const signals:Record<string,SfxName>={pitch:'tick',bell:'good',bad:'bad',jump:'jump',win:'win',good:'good',coin:'tick',gem:'flip',wood:'pop',buzz:'bad',pop:'pop',water:'pop'};
  function stars(){return s.shards===3&&s.deaths<=1?3:s.pickedCoins>=.7*game.total?2:1}
@@ -73,7 +79,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(id!==undefined)host.report(id,value);
    if(value===true)pending.get(es)?.shift()
   }
-  if(kind==='speak')say(extra?data:game.task()[0]);
+  if(kind==='speak'&&(!fieldMode(course.id)||extra||data!==game.task()[1]))say(extra?data:game.task()[0]);
   if(signals[kind])host.sfx(signals[kind]);
   if(kind==='win'||kind==='lose'){
    const win=kind==='win';pause();
@@ -141,7 +147,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!running)return;
   if(!seenStage&&game.task()[0]===journeyGuide[course.id][0]&&!s.delay&&!extra){
    clear();seenStage=true
-   extra=stages[course.id](s,notify,()=>{extra=null;clear();say(game.task()[0])})
+   extra=stages[course.id](s,notify,()=>{extra=null;clear();if(!fieldMode(course.id))say(game.task()[0])})
   }
   context.save();context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);
   const sceneHeight=dock?715:825
@@ -149,7 +155,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   box(10,10,700,120,'#142f36ed',18);text(extra?('k' in extra?extra.trail.name:course.name):game.task()[0],320,43,25,'#ffdf81');
   if(!extra&&s.hints)text('Pista '+s.hints,647,40,19);
   let line='',y=73;context.font='800 19px system-ui';
-  for(const word of (extra?.tip||actionClip(game.task())).split(' ')){
+  for(const word of (extra?.tip||(fieldMode(course.id)?pathCall(game,side,course.id):actionClip(game.task()))).split(' ')){
    if(context.measureText(line+word).width>658){text(line,360,y,19);line='';y+=23}
    line+=word+' '
   }
@@ -169,7 +175,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!dock&&available()){box(13,739,160,73,'#142f36ef',16);text(extra?'Regresar':'Secreto',93,783,24)}
   context.restore();frame=requestAnimationFrame(tick)
  }
- return {input,pause,resume,start(){if(dead||started)return;started=true;resume();game.reveal()},
+ return {input,pause,resume,start(){if(dead||started)return;started=true;resume();game.reveal();if(fieldMode(course.id))study.blocking()},
   destroy(){if(dead)return;pause();dead=true;abort.abort();canvas.style.touchAction=oldStyle},
   setScale(value){if(value>0)scale=value;clear()},
   state:()=>({lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards})}

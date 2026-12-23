@@ -1,3 +1,4 @@
+import {fieldTrials} from './field-test.mjs'
 // Run from camino. Both policies receive the identical recorded movement stream.
 // A blind player can use correction feedback, but has no dictionary.
 import {readFileSync} from 'node:fs'
@@ -17,6 +18,7 @@ let failures=0
 for(const a of entries){
  try{
  if(process.argv[2]&&a.id+1!==+process.argv[2])continue
+ if(a.id===2||a.id===4){fieldTrials(a);continue}
  const deck=studyDeck(a,gloss),dictionary=new Map()
  for(const w of deck){
   assert(w.en&&w.pictures.length===3&&new Set(w.pictures).size===3&&w.pictures.every(Boolean),w.es)

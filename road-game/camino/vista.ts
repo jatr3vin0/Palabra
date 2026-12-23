@@ -452,7 +452,8 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  const current=goal();
  if(s.engaged)(s as any).marker=current?project(current.x,current.height||0,current.z+s.n*length-z):null
  for(const e of s.echoes){const age=t-e.time,d=e.room*28+e.y-z;if(age<3&&d> -1.6)place(e.x,0,d,1,()=>response(c,e,age))}
- for(const b of task()[3]){
+ if(t<s.sampleUntil)place(0,.65,3,1.25,()=>draw(s.sample,t))
+ else for(const b of task()[3]){
   const d=s.n*length+b.z-z;
   if((!current||b.z<current.z)&&(!['house','castle','gate','city','linen','wave','neighbor','tree','bridge','redDye','blueDye'].includes(b.art)||d< -1.8))continue
   const active=b.z===current?.z&&b===current;

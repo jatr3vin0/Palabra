@@ -8,9 +8,9 @@ export function awardHeartPrize(wallet:PrizeWallet,level:string,point:number,act
  const claimed=wallet.heartPrizes??=new Set()
  if(claimed.has(key))return
  claimed.add(key)
- const full=wallet.lives>=5
+ const before=wallet.lives
  wallet.lives++
- if(full)return
+ if(wallet.lives===before)return
  announce('heartPrize',{level,point,action})
 }
 

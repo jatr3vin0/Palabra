@@ -108,7 +108,7 @@ export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
   else s.onRoof=false
   if(!s.y)s.v=0
   if(s.cellar){if(near(13+Math.sin(s.t*3),.4)&&s.y<.6)hit();return}
-  if(s.mirror){for(let j=0;j<3;j++)if(near(13+j,.52)&&!(s.mirrorCoins&1<<j)){s.mirrorCoins|=1<<j;s.gold++;note('Espejo +1')}if(near(11)&&!s.secret){s.secret=true;main.lives++;s.gold+=6;note('Vida +1')}return}
+  if(s.mirror){for(let j=0;j<3;j++)if(near(13+j,.52)&&!(s.mirrorCoins&1<<j)){s.mirrorCoins|=1<<j;s.gold++;note('Espejo +1')}if(near(11)&&!s.secret){s.secret=true;const before=main.lives++;s.gold+=6;note(main.lives>before?'Vida +1':'Espejo +6')}return}
   if(s.shot){
    s.sx+=dt*s.dx*11
    if(s.shot==='pot'&&s.sx>5.7&&!s.gate){

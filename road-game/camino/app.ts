@@ -1,4 +1,5 @@
 import {actionClip,clipFor,voiceBank} from './speech.ts'
+import {fieldMode,fieldCourse,fieldLesson} from './field.ts'
 import {studyScreen,recognition,studyDeck} from './recognition.ts'
 import {burst,clearBursts,paintBursts,pathCall,shortStage} from './feedback.ts'
 declare function costume(...args:any[]):void
@@ -61,7 +62,7 @@ const workshop=course===interpreter&&selected.has('taller');
 const count=workshop?5:sideMode?(course as typeof market).sections.flatMap(a=>a.words).length:(course as typeof yard).words.length;
 let kit:ArmorInput={};
 const seed=Number(selected.get('semilla'))||1;
-function newGame(){return sideMode?platform(workshop?{...interpreter,sections:[interpreter.sections[4]]}:course as typeof market,seed,emit,kit):run(course as typeof yard,seed,emit,kit)}
+function newGame(replay=false){const layout=replay?course:fieldCourse(course);return sideMode?platform(workshop?{...interpreter,sections:[interpreter.sections[4]]}:layout as typeof market,seed,emit,kit):run(layout as typeof yard,seed,emit,kit)}
 import {vista} from './vista.ts';
 import {run,clamp,length} from './route.ts';
 const el=(id:string)=>document.getElementById(id)!;
@@ -208,7 +209,7 @@ function narrate(es:string){
   if(!kit.exam&&!travelled.has(game.s)&&(selected.has('reto')||game.task()[0]===journeyGuide[course.id][0]&&!dyePractice))return
   spokenAt=race?.s.time||0
   priorityUntil=performance.now()+2300
-  speak(targetVoice(),true,2)
+  if(!fieldMode(course.id)||game.s.lessonIndex===game.s.n)speak(targetVoice(),true,2)
   return
  }
  if(bonus&&/^(uno|dos|tres)( ·.*)?$|^¡Furia!|^¡Dardo!|^¡Ahora!|^¡Orden!|^Mano (izquierda|derecha)|^¡(Libros|Balanza|Suelo)!/.test(es)){speak(es.split(/[.!] /)[0].slice(0,35),false);return}
@@ -404,7 +405,7 @@ function startRace(){
  if(owner===game)return
  clearBursts();priorityUntil=0;lastStagePromptAt=-1e5;lastCallAt=-1e5;lastCall='';owner=game;atWord=0;spokenAt=-100;expandedUntil=0;game.s.seals=0;observedMoney=balance();game.s.observing=viewing
  const eligible=!workshop&&!kit.exam&&!dyePractice&&!selected.has('carrera')
- game.s.engaged=eligible&&!viewing&&!reviewRun
+ game.s.engaged=fieldMode(course.id)?!viewing:eligible&&!viewing&&!reviewRun
  race=eligible?trailRace(course.id,count,game.s.engaged?storeA:undefined,who,nextMix,sound):undefined
  nextMix=false
 }
@@ -578,7 +579,7 @@ if(dashboard){
  if(selected.has('bot'))queueMicrotask(()=>el('bot').click())
 }
 function watchNew(){
- bonus=null;const savedKit=kit;kit={};game=newGame();kit=savedKit
+ bonus=null;const savedKit=kit;kit={};game=newGame(true);kit=savedKit
  trace=JSON.parse(el('journeyReplay').textContent!)[course.id];cursor=0
  viewing=playingNew=reviewRun=true
  el('start').click();enterRoad()
@@ -818,6 +819,10 @@ function setCaption(id:string,value:string){
 let studying:ReturnType<typeof studyScreen>|undefined,studyOwner:any
 function studyingWord(){
  if(!active||viewing||bonus||game.s.done)return false
+ if(fieldMode(course.id)){
+  if(!travelled.has(game.s)&&!kit.exam&&game.task()[0]===journeyGuide[course.id][0])return false
+  return fieldLesson(game,word=>speak(word,false,3))
+ }
  if(studyOwner!==game){
   studying?.hide();studyOwner=game
   const model=recognition(game,studyDeck(course,meanings),emit)
