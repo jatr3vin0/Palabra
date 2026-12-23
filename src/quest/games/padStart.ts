@@ -34,6 +34,8 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
       color:white;background:#223953ab;border:2px solid #b6eaff94;font:bold 30px system-ui;
       box-shadow:inset 0 -5px 0 #00122455; -webkit-tap-highlight-color:transparent}
     #arcade-controls button[data-held]{background:#18b69cde;transform:scale(.91);border-color:white}
+    #arcade-controls button[data-ready]{background:#ffc93c;color:#14213d;border-color:#fff;animation:arcade-ready .7s infinite alternate}
+    @keyframes arcade-ready{to{transform:scale(1.12)}}
     body:has(#arcade-controls) #pal-power{top:auto;right:50%;transform:translateX(50%);bottom:max(10px,env(safe-area-inset-bottom));min-width:56px;height:56px;font-size:24px;animation:none}
     body:has(#arcade-controls[data-game=simon]) #pal-power{right:max(10px,env(safe-area-inset-right));transform:none}
   `;
@@ -108,7 +110,7 @@ function demo(g: G, id: Pilot, elapsed: number, preview?: Preview) {
   g.font = "bold 52px system-ui";
   g.fillStyle = "#f9dd83";
   g.fillText(
-    id === "simon" ? "🔊   ①  ②" : id === "invasores" || id === "zona" ? "🔊   ↓   ⚡" : "↑     ↓     ↔",
+    id === "simon" ? "🔊   ①  ②" : id === "zona" ? "🔊   ↔   ◎" : id === "invasores" ? "🔊   ↓   ⚡" : "↑     ↓     ↔",
     360,
     363,
   );
