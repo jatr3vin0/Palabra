@@ -309,3 +309,8 @@ All 306 audited lines regenerated (strict per-word check, PRON/ké hints, lone-w
 ### §9o Owner play-test of the 3-game pilot (games-final) and engine changes
 Owner feedback: Invasores repeated one word over and over; Simón's purpose was unclear (tune or word?); too much writing, wants pictures at the beginning; touch buttons must sit like a real game (left+right together under the left thumb, up+down or actions together under the right thumb).
 Engine: (1) the last 4 targets rest before being asked again; (2) `plan()` leftovers take the longest-unasked word instead of the weakest (60 questions, 129 known words, 30% misses: most-repeated word 12× → 5×; due missed words still come first; all sims pass); (3) on route stops 0–5 pictured words are answered with pictures (80% sound→picture once well known, otherwise always), never English text; (4) the meaning is shown only at a word's first, unscored meeting.
+
+### §9p Voice complete + 28 games rebuilt (2026-12-23)
+All 9,191 lines the games can say are recorded in the narrator voice; `voice-check.py --strict` (which now compares with every game line) passes, 9,850 clips. Work is on branch
+`voice-final` (games-final + the recordings): **Codex must merge it into `games-final`**. Checker fixes in `f5_clips.py`: big numbers written as digits, and the same word with a capital letter.
+Codex has rebuilt 28 of 55 games (see `docs/GAMES-PROGRESS.md` on games-final). My check of those 28: phone 56/56 (levels 1 and 10), real taps 28/28, screenshots viewed. Fun: owner to judge.
