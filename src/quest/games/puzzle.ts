@@ -512,7 +512,29 @@ function stamp(g2: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, y: 
     g2.beginPath();
     g2.arc(x + s / 2, y + s / 2, s * 0.14, 0, 6.283);
     g2.fill();
-  } else if (v.id === "gemas" || v.id === "columnas") {
+  } else if (v.id === "columnas") {
+    const corners = [4, 3, 6, 5, 8][a.k],
+      angle = a.k === 1 ? Math.PI : Math.PI * 1.5;
+    g2.translate(x + s / 2, y + s / 2);
+    for (let j = 0; j < corners; j++) {
+      const t = angle + (6.283 * j) / corners,
+        u = t + 6.283 / corners;
+      g2.fillStyle = lin(g2, 0, 0, Math.cos(t) * s * 0.5, Math.sin(t) * s * 0.5, [
+        [0, "#ffffff"],
+        [0.4, col],
+        [1, j % 2 ? "#282055" : col],
+      ]);
+      g2.beginPath();
+      g2.moveTo(0, 0);
+      g2.lineTo(Math.cos(t) * s * 0.49, Math.sin(t) * s * 0.49);
+      g2.lineTo(Math.cos(u) * s * 0.49, Math.sin(u) * s * 0.49);
+      g2.closePath();
+      g2.fill();
+      g2.strokeStyle = col;
+      g2.lineWidth = 0.9;
+      g2.stroke();
+    }
+  } else if (v.id === "gemas") {
     g2.fillStyle = lin(g2, x, y, x + s, y + s, [
       [0, "#ffffff"],
       [0.35, col],
@@ -584,6 +606,86 @@ function puzzle(v: Variant): GameDef {
       const steel = !!v.rowShift,
         site = Math.min(4, Math.floor((level - 1) / 2));
       const girder = ["#73ffe9", "#ffd372", "#76caff", "#ff8c86", "#bca2ff"][site];
+      const prism = v.id === "columnas";
+      let glow = 0,
+        rayX = 0,
+        rayY = 0,
+        rayDir = 0,
+        rayColor = 0,
+        lights = 0,
+        matched = false;
+      const resonance = 3 + site;
+      function refract(x: number, y: number, color: number) {
+        // Prefer a diagonal with a matching facet. Neither direction can jump empty space.
+        let best = 0,
+          dir = 0;
+        for (const d of [-1, 1]) {
+          const a = grid[y + 1]?.[x + d],
+            b = grid[y + 2]?.[x + 2 * d];
+          if (!a || !b || a.ice || b.ice) continue;
+          const n = Number(a.k === color) + Number(b.k === color);
+          if (n > best) {
+            best = n;
+            dir = d;
+          }
+        }
+        return dir;
+      }
+      function beam(g: CanvasRenderingContext2D, x: number, y: number, d: number, k: number, a: number) {
+        const px = BX + (x + 0.5) * cs,
+          py = BY + (y + 0.5) * cs;
+        g.save();
+        g.globalAlpha = a;
+        g.lineCap = "round";
+        g.beginPath();
+        g.moveTo(px, py);
+        g.lineTo(px + 2 * d * cs, py + 2 * cs);
+        g.strokeStyle = GEM[k];
+        g.lineWidth = 13;
+        g.stroke();
+        g.strokeStyle = "#fff";
+        g.lineWidth = 3;
+        g.stroke();
+        for (let i = 0; i < 3; i++) {
+          g.beginPath();
+          g.arc(px + d * i * cs, py + i * cs, 19, 0, 6.29);
+          g.stroke();
+        }
+        g.restore();
+      }
+      function grotto(g: CanvasRenderingContext2D) {
+        g.fillStyle = lin(g, 0, 148, 720, 897, [
+          [0, "#0b0924"],
+          [0.58, GEM[site] + "66"],
+          [1, "#060a23"],
+        ]);
+        g.fillRect(0, 145, 720, 745);
+        for (let j = 0; j < 20; j++) {
+          const side = j % 2 ? 1 : -1,
+            x = 360 + side * (175 + j * 10),
+            h = 115 + 72 * Math.cos(site + j * 4);
+          g.fillStyle = GEM[(site + j) % 5] + "45";
+          g.beginPath();
+          g.moveTo(x - 26, 710);
+          g.lineTo(x - side * 30, 710 - h);
+          g.lineTo(x + 32, 710);
+          g.fill();
+          g.strokeStyle = "#ffffff55";
+          g.lineWidth = 2;
+          g.stroke();
+        }
+        for (let j = 0; j < resonance; j++)
+          drawCell(g, v, { k: (j + site) % 5 }, 360 + (j - resonance / 2) * 55, 169, 45, j < lights ? 1 : 0.25);
+        if (convoy > 0) {
+          for (let i = 0; i < 5; i++) {
+            g.strokeStyle = GEM[i];
+            g.lineWidth = 11;
+            g.beginPath();
+            g.arc(360, 465, (1.6 - convoy) * 290 + i * 26, 0, 6.29);
+            g.stroke();
+          }
+        }
+      }
       const spans = 3 + site;
       let slam = false,
         hammer = 0,
@@ -779,9 +881,11 @@ function puzzle(v: Variant): GameDef {
               ? rivalHeight === 9
               : steel
                 ? deck >= spans
-                : clears > 0)
+                : prism
+                  ? lights >= resonance
+                  : clears > 0)
         ) {
-          if (steel) {
+          if (steel || prism) {
             convoy = 1.6;
             ctx.sfx("win");
             ctx.fx.confetti(720);
@@ -839,10 +943,21 @@ function puzzle(v: Variant): GameDef {
           for (let x = 0; x < C; x++) if (x !== gap && x !== gap + 1) grid[R - 1 - i][x] = { k: (i + site + 5) % 7 };
         }
       }
-      if (v.id === "columnas")
+      if (prism) {
+        const beds = [
+          [1, 2, 2, 2, 1, 1],
+          [2, 1, 2, 2, 1, 3],
+          [4, 3, 2, 2, 1, 2],
+          [2, 4, 2, 2, 1, 4],
+          [5, 4, 2, 2, 1, 5],
+        ][site];
         for (let x = 0; x < C; x++)
-          for (let i = 0; i < 1 + ((x * ((level % 3) + 1) + level) % (rank + 2)); i++)
-            grid[R - i - 1][x] = { kind: "gem", k: (x * 2 + i) % 5 };
+          for (let i = 0; i < beds[x]; i++) grid[R - 1 - i][x] = { kind: "gem", k: (x * 2 + i + site + level) % 5 };
+        const tip = nextP.cells[nextP.cells.length - 1].cell;
+        grid[R - 2][3]!.k = tip.k;
+        grid[R - 1][4]!.k = (tip.k + 2) % 5;
+        grid[R - 1][1]!.k = (tip.k + 1) % 5;
+      }
       if (v.id === "gemas")
         for (let i = 0; i <= rank; i++)
           for (let x = 0; x < C; x++)
@@ -898,6 +1013,20 @@ function puzzle(v: Variant): GameDef {
         }
         const p = take();
         piece = p;
+        if (prism && !fits(grid, p.cells, p.c, p.r, C, R)) {
+          // Check both sides before declaring a top-out. The piece stays vertical.
+          const center = p.c;
+          for (let radius = 1; radius < C; radius++) {
+            if (fits(grid, p.cells, center - radius, p.r, C, R)) {
+              p.c = center - radius;
+              break;
+            }
+            if (fits(grid, p.cells, center + radius, p.r, C, R)) {
+              p.c = center + radius;
+              break;
+            }
+          }
+        }
         if (!fits(grid, p.cells, p.c, p.r, C, R)) {
           // the stack reached the top: sweep the board clean, cost a life
           ctx.hurt(360, BY + 40);
@@ -918,6 +1047,21 @@ function puzzle(v: Variant): GameDef {
             x = p.c + q.dc;
           if (y >= 0 && y < R && x >= 0 && x < C)
             grid[y][x] = { ...q.cell, pid, family: charged ? rd.target.cat : undefined };
+        }
+        if (prism && charged) {
+          const tip = p.cells[p.cells.length - 1],
+            y = p.r + tip.dr,
+            k = tip.cell.k;
+          const d = refract(p.c, y, k);
+          if (d) {
+            for (let i = 1; i <= 2; i++) grid[y + i][p.c + i * d]!.k = k;
+            rayDir = d;
+            rayX = p.c;
+            rayY = y;
+            rayColor = k;
+            glow = 0.68;
+            ctx.sfx("good");
+          }
         }
         if (steel && charged && slam) {
           hammer = 0.38;
@@ -992,7 +1136,7 @@ function puzzle(v: Variant): GameDef {
             ctx.fx.popup(360, 485, "¡ánimo!", "#fc8");
           }
         }
-        if (v.id === "columnas" && pid % 5 === 0 && charged) {
+        if (prism && pid % 5 === 0 && charged && !glow) {
           const k = p.cells[0].cell.k;
           for (const row of grid)
             for (let i = 0; i < C; i++)
@@ -1001,7 +1145,7 @@ function puzzle(v: Variant): GameDef {
                 score += 100;
               }
           settle(v, grid);
-          ctx.fx.popup(360, 455, "¡prisma!", "#ffccff");
+          ctx.sfx("good");
           ctx.fx.burst(360, 500, "#c08bff", 48);
           clears++;
         }
@@ -1009,7 +1153,7 @@ function puzzle(v: Variant): GameDef {
         if (pending) sweep();
         ctx.fx.burst(BX + (p.c + 0.5) * cs, BY + (p.r + 0.5) * cs, "#ffad53", 13);
         phase = "pop";
-        popT = steel ? 0.18 : 0.55;
+        popT = steel ? 0.18 : prism ? 0.32 : 0.55;
         ctx.sfx("tick");
       };
       const hardDrop = () => {
@@ -1043,6 +1187,15 @@ function puzzle(v: Variant): GameDef {
           for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (m[r][c] && grid[r][c]) grid[r][c]!.pop = true;
           const rows = m.filter((row) => row.some(Boolean)).length;
           rowsCleared += rows;
+          if (prism) {
+            lights++;
+            matched = true;
+            for (let r = 0; r < R; r++)
+              for (let c = 0; c < C; c++)
+                if (m[r][c]) ctx.fx.burst(BX + (c + 0.5) * cs, BY + (r + 0.5) * cs, GEM[grid[r][c]!.k], 12);
+            ctx.fx.burst(360 + (Math.min(lights, resonance) - 1 - resonance / 2) * 55 + 22, 192, "#fffa95", 20);
+            if (chainDepth) ctx.sfx("win");
+          }
           if (steel) {
             deck += rows;
             flash = 0.5;
@@ -1112,7 +1265,8 @@ function puzzle(v: Variant): GameDef {
             }
           }
           back = huge;
-          if (!steel) ctx.fx.popup(360, 490, spin ? "¡giro!" : huge ? "¡cuatro!" : "cadena ×" + combo, "#faff85");
+          if (!steel && !prism)
+            ctx.fx.popup(360, 490, spin ? "¡giro!" : huge ? "¡cuatro!" : "cadena ×" + combo, "#faff85");
           ctx.fx.burst(360, 530, "#55ffcf", 32);
           popT = 0.3;
           phase = "pop";
@@ -1198,7 +1352,7 @@ function puzzle(v: Variant): GameDef {
               ctx.fx.burst(360, BY + row * cs, "#ffc859", 30);
             }
           }
-          if (piece && !steel) {
+          if (piece && !steel && !prism) {
             const lane = rail - 1;
             for (let x = 0; x < 2; x++) if (lane) move(lane);
           }
@@ -1215,7 +1369,8 @@ function puzzle(v: Variant): GameDef {
       return {
         update(dt) {
           if (ctx.over) return;
-          if (steel) {
+          glow = Math.max(0, glow - dt);
+          if (steel || prism) {
             flash = Math.max(0, flash - dt);
             hammer = Math.max(0, hammer - dt);
             if (convoy > 0) {
@@ -1273,7 +1428,7 @@ function puzzle(v: Variant): GameDef {
           }
           if (phase === "place" && piece) {
             if (dropping) {
-              dropping = Math.max(0, dropping - dt * (steel ? 5 : 1));
+              dropping = Math.max(0, dropping - dt * (steel ? 5 : prism ? 3.5 : 1));
               piece.r = Math.round(origin + (landing - origin) * (1 - dropping) ** 2);
               if (!dropping) lock();
               return;
@@ -1292,6 +1447,7 @@ function puzzle(v: Variant): GameDef {
         draw(g) {
           scenery(g, ctx.t);
           if (steel) bridge(g);
+          if (prism) grotto(g);
           g.save();
           g.fillStyle = "rgba(10,16,40,.72)";
           rr(g, BX - 8, BY - 8, C * cs + 16, R * cs + 16, 14);
@@ -1356,12 +1512,13 @@ function puzzle(v: Variant): GameDef {
               g.globalAlpha = 1;
             }
           }
+          if (prism && glow > 0) beam(g, rayX, rayY, rayDir, rayColor, Math.min(1, glow * 3));
           if (piece && phase === "place") {
             const gr = dropRow(piece);
             for (const q of piece.cells) {
               const x = BX + (piece.c + q.dc) * cs,
                 y = BY + boardRow(gr + q.dr) * cs;
-              drawCell(g, v, q.cell, x, y, cs, steel ? 0.42 : 0.22);
+              drawCell(g, v, q.cell, x, y, cs, steel ? 0.42 : prism ? 0.59 : 0.22);
               if (steel) {
                 g.strokeStyle = girder;
                 g.lineWidth = 3;
@@ -1372,10 +1529,20 @@ function puzzle(v: Variant): GameDef {
                 }
               }
             }
+            if (prism) {
+              const tip = piece.cells[piece.cells.length - 1],
+                y = gr + tip.dr,
+                d = refract(piece.c, y, tip.cell.k);
+              if (d) beam(g, piece.c, y, d, tip.cell.k, 0.64 + 0.3 * Math.sin(ctx.t * 7));
+              g.strokeStyle = charged ? GEM[tip.cell.k] : "#c3eaff";
+              g.lineWidth = 3;
+              rr(g, BX + piece.c * cs - 2, BY + (piece.r - 1) * cs - 2, cs + 4, piece.cells.length * cs + 4, 19);
+              g.stroke();
+            }
             for (const q of piece.cells)
               drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + boardRow(piece.r + q.dr) * cs, cs);
           }
-          if (!steel)
+          if (!steel && !prism)
             txt(
               g,
               (panic ? "¡cuidado!  " : "") +
@@ -1399,6 +1566,11 @@ function puzzle(v: Variant): GameDef {
             txt(g, "✦ " + score, 618, 590, { size: 26, color: girder });
             txt(g, "▰ " + rowsCleared, 618, 650, { size: 26, color: "#fff" });
             if (!pid && !special) txt(g, "≡ 40", 627, 505, { size: 26, color: "#a9bcd1" });
+          } else if (prism) {
+            txt(g, "✦ " + score, 610, 620, { size: 28, color: "#fff" });
+            if (!pid || special) txt(g, "◷ " + Math.ceil(roundTime), 620, 500, { size: 26, color: "#ffe39b" });
+            else drawCell(g, v, { k: Math.floor((120 - roundTime) / 20) % 5 }, 596, 482, 46);
+            if (matched) txt(g, "×" + combo, 620, 680, { size: 27, color: "#ffe796" });
           } else if (pid === 0) {
             card(g, 555, 465, 145, 75, { fill: special ? "#00967e" : "#365287", fill2: "#102038", r: 18 });
             txt(g, modeName, 627, 503, { size: 20, color: "#fff" });
@@ -1412,14 +1584,18 @@ function puzzle(v: Variant): GameDef {
                   : names[Math.floor((120 - roundTime) / 20) % 5];
             txt(g, status, 625, 508, { size: 20, color: "#ffde9a", stroke: "#152341", sw: 4 });
           }
-          txt(g, steel ? "▼" : "sigue", nx, 245, { size: 20, color: "#fff", stroke: "#192343", sw: 4 });
-          for (let i = 0; i < 3; i++) {
-            const p = i === 0 ? nextP : queue[i - 1];
-            for (const q of p.cells) drawCell(g, v, q.cell, nx - 15 + q.dc * 18, 276 + i * 63 + q.dr * 18, 18);
-          }
-          if (!steel) card(g, 30, 252, 126, 112, { fill: swapped ? "#465167" : "#266993", fill2: "#15213e", r: 17 });
-          txt(g, steel ? (noHold() ? "×" : "⇄") : noHold() ? "cerrado" : "reserva", 93, 274, {
-            size: steel ? 38 : 18,
+          txt(g, steel || prism ? "▼" : "sigue", nx, 245, { size: 20, color: "#fff", stroke: "#192343", sw: 4 });
+          if (prism) {
+            for (const q of nextP.cells) drawCell(g, v, q.cell, 593, 322 + q.dr * 47, 47);
+          } else
+            for (let i = 0; i < 3; i++) {
+              const p = i === 0 ? nextP : queue[i - 1];
+              for (const q of p.cells) drawCell(g, v, q.cell, nx - 15 + q.dc * 18, 276 + i * 63 + q.dr * 18, 18);
+            }
+          if (!steel && !prism)
+            card(g, 30, 252, 126, 112, { fill: swapped ? "#465167" : "#266993", fill2: "#15213e", r: 17 });
+          txt(g, steel || prism ? (noHold() ? "×" : "⇄") : noHold() ? "cerrado" : "reserva", 93, 274, {
+            size: steel || prism ? 38 : 18,
             color: steel && swapped ? "#596986" : "#fff",
           });
           if (hold) for (const q of hold.cells) drawCell(g, v, q.cell, 74 + q.dc * 21, 310 + q.dr * 21, 21);
@@ -1472,6 +1648,9 @@ function puzzle(v: Variant): GameDef {
               ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, 95, { hl: +(ctx.hintOn && w === rd.target) });
               if (i === rail) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
             }
+          } else if (prism && piece) {
+            const tip = piece.cells[piece.cells.length - 1];
+            for (let j = 0; j < 3; j++) drawCell(g, v, tip.cell, 286 + j * 47, 787 - j * 25, 42);
           } else if (steel) {
             for (let i = 0; i < 3; i++)
               txt(g, "⌄", 360, 731 + i * 28 + Math.sin(ctx.t * 7) * 7, { size: 45, color: girder });
@@ -1492,13 +1671,17 @@ function puzzle(v: Variant): GameDef {
             challenge();
             return;
           }
-          if (steel && p.x < 165 && p.y < 373) {
+          if ((steel || prism) && p.x < 165 && p.y < 373) {
             swap();
             return;
           }
-          if (steel && !charged && p.y >= BY && p.y < 700 && p.x >= BX && p.x < BX + C * cs) {
+          if ((steel || prism) && !charged && p.y >= BY && p.y < 700 && p.x >= BX && p.x < BX + C * cs) {
             startX = p.x;
             dragged = false;
+            return;
+          }
+          if (prism && !charged && p.x < 160 && p.y >= 380 && p.y < 510) {
+            for (let i = 1; i < piece.cells.length; i++) turn();
             return;
           }
           if (!charged) {
