@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Escuadrón. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Meteoros. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -61,3 +61,10 @@ In order by type. Only entries marked complete have passed their release checks.
 - Hook. Lock onto a spoken capsule, dash through the rock channel and leave a blazing afterimage that fires alongside you.
 - A tap locks a gold tether and flies the ship into its chosen capsule. Correct pickups power trail fire and a short speed burst. Mistakes end both and reset gun tier. Smoothed tunnel chambers, moved cargo above controls, hid empty equipment, changed formations and added flanking and rotating core fire.
 - Two successive pickups at 1/5/10 with all hearts. Level 1 contract time fell from 94 to 84 s. Contract 28/28, WebKit taps 10/10 (30 correct taps), phone 10/10, listening 20/20. Reviewed 40 captures. Three clip gaps including repeats.
+
+### Escuadrón · complete
+
+- Plays 1/5/10. The power button hid the ship at spawn. The left arrow covered the charge counter and the beam meter disappeared under the buttons. A selected ship waited nearly five seconds under fire with no clear lock.
+- Hook. Catch diving enemies in a tractor beam and turn them into wingmates for a coordinated attack on their carrier.
+- A named pickup attracts the closest available fighter, prioritizing divers. Up to two captured fighters join the attack. Mistakes scatter them. Moved the ship, laser bar and focus control above the thumbs. Later levels introduce a rail attack, wider dives, extra waves and fan fire.
+- Recruited two wingmates on 1/5/10. Adjusted the formation after seeing a clipped fighter on the right. Contract 28/28, WebKit taps 10/10 and phone 10/10, listening 20/20. Reviewed 40 captures.
