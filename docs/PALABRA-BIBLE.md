@@ -314,3 +314,14 @@ Engine: (1) the last 4 targets rest before being asked again; (2) `plan()` lefto
 All 9,191 lines the games can say are recorded in the narrator voice; `voice-check.py --strict` (which now compares with every game line) passes, 9,850 clips. Work is on branch
 `voice-final` (games-final + the recordings): **Codex must merge it into `games-final`**. Checker fixes in `f5_clips.py`: big numbers written as digits, and the same word with a capital letter.
 Codex has rebuilt 28 of 55 games (see `docs/GAMES-PROGRESS.md` on games-final). My check of those 28: phone 56/56 (levels 1 and 10), real taps 28/28, screenshots viewed. Fun: owner to judge.
+
+### §9q Crash and shot rules (owner play-test, 2026-12-23, branch `play-fixes`)
+Owner: "I crashed on purpose and nothing happened", "not sure the bullets do any damage". Cause: most shooters switched crashes and guns off while a word was up, plus hidden shields and long immunity.
+Rules for every game from now on:
+1. A crash costs a heart, also while a word is up. Exceptions: a short reading grace (about 1–2 s), a brief blink after a hit, the automatic flight to a tapped answer, and an earned shield that visibly takes the blow. In Cápsulas a crash first smashes full armor. Armor bars otherwise stop bullets only.
+2. Guns always fire. A shot either damages or visibly bounces off.
+3. Protection is always drawn (ring or bars).
+4. Ignoring the word has a cost where the scene is live (enemies come back after a few seconds). Games that wait for the first touch stay frozen until then.
+Changed: Meteoros, Escuadrón, Aviones, Rayo, Campanas, Módulo, Cápsulas, Defensor, Túnel, Ciempiés, Neón, Comando, Justa, Pompas, Nieve, Selva, Zona, Invasores, Excava, Bombas, Vuelo, Carriles, Pirámide (23).
+New checks: `scripts/qa/reckless-check.cjs` (careless or idle player, any game/level) and `ram-check.cjs` (steers into enemies in 10 games).
+Results: game-contract 1,565 of 1,567 over 55 games × 10 levels; phone-check 69/69 (23 games, levels 1, 5, 10); tap-check 23/23. The careful bot still loses Barriles level 10 now and then (untouched so far). Not judged: fun, a real iPhone, every level by eye.
