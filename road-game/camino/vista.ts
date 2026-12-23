@@ -517,7 +517,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    for(let j=0;j<W+35;j+=27)oval(j,h+Math.sin(t*7+j)*5,24,12,'#b5e8ed');
   }else{const f=c.createLinearGradient(0,0,0,H*.64);f.addColorStop(0,'#201b39');f.addColorStop(.5,s.light?'#97a1b875':'#8597a9b9');f.addColorStop(1,'#65567800');c.fillStyle=f;c.fillRect(0,0,W,H)}
  }
- if(s.meadow&&current?.art==='chapel'){
+ if(s.trace&&s.meadow&&current?.art==='chapel'){
   const d=current.z-z%length
   if(d<10)for(const b of task()[3].filter(b=>b.z===current.z)){
    const p=project(b.x,0,d),school=b.art==='school'
@@ -540,7 +540,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   c.save();c.setLineDash([7,6]);line('#fff197',4,a.x,a.y,b.x,b.y);c.restore();star(b.x,b.y,13,'#fff197')
  }
  if(s.saveFx){const a=project(s.x,.5,0);oval(a.x,a.y,a.l*.74,a.l*.8,'#82eaff8f');text('Escudo · Corazón protegido',W/2,H*.74,18,cream)}
- if(s.fair&&current?.art==='@lunes'){
+ if(s.trace&&s.fair&&current?.art==='@lunes'){
   for(const b of task()[3].filter(b=>b.art.startsWith('@'))){
    const point=project(b.x,0,s.n*length+b.z-z)
    const x=clamp(point.x,50*u,W-50*u)

@@ -13,7 +13,7 @@ export function studyDeck(course:any,gloss:Record<string,string>){
  const tasks=course.words??course.sections.flatMap((s:any)=>s.words)
  return tasks.map(([es]:string[],n:number):StudyWord=>{
   const pictures=pictureSets[course.id]?.[n]?.split(' ')??[]
-  return {es,en:gloss[es],pictures}
+  return {es,en:({nada:'swims · also “nothing”',tarde:'afternoon · also “late”',piso:'floor · also “apartment”',segundo:'second in order'} as Record<string,string>)[es]||gloss[es],pictures}
  })
 }
 export function recognition(game:any,deck:StudyWord[],emit:(k:string,v?:any)=>void,random=Math.random){
@@ -33,7 +33,7 @@ export function recognition(game:any,deck:StudyWord[],emit:(k:string,v?:any)=>vo
   if(s.done||unlocked===s.n)return false
   if(!queue.length){
    const n=deck.findIndex(w=>w.es===game.task()[0])
-   if(n<0||!deck[n].pictures.length)return false
+   if(n<0||deck[n].pictures.length!==3)throw Error('Missing lesson: '+game.task()[0])
    if(!learned.has(n))queue.push({index:n,teach:true})
    // Recall an earlier instruction after intervening movement.
    const past=[...learned].filter(i=>i<n-1)
@@ -43,6 +43,11 @@ export function recognition(game:any,deck:StudyWord[],emit:(k:string,v?:any)=>vo
    deal()
   }
   return true
+ }
+ // Guard the actual controls, including held inputs crossing a task boundary.
+ for(const name of ['step','jump','down']){
+  const input=game[name]
+  game[name]=(...args:any[])=>{if(!pending())return input(...args)}
  }
  function answer(i:number){
   if(!pending()||!faces[i])return
@@ -70,11 +75,13 @@ export function recognition(game:any,deck:StudyWord[],emit:(k:string,v?:any)=>vo
 }
 
 // One responsive control surface for the standalone game and the embedded host.
-export function studyScreen(model:ReturnType<typeof recognition>,say:(word:string)=>void,reset:()=>void){
+export function studyScreen(model:ReturnType<typeof recognition>,say:(word:string)=>void,reset:()=>void,resume:()=>void){
  const panel=document.createElement('dialog')
  panel.className='word-trial'
  panel.style.cssText='position:fixed;inset:0;margin:auto;width:min(92vw,520px);padding:0;border:1px solid #ffc96099;border-radius:22px;background:#102d37;color:#fff7db;text-align:center;font:700 clamp(16px,3.7vmin,22px) system-ui;box-shadow:0 0 0 120vmax #061923ff;max-height:98dvh;box-sizing:border-box'
  panel.oncancel=e=>e.preventDefault()
+ panel.style.background='radial-gradient(ellipse at 50% 110%,#225d61,#0e2836 88%)'
+ panel.style.boxShadow='0 0 0 120vmax #061923, inset 0 0 0 4px #ffffff0a, inset 0 0 0 5px #ffc96030'
  function button(title:string,fn:()=>void){
   const b=document.createElement('button')
   b.type='button';b.textContent=title
@@ -83,20 +90,21 @@ export function studyScreen(model:ReturnType<typeof recognition>,say:(word:strin
   return b
  }
  function hide(){if(panel.open)panel.close();panel.remove()}
+ let lastHearts=0
  function paint(){
-  if(!model.pending()){hide();reset();return}
+  if(!model.pending()){hide();reset();resume();return}
   const v=model.view()
   const top=document.createElement('div'),row=document.createElement('div'),caption=document.createElement('div')
   top.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:6px 10px;gap:4px'
   const heart=document.createElement('span')
-  heart.style.color='#ff8681';heart.textContent='♥'.repeat(v.lives)
+  heart.style.cssText='color:#ff8681;white-space:nowrap;font-size:clamp(13px,4vw,19px)';heart.textContent='♥'.repeat(v.lives)
   const replay=button('♪ '+v.word,()=>say(v.word))
   replay.style.overflowWrap='anywhere'
   top.append(heart,replay)
   if(!v.teaching&&v.hints&&v.reveal<0)top.append(button('?',()=>{model.hint();paint()}))
   row.style.cssText='display:flex;gap:2%;justify-content:center;padding:4px 3% 10px'
   caption.style.cssText='padding:4px 6px 10px;font-size:.85em'
-  caption.textContent=v.teaching?v.meaning+'   ·   Continue →':v.reveal>=0?'−  '+v.meaning:'Elige'
+  caption.textContent=v.teaching?v.meaning+'   ·   Tap the picture':v.reveal>=0?v.meaning:'Elige'
   for(const [i,image] of v.faces.entries()){
    const b=button('',()=>{model.answer(i);paint()})
    b.setAttribute('aria-label',v.teaching?'Continue':'Option '+(i+1))
@@ -105,7 +113,9 @@ export function studyScreen(model:ReturnType<typeof recognition>,say:(word:strin
    const c=document.createElement('canvas');c.width=c.height=240;c.style.position='static';c.style.width='100%';c.style.height='auto'
    const ctx=c.getContext('2d')!
    if(image.startsWith(':')){
-    ctx.translate(120,196);ctx.scale(1.12,1.12);ink(ctx).draw(image.slice(1))
+    const shape=image.slice(1)
+    const scale=['door','window','pine'].includes(shape)?.74:['bell','crown','helm','hat','dove','fish','duck','carrot','plant','bee','butterfly','mosquito','flower','cheese','bread','egg','grape','apple','orange'].includes(shape)?1.65:1.12
+    ctx.translate(120,178);ctx.scale(scale,scale);ink(ctx).draw(shape)
    }else{
     ctx.font='132px "Apple Color Emoji","Noto Color Emoji",system-ui'
     ctx.textAlign='center';ctx.textBaseline='middle'
@@ -138,7 +148,16 @@ export function studyScreen(model:ReturnType<typeof recognition>,say:(word:strin
     caption.textContent=v.reveal>=0?sign+' · '+v.meaning:'Swipe, tap or hold (½ s)'
    }
   }
+  if(v.teaching){
+   caption.style.cursor='pointer'
+   caption.onclick=()=>{model.answer(0);paint()}
+  }
   panel.replaceChildren(top,row,caption)
+  if(v.reveal>=0&&v.lives<lastHearts){
+   heart.animate([{transform:'scale(1.5)',color:'white'},{transform:'scale(1)'}],{duration:490})
+   caption.textContent='−1 ♥  ·  '+caption.textContent
+  }
+  lastHearts=v.lives
   if(!panel.open){document.body.append(panel);panel.showModal()}
   if(v.gesture&&!v.teaching)row.querySelector('button')?.focus()
   say(v.word)

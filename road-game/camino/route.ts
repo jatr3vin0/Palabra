@@ -104,6 +104,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  }
  function answerBlock(z:number,why:string){
   if(attempt&&loseAnswer())return
+  if(!attempt&&!s.trace&&task()[3].some(b=>b.move==='miss'&&b.z===goal()?.z))why='Elige · '+task()[0]
   block(z,why)
  }
  function actionBarrier(beat:Beat,why:string){
@@ -448,7 +449,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
     case 'boards':if(s.y>.5||!(s.slam||s.brake||!course.id&&hold))continue;send('wood');s.brake=0;s.v=9.3;s.jumps=1;collect(3);if(s.n===5){s.workshop=true;flash('¡Taller secreto!')}break;
     case 'chest':if(!s.brake&&s.y<=.25&&!hold){block(p.z,'Cofre · Pulsa Acción o salta');return}if(s.y>.25)continue;send('burst','¡Tesoro! +6 monedas');impression(s,s.n,p.x,p.z%28,p.art,'open');collect(6);flash('Tesoro · +6');break;
     case 'well':if(!s.brake||s.y>.45)continue;s.secret=s.z;s.well=true;s.z=0;resetBody();send('well');break;
-    case 'mana':s.lives++;flash('Maná · Una vida más');send('gem');break;
+    case 'mana':if(s.lives<5)flash('Maná · Una vida más');s.lives++;send('gem');break;
     case 'bug':if(s.y>1.1)continue;if(s.v<0&&s.y>.18||s.slam){s.v=7.3;s.jumps=1;collect(3);send('pop')}else{if(!contact('Bicho · Salta',p.z))return;s.slow=.4;send('buzz')}break;
     case 'skylight':if(s.y>=.2)continue;if(!contact('Tragaluz · Salta',p.z))return;s.slow=.5;break;
     default:got=false;
