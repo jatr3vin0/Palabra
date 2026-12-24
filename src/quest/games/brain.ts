@@ -839,11 +839,19 @@ export const deletrea: GameDef = mission({
       wait = 0,
       reveal = false;
     const rank = tier(ctx);
+    const shaft = Math.min(4, Math.floor(((ctx as typeof ctx & { level: number }).level - 1) / 2));
+    const ink = ["#ffcb68", "#65e7ff", "#cba6ff", "#abff96", "#ff7174"][shaft];
     const suit = uniform();
+    let step = 0,
+      lift = 0,
+      crack = 0;
+    const side = () => (shaft === 2 || shaft === 4 ? (filled % 2 ? 599 : 121) : 121);
+    const height = () => 430 - (123 * filled) / word.length;
+    const queue: Tile[] = [];
+    const hot = (tile: Tile) =>
+      tiles[flame] === tile || (shaft >= 3 && tiles[(flame + Math.floor(tiles.length / 2)) % tiles.length] === tile);
     let relay = false,
       mimic: Tile | undefined,
-      mx = 0,
-      my = 0,
       flooded = false,
       glow = false,
       finalRoom = false;
@@ -869,11 +877,11 @@ export const deletrea: GameDef = mission({
       boost = 7;
       stone = 0;
     });
-    let pendingTile: Tile | undefined;
+
     function selectTile(tile: Tile) {
       if (tile.used || wait > 0 || tile === target || reveal) return;
       if (target || cooling > 0) {
-        pendingTile = tile;
+        if (!queue.includes(tile)) queue.push(tile);
         ctx.sfx("tick");
         return;
       }
@@ -899,12 +907,15 @@ export const deletrea: GameDef = mission({
       mimic = undefined;
       finalRoom = ctx.progress === ctx.goal - 1;
       word = Array.from(rd.target.es.replace(/\s/g, ""));
+      flooded = shaft === 1 || (ctx.progress + rank) % 4 === 2;
       trap = 0;
       flame = 0;
       light = 0;
       stone = 0;
-      runner = 66;
-      feet = 852;
+      queue.length = 0;
+      lift = step = crack = 0;
+      runner = 121;
+      feet = 430;
       guard = 0;
       const keys = word.slice();
       for (const w of rd.options)
@@ -926,7 +937,7 @@ export const deletrea: GameDef = mission({
         return {
           ch: o.ch,
           x: 360 + (col - (inRow - 1) / 2) * Math.min(112, 676 / per),
-          y: 658 + row * 120,
+          y: 636 + row * 110,
           used: false,
           shake: 0,
         };
@@ -941,71 +952,78 @@ export const deletrea: GameDef = mission({
         cooling = 0.1;
         t.used = true;
         filled++;
+        step = 0.36;
+        runner = side();
+        feet = height();
+        ctx.fx.burst(runner, feet, ink, 12);
+        if (filled % 3 === 0) {
+          light = 2.5;
+          stone = Math.max(0, stone - 0.13);
+          ctx.sfx("jump");
+        }
         ctx.sfx("pop");
         if (filled >= word.length) {
-          flooded = (ctx.progress + rank) % 4 === 2;
+          flooded = shaft === 1 || (ctx.progress + rank) % 4 === 2;
           glow = ctx.combo >= 2;
           if (guard > 0) {
             ctx.extraCoins += 2;
             ctx.fx.burst(61 + stone * 508, 830, "#fff2a2", 24);
           }
-          ctx.answer(true, 360, 520);
+          ctx.answer(true, 360, 495);
+          lift = 1.2;
+          ctx.sfx("win");
+          if (finalRoom) ctx.fx.confetti(720);
           ctx.setPrompt({ say: "", es: rd.target.es });
           if (stone < 0.55) {
             relics++;
             ctx.extraCoins++;
-            ctx.fx.popup(360, 445, "tesoro +1", "#ffd03c");
+            ctx.fx.burst(360, 345, ink, 35);
           }
           wait = 1.1;
         }
       } else {
         guard = 3;
         mimic = t;
-        mx = 360;
-        my = 548;
+
         stone = 0.1;
         t.shake = 0.4;
         wr++;
         ctx.sfx("bad");
         ctx.answer(false, t.x, t.y);
         cooling = 0.6;
-        wait = 1.35;
+        wait = 1.7;
+        crack = 1.7;
+        reveal = true;
+        queue.length = 0;
+        ctx.fx.burst(121, 410, "#ff5831", 35);
         ctx.setPrompt({ say: "", es: rd.target.es });
       }
     };
     return {
       update(dt) {
         cooling -= dt;
-        if (pendingTile && !target && cooling <= 0) {
-          const tile = pendingTile;
-          pendingTile = undefined;
+        step = Math.max(0, step - dt);
+        lift = Math.max(0, lift - dt);
+        crack = Math.max(0, crack - dt);
+        if (queue.length && !target && cooling <= 0) {
+          const tile = queue.shift()!;
           if (tiles.includes(tile)) selectTile(tile);
         }
         guard -= dt;
-        if (mimic) {
-          const u = 3 - guard;
-          if (u < 0.55) {
-            mx = 360 + ((mimic.x - 360) * u) / 0.55;
-            my = 548 + ((mimic.y - 548) * u) / 0.55 - 155 * Math.sin(u * 5.71);
-          } else {
-            mx += (runner - mx) * dt * 2;
-            my += (feet - my) * dt * 2;
-          }
-          if (guard <= 0) mimic = undefined;
-        }
+        if (guard <= 0) mimic = undefined;
         light -= dt;
         boostJump -= dt;
-        if (wait <= 0 && boost <= 0) {
+        if (wait <= 0 && boost <= 0 && filled > 0) {
           trap += dt;
           if (trap >= 3.8) {
             trap = 0;
-            flame = (flame + 1) % tiles.length;
+            flame = (flame + [1, 2, 1, 3, 5][shaft]) % tiles.length;
             ctx.sfx("tick");
           }
         }
         veil -= dt;
         boost -= dt;
-        if (wait <= 0 && boost <= 0) {
+        if (wait <= 0 && boost <= 0 && filled > 0) {
           if (ctx.t - called >= 4)
             stone += (dt * (guard > 0 ? 1.6 : 1)) / (17 + Math.max(0, word.length - 7) * 1.6 - rank * 2);
           if (stone >= 1) {
@@ -1021,19 +1039,19 @@ export const deletrea: GameDef = mission({
         if (target) {
           const u = (travel = Math.min(
             1,
-            travel + dt * Math.max(1, word.length / 10) * (boost > 0 ? 4 : flooded ? 2.1 : cargo ? 2.55 : 3.3),
+            travel + dt * Math.max(1.65, word.length / 9) * (boost > 0 ? 4 : flooded ? 2.1 : cargo ? 2.55 : 3.3),
           ));
-          runner = from + ((cargo ? 360 : target.x) - from) * u;
+          runner = from + ((cargo ? side() : target.x) - from) * u;
           feet =
             floor +
-            ((cargo ? 548 : target.y + 33) - floor) * u -
+            ((cargo ? height() : target.y + 33) - floor) * u -
             Math.sin(u * Math.PI) * (cargo ? 70 : leap ? 235 : 142);
           if (u >= 1) {
-            if (!cargo && tiles[flame] === target && trap >= 2.65 && trap < 3.72 && !leap && boost <= 0) {
-              ctx.hurt(runner, feet - 40);
-              target = undefined;
+            if (!cargo && hot(target) && trap >= 2.65 && trap < 3.72 && !leap && boost <= 0) {
+              // A dangerous key costs distance, never the selected letter.
+              stone = Math.min(0.98, stone + 0.14);
               trap = 0;
-              return;
+              ctx.fx.burst(runner, feet, "#ff6837", 18);
             }
             if (cargo) {
               const tile = cargo;
@@ -1054,6 +1072,32 @@ export const deletrea: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
+        g.fillStyle = "#100d28cc";
+        g.fillRect(0, 143, 720, 857);
+        for (const x of [121, 599]) {
+          g.fillStyle = ink;
+          g.fillRect(x - 3, 187, 6, 248);
+          for (let k = 0; k < 7; k++) {
+            const y = 430 - k * 20.5;
+            g.fillStyle = k <= (6 * filled) / word.length ? ink : "#423b51";
+            rr(g, x - 43 + Math.sin(k + shaft) * 14, y, 86, 12, 5);
+            g.fill();
+          }
+        }
+        if (lift > 0) {
+          g.fillStyle = ink;
+          g.fillRect(runner - 54, Math.max(294, feet - lift * (1.2 - lift) * 65), 108, 12);
+        }
+        if (!target)
+          person(
+            g,
+            runner,
+            Math.max(294, feet - Math.sin(step * 8) * 26 - lift * (1.2 - lift) * 65 + crack * (1.7 - crack) * 70),
+            0.74,
+            suit,
+            ctx.t * 3,
+            { walk: step > 0 ? 1 : 0, face: runner < 360 ? 1 : -1 },
+          );
         card(g, 210, 215, 300, 230, { fill: "#ffffff", fill2: "#e8efff", r: 40 });
         ctx.item(g, rd.target, rd.target.emoji ? "w2p" : "w2e", 360, 330, 142);
         g.fillStyle = "#291832";
@@ -1064,26 +1108,13 @@ export const deletrea: GameDef = mission({
           g.fillRect(30 * i, 998 - h, 31, h);
         }
         if (relay || (!ctx.progress && !filled))
-          txt(g, relay ? (vowel(word[filled] || "") ? "1 · vocal" : "2 · consonante") : "2P · relevo", 109, 310, {
-            size: 22,
-            color: "#fff",
-            stroke: "#182437",
-            sw: 4,
-          });
-        if (mimic) txt(g, "↓ basura", 108, 408, { size: 25, color: "#ffb974", stroke: "#331d21", sw: 5 });
+          txt(g, relay ? (vowel(word[filled] || "") ? "①" : "②") : "⇄", 47, 315, { size: 34, color: ink });
+        if (mimic) txt(g, "✹", 52, 409, { size: 39, color: "#ff8b65" });
         if (finalRoom) {
-          for (let side = -1; side <= 1; side += 2) {
-            const x = 360 + 228 * side;
-            card(g, x - 54, 214, 108, 165, { fill: "#c89770", fill2: "#724533", r: 15 });
-            g.fillStyle = "#ff512d";
-            g.fillRect(x - 30, 248, 60, 18);
-            g.strokeStyle = "#422631";
-            g.lineWidth = 4;
-            g.beginPath();
-            g.moveTo(x, 265);
-            for (let j = 0; j < filled; j++) g.lineTo(x + (j % 2 ? 20 : -20), 272 + (95 * (j + 1)) / word.length);
-            g.stroke();
-          }
+          g.strokeStyle = ink;
+          g.lineWidth = 6;
+          rr(g, 202, 207, 316, 246, 46);
+          g.stroke();
         }
         const bx = 38 + 640 * stone;
         g.fillStyle = "#331d21";
@@ -1097,17 +1128,7 @@ export const deletrea: GameDef = mission({
         g.lineWidth = 7;
         g.strokeRect(-18, -18, 36, 36);
         g.restore();
-        txt(g, guard > 0 ? "¡guardián!" : "¡corre!  ×" + relics, 360, 470, {
-          size: 26,
-          color: "#ffdb75",
-          stroke: "#291832",
-          sw: 6,
-        });
-        for (let i = 0; i < word.length; i++) {
-          g.fillStyle = "#b88058";
-          g.fillRect(222 + (i * 266) / word.length, 209, 12, 166 * (1 - filled / word.length));
-        }
-
+        txt(g, "✦ " + relics, 585, 936, { size: 30, color: ink });
         g.strokeStyle = "#32d6c5";
         g.lineWidth = 10;
         g.beginPath();
@@ -1118,14 +1139,14 @@ export const deletrea: GameDef = mission({
           tot = word.length * (sw + gap) - gap;
         word.forEach((ch, i) => {
           const x = 360 - tot / 2 + i * (sw + gap);
-          card(g, x, 500, sw, 92, {
+          card(g, x, 467, sw, 96, {
             fill: i < filled ? "#d6f5dc" : "#ffffff",
             fill2: i < filled ? "#8fdca0" : "#dbe5f7",
             r: 18,
             shadow: 4,
           });
-          if (i < filled)
-            txt(g, ch, x + sw / 2, 548, { size: Math.min(58, sw), color: reveal ? "#c0392b" : "#1f6b3a" });
+          if (i < filled || reveal)
+            txt(g, ch, x + sw / 2, 516, { size: Math.min(58, sw), color: reveal ? "#c0392b" : "#1f6b3a" });
         });
         const next = tiles.find((t) => !t.used && t.ch === word[filled]);
         g.strokeStyle = "#bc8746";
@@ -1147,36 +1168,49 @@ export const deletrea: GameDef = mission({
             r: 22,
             glow: ctx.hintOn && t === next ? "#ffd93d" : tiles[cursor] === t ? "#25faff" : undefined,
           });
-          if (tiles[flame] === t && trap > 1.8 && boost <= 0) {
+          if (hot(t) && trap > 1.8 && boost <= 0) {
             g.fillStyle = trap < 2.65 ? "#ffdc68" : "#ff6325";
             g.fillRect(t.x - 45, t.y + 35, 90, 9);
-            txt(g, trap < 2.65 ? "¡calor!" : "¡fuego!", t.x, t.y - 58, {
-              size: 21,
-              color: "#fff",
-              stroke: "#792321",
-              sw: 5,
-            });
           }
-          if (glow || Math.abs(runner - t.x) < 108 || veil < 4 || ctx.hintOn || light > 0 || ctx.t - called < 4)
-            txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
+          txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
+          if (queue.includes(t)) {
+            g.strokeStyle = ink;
+            g.lineWidth = 6;
+            rr(g, t.x - 46, t.y - 46, 92, 92, 22);
+            g.stroke();
+          }
+          if (veil > 4 && !glow) {
+            g.fillStyle = ink + "44";
+            g.fillRect(t.x - 38, t.y + 33, 76, 5);
+          }
         }
-        txt(g, boostJump <= 0 ? "↑ salto" : "↑ " + Math.ceil(boostJump), 613, 361, {
-          size: 26,
-          color: "#fff",
-          stroke: "#192342",
-          sw: 5,
+        txt(g, boostJump <= 0 ? "⇈" : String(Math.ceil(boostJump)), 675, 361, {
+          size: 42,
+          color: light > 0 ? "#fff" : ink,
         });
         if (mimic) {
           const hop = Math.abs(Math.sin(ctx.t * 15)) * 10;
-          card(g, mx - 28, my - 63 - hop, 56, 54, { fill: "#ff8760", fill2: "#bc3437", r: 9 });
-          txt(g, mimic.ch, mx, my - 35 - hop, { size: 33, color: "#fff" });
+          card(g, 45 - 28, 415 - 63 - hop, 56, 54, { fill: "#ff8760", fill2: "#bc3437", r: 9 });
+          txt(g, mimic.ch, 45, 415 - 35 - hop, { size: 33, color: "#fff" });
           g.fillStyle = "#48242f";
-          g.fillRect(mx - 20, my - 11 - hop, 11, 10 + hop);
-          g.fillRect(mx + 10, my - 11 - hop, 11, 18 - hop);
+          g.fillRect(45 - 20, 415 - 11 - hop, 11, 10 + hop);
+          g.fillRect(45 + 10, 415 - 11 - hop, 11, 18 - hop);
         }
-        if (guard > 0) person(g, 61 + stone * 508, 875, 0.85, suit, ctx.t * 6, { walk: 1, face: 1 });
-        person(g, runner, feet, 0.65, suit, ctx.t * 3, { walk: target ? 1 : 0, face: runner < from ? -1 : 1 });
-        if (cargo) txt(g, cargo.ch, runner, feet - 96, { size: 38, color: "#ffea8a", stroke: "#2d1520", sw: 7 });
+        if (target) {
+          // Move the grapnel, keeping the clue and the assembled word readable.
+          g.save();
+          g.globalAlpha = 0.7;
+          g.strokeStyle = ink;
+          g.lineWidth = 5;
+          g.beginPath();
+          g.moveTo(side(), height());
+          g.lineTo(runner, feet);
+          g.stroke();
+          g.beginPath();
+          g.arc(runner, feet, 21, 0, 6.29);
+          g.stroke();
+          g.restore();
+        }
       },
       dir(d) {
         if (d === "up") {
@@ -1189,10 +1223,7 @@ export const deletrea: GameDef = mission({
           return;
         }
         if (d === "down") {
-          if (!target && !tiles[cursor].used && cooling <= 0 && wait <= 0) {
-            leap = light > 0;
-            move(tiles[cursor]);
-          }
+          selectTile(tiles[cursor]);
           return;
         }
         cursor = (cursor + (d === "left" ? -1 : 1) + tiles.length) % tiles.length;

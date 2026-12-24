@@ -123,7 +123,25 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             await p.waitForTimeout(1700);
           }
           let taps = 0;
-          for (let k = 0; k < (id === "simon" ? 10 : 5); k++) {
+          if(id==="deletrea"){
+            // Select rendered keys using the spoken target, including repeats and accents.
+            for(let k=0;k<200;k++){
+              const key=await p.evaluate(()=>{
+                if(W.ans.length)return "done";
+                const {tiles,filled,target,cooling}=__quest.session().scene.dbg();
+                if(target||cooling>0)return null;
+                const letter=Array.from(W.cards.find(w=>w.id===W.t).es.replace(/\s/g,""))[filled];
+                const t=tiles.find(a=>!a.used&&a.ch===letter);
+                if(!t)throw Error("Missing unused key "+letter);
+                const b=document.querySelector("canvas").getBoundingClientRect();
+                return [b.left+b.width*t.x/720,b.top+b.height*t.y/1000];
+              });
+              if(key==="done")break;
+              if(key){await p.touchscreen.tap(...key);taps++;}
+              await p.waitForTimeout(110);
+            }
+          }
+          for (let k = 0; id !== "deletrea" && k < (id === "simon" ? 10 : 5); k++) {
             const o = await p.evaluate((id) => {
               // A Simón round contains several spoken answers. Follow speech in order,
               // never the private solution or the round's original target after each tap.
@@ -152,7 +170,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           const w = a.filter((x) => !x).length;
           if (
             w ||
-            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja", "conecta", "buscaminas", "burbujas", "bloques", "columnas", "pildoras", "gemas"].includes(id) && !a.length) ||
+            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja", "conecta", "buscaminas", "burbujas", "bloques", "columnas", "pildoras", "gemas", "deletrea"].includes(id) && !a.length) ||
             ((id === "bloques" || id === "columnas" || id === "pildoras" || id === "gemas") && a.length < 2) ||
             (id === "burbujas" && a.length < 2) || // load, shoot twice from the cannon, then load again
             (id === "simon" && a.length < 3)

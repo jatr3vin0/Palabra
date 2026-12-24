@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Deletrea. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Parejas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -321,3 +321,12 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Breach a rival fortress by detonating crystal clusters and intercept its incoming volley with the next blast.
 - Replaced passive rival damage with three defenses. Word power arms a fuse. Matching blasts break bricks, including fuse pairs, and intercept volleys. Five lane patterns telegraph incoming debris. The final gate needs a blast after the last word.
 - Replayed 1/5/10, including dragging and direct drops. Contracts 70/70 and a further 280/280 across all four falling games. Listening 20/20. WebKit taps and phone 10/10 each. Reviewed 40 captures.
+
+## Word games
+
+### Deletrea · complete
+
+- Plays 1/5/10. Bars hide the only visual clue. The runner lands over the letters. A wrong tap reshuffles the keyboard under the next finger, which cost me another heart.
+- Hook. Race a rising lava shaft by building a staircase one letter at a time, then ride a chain lift through the unlocked vault.
+- Moved the climb to side chains and uncovered the picture. Grapple letters in sequence, bank lift boosts and stay ahead of lava. Flooded rooms, alternating sides and twin hot tiles change the route. Misses show the spelling and clear queued keys.
+- Replayed 1/5/10, including a deliberate miss and recovery. Lowered the lift to clear the banner. Contracts 70/70, WebKit full spellings and phone 10/10 each. Reviewed 40 captures.
