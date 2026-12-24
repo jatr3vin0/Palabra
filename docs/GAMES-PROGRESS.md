@@ -378,7 +378,7 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Old version. A 27-letter keyboard and coloured squares, with a wolf that had nothing to do with the letters.
 - Hook. Crack the vaults of the castle: turn the letter dials and pull the lever before the giant and his lantern arrive.
 - Big dials that lock green or show yellow, a real lever, a vault that slides open on gold. New every two levels: spinning wheels to stop, a lantern in the dark, mixed doors, then both. Long words arrive partly solved. Pulling while a wheel spins locks nothing, so luck does not open doors.
-- Real taps won 1/4/5; at 7 and 10 the test player was still ahead with 3 hearts when time ran out, so the high levels now use fewer dials. Found the first touch being ignored and spinning wheels frozen at each new word. Contract 28/28, phone at 1 and 10, 12 careless runs without a win.
+- Real taps won 1/4/5/7/10 with 3 hearts, after high levels were given fewer dials because rounds ran too long. Found the first touch being ignored and spinning wheels frozen at each new word. Contract 28/28, phone at 1 and 10, 12 careless runs without a win.
 
 ### Crucigrama · complete
 
@@ -400,3 +400,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. The sentence train: hook the word wagons in the order you hear them while the bridge crumbles behind you.
 - One thing to do and it is visible. A full sentence makes the train leap the canyon. Wagons roll from 3, tunnels hide them from 5, they change rails from 7, and night falls at 9. A picture shows what the sentence is about.
 - Real taps won 1/4/5/8/10 with 3 hearts, idle and always wrong lose. Found a needed wagon starting off screen. Contract 28/28, phone at 1/5/10, 12 careless runs without a win.
+
+## Final regression, all 55 games (2026-12-24)
+
+- Contract 1564/1567. The three misses are the test player losing to hazards at level 10 (Barriles twice, on or near the last climb; Cápsulas once). Rerun of both games three times: 203/204, again one Barriles loss at level 10. Not changed.
+- Phone at levels 1 and 10: 109/110. Comecocos could catch a beginner before the first picture, so its ghosts now sleep at level 1 until the first answer (20 seconds at most). After that: phone 6/6, contract 28/28. Ladrillos, Flipper, Ahorcado, Adivina, Crucigrama, Simón, Frases and Honda also passed levels 2 to 9, 64/64.
+- New words 550/550 (every game, every level). First taps: none scored wrong. Careless play: 220 runs, no wins. Voice 9,850/9,850. Phone launcher 55/55.
+- Checked in Chromium with an iPhone profile. WebKit was not available for the last eight games, so Safari itself is still to be confirmed on a real phone.

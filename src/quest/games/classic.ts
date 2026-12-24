@@ -113,8 +113,12 @@ export function chase(c: GameCtx, radio = false) {
     read = 3.2;
     want = -1;
   }
+  // A first-timer meets one thing at a time: at level 1 the ghosts sleep until the first answer, 20 seconds at most.
+  let answered = false;
+  const asleep = () => radio && level === 1 && map === 1 && !answered && t < 20;
   function collect() {
     if (!call || !fruit.includes(a)) return;
+    answered = true;
     const w = call.target,
       ok = call.options[fruit.indexOf(a)] === w;
     c.answer(ok, X(a), Y(a));
@@ -170,7 +174,7 @@ export function chase(c: GameCtx, radio = false) {
   }
   setup();
   function catchUp() {
-    if (wait || grace > 0) return;
+    if (wait || grace > 0 || asleep()) return;
     for (const h of hunters) {
       if (h.retreat || h.a !== a) continue;
       if (fright) {
@@ -320,7 +324,7 @@ export function chase(c: GameCtx, radio = false) {
     fright = Math.max(0, fright - dt);
     for (const h of hunters) h.retreat = Math.max(0, h.retreat - dt);
     elapsed += dt;
-    enemyT += dt;
+    if (!asleep()) enemyT += dt;
     if (elapsed >= rate) {
       elapsed -= rate;
       move();
@@ -461,6 +465,7 @@ export function chase(c: GameCtx, radio = false) {
         continue;
       }
       render(h.a, h.from, enemyT / slow());
+      if (asleep()) label(g, "💤", 24, -24 + Math.sin(c.t * 3 + i) * 3, 24);
       // The game is paused during the listening preview. Keep all cards readable.
       if (call && fruit.some((v) => Math.min(dist[h.a][v], dist[h.from][v]) <= 1)) g.globalAlpha = 0.17;
       const color = fright ? (fright < 1 && Math.sin(t * 24) > 0 ? "white" : "#5195ef") : palette[i];
