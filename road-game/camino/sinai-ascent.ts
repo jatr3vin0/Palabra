@@ -1,4 +1,4 @@
-import {ink,world} from './art.ts'
+import {ink,world,caption} from './art.ts'
 import {robe} from './costume.ts'
 import {resolveHeartHit} from './armor.ts'
 import {clamp} from './route.ts'
@@ -135,7 +135,7 @@ export function paintAscent(c:CanvasRenderingContext2D,g:ReturnType<typeof ascen
   box(0,Y(0),w,h,'#d59452')
   for(let j=0;j<3;j++){
    const y=(6+j*8-s.distance)*.55
-   if(y>0&&y<3)text('Frena',w*.22,Y(y)-12,16,'#ffefac');box(0,Y(y),w,u,'#34283f');text('¡Salta!',w/2,Y(y)+20,14)
+   if(y>0&&y<3)text('Frena',w*.22,Y(y)-12,16,'#ffefac');if(caption('¡Salta!')){box(0,Y(y),w,u,'#34283f');text('¡Salta!',w/2,Y(y)+20,14)}
    if(!(s.stars&1<<j))icon(j%2?6:2,y,'coin')
   }
  }else{
@@ -158,7 +158,7 @@ export function paintAscent(c:CanvasRenderingContext2D,g:ReturnType<typeof ascen
     text('refugio',door,floor-u*.88,11,'#dcffff')
    }
    box(x-u*.47,0,u*.94,Y(s.y),'#a12e2740')
-   box(x-32,h*.33-21,64,28,'#552330',6);text('¡Cae!',x,h*.33,17,'#ffe98b')
+   if(caption('¡Cae!')){box(x-32,h*.33-21,64,28,'#552330',6);text('¡Cae!',x,h*.33,17,'#ffe98b')}
    text(side>0?'››':'‹‹',x+side*u,h*.33,23,'#fff6c0')
   }
   if(s.fall>0)icon(s.rock,s.fall,'rock')

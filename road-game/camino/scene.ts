@@ -1,4 +1,4 @@
-import {ink,world} from './art.ts'
+import {caption,ink,signTop,world} from './art.ts'
 import {robe} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
@@ -53,13 +53,14 @@ function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,
  const floor=clamp(h*.71-(person.rise||0)*u,person.y*u+h*.23,person.y*u+h*.81)
  const X=(x:number)=>w/2+(x-camera)*u,Y=(y:number)=>floor-y*u
  const label=(x:number,y:number,str:string,color='#27233c')=>{
+  if(!(str=caption(str)))return
   const width=str.length*7.6+12,a=clamp(X(x),width/2,w-width/2)
   const desired=Y(y)
   const avatar=(g.s as any)
   const playerY=Y(avatar.y)
   const nearby=Math.abs(a-X(avatar.x))<width/2+u*.56&&desired>playerY-u*2.3&&desired<playerY+16
-  const baseline=clamp(nearby?playerY-u*2.45:desired,18,h*.755);const caption=()=>{box(a-width/2,baseline-15,width,22,color,6);text(str,a,baseline+1,13)}
-  if(!world('caption',c,caption))caption()
+  const baseline=clamp(nearby?playerY-u*2.45:desired,18,h*.755);const plate=()=>{if(caption(str)){box(a-width/2,baseline-15,width,22,color,6);text(str,a,baseline+1,13)}}
+  if(!world('caption',c,plate))plate()
  }
  function icon(k:string,x:number,y=0,str='',size=1){
   at(X(x),Y(y),u*.011*size,()=>draw(k,s.t))
@@ -87,8 +88,9 @@ export function paintScene(c:CanvasRenderingContext2D,g:ReturnType<typeof scene>
  if(s.art)p.icon(s.art,s.x+.42*s.dir,s.y+.85*s.scale,'',.65)
  world("flush",c,true)
  g.over(p)
- box(w*.05,h*.83,w*.9,33,'#24223dee',10)
- text(s.ttl>0?s.msg:s.score+'   ·   '+s.coins+' monedas',w/2,h*.83+22,Math.min(15,w/28))
+ const news=s.ttl>0?s.msg:s.score+'   ·   '+s.coins+' monedas'
+ if(caption(news)===news){box(w*.05,h*.83,w*.9,33,'#24223dee',10);text(news,w/2,h*.83+22,Math.min(15,w/28))}
+ else{const short=caption(news);if(short){const wide=Math.min(w*.8,short.length*11+34),top=signTop(w,h);if(caption(short)){box(w/2-wide/2,top,wide,33,'#24223dee',12);text(short,w/2,top+23,16)}}}
  c.restore()
 }
 const landscapeMotifs=[

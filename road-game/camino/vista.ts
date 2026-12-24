@@ -1,7 +1,7 @@
 import {dawn,lightRoad} from './horizon.ts'
 import {response} from './effects.ts'
 import {robe} from './costume.ts';
-import {ink,world,objectiveScale} from './art.ts';
+import {caption,ink,world,objectiveScale} from './art.ts';
 import {length,run,clamp,boatAt,logSink,afloat,ferry} from './route.ts';
 export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:number,H:number){
  const {s,task,goal,pickups}=g;
@@ -465,13 +465,13 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    const unit=Math.max(.001,project(b.x,0,d).l/100)
    at(0,-b.height*100,b.z===current?.z?objectiveScale(image,unit)/unit:1,()=>draw(image,t));
    if(!s.trace&&task()[3].some(o=>o.move==="miss"&&o.z===b.z))return
-   if(active&&(s.flowers||s.crossing)&&b.move==='green'){box(-104,-188,208,55,s.clock%4<2.45?'#075540':'#891b32',8);text(s.clock%4<2.45?'Pasa':'Espera',0,-148,40,cream)}
+   if(active&&(s.flowers||s.crossing)&&b.move==='green'){if(caption(s.clock%4<2.45?'Pasa':'Espera')){box(-104,-188,208,55,s.clock%4<2.45?'#075540':'#891b32',8);text(s.clock%4<2.45?'Pasa':'Espera',0,-148,40,cream)}}
    if(active&&(s.lions||s.valley||s.fog||s.fair||s.saltRoad||s.meadow||s.ravine||s.woods||s.flowers||s.crossing)&&b.move==='heal'){
     box(-70,-184,140,18,shade,5);box(-67,-181,134*clamp(s.held/.34,0,1),12,'#60ffd4',4)
    }
-   if(active&&s.crossing&&b.move==='toss'){box(-115,-239,230,58,shade,8);text('Acción',0,-196,42,cream)}else if(active&&b.move==='toss')text(s.lions||s.valley||s.fair||s.meadow||s.crossing?'Acción':'↑',0,-140,45,cream);
-   if((s.saltRoad||s.meadow||s.ravine||s.woods||s.flowers||s.crossing)&&active&&b.move==='pushEnd'){box(-108,-193,216,55,shade,8);text('Centro',0,-152,42,cream)}
-   else if(s.saltRoad&&active&&['press','heal'].includes(b.move)){box(-86,-146,172,47,shade,8);text(b.move==='heal'?'Mantén':'Acción',0,-112,37,cream)}
+   if(active&&s.crossing&&b.move==='toss'){if(caption('Acción')){box(-115,-239,230,58,shade,8);text('Acción',0,-196,42,cream)}}else if(active&&b.move==='toss')text(s.lions||s.valley||s.fair||s.meadow||s.crossing?'Acción':'↑',0,-140,45,cream);
+   if((s.saltRoad||s.meadow||s.ravine||s.woods||s.flowers||s.crossing)&&active&&b.move==='pushEnd'){if(caption('Centro')){box(-108,-193,216,55,shade,8);text('Centro',0,-152,42,cream)}}
+   else if(s.saltRoad&&active&&['press','heal'].includes(b.move)){if(caption(b.move==='heal'?'Mantén':'Acción')){box(-86,-146,172,47,shade,8);text(b.move==='heal'?'Mantén':'Acción',0,-112,37,cream)}}
    else if(active&&(['press','dive','heal','duck'].includes(b.move)))text('↓',0,-140+Math.sin(t*6)*6,53,cream)
   })
  }
@@ -551,8 +551,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  }
  if(s.valley&&s.arena){
   const msg=s.arena<2?['¡A la izquierda!','¡Salta la onda!','¡Agáchate!'][s.counters]:'¡Salta y cae en el sello!'
-  box(W*.14,H*.267-22*u,W*.72,44*u,'#27162ef5',12*u)
-  text(msg,W/2,H*.267,21*u,cream)
- }else if(s.note)text(s.notice,W/2,H*.92,22*u,shade);
- if(s.delay){box(0,H*.48,W,55,'#562134e6');text(task()[2],W/2,H*.48+32,Math.min(19,W/task()[2].length*1.7),cream)}
+  if(caption(msg)){box(W*.14,H*.267-22*u,W*.72,44*u,'#27162ef5',12*u);text(msg,W/2,H*.267,21*u,cream)}
+ }else if(s.note)text(s.notice,W/2,caption(s.notice)===s.notice?H*.92:H*.5,22*u,shade);
+ if(s.delay&&caption(task()[2])){box(0,H*.48,W,55,'#562134e6');text(task()[2],W/2,H*.48+32,Math.min(19,W/task()[2].length*1.7),cream)}
 }

@@ -1,5 +1,5 @@
 import {dawn,lightRoad} from './horizon.ts'
-import {ink,world} from './art.ts'
+import {caption,ink,signFilter,signTop,world} from './art.ts'
 import {robe} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
@@ -377,6 +377,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
  c.fillStyle=sky;c.fillRect(0,0,w,h)
  const base=h*.77,u=Math.min(w/7.7,h/7.6),mid=w*.5
  function tag(str:string,x:number,y:number,color='#23304a'){
+  if(!(str=caption(str)))return
   let f=clamp(u*.29,12,18),width=str.length*f*.63+17
   x=clamp(x,width/2,w-width/2)
   box(x-width/2,y-f,width,1.6*f,color,6);text(str,x,y+.14*f,f,'#ffefcd')
@@ -386,10 +387,10 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   for(let j=0;j<16;j++){box(a*j,base,a-2,h,'#19203c');line('#466074',3,a*j,base,a*j+a,base)}
   for(const j of [1,13]){
    const door=j*a
-   const caption=clamp(door,55,w-55)
+   const middle=clamp(door,55,w-55)
    box(door-a*.8,base-u*2,a*1.6,u*2,'#0b122b',a*.6)
-   line('#879cb9',2,caption,base-u*2.75,door,base-u*2.1)
-   tag(j===1?'entrada':'salida',caption,base-u*3)
+   line('#879cb9',2,middle,base-u*2.75,door,base-u*2.1)
+   tag(j===1?'entrada':'salida',middle,base-u*3)
   }
   box(6*a,base-u*.4,2*a,.4*u,'#bc7954')
   at(a*(1+s.tx),base-s.y*u,u*.014,()=>draw('runner',s.t));return
@@ -498,6 +499,6 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,rafting:river},true))draw('boy',s.t)
  })
  if(!river&&s.z>125)at(mid,y+u*.85+u*clamp((s.z-s.cart)*.065,0,2),u*.026,()=>draw('wagon',s.t))
- if(river)tag(s.logTime>0?'¡Tronco! '+s.logTime.toFixed(1)+' s':s.crumbs+' / 2 patos',mid,h*.056);else if(s.guide&&s.dye>0)tag('Rojo · '+Math.ceil(s.dyed)+' s',mid,h*.056)
+ if(river)tag(s.logTime>0?'¡Tronco! '+s.logTime.toFixed(1)+' s':s.crumbs+' / 2 patos',mid,signFilter?signTop(w,h)+14:h*.056);else if(s.guide&&s.dye>0)tag('Rojo · '+Math.ceil(s.dyed)+' s',mid,signFilter?signTop(w,h)+14:h*.056)
  if(s.ttl>0)tag(s.flash,mid,h*.40,'#175852')
 }

@@ -1,4 +1,4 @@
-import {ink} from './art.ts';
+import {ink,caption} from './art.ts';
 type Journal={pulley?:boolean,siding?:boolean,supply?:boolean,walkway?:boolean,balcony?:boolean,ridge?:boolean,stars:number[],coins:number,rope:boolean,ferry:boolean,cottage:boolean,bag:string[],use:string,seen:number}
 function readJourney():Journal{
  const blank={stars:[],coins:0,rope:false,ferry:false,cottage:false,bag:[],use:'',seen:-1};
@@ -141,7 +141,7 @@ export function atlas(target:HTMLElement,entries:{world:string,name:string,id:nu
    const id=focus-k+i;
    oval(x,y,33,33,'#5d472e');oval(x,y-4,30,30,i===k?'#ffca5c':open(id)?'#fff3c5':'#685e59');
    text((id+1).toString(),x,y+5,27,open(id)||i===k?'#4d3221':'#e8e1cf');
-   if(journal.stars[id]){box(x-35,y+25,70,25,'#263f36',12);text('★'.repeat(journal.stars[id]),x,y+44,18,'#ffce63')}
+   if(journal.stars[id]){if(caption('★'.repeat(journal.stars[id]))){box(x-35,y+25,70,25,'#263f36',12);text('★'.repeat(journal.stars[id]),x,y+44,18,'#ffce63')}}
    if(i===k)at(x,y-35,.83,()=>draw('boy'))
   }
  }

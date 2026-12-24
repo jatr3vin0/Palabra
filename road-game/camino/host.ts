@@ -10,11 +10,19 @@ import {run,clamp} from './route.ts'
 import {sideView} from './side-view.ts'
 import {vista} from './vista.ts'
 import {passage,drawPassage} from './passage.ts'
+import {cue,chapter,passages,coachTalk,sign,type Press} from './coach.ts'
+import {director} from './director.ts'
+import {setSigns} from './art.ts'
+import {burst,clearBursts,coinHome,paintBursts} from './feedback.ts'
+import {length} from './route.ts'
 import {touchInput,laneAxis} from './touch.ts'
 import {ink,world} from './art.ts'
+import {heroSpot} from './costume.ts'
 import {portal,portalArrival} from './portal.ts'
 import type {PracticeHost} from './practice.ts'
 export type SfxName = "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump" | "warp" | "shatter" | "crash";
+/** word: the Spanish word being played · task: what to do now · call: urgent, now · near: the name of a thing beside the hero */
+export type Say = 'word' | 'task' | 'call' | 'near';
 export interface RoadConfig {
   stretch: number;
   seed: number;
@@ -26,9 +34,13 @@ export interface RoadConfig {
   help: { lives: number; shield: number; revive: number; hints: number; enemySlow: number; coinBonus: number };
   hero: { stage: number; gender: "boy" | "girl"; sprite?: HTMLImageElement | null };
   words?: Array<{ es: string; en: string; emoji: string }>;
-  host: PracticeHost & { speak(es: string): void; sfx(name: SfxName): void };
+  host: PracticeHost & { speak(es: string, how?: Say, done?: () => void): void; sfx(name: SfxName): void;
+    /** Is there a recording of this exact line? Full-frame paths only write what can be heard. */
+    voiced?(es: string): boolean };
   /** The page draws its own buttons over the scene (paths without a built-in button row). */
   pads?: boolean;
+  /** Full frame: the path fills a w x h logical screen of any shape. The page draws hearts, words and buttons over it. */
+  view?: { w: number; h: number };
 }
 export interface RoadResult {
   win: boolean; stars: 0 | 1 | 2 | 3; coins: number; shards: number; deaths: number; seconds: number; wordsHeard: string[];
@@ -37,7 +49,15 @@ export interface RoadGame {
   start(): void; pause(): void; resume(): void; destroy(): void;
   setScale(cssPixelsPerLogical: number): void;
   input: { setLeft(v: boolean): void; setRight(v: boolean): void; setJump(v: boolean): void; setDown(v: boolean): void };
-  state(): { lives: number; maxLives: number; progress: number; coins: number; shards: number; task: number; tasks: number; portals: number[]; portal: boolean; waiting: boolean; cards: boolean; row: boolean };
+  state(): { lives: number; maxLives: number; progress: number; coins: number; shards: number; task: number; tasks: number; portals: number[]; portal: boolean; waiting: boolean; cards: boolean; row: boolean;
+    /** What the page shows around the scene (full frame). */
+    word: string; known: boolean; line: string; press: string; grip: string; busy: boolean; scene: string; steer: boolean; secret: boolean; inside: boolean; hints: number };
+  /** The page's own buttons for the bonus room, a hint and "say it again". */
+  secret(): void; hint(): void; again(): void;
+  /** Path 1 walks while the thumb rests on the pad: -1, 0 (straight on) or 1. null = thumb lifted. */
+  steer(lane: number | null): void;
+  /** The screen changed shape. */
+  frame(w: number, h: number): void;
   /** Test hook: the lane of the right gate while a portal is open. */
   solvePortal(): number | null;
   /** Test hook: the running parts, for scripted play. */
@@ -60,6 +80,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const tasks='words' in course?course.words:course.sections.flatMap(z=>z.words);
  const context=canvas.getContext('2d')!,{box,text}=ink(context);
  const {host}=cfg,heard=new Set<string>(),ids=new Map<string,string>(),helped=new Set<string>(),touch=touchInput();
+ let view=cfg.view?{...cfg.view}:null
+ const show=view?director(canvas,()=>view!,(es,done)=>say(es,'call',done),name=>host.sfx(name as SfxName)):null
  let frame=0,running=false,started=false,dead=false,previous=0,acc=0,seconds=0,scale=1;
  let left=false,right=false,jumping=false,down=false,target:number|null=null;
  let seenStage=false,extra:ReturnType<typeof passage>|ReturnType<typeof stages[number]>|null=null;
@@ -67,13 +89,14 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const game:any='words' in course?run(course,cfg.seed,notify,kit):platform(course,cfg.seed,notify,kit);
  const s=game.s;s.hero=cfg.hero;
  const bank=voiceBank(entries)
- const say=(line:string)=>{const clip=clipFor(bank,line);if(clip)host.speak(clip)}
+ const heardLine=(line:string)=>!!host.voiced?.(line)
+ const say=(line:string,how:Say='word',done?:()=>void)=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
  if(fieldMode(course.id))s.engaged=true
  let cards:ReturnType<typeof recognition>|undefined
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
  const stops=new Set(host.gate?portalStops(course,journeyGuide[course.id]):[])
  const marks=[...stops]
- let gateway:ReturnType<typeof portal>|null=null,arrival=0,arriving=false,warm=0,streak=0,easing=1
+ let gateway:ReturnType<typeof portal>|null=null,arrival=0,arriving=false,warm=0,streak=0,easing=1,flash=1
  const useHint=game.hint
  game.hint=()=>{const used=useHint();if(used)helped.add(game.task()[0]);return used}
  function openGateway(){
@@ -88,7 +111,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   gateway=portal(s,gate,{id:course.id,first:!!host.firstGate?.(),streak,maxLives:s.stats.lives,shot,say:es=>host.speak(es),sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
-   arriving=true;warm=0;arrival=0;easing=0;say(game.task()[0])
+   arriving=true;flash=warm=0;arrival=0;easing=0;before=place()
+   if(view&&side&&heardLine(game.zone().name)){sceneName=game.zone().name;sceneTime=2.6;say(sceneName,'call')}
+   say(game.task()[0])
   })
   return true
  }
@@ -111,8 +136,14 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    const id=ids.get(es)
    if(id!==undefined&&!skill){host.report(id,value,helped.has(es));if(value===true)helped.delete(es)}
   }
+  if(view){
+   // Full frame: the coach speaks every instruction (see coaching), so only urgent calls are left to say here.
+   if(kind==='callout'&&extra){const call=heardLine(data)?data:String(data).split(/(?<=[.!])\s+/).reverse().find(heardLine);if(call)say(call,'call')}
+   if(kind==='speak'&&!extra&&data!==game.task()[1])say(game.task()[0])
+   effects(kind,data)
+  }else
   if(course.id===2&&extra&&kind==='callout'&&['¡Fuego!','¡Huevo!','Lanza'].includes(data))say(data)
-  if(kind==='speak'&&(!fieldMode(course.id)||extra||data!==game.task()[1]))say(extra?data:game.task()[0]);
+  if(!view&&kind==='speak'&&(!fieldMode(course.id)||extra||data!==game.task()[1]))say(extra?data:game.task()[0]);
   if(signals[kind])host.sfx(signals[kind]);
   if(kind==='win'||kind==='lose'){
    const win=kind==='win';pause();
@@ -120,14 +151,15 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   }
  }
  let thumb=-1,lane=0
- const dock=course.id===0
+ const dock=course.id===0,row=dock&&!view
  const steerLane=(x:number)=>x<120?-1:x<240?0:1
  function clear(){thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
  function pause(){running=false;study.hide();cancelAnimationFrame(frame);clear()}
  function resume(){if(!started||running||dead||s.done)return;running=true;previous=performance.now();frame=requestAnimationFrame(tick)}
  function detour(){
+  if(show&&!show.busy()){const inside=!!extra||s.trailStep===6;show.iris(inside||s.trailStep?null:{es:coachTalk.secret,art:['🗝️','⭐']})}
   clear();extra=extra||s.trailStep===6?null:passage(s,notify,()=>{extra=null;if(s.trailStep<6)detour();else{clear();say(game.task()[0])}});
-  say(extra?.tip||game.task()[0])
+  if(!view)say(extra?.tip||game.task()[0]);else if(!extra)say(game.task()[0])
  }
  const swipes=new Set<number>(),controls=()=>extra||game;
  const input={
@@ -139,13 +171,17 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  canvas.style.touchAction='none';
  const pos=(e:PointerEvent)=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)/scale,(e.clientY-r.top)/scale]};
  const high=dock||!!cfg.pads // the bonus-room button sits in the top strip when buttons cover the bottom corner
- const available=()=>!!extra||s.awarded>=4&&s.trailStep!==6&&!s.delay;
+ // The big challenge has no way out at first (leaving it by accident would be one more unexplained cut); after a while it can be skipped.
+ let stageTime=0
+ const available=()=>view&&extra&&!('k' in extra)?stageTime>75:!!extra||s.awarded>=4&&s.trailStep!==6&&!s.delay;
  canvas.addEventListener('pointerdown',e=>{
   if(!running)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);
   const [x,y]=pos(e);
-  if(gateway){gateway.pointer(x,y,true);return}
+  if(show?.busy()){show.tap();return}
+  if(gateway){gateway.pointer(...(view?gateway.view(x,y):[x,y]) as [number,number],true);return}
   arriving=false
-  if(dock&&y>=890){
+  if(view){touch.begin(e.pointerId,x,y,performance.now(),s.x);return}
+  if(row&&y>=890){
    if(x<360){thumb=e.pointerId;lane=steerLane(x);target=null}
    else if(x<540)controls().jump()
    else {swipes.add(e.pointerId);controls().down()}
@@ -157,18 +193,100 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  },options);
  canvas.addEventListener('pointermove',e=>{
   if(!running)return;
-  const [x,y]=pos(e);if(gateway){if(e.buttons||e.pointerType==='touch')gateway.pointer(x,y,false);return}if(e.pointerId===thumb){lane=steerLane(x);return}const a=touch.move(e.pointerId,x,y,720,!side&&!extra);
-  if(a==='action'){swipes.add(e.pointerId);controls().down()}else if(a)target=clamp(a.origin+a.dx/83,-2.5,2.5)
+  const [x,y]=pos(e);if(gateway){if(e.buttons||e.pointerType==='touch')gateway.pointer(...(view?gateway.view(x,y):[x,y]) as [number,number],false);return}if(e.pointerId===thumb){lane=steerLane(x);return}const a=touch.move(e.pointerId,x,y,view?.w??720,!side&&!extra);
+  if(a==='action'){swipes.add(e.pointerId);controls().down()}else if(a)target=clamp(a.origin+a.dx/(view?Math.min(83,view.w*.115):83),-2.5,2.5)
  },options);
  canvas.addEventListener('pointerup',e=>{if(e.pointerId===thumb)thumb=-1;swipes.delete(e.pointerId);if(running&&touch.end(e.pointerId,performance.now())==='jump')controls().jump()},options);
  for(const type of ['pointercancel','lostpointercapture'] as const)canvas.addEventListener(type,e=>{if(e.pointerId===thumb)thumb=-1;touch.cancel(e.pointerId);swipes.delete(e.pointerId)},options);
+
+ function scenery(c:CanvasRenderingContext2D,w:number,h:number){
+  c.save();c.beginPath();c.rect(0,0,w,h);c.clip();world("begin",c,w,h,course.id)
+  if(extra&&'renderStage' in extra)extra.renderStage(c,w,h);else if(extra&&'k' in extra)drawPassage(c,extra,s,w,h);else if(side)sideView(c,game,w,h);else vista(c,game,w,h)
+  world("flush",c);c.restore()
+ }
+ // ---- full frame: scene changes, the coach and the small signs ----------------------------------
+ const place=()=>{const b=controls().s as any;return {b,x:b.x,y:b.y||0,z:b.z||0,door:['room','mirror','cellar','tunnel'].map(k=>k==='room'?(b===s&&!side?0:b.room||0):!!b[k])}}
+ let before=place(),sceneName='',sceneTime=0
+ /** After every step: did the hero jump to another spot, or did the picture change? Then the director shows how. */
+ function cut(){
+  const was=before,now=before=place()
+  if(!show||show.busy())return !!show?.busy()
+  if(was.b!==now.b)return false
+  const changed=now.door.findIndex((d,i)=>d!==was.door[i])
+  if(changed>=0){
+   show.iris();const line=changed?passages[['room','mirror','cellar','tunnel'][changed]]?.[now.door[changed]?0:1]:side&&now.b===s?game.zone().name:''
+   if(line&&!(changed===1&&now.b===s))say(line,'call')
+   return true
+  }
+  const far=Math.abs(now.x-was.x)>1.1||Math.abs(now.y-was.y)>1.1||Math.abs(now.z-was.z)>1.5
+  if(far)show.glide(now.b,[was.x,Math.max(was.y,-1),was.z],[now.x,now.y,now.z])
+  return far
+ }
+ // Test hook: a recorded run is fed through the real loop, so scene changes, speech and pictures can be checked as a player meets them.
+ let script:null|{main:number[][],stage:number[][]}=null
+ function play(){
+  for(;;){
+   const rows=extra&&!('k' in extra)?script!.stage:script!.main,row=rows[0]
+   if(!row){script=null;return}
+   if(row[0]===0){controls().jump();rows.shift()}else if(row[0]<0){controls().down();rows.shift()}
+   else{row[0]--;const [n,axis,hold]=row;if(!n)rows.shift();controls().step(1/120,axis,!!hold);return}
+  }
+ }
+ let spoken='',still=0,quiet=0,lastCue=cue('Avanza'),nearSaid='',plain=0
+ const toldAt=new Map<string,number>()
+ function near(){
+  if(side)return game.task()[3].some((p:any)=>Math.abs(p[0]+(s.pushed||0)-s.x)<1.4&&Math.abs(p[1]-s.y)<2.2)
+  return game.task()[3].some((b:any)=>{const d=b.z+s.n*length-s.z;return d>-1&&d<7})
+ }
+ /** One instruction at a time, always spoken: when it changes, and again when the player seems stuck. */
+ function coaching(dt:number){
+  if(s.done||show?.busy()||gateway||study.open)return
+  const word=extra?'':game.task()[0],now=cue(extra?extra.tip||'':pathCall(game,side,course.id),word)
+  if(!extra&&!near())now.press=now.press.filter(p=>p==='left'||p==='right'||p==='up'&&/Salta/.test(now.es))
+  lastCue=now
+  const b=controls().s as any,label=String(b.nearLabel||'').toLowerCase()
+  if(label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
+  const key=word+'|'+now.es
+  if(key!==spoken){still+=dt;if(still<.12)return;spoken=key;still=quiet=0
+   if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
+   if(seconds-(toldAt.get(now.es)??-99)<5)return
+   toldAt.set(now.es,seconds);say(now.es,'task');return}
+  still=0;quiet+=dt
+  if(quiet>9){quiet=0;if(word)say(word);if(now.es)say(now.es,'task')}
+ }
+ const hero={x:0,y:0,k:1} // where the hero stood in the last picture of the path (a portal draws the hero too)
+ function effects(kind:string,data?:any){
+  const w=view!.w,h=view!.h,k=w/canvas.width,at={u:clamp(hero.x*k/w,.1,.9),v:clamp((hero.y-50*hero.k)*k/h,.15,.85)}
+  if(kind==='impact'||kind==='bad')burst('hit','',at)
+  else if(kind==='coin')burst('coin','',at)
+  else if(kind==='report'&&data[1]===true)burst('win','',at)
+  else if(kind==='gem')burst('gold','',at)
+  else if(kind==='good'||kind==='bell')burst('contact','',at)
+ }
+ const shown=(text:string)=>sign(text,line=>heardLine(line)||heardLine(line.toLowerCase()))
+ let blind=false // test hook: skip the drawing to reach a later moment quickly
+ function paint(){
+  if(blind)return
+  const {w,h}=view!
+  context.save();context.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
+  setSigns(shown)
+  try{show!.draw(context,()=>scenery(context,w,h))}finally{setSigns(null)}
+  hero.x=heroSpot.x;hero.y=heroSpot.y;hero.k=heroSpot.k;coinHome.x=w-46;coinHome.y=48
+  if(!show!.busy()){
+   paintBursts(context,w,h)
+   if(flash<.6){flash+=1/60;portalArrival(context,flash,course.id,w,h)}
+   if(sceneTime>0){const a=Math.min(1,sceneTime*2,(2.6-sceneTime)*3),size=Math.min(w*.085,h*.11);context.globalAlpha=Math.max(0,a);context.font='900 '+size+'px system-ui';context.textAlign='center';context.lineJoin='round';context.lineWidth=size*.26;context.strokeStyle='#0a0826';context.strokeText(sceneName,w/2,h*.36);context.fillStyle='#ffffff';context.fillText(sceneName,w/2,h*.36);context.globalAlpha=1}
+  }
+  context.restore()
+ }
  function tick(ms:number){
   if(!running)return;
+  if(show?.busy()){const dt=clamp((ms-previous)/1000,0,.05);previous=ms;acc=0;show.step(dt);paint();if(!show.busy())before=place();frame=requestAnimationFrame(tick);return}
   if(!gateway&&!extra&&stops.has(s.n)&&!s.done)openGateway()
   if(gateway){
-   const dt=clamp((ms-previous)/1000,0,.05),turn=touch.direction(ms,720,false)||Number(right)-Number(left);previous=ms
+   const dt=clamp((ms-previous)/1000,0,.05),turn=touch.direction(ms,view?.w??720,false)||Number(right)-Number(left);previous=ms
    gateway.step(dt,turn)
-   if(gateway){context.save();context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);gateway.draw(context);context.restore()}
+   if(gateway){context.save();if(view){context.setTransform(canvas.width/view.w,0,0,canvas.height/view.h,0,0);gateway.draw(context,view.w,view.h)}else{context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);gateway.draw(context)}context.restore()}
    if(running)frame=requestAnimationFrame(tick);return
   }
   // While a word card is open the path stands still behind it. It is still drawn for a moment, so the card never opens over an empty screen or the portal's flash.
@@ -180,7 +298,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
   acc+=clamp((ms-previous)/1000,0,.085)*(cfg.beginner===false?1:.64)*(arriving||hold?0:.35+.65*easing);previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
-  let axis=touch.direction(ms,720,manual)||Number(right)-Number(left);
+  let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
   while(acc>=1/120&&running){
    const b=controls().s as any
@@ -189,19 +307,26 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    let move=thumb!==-1?(!manual||b.tunnel||s.well?lane:laneAxis(lane,b.x,b.vx)):target===null?axis:clamp((target-s.x)*3-s.vx*.07,-1,1);
    const laundry=dock&&extra&&'renderStage' in extra&&b.guide&&!b.tunnel
 
-   if(manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls() as any).s.v<=0&&!(controls() as any).s.y){target=null;acc=0;break}
-   seconds+=1/120;controls().step(1/120,move,held);acc-=1/120
+   if(!script&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls() as any).s.v<=0&&!(controls() as any).s.y){target=null;acc=0;break}
+   seconds+=1/120;acc-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
+   if(script){play();if(!script)break}else controls().step(1/120,move,held)
+   if(!s.done&&!(!extra&&stops.has(s.n))&&cut())break
    if(!extra&&(stops.has(s.n)&&!s.done||study.blocking())){frame=requestAnimationFrame(tick);return}
   }
   if(!running)return;
   if(!seenStage&&game.task()[0]===journeyGuide[course.id][0]&&!s.delay&&!extra){
    clear();seenStage=true
-   extra=stages[course.id](s,notify,()=>{extra=null;clear();if(!fieldMode(course.id))say(game.task()[0])})
+   show?.iris(chapter(course.id))
+   extra=stages[course.id](s,notify,()=>{extra=null;clear();if(show&&!s.done&&!dead)show.iris({es:coachTalk.won,art:['🏆','⭐'],good:true});if(view||!fieldMode(course.id))say(game.task()[0])})
+  }
+  if(view){
+   sceneTime=Math.max(0,sceneTime-1/60);coaching(1/60);paint()
+   frame=requestAnimationFrame(tick);return
   }
   context.save();context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);
   context.clearRect(0,0,720,175)
   const sceneHeight=dock?715:825
-  context.save();context.translate(0,175);context.beginPath();context.rect(0,0,720,sceneHeight);context.clip();world("begin",context,720,sceneHeight,course.id);if(extra&&'renderStage' in extra)extra.renderStage(context,720,sceneHeight);else if(extra&&'k' in extra)drawPassage(context,extra,s,720,sceneHeight);else if(side)sideView(context,game,720,sceneHeight);else vista(context,game,720,sceneHeight);world("flush",context);context.restore();context.translate(0,175);
+  context.save();context.translate(0,175);scenery(context,720,sceneHeight);context.restore();context.translate(0,175);
   box(10,10,700,120,'#142f36ed',18);text(extra?('k' in extra?extra.trail.name:course.name):game.task()[0],320,43,25,'#ffdf81');
   if(!extra&&s.hints)text('Pista '+s.hints,647,40,19);
   let line='',y=73;context.font='800 19px system-ui';
@@ -229,7 +354,13 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  return {input,pause,resume,start(){if(dead||started)return;started=true;resume();game.reveal();if(fieldMode(course.id))study.blocking()},
   destroy(){if(dead)return;pause();dead=true;abort.abort();canvas.style.touchAction=oldStyle},
   setScale(value){if(value>0)scale=value;clear()},
-  state:()=>({lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,portal:!!gateway,waiting:arriving,cards:study.open,row:dock}),
+  frame(w,h){if(view){view.w=w;view.h=h;clear()}},
+  secret(){if(running&&!show?.busy()&&!gateway&&!study.open&&available())detour()},
+  hint(){if(running&&!extra&&!show?.busy()&&!study.open)game.hint()},
+  again(){if(!running||study.open)return;if(gateway){gateway.call();return}if(!extra)say(game.task()[0]);if(lastCue.es)say(lastCue.es,'task')},
+  steer(v){if(!running||study.open)return;if(show?.busy())return;if(gateway){if(v!==null)gateway.pointer(120+240*(v+1),700,false);return}arriving=false;if(v===null)thumb=-1;else{thumb=-2;lane=v;target=null}},
+  state:()=>({lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,portal:!!gateway,waiting:arriving,cards:study.open,row,
+   word:extra?'':game.task()[0],known:!!extra||s.phase>0||!!s.trace,line:lastCue.es,press:lastCue.press.join(' '),grip:lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
   solvePortal:()=>gateway?gateway.solve():null,
-  debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway})}
+  debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main:number[][],stage:number[][]){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v:boolean){blind=v}})}
 }

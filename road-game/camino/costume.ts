@@ -11,7 +11,10 @@ export function outfitMenu(id:number){
  menu.onchange=()=>{visualTier=+menu.value};
  loadPilgrim(JSON.parse(document.getElementById('sheets')!.textContent!)).then(()=>{dressed=true}).catch(()=>{menu.hidden=true})
 }
+/** Where the hero was drawn last, in canvas pixels: scene changes open and close around the player. */
+export const heroSpot={x:0,y:0,k:1}
 export function robe(c:CanvasRenderingContext2D,s:any,back=false){
+ const spot=c.getTransform();heroSpot.x=spot.e;heroSpot.y=spot.f;heroSpot.k=Math.abs(spot.d)
  const sprite=s.hero?.sprite;
  if(sprite?.naturalWidth&&!back){const w=108*sprite.naturalWidth/sprite.naturalHeight;c.save();c.rotate(.038*Math.sin(s.clock*12));c.drawImage(sprite,-w/2,-108+2*Math.cos(s.clock*14),w,108);c.restore();return true}
  if(world('model',c,'pilgrim',s.clock,{...s,tier:visualTier,back}))return true

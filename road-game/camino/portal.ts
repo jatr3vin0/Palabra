@@ -69,23 +69,28 @@ export function portal(main:any,gate:PortalGate,setup:PortalSetup,finish:()=>voi
    if(age>=.5){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
+ /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
+ const frame=(w:number,h:number)=>{const k=Math.min(w/portalWidth,h/(w>h?770:portalHeight));return {k,W:w/k,H:h/k,ox:(w/k-portalWidth)/2,oy:w>h?(h/k-770)/2-195:(h/k-portalHeight)*.42}}
+ let last=frame(portalWidth,portalHeight)
+ const view=(x:number,y:number):[number,number]=>[x/last.k-last.ox,y/last.k-last.oy]
  function pointer(x:number,y:number,down:boolean){
   if(y<330){if(down)call();return}
   steer(x<portalWidth/3?-1:x<portalWidth*2/3?0:1)
  }
- function draw(c:CanvasRenderingContext2D){
+ function draw(c:CanvasRenderingContext2D,width=portalWidth,height=portalHeight){
+  last=frame(width,height);const L=-last.ox-30,T=-last.oy-30,FW=last.W+60,FH=last.H+60
   const {at,draw:sketch,star}=ink(c),W=portalWidth,H=portalHeight,age=s.t-s.at,neon=(color:string,w:number,a:number,path:()=>void)=>{
    c.strokeStyle=color;c.lineJoin=c.lineCap='round'
    for(const [k,o] of [[4.6,.12],[2.2,.26],[1,.9]]){c.lineWidth=w*k;c.globalAlpha=a*o;path();c.stroke()}
    c.globalAlpha=1
   }
   const round=(x:number,y:number,w:number,h:number,r:number)=>{c.beginPath();c.roundRect(x,y,w,h,r)}
-  c.save()
+  c.save();c.scale(last.k,last.k);c.translate(last.ox,last.oy)
   if(s.shake>0)c.translate(Math.sin(s.t*91)*16*s.shake,Math.cos(s.t*77)*12*s.shake)
   // deep space with a light at the end
   const sky=c.createRadialGradient(W/2,portalEye,6,W/2,portalEye,760)
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
-  c.fillStyle=sky;c.fillRect(-30,-30,W+60,H+60)
+  c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   // stained glass walls and pointed arches of light
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
@@ -184,22 +189,23 @@ export function portal(main:any,gate:PortalGate,setup:PortalSetup,finish:()=>voi
   }
   // first portal: a hand shows how to steer
   if(s.phase==='fly'&&!s.touched){const x=W/2+Math.sin(s.t*2.4)*210;c.font='92px "Apple Color Emoji","Noto Color Emoji",system-ui';c.textAlign='center';neon('#ffffff',5,.7,()=>{c.beginPath();c.moveTo(W/2-220,900);c.lineTo(W/2+220,900)});c.fillText('👆',x,975)}
-  if(s.phase==='hit'&&age<.22){c.globalAlpha=(1-age/.22)*(s.right?.85:.5);c.fillStyle=s.right?'#ffffff':'#ff3850';c.fillRect(-30,-30,W+60,H+60);c.globalAlpha=1}
+  if(s.phase==='hit'&&age<.22){c.globalAlpha=(1-age/.22)*(s.right?.85:.5);c.fillStyle=s.right?'#ffffff':'#ff3850';c.fillRect(L,T,FW,FH);c.globalAlpha=1}
   // entering: the world the player was in bursts open
   if(s.phase==='enter'){
-   const e=portalEase(age/.8),r=e*760
-   if(setup.shot){c.save();c.beginPath();c.rect(0,0,W,H);c.arc(W/2,portalEye,r,0,6.283,true);c.clip();c.translate(W/2,portalEye);c.scale(1+e*.9,1+e*.9);c.rotate(e*.22);c.translate(-W/2,-portalEye);c.fillStyle='#0a0826';c.fillRect(-400,-400,1600,1900);c.drawImage(setup.shot,0,0,W,H);c.restore()}
+   const e=portalEase(age/.8),r=e*Math.max(760,FW*.75)
+   if(setup.shot){c.save();c.beginPath();c.rect(L,T,FW,FH);c.arc(W/2,portalEye,r,Math.PI*2,0,true);c.clip();c.translate(W/2,portalEye);c.scale(1+e*.9,1+e*.9);c.rotate(e*.22);c.translate(-W/2,-portalEye);c.fillStyle='#0a0826';c.fillRect(-2000,-1600,5000,5000);c.drawImage(setup.shot,-last.ox,-last.oy,last.W,last.H);c.restore()}
    c.globalCompositeOperation='lighter';neon('#ffffff',10*(1-e)+2,1,()=>{c.beginPath();c.arc(W/2,portalEye,Math.max(1,r),0,6.283)});neon(glow,22*(1-e)+3,1,()=>{c.beginPath();c.arc(W/2,portalEye,Math.max(1,r*.94),0,6.283)});c.globalCompositeOperation='source-over'
   }
-  if(s.phase==='exit'||s.phase==='over'){const e=s.phase==='over'?1:portalEase(age/.5);const g=c.createRadialGradient(W/2,portalEye,0,W/2,portalEye,60+e*900);g.addColorStop(0,'#ffffff');g.addColorStop(.75,'#ffffff');g.addColorStop(1,'#ffffff00');c.globalAlpha=e;c.fillStyle=g;c.fillRect(-30,-30,W+60,H+60);c.globalAlpha=1}
+  if(s.phase==='exit'||s.phase==='over'){const e=s.phase==='over'?1:portalEase(age/.5);const g=c.createRadialGradient(W/2,portalEye,0,W/2,portalEye,60+e*Math.max(900,FW));g.addColorStop(0,'#ffffff');g.addColorStop(.75,'#ffffff');g.addColorStop(1,'#ffffff00');c.globalAlpha=e;c.fillStyle=g;c.fillRect(L,T,FW,FH);c.globalAlpha=1}
   c.restore()
  }
  setup.sfx('warp')
- return {s,step,draw,pointer,call,solve:()=>gate.options.findIndex(o=>o.right)-1}
+ return {s,step,draw,view,pointer,call,solve:()=>gate.options.findIndex(o=>o.right)-1}
 }
 // After the portal the path is shown through fading light, and waits for the player's first move.
-export function portalArrival(c:CanvasRenderingContext2D,age:number,id:number){
+export function portalArrival(c:CanvasRenderingContext2D,age:number,id:number,w=0,h=0){
+ if(w){const e=portalEase(age/.6);c.save();c.globalAlpha=1-e;c.fillStyle='#ffffff';c.beginPath();c.rect(0,0,w,h);c.arc(w/2,h*.55,e*Math.hypot(w,h),Math.PI*2,0,true);c.fill();c.restore();return}
  const e=portalEase(age/.6),[glow]=portalHues[id%portalHues.length]
- if(e<1){c.save();c.globalAlpha=1-e;c.fillStyle='#ffffff';c.beginPath();c.rect(0,0,portalWidth,portalHeight);c.arc(portalWidth/2,560,e*800,0,6.283,true);c.fill();c.restore()}
+ if(e<1){c.save();c.globalAlpha=1-e;c.fillStyle='#ffffff';c.beginPath();c.rect(0,0,portalWidth,portalHeight);c.arc(portalWidth/2,560,e*800,Math.PI*2,0,true);c.fill();c.restore()}
  if(age>.5){const k=(age*.9)%1;c.save();c.strokeStyle=glow;c.lineWidth=7;c.globalAlpha=1-k;c.beginPath();c.arc(portalWidth/2,640,46+k*70,0,6.283);c.stroke();c.globalAlpha=1;c.font='84px "Apple Color Emoji","Noto Color Emoji",system-ui';c.textAlign='center';c.fillText('👆',portalWidth/2+6,690+Math.sin(age*5)*8);c.restore()}
 }

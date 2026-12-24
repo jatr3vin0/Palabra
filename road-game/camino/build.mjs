@@ -21,7 +21,7 @@ const strings=JSON.stringify([...lines].filter(Boolean).sort(),null,2)+'\n';
 if(process.argv.includes('--check-strings')){
  if(strings!==read('STRINGS.json'))throw Error('STRINGS.json out of date')
 }else writeFileSync(new URL('STRINGS.json',import.meta.url),strings);
-const hostBody=bundle([...files.filter(f=>!['atlas','app'].includes(f)),'courses','host']);
+const hostBody=bundle([...files.filter(f=>!['atlas','app'].includes(f)),'courses','coach','director','host']);
 writeFileSync(new URL('road.mjs',import.meta.url),visual+'\nconst HOST_GLOSS='+JSON.stringify(Object.fromEntries(JSON.parse(read('../data/words-1000.json')).map(w=>[w.es,w.en])))+';\n'+hostBody+'\nlet assetsReady; function preparePilgrim(){return assetsReady??=loadPilgrim('+JSON.stringify(sheets)+').then(()=>{dressed=true})}\n'+'\nexport {createRoadGame,pathWords};\nexport const STRINGS='+strings+';\n');
 import {existsSync} from 'node:fs';
 if(catalog.every(c=>existsSync('replays/'+c.id+'.gz'))){
