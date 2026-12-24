@@ -73,7 +73,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
  const stops=new Set(host.gate?portalStops(course,journeyGuide[course.id]):[])
  const marks=[...stops]
- let gateway:ReturnType<typeof portal>|null=null,arrival=0,arriving=false,streak=0,easing=1
+ let gateway:ReturnType<typeof portal>|null=null,arrival=0,arriving=false,warm=0,streak=0,easing=1
  const useHint=game.hint
  game.hint=()=>{const used=useHint();if(used)helped.add(game.task()[0]);return used}
  function openGateway(){
@@ -88,7 +88,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   gateway=portal(s,gate,{id:course.id,first:!!host.firstGate?.(),streak,maxLives:s.stats.lives,shot,say:es=>host.speak(es),sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
-   arriving=true;arrival=0;easing=0;say(game.task()[0])
+   arriving=true;warm=0;arrival=0;easing=0;say(game.task()[0])
   })
   return true
  }
@@ -171,12 +171,14 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(gateway){context.save();context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);gateway.draw(context);context.restore()}
    if(running)frame=requestAnimationFrame(tick);return
   }
-  if(!extra&&study.blocking()){previous=ms;frame=requestAnimationFrame(tick);return}
+  // While a word card is open the path stands still behind it. It is still drawn for a moment, so the card never opens over an empty screen or the portal's flash.
+  const hold=!extra&&study.blocking()
+  if(hold){if(warm>=50){previous=ms;frame=requestAnimationFrame(tick);return}warm++}
   if(arriving){
    arrival+=clamp((ms-previous)/1000,0,.05)
-   if(left||right||jumping||down)arriving=false
-  }else if(easing<1)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(cfg.beginner===false?1:.64)*(arriving?0:.35+.65*easing);previous=ms;
+   if(!hold&&(left||right||jumping||down))arriving=false
+  }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
+  acc+=clamp((ms-previous)/1000,0,.085)*(cfg.beginner===false?1:.64)*(arriving||hold?0:.35+.65*easing);previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,720,manual)||Number(right)-Number(left);
   if(axis)target=null;
