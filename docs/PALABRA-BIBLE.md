@@ -250,7 +250,7 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 
 **How we stay on track:** one step at a time, in this order. A step closes only when its "done when" is true at phone size, upright and sideways, and `voice:check` passes. New ideas go to "Later" below, not into the current step. No new games.
 
-**Measured on 2026-12-24 (why this order):**
+**Measured on 2026-12-24, before steps 1–3 (why this order):**
 - The first road opens after 78 learned words = 56 mini-games for a player who never misses; with 15% misses, 70 games were not enough.
 - After the title, the map shows six buttons and nothing says what to do.
 - Armor cannot be bought before the Cross (station 14 of 41): `check()` in `armor.ts` returns "cross".
@@ -271,7 +271,16 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 
 **Step 1 is built** (2026-12-24, in `path-link`, waiting for the voices): `src/quest/loop.ts` is the only place that decides "what is next" (`nextStep()`); `WorldMap.tsx` = the travel map; words met on a road join the pool at once (`store.pool()`), new words come in teaching order. A new player is on the first road two taps after opening. Test: `loop.cjs` (title → road → three games → next road → map, both ways).
 
-**Step 2, what exists and how it is built:** the owner's art is in `src-art/` (10 stages, 6 armor sheets × 8 tiers) and, in the road project, `helmet-assets/`: a painted boy in 56 poses (16 side, 16 actions, 16 back, 8 front) and the 8 helmets from the side, front and back. One painter for app and roads: a pose from the sheet + each piece laid on its own anchor points (head, chest, waist, hands, feet), so any of the 262,144 mixes works. The girl has no art yet: `docs/gemini-kit/PROMPTS.md` holds the prompts the owner runs in Gemini (girl ×4 first, then chest and boots from the side/back). Until her sheets arrive she is made from the boy's sheets by code.
+**Step 2 is built** (2026-12-24, in `path-link` + `path-doors`, waiting for the voices): one painter, `src/quest/hero.ts` (`paintHero`), draws the hero on the map, in the villages, in the platformer, in every portrait and on all 40 roads (one hook, `dress.paint` in the road's `costume.ts`; the 3D roads too). Boy or girl, 5 skin colours, rags + burden → white robe → any mix of the six pieces in its own tier; 56 painted poses (run, jump, fall, slide, climb, push, pull, throw, lift, kneel, win, hurt). Art: `public/hero/pose/` (6.9 MB), made from the owner's sheets by `scripts/hero-art/` (`cut.py`, `bake.py`). **Still open:** the girl is the boy's drawing with darker hair and a braid; `docs/gemini-kit/PROMPTS.md` has the prompts for her own sheets (then chest and boots from the side/back): new images → `cut.py` → `bake.py`. Small figures inside some of the 55 games (frog, ship, runner) are those games' own characters, not the hero.
+
+**Step 3 is built** (2026-12-24, same branches):
+- **Every piece works in all 55 games** (test: `scripts/inspect/armor.cjs`, naked against full armor; 0 games without an effect). Games that set their own pace use `ctx.calm`: the Shoes slow what threatens the player.
+- **Roads:** up to 7 hearts, so every breastplate tier counts.
+- **The armor visibly saves you:** `Guards.tsx`, one component for games and roads: how many blows the shield and helmet still hold, next to the hearts; when one is spent the painted piece leaps out, the screen edge lights up and steel rings.
+- **Prices and goals from a simulated player** (`scripts/sim-armor.cjs`: road + 3 games per stop, 30 minutes a day): one walk through the whole game pays about 4,300 coins (1,450 of them before the Cross); full armor used to cost 21,285 and now costs about 5,850. Shoes, Shield (and in practice Belt) asked for things the normal walk never gives (villages, missions); now: Belt = words learned, Shoes = roads walked, Breastplate = games with 3 stars, Shield = roads with 3 stars, Helmet = games played, Sword = stars. Result: something to forge at most stops after the Cross; a strong player reaches the Celestial City in celestial armor. The simulation cannot see the words learned on the roads, so the Belt's numbers get a second look after step 4.
+- **Open question for the owner:** nothing can be bought before the Cross (stop 14, roughly two hours of play). The Armory now shows how far the Cross is.
+
+**Known for step 5** (all 37 closed roads run whole, sideways, without an error): 15 sudden jumps are left, in roads 7, 9, 10, 23, 26, 34 and 39; roads 2, 7, 8, 21, 26, 32 and 39 still stop for many word cards; the word panel can cover the hero on road 25.
 
 **Later (not now):** rival races, profiles/sync between devices, handheld version, example sentences and band exams, new games.
 
