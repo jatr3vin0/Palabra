@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Píldoras. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Paused after Bandejas, the last finished game (47 of 55). Eight games remain. The final all-game rerun is pending. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -307,3 +307,40 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Spin a falling prism to aim its bottom color through a crystal cavern and light a chain of diagonal matches.
 - Kept the lane on charge, cut five distinct gem shapes and enlarged the preview. The ray converts a neighbor along a partially matching diagonal. Five cavern beds need three to seven cascades to light the crown.
 - Replayed 1/5/10. A blocked spawn on 10 cost a heart with open lanes. Spawn now checks both sides. Added an opening damage check. Three 70/70 contract runs, listening 20/20, WebKit taps and phone 10/10 each. Reviewed 40 captures.
+
+### Píldoras · complete
+
+- Plays 1/5/10. Answering displaced the dose from my intended lane. I could barely see which virus the halves would touch. After two drops I saw no change in the infection or any reason to choose a particular angle.
+- Hook. Rotate a two-part antidote over a living specimen, aim each half at a matching infection and watch the cure jump between connected colonies.
+- Added three treatment waves, five colony shapes, a pulse monitor and contact rings. Each half carries its own cure through neighboring viruses. Early clears leave a moving pair to treat. The reserve and pre-charge rotation preserve aim.
+- Replayed 1/5/10 by tap and drag. Three 70/70 contract runs, listening 20/20, WebKit taps and phone 10/10 each. Reviewed 40 captures.
+
+### Gemas · complete
+
+- Plays 1/5/10. The rival is a blank rectangle. Stacking four blues has no obvious effect. The rival countdown and VS numbers give no warning about where to defend.
+- Hook. Breach a rival fortress by detonating crystal clusters and intercept its incoming volley with the next blast.
+- Replaced passive rival damage with three defenses. Word power arms a fuse. Matching blasts break bricks, including fuse pairs, and intercept volleys. Five lane patterns telegraph incoming debris. The final gate needs a blast after the last word.
+- Replayed 1/5/10, including dragging and direct drops. Contracts 70/70 and a further 280/280 across all four falling games. Listening 20/20. WebKit taps and phone 10/10 each. Reviewed 40 captures.
+
+## Word games
+
+### Deletrea · complete
+
+- Plays 1/5/10. Bars hide the only visual clue. The runner lands over the letters. A wrong tap reshuffles the keyboard under the next finger, which cost me another heart.
+- Hook. Race a rising lava shaft by building a staircase one letter at a time, then ride a chain lift through the unlocked vault.
+- Moved the climb to side chains and uncovered the picture. Grapple letters in sequence, bank lift boosts and stay ahead of lava. Flooded rooms, alternating sides and twin hot tiles change the route. Misses show the spelling and clear queued keys.
+- Replayed 1/5/10, including a deliberate miss and recovery. Lowered the lift to clear the banner. Contracts 70/70, WebKit full spellings and phone 10/10 each. Reviewed 40 captures.
+
+### Parejas · complete
+
+- Plays 1/5/10. Taps during preview appear to do nothing. A streak hides the top row. Tiny card labels and a long score strip obscure the purpose of the special cards.
+- Hook. Dive for paired relics before darkness closes in, using each recovered pair to flash the sonar across the next patch of seabed.
+- Early taps now commit immediately and show the queued flip. A pair reveals nearby cards, rows, columns, diagonals or distant corners across five depths. Moved streaks off the board. Paused air loss during listening and kept the selected face visible in mist.
+- Matched two pairs by sight on 1/5/10. Contracts 70/70. WebKit quick pairs and phone 10/10 each. Reviewed 40 captures, including buenas noches on two intact lines.
+
+### Bandejas · complete
+
+- Plays 1/5/10. Matching a visible order can cost a heart because nothing shows who called. My first tap moved the goods away without a clear result. Identical shoppers, freshness labels and equipment prices make it hard to follow a delivery.
+- Hook. Work a two-belt market rush, catching parcels for the calling shopper and launching a trolley that chains deliveries for tips.
+- Highlighted the calling shopper and kept three parcels visible. Taps or drags dispatch the selected parcel. A trolley bundles extra units and correct goods route home even after an off-center drop. Five market routes vary belt motion. The final inspection rewards a clean run.
+- Replayed 1/5/10 and separated trolley and belt positions after seeing a duplicate. Three 70/70 contracts and WebKit phone 10/10. Reviewed 40 captures. The initial tap test repeated the first parcel because it lost the speech hook. It now follows successive calls and requires at least two deliveries. Three consecutive WebKit tap runs passed 10/10 each.
