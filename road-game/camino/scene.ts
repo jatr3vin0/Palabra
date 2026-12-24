@@ -1,4 +1,4 @@
-import {caption,ink,signTop,world} from './art.ts'
+import {caption,signFilter,ink,signTop,world} from './art.ts'
 import {robe} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
@@ -49,7 +49,7 @@ export function scene(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
 function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,t:number}}){
  const {s}=g,{at,box,text,line,draw,oval,poly,star}=ink(c)
  const u=Math.min(w/10.5,h/8.9),person=g.s as any
- const camera=clamp(s.camera,person.x-w*.39/u,person.x+w*.39/u)
+ const edge=signFilter&&w>h?.16:.39,camera=clamp(s.camera,person.x-w*edge/u,person.x+w*edge/u)
  const floor=clamp(h*.71-(person.rise||0)*u,person.y*u+h*.23,person.y*u+h*.81)
  const X=(x:number)=>w/2+(x-camera)*u,Y=(y:number)=>floor-y*u
  const label=(x:number,y:number,str:string,color='#27233c')=>{

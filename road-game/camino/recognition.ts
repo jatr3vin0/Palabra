@@ -17,6 +17,8 @@ export function studyDeck(course:any,gloss:Record<string,string>){
  })
 }
 // knows: what the host's learning engine already knows about the player. A known word needs no teaching card, so cards fade as Spanish grows.
+/** Inside the app nothing is written that cannot be heard: the cards show pictures and the spoken word, no English and no silent instruction. */
+export const cardStyle={heardOnly:false}
 export function recognition(game:any,deck:StudyWord[],emit:(k:string,v?:any)=>void,random=Math.random,knows:(es:string)=>boolean=()=>false){
  const s=game.s
  let rested=-1
@@ -110,7 +112,7 @@ export function studyScreen(model:ReturnType<typeof recognition>,say:(word:strin
   if(leave){const out=button('✕',leave);out.setAttribute('aria-label','Salir');top.prepend(out)}
   row.style.cssText='display:flex;gap:2%;justify-content:center;padding:4px 3% 10px'
   caption.style.cssText='padding:4px 6px 10px;font-size:.85em'
-  caption.textContent=v.teaching?v.meaning+'   ·   Tap the picture':v.reveal>=0?v.meaning:'Elige'
+  caption.textContent=cardStyle.heardOnly?'👆':v.teaching?v.meaning+'   ·   Tap the picture':v.reveal>=0?v.meaning:'Elige'
   for(const [i,image] of v.faces.entries()){
    const b=button('',()=>{model.answer(i);paint()})
    b.setAttribute('aria-label',v.teaching?'Continue':'Option '+(i+1))
@@ -133,7 +135,7 @@ export function studyScreen(model:ReturnType<typeof recognition>,say:(word:strin
   }
   if(v.gesture){
    const sign=motions[v.gesture]
-   if(v.teaching)caption.textContent=v.meaning+' · '+sign+' · Continue'
+   if(v.teaching)caption.textContent=cardStyle.heardOnly?sign+'  👆':v.meaning+' · '+sign+' · Continue'
    else{
     const pad=button('↔   ↕   ☝️   ✋',()=>{})
     pad.style.cssText+=';width:94%;height:min(27dvh,148px);font-size:26px;touch-action:none'
@@ -151,7 +153,7 @@ export function studyScreen(model:ReturnType<typeof recognition>,say:(word:strin
      if(dir&&!e.repeat){e.preventDefault();act(dir)}
     }
     row.replaceChildren(pad)
-    caption.textContent=v.reveal>=0?sign+' · '+v.meaning:'Swipe, tap or hold (½ s)'
+    caption.textContent=cardStyle.heardOnly?(v.reveal>=0?sign:'👆'):v.reveal>=0?sign+' · '+v.meaning:'Swipe, tap or hold (½ s)'
    }
   }
   if(v.teaching){

@@ -1,7 +1,7 @@
 import {pathCall} from './feedback.ts'
 import {actionClip,clipFor,voiceBank} from './speech.ts'
 import {fieldMode,fieldCourse,fieldLesson} from './field.ts'
-import {studyScreen,recognition,studyDeck} from './recognition.ts'
+import {cardStyle,studyScreen,recognition,studyDeck} from './recognition.ts'
 declare const HOST_GLOSS:Record<string,string>
 import {stages,journeyGuide} from './stages.ts'
 import {entries} from './courses.ts'
@@ -106,9 +106,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   clear();study.hide();acc=0
   let shot:HTMLCanvasElement|null=null
   try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d')!.drawImage(canvas,0,0)}catch{shot=null}
-  const reply=gate.answer
+  const reply=gate.answer,first=!!host.firstGate?.()
   gate.answer=right=>{streak=right?streak+1:0;reply(right)}
-  gateway=portal(s,gate,{id:course.id,first:!!host.firstGate?.(),streak,maxLives:s.stats.lives,shot,say:es=>host.speak(es),sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
+  gateway=portal(s,gate,{id:course.id,first,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:es=>host.speak(es),sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
    arriving=true;flash=warm=0;arrival=0;easing=0;before=place()
@@ -117,6 +117,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   })
   return true
  }
+ cardStyle.heardOnly=!!cfg.view
  const study=fieldMode(course.id)?{open:false,hide(){},blocking(){
   if(!seenStage&&game.task()[0]===journeyGuide[course.id][0])return false
   return fieldLesson(game,say)
@@ -206,6 +207,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  }
  // ---- full frame: scene changes, the coach and the small signs ----------------------------------
  const place=()=>{const b=controls().s as any;return {b,x:b.x,y:b.y||0,z:b.z||0,door:['room','mirror','cellar','tunnel'].map(k=>k==='room'?(b===s&&!side?0:b.room||0):!!b[k])}}
+ let hearts=s.lives,againAt=-99
  let before=place(),sceneName='',sceneTime=0
  /** After every step: did the hero jump to another spot, or did the picture change? Then the director shows how. */
  function cut(){
@@ -219,6 +221,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    return true
   }
   const far=Math.abs(now.x-was.x)>1.1||Math.abs(now.y-was.y)>1.1||Math.abs(now.z-was.z)>1.5
+  if(far&&s.lives<hearts&&seconds-againAt>20){againAt=seconds;say(coachTalk.again,'call')}
+  hearts=s.lives
   if(far)show.glide(now.b,[was.x,Math.max(was.y,-1),was.z],[now.x,now.y,now.z])
   return far
  }
@@ -274,9 +278,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   hero.x=heroSpot.x;hero.y=heroSpot.y;hero.k=heroSpot.k;coinHome.x=w-46;coinHome.y=48
   if(!show!.busy()){
    paintBursts(context,w,h)
-   if(flash<.6){flash+=1/60;portalArrival(context,flash,course.id,w,h)}
    if(sceneTime>0){const a=Math.min(1,sceneTime*2,(2.6-sceneTime)*3),size=Math.min(w*.085,h*.11);context.globalAlpha=Math.max(0,a);context.font='900 '+size+'px system-ui';context.textAlign='center';context.lineJoin='round';context.lineWidth=size*.26;context.strokeStyle='#0a0826';context.strokeText(sceneName,w/2,h*.36);context.fillStyle='#ffffff';context.fillText(sceneName,w/2,h*.36);context.globalAlpha=1}
   }
+  if(flash<.6){flash+=1/60;portalArrival(context,flash,course.id,w,h)}
   context.restore()
  }
  function tick(ms:number){
