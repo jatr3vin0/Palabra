@@ -244,15 +244,32 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 - Network allow-list: github, huggingface (use `HF_HUB_DISABLE_XET=1`), pypi, npm, `api.arasaac.org`, `static.arasaac.org`. Blocked: fish.audio, bing/edge TTS, wikimedia, pytorch.org.
 - A Mac "Documents" folder is attached to this session (`~/Documents/Palabra` created, empty; nothing cloned). No screen-control tool exists, so the assistant cannot see or click the owner's screen.
 
-## 12. Open items / next steps (priority order)
+## 12. ROADMAP TO A FINISHED GAME (2026-12-24; the only list we follow)
 
-1. **Finish the voice:** owner runs the Colab retry → install → fix what still fails (reword/split) → strict check passes → add the strict check to the build → regenerate clips for new game names and UI strings.
-2. **Continue the games** (see §7): puzzle batch → platform/maze batch → run-and-gun → real Space Invaders/Xevious → new station kits → remove childish games (remap missions/kits) → fix capsulas/defensor and the shooter prompt text.
-3. **Owner play-test** of the latest preview (map, stations, joystick, shooters) → fix what they report. Republish the preview after each batch.
-4. **5,000-word build** (§9) — needs the owner's go; start with curation of A1.
-5. **Road game integration** when the developer returns it (§6).
-6. **Layered armor art + girl art** (waiting on the owner's Gemini images).
-7. Native-speaker review of A2–C2; Cloudflare deploy; decide whether 41 stations / ~50 games is final.
+**Done means:** a new player, boy or girl, goes from the City of Destruction to the Celestial City through all 40 roads, wearing armor they earned, on a map they can travel freely, on a real phone, with every line spoken.
+
+**How we stay on track:** one step at a time, in this order. A step closes only when its "done when" is true at phone size, upright and sideways, and `voice:check` passes. New ideas go to "Later" below, not into the current step. No new games.
+
+**Measured on 2026-12-24 (why this order):**
+- The first road opens after 78 learned words = 56 mini-games for a player who never misses; with 15% misses, 70 games were not enough.
+- After the title, the map shows six buttons and nothing says what to do.
+- Armor cannot be bought before the Cross (station 14 of 41): `check()` in `armor.ts` returns "cross".
+- All six pieces at tier 8 cost 21,285 coins; a perfect game pays 15 before bonuses. One wooden set costs 170.
+- Lives, hints, shield and second chances change all 55 games. The Shoes (slower games) do nothing in at least 11: pildoras, bloques, burbujas, columnas, gemas, conecta, frases, deletrea, bandejas, parejas, simon.
+- On the roads hearts stop at 5 (`paths/link.ts`), so breastplate tiers 6–8 add nothing there.
+- Armor is invisible on the roads: rags and full steel look the same (`costume.ts` `visualTier` is never set by the host). In the 55 games the hero is drawn only in the platformer files. No painted girl exists.
+
+| # | Step | Done when |
+|---|---|---|
+| 0 | **Voices** (Colab, 2,067 lines) | installed, strict check passes, `path-link` + `path-doors` committed, private link updated |
+| 1 | **The loop and the map** (same code, built together): road → 3 short games with the words just met → next road opens. One big button always shows what is next. World map: zoom out, tap any place already reached, then choose *go now* or *run the road there* for coins | a new player reaches the first road in under a minute without reading; every reached place can be visited both ways; a missed word still comes back |
+| 2 | **One hero, boy and girl, everywhere:** run, jump, climb, push, get hurt, win, on roads, platformer, villages and map; each of the six pieces visible on its own, in its tier | the same outfit is seen on every screen; both characters do every move; all mixes of pieces checked by the inspector |
+| 3 | **Armor economy:** prices and rewards from a simulated player, every piece felt in all 55 games and 40 roads, a moment when it saves you | no piece or tier without an effect; an upgrade is always a few sessions away |
+| 4 | **Owner plays stops 1–3 on the phone** | the owner says it feels good. Nothing after this starts before that |
+| 5 | **The other 37 roads,** in small groups: teaching inside the action (no flashcards stopping play), no sudden jumps, all lines recorded | each group: whole road both ways, 0 cuts, owner has tried it |
+| 6 | **Release:** web address, progress kept safe, real iPhone and Android, music, native-speaker check of 1,177 meanings, a few families | families finish stops 1–3 without help |
+
+**Later (not now):** rival races, profiles/sync between devices, handheld version, example sentences and band exams, new games.
 
 ## 13. Decisions log (so we don't re-litigate)
 
