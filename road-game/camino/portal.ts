@@ -1,0 +1,205 @@
+import {ink,world} from './art.ts'
+import {robe} from './costume.ts'
+import {wrongAnswer} from './armor.ts'
+// LIGHT PORTAL: the way from one section of a path to the next. The world bursts into light, the pilgrim flies down a neon
+// cathedral, hears ONE word and steers into the gate that shows it. It runs between sections, so it never touches a level's layout.
+// The host chooses the word, the pictures and keeps the score; this file only plays the scene.
+export type PortalOption={right:boolean,/** false while the picture is still arriving */ready?():boolean,paint(c:CanvasRenderingContext2D,x:number,y:number,size:number):void}
+export type PortalGate={es:string,/** first meeting: the picture is shown before it is asked */fresh:boolean,/** the written word may be read before answering */written:boolean,options:PortalOption[],answer(right:boolean):void}
+export type PortalSetup={id:number,/** first portal ever: the gates wait for the player's first move */first:boolean,streak:number,maxLives:number,shot:HTMLCanvasElement|null,say(es:string):void,sfx(name:string):void,lose(kind:string,data?:any):void}
+const portalHues:[string,string,string][]=[['#35e8ff','#ffb648','#0b1040'],['#ff5fd2','#47c8ff','#1a0a3c'],['#7dffb0','#5b8cff','#04203a'],['#ffd25a','#ff6b8b','#2a0b38'],['#9d8bff','#4dffe0','#0d0b3e']]
+const portalWidth=720,portalHeight=1000,portalEye=430,portalFocus=590,portalHero=3.2,portalFar=6.5,portalLane=1.15,portalFloor=2
+const portalAt=(x:number,y:number,z:number):[number,number]=>[portalWidth/2+x*portalFocus/z,portalEye+y*portalFocus/z]
+const portalEase=(n:number)=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*x)}
+export function portal(main:any,gate:PortalGate,setup:PortalSetup,finish:()=>void){
+ const [glow,warm,deep]=portalHues[setup.id%portalHues.length]
+ const learn=gate.fresh?2.3:.35,flight=Math.max(3.7,(gate.fresh?5.2:4.7)-setup.streak*.25)
+ const s={t:0,f:0,phase:'enter' as 'enter'|'learn'|'fly'|'hit'|'exit'|'over',at:0,lane:0,x:0,lean:0,touched:!setup.first,travel:0,speed:1,shake:0,right:false,pick:0,prize:'',calls:0,waited:0,last:false}
+ let axisBefore=0,random=(setup.id*7919+main.n*104729+1)>>>0
+ const rnd=()=>{random=Math.imul(random^random>>>15,2246822519)+0x9e3779b9>>>0;return random/4294967296}
+ const zig=rnd()<.5?-1:1
+ const orbs=[.3,.42,.54,.66].map((p,i)=>({p,lane:[zig,0,-zig,0][i],got:false,missed:false}))
+ const dust=Array.from({length:64},()=>({a:rnd()*Math.PI*2,r:1.2+rnd()*2.6,z:rnd()*12,v:.7+rnd()*.7}))
+ const shards:{x:number,y:number,u:number,v:number,a:number,w:number,r:number,c:string}[]=[]
+ const go=(phase:typeof s.phase)=>{s.phase=phase;s.at=s.t}
+ const call=()=>{s.calls++;setup.say(gate.es)}
+ function steer(lane:number){s.touched=true;const next=Math.max(-1,Math.min(1,lane));if(next!==s.lane&&s.phase!=='hit'){s.lane=next;setup.sfx('flip')}}
+ function gateZ(){const p=Math.min(1,s.f/flight);return portalHero+(portalFar-portalHero)*Math.pow(1-p,.62)}
+ function land(){
+  s.pick=s.lane;s.right=!!gate.options[s.lane+1]?.right
+  go('hit');gate.answer(s.right)
+  const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
+  for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
+  if(s.right){
+   setup.sfx('shatter');s.speed=3.4
+   if(main.lives<setup.maxLives){main.lives++;s.prize='heart'}else{main.coins+=5;s.prize='coins'}
+  }else{
+   setup.sfx('crash');s.shake=.55;s.speed=.35;s.prize='broken'
+   // The last heart is taken after the right picture has been shown, so a loss still teaches the word.
+   s.last=main.lives<=1
+   if(!s.last)wrongAnswer(main,()=>{},gate.es)
+  }
+ }
+ function step(dt:number,axis=0){
+  if(s.phase==='over')return
+  s.t+=dt;const age=s.t-s.at
+  if(axis&&Math.sign(axis)!==axisBefore)steer(s.lane+Math.sign(axis));axisBefore=Math.sign(axis)
+  s.lean+=((s.lane-s.x)*1.1-s.lean)*Math.min(1,dt*12);s.x+=(s.lane-s.x)*Math.min(1,dt*13)
+  s.shake=Math.max(0,s.shake-dt);s.travel+=dt*s.speed*5.4
+  for(const p of dust){p.z-=dt*p.v*s.speed*9;if(p.z<.35)p.z+=12}
+  for(const p of shards){p.x+=p.u*dt;p.y+=p.v*dt;p.v+=900*dt;p.a+=p.r*dt}
+  if(s.phase==='enter'){s.speed=2.6-portalEase(age/.8)*1.6;if(age>=.55&&!s.calls)call();if(age>=.8)go('learn')}
+  else if(s.phase==='learn'){
+   // On a slow connection the tunnel simply goes on until all the pictures are here (at most 5 s).
+   if(!gate.options.every(o=>o.ready?.()!==false)&&s.t<5.8)s.at=s.t
+   else if(age>=learn){go('fly');if(gate.fresh)call()}}
+  else if(s.phase==='fly'){
+   const wait=!s.touched&&s.f/flight>=.2
+   if(wait){s.waited+=dt;if(s.waited>3.6){s.waited=0;call()}}
+   else{const before=s.f;s.f+=dt;if(before<flight*.5&&s.f>=flight*.5)call()}
+   s.speed=wait?.5:1+portalEase((s.f/flight-.6)/.4)*1.1
+   for(const o of orbs)if(!o.got&&!o.missed&&s.f>=o.p*flight){if(Math.abs(s.x-o.lane)<.55){o.got=true;main.coins++;setup.sfx('tick')}else o.missed=true}
+   if(s.f>=flight)land()
+  }else if(s.phase==='hit'){
+   if(age>=.3&&age-dt<.3)call()
+   if(age>.35)s.speed+=((s.right?1.8:1)-s.speed)*Math.min(1,dt*3)
+   if(age>=(s.right?1.75:2.6))go('exit')
+  }else if(s.phase==='exit'){
+   s.speed=2+age*8
+   if(age>=.5){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+  }
+ }
+ function pointer(x:number,y:number,down:boolean){
+  if(y<330){if(down)call();return}
+  steer(x<portalWidth/3?-1:x<portalWidth*2/3?0:1)
+ }
+ function draw(c:CanvasRenderingContext2D){
+  const {at,draw:sketch,star}=ink(c),W=portalWidth,H=portalHeight,age=s.t-s.at,neon=(color:string,w:number,a:number,path:()=>void)=>{
+   c.strokeStyle=color;c.lineJoin=c.lineCap='round'
+   for(const [k,o] of [[4.6,.12],[2.2,.26],[1,.9]]){c.lineWidth=w*k;c.globalAlpha=a*o;path();c.stroke()}
+   c.globalAlpha=1
+  }
+  const round=(x:number,y:number,w:number,h:number,r:number)=>{c.beginPath();c.roundRect(x,y,w,h,r)}
+  c.save()
+  if(s.shake>0)c.translate(Math.sin(s.t*91)*16*s.shake,Math.cos(s.t*77)*12*s.shake)
+  // deep space with a light at the end
+  const sky=c.createRadialGradient(W/2,portalEye,6,W/2,portalEye,760)
+  sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
+  c.fillStyle=sky;c.fillRect(-30,-30,W+60,H+60)
+  // stained glass walls and pointed arches of light
+  const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
+  const wide=2.55,spring=-.75,apex=-2.75
+  c.globalCompositeOperation='lighter'
+  for(let i=count;i>=0;i--){
+   const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
+   const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
+   for(const side of [-1,1]){
+    const a=portalAt(side*wide,portalFloor,z),b=portalAt(side*wide,spring,z),d=portalAt(side*wide,spring,far),e=portalAt(side*wide,portalFloor,far)
+    c.globalAlpha=fade*(k%2?.16:.09);c.fillStyle=[glow,warm,'#ffffff'][(k+(side>0?1:0))%3];c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineTo(...d);c.lineTo(...e);c.fill()
+    const m=portalAt(side*wide,(portalFloor+spring)/2,z+gap*.5),r=portalFocus/(z+gap*.5)*.3
+    c.globalAlpha=fade*.2;c.beginPath();c.ellipse(m[0],m[1],r*.55,r,0,0,6.283);c.fill()
+   }
+   const l=portalAt(-wide,portalFloor,z),m=portalAt(-wide,spring,z),n=portalAt(0,apex,z),o=portalAt(wide,spring,z),q=portalAt(wide,portalFloor,z)
+   const bend=portalAt(-wide,apex*.72,z),bent=portalAt(wide,apex*.72,z)
+   neon(k%2?glow:warm,Math.max(1,7/z),fade*.95,()=>{c.beginPath();c.moveTo(...l);c.lineTo(...m);c.quadraticCurveTo(bend[0],bend[1],n[0],n[1]);c.quadraticCurveTo(bent[0],bent[1],o[0],o[1]);c.lineTo(...q)})
+  }
+  // floor of glass: lanes, moving lines, and the lane the player has chosen
+  c.globalAlpha=.8
+  const near=1.35,far=11
+  for(let i=-1;i<=1;i++){
+   const on=i===s.lane&&s.phase!=='enter',a=portalAt((i-.47)*portalLane,portalFloor,near),b=portalAt((i+.47)*portalLane,portalFloor,near),d=portalAt((i+.47)*portalLane,portalFloor,far),e=portalAt((i-.47)*portalLane,portalFloor,far)
+   const g=c.createLinearGradient(0,portalEye+90,0,H);g.addColorStop(0,'#00000000');g.addColorStop(1,on?glow+'88':glow+'1c')
+   c.globalAlpha=1;c.fillStyle=g;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineTo(...d);c.lineTo(...e);c.fill()
+  }
+  for(const x of [-1.5,-.5,.5,1.5])neon(glow,2,.5,()=>{c.beginPath();c.moveTo(...portalAt(x*portalLane,portalFloor,near));c.lineTo(...portalAt(x*portalLane,portalFloor,far))})
+  for(let i=0;i<14;i++){const z=i*.75-s.travel%.75+.9;if(z<1.2)continue;c.globalAlpha=Math.min(.42,1.5/z)*.8;c.strokeStyle=warm;c.lineWidth=4/z;c.beginPath();c.moveTo(...portalAt(-1.5*portalLane,portalFloor,z));c.lineTo(...portalAt(1.5*portalLane,portalFloor,z));c.stroke()}
+  for(const p of dust){const z=p.z+.3,x=Math.cos(p.a)*p.r,y=Math.sin(p.a)*p.r*.8-.2;if(y>portalFloor)continue;c.globalAlpha=Math.min(.75,(12-p.z)/8);c.strokeStyle='#ffffff';c.lineWidth=Math.min(4,3/z);c.beginPath();c.moveTo(...portalAt(x,y,z));c.lineTo(...portalAt(x,y,z+.18+.24*s.speed));c.stroke()}
+  c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  // orbs on the way: small coins that keep the hands busy
+  if(s.phase==='fly')for(const o of orbs){
+   if(o.got||o.missed)continue
+   const z=portalHero+(o.p*flight-s.f)*3.1;if(z>9)continue
+   const [x,y]=portalAt(o.lane*portalLane,portalFloor-.5,z),r=portalFocus/z*.14
+   const g=c.createRadialGradient(x,y,0,x,y,r*2.6);g.addColorStop(0,'#ffffff');g.addColorStop(.3,'#ffe27a');g.addColorStop(1,'#ffb03000');c.fillStyle=g;c.fillRect(x-r*3,y-r*3,r*6,r*6)
+  }
+  // the three gates
+  if(s.phase==='fly'||s.phase==='hit'&&age<.5){
+   const z=s.phase==='fly'?gateZ():portalHero*Math.max(.35,1-age*1.3),born=s.phase==='fly'?portalEase(s.f/.45):1,u=portalFocus/z
+   for(let i=-1;i<=1;i++){
+    if(s.phase==='hit'&&i===s.pick)continue
+    const on=i===s.lane,[x,base]=portalAt(i*portalLane,portalFloor,z),k=(on?1.05:.97)*u,w=k*.98,h=k*1.42*born,top=base-h
+    c.save();if(s.phase==='hit')c.globalAlpha=Math.max(0,1-age*2.4)
+    c.globalCompositeOperation='lighter'
+    const beam=c.createLinearGradient(0,top-h*1.3,0,base);beam.addColorStop(0,glow+'00');beam.addColorStop(1,(on?warm:glow)+(on?'66':'30'));c.fillStyle=beam;c.fillRect(x-w/2,top-h*1.3,w,h*2.3)
+    c.globalCompositeOperation='source-over'
+    const frame=()=>{c.beginPath();c.moveTo(x-w/2,base);c.lineTo(x-w/2,top+h*.36);c.quadraticCurveTo(x-w/2,top+h*.08,x,top-h*.04);c.quadraticCurveTo(x+w/2,top+h*.08,x+w/2,top+h*.36);c.lineTo(x+w/2,base);c.closePath()}
+    const pane=c.createLinearGradient(x-w/2,top,x+w/2,base);pane.addColorStop(0,'#ffffffee');pane.addColorStop(.5,on?'#fff6dcf5':'#e7f3ffee');pane.addColorStop(1,'#c9defff0');c.fillStyle=pane;frame();c.fill()
+    c.save();frame();c.clip();c.globalAlpha*=.4;c.fillStyle='#ffffff';const slide=((s.t*.55+i*.3)%1.6)*w*2-w*1.4;c.beginPath();c.moveTo(x+slide,top-9);c.lineTo(x+slide+w*.22,top-9);c.lineTo(x+slide-w*.2,base);c.lineTo(x+slide-w*.42,base);c.fill();c.restore()
+    if(born>.5)gate.options[i+1]?.paint(c,x,base-h*.44,w*.7*born)
+    neon(on?warm:glow,on?Math.max(3,u*.035):Math.max(2,u*.022),1,frame)
+    if(on)neon('#ffffff',Math.max(1,u*.01),.8,frame)
+    c.restore()
+   }
+  }
+  // the pilgrim, riding the light
+  const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5
+  c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
+  c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  world('begin',c,W,H,setup.id)
+  at(hx,hy-6+bob,1.42,()=>{c.rotate(s.lean*.3+(s.phase==='hit'&&!s.right?Math.sin(s.t*30)*.08:0));if(!robe(c,{...main,clock:s.t,ground:true,front:false,y:0,v:0,vx:1,delay:0,done:false},true))sketch('boy',s.t)})
+  world('flush',c)
+  c.globalCompositeOperation='lighter'
+  for(const p of shards){const fade=Math.max(0,1-(s.t-s.at)/1.15);if(s.phase!=='hit'||!fade)continue;c.save();c.globalAlpha=fade;c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.beginPath();c.moveTo(-p.w,p.w*.6);c.lineTo(p.w*.8,p.w*.3);c.lineTo(0,-p.w);c.fill();c.restore()}
+  c.globalCompositeOperation='source-over'
+  // the word: a hologram while learning, the big reveal after the choice
+  const right=gate.options.find(o=>o.right)
+  const holo=(size:number,y:number,color:string,word:boolean)=>{
+   if(!right||size<8)return
+   c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(W/2,y,size*.3,W/2,y,size*1.25);g.addColorStop(0,color+'99');g.addColorStop(1,color+'00');c.fillStyle=g;c.fillRect(W/2-size*1.3,y-size*1.3,size*2.6,size*2.6);c.restore()
+   c.fillStyle='#fffdf4';c.beginPath();c.arc(W/2,y,size*.62,0,6.283);c.fill()
+   for(let i=0;i<3;i++){c.save();c.translate(W/2,y);c.rotate(s.t*(i%2?-1:1)*(.7+i*.4));neon(i===1?'#ffffff':color,3.5-i*.6,.9,()=>{c.beginPath();c.arc(0,0,size*(.68+i*.09),i,i+3.9)});c.restore()}
+   right.paint(c,W/2,y,size*.86)
+   if(word){c.font='900 '+Math.min(74,1050/gate.es.length)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.lineWidth=14;c.lineJoin='round';c.strokeStyle='#0a0826';c.strokeText(gate.es,W/2,y+size*.98);c.fillStyle='#ffffff';c.fillText(gate.es,W/2,y+size*.98);c.textBaseline='alphabetic'}
+  }
+  if(s.phase==='learn'&&gate.fresh){const k=portalEase(age/.35)*(1-portalEase((age-learn+.3)/.3));holo(250*k,520,glow,true)}
+  if(s.phase==='hit'||s.phase==='exit'){
+   const since=s.phase==='hit'?age:9,k=portalEase((since-.12)/.26)*(s.phase==='exit'?1-portalEase(age/.3):1)
+   holo(240*k*(1+.05*Math.sin(s.t*6)),470,s.right?'#6dffb5':'#ffd25a',true)
+   if(k>.4&&s.phase==='hit'){
+    const y=925-portalEase((since-.3)/.6)*45;c.save();c.globalAlpha=Math.min(1,(since-.25)*4)
+    c.font='900 66px system-ui';c.textAlign='center';c.lineWidth=12;c.strokeStyle='#0a0826'
+    if(s.prize==='coins'){star(W/2-52,y-22,32,'#ffd54a');c.strokeText('+5',W/2+34,y);c.fillStyle='#ffe27a';c.fillText('+5',W/2+34,y)}
+    else{const label=s.prize==='heart'?'+♥':'−♥';c.strokeText(label,W/2,y);c.fillStyle=s.prize==='heart'?'#ff7d9c':'#ff5a5a';c.fillText(label,W/2,y)}
+    c.restore()
+   }
+  }else{
+   // what to listen for: tap to hear it again
+   const y=258,talk=s.t%4.4<1.1,show=gate.written,label=show?gate.es:'',size=show?Math.min(46,760/label.length):0
+   c.font='900 '+(size||10)+'px system-ui';const text=show?c.measureText(label).width:0,w=Math.max(236,text+170)
+   c.fillStyle='#070a2ccc';round(W/2-w/2,y-46,w,92,46);c.fill();neon(glow,3,1,()=>round(W/2-w/2,y-46,w,92,46))
+   const left=show?W/2-w/2+62:W/2-46
+   c.fillStyle='#ffffff';c.beginPath();c.moveTo(left-24,y-10);c.lineTo(left-10,y-10);c.lineTo(left+6,y-25);c.lineTo(left+6,y+25);c.lineTo(left-10,y+10);c.lineTo(left-24,y+10);c.fill()
+   for(let i=0;i<(show?2:5);i++){const h=10+(talk?22*Math.abs(Math.sin(s.t*11+i*1.3)):6);c.fillStyle=i%2?warm:glow;round(left+20+i*17,y-h,9,h*2,5);c.fill()}
+   if(show){c.fillStyle='#ffffff';c.textAlign='left';c.textBaseline='middle';c.fillText(label,left+64,y+2);c.textBaseline='alphabetic'}
+  }
+  // first portal: a hand shows how to steer
+  if(s.phase==='fly'&&!s.touched){const x=W/2+Math.sin(s.t*2.4)*210;c.font='92px "Apple Color Emoji","Noto Color Emoji",system-ui';c.textAlign='center';neon('#ffffff',5,.7,()=>{c.beginPath();c.moveTo(W/2-220,900);c.lineTo(W/2+220,900)});c.fillText('👆',x,975)}
+  if(s.phase==='hit'&&age<.22){c.globalAlpha=(1-age/.22)*(s.right?.85:.5);c.fillStyle=s.right?'#ffffff':'#ff3850';c.fillRect(-30,-30,W+60,H+60);c.globalAlpha=1}
+  // entering: the world the player was in bursts open
+  if(s.phase==='enter'){
+   const e=portalEase(age/.8),r=e*760
+   if(setup.shot){c.save();c.beginPath();c.rect(0,0,W,H);c.arc(W/2,portalEye,r,0,6.283,true);c.clip();c.translate(W/2,portalEye);c.scale(1+e*.9,1+e*.9);c.rotate(e*.22);c.translate(-W/2,-portalEye);c.fillStyle='#0a0826';c.fillRect(-400,-400,1600,1900);c.drawImage(setup.shot,0,0,W,H);c.restore()}
+   c.globalCompositeOperation='lighter';neon('#ffffff',10*(1-e)+2,1,()=>{c.beginPath();c.arc(W/2,portalEye,Math.max(1,r),0,6.283)});neon(glow,22*(1-e)+3,1,()=>{c.beginPath();c.arc(W/2,portalEye,Math.max(1,r*.94),0,6.283)});c.globalCompositeOperation='source-over'
+  }
+  if(s.phase==='exit'||s.phase==='over'){const e=s.phase==='over'?1:portalEase(age/.5);const g=c.createRadialGradient(W/2,portalEye,0,W/2,portalEye,60+e*900);g.addColorStop(0,'#ffffff');g.addColorStop(.75,'#ffffff');g.addColorStop(1,'#ffffff00');c.globalAlpha=e;c.fillStyle=g;c.fillRect(-30,-30,W+60,H+60);c.globalAlpha=1}
+  c.restore()
+ }
+ setup.sfx('warp')
+ return {s,step,draw,pointer,call,solve:()=>gate.options.findIndex(o=>o.right)-1}
+}
+// After the portal the path is shown through fading light, and waits for the player's first move.
+export function portalArrival(c:CanvasRenderingContext2D,age:number,id:number){
+ const e=portalEase(age/.6),[glow]=portalHues[id%portalHues.length]
+ if(e<1){c.save();c.globalAlpha=1-e;c.fillStyle='#ffffff';c.beginPath();c.rect(0,0,portalWidth,portalHeight);c.arc(portalWidth/2,560,e*800,0,6.283,true);c.fill();c.restore()}
+ if(age>.5){const k=(age*.9)%1;c.save();c.strokeStyle=glow;c.lineWidth=7;c.globalAlpha=1-k;c.beginPath();c.arc(portalWidth/2,640,46+k*70,0,6.283);c.stroke();c.globalAlpha=1;c.font='84px "Apple Color Emoji","Noto Color Emoji",system-ui';c.textAlign='center';c.fillText('👆',portalWidth/2+6,690+Math.sin(age*5)*8);c.restore()}
+}

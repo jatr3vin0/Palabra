@@ -16,8 +16,10 @@ export function studyDeck(course:any,gloss:Record<string,string>){
   return {es,en:({nada:'swims · also “nothing”',tarde:'afternoon · also “late”',piso:'floor · also “apartment”',segundo:'second in order'} as Record<string,string>)[es]||gloss[es],pictures}
  })
 }
-export function recognition(game:any,deck:StudyWord[],emit:(k:string,v?:any)=>void,random=Math.random){
+// knows: what the host's learning engine already knows about the player. A known word needs no teaching card, so cards fade as Spanish grows.
+export function recognition(game:any,deck:StudyWord[],emit:(k:string,v?:any)=>void,random=Math.random,knows:(es:string)=>boolean=()=>false){
  const s=game.s
+ let rested=-1
  let unlocked=-1,queue:{index:number,teach:boolean}[]=[],faces:string[]=[],shown=false
  const learned=new Set<number>()
  const current=()=>deck[queue[0].index]
@@ -34,12 +36,12 @@ export function recognition(game:any,deck:StudyWord[],emit:(k:string,v?:any)=>vo
   if(!queue.length){
    const n=deck.findIndex(w=>w.es===game.task()[0])
    if(n<0||deck[n].pictures.length!==3)throw Error('Missing lesson: '+game.task()[0])
-   if(!learned.has(n))queue.push({index:n,teach:true})
+   if(!learned.has(n)&&!knows(deck[n].es))queue.push({index:n,teach:true})
    // Recall an earlier instruction after intervening movement.
    const past=[...learned].filter(i=>i<n-1)
-   if(past.length)queue.push({index:past[Math.floor(random()*past.length)],teach:false})
+   if(past.length&&rested!==s.n)queue.push({index:past[Math.floor(random()*past.length)],teach:false})
    queue.push({index:n,teach:false})
-   if(deck[n+1]?.pictures.length&&!learned.has(n+1))queue.push({index:n+1,teach:true})
+   if(deck[n+1]?.pictures.length&&!learned.has(n+1)&&!knows(deck[n+1].es))queue.push({index:n+1,teach:true})
    deal()
   }
   return true
@@ -54,6 +56,7 @@ export function recognition(game:any,deck:StudyWord[],emit:(k:string,v?:any)=>vo
   if(faces[i]!==current().pictures[0]){
    shown=true
    const es=current().es
+   if(es!==game.task()[0])emit('missedPast',es)
    if(es===game.task()[0]){s.reported.push(false);emit('report',[s.n,false])}
    wrongAnswer(s,emit,es)
    return
@@ -66,8 +69,8 @@ export function recognition(game:any,deck:StudyWord[],emit:(k:string,v?:any)=>vo
   const right=handSigns[current().es]===direction
   answer(faces.findIndex(x=>(x===current().pictures[0])===right))
  }
- function hint(){if(!shown&&!queue[0].teach&&s.hints>0){s.hints--;shown=true}}
- return {pending,answer,gesture,hint,view(){
+ function hint(){if(!shown&&!queue[0].teach&&s.hints>0){s.hints--;shown=true;emit('hinted',current().es)}}
+ return {pending,answer,gesture,hint,/** test hook */solve:()=>queue.length?faces.indexOf(current().pictures[0]):-1,/** a portal has just asked a word: skip the look-back card this time */rest(){rested=s.n},view(){
   const w=current()
   return {word:w.es,gesture:handSigns[w.es],teaching:queue[0].teach,meaning:shown||queue[0].teach?w.en:'',faces,
    reveal:shown?faces.indexOf(w.pictures[0]):-1,lives:s.lives,hints:s.hints}
@@ -75,13 +78,15 @@ export function recognition(game:any,deck:StudyWord[],emit:(k:string,v?:any)=>vo
 }
 
 // One responsive control surface for the standalone game and the embedded host.
-export function studyScreen(model:ReturnType<typeof recognition>,say:(word:string)=>void,reset:()=>void,resume:()=>void){
+export function studyScreen(model:ReturnType<typeof recognition>,say:(word:string)=>void,reset:()=>void,resume:()=>void,leave?:()=>void){
  const panel=document.createElement('dialog')
  panel.className='word-trial'
  panel.style.cssText='position:fixed;inset:0;margin:auto;width:min(92vw,520px);padding:0;border:1px solid #ffc96099;border-radius:22px;background:#102d37;color:#fff7db;text-align:center;font:700 clamp(16px,3.7vmin,22px) system-ui;box-shadow:0 0 0 120vmax #061923ff;max-height:98dvh;box-sizing:border-box'
  panel.oncancel=e=>e.preventDefault()
  panel.style.background='radial-gradient(ellipse at 50% 110%,#225d61,#0e2836 88%)'
  panel.style.boxShadow='0 0 0 120vmax #061923, inset 0 0 0 4px #ffffff0a, inset 0 0 0 5px #ffc96030'
+ // Inside a page the path stays visible behind the card. The card is modal, so it carries its own way out.
+ if(leave){panel.style.background='linear-gradient(160deg,#122a6cf2,#0a1240f2)';panel.style.borderColor='#7fe9ff';panel.style.boxShadow='0 0 0 120vmax #0508209c, 0 0 46px #35e8ff73'}
  function button(title:string,fn:()=>void){
   const b=document.createElement('button')
   b.type='button';b.textContent=title
@@ -102,6 +107,7 @@ export function studyScreen(model:ReturnType<typeof recognition>,say:(word:strin
   replay.style.overflowWrap='anywhere'
   top.append(heart,replay)
   if(!v.teaching&&v.hints&&v.reveal<0)top.append(button('?',()=>{model.hint();paint()}))
+  if(leave){const out=button('✕',leave);out.setAttribute('aria-label','Salir');top.prepend(out)}
   row.style.cssText='display:flex;gap:2%;justify-content:center;padding:4px 3% 10px'
   caption.style.cssText='padding:4px 6px 10px;font-size:.85em'
   caption.textContent=v.teaching?v.meaning+'   ·   Tap the picture':v.reveal>=0?v.meaning:'Elige'

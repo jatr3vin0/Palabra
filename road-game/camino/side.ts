@@ -51,7 +51,8 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   crush:'Crece antes de romperlo',smash:'Salta y cae con fuerza',guard:'Busca la protección'
  }
  const total=items.flat().filter(p=>p.art==='coin').length;
- const report=(v:boolean|null)=>{s.reported.push(v);send('report',[s.n,v])}
+ // skill: a fall, a crash, bad timing or a skip. It is not a mistake with the Spanish word.
+ const report=(v:boolean|null,skill=false)=>{s.reported.push(v);send('report',skill?[s.n,v,'skill']:[s.n,v])}
  function hint(){if(goal()&&useHint(s)){send('speak',task()[1]);return true}return false}
  const reveal=()=>{report(null);send('speak',task()[1])};
  function position(x:number,y:number){
@@ -75,8 +76,8 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(result==='heart')send('impact',reason)
   return result!=='ended'
  }
- function rejectAnswer(cue=''){
-  report(false)
+ function rejectAnswer(cue='',skill=false){
+  report(false,skill)
   if(course.id===2)s.trace=6
   const ended=wrongAnswer(s,send,task()[0])
   if(!ended){
@@ -90,14 +91,14 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   flash(cue)
  }
  function miss(cost=false,reason='',fall=false,answer=false){
-  if(s.delay||s.done||answer&&rejectAnswer())return;
+  if(s.delay||s.done||answer&&rejectAnswer('',!!reason))return;
   const damage=cost?resolveHeartHit(s,send,fall):null
   if(damage==='ended')return
   if(damage==='revive'||damage==='shield'&&fall){
-   report(false);position(s.safe[0],s.safe[1]);s.delay=.4;return
+   report(false,true);position(s.safe[0],s.safe[1]);s.delay=.4;return
   }
   send('impact',(reason||(s.y< -1?'Caída':task()[2].split('.')[0]))+' · Vuelve al punto seguro')
-  s.cart=s.pair=s.belt=s.dive=0;s.frozen=false;s.body=1;s.aid=true;if(!answer)report(false);send('bad');s.delay=s.engaged?0:1.25;send('speak',task()[2]);
+  s.cart=s.pair=s.belt=s.dive=0;s.frozen=false;s.body=1;s.aid=true;if(!answer)report(false,true);send('bad');s.delay=s.engaged?0:1.25;send('speak',task()[2]);
   if(task()[0]==='silla')s.hatch=false;
   s.carry='';
   if(task()[0]==='fuego'){s.checkpoint=[zone().words[0][3][0][0],1.7]}
@@ -114,7 +115,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  }
  function bypass(){
   if(!s.engaged||s.done)return
-  report(false);s.phase=s.pushed=s.hold=s.charge=s.belt=s.race=s.cart=s.pair=0;s.carry=s.projectile='';s.frozen=false;s.body=1
+  report(false,true);s.phase=s.pushed=s.hold=s.charge=s.belt=s.race=s.cart=s.pair=0;s.carry=s.projectile='';s.frozen=false;s.body=1
   advance()
  }
  function advance(){
