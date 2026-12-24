@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Gemas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Deletrea. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -314,3 +314,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Rotate a two-part antidote over a living specimen, aim each half at a matching infection and watch the cure jump between connected colonies.
 - Added three treatment waves, five colony shapes, a pulse monitor and contact rings. Each half carries its own cure through neighboring viruses. Early clears leave a moving pair to treat. The reserve and pre-charge rotation preserve aim.
 - Replayed 1/5/10 by tap and drag. Three 70/70 contract runs, listening 20/20, WebKit taps and phone 10/10 each. Reviewed 40 captures.
+
+### Gemas · complete
+
+- Plays 1/5/10. The rival is a blank rectangle. Stacking four blues has no obvious effect. The rival countdown and VS numbers give no warning about where to defend.
+- Hook. Breach a rival fortress by detonating crystal clusters and intercept its incoming volley with the next blast.
+- Replaced passive rival damage with three defenses. Word power arms a fuse. Matching blasts break bricks, including fuse pairs, and intercept volleys. Five lane patterns telegraph incoming debris. The final gate needs a blast after the last word.
+- Replayed 1/5/10, including dragging and direct drops. Contracts 70/70 and a further 280/280 across all four falling games. Listening 20/20. WebKit taps and phone 10/10 each. Reviewed 40 captures.
