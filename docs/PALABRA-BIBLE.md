@@ -269,6 +269,10 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 | 5 | **The other 37 roads,** in small groups: teaching inside the action (no flashcards stopping play), no sudden jumps, all lines recorded | each group: whole road both ways, 0 cuts, owner has tried it |
 | 6 | **Release:** web address, progress kept safe, real iPhone and Android, music, native-speaker check of 1,177 meanings, a few families | families finish stops 1–3 without help |
 
+**Step 1 is built** (2026-12-24, in `path-link`, waiting for the voices): `src/quest/loop.ts` is the only place that decides "what is next" (`nextStep()`); `WorldMap.tsx` = the travel map; words met on a road join the pool at once (`store.pool()`), new words come in teaching order. A new player is on the first road two taps after opening. Test: `loop.cjs` (title → road → three games → next road → map, both ways).
+
+**Step 2, what exists and how it is built:** the owner's art is in `src-art/` (10 stages, 6 armor sheets × 8 tiers) and, in the road project, `helmet-assets/`: a painted boy in 56 poses (16 side, 16 actions, 16 back, 8 front) and the 8 helmets from the side, front and back. One painter for app and roads: a pose from the sheet + each piece laid on its own anchor points (head, chest, waist, hands, feet), so any of the 262,144 mixes works. The girl has no art yet: `docs/gemini-kit/PROMPTS.md` holds the prompts the owner runs in Gemini (girl ×4 first, then chest and boots from the side/back). Until her sheets arrive she is made from the boy's sheets by code.
+
 **Later (not now):** rival races, profiles/sync between devices, handheld version, example sentences and band exams, new games.
 
 ## 13. Decisions log (so we don't re-litigate)
