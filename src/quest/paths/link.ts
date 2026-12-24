@@ -1,0 +1,100 @@
+/**
+ * THE LINK between the app and the 40 El Camino paths (docs/DESIGN-PATHS.md). A path is its own game (levels, words, art); this file is the
+ * only place where it meets the app: the ONE learning engine, the ONE voice, the ONE sound and the player's armor.
+ *  - a path's own words are matched BY SPELLING (327 of the 976 have another id in the path pack: "buenos-dias" / "buenos_dias");
+ *  - only recorded clips are ever spoken (never the phone's robot voice);
+ *  - portals ask words chosen by the engine, so a word missed in any game can come back on the road, and the other way round.
+ */
+import { emoji } from "../draw";
+import { sfx } from "../engine";
+import { onAnswer } from "../engage/bridge";
+import { heroStageOf } from "../herostage";
+import { perks } from "../armor";
+import { clash, commit, markSeen, pickWords, pool, rec, record, S, stageOf } from "../store";
+import { isNew } from "../srs";
+import { picReady } from "../pictos";
+import { ALL_WORDS, type Word } from "../words";
+import type { Practiced, Result } from "../engine";
+import { hasClip, speakSpanish } from "~/lib/voice";
+import type { PathConfig, PathResult, PortalGate } from "./road.gen.mjs";
+
+/** Paths open in the app so far (0-based). The other stretches keep the platformer run. */
+export const LIVE_PATHS: ReadonlySet<number> = new Set([0, 2, 19]);
+export const pathId = (k: number): string => `camino-${k + 1}`;
+export const pathOf = (id: string): number | null => { const m = /^camino-(\d+)$/.exec(id); return m ? +m[1] - 1 : null; };
+
+type Paths = typeof import("./road.gen.mjs");
+let loading: Promise<Paths> | null = null;
+/** The paths are big (3.4 MB), so they are fetched only when the player comes near one. A failed download can be tried again. */
+export function loadPaths(): Promise<Paths> {
+  return (loading ??= import("./road.gen.mjs").catch((e) => { loading = null; throw e; }));
+}
+
+const BY_ES = new Map(ALL_WORDS.map((w) => [w.es, w]));
+/** Says a recorded line; stays silent when there is no clip ("hola" tells whether the clip list has arrived yet). */
+export function sayClip(t: string): void { if (hasClip(t) || !hasClip("hola")) speakSpanish(t); }
+
+export type Link = { config: PathConfig; result(r: PathResult): Result; practiced: Map<string, Practiced> };
+export function linkPath(k: number, words: string[], leave: () => void): Link {
+  const own = words.map((es) => BY_ES.get(es)).filter((w): w is Word => !!w);
+  const ownIds = new Set(own.map((w) => w.id));
+  const practiced = new Map<string, Practiced>();
+  const game = pathId(k), asked: string[] = [], missed = new Set<string>();
+  const note = (w: Word, ok: boolean) => {
+    const p = practiced.get(w.id) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };
+    if (ok) p.right++; else p.wrong++;
+    practiced.set(w.id, p);
+  };
+  const byId = new Map(own.map((w) => [w.id, w]));
+  const answered = (w: Word, ok: boolean, meet: boolean, assisted = false) => {
+    if (meet) markSeen(w.id); else record(w.id, ok, assisted);
+    onAnswer(w.id, ok, { game, meet, assisted });
+    note(w, ok);
+  };
+  /** One portal: a word chosen by the engine and two other pictures. */
+  const gate = (): PortalGate | null => {
+    const open = new Set(pool().map((w) => w.id));
+    // every pictured word unlocked so far, plus any word already met on a road. The path's own words only when they were missed.
+    const from = ALL_WORDS.filter((w) => { if (!w.emoji) return false; const c = rec(w.id); return (open.has(w.id) || !isNew(c)) && (!ownIds.has(w.id) || c.wrong > c.right) && hasClip(w.es); });
+    // a word missed at an earlier portal of this run comes back first, but never at the very next one (a short gap is what makes it stick)
+    const back = from.find((w) => missed.has(w.id) && w.id !== asked[asked.length - 1]);
+    const ws = back ? [back] : [];
+    for (const w of pickWords(6, from, back ? [...asked, back.id] : asked)) if (ws.length < 3 && !ws.some((o) => clash(o, w))) ws.push(w);
+    if (ws.length < 3) return null;
+    const target = ws[0], stage = stageOf(target.id);
+    asked.push(target.id);
+    const options = ws.map((w) => ({ w, r: Math.random() })).sort((a, b) => a.r - b.r)
+      .map(({ w }) => ({ right: w === target, ready: () => picReady(w.emoji), paint: (c: CanvasRenderingContext2D, x: number, y: number, size: number) => emoji(c, w.emoji, x, y, size, false) }));
+    return { es: target.es, fresh: stage === 0, written: stage >= 2, options, answer: (ok) => { if (ok) missed.delete(target.id); else missed.add(target.id); answered(target, ok, stage === 0); } };
+  };
+  const p = perks(), s = S();
+  const config: PathConfig = {
+    stretch: k, seed: (globalThis as { __pathSeed?: number }).__pathSeed ?? 1 + Math.floor(Math.random() * 25), difficulty: 1, fromEs: "", toEs: "", toLandscape: "", isBoss: false, pads: true,
+    help: { lives: Math.min(5, p.lives), shield: p.shield, revive: p.revive, hints: p.hints, enemySlow: Math.max(0.7, Math.min(1, p.slow)), coinBonus: p.coinBonus },
+    hero: { stage: heroStageOf(s.stage, (s.gear ?? {}) as Record<string, number>) - 1, gender: s.gender ?? "boy" },
+    host: {
+      nextWords: () => own.map((w) => ({ id: w.id, es: w.es, en: w.en, emoji: w.emoji })),
+      report: (id, outcome, assisted) => {
+        const w = byId.get(id);
+        if (!w) return;
+        if (outcome === null) { if (isNew(rec(id))) { markSeen(id); onAnswer(id, true, { game, meet: true }); } return; }
+        answered(w, outcome, false, assisted);
+      },
+      knows: (es) => { const w = BY_ES.get(es); return !!w && rec(w.id).box >= 2; },
+      gate,
+      leave,
+      firstGate: () => { if (s.gates) return false; s.gates = 1; commit(); return true; },
+      speak: sayClip,
+      sfx,
+    },
+  };
+  return {
+    config, practiced,
+    result: (r) => {
+      const all = [...practiced.values()], correct = all.reduce((n, x) => n + x.right, 0), wrong = all.reduce((n, x) => n + x.wrong, 0);
+      // A path is full of coins (up to ~270). The purse gets a share, so one run is worth about one good arcade game (the spoken line goes up to 60).
+      const coins = r.win ? Math.min(60, 15 + Math.round(r.coins / 5)) : Math.min(8, Math.floor(correct / 2));
+      return { win: r.win, stars: r.stars, coins, correct, wrong, score: correct * 10, goal: words.length, progress: Math.min(words.length, r.wordsHeard.length - (r.win ? 0 : 1)), practiced: all };
+    },
+  };
+}

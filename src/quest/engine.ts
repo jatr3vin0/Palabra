@@ -301,6 +301,12 @@ export function sfx(k: string): void {
   } else if (k === "celebrate") {
     [392, 494, 587, 784, 988, 1175].forEach((f, i) => tone(f,.32,"triangle",.13,i*.062));
     tone(196,.5,"sine",.18,0,196);
+  } else if (k === "warp") {
+    tone(110, .95, "sawtooth", .05, 0, 760); tone(220, .95, "sine", .16, 0, 1100);
+    for (let i = 0; i < 6; i++) tone(880 + i * 190, .22, "sine", .045, .25 + i * .09, 240);
+  } else if (k === "shatter") {
+    for (let i = 0; i < 8; i++) tone(1250 + (i * 577) % 1900, .24, "triangle", .06, i * .022, -160);
+    [523, 784, 1047, 1568].forEach((f, i) => tone(f, .42, "triangle", .11, .06 + i * .07)); tone(98, .5, "sine", .26, 0, -40);
   } else if (k === "good") { tone(660, 0.12, "triangle"); tone(990, 0.2, "triangle", 0.12, 0.09); }
   else if (k === "bad") tone(190, 0.28, "sawtooth", 0.09, 0, -90);
   else if (k === "pop") tone(520, 0.08, "square", 0.06, 0, 200);

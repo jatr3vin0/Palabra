@@ -29,6 +29,12 @@ export function drawPic(g: CanvasRenderingContext2D, e: string, x: number, y: nu
   g.drawImage(im, (i % COLS) * CELL, Math.floor(i / COLS) * CELL, CELL, CELL, x - size / 2, y - size / 2, size, size);
   g.restore();
 }
+/** False while the sheet of this pictogram is still downloading (asking starts the download). Emoji, and sheets that failed, are always ready. */
+export function picReady(e: string): boolean {
+  if (!isPic(e)) return true;
+  const { s } = parse(e);
+  return !!sheet(s) || sheets.get(s) === null;
+}
 /** CSS for a DOM element `px` square showing the pictogram. */
 export function picStyle(e: string, px: number): Record<string, string | number> {
   const { s, i } = parse(e), k = px / CELL;

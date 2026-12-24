@@ -28,6 +28,8 @@ import { openGrantedChest, type Summary } from "./engage/director";
 import { E as engageState, resetEngage, saveEngage } from "./engage/state";
 import type { Grant } from "./engage/rewards";
 import type { VisitorId } from "./engage/surprise";
+import { LIVE_PATHS, loadPaths, pathId, pathOf } from "./paths/link";
+import { PathGame } from "./paths/PathGame";
 
 const FRIENDLY = ["parejas", "conecta", "carriles", "piedras", "bandejas"];
 type Screen = "boot" | "title" | "hub" | "play" | "result" | "village";
@@ -73,6 +75,7 @@ export function QuestApp(): ReactNode {
   const levelPicked = useRef(false);
   const roadRef = useRef<number | null>(null);
   const [barrier, setBarrier] = useState<number | null>(null);
+  const [pathRun, setPathRun] = useState<{ k: number; n: number } | null>(null); // an El Camino path is being played (src/quest/paths)
   const [daily, setDaily] = useState<{ days: number; coins: number; chest: boolean; rested: boolean; weeks: number; weekReset: boolean } | null>(null);
   // engagement layer (docs/DESIGN-ENGAGEMENT.md)
   const [chestQ, setChestQ] = useState<Extract<Grant, { type: "chest" }>[]>([]);
@@ -118,6 +121,7 @@ export function QuestApp(): ReactNode {
     if (!dailyChecked.current) { dailyChecked.current = true; const d = dailyVisit(); if (d) { S().coins += d.coins; commit(); setDaily({ days: d.days, coins: d.coins, chest: d.chest.length > 0, rested: d.returned, weeks: d.weeks, weekReset: d.weekReset }); window.setTimeout(() => say(T.daily), 400); } if (limitReached()) setRest(true); }
     returnVillage.current = null;
     setVill(null);
+    setPathRun(null);
     setMissionsOpen(false);
     setWorldMap(false);
     e.session = null;
@@ -127,7 +131,7 @@ export function QuestApp(): ReactNode {
     const h: MapScene = new MapScene(
       {
         station: (i) => { h.setFrozen(true); setStation(i); atRef.current = i; say(STATIONS[i].es); },
-        road: (k) => { h.setFrozen(true); setBarrier(k); say(canTravelOn(k) ? T.roadReady : T.roadClosed); },
+        road: (k) => { h.setFrozen(true); setBarrier(k); say(canTravelOn(k) ? T.roadReady : T.roadClosed); if (LIVE_PATHS.has(k)) loadPaths().catch(() => {}); },
         locked: () => say(T.stationLocked),
       },
       rt,
@@ -146,6 +150,51 @@ export function QuestApp(): ReactNode {
     setPicker(false);
   }, []);
 
+  /** Every game and every path opens the same way: golden hour, featured game, surprise visitor, warm-up window (engagement layer). */
+  const openSession = useCallback((id: string, exam: boolean) => {
+    setGames(GAMES.map((g) => g.id));
+    const info = beginGame(id, exam);                // engagement layer: golden hour, featured game, surprise visitor, warm-up window
+    setFeaturedNow(info.featured); setSummary(null); setChestQ([]); setVisitor(info.visitor); setVisitorOpen(false);
+    if (info.golden) window.setTimeout(() => say(T.goldenHour), 500);
+  }, []);
+  /** Every game and every path ends the same way: coins, stars, the road onward, chests and the result card. */
+  const settle = useCallback((id: string, r: Result) => {
+    const s = S();
+    const first = !(s.plays[id] > 0);
+    s.coins += r.coins;
+    s.stars[id] = Math.max(s.stars[id] ?? 0, r.stars);
+    s.plays[id] = (s.plays[id] ?? 0) + 1;
+    s.last[id] = Date.now();
+    if ((id === "aventura" || pathOf(id) != null) && roadRef.current != null && r.win) { const k = roadRef.current; if ((s.route ?? 0) <= k) { s.route = k + 1; s.coins += 25; pendingTravel.current = { from: k, to: k + 1 }; } }
+    const lr = levelRef.current;
+    if (lr && lr.game === id && roadRef.current == null && r.win) { const sid = STATIONS[lr.station].id, key = stationLevelKey(sid, lr.game, lr.level), cl = (s.cleared ??= {}); cl[key] = Math.max(cl[key] ?? 0, r.stars); cl[sid] = Math.max(cl[sid] ?? 0, r.stars); }
+    if (id === "aventura" && r.win) { const lk = levelKey(sel.world, sel.level), lv = (s.lv ??= {}); lv[lk] = Math.max(lv[lk] ?? 0, Math.max(1, r.stars)); }
+    // 🎁 the engagement layer decides every reward: miles, the first-clear / personal-best chest, the exit hook (docs/DESIGN-ENGAGEMENT.md)
+    let chest: { es: string; en: string } | undefined;
+    let pendingSay = "";
+    const lvl = id === "aventura" ? sel.world * LEVELS_PER_WORLD + sel.level + 1 : (pathOf(id) ?? (lr?.level ?? 1) - 1) + 1;
+    const fin = finishGame({ game: id, level: lvl, win: r.win, stars: r.stars, score: r.score, goal: r.goal, progress: r.progress });
+    setSummary(fin.summary);
+    const chests = fin.summary.rewards.filter((g): g is Extract<Grant, { type: "chest" }> => g.type === "chest");   // first-clear / personal-best / full camp bar (each opened with the cue-then-reveal screen)
+    if (chests.length) { setChestQ(chests); pendingSay = T.chestFound; }
+    commit();
+    setResult({ ...r, gameId: id, first, chest });
+    setScreen("result");
+    setPrompt(null);
+    setDpadOn(false);
+    const m = missionRef.current;
+    if (m) {
+      const ms = (s.mstars ??= {});
+      ms[m.id] = Math.max(ms[m.id] ?? 0, r.stars);
+      if (m.official) {
+        if (r.win) { const ex = (s.exams ??= []); if (!ex.includes(m.exam!)) { ex.push(m.exam!); s.coins += 50; } commit(); say(T.examPass); } else { commit(); say(T.examFail); }
+        return;
+      }
+      commit();
+    }
+    say(pendingSay || (r.win ? winLine(r.coins) : T.lose));
+  }, []);
+
   const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1) => {
     const e = eng.current, def = GAME_BY_ID[id];
     if (!e || !def) return;
@@ -159,51 +208,14 @@ export function QuestApp(): ReactNode {
     setDpadOn(!!def.dpad);
     setScreen("play");
     setHud(null);
-    setGames(GAMES.map((g) => g.id));
-    const info = beginGame(id, !!def.exam);                // engagement layer: golden hour, featured game, surprise visitor, warm-up window
-    setFeaturedNow(info.featured); setSummary(null); setChestQ([]); setVisitor(info.visitor); setVisitorOpen(false);
-    if (info.golden) window.setTimeout(() => say(T.goldenHour), 500);
+    setPathRun(null);
+    openSession(id, !!def.exam);
     new Session(e, def, {
       prompt: (p) => setPrompt(p),
       hud: (h) => setHud(h),
-      finish: (r) => {
-        const s = S();
-        const first = !(s.plays[id] > 0);
-        s.coins += r.coins;
-        s.stars[id] = Math.max(s.stars[id] ?? 0, r.stars);
-        s.plays[id] = (s.plays[id] ?? 0) + 1;
-        s.last[id] = Date.now();
-        if (id === "aventura" && roadRef.current != null && r.win) { const k = roadRef.current; if ((s.route ?? 0) <= k) { s.route = k + 1; s.coins += 25; pendingTravel.current = { from: k, to: k + 1 }; } }
-        const lr = levelRef.current;
-        if (lr && r.win) { const sid = STATIONS[lr.station].id, key = stationLevelKey(sid, lr.game, lr.level), cl = (s.cleared ??= {}); cl[key] = Math.max(cl[key] ?? 0, r.stars); cl[sid] = Math.max(cl[sid] ?? 0, r.stars); }
-        if (id === "aventura" && r.win) { const lk = levelKey(sel.world, sel.level), lv = (s.lv ??= {}); lv[lk] = Math.max(lv[lk] ?? 0, Math.max(1, r.stars)); }
-        // 🎁 the engagement layer decides every reward: miles, the first-clear / personal-best chest, the exit hook (docs/DESIGN-ENGAGEMENT.md)
-        let chest: { es: string; en: string } | undefined;
-        let pendingSay = "";
-        const lvl = id === "aventura" ? sel.world * LEVELS_PER_WORLD + sel.level + 1 : lr?.level ?? 1;
-        const fin = finishGame({ game: id, level: lvl, win: r.win, stars: r.stars, score: r.score, goal: r.goal, progress: r.progress });
-        setSummary(fin.summary);
-        const chests = fin.summary.rewards.filter((g): g is Extract<Grant, { type: "chest" }> => g.type === "chest");   // first-clear / personal-best / full camp bar (each opened with the cue-then-reveal screen)
-        if (chests.length) { setChestQ(chests); pendingSay = T.chestFound; }
-        commit();
-        setResult({ ...r, gameId: id, first, chest });
-        setScreen("result");
-        setPrompt(null);
-        setDpadOn(false);
-        const m = missionRef.current;
-        if (m) {
-          const ms = (s.mstars ??= {});
-          ms[m.id] = Math.max(ms[m.id] ?? 0, r.stars);
-          if (m.official) {
-            if (r.win) { const ex = (s.exams ??= []); if (!ex.includes(m.exam!)) { ex.push(m.exam!); s.coins += 50; } commit(); say(T.examPass); } else { commit(); say(T.examFail); }
-            return;
-          }
-          commit();
-        }
-        say(pendingSay || (r.win ? winLine(r.coins) : T.lose));
-      },
+      finish: (r) => settle(id, r),
     }, focusRef.current, level);
-  }, []);
+  }, [openSession, settle]);
 
   /** Before a destination game: meet the next few new words as picture + sound, then the written word. */
   const playWithLesson = useCallback((game: string, level = 1) => {
@@ -213,7 +225,21 @@ export function QuestApp(): ReactNode {
   }, [startGame]);
 
   /** The road between two stations IS a level: a side-scrolling run through the pilgrim's platformer world. */
-  const startRoad = useCallback((k: number) => {
+  const startPath = useCallback((k: number) => {
+    const e = eng.current;
+    if (!e) return;
+    commit();
+    focusRef.current = null; missionRef.current = null; levelRef.current = null; roadRef.current = k;
+    setNoNew(false);
+    setBarrier(null); setDialog(null); setPicker(false); setResult(null); setPrompt(null); setHud(null); setDpadOn(false);
+    e.session = null; e.swipe = false; e.setScene(null);
+    setCurGame(pathId(k));
+    setScreen("play");
+    openSession(pathId(k), false);
+    setPathRun((o) => ({ k, n: (o?.n ?? 0) + 1 }));
+  }, [openSession]);
+  const startRoad = useCallback((k: number, plain = false) => {
+    if (LIVE_PATHS.has(k) && !plain) { startPath(k); return; }
     const { world, level } = roadLevelFor(k);
     sel.world = world; sel.level = level;
     levelPicked.current = true;
@@ -221,7 +247,7 @@ export function QuestApp(): ReactNode {
     setNoNew(false);
     setBarrier(null);
     startGame("aventura");
-  }, [startGame]);
+  }, [startGame, startPath]);
 
   const enterVillage = useCallback((id: string) => {
     const e = eng.current, v = VILLAGE_BY_ID[id];
@@ -270,7 +296,7 @@ export function QuestApp(): ReactNode {
         else if (k === "chest") { setScreen("result"); setChestQ([{ type: "chest", kind: v === "camp" ? "camp" : "milestone", reason: "qa" }]); }
         else if (k === "visitor") { setScreen("result"); setVisitor((v ?? "mercader") as VisitorId); setVisitorOpen(true); }
       },
-      road: (k: number) => startRoad(k), closeAll: () => { setSettings(false); setShop(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setTeach(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); setAlbum(false); setLeague(false); setParent(false); setRest(false); setChestQ([]); setVisitorOpen(false); setLetter(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => playWithLesson(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
+      road: (k: number) => startRoad(k), path: (k: number) => startPath(k), closeAll: () => { setSettings(false); setShop(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setTeach(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); setAlbum(false); setLeague(false); setParent(false); setRest(false); setChestQ([]); setVisitorOpen(false); setLetter(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => playWithLesson(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
     };
     return () => { e.stop(); eng.current = null; };
   }, [goHub, startGame]);
@@ -418,7 +444,12 @@ export function QuestApp(): ReactNode {
             )}
 
             {/* ------------------------------------------------ PLAY HUD */}
-            {screen === "play" && (
+            {screen === "play" && pathRun && (
+              <PathGame key={pathRun.n} k={pathRun.k} eng={eng} scale={scale} onExit={exitGame}
+                onDone={(r) => { setPathRun(null); settle(pathId(pathRun.k), r); }}
+                onFail={() => startRoad(pathRun.k, true)} />
+            )}
+            {screen === "play" && !pathRun && (
               <>
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-3">
                   <button aria-label="Salir" className={`${BTN2} !px-4 !py-1 !text-[28px]`} onClick={exitGame}>✕</button>
@@ -489,7 +520,7 @@ export function QuestApp(): ReactNode {
                   {result.gameId === "aventura" && roadRef.current == null && result.win && sel.level + 1 < LEVELS_PER_WORLD && <button className={`${btn} bg-amber-400 text-amber-950`} onClick={() => { sel.level++; startGame("aventura"); }}>⏭ Siguiente nivel</button>}
                   {result.gameId === "aventura" && roadRef.current == null && result.win && sel.level + 1 >= LEVELS_PER_WORLD && sel.world + 1 < WORLDS.length && <button className={`${btn} bg-amber-400 text-amber-950`} onClick={() => { sel.world++; sel.level = 0; startGame("aventura"); }}>🌍 Mundo siguiente</button>}
                   {result.gameId === "aventura" && roadRef.current == null && <button className={BTN2} onClick={() => { levelPicked.current = false; setWorldMap(true); setResult(null); }}>🗺️ Niveles</button>}
-                  <button className={BTN1} onClick={() => startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1)}>▶ Otra vez</button>
+                  <button className={BTN1} onClick={() => { const k = pathOf(result.gameId); if (k != null) startPath(k); else startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1); }}>▶ Otra vez</button>
                   {roadRef.current == null && <button className={`${btn} bg-sky-500 text-white`} onClick={() => setPicker(true)}>🎮 Otro juego</button>}
                   <button className={BTN2} onClick={() => (returnVillage.current ? enterVillage(returnVillage.current) : goHub())}>{returnVillage.current ? "🏘️ A la aldea" : roadRef.current != null && result.win ? "🛤️ ¡Seguir el camino!" : "🛤️ Al camino"}</button>
                 </div>

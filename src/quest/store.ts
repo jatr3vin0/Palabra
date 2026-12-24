@@ -39,6 +39,7 @@ export type Save = {
   vdone?: string[]; // villages fully explored (reward paid once)
   mstars?: Record<string, number>; // best stars per mission
   exams?: string[]; // bands passed
+  gates?: 1; // the first light portal of a path has been shown (it waits for the player's first move)
 };
 
 const MK = "palabra.quest.mastery.v1";

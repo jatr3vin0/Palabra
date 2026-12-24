@@ -64,6 +64,7 @@ def norm(s):
     s = re.sub(r"\d+", lambda m: _BIG.get(m.group(0)) or es_num(m), s)   # Whisper writes "400"; the line says "cuatrocientos"
     s = re.sub(r"^\s*la v\.?\s*$", "la uve", s, flags=re.I)   # the letter's name
     s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = re.sub(r"g(?=[ei])", "j", s)   # "gira" and "jira" are the same sound: Whisper may write either
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9ñ ]", " ", s)).strip()
 _LET = {"A": "a", "B": "be", "C": "ce"}
 def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A1" -> "a uno", "C1" -> "ce uno"), SHOUTED words in lower case (F5 spells CAPITALS letter by letter)
@@ -71,7 +72,7 @@ def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A
     t = re.sub(r"(?<=\d)-(?=\d)", " ", t).replace("·", ".")
     t = re.sub(r"\b[A-ZÁÉÍÓÚÑÜ]{2,}\b", lambda m: m.group(0).lower(), t)
     return re.sub(r"\d+", es_num, t)
-PRON = {"entereza": "en te re za", "Apollyon": "Apolión", "José": "Xosé", "hockey": "jóquey", "champú": "cham pú", "Iré": "I ré", "oeste": "o és te", "mánopo": "mano", "gemas": "jemas", "Gemas": "Jemas"}
+PRON = {"entereza": "en te re za", "Apollyon": "Apolión", "José": "Xosé", "hockey": "jóquey", "champú": "cham pú", "Iré": "I ré", "oeste": "o és te", "mánopo": "mano", "gemas": "jemas", "Gemas": "Jemas", "Gira": "Jira", "Rugido": "Rujido"}
 LONE_VARIANTS = {"ficha": ["ficha", "fi cha", "fichá", "ficha."], "harina": ["hariina", "ha rí na", "a ri na", "hariná", "harina"]}  # spellings tried in turn for lone words Whisper keeps mistaking for a neighbour  # spelling hints for F5 only (what Whisper must hear stays the original text)
 def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled with "y" (Latin-American yeísmo; F5 otherwise says "dy")
     t = speak(t)
