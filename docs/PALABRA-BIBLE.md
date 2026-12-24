@@ -33,6 +33,10 @@ Core promises, in the owner's words:
 - Work like the best modern game developer: games must feel **very modern and futuristic**.
 - Before building anything: (1) list what could go wrong, (2) think of 3–5 different ways, (3) pick the best and say why. Then build.
 - Audit every suggestion or prompt for mistakes before sending it to the owner.
+- **Congruency everywhere.** Nothing jumps: every change of scene has a transition and a spoken reason. Same buttons, same places, same look in all games and paths.
+- **Look at it as the player before showing it:** at the owner's real phone size, upright (393x750) and sideways (741x323), from start to end.
+- **Nothing is written that cannot be heard.** Every instruction and every word is spoken; some players cannot read Spanish yet. Text without a clip is not drawn (`src/quest/heard.ts`): record it or use a picture.
+- **Fix once for all.** A problem found in one game is fixed in the shared code for all 55 games and all 40 paths, then the inspector (`scripts/inspect/games.cjs`, `scripts/inspect/paths.cjs`) looks for the same problem everywhere. While fixing one bug, look for others.
 
 **Security / privacy**
 - Never put the owner's email or personal details in any external request.
