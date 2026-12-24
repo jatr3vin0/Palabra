@@ -96,6 +96,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
               });
               if (id === "aventura") q.pickLevel(Math.floor((level - 1) / 4), (level - 1) % 4);
               else q.play(id, undefined, undefined, level);
+              if(id==="columnas") W.hp=q.session().lives;
               if (q.session().level !== level) throw Error("Wrong level");
             },
             { id, level },
@@ -128,7 +129,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
               // never the private solution or the round's original target after each tap.
               if (id === "simon" && __quest.session().scene.dbg().phase !== "echo") return null;
               // Drive the next two pieces home using the visible down button.
-              if (id === "bloques" && W.index > 0) return {x:353,y:619};
+              if ((id === "bloques" || id === "columnas") && W.index > 0) return {x:353,y:619};
               const z = W.pos[id === "simon" ? W.sequence[W.index] : W.t];
               return z &&
                 performance.now() - z.at < 300 &&
@@ -146,11 +147,13 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             await p.waitForTimeout(id === "simon" ? 1200 : 2200);
           }
           const a = await p.evaluate(() => W.ans);
+          if(id==="columnas" && await p.evaluate(()=>__quest.session().lives < W.hp))
+            throw Error("Lost a life on the opening prism drops with lanes still open");
           const w = a.filter((x) => !x).length;
           if (
             w ||
-            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja", "conecta", "buscaminas", "burbujas", "bloques"].includes(id) && !a.length) ||
-            (id === "bloques" && a.length < 2) ||
+            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja", "conecta", "buscaminas", "burbujas", "bloques", "columnas"].includes(id) && !a.length) ||
+            ((id === "bloques" || id === "columnas") && a.length < 2) ||
             (id === "burbujas" && a.length < 2) || // load, shoot twice from the cannon, then load again
             (id === "simon" && a.length < 3)
           )

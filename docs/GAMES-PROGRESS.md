@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Columnas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Píldoras. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -300,3 +300,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Drive steel shapes home with a charged pile driver and turn completed rows into spans of a rising suspension bridge.
 - Replaced side labels with symbols and outlined the landing. Drag or turn before charging. A charged slam welds the last gap in a struck row. Five foundations require three to seven spans, with a truck crossing at the finish.
 - Replayed 1/5/10 with drags and down presses. Contracts 70/70, listening 20/20, WebKit tap and phone each 10/10. Required two drops and a second load in the tap test. Reviewed 40 screenshots.
+
+### Columnas · complete
+
+- Plays 1/5/10. Tiny previews and identical gem outlines make rotations hard to track. Choosing a picture jerks the column to a different lane. The floating color name competes with the prompt and nothing shows why a triple formed.
+- Hook. Spin a falling prism to aim its bottom color through a crystal cavern and light a chain of diagonal matches.
+- Kept the lane on charge, cut five distinct gem shapes and enlarged the preview. The ray converts a neighbor along a partially matching diagonal. Five cavern beds need three to seven cascades to light the crown.
+- Replayed 1/5/10. A blocked spawn on 10 cost a heart with open lanes. Spawn now checks both sides. Added an opening damage check. Three 70/70 contract runs, listening 20/20, WebKit taps and phone 10/10 each. Reviewed 40 captures.
