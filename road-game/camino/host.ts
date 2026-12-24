@@ -12,8 +12,9 @@ import {vista} from './vista.ts'
 import {passage,drawPassage} from './passage.ts'
 import {touchInput,laneAxis} from './touch.ts'
 import {ink,world} from './art.ts'
+import {portal,portalArrival} from './portal.ts'
 import type {PracticeHost} from './practice.ts'
-export type SfxName = "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump";
+export type SfxName = "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump" | "warp" | "shatter" | "crash";
 export interface RoadConfig {
   stretch: number;
   seed: number;
@@ -26,6 +27,8 @@ export interface RoadConfig {
   hero: { stage: number; gender: "boy" | "girl"; sprite?: HTMLImageElement | null };
   words?: Array<{ es: string; en: string; emoji: string }>;
   host: PracticeHost & { speak(es: string): void; sfx(name: SfxName): void };
+  /** The page draws its own buttons over the scene (paths without a built-in button row). */
+  pads?: boolean;
 }
 export interface RoadResult {
   win: boolean; stars: 0 | 1 | 2 | 3; coins: number; shards: number; deaths: number; seconds: number; wordsHeard: string[];
@@ -34,9 +37,21 @@ export interface RoadGame {
   start(): void; pause(): void; resume(): void; destroy(): void;
   setScale(cssPixelsPerLogical: number): void;
   input: { setLeft(v: boolean): void; setRight(v: boolean): void; setJump(v: boolean): void; setDown(v: boolean): void };
-  state(): { lives: number; maxLives: number; progress: number; coins: number; shards: number };
+  state(): { lives: number; maxLives: number; progress: number; coins: number; shards: number; task: number; tasks: number; portals: number[]; portal: boolean; waiting: boolean; cards: boolean; row: boolean };
+  /** Test hook: the lane of the right gate while a portal is open. */
+  solvePortal(): number | null;
+  /** Test hook: the running parts, for scripted play. */
+  debug(): any;
 }
 
+/** The Spanish words of a path, in order. The page uses them to line up its own word records. */
+export function pathWords(n:number):string[]{const c:any=entries[n];return (c.words??c.sections.flatMap((z:any)=>z.words)).map((w:any)=>w[0])}
+/** Tasks that begin a section after the first (a natural pause between two rooms), without the one that opens the path's big challenge. */
+export function portalStops(course:any,guide:string[]):number[]{
+ const all=course.words??course.sections.flatMap((z:any)=>z.words)
+ const starts=course.words?[5,10,15,20]:course.sections.map((_:any,i:number)=>course.sections.slice(0,i).reduce((n:number,z:any)=>n+z.words.length,0)).slice(1)
+ return starts.filter((n:number)=>n<all.length&&all[n][0]!==guide[0])
+}
 declare function preparePilgrim():Promise<void>
 export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r:RoadResult)=>void):RoadGame {
  const course=fieldCourse(entries[cfg.stretch]);
@@ -44,8 +59,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const side=!('words' in course);
  const tasks='words' in course?course.words:course.sections.flatMap(z=>z.words);
  const context=canvas.getContext('2d')!,{box,text}=ink(context);
- const {host}=cfg,heard=new Set<string>(),pending=new Map<string,string[]>(),touch=touchInput();
- let id:string|undefined,frame=0,running=false,started=false,dead=false,previous=0,acc=0,seconds=0,scale=1;
+ const {host}=cfg,heard=new Set<string>(),ids=new Map<string,string>(),helped=new Set<string>(),touch=touchInput();
+ let frame=0,running=false,started=false,dead=false,previous=0,acc=0,seconds=0,scale=1;
  let left=false,right=false,jumping=false,down=false,target:number|null=null;
  let seenStage=false,extra:ReturnType<typeof passage>|ReturnType<typeof stages[number]>|null=null;
  const kit={crossStoryComplete:true,help:cfg.help};
@@ -54,30 +69,47 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const bank=voiceBank(entries)
  const say=(line:string)=>{const clip=clipFor(bank,line);if(clip)host.speak(clip)}
  if(fieldMode(course.id))s.engaged=true
+ let cards:ReturnType<typeof recognition>|undefined
+ // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
+ const stops=new Set(host.gate?portalStops(course,journeyGuide[course.id]):[])
+ const marks=[...stops]
+ let gateway:ReturnType<typeof portal>|null=null,arrival=0,arriving=false,streak=0,easing=1
+ const useHint=game.hint
+ game.hint=()=>{const used=useHint();if(used)helped.add(game.task()[0]);return used}
+ function openGateway(){
+  stops.delete(s.n)
+  const gate=host.gate?.()
+  if(!gate)return false
+  clear();study.hide();acc=0
+  let shot:HTMLCanvasElement|null=null
+  try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d')!.drawImage(canvas,0,0)}catch{shot=null}
+  const reply=gate.answer
+  gate.answer=right=>{streak=right?streak+1:0;reply(right)}
+  gateway=portal(s,gate,{id:course.id,first:!!host.firstGate?.(),streak,maxLives:s.stats.lives,shot,say:es=>host.speak(es),sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
+   gateway=null;cards?.rest();clear();acc=0
+   if(dead||s.done)return
+   arriving=true;arrival=0;easing=0;say(game.task()[0])
+  })
+  return true
+ }
  const study=fieldMode(course.id)?{open:false,hide(){},blocking(){
   if(!seenStage&&game.task()[0]===journeyGuide[course.id][0])return false
   return fieldLesson(game,say)
- }}:studyScreen(recognition(game,studyDeck(course,HOST_GLOSS),notify),say,()=>{clear();acc=0},()=>{if(!s.done){say(game.task()[0]);say(actionClip(game.task()))}})
+ }}:studyScreen(cards=recognition(game,studyDeck(course,HOST_GLOSS),notify,Math.random,es=>!!host.knows?.(es)),say,()=>{clear();acc=0},()=>{if(!s.done){say(game.task()[0]);say(actionClip(game.task()))}},host.leave&&(()=>host.leave!()))
  if(course.id>=1&&cfg.hero.gender==='boy'&&typeof preparePilgrim==='function')void preparePilgrim().catch(()=>{});
  const signals:Record<string,SfxName>={pitch:'tick',bell:'good',bad:'bad',jump:'jump',win:'win',good:'good',coin:'tick',gem:'flip',wood:'pop',buzz:'bad',pop:'pop',water:'pop'};
  function stars(){return s.shards===3&&s.deaths<=1?3:s.pickedCoins>=.7*game.total?2:1}
  function notify(kind:string,data?:any){
   if(dead)return;
+  if(kind==='hinted')helped.add(data)
+  if(kind==='missedPast'&&ids.has(data))host.report(ids.get(data)!,false)
   if(kind==='report'){
-   const [n,value]=data,es=tasks[n][0];
-   if(value===null){
-    s.trace=0;heard.add(es);
-    if(!pending.get(es)?.length){
-     for(const word of host.nextWords(tasks.length-n)){
-      const queue=pending.get(word.es)||[];
-      if(!queue.includes(word.id))queue.push(word.id);
-      pending.set(word.es,queue)
-     }
-    }
-    id=pending.get(es)?.[0]
-   }
-   if(id!==undefined)host.report(id,value);
-   if(value===true)pending.get(es)?.shift()
+   const [n,value,skill]=data,es=tasks[n][0];
+   if(!ids.size)for(const word of host.nextWords(tasks.length))if(!ids.has(word.es))ids.set(word.es,word.id)
+   if(value===null){s.trace=0;heard.add(es)}
+   // A fall or a crash is not a Spanish mistake: it costs a heart, never the word.
+   const id=ids.get(es)
+   if(id!==undefined&&!skill){host.report(id,value,helped.has(es));if(value===true)helped.delete(es)}
   }
   if(course.id===2&&extra&&kind==='callout'&&['¡Fuego!','¡Huevo!','Lanza'].includes(data))say(data)
   if(kind==='speak'&&(!fieldMode(course.id)||extra||data!==game.task()[1]))say(extra?data:game.task()[0]);
@@ -106,31 +138,45 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const abort=new AbortController(),options={signal:abort.signal},oldStyle=canvas.style.touchAction;
  canvas.style.touchAction='none';
  const pos=(e:PointerEvent)=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)/scale,(e.clientY-r.top)/scale]};
+ const high=dock||!!cfg.pads // the bonus-room button sits in the top strip when buttons cover the bottom corner
  const available=()=>!!extra||s.awarded>=4&&s.trailStep!==6&&!s.delay;
  canvas.addEventListener('pointerdown',e=>{
   if(!running)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);
   const [x,y]=pos(e);
+  if(gateway){gateway.pointer(x,y,true);return}
+  arriving=false
   if(dock&&y>=890){
    if(x<360){thumb=e.pointerId;lane=steerLane(x);target=null}
    else if(x<540)controls().jump()
    else {swipes.add(e.pointerId);controls().down()}
    return
   }
-  if(available()&&x<182&&(dock?y>=110&&y<175:y>902)){detour();return}
+  if(available()&&x<182&&(high?y>=110&&y<175:y>902)){detour();return}
   if(y<175)return; if(y<310){if(x>588&&!extra)game.hint();else say(extra?.tip||game.task()[0]);return}
   touch.begin(e.pointerId,x,y,performance.now(),s.x)
  },options);
  canvas.addEventListener('pointermove',e=>{
   if(!running)return;
-  const [x,y]=pos(e);if(e.pointerId===thumb){lane=steerLane(x);return}const a=touch.move(e.pointerId,x,y,720,!side&&!extra);
+  const [x,y]=pos(e);if(gateway){if(e.buttons||e.pointerType==='touch')gateway.pointer(x,y,false);return}if(e.pointerId===thumb){lane=steerLane(x);return}const a=touch.move(e.pointerId,x,y,720,!side&&!extra);
   if(a==='action'){swipes.add(e.pointerId);controls().down()}else if(a)target=clamp(a.origin+a.dx/83,-2.5,2.5)
  },options);
  canvas.addEventListener('pointerup',e=>{if(e.pointerId===thumb)thumb=-1;swipes.delete(e.pointerId);if(running&&touch.end(e.pointerId,performance.now())==='jump')controls().jump()},options);
  for(const type of ['pointercancel','lostpointercapture'] as const)canvas.addEventListener(type,e=>{if(e.pointerId===thumb)thumb=-1;touch.cancel(e.pointerId);swipes.delete(e.pointerId)},options);
  function tick(ms:number){
   if(!running)return;
+  if(!gateway&&!extra&&stops.has(s.n)&&!s.done)openGateway()
+  if(gateway){
+   const dt=clamp((ms-previous)/1000,0,.05),turn=touch.direction(ms,720,false)||Number(right)-Number(left);previous=ms
+   gateway.step(dt,turn)
+   if(gateway){context.save();context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);gateway.draw(context);context.restore()}
+   if(running)frame=requestAnimationFrame(tick);return
+  }
   if(!extra&&study.blocking()){previous=ms;frame=requestAnimationFrame(tick);return}
-  acc+=clamp((ms-previous)/1000,0,.085)*(cfg.beginner===false?1:.64);previous=ms;
+  if(arriving){
+   arrival+=clamp((ms-previous)/1000,0,.05)
+   if(left||right||jumping||down)arriving=false
+  }else if(easing<1)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
+  acc+=clamp((ms-previous)/1000,0,.085)*(cfg.beginner===false?1:.64)*(arriving?0:.35+.65*easing);previous=ms;
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -143,7 +189,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
 
    if(manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls() as any).s.v<=0&&!(controls() as any).s.y){target=null;acc=0;break}
    seconds+=1/120;controls().step(1/120,move,held);acc-=1/120
-   if(!extra&&study.blocking()){frame=requestAnimationFrame(tick);return}
+   if(!extra&&(stops.has(s.n)&&!s.done||study.blocking())){frame=requestAnimationFrame(tick);return}
   }
   if(!running)return;
   if(!seenStage&&game.task()[0]===journeyGuide[course.id][0]&&!s.delay&&!extra){
@@ -151,6 +197,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    extra=stages[course.id](s,notify,()=>{extra=null;clear();if(!fieldMode(course.id))say(game.task()[0])})
   }
   context.save();context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);
+  context.clearRect(0,0,720,175)
   const sceneHeight=dock?715:825
   context.save();context.translate(0,175);context.beginPath();context.rect(0,0,720,sceneHeight);context.clip();world("begin",context,720,sceneHeight,course.id);if(extra&&'renderStage' in extra)extra.renderStage(context,720,sceneHeight);else if(extra&&'k' in extra)drawPassage(context,extra,s,720,sceneHeight);else if(side)sideView(context,game,720,sceneHeight);else vista(context,game,720,sceneHeight);world("flush",context);context.restore();context.translate(0,175);
   box(10,10,700,120,'#142f36ed',18);text(extra?('k' in extra?extra.trail.name:course.name):game.task()[0],320,43,25,'#ffdf81');
@@ -171,13 +218,16 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     if(i===3)box(x+w/2-11,784,22,3,'#142536')
     text(name,x+w/2,778,27,i<3?'#ffffff':'#142536')
    }
-   if(available()){box(10,-65,165,61,'#183c4b',13);text(extra?'Regresar':'Secreto',92,-26,25)}
   }else if(manual)text('Mantén para avanzar · Toca para saltar · Acción para interactuar',360,155,18,'#ffdf81')
-  if(!dock&&available()){box(13,739,160,73,'#142f36ef',16);text(extra?'Regresar':'Secreto',93,783,24)}
+  if(high&&available()){box(10,-65,165,61,'#183c4b',13);text(extra?'Regresar':'Secreto',92,-26,25)}
+  if(!high&&available()){box(13,739,160,73,'#142f36ef',16);text(extra?'Regresar':'Secreto',93,783,24)}
+  if(arriving){context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);portalArrival(context,arrival,course.id)}
   context.restore();frame=requestAnimationFrame(tick)
  }
  return {input,pause,resume,start(){if(dead||started)return;started=true;resume();game.reveal();if(fieldMode(course.id))study.blocking()},
   destroy(){if(dead)return;pause();dead=true;abort.abort();canvas.style.touchAction=oldStyle},
   setScale(value){if(value>0)scale=value;clear()},
-  state:()=>({lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards})}
+  state:()=>({lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,portal:!!gateway,waiting:arriving,cards:study.open,row:dock}),
+  solvePortal:()=>gateway?gateway.solve():null,
+  debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway})}
 }

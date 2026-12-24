@@ -39,7 +39,8 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  let solidContact:(typeof pickups)[number]|undefined
  function task(){return course.words[s.n]}
  function goal(){return task()[3].filter(b=>b.move!=='miss')[s.phase]}
- function report(value:boolean|null){s.reported.push(value);send('report',[s.n,value]);}
+ // skill: a fall, a crash or a skip. It is not a mistake with the Spanish word, so the host must not count it as one.
+ function report(value:boolean|null,skill=false){s.reported.push(value);send('report',skill?[s.n,value,'skill']:[s.n,value]);}
  function hint(){if(goal()&&useHint(s)){send('speak',task()[1]);return true}return false}
  function reveal(){report(null);send('speak',task()[1])}
  function flash(note:string){s.note=1.6;s.notice=note}
@@ -131,11 +132,11 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   const why=danger||(s.pushing?'Bloque fuera de ruta':'Ruta perdida')
   const failedTrial=maze&&s.n===6&&!s.phase&&!s.practice
   if(failedTrial)s.practice=true
-  if((danger||damaging||failedTrial)&&resolveHeartHit(s,send)==='ended'){report(false);return}
+  if((danger||damaging||failedTrial)&&resolveHeartHit(s,send)==='ended'){report(false,true);return}
   s.light=s.held=s.hunt=s.sprint=s.cloak=s.slamTime=0;
   
   send('impact',why+' · Vuelve al inicio del tramo')
-  report(false);send('bad');s.recall=!s.engaged;s.delay=s.engaged?0:1.35;s.phase=0;s.carry='';s.effect='';s.fx=s.mask=s.slow=0;
+  report(false,true);send('bad');s.recall=!s.engaged;s.delay=s.engaged?0:1.35;s.phase=0;s.carry='';s.effect='';s.fx=s.mask=s.slow=0;
   s.z=length*s.n;s.x=0;contactHits.clear();resetBody();send('speak',task()[2])
  }
  function reward(b:Beat){
@@ -559,7 +560,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  }
  function bypass(){
   if(!s.engaged||s.done||s.well||!goal())return
-  report(false);send('impact','Omitido · Sin premio');s.z=(s.n+1)*length;s.x=0;s.carry='';s.arena=0;resetBody();advance()
+  report(false,true);send('impact','Omitido · Sin premio');s.z=(s.n+1)*length;s.x=0;s.carry='';s.arena=0;resetBody();advance()
  }
  function advance(){
    blocked=-1
