@@ -606,7 +606,95 @@ function puzzle(v: Variant): GameDef {
       const steel = !!v.rowShift,
         site = Math.min(4, Math.floor((level - 1) / 2));
       const girder = ["#73ffe9", "#ffd372", "#76caff", "#ff8c86", "#bca2ff"][site];
-      const prism = v.id === "columnas";
+      const prism = v.id === "columnas",
+        lab = !!v.linked;
+      let ward = 0,
+        pulse = 0,
+        infection = 0;
+      const vitals = ["#6bffda", "#8bbfff", "#fcb684", "#ef98ff", "#ff696f"][site];
+      const dx = [0, 1, -1, 0],
+        dy = [1, 0, 0, -1];
+      function outbreak() {
+        ward++;
+        // Change the species distribution and the shape of each specimen.
+        const beds = [
+          [2, 3, 4, 5],
+          [0, 1, 3, 4, 6, 7],
+          [1, 2, 3, 4, 5, 6],
+          [0, 1, 2, 3, 4, 5, 6, 7],
+          [0, 1, 2, 3, 4, 5, 6, 7],
+        ][site];
+        const base = R - 2 - (ward % 2);
+        for (const x of beds)
+          for (let j = 0; j < (site >= 2 && (site === 4 || x % 2 === ward % 2) ? 2 : 1); j++) {
+            const y = base - j - (site > 0 && x !== 3 && x !== 4 ? (x + ward) % 2 : 0);
+            const k = x === 3 || x === 4 ? nextP.cells[x - 3].cell.k : (ward + Math.floor(x / 2) + site) % 3;
+            grid[y][x] = { k, kind: "virus" };
+          }
+        infection = countVirus();
+      }
+      function countVirus() {
+        let n = 0;
+        for (const row of grid) for (const a of row) if (a?.kind === "virus") n++;
+        return n;
+      }
+      function contact(x: number, y: number, k: number) {
+        const v = grid[y]?.[x];
+        return v?.kind === "virus" && v.k === k;
+      }
+      function inject(x: number, y: number, k: number): number {
+        if (!contact(x, y, k)) return 0;
+        const a = grid[y][x]!;
+        if (a.armor) {
+          a.armor--;
+          return 1;
+        }
+        grid[y][x] = null;
+        ctx.fx.burst(BX + (x + 0.5) * cs, BY + (boardRow(y) + 0.5) * cs, v.colors[k], 19);
+        let n = 1;
+        for (let i = 0; i < 4; i++) n += inject(x + dx[i], y + dy[i], k);
+        return n;
+      }
+      function monitor(g: CanvasRenderingContext2D) {
+        g.fillStyle = "#051527";
+        g.fillRect(0, 143, 720, 746);
+        g.strokeStyle = vitals;
+        g.lineWidth = 3;
+        g.beginPath();
+        for (let x = 0; x <= 720; x += 2) {
+          const t = (x + ctx.t * 100) % 160;
+          g.lineTo(
+            x,
+            187 +
+              Math.max(0, 14 - Math.abs(t - 48) * 2) -
+              Math.max(0, 31 - Math.abs(t - 60) * 3) +
+              Math.max(0, 17 - Math.abs(t - 70) * 3),
+          );
+        }
+        g.stroke();
+        g.fillStyle = vitals + "38";
+        rr(g, BX - 15, BY - 12, C * cs + 30, R * cs + 24, 42);
+        g.fill();
+        for (let j = 0; j < 3; j++) {
+          const y = 550 + j * 55;
+          g.fillStyle = j < ward ? vitals : "#374961";
+          rr(g, 67, y, 54, 38, 13);
+          g.fill();
+          g.fillStyle = "#112039";
+          g.fillRect(80, y + 16, 28, 7);
+          g.fillRect(91, y + 6, 7, 27);
+        }
+        if (convoy > 0 || pulse > 0) {
+          const t = convoy > 0 ? convoy / 1.6 : pulse / 0.5;
+          g.globalAlpha = t;
+          g.strokeStyle = vitals;
+          g.lineWidth = 10;
+          g.beginPath();
+          g.arc(360, 510, 30 + 390 * (1 - t), 0, 6.29);
+          g.stroke();
+          g.globalAlpha = 1;
+        }
+      }
       let glow = 0,
         rayX = 0,
         rayY = 0,
@@ -871,6 +959,22 @@ function puzzle(v: Variant): GameDef {
       }
       const spawn = () => {
         if (ctx.over) return;
+        if (lab && !special && ward === 3 && !countVirus() && pid < ctx.goal * 2) {
+          // A clean culture still needs the remaining doses. Keep a moving pair
+          // of residual colonies alive until the last prescribed placement.
+          for (const row of grid) row.fill(null);
+          const col = 1 + ((pid + site) % 5);
+          for (let i = 0; i < 2; i++) grid[R - 2][col + i] = { kind: "virus", k: nextP.cells[i].cell.k };
+          infection = 2;
+        }
+        if (lab && !special && !countVirus() && ward < 3) {
+          for (const row of grid) row.fill(null);
+          outbreak();
+          if (pid) {
+            ctx.fx.confetti(720);
+            ctx.sfx("win");
+          }
+        }
         if (
           !special &&
           ctx.progress >= ctx.goal &&
@@ -885,7 +989,7 @@ function puzzle(v: Variant): GameDef {
                   ? lights >= resonance
                   : clears > 0)
         ) {
-          if (steel || prism) {
+          if (steel || prism || lab) {
             convoy = 1.6;
             ctx.sfx("win");
             ctx.fx.confetti(720);
@@ -934,7 +1038,7 @@ function puzzle(v: Variant): GameDef {
         chainDepth = 0;
         start();
       };
-      v.seed?.(grid, ctx);
+      if (!lab) v.seed?.(grid, ctx);
       if (steel) {
         // A square fits the marked split. Later sites leave offset trenches underneath.
         const gaps = [[3], [3, 3], [1, 3, 3], [5, 2, 3], [3, 0, 6, 3]][site];
@@ -1013,7 +1117,7 @@ function puzzle(v: Variant): GameDef {
         }
         const p = take();
         piece = p;
-        if (prism && !fits(grid, p.cells, p.c, p.r, C, R)) {
+        if ((lab || prism) && !fits(grid, p.cells, p.c, p.r, C, R)) {
           // Check both sides before declaring a top-out. The piece stays vertical.
           const center = p.c;
           for (let radius = 1; radius < C; radius++) {
@@ -1047,6 +1151,31 @@ function puzzle(v: Variant): GameDef {
             x = p.c + q.dc;
           if (y >= 0 && y < R && x >= 0 && x < C)
             grid[y][x] = { ...q.cell, pid, family: charged ? rd.target.cat : undefined };
+        }
+        if (lab && charged) {
+          let n = 0;
+          for (const q of p.cells) {
+            const x = p.c + q.dc,
+              y = p.r + q.dr;
+            let amount = 0;
+            for (let i = 0; i < 4; i++) amount += inject(x + dx[i], y + dy[i], q.cell.k);
+            if (amount) {
+              grid[y][x] = null;
+              n += amount;
+            }
+          }
+          if (n) {
+            pulse = 0.5;
+            score += n * 250;
+            fever += n;
+            infection = countVirus();
+            if (fever >= 3) {
+              slow = 5;
+              fever = 0;
+              ctx.sfx("win");
+            } else ctx.sfx("good");
+            settle(v, grid);
+          }
         }
         if (prism && charged) {
           const tip = p.cells[p.cells.length - 1],
@@ -1153,7 +1282,7 @@ function puzzle(v: Variant): GameDef {
         if (pending) sweep();
         ctx.fx.burst(BX + (p.c + 0.5) * cs, BY + (p.r + 0.5) * cs, "#ffad53", 13);
         phase = "pop";
-        popT = steel ? 0.18 : prism ? 0.32 : 0.55;
+        popT = steel ? 0.18 : prism || lab ? 0.32 : 0.55;
         ctx.sfx("tick");
       };
       const hardDrop = () => {
@@ -1265,7 +1394,7 @@ function puzzle(v: Variant): GameDef {
             }
           }
           back = huge;
-          if (!steel && !prism)
+          if (!steel && !prism && !lab)
             ctx.fx.popup(360, 490, spin ? "¡giro!" : huge ? "¡cuatro!" : "cadena ×" + combo, "#faff85");
           ctx.fx.burst(360, 530, "#55ffcf", 32);
           popT = 0.3;
@@ -1290,6 +1419,7 @@ function puzzle(v: Variant): GameDef {
         }
         if (v.linked) {
           if (pid % 4 === 0 && charged) sweep();
+          infection = countVirus();
           if (!special && pid >= ctx.goal * 3 && grid.some((row) => row.some((c) => c?.kind === "virus"))) {
             ctx.finish(false);
             return;
@@ -1329,7 +1459,11 @@ function puzzle(v: Variant): GameDef {
               if (x) rough += Math.abs(top - previous);
               previous = top;
             }
-            const s = n * 100 - holes * 18 - height * 1.5 - rough * 2 + (Math.random() - 0.5);
+            let treatment = 0;
+            if (lab)
+              for (const q of t.cells)
+                for (let i = 0; i < 4; i++) if (contact(c + q.dc + dx[i], r + q.dr + dy[i], q.cell.k)) treatment += 175;
+            const s = treatment + n * 100 - holes * 18 - height * 1.5 - rough * 2 + (Math.random() - 0.5);
             if (s > best.s) best = { rot, c, s };
           }
           t = rotCells(t);
@@ -1352,7 +1486,7 @@ function puzzle(v: Variant): GameDef {
               ctx.fx.burst(360, BY + row * cs, "#ffc859", 30);
             }
           }
-          if (piece && !steel && !prism) {
+          if (piece && !steel && !prism && !lab) {
             const lane = rail - 1;
             for (let x = 0; x < 2; x++) if (lane) move(lane);
           }
@@ -1370,7 +1504,8 @@ function puzzle(v: Variant): GameDef {
         update(dt) {
           if (ctx.over) return;
           glow = Math.max(0, glow - dt);
-          if (steel || prism) {
+          if (steel || prism || lab) {
+            pulse = Math.max(0, pulse - dt);
             flash = Math.max(0, flash - dt);
             hammer = Math.max(0, hammer - dt);
             if (convoy > 0) {
@@ -1428,7 +1563,7 @@ function puzzle(v: Variant): GameDef {
           }
           if (phase === "place" && piece) {
             if (dropping) {
-              dropping = Math.max(0, dropping - dt * (steel ? 5 : prism ? 3.5 : 1));
+              dropping = Math.max(0, dropping - dt * (steel ? 5 : prism || lab ? 3.5 : 1));
               piece.r = Math.round(origin + (landing - origin) * (1 - dropping) ** 2);
               if (!dropping) lock();
               return;
@@ -1448,6 +1583,7 @@ function puzzle(v: Variant): GameDef {
           scenery(g, ctx.t);
           if (steel) bridge(g);
           if (prism) grotto(g);
+          if (lab) monitor(g);
           g.save();
           g.fillStyle = "rgba(10,16,40,.72)";
           rr(g, BX - 8, BY - 8, C * cs + 16, R * cs + 16, 14);
@@ -1518,7 +1654,29 @@ function puzzle(v: Variant): GameDef {
             for (const q of piece.cells) {
               const x = BX + (piece.c + q.dc) * cs,
                 y = BY + boardRow(gr + q.dr) * cs;
-              drawCell(g, v, q.cell, x, y, cs, steel ? 0.42 : prism ? 0.59 : 0.22);
+              drawCell(g, v, q.cell, x, y, cs, steel ? 0.42 : prism || lab ? 0.59 : 0.22);
+              if (lab) {
+                g.lineWidth = 3;
+                g.strokeStyle = v.colors[q.cell.k];
+                rr(g, x + 1, y + 1, cs - 2, cs - 2, 12);
+                g.stroke();
+                for (let j = 0; j < 4; j++) {
+                  const col = piece.c + q.dc + dx[j],
+                    row = gr + q.dr + dy[j];
+                  if (contact(col, row, q.cell.k)) {
+                    g.strokeStyle = vitals;
+                    g.beginPath();
+                    g.arc(
+                      BX + (col + 0.5) * cs,
+                      BY + (boardRow(row) + 0.5) * cs,
+                      21 + Math.sin(ctx.t * 7) * 3,
+                      0,
+                      6.29,
+                    );
+                    g.stroke();
+                  }
+                }
+              }
               if (steel) {
                 g.strokeStyle = girder;
                 g.lineWidth = 3;
@@ -1542,7 +1700,7 @@ function puzzle(v: Variant): GameDef {
             for (const q of piece.cells)
               drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + boardRow(piece.r + q.dr) * cs, cs);
           }
-          if (!steel && !prism)
+          if (!steel && !prism && !lab)
             txt(
               g,
               (panic ? "¡cuidado!  " : "") +
@@ -1571,6 +1729,11 @@ function puzzle(v: Variant): GameDef {
             if (!pid || special) txt(g, "◷ " + Math.ceil(roundTime), 620, 500, { size: 26, color: "#ffe39b" });
             else drawCell(g, v, { k: Math.floor((120 - roundTime) / 20) % 5 }, 596, 482, 46);
             if (matched) txt(g, "×" + combo, 620, 680, { size: 27, color: "#ffe796" });
+          } else if (lab) {
+            if (!pid || special) txt(g, special ? "∞" : "✹ +", 625, 503, { size: 35, color: vitals });
+            drawCell(g, v, { k: 0, kind: "virus" }, 550, 577, 44);
+            txt(g, "× " + infection, 640, 598, { size: 36, color: "#fff" });
+            txt(g, "✦ " + score, 618, 671, { size: 28, color: vitals });
           } else if (pid === 0) {
             card(g, 555, 465, 145, 75, { fill: special ? "#00967e" : "#365287", fill2: "#102038", r: 18 });
             txt(g, modeName, 627, 503, { size: 20, color: "#fff" });
@@ -1584,18 +1747,20 @@ function puzzle(v: Variant): GameDef {
                   : names[Math.floor((120 - roundTime) / 20) % 5];
             txt(g, status, 625, 508, { size: 20, color: "#ffde9a", stroke: "#152341", sw: 4 });
           }
-          txt(g, steel || prism ? "▼" : "sigue", nx, 245, { size: 20, color: "#fff", stroke: "#192343", sw: 4 });
-          if (prism) {
+          txt(g, steel || prism || lab ? "▼" : "sigue", nx, 245, { size: 20, color: "#fff", stroke: "#192343", sw: 4 });
+          if (lab) {
+            for (const q of nextP.cells) drawCell(g, v, q.cell, 570 + q.dc * 48, 314, 48);
+          } else if (prism) {
             for (const q of nextP.cells) drawCell(g, v, q.cell, 593, 322 + q.dr * 47, 47);
           } else
             for (let i = 0; i < 3; i++) {
               const p = i === 0 ? nextP : queue[i - 1];
               for (const q of p.cells) drawCell(g, v, q.cell, nx - 15 + q.dc * 18, 276 + i * 63 + q.dr * 18, 18);
             }
-          if (!steel && !prism)
+          if (!steel && !prism && !lab)
             card(g, 30, 252, 126, 112, { fill: swapped ? "#465167" : "#266993", fill2: "#15213e", r: 17 });
-          txt(g, steel || prism ? (noHold() ? "×" : "⇄") : noHold() ? "cerrado" : "reserva", 93, 274, {
-            size: steel || prism ? 38 : 18,
+          txt(g, steel || prism || lab ? (noHold() ? "×" : "⇄") : noHold() ? "cerrado" : "reserva", 93, 274, {
+            size: steel || prism || lab ? 38 : 18,
             color: steel && swapped ? "#596986" : "#fff",
           });
           if (hold) for (const q of hold.cells) drawCell(g, v, q.cell, 74 + q.dc * 21, 310 + q.dr * 21, 21);
@@ -1615,13 +1780,12 @@ function puzzle(v: Variant): GameDef {
               }
           }
           if (v.linked) {
-            txt(
-              g,
-              special ? (inverted ? "↑ " + Math.ceil(reverseFor) : "dosis ∞") : "dosis " + (ctx.goal * 3 - pid),
-              95,
-              430,
-              { size: 22, color: "#fff", stroke: "#112245", sw: 4 },
-            );
+            txt(g, special ? (inverted ? "↑ " + Math.ceil(reverseFor) : "∞") : "◒ " + (ctx.goal * 3 - pid), 95, 430, {
+              size: 22,
+              color: "#fff",
+              stroke: "#112245",
+              sw: 4,
+            });
             for (let r = 0; r < R; r++)
               for (let c = 0; c < C; c++) {
                 const a = grid[r][c];
@@ -1648,6 +1812,13 @@ function puzzle(v: Variant): GameDef {
               ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, 95, { hl: +(ctx.hintOn && w === rd.target) });
               if (i === rail) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
             }
+          } else if (lab && piece) {
+            for (let i = 0; i < 2; i++) {
+              const k = piece.cells[i].cell.k;
+              drawCell(g, v, { k }, 200 + i * 218, 746, 52);
+              txt(g, "→", 278 + i * 218, 772, { size: 31, color: vitals });
+              drawCell(g, v, { k, kind: "virus" }, 304 + i * 218, 746, 52);
+            }
           } else if (prism && piece) {
             const tip = piece.cells[piece.cells.length - 1];
             for (let j = 0; j < 3; j++) drawCell(g, v, tip.cell, 286 + j * 47, 787 - j * 25, 42);
@@ -1671,11 +1842,11 @@ function puzzle(v: Variant): GameDef {
             challenge();
             return;
           }
-          if ((steel || prism) && p.x < 165 && p.y < 373) {
+          if ((steel || prism || lab) && p.x < 165 && p.y < 373) {
             swap();
             return;
           }
-          if ((steel || prism) && !charged && p.y >= BY && p.y < 700 && p.x >= BX && p.x < BX + C * cs) {
+          if ((steel || prism || lab) && !charged && p.y >= BY && p.y < 700 && p.x >= BX && p.x < BX + C * cs) {
             startX = p.x;
             dragged = false;
             return;

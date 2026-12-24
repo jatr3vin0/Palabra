@@ -332,7 +332,7 @@ async function check(b, id, level) {
     if (SHOTS && !(shot & 2) && (await p.evaluate(() => W.rounds.some((r) => r.ok)))) {
       shot |= 2;
       // A pointer handler can score before WebKit repaints the loaded cannon.
-      if (id === "burbujas" || (id === "bloques" || id === "columnas")) await p.waitForTimeout(320);
+      if (id === "burbujas" || (id === "bloques" || id === "columnas" || id === "pildoras")) await p.waitForTimeout(320);
       await p.screenshot({ path: `${SHOTS}/${id}-L${level}-right.png` });
     }
     // Check that the second streak leaves the player and hazards visible.

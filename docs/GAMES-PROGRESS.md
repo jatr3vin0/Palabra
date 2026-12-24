@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Píldoras. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Gemas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -307,3 +307,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Spin a falling prism to aim its bottom color through a crystal cavern and light a chain of diagonal matches.
 - Kept the lane on charge, cut five distinct gem shapes and enlarged the preview. The ray converts a neighbor along a partially matching diagonal. Five cavern beds need three to seven cascades to light the crown.
 - Replayed 1/5/10. A blocked spawn on 10 cost a heart with open lanes. Spawn now checks both sides. Added an opening damage check. Three 70/70 contract runs, listening 20/20, WebKit taps and phone 10/10 each. Reviewed 40 captures.
+
+### Píldoras · complete
+
+- Plays 1/5/10. Answering displaced the dose from my intended lane. I could barely see which virus the halves would touch. After two drops I saw no change in the infection or any reason to choose a particular angle.
+- Hook. Rotate a two-part antidote over a living specimen, aim each half at a matching infection and watch the cure jump between connected colonies.
+- Added three treatment waves, five colony shapes, a pulse monitor and contact rings. Each half carries its own cure through neighboring viruses. Early clears leave a moving pair to treat. The reserve and pre-charge rotation preserve aim.
+- Replayed 1/5/10 by tap and drag. Three 70/70 contract runs, listening 20/20, WebKit taps and phone 10/10 each. Reviewed 40 captures.
