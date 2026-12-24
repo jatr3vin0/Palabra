@@ -1,10 +1,15 @@
 import type { Dir, GameCtx, Scene, Session } from "../engine";
 import { screen } from "./screen";
+import { stage } from "../stage";
 import { mountPower, recharge } from "./surge";
 import { ring, slab, type G } from "./field";
 
 type Pilot = "carriles" | "invasores" | "simon" | "zona";
-const arrows = { left: "←", right: "→", up: "↑", down: "↓" };
+/** A thick arrow that never depends on the phone's font (the same one the paths use). */
+const arrow = (turn: number) =>
+  `<svg viewBox="0 0 48 48" style="transform:rotate(${turn}deg)"><path d="M24 6 42 26H31v16H17V26H6z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`;
+
+const signs: Record<string, number | undefined> = { "↑": 0, "↓": 180, "↗": 45, "↙": -135, "⤒": 0, "↥": 0 };
 
 export function controls(c: GameCtx, id: string, actions?: readonly [string, string?]) {
   const engine = (c as Session).engine;
@@ -35,15 +40,23 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
   style.textContent = `
     body[data-screen]:not([data-screen=play]) #arcade-controls{display:none}
     #arcade-controls {position:fixed;inset:0;pointer-events:none;z-index:1106}
-    #arcade-controls button {position:absolute;pointer-events:auto;touch-action:none;user-select:none;
-      width:clamp(56px,15vw,74px);height:clamp(56px,15vw,74px);border-radius:38%;
-      color:white;background:#223953ab;border:2px solid #b6eaff94;font:bold 30px system-ui;
-      box-shadow:inset 0 -5px 0 #00122455; -webkit-tap-highlight-color:transparent}
+    body:has(#arcade-controls){--pad:clamp(72px,20.5vw,96px);--low:max(10px,env(safe-area-inset-bottom))}
+    @media(orientation:landscape){body:has(#arcade-controls){--pad:clamp(72px,27vh,96px)}}
+    #arcade-controls button {position:absolute;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;display:grid;place-items:center;
+      width:var(--pad);height:var(--pad);border-radius:30px;
+      color:white;background:#0b1747a8;border:2px solid #cff6ffb3;font:900 36px/1 system-ui;
+      box-shadow:0 0 18px #50dcff59; -webkit-tap-highlight-color:transparent}
+    #arcade-controls button svg{width:52%;height:52%}
+    #arcade-controls button[data-kind=left]{border-radius:30px 0 0 30px;border-right-width:1px}
+    #arcade-controls button[data-kind=right]{border-radius:0 30px 30px 0;border-left-width:1px}
+    #arcade-controls button[data-kind=act]{background:#f5ab00e0;border-color:#fff3c4}
+    #arcade-controls button[data-kind=jump]{background:#10c98ae0;border-color:#d8fff0;color:#06281c}
     #arcade-controls button[data-held]{background:#18b69cde;transform:scale(.91);border-color:white}
     #arcade-controls button[data-ready]{background:#ffc93c;color:#14213d;border-color:#fff;animation:arcade-ready .7s infinite alternate}
     @keyframes arcade-ready{to{transform:scale(1.12)}}
-    body:has(#arcade-controls) #pal-power{top:auto;right:50%;transform:translateX(50%);bottom:max(10px,env(safe-area-inset-bottom));min-width:56px;height:56px;font-size:24px;animation:none}
-    body:has(#arcade-controls[data-game=simon]) #pal-power{right:max(10px,env(safe-area-inset-right));transform:none}
+    body:has(#arcade-controls) #pal-power{top:auto;right:calc((100vw - 3*var(--pad) - 80px)/2 + var(--pad) + 10px);bottom:calc(var(--low) + (var(--pad) - 60px)/2);min-width:60px;height:60px;font-size:28px;animation:none}
+    @media(orientation:landscape){body:has(#arcade-controls) #pal-power{right:auto;left:calc(10px + var(--pad)/2 + var(--pad)/2 - 30px);bottom:calc(var(--low) + var(--pad) + 12px)}}
+    body:has(#arcade-controls[data-game=simon]) #pal-power{left:auto;right:max(10px,env(safe-area-inset-right));transform:none}
   `;
   root.append(style);
   function release(pointer: number) {
@@ -61,19 +74,16 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     const b = document.createElement("button");
     b.type = "button";
     b.dataset.dir = d;
-    b.textContent =
-      d === "act"
-        ? action[id]
-        : id === "piramide"
-          ? { left: "↖", right: "↘", up: "↗", down: "↙" }[d]
-          : (id === "invasores" || id === "zona") && d === "up"
-            ? "◎"
-            : arrows[d];
-    if (d !== "act" && actions && side === "right") b.textContent = actions[d === "up" ? 0 : 1] ?? arrows[d];
-    b.style[side] =
-      "calc(max(10px, env(safe-area-inset-" + side + ")) + " + (offset ? "clamp(56px,15vw,74px) + 6px" : "0px") + ")";
-    b.style.bottom =
-      "calc(max(10px, env(safe-area-inset-bottom)) + " + (high ? "clamp(56px,15vw,74px) + 6px" : "0px") + ")";
+    const own = d === "act" ? action[id] : actions && side === "right" ? actions[d === "up" ? 0 : 1] : (id === "invasores" || id === "zona") && d === "up" ? "◎" : undefined;
+    // An own sign (fire, freeze, turn) is an amber action button, a jump is green; plain directions stay blue: the same code as in the paths.
+    const turn = own === undefined ? (id === "piramide" ? { left: -45, right: 135, up: 45, down: -135 } : { left: -90, right: 90, up: 0, down: 180 })[d as Dir] : signs[own];
+    const jump = own === "⤒" || own === "↥";
+    b.dataset.kind = jump ? "jump" : own !== undefined && turn === undefined ? "act" : d === "left" || d === "right" ? d : "move";
+    if (turn === undefined) b.textContent = own!;
+    else b.innerHTML = arrow(turn);
+    b.setAttribute("aria-label", { left: "Izquierda", right: "Derecha", up: jump ? "Salta" : turn === undefined ? "Acción" : "Arriba", down: "Abajo", act: "Acción" }[d]);
+    b.style[side] = "calc(max(10px, env(safe-area-inset-" + side + ")) + " + (offset ? "var(--pad)" + (side === "right" ? " + 8px" : "") : "0px") + ")";
+    b.style.bottom = "calc(var(--low) + " + (high ? "var(--pad) + 8px" : "0px") + ")";
     const trigger = () => (d === "act" ? engine.scene?.act?.() : engine.scene?.dir?.(d));
     b.onpointerdown = (e) => {
       e.preventDefault();
@@ -98,6 +108,7 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     add("left", "left", false);
     add("right", "left", true);
     const stack = id === "carriles" || !!actions?.[1];
+    if (stack || action[id]) root.dataset.rows = "2";
     add("up", "right", false, stack);
     if (action[id]) add("act", "right", true, true);
     if (stack) add("down", "right", false);
@@ -167,12 +178,14 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
   };
   const controller = Array.from(navigator.getGamepads?.() ?? []).some((p) => p?.connected);
   let elapsed = 0,
+    fading = 0,
     ready = true;
   const panel = document.querySelector<HTMLElement>("#arcade-controls");
   if (panel) panel.dataset.demo = "";
   const start = () => {
     if (panel) delete panel.dataset.demo;
     ready = false;
+    fading = 0.3;
   };
   scene.act = () => (ready ? start() : act?.());
   scene.dir = (d) => (ready ? start() : dir?.(d));
@@ -186,6 +199,7 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
       if (!controller && elapsed >= 3.6) start();
       return;
     }
+    fading -= dt;
     update(dt * 0.8);
   };
   scene.draw = (g) => {
@@ -194,13 +208,18 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
       g.fillStyle = "#0b1128";
       g.fillRect(0, 0, 720, 1000);
       const reserve = id === "carriles" ? 156 : 88;
-      const ratio = Math.min(1, Math.max(0.48, (0.84 - reserve / innerHeight) / (id === "carriles" ? 0.67 : 0.8)));
+      const ratio = stage.wide ? 1 : Math.min(1, Math.max(0.48, (0.84 - reserve / innerHeight) / (id === "carriles" ? 0.67 : 0.8)));
       g.translate(0, 160 * (1 - ratio));
       g.scale(1, ratio);
     }
     draw(g);
     g.restore();
-    if (ready) demo(g, id, elapsed, scene.preview);
+    if (ready || fading > 0) {
+      g.save();
+      g.globalAlpha = ready ? 1 : fading / 0.3;
+      demo(g, id, elapsed, scene.preview);
+      g.restore();
+    }
   };
   scene.destroy = () => {
     remove();
@@ -208,5 +227,5 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
     c.answer = answer;
     destroy?.();
   };
-  return screen(scene);
+  return screen(scene, id);
 }

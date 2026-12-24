@@ -1646,7 +1646,7 @@ function puzzle(v: Variant): GameDef {
           jam -= dt;
           slow -= dt;
           if (v.id === "columnas") {
-            roundTime -= dt;
+            roundTime -= dt * ctx.calm;
             if (roundTime <= 0) {
               if (special) {
                 ctx.finish(score >= 2000 && ctx.progress >= ctx.goal);
@@ -1696,7 +1696,7 @@ function puzzle(v: Variant): GameDef {
               if (!dropping) lock();
               return;
             }
-            fallT += dt * (1.1 + rank * 0.25 + Math.min(1, clears * 0.08)) * (slow > 0 ? 0.55 : 1);
+            fallT += dt * ctx.calm * (1.1 + rank * 0.25 + Math.min(1, clears * 0.08)) * (slow > 0 ? 0.55 : 1);
             while (fallT >= 1 && piece) {
               fallT -= 1;
               if (fits(grid, piece.cells, piece.c, piece.r + 1, C, R)) piece.r++;

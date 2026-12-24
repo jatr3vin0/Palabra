@@ -1,3 +1,4 @@
+import { extra, more, stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -470,7 +471,7 @@ export function flight(c: GameCtx, radio = false) {
         nextPack += Math.max(305, 461 - level * 12 - Math.floor(distance / SPAN) * 24);
       }
       if (distance >= nextCell) {
-        cells.push({ x: 750, y: centre(distance + 750), vy: 0 });
+        cells.push({ x: stage.r + 30, y: centre(distance + stage.r + 30), vy: 0 });
         nextCell += 546;
       }
     } else attack(dt);
@@ -527,7 +528,7 @@ export function flight(c: GameCtx, radio = false) {
         effect(c, "gain", x, y, "+  Capsule   ·   Equip " + slots[bank - 1]);
       }
     }
-    retain(cells, (a) => a.x > -40);
+    retain(cells, (a) => a.x > stage.l - 40);
     for (const e of enemies) {
       e.flash -= dt;
       e.phase += dt;
@@ -623,8 +624,8 @@ export function flight(c: GameCtx, radio = false) {
           break;
         }
     }
-    retain(enemies, (e) => e.hp > 0 && e.x > -55);
-    retain(bolts, (b) => b.x >= -12 && b.x < 750 && b.y > 205 && b.y < 900);
+    retain(enemies, (e) => e.hp > 0 && e.x > stage.l - 55);
+    retain(bolts, (b) => b.x >= stage.l - 12 && b.x < stage.r + 30 && b.y > 205 && b.y < 900);
   }
   navigate(c, (word) => {
     const i = delivery?.options.indexOf(word) ?? -1;
@@ -645,15 +646,15 @@ export function flight(c: GameCtx, radio = false) {
 
     const view = axes(c).wide;
     g.drawImage(sky!, 0, 0, 720, 1100);
-    for (let i = 0; i < 73; i++) {
-      const X = 746 - ((i * 229 + t * (22 + (i % 6) * 20)) % 746),
+    for (let i = 0; i < more(73); i++) {
+      const X = stage.r + 26 - ((i * 229 + t * (22 + (i % 6) * 20)) % (746 + extra())),
         Y = 251 + ((i * 433) % 619);
       line(g, X, Y, X + 3 + (i % 12), Y, "#b1e9ff88", 1.4);
     }
     // Basalt columns follow the same boundary function used by collisions.
     for (let sign = -1; sign <= 1; sign += 2) {
-      for (let i = 0; i < 24; i++) {
-        const index = Math.floor(distance / 34) + i,
+      for (let i = 0; i < 24 + Math.ceil(extra() / 34); i++) {
+        const index = Math.floor((distance + stage.l) / 34) + i,
           X = index * 34 - distance,
           wx = index * 34;
         const Y = centre(wx) + half(wx) * sign,
@@ -696,7 +697,7 @@ export function flight(c: GameCtx, radio = false) {
     for (let n = 0; n < sections; n++) {
       const X = gateX(n) - distance,
         Y = gateY(n);
-      if (X < -72 || X > 790) continue;
+      if (X < stage.l - 72 || X > stage.r + 70) continue;
       g.save();
       g.translate(X, Y);
       g.scale(1 / view, 1);
@@ -715,7 +716,7 @@ export function flight(c: GameCtx, radio = false) {
       const a = sector * SPAN + 1110 - distance,
         b = boiling(sector),
         side = sector % 2 ? -1 : 1;
-      if (a > -60 && a < 740) {
+      if (a > stage.l - 60 && a < stage.r + 20) {
         line(g, a, b, a, b + side * 148, "#ec5137", 54);
         line(g, a, b, a, b + side * 148, "#ffbb42", 24);
         oval(g, a, b, 35, 36, "#ff9233");

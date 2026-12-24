@@ -6,7 +6,7 @@
  */
 import { ALL_WORDS, BY_ID, MUNDO, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
 import { GAP, MASTERED_BOX, isNew, newCard, newPerTen, plan as srsPlan, review, stageOf as cardStage, type Card } from "./srs";
-import { STATION_COUNT, stationWords, unlockedWords } from "./stations";
+import { STATION_COUNT, stationWords, unlockedWords, STATIONS } from "./stations";
 import { warm as warmUp } from "./engage/director";
 
 export type Rec = Card; // one card per word (src/quest/srs.ts) — shared by EVERY game; armor perks never touch it
@@ -27,10 +27,12 @@ export type Save = {
   streak?: number; // consecutive days played
   road?: number; // (old free-walk road, unused)
   route?: number; // furthest station reached on the 41-station journey (0-based); words are unlocked up to here
+  stops?: Record<string, number>; // station id → games won there (three open the road onward)
   cleared?: Record<string, number>; // station id → best stars on its levels
   lv?: Record<string, number>; // platformer levels cleared: "world-level" → best stars
   stars: Record<string, number>; // best stars per game id (0-3)
   plays: Record<string, number>;
+  told?: Record<string, number>; // how many times a game's spoken how-to was heard (the first two starts)
   last: Record<string, number>;
   immersion: 0 | 1 | 2 | 3; // 0 = English glosses shown … 3 = none
   muted: boolean;
@@ -114,11 +116,9 @@ export function markSeen(id: string): void {
 export function stageOf(id: string): 0 | 1 | 2 | 3 {
   return cardStage(rec(id));
 }
-/** Words not yet introduced, in the order they should be: the station being played first, then any earlier ones not yet shown. */
+/** Words not yet introduced, in teaching order: the most useful ones not met yet come first, wherever on the road the player is. */
 export function introQueue(): Word[] {
-  const cur = stationWords(route());
-  const ids = new Set(cur.map((w) => w.id));
-  return [...cur, ...pool().filter((w) => !ids.has(w.id))];
+  return pool();
 }
 /** The next few words the child has never met (picturable ones first), for the "palabras nuevas" lesson card before a game. */
 export function teachSet(n = 4): Word[] {
@@ -158,6 +158,10 @@ export function claimDaily(): { streak: number; coins: number; chest: boolean } 
 export function learnedCount(): number {
   return Object.keys(M()).filter((id) => BY_ID[id] && rec(id).box >= 2).length; // ids from an older word list are ignored
 }
+/** Words the player has met and answered right at least once: the number that grows with every road and every game (HUD). */
+export function metCount(): number {
+  return Object.keys(M()).filter((id) => BY_ID[id] && rec(id).right > 0).length;
+}
 /** Words truly mastered: answered correctly when due on several separate days over weeks. */
 export function strongCount(): number {
   return Object.keys(M()).filter((id) => BY_ID[id] && rec(id).box >= MASTERED_BOX).length;
@@ -168,22 +172,27 @@ export const masteredCount = learnedCount;
 export function route(): number {
   return Math.max(0, Math.min(STATION_COUNT - 1, S().route ?? 0));
 }
-/** Words unlocked = everything introduced up to the furthest station reached. */
+/** Words unlocked = everything up to the furthest station reached, plus every word already met on a road (a road may teach a word of a later stop). */
+let metKey = "", metAhead: Word[] = [];
 export function pool(): Word[] {
-  return unlockedWords(route());
+  const base = unlockedWords(route()), key = `${route()}|${Object.keys(M()).length}`;
+  if (key !== metKey) { metKey = key; metAhead = ALL_WORDS.slice(base.length).filter((w) => M()[w.id]); }
+  return metAhead.length ? [...base, ...metAhead] : base;
 }
 export function unlockedCount(): number {
-  return pool().length;
+  return unlockedWords(route()).length;
 }
 /** How far the learner is in a station: words that have graduated from "new" (two right in a row) out of the station's words. */
 export function stationProgress(i: number): { learned: number; total: number } {
   const ws = stationWords(i);
   return { learned: ws.filter((w) => rec(w.id).box >= 1).length, total: ws.length };
 }
-/** The road onward opens once ≥ 60% of a station's words have graduated (the rest keep coming back through the engine). */
+/** Three won games at a stop open the road onward; the very first road is open at once. */
+export const GAMES_PER_STOP = 3;
 export function canTravelOn(i: number): boolean {
+  if (i === 0 || i < route()) return true;
   const p = stationProgress(i);
-  return p.total === 0 || p.learned >= Math.ceil(p.total * 0.6);
+  return (S().stops?.[STATIONS[i].id] ?? 0) >= GAMES_PER_STOP || (p.total > 0 && p.learned >= Math.ceil(p.total * 0.6)); // (second half: saves from before the loop)
 }
 /** Spanish level shown to the child. */
 export function level(): number {

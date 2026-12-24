@@ -1,3 +1,4 @@
+import { stage as glass } from "../stage";
 import { navigate } from "./listening";
 import { mission, tier, onSurge } from "./review";
 import { slab, line, oval, type G } from "./field";
@@ -489,6 +490,15 @@ export const carrera: GameDef = mission({
         const scroll = road + ctx.t * 156;
         g.fillStyle = verge;
         g.fillRect(0, 0, 720, 1000);
+        // Sideways there is countryside on both sides of the road.
+        if (glass.wide)
+          for (let h = 0; h < 40; h++) {
+            const Y = ((h * 131 + scroll) % 1240) - 100, side = h % 2, room = side ? glass.r - 712 : -8 - glass.l;
+            const X = side ? 725 + ((h * 97) % 100) * 0.01 * room : -8 - ((h * 97) % 100) * 0.01 * room, z = 1 + (h % 3) * 0.3;
+            oval(g, X + 10, Y + 14, 40 * z, 26 * z, "#0b2f2466");
+            oval(g, X, Y, 38 * z, 30 * z, h % 4 ? "#2f8f56" : "#c98d3c");
+            oval(g, X - 8, Y - 9, 22 * z, 16 * z, h % 4 ? "#57b873" : "#f0b95c");
+          }
         for (let Y = 0; Y < 1000; Y += 8) {
           const B = bend(Y),
             stripe = (scroll - Y + 1100) % 110;

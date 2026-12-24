@@ -1,0 +1,139 @@
+/**
+ * THE HERO, once, for every screen, game and road (bible §12, step 2). A painted pose + the six armor pieces, each in its own tier:
+ * any of the 262,144 mixes works in all 56 poses. Chest, belt, boots and helmet are layers baked onto each pose (scripts/hero-art/bake.py, from the
+ * owner's sheets in src-art/); sword and shield hang on the hands (or on the back when the hands are busy). hero-anchors.json: head, neck, lean, hands.
+ * Feet at (0,0), 150 units tall.
+ */
+import anchorsJson from "./data/hero-anchors.json";
+
+export type HeroView = "side" | "act" | "rear" | "front";
+export type HeroLook = { who: "boy" | "girl"; skin: string; stage: number; gear: Record<string, number> };
+export type HeroPose = { view: HeroView; f: number };
+type Anchor = { h: [number, number]; t: number; n: [number, number]; a: number; H: [number, number][] };
+const ANCHORS = anchorsJson as unknown as Record<HeroView, Anchor[]>;
+const C = 320, MID = 160, FOOT = 311, K = 150 / 290;
+const base = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
+
+// ---------------------------------------------------------------- pictures
+const pics = new Map<string, Promise<HTMLImageElement | null>>();
+function pic(path: string): Promise<HTMLImageElement | null> {
+  let p = pics.get(path);
+  if (!p) {
+    p = new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => { pics.delete(path); ok(null); }; im.src = base() + path; });
+    pics.set(path, p);
+  }
+  return p;
+}
+const items = new Map<string, HTMLImageElement | null>();
+function item(name: string): HTMLImageElement | null {
+  if (!items.has(name)) { items.set(name, null); void pic(`items/${name}.webp`).then((im) => { if (im) items.set(name, im); else items.delete(name); }); }
+  return items.get(name) ?? null;
+}
+
+// ---------------------------------------------------------------- one dressed sheet per view, kept until the outfit changes
+type Sheet = { key: string; cv: HTMLCanvasElement | null };
+const sheets = new Map<string, Sheet>();   // slot (who + view) → the newest outfit asked for; the old one stays on screen until the new one is ready
+const shown = new Map<string, HTMLCanvasElement>();
+const LAYERS = [["shoes", "boots"], ["breastplate", "chest"], ["belt", "belt"], ["helmet", "helmet"]] as const;
+const hex = (h: string): number[] => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+
+/** The white robe becomes rags, the skin takes the player's colour. */
+function repaint(cv: HTMLCanvasElement, L: HeroLook): void {
+  const g = cv.getContext("2d", { willReadFrequently: true })!, im = g.getImageData(0, 0, cv.width, cv.height), d = im.data;
+  const s = hex(L.skin), k = [s[0] / 241, s[1] / 192, s[2] / 143], tint = Math.abs(k[0] - 1) + Math.abs(k[1] - 1) > 0.02, rags = L.stage < 1;
+  if (!tint && !rags) return;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 8) continue;
+    const r = d[i], gr = d[i + 1], b = d[i + 2], mx = Math.max(r, gr, b), sat = (mx - Math.min(r, gr, b)) / (mx || 1);
+    if (r > 165 && sat > 0.27 && r - gr > 22) { if (tint) { d[i] = Math.min(255, r * k[0]); d[i + 1] = Math.min(255, gr * k[1]); d[i + 2] = Math.min(255, b * k[2]); } }
+    else if (sat < 0.3 && mx > 105) { if (rags) { const x = (i >> 2) % cv.width, y = ((i >> 2) / cv.width) | 0, n = Math.sin(x * 0.19 + Math.sin(y * 0.11) * 2) * Math.sin(y * 0.16) > 0.55 ? 0.8 : 1; d[i] = r * 0.64 * n; d[i + 1] = gr * 0.52 * n; d[i + 2] = b * 0.4 * n; } }
+  }
+  g.putImageData(im, 0, 0);
+}
+function sheet(L: HeroLook, view: HeroView): HTMLCanvasElement | null {
+  if (typeof document === "undefined") return null;
+  const slot = `${L.who}|${view}`, key = `${L.skin}|${L.stage < 1 ? 0 : 1}|${LAYERS.map(([g]) => L.gear[g] ?? 0).join()}`;
+  const s = sheets.get(slot);
+  if (s?.key !== key) {
+    const mine: Sheet = { key, cv: null }, helm = L.gear.helmet ?? 0; // under an open helmet (1-3) the face shows, under a closed one (4-8) nothing of the head does
+    sheets.set(slot, mine);
+    const want = [`pose/${L.who}${helm > 3 ? "c" : helm ? "h" : ""}-${view}.webp`, ...LAYERS.filter(([g]) => (L.gear[g] ?? 0) > 0).map(([g, f]) => `pose/${f}-${L.gear[g]}-${view}.webp`)];
+    void Promise.all(want.map(pic)).then((ims) => {
+      if (sheets.get(slot) !== mine) return;
+      if (!ims[0]) { sheets.delete(slot); return; } // no network yet: asked again at the next frame
+      const cv = document.createElement("canvas"); cv.width = ims[0].naturalWidth; cv.height = ims[0].naturalHeight;
+      const g = cv.getContext("2d", { willReadFrequently: true })!;
+      g.drawImage(ims[0], 0, 0); repaint(cv, L);
+      for (const im of ims.slice(1)) if (im) g.drawImage(im, 0, 0);
+      mine.cv = cv; shown.set(slot, cv);
+      for (const w of want) pics.delete(w); // the decoded pictures are big: only the dressed sheet stays in memory
+    });
+  }
+  return shown.get(slot) ?? null;
+}
+/** Dress the hero before he is needed. */
+export function warmHero(L: HeroLook, views: HeroView[] = ["side", "act", "rear", "front"]): void { for (const v of views) sheet(L, v); for (const p of ["sword", "shield"]) if (L.gear[p]) item(`${p}-${L.gear[p]}`); }
+
+// ---------------------------------------------------------------- poses
+const RUN = [0, 2, 3, 6, 5, 7], BACK = [0, 6, 3, 1], FRONT = [0, 1, 3, 4, 5, 6];
+export const POSES = { idle: { view: "side", f: 8 }, crouch: { view: "side", f: 9 }, rise: { view: "side", f: 10 }, top: { view: "side", f: 11 }, fall: { view: "side", f: 12 }, land: { view: "side", f: 13 }, slide: { view: "side", f: 14 }, win: { view: "side", f: 15 },
+  dig: { view: "act", f: 0 }, lift: { view: "act", f: 1 }, carry: { view: "act", f: 2 }, throw: { view: "act", f: 5 }, push: { view: "act", f: 6 }, pull: { view: "act", f: 7 }, climbA: { view: "act", f: 8 }, climbB: { view: "act", f: 9 }, cheer: { view: "act", f: 10 }, point: { view: "act", f: 12 }, hurt: { view: "act", f: 13 }, sit: { view: "act", f: 14 }, kneel: { view: "act", f: 15 } } as const satisfies Record<string, HeroPose>;
+export const running = (t: number, view: HeroView = "side"): HeroPose => { const r = view === "rear" ? BACK : view === "front" ? FRONT : RUN; return { view, f: r[((Math.floor(t * r.length * 1.65) % r.length) + r.length) % r.length] }; };
+export const flying = (vy: number): HeroPose => (vy < -160 ? POSES.rise : vy < 130 ? POSES.top : POSES.fall);
+
+// ---------------------------------------------------------------- the painter
+const BUSY = new Set([0, 1, 2, 3, 6, 7, 8, 9, 14, 15]); // action poses that need both hands: sword and shield go on the back
+/** Draws the hero, feet at (0,0), facing right. False while the first picture is still loading (the caller then draws its fallback). */
+/** True for the first seconds of a picture still on its way: better no hero for a blink than another one who changes his face. */
+let asked = 0;
+export function heroComing(): boolean { const now = Date.now(); asked ||= now; return now - asked < 5000; }
+export function paintHero(g: CanvasRenderingContext2D, p: HeroPose, L: HeroLook, t: number): boolean {
+  const cv = sheet(L, p.view), A = ANCHORS[p.view][p.f];
+  if (!cv || !A) return false;
+  const cols = cv.width / C, X = (x: number) => (x - MID) * K, Y = (y: number) => (y - FOOT) * K, sword = L.gear.sword ?? 0, shield = L.gear.shield ?? 0;
+  const thing = (name: string, x: number, y: number, size: number, rot: number, py = 0.5) => { const im = item(name); if (!im) return; g.save(); g.translate(x, y); g.rotate(rot); g.drawImage(im, -size / 2, -size * py, size, size); g.restore(); };
+  const back = p.view === "rear" || (p.view === "act" && BUSY.has(p.f)) || A.H.length < 2;
+  const bx = X(A.n[0]) - (p.view === "rear" || p.view === "front" ? 0 : 13), by = Y(A.n[1]) + 24;
+  const byX = [...A.H].sort((a, b) => a[0] - b[0]), left = byX[0], right = byX[byX.length - 1];
+  const lead = p.view === "front" ? left : right, trail = p.view === "front" ? right : left; // the sword leads, the shield covers
+  if (L.stage < 1 && p.view !== "rear") burden(g, bx - 3, by + 2, t);
+  if (back && p.view !== "rear") { if (sword) thing(`sword-${sword}`, bx - 2, by + 4, 88, -0.62); if (shield) thing(`shield-${shield}`, bx - 6, by + 6, 52, A.a * -1); }
+  const calm = p.view === "side" && p.f === 8;
+  if (!back && sword && !calm) thing(`sword-${sword}`, X(lead[0]), Y(lead[1]), 82, p.view === "front" ? -0.5 : 0.55 + Math.sin(t * 9) * 0.05, 0.84);
+  const bun = (L.gear.helmet ? RIM : BUN)[p.view], tie = () => braid(g, X(A.h[0] + bun[0] * Math.cos(A.t) - bun[1] * Math.sin(A.t)), Y(A.h[1] + bun[0] * Math.sin(A.t) + bun[1] * Math.cos(A.t)), t, p.view === "rear" ? 0 : p.view === "front" ? -1.1 : (p.view === "side" ? FLY : FLY_ACT)[p.f] ?? 1.15);
+  if (L.who === "girl" && p.view !== "rear") tie();
+  g.drawImage(cv, (p.f % cols) * C, Math.floor(p.f / cols) * C, C, C, -MID * K, -FOOT * K, C * K, C * K);
+  if (calm && sword) thing(`sword-${sword}`, X(lead[0]) + 1, Y(lead[1]), 82, 2.72, 0.84); // at rest the point looks at the ground, as in the owner's sheet
+  if (!back && shield) thing(`shield-${shield}`, X(trail[0]) + (p.view === "front" ? 2 : -1), Y(trail[1]) - 3, 50, p.view === "front" ? 0 : -0.12);
+  if (p.view === "rear") {
+    if (L.stage < 1) burden(g, 0, by + 4, t);
+    if (sword) thing(`sword-${sword}`, bx, by + 2, 92, 0.7);
+    if (shield) thing(`shield-${shield}`, bx, by + 8, 52, 0);
+    if (L.who === "girl") tie();
+  }
+  return true;
+}
+/** The burden of the first miles: a sack that weighs on the back until the Cross. */
+function burden(g: CanvasRenderingContext2D, x: number, y: number, t: number): void {
+  g.save(); g.translate(x, y); g.rotate(Math.sin(t * 9) * 0.03);
+  const f = g.createRadialGradient(-5, -9, 3, 0, 0, 27); f.addColorStop(0, "#a98358"); f.addColorStop(1, "#5b4027");
+  g.fillStyle = f; g.strokeStyle = "#33231a"; g.lineWidth = 2; g.beginPath(); g.moveTo(-3, -24); g.bezierCurveTo(-26, -20, -27, 18, -4, 21); g.bezierCurveTo(20, 21, 22, -16, 3, -24); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = "#d9b98a"; g.lineWidth = 2.6; g.beginPath(); g.moveTo(-19, -9); g.quadraticCurveTo(0, 1, 17, -8); g.moveTo(-1, -23); g.quadraticCurveTo(-7, 0, -2, 20); g.stroke();
+  g.fillStyle = "#7b5b3a"; g.beginPath(); g.ellipse(0, -26, 5, 4, 0, 0, 6.283); g.fill(); g.stroke(); g.restore();
+}
+/** Where the girl's braid hangs from, seen from the middle of her head (it turns with the head): the bun, or the rim of the helmet. */
+const BUN: Record<HeroView, [number, number]> = { side: [-37, 16], act: [-33, 18], rear: [0, 27], front: [24, 24] }, RIM: Record<HeroView, [number, number]> = { side: [-23, 25], act: [-23, 27], rear: [0, 37], front: [24, 34] };
+/** The painted braid (scripts/hero-art/braid.py) bent in slices along a curve that swings with the run. `lean`: 0 hangs straight down, more flies out behind her. */
+const FLY: Record<number, number> = { 8: 0.42, 9: 0.6, 10: 0.5, 11: 1, 12: 1.7, 13: 0.7, 14: 1.25, 15: 0.42 }, FLY_ACT: Record<number, number> = { 0: 1.2, 1: 0.9, 2: 0.45, 4: 0.5, 7: 0.5, 8: 0.45, 9: 0.45, 10: 0.7, 11: 0.8, 12: 0.42, 13: 1.1, 14: 0.45, 15: 0.42 }; // the run (and every frame not named) 1.15
+function braid(g: CanvasRenderingContext2D, x: number, y: number, t: number, lean: number): void {
+  let im = items.get("braid");
+  if (im === undefined) { items.set("braid", null); void pic("pose/braid.webp").then((p) => { if (p) items.set("braid", p); else items.delete("braid"); }); im = null; }
+  if (!im) return;
+  const N = 9, w = im.naturalWidth, h = im.naturalHeight / N, z = 0.37;
+  let px = x, py = y, a = lean;
+  for (let i = 0; i < N; i++) {
+    a += Math.sin(t * 9 - i * 0.45) * 0.07 * (lean ? 1 : 0.6) - (i > 1 ? lean * 0.05 : 0);
+    g.save(); g.translate(px, py); g.rotate(a); g.drawImage(im, 0, i * h, w, Math.min(h + 3, im.naturalHeight - i * h), (-w / 2) * z, 0, w * z, Math.min(h + 3, im.naturalHeight - i * h) * z); g.restore();
+    px -= Math.sin(a) * h * z; py += Math.cos(a) * h * z;
+  }
+}

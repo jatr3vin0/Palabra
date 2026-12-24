@@ -3,7 +3,8 @@
  * the word album, the weekly league, visitors, the golden-hour ribbon, and the PIN-gated parent panel.
  * Spanish text is fixed phrases (each gets a clip through the UI audit); numbers sit in their own elements so no sentence needs a clip per number.
  */
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Card } from "./Card";
+import { useEffect, useMemo, useState } from "react";
 import { Pic } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
@@ -19,16 +20,9 @@ import { TITLES, setShelf, view } from "./engage/league";
 import { stationWords } from "./stations";
 import { THEME, type VisitorId } from "./engage/surprise";
 
-const btn = "pointer-events-auto rounded-2xl px-6 py-3 text-[26px] font-extrabold shadow-[0_5px_0_rgba(0,0,0,.22)] active:translate-y-[3px] active:shadow-[0_2px_0_rgba(0,0,0,.22)] transition";
+const btn = "pointer-events-auto min-h-[88px] min-w-[88px] rounded-2xl px-6 py-3 text-[26px] font-extrabold shadow-[0_5px_0_rgba(0,0,0,.22)] active:translate-y-[3px] active:shadow-[0_2px_0_rgba(0,0,0,.22)] transition";
 const B1 = `${btn} bg-emerald-500 text-white hover:bg-emerald-400`, B2 = `${btn} bg-white text-slate-700 hover:bg-slate-50`;
 const Gl = ({ en, className = "" }: { en?: string; className?: string }) => (en && S().immersion < 2 ? <div data-en className={`text-[20px] font-semibold text-slate-500 ${className}`}>{en}</div> : null);
-function Panel({ children, dark }: { children: ReactNode; dark?: boolean }) {
-  return (
-    <div className="pointer-events-auto absolute inset-0 z-30 flex items-center justify-center bg-slate-900/45 p-5">
-      <div className={`max-h-[92%] w-full overflow-y-auto rounded-[32px] p-6 shadow-2xl ${dark ? "bg-indigo-900/95" : "bg-white/96"}`}>{children}</div>
-    </div>
-  );
-}
 const RAR = { common: "bg-slate-100 text-slate-700", rare: "bg-sky-100 text-sky-800", golden: "bg-amber-200 text-amber-900" } as const;
 
 const STATE_ICON = ["·", "👁️", "🌱", "✅", "🏅", "👑"];
@@ -67,7 +61,7 @@ function ToastCard({ t }: { t: Toast }) {
   return t.kind === "card" ? (
     <div className={`flex w-fit items-center gap-2 rounded-2xl px-3 py-2 shadow-xl ring-2 ring-white ${RAR[t.rarity ?? "common"]}`}>
       <Pic e={w.emoji} px={40} />
-      <div className="leading-tight"><div className="text-[26px] font-extrabold">{w.es}</div><div className="text-[18px] font-bold">{t.dup ? "🪶 +1 tinta" : "🎴 ¡Carta nueva!"}</div></div>
+      <div className="leading-tight"><div className="text-[26px] font-extrabold">{w.es}</div><div className="text-[18px] font-bold">{t.dup ? "🪶 +1" : "🎴 ✨"}</div></div>
     </div>
   ) : (
     <div className="flex w-fit items-center gap-2 rounded-2xl bg-emerald-100 px-3 py-2 text-emerald-900 shadow-xl">
@@ -96,7 +90,7 @@ export function ChestReveal({ grant, onOpen, onClose }: { grant: Extract<Grant, 
   useEffect(() => { const h = window.setTimeout(() => setShake(false), 5000); return () => window.clearTimeout(h); }, []);
   const open = () => { if (!contents) setContents(onOpen()); };
   return (
-    <Panel dark>
+    <Card dark>
       <div className="text-center text-white">
         {!contents ? (
           <>
@@ -114,7 +108,7 @@ export function ChestReveal({ grant, onOpen, onClose }: { grant: Extract<Grant, 
           </>
         )}
       </div>
-    </Panel>
+    </Card>
   );
 }
 function Reward({ g }: { g: Grant }) {
@@ -155,7 +149,7 @@ export function AlbumPanel({ route, onClose, say }: { route: number; onClose: ()
   const cards = Object.values(e.words).filter((x) => x.col).length;
   const doCraft = (id: string) => { const g = craft(id); if (g) { force((x) => x + 1); say(BY_ID[id]?.es ?? ""); } };
   return (
-    <Panel>
+    <Card list onClose={onClose}>
       <div className="flex items-center gap-3"><div className="text-[44px]">📖</div><div className="flex-1"><div className="text-[36px] font-extrabold text-slate-800">Mi álbum</div><Gl en="My album" /></div>
         <div className="rounded-2xl bg-fuchsia-100 px-3 py-1 text-[26px] font-extrabold text-fuchsia-700">🎴 {cards}</div>
         <div className="rounded-2xl bg-indigo-100 px-3 py-1 text-[26px] font-extrabold text-indigo-700">🪶 {e.ink}</div></div>
@@ -164,20 +158,20 @@ export function AlbumPanel({ route, onClose, say }: { route: number; onClose: ()
         <div className="flex-1 text-center"><div className="text-[26px] font-extrabold text-slate-800">{STATIONS[st].es}</div><div className="text-[20px] font-bold text-slate-500">{prog.have}/{prog.total} · {STATIONS[st].band}</div></div>
         <button className={`${B2} !px-4 !py-1`} disabled={st >= route} onClick={() => setSt(st + 1)}>▶</button>
       </div>
-      <div className="mt-3 grid grid-cols-5 gap-2">
+      <div className="mt-3 grid grid-cols-5 gap-2 [[data-wide]_&]:grid-cols-10">
         {words.map((w) => {
           const x = e.words[w.id], got = !!x?.col, si = stateIndex(w.id), r = rarityOf(w.id), can = !got && r === "common" && e.ink >= CFG.ink.inkPerCard;
           return got ? (
-            <button key={w.id} onClick={() => say(w.es)} className={`flex flex-col items-center rounded-xl p-1 shadow ${RAR[r]}`}><Pic e={w.emoji} px={34} /><div className="w-full truncate text-center text-[15px] font-extrabold">{w.es}</div><div className="text-[14px]">{STATE_ICON[si]}</div></button>
+            <button key={w.id} onClick={() => say(w.es)} className={`flex min-h-[92px] flex-col items-center rounded-xl p-1 shadow ${RAR[r]}`}><Pic e={w.emoji} px={34} /><div className="w-full truncate text-center text-[15px] font-extrabold">{w.es}</div><div className="text-[14px]">{STATE_ICON[si]}</div></button>
           ) : (
-            <button key={w.id} disabled={!can} onClick={() => doCraft(w.id)} aria-label="Carta vacía" className={`flex h-[78px] flex-col items-center justify-center rounded-xl bg-slate-200 text-slate-400 ${can ? "ring-2 ring-indigo-400" : ""}`}><div className="text-[26px] opacity-60">?</div>{can && <div className="text-[13px] font-bold text-indigo-600">🪶 10</div>}</button>
+            <button key={w.id} disabled={!can} onClick={() => doCraft(w.id)} aria-label="Carta vacía" className={`flex h-[92px] flex-col items-center justify-center rounded-xl bg-slate-200 text-slate-400 ${can ? "ring-2 ring-indigo-400" : ""}`}><div className="text-[26px] opacity-60">?</div>{can && <div className="text-[13px] font-bold text-indigo-600">🪶 10</div>}</button>
           );
         })}
       </div>
       <div className="mt-2 text-center text-[18px] font-semibold text-slate-500">{e.ink >= CFG.ink.inkPerCard ? "Toca una carta vacía para crearla con tinta." : "Las cartas repetidas se vuelven tinta."}</div>
       <Gl en={e.ink >= CFG.ink.inkPerCard ? "Tap an empty card to craft it with ink." : "Duplicate cards turn into ink."} className="!text-center" />
       <div className="mt-3 text-center"><button className={B1} onClick={onClose}>Volver</button></div>
-    </Panel>
+    </Card>
   );
 }
 
@@ -192,7 +186,7 @@ export function LeaguePanel({ onClose, say }: { onClose: () => void; say: (t: st
     </div>
   );
   return (
-    <Panel>
+    <Card>
       <div className="text-center"><div className="text-[44px]">🏆</div><div className="text-[36px] font-extrabold text-slate-800">Liga {v.tier}</div><Gl en={`League ${v.tier}`} className="!text-center" /></div>
       {!e.parent.competition ? (
         <div className="mt-3 text-center text-[24px] font-bold text-slate-600">La liga está apagada.<Gl en="The league is off." className="!text-center" /></div>
@@ -219,7 +213,7 @@ export function LeaguePanel({ onClose, say }: { onClose: () => void; say: (t: st
         </>
       )}
       <div className="mt-3 text-center"><button className={B1} onClick={onClose}>Volver</button></div>
-    </Panel>
+    </Card>
   );
 }
 function Titles({ say }: { say: (t: string) => void }) {
@@ -243,34 +237,34 @@ export function VisitorPanel({ id, onGo, onClose, say }: { id: VisitorId; onGo: 
   const v = VIS[id];
   useEffect(() => { const h = window.setTimeout(() => say(`${v.es}. ${v.line}`), 300); return () => window.clearTimeout(h); }, [id, say, v]);
   return (
-    <Panel dark>
+    <Card dark>
       <div className="text-center text-white"><div className="text-[96px]">{v.icon}</div><div className="text-[40px] font-extrabold">{v.es}</div>
         <div className="mt-1 text-[30px] font-bold">{v.line}</div><Gl en={v.en} className="!text-center !text-indigo-200" />
         <div className="mt-4 flex justify-center gap-3"><button className={B1} onClick={onGo}>{v.go}</button><button className={B2} onClick={onClose}>Luego</button></div></div>
-    </Panel>
+    </Card>
   );
 }
 export function Letter({ onClose }: { onClose: () => void }) {
   const v = view(), e = E();
   return (
-    <Panel>
+    <Card>
       <div className="text-center"><div className="text-[80px]">✉️</div>
         {v.rival && <div className="text-[28px] font-extrabold text-indigo-800">{v.rival.name} <span className="tabular-nums">{v.rival.gap}</span> <span className="text-[20px]">{v.rival.ahead ? "puntos adelante" : "puntos atrás"}</span></div>}
         <div className="mt-2 text-[26px] font-bold text-slate-700">Esta semana: <span className="tabular-nums">{e.weekPts.pts}</span> <span className="text-[20px]">puntos</span></div>
         <div className="mt-1 text-[26px] font-bold text-slate-700">🥾 <span className="tabular-nums">{Math.round(e.milesTotal)}</span> <span className="text-[20px]">millas</span></div>
         <div className="mt-4"><button className={B1} onClick={onClose}>¡Gracias! ▶</button></div></div>
-    </Panel>
+    </Card>
   );
 }
 
 // ---------------------------------------------------------------- rest (parent session limit)
 export function RestPanel({ onParent, onClose }: { onParent: () => void; onClose: () => void }) {
   return (
-    <Panel dark>
+    <Card dark>
       <div className="text-center text-white"><div className="text-[96px]">🏕️</div><div className="text-[40px] font-extrabold">Es hora de descansar</div><Gl en="Time to rest" className="!text-center !text-indigo-200" />
         <div className="mt-2 text-[24px] font-semibold">Tu progreso está guardado.</div><Gl en="Your progress is saved." className="!text-center !text-indigo-200" />
         <div className="mt-4 flex justify-center gap-3"><button className={B1} onClick={onClose}>Descansar</button><button className={B2} onClick={onParent}>👪</button></div></div>
-    </Panel>
+    </Card>
   );
 }
 /** Minutes played today, from the event log (session-end carries seconds). */
@@ -294,7 +288,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
   };
   if (!authed) {
     return (
-      <Panel>
+      <Card>
         <div className="text-center"><div className="text-[56px]">👪</div><div className="text-[34px] font-extrabold text-slate-800">{has ? "Para padres" : "Crea un PIN"}</div>
           <Gl en={has ? "For parents" : "Create a PIN"} className="!text-center" />
           <div className="my-3 text-[44px] font-extrabold tracking-[0.4em] text-slate-700">{"●".repeat(pin.length)}{"○".repeat(4 - pin.length)}</div>
@@ -302,7 +296,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
           <div className="mx-auto grid w-[260px] grid-cols-3 gap-2">{["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"].map((d, i) => d === "" ? <div key={i} /> : (
             <button key={i} className={`${B2} !px-0 !py-3`} onClick={() => (d === "⌫" ? setPin(pin.slice(0, -1)) : key(d))}>{d}</button>))}</div>
           <div className="mt-3"><button className={B2} onClick={onClose}>Volver</button></div></div>
-      </Panel>
+      </Card>
     );
   }
   const wk = weekKey(), learned = e.weekMastered.week === wk ? e.weekMastered.ids : [];
@@ -314,7 +308,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "palabra-datos.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   };
   return (
-    <Panel>
+    <Card>
       <div className="text-center"><div className="text-[40px] font-extrabold text-slate-800">👪 Para padres</div><Gl en="For parents" className="!text-center" /></div>
       <div className="mt-3 rounded-2xl bg-slate-50 p-3"><div className="text-[24px] font-extrabold text-slate-800">Esta semana<Gl en="This week" /></div>
         <div className="text-[22px] font-semibold text-slate-700">🕒 <span className="tabular-nums">{Math.round(sec / 60)}</span> min · 🥾 <span className="tabular-nums">{Math.round(e.milesTotal)}</span> · 🎴 <span className="tabular-nums">{Object.values(e.words).filter((x) => x.col).length}</span> · 📅 <span className="tabular-nums">{e.days}</span> · 🔥 <span className="tabular-nums">{e.ws.n}</span></div>
@@ -334,7 +328,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
           : <button className={`${btn} bg-rose-600 text-white !text-[22px]`} onClick={() => { resetAll(); resetEngage(); location.reload(); }}>¿Seguro? Borrar</button>}
         <button className={B1} onClick={onClose}>Listo</button>
       </div>
-    </Panel>
+    </Card>
   );
 }
 export { STATES };

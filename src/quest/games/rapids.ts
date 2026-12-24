@@ -1,3 +1,4 @@
+import { stage } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -189,6 +190,11 @@ export function rapids(c: GameCtx) {
     for (let j = 0; j < 25; j++)
       for (let side = 0; side < 2; side++) {
         const y = 190 + j * 35 + Math.sin(now * 2 + j) * 8;
+        // Sideways the banks go on as land to the edge of the screen.
+        for (let u = 62, k = 1; u < 62 + (side ? stage.r - 720 : -stage.l); u += 62, k++) {
+          oval(g, side ? 720 + u : -u, y + 13 * (k % 2), 44, 36, k % 2 ? "#17413f" : "#123145");
+          oval(g, side ? 720 + u : -u, y + 13 * (k % 2) - 7, 31, 19, zone === 2 ? "#a9c9da" : k % 2 ? "#3c7a69" : "#448c78");
+        }
         oval(g, side * 720, y, 33 + 14 * Math.sin(j * 23 + view), 36, "#123145");
         oval(g, side * 720, y - 6, 28, 20, zone === 2 ? "#c9edff" : "#448c78");
       }

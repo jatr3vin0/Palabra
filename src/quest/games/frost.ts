@@ -1,3 +1,4 @@
+import { across, more } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -528,17 +529,17 @@ export function frost(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 11; i++) {
-      const x = (i * 149) % 720;
+    for (let i = 0; i < more(11); i++) {
+      const x = across(i * 149);
       g.fillStyle = i % 2 ? "#203b62" : ridge;
       g.beginPath();
       g.moveTo(x - 230, 870);
-      g.lineTo(x, 220 + i * 45);
+      g.lineTo(x, 220 + (i % 11) * 45);
       g.lineTo(x + 192, 870);
       g.fill();
     }
-    for (let i = 0; i < 110; i++)
-      oval(g, (i * 273 + 12 * Math.sin(clock + i)) % 720, 200 + ((i * 97 + clock * 48) % 669), 2, 2, "#cceaffaa");
+    for (let i = 0; i < more(110); i++)
+      oval(g, across(i * 273 + 12 * Math.sin(clock + i)), 200 + ((i * 97 + clock * 48) % 669), 2, 2, "#cceaffaa");
     g.save();
     g.translate(0, 119);
     g.scale(1, 0.77);

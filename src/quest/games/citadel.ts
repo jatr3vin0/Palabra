@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [beam lenses]
+import { stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -360,8 +361,8 @@ export function siege(c: GameCtx, radio = false) {
       }
     }
     retain(foes, (a) => a.hp > 0 && a.y < 982);
-    retain(shots, (a) => a.y > 160 && a.x > 0 && a.x < 720);
-    retain(bolts, (a) => a.y < 1000 && a.y > 120 && a.x > 0 && a.x < 720);
+    retain(shots, (a) => a.y > 160 && a.x > stage.l && a.x < stage.r);
+    retain(bolts, (a) => a.y < 1000 && a.y > 120 && a.x > stage.l && a.x < stage.r);
   }
   function solve() {
     if (c.over) return;
@@ -402,7 +403,7 @@ export function siege(c: GameCtx, radio = false) {
       for (const j of [-1, 1]) {
         slab(g, a + j * 186 - 18, h, 36, 86, "#7f618b", 6);
         line(g, a + j * 185, h + 10, a + j * 185, h + 65, "#ffad74", 5);
-        slab(g, j < 0 ? 2 : 652, h, 64, 76, "#654878", 9);
+        for (let u = j < 0 ? 2 : 652; u > stage.l - 70 && u < stage.r; u += j * 70) slab(g, u, h, 64, 76, u < 0 || u > 660 ? "#46335e" : "#654878", 9);
       }
     }
     for (let j = 1; j < nodes.length; j++) {

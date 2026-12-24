@@ -1,3 +1,5 @@
+import { stage } from "../stage";
+import { flying } from "../hero";
 import { navigate, chosen } from "./listening";
 import { mission, onSurge, tier } from "./review";
 /**
@@ -1083,7 +1085,7 @@ export const aventura: GameDef = mission({
         // bushes
         for (let i = 0; i < 14; i++) {
           const bx = ((((i * 330 - cam * 0.55) % 4600) + 4600) % 4600) - 200;
-          if (bx > -150 && bx < 870) {
+          if (bx > stage.l - 150 && bx < stage.r + 150) {
             g.fillStyle = "rgba(60,150,70,.85)";
             g.beginPath();
             g.ellipse(bx, GROUND_Y - 6, 70, 34, 0, Math.PI, 0);
@@ -1091,8 +1093,8 @@ export const aventura: GameDef = mission({
             g.fill();
           }
         }
-        const c0 = Math.max(0, Math.floor(cam / TS) - 1),
-          c1 = Math.min(lev.W - 1, Math.ceil((cam + 720) / TS) + 1);
+        const c0 = Math.max(0, Math.floor((cam + stage.l) / TS) - 1),
+          c1 = Math.min(lev.W - 1, Math.ceil((cam + stage.r) / TS) + 1);
         const marker = (i: number, x: number, y: number) => {
           g.fillStyle = colors[i];
           g.beginPath();
@@ -1222,7 +1224,7 @@ export const aventura: GameDef = mission({
           if (gg.type !== "puertas") continue;
           for (let i = 0; i < 3; i++) {
             const dx = doorX(gg, i) - cam;
-            if (dx < -80 || dx > 800) continue;
+            if (dx < stage.l - 80 || dx > stage.r + 80) continue;
             const sh = gg.shake[i] > 0 ? Math.sin(gg.shake[i] * 60) * 4 : 0,
               open = gg.solved && gg.rd?.options[i].id === gg.rd?.target.id;
             g.save();
@@ -1258,7 +1260,7 @@ export const aventura: GameDef = mission({
         for (const k of lev.coins) {
           if (k.got) continue;
           const x = k.x - cam;
-          if (x < -30 || x > 750) continue;
+          if (x < stage.l - 30 || x > stage.r + 30) continue;
           const sq = Math.abs(Math.cos(t * 4 + k.x * 0.01));
           g.fillStyle = "#ffd93d";
           g.strokeStyle = "#b07d00";
@@ -1272,7 +1274,7 @@ export const aventura: GameDef = mission({
         for (const e of lev.ens) {
           if (e.dead < 0 || e.dead > 0.5) continue;
           const ex = e.x - cam;
-          if (ex < -90 || ex > 810) continue;
+          if (ex < stage.l - 90 || ex > stage.r + 90) continue;
           const sq = e.dead > 0 ? 0.25 : 1;
           if (e.kind === "piranha") {
             const out = Math.abs(P.x - e.x) < 60 ? 0 : Math.max(0, Math.sin(e.ph * 1.6)),
@@ -1390,7 +1392,7 @@ export const aventura: GameDef = mission({
         // checkpoint, flag, castle
         for (const cp of lev.checks) {
           const x = cp - cam;
-          if (x > -40 && x < 760) {
+          if (x > stage.l - 40 && x < stage.r + 40) {
             g.fillStyle = "#e8e8f0";
             g.fillRect(x, GROUND_Y - 150, 6, 150);
             g.fillStyle = check >= cp ? "#4ade80" : "#fbbf24";
@@ -1402,7 +1404,7 @@ export const aventura: GameDef = mission({
           }
         }
         const fx = lev.flagX - cam;
-        if (fx > -200 && fx < 900) {
+        if (fx > stage.l - 200 && fx < stage.r + 180) {
           g.fillStyle = "#e8e8f0";
           g.fillRect(fx, GROUND_Y - 330, 8, 330);
           g.fillStyle = "#ffd93d";
@@ -1438,7 +1440,7 @@ export const aventura: GameDef = mission({
         }
         for (const lift of lifts) {
           const x = lift.x - cam;
-          if (x < -90 || x > 810 || lift.y >= GROUND_Y) continue;
+          if (x < stage.l - 90 || x > stage.r + 90 || lift.y >= GROUND_Y) continue;
           if (lift.kind === 4) cloud(g, x - 55, lift.y - 8, 0.55, 0.9);
           g.fillStyle = lift.kind === 1 ? "#cf6148" : "#245378";
           rr(g, x - 76, lift.y, 152, 22, 10);
@@ -1508,14 +1510,14 @@ export const aventura: GameDef = mission({
         const label = (str: string, x: number, y: number) =>
           txt(g, str, x, y, { size: 21, color: "#fff", stroke: "#142247", sw: 5 });
         for (const box of caches)
-          if (!box.taken && Math.abs(box.x - cam - 360) < 420) {
+          if (!box.taken && box.x - cam > stage.l - 60 && box.x - cam < stage.r + 60) {
             g.fillStyle = "#874322";
             g.fillRect(box.x - cam - 22, 696, 44, 48);
             label("×", box.x - cam, 720);
             label("↓", box.x - cam, 675);
           }
         for (const box of caches)
-          if (!stash.has(box.x) && Math.abs(box.x - cam - 360) < 428) {
+          if (!stash.has(box.x) && box.x - cam > stage.l - 68 && box.x - cam < stage.r + 68) {
             const x = box.x - cam;
             g.strokeStyle = "#593325";
             g.lineWidth = 4;
@@ -1525,10 +1527,10 @@ export const aventura: GameDef = mission({
             g.lineTo(x - 10, 787);
             g.lineTo(x + 36, 812);
             g.stroke();
-            if (chart || found) label("secreto ↓", x, 819);
+            if (chart || found) label("🗝️ ↓", x, 819);
           }
         if (held || throwV) label(guardian ? "llave" : "caja", (held ? P.x : throwX) - cam, held ? P.y - 110 : throwY);
-        if (guardian && lair - cam < 820) {
+        if (guardian && lair - cam < stage.r + 100) {
           const x = lair + 125 - cam;
           g.save();
           g.translate(x, 650);
@@ -1543,7 +1545,7 @@ export const aventura: GameDef = mission({
           g.fillRect(-49, -49, 33, 12);
           g.fillRect(16, -49, 33, 12);
           g.restore();
-          label(dodges === 3 ? "↓ llave · ↓ lanzar" : dodges === 1 ? "¡salta!" : "¡cuidado!", x, 505);
+          label(dodges === 3 ? "🔑 ↓" : dodges === 1 ? "¡salta!" : "¡cuidado!", x, 505);
           if (attack) {
             g.fillStyle = "#ff5d25";
             g.fillRect(rock - cam - 42, 737, 84, 7);
@@ -1577,7 +1579,7 @@ export const aventura: GameDef = mission({
           g.stroke();
         }
 
-        person(g, P.x - cam, P.y + 4, 0.8, skin, P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face });
+        person(g, P.x - cam, P.y + 4, 0.8, skin, P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face, pose: P.on ? undefined : flying(P.vy) });
         for (const p of parts) {
           g.globalAlpha = clamp(p.life, 0, 1);
           g.fillStyle = p.c;

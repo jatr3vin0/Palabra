@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [spore pods]
+import { stage, surround } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -413,7 +414,7 @@ export function garden(c: GameCtx, radio = false) {
     }
     for (const a of chains) for (const h of a.body) if (Math.hypot(col(h) - x, row(h) - y) < 41) hurt(true);
     retain(shots, (s) => s.y > 180);
-    retain(spiders, (s) => s.x > -50 && s.x < 770);
+    retain(spiders, (s) => s.x > stage.l - 50 && s.x < stage.r + 50);
     retain(chains, (a) => a.body.length > 0);
     if (!chains.length && !rest && (!radio || c.progress >= quota())) {
       for (let j = 0; j < caps.length; j++)
@@ -492,6 +493,10 @@ export function garden(c: GameCtx, radio = false) {
     if (blight > 0) ring(g, x, y, 190 * blight, "#ff6eef");
     if (finale > 0) for (let i = 0; i < 8; i++) ring(g, 360, 543, (1.25 - finale) * 487 + i * 33, spore);
 
+    surround(g, col(0), col(13), col(1) - col(0), row(0), row(181), row(14) - row(0), (a, b, k) => {
+      oval(g, a, b, 2.5, 2.5, "#568481");
+      if (k % 6 === 0) { oval(g, a, b, 21, 15, "#8a5a3c"); slab(g, a - 7, b + 6, 14, 14, "#cfae86", 4); }
+    }, 0.6);
     for (let i = 0; i < 182; i++) {
       const a = col(i),
         b = row(i);

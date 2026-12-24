@@ -1,5 +1,6 @@
 import type { GameCtx, Session } from "../engine";
 import { dock } from "./dock";
+import { speakSpanish } from "~/lib/voice";
 
 /** The "?" button: pauses, shows how to play (Spanish, with its meaning underneath like every help card in the app) and the speed. */
 export function playHelp(c: GameCtx) {
@@ -58,6 +59,7 @@ export function playHelp(c: GameCtx) {
     window.dispatchEvent(new Event("palabra:pause"));
     window.addEventListener("keydown", block, true);
     panel.showModal();
+    speakSpanish(def.howto.es); // the help is heard, not only read
   };
   panel.oncancel = close;
   resume.onclick = close;

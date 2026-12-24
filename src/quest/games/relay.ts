@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [three shield ports]
+import { extra, stage as glass } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onInterrupt } from "./interrupt";
@@ -412,8 +413,8 @@ export function passage(c: GameCtx, radio = false) {
         }
       }
     }
-    retain(shots, (s) => s.x < 742);
-    retain(orbs, (s) => s.x > -24 && s.x < 750);
+    retain(shots, (s) => s.x < glass.r + 22);
+    retain(orbs, (s) => s.x > glass.l - 24 && s.x < glass.r + 30);
   }
   function solve() {
     if (stage === total) {
@@ -450,16 +451,17 @@ export function passage(c: GameCtx, radio = false) {
     g.save();
     g.scale(1 / view, 1);
     g.translate(wake, 0);
-    for (let i = 0; i < 13 + Math.ceil((view - 1) * 10); i++) {
-      const a = ((i * 82 + 1066 * view - ((147 * t) % (1066 * view))) % (1066 * view)) - 90 - wake;
+    for (let i = 0; i < 13 + Math.ceil(extra() / 82); i++) {
+      const span = 1066 + Math.ceil(extra() / 82) * 82;
+      const a = glass.l + ((i * 82 + span - ((147 * t) % span)) % span) - 90 - wake;
       for (const j of [206, 786]) {
         slab(g, a, j, 78, 48, "#40588b", 9);
         line(g, a + 10, j + 25, a + 58, j + 25, "#74e3eb", 6);
       }
-      line(g, a, 296 + i * 34, a + 35, 296 + i * 34, "#45609d", 4);
+      line(g, a, 296 + (i % 13) * 34, a + 35, 296 + (i % 13) * 34, "#45609d", 4);
     }
-    for (let i = 0; i < 7; i++) {
-      const h = 780 - ((i * 127 + t * 136 + travel * 286) % 890);
+    for (let i = 0; i < 7 + Math.ceil(extra() / 127); i++) {
+      const h = glass.r + 60 - ((i * 127 + t * 136 + travel * 286) % (889 + Math.ceil(extra() / 127) * 127 + (extra() ? 0 : 1)));
       line(g, h, 257, h - 68, 355, rail + "40", 7);
       line(g, h, 785, h - 68, 687, rail + "40", 7);
       line(g, h - 68, 355, h - 68, 687, rail + "16", 3);

@@ -1,6 +1,7 @@
 // A tap identifies the physical object in the rendered frame. Navigation receives
 // only that object's index, never the solution, and the scene still owns collisions.
 import type { GameCtx, GameDef, Round, Dir } from "../engine";
+import { onStage, stageX, stageY } from "../stage";
 type Token = Round["target"];
 type Badge = { word: Token; x: number; y: number; radius: number };
 type Intent = {
@@ -84,12 +85,11 @@ export function withListening(game: GameDef): GameDef {
       c.item = function (g, w, mode, x, y, size, o) {
         item.call(c, g, w, mode, x, y, size, o);
         if (!active || !active.options.includes(w)) return;
-        const m = g.getTransform(),
-          canvas = g.canvas;
+        const m = g.getTransform();
         const badge = (badges[count++] ??= { word: w, x: 0, y: 0, radius: 0 });
         badge.word = w;
-        badge.x = ((m.a * x + m.c * y + m.e) * 720) / canvas.width;
-        badge.y = ((m.b * x + m.d * y + m.f) * 1000) / canvas.height;
+        badge.x = stageX(g, m.a * x + m.c * y + m.e);
+        badge.y = stageY(g, m.b * x + m.d * y + m.f);
         badge.radius = Math.max(48, size * 0.68);
         if (s.choice === w) {
           g.save();
@@ -179,7 +179,7 @@ export function withListening(game: GameDef): GameDef {
         if (s.waiting && !board.has(game.id) && count > 1 && !c.over) {
           // Pulse all choices equally. Never disclose the answer.
           g.save();
-          g.setTransform(g.canvas.width / 720, 0, 0, g.canvas.height / 1000, 0, 0);
+          onStage(g);
           g.lineWidth = 4;
           g.strokeStyle = "#80eeff";
           g.globalAlpha = 0.55 + 0.28 * Math.sin(c.t * 5);

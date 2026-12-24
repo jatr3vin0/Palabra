@@ -1,3 +1,4 @@
+import { surround } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -593,6 +594,12 @@ export function vault(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#171734";
     g.fillRect(0, 0, 720, 1000);
+    surround(g, X(0), X(8), 72, Y(0), Y(80), 61, (x, y, k) => {
+      slab(g, x - 33, y - 29, 66, 59, "#555b89");
+      slab(g, x - 30, y - 27, 60, 45, "#8491bf");
+      if (k % 5 === 0) slab(g, x - 17, y - 21, 34, 26, "#ffd66c");
+      else slab(g, x - 17, y - 21, 34, 26, "#59648f");
+    }, 0.42);
     for (let i = 0; i < N; i++) {
       const x = X(i),
         y = Y(i);

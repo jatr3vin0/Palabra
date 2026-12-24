@@ -1,5 +1,6 @@
 // Crucigrama: climb out of the volcano on crossing words. Swipe through the letter wheel to spell the
 // word you hear; it slams into place as the next beam of the tower and you jump up before the lava comes.
+import { shaped } from "../stage";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -324,10 +325,12 @@ export function crossings(c: GameCtx) {
       const p = spot(i),
         on = trace.includes(i),
         s = size() * (1 + q.pop * 1.4);
+      shaped(g, p.x, p.y, () => {
       oval(g, p.x, p.y + 5, s, s * 0.96, "#00000077");
       oval(g, p.x, p.y, s, s * 0.96, on ? look.top : "#fff3d4");
       text(g, q.k, p.x, p.y + 2, s * 1.05, on ? "#7a2a1a" : "#4a2f5a", "#ffffff");
       if (q.hot > 0) text(g, "🔥", p.x, p.y - 4 + Math.sin(t * 14) * 3, s * 1.5);
+      }, 1.15);
       if (keyed && i === cursor) ring(g, p.x, p.y, s + 9, "#ffffff");
     });
     const guess = trace.map((j) => tiles[j].k).join("");

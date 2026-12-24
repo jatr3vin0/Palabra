@@ -1,3 +1,4 @@
+import { surround } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -430,6 +431,10 @@ export function chase(c: GameCtx, radio = false) {
     const counts = [0, 0, 0, 0];
     for (const h of hunters) counts[quadrant(h.a)]++;
     const safe = counts.indexOf(Math.min(...counts));
+    surround(g, X(0) - 26, X(N - 1) + 26, 50, Y(0), Y(168), 44, (x, y) => {
+      slab(g, x - 24, y - 21, 48, 42, walls[(zone + map - 1) % 5], 10);
+      slab(g, x - 19, y - 19, 38, 38, "#192555", 8);
+    }, 0.45);
     for (let n = 0; n < 169; n++) {
       if (!roads[n].length) {
         slab(g, X(n) - 24, Y(n) - 21, 48, 42, walls[(zone + map - 1) % 5], 10);

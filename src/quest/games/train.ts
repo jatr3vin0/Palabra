@@ -282,7 +282,7 @@ export const frases: GameDef = mission({
             c.sfx("flip");
           }
         }
-        if (hold <= 0) danger += dt / (27 - level * 1.1 - (round >= c.goal - 1 ? 4 : 0));
+        if (hold <= 0) danger += (dt * c.calm) / (27 - level * 1.1 - (round >= c.goal - 1 ? 4 : 0));
         if (danger >= 1) {
           danger = 0.3;
           red = 1;

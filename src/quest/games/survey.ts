@@ -1,3 +1,4 @@
+import { surround } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -459,6 +460,10 @@ export function survey(c: GameCtx, radio = false) {
     label(g, "⚑ " + flags + " / " + count, 305, 189);
     label(g, safe + " / " + (N - count), 495, 189);
     label(g, Math.max(0, Math.ceil(left)) + "s", 642, 189, 24, left < 25 ? "#ff9566" : "#8fe3ef");
+    surround(g, X(0), X(n - 1), size, Y(0), Y(N - 1), rowHeight, (x, y, k) => {
+      slab(g, x - 51, y - 46, 102, 92, "#1b4150", 13);
+      slab(g, x - 51, y - 46, 102, 86, currents[(basin + board + (k % 3 ? 0 : 1)) % 5], 13);
+    });
     for (let i = 0; i < N; i++) {
       const x = X(i),
         y = Y(i),

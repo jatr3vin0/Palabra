@@ -1,3 +1,4 @@
+import { first, stage } from "../stage";
 import { effect } from "./coach";
 import { navigate, reading, chosen } from "./listening";
 import { setPiece } from "./scenery";
@@ -418,19 +419,19 @@ export const barriles: GameDef = mission({
           g.fillRect(0, y, 720, 6);
           g.strokeStyle = "rgba(60,20,10,.55)";
           g.lineWidth = 3;
-          for (let x = 20; x < 720; x += 60) {
+          for (let x = first(60, 20); x < stage.r; x += 60) {
             g.beginPath();
             g.moveTo(x, y);
             g.lineTo(x + 30, y + 22);
             g.stroke();
           }
           if (rank === 1)
-            for (let x = 0; x < 760; x += 80)
+            for (let x = first(80); x < stage.r + 40; x += 80)
               txt(g, L % 2 ? "→" : "←", x + (L % 2 ? 1 : -1) * ((ctx.t * 60) % 80), y + 11, {
                 size: 22,
                 color: "#fff",
               });
-          if (rank === 3) for (let x = 30; x < 720; x += 130) oval(g, x, y + 10, 8, 8, P.L > L ? "#3e2941" : "#ffc371");
+          if (rank === 3) for (let x = first(130, 30); x < stage.r; x += 130) oval(g, x, y + 10, 8, 8, P.L > L ? "#3e2941" : "#ffc371");
         });
         LAD.forEach((x, L) => {
           if (L <= collapsed) return;
@@ -1062,7 +1063,7 @@ export const tuberias: GameDef = mission({
         const water = (1 - drain / ctx.goal) * 150;
         g.fillStyle = "#009ed43b";
         g.fillRect(0, GROUND - water, 720, water);
-        for (let x = 0; x < 720; x += 24)
+        for (let x = first(24); x < stage.r + 12; x += 24)
           oval(g, x, GROUND - water + 4 * Math.sin(x * 0.05 + ctx.t * 4), 14, 4, "#75f4ff86");
         if (!jet) {
           slab(g, 279, 282, 162, 82, charges ? "#f57e33" : "#385068", 20);
@@ -1539,7 +1540,7 @@ export const comando: GameDef = mission({
           b.life -= dt;
         }
         for (let i = bullets.length - 1; i >= 0; i--)
-          if (bullets[i].life <= 0 || bullets[i].x > 760 || bullets[i].y < 150 || bullets[i].y > 1000)
+          if (bullets[i].life <= 0 || bullets[i].x > stage.r + 40 || bullets[i].y < 150 || bullets[i].y > 1000)
             bullets.splice(i, 1);
         if (boss) {
           warning -= dt;
@@ -1729,7 +1730,7 @@ export const comando: GameDef = mission({
         g.fillStyle = "#e3b062";
         g.fillRect(0, GROUND, 720, 8);
         g.fillStyle = "rgba(90,50,10,.35)";
-        for (let x = -((scroll * 3) % 120); x < 720; x += 120) g.fillRect(x, GROUND + 30, 60, 6);
+        for (let x = first(120) - ((scroll * 3) % 120); x < stage.r; x += 120) g.fillRect(x, GROUND + 30, 60, 6);
         if (!boss) {
           if (distance >= 1800 && distance < 2700) {
             g.fillStyle = "#126990";

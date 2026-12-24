@@ -1,3 +1,4 @@
+import { across, more, stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 // CONTRACT fixed: [] swappable: [three bell faces]
@@ -513,15 +514,15 @@ export function chime(c: GameCtx, radio = false) {
     skyColor.addColorStop(1, "#163746");
     g.fillStyle = skyColor;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < more(26); i++) {
       const d = i % 3,
         h = ((t * (65 + d * 44) + i * 317) % 1220) - 90;
-      const u = i % 2 ? 70 + Math.sin(i) * 123 : 650 + Math.sin(i) * 126;
+      const u = i > 25 ? across(i * 317) : i % 2 ? 70 + Math.sin(i) * 123 : 650 + Math.sin(i) * 126;
       oval(g, u, h, 159 - d * 22, 58, "#e6edff13");
       oval(g, u + 37, h - 36, 91 - d * 16, 57, "#ffefff1a");
     }
-    for (let i = 0; i < 6; i++) {
-      const u = i % 2 ? 658 : 62,
+    for (let i = 0; i < (stage.wide ? 14 : 6); i++) {
+      const u = i < 6 ? (i % 2 ? 658 : 62) : i % 2 ? Math.min(stage.r - 50, 790 + (i % 3) * 90) : stage.l + 60 + (i % 3) * 65,
         v = ((i * 277 + t * 191) % 1600) - 204;
       slab(g, u - 41, v, 82, 171, "#17273e", 8);
       for (let k = 0; k < 3; k++) slab(g, u - 29 + k * 22, v + 18, 12, 47, glow, 5);

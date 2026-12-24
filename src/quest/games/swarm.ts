@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [three energy wells]
+import { first, stage } from "../stage";
 import { navigate, chosen } from "./listening";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -182,7 +183,7 @@ export function swarm(c: GameCtx, radio = false) {
       kind,
 
       hp: kind === 2 ? 4 : 1,
-      x: side === 0 ? 32 : side === 1 ? 688 : 96 + q,
+      x: side === 0 ? stage.l + 32 : side === 1 ? stage.r - 32 : stage.l + 96 + (q * (stage.r - stage.l)) / 720,
       y: side === 2 ? 225 : side === 3 ? 695 : 211 + q,
       age: -0.8,
     });
@@ -363,7 +364,7 @@ export function swarm(c: GameCtx, radio = false) {
       } else {
         const speed = f.kind === 4 ? (f.age % 2 < 0.58 ? 330 : 35) : 96 + level * 3 + t * 0.94,
           side = f.kind === 3 ? Math.cos(f.age * 2) * 174 : f.kind === 1 ? Math.sin(f.age * 5) * 132 : 0;
-        f.x = clamp(f.x + dt * (nx * speed - ny * side), 19, 701);
+        f.x = clamp(f.x + dt * (nx * speed - ny * side), stage.l + 19, stage.r - 19);
         f.y = clamp(f.y + dt * (ny * speed + nx * side), 211, 705);
       }
       for (const s of shots)
@@ -396,10 +397,10 @@ export function swarm(c: GameCtx, radio = false) {
         return;
       }
     }
-    x = clamp(x, 24, 696);
+    x = clamp(x, stage.l + 24, stage.r - 24);
     y = clamp(y, 224, 691);
     retain(foes, (f) => f.hp > 0);
-    retain(shots, (s) => s.x >= 0 && s.x <= 720 && s.y >= 196 && s.y < 720);
+    retain(shots, (s) => s.x >= stage.l && s.x <= stage.r && s.y >= 196 && s.y < 720);
   }
   function update(dt: number) {
     const n = Math.ceil(dt * c.speed * 86);
@@ -444,13 +445,13 @@ export function swarm(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#090d25";
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 16; i++) line(g, i * 48, 202, i * 48, 722, "#222344", 2);
+    for (let u = first(48); u <= stage.r; u += 48) line(g, u, 202, u, 722, "#222344", 2);
     for (let i = 0; i < 12; i++) line(g, 0, 202 + i * 47, 720, 202 + i * 47, "#222344", 2);
     if (ripple > 0)
       for (let j = 0; j < 12; j++) {
         const b = 202 + 47 * j;
-        for (let i = 0; i < 15; i++) {
-          const a = i * 48,
+        for (let a = first(48); a < stage.r; a += 48) {
+          const
             d = Math.hypot(a - rx, b - ry);
           line(g, a, b, a + 48, b + ripple * 33 * Math.sin(d * 0.035 + ripple * 11), "#6155b766", 3);
         }
@@ -570,7 +571,7 @@ export function swarm(c: GameCtx, radio = false) {
     dir(d: "up" | "down" | "left" | "right") {
       mx = my = 0;
       if (c.held(d)) return;
-      x = clamp(x + (d === "left" ? -12 : d === "right" ? 12 : 0), 24, 696);
+      x = clamp(x + (d === "left" ? -12 : d === "right" ? 12 : 0), stage.l + 24, stage.r - 24);
       y = clamp(y + (d === "up" ? -12 : d === "down" ? 12 : 0), 224, 691);
     },
     down(p: Pt) {

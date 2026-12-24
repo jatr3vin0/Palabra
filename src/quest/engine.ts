@@ -8,11 +8,13 @@
  *            Perks only change play (lives/hints/speed) — recording a word is
  *            always the truth, and an assisted (hinted) answer is not scored.
  */
+import { stage } from "./stage";
 import { FX, shuffle, type Look } from "./draw";
 import { drawItem } from "./draw";
 import { perks } from "./armor";
 import { markSeen, clash, pickWords, pool, record, S, stageOf } from "./store";
 import type { Word } from "./words";
+import { heardText } from "./heard";
 import { onAnswer } from "./engage/bridge";
 import { notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
 
@@ -26,7 +28,7 @@ export type Dir = "up" | "down" | "left" | "right";
 export type Mode = "w2p" | "p2w" | "w2e" | "e2w";
 export type Round = { target: Word; options: Word[]; mode: Mode };
 export type Prompt = { say: string; es?: string; emoji?: string; en?: string; sub?: string };
-export type Hud = { lives: number; maxLives: number; progress: number; goal: number; score: number; hints: number; combo: number };
+export type Hud = { lives: number; maxLives: number; progress: number; goal: number; score: number; hints: number; combo: number; /** blows the shield can still take · falls the helmet can still undo */ shield: number; revive: number };
 export type Practiced = { id: string; es: string; en: string; emoji: string; right: number; wrong: number };
 export type Result = { goal?: number; progress?: number; win: boolean; correct: number; wrong: number; score: number; stars: number; coins: number; practiced: Practiced[] };
 export type Hooks = { prompt(p: Prompt | null): void; hud(h: Hud): void; finish(r: Result): void };
@@ -58,6 +60,8 @@ export interface GameCtx {
   readonly PLAY: typeof PLAY;
   t: number;
   speed: number;
+  /** The Shoes alone (1 = none, .7 = the best): in games that set their own pace, what threatens the player runs at this rate. */
+  readonly calm: number;
   lives: number;
   goal: number;
   /** Level of this run (1 = first time); games may use it to scale difficulty. */
@@ -129,6 +133,10 @@ export class Engine {
 
   constructor(public canvas: HTMLCanvasElement) {
     this.g = canvas.getContext("2d", { alpha: false })!;
+    // Inside a game, only text that can be heard is drawn (heard.ts).
+    const write = this.g.fillText.bind(this.g), outline = this.g.strokeText.bind(this.g);
+    this.g.fillText = (t, ...at) => { const s = this.session ? heardText(String(t)) : String(t); if (s) write(s, ...at); };
+    this.g.strokeText = (t, ...at) => { const s = this.session ? heardText(String(t)) : String(t); if (s) outline(s, ...at); };
     const on = (el: EventTarget, ev: string, fn: (e: never) => void) => {
       el.addEventListener(ev, fn as EventListener);
       this.offs.push(() => el.removeEventListener(ev, fn as EventListener));
@@ -187,7 +195,7 @@ export class Engine {
   }
   toL(e: PointerEvent): Pt {
     const r = this.canvas.getBoundingClientRect();
-    return { x: ((e.clientX - r.left) * DW) / r.width, y: ((e.clientY - r.top) * DH) / r.height };
+    return { x: stage.l + ((e.clientX - r.left) * (stage.r - stage.l)) / r.width, y: stage.t + ((e.clientY - r.top) * (stage.b - stage.t)) / r.height };
   }
   setScale(s: number): void {
     this.scale = s;
@@ -301,6 +309,8 @@ export function sfx(k: string): void {
   } else if (k === "celebrate") {
     [392, 494, 587, 784, 988, 1175].forEach((f, i) => tone(f,.32,"triangle",.13,i*.062));
     tone(196,.5,"sine",.18,0,196);
+  } else if (k === "guard") { // steel takes the blow
+    [1320, 1980, 2790].forEach((f, i) => tone(f, .5 - i * .1, "triangle", .1 - i * .02, i * .012)); tone(240, .16, "square", .07, 0, -120);
   } else if (k === "warp") {
     tone(110, .95, "sawtooth", .05, 0, 760); tone(220, .95, "sine", .16, 0, 1100);
     for (let i = 0; i < 6; i++) tone(880 + i * 190, .22, "sine", .045, .25 + i * .09, 240);
@@ -324,6 +334,7 @@ export class Session implements GameCtx {
   readonly H = DH;
   readonly PLAY = PLAY;
   t = 0;
+  readonly calm: number;
   speed: number;
   lives: number;
   maxLives: number;
@@ -355,7 +366,7 @@ export class Session implements GameCtx {
 
   constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null, public level = 1) {
     const p = perks();
-    this.speed = def.exam ? 1 : p.slow;
+    this.speed = this.calm = def.exam ? 1 : p.slow;
     this.lives = this.maxLives = def.exam ? 3 : p.lives;
     this.hintsLeft = def.exam ? 0 : p.hints;
     this.shield = def.exam ? 0 : p.shield;
@@ -500,7 +511,7 @@ export class Session implements GameCtx {
     sfx("bad");
     if (this.shield > 0) {
       this.shield--;
-      this.fx.popup(x, y - 20, "🔰 Escudo", "#9ad0ff");
+      this.fx.burst(x, y, "#8fd8ff", 18); // the shield itself leaps out: Guards.tsx
       return;
     }
     this.lives--;
@@ -510,7 +521,7 @@ export class Session implements GameCtx {
       if (this.revive > 0) {
         this.revive--;
         this.lives = 1;
-        this.fx.popup(x, y - 60, "⛑️ ¡Otra oportunidad!", "#ffe27a");
+        this.fx.burst(x, y, "#ffe27a", 26);
       } else this.finishIn(0.9, false);
     }
   }
@@ -525,7 +536,7 @@ export class Session implements GameCtx {
   }
   /** Called by games when a new round starts so the hint resets. */
   hud(): Hud {
-    return { lives: Math.max(0, this.lives), maxLives: this.maxLives, progress: this.progress, goal: this.goal, score: this.score, hints: this.hintsLeft, combo: this.combo };
+    return { lives: Math.max(0, this.lives), maxLives: this.maxLives, progress: this.progress, goal: this.goal, score: this.score, hints: this.hintsLeft, combo: this.combo, shield: this.shield, revive: this.revive };
   }
   pushHud(): void {
     this.hooks.hud(this.hud());

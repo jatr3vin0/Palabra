@@ -346,7 +346,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
         ? { name: rewards[id], age: 0, at: railY, rail: true, x: id === "buscaminas" ? 205 : id === "conecta" ? 502 : id === "bombas" || id === "excava" || id === "selva" || id === "nieve" || id === "arcoiris" || id === "pompas" || id === "hamburguesa" || id === "barriles" || id === "piramide" ? 264 : 360 }
         : { name: rewards[id], age: 0, at: y < 465 ? 718 : 318 };
     }
-    const reveal = w ? w.es + "  " + (w.emoji && !isPic(w.emoji) ? w.emoji : w.en) : "";
+    const reveal = w ? w.es + (w.emoji && !isPic(w.emoji) ? "  " + w.emoji : "") : ""; // never the English word: what cannot be heard is not written
     show(
       c,
       ok ? "gain" : "loss",
@@ -380,7 +380,11 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     if (!resolving || text.includes("⛑")) popup.call(c.fx, x, y, text, color);
   };
   let surface: G | undefined;
-  if (mobile()) c.fx.draw = (g) => drawFx.call(c.fx, (surface ??= drawingSurface(g)));
+  if (mobile()) c.fx.draw = (g) => {
+    surface ??= drawingSurface(g);
+    surface.setTransform(g.getTransform());
+    drawFx.call(c.fx, surface);
+  };
   c.fx.burst = (x, y, color, n) => {
     burst.call(c.fx, x, y, color, n);
     if ((n ?? 16) >= 9 && /^#(ff[3456789ab]|f[8653][0-9a-f])/i.test(color ?? "") && color !== "#ff6b6b")
@@ -449,5 +453,5 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     states.delete(c);
     destroy?.();
   };
-  return screen(scene);
+  return screen(scene, id);
 }

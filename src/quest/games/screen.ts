@@ -1,4 +1,5 @@
 import type { Scene } from "../engine";
+import { onStage, plainStage, rows, stage } from "../stage";
 type G = CanvasRenderingContext2D;
 
 // Positions and pointer coordinates stay in the engine's 720 × 1000 space.
@@ -10,22 +11,93 @@ export function drawingSurface(g: G) {
     const m = g.getTransform();
     return Math.hypot(m.a, m.c) / Math.max(0.0001, Math.hypot(m.b, m.d));
   }
-  function text(t: string, x: number, y: number, max?: number) {
+  // Sideways the world is wider than the 720 board. Whatever a game draws from edge to edge (sky, sea, road, floor, a painted backdrop)
+  // is continued to the edges of the glass here, so no game needs its own code for it.
+  let path: number[][] = [], lo = Infinity, hi = -Infinity, low = Infinity, high = -Infinity, now: DOMMatrix | undefined;
+  const place = () => (now ??= g.getTransform());
+  const unit = () => g.canvas.width / (stage.r - stage.l);
+  const world = (x: number) => { const m = place(); return stage.l + (m.a * x + m.e) / unit(); };
+  const flat = () => { const m = place(); return Math.abs(m.b) + Math.abs(m.c) < 1e-6 && Math.abs(m.a) > 1e-6; };
+  /** Local x, moved out by the hidden part of the stage when it lies on an edge of the board. */
+  const out = (x: number) => {
+    const w = world(x), m = place();
+    return w <= 1.5 ? x + (stage.l * unit()) / m.a : w >= 718.5 ? x + ((stage.r - 720) * unit()) / m.a : x;
+  };
+  const point = (x: number, y: number) => { if (stage.wide && flat()) { const w = world(x); if (w < lo) lo = w; if (w > hi) hi = w; if (y < low) low = y; if (y > high) high = y; } };
+  const XS: Record<string, number[]> = { moveTo: [0], lineTo: [0], quadraticCurveTo: [0, 2], bezierCurveTo: [0, 2, 4], arcTo: [0, 2], arc: [], ellipse: [], closePath: [], rect: [] };
+  const names = Object.keys(XS);
+  const calls = names.map((n) => (g[n as "lineTo"] as (...a: number[]) => void).bind(g));
+  function step(k: number) {
+    const xs = XS[names[k]];
+    return (...a: number[]) => {
+      if (stage.wide) {
+        path.push([k, ...a]);
+        if (names[k] === "rect") { point(a[0], a[1]); point(a[0] + a[2], a[1] + a[3]); } else for (const i of xs) point(a[i], a[i + 1]);
+      }
+      calls[k](...a);
+    };
+  }
+  function paint(kind: "fill" | "stroke" | "clip") {
+    const go = g[kind].bind(g) as (...a: unknown[]) => void;
+    return (...a: unknown[]) => {
+      if (!a.length && stage.wide && lo <= 1.5 && hi >= 718.5 && path.length < 4000 && flat()) {
+        g.beginPath();
+        for (const [k, ...p] of path) {
+          if (names[k] === "rect") { const x = out(p[0]), X = out(p[0] + p[2]); calls[k](x, p[1], X - x, p[3]); }
+          else { for (const i of XS[names[k]]) p[i] = out(p[i]); calls[k](...p); }
+        }
+      }
+      go(...a);
+    };
+  }
+  const steps: Record<string, unknown> = Object.fromEntries(names.map((n, k) => [n, step(k)]));
+  for (const k of ["fill", "stroke", "clip"] as const) steps[k] = paint(k);
+  steps.beginPath = () => { path = []; lo = low = Infinity; hi = high = -Infinity; g.beginPath(); };
+  for (const k of ["save", "restore", "translate", "scale", "rotate", "transform", "setTransform", "resetTransform"]) {
+    const f = (g[k as "translate"] as (...a: unknown[]) => void).bind(g);
+    steps[k] = (...a: unknown[]) => { now = undefined; f(...a); };
+  }
+  steps.fillRect = (x: number, y: number, w: number, h: number) => {
+    if (stage.wide && flat() && world(Math.min(x, x + w)) <= 1.5 && world(Math.max(x, x + w)) >= 718.5) {
+      const X = out(x + w); x = out(x); w = X - x;
+      if (y <= 1 && stage.t < 0) { h -= stage.t; y += stage.t; }
+    }
+    g.fillRect(x, y, w, h);
+  };
+  /** A painted backdrop goes on as its own mirror image: sharp, and without a seam. */
+  function mirror(a: [CanvasImageSource, number, number, number?, number?]) {
+    const [img, x, y] = a, size = img as HTMLCanvasElement, w = a[3] ?? size.width, h = a[4] ?? size.height;
+    if (!flat() || place().a <= 0 || world(x) > 1.5 || world(x + w) < 718.5) return;
+    const k = size.width / w, u = unit() / place().a;
+    const left = (world(x) - stage.l) * u, right = (stage.r - world(x + w)) * u;
+    if (left > 0.5) { g.save(); g.translate(x + 0.6 / place().a, 0); g.scale(-1, 1); g.drawImage(img, 0, 0, Math.min(size.width, left * k), size.height, 0, y, Math.min(w, left), h); g.restore(); }
+    if (right > 0.5) { const v = Math.min(w, right); g.save(); g.translate(x + w - 0.6 / place().a, 0); g.scale(-1, 1); g.drawImage(img, size.width - v * k, 0, v * k, size.height, -v, y, v, h); g.restore(); }
+  }
+  const text = (kind: "fillText" | "strokeText") => (t: string, x: number, y: number, max?: number) => {
     const q = proportion();
     if (q > 0.92 && q < 1.1) {
-      if (max === undefined) g.fillText(t, x, y);
-      else g.fillText(t, x, y, max);
+      if (max === undefined) g[kind](t, x, y);
+      else g[kind](t, x, y, max);
       return;
     }
     const fit = q > 1 ? Math.min(1.25, Math.sqrt(q)) : Math.max(0.8, q);
     g.save();
     g.translate(x, y);
     g.scale(fit / q, fit);
-    if (max === undefined) g.fillText(t, 0, 0);
-    else g.fillText(t, 0, 0, (max * q) / fit);
+    if (max === undefined) g[kind](t, 0, 0);
+    else g[kind](t, 0, 0, (max * q) / fit);
     g.restore();
-  }
+  };
+  const write = text("fillText"), outline = text("strokeText");
   function image(...args: Parameters<G["drawImage"]>) {
+    if ((args.length as number) === 9) {
+      const [im, u, v, uw, vh, x, y, w, h] = args as unknown as [CanvasImageSource, number, number, number, number, number, number, number, number], q = proportion();
+      if (im instanceof HTMLImageElement && w < 410 && (q > 1.1 || q < 0.92)) { // tiles stamped from a canvas must fill their cell
+        const f = q > 1 ? Math.min(1.32, Math.sqrt(q)) : Math.max(0.83, q), W = (w * f) / q, H = h * f;
+        g.drawImage(im, u, v, uw, vh, x + (w - W) / 2, y + (h - H) / 2, W, H);
+        return;
+      }
+    }
     const a = args as unknown as [CanvasImageSource, number, number, number, number];
     if ((args.length as number) === 5 && a[3] < 410) {
       const q = proportion();
@@ -43,21 +115,36 @@ export function drawingSurface(g: G) {
         return;
       }
     }
+    if (stage.wide && (args.length as number) <= 5) mirror(a);
     g.drawImage(...args);
   }
   function arc(x: number, y: number, r: number, a: number, b: number, ccw = false) {
     // Preserve the silhouette of circular pickups and score rings.
     const q = proportion();
-    if (r <= 95 && q > 1.3) g.ellipse(x, y, (r * 1.25) / q, r * 1.25, 0, a, b, ccw);
-    else g.arc(x, y, r, a, b, ccw);
+    if (r <= 95 && q > 1.3) {
+      if (stage.wide) path.push([names.indexOf("ellipse"), x, y, (r * 1.25) / q, r * 1.25, 0, a, b, +ccw]);
+      g.ellipse(x, y, (r * 1.25) / q, r * 1.25, 0, a, b, ccw);
+    } else if (r <= 160 && q < 0.92 && Math.abs(b - a) > 6.2) g.ellipse(x, y, r, r * q, 0, a, b, ccw); // upright the board is stretched tall: a ball is not an egg
+    else {
+      if (stage.wide) path.push([names.indexOf("arc"), x, y, r, a, b, +ccw]);
+      g.arc(x, y, r, a, b, ccw);
+    }
+  }
+  /** A full circle drawn with two equal radii (suns, planets, balls) stays a circle sideways. */
+  function ellipse(x: number, y: number, a: number, b: number, turn: number, from: number, to: number, ccw = false) {
+    if (a === b && a < 160) { const q = proportion(); if (q > 1.3) { b *= 1.12; a = b / q; } else if (q < 0.92) b = a * q; }
+    (steps.ellipse as (...v: number[]) => void)(x, y, a, b, turn, from, to, +ccw);
   }
   // Correct labels and sprite stamps. Paths, platforms and hit regions
   // share the same projection, including when a game has its own scrolling camera.
   return new Proxy(g, {
     get(target, k) {
       if (k === "arc") return arc;
-      if (k === "fillText") return text;
+      if (k === "ellipse") return ellipse;
+      if (k === "fillText") return write;
+      if (k === "strokeText") return outline;
       if (k === "drawImage") return image;
+      if (k in steps && typeof k === "string") return steps[k];
       if (bound.has(k)) return bound.get(k);
       const v = Reflect.get(target, k, target);
       if (typeof v !== "function") return v;
@@ -66,6 +153,24 @@ export function drawingSurface(g: G) {
       return method;
     },
     set: (target, k, value) => Reflect.set(target, k, value, target),
+  });
+}
+
+/** Thumb buttons, in real pixels: never smaller than a thumb. The same size for every game and, in PathGame, for every path. */
+export const padSize = (w: number, h: number) => (h > w ? Math.min(96, Math.max(72, w * 0.205)) : Math.min(96, Math.max(72, h * 0.27)));
+
+/**
+ * The two HUD rows (hearts, word) in real pixels. Upright: one under the other. Sideways: next to each other in one strip, because a second row
+ * would cost a fifth of the height. ox/oy = pixels per HUD unit of the stretched layer, z = pixels per unit we want.
+ */
+function hudRows(shell: HTMLElement, w: number, h: number, ox: number, oy: number, upright: boolean) {
+  const x0 = (w - 720 * ox) / 2, k = Math.min(1.35, upright ? w / 393 : h / 323);
+  const rows = upright
+    ? [{ l: 8, t: 7, r: w - 8, z: 0.84 * k }, { l: 8, t: 7 + 50 * k, r: w - 8, z: 0.74 * k }]
+    : [{ l: 8, t: 6, r: w * 0.46, z: 0.84 * k }, { l: w * 0.46 + 8, t: 2, r: w - 8, z: 0.68 * k }];
+  rows.forEach((r, i) => {
+    const set = (n: string, v: number, u = "") => shell.style.setProperty(`--h${i + 1}-${n}`, v + u);
+    set("l", (r.l - x0) / ox, "px"); set("t", r.t / oy, "px"); set("w", (r.r - r.l) / r.z, "px"); set("d", 52 / r.z, "px"); set("x", r.z / ox); set("y", r.z / oy);
   });
 }
 
@@ -78,13 +183,30 @@ export function mobile() {
       Math.min(innerWidth, innerHeight) <= 500)
   );
 }
-export function screen<S extends Scene>(scene: S): S {
+/** Height of the strip with hearts and word, sideways, in real pixels. */
+const STRIP = 53;
+/** Sideways: which rows of the board to show (top, bottom, in game units: empty rows are left out, so everything gets bigger), and px kept free for thumbs. */
+const WIDE: Record<string, [number?, number?, number?, number?]> = {
+  adivina: [130, 950], ahorcado: [130, 960], arcoiris: [165, 900], aviones: [160, 900], bandejas: [165, 970], barriles: [170, 880],
+  bloques: [145, 870], bombas: [170, 800], burbujas: [165, 900], buscaminas: [170, 815], calle: [165, 870], campanas: [160, 960],
+  capsulas: [175, 905], carrera: [190, 920], carriles: [160, 900], ciempies: [150, 790], columnas: [165, 870], comando: [200, 900],
+  comecocos: [150, 800], conecta: [165, 980], crucigrama: [120, 1000], defensor: [180, 900], deletrea: [185, 985], empuja: [160, 850],
+  escalada: [130, 960], escuadron: [180, 900], excava: [172, 910], flipper: [150, 950], frases: [135, 960], gemas: [165, 865],
+  hamburguesa: [160, 780], honda: [150, 985], invasores: [150, 950], justa: [180, 920], laberinto: [145, 800], ladrillos: [150, 970],
+  meteoros: [155, 860], misiles: [160, 870], modulo: [160, 880], neon: [150, 790], nieve: [165, 880], parejas: [170, 960],
+  piedras: [160, 985], pildoras: [165, 875], piramide: [175, 830], pompas: [160, 800], rayo: [160, 900], selva: [165, 900],
+  serpiente: [150, 785], simon: [125, 940], tuberias: [165, 850], tunel: [150, 800], vuelo: [160, 960], zona: [165, 960],
+};
+export function screen<S extends Scene>(scene: S, id = ""): S {
   if (!mobile()) return scene;
   const draw = scene.draw,
     dispose = scene.destroy;
   let surface: G | undefined, frame: HTMLElement | undefined, cleanup: (() => void) | undefined;
   let scaleX = 1,
     scaleY = 1;
+  // Taken at once: the game before this one is only cleaned up later.
+  let mine = rows.now, relayout: (() => void) | undefined;
+  rows.now = undefined;
   function attach(canvas: HTMLCanvasElement) {
     const shell = canvas.parentElement;
     if (!shell) return;
@@ -92,18 +214,17 @@ export function screen<S extends Scene>(scene: S): S {
     const css = document.createElement("style");
     css.textContent = `
  .pal-display{overflow:visible!important;box-shadow:none!important;background:transparent!important}
- .pal-display>canvas{transform:scale(var(--pal-x),var(--pal-y));transform-origin:center;border-radius:0!important}
- .pal-display>canvas+div{transform:scale(var(--pal-hud),var(--pal-y));transform-origin:center}
+ .pal-display>canvas{transform:translateY(var(--pal-up,0)) scale(var(--pal-x),var(--pal-y));transform-origin:center;border-radius:0!important}
+ .pal-display>canvas+div{transform:translateY(var(--pal-up,0)) scale(var(--pal-hud),var(--pal-y));transform-origin:center}
  body[data-screen]:not([data-screen=play]) .pal-display>canvas+div{transform:none}
+ body:has([data-page]) :is(#arcade-controls,#pal-power,#pal-help){display:none!important}
  body.testing:has(.pal-display) #root>div:first-child{top:0!important;bottom:0!important}
  body.testing:has(.pal-display) #toolbar{background:none;pointer-events:none;padding:env(safe-area-inset-top) max(5px,env(safe-area-inset-right)) 0 max(5px,env(safe-area-inset-left))}
  body.testing:has(.pal-display) #toolbar button{pointer-events:auto;background:#07152780;color:#fff;border:1px solid #b6fcff54;border-radius:24px;font-size:13px;min-height:38px;padding:0 12px;text-shadow:0 1px 3px #00152a}
  body.testing:has(.pal-display) #playing{visibility:hidden}
- @media(orientation:landscape){
- .pal-display>canvas+div>div:has(button[aria-label="Escuchar"]){transform:scale(1.08,1.12);transform-origin:top center}
- }
+ body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Salir"]){left:var(--h1-l);top:var(--h1-t);right:auto;width:calc(var(--h1-w) - var(--dock,0)*var(--h1-d));transform:scale(var(--h1-x),var(--h1-y));transform-origin:0 0}
+ body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Escuchar"]){left:var(--h2-l);top:var(--h2-t);right:auto;width:calc(var(--h2-w) - var(--dock,0)*var(--h2-d));transform:scale(var(--h2-x),var(--h2-y));transform-origin:0 0}
  @media(orientation:portrait){
- .pal-display>canvas+div>div:has(>button[aria-label="Salir"],>button[aria-label="Escuchar"]){transform:scaleY(calc(var(--pal-hud)/var(--pal-y)));transform-origin:top center}
  body.testing:has(.pal-display) #root>div:first-child{top:calc(42px + env(safe-area-inset-top))!important;bottom:env(safe-area-inset-bottom)!important}
  body.testing:has(.pal-display) #toolbar{min-height:42px;background:#111c34}
  body.testing:has(.pal-display) #playing{visibility:visible}
@@ -111,14 +232,37 @@ export function screen<S extends Scene>(scene: S): S {
  `;
     document.head.append(css);
     shell.classList.add("pal-display");
+    // What is left around the board is filled with a soft, living copy of the game itself instead of black bars.
+    const glow = document.createElement("canvas"), light = glow.getContext("2d");
+    glow.id = "pal-glow"; glow.width = 36; glow.height = 24;
+    glow.style.cssText = "position:absolute;inset:-6%;width:112%;height:112%;filter:blur(16px) brightness(.62) saturate(1.25);pointer-events:none";
+    const around = shell.parentElement?.parentElement;
+    around?.prepend(glow);
+    const lamp = window.setInterval(() => { if (glow.style.display !== "none" && canvas.width) light?.drawImage(canvas, 0, canvas.height * 0.2, canvas.width, canvas.height * 0.8, 0, 0, 36, 24); }, 90);
     function layout() {
       const viewport = shell!.parentElement?.parentElement;
       const w = viewport?.clientWidth || innerWidth,
         h = viewport?.clientHeight || innerHeight;
       const s = Math.min(w / 720, h / 1000);
       if (!(s > 0)) return;
-      scaleX = w / (s * 720);
-      scaleY = h / (s * 1000);
+      // Upright, big thumb buttons get their own strip under the board, so they cover no more of the game than small ones did.
+      const pads = document.getElementById("arcade-controls"), upright = h > w;
+      const deck = upright && pads ? Number(pads.dataset.rows || 1) * Math.max(0, padSize(w, h) - Math.min(74, Math.max(56, w * 0.15))) + (pads.dataset.rows ? 14 : 0) : 0;
+      scaleY = (h - deck) / (s * 1000);
+      const full = w / (s * 720);
+      scaleX = full;
+      stage.wide = !upright;
+      if (upright) plainStage();
+      else {
+        // Sideways: the action between the thumbs, in nearly its real shape; the same world goes on to all four edges.
+        const [top, bottom, l, r] = (window as unknown as { __rows?: boolean }).__rows ? [] : [...(mine ?? WIDE[id]?.slice(0, 2) ?? []), ...(WIDE[id]?.slice(2) ?? [])], pad = padSize(w, h);
+        const left = l ?? (pads ? 2 * pad + 14 : 0), right = r ?? (pads ? (pads.querySelector("[data-dir=act]") ? 2 : 1) * (pad + 8) + 8 : 0);
+        const y0 = top ?? 95, y1 = bottom ?? 1000, ux = (w - left - right) / 720, uy = (h - STRIP) / (y1 - y0);
+        Object.assign(stage, { l: -left / ux, r: 720 + right / ux, t: y0 - STRIP / uy, b: y1 });
+      }
+      glow.style.display = deck ? "" : "none";
+      shell!.style.setProperty("--pal-up", -deck / 2 / s + "px");
+      hudRows(shell!, w, h - deck, s * Math.min(scaleX, 1.45), (h - deck) / 1000, upright);
       shell!.style.setProperty("--pal-x", String(scaleX));
       shell!.style.setProperty("--pal-y", String(scaleY));
       shell!.style.setProperty("--pal-hud", String(Math.min(scaleX, 1.45)));
@@ -128,28 +272,34 @@ export function screen<S extends Scene>(scene: S): S {
     if (viewport) obs.observe(viewport);
     layout();
     window.addEventListener("resize", layout);
+    relayout = layout;
     cleanup = () => {
       obs.disconnect();
+      window.clearInterval(lamp);
+      glow.remove();
+      plainStage();
       window.removeEventListener("resize", layout);
       shell.classList.remove("pal-display");
-      for (const k of ["--pal-x", "--pal-y", "--pal-hud"]) shell.style.removeProperty(k);
+      for (const k of ["--pal-x", "--pal-y", "--pal-hud", "--pal-up"]) shell.style.removeProperty(k);
       const s = canvas.height / 1000 / scaleY;
       canvas.width = Math.round(s * 720);
       canvas.height = Math.round(s * 1000);
       css.remove();
       frame = undefined;
       cleanup = undefined;
+      relayout = undefined;
     };
   }
   scene.draw = (g) => {
     if (!frame) attach(g.canvas);
+    if (rows.now) { mine = rows.now; rows.now = undefined; relayout?.(); }
     const m = g.getTransform(),
       w = Math.round(m.a * 720 * scaleX),
       h = Math.round(m.d * 1000 * scaleY);
     if (g.canvas.width !== w) g.canvas.width = w;
     if (g.canvas.height !== h) g.canvas.height = h;
-    g.setTransform(m.a * scaleX, 0, 0, m.d * scaleY, 0, 0);
     surface ??= drawingSurface(g);
+    onStage(surface);
     draw(surface);
   };
   scene.destroy = () => {

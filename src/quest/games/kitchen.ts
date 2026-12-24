@@ -1,3 +1,4 @@
+import { stage } from "../stage";
 import { clamp } from "../draw";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
@@ -468,9 +469,10 @@ export function kitchen(c: GameCtx, radio = false) {
     g.scale(1, 0.68);
     for (let i = 0; i < 5; i++) {
       const y = Y(i * width);
-      for (let j = 0; j < 12; j++) slab(g, j * 60 + 2, y - 95, 55, 78, (i + j) % 2 ? wall : "#241d32", 6);
+      for (let j = Math.floor(stage.l / 60); j < stage.r / 60; j++) slab(g, j * 60 + 2, y - 95, 55, 78, (i + j) % 2 ? wall : "#241d32", 6);
       slab(g, 15, y + 4, 690, 17, "#92546b", 6);
       slab(g, 15, y, 690, 8, "#ffcd89", 4);
+      if (stage.wide) for (const [u, w] of [[stage.l - 10, -30 - stage.l], [740, stage.r - 730]]) { slab(g, u, y + 4, w, 17, "#5b3548", 6); slab(g, u, y, w, 8, "#a8855f", 4); }
       for (const x of ladders[i] ?? []) {
         const u = X(x);
         for (let j = 0; j < 6; j++) line(g, u - 17, y + 10 + j * 20, u + 17, y + 10 + j * 20, "#ce895c", 6);

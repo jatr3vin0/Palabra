@@ -1,3 +1,4 @@
+import { across, more } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -566,8 +567,8 @@ export function mine(c: GameCtx, radio = false) {
     earth.addColorStop(1, depth === 1 ? "#482039" : "#26284b");
     g.fillStyle = earth;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 130; i++) {
-      const u = (i * 293) % 720,
+    for (let i = 0; i < more(130); i++) {
+      const u = across(i * 293),
         v = ((i * 311) % 680) + 210;
       oval(g, u, v, 11 + (i % 6), 4, i % 2 ? "#ffb14b36" : "#180e2859");
       if (i % 7 === 3) {

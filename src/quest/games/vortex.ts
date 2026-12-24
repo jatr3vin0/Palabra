@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [rail ports]
+import { across, stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -406,6 +407,7 @@ export function descent(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#0a0c27";
     g.fillRect(0, 0, 720, 1000);
+    if (stage.wide) for (let i = 0; i < 120; i++) oval(g, across(i * 211), 150 + ((i * 97) % 700), 2 + (i % 2), 2, "#9fb4ff66");
     const halo = g.createRadialGradient(360, 522, 9, 360, 522, 334);
     halo.addColorStop(0, color + "80");
     halo.addColorStop(0.35, color + "23");

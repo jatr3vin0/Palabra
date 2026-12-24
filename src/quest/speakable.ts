@@ -4,6 +4,7 @@
  * The strings themselves are collected by scripts/ui-audit.mjs into data/ui-lines.json, which corpus.ts adds to the voice corpus,
  * so each one gets an F5 clip (docs/VOICE.md).
  */
+import { sayAs } from "./spoken";
 const SYMBOLS = /[\p{Extended_Pictographic}‍️⃣★☆✔✓▶◀→←↑↓·•…⬆⬇🔊]/gu;
 /** The text as it should be spoken: no emoji / symbols, single spaces. "" when there is nothing to say. */
 export function speakable(t: string): string {
@@ -16,7 +17,7 @@ export function annotateSpeakable(root: ParentNode): string[] {
   const found: string[] = [];
   root.querySelectorAll<HTMLElement>("*").forEach((el) => {
     if (el.closest("[data-en],canvas,script,style")) return;
-    const t = speakable(ownText(el));
+    const t = sayAs(speakable(ownText(el)));
     if (t) { if (el.dataset.say !== t) el.dataset.say = t; found.push(t); }
     else if (el.dataset.say) delete el.dataset.say;
   });

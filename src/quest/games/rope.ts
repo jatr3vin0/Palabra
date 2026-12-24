@@ -1,5 +1,6 @@
 // El Ahorcado Amable: a friend hangs from balloons above a crocodile. Pop the letters of the word to
 // lift them; a letter that is not in the word costs a balloon and drops them toward the jaws.
+import { rows as glass, shaped } from "../stage";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -91,6 +92,7 @@ export function rescue(c: GameCtx) {
     // Likely letters make better decoys than Q, X or W.
     const extra = shuffle(Array.from("AEIOURSNTLCDMPBGVFH").filter((k) => !need.includes(k))).slice(0, size - need.length);
     balloons = shuffle([...need, ...extra]).map((k, i) => ({ k, hue: (i * 3 + done) % 7, pop: 0, bad: false }));
+    glass.now = [130, rows() > 2 ? 780 + (rows() - 1) * (rows() > 3 ? 98 : 118) : 960];
     cursor = 0;
     pace = 0;
     lift = 0.74;
@@ -304,8 +306,10 @@ export function rescue(c: GameCtx) {
     for (let i = 0; i < Math.min(done, 6); i++) {
       const x = 585 + (i % 3) * 38 - (i > 2 ? 14 : 0),
         y = 318 - (i > 2 ? 34 : 0) + (complete ? -Math.abs(Math.sin(t * 9 + i)) * 14 : 0);
-      slab(g, x - 9, y - 26, 18, 24, colors[(i + 4) % 7], 6);
-      oval(g, x, y - 34, 10, 11, "#e8b48c");
+      shaped(g, x, y, () => {
+        slab(g, x - 9, y - 26, 18, 24, colors[(i + 4) % 7], 6);
+        oval(g, x, y - 34, 10, 11, "#e8b48c");
+      }, 1.3);
     }
     friend(g);
     crocodile(g);
@@ -355,11 +359,13 @@ export function rescue(c: GameCtx) {
       const p = spot(i),
         dim = zone === 4 && Math.abs(p.x - beam()) > 170 && !wait;
       line(g, p.x, p.y + 56, p.x + Math.sin(t * 3 + i) * 8, p.y + 84, "#ffffff88", 3);
+      shaped(g, p.x, p.y, () => {
       oval(g, p.x + 3, p.y + 6, 55, 58, "#00000033");
       oval(g, p.x, p.y, 54, 57, dim ? "#33406a" : colors[b.hue]);
       poly(g, dim ? "#33406a" : colors[b.hue], p.x - 9, p.y + 62, p.x + 9, p.y + 62, p.x, p.y + 50);
       if (!dim) oval(g, p.x - 18, p.y - 24, 13, 17, "#ffffff77");
       text(g, b.k, p.x, p.y + 3, 54, dim ? "#7d8bbd" : "#ffffff", dim ? "#1b2447" : "#3a2030");
+      }, 1.08);
       if (keyed && i === cursor) ring(g, p.x, p.y, 66, "#ffffff");
     });
     for (const f of flights)

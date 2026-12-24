@@ -1,3 +1,4 @@
+import { surround } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -488,6 +489,10 @@ export function depot(c: GameCtx, radio = false) {
     msg(g, "▣ " + (room + 1) + " / 5", 119, 180);
     msg(g, "→ " + history.length + " / " + par, 360, 180);
     msg(g, "▤ " + s.pushes, 594, 180);
+    surround(g, X(0), X(6), 92, Y(0), Y(48), 92, (x, y) => {
+      slab(g, x - 45, y - 44, 90, 90, "#1d3046", 8);
+      slab(g, x - 45, y - 45, 90, 78, "#536579", 8);
+    }, 0.55);
     for (let i = 0; i < 49; i++) {
       const x = X(i),
         y = Y(i);

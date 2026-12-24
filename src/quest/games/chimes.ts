@@ -1,5 +1,6 @@
 // Simón Dice: an echo duel. The ogre blocks the bridge; repeat the called words on the drums and every
 // right beat blasts them backwards. While you hesitate they drum you toward your own edge.
+import { across, more } from "../stage";
 import { padStart } from "./padStart";
 import { onSurge } from "./surge";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -68,7 +69,7 @@ export function chimes(c: GameCtx) {
     beat = 0,
     keyed = false,
     heard = 0; // seconds since this list began
-  const drums = homes.map((p) => ({ ...p }));
+  const drums = homes.map((p) => ({ ...p, vx: 0, vy: 0 }));
   const x = (i: number) => drums[i].x,
     y = (i: number) => drums[i].y;
   const covered = () => zone >= 3 && phase === "listen" && list > 0 && heard > 1.3; // a look first, then the covers go on
@@ -84,8 +85,12 @@ export function chimes(c: GameCtx) {
         X = 360 + Math.cos(a) * 232;
         Y = 712 + Math.sin(a) * 128;
       }
-      drums[i].x += (X - drums[i].x) * Math.min(1, dt * 9);
-      drums[i].y += (Y - drums[i].y) * Math.min(1, dt * 9);
+      // A soft spring: they start slowly, slide and stop, so the eye can follow who goes where.
+      const d = drums[i], h = Math.min(dt, 0.034);
+      d.vx += (90 * (X - d.x) - 19 * d.vx) * h;
+      d.vy += (90 * (Y - d.y) - 19 * d.vy) * h;
+      d.x += d.vx * h;
+      d.y += d.vy * h;
     }
   }
   const pictures =
@@ -197,7 +202,7 @@ export function chimes(c: GameCtx) {
     shove += (goal - shove) * Math.min(1, dt * 5);
     if (phase === "echo") {
       // The ogre keeps drumming while you think.
-      if (!grace) lag += dt / Math.max(13, 25 - c.level);
+      if (!grace) lag += (dt * c.calm) / Math.max(13, 25 - c.level);
       else grace = Math.max(0, grace - dt);
       if ((beat += dt) > 0.7) {
         beat = 0;
@@ -303,7 +308,7 @@ export function chimes(c: GameCtx) {
     g.save();
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
     sky(g, ...look.sky);
-    if (zone === 4) for (let i = 0; i < 30; i++) oval(g, (i * 137) % 720, 120 + ((i * 71) % 300), 2, 2, "#ffffff99");
+    if (zone === 4) for (let i = 0; i < more(30); i++) oval(g, across(i * 137), 120 + ((i * 71) % 300), 2, 2, "#ffffff99");
     else oval(g, 560, 220, 48, 48, "#fff7d8aa");
     poly(g, look.far, -20, 470, 80, 300, 170, 400, 300, 270, 430, 410, 560, 290, 740, 440, 740, 560, -20, 560);
     // the bridge deck between two cliffs, with a drop at both ends

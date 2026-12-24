@@ -308,3 +308,46 @@ export const chestLine = (es: string, mat: string) => `¡Un cofre del tesoro! ${
 export const missionLine = (title: string) => title;
 export const touchLine = (es: string, say: string) => `${es}. ${say}`;
 
+
+/** What to do in each kind of exam question. Heard the first time, always readable. */
+export const EXAM_TASKS: Record<string, string | undefined> = { "gap-fill": "Completa la frase", "reading-item": "Lee y contesta", "verse-complete": "Completa el versículo" };
+
+// ---------------------------------------------------------------- written with a number, heard as a sentence
+/**
+ * Menus write "+2 pistas en cada juego" or "Vidas: 3". A recording cannot cover every number, so each of these texts has one recorded sentence.
+ * speakable.ts asks `sayAs` for every text on screen; SAY_AS_LINES goes into the corpus, so none can miss its recording.
+ */
+const COUNT = ["", "una", "dos", "tres", "cuatro", "cinco"], ERR = ["", "un error", "dos errores", "tres errores", "cuatro errores", "cinco errores"];
+const hintsLine = (n: number) => `${cap(COUNT[n])} ${n === 1 ? "pista" : "pistas"} más en cada juego.`;
+const livesLine = (n: number) => `${cap(COUNT[n])} ${n === 1 ? "vida" : "vidas"} más en cada juego.`;
+const forgiveLine = (n: number) => `Perdona ${ERR[n]} en cada juego.`;
+const againLine = (n: number) => `${cap(COUNT[n])} ${n === 1 ? "segunda oportunidad" : "segundas oportunidades"} al caer.`;
+const coinsLine = (n: number) => (n ? `Ganas más monedas y ${COUNT[n]} ${n === 1 ? "pista" : "pistas"} más.` : "Ganas más monedas.");
+function cap(t: string): string { return t.charAt(0).toUpperCase() + t.slice(1); }
+const FIXED: Array<[RegExp, string]> = [
+  [/^Los juegos van \d+% más lentos$/, "Los juegos van más lentos."],
+  [/^palabras dominadas\b/, "Palabras dominadas"], [/^cosas tocadas en las aldeas\b/, "Cosas tocadas en las aldeas"], [/^juegos con 3 estrellas\b/, "Juegos con tres estrellas"],
+  [/^caminos recorridos\b/, "Caminos recorridos"], [/^caminos con 3 estrellas\b/, "Caminos con tres estrellas"], [/^misiones con 3 estrellas\b/, "Misiones con tres estrellas"], [/^juegos jugados\b/, "Juegos jugados"], [/^estrellas ganadas\b/, "Estrellas ganadas"],
+  [/^Vidas: \d/, "Vidas"], [/^Pistas: \d/, "Pistas"], [/^Errores perdonados: \d/, "Errores perdonados"], [/^Segundas oportunidades: \d/, "Segundas oportunidades"], [/^Monedas: ×/, "Más monedas"],
+  [/^Sonidos: sí$/, "Sonidos activados"], [/^Sonidos: no$/, "Sonidos apagados"], [/^Mando: flechas$/, "Mando con flechas"], [/^Mando: palanca$/, "Mando de palanca"], [/^Voz lenta: sí$/, "Voz lenta"], [/^Voz lenta: no$/, "Voz normal"],
+  [/^\d+ preguntas \d+ para aprobar/, "Sin ayudas ni armadura."], [/^\d+ palabras sin jugar$/, "Sin jugar todavía."], [/^\d+ misiones$/, "Misiones"],
+  [/^(1 )?Aprende las palabras de aquí$/, "Aprende las palabras de aquí."], [/^(2 )?Corre el tramo$/, "Corre el tramo."], [/^semana seguida$/, "Una semana seguida"], [/^semanas seguidas$/, "Semanas seguidas"],
+  [/^Te faltan \d+ monedas$/, "Te faltan monedas."], [/^Cumple la meta$/, "Cumple la meta."], [/^Con las monedas compras armadura en ?\.?$/, "Con las monedas compras armadura."], [/^Palabras que practicaste:$/, "Palabras que practicaste"],
+  [/^¿Seguro\? Borrar$/, "¿Seguro? Se borra todo."], [/^PIN incorrecto$/, "El código no es correcto."], [/^¡Puedes mejorar tu .*!$/, "¡Puedes mejorar tu armadura!"], [/^¡Armadura completa! Nivel mínimo/, "¡Armadura completa!"],
+  [/^\(un juego \+ un tema\)$/, "Un juego y un tema"], [/^Parada \d+ de \d+/, "Parada"], [/^Etapa \d+\/\d+$/, "Etapa"],
+];
+/** The recorded sentence for a text on screen (the text itself when it has none of its own). */
+export function sayAs(t: string): string {
+  let m: RegExpExecArray | null;
+  if ((m = /^\+(\d) pistas? en cada juego$/.exec(t))) return hintsLine(+m[1]);
+  if ((m = /^\+(\d) vidas? en cada juego$/.exec(t))) return livesLine(+m[1]);
+  if ((m = /^Perdona (\d) error(?:es)? en cada juego$/.exec(t))) return forgiveLine(+m[1]);
+  if ((m = /^(\d) segundas? oportunidad(?:es)? al caer$/.exec(t))) return againLine(+m[1]);
+  if ((m = /^×[\d.]+ monedas(?: y \+(\d) pistas?)?$/.exec(t))) return coinsLine(+(m[1] ?? 0));
+  for (const [r, line] of FIXED) if (r.test(t)) return line;
+  return t.replace(/: \d+\/\d+$/, "");
+}
+export const SAY_AS_LINES: string[] = [...new Set([
+  ...[1, 2, 3, 4, 5].flatMap((n) => [hintsLine(n), forgiveLine(n)]), ...[1, 2, 3, 4].map(livesLine), ...[1, 2, 3].map(againLine), ...[0, 1, 2].map(coinsLine),
+  ...FIXED.map(([, line]) => line), "Sin jugar", "Puntos atrás", "Cargando", "A la aldea", "Aprobado", "Práctica, no dan insignia",
+])];

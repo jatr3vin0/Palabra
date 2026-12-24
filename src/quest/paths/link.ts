@@ -5,7 +5,8 @@
  *  - only recorded clips are ever spoken (never the phone's robot voice);
  *  - portals ask words chosen by the engine, so a word missed in any game can come back on the road, and the other way round.
  */
-import { emoji } from "../draw";
+import { emoji, SKINS } from "../draw";
+import { paintHero, warmHero, type HeroLook } from "../hero";
 import { sfx } from "../engine";
 import { onAnswer } from "../engage/bridge";
 import { heroStageOf } from "../herostage";
@@ -16,7 +17,7 @@ import { picReady } from "../pictos";
 import { ALL_WORDS, type Word } from "../words";
 import type { Practiced, Result } from "../engine";
 import { hasClip, speakSpanish } from "~/lib/voice";
-import type { PathConfig, PathResult, PortalGate } from "./road.gen.mjs";
+import type { PathConfig, PathResult, PortalGate, Say } from "./road.gen.mjs";
 
 /** Paths open in the app so far (0-based). The other stretches keep the platformer run. */
 export const LIVE_PATHS: ReadonlySet<number> = new Set([0, 2, 19]);
@@ -34,7 +35,30 @@ const BY_ES = new Map(ALL_WORDS.map((w) => [w.es, w]));
 /** Says a recorded line; stays silent when there is no clip ("hola" tells whether the clip list has arrived yet). */
 export function sayClip(t: string): void { if (hasClip(t) || !hasClip("hola")) speakSpanish(t); }
 
-export type Link = { config: PathConfig; result(r: PathResult): Result; practiced: Map<string, Practiced> };
+// ---- one voice, one line at a time. voice.ts keeps a single waiting line, and a path often has two to say (the word, then what to do with it).
+type Line = { es: string; how: Say; done?: () => void };
+let waiting: Line[] = [], talking: Line | null = null, since = 0;
+/** Forget everything still waiting to be said (leaving the path, or the app went to the background). */
+export function hush(): void { waiting = []; talking = null; }
+function next(): void {
+  const l = waiting.shift();
+  if (!l) return;
+  talking = l; since = Date.now();
+  speakSpanish(l.es, undefined, () => { if (talking !== l) return; talking = null; l.done?.(); next(); });
+}
+/** word: the word being played · task: what to do now (the newest one wins) · call: urgent, everything waiting is dropped · near: only when nobody speaks */
+export function tell(es: string, how: Say = "word", done?: () => void): void {
+  if (!hasClip(es)) { if (!hasClip("hola")) sayClip(es); done?.(); return; }
+  if (talking && Date.now() - since > 9000) talking = null; // a clip that never reported its end must not silence the path
+  if (how === "near" && (talking || waiting.length)) return;
+  if (how !== "near" && talking?.es === es && !done) return;
+  if (how === "call") waiting = waiting.filter((l) => l.done);
+  else waiting = waiting.filter((l) => l.done || l.how === "call" || (how === "task" && l.how === "word"));
+  waiting.push({ es, how, done });
+  if (!talking) next();
+}
+
+export type Link = { pics: Record<string, string>; config: PathConfig; result(r: PathResult): Result; practiced: Map<string, Practiced> };
 export function linkPath(k: number, words: string[], leave: () => void): Link {
   const own = words.map((es) => BY_ES.get(es)).filter((w): w is Word => !!w);
   const ownIds = new Set(own.map((w) => w.id));
@@ -67,11 +91,12 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
       .map(({ w }) => ({ right: w === target, ready: () => picReady(w.emoji), paint: (c: CanvasRenderingContext2D, x: number, y: number, size: number) => emoji(c, w.emoji, x, y, size, false) }));
     return { es: target.es, fresh: stage === 0, written: stage >= 2, options, answer: (ok) => { if (ok) missed.delete(target.id); else missed.add(target.id); answered(target, ok, stage === 0); } };
   };
-  const p = perks(), s = S();
+  const p = perks(), s = S(), look: HeroLook = { who: s.gender ?? "boy", skin: SKINS[s.skin] ?? SKINS[1], stage: s.stage, gear: (s.gear ?? {}) as Record<string, number> };
+  warmHero(look);
   const config: PathConfig = {
-    stretch: k, seed: (globalThis as { __pathSeed?: number }).__pathSeed ?? 1 + Math.floor(Math.random() * 25), difficulty: 1, fromEs: "", toEs: "", toLandscape: "", isBoss: false, pads: true,
-    help: { lives: Math.min(5, p.lives), shield: p.shield, revive: p.revive, hints: p.hints, enemySlow: Math.max(0.7, Math.min(1, p.slow)), coinBonus: p.coinBonus },
-    hero: { stage: heroStageOf(s.stage, (s.gear ?? {}) as Record<string, number>) - 1, gender: s.gender ?? "boy" },
+    stretch: k, seed: (globalThis as { __pathSeed?: number }).__pathSeed ?? 1 + Math.floor(Math.random() * 25), difficulty: 1, fromEs: "", toEs: "", toLandscape: "", isBoss: false,
+    help: { lives: p.lives, shield: p.shield, revive: p.revive, hints: p.hints, enemySlow: Math.max(0.7, Math.min(1, p.slow)), coinBonus: p.coinBonus },
+    hero: { stage: heroStageOf(s.stage, (s.gear ?? {}) as Record<string, number>) - 1, gender: s.gender ?? "boy", paint: (c, p, t) => paintHero(c, p, look, t) },
     host: {
       nextWords: () => own.map((w) => ({ id: w.id, es: w.es, en: w.en, emoji: w.emoji })),
       report: (id, outcome, assisted) => {
@@ -84,12 +109,13 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
       gate,
       leave,
       firstGate: () => { if (s.gates) return false; s.gates = 1; commit(); return true; },
-      speak: sayClip,
+      speak: tell,
+      voiced: hasClip,
       sfx,
     },
   };
   return {
-    config, practiced,
+    config, practiced, pics: Object.fromEntries(own.map((w) => [w.es, w.emoji])),
     result: (r) => {
       const all = [...practiced.values()], correct = all.reduce((n, x) => n + x.right, 0), wrong = all.reduce((n, x) => n + x.wrong, 0);
       // A path is full of coins (up to ~270). The purse gets a share, so one run is worth about one good arcade game (the spoken line goes up to 60).

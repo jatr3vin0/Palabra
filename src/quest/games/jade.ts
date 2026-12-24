@@ -1,3 +1,4 @@
+import { across, more } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -558,7 +559,7 @@ export function jade(c: GameCtx, runes = false) {
     sky.addColorStop(1, "#151125");
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 110; i++) oval(g, (i * 223) % 720, 240 + ((i * 173 + age * 6) % 650), 1.7, 1.7, "#abfff499");
+    for (let i = 0; i < more(110); i++) oval(g, across(i * 223), 240 + ((i * 173 + age * 6) % 650), 1.7, 1.7, "#abfff499");
     for (const p of tiles) tile(g, p);
     if (flash && origin >= 0) {
       g.save();

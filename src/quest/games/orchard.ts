@@ -1,3 +1,4 @@
+import { surround } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -478,6 +479,11 @@ export function orchard(c: GameCtx, radio = false) {
     msg(g, "◆ " + zone + " / 3", 95, 172);
     msg(g, String(score).padStart(6, "0"), 360, 172, 25, "#fdd971");
     msg(g, "● " + eaten + " / " + quota(), 613, 172, 26, "#ff937b");
+    surround(g, X(0), X(N - 1), 56, Y(0), Y(143), 48, (x, y, k) => {
+      oval(g, x, y + 10, 34, 24, "#0b2024");
+      oval(g, x, y - 2, 32, 26, k % 3 ? "#2c6b4a" : "#3b8158");
+      if (k % 4 === 1) oval(g, x + 8, y - 6, 6, 6, "#e2574c");
+    }, 0.85);
     for (let i = 0; i < 144; i++) {
       const x = X(i),
         y = Y(i);

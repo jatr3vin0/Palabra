@@ -161,9 +161,12 @@ const CLIP_MANIFEST_URL = "/voice-clips/manifest.json";
 type ClipManifest = { clips?: Record<string, Record<string, string>> };
 let clipManifest: ClipManifest | null = null;
 /** Where a manifest file path is served from. Hosts that cannot serve thousands of files (e.g. a single-page preview) set
- * `window.__clipBoot` to a promise of `{ manifest, url }`: the manifest plus a resolver that turns a clip path into a (blob) URL. */
+ * `window.__clipBoot` to a promise of `{ manifest, url, load }`: the manifest plus a resolver that turns a clip path into a (blob) URL.
+ * A clip whose pack has not arrived yet answers "later:<file>"; `load` fetches it and the line waits for it instead of being skipped. */
 let clipUrl: (file: string) => string = (f) => "/voice-clips/" + f;
-type ClipBoot = { manifest: ClipManifest; url: (file: string) => string };
+let clipLoad: ((file: string) => Promise<string>) | null = null;
+const LATER = "later:";
+type ClipBoot = { manifest: ClipManifest; url: (file: string) => string; load?: (file: string) => Promise<string> };
 let clipManifestState: "idle" | "loading" | "ready" | "failed" = "idle";
 let clipEl: HTMLAudioElement | null = null;
 /** Boot-time autoplay denial stashes the line here; the first user gesture
@@ -215,6 +218,7 @@ function loadClips(): void {
     boot
       .then((b) => {
         clipUrl = b.url;
+        clipLoad = b.load ?? null;
         clipManifest = b.manifest;
         clipManifestState = "ready";
         listeners.forEach((l) => l());
@@ -293,6 +297,15 @@ function clipFor(text: string, key?: string): string | null {
 /** True when a pre-generated clip exists for this exact text (narrator voice) — used by the "everything can be heard" audit. */
 export function hasClip(text: string): boolean {
   return clipForQuiet(text) !== null;
+}
+
+let clipBook = "", clipBookOf: unknown = null;
+/** True when these letters are part of something we can speak (a word being spelled, "cas" of "casa"). True as well while the clip list is still loading. */
+export function partOfClip(text: string): boolean {
+  const m = clipManifest;
+  if (!m?.clips) return true;
+  if (clipBookOf !== m) { clipBookOf = m; clipBook = Object.values(m.clips).flatMap((c) => Object.keys(c)).join("\n").toLowerCase(); }
+  return clipBook.includes(text.toLowerCase());
 }
 
 /** clipFor WITHOUT the stats side effects — for QA logging at request time
@@ -450,15 +463,23 @@ function playClip(text: string, src: string, o: SpeakOpts): void {
   el.onended = finish;
   el.onerror = () => retryFromZero("error");
   el.volume = voiceVol; // the "Voces" slider's stored purpose (clip gain)
-  el.src = src; // replaces any in-flight clip — ONE clip at a time
-  try {
-    el.currentTime = 0; // a reused element restarts from 0, never mid-buffer
-  } catch {
-    // ignore
-  }
+  const begin = (url: string) => {
+    el.src = url; // replaces any in-flight clip — ONE clip at a time
+    try {
+      el.currentTime = 0; // a reused element restarts from 0, never mid-buffer
+    } catch {
+      // ignore
+    }
+    startPlay();
+  };
   setStatus({ generating: false, speaking: true });
   markSpeechProven(); // recorded audio IS proven speech — a shown pill clears
-  startPlay();
+  if (clipLoad && src.startsWith(LATER)) {
+    clipLoad(src.slice(LATER.length)).then(
+      (url) => { if (seq === lineSeq && epoch === voiceEpoch) { rearmWatch(); begin(url); } },
+      () => { if (seq === lineSeq && epoch === voiceEpoch) { clipStats.errors++; finish(); } },
+    );
+  } else begin(src);
 }
 
 // ── Per-character device-voice selection ─────────────────────────────────────

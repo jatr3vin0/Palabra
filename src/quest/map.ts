@@ -4,8 +4,9 @@
  * Stations ahead are fogged. Each station shows a progress ring (words learned) and its best stars.
  */
 import { clamp, cloud, emoji, hills, lerp, lin, PAL, person, pilgrimLook, rng, rr, txt } from "./draw";
-import { DH, DW, type Pt, type Scene } from "./engine";
+import { DW, type Pt, type Scene } from "./engine";
 import { STATIONS, STATION_COUNT } from "./stations";
+import { stage } from "./stage";
 import { S, canTravelOn, stationProgress } from "./store";
 
 export const STEP = 290;
@@ -14,6 +15,9 @@ export const nodeY = (i: number) => MAP_H - 340 - i * STEP;
 export const pathX = (y: number) => 360 + Math.sin((MAP_H - y) / STEP * 1.15) * 170;
 export const nodeX = (i: number) => pathX(nodeY(i));
 export const gateY = (k: number) => (nodeY(k) + nodeY(k + 1)) / 2;
+
+/** How much of the road the glass shows, along it: upright the road climbs the screen, sideways it runs from left to right. */
+const reach = () => (stage.wide ? stage.r - stage.l : stage.b);
 
 export type MapHooks = { station(i: number): void; road(k: number): void; locked(i: number): void };
 
@@ -48,7 +52,13 @@ export class MapScene implements Scene {
   constructor(public hooks: MapHooks, route: number, at?: number) {
     this.setRoute(route, at ?? route);
     this.u = this.at;
-    this.cam = clamp(nodeY(this.at) - 620, 0, MAP_H - DH);
+  }
+  private seen = 0;
+  private aim(wy: number): number { return clamp(wy - reach() * 0.62, 0, MAP_H - reach()); }
+  /** A point of the road (wy) on the glass; `off` = that far beside the road. */
+  private spot(wy: number, off = 0): Pt {
+    const along = wy - this.cam, sway = pathX(wy) - 360 + off;
+    return stage.wide ? { x: stage.r - along, y: stage.b * 0.5 + sway * 0.68 } : { x: 360 + sway, y: along };
   }
   setFrozen(f: boolean): void { this.frozen = f; this.drag = null; this.stick = 0; this.walking = false; this.snapTo = -1; }
   /** The on-screen joystick scrolls the road (vertical axis, analog). */
@@ -60,24 +70,23 @@ export class MapScene implements Scene {
     this.refresh();
   }
   refresh(): void { this.prog = STATIONS.map((_, i) => { const p = stationProgress(i); return [p.learned, p.total] as [number, number]; }); this.progT = this.t; }
-  centerOn(i: number): void { this.cam = clamp(nodeY(i) - 620, 0, MAP_H - DH); }
+  centerOn(i: number): void { this.cam = this.aim(nodeY(i)); }
   /** Walk the pilgrim along the road from station `from` to `to`, then call done. */
   travelTo(to: number, done: () => void): void { this.walking = false; this.snapTo = -1; this.travel = { from: Math.round(this.u), to, t: 0, done }; }
   stationAt(p: Pt): number {
-    const wy = p.y + this.cam;
-    for (let i = 0; i < STATION_COUNT; i++) if (Math.hypot(nodeX(i) - p.x, nodeY(i) - wy) < 78) return i;
+    for (let i = 0; i < STATION_COUNT; i++) { const q = this.spot(nodeY(i)); if (Math.hypot(q.x - p.x, q.y - p.y) < 78) return i; }
     return -1;
   }
   gateAt(p: Pt): number {
-    const wy = p.y + this.cam;
-    for (let k = 0; k < STATION_COUNT - 1; k++) if (Math.hypot(pathX(gateY(k)) - p.x, gateY(k) - wy) < 58) return k;
+    for (let k = 0; k < STATION_COUNT - 1; k++) { const q = this.spot(gateY(k)); if (Math.hypot(q.x - p.x, q.y - p.y) < 58) return k; }
     return -1;
   }
-  down(p: Pt): void { if (!this.frozen) this.drag = { y: p.y, cam: this.cam, moved: false }; }
+  down(p: Pt): void { if (!this.frozen) this.drag = { y: stage.wide ? -p.x : p.y, cam: this.cam, moved: false }; }
   move(p: Pt): void {
     const d = this.drag; if (!d || this.frozen) return;
-    if (Math.abs(p.y - d.y) > 12) d.moved = true;
-    if (d.moved) this.cam = clamp(d.cam - (p.y - d.y), 0, MAP_H - DH);
+    const by = (stage.wide ? -p.x : p.y) - d.y;
+    if (Math.abs(by) > 12) d.moved = true;
+    if (d.moved) this.cam = clamp(d.cam - by, 0, MAP_H - reach());
   }
   up(p: Pt): void {
     const d = this.drag; this.drag = null;
@@ -92,15 +101,16 @@ export class MapScene implements Scene {
   }
   update(dt: number): void {
     this.t += dt;
+    if (this.seen !== reach()) { this.seen = reach(); this.cam = this.aim(nodeY(this.u)); } // first look, or the phone was turned
     if (this.t - this.progT > 1) this.refresh();
     if (!this.frozen && !this.travel) {
       if (this.stick) { // joystick: the pilgrim himself walks up / down the road, the camera follows
         this.u = clamp(this.u - this.stick * 1.5 * dt, 0, this.route); this.walking = true; this.snapTo = -1;
-        this.cam += (clamp(nodeY(this.u) - 620, 0, MAP_H - DH) - this.cam) * Math.min(1, dt * 6);
+        this.cam += (this.aim(nodeY(this.u)) - this.cam) * Math.min(1, dt * 6);
       } else if (this.walking) { // let go: settle on the nearest station, then open it
         if (this.snapTo < 0) this.snapTo = clamp(Math.round(this.u), 0, this.route);
         const d = this.snapTo - this.u, st = Math.sign(d) * Math.min(Math.abs(d), 2.2 * dt);
-        this.u += st; this.cam += (clamp(nodeY(this.u) - 620, 0, MAP_H - DH) - this.cam) * Math.min(1, dt * 6);
+        this.u += st; this.cam += (this.aim(nodeY(this.u)) - this.cam) * Math.min(1, dt * 6);
         if (Math.abs(this.snapTo - this.u) < 0.01) { const i = this.snapTo; this.u = i; this.at = i; this.walking = false; this.snapTo = -1; this.hooks.station(i); }
       }
     }
@@ -108,39 +118,40 @@ export class MapScene implements Scene {
     const tr = this.travel;
     if (tr) {
       tr.t += dt / Math.min(3, 0.7 + 0.45 * Math.abs(tr.to - tr.from));
-      this.cam += (clamp(lerp(nodeY(tr.from), nodeY(tr.to), clamp(tr.t, 0, 1)) - 620, 0, MAP_H - DH) - this.cam) * Math.min(1, dt * 4);
+      this.cam += (this.aim(lerp(nodeY(tr.from), nodeY(tr.to), clamp(tr.t, 0, 1))) - this.cam) * Math.min(1, dt * 4);
       if (tr.t >= 1) { this.at = tr.to; this.u = tr.to; this.travel = null; tr.done(); }
     }
   }
   private pilgrimPos(): { x: number; y: number; walk: number } {
-    const tr = this.travel;
-    if (tr) { const u = clamp(tr.t, 0, 1), y = lerp(nodeY(tr.from) + 40, nodeY(tr.to) + 40, u); const beside = -120 * Math.max(0, 1 - Math.min(u, 1 - u) * 6); return { x: pathX(y) + beside, y, walk: 1 }; }
-    if (this.walking) { const f = Math.floor(this.u), c = Math.min(STATION_COUNT - 1, f + 1), w = this.u - f; const y = lerp(nodeY(f), nodeY(c), w) + 40; return { x: lerp(nodeX(f), nodeX(c), w) - 120, y, walk: this.snapTo < 0 ? 1 : 1 }; }
-    const y = nodeY(this.at) + 40; return { x: nodeX(this.at) - 120, y, walk: 0 }; // beside the station, not on it
+    const tr = this.travel; // beside the station, not on it
+    if (tr) { const u = clamp(tr.t, 0, 1), p = this.spot(lerp(nodeY(tr.from), nodeY(tr.to), u)); return { x: p.x - 120 * Math.max(0, 1 - Math.min(u, 1 - u) * 6), y: p.y + 40, walk: 1 }; }
+    if (this.walking) { const f = Math.floor(this.u), c = Math.min(STATION_COUNT - 1, f + 1), p = this.spot(lerp(nodeY(f), nodeY(c), this.u - f)); return { x: p.x - 120, y: p.y + 40, walk: 1 }; }
+    const p = this.spot(nodeY(this.at)); return { x: p.x - 120, y: p.y + 40, walk: 0 };
   }
   draw(g: CanvasRenderingContext2D): void {
-    const cy = this.cam + DH / 2;
+    const H = stage.b, L = stage.l, R = stage.r, W = R - L, V = reach(), wide = stage.wide;
+    const cy = this.cam + V / 2;
     // sky / ground blended between the neighbouring stations' palettes
     const f = clamp((MAP_H - 340 - cy) / STEP, 0, STATION_COUNT - 1), i0 = Math.floor(f), i1 = Math.min(STATION_COUNT - 1, i0 + 1), w = f - i0;
     const A = PAL[STATIONS[i0].pal], B = PAL[STATIONS[i1].pal];
-    g.fillStyle = lin(g, 0, 0, 0, DH, [[0, mix(A.top, B.top, w)], [0.55, mix(A.mid, B.mid, w)], [1, mix(A.bot, B.bot, w)]]);
-    g.fillRect(0, 0, DW, DH);
-    cloud(g, ((this.t * 9) % (DW + 300)) - 100, 150, 1, 0.8);
-    hills(g, DW, 500 - this.cam * 0.04 % 80, 36, mix(A.h1, B.h1, w), 3, this.cam * 0.2);
-    hills(g, DW, 630 - this.cam * 0.07 % 80, 46, mix(A.h2, B.h2, w), 8, this.cam * 0.35);
-    g.fillStyle = lin(g, 0, 380, 0, DH, [[0, mix(A.h2, B.h2, w)], [1, mix(A.ground, B.ground, w)]]);
-    g.fillRect(0, 560, DW, DH - 560);
+    g.fillStyle = lin(g, 0, 0, 0, H, [[0, mix(A.top, B.top, w)], [0.55, mix(A.mid, B.mid, w)], [1, mix(A.bot, B.bot, w)]]);
+    g.fillRect(L, 0, W, H);
+    g.save(); g.translate(L, 0);
+    cloud(g, ((this.t * 9) % (W + 300)) - 100, 150, 1, 0.8);
+    // sideways the hills pass by as you travel; upright they only sway a little
+    hills(g, W, H * (wide ? 0.34 : 0.5) - (wide ? 0 : this.cam * 0.04 % 80), 36, mix(A.h1, B.h1, w), 3, -this.cam * 0.2);
+    hills(g, W, H * (wide ? 0.44 : 0.63) - (wide ? 0 : this.cam * 0.07 % 80), 46, mix(A.h2, B.h2, w), 8, -this.cam * 0.35);
+    g.restore();
+    g.fillStyle = lin(g, 0, H * 0.38, 0, H, [[0, mix(A.h2, B.h2, w)], [1, mix(A.ground, B.ground, w)]]);
+    g.fillRect(L, H * (wide ? 0.5 : 0.56), W, H * 0.5);
     // road: solid up to the furthest station reached, faded and dashed beyond
-    const y0 = this.cam - 40, y1 = this.cam + DH + 40, ry = nodeY(this.route);
+    const y0 = this.cam - 80, y1 = this.cam + V + 80, ry = nodeY(this.route);
+    const trace = (lo: number, hi: number) => { g.beginPath(); for (let y = lo; y <= hi; y += 14) { const p = this.spot(y); if (y === lo) g.moveTo(p.x, p.y); else g.lineTo(p.x, p.y); } g.stroke(); };
     const strokeRoad = (lo: number, hi: number, alpha: number, dashed: boolean) => {
       if (hi < lo) return;
       g.save(); g.globalAlpha = alpha; g.lineCap = "round"; g.lineJoin = "round";
-      for (const [wd, col] of [[112, "rgba(80,55,20,.35)"], [96, "#d9bd82"], [82, "#f1dfb0"]] as const) {
-        g.strokeStyle = col; g.lineWidth = wd; g.beginPath();
-        for (let y = lo; y <= hi; y += 14) { const sx = pathX(y), sy = y - this.cam; if (y === lo) g.moveTo(sx, sy); else g.lineTo(sx, sy); }
-        g.stroke();
-      }
-      if (dashed) { g.strokeStyle = "rgba(120,80,30,.5)"; g.lineWidth = 4; g.setLineDash([14, 16]); g.beginPath(); for (let y = lo; y <= hi; y += 14) { const sx = pathX(y), sy = y - this.cam; if (y === lo) g.moveTo(sx, sy); else g.lineTo(sx, sy); } g.stroke(); }
+      for (const [wd, col] of [[112, "rgba(80,55,20,.35)"], [96, "#d9bd82"], [82, "#f1dfb0"]] as const) { g.strokeStyle = col; g.lineWidth = wd; trace(lo, hi); }
+      if (dashed) { g.strokeStyle = "rgba(120,80,30,.5)"; g.lineWidth = 4; g.setLineDash([14, 16]); trace(lo, hi); }
       g.restore();
     };
     strokeRoad(Math.max(y0, ry), y1, 1, false);
@@ -148,25 +159,28 @@ export class MapScene implements Scene {
     // scenery + gates + stations, back (top of screen) to front
     for (let i = STATION_COUNT - 1; i >= 0; i--) {
       const ny = nodeY(i), sy = ny - this.cam;
-      if (sy < -200 || sy > DH + 260) continue;
+      if (sy < -200 || sy > V + 260) continue;
       const st = STATIONS[i], r = rng(i * 77 + 5), dec = DECOR[st.pal] ?? DECOR.meadow;
-      for (let k = 0; k < 5; k++) { const side = k % 2 ? 1 : -1, dy = (r() - 0.5) * STEP * 0.9; emoji(g, dec[Math.floor(r() * dec.length)], pathX(ny + dy) + side * (150 + r() * 130), ny + dy - this.cam, 36 + r() * 24, false); }
-      this.drawStation(g, i, sy);
+      for (let k = 0; k < 5; k++) { const side = k % 2 ? 1 : -1, dy = (r() - 0.5) * STEP * 0.9, e = dec[Math.floor(r() * dec.length)], p = this.spot(ny + dy, side * (150 + r() * 130)); emoji(g, e, p.x, p.y, 36 + r() * 24, false); }
+      this.drawStation(g, i);
       if (i < STATION_COUNT - 1) this.drawGate(g, i);
     }
     // the pilgrim
     const p = this.pilgrimPos();
-    person(g, p.x, p.y - this.cam, 1.0, this.look(), this.t, { walk: p.walk, face: 1, glow: !this.travel });
+    person(g, p.x, p.y, 1.0, this.look(), this.t, { walk: p.walk, face: 1, glow: !this.travel });
     // fog over the stations not reached yet
-    const fogY = nodeY(this.route + 1) - this.cam + 150;
-    if (fogY > 0) { g.fillStyle = lin(g, 0, 0, 0, Math.min(fogY, DH), [[0, "rgba(14,20,52,.82)"], [0.8, "rgba(20,28,70,.62)"], [1, "rgba(30,40,90,.2)"]]); g.fillRect(0, 0, DW, Math.min(fogY, DH)); }
-    const v = g.createRadialGradient(DW / 2, DH / 2, 380, DW / 2, DH / 2, 760); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(10,20,50,.25)");
-    g.fillStyle = v; g.fillRect(0, 0, DW, DH);
+    const fogY = Math.min(nodeY(this.route + 1) - this.cam + 150, V);
+    if (fogY > 0) {
+      const fog: Array<[number, string]> = [[0, "rgba(14,20,52,.82)"], [0.8, "rgba(20,28,70,.62)"], [1, wide ? "rgba(30,40,90,0)" : "rgba(30,40,90,.2)"]];
+      if (wide) { g.fillStyle = lin(g, R, 0, R - fogY, 0, fog); g.fillRect(R - fogY, 0, fogY, H); } else { g.fillStyle = lin(g, 0, 0, 0, fogY, fog); g.fillRect(L, 0, W, fogY); }
+    }
+    const big = Math.max(W, H), v = g.createRadialGradient(DW / 2, H / 2, big * 0.38, DW / 2, H / 2, big * 0.76); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(10,20,50,.25)");
+    g.fillStyle = v; g.fillRect(L, 0, W, H);
   }
   private drawGate(g: CanvasRenderingContext2D, k: number): void {
-    const gy = gateY(k), sy = gy - this.cam;
-    if (sy < -60 || sy > DH + 60) return;
-    const x = pathX(gy), cleared = k < this.route, open = k === this.route, ready = open && canTravelOn(k);
+    const gy = gateY(k), { x, y: sy } = this.spot(gy);
+    if (gy - this.cam < -60 || gy - this.cam > reach() + 60) return;
+    const cleared = k < this.route, open = k === this.route, ready = open && canTravelOn(k);
     g.save(); g.translate(x, sy);
     if (cleared) { g.fillStyle = "rgba(255,255,255,.75)"; g.beginPath(); g.arc(0, 0, 20, 0, 6.283); g.fill(); txt(g, "✔", 0, 1, { size: 22, color: "#2fa04a" }); }
     else {
@@ -177,8 +191,9 @@ export class MapScene implements Scene {
     }
     g.restore();
   }
-  private drawStation(g: CanvasRenderingContext2D, i: number, sy: number): void {
-    const st = STATIONS[i], x = nodeX(i), reached = i <= this.route, cur = i === this.route;
+  private drawStation(g: CanvasRenderingContext2D, i: number): void {
+    const { x, y: sy } = this.spot(nodeY(i));
+    const st = STATIONS[i], reached = i <= this.route, cur = i === this.route;
     const P = PAL[st.pal], sh = this.shake?.i === i ? Math.sin(this.shake.t * 50) * 8 * (1 - this.shake.t * 2) : 0;
     g.save(); g.translate(x + sh, sy);
     if (cur) { const k = 1 + Math.sin(this.t * 3) * 0.06; const gr = g.createRadialGradient(0, 0, 40, 0, 0, 120 * k); gr.addColorStop(0, "rgba(255,230,120,.75)"); gr.addColorStop(1, "rgba(255,230,120,0)"); g.fillStyle = gr; g.fillRect(-140, -140, 280, 280); }
@@ -205,7 +220,7 @@ export class MapScene implements Scene {
   solve(): (Pt & { to?: Pt }) | void {
     // QA: the station the pilgrim is on, as a screen point
     this.centerOn(this.route);
-    return { x: nodeX(this.route), y: nodeY(this.route) - this.cam };
+    return this.spot(nodeY(this.route));
   }
   dbg(): unknown { return { route: this.route, at: this.at, cam: Math.round(this.cam), travelling: !!this.travel, stations: STATION_COUNT }; }
 }

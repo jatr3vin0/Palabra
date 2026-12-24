@@ -1,3 +1,4 @@
+import { across, more, stage } from "../stage";
 import { padStart } from "./padStart";
 import { onSurge } from "./surge";
 
@@ -488,7 +489,7 @@ export function outpost(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 95; i++) oval(g, (i * 1537) % 719, (i * 669 + clock * 15) % 1000, 1 + (i % 3), 2, "#8da5df88");
+    for (let i = 0; i < more(95); i++) oval(g, across(i * 1537), (i * 669 + clock * 15) % 1000, 1 + (i % 3), 2, "#8da5df88");
     const planet = zone % 2 ? 166 : 552;
     oval(g, planet, 456, 149, 149, light + "42");
     oval(g, planet - 26, 427, 142, 142, sky);
@@ -595,7 +596,7 @@ export function outpost(c: GameCtx, radio = false) {
       line(g, 8, 240, 8, 840, "#ff6168", 6 + Math.sin(clock * 15) * 3);
     }
 
-    line(g, 12, 840, 708, 840, "#f5608144", 3);
+    line(g, stage.l + 12, 840, stage.r - 12, 840, "#f5608144", 3);
     if (shield) ring(g, x, 887, 56, "#93fff2");
     for (const j of [-1, 1]) {
       line(g, x, 882, x + j * 47, 914, "#4ec4fd", 21);

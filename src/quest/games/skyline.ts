@@ -1,3 +1,4 @@
+import { across, more } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -415,8 +416,8 @@ export function skyline(c: GameCtx, radio = false) {
       g.fillStyle = "rgba(216,82,92," + i * 0.009 + ")";
       g.fillRect(0, 258 + i * 42, 720, 614 - i * 42);
     }
-    for (let j = 0; j < 113; j++)
-      oval(g, (j * 173) % 720, 220 + ((j * 47) % 540), (j % 3) + 1, (j % 3) + 1, "#ffe9bc77");
+    for (let j = 0; j < more(113); j++)
+      oval(g, across(j * 173), 220 + ((j * 47) % 540), (j % 3) + 1, (j % 3) + 1, "#ffe9bc77");
     oval(g, 568, 336, 69, 69, "#d6abb677");
     oval(g, 550, 314, 64, 68, "#211936");
     for (let j = 0; j < 3; j++) {

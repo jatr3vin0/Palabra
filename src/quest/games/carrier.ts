@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [parachute loads, landing bays]
+import { across, stage } from "../stage";
 import { navigate, chosen } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -32,7 +33,7 @@ function text(g: G, t: string, x: number, y: number, size = 27, col = "#fff8e5")
 function plane(g: G, x: number, y: number, size: number, col: string, bank = 0) {
   g.save();
   g.translate(x, y);
-  const wide = Math.max(1, g.canvas.width / g.canvas.height / 0.72);
+  const m = g.getTransform(), wide = Math.max(1, Math.hypot(m.a, m.b) / Math.hypot(m.c, m.d));
   g.scale((size * (1 - 0.34 * Math.abs(bank))) / Math.sqrt(wide), size);
   g.rotate(0.19 * bank);
   oval(g, 3, 9, 78, 16, "#00275455");
@@ -430,7 +431,7 @@ export function crossing(c: GameCtx, radio = false) {
         }
       }
     }
-    retain(rain, (a) => a.y < 1000 && a.x > 0 && a.x < 720);
+    retain(rain, (a) => a.y < 1000 && a.x > stage.l && a.x < stage.r);
     retain(shots, (s) => s.y > 156);
     if (flyers.some((a) => a.alive && a.y >= 1040)) streak = 0;
     retain(flyers, (a) => a.alive && a.y < 1040);
@@ -472,7 +473,7 @@ export function crossing(c: GameCtx, radio = false) {
     g.fillStyle = water;
     g.fillRect(0, 0, 720, 1000);
     for (let i = 0; i < 53; i++) {
-      const u = (i * 217) % 720,
+      const u = across(i * 217),
         v = (t * 178 + i * 327) % 1020;
       line(g, u, v, u + 18, v - 3, "#b8fff448", 4);
     }

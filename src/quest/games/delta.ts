@@ -1,3 +1,4 @@
+import { across, more } from "../stage";
 import { effect } from "./coach";
 import { onSurge } from "./surge";
 import { padStart } from "./padStart";
@@ -517,8 +518,8 @@ export function delta(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = terrain[(level - 1 + sector * 3) % terrain.length];
     g.fillRect(0, -200, 720, 1700);
-    for (let i = 0; i < 160; i++) {
-      const x = (i * 227) % 720,
+    for (let i = 0; i < more(160); i++) {
+      const x = across(i * 227),
         y = (i * 101 + scroll) % 1400;
       oval(g, x, y, 18 + (i % 23), 23 + (i % 13), "#102e4233");
       oval(g, x - 3, y - 8, 15 + (i % 22), 18 + (i % 15), "#b0d56329");

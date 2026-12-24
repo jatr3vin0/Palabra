@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [shelter beacons and rescue routes]
+import { across, more, stage } from "../stage";
 import { chosen, navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -571,8 +572,8 @@ export function patrol(c: GameCtx, radio = false) {
     sky.addColorStop(1, "#ffac69");
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 70; i++)
-      oval(g, (i * 89 + 720 - ((x * 0.1) % 720)) % 720, 300 + ((i * 57) % 288), 1.6, 1.6, "#fff8e1ab");
+    for (let i = 0; i < more(70); i++)
+      oval(g, across(i * 89 + 720 - ((x * 0.1) % 720)), 300 + ((i * 57) % 288), 1.6, 1.6, "#fff8e1ab");
     const view = axes(c).wide,
       margin = 360 * (view - 1);
     g.save();
@@ -583,16 +584,16 @@ export function patrol(c: GameCtx, radio = false) {
     for (let i = 0; i < 6; i++) slab(g, 399, 580 + i * 16, 205, 3 + i, "#df7962", 1);
     for (let j = 0; j < 3; j++) {
       g.beginPath();
-      g.moveTo(-margin, 1000);
-      for (let i = -margin; i <= 732 + margin; i += 12) {
+      g.moveTo(stage.l - margin, 1000);
+      for (let i = stage.l - margin; i <= stage.r + 12 + margin; i += 12) {
         const w = (wrap(x + (i - 360) * (4 - j)) / width) * Math.PI * 2;
         g.lineTo(i, 649 + j * 68 + Math.sin(w * 3 + j) * 64 + Math.sin(13 * w + j) * 27);
       }
-      g.lineTo(720 + margin, 1000);
+      g.lineTo(stage.r + margin, 1000);
       g.fillStyle = ["#6d3963", "#432853", "#241e45"][j];
       g.fill();
     }
-    for (let i = -margin; i < 720 + margin; i += 10) {
+    for (let i = stage.l - margin; i < stage.r + margin; i += 10) {
       const Y = land(x + i - 360);
       slab(g, i, Y, 11, 1000 - Y, "#15192e", 0);
       line(g, i, Y, i + 10, land(x + i - 350), "#ef9a76", 4);

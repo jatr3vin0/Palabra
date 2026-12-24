@@ -1,3 +1,4 @@
+import { extra, first, stage as glass } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -656,8 +657,9 @@ export function canopy(c: GameCtx, radio = false) {
     g.fillRect(0, 0, 720, 1000);
     oval(g, 515 - biome * 74, 353, 104, 104, biome % 2 ? "#aadfff" : "#ffdb8e");
     for (let k = 0; k < 3; k++)
-      for (let i = 0; i < 9; i++) {
-        const x = ((i * 121 + 1090 - ((camera * (0.08 + k * 0.11)) % 1090)) % 1090) - 152;
+      for (let i = 0; i < 9 + Math.ceil(extra() / 121); i++) {
+        const span = 1090 + Math.ceil(extra() / 121) * 121;
+        const x = glass.l + ((i * 121 + span - ((camera * (0.08 + k * 0.11)) % span)) % span) - 152;
         const v = 425 + 135 * k + 64 * Math.sin(i * 3 + k);
         const color = jungle[k + 1];
         slab(g, x, v, 39, 640, color);
@@ -671,7 +673,7 @@ export function canopy(c: GameCtx, radio = false) {
     g.scale(1 / view, 1);
     g.translate(behind - camera, 0);
     for (const a of land)
-      if (a.end > camera - behind && a.x < camera + 720 * view - behind) {
+      if (a.end > camera - behind + glass.l && a.x < camera + 720 * view - behind + extra()) {
         const w = a.end - a.x;
         slab(g, a.x, a.y, w, a.y === floor ? 170 : 39, "#53384a");
         slab(g, a.x, a.y - 5, w, 20, "#58c980");
@@ -700,7 +702,7 @@ export function canopy(c: GameCtx, radio = false) {
         }
       }
     for (const a of clouds)
-      if (a.hp > 0 && a.x >= camera - behind - 45 && a.x <= camera + 720 * view + 50 - behind) {
+      if (a.hp > 0 && a.x >= camera - behind - 45 + glass.l && a.x <= camera + 720 * view + 50 - behind + extra()) {
         const x = a.x,
           v = a.y;
         oval(g, x, v, 37, 29, a.kind ? "#764fa5" : "#c55763");
@@ -780,7 +782,7 @@ export function canopy(c: GameCtx, radio = false) {
         c.item(g, w, signal.mode, x, v, 75, { box: 90, hl: +(c.hintOn && signal.target === w) });
       }
     g.restore();
-    for (let j = 0; j < 19; j++) oval(g, j * 40, 874 + Math.sin(clock * 5 + j) * 6, 38, 21, "#25b5c5");
+    for (let x = first(40), j = 0; x < glass.r + 40; x += 40, j++) oval(g, x, 874 + Math.sin(clock * 5 + j) * 6, 38, 21, "#25b5c5");
     slab(g, 0, 160, 720, 59, "#123448", 0);
     label(g, "⚑ " + check + " / 3", 90, 190);
     slab(g, 189, 183, 328, 14, "#406572");

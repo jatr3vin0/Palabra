@@ -10,13 +10,17 @@ import { ALL_MISSIONS } from "./missions";
 import { LEVELS_PER_WORLD, WORLDS, levelName } from "./games/platformer";
 import uiLines from "./data/ui-lines.json";
 import pathLines from "./data/path-lines.json";
+import appLines from "./data/app-lines.json";
 import { HOOK, VIS, RAR_ES, STATE_ES } from "./engage/lines";
 import { NAMES, TITLES } from "./engage/league";
-import { T, chestLine, howLine, npcLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
+import { EXAM_TASKS, SAY_AS_LINES, T, chestLine, howLine, npcLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
 
 /** Every distinct line the quest can speak (coins 0–60 covers any win). */
 export function questLines(): string[] {
   const out = new Set<string>(Object.values(T));
+  for (const u of UNITS) out.add(u.title); // "Mi camino" lists every unit
+  for (const l of SAY_AS_LINES) out.add(l); // texts with a number in them, said as a sentence
+  for (const l of appLines) out.add(l); // menus, shop, results: every written text of the app itself
   for (const l of pathLines as string[]) out.add(l); // the 40 El Camino paths (copied by scripts/build-paths.sh)
   for (const l of uiLines as string[]) out.add(l); // every visible UI text (collected by scripts/ui-audit.cjs)
   for (const w of [...ALL_WORDS, ...NUMBERS]) out.add(w.es);
@@ -55,7 +59,9 @@ export function questLines(): string[] {
   }
   for (let n = 1; n <= HERO_STAGES.length; n++) out.add(stageLine(n));
   for (const m of ALL_MISSIONS) out.add(m.es);
+  out.add("Aventura del Peregrino"); for (const w of WORLDS) out.add(w.es);
   for (let w = 0; w < WORLDS.length; w++) for (let n = 0; n < LEVELS_PER_WORLD; n++) out.add(levelName(w, n));
+  for (const t of Object.values(EXAM_TASKS)) if (t) out.add(t);
   for (const g of EXAM_GAMES) { out.add(g.name.es); out.add(g.howto.es); out.add(howLine(g.howto.es)); }
   // the official exams: every line they speak (listening items, verses, the gap-fill answers, reading passages)
   for (const ex of Object.values(exams as unknown as Record<string, { items: Array<{ type: string; say?: string; sentence?: string; es?: string; passage?: string; question?: string }> }>)) {

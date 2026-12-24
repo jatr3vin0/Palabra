@@ -1,3 +1,4 @@
+import { across, first, more, stage } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -580,8 +581,8 @@ export function prism(c: GameCtx, radio = false) {
     g.clip();
     oval(g, 565 - 94 * zone, 315, 82, 82, "#ffce8a");
     if (zone >= 2) oval(g, 542 - 94 * zone, 293, 68, 68, "#492c66");
-    for (let i = 0; i < 18; i++) {
-      const x = (i * 277) % 720,
+    for (let i = 0; i < more(18); i++) {
+      const x = across(i * 277),
         v = 158 + ((i * 137 + camera * 0.26) % 770);
       oval(g, x, v, 79, 16, "#a6e5ff36");
       oval(g, x + 17, v - 8, 38, 23, "#9de5ff26");
@@ -675,7 +676,7 @@ export function prism(c: GameCtx, radio = false) {
     const tide = Math.min(886, y(sea));
     g.fillStyle = "#158dcddd";
     g.fillRect(0, tide, 720, 1000 - tide);
-    for (let x = 0; x <= 740; x += 38) oval(g, x, tide + 4 * Math.sin(time * 5 + x), 22, 9, "#82e7ff");
+    for (let x = first(38); x <= stage.r + 20; x += 38) oval(g, x, tide + 4 * Math.sin(time * 5 + x), 22, 9, "#82e7ff");
     if (cache)
       for (let i = 0; i < cache.options.length; i++) {
         const x = gemX(i),

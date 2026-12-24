@@ -8,6 +8,7 @@ import { backdrop, card, emoji, shuffle, txt } from "../draw";
 import type { GameDef } from "../engine";
 import exams from "../data/exams.json";
 import { ALL_WORDS } from "../words";
+import { EXAM_TASKS } from "../spoken";
 
 type Item = {
   type: "hear-choose" | "hear-act" | "gap-fill" | "verse-complete" | "reading-item";
@@ -41,6 +42,7 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
       let total = 0;
       let order: string[] = [];
       let correct = "";
+      const told = new Set<string>();
       const optsOf = (it: Item) => it.options ?? it.choices ?? [];
       const wordFor = (es?: string) => { const w = es ? ALL_WORDS.find((x) => x.es.toLowerCase() === es.toLowerCase()) : undefined; return w; };
       const start = () => {
@@ -49,7 +51,9 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
         order = shuffle([...optsOf(it)]);
         sel = -1;
         const heard = it.type === "gap-fill" ? (it.sentence ?? "").replace("___", "…") : it.type === "reading-item" ? `${it.passage} ${it.question}` : it.say ?? "";
-        ctx.setPrompt({ say: heard, es: it.type === "gap-fill" ? "Completa la frase" : it.type === "reading-item" ? "Lee y contesta" : it.type === "verse-complete" ? "Completa el versículo" : undefined });
+        const task = EXAM_TASKS[it.type];
+        if (task && !told.has(task)) { told.add(task); ctx.say(task); } // what to do is heard once per kind of question, then the question itself
+        ctx.setPrompt({ say: heard, es: task ?? undefined });
         if (it.type !== "reading-item" && it.type !== "gap-fill") ctx.say(heard);
       };
       start();

@@ -2,7 +2,7 @@
  * THE ARMOR OF GOD, TIERED. Six pieces (Ephesians 6), eight tiers each: wood → bronze → iron → steel →
  * silver → gold → glorious gold. Every tier is visibly different on the pilgrim and gives a stronger PLAY benefit
  * (never a better learning score, never an exam advantage). A tier is earned with coins AND a goal that fits the
- * piece (learn words → belt, explore villages → shoes, perfect games → breastplate, perfect missions → shield,
+ * piece (learn words → belt, walk the roads → shoes, 3-star games → breastplate, 3-star roads → shield,
  * keep playing → helmet, collect stars → sword). Treasure chests can also drop a free upgrade.
  */
 import { S, commit, masteredCount, type Gear } from "./store";
@@ -26,7 +26,9 @@ export type PieceDef = {
   goal: { es: string; en: string; icon: string; need: Table; have(): number };
 };
 
-const BASE_COST = [20, 45, 90, 160, 260, 400, 600, 900];
+// Prices and goals come from a simulated player who walks the whole road once (road + 3 games per stop, scripts/sim-armor.cjs): about 1,450 coins at the
+// Cross and 4,300 at the end, more with the sword. Something to forge at nearly every stop; the last tier falls due at the Celestial City.
+const BASE_COST = [25, 40, 55, 70, 85, 110, 135, 160];
 const HINTS: Table = [1, 1, 2, 2, 3, 3, 4, 5];
 const LIVES: Table = [1, 1, 1, 2, 2, 3, 3, 4];
 const SLOW: Table = [0.95, 0.92, 0.89, 0.86, 0.82, 0.78, 0.74, 0.7];
@@ -36,28 +38,27 @@ const COINS: Table = [1.1, 1.2, 1.3, 1.4, 1.5, 1.65, 1.8, 2];
 const SWORD_HINTS: Table = [0, 0, 0, 1, 1, 1, 2, 2];
 
 const sum = (o: Record<string, number> | undefined) => Object.values(o ?? {}).reduce((a, b) => a + b, 0);
-const count3 = (o: Record<string, number> | undefined) => Object.values(o ?? {}).filter((v) => v >= 3).length;
-const touched = () => Object.values(S().villages ?? {}).reduce((a, v) => a + v.length, 0);
+const count3 = (o: Record<string, number> | undefined, roads: boolean) => Object.entries(o ?? {}).filter(([k, v]) => v >= 3 && k.startsWith("camino-") === roads).length;
 
 export const PIECES: PieceDef[] = [
   { id: "belt", es: "Cinturón de la Verdad", en: "Belt of Truth", verse: "Efesios 6:14", emoji: "🎗️", factor: 1,
     perk: (t) => ({ es: `+${HINTS[t - 1]} ${HINTS[t - 1] === 1 ? "pista" : "pistas"} en cada juego`, en: `+${HINTS[t - 1]} hint${HINTS[t - 1] === 1 ? "" : "s"} in every game` }),
-    goal: { es: "palabras dominadas", en: "words mastered", icon: "📚", need: [5, 12, 25, 45, 75, 120, 180, 260], have: masteredCount } },
+    goal: { es: "palabras dominadas", en: "words mastered", icon: "📚", need: [10, 25, 45, 70, 100, 135, 175, 220], have: masteredCount } },
   { id: "shoes", es: "Calzado de la Paz", en: "Shoes of Peace", verse: "Efesios 6:15", emoji: "👟", factor: 1.1,
     perk: (t) => ({ es: `Los juegos van ${Math.round((1 - SLOW[t - 1]) * 100)}% más lentos`, en: `Games run ${Math.round((1 - SLOW[t - 1]) * 100)}% slower` }),
-    goal: { es: "cosas tocadas en las aldeas", en: "things touched in villages", icon: "🏘️", need: [6, 14, 25, 40, 60, 85, 115, 150], have: touched } },
+    goal: { es: "caminos recorridos", en: "roads walked", icon: "🏃", need: [13, 14, 16, 19, 23, 27, 32, 37], have: () => S().route ?? 0 } },
   { id: "breastplate", es: "Coraza de Justicia", en: "Breastplate of Righteousness", verse: "Efesios 6:14", emoji: "🛡️", factor: 1.4,
     perk: (t) => ({ es: `+${LIVES[t - 1]} ${LIVES[t - 1] === 1 ? "vida" : "vidas"} en cada juego`, en: `+${LIVES[t - 1]} li${LIVES[t - 1] === 1 ? "fe" : "ves"} in every game` }),
-    goal: { es: "juegos con 3 estrellas", en: "games with 3 stars", icon: "⭐", need: [1, 2, 4, 6, 9, 13, 17, 22], have: () => count3(S().stars) } },
+    goal: { es: "juegos con 3 estrellas", en: "games with 3 stars", icon: "⭐", need: [2, 8, 10, 13, 16, 20, 25, 30], have: () => count3(S().stars, false) } },
   { id: "shield", es: "Escudo de la Fe", en: "Shield of Faith", verse: "Efesios 6:16", emoji: "🔰", factor: 1.5,
     perk: (t) => ({ es: `Perdona ${SHIELD[t - 1]} ${SHIELD[t - 1] === 1 ? "error" : "errores"} en cada juego`, en: `Forgives ${SHIELD[t - 1]} mistake${SHIELD[t - 1] === 1 ? "" : "s"} per game` }),
-    goal: { es: "misiones con 3 estrellas", en: "missions with 3 stars", icon: "🎯", need: [1, 3, 5, 8, 12, 17, 23, 30], have: () => count3(S().mstars) } },
+    goal: { es: "caminos con 3 estrellas", en: "roads with 3 stars", icon: "🌟", need: [3, 9, 12, 15, 18, 22, 27, 32], have: () => count3(S().stars, true) } },
   { id: "helmet", es: "Yelmo de la Salvación", en: "Helmet of Salvation", verse: "Efesios 6:17", emoji: "⛑️", factor: 1.6,
     perk: (t) => ({ es: `${REVIVE[t - 1]} ${REVIVE[t - 1] === 1 ? "segunda oportunidad" : "segundas oportunidades"} al caer`, en: `${REVIVE[t - 1]} second chance${REVIVE[t - 1] === 1 ? "" : "s"} when you fall` }),
-    goal: { es: "juegos jugados", en: "games played", icon: "🎮", need: [3, 8, 15, 25, 40, 60, 85, 120], have: () => sum(S().plays) } },
+    goal: { es: "juegos jugados", en: "games played", icon: "🎮", need: [30, 60, 70, 82, 98, 114, 134, 154], have: () => sum(S().plays) } },
   { id: "sword", es: "Espada del Espíritu", en: "Sword of the Spirit", verse: "Efesios 6:17", emoji: "⚔️", factor: 2,
     perk: (t) => ({ es: `×${COINS[t - 1].toFixed(2).replace(/0$/, "")} monedas${SWORD_HINTS[t - 1] ? ` y +${SWORD_HINTS[t - 1]} ${SWORD_HINTS[t - 1] === 1 ? "pista" : "pistas"}` : ""}`, en: `×${COINS[t - 1].toFixed(2).replace(/0$/, "")} coins${SWORD_HINTS[t - 1] ? ` and +${SWORD_HINTS[t - 1]} hint${SWORD_HINTS[t - 1] === 1 ? "" : "s"}` : ""}` }),
-    goal: { es: "estrellas ganadas", en: "stars earned", icon: "🌟", need: [3, 9, 18, 30, 48, 72, 100, 140], have: () => sum(S().stars) + sum(S().mstars) } },
+    goal: { es: "estrellas ganadas", en: "stars earned", icon: "✨", need: [60, 115, 135, 150, 168, 186, 204, 222], have: () => sum(S().stars) + sum(S().mstars) } },
 ];
 export const PIECE_BY_ID = Object.fromEntries(PIECES.map((p) => [p.id, p])) as Record<Gear, PieceDef>;
 

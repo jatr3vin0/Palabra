@@ -1,3 +1,4 @@
+import { surround } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -386,6 +387,11 @@ export function garden(c: GameCtx, radio = false) {
     label(g, "◆ " + floor + " / 3", 112, 167, 24);
     if (!(keys === 2 && floor === 3 && duel < 3)) label(g, "→ " + hops, 360, 167, 23);
     label(g, "◆ " + keys + " / 2", 597, 167, 24, "#ffda65");
+    surround(g, X(0), X(10), 60, Y(0), Y(120), 54, (x, y, k) => {
+      slab(g, x - 30, y - 29, 60, 59, "#234d40", 7);
+      slab(g, x - 29, y - 30, 58, 50, stone[(district + floor - 1) % 5], 9);
+      if (k % 3) oval(g, x - 11, y - 14, 13, 8, "#ffffff42");
+    }, 0.6);
     for (let n = 0; n < 121; n++) {
       const x = X(n),
         y = Y(n);

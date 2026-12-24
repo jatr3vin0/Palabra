@@ -1,3 +1,4 @@
+import { rows, stage } from "../stage";
 import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
 import { person, pilgrimLook, card, clamp, rr, shuffle, txt } from "../draw";
@@ -106,6 +107,7 @@ export const parejas: GameDef = mission({
           { w, pic: true },
         ]),
       );
+      rows.now = [172, 226 + Math.ceil(raw.length / 3) * 164];
       cards = raw.map((c, i) => ({
         ...c,
         seenBy: 0,
@@ -232,7 +234,7 @@ export const parejas: GameDef = mission({
         }
         ice -= dt;
         if (preview <= 0 && ice <= 0 && !first && flips && lock <= 0) {
-          rival += dt / (75 - 10 * rank);
+          rival += (dt * ctx.calm) / (75 - 10 * rank);
           if (rival >= 1) {
             ctx.hurt(360, 260);
             rival = 0.25;
@@ -278,9 +280,9 @@ export const parejas: GameDef = mission({
           txt(
             g,
             "✦ " + loot,
-            360,
-            816,
-            { size: 36, color: "#b7ffee" },
+            stage.wide ? 648 : 360,
+            stage.wide ? 197 : 816,
+            { size: stage.wide ? 24 : 36, color: "#b7ffee" },
           );
         g.fillStyle = "#07182f";
         rr(g, 34, 180, 643, 35, 12);
@@ -290,7 +292,7 @@ export const parejas: GameDef = mission({
         g.fillRect(188, 191, 296 * rival, 11);
         g.fillStyle = "#54e7bb";
         g.fillRect(188 + 296 * rival, 191, 296 * (1 - rival), 11);
-        txt(g, "◉ ×" + eyes, 580, 196, { size: 28, color: "#aaffff" });
+        txt(g, "◉ ×" + eyes, stage.wide ? 548 : 580, 196, { size: 28, color: "#aaffff" });
         if (sinking > 0) {
           g.fillStyle = "#ff482855";
           g.fillRect(0, 1000 - sinking * 420, 720, 420);
@@ -716,7 +718,7 @@ export const conecta: GameDef = mission({
         }
         surge -= dt;
         freeze -= dt;
-        if (tracing && freeze <= 0) night += dt / (50 + rank * 5);
+        if (tracing && freeze <= 0) night += (dt * ctx.calm) / (50 + rank * 5);
         if (night >= 1) {
           night = 0;
           ctx.hurt(360, 490);
@@ -1091,7 +1093,7 @@ export const deletrea: GameDef = mission({
         boost -= dt;
         if (wait <= 0 && boost <= 0 && filled > 0) {
           if (ctx.t - called >= 4)
-            stone += (dt * (guard > 0 ? 1.6 : 1)) / (17 + Math.max(0, word.length - 7) * 1.6 - rank * 2);
+            stone += (dt * ctx.calm * (guard > 0 ? 1.6 : 1)) / (17 + Math.max(0, word.length - 7) * 1.6 - rank * 2);
           if (stone >= 1) {
             ctx.hurt(runner, feet - 50);
             stone = 0;
@@ -1551,9 +1553,9 @@ export const bandejas: GameDef = mission({
         for (let j = 0; j < 3; j++)
           if (active >= 0) {
             if ((serving || ctx.t - asked >= 8) && freeze <= 0 && j === active && ctx.t - asked >= 4) {
-              age[j] += dt / (22 - rank * 3);
+              age[j] += (dt * ctx.calm) / (22 - rank * 3);
               if (age[j] > 1.1) age[j] = 0;
-              timer[j] -= (dt * (inspector ? 2 : hot ? 1.5 : 1)) / (27 - rank * 3);
+              timer[j] -= (dt * ctx.calm * (inspector ? 2 : hot ? 1.5 : 1)) / (27 - rank * 3);
               if (timer[j] <= 0) {
                 perfect = false;
                 chain = 0;

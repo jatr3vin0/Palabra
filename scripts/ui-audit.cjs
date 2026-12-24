@@ -4,6 +4,7 @@
  * (the elements speakable.ts marks with data-say) and checks that a voice clip exists for it.
  *
  *   node scripts/ui-audit.cjs            report + exit 1 if any (digit-free) text has no clip
+ *   node scripts/ui-audit.cjs --digits   also list the texts with digits in them
  *   node scripts/ui-audit.cjs --write    also add every text found to src/quest/data/ui-lines.json (then run `bun run voice`)
  *
  * Needs: playwright (npm i -D playwright), a built dist-quest (bash scripts/build-static.sh).
@@ -67,6 +68,7 @@ const known = fs.existsSync(jsonPath) ? JSON.parse(fs.readFileSync(jsonPath, "ut
   const dynamic = [...seen.keys()].filter((t) => digits.test(t));
   console.log(`${seen.size} visible texts · ${seen.size - missing.length - dynamic.length} with a clip · ${missing.length} WITHOUT a clip · ${dynamic.length} contain digits (not covered)`);
   for (const t of missing) console.log(`  ✗ [${seen.get(t)}] ${t}`);
+  if (process.argv.includes("--digits")) dynamic.forEach((t) => console.log(`  # ${t}`));
   if (WRITE) { const all = [...new Set([...known, ...[...seen.keys()].filter((t) => !digits.test(t) && !/^house$/.test(t))])].sort(); fs.writeFileSync(jsonPath, JSON.stringify(all, null, 1)); console.log(`wrote ${all.length} lines to src/quest/data/ui-lines.json — now run: bun run voice`); }
   process.exit(missing.length && !WRITE ? 1 : 0);
 })();

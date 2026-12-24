@@ -1,3 +1,4 @@
+import { across, more, stage } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -476,7 +477,7 @@ export function lagoon(c: GameCtx, radio = false) {
         a.x = -90;
       }
     }
-    retain(sparks, (a) => a.x >= 0 && a.x <= 720 && a.y > 170 && a.y <= 880);
+    retain(sparks, (a) => a.x >= stage.l && a.x <= stage.r && a.y > 170 && a.y <= 880);
     for (const a of pearls) {
       if (a.vy) a.y = Math.min(floor - 21, a.y + dt * a.vy);
       if (Math.hypot(a.x - hero.x, a.y - hero.y + 35) < 53) {
@@ -596,10 +597,10 @@ export function lagoon(c: GameCtx, radio = false) {
     g.scale(1, 0.65);
     oval(g, wind < 0 ? 604 : 116, 307, 72, 72, "#5c65b8");
     oval(g, wind < 0 ? 582 : 94, 286, 62, 62, "#191d51");
-    for (let i = 0; i < 70; i++)
+    for (let i = 0; i < more(70); i++)
       oval(
         g,
-        (i * 163 + 720 + ((wind * clock * 11) % 720)) % 720,
+        across(i * 163 + 720 + wind * clock * 11),
         198 + ((i * 71) % 650),
         (i % 3) + 1,
         (i % 3) + 1,

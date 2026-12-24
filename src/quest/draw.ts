@@ -2,6 +2,7 @@
  * Vector drawing kit — gradients, soft shadows, glossy cards, particles,
  * parallax scenery and a layered paper-doll pilgrim. No bitmaps, no fetches.
  */
+import { heroComing, paintHero, POSES, running, type HeroPose } from "./hero";
 import { heroStageOf } from "./herostage";
 import { drawPic, isPic } from "./pictos";
 import type { Word } from "./words";
@@ -412,7 +413,7 @@ function head(g: CanvasRenderingContext2D, L: Look, t: number): void {
  * `fall` 0..1 drops the burden. Armor tiers 1–8 (wood → glorious gold) show on boots, breastplate + pauldrons + bracers, belt,
  * helmet, shield and sword; a full set of tier 4+ adds a cape that grows from crimson to radiant gold.
  */
-export function person(g: CanvasRenderingContext2D, x: number, y: number, s: number, L: Look, t: number, o: { walk?: number; face?: number; fall?: number; glow?: boolean } = {}): void {
+export function person(g: CanvasRenderingContext2D, x: number, y: number, s: number, L: Look, t: number, o: { walk?: number; face?: number; fall?: number; glow?: boolean; pose?: HeroPose } = {}): void {
   const walk = o.walk ?? 0;
   const w = new Set(L.worn ?? []);
   const T = (k: string): number => L.tiers?.[k] ?? (w.has(k) ? 1 : 0);
@@ -420,7 +421,7 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
   const ALL = ["belt", "shoes", "breastplate", "shield", "helmet", "sword"];
   const setMin = ALL.every((k) => T(k) > 0) ? Math.min(...ALL.map(T)) : 0;
   const armored = w.size > 0;
-  const art = L.art ? heroSprite(L.art.n, L.art.who) : null;
+  const art = null as HTMLImageElement | null; // (whole painted figures per stage: replaced by hero.ts)
   const bob = -Math.abs(Math.sin(t * 11)) * 3 * walk + Math.sin(t * 2) * 0.9 * (1 - walk);
   const robe = L.robe, rd = shade(robe, -0.22), rl = shade(robe, 0.12);
   g.save();
@@ -435,6 +436,8 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
     g.fillStyle = gr; g.fillRect(-180, -260, 360, 320);
     if (setMin >= 8) for (let i = 0; i < 8; i++) { const a = t * 1.6 + i * 0.8, r = 40 + (i % 3) * 13; g.fillStyle = `rgba(255,248,190,${0.5 + 0.4 * Math.sin(t * 5 + i)})`; g.beginPath(); g.arc(Math.cos(a) * r, -80 + Math.sin(a * 1.3) * 70, 2.4 + (i % 2), 0, 6.283); g.fill(); }
   }
+  if (L.art && !o.fall && paintHero(g, o.pose ?? (walk > 0.15 ? running(t) : POSES.idle), { who: L.art.who, skin: L.skin, stage: L.rags ? 0 : 1, gear: L.tiers ?? {} }, t)) { g.restore(); return; }
+  if (L.art && !o.fall && heroComing()) { g.restore(); return; } // the painted hero (hero.ts); what follows is the drawn fallback
   g.translate(0, bob);
   // ---- cape (behind everything): appears with a full set from tier 4
   if (setMin >= 4 && !art) {

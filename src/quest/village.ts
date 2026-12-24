@@ -5,6 +5,7 @@
  */
 import { DH, DW, sfx, type Dir, type Pt, type Scene } from "./engine";
 import { FX, backdrop, card, clamp, emoji, lin, person, pilgrimLook, rng, txt } from "./draw";
+import { first, stage } from "./stage";
 import { S } from "./store";
 import type { Fx, VObj, Village } from "./villageData";
 
@@ -187,16 +188,25 @@ export class VillageScene implements Scene {
     txt(g, "Z z z", -s * 0.1 + Math.sin(this.t * 2) * 6, -s * 0.38 - ((this.t * 14) % 14), { size: 30, color: "rgba(255,255,255,.9)" });
   }
 
+  aside = 205; // the word card stands on the right
+  private cam = NaN;
+  /** Upright the whole village fits; sideways the view follows the pilgrim up and down. */
+  top(h: number): number {
+    if (h >= 1000) return (1000 - h) * 0.8;
+    const aim = clamp(this.py - h * 0.62, TOP - 150, 1030 - h);
+    return (this.cam = Number.isNaN(this.cam) ? aim : this.cam + (aim - this.cam) * 0.08);
+  }
   draw(g: CanvasRenderingContext2D): void {
     const v = this.v;
-    backdrop(g, DW, DH, v.pal, this.t);
-    g.fillStyle = lin(g, 0, TOP - 20, 0, DH, [[0, v.ground[0]], [1, v.ground[1]]]);
-    g.fillRect(0, TOP - 20, DW, DH);
-    g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(0, TOP - 22, DW, 4);
+    const L = stage.l, W = stage.r - L, H = stage.b - stage.t;
+    g.save(); g.translate(L, stage.t); backdrop(g, W, Math.max(H, 1000), v.pal, this.t); g.restore();
+    g.fillStyle = lin(g, 0, TOP - 20, 0, stage.b, [[0, v.ground[0]], [1, v.ground[1]]]);
+    g.fillRect(L, TOP - 20, W, stage.b);
+    g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(L, TOP - 22, W, 4);
     g.fillStyle = v.speck;
-    for (const s of this.specks) { g.globalAlpha = 0.35; g.beginPath(); g.ellipse(s.x, s.y, s.r * 1.6, s.r, 0, 0, 6.283); g.fill(); }
+    for (const p of this.specks) for (let x = first(720, p.x); x < stage.r; x += 720) { const s = { ...p, x }; g.globalAlpha = 0.35; g.beginPath(); g.ellipse(s.x, s.y, s.r * 1.6, s.r, 0, 0, 6.283); g.fill(); }
     g.globalAlpha = 1;
-    for (const d of this.deco) { g.globalAlpha = 0.45; emoji(g, d.e, d.x, d.y, d.s, false); }
+    for (const p of this.deco) for (let x = first(720, p.x); x < stage.r + 40; x += 720) { const d = { ...p, x }; g.globalAlpha = 0.45; emoji(g, d.e, d.x, d.y, d.s, false); }
     g.globalAlpha = 1;
     // mud first (it lies on the ground), then everything depth-sorted
     for (const [i, o] of v.objs.entries()) if (o.kind === "mud" || o.kind === "fog") this.drawObj(g, o, i);
@@ -216,9 +226,9 @@ export class VillageScene implements Scene {
     });
     th.sort((a, b) => a.y - b.y).forEach((o) => o.f());
     this.fx.draw(g);
-    const vg = g.createRadialGradient(DW / 2, DH / 2, 380, DW / 2, DH / 2, 780);
+    const vg = g.createRadialGradient(L + W / 2, stage.t + H / 2, Math.max(W, H) * 0.38, L + W / 2, stage.t + H / 2, Math.max(W, H) * 0.78);
     vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(10,10,30,.3)");
-    g.fillStyle = vg; g.fillRect(0, 0, DW, DH);
+    g.fillStyle = vg; g.fillRect(L, stage.t, W, H);
   }
   /** QA: the next untouched thing (a click point). */
   solve(): Pt | void {

@@ -443,8 +443,9 @@ export const burbujas: GameDef = mission({
         if (!charge) return;
         freeze -= dt;
         if (freeze <= 0) {
-          if (ceiling < 4 && Math.ceil(ceiling) !== Math.ceil(ceiling - dt)) ctx.sfx("tick");
-          ceiling -= dt;
+          const less = dt * ctx.calm;
+          if (ceiling < 4 && Math.ceil(ceiling) !== Math.ceil(ceiling - less)) ctx.sfx("tick");
+          ceiling -= less;
         }
         if (ceiling <= 0) {
           ceiling = tower ? Math.max(5, 13 - stage) : 17 - rank * 2;

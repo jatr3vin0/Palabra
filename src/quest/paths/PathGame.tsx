@@ -1,16 +1,27 @@
-import { useEffect, useRef, useState } from "react";
-import { DH, DW, type Dir, type Engine, type Result, type Scene } from "../engine";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { Dir, Engine, Result, Scene } from "../engine";
 import { STATIONS } from "../stations";
+import { Pic } from "../PicView";
+import { Guards } from "../Guards";
 import { notifyUserGesture, stopSpeaking } from "~/lib/voice";
-import { linkPath, loadPaths, type Link } from "./link";
+import { hush, linkPath, loadPaths, type Link } from "./link";
 import type { PathRun, PathState } from "./road.gen.mjs";
 
 /** Keyboard, gamepad and on-screen buttons already meet in the engine: this empty scene hands them to the path every frame. */
 class PadScene implements Scene {
   constructor(private e: Engine, private run: PathRun) {}
+  private walking = false;
   update(): void {
-    const { input } = this.run, h = (d: Dir) => this.e.held(d);
-    input.setLeft(h("left")); input.setRight(h("right")); input.setJump(h("up") || this.e.keys.has(" ") || this.pulse > 0); input.setDown(h("down") || this.e.keys.has("Enter"));
+    const { input } = this.run, h = (d: Dir) => this.e.held(d), st = this.run.state();
+    const jump = h("up") || this.e.keys.has(" ") || this.pulse > 0;
+    if (st.steer && !st.portal) {
+      // Path 1 walks while a direction is held; the keyboard and a gamepad steer the same way as the thumb pad.
+      const kb = this.e.keys.size > 0 || !this.e.dpadHeld.size, side = kb ? Number(h("right")) - Number(h("left")) : 0;
+      if (side) { this.run.steer(side); this.walking = true; } else if (this.walking) { this.run.steer(null); this.walking = false; }
+      if (!side && kb && jump) this.run.steer(0);
+      input.setLeft(false); input.setRight(false);
+    } else { input.setLeft(h("left")); input.setRight(h("right")); }
+    input.setJump(jump); input.setDown(h("down") || this.e.keys.has("Enter"));
     if (this.pulse > 0) this.pulse--;
   }
   private pulse = 0;
@@ -18,95 +29,176 @@ class PadScene implements Scene {
   draw(): void {}
 }
 
-export function PathGame({ k, eng, scale, onDone, onExit, onFail }: { k: number; eng: React.RefObject<Engine | null>; scale: number; onDone: (r: Result) => void; onExit: () => void; onFail: () => void }) {
-  const cv = useRef<HTMLCanvasElement>(null), run = useRef<PathRun | null>(null), size = useRef(scale);
+const glass = "border-2 border-cyan-100/70 bg-[#0b1747]/65 text-white shadow-[0_0_18px_rgba(80,220,255,.35)] backdrop-blur-[3px]";
+const Coin = ({ px }: { px: number }) => (
+  <span aria-hidden className="inline-block rounded-full align-[-0.12em]" style={{ width: px, height: px, background: "radial-gradient(circle at 34% 30%,#fff6c9 0 14%,#ffd54a 32%,#f3a51c 72%,#b96a08)", boxShadow: "inset 0 0 0 2px #ffe89a, 0 1px 3px #0007" }} />
+);
+/** A thick arrow that never depends on the phone's emoji font. */
+const Arrow = ({ turn, px }: { turn: number; px: number }) => (
+  <svg width={px} height={px} viewBox="0 0 48 48" style={{ transform: `rotate(${turn}deg)` }}><path d="M24 6 42 26H31v16H17V26H6z" fill="currentColor" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" /></svg>
+);
+
+/**
+ * A path fills the WHOLE screen, upright and sideways (docs/DESIGN-PATHS.md, "Full frame"). The scene is drawn edge to edge; hearts,
+ * the spoken instruction and the thumb buttons float over it. The button that does the job lights up, so nobody has to read a button's name.
+ */
+export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: React.RefObject<Engine | null>; onDone: (r: Result) => void; onExit: () => void; onFail: () => void }) {
+  const chipBox = useRef<HTMLButtonElement>(null);
+  const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), run = useRef<PathRun | null>(null);
   const [st, setSt] = useState<PathState | null>(null);
   const [paused, setPaused] = useState(false);
+  const [size, setSize] = useState({ w: 393, h: 750 });
+  const pics = useRef<Record<string, string>>({});
   const cb = useRef({ onDone, onExit, onFail });
   cb.current = { onDone, onExit, onFail };
-  size.current = scale;
-  const fit = () => {
-    const c = cv.current;
-    if (!c) return;
-    const q = size.current * Math.min(2, window.devicePixelRatio || 1), w = Math.round(DW * q), h = Math.round(DH * q);
-    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-    run.current?.setScale(size.current);
+  const fit = useRef(() => {});
+  fit.current = () => {
+    const c = cv.current, r = root.current;
+    if (!c || !r) return;
+    const w = Math.max(200, r.clientWidth), h = Math.max(200, r.clientHeight), q = Math.min(2, window.devicePixelRatio || 1);
+    if (c.width !== Math.round(w * q) || c.height !== Math.round(h * q)) { c.width = Math.round(w * q); c.height = Math.round(h * q); }
+    setSize((o) => (o.w === w && o.h === h ? o : { w, h }));
+    run.current?.frame(w, h);
   };
-  useEffect(fit, [scale]);
+  useEffect(() => {
+    fit.current();
+    const ro = new ResizeObserver(() => fit.current());
+    ro.observe(root.current!);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     let dead = false, timer = 0, end = 0, link: Link | null = null;
     const slow = window.setTimeout(() => { if (!run.current && !dead) { dead = true; cb.current.onFail(); } }, 25000);
     loadPaths().then((m) => {
-      if (dead || !cv.current || !eng.current) return;
+      if (dead || !cv.current || !root.current || !eng.current) return;
       const l = (link = linkPath(k, m.pathWords(k), () => cb.current.onExit()));
-      const g = m.createRoadGame(cv.current, l.config, (r) => {
+      pics.current = l.pics;
+      const g = m.createRoadGame(cv.current, { ...l.config, view: { w: root.current.clientWidth, h: root.current.clientHeight } }, (r) => {
         setSt(g.state());
         end = window.setTimeout(() => { if (!dead) cb.current.onDone(l.result(r)); }, r.win ? 900 : 700); // let the last sound and picture land
       });
       run.current = g;
-      fit();
+      g.setScale(1);
+      fit.current();
       eng.current.setScene(new PadScene(eng.current, g));
       g.start();
       if (document.hidden) { g.pause(); setPaused(true); }
-      const poll = () => setSt((o) => { const n = g.state(); return o && (Object.keys(n) as (keyof PathState)[]).every((x) => o[x] === n[x]) ? o : n; });
+      const poll = () => setSt((o) => { const { heroX: x, heroY: y, heroK: k, ...rest } = g.state(), n = rest as PathState;
+        const c = chipBox.current?.getBoundingClientRect(), v = chipBox.current?.closest("[data-path]")?.getBoundingClientRect();
+        if (c && v) chipBox.current!.style.opacity = x + 34 * k > c.left - v.left && x - 34 * k < c.right - v.left && y > c.top - v.top && y - 112 * k < c.bottom - v.top ? ".3" : ""; // the hero is never lost behind the words
+        return o && (Object.keys(n) as (keyof PathState)[]).every((x) => o[x] === n[x]) ? o : n; });
       poll();
-      timer = window.setInterval(poll, 120);
-      (window as unknown as { __path: unknown }).__path = { run: g, link };
+      timer = window.setInterval(poll, 100);
+      (window as unknown as { __path: unknown }).__path = { run: g, link, win: () => { const own = l.config.host.nextWords(99); for (const w of own) l.config.host.report(w.id, true, false); cb.current.onDone(l.result({ win: true, stars: 3, coins: 60, shards: 3, deaths: 0, seconds: 90, wordsHeard: own.map((w) => w.es) })); } }; // QA: finish the road through the real result code
     }).catch((e) => { console.error("path", e); if (!dead) { dead = true; cb.current.onFail(); } });
-    const hide = () => { if (document.hidden && run.current) { run.current.pause(); stopSpeaking(); setPaused(true); } };
+    const hide = () => { if (document.hidden && run.current) { run.current.pause(); hush(); stopSpeaking(); setPaused(true); } };
     document.addEventListener("visibilitychange", hide);
     return () => {
       dead = true;
       window.clearTimeout(slow); window.clearTimeout(end); window.clearInterval(timer);
       document.removeEventListener("visibilitychange", hide);
       run.current?.destroy(); run.current = null;
+      hush();
       eng.current?.dpadHeld.clear();
     };
   }, [k]);
+
   const from = STATIONS[k], to = STATIONS[Math.min(k + 1, STATIONS.length - 1)];
+  const wide = size.w > size.h, share = (n: number) => `${(n / Math.max(1, st?.tasks ?? 1)) * 100}%`;
+  // Thumb-sized: a fifth of the phone's width each, all of the ground under the hero's feet.
+  const u = wide ? Math.max(76, Math.min(104, size.h * 0.29)) : Math.max(72, Math.min(112, (size.w - 34) * 0.235)), tall = wide ? u : Math.min(u * 1.24, size.h * 0.155);
+  const lit = (p: string) => !!st && st.press.split(" ").includes(p), hold = lit("hold");
+  const playing = !!st && !st.portal && !st.cards && !st.busy && !paused, pads = !!st && !st.cards && !paused; // the buttons stay in place through a change of scene, and a thumb that is held down keeps holding
+  const act = pads && st.portal ? "✋" : st?.grip || "✋";
+
   const press = (d: Dir) => { notifyUserGesture(); eng.current?.dpadHeld.add(d); }, release = (d: Dir) => { eng.current?.dpadHeld.delete(d); };
-  const pad = (d: Dir, label: string, name: string, look: string) => (
-    <button aria-label={name} className={`pointer-events-auto flex h-[112px] w-[112px] select-none flex-col items-center justify-center rounded-[34px] border-2 font-black leading-none backdrop-blur-[2px] transition active:scale-95 ${look}`}
-      onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); press(d); }} onPointerUp={() => release(d)} onPointerCancel={() => release(d)} onLostPointerCapture={() => release(d)}>{label}</button>
+  const button = (d: Dir, name: string, look: string, on: boolean, wideBy: number, face: ReactNode) => (
+    <button aria-label={name} className={`pal-pad pointer-events-auto flex touch-none select-none items-center justify-center rounded-[28px] border-2 leading-none transition-transform active:scale-95 ${look} ${on ? "pal-lit" : ""}`} style={{ width: u * wideBy, height: tall, fontSize: u * 0.46 }}
+      onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); press(d); }} onPointerUp={() => release(d)} onPointerCancel={() => release(d)} onLostPointerCapture={() => release(d)} onContextMenu={(e) => e.preventDefault()}>{face}</button>
   );
-  const glass = "border-cyan-200/70 bg-[#0b1747]/60 text-[50px] text-white shadow-[0_0_22px_rgba(80,220,255,.35)]";
-  const share = (n: number) => `${(n / Math.max(1, st?.tasks ?? 1)) * 100}%`;
+  /** One pad under the left thumb: slide from side to side without lifting it. Path 1 has a middle: straight on. */
+  const zones = st?.steer && !st.portal ? 3 : 2;
+  const [zone, setZone] = useState<number | null>(null);
+  const slide = (e: React.PointerEvent<HTMLDivElement>, down: boolean) => {
+    if (!down && zone === null) return;
+    const r = e.currentTarget.getBoundingClientRect(), z = Math.max(0, Math.min(zones - 1, Math.floor(((e.clientX - r.left) / r.width) * zones)));
+    if (z === zone && !down) return;
+    setZone(z);
+    if (zones === 3) run.current?.steer(z - 1);
+    else { release(z ? "left" : "right"); press(z ? "right" : "left"); }
+  };
+  const lift = () => { setZone(null); release("left"); release("right"); run.current?.steer(null); };
+  const gate = !!st?.portal;
+  useEffect(() => { if (zone !== null) lift(); }, [pads, gate]); // a portal and the word cards start with a fresh touch
+  const cell = (i: number, name: string, on: boolean, face: ReactNode) => (
+    <div key={i} aria-label={name} role="img" className={`flex h-full flex-1 items-center justify-center ${zone === i ? "bg-cyan-300/45" : ""} ${on ? "pal-lit" : ""} ${i ? "border-l-2 border-cyan-100/35" : ""}`}>{face}</div>
+  );
+  const word = st?.word ?? "", line = st?.line ?? "", chip = playing && (word || line);
+  const small = `pointer-events-auto flex h-[46px] min-w-[46px] shrink-0 items-center justify-center rounded-2xl px-2 text-[22px] font-black leading-none active:scale-95 ${glass}`;
+  const again = () => { notifyUserGesture(); run.current?.again(); };
+
   return (
-    <div className="pointer-events-auto absolute inset-0 overflow-hidden bg-gradient-to-b from-[#0a1240] to-[#050820]">
-      <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none" }} className="absolute inset-0" />
-      <div className="absolute left-3 right-3 top-3 flex items-center gap-3">
-        <button aria-label="Salir" className="pointer-events-auto h-[54px] w-[54px] rounded-2xl border-2 border-cyan-200/60 bg-[#0b1747]/70 text-[28px] font-black text-white active:scale-95" onClick={onExit}>✕</button>
-        <div className="flex text-[27px]">{st && Array.from({ length: Math.max(st.maxLives, st.lives) }).map((_, i) => <span key={i} className={i < st.lives ? "drop-shadow-[0_0_8px_rgba(255,80,120,.8)]" : "opacity-25 grayscale"}>❤️</span>)}</div>
-        <div className="flex-1" />
-        <div className="rounded-full border-2 border-amber-200/60 bg-[#0b1747]/70 px-4 py-1 text-[26px] font-extrabold tabular-nums text-amber-200">🪙 {st?.coins ?? 0}</div>
-      </div>
+    <div ref={root} data-path={k + 1} className="pointer-events-auto absolute inset-0 overflow-hidden bg-[#070a2c]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
+      <style>{`.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0,inset 0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 5px #fff8,0 0 34px 6px #ffe27aaa,inset 0 0 22px #fff7;filter:brightness(1.35)}}@media (prefers-reduced-motion:reduce){.pal-lit{animation:none;box-shadow:0 0 0 4px #fff}}`}</style>
+      <canvas ref={cv} className="absolute inset-0 block h-full w-full" style={{ touchAction: "none" }} />
+
       {/* the stretch as a line of light: from one stop to the next, a diamond for every portal */}
-      <div className="pointer-events-none absolute left-4 right-4 top-[74px] flex h-[34px] items-center gap-3">
-        <span className="text-[28px] leading-none">{from.icon}</span>
-        <div className="relative h-[12px] flex-1 rounded-full bg-white/15">
-          <div className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-amber-300 shadow-[0_0_14px_rgba(90,230,255,.9)] transition-all duration-500" style={{ width: share(st?.task ?? 0) }} />
-          {st?.portals.map((n) => <div key={n} className={`absolute top-1/2 h-[24px] w-[24px] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[5px] border-2 ${st.task >= n && !st.portal || st.task > n ? "border-white bg-amber-300 shadow-[0_0_14px_rgba(255,200,80,.95)]" : "border-cyan-200/80 bg-[#0a1240]"}`} style={{ left: share(n) }} />)}
+      <div className="pointer-events-none absolute left-3 right-3 top-[6px] flex h-[16px] items-center gap-2">
+        <span className="text-[15px] leading-none">{from.icon}</span>
+        <div className="relative h-[7px] flex-1 rounded-full bg-[#0a1240]/60 ring-1 ring-white/30">
+          <div className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-amber-300 shadow-[0_0_10px_rgba(90,230,255,.9)] transition-all duration-500" style={{ width: share(st?.task ?? 0) }} />
+          {st?.portals.map((n) => <div key={n} className={`absolute top-1/2 h-[12px] w-[12px] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[3px] border-2 ${(st.task >= n && !st.portal) || st.task > n ? "border-white bg-amber-300" : "border-cyan-200 bg-[#0a1240]"}`} style={{ left: share(n) }} />)}
         </div>
-        <span className="text-[28px] leading-none">{to.icon}</span>
+        <span className="text-[15px] leading-none">{to.icon}</span>
       </div>
-      {st && !st.row && !st.portal && !st.cards && !paused && (
-        <>
-          <div className="pointer-events-none absolute bottom-4 left-3 flex gap-3">{pad("left", "◀", "Izquierda", glass)}{pad("right", "▶", "Derecha", glass)}</div>
-          <div className="pointer-events-none absolute bottom-4 right-3 flex gap-3">
-            {pad("down", "✦", "Acción", "border-amber-100/90 bg-amber-400/75 text-[56px] text-[#2a1650] shadow-[0_0_22px_rgba(255,190,60,.55)]")}
-            {pad("up", "▲", "Saltar", "border-emerald-100/90 bg-emerald-400/70 text-[50px] text-[#06281f] shadow-[0_0_22px_rgba(90,255,180,.5)]")}
+      <div className="pointer-events-none absolute left-2 right-2 top-[26px] flex items-center gap-2">
+        <button aria-label="Salir" className={small} onClick={onExit}>✕</button>
+        <div data-lives={st?.lives} className={`flex h-[46px] shrink-0 items-center gap-[1px] rounded-2xl px-2 text-[20px] ${glass}`}>{st && (Math.max(st.maxLives, st.lives) <= 3 ? Array.from({ length: Math.max(st.maxLives, st.lives) }).map((_, i) => <span key={i} className={i < st.lives ? "" : "opacity-30 grayscale"}>❤️</span>) : <span className="font-black">❤️ {st.lives}</span>)}</div>
+        {st && <Guards shield={st.shield} revive={st.revive} className={`h-[46px] text-[20px] rounded-2xl px-1.5 ${glass}`} />}
+        <div className="flex-1" />
+        {playing && st.secret && <button aria-label={st.inside ? "Regresar" : "Sala secreta"} className={`${small} ${st.inside ? "" : "pal-lit"} !border-amber-200 text-[24px]`} onClick={() => { notifyUserGesture(); run.current?.secret(); }}>{st.inside ? "↩" : "🗝️"}</button>}
+        {playing && st.hints > 0 && <button aria-label="Pista" className={`${small} gap-1`} onClick={() => { notifyUserGesture(); run.current?.hint(); }}>💡{st.hints}</button>}
+        <div className={`flex h-[46px] shrink-0 items-center gap-1.5 rounded-2xl px-3 text-[21px] font-extrabold tabular-nums !text-amber-200 ${glass}`}><Coin px={20} />{st?.coins ?? 0}</div>
+      </div>
+
+      {/* what to do now: always spoken; a tap says it again */}
+      {chip && (
+        <button ref={chipBox} aria-label="Escuchar otra vez" onClick={again} data-coach={`${word}|${line}`}
+          className={`pointer-events-auto absolute flex items-center gap-2.5 rounded-[22px] px-3 py-1.5 text-left transition-opacity duration-150 active:scale-[.98] ${glass}`} style={wide ? { top: 78, left: 8, maxWidth: size.w * 0.44 } : { top: 80, left: 8, right: 8 }}>
+          <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-cyan-400/90 text-[20px] text-[#07204a]">🔊</span>
+          {word && st.known && pics.current[word] && <span className="shrink-0 text-[34px] leading-none"><Pic e={pics.current[word]} px={42} /></span>}
+          <span className="min-w-0 flex-1 leading-[1.12]">
+            {word && <span className="block font-black" style={{ fontSize: Math.min(27, 300 / word.length) }}>{word}</span>}
+            {line && <span className={`block font-bold ${word ? "text-[17px] text-cyan-100" : "text-[20px]"}`}>{line}</span>}
+          </span>
+        </button>
+      )}
+
+      {pads && (
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex items-end justify-between transition-opacity duration-200" style={{ opacity: st.busy ? 0.55 : 1, padding: wide ? "0 14px 12px" : "0 8px 14px" }}>
+          <div className={`pal-pad pointer-events-auto flex touch-none select-none overflow-hidden rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}
+            onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); slide(e, true); }} onPointerMove={(e) => slide(e, false)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}>
+            {cell(0, "Izquierda", lit("left") || !!st.waiting, <Arrow turn={-90} px={u * 0.46} />)}
+            {zones === 3 && cell(1, "Adelante", !lit("left") && !lit("right"), <span style={{ fontSize: u * 0.42 }}>👣</span>)}
+            {cell(zones - 1, "Derecha", lit("right") || !!st.waiting, <Arrow turn={90} px={u * 0.46} />)}
           </div>
-        </>
+          {!st.portal && (
+            <div className="flex" style={{ gap: wide ? 12 : 8 }}>
+              {button("down", "Acción", "border-amber-50 bg-amber-400/85 shadow-[0_0_18px_rgba(255,190,60,.55)]", lit("down") || hold, 1, <span className="relative">{act}{hold && <span className="absolute -inset-3 animate-spin rounded-full border-4 border-white/30 border-t-white" />}</span>)}
+              {button("up", "Saltar", "border-emerald-50 bg-emerald-400/85 text-[#06281f] shadow-[0_0_18px_rgba(90,255,180,.5)]", lit("up"), 1.08, <Arrow turn={0} px={u * 0.54} />)}
+            </div>
+          )}
+        </div>
       )}
       {!st && (
         <div className="absolute inset-0 flex items-center justify-center" role="status" aria-label="Cargando">
-          <div className="absolute h-[250px] w-[250px] animate-spin rounded-full border-[8px] border-cyan-300/20 border-t-cyan-300 shadow-[0_0_60px_rgba(80,220,255,.45)]" />
-          <div className="text-[120px]">{to.icon}</div>
+          <div className="absolute h-[150px] w-[150px] animate-spin rounded-full border-[6px] border-cyan-300/20 border-t-cyan-300 shadow-[0_0_40px_rgba(80,220,255,.45)]" />
+          <div className="text-[70px]">{to.icon}</div>
         </div>
       )}
       {paused && (
         <button aria-label="Seguir" className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-[#050820]/70" onClick={() => { notifyUserGesture(); setPaused(false); run.current?.resume(); }}>
-          <span className="flex h-[210px] w-[210px] items-center justify-center rounded-full border-4 border-cyan-200 bg-cyan-400/30 pl-3 text-[100px] text-white shadow-[0_0_70px_rgba(80,220,255,.7)]">▶</span>
+          <span className="flex h-[130px] w-[130px] items-center justify-center rounded-full border-4 border-cyan-200 bg-cyan-400/30 text-white shadow-[0_0_50px_rgba(80,220,255,.7)]"><svg width="64" height="64" viewBox="0 0 48 48"><path d="M14 8 40 24 14 40z" fill="currentColor" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" /></svg></span>
         </button>
       )}
     </div>

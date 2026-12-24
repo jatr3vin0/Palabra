@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [three mining bearings]
+import { across, more, stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -19,8 +20,9 @@ export const meteoros: GameDef = {
   },
   make: (c) => guided(c, "meteoros", () => orbit(c, true)),
 };
-const W = 720,
-  H = 560,
+/** The field is as wide as the screen: rocks and ship fly out at the real edge of the glass and come back on the other side. */
+const wide = () => stage.r - stage.l;
+const H = 560,
   top = 208,
   pi = Math.PI;
 type Body = Pt & { vx: number; vy: number };
@@ -28,10 +30,10 @@ type Rock = Body & { family?: Round; beamed?: boolean; size: number; phase: numb
 type Bolt = Body & { life: number; hostile: boolean; wrapped: boolean };
 const wrap = (x: number, w: number) => x - w * Math.floor(x / w);
 const gap = (x: number, w: number) => wrap(x + w / 2, w) - w / 2;
-const near = (a: Pt, b: Pt) => Math.hypot(gap(b.x - a.x, W), gap(b.y - a.y, H));
+const near = (a: Pt, b: Pt) => Math.hypot(gap(b.x - a.x, wide()), gap(b.y - a.y, H));
 const radius = (r: Rock) => [19, 35, 57][r.size];
 function move(a: Body, dt: number) {
-  a.x = wrap(a.x + a.vx * dt, W);
+  a.x = across(a.x + a.vx * dt);
   a.y = wrap(a.y + a.vy * dt, H);
 }
 function text(g: G, t: string, x: number, y: number, size = 26, col = "#fff7ce") {
@@ -103,7 +105,7 @@ export function orbit(c: GameCtx, radio = false) {
     sy = p.y;
     for (const r of rocks)
       if (near(r, p) < 260) {
-        const a = Math.atan2(gap(r.y - p.y, H), gap(r.x - p.x, W));
+        const a = Math.atan2(gap(r.y - p.y, H), gap(r.x - p.x, wide()));
         r.vx = 112 * Math.cos(a);
         r.vy = 112 * Math.sin(a);
       }
@@ -248,7 +250,7 @@ export function orbit(c: GameCtx, radio = false) {
       const beacon = rocks.find((r) => r.family && r.family === active);
       restart();
       if (beacon) {
-        ship.x = wrap(beacon.x + 96, W);
+        ship.x = across(beacon.x + 96);
         ship.y = beacon.y;
         immune = 1.8;
       } else if (call) {
@@ -293,7 +295,7 @@ export function orbit(c: GameCtx, radio = false) {
       const dx = side * Math.cos(a),
         dy = side * Math.sin(a);
       rocks.push({
-        x: wrap(r.x + dx * 29, W),
+        x: across(r.x + dx * 29),
         y: wrap(r.y + dy * 29, H),
         vx: r.vx * 0.68 + dx * 93,
         vy: r.vy * 0.68 + dy * 93,
@@ -359,7 +361,7 @@ export function orbit(c: GameCtx, radio = false) {
       tow.y = 118;
     }
     for (const r of rocks)
-      if (r.family && (r.x + r.vx * dt < 0 || r.x + r.vx * dt >= W || r.y + r.vy * dt < 0 || r.y + r.vy * dt >= H))
+      if (r.family && (r.x + r.vx * dt < stage.l || r.x + r.vx * dt >= stage.r || r.y + r.vy * dt < 0 || r.y + r.vy * dt >= H))
         r.beamed = true;
     salvage(dt);
     if (dead) return;
@@ -368,7 +370,7 @@ export function orbit(c: GameCtx, radio = false) {
     if (gravity > 0) {
       gravity = Math.max(0, gravity - dt);
       for (const r of rocks) {
-        const a = Math.atan2(gap(sy - r.y, H), gap(sx - r.x, W));
+        const a = Math.atan2(gap(sy - r.y, H), gap(sx - r.x, wide()));
         r.vx += dt * 160 * Math.cos(a);
         r.vy += dt * 160 * Math.sin(a);
         const speed = Math.max(1, Math.hypot(r.vx, r.vy) / 185);
@@ -394,7 +396,7 @@ export function orbit(c: GameCtx, radio = false) {
       move(r, dt);
       if (zone === 4 && r.size === 0) {
         const a = t * 2 + r.phase;
-        r.x = wrap(r.x + dt * 48 * Math.sin(a), W);
+        r.x = across(r.x + dt * 48 * Math.sin(a));
         r.y = wrap(r.y + dt * 48 * Math.cos(a), H);
       }
       if (near(ship, r) < radius(r) + 12) hurt();
@@ -408,7 +410,7 @@ export function orbit(c: GameCtx, radio = false) {
       if (active) {
         if (raids % 2 === 1) {
           loose = false;
-          tow = { x: -80, y: 118, vx: 32, vy: 14, ttl: 9, word: active.options[(wave + raids) % 2] };
+          tow = { x: stage.l - 80, y: 118, vx: 32, vy: 14, ttl: 9, word: active.options[(wave + raids) % 2] };
         }
       }
     }
@@ -496,7 +498,7 @@ export function orbit(c: GameCtx, radio = false) {
       turn = angle,
       threat = false;
     for (const r of rocks) {
-      const dx = gap(r.x - ship.x, W),
+      const dx = gap(r.x - ship.x, wide()),
         dy = gap(r.y - ship.y, H),
         dist = Math.hypot(dx, dy),
         lead = dist / 531;
@@ -541,9 +543,9 @@ export function orbit(c: GameCtx, radio = false) {
     g.save();
     g.translate(0, top);
     g.beginPath();
-    g.rect(0, 0, W, H);
+    g.rect(0, 0, 720, H);
     g.clip();
-    for (let i = 0; i < 76; i++) oval(g, (i * 149) % 719, (i * 321 + t * 4) % H, 2, 2, "#a3ceff88");
+    for (let i = 0; i < more(76); i++) oval(g, across(i * 149), (i * 321 + t * 4) % H, 2, 2, "#a3ceff88");
     if (gravity > 0) {
       oval(g, sx, sy, 82, 82, "#0a0a1c");
       for (let j = 0; j < 6; j++) {
@@ -556,9 +558,9 @@ export function orbit(c: GameCtx, radio = false) {
       const rad = radius(r);
       for (let k = -1; k <= 1; k++)
         for (let j = -1; j <= 1; j++) {
-          const x = r.x + k * W,
+          const x = r.x + k * wide(),
             y = r.y + j * H;
-          if (x < -rad || x > W + rad || y < -rad || y > H + rad) continue;
+          if (x < stage.l - rad || x > stage.r + rad || y < -rad || y > H + rad) continue;
           g.save();
           g.translate(x, y);
           g.rotate(t * 0.5 + r.phase);

@@ -1,0 +1,10 @@
+// does each armor piece really change each of the 55 games? same game, naked vs one full set (tier 8)
+const {chromium}=require("playwright");(async()=>{const b=await chromium.launch();const ids=[];const out={};
+const work=async(i,n)=>{const p=await b.newPage({viewport:{width:393,height:750}});await p.goto("http://127.0.0.1:8150/");await p.waitForFunction(()=>window.__quest);
+const r=await p.evaluate(async([i,n])=>{const q=__quest,s=q.save();s.gender='boy';s.muted=true;s.told=Object.fromEntries(q.games.map(g=>[g,9]));q.closeAll();for(let k=0;k<4;k++)q.learn(k);const R={};const w=ms=>new Promise(r=>setTimeout(r,ms));
+ for(const id of q.games.filter((_,j)=>j%n===i)){const got=[];for(const t of [0,8]){s.stage=t?2:0;s.gear=t?Object.fromEntries(['belt','shoes','breastplate','shield','helmet','sword'].map(g=>[g,t])):{};q.closeAll();if(id==='aventura')q.pickLevel(0,0);else q.play(id,undefined,undefined,1);let c=null;for(let z=0;z<60;z++){await w(25);c=q.session();if(c&&c.def.id===id&&c.scene)break;c=null}
+  if(!c){got.push(null);continue}let reads=0;const v=c.speed;Object.defineProperty(c,'speed',{configurable:true,get(){reads++;return v},set(){}});const cv=c.calm;Object.defineProperty(c,'calm',{configurable:true,get(){reads++;return cv}});const hd=c.held;c.held=d=>d==='left'&&c.__h||hd.call(c,d);for(let f=0;f<900&&!reads&&!c.over;f++)try{c.__h=f%40<4;delete document.body.dataset.palHelp;if(f%30===15)q.solve();c.t+=1/30;c.scene.update?.(1/30)}catch(e){}
+  got.push({lives:c.lives,hints:c.hintsLeft,shield:c.shield,revive:c.revive,speed:v,reads})}R[id]=got}return R},[i,n]);Object.assign(out,r);await p.close()};
+await Promise.all([0,1,2,3].map(i=>work(i,4)));await b.close();
+const L=Object.entries(out);console.log('games',L.length);for(const k of ['lives','hints','shield','revive']){const bad=L.filter(([,g])=>!g[0]||!g[1]||!(g[1][k]>(g[0][k]??0)));console.log(k,'no change in',bad.length,bad.slice(0,12).map(x=>x[0]).join(' '))}
+const sl=L.filter(([,g])=>g[1]&&!g[1].reads);console.log('shoes (speed) never read in',sl.length,sl.map(x=>x[0]).join(' '))})()

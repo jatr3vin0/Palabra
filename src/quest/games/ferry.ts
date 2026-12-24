@@ -1,3 +1,4 @@
+import { first, stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -371,11 +372,11 @@ export function ferry(c: GameCtx, radio = false) {
       g.fillStyle = !lanes[r] ? grass : wet ? (r % 2 ? water : "#126888") : r % 2 ? "#394056" : "#30394d";
       g.fillRect(0, y - 34, 720, 68);
       if (!lanes[r]) {
-        for (let x = 0; x < 720; x += 60) line(g, x, y + 18, x + 6, y + 8, "#6bba77", 5);
+        for (let x = first(60); x < stage.r; x += 60) line(g, x, y + 18, x + 6, y + 8, "#6bba77", 5);
         continue;
       }
       const { v, gap, phase, cycle, half: h } = lane(r, t);
-      if (!wet) for (let x = 0; x < 720; x += 80) line(g, x, y - 31, x + 38, y - 31, "#ffedab99", 3);
+      if (!wet) for (let x = first(80); x < stage.r; x += 80) line(g, x, y - 31, x + 38, y - 31, "#ffedab99", 3);
       for (let i = -3; i <= 3; i++) {
         const x = phase + gap * i;
         if (wet) {

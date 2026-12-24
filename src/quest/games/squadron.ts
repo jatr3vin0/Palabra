@@ -1,4 +1,5 @@
 // CONTRACT fixed: [ola, nodriza, láser] swappable: [three descending reactor cells]
+import { across, stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -665,7 +666,7 @@ export function mission(c: GameCtx, radio = false) {
           }
         }
     }
-    retain(shots, (s) => s.y > 165 && s.y < 1050 && s.x > -20 && s.x < 740);
+    retain(shots, (s) => s.y > 165 && s.y < 1050 && s.x > stage.l - 20 && s.x < stage.r + 20);
     retain(units, (u) => u.hp > 0);
     if (!units.length && transition <= 0) {
       if (boss()) {
@@ -716,7 +717,7 @@ export function mission(c: GameCtx, radio = false) {
     g.drawImage(sky, 0, shift);
     g.drawImage(sky, 0, shift - 1100);
     for (let i = 0; i < 64; i++) {
-      const X = (i * 337) % 720,
+      const X = across(i * 337),
         Y = (i * 211 + t * (42 + (i % 5) * 26)) % 1000;
       line(g, X, Y, X, Y + 3 + (i % 6), "#caf4ff99", 1.7);
     }
@@ -849,7 +850,7 @@ export function mission(c: GameCtx, radio = false) {
       label(g, rd.target.en, 440, 551, 26, "white", 280);
     }
     slab(g, 14, 176, 692, 51, "#100d2bea", 18);
-    label(g, boss() ? "NODRIZA" : "OLA " + wave + " / " + waves, 110, 202, 25, "#9df6fc");
+    label(g, boss() ? "🛸" : "🌊 " + wave + " / " + waves, 110, 202, 25, "#9df6fc");
     label(
       g,
       challenge()

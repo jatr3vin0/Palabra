@@ -1,3 +1,4 @@
+import { across, first, stage } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -34,7 +35,8 @@ type Flyer = {
 };
 type Egg = { x: number; y: number; vx: number; vy: number; age: number; gone: boolean; order?: number };
 type Ledge = { x: number; y: number; w: number; phase: number; home: number; end?: number; wood?: boolean };
-const gap = (a: number, b: number) => ((a - b + 1080) % 720) - 360;
+/** Shortest way round: the sky is as wide as the screen and joins at its two edges. */
+const gap = (a: number, b: number) => { const w = stage.r - stage.l; return ((((a - b + w / 2) % w) + w) % w) - w / 2; };
 function wing(g: G, p: Flyer, ally: boolean) {
   g.save();
   g.translate(p.x, p.y);
@@ -301,7 +303,7 @@ export function roost(c: GameCtx, radio = false) {
   function slide(p: Flyer | Egg, dt: number) {
     const Y = p.y;
     p.vy = Math.min(620, p.vy + dt * 752);
-    p.x = (p.x + dt * p.vx + 720) % 720;
+    p.x = across(p.x + dt * p.vx);
     p.y += p.vy * dt;
     if (p.y < 351) {
       p.y = 351;
@@ -488,7 +490,7 @@ export function roost(c: GameCtx, radio = false) {
         egg.vx = gap(hero.x, egg.x) * 7;
         egg.vy = clamp((hero.y - egg.y) * 6, -510, 510);
         egg.y += egg.vy * dt;
-        egg.x = (egg.x + egg.vx * dt + 720) % 720;
+        egg.x = across(egg.x + egg.vx * dt);
       } else slide(egg, dt);
       if (egg.y > 838) {
         egg.y = 838;
@@ -538,9 +540,9 @@ export function roost(c: GameCtx, radio = false) {
   }
   function wrappedWing(g: G, p: Flyer, ally: boolean) {
     wing(g, p, ally);
-    if (p.x < 68 || p.x > 652) {
+    if (p.x < stage.l + 68 || p.x > stage.r - 68) {
       g.save();
-      g.translate(p.x < 68 ? 720 : -720, 0);
+      g.translate(p.x < stage.l + 68 ? stage.r - stage.l : stage.l - stage.r, 0);
       wing(g, p, ally);
       g.restore();
     }
@@ -555,14 +557,14 @@ export function roost(c: GameCtx, radio = false) {
     oval(g, 478 - zone * 65, 535, 129, 129, "#ffda91");
     if (zone >= 3) oval(g, 478 - zone * 65 + 29, 510, 116, 116, "#332147");
     if (zone >= 2)
-      for (let i = 0; i < 14; i++) slab(g, ((i * 67 + time * 113) % 780) - 58, 297 + i * 17, 53, 3, "#ffffff52", 2);
+      for (let i = 0; i < 14; i++) slab(g, stage.l + ((i * 67 + time * 113) % (stage.r - stage.l + 60)) - 58, 297 + i * 17, 53, 3, "#ffffff52", 2);
     for (let j = 0; j < 3; j++) {
       g.fillStyle = ["#b05a74", "#743967", "#482951"][j];
       g.beginPath();
-      g.moveTo(0, 970);
-      for (let i = 0; i <= 720; i += 24)
+      g.moveTo(stage.l, 970);
+      for (let i = stage.l; i <= stage.r + 24; i += 24)
         g.lineTo(i, 620 + 78 * j + Math.cos(i / 83 + j * 4) * 65 + Math.sin(i / 38 + j * 7) * 29);
-      g.lineTo(720, 980);
+      g.lineTo(stage.r + 24, 980);
       g.fill();
     }
     for (const b of ledges) {
@@ -574,8 +576,8 @@ export function roost(c: GameCtx, radio = false) {
       for (let j = 24; j < b.w - 12; j += 27) oval(g, X + j, b.y + 21, 4, 4, "#dc8374");
     }
     slab(g, 0, 878, 720, 124, "#51244a", 0);
-    for (let j = 0; j < 40; j++) {
-      const X = j * 19,
+    for (let j = 0; j < 40 + Math.ceil((stage.r - stage.l - 720) / 19); j++) {
+      const X = first(19) + j * 19,
         Y = 882 + Math.sin(time * 4 + j) * 6;
       oval(g, X, Y, 20, 12, "#ff6942");
       oval(g, X, Y, 10, 5, "#ffd06e");

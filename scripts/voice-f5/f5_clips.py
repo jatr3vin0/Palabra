@@ -21,6 +21,7 @@ ap.add_argument("--max-chars", type=int, default=140, help="longer lines use F5'
 ap.add_argument("--nfe", type=int, default=32, help="F5 default; quality over speed — do not lower"); ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--ref", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "ref_alex.wav"))
 ap.add_argument("--ref-text", default="Buenos días. ¿Cómo te llamas? Me llamo Ana y tengo siete años. El camino es largo, pero Dios es bueno.")
+ap.add_argument("--pool", default="", help="full manifest used to compare lone words (when --manifest is a small batch)")
 ap.add_argument("--state", default="", help="f5-state.json: lines already verified with F5 are skipped")
 ap.add_argument("--device", default="cpu", help="cpu | cuda (a GPU, e.g. Colab T4: ~1–2 s per clip)")
 ap.add_argument("--skip-fallback", action="store_true", help="do not retry lines already recorded as fallback")
@@ -78,6 +79,7 @@ def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled wi
     t = speak(t)
     for k, v in PRON.items(): t = re.sub(r"\b" + k + r"\b", v, t)
     t = re.sub(r"\b([Qq])u([eéiíEÉ])", lambda m: ("K" if m.group(1) == "Q" else "k") + m.group(2), t)   # F5 says "Qué" as "cu-é": spell it "ké" (voice input only)
+    t = re.sub(r"(^|[.!?¡¿…:]\s*)Ll", r"\1Y", t)   # a line that begins with "Ll" came out as "L" ("Leva" for "Lleva", 45 of 57 failures of the 2,067 batch): spelled "Y" for the voice only
     return re.sub(r"ll", "y", t) if len(t.split()) == 1 else t
 def fold(s):  # sounds-alike folding for the check only (Latin-American Spanish: b/v, s/z/c, ll/y, silent h, qu/c/k are homophones, Whisper cannot tell them apart)
     s = norm(s).replace("ll", "y").replace("qu", "k").replace("h", "")
@@ -160,7 +162,8 @@ def lone_word(text, dest, alex_s, neighbours):
     return ok, (1.0 if ok else 0.5), best[1], tries
 
 man = json.load(open(a.manifest))["clips"]; voices = a.voices.split(",")
-LONE_POOL = sorted({t for d in man.values() for t in d if " " not in t and t.isalpha()})
+_pool = json.load(open(a.pool))["clips"] if a.pool else man  # a small batch still needs the whole vocabulary to compare a lone word with
+LONE_POOL = sorted({t for d in _pool.values() for t in d if " " not in t and t.isalpha()})
 jobs = sorted([(v, t, f) for v in voices for t, f in man.get(v, {}).items()], key=lambda j: (len(j[1]), j[2]))  # short lines (the vocabulary) first
 if a.only:  # test mode: arbitrary texts; the length prior is <orig>/x/<index>.mp3
     keep = json.loads(a.only); jobs = [("narrator", t, "x/%d.mp3" % i) for i, t in enumerate(keep)]
@@ -185,7 +188,7 @@ if a.audit:
     print("audit done", flush=True); sys.exit(0)
 for idx, (v, text, f) in enumerate(jobs):
     if f in done: continue
-    orig = os.path.join(a.orig, f); alex = dur(orig) if os.path.exists(orig) else max(0.6, 0.075 * len(text))
+    orig = os.path.join(a.orig, f); alex = dur(orig) if os.path.exists(orig) else max(0.6, 0.19 + 0.064 * len(text))
     outp = os.path.join(a.out, f); os.makedirs(os.path.dirname(outp), exist_ok=True)
     tm = {"f5": 0.0, "post": 0.0, "asr": 0.0}
     def render(txt, alex_s, dest, long_line):
