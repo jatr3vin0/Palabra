@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Bandejas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Paused after Bandejas, the last finished game (47 of 55). Eight games remain. The final all-game rerun is pending. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -337,3 +337,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Dive for paired relics before darkness closes in, using each recovered pair to flash the sonar across the next patch of seabed.
 - Early taps now commit immediately and show the queued flip. A pair reveals nearby cards, rows, columns, diagonals or distant corners across five depths. Moved streaks off the board. Paused air loss during listening and kept the selected face visible in mist.
 - Matched two pairs by sight on 1/5/10. Contracts 70/70. WebKit quick pairs and phone 10/10 each. Reviewed 40 captures, including buenas noches on two intact lines.
+
+### Bandejas · complete
+
+- Plays 1/5/10. Matching a visible order can cost a heart because nothing shows who called. My first tap moved the goods away without a clear result. Identical shoppers, freshness labels and equipment prices make it hard to follow a delivery.
+- Hook. Work a two-belt market rush, catching parcels for the calling shopper and launching a trolley that chains deliveries for tips.
+- Highlighted the calling shopper and kept three parcels visible. Taps or drags dispatch the selected parcel. A trolley bundles extra units and correct goods route home even after an off-center drop. Five market routes vary belt motion. The final inspection rewards a clean run.
+- Replayed 1/5/10 and separated trolley and belt positions after seeing a duplicate. Three 70/70 contracts and WebKit phone 10/10. Reviewed 40 captures. The initial tap test repeated the first parcel because it lost the speech hook. It now follows successive calls and requires at least two deliveries. Three consecutive WebKit tap runs passed 10/10 each.

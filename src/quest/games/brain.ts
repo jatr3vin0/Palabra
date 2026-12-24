@@ -1365,6 +1365,15 @@ export const bandejas: GameDef = mission({
       active = 0,
       asked = 0;
     const level = Number((ctx as { level?: number }).level);
+    const market = Math.floor((level - 1) / 2);
+    const awning = ["#c84a37", "#00898e", "#7462be", "#23764c", "#ad3660"][market];
+    const coats = ["#ffbc42", "#89f2ff", "#fa97cd"];
+    let dragX = 0,
+      dragY = 0;
+    let originX = 0,
+      originY = 0,
+      cart = 0,
+      misfire = 0;
     let speed = 1,
       counter = 0,
       blocked = -1,
@@ -1390,20 +1399,22 @@ export const bandejas: GameDef = mission({
       x = [0, 0, 0],
       y = [0, 0, 0],
       age = [0, 0, 0];
-    let serving = false;
+    let serving = false,
+      cursorMoved = false;
     let nextTray = -1,
       dropAt = -1;
     function request(i: number) {
       serving = false;
       nextTray = dropAt = -1;
       active = i;
+      cursorMoved = false;
       asked = ctx.t;
       if (i < 0) {
         ctx.setPrompt({ say: "", sub: "✓" });
         return;
       }
       const w = wave.options[i];
-      ctx.setPrompt({ say: w.es, sub: "♫" });
+      ctx.setPrompt({ say: w.es, es: w.es });
       ctx.say(w.es);
     }
     function deal() {
@@ -1450,20 +1461,26 @@ export const bandejas: GameDef = mission({
     function serve(i: number) {
       const j = held;
       held = -1;
-      if (j < 0 || i < 0 || i > 2 || !qty[i] || !qty[j]) return;
+      if (j < 0 || active < 0 || ctx.over) return;
+      // The parcel is the vocabulary choice. A near miss on the counter
+      // steers a correct parcel home without turning it into a wrong word.
+      i = active;
+      if (j === active && qty[j] > 1) conveyor = j;
       if (i === blocked) {
         blocked = -1;
         ctx.fx.burst(360, 380, "#ffb142", 26);
         ctx.sfx("pop");
-        return;
       }
-      if (i !== j || j !== active) {
+      if (j !== active) {
         perfect = false;
         conveyor = -1;
         chain = 0;
         timer[i] = 1;
         ctx.answer(false, 120 + i * 240, 355, wave.options[active]);
         arm = 0.5;
+        dragX = dragY = 0;
+        misfire = 0.5;
+        ctx.fx.burst(x[j], y[j], "#ff583a", 42);
         return;
       }
       if (age[j] > 1) {
@@ -1476,6 +1493,10 @@ export const bandejas: GameDef = mission({
       }
       age[j] = 0;
       served = i;
+      originX = dragX || x[j];
+      originY = dragY || y[j];
+      dragX = dragY = 0;
+      cart = 1;
       arm = 0.76 / speed;
       receipt = (timer[i] > 0.5 ? 3 : 1) * (hot > 0 ? 2 : 1) * (chain >= 4 ? 2 : 1);
       timer[i] = 1;
@@ -1491,7 +1512,7 @@ export const bandejas: GameDef = mission({
         if (inspector && perfect && !qty.some(Boolean)) {
           ctx.extraCoins += 5;
           ctx.fx.confetti(720);
-          ctx.fx.popup(360, 515, "¡perfecto! +5", "#ffdc57");
+          ctx.sfx("win");
         }
         ctx.answer(true, 120 + i * 240, 385, wave.options[i]);
         const waiting = [0, 1, 2].filter((k) => qty[k] > 0);
@@ -1502,6 +1523,8 @@ export const bandejas: GameDef = mission({
     }
     return {
       update(dt) {
+        misfire = Math.max(0, misfire - dt);
+        cart = Math.max(0, cart - (dt * speed) / 0.76);
         if (arm > 0) {
           if ((arm -= dt) <= 0) {
             served = -1;
@@ -1529,7 +1552,7 @@ export const bandejas: GameDef = mission({
         hot = elapsed % 35 > 20 ? 1 : 0;
         freeze -= dt;
         for (let j = 0; j < 3; j++)
-          if (qty[j]) {
+          if (active >= 0) {
             if (serving && freeze <= 0 && j === active && ctx.t - asked >= 4) {
               age[j] += dt / (22 - rank * 3);
               if (age[j] > 1.1) age[j] = 0;
@@ -1543,14 +1566,24 @@ export const bandejas: GameDef = mission({
                 break;
               }
             }
-            if (j !== held && (freeze <= 0 || !y[j])) {
+            if (j !== held && freeze <= 0 && ctx.t - asked >= 4) {
               const k = order[j];
+              const u = elapsed * (1 + market * 0.08);
+              const moving = ctx.t - asked > 4 && freeze <= 0;
+              const sway =
+                market === 1
+                  ? Math.cos(u)
+                  : market === 2
+                    ? Math.sin(u * 2)
+                    : market === 3
+                      ? Math.sin(u) * Math.cos(u)
+                      : market === 4
+                        ? Math.sin(u + day) * Math.cos(0.7 * u)
+                        : Math.sin(u);
               x[j] =
                 k === 1
-                  ? 360 - 223 * Math.sin(elapsed * 0.65 + level)
-                  : k === 0
-                    ? 175 + 77 * Math.sin(elapsed)
-                    : 545 + 77 * Math.sin(elapsed);
+                  ? 360 - (moving ? 218 * (market === 4 ? sway : Math.sin(0.65 * u + level)) : 0)
+                  : (k === 0 ? 175 : 545) + (moving ? 76 * sway : 0);
               y[j] = k === 1 ? 820 : 606;
             }
           }
@@ -1558,57 +1591,46 @@ export const bandejas: GameDef = mission({
       draw(g) {
         scenery(g, ctx.t);
         for (let i = 0; i < 12; i++) {
-          g.fillStyle = i % 2 ? "#fff4d7" : "#d44a36";
+          g.fillStyle = i % 2 ? "#fff4d7" : awning;
           g.fillRect(i * 60, 188, 60, 61);
         }
-        txt(
-          g,
-          (inspector ? "inspección" : hot ? "¡hora pico! ×2" : freeze > 0 ? "hielo" : "mercado") +
-            "   " +
-            cash +
-            "   " +
-            (cash >= 36 ? "★★★" : cash >= 20 ? "★★" : "★") +
-            "   ×" +
-            chain,
-          360,
-          219,
-          { size: 24, color: "#fff", stroke: "#452231", sw: 6 },
-        );
+        txt(g, (inspector ? "♛" : hot ? "✦×2" : freeze > 0 ? "❄" : "◆") + " " + cash + "   ×" + chain, 360, 220, {
+          size: 31,
+          color: "#fff",
+          stroke: "#24172a",
+          sw: 7,
+        });
         for (let i = 0; i < 3; i++) {
           const X = 120 + i * 240;
           if (qty[i]) {
-            if (held >= 0 && cursor === i) txt(g, "▼", X, 251, { size: 26, color: "#ffc740" });
-            person(g, X, 490, 0.86, suit, ctx.t, { walk: 0 });
-            card(g, X - 105, 260, 210, 125, { fill: "#fff", fill2: "#ffddae", r: 20 });
-            const orderWord = wave.options[i];
-            if (ctx.level === 1) {
-              if (orderWord.emoji) ctx.item(g, orderWord, "w2p", X, 306, 76);
-              else txt(g, "🔊", X, 306, { size: 48 });
-            } else ctx.item(g, orderWord, "p2w", X, 310, 82, {box: 156});
-            txt(g, "×" + qty[i], X, 363, { size: 22, color: "#503321" });
+            const live = i === active;
+            const lift = live ? Math.abs(Math.sin(ctx.t * 5)) * 13 : 0;
+            person(g, X, 497 - lift, 0.86 + i * 0.045, suit, ctx.t, { walk: live ? 1 : 0 });
+            g.fillStyle = coats[i];
+            rr(g, X - 24, 437 - lift, 48, 26, 8);
+            g.fill();
+            card(g, X - 100, 260, 200, 123, {
+              fill: live ? "#fffdd6" : "#304963",
+              fill2: live ? "#ffbb49" : "#10223e",
+              r: 24,
+              glow: live ? "#fff5a2" : undefined,
+            });
+            if (live) {
+              txt(g, "🔊", X, 303, { size: 54 });
+              txt(g, "×" + qty[i], X, 357, { size: 29, color: "#432932" });
+              for (let n = 0; n < 2; n++) txt(g, "⌃", X + 62, 361 - n * 27 - lift, { size: 32, color: "#774522" });
+            } else txt(g, "•••", X, 320, { size: 39, color: coats[i] });
             g.fillStyle = timer[i] < 0.3 ? "#ff4f55" : "#21ce98";
             g.fillRect(X - 95, 385, 190 * timer[i], 9);
           }
           if (served === i) txt(g, "+" + receipt, X, 414, { size: 42, color: "#ffdb62", stroke: "#34163d", sw: 6 });
         }
-        if (offer >= 0 && blocked < 0) {
-          card(g, 256, 412, 208, 76, { fill: "#154c54", fill2: "#14303f", r: 16 });
-          txt(g, bargain ? "cinco +5" : "tres → cinco", 360, 450, { size: 25, color: "#ffe46b" });
-        }
-        if (held >= 0 && qty[held] > 1) {
-          txt(g, "↖ izquierda", 118, 460, { size: 27, color: "#fff", stroke: "#1c3341", sw: 6 });
-          txt(g, "derecha ↗", 600, 460, { size: 27, color: "#fff", stroke: "#1c3341", sw: 6 });
-        }
-        if (blocked >= 0) {
-          card(g, 265, 319, 190, 130, { fill: "#8e533b", fill2: "#532735", r: 15 });
-          txt(g, "¡quita!", 360, 385, { size: 26, color: "#fff" });
-        }
-        txt(g, "$" + counter + "   " + (speed === 1 ? "brazo · 15" : "rápido") + "        hielo · 9", 360, 953, {
-          size: 25,
-          color: "#fff",
-          stroke: "#152541",
-          sw: 6,
-        });
+        if (offer >= 0 && blocked < 0)
+          txt(g, bargain ? "✦5" : "✦3→5", 440, 464, { size: 24, color: "#ffec84", stroke: "#291d3c", sw: 5 });
+        if (blocked >= 0) txt(g, "⛓", 430, 463, { size: 37, color: "#fff" });
+        txt(g, speed === 1 ? "↟ 15" : "↟↟", 98, 960, { size: 30, color: counter >= 15 ? "#ffff83" : "#a9b9d3" });
+        txt(g, "❄ 9", 624, 960, { size: 30, color: counter >= 9 ? "#83ffff" : "#a9b9d3" });
+        if (!chain) txt(g, "◆ " + counter, 360, 955, { size: 32, color: "#fff" });
         for (let i = 0; i < 2; i++) {
           card(g, 8, 510 + i * 215, 704, 190, { fill: "#384965", fill2: "#101825", r: 28 });
           for (let j = 0; j < 10; j++) {
@@ -1617,31 +1639,63 @@ export const bandejas: GameDef = mission({
           }
         }
         for (let j = 0; j < 3; j++)
-          if (qty[j]) {
-            if ((held < 0 && order[j] === cursor) || held === j)
+          if (active >= 0 && held !== j) {
+            if (order[j] === cursor && held < 0 && cursorMoved)
               txt(g, "▼", x[j], y[j] - 92, { size: 29, color: "#ffe64e", stroke: "#2d2641", sw: 4 });
             const w = wave.options[j];
             card(g, x[j] - 87, y[j] - 79, 174, 158, { fill: "#fff", fill2: age[j] > 1 ? "#ff6758" : "#fac884", r: 22 });
             ctx.item(g, w, w.emoji ? "w2p" : "w2e", x[j], y[j] - 12, 84, { hl: ctx.hintOn && j === active ? 1 : 0 });
-            txt(g, age[j] > 1 ? "podrido" : age[j] > 0.6 ? "maduro" : "fresco", x[j], y[j] + 56, {
-              size: 19,
-              color: "#351c2b",
-            });
+            g.fillStyle = age[j] > 0.6 ? "#fb5536" : awning;
+            rr(g, x[j] - 57, y[j] + 52, 114 * Math.max(0.02, 1 - age[j]), 9, 4);
+            g.fill();
           }
+        if (held >= 0 || (served >= 0 && cart > 0)) {
+          const j = held >= 0 ? held : served;
+          const t = 1 - cart;
+          const a = held >= 0 ? dragX || x[j] : originX + (120 + j * 240 - originX) * t;
+          const b =
+            held >= 0 ? dragY || y[j] : Math.max(291, originY + (416 - originY) * t - 98 * Math.sin(t * Math.PI));
+          if (held >= 0) {
+            g.strokeStyle = "#ffea9c";
+            g.lineWidth = 6;
+            g.beginPath();
+            g.moveTo(a, b);
+            g.lineTo(120 + 240 * active, 390);
+            g.stroke();
+          }
+          card(g, a - 61, b - 60, 122, 112, { fill: "#fff", fill2: "#ffbd58", r: 20 });
+          const w = wave.options[j];
+          ctx.item(g, w, w.emoji ? "w2p" : "w2e", a, b - 8, 74);
+          for (const u of [-34, 34]) {
+            g.fillStyle = "#151e40";
+            g.beginPath();
+            g.arc(a + u, b + 56, 15, 0, 6.29);
+            g.fill();
+          }
+        }
+        if (misfire > 0) {
+          g.fillStyle = "#e8433844";
+          g.fillRect(0, 510, 720, 400);
+        }
       },
       down(p) {
+        if (active < 0) return;
         if (arm > 0) {
-          nextTray = qty.findIndex((n, j) => n && Math.abs(x[j] - p.x) < 92 && Math.abs(y[j] - p.y) < 84);
+          if (conveyor >= 0) {
+            ctx.sfx("tick");
+            return;
+          }
+          nextTray = qty.findIndex((_, j) => Math.abs(x[j] - p.x) < 92 && Math.abs(y[j] - p.y) < 84);
           dropAt = -1;
           ctx.sfx("tick");
           return;
         }
         if (p.y >= 914) {
-          if (p.x < 360 && counter >= 15 && speed === 1) {
+          if (p.x < 192 && counter >= 15 && speed === 1) {
             speed = 1.35;
             counter -= 15;
             ctx.sfx("good");
-          } else if (p.x >= 360 && counter >= 9) {
+          } else if (p.x >= 524 && counter >= 9) {
             freeze = 8;
             counter -= 9;
             ctx.sfx("good");
@@ -1664,7 +1718,7 @@ export const bandejas: GameDef = mission({
           return;
         }
         for (let i = 0; i < 3; i++)
-          if (qty[i] && Math.abs(x[i] - p.x) < 92 && Math.abs(y[i] - p.y) < 84) {
+          if (Math.abs(x[i] - p.x) < 92 && Math.abs(y[i] - p.y) < 84) {
             held = i;
             serving = true;
             ctx.sfx("flip");
@@ -1673,36 +1727,38 @@ export const bandejas: GameDef = mission({
       },
       move(p) {
         if (held >= 0) {
-          x[held] = p.x;
-          y[held] = p.y;
+          dragX = clamp(p.x, 65, 655);
+          dragY = clamp(p.y, 290, 888);
         }
       },
-      up(p) {
+      up() {
         if (nextTray >= 0) {
-          dropAt = p.y < 505 ? Math.floor(p.x / 240) : -1;
+          dropAt = active;
           return;
         }
-        if (p.y < 505) {
-          const lane = Math.floor(p.x / 240);
-          if (held === lane && lane !== 1 && p.y >= 405 && qty[lane] > 1) conveyor = lane;
-          serve(lane);
-        } else held = -1;
+        if (held >= 0) serve(active);
+        dragX = dragY = 0;
       },
       act() {
         if (active < 0) return;
         if (arm > 0) {
+          if (conveyor >= 0) {
+            ctx.sfx("tick");
+            return;
+          }
           if (nextTray >= 0) dropAt = cursor;
-          else if (qty[order.indexOf(cursor)]) nextTray = order.indexOf(cursor);
+          else nextTray = order.indexOf(cursor);
           ctx.sfx("tick");
           return;
         }
         serving = true;
         if (held < 0) {
           const j = order.indexOf(cursor);
-          if (qty[j]) held = j;
+          held = j;
         } else serve(cursor);
       },
       dir(d) {
+        cursorMoved = true;
         if (d === "left" || d === "right") cursor = (cursor + (d === "left" ? 2 : 1)) % 3;
       },
       dbg: () => ({ arm, held, order, qty, cursor, active, age: ctx.t - asked }),

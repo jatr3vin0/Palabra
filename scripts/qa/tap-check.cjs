@@ -63,6 +63,18 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                     }
                     return voice.apply(this, arguments);
                   };
+                  // One market wave announces several parcels. The coach replaces
+                  // say during setup. Follow subsequent calls as phone-check does.
+                  if(id==="bandejas"){
+                    let dispatch=n.say;
+                    Object.defineProperty(n,"say",{configurable:true,get(){return dispatch;},set(fn){
+                      dispatch=function(line){
+                        const parcel=W.cards?.find(w=>w.es===line);
+                        if(parcel)W.t=parcel.id;
+                        return fn.apply(this,arguments);
+                      };
+                    }});
+                  }
                   n.round = function () {
                     const z = r.apply(this, arguments);
                     W.cards = z.options;
@@ -75,7 +87,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                   };
                   n.answer = function (ok) {
                     W.ans.push(ok);
-                    if(ok && id==="conecta")W.t=null; if (ok) W.index++;
+                    if(ok && (id==="conecta"||id==="bandejas"))W.t=null; if (ok) W.index++;
                     return a.apply(this, arguments);
                   };
                   n.item = function (g, w, m, x, y) {
@@ -151,13 +163,14 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
               await p.waitForTimeout(110);
             }
           }
-          for (let k = 0; id !== "parejas" && id !== "deletrea" && k < (id === "simon" ? 10 : 5); k++) {
+          for (let k = 0; id !== "parejas" && id !== "deletrea" && k < (id === "simon" ? 10 : id==="bandejas"?7:5); k++) {
             const o = await p.evaluate((id) => {
               // A Simón round contains several spoken answers. Follow speech in order,
               // never the private solution or the round's original target after each tap.
               if (id === "simon" && __quest.session().scene.dbg().phase !== "echo") return null;
               // Drive the next two pieces home using the visible down button.
               if ((id === "bloques" || id === "columnas" || id === "pildoras" || id === "gemas") && W.index > 0) return {x:353,y:619};
+              if(id==="bandejas" && __quest.session().scene.dbg().arm>0)return null;
               const z = W.pos[id === "simon" ? W.sequence[W.index] : W.t];
               return z &&
                 performance.now() - z.at < 300 &&
@@ -180,8 +193,9 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           const w = a.filter((x) => !x).length;
           if (
             w ||
-            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja", "conecta", "buscaminas", "burbujas", "bloques", "columnas", "pildoras", "gemas", "deletrea", "parejas"].includes(id) && !a.length) ||
+            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja", "conecta", "buscaminas", "burbujas", "bloques", "columnas", "pildoras", "gemas", "deletrea", "parejas", "bandejas"].includes(id) && !a.length) ||
             ((id === "bloques" || id === "columnas" || id === "pildoras" || id === "gemas") && a.length < 2) ||
+            (id === "bandejas" && a.length < 2) ||
             (id === "burbujas" && a.length < 2) || // load, shoot twice from the cannon, then load again
             (id === "simon" && a.length < 3)
           )
