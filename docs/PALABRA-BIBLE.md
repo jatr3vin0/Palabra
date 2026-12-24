@@ -346,4 +346,10 @@ Results: game-contract 1,565 of 1,567 over 55 games × 10 levels; phone-check 69
 - Lesson: `listening.ts` stops a scene at every new word until a touch. A moving target can stop somewhere unhittable. Games in `flowing` only wait for the first touch of the run.
 - Checks: contract 1567/1567, voice 9,850/9,850. Not checked on a real iPhone.
 
+**2026-12-24, later: all 55 rebuilt (branch `play-fixes`):**
+- The owner played Honda ("It was good!") and the last seven followed: Ladrillos (fire ball at Doubting Castle), Flipper (dragon pinball), Ahorcado (friend on balloons over a crocodile), Adivina (crack the vault before the giant comes), Crucigrama (climb out of the volcano on a letter wheel), Simón (drum duel with an ogre), Frases (sentence train). Details in `docs/GAMES-PROGRESS.md` on `play-fixes`.
+- Final regression on all 55: contract 1564/1567 (three level 10 losses by the test player), phone 109/110 and the one miss fixed (Comecocos ghosts sleep until a beginner's first answer), new words 550/550, careless play 0 wins in 220 runs, voice 9,850/9,850.
+- The owner's phone link has all 55 (round 14). Not yet played by the owner: the last seven. Not checked on a real iPhone. Not merged to `master`.
+- Lessons: play with real touches as well as the bots, which missed an ignored first touch, a word starting off screen and swipes catching a neighbouring letter. If F5 keeps blurring a long line, join a verified opening to the verified short line and run the same check.
+
 **El Camino, checked at `road-game` `3f29e5b6`:** paths 3 and 5 teach inside the game world and a wrong side costs a heart. The other 38 still use flashcards. Path 5's end screen shows "La Huida" (fixed text in the shell), menus still mix in English. Work stopped; waiting for the owner on how to go on.
