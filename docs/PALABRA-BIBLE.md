@@ -24,10 +24,15 @@ Core promises, in the owner's words:
 **Process**
 - **Never merge to `master` without the owner's approval** (their play-test is the merge gate). Work on `palabra-rebuild`; also push `fix/game-layout-and-build`. **Do not open a PR unless asked.**
 - Push with: `git -c push.negotiate=true push -q origin HEAD:fix/game-layout-and-build HEAD:palabra-rebuild` (`gh` auth is invalid).
-- Commit trailers: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` and `Claude-Session: https://claude.ai/code/session_01TM6oKw4WtAoL2NS8TQqigk`. **No model identifiers in repo files.**
+- Commit trailers: the `Co-Authored-By` line given by the session, and `Claude-Session: https://claude.ai/code/session_01TM6oKw4WtAoL2NS8TQqigk`. **No model identifiers in repo files.**
 - The Stop hook "N unpushed commits and no remote branch" is a **false positive** (shallow clone). Verify with `git ls-remote origin fix/game-layout-and-build palabra-rebuild | cut -c1-8` vs `git rev-parse --short=8 HEAD`. The hook "uncommitted changes" is real: commit + push.
 - Temp files go in the scratchpad: `/tmp/claude-0/s/231072096503/scratchpad/`.
 - The cloud sandbox restarts every ~40–60 min and kills background jobs; scratch files in `/tmp` have survived so far.
+
+**How to design (owner, 2026-12-24)**
+- Work like the best modern game developer: games must feel **very modern and futuristic**.
+- Before building anything: (1) list what could go wrong, (2) think of 3–5 different ways, (3) pick the best and say why. Then build.
+- Audit every suggestion or prompt for mistakes before sending it to the owner.
 
 **Security / privacy**
 - Never put the owner's email or personal details in any external request.
@@ -351,5 +356,11 @@ Results: game-contract 1,565 of 1,567 over 55 games × 10 levels; phone-check 69
 - Final regression on all 55: contract 1564/1567 (three level 10 losses by the test player), phone 109/110 and the one miss fixed (Comecocos ghosts sleep until a beginner's first answer), new words 550/550, careless play 0 wins in 220 runs, voice 9,850/9,850.
 - The owner's phone link has all 55 (round 14). Not yet played by the owner: the last seven. Not checked on a real iPhone. Not merged to `master`.
 - Lessons: play with real touches as well as the bots, which missed an ignored first touch, a word starting off screen and swipes catching a neighbouring letter. If F5 keeps blurring a long line, join a verified opening to the verified short line and run the same check.
+
+**The paths are connected (2026-12-24, trial on paths 1, 3 and 20).** Design and rules: `docs/DESIGN-PATHS.md` on branch `path-link`. App side: branch `path-link` (from `play-fixes`). Path side: branch `path-doors` (from `road-game`). Engine words appear in **light portals** (3–4 per path). The other 37 stretches keep the platformer run until the owner has played and approved these three. Then: open the rest in `LIVE_PATHS`, test all 40, look at each one. Paths 5 and 18 run out of hearts after four wrong answers, and 17 and 25 need a closer look at their stops.
+
+Checked on 2026-12-24 (simulated phone and laptop, Chromium; **no real iPhone or Safari test**): the three paths play start to finish with right and wrong answers; all their words reach the engine under the right id; a missed portal word comes back two portals later; losing, quitting, background pause, slow and missing connection, keyboard; all 40 paths pass their own tests; all 55 games end correctly through the shared ending. Voice 9,891 of 9,891 (`path-link`). "¡Cae!" (a line of a path that is not open yet) passed with a weak score and should be listened to by a person.
+Private link round 15: the three paths sit on top of the 55 games.
+Still open: paths 1 and 20 keep their many word cards (about 67 pop-ups each in a first run; path 3 has none). Owner decides after playing whether portals and in-world teaching should replace them.
 
 **El Camino, checked at `road-game` `3f29e5b6`:** paths 3 and 5 teach inside the game world and a wrong side costs a heart. The other 38 still use flashcards. Path 5's end screen shows "La Huida" (fixed text in the shell), menus still mix in English. Work stopped; waiting for the owner on how to go on.
