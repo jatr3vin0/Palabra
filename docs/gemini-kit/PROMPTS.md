@@ -1,44 +1,41 @@
 # Drawings to make in Gemini (Nano Banana)
 
-Do them in this order. For each one: start a new chat, attach the picture named, paste the prompt, save the result in full size.
-If a result has the wrong number of figures or moves them around, press "redo" instead of explaining. Pictures 1 to 4 (the girl) matter most.
+First the girl (pictures 1 to 4, one prompt for all four), then the armor (5 to 7). For each one: start a new chat, attach the picture named, paste the prompt, save the result in full size.
+If a result has the wrong number of figures or moves them around, press "redo" instead of explaining.
 
-## 1. Girl running and jumping. Attach `boy-1-side.jpg`
+## 1 to 4. The girl: the same prompt every time
 
-```
-Edit this sprite sheet. Replace the boy with a GIRL in every one of the 16 cells. Change ONLY the head and skin tone: she is about 12, warm brown skin, dark brown eyes, kind face, long dark brown hair in one thick braid that hangs behind her back and swings with the movement. Keep everything else identical: the same 4 x 4 grid, the same 16 poses in the same order, the same body size, the same position of the feet, hands and head in each cell, the same cream robe, barefoot, the same painted anime style and line weight. Background stays flat pure magenta #FF00FF everywhere. No shadows, no text, no lines between cells. Output a square image, highest resolution.
-```
-
-## 2. Girl doing things (dig, throw, push, climb, win, kneel). Attach `boy-2-actions.jpg`
-Same prompt as number 1.
-
-## 3. Girl from behind. Attach `boy-3-back.jpg`
-Same prompt as number 1, and add this at the end:
+1. Attach `boy-1-side.jpg`. Send the result to be checked before going on.
+2. Attach `boy-2-actions.jpg` first and the finished girl of number 1 second.
+3. Attach `boy-3-back.jpg` first and the finished girl second.
+4. Attach `boy-4-front.jpg` first and the finished girl second.
 
 ```
-She is seen from behind, so her face is never visible and the braid hangs down the middle of her back.
+Edit the first attached picture, a sprite sheet of a boy. Turn the boy into a GIRL in every figure. Change ONLY the head: a kind girl's face, the same age as the boy, dark brown eyes, dark brown hair combed back smoothly and tied low at the back of the neck. No braid, no ponytail and no loose hair: the hair stays close to the head.
+
+Keep everything else exactly as it is: the same number of figures, the same rows and columns, the same poses in the same order, the same size and position of every head, hand and foot, the same light peach skin color, the same cream robe, barefoot, the same painted anime style and outlines. A figure seen from behind stays seen from behind, with no face.
+
+If a second picture is attached, it shows this girl already finished: draw exactly the same girl.
+
+Background: flat pure magenta #FF00FF everywhere. No shadows, no glow, no text, no lines between the figures. Same shape as the first picture, highest resolution.
 ```
 
-## 4. Girl from the front. Attach `boy-4-front.jpg`
-
-```
-Edit this sprite sheet. Replace the boy with a GIRL in every one of the 8 cells. Change ONLY the head and skin tone: she is about 12, warm brown skin, dark brown eyes, kind face, long dark brown hair in one thick braid that falls behind her shoulder. Keep everything else identical: the same grid of 4 columns and 2 rows, the same 8 poses in the same order, the same body size and position in each cell, the same cream robe, barefoot, the same painted anime style. Background stays flat pure magenta #FF00FF. No shadows, no text, no lines between cells. Output a wide 2:1 image, highest resolution.
-```
+Why it is written like this: the skin must stay the boy's, because the game itself paints the 5 skin colors on it; and the game draws the moving braid on top, so that the armor does not cover it and every helmet fits.
 
 ## 5. Chest armor from the side. Attach `armor-chest.jpg` and `helmets-side.jpg`
 
 ```
-The first picture shows 8 chest armors from the front. The second picture shows how I want the sheet laid out and the viewing angle. Draw the SAME 8 chest armors, same designs and order, seen from the SIDE, facing right like the helmets, each with its shoulder plate, empty (no body, no arms, no head). Grid of 4 columns and 2 rows, one armor centred in each cell, all the same size. Same painted style. Background flat pure magenta #FF00FF. No text, no shadows, no lines between cells. Wide 2:1 image, highest resolution.
+The first picture shows 8 chest armors from the front. The second picture shows how I want the sheet laid out and the viewing angle. Draw the SAME 8 chest armors, same designs and order, seen from the SIDE, facing right like the helmets, each with its shoulder plate, empty (no body, no arms, no head). Grid of 4 columns and 2 rows, one armor centred in each cell, all the same size. Same painted style. Background flat pure magenta #FF00FF. No text, no shadows, no glow, no lines between cells. Wide 2:1 image, highest resolution.
 ```
 
 ## 6. Chest armor from behind. Attach `armor-chest.jpg`
 
 ```
-Draw the SAME 8 chest armors, same designs and order, seen from BEHIND, each with its shoulder plates, empty (no body, no arms, no head). Grid of 4 columns and 2 rows, one armor centred in each cell, all the same size. Same painted style. Background flat pure magenta #FF00FF. No text, no shadows, no lines between cells. Wide 2:1 image, highest resolution.
+Draw the SAME 8 chest armors, same designs and order, seen from BEHIND, each with its shoulder plates, empty (no body, no arms, no head). Grid of 4 columns and 2 rows, one armor centred in each cell, all the same size. Same painted style. Background flat pure magenta #FF00FF. No text, no shadows, no glow, no lines between cells. Wide 2:1 image, highest resolution.
 ```
 
 ## 7. One boot from the side. Attach `armor-boots.jpg`
 
 ```
-Draw the SAME 8 kinds of footwear, same designs and order, but only ONE boot of each kind, seen from the SIDE, toe pointing right, empty (no foot, no leg). Grid of 4 columns and 2 rows, one boot centred in each cell, all the same size. Same painted style. Background flat pure magenta #FF00FF. No text, no shadows, no lines between cells. Wide 2:1 image, highest resolution.
+Draw the SAME 8 kinds of footwear, same designs and order, but only ONE boot of each kind, seen from the SIDE, toe pointing right, empty (no foot, no leg). Grid of 4 columns and 2 rows, one boot centred in each cell, all the same size. Same painted style. Background flat pure magenta #FF00FF. No text, no shadows, no glow, no lines between cells. Wide 2:1 image, highest resolution.
 ```

@@ -278,7 +278,7 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 - **Roads:** up to 7 hearts, so every breastplate tier counts.
 - **The armor visibly saves you:** `Guards.tsx`, one component for games and roads: how many blows the shield and helmet still hold, next to the hearts; when one is spent the painted piece leaps out, the screen edge lights up and steel rings.
 - **Prices and goals from a simulated player** (`scripts/sim-armor.cjs`: road + 3 games per stop, 30 minutes a day): one walk through the whole game pays about 4,300 coins (1,450 of them before the Cross); full armor used to cost 21,285 and now costs about 5,850. Shoes, Shield (and in practice Belt) asked for things the normal walk never gives (villages, missions); now: Belt = words learned, Shoes = roads walked, Breastplate = games with 3 stars, Shield = roads with 3 stars, Helmet = games played, Sword = stars. Result: something to forge at most stops after the Cross; a strong player reaches the Celestial City in celestial armor. The simulation cannot see the words learned on the roads, so the Belt's numbers get a second look after step 4.
-- **Open question for the owner:** nothing can be bought before the Cross (stop 14, roughly two hours of play). The Armory now shows how far the Cross is.
+- **Decided by the owner (24 Dec):** armor stays locked until the Cross (stop 14, roughly two hours of play). The Armory shows how far the Cross is.
 
 **Known for step 5** (all 37 closed roads run whole, sideways, without an error): 15 sudden jumps are left, in roads 7, 9, 10, 23, 26, 34 and 39; roads 2, 7, 8, 21, 26, 32 and 39 still stop for many word cards; (the word panel over the hero is fixed on all roads: it turns see-through when the hero is behind it).
 
