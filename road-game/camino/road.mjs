@@ -4059,15 +4059,15 @@ function pathHeartPrize(wallet            ,section       ,index       ,count    
 // The host chooses the word, the pictures and keeps the score; this file only plays the scene.
                                                                                                                                                                               
                                                                                                                                                                                                                                    
-                                                                                                                                                                                                                                                          
+                                                                                                                                                                                                                                                                                                                                            
 const portalHues                         =[['#35e8ff','#ffb648','#0b1040'],['#ff5fd2','#47c8ff','#1a0a3c'],['#7dffb0','#5b8cff','#04203a'],['#ffd25a','#ff6b8b','#2a0b38'],['#9d8bff','#4dffe0','#0d0b3e']]
 const portalWidth=720,portalHeight=1000,portalEye=430,portalFocus=590,portalHero=3.2,portalFar=6.5,portalLane=1.15,portalFloor=2
 const portalAt=(x       ,y       ,z       )                =>[portalWidth/2+x*portalFocus/z,portalEye+y*portalFocus/z]
 const portalEase=(n       )=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*x)}
 function portal(main    ,gate           ,setup            ,finish         ){
  const [glow,warm,deep]=portalHues[setup.id%portalHues.length]
- const learn=gate.fresh?2.3:.35,flight=Math.max(3.7,(gate.fresh?5.2:4.7)-setup.streak*.25)
- const s={t:0,f:0,phase:'enter'                                             ,at:0,lane:0,x:0,lean:0,touched:!setup.first,travel:0,speed:1,shake:0,right:false,pick:0,prize:'',calls:0,waited:0,last:false}
+ const learn=(gate.fresh?2.3:.35)+(setup.intro?3.4:0),flight=Math.max(3.7,(gate.fresh?5.2:4.7)-setup.streak*.25)
+ const s={t:0,f:0,phase:'enter'                                             ,at:0,lane:0,x:0,lean:0,touched:!setup.first,travel:0,speed:1,shake:0,right:false,pick:0,prize:'',calls:0,waited:0,last:false,told:false}
  let axisBefore=0,random=(setup.id*7919+main.n*104729+1)>>>0
  const rnd=()=>{random=Math.imul(random^random>>>15,2246822519)+0x9e3779b9>>>0;return random/4294967296}
  const zig=rnd()<.5?-1:1
@@ -4101,11 +4101,11 @@ function portal(main    ,gate           ,setup            ,finish         ){
   s.shake=Math.max(0,s.shake-dt);s.travel+=dt*s.speed*5.4
   for(const p of dust){p.z-=dt*p.v*s.speed*9;if(p.z<.35)p.z+=12}
   for(const p of shards){p.x+=p.u*dt;p.y+=p.v*dt;p.v+=900*dt;p.a+=p.r*dt}
-  if(s.phase==='enter'){s.speed=2.6-portalEase(age/.8)*1.6;if(age>=.55&&!s.calls)call();if(age>=.8)go('learn')}
+  if(s.phase==='enter'){s.speed=2.6-portalEase(age/.8)*1.6;if(age>=.55&&!s.calls&&!s.told){if(setup.intro){s.told=true;setup.say(setup.intro)}else call()};if(age>=.8)go('learn')}
   else if(s.phase==='learn'){
    // On a slow connection the tunnel simply goes on until all the pictures are here (at most 5 s).
    if(!gate.options.every(o=>o.ready?.()!==false)&&s.t<5.8)s.at=s.t
-   else if(age>=learn){go('fly');if(gate.fresh)call()}}
+   else if(age>=learn){go('fly');if(gate.fresh||setup.intro)call()}}
   else if(s.phase==='fly'){
    const wait=!s.touched&&s.f/flight>=.2
    if(wait){s.waited+=dt;if(s.waited>3.6){s.waited=0;call()}}
@@ -4405,6 +4405,8 @@ function studyDeck(course    ,gloss                      ){
  })
 }
 // knows: what the host's learning engine already knows about the player. A known word needs no teaching card, so cards fade as Spanish grows.
+/** Inside the app nothing is written that cannot be heard: the cards show pictures and the spoken word, no English and no silent instruction. */
+const cardStyle={heardOnly:false}
 function recognition(game    ,deck            ,emit                        ,random=Math.random,knows                     =()=>false){
  const s=game.s
  let rested=-1
@@ -4498,7 +4500,7 @@ function studyScreen(model                               ,say                   
   if(leave){const out=button('✕',leave);out.setAttribute('aria-label','Salir');top.prepend(out)}
   row.style.cssText='display:flex;gap:2%;justify-content:center;padding:4px 3% 10px'
   caption.style.cssText='padding:4px 6px 10px;font-size:.85em'
-  caption.textContent=v.teaching?v.meaning+'   ·   Tap the picture':v.reveal>=0?v.meaning:'Elige'
+  caption.textContent=cardStyle.heardOnly?'👆':v.teaching?v.meaning+'   ·   Tap the picture':v.reveal>=0?v.meaning:'Elige'
   for(const [i,image] of v.faces.entries()){
    const b=button('',()=>{model.answer(i);paint()})
    b.setAttribute('aria-label',v.teaching?'Continue':'Option '+(i+1))
@@ -4521,7 +4523,7 @@ function studyScreen(model                               ,say                   
   }
   if(v.gesture){
    const sign=motions[v.gesture]
-   if(v.teaching)caption.textContent=v.meaning+' · '+sign+' · Continue'
+   if(v.teaching)caption.textContent=cardStyle.heardOnly?sign+'  👆':v.meaning+' · '+sign+' · Continue'
    else{
     const pad=button('↔   ↕   ☝️   ✋',()=>{})
     pad.style.cssText+=';width:94%;height:min(27dvh,148px);font-size:26px;touch-action:none'
@@ -4539,7 +4541,7 @@ function studyScreen(model                               ,say                   
      if(dir&&!e.repeat){e.preventDefault();act(dir)}
     }
     row.replaceChildren(pad)
-    caption.textContent=v.reveal>=0?sign+' · '+v.meaning:'Swipe, tap or hold (½ s)'
+    caption.textContent=cardStyle.heardOnly?(v.reveal>=0?sign:'👆'):v.reveal>=0?sign+' · '+v.meaning:'Swipe, tap or hold (½ s)'
    }
   }
   if(v.teaching){
@@ -7928,7 +7930,9 @@ function sideView(c                         ,g                            ,W    
  const riding=s.cart&&move==='railRun'
  const seek=riding?v*.20:clamp(((s.belt||goalX+s.pushed)-anchor)*.46,-v*.23,v*.23)
  const look=lens.look=fresh?seek:lens.look+(seek-lens.look)*ease
- const cx=clamp(anchor+look-v*.5,0,Math.max(0,a.width-v))
+ // Sideways the thumbs cover both lower corners: the hero stays in the clear middle, even at the ends of a street.
+ const middle=signFilter&&W>H&&!riding
+ const cx=middle?clamp(clamp(anchor+look-v*.5,0,Math.max(0,a.width-v)),s.x-v*.64,s.x-v*.33):clamp(anchor+look-v*.5,0,Math.max(0,a.width-v))
  const home=s.palace?H*.74+Math.max(0,s.y-2)*size:s.court?H*.744+Math.max(0,s.y-8)*size*.7:s.climb?H*.636+s.y*size:H*.77+Math.max(0,s.y-3)*size*.85;
  // Pan only when a ledge would leave the safe part of the screen.
  const target=goalY+(move==='bump'?1.71:0),aim=lens.aim=fresh?target:lens.aim+(target-lens.aim)*ease
@@ -10529,7 +10533,7 @@ function scene(main    ,emit                        ,finish         ){
 function brush(c                         ,w       ,h       ,g                             ){
  const {s}=g,{at,box,text,line,draw,oval,poly,star}=ink(c)
  const u=Math.min(w/10.5,h/8.9),person=g.s       
- const camera=clamp(s.camera,person.x-w*.39/u,person.x+w*.39/u)
+ const edge=signFilter&&w>h?.16:.39,camera=clamp(s.camera,person.x-w*edge/u,person.x+w*edge/u)
  const floor=clamp(h*.71-(person.rise||0)*u,person.y*u+h*.23,person.y*u+h*.81)
  const X=(x       )=>w/2+(x-camera)*u,Y=(y       )=>floor-y*u
  const label=(x       ,y       ,str       ,color='#27233c')=>{
@@ -19838,9 +19842,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   clear();study.hide();acc=0
   let shot                       =null
   try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d') .drawImage(canvas,0,0)}catch{shot=null}
-  const reply=gate.answer
+  const reply=gate.answer,first=!!host.firstGate?.()
   gate.answer=right=>{streak=right?streak+1:0;reply(right)}
-  gateway=portal(s,gate,{id:course.id,first:!!host.firstGate?.(),streak,maxLives:s.stats.lives,shot,say:es=>host.speak(es),sfx:name=>host.sfx(name           ),lose:notify},()=>{
+  gateway=portal(s,gate,{id:course.id,first,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:es=>host.speak(es),sfx:name=>host.sfx(name           ),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
    arriving=true;flash=warm=0;arrival=0;easing=0;before=place()
@@ -19849,6 +19853,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   })
   return true
  }
+ cardStyle.heardOnly=!!cfg.view
  const study=fieldMode(course.id)?{open:false,hide(){},blocking(){
   if(!seenStage&&game.task()[0]===journeyGuide[course.id][0])return false
   return fieldLesson(game,say)
@@ -19938,6 +19943,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  }
  // ---- full frame: scene changes, the coach and the small signs ----------------------------------
  const place=()=>{const b=controls().s       ;return {b,x:b.x,y:b.y||0,z:b.z||0,door:['room','mirror','cellar','tunnel'].map(k=>k==='room'?(b===s&&!side?0:b.room||0):!!b[k])}}
+ let hearts=s.lives,againAt=-99
  let before=place(),sceneName='',sceneTime=0
  /** After every step: did the hero jump to another spot, or did the picture change? Then the director shows how. */
  function cut(){
@@ -19951,6 +19957,8 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    return true
   }
   const far=Math.abs(now.x-was.x)>1.1||Math.abs(now.y-was.y)>1.1||Math.abs(now.z-was.z)>1.5
+  if(far&&s.lives<hearts&&seconds-againAt>20){againAt=seconds;say(coachTalk.again,'call')}
+  hearts=s.lives
   if(far)show.glide(now.b,[was.x,Math.max(was.y,-1),was.z],[now.x,now.y,now.z])
   return far
  }
@@ -20006,9 +20014,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   hero.x=heroSpot.x;hero.y=heroSpot.y;hero.k=heroSpot.k;coinHome.x=w-46;coinHome.y=48
   if(!show .busy()){
    paintBursts(context,w,h)
-   if(flash<.6){flash+=1/60;portalArrival(context,flash,course.id,w,h)}
    if(sceneTime>0){const a=Math.min(1,sceneTime*2,(2.6-sceneTime)*3),size=Math.min(w*.085,h*.11);context.globalAlpha=Math.max(0,a);context.font='900 '+size+'px system-ui';context.textAlign='center';context.lineJoin='round';context.lineWidth=size*.26;context.strokeStyle='#0a0826';context.strokeText(sceneName,w/2,h*.36);context.fillStyle='#ffffff';context.fillText(sceneName,w/2,h*.36);context.globalAlpha=1}
   }
+  if(flash<.6){flash+=1/60;portalArrival(context,flash,course.id,w,h)}
   context.restore()
  }
  function tick(ms       ){

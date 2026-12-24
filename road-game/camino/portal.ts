@@ -6,15 +6,15 @@ import {wrongAnswer} from './armor.ts'
 // The host chooses the word, the pictures and keeps the score; this file only plays the scene.
 export type PortalOption={right:boolean,/** false while the picture is still arriving */ready?():boolean,paint(c:CanvasRenderingContext2D,x:number,y:number,size:number):void}
 export type PortalGate={es:string,/** first meeting: the picture is shown before it is asked */fresh:boolean,/** the written word may be read before answering */written:boolean,options:PortalOption[],answer(right:boolean):void}
-export type PortalSetup={id:number,/** first portal ever: the gates wait for the player's first move */first:boolean,streak:number,maxLives:number,shot:HTMLCanvasElement|null,say(es:string):void,sfx(name:string):void,lose(kind:string,data?:any):void}
+export type PortalSetup={id:number,/** first portal ever: the gates wait for the player's first move */first:boolean,/** the very first portal explains itself out loud before it asks */intro?:string,streak:number,maxLives:number,shot:HTMLCanvasElement|null,say(es:string):void,sfx(name:string):void,lose(kind:string,data?:any):void}
 const portalHues:[string,string,string][]=[['#35e8ff','#ffb648','#0b1040'],['#ff5fd2','#47c8ff','#1a0a3c'],['#7dffb0','#5b8cff','#04203a'],['#ffd25a','#ff6b8b','#2a0b38'],['#9d8bff','#4dffe0','#0d0b3e']]
 const portalWidth=720,portalHeight=1000,portalEye=430,portalFocus=590,portalHero=3.2,portalFar=6.5,portalLane=1.15,portalFloor=2
 const portalAt=(x:number,y:number,z:number):[number,number]=>[portalWidth/2+x*portalFocus/z,portalEye+y*portalFocus/z]
 const portalEase=(n:number)=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*x)}
 export function portal(main:any,gate:PortalGate,setup:PortalSetup,finish:()=>void){
  const [glow,warm,deep]=portalHues[setup.id%portalHues.length]
- const learn=gate.fresh?2.3:.35,flight=Math.max(3.7,(gate.fresh?5.2:4.7)-setup.streak*.25)
- const s={t:0,f:0,phase:'enter' as 'enter'|'learn'|'fly'|'hit'|'exit'|'over',at:0,lane:0,x:0,lean:0,touched:!setup.first,travel:0,speed:1,shake:0,right:false,pick:0,prize:'',calls:0,waited:0,last:false}
+ const learn=(gate.fresh?2.3:.35)+(setup.intro?3.4:0),flight=Math.max(3.7,(gate.fresh?5.2:4.7)-setup.streak*.25)
+ const s={t:0,f:0,phase:'enter' as 'enter'|'learn'|'fly'|'hit'|'exit'|'over',at:0,lane:0,x:0,lean:0,touched:!setup.first,travel:0,speed:1,shake:0,right:false,pick:0,prize:'',calls:0,waited:0,last:false,told:false}
  let axisBefore=0,random=(setup.id*7919+main.n*104729+1)>>>0
  const rnd=()=>{random=Math.imul(random^random>>>15,2246822519)+0x9e3779b9>>>0;return random/4294967296}
  const zig=rnd()<.5?-1:1
@@ -48,11 +48,11 @@ export function portal(main:any,gate:PortalGate,setup:PortalSetup,finish:()=>voi
   s.shake=Math.max(0,s.shake-dt);s.travel+=dt*s.speed*5.4
   for(const p of dust){p.z-=dt*p.v*s.speed*9;if(p.z<.35)p.z+=12}
   for(const p of shards){p.x+=p.u*dt;p.y+=p.v*dt;p.v+=900*dt;p.a+=p.r*dt}
-  if(s.phase==='enter'){s.speed=2.6-portalEase(age/.8)*1.6;if(age>=.55&&!s.calls)call();if(age>=.8)go('learn')}
+  if(s.phase==='enter'){s.speed=2.6-portalEase(age/.8)*1.6;if(age>=.55&&!s.calls&&!s.told){if(setup.intro){s.told=true;setup.say(setup.intro)}else call()};if(age>=.8)go('learn')}
   else if(s.phase==='learn'){
    // On a slow connection the tunnel simply goes on until all the pictures are here (at most 5 s).
    if(!gate.options.every(o=>o.ready?.()!==false)&&s.t<5.8)s.at=s.t
-   else if(age>=learn){go('fly');if(gate.fresh)call()}}
+   else if(age>=learn){go('fly');if(gate.fresh||setup.intro)call()}}
   else if(s.phase==='fly'){
    const wait=!s.touched&&s.f/flight>=.2
    if(wait){s.waited+=dt;if(s.waited>3.6){s.waited=0;call()}}

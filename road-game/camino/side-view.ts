@@ -37,7 +37,9 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  const riding=s.cart&&move==='railRun'
  const seek=riding?v*.20:clamp(((s.belt||goalX+s.pushed)-anchor)*.46,-v*.23,v*.23)
  const look=lens.look=fresh?seek:lens.look+(seek-lens.look)*ease
- const cx=clamp(anchor+look-v*.5,0,Math.max(0,a.width-v))
+ // Sideways the thumbs cover both lower corners: the hero stays in the clear middle, even at the ends of a street.
+ const middle=signFilter&&W>H&&!riding
+ const cx=middle?clamp(clamp(anchor+look-v*.5,0,Math.max(0,a.width-v)),s.x-v*.64,s.x-v*.33):clamp(anchor+look-v*.5,0,Math.max(0,a.width-v))
  const home=s.palace?H*.74+Math.max(0,s.y-2)*size:s.court?H*.744+Math.max(0,s.y-8)*size*.7:s.climb?H*.636+s.y*size:H*.77+Math.max(0,s.y-3)*size*.85;
  // Pan only when a ledge would leave the safe part of the screen.
  const target=goalY+(move==='bump'?1.71:0),aim=lens.aim=fresh?target:lens.aim+(target-lens.aim)*ease
