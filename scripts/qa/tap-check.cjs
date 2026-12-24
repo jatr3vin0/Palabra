@@ -101,7 +101,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             },
             { id, level },
           );
-          await p.waitForTimeout(5500);
+          await p.waitForTimeout(id==="parejas"?1550:5500);
           if(id==="buscaminas"){
             // Start sonar by tapping the animated beacon.
             await p.touchscreen.tap(167,306);
@@ -123,6 +123,16 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             await p.waitForTimeout(1700);
           }
           let taps = 0;
+          if(id==="parejas"){
+            const pair=await p.evaluate(()=>{
+              const {cards,preview}=__quest.session().scene.dbg();
+              if(preview<=0)throw Error("Missed face-up preview");
+              const b=document.querySelector("canvas").getBoundingClientRect();
+              return cards.filter(c=>c.w.id===cards[0].w.id).map(c=>[b.left+b.width*(c.x+95)/720,b.top+b.height*(c.y+75)/1000]);
+            });
+            for(const point of pair){await p.touchscreen.tap(...point);taps++;await p.waitForTimeout(160);}
+            await p.waitForTimeout(1200);
+          }
           if(id==="deletrea"){
             // Select rendered keys using the spoken target, including repeats and accents.
             for(let k=0;k<200;k++){
@@ -141,7 +151,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
               await p.waitForTimeout(110);
             }
           }
-          for (let k = 0; id !== "deletrea" && k < (id === "simon" ? 10 : 5); k++) {
+          for (let k = 0; id !== "parejas" && id !== "deletrea" && k < (id === "simon" ? 10 : 5); k++) {
             const o = await p.evaluate((id) => {
               // A Simón round contains several spoken answers. Follow speech in order,
               // never the private solution or the round's original target after each tap.
@@ -170,7 +180,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           const w = a.filter((x) => !x).length;
           if (
             w ||
-            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja", "conecta", "buscaminas", "burbujas", "bloques", "columnas", "pildoras", "gemas", "deletrea"].includes(id) && !a.length) ||
+            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja", "conecta", "buscaminas", "burbujas", "bloques", "columnas", "pildoras", "gemas", "deletrea", "parejas"].includes(id) && !a.length) ||
             ((id === "bloques" || id === "columnas" || id === "pildoras" || id === "gemas") && a.length < 2) ||
             (id === "burbujas" && a.length < 2) || // load, shoot twice from the cannon, then load again
             (id === "simon" && a.length < 3)

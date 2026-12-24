@@ -338,7 +338,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       s.chain++;
       // Let the spoken word lead. Accent the third consecutive match once.
       if (s.chain % 3 === 0 && !s.prize) c.sfx("win");
-      const railY = id === "deletrea" ? 940 : id === "gemas" ? 861 : id === "pildoras" ? 861 : id === "columnas" ? 867 : id === "bloques" ? 861 : id === "burbujas" ? 827 : id === "buscaminas" ? 843 : id === "conecta" ? 960 : id === "empuja" ? 871 : id === "serpiente" ? 861 : id === "bombas" ? 838 : id === "excava" ? 838 : id === "laberinto" ? 861 : id === "comecocos" ? 868 : id === "selva" ? 838 : id === "nieve" ? 838 : id === "arcoiris" ? 838 : id === "pompas" ? 838 : id === "hamburguesa" ? 838 : id === "justa" ? 862 : id === "piramide" ? 831 : id === "escalada" ? 830 : id === "modulo" ? 246
+      const railY = id === "parejas" ? 942 : id === "deletrea" ? 940 : id === "gemas" ? 861 : id === "pildoras" ? 861 : id === "columnas" ? 867 : id === "bloques" ? 861 : id === "burbujas" ? 827 : id === "buscaminas" ? 843 : id === "conecta" ? 960 : id === "empuja" ? 871 : id === "serpiente" ? 861 : id === "bombas" ? 838 : id === "excava" ? 838 : id === "laberinto" ? 861 : id === "comecocos" ? 868 : id === "selva" ? 838 : id === "nieve" ? 838 : id === "arcoiris" ? 838 : id === "pompas" ? 838 : id === "hamburguesa" ? 838 : id === "justa" ? 862 : id === "piramide" ? 831 : id === "escalada" ? 830 : id === "modulo" ? 246
         : id === "aventura" ? 310
         : id === "barriles" || id === "tuberias" || id === "ciempies" || id === "misiles" ? 835
         : id === "comando" || id === "tunel" ? 859 : 0;

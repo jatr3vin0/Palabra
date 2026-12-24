@@ -39,7 +39,40 @@ export const parejas: GameDef = mission({
       board = 0,
       clock = 0;
     const scores = [0, 0, 0];
-    const signs = ["", "hielo", "fuego", "tiempo", "niebla"];
+    const signs = ["", "❄", "☀", "◷", "≋"];
+    const depth = Math.floor((((ctx as typeof ctx & { level: number }).level ?? 1) - 1) / 2);
+    const water = ["#125e74", "#285797", "#43368c", "#0b7067", "#451d61"][depth];
+    let sonar = 0,
+      ox = 0,
+      oy = 0,
+      sinking = 0;
+    function ping(c: Cd) {
+      sonar = 1.25;
+      ox = c.x + 95;
+      oy = c.y + 75;
+      let best: Cd | undefined,
+        dist = Infinity;
+      for (const z of cards) {
+        if (z.done || z === c) continue;
+        const dx = Math.abs(z.x - c.x),
+          dy = Math.abs(z.y - c.y);
+        const n = dx + dy;
+        if (n < dist) {
+          best = z;
+          dist = n;
+        }
+        if (
+          (depth === 0 && n <= 215) ||
+          (depth === 1 && !dy) ||
+          (depth === 2 && !dx) ||
+          (depth === 3 && dx === 215 && dy === 164) ||
+          (depth === 4 && n > 430)
+        )
+          z.flash = 1.6;
+      }
+      if (best) best.flash = 1.55;
+      ctx.sfx("good");
+    }
     let flips = 0,
       run = 0,
       loot = 0,
@@ -84,7 +117,7 @@ export const parejas: GameDef = mission({
                 ? 3
                 : 0,
         x: 40 + (i % 3) * 215,
-        y: 244 + Math.floor(i / 3) * 179,
+        y: 226 + Math.floor(i / 3) * 164,
         open: 0,
         done: false,
         flash: 0,
@@ -92,9 +125,12 @@ export const parejas: GameDef = mission({
     }
     deal();
     const W = 190,
-      H = 165;
+      H = 150;
     const buffered: Cd[] = [];
     const flip = (c: Cd) => {
+      if (ctx.over || c.done || c === first) return;
+      if (preview > 0) preview = 0;
+      cursor = cards.indexOf(c);
       if ((preview > 0 || lock > 0) && !ctx.over && !c.done && c !== first && !buffered.includes(c)) {
         if (buffered.length < 2) buffered.push(c);
         ctx.sfx("tick");
@@ -105,7 +141,7 @@ export const parejas: GameDef = mission({
         c.hazard = 0;
         ctx.fx.burst(c.x + 94, c.y + 85, "#91eafd", 22);
         ctx.sfx("tick");
-        return;
+        ice = 2;
       }
       if (c.hazard === 2) {
         for (const a of cards) if (a !== c && !a.done && Math.abs(a.x - c.x) + Math.abs(a.y - c.y) < 225) a.flash = 1.3;
@@ -144,8 +180,12 @@ export const parejas: GameDef = mission({
         if (run % 2 === 0) ice = 5;
         a.done = c.done = true;
         lock = 0.94;
-        const scout = cards.find((q) => !q.done);
-        if (scout) scout.flash = 0.9;
+        ping(c);
+        if (cards.every((a) => a.done)) {
+          ctx.fx.confetti(720);
+          ctx.sfx("win");
+        }
+        rival = Math.max(0, rival - 0.08);
         ctx.answer(true, c.x + W / 2, c.y + H / 2, c.w);
       } else {
         const a = first;
@@ -156,13 +196,17 @@ export const parejas: GameDef = mission({
         }
         lock = 1;
         run = 0;
-        rival += 0.1;
+        sinking = 0.75;
+        ctx.fx.burst(c.x + 95, c.y + 75, "#ff705e", 32);
+        rival = Math.min(0.85, rival + 0.1);
         shuffleIn -= 5;
         ctx.answer(false, c.x + W / 2, c.y + H / 2, a.w);
       }
     };
     return {
       update(dt) {
+        sonar = Math.max(0, sonar - dt);
+        sinking = Math.max(0, sinking - dt);
         clock += dt;
         mist -= dt;
         if (rank === 3 && board > 1 && clock > 12) {
@@ -176,7 +220,7 @@ export const parejas: GameDef = mission({
           if (cards.includes(card)) flip(card);
         }
         ice -= dt;
-        if (preview <= 0 && ice <= 0) {
+        if (preview <= 0 && ice <= 0 && !first && flips && lock <= 0) {
           rival += dt / (75 - 10 * rank);
           if (rival >= 1) {
             ctx.hurt(360, 260);
@@ -197,7 +241,10 @@ export const parejas: GameDef = mission({
         }
         if (lock > 0 && (lock -= dt) <= 0 && !first) {
           for (const c of cards) if (!c.done) c.open = 0;
-          if (cards.every((c) => c.done) && !ctx.over && ctx.progress < ctx.goal) deal();
+          if (cards.every((c) => c.done) && !ctx.over && ctx.progress < ctx.goal) {
+            buffered.length = 0;
+            deal();
+          }
         }
         for (const c of cards) {
           c.flash = Math.max(0, c.flash - dt);
@@ -206,46 +253,44 @@ export const parejas: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
-        if (rank < 2) {
-          card(g, 182, 802, 356, 96, { fill: "#184258", fill2: "#08182d", r: 22 });
+        g.fillStyle = water + "aa";
+        g.fillRect(0, 145, 720, 855);
+        for (let i = 0; i < 14; i++) {
+          const y = 1000 - ((ctx.t * 36 + i * 47) % 800);
+          g.lineWidth = 2;
+          g.strokeStyle = "#91eeff77";
+          g.beginPath();
+          g.arc(i % 2 ? 694 : 22, y, 5 + (i % 7), 0, 6.29);
+          g.stroke();
+        }
+        if (rank < 2)
           txt(
             g,
-            duel
-              ? "P1  " + scores[1] + "   ·   P2  " + scores[2] + "    → P" + player
-              : flips
-                ? "meta   " + flips + " / " + ctx.goal * 2
-                : "2P   ·   turnos",
+            duel ? "① " + scores[1] + "  ② " + scores[2] + " → " + player : !flips ? "① ⇄ ②" : "✦ " + loot,
             360,
-            849,
-            { size: 25, color: "#b7ffee" },
+            816,
+            { size: 36, color: "#b7ffee" },
           );
+        g.fillStyle = "#07182f";
+        rr(g, 34, 180, 643, 35, 12);
+        g.fill();
+        txt(g, "◆ " + chest.size, 103, 196, { size: 26, color: "#ffd980" });
+        g.fillStyle = ice > 0 ? "#77e3ff" : "#ff634d";
+        g.fillRect(188, 191, 296 * rival, 11);
+        g.fillStyle = "#54e7bb";
+        g.fillRect(188 + 296 * rival, 191, 296 * (1 - rival), 11);
+        txt(g, "◉ ×" + eyes, 580, 196, { size: 28, color: "#aaffff" });
+        if (sinking > 0) {
+          g.fillStyle = "#ff482855";
+          g.fillRect(0, 1000 - sinking * 420, 720, 420);
         }
-        g.fillStyle = "#182346";
-        g.fillRect(23, 190, 675, 48);
-        txt(
-          g,
-          "tesoro " +
-            chest.size +
-            "    ×" +
-            run +
-            "   " +
-            loot +
-            " pts    " +
-            (flips <= ctx.progress * 2 + 1 ? "oro" : flips <= ctx.progress * 3 + 2 ? "plata" : "bronce"),
-          293,
-          211,
-          { size: 23, color: "#ffe095" },
-        );
-        g.fillStyle = ice > 0 ? "#64e6ff" : "#f73f61";
-        g.fillRect(29, 231, 650 * rival, 6);
-        txt(g, "ver " + eyes, 540, 211, { size: 23, color: "#9bffed" });
         for (const c of cards) {
           const up = preview > 0 || c.done || c.open > 0.5 || c.flash > 0;
           g.save();
           g.translate(c.x + W / 2, c.y + H / 2);
           const k = c.done ? 1 : c.open > 0 && c.open < 1 ? Math.abs(Math.cos(c.open * Math.PI)) : 1;
           g.scale(Math.max(0.05, k), 1);
-          if (mist > 0 && c.y === 423 && !c.done && !ctx.hintOn) {
+          if (mist > 0 && c.y === 390 && !up && !ctx.hintOn) {
             card(g, -W / 2, -H / 2, W, H, { fill: "#91a2b7", fill2: "#546d90", r: 23 });
             txt(g, signs[4], 0, 0, { size: 23, color: "#fff" });
           } else if (up) {
@@ -255,9 +300,9 @@ export const parejas: GameDef = mission({
               r: 24,
               glow: c.flash > 0 ? "#ffd93d" : undefined,
             });
-            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, {box:W-12});
+            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, { box: W - 12 });
           } else {
-            card(g, -W / 2, -H / 2, W, H, { fill: "#8f7cff", fill2: "#5a45d6", r: 24 });
+            card(g, -W / 2, -H / 2, W, H, { fill: water, fill2: "#0a1732", r: 24 });
             g.rotate(Math.PI / 4);
             g.strokeStyle = "#b6deff";
             g.lineWidth = 4;
@@ -266,19 +311,36 @@ export const parejas: GameDef = mission({
             g.fillRect(-19, -19, 38, 38);
           }
           g.restore();
-          if (cards[cursor] === c) {
+          if (buffered.includes(c)) {
+            g.strokeStyle = "#95ffce";
+            g.lineWidth = 7;
+            g.strokeRect(c.x + 7, c.y + 7, W - 14, H - 14);
+          }
+          if (cards[cursor] === c && !c.done) {
             g.strokeStyle = "#ffdc5a";
             g.lineWidth = 6;
             rr(g, c.x, c.y, W, H, 24);
             g.stroke();
           }
-          if (c.hazard > 0 && !up) txt(g, signs[c.hazard], c.x + 95, c.y + 144, { size: 19, color: "#fff" });
+          if (c.hazard > 0 && !up) txt(g, signs[c.hazard], c.x + 164, c.y + 29, { size: 35, color: "#fff" });
+        }
+        if (sonar > 0) {
+          g.save();
+          g.lineWidth = 5;
+          g.strokeStyle = "#92ffff";
+          g.globalAlpha = sonar * 0.55;
+          for (let j = 0; j < 2; j++) {
+            g.beginPath();
+            g.arc(ox, oy, 6 + j * 62 + (1.25 - sonar) * 436, 0, 6.29);
+            g.stroke();
+          }
+          g.restore();
         }
       },
       dir(d) {
         const at = cards[cursor];
         const dx = d === "left" ? -215 : d === "right" ? 215 : 0,
-          dy = d === "up" ? -179 : d === "down" ? 179 : 0;
+          dy = d === "up" ? -164 : d === "down" ? 164 : 0;
         const i = cards.findIndex((a) => a.x === at.x + dx && a.y === at.y + dy);
         if (i >= 0) cursor = i;
       },
@@ -295,7 +357,7 @@ export const parejas: GameDef = mission({
           ctx.sfx("flip");
           return;
         }
-        if (p.y < 244 && p.y > 180 && p.x > 476 && eyes > 0) {
+        if (p.y < 225 && p.y > 160 && p.x > 476 && eyes > 0) {
           eyes--;
           preview = 1.6;
           return;
@@ -308,7 +370,7 @@ export const parejas: GameDef = mission({
         cards.filter((x) => x.w.id === c.w.id).forEach((x) => (x.flash = 1.4));
       },
       solve() {
-        if (lock > 0) return;
+        if (lock > 0 || preview > 0) return;
         if (first) {
           const m = cards.find((x) => x !== first && x.w.id === first!.w.id && !x.done);
           if (m) flip(m);

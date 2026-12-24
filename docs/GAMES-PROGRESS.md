@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Parejas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Bandejas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -330,3 +330,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Race a rising lava shaft by building a staircase one letter at a time, then ride a chain lift through the unlocked vault.
 - Moved the climb to side chains and uncovered the picture. Grapple letters in sequence, bank lift boosts and stay ahead of lava. Flooded rooms, alternating sides and twin hot tiles change the route. Misses show the spelling and clear queued keys.
 - Replayed 1/5/10, including a deliberate miss and recovery. Lowered the lift to clear the banner. Contracts 70/70, WebKit full spellings and phone 10/10 each. Reviewed 40 captures.
+
+### Parejas · complete
+
+- Plays 1/5/10. Taps during preview appear to do nothing. A streak hides the top row. Tiny card labels and a long score strip obscure the purpose of the special cards.
+- Hook. Dive for paired relics before darkness closes in, using each recovered pair to flash the sonar across the next patch of seabed.
+- Early taps now commit immediately and show the queued flip. A pair reveals nearby cards, rows, columns, diagonals or distant corners across five depths. Moved streaks off the board. Paused air loss during listening and kept the selected face visible in mist.
+- Matched two pairs by sight on 1/5/10. Contracts 70/70. WebKit quick pairs and phone 10/10 each. Reviewed 40 captures, including buenas noches on two intact lines.
