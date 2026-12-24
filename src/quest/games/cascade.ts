@@ -1,9 +1,11 @@
+// La Honda de David: Goliath walks up a canyon. Boulders with pictures hang over the pass.
+// Drop the named one on him, piece by piece his armor goes, then one shot at the forehead ends it.
 import { reading } from "./listening";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { clamp } from "../draw";
-import { slab, oval, line, ring, type G } from "./field";
+import { actor, line, oval, ring, slab, tau, type G } from "./field";
 export const honda: GameDef = {
   id: "honda",
   mechanic: "slingshot",
@@ -12,408 +14,674 @@ export const honda: GameDef = {
   theme: "desert",
   goal: 8,
   howto: {
-    es: "Arrastra y suelta. La torre nombrada devuelve tu tiro.",
-    en: "Pull back and release. The named tower refunds your shot.",
+    es: "Arrastra y suelta. Tira la roca correcta sobre el gigante.",
+    en: "Pull back and release. Drop the right rock on the giant.",
   },
-  make: (c) => guided(c, "honda", () => cascade(c, true)),
+  make: (c) => guided(c, "honda", () => canyon(c)),
 };
-const ax = 163,
-  ay = 727,
-  ground = 892;
-type Piece = Pt & {
-  w: number;
-  h: number;
-  vy: number;
-  vx: number;
-  col: number;
-  kind: "gem" | "wood" | "stone" | "cap";
-  hp: number;
-};
-type Orb = Pt & { vx: number; vy: number };
-function label(g: G, t: string, x: number, y: number, size = 27, col = "#fff8da") {
-  g.fillStyle = col;
+type Stone = { fx: number; fy: number; x: number; y: number; age: number; gold: boolean };
+type Chip = Pt & { vx: number; vy: number; life: number; size: number; color: string; spin: number };
+type Phase = "play" | "drop" | "throw" | "final" | "fall";
+const FLIGHT = 0.42,
+  HAND = { x: 420, y: 770 };
+// Every two levels the canyon changes: still rocks, swinging rocks, wind, a sliding shield, a night of thrown rocks.
+const SKIES = [
+  ["#f7b27a", "#ffe6b0", "#c77b52", "#8f4b3a", "#e9b77e"],
+  ["#58b3d9", "#d9f3ee", "#b9794f", "#7c4636", "#e2bd86"],
+  ["#c98b5e", "#f3d59b", "#a4603f", "#6b382d", "#d6a468"],
+  ["#6f4a93", "#f49a86", "#7d4560", "#4b2a49", "#b9788a"],
+  ["#0c1738", "#34406f", "#3a3557", "#1d1a36", "#5b5175"],
+];
+function text(g: G, s: string, x: number, y: number, size: number, color = "#fff6d8") {
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
   g.textBaseline = "middle";
-  g.fillText(t, x, y);
+  g.lineWidth = size / 6;
+  g.strokeStyle = "#2a1420";
+  g.lineJoin = "round";
+  g.strokeText(s, x, y);
+  g.fillStyle = color;
+  g.fillText(s, x, y);
 }
-export function cascade(c: GameCtx, radio = false) {
-  c.manualEnd = true;
-  let lane = 1,
-    read = 0;
-  const quota = () => Math.ceil((stage * c.goal) / 5);
-  function armor() {
-    if (radio && !call && c.progress < quota() && !c.over) {
-      call = c.round(3);
-      read = 3.2;
+function poly(g: G, color: string | CanvasGradient, ...p: number[]) {
+  g.fillStyle = color;
+  g.beginPath();
+  g.moveTo(p[0], p[1]);
+  for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]);
+  g.closePath();
+  g.fill();
+}
+// One hundred units tall, feet at the origin. `armor` counts the pieces still on him.
+function goliath(g: G, armor: number, step: number, o: { club: number; hurt: number; dizzy: boolean; night: boolean }) {
+  const bronze = o.hurt > 0 ? "#fff1b8" : "#d9963a",
+    dark = "#8a5420",
+    skin = o.hurt > 0 ? "#ffd9b8" : "#c98a62",
+    shade = "#9c6244";
+  const s = Math.sin(step);
+  oval(g, 0, 1, 31, 4.5, "#1a0d1866");
+  for (const k of [-1, 1]) {
+    const lift = Math.max(0, k * s) * 5;
+    slab(g, k * 10 - 6.5, -36 - lift, 13, 33, shade, 5);
+    if (armor > 0) {
+      slab(g, k * 10 - 7, -24 - lift, 14, 18, bronze, 4);
+      line(g, k * 10, -22 - lift, k * 10, -9 - lift, dark, 1.4);
     }
-    if (keyed) aim = arc(lane); // slow search, only needed for arrow keys
+    slab(g, k * 10 - 8.5, -5 - lift, 17, 6, "#4b2a1e", 3);
   }
-  const level = (c as GameCtx & { level?: number }).level ?? 1;
-  const pieces: Piece[] = [],
-    bits: Orb[] = [];
-  let stage = 1,
-    stock = 0,
-    orb: Orb | undefined,
-    handle: Pt | undefined,
-    grab: Pt | undefined,
-    queued: Pt | undefined, // let go while the last stone settled
-    keyed = false, // arrow keys aim at a tower; fingers pull the sling
-    pulls = 0,
-    aim = { x: 97, y: 817 },
-    cool = 0,
-    clear = 0,
-    spent = 0,
-    chain = 0,
-    direct = 0,
-    age = 0,
-    boost = false,
-    retry = false;
-  let call: Round | undefined,
-    refunds = 0;
-  let verb = 0,
-    wind = 0,
-    clock = 0,
-    gold = false,
-    wild = false,
-    reveal = 0,
-    unlock = false,
-    first = -1,
-    medal = 0,
-    cross = false;
-  const split: Orb[] = [];
+  // kilt
+  poly(g, "#7d2032", -19, -46, 19, -46, 23, -27, -23, -27);
+  for (let i = -2; i <= 2; i++) line(g, i * 8, -44, i * 9.3, -28, "#c1443f", 2.4);
+  // torso
+  poly(g, skin, -25, -76, 25, -76, 18, -43, -18, -43);
+  line(g, 0, -71, 0, -52, shade, 1.4);
+  line(g, -13, -61, 13, -61, shade, 1.4);
+  if (armor > 1) {
+    poly(g, bronze, -25, -77, 25, -77, 19, -45, -19, -45);
+    for (let r = 0; r < 4; r++)
+      for (let i = -3 + r * 0.4; i <= 3 - r * 0.4; i++) {
+        g.strokeStyle = dark;
+        g.lineWidth = 1.1;
+        g.beginPath();
+        g.arc(i * 6, -72 + r * 7, 3.2, 0, Math.PI);
+        g.stroke();
+      }
+  }
+  slab(g, -20, -48, 40, 5, "#4b2a1e", 2);
+  // club arm
+  g.save();
+  g.translate(25, -72);
+  g.rotate(-0.25 - o.club * 2.3 + s * 0.12);
+  slab(g, -6, -3, 12, 27, skin, 6);
+  g.translate(0, 23);
+  g.rotate(-0.5);
+  line(g, 0, 4, 0, -30, "#6b452b", 5);
+  oval(g, 0, -35, 7.5, 12, "#7d5534");
+  for (const a of [-1, 1]) for (const b of [0, 1]) oval(g, a * 6.6, -40 + b * 9, 1.8, 1.8, "#d8d2c4");
+  g.restore();
+  // shield arm
+  g.save();
+  g.translate(-25, -72);
+  g.rotate(0.32 - s * 0.1);
+  slab(g, -6, -3, 12, 29, skin, 6);
+  if (armor > 3) {
+    oval(g, -2, 25, 18, 19, dark);
+    oval(g, -2, 25, 15.5, 16.5, bronze);
+    oval(g, -2, 25, 5.5, 6, "#ffe0a0");
+    for (let i = 0; i < 8; i++) oval(g, -2 + 11 * Math.cos((i * tau) / 8), 25 + 12 * Math.sin((i * tau) / 8), 1.4, 1.4, dark);
+  }
+  g.restore();
+  if (armor > 2) for (const k of [-1, 1]) oval(g, k * 25, -75, 9.5, 7.5, bronze);
+  // head
+  slab(g, -5, -82, 10, 8, shade, 3);
+  oval(g, 0, -89, 10.5, 11, skin);
+  poly(g, "#2b1a17", -10.5, -89, 10.5, -89, 7, -76, 0, -72, -7, -76);
+  oval(g, 0, -83.5, 3.6, 1.6 + o.club * 1.2, "#7a1f2b");
+  for (const k of [-1, 1]) {
+    if (o.dizzy) {
+      line(g, k * 4 - 1.6, -91.6, k * 4 + 1.6, -88.4, "#2b1a17", 1);
+      line(g, k * 4 + 1.6, -91.6, k * 4 - 1.6, -88.4, "#2b1a17", 1);
+    } else {
+      oval(g, k * 4, -90, 2.1, 1.6, "#fff");
+      oval(g, k * 4 - s * 0.4, -89.8, 1, 1.2, o.night ? "#ff3b1f" : "#2b1a17");
+      line(g, k * 7, -94, k * 1.6, -92, "#2b1a17", 1.7);
+    }
+  }
+  if (armor > 4) {
+    g.fillStyle = bronze;
+    g.beginPath();
+    g.ellipse(0, -93, 12, 11, 0, Math.PI, tau);
+    g.fill();
+    slab(g, -12.5, -95, 25, 4, dark, 1.5);
+    poly(g, "#c02f3a", -2.5, -103, 2.5, -103, 9, -112, -9, -112);
+    for (const k of [-1, 1]) slab(g, k * 10.5 - 2, -93, 4, 12, bronze, 1.5);
+  } else {
+    g.fillStyle = "#2b1a17";
+    g.beginPath();
+    g.ellipse(0, -97, 9.5, 4, 0, Math.PI, tau);
+    g.fill();
+  }
+}
+function david(g: G, spin: number, power: number, loaded: boolean, gold: boolean, ducking: number) {
+  oval(g, 360, 962, 62, 12, "#1a0d1866");
+  for (const k of [-1, 1]) slab(g, 360 + k * 20 - 11, 905, 22, 58, "#a5673f", 9);
+  poly(g, "#f0e2bd", 316, 838, 404, 838, 418, 925, 302, 925);
+  slab(g, 311, 880, 98, 12, "#9c3f33", 5);
+  slab(g, 300, 838, 22, 58, "#b97a4c", 11);
+  line(g, 398, 846, HAND.x - 8, HAND.y + 42, "#b97a4c", 21);
+  oval(g, 360, 812 + ducking * 14, 33, 35, "#b97a4c");
+  for (const [x, y, r] of [
+    [336, 800, 17],
+    [351, 786, 19],
+    [371, 785, 19],
+    [386, 800, 17],
+    [360, 806, 25],
+    [344, 820, 15],
+    [377, 820, 15],
+  ])
+    oval(g, x, y + ducking * 14, r, r, "#6b3a20");
+  line(g, 329, 803 + ducking * 14, 391, 803 + ducking * 14, "#e8b34a", 6);
+  const hx = HAND.x - 8,
+    hy = HAND.y + 38;
+  if (!loaded) {
+    line(g, hx, hy, hx + 10, hy + 46, "#e8cf9c", 4);
+    return;
+  }
+  const r = 44 + power * 22,
+    x = hx + Math.cos(spin) * r,
+    y = hy - 24 + Math.sin(spin) * r * 0.42;
+  if (power > 0.05) {
+    g.strokeStyle = gold ? "#ffe37a88" : "#fff3d066";
+    g.lineWidth = 7;
+    g.beginPath();
+    g.ellipse(hx, hy - 24, r, r * 0.42, 0, spin - 1.9, spin);
+    g.stroke();
+  }
+  line(g, hx, hy, x, y, "#e8cf9c", 4);
+  oval(g, x, y, 14, 14, gold ? "#ffd23c" : "#8d8f9c");
+  oval(g, x - 4, y - 4, 5, 5, gold ? "#fffbd6" : "#d6d8e2");
+}
 
-  function make() {
-    pieces.length = bits.length = split.length = 0;
-    gold = false;
-    medal = 0;
-    clock = 0;
-    wind = stage < 3 ? 0 : (stage % 2 ? 44 : -55) + (level - 5) * 6;
-    orb = handle = undefined;
-    cool = clear = 0;
-    stock = level >= 7 ? 5 : 6;
-    retry = false;
-    for (let col = 0; col < 3; col++) {
-      const x = 357 + 130 * col;
-      let y = ground;
-      function add(kind: Piece["kind"], w: number, h: number) {
-        pieces.push({ x, y: y - h / 2, w, h, kind, hp: kind === "stone" ? 2 : 1, col, vy: 0, vx: 0 });
-        y -= h;
-      }
-      const count = [
-        [1, 2, 3],
-        [2, 3, 1],
-        [3, 1, 2],
-        [3, 4, 3],
-        [2, 4, 4],
-      ][stage - 1][(col + level + 1) % 3];
-      if (stage > 2 && col === 0) add("stone", 112, 42);
-      for (let j = 0; j < count; j++) add(j === 0 && stage > 1 && col === level % 3 ? "stone" : "wood", 78, 79);
-      add("cap", 111, 29);
-      add("gem", 58, 58);
-      if (stage >= 3 && col === (level + stage) % 3) add("stone", 95, 52);
-      if (stage === 5 && col === 2) add("cap", 110, 26);
+export function canyon(c: GameCtx) {
+  c.manualEnd = true;
+  const level = (c as GameCtx & { level?: number }).level ?? 1,
+    zone = Math.min(4, Math.floor((level - 1) / 2)),
+    [sky, haze, rock, deep, path] = SKIES[zone],
+    march = 27 - level * 1.15; // seconds from the far end of the pass to David
+  let phase: Phase = "play",
+    phaseT = 0,
+    t = 0,
+    read = 0,
+    cool = 0,
+    near = 0.12,
+    step = 0,
+    push = 0,
+    dizzy = 0,
+    flash = 0,
+    shake = 0,
+    chain = 0,
+    gold = false,
+    calls = 0,
+    wind = 0,
+    fall = 0,
+    lane = 1,
+    keyed = false,
+    pulls = 0,
+    whirl = 0,
+    red = 0;
+  let call: Round | undefined,
+    shown: Round | undefined, // stays on the boulders while one of them is falling
+    stone: Stone | undefined,
+    pull: { x: number; y: number; dx: number; dy: number; gain: number } | undefined,
+    hot = -1,
+    threat: { age: number; time: number } | undefined,
+    hurled: { x: number; y: number; age: number } | undefined;
+  const chips: Chip[] = [],
+    heights = [0, 0, 0];
+  const armor = () => (phase === "final" || phase === "fall" ? 0 : Math.max(0, 5 - Math.floor((c.progress * 5) / c.goal)));
+  const size = () => 185 + near * 330,
+    feet = () => 575 + near * 262,
+    gx = () => 360 + Math.sin(step * 0.5) * (10 + near * 16) + (phase === "final" ? Math.sin(t * 2.1) * 58 : 0);
+  const brow = (): Pt => ({ x: gx(), y: feet() - size() * 0.94 });
+  function rockAt(i: number, when = t): Pt {
+    const swing = zone === 0 ? 0 : zone === 2 ? 12 : 26 + zone * 5;
+    return {
+      x: 128 + i * 232 + Math.sin(when * (0.9 + level * 0.05) + i * 2.1) * swing,
+      y: (i === 1 ? 296 : 338) + heights[i] + (zone ? Math.abs(Math.sin(when * 1.3 + i)) * 5 : 0),
+    };
+  }
+  const shieldX = (when = t) => 360 + 262 * Math.sin(when * (0.62 + level * 0.03));
+  const covered = (i: number, when = t) => zone === 3 && Math.abs(shieldX(when) - rockAt(i, when).x) < 74;
+  function threatAt(extra = 0): Pt {
+    const f = clamp((threat!.age + extra) / threat!.time, 0, 1);
+    return { x: gx() + 60 + (330 - gx() - 60) * f, y: feet() - size() * 0.8 + (800 - feet() + size() * 0.8) * f - Math.sin(f * Math.PI) * 60 };
+  }
+  function next() {
+    phase = "play";
+    phaseT = 0;
+    if (c.progress >= c.goal) {
+      phase = "final";
+      shown = undefined;
+      near = Math.min(near, 0.3);
+      shake = 0.5;
+      dizzy = 0;
+      gold = true;
+      c.setPrompt({ say: "", sub: "◎" });
+      c.sfx("bad");
+      return;
     }
-    armor();
+    call = shown = c.round(3);
+    calls++;
+    hot = -1;
+    read = 1.4;
+    for (let i = 0; i < 3; i++) heights[i] = Math.round(Math.random() * 34 - 17);
+    if (zone === 2 || zone === 4) wind = (Math.random() < 0.5 ? -1 : 1) * (38 + level * 4 + Math.random() * 30);
+    if (zone === 4 && calls % 2 === 0) threat = { age: -0.7, time: 3.9 };
   }
-  make();
-  const pulled = (p: Pt): Pt => ({ x: clamp(p.x, ax - 148, ax), y: clamp(p.y, ay - 30, ay + 155) });
-  function ball(p: Pt): Orb {
-    const dx = clamp(ax - p.x, 11, 148),
-      dy = clamp(p.y - ay, -30, 155);
-    return { x: ax, y: ay, vx: dx * 5.9, vy: -dy * 6.65 };
-  }
-  function project(a: Orb, dt: number) {
-    a.x += dt * (a.vx + 0.5 * dt * wind);
-    a.vx += dt * wind;
-    a.y += dt * a.vy + dt * dt * 561;
-    a.vy += dt * 1122;
-  }
-  function hit(a: Orb) {
-    return pieces.find((p) => p.hp > 0 && Math.abs(p.x - a.x) < p.w / 2 + 15 && Math.abs(p.y - a.y) < p.h / 2 + 15);
-  }
-  function breakPiece(p: Piece, force = 1) {
-    if (!p.hp) return;
-    p.hp = Math.max(0, p.hp - force);
-    if (!p.hp) {
-      c.fx.burst(p.x, p.y, p.kind === "gem" ? "#53fff7" : "#ffdd86", 12);
-      for (let j = -2; j <= 2; j++) bits.push({ x: p.x, y: p.y, vx: j * 81, vy: -88 - j * j * 29 });
-    }
-  }
-  function collide(p: Piece) {
-    if (first === -1) first = p.col;
-    if (p.kind === (stage < 3 ? "wood" : "stone")) medal |= 1;
-    if (verb === 2) medal |= 2;
-    if (call) {
-      const ok = call.options[p.col] === call.target;
-      c.answer(ok, p.x, p.y);
-      if (ok) {
-        stock++;
-        refunds++;
-        gold = p.kind === "gem";
-        boost = true;
-      }
-      call = undefined;
-      if (!ok || c.progress < quota()) return;
-    } else if (radio && c.progress < quota()) return;
-    if (p.kind === "gem") direct++;
-    breakPiece(p, boost || wild || (verb === 0 && p.kind === "stone") ? 2 : 1);
-    if (verb === 2 || wild) {
-      for (const q of pieces) if (q.hp && Math.hypot(q.x - p.x, q.y - p.y) < 137 && q.kind !== "gem") breakPiece(q, 2);
-    }
-    if (verb === 0 && p.kind === "cap") c.extraCoins++;
-    if (boost) for (const b of pieces) if (b.kind !== "gem" && Math.hypot(b.x - p.x, b.y - p.y) < 145) breakPiece(b);
-    c.sfx("pop");
-  }
-  function settle(dt: number) {
-    for (const p of pieces) {
-      if (!p.hp) continue;
-      p.vy += dt * 1070;
-      p.y += dt * p.vy;
-      let floor = ground,
-        base: Piece | undefined;
-      for (const a of pieces)
-        if (a.hp && a.y > p.y && Math.abs(p.x - a.x) < (p.w + a.w) / 2 && a.y - a.h / 2 < floor) {
-          floor = a.y - a.h / 2;
-          base = a;
-        }
-      if (p.y + p.h / 2 >= floor - 0.01) {
-        p.y = floor - p.h / 2;
-        if (p.kind === "gem" && p.vy > 211) {
-          chain++;
-          if (first !== p.col && !cross) {
-            cross = true;
-            c.extraCoins += 3;
-          }
-          if (!cross && p.col < 2) {
-            const q = pieces.find((z) => z.col === p.col + 1 && z.kind === "wood" && z.hp && Math.abs(z.y - p.y) < 98);
-            if (q) {
-              breakPiece(q);
-              cross = true;
-              c.extraCoins += 2;
-            }
-          }
-          breakPiece(p);
-          c.sfx("jump");
-        } else if (p.vy > 340 && base && base.kind === "wood" && p.kind === "cap") breakPiece(base);
-        p.vy = 0;
-      }
+  next();
+  function chipsAt(x: number, y: number, color: string, n: number, force = 1) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * tau,
+        v = (90 + Math.random() * 300) * force;
+      chips.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 180, life: 0.7 + Math.random() * 0.5, size: 7 + Math.random() * 15, color, spin: a });
     }
   }
+  const drag = () => {
+    const p = pull!;
+    return { x: clamp(360 - p.dx * 2.7, 24, 696), y: clamp(760 - Math.max(0, p.dy) * p.gain, 215, 760) };
+  };
   function shoot(p: Pt) {
-    if (read || c.over || clear || cool || orb || !stock) return;
-    // Each hill has its own stone: a diver, a blaster or a splitter.
-    verb = [0, 0, 2, 3, 2][stage - 1];
-    wild = gold;
-    gold = cross = false;
-    first = -1;
-    unlock = false;
-    orb = ball(p);
-    handle = undefined;
-    stock--;
-    spent++;
-    boost = false;
-    age = 0;
+    if (stone || cool > 0 || c.over || phase === "fall" || phase === "drop" || phase === "throw") return;
+    stone = { fx: HAND.x, fy: HAND.y, x: clamp(p.x + wind, 0, 720), y: p.y, age: 0, gold };
+    read = 0;
     c.sfx("flip");
   }
-  function act() {
-    if (orb && !boost) {
-      boost = true;
-      if (verb === 3 || wild) for (const d of [-1, 1]) split.push({ ...orb, vy: orb.vy + d * 217 });
-      if (verb === 2 || wild)
-        for (const p of pieces) if (p.hp && Math.hypot(orb.x - p.x, orb.y - p.y) < 117) collide(p);
-      if (verb === 1 || verb === 0) orb.vy += 380;
-      c.sfx("jump");
-    } else {
-      if (!keyed && !read && !cool && !clear) aim = arc(lane);
-      shoot(aim);
+  function land(s: Stone) {
+    stone = undefined;
+    cool = 0.18;
+    if (threat && threat.age > 0) {
+      const p = threatAt();
+      if (Math.hypot(p.x - s.x, p.y - s.y) < 74) {
+        threat = undefined;
+        c.fx.burst(p.x, p.y, "#ffb35c", 26);
+        chipsAt(p.x, p.y, "#7a7183", 12);
+        c.extraCoins++;
+        c.fx.popup(p.x, p.y - 40, "✦ +1", "#ffe37a");
+        c.sfx("pop");
+        return;
+      }
     }
+    if (phase === "final") {
+      const b = brow();
+      if (Math.hypot(b.x - s.x, b.y - s.y) < 34 + size() * 0.09) {
+        phase = "fall";
+        fall = 0;
+        flash = 0.5;
+        shake = 0.7;
+        c.fx.burst(b.x, b.y, "#fff3a6", 60);
+        c.sfx("good");
+        return;
+      }
+    } else if (call) {
+      let best = -1,
+        dist = 82;
+      for (let i = 0; i < 3; i++) {
+        const p = rockAt(i),
+          d = Math.hypot(p.x - s.x, p.y - s.y);
+        if (d < dist) {
+          best = i;
+          dist = d;
+        }
+      }
+      if (best >= 0) {
+        if (covered(best)) {
+          c.fx.burst(s.x, s.y + 40, "#ffd98a", 18);
+          c.fx.popup(s.x, s.y + 60, "🛡️", "#fff");
+          c.sfx("bad");
+          return;
+        }
+        strike(best, s);
+        return;
+      }
+    }
+    // Straight at the giant: only a golden stone gets through the bronze.
+    if (Math.abs(s.x - gx()) < size() * 0.27 && s.y > feet() - size() && s.y < feet()) {
+      if (s.gold && phase === "play") {
+        gold = false;
+        chain = 0;
+        dizzy = 4.5;
+        push = 0.24;
+        flash = 0.3;
+        c.extraCoins += 2;
+        c.fx.popup(gx(), feet() - size() - 10, "💫 +2", "#ffe37a");
+        c.fx.burst(s.x, s.y, "#ffe37a", 40);
+        c.sfx("good");
+      } else {
+        c.fx.burst(s.x, s.y, "#ffe9b0", 9);
+        c.sfx("tick");
+      }
+      return;
+    }
+    c.fx.burst(s.x, s.y, "#d9b98c", 8);
+    c.sfx("tick");
+  }
+  function strike(i: number, s: Stone) {
+    const p = rockAt(i),
+      ok = call!.options[i] === call!.target;
+    hot = i;
+    c.answer(ok, p.x, p.y);
+    call = undefined;
+    threat = undefined;
+    phaseT = 0;
+    if (ok) {
+      phase = "drop";
+      chain++;
+      push = s.gold ? 0.5 : 0.3;
+      gold = !s.gold && chain % 2 === 0;
+      if (s.gold) c.extraCoins++;
+    } else {
+      phase = "throw";
+      chain = 0;
+      gold = false;
+      hurled = { x: p.x, y: p.y, age: 0 };
+    }
+  }
+  function slam() {
+    near = 0.22;
+    red = 1;
+    shake = 0.8;
+    gold = false;
+    chain = 0;
+    threat = undefined;
+    c.hurt(360, 850);
   }
   function update(dt: number) {
-    if (c.over) return;
+    if (c.over && phase !== "fall") return;
     dt *= c.speed;
     read = reading(c, read - dt);
-    clock += dt;
-    reveal -= dt;
-    if (clear) {
-      clear = Math.max(0, clear - dt);
-      if (!clear) {
-        if (!retry) {
-          if (stage === 5) {
-            c.finish(c.progress >= c.goal);
-            return;
-          }
-          stage++;
-        }
-        make();
+    t += dt;
+    cool = Math.max(0, cool - dt);
+    dizzy = Math.max(0, dizzy - dt);
+    flash = Math.max(0, flash - dt);
+    shake = Math.max(0, shake - dt);
+    red = Math.max(0, red - dt);
+    phaseT += dt;
+    whirl += dt * (pull ? 9 + power() * 13 : 3);
+    for (const a of chips) {
+      a.life -= dt;
+      a.vy += dt * 900;
+      a.x += a.vx * dt;
+      a.y += a.vy * dt;
+      a.spin += dt * 7;
+    }
+    for (let i = chips.length - 1; i >= 0; i--) if (chips[i].life <= 0) chips.splice(i, 1);
+    if (push > 0 && phase !== "drop") {
+      const d = Math.min(push, dt * 0.9);
+      push -= d;
+      near = Math.max(0, near - d);
+    }
+    if (stone && (stone.age += dt) >= FLIGHT) land(stone);
+    if (phase === "drop") {
+      if (phaseT >= 0.42 && phaseT - dt < 0.42) {
+        const y = feet() - size() * 0.7;
+        chipsAt(gx(), y, rock, 16);
+        chipsAt(gx(), y, "#e0a043", 9, 1.3);
+        c.fx.burst(gx(), y, "#ffcf7a", 34);
+        flash = 0.28;
+        shake = 0.4;
+        dizzy = 0.9;
+        c.sfx("pop");
       }
+      if (phaseT >= 0.42 && push > 0) {
+        const d = Math.min(push, dt * 1.1);
+        push -= d;
+        near = Math.max(0, near - d);
+      }
+      if (phaseT > 0.85) next();
       return;
     }
-    const steps = Math.ceil(dt * 155);
-    for (let i = 0; i < steps; i++) {
-      const d = dt / steps;
-      for (const a of bits) project(a, d);
-      for (let j = split.length - 1; j >= 0; j--) {
-        const s = split[j];
-        project(s, d);
-        const q = hit(s);
-        if (q) collide(q);
-        if (q || s.y >= ground || s.x > 740) split.splice(j, 1);
+    if (phase === "throw") {
+      if (hurled && (hurled.age += dt) > 0.75) {
+        hurled = undefined;
+        red = 0.8;
+        shake = 0.5;
+        chipsAt(360, 860, rock, 18);
+        near = Math.min(0.9, near + 0.06);
       }
-      if (orb) {
-        age += d;
-        project(orb, d);
-        if (!unlock && Math.abs(orb.x - 269) < 19 && Math.abs(orb.y - 501) < 122) {
-          unlock = true;
-          reveal = 8;
-          c.sfx("good");
-        }
-        const p = hit(orb);
-        if (p) collide(p);
-        if (p || orb.y > ground || orb.x > 752 || age > 2.25) {
-          orb = undefined;
-          cool = 0.5;
-        }
-      }
-      settle(d);
+      if (phaseT > 1.05) next();
+      return;
     }
-    if (cool) {
-      cool = Math.max(0, cool - dt);
-      if (!cool) {
-        const wasCalled = !!call;
-        if (stock) armor();
-        if (!pieces.some((p) => p.hp && p.kind === "gem") && (!radio || c.progress >= quota())) {
-          clear = 1.45;
-          c.extraCoins += stock + Number(!!(medal & 1)) + Number(!!(medal & 2)) + Number(!!(medal & 4));
-          c.sfx("good");
-        } else if (!stock) {
-          retry = true;
-          clear = 1.4;
-          c.hurt(ax, ay);
-        }
-        // A stone let go early flies only if its word had already been called.
-        if (queued && wasCalled && !clear) shoot(queued);
-        queued = undefined;
+    if (phase === "fall") {
+      fall += dt * (fall < 0.3 ? 0.3 : 0.75);
+      if (fall >= 1 && fall - dt * 0.75 < 1) {
+        shake = 0.9;
+        chipsAt(360, 720, "#d8b17c", 34, 1.4);
+        c.fx.confetti(c.W);
+        c.sfx("win");
+      }
+      if (fall > 1.75) c.finish(true);
+      return;
+    }
+    if (threat) {
+      threat.age += dt;
+      if (threat.age >= threat.time) {
+        threat = undefined;
+        red = 1;
+        shake = 0.6;
+        chipsAt(360, 850, "#7a7183", 18);
+        c.hurt(360, 850);
+        if (c.over) return;
       }
     }
+    if (dizzy > 0 || (read > 0 && phase === "play")) return;
+    const old = step;
+    step += dt * (phase === "final" ? 11 : 4.4 + near * 2);
+    if (Math.floor(step / Math.PI) !== Math.floor(old / Math.PI) && near > 0.4) {
+      shake = Math.max(shake, 0.08 + near * 0.1);
+      if (near > 0.6) c.sfx("tick");
+    }
+    near += dt / (phase === "final" ? 8.5 : march);
+    if (near >= 1) slam();
+  }
+  const power = () => (pull ? clamp((Math.max(0, pull.dy) * pull.gain) / 430, 0, 1) : 0);
+  // Arrow keys and the help button aim for you: where the target will be when the stone arrives.
+  function lead(i: number): Pt {
+    if (threat && threat.age > 0.25) return { ...threatAt(FLIGHT), x: threatAt(FLIGHT).x - wind };
+    const p = phase === "final" ? { x: 360 + Math.sin((step + 11 * FLIGHT) * 0.5) * (10 + near * 16) + Math.sin((t + FLIGHT) * 2.1) * 58, y: brow().y } : rockAt(i, t + FLIGHT);
+    return { x: p.x - wind, y: p.y };
+  }
+  function act() {
+    if (phase === "play" || phase === "final") shoot(lead(lane));
   }
   function dir(d: Dir) {
-    if (d === "up") {
-      act();
-      return;
-    }
-    if (orb || cool || clear) return;
+    if (d === "up") return act();
     if (d === "down") return;
     keyed = true;
     lane = (lane + (d === "right" ? 1 : 2)) % 3;
-    aim = arc(lane);
   }
   function solve() {
-    if (clear || cool || orb || read || c.over) return;
-    lane = call ? call.options.indexOf(call.target) : (pieces.find((p) => p.hp && p.kind === "gem")?.col ?? 0);
-    shoot(arc(lane));
+    if (stone || cool > 0 || (phase !== "play" && phase !== "final")) return;
+    if (call) lane = call.options.indexOf(call.target);
+    if (phase === "play" && !(threat && threat.age > 0.25) && covered(lane, t + FLIGHT)) return;
+    act();
   }
-  function arc(col: number) {
-    let best = -Infinity,
-      choice: Pt | undefined;
-    const remaining = new Set(pieces.filter((p) => p.hp && p.kind === "gem").map((p) => p.col));
-    for (let x = 16; x < 151; x += 4)
-      for (let y = 720; y <= 882; y += 3) {
-        const a = ball({ x, y });
-        // Reject glancing paths past another tower even when frame subdivision changes.
-        let margin = 30;
-        for (let i = 0; i < 320 && a.x < 742 && a.y < ground; i++) {
-          project(a, 1 / 180);
-          for (const q of pieces) {
-            if (q.hp && q.col !== col)
-              margin = Math.min(
-                margin,
-                Math.max(Math.abs(q.x - a.x) - q.w / 2 - 15, Math.abs(q.y - a.y) - q.h / 2 - 15),
-              );
-          }
-          const p = hit(a);
-          if (!p) continue;
-          const value =
-            (p.col === col ? 1000 + margin * 8 : 0) +
-            (remaining.has(p.col) ? 200 : 0) +
-            (p.kind === "wood" ? 55 : p.kind === "cap" ? 33 : p.kind === "gem" ? 22 : 0) -
-            Math.abs(p.y - a.y) * 0.3 -
-            Math.abs(p.x - a.x) * 0.1;
-          if (value > best) {
-            best = value;
-            choice = { x, y };
-          }
-          break;
-        }
-      }
-    return choice ?? aim;
+  function scenery(g: G) {
+    const s = g.createLinearGradient(0, 120, 0, 600);
+    s.addColorStop(0, sky);
+    s.addColorStop(1, haze);
+    g.fillStyle = s;
+    g.fillRect(0, 0, 720, 1000);
+    if (zone === 4) {
+      for (let i = 0; i < 26; i++) oval(g, (i * 137) % 720, 150 + ((i * 71) % 230), 2.2, 2.2, i % 3 ? "#ffffff99" : "#ffe9a8");
+      oval(g, 600, 235, 34, 34, "#fdf3cf");
+      oval(g, 586, 227, 31, 31, sky);
+    } else oval(g, zone === 3 ? 190 : 470, zone === 3 ? 470 : 300, 62, 62, zone === 3 ? "#ffe0a3" : "#fff6cf");
+    poly(g, deep + "66", 0, 520, 130, 400, 230, 500, 330, 430, 450, 505, 560, 410, 720, 520, 720, 640, 0, 640);
+    // the pass
+    const f = g.createLinearGradient(0, 560, 0, 1000);
+    f.addColorStop(0, haze);
+    f.addColorStop(0.35, path);
+    f.addColorStop(1, rock);
+    g.fillStyle = f;
+    g.fillRect(0, 560, 720, 440);
+    for (let i = 0; i < 9; i++) {
+      const z = (i / 9) ** 2,
+        y = 590 + z * 400;
+      oval(g, 360 + ((i * 97) % 5 - 2) * (30 + z * 120), y, 16 + z * 62, 3 + z * 8, deep + "44");
+    }
+    // canyon walls
+    for (const k of [-1, 1]) {
+      const X = (n: number) => 360 + k * n;
+      poly(g, deep, X(360), 170, X(300), 215, X(262), 330, X(212), 470, X(170), 590, X(250), 640, X(360), 760);
+      poly(g, rock, X(360), 190, X(322), 240, X(300), 350, X(270), 470, X(236), 600, X(300), 670, X(360), 800);
+      for (let i = 0; i < 6; i++) line(g, X(360), 270 + i * 74, X(300 - i * 7), 282 + i * 62, deep + "88", 6);
+    }
+    if (zone === 0) {
+      // a stone bridge and two ledges carry the rocks
+      poly(g, rock, 60, 396, 660, 396, 640, 424, 470, 416, 360, 408, 250, 416, 80, 424);
+      line(g, 60, 396, 660, 396, haze, 5);
+    }
+  }
+  function boulder(g: G, i: number) {
+    const p = rockAt(i);
+    const falling = phase === "drop" && hot === i;
+    if (falling) {
+      const f = Math.min(1, phaseT / 0.42),
+        q = f * f;
+      p.x += (gx() - p.x) * f;
+      p.y += (feet() - size() * 0.75 - p.y) * q - Math.sin(f * Math.PI) * 40;
+      if (f >= 1) return;
+    } else if (phase === "throw" && hot === i) return;
+    if (zone && !falling) line(g, p.x + (360 - p.x) * 0.04, 150, p.x, p.y - 55, "#5b3a26", 7);
+    g.save();
+    actor(g, p.x);
+    g.translate(p.x, p.y);
+    if (falling) g.rotate(phaseT * 6 * (i - 1 || 1));
+    poly(g, deep, -70, 14, -58, -44, -18, -72, 34, -68, 68, -30, 72, 26, 40, 66, -26, 70, -60, 48);
+    poly(g, zone === 4 ? "#8b83a8" : "#b58d72", -63, 10, -52, -41, -17, -65, 31, -62, 61, -28, 64, 21, 36, 56, -24, 60, -54, 42);
+    poly(g, "#ffffff2e", -52, -41, -17, -65, 31, -62, 8, -38, -34, -24);
+    g.restore();
+    if (shown && !falling) {
+      const w = shown.options[i];
+      c.item(g, w, shown.mode, p.x, p.y, 92, { box: 104, hl: +(c.hintOn && w === shown.target) });
+      if (keyed && lane === i && phase === "play") ring(g, p.x, p.y, 78, "#ffd44f");
+    }
+    g.restore();
   }
   function draw(g: G) {
-    const grad = g.createLinearGradient(0, 0, 0, ground);
-    grad.addColorStop(0, "#433965");
-    grad.addColorStop(0.69, "#e89779");
-    grad.addColorStop(1, "#ffe1a4");
-    g.fillStyle = grad;
-    g.fillRect(0, 0, 720, 1000);
-    oval(g, 548, 388, 95, 95, "#ffdc8d");
-    for (let i = 0; i < 8; i++) oval(g, i * 126 - 65, 929, 174, 205 + 118 * Math.sin(i * 4), "#9c595f");
-    g.fillStyle = "#402b49";
-    g.fillRect(0, ground, 720, 120);
-    line(g, 0, ground, 720, ground, "#f4c876", 10);
-    for (const p of pieces) {
-      if (!p.hp) continue;
-      const { x, y, w, h, kind } = p;
-      if (kind === "gem") {
-        oval(g, x, y, 28, 28, "#134462");
-        ring(g, x, y, 25, "#59ffef");
-        label(g, call ? "🔒" : "◆", x, y, 29, "#9affff");
-      } else {
-        slab(g, x - w / 2, y - h / 2, w, h, kind === "stone" ? "#516079" : "#843f31", 6);
-        slab(g, x - w / 2 + 5, y - h / 2 + 5, w - 10, h - 11, kind === "stone" ? "#8893ae" : "#e79752", 4);
-        if (kind === "wood") for (const j of [-1, 1]) line(g, x - 28, y + j * 29, x + 28, y - j * 29, "#ffbe74", 8);
-        if (kind === "cap") for (const j of [-14, 4]) line(g, x + j - 8, y + 9, x + j + 8, y - 9, "#c9fbff", 4);
+    g.save();
+    if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
+    scenery(g);
+    // Goliath
+    g.save();
+    actor(g, gx());
+    const down = phase === "fall" ? clamp((fall - 0.3) / 0.7, 0, 1) ** 2 : 0;
+    g.translate(gx() - down * size() * 0.5, feet() + down * 60 - Math.abs(Math.sin(step)) * 5 * near);
+    g.rotate(down * 1.45);
+    g.scale(size() / 100, (size() / 100) * (1 - down * 0.25));
+    goliath(g, armor(), step, {
+      club: near > 0.8 && phase !== "fall" ? (near - 0.8) * 5 : 0,
+      hurt: flash,
+      dizzy: dizzy > 0 || phase === "fall",
+      night: zone === 4,
+    });
+    g.restore();
+    g.restore();
+    const b = brow();
+    if (dizzy > 0 || (phase === "fall" && fall < 0.5))
+      for (let i = 0; i < 4; i++)
+        text(g, "★", b.x + Math.cos(t * 5 + (i * tau) / 4) * size() * 0.2, b.y - 16 + Math.sin(t * 5 + (i * tau) / 4) * 10, 18 + near * 14, "#ffe37a");
+    if (phase === "final") {
+      const r = 34 + size() * 0.09;
+      ring(g, b.x, b.y, r + Math.sin(t * 9) * 5, "#fff27a");
+      oval(g, b.x, b.y - 4, 9, 9, "#ff4a34");
+    }
+    if (phase !== "final" && phase !== "fall") for (let i = 0; i < 3; i++) boulder(g, i);
+    if (zone === 3 && phase === "play") {
+      const x = shieldX();
+      line(g, 0, 420, 720, 420, "#5b3a26", 6);
+      g.save();
+      actor(g, x);
+      oval(g, x, 414, 70, 44, "#7d4b1d");
+      oval(g, x, 412, 62, 37, "#d9963a");
+      oval(g, x, 410, 17, 11, "#ffe6ad");
+      g.restore();
+      g.restore();
+    }
+    if (wind) {
+      const k = Math.sign(wind);
+      for (let i = 0; i < 9; i++) {
+        const x = (((t * wind * 5 + i * 173) % 860) + 860) % 860 - 70,
+          y = 250 + ((i * 67) % 400);
+        line(g, x, y, x - k * (40 + Math.abs(wind) * 0.5), y, "#ffffff66", 3);
+      }
+      text(g, (k > 0 ? "→" : "←").repeat(Math.abs(wind) > 72 ? 2 : 1), 360, 222, 38, "#ffffff");
+    }
+    if (threat && threat.age > 0) {
+      const p = threatAt(),
+        f = threat.age / threat.time;
+      g.save();
+      actor(g, p.x);
+      oval(g, p.x, p.y, 20 + f * 46, 20 + f * 46, "#2a2238");
+      oval(g, p.x - 4, p.y - 4, 16 + f * 40, 16 + f * 40, "#7a7183");
+      g.restore();
+      g.restore();
+      ring(g, p.x, p.y, 40 + f * 40, "#ff6a4a", 1 - f);
+    }
+    if (hurled) {
+      const f = hurled.age / 0.75,
+        x = hurled.x + (360 - hurled.x) * f,
+        y = hurled.y + (840 - hurled.y) * f - Math.sin(f * Math.PI) * 120,
+        r = 60 + f * 90;
+      g.save();
+      actor(g, x);
+      oval(g, x, y, r, r, deep);
+      oval(g, x - 8, y - 8, r - 12, r - 12, "#b58d72");
+      g.restore();
+      g.restore();
+    }
+    for (const a of chips) {
+      g.save();
+      g.globalAlpha = Math.min(1, a.life * 2);
+      g.translate(a.x, a.y);
+      g.rotate(a.spin);
+      slab(g, -a.size / 2, -a.size / 2, a.size, a.size * 0.8, a.color, 3);
+      g.restore();
+    }
+    // aim
+    const aim = pull && pull.dy > 14 ? drag() : undefined;
+    if (aim && !stone && (phase === "play" || phase === "final")) {
+      const X = clamp(aim.x + wind, 0, 720),
+        n = 13,
+        show = level < 7 ? n : 8;
+      for (let i = 1; i < show; i++) {
+        const f = i / n;
+        const x = HAND.x + (aim.x - HAND.x) * f + (X - aim.x) * f * f,
+          y = HAND.y + (aim.y - HAND.y) * f - Math.sin(f * Math.PI) * 46;
+        oval(g, x, y, 8 - f * 4, 8 - f * 4, gold ? "#ffe37a" : "#fff8dc");
+      }
+      if (show === n) {
+        ring(g, X, aim.y, 25, gold ? "#ffd23c" : "#ffffff");
+        oval(g, X, aim.y, 5, 5, "#ff4a34");
       }
     }
-    if (call)
-      call.options.forEach((w, i) => {
-        const gem = pieces.find((p) => p.col === i && p.kind === "gem")!;
-        const y = 291;
-        line(g, gem.x, y + 42, gem.x, gem.y - 32, keyed && i === lane ? "#fc5" : "#fff5cd", keyed && i === lane ? 9 : 3);
-        c.item(g, w, call!.mode, gem.x, y, 96, { box: 108, hl: +(c.hintOn && w === call!.target) });
-      });
-    for (const a of bits) if (a.y < ground) slab(g, a.x, a.y, 12, 11, "#ffbf79", 3);
-    line(g, ax, ground, ax, ay + 63, "#4d2931", 28);
-    for (const j of [-1, 1]) line(g, ax, ay + 70, ax + j * 36, ay, "#633630", 21);
-    if (!orb && !clear && (!cool || handle)) {
-      const p = handle ? pulled(handle) : keyed ? aim : { x: ax, y: ay };
-      for (const j of [-1, 1]) line(g, ax + j * 36, ay, p.x, p.y, "#4b2458", 9);
-      const a = ball(p);
-      const dots = !handle && !keyed ? 0 : reveal > 0 || level < 4 ? 42 : level < 7 ? 24 : 15;
-      for (let i = 0; i < dots; i++) {
-        project(a, 0.048);
-        if (a.y > ground || a.x > 735 || hit(a)) break;
-        oval(g, a.x, a.y, 5, 5, "#fff3c4");
-      }
-      oval(g, p.x, p.y, 24, 24, "#ffe264");
-      ring(g, p.x, p.y, 27, "#fff6c2");
-      if (!handle && !keyed && pulls < 2) {
-        // Show the pull until the player has done it twice.
-        const u = (c.t % 1.6) / 1.6;
-        label(g, "👆", ax - 105 * u, ay + 45 + 80 * u, 54);
-      }
+    if (stone) {
+      const f = stone.age / FLIGHT,
+        x = stone.fx + (stone.x - stone.fx) * f,
+        y = stone.fy + (stone.y - stone.fy) * f - Math.sin(f * Math.PI) * 46;
+      if (stone.gold) oval(g, x, y, 30 - f * 12, 30 - f * 12, "#ffe37a77");
+      oval(g, x, y, 17 - f * 8, 17 - f * 8, stone.gold ? "#ffd23c" : "#6f7280");
     }
-    if (orb) oval(g, orb.x, orb.y, 19, 19, boost ? "#71fbff" : "#ffe56b");
-    slab(g, 29, 164, 662, 61, "#302542");
-    label(g, "⚑ " + stage + " / 5", 146, 194);
-    label(g, "● " + stock, 353, 194);
-    label(g, "◆ " + (direct + chain), 572, 194);
-    if (clear) label(g, retry ? "↶" : "✓", 360, 377, 83);
-    if (keyed) label(g, "▼", 357 + 130 * lane, 365, 32, "#ffd44f");
-    for (const s of split) oval(g, s.x, s.y, 16, 16, "#ff8647");
+    david(g, whirl, power(), !stone && phase !== "fall", gold, red > 0 ? 1 : 0);
+    if (!keyed && !pull && pulls < 2 && phase === "play" && !stone) {
+      const u = (c.t % 1.5) / 1.5;
+      line(g, 520, 790, 520, 790 + 130 * u, "#ffffff88", 10);
+      text(g, "👆", 520, 800 + 130 * u, 58);
+    }
+    // danger closes in from the edges
+    const fear = Math.max(red * 0.75, clamp((near - 0.62) * 1.5, 0, 0.55) * (0.65 + 0.35 * Math.sin(t * 9)));
+    if (fear > 0.02 && phase !== "fall") {
+      const v = g.createRadialGradient(360, 560, 260, 360, 560, 640);
+      v.addColorStop(0, "#ff200000");
+      v.addColorStop(1, "#ff2000");
+      g.globalAlpha = fear;
+      g.fillStyle = v;
+      g.fillRect(-20, -20, 760, 1040);
+      g.globalAlpha = 1;
+    }
+    g.restore();
+    // armor left on the giant
+    if (phase !== "fall")
+      for (let i = 0; i < 5; i++) {
+        const on = i < armor();
+        oval(g, 288 + i * 36, 176, 14, 14, "#2a1420aa");
+        oval(g, 288 + i * 36, 176, 10, 10, on ? "#e8a63f" : "#ffffff33");
+      }
   }
   onSurge(c, () => {
+    gold = true;
+    dizzy = Math.max(dizzy, 4);
     wind = 0;
-    stock += 2;
+    threat = undefined;
   });
   return {
     draw,
@@ -422,49 +690,52 @@ export function cascade(c: GameCtx, radio = false) {
     act,
     dir,
     down(p: Pt) {
-      if (orb) {
-        act();
-        return;
-      }
-      if (!clear) {
-        // Never make the thumb wait: pull while the word plays or the last stone settles.
-        // The pull starts wherever the thumb lands, so it never hides the sling.
-        grab = p;
-        handle = { x: ax, y: ay };
-        keyed = false;
-      }
+      if (phase === "fall") return;
+      // The pull starts wherever the thumb lands. Low on the screen there is less room, so it counts for more.
+      pull = { x: p.x, y: p.y, dx: 0, dy: 0, gain: Math.max(2.9, 545 / Math.max(48, 925 - p.y)) };
+      keyed = false;
     },
     move(p: Pt) {
-      if (handle && grab) handle = { x: ax + p.x - grab.x, y: ay + p.y - grab.y };
+      if (pull) {
+        pull.dx = p.x - pull.x;
+        pull.dy = p.y - pull.y;
+      }
     },
     up(p: Pt) {
-      if (handle && grab) {
-        const q = { x: ax + p.x - grab.x, y: ay + p.y - grab.y };
-        handle = grab = undefined;
-        if (q.x < ax - 18) {
-          pulls++;
-          read = 0;
-          if (cool) queued = q;
-          else shoot(q);
-        }
+      if (!pull) return;
+      pull.dx = p.x - pull.x;
+      pull.dy = p.y - pull.y;
+      const far = pull.dy > 24,
+        aim = drag();
+      pull = undefined;
+      if (far && !stone && cool <= 0.18 && (phase === "play" || phase === "final")) {
+        pulls++;
+        cool = 0;
+        shoot(aim);
+      } else if (!far && !stone && cool <= 0 && (phase === "play" || phase === "final")) {
+        // A tap without a pull just drops the stone at David's feet, and the hand shows the pull again.
+        stone = { fx: HAND.x, fy: HAND.y, x: 470, y: 850, age: 0, gold: false };
+        pulls = 0;
+        c.sfx("flip");
       }
     },
     dbg: () => ({
+      phase,
       read,
       lane,
       marked: !!call,
-      stock,
-      refunds,
-      stage,
-      spent,
-      chain,
-      direct,
-      orb,
-      aim,
-      cool,
-      clear,
-      retry,
-      pieces,
+      want: call ? call.options.indexOf(call.target) : -1,
+      pull,
+      ready: !stone && cool <= 0 && (phase === "play" || phase === "final"),
+      blocked: [0, 1, 2].map((i) => covered(i, t + FLIGHT)),
+      threat: !!threat && threat.age > 0.25,
+      near,
+      gold,
+      armor: armor(),
+      rocks: [0, 1, 2].map((i) => rockAt(i, t + FLIGHT)),
+      wind,
+      stone: !!stone,
+      brow: brow(),
     }),
   };
 }

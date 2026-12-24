@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Paused after Bandejas, the last finished game (47 of 55). Eight games remain. The final all-game rerun is pending. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. 48 of 55 finished; Honda is the latest. Seven games remain: Frases, Simón, Ladrillos, Flipper, Ahorcado, Adivina, Crucigrama. The final all-game rerun is pending. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -344,3 +344,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Work a two-belt market rush, catching parcels for the calling shopper and launching a trolley that chains deliveries for tips.
 - Highlighted the calling shopper and kept three parcels visible. Taps or drags dispatch the selected parcel. A trolley bundles extra units and correct goods route home even after an off-center drop. Five market routes vary belt motion. The final inspection rewards a clean run.
 - Replayed 1/5/10 and separated trolley and belt positions after seeing a duplicate. Three 70/70 contracts and WebKit phone 10/10. Reviewed 40 captures. The initial tap test repeated the first parcel because it lost the speech hook. It now follows successive calls and requires at least two deliveries. Three consecutive WebKit tap runs passed 10/10 each.
+
+### Honda · complete
+
+- Plays 1/5/10. Small towers and a cyan crystal gave no reason to care about a hit. A correct word only refunded a stone. Every level was the same three stacks at sunset, and nothing threatened David, so waiting was free.
+- Hook. Goliath walks up the canyon at you; sling the named boulder down on him, piece by piece his armor breaks, then one stone at the forehead brings him down.
+- New scene, giant, sling and round. The pull starts under either thumb. Two right in a row load a golden stone: double force on the next boulder, or stun the giant with it. A wrong boulder is caught and thrown back. If he reaches David it costs a heart. Levels change in pairs: still rocks, swinging rocks, wind, a sliding shield, then night with rocks thrown at you that can be shot down. The final duel has a moving target and no word prompt.
+- Real-touch play won 1/3/5/7/8/9/10. Standing still and always choosing wrong both lose. It found a shield frozen over the answer at 7 and 8 (the scene paused at every new word; now only before the first touch) and too little room to pull from low on the screen. Contract 28/28, all games 1567/1567, new words 10/10, reckless 20 runs and no wins, phone 4/4 in Chromium. A tap alone is not an answer here, so the tap check reports none. Two how-to clips recorded and verified.

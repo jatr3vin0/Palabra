@@ -171,9 +171,9 @@ export const lessons = {
     "Claim a lit match with the middle button. Keep the ball above the drain.",
   ],
   honda: [
-    "Drag back anywhere, aim along the dots and let go. Tap in flight to use the stone's power.",
-    "Hit the named tower first",
-    "A first hit refunds your shot. Break all cyan crystals before you run out.",
+    "Pull back anywhere, aim along the dots and let go.",
+    "Drop the named rock on the giant",
+    "Two right in a row give a golden stone: use it on the next rock for double force, or stun the giant with it.",
   ],
   misiles: [
     "Tap ahead of a falling comet so it enters the expanding blast.",

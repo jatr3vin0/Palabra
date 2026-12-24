@@ -45,6 +45,8 @@ const live = new Set(
     " ",
   ),
 );
+// These wait for the first touch of a run only. Freezing again at every word would stop a moving target mid-swing.
+const flowing = new Set(["honda"]);
 
 export function withListening(game: GameDef): GameDef {
   if (!countdown.has(game.id) && !live.has(game.id) && !board.has(game.id)) return game;
@@ -58,13 +60,15 @@ export function withListening(game: GameDef): GameDef {
       let action = false;
       let captured = false;
       let count = 0;
+      let started = false;
       const badges: Badge[] = [];
       const { round, answer, item } = c;
       c.round = function (...args) {
         active = round.apply(c, args);
         action = false;
         s.choice = buffered = undefined;
-        s.acted = false;
+        started ||= s.acted;
+        s.acted = started && flowing.has(game.id);
         s.reading = countdown.has(game.id);
         s.waiting = board.has(game.id);
         count = 0;

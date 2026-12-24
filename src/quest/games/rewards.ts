@@ -21,7 +21,7 @@ export const rewards: Record<LessonId, string> = {
   excava: "Power drill + helmet",
   selva: "Rapid fire + coat",
   aviones: "Wing escort + loop",
-  honda: "Blast + refund",
+  honda: "Rockfall",
   simon: "Echo shield",
   rayo: "Max power + charge",
   comecocos: "Fright mode",

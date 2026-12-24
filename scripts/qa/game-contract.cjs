@@ -450,9 +450,10 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           input(dest === state.lane ? undefined : dest > state.lane ? "right" : "left");
         }
       } else if (id === "honda") {
-        if (!state.clear && !state.orb && !state.cool && !state.read) {
-          const dest = state.marked && !blind ? pick() : (state.pieces.find((p) => p.hp && p.kind === "gem")?.col ?? 0);
-          input(state.lane === dest ? undefined : "right");
+        if (state.ready && !state.read) {
+          const dest = state.marked && !blind ? pick() : state.lane;
+          if (state.lane !== dest) input("right");
+          else if (state.threat || !state.marked || !state.blocked[dest]) input();
         }
       } else if (id === "ladrillos") {
         if (!state.clear && !state.drain) {

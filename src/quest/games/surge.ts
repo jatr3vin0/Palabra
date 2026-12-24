@@ -23,7 +23,7 @@ export const specials: Record<LessonId, [string, string]> = {
   excava: ["Turbo drill", "Get a fast drill, a helmet and three extra pumps."],
   selva: ["Coolant", "Vent all heat, recharge rapid fire and get a protective coat."],
   aviones: ["Flying squad", "Clear incoming fire and summon both wing planes."],
-  honda: ["Calm skies", "Stop the wind and add two shots."],
+  honda: ["Golden stone", "Stun the giant, still the wind and load a golden stone."],
   simon: ["Second chance", "Bank a shield and get extra time during your turn."],
   rayo: ["Flare", "Sweep enemy fire and hit vulnerable enemies."],
   comecocos: ["Ghost chase", "Turn the tables on pursuers for eight seconds."],

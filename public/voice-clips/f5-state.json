@@ -58418,12 +58418,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/cf8800bda95abadbb965f28b9e1ec7e7b105b065.mp3": {
-"text": "¿Cómo se juega? Arrastra y suelta. La torre nombrada devuelve tu tiro.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/9bf3e819f661f0c60b0e374d2010f9be4c8e14d5.mp3": {
 "text": "Dispara al robot correcto. Rescata viajeros y destruye torres y núcleo.",
 "status": "f5",
@@ -59504,12 +59498,6 @@
 "score": 0.99,
 "tries": 1
 },
-"narrator/db875be2366893151075f8252579aadba85ec4a8.mp3": {
-"text": "Arrastra y suelta. La torre nombrada devuelve tu tiro.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/5c2955228c4829736290f667be1a09013e7b2f38.mp3": {
 "text": "Lanza el módulo por ranuras y protege el lado indicado.",
 "status": "f5",
@@ -59845,6 +59833,18 @@
 "status": "f5",
 "score": 1.0,
 "tries": 3
+},
+"narrator/55f3c73d4ff70ae01aca03117082726e6cbed1fa.mp3": {
+"text": "Arrastra y suelta. Tira la roca correcta sobre el gigante.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ae080c05609e10def214ede4e8b5648d8c29e56b.mp3": {
+"text": "¿Cómo se juega? Arrastra y suelta. Tira la roca correcta sobre el gigante.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }
