@@ -72,7 +72,7 @@ if(get('pv-go',0)){try{L.removeItem('pv-go')}catch{}journey(false)}
 const pick=(box,list,cur,set)=>{list.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',v===cur);b.onclick=()=>{set(v);for(const x of $(box).children)x.setAttribute('aria-pressed',x===b)};$(box).append(b)})};
 let lv=1,who=get('pv-who','girl'),arm=get('pv-arm',0),seen=false,opened=get('pv-opened',[]);
 pick('ph',[['girl','Girl'],['boy','Boy']],who,v=>put('pv-who',who=v));pick('pa',[[0,'None'],...[1,2,3,4,5,6,7,8].map(n=>[n,n])],arm,v=>put('pv-arm',arm=v));pick('pl',[1,2,3,4,5,6,7,8,9,10].map(n=>[n,n]),1,v=>lv=v);
-const start=async(run,near)=>{window.__voiceNear?.(near);if(mode==='journey'){location.reload();return}await load('tester');await window.__clipBoot.catch(()=>{});const q=window.__quest,s=q.save();for(let i=0;i<3;i++)q.learn(i);
+const start=async(run,near)=>{if(mode==='journey'){location.reload();return}await load('tester');await window.__clipBoot.catch(()=>{});window.__voiceNear?.(near);const q=window.__quest,s=q.save();for(let i=0;i<3;i++)q.learn(i);
  s.gender=who;s.stage=2;s.gear=Object.fromEntries(['belt','breastplate','shoes','shield','helmet','sword'].map(k=>[k,arm]));q.closeAll();run(q,s);$('pm').hidden=true;$('pb').hidden=true;seen=false};
 for(let n=1;n<=40;n++){const b=document.createElement('button');b.textContent=n;b.onclick=()=>start((q,s)=>{s.route=n-1;q.path(n-1)},n);$('pr').append(b)}
 IDS.forEach((id,n)=>{const b=document.createElement('button'),t=document.createElement('b'),m=document.createElement('small');b.dataset.g=id;t.textContent=(n+1)+'. '+NM[id][0];m.textContent=NM[id][1];b.append(t,m);if(opened.includes(id))b.className='d';

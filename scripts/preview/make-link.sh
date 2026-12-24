@@ -1,8 +1,8 @@
 # phone link, round 17: the real game from the first road + the tester. Voices in small packs, first roads first.
-. /tmp/claude-0/s/231072096503/scratchpad/pe.sh; cd $S/gr; D=$S/link; rm -rf $D $S/dpv; bun $S/st.ts >/dev/null
+. /tmp/claude-0/s/231072096503/scratchpad/pe.sh; cd $S/gr; D=/home/user/lk; rm -rf $D $S/dpv; bun $S/st.ts >/dev/null
 bunx vite build -c vite.quest.config.ts --base=./ --outDir $S/dpv > $S/dpv.o 2>&1 || { tail $S/dpv.o; exit 1; }
 mkdir -p $D/assets $D/v; cp $S/dpv/assets/quest-*.js $S/dpv/assets/quest-*.css $S/dpv/assets/road.gen-*.js $D/assets/; cp public/favicon.png $D/ 2>/dev/null || cp dist-preview/favicon.png $D/
-cp -r public/pictos public/hero $D/
+cp -r public/pictos public/hero $D/; rm -f $D/hero/stage-*.webp
 python3 - $D <<'P'
 import json,re,os,sys,glob
 S=os.environ['S'];D=sys.argv[1]+'/';C='public/voice-clips/'
