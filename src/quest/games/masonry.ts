@@ -1,10 +1,11 @@
-import { navigate } from "./listening";
-import { controls } from "./padStart";
+// Ladrillos de Palabras: break into Doubting Castle. Steer the rally at the named door; the ball
+// catches fire and brings the wall down above it. Then break Giant Despair's lock and free the pilgrims.
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Round, Pt } from "../engine";
 import { clamp } from "../draw";
-import { line, oval, slab, retain, type G } from "./field";
+import { actor, line, oval, ring, runner, slab, type G } from "./field";
+import { debris, dread, poly, sky, text } from "./art";
 export const ladrillos: GameDef = {
   id: "ladrillos",
   mechanic: "breakout",
@@ -13,465 +14,629 @@ export const ladrillos: GameDef = {
   theme: "castle",
   goal: 8,
   howto: {
-    es: "Rompe ambas paredes. Atrapa el objeto nombrado para ensanchar tu pala.",
-    en: "Clear both walls. Catch the named supply to widen your paddle.",
+    es: "Mueve la pala. Lanza la bola a la puerta correcta y derrumba el castillo.",
+    en: "Move the paddle. Send the ball at the right door and bring down the castle.",
   },
-  make: (c) => guided(c, "ladrillos", () => masonry(c, true)),
+  make: (c) => guided(c, "ladrillos", () => masonry(c)),
 };
-type Brick = Pt & { hp: number; row: number };
-const py = 800,
+type Brick = Pt & { hue: number; fall: number };
+type Drop = Pt & { kind: "wide" | "multi" | "coin" | "rock" };
+type Ball = Pt & { vx: number; vy: number; lock: number };
+const py = 822,
   r = 15,
-  min = 31,
-  max = 689,
-  top = 225;
-const hues = ["#fb768b", "#ffa764", "#ffcf61", "#55dcc2", "#67afe7"];
-function label(g: G, t: string, x: number, y: number, s = 27, col = "#fff4de") {
-  g.font = "900 " + s + "px system-ui";
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.fillStyle = col;
-  g.fillText(t, x, y);
-}
-function mirror(x: number) {
-  const w = max - min;
-  return max - Math.abs(((((x - min) % (w * 2)) + 2 * w) % (w * 2)) - w);
-}
-export function masonry(c: GameCtx, radio = false) {
+  left = 27,
+  right = 693,
+  top = 196,
+  reach = 1.3;
+const LOOK = [
+  { sky: ["#8fc7e8", "#f6e3b4", "#c9b07a"], brick: ["#b9836a", "#a8725c", "#c89478"], hill: "#7f9a62" },
+  { sky: ["#f0a86a", "#f9dca2", "#b98a5a"], brick: ["#9a6a72", "#8a5a66", "#ad7a80"], hill: "#8a6a52" },
+  { sky: ["#6f8596", "#b9c4bd", "#6d7a68"], brick: ["#7e8794", "#6d7684", "#8f99a6"], hill: "#4f6052" },
+  { sky: ["#51356f", "#c96a78", "#5a3a4a"], brick: ["#6c5a8c", "#5d4c7c", "#7f6ca0"], hill: "#3f2a42" },
+  { sky: ["#0a1230", "#2b2f5e", "#191a33"], brick: ["#46507c", "#3a4370", "#56618f"], hill: "#141830" },
+];
+export function masonry(c: GameCtx) {
   c.manualEnd = true;
-  const remove = controls(c, "ladrillos", ["↗", "⇧"]);
-  const quota = () => Math.floor((wall * c.goal) / 2);
-  function load() {
-    if (!kit && radio && c.progress < quota()) {
-      kit = c.round(3);
-      ky = 368;
-    }
-  }
-  const level = (c as GameCtx & { level?: number }).level ?? 1;
-  const b = { x: 360, y: py - 32, vx: 0, vy: 0 };
-  const bricks: Brick[] = [],
-    trail: Pt[] = Array.from({ length: 9 }, () => ({ x: 360, y: 870 }));
-  let wall = 0,
-    x = 360,
-    target = 360,
+  const level = (c as GameCtx & { level?: number }).level ?? 1,
+    zone = Math.min(4, Math.floor((level - 1) / 2)),
+    look = LOOK[zone],
+    bits = debris();
+  const b: Ball = { x: 360, y: py - 30, vx: 0, vy: 0, lock: -1 };
+  const extras: Ball[] = [],
+    drops: Drop[] = [],
+    bricks: Brick[] = [],
+    trail: Pt[] = [];
+  let x = 360,
+    goto = 360,
+    angle = 0.35, // between two doors, so a stray first tap chooses nothing
     ready = true,
+    t = 0,
     drain = 0,
-    clear = 0,
-    damage = 0,
-    points = 0,
-    streak = 0,
-    longest = 0,
+    wide = 0,
+    small = 0,
+    fire = 0,
+    wait = 0,
     returns = 0,
-    behind = 0;
-  let kit: Round | undefined,
-    ky = 0,
-    boost = 0,
-    cool = 0;
-  const extras: (typeof b)[] = [],
-    caps: (Pt & { k: number })[] = [],
-    shots: Pt[] = [];
-  let laser = false,
-    sticky = false,
-    angle = 0.34,
-    gun = 0,
-    speedWarn = 0,
-    tier = 0,
-    warp = false,
-    crab = 0,
-    time = 0,
-    bank = 0;
-  const cx = (i: number) => 155 + 205 * i;
-  function supply(dt: number) {
-    boost -= Math.sign(boost) * Math.min(Math.abs(boost), dt);
-    cool -= dt;
-    if (!kit) return;
-    ky += dt * 117;
-    if (ky < py - 37) return;
-    const w = kit.target,
-      hit = clamp(Math.round((x - 155) / 205), 0, 2);
-    if (hit >= 0) {
-      const ok = kit.options[hit] === w;
-      c.answer(ok, x, py);
-      boost = ok ? 11 : -3;
-      if (ok) points += 400;
-      if (ok) laser = true;
-      c.fx.burst(x, py, ok ? "#66ffe3" : "#ff7766", 14);
-    }
-    kit = undefined;
-    cool = 0.35;
-  }
-  const width = () => Math.max(138, 216 - level * 4 - wall * 13) + (boost > 0 ? 124 : boost < 0 ? -42 : 0);
-  const speed = () => Math.min(1010, 672 + level * 12 + wall * 24 + damage * 4 + Math.min(tier, 2) * 20);
-  function reset() {
-    extras.length = caps.length = shots.length = 0;
-    laser = sticky = warp = false;
-    angle = 0.34;
-    kit = undefined;
-    boost = 0;
-    ready = true;
-    b.x = target = x = 360;
-    b.y = py - 32;
-    b.vx = b.vy = 0;
+    shake = 0,
+    red = 0,
+    pop = 0, // doors dropping into place
+    rage = 0,
+    boss = false,
+    chains = 3,
+    free = 0,
+    throwIn = 3,
+    touched = false,
+    holding = false,
     streak = 0;
-    for (const p of trail) {
-      p.x = b.x;
-      p.y = b.y;
+  let call: Round | undefined,
+    shut: { i: number; age: number; ok: boolean } | undefined;
+  // Two towers, a curtain wall and battlements: 9 columns, tall at the sides and the middle.
+  for (let col = 0; col < 9; col++) {
+    const high = [5, 5, 3, 4, 5, 4, 3, 5, 5][col];
+    for (let row = 0; row < high; row++) bricks.push({ x: 56 + col * 76, y: 416 - row * 38, hue: (col * 2 + row) % 3, fall: 0 });
+  }
+  const total = bricks.length;
+  const half = () => (wide > 0 ? 138 : small > 0 ? 66 : 104 - level * 1.5);
+  const speed = () => (430 + level * 13 + Math.min(returns, 8) * 14) * (wide > 6 ? 0.85 : 1);
+  function door(i: number, when = t): Pt {
+    const slide = zone === 0 ? 0 : zone === 2 ? 16 : 34;
+    return {
+      x: 130 + i * 230 + Math.sin(when * (0.8 + level * 0.04) + i * 1.9) * slide,
+      y: 520 + (zone === 4 ? Math.sin(when * 1.2 + i * 2.1) * 26 : 0),
+    };
+  }
+  const lockAt = (when = t): Pt => ({ x: 360 + Math.sin(when * (0.8 + level * 0.05)) * 215, y: 470 });
+  const spots = () => (boss ? 1 : call && wait <= 0 ? 3 : 0);
+  const spot = (i: number, when = t) => (boss ? lockAt(when) : door(i, when));
+  // Stormy nights slam a shutter over one door at a time. The ball only bounces off it.
+  const shuttered = (i: number, when = t) => zone === 3 && !boss && Math.floor(when / 1.5) % 5 === [0, 2, 4][i];
+  function angleTo(i: number, bx: number, delay = 0) {
+    let when = t + delay,
+      p = spot(i, when);
+    for (let k = 0; k < 3; k++) {
+      when = t + delay + Math.hypot(p.x - bx, py - p.y - 60) / speed();
+      p = spot(i, when);
     }
+    return Math.atan2(p.x - bx, py - 28 - p.y);
   }
-  function setup() {
-    wall++;
-    damage = 0;
-    tier = 0;
-    crab = -100;
-    bricks.length = 0;
-    const rows = 3 + Number(wall === 2) + Number(level >= 8);
-    for (let j = 0; j < rows; j++)
-      for (let i = 0; i < 7; i++) {
-        if ((j === 1 && i === (level + wall) % 7) || (wall === 2 && ((i === 3 && j > 0) || (j === rows - 1 && i % 2))))
-          continue;
-        const offset = level % 3 === 1 ? 0 : (i % 2) * 12;
-        bricks.push({
-          x: 75 + i * 95,
-          y: 341 + offset + j * 62,
-          hp: j === 0 && i === 1 ? Infinity : j === 0 && (level + wall + i) % 4 === 0 ? 2 : 1,
-          row: j,
-        });
+  // An aim close to a door locks on to it, so a hit is always a choice and never a stray bounce.
+  function lockOn(a: number, bx: number, delay = 0) {
+    let best = -1,
+      gap = 0.13,
+      second = 9;
+    for (let i = 0; i < spots(); i++) {
+      const d = Math.abs(angleTo(i, bx, delay) - a);
+      if (d < gap) {
+        second = best < 0 ? 9 : gap;
+        gap = d;
+        best = i;
+      } else second = Math.min(second, d);
+    }
+    // Halfway between two doors is nobody's choice.
+    return second - gap < 0.09 ? -1 : best;
+  }
+  const mirror = (v: number) => {
+    const w = right - left;
+    return right - Math.abs(((((v - left) % (w * 2)) + 2 * w) % (w * 2)) - w);
+  };
+  /** Where and when the falling ball meets the paddle. */
+  function landing() {
+    if (b.vy <= 0) return;
+    const time = (py - 28 - b.y) / b.vy;
+    return time < 0 ? undefined : { x: mirror(b.x + b.vx * time), time };
+  }
+  /** Paddle position that sends the falling ball to door i, or past all of them for -1. */
+  function steer(i: number) {
+    const l = landing();
+    if (!l) return b.x;
+    const h = half();
+    let safe = l.x;
+    // Prefer the bounce that hits door i. If it is out of reach, take one that hits nothing.
+    for (const off of [i < 0 ? 0.97 : angleTo(i, l.x, l.time) / reach, 0.97, -0.97, 0.45, -0.45, 0.25, -0.25]) {
+      const px = clamp(l.x - off * h, -30, 750),
+        real = (l.x - px) / h;
+      const lock = Math.abs(real) < 0.92 ? lockOn(real * reach, l.x, l.time) : -1;
+      if (i >= 0 && lock === i) return px;
+      const tip = Math.abs(real) > 0.94,
+        near = Math.min(...[0, 1, 2].slice(0, spots()).map((k) => Math.abs(angleTo(k, l.x, l.time) - real * reach)));
+      if (lock < 0 && (tip || near > 0.2)) {
+        safe = px;
+        break;
       }
-    reset();
+    }
+    return safe;
   }
-  setup();
-  function serve(dx = angle) {
-    if (!ready || drain || clear || c.over) return;
+  function next() {
+    if (c.progress >= c.goal) {
+      boss = true;
+      rage = 1;
+      shake = 0.6;
+      c.setPrompt({ say: "", sub: "🔒" });
+      c.sfx("bad");
+      return;
+    }
+    call = c.round(3);
+    // A ball already in the air was aimed at the old doors. It may not choose for the new ones.
+    b.lock = -1;
+    for (const e of extras) e.lock = -1;
+    pop = 0.35;
+  }
+  next();
+  function launch(ball: Ball, a: number, i: number) {
+    ball.vx = Math.sin(a) * speed();
+    ball.vy = -Math.cos(a) * speed();
+    ball.lock = i;
+  }
+  function serve() {
+    if (!ready || drain > 0 || free || c.over) return;
+    const i = lockOn(angle, b.x);
     ready = false;
-    b.vx = Math.sin(dx) * speed();
-    b.vy = -Math.cos(dx) * speed();
-    c.sfx("pop");
+    launch(b, i < 0 ? angle : angleTo(i, b.x), i);
+    c.sfx("jump");
   }
-  function collide(p: Brick, ball = b) {
-    const b = ball;
-    const dx = b.x - clamp(b.x, p.x - 45, p.x + 45),
-      dy = b.y - clamp(b.y, p.y - 26, p.y + 26);
-    if (dx * dx + dy * dy >= r * r || dx * b.vx + dy * b.vy >= 0) return false;
-    if (Math.abs(dx) > Math.abs(dy)) {
-      b.vx *= -1;
-      b.x = p.x + Math.sign(dx) * (45 + r);
-    } else {
-      b.vy *= -1;
-      b.y = p.y + Math.sign(dy) * (26 + r);
-    }
-    if (!Number.isFinite(p.hp)) return true;
-    p.hp--;
-    damage++;
-    if (damage % 4 === 2) caps.push({ x: p.x, y: p.y, k: Math.floor(damage / 4) % 3 });
-
-    streak++;
-    points += streak * 10 * (1 + extras.length);
-    if (streak === 5) {
-      boost = 5;
-      bank++;
-    }
-    longest = Math.max(streak, longest);
-    c.fx.burst(b.x, b.y, hues[p.row], 7);
-    c.sfx("tick");
-    const factor = speed() / Math.hypot(b.vx, b.vy);
-    b.vx *= factor;
-    b.vy *= factor;
-    return true;
+  function crumble(px: number, n: number) {
+    const near = bricks.filter((p) => !p.fall).sort((p, q) => Math.abs(p.x - px) - Math.abs(q.x - px) || q.y - p.y);
+    near.slice(0, n).forEach((p, k) => (p.fall = 0.001 + k * 0.05));
   }
-  function tick(dt: number) {
-    if (c.over) return;
-    dt *= c.speed;
-    if (clear) {
-      clear -= dt;
-      if (clear <= 0) {
-        clear = 0;
-        if (wall === 2) c.finish(c.progress >= c.goal);
-        else setup();
-      }
-      return;
-    }
-    if (drain) {
-      drain -= dt;
-      if (drain <= 0) {
-        drain = 0;
-        reset();
-      }
-      return;
-    }
-    const key = Number(c.held("right")) - Number(c.held("left"));
-    if (ready && key) angle = clamp(angle + key * dt * 1.6, -1.1, 1.1);
-    if (key) target = x + key * 850 * dt;
-    const half = width() / 2;
-    target = clamp(target, 16 + half, 704 - half);
-    x += clamp(target - x, -dt * 1550, dt * 1550);
-    if (ready) {
-      b.x = x;
-      return;
-    }
-    time += dt;
-    // Catch supplies on the outgoing arc so a catch never forces a drain.
-    if (!kit && cool <= 0 && b.vy < 0) load();
-    if (kit) {
-      supply(dt);
-      return;
-    }
-    cool -= dt;
-    gun -= dt;
-    if (crab !== -100) crab -= dt;
-    if (speedWarn > 0 && (speedWarn -= dt) <= 0) tier++;
-
-    if (laser && gun <= 0) {
-      gun = 0.43;
-      for (const j of [-1, 1]) shots.push({ x: x + j * (half - 15), y: py - 20 });
-    }
-    for (const s of shots) {
-      s.y -= dt * 690;
-      const brick = bricks.find((p) => p.hp > 0 && Math.abs(s.x - p.x) < 45 && Math.abs(s.y - p.y) < 31);
-      if (brick) {
-        brick.hp--;
-        points += 35;
-        s.y = 0;
-      }
-    }
-    retain(shots, (p) => p.y > top);
-    for (const p of caps) {
-      p.y += dt * 172;
-      if (p.y > py - 29 && p.y < py + 17 && Math.abs(p.x - x) < half + 15) {
-        if (p.k === 0 && !extras.length) {
-          for (const j of [-1, 1]) extras.push({ ...b, vx: j * 380, vy: -570 });
-        } else if (p.k === 1) laser = true;
-        else if (p.k === 2) sticky = true;
-        p.y = 1100;
-      }
-    }
-    retain(caps, (p) => p.y < 1010);
-    for (const p of extras) {
-      p.x += dt * p.vx;
-      p.y += dt * p.vy;
-      if (p.x < min || p.x > max) {
-        p.vx *= -1;
-        p.x = mirror(p.x);
-      }
-      if (p.y < top) p.vy = Math.abs(p.vy);
-      if (p.vy > 0 && Math.abs(p.y - py + 21) < 21 && Math.abs(p.x - x) < half + r) p.vy *= -1;
-      for (const brick of bricks) if (brick.hp && collide(brick, p)) break;
-    }
-    retain(extras, (p) => p.y < 1000);
-    if (damage > 3 && crab === -100) {
-      crab = 0;
-    }
-    if (crab <= 0 && damage > 3 && Math.hypot(b.x - 360 - 239 * Math.sin(time), b.y - 583) < 41) {
-      caps.push({ x: b.x, y: 583, k: 1 });
-      crab = 8;
-      b.vx *= -1;
+  function smash(i: number, ball: Ball) {
+    const p = door(i);
+    ball.lock = -1;
+    ball.vy = Math.abs(ball.vy);
+    if (!call) return;
+    if (shuttered(i)) {
+      c.fx.burst(ball.x, ball.y, "#c9d4e8", 12);
       c.sfx("tick");
+      return;
     }
-
-    for (let i = trail.length - 1; i >= 0; i--) {
-      const p = i ? trail[i - 1] : b;
-      trail[i].x = p.x;
-      trail[i].y = p.y;
+    const ok = call.options[i] === call.target;
+    c.answer(ok, p.x, p.y);
+    shut = { i, age: 0, ok };
+    if (ok) {
+      streak++;
+      fire = 1.5;
+      returns = 0;
+      shake = 0.45;
+      ball.vy = -Math.abs(ball.vy);
+      const standing = bricks.filter((q) => !q.fall).length;
+      crumble(p.x, c.progress >= c.goal ? standing : Math.min(standing, Math.max(3, standing - Math.round(total * (1 - c.progress / c.goal)))));
+      bits.add(p.x, p.y, "#8a5a34", 22, 1.3);
+      c.fx.burst(p.x, p.y, "#ffb347", 34);
+      if (streak % 3 === 0) drops.push({ x: p.x, y: p.y, kind: "multi" });
+    } else {
+      streak = 0;
+      red = 0.8;
+      shake = 0.3;
+      rage = 1;
+      small = 5;
+      wide = 0;
+      drops.push({ x: p.x, y: p.y + 40, kind: "rock" });
     }
-    const steps = Math.ceil(dt * 180);
-    for (let i = 0; i < steps; i++) {
-      b.x += (b.vx * dt) / steps;
-      b.y += (b.vy * dt) / steps;
-      if (b.x < min || b.x > max) {
-        b.vx *= -1;
-        b.x = mirror(b.x);
+    wait = ok ? 1.05 : 1.2;
+  }
+  function hitLock(ball: Ball) {
+    const p = lockAt();
+    ball.lock = -1;
+    ball.vy = Math.abs(ball.vy);
+    chains--;
+    shake = 0.5;
+    rage = 1;
+    bits.add(p.x, p.y, "#c9a64a", 18, 1.2);
+    c.fx.burst(p.x, p.y, "#ffe37a", 36);
+    c.sfx("good");
+    if (chains <= 0) {
+      free = 0.001;
+      drops.length = extras.length = 0;
+      c.fx.confetti(c.W);
+      c.sfx("win");
+    }
+  }
+  function fly(ball: Ball, dt: number) {
+    const steps = Math.ceil((speed() * dt) / 8);
+    if (Math.abs(ball.vx) < 12) ball.vx = ball.vx < 0 ? -12 : 12;
+    for (let k = 0; k < steps; k++) {
+      ball.x += (ball.vx * dt) / steps;
+      ball.y += (ball.vy * dt) / steps;
+      if (ball.x < left || ball.x > right) {
+        ball.x = mirror(ball.x);
+        ball.vx *= -1;
       }
-      if (b.y < top) {
-        b.y = 2 * top - b.y;
-        b.vy = Math.abs(b.vy);
-        behind++;
-        warp = true;
+      if (ball.y < top) {
+        ball.y = top;
+        ball.vy = Math.abs(ball.vy);
       }
-      if (b.vy > 0 && b.y >= py - r - 13 && b.y <= py && Math.abs(b.x - x) < half + r) {
-        const a = clamp(((b.x - x) / half) * 1.14, -1.15, 1.15);
-        b.vx = Math.sin(a) * speed();
-        if (Math.abs(b.vx) < 38) b.vx = b.vx < 0 ? -38 : 38;
-        b.vy = -Math.sqrt(speed() ** 2 - b.vx ** 2);
-        b.y = py - r - 13;
-        returns++;
-        if (returns % 4 === 0) {
-          speedWarn = 1;
+      // doors and the giant's lock
+      // Falling balls drop past the doors, so nothing gets trapped behind them.
+      for (let i = 0; i < spots() && ball.vy < 0; i++) {
+        const p = spot(i);
+        const w = boss ? 48 : 60;
+        if (Math.abs(ball.x - p.x) < w + r && Math.abs(ball.y - p.y) < w + r) {
+          if (ball.lock === i && (call || boss)) {
+            if (boss) hitLock(ball);
+            else smash(i, ball);
+            if (free || c.over) return;
+          } else if (fire <= 0 && ball.y > p.y) {
+            // A loose ball bounces off without choosing anything.
+            ball.lock = -1;
+            const side = Math.abs(ball.x - p.x) > Math.abs(ball.y - p.y);
+            if (side) {
+              ball.vx = Math.sign(ball.x - p.x || 1) * Math.abs(ball.vx || 60);
+              ball.x = clamp(p.x + Math.sign(ball.x - p.x || 1) * (w + r + 1), left, right);
+            } else {
+              ball.vy = Math.sign(ball.y - p.y || 1) * Math.abs(ball.vy);
+              ball.y = p.y + Math.sign(ball.y - p.y || 1) * (w + r + 1);
+            }
+          }
+          break;
         }
-        if (Math.abs(a) < 0.09) {
-          points += 150;
-          c.fx.popup(x, 825, "+150", "#fff");
+      }
+      for (const q of bricks) {
+        if (q.fall || Math.abs(ball.x - q.x) > 37 + r || Math.abs(ball.y - q.y) > 18 + r) continue;
+        q.fall = 0.001;
+        if (Math.random() < 0.2) drops.push({ x: q.x, y: q.y, kind: Math.random() < 0.3 ? "wide" : "coin" });
+        c.sfx("tick");
+        if (fire <= 0) {
+          if (Math.abs(ball.x - q.x) / 37 > Math.abs(ball.y - q.y) / 18) ball.vx = Math.sign(ball.x - q.x) * Math.abs(ball.vx);
+          else ball.vy = Math.sign(ball.y - q.y) * Math.abs(ball.vy);
         }
-        if (sticky) {
-          angle = a;
-          sticky = false;
-          ready = true;
-          return;
-        }
-        streak = 0;
+        break;
+      }
+      if (ball.vy > 0 && ball.y > py - 28 && ball.y < py + 8 && Math.abs(ball.x - x) < half() + r) {
+        const a = clamp(((ball.x - x) / half()) * reach, -reach, reach);
+        // Bonus balls only knock bricks loose. A last-moment save off the very tip of the paddle chooses nothing.
+        const i = ball === b && Math.abs(ball.x - x) < half() * 0.92 ? lockOn(a, ball.x) : -1;
+        if (ball === b) returns++;
+        ball.y = py - 28;
+        launch(ball, i < 0 ? a : angleTo(i, ball.x), i);
         c.sfx("pop");
       }
-      for (const p of bricks) if (p.hp && collide(p)) break;
-      if (b.y > 1008) {
-        laser = false;
-        if (extras.length) {
-          Object.assign(b, extras.pop()!);
-          return;
-        }
-        drain = 0.98;
-        c.hurt(x, py);
-        return;
-      }
-    }
-    retain(bricks, (p) => p.hp > 0);
-    if (!bricks.some((p) => Number.isFinite(p.hp)) && (!radio || c.progress >= quota())) {
-      clear = 1.5;
-      c.extraCoins += Math.min(5, longest);
-      c.sfx("good");
     }
   }
-  function pilot() {
-    if (clear || drain) return;
+  function update(dt: number) {
+    if (c.over) return;
+    dt *= c.speed;
+    t += dt;
+    shake = Math.max(0, shake - dt);
+    red = Math.max(0, red - dt);
+    rage = Math.max(0, rage - dt * 0.7);
+    pop = Math.max(0, pop - dt);
+    wide = Math.max(0, wide - dt);
+    small = Math.max(0, small - dt);
+    fire = Math.max(0, fire - dt);
+    bits.update(dt);
+    for (const q of bricks)
+      if (q.fall) {
+        const old = q.fall;
+        q.fall += dt;
+        if (old < 0.3 && q.fall >= 0.3) bits.add(q.x, q.y, look.brick[q.hue], 3, 0.7);
+      }
+    for (let i = bricks.length - 1; i >= 0; i--) if (bricks[i].fall > 0.9) bricks.splice(i, 1);
+    if (free) {
+      free += dt;
+      if (free < 1.6 && Math.random() < dt * 14) {
+        bits.add(120 + Math.random() * 480, 300 + Math.random() * 200, look.brick[0], 6);
+        shake = 0.3;
+      }
+      if (free > 2.9) c.finish(true);
+      return;
+    }
+    if (shut && (shut.age += dt) > 0.9) shut = undefined;
+    if (wait > 0 && (wait -= dt) <= 0) {
+      call = undefined;
+      next();
+    }
+    const key = Number(c.held("right")) - Number(c.held("left"));
     if (ready) {
+      if (key) angle = clamp(angle + key * dt * 1.5, -reach, reach);
+      if (drain > 0) drain -= dt;
+      x += clamp(360 - x, -dt * 900, dt * 900);
+      b.x = x;
+      b.y = py - 30;
+      goto = x;
+      return;
+    }
+    if (key) goto = x + key * 850 * dt;
+    // The beam may slide partly off the board, so a ball in the corner can still be sent anywhere.
+    goto = clamp(goto, -30, 750);
+    x += clamp(goto - x, -dt * 1700, dt * 1700);
+    trail.unshift({ x: b.x, y: b.y });
+    if (trail.length > 12) trail.pop();
+    fly(b, dt);
+    for (const e of extras) if (!free && !c.over) fly(e, dt);
+    for (let i = extras.length - 1; i >= 0; i--) if (extras[i].y > 1010) extras.splice(i, 1);
+    if (free || c.over) return;
+    if (boss && (throwIn -= dt) <= 0) {
+      throwIn = Math.max(2.4, 3.8 - level * 0.14);
+      rage = 1;
+      drops.push({ x: clamp(x + (Math.random() - 0.5) * 260, 60, 660), y: 330, kind: "rock" });
+    }
+    if (zone >= 2 && !boss && (throwIn -= dt) <= 0) {
+      throwIn = 5.5 - zone * 0.5;
+      drops.push({ x: 80 + Math.random() * 560, y: 250, kind: "rock" });
+    }
+    for (const d of drops) {
+      d.y += dt * (d.kind === "rock" ? 330 : 190);
+      if (d.y > py - 34 && d.y < py + 20 && Math.abs(d.x - x) < half() + 14) {
+        d.y = 2000;
+        if (d.kind === "rock") {
+          small = 5;
+          wide = 0;
+          shake = 0.35;
+          red = 0.35;
+          bits.add(d.x, py - 20, "#6f7280", 12);
+          c.sfx("bad");
+        } else if (d.kind === "wide") {
+          wide = 9;
+          small = 0;
+          c.fx.popup(x, py - 60, "↔", "#7effe4");
+          c.sfx("pop");
+        } else if (d.kind === "multi") {
+          for (const k of [-1, 1]) extras.push({ x, y: py - 40, vx: k * speed() * 0.6, vy: -speed() * 0.8, lock: -1 });
+          c.sfx("pop");
+        } else {
+          c.extraCoins++;
+          c.fx.popup(d.x, py - 50, "+1", "#ffe37a");
+          c.sfx("pop");
+        }
+      }
+    }
+    for (let i = drops.length - 1; i >= 0; i--) if (drops[i].y > 1020) drops.splice(i, 1);
+    if (b.y > 1010) {
+      const spare = extras.pop();
+      if (spare) {
+        Object.assign(b, spare);
+        return;
+      }
+      ready = true;
+      drain = 0.5;
+      returns = 0;
+      small = 0;
+      angle = 0.35;
+      streak = 0;
+      red = 0.8;
+      shake = 0.4;
+      trail.length = 0;
+      c.hurt(clamp(b.x, 60, 660), py + 60);
+    }
+  }
+  function solve() {
+    if (drain > 0 || free) return;
+    const i = boss ? 0 : call ? call.options.indexOf(call.target) : -1;
+    if (ready) {
+      if (i < 0) return;
+      angle = angleTo(i, b.x);
       serve();
       return;
     }
-    if (kit) {
-      target = cx(kit.options.indexOf(kit.target));
-      return;
-    }
-    target = landing();
+    const l = landing();
+    if (l) goto = i < 0 || wait > 0 || (l.time < 0.5 && shuttered(i, t + l.time + 0.5)) ? steer(-1) : steer(i);
+    else goto = b.x;
   }
-  function landing() {
-    if (b.vy <= 0) return target;
-    const tx = mirror(b.x + ((py - r - 13 - b.y) * b.vx) / b.vy);
-    let nearest = Infinity,
-      aim = tx;
-    for (const p of bricks) {
-      if (!Number.isFinite(p.hp)) continue;
-      const dist = Math.abs(tx - p.x) + 0.6 * (py - p.y);
-      if (dist < nearest) {
-        nearest = dist;
-        aim = tx - (Math.atan2(p.x - tx, py - p.y - 69) * width()) / 2.28;
-      }
+  function giant(g: G) {
+    const lean = Math.sin(t * 1.3) * 5,
+      up = boss ? 0 : 34 - rage * 30,
+      ex = clamp((b.x - 360) / 60, -5, 5),
+      ey = clamp((b.y - 300) / 90, -3, 5);
+    g.save();
+    actor(g, 360);
+    g.translate(360 + lean, 290 + up + (free ? Math.min(260, free * free * 90) : 0));
+    // hood, face, brow
+    poly(g, "#2b2436", -96, 130, -86, -10, -52, -72, 0, -92, 52, -72, 86, -10, 96, 130);
+    poly(g, "#41364f", -74, 120, -66, -4, -38, -52, 0, -66, 38, -52, 66, -4, 74, 120);
+    oval(g, 0, 10, 50, 56, "#93a08c");
+    oval(g, 0, 22, 14, 18, "#7d8a77");
+    for (const k of [-1, 1]) {
+      oval(g, k * 21, -6, 12, 9, "#f7f2d0");
+      oval(g, k * 21 + ex, -6 + ey, 5, 6, zone === 4 ? "#ff3b1f" : "#241a2c");
+      line(g, k * 38, -26 + rage * 4, k * 8, -16 - rage * 4 + (free ? -14 : 0), "#2b2436", 8);
     }
-    return clamp(aim, tx - width() * 0.32, tx + width() * 0.32);
+    oval(g, 0, 48, 20, 5 + rage * 9, "#3a1620");
+    if (rage > 0.3) for (const k of [-1, 1]) slab(g, k * 10 - 4, 41, 8, 9, "#f7f2d0", 2);
+    g.restore();
+    g.restore();
+    for (const k of [-1, 1]) {
+      g.save();
+      actor(g, 360 + k * 118);
+      for (let i = 0; i < 4; i++) slab(g, 360 + k * 118 - 34 + i * 17, 366 + up * 0.5 - (boss ? Math.abs(Math.sin(t * 6)) * 10 * rage : 0), 15, 34, "#93a08c", 7);
+      g.restore();
+      g.restore();
+    }
   }
-  navigate(c, (word) => {
-    const i = kit?.options.indexOf(word) ?? -1;
-    if (i < 0) return;
-    target = cx(i);
-  });
   function draw(g: G) {
-    g.fillStyle = "#141c35";
-    g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 12; i++) line(g, 36 + i * 59, 216, 36 + i * 59, 976, "#242e4d", 2);
-    for (let i = 0; i < 14; i++) line(g, 20, 219 + i * 58, 700, 219 + i * 58, "#242e4d", 2);
-    for (const u of [10, 710]) line(g, u, 212, u, 933, "#6385a1", 11);
-    line(g, 10, 210, 710, 210, "#6385a1", 10);
-    label(g, "▤ " + wall + " / 2", 99, 184);
-    label(g, String(points).padStart(6, "0"), 350, 184, 27, "#ffdb7d");
-    label(g, "◆ " + bricks.length, 619, 184);
-    for (const p of bricks) {
-      slab(g, p.x - 45, p.y - 25, 90, 52, "#1b1027", 8);
-      slab(g, p.x - 45, p.y - 26, 90, 47, hues[p.row], 8);
-      line(g, p.x - 34, p.y - 17, p.x + 34, p.y - 17, "#fff8", 4);
-      if (!Number.isFinite(p.hp)) {
-        slab(g, p.x - 43, p.y - 23, 86, 45, "#ebad20");
-        label(g, "★", p.x, p.y, 34, "#7a4a00");
+    g.save();
+    if (shake > 0) g.translate(Math.sin(t * 71) * shake * 16, Math.cos(t * 83) * shake * 11);
+    sky(g, ...look.sky);
+    if (zone === 4) for (let i = 0; i < 24; i++) oval(g, (i * 137) % 720, 130 + ((i * 71) % 260), 2, 2, "#ffffff88");
+    if (zone === 2 || zone === 3)
+      for (let i = 0; i < 26; i++) {
+        const X = (i * 97 + t * 60) % 760,
+          Y = 120 + ((i * 173 + t * 700) % 860);
+        line(g, X, Y, X - 6, Y + 26, "#ffffff3a", 2);
       }
-      if (p.hp === 2) {
-        slab(g, p.x - 37, p.y - 10, 74, 22, "#32395e");
-        for (const j of [-1, 1]) oval(g, p.x + j * 24, p.y + 1, 6, 6, "#dfe8ff");
+    poly(g, look.hill, -20, 560, 140, 490, 330, 545, 520, 480, 740, 555, 740, 1020, -20, 1020);
+    // road up to the gate
+    poly(g, look.sky[2], 300, 520, 420, 520, 640, 1020, 80, 1020);
+    for (let i = 0; i < 12; i++) oval(g, 40 + ((i * 211) % 640), 640 + ((i * 97) % 340), 26, 6, "#00000018");
+    // the keep behind the wall
+    const sunk = free ? Math.min(300, free * free * 60) : 0;
+    g.save();
+    g.translate(0, sunk);
+    poly(g, look.brick[1], 206, 445, 206, 206, 514, 206, 514, 445);
+    for (let i = 0; i < 6; i++) slab(g, 206 + i * 55, 184, 33, 34, look.brick[1], 3);
+    poly(g, "#1d1426", 252, 445, 252, 290, 290, 238, 360, 220, 430, 238, 468, 290, 468, 445);
+    g.restore();
+    giant(g);
+    // the wall that holds the bricks up
+    slab(g, 14, 436, 692, 26, look.brick[1], 5);
+    line(g, 18, 440, 702, 440, "#ffffff44", 4);
+    for (const q of bricks) {
+      const f = Math.max(0, q.fall - 0.25),
+        y = q.y + f * f * 900,
+        shakeX = q.fall && q.fall < 0.3 ? Math.sin(t * 80) * 3 : 0;
+      slab(g, q.x - 37 + shakeX, y - 18, 74, 36, "#00000055", 5);
+      slab(g, q.x - 36 + shakeX, y - 18, 72, 33, q.fall && fire > 0 ? "#ff9a4a" : look.brick[q.hue], 5);
+      line(g, q.x - 28 + shakeX, y - 12, q.x + 28 + shakeX, y - 12, "#ffffff55", 3);
+    }
+    // doors
+    const shown = call;
+    if (shown && !boss)
+      for (let i = 0; i < 3; i++) {
+        if (shut?.i === i && shut.ok) continue;
+        const p = door(i),
+          drop = pop > 0 ? (pop / 0.35) ** 2 * -140 : 0,
+          sad = shut?.i === i ? Math.sin(shut.age * 40) * 6 : 0;
+        for (const k of [-1, 1]) line(g, p.x + k * 34, 455, p.x + k * 34, p.y + drop - 50, "#4a3a34", 6);
+        g.save();
+        g.translate(sad, drop);
+        g.save();
+        actor(g, p.x);
+        slab(g, p.x - 64, p.y - 64, 128, 128, "#3b2418", 16);
+        slab(g, p.x - 58, p.y - 58, 116, 116, "#8a5a34", 12);
+        for (const k of [-1, 0, 1]) line(g, p.x + k * 38, p.y - 54, p.x + k * 38, p.y + 54, "#6d4426", 4);
+        g.restore();
+        g.restore();
+        c.item(g, shown.options[i], shown.mode, p.x, p.y, 84, { box: 94, hl: +(c.hintOn && shown.options[i] === shown.target) });
+        if (shuttered(i)) {
+          slab(g, p.x - 62, p.y - 62, 124, 124, "#59657a", 12);
+          for (let k = 0; k < 4; k++) line(g, p.x - 50, p.y - 42 + k * 28, p.x + 50, p.y - 42 + k * 28, "#8a97ad", 7);
+        }
+        g.restore();
+      }
+    if (boss && !free) {
+      const p = lockAt();
+      for (let i = 0; i < 9; i++) {
+        const f = i / 8;
+        if (i % 3 < chains) oval(g, 360 + (p.x - 360) * f, 396 + (p.y - 430) * f, 9, 6, "#c9d4e8");
+      }
+      g.save();
+      actor(g, p.x);
+      ring(g, p.x, p.y - 32, 25, "#d7dfec");
+      slab(g, p.x - 42, p.y - 28, 84, 70, "#8a6414", 12);
+      slab(g, p.x - 37, p.y - 23, 74, 60, chains === 1 ? "#ff9a4a" : "#f0c04a", 9);
+      oval(g, p.x, p.y, 9, 9, "#3b2418");
+      slab(g, p.x - 4, p.y, 8, 20, "#3b2418", 2);
+      if (chains < 3) line(g, p.x - 30, p.y - 18, p.x - 8, p.y + 4, "#3b2418", 4);
+      if (chains < 2) line(g, p.x + 30, p.y - 14, p.x + 6, p.y + 20, "#3b2418", 4);
+      g.restore();
+      g.restore();
+      text(g, "●".repeat(chains), 360, 170, 30, "#ffe37a");
+    }
+    bits.draw(g);
+    // freed pilgrims run out of the gate
+    if (free > 0.7)
+      for (let i = 0; i < 3; i++) {
+        const f = free - 0.7 - i * 0.25;
+        if (f > 0) runner(g, 360 + (i - 1) * f * 150, 470 + f * 150, t + i, ["#18bbb6", "#ffb13d", "#ef6f8e"][i]);
+      }
+    // the aim: dots from the paddle, and a ring on the door this bounce will hit
+    if (!free && !drain) {
+      const l = ready ? { x: b.x, time: 0 } : landing();
+      const off = l ? (l.x - x) / half() : 9;
+      if (l && l.time < 1.1 && Math.abs(off) <= 1.12) {
+        const a = ready ? angle : clamp(off * reach, -reach, reach),
+          i = Math.abs(off) < 0.92 || ready ? lockOn(a, l.x, l.time) : -1,
+          A = i < 0 ? a : angleTo(i, l.x, l.time),
+          far = i < 0 ? 250 : (py - 60 - spot(i).y) / Math.cos(A);
+        for (let k = 1; k * 26 < far; k++)
+          oval(g, mirror(l.x + Math.sin(A) * k * 26), py - 28 - Math.cos(A) * k * 26, 5, 5, i < 0 ? "#ffffff99" : "#ffe37a");
+        if (i >= 0) {
+          const p = spot(i, t);
+          ring(g, p.x, p.y, 74 + Math.sin(t * 10) * 3, "#ffe37a");
+        }
       }
     }
-    for (let i = 0; i < trail.length && !ready; i++) oval(g, trail[i].x, trail[i].y, 11 - i, 11 - i, "#7effe444");
-
-    if (boost)
-      label(g, (boost > 0 ? "↔ " : "→← ") + Math.ceil(Math.abs(boost)), x, 950, 24, boost > 0 ? "#7effe4" : "#ff7788");
-    if (ready) {
-      for (let i = 1; i < 9; i++) oval(g, x + Math.sin(angle) * i * 28, b.y - Math.cos(angle) * i * 28, 4, 4, "#fff");
+    for (const d of drops) {
+      g.save();
+      actor(g, d.x);
+      if (d.kind === "rock") {
+        oval(g, d.x, d.y, 27, 27, "#2f2b3a");
+        oval(g, d.x - 4, d.y - 4, 20, 20, "#7a7686");
+      } else {
+        oval(g, d.x, d.y, 25, 25, "#fff8dc");
+        text(g, { wide: "↔", multi: "●●", coin: "✦" }[d.kind], d.x, d.y, d.kind === "multi" ? 22 : 30, "#e8902a", "#fff8dc");
+      }
+      g.restore();
+      g.restore();
     }
-    if (crab <= 0 && damage > 3) label(g, "🦀", 360 + 239 * Math.sin(time), 583, 41);
-    for (const p of extras) oval(g, p.x, p.y, r, r, "#a9edff");
-    for (const s of shots) line(g, s.x, s.y, s.x, s.y + 22, "#fc8", 6);
-    for (const p of caps) {
-      slab(g, p.x - 42, p.y - 15, 84, 30, "#116866");
-      label(g, ["●●●", "⚡", "◎"][p.k], p.x, p.y, 23);
+    trail.forEach((p, i) => oval(g, p.x, p.y, 13 - i, 13 - i, fire > 0 ? (i % 2 ? "#ffd23c99" : "#ff6a2a99") : "#ffffff44"));
+    for (const e of extras) oval(g, e.x, e.y, 12, 12, "#bfe9ff");
+    if (!free) {
+      if (fire > 0) oval(g, b.x, b.y, 26, 26, "#ff7a2a88");
+      oval(g, b.x, b.y + 2, r + 2, r + 2, "#2a1420");
+      oval(g, b.x, b.y, r, r, fire > 0 ? "#ffd23c" : "#e9eef6");
+      oval(g, b.x - 4, b.y - 5, 5, 5, "#ffffff");
     }
-    if (speedWarn > 0) label(g, "⏩", 360, 628, 40);
-    if (warp && wall === 1) for (const i of [58, 662]) label(g, "🚪", i, 245, 36);
-    if (!drain) {
-      oval(g, b.x, b.y, r, r, "#c4fffa");
-      oval(g, b.x - 3, b.y - 4, 9, 9, "#fff");
+    // paddle: a stout ram beam carried on two wheels
+    const w = half();
+    slab(g, x - w, py - 13, w * 2, 28, "#3b2418", 13);
+    slab(g, x - w + 3, py - 12, w * 2 - 6, 22, small > 0 ? "#c0504a" : wide > 0 ? "#3fc6a4" : "#c58a4a", 11);
+    for (const k of [-1, 1]) slab(g, x + k * (w - 20) - 7, py - 13, 14, 26, "#e8c15a", 4);
+    line(g, x - w + 30, py - 6, x + w - 30, py - 6, "#ffffff66", 3);
+    if (!touched && ready && !holding) {
+      const u = (c.t % 1.6) / 1.6;
+      text(g, "👆", 360 + Math.sin(u * Math.PI * 2) * 90, 905, 56);
     }
-    const w = width();
-    slab(g, x - w / 2, py - 13, w, 30, "#22cbb1", 14);
-    slab(g, x - w / 2 + 17, py - 10, w - 34, 13, "#b3fafa", 5);
-
-    if (!boost) label(g, "× " + streak, 360, 960, 28, "#a7bce0");
-    if (clear || drain) {
-      slab(g, 126, 605, 468, 79, "#182240");
-      label(g, clear ? "✦ ✓ ✦" : "↶", 360, 646, 30);
-    }
-    if (kit)
-      kit.options.forEach((w, i) => {
-        if (i === clamp(Math.round((x - 155) / 205), 0, 2)) slab(g, cx(i) - 57, ky - 56, 114, 112, "#24899c", 21);
-        c.item(g, w, kit!.mode, cx(i), ky, 88, { box: 98, hl: +(c.hintOn && w === kit!.target) });
-      });
+    if (free < 0.1) dread(g, Math.max(red * 0.7, b.vy > 0 && b.y > 700 && Math.abs(b.x - x) > w ? 0.22 : 0));
+    g.restore();
+  }
+  function point(p: Pt) {
+    angle = p.y < py - 70 ? Math.atan2(p.x - b.x, py - 28 - p.y) : (p.x - 360) / 260;
+    angle = clamp(angle, -reach, reach);
   }
   onSurge(c, () => {
-    boost = 14;
+    wide = 14;
+    small = 0;
   });
   return {
-    update: tick,
+    update,
     draw,
-    solve: pilot,
+    solve,
+    act: serve,
     dir(d: Dir) {
-      if (d === "down" && warp && wall === 1 && c.progress >= quota()) {
-        clear = 1.2;
-        c.extraCoins += 2;
-        warp = false;
-        return;
-      }
-      if (d === "up") serve();
-      else if (d !== "down") target = x + (d === "right" ? 43 : -43);
-    },
-    act() {
-      serve();
+      if (d === "up") return serve();
+      if (d === "down") return;
+      const k = d === "right" ? 1 : -1;
+      if (ready) {
+        // step from door to door
+        const at = [0, 1, 2].slice(0, spots()).map((i) => angleTo(i, b.x));
+        angle = (k > 0 ? at.find((a) => a > angle + 0.05) : at.reverse().find((a) => a < angle - 0.05)) ?? angle;
+      } else goto = (Math.sign(goto - x) === k ? goto : x) + k * 8;
     },
     down(p: Pt) {
-      if (warp && wall === 1 && c.progress >= quota() && p.y < 300 && Math.abs(p.x - 360) > 225) {
-        clear = 1.2;
-        c.extraCoins += 2;
-        warp = false;
-        return;
-      }
-      if (ready) serve(p.y < 820 ? clamp(Math.atan2(p.x - x, py - p.y), -1, 1) : 0.34);
-      target = p.x;
+      holding = true;
+      if (ready) point(p);
+      else goto = p.x;
     },
     move(p: Pt) {
-      if (ready) angle = clamp((p.x - x) / 160, -1, 1);
-      target = p.x;
+      if (!holding) return;
+      if (ready) point(p);
+      else goto = p.x;
     },
-    destroy: remove,
+    up(p: Pt) {
+      if (!holding) return;
+      holding = false;
+      if (ready && drain <= 0) {
+        point(p);
+        touched = true;
+        serve();
+      }
+    },
     dbg: () => ({
-      clear,
-      target,
-      aim: landing,
+      ready: ready && drain <= 0 && !free,
+      free,
+      boss,
       x,
       b,
-      bank,
-      laser,
-      warp,
-      bricks,
-      wall,
-      damage,
-      returns,
-      longest,
-      behind,
-      boost,
-      ky,
-      kit,
-      ready,
-      drain,
+      angle,
+      want: call && wait <= 0 ? call.options.indexOf(call.target) : -1,
+      steer,
+      angleTo: (i: number) => angleTo(i, b.x),
+      landing: landing(),
+      half: half(),
+      shuttered: [0, 1, 2].map((i) => shuttered(i, t + (landing()?.time ?? 0) + 0.5)),
+      doors: [0, 1, 2].map((i) => door(i)),
+      wait,
+      chains,
+      bricks: bricks.length,
     }),
   };
 }

@@ -1,41 +1,26 @@
+// Clave de colores: crack the vaults of Doubting Castle. Spell the word you hear on the letter dials
+// and pull the lever before the giant and his lantern arrive. Green dials lock, yellow belong elsewhere.
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { slab, line, ring, type G } from "./field";
+import { clamp } from "../draw";
+import { actor, line, oval, ring, runner, slab, tau, type G } from "./field";
+import { debris, dread, poly, sky, text } from "./art";
+import { shuffle } from "./rope";
 export const adivina: GameDef = {
   id: "adivina",
   mechanic: "letter-deduction",
   name: { es: "Clave de colores", en: "Color Code" },
   theme: "night",
-  icon: "🟩",
+  icon: "🔐",
   goal: 8,
   howto: {
-    es: "Descifra la palabra. Verde confirma la posición. Amarillo indica otra posición.",
-    en: "Green confirms a position. Yellow means a different position.",
+    es: "Escucha la palabra. Gira las letras, baja la palanca y abre la puerta.",
+    en: "Hear the word. Turn the letters, pull the lever and open the door.",
   },
-  make: (c) => guided(c, "adivina", () => codes(c, true)),
+  make: (c) => guided(c, "adivina", () => codes(c)),
 };
 const letters = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
-const fill = ["#51617b", "#ffcc6b", "#45d7a8"];
-const bank = [
-  "FKRF",
-  "VLLZ",
-  "QQSJ",
-  "RTKW",
-  "KFVS",
-  "RDDF",
-  "QBRZX",
-  "XLNVQ",
-  "SSKDV",
-  "OKPPD",
-  "ZXZWG",
-  "ZTTKF",
-  "VRQQWZ",
-  "FZGKPD",
-  "KSQQLZ",
-  "RRSXVP",
-  "VLLLLV",
-];
 export function grade(secret: string, probe: string) {
   const match = new Array<number>(probe.length).fill(0);
   const unused = secret.split("");
@@ -54,307 +39,412 @@ export function grade(secret: string, probe: string) {
     }
   return match;
 }
-function label(g: G, t: string, x: number, y: number, size = 27, color = "#fff", width = 675) {
-  g.font = "900 " + size + "px system-ui";
-  g.fillStyle = color;
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.fillText(t, x, y, width);
-}
-type Row = { probe: string; result: number[] };
-export function codes(c: GameCtx, radio = false) {
+export const plain = (s: string) =>
+  s
+    .toLocaleUpperCase("es")
+    .replace(/[ÁÉÍÓÚÜ]/g, (k) => "AEIOUU"["ÁÉÍÓÚÜ".indexOf(k)])
+    .replace(/[^A-ZÑ]/g, "");
+const LOOK = [
+  { wall: ["#4a3b5a", "#6a5476", "#2f2540"], door: "#a9824a", trim: "#e8c46a", dial: "#fff3d4" },
+  { wall: ["#26485a", "#3f7280", "#182f3e"], door: "#5f7f8f", trim: "#a9e0e8", dial: "#eefcff" },
+  { wall: ["#1c1a2c", "#33304c", "#0f0e1a"], door: "#5a5470", trim: "#c9b8ff", dial: "#fff3d4" },
+  { wall: ["#5a2a2a", "#8a4636", "#34161a"], door: "#8a4a3a", trim: "#ffc06a", dial: "#fff0dc" },
+  { wall: ["#0d1424", "#1c2b46", "#070b16"], door: "#39465f", trim: "#ffd86a", dial: "#e9f0ff" },
+];
+type Dial = { opts: string[]; at: number; view: number; fixed: boolean; mark: number; spin: boolean; tick: number };
+const dy = 600;
+export function codes(c: GameCtx) {
   c.manualEnd = true;
-  const level = (c as GameCtx & { level?: number }).level ?? 1;
-  let secret = "",
-    entry = "",
+  const level = (c as GameCtx & { level?: number }).level ?? 1,
+    zone = Math.min(4, Math.floor((level - 1) / 2)),
+    look = LOOK[zone],
+    bits = debris();
+  let call: Round,
+    secret = "",
+    dials: Dial[] = [],
     cursor = 0,
+    slot = false,
     round = 0,
-    tries = 0,
+    guard = 0,
+    shownGuard = 0,
     wait = 0,
-    next = 0.9,
-    note = "",
+    next = 0,
     success = false,
-    feedback = 0,
-    focus = -1;
-  const rows: Row[] = [],
-    keys = new Int8Array(27);
-  let plan = "";
-  const quota = radio ? c.goal : 3;
-  let word: Round["target"] | undefined;
-
-  function fold(s: string) {
-    return s
-      .toLocaleUpperCase("es")
-      .replaceAll("Á", "A")
-      .replaceAll("É", "E")
-      .replaceAll("Í", "I")
-      .replaceAll("Ó", "O")
-      .replace(/[ÚÜ]/g, "U")
-      .replace(/[^A-ZÑ]/g, "");
-  }
-  let run = 0,
-    lane = 0,
-    loot = "",
-    px = 0,
-    py = 0,
-    targetX = 0,
-    targetY = 0;
-  const keysWon = new Set<number>(),
-    ghosts = new Set<number>();
-  function uncover() {
-    const k = secret.split("").findIndex((_, j) => !keysWon.has(j) && !ghosts.has(j));
-    if (k >= 0) ghosts.add(k);
-  }
-  const limit = () => 6 - Number(level >= 7);
-  const daily = () => round === quota - 1;
-  function deal() {
-    word = c.round(1, { speak: false }).target;
-    secret = fold(word.es);
-    c.setPrompt({ say: word.es, sub: "◆ × " + secret.length });
-    c.say(word.es);
-  }
+    lever = 0,
+    t = 0,
+    red = 0,
+    shake = 0,
+    hold = 0,
+    tries = 0,
+    dealt = 0,
+    keyed = false,
+    touched = 0;
+  const boss = () => round === c.goal - 1,
+    dark = () => zone === 2 || zone === 4;
   function setup() {
-    px = py = targetX = targetY = run = lane = 0;
-    ghosts.clear();
-    keysWon.clear();
-    loot = "";
-    if (radio) deal();
-    else {
-      const len = 4 + ((round + level - 1) % 3);
-      const candidates = bank.filter((w) => w.length === len);
-      secret = candidates[(round + level + tries) % candidates.length];
-    }
-    rows.length = 0;
-    keys.fill(-1);
-    entry = plan = note = "";
-    cursor = 0;
-    focus = -1;
-    feedback = 0;
-    next = 3.2;
+    call = c.round(1, { speak: false });
+    const w = call.target;
+    secret = plain(w.es);
+    c.setPrompt({ say: w.es, sub: "♫" });
+    c.say(w.es);
+    // Long words arrive partly solved, so there is never a wall of dials.
+    const n = secret.length,
+      live = Math.min(n, level < 5 ? 3 : 4),
+      open = new Set(shuffle([...Array(n).keys()]).slice(0, live)),
+      size = 4 + Math.floor(level / 5);
+    slot = zone === 1 || zone === 4 || (zone === 3 && round % 2 === 1);
+    dials = Array.from(secret, (k, i) => {
+      if (!open.has(i)) return { opts: [k], at: 0, view: 0, fixed: true, mark: 2, spin: false, tick: 0 };
+      const near = "AEIOU".includes(k) ? "AEIOU" : "RSNTLCDMPBGVFJ";
+      const opts = [k, ...shuffle(Array.from(near).filter((x) => x !== k)).slice(0, size - 1)];
+      shuffle(opts);
+      const right = opts.indexOf(k),
+        at = (right + 1 + Math.floor(Math.random() * (opts.length - 1))) % opts.length;
+      return { opts, at, view: at, fixed: false, mark: 0, spin: slot, tick: Math.random() * 0.4 };
+    });
+    cursor = Math.max(
+      0,
+      dials.findIndex((d) => !d.fixed),
+    );
+    guard = 0;
+    tries = 0;
     success = false;
+    next = 0;
+    dealt = c.t;
+    lever = 0;
   }
   setup();
-  function submit() {
-    if (entry.length !== secret.length) {
-      note = "◻ × " + (secret.length - entry.length);
-      feedback = 1;
+  const cell = () => Math.min(116, 676 / Math.max(1, dials.length));
+  const dx = (i: number) => 360 + (i - (dials.length - 1) / 2) * cell();
+  const beam = () => 360 + 300 * Math.sin(t * 1.05);
+  const lit = (x: number) => !dark() || wait > 0 || Math.abs(x - beam()) < 150;
+  function turn(i: number, d: number) {
+    const q = dials[i];
+    if (wait || !q || q.fixed || c.over) return;
+    cursor = i;
+    touched++;
+    q.mark = 0;
+    if (slot) {
+      q.spin = !q.spin;
+      c.sfx(q.spin ? "flip" : "pop");
       return;
     }
-    if (rows.some((r) => r.probe === entry)) {
-      note = "↶";
-      feedback = 1;
-      return;
-    }
-    const result = grade(secret, entry);
-    result.forEach((v, j) => {
-      if (v === 2) {
-        run = Math.min(secret.length, run + 1);
-        if (!keysWon.has(j)) {
-          keysWon.add(j);
-        }
-      } else if (v === 1) lane = 1 - lane;
-    });
-    targetX = Math.min(secret.length, run);
-    targetY = lane;
-    rows.push({ probe: entry, result });
-    for (let j = 0; j < entry.length; j++) {
-      const i = letters.indexOf(entry[j]);
-      keys[i] = Math.max(keys[i], result[j]);
-    }
-    success = entry === secret;
-    // From the third miss on, each try uncovers one more letter, so a stuck player always learns the word.
-    if (!success && rows.length >= 3) uncover();
-    entry = plan = "";
-    cursor = 0;
-    feedback = 0;
-    if (success || rows.length >= limit()) {
-      wait = 2.2;
-      tries++;
-      if (word) {
-        c.answer(success, 360, 420, word);
-        c.setPrompt({ say: word.es, es: word.es, en: word.en, emoji: word.emoji });
-      }
-      if (success) {
-        c.fx.burst(360, 440, "#63ffe3", 42 + c.combo * 3);
-        if (daily()) {
-          loot = rows.length <= 2 ? "🏆" : rows.length <= 4 ? "💎" : "🪙";
-          c.extraCoins += Math.max(1, 7 - rows.length);
-        }
-        if (rows.length === 1) c.extraCoins += 2;
-        round++;
-        c.sfx("good");
-        c.extraCoins += Math.max(0, 4 - rows.length);
-      } else {
-        c.fx.burst(360, 428, "#ff5837", 65);
-      }
-    } else c.sfx("flip");
-  }
-  function press(k: string) {
-    if (wait || c.over) return;
-    if (k === "OK") {
-      submit();
-      return;
-    }
-    feedback = 0;
-    if (k === "Backspace") {
-      if (!cursor && entry) cursor = entry.length;
-      if (cursor) {
-        entry = entry.slice(0, cursor - 1) + entry.slice(cursor);
-        cursor--;
-      }
-      return;
-    }
-    if (k.length !== 1 || !letters.includes(k) || cursor >= secret.length) return;
-    entry = entry.slice(0, cursor) + k + entry.slice(cursor + 1);
-    cursor++;
+    q.at = (q.at + d + q.opts.length) % q.opts.length;
     c.sfx("tick");
   }
-  function typed(e: KeyboardEvent) {
-    if (e.altKey || e.ctrlKey || e.metaKey || c.over || e.repeat) return;
-    const k = e.key === "Backspace" ? e.key : e.key.length === 1 ? fold(e.key) : e.key;
-    if (k === "Backspace" || (k.length === 1 && letters.includes(k))) {
-      e.stopPropagation();
-      e.preventDefault();
-      focus = -1;
-      press(k);
+  function finish(win: boolean) {
+    const w = call.target;
+    c.answer(win, 360, 420);
+    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    success = win;
+    wait = win ? (boss() ? 2.8 : 2) : 2;
+    if (win) {
+      if (!tries) c.extraCoins += 2;
+      round++;
+      shake = 0.4;
+      c.fx.burst(360, dy, "#ffe37a", 50);
+      bits.add(360, dy, "#ffd23c", 30, 1.4);
+      if (round >= c.goal) c.fx.confetti(c.W);
+    } else {
+      red = 1;
+      shake = 0.6;
+      for (const q of dials) q.spin = false;
     }
   }
-
+  function pull() {
+    // A pull meant for the last door must not test the new one.
+    if (wait || next > 0 || c.over || c.t - dealt < 0.35) return;
+    lever = 1;
+    next = 0.55;
+    tries++;
+    // Pulling while a wheel still spins jams the lock: no lucky letters.
+    const jammed = dials.some((d) => d.spin);
+    const result = grade(secret, dials.map((d) => d.opts[d.at]).join(""));
+    result.forEach((r, i) => {
+      const d = dials[i];
+      if (d.fixed || jammed) return;
+      d.mark = r;
+      if (r === 2) {
+        d.fixed = true;
+        d.spin = false;
+        c.fx.burst(dx(i), dy, "#6ff0b0", 14);
+      }
+    });
+    if (dials.every((d) => d.fixed)) return finish(true);
+    guard += 0.36;
+    red = 0.5;
+    shake = 0.35;
+    c.sfx("bad");
+    const j = dials.findIndex((d) => !d.fixed);
+    if (dials[cursor].fixed) cursor = j;
+    if (guard >= 1) finish(false);
+  }
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
-    px += (targetX - px) * Math.min(1, dt * 5);
-    if (Math.abs(px - targetX) < 0.22) py += (targetY - py) * Math.min(1, dt * 8);
-    feedback -= dt;
-    next -= dt;
-    if (wait) {
-      wait -= dt;
-      if (wait <= 0) {
-        wait = 0;
-        if (round === quota) c.finish(c.progress >= c.goal);
-        else setup();
+    t += dt;
+    next = Math.max(0, next - dt);
+    red = Math.max(0, red - dt);
+    shake = Math.max(0, shake - dt);
+    lever = Math.max(0, lever - dt * 2.4);
+    hold = Math.max(0, hold - dt);
+    bits.update(dt);
+    shownGuard += (Math.min(1, guard) - shownGuard) * Math.min(1, dt * 4);
+    for (const d of dials) {
+      if (d.spin && !wait && (d.tick += dt) > (hold > 0 ? 1.4 : Math.max(0.5, 1.02 - level * 0.05))) {
+        d.tick = 0;
+        d.at = (d.at + 1) % d.opts.length;
       }
+      // roll the shortest way round
+      const n = d.opts.length;
+      let gap = (((d.at - d.view) % n) + n) % n;
+      if (gap > n / 2) gap -= n;
+      d.view += gap * Math.min(1, dt * 14);
     }
+    if (wait) {
+      if (success) shownGuard = Math.max(0, shownGuard - dt * 0.3);
+      if ((wait = Math.max(0, wait - dt)) > 0) return;
+      if (round >= c.goal) c.finish(c.progress >= c.goal);
+      else setup();
+      return;
+    }
+    if (hold <= 0) guard += dt / ((46 - level * 1.8) * (boss() ? 0.75 : 1));
+    if (guard >= 1) finish(false);
   }
+  const wanted = (i: number) => dials[i].opts.indexOf(secret[i]);
   function solve() {
     if (wait || next > 0) return;
-    if (!plan) plan = secret;
-    if (entry.length < plan.length) {
-      press(plan[entry.length]);
-      next = radio ? 0.42 : 0.57;
-    } else {
-      press("OK");
-      next = 1.35;
+    const i = dials.findIndex((d, j) => !d.fixed && (d.at !== wanted(j) || d.spin));
+    if (i < 0) return pull();
+    const d = dials[i];
+    if (slot) {
+      if (d.spin ? d.at === wanted(i) : true) turn(i, 1);
+      return;
     }
+    turn(i, 1);
+    next = 0.3;
+  }
+  function giant(g: G) {
+    const s = 0.55 + shownGuard * 0.75,
+      x = 690 - shownGuard * 330,
+      y = 398,
+      step = Math.sin(t * (4 + shownGuard * 4));
+    g.save();
+    actor(g, x);
+    g.translate(x, y - Math.abs(step) * 5);
+    g.scale(s, s);
+    oval(g, -66, -70, 86, 86, "#ffd86a22");
+    oval(g, -66, -70, 50, 50, "#ffd86a33");
+    for (const k of [-1, 1]) slab(g, k * 20 - 12, -34 - Math.max(0, k * step) * 10, 24, 38, "#3a2f3f", 7);
+    poly(g, "#5a4a63", -44, -150, 44, -150, 58, -24, -58, -24);
+    slab(g, -50, -78, 100, 12, "#2b2030", 4);
+    line(g, -38, -136, -66, -104, "#8fa08a", 18);
+    line(g, 40, -136, 58, -88, "#8fa08a", 18);
+    oval(g, 0, -172, 34, 34, "#8fa08a");
+    poly(g, "#41364f", -42, -160, -34, -206, 0, -220, 34, -206, 42, -160, 24, -190, -24, -190);
+    for (const k of [-1, 1]) {
+      oval(g, k * 12 - 6, -174, 6, 6, "#fff7c8");
+      oval(g, k * 12 - 8, -174, 3, 4, "#2b2030");
+      line(g, k * 22 - 4, -186 - k * 2, k * 5 - 4, -182 + k * 2, "#2b2030", 5);
+    }
+    oval(g, -4, -154, 12, 3 + shownGuard * 6, "#3a1620");
+    line(g, -66, -104, -66, -88, "#2b2030", 4);
+    slab(g, -80, -90, 28, 36, "#ffe9a0", 7);
+    g.restore();
+    g.restore();
+  }
+  function dialFace(g: G, d: Dial, i: number) {
+    const w = cell() * 0.86,
+      x = dx(i),
+      h = 96,
+      on = lit(x),
+      n = d.opts.length;
+    slab(g, x - w / 2 - 5, dy - 139, w + 10, 278, "#00000066", 16);
+    g.save();
+    g.beginPath();
+    g.rect(x - w / 2, dy - 134, w, 268);
+    g.clip();
+    const base = d.fixed ? "#2fae7c" : d.mark === 1 ? "#e8b32a" : on ? look.dial : "#2b3148";
+    slab(g, x - w / 2, dy - 134, w, 268, base, 12);
+    if (d.fixed) text(g, secret[i], x, dy + 3, Math.min(70, w * 0.8), "#ffffff", "#0f5a40");
+    else
+      for (let k = -2; k <= 2; k++) {
+        const j = Math.round(d.view) + k,
+          off = (j - d.view) * h;
+        if (Math.abs(off) > 150) continue;
+        g.globalAlpha = on ? 1 - Math.min(0.75, Math.abs(off) / 150) : 0.16;
+        text(g, d.opts[((j % n) + n) % n], x, dy + off + 3, Math.min(70, w * 0.8) * (1 - Math.abs(off) / 420), "#4a2f5a", "#ffffff");
+        g.globalAlpha = 1;
+      }
+    const s = g.createLinearGradient(0, dy - 134, 0, dy + 134);
+    s.addColorStop(0, "#000000aa");
+    s.addColorStop(0.3, "#00000000");
+    s.addColorStop(0.7, "#00000000");
+    s.addColorStop(1, "#000000aa");
+    g.fillStyle = s;
+    g.fillRect(x - w / 2, dy - 134, w, 268);
+    g.restore();
+    if (!d.fixed && !slot && !wait)
+      for (const k of [-1, 1]) poly(g, look.trim, x - 15, dy + k * 150, x + 15, dy + k * 150, x, dy + k * 168);
+    if (!d.fixed && slot && !wait) {
+      oval(g, x, dy + 162, 15, 15, d.spin ? "#ff6a4a" : "#6ff0b0");
+      if (d.spin) slab(g, x - 5, dy + 157, 10, 10, "#fff", 2);
+    }
+    if (keyed && i === cursor && !wait) ring(g, x, dy, w * 0.62, "#ffffff");
+    if (c.hintOn && !d.fixed) text(g, secret[i], x, dy - 172, 32, "#ffe37a");
   }
   function draw(g: G) {
-    g.fillStyle = "#15172e";
-    g.fillRect(0, 0, 720, 1000);
-    const len = secret.length,
-      w = Math.min(104, 564 / len);
-    label(g, "⚑ " + Math.min(quota, round + 1) + " / " + quota, 90, 186, 25, "#7ce0c4", 168);
-    if (feedback > 0) label(g, note, 298, 186, 24, "#ffc080", 300);
-    for (let j = 0; j < limit(); j++)
-      for (let i = 0; i < len; i++) {
-        const x = 298 + (i - (len - 1) / 2) * w,
-          y = 241 + 49 * j,
-          r = rows[j],
-          active = j === rows.length && !wait;
-        const k = r ? r.probe[i] : active ? entry[i] : "";
-        slab(g, x - w / 2 + 3, y - 22, w - 6, 44, r ? fill[r.result[i]] : active ? "#424b75" : "#242844", 10);
-        if (k) label(g, k, x, y, Math.min(34, w * 0.84), r && r.result[i] ? "#172442" : "#fff");
-        else if (active && (keysWon.has(i) || ghosts.has(i))) label(g, secret[i], x, y, Math.min(34, w * 0.84), "#8f9bd0");
-        if (i === cursor && active) line(g, x - w * 0.3, y + 21, x + w * 0.3, y + 21, "#68ffe2", 4);
+    g.save();
+    if (shake > 0) g.translate(Math.sin(t * 71) * shake * 14, Math.cos(t * 83) * shake * 10);
+    sky(g, ...look.wall);
+    for (let r = 0; r < 16; r++)
+      for (let k = 0; k < 6; k++) slab(g, -40 + k * 138 + (r % 2) * 69, 118 + r * 56, 130, 49, r % 3 === k % 3 ? "#ffffff0d" : "#0000001f", 8);
+    // corridor
+    slab(g, -20, 396, 760, 26, "#00000055", 0);
+    for (const x of [250, 520]) {
+      line(g, x, 250, x, 214, "#6b452b", 9);
+      oval(g, x, 205 + Math.sin(t * 13 + x) * 3, 13, 20, "#ff9a3c");
+      oval(g, x, 209, 7, 12, "#ffe37a");
+      oval(g, x, 206, 60, 60, "#ffb04a18");
+    }
+    giant(g);
+    runner(g, 226 + (success ? (2.8 - wait) * 20 : 0), 398, wait ? t : t * 0.25);
+    const w = call.target;
+    slab(g, 28, 214, 140, 140, "#6b452b", 18);
+    slab(g, 35, 221, 126, 126, "#fff6dc", 14);
+    c.item(g, w, w.emoji ? "w2p" : "w2e", 98, 284, 92);
+    // vault
+    const open = success ? clamp((boss() || round >= c.goal ? 2.8 : 2) - wait - 0.35, 0, 1) : 0;
+    slab(g, 12, 436, 696, 330, "#00000066", 34);
+    slab(g, 18, 440, 684, 320, look.door, 30);
+    if (open > 0) {
+      slab(g, 34, 456, 652, 288, "#fff1b0", 22);
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * tau + t * 0.3;
+        poly(g, "#ffd23c88", 360, 600, 360 + Math.cos(a) * 330, 600 + Math.sin(a) * 140, 360 + Math.cos(a + 0.16) * 330, 600 + Math.sin(a + 0.16) * 140);
       }
-    if (word) c.item(g, word, word.emoji ? "w2p" : "w2e", 646, 296, 112);
-    slab(g, 594, 410, 118, 84, "#573f60");
-    label(g, "⌫", 653, 453, 40);
-    for (let j = 0; j <= len; j++) {
-      const tx = 44 + (488 * j) / len;
-      for (let l = 0; l < 2; l++) {
-        slab(
-          g,
-          tx - Math.min(21, 225 / len),
-          511 + l * 39,
-          Math.min(42, 450 / len),
-          37,
-          (j + l + level) % 3 === 1 ? "#2f4459" : "#264160",
-        );
-      }
+      for (let i = 0; i < 26; i++) oval(g, 80 + ((i * 97) % 560), 732 - (i % 5) * 13, 16, 11, i % 2 ? "#ffc93c" : "#e8a020");
+      if (round >= c.goal) text(g, "🗝️", 360, 590, 120);
     }
-    label(g, success ? "🏆" : "🚪", 554, 550, 32);
-    label(g, "🐺", 44 + (488 * rows.length) / limit(), 571, 27);
-    label(g, "🧑‍🚀", 44 + (488 * px) / len, 528 + py * 30, 34);
-    for (let j = 0; j < 28; j++) {
-      const x = 51 + (j % 7) * 103,
-        y = 645 + 101 * Math.floor(j / 7);
-      const v = keys[j];
-      slab(g, x - 49, y - 48, 98, 96, j === 27 ? "#36c9ac" : v >= 0 ? fill[v] : "#30395b", 13);
-      label(g, letters[j] ?? "✓", x, y, 33, j === 27 || v > 0 ? "#142333" : "#fff");
-      if (focus === j) ring(g, x, y, 43, "#ffe68e");
+    g.save();
+    if (open > 0) {
+      g.beginPath();
+      g.rect(12, 430, 696, 340);
+      g.clip();
     }
-    if (wait) {
-      slab(g, 60, 395, 600, 117, "#12172cf5");
-      label(
-        g,
-        (success ? loot + " ✓  " : "") + (word?.es ?? secret),
-        360,
-        453,
-        39,
-        success ? "#64e1b5" : "#ff9676",
-        560,
-      );
+    for (const k of [-1, 1]) {
+      g.save();
+      g.translate(k * open * 350, 0);
+      g.beginPath();
+      g.rect(k < 0 ? -40 : 360, 430, 400, 340);
+      g.clip();
+      slab(g, 18, 440, 684, 320, look.door, 30);
+      slab(g, 32, 454, 656, 292, "#00000033", 22);
+      for (let i = 0; i < 9; i++) for (const y of [450, 750]) oval(g, 60 + i * 75, y, 7, 7, look.trim);
+      dials.forEach((d, i) => dialFace(g, d, i));
+      g.restore();
     }
+    g.restore();
+    if (dark() && !wait) {
+      const x = beam();
+      const v = g.createRadialGradient(x, dy, 60, x, dy, 230);
+      v.addColorStop(0, "#ffe9a030");
+      v.addColorStop(1, "#ffe9a000");
+      g.fillStyle = v;
+      g.fillRect(0, 430, 720, 340);
+    }
+    // lever
+    const ready = !wait && dials.every((d) => !d.spin),
+      pullY = Math.sin(Math.min(1, lever) * Math.PI) * 66;
+    slab(g, 190, 838, 340, 112, "#00000066", 34);
+    slab(g, 194, 832, 332, 108, ready ? "#c0392f" : "#6b4a4a", 32);
+    slab(g, 330, 846, 60, 80, "#2b1a20", 20);
+    line(g, 360, 886, 360, 838 + pullY - 20, "#c9d4e8", 14);
+    oval(g, 360, 822 + pullY, 27, 27, ready ? "#ffd23c" : "#a08a5a");
+    oval(g, 352, 813 + pullY, 8, 8, "#ffffffaa");
+    for (const k of [-1, 1]) poly(g, "#ffffff99", 360 + k * 96 - 16, 876, 360 + k * 96 + 16, 876, 360 + k * 96, 900);
+    bits.draw(g);
+    if (touched < 3 && !keyed && !wait) {
+      const i = dials.findIndex((d, j) => !d.fixed && (d.at !== wanted(j) || d.spin));
+      if (i >= 0) text(g, "👆", dx(i) + 16, dy + 186 + Math.sin(c.t * 6) * 9, 54);
+    } else if (!tries && !keyed && !wait && ready && dials.every((d, i) => d.at === wanted(i))) text(g, "👆", 440, 900 + Math.sin(c.t * 6) * 9, 54);
+    dread(g, Math.max(red * 0.7, !wait && shownGuard > 0.68 ? 0.28 + 0.12 * Math.sin(t * 9) : 0));
+    g.restore();
   }
-  function control(d: Dir) {
-    if (focus < 0) focus = 0;
-    else focus = (focus + (d === "left" ? -1 : d === "right" ? 1 : d === "up" ? -7 : 7) + 28) % 28;
-  }
-  onSurge(c, uncover);
+  let grab: { i: number; y: number; moved: boolean } | undefined;
+  const at = (p: Pt) => {
+    const i = Math.round((p.x - 360) / cell() + (dials.length - 1) / 2);
+    return Math.abs(p.y - dy) < 185 && i >= 0 && i < dials.length ? i : -1;
+  };
+  onSurge(c, () => {
+    hold = 14;
+    guard = 0;
+  });
   return {
     update,
     draw,
     solve,
-    hint() {
-      if (!word || wait) return;
-      c.setPrompt({ say: adivina.howto.es, emoji: word.emoji });
-      note = secret[0] + " …";
-      feedback = 5;
-    },
-    replay() {
-      if (word && !wait) c.say(word.es);
-    },
-    dir: control,
-    act() {
-      press(focus < 0 ? "OK" : (letters[focus] ?? "OK"));
-    },
     down(p: Pt) {
-      focus = -1;
-      if (p.x > 585 && p.y >= 400 && p.y < 504) press("Backspace");
-      else if (p.y >= 594) {
-        const j = Math.floor(p.x / 103) + Math.min(3, Math.floor((p.y - 594) / 101)) * 7;
-        press(letters[j] ?? "OK");
-      } else if (p.y > 218 + 49 * rows.length && p.y < 264 + 49 * rows.length && p.x < 590) {
-        const w = Math.min(104, 564 / secret.length);
-        cursor = Math.max(0, Math.min(entry.length, Math.floor((p.x - 298) / w + secret.length / 2)));
+      keyed = false;
+      if (p.y > 790) return pull();
+      const i = at(p);
+      grab = i >= 0 ? { i, y: p.y, moved: false } : undefined;
+      if (i >= 0 && slot) {
+        turn(i, 1);
+        grab = undefined;
       }
     },
-    typed: typed,
+    move(p: Pt) {
+      if (!grab || Math.abs(p.y - grab.y) < 58) return;
+      turn(grab.i, p.y < grab.y ? 1 : -1);
+      grab.y = p.y;
+      grab.moved = true;
+    },
+    up(p: Pt) {
+      if (grab && !grab.moved) turn(grab.i, p.y < dy - 20 ? -1 : 1);
+      grab = undefined;
+    },
+    dir(d: Dir) {
+      keyed = true;
+      if (d === "up" || d === "down") return turn(cursor, d === "down" ? 1 : -1);
+      const n = dials.length;
+      for (let k = 1; k <= n; k++) {
+        const j = (((cursor + (d === "right" ? k : -k)) % n) + n) % n;
+        if (!dials[j].fixed) {
+          cursor = j;
+          return;
+        }
+      }
+    },
+    act() {
+      keyed = true;
+      pull();
+    },
+    replay() {
+      if (!wait) c.say(call.target.es);
+    },
+    typed(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1 || slot || wait) return;
+      const k = plain(e.key),
+        d = dials[cursor];
+      if (!k || !d || d.fixed || !letters.includes(k)) return;
+      const j = d.opts.indexOf(k);
+      if (j >= 0) d.at = j;
+      c.sfx("tick");
+      e.preventDefault();
+      e.stopPropagation();
+    },
     dbg: () => ({
-      rows,
-      focus,
-      letters,
-      next,
-      run,
-      lane,
-      entry,
+      secret,
+      dials: dials.map((d, i) => ({ at: d.at, want: wanted(i), fixed: d.fixed, spin: d.spin, x: dx(i) })),
       cursor,
-      round,
+      slot,
+      guard,
       tries,
       wait,
-      keys: Array.from(keys),
-      length: secret.length,
+      next,
       success,
+      round,
     }),
   };
 }

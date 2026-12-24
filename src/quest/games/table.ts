@@ -1,10 +1,12 @@
-import { navigate, reading } from "./listening";
-import { controls } from "./padStart";
+// Mesa de estrellas: pinball against the dragon. The ball rolls down a flipper and the aim ring walks
+// from tunnel to tunnel; flip while it is on the named one and the shot goes up the tube into the dragon.
+import { reading } from "./listening";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import type { GameCtx, GameDef, Pt, Dir, Round } from "../engine";
+import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { clamp } from "../draw";
-import { actor, line, slab, ring, oval, type G } from "./field";
+import { actor, line, oval, ring, slab, type G } from "./field";
+import { debris, dread, poly, sky, text } from "./art";
 export const flipper: GameDef = {
   id: "flipper",
   mechanic: "bumper-table",
@@ -13,553 +15,566 @@ export const flipper: GameDef = {
   theme: "night",
   goal: 8,
   howto: {
-    es: "Usa las paletas. Asegura la bola al iluminarse el parachoques indicado.",
-    en: "Flip to light stars. Claim protection when the named bumper flashes.",
+    es: "Toca a la izquierda o a la derecha. Lanza la bola al túnel correcto.",
+    en: "Tap left or right to flip. Shoot the ball into the right tunnel.",
   },
-  make: (c) => guided(c, "flipper", () => table(c, true)),
+  make: (c) => guided(c, "flipper", () => table(c)),
 };
-type Rail = [number, number, number, number];
-const rails: Rail[] = [
-  [38, 337, 38, 692],
-  [38, 337, 147, 226],
-  [147, 226, 573, 226],
-  [573, 226, 682, 337],
-  [682, 337, 682, 692],
-  [38, 692, 153, 761],
-  [682, 692, 567, 761],
-  [105, 547, 105, 637],
-  [105, 637, 179, 680],
-  [179, 680, 105, 547],
-  [615, 547, 615, 637],
-  [615, 637, 541, 680],
-  [541, 680, 615, 547],
+type Mode = "ready" | "fly" | "roll" | "shot" | "tube" | "lost" | "won";
+const LOOK = [
+  { sky: ["#1b2a5c", "#2d3f86", "#16204a"], rail: "#f2c14e", glow: "#7fd0ff", hide: "#c8463c", belly: "#f3b25a" },
+  { sky: ["#3a1c5c", "#6b2f7a", "#2a1446"], rail: "#ff9ec4", glow: "#ffb0f0", hide: "#3f8f5a", belly: "#cfe07a" },
+  { sky: ["#0f3d44", "#1f6e6a", "#0a2a33"], rail: "#8ff0d0", glow: "#9dfff0", hide: "#3f6fc0", belly: "#a9dcff" },
+  { sky: ["#4a1a1a", "#8a3a22", "#2c0f14"], rail: "#ffd06a", glow: "#ffb060", hide: "#5a3a9a", belly: "#d9b0ff" },
+  { sky: ["#080a18", "#1d1c3c", "#05060f"], rail: "#c9d4ff", glow: "#a9b8ff", hide: "#2e2b45", belly: "#ff5a3a" },
 ];
-const slings = ["#f0689d", "#ffba64", "#65d6f2"];
-const pivots = [152, 568],
-  py = 768,
-  arm = 174,
-  R = 17;
-function label(g: G, t: string, x: number, y: number, size = 26, col = "#fff") {
-  g.font = "900 " + size + "px system-ui";
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.fillStyle = col;
-  g.fillText(t, x, y);
-}
-export function table(c: GameCtx, radio = false) {
+const gy = 452, // tunnel mouths
+  px = [172, 548],
+  py = 806,
+  arm = 152,
+  R = 17,
+  // How far down the flipper the ball is when each tunnel lines up. Early shots cross the table.
+  spots = [0.3, 0.57, 0.84];
+export function table(c: GameCtx) {
   c.manualEnd = true;
-  const remove = controls(c, "flipper", ["◎", "↯"]);
-  let read = 0;
-  const level = (c as GameCtx & { level?: number }).level ?? 1;
-  let b = { x: 647, y: 657, vx: 0, vy: 0, spin: 0, angle: 0 };
-  const bumpers = [
-    { x: 186 + (level % 4) * 15, y: 376 + (level % 2) * 38 },
-    { x: 534 - (level % 3) * 20, y: 376 + ((level + 1) % 2) * 38 },
-    { x: 360 + Math.round(Math.cos(level) * 39), y: 502 + (level % 4) * 9 },
-  ];
-  const bats = [0, 1].map((i) => ({ side: i, angle: 0.38, omega: 0, hold: false, tap: 0 }));
-  const lamps = [0, 0, 0];
-  let parked = true,
-    time = 0,
-    delay = 0,
-    save = 0,
-    drains = 0,
-    bank = 0,
-    hits = 0,
-    last = -1,
-    flips = 0,
-    score = 0,
-    bonus = 0,
+  const level = (c as GameCtx & { level?: number }).level ?? 1,
+    zone = Math.min(4, Math.floor((level - 1) / 2)),
+    look = LOOK[zone],
+    bits = debris();
+  let mode: Mode = "ready",
+    modeT = 0,
+    t = 0,
+    side = 0,
+    u = 0,
+    shot = -1,
+    from: Pt = { x: 360, y: 700 },
+    to: Pt = { x: 360, y: gy },
+    boss = false,
+    hp = 3,
+    red = 0,
     shake = 0,
-    tilt = 0,
-    clear = 0,
+    hurtT = 0, // dragon flinch
+    fireT = 0, // dragon breath
+    slow = 0,
+    net = level < 4 ? 1 : 0, // beginners get one ball back
+    flips = 0,
     chain = 0,
-    launches = 0;
-  const quota = 5 + Math.floor(level / 4),
-    banks = 8;
-  let rescued = false;
-  let call: Round | undefined,
-    lit = -1,
-    charge = 0,
-    radioDelay = 0;
-  const multi: (typeof b)[] = [],
-    letters = "LUNAS",
-    steps = ["🌉", "🚪", "🏙"];
-  let locks = 0,
-    mode = 0,
-    spell = 0,
-    mult = 1,
-    spin = 0,
-    kick = false,
-    magnet = true,
-    skill = false,
-    orbit = 0,
-    extra = false,
-    slot = -1,
-    shieldHit = false;
-  const strength = () => Math.min(2, Math.floor(time * 1.9) % 3);
-  function grab() {
-    if (!parked && magnet && !tilt && b.y > 590) {
-      b.vy = -665;
-      b.vx = (360 - b.x) * 1.8;
-      magnet = false;
-      c.sfx("jump");
+    ember = 5,
+    burn = [0, 0];
+  const b = { x: 360, y: 720, vx: 0, vy: 0, spin: 0 },
+    bats = [
+      { a: 0.42, up: 0 },
+      { a: 0.42, up: 0 },
+    ],
+    pops = [
+      { x: 200, y: 590, hit: 0 },
+      { x: 360, y: 640, hit: 0 },
+      { x: 520, y: 590, hit: 0 },
+    ],
+    trail: Pt[] = [],
+    coins: (Pt & { got: number })[] = [],
+    embers: (Pt & { i: number })[] = [];
+  let call: Round | undefined, gone: { i: number; age: number; ok: boolean } | undefined;
+  const pace = () => (0.27 + level * 0.031) * (slow > 0 ? 0.5 : 1);
+  function gate(i: number, when = t): Pt {
+    if (boss) return { x: 360 + Math.sin(when * (0.9 + level * 0.05)) * 170, y: 372 };
+    const slide = zone === 1 || zone >= 3 ? 34 : 0;
+    return { x: 128 + i * 232 + Math.sin(when * 1.1 + i * 2) * slide, y: gy };
+  }
+  // From level 5 the dragon's tail sweeps across the tunnels and knocks a shot away.
+  const tail = (when = t) => 360 + 430 * Math.sin(when * (0.75 + level * 0.03));
+  const swept = (x: number, when = t) => zone >= 2 && !boss && Math.abs(tail(when) - x) < 58;
+  const jaw = (when = t) => !boss || Math.sin(when * 2.1) > -0.45;
+  const seat = (s: number, v: number, a = bats[s].a): Pt => {
+    const k = s ? -1 : 1;
+    return { x: px[s] + k * Math.cos(a) * arm * v, y: py + Math.sin(a) * arm * v - 32 };
+  };
+  /** Which tunnel a flip would reach right now, or -1 for a safe shot between them. */
+  function lock(v = u, s = side) {
+    if (boss) {
+      // One big target: the ball's place on the flipper picks the spot, so follow the head.
+      const x = (s ? -1 : 1) * (0.57 - v) * 860 + 360;
+      return Math.abs(x - gate(0).x) < 105 ? 0 : -1;
     }
+    if (!call) return -1;
+    for (let i = 0; i < 3; i++) if (Math.abs(v - spots[s ? i : 2 - i]) < 0.095) return i;
+    return -1;
   }
-  function tune() {
-    if (!radio || c.progress >= c.goal) return;
+  function next() {
+    if (c.progress >= c.goal) {
+      boss = true;
+      shake = 0.7;
+      fireT = 0.8;
+      c.setPrompt({ say: "", sub: "🐉" });
+      c.sfx("bad");
+      return;
+    }
     call = c.round(3);
-    read = 3.2;
-    lit = -1;
-    charge = 0;
   }
-  tune();
-  function claim() {
-    if (!call || lit < 0 || charge <= 0) return;
-    const w = call.target,
-      ok = call.options[lit] === w,
-      p = bumpers[lit];
-    c.answer(ok, p.x, p.y);
-    if (ok) {
-      // Magnetic return shoots the live ball out of the selected bumper.
-      if (parked) launch();
-      b.x = p.x;
-      b.y = p.y - 65;
-      b.vx = (360 - p.x) * 2.1;
-      b.vy = -560;
-      light(lit);
-      score += 750;
-      save = Math.max(save, 10);
-      c.fx.burst(p.x, p.y, "#fff8bc", 15);
-    } else chain = 0;
-    call = undefined;
-    lit = -1;
-    charge = 0;
-    radioDelay = 0.6;
+  next();
+  function go(m: Mode) {
+    mode = m;
+    modeT = 0;
   }
   function launch() {
-    if (!parked || delay || clear || c.over) return;
-    b.x = 647;
-    b.y = 662;
-    b.vx = -16 - (launches % 5) * 7;
-    b.vy = -1150 - (launches % 3) * 19;
-    slot = strength();
-    skill = !!call && call.options[slot] === call.target;
-    if (skill) {
-      score += 300;
-      bonus = 1.1;
-      magnet = true;
-    }
-    b.vy -= slot * 12;
-    parked = false;
-    save = 4.6;
-    launches++;
+    if (mode !== "ready") return;
+    go("fly");
+    b.x = 360;
+    b.y = 720;
+    b.vx = (Math.random() < 0.5 ? -1 : 1) * (120 + Math.random() * 160);
+    b.vy = -930;
     c.sfx("jump");
   }
   function flip(i: number) {
-    if (parked) {
-      launch();
+    if (mode === "ready") return launch();
+    if (burn[i] > 0) {
+      c.sfx("bad");
       return;
     }
-    if (tilt > 0) return;
-    bats[i].tap = 0.192;
-  }
-  function nudge() {
-    if (parked || delay || tilt > 0 || clear) return;
-    shake += 1;
-
-    if (shake > 2.55) {
-      tilt = 2.4;
-      shake = 0;
-      return;
-    }
-    b.vx += b.x < 360 ? 128 : -128;
-    b.vy -= 135;
-    c.sfx("tick");
-  }
-  // Resolve relative normal speed at a moving contact, then transfer a little spin.
-  function reflect(nx: number, ny: number, ux: number, uy: number, e: number, boost = 0) {
-    const vx = b.vx - ux,
-      vy = b.vy - uy,
-      vn = vx * nx + vy * ny;
-    if (vn >= 0) return false;
-    const rub = (vy * nx - vx * ny - b.spin * R) * 0.045;
-    b.vx += (-(1 + e) * vn + boost) * nx + rub * ny;
-    b.vy += (-(1 + e) * vn + boost) * ny - rub * nx;
-    b.spin += rub / R;
-    return true;
-  }
-  function segment(x: number, y: number, u: number, v: number, r: number, omega = 0, elasticity = 0.81) {
-    const dx = u - x,
-      dy = v - y;
-    const t = clamp(((b.x - x) * dx + (b.y - y) * dy) / (dx * dx + dy * dy), 0, 1);
-    const ax = x + dx * t,
-      ay = y + dy * t;
-    const d = Math.hypot(b.x - ax, b.y - ay);
-    if (d >= r + R || !d) return;
-    const nx = (b.x - ax) / d,
-      ny = (b.y - ay) / d;
-    b.x = ax + nx * (r + R + 0.02);
-    b.y = ay + ny * (r + R + 0.02);
-    if (reflect(nx, ny, -omega * (ay - y), omega * (ax - x), elasticity) && omega !== 0) {
+    bats[i].up = 0.15;
+    if (mode === "roll" && side === i) {
+      from = seat(i, u);
+      shot = lock();
+      const aim = (i ? -1 : 1) * (0.57 - u);
+      to = shot >= 0 ? { ...gate(shot, t + 0.26) } : { x: clamp(360 + aim * 860, 60, 660), y: gy + 20 };
       flips++;
+      go("shot");
+      c.sfx("jump");
+    } else c.sfx("tick");
+  }
+  function rebound(x: number, y: number) {
+    b.x = clamp(x, 60, 660);
+    b.y = y;
+    b.vx = (Math.random() - 0.5) * 420;
+    b.vy = 170;
+    go("fly");
+  }
+  function arrive() {
+    const i = shot;
+    shot = -1;
+    if (i < 0) return rebound(to.x, to.y);
+    if (swept(to.x)) {
+      c.fx.burst(to.x, to.y + 40, look.hide, 18);
       c.sfx("tick");
+      shake = 0.2;
+      return rebound(to.x, to.y + 50);
     }
-  }
-  function light(i: number) {
-    lamps[i] = 0.32;
-
-    if (i === 2 && flips) kick = true;
-    if (i === mode && flips) {
-      if (++mode === 3) {
-        score += 1500;
-        mode = 0;
-        magnet = true;
-        mult++;
+    if (boss) {
+      if (!jaw() || Math.abs(gate(0).x - to.x) > 95) {
+        c.sfx("tick");
+        return rebound(to.x, to.y + 60);
       }
-    }
-    if (i < 2 && flips && !multi.length) {
-      locks |= 1 << i;
-      if (locks === 3) {
-        locks = 0;
-        for (const side of [-1, 1])
-          multi.push({ x: 360 + side * 140, y: 295, vx: side * 236, vy: 326, angle: 0, spin: 1 });
-      }
-    }
-    if (multi.length && call?.options[i] === call?.target && call) score += 2200;
-    score += (100 + chain * 20) * mult;
-    c.fx.burst(b.x, b.y, slings[i], 7);
-    c.sfx("pop");
-    if (last === i) return;
-    last = i;
-    hits++;
-    chain++;
-    if (hits === quota && bank < banks) {
-      bank++;
-      hits = 0;
-      last = -1;
-      bonus = 1.8;
-      score += 500;
-      c.extraCoins += 2;
+      hp--;
+      hurtT = 0.8;
+      shake = 0.6;
+      c.fx.burst(to.x, to.y, "#ffe37a", 40);
+      bits.add(to.x, to.y, look.hide, 20, 1.3);
       c.sfx("good");
-      if (bank === banks && (!radio || c.progress >= c.goal)) clear = 1.5;
+      if (hp <= 0) {
+        go("won");
+        embers.length = 0;
+        c.fx.confetti(c.W);
+        c.sfx("win");
+        return;
+      }
+      return rebound(to.x, to.y + 90);
+    }
+    if (!call) return rebound(to.x, to.y + 50);
+    const ok = call.options[i] === call.target;
+    gone = { i, age: 0, ok };
+    c.answer(ok, to.x, to.y);
+    if (ok) {
+      chain++;
+      go("tube");
+      from = { ...to };
+      for (let k = 0; k < Math.min(8, 3 + chain) && coins.length < 16; k++) coins.push({ x: 150 + Math.random() * 420, y: 530 + Math.random() * 130, got: 0 });
+    } else {
+      chain = 0;
+      fireT = 1.1;
+      red = 0.9;
+      shake = 0.5;
+      bits.add(to.x, to.y, "#ff7a2a", 20);
+      rebound(to.x, to.y + 60);
+      b.vy = 330;
     }
   }
-  function physics(dt: number, other = false) {
-    if (!other)
-      for (const p of bats) {
-        p.tap -= dt;
-        const active = tilt <= 0 && (p.tap > 0 || p.hold || c.held(p.side ? "right" : "left"));
-        const next = clamp(p.angle + (active ? -9.4 : 5.5) * dt, -0.44, 0.38);
-        p.omega = (next - p.angle) / dt;
-        p.angle = next;
+  function fly(dt: number) {
+    const n = Math.ceil(dt * 240);
+    for (let k = 0; k < n; k++) {
+      const d = dt / n;
+      b.vy = Math.min(760, b.vy + 860 * d);
+      b.x += b.vx * d;
+      b.y += b.vy * d;
+      if (b.x < 46 || b.x > 674) {
+        b.x = clamp(b.x, 46, 674);
+        b.vx *= -0.85;
       }
-    if (parked || delay || clear) return;
-    b.vy += dt * 974;
-    b.angle += dt * b.spin;
-    b.spin *= 1 - dt * 0.21;
-    const magnitude = Math.hypot(b.vx, b.vy);
-    if (magnitude > 1320) {
-      b.vx *= 1320 / magnitude;
-      b.vy *= 1320 / magnitude;
-    }
-    b.x += b.vx * dt;
-    b.y += b.vy * dt;
-    for (const row of rails) segment(row[0], row[1], row[2], row[3], 8);
-    for (const p of bats) {
-      const x = pivots[p.side],
-        sign = p.side === 0 ? 1 : -1;
-      segment(x, py, x + sign * arm * Math.cos(p.angle), py + arm * Math.sin(p.angle), 16, p.omega * sign, 0.61);
-    }
-    for (let i = 0; i < bumpers.length; i++) {
-      const a = bumpers[i],
-        dx = b.x - a.x,
-        dy = b.y - a.y,
-        d = Math.hypot(dx, dy);
-      if (d < 63 && d > 0) {
-        const nx = dx / d,
-          ny = dy / d;
-        b.x = a.x + 63 * nx;
-        b.y = a.y + 63 * ny;
-        if (reflect(nx, ny, 0, 0, 0.88, lamps[i] > 0 ? 0 : 255) && lamps[i] <= 0) light(i);
-      }
-    }
-    if (!other && flips) {
-      if (b.y < 323 && orbit <= 0) {
-        orbit = 1;
-        spin = (spin + 1) % 3;
-        if (!spin) extra = true;
-        score += 140;
-      }
-      const j = Math.round((b.x - 216) / 72);
-      if (Math.abs(b.y - 651) < 15 && j >= 0 && j < 5 && Math.abs(b.x - 216 - 72 * j) < 22 && !shieldHit) {
-        shieldHit = true;
-        spell = j === spell ? spell + 1 : 0;
-        if (spell === 5) {
-          mult++;
-          spell = 0;
-          c.sfx("good");
+      if (b.y < 540 && b.vy < 0 && b.y > 400) b.vy = Math.max(b.vy, -520);
+      if (b.y < 500 && b.vy < 0) b.vy *= -0.4;
+      for (const p of pops) {
+        const dx = b.x - p.x,
+          dy = b.y - p.y,
+          q = Math.hypot(dx, dy) || 1;
+        if (q < 34 + R) {
+          b.x = p.x + (dx / q) * (35 + R);
+          b.y = p.y + (dy / q) * (35 + R);
+          const v = Math.min(560, 330 + Math.hypot(b.vx, b.vy) * 0.3) * (p.hit > 0 ? 0.6 : 1);
+          b.vx = (dx / q) * v + (Math.random() - 0.5) * 60;
+          b.vy = (dy / q) * v;
+          p.hit = 0.25;
+          c.fx.burst(b.x, b.y, look.glow, 7);
+          c.sfx("pop");
         }
       }
-      if (Math.abs(b.y - 651) > 26) shieldHit = false;
-      if (b.y > 813 && b.x < 330 && kick) {
-        b.vy = -810;
-        b.vx = 292;
-        kick = false;
-      }
-    }
-    if (b.y > 896 || b.x < 0 || b.x > 720) {
-      if (other) {
-        b.y = 1100;
+      for (const m of coins)
+        if (!m.got && Math.hypot(m.x - b.x, m.y - b.y) < 40) {
+          m.got = 0.01;
+          c.extraCoins++;
+          c.sfx("tick");
+        }
+      // Two slopes lead every falling ball onto a flipper. Only letting it roll off loses it.
+      if (b.y > 706 && b.vy > 0) {
+        side = b.x < 360 ? 0 : 1;
+        u = clamp(((side ? px[1] - b.x : b.x - px[0]) / arm) * 0.35, -0.12, 0.16);
+        go("roll");
+        c.sfx("tick");
         return;
       }
-      if (multi.length) {
-        Object.assign(b, multi.pop()!);
-        return;
-      }
-      if (extra && save <= 0) {
-        save = 0.5;
-        extra = false;
-      }
-      rescued = save > 0;
-      if (!rescued) {
-        c.hurt(360, 828);
-        drains++;
-        chain = 0;
-      } else c.sfx("flip");
-      delay = 0.95;
-      b.vx = b.vy = 0;
     }
   }
-  function tick(dt: number) {
+  function update(dt: number) {
     if (c.over) return;
+    reading(c, 0);
     dt *= c.speed;
-    time += dt;
-    orbit -= dt;
-    charge -= dt;
-    radioDelay -= dt;
-    if (radio && !call && radioDelay <= 0 && !clear && !delay && c.progress < c.goal) tune();
-    if (call && read > 0) {
-      read = reading(c, read - dt);
-      return;
+    t += dt;
+    modeT += dt;
+    red = Math.max(0, red - dt);
+    shake = Math.max(0, shake - dt);
+    hurtT = Math.max(0, hurtT - dt);
+    fireT = Math.max(0, fireT - dt);
+    slow = Math.max(0, slow - dt);
+    bits.update(dt);
+    for (const p of pops) p.hit = Math.max(0, p.hit - dt);
+    for (let i = coins.length - 1; i >= 0; i--) if (coins[i].got && (coins[i].got += dt) > 0.4) coins.splice(i, 1);
+    bats.forEach((p, i) => {
+      p.up = Math.max(0, p.up - dt);
+      p.a += clamp((p.up > 0 ? -0.5 : 0.42) - p.a, -dt * 14, dt * 7);
+      burn[i] = Math.max(0, burn[i] - dt);
+    });
+    if (gone && (gone.age += dt) > (gone.ok ? 1.15 : 0.9)) {
+      gone = undefined;
+      call = undefined;
+      next();
     }
-    if (call) {
-      lit = strength();
-      charge = 1.75;
-    }
-    if (!clear && bank === banks && c.progress >= c.goal) clear = 1.5;
-    save -= dt;
-    bonus -= dt;
-    tilt -= dt;
-    shake = Math.max(0, shake - dt * 0.61);
-    for (let i = 0; i < 3; i++) lamps[i] -= dt;
-    if (clear) {
-      clear -= dt;
-      if (clear <= 0) c.finish(c.progress >= c.goal);
-      return;
-    }
-    if (delay) {
-      delay -= dt;
-
-      if (delay <= 0) {
-        delay = 0;
-        parked = true;
-        b.x = 647;
-        b.y = 662;
-        if (rescued) {
-          launch();
-          save = 0;
-          rescued = false;
+    if (zone === 4 && mode !== "ready" && mode !== "won") {
+      if ((ember -= dt) <= 0) {
+        ember = 6.5;
+        fireT = 0.7;
+        // Never on the flipper that is holding the ball.
+        embers.push({ x: 360, y: 340, i: mode === "roll" ? 1 - side : Math.random() < 0.5 ? 0 : 1 });
+      }
+      for (let k = embers.length - 1; k >= 0; k--) {
+        const e = embers[k],
+          goal = seat(e.i, 0.5);
+        e.x += (goal.x - e.x) * dt * 2.2;
+        e.y += dt * 300;
+        if (e.y < goal.y) continue;
+        if (bats[e.i].up > 0) {
+          c.extraCoins += 2;
+          c.fx.popup(e.x, e.y - 40, "✦ +2", "#ffe37a");
+          c.sfx("good");
+        } else {
+          burn[e.i] = 1.6;
+          bits.add(e.x, e.y, "#ff7a2a", 12);
+          c.sfx("bad");
         }
+        embers.splice(k, 1);
       }
-      return;
     }
-    const steps = Math.ceil(dt * 300);
-    for (let k = 0; k < steps; k++) {
-      physics(dt / steps);
-      const main = b;
-      for (let i = multi.length - 1; i >= 0; i--) {
-        b = multi[i];
-        physics(dt / steps, true);
-        if (b.y > 999) multi.splice(i, 1);
-      }
-      b = main;
-    }
-  }
-  function pilot() {
-    if (clear || delay || read) return;
-    if (call && lit === call.options.indexOf(call.target)) claim();
-    if (parked) {
-      launch();
-      return;
-    }
-
-    const soon = b.y + Math.max(0, b.vy) * 0.098;
-    if (soon > 709 && b.y < 832 && b.vy > 0) {
-      flip(b.x < 360 ? 0 : 1);
-      if (Math.abs(b.x - 360) < 49) nudge();
-    } else if (b.y > 640 && Math.hypot(b.vx, b.vy) < 85 && shake < 1) nudge();
-  }
-  navigate(c, (word) => {
-    const i = call?.options.indexOf(word) ?? -1;
-    if (i >= 0) {
-      lit = i;
-      charge = 1.75;
-      claim();
-    }
-  });
-  function draw(g: G) {
-    g.fillStyle = "#14142c";
-    g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 90; i++)
-      oval(g, 64 + ((i * 163) % 590), 233 + ((i * 137) % 535), 2 + (i % 2), 2 + (i % 2), "#a984f155");
-    for (let i = 0; i < 3; i++) ring(g, 360, 475, 137 + i * 39, "#7961c42c");
-    for (let i = 0; i < rails.length; i++) {
-      const r = rails[i];
-      line(g, r[0], r[1], r[2], r[3], "#323360", 24);
-      line(g, r[0], r[1], r[2], r[3], i < 7 ? "#68dcd6" : "#d576dc", 8);
-    }
-    slab(g, 0, 162, 720, 56, "#242141", 0);
-    label(g, "★ " + bank + " / " + banks, 102, 190);
-    label(g, String(score).padStart(6, "0"), 333, 190, 29, "#ffe59a");
-    label(g, "× " + chain, 599, 190);
-    for (let i = 0; i < quota; i++)
-      label(g, "★", 360 + (i - (quota - 1) / 2) * 47, 271, 35, i < hits ? "#ffe46d" : "#554980");
-    for (let i = 0; i < 3; i++) {
-      const a = bumpers[i],
-        x = a.x,
-        y = a.y;
-      oval(g, x, y, 53, 53, "#131937");
-      ring(g, x, y, 47 + (lamps[i] > 0 ? 6 : 0), slings[i]);
-      oval(g, x, y, 37, 37, lamps[i] > 0 ? "#fff7cf" : "#33375d");
-      const w = call?.options[i];
-      if (call && w) c.item(g, w, call.mode, x, y, 78, { box: 92, hl: +(c.hintOn && w === call.target) });
-      else label(g, "✦", x, y, 42, slings[i]);
-      if (charge > 0 && lit === i) ring(g, x, y, 64, "#ffdf78", charge / 1.75);
-    }
-
-    for (let j = 0; j < 5; j++) label(g, letters[j], 216 + j * 72, 670, 26, j < spell ? "#5cfbbc" : "#d8a2ff");
-    for (let i = 0; i < 2; i++) label(g, i ? "☾" : "☀", 202 + i * 316, 455, 31, locks & (1 << i) ? "#f7e768" : "#fff");
-    label(g, steps[mode] + " ×" + mult, 360, 590, 28);
-    label(g, kick ? "🛡" : "↓", 171, 818, 30);
-    label(g, magnet ? "🧲" : "—", 495, 816, 30);
-    label(g, ["◆", "✦", "☾"][spin], 360, 351, 26);
-    for (const a of multi) oval(g, a.x, a.y, 17, 17, "#ffd979");
-    if (save > 0 || tilt > 0 || bonus > 0)
-      label(
-        g,
-        tilt > 0 ? "⚠" : bonus > 0 ? (skill ? "★ +300" : "★ +500") : "◈ " + Math.ceil(save),
-        360,
-        629,
-        26,
-        "#ffd560",
-      );
-    for (const p of bats) {
-      const x = pivots[p.side],
-        u = x + (p.side ? -1 : 1) * arm * Math.cos(p.angle),
-        v = py + arm * Math.sin(p.angle);
-      line(g, x, py, u, v, p.side ? "#dd65ae" : "#4c96ea", 32);
-      line(g, x, py - 5, u, v - 5, "#e8fdff", 8);
-      oval(g, x, py, 12, 12, "#fff3b8");
-    }
-    if (!delay) {
-      actor(g, b.x);
-      oval(g, b.x, b.y + 6, 19, 17, "#07091d");
-      oval(g, b.x, b.y, 17, 17, "#b7c5ff");
-      oval(g, b.x - 4, b.y - 5, 11, 10, "#fdfcff");
-      oval(g, b.x + 10 * Math.cos(b.angle), b.y + 10 * Math.sin(b.angle), 3, 3, "#8791ce");
-      g.restore();
-    }
-
-    if (clear || delay) {
-      slab(g, 145, 403, 430, 80, "#1e2144");
-      label(g, clear ? "★ ✓ ★" : rescued ? "◈" : "↶", 360, 443, 32);
-    }
-  }
-  function control(d: Dir) {
-    if (read || delay || clear) return;
-    if (d === "up") {
-      if (call) {
-        claim();
-        return;
-      }
-      if (parked) launch();
-      else grab();
-    } else if (d === "down") nudge();
-    else flip(d === "left" ? 0 : 1);
-  }
-  onSurge(c, () => {
-    save = 12;
-    tilt = 0;
-    shake = 0;
-  });
-  return {
-    update: tick,
-    draw,
-    solve: pilot,
-    destroy: remove,
-    act() {
-      control("up");
-    },
-    dir: control,
-    down(p: Pt) {
-      if (read || delay || clear) return;
-      if (call) {
-        const i = bumpers.findIndex((a) => Math.hypot(a.x - p.x, a.y - p.y) < 72);
-        if (i >= 0) {
-          lit = i;
-          charge = 1.75;
-          claim();
+    if (mode === "ready") return;
+    trail.unshift({ x: b.x, y: b.y });
+    if (trail.length > 13) trail.pop();
+    if (mode === "fly") fly(dt);
+    else if (mode === "roll") {
+      u += dt * pace() * (burn[side] > 0 ? 0.25 : 1) * (0.75 + Math.max(0, u) * 0.5);
+      const p = seat(side, u);
+      b.x = p.x;
+      b.y = p.y;
+      b.spin += dt * 9 * (side ? -1 : 1);
+      if (u > 1.06) {
+        if (net > 0) {
+          net--;
+          go("fly");
+          b.vx = (side ? 1 : -1) * 220;
+          b.vy = -720;
+          c.sfx("jump");
           return;
         }
+        go("lost");
+        b.vy = 60;
       }
-      if (parked) {
-        launch();
-        return;
+    } else if (mode === "shot") {
+      const f = Math.min(1, modeT / 0.26);
+      b.x = from.x + (to.x - from.x) * f;
+      b.y = from.y + (to.y - from.y) * f;
+      if (f >= 1) arrive();
+    } else if (mode === "tube") {
+      const f = Math.min(1, modeT / 0.45);
+      b.x = from.x + (360 - from.x) * f * f;
+      b.y = from.y - 150 * f;
+      if (f >= 1) {
+        hurtT = 0.8;
+        shake = 0.5;
+        bits.add(360, 290, look.hide, 24, 1.3);
+        c.fx.burst(360, 290, "#ffe37a", 44);
+        c.sfx("pop");
+        rebound(360, 505);
+        b.vx = (Math.random() < 0.5 ? -1 : 1) * 260;
       }
-      if (p.y > 770 && p.y < 862 && p.x > 460) {
-        grab();
-        return;
+    } else if (mode === "lost") {
+      b.vy += dt * 900;
+      b.y += b.vy * dt;
+      if (b.y > 1030) {
+        red = 0.9;
+        shake = 0.5;
+        chain = 0;
+        trail.length = 0;
+        go("ready");
+        b.x = 360;
+        b.y = 720;
+        c.hurt(360, 880);
       }
-      if (p.y > 865 && p.x >= 240 && p.x < 480) {
-        if (charge > 0) claim();
-        else nudge();
-        return;
+    } else if (mode === "won" && modeT > 2.6) c.finish(true);
+  }
+  function wing(g: G, k: number, flap: number) {
+    poly(g, look.hide, k * 30, 20, k * 120, -60 - flap, k * 235, -38 - flap * 1.4, k * 205, 10 - flap * 0.6, k * 160, 6, k * 132, 44, k * 92, 34, k * 60, 70);
+    for (const [x, y] of [
+      [205, 10 - flap * 0.6],
+      [132, 44],
+      [60, 70],
+    ])
+      line(g, k * 118, -56 - flap, k * x, y, "#00000044", 5);
+  }
+  function dragon(g: G) {
+    const dead = mode === "won",
+      p = boss ? gate(0) : { x: 360, y: 292 },
+      flap = Math.sin(t * (hurtT > 0 ? 20 : 3.4)) * 26,
+      size = boss ? 1.25 : 1,
+      sink = dead ? modeT * modeT * 130 : 0;
+    g.save();
+    actor(g, p.x);
+    g.translate(p.x + (hurtT > 0 ? Math.sin(t * 60) * 9 : 0), p.y + Math.sin(t * 1.7) * 6 + sink);
+    g.scale(size, size);
+    if (dead) g.rotate(Math.sin(modeT * 5) * 0.25);
+    g.save();
+    g.translate(0, -26);
+    for (const k of [-1, 1]) wing(g, k, flap);
+    g.restore();
+    const hide = hurtT > 0.5 ? "#fff1c8" : look.hide;
+    oval(g, 0, 40, 56, 48, hide);
+    oval(g, 0, 50, 34, 38, look.belly);
+    for (let i = 0; i < 4; i++) line(g, -26 + i * 2, 32 + i * 14, 26 - i * 2, 32 + i * 14, "#00000030", 4);
+    // head
+    for (const k of [-1, 1]) poly(g, "#f4e6c2", k * 22, -52, k * 62, -92, k * 40, -38);
+    oval(g, 0, -20, 48, 40, hide);
+    const open = dead ? 14 : boss ? (jaw() ? 24 : 3) : fireT > 0 ? 22 : hurtT > 0 ? 16 : 4;
+    oval(g, 0, 8, 36, 18 + open * 0.5, hide);
+    oval(g, 0, 12, 26, 4 + open * 0.6, "#3a0c14");
+    if (open > 8) for (const k of [-1, -0.35, 0.35, 1]) poly(g, "#fff", k * 20 - 4, 5 - open * 0.25, k * 20 + 4, 5 - open * 0.25, k * 20, 14 - open * 0.2);
+    for (const k of [-1, 1]) {
+      oval(g, k * 9, -6, 3, 3, "#2a0a12");
+      if (hurtT > 0 || dead) {
+        line(g, k * 22 - 7, -34, k * 22 + 7, -22, "#2a0a12", 5);
+        line(g, k * 22 + 7, -34, k * 22 - 7, -22, "#2a0a12", 5);
+      } else {
+        oval(g, k * 22, -28, 11, 10, "#ffe98a");
+        oval(g, k * 22 + clamp((b.x - p.x) / 60, -4, 4), -26, 4, 7, "#2a0a12");
+        line(g, k * 36, -46, k * 10, -36, "#2a0a12", 6);
       }
-      const i = p.x < 360 ? 0 : 1;
-      flip(i);
-      bats[i].hold = true;
+    }
+    g.restore();
+    g.restore();
+    if (fireT > 0)
+      for (let i = 0; i < 14; i++) {
+        const f = ((i / 14 + t * 2.2) % 1) * Math.min(1, fireT * 2);
+        oval(g, p.x + Math.sin(i * 9 + t * 7) * f * 190, p.y + 20 + f * 400, 14 + f * 34, 14 + f * 34, i % 2 ? "#ff7a2a66" : "#ffd23c66");
+      }
+  }
+  function draw(g: G) {
+    g.save();
+    if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
+    sky(g, ...look.sky);
+    for (let i = 0; i < 46; i++) {
+      const y = 130 + ((i * 137) % 860);
+      oval(g, (i * 211) % 720, y, 1.6 + (i % 3), 1.6 + (i % 3), i % 4 ? "#ffffff55" : look.glow + "aa");
+    }
+    // table bed
+    poly(g, "#00000033", 26, 400, 694, 400, 694, 700, 560, 800, 548, 1010, 172, 1010, 160, 800, 26, 700);
+    // tubes from tunnels to the dragon
+    if (!boss)
+      for (let i = 0; i < 3; i++) {
+        const p = gate(i),
+          lit = gone?.ok && gone.i === i;
+        for (const [w, col] of [
+          [34, "#00000055"],
+          [22, lit ? "#ffe37a" : look.glow + "55"],
+        ] as const) {
+          g.strokeStyle = col;
+          g.lineWidth = w;
+          g.beginPath();
+          g.moveTo(p.x, p.y - 60);
+          g.quadraticCurveTo(p.x, 330, 360, 330);
+          g.stroke();
+        }
+      }
+    dragon(g);
+    // rails
+    for (const k of [0, 1]) {
+      const f = (x: number) => (k ? 720 - x : x);
+      for (const [w, col] of [
+        [18, "#00000055"],
+        [9, look.rail],
+      ] as const) {
+        line(g, f(26), 400, f(26), 706, col, w);
+        line(g, f(26), 706, f(px[0] - 8), py - 6, col, w);
+      }
+      for (let i = 0; i < 5; i++) oval(g, f(26), 440 + i * 60, 5, 5, Math.floor(t * 5) % 5 === i ? "#fff" : "#00000055");
+    }
+    const target = mode === "roll" ? lock() : mode === "shot" ? shot : -1;
+    if (!boss)
+      for (let i = 0; i < 3; i++) {
+        const p = gate(i),
+          bad = gone && gone.i === i && !gone.ok;
+        g.save();
+        if (bad) g.translate(Math.sin(gone!.age * 45) * 6, 0);
+        g.save();
+        actor(g, p.x);
+        slab(g, p.x - 70, p.y - 74, 140, 142, "#12132b", 40);
+        slab(g, p.x - 64, p.y - 68, 128, 130, bad ? "#ff6a4a" : target === i ? "#ffe37a" : look.rail, 36);
+        slab(g, p.x - 55, p.y - 59, 110, 118, "#1a1b3a", 30);
+        g.restore();
+        g.restore();
+        const w = call?.options[i];
+        if (w && !(gone?.ok && gone.i === i)) c.item(g, w, call!.mode, p.x, p.y, 84, { box: 94, hl: +(c.hintOn && w === call!.target) });
+        else text(g, "★", p.x, p.y, 56, "#ffe37a");
+        g.restore();
+      }
+    if (zone >= 2 && !boss) {
+      const x = tail(),
+        s = Math.cos(t * (0.75 + level * 0.03));
+      for (let i = 9; i >= 0; i--) oval(g, x - s * i * 26, gy + 74 + Math.sin(t * 5 + i * 0.7) * 9, 30 - i * 2, 27 - i * 2, i % 2 ? look.hide : look.belly);
+      poly(g, "#f4e6c2", x + s * 20, gy + 52, x + s * 66, gy + 74, x + s * 20, gy + 98);
+    }
+    for (const p of pops) {
+      const k = 1 + p.hit * 0.8;
+      g.save();
+      actor(g, p.x);
+      oval(g, p.x, p.y + 5, 37 * k, 37 * k, "#00000066");
+      oval(g, p.x, p.y, 35 * k, 35 * k, p.hit ? "#ffffff" : look.rail);
+      oval(g, p.x, p.y, 25 * k, 25 * k, look.sky[1]);
+      text(g, "★", p.x, p.y + 1, 30, p.hit ? "#fff" : look.glow);
+      g.restore();
+      g.restore();
+    }
+    for (const m of coins) text(g, "✦", m.x, m.y - m.got * 120, 30, "#ffe37a");
+    bits.draw(g);
+    // flippers
+    bats.forEach((p, i) => {
+      const k = i ? -1 : 1,
+        X = px[i],
+        ux = X + k * Math.cos(p.a) * arm,
+        uy = py + Math.sin(p.a) * arm;
+      line(g, X, py + 7, ux, uy + 7, "#00000066", 36);
+      line(g, X, py, ux, uy, burn[i] > 0 ? "#6b2a1a" : i ? "#ff5f8a" : "#3fa0ff", 34);
+      line(g, X, py - 8, ux, uy - 8, "#ffffff77", 6);
+      g.save();
+      actor(g, X);
+      oval(g, X, py, 21, 21, "#fff6d8");
+      oval(g, X, py, 11, 11, look.rail);
+      g.restore();
+      g.restore();
+      // three marks show where on the flipper each tunnel lines up
+      if (mode === "roll" && side === i && !boss)
+        for (let q = 0; q < 3; q++) {
+          const m = seat(i, spots[q]);
+          oval(g, m.x, m.y + 32, 7, 7, Math.abs(u - spots[q]) < 0.095 ? "#ffe37a" : "#ffffff88");
+        }
+      if (burn[i] > 0) for (let q = 0; q < 5; q++) text(g, "🔥", X + k * (20 + q * 28), py - 14 + Math.sin(t * 12 + q) * 6, 30);
+    });
+    for (const e of embers) {
+      oval(g, e.x, e.y, 26, 26, "#ff7a2a88");
+      oval(g, e.x, e.y, 15, 15, "#ffd23c");
+    }
+    if (net > 0) line(g, 300, 930, 420, 930, look.glow, 10);
+    // aim
+    if (mode === "roll") {
+      const i = target,
+        a = seat(side, u),
+        e = i >= 0 ? gate(i, t) : { x: clamp(360 + (side ? -1 : 1) * (0.57 - u) * 860, 60, 660), y: gy + 70 };
+      for (let k = 1; k < 14; k++) {
+        const f = k / 14;
+        oval(g, a.x + (e.x - a.x) * f, a.y + (e.y - a.y) * f, 5, 5, i >= 0 ? "#ffe37a" : "#ffffff66");
+      }
+      if (i >= 0) ring(g, e.x, e.y, (boss ? 92 : 82) + Math.sin(t * 12) * 3, "#ffe37a");
+    }
+    const hot = mode === "tube" || (mode === "shot" && shot >= 0);
+    trail.forEach((p, i) => oval(g, p.x, p.y, 15 - i, 15 - i, hot ? (i % 2 ? "#ffd23c88" : "#ff7a2a88") : "#ffffff33"));
+    if (mode !== "won") {
+      g.save();
+      actor(g, b.x);
+      oval(g, b.x, b.y + 3, R + 2, R + 2, "#00000077");
+      oval(g, b.x, b.y, R, R, hot ? "#ffd23c" : "#dfe6f5");
+      oval(g, b.x - 5, b.y - 6, 6, 6, "#ffffff");
+      oval(g, b.x + 9 * Math.cos(b.spin), b.y + 9 * Math.sin(b.spin), 3, 3, "#8792ad");
+      g.restore();
+      g.restore();
+    }
+    if (boss && mode !== "won") text(g, "●".repeat(hp), 360, 170, 30, "#ffe37a");
+    // the thumb that matters right now
+    if (mode === "ready") text(g, "👆", 360, 850 + Math.sin(c.t * 5) * 10, 62);
+    else if (mode === "roll" && flips < 3 && target >= 0) text(g, "👆", side ? 600 : 120, 915 + Math.sin(c.t * 12) * 6, 58);
+    if (mode !== "won") dread(g, Math.max(red * 0.75, mode === "roll" && u > 0.9 ? 0.35 : 0));
+    g.restore();
+  }
+  onSurge(c, () => {
+    slow = 14;
+    net = 2;
+  });
+  return {
+    update,
+    draw,
+    act() {
+      flip(mode === "roll" ? side : 0);
     },
-    up() {
-      for (const p of bats) p.hold = false;
+    dir(d: Dir) {
+      if (d === "left") flip(0);
+      else if (d === "right") flip(1);
+      else if (mode === "ready") launch();
+    },
+    down(p: Pt) {
+      if (mode === "ready") return launch();
+      // Touching a picture is not a flip: only the lower half works the flippers.
+      if (p.y > 560) flip(p.x < 360 ? 0 : 1);
+    },
+    solve() {
+      if (mode === "ready") return launch();
+      if (mode !== "roll" || burn[side] > 0) return;
+      const i = lock();
+      if (boss ? i === 0 && jaw(t + 0.26) && Math.abs(gate(0, t + 0.26).x - gate(0).x) < 95 : i >= 0 && !gone && call && call.options[i] === call.target && !swept(gate(i, t + 0.26).x, t + 0.26)) flip(side);
+      else if (u > 0.96) flip(side);
     },
     dbg: () => ({
-      b,
-      read,
-      clear,
-      delay,
-      shake,
-      slot,
       mode,
-      locks,
-      multi,
-      magnet,
-      bats,
-      bank,
-      hits,
-      last,
-      flips,
-      score,
-      drains,
-      parked,
-      save,
-      chain,
-      launches,
-      tilt,
-      time,
-      call,
-      charge,
-      lit,
+      side,
+      u,
+      boss,
+      hp,
+      ready: mode === "ready",
+      lock: mode === "roll" ? lock() : -1,
+      want: call && !gone ? call.options.indexOf(call.target) : -1,
+      clear: boss ? jaw(t + 0.26) : mode === "roll" && lock() >= 0 && !swept(gate(lock(), t + 0.26).x, t + 0.26),
+      burn: burn[side] > 0,
+      b,
     }),
   };
 }

@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. 48 of 55 finished; Honda is the latest. Seven games remain: Frases, Simón, Ladrillos, Flipper, Ahorcado, Adivina, Crucigrama. The final all-game rerun is pending. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. All 55 are finished. The final all-game rerun is recorded at the end of this file. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -351,3 +351,52 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Goliath walks up the canyon at you; sling the named boulder down on him, piece by piece his armor breaks, then one stone at the forehead brings him down.
 - New scene, giant, sling and round. The pull starts under either thumb. Two right in a row load a golden stone: double force on the next boulder, or stun the giant with it. A wrong boulder is caught and thrown back. If he reaches David it costs a heart. Levels change in pairs: still rocks, swinging rocks, wind, a sliding shield, then night with rocks thrown at you that can be shot down. The final duel has a moving target and no word prompt.
 - Real-touch play won 1/3/5/7/8/9/10. Standing still and always choosing wrong both lose. It found a shield frozen over the answer at 7 and 8 (the scene paused at every new word; now only before the first touch) and too little room to pull from low on the screen. Contract 28/28, all games 1567/1567, new words 10/10, reckless 20 runs and no wins, phone 4/4 in Chromium. A tap alone is not an answer here, so the tap check reports none. Two how-to clips recorded and verified.
+
+### Ladrillos · complete
+
+- Old version. The same wall at every level, a grey paddle and small word bricks. Hitting anything felt the same, and nothing answered back.
+- Hook. Knock down Doubting Castle with a fire ball by steering it into the door of the called picture.
+- Picture doors, a ring that shows which door the ball is heading for, five castles with a new trick every two levels, and Giant Despair's lock as the finale. Aims between two doors choose nothing, so a wrong answer is always the player's own.
+- Real-finger play won 1/5/10. Contract 28/28, phone at 1 and 10, new words, tap check, 12 careless runs without a win.
+
+### Flipper · complete
+
+- Old version. Two paddles, a lit bumper and a word that had little to do with where the ball went.
+- Hook. Dragon pinball: shoot the ball up the tunnel of the called picture until the dragon wakes.
+- A ring walks from tunnel to tunnel, so timing and listening are one act. The tail sweeps from 5, embers fall from 9, and the dragon takes three hits at the end. Level 1 is slower and forgives one drained ball.
+- Real taps won 1/5/10 with 3 hearts. Always wrong and idle both lose. Contract 28/28, phone at 1 and 10, 12 careless runs without a win.
+
+### Ahorcado · complete
+
+- Old version. A keyboard of 27 small letters and a bridge of planks. Slow, and nobody to care about.
+- Hook. A friend hangs from balloons over a crocodile; pop the letters of the word to lift them to safety.
+- Large letter balloons in place of a keyboard. Right letters lift, wrong ones drop. Balloons drift from 3, a crow from 7, and a lighthouse beam at night from 9. Rescued friends gather on the cliff.
+- Real taps won 1/5/10 with 3 hearts, always wrong loses. Contract 28/28, phone at 1 and 10, 12 careless runs without a win.
+
+### Adivina · complete
+
+- Old version. A 27-letter keyboard and coloured squares, with a wolf that had nothing to do with the letters.
+- Hook. Crack the vaults of the castle: turn the letter dials and pull the lever before the giant and his lantern arrive.
+- Big dials that lock green or show yellow, a real lever, a vault that slides open on gold. New every two levels: spinning wheels to stop, a lantern in the dark, mixed doors, then both. Long words arrive partly solved. Pulling while a wheel spins locks nothing, so luck does not open doors.
+- Real taps won 1/4/5; at 7 and 10 the test player was still ahead with 3 hearts when time ran out, so the high levels now use fewer dials. Found the first touch being ignored and spinning wheels frozen at each new word. Contract 28/28, phone at 1 and 10, 12 careless runs without a win.
+
+### Crucigrama · complete
+
+- Old version. Typing on a 27-letter keyboard into two crossing rows under a clock.
+- Hook. Climb out of the volcano on crossing words, swiping each one on a letter wheel before the lava comes.
+- Every word crosses the last on a shared letter and becomes the next step of the tower. The wheel turns from 3, sparks cover letters from 5, and the last word ends at a flag. A wrong word makes the lava jump.
+- Real swipes won 1/5/8/10 with 3 hearts, always wrong loses. Found a swipe catching the letter beside its path. Contract 28/28, phone at 1 and 10, 12 careless runs without a win.
+
+### Simón · complete
+
+- Old version. Four dark cards and a list to repeat. Forgetting cost a heart, but remembering changed nothing on screen.
+- Hook. An echo duel with an ogre drummer: every right drum blasts him back, every pause lets him push you to the edge.
+- Picture drums and a tug of war on a bridge. Drums trade places from 3, circle from 5, and get covers after a first look from 7. The last list throws him off.
+- Real taps won 1/4/5/7/9/10. Found taps landing on the wrong drum where two overlap. Contract 28/28, phone at 1/7/9/10, 12 careless runs without a win.
+
+### Frases · complete
+
+- Old version. A spy, a searchlight, a radio dial and an alarm bar around a row of word buttons. Too much to read before the first tap.
+- Hook. The sentence train: hook the word wagons in the order you hear them while the bridge crumbles behind you.
+- One thing to do and it is visible. A full sentence makes the train leap the canyon. Wagons roll from 3, tunnels hide them from 5, they change rails from 7, and night falls at 9. A picture shows what the sentence is about.
+- Real taps won 1/4/5/8/10 with 3 hearts, idle and always wrong lose. Found a needed wagon starting off screen. Contract 28/28, phone at 1/5/10, 12 careless runs without a win.

@@ -58412,12 +58412,6 @@
 "score": 0.98,
 "tries": 1
 },
-"narrator/3e88a629122fe1588b34fed1c9f25b2247d59511.mp3": {
-"text": "Completa las pistas cruzadas. Toca un cruce para cambiar de dirección.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/9bf3e819f661f0c60b0e374d2010f9be4c8e14d5.mp3": {
 "text": "Dispara al robot correcto. Rescata viajeros y destruye torres y núcleo.",
 "status": "f5",
@@ -58562,18 +58556,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/377e5540e57088e24a1562df9462ec4b02f13b84.mp3": {
-"text": "¿Cómo se juega? Rompe ambas paredes. Atrapa el objeto nombrado para ensanchar tu pala.",
-"status": "f5",
-"score": 0.99,
-"tries": 1
-},
-"narrator/857b8567620a9eedb5251d6fcfd00455ac911c33.mp3": {
-"text": "¿Cómo se juega? Usa las paletas. Asegura la bola al iluminarse el parachoques indicado.",
-"status": "f5",
-"score": 1.0,
-"tries": 3
-},
 "narrator/549e2494762d2b41b97c1cd7d32798a53183c96a.mp3": {
 "text": "¿Cómo se juega? Deslízate y dispara. Estaciónate bajo el refugio nombrado para repararlo.",
 "status": "f5",
@@ -58585,12 +58567,6 @@
 "status": "f5",
 "score": 0.99,
 "tries": 1
-},
-"narrator/4ece9806deb7ffb27812792d542ec39eabae175b.mp3": {
-"text": "¿Cómo se juega? Descifra la palabra. Verde confirma la posición. Amarillo indica otra posición.",
-"status": "f5",
-"score": 0.99,
-"tries": 2
 },
 "narrator/424135863bbd5921b98003852f830011db82aa27.mp3": {
 "text": "¿Cómo se juega? Atrapa criaturas. Revienta la burbuja indicada para crear una reacción en cadena.",
@@ -59588,12 +59564,6 @@
 "score": 0.98,
 "tries": 2
 },
-"narrator/8ad2fc3e188d16d0ae63a2d8321f8f36c29acaf6.mp3": {
-"text": "Completa el puente. Escuchar la palabra cuesta un tramo de cuerda.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/3c6a15f36c211043069670501d6366c22b68b73e.mp3": {
 "text": "Recoge suministros, esquiva con piruetas y aterriza sobre el verde.",
 "status": "f5",
@@ -59630,20 +59600,8 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/8e182965ffeda93dfb152a30b2854d2cb8a18efc.mp3": {
-"text": "Rompe ambas paredes. Atrapa el objeto nombrado para ensanchar tu pala.",
-"status": "f5",
-"score": 1.0,
-"tries": 2
-},
 "narrator/42051bd6bf5491ef79f3d34257615faf36a4485f.mp3": {
 "text": "¿Cómo se juega? Lanza el módulo por ranuras y protege el lado indicado.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/d2271c908c3dbed041649e266981c971d1d8574a.mp3": {
-"text": "Usa las paletas. Asegura la bola al iluminarse el parachoques indicado.",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -59696,12 +59654,6 @@
 "score": 1.0,
 "tries": 3
 },
-"narrator/ee108cb1d840995e5df2c4dcb81b03b6ce2378a7.mp3": {
-"text": "Descifra la palabra. Verde confirma la posición. Amarillo indica otra posición.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/2e33def0eb20f1aa1db054275b36e05744fea59c.mp3": {
 "text": "¿Cómo se juega? Esquiva el tráfico. Recoge la gasolina correcta y llega primero.",
 "status": "f5",
@@ -59738,12 +59690,6 @@
 "score": 0.92,
 "tries": 3
 },
-"narrator/bd580813213ae13c91b775e3355f350be8fbd9f0.mp3": {
-"text": "¿Cómo se juega? Completa el puente. Escuchar la palabra cuesta un tramo de cuerda.",
-"status": "f5",
-"score": 0.99,
-"tries": 1
-},
 "narrator/7b3c6ca9715c0e516c3a54d43750afef0adc7aaa.mp3": {
 "text": "¿Cómo se juega? Recoge suministros, esquiva con piruetas y aterriza sobre el verde.",
 "status": "f5",
@@ -59772,12 +59718,6 @@
 "text": "¿Cómo se juega? Lanza nieve. Empuja las bolas. El paquete indicado duplica tu fuerza.",
 "status": "f5",
 "score": 0.99,
-"tries": 1
-},
-"narrator/2eabcefebc782672163252e9e6fcdac398da071f.mp3": {
-"text": "¿Cómo se juega? Completa las pistas cruzadas. Toca un cruce para cambiar de dirección.",
-"status": "f5",
-"score": 1.0,
 "tries": 1
 },
 "narrator/f71cbfdc759a078d5bfcad95a321dcc485cdd41b.mp3": {
@@ -59845,6 +59785,66 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/42d9f7e8d42aeeb64ecdea6235e79e6da7d55103.mp3": {
+"text": "Mueve la pala. Lanza la bola a la puerta correcta y derrumba el castillo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/20015a53779a302df9169a533d640e29fc4dbb6b.mp3": {
+"text": "¿Cómo se juega? Mueve la pala. Lanza la bola a la puerta correcta y derrumba el castillo.",
+"status": "f5",
+"score": 0.99,
+"tries": 2
+},
+"narrator/7515f187aa5f362b5508cb869a2bb515a20e3407.mp3": {
+"text": "Toca a la izquierda o a la derecha. Lanza la bola al túnel correcto.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e81ec9472bee7322b29b0fd3136cb5c5fbc5e469.mp3": {
+"text": "¿Cómo se juega? Toca a la izquierda o a la derecha. Lanza la bola al túnel correcto.",
+"status": "f5",
+"score": 0.97,
+"tries": 1
+},
+"narrator/b044a6a5409fee27013c8e35e8457c7e534f43eb.mp3": {
+"text": "Escucha la palabra. Revienta los globos con sus letras y salva a tu amigo.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/d11161cc4fe3a5386d30c3e327d97695a9104d56.mp3": {
+"text": "¿Cómo se juega? Escucha la palabra. Revienta los globos con sus letras y salva a tu amigo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b879a9c4b2c1db787f42b88d8e5032e30f770479.mp3": {
+"text": "Escucha la palabra. Gira las letras, baja la palanca y abre la puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/699d47f4a41d5b04fea351ab1980df3775aa6d6f.mp3": {
+"text": "¿Cómo se juega? Escucha la palabra. Gira las letras, baja la palanca y abre la puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9a620b6abc53fe99dd70e02e38af3ec866957494.mp3": {
+"text": "Escucha la palabra. Une sus letras con el dedo y sube antes que la lava.",
+"status": "f5",
+"score": 0.99,
+"tries": 1
+},
+"narrator/0419134cbadae5646ac717d593f0e7e5e8ff5acd.mp3": {
+"text": "¿Cómo se juega? Escucha la palabra. Une sus letras con el dedo y sube antes que la lava.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
 }
 }
 }

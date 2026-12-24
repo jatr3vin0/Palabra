@@ -1,0 +1,447 @@
+// Arma la Frase: the sentence train. Hook the word wagons in the order you hear them while the bridge
+// crumbles behind the last one. A finished sentence gives full steam and the train leaps the canyon.
+import { mission, onSurge } from "./review";
+import type { GameDef } from "../engine";
+import { clamp, shuffle } from "../draw";
+import { PHRASES, type Word } from "../words";
+import { line, oval, ring, runner, slab, tau, type G } from "./field";
+import { debris, dread, poly, sky, text } from "./art";
+const PIC: Record<string, string> = {
+  "ph-dios-amor": "❤️",
+  "ph-casa-blanca": "🏠",
+  "ph-tengo-pan": "🍞",
+  "ph-luz-buena": "💡",
+  "ph-me-llamo": "👧",
+  "ph-buenos-dias": "🌅",
+  "ph-tengo-agua": "💧",
+  "ph-gracias-dios": "🙏",
+  "ph-peregrino": "🥾",
+  "ph-camino-largo": "🛣️",
+};
+const LOOK = [
+  { sky: ["#8fd3f0", "#f7ecc6", "#d9a066"], far: "#d08a5a", near: "#a85f3c", yard: "#6b4a3a" },
+  { sky: ["#6fb7a0", "#e9f2c4", "#5f8f5a"], far: "#6fa06a", near: "#3f7048", yard: "#3a4a36" },
+  { sky: ["#b9d4ec", "#ffffff", "#8fa8c4"], far: "#c4d6e8", near: "#7f98b4", yard: "#46566e" },
+  { sky: ["#5a3a6a", "#f08a5a", "#3a2444"], far: "#8a4a5a", near: "#4f2c46", yard: "#35203a" },
+  { sky: ["#060a1c", "#26346a", "#04060f"], far: "#1c2850", near: "#101832", yard: "#0c1226" },
+];
+const PAINT = ["#e2574c", "#2f9fd0", "#3fae6a", "#c77ae0", "#e08a2e", "#d64f8a"];
+type Wagon = {
+  s: string;
+  x: number;
+  y: number;
+  row: number;
+  phase: number;
+  used: boolean;
+  shake: number;
+  color: string;
+  fly: number;
+  fx: number;
+  fy: number;
+};
+const rail = 478,
+  loop = 800;
+export const frases: GameDef = mission({
+  id: "frases",
+  mechanic: "sentence-builder",
+  name: { es: "Arma la Frase", en: "Build the Sentence" },
+  icon: "🚂",
+  howto: { es: "Escucha la frase. Toca las palabras en orden.", en: "Listen to the sentence. Tap the words in order." },
+  goal: 8,
+  theme: "meadow",
+  make(c) {
+    c.manualEnd = true;
+    const level = (c as typeof c & { level?: number }).level ?? 1,
+      zone = Math.min(4, Math.floor((level - 1) / 2)),
+      look = LOOK[zone],
+      bits = debris(),
+      phrases = PHRASES.map((p) => ({ ...p, emoji: PIC[p.id] ?? "", cat: "phrase" }));
+    let ph: Word = phrases[0],
+      words: string[] = [],
+      tiles: Wagon[] = [],
+      train: Wagon[] = [],
+      lost: Wagon | undefined,
+      pending: Wagon | undefined,
+      filled = 0,
+      cursor = 0,
+      keyed = false,
+      called = 0,
+      cooling = 0,
+      wait = 0,
+      whole = 0,
+      success = false,
+      round = 0,
+      danger = 0,
+      shown = 0,
+      hold = 0,
+      t = 0,
+      roll = 0,
+      speed = 1,
+      swap = 5,
+      shake = 0,
+      red = 0,
+      enter = 1,
+      perfect = 0;
+    const puffs: { x: number; y: number; age: number }[] = [];
+    const rowY = (r: number) => (tiles.length > 4 ? 712 + r * 124 : 762 + r * 150);
+    const big = () => (tiles.length > 4 ? 236 : 262);
+    function spawn() {
+      const list = phrases.filter((p) => p.es.split(" ").length <= 3 + Math.floor((level - 1) / 3) + Math.floor(c.progress / 3)),
+        focus = (c as unknown as { focus?: Word[] }).focus,
+        rd = c.round(3, {
+          from: focus?.length && focus.length >= 5 ? c.pool() : list.length >= 6 ? list : phrases,
+          speak: false,
+        });
+      ph = rd.target;
+      called = c.t;
+      words = ph.es.split(" ");
+      if (words.length === 1 && ph.es.length > 2)
+        words = ph.es.match(new RegExp(".{1," + Math.ceil(ph.es.length / 3) + "}", "gu"))!;
+      while (words.length > 5) words.splice(4, 2, words[4] + " " + words[5]);
+      filled = cursor = 0;
+      train = [];
+      lost = pending = undefined;
+      success = false;
+      danger = Math.min(danger, 0.1);
+      enter = 1;
+      roll = 0; // every word starts in view
+      swap = 5;
+      c.setPrompt({ say: ph.es, en: ph.en, es: undefined });
+      c.say(ph.es);
+      const cars = words.slice(),
+        decoy = rd.options
+          .find((w) => w.id !== ph.id)
+          ?.es.split(" ")
+          .find((w) => !words.includes(w));
+      if (decoy) cars.push(decoy);
+      for (const w of rd.options) if (cars.length < 3 && w !== ph && !cars.includes(w.es)) cars.push(w.es);
+      const paint = shuffle(PAINT.slice());
+      tiles = shuffle(cars).map((s, i) => ({
+        s,
+        x: 0,
+        y: 0,
+        row: Math.floor(i / 2),
+        phase: i % 2 ? 580 : 180,
+        used: false,
+        shake: 0,
+        color: paint[i % paint.length],
+        fly: 0,
+        fx: 0,
+        fy: 0,
+      }));
+      if (cars.length % 2 && !zone) tiles[tiles.length - 1].phase = 380;
+      for (const q of tiles) q.y = rowY(q.row);
+      place();
+    }
+    // Rows roll in opposite directions from level 3.
+    function place() {
+      for (const q of tiles) {
+        if (q.used) continue;
+        const dir = q.row % 2 ? 1 : -1,
+          a = q.phase + (zone ? dir * roll : 0);
+        q.x = ((((a + 20) % loop) + loop) % loop) - 40;
+        q.y += (rowY(q.row) - q.y) * 0.14;
+      }
+    }
+    spawn();
+    const width = () => Math.min(150, 540 / Math.max(1, words.length)),
+      slot = (i: number) => 172 + (i + 0.5) * width(),
+      tail = () => 150 + train.length * width();
+    function done(ok: boolean) {
+      c.answer(ok, 360, 380, ph);
+      success = ok;
+      if (ok) {
+        round++;
+        danger = 0;
+        if (++perfect % 3 === 0) c.extraCoins += 3;
+        c.sfx("win");
+        c.fx.burst(300, 420, "#ffe37a", 40);
+        if (round >= c.goal) c.fx.confetti(c.W);
+      } else {
+        perfect = 0;
+        shake = 0.6;
+        red = 1;
+      }
+      wait = whole = ok ? (round >= c.goal ? 3.4 : 2.3) : 1.9;
+      c.setPrompt({ say: "", es: ph.es, en: ph.en, emoji: ph.emoji });
+    }
+    function hook(q: Wagon) {
+      if (cooling > 0) {
+        pending = q;
+        c.sfx("tick");
+        return;
+      }
+      q.fx = q.x;
+      q.fy = q.y;
+      q.fly = 0.001;
+      if (q.s !== words[filled]) {
+        lost = q;
+        q.used = true;
+        cooling = 0.6;
+        c.sfx("bad");
+        return done(false);
+      }
+      q.used = true;
+      train.push(q);
+      filled++;
+      cooling = 0.42;
+      danger = Math.max(0, danger - 0.24);
+      c.sfx("pop");
+      if (filled >= words.length) done(true);
+    }
+    onSurge(c, () => {
+      hold = 9;
+      danger = 0;
+    });
+    function wagon(g: G, q: Wagon, x: number, y: number, w: number, dim = false) {
+      const h = Math.min(92, w * 0.46),
+        k = w / 200;
+      for (const j of [-1, 1]) {
+        oval(g, x + j * w * 0.29, y - 9 * k, 17 * k, 17 * k, "#20151c");
+        oval(g, x + j * w * 0.29, y - 9 * k, 7 * k, 7 * k, "#c9c4b0");
+      }
+      line(g, x - w * 0.54, y - 20 * k, x + w * 0.54, y - 20 * k, "#20151c", 8 * k);
+      slab(g, x - w * 0.47, y - 20 * k - h, w * 0.94, h, "#00000055", 9 * k);
+      slab(g, x - w * 0.47, y - 23 * k - h, w * 0.94, h, dim ? "#2b3352" : q.color, 9 * k);
+      slab(g, x - w * 0.5, y - 29 * k - h, w, 11 * k, dim ? "#20263f" : "#ffffff55", 5 * k);
+      slab(g, x - w * 0.42, y - 14 * k - h, w * 0.84, h - 17 * k, dim ? "#39436a" : "#fff3d4", 7 * k);
+      g.font = "900 40px system-ui";
+      const size = Math.min(44 * Math.max(0.62, k), (w * 0.76 * 40) / Math.max(1, g.measureText(q.s).width));
+      text(g, q.s, x, y - 21 * k - h / 2, size, dim ? "#8f9cc8" : "#4a2430", dim ? "#1a2038" : "#ffffff");
+    }
+    function engine(g: G, x: number, y: number) {
+      for (const [j, r] of [
+        [-52, 15],
+        [-20, 15],
+        [22, 24],
+        [58, 24],
+      ]) {
+        oval(g, x + j, y - r, r, r, "#20151c");
+        oval(g, x + j, y - r, r * 0.68, r * 0.68, "#c0392f");
+        const a = t * 8 * speed;
+        line(g, x + j - Math.cos(a) * r * 0.6, y - r + Math.sin(a) * r * 0.6, x + j + Math.cos(a) * r * 0.6, y - r - Math.sin(a) * r * 0.6, "#ffd86a", 3);
+      }
+      poly(g, "#ffb03c", x - 72, y - 6, x - 100, y - 6, x - 72, y - 40);
+      slab(g, x - 72, y - 86, 104, 50, "#2b3f66", 22);
+      slab(g, x - 74, y - 80, 12, 38, "#ffd86a", 5);
+      oval(g, x - 78, y - 62, 11, 11, "#fff7c8");
+      for (const j of [-38, -4]) slab(g, x + j, y - 87, 6, 52, "#ffd86a", 2);
+      poly(g, "#20151c", x - 60, y - 84, x - 64, y - 124, x - 34, y - 124, x - 38, y - 84);
+      slab(g, x - 70, y - 132, 42, 12, "#c0392f", 5);
+      slab(g, x + 18, y - 118, 62, 84, "#c0392f", 8);
+      slab(g, x + 28, y - 106, 42, 36, "#ffe9a0", 5);
+      g.save();
+      g.beginPath();
+      g.rect(x + 28, y - 116, 42, 46);
+      g.clip();
+      g.translate(x + 49, y - 54);
+      g.scale(-0.62, 0.62);
+      runner(g, 0, 0, t * 0.2);
+      g.restore();
+      slab(g, x + 10, y - 128, 78, 14, "#7a2320", 6);
+    }
+    // The searchlight on dark levels: words glow while it passes.
+    const beam = () => 360 + 280 * Math.sin(t * 1.15);
+    return {
+      update(dt) {
+        t += dt;
+        cooling = Math.max(0, cooling - dt);
+        hold = Math.max(0, hold - dt);
+        shake = Math.max(0, shake - dt);
+        red = Math.max(0, red - dt);
+        enter = Math.max(0, enter - dt * 1.6);
+        bits.update(dt);
+        shown += (danger - shown) * Math.min(1, dt * 5);
+        const target = wait > 0 && success ? 5 : wait > 0 ? 0.2 : 1 + filled * 0.35;
+        speed += (target - speed) * Math.min(1, dt * 4);
+        for (const q of tiles) if (q.fly) q.fly = Math.min(q === lost ? 3 : 1, q.fly + dt * 2.6);
+        if (Math.random() < dt * (4 + speed * 5)) puffs.push({ x: 0, y: 0, age: 0 });
+        for (let i = puffs.length - 1; i >= 0; i--) if ((puffs[i].age += dt) > 1.1) puffs.splice(i, 1);
+        if (pending && cooling <= 0) {
+          const q = pending;
+          pending = undefined;
+          if (tiles.includes(q) && !q.used && wait <= 0) hook(q);
+        }
+        if (wait > 0) {
+          if ((wait -= dt) > 0 || c.over) return;
+          wait = 0;
+          if (round >= c.goal) c.finish(c.progress >= c.goal);
+          else spawn();
+          return;
+        }
+        roll += dt * (34 + level * 5);
+        place();
+        if (zone >= 3 && (swap -= dt) <= 0) {
+          swap = 5.5 - level * 0.2;
+          const rest = tiles.filter((q) => !q.used),
+            a = rest[Math.floor(Math.random() * rest.length)],
+            b = rest.find((q) => q.row !== a?.row);
+          if (a && b) {
+            [a.row, b.row] = [b.row, a.row];
+            [a.phase, b.phase] = [b.phase, a.phase];
+            c.sfx("flip");
+          }
+        }
+        if (hold <= 0) danger += dt / (27 - level * 1.1 - (round >= c.goal - 1 ? 4 : 0));
+        if (danger >= 1) {
+          danger = 0.3;
+          red = 1;
+          shake = 0.6;
+          bits.add(tail(), rail, "#8a5a34", 20, 1.3);
+          c.hurt(tail(), 420);
+        }
+      },
+      draw(g) {
+        g.save();
+        if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
+        sky(g, ...look.sky);
+        const far = t * 26,
+          went = wait > 0 && success ? 1 - wait / whole : 0;
+        if (zone === 4) for (let i = 0; i < 34; i++) oval(g, (i * 137) % 720, 120 + ((i * 71) % 260), 2, 2, "#ffffffaa");
+        else oval(g, 470, 220, 44, 44, "#fff7d8cc");
+        for (let i = -1; i < 5; i++) {
+          const x = i * 210 + (far % 210);
+          poly(g, look.far, x - 30, 520, x + 26, 330 + ((i + 5) % 2) * 26, x + 130, 330 + ((i + 5) % 2) * 26, x + 190, 520);
+        }
+        for (let i = -1; i < 4; i++) {
+          const x = i * 290 + ((far * 2.2) % 290);
+          poly(g, look.near, x, 610, x + 40, 420, x + 150, 420, x + 176, 610);
+        }
+        // Bridge: it falls away from the right. While leaping there is a gap in the middle.
+        const front = 748 - shown * Math.max(40, 748 - tail() - 26),
+          gapAt = -260 + went * 1300,
+          last = round >= c.goal && went > 0;
+        for (let i = 0; i < 25; i++) {
+          const x = i * 32 + ((t * 170 * speed) % 32) - 40,
+            broken = !(wait > 0 && success) && x > front,
+            hole = went > 0 && Math.abs(x - gapAt) < (last ? 190 : 120),
+            drop = broken ? (x - front) * 1.4 + 8 : 0;
+          if (hole || drop > 180) continue;
+          g.save();
+          g.translate(x, rail + drop);
+          if (broken) g.rotate(drop * 0.02);
+          slab(g, -13, 4, 26, 11, "#7a4b2e", 3);
+          line(g, -17, 0, 17, 0, "#c9c4b0", 6);
+          if (!broken && i % 4 === 0) line(g, 0, 16, 0, 130, "#5a3622", 11);
+          g.restore();
+        }
+        if (!(wait > 0 && success) && shown > 0.05)
+          for (let i = 0; i < 4; i++) oval(g, front + 14 + i * 18, rail + 20 + ((t * 90 + i * 40) % 90), 7, 7, "#c9a07a99");
+        // Train
+        const leap = went > 0.22 && went < 0.74 ? Math.sin(((went - 0.22) / 0.52) * Math.PI) * (last ? 120 : 74) : 0,
+          off = enter * 420 - (went > 0.82 ? (went - 0.82) * 4200 : 0);
+        g.save();
+        g.translate(off, -leap);
+        for (const p of puffs) oval(g, 62 + p.age * (60 + speed * 34), rail - 140 - p.age * 74, 12 + p.age * 24, 12 + p.age * 24, "#ffffff" + (p.age < 0.5 ? "bb" : "55"));
+        engine(g, 110, rail);
+        for (let i = 0; i < words.length; i++) {
+          const x = slot(i),
+            q = train[i];
+          if (q && q.fly >= 1) wagon(g, q, x, rail, width() * 0.97);
+          else if (!went) {
+            g.setLineDash([9, 8]);
+            g.strokeStyle = i === filled && !wait ? "#ffe37a" : "#ffffff88";
+            g.lineWidth = 4;
+            const w = width() * 0.86,
+              h = width() * 0.46;
+            g.strokeRect(x - w / 2, rail - 18 - h, w, h);
+            g.setLineDash([]);
+          }
+          if (c.hintOn && i === filled && !wait) text(g, words[i], x, rail - 18 - width() * 0.23, Math.min(26, width() * 0.26), "#ffe37a");
+        }
+        g.restore();
+        if (speed > 3) for (let i = 0; i < 9; i++) line(g, ((i * 173 + t * 1500) % 900) - 120, 150 + i * 34, ((i * 173 + t * 1500) % 900) - 10, 150 + i * 34, "#ffffff66", 4);
+        // Yard
+        slab(g, -20, 590, 760, 430, look.yard, 0);
+        line(g, -20, 590, 740, 590, "#00000055", 8);
+        const rows = Math.max(0, ...tiles.map((q) => q.row)) + 1;
+        for (let r = 0; r < rows; r++) {
+          for (let i = 0; i < 16; i++) slab(g, i * 50 - 22, rowY(r) + 1, 22, 10, "#00000055", 3);
+          line(g, -20, rowY(r) + 2, 740, rowY(r) + 2, "#a9a493", 6);
+        }
+        if (zone === 4) {
+          const x = beam();
+          const v = g.createRadialGradient(x, 780, 40, x, 780, 230);
+          v.addColorStop(0, "#ffe9a050");
+          v.addColorStop(1, "#ffe9a000");
+          g.fillStyle = v;
+          g.fillRect(-20, 594, 760, 420);
+        }
+        for (const q of tiles) {
+          if (q.used) continue;
+          wagon(g, q, q.x, q.y, big(), zone === 4 && Math.abs(q.x - beam()) > 190);
+          if ((keyed && tiles[cursor] === q) || (c.hintOn && q.s === words[filled])) ring(g, q.x, q.y - 66, 112, keyed ? "#ffffff" : "#ffe37a");
+        }
+        // Tunnels hide part of the yard from level 5.
+        if (zone === 2 || zone === 3)
+          for (let r = 0; r < rows; r++) {
+            const x = r % 2 ? 210 : 510,
+              y = rowY(r);
+            slab(g, x - 74, y - 122, 148, 126, look.near, 40);
+            slab(g, x - 74, y - 122, 148, 22, "#ffffff3a", 12);
+            for (const k of [-1, 1]) oval(g, x + k * 68, y - 52, 12, 54, "#160d18");
+          }
+        // Wagons in the air
+        for (const q of tiles) {
+          if (!q.fly || (q !== lost && q.fly >= 1)) continue;
+          const f = Math.min(1, q.fly),
+            X = q === lost ? slot(filled) : slot(train.indexOf(q)),
+            w = big() + (width() - big()) * f;
+          g.save();
+          g.translate(q.fx + (X - q.fx) * f + (q.fly > 1 ? (q.fly - 1) * 190 : 0), q.fy + (rail - q.fy) * f - Math.sin(f * Math.PI) * 90 + (q.fly > 1 ? (q.fly - 1) ** 2 * 620 - (q.fly - 1) * 260 : 0));
+          g.rotate(q.fly > 1 ? (q.fly - 1) * 3 : Math.sin(f * tau) * 0.18);
+          wagon(g, q, 0, 0, w);
+          g.restore();
+        }
+        if (ph.emoji) {
+          slab(g, 588, 142, 112, 112, "#6b452b", 16);
+          slab(g, 594, 148, 100, 100, "#fff6dc", 12);
+          g.font = "62px system-ui";
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          g.fillText(ph.emoji, 644, 201);
+        }
+        bits.draw(g);
+        if (!round && !keyed && !wait && level < 3) {
+          const q = tiles.find((a) => !a.used && a.s === words[filled]);
+          if (q && filled < 2) text(g, "👆", q.x + 40, q.y + 24 + Math.sin(c.t * 6) * 8, 58);
+        }
+        dread(g, Math.max(red * 0.75, !wait && shown > 0.62 ? 0.28 + 0.12 * Math.sin(t * 9) : 0));
+        g.restore();
+      },
+      dir(d) {
+        keyed = true;
+        const step = d === "left" || d === "up" ? -1 : 1;
+        for (let i = 1; i <= tiles.length; i++) {
+          const j = (((cursor + step * i) % tiles.length) + tiles.length) % tiles.length;
+          if (!tiles[j].used) {
+            cursor = j;
+            return;
+          }
+        }
+      },
+      act() {
+        keyed = true;
+        const q = tiles[cursor];
+        if (!c.over && wait <= 0 && q && !q.used) hook(q);
+      },
+      down(p) {
+        keyed = false;
+        if (c.over || wait > 0) return;
+        const q = tiles
+          .filter((a) => !a.used && Math.abs(p.x - a.x) < 138 && Math.abs(p.y - (a.y - 56)) < 66)
+          .sort((a, b) => Math.abs(p.x - a.x) - Math.abs(p.x - b.x))[0];
+        if (q) hook(q);
+      },
+      replay() {
+        if (wait <= 0) c.say(ph.es);
+      },
+      solve() {
+        if (c.t - called < 4) return;
+        const q = tiles.find((a) => !a.used && a.s === words[filled]);
+        return q && cooling <= 0 && wait <= 0 ? { x: clamp(q.x, 6, 714), y: q.y - 56 } : undefined;
+      },
+      dbg: () => ({ cursor, words, tiles: tiles.map((q) => ({ s: q.s, used: q.used, x: q.x, y: q.y - 72 })), filled, wait, cooling, danger, round, age: c.t - called }),
+    };
+  },
+});

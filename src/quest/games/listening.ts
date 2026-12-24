@@ -46,7 +46,7 @@ const live = new Set(
   ),
 );
 // These wait for the first touch of a run only. Freezing again at every word would stop a moving target mid-swing.
-const flowing = new Set(["honda"]);
+const flowing = new Set(["honda", "ladrillos", "flipper", "ahorcado", "adivina", "crucigrama", "frases"]);
 
 export function withListening(game: GameDef): GameDef {
   if (!countdown.has(game.id) && !live.has(game.id) && !board.has(game.id)) return game;
@@ -70,7 +70,7 @@ export function withListening(game: GameDef): GameDef {
         started ||= s.acted;
         s.acted = started && flowing.has(game.id);
         s.reading = countdown.has(game.id);
-        s.waiting = board.has(game.id);
+        s.waiting = board.has(game.id) && !s.acted;
         count = 0;
         return active;
       };

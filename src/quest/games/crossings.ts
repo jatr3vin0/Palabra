@@ -1,327 +1,439 @@
+// Crucigrama: climb out of the volcano on crossing words. Swipe through the letter wheel to spell the
+// word you hear; it slams into place as the next beam of the tower and you jump up before the lava comes.
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { slab, line, type G } from "./field";
+import { clamp } from "../draw";
+import { line, oval, ring, runner, slab, tau, type G } from "./field";
+import { debris, dread, poly, sky, text } from "./art";
+import { shuffle } from "./rope";
+import { plain } from "./codes";
 export const crucigrama: GameDef = {
   id: "crucigrama",
   mechanic: "crossing-letters",
-  icon: "🧩",
   name: { es: "Letras cruzadas", en: "Crossing Letters" },
   theme: "castle",
+  icon: "🌋",
   goal: 8,
   howto: {
-    es: "Completa las pistas cruzadas. Toca un cruce para cambiar de dirección.",
-    en: "Complete intersecting clues. Tap a crossing to change direction.",
+    es: "Escucha la palabra. Une sus letras con el dedo y sube antes que la lava.",
+    en: "Hear the word. Join its letters with your finger and climb before the lava.",
   },
-  make: (c) => guided(c, "crucigrama", () => crossings(c, true)),
+  make: (c) => guided(c, "crucigrama", () => crossings(c)),
 };
-const alphabet = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
-type Cell = { x: number; y: number; k: string; letter: string; bad: boolean };
-type Entry = { text: string; slots: Cell[] };
-export function arrange(list: string[], limit: number) {
-  const entries: Entry[] = [];
-  let best: Entry[] = [];
-  for (const text of list) {
-    entries.length = 0;
-    const slots = Array.from(text, (k, x) => ({ x, y: 0, k, letter: "", bad: false }));
-    entries.push({ text, slots });
-    let last = -2,
-      top = 0,
-      bottom = 0;
-    for (let x = 0; x < text.length; x++) {
-      if (x - last < 2) continue;
-      for (const other of list) {
-        if (entries.some((e) => e.text === other)) continue;
-        const j = other.indexOf(text[x]);
-        if (j < 0) continue;
-        const t = Math.min(top, -j),
-          b = Math.max(bottom, other.length - j - 1);
-        if (b - t + 1 > Math.max(7, other.length, text.length)) continue;
-        const column = Array.from(other, (k, y) => (y === j ? slots[x] : { x, y: y - j, k, letter: "", bad: false }));
-        entries.push({ text: other, slots: column });
-        last = x;
-        top = t;
-        bottom = b;
-        if (entries.length === limit) return entries;
-        break;
-      }
-    }
-    if (entries.length > best.length) best = entries.slice();
-  }
-  return best;
-}
-function label(g: G, t: string, x: number, y: number, s = 26, color = "#edffff", max = 650) {
-  g.font = "900 " + s + "px system-ui";
-  g.fillStyle = color;
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.fillText(t, x, y, max);
-}
-export function crossings(c: GameCtx, radio = false) {
+const LOOK = [
+  { sky: ["#5a2a3a", "#c0563a", "#3a1a2a"], rock: "#3c2230", hot: "#ff7a2a", top: "#ffd23c", beam: "#f0c987" },
+  { sky: ["#1f5a78", "#6fc3d0", "#123a52"], rock: "#1c3f55", hot: "#2a9fd8", top: "#d6f6ff", beam: "#f3dba4" },
+  { sky: ["#a0683a", "#f0c878", "#6a4226"], rock: "#6a4226", hot: "#e0a040", top: "#fff0b8", beam: "#fff0cf" },
+  { sky: ["#2c4a2a", "#8fae4a", "#1a2e1c"], rock: "#24391f", hot: "#8fdc3a", top: "#eaffb0", beam: "#e6d6a0" },
+  { sky: ["#0c0a1c", "#3a1a44", "#07060f"], rock: "#1c1428", hot: "#ff4a4a", top: "#ffb03c", beam: "#cdd8ff" },
+];
+type Beam = { x: number; y: number; flat: boolean; word: string; code: string; at: number };
+const unit = 54,
+  wheel = { x: 360, y: 800 };
+export function crossings(c: GameCtx) {
   c.manualEnd = true;
-  void radio;
-  const level = (c as GameCtx & { level?: number }).level ?? 1;
-  let entries: Entry[] = [],
-    cells: Cell[] = [],
-    current = 0,
-    index = 0,
-    open = false,
-    board = 0,
+  const level = (c as GameCtx & { level?: number }).level ?? 1,
+    zone = Math.min(4, Math.floor((level - 1) / 2)),
+    look = LOOK[zone],
+    bits = debris();
+  let call: Round,
+    need = "", // letters still to trace
+    given = 0, // letters already filled in at the start of a long word
+    tiles: { k: string; pop: number; hot: number }[] = [],
+    trace: number[] = [],
+    cursor = 0,
+    round = 0,
     wait = 0,
     next = 0,
-    left = 0,
-    failed = 0,
-    top = 0,
-    height = 0,
-    focus = 0;
-  const boards = c.goal;
-  let glossary: Round["options"] = [];
-  const trail: Round["options"] = [];
-  let previous: Round["target"] | undefined;
-  let minX = 0,
-    width = 0;
-  const earned = new Set<Cell>();
-  function fold(s: string) {
-    return s
-      .toLocaleUpperCase("es")
-      .replaceAll("Á", "A")
-      .replaceAll("É", "E")
-      .replaceAll("Í", "I")
-      .replaceAll("Ó", "O")
-      .replace(/[ÚÜ]/g, "U")
-      .replace(/[^A-ZÑ]/g, "");
+    success = false,
+    lava = 0.1,
+    shownLava = 0.1,
+    t = 0,
+    red = 0,
+    shake = 0,
+    hold = 0,
+    keyed = false,
+    dragging = false,
+    finger: Pt | undefined,
+    solved = 0,
+    ember = 4,
+    turn = 0,
+    jump = 1;
+  const cam = { x: 0, y: 0 },
+    hero = { x: 0, y: 0, fx: 0, fy: 0 };
+  const beams: Beam[] = [],
+    taken = new Map<string, string>();
+  const last = () => beams[beams.length - 1];
+  const cell = (b: Beam, i: number) => ({ x: b.x + (b.flat ? i : 0), y: b.y + (b.flat ? 0 : i) });
+  function fits(b: Beam) {
+    return Array.from(b.code).every((k, i) => {
+      const p = cell(b, i),
+        q = taken.get(p.x + "," + p.y);
+      return q === undefined || q === k;
+    });
   }
-  let combo = 0,
-    route: Cell[] = [],
-    walk = 0;
-  const cracks = new Map<Cell, number>();
-  function paved(p: Cell) {
-    return earned.has(p);
-  }
-  // A new route crosses the last village at a shared letter. If the vocabulary
-  // pack has no crossing, use parallel tracks instead of rejecting the word.
-  function setup() {
-    const w = c.round(1, { speak: false }).target;
-    const text = fold(w.es);
-    const anchor = trail.find((a) => Array.from(fold(a.es)).some((k) => text.includes(k))) ?? previous;
-    const base = anchor ? fold(anchor.es) : "";
-    const junction = Array.from(text).findIndex((k) => base.includes(k));
-    const pos = junction < 0 ? -1 : base.indexOf(text[junction]);
-    const road: Entry = { text: base, slots: Array.from(base, (k, x) => ({ x, y: 0, k, letter: k, bad: false })) };
-    const branch: Entry = {
-      text,
-      slots: Array.from(text, (k, i) => {
-        if (i === junction && text.length > 1) return road.slots[pos];
-        if (junction >= 0 && text.length > 1) return { x: pos, y: i - junction, k, letter: "", bad: false };
-        return { x: i, y: 2, k, letter: "", bad: false };
-      }),
-    };
-    entries = base ? [road, branch] : [branch];
-    glossary = anchor ? [anchor, w] : [w];
-    current = entries.length - 1;
-    cells = Array.from(new Set(entries.flatMap((e) => e.slots)));
-    if ((level + board) % 2 && Math.max(text.length, base.length) < 12) for (const p of cells) [p.x, p.y] = [p.y, p.x];
-    if (level >= 6 && board % 3 === 2) for (const p of cells) p.x = -p.x;
-    minX = Math.min(...cells.map((p) => p.x));
-    width = Math.max(...cells.map((p) => p.x)) - minX + 1;
-    top = Math.min(...cells.map((p) => p.y));
-    height = Math.max(...cells.map((p) => p.y)) - top + 1;
-    earned.clear();
-    for (const cell of road.slots) earned.add(cell);
-    cracks.clear();
-    route = [];
-    index = branch.slots.findIndex((p) => !paved(p));
-    open = true;
-    next = 3.2;
-    left = 180;
-    c.setPrompt({ say: w.es, sub: "✒" });
-    c.say(w.es);
-  }
-  const at = () => entries[current].slots[index];
-  setup();
-  function write(k: string) {
-    if (wait || c.over) return;
-    const lane = entries[current].slots;
-    if (k === "Backspace") {
-      for (let i = index; i >= 0; i--)
-        if (!paved(lane[i]) && lane[i].letter) {
-          index = i;
-          lane[i].letter = "";
-          lane[i].bad = false;
-          cracks.delete(lane[i]);
-          return;
+  // Every new word crosses the last one on a letter they share, always building upward.
+  function place(word: string, code: string) {
+    const prev = last(),
+      flat = !prev || !prev.flat;
+    const n = code.length;
+    if (!prev) return beams.push({ x: 0, y: 0, flat: true, word, code, at: t });
+    const options: { b: Beam; cost: number }[] = [];
+    for (let i = 0; i < prev.code.length; i++)
+      for (let j = 0; j < n; j++)
+        if (prev.code[i] === code[j]) {
+          const p = cell(prev, i),
+            b: Beam = { x: flat ? p.x - j : p.x, y: flat ? p.y : p.y - j, flat, word, code, at: t };
+          options.push({ b, cost: flat ? i * 3 + Math.abs(p.x - j + n / 2) * 0.2 : (n - 1 - j) * 3 + Math.abs(i - prev.code.length / 2) * 0.3 });
         }
-      return;
-    }
-    if (k.length !== 1 || !alphabet.includes(k) || paved(at())) return;
-    at().letter = k;
-    at().bad = k !== at().k;
-    if (at().bad) cracks.set(at(), 2.8);
-    else cracks.delete(at());
-    c.sfx("tick");
-    const blank = lane.findIndex((p) => !p.letter);
-    if (blank >= 0) {
-      index = blank;
-      return;
-    }
-    const ok = lane.every((p) => p.letter === p.k);
-    const w = glossary[current];
-    c.answer(ok, 360, 395, w);
-    c.setPrompt({ say: "", es: w.es, emoji: w.emoji });
-    c.fx.burst(360, 395, ok ? "#61ffdc" : "#ff5837", ok ? 38 + combo * 3 : 65);
-    if (ok) {
-      previous = w;
-      trail.unshift(w);
-      if (trail.length > 3) trail.pop();
-      combo++;
-      if (left > 120) c.extraCoins += 2;
-      route = lane;
-      walk = 0;
-      c.sfx("good");
+    options.sort((a, b) => a.cost - b.cost);
+    const good = options.find((o) => fits(o.b) && o.cost < 12)?.b;
+    if (good) return beams.push(good);
+    const mid = cell(prev, prev.flat ? Math.floor(prev.code.length / 2) : 0);
+    beams.push({ x: flat ? mid.x - Math.floor(n / 2) : mid.x, y: flat ? mid.y - 1 : mid.y - n, flat, word, code, at: t });
+  }
+  function deal() {
+    tiles = shuffle([
+      ...Array.from(need, (k) => ({ k, pop: 0, hot: 0 })),
+      ...shuffle(Array.from("AEOSRNLTIMDCPB").filter((k) => !need.includes(k)))
+        .slice(0, Math.min(8 - need.length, Math.floor((level + 1) / 3)))
+        .map((k) => ({ k, pop: 0, hot: 0 })),
+    ]);
+    trace = [];
+  }
+  function setup() {
+    call = c.round(1, { speak: false });
+    const w = call.target,
+      code = plain(w.es);
+    c.setPrompt({ say: w.es, sub: "♫" });
+    c.say(w.es);
+    given = Math.max(0, code.length - 7);
+    need = code.slice(given);
+    place(plain(w.es), code);
+    deal();
+    lava = Math.min(lava, 0.12);
+    success = false;
+    cursor = 0;
+    next = 0;
+    finger = undefined;
+  }
+  setup();
+  const spin = () => (zone === 1 || zone >= 3 ? turn : 0);
+  const reachR = () => (tiles.length > 6 ? 150 : 132);
+  function spot(i: number): Pt {
+    const a = (i / tiles.length) * tau - tau / 4 + spin();
+    return { x: wheel.x + Math.cos(a) * reachR() * 1.22, y: wheel.y + Math.sin(a) * reachR() };
+  }
+  const size = () => (tiles.length > 6 ? 45 : 52);
+  function finish(win: boolean) {
+    const w = call.target;
+    c.answer(win, 360, 380);
+    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    success = win;
+    wait = win ? (round + 1 >= c.goal ? 3 : 1.45) : 1.9;
+    trace = [];
+    dragging = false;
+    if (win) {
+      const b = last();
+      Array.from(b.code).forEach((k, i) => {
+        const p = cell(b, i);
+        taken.set(p.x + "," + p.y, k);
+      });
+      b.at = t;
+      if (lava < 0.4) c.extraCoins += 2;
+      solved++;
+      round++;
+      shake = 0.3;
+      jump = 0;
+      hero.fx = hero.x;
+      hero.fy = hero.y;
+      lava = 0.06;
+      if (round >= c.goal) c.fx.confetti(c.W);
     } else {
-      combo = 0;
-      failed++;
-      route = [];
-    }
-    wait = 2.3;
-  }
-  function key(e: KeyboardEvent) {
-    if (c.over || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-    const k = e.key === "Backspace" ? e.key : e.key.length === 1 ? fold(e.key) : e.key.toUpperCase();
-    if (k === "Backspace" || (k.length === 1 && alphabet.includes(k))) {
-      e.stopPropagation();
-      e.preventDefault();
-      write(k);
+      red = 1;
+      shake = 0.6;
+      beams.pop();
     }
   }
-
+  function add(i: number) {
+    if (wait || next > 0 || c.over || !tiles[i] || tiles[i].hot > 0) return;
+    if (trace.length > 1 && trace[trace.length - 2] === i) {
+      trace.pop();
+      c.sfx("tick");
+      return;
+    }
+    if (trace.includes(i)) return;
+    trace.push(i);
+    tiles[i].pop = 0.2;
+    c.sfx("tick");
+    if (trace.length < need.length) return;
+    if (trace.map((j) => tiles[j].k).join("") === need) return finish(true);
+    // Full length and not the word: the lava jumps.
+    lava += 0.34;
+    red = 0.6;
+    shake = 0.4;
+    next = 0.55;
+    c.sfx("bad");
+    bits.add(360, 560, look.hot, 20, 1.2);
+    trace = [];
+    dragging = false;
+    if (lava >= 1) finish(false);
+  }
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
-    next -= dt;
-
-    walk += dt * 4;
-    if (!wait)
-      for (const [t, d] of cracks) {
-        if (d <= dt) {
-          if (t.bad) {
-            t.letter = "";
-            t.bad = false;
-            c.fx.burst(X(t), Y(t), "#ffa569", 6);
-          }
-          cracks.delete(t);
-        } else cracks.set(t, d - dt);
-      }
+    t += dt;
+    next = Math.max(0, next - dt);
+    red = Math.max(0, red - dt);
+    shake = Math.max(0, shake - dt);
+    hold = Math.max(0, hold - dt);
+    turn += dt * (0.14 + level * 0.02) * (zone === 4 ? Math.sin(t * 0.3) * 1.6 : 1);
+    jump = Math.min(1, jump + dt * 1.8);
+    bits.update(dt);
+    for (const q of tiles) {
+      q.pop = Math.max(0, q.pop - dt);
+      q.hot = Math.max(0, q.hot - dt);
+    }
+    shownLava += (Math.min(1, lava) - shownLava) * Math.min(1, dt * 3.5);
+    const b = beams[beams.length - 1],
+      goal = wait && success ? b : beams[beams.length - 2],
+      mid = b ? cell(b, (b.code.length - 1) / 2) : { x: 0, y: 0 };
+    // Where the hero stands: on top of the last finished word.
+    const stand = goal ? (goal.flat ? cell(goal, goal.code.length - 1) : cell(goal, 0)) : { x: b ? b.x - 1 : -1, y: b ? b.y + 1 : 0 };
+    hero.x = stand.x;
+    hero.y = stand.y;
+    cam.x += (mid.x - cam.x) * Math.min(1, dt * 3);
+    cam.y += (mid.y - (wait && success && round >= c.goal ? tallTop(b) : 0.3) - cam.y) * Math.min(1, dt * 3);
     if (wait) {
-      wait -= dt;
-      if (wait <= 0) {
-        wait = 0;
-        board = c.progress;
-        if (board >= boards) c.finish(c.progress >= c.goal);
-        else setup();
+      if ((wait = Math.max(0, wait - dt)) > 0) return;
+      if (round >= c.goal) c.finish(c.progress >= c.goal);
+      else {
+        if (!success) lava = 0.12;
+        setup();
       }
       return;
     }
-    left -= dt;
-    if (left <= 0) {
-      c.hurt(360, 403);
-      left = 90;
-      failed++;
+    if (hold <= 0) lava += dt / (44 - level * 1.8);
+    // Sparks cover one letter of the wheel for a moment. They never touch a letter in use.
+    if (zone >= 2 && zone !== 3 && hold <= 0 && (ember -= dt) <= 0) {
+      ember = 5.5 - level * 0.2;
+      const free = tiles.map((_, i) => i).filter((i) => !trace.includes(i));
+      if (free.length) tiles[free[Math.floor(Math.random() * free.length)]].hot = 1.5;
     }
+    if (lava >= 1) finish(false);
   }
+  // The last climb ends with the flag in full view.
+  const tallTop = (b?: Beam) => (b && !b.flat ? b.code.length / 2 : 1.4);
+  const wanted = () => tiles.findIndex((q, i) => !trace.includes(i) && q.k === need[trace.length]);
   function solve() {
-    if (!wait && next <= 0) {
-      write(at().k);
-      next = 0.38;
-    }
+    if (wait || next > 0) return;
+    if (trace.some((j, i) => tiles[j].k !== need[i])) trace = [];
+    const i = wanted();
+    if (i >= 0) add(i);
+    if (!wait) next = 0.22;
   }
-  function control(d: Dir) {
-    focus = (focus + { up: -7, down: 7, left: -1, right: 1 }[d] + 28) % 28;
-  }
-  function gap() {
-    return Math.min(89, 250 / height, 660 / width);
-  }
-  const X = (p: Cell) => 360 + (p.x - minX - (width - 1) / 2) * gap();
-  const Y = (p: Cell) => 465 + (p.y - top - (height - 1) / 2) * gap();
+  const view = (x: number, y: number): Pt => ({ x: 360 + (x - cam.x) * unit, y: 372 + (y - cam.y) * unit });
   function draw(g: G) {
-    const clue = entries[current],
-      w = gap();
-    g.fillStyle = ["#1b1a34", "#11333f", "#272243"][board % 3];
-    g.fillRect(0, 0, 720, 1000);
-    label(g, "◆ " + Math.min(boards, board + 1) + " / " + boards, 95, 190, 24);
-    slab(g, 210, 176, 420, 24, "#334669", 10);
-    slab(g, 210, 176, Math.max(24, 420 * Math.min(1, left / 180)), 24, left < 30 ? "#ff7146" : "#27ada5", 10);
-    label(g, "◷", 668, 188, 34, left < 30 ? "#ff9c73" : "#edffff");
-    const word = glossary[current];
-    c.item(g, word, word.emoji ? "w2p" : "w2e", 80, 272, 112);
-    if (wait) label(g, word.es, 420, 240, 40, "#ffc953", 485);
-    for (const p of cells) {
-      const x = X(p),
-        y = Y(p),
-        active = clue.slots.includes(p);
-      slab(
-        g,
-        x - w * 0.47,
-        y - w * 0.47,
-        w * 0.94,
-        w * 0.94,
-        p.bad ? "#ac445a" : paved(p) ? "#2db18d" : active ? "#ffdc85" : "#425980",
-        8,
-      );
-      if (p.letter) label(g, p.letter, x, y, w * 0.55, active && !p.bad ? "#241d3a" : "white");
-      if (p.bad) line(g, x - w * 0.36, y - w * 0.39, x + w * 0.21, y + w * 0.32, "#ffbb84", 3);
-      const id = entries.findIndex((e) => e.slots[0] === p);
-      if (id >= 0) label(g, String(id + 1), x - w * 0.3, y - w * 0.28, w * 0.22, active ? "#764336" : "#fff5ae");
-      if (at() === p) line(g, x - w * 0.31, y + w * 0.34, x + w * 0.31, y + w * 0.34, "#04c9c4", 5);
-    }
-    if (route.length) {
-      const j = Math.min(route.length - 1, Math.floor(walk)),
-        a = route[j],
-        b = route[Math.min(route.length - 1, j + 1)],
-        f = walk % 1;
-      label(g, "🚶", X(a) + (X(b) - X(a)) * f, Y(a) + (Y(b) - Y(a)) * f - w * 0.32, Math.min(39, w * 0.57));
-    }
-    if (open) {
-      for (let j = 0; j < 28; j++) {
-        const x = 51 + (j % 7) * 103,
-          y = 645 + 101 * Math.floor(j / 7);
-        slab(g, x - 49, y - 48, 98, 96, j === 27 ? "#974761" : "#394366");
-        label(g, alphabet[j] ?? "⌫", x, y, 32);
-        if (focus === j) slab(g, x - 35, y + 33, 70, 6, "#ffe278");
+    const tall = last() && !last().flat ? last().code.length : 1,
+      scale = Math.min(1, 5.8 / tall, 11.5 / Math.max(1, last()?.flat ? last().code.length : 1));
+    g.save();
+    if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
+    sky(g, ...look.sky);
+    const deep = cam.y * unit * 0.4;
+    // crater walls slide past as you climb
+    for (let i = -1; i < 6; i++) {
+      const y = i * 130 - (((deep % 130) + 130) % 130);
+      for (const k of [-1, 1]) {
+        const X = (n: number) => 360 + k * n;
+        poly(g, look.rock, X(380), y, X(290 + (i % 2) * 22), y + 26, X(262 + ((i + 5) % 3) * 16), y + 74, X(300), y + 134, X(380), y + 140);
       }
     }
+    for (let i = 0; i < 16; i++) {
+      const y = 600 - ((t * (30 + (i % 5) * 14) + i * 71) % 480);
+      oval(g, 60 + ((i * 157) % 600) + Math.sin(t + i) * 14, y, 3 + (i % 3), 3 + (i % 3), look.top + "99");
+    }
+    g.save();
+    g.beginPath();
+    g.rect(-20, 118, 760, 482);
+    g.clip();
+    g.save();
+    g.translate(360, 372);
+    g.scale(scale, scale);
+    g.translate(-360, -372);
+    beams.forEach((b, n) => {
+      const live = n === beams.length - 1 && !(wait && success);
+      Array.from(b.code).forEach((k, i) => {
+        const p = cell(b, i),
+          q = view(p.x, p.y);
+        if (q.y < -100 || q.y > 1000) return;
+        const old = taken.get(p.x + "," + p.y),
+          typed = live && i >= given && trace.length > i - given ? tiles[trace[i - given]]?.k : "",
+          show = !live || i < given || !!old;
+        const land = !live && n === beams.length - 1 ? Math.max(0, 0.3 - (t - b.at) + i * 0.03) * 160 : 0;
+        slab(g, q.x - 25, q.y - 22 - land, 50, 50, "#00000055", 9);
+        slab(g, q.x - 25, q.y - 25 - land, 50, 49, show ? look.beam : typed ? "#ffe37a" : "#ffffff2e", 9);
+        if (live && !show) {
+          g.strokeStyle = "#ffffffaa";
+          g.lineWidth = 3;
+          g.strokeRect(q.x - 22, q.y - 22, 44, 43);
+        }
+        const s = show ? (live ? k : k) : typed || (c.hintOn && i === given + trace.length ? k : "");
+        if (s) text(g, s, q.x, q.y + 1 - land, 34, "#5a2f2a", "#fff6dc");
+      });
+    });
+    // hero
+    const f = jump,
+      a = view(hero.fx, hero.fy),
+      z = view(hero.x, hero.y),
+      win = wait > 0 && success && round >= c.goal;
+    const hx = a.x + (z.x - a.x) * f,
+      hy = a.y + (z.y - a.y) * f - Math.sin(f * Math.PI) * 90 - 26;
+    if (jump >= 1 || success) runner(g, jump < 1 ? hx : z.x, (jump < 1 ? hy : z.y - 26) - (win ? Math.abs(Math.sin(t * 7)) * 30 : 0), jump < 1 || win ? t : t * 0.2);
+    if (win) {
+      const p = view(hero.x, hero.y);
+      line(g, p.x + 44, p.y - 26, p.x + 44, p.y - 130, "#e9e3d2", 6);
+      poly(g, "#ff5f5f", p.x + 46, p.y - 130, p.x + 104, p.y - 112 + Math.sin(t * 6) * 5, p.x + 46, p.y - 92);
+    }
+    g.restore();
+    // lava
+    const y = 600 - shownLava * 250;
+    for (let i = 0; i < 13; i++) oval(g, i * 62 - 10, y + Math.sin(t * 2.4 + i) * 9, 50, 26, look.hot);
+    g.fillStyle = look.hot;
+    g.fillRect(-20, y + 4, 760, 620);
+    for (let i = 0; i < 9; i++) oval(g, (i * 91 + t * 24) % 760, y + 24 + (i % 3) * 26, 26, 6, look.top + "aa");
+    g.restore();
+    // picture
+    const w = call.target;
+    slab(g, 20, 130, 128, 128, "#6b452b", 18);
+    slab(g, 27, 137, 114, 114, "#fff6dc", 14);
+    c.item(g, w, w.emoji ? "w2p" : "w2e", 84, 194, 84);
+    // wheel
+    slab(g, -20, 598, 760, 430, "#1a1020", 0);
+    line(g, -20, 600, 740, 600, look.top, 5);
+    oval(g, wheel.x, wheel.y + 6, 268, 190, "#00000066");
+    oval(g, wheel.x, wheel.y, 262, 186, look.rock);
+    oval(g, wheel.x, wheel.y, 250, 176, "#ffffff14");
+    const pts = trace.map(spot);
+    if (dragging && finger) pts.push(finger);
+    for (let i = 1; i < pts.length; i++) {
+      line(g, pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y, "#00000055", 26);
+      line(g, pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y, look.top, 17);
+    }
+    tiles.forEach((q, i) => {
+      const p = spot(i),
+        on = trace.includes(i),
+        s = size() * (1 + q.pop * 1.4);
+      oval(g, p.x, p.y + 5, s, s * 0.96, "#00000077");
+      oval(g, p.x, p.y, s, s * 0.96, on ? look.top : "#fff3d4");
+      text(g, q.k, p.x, p.y + 2, s * 1.05, on ? "#7a2a1a" : "#4a2f5a", "#ffffff");
+      if (q.hot > 0) text(g, "🔥", p.x, p.y - 4 + Math.sin(t * 14) * 3, s * 1.5);
+      if (keyed && i === cursor) ring(g, p.x, p.y, s + 9, "#ffffff");
+    });
+    const guess = trace.map((j) => tiles[j].k).join("");
+    if (guess) text(g, guess, 360, wheel.y, Math.min(58, 260 / guess.length), "#ffffff");
+    bits.draw(g);
+    // A first-time hand traces the first word from letter to letter.
+    if (!solved && !keyed && !dragging && !wait && !trace.length) {
+      const path: number[] = [];
+      for (const k of need) path.push(tiles.findIndex((q, i) => q.k === k && !path.includes(i)));
+      const u = ((c.t * 0.9) % (path.length + 0.6)) - 0.3,
+        i = clamp(Math.floor(u), 0, path.length - 1),
+        A = spot(path[i]),
+        B = spot(path[Math.min(path.length - 1, i + 1)]),
+        q = clamp(u - i, 0, 1);
+      text(g, "👆", A.x + (B.x - A.x) * q + 14, A.y + (B.y - A.y) * q + 40, 56);
+    }
+    dread(g, Math.max(red * 0.7, !wait && shownLava > 0.66 ? 0.28 + 0.12 * Math.sin(t * 9) : 0));
+    g.restore();
   }
+  const near = (p: Pt, r: number) => {
+    let best = -1,
+      d = r;
+    tiles.forEach((_, i) => {
+      const q = spot(i),
+        e = Math.hypot(q.x - p.x, q.y - p.y);
+      if (e < d) {
+        d = e;
+        best = i;
+      }
+    });
+    return best;
+  };
+  let fresh = false;
   onSurge(c, () => {
-    left = Math.min(180, left + 60);
-    c.fx.popup(360, 343, at().k, "#ffda67");
+    hold = 12;
+    lava = 0.06;
   });
   return {
+    update,
     draw,
     solve,
-    update,
-    hint() {
-      if (!wait) c.fx.popup(360, 343, at().k, "#ffda67");
-    },
-    replay() {
-      if (!wait) c.say(glossary[current].es);
-    },
-    act() {
-      write(alphabet[focus] ?? "Backspace");
-    },
-    dir: control,
-    typed: key,
     down(p: Pt) {
-      if (wait || c.over) return;
-      if (p.y >= 594) {
-        focus = Math.min(6, Math.floor(p.x / 103)) + 7 * Math.min(3, Math.floor((p.y - 594) / 101));
-        write(alphabet[focus] ?? "Backspace");
+      keyed = false;
+      const i = near(p, 78);
+      if (i < 0) {
+        if (p.y > 600) trace = [];
         return;
       }
-      const i = entries[current].slots.findIndex(
-        (a) => !paved(a) && Math.abs(X(a) - p.x) < gap() / 2 && Math.abs(Y(a) - p.y) < gap() / 2,
-      );
-      if (i >= 0) index = i;
+      dragging = true;
+      finger = p;
+      fresh = !trace.includes(i);
+      if (fresh) add(i);
     },
-    dbg: () => ({ entries, board, current, index, cells, left, open, failed, wait, focus, alphabet, next }),
+    move(p: Pt) {
+      if (!dragging) return;
+      finger = p;
+      // Small enough that sliding from one letter to the next but one never catches the letter between.
+      const i = near(p, 40);
+      if (i >= 0 && i !== trace[trace.length - 1]) add(i);
+    },
+    up(p: Pt) {
+      // Tapping letters one by one works too. A tap on the last letter takes it back; a short swipe is dropped for free.
+      if (dragging) {
+        const i = near(p, 78);
+        if (!fresh && i === trace[trace.length - 1] && i >= 0) trace.pop();
+      }
+      dragging = false;
+      finger = undefined;
+    },
+    dir(d: Dir) {
+      keyed = true;
+      const n = tiles.length;
+      if (d === "left" || d === "right") cursor = (cursor + (d === "right" ? 1 : n - 1)) % n;
+      else if (d === "down") trace.pop();
+      else add(cursor);
+    },
+    act() {
+      keyed = true;
+      add(cursor);
+    },
+    replay() {
+      if (!wait) c.say(call.target.es);
+    },
+    typed(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || wait) return;
+      if (e.key === "Backspace") trace.pop();
+      else if (e.key.length === 1) {
+        const k = plain(e.key),
+          i = tiles.findIndex((q, j) => q.k === k && !trace.includes(j));
+        if (!k || i < 0) return;
+        add(i);
+      } else return;
+      e.preventDefault();
+      e.stopPropagation();
+    },
+    dbg: () => ({
+      need,
+      tiles: tiles.map((q, i) => ({ k: q.k, hot: q.hot, on: trace.includes(i), ...spot(i) })),
+      trace: [...trace],
+      cursor,
+      lava,
+      wait,
+      next,
+      success,
+      round,
+      beams: beams.length,
+    }),
   };
 }

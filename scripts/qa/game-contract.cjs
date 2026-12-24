@@ -217,11 +217,11 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     if (controller && pointerBoard) {
       if (!scene.act || !scene.dir) throw Error("Missing gamepad controls");
     } else if (controller && id === "crucigrama") {
-      if (new Set(debug().alphabet).size !== 27) throw Error("Incomplete alphabet");
+      if ([...debug().need].some((k) => !debug().tiles.some((q) => q.k === k))) throw Error("Letter missing from wheel");
     } else if (controller && id === "adivina") {
-      if (debug().letters.length !== 27 || new Set(debug().letters).size !== 27) throw Error("Incomplete alphabet");
+      if (debug().dials.some((d) => d.want < 0)) throw Error("Impossible dial");
     } else if (controller && id === "ahorcado") {
-      if (debug().keys.length !== 27 || new Set(debug().keys).size !== 27) throw Error("Incomplete alphabet");
+      if (new Set(debug().keys).size !== debug().keys.length) throw Error("Repeated letter");
     } else if (controller && (id === "aventura" || id === "escalada" || id === "burbujas" || falling)) button(9);
     else if (controller) {
       const before = JSON.stringify(debug());
@@ -456,12 +456,18 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           else if (state.threat || !state.marked || !state.blocked[dest]) input();
         }
       } else if (id === "ladrillos") {
-        if (!state.clear && !state.drain) {
-          if (state.ready) input();
-          else {
-            const aim = state.kit && !blind ? 155 + 205 * pick() : state.kit ? state.b.x : state.aim();
-            if (Math.abs(state.x - aim) > 12) input(aim > state.x ? "right" : "left");
+        if (state.ready) {
+          if (state.want >= 0 || state.boss) {
+            const aim = state.boss ? state.angleTo(0) : blind ? 0 : state.angleTo(pick());
+            if (Math.abs(state.angle - aim) > 0.12 && !blind) input(aim > state.angle ? "right" : "left");
+            else input();
           }
+        } else if (state.landing) {
+          const dest = state.boss ? 0 : state.want >= 0 && !blind ? pick() : -1;
+          const aim = blind ? state.landing.x : state.steer(dest >= 0 && state.shuttered[dest] ? -1 : dest);
+          const off = Math.abs(state.x - aim);
+          // Three quick key steps a frame when far away: about the speed of a thumb.
+          for (let k = off > 60 ? 3 : off > 4 ? 1 : 0; k > 0; k--) input(aim > state.x ? "right" : "left");
         }
       } else if (id === "buscaminas") {
         if (!state.retry && !state.clear && !state.read) {
@@ -487,14 +493,11 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           if (d != null) input(["left", "up", "down", "right"][d]);
         }
       } else if (id === "flipper") {
-        if (!state.read && !state.clear && !state.delay) {
-          const b = state.b;
-          if (state.call && !blind && state.lit === pick()) input("up");
-          else if (state.parked) input("left");
-          else if (b.y + Math.max(0, b.vy) * 0.098 > 709 && b.y < 832 && b.vy > 0) {
-            input(b.x < 360 ? "left" : "right");
-            if (Math.abs(b.x - 360) < 49) input("down");
-          } else if (b.y > 640 && Math.hypot(b.vx, b.vy) < 85 && state.shake < 1) input("down");
+        const flip = () => input(state.side ? "right" : "left");
+        if (state.ready) input();
+        else if (state.mode === "roll" && !state.burn) {
+          const hit = state.boss ? state.lock === 0 : blind ? state.u > 0.5 : state.want >= 0 && state.lock === pick();
+          if ((hit && (blind || state.clear)) || state.u > 0.96) flip();
         }
       } else if (id === "misiles") {
         if (!state.read && !state.clear) {
@@ -761,10 +764,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (Math.abs(y - ty) > 15) input(y > ty ? "down" : "up");
         if (state.focus >= 4 && hazard) input();
       } else if (id === "frases") {
-        const { age, words, tiles, cursor, filled, wait, cooling, dial, channel, tuned } = state;
+        const { age, words, tiles, cursor, filled, wait, cooling } = state;
         if (wait <= 0 && cooling <= 0 && frames % 4 === 0) {
-          if (!tuned) input(channel > dial ? "up" : "down");
-          else if (age >= 4) {
+          if (age >= 4) {
             const i = tiles.findIndex((t) => !t.used && (blind || (t.s === words[filled]) !== wrong));
             input(i === cursor ? null : i > cursor ? "right" : "left");
           }
@@ -826,52 +828,30 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           }
         }
       } else if (id === "crucigrama") {
-        const { index, focus, alphabet, next, wait } = state;
-        if (!wait && next <= 0 && frames % 2 === 0) {
-          const code = options[0].es
-            .toUpperCase()
-            .normalize("NFC")
-            .replace(/[ÁÉÍÓÚÜ]/g, (k) => "AEIOUU"["ÁÉÍÓÚÜ".indexOf(k)])
-            .replace(/[^A-ZÑ]/g, "");
-          const i = blind ? 0 : (alphabet.indexOf(code[index]) + Number(wrong)) % 27;
-          if (i === focus) controller ? button(0) : scene.act();
-          else {
-            const d = focus % 7 !== i % 7 ? (focus % 7 < i % 7 ? "right" : "left") : focus < i ? "down" : "up";
-            if (controller) dir(d);
-            else scene.dir(d);
+        const { tiles, trace, need, cursor, next, wait } = state;
+        if (!wait && next <= 0 && frames % 3 === 0) {
+          const open = tiles.map((q, i) => ({ ...q, i })).filter((q) => !q.on);
+          const right = open.find((q) => q.k === need[trace.length]);
+          const pickTile = blind ? open[0] : wrong ? (open.find((q) => q.k !== need[trace.length]) ?? open[0]) : right;
+          if (pickTile && pickTile.hot <= 0) {
+            const d = pickTile.i === cursor ? null : "right";
+            if (controller) d ? dir(d) : button(0);
+            else d ? scene.dir(d) : scene.act();
+            actions++;
           }
-          actions++;
         }
       } else if (id === "adivina") {
-        const { letters, focus, next, rows, entry, length, wait } = state;
-        if (!wait && next <= 0 && frames % 2 === 0) {
-          const code = options[0].es
-            .toUpperCase()
-            .normalize("NFC")
-            .replace(/[ÁÉÍÓÚÜ]/g, (k) => "AEIOUU"["ÁÉÍÓÚÜ".indexOf(k)])
-            .replace(/[^A-ZÑ]/g, "");
-          const guess = blind
-            ? letters[rows.length]
-            : wrong
-              ? [...letters].filter((k) => k !== code[0])[rows.length]
-              : null;
-          const i = entry.length === length ? 27 : letters.indexOf(guess ?? code[entry.length]);
-          if (i === focus) controller ? button(0) : scene.act();
-          else {
-            const d =
-              focus < 0
-                ? "right"
-                : focus % 7 !== i % 7
-                  ? focus % 7 < i % 7
-                    ? "right"
-                    : "left"
-                  : focus < i
-                    ? "down"
-                    : "up";
-            if (controller) dir(d);
-            else scene.dir(d);
-          }
-          actions++;
+        const { dials, cursor, slot, next, wait } = state;
+        if (!wait && next <= 0 && frames % 3 === 0) {
+          const send = (d) => {
+            if (controller) d ? dir(d) : button(0);
+            else d ? scene.dir(d) : scene.act();
+            actions++;
+          };
+          const i = blind || wrong ? -1 : dials.findIndex((d) => !d.fixed && (d.at !== d.want || d.spin));
+          if (i < 0) send();
+          else if (i !== cursor) send("right");
+          else if (!slot || !dials[i].spin || dials[i].at === dials[i].want) send("down");
         }
       } else if (id === "ahorcado") {
         const { keys, cursor, used, wait, jump, coins, pace } = state;
@@ -885,8 +865,8 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           if (k) {
             const index = keys.indexOf(k);
             const d =
-              index % 7 !== cursor % 7
-                ? index % 7 > cursor % 7
+              index % state.cols !== cursor % state.cols
+                ? index % state.cols > cursor % state.cols
                   ? "right"
                   : "left"
                 : index !== cursor
