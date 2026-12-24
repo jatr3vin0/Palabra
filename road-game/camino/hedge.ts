@@ -1,5 +1,5 @@
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
-import {ink,world} from './art.ts'
+import {ink,world,caption} from './art.ts'
 import {clamp} from './route.ts'
 export function hedgeRun(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
  const s={closed:0,deaths:0,returnPit:false,joining:false,x:0,y:0,v:0,t:0,left:90,pack:true,bag:0,track:0,spin:0,cut:false,mobs:0,plug:false,stone:false,notes:0,demo:0,played:-1,gold:0,gem:false,hp:3,round:0,side:1,clear:false,done:false,tip:'',shield:0,arm:false,hiss:0,clock:false,teeth:false,perfect:true,back:false,bridge:0}
@@ -125,7 +125,7 @@ export function paintHedge(c:CanvasRenderingContext2D,g:ReturnType<typeof hedgeR
  box(0,floor,w,h,'#6c463b');box(0,floor,w,9,'#e1b961')
  const icon=(x:number,k:string,label='',y=0)=>{
   at(X(x),floor-y*u,u*.011,()=>draw(k,s.t))
-  if(label){box(X(x)-32,floor-(y+1.65)*u,64,22,'#22233e',5);text(label,X(x),floor-(y+1.65)*u+16,13)}
+  if(label){if(caption(label)){box(X(x)-32,floor-(y+1.65)*u,64,22,'#22233e',5);text(label,X(x),floor-(y+1.65)*u+16,13)}}
  }
  if(!s.track){icon(-3,'guard','lucha');icon(3,'hill','salta')}
  else{
@@ -165,5 +165,5 @@ export function paintHedge(c:CanvasRenderingContext2D,g:ReturnType<typeof hedgeR
  if(s.closed>0)text('Puerta cerrada',w/2,h*.28,22,'#fff')
  icon(s.x,'runner','',s.y)
  if(s.pack||s.stone)icon(s.x-.35,s.stone?'rock':'basket','',s.y+.5)
- box(w*.1,h*.8,w*.8,34,'#232844',10);text(Math.ceil(s.left)+' s   ·   '+s.notes+'/3 notas   ·   '+s.gold+' monedas',w/2,h*.8+22,14)
+ const score=caption(Math.ceil(s.left)+' s   ·   '+s.notes+'/3 notas   ·   '+s.gold+' monedas');if(score){box(w*.1,h*.8,w*.8,34,'#232844',10);text(score,w/2,h*.8+22,14)}
 }

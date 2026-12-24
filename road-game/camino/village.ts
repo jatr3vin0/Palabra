@@ -1,5 +1,5 @@
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
-import {ink,world} from './art.ts'
+import {caption,ink,world} from './art.ts'
 import {robe} from './costume.ts'
 import {clamp} from './route.ts'
 export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
@@ -122,7 +122,7 @@ export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
   if(s.done)return
   s.t+=dt;s.inv-=dt;s.ttl-=dt;s.stun-=dt
   const mode=s.mirror||s.cellar
-  const tip=s.cellar?'Esquiva la sombra. Salta y pulsa Acción en la salida.':s.mirror?'Busca el corazón y vuelve por la puerta de espejo.':!s.gate?s.carry==='barrel'?'Mira a la derecha y lanza · Acción':s.carry?'Suelta la olla · Acción':'Toma el barril pesado · Acción':s.fire.length?s.carry==='jug'?'Apaga el fuego · Acción':'Recoge agua de la jarra · Acción':!s.door?s.carry==='key'?'Corre hasta la cerradura. Suelta la llave para frenar al guardia.':'Cava dos veces en la ceniza. Lleva la llave a la puerta.':'Ve a pie o salta con pan al tarro'
+  const tip=s.cellar?'Esquiva la sombra. Salta y pulsa Acción en la salida.':s.mirror?(s.secret?'Vuelve por la puerta de espejo.':'Busca el corazón y vuelve por la puerta de espejo.'):!s.gate?s.carry==='barrel'?'Mira a la derecha y lanza · Acción':s.carry?'Suelta la olla · Acción':'Toma el barril pesado · Acción':s.fire.length?s.carry==='jug'?'Apaga el fuego · Acción':'Recoge agua de la jarra · Acción':!s.door?s.carry==='key'?'Corre hasta la cerradura. Suelta la llave para frenar al guardia.':'Cava dos veces en la ceniza. Lleva la llave a la puerta.':'Ve a pie o salta con pan al tarro'
   if(!s.arena&&s.x<29&&s.tip!==tip){s.tip=tip;emit('speak',tip)}
   if(s.mirror)axis=-axis
   if(axis)s.dir=axis>0?1:-1
@@ -198,7 +198,9 @@ export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
 export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof village>,main:any,w:number,h:number){
  const {s,items,vendor}=g,{box,at,draw,text,oval,poly}=ink(c)
  const u=Math.min(w/9,h/7),base=h*.71
- const X=(x:number)=>w*(s.arena?.31:.43)+(x-s.x)*u*(s.mirror?-1:1)
+ // The player slides to the left edge when the last fight starts: a camera move, not a cut.
+ const view=s as any,lens=s.arena?.31:.43;view.lens=view.lens===undefined?lens:view.lens+(lens-view.lens)*Math.min(1,Math.max(0,s.t-(view.lensTime??s.t))*4);view.lensTime=s.t
+ const X=(x:number)=>w*view.lens+(x-s.x)*u*(s.mirror?-1:1)
  box(0,0,w,h,s.cellar?'#363451':s.mirror?'#4c657e':'#f6ca89')
  if(!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=-2;i<21;i++){
   const a=X(i*2)*.65
@@ -207,17 +209,18 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
   box(a+.44*u,base-1.8*u,.4*u,.7*u,'#463546',8)
  }
  world("platform",c,0,base,w,u,u,"#c8884c");box(0,base,w,h,'#593936');box(0,base,w,.2*u,'#e19654')
- const labels:number[][]=[]
+ const labels:number[][]=[];(s as any).nearLabel=''
  function put(x:number,k:string,label='',y=0){
   const a=X(x),b=base-y*u
-  at(a,b,u*.011,()=>draw(k,s.t))
-  if(label&&a>=0&&a<=w){
+  at(a,b,u*(label==='espejo'?.014:.011),()=>draw(label==='espejo'?'mirror':k,s.t))
+  if(label&&Math.abs(x-s.x)<1.2)(s as any).nearLabel=label
+  if(label&&caption(label)&&a>=0&&a<=w){
    const cx=clamp(a,37,w-37)
    let cy=b-(s.carry&&Math.abs(s.x-x)<.86?2.85:1.4)*u
    while(labels.some(([x,y])=>Math.abs(cx-x)<75&&Math.abs(cy-y)<23))cy-=24
    labels.push([cx,cy])
    if(cy<b-1.4*u) {c.strokeStyle='#fff3c8';c.beginPath();c.moveTo(a,b-u);c.lineTo(cx,cy);c.stroke()}
-   box(cx-36,cy-15,72,21,'#302743',6);text(label,cx,cy,13)
+   if(caption(label)){box(cx-36,cy-15,72,21,'#302743',6);text(label,cx,cy,13)}
   }
  }
  if(s.mirror){for(let j=0;j<3;j++)if(!(s.mirrorCoins&1<<j))put(13+j,'coin');put(18,'door','espejo');if(!s.secret)put(11,'heart','vida')}
@@ -229,9 +232,9 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
  else{
   for(const item of items)if(!item.taken)put(item.x,item.k,item.label)
   if(!s.gate){put(6,'cracked','horno');box(X(6)-u*.52,base-u*.12,u*1.04,u*.12,'#562417')}
-  for(const a of s.fire)put(a,'fire',a===s.fire[0]?'foco':'fuego')
+  for(const a of s.fire)put(a,'fire','fuego')
   const next=[10,9,8].find(x=>!s.fire.includes(x))
-  if(s.gate&&s.fire.length&&next!==undefined){box(X(next)-42,base-1.4*u-99,84,21,'#84222d',6);text('fuego '+Math.ceil(s.flames)+' s',X(next),base-1.4*u-84,12)}
+  if(s.gate&&s.fire.length&&next!==undefined){if(caption('fuego '+Math.ceil(s.flames)+' s')){box(X(next)-42,base-1.4*u-99,84,21,'#84222d',6);text('fuego '+Math.ceil(s.flames)+' s',X(next),base-1.4*u-84,12)}}
   put(12,'mud','ceniza')
   put(19.4,'mud','ceniza')
   if(!s.door)put(21,'door','llave')
@@ -259,12 +262,10 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
   }
  }
  at(X(s.x),base-u*s.y,u*.014,()=>{c.scale(s.dir*(s.mirror?-1:1),s.charge>0&&!s.y?.7:1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:1},false))draw('runner',s.t)})
- if(s.carry)put(s.x,s.carry,'',s.y+1.55)
+ if(s.carry)put(s.x,s.carry==='jar'?'mirror':s.carry,'',s.y+1.55)
  const banner=h*.29
- const bannerWidth=Math.min(255,w*.78)
- box((w-bannerWidth)/2,banner,bannerWidth,32,'#292840',12)
  const warning=s.cellar&&s.shadowDelay?'Sombra en '+Math.ceil(s.shadowDelay)+' s':s.carry==='key'&&s.guardDelay?'Guardia en '+Math.ceil(s.guardDelay)+' s · Corre →':''
- if(s.arena){
-  text(s.retry?'Reintenta · '+(s.egg?'Atrapa':'Salta ↑'):'Huevos devueltos  '+(2-s.hp)+' / 2',w/2,banner+21,14)
- }else text(warning||(s.ttl>0?s.msg:s.charge>.55?'¡Salta!':s.gold+' monedas · '+(s.fire.length&&s.gate?'fuego en '+Math.ceil(s.flames)+' s':'mercado')),w/2,banner+21,14)
+ const news=caption(s.arena?s.retry?'Reintenta · '+(s.egg?'Atrapa':'Salta ↑'):'Huevos devueltos  '+(2-s.hp)+' / 2':
+  warning||(s.ttl>0?s.msg:s.charge>.55?'¡Salta!':s.gold+' monedas · '+(s.fire.length&&s.gate?'fuego en '+Math.ceil(s.flames)+' s':'mercado')))
+ if(news){const bannerWidth=Math.min(w*.78,Math.max(76,news.length*11+30));if(caption(news)){box((w-bannerWidth)/2,banner,bannerWidth,32,'#292840',12);text(news,w/2,banner+21,14)}}
 }

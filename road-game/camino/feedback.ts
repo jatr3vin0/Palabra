@@ -4,13 +4,13 @@ const pathVerbs:Record<string,string>={
  door:'Entra',jump:'Salta',dip:'Pisa',press:'Pulsa Acción',touch:'Recoge',wide:'Pasa',deliver:'Entrega',shield:'Cruza',smash:'Rompe',heal:'Mantén Acción',slam:'Salta y baja',dive:'Bucea',surface:'Sal a la superficie',toss:'Lanza',duck:'Agáchate',dash:'Corre',eitherRail:'Elige un riel',
  fill:'Llena el cubo',refill:'Vuelve a llenar',pour:'Vierte el agua',walk:'Avanza',land:'Aterriza',take:'Recoge',bounce:'Rebota',serve:'Sirve',push:'Empuja',light:'Enciende',wait:'Espera',buy:'Compra',catch:'Atrapa',throw:'Lanza',pull:'Tira',chase:'Persigue',warp:'Entra',thaw:'Descongela',unlock:'Abre',paint:'Pinta',climb:'Sube',blast:'Hazlo explotar',plant:'Planta',mix:'Mezcla',rescue:'Rescata',sweep:'Barre',bow:'Haz una reverencia',protect:'Protege',open:'Abre',float:'Flota',drain:'Vacía',crawl:'Gatea',bump:'Golpea desde abajo',freeze:'Congela',stop:'Frena',board:'Sube',exit:'Sal',slide:'Deslízate',swing:'Balancéate',dig:'Cava',release:'Suelta',drink:'Bebe',sneak:'Avanza en silencio',grapple:'Usa el gancho'
 }
-const yardCalls=[
+export const yardCalls=[
  ['Entra en la casa'],['Pisa el tinte rojo','Pasa bajo la sábana','Cruza la última sábana'],['Salta para decir hola'],['Pulsa Acción para despedirte','Sal por la puerta'],['Bebe la leche','Rompe las cajas'],['Salta al castillo'],['Pisa la teja verde','Pisa la otra teja'],['Cruza el trigo','Sigue el surco'],['Pulsa Acción para saludar'],['Recoge la olla','Llévala al fuego'],['Salta por la ventana'],['Salta por la uva','Písala en el barril'],['Pisa el barro','Deja otra huella','Cruza el barro'],['Salta al norte, hacia la N'],['Sube la colina','Toma la bandera'],['Entra en la ciudad'],['Pisa el tinte amarillo','Pinta la señal'],['Libera al pez · Acción','Devuelve el pez al agua'],['Sigue la paloma','Sigue al ave','Ve al nido'],['Salta por la estrella','Cruza las espinas'],['Toma la corona','Pulsa Acción ante el rey'],['Pulsa Acción en la palanca','Cruza el puente'],['Salta hasta el farol','Sube las escaleras'],['Salta a la campana'],['Pulsa Acción junto al guardia','Abre la cerca']
 ]
 const marshCalls=[
  ['Recoge el pan','Lanza pan a los patos'],['Riega el árbol · Acción','Salta a la rama'],['Guía a la oveja','Salta la cerca','Entra al corral'],['Salta a la vela de color blanco'],['Saca la planta · Acción','Plántala en la isla'],['Salta por el queso','Dáselo al ratón'],['Cruza el bosque','Sigue a la sombra','Pasa bajo el pino'],['Salta y di buenos días'],['Di hasta luego · Acción','Rodea la boya','Regresa al muelle'],['Recoge pan para la mesa','Lánzalo a la mesa'],['Abre la puerta · Acción','Cruza el arco'],['Bucea por la cesta','Salta al muelle'],['Salta por la fruta','Llévala al puesto'],['Toca el hielo','Frena en la boya · Acción'],['Ve al sur por la S','Salta por la U','Recoge la R'],['Bucea en la cueva','Salta hacia la luz'],['Pisa el tinte negro','Deja una huella','Deja otra huella'],['Salta al caballo','Salta la valla'],['Rescata al pájaro · Acción','Salta al nido'],['Saca la semilla de flor · Acción','Planta la semilla','Salta a la flor'],['Ve a la playa','Recoge la concha · Acción'],['Salta a la montaña','Salta a la cima'],['Salta para espantar el mosquito','Bucea para escapar'],['Llama al tren · Acción','Salta al tren'],['Recoge la bota','Pisa el barro']
 ]
-const villageCalls=[
+export const villageCalls=[
  ['Llena el cubo de agua','Llévalo al pozo'],['Apaga el fuego'],['Ve al lago','Salta a la primera piedra','Salta a la otra piedra','Toca la boya'],['Toma leche para el gato','Salta sobre el gato','Alcanza el pez'],['Recoge la sal','Añade sal a la olla','Recoge la sopa'],['Empuja la piedra a la derecha'],['Enciende la luz','Salta a la lámpara','Cruza el desván'],['Cruza el pantano','Salta al nenúfar','Salta al otro nenúfar','Alcanza la orilla'],['Di buenas tardes','Saluda con dos saltos'],['Pide pan por favor · Espera','Corre a la placa','Vuelve por el pan'],['Empuja la silla','Empuja la caja','Sube a la trampilla'],['Compra en la tienda · 3 monedas','Salta a la cesta'],['Salta sobre el saco','Lanza el saco al blanco'],['Recoge el huevo','Llévalo sin saltar'],['Arranca el trigo · Mantén Acción','Llévalo al molino'],['Despierta a la serpiente','Huye hasta la maceta'],['Ve al este por el tubo','Toca la E'],['Recoge la naranja','Exprímela en la jarra'],['Toma hierba para la vaca · Mantén Acción','Alimenta a la vaca','Recoge la leche'],['Abre la puerta del sol','Cruza el arco'],['Recoge la espada','Toca el escudo'],['Saca el barro · Mantén Acción','Seca la vasija al fuego'],['Empuja la carga'],['Toma la llave de flecha','Abre el arco']
 ]
 const sinaiCalls=[
@@ -231,7 +231,7 @@ const game19Calls=[["Compro un imán. Recógelo", "Espera bajo las monedas", "Su
  ["Busca tus maletas", "Sube al carro"],
  ["Tiene sueño. Pasa en verde", "Cruza en verde"],
  ["Elige el pan humilde", "Comparte con el niño", "Comparte con el vecino", "Abre la puerta"]]
-const game20Calls=[["La tienda vende imanes · Acción", "Atrae las monedas"],
+export const game20Calls=[["La tienda vende imanes · Acción", "Atrae las monedas"],
  ["Ponte el vestido · Acción", "Cruza el hielo"],
  ["Sigue estos colores. Toca el rojo", "Enciende el farol · Acción", "Salta a la cadena"],
  ["Mueve el cuerpo. Libera el globo · Acción", "Rescata al otro · Acción"],
@@ -800,6 +800,8 @@ export function shortStage(tip:string){
 type Blast={start:number,drawn?:number,elapsed:number,px:number,py:number,kind:string,title:string}
 const bursts:Blast[]=[]
 export function clearBursts(){bursts.length=0}
+/** Where coins fly to: the coin counter of the full-screen frame (the old frame kept it top left of the middle). */
+export const coinHome={x:0,y:0}
 export function burst(kind:string,title:string,anchor?:any){
  if(kind==='hit'||kind==='blast'||kind==='counter')for(let i=bursts.length-1;i>=0;i--)if(['coin','win','gold','contact'].includes(bursts[i].kind))bursts.splice(i,1)
  const now=performance.now(),last=bursts.at(-1)
@@ -968,7 +970,7 @@ function drawContact(c:CanvasRenderingContext2D,b:Blast,t:number,w:number,h:numb
   const coins=b.kind==='coin'?1:5
   for(let i=0;i<coins;i++){
    const a=clamp((t-i*.04)*1.5,0,1)
-   c.save();c.translate(x+(w*.31-x)*a*a+Math.sin(a*Math.PI)*(i-(coins-1)/2)*26,y*(1-a*a)-67*Math.sin(a*Math.PI))
+   c.save();c.translate(x+((coinHome.x||w*.31)-x)*a*a+Math.sin(a*Math.PI)*(i-(coins-1)/2)*26,y+(coinHome.y-y)*a*a-67*Math.sin(a*Math.PI))
    c.scale(k*(.2+Math.abs(Math.cos(a*10))),k);c.globalAlpha=1-a**4
    c.beginPath();c.arc(0,0,11,0,7);c.fillStyle='#ffc230';c.fill();c.lineWidth=2;c.strokeStyle='#8f4811';c.stroke()
    c.fillStyle='#fff8b8';c.fillRect(-2,-7,4,14);c.restore()

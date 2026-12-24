@@ -2,6 +2,18 @@ declare const CaminoWorld:{draw:(kind:string,...args:any[])=>boolean}
 export function world(kind:string,...args:any[]){
  return typeof CaminoWorld!=='undefined'&&CaminoWorld.draw(kind,...args)
 }
+// Signs inside the scenes. In the app every sign is either a picture with numbers or a word that can be heard (coach.ts, sign).
+export let signFilter:null|((s:string)=>string)=null
+export function setSigns(f:null|((s:string)=>string)){signFilter=f}
+/** Where a score badge may start on a full screen: just under the mission bar, so it never lies on the hearts or the words. */
+export const signTop=(w:number,h:number)=>signFilter&&h>w?Math.max(h*.2,154):h*.24
+/** Sun or moon of a side view: a soft light that keeps its size while the camera zooms (it used to be a grey ball that grew). */
+export function skyLight(c:CanvasRenderingContext2D,x:number,y:number,W:number,H:number,color:string){
+ const r=Math.min(W,H)*.085,g=c.createRadialGradient(x,y,r*.2,x,y,r*4.2)
+ c.save();g.addColorStop(0,'#ffffff');g.addColorStop(.17,color);g.addColorStop(.24,color+'88');g.addColorStop(.5,color+'2e');g.addColorStop(1,color+'00')
+ c.fillStyle=g;c.fillRect(x-r*4.2,y-r*4.2,r*8.4,r*8.4);c.restore()
+}
+export const caption=(s:string)=>signFilter?signFilter(s):s
 // Keep small interactables readable in a shallow landscape viewport.
 export function objectiveScale(k:string,n:number){
  if(['coin','chain','arrowKey','squareKey','key','seed','star','bread','leaves','dust','apple','child','berry','ring','note','lever','plant','bat','stool','violin','stamp','butterfly','pad','carrot'].includes(k))return Math.max(.56,n*1.34)
@@ -30,7 +42,7 @@ export function ink(c:CanvasRenderingContext2D){
  function oval(x:number,y:number,w:number,h:number,f:string){if(depth&&world('shape',c,'oval',f,[x,y,w,h]))return;c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);fill(tone(f,x-w,y-h,w*2,h*2,true))}
  function poly(f:string,...v:number[]){if(depth&&world('shape',c,'poly',f,v))return;c.beginPath();c.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);fill(f)}
  function line(f:string,w:number,...v:number[]){if(depth&&world('shape',c,'line',f,[w,...v]))return;c.beginPath();c.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);c.strokeStyle=f;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke()}
- function text(s:string,x:number,y:number,size:number,f=cream){c.font='800 '+size+'px system-ui';if(depth&&world('shape',c,'text',f,[x,y,s]))return;c.textAlign='center';c.fillStyle=f;c.fillText(s,x,y)}
+ function text(s:string,x:number,y:number,size:number,f=cream){if(signFilter){s=signFilter(s);if(!s)return}c.font='800 '+size+'px system-ui';if(depth&&world('shape',c,'text',f,[x,y,s]))return;c.textAlign='center';c.fillStyle=f;c.fillText(s,x,y)}
  function at(x:number,y:number,k:number,fn:()=>void){c.save();c.translate(x,y);c.scale(k,k);fn();c.restore()}
  function star(x:number,y:number,r:number,f:string){const v=[];for(let i=0;i<10;i++){let a=i*Math.PI/5,b=i%2?r*.5:r;v.push(x+Math.sin(a)*b,y-Math.cos(a)*b)}poly(f,...v)}
  function crate(x:number,y:number){
