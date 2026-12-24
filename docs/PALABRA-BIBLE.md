@@ -1,7 +1,7 @@
 # PALABRA — THE BIBLE (single source of truth)
 
 > **Read this first. Update it at the end of every work session** (status tables, decisions, next steps). The chat history gets compacted and forgets; this file does not.
-> Last updated: 2026-12-23 (rev 2: recovered early-conversation details, §15–§17). Branch: `palabra-rebuild` (mirror: `fix/game-layout-and-build`). `master` is untouched.
+> Last updated: 2026-12-24 (rev 2: recovered early-conversation details, §15–§17). Branch: `palabra-rebuild` (mirror: `fix/game-layout-and-build`). `master` is untouched.
 
 ---
 
@@ -339,3 +339,11 @@ Results: game-contract 1,565 of 1,567 over 55 games × 10 levels; phone-check 69
 - NOT done: the real rebuild of the 14 older games listed above; no check on a real iPhone; tests cannot judge fun.
 
 **2026-12-23, later:** owner renamed Pompas de luna to **Burbujas de luna** (id stays `pompas`; 5 new F5 clips; voice still 9,850/9,850). F5 tends to say an opening "B" as "P" and the normal check lets it pass, so check the first word strictly. Honda: the sling can be pulled at once and while the last stone settles. A release now counts as playing in `listening.ts`; without that the stone froze in the air.
+
+**2026-12-24, 48 of 55 rebuilt (branch `play-fixes`, `9e3e9fdb`):**
+- Codex stopped at 47 (`games-final` `e4f79432`, now merged into `play-fixes` with the heart rules kept). Builder A takes the last games to the same standard, logged in `docs/GAMES-PROGRESS.md` on `play-fixes`.
+- Honda rebuilt: Goliath walks up a canyon, sling the named boulder down on him, final shot at the forehead. Left: Frases, Simón, Ladrillos, Flipper, Ahorcado, Adivina, Crucigrama. The owner compares Honda with a Codex game before these start.
+- Lesson: `listening.ts` stops a scene at every new word until a touch. A moving target can stop somewhere unhittable. Games in `flowing` only wait for the first touch of the run.
+- Checks: contract 1567/1567, voice 9,850/9,850. Not checked on a real iPhone.
+
+**El Camino, checked at `road-game` `3f29e5b6`:** paths 3 and 5 teach inside the game world and a wrong side costs a heart. The other 38 still use flashcards. Path 5's end screen shows "La Huida" (fixed text in the shell), menus still mix in English. Work stopped; waiting for the owner on how to go on.
