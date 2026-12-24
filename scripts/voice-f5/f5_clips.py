@@ -21,6 +21,7 @@ ap.add_argument("--max-chars", type=int, default=140, help="longer lines use F5'
 ap.add_argument("--nfe", type=int, default=32, help="F5 default; quality over speed — do not lower"); ap.add_argument("--threads", type=int, default=0)
 ap.add_argument("--ref", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "ref_alex.wav"))
 ap.add_argument("--ref-text", default="Buenos días. ¿Cómo te llamas? Me llamo Ana y tengo siete años. El camino es largo, pero Dios es bueno.")
+ap.add_argument("--pool", default="", help="full manifest used to compare lone words (when --manifest is a small batch)")
 ap.add_argument("--state", default="", help="f5-state.json: lines already verified with F5 are skipped")
 ap.add_argument("--device", default="cpu", help="cpu | cuda (a GPU, e.g. Colab T4: ~1–2 s per clip)")
 ap.add_argument("--skip-fallback", action="store_true", help="do not retry lines already recorded as fallback")
@@ -58,9 +59,13 @@ def es_num(m):  # Whisper writes "7"; the line says "siete"
     if n < 30: return "veinti" + _U[n - 20]
     if n < 100: return _T[n // 10] + ("" if n % 10 == 0 else " y " + _U[n % 10])
     return m.group(0)
+_BIG = {"100": "cien", "200": "doscientos", "400": "cuatrocientos", "800": "ochocientos", "10000": "diez mil"}
 def norm(s):
-    s = re.sub(r"\d+", es_num, s)
+    s = re.sub(r"\b\d{1,3}(?:[.,]\d{3})+\b", lambda m: re.sub(r"[.,]", "", m.group(0)), s)   # "10.000" -> "10000"
+    s = re.sub(r"\d+", lambda m: _BIG.get(m.group(0)) or es_num(m), s)   # Whisper writes "400"; the line says "cuatrocientos"
+    s = re.sub(r"^\s*la v\.?\s*$", "la uve", s, flags=re.I)   # the letter's name
     s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = re.sub(r"g(?=[ei])", "j", s)   # "gira" and "jira" are the same sound: Whisper may write either
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9ñ ]", " ", s)).strip()
 _LET = {"A": "a", "B": "be", "C": "ce"}
 def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A1" -> "a uno", "C1" -> "ce uno"), SHOUTED words in lower case (F5 spells CAPITALS letter by letter)
@@ -68,7 +73,7 @@ def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A
     t = re.sub(r"(?<=\d)-(?=\d)", " ", t).replace("·", ".")
     t = re.sub(r"\b[A-ZÁÉÍÓÚÑÜ]{2,}\b", lambda m: m.group(0).lower(), t)
     return re.sub(r"\d+", es_num, t)
-PRON = {"entereza": "en te re za", "Apollyon": "Apolión", "José": "Xosé", "hockey": "jóquey", "champú": "cham pú", "Iré": "I ré", "oeste": "o és te", "mánopo": "mano", "gemas": "jemas", "Gemas": "Jemas"}
+PRON = {"entereza": "en te re za", "Apollyon": "Apolión", "José": "Xosé", "hockey": "jóquey", "champú": "cham pú", "Iré": "I ré", "oeste": "o és te", "mánopo": "mano", "gemas": "jemas", "Gemas": "Jemas", "Gira": "Jira", "Rugido": "Rujido"}
 LONE_VARIANTS = {"ficha": ["ficha", "fi cha", "fichá", "ficha."], "harina": ["hariina", "ha rí na", "a ri na", "hariná", "harina"]}  # spellings tried in turn for lone words Whisper keeps mistaking for a neighbour  # spelling hints for F5 only (what Whisper must hear stays the original text)
 def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled with "y" (Latin-American yeísmo; F5 otherwise says "dy")
     t = speak(t)
@@ -156,7 +161,8 @@ def lone_word(text, dest, alex_s, neighbours):
     return ok, (1.0 if ok else 0.5), best[1], tries
 
 man = json.load(open(a.manifest))["clips"]; voices = a.voices.split(",")
-LONE_POOL = sorted({t for d in man.values() for t in d if " " not in t and t.isalpha()})
+_pool = json.load(open(a.pool))["clips"] if a.pool else man  # a small batch still needs the whole vocabulary to compare a lone word with
+LONE_POOL = sorted({t for d in _pool.values() for t in d if " " not in t and t.isalpha()})
 jobs = sorted([(v, t, f) for v in voices for t, f in man.get(v, {}).items()], key=lambda j: (len(j[1]), j[2]))  # short lines (the vocabulary) first
 if a.only:  # test mode: arbitrary texts; the length prior is <orig>/x/<index>.mp3
     keep = json.loads(a.only); jobs = [("narrator", t, "x/%d.mp3" % i) for i, t in enumerate(keep)]
@@ -181,7 +187,7 @@ if a.audit:
     print("audit done", flush=True); sys.exit(0)
 for idx, (v, text, f) in enumerate(jobs):
     if f in done: continue
-    orig = os.path.join(a.orig, f); alex = dur(orig) if os.path.exists(orig) else max(0.6, 0.075 * len(text))
+    orig = os.path.join(a.orig, f); alex = dur(orig) if os.path.exists(orig) else max(0.6, 0.19 + 0.064 * len(text))
     outp = os.path.join(a.out, f); os.makedirs(os.path.dirname(outp), exist_ok=True)
     tm = {"f5": 0.0, "post": 0.0, "asr": 0.0}
     def render(txt, alex_s, dest, long_line):
@@ -222,8 +228,8 @@ for idx, (v, text, f) in enumerate(jobs):
         os.remove(lst)
     elif a.lone and " " not in text.strip() and len(text) <= 14:
         import difflib as _dl, random as _rn
-        nb = sorted([p for p in LONE_POOL if p != text], key=lambda p: -_dl.SequenceMatcher(None, p, text).ratio())[:12]
-        nb += _rn.Random(text).sample([p for p in LONE_POOL if p not in nb and p != text], 10)
+        nb = sorted([p for p in LONE_POOL if fold(p) != fold(text)], key=lambda p: -_dl.SequenceMatcher(None, p, text).ratio())[:12]
+        nb += _rn.Random(text).sample([p for p in LONE_POOL if p not in nb and fold(p) != fold(text)], 10)
         ok, sc, heard, tries = lone_word(text, outp, alex, nb); best = (sc, heard)
     else:
         ok, sc, heard, tries = render(text, alex, outp, False); best = (sc, heard)
