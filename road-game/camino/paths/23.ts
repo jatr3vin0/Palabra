@@ -22,6 +22,6 @@ el peligro|Evita el peligro. Despierta al monstruo y salta el cargamento hasta l
 despacio|Ve despacio junto a los puestos. Detente en rojo y cruza en verde.|Espera junto al banco.|8:-1.5:chair:press:rest 17:0:signal:green 24:1.5:flag
 descansar|Elige la zona tranquila para descansar. Espera allí hasta que oscurezca.|Lejos del tambor está el banco.|9:1.5:chair:press:rest 9:-1.5:drum:miss 22:0:sunset
 el corazón|El corazón del corredor late deprisa. Dale agua y mantén Acción para ayudarlo.|El café no lo tranquiliza.|8:-1.6:water:press:jug 8:1.6:coffee:miss 18:1.3:injured:heal
-el ojo|Comparte pan con el viajero que lleva un parche en el ojo y luego con su hija.|Empieza en el puesto del pan.|8:1.6:bread:press:bread 8:-1.6:cake:miss 15:0:injured:deliver 22:-1.5:child:deliver
+el ojo|Comparte pan con el viajero que lleva un parche en el ojo y luego con su hija.|Empieza en el puesto del pan.|8:1.6:bread:press:bread 8:-1.6:cake:miss 15:0:injured:deliver 22:-1.5:girl:deliver
 la espalda|El guía lleva la cuerda a la espalda. Ayúdalo a liberar los dos globos.|Recoge primero la cuerda.|7:-1.4:chain:press 15:0:balloon:press:free 23:1.5:balloon:press:free
 `,[[5,17,1.3,'capGem'],[9,9,-1.6,'bayGem'],[15,24,0,'capGem'],[4,3,1.9,'heartShop']])

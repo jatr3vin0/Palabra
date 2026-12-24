@@ -30,7 +30,7 @@ export const dustHall:SidePath={id:6,name:'La Sala del Polvo',start:'La Casa del
  ['hermano','Pasa por el agujero pequeño y ayuda a tu hermano a salir.','El gigante no cabe. Busca la semilla pequeña.',[[111,0,'seed','tiny'],[104,0,'apple','wrong'],[120,0,'tunnel','crawl'],[131,0,'child','use']]]]},
 {name:'La salida de sol',width:119,spawn:[2,0],shelves:[[4,22,2],[20,39,4],[40,63,3.7],[67,80,2],[84,101,4],[101,119,2]],props:[[12,0,'vent'],[36,0,'vent'],[57,0,'vent'],[75,0,'vent'],[93,0,'vent'],[107,0,'vent'],[110,0,'washTile']],
  words:[
- ['hija','Lleva a la hija del alfarero hasta el taller de su madre.','Esa es la maestra. Busca a la niña.',[[9,2,'child','take'],[15,2,'guard','wrong'],[29,4,'mother','serve']]],
+ ['hija','Lleva a la hija del alfarero hasta el taller de su madre.','Esa es la maestra. Busca a la niña.',[[9,2,'girl','take'],[15,2,'woman','wrong'],[29,4,'mother','serve']]],
  ['canción','Completa la canción. Salta sobre las notas cuando se iluminen.','El altavoz está apagado. Toca las notas.',[[38,4,'note','bounce'],[44,3.7,'speaker','wrong'],[50,3.7,'note','bounce'],[61,3.7,'note','bounce']]],
  ['vio','Descubre qué vio el viajero. Limpia la ventana y sigue al pájaro.','La pared no deja pasar la luz.',[[70,2,'window','sweep'],[77,2,'cracked','wrong'],[91,4,'dove','land']]],
  ['foto','Lava el suelo junto a la puerta y entrega la foto limpia al fotógrafo.','Ese es el mapa. Busca la foto enmarcada.',[[92,0,'jug','take'],[101,0,'map','wrong'],[110,0,'trough','settle'],[82,0,'picture','take'],[117,2,'neighbor','serve']]]]}

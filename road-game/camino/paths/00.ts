@@ -7,7 +7,7 @@ export const yard:Course={
  words:[
  ['casa','Entra en la casa de la tejedora.','Ese es el castillo. Busca el tejado rojo.',[p(16,-1.55,'house','door','openHouse'),no(16,1.6,'castle')]],
  ['rojo','Tiñe la ropa de rojo. Cruza la tina y pasa bajo las sábanas.','El azul no sirve para la fiesta.',[p(11,1.65,'redDye','dip','paint'),no(11,-1.65,'blueDye'),p(17,0,'linen','wide','redLine'),p(22,-1,'linen','wide','redLine')]],
- ['hola','Salta para decir hola cuando tu amiga levante la mano.','¡No te duermas! Salta frente a tu amiga.',[p(16,0,'wave','jump','wave'),no(16,2,'bed')]],
+ ['hola','Salta para decir hola cuando tu amiga levante la mano.','¡No te duermas! Salta frente a tu amiga.',[p(16,0,'woman','jump','wave'),no(16,2,'bed')]],
  ['adiós','Di adiós al vecino. Baja la mano y sal por la derecha.','El vecino espera tu despedida. Desliza hacia abajo.',[p(10,-1,'neighbor','press','wave'),p(20,1.5,'gate','door','leave'),no(20,-1.5,'house')]],
  ['leche','Bebe la leche y derriba las cajas de un empujón.','El cántaro azul lleva agua.',[p(9,1.45,'milk','touch','strong'),no(9,-1.45,'jug'),p(18,0,'stack','smash','chips')]],
  ['castillo','Salta al castillo. Entra por la torre.','La casa no tiene almenas.',[p(12,-1.6,'castle','jump','tower'),no(12,1.6,'house')]],

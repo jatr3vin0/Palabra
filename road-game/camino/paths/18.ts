@@ -33,7 +33,7 @@ La sala del tope|132
 corazón|Lleva el corazón al dispensario de arriba. Coloca el tope si quieres detener la cabina.|La clínica está en el sexto piso.|6:0:heart:take 29:0:lift:cage:6 38:6:hospital:healHeart
 llamar|Salta bajo la campana para llamar a la enfermera.|El reloj no llama a nadie.|46:6:bell:bump 40:6:clock:wrong 57:9:mother:walk
 te duele|¿Te duele la rodilla? Recoge la venda y mantén Acción junto al herido.|Sujeta la venda un instante más.|66:9:bandage:take 77:6:injured:pull:1.1
-abuela|Lleva el bastón a la abuela y salta dos veces a su lado.|La niña no usa bastón.|85:6:stick:take 92:3:child:wrong 102:3:mother:echo
+abuela|Lleva el bastón a la abuela y salta dos veces a su lado.|La niña no usa bastón.|85:6:stick:take 92:3:girl:wrong 102:3:grandma:echo
 respuesta|Sella la respuesta y entrégasela a la paloma del balcón.|El libro se queda en casa.|109:3:paper:take 116:6:stamp:stamp 125:6:dove:bird
 
 Las fuentes altas|139
