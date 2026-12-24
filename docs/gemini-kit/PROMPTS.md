@@ -1,9 +1,9 @@
 # Drawings to make in Gemini (Nano Banana)
 
-First the girl (pictures 1 to 4, one prompt for all four), then the armor (5 to 7). For each one: start a new chat, attach the picture named, paste the prompt, save the result in full size.
+The girl is DONE (24 Dec 2026: 56 of 56 poses match the boy). Now the armor: 3 pictures, one prompt. For each one: start a new chat, attach the pictures named, paste the prompt, save the result in full size.
 If a result has the wrong number of figures or moves them around, press "redo" instead of explaining.
 
-## 1 to 4. The girl: the same prompt every time
+## The girl (done): the same prompt every time
 
 1. Attach `boy-1-side.jpg`. Send the result to be checked before going on.
 2. Attach `boy-2-actions.jpg` first and the finished girl of number 1 second.
@@ -22,20 +22,28 @@ Background: flat pure magenta #FF00FF everywhere. No shadows, no glow, no text, 
 
 Why it is written like this: the skin must stay the boy's, because the game itself paints the 5 skin colors on it; and the game draws the moving braid on top, so that the armor does not cover it and every helmet fits.
 
-## 5. Chest armor from the side. Attach `armor-chest.jpg` and `helmets-side.jpg`
+## The armor, worn, from the side and from behind: the same prompt 3 times
+
+Three new chats. Only the first picture changes; `4-armor.jpg` always goes second.
+
+1. `1-side.jpg` + `4-armor.jpg`
+2. `2-reach-and-bend.jpg` + `4-armor.jpg`
+3. `3-back.jpg` + `4-armor.jpg`
 
 ```
-The first picture shows 8 chest armors from the front. The second picture shows how I want the sheet laid out and the viewing angle. Draw the SAME 8 chest armors, same designs and order, seen from the SIDE, facing right like the helmets, each with its shoulder plate, empty (no body, no arms, no head). Grid of 4 columns and 2 rows, one armor centred in each cell, all the same size. Same painted style. Background flat pure magenta #FF00FF. No text, no shadows, no glow, no lines between cells. Wide 2:1 image, highest resolution.
+The first picture is a sprite sheet with 16 figures of a boy, in 4 columns and 4 rows. The second picture has the same 4 columns and 4 rows and shows 16 sets of armor: a chest armor and a pair of boots in each place.
+
+Edit the first picture. Dress every boy in the chest armor and the boots that are in the SAME place in the second picture. The boy in the first row, first column wears the set in the first row, first column, and so on for all 16.
+
+The second picture shows each armor from the front only. Paint it as it really looks on the boy's body from HIS angle, following how he leans and bends:
+- On a boy seen from the side, show the side of the chest armor wrapped around his body, with the near shoulder plate on his shoulder.
+- On a boy seen from behind, show the BACK of the armor: a plain back plate or plain cloth with straps. No cross, no emblem, no laces and no buckle on the back.
+The armor must fit his body closely, not bigger than him and not pasted on flat. His robe sleeves come out from under the shoulders of the armor, and the skirt of his robe hangs below it. Boots fit his feet in the position they already have.
+
+Do not change anything else: the same 16 figures in the same places, the same poses, the same size and position of every head, hand and foot, the same face, hair, skin and robe. No helmet, no gloves, no sword, no shield, no cape.
+
+Same painted anime style and outlines. Background: flat pure magenta #FF00FF everywhere, with no magenta reflections on the metal. No shadows on the ground, no glow, no text, no lines between figures. Square image, highest resolution.
 ```
 
-## 6. Chest armor from behind. Attach `armor-chest.jpg`
-
-```
-Draw the SAME 8 chest armors, same designs and order, seen from BEHIND, each with its shoulder plates, empty (no body, no arms, no head). Grid of 4 columns and 2 rows, one armor centred in each cell, all the same size. Same painted style. Background flat pure magenta #FF00FF. No text, no shadows, no glow, no lines between cells. Wide 2:1 image, highest resolution.
-```
-
-## 7. One boot from the side. Attach `armor-boots.jpg`
-
-```
-Draw the SAME 8 kinds of footwear, same designs and order, but only ONE boot of each kind, seen from the SIDE, toe pointing right, empty (no foot, no leg). Grid of 4 columns and 2 rows, one boot centred in each cell, all the same size. Same painted style. Background flat pure magenta #FF00FF. No text, no shadows, no glow, no lines between cells. Wide 2:1 image, highest resolution.
-```
+Why it is written like this: the armor comes back already bent to the hero's real poses, so nothing is pasted flat. The game cuts it off the boy and puts it on both heroes (same body). The belt is not asked for because players mix belts with any chest armor; the game puts it on top.
+Order of the 8 sets in every pair of rows: rags, bronze, iron, steel, blue knight, white knight, gold, light. In `2-reach-and-bend.jpg` the bending boy sits 30 px (of 512) higher than in the game's sheet.
