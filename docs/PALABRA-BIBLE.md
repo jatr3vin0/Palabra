@@ -367,4 +367,13 @@ Checked on 2026-12-24 (simulated phone and laptop, Chromium; **no real iPhone or
 Private link round 15: the three paths sit on top of the 55 games.
 Still open: paths 1 and 20 keep their many word cards (about 67 pop-ups each in a first run; path 3 has none). Owner decides after playing whether portals and in-world teaching should replace them.
 
+**Sideways takes the whole phone, and nothing teleports (owner, 2026-12-24, branches `path-link` and `path-doors`):**
+- Owner: "sideways takes all the screen like any other game, not just part of it." Done for all 55 games, the 3 open paths and all 24 screens of the app (title, road, village, results, menus). One shared rule (`stage`), described in `docs/DESIGN-PATHS.md` on `path-link`. Every new background or menu must use it.
+- Sideways the road map runs left to right, menus use two columns, long lists have more columns and a ✕ always in reach. New buttons are at least 44 px on the phone.
+- Paths: when the story changes and the picture would jump, the old view melts into the new one. For 1–1.6 s after a portal, door or iris nothing can take a heart.
+- Pictures may not carry English words (🔜 SOON, 🔙 BACK, 🆕 NEW…): 18 replaced, the inspector looks for them.
+- Three inspectors look for the same faults everywhere: `scripts/inspect/games.cjs`, `screens.cjs`, `paths.cjs`. Run all three, upright and sideways, before showing the owner a build.
+- Menus write numbers ("Vidas: 3"); each such text has one recorded sentence (`sayAs` in `spoken.ts`). `node scripts/ui-audit.cjs --digits` lists every text on screen and whether it can be heard.
+- Voices: 2,067 lines wait in `colab/batch.json` for **one** Colab run by the owner (`colab/palabra_voice.ipynb`), result in the dataset folder `paths-1/`. Until then a line without a clip is not drawn in games and paths. **The app and path work of this day is finished and tested but not committed and not on the private link: its strict voice check fails until these lines are recorded** (143 others are already installed).
+
 **El Camino, checked at `road-game` `3f29e5b6`:** paths 3 and 5 teach inside the game world and a wrong side costs a heart. The other 38 still use flashcards. Path 5's end screen shows "La Huida" (fixed text in the shell), menus still mix in English. Work stopped; waiting for the owner on how to go on.
