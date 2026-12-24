@@ -15,7 +15,7 @@ export function roadBonuses(input:ArmorInput={}):Readonly<RoadHelp>{
  const sword=Math.floor(range(pieces.swordTier,0,8));
  const hints=1+Math.floor(range(pieces.beltHints,0,5))+(sword>=7?2:sword>=4?1:0);
  return Object.freeze({
-  lives:Math.floor(range(help.lives,1,5,3+Math.floor(range(pieces.breastplateHearts,0,2)))),
+  lives:Math.floor(range(help.lives,1,7,3+Math.floor(range(pieces.breastplateHearts,0,4)))),
   hints:Math.floor(range(help.hints,0,8,hints)),
   shield:Math.floor(range(help.shield??pieces.shieldSaves,0,5)),
   revive:Math.floor(range(help.revive??pieces.helmetRescues,0,3)),
@@ -37,9 +37,10 @@ export function spendProtection(s:Gear,reason:'mistake'|'fall'){
  if(s[key]<=0)return false;
  s[key]--;s.saveType=key;s.saveFx=1.8;return true
 }
-type HeartWallet={lives:number,shield:number,revive?:number,deaths?:number,done?:boolean,saveType?:string,saveFx?:number}
+type HeartWallet={/** Seconds of safety after a portal or a door: a hit then costs no heart. */halo?:number,lives:number,shield:number,revive?:number,deaths?:number,done?:boolean,saveType?:string,saveFx?:number}
 export function resolveHeartHit(s:HeartWallet,emit:(kind:string,data?:any)=>void,fall=false){
  if(s.done)return 'ended'
+ if((s.halo??0)>0){emit('guarded');return 'heart'}
  const protection=fall&&(s.revive??0)>0?'revive':s.shield>0?'shield':null
  if(protection){
   s[protection]=(s[protection]??0)-1
@@ -74,9 +75,10 @@ export function settleCoins(s:Gear&{coins:number,spent?:number}){
 
 // Install on the final wallet (spreading equipment would discard accessors).
 export function limitHearts(s:{lives:number,coins:number},emit:(event:string,value?:any)=>void,remaining=Infinity){
- let hearts=Math.min(5,s.lives)
+ // Five hearts at most, or as many as the breastplate gives (up to seven).
+ const most=Math.max(5,s.lives);let hearts=s.lives
  Object.defineProperty(s,'lives',{enumerable:true,get:()=>hearts,set(value:number){
-  const next=Math.max(0,Math.min(5,value,hearts+remaining))
+  const next=Math.max(0,Math.min(most,value,hearts+remaining))
   remaining-=Math.max(0,next-hearts)
   hearts=next
   if(value>hearts){

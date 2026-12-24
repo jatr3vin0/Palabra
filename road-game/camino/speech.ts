@@ -10,7 +10,7 @@ export function actionClip(task:any){
 export function voiceKey(v:string){
  return v.normalize('NFC').toLowerCase().replace(/[¡!¿?.,:;…]/g,'').trim().replace(/\s+/g,' ')
 }
-export const alerts=['¡Corre!','¡Explota!','¡Cuidado!','¡Ahora!','¡Salta!','¡Furia!','¡Dardo!','¡Viento!','¡Agáchate!','¡Vienen!','¡Orden!','¡Arriba!','¡Cae!','¡Alto!','¡Ataca!','¡Rugido!','¡Avalancha!','¡Se mueve!','¡Se levanta!','¡Viene el agua!','¡Despierta!','¡Llueve!','¡Pisa!','¡Sube rápido!','¡Escucha!','¡Agarra!','¡Ruido!','¡Guardianes!','¡Fuera!','¡Cerramos!','¡Ya!','Se hunde','Se marchita','La isla se hunde','Espinas','Anochece','Cambia','Enciende','Apaga','Rescata','Gira','Sube','Acción','Baja','Excelente','Uno','Dos','Tres','Cuatro','Mano izquierda','Mano derecha','Libros','Balanza','Suelo']
+export const alerts=['¡Corre!','¡Explota!','¡Cuidado!','¡Ahora!','¡Salta!','¡Furia!','¡Dardo!','¡Viento!','¡Agáchate!','¡Vienen!','¡Orden!','¡Arriba!','¡Cae!','¡Alto!','¡Ataca!','¡Rugido!','¡Avalancha!','¡Se mueve!','¡Se levanta!','¡Viene el agua!','¡Despierta!','¡Ya llueve!','¡Pisa!','¡Sube rápido!','¡Escucha!','¡Agarra!','¡Ruido!','¡Guardianes!','¡Fuera!','¡Cerramos!','¡Ya!','Se hunde','Se marchita','La isla se hunde','Espinas','Anochece','Cambia','Enciende','Apaga','Rescata','Gira','Sube','Acción','Baja','Excelente','Uno','Dos','Tres','Cuatro','Mano izquierda','Mano derecha','Libros','Balanza','Suelo']
 export function voiceBank(courses:any[]){
  const bank=new Map<string,string>()
  for(const c of courses)for(const task of c.words??c.sections.flatMap((z:any)=>z.words)){

@@ -13,7 +13,7 @@ export const marsh:Course={
  ['queso','Salta hacia el queso y dáselo al ratón del muelle.','El ratón quiere la cuña amarilla.',[m(9,1.6,'cheese','jump','cheese',.9),bad(9,-1.6,'bread'),m(20,-1,'mouse','deliver','sail')]],
  ['bosque','Mantén el rumbo bajo los árboles del bosque.','Busca la sombra de los pinos.',[m(8,-1.6,'pine','wide','shade'),m(14,-.4,'pine','wide','shade'),m(21,1.2,'pine','wide','shade')]],
  ['buenos días','Di «buenos días» al amanecer. Salta al salir el sol.','La luna sale de noche. Busca el sol.',[m(15,-1.55,'sunrise','jump','dawn'),bad(15,1.55,'moon')]],
- ['hasta luego','Dile «hasta luego» a la barquera y vuelve a su embarcadero.','Frena con la barquera y regresa a su bandera.',[m(8,1.5,'wave','press','wave'),m(15,-1,'buoy','wide','turn'),m(23,1.5,'flag','wide','home')]],
+ ['hasta luego','Dile «hasta luego» a la barquera y vuelve a su embarcadero.','Frena con la barquera y regresa a su bandera.',[m(8,1.5,'woman','press','wave'),m(15,-1,'buoy','wide','turn'),m(23,1.5,'flag','wide','home')]],
  ['mesa','Sirve la comida. Lanza el pan sobre la mesa.','La silla es para sentarse. Apunta a la mesa.',[m(7,0,'bread','touch','bread'),m(21,1.6,'table','toss','meal'),bad(21,-1.6,'chair')]],
  ['puerta','Abre la puerta de la esclusa para bajar el agua.','La ventana no vacía el canal. Baja el pestillo de la puerta.',[m(10,-1.6,'sluice','press','drain'),bad(10,1.6,'window'),m(20,0,'arch','door','pass')]],
  ['cesta','Zambúllete hasta la cesta y llévala al muelle.','Sumérgete con ↓ y toca para salir a la superficie.',[m(11,1,'basket','dive','basket'),m(21,-1,'dock','surface','dry')]],

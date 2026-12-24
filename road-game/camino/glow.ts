@@ -56,7 +56,7 @@ export function glowAct(...args:Parameters<typeof scene>){
   rainWarn=weather>=1.52&&weather<4.52
   rain=weather>=4.52&&weather<7.76
   const cycle=Math.floor(s.a/10)
-  if(rainWarn&&cycle!==rainCue){rainCue=cycle;emit('callout','¡Llueve!')}
+  if(rainWarn&&cycle!==rainCue){rainCue=cycle;emit('callout','¡Ya llueve!')}
   waterHeight=clamp(waterHeight+(rain?1.3:-.69)*dt,0,.38)
   leafPhase+=dt*(rain?3.18:1.66)
  }
@@ -71,7 +71,7 @@ export function glowAct(...args:Parameters<typeof scene>){
  function checkFish(finishing=false){
   const f=fishBody()
   const cycle=Math.floor(s.a/3.47)
-  if(f.warning&&fishCue!==cycle){fishCue=cycle;emit('callout','¡Pez!');emit('splash')}
+  if(f.warning&&fishCue!==cycle){fishCue=cycle;emit('callout','¡Un pez!');emit('splash')}
   if(f.active&&near(f.x,finishing?.48:.42)&&Math.abs(s.y+.37-f.y)<.59&&s.inv<=0){
    fishHits++
    if(finishing){lampHits++;charge=Math.max(0,charge-.84);light=clamp(light-.84,1,9.3)}

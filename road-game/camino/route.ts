@@ -162,7 +162,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    case 'halt':s.quiet=4;break;
    case 'cart':s.cart=true;break;
    case 'gift':case 'mail':case 'linen':case 'jug':case 'dirty':case 'boards':case 'branch':case 'card':s.carry=b.after;break;
-   case 'map':case 'dress':case 'child':case 'broom':case 'bandage':case 'honey':case 'film':case 'arrowKey':s.carry=b.after;break;
+   case 'map':case 'dress':case 'child':case 'girl':case 'broom':case 'bandage':case 'honey':case 'film':case 'arrowKey':s.carry=b.after;break;
    case 'dash':s.sprint=2.5;break;
    case 'cape':s.cloak=2.9;s.v=5;break;
    case 'glide':s.v=1.5;break;

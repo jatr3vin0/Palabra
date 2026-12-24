@@ -1,6 +1,6 @@
 import {dawn,lightRoad} from './horizon.ts'
 import {caption,ink,signFilter,signTop,world} from './art.ts'
-import {robe} from './costume.ts'
+import {robe,rearHero,dress} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
 const rooftop = { start: 33, end: 38, halfWidth: 1.05, height: 3.6 }
@@ -396,7 +396,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   at(a*(1+s.tx),base-s.y*u,u*.014,()=>draw('runner',s.t));return
  }
  dawn(c,w,h,h*.22,s.z,river)
- if(world('road',c,w,h,g,true,ink(c)))return
+ if(world('road',c,w,h,g,true,{...ink(c),hero:dress.paint?(x:number,y:number,k:number,t:number,wet:boolean)=>rearHero(c,s,x,y,k,t,wet):null}))return
  const horizon=h*.16
  oval(.73*w,horizon*.8,u*.68,u*.68,'#ffdda0')
  for(let i=0;i<16;i++){

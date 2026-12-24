@@ -25,7 +25,7 @@ export const twins:SidePath={id:7,name:'El Cuarto de Pasión y Paciencia',start:
  ['la manzana','Come la manzana que te hace pequeño y pasa bajo las ramas.','El dulce da fuerza. Busca la manzana.',[[8,0,'apple','tiny'],[14,0,'candy','wrong'],[22,0,'branch','crawl']]],
  ['café','Lleva café a la sala roja. Tira de la palanca y alcanza la mesa antes del cierre.','Si se cierra el tabique, tira de la palanca otra vez.',[[34,0,'coffee','take'],[43,0,'portal','swap',1],[51,0,'lever','timed'],[69,2,'table','rush']]],
  ['regalo','Saca dos estrellas del regalo y libera los globos.','La caja de madera está vacía. Busca el lazo.',[[80,0,'gift','take'],[74,0,'crate','wrong'],[93,2,'balloon','rescue'],[106,2,'balloon','rescue']]],
- ['hermana','Ayuda a tu hermana a pasar al lado tranquilo y espérala.','Vuelve a buscar a tu hermana.',[[114,0,'child','take'],[104,0,'portal','swap',0],[88,2,'chair','wait',.8]]],
+ ['hermana','Ayuda a tu hermana a pasar al lado tranquilo y espérala.','Vuelve a buscar a tu hermana.',[[114,0,'girl','take'],[104,0,'portal','swap',0],[88,2,'chair','wait',.8]]],
  ['bueno','Haz algo bueno. Busca una venda y cura al caminante.','El paño está sucio. Recoge la venda.',[[75,0,'bandage','take'],[82,0,'linen','wrong'],[102,2,'injured','serve']]]],[[61,4,'shard']],[[53,71,4,6]]),
  chambers('Las dos sillas',[
  ['tierra','Abre un surco en la tierra. Planta la semilla y salta sobre el brote.','Las piedras no dejan crecer raíces.',[[7,0,'seed','take'],[14,0,'rock','wrong'],[25,0,'soil','plant'],[36,2,'sprout','bounce']]],

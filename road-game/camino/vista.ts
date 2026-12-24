@@ -1,6 +1,6 @@
 import {dawn,lightRoad} from './horizon.ts'
 import {response} from './effects.ts'
-import {robe} from './costume.ts';
+import {robe,rearHero,dress} from './costume.ts';
 import {caption,ink,world,objectiveScale} from './art.ts';
 import {length,run,clamp,boatAt,logSink,afloat,ferry} from './route.ts';
 export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:number,H:number){
@@ -26,7 +26,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  at(W*.33,base-s.y*82*u,u,()=>draw('boy',t));text('Rompe las tres tablas con ↓',W/2,H*.3,22*u);return
  }
  if(s.mine){c.save();c.globalAlpha=clamp((595-z)/20,0,1);box(0,0,W,H*.41,'#191528');c.restore()}
- if(s.level<2&&world('road',c,W,H,g,false,{...ink(c),ferry}))return
+ if(s.level<2&&world('road',c,W,H,g,false,{...ink(c),ferry,hero:dress.paint?(x:number,y:number,k:number,t:number,wet:boolean)=>rearHero(c,s,x,y,k,t,wet):null}))return
  if(s.level>=2){
   c.save();c.beginPath();c.rect(0,0,W,H*.26);c.clip()
   world('backdrop',c,W,H*.34,s.level,z*.2,s.mine||s.maze,false)
@@ -455,7 +455,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(t<s.sampleUntil)place(0,.65,3,1.25,()=>draw(s.sample,t))
  else for(const b of task()[3]){
   const d=s.n*length+b.z-z;
-  if((!current||b.z<current.z)&&(!['house','castle','gate','city','linen','wave','neighbor','tree','bridge','redDye','blueDye'].includes(b.art)||d< -1.8))continue
+  if((!current||b.z<current.z)&&(!['house','castle','gate','city','linen','wave','woman','neighbor','tree','bridge','redDye','blueDye'].includes(b.art)||d< -1.8))continue
   const active=b.z===current?.z&&b===current;
   place(b.x,0,d,1,()=>{
    if(!maze&&d<-.2&&Math.abs(b.x-s.x)<1)c.globalAlpha*=clamp((d+1.8)/3,.08,.75)

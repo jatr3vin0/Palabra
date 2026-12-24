@@ -182,7 +182,7 @@ export const journeyGuide=[
  [
   "plato",
   "El ascenso de la sopa",
-  "Protege la sopa hasta la cima y acierta en el carro en movimiento."
+  "Lleva la sopa hasta arriba y ponla en el carro."
  ],
  [
   "el violín",
@@ -212,7 +212,7 @@ export const journeyGuide=[
  [
   "llueve",
   "El estanque de la lluvia",
-  "Nada contra la corriente y recoge tres gotas sin perder el aire."
+  "Nada con fuerza y toma tres gotas. Cuida tu aire."
  ],
  [
   "limpio",
@@ -282,7 +282,7 @@ export const journeyGuide=[
  [
   "lanza",
   "El desfile de la feria",
-  "Recupera la bolsa y acierta en el aro pese al empuje de la gente."
+  "Toma la bolsa y lánzala al aro. La gente te empuja."
  ],
  [
   "honesto",
@@ -322,7 +322,7 @@ export const journeyGuide=[
  [
   "el empleo",
   "El último cordero",
-  "Guía al rebaño, ahuyenta al lobo y vuelve por el cordero."
+  "Guía a las ovejas, espanta al lobo y vuelve por el cordero."
  ],
  [
   "la eternidad",

@@ -3,7 +3,7 @@ export const hillCross=scenePath(12,'La Cruz','El Camino del Muro de la Salvaci�
 La primera pendiente|136
 2:15:2 15:27:4 24:42:6 43:56:4 58:76:2 79:101:3.6 104:123:2 125:136:4
 20:0:chain:6 42:6:chest 85:0:crate 102:0:crate
-niña|Imita los dos saltos de la niña y sube con ella a la terraza.|Salta junto a la niña y sube los peldaños.|8:2:child:echo 19:4:flag:land
+niña|Imita los dos saltos de la niña y sube con ella a la terraza.|Salta junto a la niña y sube los peldaños.|8:2:girl:echo 19:4:flag:land
 aquí|«Aquí», dice el guía. Salta hasta su señal y toca la campana.|Busca la mano que te llama.|31:6:wave 36:0:sign:wrong 49:4:bell:bounce
 como|Di «como pan» y salta sobre las cajas después de comer.|La jarra es para beber.|62:2:bread:power 68:2:jug:wrong 74:2:crate:smash 86:3.6:crate:smash
 obedece|Obedece al guía. Detente ante el rojo y avanza en verde.|Espera la luz verde.|95:3.6:guard:wait:.6 109:2:signal:traffic

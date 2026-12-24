@@ -5,7 +5,7 @@ jugar|Vamos a jugar. Salta sobre el resorte y vuela sobre el agua hasta la pelot
 salió|El niño salió de casa. Entra por su puerta y salta a la estrella que dejó.|Busca la casa pequeña.|9:1.5:house:door 9:-1.5:castle:miss 20:0:star:jump:torch
 bajó|La luz bajó al río. Salta de la piedra al islote bajo.|Empieza por la piedra iluminada.|9:-1.5:stone:jump 9:1.5:stump:miss 17:0:island:jump 24:1:lamp
 escuchó|¿Qué escuchó el guardia? Salta para tocar la campana sobre tu cabeza.|La señal no es el tambor.|10:1.5:bell:jump:ring:1.4 10:-1.5:drum:miss 21:0:guard
-medicina|Busca la medicina en el frasco y mantén Acción para curar a la niña.|El aceite no sirve de medicina.|8:-1.6:medicine:press:bandage 8:1.6:oil:miss 19:1.3:injured:heal:torch
+medicina|Busca la medicina en el frasco y mantén Acción para curar a la niña.|El aceite no sirve de medicina.|8:-1.6:medicine:press:bandage 8:1.6:oil:miss 19:1.3:hurtGirl:heal:torch
 deporte|Practica el deporte de salto largo. Usa el resorte para pasar la poza.|Empieza en el banderín.|7:1.4:flag 14:0:spring:jump:bounce 22:-1.5:pool
 puerto|Entra por la caseta del puerto y salta hacia la estrella del muelle.|La escuela queda lejos del agua.|8:-1.5:house:door 8:1.5:school:miss 15:0:dock 23:1.4:star:jump:torch
 isla|Cruza por las piedras hasta la isla de la palmera.|No saltes al tronco.|8:1.6:stone:jump 8:-1.6:log:miss 15:.4:rock:jump 23:-1.5:palm

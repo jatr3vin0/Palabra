@@ -21,7 +21,7 @@ dirigir|Para dirigir la balsa mira al este. Sube por la cuerda al puesto del gu�
 Las cajas flotantes|146
 3:29:3 23:61:6 47:93:3 76:96:6 117:141:4
 13:0:crate 49:0:crate 65:3:stairs 88:0:crate 130:4:mana
-la limosna|Entrega la limosna de pan a la niña y al anciano del huerto.|Busca pan en la cesta.|8:3:bread:take 16:3:child:serve 28:6:neighbor:serve
+la limosna|Entrega la limosna de pan a la niña y al anciano del huerto.|Busca pan en la cesta.|8:3:bread:take 16:3:girl:serve 28:6:neighbor:serve
 congregarse|Para congregarse en el huerto espera al niño y corre al botón de reunión.|Corre en cuanto se reúna la gente.|35:6:child:wait:.7 51:6:pad:dash:4 59:6:bell
 el ministerio|Lleva la medicina del ministerio a la clínica sobre el embarcadero.|Evita la botella de vino.|65:3:medicine:take 73:3:bottle:wrong 87:6:hospital:serve
 el mundo|El mundo está en el mapa. Llama a la balsa y llévalo al otro lado.|Embarca después de tocar la campana.|92:3:map:take 95:0:bell 100:0:raft:ferry:121 127:4:table:serve

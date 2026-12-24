@@ -20,7 +20,7 @@ me peino|Me peino con el peine y me pongo el casco antes de pasar las chispas.|P
 enfermo|Lleva pan al enfermo y comparte el resto con su vecino.|Elige pan blando.|7:-1.4:bread:press:bread 7:1.5:apple:miss 13:0:injured:deliver 19:1.4:neighbor:deliver:aid
 dolor|Alivia el dolor de los niños. Activa las estrellas de rescate en ambos lados.|Libera a los dos.|8:1.6:balloon:press:free 18:-1.6:balloon:press:free
 le duele|Le duele el brazo. Lleva la venda por las losas hasta la clínica.|No uses una cuerda.|7:1.4:bandage:press:bandage 7:-1.5:chain:miss 13:0:stone:jump 19:-1.4:hospital:deliver:aid
-prima|Tu prima sujeta la palanca. Corre a la placa antes de que se cierre.|Elige la placa del sol.|8:1.4:child:press:dash 18:0:sunGate:dash 18:-1.6:moonGate:miss
+prima|Tu prima sujeta la palanca. Corre a la placa antes de que se cierre.|Elige la placa del sol.|8:1.4:girl:press:dash 18:0:sunGate:dash 18:-1.6:moonGate:miss
 vecina|La vecina quiere cruzar. Imita sus saltos sobre los dos arroyos.|Salta antes de llegar al agua.|8:-1.4:mother 15:0:pool:jump 23:1.6:pool:jump
 sus|Recoge sus mantas y lánzalas al carro que espera junto a la cresta.|Son las mantas blancas.|8:1.6:linen:press:linen 8:-1.6:shirt:miss 21:0:wagon:toss:coins
 orgulloso|El corredor orgulloso te reta. Salta la carga y cruza la meta antes que él.|Mantén el ritmo hasta la bandera.|8:-1.6:guard:touch:pursuit 15:0:stack:jump 23:1.5:flag:touch:free

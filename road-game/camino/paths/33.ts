@@ -14,7 +14,7 @@ La niebla baja|106
 16:0:grave 31:0:lanternWay:82 82:0:lanternWay:31 61:9:shard 95:0:grave
 arrepentirse|Tras arrepentirse el viajero necesita ayuda. Mantén Acción para curarlo y abre el atajo con la luz.|Usa la venda primero.|9:3:bandage:take 20:3:injured:pull:1.2 30:0:lamp:timed
 la ley|Recoge el texto de la ley al otro lado de la niebla y séllalo en la galería.|Busca el pergamino de la torre.|85:0:paper:take 96:6:stamp:stamp 81:6:book:serve
-la humildad|Practica la humildad compartiendo pan con el mendigo y su hija.|Todos reciben la misma ración.|69:3:bread:take 54:6:neighbor:serve 36:6:child:serve
+la humildad|Practica la humildad compartiendo pan con el mendigo y su hija.|Todos reciben la misma ración.|69:3:bread:take 54:6:neighbor:serve 36:6:girl:serve
 el perdón|Concede el perdón a ambos cautivos. Lanza dos estrellas sobre sus marcas.|Toca las dos marcas de rescate.|21:3:star:rescue 41:3:star:rescue 57:0:lock:free
 la pobreza|Combate la pobreza. Lleva una cesta de comida al hospital de la colina.|Añade el pan antes de llegar.|67:3:basket:take 79:3:bread:take 97:6:hospital:serve
 
@@ -42,6 +42,6 @@ El hito|148
 el anhelo|Sigue el anhelo de llegar a la cima. Toma la luz y cruza los espinos.|Elige el farol encendido.|8:3:lamp:protect 14:3:darkLamp:wrong 28:6:thorn:guard
 si bien|Si bien hay niebla, la luciérnaga puede guiarte. Llévala al farol alto.|La mariposa se pierde entre la niebla.|37:6:firefly:take 44:6:butterfly:wrong 58:6:lamp:light
 así pues|El camino está abierto. Así pues sella el aviso y déjalo en el buzón.|Falta el sello del archivo.|66:3:paper:take 79:3:stamp:stamp 91:6:slot:serve
-la providencia|Lleva el agua de la providencia al hospital y comparte el resto con la niña.|La jarra debe estar llena.|98:6:jug:take 105:3:well:fill 112:3:hospital:serve 118:3:child:serve
+la providencia|Lleva el agua de la providencia al hospital y comparte el resto con la niña.|La jarra debe estar llena.|98:6:jug:take 105:3:well:fill 112:3:hospital:serve 118:3:girl:serve
 la esencia|Extrae la esencia de la flor y pásasela al ave que cruza el mirador.|Entrega el frasco después del salto.|125:3:flower:pull 132:3:bottle:take 142:5:dove:bird
 `)

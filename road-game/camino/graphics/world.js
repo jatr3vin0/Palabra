@@ -268,7 +268,7 @@ function build(){
   else{
    const goal=g.goal()
    for(const p of g.pickups)if(!p.taken)items.push({x:lane(p),d:p.z-z,y:p.h,k:p.art,art:p.art==='buoyShard'?'shard':p.art})
-   const permanent=['house','castle','gate','city','wave','neighbor','linen','redDye','blueDye','bridge','tree','well','fire','tower','duck','pool','nest','king','guard','flag','fountain','door','apprentice','lock']
+   const permanent=['house','castle','gate','city','wave','woman','neighbor','linen','redDye','blueDye','bridge','tree','well','fire','tower','duck','pool','nest','king','guard','flag','fountain','door','apprentice','lock']
    for(let n=s.n;n<=s.n;n++)for(const b of g.courseWords[n]?.[3]||[]){
     if(s.level===0&&s.n===0&&n===1)continue
     const d=n*28+b.z-z
@@ -334,15 +334,19 @@ function build(){
     ball(dye,x,.415,a+.7,.45,.49,.09)
     for(let i=-1;i<=1;i++)ball(dye,x+.37*i,.94+.1*Math.sin(t*5+i*3),a,.17,.22,.17)
     if(o.target)sheets.push({...o,top:1.32})
-   }else if(!act&&(k==='wave'||k==='neighbor')){
+   }else if(!act&&(k==='wave'||k==='woman'||k==='neighbor')){
     // Stand beside the middle jump mark so the player's head cannot hide the wave.
-    const x=o.x-(k==='wave'?.78:0)
+    const x=o.x-(k==='neighbor'?0:.78),lady=k==='woman'
     const lift=Math.sin(t*6)*.16
     for(const i of [-1,1]){
      soft(0x65352b,x+.17*i,.22,a,.2,.44,.2)
      soft(0x432432,x+.17*i,.08,a+.08,.27,.16,.38)
     }
-    mesh('h',0x008375,x,.71,a,.86,.79,.72)
+    if(lady){ // long hair and a wide dress: "amiga" must not look like a man
+     mesh('h',0xb8406b,x,.6,a,1.08,.98,.86)
+     ball(0x48212a,x,1.2,a-.2,.98,1.12,.62)
+     for(const i of [-1,1]){ball(0x5a2b35,x+i*.41,1.12,a+.05,.27,.78,.4);ball(0xffbb39,x+i*.42,1.4,a+.16,.13,.13,.13)}
+    }else mesh('h',0x008375,x,.71,a,.86,.79,.72)
     mesh('c',0xffbb39,x,.68,a,.74,.09,.72)
     ball(0x48212a,x,1.44,a-.07,.99,1.06,.88)
     ball(0xffb375,x,1.4,a+.13,.84,.84,.76)
@@ -582,8 +586,11 @@ function build(){
    for(let i=-2;i<=2;i++)mesh('c',i%2?0xbc6e36:0xa1512f,s.x+i*.29,.16+s.y+(act?s.liftY+s.lean*i*.29:0),0,.31,1.92,.31,1.571)
    for(const i of [-1,1])box(0xe7aa61,s.x,.29+s.y+(act?s.liftY:0),.62*i,1.61,.13,.13,0,0,act?s.lean:0)
   }
-  pilgrim(s.x,s.y+(act&&wet?s.liftY:0)+(wet?.35:.025),0,t,wet,s)
-  if(wash&&s.dye||!act&&s.carry==='paint'){
+  // The app's own hero is painted over the finished scene (see below); otherwise the built figure stands here.
+  const feet=s.y+(act&&wet?s.liftY:0)+(wet?.35:.025),painted=!!tools.hero
+  if(!painted)pilgrim(s.x,feet,0,t,wet,s)
+  else if(s.spin>0)mesh('gold',0xfff090,s.x,feet+.78,0,1.55,.034,1.55,.21)
+  if(!painted&&(wash&&s.dye||!act&&s.carry==='paint')){
    soft(0xff0033,s.x,s.y+(s.slide>0?.51:.88),.476,.48,s.slide>0?.22:.4,.075)
   }
   finish(c,w,h)
@@ -598,6 +605,10 @@ function build(){
    c.restore()
   }
   flush(c)
+  if(painted){
+   const [hx,hy]=project(s.x,feet,0),unit=project(s.x+1,feet,0)[0]-hx
+   tools.hero(hx,hy,unit,t,wet)
+  }
   if(!act&&!s.level&&s.fx>0&&s.effect==='ring'){
    const [cx,cy]=project(-1.5,1.52,z-660)
    c.save();c.strokeStyle='#ffed8c';c.lineWidth=3;c.globalAlpha=s.fx/1.5

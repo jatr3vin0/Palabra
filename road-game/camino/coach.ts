@@ -1,4 +1,5 @@
 import {journeyGuide} from './stages.ts'
+import {coachFixed} from './coach-lines.ts'
 // THE COACH: what to do now, as one short sentence that is always SPOKEN, and the button that does it.
 // Rule of the house: nothing is written on the screen that the player cannot hear. Many players cannot read Spanish yet.
 // The levels keep their own notes ("Hierro · Salta y pulsa Slam."); this file turns them into clean spoken Spanish.
@@ -33,7 +34,7 @@ export const chapters:Record<number,{es:string,art:string[]}>={
 /** Doors inside a level: why the picture changes. */
 export const passages:Record<string,[string,string]>={cellar:['Se abrió el suelo.',''],mirror:['Entras en el mundo del espejo.','Sales del mundo del espejo.'],tunnel:['Bajas por el pozo.','Sales del pozo.']}
 export const coachTalk={won:'¡Lo lograste! Sigue el camino.',secret:'Una sala secreta.',again:'Vuelve a intentarlo.',portal:'Un portal de luz. Escucha la palabra y entra por su puerta.'}
-export const chapter=(id:number)=>chapters[id]??{es:journeyGuide[id][1]+'. '+journeyGuide[id][2],art:['⭐']}
+export const chapter=(id:number)=>{const es=journeyGuide[id][1]+'. '+journeyGuide[id][2];return chapters[id]??{es:coachFixed[es]??es,art:['⭐']}}
 
 const coachGrips:[RegExp,string][]=[
  [/lanza|al blanco/i,'🎯'],[/agua|cubo|apaga|riega/i,'💧'],[/gira|caja verde/i,'🌀'],[/deslíza|agách/i,'⏬'],[/hierro|losa|rompe/i,'💥'],[/enciende|luz/i,'💡'],[/llave|abre|arco/i,'🔑'],[/empuja/i,'💪'],[/cava/i,'⛏️'],[/cura|venda/i,'🩹'],
@@ -57,7 +58,7 @@ export function cue(raw:string,word=''):Cue{
  if(/dardo|Salta o usa el escudo/i.test(text))text='Salta los dardos'
  const now=/^¡Ahora! Pulsa Acción sobre (\S+)$/.exec(text)
  if(now){press.push('down');text='¡Ahora! Rompe el sello de '+now[1]}
- const es=coachSaid[word+'|'+text]??coachSaid[text]??(text&&!/[.!?]$/.test(text)?text+'.':text)
+ const plain=coachSaid[word+'|'+text]??coachSaid[text]??(text&&!/[.!?]$/.test(text)?text+'.':text),es=coachFixed[plain]??plain
  const all=raw+' '+es
  if(/a la izquierda\.$/.test(es)&&!press.length)press.push('left')
  if(/^(Moneda|Empuja).* a la derecha\.$/.test(es)&&!press.length)press.push('right')

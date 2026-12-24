@@ -32,7 +32,7 @@ La galería del agua|144
 15:0:jet 44:0:jet 65:3:fountain 68:7:shard 97:0:jet 130:0:jet
 la túnica|Ponte la túnica blanca y cruza el chorro de la fuente.|No te pongas el pantalón.|8:0:robe:protect 12:4:pants:wrong 21:0:water:guard
 el presente|Entrega el presente. Detente en rojo y cruza al encenderse el verde.|El paquete tiene lazo.|32:4:gift:take 43:6:signal:traffic 56:6:mother:serve
-la tristeza|Alivia la tristeza de la niña. Lleva flores al hospital y salúdala.|No lleves espinas.|62:3:flower:take 73:3:thorn:wrong 85:4:hospital:serve 92:4:child:bow
+la tristeza|Alivia la tristeza de la niña. Lleva flores al hospital y salúdala.|No lleves espinas.|62:3:flower:take 73:3:thorn:wrong 85:4:hospital:serve 92:4:girl:bow
 la paciencia|Practica la paciencia. Descansa bajo la palmera hasta el último rayo de sol.|Espera sin moverte.|101:4:palm:wait:2 115:3:sunset:walk
 dulce|Come el dulce de miel y rompe la caja de caramelos.|El limón es ácido.|124:3:candy:power 130:3:lemon:wrong 139:3:crate:smash
 

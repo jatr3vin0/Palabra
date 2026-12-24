@@ -2,6 +2,8 @@ declare const CaminoWorld:{draw:(kind:string,...args:any[])=>boolean}
 export function world(kind:string,...args:any[]){
  return typeof CaminoWorld!=='undefined'&&CaminoWorld.draw(kind,...args)
 }
+/** The app's painted hero, set by costume.ts: also used where a scene draws the player as a small figure (mirrors, maps, the maze). */
+export const avatar:{paint:null|((c:CanvasRenderingContext2D,t:number)=>boolean)}={paint:null}
 // Signs inside the scenes. In the app every sign is either a picture with numbers or a word that can be heard (coach.ts, sign).
 export let signFilter:null|((s:string)=>string)=null
 export function setSigns(f:null|((s:string)=>string)){signFilter=f}
@@ -16,7 +18,7 @@ export function skyLight(c:CanvasRenderingContext2D,x:number,y:number,W:number,H
 export const caption=(s:string)=>signFilter?signFilter(s):s
 // Keep small interactables readable in a shallow landscape viewport.
 export function objectiveScale(k:string,n:number){
- if(['coin','chain','arrowKey','squareKey','key','seed','star','bread','leaves','dust','apple','child','berry','ring','note','lever','plant','bat','stool','violin','stamp','butterfly','pad','carrot'].includes(k))return Math.max(.56,n*1.34)
+ if(['coin','chain','arrowKey','squareKey','key','seed','star','bread','leaves','dust','apple','child','girl','hurtGirl','berry','ring','note','lever','plant','bat','stool','violin','stamp','butterfly','pad','carrot'].includes(k))return Math.max(.56,n*1.34)
  if(['gate','castle','tower','lock','house','arch','door','linen','redLine','tree','pine'].includes(k))return n
  return Math.max(.35,n)
 }
@@ -80,8 +82,27 @@ export function ink(c:CanvasRenderingContext2D){
   if(kind==='king')at(0,-93,.7,()=>draw('crown',t))
  }
  }
+ /** Women and girls: the word and the figure must say the same (niña, hija, amiga, maestra, abuela...). Same body and size as person(). */
+ function lady(kind:string,t:number){
+ const old=kind==='grandma',girl=kind==='girl'||kind==='hurtGirl',hurt=kind==='hurtGirl',hair=old?'#cfc8cb':girl?'#6b3a2a':'#4a2530',shade=old?'#a9a1a8':girl?'#4d271f':'#331822',robe=old?'#5f6f9c':girl?'#d94f6b':'#883958',sway=Math.sin(t*3)*2;
+ if(girl)for(const d of [-1,1])for(let i=0;i<4;i++)oval(d*(23+i*2)+sway*i*.3,-76+i*11,8-i*.8,8,i===3?gold:i%2?shade:hair);
+ else if(!old){oval(0,-70,26,30,shade);oval(-17,-52,9,19,hair);oval(17,-52,9,19,hair)}
+ for(const d of [-1,1]){line(pale,9,d*8,-20,d*8,-7);oval(d*9,-5,8,5,wood)}
+ line(old?robe:pale,8,-15,-57,-25,-38);oval(-25,-37,5,6,pale);
+ if(!hurt){line(old?robe:pale,8,16,-57,31,-70,30+Math.sin(t*10)*6,-88);oval(30+Math.sin(t*10)*6,-90,6,7,pale)}
+ else line(pale,8,15,-57,24,-38);
+ poly(robe,-14,-65,14,-65,18,-44,31,-13,-31,-13,-18,-44);line(girl?'#ffd0d8':gold,5,-17,-44,17,-44);line(girl?'#ffd0d8':gold,3,-29,-15,29,-15);
+ oval(0,-79,21,22,pale);
+ oval(-9,-92,16,12,hair);oval(10,-93,15,11,hair);oval(0,-97,21,11,hair);oval(-20,-83,5,11,hair);oval(20,-83,5,11,hair);
+ if(old)oval(0,-111,11,10,hair);if(girl)for(const d of [-1,1])oval(d*21,-83,5,5,gold);
+ for(const d of [-1,1]){oval(d*8,-78,2.8,4,dark);line(dark,1.6,d*10,-81,d*13,-83);oval(d*13,-71,3.6,2.4,'#ee9080')}
+ if(old)for(const d of [-1,1]){c.beginPath();c.arc(d*8,-78,6.4,0,7);c.strokeStyle='#8a6a3c';c.lineWidth=1.7;c.stroke()}
+ line('#b0473f',2.2,-5,-68,0,hurt?-69:-66,5,-68);
+ if(hurt){line(cream,9,-20,-60,16,-32);box(-21,-97,42,9,cream);oval(0,-93,4,3,red)}
+ }
  let depth=0
  function draw(k:string,t=0){
+  if((k==='runner'||k==='boy')&&avatar.paint?.(c,t))return
   if(!depth&&world('model',c,k,t))return
   depth++
   try{illustrate(k,t)}finally{depth--}
@@ -245,7 +266,8 @@ export function ink(c:CanvasRenderingContext2D){
  case 'web':for(let j=0;j<8;j++){let a=j*Math.PI/4;line(cream,3,0,-34,56*Math.sin(a),-34+43*Math.cos(a))}for(let i=1;i<4;i++){c.beginPath();c.ellipse(0,-34,13*i,10*i,0,0,7);c.stroke()}break;
  case 'tunnel':box(-78,-136,156,75,teal,16);for(let i=-2;i<=2;i++)oval(i*29,-126,26,25,leaf);break;
  case 'child':at(0,0,.68,()=>draw('wave',t));break;
- case 'mother':draw('neighbor',t);poly('#883958',-18,-64,16,-64,31,-10,-31,-10);line(gold,6,-16,-51,17,-51);break;
+ case 'girl':case 'hurtGirl':at(0,0,.74,()=>lady(k,t));break;
+ case 'mother':case 'woman':case 'grandma':lady(k,t);break;
  case 'broom':line(wood,8,0,-21,26,-105);poly(gold,-12,-42,18,-38,21,0,-39,-7);line(red,6,-18,-33,17,-28);break;
  case 'dust':for(let i=0;i<16;i++)oval(Math.cos(i*7+t)*39,-40+33*Math.sin(3*i+t),18,14,'#ae8463b5');break;
  case 'bandage':box(-35,-50,60,48,cream,12);oval(24,-26,19,25,'#efbc86');oval(24,-26,9,13,wood);box(-16,-48,11,44,red);break;
