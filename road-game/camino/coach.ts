@@ -37,9 +37,12 @@ export const coachTalk={won:'¡Lo lograste! Sigue el camino.',secret:'Una sala s
 export const chapter=(id:number)=>{const es=journeyGuide[id][1]+'. '+journeyGuide[id][2];return chapters[id]??{es:coachFixed[es]??es,art:['⭐']}}
 
 const coachGrips:[RegExp,string][]=[
+ [/dale la mano|mucho gusto/i,'🤝'],[/inclín|reverencia|arrodíll|saluda al rey|de usted/i,'🙇'],
  [/lanza|al blanco/i,'🎯'],[/agua|cubo|apaga|riega/i,'💧'],[/gira|caja verde/i,'🌀'],[/deslíza|agách/i,'⏬'],[/hierro|losa|rompe/i,'💥'],[/enciende|luz/i,'💡'],[/llave|abre|arco/i,'🔑'],[/empuja/i,'💪'],[/cava/i,'⛏️'],[/cura|venda/i,'🩹'],
- [/di |saluda|adiós|reta/i,'👋'],[/compra|vende|elige/i,'🪙'],[/monta/i,'🐴'],[/palanca|tira/i,'🕹️'],[/pan\b/i,'🍞']
+ [/\bdi\b|saluda|despíd|adiós|reta|\bllamar? al? /i,'👋'],[/compra|vende|elige/i,'🪙'],[/monta/i,'🐴'],[/palanca|tira/i,'🕹️'],[/pan\b/i,'🍞']
 ]
+/** Words that are said with a wave: the button shows it also where one has to choose (it says nothing about which one is right). */
+const coachGreets=/^(hola|adiós|buen[oa]s .+|hasta .+|bienvenid[oa]s?)$/i
 export function gripFor(line:string){return coachGrips.find(([r])=>r.test(line))?.[1]??'✋'}
 
 const coachAim:Record<string,Press|''>={'← Izquierda':'left','Derecha →':'right','Aquí':'','Recto':'','Sube':'','Baja':'','Izquierda':'left','Derecha':'right','Centro':'','Acción':'down','Mantén Acción':'hold','3 monedas':'','Espera':''}
@@ -53,7 +56,7 @@ export function cue(raw:string,word=''):Cue{
  if(choice){
   if(/Salta/.test(text))press.push('up')
   if(/Acción/.test(text)&&!press.includes('down'))press.push('down')
-  return {es:'',press,grip:'✋'}
+  return {es:'',press,grip:coachGreets.test(word)?'👋':'✋'}
  }
  if(/dardo|Salta o usa el escudo/i.test(text))text='Salta los dardos'
  const now=/^¡Ahora! Pulsa Acción sobre (\S+)$/.exec(text)

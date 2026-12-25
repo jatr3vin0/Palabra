@@ -11,11 +11,15 @@ export function outfitMenu(id:number){
  menu.onchange=()=>{visualTier=+menu.value};
  loadPilgrim(JSON.parse(document.getElementById('sheets')!.textContent!)).then(()=>{dressed=true}).catch(()=>{menu.hidden=true})
 }
+/** One drawing of the hero. `wave`: seconds since the arm went up (the open hand swings). */
+export type Pose={view:'side'|'act'|'rear'|'front',f:number,wave?:number}
 /** The app's own painted hero (all six armor pieces, boy or girl): when it is there it draws every road's hero. False = still loading. */
-export const dress:{paint:null|((c:CanvasRenderingContext2D,p:{view:'side'|'act'|'rear'|'front',f:number},t:number)=>boolean)}={paint:null}
+export const dress:{paint:null|((c:CanvasRenderingContext2D,p:Pose,t:number)=>boolean)}={paint:null}
 /** Paints it. While the picture is still on its way nothing is drawn: a hero who changes his face is worse than one who appears. After 4 s the drawn hero steps in. */
 let waiting=0
-function paint(c:CanvasRenderingContext2D,p:{view:'side'|'act'|'rear'|'front',f:number},t:number){
+/** Only what is really there: false when the drawing is not loaded (the caller then paints him as he was). */
+const drawn=(c:CanvasRenderingContext2D,p:Pose,t:number)=>{if(!dress.paint)return false;c.save();c.scale(SIZE,SIZE);const ok=dress.paint(c,p,t);c.restore();return ok}
+function paint(c:CanvasRenderingContext2D,p:Pose,t:number){
  if(!dress.paint)return false
  c.save();c.scale(SIZE,SIZE);const ok=dress.paint(c,p,t);c.restore()
  if(ok){waiting=0;return true}
@@ -31,6 +35,7 @@ function paint(c:CanvasRenderingContext2D,p:{view:'side'|'act'|'rear'|'front',f:
 const TURN=[{view:'rear',f:12},{view:'act',f:4},{view:'front',f:0},{view:'act',f:4}] as const,TURNS=20
 let spun=0,spinEnd=0
 function twirl(c:CanvasRenderingContext2D,spin:number,back:boolean,t:number){
+ if(gesture.grip)gesture.shown++
  const a=spin*TURNS/(Math.PI/2)+(back?0:1)+.5,side=((Math.floor(a)%4)+4)%4,lean=Math.cos((a-Math.floor(a)-.5)*Math.PI/2)
  if(Math.abs(t-spinEnd)>.12)spun=t // a new spin: the wind grows from the ground
  spinEnd=t
@@ -72,6 +77,36 @@ export function whirl(c:CanvasRenderingContext2D,t:number,power:number,near:bool
  }
  c.restore()
 }
+/**
+ * THE BUTTON AND THE BODY. Whatever picture is on the Action button, he does it, on every road and in every big challenge, also when nothing is near:
+ * a button that shows a hand waving and a hero who just runs on feels broken (owner, 25 Dec: "I don't see the avatar waving"; on the roads seen from behind no action had a drawing at all).
+ * The host calls gesturing() when Action is pressed (and when a greeting made by jumping comes out right); every painter of the hero goes through gesturePose().
+ */
+/** `pressed` counts the presses, `shown` the pictures in which one was seen (the inspector compares them). */
+export const gesture={grip:'',age:9,side:1,shown:0,pressed:0}
+const GESTURES:Record<string,{long?:number,holds?:boolean,pose:(age:number,back:boolean)=>Pose}>={
+ '👋':{long:1.25,pose:age=>({view:'side',f:15,wave:age})},
+ '🤝':{long:.8,pose:()=>({view:'act',f:5})},'🙇':{long:.8,pose:()=>({view:'act',f:15})},
+ '🩹':{holds:true,pose:()=>({view:'act',f:0})},'⛏️':{pose:age=>({view:'act',f:age%.44<.2?0:1})},'🕹️':{holds:true,pose:()=>({view:'act',f:7})},
+ '💪':{holds:true,pose:()=>({view:'act',f:6})},'💥':{pose:()=>({view:'act',f:6})},'💡':{pose:()=>({view:'act',f:12})},'🐴':{pose:()=>({view:'act',f:3})},
+ '⏬':{holds:true,pose:(_,back)=>back?{view:'rear',f:9}:{view:'side',f:9}},'🌀':{pose:()=>({view:'act',f:4})}
+}
+const REACH={pose:():Pose=>({view:'act',f:5})} // everything else is done with the hand: take, give, open, throw, pour, touch
+const kindOf=(grip:string):typeof GESTURES[string]=>GESTURES[grip]??REACH
+/** `side`: where the other one stands (-1 left, 1 right) when the road is seen from behind. */
+export function gesturing(grip:string,side=0){gesture.grip=grip;gesture.age=0;gesture.pressed++;if(side)gesture.side=side}
+/** Every step. It stays while the button is held, for what one does by holding. */
+export function gestureStep(dt:number,held:boolean){
+ if(!gesture.grip)return
+ const kind=kindOf(gesture.grip)
+ gesture.age=held&&kind.holds?Math.min(gesture.age+dt,.2):gesture.age+dt
+ if(gesture.age>(kind.long??.5))gesture.grip=''
+}
+export const waving=()=>gesture.grip==='👋'
+function gesturePose(back:boolean):Pose|undefined{
+ if(!gesture.grip)return
+ return kindOf(gesture.grip).pose(gesture.age,back)
+}
 const RUNS={side:[0,2,3,6,5,7],rear:[0,6,3,1],front:[0,1,3,4,5,6]}
 /** The pose that tells what the hero is doing right now (cells 16 and up are the action sheet). */
 function action(s:any):number|undefined{
@@ -98,6 +133,8 @@ export function rearHero(c:CanvasRenderingContext2D,s:any,x:number,y:number,k:nu
  const v=c.getTransform();heroSpot.x=v.e;heroSpot.y=v.f;heroSpot.k=Math.abs(v.d);heroSpot.long=Math.hypot(v.c,v.d)
  const up=s.y>.1,f=s.done?15:s.slide>0?9:up?((s.v??0)>4?10:(s.v??0)>-3?11:12):wet?8:RUNS.rear[Math.floor(t*6.6)%4]
  if(s.slide<=0&&s.spin>0&&!s.done){const ok=twirl(c,s.spin,true,t);c.restore();return ok}
+ const said=s.done?undefined:gesturePose(true),own=s.slide>0||s.slam||wet&&s.dive>0 // sliding, diving and falling with all his weight have their own drawings
+ if(said&&own)gesture.shown++;else if(said){c.save();c.scale(gesture.side,1);const ok=drawn(c,said,t);c.restore();if(ok){gesture.shown++;c.restore();return true}}
  const ok=paint(c,{view:'rear',f},t)
  // Dye carried on the back (red or yellow): part of the task, so it must be seen.
  const dye=s.dye>0||s.carry==='paint'?'#d8232f':s.carry==='yellow'?'#ffcf1f':''
@@ -113,6 +150,9 @@ export function robe(c:CanvasRenderingContext2D,s:any,back=false){
  if(dress.paint){
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
   const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
+  const said=s.done||s.delay>.75?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
+  if(gesture.grip&&!free)gesture.shown++ // seen all the same: the game's own drawing shows it
+  if(said&&free){c.save();if(back)c.scale(gesture.side,1);const ok=drawn(c,said,s.clock);c.restore();if(ok){gesture.shown++;return true}}
   const f=pose??(view==='front'||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground?(v<-160?10:v<130?11:12):8)
   if(paint(c,f>=16?{view:'act',f:f-16}:{view,f},s.clock))return true
  }
