@@ -20,6 +20,7 @@ export type PathConfig = {
   stretch: number; seed: number; difficulty: number; beginner?: boolean; fromEs: string; toEs: string; toLandscape: string; isBoss: boolean;
   help: { lives: number; shield: number; revive: number; hints: number; enemySlow: number; coinBonus: number };
   hero: { stage: number; gender: "boy" | "girl"; sprite?: HTMLImageElement | null; /** the app's own hero painter */ paint?: (c: CanvasRenderingContext2D, p: { view: "side" | "act" | "rear" | "front"; f: number; wave?: number }, t: number) => boolean };
+  /** the app's painter of the land, the ground and all things (roadart.ts) */ art?: import("../roadart").RoadPainter;
   /** full frame: the path fills a w x h screen; the page draws hearts, instruction and buttons over it */ view?: { w: number; h: number };
   host: PathHost;
 };

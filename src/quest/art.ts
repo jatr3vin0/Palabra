@@ -32,15 +32,17 @@ export function drawBg(g: CanvasRenderingContext2D, name: string, x: number, y: 
   g.restore(); return true;
 }
 const grounds = new Map<string, CanvasPattern>();
-/** Endless painted ground seen from above (public/hero/bg/ter-<name>.webp), mirrored on all sides so that no seam shows. (ox, oy) moves it with the camera; `squash` < 1 lays it flat towards the back. */
+/** The endless pattern of a painted ground (public/hero/bg/ter-<name>.webp), mirrored on all sides so that no seam shows; 1280 units a repeat. */
+export function groundPattern(g: CanvasRenderingContext2D, name: string): CanvasPattern | null {
+  const have = grounds.get(name); if (have) return have;
+  const im = artPic(`bg/ter-${name}`); if (!im) return null;
+  const n = im.naturalWidth, c = document.createElement("canvas"); c.width = c.height = n * 2; const q = c.getContext("2d")!;
+  for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { q.setTransform(sx, 0, 0, sy, sx < 0 ? n * 2 : 0, sy < 0 ? n * 2 : 0); q.drawImage(im, 0, 0); }
+  const p = g.createPattern(c, "repeat")!; grounds.set(name, p); return p;
+}
+/** The same ground in a box. (ox, oy) moves it with the camera; `squash` < 1 lays it flat towards the back. */
 export function drawGround(g: CanvasRenderingContext2D, name: string, x: number, y: number, w: number, h: number, o: { size?: number; ox?: number; oy?: number; squash?: number } = {}): boolean {
-  let p = grounds.get(name);
-  if (!p) {
-    const im = artPic(`bg/ter-${name}`); if (!im) return false;
-    const n = im.naturalWidth, c = document.createElement("canvas"); c.width = c.height = n * 2; const q = c.getContext("2d")!;
-    for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { q.setTransform(sx, 0, 0, sy, sx < 0 ? n * 2 : 0, sy < 0 ? n * 2 : 0); q.drawImage(im, 0, 0); }
-    p = g.createPattern(c, "repeat")!; grounds.set(name, p);
-  }
+  const p = groundPattern(g, name); if (!p) return false;
   const k = (o.size ?? 520) / 640; p.setTransform(new DOMMatrix([k, 0, 0, k * (o.squash ?? 1), o.ox ?? 0, o.oy ?? 0]));
   g.fillStyle = p; g.fillRect(x, y, w, h); return true;
 }

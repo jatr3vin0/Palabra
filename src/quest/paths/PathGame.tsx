@@ -7,6 +7,7 @@ import { isPic } from "../pictos";
 import { Guards } from "../Guards";
 import { notifyUserGesture, stopSpeaking } from "~/lib/voice";
 import { hush, linkPath, loadPaths, subtitle, type Link } from "./link";
+import { warmRoad } from "../roadart";
 import type { PathRun, PathState } from "./road.gen.mjs";
 
 /** How far a new word's picture leaps out: three small pictures side by side grow less, so none of them leaves the screen. */
@@ -90,7 +91,8 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   useEffect(() => {
     let dead = false, timer = 0, end = 0, link: Link | null = null;
     const slow = window.setTimeout(() => { if (!run.current && !dead) { dead = true; cb.current.onFail(); } }, 25000);
-    loadPaths().then((m) => {
+    // The road's paintings come first (its land, ground and things): a road never starts as a drawing that turns into a painting. A slow line waits 6 seconds at most.
+    Promise.all([loadPaths(), warmRoad(k)]).then(([m]) => {
       if (dead || !cv.current || !root.current || !eng.current) return;
       const l = (link = linkPath(k, m.pathWords(k), () => cb.current.onExit()));
       pics.current = l.pics;

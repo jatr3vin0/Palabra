@@ -673,6 +673,18 @@ objui1|e-plus|a round green badge with a thick white plus sign
 objui1|e-tag|an empty red price tag with a hole and a string
 objui1|e-warn|a yellow warning triangle with a black border and a black exclamation mark
 objui1|e-thinkface|a round yellow face, thinking, one hand at the chin, eyes looking up
+objside1|r-fence|one long low wooden farm fence segment, two rails and three posts, brown planks, straight from the front|big
+objside1|r-hayrack|a wooden hand cart full of golden hay|big
+objside1|r-salt|a tall white salt pillar, rounded and lumpy, soft beige shadows|big
+objside1|r-swamptree|a crooked dark swamp tree with hanging moss and bare branches, thick roots|big
+objside1|r-nighttree|a big old magic forest tree at night, dark blue-green leaves, blue moon light on one side, thick roots|big
+objside1|r-goldtree|a round tree with golden leaves and shining fruit, warm light|big
+objside1|r-vine|a wooden post with a grape vine and three bunches of purple grapes|big
+objside1|r-torchpost|a gray stone post as high as a man with a burning torch on top|big
+objside1|r-booth|a small fair booth with a striped red and white roof, wooden counter with toys, little flags|big
+objside1|r-haystack|a round golden hay stack|big
+objside1|r-willow|a willow tree with long hanging branches in soft blue-green evening light|big
+objside1|r-ladder|a tall straight wooden ladder with seven rungs, brown side rails, seen exactly from the front|big
 ter-roof|ter-roof|rows of red-orange clay roof tiles lying straight side by side, warm sun light
 ter-marble|ter-marble|large polished white and cream marble floor plates with thin golden joints
 ter-brick|ter-brick|old warm brown and gray stone bricks in straight rows
