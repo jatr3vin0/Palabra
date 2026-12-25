@@ -1,5 +1,5 @@
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
-import {caption,ink,world,headroom,status,signFilter} from './art.ts'
+import {caption,ink,world,headroom,status,signFilter,safeTop} from './art.ts'
 import {robe} from './costume.ts'
 import {clamp} from './route.ts'
 export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
@@ -218,6 +218,7 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
    const cx=clamp(a,37,w-37)
    let cy=b-(s.carry&&Math.abs(s.x-x)<.86?2.85:1.4)*u
    while(labels.some(([x,y])=>Math.abs(cx-x)<75&&Math.abs(cy-y)<23))cy-=24
+   if(signFilter)cy=Math.max(cy,safeTop(w,h)+20)
    labels.push([cx,cy])
    if(cy<b-1.4*u) {c.strokeStyle='#fff3c8';c.beginPath();c.moveTo(a,b-u);c.lineTo(cx,cy);c.stroke()}
    if(caption(label)){box(cx-36,cy-15,72,21,'#302743',6);text(label,cx,cy,13)}
@@ -234,7 +235,7 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
   if(!s.gate){put(6,'cracked','horno');box(X(6)-u*.52,base-u*.12,u*1.04,u*.12,'#562417')}
   for(const a of s.fire)put(a,'fire','fuego')
   const next=[10,9,8].find(x=>!s.fire.includes(x))
-  if(s.gate&&s.fire.length&&next!==undefined){if(caption('fuego '+Math.ceil(s.flames)+' s')){box(X(next)-42,base-1.4*u-99,84,21,'#84222d',6);text('fuego '+Math.ceil(s.flames)+' s',X(next),base-1.4*u-84,12)}}
+  if(s.gate&&s.fire.length&&next!==undefined){if(caption('fuego '+Math.ceil(s.flames)+' s')){const fy=Math.max(base-1.4*u-99,signFilter?safeTop(w,h)+6:0);box(X(next)-42,fy,84,21,'#84222d',6);text('fuego '+Math.ceil(s.flames)+' s',X(next),fy+15,12)}}
   put(12,'mud','ceniza')
   put(19.4,'mud','ceniza')
   if(!s.door)put(21,'door','llave')
