@@ -1,11 +1,15 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Dir, Engine, Result, Scene } from "../engine";
 import { STATIONS } from "../stations";
 import { Pic } from "../PicView";
+import { isPic } from "../pictos";
 import { Guards } from "../Guards";
 import { notifyUserGesture, stopSpeaking } from "~/lib/voice";
 import { hush, linkPath, loadPaths, subtitle, type Link } from "./link";
 import type { PathRun, PathState } from "./road.gen.mjs";
+
+/** How far a new word's picture leaps out: three small pictures side by side grow less, so none of them leaves the screen. */
+const grow = (e: string) => isPic(e) ? 2.4 : [2.4, 2.1, 1.5, 1.2][Math.min(3, Math.max(0, [...new Intl.Segmenter("es", { granularity: "grapheme" }).segment(e)].filter((s) => s.segment.trim()).length - 1))];
 
 /** One line, as large as its box allows: it is measured, so no word is ever cut off or pushed out of the bar. */
 function OneLine({ children, max, className = "" }: { children: string; max: number; className?: string }) {
@@ -157,7 +161,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
     <button ref={chipBox} aria-label="Escuchar otra vez" onClick={again} data-coach={`${word}|${line}`}
       className={`pointer-events-auto flex items-center text-left transition-opacity duration-150 active:scale-[.98] ${glass} ${wide ? "h-[46px] min-w-0 flex-1 gap-2 rounded-2xl px-2" : "absolute left-2 right-2 top-[78px] min-h-[58px] gap-2.5 rounded-[22px] px-3 py-1.5"}`}>
       <span className={`flex shrink-0 items-center justify-center rounded-full bg-cyan-400/90 text-[#07204a] ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[42px] w-[42px] text-[20px]"}`}>🔊</span>
-      {word && st.known && pics.current[word] && <span key={word} className={`shrink-0 leading-none ${st.fresh ? "pal-teach" : ""}`}><Pic e={pics.current[word]} px={wide ? 36 : 44} /></span>}
+      {word && st.known && pics.current[word] && <span key={word} className={`shrink-0 leading-none ${st.fresh ? "pal-teach" : ""}`} style={{ "--grow": grow(pics.current[word]) } as CSSProperties}><Pic e={pics.current[word]} px={wide ? 36 : 44} /></span>}
       <span className="min-w-0 flex-1 leading-[1.08]">
         {word && <OneLine className="font-black" max={wd}>{word}</OneLine>}
         {line && (wide ? <OneLine className={`font-bold ${word ? "text-cyan-100" : ""}`} max={word ? lines : 18}>{line}</OneLine>
@@ -168,7 +172,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
 
   return (
     <div ref={root} data-path={k + 1} className="pointer-events-auto absolute inset-0 overflow-hidden bg-[#070a2c]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
-      <style>{`.pal-teach{position:relative;z-index:5;transform-origin:100% 0;animation:pal-teach 2.2s cubic-bezier(.3,1.5,.5,1) both}@keyframes pal-teach{0%{transform:scale(.2) rotate(-14deg);opacity:0}14%{transform:scale(${wide ? 2.5 : 2.7}) rotate(4deg);opacity:1}22%,66%{transform:scale(${wide ? 2.3 : 2.5});filter:drop-shadow(0 0 14px #ffe27a) drop-shadow(0 3px 4px #0008)}100%{transform:none;filter:none}}.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0,inset 0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 5px #fff8,0 0 34px 6px #ffe27aaa,inset 0 0 22px #fff7;filter:brightness(1.35)}}@media (prefers-reduced-motion:reduce){.pal-teach{animation:none}.pal-lit{animation:none;box-shadow:0 0 0 4px #fff}}`}</style>
+      <style>{`.pal-teach{position:relative;z-index:5;transform-origin:100% 0;animation:pal-teach 2.2s cubic-bezier(.3,1.5,.5,1) both}@keyframes pal-teach{0%{transform:scale(.2) rotate(-14deg);opacity:0}14%{transform:scale(calc(var(--grow)*1.08)) rotate(4deg);opacity:1}22%,66%{transform:scale(var(--grow));filter:drop-shadow(0 0 14px #ffe27a) drop-shadow(0 3px 4px #0008)}100%{transform:none;filter:none}}.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0,inset 0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 5px #fff8,0 0 34px 6px #ffe27aaa,inset 0 0 22px #fff7;filter:brightness(1.35)}}@media (prefers-reduced-motion:reduce){.pal-teach{animation:none}.pal-lit{animation:none;box-shadow:0 0 0 4px #fff}}`}</style>
       <canvas ref={cv} className="absolute inset-0 block h-full w-full" style={{ touchAction: "none" }} />
 
       {/* the stretch as a line of light: from one stop to the next, a diamond for every portal */}

@@ -34,9 +34,9 @@ export function Guards({ shield, revive, className = "" }: { shield: number; rev
         </div>
       )}
       {save && createPortal(
-        <div key={save.n} data-save={save.piece} className={`pal-save ${save.piece === "helmet" ? "pal-save-gold" : ""} pointer-events-none fixed inset-0 z-[90] grid place-items-center landscape:place-items-start landscape:justify-items-end`}>
-          {/* sideways it leaps out in the free corner above the buttons: never over the word, never over the hero */}
-          <img alt="" src={src(save.piece)} className="mb-[14%] h-[170px] w-[170px] object-contain landscape:mb-0 landscape:mr-[70px] landscape:mt-[78px] landscape:h-[130px] landscape:w-[130px]" />
+        <div key={save.n} data-save={save.piece} className={`pal-save ${save.piece === "helmet" ? "pal-save-gold" : ""} pointer-events-none fixed inset-0 z-[90] grid items-start justify-items-center landscape:justify-items-end`}>
+          {/* it leaps out in the free sky under the words (sideways in the corner above the buttons): never over the word, the doors or the hero */}
+          <img alt="" src={src(save.piece)} className="mt-[150px] h-[140px] w-[140px] object-contain landscape:mr-[70px] landscape:mt-[78px] landscape:h-[130px] landscape:w-[130px]" />
         </div>, document.body, // over the whole screen, whatever box the bar sits in
       )}
     </>
