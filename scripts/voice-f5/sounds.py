@@ -46,7 +46,8 @@ def cost(e, h):
     if e == "tʃ" and h[:2] in ("tʃ", "dʒ", "ʃ", "tɕ"): return 0 if h.startswith("t") else .3
     if h and h[0] in SAME.get(e, e): return 0 if SAME.get(e, e).index(h[0]) < 2 else .35
     return 1.2 if (e in "aeiou") == (h[:1] in "aeiouɐɑæʌəɛɪɔʊw") else 1.7
-def faults(text, heard):
+def _match(text, heard):
+    """every sound the line asks for, laid next to the sound that was heard for it (None: nothing was)"""
     E, words = expect(text); H = [x for p in heard.split() for x in ([p[0], p[1]] if p in ("aɪ", "eɪ", "oɪ", "aʊ", "eʊ", "oʊ", "ɔɪ") else [p])]
     n, m = len(E), len(H); D = [[0.0] * (m + 1) for _ in range(n + 1)]; B = [[0] * (m + 1) for _ in range(n + 1)]
     for i in range(1, n + 1): D[i][0] = i * .9
@@ -59,7 +60,17 @@ def faults(text, heard):
         if B[i][j] == 0: got[i-1] = H[j-1]; i -= 1; j -= 1
         elif B[i][j] == 1: i -= 1
         else: j -= 1
-    o = []
+    return E, words, got
+def skipped(text, heard):
+    """[(word, sounds missing, sounds asked)]: words of the line that the voice left out. The ear writes sounds, not words, so it can not guess a word that is not there (Whisper can: "hijo de Zebedeo, y Juan" said without the name, 25 Dec)."""
+    E, words, got = _match(text, heard); o = []
+    for w, name in enumerate(words):
+        P = [k for k, e in enumerate(E) if e[2] == w]
+        lost = sum(k not in got or cost(E[k][0], got[k]) > 1 for k in P)
+        if len(P) >= 2 and lost >= .6 * len(P): o.append((name, lost, len(P)))
+    return o
+def faults(text, heard):
+    E, words, got = _match(text, heard); o = []
     for k, (s, letter, w) in enumerate(E):
         h = got.get(k)
         if h is None: continue

@@ -2908,7 +2908,7 @@
 "text": "¡Jugar!",
 "status": "f5",
 "score": 1.0,
-"tries": 3
+"tries": 1
 },
 "narrator/831adadecdab1773317c9b15c029af04313c8746.mp3": {
 "text": "escribe",
@@ -6698,7 +6698,7 @@
 "narrator/d07575e143f87498dd6e85746ecec977cdd08e4d.mp3": {
 "text": "José va … pueblo.",
 "status": "f5",
-"score": 0.96,
+"score": 0.97,
 "tries": 1
 },
 "narrator/d1984f7adf2397ce2d46df92745aa1e83c159635.mp3": {
@@ -6765,7 +6765,7 @@
 "text": "El Baño del Jardín",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 1
 },
 "narrator/23240572c7a2884bede731d43dda37dbd1daca4a.mp3": {
 "text": "Palabras difíciles",
@@ -6825,7 +6825,7 @@
 "text": "Coraza de Justicia",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/61cd370c86126fbbc2be97afdb4b53f2b3699489.mp3": {
 "text": "¿Dónde Está?: todo",
@@ -8668,7 +8668,7 @@
 "text": "Coraza de Justicia, de oro.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/a2c6ac463727207160ddbafaad36291d28a1745f.mp3": {
 "text": "La Encrucijada del Adulador",
@@ -8932,7 +8932,7 @@
 "text": "Coraza de Justicia, de acero.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/138528acefa5c42000d7335ffb5643b9d69bfb34.mp3": {
 "text": "¡Muy bien! Ganaste 0 monedas.",
@@ -9172,7 +9172,7 @@
 "text": "Coraza de Justicia, de madera.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "narrator/0e0618bba6b75cd8b433875198297b399d8d8d70.mp3": {
 "text": "¡Muy bien! Ganaste 19 monedas.",
@@ -9280,7 +9280,7 @@
 "text": "Coraza de Justicia, de hierro.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/4fd073e5ff63f6ea1a7d76f381b3d8616baebaed.mp3": {
 "text": "Empuja la Palabra: los lugares",
@@ -9358,7 +9358,7 @@
 "text": "Coraza de Justicia, de bronce.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/871aee6194456ce4b8a535e84a719819740c4602.mp3": {
 "text": "¡Muy bien! Ganaste 30 monedas.",
@@ -10174,7 +10174,7 @@
 "text": "Coraza de Justicia, de plata santa.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "narrator/e911faf49bdb0e9de224d381801c7190af58216c.mp3": {
 "text": "el miedo. El miedo se va con la fe.",
@@ -10234,7 +10234,7 @@
 "text": "¡Mejora! Coraza de Justicia, de oro.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/346c1419aa7942b5a4cb9a1492df9d6ad93f3ef4.mp3": {
 "text": "La Ruleta: Trabajo y responsabilidad",
@@ -10390,7 +10390,7 @@
 "text": "Coraza de Justicia, de oro celestial.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/5329e54689bdd02ccb7be365e1587af69050c4f0.mp3": {
 "text": "¡Mejora! Espada del Espíritu, de oro.",
@@ -10461,7 +10461,7 @@
 "scripture/fb25ed44bdb767d3a68d442e4a98e4565fa34f9a.mp3": {
 "text": "que yo y mi casa serviremos á Jehová.",
 "status": "f5",
-"score": 0.97,
+"score": 1.0,
 "tries": 1
 },
 "villagerF/48fc09d1a325eb0cf1662ad9f232be1900d49882.mp3": {
@@ -10606,7 +10606,7 @@
 "text": "¡Mejora! Coraza de Justicia, de acero.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/eb9fd37185f9a300f821aa70f0732c474ea488dd.mp3": {
 "text": "Topos Traviesos: La ciudad y el camino",
@@ -10678,7 +10678,7 @@
 "text": "¡Mejora! Coraza de Justicia, de hierro.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/58179153fabd357946b50c4fb98c82e65aed3e7b.mp3": {
 "text": "la fuente. La fuente tiene agua fresca.",
@@ -10719,8 +10719,8 @@
 "narrator/98c9f28e9cf321cf96179d9a9a0425fa66e5f0ac.mp3": {
 "text": "¡Mejora! Coraza de Justicia, de bronce.",
 "status": "f5",
-"score": 0.97,
-"tries": 1
+"score": 1.0,
+"tries": 3
 },
 "narrator/9f140b79ead8dd623c4027c427fadefd0bffec1e.mp3": {
 "text": "¡Mejora! Espada del Espíritu, de acero.",
@@ -10750,7 +10750,7 @@
 "text": "¡Mejora! Coraza de Justicia, de madera.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/bad85e9ad3c94bdd6a17580182cf69d079d5eef4.mp3": {
 "text": "la celda. La celda es pequeña y oscura.",
@@ -10773,7 +10773,7 @@
 "narrator/d6c60b252079689c9274528d4c25eb150fb4c8c6.mp3": {
 "text": "«que yo y mi casa serviremos á Jehová.»",
 "status": "f5",
-"score": 0.96,
+"score": 0.97,
 "tries": 1
 },
 "narrator/edfdad4b99a541030355a5e88987e94d2f4dbe42.mp3": {
@@ -10798,12 +10798,12 @@
 "text": "Juan, capítulo catorce, versículo seis.",
 "status": "f5",
 "score": 1.0,
-"tries": 6
+"tries": 1
 },
 "scripture/602fa73b64d889380bde32b15f4d44364573e36c.mp3": {
 "text": "«que yo y mi casa serviremos á Jehová.»",
 "status": "f5",
-"score": 0.93,
+"score": 1.0,
 "tries": 1
 },
 "narrator/0260402ce9e8b77831510bd7176d9575a1b0bdab.mp3": {
@@ -10918,7 +10918,7 @@
 "text": "Je, je. ¿Perdido? ¿O buscas algo... más?",
 "status": "f5",
 "score": 0.95,
-"tries": 3
+"tries": 1
 },
 "narrator/076a57c8a174b40d6085d2d779316f3f38ac6834.mp3": {
 "text": "Yo soy Fiel. Empuja cada caja a su lugar.",
@@ -11266,7 +11266,7 @@
 "text": "Coraza de Justicia, de plata de la Palabra.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 6
 },
 "villagerF/1a1efd96388ae1cdbeaab2006d21acb230babeb2.mp3": {
 "text": "Hay globos de colores. Toca el globo bueno.",
@@ -11404,7 +11404,7 @@
 "text": "¡Mejora! Coraza de Justicia, de plata santa.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/d9401f0286fceed3c596f4ba3055bf523a61f5eb.mp3": {
 "text": "Evangelista. ¡Hola, peregrino! Sigue la luz.",
@@ -11621,7 +11621,7 @@
 "text": "¡Mejora! Coraza de Justicia, de oro celestial.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/9f4bab9eca3d7fcae3b3d2cb83a51dfbb24c1522.mp3": {
 "text": "Invasores de Palabras: Los números y el tiempo",
@@ -11788,7 +11788,7 @@
 "scripture/cb3161f7bef6bb9f9cab00e56c2707f60494ab49.mp3": {
 "text": "Josué, capítulo veinticuatro, versículo quince.",
 "status": "f5",
-"score": 0.97,
+"score": 1.0,
 "tries": 1
 },
 "villagerF/ad28db93622dbb50916d2a64e1de8b6478d0f412.mp3": {
@@ -11854,9 +11854,8 @@
 "narrator/2dee445b975ed5d02238db49d0bf514dc1644fe2.mp3": {
 "text": "Granja de Joss No cortes mis plantas, por favor.",
 "status": "f5",
-"score": 0.5,
-"heard": " Granja de Yos, no cortes mis plantas, por favor.  [missing: jos]",
-"note": "accepted: Whisper spelling variant only"
+"score": 1.0,
+"tries": 2
 },
 "narrator/4e1076b572c03f9f2221fe541ba13e47cb40a01b.mp3": {
 "text": "Poción roja. Pulsa X para beber. ¡Cura del todo!",
@@ -12138,7 +12137,7 @@
 "text": "¡Un cofre del tesoro! Coraza de Justicia, de oro.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/37a877f771c88ae37f6b4e9814d9f14f466f1f55.mp3": {
 "text": "Corona de la Vida. El Rey te la da. Es un regalo.",
@@ -12461,7 +12460,7 @@
 "villagerM/ce09b642681778e4d9d1886f442c4efa683f4723.mp3": {
 "text": "¡Hola! Soy Joss, el granjero. ¡Vamos a deletrear!",
 "status": "f5",
-"score": 1.0,
+"score": 0.99,
 "tries": 1
 },
 "villagerM/d9195f8cc72af0c1afaec4f553eae7de4bb044f1.mp3": {
@@ -12889,7 +12888,7 @@
 "text": "¡Un cofre del tesoro! Coraza de Justicia, de acero.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/764bd3b63b08c8aa2cdef6b7d3fb8ec2786567d4.mp3": {
 "text": "¡Un cofre del tesoro! Calzado de la Paz, de hierro.",
@@ -13249,13 +13248,13 @@
 "text": "¡Mejora! Coraza de Justicia, de plata de la Palabra.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/95ef38ebc34d662673d06cd3506752fdaf5e7530.mp3": {
 "text": "¡Un cofre del tesoro! Coraza de Justicia, de hierro.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/99e82bc2b06429d0311f5856cea6f96206d2b3de.mp3": {
 "text": "Esta es la puerta estrecha. ¡Toca la puerta y llama!",
@@ -13267,7 +13266,7 @@
 "text": "¡Un cofre del tesoro! Coraza de Justicia, de bronce.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/ff4319cca79de75332bed346491f630ba29f41c2.mp3": {
 "text": "¡Un cofre del tesoro! Cinturón de la Verdad, de oro.",
@@ -14263,14 +14262,14 @@
 "narrator/1359e8070718a58d44c97602eb44d2d734223ee1.mp3": {
 "text": "El camino está cerrado. Juega primero con la gente de aquí.",
 "status": "f5",
-"score": 0.96,
+"score": 1.0,
 "tries": 1
 },
 "narrator/7cc5342ef8659f8501596cfb978178d3896d3678.mp3": {
 "text": "¡Un cofre del tesoro! Coraza de Justicia, de oro celestial.",
 "status": "f5",
-"score": 1.0,
-"tries": 1
+"score": 0.99,
+"tries": 3
 },
 "narrator/b5ed85b94bf491876580410814ee56a5e1f808d0.mp3": {
 "text": "«Lámpara es á mis pies tu palabra, y lumbrera á mi camino.»",
@@ -14569,8 +14568,8 @@
 "narrator/28e3b4170607358092e5f9cfc524df5f1a837449.mp3": {
 "text": "¡Un cofre del tesoro! Coraza de Justicia, de plata de la Palabra.",
 "status": "f5",
-"score": 0.97,
-"tries": 1
+"score": 1.0,
+"tries": 2
 },
 "narrator/70e9e5c21d83119f4d609fa3e66d675e3e5e9739.mp3": {
 "text": "Gigante Desesperación. Estás en mi castillo oscuro. Usa tu honda.",
@@ -14863,8 +14862,8 @@
 "elder/8ac800f7e66f65f2f6e20d014ad4263b69fdf956.mp3": {
 "text": "¡Limpiaste el Hueco! ¡Ja! Cincuenta años esperando aquí a alguien interesante.",
 "status": "f5",
-"score": 0.95,
-"tries": 1
+"score": 0.99,
+"tries": 4
 },
 "narrator/224f8e77c8375cffcafe95abca3e816368773d29.mp3": {
 "text": "¿Cómo se juega? Toca para aletear. Vuela por el hueco con la palabra correcta.",
@@ -15061,8 +15060,8 @@
 "scripture/fca269f02de4b485d2ec011df33295bb5aa1c564.mp3": {
 "text": "Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.",
 "status": "f5",
-"score": 0.98,
-"tries": 16
+"score": 0.99,
+"tries": 1
 },
 "villagerM/9c1b3cc8a5d4086e7de14ac30ef9c9e7dc75e5ee.mp3": {
 "text": "¡Buen arco! No es para pescar. Un estanque de hadas, al noreste. Las hadas te curan gratis.",
@@ -15079,15 +15078,14 @@
 "narrator/734a1ad24b0d58c46efc341774c106eca053660a.mp3": {
 "text": "«Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.»",
 "status": "f5",
-"score": 0.5,
-"heard": " Cushesús le dice, yo soy el camino y la verdad, y la vivie viene a padre sino por mí.  [missing: jesus,bida,nadie]",
-"note": "phrase-by-phrase F5, each verified, joined"
+"score": 1.0,
+"tries": 3
 },
 "scripture/2fb7e5219bc4cb6817399adaef11d9f92a2eb342.mp3": {
 "text": "«Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.»",
 "status": "f5",
 "score": 0.99,
-"tries": 11
+"tries": 1
 },
 "narrator/3ad7576c3aaf8bf21aacb8aa9e28ae938ef5a90c.mp3": {
 "text": "¿Cómo se juega? Recorre el laberinto. Come solo la palabra correcta y escapa de los fantasmas.",
@@ -15098,8 +15096,8 @@
 "narrator/8fc790d0d104260b9ca04ef08fac5228955028e9.mp3": {
 "text": "Y Jesús, teniendo misericordia de él, extendió su mano, y le tocó, y le dice: Quiero, sé limpio.",
 "status": "f5",
-"score": 0.96,
-"tries": 24
+"score": 0.98,
+"tries": 2
 },
 "narrator/cde45e7e984295ee14212858fd0ed802be8d289a.mp3": {
 "text": "¿Cómo se juega? Mueve el dedo para guiar al peregrino. Salta a la piedra con la palabra correcta.",
@@ -15116,8 +15114,8 @@
 "narrator/5940cc3c032dc124c28b2be6e76f497d6c77ab7c.mp3": {
 "text": "«Y Jesús, teniendo misericordia de él, extendió su mano, y le tocó, y le dice: Quiero, sé limpio.»",
 "status": "f5",
-"score": 0.97,
-"tries": 11
+"score": 0.98,
+"tries": 1
 },
 "villagerF/5dfad9057a407d44f7c6dbf7ce198ef8a36ed8a9.mp3": {
 "text": "Un ojo de piedra guarda la entrada. Solo una flecha lo despierta. ¿Sin arco? Hay uno en el templo.",
@@ -15146,9 +15144,8 @@
 "narrator/160213fb97720f0f817ec43c25ecb114d516ba99.mp3": {
 "text": "¡Muy bien! Puntos, gemas y monedas. Puntos de aprender. Gemas del mundo. Monedas de Palabra. Todo guardado.",
 "status": "f5",
-"score": 0.5,
-"heard": " Muy bien. Puntos gemas y monedas. Puntos de aprender. Monedas de palabra. Todo guardado.  [missing: mundo]",
-"note": "sentence-by-sentence F5, each sentence Whisper-verified, joined"
+"score": 1.0,
+"tries": 6
 },
 "narrator/16e5d76107ea72e7a8ba8e8733f3f546d7366928.mp3": {
 "text": "«Porque este mi hijo muerto era, y ha revivido; habíase perdido, y es hallado. Y comenzaron á regocijarse.»",
@@ -15184,14 +15181,14 @@
 "narrator/a6068b0dbb94dc2da490068bc595cd84a20fa0b1.mp3": {
 "text": "Y pasando de allí vió otros dos hermanos, Jacobo, hijo de Zebedeo, y Juan su hermano, en el barco con Zebedeo, su padre, que remendaban sus redes; y los llamó.",
 "status": "f5",
-"score": 0.92,
-"tries": 3
+"score": 0.98,
+"tries": 5
 },
 "narrator/46e172f5976be02ade0880f5dc19c3be48a0bfbb.mp3": {
 "text": "«Y pasando de allí vió otros dos hermanos, Jacobo, hijo de Zebedeo, y Juan su hermano, en el barco con Zebedeo, su padre, que remendaban sus redes; y los llamó.»",
 "status": "f5",
-"score": 0.94,
-"tries": 3
+"score": 0.98,
+"tries": 5
 },
 "narrator/93714c4307c108f666c1ef0e95d1c6a3c4541be0.mp3": {
 "text": "Obed-Edom tiene una casa grande. La casa tiene dos ventanas y una puerta. La mesa está junto a la ventana. El saco está en el suelo. La lámpara está sobre la mesa. ¿Dónde está el saco?",
@@ -34543,7 +34540,7 @@
 "text": "jengibre",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/f5ff9056b2be382588a2466747c9ab457f8119cb.mp3": {
 "text": "personal",
@@ -40674,7 +40671,7 @@
 "narrator/154f15304df1480f6502e6495bb5d415b9f89da6.mp3": {
 "text": "Columnas de Gemas",
 "status": "f5",
-"score": 0.94,
+"score": 1.0,
 "tries": 1
 },
 "narrator/15e0f7073174a0dfe4cd37f61e4066b896a222de.mp3": {
@@ -41520,13 +41517,13 @@
 "narrator/52eb2ba6a8083f388ce3e80ecd5bbeff318a724f.mp3": {
 "text": "Columnas de Gemas: todo",
 "status": "f5",
-"score": 0.95,
+"score": 1.0,
 "tries": 1
 },
 "narrator/5ef46366f07cdd5137465665f255e00f1c025f60.mp3": {
 "text": "Juguemos a los piratas.",
 "status": "f5",
-"score": 0.95,
+"score": 1.0,
 "tries": 1
 },
 "narrator/668829f79943e7cbda8bc1033672e965aa0b19d3.mp3": {
@@ -42788,7 +42785,7 @@
 "text": "Juro que es la última vez.",
 "status": "f5",
 "score": 1.0,
-"tries": 6
+"tries": 1
 },
 "narrator/5b42b71c04fac717c9710d11cd7ca490eebdb3f4.mp3": {
 "text": "Esa silla va en el rincón.",
@@ -51387,7 +51384,7 @@
 "narrator/2a4a4ab06d5320d71fbba20c85ded662c9eb1286.mp3": {
 "text": "Columnas de Gemas: El camino a Belén",
 "status": "f5",
-"score": 0.97,
+"score": 1.0,
 "tries": 1
 },
 "narrator/2c790c32ad1a0f7a9060d27ca3fb70450dfee350.mp3": {
@@ -52221,7 +52218,7 @@
 "narrator/4a1cd6ad251eb23784f93b089ec6a8df5b47e12d.mp3": {
 "text": "Gemas Rompedoras: Argumentos y debate",
 "status": "f5",
-"score": 0.97,
+"score": 1.0,
 "tries": 1
 },
 "narrator/515b2bbbcfd66d85617b4f63f2629eb356c69a0d.mp3": {
@@ -53745,7 +53742,7 @@
 "narrator/9475c8c29a899a02a0fc214100a9aa41bd4bd605.mp3": {
 "text": "Columnas de Gemas: La salud y el cuerpo",
 "status": "f5",
-"score": 0.97,
+"score": 1.0,
 "tries": 1
 },
 "narrator/955bb67a1a6023d9a8dac5f274b63d451d7d0487.mp3": {
@@ -54111,7 +54108,7 @@
 "narrator/69089de95570cc2f5e5649893efa76f360ea1bfa.mp3": {
 "text": "Gemas Rompedoras: El tiempo y los planes",
 "status": "f5",
-"score": 0.97,
+"score": 1.0,
 "tries": 1
 },
 "narrator/6c3f5b24d8d46bdc72c97da74d3a6b21abddcbe5.mp3": {
@@ -55409,7 +55406,7 @@
 "narrator/5184506c78862c5c7f402c265e5d765c6ba8d9e1.mp3": {
 "text": "Columnas de Gemas: La comunidad y la iglesia",
 "status": "f5",
-"score": 0.98,
+"score": 1.0,
 "tries": 1
 },
 "narrator/5a7886b1371a615c67730f27b3a6b3d638cd59f4.mp3": {
@@ -58127,8 +58124,8 @@
 "narrator/510594e645031b048d60a310e9866b1fa7fab3de.mp3": {
 "text": "Justa del cielo: todo",
 "status": "f5",
-"score": 0.95,
-"tries": 1
+"score": 1.0,
+"tries": 4
 },
 "narrator/b67aacf375dbbc32889661aab4bdd01fd717e4e5.mp3": {
 "text": "Campo de pistas: todo",
@@ -58307,8 +58304,8 @@
 "narrator/8caea9d903165ced853255d9fbfc2f98847af54b.mp3": {
 "text": "Revienta grupos con gemas brillantes para atacar al rival.",
 "status": "f5",
-"score": 0.97,
-"tries": 1
+"score": 0.99,
+"tries": 2
 },
 "narrator/3690715fe841e6704da8e180955d18c794fffbba.mp3": {
 "text": "Escucha las palabras y toca las imágenes en el mismo orden.",
@@ -58463,7 +58460,7 @@
 "narrator/9a72a22a4a90bbb5cfc421e6f1d2ed1109b8a278.mp3": {
 "text": "¿Cómo se juega? Junta tres gemas iguales. La palabra correcta frena la caída.",
 "status": "f5",
-"score": 0.99,
+"score": 1.0,
 "tries": 1
 },
 "narrator/cfbf8c3ba777659ffb89313781e022d047233324.mp3": {
@@ -58565,7 +58562,7 @@
 "narrator/dc7811a1a2380a7498a6bd2014e97dab8b484b77.mp3": {
 "text": "¿Cómo se juega? Junta cuatro colores iguales. Elimina los virus antes de quedarte sin dosis.",
 "status": "f5",
-"score": 0.99,
+"score": 1.0,
 "tries": 1
 },
 "narrator/424135863bbd5921b98003852f830011db82aa27.mp3": {
@@ -59225,8 +59222,8 @@
 "narrator/a9f4d9037b0fc4d724ba57390b199073468fb300.mp3": {
 "text": "Justa del cielo",
 "status": "f5",
-"score": 0.93,
-"tries": 1
+"score": 1.0,
+"tries": 2
 },
 "narrator/c2605d10f88c5922857b01a55fd2d4fa324381cf.mp3": {
 "text": "Letras cruzadas",
@@ -59363,7 +59360,7 @@
 "narrator/90bbd57796ceaab700c6df83cc03ce6d07b41fe2.mp3": {
 "text": "Justa del cielo: Vocabulario B2",
 "status": "f5",
-"score": 0.94,
+"score": 0.97,
 "tries": 1
 },
 "narrator/b62cdd29fd9c728b011e91e44944361f177637a7.mp3": {
@@ -59423,8 +59420,8 @@
 "narrator/bdeb85e8928b085986a27c912a69745f415db1c6.mp3": {
 "text": "Justa del cielo: El Pantano del Desánimo",
 "status": "f5",
-"score": 0.97,
-"tries": 1
+"score": 1.0,
+"tries": 3
 },
 "narrator/d690915490e038f37f1c8f90cfb1bd85dd7b6c00.mp3": {
 "text": "Cocina a contrarreloj: El camino a Belén",
@@ -59441,8 +59438,8 @@
 "narrator/6284763508e1d0ea3e498b55b85659c84dcfdd7c.mp3": {
 "text": "Justa del cielo: Expresiones de uso común",
 "status": "f5",
-"score": 0.97,
-"tries": 1
+"score": 1.0,
+"tries": 4
 },
 "narrator/a2e0db34bb502574947db3c798e9b586ae18a541.mp3": {
 "text": "Vigías de la selva: Emociones y relaciones",
@@ -59621,7 +59618,7 @@
 "narrator/afdbce2eb9ffc43ece4da25d8e90ffc3d30fe178.mp3": {
 "text": "¿Cómo se juega? Revienta grupos con gemas brillantes para atacar al rival.",
 "status": "f5",
-"score": 0.96,
+"score": 0.99,
 "tries": 1
 },
 "narrator/10b7c4b69e5f98229709fdb5ba6471cb979c147a.mp3": {
@@ -59640,7 +59637,7 @@
 "text": "Junta cuatro colores iguales. Elimina los virus antes de quedarte sin dosis.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/6f1acdbf1f561871ce243d369db1ab286c9f53fb.mp3": {
 "text": "¿Cómo se juega? Cuenta peligros vecinos. La señal indica una casilla segura.",
@@ -72977,7 +72974,7 @@
 "narrator/dcf77ee96b785e0a00d7b4b8f4e0933b28792278.mp3": {
 "text": "La salida de las tumbas. Gira el espejo y confía en el prisionero para abrir la salida.",
 "status": "f5",
-"score": 0.95,
+"score": 0.98,
 "tries": 1
 },
 "narrator/5c73e959d0d3cace71b62f5f1f318bc9dfeeceb6.mp3": {

@@ -106,11 +106,14 @@ def post(w, mp3):
           "loudnorm=I=-18:TP=-2:LRA=9,apad=pad_dur=0.06")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-af", af, "-ac", "1", "-ar", "24000", "-b:a", "64k", mp3], check=True)
 def missing_words(heard, text):
-    """Content words of the line that Whisper did not hear (a mispronounced word: 'roca' heard as 'rofe', 'qué paz' as 'cuepas'). Numbers are skipped when Whisper wrote digits."""
+    """Content words of the line that Whisper did not hear (a mispronounced word: 'roca' heard as 'rofe', 'qué paz' as 'cuepas'; or one left out).
+    Each heard word answers for ONE word of the line, so a name said twice in the text and once in the clip is caught. Numbers are skipped when Whisper wrote digits."""
     hw = fold(heard).split(); digits = bool(re.search(r"\d", heard)); out = []
     for w in fold(speak(text)).split():
-        if len(w) < 3 or (digits and w in _NUMW): continue
-        if max([difflib.SequenceMatcher(None, w, x).ratio() for x in hw] or [0]) < 0.8: out.append(w)
+        if (len(w) < 3 and w != "no") or (digits and w in _NUMW): continue
+        r = [difflib.SequenceMatcher(None, w, x).ratio() for x in hw]
+        if max(r or [0]) < 0.8: out.append(w)
+        else: hw.pop(r.index(max(r)))
     return out
 _NUMW = {fold(x) for x in ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento doscientos trescientos cuatrocientos quinientos mil veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve").split()}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
