@@ -1,6 +1,6 @@
 import {response} from './effects.ts'
 import {robe} from './costume.ts';
-import {caption,status,signFilter,safeTop,TALL,skyLight,ink,world,objectiveScale} from './art.ts';
+import {caption,status,signFilter,safeTop,TALL,skyLight,ink,world,objectiveScale,painter} from './art.ts';
 import {platform} from './side.ts';
 import {clamp} from './route.ts';
 // THE CAMERA MOVES, IT NEVER CUTS. The zoom and the look-ahead follow the current target, and a new target used to change both in
@@ -8,7 +8,12 @@ import {clamp} from './route.ts';
 type Lens={room:number,size:number,look:number,aim:number,ms:number,giant?:number,dim?:Record<string,number>}
 const lenses=new WeakMap<object,Lens>()
 export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform>,W:number,H:number){
- const {s,zone,task,goal,items}=g,{box,line,oval,draw,at,text,star,poly}=ink(c);
+ const {s,zone,task,goal,items}=g,pen=ink(c);
+ // With the app's painter the land behind is one painting: the old drawn decoration keeps quiet (`still`), and what is part of the play speaks up again.
+ let still=false
+ const quiet=<F extends (...a:any[])=>any>(f:F)=>((...a:any[])=>still?undefined:(f as any)(...a)) as F
+ const box=quiet(pen.box),line=quiet(pen.line),oval=quiet(pen.oval),draw=quiet(pen.draw),at=quiet(pen.at),text=quiet(pen.text),star=quiet(pen.star),poly=quiet(pen.poly),sunlight=quiet(skyLight)
+ const paper=(f:string|CanvasGradient)=>{if(!still){c.fillStyle=f;c.fillRect(0,0,W,H)}}
  let [goalX,goalY,,move]=goal()
  if(s.level===2&&!s.phase&&!s.trace){
   const other=task()[3].find(p=>p[3]==='wrong')!;
@@ -48,9 +53,10 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  const base=clamp(clamp(home,aim*size+Math.max(H*.22,top+size*.6),aim*size+H*.89),s.y*size+Math.max(H*.25,top+head),s.y*size+H*(W>H?.86:.8))
  const X=(x:number)=>(x-cx)*size,Y=(y:number)=>base-y*size;
  const clay='#c85c39',cream='#fff1c1',shade='#372d43',brown='#804535',aqua='#248681',yellow='#ffd35e';
+ const painted=still=!!painter?.back(c,W,H,s.level,s.room,cx*size*.22,clamp(s.y/26,0,1))
  if(s.city){
-  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#316aa8');sky.addColorStop(.64,'#f9ddac');sky.addColorStop(1,'#f9b371');c.fillStyle=sky;c.fillRect(0,0,W,H);
-  skyLight(c,.78*W,H*.35,W,H,'#fff8ce');
+  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#316aa8');sky.addColorStop(.64,'#f9ddac');sky.addColorStop(1,'#f9b371');paper(sky);
+  sunlight(c,.78*W,H*.35,W,H,'#fff8ce');
   for(let i0=-1;i0<W/size/3+2;i0++){const i=i0+Math.floor(cx*.25/3);
    const x=(i*3-cx*.25)*size,y=H*(.49+.09*Math.sin(3*i));
    box(x,y,2.5*size,H,'#e8c49f');oval(x+size*1.25,y,size*1.25,size*1.74,'#ffe69e');star(x+size*1.25,y-2*size,size*.3,cream)
@@ -58,10 +64,11 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   for(let i0=-1;i0<v/7+2;i0++){const i=i0+Math.floor(cx*.65/7);
    const x=(i*7-cx*.65)*size;
    box(x,0,size,H,'#ebc286');box(x+.22*size,0,.46*size,H,'#fff2d6');
-   c.beginPath();c.arc(x+4*size,4*size,3.5*size,Math.PI,2*Math.PI);c.lineWidth=.84*size;c.strokeStyle='#fff4da';c.stroke();
+   if(!still){c.beginPath();c.arc(x+4*size,4*size,3.5*size,Math.PI,2*Math.PI);c.lineWidth=.84*size;c.strokeStyle='#fff4da';c.stroke()}
    for(let j=0;j<5;j++)poly(['#4796ab','#9b81ad','#f9ad64','#9b81ad','#4796ab'][j],x+(2+j)*size,0,x+(2.47+j)*size,1.1*size,x+(2.94+j)*size,0);
    box(x-.24*size,3.9*size,1.48*size,.42*size,yellow,6)
   }
+  still=false;
   if(s.room===4){
    const gap=clamp((s.x-120)/9,0,1)*size*3;
    for(const d of [-1,1]){
@@ -90,18 +97,19 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
  }else
  if(s.tombs){
-  const mist=c.createLinearGradient(0,0,0,H);mist.addColorStop(0,'#161d39');mist.addColorStop(.66,'#657691');mist.addColorStop(1,'#99b0b0');c.fillStyle=mist;c.fillRect(0,0,W,H);
-  skyLight(c,W*.62,H*.24,W,H,'#ece9d3');
+  const mist=c.createLinearGradient(0,0,0,H);mist.addColorStop(0,'#161d39');mist.addColorStop(.66,'#657691');mist.addColorStop(1,'#99b0b0');paper(mist);
+  sunlight(c,W*.62,H*.24,W,H,'#ece9d3');
   for(let j0=-1;j0<W/size/4+2;j0++){const j=j0+Math.floor(cx*.5/4);
    const x=(j*4-cx*.5)*size;
    c.save();c.globalAlpha=.48;at(x,Y(1.4),size*.034,()=>draw(j%3?'grave':'pine'));c.restore();
    oval(x+size*Math.sin(j+7+t*.42),Y(1.45+.7*Math.cos(j)),size*6,size*.86,'#bcdad631')
   }
+  still=false;
   if(s.lit||s.wallTime){const f=c.createRadialGradient(X(s.x),Y(s.y+1),0,X(s.x),Y(s.y+1),size*5);f.addColorStop(0,'#ffe07b95');f.addColorStop(1,'#ffdf8000');c.fillStyle=f;c.fillRect(0,0,W,H)}
   if(s.wallTime)text(s.wallTime.toFixed(1),W/2,H*.35,19,yellow)
  }else
  if(s.abyss){
-  const ash=c.createLinearGradient(0,0,0,H);ash.addColorStop(0,'#d7b26b');ash.addColorStop(1,'#211736');c.fillStyle=ash;c.fillRect(0,0,W,H);
+  const ash=c.createLinearGradient(0,0,0,H);ash.addColorStop(0,'#d7b26b');ash.addColorStop(1,'#211736');paper(ash);
   for(let i0=-2;i0<15;i0++){const i=i0+Math.floor(cx*.3/3);
    const a=(i*3-cx*.3)*size,b=H*(.41+.12*Math.sin(i*6.8))+s.y*.21*size;
    poly('#513651',a,b,a+2*size,b-size,a+2.8*size,b,a+2.8*size,H,a,H);poly('#2c243b',a,b,a+1.6*size,b+size,a+1.6*size,H,a,H)
@@ -109,12 +117,13 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   for(let i=0;i<a.width;i++){line('#ffe293',2,X(i),Y(-.1),X(i+2),Y(-1.3));line('#da9d57',2,X(i),Y(-1.3),X(i+2),Y(-.1))}
  }else
  if(s.mounts){
-  box(0,0,W,H,'#798eac');skyLight(c,W*.28,H*.25,W,H,'#ffe3b5');
+  box(0,0,W,H,'#798eac');sunlight(c,W*.28,H*.25,W,H,'#ffe3b5');
   for(let k=0;k<3;k++)for(let i0=-1;i0<W/size/8+3;i0++){const i=i0+Math.floor(cx*(.13+k*.1)/8);
    const a=(i*8-cx*(.13+k*.1))*size,b=H*(.32+k*.14+.1*Math.cos(i));
    poly(['#d1dde1','#839bbb','#456582'][k],a-8*size,H,a,b,a+6*size,H);
    poly('#f7f5e9',a-size*1.95,b+3*size,a,b,a+2*size,b+3*size,a,b+2*size)
   }
+  still=false;
   for(let j=0;j<125;j++)oval((j*317+t*32)%W,(t*(j%5+2)*8+j*711)%H,j%3+.3,j%3+.3,'#ffffffca');
  }else
  if(s.prison){
@@ -126,6 +135,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    for(let i=0;i<6;i++)box(a+size*i*.7,Y(7),size*.18,size*5,'#656783',5);
    at(a+size*4.8,Y(4),size*.015,()=>draw('lamp'))
   }
+  still=false;
   const [x,y,,m,n]=g.goal();
   if(m==='quake'){
    at(X(x+4),Y(y),size*.045,()=>draw('maul',t));
@@ -134,13 +144,14 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
  }else
  if(s.garden){
-  box(0,0,W,H,'#75c9da');skyLight(c,W*.8,H*.23,W,H,'#fffac5');
+  box(0,0,W,H,'#75c9da');sunlight(c,W*.8,H*.23,W,H,'#fffac5');
   for(let j0=-1;j0<W/size/5+2;j0++){const j=j0+Math.floor(cx*.44/5);
    const a=(j*5-cx*.44)*size;
    oval(a,Y(1),size*5,size*(4+j%3),'#467c64');
    if(j%3!==0)at(a,Y(2),size*.044,()=>draw('palm'))
   }
-  box(0,Y(.15),W,H,'#328ba3');for(let j=0;j<48;j++)box((j*37+16*t)%W,Y(-.3-.35*(j%7)),size*.7,3,'#acedeb',3)
+  still=false;
+  if(!painter?.pool(c,0,Y(.15),W,H,size,cx*size,t,'water')){box(0,Y(.15),W,H,'#328ba3');for(let j=0;j<48;j++)box((j*37+16*t)%W,Y(-.3-.35*(j%7)),size*.7,3,'#acedeb',3)}
  }else
  if(s.roofs){
   box(0,0,W,H,'#95d4cb');
@@ -160,6 +171,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    poly('#902e41',a+2*size,0,a+5*size,0,a+5*size,H*.51,a+3.5*size,H*.62,a+2*size,H*.51);
    at(a+3.5*size,H*.46,size*.019,()=>draw('shield'))
   }
+  still=false;
   if(g.goal()[3]==='gavel'){
    const [x,y]=g.goal();
    at(X(x+3),Y(y),size*.038,()=>{draw('guard');c.rotate(-.8+s.shock*.45);line(brown,10,-20,-60,-50,-148);box(-79,-164,56,32,yellow,7)});
@@ -176,6 +188,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    at(a+2.35*size,Y(5),size*.029,()=>draw(j%2?'window':'shelf'));
    line('#573430',4,a,Y(12),a,Y(7));at(a,Y(7),size*.014,()=>draw('lamp'))
   }
+  still=false;
   if(s.room===2){
    line(cream,3,X(23),Y(6),X(23),Y(10),X(37),Y(10),X(37),Y(s.steady?3:7));
    at(X(37),Y(s.steady?3:7),size*.016,()=>draw('plate'))
@@ -190,12 +203,13 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    poly('#85c5d452',a+size,0,a+size*1.6,0,a+size*1.3,H*.24,a+size*.9,H*.19);
    if(i%3===0)poly('#a7def132',a+size,0,a+size*1.6,0,a+size*4,H,a-size*2,H)
   }
+  still=false;
   if(s.room===2){
    box(X(60),Y(12),6*size,10.8*size,'#201d37');
    for(let i=0;i<5;i++)box(X(60),Y(12-2*i),6*size,1.87*size,'#686080',6)
   }
   if(s.room===1)for(let j=0;j<40;j++)line(brown,size*.32,X(43+j*.5),Y(9*(1-(j/40)**2)),X(43+(j+1)*.5),Y(9*(1-((j+1)/40)**2)));
-  if(s.room===3&&!s.steady)box(X(89),Y(7.7),size*4,size*.7,brown);
+  if(s.room===3&&!s.steady){c.beginPath();c.rect(X(89),Y(7.7),size*4,size*.7);if(!painter?.solid(c,g.main?.level??0,'#8a5a3a',size,X(89),Y(7.7)))box(X(89),Y(7.7),size*4,size*.7,brown)}
  }else
  if(s.palace){
   box(0,0,W,H,'#413654');
@@ -217,14 +231,15 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   box(0,0,W,H,'#16112f84')
  }else
  if(s.maul){
-  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#362447');sky.addColorStop(1,'#ed935e');c.fillStyle=sky;c.fillRect(0,0,W,H);
-  skyLight(c,W*.65,H*.34,W,H,'#ffdf90');
+  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#362447');sky.addColorStop(1,'#ed935e');paper(sky);
+  sunlight(c,W*.65,H*.34,W,H,'#ffdf90');
   for(let i0=-1;i0<12;i0++){const i=i0+Math.floor(cx*.31/6);
    const x=(i*6-cx*.31)*size,y=H*.36+size*Math.sin(i*3.6);
    poly('#612f48',x-size,H,x,y,x+1.4*size,y-size,x+3.6*size,y-.8*size,x+5*size,H);
    poly('#8d4748',x,y,x+1.4*size,y-size,x+1.8*size,H,x-size,H);
    line('#2e2739',size*.18,x,y+size,x+3*size,y+size*1.6,x+6*size,y)
   }
+  still=false;
   if(s.room===3&&s.counter<3){
    const u=clamp(s.x+4,58,99);
    // He waits on the horizon while the player helps somebody (bread for the leper), and comes close for his own fight: whoever stands near is who the words speak of.
@@ -241,7 +256,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else
  if(s.arbor){
   const dark=s.room===1&&!s.lit;
-  const haze=c.createLinearGradient(0,0,0,H);haze.addColorStop(0,dark?'#142337':'#b4453a');haze.addColorStop(.68,dark?'#234756':'#ffb260');haze.addColorStop(1,'#433442');c.fillStyle=haze;c.fillRect(0,0,W,H);
+  const haze=c.createLinearGradient(0,0,0,H);haze.addColorStop(0,dark?'#142337':'#b4453a');haze.addColorStop(.68,dark?'#234756':'#ffb260');haze.addColorStop(1,'#433442');paper(haze);
   for(let j0=-2;j0<12;j0++){const j=j0+Math.floor(cx*.6/6);
    const a=(j*6-cx*.6)*size;
    line('#623537',size*.67,a,0,a,H);
@@ -253,19 +268,21 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     for(let m=0;m<6;m++)oval(a+m*size*.44,b+size*.39*Math.sin(m+j),.4*size,.25*size,m%2?'#5e7646':'#85a94f')
    }
   }
+  still=false;if(painted)dimRoom('arbor',dark,'#0a1230',.66);
   if(dark&&s.carry==='firefly'){const glow=c.createRadialGradient(X(s.x),Y(s.y+1),0,X(s.x),Y(s.y+1),size*5);glow.addColorStop(0,'#ffe27d90');glow.addColorStop(1,'#ffe27d00');c.fillStyle=glow;c.fillRect(0,0,W,H)}
   if(s.room===3)for(let i=0;i<38;i++)line(brown,9,X(72+i/2),Y(16*(1-(i/38)**2)),X(72+(i+1)/2),Y(16*(1-((i+1)/38)**2)));
  }else
  if(s.peak){
   const cave=s.room===2;
-  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,cave?'#191d34':'#237ea5');sky.addColorStop(1,cave?'#995446':'#ffdeac');c.fillStyle=sky;c.fillRect(0,0,W,H);
+  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,cave?'#191d34':'#237ea5');sky.addColorStop(1,cave?'#995446':'#ffdeac');paper(sky);
   if(cave){
    for(let i=0;i<25;i++)for(let j=0;j<7;j++)box(X(j*5-i%2*2),Y(i*2),size*5-2,size*2-2,'#312c42a6',8);
    for(let i=0;i<26;i++){line('#a7c1b8',2,X(i),Y(0),X(i+1),Y(-1));line('#a7c1b8',2,X(i),Y(-1),X(i+1),Y(0))}
+   still=false;
    box(X(12),Y(19),10*size,3*size,Math.cos(t*2)<-.3?'#19192c':'#eda553',12);
    at(X(8),Y(24),size*.014,()=>draw('signal',t));
   }else{
-   skyLight(c,W*.72,H*.28,W,H,'#fff1bb');
+   sunlight(c,W*.72,H*.28,W,H,'#fff1bb');
    for(let j=0;j<3;j++)for(let i0=-1;i0<9;i0++){const i=i0+Math.floor(cx*(.14*(j+1))/9);
     const x=(i*9-cx*(.14*(j+1)))*size,y=H*(.36+j*.17)+size*(s.y*.08+Math.sin(i*6.9+j)*2);
     poly(['#84b1bd','#507f92','#35576c'][j],x-size*9,H,x,y,x+size*8,H);
@@ -275,7 +292,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
  }else
  if(s.roots){
-  const haze=c.createLinearGradient(0,0,0,H);haze.addColorStop(0,'#122641');haze.addColorStop(.72,'#78af86');haze.addColorStop(1,'#395845');c.fillStyle=haze;c.fillRect(0,0,W,H);
+  const haze=c.createLinearGradient(0,0,0,H);haze.addColorStop(0,'#122641');haze.addColorStop(.72,'#78af86');haze.addColorStop(1,'#395845');paper(haze);
   for(let j0=0;j0<10;j0++){const j=j0+Math.floor(cx*.39/6);
    const x=(j*6-cx*.39)*size;
    line('#24403c',1.4*size,x,Y(-2),x+size,Y(6),x-size,Y(15));
@@ -286,11 +303,12 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     oval(x+d*size,Y(10+Math.cos(j)),size*3.3,size*2.5,'#386243')
    }
   }
+  still=false;
   for(let j=0;j<40;j++)oval((j*217+t*5)%W,Y((j*23.59)%8+Math.sin(j+t)*.47),2,2,'#fcdb81');
   if(s.travel)line(cream,3,X(s.x),Y(s.y+1),X(s.travel),Y(7))
  }else
  if(s.hill){
-  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#48acb9');sky.addColorStop(.62,s.burden?'#ffe9b3':'#fffbdb');sky.addColorStop(1,'#afa655');c.fillStyle=sky;c.fillRect(0,0,W,H);
+  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#48acb9');sky.addColorStop(.62,s.burden?'#ffe9b3':'#fffbdb');sky.addColorStop(1,'#afa655');paper(sky);
   const sun=s.room===4?X(106):W*.74;
   for(let j=0;j<6;j++)oval(sun,H*.29,size*(6-j),size*(6-j),'#fffdd937');
   for(let i0=-1;i0<12;i0++){const i=i0+Math.floor(cx*.23/7);
@@ -306,6 +324,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     at(x+size*3,Y(2.8),size*.012,()=>draw('grape'))
    }else if(s.room!==4)at(x,Y(0),size*.018,()=>draw('wheat'))
   }
+  still=false;
   if(s.room===4){
    at(X(106),Y(0),size*.032,()=>draw('cross'));
    const age=s.released?t-s.released:22;
@@ -330,6 +349,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    for(let i=0;i<4;i++)box(x+(2+i*.87)*size,Y(8),.18*size,3*size,brown);
    at(x+3*size,Y(1.2),.021*size,()=>draw('gear',s.halt?0:t));
   }
+  still=false;
   if(s.room===3&&!s.steady)line('#fbc16b',size*.43,X(44),Y(4),X(57),Y(8));
   if(s.room===1)for(const x of [41]){line('#d8a765',4,X(x),0,X(x),Y(4.9));at(X(x),Y(4.5),.023*size,()=>draw('basket'))}
   if(s.travel){
@@ -338,7 +358,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
  }else
  if(s.bath){
-  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,s.room===2?'#173846':'#58baba');sky.addColorStop(1,'#f9e7aa');c.fillStyle=sky;c.fillRect(0,0,W,H);
+  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,s.room===2?'#173846':'#58baba');sky.addColorStop(1,'#f9e7aa');paper(sky);
   for(let i=Math.floor(cx/9)-1;i<cx/9+v/9+1;i++){
    const x=X(i*9);
    box(x,Y(10),8.7*size,10*size,'#196c77',size*4);
@@ -352,6 +372,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     poly('#378593',x+(j+.5)*size,Y(k+.87),x+(j+.87)*size,Y(k+.5),x+(j+.5)*size,Y(k+.13),x+(j+.13)*size,Y(k+.5))
    }
   }
+  still=false;
   if(s.room===2)for(const [l,r] of [[19,43],[57,73]]){
    box(X(l),Y(6),(r-l)*size,4.15*size,'#163e51');
    for(let i=l;i<r;i++)box(X(i),Y(2.05),size-2,.36*size,'#81b8ba',3)
@@ -364,7 +385,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   if(s.frozen)box(X(95),Y(.13),size*29,size*.51,'#c1fffe')
  }else
  if(s.forge){
-  const glow=c.createLinearGradient(0,0,0,H);glow.addColorStop(0,'#231b33');glow.addColorStop(1,'#97402d');c.fillStyle=glow;c.fillRect(0,0,W,H);
+  const glow=c.createLinearGradient(0,0,0,H);glow.addColorStop(0,'#231b33');glow.addColorStop(1,'#97402d');paper(glow);
   for(let i=Math.floor(cx*.74/6)-1;i<(cx*.74+v)/6+2;i++){
    const x=(i*6-cx*.74)*size;
    for(let j=0;j<15;j++)for(let l=0;l<3;l++)box(x+(l*2+j%2)*size,Y(j*.68),size*1.94,size*.64,j%3?'#683233':'#612e32',3);
@@ -375,6 +396,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    box(x+4.7*size,Y(14),size*.74,size*14,'#422632');
    box(x+4.83*size,Y(14),size*.16,size*14,'#c0774a');
   }
+  still=false;
   if(s.room===2){
    box(X(14),Y(.1),size*16,.6*size,shade);
    for(let i=0;i<16;i++)oval(X(14+(i+t*4)%16),Y(-.17),size*.23,size*.23,cream);
@@ -399,6 +421,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    box(x,Y(1.6),size*8,size*1.6,'#31162d52');
    box(x,Y(1.6),size*8,size*.08,lit)
   }
+  still=false;if(painted)dimRoom('red',!!s.red,'#8a1c10',.38);
   if(s.room===2)box(X(12),Y(.2),size*6,H,'#3face2');
   if(s.room===3){
    const gateY=s.wallTime?7:3.8;
@@ -428,6 +451,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    line(brown,.15*size,x+3*size,Y(8.5),x+3*size,Y(5.1));
    for(let n=0;n<10;n++)oval(x+(n*.6+Math.sin(n+t*.4))*size,Y(4+Math.cos(n*4+t*.75)*3),2,2,'#fff3d881')
   }
+  still=false;
   if(s.room===3&&!s.drained)box(0,Y(2),W,2*size,'#2f9bbbcd');
   if(s.room===4)at(X(117),Y(2),size*.022,()=>draw('door'))
  }else
@@ -456,6 +480,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     if(f===2&&i%2===1)at(x+size*2.2,y-size*2.46,size*.009,()=>draw('lamp'));
    }
   }
+  still=false;if(painted)dimRoom('court',!s.lit,'#1b0f33',.3);
   for(const [x,y,bit] of [[24,0,1],[49,0,2],[34,4,4],[39,8,8],[24,4,16],[57,0,32]]){
    at(X(x),Y(y),size*.017,()=>draw(s.locks&bit?'arch':'door'));
    if(s.locks&bit&&s.dir<0)text('← ↓',X(x),seen(Y(y+2.65)),size*.68,cream);
@@ -469,9 +494,9 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   const ridge=s.room===4;
   const wash=c.createLinearGradient(0,0,0,H);
   wash.addColorStop(0,ridge?'#36578f':'#18182f');wash.addColorStop(1,ridge?'#ffc68e':'#985e74');
-  c.fillStyle=wash;c.fillRect(0,0,W,H);
+  paper(wash);
   for(let i=0;i<34;i++)star((i*731-cx*2+W)%W,(i*i*73%H)*.6,1.6+Math.sin(i+t),'#ffe2ad');
-  skyLight(c,W*.7,H*.26,W,H,'#ffdf99');
+  sunlight(c,W*.7,H*.26,W,H,'#ffdf99');
   for(let j=0;j<3;j++)for(let i0=-2;i0<10;i0++){const i=i0+Math.floor(cx*(.3*(j+1))/8);
    const x=(i*8-cx*(.3*(j+1)))*size,y=H*(.34+.13*j+.16*Math.cos(i*6.7+j))+(s.y-8)*size*.12;
    poly(['#69507a','#46405f','#272a4c'][j],x-7*size,H,x,y,x+size*2,y+size,x+size*8,H);
@@ -481,6 +506,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    const x=X(d<0?0:a.width),y=Y(i*3);
    poly('#1b203a',x,y,x+d*8*size,y+size,x+d*9*size,y-size*4,x,y-4*size,x-d*size*.25,y-size*2)
   }
+  still=false;
   if(s.room===0)for(let i=0;i<6;i++){
    const x=X(19+2*i),y=Y(6.4+i);
    box(x,y,size*2.4,H,'#367ca7');line('#8ee8ea',3,x,y,x+size*2.4,y);
@@ -488,8 +514,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
  }else{
  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,['#58bcca','#ad745f','#5496b4','#9c6790','#507f9c'][s.room]);sky.addColorStop(.7,'#ffdf9f');
- c.fillStyle=sky;c.fillRect(0,0,W,H);
- skyLight(c,W*.77,H*.26,W,H,'#fff9cf');
+ paper(sky);
+ sunlight(c,W*.77,H*.26,W,H,'#fff9cf');
  for(let i0=-1;i0<18;i0++){const i=i0+Math.floor(cx*.26/5);
   const x=(i*5-cx*.26)*size,y=H*(.43+Math.sin(i*45)*.12);
   oval(x,y+4*size,5*size,4*size,'#909d7c');
@@ -506,9 +532,14 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   })
  }
  }
+ still=false
+ if(!painted){
  world('backdrop',c,W,H,s.level,cx,[5,6,7,8,10,16,18,21,22,24,26,30,33,39].includes(s.level),false)
+ }
  world('flush',c,true) // what is painted before the floors stands behind them: the 3D layer put every floor at the very back, so a giant or a lamp of the background hid the ground he runs on
  function slab(x:number,r:number,y:number,h:number){
+  if(painted&&s.garden&&!y)return
+  if(painter?.slab(c,X(x),Y(y),(r-x)*size,h*size,size,s.level,cx*size,s.room))return
   if(!s.garden||y)world('platform',c,X(x),Y(y),(r-x)*size,h*size,size,s.prison||s.tombs?'#697392':s.city?'#f3c982':s.garden?'#77b64e':s.palace?'#aa4355':s.inn?'#c1734a':'#be8649')
   if(s.garden){if(!y)return;box(X(x),Y(y),(r-x)*size,size*.56,"#8a583a",7);box(X(x),Y(y),(r-x)*size,size*.24,"#89b847",5);return}
   if(s.inn&&y>0){for(let j=x+1;j<r;j+=6)box(X(j),Y(y),.41*size,3*size,brown);box(X(x),Y(y),(r-x)*size,.49*size,cream);for(let j=x;j<r;j+=2)box(X(j),Y(y),size,.39*size,clay);return}
@@ -565,14 +596,14 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   for(let i=0;i<r-x;i++)box(l+i*size,q+.43*size,size-2,.35*size,i%3?'#a85739':'#ad6242',3)
  }
  let low=0;
- for(const [x,r,f] of a.pits||[]){slab(low,x,0,10);low=r;box(X(x),Y(-.48),(r-x)*size,H,f==='lake'?aqua:'#597751');for(let j=x;j<r;j+=.6)oval(X(j+.3),Y(-.48+.06*Math.sin(j+t)),.33*size,.1*size,cream)}
+ for(const [x,r,f] of a.pits||[]){slab(low,x,0,10);low=r;if(!painter?.pool(c,X(x),Y(-.3),(r-x)*size,H,size,cx*size,t,f==='lake'?'water':'mud')){box(X(x),Y(-.48),(r-x)*size,H,f==='lake'?aqua:'#597751');for(let j=x;j<r;j+=.6)oval(X(j+.3),Y(-.48+.06*Math.sin(j+t)),.33*size,.1*size,cream)}}
  slab(low,a.width,0,10);
  for(const [l,r,y,gate] of g.shelves())if(y){
-   if((s.arbor||s.abyss)&&!(s.room===2&&gate===1)){const crack=s.fracture.get(l),v=Y(y)+(crack?Math.cos(31*t)*2:0);box(X(l),v,size*(r-l),size*.51,"#542935",3);for(let j=l;j<r;j++)box(X(j),v,size-1,size*.28,gate===7?(crack?"#ff4332":j%2?"#ffd368":"#8b482e"):"#c67e4a",2)}else slab(l,r,y,.83);
-   if(s.mounts)box(X(l),Y(y)-2,(r-l)*size,size*.26,y%6?"#fff7d7":"#62e2fe",6);
-   if(gate===2)for(let j=l;j<r;j++)box(X(j),Y(y),size,.5*size,j%2?cream:clay,6);
+   if((s.arbor||s.abyss)&&!(s.room===2&&gate===1)){const crack=s.fracture.get(l),v=Y(y)+(crack?Math.cos(31*t)*2:0);if(painter?.slab(c,X(l),v,(r-l)*size,size*.6,size,s.level,cx*size,s.room)){if(gate===7){c.save();c.globalAlpha=crack?.55:.28;box(X(l),v,size*(r-l),size*.2,crack?'#ff4332':'#ffd368',3);c.restore()}}else{box(X(l),v,size*(r-l),size*.51,"#542935",3);for(let j=l;j<r;j++)box(X(j),v,size-1,size*.28,gate===7?(crack?"#ff4332":j%2?"#ffd368":"#8b482e"):"#c67e4a",2)}}else slab(l,r,y,.83);
+   if(s.mounts)box(X(l),Y(y)-2,(r-l)*size,size*(painted?.12:.26),y%6?"#fff7d7":"#62e2fe",6);
+   if(gate===2)for(let j=l;j<r;j++)box(X(j),Y(y),size,(painted?.2:.5)*size,j%2?cream:clay,6);
  }
- if(s.level===2&&!s.roots&&!s.hill&&!s.work&&!s.bath&&!s.forge&&!s.twins&&!s.dust&&!s.court&&!s.climb&&s.room===1){
+ if(!painted&&s.level===2&&!s.roots&&!s.hill&&!s.work&&!s.bath&&!s.forge&&!s.twins&&!s.dust&&!s.court&&!s.climb&&s.room===1){
   for(let i=0;i<12;i++){
    const x=X(i*4.5),y=Y(0);
    box(x,y-1.5*size,4.5*size,1.5*size,'#613845');
@@ -592,7 +623,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  const paint=(x:number,y:number,k:string,z=1)=>at(X(x),Y(y),size*.013*z,()=>draw(k,t));
  for(const p of items[s.room])if(!p.taken&&p.x>cx-2&&p.x<cx+v+2){
   if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady)){paint(p.x,p.y,'lock');continue}
-  if(p.art==="jet"){line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
+  if(p.art==="jet"){if(!painter?.jet(c,X(p.x),Y(0),Y(2+2*g.tray(p.x)),size*.8,g.s.clock))line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
   if(p.art==="awning"){at(X(p.x),Y(.5),size*.02,()=>{c.rotate(.24*g.tray(p.x));for(let k=-3;k<3;k++)box(20*k,0,20,15,k%2?(s.roofs&&g.tray(p.x)>0?"#39d880":clay):cream,4)});continue}
   if(s.mounts&&p.art==="ice"){if(p.y%6===0)text("Frena · Acción",X(p.x),seen(Y(p.y+1.9)),15,cream);continue}
   if(p.art==="snowRoll"){const x=X(p.x+8*g.tray(p.x));oval(x,Y(p.y+.68),size*.71,size*.71,"#e2edff");oval(x-5,Y(p.y+.9),size*.31,size*.31,"white");continue}
@@ -650,8 +681,10 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    }
    text('↓',X(p.x),seen(Y(p.y+1.5)),size,cream)
   }else if(p.art==='ladder'){
+   if(!painter?.ladder(c,X(p.x),Y(p.y),Y(p.opt!+.35),size*1.05)){
    for(let j=p.y;j<p.opt!;j+=.35)line(cream,3,X(p.x-.4),Y(j),X(p.x+.4),Y(j));
    for(let d of [-1,1])line(brown,5,X(p.x+d*.4),Y(p.y),X(p.x+d*.4),Y(p.opt!))
+   }
    }else paint(p.x,p.y,p.art);
   if(['chest','jar','ladder'].includes(p.art))text('↓',X(p.x),seen(Y(p.y+1.65)),size*.63,cream)
  }

@@ -1,4 +1,4 @@
-import {headroom,ink,world,caption,status,signFilter} from './art.ts'
+import {headroom,ink,world,caption,status,signFilter,painter} from './art.ts'
 import {robe} from './costume.ts'
 import {resolveHeartHit} from './armor.ts'
 import {clamp} from './route.ts'
@@ -129,10 +129,11 @@ export function paintAscent(c:CanvasRenderingContext2D,g:ReturnType<typeof ascen
  const {s,platforms,wagon,wind,windMarkers,refuge}=g,{box,at,draw,text,line,oval,poly}=ink(c)
  const u=Math.min(w/8.6,h/8),X=(x:number)=>w/2+(x-4)*u,climbed=(s.slide?0:Math.max(0,s.y-.4))*u,rise=Math.max(0,headroom(w,h,u)-(.7*h+climbed-s.y*u)),Y=(y:number)=>.7*h+climbed+rise-y*u
  box(0,0,w,h,'#859eb4')
- if(!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=0;i<9;i++){const x=i*w/8;poly(i%2?'#66637d':'#63586b',x-w*.25,h,x,h*(.23+.22*Math.sin(i*13)),x+w*.25,h)}
+ const land=painter?.back(c,w,h,main.level,0,s.x*u*.1,Math.min(1,s.y/12))
+ if(!land&&!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=0;i<9;i++){const x=i*w/8;poly(i%2?'#66637d':'#63586b',x-w*.25,h,x,h*(.23+.22*Math.sin(i*13)),x+w*.25,h)}
  const icon=(x:number,y:number,k:string)=>at(X(x),Y(y),u*.012,()=>draw(k,s.t))
  if(s.slide){
-  box(0,Y(0),w,h,'#d59452')
+  if(!painter?.slab(c,-u,Y(0),w+2*u,h,u,main.level,s.distance*u))box(0,Y(0),w,h,'#d59452')
   for(let j=0;j<3;j++){
    const y=(6+j*8-s.distance)*.55
    if(y>0&&y<3)text('Frena',w*.22,Y(y)-12,16,'#ffefac');if(caption('¡Salta!')){box(0,Y(y),w,u,'#34283f');text('¡Salta!',w/2,Y(y)+20,14)}
@@ -141,8 +142,9 @@ export function paintAscent(c:CanvasRenderingContext2D,g:ReturnType<typeof ascen
  }else{
   const labels=['plato','firme','descansa','balancea','frágil','descansa','lanza']
   for(const [i,[x,y,width]] of platforms().entries()){
+   if(painter?.slab(c,X(x-width/2),Y(y),u*width,u*.58,u,main.level,0)){if(i===4){c.save();c.globalAlpha=.35;box(X(x-width/2),Y(y),u*width,u*.2,'#ff5a32',6);c.restore()}}else{
    world("platform",c,X(x-width/2),Y(y),u*width,u*.58,u,i===4?"#ad5f37":"#986240");box(X(x-width/2),Y(y),u*width,u*.58,i===4?'#ad5f37':'#674439',6)
-   box(X(x-width/2),Y(y),u*width,5,'#f6c67f')
+   box(X(x-width/2),Y(y),u*width,5,'#f6c67f')}
    text(labels[i],X(x),Y(y)+19,13)
   }
   line('#debc71',4,X(2),Y(1.8-s.weight),X(2),Y(4.2));text('fija',X(2),Y(4.3),13,'#fff4af');line('#dfbb82',3,X(2),Y(1.8-s.weight),X(2),Y(4.8),X(4),Y(4.8),X(4),Y(3.6+s.weight));if(!s.plate)icon(1,0,'soup')

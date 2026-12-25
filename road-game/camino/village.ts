@@ -1,5 +1,5 @@
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
-import {caption,ink,world,headroom,status,signFilter,safeTop} from './art.ts'
+import {caption,ink,world,headroom,status,signFilter,safeTop,painter} from './art.ts'
 import {robe} from './costume.ts'
 import {clamp} from './route.ts'
 export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
@@ -202,13 +202,16 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
  const view=s as any,lens=s.arena?.31:.43;view.lens=view.lens===undefined?lens:view.lens+(lens-view.lens)*Math.min(1,Math.max(0,s.t-(view.lensTime??s.t))*4);view.lensTime=s.t
  const X=(x:number)=>w*view.lens+(x-s.x)*u*(s.mirror?-1:1)
  box(0,0,w,h,s.cellar?'#363451':s.mirror?'#4c657e':'#f6ca89')
- if(!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=-2;i<21;i++){
+ const room=s.cellar?99:0,land=painter?.back(c,w,h,main.level,room,s.x*u*.25*(s.mirror?-1:1),0)
+ if(land&&s.mirror)box(0,0,w,h,'#1c3a6e55')
+ if(!land&&!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=-2;i<21;i++){
   const a=X(i*2)*.65
   box(a,base-2*u,1.32*u,2*u,i%2?'#ac674e':'#b27157')
   poly('#79423c',a-.1*u,base-2*u,a+.66*u,base-3*u,a+1.4*u,base-2*u)
   box(a+.44*u,base-1.8*u,.4*u,.7*u,'#463546',8)
  }
- world("platform",c,0,base,w,u,u,"#c8884c");box(0,base,w,h,'#593936');box(0,base,w,.2*u,'#e19654')
+ if(!painter?.slab(c,-u,base,w+2*u,h,u,main.level,s.x*u*(s.mirror?-1:1),room)){
+ world("platform",c,0,base,w,u,u,"#c8884c");box(0,base,w,h,'#593936');box(0,base,w,.2*u,'#e19654')}
  const labels:number[][]=[];(s as any).nearLabel=''
  function put(x:number,k:string,label='',y=0){
   const a=X(x),b=base-y*u

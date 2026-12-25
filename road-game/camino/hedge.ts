@@ -1,6 +1,6 @@
 import {robe} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
-import {ink,world,caption,headroom,status,signFilter} from './art.ts'
+import {ink,world,caption,headroom,status,signFilter,painter} from './art.ts'
 import {clamp} from './route.ts'
 export function hedgeRun(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
  const s={face:1,closed:0,deaths:0,returnPit:false,joining:false,x:0,y:0,v:0,t:0,left:90,pack:true,bag:0,track:0,spin:0,cut:false,mobs:0,plug:false,stone:false,notes:0,demo:0,played:-1,gold:0,gem:false,hp:3,round:0,side:1,clear:false,done:false,tip:'',shield:0,arm:false,hiss:0,clock:false,teeth:false,perfect:true,back:false,bridge:0}
@@ -124,8 +124,9 @@ export function paintHedge(c:CanvasRenderingContext2D,g:ReturnType<typeof hedgeR
  const u=Math.min(w/10,h/7),floor=Math.max(h*.69,s.y*u+headroom(w,h,u)),X=(n:number)=>w/2+(n-s.x)*u*(s.track===-1?-1:1)
  const fast=s.x>11&&s.x<16&&(s.notes===3||s.x<19) // the clock runs twice as fast here
  box(0,0,w,h,'#8bcabf')
- if(!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=-6;i<42;i++){oval(X(i),floor,u,u*(2+.5*Math.cos(i*7)),'#276253');oval(X(i),floor,u,u*1.6,'#438353')}
- box(0,floor,w,h,'#6c463b');box(0,floor,w,9,'#e1b961')
+ const land=painter?.back(c,w,h,main.level,0,s.x*u*.25,0)
+ if(!land&&!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=-6;i<42;i++){oval(X(i),floor,u,u*(2+.5*Math.cos(i*7)),'#276253');oval(X(i),floor,u,u*1.6,'#438353')}
+ if(!painter?.slab(c,-u,floor,w+2*u,h,u,main.level,s.x*u*(s.track===-1?-1:1))){box(0,floor,w,h,'#6c463b');box(0,floor,w,9,'#e1b961')}
  const icon=(x:number,k:string,label='',y=0)=>{
   at(X(x),floor-y*u,u*.011,()=>draw(k,s.t))
   if(label){if(caption(label)){box(X(x)-32,floor-(y+1.65)*u,64,22,'#22233e',5);text(label,X(x),floor-(y+1.65)*u+16,13)}}

@@ -12,7 +12,7 @@ import {vista} from './vista.ts'
 import {passage,drawPassage} from './passage.ts'
 import {cue,chapter,passages,coachTalk,sign,type Press} from './coach.ts'
 import {director} from './director.ts'
-import {setSigns} from './art.ts'
+import {setSigns,setPainter,type Painter} from './art.ts'
 import {burst,clearBursts,coinHome,paintBursts} from './feedback.ts'
 import {length} from './route.ts'
 import {touchInput,laneAxis} from './touch.ts'
@@ -34,6 +34,8 @@ export interface RoadConfig {
   isBoss: boolean;
   help: { lives: number; shield: number; revive: number; hints: number; enemySlow: number; coinBonus: number };
   hero: { stage: number; gender: "boy" | "girl"; sprite?: HTMLImageElement | null; paint?: (c: CanvasRenderingContext2D, p: { view: "side" | "act" | "rear" | "front"; f: number; wave?: number }, t: number) => boolean };
+  /** The app's painter: the land, the ground and every thing as paintings (art.ts, Painter). Without it the road draws itself. */
+  art?: Painter;
   words?: Array<{ es: string; en: string; emoji: string }>;
   host: PracticeHost & { speak(es: string, how?: Say, done?: () => void): void; sfx(name: SfxName): void;
     /** Is there a recording of this exact line? Full-frame paths only write what can be heard. */
@@ -79,7 +81,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  if(!course)throw new RangeError('stretch');
  const side=!('words' in course);
  const tasks='words' in course?course.words:course.sections.flatMap(z=>z.words);
- wear(cfg.hero.paint??null)
+ wear(cfg.hero.paint??null);setPainter(cfg.art??null)
  const context=canvas.getContext('2d')!,{box,text}=ink(context);
  const {host}=cfg,heard=new Set<string>(),ids=new Map<string,string>(),helped=new Set<string>(),touch=touchInput();
  let view=cfg.view?{...cfg.view}:null
@@ -145,7 +147,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!seenStage&&game.task()[0]===journeyGuide[course.id][0])return false
   return fieldLesson(game,say)
  }}:studyScreen(cards=recognition(game,studyDeck(course,HOST_GLOSS),notify,Math.random,es=>!!host.knows?.(es)),say,()=>{clear();acc=0},()=>{if(!s.done){say(game.task()[0]);say(actionClip(game.task()))}},host.leave&&(()=>host.leave!()))
- if(course.id>=1&&cfg.hero.gender==='boy'&&typeof preparePilgrim==='function')void preparePilgrim().catch(()=>{});
+ if(!cfg.hero.paint&&course.id>=1&&cfg.hero.gender==='boy'&&typeof preparePilgrim==='function')void preparePilgrim().catch(()=>{});
  const signals:Record<string,SfxName>={pitch:'tick',bell:'good',bad:'bad',jump:'jump',win:'win',good:'good',coin:'tick',gem:'flip',wood:'pop',buzz:'bad',pop:'pop',water:'pop'};
  function stars(){return s.shards===3&&s.deaths<=1?3:s.pickedCoins>=.7*game.total?2:1}
  function notify(kind:string,data?:any){
