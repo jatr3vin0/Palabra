@@ -9,11 +9,38 @@ export let signFilter:null|((s:string)=>string)=null
 export function setSigns(f:null|((s:string)=>string)){signFilter=f}
 /** Where a score badge may start on a full screen: just under the mission bar, so it never lies on the hearts or the words. */
 export const signTop=(w:number,h:number)=>signFilter&&h>w?Math.max(h*.2,154):h*.24
+/** The hero's size against the scene: the painter draws him 150 units tall. Owner, 24 Dec: "very small avatar" (it was .75). Every scene uses this one number. */
+export const SIZE=.92
+/** How tall he stands, in drawing units (host.ts reports it, the inspector measures it). */
+export const TALL=150*SIZE
+/** Where the picture is free: below the hearts, and upright also below the words. The hero's head and what he carries never go above it (owner, 24 Dec: "covered by words a couple of times"). */
+export const safeTop=(w:number,h:number)=>signFilter?h>w?151:82:h*.08
+/** The highest his feet may be drawn so that all of him stays in the free part. A scene pans down by the difference: `floor=Math.max(floor,s.y*u+headroom(w,h,u))`. */
+export const headroom=(w:number,h:number,u:number,scale=.014)=>safeTop(w,h)+TALL*scale*u
 /** Sun or moon of a side view: a soft light that keeps its size while the camera zooms (it used to be a grey ball that grew). */
 export function skyLight(c:CanvasRenderingContext2D,x:number,y:number,W:number,H:number,color:string){
  const r=Math.min(W,H)*.085,g=c.createRadialGradient(x,y,r*.2,x,y,r*4.2)
  c.save();g.addColorStop(0,'#ffffff');g.addColorStop(.17,color);g.addColorStop(.24,color+'88');g.addColorStop(.5,color+'2e');g.addColorStop(1,color+'00')
  c.fillStyle=g;c.fillRect(x-r*4.2,y-r*4.2,r*8.4,r*8.4);c.restore()
+}
+/** For the inspector: signs whose text was refused after their board had been painted (an empty bar on the screen). Ask `caption(text)` before painting the board. */
+export const emptySigns=new Set<string>(),signBoard=[0,0,0,0]
+const veils=new Map<string,{a:number,t:number}>()
+/** A cover over the whole picture (dust, darkness, confetti). It drifts in and out, it never flips on: call it every frame with `on` true or false. */
+export function veil(c:CanvasRenderingContext2D,w:number,h:number,color:string,on:boolean,strength:number,name=color){
+ const now=performance.now(),v=veils.get(name)??{a:0,t:now},d=Math.min(.1,(now-v.t)/1000)/.6
+ v.a=on?Math.min(1,v.a+d):Math.max(0,v.a-d);v.t=now;veils.set(name,v)
+ if(!v.a)return 0
+ c.save();c.globalAlpha=v.a*v.a*(3-2*v.a)*strength;c.fillStyle=color;c.fillRect(0,0,w,h);c.restore()
+ return v.a
+}
+/** Only while the inspector watches: which signs the player could ever read, and which were painted behind the hearts and the words every time. */
+export const signLog={watch:false,seen:new Map<string,boolean>()}
+function seenSign(c:CanvasRenderingContext2D,s:string,x:number,y:number){
+ const m=c.getTransform(),k=c.canvas.width/Math.max(1,c.canvas.clientWidth),px=(m.a*x+m.c*y+m.e)/k,py=(m.b*x+m.d*y+m.f)/k,name=s.replace(/\d+/g,'#')
+ if(px<0||px>c.canvas.clientWidth||py<0||py>c.canvas.clientHeight||c.globalAlpha<.3)return
+ const hidden=py<(c.canvas.clientHeight>c.canvas.clientWidth?74:72)
+ if(!hidden||!signLog.seen.has(name))signLog.seen.set(name,!hidden)
 }
 export const caption=(s:string)=>signFilter?signFilter(s):s
 // Keep small interactables readable in a shallow landscape viewport.
@@ -40,11 +67,11 @@ export function ink(c:CanvasRenderingContext2D){
   if(palette!.size<1800&&Number.isInteger(x)&&Number.isInteger(y))palette!.set(key,g)
   return g
  }
- function box(x:number,y:number,w:number,h:number,f:string,r=0){if(depth&&world('shape',c,'box',f,[x,y,w,h]))return;c.beginPath();c.roundRect(x,y,w,h,r);fill(tone(f,x,y,w,h))}
- function oval(x:number,y:number,w:number,h:number,f:string){if(depth&&world('shape',c,'oval',f,[x,y,w,h]))return;c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);fill(tone(f,x-w,y-h,w*2,h*2,true))}
- function poly(f:string,...v:number[]){if(depth&&world('shape',c,'poly',f,v))return;c.beginPath();c.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);fill(f)}
- function line(f:string,w:number,...v:number[]){if(depth&&world('shape',c,'line',f,[w,...v]))return;c.beginPath();c.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);c.strokeStyle=f;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke()}
- function text(s:string,x:number,y:number,size:number,f=cream){if(signFilter){s=signFilter(s);if(!s)return}c.font='800 '+size+'px system-ui';if(depth&&world('shape',c,'text',f,[x,y,s]))return;c.textAlign='center';c.fillStyle=f;c.fillText(s,x,y)}
+ function box(x:number,y:number,w:number,h:number,f:string,r=0){signBoard[0]=x;signBoard[1]=y;signBoard[2]=w;signBoard[3]=h;if(depth&&world('shape',c,'box',f,[x,y,w,h]))return;c.beginPath();c.roundRect(x,y,w,h,r);fill(tone(f,x,y,w,h))}
+ function oval(x:number,y:number,w:number,h:number,f:string){signBoard[3]=99;if(depth&&world('shape',c,'oval',f,[x,y,w,h]))return;c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);fill(tone(f,x-w,y-h,w*2,h*2,true))}
+ function poly(f:string,...v:number[]){signBoard[3]=99;if(depth&&world('shape',c,'poly',f,v))return;c.beginPath();c.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);fill(f)}
+ function line(f:string,w:number,...v:number[]){signBoard[3]=99;if(depth&&world('shape',c,'line',f,[w,...v]))return;c.beginPath();c.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);c.strokeStyle=f;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke()}
+ function text(s:string,x:number,y:number,size:number,f=cream){if(signFilter){const written=s,said=signFilter(s);if(!said){if(signBoard[3]<48&&x>=signBoard[0]&&x<=signBoard[0]+signBoard[2]&&y>=signBoard[1]&&y<=signBoard[1]+signBoard[3]+4)emptySigns.add(s.replace(/\d+/g,'#'));return}s=said;if(signLog.watch)seenSign(c,written,x,y)}c.font='800 '+size+'px system-ui';if(depth&&world('shape',c,'text',f,[x,y,s]))return;c.textAlign='center';c.fillStyle=f;c.fillText(s,x,y)}
  function at(x:number,y:number,k:number,fn:()=>void){c.save();c.translate(x,y);c.scale(k,k);fn();c.restore()}
  function star(x:number,y:number,r:number,f:string){const v=[];for(let i=0;i<10;i++){let a=i*Math.PI/5,b=i%2?r*.5:r;v.push(x+Math.sin(a)*b,y-Math.cos(a)*b)}poly(f,...v)}
  function crate(x:number,y:number){

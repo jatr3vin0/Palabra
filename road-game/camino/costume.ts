@@ -1,4 +1,4 @@
-import {world,avatar} from './art.ts'
+import {world,avatar,SIZE} from './art.ts'
 // The sprite renderer is bundled by build.mjs directly from the supplied fit study.
 declare function costume(view:string,grounded:boolean,running:boolean,dir:number,pose:number|undefined,ctx:CanvasRenderingContext2D,time:number,tier:number,velocity:number):void;
 declare function loadPilgrim(source:unknown):Promise<void>;
@@ -17,11 +17,60 @@ export const dress:{paint:null|((c:CanvasRenderingContext2D,p:{view:'side'|'act'
 let waiting=0
 function paint(c:CanvasRenderingContext2D,p:{view:'side'|'act'|'rear'|'front',f:number},t:number){
  if(!dress.paint)return false
- c.save();c.scale(.75,.75);const ok=dress.paint(c,p,t);c.restore()
+ c.save();c.scale(SIZE,SIZE);const ok=dress.paint(c,p,t);c.restore()
  if(ok){waiting=0;return true}
  const now=Date.now();waiting||=now
  if(now-waiting<4000)return true
  dress.paint=null;return false
+}
+/**
+ * A SPIN IS A REAL TURN. Before, the picture was squeezed flat and back ("like a piece of paper spinning"). Now four drawings follow each
+ * other: back, right side, front, left side, arms out, and a whirlwind stands around him: its far half behind him, its near half before him.
+ * `spin` = seconds left, `back` = the scene sees his back. All spins of all roads go through here.
+ */
+const TURN=[{view:'rear',f:12},{view:'act',f:4},{view:'front',f:0},{view:'act',f:4}] as const,TURNS=20
+let spun=0,spinEnd=0
+function twirl(c:CanvasRenderingContext2D,spin:number,back:boolean,t:number){
+ const a=spin*TURNS/(Math.PI/2)+(back?0:1)+.5,side=((Math.floor(a)%4)+4)%4,lean=Math.cos((a-Math.floor(a)-.5)*Math.PI/2)
+ if(Math.abs(t-spinEnd)>.12)spun=t // a new spin: the wind grows from the ground
+ spinEnd=t
+ const power=Math.min(1,(t-spun)*7+.25)*Math.min(1,spin*6+.15)
+ whirl(c,t,power,false)
+ c.save();c.translate(0,-4*Math.abs(Math.sin(spin*TURNS)));c.scale((side===3?-1:1)*(.74+.26*lean),1);const ok=paint(c,TURN[side],t);c.restore()
+ whirl(c,t,power,true)
+ return ok
+}
+/** The whirlwind, in the hero's own units (feet at 0,0). Bands of wind on a funnel, wide at the top, each running round at its own speed, with dust at the foot and leaves flying round. */
+export function whirl(c:CanvasRenderingContext2D,t:number,power:number,near:boolean){
+ if(power<=0)return
+ const from=near?0:Math.PI,reach=(q:number)=>(20+58*Math.pow(q,.8))*(.55+.45*power),sway=(q:number)=>Math.sin(t*15+q*5)*9*q,alpha=c.globalAlpha
+ c.save();c.lineCap='round'
+ // the body of the wind: a pale veil, so he is seen inside it
+ const veil=c.createLinearGradient(-70,0,70,0);veil.addColorStop(0,'#fff6e000');veil.addColorStop(.16,'#fff6e07a');veil.addColorStop(.42,'#fff6e01c');veil.addColorStop(.6,'#fff6e01c');veil.addColorStop(.86,'#e9cfa288');veil.addColorStop(1,'#e9cfa200')
+ if(!near){c.globalAlpha=alpha*power;c.fillStyle=veil;c.beginPath();for(let i=0;i<=8;i++){const q=i/8;c.lineTo(sway(q)-reach(q),2-q*132)}for(let i=8;i>=0;i--){const q=i/8;c.lineTo(sway(q)+reach(q),2-q*132)}c.fill()}
+ for(let i=0;i<9;i++){
+  const q=i/8,r=reach(q),y=2-q*132,x=sway(q),speed=t*(19-q*5)+i*2.1,long=1.15+.5*Math.sin(i*2.7)
+  for(const [wide,color,shift] of [[10.5-q*2,'#b98d58',0],[6-q,'#fff8ea',.16]] as const){
+   const a=((speed+shift)%6.283+6.283)%6.283
+   // two streaks opposite each other on every band; each half of the funnel draws only the part that is on its side
+   for(const o of [0,Math.PI])for(const turn of [-6.283,0,6.283]){
+    const b=Math.max(from,a+o+turn),e=Math.min(from+Math.PI,a+o+turn+long);if(e<=b)continue
+    c.globalAlpha=alpha*power*(near?(i>4&&i<8?.42:.8):.72);c.strokeStyle=color;c.lineWidth=wide;c.beginPath();c.ellipse(x,y,r,r*.24,0,b,e);c.stroke()
+   }
+  }
+ }
+ // leaves and pebbles go round with it
+ for(let i=0;i<8;i++){
+  const a=(t*(13+i%3*2)+i*.785)%6.283;if((a<Math.PI)!==near)continue
+  const q=.12+((i*.37)%1)*.86,r=reach(q)*1.13,x=sway(q)+Math.cos(a)*r,y=2-q*132+Math.sin(a)*r*.24
+  c.globalAlpha=alpha*power;c.fillStyle=i%3?i%2?'#7fae4f':'#e0933e':'#8d6a48';c.save();c.translate(x,y);c.rotate(a*2+i);c.beginPath();c.ellipse(0,0,i%3?5.4:3.2,i%3?2.4:2.8,0,0,6.283);c.fill();c.restore()
+ }
+ // dust thrown up at his feet
+ for(let i=0;i<7;i++){
+  const g=(t*3.1+i*.37)%1,d=i%2?1:-1;if((i%3===0)===near)continue
+  c.globalAlpha=alpha*power*(1-g)*.6;c.fillStyle='#e9d3ac';c.beginPath();c.arc(d*(22+g*52+i*3),-2-g*17,5+g*10,0,6.283);c.fill()
+ }
+ c.restore()
 }
 const RUNS={side:[0,2,3,6,5,7],rear:[0,6,3,1],front:[0,1,3,4,5,6]}
 /** The pose that tells what the hero is doing right now (cells 16 and up are the action sheet). */
@@ -45,10 +94,10 @@ export function wear(p:typeof dress.paint){dress.paint=p;waiting=0;avatar.paint=
 /** The two 3D roads: the hero stands in the scene, seen from behind. `k` = canvas pixels for one unit of the scene. */
 export function rearHero(c:CanvasRenderingContext2D,s:any,x:number,y:number,k:number,t:number,wet:boolean){
  if(!dress.paint)return false
- c.save();c.translate(x,y);c.scale(k*.0168,k*.0168)
- const v=c.getTransform();heroSpot.x=v.e;heroSpot.y=v.f;heroSpot.k=Math.abs(v.d)
- if(s.slide<=0&&s.spin>0)c.scale(Math.cos(s.spin*12),1)
+ c.save();c.translate(x,y);c.scale(k*.014,k*.014)
+ const v=c.getTransform();heroSpot.x=v.e;heroSpot.y=v.f;heroSpot.k=Math.abs(v.d);heroSpot.long=Math.hypot(v.c,v.d)
  const up=s.y>.1,f=s.done?15:s.slide>0?9:up?((s.v??0)>4?10:(s.v??0)>-3?11:12):wet?8:RUNS.rear[Math.floor(t*6.6)%4]
+ if(s.slide<=0&&s.spin>0&&!s.done){const ok=twirl(c,s.spin,true,t);c.restore();return ok}
  const ok=paint(c,{view:'rear',f},t)
  // Dye carried on the back (red or yellow): part of the task, so it must be seen.
  const dye=s.dye>0||s.carry==='paint'?'#d8232f':s.carry==='yellow'?'#ffcf1f':''
@@ -56,10 +105,13 @@ export function rearHero(c:CanvasRenderingContext2D,s:any,x:number,y:number,k:nu
  c.restore();return ok
 }
 /** Where the hero was drawn last, in canvas pixels: scene changes open and close around the player. */
-export const heroSpot={x:0,y:0,k:1}
+/** Where he was last painted. k: size up and down the screen; long: his own size, also when he swims or leans. */
+export const heroSpot={x:0,y:0,k:1,long:1}
 export function robe(c:CanvasRenderingContext2D,s:any,back=false){
- const spot=c.getTransform();heroSpot.x=spot.e;heroSpot.y=spot.f;heroSpot.k=Math.abs(spot.d)
+ world('flush',c,'bodies') // everything drawn before him stands behind him: the floors used to be painted over his head
+ const spot=c.getTransform();heroSpot.x=spot.e;heroSpot.y=spot.f;heroSpot.k=Math.abs(spot.d);heroSpot.long=Math.hypot(spot.c,spot.d)
  if(dress.paint){
+  if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
   const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!s.rafting&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
   const f=pose??(view==='front'||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground?(v<-160?10:v<130?11:12):8)
   if(paint(c,f>=16?{view:'act',f:f-16}:{view,f},s.clock))return true

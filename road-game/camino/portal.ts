@@ -11,14 +11,21 @@ const portalHues:[string,string,string][]=[['#35e8ff','#ffb648','#0b1040'],['#ff
 const portalWidth=720,portalHeight=1000,portalEye=430,portalFocus=590,portalHero=3.2,portalFar=6.5,portalLane=1.15,portalFloor=2
 const portalAt=(x:number,y:number,z:number):[number,number]=>[portalWidth/2+x*portalFocus/z,portalEye+y*portalFocus/z]
 const portalEase=(n:number)=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*x)}
-export function portal(main:any,gate:PortalGate,setup:PortalSetup,finish:()=>void){
+/** `gates`: asked one after the other in the same flight; every next one comes faster and pays more. */
+export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>void){
+ let gate=gates[0],turn=0,chain=0
  const [glow,warm,deep]=portalHues[setup.id%portalHues.length]
- const learn=(gate.fresh?2.3:.35)+(setup.intro?3.4:0),flight=Math.max(3.7,(gate.fresh?5.2:4.7)-setup.streak*.25)
- const s={t:0,f:0,phase:'enter' as 'enter'|'learn'|'fly'|'hit'|'exit'|'over',at:0,lane:0,x:0,lean:0,touched:!setup.first,travel:0,speed:1,shake:0,right:false,pick:0,prize:'',calls:0,waited:0,last:false,told:false}
+ let learn=0,flight=1
+ const pace=()=>{learn=(gate.fresh?2.1:.3)+(setup.intro&&!turn?3.4:0);flight=Math.max(turn?2.6:3.6,(gate.fresh?turn?4.1:5.2:turn?3.4:4.5)-(setup.streak+chain)*.2)}
+ pace()
+ const s={t:0,f:0,phase:'enter' as 'enter'|'learn'|'fly'|'hit'|'exit'|'over',at:0,lane:0,x:0,lean:0,touched:!setup.first,travel:0,speed:1,shake:0,right:false,pick:0,prize:'',won:0,calls:0,waited:0,last:false,told:false}
  let axisBefore=0,random=(setup.id*7919+main.n*104729+1)>>>0
  const rnd=()=>{random=Math.imul(random^random>>>15,2246822519)+0x9e3779b9>>>0;return random/4294967296}
  const zig=rnd()<.5?-1:1
- const orbs=[.3,.42,.54,.66].map((p,i)=>({p,lane:[zig,0,-zig,0][i],got:false,missed:false}))
+ const string=()=>[.3,.42,.54,.66].map((p,i)=>({p,lane:[zig,0,-zig,0][i]*(turn%2?-1:1),got:false,missed:false}))
+ let orbs=string()
+ /** The next gate of the same flight rises out of the light: no new tunnel, no waiting. */
+ function onward(){gate=gates[++turn];pace();orbs=string();shards.length=0;s.f=s.calls=0;s.prize='';s.right=false;s.speed=Math.max(1,s.speed);go('learn');call()}
  const dust=Array.from({length:64},()=>({a:rnd()*Math.PI*2,r:1.2+rnd()*2.6,z:rnd()*12,v:.7+rnd()*.7}))
  const shards:{x:number,y:number,u:number,v:number,a:number,w:number,r:number,c:string}[]=[]
  const go=(phase:typeof s.phase)=>{s.phase=phase;s.at=s.t}
@@ -32,9 +39,10 @@ export function portal(main:any,gate:PortalGate,setup:PortalSetup,finish:()=>voi
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
    setup.sfx('shatter');s.speed=3.4
-   if(main.lives<setup.maxLives){main.lives++;s.prize='heart'}else{main.coins+=5;s.prize='coins'}
+   if(main.lives<setup.maxLives){main.lives++;s.prize='heart'}else{s.won=5*(chain+1);main.coins+=s.won;s.prize='coins'}
+   chain++
   }else{
-   setup.sfx('crash');s.shake=.55;s.speed=.35;s.prize='broken'
+   chain=0;setup.sfx('crash');s.shake=.55;s.speed=.35;s.prize='broken'
    // The last heart is taken after the right picture has been shown, so a loss still teaches the word.
    s.last=main.lives<=1
    if(!s.last)wrongAnswer(main,()=>{},gate.es)
@@ -63,7 +71,8 @@ export function portal(main:any,gate:PortalGate,setup:PortalSetup,finish:()=>voi
   }else if(s.phase==='hit'){
    if(age>=.3&&age-dt<.3)call()
    if(age>.35)s.speed+=((s.right?1.8:1)-s.speed)*Math.min(1,dt*3)
-   if(age>=(s.right?1.75:2.6))go('exit')
+   if(turn+1<gates.length&&!s.last){if(age>=(s.right?.95:2.3))onward()}
+   else if(age>=(s.right?1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
    if(age>=.5){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
@@ -151,13 +160,15 @@ export function portal(main:any,gate:PortalGate,setup:PortalSetup,finish:()=>voi
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
   world('begin',c,W,H,setup.id)
-  at(hx,hy-6+bob,1.42,()=>{c.rotate(s.lean*.3+(s.phase==='hit'&&!s.right?Math.sin(s.t*30)*.08:0));if(!robe(c,{...main,clock:s.t,ground:true,front:false,y:0,v:0,vx:1,delay:0,done:false},true))sketch('boy',s.t)})
+  at(hx,hy-6+bob,1.26,()=>{c.rotate(s.lean*.3+(s.phase==='hit'&&!s.right?Math.sin(s.t*30)*.08:0));if(!robe(c,{...main,clock:s.t,ground:true,front:false,y:0,v:0,vx:1,delay:0,done:false},true))sketch('boy',s.t)})
   world('flush',c)
   c.globalCompositeOperation='lighter'
   for(const p of shards){const fade=Math.max(0,1-(s.t-s.at)/1.15);if(s.phase!=='hit'||!fade)continue;c.save();c.globalAlpha=fade;c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.beginPath();c.moveTo(-p.w,p.w*.6);c.lineTo(p.w*.8,p.w*.3);c.lineTo(0,-p.w);c.fill();c.restore()}
   c.globalCompositeOperation='source-over'
   // the word: a hologram while learning, the big reveal after the choice
   const right=gate.options.find(o=>o.right)
+  // how many gates this flight has, and which one this is
+  if(gates.length>1)for(let i=0;i<gates.length;i++){const x=W/2+(i-(gates.length-1)/2)*44,y=338,done=i<turn||i===turn&&s.phase==='hit';c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle=done?'#ffd25a':'#070a2ccc';c.fillRect(-9,-9,18,18);neon(i===turn?'#ffffff':glow,2.4,1,()=>{c.beginPath();c.rect(-9,-9,18,18)});c.restore()}
   const holo=(size:number,y:number,color:string,word:boolean)=>{
    if(!right||size<8)return
    c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(W/2,y,size*.3,W/2,y,size*1.25);g.addColorStop(0,color+'99');g.addColorStop(1,color+'00');c.fillStyle=g;c.fillRect(W/2-size*1.3,y-size*1.3,size*2.6,size*2.6);c.restore()
@@ -173,7 +184,7 @@ export function portal(main:any,gate:PortalGate,setup:PortalSetup,finish:()=>voi
    if(k>.4&&s.phase==='hit'){
     const y=925-portalEase((since-.3)/.6)*45;c.save();c.globalAlpha=Math.min(1,(since-.25)*4)
     c.font='900 66px system-ui';c.textAlign='center';c.lineWidth=12;c.strokeStyle='#0a0826'
-    if(s.prize==='coins'){star(W/2-52,y-22,32,'#ffd54a');c.strokeText('+5',W/2+34,y);c.fillStyle='#ffe27a';c.fillText('+5',W/2+34,y)}
+    if(s.prize==='coins'){star(W/2-52,y-22,32,'#ffd54a');c.strokeText('+'+s.won,W/2+34,y);c.fillStyle='#ffe27a';c.fillText('+'+s.won,W/2+34,y)}
     else{const label=s.prize==='heart'?'+♥':'−♥';c.strokeText(label,W/2,y);c.fillStyle=s.prize==='heart'?'#ff7d9c':'#ff5a5a';c.fillText(label,W/2,y)}
     c.restore()
    }

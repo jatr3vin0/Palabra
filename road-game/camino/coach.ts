@@ -69,19 +69,41 @@ export function cue(raw:string,word=''):Cue{
 }
 
 // ---- small signs inside the scenes -----------------------------------------------------------------
+/** What each word on a small sign looks like. One list for all the roads: the same thing is the same picture everywhere. */
 const coachSigns:[RegExp,string][]=[
- [/(\d+)\s*\/\s*3 sellos/i,'💥 $1/3'],[/Cura (\d+%)/i,'🩹 $1'],[/\d+ de premio/i,''],[/(\d+) monedas?/gi,'🪙 $1'],[/Huevos devueltos/i,'🥚'],[/fuego en|^fuego (?=\d)/i,'🔥 '],[/Guardia en/i,'💂 '],[/Sombra en/i,'👻 '],[/Corre →/i,'→'],[/Fragmento de luz/i,'💎'],
- [/Manzana/i,'🍎'],[/Pista/i,'💡'],[/Vida|Corazón/i,'❤️'],[/Escudo/i,'🛡️'],[/Rojo · (?=\d)/i,'🟥 '],[/¡EXPLOTA!/i,'💣'],[/¡Corre! ·|¡Salta! · (?=\d)/i,'🏁'],[/(\d+) m$/,'$1'],[/(\d) s\b/g,'$1'],
- [/^¡Salta!$|^Salta$/,'⬆️'],[/Acción|^¡Ahora!/,'✋'],[/^VERDE$|^Pasa$/,'🟢'],[/^ROJO$|^Espera$/,'🔴'],[/^Mantén$/,'✋'],[/^Centro$/,'⏺️']
-]
-/** A sign becomes a picture and numbers; words stay only when they can be heard. '' = draw nothing. */
+ // whole phrases first
+ [/Faltan /i,'📦 '],[/Pan ×/i,'🍞 '],[/¡Gracias! (?=\d)/i,'🦆 '],[/Reloj congelado · |Pausa /i,'⏸️ '],[/Reliquia · /i,'🏺 '],
+ [/(\d+)\s*\/\s*3 sellos/i,'💥 $1/3'],[/\d+ de premio/i,''],[/([+−-]?\d+) monedas?/gi,'🪙 $1'],[/Huevos? devueltos?/i,'🥚'],[/Corre →/i,'→'],[/Fragmento de luz/i,'💎'],[/a cada lado/i,'↔️'],
+ [/¡Corre! ·|¡Salta! · (?=\d)/i,'🏁'],[/([+−-]?\d+) m\b/g,'🏁 $1'],[/([+−-]?\d+(?:[.,]\d+)?) s\b/g,'⏱️ $1'],[/(\d+)\s*\/\s*(\d+) (notas|patos)/i,(_,a,b,n)=>(n==='notas'?'🎵 ':'🦆 ')+a+'/'+b],
+ [/([+−-]?\d+|una?) (vidas?|corazones|corazón)/gi,(_,n)=>'❤️ '+n.replace(/una?/i,'1')],[/Vidas?|Corazones|Corazón/gi,'❤️'],[/([+−-]?\d+) (plata)/gi,'🥈 $1'],[/Moneda a la izquierda/i,'🪙 ⬅️'],[/Moneda a la derecha/i,'🪙 ➡️'],[/Nivel del agua/i,'🌊'],[/de la campana/i,'🔔'],[/Cuadro recto/i,'🖼️'],[/Isla sumergida/i,'🌊'],[/Viajero a bordo/i,'🧍'],[/Puente sin bandera/i,'🌉'],[/Gema al final/i,'💎'],[/Luz verde/i,'🟢'],[/Sin parar/i,'⚡'],
+ // commands
+ [/^¡?Salta!?(?=$| \d)/,'⬆️'],[/^¡?Agáchate!?$/,'⬇️'],[/^Frena$/,'🛑'],[/Acción|^¡Ahora!/,'✋'],[/^VERDE$|^Pasa$/,'🟢'],[/^ROJO$|^Espera$/,'🔴'],[/^Mantén$/,'✋'],[/^Centro$/,'⏺️'],[/¡?Gir[oa]!?/i,'🌀'],[/¡?Corre!?$/i,'🏃'],[/¡EXPLOTA!/i,'💣'],
+ // things
+ ...Object.entries({'Manzana':'🍎','Pista':'💡','Escudo':'🛡️','Rojo':'🟥','Burbujas?':'🫧','Sueño':'😴','Puertas?':'🚪','Carne':'🍖','Hielo':'🧊','Polvo':'💨','Tronco':'🪵','Peldaños?':'🪜','Hojas':'🍃','Arena':'⏳','Amanecer':'🌅',
+  'fuegos?|Calor':'🔥','Guardias?|Guardianes':'💂','Sombra':'👻','Curado|Cura':'🩹','Diente':'⚙️','Vueltas?':'🔄','Salida':'🚪','Aire':'🫧','Lluvia':'🌧️','Jarra':'🏺','Agua':'💧','Sosiego|Calma':'😌','Farol|Luz':'💡','Flores|Flor':'🌸','Resbala':'🧊','Viento':'💨',
+  'Fuerza|Carga|Pesado|pesada':'💪','Placa':'🔲','Puente':'🌉','Gema':'💎','Ascenso|Altura':'🧗','Monta':'🐴','Llaves?':'🔑','Enredo':'🪢','Leones|León':'🦁','Día':'☀️','Cuerda|Cable':'🪢','Rebotes?':'🤸','Mejor':'🏆','Frutas?':'🍇','Mapa':'🗺️',
+  'Nieve':'❄️','Abiert[oa]s?':'🔓','Cerrad[oa]s?':'🔒','Izquierda':'⬅️','Derecha':'➡️','Balsa':'🛶','Poza|Cascada|Rápidos':'🌊','Ligero':'🪶','Mecha':'🧨','Rescate':'🛟','Isla':'🏝️','Esclusa':'🚪','Pestillo':'🔩','Aceite':'🪔','Manos':'✋','Pasos?':'👣','Tiros':'🎯',
+  'Feria':'🎪','Muralla|Cornisa':'🏰','Escape':'🏃','Sellos?':'🏵️','Plata':'🥈','Ruido':'🔊','Despierto':'👀','Pared':'🧱','Vía':'🛤️','Monedas?':'🪙','Descenso|Abajo|Desciende':'⬇️','Arriba':'⬆️','Pan(?:es)?':'🍞','Sacos?':'🎒','Balón':'⚽','Gol':'🥅','Cocina|Sopa':'🍲','Piedra|Roca':'🪨',
+  'Paciencia':'⏳','Veredicto':'⚖️','Pruebas':'📜','Medicina':'💊','Tesoro|Cofre':'🎁','Refugio':'🏠','Espejo':'🪞','Raíz':'🌱','Reloj|Tiempo':'⏱️','Aro':'⭕','Barril':'🛢️','Bellota':'🌰','Atajo':'💨','Vecino':'🧍','Rechazos':'🙅','Mercado':'🛒','Huevos?':'🥚','Espinas':'🌵','Bichos':'🐜','Pozo|Caída':'🕳️','Gotas':'💧','Poco|Mucho':'♨️','Cadenas?':'🔗','Prisa|Impulso':'⚡','La hora':'🕐','Campana':'🔔','Furia':'😡','Florece':'🌸','Ataca':'⚔️','Peso':'⚖️','Dardo':'🎯'}).map(([k,v])=>[new RegExp('(?<!\\p{L})(?:'+k+')(?!\\p{L})','giu'),v+' '] as [RegExp,string])
+] as any
+const PICTURE=/\p{Extended_Pictographic}|[→←●○]/u
+/** A sign becomes pictures and numbers; words stay only when they can be heard. A number always has its picture, or it is not shown. '' = draw nothing. */
 export function sign(text:string,heard:(es:string)=>boolean){
- if(!/\p{L}/u.test(text)||heard(text))return text
- let t=text
- for(const [r,to] of coachSigns)t=t.replace(r,to)
- if(/^[^\d+−-]*\+\d+\s*$/.test(t)&&!/\p{Extended_Pictographic}/u.test(t))t='🪙 '+t
- t=t.replace(/[\p{L}¡!¿?.]+(\s+de)?/gu,' ').replace(/(\s*·\s*)+/g,'  ').replace(/\s{3,}/g,'  ').trim()
- return /\p{Extended_Pictographic}|→|[+−-]\d/u.test(t)?t:''
+ if(!/\p{L}/u.test(text)||/^\p{L}$/u.test(text))return text // a single letter is a tile of a word that is being spelled
+ if(!/^¡?(Salta|Frena|Espera|Acción|Pasa|Mantén|Centro)!?$/.test(text)&&heard(text))return text // what the thumb has to do is always a picture
+ let t=/^Faltan /.test(text)?text.replace(/(cero|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)$/,n=>String(['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'].indexOf(n))):text
+ t=t.replace(/\d+[.,]\d+/g,n=>String(Math.ceil(parseFloat(n.replace(',','.'))))) // whole numbers
+ for(const [r,to] of coachSigns)t=t.replace(r,to as string)
+ const parts:string[]=[]
+ for(let p of t.split(/\s*·\s*|\s{3,}|\. /)){
+  p=p.replace(/[\p{L}¡!¿?.:ºª×]+/gu,' ').replace(/\s+/g,' ').replace(/ (?=[%/])|(?<=\/) /g,'').trim()
+  if(!p)continue
+  const last=parts.length-1
+  if(PICTURE.test(p)){if(!parts.includes(p))parts.push(p)}
+  else if(/^[+−-]\d/.test(p)&&(last<0||/\d/.test(parts[last])))parts.push('🪙 '+p) // a prize without a name is coins
+  else if(/\d/.test(p)&&last>=0&&!/\d/.test(parts[last]))parts[last]+=' '+p // the number belongs to the picture before it
+ }
+ return parts.join('  ')
 }
 /** Every line of the coach for the connected paths: the app records them all. */
 export function coachLines(ids:number[],calls:Record<number,string[][]>,tips:Record<number,string[]>){

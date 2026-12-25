@@ -112,10 +112,10 @@ export function studyScreen(model:ReturnType<typeof recognition>,say:(word:strin
   if(leave){const out=button('✕',leave);out.setAttribute('aria-label','Salir');top.prepend(out)}
   row.style.cssText='display:flex;gap:2%;justify-content:center;padding:4px 3% 10px'
   caption.style.cssText='padding:4px 6px 10px;font-size:.85em'
-  caption.textContent=cardStyle.heardOnly?'👆':v.teaching?v.meaning+'   ·   Tap the picture':v.reveal>=0?v.meaning:'Elige'
+  caption.textContent=cardStyle.heardOnly?'👆':v.teaching?v.meaning+'   ·   Toca el dibujo':v.reveal>=0?v.meaning:'Elige'
   for(const [i,image] of v.faces.entries()){
    const b=button('',()=>{model.answer(i);paint()})
-   b.setAttribute('aria-label',v.teaching?'Continue':'Option '+(i+1))
+   b.setAttribute('aria-label',v.teaching?'Continuar':'Opción '+(i+1))
    b.style.cssText+=';width:min(32%,36dvh);aspect-ratio:1;display:grid;place-items:center;padding:2%;background:radial-gradient(circle at 50% 36%,#fffce5,#edc188);border:3px solid '+(v.reveal===i?'#31efbb':'#ffdf95')
    if(v.reveal>=0&&v.reveal!==i)b.style.opacity='.38'
    const c=document.createElement('canvas');c.width=c.height=240;c.style.position='static';c.style.width='100%';c.style.height='auto'
@@ -135,7 +135,7 @@ export function studyScreen(model:ReturnType<typeof recognition>,say:(word:strin
   }
   if(v.gesture){
    const sign=motions[v.gesture]
-   if(v.teaching)caption.textContent=cardStyle.heardOnly?sign+'  👆':v.meaning+' · '+sign+' · Continue'
+   if(v.teaching)caption.textContent=cardStyle.heardOnly?sign+'  👆':v.meaning+' · '+sign+' · Continuar'
    else{
     const pad=button('↔   ↕   ☝️   ✋',()=>{})
     pad.style.cssText+=';width:94%;height:min(27dvh,148px);font-size:26px;touch-action:none'

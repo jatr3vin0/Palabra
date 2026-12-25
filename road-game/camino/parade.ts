@@ -1,4 +1,5 @@
 import {scene} from './scene.ts'
+import {veil} from './art.ts'
 import {clamp} from './route.ts'
 
 const stallGates=[2.6,6.68]
@@ -239,10 +240,9 @@ export function paradeAct(...args:Parameters<typeof scene>){
    label(gaps[beat],d+1.02,numbers[beat%3])
   }
  }
- g.over=({box,w,h})=>{
-  if(!fog())return
-  box(0,0,w,h,'#f6d9bc9e')
-  for(let j=0;j<150;j++)box(w*(.5+.5*Math.sin(j)),(j*89+s.t*178)%h,10,15,['gold','teal','pink','#fff1bc'][j%4])
+ g.over=({c,box,w,h})=>{
+  const thick=veil(c,w,h,'#f6d9bc',!!fog(),.5)
+  for(let j=0;j<150*thick;j++)box(w*(.5+.5*Math.sin(j)),(j*89+s.t*178)%h,10,15,['gold','teal','pink','#fff1bc'][j%4])
  }
  g.measure=()=>beat
  return Object.assign(g,{fairState:()=>({bounces,thief,stolen,purse,shot,shots,origin,beat,guard,guardActive,roof,ride,trail,trailCoins:foundCoins.size,alleyCleared,alleyFails,crowdExit,blindStart,blindFault,confettiBonus,fog:fog(),flow:flow(),cart:cart(),cartDir:cartDir(),cartHit,gateHit,gates:stallGates.map((_,i)=>gateOpen(i)),alleyGates:alleyGates.map((_,i)=>gateOpen(i,true)),wheel:wheel(),shotY:airShot()})})

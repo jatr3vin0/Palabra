@@ -1,6 +1,6 @@
 import {tips,trails} from './trails.ts'
 import {clamp} from './route.ts'
-import {ink,world} from './art.ts'
+import {ink,world,headroom} from './art.ts'
 import {resolveHeartHit} from './armor.ts'
 import {robe} from './costume.ts'
 export function passage(main:any,signal:(kind:string,data?:any)=>void,finish:()=>void){
@@ -202,10 +202,10 @@ export function passage(main:any,signal:(kind:string,data?:any)=>void,finish:()=
 
 export function drawPassage(c:CanvasRenderingContext2D,g:ReturnType<typeof passage>,main:any,W:number,H:number){
  const {k,s,variant}=g,{box,line,poly,text,oval,star,at,draw}=ink(c),t=s.t;
- const scale=Math.min(W/16,H/11),cream='#fff1bc',gold='#ffc352',red='#bb493d',blue='#61ddd5',inked='#23243d';
+ const scale=H>W?W/12:Math.min(W/14,H/9.4),cream='#fff1bc',gold='#ffc352',red='#bb493d',blue='#61ddd5',inked='#23243d';
  const has=(...keys:string[])=>keys.includes(k);
  const bg=['#215c64','#503962','#34426a','#2d5448','#68414d','#8d4444','#594127','#126777'][Math.floor(main.level/5)];
- c.save();box(0,0,W,H,inked);c.translate((W-16*scale)/2,H*.82);c.scale(scale,scale);
+ c.save();box(0,0,W,H,inked);c.translate(W>16*scale?(W-16*scale)/2:Math.min(0,Math.max(W-16*scale,W*.5-s.x*scale)),Math.max(H*.82,s.y*scale+headroom(W,H,scale,.015*s.body)));c.scale(scale,scale);
  box(0,-9.5,16,10,bg);
  const zone=Math.floor(main.level/5);
  const emblem=['house','boat','shop','rock','arch','lamp','broom','portal','fire','water','wagon','flag','cross','pine','spring','grape','maul','lion','castle','dragon','darkLamp','firefly','bread','shop','bell','house','wagon','rock','plant','sheep','lock','pine','star','lamp','net','bee','grape','apple','dove','crown'][main.level];

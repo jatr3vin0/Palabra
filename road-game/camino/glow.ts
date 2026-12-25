@@ -112,6 +112,7 @@ export function glowAct(...args:Parameters<typeof scene>){
     spin=.76;spins++;poleTime=0;raftSpeed*=-.67;note('¡Giro! · Suelta el remo');emit('wood')
    }
    if(spin>0)spin-=dt
+   ;(s as any).spin=s.room===0?spin:0 // the shared whirl of costume.ts
    const force=spin>0?s.axis*-1.8:s.axis*9.5
    raftSpeed=clamp((raftSpeed+force*dt)*Math.exp(-(s.held?5.3:1.36)*dt),-4.85,4.85)
    s.x=clamp(s.x+raftSpeed*dt,.49,9.55)

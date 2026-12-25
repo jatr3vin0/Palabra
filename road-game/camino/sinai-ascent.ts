@@ -1,4 +1,4 @@
-import {ink,world,caption} from './art.ts'
+import {headroom,ink,world,caption} from './art.ts'
 import {robe} from './costume.ts'
 import {resolveHeartHit} from './armor.ts'
 import {clamp} from './route.ts'
@@ -127,7 +127,7 @@ export function ascent(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
 }
 export function paintAscent(c:CanvasRenderingContext2D,g:ReturnType<typeof ascent>,main:any,w:number,h:number){
  const {s,platforms,wagon,wind,windMarkers,refuge}=g,{box,at,draw,text,line,oval,poly}=ink(c)
- const u=Math.min(w/8.6,h/8),X=(x:number)=>w/2+(x-4)*u,Y=(y:number)=>.7*h+(s.slide?0:Math.max(0,s.y-.4))*u-y*u
+ const u=Math.min(w/8.6,h/8),X=(x:number)=>w/2+(x-4)*u,climbed=(s.slide?0:Math.max(0,s.y-.4))*u,rise=Math.max(0,headroom(w,h,u)-(.7*h+climbed-s.y*u)),Y=(y:number)=>.7*h+climbed+rise-y*u
  box(0,0,w,h,'#859eb4')
  if(!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=0;i<9;i++){const x=i*w/8;poly(i%2?'#66637d':'#63586b',x-w*.25,h,x,h*(.23+.22*Math.sin(i*13)),x+w*.25,h)}
  const icon=(x:number,y:number,k:string)=>at(X(x),Y(y),u*.012,()=>draw(k,s.t))
@@ -177,6 +177,6 @@ export function paintAscent(c:CanvasRenderingContext2D,g:ReturnType<typeof ascen
  }
  at(X(s.x),Y(s.y),u*.014,()=>{if(!robe(c,{...main,clock:s.t,ground:s.ledge>=0,v:s.v,vx:1},false))draw('runner',s.t)})
  if(s.plate&&!s.flight&&!s.slide)icon(s.x+.4,s.y+1,'plate')
- box(w*.12,h*.8,w*.76,33,'#302740',12)
- text(s.slide?'Sellos '+s.stars.toString(2).replace(/0/g,'').length+' / 3 · '+Math.floor(s.distance)+' / 29':'Fuerza '+s.power+'   ·   Sopa '+s.soup+'   ·   Carga '+Math.min(100,Math.floor((s.aim?s.force:s.hold)*100))+'%',w/2,h*.8+22,14)
+ const board=s.slide?'Sellos '+s.stars.toString(2).replace(/0/g,'').length+' / 3 · '+Math.floor(s.distance)+' / 29':'Fuerza '+s.power+'   ·   Sopa '+s.soup+'   ·   Carga '+Math.min(100,Math.floor((s.aim?s.force:s.hold)*100))+'%'
+ if(caption(board)){box(w*.12,h*.8,w*.76,33,'#302740',12);text(board,w/2,h*.8+22,14)}
 }
