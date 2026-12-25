@@ -1,7 +1,25 @@
 declare const CaminoWorld:{draw:(kind:string,...args:any[])=>boolean}
 export function world(kind:string,...args:any[]){
- return typeof CaminoWorld!=='undefined'&&CaminoWorld.draw(kind,...args)
+ return !painter&&typeof CaminoWorld!=='undefined'&&CaminoWorld.draw(kind,...args)
 }
+/** The app's painter (src/quest/roadart.ts there): the land, the ground, the ledges and every thing as one painted world, side view and road view alike. With it the 3D layer rests. */
+export interface Painter{
+ thing(c:CanvasRenderingContext2D,k:string,t:number):boolean
+ back(c:CanvasRenderingContext2D,w:number,h:number,road:number,room:number,scroll:number,rise:number):boolean
+ far(c:CanvasRenderingContext2D,w:number,y:number,road:number,room:number,scroll:number):boolean
+ slab(c:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,u:number,road:number,ox:number,room?:number):boolean
+ pool(c:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,u:number,ox:number,t:number,kind:'water'|'mud'|'lava'):boolean
+ band(c:CanvasRenderingContext2D,road:number,col:string,a:number,b:number,d:number,h:number,z:number,p:(x:number,d:number)=>{x:number,y:number,l:number},bottom:number,whole?:number):boolean
+ mist(c:CanvasRenderingContext2D,road:number,w:number,h:number,y:number):void
+ walled(road:number):boolean
+ wall(c:CanvasRenderingContext2D,road:number,side:number,v:number,z:number,p:(x:number,y:number,d:number)=>{x:number,y:number,l:number}):void
+ solid(c:CanvasRenderingContext2D,road:number,col:string,u:number,x:number,y:number):boolean
+ ladder(c:CanvasRenderingContext2D,x:number,y0:number,y1:number,w:number):boolean
+ jet(c:CanvasRenderingContext2D,x:number,y0:number,y1:number,w:number,t:number):boolean
+ edge(road:number,i:number,side:number):null|[thing:string,x:number,size:number]|false
+}
+export let painter:null|Painter=null
+export function setPainter(p:null|Painter){painter=p}
 /** The app's painted hero, set by costume.ts: also used where a scene draws the player as a small figure (mirrors, maps, the maze). */
 export const avatar:{paint:null|((c:CanvasRenderingContext2D,t:number)=>boolean)}={paint:null}
 // Signs inside the scenes. In the app every sign is either a picture with numbers or a word that can be heard (coach.ts, sign).
@@ -148,6 +166,7 @@ export function ink(c:CanvasRenderingContext2D){
  function draw(k:string,t=0){const n=(globalThis as any).__people;if(n&&!thing){const l=n.things||={};l[k]=(l[k]||0)+1} /* scripts/inspect/paths.cjs: the list of everything a road shows, for repainting it */thing++;try{shape_(k,t)}finally{thing--}}
  function shape_(k:string,t=0){
   if((k==='runner'||k==='boy')&&avatar.paint?.(c,t))return
+  if(painter?.thing(c,k,t))return
   if(!depth&&world('model',c,k,t))return
   depth++
   try{illustrate(k,t)}finally{depth--}

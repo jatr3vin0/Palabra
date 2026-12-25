@@ -125,8 +125,8 @@ export function nightAct(...args:Parameters<typeof scene>){
  g.paint=({icon,label,rect,poly,X,Y,line,oval,u})=>{
   if(!s.room){
    const radius=lamp(),i=cell(),depth=(d:number)=>-.72*d
-   poly('#352d41',X(4.05),Y(4.4),X(5.95),Y(4.4),X(10.8),Y(-4.2),X(-.8),Y(-4.2))
-   const lampColor=oil<.72?'#856747':'#b39456'
+   poly('#6e5646',X(4.05),Y(4.4),X(5.95),Y(4.4),X(10.8),Y(-4.2),X(-.8),Y(-4.2))
+   const lampColor=oil<.72?'#d8a45c55':'#ffdf8a7a' // light lies ON the path: you see the stones through it
    const lightWidth=Math.min(4.7,2.15+radius*.7)
    poly(lampColor,X(s.x-1.25),Y(0),X(s.x+1.25),Y(0),X(s.x+lightWidth),Y(depth(radius)),X(s.x-lightWidth),Y(depth(radius)))
    for(let j=1;j<=Math.floor(radius+.001);j++){

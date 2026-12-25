@@ -1,6 +1,6 @@
 import {tips,trails} from './trails.ts'
 import {clamp} from './route.ts'
-import {ink,world,headroom} from './art.ts'
+import {ink,world,headroom,painter} from './art.ts'
 import {resolveHeartHit} from './armor.ts'
 import {robe} from './costume.ts'
 export function passage(main:any,signal:(kind:string,data?:any)=>void,finish:()=>void){
@@ -205,11 +205,12 @@ export function drawPassage(c:CanvasRenderingContext2D,g:ReturnType<typeof passa
  const scale=H>W?W/12:Math.min(W/14,H/9.4),cream='#fff1bc',gold='#ffc352',red='#bb493d',blue='#61ddd5',inked='#23243d';
  const has=(...keys:string[])=>keys.includes(k);
  const bg=['#215c64','#503962','#34426a','#2d5448','#68414d','#8d4444','#594127','#126777'][Math.floor(main.level/5)];
- c.save();box(0,0,W,H,inked);c.translate(W>16*scale?(W-16*scale)/2:Math.min(0,Math.max(W-16*scale,W*.5-s.x*scale)),Math.max(H*.82,s.y*scale+headroom(W,H,scale,.015*s.body)));c.scale(scale,scale);
- box(0,-9.5,16,10,bg);
+ c.save();box(0,0,W,H,inked);const land=!!painter?.back(c,W,H,main.level,main.room||0,s.x*scale*.3,0);c.translate(W>16*scale?(W-16*scale)/2:Math.min(0,Math.max(W-16*scale,W*.5-s.x*scale)),Math.max(H*.82,s.y*scale+headroom(W,H,scale,.015*s.body)));c.scale(scale,scale);
+ if(!land)box(0,-9.5,16,10,bg);
  const zone=Math.floor(main.level/5);
  const emblem=['house','boat','shop','rock','arch','lamp','broom','portal','fire','water','wagon','flag','cross','pine','spring','grape','maul','lion','castle','dragon','darkLamp','firefly','bread','shop','bell','house','wagon','rock','plant','sheep','lock','pine','star','lamp','net','bee','grape','apple','dove','crown'][main.level];
  const sunset=c.createLinearGradient(0,-9,0,0);sunset.addColorStop(0,bg);sunset.addColorStop(1,['#d6bb7b','#aa6542','#548daf','#32795f','#914c62','#b2803a','#7f9eb2','#68a889'][zone]);
+ if(!land){
  c.fillStyle=sunset;c.fillRect(0,-10,16,12);
  c.save();c.globalAlpha=.52;
  const drift=(main.level%5)*.6-s.x*.05;
@@ -247,8 +248,9 @@ export function drawPassage(c:CanvasRenderingContext2D,g:ReturnType<typeof passa
  }
  for(const x of [1.3,14.7])at(x,-5.35,.013,()=>draw(emblem,t));
  c.restore();
+ }
  const pic=(id:string,x:number,y=0,r=1)=>at(x,-y,.016*r,()=>draw(id,t));
- const floor=(x:number,w:number,y=0)=>{world("platform",c,x,-y,w,.45,1,"#c78841");box(x,-y,w,y+2.1,'#764838');box(x,-y,w,.26,'#ecc178');for(let j=0;j<w-1;j++)box(x+j+.1,.32-y,.89,.42,'#a9694c',.04)};
+ const floor=(x:number,w:number,y=0)=>{if(land&&painter!.slab(c,x?x:-14,-y,(x?w:w+14)+(x+w>=16?14:0),14,1,main.level,0))return;world("platform",c,x,-y,w,.45,1,"#c78841");box(x,-y,w,y+2.1,'#764838');box(x,-y,w,.26,'#ecc178');for(let j=0;j<w-1;j++)box(x+j+.1,.32-y,.89,.42,'#a9694c',.04)};
  if(has('hook','vine','ice','pipe','glide','lift','slide')){
   if(k==='slide'){floor(0,1.5,3.6);poly('#c68950',1.5,-3.6,6,0,6,2,1.5,2);line(gold,.15,1.5,-3.6,6,0)}
   else floor(0,4.5,k==='glide'?4:0);

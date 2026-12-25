@@ -1,7 +1,7 @@
 import {dawn,lightRoad} from './horizon.ts'
 import {response} from './effects.ts'
 import {robe,rearHero,dress} from './costume.ts';
-import {caption,status,veil,signFilter,safeTop,headroom,TALL,ink,world,objectiveScale} from './art.ts';
+import {caption,status,veil,signFilter,safeTop,headroom,TALL,ink,world,objectiveScale,painter} from './art.ts';
 import {length,run,clamp,boatAt,logSink,afloat,ferry} from './route.ts';
 export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:number,H:number){
  const {s,task,goal,pickups}=g;
@@ -10,45 +10,56 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  const sand='#ffe3a1',shade='#44283d',water='#4daab3',green='#6a9c53',red='#c95837',cream='#fff2ce',timber='#864633';
  const gradient=c.createLinearGradient(0,0,0,H*.6);gradient.addColorStop(0,'#279aaf');gradient.addColorStop(.77,'#f9dfab');gradient.addColorStop(1,'#ffbf6d');
  c.fillStyle=gradient;c.fillRect(0,0,W,H);
- const maze=s.maze,wet=s.wet,sky=H*.173;
+ const land=!!painter
+ // Painted, the land needs room under the hearts and the words: upright its horizon lies lower.
+ const maze=s.maze,wet=s.wet,sky=H*(land&&H>W?.255:.173);
  if(maze){const dawn=c.createLinearGradient(0,0,0,H*.4);dawn.addColorStop(0,'#9b5371');dawn.addColorStop(.8,'#ffc37c');c.fillStyle=dawn;c.fillRect(0,0,W,H*.45)}
  if(wet){const mist=c.createLinearGradient(0,0,0,sky*2);mist.addColorStop(0,'#406885');mist.addColorStop(1,'#c9e9dd');c.fillStyle=mist;c.fillRect(0,0,W,sky*2)}
+ const bend=(d:number)=>Math.sin(d*.063)*1.2+Math.sin(d*.13)*.52;
+ const painted=land&&!s.well&&painter!.far(c,W,s.front?H*.47:sky+H*.075,s.level,s.room||0,(bend(z+30)-bend(z))*W*.05+s.x*W*.012)
+ // out of the mine: the green land grows out of the dark, no cut
+ if(painted&&s.mine&&z>560){c.save();c.globalAlpha=clamp((z-560)/24,0,1);painter!.far(c,W,sky+H*.075,s.level,98,0);c.restore()}
+ if(!painted){
  oval(W*.73,H*.205,43*u,43*u,'#fff7c5');
  for(let i=0;i<8;i++){const x=(i*243+t*4)%(W+300)-150,y=sky-37*u*(i%4);for(let j=-2;j<=2;j++)oval(x+j*30*u,y,(42-Math.abs(j)*6)*u,(28-Math.abs(j)*8)*u,'#fff7dd')}
  for(let k=0;k<3;k++)for(let i=-1;i<W/(132*u)+2;i++){
  const x=(i*132+61*k-z*(k+1)*.36%132)*u,y=sky+(k*43-25+25*Math.sin(i*7+k))*u;
  oval(x,y+115*u,120*u,115*u,['#88a8a1','#5d9485','#357c68'][k])}
  if(s.level<2)dawn(c,W,H,sky,z,wet)
+ }
  if(s.well){
  box(0,0,W,H,'#342735');for(let j=0;j<11;j++)for(let i=-1;i<W/96;i++)box(i*96+(j%2)*48,64*j,93,61,'#504056',6);
  const base=H*.75;box(0,base,W,H-base,timber);
  for(let i=0;i<3;i++)if(!(s.planks&(1<<i)))at(W*.33+(4+4*i-z)*95*u,base,u,()=>draw('boards'));
  at(W*.33,base-s.y*82*u,u,()=>draw('boy',t));text('Rompe las tres tablas con ↓',W/2,H*.3,22*u);return
  }
- if(s.mine){c.save();c.globalAlpha=clamp((595-z)/20,0,1);box(0,0,W,H*.41,'#191528');c.restore()}
+ if(s.mine&&!painted){c.save();c.globalAlpha=clamp((595-z)/20,0,1);box(0,0,W,H*.41,'#191528');c.restore()}
  if(s.level<2&&world('road',c,W,H,g,false,{...ink(c),ferry,sign:caption,top:safeTop(W,H),veil:(color:string,on:boolean,much:number)=>veil(c,W,H,color,on,much),hero:dress.paint?(x:number,y:number,k:number,t:number,wet:boolean)=>rearHero(c,s,x,y,k,t,wet):null}))return
  if(s.level>=2){
   c.save();c.beginPath();c.rect(0,0,W,H*.26);c.clip()
   world('backdrop',c,W,H*.34,s.level,z*.2,s.mine||s.maze,false)
   c.restore()
  }
- const bend=(d:number)=>Math.sin(d*.063)*1.2+Math.sin(d*.13)*.52;
- const scale=Math.max(Math.min(H*.14,W*.131),W>H?H*.155:0);
+ const deep=H*(.807)-sky // from the horizon to his feet
+ const scale=Math.max(Math.min(H*.14,W*(land&&H>W?.168:.131)),W>H?H*.155:0);
  // A high jump sideways: the eye rises with him, near ground sinks more than far ground, and his head stays below the hearts and the words.
- const feet=sky+H*.634-s.y*scale,lift=Math.max(0,headroom(W,H,scale,.01)-(s.front?H*.586-s.y*scale:feet));
+ const feet=sky+deep-s.y*scale,lift=Math.max(0,headroom(W,H,scale,.01)-(s.front?H*.586-s.y*scale:feet));
  const project=(x:number,y:number,d:number)=>{
   const q=6/(6+d),l=scale*q;
   const a=z+d;
   const crest=clamp((a-129)/9,0,1)*clamp((243-a)/11,0,1)*1.45;
   const mound=a>397&&a<420?Math.sin(Math.PI*(a-397)/23)*clamp(-x,0,1)*1.4:0;
   if(s.front)return {x:W/2+(x-s.x*.45)*scale*clamp(.97+d*.01,.9,1.25),y:H*(.586+d*.033)+lift-y*scale,l:scale*clamp(.97+d*.01,.9,1.25)};
-  const height=s.crossing||s.flowers||s.woods?0:s.ravine?(Math.max(0,x-.52)-Math.max(0,s.x-.52))*.48:s.meadow||s.saltRoad||s.mine?0:s.fair||s.fog||s.valley?0:s.lions?0:s.wall?((a>=140&&a<280&&x<-.85?1.1:0)-s.loft)*.65:maze?0:wet?(clamp((a-680)/20,0,1)-clamp((z-680)/20,0,1))*1.4:crest+mound-s.loft;
+  const height=s.crossing||s.flowers||s.woods?0:s.ravine?(Math.max(0,(painted?Math.min(x,3.6):x)-.52)-Math.max(0,s.x-.52))*.48:s.meadow||s.saltRoad||s.mine?0:s.fair||s.fog||s.valley?0:s.lions?0:s.wall?((a>=140&&a<280&&x<-.85?1.1:0)-s.loft)*.65:maze?0:wet?(clamp((a-680)/20,0,1)-clamp((z-680)/20,0,1))*1.4:crest+mound-s.loft;
   y+=height;
-  return {x:W/2+(x+bend(z+d)-bend(z)-s.x*.45)*l,y:sky+(H*.634+lift)*q-y*l,l}
+  return {x:W/2+(x+bend(z+d)-bend(z)-s.x*.45)*l,y:sky+(deep+lift)*q-y*l,l}
  };
 
  function band(a:number,b:number,d:number,h:number,col:string){
   const j=project(a,0,d),k=project(b,0,d),p=project(a,0,d+h),q=project(b,0,d+h);
+  // On the hill the ground bends at -1 and 0: one straight piece from edge to edge would cut through the road.
+  const own=(l:number,r:number)=>painter!.band(c,s.level,col,l,r,d,h,z,(x,e)=>project(x,0,e),H,b-a)
+  if(painted&&(a<-1&&b>0&&Math.abs(project(-1,0,d+h).y-project(0,0,d+h).y)>.3?[[a,-1],[-1,0],[0,b]].map(([l,r])=>own(l,r)).every(Boolean):own(a,b)))return
   if(!world("tile",c,j,k,p,q,col))poly(col,j.x,j.y+1,k.x,k.y+1,q.x,q.y,p.x,p.y)
  }
  for(let i=Math.ceil(z+52);i>z-4;i--){
@@ -69,7 +80,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    band(-55,55,d,1,'#273c36');band(-3.2,3.2,d,1,i%2?'#5b8042':'#59733e');band(-1.1,1.1,d,1,'#8e5c4c');continue
   }
   if(s.ravine){
-   band(-60,60,d,1,'#301f3c');band(-3.3,.2,d,1,'#e8bb74');band(.5,3.3,d,1,i%2?'#a0705c':'#8c5b49');
+   if(painted){band(-60,.2,d,1,'#301f3c');band(3.3,60,d,1,'#301f3c')}else band(-60,60,d,1,'#301f3c');band(-3.3,.2,d,1,'#e8bb74');band(.5,3.3,d,1,i%2?'#a0705c':'#8c5b49');
    if(i%3===0||i%28<10)band(.2,.5,d,1,timber);
    continue
   }
@@ -81,11 +92,11 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(s.saltRoad){
    band(-55,55,d,1,'#b2c2ca');band(-3.4,3.4,d,1,i%2?'#796b7e':'#7b7284');
    band(-1.35,1.35,d,1,i%4?'#e8f6fa':'#d7edf8');
-   if(i%4===0)band(-.12,.12,d,.4,timber);continue
+   if(i%4===0&&!painted)band(-.12,.12,d,.4,timber);continue
   }
   if(s.mine){
    const walk=i>=280&&i<364||i>=560;
-   const sun=clamp((i-575)/20,0,1);band(-55,55,d,1,`rgb(${25+178*sun},${26+154*sun},${41+72*sun})`);
+   const sun=clamp((i-575)/20,0,1);band(-55,55,d,1,painted&&i>585?'#809444':`rgb(${25+178*sun},${26+154*sun},${41+72*sun})`);
    band(-3.2,3.2,d,1,walk?'#73493c':'#4a4150');
    if(walk)band(-3.2,3.2,d,.14,'#b58551');
    else for(const x of [-1.6,0,1.6]){
@@ -155,9 +166,9 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    continue
   }
   band(-60,60,d,1,well?water:orch?'#93ad49':sec===4?'#dea545':'#cb9452');
-  band(-3.62,3.62,d,1,roof?'#933e32':well?'#93847d':'#d8944b');
+  if(!painted)band(-3.62,3.62,d,1,roof?'#933e32':well?'#93847d':'#d8944b');
   band(-3.4,3.4,d,1,roof?(i%2?'#ca5431':'#da6336'):well?(i%2?'#d9b58d':'#e6bd99'):orch?'#e2b256':i%2?'#edbe78':'#edbd72');
-  if(!roof&&!orch&&!well&&s.level===0){
+  if(!painted&&!roof&&!orch&&!well&&s.level===0){
    for(let l=-4;l<4;l++){
     const a=(l+(i%2?.5:0))*.85
     band(a,a+.84,d,.96,['#b67753','#c4875c','#dba16c','#d19562'][Math.abs((i*13+l*l+7*l)%4)])
@@ -167,15 +178,16 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    }
   }
   if(i>132&&i<239){band(-.55,.55,d,1,shade);for(let edge of [-.76,.55])band(edge,edge+.21,d,1,sand)}
-  for(let x of [-3.4,3.24])band(x,x+.16,d,1,roof?sand:green);
-  for(let j=0;j<4;j++){
+  if(!painted||roof)for(let x of [-3.4,3.24])band(x,x+.16,d,1,roof?sand:green);
+  if(!painted)for(let j=0;j<4;j++){
    const x=3.06*Math.sin(i*715+j*49);
    if(!roof||Math.abs(x)>.7)band(x,x+.27,d+.12*j,.12,'#74393e25')
   }
   if(i>=606&&i<611){band(-3.5,3.5,d,1,water);if(s.effect==='bridge'||s.effect==='cross')band(-2.8,-.12,d,.9,timber)}
  }
+ if(painted)painter!.mist(c,s.level,W,H,s.front?H*.46:sky+H*.06)
  world("flush",c,true)
- if(s.level<2)lightRoad(c,W,H,sky+H*.053,wet)
+ if(s.level<2&&!painted)lightRoad(c,W,H,sky+H*.053,wet)
  const list:{d:number,paint:()=>void}[]=[];
  function place(x:number,y:number,d:number,k:number,fn:()=>void){
   if(d< -2.1||d>48)return;
@@ -185,6 +197,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   list.push({d,paint:()=>at(p.x,p.y,p.l*k/100,fn)})
  }
  function tree(i:number){
+  if(painted){draw(s.level===1||s.level===20||s.level===29?'pine':'tree');return}
   box(-14,-186,28,187,timber,10);line(timber,14,0,-61,-58,-139);
   for(let j=-1;j<=1;j++){
    const x=j*56,y=-204+Math.abs(j)*40;
@@ -194,6 +207,8 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  }
  for(let i=Math.floor(z/3)*3;i<z+43;i+=3)for(let side of [-1,1]){
   const v=s.mine?i:i+(side+1)*.8;
+  if(painted&&painter!.walled(s.level)&&i-z>-6)list.push({d:Math.max(0,i-z+1.5),paint:()=>painter!.wall(c,s.level,side,i,z,project)})
+  if(painted){const own=painter!.edge(s.level,i,side);if(own!==false){if(own)place(side*own[1],0,v-z,own[2],()=>{if(side<0)c.scale(-1,1);draw(own[0],t)});continue}}
   if(s.crossing){if(i<140||i>=560||i%28>23)place(side*3.65,0,v-z,1.57,()=>draw(i%3===0&&i%2?'palm':'lamp'));continue}
 
   if(s.flowers){place(side*3.72,0,v-z,1.42,()=>{box(-54,-144,108,171,'#f5dfbd',5);oval(0,-153,68,59,green);for(let j=0;j<11;j++)oval(53*Math.sin(i+2*j),-150+44*Math.cos(j*7),12,11,j%2?'#fbc5d1':sand)});continue}
@@ -380,7 +395,8 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(s.woods){
   const root=s.secret&&s.n===15;
   if(root){box(0,0,W,H*.34,'#281c32');place(0,0,24-z%28,1.5,()=>draw('bridge'))}
-  if(s.n>=10&&s.n<15)for(let i=0;i<5;i++)oval(W*(.5+.36*Math.sin(t+i*.34)),H*(.23+.11*i),W*.37,H*.15,'#bec1d054');
+  if(s.n>=10&&s.n<15)for(let i=0;i<5;i++){const x=W*(.5+.36*Math.sin(t+i*.34)),y=H*(.23+.11*i);if(!painted){oval(x,y,W*.37,H*.15,'#bec1d054');continue}
+   const r=W*.42,f=c.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,'#cdd2ea8c');f.addColorStop(1,'#cdd2ea00');c.fillStyle=f;c.fillRect(x-r,y-r,r*2,r*2)}
   if((s.n>=5&&s.n<10||s.n>=20)&&z%28<6)for(let j=0;j<9;j++)place(.91+1.58*Math.sin(s.enemyTime*3+j),.42+.25*Math.cos(j+t*3),4-z%28,.41,()=>draw('bee',t));
   place(0,0,3-z%28,1.75,()=>draw('soil'));
   if(s.hunt&&!s.huntDelay)place(0,0,-1.4,1.15,()=>draw(task()[3][0].art))
@@ -434,7 +450,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(s.fx&&s.effect==='mark')place(-1.8,0,1,1,()=>draw('mark',t));
  if(s.fx&&s.effect==='splash')place(1,0,1,1,()=>{for(let n=-3;n<=3;n++)oval(13*n,-44*Math.abs(Math.cos(n+t*4)),6,8,water)});
  if(s.fx&&s.effect==='ring')for(let i=1;i<5;i++){const r=(1.5-s.fx)*140+i*12;c.strokeStyle='#ffebb791';c.lineWidth=3;c.beginPath();c.arc(W/2,H*.48,r*u,0,Math.PI*2);c.stroke()}
- if(s.level===0&&s.n===22&&s.phase===0){box(0,sky,W,H*.36,'#e5f3f5a1')}
+ if(s.level===0&&s.n===22&&s.phase===0){const f=c.createLinearGradient(0,sky*.8,0,sky+H*.42);f.addColorStop(0,'#e5f3f500');f.addColorStop(.3,'#e5f3f5b8');f.addColorStop(.75,'#e5f3f588');f.addColorStop(1,'#e5f3f500');c.fillStyle=f;c.fillRect(0,0,W,H)}
  if(s.level===0&&s.n===24)place(0,0,700-z,1.6,()=>{draw('arch');star(0,-180,31,sand)});
  if(maze){
    if(s.n===24)place(0,0,699-z,2.3,()=>{draw('castle');at(0,0,.82,()=>draw('arch'))});

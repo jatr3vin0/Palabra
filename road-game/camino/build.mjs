@@ -22,7 +22,8 @@ if(process.argv.includes('--check-strings')){
  if(strings!==read('STRINGS.json'))throw Error('STRINGS.json out of date')
 }else writeFileSync(new URL('STRINGS.json',import.meta.url),strings);
 const hostBody=bundle([...files.filter(f=>!['atlas','app'].includes(f)),'courses','coach-lines','coach','director','host']);
-writeFileSync(new URL('road.mjs',import.meta.url),visual+'\nconst HOST_GLOSS='+JSON.stringify(Object.fromEntries(JSON.parse(read('../data/words-1000.json')).map(w=>[w.es,w.en])))+';\n'+hostBody+'\nlet assetsReady; function preparePilgrim(){return assetsReady??=loadPilgrim('+JSON.stringify(sheets)+').then(()=>{dressed=true})}\n'+'\nexport {createRoadGame,pathWords};\nexport const STRINGS='+strings+';\n');
+// The app draws the hero (cfg.hero.paint) and everything else (cfg.art) itself: its file needs neither the 3D library nor the old hero sheets.
+writeFileSync(new URL('road.mjs',import.meta.url),'const HOST_GLOSS='+JSON.stringify(Object.fromEntries(JSON.parse(read('../data/words-1000.json')).map(w=>[w.es,w.en])))+';\n'+hostBody+'\nfunction costume(){} function loadPilgrim(){return Promise.resolve()}\n'+'\nexport {createRoadGame,pathWords};\nexport const STRINGS='+strings+';\n');
 import {existsSync} from 'node:fs';
 if(catalog.every(c=>existsSync('replays/'+c.id+'.gz'))){
  const traces=catalog.map(c=>readFileSync('replays/'+c.id+'.gz').toString('base64'));

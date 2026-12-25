@@ -1,5 +1,5 @@
 import {dawn,lightRoad} from './horizon.ts'
-import {caption,veil,safeTop,ink,signFilter,signTop,world} from './art.ts'
+import {caption,veil,safeTop,ink,signFilter,signTop,world,painter} from './art.ts'
 import {robe,rearHero,dress} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
@@ -383,8 +383,8 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   box(x-width/2,y-f,width,1.6*f,color,6);text(str,x,y+.14*f,f,'#ffefcd')
  }
  if(night){
-  const a=w/14
-  for(let j=0;j<16;j++){box(a*j,base,a-2,h,'#19203c');line('#466074',3,a*j,base,a*j+a,base)}
+  const a=w/14,cellar=painter?.back(c,w,h,main.level,99,0,0)&&painter.slab(c,-u,base,w+2*u,h,u,main.level,0,99)
+  if(!cellar)for(let j=0;j<16;j++){box(a*j,base,a-2,h,'#19203c');line('#466074',3,a*j,base,a*j+a,base)}
   for(const j of [1,13]){
    const door=j*a
    const middle=clamp(door,55,w-55)
@@ -397,7 +397,8 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
  }
  dawn(c,w,h,h*.22,s.z,river)
  if(world('road',c,w,h,g,true,{...ink(c),sign:caption,top:safeTop(w,h),veil:(color:string,on:boolean,much:number)=>veil(c,w,h,color,on,much),hero:dress.paint?(x:number,y:number,k:number,t:number,wet:boolean)=>rearHero(c,s,x,y,k,t,wet):null}))return
- const horizon=h*.16
+ const horizon=h*(painter&&h>w?.25:.16),deep=h*.81-horizon,land=!!painter?.far(c,w,horizon+deep*.155,main.level,s.room||0,s.x*w*.02)
+ if(!land){
  oval(.73*w,horizon*.8,u*.68,u*.68,'#ffdda0')
  for(let i=0;i<16;i++){
   const x=(i/12*w-s.z*1.3+w*3)%(w*1.25)-.1*w
@@ -405,13 +406,17 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
  }
  box(0,horizon,w,h,river?'#25433a':'#664148')
  dawn(c,w,h,horizon,s.z,river)
+ }
  const project=(d:number)=>u*7/(7+d)
- function strip(d:number,e:number,a:number,b:number,col:string){
+ function strip(d:number,e:number,a:number,b:number,col:string,raw=false){
+  if(land&&!raw&&painter!.band(c,main.level,col,a,b,d,e-d,s.z,(x,f)=>({x:mid+x*project(f),y:horizon+(deep/u)*project(f),l:project(f)}),h))return
   const m=project(d),n=project(e)
-  poly(col,mid+a*m,horizon+(h*.65/u)*m,mid+b*m,horizon+(h*.65/u)*m,mid+b*n,horizon+(h*.65/u)*n,mid+a*n,horizon+(h*.65/u)*n)
+  poly(col,mid+a*m,horizon+(deep/u)*m,mid+b*m,horizon+(deep/u)*m,mid+b*n,horizon+(deep/u)*n,mid+a*n,horizon+(deep/u)*n)
  }
  for(let j=Math.floor(s.z)+34;j>=s.z-6;j--){
   const d=j-s.z
+  if(land)strip(d,d+1,-60,60,river?'#93ad49':'land')
+  if(land&&!river&&objects.some(o=>o.k==='gap'&&j>=o.z&&j<o.z+4))strip(d,d+1,-3,3,'#2a1b33',true)
   if(!objects.some(o=>o.k==='gap'&&j>=o.z&&j<o.z+4)){
    strip(d,d+1,-3,3,river?(j%2?'#27869d':'#308ea3'):j<3?'#dba16c':j%2?'#b96642':'#ce8050')
    if(river){
@@ -419,28 +424,28 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
      const x=2.65*Math.sin(j*47+k*9)+.1*Math.cos(s.t*3+k)
      strip(d+k*.09,d+k*.09+.034,x,x+.28,Math.abs(x-1)<.45?'#ffdd94ab':'#a3e3d456')
     }
-   }else if(j>=3)for(let l=-3;l<3;l++){
+   }else if(j>=3&&!land)for(let l=-3;l<3;l++){
     strip(d,d+1,l,l+.08,'#773644')
     strip(d,d+1,l+.08,l+.19,'#ffb47398')
     strip(d,d+.12,l,l+1,'#64223588')
    }
-   if(!river)for(const l of [-3,2.85])strip(d,d+1,l,l+.15,'#ffda91')
+   if(!river&&!land)for(const l of [-3,2.85])strip(d,d+1,l,l+.15,'#ffda91')
   }
-  if(j%5===0)for(const l of [-4,4])at(mid+l*project(d),horizon+(h*.65/u)*project(d),project(d)*.015,()=>{if(river){oval(0,0,79,24,'#508552');for(let n=-2;n<=2;n++)line('#91b25d',6,n*17,0,n*20,-40-20*Math.cos(j+n))}else draw('house',s.t)})
+  if(j%5===0)for(const l of [-4,4])at(mid+l*project(d),horizon+(deep/u)*project(d),project(d)*.015,()=>{if(river&&land)draw('art:r-reedpond:150');else if(river){oval(0,0,79,24,'#508552');for(let n=-2;n<=2;n++)line('#91b25d',6,n*17,0,n*20,-40-20*Math.cos(j+n))}else draw('house',s.t)})
  }
- lightRoad(c,w,h,horizon+(h*.65/u)*project(35),river)
+ if(land)painter!.mist(c,main.level,w,h,horizon+(deep/u)*project(34));else lightRoad(c,w,h,horizon+(deep/u)*project(35),river)
  if(river&&s.z>50&&s.z<82){
   for(const [index,offset] of [0,.7,1.4].entries()){
    const distance=81.4+offset-s.z
    if(distance<-.8)continue
    const scale=project(distance)
-   at(mid+(1.76+index*.45)*scale,horizon+(h*.65/u)*scale,
+   at(mid+(1.76+index*.45)*scale,horizon+(deep/u)*scale,
     scale*.012,()=>draw('boulder',0))
   }
  }
  if(!river&&s.z>rooftop.start-25&&s.z<rooftop.end+2){
   const from=project(Math.max(-6,rooftop.start-s.z)),to=project(rooftop.end-s.z)
-  const base=h*.65/u-rooftop.height
+  const base=deep/u-rooftop.height
   poly('#83493b',mid-rooftop.halfWidth*from,horizon+base*from,
    mid+rooftop.halfWidth*from,horizon+base*from,
    mid+rooftop.halfWidth*to,horizon+base*to,
@@ -448,10 +453,10 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
  }
  for(const o of [...objects].sort((a,b)=>b.z-a.z)){
   const d=o.z-s.z
-  if(o.used&&o.k==='shell'&&d>-2){at(mid+o.x*project(d),horizon+(h*.65/u)*project(d),project(d)*.012,()=>{c.scale(1,-.6);draw('shell',s.t)});continue}
-  if(o.k==='bomb'&&o.used&&d>-2&&o.timer&&s.t-o.timer<.5)at(mid+o.x*project(d),horizon+(h*.65/u)*project(d),.9,()=>draw('fire',s.t))
+  if(o.used&&o.k==='shell'&&d>-2){at(mid+o.x*project(d),horizon+(deep/u)*project(d),project(d)*.012,()=>{c.scale(1,-.6);draw('shell',s.t)});continue}
+  if(o.k==='bomb'&&o.used&&d>-2&&o.timer&&s.t-o.timer<.5)at(mid+o.x*project(d),horizon+(deep/u)*project(d),.9,()=>draw('fire',s.t))
   if(o.used||d>25||d< -2)continue
-  const a=project(d),x=mid+a*o.x,waterY=horizon+a*h*.65/u
+  const a=project(d),x=mid+a*o.x,waterY=horizon+a*deep/u
   const sinking=o.k==='sink'&&o.timer
    ? .43*(1-clamp((o.timer-s.t)/(o.label==='rápido'?1.3:2),0,1)) : 0
   const lift=o.k==='lift' ? .8*(1+Math.sin(s.t*3)) : 0
@@ -464,7 +469,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
    }
   }
   if(o.k==='bomb')(s as any).blastAt={u:x/w,v:(y-a*.75)/h}
-  oval(x-a*.13,horizon+a*(h*.65/u),a*.56,a*.15,'#14203562')
+  oval(x-a*.13,horizon+a*(deep/u),a*.56,a*.15,'#14203562')
   at(x,y,a*.013,()=>{
    
    if(o.k==='gate'||o.k==='bankSide'){
@@ -488,7 +493,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   })
   if(o.k!=='dye'&&o.k!=='line'&&o.label&&d>1&&d<10&&(o.k!=='duck'||d<6))tag(o.timer&&o.k==='bomb'?'¡Explota! '+Math.ceil(s.fuse):o.label,x,y-a*(o.k==='line'?2.35:1.45),o.label==='rojo'?'#a72727':o.label==='azul'?'#194282':'#22304a')
  }
- const x=mid+s.x*u,y=horizon+h*.65
+ const x=mid+s.x*u,y=horizon+deep
  oval(x,y,u*.44,u*.13,'#31203277')
  const avatarLift=s.y+(river?s.liftY:0)
  at(x,y-avatarLift*u,u*.012,()=>{

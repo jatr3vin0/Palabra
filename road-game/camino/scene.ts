@@ -1,4 +1,4 @@
-import {caption,status,signFilter,ink,signTop,world,headroom,safeTop} from './art.ts'
+import {caption,status,signFilter,ink,signTop,world,headroom,safeTop,painter} from './art.ts'
 import {robe} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
@@ -46,8 +46,11 @@ export function scene(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
  }
  return state
 }
-function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,t:number}}){
- const {s}=g,{at,box,text,line,draw,oval,poly,star}=ink(c)
+function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,t:number},main?:any}){
+ const {s}=g,pen=ink(c),{at,text,line,draw,oval,star}=pen,road=g.main?.level??0
+ // Painted: a big wall or slope of a chapter gets the stones or planks of its road under its own colour (a small sign or a see-through light stays as it is).
+ const box=(x:number,y:number,b:number,d:number,f:string,r=0)=>{if(painter&&/^#[0-9a-f]{6}$/i.test(f)&&b>u*.8&&d>u*.8){c.beginPath();c.roundRect(x,y,b,d,r);if(painter.solid(c,road,f,u,x,y))return}pen.box(x,y,b,d,f,r)}
+ const poly=(f:string,...v:number[])=>{if(painter&&/^#[0-9a-f]{6}$/i.test(f)&&v.length>=8){const xs=v.filter((_,i)=>!(i&1)),ys=v.filter((_,i)=>i&1),w=Math.max(...xs)-Math.min(...xs),d=Math.max(...ys)-Math.min(...ys);if(w>u*1.5&&d>u*1.5){c.beginPath();for(let i=0;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);c.closePath();if(painter.solid(c,road,f,u,v[0],v[1]))return}}pen.poly(f,...v)}
  const u=Math.min(w/10.5,h/8.9),person=g.s as any
  const edge=signFilter&&w>h?.16:.39,camera=clamp(s.camera,person.x-w*edge/u,person.x+w*edge/u)
  const floor=clamp(h*.71-(person.rise||0)*u,person.y*u+Math.max(h*.23,headroom(w,h,u,.014*(person.scale||1))),person.y*u+h*.81)
@@ -77,15 +80,16 @@ function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,
   if(signFilter&&/\p{L}{2}/u.test(str)&&(Math.abs(x-person.x)>2.4||Math.abs(y-person.y)>2.6))return
   if(str&&X(x)>=-u*.35&&X(x)<=w+u*.35&&Y(y)>0&&Y(y)<h+u*.4)label(x,y+1.25*size,str)
  }
- const rect=(x:number,y:number,b:number,d:number,color:string)=>{box(X(x),Y(y+d),b*u,d*u,color,3);if(b>=.55&&d>=.15)world('platform',c,X(x),Y(y+d),b*u,d*u,u,color)}
+ const rect=(x:number,y:number,b:number,d:number,color:string)=>{if(b>=1.4&&d>=.15&&d<=1.2&&b>d*1.6&&painter?.slab(c,X(x),Y(y+d),b*u,d*u,u,g.main?.level??0,camera*u))return;box(X(x),Y(y+d),b*u,d*u,color,3);if(b>=.55&&d>=.15)world('platform',c,X(x),Y(y+d),b*u,d*u,u,color)}
  return {c,u,w,h,X,Y,label,icon,rect,at,box,text,line,draw,oval,poly,star}
 }
 export function paintScene(c:CanvasRenderingContext2D,g:ReturnType<typeof scene>,main:any,w:number,h:number){
  const {s}=g,p=brush(c,w,h,g),{box,at,X,Y,u,draw,text}=p
  c.save()
  const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,s.sky);sky.addColorStop(1,'#f2c992');c.fillStyle=sky;c.fillRect(0,0,w,h)
- box(0,Y(0),w,h,s.ground);box(0,Y(0),w,5,'#ecb870')
- if(!world('backdrop',c,w,h,main.level,s.x+s.room*6,[5,6,7,8,10,16,18,21,22,24,26,30,33,39].includes(main.level),true))scenery(p,main.level,s.t,s.x)
+ const land=painter?.back(c,w,h,main.level,s.room,(s.camera+s.room*6)*u*.25,clamp(s.y/12,0,1))
+ if(!painter?.slab(c,-u,Y(0),w+u*2,h,u,main.level,(s.camera+s.room*6)*u,s.room)){box(0,Y(0),w,h,s.ground);box(0,Y(0),w,5,'#ecb870')}
+ if(!land&&!world('backdrop',c,w,h,main.level,s.x+s.room*6,[5,6,7,8,10,16,18,21,22,24,26,30,33,39].includes(main.level),true))scenery(p,main.level,s.t,s.x)
  ;(s as any).origin={u:X(s.x)/w,v:Y(s.y+.8)/h}
  ;(s as any).nearLabel=''
  g.paint(p)
