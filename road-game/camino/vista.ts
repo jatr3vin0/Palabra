@@ -241,10 +241,10 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   }
 
   if(s.valley){place(4.45*side,0,v-z,1,()=>{
-   const h=s.counters===3?79:270+120*Math.sin(i);
+   const roof=i>140&&i<280&&side<0,h=s.counters===3?79:roof?330+50*Math.sin(i):270+120*Math.sin(i);
    poly('#30223b',-120,40,-84,-h,48,-h-61,123,40);poly('#502e48',-84,-h,48,-h-61,66,-15);
    if(i%9===0)at(-side*114,-8,1.33,()=>draw(s.counters===3||i>395?'lamp':'fire',t));
-   if(i>140&&i<280&&side<0)box(0,-322,350,42,'#3b2a42')
+   if(roof){poly('#3b2a42',-20,-h-20,120,-352,344,-338,352,-312,250,-290,96,-262,30,-190);poly('#6b4a60',-20,-h-20,120,-352,344,-338,340,-328,120,-338,0,-h-6);for(const [x,l] of [[130,58],[205,40],[286,50]])poly('#2c1d36',x-15,-290,x+17,-292,x+2,-290+l)} // the rock leans over the low lane: before, a bare bar floated there
   });continue}
 
   if(s.lions){
@@ -469,13 +469,15 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    const unit=Math.max(.001,project(b.x,0,d).l/100)
    at(0,-b.height*100,b.z===current?.z?objectiveScale(image,unit)/unit:1,()=>draw(image,t));
    if(!s.trace&&task()[3].some(o=>o.move==="miss"&&o.z===b.z))return
-   if(active&&(s.flowers||s.crossing)&&b.move==='green'){if(caption(s.clock%4<2.45?'Pasa':'Espera')){box(-104,-188,208,55,s.clock%4<2.45?'#075540':'#891b32',8);text(s.clock%4<2.45?'Pasa':'Espera',0,-148,40,cream)}}
+   // a small sign over a thing: as wide as what it says, so one picture never sits in the middle of a long black bar
+   const board=(str:string,y:number,size:number,fill=shade)=>{const say=caption(str);if(!say)return;c.font='800 '+size+'px system-ui';const wide=Math.max(size*1.5,c.measureText(say).width+size*.7);c.beginPath();c.roundRect(-wide/2,y-size*1.02,wide,size*1.4,size*.32);c.fillStyle=fill;c.globalAlpha=.86;c.fill();c.globalAlpha=1;text(str,0,y,size,cream)}
+   if(active&&(s.flowers||s.crossing)&&b.move==='green')board(s.clock%4<2.45?'Pasa':'Espera',-148,40,s.clock%4<2.45?'#075540':'#891b32')
    if(active&&(s.lions||s.valley||s.fog||s.fair||s.saltRoad||s.meadow||s.ravine||s.woods||s.flowers||s.crossing)&&b.move==='heal'){
     box(-70,-184,140,18,shade,5);box(-67,-181,134*clamp(s.held/.34,0,1),12,'#60ffd4',4)
    }
-   if(active&&s.crossing&&b.move==='toss'){if(caption('Acción')){box(-115,-239,230,58,shade,8);text('Acción',0,-196,42,cream)}}else if(active&&b.move==='toss')text(s.lions||s.valley||s.fair||s.meadow||s.crossing?'Acción':'↑',0,-140,45,cream);
-   if((s.saltRoad||s.meadow||s.ravine||s.woods||s.flowers||s.crossing)&&active&&b.move==='pushEnd'){if(caption('Centro')){box(-108,-193,216,55,shade,8);text('Centro',0,-152,42,cream)}}
-   else if(s.saltRoad&&active&&['press','heal'].includes(b.move)){if(caption(b.move==='heal'?'Mantén':'Acción')){box(-86,-146,172,47,shade,8);text(b.move==='heal'?'Mantén':'Acción',0,-112,37,cream)}}
+   if(active&&s.crossing&&b.move==='toss')board('Acción',-196,42);else if(active&&b.move==='toss')text(s.lions||s.valley||s.fair||s.meadow||s.crossing?'Acción':'↑',0,-140,45,cream);
+   if((s.saltRoad||s.meadow||s.ravine||s.woods||s.flowers||s.crossing)&&active&&b.move==='pushEnd')board('Centro',-152,42)
+   else if(s.saltRoad&&active&&['press','heal'].includes(b.move))board(b.move==='heal'?'Mantén':'Acción',-112,37)
    else if(active&&(['press','dive','heal','duck'].includes(b.move)))text('↓',0,-140+Math.sin(t*6)*6,53,cream)
   })
  }

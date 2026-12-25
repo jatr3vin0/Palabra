@@ -729,8 +729,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.dust&&s.n===6&&!s.lit)at(X(52),Y(0),size*.049,()=>{c.globalAlpha=.5;draw('mouse')});
  if(s.projectile)paint(s.throwX,s.throwY,s.projectile);
  if(s.fx)for(let j=0;j<9;j++)star(X(s.x+1.4*Math.cos(j*7)),Y(s.y+.7+Math.sin(j*7)),s.fx*size*.24,yellow);
+ if(s.hill&&s.burden)paint(s.x-.4*s.dir,s.y+.5,'bag',.98); // the burden rides on his back, behind him: never over his body
  at(X(s.x),Y(s.y),size*.014*s.body,()=>{if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow)c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
- if(s.hill&&s.burden)paint(s.x-.35*s.dir,s.y+.44,'bag',.92);
  if(s.helmet&&(s.twins||s.level>=13))oval(X(s.x),Y(s.y+.73),size,size,'#8bdcff80');
  if(s.helmet&&!s.twins&&s.level<13)paint(s.x,s.y+1.38,'helm',.93);
  if(s.promise)paint(s.x-.72,s.y+.5,"bigKey",.8);

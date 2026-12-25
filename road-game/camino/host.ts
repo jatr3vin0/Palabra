@@ -139,8 +139,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  }
  const chooses=()=>chosen.has(s.n)
  const LESSON=2.4,breath=()=>{const age=seconds-lesson.at;return lesson.fresh&&!extra&&age<LESSON?1-.45*Math.sin(Math.PI*clamp(age/LESSON,0,1)):1}
- const study=view&&!fieldMode(course.id)?{open:false,hide(){},blocking(){teach();return false}}:fieldMode(course.id)?{open:false,hide(){},blocking(){
-  if(view)teach()
+ const study=view?{open:false,hide(){},blocking(){teach();return false}}:fieldMode(course.id)?{open:false,hide(){},blocking(){
   if(!seenStage&&game.task()[0]===journeyGuide[course.id][0])return false
   return fieldLesson(game,say)
  }}:studyScreen(cards=recognition(game,studyDeck(course,HOST_GLOSS),notify,Math.random,es=>!!host.knows?.(es)),say,()=>{clear();acc=0},()=>{if(!s.done){say(game.task()[0]);say(actionClip(game.task()))}},host.leave&&(()=>host.leave!()))
@@ -328,7 +327,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   hero.x=heroSpot.x;hero.y=heroSpot.y;hero.k=heroSpot.k;{const px=w/canvas.width;heroBox.x=hero.x*px;heroBox.y=hero.y*px;heroBox.h=TALL*hero.k*px}coinHome.x=w-46;coinHome.y=48
   if(!show!.busy()){
    paintBursts(context,w,h)
-   if(sceneTime>0){const a=Math.min(1,sceneTime*2,(2.6-sceneTime)*3),wideView=w>h,size=wideView?Math.min(h*.1,w*.42*1.7/sceneName.length):w*.085,titleY=wideView?h*.9:h*.36;context.globalAlpha=Math.max(0,a);context.font='900 '+size+'px system-ui';context.textAlign='center';context.lineJoin='round';context.lineWidth=size*.26;context.strokeStyle='#0a0826';context.strokeText(sceneName,w/2,titleY);context.fillStyle='#ffffff';context.fillText(sceneName,w/2,titleY);context.globalAlpha=1}
+   if(sceneTime>0){const a=Math.min(1,sceneTime*2,(2.6-sceneTime)*3),wideView=w>h,size=wideView?Math.min(h*.1,w*.42*1.7/sceneName.length):Math.min(w*.085,w*1.62/sceneName.length),titleY=wideView?h*.9:h*.36;context.globalAlpha=Math.max(0,a);context.font='900 '+size+'px system-ui';context.textAlign='center';context.lineJoin='round';context.lineWidth=size*.26;context.strokeStyle='#0a0826';context.strokeText(sceneName,w/2,titleY);context.fillStyle='#ffffff';context.fillText(sceneName,w/2,titleY);context.globalAlpha=1}
   }
   const halo=(s as {halo?:number}).halo??0
   if(halo>0&&!show!.busy()&&hero.k){const px=w/canvas.width,size=74*hero.k*px,beat=1+.05*Math.sin(halo*14);context.globalAlpha=Math.min(.75,halo*1.4);context.strokeStyle='#9ff6ff';context.lineWidth=3;context.beginPath();context.ellipse(hero.x*px,hero.y*px-size*.8,size*.8*beat,size*beat,0,0,Math.PI*2);context.stroke();context.globalAlpha=1}
