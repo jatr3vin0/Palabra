@@ -9,8 +9,8 @@ usted|🧑‍💼
 ¿y usted?|➕🧑‍💼
 eres|👉🟰
 es|🟰
-hijo|👨‍👦
-hija|👩‍👧
+hijo|👨👦
+hija|👩👧
 mi|👈🙋
 dios|🌟✝️
 cielo|🌤️
@@ -94,7 +94,7 @@ tienen|👥🤲
 cuántos|🔢❓
 tu|☝️🙂
 su|🧑🔗
-nuestro|👨‍👩‍👧🔗
+nuestro|👥🔗
 de|📤
 mío|🙋✅
 en|📍🔲
@@ -150,8 +150,8 @@ vecina|🏘️👩
 mis|👈🙋🙋
 tus|☝️🙂🙂
 sus|🧑🔗🔗
-nuestra|👨‍👩‍👧🔗♀️
-nuestros|👨‍👩‍👧🔗🔗
+nuestra|👥🔗♀️
+nuestros|👥🔗🔗
 generoso|🎁🙂
 humilde|🙏🌾
 tuyo|👉✅

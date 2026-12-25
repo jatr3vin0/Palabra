@@ -20,7 +20,7 @@ lo siento|😔
 me llamo|📛
 soy|🙋
 tú|👉
-familia|👨‍👩‍👧‍👦
+familia|👨👩👧
 madre|👩
 padre|👨
 hermano|👦
@@ -242,11 +242,11 @@ el trabajo|🛠️
 el siervo|🙇‍♂️
 ayudar|🆘
 servir|🍵
-dirigir|🧭🏽
+dirigir|🧭➡️
 cantar|🎤
 la oración|🙏🏾
 el huésped|🛎️
-la ofrenda|🧺🏽
+la ofrenda|🧺🙏
 el mundo|🌐
 el mar|🌊
 la tormenta|⛈️
@@ -292,6 +292,6 @@ la gloria|🌟
 el resplandor|✨🌟
 la soledad|🧍🌫️
 el consuelo|🫂
-consolar|🤗🏽
+consolar|🤗😢
 la lealtad|🐕‍🦺
 la traición|🗡️👤

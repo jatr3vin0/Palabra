@@ -9,7 +9,8 @@ import { hush, linkPath, loadPaths, subtitle, type Link } from "./link";
 import type { PathRun, PathState } from "./road.gen.mjs";
 
 /** How far a new word's picture leaps out: three small pictures side by side grow less, so none of them leaves the screen. */
-const grow = (e: string) => isPic(e) || glyphs(e) < 2 ? 2.4 : 2;
+/** How far a new picture leaps out of the words bar. Upright it may cover the speaker, never the edge of the phone; sideways the hero runs just below, so it never leaves the bar. */
+const grow = (e: string, wide: boolean) => wide ? 1.18 : isPic(e) || glyphs(e) < 2 ? 2 : 1.65;
 
 /** One line, as large as its box allows: it is measured, so no word is ever cut off or pushed out of the bar. */
 function OneLine({ children, max, className = "" }: { children: string; max: number; className?: string }) {
@@ -161,7 +162,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
     <button ref={chipBox} aria-label="Escuchar otra vez" onClick={again} data-coach={`${word}|${line}`}
       className={`pointer-events-auto flex items-center text-left transition-opacity duration-150 active:scale-[.98] ${glass} ${wide ? "h-[46px] min-w-0 flex-1 gap-2 rounded-2xl px-2" : "absolute left-2 right-2 top-[78px] min-h-[58px] gap-2.5 rounded-[22px] px-3 py-1.5"}`}>
       <span className={`flex shrink-0 items-center justify-center rounded-full bg-cyan-400/90 text-[#07204a] ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[42px] w-[42px] text-[20px]"}`}>🔊</span>
-      {word && st.known && pics.current[word] && <span key={word} className={`shrink-0 leading-none ${st.fresh ? "pal-teach" : ""}`} style={{ "--grow": Math.min(wide ? 2 : 3, grow(pics.current[word])) /* sideways it may cover the speaker, never the hearts */ } as CSSProperties}><Pic e={pics.current[word]} px={wide ? 36 : 44} /></span>}
+      {word && st.known && pics.current[word] && <span key={word} className={`shrink-0 leading-none ${st.fresh ? "pal-teach" : ""}`} style={{ "--grow": grow(pics.current[word], wide) } as CSSProperties}><Pic e={pics.current[word]} px={wide ? 36 : 44} /></span>}
       <span className="min-w-0 flex-1 leading-[1.08]">
         {word && <OneLine className="font-black" max={wd}>{word}</OneLine>}
         {line && <OneLine className={`font-bold ${word ? "text-cyan-100" : ""}`} max={word ? lines : wide ? 18 : 20}>{line}</OneLine>}

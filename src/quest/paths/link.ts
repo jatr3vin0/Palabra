@@ -20,7 +20,7 @@ import { hasClip, speakSpanish } from "~/lib/voice";
 import type { PathConfig, PathResult, PortalGate, Say } from "./road.gen.mjs";
 
 /** Paths open in the app so far (0-based). The other stretches keep the platformer run. */
-export const LIVE_PATHS: ReadonlySet<number> = new Set([0, 1, 2, 3, 4, 5, 19]);
+export const LIVE_PATHS: ReadonlySet<number> = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 19]);
 export const pathId = (k: number): string => `camino-${k + 1}`;
 export const pathOf = (id: string): number | null => { const m = /^camino-(\d+)$/.exec(id); return m ? +m[1] - 1 : null; };
 
