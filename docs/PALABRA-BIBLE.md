@@ -56,6 +56,10 @@ Core promises, in the owner's words:
 - Games never pick words themselves: they ask `plan()` (`src/quest/srs.ts`) via the store and report with `review()`. Re-run `bun scripts/sim-srs.ts` after changing the engine.
 - Pictures: `src/quest/data/pics.txt` (+ `pics2.txt`) → `python3 scripts/build-pics.py`. Emoji ≤ Unicode 13.
 
+**An update counts only when it is everywhere** (owner, 25 Dec: "when we do an update, I don't want it to just update one level or one game, but every level, every game, and every path"). So: (1) fix it in shared code; (2) a check that visits all 55 games x 10 levels and all 40 roads proves it (`scripts/inspect/avatars.cjs`, `paths.cjs`); (3) the photos are looked at by eye, because a check only finds what it was told to look for; (4) the roadmap (§12) is updated the same day. "Done" without these four is not done.
+
+**Mexican Spanish first** (owner, 25 Dec: tejado -> techo). Words are the ones used in Mexico: `scripts/vocab/build5000/mexico.txt` is the list of replacements (techo, chamarra, platicar, computadora, popote, papa, alberca, elevador, cobija, cubeta...). Never bring back a word that is only used in Spain or is rude in Mexico (coger, chaqueta).
+
 ## 3. Stack & architecture
 
 TanStack Start + React 19 + Tailwind 4 + Bun + Vite 7. The quest is a **custom Canvas 2D engine** (logical 720×1000 portrait, DOM overlays in React). All speech via `~/lib/voice` (`speakSpanish`, `warmVoice`, `setClipRate`, `hasClip`).
@@ -308,6 +312,75 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 - **Open in the app:** roads 1–18 and 20 (`LIVE_PATHS` in `src/quest/paths/link.ts`), each measured whole, both ways, as a new player: 0 sudden jumps, hero never covered, 0 hidden signs; the journey from the title to stop 19 runs through both ways (54 checks). **The owner has not tried them yet.** Next groups: 19–24, 25–30, 31–36, 37–40.
 
 **Order fixed by the owner (25 Dec):** 1. finish the word pictures, 2. pictures for words and phrases that have none, 3. prove that every picture is built in at the right word, 4. the 40 paths (5c), 5. the 55 games (5d).
+
+**THE COMPLETE OVERHAUL** (owner, 25 Dec: "updated NPCs, updated avatars, updated aircraft, updated monsters and Goliath too... a complete overhaul in all 550 levels and 40 paths"). Nothing drawn by code may be left: people, animals, monsters, bosses, vehicles, things, ground, sky. How it is worked through, so that nothing slips:
+1. **The shared cast first**, because one painting shows up in many places at once: the 29 villagers of the map (Evangelista, Obstinado, Flexible, Esperanza, Servicial, un Resplandeciente, Hipocresia, Ignorancia, Caridad, Ayuda, Buena Voluntad, Sr. Mundano, el Interprete, Paciencia, Pasion, Temeroso, Descuidado, Discrecion, Prudencia, Piedad, Apolion, Pastor Valiente, Mercader, Pregonero, Fiel, Gigante Desesperacion, Pastor Conocimiento, Pastor Vigilante, Pastor Sincero), the people of the villages, the visitors, and the everyday figures of the roads (woman, man, grandmother, child, guard, king, shepherd).
+2. **Then road by road and game by game**, with the lists below. A line is ticked only when all its levels were photographed both ways and nothing drawn by code is left in the photos.
+3. Every painting is looked at at phone size before it goes in; the hero, the words and the danger must stay easier to see than the scenery.
+
+**List for 5d, the 55 games** (made on 25 Dec from photos of 4 levels of each game; "Old" = still drawn by code). [ ] = to do, [x] = done in all 10 levels.
+
+| # | Game | Old, to be painted | Done |
+|---|---|---|---|
+| 1 | ladrillos | castle, towers, brick wall, road, hills, paddle, ball, the giant at the end | [ ] |
+| 2 | calle | frog, 4 cars, logs, turtles, river, road, banks | [ ] |
+| 3 | serpiente | snake, apple, stones, ground, gates | [ ] |
+| 4 | empuja | crates, floor, walls, gate, targets (hero done) | [ ] |
+| 5 | laberinto | **the little figure with the green cap = old avatar**, eye monsters, walls, locks, key | [ ] |
+| 6 | parejas | table, card backs | [ ] |
+| 7 | conecta | board, city | [ ] |
+| 8 | deletrea | letter tiles, ropes, scale, crocodile water (hero done) | [ ] |
+| 9 | bandejas | the customers, stall, trays | [ ] |
+| 10 | simon | **the ogre**, drums, stage, mountains | [ ] |
+| 11 | frases | train, wagons, bridge, desert | [ ] |
+| 12 | piedras | stones, thorns, coin, swamp | [ ] |
+| 13 | escalada | platforms, mountains, sky | [ ] |
+| 14 | carriles | glider, road, gates, torches (hero done) | [ ] |
+| 15 | invasores | robots, ship, shields, space | [ ] |
+| 16 | honda | **Goliath**, his shield, the valley, stones (hero done) | [ ] |
+| 17 | aventura | all worlds: ground, enemies, bosses, castle, chests | [ ] |
+| 18 | comecocos | the eater, germs, maze | [ ] |
+| 19 | vuelo | bird, pillars, sky | [ ] |
+| 20 | ahorcado | crocodile, balloons, basket, cliffs (the child: painted since 25 Dec) | [ ] |
+| 21 | carrera | cars, road | [ ] |
+| 22 | escuadron | ship, moth aliens, space, boss | [ ] |
+| 23 | meteoros | ship, rocks | [ ] |
+| 24 | neon | light bikes, grid | [ ] |
+| 25 | bloques | blocks, crane, city | [ ] |
+| 26 | columnas | gems, crystals | [ ] |
+| 27 | pildoras | capsules, germs, bottle | [ ] |
+| 28 | gemas | gems, tower | [ ] |
+| 29 | burbujas | bubbles, launcher, sea | [ ] |
+| 30 | barriles | robot boss, barrels, ladders, beams, the prisoner | [ ] |
+| 31 | tuberias | turtles, pipes, brick | [ ] |
+| 32 | comando | soldiers robots, cage, bases, tank | [ ] |
+| 33 | aviones | **aircraft**, warships, islands, sea | [ ] |
+| 34 | rayo | ship, cannons, fortress | [ ] |
+| 35 | campanas | bee ship, clouds, bells, towers | [ ] |
+| 36 | modulo | ship, module, station | [ ] |
+| 37 | capsulas | ship, cave, enemies | [ ] |
+| 38 | defensor | ship, landers, mountains | [ ] |
+| 39 | tunel | claw ship, web, spiders | [ ] |
+| 40 | ciempies | centipede, mushrooms, spider, garden | [ ] |
+| 41 | justa | flying mounts, enemy riders, lava | [ ] |
+| 42 | piramide | cubes, snake, ball | [ ] |
+| 43 | excava | cats with masks, earth, tunnels, stones | [ ] |
+| 44 | hamburguesa | burger parts, kitchen, tomato and egg monsters | [ ] |
+| 45 | pompas | pink monsters, platforms, bubbles | [ ] |
+| 46 | arcoiris | crab monsters, islands, rainbow, sea | [ ] |
+| 47 | nieve | snow monsters, ice, mountains, boss | [ ] |
+| 48 | selva | robots, jungle, cannons, boss | [ ] |
+| 49 | zona | **ships**, ground targets, river, boss | [ ] |
+| 50 | misiles | cities, launcher, missiles | [ ] |
+| 51 | bombas | bombs, crates, walls, monsters | [ ] |
+| 52 | buscaminas | tiles, mines | [ ] |
+| 53 | adivina | **the jailer**, dungeon, lock machine | [ ] |
+| 54 | crucigrama | cliffs, bridge, lava, letter wheel | [ ] |
+| 55 | flipper | **the dragon**, table, flippers | [ ] |
+
+**List for 5c, the 40 roads:** written by the machine (`THINGS=1` in `paths.cjs` names everything a road draws): `docs/ROADS-ART-LIST.md`.
+
+**The old avatar, found and removed for good** (25 Dec, owner: "some games still had the old style avatar"). Three causes: (1) five games drew a little person of their own (honda, empuja, ahorcado, carriles; laberinto still to do in 5d); (2) on a slow phone the old figure stepped in after 4 to 5 seconds of loading, and on a road he then stayed to the end: now nobody but the painted hero can appear, in another pose if need be, and his other views are fetched ahead; (3) a pose that does not exist fell back to the old figure without a word: now it is reported. `avatars.cjs` fails for a game without the painted hero unless it is on its list of games with no person in them.
 
 **The hero in the small games** (25 Dec, owner: "What's this? Looks ugly"): 18 of the 55 games still drew a flat stand-in (`runner()` in `games/field.ts`), although step 2 said "everywhere". Now `runner()` is the painted hero in the player's own clothes and armor, he stands, runs, jumps, falls and climbs by himself, with a soft light edge on dark floors; whoever is rescued is the other child (`friend`).
 
