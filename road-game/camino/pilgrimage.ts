@@ -1,5 +1,5 @@
 import {dawn,lightRoad} from './horizon.ts'
-import {caption,ink,signFilter,signTop,world} from './art.ts'
+import {caption,veil,safeTop,ink,signFilter,signTop,world} from './art.ts'
 import {robe,rearHero,dress} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
@@ -396,7 +396,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   at(a*(1+s.tx),base-s.y*u,u*.014,()=>draw('runner',s.t));return
  }
  dawn(c,w,h,h*.22,s.z,river)
- if(world('road',c,w,h,g,true,{...ink(c),hero:dress.paint?(x:number,y:number,k:number,t:number,wet:boolean)=>rearHero(c,s,x,y,k,t,wet):null}))return
+ if(world('road',c,w,h,g,true,{...ink(c),sign:caption,top:safeTop(w,h),veil:(color:string,on:boolean,much:number)=>veil(c,w,h,color,on,much),hero:dress.paint?(x:number,y:number,k:number,t:number,wet:boolean)=>rearHero(c,s,x,y,k,t,wet):null}))return
  const horizon=h*.16
  oval(.73*w,horizon*.8,u*.68,u*.68,'#ffdda0')
  for(let i=0;i<16;i++){
@@ -495,8 +495,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   if(river){c.rotate(s.vx*.035);at(0,12,.7,()=>draw('raft',s.t));c.translate(0,-21);c.scale(.83,.83)}
   if(s.dye>0){oval(0,-40,38,52,'#c23a3a99')}
   if(s.slide>0)c.scale(1,.55)
-  if(s.spin>0){oval(0,-43,65,10,'#fff4b989');c.scale(Math.cos(s.spin*22),1)}
-  if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,rafting:river},true))draw('boy',s.t)
+  if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,rafting:river,spin:s.spin},true))draw('boy',s.t)
  })
  if(!river&&s.z>125)at(mid,y+u*.85+u*clamp((s.z-s.cart)*.065,0,2),u*.026,()=>draw('wagon',s.t))
  if(river)tag(s.logTime>0?'¡Tronco! '+s.logTime.toFixed(1)+' s':s.crumbs+' / 2 patos',mid,signFilter?signTop(w,h)+14:h*.056);else if(s.guide&&s.dye>0)tag('Rojo · '+Math.ceil(s.dyed)+' s',mid,signFilter?signTop(w,h)+14:h*.056)

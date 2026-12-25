@@ -1,7 +1,7 @@
 import {dawn,lightRoad} from './horizon.ts'
 import {response} from './effects.ts'
 import {robe,rearHero,dress} from './costume.ts';
-import {caption,ink,world,objectiveScale} from './art.ts';
+import {caption,veil,signFilter,safeTop,headroom,TALL,ink,world,objectiveScale} from './art.ts';
 import {length,run,clamp,boatAt,logSink,afloat,ferry} from './route.ts';
 export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:number,H:number){
  const {s,task,goal,pickups}=g;
@@ -26,23 +26,25 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  at(W*.33,base-s.y*82*u,u,()=>draw('boy',t));text('Rompe las tres tablas con ↓',W/2,H*.3,22*u);return
  }
  if(s.mine){c.save();c.globalAlpha=clamp((595-z)/20,0,1);box(0,0,W,H*.41,'#191528');c.restore()}
- if(s.level<2&&world('road',c,W,H,g,false,{...ink(c),ferry,hero:dress.paint?(x:number,y:number,k:number,t:number,wet:boolean)=>rearHero(c,s,x,y,k,t,wet):null}))return
+ if(s.level<2&&world('road',c,W,H,g,false,{...ink(c),ferry,sign:caption,top:safeTop(W,H),veil:(color:string,on:boolean,much:number)=>veil(c,W,H,color,on,much),hero:dress.paint?(x:number,y:number,k:number,t:number,wet:boolean)=>rearHero(c,s,x,y,k,t,wet):null}))return
  if(s.level>=2){
   c.save();c.beginPath();c.rect(0,0,W,H*.26);c.clip()
   world('backdrop',c,W,H*.34,s.level,z*.2,s.mine||s.maze,false)
   c.restore()
  }
  const bend=(d:number)=>Math.sin(d*.063)*1.2+Math.sin(d*.13)*.52;
- const scale=Math.min(H*.14,W*.131);
+ const scale=Math.max(Math.min(H*.14,W*.131),W>H?H*.155:0);
+ // A high jump sideways: the eye rises with him, near ground sinks more than far ground, and his head stays below the hearts and the words.
+ const feet=sky+H*.634-s.y*scale,lift=Math.max(0,headroom(W,H,scale,.01)-(s.front?H*.586-s.y*scale:feet));
  const project=(x:number,y:number,d:number)=>{
   const q=6/(6+d),l=scale*q;
   const a=z+d;
   const crest=clamp((a-129)/9,0,1)*clamp((243-a)/11,0,1)*1.45;
   const mound=a>397&&a<420?Math.sin(Math.PI*(a-397)/23)*clamp(-x,0,1)*1.4:0;
-  if(s.front)return {x:W/2+(x-s.x*.45)*scale*clamp(.86+d*.012,.7,1.25),y:H*(.586+d*.033)-y*scale,l:scale*clamp(.86+d*.012,.7,1.25)};
+  if(s.front)return {x:W/2+(x-s.x*.45)*scale*clamp(.97+d*.01,.9,1.25),y:H*(.586+d*.033)+lift-y*scale,l:scale*clamp(.97+d*.01,.9,1.25)};
   const height=s.crossing||s.flowers||s.woods?0:s.ravine?(Math.max(0,x-.52)-Math.max(0,s.x-.52))*.48:s.meadow||s.saltRoad||s.mine?0:s.fair||s.fog||s.valley?0:s.lions?0:s.wall?((a>=140&&a<280&&x<-.85?1.1:0)-s.loft)*.65:maze?0:wet?(clamp((a-680)/20,0,1)-clamp((z-680)/20,0,1))*1.4:crest+mound-s.loft;
   y+=height;
-  return {x:W/2+(x+bend(z+d)-bend(z)-s.x*.45)*l,y:sky+(H*.634)*q-y*l,l}
+  return {x:W/2+(x+bend(z+d)-bend(z)-s.x*.45)*l,y:sky+(H*.634+lift)*q-y*l,l}
  };
 
  function band(a:number,b:number,d:number,h:number,col:string){
@@ -478,6 +480,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(s.effect==='redLine'&&s.fx)place(-2.6,0,1.4,.9,()=>draw('redLine'));
  if(s.effect==='soup'&&s.fx)place(1,0,1,.9,()=>draw('soup'));
  if(s.effect==='juice'&&s.fx)place(1,0,1,.9,()=>draw('juice'));
+ const crowd=list.length;
  place(s.x,0,0,1,()=>{
   if(wet&&!s.dive&&!s.ice&&!s.drained&&!s.mount){
     if(s.boat)draw('raft');
@@ -499,10 +502,11 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    if(s.level<2){c.scale(1.04,1.04);c.shadowColor='#1d101e88';c.shadowBlur=5;c.shadowOffsetX=-3}
    c.rotate(s.vx*.032);if(!robe(c,s,true))draw('boy',t);
    if(s.cart)at(0,21,1.2,()=>draw('wagon'));
-   if(s.carry)at(0,-106,.72,()=>draw(s.carry==='yellow'?'yellowDye':s.carry==='paint'?'redDye':s.carry,t));
+   if(s.carry)at(0,5-TALL,.72,()=>draw(s.carry==='yellow'?'yellowDye':s.carry==='paint'?'redDye':s.carry,t));
    if(s.fx>1)for(let i=0;i<8;i++){const a=i*2.4,r=(1.5-s.fx)*190;star(Math.cos(a)*r,-45+Math.sin(a)*r,7,cream)}
   })
  });
+ if(s.front&&list.length>crowd)list[crowd].d+=.9; // seen from the front he is painted over whatever he stands beside
  if(s.fog&&s.n>=15&&s.n<20&&z%28<4&&s.clock%4>2.45)place(0,0,3.5-z%28,1,()=>{for(let i=-3;i<=3;i++)oval(i*85,-20,42,33,'#e2feff99')})
  if(s.fog&&s.hunt&&!s.huntDelay)place(0,0,-1.6,1.27,()=>draw('boulder'));
  list.sort((a,b)=>s.front?a.d-b.d:b.d-a.d);for(const item of list){
@@ -528,13 +532,13 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   }
  }
  if(s.meadow&&s.front){
-  box(W/2-113*u,28*u,226*u,31*u,shade,7*u)
-  text('Salta por un lado · +5',W/2,49*u,17*u,cream)
+  const tip=caption('Salta por un lado · +5'),ty=signFilter?safeTop(W,H)+6:28*u,wide=signFilter?72:226*u;if(tip){box(W/2-wide/2,ty,wide,31*u,shade,7*u);text(tip,W/2,ty+21*u,17*u,cream)}
  }
  if(s.effect==='unlock'&&s.fx){for(let i=0;i<23;i++)star(W*(i/23),H*((i*.34+t*.55)%1),u*9,sand)}
  if(wet&&s.effect==='ride'&&s.fx)at(W/2,H*.91,u,()=>draw('engine',t));
+ c.save();c.translate(0,sky);veil(c,W,H,'#14648a',!!s.dive&&!s.woods,.41);c.restore()
  if(s.dive&&!s.woods){
-  box(0,sky,W,H,'#14648a69');for(let k=0;k<10;k++)oval(W/2+Math.sin(k*91)*W*.22,H*(1-(t*.5+k*.13)%1*.6),6*u,6*u,'#c7ffff9c')
+  for(let k=0;k<10;k++)oval(W/2+Math.sin(k*91)*W*.22,H*(1-(t*.5+k*.13)%1*.6),6*u,6*u,'#c7ffff9c')
  }
  if(s.trace&&current){
   const a=project(s.x,0,0),b=project(current.x,current.height,current.z-z%length);

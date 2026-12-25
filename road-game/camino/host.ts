@@ -18,6 +18,7 @@ import {length} from './route.ts'
 import {touchInput,laneAxis} from './touch.ts'
 import {ink,world} from './art.ts'
 import {heroSpot,wear} from './costume.ts'
+import {TALL,emptySigns,signLog} from './art.ts'
 import {portal,portalArrival} from './portal.ts'
 import type {PracticeHost} from './practice.ts'
 export type SfxName = "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump" | "warp" | "shatter" | "crash";
@@ -49,9 +50,9 @@ export interface RoadGame {
   start(): void; pause(): void; resume(): void; destroy(): void;
   setScale(cssPixelsPerLogical: number): void;
   input: { setLeft(v: boolean): void; setRight(v: boolean): void; setJump(v: boolean): void; setDown(v: boolean): void };
-  state(): { /** where the hero stands (feet, screen points) and how big a drawing unit is */ heroX: number; heroY: number; heroK: number; shield: number; revive: number; lives: number; maxLives: number; progress: number; coins: number; shards: number; task: number; tasks: number; portals: number[]; portal: boolean; waiting: boolean; cards: boolean; row: boolean;
+  state(): { /** where the hero stands (feet, screen points) and how big a drawing unit is */ heroX: number; heroY: number; heroK: number; /** how tall he is on the screen */ heroH: number; shield: number; revive: number; lives: number; maxLives: number; progress: number; coins: number; shards: number; task: number; tasks: number; portals: number[]; portal: boolean; waiting: boolean; cards: boolean; row: boolean;
     /** What the page shows around the scene (full frame). */
-    word: string; known: boolean; line: string; press: string; grip: string; busy: boolean; scene: string; steer: boolean; secret: boolean; inside: boolean; hints: number };
+    word: string; known: boolean; /** a word met for the first time: its picture leaps out while it is said */ fresh: boolean; line: string; press: string; grip: string; busy: boolean; scene: string; steer: boolean; secret: boolean; inside: boolean; hints: number };
   /** The page's own buttons for the bonus room, a hint and "say it again". */
   secret(): void; hint(): void; again(): void;
   /** Path 1 walks while the thumb rests on the pad: -1, 0 (straight on) or 1. null = thumb lifted. */
@@ -95,23 +96,26 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  if(fieldMode(course.id))s.engaged=true
  let cards:ReturnType<typeof recognition>|undefined
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
- const stops=new Set(host.gate?portalStops(course,journeyGuide[course.id]):[])
+ const stops=new Set(host.gate||host.gates?portalStops(course,journeyGuide[course.id]):[])
  const marks=[...stops]
- let gateway:ReturnType<typeof portal>|null=null,arrival=0,arriving=false,warm=0,streak=0,easing=1,flash=1
+ let asked=0,gateway:ReturnType<typeof portal>|null=null,arrival=0,arriving=false,warm=0,streak=0,easing=1,flash=1
  // The first moments in a new place are safe: nobody loses a heart to something they could not see coming.
  const shelter=(time:number)=>{const own=s as {halo?:number};own.halo=Math.max(own.halo??0,time)}
  const useHint=game.hint
  game.hint=()=>{const used=useHint();if(used)helped.add(game.task()[0]);return used}
  function openGateway(){
   stops.delete(s.n)
-  const gate=host.gate?.()
-  if(!gate)return false
+  // the words of the stretch just walked: they were shown on the road, here they are asked
+  const met=[...new Set(tasks.slice(asked,s.n).map((t:any)=>t[0] as string))]
+  const one=host.gates?null:host.gate?.(),gates=host.gates?host.gates(met):one?[one]:[]
+  asked=s.n
+  if(!gates.length)return false
   clear();study.hide();acc=0
   let shot:HTMLCanvasElement|null=null
   try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d')!.drawImage(canvas,0,0)}catch{shot=null}
-  const reply=gate.answer,first=!!host.firstGate?.()
-  gate.answer=right=>{streak=right?streak+1:0;reply(right)}
-  gateway=portal(s,gate,{id:course.id,first,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:es=>host.speak(es),sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
+  const first=!!host.firstGate?.()
+  for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;reply(right)}}
+  gateway=portal(s,gates,{id:course.id,first,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:es=>host.speak(es),sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
    arriving=true;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
@@ -121,7 +125,22 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   return true
  }
  cardStyle.heardOnly=!!cfg.view
- const study=fieldMode(course.id)?{open:false,hide(){},blocking(){
+ /** Tasks where several things can be taken and only one is the word. */
+ const chosen=new Set<number>(tasks.flatMap((t:any,i:number)=>t[3].some((p:any)=>Array.isArray(p)?p[3]==='wrong':p.move==='miss')?[i]:[]))
+ // THE LESSON, without stopping (full frame): when a new word comes up it is said, its picture leaps into the words panel and the world slows down for a breath.
+ // It is asked later in the action itself: in the choice the level makes with it, and at the next portal.
+ const lesson={n:-1,es:'',at:-99,fresh:false},shownHere=new Set<string>()
+ function teach(){
+  if(s.done||lesson.n===s.n)return
+  const es=game.task()[0]
+  lesson.fresh=es!==lesson.es&&!shownHere.has(es)&&!host.knows?.(es)
+  shownHere.add(es);lesson.n=s.n;lesson.es=es;lesson.at=seconds
+  say(es)
+ }
+ const chooses=()=>chosen.has(s.n)
+ const LESSON=2.4,breath=()=>{const age=seconds-lesson.at;return lesson.fresh&&!extra&&age<LESSON?1-.45*Math.sin(Math.PI*clamp(age/LESSON,0,1)):1}
+ const study=view&&!fieldMode(course.id)?{open:false,hide(){},blocking(){teach();return false}}:fieldMode(course.id)?{open:false,hide(){},blocking(){
+  if(view)teach()
   if(!seenStage&&game.task()[0]===journeyGuide[course.id][0])return false
   return fieldLesson(game,say)
  }}:studyScreen(cards=recognition(game,studyDeck(course,HOST_GLOSS),notify,Math.random,es=>!!host.knows?.(es)),say,()=>{clear();acc=0},()=>{if(!s.done){say(game.task()[0]);say(actionClip(game.task()))}},host.leave&&(()=>host.leave!()))
@@ -138,7 +157,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(value===null){s.trace=0;heard.add(es)}
    // A fall or a crash is not a Spanish mistake: it costs a heart, never the word.
    const id=ids.get(es)
-   if(id!==undefined&&!skill){host.report(id,value,helped.has(es));if(value===true)helped.delete(es)}
+   // Without cards a finished task proves the word only when the player had to choose by it.
+   if(id!==undefined&&!skill){host.report(id,view&&!fieldMode(course.id)&&value===true&&!chosen.has(n)?null:value,helped.has(es));if(value===true)helped.delete(es)}
   }
   if(view){
    // Full frame: the coach speaks every instruction (see coaching), so only urgent calls are left to say here.
@@ -233,6 +253,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  let script:null|{main:number[][],stage:number[][]}=null
  function play(){
   for(;;){
+   if(!extra&&study.blocking())return // a word card holds the road still: a recorded step must wait for it, or the run falls out of step
    const rows=extra&&!('k' in extra)?script!.stage:script!.main,row=rows[0]
    if(!row){script=null;return}
    if(row[0]===0){controls().jump();rows.shift()}else if(row[0]<0){controls().down();rows.shift()}
@@ -331,7 +352,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(cfg.beginner===false?1:.64)*(arriving||hold?0:.35+.65*easing);previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -394,8 +415,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   hint(){if(running&&!extra&&!show?.busy()&&!study.open)game.hint()},
   again(){if(!running||study.open)return;if(gateway){gateway.call();return}if(!extra)say(game.task()[0]);if(lastCue.es)say(lastCue.es,'task')},
   steer(v){if(!running||study.open)return;if(show?.busy())return;if(gateway){if(v!==null)gateway.pointer(120+240*(v+1),700,false);return}if(v===null)thumb=-1;else{thumb=-2;lane=v;target=null}},
-  state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,portal:!!gateway,waiting:arriving,cards:study.open,row,
-   word:extra?'':game.task()[0],known:!!extra||s.phase>0||!!s.trace,line:lastCue.es,press:lastCue.press.join(' '),grip:lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
+  state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),heroH:TALL*hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,portal:!!gateway,waiting:arriving,cards:study.open,row,
+   word:extra?'':game.task()[0],known:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&lesson.fresh&&seconds-lesson.at<LESSON,line:lastCue.es,press:lastCue.press.join(' '),grip:lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
   solvePortal:()=>gateway?gateway.solve():null,
-  debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main:number[][],stage:number[][]){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v:boolean){blind=v}})}
+  debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main:number[][],stage:number[][]){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v:boolean){blind=v},emptySigns:()=>[...emptySigns],hiddenSigns:()=>{signLog.watch=true;return [...signLog.seen].filter(x=>!x[1]).map(x=>x[0])},heroLong:()=>TALL*heroSpot.long*(view?view.w/canvas.width:1)})}
 }

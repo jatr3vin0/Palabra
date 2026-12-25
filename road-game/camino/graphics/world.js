@@ -202,6 +202,15 @@ function build(){
    point.set(x,y,depth).project(cam)
    return [(1+point.x)*.5*w,(1-point.y)*.5*h]
   }
+  // A high jump: the camera rises with him, so his head stays below the hearts and the words (art.ts, safeTop).
+  if(tools.top){
+   const crown=s.y+(act&&wet?s.liftY:0)+(wet?.35:.03)+2
+   for(let i=0;i<2;i++){
+    const head=project(s.x,crown,0)[1],unit=project(s.x,crown-1,0)[1]-head
+    if(head>=tools.top)break
+    cam.position.y+=(tools.top-head)/Math.max(9,unit);cam.updateMatrixWorld()
+   }
+  }
   const [heroX,heroY]=project(s.x,s.y+.86,0)
   s.origin={u:heroX/w,v:heroY/h}
   // The rooftop challenge begins at the first 28-unit route boundary.
@@ -589,7 +598,6 @@ function build(){
   // The app's own hero is painted over the finished scene (see below); otherwise the built figure stands here.
   const feet=s.y+(act&&wet?s.liftY:0)+(wet?.35:.025),painted=!!tools.hero
   if(!painted)pilgrim(s.x,feet,0,t,wet,s)
-  else if(s.spin>0)mesh('gold',0xfff090,s.x,feet+.78,0,1.55,.034,1.55,.21)
   if(!painted&&(wash&&s.dye||!act&&s.carry==='paint')){
    soft(0xff0033,s.x,s.y+(s.slide>0?.51:.88),.476,.48,s.slide>0?.22:.4,.075)
   }
@@ -632,7 +640,8 @@ function build(){
    c.save();c.setLineDash([5,5]);tools.line('#fffa93',3,a,r,x,y);c.restore()
    tools.star(x,y,12,'#ffda44')
   }
-  if(!act&&s.dive){c.fillStyle='#026aab70';c.fillRect(0,0,w,h)}
+  // under water: the blue closes over the picture and opens again, it does not flip
+  tools.veil?.('#026aab',!act&&!!s.dive,.44)
   if(!act&&s.carry&&!['paint','yellow','guide','seed'].includes(s.carry))tools.at(w*.09,h*.87,Math.min(w,h)*.0013,()=>tools.draw(s.carry,t))
   if(!act&&wet&&s.boat){
    const bx=tools.ferry(s.n,z%28,t)
@@ -644,6 +653,13 @@ function build(){
    const [x,y]=project(s.aim,.8+Math.sin(q*Math.PI)*2,-q*reach)
    tools.at(x,y,.44,()=>tools.draw('bread'))
   }
+  /** A small sign that belongs to the screen, not to the road. In the app it sits just under the hearts and the words, as wide as its picture. */
+  const badge=(text,x,y,width,fill,size,color,middle)=>{
+   const shown=tools.sign?tools.sign(text):text;if(!shown)return
+   if(tools.sign){y=tools.top+6;size=18;width=Math.max(46,[...shown].length*11+22);x=middle?w*.5:8}
+   const left=middle?x-width/2:x
+   tools.box(left,y,width,tools.sign?30:26,fill,tools.sign?12:9);tools.text(shown,left+width/2,y+(tools.sign?21.5:18),size,color)
+  }
   const kOccludes=k=>k==="spin"||k==="wood"
   for(const o of sheets){
    if(!s.trace)continue
@@ -652,7 +668,7 @@ function build(){
    tools.box(x-width/2,y-20,width,21,yellow?'#ffda32':red?'#cd0022':'#0647b9',6)
    tools.text(o.label,x,y-5,14,yellow?'#3e2607':'#ffffff')
   }
-  const next=act&&!wash&&items.filter(o=>o.label&&o.d>0&&o.d<12&&(Math.abs(o.x-s.x)<1.5||['gate','bankSide','ducklow','branch'].includes(o.k))).pop()
+  const next=act&&!wash&&items.filter(o=>o.label&&(tools.sign?.(o.label)??o.label)&&o.d>0&&o.d<12&&(Math.abs(o.x-s.x)<1.5||['gate','bankSide','ducklow','branch'].includes(o.k))).pop()
   if(next){
    const [x,y]=project(next.x,next.y,-next.d)
    const px=x<w*.48?w*.17:w*.83,py=Math.max(29,Math.min(y-h*.091,h*.56))
@@ -662,25 +678,26 @@ function build(){
   }
   if(act&&wet){
    const label=s.logTime?'¡Tronco! '+s.logTime.toFixed(1)+' s':z<26?'Corriente · '+(Math.abs(s.x)<1.15?'rápida':'lenta'):z>96&&z<117?'Pan ×'+s.crumbs:s.freeze>0?'Pausa '+s.freeze.toFixed(1)+' s':s.elapsed<36?'Reliquia · '+(36-s.elapsed).toFixed(1)+' s':'Sin prisa'
-   tools.box(5,5,155,26,'#15323ddd',8);tools.text(label,82,23,14,'#ffe491')
+   badge(label,5,5,155,'#15323ddd',14,'#ffe491')
   }
   if(act&&s.fuse>0){
-   const xx=w*.5-83,yy=Math.max(8,h*.21)
+   const xx=w*.5-83,yy=Math.max(tools.sign?tools.top+42:8,h*.21)
    tools.box(xx,yy,166,39,'#450f1b',9)
    tools.text('¡EXPLOTA!  '+s.fuse.toFixed(1)+' s',w*.5,yy+20,15,'#fff5ce')
    tools.box(xx+9,yy+27,148*Math.min(1,s.fuse/3),6,'#ff693a',3)
   }
   if(act&&!wet){
    const n=g.left(),label=s.dye&&s.z<118?'Rojo · '+Math.ceil(s.dyed)+' s':'Faltan '+(['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'][n]??n)
-   tools.box(6,h*.13,116,25,'#13253bdd',8);tools.text(label,64,h*.13+17,13,'#fff0ce')
+   badge(label,6,h*.13,116,'#13253bdd',13,'#fff0ce')
   }
   if(act&&s.z>122&&!wet){
    const gap=Math.max(0,Math.round(s.z-s.cart))
-   tools.box(w*.5-70,8,140,26,'#152039dd',10);tools.text((g.objects.some(o=>o.k==='gap'&&o.z>z&&o.z-z<6)?'¡Salta!':'¡Corre!')+' · '+gap+' m',w*.5,26,14,'#ffce75')
+   const far=(g.objects.some(o=>o.k==='gap'&&o.z>z&&o.z-z<6)?'¡Salta!':'¡Corre!')+' · '+gap+' m';badge(far,w*.5,8,140,'#152039dd',14,'#ffce75',true)
   }
   if(s.note||s.delay||s.ttl>0){
    const msg=act?s.flash:s.delay?g.task()[2]:s.notice
-   if(msg){tools.box(w*.05,h*.045,w*.9,28,'#14263dea',10);tools.text(msg,w*.5,h*.045+19,Math.min(15,w*1.48/msg.length),'#ffeec7')}
+   // In the app the coach's panel already says it: no second line behind the hearts.
+   if(msg&&!tools.sign){tools.box(w*.05,h*.045,w*.9,28,'#14263dea',10);tools.text(msg,w*.5,h*.045+19,Math.min(15,w*1.48/msg.length),'#ffeec7')}
   }
   return true
  }
@@ -713,8 +730,8 @@ function build(){
    }
   }
   // Level-specific silhouettes behind the play plane.
-  for(let j=-3;j<=3;j++){
-   const x=cam.position.x+j*4.2-scroll%5*.12
+  for(let j0=-3;j0<=4;j0++){
+   const j=j0+Math.floor(scroll*.12/4.2),x=cam.position.x+j*4.2-scroll*.12 // every silhouette keeps its own number, so none ever swaps place
    if([6,8,10,26,32].includes(id)){
     const angle=scroll*.1+j
     mesh('c',0x724231,x,4,-5,2,.63,2,1.57)
@@ -924,9 +941,10 @@ function build(){
    root=null
    geo.setDrawRange(0,vertices);faces.visible=vertices>0
    if(vertices)for(const buf of [positions,colors]){buf.clearUpdateRanges();buf.addUpdateRange(0,vertices*3);buf.needsUpdate=true}
-   c.save();c.setTransform(frame.base);key.visible=true;finish(c,w,h,ortho);key.visible=false;c.restore()
+   c.save();c.setTransform(frame.base);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.shadowColor='transparent';key.visible=true;finish(c,w,h,ortho);key.visible=false;c.restore()
    faces.visible=false;vertices=0;scene.fog=fog
   }
+  if(keep==='bodies'){frame.list=[];return}
   c.save();for(const label of labels)label();c.restore()
   if(keep){frame.list=[];frame.labels=[]}else frame=null
  }

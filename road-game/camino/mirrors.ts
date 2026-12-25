@@ -212,7 +212,7 @@ export function mirrorsAct(...args:Parameters<typeof scene>){
    }
    icon('neighbor',partner,0,'',.8);icon('lamp',partner+.28,.54,'',.56)
    if(ready)label(5.14,2.62,'¡ahora!','#776346')
-   if(flashBloom>0)oval(X(s.x),Y(1.52),u*(1.6+(1-flashBloom)*4.2),u*(.7+(1-flashBloom)*3),'#ffdf8199')
+   if(flashBloom>0)oval(X(s.x),Y(1.52),u*(1.6+(1-flashBloom)*4.2),u*(.7+(1-flashBloom)*3),'#ffdf81'+Math.round(150*Math.min(1,flashBloom*flashBloom*1.3)).toString(16).padStart(2,'0'))
    if(finished){icon('sunrise',5.15,2.79,'amanecer',1.11)}
    return
   }

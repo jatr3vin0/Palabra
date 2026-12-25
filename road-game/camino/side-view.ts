@@ -1,6 +1,6 @@
 import {response} from './effects.ts'
 import {robe} from './costume.ts';
-import {caption,signFilter,skyLight,ink,world,objectiveScale} from './art.ts';
+import {caption,signFilter,safeTop,TALL,skyLight,ink,world,objectiveScale} from './art.ts';
 import {platform} from './side.ts';
 import {clamp} from './route.ts';
 // THE CAMERA MOVES, IT NEVER CUTS. The zoom and the look-ahead follow the current target, and a new target used to change both in
@@ -14,16 +14,17 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   const other=task()[3].find(p=>p[3]==='wrong')!;
   goalX=(goalX+other[0])/2;goalY=(goalY+other[1])/2
  }
- const a=zone(),t=s.clock,baseSize=s.palace?Math.min(H/15,W/16):s.court?Math.min(H/20,W/16):s.climb?Math.min(H/12,W/15):flat(H,W)
+ const a=zone(),t=s.clock,closest=H>W?W/11.2:H/8,baseSize=s.palace?Math.max(closest*.96,Math.min(H/15,W/16)):s.court?Math.max(closest*.95,Math.min(H/20,W/16)):s.climb?Math.max(closest*.96,Math.min(H/12,W/15)):flat(H,W)
  // As close as possible: the frame is only as wide as the player and the things that matter now (both choices, or the target).
  function flat(H:number,W:number){
   const seen=s.level===2&&!s.phase&&!s.trace?task()[3].filter(p=>p[3]==='wrong'||p===task()[3].find(q=>q[3]!=='wrong')).map(p=>p[0]):[goalX+s.pushed]
   const span=Math.max(s.x,...seen)-Math.min(s.x,...seen)
-  return H>W?W/clamp(span+4,9.5,14):Math.min(H/9,W/clamp(span+4,12,20))
+  // Never farther away than this, or the hero turns into an ant (owner, 24 Dec). A target outside the frame has its arrow at the edge.
+  return H>W?W/clamp(span+4,9.5,seen.length>1?12.2:11.2):Math.min(H/7.6,Math.max(H/8.4,W/clamp(span+4,12,20)))
  }
  // A throw can start ten units from the receiver. Keep both ends on screen.
  const throwing=move==='throw'||move==='toss'
- const zoom=throwing?Math.min(baseSize,W/(H>W?14:16)):baseSize,ms=performance.now(),old=lenses.get(s),lens:Lens=old&&old.room===s.room?old:{room:s.room,size:0,look:0,aim:0,ms}
+ const zoom=throwing?Math.min(baseSize,W/(H>W?12.4:17)):baseSize,ms=performance.now(),old=lenses.get(s),lens:Lens=old&&old.room===s.room?old:{room:s.room,size:0,look:0,aim:0,ms}
  const fresh=!lens.size,dt=Math.min(.05,Math.max(0,(ms-lens.ms)/1000)),ease=1-Math.exp(-dt*3.6);lens.ms=ms;lenses.set(s,lens)
  // Light and dark never switch in one frame: a lamp brightens the room in half a second.
  function dimRoom(k:string,on:boolean,color:string,deep:number){
@@ -43,18 +44,19 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  const home=s.palace?H*.74+Math.max(0,s.y-2)*size:s.court?H*.744+Math.max(0,s.y-8)*size*.7:s.climb?H*.636+s.y*size:H*.77+Math.max(0,s.y-3)*size*.85;
  // Pan only when a ledge would leave the safe part of the screen.
  const target=goalY+(move==='bump'?1.71:0),aim=lens.aim=fresh?target:lens.aim+(target-lens.aim)*ease
- const base=clamp(clamp(home,aim*size+H*.22,aim*size+H*.89),s.y*size+H*.25,s.y*size+H*.82)
+ const top=safeTop(W,H),/** a sign never hides behind the hearts and the words */seen=(y:number)=>signFilter?Math.max(top+22,y):y,head=TALL*.014*size*s.body+(s.carry?size*.95:0)
+ const base=clamp(clamp(home,aim*size+Math.max(H*.22,top+size*.6),aim*size+H*.89),s.y*size+Math.max(H*.25,top+head),s.y*size+H*(W>H?.86:.8))
  const X=(x:number)=>(x-cx)*size,Y=(y:number)=>base-y*size;
  const clay='#c85c39',cream='#fff1c1',shade='#372d43',brown='#804535',aqua='#248681',yellow='#ffd35e';
  if(s.city){
   const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#316aa8');sky.addColorStop(.64,'#f9ddac');sky.addColorStop(1,'#f9b371');c.fillStyle=sky;c.fillRect(0,0,W,H);
   skyLight(c,.78*W,H*.35,W,H,'#fff8ce');
-  for(let i=-1;i<W/size/3+2;i++){
-   const x=(i*3-(cx*.25)%3)*size,y=H*(.49+.09*Math.sin(3*i));
+  for(let i0=-1;i0<W/size/3+2;i0++){const i=i0+Math.floor(cx*.25/3);
+   const x=(i*3-cx*.25)*size,y=H*(.49+.09*Math.sin(3*i));
    box(x,y,2.5*size,H,'#e8c49f');oval(x+size*1.25,y,size*1.25,size*1.74,'#ffe69e');star(x+size*1.25,y-2*size,size*.3,cream)
   }
-  for(let i=-1;i<v/7+2;i++){
-   const x=(i*7-(cx*.65)%7)*size;
+  for(let i0=-1;i0<v/7+2;i0++){const i=i0+Math.floor(cx*.65/7);
+   const x=(i*7-cx*.65)*size;
    box(x,0,size,H,'#ebc286');box(x+.22*size,0,.46*size,H,'#fff2d6');
    c.beginPath();c.arc(x+4*size,4*size,3.5*size,Math.PI,2*Math.PI);c.lineWidth=.84*size;c.strokeStyle='#fff4da';c.stroke();
    for(let j=0;j<5;j++)poly(['#4796ab','#9b81ad','#f9ad64','#9b81ad','#4796ab'][j],x+(2+j)*size,0,x+(2.47+j)*size,1.1*size,x+(2.94+j)*size,0);
@@ -76,8 +78,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else
  if(s.trellis){
   box(0,0,W,H,'#24514a');
-  for(let i=-1;i<W/size/5+2;i++){
-   const a=(i*5-cx*.42%5)*size;
+  for(let i0=-1;i0<W/size/5+2;i0++){const i=i0+Math.floor(cx*.42/5);
+   const a=(i*5-cx*.42)*size;
    line('#422e32',size*.56,a,0,a,H);
    for(let j=0;j<10;j++){
     const b=Y(j*4);
@@ -90,8 +92,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.tombs){
   const mist=c.createLinearGradient(0,0,0,H);mist.addColorStop(0,'#161d39');mist.addColorStop(.66,'#657691');mist.addColorStop(1,'#99b0b0');c.fillStyle=mist;c.fillRect(0,0,W,H);
   skyLight(c,W*.62,H*.24,W,H,'#ece9d3');
-  for(let j=-1;j<W/size/4+2;j++){
-   const x=(j*4-(cx*.5)%4)*size;
+  for(let j0=-1;j0<W/size/4+2;j0++){const j=j0+Math.floor(cx*.5/4);
+   const x=(j*4-cx*.5)*size;
    c.save();c.globalAlpha=.48;at(x,Y(1.4),size*.034,()=>draw(j%3?'grave':'pine'));c.restore();
    oval(x+size*Math.sin(j+7+t*.42),Y(1.45+.7*Math.cos(j)),size*6,size*.86,'#bcdad631')
   }
@@ -100,16 +102,16 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else
  if(s.abyss){
   const ash=c.createLinearGradient(0,0,0,H);ash.addColorStop(0,'#d7b26b');ash.addColorStop(1,'#211736');c.fillStyle=ash;c.fillRect(0,0,W,H);
-  for(let i=-2;i<15;i++){
-   const a=(i*3-cx*.3%3)*size,b=H*(.41+.12*Math.sin(i*6.8))+s.y*.21*size;
+  for(let i0=-2;i0<15;i0++){const i=i0+Math.floor(cx*.3/3);
+   const a=(i*3-cx*.3)*size,b=H*(.41+.12*Math.sin(i*6.8))+s.y*.21*size;
    poly('#513651',a,b,a+2*size,b-size,a+2.8*size,b,a+2.8*size,H,a,H);poly('#2c243b',a,b,a+1.6*size,b+size,a+1.6*size,H,a,H)
   }
   for(let i=0;i<a.width;i++){line('#ffe293',2,X(i),Y(-.1),X(i+2),Y(-1.3));line('#da9d57',2,X(i),Y(-1.3),X(i+2),Y(-.1))}
  }else
  if(s.mounts){
   box(0,0,W,H,'#798eac');skyLight(c,W*.28,H*.25,W,H,'#ffe3b5');
-  for(let k=0;k<3;k++)for(let i=-1;i<W/size/8+3;i++){
-   const a=(i*8-cx*(.13+k*.1)%8)*size,b=H*(.32+k*.14+.1*Math.cos(i));
+  for(let k=0;k<3;k++)for(let i0=-1;i0<W/size/8+3;i0++){const i=i0+Math.floor(cx*(.13+k*.1)/8);
+   const a=(i*8-cx*(.13+k*.1))*size,b=H*(.32+k*.14+.1*Math.cos(i));
    poly(['#d1dde1','#839bbb','#456582'][k],a-8*size,H,a,b,a+6*size,H);
    poly('#f7f5e9',a-size*1.95,b+3*size,a,b,a+2*size,b+3*size,a,b+2*size)
   }
@@ -117,8 +119,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else
  if(s.prison){
   box(0,0,W,H,'#202338');
-  for(let j=-1;j<W/size/6+2;j++){
-   const a=(j*6-cx*.67%6)*size;
+  for(let j0=-1;j0<W/size/6+2;j0++){const j=j0+Math.floor(cx*.67/6);
+   const a=(j*6-cx*.67)*size;
    for(let i=-1;i<12;i++)box(a+i%2*size,Y(14-i*1.6),size*5.93,size*1.54,'#424157',5);
    box(a,Y(7),size*4,size*5,'#17182d',size*.67);
    for(let i=0;i<6;i++)box(a+size*i*.7,Y(7),size*.18,size*5,'#656783',5);
@@ -133,8 +135,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else
  if(s.garden){
   box(0,0,W,H,'#75c9da');skyLight(c,W*.8,H*.23,W,H,'#fffac5');
-  for(let j=-1;j<W/size/5+2;j++){
-   const a=(j*5-(cx*.44)%5)*size;
+  for(let j0=-1;j0<W/size/5+2;j0++){const j=j0+Math.floor(cx*.44/5);
+   const a=(j*5-cx*.44)*size;
    oval(a,Y(1),size*5,size*(4+j%3),'#467c64');
    if(j%3!==0)at(a,Y(2),size*.044,()=>draw('palm'))
   }
@@ -142,8 +144,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else
  if(s.roofs){
   box(0,0,W,H,'#95d4cb');
-  for(let j=-1;j<W/size/7+2;j++){
-   const a=(7*j-cx*.6%7)*size,b=Y(6+2*Math.sin(j+s.room));
+  for(let j0=-1;j0<W/size/7+2;j0++){const j=j0+Math.floor(cx*.6/7);
+   const a=(j*7-cx*.6)*size,b=Y(6+2*Math.sin(j+s.room));
    box(a,b,6.9*size,H,'#b5543e');
    poly('#8c3735',a-size,b,a+size*3.5,b-size*2.8,a+8*size,b);
    for(let i=0;i<9;i++)for(let d=0;d<4;d++)box(a+(d*1.6+i%2*.42)*size,b+size*.84*i,1.56*size,.8*size,'#ca7350',4);
@@ -152,8 +154,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else
  if(s.trial){
   box(0,0,W,H,'#372941');
-  for(let j=-1;j<W/size/6+2;j++){
-   const a=(j*6-cx*.65%6)*size;
+  for(let j0=-1;j0<W/size/6+2;j0++){const j=j0+Math.floor(cx*.65/6);
+   const a=(j*6-cx*.65)*size;
    box(a,0,size*1.3,H,'#aa7958');box(a+size*.2,0,size*.23,H,'#e6b570');
    poly('#902e41',a+2*size,0,a+5*size,0,a+5*size,H*.51,a+3.5*size,H*.62,a+2*size,H*.51);
    at(a+3.5*size,H*.46,size*.019,()=>draw('shield'))
@@ -167,8 +169,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else
  if(s.inn){
   box(0,0,W,H,'#633536');
-  for(let j=-2;j<W/(size*5)+2;j++){
-   const a=(j*5-cx*.5%5)*size;
+  for(let j0=-2;j0<W/(size*5)+2;j0++){const j=j0+Math.floor(cx*.5/5);
+   const a=(j*5-cx*.5)*size;
    box(a,0,4.75*size,H,'#ac6541');
    for(let k=0;k<16;k++)box(a,k*H/14,4.75*size,3,'#774437');
    at(a+2.35*size,Y(5),size*.029,()=>draw(j%2?'window':'shelf'));
@@ -181,8 +183,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else
  if(s.cavern){
   box(0,0,W,H,'#15182b');
-  for(let i=-1;i<W/(size*4)+2;i++){
-   const a=(i*4-(cx*.46%4))*size;
+  for(let i0=-1;i0<W/(size*4)+2;i0++){const i=i0+Math.floor(cx*.46/4);
+   const a=(i*4-cx*.46)*size;
    poly('#463854',a,H,a+size,0,a+size*4.9,0,a+size*3.8,H);
    poly('#302a46',a,H,a+size,0,a+size*2,0,a+size*1.1,H);
    poly('#85c5d452',a+size,0,a+size*1.6,0,a+size*1.3,H*.24,a+size*.9,H*.19);
@@ -197,8 +199,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else
  if(s.palace){
   box(0,0,W,H,'#413654');
-  for(let j=-1;j<W/(size*6)+2;j++){
-   const a=(j*6-cx*.55%6)*size;
+  for(let j0=-1;j0<W/(size*6)+2;j0++){const j=j0+Math.floor(cx*.55/6);
+   const a=(j*6-cx*.55)*size;
    for(let h=0;h<4;h++){
     const b=Y(h*7);
     at(a,b,size/100,()=>{
@@ -217,8 +219,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.maul){
   const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#362447');sky.addColorStop(1,'#ed935e');c.fillStyle=sky;c.fillRect(0,0,W,H);
   skyLight(c,W*.65,H*.34,W,H,'#ffdf90');
-  for(let i=-1;i<12;i++){
-   const x=(i*6-(cx*.31)%6)*size,y=H*.36+size*Math.sin(i*3.6);
+  for(let i0=-1;i0<12;i0++){const i=i0+Math.floor(cx*.31/6);
+   const x=(i*6-cx*.31)*size,y=H*.36+size*Math.sin(i*3.6);
    poly('#612f48',x-size,H,x,y,x+1.4*size,y-size,x+3.6*size,y-.8*size,x+5*size,H);
    poly('#8d4748',x,y,x+1.4*size,y-size,x+1.8*size,H,x-size,H);
    line('#2e2739',size*.18,x,y+size,x+3*size,y+size*1.6,x+6*size,y)
@@ -238,8 +240,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.arbor){
   const dark=s.room===1&&!s.lit;
   const haze=c.createLinearGradient(0,0,0,H);haze.addColorStop(0,dark?'#142337':'#b4453a');haze.addColorStop(.68,dark?'#234756':'#ffb260');haze.addColorStop(1,'#433442');c.fillStyle=haze;c.fillRect(0,0,W,H);
-  for(let j=-2;j<12;j++){
-   const a=(j*6-cx*.6%6)*size;
+  for(let j0=-2;j0<12;j0++){const j=j0+Math.floor(cx*.6/6);
+   const a=(j*6-cx*.6)*size;
    line('#623537',size*.67,a,0,a,H);
    for(let k=0;k<11;k++){
     const b=Y(k*5);
@@ -262,8 +264,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    at(X(8),Y(24),size*.014,()=>draw('signal',t));
   }else{
    skyLight(c,W*.72,H*.28,W,H,'#fff1bb');
-   for(let j=0;j<3;j++)for(let i=-1;i<9;i++){
-    const x=(i*9-(cx*(j+1)*.14)%9)*size,y=H*(.36+j*.17)+size*(s.y*.08+Math.sin(i*6.9+j)*2);
+   for(let j=0;j<3;j++)for(let i0=-1;i0<9;i0++){const i=i0+Math.floor(cx*(.14*(j+1))/9);
+    const x=(i*9-cx*(.14*(j+1)))*size,y=H*(.36+j*.17)+size*(s.y*.08+Math.sin(i*6.9+j)*2);
     poly(['#84b1bd','#507f92','#35576c'][j],x-size*9,H,x,y,x+size*8,H);
     poly('#d4eef0',x-size*1.6,y+size*2,x,y,x+size*1.4,y+size*2,x+.2*size,y+size*1.3,x-.5*size,y+size*2);
    }
@@ -272,8 +274,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else
  if(s.roots){
   const haze=c.createLinearGradient(0,0,0,H);haze.addColorStop(0,'#122641');haze.addColorStop(.72,'#78af86');haze.addColorStop(1,'#395845');c.fillStyle=haze;c.fillRect(0,0,W,H);
-  for(let j=0;j<10;j++){
-   const x=(j*6-(cx*.39)%6)*size;
+  for(let j0=0;j0<10;j0++){const j=j0+Math.floor(cx*.39/6);
+   const x=(j*6-cx*.39)*size;
    line('#24403c',1.4*size,x,Y(-2),x+size,Y(6),x-size,Y(15));
    for(let d of [-1,1]){
     line('#385347',size*.5,x,Y(0),x+d*size,Y(1.5),x+d*3*size,Y(-.4));
@@ -289,8 +291,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#48acb9');sky.addColorStop(.62,s.burden?'#ffe9b3':'#fffbdb');sky.addColorStop(1,'#afa655');c.fillStyle=sky;c.fillRect(0,0,W,H);
   const sun=s.room===4?X(106):W*.74;
   for(let j=0;j<6;j++)oval(sun,H*.29,size*(6-j),size*(6-j),'#fffdd937');
-  for(let i=-1;i<12;i++){
-   const x=(i*7-(cx*.23)%7)*size;
+  for(let i0=-1;i0<12;i0++){const i=i0+Math.floor(cx*.23/7);
+   const x=(i*7-cx*.23)*size;
    oval(x,Y(-4+2*Math.sin(i)),size*12,size*9,'#91a569');
    oval(x,Y(-6+Math.cos(i+.7)),size*9,size*9,'#73884c');
   }
@@ -468,8 +470,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   c.fillStyle=wash;c.fillRect(0,0,W,H);
   for(let i=0;i<34;i++)star((i*731-cx*2+W)%W,(i*i*73%H)*.6,1.6+Math.sin(i+t),'#ffe2ad');
   skyLight(c,W*.7,H*.26,W,H,'#ffdf99');
-  for(let j=0;j<3;j++)for(let i=-2;i<10;i++){
-   const x=(i*8-(cx*.3*(j+1))%8)*size,y=H*(.34+.13*j+.16*Math.cos(i*6.7+j))+(s.y-8)*size*.12;
+  for(let j=0;j<3;j++)for(let i0=-2;i0<10;i0++){const i=i0+Math.floor(cx*(.3*(j+1))/8);
+   const x=(i*8-cx*(.3*(j+1)))*size,y=H*(.34+.13*j+.16*Math.cos(i*6.7+j))+(s.y-8)*size*.12;
    poly(['#69507a','#46405f','#272a4c'][j],x-7*size,H,x,y,x+size*2,y+size,x+size*8,H);
    poly('#e8b7a649',x,y,x-size*1.4,y+size*4,x+size*2,y+size);
   }
@@ -486,8 +488,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,['#58bcca','#ad745f','#5496b4','#9c6790','#507f9c'][s.room]);sky.addColorStop(.7,'#ffdf9f');
  c.fillStyle=sky;c.fillRect(0,0,W,H);
  skyLight(c,W*.77,H*.26,W,H,'#fff9cf');
- for(let i=-1;i<18;i++){
-  const x=(i*5-(cx*.26)%5)*size,y=H*(.43+Math.sin(i*45)*.12);
+ for(let i0=-1;i0<18;i0++){const i=i0+Math.floor(cx*.26/5);
+  const x=(i*5-cx*.26)*size,y=H*(.43+Math.sin(i*45)*.12);
   oval(x,y+4*size,5*size,4*size,'#909d7c');
  }
  for(let i=Math.floor(cx*.58/6)-1;i<cx*.58/6+v/6+2;i++){
@@ -671,10 +673,10 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
 
  }
  if((s.maul||s.palace||s.cavern||s.inn||s.trial||s.prison||s.mounts||s.abyss||s.tombs||s.trellis||s.city)&&op==='rescue')paint(tx,ty+3,'balloon',1.6)
- if((s.maul||s.palace||s.cavern)&&op==='traffic')text(s.clock%4<2.45?'VERDE':'ROJO',X(tx),Y(ty+3.2),18,s.clock%4<2.45?'#4aff82':'#ff655d')
+ if((s.maul||s.palace||s.cavern)&&op==='traffic')text(s.clock%4<2.45?'VERDE':'ROJO',X(tx),seen(Y(ty+3.2)),signFilter?30:18,s.clock%4<2.45?'#4aff82':'#ff655d')
  if(op==='winches'&&!s.winch)paint(92,4,'lever',1.35);
  if(op==='harvest')for(let j=-2;j<=2;j++)paint(tx+j*1.18*(1-s.charge),ty+(3.6-.31*j*j)*(1-s.charge),'coin',.77);
- if(op==='waveJump'||op==='retreat'||op==='bossLatch')text(op==='waveJump'?'¡Salta!':op==='retreat'?'¡Atrás!':'¡Pisa el cierre!',W/2,H*.39,21,cream);
+ if(op==='waveJump'||op==='retreat'||op==='bossLatch')text(op==='waveJump'?'¡Salta!':op==='retreat'?signFilter?'←':'¡Atrás!':'¡Pisa el cierre!',W/2,H*.39,21,cream);
  if(s.peak&&s.room===3){
   line(brown,5,X(25),Y(8),X(69),Y(8));
   for(const x of s.cart?s.rails:[25+44*.32,25+44*.73]){
@@ -689,7 +691,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }
  if(s.pair){
   paint(s.x,s.y,'lift',1.5);
-  if(s.pair===1){paint(s.mounts?37:49,36-s.y,'lift',1.5);text(Math.abs(s.y-18)<.65?'¡Ahora!':'Espera',X(51),Y(21),18,cream)}
+  if(s.pair===1){paint(s.mounts?37:49,36-s.y,'lift',1.5);text(Math.abs(s.y-18)<.65?'¡Ahora!':'Espera',X(51),seen(Y(21)),signFilter?26:18,cream)}
  }
  if(s.travel&&s.vehicle==='cape')poly('#ac293e',X(s.x),Y(s.y+1),X(s.x-2.4),Y(s.y+1.3+.27*Math.sin(10*t)),X(s.x-1.4),Y(s.y+.24));
  if(op==='toss')box(X(arg!-1),Y(ty)-4,2*size,6,yellow);
@@ -718,7 +720,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   if(!s.trace&&alternatives.length)continue
   if(s.trace&&s.tombs&&['squareKey','arrowKey'].includes(k)&&caption('flecha')){if(caption(k==='arrowKey'?'flecha':'cuadrada')){box(X(u)-34,Y(y+2.1)-14,68,21,shade,5);text(k==='arrowKey'?'flecha':'cuadrada',X(u),Y(y+2.1),13,cream)};continue}
   const symbol=s.maul&&['waveJump','bossLatch','bounce'].includes(m)?'↑':s.maul&&m==='retreat'?'←':s.maul&&m==='harvest'?'●':['wrong','falseBlock','other'].includes(m)?'×':m==='echo'?'↑↑':m==='dash'||m==='wait'?'●':m==='wrong'||!['land','jump','catch','bounce','walk','push','paint','smash','attract','bump','falseBlock'].includes(m)?'↓':m==='push'?(arg!<tx?'←':'→'):'↑';
-  text(symbol,X(u),Y(y+(m==='bump'||m==='falseBlock'?3.5:2.3)+.13*Math.sin(t*6)),size*.76,s.climb?cream:shade)
+  text(symbol,X(u),seen(Y(y+(m==='bump'||m==='falseBlock'?3.5:2.3)+.13*Math.sin(t*6))),size*.76,s.climb?cream:shade)
  }
  if(s.race>0)text(s.race.toFixed(1),W/2,H*.36,28,cream);
  if(s.chaser>=0&&s.chaseDelay>0)text('¡Corre! → '+Math.ceil(s.chaseDelay),W/2,H*.29,20,cream)
@@ -730,13 +732,13 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  at(X(s.x),Y(s.y),size*.014*s.body,()=>{if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow)c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
  if(s.hill&&s.burden)paint(s.x-.35*s.dir,s.y+.44,'bag',.92);
  if(s.helmet&&(s.twins||s.level>=13))oval(X(s.x),Y(s.y+.73),size,size,'#8bdcff80');
- if(s.helmet&&!s.twins&&s.level<13)paint(s.x,s.y+1.12,'helm',.76);
- if(s.promise)paint(s.x-.6,s.y+.4,"bigKey",.8);
- if(s.carry)paint(s.x,s.y+1.56,s.carry,.78);
- if(s.charge)box(X(s.x-1),Y(s.y+2),size*2*Math.min(1,s.charge/(arg??.38)),6,yellow);
+ if(s.helmet&&!s.twins&&s.level<13)paint(s.x,s.y+1.38,'helm',.93);
+ if(s.promise)paint(s.x-.72,s.y+.5,"bigKey",.8);
+ if(s.carry)paint(s.x,s.y+1.92,s.carry,.86);
+ if(s.charge)box(X(s.x-1),Y(s.y+2.35),size*2*Math.min(1,s.charge/(arg??.38)),6,yellow);
  world('flush',c,true)
  const dx=op==='toss'?arg!:gx;
- if((s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),Y(s.y+2.3),27,cream);
+ if((s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),Y(s.y+(s.carry?3:2.45)),27,cream);
  const px=X(gx),py=Y(aim)
  if((s.trace||!alternatives.length)&&!s.belt&&(px<8||px>W-8||py<size||py>H-5)){
   const dir=Math.atan2(py-H*.5,px-W*.5)

@@ -1,5 +1,5 @@
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
-import {caption,ink,world} from './art.ts'
+import {caption,ink,world,headroom} from './art.ts'
 import {robe} from './costume.ts'
 import {clamp} from './route.ts'
 export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
@@ -197,7 +197,7 @@ export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
 }
 export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof village>,main:any,w:number,h:number){
  const {s,items,vendor}=g,{box,at,draw,text,oval,poly}=ink(c)
- const u=Math.min(w/9,h/7),base=h*.71
+ const u=Math.min(w/9,h/7),base=Math.max(h*.71,s.y*u+headroom(w,h,u))
  // The player slides to the left edge when the last fight starts: a camera move, not a cut.
  const view=s as any,lens=s.arena?.31:.43;view.lens=view.lens===undefined?lens:view.lens+(lens-view.lens)*Math.min(1,Math.max(0,s.t-(view.lensTime??s.t))*4);view.lensTime=s.t
  const X=(x:number)=>w*view.lens+(x-s.x)*u*(s.mirror?-1:1)
@@ -262,7 +262,7 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
   }
  }
  at(X(s.x),base-u*s.y,u*.014,()=>{c.scale(s.dir*(s.mirror?-1:1),s.charge>0&&!s.y?.7:1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:1},false))draw('runner',s.t)})
- if(s.carry)put(s.x,s.carry==='jar'?'mirror':s.carry,'',s.y+1.55)
+ if(s.carry)put(s.x,s.carry==='jar'?'mirror':s.carry,'',s.y+1.9)
  const banner=h*.29
  const warning=s.cellar&&s.shadowDelay?'Sombra en '+Math.ceil(s.shadowDelay)+' s':s.carry==='key'&&s.guardDelay?'Guardia en '+Math.ceil(s.guardDelay)+' s · Corre →':''
  const news=caption(s.arena?s.retry?'Reintenta · '+(s.egg?'Atrapa':'Salta ↑'):'Huevos devueltos  '+(2-s.hp)+' / 2':

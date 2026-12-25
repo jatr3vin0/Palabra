@@ -1,4 +1,4 @@
-import {caption,signFilter,ink,signTop,world} from './art.ts'
+import {caption,signFilter,ink,signTop,world,headroom,safeTop} from './art.ts'
 import {robe} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
@@ -50,8 +50,9 @@ function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,
  const {s}=g,{at,box,text,line,draw,oval,poly,star}=ink(c)
  const u=Math.min(w/10.5,h/8.9),person=g.s as any
  const edge=signFilter&&w>h?.16:.39,camera=clamp(s.camera,person.x-w*edge/u,person.x+w*edge/u)
- const floor=clamp(h*.71-(person.rise||0)*u,person.y*u+h*.23,person.y*u+h*.81)
+ const floor=clamp(h*.71-(person.rise||0)*u,person.y*u+Math.max(h*.23,headroom(w,h,u,.014*(person.scale||1))),person.y*u+h*.81)
  const X=(x:number)=>w/2+(x-camera)*u,Y=(y:number)=>floor-y*u
+ const tags:number[][]=[]
  const label=(x:number,y:number,str:string,color='#27233c')=>{
   if(!(str=caption(str)))return
   const width=str.length*7.6+12,a=clamp(X(x),width/2,w-width/2)
@@ -59,12 +60,18 @@ function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,
   const avatar=(g.s as any)
   const playerY=Y(avatar.y)
   const nearby=Math.abs(a-X(avatar.x))<width/2+u*.56&&desired>playerY-u*2.3&&desired<playerY+16
-  const baseline=clamp(nearby?playerY-u*2.45:desired,18,h*.755);const plate=()=>{if(caption(str)){box(a-width/2,baseline-15,width,22,color,6);text(str,a,baseline+1,13)}}
+  let baseline=clamp(nearby?playerY-u*2.45:desired,signFilter?safeTop(w,h)+18:18,h*.755)
+  // two tags never sit on each other: the later one moves up a line
+  for(let i=0;i<4;i++){const on=tags.find(([p,q,r])=>Math.abs(p-a)<(r+width)/2+3&&Math.abs(q-baseline)<24);if(!on)break;baseline=on[1]-24}
+  tags.push([a,baseline,width])
+  const plate=()=>{if(caption(str)){box(a-width/2,baseline-15,width,22,color,6);text(str,a,baseline+1,13)}}
   if(!world('caption',c,plate))plate()
  }
  function icon(k:string,x:number,y=0,str='',size=1){
   at(X(x),Y(y),u*.011*size,()=>draw(k,s.t))
   if(str&&Math.abs(x-person.x)<1.55&&Math.abs(y-person.y)<1.7&&!/\d|^[-+×]/.test(str))person.nearLabel=str
+  // In the app a name is read when it is heard: only beside the hero. Letters and numbers stay, they are part of the play.
+  if(signFilter&&/\p{L}{2}/u.test(str)&&(Math.abs(x-person.x)>2.4||Math.abs(y-person.y)>2.6))return
   if(str&&X(x)>=-u*.35&&X(x)<=w+u*.35&&Y(y)>0&&Y(y)<h+u*.4)label(x,y+1.25*size,str)
  }
  const rect=(x:number,y:number,b:number,d:number,color:string)=>{box(X(x),Y(y+d),b*u,d*u,color,3);if(b>=.55&&d>=.15)world('platform',c,X(x),Y(y+d),b*u,d*u,u,color)}
@@ -83,12 +90,12 @@ export function paintScene(c:CanvasRenderingContext2D,g:ReturnType<typeof scene>
  at(X(s.x),Y(s.y),u*.014*s.scale,()=>{
   if(s.inv>0)c.globalAlpha=.6
   c.scale(s.dir,1)
-  if(!robe(c,{...main,ground:!s.y,clock:s.t,v:s.v,vx:s.front?(s.held?.45:1):s.axis,front:s.front||main.front},s.back))draw('runner',s.t)
+  if(!robe(c,{...main,ground:!s.y,clock:s.t,v:s.v,vx:s.front?(s.held?.45:1):s.axis,front:s.front||main.front,spin:(s as any).spin||0},s.back))draw('runner',s.t)
  })
  if(s.art)p.icon(s.art,s.x+.42*s.dir,s.y+.85*s.scale,'',.65)
  world("flush",c,true)
  g.over(p)
- const news=s.ttl>0?s.msg:s.score+'   ·   '+s.coins+' monedas'
+ const news=s.ttl>0?s.msg:signFilter?s.score:s.score+'   ·   '+s.coins+' monedas' // in the app the coins are already in the top row
  if(caption(news)===news){box(w*.05,h*.83,w*.9,33,'#24223dee',10);text(news,w/2,h*.83+22,Math.min(15,w/28))}
  else{const short=caption(news);if(short){const wide=Math.min(w*.8,short.length*11+34),top=signTop(w,h);if(caption(short)){box(w/2-wide/2,top,wide,33,'#24223dee',12);text(short,w/2,top+23,16)}}}
  c.restore()

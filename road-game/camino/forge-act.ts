@@ -1,4 +1,5 @@
 import {scene} from './scene.ts'
+import {veil} from './art.ts'
 export function forgeAct(...args:Parameters<typeof scene>){
  const g=scene(...args),{s,near,say,gain,note,next,hit,win,main}=g
  let heat=0,pressure=0,ice=0,num=0,foes=0,flood=false,blast=0,wall=0,cool=true,cache=false
@@ -94,7 +95,7 @@ export function forgeAct(...args:Parameters<typeof scene>){
   if(s.room===3){rect(0,0,wall,5,'#ed643a');for(let i=0;i<4;i++)icon('fire',wall,i)
    icon('valve',4,0,'atajo');if(!cache)icon('coin',6,1);icon('gate',9)}
  }
- g.over=({box,w,h})=>{if(s.room===2&&!pulse()&&blast>=0)box(0,0,w,h,'#0c091de8')}
+ g.over=({c,w,h})=>{veil(c,w,h,'#0c091d',s.room===2&&!pulse()&&blast>=0,.72)}
  g.measure=()=>num
  return g
 }
