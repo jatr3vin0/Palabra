@@ -20,7 +20,7 @@ import { hasClip, speakSpanish } from "~/lib/voice";
 import type { PathConfig, PathResult, PortalGate, Say } from "./road.gen.mjs";
 
 /** Paths open in the app so far (0-based). The other stretches keep the platformer run. */
-export const LIVE_PATHS: ReadonlySet<number> = new Set([0, 2, 19]);
+export const LIVE_PATHS: ReadonlySet<number> = new Set([0, 1, 2, 3, 4, 5, 19]);
 export const pathId = (k: number): string => `camino-${k + 1}`;
 export const pathOf = (id: string): number | null => { const m = /^camino-(\d+)$/.exec(id); return m ? +m[1] - 1 : null; };
 
@@ -58,10 +58,19 @@ export function tell(es: string, how: Say = "word", done?: () => void): void {
   if (!talking) next();
 }
 
+/** A sentence too long for one line of the bar breaks in two, like the subtitles of a film: at the comma or the "y" nearest its middle. */
+const halves = (x: string): string[] => {
+  if (x.length <= 36) return [x];
+  const find = (re: RegExp) => [...x.matchAll(re)].map((m) => m.index + (m[0] === ", " ? 1 : 0)).filter((i) => i >= 10 && x.length - i >= 10);
+  const joints = find(/, | (?=(?:y|e|o|para|hasta|cuando|antes|con|sin) )/g), cuts = joints.length ? joints : find(/ (?=(?:sobre|hacia|desde|entre|ante|frente|por|en|al|del|de) )/g);
+  if (!cuts.length) return [x];
+  const at = cuts.reduce((o, i) => (Math.abs(i - x.length / 2) < Math.abs(o - x.length / 2) ? i : o));
+  return [...halves(x.slice(0, at).trim()), ...halves(x.slice(at).trim())];
+};
 /** Long lines are written like the subtitles of a film: the sentence the voice is on, never the whole paragraph. */
 export function subtitle(line: string): string {
   if (line.length <= 36) return line;
-  const parts = (line.match(/[^.!?]+[.!?]+/g) ?? [line]).map((x) => x.trim()).reduce<string[]>((o, x) => (o.length && o[o.length - 1].length + x.length < 36 ? [...o.slice(0, -1), `${o[o.length - 1]} ${x}`] : [...o, x]), []);
+  const parts = (line.match(/[^.!?]+[.!?]+/g) ?? [line]).map((x) => x.trim()).reduce<string[]>((o, x) => (o.length && o[o.length - 1].length + x.length < 34 ? [...o.slice(0, -1), `${o[o.length - 1]} ${x}`] : [...o, x]), []).flatMap(halves);
   const plain = (x: string) => x.toLowerCase().replace(/[^\p{L}\d]/gu, "");
   if (parts.length < 2) return line;
   if (!talking) return heardLast === plain(line) ? parts[parts.length - 1] : parts[0];

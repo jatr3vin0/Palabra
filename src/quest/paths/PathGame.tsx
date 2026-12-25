@@ -164,8 +164,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
       {word && st.known && pics.current[word] && <span key={word} className={`shrink-0 leading-none ${st.fresh ? "pal-teach" : ""}`} style={{ "--grow": grow(pics.current[word]) } as CSSProperties}><Pic e={pics.current[word]} px={wide ? 36 : 44} /></span>}
       <span className="min-w-0 flex-1 leading-[1.08]">
         {word && <OneLine className="font-black" max={wd}>{word}</OneLine>}
-        {line && (wide ? <OneLine className={`font-bold ${word ? "text-cyan-100" : ""}`} max={word ? lines : 18}>{line}</OneLine>
-          : <span className={`block font-bold ${word ? "text-cyan-100" : ""}`} style={{ fontSize: word ? Math.min(lines, 640 / line.length + 2) : 20 }}>{line}</span>)}
+        {line && <OneLine className={`font-bold ${word ? "text-cyan-100" : ""}`} max={word ? lines : wide ? 18 : 20}>{line}</OneLine>}
       </span>
     </button>
   );
