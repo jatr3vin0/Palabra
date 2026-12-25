@@ -17,7 +17,8 @@ const signs = (e: string): Set<string> => new Set([...e.replace(/[\u{1F3FB}-\u{1
 /** Whole → parts: the picture of a part is a right answer for the whole. */
 const COVERS: Record<string, string[]> = {
   gracias: ["muchas gracias"], perdón: ["lo siento", "disculpe", "pedir perdón"], "lo siento": ["disculpe"], adiós: ["hasta luego", "hasta mañana"], "hasta luego": ["hasta mañana"],
-  hola: ["buenos días", "buenas tardes", "buenas noches", "mucho gusto"], hoy: ["día"], techo: ["cielo"],
+  hola: ["buenos días", "buenas tardes", "buenas noches", "mucho gusto"], hoy: ["día"], techo: ["cielo", "suelo"], // (the two rooms with an arrow look alike when small)
+ 
   sucio: ["barro"], mojado: ["agua", "lluvia", "llueve"], hijo: ["hermano", "familia"], hija: ["hermana", "familia"],
   fruta: ["manzana", "uva", "naranja", "plátano", "pera", "fresa", "limón", "sandía", "melón", "piña", "cereza", "durazno", "fruto", "mandarina", "ciruela", "coco", "higo"],
   comida: ["pan", "queso", "huevo", "carne", "sopa", "fruta", "pescado", "desayuno", "almuerzo", "cena", "arroz", "ensalada", "alimento", "banquete", "plato"],

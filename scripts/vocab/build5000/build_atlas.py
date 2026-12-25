@@ -18,14 +18,18 @@ for w in words:
     if not os.path.exists(f"{RAW}/{pmap[w['id']]}.webp"): continue
     by.setdefault(w["station"], []).append(w["id"])
 atlas = {}
-for st, ids in by.items():
-    rows = (len(ids) + C - 1) // C
-    img = Image.new("RGBA", (C * CELL, rows * CELL), (0, 0, 0, 0))
+def pack(sheet, ids, cell, pad, q):
+    img = Image.new("RGBA", (C * cell, (len(ids) + C - 1) // C * cell), (0, 0, 0, 0))
     for i, wid in enumerate(ids):
-        im = Image.open(f"{RAW}/{pmap[wid]}.webp").convert("RGBA")
-        im.thumbnail((CELL - 4, CELL - 4), Image.LANCZOS)
-        img.paste(im, ((i % C) * CELL + (CELL - im.width) // 2, (i // C) * CELL + (CELL - im.height) // 2), im)
-        atlas[wid] = [st, i]
-    img.save(f"{OUT}/s{st}.webp", "WEBP", quality=82, method=3)
+        im = Image.open(f"{RAW}/{pmap[wid]}.webp").convert("RGBA"); im.thumbnail((cell - pad, cell - pad), Image.LANCZOS)
+        img.paste(im, ((i % C) * cell + (cell - im.width) // 2, (i // C) * cell + (cell - im.height) // 2), im); atlas[wid] = [sheet, i]
+    img.save(f"{OUT}/s{sheet}.webp", "WEBP", quality=q, method=4)
+for f in os.listdir(OUT):
+    if f.startswith("s") and f.endswith(".webp"): os.remove(f"{OUT}/{f}")  # every sheet is made again below
+OWN = lambda wid: str(pmap[wid]).startswith("own_")  # our own paintings (scripts/pics): sheet 100 + station, 192 px cells, sharp on a phone
+for st, ids in by.items():
+    old, own = [w for w in ids if not OWN(w)], [w for w in ids if OWN(w)]
+    if old: pack(st, old, CELL, 4, 82)
+    if own: pack(100 + st, own, 192, 4, 88)
 json.dump(atlas, open(f"{ROOT}/src/quest/data/pictos-atlas.json", "w"), separators=(",", ":"))
-print(len(atlas), "pictures in", len(by), "sheets")
+print(len(atlas), "pictures,", sum(v[0] >= 100 for v in atlas.values()), "of them our own paintings")

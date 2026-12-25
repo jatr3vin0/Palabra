@@ -4,7 +4,7 @@
  */
 import { heroComing, paintHero, POSES, running, type HeroPose } from "./hero";
 import { heroStageOf } from "./herostage";
-import { drawPic, isPic } from "./pictos";
+import { drawPic, isOwn, isPic } from "./pictos";
 import type { Word } from "./words";
 
 export const FONT = '"Baloo 2","Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif';
@@ -134,7 +134,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     g.lineWidth = o.hl ? 5 : 3;
     g.strokeStyle = o.hl ? "#ffd93d" : "rgba(255,255,255,.95)";
     g.stroke();
-    emoji(g, w.emoji, x, y, size * 0.7);
+    emoji(g, w.emoji, x, y, size * (isOwn(w.emoji) ? 0.95 : 0.7));
   } else {
     // Text chip: Spanish (p2w / e2w) or the English meaning (w2e).
     const label = mode === "w2e" ? w.en : w.es;

@@ -22,7 +22,7 @@
 "tocino": 37595,
 "bollo": 36501,
 "olla": 9086,
-"camino": 6955,
+"camino": "own_camino",
 "norte": 8178,
 "sur": 8228,
 "este": 8114,
@@ -80,8 +80,8 @@
 "seco": 4741,
 "invierno": 3135,
 "tiempo": 7223,
-"techo": 2583,
-"suelo": 2575,
+"techo": "own_techo",
+"suelo": "own_suelo",
 "lampara": 4936,
 "alfombra": 2249,
 "crece": 23991,
@@ -150,5 +150,11 @@
 "imagen": 7107,
 "compro": 28665,
 "mercader": 20121,
-"el_polvo": 4878
+"el_polvo": 4878,
+"manzana": "own_manzana",
+"perro": "own_perro",
+"regalo": "own_regalo",
+"adios": "own_adios",
+"buenos_dias": "own_buenos_dias",
+"buenas_noches": "own_buenas_noches"
 }
