@@ -122,6 +122,7 @@ export function hedgeRun(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
 export function paintHedge(c:CanvasRenderingContext2D,g:ReturnType<typeof hedgeRun>,main:any,w:number,h:number){
  const {s,tune}=g,{box,at,draw,text,oval,line}=ink(c)
  const u=Math.min(w/10,h/7),floor=Math.max(h*.69,s.y*u+headroom(w,h,u)),X=(n:number)=>w/2+(n-s.x)*u*(s.track===-1?-1:1)
+ const fast=s.x>11&&s.x<16&&(s.notes===3||s.x<19) // the clock runs twice as fast here
  box(0,0,w,h,'#8bcabf')
  if(!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=-6;i<42;i++){oval(X(i),floor,u,u*(2+.5*Math.cos(i*7)),'#276253');oval(X(i),floor,u,u*1.6,'#438353')}
  box(0,floor,w,h,'#6c463b');box(0,floor,w,9,'#e1b961')
@@ -147,7 +148,7 @@ export function paintHedge(c:CanvasRenderingContext2D,g:ReturnType<typeof hedgeR
     for(const i of [-1,1])oval(X(m+i*.15),floor-.6*u,.06*u,.07*u,'#fff5ae')}}
   if(!s.pack)icon(s.bag,'basket')
   if(s.joining)icon(11.3,'flag','derecha',1.1)
-  if(s.x>10&&s.x<16)text('prisa ×2',w*.5,h*.18,15,'#fff7c2')
+  if(fast&&!signFilter)text('prisa ×2',w*.5,h*.18,15,'#fff7c2')
   icon(18,'door','estrecha')
   for(let j=0;j<s.notes;j++)box(X(27+j*.68),floor,u*.7,14,'#eca939')
   icon(20,'violin')
@@ -166,5 +167,5 @@ export function paintHedge(c:CanvasRenderingContext2D,g:ReturnType<typeof hedgeR
  if(s.closed>0)text('Puerta cerrada',w/2,h*.28,22,'#fff')
  at(X(s.x),floor-s.y*u,u*.014,()=>{c.scale(s.face,1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:1,front:false,spin:s.spin}))draw('runner',s.t)})
  if(s.pack||s.stone)icon(s.x-.35,s.stone?'rock':'basket','',s.y+.5)
- const score=caption(Math.ceil(s.left)+' s   ·   '+s.notes+'/3 notas   ·   '+s.gold+' monedas');if(signFilter)status(c,w,h,Math.ceil(s.left)+' s · '+s.notes+'/3 notas');else if(score){box(w*.1,h*.8,w*.8,34,'#232844',10);text(score,w/2,h*.8+22,14)}
+ const score=caption(Math.ceil(s.left)+' s   ·   '+s.notes+'/3 notas   ·   '+s.gold+' monedas');if(signFilter)status(c,w,h,Math.ceil(s.left)+' s'+(fast?' · prisa ×2':'')+' · '+s.notes+'/3 notas');else if(score){box(w*.1,h*.8,w*.8,34,'#232844',10);text(score,w/2,h*.8+22,14)}
 }

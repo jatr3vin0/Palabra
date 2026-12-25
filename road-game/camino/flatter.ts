@@ -84,7 +84,7 @@ export function flatterAct(...args:Parameters<typeof scene>){
    if(s.x>2.51&&!walked.has(currentPath())){walked.add(currentPath());note('Mapa · Camino recorrido');emit('wood')}
    if(s.action&&near(4.24,.45)){
     if(main.lives<=1){note('Regresa · Necesitas una vida para pagar');emit('wood')}
-    else{main.lives--;bail++;resetFork();note('Regresa · −1 vida');emit('bad');return}
+    else{main.lives--;bail++;resetFork();note('Regresa · −1 vida');emit('heartHit',{lives:main.lives});emit('bad');return}
    }
    if(!safe){
     if(alert<0&&!trapOpen&&s.x>(index===0?4.27:4.39))trapSignal()

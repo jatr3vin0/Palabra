@@ -874,6 +874,17 @@ export function paintBursts(c:CanvasRenderingContext2D,w:number,h:number){
 // Different silhouettes communicate outcomes even with the sound off.
 function drawContact(c:CanvasRenderingContext2D,b:Blast,t:number,w:number,h:number,k:number){
  const x=w*b.px,y=h*b.py
+ if(b.kind==='bump'){ // a knock without losing a heart: a comic star and a little dust, no red
+  if(t>.5)return true
+  c.translate(x,y);c.scale(k,k);c.globalAlpha=clamp((.5-t)*4,0,1)
+  const r=30*(1-Math.exp(-14*t))+8
+  c.fillStyle='#fff3c4';c.strokeStyle='#e8912d';c.lineWidth=4;c.lineJoin='round';c.beginPath()
+  for(let i=0;i<16;i++){const a=i*Math.PI/8-.2,q=i%2?r*.52:r;c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}
+  c.closePath();c.fill();c.stroke()
+  c.fillStyle='#efe0c2'
+  for(let i=0;i<7;i++){const a=i*.9+.3,q=r*1.2+46*t;c.beginPath();c.arc(Math.cos(a)*q,Math.sin(a)*q*.7+10,Math.max(.5,5-9*t),0,7);c.fill()}
+  return true
+ }
  if(b.kind==='heart'){
   const rise=Math.min(1,t/.95)
   c.translate(x+(w*.5-x)*rise,y*(1-.68*rise))

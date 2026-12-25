@@ -282,9 +282,13 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(quiet>9){quiet=0;if(word)say(word);if(now.es)say(now.es,'task')}
  }
  const hero={x:0,y:0,k:1} // where the hero stood in the last picture of the path (a portal draws the hero too)
+ let lostAt=-9
  function effects(kind:string,data?:any){
   const w=view!.w,h=view!.h,k=w/canvas.width,at={u:clamp(hero.x*k/w,.1,.9),v:clamp((hero.y-50*hero.k)*k/h,.15,.85)}
-  if(kind==='impact'||kind==='bad')burst('hit','',at)
+  // RED MEANS ONE THING: a heart is gone. A bump that costs no heart is a small star; a bump while the hero is protected shows the shield.
+  if(kind==='heartHit'||kind==='wrongAnswer'){lostAt=seconds;burst('hit','',at)}
+  else if(kind==='impact'||kind==='bad'){if(seconds-lostAt>.3)burst(((s as {halo?:number}).halo??0)>0?'guarded':'bump','',at)}
+  else if(kind==='guarded')burst('guarded','',at)
   else if(kind==='coin')burst('coin','',at)
   else if(kind==='report'&&data[1]===true)burst('win','',at)
   else if(kind==='gem')burst('gold','',at)
