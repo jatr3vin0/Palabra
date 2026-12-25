@@ -1,3 +1,4 @@
+/** @jsxImportSource ~/quest/paint */
 // A word is never cut off ("muchas gr…"): the text shrinks until it fits its line; a long sentence goes onto two small lines of the same height.
 import { useLayoutEffect, useRef } from "react";
 export function Fit({ text, max, min = 24, className = "" }: { text: string; max: number; min?: number; className?: string }) {

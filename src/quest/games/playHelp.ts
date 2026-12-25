@@ -1,3 +1,4 @@
+import { emoText } from "../emo";
 import type { GameCtx, Session } from "../engine";
 import { dock } from "./dock";
 import { speakSpanish } from "~/lib/voice";
@@ -19,7 +20,7 @@ export function playHelp(c: GameCtx) {
   function row(text: string, css: string) {
     const p = document.createElement("p");
     p.style.cssText = css;
-    p.textContent = text;
+    emoText(p, text);
     panel.append(p);
   }
   row(def.icon, "font-size:54px;line-height:1.1");
@@ -30,7 +31,7 @@ export function playHelp(c: GameCtx) {
   speeds.style.cssText = "display:flex;gap:8px;justify-content:center;margin-bottom:12px";
   for (const [value, icon, name] of [["learn", "🐇", "Normal"], ["gentle", "🐢", "Suave"], ["practice", "🐌", "Lento"]]) {
     const b = document.createElement("button");
-    b.textContent = icon + " " + name;
+    emoText(b, icon + " " + name);
     const paint = () => (b.style.cssText = "flex:1;min-height:48px;border-radius:12px;font:700 15px system-ui;color:#123451;background:" + ((document.body.dataset.palSpeed || "learn") === value ? "#ffd447" : "#c6f7ed"));
     paint();
     b.onclick = () => {

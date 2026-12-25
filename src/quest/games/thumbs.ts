@@ -1,3 +1,4 @@
+import { emoText } from "../emo";
 import { onInterrupt } from "./interrupt";
 import { mobile } from "./screen";
 import type { GameCtx, Scene, Dir } from "../engine";
@@ -169,7 +170,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
         };
     for (const [i, title] of actions[id].entries()) {
       const btn = document.createElement("button");
-      btn.textContent = title;
+      emoText(btn, title);
       buttons.append(btn);
       if (id === "capsulas")
         pad.showGear = (slot) => {

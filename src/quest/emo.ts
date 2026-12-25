@@ -9,10 +9,11 @@ const HAS = /[\u231A-\u23FF\u2600-\u27BF\u2B50\u2B55]|[\uD83C-\uD83E]/, ONE = /\
 type Bit = string | number;
 const cut = new Map<string, Bit[] | null>();
 let sheet: HTMLImageElement | null = null, ready = false;
+const waiting = new Set<() => void>();
 const base = (): string => (window as unknown as { __HERO_BASE?: string }).__HERO_BASE || "/hero/";
 function load(): boolean {
   if (sheet) return ready;
-  const im = (sheet = new Image()); im.onload = () => { ready = true; }; im.onerror = () => window.setTimeout(() => { sheet = null; }, 900); im.src = `${base()}emo.webp`; return false;
+  const im = (sheet = new Image()); im.onload = () => { ready = true; for (const f of waiting) f(); }; im.onerror = () => window.setTimeout(() => { sheet = null; }, 900); im.src = `${base()}emo.webp`; return false;
 }
 /** "🦦 5" -> [cell, " 5"]; null when nothing in it is painted. */
 function bits(t: string): Bit[] | null {
@@ -25,6 +26,33 @@ function bits(t: string): Bit[] | null {
 }
 export const emoCell = (e: string): number | undefined => MAP[e.replace(/\uFE0F/g, "")];
 export const emoSheet = { cell: CELL, cols: COLS, cells: 1 + Math.max(...Object.values(MAP).map((n) => (n < 0 ? -1 - n : n))), src: () => `${base()}emo.webp` };
+/** For pages (paint/jsx-runtime.ts): the pieces of a text, null when nothing in it is painted. */
+const pieces = new Map<string, ({ n: number; e: string } | string)[] | null>();
+export function emoBits(t: string): ({ n: number; e: string } | string)[] | null {
+  if (!HAS.test(t)) return null;
+  const old = pieces.get(t); if (old !== undefined) return old;
+  const out: ({ n: number; e: string } | string)[] = []; let at = 0;
+  for (const m of t.matchAll(ONE)) { const n = MAP[m[0].replace(/\uFE0F|[\u{1F3FB}-\u{1F3FF}]/gu, "")]; if (n === undefined) continue; if (m.index > at) out.push(t.slice(at, m.index)); out.push({ n, e: m[0] }); at = m.index + m[0].length; }
+  const v = at ? (at < t.length ? [...out, t.slice(at).replace(/^\uFE0F/, "")] : out) : null;
+  if (pieces.size > 3000) pieces.clear();
+  pieces.set(t, v); return v;
+}
+export const emoReady = (): boolean => load();
+export const onEmo = (f: () => void): (() => void) => { waiting.add(f); return () => waiting.delete(f); };
+export function emoStyle(b: number): Record<string, string | number> {
+  const n = b < 0 ? -1 - b : b, W = 1.16, rowsN = Math.ceil((1 + Math.max(...Object.values(MAP).map((x) => (x < 0 ? -1 - x : x)))) / COLS);
+  return { display: "inline-block", width: `${W}em`, height: `${W}em`, verticalAlign: "-0.22em", flexShrink: 0, transform: b < 0 ? "scaleX(-1)" : "none",
+    background: `url("${base()}emo.webp") ${-(n % COLS) * W}em ${-Math.floor(n / COLS) * W}em / ${COLS * W}em ${rowsN * W}em no-repeat` };
+}
+/** For buttons that a game builds by hand (no React): the text with its emoji painted. */
+export function emoText(el: HTMLElement, t: string): void {
+  el.textContent = t; const list = emoBits(t); if (!list) return;
+  const go = () => { waiting.delete(go); if (el.textContent !== t) return; el.replaceChildren(...list.map((b) => {
+    if (typeof b === "string") return document.createTextNode(b);
+    const s = document.createElement("span"), i = document.createElement("span"); Object.assign(s.style, emoStyle(b.n)); i.style.fontSize = "0"; i.textContent = b.e; s.append(i); return s;
+  })); };
+  if (load()) go(); else waiting.add(go);
+}
 export function paintedEmoji(): void {
   if (typeof CanvasRenderingContext2D === "undefined") return;
   const P = CanvasRenderingContext2D.prototype as CanvasRenderingContext2D & { __painted?: boolean }; if (P.__painted) return; P.__painted = true;

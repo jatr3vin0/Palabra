@@ -1,3 +1,4 @@
+/** @jsxImportSource ~/quest/paint */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Dir, Engine, Result, Scene } from "../engine";
 import { STATIONS } from "../stations";

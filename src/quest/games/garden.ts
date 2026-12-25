@@ -468,7 +468,7 @@ export function garden(c: GameCtx, radio = false) {
     for (const r of patrols) {
       const x = 60 + 60 * guard(r, t),
         y = Y(r * 11);
-      actor(g, x);
+      actor(g, x, y);
       if (stun || (keys === 2 && Math.abs(x - X(destination())) < 54 && Math.abs(y - Y(destination())) < 60))
         g.globalAlpha = 0.23;
       if (art(g, alarm ? "eye1" : t % 1 < 0.5 ? "eye1" : "eye2", x, y + 29, alarm ? 74 : 66, { at: 1 })) { if (alarm) ring(g, x, y, 34, "#ff3128"); g.restore(); continue; }

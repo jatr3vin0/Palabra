@@ -1,5 +1,5 @@
 import { setPiece } from "./scenery";
-import { art, fill } from "./paint";
+import { art } from "./paint";
 import { artPic } from "../art";
 import { stage as glass } from "../stage";
 import { mission, onSurge, tier } from "./review";
@@ -123,7 +123,7 @@ export const burbujas: GameDef = mission({
     });
     function bub(g: CanvasRenderingContext2D, x: number, y: number, k: number, a = 1) {
       const ball = `ball${["red", "yellow", "blue", "green", "violet"][k % 5]}`;
-      if (glass.wide ? fill(g, ball, x - 27, y - 31, 54, 62, { alpha: a }) : art(g, ball, x, y, 57, { alpha: a })) return;
+      if (art(g, ball, x, y, glass.wide ? 88 : 57, { alpha: a })) return; // sideways the rows lie half a ball apart, so round balls of this size just touch
       g.globalAlpha = a;
       g.drawImage(stamps[k], x - RAD, y - RAD, 72, 72);
       g.globalAlpha = 1;

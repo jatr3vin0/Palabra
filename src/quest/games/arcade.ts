@@ -2,7 +2,7 @@ import { stage as glass } from "../stage";
 import { art, floor } from "./paint";
 import { navigate } from "./listening";
 import { mission, tier, onSurge } from "./review";
-import { slab, line, oval, type G, ring } from "./field";
+import { actor, slab, line, oval, type G, ring } from "./field";
 import { backdrop, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 
@@ -223,7 +223,7 @@ export const carrera: GameDef = mission({
     function car(g: G, X: number, Y: number, paint: string) {
       g.save();
       g.translate(X, Y);
-      oval(g, 5, 12, 58, 78, "#0006");
+      actor(g, 0); oval(g, 5, 12, 50, 82, "#0006"); g.restore();
       if (art(g, paint === rivalPaint ? "carred" : paint === "#a3b4ce" ? "truck" : paint === "#e5e9f3" || paint === "#caedff" ? "carblue" : "caryellow", 0, 0, paint === "#a3b4ce" ? 176 : 158, { rot: -Math.PI / 2, wide: true })) { if (paint === "#51fae4") ring(g, 0, 0, 84, paint); g.restore(); return; }
       for (let i = -1; i <= 1; i += 2) {
         slab(g, i * 40 - 9, -50, 18, 35, "#111928", 5);

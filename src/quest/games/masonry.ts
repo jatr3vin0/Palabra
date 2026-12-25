@@ -476,7 +476,7 @@ export function masonry(c: GameCtx) {
         g.save();
         g.translate(sad, drop);
         g.save();
-        actor(g, p.x);
+        actor(g, p.x, p.y);
         if (!drawArt(g, "doorboard", p.x, p.y, 142)) {
           slab(g, p.x - 64, p.y - 64, 128, 128, "#3b2418", 16);
           slab(g, p.x - 58, p.y - 58, 116, 116, "#8a5a34", 12);
@@ -498,7 +498,7 @@ export function masonry(c: GameCtx) {
         if (i % 3 < chains) oval(g, 360 + (p.x - 360) * f, 396 + (p.y - 430) * f, 9, 6, "#c9d4e8");
       }
       g.save();
-      actor(g, p.x);
+      actor(g, p.x, p.y);
       if (!drawArt(g, "lock", p.x, p.y - 6, 122)) {
         ring(g, p.x, p.y - 32, 25, "#d7dfec");
         slab(g, p.x - 42, p.y - 28, 84, 70, "#8a6414", 12);
@@ -538,7 +538,7 @@ export function masonry(c: GameCtx) {
     }
     for (const d of drops) {
       g.save();
-      actor(g, d.x);
+      actor(g, d.x, d.y);
       if (d.kind === "rock") {
         if (!drawArt(g, "boulder", d.x, d.y, 58, { rot: d.y / 60 })) oval(g, d.x, d.y, 27, 27, "#7a7686");
       } else if (d.kind === "coin" && drawArt(g, "coin", d.x, d.y, 54)) {

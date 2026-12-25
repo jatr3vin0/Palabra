@@ -265,7 +265,7 @@ export function chimes(c: GameCtx) {
     const beat = Math.floor(t * 5) % 2, pose = fall ? (fall < 0.45 ? 10 : 11) : recoil > 0 ? 9 : red > 0 ? 7 : boom > 0 ? (boom > 0.35 ? 4 : 5) : c.progress > c.goal * 0.7 ? 6 : phase === "listen" ? 2 + beat : 1;
     if (who(g, `ogro-${pose}`, X, 428 + drop, 265, t, { hit: recoil, shadow: !fall, rot: fall ? Math.min(1.2, fall * 0.8) : 0 })) return;
     g.save();
-    actor(g, X);
+    actor(g, X, 424);
     g.translate(X, 424 + drop - Math.abs(Math.sin(t * 4)) * 4);
     g.rotate(hit ? 0.16 + Math.min(1.4, fall * 0.9) : 0);
     oval(g, 0, 0, 62, 10, "#00000044");
@@ -353,7 +353,7 @@ export function chimes(c: GameCtx) {
           X = x(i),
           Y = y(i) + press;
         g.save();
-        actor(g, X);
+        actor(g, X, Y);
         oval(g, X, Y + 40, 124, 104, "#00000066");
         if (drawArt(g, "drumtop", X, Y + 6, 262)) {
           g.lineWidth = active ? 16 : 9; g.strokeStyle = rim; g.beginPath(); g.ellipse(X, Y + 5, 103, 103, 0, 0, 6.29); g.stroke();

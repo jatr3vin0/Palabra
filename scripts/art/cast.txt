@@ -60,3 +60,16 @@ castogro|ogro-9|the same ogre is dizzy: sways, crossed eyes, tongue out, the dru
 castogro|ogro-10|the same ogre is sad: hanging shoulders, big wet eyes, the sticks point down
 castogro|ogro-11|the same ogre sits on the ground, legs stretched out, the broken drum over his head
 castogro|ogro-12|the same ogre runs away to the right in panic, looking back, arms in the air
+# People of the 40 roads
+cast4|aprendiz|an apprentice boy of about sixteen: short brown hair, teal work shirt, leather apron, a small hammer in his belt, friendly, one hand open in greeting
+cast4|vecino|a neighbour, a man of about forty: dark short hair and short beard, teal tunic with a golden belt, brown trousers, waves with one hand high above his head, smiles
+cast4|amiga|a young woman with long dark wavy hair and golden earrings, long wine-red dress with a golden belt, waves with one hand high above her head, smiles warmly
+cast4|mama|a mother of about thirty-five: brown hair in a bun, blue long dress with a cream shawl, holds a baby wrapped in a white cloth in her arms
+cast4|maestro|a teacher, a man of about fifty: round glasses, gray hair, long dark green coat, holds a thin wooden pointer in one hand and a book in the other
+cast4|chico|a boy of about seven: black curly hair, green tunic, short trousers, bare feet, waves happily
+cast4|chica|a girl of about seven: two brown braids with yellow ribbons, simple long pink-free yellow dress, brown shoes, waves happily
+cast4|chicaherida|a girl of about seven with two brown braids, yellow long dress, a white bandage around her forehead and one arm in a white sling, a small brave smile
+cast4|herido|a tired traveller, a man with a white bandage around his head and one arm in a white sling, torn brown tunic, leans on a stick
+cast4|pastor|a shepherd, an old man with a gray beard, a long light brown cloak and headcloth, a tall wooden shepherd's crook, a small lamb under one arm
+cast4|reina|a kind queen with a golden crown, long dark hair, long wine-red and gold dress and an ermine collar, hands folded
+cast4|maul|MAUL, a huge grim giant: bald head, black beard, dark iron shoulder plates, fur, brown leather, holds a very big spiked wooden club on his shoulder, broad and heavy, seen from the front

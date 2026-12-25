@@ -1,3 +1,4 @@
+import { emoText } from "../emo";
 import type { GameCtx } from "../engine";
 import { dock } from "./dock";
 import type { LessonId } from "./lessons";
@@ -95,7 +96,7 @@ export function mountPower(c: GameCtx, id: LessonId, announce: (name: string) =>
   const undock = iconOnly || toolbar ? undefined : dock(button, "Escuchar"); // the pilot pads place it themselves
   function show() {
     button.disabled = !ready;
-    button.textContent = ready ? "⚡" : "◇";
+    emoText(button, ready ? "⚡" : "◇");
     button.setAttribute("aria-label", "Energía");
   }
   power.refill = () => {

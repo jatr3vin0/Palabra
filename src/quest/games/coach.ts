@@ -1,4 +1,5 @@
 import { stageOf } from "../store";
+import { stage } from "../stage";
 import { playHelp } from "./playHelp";
 import { onInterrupt } from "./interrupt";
 import { gameRadio } from "./radio";
@@ -222,7 +223,7 @@ function paint(g: G, s: Coach, reduced: boolean) {
   g.save();
   const m = g.getTransform(),
     ratio = m.d / m.a;
-  g.translate(s.standalone?338:360, s.compact?170:197);
+  g.translate(s.standalone?338:360, Math.max(s.compact?170:197, stage.wide ? stage.free + (s.compact ? 28 : 36) : 0)); // sideways never behind the word bar
   g.scale(Math.min(1, ratio * 1.25), s.compact?.76:1);
   g.globalAlpha = Math.min(1, card.left * 4);
   const width = ratio < 0.75 ? 830 : s.standalone?435:654;

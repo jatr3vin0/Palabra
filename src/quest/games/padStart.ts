@@ -1,3 +1,4 @@
+import { emoText } from "../emo";
 import type { Dir, GameCtx, Scene, Session } from "../engine";
 import { screen } from "./screen";
 import { stage } from "../stage";
@@ -79,7 +80,7 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     const turn = own === undefined ? (id === "piramide" ? { left: -45, right: 135, up: 45, down: -135 } : { left: -90, right: 90, up: 0, down: 180 })[d as Dir] : signs[own];
     const jump = own === "⤒" || own === "↥";
     b.dataset.kind = jump ? "jump" : own !== undefined && turn === undefined ? "act" : d === "left" || d === "right" ? d : "move";
-    if (turn === undefined) b.textContent = own!;
+    if (turn === undefined) emoText(b, own!);
     else b.innerHTML = arrow(turn);
     b.setAttribute("aria-label", { left: "Izquierda", right: "Derecha", up: jump ? "Salta" : turn === undefined ? "Acción" : "Arriba", down: "Abajo", act: "Acción" }[d]);
     b.style[side] = "calc(max(10px, env(safe-area-inset-" + side + ")) + " + (offset ? "var(--pad)" + (side === "right" ? " + 8px" : "") : "0px") + ")";

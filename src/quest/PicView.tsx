@@ -1,3 +1,4 @@
+/** @jsxImportSource ~/quest/paint */
 import { useState } from "react";
 import { artSrc, hasArt } from "./art";
 import { castSrc, inCast } from "./cast";

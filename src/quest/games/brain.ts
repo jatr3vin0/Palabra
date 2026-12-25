@@ -1,4 +1,5 @@
 import { art, fill, floor as ground, hasArt, scene, who } from "./paint";
+import { actor } from "./field";
 import { drawArt } from "../art";
 import { rows, stage } from "../stage";
 import { setPiece } from "./scenery";
@@ -1153,6 +1154,7 @@ export const deletrea: GameDef = mission({
         scenery(g, ctx.t);
         if (!hasArt("lift")) { g.fillStyle = "#100d28cc"; g.fillRect(0, 143, 720, 857); }
         for (const x of [121, 599]) {
+          actor(g, x, 310);
           g.fillStyle = ink;
           g.fillRect(x - 3, 187, 6, 248);
           for (let k = 0; k < 7; k++) {
@@ -1161,13 +1163,15 @@ export const deletrea: GameDef = mission({
             rr(g, x - 43 + Math.sin(k + shaft) * 14, y, 86, 12, 5);
             g.fill();
           }
+          g.restore();
         }
         const up = art(g, "lift", runner, Math.max(294, feet - lift * (1.2 - lift) * 65) + 26, 186, { at: 1 });
         if (lift > 0 && !up) {
           g.fillStyle = ink;
           g.fillRect(runner - 54, Math.max(294, feet - lift * (1.2 - lift) * 65), 108, 12);
         }
-        if (!target)
+        if (!target) {
+          actor(g, runner, Math.max(294, feet));
           person(
             g,
             runner,
@@ -1177,6 +1181,8 @@ export const deletrea: GameDef = mission({
             ctx.t * 3,
             { walk: step > 0 ? 1 : 0, face: runner < 360 ? 1 : -1 },
           );
+          g.restore();
+        }
         card(g, 210, 215, 300, 230, { fill: "#ffffff", fill2: "#e8efff", r: 40 });
         ctx.item(g, rd.target, rd.target.emoji ? "w2p" : "w2e", 360, 330, 142);
         g.fillStyle = "#291832";

@@ -80,7 +80,7 @@ export function drawingSurface(g: G) {
       else g[kind](t, x, y, max);
       return;
     }
-    const fit = q > 1 ? Math.min(1.25, Math.sqrt(q)) : Math.max(0.8, q);
+    const fit = q > 1 ? Math.min(1.25, Math.sqrt(q)) : Math.max(0.74, q);
     g.save();
     g.translate(x, y);
     g.scale(fit / q, fit);
@@ -172,6 +172,9 @@ function hudRows(shell: HTMLElement, w: number, h: number, ox: number, oy: numbe
     const set = (n: string, v: number, u = "") => shell.style.setProperty(`--h${i + 1}-${n}`, v + u);
     set("l", (r.l - x0) / ox, "px"); set("t", r.t / oy, "px"); set("w", (r.r - r.l) / r.z, "px"); set("d", 52 / r.z, "px"); set("x", r.z / ox); set("y", r.z / oy);
   });
+  // The note "you won a card": in its true shape. Upright over the points; sideways under the hearts, above the thumb buttons (or, where a game has none, over the hearts), never on the word.
+  const pads = !!document.getElementById("arcade-controls"), z = 0.52 * k, note = (n: string, v: string) => shell.style.setProperty(`--t-${n}`, v);
+  note("l", ((upright ? (document.getElementById("pal-help") ? w * 0.855 : w - 8) : pads ? 8 : 52 * k) - x0) / ox + "px"); note("t", (upright ? 6 : pads ? 56 * k : 3) / oy + "px"); note("a", upright ? "-100%" : "0%"); note("x", String(z / ox)); note("y", String(z / oy));
 }
 
 export function mobile() {
@@ -187,7 +190,7 @@ export function mobile() {
 const STRIP = 53;
 /** Sideways: which rows of the board to show (top, bottom, in game units: empty rows are left out, so everything gets bigger), and px kept free for thumbs. */
 const WIDE: Record<string, [number?, number?, number?, number?]> = {
-  adivina: [130, 950], ahorcado: [130, 960], arcoiris: [165, 900], aviones: [160, 900], bandejas: [165, 970], barriles: [170, 880],
+  adivina: [130, 950], ahorcado: [130, 960], arcoiris: [165, 900], aviones: [160, 900], bandejas: [165, 985], barriles: [170, 880],
   bloques: [145, 870], bombas: [170, 800], burbujas: [165, 900], buscaminas: [170, 815], calle: [165, 870], campanas: [160, 960],
   capsulas: [175, 905], carrera: [190, 920], carriles: [160, 900], ciempies: [150, 790], columnas: [165, 870], comando: [200, 900],
   comecocos: [150, 800], conecta: [165, 980], crucigrama: [120, 1000], defensor: [180, 900], deletrea: [185, 985], empuja: [160, 850],
@@ -224,6 +227,7 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
  body.testing:has(.pal-display) #playing{visibility:hidden}
  body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Salir"]){left:var(--h1-l);top:var(--h1-t);right:auto;width:calc(var(--h1-w) - var(--dock,0)*var(--h1-d));transform:scale(var(--h1-x),var(--h1-y));transform-origin:0 0}
  body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Escuchar"]){left:var(--h2-l);top:var(--h2-t);right:auto;width:calc(var(--h2-w) - var(--dock,0)*var(--h2-d));transform:scale(var(--h2-x),var(--h2-y));transform-origin:0 0}
+ .pal-display .pal-toast{left:var(--t-l);top:var(--t-t);translate:none;scale:none;transform:scale(var(--t-x),var(--t-y)) translateX(var(--t-a));transform-origin:0 0}
  @media(orientation:portrait){
  body.testing:has(.pal-display) #root>div:first-child{top:calc(42px + env(safe-area-inset-top))!important;bottom:env(safe-area-inset-bottom)!important}
  body.testing:has(.pal-display) #toolbar{min-height:42px;background:#111c34}
@@ -258,7 +262,7 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
         const [top, bottom, l, r] = (window as unknown as { __rows?: boolean }).__rows ? [] : [...(mine ?? WIDE[id]?.slice(0, 2) ?? []), ...(WIDE[id]?.slice(2) ?? [])], pad = padSize(w, h);
         const left = l ?? (pads ? 2 * pad + 14 : 0), right = r ?? (pads ? (pads.querySelector("[data-dir=act]") ? 2 : 1) * (pad + 8) + 8 : 0);
         const y0 = top ?? 95, y1 = bottom ?? 1000, ux = (w - left - right) / 720, uy = (h - STRIP) / (y1 - y0);
-        Object.assign(stage, { l: -left / ux, r: 720 + right / ux, t: y0 - STRIP / uy, b: y1 });
+        Object.assign(stage, { l: -left / ux, r: 720 + right / ux, t: y0 - STRIP / uy, b: y1, free: y0 });
       }
       glow.style.display = deck ? "" : "none";
       shell!.style.setProperty("--pal-up", -deck / 2 / s + "px");

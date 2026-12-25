@@ -225,7 +225,7 @@ export function rescue(c: GameCtx) {
       n = clamp(Math.ceil(lift * 5), 1, 5);
     if (wait && !complete) return;
     g.save();
-    actor(g, p.x);
+    actor(g, p.x, p.y);
     for (let i = 0; i < n; i++) {
       const x = p.x + (i - (n - 1) / 2) * 34,
         y = p.y - 118 - (i % 2) * 24 + Math.sin(t * 2 + i) * 4;
@@ -248,7 +248,7 @@ export function rescue(c: GameCtx) {
       rise = (snap > 0.6 ? 46 : 0) + clamp(0.5 - shownLift, 0, 0.5) * 50;
     if (art(g, open > 0.36 ? "crocopen" : "crocshut", x + 10, 566 - rise * 0.7, (boss() ? 380 : 300) * (0.96 + open * 0.1), { flip: true, wide: true, at: 1 })) return;
     g.save();
-    actor(g, x);
+    actor(g, x, 505);
     g.translate(x, 505 - rise);
     g.scale(big, big);
     for (const k of [1, -1]) {
@@ -325,7 +325,7 @@ export function rescue(c: GameCtx) {
     }
     if (crow) {
       g.save();
-      actor(g, crow.x);
+      actor(g, crow.x, crow.y);
       const f = crow.hit ? 0 : Math.sin(t * 16) * 20,
         k = Math.sign(crow.vx);
       if (!art(g, "bat", crow.x, crow.y, 78 + f * 0.6, { rot: crow.hit ? 1.4 : 0 })) {

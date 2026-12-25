@@ -1,3 +1,4 @@
+/** @jsxImportSource ~/quest/paint */
 import { useEffect, useRef, useState } from "react";
 import { GAME_BY_ID } from "./games";
 import { stationGames } from "./kits";

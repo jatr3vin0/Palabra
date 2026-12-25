@@ -661,6 +661,7 @@ export function mine(c: GameCtx, radio = false) {
       if (b.fill) ring(g, 0, 0, 31, "#87ffdd", b.fill);
       g.restore();
     }
+    if (Y(pos) <= 260) slab(g, 0, 163, 720, 56, "#1e1631", 0);
     if (!away) {
       const f = Math.min(1, walking / 0.245),
         x = X(pos) + (X(prev) - X(pos)) * f,
@@ -689,7 +690,7 @@ export function mine(c: GameCtx, radio = false) {
       if (blink > 0 || helmet) ring(g, x, y, 32, blink > 0 ? "#c5fff2" : "#71c0c688");
       caption(g, arrows[face], x + [-30, 0, 0, 30][face], y + [0, -30, 30, 0][face], 24, "#fffa85");
     }
-    slab(g, 0, 163, 720, 56, "#1e1631", 0);
+    if (Y(pos) > 260) slab(g, 0, 163, 720, 56, "#1e1631", 0); // in the top row the hero's head stands in front of the bar (it was drawn before him)
     caption(g, "◆ " + depth + " / " + stages, 84, 193);
     caption(g, "◉  " + beasts.length, 244, 193);
     caption(g, carrying || open ? "↑" : saved ? "✓" : "✦", 525, 193, 34);

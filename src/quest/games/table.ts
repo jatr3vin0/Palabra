@@ -363,7 +363,7 @@ export function table(c: GameCtx) {
       size = boss ? 1.25 : 1,
       sink = dead ? modeT * modeT * 130 : 0;
     g.save();
-    actor(g, p.x);
+    actor(g, p.x, p.y);
     g.translate(p.x + (hurtT > 0 ? Math.sin(t * 60) * 9 : 0), p.y + Math.sin(t * 1.7) * 6 + sink);
     g.scale(size, size);
     if (dead) g.rotate(Math.sin(modeT * 5) * 0.25);
@@ -460,7 +460,7 @@ export function table(c: GameCtx) {
         g.save();
         if (bad) g.translate(Math.sin(gone!.age * 45) * 6, 0);
         g.save();
-        actor(g, p.x);
+        actor(g, p.x, p.y);
         slab(g, p.x - 70, p.y - 74, 140, 142, "#12132b", 40);
         slab(g, p.x - 64, p.y - 68, 128, 130, bad ? "#ff6a4a" : target === i ? "#ffe37a" : look.rail, 36);
         slab(g, p.x - 55, p.y - 59, 110, 118, "#1a1b3a", 30);
@@ -482,7 +482,7 @@ export function table(c: GameCtx) {
     for (const p of pops) {
       const k = 1 + p.hit * 0.8;
       g.save();
-      actor(g, p.x);
+      actor(g, p.x, p.y);
       oval(g, p.x, p.y + 5, 37 * k, 37 * k, "#00000066");
       if (art(g, "bumper", p.x, p.y, 82 * k)) { if (p.hit) ring(g, p.x, p.y, 42 * k, "#ffffff"); g.restore(); g.restore(); continue; }
       oval(g, p.x, p.y, 35 * k, 35 * k, p.hit ? "#ffffff" : look.rail);
@@ -506,7 +506,7 @@ export function table(c: GameCtx) {
       if (!pic) line(g, X, py, ux, uy, burn[i] > 0 ? "#6b2a1a" : i ? "#ff5f8a" : "#3fa0ff", 34);
       if (!pic) line(g, X, py - 8, ux, uy - 8, "#ffffff77", 6);
       g.save();
-      actor(g, X);
+      actor(g, X, py);
       if (!pic) oval(g, X, py, 21, 21, "#fff6d8");
       oval(g, X, py, 11, 11, look.rail);
       g.restore();
@@ -539,7 +539,7 @@ export function table(c: GameCtx) {
     trail.forEach((p, i) => oval(g, p.x, p.y, 15 - i, 15 - i, hot ? (i % 2 ? "#ffd23c88" : "#ff7a2a88") : "#ffffff33"));
     if (mode !== "won") {
       g.save();
-      actor(g, b.x);
+      actor(g, b.x, b.y);
       oval(g, b.x, b.y + 3, R + 2, R + 2, "#00000077");
       const steel = art(g, "ironball", b.x, b.y, R * 2.1, { rot: b.spin }); if (steel && hot) ring(g, b.x, b.y, R + 1, "#ffd23c");
       if (!steel) oval(g, b.x, b.y, R, R, hot ? "#ffd23c" : "#dfe6f5");

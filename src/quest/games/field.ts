@@ -1,6 +1,7 @@
 import { backdrop, person, pilgrimLook, rr } from "../draw";
 import { count, flying, type HeroPose } from "../hero";
 import { S } from "../store";
+import { stage } from "../stage";
 import type { GameCtx, GameDef, Scene, Pt, Round } from "../engine";
 export type G = CanvasRenderingContext2D;
 export const tau = Math.PI * 2;
@@ -37,12 +38,21 @@ export function glass(g: G, x: number, y: number, w: number, h: number, color: s
   g.stroke();
   g.restore();
 }
-// Anchor a small actor to its board position without changing its proportions.
-export function actor(g: G, x: number) {
+// Anchor a small actor to its board position without changing its proportions: neither when the board is pulled wide or tall, nor when the game has turned the board around him.
+export function actor(g: G, x: number, y?: number) {
   g.save();
   const m = g.getTransform?.();
   if (!m || !g.canvas?.parentElement?.classList.contains("pal-display")) return;
   const q = Math.hypot(m.a, m.c) / Math.max(0.001, Math.hypot(m.b, m.d));
+  if (y !== undefined && Math.abs(m.b) + Math.abs(m.c) > 0.002) {
+    const near = 0.02 * (Math.abs(m.a) + Math.abs(m.b));
+    if (Math.abs(Math.abs(m.a) - Math.abs(m.d)) < near && Math.abs(Math.abs(m.b) - Math.abs(m.c)) < near) return; // already in his true shape
+    const sx = g.canvas.width / (stage.r - stage.l), sy = g.canvas.height / (stage.b - stage.t), a = m.a / sx, b = m.b / sy, flip = m.a * m.d - m.b * m.c < 0 ? -1 : 1, k = sy * Math.min(1, (1.18 * sx) / sy);
+    g.setTransform(k * a, k * b, -k * b * flip, k * a * flip, m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f);
+    g.translate(-x, -y);
+    return;
+  }
+  if (y !== undefined && q < 0.85) { g.translate(x, y); g.scale(1.18, 1.18 * q); g.translate(-x, -y); return; } // upright a unit is taller than wide
   g.translate(x, 0);
   g.scale(Math.min(1.18, 1 / q), 1);
   g.translate(-x, 0);
@@ -82,7 +92,7 @@ export function runner(g: G, x: number, y: number, t: number, c = "#18bbb6", o: 
   }
   const look = o.friend ? pilgrimLook(girl ? "boy" : "girl", (s.skin + 2) % 5, 1, {}) : pilgrimLook(s.gender, s.skin, s.stage, (s.gear ?? {}) as Record<string, number>),
     run = rate.get(c)!.run;
-  actor(g, x);
+  actor(g, x, y);
   // A soft light edge, so that brown rags are seen on a dark floor too.
   g.shadowColor = "#fff3d0";
   g.shadowBlur = 9;
@@ -101,7 +111,7 @@ export function walker(g: G, x: number, y: number, c: string, o: { size?: number
 /** A small helmeted rider, for whoever is not the hero. */
 export function rider(g: G, x: number, y: number, t: number, c = "#18bbb6") {
   count("rider");
-  actor(g, x);
+  actor(g, x, y);
   g.translate(x, y);
   const stride = Math.sin(13 * t),
     bob = 3 * Math.abs(stride);

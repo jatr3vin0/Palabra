@@ -233,7 +233,7 @@ export function codes(c: GameCtx) {
       step = Math.sin(t * (4 + shownGuard * 4));
     if (who(g, "carcelero", x, y + 2, 250 * s, t, { face: -1, walk: 0.4 + shownGuard * 0.6 })) return;
     g.save();
-    actor(g, x);
+    actor(g, x, y);
     g.translate(x, y - Math.abs(step) * 5);
     g.scale(s, s);
     oval(g, -66, -70, 86, 86, "#ffd86a22");

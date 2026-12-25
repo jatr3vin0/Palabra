@@ -695,7 +695,7 @@ export function prism(c: GameCtx, radio = false) {
         g.save();
         g.translate(x, v);
         g.rotate(Math.PI / 4);
-        if (!fill(g, "blk5", -38, -38, 76, 76)) slab(g, -35, -35, 70, 70, "#327abf", 10);
+        if (!art(g, "blk5", 0, 0, 76)) slab(g, -35, -35, 70, 70, "#327abf", 10);
         g.restore();
         c.item(g, w, cache.mode, x, v, 70, { box: 85, hl: +(c.hintOn && w === cache.target) });
       }

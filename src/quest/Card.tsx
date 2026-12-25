@@ -1,3 +1,4 @@
+/** @jsxImportSource ~/quest/paint */
 import { useEffect, useLayoutEffect, useReducer, useRef, type ReactNode } from "react";
 
 /**

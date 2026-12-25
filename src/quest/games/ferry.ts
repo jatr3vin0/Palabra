@@ -364,8 +364,6 @@ export function ferry(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#102b39";
     g.fillRect(0, 0, 720, 1000);
-    text(g, bank + " / 2", 64, 177, 23);
-    text(g, "⚑ " + c.progress + "/" + c.goal, 640, 177, 23);
     slab(g, 140, 167, 440, 18, "#36525f");
     slab(g, 140, 167, 440 * Math.max(0.01, Math.min(1, clock / budget())), 18, clock < 6 ? "#fd856d" : "#ffd975");
     for (let r = 0; r < 10; r++) {
@@ -389,7 +387,7 @@ export function ferry(c: GameCtx, radio = false) {
             for (let j = -2; j <= 2; j++) oval(g, x + j * 33, y + Math.sin(t + j) * 9, 6, 5, "#99d8df");
             continue;
           }
-          const low = dive && cycle > 3.55 ? (Math.floor(t * 9) % 2 ? 0.55 : 0.85) : 1, crew = Math.max(2, Math.round(h / 40)); // turtles about to dive flicker
+          const low = dive && cycle > 3.55 ? (Math.floor(t * 9) % 2 ? 0.55 : 0.85) : 1, crew = stage.wide ? Math.max(3, Math.round((h * g.getTransform().a) / g.getTransform().d / 42)) : Math.max(2, Math.round(h / 40)); // turtles about to dive flicker
           g.globalAlpha = low;
           let shown = true;
           if (dive) for (let j = 0; j < crew; j++) shown = along(g, "turtle", x - h + ((j + 0.5) * 2 * h) / crew, y + Math.sin(t * 3 + j) * 2, (2 * h) / crew, 62, v < 0) && shown;
@@ -495,6 +493,11 @@ export function ferry(c: GameCtx, radio = false) {
       line(g, x - 8, y + 6, x + 8, y + 6, "#287356", 4);
       }
     } else if (!art(g, "frogleap", x, y, 66, { alpha: 0.65, rot: t * 7 })) text(g, loss, x, y, 56);
+    const hud = stage.wide ? [136, 584, 212] : [64, 640, 177]; // sideways on the grass between the doors, not behind them
+    for (const [s, X] of [[bank + " / 2", hud[0]], ["⚑ " + c.progress + "/" + c.goal, hud[1]]] as const) {
+      if (stage.wide) slab(g, X - 34, hud[2] - 17, 68, 34, "#102b39cc", 12);
+      text(g, s, X, hud[2], 23);
+    }
   }
   onSurge(c, () => {
     if (delay > 0) bonus += 8;

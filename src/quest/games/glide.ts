@@ -350,7 +350,7 @@ export function glide(c: GameCtx, radio = false) {
     for (let i = 0; i < 13; i++) {
       const x = 903 - ((z * 0.19 + now * 16 + i * 391) % 1120),
         v = 297 + i * 57;
-      if (painted) { if (i % 3 === 0) art(g, "cloudy", x, v, 90, { alpha: 0.6 }); continue; }
+      if (painted) { if (i < 5) art(g, "cloudy", x, v * 0.8, 90, { alpha: 0.6 }); continue; } // clouds belong in the sky, not on the hills
       oval(g, x, v, 140, 29, "#fff4");
       oval(g, x - 39, v - 27, 57, 42, "#fff3");
     }
@@ -466,6 +466,7 @@ export function glide(c: GameCtx, radio = false) {
     text(g, "⚑ " + home, 355, 180, 24);
     companion(g, 538, 181, 1.1, now * 10);
     text(g, "× " + flock, 603, 180, 26);
+    slab(g, 214, 216, 292, 38, "#192f52cc", 16);
     text(
       g,
       (Math.floor(passed / 10) % 2 ? T.nightG : T.dayG) +
@@ -477,6 +478,7 @@ export function glide(c: GameCtx, radio = false) {
       360,
       235,
       22,
+      "#ffffff",
     );
     if (ready || dead) {
       slab(g, 234, 754, 253, 81, "#1b284acc");

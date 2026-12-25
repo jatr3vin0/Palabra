@@ -1,5 +1,6 @@
 import { stage } from "../stage";
 import { art, fill, floor, post, scene, who } from "./paint";
+import { actor } from "./field";
 import { flying } from "../hero";
 import { navigate, chosen } from "./listening";
 import { mission, onSurge, tier } from "./review";
@@ -1104,8 +1105,8 @@ export const aventura: GameDef = mission({
             g.fill();
           }
         }
-        const c0 = Math.max(0, Math.floor((cam + stage.l) / TS) - 1),
-          c1 = Math.min(lev.W - 1, Math.ceil((cam + stage.r) / TS) + 1);
+        const c0 = Math.floor((cam + stage.l) / TS) - 1,
+          c1 = Math.ceil((cam + stage.r) / TS) + 1; // beyond both ends of the world the ground goes on
         const marker = (i: number, x: number, y: number) => {
           g.fillStyle = colors[i];
           g.beginPath();
@@ -1116,12 +1117,12 @@ export const aventura: GameDef = mission({
         // tiles
         for (let c = c0; c <= c1; c++)
           for (let r = 0; r < ROWS; r++) {
-            const tt = lev.tiles[c * ROWS + r];
-            if (!tt) continue;
+            const edge = Math.max(0, Math.min(lev.W - 1, c)), tt = lev.tiles[edge * ROWS + r];
+            if (!tt || (edge !== c && tt !== GROUND)) continue;
             const x = c * TS - cam,
               y = OY + r * TS - (bump[c * 100 + r] ? Math.sin(Math.min(1, bump[c * 100 + r]) * Math.PI) * 14 : 0);
             if (tt === GROUND) {
-              const topExposed = T(c, r - 1) === AIR;
+              const topExposed = T(edge, r - 1) === AIR;
               if (floor(g, theme === "castle" || theme === "cave" ? "dungeon" : "earth", x, y, TS + 1, TS + 1, { ox: -cam, size: 330 })) {
                 if (topExposed) {
                   floor(g, SOIL, x, y, TS + 1, 22, { ox: -cam, size: 330 });
@@ -1288,7 +1289,7 @@ export const aventura: GameDef = mission({
           const x = k.x - cam;
           if (x < stage.l - 30 || x > stage.r + 30) continue;
           const sq = Math.abs(Math.cos(t * 4 + k.x * 0.01));
-          if (fill(g, "coin", x - 19 * Math.max(0.2, sq), k.y - 19, 38 * Math.max(0.2, sq), 38)) continue;
+          if (fill(g, "coin", x - 19, k.y - 19, 38, 38, { thin: Math.max(0.2, sq) })) continue;
           g.fillStyle = "#ffd93d";
           g.strokeStyle = "#b07d00";
           g.lineWidth = 3;
@@ -1468,7 +1469,7 @@ export const aventura: GameDef = mission({
           const i = Math.floor(elapsed * 15);
           if (ghost.x[i]) {
             g.globalAlpha = 0.33;
-            person(g, ghost.x[i] - cam, ghost.y[i], 0.8, skin, t, { walk: 1 });
+            actor(g, ghost.x[i] - cam, ghost.y[i]); person(g, ghost.x[i] - cam, ghost.y[i], 0.8, skin, t, { walk: 1 }); g.restore();
             g.globalAlpha = 1;
             txt(g, "récord", ghost.x[i] - cam, ghost.y[i] - 100, { size: 17, color: "#fff" });
           }
@@ -1616,7 +1617,7 @@ export const aventura: GameDef = mission({
           g.stroke();
         }
 
-        person(g, P.x - cam, P.y + 4, 0.8, skin, P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face, pose: P.on ? undefined : flying(P.vy) });
+        actor(g, P.x - cam, P.y + 4); person(g, P.x - cam, P.y + 4, stage.wide ? 1.05 : 0.8, skin, P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face, pose: P.on ? undefined : flying(P.vy) }); g.restore();
         for (const p of parts) {
           g.globalAlpha = clamp(p.life, 0, 1);
           g.fillStyle = p.c;
@@ -1634,7 +1635,7 @@ export const aventura: GameDef = mission({
               g.ellipse(360 + 60 * (i - 3), 639, 14, 21, 0, 0, 6.29);
               g.fill();
             }
-          person(g, 360 + P.x - secret, 721, 0.88, skin, t, { walk: 1 });
+          actor(g, 360 + P.x - secret, 721); person(g, 360 + P.x - secret, 721, 0.88, skin, t, { walk: 1 }); g.restore();
         }
         // hud bits
         if (!gt?.active)

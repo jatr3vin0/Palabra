@@ -520,7 +520,7 @@ export function canyon(c: GameCtx) {
     } else if (phase === "throw" && hot === i) return;
     if (zone && !falling) line(g, p.x + (360 - p.x) * 0.04, 150, p.x, p.y - 55, "#5b3a26", 7);
     g.save();
-    actor(g, p.x);
+    actor(g, p.x, p.y);
     g.translate(p.x, p.y);
     if (falling) g.rotate(phaseT * 6 * (i - 1 || 1));
     if (!drawArt(g, "boulder", 0, 0, 142)) {
@@ -544,7 +544,7 @@ export function canyon(c: GameCtx) {
     const pose = phase === "fall" ? (fall < 0.45 ? 10 : fall < 0.9 ? 11 : 12) : flash > 0 ? 9 : dizzy > 0 ? 10 : near > 0.8 ? 7 : near < 0.8 && Math.abs(Math.sin(step)) > 0.55 && phase === "play" ? 5 : [4, 4, 3, 2, 1, 1][armor()] ?? 1;
     const painted = who(g, `goliat-${pose}`, gx(), feet() - Math.abs(Math.sin(step)) * 5 * near, size() * 1.32, t, { face: pose === 5 && Math.cos(step) < 0 ? -1 : 1, hit: flash, shadow: true });
     g.save();
-    actor(g, gx());
+    actor(g, gx(), feet());
     const down = phase === "fall" ? clamp((fall - 0.3) / 0.7, 0, 1) ** 2 : 0;
     g.translate(gx() - down * size() * 0.5, feet() + down * 60 - Math.abs(Math.sin(step)) * 5 * near);
     g.rotate(down * 1.45);
@@ -572,7 +572,7 @@ export function canyon(c: GameCtx) {
       const x = shieldX();
       line(g, 0, 420, 720, 420, "#5b3a26", 6);
       g.save();
-      actor(g, x);
+      actor(g, x, 414);
       if (!drawArt(g, "bigshield", x, 414, 128)) {
       oval(g, x, 414, 70, 44, "#7d4b1d");
       oval(g, x, 412, 62, 37, "#d9963a");
@@ -594,7 +594,7 @@ export function canyon(c: GameCtx) {
       const p = threatAt(),
         f = threat.age / threat.time;
       g.save();
-      actor(g, p.x);
+      actor(g, p.x, p.y);
       if (!drawArt(g, "boulder", p.x, p.y, 40 + f * 92, { rot: threat.age * 5 })) {
       oval(g, p.x, p.y, 20 + f * 46, 20 + f * 46, "#2a2238");
       oval(g, p.x - 4, p.y - 4, 16 + f * 40, 16 + f * 40, "#7a7183");
@@ -609,7 +609,7 @@ export function canyon(c: GameCtx) {
         y = hurled.y + (840 - hurled.y) * f - Math.sin(f * Math.PI) * 120,
         r = 60 + f * 90;
       g.save();
-      actor(g, x);
+      actor(g, x, y);
       oval(g, x, y, r, r, deep);
       oval(g, x - 8, y - 8, r - 12, r - 12, "#b58d72");
       g.restore();

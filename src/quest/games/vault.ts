@@ -615,7 +615,7 @@ export function vault(c: GameCtx, radio = false) {
         slab(g, x - 30, y - 27, 60, 45, "#8491bf");
         slab(g, x - 17, y - 21, 34, 26, "#59648f");
       } else if (wall[i] === 2) {
-        const box = fill(g, "crate", x - 34, y - 31, 68, 62);
+        const box = fill(g, "crate", x - 34, y - 31, 68, 62, { one: true });
         if (!box) slab(g, x - 33, y - 29, 66, 58, "#bc7347");
         if (!box) slab(g, x - 26, y - 26, 52, 52, "#763947");
         if (!box) for (const k of [-1, 1]) line(g, x - 23, y + k * 23, x + 23, y - k * 23, "#eea955", 9);

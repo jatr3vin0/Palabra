@@ -122,6 +122,9 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
   // A tall phone stretches the board: draw answer cards in their natural proportions.
   const m = g.getTransform(), q = Math.hypot(m.a, m.b) / Math.max(1e-4, Math.hypot(m.c, m.d));
   if (q < 0.95) { g.translate(x, y); g.scale(1, q); g.translate(-x, -y); }
+  // Sideways a unit is wide: letters are drawn in their true shape and the room for them is as many times wider, so a long word is as big as a short one and its board is only as wide as the word.
+  const K = 1.2, L = q > 1.1 && mode !== "w2p" ? q / K : 1;
+  if (L !== 1) { g.translate(x, y); g.scale(1 / L, K); g.translate(-x, -y); }
   if (o.alpha != null) g.globalAlpha = o.alpha;
   if (mode === "w2p") {
     g.beginPath();
@@ -141,10 +144,10 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     const label = mode === "w2e" ? w.en : w.es;
     // A compact board cell has no room for the usual double-width word chip.
     if (o.box) {
-      const width = o.box;
+      const width = o.box * L, high = o.box * (L === 1 ? 1 : 0.92);
       // Fit whole words, including long vocabulary and accented phrases.
       const words = label.trim().split(/\s+/);
-      let font = width * .32;
+      let font = o.box * .32;
       const lines: string[] = [];
       for (;;) {
         lines.length = 0;
@@ -160,7 +163,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
           } else line = next;
         }
         if (line) lines.push(line);
-        if (fits && lines.length * font * 1.08 <= width * .94) break;
+        if (fits && lines.length * font * 1.08 <= high * .94) break;
         font *= .91;
       }
       // Dark letters always lie on their own light board: the same in every game, on every ground.
@@ -175,9 +178,9 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     }
     g.font = `800 ${size * 0.4}px ${FONT}`;
     const tw = Math.max(size * 0.9, g.measureText(label).width + size * 0.45);
-    const fs = tw > size * 2.3 ? size * 0.4 * ((size * 2.3) / tw) : size * 0.4;
+    const most = size * 2.3 * L, fs = tw > most ? size * 0.4 * (most / tw) : size * 0.4;
     g.font = `800 ${fs}px ${FONT}`;
-    const ww = Math.min(size * 2.3, Math.max(size * 0.9, g.measureText(label).width + size * 0.45));
+    const ww = Math.min(most, Math.max(size * 0.9, g.measureText(label).width + size * 0.45));
     card(g, x - ww / 2, y - size * 0.34, ww, size * 0.68, { fill: "#ffffff", fill2: o.tint ?? (mode === "w2e" ? "#ffeccf" : "#e6efff"), r: size * 0.3, glow: o.hl ? "#ffd93d" : undefined });
     txt(g, label, x, y + 1, { size: fs, color: "#1f2a44" });
   }
@@ -231,8 +234,10 @@ export class FX {
       g.restore();
     }
     for (const q of this.pops) {
-      const k = q.life / 1.1;
-      txt(g, q.t, q.x, q.y - easeOut(k) * 70, { size: 38, color: q.c, stroke: "rgba(20,30,70,.85)", sw: 8, alpha: 1 - k * k, shadow: true });
+      const k = q.life / 1.1, m = g.getTransform(), wide = Math.hypot(m.a, m.b) / Math.max(1e-4, Math.hypot(m.c, m.d)), y = q.y - easeOut(k) * 70;
+      g.save(); g.translate(q.x, y); g.scale(1.15 / wide, wide > 1 ? 1.15 : 1.15 * Math.max(0.85, wide)); // the letters keep their shape on every glass
+      txt(g, q.t, 0, 0, { size: 38, color: q.c, stroke: "rgba(20,30,70,.85)", sw: 8, alpha: 1 - k * k, shadow: true });
+      g.restore();
     }
   }
 }

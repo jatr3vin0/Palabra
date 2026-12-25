@@ -1,3 +1,4 @@
+/** @jsxImportSource ~/quest/paint */
 import { Fit } from "./Fit";
 import { silenced } from "./heard";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";

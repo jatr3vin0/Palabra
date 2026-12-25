@@ -1,6 +1,6 @@
 import { setPiece } from "./scenery";
 // Continuous falling pieces. Matching a side battery grants power while gravity stays live.
-import { art, fill } from "./paint";
+import { art, boxed, fill, squeeze } from "./paint";
 import { artPic } from "../art";
 import { mission, tier, onSurge } from "./review";
 import { card, lin, rr, txt } from "../draw";
@@ -455,6 +455,11 @@ function drawCell(g: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, y
   }
   const kind = a.kind === "virus" ? 1 : a.kind === "crash" ? 2 : a.kind === "junk" ? 3 : 0;
   const pic = artPic(`art/${painting(v, a, turn)}`), full = v.id === "bloques" || a.kind === "junk" || turn != null;
+  if (pic && full) { // blocks and capsule halves join their neighbours: they fill the cell, with true corners
+    const name = painting(v, a, turn), q = squeeze(g), up = turn != null && turn % 2 === 1;
+    if (turn == null) return void fill(g, name, x, y, s, s, { alpha });
+    return void boxed(g, name, x + s / 2, y + s / 2, up ? s + 0.6 : s * q + 0.6, up ? Math.min(0.8 * s * q, 0.76 * s) : 0.8 * s, { rot: (turn * Math.PI) / 2, alpha });
+  }
   const key = ((s * 1024 + kind * 32 + a.k) * 8 + (turn == null ? 0 : turn + 1)) * 2 + (pic ? 1 : 0);
   let image = atlas.get(key);
   if (!image) {
@@ -469,9 +474,9 @@ function drawCell(g: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, y
     } else stamp(brush, v, a, 0, 0, s);
     atlas.set(key, image);
   }
-  const prev = g.globalAlpha;
-  g.globalAlpha = alpha;
-  g.drawImage(image, 0, 0, 2 * s, 2 * s, x, y, s, s);
+  const prev = g.globalAlpha, q = pic ? squeeze(g) : 1, w = q > 1.05 ? s / q : s, h = q < 0.95 ? s * q : s; // a gem or a germ keeps its shape in a wide cell
+  g.globalAlpha = prev * alpha;
+  g.drawImage(image, 0, 0, 2 * s, 2 * s, x + (s - w) / 2, y + (s - h) / 2, w, h);
   g.globalAlpha = prev;
 }
 function stamp(g2: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, y: number, s: number, alpha = 1): void {

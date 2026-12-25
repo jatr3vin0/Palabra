@@ -551,3 +551,169 @@ bg-volcano|bg-volcano|a canyon of black rock with rivers of lava at the bottom, 
 ter-metal|ter-metal|steel floor plates of a space fortress, dark violet-gray, with rivets and seams, seen from exactly above
 ter-clouds|ter-clouds|soft white clouds over deep blue sea, seen from exactly above
 ter-earth|ter-earth|brown earth with small pebbles and roots, a cut through the ground, even
+# THE ROADS (docs/ROADS-ART-LIST.md): what the 40 El Camino roads need beside the paintings above
+objroad1|r-acorn|an acorn with its cap
+objroad1|r-aerial|a tall thin metal roof antenna mast with several cross rods, old television antenna
+objroad1|r-arch|an open garden gateway made of two thick wooden posts and a carved wooden beam on top, empty in the middle, from the front
+objroad1|r-balcony|a wide low wooden balcony railing with turned posts and a floor board, from the front, much wider than high
+objroad1|r-bath|a white bath tub on golden feet full of white soap foam, side view
+objroad1|r-dyeblue|a round wooden tub full of bright blue dye, one thick blue drip runs down its front
+objroad1|r-dyered|a round wooden tub full of bright red dye, one thick red drip runs down its front
+objroad1|r-dyeyellow|a round wooden tub full of bright yellow dye, one thick yellow drip runs down its front
+objroad1|r-boards|a short platform of three old wooden boards, cracked in the middle, exact side view, much wider than high
+objroad1|r-bottle|a green glass bottle with a cork and an empty paper label
+objroad1|r-blackboard|an empty dark green school blackboard in a wooden frame with a piece of chalk on the ledge, nothing written on it, from the front
+objroad1|r-buoy|a red and white striped sea buoy with a small lamp on top
+objroad2|r-chalk|one thick stick of white chalk, slanted
+objroad2|r-chimney|a red brick chimney with a stone rim, from the front
+objroad2|r-comb|a golden hair comb with long teeth
+objroad2|r-crackwall|a square piece of a gray stone wall with a deep crack through the middle, from the front
+objroad2|r-crow|a black crow with spread wings, flying to the right, side view
+objroad2|r-dock|a short wooden pier made of round logs and planks tied with rope, exact side view, wider than high
+objroad2|r-clothdirty|a muddy, dripping wet white cloth hanging from a clothesline with two wooden pegs, brown mud stains
+objroad2|r-clothwhite|a clean white bed sheet hanging from a clothesline with two wooden pegs
+objroad2|r-clothred|a bright red bed sheet hanging from a clothesline with two wooden pegs
+objroad2|r-roofgreen|a wide low row of shining green roof tiles, exact side view, much wider than high
+objroad2|r-roofred|a wide low row of red clay roof tiles, exact side view, much wider than high
+objroad2|r-roofglass|a wide low roof window of blue glass in a metal frame, exact side view, much wider than high
+objroad3|r-drop|one big shining blue drop of water
+objroad3|r-fan|a round green metal fan housing with four cream-colored blades, seen exactly from the front
+objroad3|r-film|a black film reel with holes and a loose strip of film
+objroad3|r-firefly|a cute firefly with small wings and a bright yellow shining lower body, from the front
+objroad3|r-grave|a gray rounded gravestone with a simple carved cross and some grass at its foot
+objroad3|r-plate|a flat red push button plate in a dark metal base on the floor, exact side view, very wide and low
+objroad3|r-ink|a square glass bottle of black ink with an open neck
+objroad3|r-inkpurple|a square glass bottle of deep violet ink with a cork
+objroad3|r-jug|a blue glazed clay jug full of water
+objroad3|r-windmill|a stone windmill with a red cap roof and four white sails, from the front
+objroad3|r-moongate|a tall dark blue wooden door in a stone arch, a silver crescent moon on it, from the front
+objroad3|r-sungate|a tall golden wooden door in a stone arch, a golden sun on it, from the front
+objroad4|r-mystery|a golden treasure box with a carved swirl on its front, closed, square
+objroad4|r-nest|a bird's nest of twigs with three white eggs
+objroad4|r-oil|a dark oil can with a golden drop on its front
+objroad4|r-palm|a palm tree with coconuts, whole tree
+objroad4|r-pan|a black iron frying pan, side view from slightly above
+objroad4|r-projector|an old green film projector with two reels on top, side view, lens to the right
+objroad4|r-sailviolet|a small wooden boat with one big violet sail, side view
+objroad4|r-sailwhite|a small wooden boat with one big white sail, side view
+objroad4|r-sackmob|a cheeky little monster made of a brown grain sack tied at the top, two round eyes, small feet
+objroad4|r-scarf|a long red knitted scarf laid in a loop
+objroad4|r-shelf|a wide low kitchen shelf board with a black pot, a loaf of bread and a second pot on it, from the front, much wider than high
+objroad4|r-sunsetframe|a round picture of a sunset: a golden half sun on a violet sea, in a thin dark frame
+objroad5|r-signalred|a black traffic light with two round lamps, the upper lamp shines bright red, the lower lamp is dark
+objroad5|r-signalgreen|a black traffic light with two round lamps, the upper lamp is dark, the lower lamp shines bright green
+objroad5|r-ramp|a solid wooden wedge ramp, high on the left side and running down to the right, exact side view
+objroad5|r-slot|a green metal box with one dark narrow slit on its front, like a mail slot
+objroad5|r-sluice|a square wooden sluice gate of thick horizontal planks in an iron frame with an iron ring in the middle, from the front
+objroad5|r-speaker|a black loudspeaker box with one big round membrane, from the front
+objroad5|r-springbox|a strong metal coil spring between a wooden box below and a green round plate on top, side view
+objroad5|r-stairs|three wide wooden steps, one above the other, seen from the front, much wider than high
+objroad5|r-stamp|a wooden hand stamp with a round grip on a red ink pad
+objroad5|r-stool|a round three-legged wooden stool
+objroad5|r-stump|a wide low tree stump with visible rings on top
+objroad5|r-lockgate|a wooden field gate with vertical bars between two thick posts with a beam on top, closed with a big golden padlock, from the front
+objroad6|r-sugar|a glass jar with a red lid full of pink sugar crystals
+objroad6|r-switch|a dark metal wall switch box with one red lever button, from the front
+objroad6|r-trough|a wide low wooden animal trough full of blue water, side view
+objroad6|r-hedgetunnel|a round tunnel through a thick green garden hedge, dark inside, from the front, wider than high
+objroad6|r-valve|a round red iron valve wheel with a golden center, from the front
+objroad6|r-vent|a flat metal floor grille with slots, exact side view from slightly above, very wide and low
+objroad6|r-vinebasket|a basket with a green climbing vine growing high out of it
+objroad6|r-whistle|a golden whistle with a small ring
+objroad6|r-wolf|a gray wolf standing, side view facing right, ears up, watchful, not cruel
+objroad6|r-signboard|an empty dark teal wooden sign board on a wooden post, nothing on it, from the front
+objroad6|r-ropeblue|a hanging golden chain with a bright blue cloth handle at its top, vertical
+objroad6|r-ropered|a hanging golden chain with a bright red cloth handle at its top, vertical
+objroad7|r-crest|a blue pointed banner shield with one golden star
+objroad7|r-hiddenhouse|a small house with a red roof whose door is completely overgrown with a thick green leafy arch
+objroad7|r-hollowlog|a lying hollow tree log with a shining blue gem inside its open middle, side view, wider than high
+objroad7|r-pond|a small round blue pond with a toy sailing boat on it, seen from the side and slightly above, wider than high
+objroad7|r-reedpond|a small round green pond with tall brown cattail reeds around it and a pink flower, wider than high
+objroad7|r-pool|a flat round basin of clear turquoise water, seen from the side and slightly above, much wider than high
+objroad7|r-lily|a green lily pad with one pink water lily flower on it, seen from the side, wider than high
+objroad7|r-sandheap|a small heap of golden sand with a pink sea shell on it, wider than high
+objroad7|r-sparkbomb|a round violet bomb with a golden star on it and a short burning fuse
+objroad7|r-manastar|a thick smooth cyan crystal star with a white rim, plain face, nothing on it
+objroad7|r-ticket|a golden paper ticket with notched ends, completely empty face, wider than high
+objroad7|r-wedge|a small wooden door wedge, low on the left side and high on the right, exact side view
+objroad8|r-arrowkey|a golden key whose grip is a big solid triangle pointing up, standing upright
+objroad8|r-squarekey|a golden key whose grip is a big solid square, standing upright
+objroad8|r-snowheap|a small smooth heap of white snow, much wider than high
+objroad8|e-sparkles|three golden four-pointed sparkling stars of different size close together
+objroad8|e-check|a round green badge with a thick white check mark
+objroad8|e-gamepad|a turquoise video game controller with colored buttons, from the front
+objroad8|e-exam|a sheet of paper with a few gray lines and a golden pencil lying across it
+objroad8|e-heartempty|an empty light gray heart, matte, a little hollow
+objroad8|e-calendar|a wall calendar page with a red top edge and empty gray squares, no numbers
+objroad8|e-pin|a red map pin with a round head
+objroad8|e-sound|a white and gold loudspeaker with three curved white sound waves to the right
+objroad8|e-question|a golden round badge with a thick white question mark
+# Buildings that stand big on the roads (cut at almost twice the size)
+objbld1|r-house|a friendly cottage with a big red tiled roof, a dark open arched door in the middle and two lit windows, from the front|big
+objbld1|r-castle|a gray stone castle front with two round towers with blue pointed roofs, battlements and a dark open arched gate in the middle, from the front|big
+objbld1|r-chapel|a small white stone chapel with a red roof, a golden bell in its gable, a small golden cross on top and a dark open arched door, from the front|big
+objbld1|r-hospital|a clean white building with a red roof, a big red cross on a white round shield above the open door, two windows, from the front|big
+objbld1|r-hotel|a tall cosy guest house with a red roof, a hanging sign that shows a bed, an open door and warm lit windows, from the front|big
+objbld1|r-school|a red brick school house with a small bell tower with a golden bell, a big clock without numbers above the open door, from the front|big
+objbld2|r-city|a white walled city with a wide wall, three tall towers with green pointed roofs behind it and an open arched gate, from the front|big
+objbld2|r-shop|a market stall with a red and white striped awning and baskets full of fruit, from the front|big
+objbld2|r-bookcase|a wide wooden bookcase with three shelves full of colorful old books, from the front|big
+objbld2|r-windowbig|a big open wooden window with shutters, light blue sky behind it and a box of red flowers, from the front|big
+objbld2|r-mount|one pointed gray-blue mountain with a white snowy top, whole mountain, narrow base|big
+objbld2|r-hillflag|a round green grassy hill with a sandy path up to a small red flag on its top|big
+objui1|e-bulb|one bright yellow light bulb with a metal socket
+objui1|e-people|two people side by side, head and shoulders, simple friendly, one blue and one green shirt
+objui1|e-rewind|a round blue badge with two thick white arrow heads pointing left
+objui1|e-openhands|two open hands side by side, palms up, giving
+objui1|e-smile|a round yellow smiling face with kind eyes
+objui1|e-handup|a girl, head and shoulders, one hand raised high
+objui1|e-think|a white thought bubble cloud with two small bubbles below
+objui1|e-walk|a man walking to the right, whole body, side view, casual clothes
+objui1|e-plus|a round green badge with a thick white plus sign
+objui1|e-tag|an empty red price tag with a hole and a string
+objui1|e-warn|a yellow warning triangle with a black border and a black exclamation mark
+objui1|e-thinkface|a round yellow face, thinking, one hand at the chin, eyes looking up
+ter-roof|ter-roof|rows of red-orange clay roof tiles lying straight side by side, warm sun light
+ter-marble|ter-marble|large polished white and cream marble floor plates with thin golden joints
+ter-brick|ter-brick|old warm brown and gray stone bricks in straight rows
+# The 40 roads: one painting of the place behind each road
+bg-r00|bg-r00|an old crowded town at dawn seen over red tiled roofs: crooked houses with chimneys, dark smoke over the towers in the back, golden wheat fields and one bright light on the horizon hill
+bg-r01|bg-r01|a wide green swamp: calm dark water, reeds, crooked mossy trees, soft mist, pale morning light, hills far away
+bg-r02|bg-r02|the square of a tidy old village on a sunny day: half-timbered houses with red roofs, striped market awnings, flower boxes, blue sky
+bg-r03|bg-r03|a mighty steep red-brown mountain under dark thunder clouds, one far lightning, glowing cracks near its top, bare rocks
+bg-r04|bg-r04|a huge old stone wall runs across the whole picture, far away in its middle a tiny narrow gate full of bright golden light, green lawn in front, evening sky
+bg-r05|bg-r05|inside a wise old man's house: a large warm room with wooden columns, tall bookcases, big windows with sun, oil lamps, blue wall hangings
+bg-r06|bg-r06|a large old parlor full of floating golden dust: teal tiles on the lower wall, wooden beams, high arched windows with strong sun rays
+bg-r07|bg-r07|a warm old living room with tall coloured glass windows, two big empty chairs far in the back, toys and shelves along the walls
+bg-r08|bg-r08|a dark brick hall lit by a gigantic stone fireplace with a bright orange fire in the back, copper pipes and iron wheels on the walls
+bg-r09|bg-r09|a walled garden bath in the sun: white marble columns, turquoise water basins, a round fountain far away, rose bushes and cypress trees
+bg-r10|bg-r10|the attic of a barn used as a workshop: straw heaps, wooden beams, hanging baskets, rakes and tools on the wall, golden light from a roof window
+bg-r11|bg-r11|a straight country road between two long high old stone walls that run to the horizon, soft green hills behind them, clear morning sky with small clouds
+bg-r12|bg-r12|soft green hills at sunrise, on the highest hill far away one simple wooden cross in the warm light, a few olive trees
+bg-r13|bg-r13|a sleepy hollow at dusk: round hills, big willow trees with hanging branches, a pale moon, thin mist over the grass
+bg-r14|bg-r14|a very steep green mountainside with rocky ledges, small stone stairs and zigzag paths high up, bright blue sky, clouds beside the slope
+bg-r15|bg-r15|a hillside garden in late golden evening light: wooden arbors covered with vines, stone terraces, wide valley below
+bg-r16|bg-r16|a mountain pass by night: tall dark blue rocks on both sides, torches on the walls, a starry sky between them
+bg-r17|bg-r17|a stone road to a palace by night: low walls with stone lion statues, warm lanterns, in the back the lit windows of a white palace, big moon
+bg-r18|bg-r18|the great hall of a beautiful palace: white marble columns, tall windows, red and gold banners, crystal lamps, suits of armour in niches
+bg-r19|bg-r19|a deep lonely valley between steep brown cliffs under a red evening sky, burnt trees, smoke far away
+bg-r20|bg-r20|a dark narrow valley by night: black-blue cliffs, bare twisted trees, low fog, a row of small warm lantern lights far away, calm, not frightening
+bg-r21|bg-r21|a large cave: hanging stones, violet and blue rock walls, light shafts from holes above, small shining crystals
+bg-r22|bg-r22|the guest room of a cosy old inn: wooden walls, wide windows with evening light, shelves with bread and jugs, iron lamps, a fireplace far away
+bg-r23|bg-r23|a big colourful fair in the evening: striped tents, a carousel and a big wheel far away, strings of lanterns, violet and orange sky
+bg-r24|bg-r24|an old courtroom: dark wooden galleries in two floors, red curtains, high windows, a large golden pair of scales on the far wall
+bg-r25|bg-r25|the roofs of an old harbour town at sunset: chimneys, small roof gardens, church towers, the sea with sails far away
+bg-r26|bg-r26|inside an old silver mine: rock walls with shining silver veins, wooden frames, lanterns, rails and carts far away
+bg-r27|bg-r27|a white salt desert under a hot pale sky: strange tall pillars of white salt, flat ground, a small palm oasis far away
+bg-r28|bg-r28|a clear river winds through green meadows with fruit trees full of red apples, white lilies, soft morning light
+bg-r29|bg-r29|a wet meadow in the rain: gray-blue clouds, puddles, a broken wooden fence, bent trees, a swollen river far away
+bg-r30|bg-r30|the inside of a grim old castle dungeon: big stone blocks, high barred windows with pale moonlight, torches, iron chains, wide stairs far away
+bg-r31|bg-r31|green mountain pastures with sheep-white rocks, shepherd huts far away, high snowy tops, clouds lie below in the valleys, clear air
+bg-r32|bg-r32|a gigantic abyss at dusk: tall rock towers rise out of golden clouds, narrow rope bridges far away, violet shadows in the depth
+bg-r33|bg-r33|a quiet hill with old rounded gravestones in blue night mist, a big silver moon, black fir trees, calm and dreamlike, not frightening
+bg-r34|bg-r34|a rocky ravine where several roads meet: red and golden rock walls, wooden posts with nets hanging between them, warm afternoon light
+bg-r35|bg-r35|an enchanted forest at twilight: gigantic blue-green trees, glowing mushrooms, floating lights, violet haze between the trunks
+bg-r36|bg-r36|inside a huge green arbor: wooden trellis arches covered with vine leaves and blue grapes, soft green light, cushions and benches far away
+bg-r37|bg-r37|a wide garden country in golden light: tulip fields, vineyards, white doves far away, and on the far horizon hill a tiny shining golden city
+bg-r38|bg-r38|a wide calm dark river at dusk, on the far bank a radiant golden city on a hill, its light lies on the water, stars above
+bg-r39|bg-r39|the inside of a radiant heavenly city: streets of gold, white pearl gates, crystal towers, trees with shining fruit, soft white light

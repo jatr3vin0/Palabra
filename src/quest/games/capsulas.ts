@@ -11,6 +11,7 @@ import { clamp } from "../draw";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
 import { glass, line, oval, ring, slab, retain, type G } from "./field";
 import { sprite, galaxy } from "./squadron";
+import { art as thing, floor, scene } from "./paint";
 
 export const capsulas: GameDef = {
   id: "capsulas",
@@ -645,14 +646,36 @@ export function flight(c: GameCtx, radio = false) {
     // The full span now shares one projection for terrain, hazards and touch.
 
     const view = axes(c).wide;
-    g.drawImage(sky!, 0, 0, 720, 1100);
-    for (let i = 0; i < more(73); i++) {
+    g.fillStyle = "#0a0d2a"; g.fillRect(stage.l - 4, stage.t - 4, stage.r - stage.l + 8, 184 - stage.t); // behind the hearts and the words: always painted, or old pictures stay there
+    const deep = scene(g, ["space", "planet", "cave", "volcano", "space"][band], 0, { top: 178, scroll: -distance * 0.06 });
+    if (!deep) g.drawImage(sky!, 0, 0, 720, 1100);
+    else { g.fillStyle = "#0a0d2a5c"; g.fillRect(stage.l, 178, stage.r - stage.l, stage.b - 178); }
+    for (let i = 0; i < more(deep ? 26 : 73); i++) {
       const X = stage.r + 26 - ((i * 229 + t * (22 + (i % 6) * 20)) % (746 + extra())),
         Y = 251 + ((i * 433) % 619);
       line(g, X, Y, X + 3 + (i % 12), Y, "#b1e9ff88", 1.4);
     }
     // Basalt columns follow the same boundary function used by collisions.
-    for (let sign = -1; sign <= 1; sign += 2) {
+    const from = Math.floor((distance + stage.l) / 34) * 34, till = distance + stage.r + 68;
+    let solid = true;
+    for (let sign = -1; sign <= 1 && solid; sign += 2) {
+      const edge = sign === 1 ? Math.max(905, stage.b) : 178, rim = (wx: number) => centre(wx) + half(wx) * sign;
+      g.save();
+      g.beginPath();
+      g.moveTo(from - distance, edge);
+      for (let wx = from; wx <= till; wx += 17) g.lineTo(wx - distance, rim(wx));
+      g.lineTo(till - distance, edge);
+      g.closePath();
+      g.clip();
+      solid = floor(g, ["cave", "metal", "dungeon", "earth", "castle"][band], stage.l, 178, stage.r - stage.l, edge - 178 || stage.b - 178, { size: 270, ox: -distance, mood: [3, 0, 0, 1, 4][band] });
+      if (sign < 0) solid = floor(g, ["cave", "metal", "dungeon", "earth", "castle"][band], stage.l, 178, stage.r - stage.l, 560, { size: 270, ox: -distance, mood: [3, 0, 0, 1, 4][band] });
+      if (solid) for (let wx = from; wx <= till; wx += 17) { // a dark edge under the rim, then the lit rim itself
+        line(g, wx - distance, rim(wx) + sign * 13, wx + 17 - distance, rim(wx + 17) + sign * 13, "#0a0c2466", 24);
+        line(g, wx - distance, rim(wx), wx + 17 - distance, rim(wx + 17), ["#c99bff", "#9fe6ff", "#7fe9c8", "#ffb45e", "#a9b8ff"][band], 6);
+      }
+      g.restore();
+    }
+    for (let sign = -1; sign <= 1 && !solid; sign += 2) {
       for (let i = 0; i < 24 + Math.ceil(extra() / 34); i++) {
         const index = Math.floor((distance + stage.l) / 34) + i,
           X = index * 34 - distance,
@@ -702,6 +725,8 @@ export function flight(c: GameCtx, radio = false) {
       g.translate(X, Y);
       g.scale(1 / view, 1);
       g.rotate(t * 2.1);
+      const rolls = thing(g, "asteroid", 0, 0, 98);
+      if (rolls) { ring(g, 0, 0, 54, "#ff7a4bb0"); g.restore(); continue; }
       for (let j = 0; j < 6; j++) {
         g.rotate(Math.PI / 3);
         slab(g, -8, -47, 16, 42, "#fa794b", 4);
@@ -719,8 +744,10 @@ export function flight(c: GameCtx, radio = false) {
       if (a > stage.l - 60 && a < stage.r + 20) {
         line(g, a, b, a, b + side * 148, "#ec5137", 54);
         line(g, a, b, a, b + side * 148, "#ffbb42", 24);
-        oval(g, a, b, 35, 36, "#ff9233");
-        oval(g, a, b, 21, 22, "#ffefa8");
+        if (!thing(g, "e-boom", a, b, 104 + 10 * Math.sin(t * 13))) {
+          oval(g, a, b, 35, 36, "#ff9233");
+          oval(g, a, b, 21, 22, "#ffefa8");
+        }
         label(g, sector % 2 ? "↓" : "↑", clamp(a, 90, 630), b - side * 72, 41, "#ffdb72");
       }
     }
@@ -730,12 +757,18 @@ export function flight(c: GameCtx, radio = false) {
       g.scale(1 / view, 1);
       g.translate(-a.x, 0);
       oval(g, a.x, a.y, 32, 32, "#ffae4044");
-      ring(g, a.x, a.y, 25, "#ffbd4f");
-      slab(g, a.x - 11, a.y - 17, 22, 34, "#ff9031", 10);
-      slab(g, a.x - 11, a.y - 17, 22, 17, "#fff5cd", 9);
+      ring(g, a.x, a.y, 27, "#ffbd4f");
+      if (!thing(g, "e-pill", a.x, a.y, 46)) {
+        slab(g, a.x - 11, a.y - 17, 22, 34, "#ff9031", 10);
+        slab(g, a.x - 11, a.y - 17, 22, 17, "#fff5cd", 9);
+      }
       g.restore();
     }
     for (const e of enemies) {
+      if (thing(g, ["hoverer", "wasp1", "alien2a", "alien3b"][e.kind] ?? "hoverer", e.x, e.y + Math.sin(t * 5 + e.origin) * 3, 78)) {
+        if (e.flash > 0) thing(g, "e-boom", e.x, e.y, 60);
+        continue;
+      }
       g.save();
       g.translate(e.x, e.y);
       g.scale(1 / view, 1);
@@ -751,10 +784,11 @@ export function flight(c: GameCtx, radio = false) {
       g.save();
       g.translate(X, Y);
       g.scale(1 / view, 1);
+      const beast = thing(g, "bossalien", 0, 0, 300);
       g.rotate(Math.PI / 2);
-      g.drawImage(art[4], -145, -145, 290, 290);
+      if (!beast) g.drawImage(art[4], -145, -145, 290, 290);
       g.restore();
-      oval(g, X - 22, Y, 43, 43, flash > 0 ? "white" : exposed() ? "#ffc94b" : "#331e4f");
+      if (exposed() || !thing(g, "robotguard", X - 22, Y, 112)) oval(g, X - 22, Y, 43, 43, flash > 0 ? "white" : exposed() ? "#ffc94b" : "#331e4f");
       ring(g, X - 22, Y, 43, exposed() ? "#fff6cb" : "#ee5285");
       if (!exposed()) for (let j = -2; j <= 2; j++) line(g, X - 68, Y + j * 17, X + 16, Y + j * 17, "#9f87c6", 11);
       if (!locked) label(g, "🔒", 502, Y, 44);
@@ -792,9 +826,10 @@ export function flight(c: GameCtx, radio = false) {
         g.save();
         g.translate(past.x - 14 * j, past.y - 10 * j);
         g.scale(1 / view, 1);
-        g.rotate(Math.PI / 2 + roll);
         g.globalAlpha = (4 - j) * 0.19;
-        g.drawImage(art[0], -51, -51, 102, 102);
+        const ghost = thing(g, "shipside", 0, 0, 118, { wide: true, rot: roll });
+        g.rotate(Math.PI / 2 + roll);
+        if (!ghost) g.drawImage(art[0], -51, -51, 102, 102);
         g.restore();
       }
       g.restore();
@@ -829,6 +864,7 @@ export function flight(c: GameCtx, radio = false) {
         const p = trail[(tail + 90 - k * 19) % 90],
           X = p.x - 18 * k,
           Y = p.y + k * 27 * (k === 1 ? 1 : -1);
+        if (thing(g, "shieldball", X, Y, 38)) continue;
         oval(g, X, Y, 13, 13, "#ff9b38");
         oval(g, X, Y, 7, 7, "#fff7bb");
       }
@@ -836,7 +872,8 @@ export function flight(c: GameCtx, radio = false) {
       g.translate(x, y);
       g.scale(1 / view, 1);
       g.rotate(Math.PI / 2 + roll);
-      if (tier > 1)
+      const craft = thing(g, "shipside", 0, 0, 1);
+      if (tier > 1 && !craft)
         for (const side of [-1, 1]) {
           g.save();
           g.scale(side, 1);
@@ -858,8 +895,16 @@ export function flight(c: GameCtx, radio = false) {
           if (tier >= 3) line(g, reach - 20, -13, reach - 20, 21, "white", 5);
           g.restore();
         }
-      oval(g, 0, 39, 8, 13 + Math.sin(t * 48) * 5, "#52eeff");
-      g.drawImage(art[0], -55, -55, 110, 110);
+      if (craft) {
+        // the painted ship flies to the right; every step of its armament is a brighter flame and one more light on the wing
+        g.rotate(-Math.PI / 2);
+        for (let k = 0; k < tier; k++) line(g, -46, (k - (tier - 1) / 2) * 13, -64 - (boost > 0 ? 46 : 12) - 7 * Math.sin(t * 40 + k), (k - (tier - 1) / 2) * 13, (ink || "#52eeff") + "cc", 9);
+        thing(g, "shipside", 0, 0, 124, { wide: true });
+        g.rotate(Math.PI / 2);
+      } else {
+        oval(g, 0, 39, 8, 13 + Math.sin(t * 48) * 5, "#52eeff");
+        g.drawImage(art[0], -55, -55, 110, 110);
+      }
       if (immune > 0 || barrier) ring(g, 0, 0, 48, barrier ? "#61f8d7" : "#f8ffffaa");
       g.restore();
     }

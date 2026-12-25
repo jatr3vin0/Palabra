@@ -13,39 +13,89 @@ const LIGHT = ["", "#ffd9ae", "#b4c2cf", "#cfa3d2", "#6f7dbb"];
 export type ArtOpt = Parameters<typeof drawArt>[5];
 /** One thing, `size` units high (or wide with `wide`), around (x, y); `at: 1` = standing on y. */
 export function art(g: G, name: string, x: number, y: number, size: number, o?: ArtOpt): boolean {
-  actor(g, x);
+  actor(g, x, y);
   const ok = drawArt(g, name, x, y, size, o);
   g.restore();
   return ok;
 }
-/** A thing that must fill exactly this box (a wall stone, a tile), stretched with the board. */
-export const stones = (g: G, name: string, x: number, y: number, w: number, h: number, o: { rot?: number; alpha?: number } = {}): boolean => {
-  if (!stage.wide) return fill(g, name, x, y, w, h, o); // sideways a unit is wide: two stones in the place of one, so they stay stones and do not turn into planks
-  return fill(g, name, x, y, w / 2, h, o) && fill(g, name, x + w / 2, y, w / 2, h, o);
+/**
+ * NOTHING IS EVER STRETCHED (owner, 25 Dec: sideways). The board of a game is pulled wide to fill the glass, so a box of the board has another shape than the painting in it.
+ * How a painting fills such a box: a BAR keeps its two ends and only its middle goes on (platform, log, paddle, bun, tile, block) · a ROW is laid again beside itself, each one in its
+ * true shape (hedges, stones, crates) · a LADDER gets more or fewer rungs · everything else keeps its shape and stands in the middle of the box (doors and chests on its floor).
+ * scripts/inspect/stretch.cjs measures every picture of every game against this rule.
+ */
+const BAR: Record<string, [left: number, right: number, repeat?: 1]> = {
+  platbrass: [0.27, 0.27, 1], platcloud: [0.3, 0.3, 1], platgrass: [0.22, 0.22, 1], platlava: [0.24, 0.24, 1], platsnow: [0.24, 0.24, 1], platsteel: [0.19, 0.19, 1], platstone: [0.27, 0.27, 1], platwood: [0.16, 0.16, 1],
+  ram: [0.27, 0.27, 1], log: [0.2, 0.36, 1], logcrack: [0.3, 0.3, 1], awning: [0.27, 0.27, 1], lettuce: [0.4, 0.4, 1], patty: [0.32, 0.32, 1], flipperbar: [0.42, 0.24], bunbottom: [0.4, 0.4], buntop: [0.42, 0.42], cheeseslice: [0.32, 0.6],
+  bigplate: [0.4, 0.4], tray: [0.3, 0.3], wagon: [0.36, 0.36], tile: [0.4, 0.4], brick: [0.4, 0.4], brickcrack: [0.4, 0.4], usedblock: [0.3, 0.3], slab1: [0.4, 0.4], slab2: [0.4, 0.4], slab3: [0.42, 0.42],
+  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`blk${n}`, [0.42, 0.42]])), halfred: [0.42, 0.3], halfblue: [0.42, 0.3], halfyellow: [0.42, 0.3],
 };
-export const fill = (g: G, name: string, x: number, y: number, w: number, h: number, o: { rot?: number; alpha?: number } = {}): boolean => {
-  g.save(); g.translate(x + w / 2, y + h / 2); if (o.rot) g.rotate(o.rot); g.scale(w / 1000, h / 1000);
-  const ok = drawBoxed(g, name, o.alpha); g.restore(); return ok;
-};
-function drawBoxed(g: G, name: string, alpha = 1): boolean {
-  const im = name in artJson ? artPic(`art/${name}`) : null; if (!im) return false;
-  if (alpha !== 1) g.globalAlpha *= alpha; g.drawImage(im, -500, -500, 1000, 1000); return true; // (over 410 wide: screen.ts keeps smaller pictures in proportion, but a wall stone must fill its place)
+const ROW = new Set(["hedge", "stoneblock", "crate", "starblock", "trestle"]), FEET = new Set(["doorgold", "exitdoor", "lockdoor", "chest", "keep", "column", "cage", "bridge"]);
+type Box = { rot?: number; alpha?: number; /** one thing that moves as one: never a row of two */ one?: boolean; /** 0..1: turned away (a spinning coin) */ thin?: number };
+function shaped(g: G, name: string, im: HTMLImageElement, W: number, H: number, o: Box): void {
+  const iw = im.naturalWidth, ih = im.naturalHeight, r = (W * ih) / (H * iw), bar = BAR[name], cut = (sx: number, sy: number, sw: number, sh: number, x: number, y: number, w: number, h: number) => g.drawImage(im, sx, sy, sw, sh, x, y, w, h);
+  if (r > 0.94 && r < 1.07 && !o.thin) return cut(0, 0, iw, ih, -W / 2, -H / 2, W, H);
+  if (r > 1.9 && name.startsWith("brick")) { // a long wall stone is two bricks side by side
+    for (const j of [-1, 1]) { g.save(); g.translate((j * W) / 4, 0); shaped(g, name, im, W / 2, H, o); g.restore(); } return;
+  }
+  if (bar && r > 1) {
+    const k = H / ih, L = bar[0] * iw, R = bar[1] * iw, m = iw - L - R, M = W - (L + R) * k, n = bar[2] ? Math.max(1, Math.round(M / (m * k))) : 1;
+    for (let i = 0; i < n; i++) {
+      const w = M / n, x = -W / 2 + L * k + i * w;
+      if (i & 1) { g.save(); g.translate(x + w, 0); g.scale(-1, 1); cut(L, 0, m, ih, -0.5, -H / 2, w + 1, H); g.restore(); } else cut(L, 0, m, ih, x - 0.5, -H / 2, w + 1, H);
+    }
+    cut(0, 0, L, ih, -W / 2, -H / 2, L * k, H); cut(iw - R, 0, R, ih, W / 2 - R * k, -H / 2, R * k, H); return;
+  }
+  if (bar && iw < ih * 1.6) { // a block in a tall box: its head and its foot keep their shape
+    const k = W / iw, T = 0.4 * ih, m = ih - 2 * T;
+    cut(0, T, iw, m, -W / 2, -H / 2 + T * k - 0.5, W, H - 2 * T * k + 1); cut(0, 0, iw, T, -W / 2, -H / 2, W, T * k); cut(0, ih - T, iw, T, -W / 2, H / 2 - T * k, W, T * k); return;
+  }
+  if (bar) return cut(0, 0, iw, ih, -W / 2, -H / 2, W, (W * ih) / iw); // a long thing in a tall box: thinner, its top stays where the feet stand
+  if (name === "ladder") {
+    if (r > 1) return cut(0, (ih - ih / r) / 2, iw, ih / r, -W / 2, -H / 2, W, H);
+    for (let y = -H / 2, h = (W * ih) / iw; y < H / 2 - 0.5; y += h) { const v = Math.min(h, H / 2 - y); cut(0, 0, iw, (ih * v) / h, -W / 2, y, W, v + 0.5); } return;
+  }
+  if (ROW.has(name) && !o.one) {
+    const w = r > 1 ? (H * iw) / ih : W, h = r > 1 ? H : (W * ih) / iw, n = Math.max(2, Math.ceil((r > 1 ? r : 1 / r) - 0.12));
+    for (let i = 0; i < n; i++) cut(0, 0, iw, ih, -W / 2 + ((W - w) * i) / (n - 1), -H / 2 + ((H - h) * i) / (n - 1), w, h); return;
+  }
+  const k = r > 1 ? (H / ih) * Math.min(1.12, r) : (W / iw) * Math.min(1.08, 1 / r), w = iw * k * (o.thin ?? 1), h = ih * k;
+  cut(0, 0, iw, ih, -w / 2, FEET.has(name) ? H / 2 - h : -h / 2, w, h);
 }
-/** A thing that lies along the board (car, log): exactly `w` long because the game counts with that length, and as high as its shape asks for, at most `h`. */
-export const along = (g: G, name: string, x: number, y: number, w: number, h: number, flip = false): boolean => {
-  const a = (artJson as unknown as Record<string, [number, number]>)[name]; if (!a) return false;
-  const H = Math.min(h, ((w * a[1]) / a[0]) * Math.max(0.6, squeeze(g)));
-  g.save(); g.translate(x, y); if (flip) g.scale(-1, 1); const ok = fill(g, name, -w / 2, -H / 2, w, H); g.restore(); return ok;
-};
+/** Goes to (cx, cy) and into a frame where width and height count the same on the glass, also when the game has turned the board (a flipper). Returns how many of those units one unit of the board's width is. */
+function level(g: G, cx: number, cy: number): number {
+  const m = g.getTransform(), X = m.a * cx + m.c * cy + m.e, Y = m.b * cx + m.d * cy + m.f, wide = Math.hypot(m.a, m.b), sx = g.canvas.width / (stage.r - stage.l), sy = g.canvas.height / (stage.b - stage.t);
+  const turned = Math.abs(m.b) + Math.abs(m.c) > 0.002 * wide, k = turned ? sy * Math.hypot(m.a / sx, m.b / sy) : Math.hypot(m.c, m.d), f = m.a * m.d - m.b * m.c < 0 ? -1 : 1, co = (m.a / wide) * k, si = (m.b / wide) * k;
+  g.setTransform(co, si, -si * f, co * f, X, Y); return wide / k;
+}
+/** A thing that belongs exactly to this box of the board (a tile, a wall stone, a platform): never stretched, see above. */
+export function fill(g: G, name: string, x: number, y: number, w: number, h: number, o: Box = {}): boolean {
+  return boxed(g, name, x + w / 2, y + h / 2, w, h, o, true);
+}
+export const stones = fill;
+/** The same with the box in true units around its middle: `W` and `H` are both measured like heights. */
+export function boxed(g: G, name: string, cx: number, cy: number, W: number, H: number, o: Box = {}, board = false): boolean {
+  const im = name in artJson ? artPic(`art/${name}`) : null; if (!im) return false;
+  g.save(); const q = level(g, cx, cy); if (o.rot) g.rotate(o.rot); if (o.alpha != null) g.globalAlpha *= o.alpha;
+  shaped(g, name, im, board ? W * q : W, H, o); g.restore(); return true;
+}
+/** A thing that lies along the board (car, log): exactly `w` long because the game counts with that length. A log grows in its middle; of cars and turtles there are as many, one behind the other, as fit in their true shape. */
+export function along(g: G, name: string, x: number, y: number, w: number, h: number, flip = false): boolean {
+  const a = (artJson as unknown as Record<string, [number, number]>)[name], im = a ? artPic(`art/${name}`) : null; if (!a || !im) return false;
+  const W = w * squeeze(g), one = (h * a[0]) / a[1], n = BAR[name] ? 1 : Math.max(1, Math.round(W / one / 1.12)), H = BAR[name] ? Math.min(h, (W * a[1]) / a[0]) : Math.min(h * 1.3, ((W / n) * a[1]) / a[0]);
+  g.save(); g.translate(x, y); g.scale((flip ? -1 : 1) / squeeze(g), 1);
+  if (BAR[name]) shaped(g, name, im, W, H, {}); else for (let i = 0; i < n; i++) { const L = (H * a[0]) / a[1]; g.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight, -W / 2 + ((i + 0.5) * W) / n - L / 2, -H / 2, L, H); }
+  g.restore(); return true;
+}
 /** Somebody of the cast, or a boss in one of his poses ("goliat-4"), feet at (x, y); `tall` = height in units of the pose sheet's first picture. */
 export function who(g: G, name: string, x: number, y: number, tall: number, t: number, o: Mood = {}): boolean {
-  actor(g, x);
+  actor(g, x, y);
   const ok = drawCast(g, name, x, y, 1, t, { ...o, tall });
   g.restore();
   return ok;
 }
 /** How much narrower than high a unit is on this glass. */
-const squeeze = (g: G): number => { const m = g.getTransform(); return Math.hypot(m.a, m.b) / Math.max(1e-4, Math.hypot(m.c, m.d)); };
+export const squeeze = (g: G): number => { const m = g.getTransform(); return Math.hypot(m.a, m.b) / Math.max(1e-4, Math.hypot(m.c, m.d)); };
 export const light = (g: G, mood: number, strength = 1): void => {
   if (!LIGHT[mood]) return;
   g.save(); g.globalCompositeOperation = "multiply"; g.globalAlpha = strength; g.fillStyle = LIGHT[mood]; g.fillRect(stage.l - 30, stage.t - 30, stage.r - stage.l + 60, stage.b - stage.t + 60); g.restore();
@@ -91,7 +141,7 @@ export function post(g: G, name: string, x: number, y: number, w: number, h: num
 }
 /** A prisoner: the cage, then the person in it, then a few bars in front, so that the face is seen. */
 export function caged(g: G, x: number, y: number, w: number, h: number, person: () => void): boolean {
-  const ok = fill(g, "cage", x, y, w, h); person();
-  for (let i = 0; i < 5; i++) { const u = x + w * (0.12 + i * 0.19); g.fillStyle = "#1d2230"; g.fillRect(u - 3, y + h * 0.16, 6, h * 0.7); g.fillStyle = "#8b95ab"; g.fillRect(u - 1.5, y + h * 0.16, 1.5, h * 0.7); }
+  const ok = fill(g, "cage", x, y, w, h), a = (artJson as unknown as Record<string, [number, number]>).cage, W = Math.min(w, ((h * 1.12 * a[0]) / a[1]) / squeeze(g)), X = x + (w - W) / 2; person();
+  for (let i = 0; i < 5; i++) { const u = X + W * (0.12 + i * 0.19), b = W / 45; g.fillStyle = "#1d2230"; g.fillRect(u - b, y + h * 0.16, b * 2, h * 0.7); g.fillStyle = "#8b95ab"; g.fillRect(u - b / 2, y + h * 0.16, b / 2, h * 0.7); }
   return ok;
 }

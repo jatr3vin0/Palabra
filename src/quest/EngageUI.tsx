@@ -1,3 +1,4 @@
+/** @jsxImportSource ~/quest/paint */
 /**
  * Screens of the engagement layer (docs/DESIGN-ENGAGEMENT.md): card/chest reveals (cue first, then the reveal), the exit hook,
  * the word album, the weekly league, visitors, the golden-hour ribbon, and the PIN-gated parent panel.
@@ -48,7 +49,7 @@ export function useToasts(): Toast[] {
 }
 export function Toasts({ items }: { items: Toast[] }) {
   return (
-    <div className="pointer-events-none absolute left-1/2 top-[6px] z-20 origin-top -translate-x-1/2 scale-[.72]">{/* over the progress bar: the old spot (bottom left) covered answers and thumb buttons */}
+    <div className="pal-toast pointer-events-none absolute left-1/2 top-[6px] z-20 origin-top -translate-x-1/2 scale-[.72]">{/* over the progress bar: the old spot (bottom left) covered answers and thumb buttons */}
       {items.slice(-1).map((t) => <ToastCard key={t.id} t={t} />)}
     </div>
   );
