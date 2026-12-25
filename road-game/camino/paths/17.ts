@@ -12,7 +12,7 @@ dinero|Recupera el dinero perdido con el imán y llévalo al puesto.|La brújula
 ese|Ese árbol alto marca la cuerda. Trepa y entra en el hueco de piedra.|El brote es bajo.|8:1.6:pine 8:-1.6:sapling:miss 15:1:chain:jump:wind 23:2:arch
 te levantas|Te levantas temprano. Pisa el sol y sube los escalones hasta la bandera.|La luna marca la noche.|8:-1.6:sunrise:press 8:1.6:moon:miss 15:0:steps:jump:step 23:1.5:flag
 abrigo|Recoge el abrigo rojo y atraviesa el viento frío.|La camisa es demasiado fina.|8:1.5:coat:press:aura 8:-1.5:shirt:miss 19:0:gust:shield
-me lavo|Me lavo las manos con agua. Llena el cubo y llévalo al lavabo.|No uses el aceite.|8:-1.5:fountain:press:jug 8:1.5:oil:miss 16:0:bridge:dip 24:1.5:bath:deliver
+me lavo|Me lavo las manos con agua. Llena la cubeta y llévala al lavabo.|No uses el aceite.|8:-1.5:fountain:press:jug 8:1.5:oil:miss 16:0:bridge:dip 24:1.5:bath:deliver
 me despierto|Me despierto cuando suena la campana. Hazla sonar con la cabeza.|El reloj aún no suena.|9:1.6:bell:jump:ring:1.5 9:-1.5:clock:miss 18:0:bed:press
 después|Descansa después de pasar la roca y espera el atardecer.|Descansa a la sombra del pino.|7:-1.4:rock:jump 15:0:pine:press:rest 24:1.5:sunset
 cena|Come la sopa de la cena y rompe las cajas para abrir el paso.|La jarra tiene agua.|8:1.5:soup:press:strong 8:-1.5:jug:miss 15:0:crate:smash 21:-1:stack:smash

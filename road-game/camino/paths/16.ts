@@ -5,7 +5,7 @@ Los refugios|158
 19:0:shard 29:0:fall:7 90:0:fall:8 116:4:fall:10
 escribir|Para escribir una carta busca tinta y papel. Pásasela a la paloma.|No puedes escribir con el agua.|6:3:ink:take 11:3:water:wrong 16:3:paper:take 24:3:dove:bird
 precio|El precio del viaje es de cinco monedas. Atráelas con el imán.|Usa el imán bajo las monedas.|32:0:magnet:take 41:0:coin:harvest
-barato|Elige el viaje barato de dos monedas y salta las dos barreras.|El billete de diez cuesta más.|47:0:#2:pay:2 52:0:#10:wrong 56:0:wagon:railRun:91
+barato|Elige el viaje barato de dos monedas y salta las dos barreras.|El boleto de diez cuesta más.|47:0:#2:pay:2 52:0:#10:wrong 56:0:wagon:railRun:91
 subir|Extiende la escalera para subir a la bandera verde.|La cuerda corta no llega.|94:0:steps:climb:4 103:4:flag:land 120:4:greenTile:land
 tela|Toma la tela y lánzala al carro desde la franja dorada.|Las tablas son de madera.|134:3:linen:take 139:3:boards:wrong 146:3:wagon:toss:152
 

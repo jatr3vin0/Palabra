@@ -154,7 +154,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    case 'blueDye':s.carry='blueDye';break;case 'aid':s.guardian=true;break;case 'ring':s.quiet=3;send('gem');break;
    case 'stone':case 'squareKey':case 'book':case 'medicine':case 'bigKey':case 'paper':case 'crest':case 'carrot':case 'ball':s.carry=b.after;break;case 'pad':s.v=7;send('jump');collect(3);break;case 'tiny':s.tiny=true;break;
    case 'race':s.racing=s.mine?s.x>=.68:s.x>1;if(s.mine)flash(s.racing?'Carrera · 23 s':'Paseo sin reloj');s.elapsed=0;break;
-   case 'finish':if(s.racing){if(s.elapsed<23){collect(15);flash('¡Primero! +15')}else flash('Regreso al ascensor');s.racing=false}break;
+   case 'finish':if(s.racing){if(s.elapsed<23){collect(15);flash('¡Primero! +15')}else flash('Regreso al elevador');s.racing=false}break;
    case 'hoist':s.hoist=3;break;
    case 'shove':s.pushing=true;break;case 'lift':s.v=5;break;
    case 'coins':collect(3);break;

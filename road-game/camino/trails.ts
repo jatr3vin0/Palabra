@@ -9,7 +9,7 @@ export const trails=[
  'Un grano de polvo|shrink statue rock cart slide warp',
  'El cielo de los gemelos|double vine tail spell life stomp',
  'Escoria en la fundición|brick rock giant bomb cart roll',
- 'La piscina de las letras|glide swim spell drain ice pipe',
+ 'La alberca de las letras|glide swim spell drain ice pipe',
  'El yunque de plata|chest forge block lever stamp lift',
  'El correo aéreo|race horse pole hook tail life',
  'La cumbre del perdón|slide charge wall bean spring exit',

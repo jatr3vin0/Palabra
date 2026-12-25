@@ -20,7 +20,7 @@ esperar|Hay que esperar a que se ponga el sol. Frena junto al reloj.|Elige el re
 el enojo|El enojo de la bestia la hace correr. Escapa y salta las cajas.|Salta al ver el cargamento.|8:1.6:dragon:touch:pursuit 15:0:stack:jump 23:-1.6:lamp:press:free
 fácil|La ruta fácil usa la rampa. Salta en el resorte para volar sobre el agua.|El tronco no da impulso.|8:-1.6:spring:jump:bounce 8:1.6:log:miss 17:0:pool 24:1.6:flag:touch:finish
 perdonar|Aprende a perdonar. Da pan a tus dos rivales al bajar del carro.|Elige el pan para los dos.|8:1.6:bread:press:bread 8:-1.6:gift:miss 15:0:guard:deliver 23:-1.6:neighbor:deliver
-creer|Vuelve a creer. Toma la luz y cruza las espinas hacia el ascensor.|La lámpara apagada no protege.|8:-1.6:lamp:press:aura 8:1.6:darkLamp:miss 15:0:thorn:shield 23:1.6:lift:press:hoist
+creer|Vuelve a creer. Toma la luz y cruza las espinas hacia el elevador.|La lámpara apagada no protege.|8:-1.6:lamp:press:aura 8:1.6:darkLamp:miss 15:0:thorn:shield 23:1.6:lift:press:hoist
 largo|Sigue el paso largo por las tres piedras del camino de salida.|Evita el tronco de la izquierda.|8:1.6:stone:jump 8:-1.6:log:miss 15:0:rock:jump 23:-1.6:stone:jump
 seguramente|Seguramente el minero espera noticias. Entrega la carta a la paloma blanca.|El cuervo regresa al túnel.|8:-1.6:mail:press:mail 19:1.6:dove:deliver 19:-1.6:crow:miss
 además|Además del farol busca una luciérnaga. Guíala hasta la lámpara de salida.|La abeja no da luz.|8:1.6:firefly:press:torch 8:-1.6:bee:miss 17:0:darkLamp:press:torch 24:-1.6:gate

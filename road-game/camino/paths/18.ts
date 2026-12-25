@@ -6,7 +6,7 @@ El balcón de compras|145
 compro|Compro un imán. Atrapa cinco monedas y sube al primer piso.|La bolsa vacía no atrae metal.|6:0:magnet:take 11:0:bag:wrong 12:0:coin:harvest 15:0:lift:cage:6
 ropa|Elige ropa de trabajo y cruza la ventana rota.|El vestido es delicado.|21:6:shirt:protect 16:3:dress:wrong 27:6:window:guard 34:6:chair:wait:.6
 cerrar|Recoge la llave cuadrada para cerrar la puerta alta.|La flecha abre otra puerta.|41:6:squareKey:take 47:6:arrowKey:wrong 54:6:lift:cage:9 62:9:lock:serve
-comprar|Baja para comprar el billete de tres monedas y viaja saltando barreras.|El billete de cinco es más caro.|68:0:#3:pay:3 73:0:#5:wrong 79:0:wagon:railRun:110
+comprar|Baja para comprar el boleto de tres monedas y viaja saltando barreras.|El boleto de cinco es más caro.|68:0:#3:pay:3 73:0:#5:wrong 79:0:wagon:railRun:110
 bajar|Para bajar al patio pasa de la roca alta a las piedras bajas.|Busca primero la piedra más alta.|120:4:rock:land 134:2:stone:land 142:0:flower:walk
 
 Las torres gemelas|119

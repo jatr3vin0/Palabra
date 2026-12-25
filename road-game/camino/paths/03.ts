@@ -25,7 +25,7 @@ sections:[
  props:[[28,2.2,'chain',9.5],[36,2.2,'lift',9.5],[15,0,'chest']],
  words:[
  ['miel','Come miel y rompe tres cajas de un salto.','El aceite no te da fuerza.',[[5,0,'honey','power'],[8,0,'oil','wrong'],[12,0,'crate','smash'],[19,0,'crate','smash'],[24,0,'crate','smash']]],
- ['plato','Sube en el ascensor o por la cadena. Llena el plato y lánzalo desde la raya hasta el carro.','Prueba otra vez desde la raya dorada.',[[33,9.5,'plate','take'],[24,9.5,'soup','dish'],[12,9.5,'wagon','toss',18]]],
+ ['plato','Sube en el elevador o por la cadena. Llena el plato y lánzalo desde la raya hasta el carro.','Prueba otra vez desde la raya dorada.',[[33,9.5,'plate','take'],[24,9.5,'soup','dish'],[12,9.5,'wagon','toss',18]]],
  ['maíz','Planta maíz y rebota en los tres brotes.','El trigo no produce mazorcas.',[[4,11.6,'corn','plant'],[8,11.6,'wheat','wrong'],[11,13.7,'sprout','bounce'],[18,16.6,'sprout','bounce'],[25,19.4,'sprout','bounce'],[34,22.1,'corn','land']]],
  ['roca','Empuja la roca a la izquierda hasta la placa.','La piedra debe quedar sobre la placa.',[[31,24.3,'rock','push',10]]],
  ['desierto','Atraviesa el desierto de arena por los tres oasis.','El cactus pincha. Busca las palmeras.',[[5,26.4,'sand','use'],[8,26.4,'cactus','wrong'],[16,28.5,'palm','land'],[26,30.6,'palm','land'],[36,32.7,'palm','land']]]]},

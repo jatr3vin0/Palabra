@@ -120,6 +120,7 @@ function build(){
   }
  }
  function pilgrim(x,y,z,t,wet,s){
+  const n=globalThis.__people;if(n)n.flat=(n.flat||0)+1
   const jump=s.y>.1,step=(wet&&!s.walk)||jump||s.rafting||s.walk&&!s.back&&!s.vx?0:Math.sin(t*14),crouch=s.slide>0?.58:1
   const cloth=wet?0xfff4d3:0x986045,skin=0xdc824d,spin=s.spin>0?s.spin*12:0
   const part=(type,col,a,b,d,sx,sy,sz,rx=0,rz=0)=>mesh(type,col,x+a*Math.cos(spin)+d*Math.sin(spin),y+crouch*b,z+d*Math.cos(spin)-a*Math.sin(spin),sx,sy*crouch,sz,rx,spin,rz)

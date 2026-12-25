@@ -166,7 +166,7 @@ export const stages=[
 export const journeyGuide=[
  [
   "rojo",
-  "La huida por los tejados",
+  "La huida por los techos",
   "Gira, salta sobre el caparazón y abre el pozo con una caída fuerte."
  ],
  [
@@ -192,7 +192,7 @@ export const journeyGuide=[
  [
   "la celda",
   "Las seis salas",
-  "Activa el ascensor, rescata al músico y atrapa las cartas."
+  "Activa el elevador, rescata al músico y atrapa las cartas."
  ],
  [
   "la vela",
@@ -291,7 +291,7 @@ export const journeyGuide=[
  ],
  [
   "curar",
-  "El tejado del vecino",
+  "El techo del vecino",
   "Lleva la medicina en silencio y cruza el tendedero."
  ],
  [

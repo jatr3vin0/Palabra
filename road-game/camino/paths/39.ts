@@ -4,7 +4,7 @@ El pozo de marfil|87
 3:58:3 20:82:6 20:84:9 9:61:12 6:48:15
 38:0:lift:3 38:3:lift:6 38:6:lift:9 66:6:window 69:6:shard 12:12:window
 el dilema|Resuelve el dilema del correo. Entrega la carta sellada a la paloma de la galería.|No elijas la hoja en blanco.|10:3:sealed:take 17:3:paper:wrong 26:3:dove:bird
-dar fruto|Para dar fruto planta la semilla junto al ascensor. Rebota sobre la flor hasta el manzano.|Siembra en la tierra del balcón.|35:3:seed:take 42:3:soil:plant 51:6:flower:bounce 64:6:apple:take
+dar fruto|Para dar fruto planta la semilla junto al elevador. Rebota sobre la flor hasta el manzano.|Siembra en la tierra del balcón.|35:3:seed:take 42:3:soil:plant 51:6:flower:bounce 64:6:apple:take
 el júbilo|Comparte el júbilo de la llegada. Haz sonar las dos campanas de marfil.|Salta debajo de cada una.|77:9:bell:bump 57:9:bell:bump
 la parábola|Guía la luz al farol alto para leer la parábola del sembrador.|La luciérnaga ilumina el libro.|45:9:firefly:take 33:12:lamp:light 23:12:book:wait:1.2
 discernir|Hay que discernir el mensaje real del reflejo. Recoge el papel y séllalo en la torre.|El espejo solo es una copia.|17:12:paper:take 11:12:mirror:wrong 32:15:stamp:stamp 44:15:slot:serve
@@ -12,7 +12,7 @@ discernir|Hay que discernir el mensaje real del reflejo. Recoge el papel y séll
 La galería de la espera|155
 4:38:3 36:83:6 62:88:9 80:107:6 111:151:3
 23:0:chest 38:3:cage:6 66:6:cage:9 75:9:shard 120:0:mana
-la insensatez|Escapa de la insensatez de correr sin mirar. Salta la carga y detente ante el ascensor.|Cruza por encima de los sacos.|9:0:lion:chase 23:3:sack:land 35:3:chair:land
+la insensatez|Escapa de la insensatez de correr sin mirar. Salta la carga y detente ante el elevador.|Cruza por encima de los sacos.|9:0:lion:chase 23:3:sack:land 35:3:chair:land
 la templanza|Practica la templanza. Sube en la primera cabina y espera a la sombra hasta el ocaso.|Usa Acción cuando baje la cabina.|38:3:lift:cage:6 53:6:pine:wait:2 63:6:sunset:walk
 el sacrificio|Sube en la segunda cabina. Haz el sacrificio de volver por los viajeros y libera ambos globos.|Activa las dos señales de rescate.|66:6:lift:cage:9 83:9:star:rescue 98:6:star:rescue
 sin querer|Sin querer se cerró la galería. Lanza el saco contra la barrera antes de llegar al muro.|Deja espacio para lanzar el saco.|112:3:sack:take 127:3:cracked:throw

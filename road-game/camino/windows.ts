@@ -6,7 +6,7 @@ const windows=[
  {x:5.35,room:1,landing:2.2,word:'segundo'},
  {x:7.33,room:5,landing:5.7,word:'tercero'}
 ]
-const floorNames=['Patio','Segundo','Tercero','Tejado','Primero','Tercero · balcón']
+const floorNames=['Patio','Segundo','Tercero','Techo','Primero','Tercero · balcón']
 
 export function windowsAct(...args:Parameters<typeof scene>){
  const g=scene(...args),{s,near,hit,main,win,note,gain,say,next,emit}=g
@@ -166,7 +166,7 @@ export function windowsAct(...args:Parameters<typeof scene>){
    if(lined&&near(9.26,.32)&&s.action&&!s.art){
     if(health<1)note('Falta medicina · Vuelve por el balcón')
     else if(!roofKey)note('Cerrado · Llave del tercero')
-    else{roofKey=false;transfer(3,1.63);note('Sin regreso · Tejado abierto');return}
+    else{roofKey=false;transfer(3,1.63);note('Sin regreso · Techo abierto');return}
    }
    if(s.action&&!s.art&&health<1&&near(1.34,.4)&&lined){transfer(5,6.94);lined=false}
   }else{
@@ -182,7 +182,7 @@ export function windowsAct(...args:Parameters<typeof scene>){
     knock(3.31,'Hueco · Salta desde la marca')
     s.x=3.31
    }
-   if(s.action&&near(1.27,.37))note('Sin regreso · El tejado está cerrado atrás')
+   if(s.action&&near(1.27,.37))note('Sin regreso · El techo está cerrado atrás')
    if(s.x>9.05&&s.axis>0){if(clean)main.shield++;if(lined)main.hints++;win()}
   }
  }

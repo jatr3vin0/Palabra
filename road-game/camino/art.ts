@@ -99,6 +99,7 @@ export function ink(c:CanvasRenderingContext2D){
  function arch(x:number,y:number,w:number,h:number,f:string){box(x-w/2,y-h,w,h,f,[w/2,w/2,0,0] as any)}
  function person(kind:string,t:number){
  const walk=kind==='boy',a=walk?Math.sin(t*16)*9:0;
+ if(walk){const n=(globalThis as any).__people;if(n)n.flat=(n.flat||0)+1} // the old figure: scripts/inspect/avatars.cjs lists every road that still shows him
  for(const d of [-1,1]){
  line('#633e37',11,d*9,-33,d*9,-8+d*a*.48);oval(d*9,-6+d*a*.48,7,5,pale);
  line('#b8704a',8,d*16,-56,d*24,-40+d*a);oval(d*24,-40+d*a,5,6,'#e19e68')
@@ -144,7 +145,7 @@ export function ink(c:CanvasRenderingContext2D){
  let depth=0
  /** A thing of the world (a signpost, a star with +1): what is written on it may scroll past the bar, unlike a message. */
  let thing=0
- function draw(k:string,t=0){thing++;try{shape_(k,t)}finally{thing--}}
+ function draw(k:string,t=0){const n=(globalThis as any).__people;if(n&&!thing){const l=n.things||={};l[k]=(l[k]||0)+1} /* scripts/inspect/paths.cjs: the list of everything a road shows, for repainting it */thing++;try{shape_(k,t)}finally{thing--}}
  function shape_(k:string,t=0){
   if((k==='runner'||k==='boy')&&avatar.paint?.(c,t))return
   if(!depth&&world('model',c,k,t))return

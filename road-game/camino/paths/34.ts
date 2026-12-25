@@ -16,7 +16,7 @@ el juez|El juez sostiene la palanca. Corre hasta el botón con la balanza.|Busca
 edificio|Entra en el edificio de ladrillo y activa la estrella de salida.|El techo de madera es falso.|8:-1.6:brick 8:1.6:boards:miss 15:0:door:door 23:1.6:star:jump:coins
 defender|Para defender a tu compañero toma la luz y cruza las espinas hasta él.|Elige el farol encendido.|8:1.6:lamp:press:aura 8:-1.6:darkLamp:miss 16:0:thorn:shield 23:-1.6:child
 trabajar|Ponte a trabajar en el puente. Empuja la piedra central al interruptor.|Sigue el centro hasta la placa.|8:0:rock:press:shove 20:0:pad:pushEnd
-el consuelo|Lleva el consuelo de la manta al enfermo que espera en la clínica.|Sube el peldaño junto a la señal.|8:-1.6:linen:press:linen 8:1.6:paper:miss 16:0:stairs:jump 23:1.6:hospital:deliver
+el consuelo|Lleva el consuelo de la cobija al enfermo que espera en la clínica.|Sube el peldaño junto a la señal.|8:-1.6:linen:press:linen 8:1.6:paper:miss 16:0:stairs:jump 23:1.6:hospital:deliver
 reconciliar|Para reconciliar a los viajeros cura primero al herido. Evita el espejo.|Sigue el dibujo del vendaje.|8:1.6:bandage:press:bandage 8:-1.6:mirror:miss 19:-1.6:injured:heal
 la angustia|Deja atrás la angustia. Huye del gigante y salta la carga del puente.|No te detengas junto al saco.|8:-1.6:maul:touch:pursuit 15:0:sack:jump 23:1.6:flag:touch:free
 no obstante|El mapa está roto. No obstante queda una nota. Recógela y séllala.|Escoge la hoja sin romper.|8:1.6:paper:press:paper 8:-1.6:map:miss 16:0:stamp:press 23:-1.6:castle:deliver

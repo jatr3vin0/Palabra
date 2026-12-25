@@ -13,7 +13,7 @@ Las madrigueras|134
 4:27:3 31:44:3.8 48:68:2 72:90:4 94:110:2.3 116:131:3.7
 14:0:burrow:47 47:0:burrow:14 43:0:shard 64:0:pendulum 89:0:pendulum 123:3.7:pendulum
 dentro|Hazte pequeño y entra dentro de la madriguera. Busca la nuez en el túnel.|La manzana te haría grande. Usa la semilla.|7:0:seed:tiny 10:3:apple:wrong 14:0:burrow:warp:47 41:0:acorn:take
-junto a|Vuelve por el túnel y deja la cesta junto a la silla. Lleva la manta a la otra entrada.|Sal por el otro extremo y busca el banco.|47:0:burrow:warp:14 21:3:basket:take 35:3.8:chair:serve 7:0:linen:take 45:0:door:serve
+junto a|Vuelve por el túnel y deja la cesta junto a la silla. Lleva la cobija a la otra entrada.|Sal por el otro extremo y busca el banco.|47:0:burrow:warp:14 21:3:basket:take 35:3.8:chair:serve 7:0:linen:take 45:0:door:serve
 hacer|Para hacer un nido lleva dos ramas al pájaro.|La piedra pesa demasiado.|49:2:branch:take 55:2:rock:wrong 62:2:branch 75:4:nest:serve
 ahora|Toca ahora el reloj cuando se encienda y cruza sin que te vean.|Espera el destello dorado.|85:4:clock:clock 97:2.3:mask:vanish 110:2.3:guard:sneak
 toca|Toca la campana al salir del túnel y alcanza la nota.|El tambor da otra señal.|115:0:drum:wrong 124:0:bell:bounce 132:0:note:land

@@ -16,7 +16,7 @@ la solución|La solución está en la carta. Dásela al pájaro de la primera re
 el vecino|El vecino te espera en el refugio. Imita sus saltos y cierra la ventana.|Aterriza junto al vecino para repetir.|46:6:neighbor:echo 33:9:window:shutter
 la semilla|Planta la semilla junto al refugio y rebota en el brote hasta el escalón seco.|No plantes la piedra.|19:9:seed:take 13:9:rock:wrong 10:12:soil:plant 27:12:flower:bounce 34:15:flag:land
 resistir|Para resistir el frío busca el abrigo de lana y pasa la ráfaga.|La camisa no basta.|44:15:coat:protect 51:15:shirt:wrong 59:18:gust:guard
-la responsabilidad|Tienes la responsabilidad de entregar la manta. Lánzala al carro desde la marca dorada.|Colócate a la derecha del carro.|42:21:linen:take 17:21:wagon:toss:23
+la responsabilidad|Tienes la responsabilidad de entregar la cobija. Lánzala al carro desde la marca dorada.|Colócate a la derecha del carro.|42:21:linen:take 17:21:wagon:toss:23
 
 La canal nevada|123
 3:61:3 39:94:6 62:118:9 69:121:12 27:99:15 6:68:18

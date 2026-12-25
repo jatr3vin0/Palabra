@@ -15,17 +15,13 @@ export function outfitMenu(id:number){
 export type Pose={view:'side'|'act'|'rear'|'front',f:number,wave?:number}
 /** The app's own painted hero (all six armor pieces, boy or girl): when it is there it draws every road's hero. False = still loading. */
 export const dress:{paint:null|((c:CanvasRenderingContext2D,p:Pose,t:number)=>boolean)}={paint:null}
-/** Paints it. While the picture is still on its way nothing is drawn: a hero who changes his face is worse than one who appears. After 4 s the drawn hero steps in. */
-let waiting=0
+/** Paints it. While the picture is still on its way nothing is drawn: a hero who changes his face is worse than one who appears. The old drawn figure never steps in (it did after 4 s on a slow phone, and stayed for the whole road). */
 /** Only what is really there: false when the drawing is not loaded (the caller then paints him as he was). */
 const drawn=(c:CanvasRenderingContext2D,p:Pose,t:number)=>{if(!dress.paint)return false;c.save();c.scale(SIZE,SIZE);const ok=dress.paint(c,p,t);c.restore();return ok}
 function paint(c:CanvasRenderingContext2D,p:Pose,t:number){
  if(!dress.paint)return false
  c.save();c.scale(SIZE,SIZE);const ok=dress.paint(c,p,t);c.restore()
- if(ok){waiting=0;return true}
- const now=Date.now();waiting||=now
- if(now-waiting<4000)return true
- dress.paint=null;return false
+ return ok||true
 }
 /**
  * A SPIN IS A REAL TURN. Before, the picture was squeezed flat and back ("like a piece of paper spinning"). Now four drawings follow each
@@ -125,7 +121,7 @@ function action(s:any):number|undefined{
  }
 }
 /** Called once when a road starts. */
-export function wear(p:typeof dress.paint){dress.paint=p;waiting=0;avatar.paint=p?(c,t)=>paint(c,{view:'side',f:RUNS.side[Math.floor(t*9.9)%6]},t):null}
+export function wear(p:typeof dress.paint){dress.paint=p;avatar.paint=p?(c,t)=>paint(c,{view:'side',f:RUNS.side[Math.floor(t*9.9)%6]},t):null}
 /** The two 3D roads: the hero stands in the scene, seen from behind. `k` = canvas pixels for one unit of the scene. */
 export function rearHero(c:CanvasRenderingContext2D,s:any,x:number,y:number,k:number,t:number,wet:boolean){
  if(!dress.paint)return false

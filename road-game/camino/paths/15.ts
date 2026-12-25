@@ -40,7 +40,7 @@ El banco del viajero|82
 3:33:3 26:72:7 46:79:11 8:55:15 5:79:19 14:27:23 29:37:23:7 39:46:23:7 48:55:23:7 57:79:23
 14:3:wheat 51:7:chain:11 28:15:chest 74:23:pine
 burro|Llama al burro con el silbato y rebota sobre su lomo hasta el heno.|No llames al caballo.|9:3:whistle 16:3:horse:wrong 23:3:donkey:bounce 32:7:wheat:land
-viaje|Paga el viaje con el billete y sube al ascensor de equipaje.|El mapa no sirve de billete.|45:7:card:take 38:7:map:wrong 53:7:lift:climb:11 69:11:bag:serve
+viaje|Paga el viaje con el boleto y sube al elevador de equipaje.|El mapa no sirve de boleto.|45:7:card:take 38:7:map:wrong 53:7:lift:climb:11 69:11:bag:serve
 ven|Grita «ven» al viajero, toca la campana y sube con él por la cuerda.|Espera al viajero bajo la campana.|51:15:neighbor:wait:.8 35:15:bell 24:15:chain:climb:19 11:19:wave
 cruza|Cruza el último tramo por las piedras y descansa en el banco del cenador.|Aterriza en cada piedra antes de seguir.|23:23:stone:land 33:23:rock:land 43:23:stone:land 51:23:rock:land 69:23:chair:wait:1.5
 `);

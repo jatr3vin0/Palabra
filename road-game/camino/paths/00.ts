@@ -3,9 +3,9 @@ const p=(z:number,x:number,art:string,move:Move='touch',after='',height=0):Beat=
 const no=(z:number,x:number,art:string)=>p(z,x,art,'miss');
 export const yard:Course={
  id:0,name:'El Campo del Evangelista',world:'La Huida',start:'La Ciudad de la Destrucción',
- sections:['El tendedero','Los tejados','El huerto','El pozo','La cerca'],
+ sections:['El tendedero','Los techos','El huerto','El pozo','La cerca'],
  words:[
- ['casa','Entra en la casa de la tejedora.','Ese es el castillo. Busca el tejado rojo.',[p(16,-1.55,'house','door','openHouse'),no(16,1.6,'castle')]],
+ ['casa','Entra en la casa de la tejedora.','Ese es el castillo. Busca el techo rojo.',[p(16,-1.55,'house','door','openHouse'),no(16,1.6,'castle')]],
  ['rojo','Tiñe la ropa de rojo. Cruza la tina y pasa bajo las sábanas.','El azul no sirve para la fiesta.',[p(11,1.65,'redDye','dip','paint'),no(11,-1.65,'blueDye'),p(17,0,'linen','wide','redLine'),p(22,-1,'linen','wide','redLine')]],
  ['hola','Di hola con la mano cuando veas a tu amiga.','¡No te duermas! Saluda a tu amiga.',[p(16,0,'woman','press','wave'),no(16,2,'bed')]],
  ['adiós','Di adiós al vecino. Baja la mano y sal por la derecha.','El vecino espera tu despedida. Desliza hacia abajo.',[p(10,-1,'neighbor','press','wave'),p(20,1.5,'gate','door','leave'),no(20,-1.5,'house')]],
