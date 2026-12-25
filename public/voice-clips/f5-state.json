@@ -173,7 +173,7 @@
 "narrator/f3afb3a6052fc26b9f708e2f7245e057c42b5651.mp3": {
 "text": "pie",
 "status": "f5",
-"score": 0.5,
+"score": 1.0,
 "tries": 1
 },
 "narrator/fe12e20f29da5ec4af6c3d4553058bbe002f745e.mp3": {
@@ -7924,7 +7924,7 @@
 "text": "Etapa 8: Campeón santo.",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 1
 },
 "narrator/9ac1e600029efafafb62a3cea21ffd477e352835.mp3": {
 "text": "Mundo 2-2 · El Desierto",
@@ -8487,7 +8487,7 @@
 "narrator/9d9c3ec2820eb9681b2df7dd7c1d008a1baea81c.mp3": {
 "text": "Casilla 3. Nueva aventura.",
 "status": "f5",
-"score": 0.98,
+"score": 1.0,
 "tries": 1
 },
 "narrator/9fffca2815d4a7d9f06d8668eab8baf051cbecb7.mp3": {
@@ -8841,8 +8841,8 @@
 "narrator/c5134227acc2076d104777f642238b330969b5a2.mp3": {
 "text": "Etapa 4: Defensor de bronce.",
 "status": "f5",
-"score": 1.0,
-"tries": 3
+"score": 0.95,
+"tries": 1
 },
 "narrator/d414e8937a18b4ff85c18438c11b64a5da016106.mp3": {
 "text": "Empuja cada caja a su dibujo",
@@ -8973,13 +8973,13 @@
 "narrator/43749aa06b438605b82562290483d805632ba7a2.mp3": {
 "text": "¡Muy bien! Ganaste 3 monedas.",
 "status": "f5",
-"score": 0.93,
+"score": 1.0,
 "tries": 1
 },
 "narrator/43d0523627d6c0356c9ee55646dc020da24ef7e6.mp3": {
 "text": "Casilla 3. Aventura guardada.",
 "status": "f5",
-"score": 0.98,
+"score": 1.0,
 "tries": 1
 },
 "narrator/504cd4bfbf51fd2ab1f0c8c2b4541fdda1161a76.mp3": {
@@ -9033,8 +9033,8 @@
 "narrator/804f37c7d469a75b297fd50336e84a215991b5d9.mp3": {
 "text": "¡Muy bien! Ganaste 7 monedas.",
 "status": "f5",
-"score": 0.93,
-"tries": 3
+"score": 1.0,
+"tries": 1
 },
 "narrator/8062e75b1de17bf2eb3ca234a3c00fe3fddcd51b.mp3": {
 "text": "La rutina del día y el cuerpo",
@@ -9489,8 +9489,8 @@
 "narrator/c41c240c849678d996c2de41501b0a18fa6f21c7.mp3": {
 "text": "¡Muy bien! Ganaste 10 monedas.",
 "status": "f5",
-"score": 0.93,
-"tries": 2
+"score": 1.0,
+"tries": 1
 },
 "narrator/c7a701f0b8296ca866aaa0978e94da0df0fb0253.mp3": {
 "text": "la ayuda. Ayuda me da la mano.",
@@ -9513,7 +9513,7 @@
 "narrator/d1d582594824e5cf0bdfbe3f8575ffcef6247461.mp3": {
 "text": "¡Muy bien! Ganaste 60 monedas.",
 "status": "f5",
-"score": 0.95,
+"score": 1.0,
 "tries": 1
 },
 "narrator/dbcdd63c4311923bef2e20c2da9231269c514635.mp3": {
@@ -9741,8 +9741,8 @@
 "narrator/8fa7ab2171ac95e22b9dd5ae01aa1b911f5ed414.mp3": {
 "text": "Etapa 2: Túnica blanca de la fe.",
 "status": "f5",
-"score": 0.92,
-"tries": 3
+"score": 1.0,
+"tries": 1
 },
 "narrator/958710caf2fc776bff0bd78b725ee3b2dc40653b.mp3": {
 "text": "Escudo de la Fe, de plata santa.",
@@ -12532,8 +12532,8 @@
 "narrator/9c163636ccc4744e5c24dcaa75cc8882e996e02d.mp3": {
 "text": "Bolsa de bombas. ¡Pulsa X para poner bombas. ¡Bum!",
 "status": "f5",
-"score": 0.98,
-"tries": 1
+"score": 0.97,
+"tries": 2
 },
 "narrator/b156b0714675244ef440dcec14fae0c7c07f9640.mp3": {
 "text": "¡Misión cumplida!. más15 gemas , puntos en Palabra",
@@ -12803,7 +12803,7 @@
 "villagerM/aaebc6e484f858030a01a54efdd7fb8af37988c8.mp3": {
 "text": "Casi: esta calle es el árbol. ¡Cruza por el ÁRBOL!",
 "status": "f5",
-"score": 0.92,
+"score": 1.0,
 "tries": 1
 },
 "villagerM/b57bc609c22c60577e5069ea41603db0654affc9.mp3": {
@@ -13661,7 +13661,7 @@
 "villagerF/5b2f416219bfa3f3984ffad0273969f83dd968a2.mp3": {
 "text": "¡Hola! Soy Mira. ¡Bienvenido al Almacén de la Palabra!",
 "status": "f5",
-"score": 0.95,
+"score": 1.0,
 "tries": 1
 },
 "villagerM/0a99ea1038d1982982489db7792a889d579e88c0.mp3": {
@@ -14166,7 +14166,7 @@
 "narrator/090de05295c4e5d2cbc599b954f20b8eba30c861.mp3": {
 "text": "Examen A0: 41 preguntas. Escucha, lee y elige. Sin ayudas.",
 "status": "f5",
-"score": 0.96,
+"score": 0.98,
 "tries": 1
 },
 "narrator/25edcf9b261048291e2065dee827023bfd6beeca.mp3": {
@@ -14358,8 +14358,8 @@
 "villagerF/908e709483ac31e509b77e418efe07a1d1900413.mp3": {
 "text": "Los ojos parpadean con flechas. Tienes arco. Guíñale un ojo.",
 "status": "f5",
-"score": 0.95,
-"tries": 1
+"score": 0.98,
+"tries": 2
 },
 "villagerF/a8ce811ba6f8b29b2c4b3b03e6203041ba4f2020.mp3": {
 "text": "Mira este libro. Es la Biblia. Aquí está la Palabra de Dios.",
@@ -14676,7 +14676,7 @@
 "narrator/1b524e7391f87c6e69df0af93933dbb7acac3598.mp3": {
 "text": "¡Un cofre del tesoro! Yelmo de la Salvación, de plata de la Palabra.",
 "status": "f5",
-"score": 0.98,
+"score": 1.0,
 "tries": 1
 },
 "narrator/530ac7637bd91f6c1ce4ba2369d8b76dfe438b5c.mp3": {
@@ -14718,8 +14718,8 @@
 "elder/d83a38d94643fdef53c6f777e6c8e4f3d5717e02.mp3": {
 "text": "¡Soy NUTWICK, Rey de las Ardillas! ¡Inclínate! O saluda. Saludar vale.",
 "status": "f5",
-"score": 0.93,
-"tries": 1
+"score": 1.0,
+"tries": 4
 },
 "narrator/1f9e8600b2de320a1e01e53d972225d5022be8c5.mp3": {
 "text": "¿Cómo se juega? Guía a la serpiente. Come solo la palabra que escuchas.",
@@ -14815,7 +14815,7 @@
 "text": "¿Cómo se juega? Examen A1: 50 preguntas. Escucha, lee y elige. Sin ayudas.",
 "status": "f5",
 "score": 0.97,
-"tries": 1
+"tries": 4
 },
 "narrator/87704d1a9909017c7c0ac2b2394d95560eeaa2d4.mp3": {
 "text": "¿Cómo se juega? Examen A0: 41 preguntas. Escucha, lee y elige. Sin ayudas.",
@@ -15006,8 +15006,8 @@
 "elder/a402e3fa229ead5a69c5010f93435b073440fdf4.mp3": {
 "text": "¡Un visitante! ¿AQUÍ arriba? La cueva del oeste es el Hueco del Glaciar, con roca rota.",
 "status": "f5",
-"score": 0.96,
-"tries": 1
+"score": 1.0,
+"tries": 3
 },
 "villagerM/82664be0f628b7467cc18d0a033e5a79ff2a28b1.mp3": {
 "text": "¿Vas al norte? El Hueco del Glaciar tiene una roca rota. ¡Qué suerte que llevas bombas!",
@@ -15030,14 +15030,14 @@
 "villagerM/8da62fa581fd3999808ef87aca25ca4bc26a7df3.mp3": {
 "text": "El paso de montaña está al norte. Hay hielo y hay lobos. Lleva corazones antes de subir.",
 "status": "f5",
-"score": 0.97,
-"tries": 1
+"score": 1.0,
+"tries": 3
 },
 "elder/68efa36656470b19e29e45704b74c6c272ec399d.mp3": {
 "text": "Toma estas gemas para el viaje. La Puerta Angosta te espera. Ve al oeste. ¡Ve, peregrino!",
 "status": "f5",
-"score": 0.93,
-"tries": 2
+"score": 0.96,
+"tries": 4
 },
 "narrator/81b674b1ab0e1a23acb87b70d6faa8cdf8152149.mp3": {
 "text": "¿Cómo se juega? Adivina la palabra letra por letra. Cinco errores y el peregrino se moja.",
@@ -15054,8 +15054,8 @@
 "narrator/f7c6cc3cffd186b4260156817613ccad0cd0132a.mp3": {
 "text": "Oeste: Puerta Angosta. Este: lago. Norte: Colina de la Dificultad. Sur: pantano y desierto.",
 "status": "f5",
-"score": 0.97,
-"tries": 1
+"score": 1.0,
+"tries": 4
 },
 "scripture/fca269f02de4b485d2ec011df33295bb5aa1c564.mp3": {
 "text": "Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.",
@@ -15199,8 +15199,8 @@
 "narrator/3dccc2a7a73c9843fdcf902f1d8be31dcaa16070.mp3": {
 "text": "Mi familia es grande. Mi padre es generoso y mi madre es paciente. Mi abuelo y mi abuela están en casa. Mi amigo es fiel y mis primos están aquí. Un corazón humilde es bueno. ¿Cómo es el padre?",
 "status": "f5",
-"score": 0.97,
-"tries": 1
+"score": 1.0,
+"tries": 6
 },
 "narrator/0d11e5f1fae53356d83bd61c79b6e4d588e75e5a.mp3": {
 "text": "En el mercado hay mucha gente. Prudencia vende ropa en su tienda. La camisa es blanca y la falda es azul. El vestido cuesta veinte monedas. El mercader trae tela nueva. ¿De qué color es la falda?",
@@ -15681,8 +15681,8 @@
 "narrator/bd119032debf4594cc87a63b8a015f5dbc3cc264.mp3": {
 "text": "Y Jehová respondió á Samuel: No mires á su parecer, ni á lo grande de su estatura, porque yo lo desecho; porque [Jehová mira] no lo que el hombre mira; pues que el hombre mira [lo que está] delante de sus ojos, mas Jehová mira el corazón.",
 "status": "f5",
-"score": 0.93,
-"tries": 2
+"score": 0.98,
+"tries": 11
 },
 "narrator/8039c2d0d9ce5c778762dd133ba6a12cd95debf8.mp3": {
 "text": "Entrad por la puerta estrecha: porque ancha es la puerta, y espacioso el camino que lleva á perdición, y muchos son los que entran por ella. Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.",
@@ -15711,14 +15711,14 @@
 "narrator/1225c090f5e7643689576a890ceab4d74a6c9dcb.mp3": {
 "text": "Y ACONTECIÓ en aquellos días que salió edicto de parte de Augusto César, que toda la tierra fuese empadronada. Este empadronamiento primero fué hecho siendo Cirenio gobernador de la Siria. E iban todos para ser empadronados, cada uno á su ciudad. Y subió José de Galilea, de la ciudad de Nazaret, á Judea, á la ciudad de David, que se llama Bethlehem, por cuanto era de la casa y familia de David; Para ser empadronado con María su mujer, desposada con él, la cual estaba en cinta. Y aconteció que estando ellos allí, se cumplieron los días en que ella había de parir. Y parió á su hijo primogénito, y le envolvió en pañales, y acostóle en un pesebre, porque no había lugar para ellos en el mesón.",
 "status": "f5",
-"score": 0.95,
-"tries": 8
+"score": 0.96,
+"tries": 18
 },
 "narrator/2b3507698087a397390cf60267f69b1008ca2089.mp3": {
 "text": "«Y ACONTECIÓ en aquellos días que salió edicto de parte de Augusto César, que toda la tierra fuese empadronada. Este empadronamiento primero fué hecho siendo Cirenio gobernador de la Siria. E iban todos para ser empadronados, cada uno á su ciudad. Y subió José de Galilea, de la ciudad de Nazaret, á Judea, á la ciudad de David, que se llama Bethlehem, por cuanto era de la casa y familia de David; Para ser empadronado con María su mujer, desposada con él, la cual estaba en cinta. Y aconteció que estando ellos allí, se cumplieron los días en que ella había de parir. Y parió á su hijo primogénito, y le envolvió en pañales, y acostóle en un pesebre, porque no había lugar para ellos en el mesón.»",
 "status": "f5",
-"score": 0.95,
-"tries": 10
+"score": 0.92,
+"tries": 19
 },
 "narrator/3414d1a865b3d27f1c46727e951dfa1a2e32aea3.mp3": {
 "text": "ya",
@@ -15838,7 +15838,7 @@
 "text": "eje",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 9
 },
 "narrator/4519b87434d11e759de492fec3c18e268e2de359.mp3": {
 "text": "dar",
@@ -50741,7 +50741,7 @@
 "narrator/55f6e2a16725d72cbf24bd77fe5096664c98f964.mp3": {
 "text": "Ella está orgullosa de sus alumnos.",
 "status": "f5",
-"score": 0.97,
+"score": 1.0,
 "tries": 1
 },
 "narrator/56260b7c81ae8607e0f94900a7cc8c9866021a5c.mp3": {
@@ -56426,8 +56426,8 @@
 "narrator/d5d5696df805127e25a4e4b9850d25c948229993.mp3": {
 "text": "Examen A2: 40 preguntas. Escucha, lee y elige. Sin ayudas.",
 "status": "f5",
-"score": 0.99,
-"tries": 3
+"score": 0.98,
+"tries": 1
 },
 "narrator/dabdb02be26a6927f6d7fa1d82bca49d8b920b8a.mp3": {
 "text": "Examen B1: 40 preguntas. Escucha, lee y elige. Sin ayudas.",
@@ -56504,20 +56504,20 @@
 "narrator/063f2ae01bfb84945ae78eab7d9c9218900d4aff.mp3": {
 "text": "¿Cómo se juega? Examen B2: 40 preguntas. Escucha, lee y elige. Sin ayudas.",
 "status": "f5",
-"score": 0.98,
-"tries": 2
+"score": 0.97,
+"tries": 4
 },
 "narrator/294780388e309b5be1e19d1ff64f18eaa11d3da0.mp3": {
 "text": "¿Cómo se juega? Examen B1: 40 preguntas. Escucha, lee y elige. Sin ayudas.",
 "status": "f5",
 "score": 0.97,
-"tries": 2
+"tries": 4
 },
 "narrator/9ab8bdeb8a3399884c11af814f3961be6f5ccce1.mp3": {
 "text": "¿Cómo se juega? Examen A2: 40 preguntas. Escucha, lee y elige. Sin ayudas.",
 "status": "f5",
-"score": 0.99,
-"tries": 1
+"score": 0.97,
+"tries": 4
 },
 "narrator/5fcfdafc07f349688f43c7ba832c162f0da2c1bd.mp3": {
 "text": "Elige la palabra correcta para recibir una pieza. Colócala y completa líneas.",
@@ -57267,7 +57267,7 @@
 "text": "Sin liga, el juego sigue completo. Sin notificaciones, nunca.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 7
 },
 "narrator/1c3352098db1adafea25f399d6d70fb7e710eabd.mp3": {
 "text": "Los peregrinos fantasma caminan contigo. Nunca hay nadie real.",
@@ -73359,6 +73359,12 @@
 "text": "El desfile de la feria. Toma la bolsa y lánzala al aro. La gente te empuja.",
 "status": "f5",
 "score": 0.99,
+"tries": 1
+},
+"narrator/4d5e9fabfbce7ed836892f001a331df27bf27463.mp3": {
+"text": "¡Muy bien! Ganaste 1 moneda.",
+"status": "f5",
+"score": 1.0,
 "tries": 1
 }
 }

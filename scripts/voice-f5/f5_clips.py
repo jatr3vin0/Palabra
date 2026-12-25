@@ -63,6 +63,7 @@ def es_num(m):  # Whisper writes "7"; the line says "siete"
 _BIG = {"100": "cien", "200": "doscientos", "400": "cuatrocientos", "800": "ochocientos", "10000": "diez mil"}
 def norm(s):
     s = re.sub(r"\b\d{1,3}(?:[.,]\d{3})+\b", lambda m: re.sub(r"[.,]", "", m.group(0)), s)   # "10.000" -> "10000"
+    s = re.sub(r"\b([ABCabc])([0-9])\b", lambda m: _LET[m.group(1).upper()] + " " + _U[int(m.group(2))], s)   # Whisper writes "B2"; the line says "be dos"
     s = re.sub(r"\d+", lambda m: _BIG.get(m.group(0)) or es_num(m), s)   # Whisper writes "400"; the line says "cuatrocientos"
     s = re.sub(r"^\s*la v\.?\s*$", "la uve", s, flags=re.I)   # the letter's name
     s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
@@ -74,8 +75,8 @@ def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A
     t = re.sub(r"(?<=\d)-(?=\d)", " ", t).replace("·", ".")
     t = re.sub(r"\b[A-ZÁÉÍÓÚÑÜ]{2,}\b", lambda m: m.group(0).lower(), t)
     return re.sub(r"\d+", es_num, t)
-PRON = {"entereza": "en te re za", "Apollyon": "Apolión", "hockey": "jóquey", "champú": "cham pú", "Iré": "I ré", "oeste": "o és te", "mánopo": "mano", "Rugido": "Rujido"}
-LONE_VARIANTS = {"ficha": ["ficha", "fi cha", "fichá", "ficha."], "harina": ["hariina", "ha rí na", "a ri na", "hariná", "harina"]}  # spellings tried in turn for lone words Whisper keeps mistaking for a neighbour  # spelling hints for F5 only (what Whisper must hear stays the original text)
+PRON = {"Yelmo": "Ielmo", "entereza": "en te re za", "Apollyon": "Apolión", "hockey": "jóquey", "champú": "cham pú", "Iré": "I ré", "oeste": "o és te", "mánopo": "mano", "Rugido": "Rujido"}
+LONE_VARIANTS = {"buey": ["buéi", "bu ey", "buey.", "buéy", "guey"], "ficha": ["ficha", "fi cha", "fichá", "ficha."], "harina": ["hariina", "ha rí na", "a ri na", "hariná", "harina"]}  # spellings tried in turn for lone words Whisper keeps mistaking for a neighbour  # spelling hints for F5 only (what Whisper must hear stays the original text)
 def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled with "y" (Latin-American yeísmo; F5 otherwise says "dy")
     t = speak(t)
     for k, v in PRON.items(): t = re.sub(r"\b" + k + r"\b", v, t)
