@@ -117,12 +117,14 @@ def missing_words(heard, text):
     return out
 _NUMW = {fold(x) for x in ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento doscientos trescientos cuatrocientos quinientos mil veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve").split()}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sounds import Ear, faults
+from sounds import Ear, faults, skipped
 ear = None if a.no_sounds else Ear(a.device)
 def check(mp3, text):
     sc, heard = check_words(mp3, text)
     if ear and sc >= 0.5:   # the right words can still have a wrong sound: Whisper writes "gira" for "djira"
-        bad = faults(speak(text), ear.hear(mp3))
+        snd = ear.hear(mp3); bad = faults(speak(text), snd)
+        gone = [w for w, lost, n in skipped(speak(text), snd) if lost >= 4 or lost == n >= 3] if len(text.split()) > 2 else []
+        if gone: return min(sc, 0.5), heard + "  [skipped: " + ", ".join(gone) + "]"
         if bad: return min(sc, 0.5), heard + "  [sounds: " + ", ".join(f"{w} {l}={h}" for l, w, h in bad) + "]"
     return sc, heard
 def check_words(mp3, text):

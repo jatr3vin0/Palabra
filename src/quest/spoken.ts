@@ -301,7 +301,7 @@ export const T = {
 
 export const npcLine = (name: string, greet: string) => `${name}. ${greet}`;
 export const howLine = (howto: string) => `¿Cómo se juega? ${howto}`;
-export const winLine = (coins: number) => `¡Muy bien! Ganaste ${coins} monedas.`;
+export const winLine = (coins: number) => `¡Muy bien! Ganaste ${coins} ${coins === 1 ? "moneda" : "monedas"}.`;
 export const pieceLine = (es: string, mat: string) => `${es}, ${mat}.`;
 export const upgradeLine = (es: string, mat: string) => `¡Mejora! ${es}, ${mat}.`;
 export const chestLine = (es: string, mat: string) => `¡Un cofre del tesoro! ${es}, ${mat}.`;

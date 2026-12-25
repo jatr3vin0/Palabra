@@ -593,7 +593,7 @@ export function QuestApp(): ReactNode {
                   <div className="text-[64px]">{result.win ? "🎉" : "💪"}</div>
                   <div className="text-[44px] font-extrabold text-slate-800">{result.win ? "¡Misión cumplida!" : "¡Casi lo logras!"}</div>
                   <div className="my-2 text-[54px] tracking-widest text-amber-400 drop-shadow">{"★".repeat(result.stars)}<span className="text-slate-300">{"★".repeat(3 - result.stars)}</span></div>
-                  <div className="mx-auto w-fit rounded-2xl bg-amber-100 px-6 py-2 text-[30px] font-extrabold text-amber-700">+{result.coins} 🪙 monedas</div>
+                  <div className="mx-auto w-fit rounded-2xl bg-amber-100 px-6 py-2 text-[30px] font-extrabold text-amber-700">+{result.coins} 🪙 {result.coins === 1 ? "moneda" : "monedas"}</div>
                   {result.chest && <div className="mx-auto mt-2 w-fit rounded-2xl bg-fuchsia-100 px-4 py-2 text-[24px] font-extrabold text-fuchsia-700">🎁 {result.chest.es}</div>}
                   {!result.chest && upgradable().length > 0 && <div className="mx-auto mt-2 w-fit rounded-2xl bg-amber-100 px-4 py-1 text-[20px] font-extrabold text-amber-800">⬆ ¡Puedes mejorar tu {PIECE_BY_ID[upgradable()[0]].es}! 🛡️</div>}
                   <div className="mt-2 text-[22px] font-semibold text-slate-600">

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Dir, Engine, Result, Scene } from "../engine";
 import { STATIONS } from "../stations";
-import { Pic } from "../PicView";
+import { glyphs, Pic } from "../PicView";
 import { isPic } from "../pictos";
 import { Guards } from "../Guards";
 import { notifyUserGesture, stopSpeaking } from "~/lib/voice";
@@ -9,7 +9,7 @@ import { hush, linkPath, loadPaths, subtitle, type Link } from "./link";
 import type { PathRun, PathState } from "./road.gen.mjs";
 
 /** How far a new word's picture leaps out: three small pictures side by side grow less, so none of them leaves the screen. */
-const grow = (e: string) => isPic(e) ? 2.4 : [2.4, 2.1, 1.5, 1.2][Math.min(3, Math.max(0, [...new Intl.Segmenter("es", { granularity: "grapheme" }).segment(e)].filter((s) => s.segment.trim()).length - 1))];
+const grow = (e: string) => isPic(e) || glyphs(e) < 2 ? 2.4 : 2;
 
 /** One line, as large as its box allows: it is measured, so no word is ever cut off or pushed out of the bar. */
 function OneLine({ children, max, className = "" }: { children: string; max: number; className?: string }) {
@@ -23,7 +23,7 @@ function OneLine({ children, max, className = "" }: { children: string; max: num
     if (el.parentElement) watch.observe(el.parentElement);
     return () => watch.disconnect();
   }, [children, max]);
-  return <span ref={box} data-oneline className={`block overflow-hidden whitespace-nowrap ${className}`}>{children}</span>;
+  return <span ref={box} data-oneline className={`-my-[.22em] block overflow-hidden whitespace-nowrap py-[.22em] ${className}`}>{children}</span>;
 }
 
 /** Keyboard, gamepad and on-screen buttons already meet in the engine: this empty scene hands them to the path every frame. */
@@ -156,12 +156,12 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   const small = `pointer-events-auto flex h-[46px] min-w-[46px] shrink-0 items-center justify-center rounded-2xl px-2 text-[22px] font-black leading-none active:scale-95 ${glass}`;
   const again = () => { notifyUserGesture(); run.current?.again(); };
   /** What to do now: always spoken; a tap says it again. Sideways it lives in the free middle of the top row, upright just under it, so the road itself stays free. */
-  const wd = wide ? 21 : 27, lines = wide ? 14 : 17;
+  const wd = wide ? 20 : 27, lines = wide ? 14 : 17;
   const words = chip && (
     <button ref={chipBox} aria-label="Escuchar otra vez" onClick={again} data-coach={`${word}|${line}`}
       className={`pointer-events-auto flex items-center text-left transition-opacity duration-150 active:scale-[.98] ${glass} ${wide ? "h-[46px] min-w-0 flex-1 gap-2 rounded-2xl px-2" : "absolute left-2 right-2 top-[78px] min-h-[58px] gap-2.5 rounded-[22px] px-3 py-1.5"}`}>
       <span className={`flex shrink-0 items-center justify-center rounded-full bg-cyan-400/90 text-[#07204a] ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[42px] w-[42px] text-[20px]"}`}>🔊</span>
-      {word && st.known && pics.current[word] && <span key={word} className={`shrink-0 leading-none ${st.fresh ? "pal-teach" : ""}`} style={{ "--grow": grow(pics.current[word]) } as CSSProperties}><Pic e={pics.current[word]} px={wide ? 36 : 44} /></span>}
+      {word && st.known && pics.current[word] && <span key={word} className={`shrink-0 leading-none ${st.fresh ? "pal-teach" : ""}`} style={{ "--grow": Math.min(wide ? 2 : 3, grow(pics.current[word])) /* sideways it may cover the speaker, never the hearts */ } as CSSProperties}><Pic e={pics.current[word]} px={wide ? 36 : 44} /></span>}
       <span className="min-w-0 flex-1 leading-[1.08]">
         {word && <OneLine className="font-black" max={wd}>{word}</OneLine>}
         {line && <OneLine className={`font-bold ${word ? "text-cyan-100" : ""}`} max={word ? lines : wide ? 18 : 20}>{line}</OneLine>}
