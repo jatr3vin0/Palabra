@@ -101,6 +101,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  let asked=0,gateway:ReturnType<typeof portal>|null=null,arrival=0,arriving=false,warm=0,streak=0,easing=1,flash=1
  // The first moments in a new place are safe: nobody loses a heart to something they could not see coming.
  const shelter=(time:number)=>{const own=s as {halo?:number};own.halo=Math.max(own.halo??0,time)}
+ /** He has moved or jumped at least once: until then the first shelter waits for him (measured 25 Dec: on roads 14, 18, 20 and 23 a heart was gone before anybody could play). */
+ let touched=false
  const useHint=game.hint
  game.hint=()=>{const used=useHint();if(used)helped.add(game.task()[0]);return used}
  function openGateway(){
@@ -367,7 +369,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    const laundry=dock&&extra&&'renderStage' in extra&&b.guide&&!b.tunnel
 
    if(!script&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls() as any).s.v<=0&&!(controls() as any).s.y){target=null;acc=0;break}
-   seconds+=1/120;acc-=1/120;if((s as any).halo>0)(s as any).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
+   seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s as any).halo>0&&(touched||seconds>12))(s as any).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
    if(script){play();if(!script)break}else controls().step(1/120,move,held)
    if(!s.done&&!(!extra&&stops.has(s.n))&&cut())break
    if(!extra&&(stops.has(s.n)&&!s.done||study.blocking())){frame=requestAnimationFrame(tick);return}
@@ -410,7 +412,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(arriving){context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);portalArrival(context,arrival,course.id)}
   context.restore();frame=requestAnimationFrame(tick)
  }
- return {input,pause,resume,start(){if(dead||started)return;started=true;resume();game.reveal();if(fieldMode(course.id))study.blocking()},
+ return {input,pause,resume,start(){if(dead||started)return;started=true;shelter(6);resume();game.reveal();if(fieldMode(course.id))study.blocking()},
   destroy(){if(dead)return;pause();dead=true;abort.abort();canvas.style.touchAction=oldStyle},
   setScale(value){if(value>0)scale=value;clear()},
   frame(w,h){if(view){view.w=w;view.h=h;clear()}},
