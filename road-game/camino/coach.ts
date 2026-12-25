@@ -72,7 +72,7 @@ export function cue(raw:string,word=''):Cue{
 /** What each word on a small sign looks like. One list for all the roads: the same thing is the same picture everywhere. */
 const coachSigns:[RegExp,string][]=[
  // whole phrases first
- [/Faltan /i,'📦 '],[/Pan ×/i,'🍞 '],[/¡Gracias! (?=\d)/i,'🦆 '],[/Reloj congelado · |Pausa /i,'⏸️ '],[/Reliquia · /i,'🏺 '],
+ [/Faltan /i,'📦 '],[/Pan ×/i,'🍞 '],[/prisa ×/i,'⏩ ×'],[/¡Gracias! (?=\d)/i,'🦆 '],[/Reloj congelado · |Pausa /i,'⏸️ '],[/Reliquia · /i,'🏺 '],
  [/(\d+)\s*\/\s*3 sellos/i,'💥 $1/3'],[/\d+ de premio/i,''],[/([+−-]?\d+) monedas?/gi,'🪙 $1'],[/Huevos? devueltos?/i,'🥚'],[/Corre →/i,'→'],[/Fragmento de luz/i,'💎'],[/a cada lado/i,'↔️'],
  [/¡Corre! ·|¡Salta! · (?=\d)/i,'🏁'],[/([+−-]?\d+) m\b/g,'🏁 $1'],[/([+−-]?\d+(?:[.,]\d+)?) s\b/g,'⏱️ $1'],[/(\d+)\s*\/\s*(\d+) (notas|patos)/i,(_,a,b,n)=>(n==='notas'?'🎵 ':'🦆 ')+a+'/'+b],
  [/([+−-]?\d+|una?) (vidas?|corazones|corazón)/gi,(_,n)=>'❤️ '+n.replace(/una?/i,'1')],[/Vidas?|Corazones|Corazón/gi,'❤️'],[/([+−-]?\d+) (plata)/gi,'🥈 $1'],[/Moneda a la izquierda/i,'🪙 ⬅️'],[/Moneda a la derecha/i,'🪙 ➡️'],[/Nivel del agua/i,'🌊'],[/de la campana/i,'🔔'],[/Cuadro recto/i,'🖼️'],[/Isla sumergida/i,'🌊'],[/Viajero a bordo/i,'🧍'],[/Puente sin bandera/i,'🌉'],[/Gema al final/i,'💎'],[/Luz verde/i,'🟢'],[/Sin parar/i,'⚡'],

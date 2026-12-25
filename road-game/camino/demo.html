@@ -4965,7 +4965,7 @@ function robe(c                         ,s    ,back=false){
  const spot=c.getTransform();heroSpot.x=spot.e;heroSpot.y=spot.f;heroSpot.k=Math.abs(spot.d);heroSpot.long=Math.hypot(spot.c,spot.d)
  if(dress.paint){
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
-  const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!s.rafting&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
+  const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
   const f=pose??(view==='front'||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground?(v<-160?10:v<130?11:12):8)
   if(paint(c,f>=16?{view:'act',f:f-16}:{view,f},s.clock))return true
  }
@@ -4990,7 +4990,7 @@ function robe(c                         ,s    ,back=false){
    if(last.action==='rescue')pose=18
   }
  }
- costume(s.front?'front':back?'rear':'side',back?!s.y:s.ground,!s.rafting&&(back||Math.abs(s.vx)>.12),1,pose,c,s.clock,visualTier,-s.v*40);
+ costume(s.front?'front':back?'rear':'side',back?!s.y:s.ground,!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),1,pose,c,s.clock,visualTier,-s.v*40);
  return true
 }
 
@@ -8337,15 +8337,15 @@ function sideView(c                         ,g                            ,W    
  // Favor the direction of the objective, including throws and backtracking.
  const anchor=s.belt||s.x
  const riding=s.cart&&move==='railRun'
- const seek=riding?v*.20:clamp(((s.belt||goalX+s.pushed)-anchor)*.46,-v*.23,v*.23)
+ const seek=riding?v*(signFilter&&W>H?.11:.20):clamp(((s.belt||goalX+s.pushed)-anchor)*.46,-v*.23,v*.23)
  const look=lens.look=fresh?seek:lens.look+(seek-lens.look)*ease
  // Sideways the thumbs cover both lower corners: the hero stays in the clear middle, even at the ends of a street.
- const middle=signFilter&&W>H&&!riding
+ const middle=signFilter&&W>H
  const cx=middle?clamp(clamp(anchor+look-v*.5,0,Math.max(0,a.width-v)),s.x-v*.64,s.x-v*.33):clamp(anchor+look-v*.5,0,Math.max(0,a.width-v))
  const home=s.palace?H*.74+Math.max(0,s.y-2)*size:s.court?H*.744+Math.max(0,s.y-8)*size*.7:s.climb?H*.636+s.y*size:H*.77+Math.max(0,s.y-3)*size*.85;
  // Pan only when a ledge would leave the safe part of the screen.
  const target=goalY+(move==='bump'?1.71:0),aim=lens.aim=fresh?target:lens.aim+(target-lens.aim)*ease
- const top=safeTop(W,H),/** a sign never hides behind the hearts and the words */seen=(y       )=>signFilter?Math.max(top+22,y):y,head=TALL*.014*size*s.body+(s.carry?size*.95:0)
+ const top=safeTop(W,H),/** a sign never hides behind the hearts and the words */seen=(y       )=>signFilter?Math.max(top+22,y):y,head=TALL*.014*size*s.body+(s.carry?size*.95:0)+(s.cart?size*.36:0)
  const base=clamp(clamp(home,aim*size+Math.max(H*.22,top+size*.6),aim*size+H*.89),s.y*size+Math.max(H*.25,top+head),s.y*size+H*(W>H?.86:.8))
  const X=(x       )=>(x-cx)*size,Y=(y       )=>base-y*size;
  const clay='#c85c39',cream='#fff1c1',shade='#372d43',brown='#804535',aqua='#248681',yellow='#ffd35e';
@@ -8970,6 +8970,7 @@ function sideView(c                         ,g                            ,W    
  if(op==='railRun'){
   for(const x of s.rails)if(s.cart){
    box(X(x-.34),Y(s.fromY+1),size*.68,size,"#bd3028",4);line(cream,5,X(x-.3),Y(s.fromY+.2),X(x+.3),Y(s.fromY+.85));
+   if(x>s.x&&x-s.x<5)text('¡Salta!',X(x),seen(Y(s.fromY+1.5)),17,cream)
   }
 
  }
@@ -8985,9 +8986,7 @@ function sideView(c                         ,g                            ,W    
    box(X(x-.3),Y(9),size*.6,size,clay,3);
    line(cream,4,X(x-.26),Y(8.3),X(x+.24),Y(8.74));
    }
-   if(s.cart&&x>s.x&&x-s.x<5)text('¡Salta!',X(x),seen(Y(9.5)),17,cream)
   }
-  if(s.cart)paint(s.x,s.y+.12,'wagon',1.6);
   if(op==='rescue')paint(tx,ty+3,'balloon',1.6)
  }
  if(s.pair){
@@ -9006,7 +9005,7 @@ function sideView(c                         ,g                            ,W    
  if(s.engaged)(s       ).marker={x:X(gx),y:Y(ty)}
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else for(const [x,y,k,m] of [...alternatives,goal()]){
-  if(s.garden&&s.loop&&m==='loop')continue
+  if(s.garden&&s.loop&&m==='loop'||riding&&m==='railRun')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;
   oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
     if(!s.boat){paint(u+2.6*(1-g.tide()),y-.75,k,1.2);oval(X(u),Y(y+1.35),size*.2,size*.2,g.tide()>=.08?'#5bf482':clay)}
@@ -9031,15 +9030,17 @@ function sideView(c                         ,g                            ,W    
  if(s.projectile)paint(s.throwX,s.throwY,s.projectile);
  if(s.fx)for(let j=0;j<9;j++)star(X(s.x+1.4*Math.cos(j*7)),Y(s.y+.7+Math.sin(j*7)),s.fx*size*.24,yellow);
  if(s.hill&&s.burden)paint(s.x-.4*s.dir,s.y+.5,'bag',.98); // the burden rides on his back, behind him: never over his body
- at(X(s.x),Y(s.y),size*.014*s.body,()=>{if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow)c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
- if(s.helmet&&(s.twins||s.level>=13))oval(X(s.x),Y(s.y+.73),size,size,'#8bdcff80');
- if(s.helmet&&!s.twins&&s.level<13)paint(s.x,s.y+1.38,'helm',.93);
- if(s.promise)paint(s.x-.72,s.y+.5,"bigKey",.8);
- if(s.carry)paint(s.x,s.y+1.92,s.carry,.86);
- if(s.charge)box(X(s.x-1),Y(s.y+2.35),size*2*Math.min(1,s.charge/(arg??.38)),6,yellow);
+ const up=s.y+(s.cart?.36:0) // in a cart he stands a little higher, and what he carries goes up with him
+ at(X(s.x),Y(up),size*.014*s.body,()=>{if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow)c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
+ if(s.cart){world('flush',c,true);at(X(s.x),Y(s.y),size*.0165,()=>{c.scale(s.dir,1);draw('wagon',t)})} // he stands IN the cart: its side is in front of his legs, and it jumps with him
+ if(s.helmet&&(s.twins||s.level>=13))oval(X(s.x),Y(up+.73),size,size,'#8bdcff80');
+ if(s.helmet&&!s.twins&&s.level<13)paint(s.x,up+1.38,'helm',.93);
+ if(s.promise)paint(s.x-.72,up+.5,"bigKey",.8);
+ if(s.carry)paint(s.x,up+1.92,s.carry,.86);
+ if(s.charge)box(X(s.x-1),Y(up+2.35),size*2*Math.min(1,s.charge/(arg??.38)),6,yellow);
  world('flush',c,true)
  const dx=op==='toss'?arg :gx;
- if((s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),Y(s.y+(s.carry?3:2.45)),27,cream);
+ if((s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),Y(up+(s.carry?3:2.45)),27,cream);
  const px=X(gx),py=Y(aim)
  if((s.trace||!alternatives.length)&&!s.belt&&(px<8||px>W-8||py<size||py>H-5)){
   const dir=Math.atan2(py-H*.5,px-W*.5)
@@ -11142,6 +11143,7 @@ function hedgeRun(main    ,emit                        ,finish         ){
 function paintHedge(c                         ,g                            ,main    ,w       ,h       ){
  const {s,tune}=g,{box,at,draw,text,oval,line}=ink(c)
  const u=Math.min(w/10,h/7),floor=Math.max(h*.69,s.y*u+headroom(w,h,u)),X=(n       )=>w/2+(n-s.x)*u*(s.track===-1?-1:1)
+ const fast=s.x>11&&s.x<16&&(s.notes===3||s.x<19) // the clock runs twice as fast here
  box(0,0,w,h,'#8bcabf')
  if(!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=-6;i<42;i++){oval(X(i),floor,u,u*(2+.5*Math.cos(i*7)),'#276253');oval(X(i),floor,u,u*1.6,'#438353')}
  box(0,floor,w,h,'#6c463b');box(0,floor,w,9,'#e1b961')
@@ -11167,7 +11169,7 @@ function paintHedge(c                         ,g                            ,mai
     for(const i of [-1,1])oval(X(m+i*.15),floor-.6*u,.06*u,.07*u,'#fff5ae')}}
   if(!s.pack)icon(s.bag,'basket')
   if(s.joining)icon(11.3,'flag','derecha',1.1)
-  if(s.x>10&&s.x<16)text('prisa ×2',w*.5,h*.18,15,'#fff7c2')
+  if(fast&&!signFilter)text('prisa ×2',w*.5,h*.18,15,'#fff7c2')
   icon(18,'door','estrecha')
   for(let j=0;j<s.notes;j++)box(X(27+j*.68),floor,u*.7,14,'#eca939')
   icon(20,'violin')
@@ -11186,7 +11188,7 @@ function paintHedge(c                         ,g                            ,mai
  if(s.closed>0)text('Puerta cerrada',w/2,h*.28,22,'#fff')
  at(X(s.x),floor-s.y*u,u*.014,()=>{c.scale(s.face,1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:1,front:false,spin:s.spin}))draw('runner',s.t)})
  if(s.pack||s.stone)icon(s.x-.35,s.stone?'rock':'basket','',s.y+.5)
- const score=caption(Math.ceil(s.left)+' s   ·   '+s.notes+'/3 notas   ·   '+s.gold+' monedas');if(signFilter)status(c,w,h,Math.ceil(s.left)+' s · '+s.notes+'/3 notas');else if(score){box(w*.1,h*.8,w*.8,34,'#232844',10);text(score,w/2,h*.8+22,14)}
+ const score=caption(Math.ceil(s.left)+' s   ·   '+s.notes+'/3 notas   ·   '+s.gold+' monedas');if(signFilter)status(c,w,h,Math.ceil(s.left)+' s'+(fast?' · prisa ×2':'')+' · '+s.notes+'/3 notas');else if(score){box(w*.1,h*.8,w*.8,34,'#232844',10);text(score,w/2,h*.8+22,14)}
 }
 
 
@@ -16739,7 +16741,7 @@ function flatterAct(...args                         ){
    if(s.x>2.51&&!walked.has(currentPath())){walked.add(currentPath());note('Mapa · Camino recorrido');emit('wood')}
    if(s.action&&near(4.24,.45)){
     if(main.lives<=1){note('Regresa · Necesitas una vida para pagar');emit('wood')}
-    else{main.lives--;bail++;resetFork();note('Regresa · −1 vida');emit('bad');return}
+    else{main.lives--;bail++;resetFork();note('Regresa · −1 vida');emit('heartHit',{lives:main.lives});emit('bad');return}
    }
    if(!safe){
     if(alert<0&&!trapOpen&&s.x>(index===0?4.27:4.39))trapSignal()
@@ -20134,6 +20136,17 @@ function paintBursts(c                         ,w       ,h       ){
 // Different silhouettes communicate outcomes even with the sound off.
 function drawContact(c                         ,b      ,t       ,w       ,h       ,k       ){
  const x=w*b.px,y=h*b.py
+ if(b.kind==='bump'){ // a knock without losing a heart: a comic star and a little dust, no red
+  if(t>.5)return true
+  c.translate(x,y);c.scale(k,k);c.globalAlpha=clamp((.5-t)*4,0,1)
+  const r=30*(1-Math.exp(-14*t))+8
+  c.fillStyle='#fff3c4';c.strokeStyle='#e8912d';c.lineWidth=4;c.lineJoin='round';c.beginPath()
+  for(let i=0;i<16;i++){const a=i*Math.PI/8-.2,q=i%2?r*.52:r;c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}
+  c.closePath();c.fill();c.stroke()
+  c.fillStyle='#efe0c2'
+  for(let i=0;i<7;i++){const a=i*.9+.3,q=r*1.2+46*t;c.beginPath();c.arc(Math.cos(a)*q,Math.sin(a)*q*.7+10,Math.max(.5,5-9*t),0,7);c.fill()}
+  return true
+ }
  if(b.kind==='heart'){
   const rise=Math.min(1,t/.95)
   c.translate(x+(w*.5-x)*rise,y*(1-.68*rise))

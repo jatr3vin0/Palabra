@@ -36,15 +36,15 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  // Favor the direction of the objective, including throws and backtracking.
  const anchor=s.belt||s.x
  const riding=s.cart&&move==='railRun'
- const seek=riding?v*.20:clamp(((s.belt||goalX+s.pushed)-anchor)*.46,-v*.23,v*.23)
+ const seek=riding?v*(signFilter&&W>H?.11:.20):clamp(((s.belt||goalX+s.pushed)-anchor)*.46,-v*.23,v*.23)
  const look=lens.look=fresh?seek:lens.look+(seek-lens.look)*ease
  // Sideways the thumbs cover both lower corners: the hero stays in the clear middle, even at the ends of a street.
- const middle=signFilter&&W>H&&!riding
+ const middle=signFilter&&W>H
  const cx=middle?clamp(clamp(anchor+look-v*.5,0,Math.max(0,a.width-v)),s.x-v*.64,s.x-v*.33):clamp(anchor+look-v*.5,0,Math.max(0,a.width-v))
  const home=s.palace?H*.74+Math.max(0,s.y-2)*size:s.court?H*.744+Math.max(0,s.y-8)*size*.7:s.climb?H*.636+s.y*size:H*.77+Math.max(0,s.y-3)*size*.85;
  // Pan only when a ledge would leave the safe part of the screen.
  const target=goalY+(move==='bump'?1.71:0),aim=lens.aim=fresh?target:lens.aim+(target-lens.aim)*ease
- const top=safeTop(W,H),/** a sign never hides behind the hearts and the words */seen=(y:number)=>signFilter?Math.max(top+22,y):y,head=TALL*.014*size*s.body+(s.carry?size*.95:0)
+ const top=safeTop(W,H),/** a sign never hides behind the hearts and the words */seen=(y:number)=>signFilter?Math.max(top+22,y):y,head=TALL*.014*size*s.body+(s.carry?size*.95:0)+(s.cart?size*.36:0)
  const base=clamp(clamp(home,aim*size+Math.max(H*.22,top+size*.6),aim*size+H*.89),s.y*size+Math.max(H*.25,top+head),s.y*size+H*(W>H?.86:.8))
  const X=(x:number)=>(x-cx)*size,Y=(y:number)=>base-y*size;
  const clay='#c85c39',cream='#fff1c1',shade='#372d43',brown='#804535',aqua='#248681',yellow='#ffd35e';
@@ -669,6 +669,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(op==='railRun'){
   for(const x of s.rails)if(s.cart){
    box(X(x-.34),Y(s.fromY+1),size*.68,size,"#bd3028",4);line(cream,5,X(x-.3),Y(s.fromY+.2),X(x+.3),Y(s.fromY+.85));
+   if(x>s.x&&x-s.x<5)text('¡Salta!',X(x),seen(Y(s.fromY+1.5)),17,cream)
   }
 
  }
@@ -684,9 +685,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    box(X(x-.3),Y(9),size*.6,size,clay,3);
    line(cream,4,X(x-.26),Y(8.3),X(x+.24),Y(8.74));
    }
-   if(s.cart&&x>s.x&&x-s.x<5)text('¡Salta!',X(x),seen(Y(9.5)),17,cream)
   }
-  if(s.cart)paint(s.x,s.y+.12,'wagon',1.6);
   if(op==='rescue')paint(tx,ty+3,'balloon',1.6)
  }
  if(s.pair){
@@ -705,7 +704,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.engaged)(s as any).marker={x:X(gx),y:Y(ty)}
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else for(const [x,y,k,m] of [...alternatives,goal()]){
-  if(s.garden&&s.loop&&m==='loop')continue
+  if(s.garden&&s.loop&&m==='loop'||riding&&m==='railRun')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;
   oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
     if(!s.boat){paint(u+2.6*(1-g.tide()),y-.75,k,1.2);oval(X(u),Y(y+1.35),size*.2,size*.2,g.tide()>=.08?'#5bf482':clay)}
@@ -730,15 +729,17 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.projectile)paint(s.throwX,s.throwY,s.projectile);
  if(s.fx)for(let j=0;j<9;j++)star(X(s.x+1.4*Math.cos(j*7)),Y(s.y+.7+Math.sin(j*7)),s.fx*size*.24,yellow);
  if(s.hill&&s.burden)paint(s.x-.4*s.dir,s.y+.5,'bag',.98); // the burden rides on his back, behind him: never over his body
- at(X(s.x),Y(s.y),size*.014*s.body,()=>{if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow)c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
- if(s.helmet&&(s.twins||s.level>=13))oval(X(s.x),Y(s.y+.73),size,size,'#8bdcff80');
- if(s.helmet&&!s.twins&&s.level<13)paint(s.x,s.y+1.38,'helm',.93);
- if(s.promise)paint(s.x-.72,s.y+.5,"bigKey",.8);
- if(s.carry)paint(s.x,s.y+1.92,s.carry,.86);
- if(s.charge)box(X(s.x-1),Y(s.y+2.35),size*2*Math.min(1,s.charge/(arg??.38)),6,yellow);
+ const up=s.y+(s.cart?.36:0) // in a cart he stands a little higher, and what he carries goes up with him
+ at(X(s.x),Y(up),size*.014*s.body,()=>{if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow)c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
+ if(s.cart){world('flush',c,true);at(X(s.x),Y(s.y),size*.0165,()=>{c.scale(s.dir,1);draw('wagon',t)})} // he stands IN the cart: its side is in front of his legs, and it jumps with him
+ if(s.helmet&&(s.twins||s.level>=13))oval(X(s.x),Y(up+.73),size,size,'#8bdcff80');
+ if(s.helmet&&!s.twins&&s.level<13)paint(s.x,up+1.38,'helm',.93);
+ if(s.promise)paint(s.x-.72,up+.5,"bigKey",.8);
+ if(s.carry)paint(s.x,up+1.92,s.carry,.86);
+ if(s.charge)box(X(s.x-1),Y(up+2.35),size*2*Math.min(1,s.charge/(arg??.38)),6,yellow);
  world('flush',c,true)
  const dx=op==='toss'?arg!:gx;
- if((s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),Y(s.y+(s.carry?3:2.45)),27,cream);
+ if((s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),Y(up+(s.carry?3:2.45)),27,cream);
  const px=X(gx),py=Y(aim)
  if((s.trace||!alternatives.length)&&!s.belt&&(px<8||px>W-8||py<size||py>H-5)){
   const dir=Math.atan2(py-H*.5,px-W*.5)

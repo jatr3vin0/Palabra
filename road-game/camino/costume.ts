@@ -112,7 +112,7 @@ export function robe(c:CanvasRenderingContext2D,s:any,back=false){
  const spot=c.getTransform();heroSpot.x=spot.e;heroSpot.y=spot.f;heroSpot.k=Math.abs(spot.d);heroSpot.long=Math.hypot(spot.c,spot.d)
  if(dress.paint){
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
-  const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!s.rafting&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
+  const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
   const f=pose??(view==='front'||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground?(v<-160?10:v<130?11:12):8)
   if(paint(c,f>=16?{view:'act',f:f-16}:{view,f},s.clock))return true
  }
@@ -137,6 +137,6 @@ export function robe(c:CanvasRenderingContext2D,s:any,back=false){
    if(last.action==='rescue')pose=18
   }
  }
- costume(s.front?'front':back?'rear':'side',back?!s.y:s.ground,!s.rafting&&(back||Math.abs(s.vx)>.12),1,pose,c,s.clock,visualTier,-s.v*40);
+ costume(s.front?'front':back?'rear':'side',back?!s.y:s.ground,!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),1,pose,c,s.clock,visualTier,-s.v*40);
  return true
 }
