@@ -1,4 +1,5 @@
 import { flying } from "../hero";
+import { art, fill, scene } from "./paint";
 import { across, more } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
@@ -521,6 +522,8 @@ export function jade(c: GameCtx, runes = false) {
       b = scale * 0.47,
       h = scale * 0.26;
     const gold = p.value === p.layers;
+    const mine = ["cubeblue", "cubeviolet", "cubeteal", "cubered", "cubeblue"][Math.min(4, Math.floor((level - 1) / 2))];
+    if (!fill(g, gold ? "cubegold" : p.value ? (mine === "cubeteal" ? "cubeviolet" : "cubeteal") : mine, X - b - 1, Y - h - 1, b * 2 + 2, h * 2 + 42)) {
     for (const sign of [-1, 1]) {
       g.fillStyle = gold ? (sign < 0 ? "#c06524" : "#7e3c2c") : sign < 0 ? "#176582" : "#173854";
       g.beginPath();
@@ -540,7 +543,8 @@ export function jade(c: GameCtx, runes = false) {
     g.strokeStyle = gold ? "#fff3a9" : "#94ffe1";
     g.lineWidth = 3;
     g.stroke();
-    if (!gold) label(g, p.layers - p.value === 2 ? "••" : "•", X, Y, 27, "#135168");
+    }
+    if (!gold) label(g, p.layers - p.value === 2 ? "••" : "•", X, Y, 27, "#ffffffc0");
     if (p.fragile) {
       g.strokeStyle = "#ffd2c5";
       g.lineWidth = 3;
@@ -560,7 +564,9 @@ export function jade(c: GameCtx, runes = false) {
     sky.addColorStop(1, "#151125");
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < more(110); i++) oval(g, across(i * 223), 240 + ((i * 173 + age * 6) % 650), 1.7, 1.7, "#abfff499");
+    const painted = scene(g, ["jungle", "ruins", "lagoon", "volcano", "space"][Math.min(4, Math.floor((level - 1) / 2))]);
+    if (painted) { g.fillStyle = "#0a122e30"; g.fillRect(-400, 0, 1520, 1000); }
+    for (let i = 0; !painted && i < more(110); i++) oval(g, across(i * 223), 240 + ((i * 173 + age * 6) % 650), 1.7, 1.7, "#abfff499");
     for (const p of tiles) tile(g, p);
     if (flash && origin >= 0) {
       g.save();
@@ -586,8 +592,7 @@ export function jade(c: GameCtx, runes = false) {
       ring(g, tiles[tiles.length - 1].x, 785, 40, "#b478ff", 1 - (nextHunter - clock) / 1.25);
     for (const p of lifts)
       if (p.y) {
-        oval(g, p.x, p.y, 47, 24, "#9461dc");
-        oval(g, p.x, p.y - 9, 47, 22, "#c991ff");
+        if (!art(g, "liftdisc", p.x, p.y, 104, { wide: true })) oval(g, p.x, p.y, 47, 24, "#9461dc");
         label(g, "⇈", p.x, p.y - 11, 36);
       }
     for (const e of enemies) {
@@ -597,17 +602,12 @@ export function jade(c: GameCtx, runes = false) {
       const X = a.x + (b.x - a.x) * u,
         Y = a.y + (b.y - a.y) * u - 24 - 43 * Math.sin(u * Math.PI);
       if (e.ball) {
-        oval(
-          g,
-          X,
-          Y,
-          24,
-          24,
-          e.role && twins.includes(e.role) ? "#138849" : e.role === "hatch" ? "#9056dd" : "#e34851",
-        );
+        const green = e.role && twins.includes(e.role), hue = green ? "green" : e.role === "hatch" ? "violet" : "red", ball = art(g, `ball${hue}`, X, Y, 54, { rot: u * 6 });
+        if (!ball) oval(g, X, Y, 24, 24, green ? "#138849" : e.role === "hatch" ? "#9056dd" : "#e34851");
         if (e.role === T.starJade || e.role === twins[chosen]) label(g, "★", X, Y, 29, "#ffff88");
-        oval(g, X - 7, Y - 7, 9, 8, "#ffc596");
+        if (!ball) oval(g, X - 7, Y - 7, 9, 8, "#ffc596");
       } else {
+        if (art(g, "eye1", X, Y + 26, 78, { at: 1, flip: b.x < a.x })) continue;
         oval(g, X, Y, 30, 29, "#994aef");
         oval(g, X, Y - 13, 29, 21, "#c277fe");
         oval(g, X, Y - 17, 13, 13, "white");
@@ -618,6 +618,10 @@ export function jade(c: GameCtx, runes = false) {
       b = tiles[to],
       X = a.x + (b.x - a.x) * jump,
       Y = a.y + (b.y - a.y) * jump - (ride ? 163 : 76) * Math.sin(Math.PI * jump) + fall * fall * 545;
+    slab(g, 0, 172, 720, 66, "#10142b", 0); // (before the hero: on the top cube the head stands in front of the bar, never behind it)
+    label(g, "◆ " + board + " / " + boards, 90, 205, 26, "#8affdc");
+    label(g, "▰ " + lit + " / " + tiles.length, 232, 205, 29, "#ffdc65");
+    label(g, charges ? "✦".repeat(charges) : "↗ " + moves, 624, 205, 28, "#ffed94");
     if (grace > 0 || shield > 0) ring(g, X, Y - 30, 44, "#c2fcff88");
     runner(g, X, Y, 0, "#ef6044", { pose: jump > 0 && jump < 1 ? flying(jump < 0.4 ? -300 : jump < 0.65 ? 0 : 300) : undefined, face: b.x < a.x ? -1 : 1 });
     if (spell)
@@ -632,10 +636,6 @@ export function jade(c: GameCtx, runes = false) {
         });
         if (at === marks[i]) ring(g, X, Y, 46 + Math.sin(age * 6) * 4, "#fff584");
       }
-    slab(g, 0, 172, 720, 66, "#10142b", 0);
-    label(g, "◆ " + board + " / " + boards, 109, 205, 26, "#8affdc");
-    label(g, "▰ " + lit + " / " + tiles.length, 375, 205, 29, "#ffdc65");
-    label(g, charges ? "✦".repeat(charges) : "↗ " + moves, 624, 205, 28, "#ffed94");
     if (freeze > 0) {
       slab(g, 0, 222, (720 * freeze) / 5.5, 11, "#76ffff");
       label(g, "❄", 562, 202, 26, "#8effff");

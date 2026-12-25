@@ -1,7 +1,8 @@
 // Crucigrama: climb out of the volcano on crossing words. Swipe through the letter wheel to spell the
 // word you hear; it slams into place as the next beam of the tower and you jump up before the lava comes.
+import { fill, floor, scene } from "./paint";
 import { flying, POSES } from "../hero";
-import { shaped } from "../stage";
+import { shaped, stage as glass } from "../stage";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -242,9 +243,10 @@ export function crossings(c: GameCtx) {
     g.save();
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
     sky(g, ...look.sky);
+    const painted = scene(g, ["volcano", "lagoon", "desert", "jungle", "cave"][zone], 0, { bottom: 640 });
     const deep = cam.y * unit * 0.4;
     // crater walls slide past as you climb
-    for (let i = -1; i < 6; i++) {
+    for (let i = -1; !painted && i < 6; i++) {
       const y = i * 130 - (((deep % 130) + 130) % 130);
       for (const k of [-1, 1]) {
         const X = (n: number) => 360 + k * n;
@@ -274,7 +276,7 @@ export function crossings(c: GameCtx) {
           show = !live || i < given || !!old;
         const land = !live && n === beams.length - 1 ? Math.max(0, 0.3 - (t - b.at) + i * 0.03) * 160 : 0;
         slab(g, q.x - 25, q.y - 22 - land, 50, 50, "#00000055", 9);
-        slab(g, q.x - 25, q.y - 25 - land, 50, 49, show ? look.beam : typed ? "#ffe37a" : "#ffffff2e", 9);
+        if (!show || !fill(g, "tile", q.x - 26, q.y - 26 - land, 52, 53)) slab(g, q.x - 25, q.y - 25 - land, 50, 49, show ? look.beam : typed ? "#ffe37a" : "#ffffff2e", 9);
         if (live && !show) {
           g.strokeStyle = "#ffffffaa";
           g.lineWidth = 3;
@@ -307,15 +309,17 @@ export function crossings(c: GameCtx) {
     g.restore();
     // picture
     const w = call.target;
-    slab(g, 20, 130, 128, 128, "#6b452b", 18);
-    slab(g, 27, 137, 114, 114, "#fff6dc", 14);
-    c.item(g, w, w.emoji ? "w2p" : "w2e", 84, 194, 84);
+    if (!fill(g, "tile", 16, 154, 136, 138)) { slab(g, 20, 156, 128, 128, "#6b452b", 18); slab(g, 27, 163, 114, 114, "#fff6dc", 14); }
+    c.item(g, w, w.emoji ? "w2p" : "w2e", 84, 219, 84);
     // wheel
     slab(g, -20, 598, 760, 430, "#1a1020", 0);
     line(g, -20, 600, 740, 600, look.top, 5);
+    floor(g, ["cave", "river", "sunset", "meadow", "dungeon"][zone], glass.l - 40, 602, glass.r - glass.l + 80, glass.b - 560, { size: 300, dim: 0.5 });
     oval(g, wheel.x, wheel.y + 6, 268, 190, "#00000066");
     oval(g, wheel.x, wheel.y, 262, 186, look.rock);
-    oval(g, wheel.x, wheel.y, 250, 176, "#ffffff14");
+    g.save(); g.beginPath(); g.ellipse(wheel.x, wheel.y, 252, 178, 0, 0, 6.29); g.clip();
+    if (!floor(g, "wood", wheel.x - 256, wheel.y - 182, 512, 364, { size: 300, dim: 0.28 })) oval(g, wheel.x, wheel.y, 250, 176, "#ffffff14");
+    g.restore();
     const pts = trace.map(spot);
     if (dragging && finger) pts.push(finger);
     for (let i = 1; i < pts.length; i++) {

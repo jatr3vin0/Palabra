@@ -1,4 +1,5 @@
 import { across, more, stage } from "../stage";
+import { art, scene } from "./paint";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 // CONTRACT fixed: [] swappable: [three bell faces]
@@ -514,7 +515,12 @@ export function chime(c: GameCtx, radio = false) {
     skyColor.addColorStop(1, "#163746");
     g.fillStyle = skyColor;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < more(26); i++) {
+    const painted = scene(g, ["meadow", "sunset", "peaks", "castle", "night"][sky], 0, { rise: Math.min(1, t / Math.max(20, end)) });
+    if (painted) for (let i = 0; i < more(7); i++) {
+      const h = ((t * (52 + (i % 3) * 40) + i * 317) % 1240) - 110, u = i > 6 ? across(i * 317) : i % 2 ? 60 + Math.sin(i) * 90 : 660 + Math.sin(i) * 90;
+      art(g, "cloudy", u, h, 190 + (i % 3) * 60, { wide: true, alpha: 0.55, flip: i % 2 > 0 });
+    }
+    for (let i = 0; !painted && i < more(26); i++) {
       const d = i % 3,
         h = ((t * (65 + d * 44) + i * 317) % 1220) - 90;
       const u = i > 25 ? across(i * 317) : i % 2 ? 70 + Math.sin(i) * 123 : 650 + Math.sin(i) * 126;
@@ -524,6 +530,7 @@ export function chime(c: GameCtx, radio = false) {
     for (let i = 0; i < (stage.wide ? 14 : 6); i++) {
       const u = i < 6 ? (i % 2 ? 658 : 62) : i % 2 ? Math.min(stage.r - 50, 790 + (i % 3) * 90) : stage.l + 60 + (i % 3) * 65,
         v = ((i * 277 + t * 191) % 1600) - 204;
+      if (art(g, i % 3 ? "bastion" : "platgrass", u, v + 60, i % 3 ? 176 : 190, { wide: i % 3 === 0 })) continue;
       slab(g, u - 41, v, 82, 171, "#17273e", 8);
       for (let k = 0; k < 3; k++) slab(g, u - 29 + k * 22, v + 18, 12, 47, glow, 5);
       g.fillStyle = sky % 2 ? "#bd6272" : "#537a9e";
@@ -548,6 +555,7 @@ export function chime(c: GameCtx, radio = false) {
       line(g, a.x + 11, a.y - 33, a.x + 26, a.y - 25, glow, 6);
     }
     for (const m of mobs) {
+      if (art(g, m.ground ? "horned1" : Math.sin(t * 15) > 0 ? "owlred1" : "owlred2", m.x, m.y, m.ground ? 88 : 74)) continue;
       if (m.ground) {
         slab(g, m.x - 36, m.y - 34, 72, 68, "#472942", 16);
         label(g, "✹", m.x, m.y, 48, "#ff887a");
@@ -559,6 +567,7 @@ export function chime(c: GameCtx, radio = false) {
     }
     if (t >= end) {
       const a = ox();
+      if (!art(g, Math.sin(t * 7) > 0 ? "owlred1" : "owlred2", a, 305, 214)) {
       for (const j of [-1, 1]) oval(g, a + j * 81, 305 + 19 * Math.sin(t * 7), 54, 40, "#58395d");
       oval(g, a, 309, 87, 84, "#913d63");
       for (const j of [-1, 1]) {
@@ -566,15 +575,16 @@ export function chime(c: GameCtx, radio = false) {
         oval(g, a + 32 * j, 301, 15, 21, "#2e2134");
       }
       oval(g, a, 336, 13, 20, "#ff8d41");
+      }
       slab(g, a - 75, 383, (150 * owl) / full, 10, "#ffdb75", 4);
     }
-    if (cloud && badX) for (let j = -1; j <= 1; j++) oval(g, badX + j * 40, by + 16 * Math.abs(j), 42, 39, "#dedbf6");
+    if (cloud && badX && !art(g, "cloudy", badX, by + 6, 172, { wide: true, alpha: 0.95 })) for (let j = -1; j <= 1; j++) oval(g, badX + j * 40, by + 16 * Math.abs(j), 42, 39, "#dedbf6");
     if (t >= end) {
       for (const j of [-1, 1]) label(g, stun > 0 ? "✧" : "♢", ox() + j * 100, 316, 48, "#fff679");
     }
-    if (cloud) for (let j = -1; j <= 1; j++) oval(g, bx + j * 41, by + 17 * Math.abs(j), 44, 39, "#fff7ed");
+    if (cloud && !art(g, "cloudy", bx, by + 6, 178, { wide: true })) for (let j = -1; j <= 1; j++) oval(g, bx + j * 41, by + 17 * Math.abs(j), 44, 39, "#fff7ed");
 
-    if (duo) {
+    if (duo && !art(g, "biplane", x2, y2, 92)) {
       oval(g, x2, y2, 39, 27, "#ff94bf");
       oval(g, x2, y2, 17, 38, "#ef528d");
     }
@@ -584,21 +594,24 @@ export function chime(c: GameCtx, radio = false) {
     if (blast > 0) ring(g, px, py, 110 * (1 - blast / 0.51), "#ffdf66");
     if (bell) {
       const color = turns % 2 ? "#ffe467" : "#93eaff";
+      if (art(g, "bell", bx, by, 116, { rot: 0.16 * Math.sin(t * 9) })) ring(g, bx, by, 64, color);
+      else {
       oval(g, bx, by + 35, 12, 16, "#582646");
       oval(g, bx, by, 39, 46, color);
       slab(g, bx - 52, by + 19, 104, 17, color, 8);
+      }
       label(g, ["◆", "●", "▲"][turns % 3], bx, by, 37, "#4a2757");
     }
     for (const s of sparks) {
       oval(g, s.x, s.y, 14, 14, "#cf3043");
       oval(g, s.x, s.y, 8, 8, "#fff486");
     }
-    for (const j of [-1, 1]) {
-      oval(g, x + 26 * j, y + 14 * Math.sin(t * 21), 26, 24, "#e2f9ff");
-      if (wings) oval(g, x + 64 * j, y, 13, 22, "#ffde68");
-    }
+    if (wings) for (const j of [-1, 1]) oval(g, x + 64 * j, y, 13, 22, "#ffde68");
+    if (!art(g, "beeplane", x, y, 112)) {
+    for (const j of [-1, 1]) oval(g, x + 26 * j, y + 14 * Math.sin(t * 21), 26, 24, "#e2f9ff");
     oval(g, x, y, 25, 38, duo ? "#4ed9ff" : "#ffcb45");
     slab(g, x - 22, y - 16, 44, 23, "#213c57", 10);
+    }
     if (shield || immune > 0) ring(g, x, y, 59, "#acfbff");
     slab(g, 10, 159, 700, 55, "#1d394a", 18);
     for (let i = 0; i < 3; i++) slab(g, 45 + 38 * i, 174, 31, 20, i < armor ? glow : "#35436a", 5);
@@ -614,7 +627,7 @@ export function chime(c: GameCtx, radio = false) {
         const a = 155 + 205 * i,
           b = 302;
         ring(g, a, b, 57, i === turns % 3 ? "#fff481" : "#193957", 1);
-        c.item(g, w, call!.mode, a, b, 91, { hl: +(c.hintOn && w === call!.target) });
+        c.item(g, w, call!.mode, a, b, 91, { box: 190, hl: +(c.hintOn && w === call!.target) });
         if (i === turns % 3) label(g, "▼", a, b + 70, 29, "#fff481");
       });
   }

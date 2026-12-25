@@ -1,5 +1,7 @@
 import { setPiece } from "./scenery";
 // Continuous falling pieces. Matching a side battery grants power while gravity stays live.
+import { art, fill } from "./paint";
+import { artPic } from "../art";
 import { mission, tier, onSurge } from "./review";
 import { card, lin, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
@@ -440,21 +442,31 @@ function chain(v: Variant, g: Grid): number {
 
 // One stamp per material, colour and size. Animation changes opacity, not the artwork.
 const tiles = new Map<Variant, Map<number, HTMLCanvasElement>>();
-function drawCell(g: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, y: number, s: number, alpha = 1) {
+/** Which painting a cell shows. A pill half turns towards its other half; alone it is a round ball. */
+const HUE = ["red", "yellow", "blue", "green", "violet"];
+const painting = (v: Variant, a: Cell, turn?: number): string =>
+  a.kind === "junk" ? "usedblock" : a.kind === "virus" ? ["horned1", "germyellow", "horned2"][a.k % 3] : a.kind === "crash" ? `ball${HUE[a.k % 5]}`
+  : v.id === "pildoras" ? `${turn == null ? "ball" : "half"}${HUE[a.k % 3]}` : v.id === "bloques" ? `blk${[5, 1, 4, 3, 6, 2, 7][a.k % 7]}` : `gem${HUE[a.k % 5]}`;
+function drawCell(g: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, y: number, s: number, alpha = 1, turn?: number) {
   let atlas = tiles.get(v);
   if (!atlas) {
     atlas = new Map();
     tiles.set(v, atlas);
   }
   const kind = a.kind === "virus" ? 1 : a.kind === "crash" ? 2 : a.kind === "junk" ? 3 : 0;
-  const key = s * 1024 + kind * 32 + a.k;
+  const pic = artPic(`art/${painting(v, a, turn)}`), full = v.id === "bloques" || a.kind === "junk" || turn != null;
+  const key = ((s * 1024 + kind * 32 + a.k) * 8 + (turn == null ? 0 : turn + 1)) * 2 + (pic ? 1 : 0);
   let image = atlas.get(key);
   if (!image) {
     image = document.createElement("canvas");
     image.width = image.height = 2 * s;
     const brush = image.getContext("2d")!;
     brush.scale(2, 2);
-    stamp(brush, v, a, 0, 0, s);
+    if (pic) {
+      const w = pic.naturalWidth, h = pic.naturalHeight, k = (full ? s : s * 0.94) / (full ? 1 : Math.max(w, h)), W = full ? s : w * k, H = full ? (turn != null ? s * 0.8 : s) : h * k;
+      brush.translate(s / 2, s / 2); if (turn != null) brush.rotate((turn * Math.PI) / 2);
+      brush.drawImage(pic, -W / 2, -H / 2, W, H);
+    } else stamp(brush, v, a, 0, 0, s);
     atlas.set(key, image);
   }
   const prev = g.globalAlpha;
@@ -595,7 +607,18 @@ function puzzle(v: Variant): GameDef {
     theme: v.theme,
     dpad: false,
     make(ctx: GameCtx) {
-      const scenery = setPiece(v.id as "bloques" | "columnas" | "pildoras" | "gemas");
+      const scenery = setPiece(v.id as "bloques" | "columnas" | "pildoras" | "gemas", Math.min(4, Math.floor(((ctx as GameCtx & { level: number }).level - 1) / 2)));
+      const painted = () => !!artPic(`bg/${{ bloques: "castle", columnas: "cave", pildoras: "lab", gemas: "mine" }[v.id as "bloques"]}`);
+      /** 0..3 = right, down, left, up: where the other half of this pill is. */
+      const half = (r: number, c: number): number | undefined => {
+        const a = grid[r]?.[c]; if (!lab || !a || a.kind || a.pid == null) return undefined;
+        for (let i = 0; i < 4; i++) { const b = grid[r + [0, 1, 0, -1][i]]?.[c + [1, 0, -1, 0][i]]; if (b && !b.kind && b.pid === a.pid) return i; }
+        return undefined;
+      };
+      const halfOf = (p: Piece, i: number): number | undefined => {
+        if (!lab || p.cells.length !== 2) return undefined; const a = p.cells[i], b = p.cells[1 - i];
+        return b.dc > a.dc ? 0 : b.dr > a.dr ? 1 : b.dc < a.dc ? 2 : 3;
+      };
       ctx.manualEnd = true;
       const rank = tier(ctx);
       const { C, R, cs } = v;
@@ -656,8 +679,7 @@ function puzzle(v: Variant): GameDef {
         return n;
       }
       function monitor(g: CanvasRenderingContext2D) {
-        g.fillStyle = "#051527";
-        g.fillRect(0, 143, 720, 746);
+        if (!painted()) { g.fillStyle = "#051527"; g.fillRect(0, 143, 720, 746); }
         g.strokeStyle = vitals;
         g.lineWidth = 3;
         g.beginPath();
@@ -747,8 +769,9 @@ function puzzle(v: Variant): GameDef {
           [0.58, GEM[site] + "66"],
           [1, "#060a23"],
         ]);
-        g.fillRect(0, 145, 720, 745);
-        for (let j = 0; j < 20; j++) {
+        if (!painted()) g.fillRect(0, 145, 720, 745);
+        else for (let j = 0; j < 6; j++) art(g, j % 3 ? "crystal" : `gem${HUE[(site + j) % 5]}`, j % 2 ? 640 - j * 4 : 66 + j * 6, 712 + (j % 3) * 6, j % 3 ? 150 - j * 12 : 60, { at: 1, flip: !!(j & 1) });
+        for (let j = 0; j < (painted() ? 0 : 20); j++) {
           const side = j % 2 ? 1 : -1,
             x = 360 + side * (175 + j * 10),
             h = 115 + 72 * Math.cos(site + j * 4);
@@ -783,8 +806,8 @@ function puzzle(v: Variant): GameDef {
         blastRow = 0;
       function bridge(g: CanvasRenderingContext2D) {
         const y = 201;
-        g.fillStyle = "#061629";
-        g.fillRect(0, 149, 720, 80);
+        g.fillStyle = painted() ? "#06162999" : "#061629";
+        g.fillRect(-300, 149, 1320, 80);
         g.lineWidth = 4;
         g.strokeStyle = girder;
         g.beginPath();
@@ -809,10 +832,7 @@ function puzzle(v: Variant): GameDef {
           g.fillRect(x, y + 14, 4, 5);
         }
         const cab = convoy ? 40 + 650 * (1 - convoy / 1.6) : 50 + Math.min(1, deck / spans) * 520;
-        g.fillStyle = "#ffb33d";
-        g.fillRect(cab - 19, y - 23, 25, 18);
-        g.fillRect(cab + 7, y - 16, 13, 12);
-        for (const x of [-12, 11]) {
+        if (!art(g, "wagon", cab, y + 2, 44, { at: 1 })) for (const x of [-12, 11]) {
           g.fillStyle = "#fff";
           g.beginPath();
           g.arc(cab + x, y - 4, 5, 0, 6.3);
@@ -884,13 +904,14 @@ function puzzle(v: Variant): GameDef {
         return (offset + i * (site === 4 ? 2 : 1)) % C;
       }
       function fortress(g: CanvasRenderingContext2D) {
-        g.fillStyle = "#130e32ba";
-        g.fillRect(0, 143, 720, 748);
+        g.fillStyle = painted() ? "#130e3230" : "#130e32ba";
+        g.fillRect(-300, 143, 1320, 748);
         const wallY = 643 - (9 - rivalHeight) * 25;
         for (let row = 0; row < 9 - rivalHeight; row++)
           for (let j = 0; j < 4; j++) {
             const x = 26 + j * 34,
               y = 619 - row * 25;
+            if (fill(g, "stoneblock", x - 1, y - 1, 36, 28)) continue;
             g.fillStyle = row % 2 ? "#574469" : "#433955";
             g.fillRect(x, y, 32, 23);
             g.fillStyle = rampart;
@@ -898,12 +919,7 @@ function puzzle(v: Variant): GameDef {
           }
         if (rivalHeight < 9) {
           g.fillStyle = rampart;
-          for (let j = 0; j < 3; j++) g.fillRect(26 + j * 54, wallY - 23, 26, 24);
-          g.fillStyle = "#130f25";
-          g.fillRect(64, wallY + 6, 57, 15);
-          g.fillStyle = "#f66";
-          g.fillRect(70, wallY + 11, 13, 6);
-          g.fillRect(101, wallY + 11, 13, 6);
+          if (!art(g, ["horned3", "horned2", "horned1"][Math.min(2, Math.floor(rivalHeight / 3))], 93, wallY + 4 + Math.abs(Math.sin(ctx.t * 5)) * -6, 104, { at: 1 })) for (let j = 0; j < 3; j++) g.fillRect(26 + j * 54, wallY - 23, 26, 24);
           if (
             !special &&
             ctx.progress < ctx.goal &&
@@ -1709,6 +1725,7 @@ function puzzle(v: Variant): GameDef {
         },
         draw(g) {
           scenery(g, ctx.t);
+          if (painted() && !siege) { g.fillStyle = "#0a10288c"; for (const [x, w, h] of [[34, 116, lab ? 480 : 260], [548, 144, 470]]) { rr(g, x, 226, w, h, 22); g.fill(); } }
           if (steel) bridge(g);
           if (prism) grotto(g);
           if (lab) monitor(g);
@@ -1745,6 +1762,7 @@ function puzzle(v: Variant): GameDef {
                   BY + boardRow(r) * cs,
                   cs,
                   a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * 30) : alpha,
+                  half(r, c),
                 );
                 if (a.ice) {
                   g.fillStyle = "#b8ffff99";
@@ -1783,7 +1801,7 @@ function puzzle(v: Variant): GameDef {
             for (const q of piece.cells) {
               const x = BX + (piece.c + q.dc) * cs,
                 y = BY + boardRow(gr + q.dr) * cs;
-              drawCell(g, v, q.cell, x, y, cs, steel ? 0.42 : 0.59);
+              drawCell(g, v, q.cell, x, y, cs, steel ? 0.42 : 0.59, halfOf(piece, piece.cells.indexOf(q)));
               if (siege) {
                 g.strokeStyle = GEM[q.cell.k];
                 g.lineWidth = 3;
@@ -1845,7 +1863,7 @@ function puzzle(v: Variant): GameDef {
               g.stroke();
             }
             for (const q of piece.cells)
-              drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + boardRow(piece.r + q.dr) * cs, cs);
+              drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + boardRow(piece.r + q.dr) * cs, cs, 1, halfOf(piece, piece.cells.indexOf(q)));
           }
           const nx = 619;
           if (steel) {
@@ -1867,7 +1885,7 @@ function puzzle(v: Variant): GameDef {
           if (siege) {
             for (const q of nextP.cells) drawCell(g, v, q.cell, 596, 292 + q.dr * 52, 50);
           } else if (lab) {
-            for (const q of nextP.cells) drawCell(g, v, q.cell, 570 + q.dc * 48, 314, 48);
+            for (const q of nextP.cells) drawCell(g, v, q.cell, 570 + q.dc * 48, 314, 48, 1, halfOf(nextP, nextP.cells.indexOf(q)));
           } else if (prism) {
             for (const q of nextP.cells) drawCell(g, v, q.cell, 593, 322 + q.dr * 47, 47);
           } else

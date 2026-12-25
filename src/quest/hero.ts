@@ -19,7 +19,7 @@ const pics = new Map<string, Promise<HTMLImageElement | null>>();
 function pic(path: string): Promise<HTMLImageElement | null> {
   let p = pics.get(path);
   if (!p) {
-    p = new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => { pics.delete(path); ok(null); }; im.src = base() + path; });
+    p = new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => { setTimeout(() => pics.delete(path), 700); ok(null); }; im.src = base() + path; });
     pics.set(path, p);
   }
   return p;
@@ -76,6 +76,13 @@ function sheet(L: HeroLook, view: HeroView): HTMLCanvasElement | null {
   return shown.get(slot) ?? null;
 }
 /** Dress the hero before he is needed. */
+/** The files of a look are fetched as soon as he is first seen in it, all four views: when a game turns him round, the drawing is already on the phone. */
+const fetched = new Set<string>();
+function ahead(L: HeroLook): void {
+  const id = `${L.who}|${LAYERS.map(([g]) => L.gear[g] ?? 0).join()}`; if (fetched.has(id) || typeof Image === "undefined") return; fetched.add(id);
+  const helm = L.gear.helmet ?? 0;
+  for (const v of ["side", "act", "rear", "front"] as const) for (const f of [`${L.who}${helm > 3 ? "c" : helm ? "h" : ""}`, ...LAYERS.filter(([g]) => (L.gear[g] ?? 0) > 0).map(([g, n]) => `${n}-${L.gear[g]}`)]) if (!fetched.has(f + v)) { fetched.add(f + v); new Image().src = `${base()}pose/${f}-${v}.webp`; }
+}
 export function warmHero(L: HeroLook, views: HeroView[] = ["side", "act", "rear", "front"]): void { for (const v of views) sheet(L, v); for (const p of ["sword", "shield"]) if (L.gear[p]) item(`${p}-${L.gear[p]}`); }
 
 // ---------------------------------------------------------------- poses
@@ -89,13 +96,19 @@ export const flying = (vy: number): HeroPose => (vy < -160 ? POSES.rise : vy < 1
 
 // ---------------------------------------------------------------- the painter
 const BUSY = new Set([0, 1, 2, 3, 6, 7, 8, 9, 14, 15]); // action poses that need both hands: sword and shield go on the back
+/** For scripts/inspect/avatars.cjs: how often the painted hero, a flat drawn figure or a plain rider was drawn (it counts only when the inspector asks). */
+export function count(what: "hero" | "flat" | "rider" | "waiting" | "nopose" | "cast") { const n = (globalThis as { __people?: Record<string, number> }).__people; if (n) n[what] = (n[what] ?? 0) + 1; }
+/** While a drawing is still on its way he stands in for himself in another view that is already there. The old drawn figure is never shown again (it used to step in after 4-5 seconds on a slow phone). */
+const STAND: [HeroView, number][] = [["side", 8], ["act", 10], ["rear", 8], ["front", 1]];
 /** Draws the hero, feet at (0,0), facing right. False while the first picture is still loading (the caller then draws its fallback). */
-/** True for the first seconds of a picture still on its way: better no hero for a blink than another one who changes his face. */
-let asked = 0;
-export function heroComing(): boolean { const now = Date.now(); asked ||= now; return now - asked < 5000; }
 export function paintHero(g: CanvasRenderingContext2D, p: HeroPose, L: HeroLook, t: number): boolean {
-  const cv = sheet(L, p.view), A = ANCHORS[p.view][p.f];
-  if (!cv || !A) return false;
+  ahead(L);
+  if (!ANCHORS[p.view][p.f]) { count("nopose"); p = { ...p, f: STAND.find(([v]) => v === p.view)![1] }; }
+  let cv = sheet(L, p.view);
+  if (!cv) for (const [view, f] of STAND) { const o = shown.get(`${L.who}|${view}`); if (o) { cv = o; p = { view, f }; break; } }
+  if (!cv) { count("waiting"); return false; }
+  const A = ANCHORS[p.view][p.f];
+  count("hero");
   const cols = cv.width / C, X = (x: number) => (x - MID) * K, Y = (y: number) => (y - FOOT) * K, sword = L.gear.sword ?? 0, shield = L.gear.shield ?? 0;
   const thing = (name: string, x: number, y: number, size: number, rot: number, py = 0.5) => { const im = item(name); if (!im) return; g.save(); g.translate(x, y); g.rotate(rot); g.drawImage(im, -size / 2, -size * py, size, size); g.restore(); };
   const back = p.view === "rear" || p.wave !== undefined || (p.view === "act" && BUSY.has(p.f)) || A.H.length < 2;

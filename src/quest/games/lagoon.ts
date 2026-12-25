@@ -1,4 +1,5 @@
 import { across, more, stage } from "../stage";
+import { art, fill, scene } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -589,14 +590,15 @@ export function lagoon(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
+    const painted = scene(g, ["night", "deep", "cave", "jungle", "volcano"][zone]);
     g.save();
     g.beginPath();
     g.rect(0, signal ? 325 : 201, 720, signal ? 457 : 581);
     g.clip();
     g.translate(0, 206);
     g.scale(1, 0.65);
-    oval(g, wind < 0 ? 604 : 116, 307, 72, 72, "#5c65b8");
-    oval(g, wind < 0 ? 582 : 94, 286, 62, 62, "#191d51");
+    if (!painted) oval(g, wind < 0 ? 604 : 116, 307, 72, 72, "#5c65b8");
+    if (!painted) oval(g, wind < 0 ? 582 : 94, 286, 62, 62, "#191d51");
     for (let i = 0; i < more(70); i++)
       oval(
         g,
@@ -607,11 +609,14 @@ export function lagoon(c: GameCtx, radio = false) {
         "#8ab8ff88",
       );
     for (const a of bars) {
+      const parts = Math.max(1, Math.round((a.right - a.left) / 190)), w = (a.right - a.left) / parts;
+      if ([...Array(parts)].every((_, i) => fill(g, ["platgrass", "platstone", "platsteel", "platwood", "platlava"][zone], a.left + i * w - 1, a.y - 5, w + 2, 56))) continue;
       slab(g, a.left, a.y, a.right - a.left, 23, "#36488f");
       slab(g, a.left, a.y, a.right - a.left, 8, deck);
       for (let x = a.left + 19; x < a.right - 12; x += 35) line(g, x, a.y + 13, x + 6, a.y + 13, "#8495f7", 4);
     }
     for (const a of pearls) {
+      if (a.fruit !== undefined || art(g, "gemyellow", a.x, a.y, 36)) continue;
       oval(g, a.x, a.y, 15, 15, "#f4a046");
       oval(g, a.x - 3, a.y - 4, 9, 9, "#fff5ae");
     }
@@ -626,12 +631,16 @@ export function lagoon(c: GameCtx, radio = false) {
         g.scale(Math.min(1.12, (1.25 * m.d) / m.a), 1.24);
         g.translate(0, -y);
         g.translate(-x, 0);
+        const pic = art(g, `bubblo${Math.sin(clock * 9 + a.x) > 0 ? 1 : 2}`, x, y + 24, 66, { at: 1, flip: a.dir < 0 });
+        if (pic && a.angry) ring(g, x, y - 8, 36, "#ff633d");
+        if (!pic) {
         oval(g, x, y + 18, 21, 8, "#090e29");
         for (const k of [-1, 1]) oval(g, x + k * 24, y - 9, 9, 13 + 6 * Math.sin(clock * 14), "#d5d6ff");
         oval(g, x, y, 26, 24, a.angry ? "#ff633d" : "#d9459a");
         for (const k of [-1, 1]) {
           oval(g, x + k * 9, y - 4, 8, 10, "#ffeef1");
           oval(g, x + k * 9 + a.dir * 3, y - 4, 4, 6, "#1c1539");
+        }
         }
         g.restore();
 
@@ -661,6 +670,15 @@ export function lagoon(c: GameCtx, radio = false) {
       if (hp) ring(g, b.x, b.y, r + 4, b.color ? "#42aaff" : "#ff4e5c");
       if (!b.caught && !b.moon) text(g, "LUNA"[letters], b.x, b.y, 28);
       if (!b.caught && b.moon) text(g, "🌙", b.x, b.y, 25);
+      const caught = b.caught && art(g, "bubblo1", b.x, b.y, r * 1.45, { rot: clock * 1.6 });
+      const pic = art(g, "e-bubble", b.x, b.y, r * 2.15, { alpha: 0.92 });
+      if (pic) {
+        if (b.caught) ring(g, b.x, b.y, r + 2, b.age > 5 ? "#ff7d46" : "#87f9ff", 1 - b.age / 6.5);
+        if (!b.caught && !b.moon) text(g, "LUNA"[letters], b.x, b.y, 28, "#1c3a78");
+        g.restore();
+        continue;
+      }
+      void caught;
       oval(g, b.x, b.y, r, r, b.caught ? "#7154b7" : "#378cb590");
       ring(g, b.x, b.y, r, b.caught && b.age > 5 ? "#ff7d46" : "#87f9ff", b.caught ? 1 - b.age / 6.5 : 1);
       oval(g, b.x - 13, b.y - 16, 9, 5, "#fff");
@@ -680,8 +698,9 @@ export function lagoon(c: GameCtx, radio = false) {
       else line(g, 0, ay, 720, ay, kind === 0 ? "#ff842599" : "#ffff99", 22);
     }
     if (hp) {
-      oval(g, 360, 246, 54, 40, color ? "#438af4" : "#d33347");
-      for (const sign of [-1, 1]) oval(g, 360 + sign * 24, 233, 10, 11, "white");
+      const pic = art(g, color ? "dragonblue" : "dragonred", 360, 262, 150);
+      if (!pic) oval(g, 360, 246, 54, 40, color ? "#438af4" : "#d33347");
+      if (!pic) for (const sign of [-1, 1]) oval(g, 360 + sign * 24, 233, 10, 11, "white");
       for (let i = 0; i < hp; i++) oval(g, 339 + i * 21, 256, 8, 8, "#fff781");
     }
     for (const a of pearls) if (a.fruit !== undefined) text(g, a.fruit ? "🍐" : "🍎", a.x, a.y, 32);

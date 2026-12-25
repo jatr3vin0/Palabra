@@ -1,4 +1,5 @@
 import { across, first, more, stage } from "../stage";
+import { art, fill, floor, scene } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -575,13 +576,14 @@ export function prism(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = sky[(zone + peak - 1) % sky.length];
     g.fillRect(0, 0, 720, 1000);
+    const painted = scene(g, ["lagoon", "sunset", "peaks", "castle", "night"][(zone + peak - 1) % 5], 0, { rise: clamp(high / Math.max(1, tiers), 0, 1) });
     g.save();
     g.beginPath();
     g.rect(0, 214, 720, 590);
     g.clip();
-    oval(g, 565 - 94 * zone, 315, 82, 82, "#ffce8a");
-    if (zone >= 2) oval(g, 542 - 94 * zone, 293, 68, 68, "#492c66");
-    for (let i = 0; i < more(18); i++) {
+    if (!painted) oval(g, 565 - 94 * zone, 315, 82, 82, "#ffce8a");
+    if (zone >= 2 && !painted) oval(g, 542 - 94 * zone, 293, 68, 68, "#492c66");
+    for (let i = 0; !painted && i < more(18); i++) {
       const x = across(i * 277),
         v = 158 + ((i * 137 + camera * 0.26) % 770);
       oval(g, x, v, 79, 16, "#a6e5ff36");
@@ -592,18 +594,23 @@ export function prism(c: GameCtx, radio = false) {
         v = y(a.h),
         w = a.right - a.left;
       if (v < 80 || v > 940) continue;
+      const parts = Math.max(1, Math.round(w / 200)), kind = ["platgrass", "platgrass", "platsnow", "platstone", "platcloud"][(zone + peak - 1) % 5];
+      if (![...Array(parts)].every((_, j) => fill(g, kind, a.left + (j * w) / parts - 1, v - 7, w / parts + 2, 62))) {
       for (let j = 0; j < 6; j++)
         oval(g, a.left + (w * (j + 0.5)) / 6, v + 23, w / 10, 25 + ((j * 27) % 34), "#433965");
       slab(g, a.left, v, w, 31, "#826088", 13);
       slab(g, a.left, v - 5, w, 16, "#63ddb8", 8);
+      }
       if (i === (ride ? destination + 1 : high + 1) && !cache) {
         const mid = (a.left + a.right) / 2;
         text(g, "⇧", mid, v - 37 + 8 * Math.sin(time * 6), 48, "#fff48a");
       }
       if (i === 2 && !secret) text(g, "◆", a.left + 51, v + 13, 27, "#ffed62");
       if (i === tiers) {
+        if (!art(g, "e-finish", a.left + w / 2, v + 4, 104, { at: 1 })) {
         line(g, a.left + w / 2, v, a.left + w / 2, v - 85, "#fff");
         slab(g, a.left + w / 2, v - 85, 74, 44, "#ffa549");
+        }
       }
     }
     if (ride || trail) {
@@ -644,8 +651,9 @@ export function prism(c: GameCtx, radio = false) {
       if (!a.dead) {
         const x = a.x,
           v = y(a.bar.h) - 26;
-        oval(g, x, v, 29, 21, a.guard ? "#ec9959" : "#de4e77");
-        for (const k of [-1, 1]) {
+        const pic = art(g, a.guard ? "horned1" : "crab", x, v + 24, a.guard ? 84 : 62, { at: 1, flip: a.d < 0 });
+        if (!pic) oval(g, x, v, 29, 21, a.guard ? "#ec9959" : "#de4e77");
+        if (!pic) for (const k of [-1, 1]) {
           line(g, x + 15 * k, v + 7, x + 31 * k, v + 17 + 5 * Math.sin(time * 12), "#ff9565");
           oval(g, x + 12 * k, v - 15, 10, 11, "#fff");
           oval(g, x + 12 * k + a.d * 3, v - 14, 5, 6, "#132239");
@@ -674,8 +682,10 @@ export function prism(c: GameCtx, radio = false) {
     else if (warned) text(g, "≈ ↑", 360, 256, 37, "#ffde74");
     g.restore();
     const tide = Math.min(886, y(sea));
+    if (!floor(g, "river", stage.l - 20, tide, stage.r - stage.l + 40, stage.b + 20 - tide, { size: 300, ox: time * 26, oy: tide })) {
     g.fillStyle = "#158dcddd";
     g.fillRect(0, tide, 720, 1000 - tide);
+    }
     for (let x = first(38); x <= stage.r + 20; x += 38) oval(g, x, tide + 4 * Math.sin(time * 5 + x), 22, 9, "#82e7ff");
     if (cache)
       for (let i = 0; i < cache.options.length; i++) {
@@ -685,7 +695,7 @@ export function prism(c: GameCtx, radio = false) {
         g.save();
         g.translate(x, v);
         g.rotate(Math.PI / 4);
-        slab(g, -35, -35, 70, 70, "#327abf", 10);
+        if (!fill(g, "blk5", -38, -38, 76, 76)) slab(g, -35, -35, 70, 70, "#327abf", 10);
         g.restore();
         c.item(g, w, cache.mode, x, v, 70, { box: 85, hl: +(c.hintOn && w === cache.target) });
       }

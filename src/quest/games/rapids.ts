@@ -1,4 +1,5 @@
 import { stage } from "../stage";
+import { art, fill, floor } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -182,12 +183,22 @@ export function rapids(c: GameCtx) {
     const now = c.t;
     g.fillStyle = color;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 76; i++) {
+    const drift = view * step + now * 34, wide = stage.r - stage.l + 60;
+    const painted = floor(g, zone === 1 ? "water" : "river", stage.l - 30, stage.t - 30, wide, stage.b - stage.t + 60, { size: 420, oy: drift, mood: zone });
+    for (let i = 0; i < (painted ? 30 : 76); i++) {
       const u = (i * 173) % 730,
         y = 210 + ((i * 91 + view * step + now * (40 + (i % 5) * 12)) % 810);
       line(g, u, y, u + 3, y + 14 + (i % 5) * 6, foam + "4a", 4);
     }
-    for (let j = 0; j < 25; j++)
+    // The banks: painted land with rocks, reeds and bushes that travel with the river.
+    const land = ["meadow", "meadow", "snow", "sunset", "night"][zone], grow = [["reeds", "bush", "rock"], ["reeds", "deadtree", "mushroom"], ["snowpine", "icerock", "rock"], ["bush", "rock", "reeds"], ["mushroom", "rock", "deadtree"]][zone];
+    const shore = painted && [stage.l - 30, 700].every((u, side) => floor(g, land, u, stage.t - 30, side ? stage.r + 30 - 700 : 20 - u, stage.b - stage.t + 60, { size: 420, oy: view * step }));
+    if (shore) for (let side = 0; side < 2; side++) for (let j = -1; j < 9; j++) {
+      const n = Math.floor(view * step / 118) - j, y = 118 * j + ((view * step) % 118), out = side ? stage.r - 700 : 20 - stage.l;
+      art(g, "rock", side ? 706 : 14, y + 62, 46 + ((n * 7 + side * 3) & 7) * 3, { flip: !!(n & 1) });
+      for (let u = 0; u * 84 < out; u++) { const pick = Math.abs(n * 5 + side * 7 + u * 3); art(g, grow[pick % 3], side ? 712 + u * 84 : 8 - u * 84, y + (pick % 4) * 16, 84 + (pick % 5) * 9, { flip: !!(pick & 1), at: 0.8 }); }
+    }
+    for (let j = 0; j < (shore ? 0 : 25); j++)
       for (let side = 0; side < 2; side++) {
         const y = 190 + j * 35 + Math.sin(now * 2 + j) * 8;
         // Sideways the banks go on as land to the edge of the screen.
@@ -206,28 +217,20 @@ export function rapids(c: GameCtx) {
         if (row === rock + 1) {
           if (!call) continue;
           oval(g, u, y + 17, 96, 51, foam);
-          oval(g, u, y + 10, 87, 52, "#263952");
-          oval(g, u, y, 85, 50, "#91b2b5");
-          oval(g, u, y - 8, 75, 40, "#e0e7ce");
+          if (!fill(g, zone === 1 ? "lilypad" : "stepstone", u - 104, y - 62, 208, 134)) {
+            oval(g, u, y + 10, 87, 52, "#263952");
+            oval(g, u, y, 85, 50, "#91b2b5");
+            oval(g, u, y - 8, 75, 40, "#e0e7ce");
+          }
           const w = call.options[k];
           c.item(g, w, call.mode, u, y, 91, { box: 124, hl: +(c.hintOn && w === call.target) });
           if (lane === k) ring(g, u, y, 61 + 4 * Math.sin(now * 7), "#ffe888");
         } else if (y < v) {
           if (k === pearl(row)) {
             ring(g, u, y, 34 + 4 * Math.sin(now * 5), "#ffc133");
-            oval(g, u, y, 23, 23, "#ffbe30");
-            oval(g, u - 6, y - 7, 13, 12, "#fff9c9");
+            if (!art(g, "coin", u, y, 56)) oval(g, u, y, 23, 23, "#ffbe30");
           } else if (k === danger(row)) {
-            for (let j = -1; j <= 1; j++) {
-              const a = u + j * 29;
-              g.fillStyle = "#8d2244";
-              g.beginPath();
-              g.moveTo(a - 21, y + 22);
-              g.lineTo(a, y - 44 + Math.abs(j) * 23);
-              g.lineTo(a + 21, y + 22);
-              g.fill();
-              line(g, a - 12, y + 4, a, y - 39 + Math.abs(j) * 23, "#ff8663", 7);
-            }
+            if (!art(g, "thorns", u, y - 8, 112)) oval(g, u, y, 40, 24, "#8d2244");
           } else if (zone === 4) {
             for (let j = 1; j <= 3; j++) ring(g, u, y, 11 * j + 6 * Math.sin(now * 5 + j), "#c8aaff72", 0.72);
           } else oval(g, u, y, 33, 9, foam + "60");
@@ -238,22 +241,24 @@ export function rapids(c: GameCtx) {
       const y = v + (view - finish) * step - 80;
       for (let j = 0; j < 20; j++)
         line(g, j * 38, y - 65, j * 38, y + 10 * Math.sin(now * 9 + j), j % 2 ? foam : "#f3fcff", 36);
-      label(g, "⚑", 360, y - 20, 62, "#183253");
+      if (!art(g, "e-finish", 360, y - 20, 120)) label(g, "⚑", 360, y - 20, 62, "#183253");
     }
     if (!ride && !wet) {
       const y = v + (view - rock) * step;
       oval(g, startX, y + 12, 87, 37, "#21425c");
-      oval(g, startX, y, 89, 33, "#8ccda0");
+      if (!fill(g, zone === 1 ? "lilypad" : "stepstone", startX - 108, y - 58, 216, 130)) oval(g, startX, y, 89, 33, "#8ccda0");
       if (!flight)
         for (let i = 1; i < 7; i++)
           oval(g, x + ((point(rock + 1, lane) - x) * i) / 10, v - (step * i) / 10, 5, 5, "#ffe888");
     }
-    if (ride) {
+    if (ride && !art(g, "raft", x, v + 40, 172, { rot: Math.sin(now * 5) * 0.08 })) {
       for (let i = 0; i < 14; i++) {
         const y = v + Math.sin(now * 8 + i) * 13 + Math.abs(i - 7) * 5;
         oval(g, x + (i - 7) * 18, y + 27, 30, 39, foam);
         oval(g, x + (i - 7) * 18, y, 24, 14, "#e5ffff");
       }
+    }
+    if (ride) {
       if (shield) ring(g, x, v - 49, 62, "#97ffdf");
       for (const d of [-1, 1])
         for (const j of [-1, 1]) line(g, x + d * 92, v - 44 + j * 16, x + d * 111, v - 44, "#fff", 7);

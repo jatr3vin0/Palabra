@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [three energy wells]
+import { art, scene } from "./paint";
 import { first, stage } from "../stage";
 import { navigate, chosen } from "./listening";
 import { onSurge } from "./surge";
@@ -445,8 +446,9 @@ export function swarm(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#090d25";
     g.fillRect(0, 0, 720, 1000);
-    for (let u = first(48); u <= stage.r; u += 48) line(g, u, 202, u, 722, "#222344", 2);
-    for (let i = 0; i < 12; i++) line(g, 0, 202 + i * 47, 720, 202 + i * 47, "#222344", 2);
+    const painted = scene(g, "cyber", [0, 3, 2, 1, 4][Math.min(4, Math.floor((c.level - 1) / 2))], { bottom: 1000 });
+    for (let u = first(48); u <= stage.r; u += 48) line(g, u, 202, u, 722, painted ? "#7a86ff2e" : "#222344", 2);
+    for (let i = 0; i < 12; i++) line(g, 0, 202 + i * 47, 720, 202 + i * 47, painted ? "#7a86ff2e" : "#222344", 2);
     if (ripple > 0)
       for (let j = 0; j < 12; j++) {
         const b = 202 + 47 * j;
@@ -459,7 +461,7 @@ export function swarm(c: GameCtx, radio = false) {
     if (call)
       for (let i = 0; i < 3; i++)
         ring(g, wells[i].x, wells[i].y, strength[i] * (37 + 9 * Math.sin(t * 6)), "#5dd9ff77");
-    for (const a of gems) oval(g, a.x, a.y, 7, 8, a.bonus ? "#ffd450" : "#49ffad");
+    for (const a of gems) if (!art(g, a.bonus ? "star" : "gemgreen", a.x, a.y, a.bonus ? 34 : 24)) oval(g, a.x, a.y, 7, 8, a.bonus ? "#ffd450" : "#49ffad");
     if (magnet > 0) ring(g, x, y, 61, "#6fffa6");
     if (unlocked) {
       for (let j = 0; j < 5; j++) {
@@ -503,6 +505,7 @@ export function swarm(c: GameCtx, radio = false) {
       }
       g.save();
       g.translate(f.x, f.y);
+      if (art(g, ["germpurple", "germyellow", "jellyfish", "germgreen", "germblue"][f.kind], 0, 0, f.kind === 2 ? 74 : 56, { rot: Math.sin(f.age * 5) * 0.2 })) { if (f.kind === 4) ring(g, 0, 0, 36, col, (f.age % 2) / 2); g.restore(); continue; }
       g.rotate(f.age * 2);
       if (f.kind === 2) {
         ring(g, 0, 0, 31, col);
@@ -535,9 +538,11 @@ export function swarm(c: GameCtx, radio = false) {
 
       if (immune) ring(g, x, y, 32, "#b7ffcd");
       if (burst) ring(g, x, y, 310 * (1 - burst / 0.6), "#8afcff");
-      oval(g, x, y, 21, 21, "#56f4ff");
-      oval(g, x, y, 13, 13, "#153568");
-      line(g, x, y, x + dx * 35, y + dy * 35, "#fff", 9);
+      if (!art(g, "shiphero", x, y, 78, { rot: Math.atan2(dx, -dy) })) {
+        oval(g, x, y, 21, 21, "#56f4ff");
+        oval(g, x, y, 13, 13, "#153568");
+        line(g, x, y, x + dx * 35, y + dy * 35, "#fff", 9);
+      }
     }
     if (beam > 0) {
       const p = wells[selected];
@@ -553,8 +558,9 @@ export function swarm(c: GameCtx, radio = false) {
       });
     msg(g, "◆ " + named + "/" + c.goal, 95, 186, 23);
     msg(g, Math.ceil(limit - t) + " s", 360, 186, 26, "#77ffd6");
-    msg(g, score + " ×" + mult, 592, 171, 23);
-    slab(g, 0, 729, 720, 271, "#0e1733");
+    msg(g, score + " ×" + mult, 592, 186, 23);
+    if (!painted) slab(g, 0, 729, 720, 271, "#0e1733");
+    else { g.fillStyle = "#0b1030a8"; g.fillRect(stage.l - 20, 729, stage.r - stage.l + 40, 320); }
     for (let i = 0; i < 5; i++) oval(g, 304 + 28 * i, 766, 9, 9, i < charges ? neon : "#314068");
     if (electric > 0) line(g, 249, 735, 249 + Math.min(222, electric * 80), 735, neon, 9);
   }

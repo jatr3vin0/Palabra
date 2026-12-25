@@ -1,3 +1,4 @@
+import { scene } from "./paint";
 // A painted backdrop and a transparent foreground pass. All gradients, industrial
 // details and caustics are baked once per scene, never rebuilt during a frame.
 type G = CanvasRenderingContext2D;
@@ -15,7 +16,10 @@ const palettes = {
   burbujas: ["#031430", "#037eb2", "#5efafa"],
 };
 type Place = keyof typeof palettes;
-export function setPiece(id: Place) {
+/** The painted land of each game (public/hero/bg). */
+const LAND: Partial<Record<Place, string>> = { parejas: "g5", bandejas: "g9", deletrea: "g8", bloques: "castle", columnas: "cave", pildoras: "lab", gemas: "mine", barriles: "site", tuberias: "waterworks", burbujas: "deep" };
+/** `mood` 0..4 = the light of the two levels it stands for (day, sunset, storm, dusk, night). */
+export function setPiece(id: Place, mood = 0) {
   const layer = document.createElement("canvas");
   layer.width = 720;
   layer.height = 1000;
@@ -158,6 +162,7 @@ export function setPiece(id: Place) {
   g.fillStyle = vignette;
   g.fillRect(0, 0, 720, 1000);
   return (out: G, t: number) => {
+    if (LAND[id] && scene(out, LAND[id]!, mood)) return;
     out.drawImage(layer, 0, 0);
     out.fillStyle = accent + "72";
     for (let i = 0; i < 27; i++) {

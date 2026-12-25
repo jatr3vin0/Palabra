@@ -1,4 +1,5 @@
-import { surround } from "../stage";
+import { stage as glass, surround } from "../stage";
+import { art, fill, floor } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -594,7 +595,9 @@ export function vault(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#171734";
     g.fillRect(0, 0, 720, 1000);
+    const painted = floor(g, ["castle", "earth", "snow", "dungeon", "metal"][(sector + stage - 1) % 5], glass.l - 20, glass.t - 20, glass.r - glass.l + 40, glass.b - glass.t + 40, { size: 300 });
     surround(g, X(0), X(8), 72, Y(0), Y(80), 61, (x, y, k) => {
+      if (fill(g, "stoneblock", x - 36, y - 31, 72, 62)) return;
       slab(g, x - 33, y - 29, 66, 59, "#555b89");
       slab(g, x - 30, y - 27, 60, 45, "#8491bf");
       if (k % 5 === 0) slab(g, x - 17, y - 21, 34, 26, "#ffd66c");
@@ -603,26 +606,32 @@ export function vault(c: GameCtx, radio = false) {
     for (let i = 0; i < N; i++) {
       const x = X(i),
         y = Y(i);
-      slab(g, x - 35, y - 30, 70, 60, i % 2 ? tones[(sector + stage - 1) % 5] : "#242342", 8);
-      if (wall[i] === 1) {
+      if (!painted) slab(g, x - 35, y - 30, 70, 60, i % 2 ? tones[(sector + stage - 1) % 5] : "#242342", 8);
+      else if (i % 2) { g.fillStyle = "#00000018"; g.fillRect(x - 36, y - 30.5, 72, 61); }
+      if (wall[i] === 1 && fill(g, "stoneblock", x - 36, y - 31, 72, 62)) {
+        // a stone nobody can blow up
+      } else if (wall[i] === 1) {
         slab(g, x - 33, y - 29, 66, 59, "#555b89");
         slab(g, x - 30, y - 27, 60, 45, "#8491bf");
         slab(g, x - 17, y - 21, 34, 26, "#59648f");
       } else if (wall[i] === 2) {
-        slab(g, x - 33, y - 29, 66, 58, "#bc7347");
-        slab(g, x - 26, y - 26, 52, 52, "#763947");
-        for (const k of [-1, 1]) line(g, x - 23, y + k * 23, x + 23, y - k * 23, "#eea955", 9);
+        const box = fill(g, "crate", x - 34, y - 31, 68, 62);
+        if (!box) slab(g, x - 33, y - 29, 66, 58, "#bc7347");
+        if (!box) slab(g, x - 26, y - 26, 52, 52, "#763947");
+        if (!box) for (const k of [-1, 1]) line(g, x - 23, y + k * 23, x + 23, y - k * 23, "#eea955", 9);
         if (i === exit) {
           ring(g, x, y, 30, "#ffea87");
           slab(g, x - 26, y - 15, 52, 30, "#50234c");
           label(g, "➜", x, y, 32, "#fff8b2");
         } else if (prize[i]) label(g, prize[i] === 3 ? "📡" : prize[i] === 1 ? "📦" : "🛢️", x, y, 30);
       } else if (i === exit) {
-        slab(g, x - 28, y - 31, 56, 62, masks.length ? "#82455b" : "#16b997");
-        label(g, masks.length ? "▥" : "➜", x, y, 36);
+        if (art(g, masks.length ? "lockdoor" : "exitdoor", x, y + 32, 74, { at: 1 })) { if (!masks.length) ring(g, x, y, 38 + 3 * Math.sin(time * 6), "#7dffd8"); }
+        else slab(g, x - 28, y - 31, 56, 62, masks.length ? "#82455b" : "#16b997");
+        if (!painted) label(g, masks.length ? "▥" : "➜", x, y, 36);
       } else if (prize[i]) label(g, prize[i] === 3 ? "📡" : prize[i] === 1 ? "🔥" : "💣", x, y, 30, "#ffdd73");
       if (i === 36 && wall[i]) label(g, "⚠", x, y, 21);
       if (glow[i]) {
+        if (art(g, "e-boom", x, y, 80 + Math.sin(time * 28) * 6)) continue;
         oval(g, x, y, 35, 30, "#ff6330");
         oval(g, x, y, 26 + Math.sin(time * 28) * 4, 26, "#ffd66c");
         label(g, "✦", x, y, 46);
@@ -654,14 +663,16 @@ export function vault(c: GameCtx, radio = false) {
     for (const a of seeds) {
       const x = X(a.pos),
         y = Y(a.pos);
-      oval(g, x, y, 26, 26, "#ce4685");
+      const pic = art(g, "bomb", x + 3, y - 3, 60 + 5 * Math.sin(time * 14));
+      if (!pic) oval(g, x, y, 26, 26, "#ce4685");
       ring(g, x, y, 32, "#ffe884", a.wait / 1.85);
-      label(g, "✦", x, y, 32);
+      if (!pic) label(g, "✦", x, y, 32);
     }
     for (const a of masks) {
       const x = X(a.pos) + (X(a.prev) - X(a.pos)) * a.slide,
         y = Y(a.pos) + (Y(a.prev) - Y(a.pos)) * a.slide;
       if (a.kind === 2) ring(g, x, y, 28, "#ff916b");
+      if (art(g, a.kind ? "horned3" : "horned2", x, y + 30, 72, { at: 1, flip: X(a.prev) > X(a.pos) })) continue;
       oval(g, x, y, 30, 27, a.kind ? "#ee9841" : "#cb508b");
       slab(g, x - 25, y - 12, 50, 21, "#40224e");
       for (const k of [-1, 1]) oval(g, x + k * 10, y - 2, 6, 7, "#ffefa7");

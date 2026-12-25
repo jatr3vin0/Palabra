@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [beam lenses]
+import { art, floor } from "./paint";
 import { stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
@@ -396,7 +397,13 @@ export function siege(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#221c46";
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 13; i++) {
+    const W = stage.r - stage.l + 40, painted = floor(g, "metal", stage.l - 20, stage.t - 20, W, stage.b - stage.t + 40, { size: 300, oy: -t * 116 });
+    if (painted) { g.fillStyle = metal; g.globalAlpha = 0.42; g.fillRect(stage.l - 20, stage.t - 20, W, stage.b - stage.t + 40); g.globalAlpha = 1; }
+    if (painted) for (let i = 0; i < 6; i++) for (const j of [-1, 1]) {
+      const h = ((i * 226 + t * 116) % 1356) - 170;
+      for (let u = j < 0 ? 44 : 676; u > stage.l - 90 && u < stage.r + 90; u += j * 170) art(g, i % 2 ? "cubeviolet" : ["cubeteal", "cubeblue", "cubegold", "cubered", "cubeteal"][sector], u, h + (Math.abs(u - 360) > 400 ? 113 : 0), 96);
+    }
+    for (let i = 0; !painted && i < 13; i++) {
       const h = ((i * 89 + t * 116) % 1157) - 100,
         a = 360 + 100 * Math.sin(i * (3 - sector * 0.5));
       slab(g, a - 180, h, 360, 86, metal, 12);
@@ -426,32 +433,43 @@ export function siege(c: GameCtx, radio = false) {
     if (town)
       sites.forEach((s, i) => {
         if (blocks[i]) {
-          slab(g, 47 + 240 * i, town - 29, 146, 58, "#544465", 8);
+          if (!art(g, "platsteel", 120 + 240 * i, town, 168, { wide: true })) slab(g, 47 + 240 * i, town - 29, 146, 58, "#544465", 8);
           label(g, s, 120 + 240 * i, town, 22);
         }
       });
     for (const a of medals) {
+      if (art(g, a.kind === 3 ? "star" : a.kind === 1 ? "bomb" : "gemgreen", a.x, a.y, 44)) continue;
       label(g, a.kind === 3 ? "✧" : a.kind === 1 ? "◎" : "◆", a.x, a.y, 28, "#fff494");
     }
-    if (fairy > 0) label(g, "✧", x + 58 * Math.cos(t * 4), y + 58 * Math.sin(t * 4), 46, "#fff186");
+    if (fairy > 0 && !art(g, "star", x + 58 * Math.cos(t * 4), y + 58 * Math.sin(t * 4), 40)) label(g, "✧", x + 58 * Math.cos(t * 4), y + 58 * Math.sin(t * 4), 46, "#fff186");
     if (points) label(g, points + " ×" + combo, 355, 237, 21);
     for (const a of foes) {
       if (a.ground) {
+        const d = Math.atan2(y - a.y, x - a.x);
+        if (!art(g, "cannon", a.x, a.y, 96, { rot: d + Math.PI / 2 })) {
         slab(g, a.x - 38, a.y - 37, 76, 74, "#a86c4b", 13);
         oval(g, a.x, a.y, 26, 26, "#442e47");
-        const d = Math.atan2(y - a.y, x - a.x);
         line(g, a.x, a.y, a.x + 55 * Math.cos(d), a.y + 55 * Math.sin(d), "#ffad64", 16);
+        }
         label(g, a.badge ? "↑" : "↗", a.x, a.y - 48, 26, vulnerable(a) ? "#afffca" : "#ff9861");
-      } else for (const j of [-1, 1]) line(g, a.x, a.y + 20, a.x + j * 33, a.y - 17, "#fa6988", 17);
+      } else if (art(g, sector % 2 ? "hoverer" : "shipviolet", a.x, a.y, 74, { rot: sector % 2 ? 0 : Math.PI })) continue;
+      else for (const j of [-1, 1]) line(g, a.x, a.y + 20, a.x + j * 33, a.y - 17, "#fa6988", 17);
       oval(g, a.x, a.y, 10, 10, "#fff3ae");
     }
     if (t >= arrival) {
-      slab(g, pos(0) - 54, 237, 422, 125, "#877ab3", 48);
+      if (!art(g, "platsteel", pos(0) + 157, 316, 470, { wide: true })) slab(g, pos(0) - 54, 237, 422, 125, "#877ab3", 48);
       for (let i = 0; i < 3; i++) {
         if (!hp[i]) continue;
         const a = i === 2 && !core() ? pos(0) + 157 : pos(i);
+        const shut = i === 2 && !core();
+        if (art(g, i === 2 ? "bossalien" : "robotguard", a, 300, i === 2 ? 150 : 118, { alpha: shut ? 0.6 : 1 })) {
+          ring(g, a, 308, i === 2 ? 74 : 62, "#fff", hp[i] / (i === 2 ? 54 + l * 2 : 25 + l));
+          if (i === 2 && (shut || c.progress < c.goal)) label(g, "🔒", a, 350, 36);
+          if (i === current()) ring(g, a, 308, i === 2 ? 84 : 72, "#afffca");
+          continue;
+        }
         oval(g, a, 308, 56, 56, "#17162f");
-        oval(g, a, 308, 34, 34, i === 2 && !core() ? "#615a94" : "#ff528b");
+        oval(g, a, 308, 34, 34, shut ? "#615a94" : "#ff528b");
         ring(g, a, 308, 44, "#fff", hp[i] / (i === 2 ? 54 + l * 2 : 25 + l));
         label(g, i === 2 && (!core() || c.progress < c.goal) ? "🔒" : "✦", a, 310, 36);
         if (i === current()) ring(g, a, 308, 53, "#afffca");
@@ -463,12 +481,12 @@ export function siege(c: GameCtx, radio = false) {
       oval(g, b.x, b.y, 14, 14, "#ff4957");
       oval(g, b.x, b.y, 8, 8, "#ffeb7a");
     }
-    for (const j of [-1, 1]) {
-      line(g, x, y - 19, x + j * 51, y + 27, "#deacff", 21);
-      line(g, x + j * 24, y + 17, x + j * 24, y + 47 + 7 * Math.sin(t * 40), "#50f3fe", 10);
-    }
+    for (const j of [-1, 1]) line(g, x + j * 12, y + 27, x + j * 12, y + 57 + 9 * Math.sin(t * 40), "#50f3fe", 9);
+    if (!art(g, "shiphero", x, y, 112)) {
+    for (const j of [-1, 1]) line(g, x, y - 19, x + j * 51, y + 27, "#deacff", 21);
     oval(g, x, y, 18, 43, "#9953ee");
     oval(g, x, y - 11, 10, 20, "#c0fffa");
+    }
     if (immune > 0) ring(g, x, y, 61, "#9bfffb");
     if (flash > 0) ring(g, x, y, (0.8 - flash) * 1140, "#fff", 1);
     slab(g, 12, 160, 696, 53, "#130f30", 17);

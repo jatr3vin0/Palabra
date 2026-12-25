@@ -1,4 +1,5 @@
-import { across, more } from "../stage";
+import { across, more, stage } from "../stage";
+import { art, fill, floor } from "./paint";
 import { effect } from "./coach";
 import { onSurge } from "./surge";
 import { padStart } from "./padStart";
@@ -518,7 +519,8 @@ export function delta(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = terrain[(level - 1 + sector * 3) % terrain.length];
     g.fillRect(0, -200, 720, 1700);
-    for (let i = 0; i < more(160); i++) {
+    const land = (level - 1 + sector * 3) % 5, painted = floor(g, ["meadow", "earth", "snow", "sunset", "cave"][land], stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40, { size: 360, oy: -scroll });
+    for (let i = 0; !painted && i < more(160); i++) {
       const x = across(i * 227),
         y = (i * 101 + scroll) % 1400;
       oval(g, x, y, 18 + (i % 23), 23 + (i % 13), "#102e4233");
@@ -527,9 +529,21 @@ export function delta(c: GameCtx, radio = false) {
     for (let i = 0; i < 2; i++) {
       g.beginPath();
       for (let y = 100; y <= 1400; y += 16) g.lineTo(river(scroll - y + 180), y);
-      g.strokeStyle = i ? "#218496" : "#e4c984";
+      g.strokeStyle = i ? "#218496" : ["#e4c984", "#c99a5c", "#ffffff", "#e8b47a", "#8f93b8"][land];
       g.lineWidth = i ? 102 : 124;
       g.stroke();
+    }
+    if (painted) {
+      g.save(); g.beginPath();
+      for (let y = 100; y <= 1400; y += 16) g.lineTo(river(scroll - y + 180) - 51, y);
+      for (let y = 1396; y >= 100; y -= 16) g.lineTo(river(scroll - y + 180) + 51, y);
+      g.closePath(); g.clip();
+      floor(g, "river", stage.l - 20, 100, stage.r - stage.l + 40, stage.b - 80, { size: 300, oy: -scroll * 1.12 });
+      g.restore();
+      for (let i = 0; i < more(26); i++) {
+        const x = across(i * 227), y = ((i * 211 + scroll) % 1400) - 130;
+        if (Math.abs(x - river(scroll - y + 180)) > 126) { const thing = [["treetop", "treetop", "housetop"], ["boulder", "housetop", "boulder"], ["boulder", "housetop", "boulder"], ["housetop", "boulder", "treetop"], ["boulder", "crystal", "boulder"]][land][i % 3]; art(g, thing, x, y, [104, 84, 118][i % 3], { rot: thing === "treetop" || thing === "boulder" ? i : 0 }); }
+      }
     }
     for (const a of ruins) {
       const y = mapY(a.m);
@@ -549,21 +563,22 @@ export function delta(c: GameCtx, radio = false) {
     if (span > 0) for (const x of [0, 720 - span]) slab(g, x, 220, span, 780, "#352d49");
 
     if (guard && scroll > 1930) {
-      const tint = cycle >= 1.2 ? "#6affd8" : "#ff9662";
-      for (const sign of [-1, 1]) {
+      const tint = cycle >= 1.2 ? "#6affd8" : "#ff9662", saucer = art(g, "mothship1", 360 + Math.cos(time * 4) * 8, 400, 330, { wide: true });
+      if (!saucer) for (const sign of [-1, 1]) {
         const x = 360 + sign * (105 + Math.cos(time * 4) * 20);
         slab(g, x - 49, 358, 98, 115, "#13162c", 22);
         slab(g, x - 37, 365, 74, 84, sector === 2 ? "#ad3862" : sector === 1 ? "#926052" : "#386d8f", 15);
         for (let k = 0; k < 3; k++) line(g, x - 23, 383 + k * 18, x + 23, 383 + k * 18, tint, 6);
         oval(g, x, 473, 19, 10 + Math.sin(time * 20) * 7, "#ffb639");
       }
-      oval(g, 360, 410, 89, 79, "#282548");
+      if (saucer) oval(g, 360, 410, 52, 52, "#282548cc"); else oval(g, 360, 410, 89, 79, "#282548");
       ring(g, 360, 410, 60, cycle >= 1.2 ? "#75ffae" : "#ff6c66");
       say(g, pending ? "⌛" : cycle >= 1.2 ? "◎" : "×", 360, 410, 56, tint);
       for (let j = 0; j < guard; j++) slab(g, 360 - guard * 23 + j * 46, 309, 38, 17, tint, 6);
     }
     // The answer towers stand in the same lanes, so the pillars sink while a word is up.
     for (const x of signal ? [] : [168, 552]) {
+      if (art(g, "boulder", x, mapY(740), 96, { rot: time * 2 })) continue;
       g.save();
       g.translate(x, mapY(740));
       g.rotate(time * 3);
@@ -585,10 +600,11 @@ export function delta(c: GameCtx, radio = false) {
     }
     for (const a of drones)
       if (a.hard) {
+        if (art(g, "hoverer", a.x, a.y, 74)) continue;
         oval(g, a.x, a.y, 42, 25, "#293450");
         ring(g, a.x, a.y, 31, "#cfb8ff");
         line(g, a.x - 16, a.y, a.x + 16, a.y, "#fff", 7);
-      } else ship(g, a.x, a.y, "#f66657", -1);
+      } else if (!art(g, "jetred", a.x, a.y, 92, { rot: Math.PI })) ship(g, a.x, a.y, "#f66657", -1);
     for (const a of sparks) {
       oval(g, a.x, a.y, 14, 14, "#ff7f3a");
       oval(g, a.x, a.y, 7, 7, "#fff7a5");
@@ -597,6 +613,7 @@ export function delta(c: GameCtx, radio = false) {
       const x = a.x,
         y = mapY(a.m);
       if (y < 135 || y > 1070) continue;
+      if (!fill(g, a.off ? (a.verdict === "✓" ? "slab1" : a.verdict ? "blk6" : "slab3") : "slab2", x - 56, y - 56, 112, 112)) {
       slab(g, x - 54, y - 54, 108, 108, "#314252", 15);
       slab(
         g,
@@ -607,6 +624,7 @@ export function delta(c: GameCtx, radio = false) {
         a.off ? (a.verdict === "✓" ? "#24705f" : a.verdict ? "#ab2533" : "#314252") : "#cc7352",
         12,
       );
+      }
       if (!a.off) {
         const angle = Math.atan2(plane.y - y, plane.x - x);
         line(g, x, y, x + Math.cos(angle) * 64, y + Math.sin(angle) * 64, "#ff815b", 9);
@@ -653,7 +671,7 @@ export function delta(c: GameCtx, radio = false) {
         g.save();
         g.translate(wingX(i), plane.y + 39 + 6 * Math.sin(time * 6 + i));
         g.scale(0.7, 0.7);
-        ship(g, 0, 0, "#fce262");
+        if (!art(g, "jetwhite", 0, 0, 104)) ship(g, 0, 0, "#fce262");
         g.restore();
       }
       if (shield || blink > 0) ring(g, plane.x, plane.y, 51, blink > 0 ? "#fff" : "#7fe6fb");
@@ -661,7 +679,7 @@ export function delta(c: GameCtx, radio = false) {
       g.translate(plane.x, plane.y);
       g.rotate(bank * 0.38);
       oval(g, 0, 43, 10, 17 + 7 * Math.sin(time * 25), salvo ? "#ffe16a" : "#47d9ff");
-      ship(g, 0, 0, "#44daeb");
+      if (!art(g, "jetblue", 0, 0, 122)) ship(g, 0, 0, "#44daeb");
       g.restore();
     }
     slab(g, 0, 160, 720, 62, "#142740", 0);

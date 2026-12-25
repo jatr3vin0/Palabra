@@ -1,4 +1,5 @@
 import { across, more, stage } from "../stage";
+import { art, scene, fill } from "./paint";
 import { padStart } from "./padStart";
 import { onSurge } from "./surge";
 
@@ -489,11 +490,14 @@ export function outpost(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < more(95); i++) oval(g, across(i * 1537), (i * 669 + clock * 15) % 1000, 1 + (i % 3), 2, "#8da5df88");
+    const painted = scene(g, zone % 2 ? "planet" : "space", zone === 4 ? 4 : 0, { scroll: clock * 3 });
+    for (let i = 0; i < (painted ? 0 : more(95)); i++) oval(g, across(i * 1537), (i * 669 + clock * 15) % 1000, 1 + (i % 3), 2, "#8da5df88");
     const planet = zone % 2 ? 166 : 552;
-    oval(g, planet, 456, 149, 149, light + "42");
-    oval(g, planet - 26, 427, 142, 142, sky);
-    if (zone >= 1) {
+    if (!painted) {
+      oval(g, planet, 456, 149, 149, light + "42");
+      oval(g, planet - 26, 427, 142, 142, sky);
+    }
+    if (zone >= 1 && !painted) {
       g.save();
       g.translate(planet, 456);
       g.rotate(-0.38);
@@ -507,8 +511,7 @@ export function outpost(c: GameCtx, radio = false) {
     text(g, "◆ " + wave + " / 2", 111, 179, 24);
     text(g, String(score).padStart(6, "0"), 604, 179, 24, "#ffd45d");
     if (clock > 4) {
-      oval(g, bounty, 200, 28, 21, "#66dafe");
-      oval(g, bounty, 207, 52, 11, "#ffcd5c");
+      if (!art(g, "mothship1", bounty, 206, 66, { rot: Math.sin(clock * 4) * 0.1 })) oval(g, bounty, 207, 52, 11, "#ffcd5c");
     }
     if (beam > 0) {
       g.save();
@@ -531,6 +534,10 @@ export function outpost(c: GameCtx, radio = false) {
         v = call ? Math.min(Y(a), 480 + a.row * 26) : Y(a),
         col = ["#ff7599", "#a595ff", "#64e6d8"][a.row];
       const beat = Math.sin(clock * 9 + a.col) * 9;
+      if (art(g, "alien" + (a.row + 1) + (Math.floor(clock * 2 + a.col * 0.5) & 1 ? "a" : "b"), u, v, a.row === 2 ? 58 : 66, { rot: drop > 380 ? beat * 0.012 : 0 })) {
+        if (pauses[a.col]) ring(g, u, v, 38, "#98ffff");
+        continue;
+      }
       for (const j of [-1, 1]) {
         line(g, u + j * 16, v + 6, u + j * 29, v + 19 + beat, col, 8);
         line(g, u + j * 9, v - 11, u + j * 24, v - 27 - beat / 2, col, 6);
@@ -545,7 +552,7 @@ export function outpost(c: GameCtx, radio = false) {
       for (const j of [-1, 1]) oval(g, u + j * 11, v - 2, 5, 6, drop > 380 ? "#ff3232" : "#fff5bc");
       if (pauses[a.col]) ring(g, u, v, 38, "#98ffff");
     }
-    for (const a of cover) if (a.live) slab(g, a.x - 10, a.y - 10, 20, 20, "#67dcb7", 4);
+    for (const a of cover) if (a.live && !fill(g, "stoneblock", a.x - 11, a.y - 11, 22, 22)) slab(g, a.x - 10, a.y - 10, 20, 20, "#67dcb7", 4);
     if (lens >= 0 && charge) {
       const b = depot(lens);
       ring(g, b, 755, 42 + impact * 25, light);
@@ -598,12 +605,10 @@ export function outpost(c: GameCtx, radio = false) {
 
     line(g, stage.l + 12, 840, stage.r - 12, 840, "#f5608144", 3);
     if (shield) ring(g, x, 887, 56, "#93fff2");
-    for (const j of [-1, 1]) {
-      line(g, x, 882, x + j * 47, 914, "#4ec4fd", 21);
-      line(g, x + j * 37, 901, x + j * 37, 884, "#f7ce6d", 8);
+    if (!art(g, "shiphero", x, 886, 116)) {
+      slab(g, x - 13, 849, 26, 71, "#e9faff", 13);
+      oval(g, x, 890, 10, 18, "#4f59bc");
     }
-    slab(g, x - 13, 849, 26, 71, "#e9faff", 13);
-    oval(g, x, 890, 10, 18, "#4f59bc");
 
     if (wait) text(g, "✓", 360, 467, 75);
   }

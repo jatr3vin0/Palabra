@@ -63,6 +63,8 @@ const known = fs.existsSync(jsonPath) ? JSON.parse(fs.readFileSync(jsonPath, "ut
     await p.evaluate(() => window.__quest.play("aventura")); await wait(1200); await grab("platformer world map");
   } catch (e) { console.error("audit crashed:", e.message); }
   await b.close(); srv.kill();
+  // a mission title ("game: topic") is spoken as two recordings (missionLines in missions.ts), so the whole title needs none of its own
+  for (const x of [...seen.keys()]) { const [g, topic, more] = x.split(": "); if (topic && !more && have.has(g) && (have.has(topic) || have.has(topic[0].toUpperCase() + topic.slice(1)))) seen.delete(x); }
   const digits = /\d/;
   const missing = [...seen.keys()].filter((t) => !digits.test(t) && !have.has(t));
   const dynamic = [...seen.keys()].filter((t) => digits.test(t));

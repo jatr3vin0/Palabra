@@ -1,4 +1,5 @@
 import { surround } from "../stage";
+import { art, fill, scene } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -450,6 +451,9 @@ export function survey(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#092039";
     g.fillRect(0, 0, 720, 1000);
+    const painted = scene(g, ["deep", "ruins", "cave", "desert", "night"][basin % 5]);
+    if (painted) { g.fillStyle = "#06142a66"; g.fillRect(-400, 0, 1520, 1000); g.fillStyle = "#0b1c33d0"; g.fillRect(-400, 158, 1520, 60); }
+    const cover = (basin + board) % 2 ? "slab2" : "slab1";
     if (ping > 0) {
       g.save();
       g.globalAlpha = ping / 1.5;
@@ -461,6 +465,7 @@ export function survey(c: GameCtx, radio = false) {
     label(g, safe + " / " + (N - count), 495, 189);
     label(g, Math.max(0, Math.ceil(left)) + "s", 642, 189, 24, left < 25 ? "#ff9566" : "#8fe3ef");
     surround(g, X(0), X(n - 1), size, Y(0), Y(N - 1), rowHeight, (x, y, k) => {
+      if (fill(g, k % 3 ? cover : "stoneblock", x - 52, y - 47, 104, 94)) return;
       slab(g, x - 51, y - 46, 102, 92, "#1b4150", 13);
       slab(g, x - 51, y - 46, 102, 86, currents[(basin + board + (k % 3 ? 0 : 1)) % 5], 13);
     });
@@ -468,9 +473,11 @@ export function survey(c: GameCtx, radio = false) {
       const x = X(i),
         y = Y(i),
         open = visible[i] === 1;
-      slab(g, x - 51, y - 46, 102, 92, open ? "#20384c" : "#265668", 13);
+      const pic = fill(g, open ? "slab3" : cover, x - 52, y - 47, 104, 94);
+      if (pic && open) oval(g, x, y, 37, 33, "#1a1420c8");
+      if (!pic) slab(g, x - 51, y - 46, 102, 92, open ? "#20384c" : "#265668", 13);
       if (!open) {
-        slab(g, x - 51, y - 46, 102, 86, currents[(basin + board) % 5], 13);
+        if (!pic) slab(g, x - 51, y - 46, 102, 86, currents[(basin + board) % 5], 13);
         if (ping > 0) {
           const wave = Math.abs(Math.hypot(x - X(source), y - Y(source)) - (1.5 - ping) * 390);
           if (wave < 74) {
@@ -479,14 +486,14 @@ export function survey(c: GameCtx, radio = false) {
             g.globalAlpha = 1;
           }
         }
-        line(g, x - 34, y - 39, x + 33, y - 39, "#59a6b7", 4);
-        oval(g, x, y, 6, 6, "#9de1de55");
+        if (!pic) line(g, x - 34, y - 39, x + 33, y - 39, "#59a6b7", 4);
+        if (!pic) oval(g, x, y, 6, 6, "#9de1de55");
       }
       if ((retry || clear) && clue[i] < 0) {
         oval(g, x, y, 31, 31, clear ? "#51dba4" : "#f7826e");
-        label(g, "✹", x, y, 44, "#361f38");
+        if (!art(g, "bomb", x, y, 58)) label(g, "✹", x, y, 44, "#361f38");
       } else if (open && clue[i]) label(g, String(clue[i]), x, y, 55, colors[clue[i]]);
-      else if (visible[i] === 2) label(g, i === chest ? "📦" : "⚑", x, y, 32, "#ffe589");
+      else if (visible[i] === 2) { if (!art(g, i === chest ? "chest" : "e-finish", x, y, 66)) label(g, i === chest ? "📦" : "⚑", x, y, 32, "#ffe589"); }
       else if (maybe.has(i)) label(g, "?", x, y, 32);
       if (!started && i === 14) {
         ring(g, x, y, 20 + 17 * ((c.t * 1.45) % 1), "#6dfff1");

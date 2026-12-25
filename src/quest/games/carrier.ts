@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [parachute loads, landing bays]
+import { art, floor } from "./paint";
 import { across, stage } from "../stage";
 import { navigate, chosen } from "./listening";
 import { controls } from "./padStart";
@@ -30,7 +31,9 @@ function text(g: G, t: string, x: number, y: number, size = 27, col = "#fff8e5")
   g.textBaseline = "middle";
   g.fillText(t, x, y);
 }
-function plane(g: G, x: number, y: number, size: number, col: string, bank = 0) {
+function plane(g: G, x: number, y: number, size: number, col: string, bank = 0, pic = "jetwhite") {
+  oval(g, x + 10, y + 26, 46 * Math.abs(size), 20 * Math.abs(size), "#00275440");
+  if (art(g, pic, x, y, 142 * Math.abs(size), { rot: (size < 0 ? Math.PI : 0) + 0.24 * bank })) return;
   g.save();
   g.translate(x, y);
   const m = g.getTransform(), wide = Math.max(1, Math.hypot(m.a, m.b) / Math.hypot(m.c, m.d));
@@ -472,7 +475,8 @@ export function crossing(c: GameCtx, radio = false) {
     water.addColorStop(1, "#023665");
     g.fillStyle = water;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 53; i++) {
+    const painted = floor(g, "river", stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40, { size: 380, oy: -t * 129, mood: [0, 0, 2, 1, 4][sea] });
+    for (let i = 0; i < (painted ? 14 : 53); i++) {
       const u = across(i * 217),
         v = (t * 178 + i * 327) % 1020;
       line(g, u, v, u + 18, v - 3, "#b8fff448", 4);
@@ -480,6 +484,7 @@ export function crossing(c: GameCtx, radio = false) {
     for (let i = 0; i < 3; i++) {
       const u = 49 + i * 311 + Math.sin(i + sea) * 119,
         v = ((t * 129 + i * 679) % 1590) - 277;
+      if (art(g, sea >= 3 ? "islandfire" : "islandgreen", u, v, [330, 270, 380][i], { rot: i * 1.3 })) continue;
       g.save();
       g.translate(u, v);
       g.rotate(0.32 * sea);
@@ -513,6 +518,7 @@ export function crossing(c: GameCtx, radio = false) {
           continue;
         }
         for (const d of [-1, 1]) line(g, u, v + 27, u + d * 38, v - 109, "#defff461", 8);
+        if (art(g, "warship", u, v, 168, { rot: Math.PI })) continue;
         oval(g, u, v, 26, 69, "#0a284c");
         slab(g, u - 20, v - 46, 40, 97, "#657d99", 14);
         slab(g, u - 16, v - 29, 32, 39, "#2a364d", 7);
@@ -542,11 +548,11 @@ export function crossing(c: GameCtx, radio = false) {
       text(g, "⚑ " + Math.ceil(13 - landing), 360, 285, 37);
     }
     if (t >= finalTime && !landing) {
-      plane(g, big(), 308, -1.52, "#a04749");
+      plane(g, big(), 308, -1.62, "#a04749", 0, "biplane");
       if (c.progress < c.goal - 1) text(g, "🔒", big(), 305, 38);
       slab(g, 175, 207, (370 * heavy) / max, 13, "#ffc057", 6);
     }
-    for (const a of flyers) if (a.y > 165) plane(g, a.x, a.y, -0.59, "#fa8354");
+    for (const a of flyers) if (a.y > 165) plane(g, a.x, a.y, -0.62, "#fa8354", 0, sea % 2 ? "jetblue" : "jetred");
     if (tag) text(g, "✧", tag.x, tag.y, 40);
     if (crewY > 0) {
       oval(g, 360, crewY - 30, 44, 26, "#fff");
@@ -581,14 +587,14 @@ export function crossing(c: GameCtx, radio = false) {
         c.item(g, w, drop!.mode, u, dy, 88, { hl: +(c.hintOn && w === drop!.target) });
       });
     slab(g, 20, 155, 680, 51, "#112e4f", 18);
-    text(g, formation + " / " + groups, 129, 181);
-    text(g, "◆ " + clears, 347, 181);
+    text(g, formation + " / " + groups, 90, 181);
+    text(g, "◆ " + clears, 250, 181);
+    if (!landing) text(g, "↻ " + loops, 400, 181);
     for (let j = 0; j < 3; j++) slab(g, 521 + j * 38, 172, 32, 18, j < hull ? "#74ffff" : "#243147", 5);
     if (deck)
       deck.options.forEach((w, i) =>
         c.item(g, w, deck!.mode, carrier(), runway(i), 88, { hl: +(c.hintOn && w === deck!.target) }),
       );
-    if (!landing) text(g, "↻ " + loops, 360, 826, 32);
   }
   onSurge(c, () => {
     rain.length = 0;

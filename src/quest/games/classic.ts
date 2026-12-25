@@ -1,4 +1,5 @@
-import { surround } from "../stage";
+import { surround, stage } from "../stage";
+import { art, fill, floor } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -425,6 +426,9 @@ export function chase(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#0d132c";
     g.fillRect(0, 0, 720, 1000);
+    const land = [["meadow", "hedge"], ["dungeon", "stoneblock"], ["snow", "ice"], ["night", "slab2"], ["castle", "slab1"]][(zone + map - 1) % 5];
+    floor(g, land[0], stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40, { size: 340, dim: 0.42 });
+    slab(g, X(0) - 26, 158, X(N - 1) - X(0) + 52, 46, "#0d132cd9", 14);
     label(g, "⚑ " + map + " / 2", 96, 181, 22);
     label(g, String(points).padStart(6, "0"), 360, 181, 22, "#ffd271");
     label(g, "● " + dots.size, 618, 181, 22);
@@ -432,14 +436,17 @@ export function chase(c: GameCtx, radio = false) {
     for (const h of hunters) counts[quadrant(h.a)]++;
     const safe = counts.indexOf(Math.min(...counts));
     surround(g, X(0) - 26, X(N - 1) + 26, 50, Y(0), Y(168), 44, (x, y) => {
+      if (fill(g, land[1], x - 25, y - 22, 50, 46)) return;
       slab(g, x - 24, y - 21, 48, 42, walls[(zone + map - 1) % 5], 10);
       slab(g, x - 19, y - 19, 38, 38, "#192555", 8);
     }, 0.45);
     for (let n = 0; n < 169; n++) {
       if (!roads[n].length) {
-        slab(g, X(n) - 24, Y(n) - 21, 48, 42, walls[(zone + map - 1) % 5], 10);
-        slab(g, X(n) - 19, Y(n) - 19, 38, 38, "#192555", 8);
-      } else if (stars.has(n)) label(g, "★", X(n), Y(n), 42, "#ffde61");
+        if (!fill(g, land[1], X(n) - 26, Y(n) - 23, 53, 48)) {
+          slab(g, X(n) - 24, Y(n) - 21, 48, 42, walls[(zone + map - 1) % 5], 10);
+          slab(g, X(n) - 19, Y(n) - 19, 38, 38, "#192555", 8);
+        }
+      } else if (stars.has(n)) { if (!art(g, "star", X(n), Y(n), 46 + 4 * Math.sin(c.t * 5))) label(g, "★", X(n), Y(n), 42, "#ffde61"); }
       else if (dots.has(n))
         oval(g, X(n), Y(n), quadrant(n) === safe ? 7 : 5, 5, quadrant(n) === safe ? "#6fffff" : "#ffeaba");
     }
@@ -475,6 +482,7 @@ export function chase(c: GameCtx, radio = false) {
       if (call && fruit.some((v) => Math.min(dist[h.a][v], dist[h.from][v]) <= 1)) g.globalAlpha = 0.17;
       const color = fright ? (fright < 1 && Math.sin(t * 24) > 0 ? "white" : "#5195ef") : palette[i];
       if (fright) ring(g, 0, 0, 24 + Math.sin(t * 9) * 3, "#65fff3");
+      if (!(fright && fright < 1 && Math.sin(t * 24) > 0) && art(g, fright ? "germscared" : "germ" + ["yellow", "purple", "blue", "green"][i % 4], 0, -3, 56, { rot: Math.sin(t * 7 + i) * 0.14 })) { g.restore(); continue; }
       g.save();
       g.rotate(t * (fright ? -4 : 2));
       for (let j = 0; j < 6; j++) {
@@ -491,11 +499,9 @@ export function chase(c: GameCtx, radio = false) {
     if (grace) ring(g, 0, 0, 23, "#78ffda");
     if (dead) label(g, "✹", 0, 0, 53);
     else {
-      if (d >= 0) g.rotate([Math.PI, -Math.PI / 2, Math.PI / 2, 0][d]);
+      if (d >= 0) g.rotate([0, -Math.PI / 2, Math.PI / 2, 0][d]);
+      if (!art(g, Math.sin(t * 22) > 0 ? "muncher1" : "muncher2", 0, 0, 56, { flip: d === 0 }))
       oval(g, 0, 0, 20, 18, "#86f6b2");
-      oval(g, -11, -13, 10, 9, "#2fc2a0");
-      oval(g, 5, -6, 6, 6, "#193052");
-      line(g, 10, 7, 22, 6 + Math.sin(t * 33) * 4, "#144444", 4);
     }
     g.restore();
     if (call)

@@ -1,4 +1,5 @@
 import { across, more } from "../stage";
+import { art, fill, scene, who } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -529,7 +530,8 @@ export function frost(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < more(11); i++) {
+    const painted = scene(g, zone === 4 ? "peaks" : "snow", [0, 4, 3, 1, 2][zone]);
+    for (let i = 0; !painted && i < more(11); i++) {
       const x = across(i * 149);
       g.fillStyle = i % 2 ? "#203b62" : ridge;
       g.beginPath();
@@ -544,6 +546,8 @@ export function frost(c: GameCtx, radio = false) {
     g.translate(0, 119);
     g.scale(1, 0.77);
     for (const a of ice) {
+      const parts = Math.max(1, Math.round((a.right - a.left) / 190)), w = (a.right - a.left) / parts;
+      if ([...Array(parts)].every((_, i) => fill(g, "platsnow", a.left + i * w - 1, a.y - 12, w + 2, 62))) continue;
       slab(g, a.left, a.y, a.right - a.left, 23, "#417ec3");
       for (let x = a.left + 19; x < a.right - 9; x += 53)
         line(g, x, a.y, x, a.y + 23 + Math.abs(Math.sin(x) * 22), "#639cdb", 9);
@@ -568,7 +572,9 @@ export function frost(c: GameCtx, radio = false) {
       const x = a.x,
         y = a.ice.y - 33;
       oval(g, x, y + 23, 30, 9, "#162243");
+      const pic = a.max > 3 ? who(g, a.timer < 0.8 ? "ogro-7" : "ogro-1", x, y + 34, 136, clock, { flip: a.dir < 0 } as never) : art(g, a.angry ? "horned3" : a.mark ? "horned2" : "horned1", x, y + 34, 82, { at: 1, flip: a.dir < 0 });
       const fur = a.max > 3 ? "#a473f6" : a.angry ? "#ff8b29" : a.mark ? "#4476b8" : "#d84b61";
+      if (!pic) {
       for (const k of [-1, 1]) {
         oval(g, x + k * 18, y - 23, 9, 12, fur);
         oval(g, x + k * 15, y + 22, 13, 8, "#343454");
@@ -579,6 +585,7 @@ export function frost(c: GameCtx, radio = false) {
       for (const k of [-1, 1]) {
         oval(g, x + 11 * k, y - 4, 10, 11, "#fff");
         oval(g, x + 11 * k + 4 * a.dir, y - 4, 4, 5, "#282141");
+      }
       }
 
       if (a.max > 3)
@@ -600,11 +607,12 @@ export function frost(c: GameCtx, radio = false) {
     for (const a of rolls) {
       const r = size(a);
       for (let j = 1; j <= 5; j++) oval(g, a.x - j * a.dx * 0.026, a.y - 10 - j * 2, 22 - j * 3, 11, "#c7f8ff88");
+      if (art(g, "snowball", a.x, a.y - r, r * 2.2, { rot: clock * 9 * Math.sign(a.dx || 1) })) continue;
       oval(g, a.x, a.y - r, r, r, "#bfe2ff");
       oval(g, a.x, a.y - r - 5, r - 6, r - 7, "white");
       line(g, a.x, a.y - 37, a.x + 26 * Math.cos(clock * 15), a.y - 37 + 26 * Math.sin(clock * 15), "#75c2f4", 9);
     }
-    for (const p of snow) oval(g, p.x, p.y, 13, 13, "#fff");
+    for (const p of snow) if (!art(g, "snowball", p.x, p.y, 34, { rot: clock * 8 })) oval(g, p.x, p.y, 13, 13, "#fff");
     for (const p of shots) oval(g, p.x, p.y, 14, 14, "#ff9864");
     if (!retry) {
       g.save();

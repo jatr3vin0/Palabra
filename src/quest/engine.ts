@@ -8,6 +8,7 @@
  *            Perks only change play (lives/hints/speed) — recording a word is
  *            always the truth, and an assisted (hinted) answer is not scored.
  */
+import "./emo";
 import { stage } from "./stage";
 import { FX, shuffle, type Look } from "./draw";
 import { drawItem } from "./draw";
@@ -89,7 +90,7 @@ export interface GameCtx {
   extraCoins: number;
   /** End the game now (used by exams, which decide pass/fail themselves). */
   finish(win: boolean): void;
-  item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string; box?: number }): void;
+  item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string; box?: number; /** the card under it is light already: no board of its own */ bare?: boolean }): void;
   held(d: Dir): boolean;
   sfx(k: "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump"): void;
 }
@@ -411,7 +412,7 @@ export class Session implements GameCtx {
   held(d: Dir): boolean {
     return this.engine.held(d);
   }
-  item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string; box?: number }): void {
+  item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string; box?: number; /** the card under it is light already: no board of its own */ bare?: boolean }): void {
     drawItem(g, w, mode, x, y, size, o);
   }
   sfx(k: "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump"): void {

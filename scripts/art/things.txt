@@ -1,0 +1,553 @@
+# THINGS AND PLACES OF THE GAMES. sheet|name|what it is. "obj..." = 12 separate things on one sheet (cut by scripts/art/cut.py things), "bg-..." = one painting that fills the glass
+objmap1|st1|the City of Destruction: a crowded dark old walled town with crooked roofs, black smoke-stained towers and a cracked gate, on a small round piece of ground
+objmap1|st2|a golden wheat field with a wooden signpost and a small shining light on the horizon hill, on a small round piece of ground
+objmap1|st3|a green swamp pond with reeds, lily pads, a frog and stepping stones, on a small round piece of ground
+objmap1|st4|a neat little village: three tidy cottages with red roofs around a well, on a small round piece of ground
+objmap1|st5|a steep bare red-brown mountain with lightning-cracked rocks and a narrow path, on a small round piece of ground
+objmap1|st6|a narrow tall wooden gate in a stone arch, light shines through the gap, on a small round piece of ground
+objmap1|st7|a large stone house with columns, a lantern over the door and steps, on a small round piece of ground
+objmap1|st8|a dusty room corner: a wooden broom, a bucket and a heap of dust on floor boards
+objmap1|st9|two wooden chairs side by side, one with a neat cushion, one kicked over with spilled gold coins
+objmap1|st10|a stone fireplace wall with a bright fire
+objmap1|st11|a round stone garden bath with clear water, surrounded by rose bushes
+objmap1|st12|a heap of straw with a wooden rake and a small golden crown hanging above it
+objmap2|st13|a road between two long high brick walls, on a small round piece of ground
+objmap2|st14|a wooden cross on a green hill at sunrise, on a small round piece of ground
+objmap2|st15|a grassy hollow with three sleeping men lying side by side under a tree, on a small round piece of ground
+objmap2|st16|a very steep green hill with a zigzag path to the top, on a small round piece of ground
+objmap2|st17|a shady wooden arbor covered with vines and a bench, on a small round piece of ground
+objmap2|st18|the dark entrance of a mountain pass with a giant's huge spiked club leaning at the rock, on a small round piece of ground
+objmap2|st19|two stone posts with two lions on chains, a narrow path between them, on a small round piece of ground
+objmap2|st20|a beautiful white palace with blue roofs, golden tips and flags, on a small round piece of ground
+objmap2|st21|a deep rocky valley with dragon claw marks and a broken shield on the ground, on a small round piece of ground
+objmap2|st22|a dark narrow valley path between black cliffs with bare twisted trees, on a small round piece of ground
+objmap2|st23|a big cave mouth with old bones and torches, on a small round piece of ground
+objmap2|st24|a cosy roadside inn with a steaming pot sign, lit windows, on a small round piece of ground
+objmap3|st25|a colourful fair: striped tents, flags and a small carousel, on a small round piece of ground
+objmap3|st26|a stone courthouse with a large golden pair of scales in front, on a small round piece of ground
+objmap3|st27|a friendly farmhouse with a garden fence and flowers, on a small round piece of ground
+objmap3|st28|a silver mine: a timber-framed tunnel in a hill with a cart full of silver, on a small round piece of ground
+objmap3|st29|a tall white pillar of salt shaped like a woman in a cloak looking back, in the desert, on a small round piece of ground
+objmap3|st30|a clear river between green meadows with fruit trees full of red apples, on a small round piece of ground
+objmap3|st31|a wet meadow with a broken fence stile and puddles, a rain cloud above, on a small round piece of ground
+objmap3|st32|a grim dark castle with a huge iron door and a big key hanging, on a small round piece of ground
+objmap3|st33|green mountains with snowy tops, sheep and a shepherd's hut, on a small round piece of ground
+objmap3|st34|a high rock cliff with a warning fence at the edge, on a small round piece of ground
+objmap3|st35|old gravestones on a misty hill with a bare tree, on a small round piece of ground
+objmap3|st36|a crossroads with a wooden signpost with two blank arrows and a hunting net lying on one of the paths, on a small round piece of ground
+objmap4|st37|an enchanted forest: tall blue-green trees with glowing mushrooms, on a small round piece of ground
+objmap4|st38|a cosy arbor with a soft bed and pillows inside, on a small round piece of ground
+objmap4|st39|a garden full of tulips, grape vines and a fountain, on a small round piece of ground
+objmap4|st40|a wide deep dark-blue river with waves and a far shining shore, on a small round piece of ground
+objmap4|st41|the Celestial City: a shining golden city with pearl gates and tall towers on a white cloud
+objmap4|gate|a closed wooden road barrier with an iron padlock
+objmap4|gateopen|an open wooden road barrier with a green flag
+objmap4|signpost|a wooden signpost with one blank arrow pointing right
+objmap4|campfire|a small campfire with logs and stones around
+objmap4|cart|a wooden travel cart with sacks and a lantern
+objmap4|well|a stone water well with a little roof and a bucket
+objmap4|bridge|a small arched stone bridge over a brook, side view
+objdeco1|oak|a full round green tree
+objdeco1|flowers|a small group of meadow flowers, red, yellow and white, in grass
+objdeco1|bush|a round green bush with berries
+objdeco1|rock|a grey mossy rock with grass at its foot
+objdeco1|reeds|tall cattail reeds in a little water
+objdeco1|lily|lily pads with a white water lily
+objdeco1|cactus|a tall green desert cactus with a small flower
+objdeco1|redrock|a layered red desert rock tower
+objdeco1|skull|a dry steer skull with horns on sand
+objdeco1|ruin|a broken old stone wall with ivy
+objdeco1|banner|a tall stone post with a blue castle banner
+objdeco1|statue|a stone knight statue with a sword
+objdeco2|crystal|a group of blue cave crystals
+objdeco2|stalagmite|a group of grey cave stalagmites
+objdeco2|torch|a burning torch on an iron stand
+objdeco2|pine|a tall dark-blue night pine tree
+objdeco2|mushroom|a group of blue mushrooms with white dots
+objdeco2|deadtree|a bare twisted dark tree with an owl
+objdeco2|snowpine|a pine tree covered with snow
+objdeco2|snowman|a snowman with a scarf and a carrot nose
+objdeco2|icerock|a rock covered with ice and snow
+objdeco2|burnthouse|a small ruined stone house without a roof
+objdeco2|lamp|an old iron street lantern, lit
+objdeco2|barrel|two wooden barrels and a crate
+bg-meadow|bg-meadow|a sunny green valley in late spring: soft rolling hills, a few round trees far away, a blue sky with friendly white clouds; the lower quarter is an even short-grass meadow
+bg-sunset|bg-sunset|rolling dark-violet hills and a far old town at sunset: orange and pink sky, the sun low; the lower quarter is an even dusky earth ground
+bg-night|bg-night|a calm night landscape: deep blue sky full of stars, a big moon, dark-blue hills and pine woods; the lower quarter is an even dark-blue grass ground
+bg-water|bg-water|a wide bright blue lake with small green islands and far hills, white clouds; the lower quarter is calm even blue water
+bg-desert|bg-desert|a warm desert: red table mountains far away, golden dunes, a light sky; the lower quarter is even golden sand
+bg-castle|bg-castle|a green-grey highland with a great white castle on a far hill, soft light-blue sky; the lower quarter is an even pale stone-paved ground
+bg-cave|bg-cave|the inside of a huge cave: violet-blue rock walls, stalactites, far glowing blue crystals, a little light from above; the lower quarter is even dark rock ground
+bg-snow|bg-snow|a bright winter land: snow-covered hills and pine woods, white mountains far away, pale-blue sky; the lower quarter is even smooth snow
+ter-meadow|ter-meadow|a fresh green meadow of short grass with a few tiny white and yellow flowers and clover
+ter-sunset|ter-sunset|dry warm-brown earth with short reddish grass tufts and a few small stones in evening light
+ter-night|ter-night|a dark blue-green grass ground at night with a few tiny glowing blue flowers
+ter-water|ter-water|a wet green marsh ground: moss, small shallow blue puddles, a few tiny reeds
+ter-desert|ter-desert|golden desert sand with soft wind ripples and a few tiny pebbles
+ter-castle|ter-castle|pale-green short lawn with scattered old flat paving stones
+ter-cave|ter-cave|dark violet-grey rock ground with fine cracks and a few tiny blue crystals
+ter-snow|ter-snow|smooth white-blue snow with soft drifts and a few tiny ice sparkles
+objcom1|coin|a thick shiny gold coin with a star on it, seen from the front
+objcom1|star|a puffy golden star
+objcom1|key|a large ornate golden key
+objcom1|chest|a closed wooden treasure chest with iron bands and a gold lock, from the front
+objcom1|chestopen|the same treasure chest wide open, full of gold coins, from the front
+objcom1|gemred|a cut red ruby, big facets
+objcom1|gemblue|a cut blue sapphire, big facets
+objcom1|gemgreen|a cut green emerald, big facets
+objcom1|bomb|a round black cartoon bomb with a short burning fuse
+objcom1|crate|a sturdy square wooden crate with iron corners, seen exactly from the front
+objcom1|boulder|a round grey boulder
+objcom1|bolt|a thick golden lightning bolt
+objg1|brick|one wide sandstone wall block, seen exactly from the front, a clean rectangle twice as wide as high, slightly worn edges
+objg1|brickcrack|the same wide sandstone wall block with deep cracks, a clean rectangle twice as wide as high
+objg1|keep|the front of a castle keep of sandstone with battlements on top and one very large open dark archway in the middle, seen exactly from the front
+objg1|doorboard|a square wooden door panel with iron corners and nails, seen exactly from the front, empty in the middle
+objg1|shutter|a square closed steel shutter with horizontal bars, seen exactly from the front
+objg1|lock|a big golden padlock, closed, from the front
+objg1|ram|one long horizontal battering-ram beam of dark wood, seven times as wide as high, golden rings near both ends, seen from the front
+objg1|ironball|a shiny steel cannonball
+objg1|giant1|head, shoulders and both hands of the bearded giant with the grey beard, fur vest and iron helmet; he looks over an unseen wall straight at us, his fingers lie side by side on its edge, he grins; cut straight below the hands
+objg1|giant2|the same giant, same view, angry: brows down, teeth shown
+objg1|giant3|the same giant, same view, roars with a wide open mouth
+objg1|giant4|the same giant, same view, shocked and dizzy: eyes wide, mouth a small o, helmet crooked
+objg2|frog|a happy green frog sitting, seen from straight above and behind, his head points up
+objg2|frogleap|the same green frog in the middle of a leap, seen from straight above, legs stretched out, his head points up
+objg2|carred|a red sports car seen from straight above, its front points to the right
+objg2|caryellow|a yellow taxi without letters seen from straight above, its front points to the right
+objg2|carblue|a blue family car seen from straight above, its front points to the right
+objg2|truck|a teal delivery truck seen from straight above, its front points to the right
+objg2|log|a long floating tree log with bark, lying horizontally, three times as long as thick, seen from straight above|rot=-48
+objg2|logcrack|the same long tree log, rotten and cracked, dark and wet, lying horizontally, seen from straight above|rot=-50
+objg2|turtle|a sea turtle seen from straight above, its head points to the left|rot=-45
+objg2|snaketop|a small green striped snake in waves, seen from straight above, its head points to the right
+objg2|croc|a crocodile seen from straight above, lying horizontally, its head points to the right
+objg2|lilypad|one round green lily pad seen from straight above
+objg3|snakehead|the head of a friendly bright-green cartoon snake seen from straight above, big eyes, a small red tongue, it points to the right; the neck ends round
+objg3|snakebody|one round shiny green snake body ball with a yellow diamond pattern, seen from straight above
+objg3|snaketail|the pointed tail of the same green snake, seen from straight above, the tip points to the left
+objg3|apple|a shiny red apple with a leaf
+objg3|stoneblock|one square grey stone block, seen from the front and a little from above, a clean cube
+objg3|hedge|one square trimmed green garden hedge block with tiny flowers, seen from the front and a little from above, a clean cube
+objg3|portal|a round stone ring with a bright blue swirling magic surface inside, from the front
+objg3|eye1|a round red one-eyed monster with small horns and a mean grin, from the front
+objg3|eye2|the same round red one-eyed monster, frightened, eye wide open, shaking mouth, from the front
+objg3|lockdoor|one square heavy wooden door block with iron bands and a big keyhole, from the front
+objg3|plate|a square stone floor plate with a golden star set into it, seen from straight above
+objg3|grate|a square iron floor grate over a dark hole, seen from straight above
+objg8|tile|a square blank wooden letter tile with rounded edges and a cream-coloured empty face, seen exactly from the front
+objg8|lift|a small wooden hanging platform with iron edges and two short chains going up, seen from the front, wide and flat
+objg8|weight|a stack of three heavy iron weight discs hanging on a hook, from the front
+objg8|awning|a wide market-stall awning with red and white stripes and scalloped edge, seen exactly from the front, four times as wide as high
+objg8|tray|a wide empty shiny metal serving tray with two handles, seen a little from above, twice as wide as high
+objg8|drumtop|a large round drum seen from straight above: cream drum skin, empty, wide red wooden rim with golden pegs
+objg8|loco|an old red and black steam locomotive with golden details, side view, it drives to the right
+objg8|wagon|a flat railway wagon with a tall blank cream-coloured wooden side board, side view, two wheels
+objg8|trestle|one piece of a wooden railway trestle bridge with a rail on top, side view, square
+objg8|tunnel|a stone railway tunnel mouth in a rock, side view, dark inside
+objg8|cardback|the back of an upright playing card with rounded corners: deep blue with a golden compass star and a golden border, seen exactly from the front
+objg8|shell|a wooden plate with a silver round lid, from the front
+bg-g1|bg-g1|a wide sandy road leads straight away from us through green hills up to the horizon in the middle of the picture; bright sky with soft clouds in the upper third; seen from a little above
+bg-g8|bg-g8|the inside of a tall dark wooden tower with ropes, pulleys and warm lanterns on both sides, the middle is calm and dark
+bg-g9|bg-g9|a lively old market street in warm evening light with blurred stalls, lanterns and flags on both sides, the middle is calm
+bg-g10|bg-g10|an open-air stone stage in a red rock canyon with big curtains left and right and warm evening sky; the lower quarter is an even wooden stage floor
+bg-g7|bg-g7|a friendly modern city skyline at blue hour with many small lit windows, seen from a hill, wide calm dark-blue sky above
+ter-river|ter-river|clear blue-green river water with soft small waves and light reflections
+ter-asphalt|ter-asphalt|smooth dark-grey road asphalt, very fine grain
+ter-wood|ter-wood|warm wide wooden floor boards lying side by side horizontally
+ter-dungeon|ter-dungeon|square dark-blue stone dungeon floor slabs with fine moss in the joints
+ter-felt|ter-felt|a noble dark-green velvet table cloth with a very fine golden leaf pattern
+objicon1|icon-ladrillos|a steel ball smashes a wall of red bricks, two bricks fly
+objicon1|icon-calle|a green frog jumps over a road in front of a red car
+objicon1|icon-serpiente|a green cartoon snake curls around a red apple
+objicon1|icon-empuja|a wooden crate with a golden star floor plate in front of it and a yellow push arrow
+objicon1|icon-laberinto|a small square hedge maze seen from above with a golden key in the middle
+objicon1|icon-parejas|two playing cards side by side, both show the same strawberry
+objicon1|icon-conecta|two round buttons, a house and a key, joined by a thick shining blue cable
+objicon1|icon-deletrea|three wooden letter tiles A, B, C stacked like toy blocks
+objicon1|icon-bandejas|a market basket with fruit, bread and cheese sorted in three parts
+objicon1|icon-simon|a big red drum with two drumsticks and music notes
+objicon1|icon-frases|a small steam locomotive pulls two wagons
+objicon1|icon-piedras|four round stepping stones in blue water, a green frog on the last one
+objicon2|icon-escalada|a mountain peak with a red flag on top and a climbing rope
+objicon2|icon-carriles|a road with three lanes and a running shoe with wings
+objicon2|icon-invasores|a purple space monster with three eyes
+objicon2|icon-honda|a leather sling with a round stone, swinging
+objicon2|icon-aventura|a small castle, a red mushroom and a gold coin on a green hill
+objicon2|icon-comecocos|a yellow round eater with an open mouth, in front of it three golden balls, no letters
+objicon2|icon-vuelo|a white dove flies between two stone pillars
+objicon2|icon-ahorcado|a wicker basket hanging from five colourful balloons
+objicon2|icon-carrera|a red racing car with a checkered flag
+objicon2|icon-escuadron|a silver-blue spaceship flies upward, in formation with two small ones
+objicon2|icon-meteoros|a burning meteor falls, orange tail
+objicon2|icon-neon|a glowing blue light cycle with a light trail
+objicon3|icon-bloques|colourful stacked puzzle blocks made of four squares each
+objicon3|icon-columnas|a column of three gems, red, green and blue, one above the other
+objicon3|icon-pildoras|a red and white capsule next to a green grinning germ
+objicon3|icon-gemas|a cracked purple gem bursting into pieces
+objicon3|icon-burbujas|three big shiny soap bubbles, blue, green and yellow
+objicon3|icon-barriles|a wooden barrel rolls down a red steel girder
+objicon3|icon-tuberias|a green pipe with a turtle looking out
+objicon3|icon-comando|a soldier's green helmet with a radio and a yellow star
+objicon3|icon-aviones|a green propeller plane seen from the front left
+objicon3|icon-rayo|a violet arrow-shaped spaceship with a lightning bolt
+objicon3|icon-campanas|a golden bell with two small white wings
+objicon3|icon-modulo|a white spaceship with a round orange pod docked at its nose
+objicon4|icon-capsulas|a glowing red power capsule with a golden rim
+objicon4|icon-defensor|a blue shield in front of a green valley with mountains
+objicon4|icon-tunel|a round neon tunnel going into the depth
+objicon4|icon-ciempies|a cute green centipede with many red feet and a big head
+objicon4|icon-justa|a knight with a lance rides a big white bird
+objicon4|icon-piramide|a pyramid of green jade cubes
+objicon4|icon-excava|a pickaxe breaks amber-coloured earth, a small gem shines in it
+objicon4|icon-hamburguesa|a tall hamburger with lettuce, tomato and cheese
+objicon4|icon-pompas|a small pink monster caught in a big soap bubble
+objicon4|icon-arcoiris|a rainbow that makes a bridge between two small green islands
+objicon4|icon-nieve|a big rolling snowball with a mountain behind
+objicon4|icon-selva|a jungle watchtower between palm leaves
+objicon5|icon-zona|a light-blue jet plane above clouds
+objicon5|icon-misiles|a glowing blue dome shield over a small city
+objicon5|icon-bombas|a round black bomb with a sparkling fuse between two crates
+objicon5|icon-buscaminas|a red flag stuck in a grey stone tile next to a small mine
+objicon5|icon-adivina|a safe door with four coloured buttons, red, blue, green, yellow
+objicon5|icon-crucigrama|crossing wooden letter tiles above a small volcano
+objicon5|icon-flipper|a silver pinball with two red flippers and a star bumper
+objicon5|ui-meta|a red and white target with an arrow in the middle
+objicon5|ui-mapa|a folded travel map with a red cross and a path
+objicon5|ui-album|an open sticker album with colourful stickers
+objicon5|ui-copa|a golden trophy cup
+objicon5|ui-ajustes|a shiny steel gear wheel
+objvil1|mudpool|a round brown mud puddle with bubbles, seen a little from above, wide and flat
+objvil1|dustpile|a heap of grey dust and cobwebs with a broom mark
+objvil1|celldoor|a dark dungeon cell door with iron bars and a heavy lock, from the front
+objvil1|tulips|a group of red and yellow tulips in grass
+objvil1|bookpile|a pile of old thick books with a candle on top
+objvil1|candles|an iron candle stand with three burning candles
+objvil1|balloons|a bunch of colourful balloons tied to a wooden peg
+objvil1|bunting|a wooden pole with colourful pennants and a flag
+objvil1|bat|a small friendly dark-blue bat with open wings
+objvil1|web|a spider web between two dry branches with a tiny spider
+objvil1|sunflower|two tall sunflowers in grass
+objvil1|letter|a closed cream-coloured envelope with a red wax seal
+objfix1|snakehead|the round head of a friendly bright-green cartoon snake, bird's-eye view from exactly above: two big eyes on top, two nostrils in front, small red tongue; it points to the right
+objfix1|snakebody|one solid shiny green ball with a yellow diamond on top, no hole, like a pool ball
+objfix1|icon-comecocos|a round fluffy orange monster with tiny horns, two eyes and a huge open mouth, golden balls fly into it
+objfix1|muncher1|a round fluffy orange monster with tiny horns and two eyes, side view to the right, huge mouth wide open
+objfix1|muncher2|the same round fluffy orange monster, side view to the right, mouth closed, cheeks full
+objfix1|germblue|a round light-blue grinning germ monster with small bumps, from the front
+objfix1|germgreen|a round green grumpy germ monster with small bumps, from the front
+objfix1|germpurple|a round purple sneaky germ monster with small bumps, from the front
+objfix1|germyellow|a round yellow silly germ monster with small bumps, from the front
+objfix1|germscared|a round dark-blue frightened germ monster with a wavy mouth, from the front
+objfix1|bigshield|a huge round bronze Greek shield with a lion's head, exactly from the front
+objfix1|slingstone|a round smooth golden stone
+bg-g16|bg-g16|a narrow mountain pass between two high red-brown rock walls left and right; a sandy path in the middle leads away from us to a bright opening with sky; seen at eye level
+bg-g5|bg-g5|an old stone castle garden wall with ivy, seen from the front, soft and even, darker at the edges
+bg-space|bg-space|deep space in dark blue and violet: soft star clouds, many small stars, one big far blue planet low in the corner
+bg-sea|bg-sea|the open sea from high above in the morning: deep blue water with small waves and light reflections, seen straight from above, no horizon, no land
+objemo1|e-rocket|a red-and-white toy space rocket flying up to the right with a flame
+objemo1|e-comet|a burning meteor with an orange fire tail falling to the lower left
+objemo1|e-heart|a shiny red heart
+objemo1|e-brokenheart|a red heart broken in two by a zigzag crack
+objemo1|e-finish|a black-and-white checkered finish flag on a pole
+objemo1|e-bubble|one big shiny soap bubble with rainbow reflections, light blue
+objemo1|e-herb|a green twig with fresh leaves
+objemo1|e-pill|a red-and-white medicine capsule at a slant
+objemo1|e-ghost|a small cute white floating ghost, friendly
+objemo1|e-boots|a pair of brown leather hiking boots
+objemo1|e-caterpillar|a green caterpillar with a happy face, side view
+objemo1|e-scorpion|a purple-brown cartoon scorpion with raised tail, from above
+objemo2|e-beetle|a shiny blue-green beetle from above, head up
+objemo2|e-ladybug|a red ladybug with black dots from above, head up
+objemo2|e-chili|a shiny red chili pepper with green stem
+objemo2|e-parachute|an open red-and-yellow parachute with a wooden crate hanging from it
+objemo2|e-fries|a red paper box with golden french fries
+objemo2|e-volcano|a volcano with red lava flowing out
+objemo2|e-snail|a cute snail with a spiral shell, to the right
+objemo2|e-cherries|two red cherries on green stems with a leaf
+objemo2|e-dragon|a green cartoon dragon with small wings, sitting, side view to the left, breathing a small flame
+objemo2|e-gradcap|a black graduation cap with a golden tassel
+objemo2|e-ufo|a silver flying saucer with green lights and a glass dome
+objemo2|e-rails|a piece of railway track with wooden ties, seen at a slant from above
+objemo3|e-flask|a round glass laboratory flask with bubbling purple liquid
+objemo3|e-hook|a big silver fishing hook on a rope
+objemo3|e-boom|a cartoon explosion burst in orange, yellow and white, no letters
+objemo3|e-unlock|an open golden padlock, its shackle swung open
+objemo3|e-builder|a friendly construction worker with yellow helmet, waist up
+objemo3|e-mechanic|a friendly woman mechanic in blue overalls with a wrench, waist up
+objemo3|e-dish|a white satellite dish antenna on a stand
+objemo3|e-otter|a brown otter swimming, seen from above, head up
+objemo3|e-tap|a cartoon hand with a pointing index finger pointing straight up, white glove, for tapping a screen
+objemo3|e-point|a cartoon hand in a white glove, index finger pointing to the right
+objemo3|e-stop|a cartoon open hand in a white glove, palm to us, fingers up, meaning stop
+objemo3|e-wave|a cartoon hand in a white glove waving, with two small curved motion lines
+objemo4|e-shake|two cartoon hands shaking, one light skin, one brown skin
+objemo4|e-bow|a boy in a blue shirt kneeling and bowing his head politely, side view
+objemo4|e-plaster|a sticking plaster band-aid, beige, at a slant
+objemo4|e-vase|an old clay amphora vase with blue pattern
+objemo4|e-hourglass|a wooden hourglass with golden sand
+objemo4|e-canoe|a wooden canoe with a paddle, side view
+objemo4|e-lifering|a red-and-white life ring
+objemo4|e-scroll|an unrolled old parchment scroll, blank
+objemo4|e-trolley|a metal shopping cart, side view
+objemo4|e-swords|two crossed steel swords with golden handles
+objemo4|e-tent|a red-and-white striped circus tent with a flag
+objemo4|e-camp|an orange camping tent on a bit of grass
+objemo5|e-lizard|a green lizard from the side, to the right
+objemo5|e-bow2|a wooden bow with an arrow laid on it, pointing to the upper right
+objemo5|e-mailbox|a red mailbox on a post with its flag up
+objemo5|e-axe|a woodcutter's axe with wooden handle
+objemo5|e-violin|a brown violin with its bow
+objemo5|e-thermo|a glass thermometer with red liquid high up
+objemo5|e-puzzle|one big blue jigsaw puzzle piece
+objemo5|e-dice|two white dice with black dots
+objemo5|e-telescope|a brass telescope on a wooden tripod
+objemo5|e-teddy|a brown teddy bear sitting
+objemo5|e-police|a blue-and-white police car, side view to the right, with blue light, no letters
+objemo5|e-teapot|a round blue teapot with white dots
+objemo6|e-kite|a red-and-yellow diamond kite with a ribbon tail
+objemo6|e-olives|a branch with three green olives
+objemo6|e-gold|a gold medal on a red ribbon, a star on it
+objemo6|e-silver|a silver medal on a blue ribbon, a star on it
+objemo6|e-bronze|a bronze medal on a green ribbon, a star on it
+objemo6|e-leopard|a leopard walking to the right, side view
+objemo6|e-anchor|a dark steel ship's anchor with a rope
+objemo6|e-screw|a steel screw at a slant
+objemo6|e-magnet|a red horseshoe magnet with silver tips, open end up
+objemo6|e-battery|a green battery with a lightning sign, upright
+objemo6|e-boomerang|a wooden boomerang with painted stripes
+objemo6|e-bowling|a red bowling ball and two white bowling pins
+objemo7|e-hut|a round hut with straw roof
+objemo7|w-tortuga|a green-brown turtle walking, side view to the right, friendly
+objemo7|w-amanecer|the morning sun rising behind green hills with rays, in a small round scene
+objemo7|w-agujero|a round dark hole in brown earth with grass around it
+objemo7|w-ladrillo|one red clay brick
+objemo7|w-pluma|one white-and-blue bird feather
+objemo7|w-canasta|an empty woven basket with a handle
+objemo7|w-paraguas|an open red umbrella
+objemo7|w-hamburguesa|a hamburger with lettuce, tomato and cheese
+objemo7|w-helado|an ice cream cone with three scoops
+objemo7|w-pico|a pickaxe with wooden handle
+objemo7|w-conejo|a white-and-brown rabbit sitting, side view to the right
+objemo8|w-fresa|a red strawberry
+objemo8|w-ojos|two big open blue eyes with eyebrows, only the eyes
+objemo8|w-tomate|a red tomato with green stem
+objemo8|w-ola|a big curling blue sea wave with white foam
+objemo8|w-lupa|a magnifying glass with wooden handle
+objemo8|w-pescar|a boy sitting on a small wooden pier holding a fishing rod, the line in the water
+objemo8|w-granjero|a farmer with straw hat, checked shirt and pitchfork, waist up
+objemo8|w-pera|a green-yellow pear with a leaf
+objemo8|w-guantes|a pair of red knitted gloves
+objemo8|w-mosca|a housefly from above, head up, transparent wings
+objemo8|w-pato|a yellow duck swimming, side view to the right
+objemo8|w-madera|three wooden planks stacked
+objemo9|w-escalera|a wooden ladder standing upright
+objemo9|w-hoja|one big green leaf
+objemo9|w-escalar|a girl with helmet and rope climbing a rock wall
+objemo9|w-nudo|a thick rope tied in one knot
+objemo9|w-huella|three footprints in sand going up
+objemo9|w-mochila|a blue school backpack
+objemo9|w-pelota|a colorful beach ball
+objemo9|w-balanza|a golden scale with two pans in balance
+objemo9|w-espejo|a hand mirror with golden frame
+objemo9|w-hormiga|a red-brown ant, side view to the right
+objemo9|w-pollo|a roasted chicken on a plate
+objemo9|w-jugo|a glass of orange juice with a straw and an orange slice
+objemo10|w-edificio|a tall city building with many windows
+objemo10|w-cocinero|a cook with white hat holding a pan, waist up
+objemo10|w-ala|one white bird wing, spread
+objemo10|w-tigre|a tiger standing, side view to the right
+objemo10|w-oso|a brown bear standing on four legs, side view to the right
+objemo10|w-flores|a bunch of colorful flowers tied with a ribbon
+objemo10|w-trompeta|a golden trumpet
+objemo10|w-ducha|a boy with foam in his hair behind a high shower wall, only head and shoulders seen, water from a shower head
+objemo10|w-guitarra|an acoustic guitar
+objemo10|w-camara|a black photo camera, from the front
+objemo10|w-periodico|a folded newspaper, its text only gray lines
+objemo10|w-brujula|a brass compass with red-and-white needle, no letters
+objemo11|w-raton|a gray mouse, side view to the right, long pink tail
+objemo11|w-microfono|a silver microphone at a slant
+objemo11|w-limon|a yellow lemon and a lemon slice
+objemo11|w-gallina|a white hen, side view to the right
+objemo11|w-gallo|a colorful rooster with red comb, side view to the right
+objemo11|w-toro|a black bull, side view to the right
+objemo11|w-elefante|a gray elephant, side view to the right
+objemo11|w-mono|a brown monkey sitting with a banana
+objemo11|w-buho|a brown owl on a branch, big yellow eyes
+objemo11|w-durazno|a peach with a leaf
+objemo11|w-pastel|a birthday cake with strawberries and three candles
+objemo11|w-sandwich|a sandwich with ham, cheese and lettuce
+objemo12|w-pasta|a plate of spaghetti with tomato sauce and a fork
+objemo12|w-celular|a smartphone, its screen shows colorful blank squares
+objemo12|w-calcetines|a pair of striped socks
+objemo12|w-pincel|a paint brush with blue paint on its tip
+objemo12|w-bicicleta|a red bicycle, side view
+objemo12|w-pintar|a girl painting a sun on an easel with a brush
+objemo12|w-hilo|a spool of red thread with a needle
+objemo12|w-autobus|a yellow city bus, side view to the right
+objemo12|w-semaforo|a traffic light on a pole, red, yellow and green
+objemo12|w-jabon|a pink bar of soap with foam bubbles
+objemo12|w-tenedor|a silver fork, upright
+objemo12|w-refresco|a paper cup of soda with lid and straw
+objemo13|w-ballena|a blue whale blowing water, side view to the right
+objemo13|w-galleta|a round chocolate chip cookie
+objemo13|w-linterna|a yellow flashlight with a light beam
+objemo13|w-lana|a ball of red wool with two knitting needles
+objemo13|w-banco|a bank building with columns and a gold coin sign
+objemo13|w-ensalada|a bowl of green salad with tomatoes
+objemo13|w-pollito|a small yellow chick
+objemo13|w-teatro|a theater stage with red curtains and the two masks, happy and sad
+objemo13|snakeviolet|one solid shiny violet ball with a pink diamond on top, no hole, like a pool ball
+objemo13|snakeheadviolet|the round head of an angry violet cartoon snake, bird's-eye view from exactly above: two eyes on top, small red tongue; it points to the right
+objemo13|ice|one flat square block of clear blue ice seen from exactly above
+objemo13|lever|an iron lever on a wooden base
+objair1|shiphero|a sleek silver-and-blue toy starfighter seen from exactly above, nose up, small blue engine flames below
+objair1|shipviolet|a violet starfighter seen from exactly above, nose up, glowing cockpit
+objair1|jetwhite|a white jet plane with blue wing tips seen from exactly above, nose up
+objair1|jetblue|a small blue jet plane seen from exactly above, nose up
+objair1|jetred|a red enemy jet plane seen from exactly above, nose up
+objair1|biplane|an orange biplane with propeller seen from exactly above, nose up
+objair1|warship|a gray navy ship seen from exactly above, bow up, long and slim|big
+objair1|beeplane|a cute round yellow-and-blue little plane with short wings seen from exactly above, nose up
+objair1|shipside|a sleek blue-and-white starship, exact side view, nose to the right
+objair1|capsule|a small white space capsule with a round window, exact side view, nose to the right, small flame at the left
+objair1|hoverer|a small green alien hover craft with a pilot dome, exact side view
+objair1|rocketcar|a flat hover board with two glowing blue jets, seen from behind
+objalien1|alien1a|a small pink cartoon alien with two antennas and big eyes, from the front, arms up
+objalien1|alien1b|the same small pink alien with two antennas, from the front, arms down
+objalien1|alien2a|a violet squid-like cartoon alien, one row of short legs, from the front, legs apart
+objalien1|alien2b|the same violet squid-like alien, from the front, legs together
+objalien1|alien3a|a teal crab-like cartoon alien, from the front, claws open
+objalien1|alien3b|the same teal crab-like alien, from the front, claws closed
+objalien1|mothship1|a red flying saucer with yellow lights, side view
+objalien1|butterfly1|an orange butterfly-like space alien seen from above, wings open
+objalien1|butterfly2|the same orange butterfly-like space alien seen from above, wings half folded
+objalien1|wasp1|a pink-and-blue wasp-like space alien seen from above, wings open
+objalien1|bossalien|a big green-and-gold beetle-like space boss seen from above, angry face, two big claws|big
+objalien1|asteroid|a brown round space rock with craters
+objmon1|bubblo1|a round pink little monster with small horns, big eyes and short legs, side view to the right, walking, left leg in front
+objmon1|bubblo2|the same round pink little monster, side view to the right, walking, right leg in front
+objmon1|owlred1|a round red bird monster with small yellow beak and wings, front view, standing
+objmon1|owlred2|the same round red bird monster, front view, wings up, jumping
+objmon1|horned1|a small red furry monster with two horns, angry eyes, front view, standing
+objmon1|horned2|a small blue furry monster with two horns, cheeky smile, front view, standing
+objmon1|horned3|a small orange furry monster with two horns, surprised eyes, front view, standing
+objmon1|snowball|a big round snowball
+objmon1|robot1|a boxy teal training robot with one round eye on two legs, side view to the left
+objmon1|robot2|a boxy orange training robot with two round eyes on tracks, side view to the left
+objmon1|digger1|a round red mole monster with goggles, front view
+objmon1|digger2|a round violet mole monster with goggles, front view
+objmon2|centihead|the head of a red caterpillar seen from exactly above, two yellow eyes, two antennas, pointing right
+objmon2|centibody|one round red body ball of a caterpillar with two small legs, seen from exactly above
+objmon2|crocopen|a green crocodile in water, side view to the right, mouth wide open, only head and back above the water|big
+objmon2|crocshut|the same green crocodile in water, side view to the right, mouth closed|big
+objmon2|dragonred|a big red dragon from the front, wings spread wide, long neck, smiling dangerously, upper body|big
+objmon2|dragonblue|a big blue dragon from the front, wings spread wide, long neck, smiling dangerously, upper body|big
+objmon2|dragonviolet|a big violet dragon from the front, wings spread wide, long neck, smiling dangerously, upper body|big
+objmon2|hedgehog|a cartoon hedgehog walking, side view to the left
+objmon2|crab|a red crab with raised claws, front view
+objmon2|jellyfish|a violet jellyfish with friendly eyes
+objmon2|penguin|a cute penguin walking, side view to the left
+objmon2|jungleflower|a big violet meat-eating jungle flower on a green stem, mouth with small teeth
+objbird|dove1|a white dove flying, exact side view to the right, wings up
+objbird|dove2|the same white dove flying, exact side view to the right, wings down
+objbird|ride1|a big turquoise riding bird with saddle, no rider, long legs, exact side view to the right, wings up
+objbird|ride2|the same big turquoise riding bird with saddle, no rider, exact side view to the right, wings down
+objbird|rideenemy1|a big red riding bird carrying a small dark knight with lance, exact side view to the right, wings up
+objbird|rideenemy2|the same big red riding bird carrying the small dark knight with lance, exact side view to the right, wings down
+objbird|parrot|a colorful parrot flying, side view to the left
+objbird|eggsteel|a big silver egg with stars
+objbird|bell|a golden bell
+objbird|cloudy|one white fluffy cloud
+objbird|hangglider|a red-and-orange hang glider seen from behind, wide wings, no pilot
+objbird|missile|a red-and-white missile, exact side view, nose to the right
+objblock|blk1|a glossy yellow square toy block with a bevelled edge, exactly from the front, square
+objblock|blk2|a glossy orange square toy block with a bevelled edge, exactly from the front, square
+objblock|blk3|a glossy green square toy block with a bevelled edge, exactly from the front, square
+objblock|blk4|a glossy violet square toy block with a bevelled edge, exactly from the front, square
+objblock|blk5|a glossy light-blue square toy block with a bevelled edge, exactly from the front, square
+objblock|blk6|a glossy red square toy block with a bevelled edge, exactly from the front, square
+objblock|blk7|a glossy dark-blue square toy block with a bevelled edge, exactly from the front, square
+objblock|gemyellow|a yellow topaz jewel, eight-sided, from the front
+objblock|gemviolet|a violet amethyst jewel, heart-shaped, from the front
+objblock|gemorange|an orange jewel, drop-shaped, from the front
+objblock|starblock|a golden square block with a big star on its face, exactly from the front, square
+objblock|usedblock|a plain brown square metal block with four rivets, exactly from the front, square
+objball|ballred|a shiny glass ball, red, with a small light reflection
+objball|ballblue|a shiny glass ball, light blue, with a small light reflection
+objball|ballyellow|a shiny glass ball, yellow, with a small light reflection
+objball|ballgreen|a shiny glass ball, green, with a small light reflection
+objball|ballviolet|a shiny glass ball, violet, with a small light reflection
+objball|cannon|a bronze cannon barrel on a wooden stand seen from above, pointing up
+objball|bumper|a round pinball bumper with a golden star, from above, red ring
+objball|flipperbar|a red pinball flipper bar, thick round end at the left, thin end at the right, lying flat, from above
+objball|halfred|the left half of a red medicine capsule, round at the left, cut straight at the right side
+objball|halfblue|the left half of a blue medicine capsule, round at the left, cut straight at the right side
+objball|halfyellow|the left half of a yellow medicine capsule, round at the left, cut straight at the right side
+objball|shieldball|a big transparent light-blue energy bubble with a bright rim
+objplat1|platgrass|a long floating platform: green grass on top, brown earth below, side view, straight flat top, three times as wide as high|big
+objplat1|platsnow|a long floating platform: thick white snow on top, blue ice with icicles below, side view, straight flat top, three times as wide as high|big
+objplat1|platstone|a long floating platform of gray stone blocks, side view, straight flat top, three times as wide as high|big
+objplat1|platwood|a long wooden plank platform with iron ends, side view, straight flat top, five times as wide as high|big
+objplat1|platsteel|a long red steel girder with rivets and crossbars, side view, straight flat top, five times as wide as high|big
+objplat1|platcloud|a long white cloud platform, side view, flat top, three times as wide as high|big
+objplat1|platbrass|a long brass pipe platform with bolts, side view, straight flat top, five times as wide as high|big
+objplat1|platlava|a long black rock platform with glowing orange cracks, side view, straight flat top, three times as wide as high|big
+objplat1|column|a tall old marble column, side view, straight|big
+objplat1|pipeup|a short wide green metal pipe standing upright, side view, thick rim at the top
+objplat1|ladder|a wooden ladder, exactly from the front, straight, upright|big
+objplat1|ropevine|a long green jungle vine hanging straight down|big
+objgame1|stepstone|a flat round gray stepping stone lying in water with small foam rings, seen from slightly above
+objgame1|thorns|a sharp red coral reef with five spikes sticking out of the water
+objgame1|raft|a small wooden raft seen from slightly above
+objgame1|bastion|a small stone defence tower with battlements, from the front, square
+objgame1|spaceshield|a curved green shield wall made of small glowing bricks, arch-shaped, from the front
+objgame1|tank|a red cartoon army tank, exact side view, barrel to the left
+objgame1|cage|a black iron prison cage, front view, empty
+objgame1|treetop|a round green tree seen from exactly above|big
+objgame1|housetop|a house with a red roof seen from exactly above
+objgame1|islandgreen|a small green island with palm trees and sandy beach, seen from exactly above|big
+objgame1|islandfire|a small island with a volcano crater with lava, seen from exactly above|big
+objgame1|harbor|a small wooden landing pier seen from exactly above
+objfood1|buntop|the top half of a burger bun with sesame, very wide and flat, exact side view
+objfood1|lettuce|a wide wavy green lettuce leaf layer, very flat, exact side view
+objfood1|patty|a wide brown burger meat patty, very flat, exact side view
+objfood1|cheeseslice|a wide yellow melted cheese slice, very flat, exact side view
+objfood1|tomatoslices|a wide row of red tomato slices, very flat, exact side view
+objfood1|bunbottom|the bottom half of a burger bun, very wide and flat, exact side view
+objfood1|bigplate|a wide white plate, exact side view|big
+objfood1|sausageman|a cartoon sausage monster with legs and angry eyes, front view
+objfood1|eggman|a cartoon fried-egg monster with legs and angry eyes, front view
+objfood1|pepper|a pepper shaker
+objfood1|doorgold|a golden arched door with a star, closed, from the front
+objfood1|rainbow|a complete half-circle rainbow arch|big
+objcube|cubegold|one golden cube seen from a corner above, three faces visible, its top a flat diamond shape
+objcube|cubeteal|one turquoise stone cube seen from a corner above, three faces visible, its top a flat diamond shape
+objcube|cubeviolet|one violet stone cube seen from a corner above, three faces visible, its top a flat diamond shape
+objcube|cubered|one red-orange stone cube seen from a corner above, three faces visible, its top a flat diamond shape
+objcube|cubeblue|one blue stone cube seen from a corner above, three faces visible, its top a flat diamond shape
+objcube|liftdisc|a round flying carpet disc in violet and gold, seen from slightly above
+objcube|slab1|a square turquoise stone floor tile with bevelled edge, exactly from above
+objcube|slab2|a square violet stone floor tile with bevelled edge, exactly from above
+objcube|slab3|a square sand-colored stone floor tile, dug open, showing dark earth, exactly from above
+objcube|minecart|a small wooden mine cart full of ore, side view
+objcube|robotguard|a small round guard robot with two red eyes, from the front
+objcube|exitdoor|a stone doorway with a glowing green light inside, from the front
+bg-lab|bg-lab|a clean bright medical laboratory with shelves of colorful bottles and microscopes, blue-green light, seen from the front, soft
+bg-mine|bg-mine|inside of an old mine: rock walls with sparkling crystals, wooden beams and lanterns
+bg-site|bg-site|a construction site of a high steel building in the evening sun, cranes, city far below
+bg-waterworks|bg-waterworks|inside of old underground waterworks: brick vaults, big green pipes, water running at the bottom
+bg-deep|bg-deep|under the sea: blue water with sun rays from above, corals, sea plants, small fish far away
+bg-peaks|bg-peaks|high mountain peaks with snow above a sea of clouds, bright blue sky
+bg-ruins|bg-ruins|ancient temple ruins in the evening light: tall broken columns, soft hills, warm sky with clouds
+bg-lagoon|bg-lagoon|a calm turquoise river bay between two green cliffs, wide sky with clouds; the water fills the lower half
+bg-cyber|bg-cyber|a dark blue-violet digital landscape: glowing neon grid lines run to a far horizon with a neon city
+bg-camp|bg-camp|a green training field with tents, wooden fences, sand bags and hills, sunny, side view, flat ground at the bottom
+bg-station|bg-station|inside of a long bright space station corridor, exact side view, windows with stars, pipes above and below
+bg-planet|bg-planet|a violet rocky planet landscape with pointed rocks and a big sun low in the sky
+bg-kitchen|bg-kitchen|a warm old restaurant kitchen: brick wall, shelves, copper pans, lamps; seen from the front, darker in the middle
+bg-jungle|bg-jungle|a dense green jungle: giant trees, vines, a waterfall far away, light rays
+bg-volcano|bg-volcano|a canyon of black rock with rivers of lava at the bottom, dark red smoky sky
+ter-metal|ter-metal|steel floor plates of a space fortress, dark violet-gray, with rivets and seams, seen from exactly above
+ter-clouds|ter-clouds|soft white clouds over deep blue sea, seen from exactly above
+ter-earth|ter-earth|brown earth with small pebbles and roots, a cut through the ground, even

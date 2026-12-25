@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [spore pods]
+import { art, floor } from "./paint";
 import { stage, surround } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
@@ -478,6 +479,7 @@ export function garden(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = ["#162f38", "#302844", "#41243b", "#102855", "#22332d"][biome];
     g.fillRect(0, 0, 720, 1000);
+    const painted = floor(g, ["meadow", "earth", "sunset", "night", "water"][biome], stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40, { size: 420, dim: [0.18, 0.3, 0.2, 0.05, 0.12][biome] });
     g.save();
     g.translate(0, 205);
     g.scale(1, height);
@@ -494,15 +496,19 @@ export function garden(c: GameCtx, radio = false) {
     if (finale > 0) for (let i = 0; i < 8; i++) ring(g, 360, 543, (1.25 - finale) * 487 + i * 33, spore);
 
     surround(g, col(0), col(13), col(1) - col(0), row(0), row(181), row(14) - row(0), (a, b, k) => {
-      oval(g, a, b, 2.5, 2.5, "#568481");
-      if (k % 6 === 0) { oval(g, a, b, 21, 15, "#8a5a3c"); slab(g, a - 7, b + 6, 14, 14, "#cfae86", 4); }
+      if (!painted) oval(g, a, b, 2.5, 2.5, "#568481");
+      if (k % 6 === 0 && !art(g, k % 4 ? "bush" : "mushroom", a, b + 24, 52, { at: 1 })) { oval(g, a, b, 21, 15, "#8a5a3c"); slab(g, a - 7, b + 6, 14, 14, "#cfae86", 4); }
     }, 0.6);
     for (let i = 0; i < 182; i++) {
       const a = col(i),
         b = row(i);
-      oval(g, a, b, 2.5, 2.5, "#568481");
+      if (!painted) oval(g, a, b, 2.5, 2.5, "#568481");
       if (exploding[i] > 0) ring(g, a, b, (0.39 - exploding[i]) * 196, spore);
       if (!caps[i]) continue;
+      if (art(g, "mushroom", a, b + 27, 34 + caps[i] * 6, { at: 1 })) {
+        if (poison.has(i)) { ring(g, a, b, 27, "#e07bff"); label(g, "☠", a, b + 4, 24, "#ffd6ff"); }
+        continue;
+      }
       if (poison.has(i)) label(g, "☠", a, b - 23, 18, "#ff9bfc");
       slab(g, a - 8, b, 16, 21, "#ffe1b3", 6);
       oval(
@@ -520,30 +526,36 @@ export function garden(c: GameCtx, radio = false) {
         const z = a.body[i],
           u = col(z),
           v = row(z);
-        if (i && Math.abs(z - a.body[i - 1]) <= 13)
+        const next = i ? a.body[i - 1] : a.body[1], dx = next == null ? 1 : (col(i ? next : z) - col(i ? z : next)), dy = next == null ? 0 : (row(i ? next : z) - row(i ? z : next));
+        const pic = art(g, i ? "centibody" : "centihead", u, v + 2 * Math.sin(t * 17 + i), i ? 54 : 58, { rot: Math.abs(dx) + Math.abs(dy) > 120 ? 0 : Math.atan2(dy, dx) });
+        if (pic && a.blue) ring(g, u, v, 24, "#5cb4ff");
+        if (!pic && i && Math.abs(z - a.body[i - 1]) <= 13)
           line(g, u, v, col(a.body[i - 1]), row(a.body[i - 1]), "#50987b", 21);
-        for (const j of [-1, 1]) {
+        if (!pic) for (const j of [-1, 1]) {
           const stride = 6 * Math.sin(t * 17 + i);
           line(g, u, v, u + j * 26, v + 12 + stride, "#ffcc74", 5);
           line(g, u, v, u + j * 23, v - 16 + stride, "#f5a44f", 4);
         }
+        if (!pic) {
         oval(g, u, v, 23, 22, "#163544");
         oval(g, u, v, 20, 19, i ? (a.blue ? "#5cb4ff" : "#fb6456") : "#ffca49");
+        }
         if (!keyed && !!a.blue === blue && i === Math.min(3, a.body.length - 1)) label(g, "🔑", u, v, 25);
         if (solo && t % 1.2 <= 0.85) label(g, T.faceBug, u, v - 35, 18);
-        if (i) oval(g, u - 5, v - 6, 8, 6, "#e1f996");
-        else
+        if (i && !pic) oval(g, u - 5, v - 6, 8, 6, "#e1f996");
+        else if (!pic)
           for (const j of [-1, 1]) {
             line(g, u + j * 8, v - 9, u + j * 15, v - 24, "#ffcb65", 5);
             oval(g, u + j * 8, v, 4, 6, "#273f45");
           }
       }
     }
-    label(g, "🦂", scorp, row(13 * sy), 38);
-    if (flea > 0) label(g, "🪲", col((wave * 3) % 12), flea, 36);
-    if (loot) label(g, "🔑", loot.x, loot.y, 40);
+    if (!art(g, "e-scorpion", scorp, row(13 * sy), 62)) label(g, "🦂", scorp, row(13 * sy), 38);
+    if (flea > 0 && !art(g, "e-ladybug", col((wave * 3) % 12), flea, 52)) label(g, "🪲", col((wave * 3) % 12), flea, 36);
+    if (loot && !art(g, "key", loot.x, loot.y, 54)) label(g, "🔑", loot.x, loot.y, 40);
     if (bunker > 0) label(g, "♥ " + Math.ceil(bunker), 57, 876, 30);
     for (const a of spiders) {
+      if (art(g, "e-beetle", a.x, a.y, 66, { rot: 0.4 * Math.sin(t * 9) })) continue;
       for (let j = -1; j <= 1; j++)
         for (const i of [-1, 1]) line(g, a.x, a.y, a.x + 32 * i, a.y + j * 22 + 7 * Math.sin(t * 23), "#ff91ab", 6);
       oval(g, a.x, a.y, 20, 18, "#b13668");
@@ -551,9 +563,11 @@ export function garden(c: GameCtx, radio = false) {
       oval(g, a.x + 4, a.y - 4, 7, 7, "#fee086");
     }
     for (const s of shots) line(g, s.x, s.y, s.x, s.y + 19, "#82fff4", 7);
+    if (!art(g, "cannon", x, y + 6, 96)) {
     for (const j of [-1, 1]) line(g, x, y - 21, x + j * 35, y + 23, "#7bddd4", 14);
     oval(g, x, y, 17, 29, "#fff8bb");
     oval(g, x, y, 10, 14, "#215978");
+    }
     if (immune > 0) ring(g, x, y, 44, "#bafff8");
     if (rapid > 0)
       for (let j = -1; j <= 1; j += 2) line(g, x + j * 24, y + 21, x + j * 28, y + 45 + 8 * Math.sin(t * 30), spore, 9);
@@ -566,9 +580,9 @@ export function garden(c: GameCtx, radio = false) {
         ring(g, a, b, 55, warn < 3.2 ? "#acbdc6" : hits[i] ? "#ff765e" : "#ffda6b", Math.min(1, warn / 3.2));
       });
     slab(g, 8, 149, 704, 49, "#11212b", 12);
-    label(g, "⚑ " + wave + " / " + total, 125, 174);
-    label(g, "✦ " + kills, 360, 174);
-    for (let i = 0; i < 3; i++) slab(g, 529 + i * 39, 164, 31, 20, i < barrier ? spore : "#374556", 5);
+    label(g, "⚑ " + wave + " / " + total, 125, 181);
+    label(g, "✦ " + kills, 360, 181);
+    for (let i = 0; i < 3; i++) slab(g, 529 + i * 39, 171, 31, 20, i < barrier ? spore : "#374556", 5);
   }
   onSurge(c, () => {
     poison.clear();

@@ -3,6 +3,9 @@
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Round, Pt } from "../engine";
+import { drawArt } from "../art";
+import { stage } from "../stage";
+import { art, fill, hasArt, light, scene, stones } from "./paint";
 import { clamp } from "../draw";
 import { actor, line, oval, ring, runner, slab, type G } from "./field";
 import { debris, dread, poly, sky, text } from "./art";
@@ -72,7 +75,7 @@ export function masonry(c: GameCtx) {
     shut: { i: number; age: number; ok: boolean } | undefined;
   // Two towers, a curtain wall and battlements: 9 columns, tall at the sides and the middle.
   for (let col = 0; col < 9; col++) {
-    const high = [5, 5, 3, 4, 5, 4, 3, 5, 5][col];
+    const high = [5, 5, 4, 2, 2, 2, 4, 5, 5][col]; // low in the middle: the giant leans on it and looks at you
     for (let row = 0; row < high; row++) bricks.push({ x: 56 + col * 76, y: 416 - row * 38, hue: (col * 2 + row) % 3, fall: 0 });
   }
   const total = bricks.length;
@@ -411,71 +414,56 @@ export function masonry(c: GameCtx) {
     if (l) goto = i < 0 || wait > 0 || (l.time < 0.5 && shuttered(i, t + l.time + 0.5)) ? steer(-1) : steer(i);
     else goto = b.x;
   }
+  /** The giant looks over his wall: he grins, grows angry, roars when the last lock is under fire, and is shocked when it breaks. */
   function giant(g: G) {
     const lean = Math.sin(t * 1.3) * 5,
-      up = boss ? 0 : 34 - rage * 30,
-      ex = clamp((b.x - 360) / 60, -5, 5),
-      ey = clamp((b.y - 300) / 90, -3, 5);
-    g.save();
-    actor(g, 360);
-    g.translate(360 + lean, 290 + up + (free ? Math.min(260, free * free * 90) : 0));
-    // hood, face, brow
-    poly(g, "#2b2436", -96, 130, -86, -10, -52, -72, 0, -92, 52, -72, 86, -10, 96, 130);
-    poly(g, "#41364f", -74, 120, -66, -4, -38, -52, 0, -66, 38, -52, 66, -4, 74, 120);
-    oval(g, 0, 10, 50, 56, "#93a08c");
-    oval(g, 0, 22, 14, 18, "#7d8a77");
-    for (const k of [-1, 1]) {
-      oval(g, k * 21, -6, 12, 9, "#f7f2d0");
-      oval(g, k * 21 + ex, -6 + ey, 5, 6, zone === 4 ? "#ff3b1f" : "#241a2c");
-      line(g, k * 38, -26 + rage * 4, k * 8, -16 - rage * 4 + (free ? -14 : 0), "#2b2436", 8);
-    }
-    oval(g, 0, 48, 20, 5 + rage * 9, "#3a1620");
-    if (rage > 0.3) for (const k of [-1, 1]) slab(g, k * 10 - 4, 41, 8, 9, "#f7f2d0", 2);
-    g.restore();
-    g.restore();
-    for (const k of [-1, 1]) {
-      g.save();
-      actor(g, 360 + k * 118);
-      for (let i = 0; i < 4; i++) slab(g, 360 + k * 118 - 34 + i * 17, 366 + up * 0.5 - (boss ? Math.abs(Math.sin(t * 6)) * 10 * rage : 0), 15, 34, "#93a08c", 7);
-      g.restore();
-      g.restore();
-    }
+      up = boss ? 0 : 14 - rage * 12,
+      mood = free ? 4 : boss || rage > 0.75 ? 3 : rage > 0.35 ? 2 : 1;
+    art(g, `giant${mood}`, 360 + lean + (free ? Math.sin(t * 40) * 6 : 0), 374 + up + (boss && !free ? -Math.abs(Math.sin(t * 6)) * 8 * rage : 0) + (free ? Math.min(300, free * free * 90) : 0), 206, { at: 1 });
   }
   function draw(g: G) {
     g.save();
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 16, Math.cos(t * 83) * shake * 11);
-    sky(g, ...look.sky);
-    if (zone === 4) for (let i = 0; i < 24; i++) oval(g, (i * 137) % 720, 130 + ((i * 71) % 260), 2, 2, "#ffffff88");
+    const painted = scene(g, "g1", zone);
+    if (!painted) sky(g, ...look.sky);
+    if (zone === 4 && !painted) for (let i = 0; i < 24; i++) oval(g, (i * 137) % 720, 130 + ((i * 71) % 260), 2, 2, "#ffffff88");
     if (zone === 2 || zone === 3)
       for (let i = 0; i < 26; i++) {
         const X = (i * 97 + t * 60) % 760,
           Y = 120 + ((i * 173 + t * 700) % 860);
         line(g, X, Y, X - 6, Y + 26, "#ffffff3a", 2);
       }
+    if (!painted) {
     poly(g, look.hill, -20, 560, 140, 490, 330, 545, 520, 480, 740, 555, 740, 1020, -20, 1020);
     // road up to the gate
     poly(g, look.sky[2], 300, 520, 420, 520, 640, 1020, 80, 1020);
     for (let i = 0; i < 12; i++) oval(g, 40 + ((i * 211) % 640), 640 + ((i * 97) % 340), 26, 6, "#00000018");
+    }
     // the keep behind the wall
     const sunk = free ? Math.min(300, free * free * 60) : 0;
     g.save();
     g.translate(0, sunk);
-    poly(g, look.brick[1], 206, 445, 206, 206, 514, 206, 514, 445);
-    for (let i = 0; i < 6; i++) slab(g, 206 + i * 55, 184, 33, 34, look.brick[1], 3);
-    poly(g, "#1d1426", 252, 445, 252, 290, 290, 238, 360, 220, 430, 238, 468, 290, 468, 445);
+    if (!(stage.wide ? art(g, "keep", 360, 450, 330, { at: 1 }) : fill(g, "keep", 176, 150, 368, 300))) {
+      poly(g, look.brick[1], 206, 445, 206, 206, 514, 206, 514, 445);
+      for (let i = 0; i < 6; i++) slab(g, 206 + i * 55, 184, 33, 34, look.brick[1], 3);
+      poly(g, "#1d1426", 252, 445, 252, 290, 290, 238, 360, 220, 430, 238, 468, 290, 468, 445);
+    }
     g.restore();
     giant(g);
     // the wall that holds the bricks up
-    slab(g, 14, 436, 692, 26, look.brick[1], 5);
-    line(g, 18, 440, 702, 440, "#ffffff44", 4);
+    if (hasArt("brick")) for (let i = 0; i < 9; i++) stones(g, "brick", 15 + i * 76.7, 434, 78, 30);
+    else slab(g, 14, 436, 692, 26, look.brick[1], 5);
     for (const q of bricks) {
       const f = Math.max(0, q.fall - 0.25),
         y = q.y + f * f * 900,
         shakeX = q.fall && q.fall < 0.3 ? Math.sin(t * 80) * 3 : 0;
       slab(g, q.x - 37 + shakeX, y - 18, 74, 36, "#00000055", 5);
-      slab(g, q.x - 36 + shakeX, y - 18, 72, 33, q.fall && fire > 0 ? "#ff9a4a" : look.brick[q.hue], 5);
-      line(g, q.x - 28 + shakeX, y - 12, q.x + 28 + shakeX, y - 12, "#ffffff55", 3);
+      if (!stones(g, q.fall ? "brickcrack" : "brick", q.x - 39 + shakeX, y - 20, 78, 40, { rot: q.fall ? f * (q.hue - 1) * 1.4 : 0 })) {
+        slab(g, q.x - 36 + shakeX, y - 18, 72, 33, q.fall && fire > 0 ? "#ff9a4a" : look.brick[q.hue], 5);
+        line(g, q.x - 28 + shakeX, y - 12, q.x + 28 + shakeX, y - 12, "#ffffff55", 3);
+      } else if (q.hue !== 1 && !q.fall) slab(g, q.x - 37, y - 18, 74, 36, q.hue ? "#ffffff1c" : "#3a1e1222", 5);
     }
+    if (painted) light(g, zone, 0.6); // wall, keep and giant stand in the same light as the land
     // doors
     const shown = call;
     if (shown && !boss)
@@ -489,13 +477,15 @@ export function masonry(c: GameCtx) {
         g.translate(sad, drop);
         g.save();
         actor(g, p.x);
-        slab(g, p.x - 64, p.y - 64, 128, 128, "#3b2418", 16);
-        slab(g, p.x - 58, p.y - 58, 116, 116, "#8a5a34", 12);
-        for (const k of [-1, 0, 1]) line(g, p.x + k * 38, p.y - 54, p.x + k * 38, p.y + 54, "#6d4426", 4);
+        if (!drawArt(g, "doorboard", p.x, p.y, 142)) {
+          slab(g, p.x - 64, p.y - 64, 128, 128, "#3b2418", 16);
+          slab(g, p.x - 58, p.y - 58, 116, 116, "#8a5a34", 12);
+          for (const k of [-1, 0, 1]) line(g, p.x + k * 38, p.y - 54, p.x + k * 38, p.y + 54, "#6d4426", 4);
+        }
         g.restore();
         g.restore();
         c.item(g, shown.options[i], shown.mode, p.x, p.y, 84, { box: 94, hl: +(c.hintOn && shown.options[i] === shown.target) });
-        if (shuttered(i)) {
+        if (shuttered(i) && !art(g, "shutter", p.x, p.y, 140)) {
           slab(g, p.x - 62, p.y - 62, 124, 124, "#59657a", 12);
           for (let k = 0; k < 4; k++) line(g, p.x - 50, p.y - 42 + k * 28, p.x + 50, p.y - 42 + k * 28, "#8a97ad", 7);
         }
@@ -509,11 +499,13 @@ export function masonry(c: GameCtx) {
       }
       g.save();
       actor(g, p.x);
-      ring(g, p.x, p.y - 32, 25, "#d7dfec");
-      slab(g, p.x - 42, p.y - 28, 84, 70, "#8a6414", 12);
-      slab(g, p.x - 37, p.y - 23, 74, 60, chains === 1 ? "#ff9a4a" : "#f0c04a", 9);
-      oval(g, p.x, p.y, 9, 9, "#3b2418");
-      slab(g, p.x - 4, p.y, 8, 20, "#3b2418", 2);
+      if (!drawArt(g, "lock", p.x, p.y - 6, 122)) {
+        ring(g, p.x, p.y - 32, 25, "#d7dfec");
+        slab(g, p.x - 42, p.y - 28, 84, 70, "#8a6414", 12);
+        slab(g, p.x - 37, p.y - 23, 74, 60, chains === 1 ? "#ff9a4a" : "#f0c04a", 9);
+        oval(g, p.x, p.y, 9, 9, "#3b2418");
+        slab(g, p.x - 4, p.y, 8, 20, "#3b2418", 2);
+      }
       if (chains < 3) line(g, p.x - 30, p.y - 18, p.x - 8, p.y + 4, "#3b2418", 4);
       if (chains < 2) line(g, p.x + 30, p.y - 14, p.x + 6, p.y + 20, "#3b2418", 4);
       g.restore();
@@ -548,8 +540,9 @@ export function masonry(c: GameCtx) {
       g.save();
       actor(g, d.x);
       if (d.kind === "rock") {
-        oval(g, d.x, d.y, 27, 27, "#2f2b3a");
-        oval(g, d.x - 4, d.y - 4, 20, 20, "#7a7686");
+        if (!drawArt(g, "boulder", d.x, d.y, 58, { rot: d.y / 60 })) oval(g, d.x, d.y, 27, 27, "#7a7686");
+      } else if (d.kind === "coin" && drawArt(g, "coin", d.x, d.y, 54)) {
+        // (a painted coin)
       } else {
         oval(g, d.x, d.y, 25, 25, "#fff8dc");
         text(g, { wide: "↔", multi: "●●", coin: "✦" }[d.kind], d.x, d.y, d.kind === "multi" ? 22 : 30, "#e8902a", "#fff8dc");
@@ -558,19 +551,24 @@ export function masonry(c: GameCtx) {
       g.restore();
     }
     trail.forEach((p, i) => oval(g, p.x, p.y, 13 - i, 13 - i, fire > 0 ? (i % 2 ? "#ffd23c99" : "#ff6a2a99") : "#ffffff44"));
-    for (const e of extras) oval(g, e.x, e.y, 12, 12, "#bfe9ff");
+    for (const e of extras) if (!art(g, "ironball", e.x, e.y, 27)) oval(g, e.x, e.y, 12, 12, "#bfe9ff");
     if (!free) {
       if (fire > 0) oval(g, b.x, b.y, 26, 26, "#ff7a2a88");
-      oval(g, b.x, b.y + 2, r + 2, r + 2, "#2a1420");
-      oval(g, b.x, b.y, r, r, fire > 0 ? "#ffd23c" : "#e9eef6");
-      oval(g, b.x - 4, b.y - 5, 5, 5, "#ffffff");
+      if (!art(g, "ironball", b.x, b.y, r * 2.5)) {
+        oval(g, b.x, b.y + 2, r + 2, r + 2, "#2a1420");
+        oval(g, b.x, b.y, r, r, fire > 0 ? "#ffd23c" : "#e9eef6");
+        oval(g, b.x - 4, b.y - 5, 5, 5, "#ffffff");
+      }
     }
     // paddle: a stout ram beam carried on two wheels
     const w = half();
-    slab(g, x - w, py - 13, w * 2, 28, "#3b2418", 13);
-    slab(g, x - w + 3, py - 12, w * 2 - 6, 22, small > 0 ? "#c0504a" : wide > 0 ? "#3fc6a4" : "#c58a4a", 11);
-    for (const k of [-1, 1]) slab(g, x + k * (w - 20) - 7, py - 13, 14, 26, "#e8c15a", 4);
-    line(g, x - w + 30, py - 6, x + w - 30, py - 6, "#ffffff66", 3);
+    if (wide > 0 || small > 0) { g.globalAlpha = 0.5; slab(g, x - w - 5, py - 20, w * 2 + 10, 42, small > 0 ? "#ff5a4a" : "#3fe6b4", 20); g.globalAlpha = 1; }
+    if (!fill(g, "ram", x - w, py - 17, w * 2, 36)) {
+      slab(g, x - w, py - 13, w * 2, 28, "#3b2418", 13);
+      slab(g, x - w + 3, py - 12, w * 2 - 6, 22, small > 0 ? "#c0504a" : wide > 0 ? "#3fc6a4" : "#c58a4a", 11);
+      for (const k of [-1, 1]) slab(g, x + k * (w - 20) - 7, py - 13, 14, 26, "#e8c15a", 4);
+      line(g, x - w + 30, py - 6, x + w - 30, py - 6, "#ffffff66", 3);
+    }
     if (!touched && ready && !holding) {
       const u = (c.t % 1.6) / 1.6;
       text(g, "👆", 360 + Math.sin(u * Math.PI * 2) * 90, 905, 56);

@@ -1,5 +1,5 @@
 import { backdrop, person, pilgrimLook, rr } from "../draw";
-import { flying, type HeroPose } from "../hero";
+import { count, flying, type HeroPose } from "../hero";
 import { S } from "../store";
 import type { GameCtx, GameDef, Scene, Pt, Round } from "../engine";
 export type G = CanvasRenderingContext2D;
@@ -63,7 +63,7 @@ export function ring(g: G, x: number, y: number, r: number, c: string, frac = 1)
   g.stroke();
 }
 const rate = new Map<string, { t: number; at: number; run: boolean }>();
-export type RunnerOpt = { pose?: HeroPose; /** somebody else: the other child, in plain clothes */ friend?: boolean; face?: number; /** his place in the world and, in a jump or fall, his speed upwards (negative) or down: from these he runs, stands or flies by himself, whatever `t` does */ at?: number; vy?: number };
+export type RunnerOpt = { pose?: HeroPose; /** somebody else: the other child, in plain clothes */ friend?: boolean; face?: number; /** 1 = 108 units tall */ size?: number; /** his place in the world and, in a jump or fall, his speed upwards (negative) or down: from these he runs, stands or flies by himself, whatever `t` does */ at?: number; vy?: number };
 /**
  * THE HERO in every game that draws a small figure (18 of the 55): the painted one of hero.ts, in the player's own clothes and armor, feet at (x, y), about 108 units tall.
  * `t` is the game's walking clock: he runs while it runs, and stands when it is 0, still, or slow. `c` only tells one figure from another in the same game.
@@ -86,11 +86,21 @@ export function runner(g: G, x: number, y: number, t: number, c = "#18bbb6", o: 
   // A soft light edge, so that brown rags are seen on a dark floor too.
   g.shadowColor = "#fff3d0";
   g.shadowBlur = 9;
-  person(g, x, y, 0.72, look, run ? t : now, { walk: run ? 1 : 0, face: o.face, pose: o.pose ?? (Math.abs(o.vy ?? 0) > 45 ? flying(o.vy!) : undefined) });
+  person(g, x, y, 0.72 * (o.size ?? 1), look, run ? t : now, { walk: run ? 1 : 0, face: o.face, pose: o.pose ?? (Math.abs(o.vy ?? 0) > 45 ? flying(o.vy!) : undefined) });
   g.restore();
+}
+const ways = new Map<string, { x: number; y: number; at: number; way: 0 | 1 | 2; face: number }>();
+/** The hero in a game seen from above, feet at (x, y): his back when he goes up, his face when he comes down, his side otherwise; he stands when he stops. */
+export function walker(g: G, x: number, y: number, c: string, o: { size?: number; push?: boolean } = {}) {
+  const now = performance.now() / 1000, w = ways.get(c) ?? { x, y, at: -1, way: 0 as 0 | 1 | 2, face: 1 }, dx = x - w.x, dy = y - w.y;
+  if (Math.abs(dx) + Math.abs(dy) > 0.6) { if (Math.abs(dx) + Math.abs(dy) < 90) { w.at = now; w.way = Math.abs(dy) > Math.abs(dx) ? (dy < 0 ? 1 : 2) : 0; if (!w.way) w.face = dx < 0 ? -1 : 1; } w.x = x; w.y = y; }
+  ways.set(c, w);
+  const go = now - w.at < 0.2, k = Math.floor(now * 9) % 4;
+  runner(g, x, y, 0, c, { size: o.size ?? 0.88, face: w.way ? 1 : w.face, pose: !go ? { view: "side", f: 8 } : w.way === 1 ? { view: "rear", f: [0, 6, 3, 1][k] } : w.way === 2 ? { view: "front", f: [0, 1, 3, 4][k] } : o.push ? { view: "act", f: 6 } : { view: "side", f: [0, 2, 3, 6][k] } });
 }
 /** A small helmeted rider, for whoever is not the hero. */
 export function rider(g: G, x: number, y: number, t: number, c = "#18bbb6") {
+  count("rider");
   actor(g, x);
   g.translate(x, y);
   const stride = Math.sin(13 * t),

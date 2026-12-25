@@ -4,6 +4,7 @@
  * runs a different game. The Cross is a story beat: the burden falls, a white
  * robe is given. Also the title scene (choose pilgrim).
  */
+import { drawCast } from "./cast";
 import { backdrop, clamp, cloud, emoji, hills, lerp, lin, NPC_LOOKS, PAL, person, pilgrimLook, rng, rr, txt, type Look } from "./draw";
 import { DH, DW, type Dir, type Pt, type Scene } from "./engine";
 import { stage } from "./stage";
@@ -424,7 +425,7 @@ export class HubScene implements Scene {
   }
   private drawNpc(g: CanvasRenderingContext2D, n: Npc, sy: number): void {
     const x = this.npcX(n);
-    person(g, x, sy, 0.95, n.look, this.t + n.y, { face: x > this.px ? -1 : 1 });
+    drawCast(g, n.id, x, sy, 0.95, this.t + n.y, { face: x > this.px ? -1 : 1, glad: this.near === n.id ? 0.35 : 0 });
     const st = S().stars[n.game] ?? 0;
     // name tag
     g.font = "800 20px sans-serif";

@@ -1,0 +1,62 @@
+# THE CAST: everybody who is not the hero. sheet|name|who it is. Painted with scripts/art/prompt.py, cut by scripts/art/cut.py, drawn in the game by src/quest/cast.ts
+cast1|evangelista|Evangelist: a tall kind man with a short grey beard, a long dark-blue travel cloak, a thick book under one arm, the other hand points the way
+cast1|obstinado|Obstinate: a stout stubborn man with crossed arms, a deep frown, red cheeks, a brown doublet and heavy boots
+cast1|flexible|Pliable: a thin young man who bends a little to the side, an unsure smile, open hands, a light-green tunic and a floppy cap
+cast1|esperanza|Hopeful: a cheerful young woman with golden hair, a sky-blue dress with a white collar and a small silver anchor on a ribbon around her neck, one hand waves
+cast1|servicial|Helpful: a friendly young man with rolled-up sleeves, a leather apron, a broom in one hand and a thumb up
+cast1|resplandeciente|a Shining One: a gentle angel in a white robe with golden borders, a golden circlet, two big white feathered wings, open welcoming arms
+cast1|hipocresia|Hypocrisy: a vain man in a rich orange and gold coat who holds a smiling theatre mask on a stick beside his own sly face
+cast1|ignorancia|Ignorance: a merry young man with a big feathered hat who looks at a map that he holds upside down
+cast1|caridad|Charity: a warm motherly woman with a red dress and a white apron, a basket full of bread on her arm
+cast1|ayuda|Help: a strong man with a green tunic, a coil of rope over his shoulder, who reaches out one big hand
+cast1|buenavoluntad|Good-will, the gate keeper: a kind old man with a sand-coloured robe and a huge golden key
+cast1|mundano|Mr. Worldly Wiseman: a plump rich gentleman with a tall black hat, a monocle, a curled moustache, a fine waistcoat with a gold chain and a walking cane
+cast2|interprete|the Interpreter: a wise old man with a very long white beard, a deep-blue robe with little golden stars, a lit brass oil lamp in his hand
+cast2|paciencia|Patience: a calm girl with closed eyes and a peaceful smile, hands folded before her, a light-green dress
+cast2|pasion|Passion: a spoiled impatient boy who stamps his foot, a red velvet jacket, both fists full of gold coins that fall down
+cast2|temeroso|Mr. Fearing: a small trembling man in a grey hooded cloak, knees together, both hands at his mouth, big frightened eyes
+cast2|descuidado|Careless: a sleepy untidy young man with an orange shirt buttoned the wrong way, one shoe untied, hands in his pockets, whistling
+cast2|discrecion|Discretion: an elegant young lady with dark skin, a burgundy dress, a pearl hair band and a finger laid on her lips
+cast2|prudencia|Prudence: a clever young woman with round glasses, a teal dress, an open book and a quill pen
+cast2|piedad|Piety: a gentle young woman with a golden-yellow dress and a white head scarf, hands laid together in prayer
+cast2|apolion|Apollyon, the monster lord: a huge muscular dragon man with red-brown scales, bat wings, curved black horns, bear paws, black iron shoulder plates and a burning spear, fierce but fit for a family game
+cast2|valiente|a brave shepherd: a broad-shouldered man with a dark-green cloak, a short brown beard, a tall crook, a white lamb on his shoulders
+cast2|mercader|the Merchant of Vanity Fair: a sly man with a wine-red turban, a pointed beard, a wooden tray of glittering jewels and coins hanging from his neck
+cast2|pregonero|the Town Crier: a man with a three-cornered hat and a mustard-yellow coat, mouth wide open, a brass bell in one hand and an open scroll without writing in the other
+cast3|fiel|Faithful: a loyal young traveller with short curly black hair, brown skin, a teal tunic, a backpack and a walking stick
+cast3|gigante|Giant Despair: an enormous grim giant with wild grey hair and beard, an iron cap, a dark fur vest, a big ring of keys at his belt and a thick wooden club, fit for a family game
+cast3|conocimiento|Shepherd Knowledge: an old shepherd with an olive-green robe, white hair, a brass telescope at his eye
+cast3|vigilante|Shepherd Watchful: a shepherd with a blue robe, a lantern in one hand, the other hand above his eyes to look far away
+cast3|sincero|Shepherd Sincere: a smiling shepherd with a turquoise tunic, a straw hat and a fishing rod with a small fish
+cast3|goliat|Goliath, seen from the front: a gigantic Philistine warrior with a bronze helmet and red plume, a black beard, bronze scale armour, a red kilt, bronze leg plates, a round bronze shield on one arm and a heavy spear in the other hand, a mocking grin
+cast3|carcelero|the Jailer: a broad man with a black leather hood that leaves his gruff face free, a grey vest, a big ring of keys in his raised hand
+cast3|rey|a king with a grey beard, a golden crown, a long red cloak with white fur and a sceptre
+cast3|guardia|a castle guard with a steel helmet, chain mail, a blue tabard with a white cross and a halberd
+cast3|abuela|a small friendly grandmother with a grey bun, round glasses, a flowered shawl and a walking stick
+cast3|mujer|a village woman with long black hair, a terracotta dress, a white blouse and a clay water jug on her hip
+cast3|hombre|a village man with a moustache, a straw hat, a white shirt, a brown vest and a hoe over his shoulder
+# A boss with all his movements: the same person twelve times
+castgoliat|goliat-1|GOLIATH in full bronze armour (helmet with red plume, scale armour, shoulder plates, red kilt, leg plates, round bronze shield on his right arm, heavy spear), seen straight from the front: stands with legs apart, mocking grin
+castgoliat|goliat-2|Goliath in full armour, straight from the front, walks towards us: his left knee is high, the other leg is straight
+castgoliat|goliat-3|Goliath in full armour, straight from the front, walks towards us: his right knee is high, the other leg is straight
+castgoliat|goliat-4|Goliath in full armour, straight from the front, one arm swung high above his head with a big rock in the hand, mouth wide open, roaring
+castgoliat|goliat-5|Goliath without helmet and without shield and shoulder plates (dark curly hair, black beard), still with dented scale armour and red kilt, a wooden club in the hand, straight from the front, walks: left knee high, angry
+castgoliat|goliat-6|the same half-armoured Goliath, straight from the front, walks: right knee high, angry
+castgoliat|goliat-7|the same half-armoured Goliath swings the wooden club high above his head, roaring
+castgoliat|goliat-8|the same half-armoured Goliath has just been hit: he leans back, one arm before his face, eyes shut tight
+castgoliat|goliat-9|Goliath without any armour, only a simple brown tunic with a red belt, barefoot, straight from the front, walks with fists raised, furious and a little worried
+castgoliat|goliat-10|the same Goliath in his tunic is dizzy: he sways, crossed eyes, tongue out, one hand on his head with a red bump on the forehead
+castgoliat|goliat-11|the same Goliath in his tunic falls backwards, arms and legs in the air, mouth open
+castgoliat|goliat-12|the same Goliath in his tunic lies flat on his back on the ground, seen from the side, eyes closed, a big bump on his forehead
+castogro|ogro-1|a big friendly-ugly green OGRE: massive belly, two short horns, pointed ears, one tooth sticking up, leather loincloth with a bone buckle, a drum hangs before his belly and he holds two bone drumsticks; stands, turned a little to the left, looks at us and grins
+castogro|ogro-2|the same ogre strikes the drum with his left stick, the right stick high in the air, eyes on the drum
+castogro|ogro-3|the same ogre strikes the drum with his right stick, the left stick high in the air, eyes on the drum
+castogro|ogro-4|the same ogre throws both sticks up, chest out, mouth wide open, sings loudly
+castogro|ogro-5|the same ogre leans forward and listens, one hand behind his big ear, curious
+castogro|ogro-6|the same ogre laughs, holds his belly, eyes shut, tears of joy
+castogro|ogro-7|the same ogre is furious: stamps, fists clenched, red cheeks, teeth shown
+castogro|ogro-8|the same ogre has just been hit: he leans back, arms wide, eyes wide open, shocked
+castogro|ogro-9|the same ogre is dizzy: sways, crossed eyes, tongue out, the drum hangs crooked
+castogro|ogro-10|the same ogre is sad: hanging shoulders, big wet eyes, the sticks point down
+castogro|ogro-11|the same ogre sits on the ground, legs stretched out, the broken drum over his head
+castogro|ogro-12|the same ogre runs away to the right in panic, looking back, arms in the air

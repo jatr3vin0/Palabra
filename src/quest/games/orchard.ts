@@ -1,3 +1,5 @@
+import { stage } from "../stage";
+import { art, floor, hasArt } from "./paint";
 import { surround } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
@@ -474,12 +476,15 @@ export function orchard(c: GameCtx, radio = false) {
     return dirs[choice];
   }
   function draw(g: G) {
-    g.fillStyle = "#112c30";
-    g.fillRect(0, 0, 720, 1000);
+    const land = ["meadow", "desert", "sunset", "castle", "night"][(zone + biome - 1) % 5];
+    const painted = floor(g, land, stage.l, stage.t, stage.r - stage.l, stage.b - stage.t, { size: 420, dim: 0.42 });
+    if (!painted) { g.fillStyle = "#112c30"; g.fillRect(0, 0, 720, 1000); }
+    else floor(g, land, X(0) - 28, Y(0) - 24, 56 * N, 48 * N, { size: 420 });
     msg(g, "◆ " + zone + " / 3", 95, 181, 23);
     msg(g, String(score).padStart(6, "0"), 360, 181, 23, "#fdd971");
     msg(g, "● " + eaten + " / " + quota(), 613, 181, 23, "#ff937b");
     surround(g, X(0), X(N - 1), 56, Y(0), Y(143), 48, (x, y, k) => {
+      if (art(g, "bush", x, y + 26, 62, { at: 1 })) return;
       oval(g, x, y + 10, 34, 24, "#0b2024");
       oval(g, x, y - 2, 32, 26, k % 3 ? "#2c6b4a" : "#3b8158");
       if (k % 4 === 1) oval(g, x + 8, y - 6, 6, 6, "#e2574c");
@@ -487,11 +492,11 @@ export function orchard(c: GameCtx, radio = false) {
     for (let i = 0; i < 144; i++) {
       const x = X(i),
         y = Y(i);
-      g.fillStyle = colors[(zone + biome - 1) % 5];
-      g.globalAlpha = (row(i) + i) % 2 ? 0.85 : 0.61;
+      g.fillStyle = painted ? ((row(i) + i) % 2 ? "#ffffff" : "#0a2a1a") : colors[(zone + biome - 1) % 5];
+      g.globalAlpha = painted ? 0.1 : (row(i) + i) % 2 ? 0.85 : 0.61;
       g.fillRect(x - 28, y - 24, 56, 48);
       g.globalAlpha = 1;
-      if (rocks.has(i)) {
+      if (rocks.has(i) && !art(g, "rock", x, y + 24, 56, { at: 1 })) {
         slab(g, x - 27, y - 26, 54, 54, "#263339", 8);
         slab(g, x - 26, y - 22, 52, 39, "#748384", 8);
         line(g, x - 18, y - 18, x + 14, y - 18, "#b9c8b9", 5);
@@ -500,6 +505,7 @@ export function orchard(c: GameCtx, radio = false) {
     for (let i = 0; i < 144; i++)
       if (portal(i)) {
         const color = row(i) % 2 ? "#ffaeff" : "#58efff";
+        if (art(g, "portal", X(i), Y(i), 56, { rot: c.t * 1.5 })) { ring(g, X(i), Y(i), 25 + 2 * Math.sin(c.t * 6), color); continue; }
         ring(g, X(i), Y(i), 21 + 3 * Math.sin(c.t * 6), color);
         msg(g, i % 12 ? "»" : "«", X(i), Y(i) - 2, 34, color);
       }
@@ -508,7 +514,7 @@ export function orchard(c: GameCtx, radio = false) {
       ring(g, X(egg), Y(egg), 21, "#ffdb6d", birth / 21);
     }
     if (chili >= 0) msg(g, "🌶️", X(chili), Y(chili));
-    for (const a of rival) oval(g, X(a), Y(a), 17, 17, "#c294ff");
+    for (const [i, a] of [...rival].entries()) if (!art(g, i ? "snakeviolet" : "snakeheadviolet", X(a), Y(a), i ? 38 : 46)) oval(g, X(a), Y(a), 17, 17, "#c294ff");
     for (let i = 0; i < bank; i++) msg(g, "↱", 315 + i * 46, 812, 36, "#63faff");
     if (call)
       call.options.forEach((w, i) => {
@@ -524,7 +530,7 @@ export function orchard(c: GameCtx, radio = false) {
     if (eaten >= quota() && c.progress >= Math.floor((zone * c.goal) / 3)) {
       ring(g, x, y, 22, "#ffd461");
       msg(g, "➜", x, y, 24);
-    } else {
+    } else if (!art(g, "apple", x, y - 2, zone === 2 && fresh > 14 ? 34 : 50)) {
       oval(g, x, y + 4, zone === 2 && fresh > 14 ? 13 : 21, zone === 2 && fresh > 14 ? 13 : 20, "#ff525a");
       oval(g, x - 7, y - 3, 5, 7, "#ffbfa4");
       oval(g, x + 8, y - 18, 11, 5, "#ace66d");
@@ -547,9 +553,15 @@ export function orchard(c: GameCtx, radio = false) {
             : i % 2
               ? "#50d0a3"
               : "#63e391";
-      if (b !== undefined && distance(a, b) === 1) line(g, x, y, X(b), Y(b), col, 32);
+      const skin = hasArt("snakebody");
+      if (b !== undefined && distance(a, b) === 1) line(g, x, y, X(b), Y(b), skin && !dead && (i || (!slow && !extra)) ? "#2f9a3c" : col, skin ? 26 : 32);
+      if (skin) {
+        if (i || dead) art(g, "snakebody", x, y, 42 - (i > body.length - 4 ? (4 - body.length + i) * 5 : 0), { alpha: dead ? 0.75 : 1 });
+        if (!i) { if (slow || extra) ring(g, x, y, 28, col); art(g, "snakehead", x, y, 58, { rot: [Math.PI, -Math.PI / 2, Math.PI / 2, 0][heading], flip: false }); if (ride > 0 || bank) ring(g, x, y, 29, "#79fcff"); continue; }
+      } else {
       oval(g, x, y, i ? 20 : 25, i ? 20 : 25, col);
       oval(g, x - 6, y - 8, 9, 5, "#ffffff50");
+      }
       if (ride > 0 || (!i && bank)) ring(g, x, y, i ? 20 : 27, "#79fcff");
       if (!i)
         for (const s of [-1, 1]) {

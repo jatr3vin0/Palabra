@@ -1,4 +1,7 @@
 import { setPiece } from "./scenery";
+import { art, fill } from "./paint";
+import { artPic } from "../art";
+import { stage as glass } from "../stage";
 import { mission, onSurge, tier } from "./review";
 import { card, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
@@ -36,7 +39,7 @@ export const burbujas: GameDef = mission({
   goal: 12,
   theme: "water",
   make(ctx: GameCtx) {
-    const scenery = setPiece("burbujas");
+    const scenery = setPiece("burbujas", Math.min(4, Math.floor(((ctx as GameCtx & { level: number }).level - 1) / 2)));
     ctx.manualEnd = true;
     const rank = tier(ctx);
     let aiming = false,
@@ -119,6 +122,8 @@ export const burbujas: GameDef = mission({
       return canvas;
     });
     function bub(g: CanvasRenderingContext2D, x: number, y: number, k: number, a = 1) {
+      const ball = `ball${["red", "yellow", "blue", "green", "violet"][k % 5]}`;
+      if (glass.wide ? fill(g, ball, x - 27, y - 31, 54, 62, { alpha: a }) : art(g, ball, x, y, 57, { alpha: a })) return;
       g.globalAlpha = a;
       g.drawImage(stamps[k], x - RAD, y - RAD, 72, 72);
       g.globalAlpha = 1;
@@ -517,7 +522,8 @@ export const burbujas: GameDef = mission({
       draw(g) {
         scenery(g, ctx.t);
         g.fillStyle = tide + "bd";
-        for (let i = 0; i < 14; i++) {
+        const painted = !!artPic("bg/deep");
+        for (let i = 0; !painted && i < 14; i++) {
           const x = i * 54;
           g.beginPath();
           g.moveTo(x, 640);
@@ -525,7 +531,7 @@ export const burbujas: GameDef = mission({
           g.lineTo(x + 25, 640);
           g.fill();
         }
-        g.fillStyle = tide + "88";
+        g.fillStyle = tide + (painted ? "3a" : "88");
         rr(g, 0, TOP - 6, 720, LINE - TOP + 56, 0);
         g.fill();
         g.strokeStyle = "rgba(255,90,90,.8)";
@@ -568,7 +574,7 @@ export const burbujas: GameDef = mission({
         g.save();
         g.translate(360, 700 + recoil * 66);
         g.rotate(a + Math.PI / 2);
-        for (const side of [-1, 1]) {
+        if (!art(g, "cannon", 0, 26, 176)) for (const side of [-1, 1]) {
           g.fillStyle = "#102637";
           rr(g, side * 55 - 18, -54, 36, 99, 16);
           g.fill();

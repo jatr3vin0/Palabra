@@ -47,3 +47,7 @@ export const EXAMS: Mission[] = BANDS.map((b) => {
 export const OFFICIAL: Mission[] = (["A0", "A1", "A2", "B1", "B2"] as const).map((b) => ({ id: `oficial:${b}`, game: `examen_${b.toLowerCase()}`, exam: b, official: true, pack: null, es: `Examen oficial ${b}`, en: `Official ${b} exam` }));
 export const ALL_MISSIONS: Mission[] = [...OFFICIAL, ...EXAMS, ...MISSIONS];
 export const MISSION_BY_ID: Record<string, Mission> = Object.fromEntries(ALL_MISSIONS.map((m) => [m.id, m]));
+/** What the voice says for a mission: the game's name, then its topic. Two recordings, so any game goes with any topic. */
+const NAME_OF: Record<string, string> = Object.fromEntries(GAMES.map((g) => [g.id, g.name.es]));
+export const missionLines = (m: Mission): string[] =>
+  m.exam ? [m.es] : [NAME_OF[m.game], m.pack ? m.pack.es[0].toUpperCase() + m.pack.es.slice(1) : "todo"];

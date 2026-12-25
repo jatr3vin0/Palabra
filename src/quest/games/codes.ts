@@ -1,5 +1,7 @@
 // Clave de colores: crack the vaults of Doubting Castle. Spell the word you hear on the letter dials
 // and pull the lever before the giant and his lantern arrive. Green dials lock, yellow belong elsewhere.
+import { stage } from "../stage";
+import { art, floor, who } from "./paint";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -229,6 +231,7 @@ export function codes(c: GameCtx) {
       x = 690 - shownGuard * 330,
       y = 398,
       step = Math.sin(t * (4 + shownGuard * 4));
+    if (who(g, "carcelero", x, y + 2, 250 * s, t, { face: -1, walk: 0.4 + shownGuard * 0.6 })) return;
     g.save();
     actor(g, x);
     g.translate(x, y - Math.abs(step) * 5);
@@ -296,15 +299,18 @@ export function codes(c: GameCtx) {
   function draw(g: G) {
     g.save();
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 14, Math.cos(t * 83) * shake * 10);
-    sky(g, ...look.wall);
-    for (let r = 0; r < 16; r++)
+    const painted = floor(g, "dungeon", stage.l, stage.t, stage.r - stage.l, stage.b - stage.t, { size: 330, mood: [0, 0, 3, 1, 4][zone], dim: 0.12 });
+    if (!painted) sky(g, ...look.wall);
+    if (!painted) for (let r = 0; r < 16; r++)
       for (let k = 0; k < 6; k++) slab(g, -40 + k * 138 + (r % 2) * 69, 118 + r * 56, 130, 49, r % 3 === k % 3 ? "#ffffff0d" : "#0000001f", 8);
     // corridor
     slab(g, -20, 396, 760, 26, "#00000055", 0);
     for (const x of [250, 520]) {
+      if (!art(g, "torch", x, 268, 118, { at: 1 })) {
       line(g, x, 250, x, 214, "#6b452b", 9);
       oval(g, x, 205 + Math.sin(t * 13 + x) * 3, 13, 20, "#ff9a3c");
       oval(g, x, 209, 7, 12, "#ffe37a");
+      }
       oval(g, x, 206, 60, 60, "#ffb04a18");
     }
     giant(g);

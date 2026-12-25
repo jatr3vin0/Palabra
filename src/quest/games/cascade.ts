@@ -1,11 +1,13 @@
 // La Honda de David: Goliath walks up a canyon. Boulders with pictures hang over the pass.
 // Drop the named one on him, piece by piece his armor goes, then one shot at the forehead ends it.
+import { drawArt } from "../art";
+import { art, scene, who } from "./paint";
 import { reading } from "./listening";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { clamp } from "../draw";
-import { actor, line, oval, ring, slab, tau, type G } from "./field";
+import { actor, line, oval, ring, runner, slab, tau, type G } from "./field";
 export const honda: GameDef = {
   id: "honda",
   mechanic: "slingshot",
@@ -142,26 +144,10 @@ function goliath(g: G, armor: number, step: number, o: { club: number; hurt: num
   }
 }
 function david(g: G, spin: number, power: number, loaded: boolean, gold: boolean, ducking: number) {
-  oval(g, 360, 962, 62, 12, "#1a0d1866");
-  for (const k of [-1, 1]) slab(g, 360 + k * 20 - 11, 905, 22, 58, "#a5673f", 9);
-  poly(g, "#f0e2bd", 316, 838, 404, 838, 418, 925, 302, 925);
-  slab(g, 311, 880, 98, 12, "#9c3f33", 5);
-  slab(g, 300, 838, 22, 58, "#b97a4c", 11);
-  line(g, 398, 846, HAND.x - 8, HAND.y + 42, "#b97a4c", 21);
-  oval(g, 360, 812 + ducking * 14, 33, 35, "#b97a4c");
-  for (const [x, y, r] of [
-    [336, 800, 17],
-    [351, 786, 19],
-    [371, 785, 19],
-    [386, 800, 17],
-    [360, 806, 25],
-    [344, 820, 15],
-    [377, 820, 15],
-  ])
-    oval(g, x, y + ducking * 14, r, r, "#6b3a20");
-  line(g, 329, 803 + ducking * 14, 391, 803 + ducking * 14, "#e8b34a", 6);
-  const hx = HAND.x - 8,
-    hy = HAND.y + 38;
+  // The hero himself, seen from behind: arms up while the sling turns, down after the throw, ducking when the giant strikes.
+  runner(g, 360, 962, 0, "honda", { size: 1.5, pose: { view: "rear", f: ducking ? 13 : loaded ? 15 : 8 } });
+  const hx = loaded ? HAND.x - 13 : 391,
+    hy = loaded ? HAND.y + 34 : 878;
   if (!loaded) {
     line(g, hx, hy, hx + 10, hy + 46, "#e8cf9c", 4);
     return;
@@ -485,6 +471,7 @@ export function canyon(c: GameCtx) {
     act();
   }
   function scenery(g: G) {
+    if (scene(g, "g16", zone)) return;
     const s = g.createLinearGradient(0, 120, 0, 600);
     s.addColorStop(0, sky);
     s.addColorStop(1, haze);
@@ -536,9 +523,11 @@ export function canyon(c: GameCtx) {
     actor(g, p.x);
     g.translate(p.x, p.y);
     if (falling) g.rotate(phaseT * 6 * (i - 1 || 1));
+    if (!drawArt(g, "boulder", 0, 0, 142)) {
     poly(g, deep, -70, 14, -58, -44, -18, -72, 34, -68, 68, -30, 72, 26, 40, 66, -26, 70, -60, 48);
     poly(g, zone === 4 ? "#8b83a8" : "#b58d72", -63, 10, -52, -41, -17, -65, 31, -62, 61, -28, 64, 21, 36, 56, -24, 60, -54, 42);
     poly(g, "#ffffff2e", -52, -41, -17, -65, 31, -62, 8, -38, -34, -24);
+    }
     g.restore();
     if (shown && !falling) {
       const w = shown.options[i];
@@ -551,13 +540,16 @@ export function canyon(c: GameCtx) {
     g.save();
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
     scenery(g);
-    // Goliath
+    // Goliath: his armor flies off piece by piece (goliat-1..4), he strides, lifts his club, reels and falls
+    const pose = phase === "fall" ? (fall < 0.45 ? 10 : fall < 0.9 ? 11 : 12) : flash > 0 ? 9 : dizzy > 0 ? 10 : near > 0.8 ? 7 : near < 0.8 && Math.abs(Math.sin(step)) > 0.55 && phase === "play" ? 5 : [4, 4, 3, 2, 1, 1][armor()] ?? 1;
+    const painted = who(g, `goliat-${pose}`, gx(), feet() - Math.abs(Math.sin(step)) * 5 * near, size() * 1.32, t, { face: pose === 5 && Math.cos(step) < 0 ? -1 : 1, hit: flash, shadow: true });
     g.save();
     actor(g, gx());
     const down = phase === "fall" ? clamp((fall - 0.3) / 0.7, 0, 1) ** 2 : 0;
     g.translate(gx() - down * size() * 0.5, feet() + down * 60 - Math.abs(Math.sin(step)) * 5 * near);
     g.rotate(down * 1.45);
     g.scale(size() / 100, (size() / 100) * (1 - down * 0.25));
+    if (!painted)
     goliath(g, armor(), step, {
       club: near > 0.8 && phase !== "fall" ? (near - 0.8) * 5 : 0,
       hurt: flash,
@@ -581,9 +573,11 @@ export function canyon(c: GameCtx) {
       line(g, 0, 420, 720, 420, "#5b3a26", 6);
       g.save();
       actor(g, x);
+      if (!drawArt(g, "bigshield", x, 414, 128)) {
       oval(g, x, 414, 70, 44, "#7d4b1d");
       oval(g, x, 412, 62, 37, "#d9963a");
       oval(g, x, 410, 17, 11, "#ffe6ad");
+      }
       g.restore();
       g.restore();
     }
@@ -601,8 +595,10 @@ export function canyon(c: GameCtx) {
         f = threat.age / threat.time;
       g.save();
       actor(g, p.x);
+      if (!drawArt(g, "boulder", p.x, p.y, 40 + f * 92, { rot: threat.age * 5 })) {
       oval(g, p.x, p.y, 20 + f * 46, 20 + f * 46, "#2a2238");
       oval(g, p.x - 4, p.y - 4, 16 + f * 40, 16 + f * 40, "#7a7183");
+      }
       g.restore();
       g.restore();
       ring(g, p.x, p.y, 40 + f * 40, "#ff6a4a", 1 - f);
@@ -649,7 +645,7 @@ export function canyon(c: GameCtx) {
         x = stone.fx + (stone.x - stone.fx) * f,
         y = stone.fy + (stone.y - stone.fy) * f - Math.sin(f * Math.PI) * 46;
       if (stone.gold) oval(g, x, y, 30 - f * 12, 30 - f * 12, "#ffe37a77");
-      oval(g, x, y, 17 - f * 8, 17 - f * 8, stone.gold ? "#ffd23c" : "#6f7280");
+      if (!art(g, stone.gold ? "slingstone" : "boulder", x, y, 40 - f * 18, { rot: stone.age * 14 })) oval(g, x, y, 17 - f * 8, 17 - f * 8, stone.gold ? "#ffd23c" : "#6f7280");
     }
     david(g, whirl, power(), !stone && phase !== "fall", gold, red > 0 ? 1 : 0);
     if (!keyed && !pull && pulls < 2 && phase === "play" && !stone) {

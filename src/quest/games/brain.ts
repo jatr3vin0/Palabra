@@ -1,3 +1,5 @@
+import { art, fill, floor as ground, hasArt, scene, who } from "./paint";
+import { drawArt } from "../art";
 import { rows, stage } from "../stage";
 import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
@@ -6,6 +8,7 @@ import type { GameDef, Round } from "../engine";
 import { S } from "../store";
 import type { Word } from "../words";
 
+const GUESTS = ["abuela", "mercader", "mujer", "pregonero", "hombre", "caridad", "fiel", "piedad", "servicial", "prudencia", "sincero", "esperanza", "interprete", "discrecion", "guardia"];
 const uniform = () => pilgrimLook(S().gender, S().skin, S().stage, {});
 
 /* 12 ─ PAREJAS: flip cards and match each word with its picture ─────────── */
@@ -21,7 +24,7 @@ export const parejas: GameDef = mission({
   goal: 12,
   theme: "sunset",
   make(ctx) {
-    const scenery = setPiece("parejas");
+    const scenery = setPiece("parejas", tier(ctx));
     type Cd = {
       hazard: number;
       seenBy: number;
@@ -266,9 +269,9 @@ export const parejas: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
-        g.fillStyle = water + "aa";
-        g.fillRect(0, 145, 720, 855);
-        for (let i = 0; i < 14; i++) {
+        const painted = hasArt("cardback");
+        if (!painted) { g.fillStyle = water + "aa"; g.fillRect(0, 145, 720, 855); }
+        if (!painted) for (let i = 0; i < 14; i++) {
           const y = 1000 - ((ctx.t * 36 + i * 47) % 800);
           g.lineWidth = 2;
           g.strokeStyle = "#91eeff77";
@@ -305,6 +308,7 @@ export const parejas: GameDef = mission({
           g.scale(Math.max(0.05, k), 1);
           if (mist > 0 && c.y === 390 && !up && !ctx.hintOn) {
             card(g, -W / 2, -H / 2, W, H, { fill: "#91a2b7", fill2: "#546d90", r: 23 });
+            drawArt(g, "cardback", 0, 0, H, { alpha: 0.25 });
             txt(g, signs[4], 0, 0, { size: 23, color: "#fff" });
           } else if (up) {
             card(g, -W / 2, -H / 2, W, H, {
@@ -313,15 +317,17 @@ export const parejas: GameDef = mission({
               r: 24,
               glow: c.flash > 0 ? "#ffd93d" : undefined,
             });
-            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, { box: W - 12 });
+            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, { box: W - 12, bare: true });
           } else {
-            card(g, -W / 2, -H / 2, W, H, { fill: water, fill2: "#0a1732", r: 24 });
+            card(g, -W / 2, -H / 2, W, H, { fill: "#f0c75a", fill2: "#a86a1e", r: 24 });
+            if (!fill(g, "cardback", -W / 2 + 4, -H / 2 + 4, W - 8, H - 8)) {
             g.rotate(Math.PI / 4);
             g.strokeStyle = "#b6deff";
             g.lineWidth = 4;
             g.strokeRect(-39, -39, 78, 78);
             g.fillStyle = "#ffda7a";
             g.fillRect(-19, -19, 38, 38);
+            }
           }
           g.restore();
           if (buffered.includes(c)) {
@@ -725,10 +731,11 @@ export const conecta: GameDef = mission({
         }
       },
       draw(g) {
-        g.fillStyle = "#0b162e";
-        g.fillRect(0, 0, 720, 1000);
+        const city = scene(g, "g7", 0, { bottom: 560 }) && ground(g, "asphalt", stage.l, 250, stage.r - stage.l, stage.b - 250, { size: 300, dim: 0.35 });
+        if (!city) { g.fillStyle = "#0b162e"; g.fillRect(0, 0, 720, 1000); }
         const lit = count / (N - barriers.size);
-        for (let i = 0; i < 22; i++) {
+        if (city && hasArt("w-edificio")) for (let i = 0; i < 9; i++) art(g, "w-edificio", 48 + i * 78, 252, 92 + ((i * 43 + level * 17) % 30), { at: 1, alpha: i / 9 < lit ? 1 : 0.28 });
+        else for (let i = 0; i < 22; i++) {
           const h = 15 + ((i * 43 + level * 17) % 52),
             x = 43 + 29 * i;
           g.fillStyle = i / 22 < lit ? "#3196bf" : "#25375d";
@@ -736,11 +743,12 @@ export const conecta: GameDef = mission({
           g.fillStyle = i / 22 < lit ? "#fff3a8" : "#486286";
           for (let y = 241; y > 252 - h; y -= 10) g.fillRect(x + 6, y, 12, 4);
         }
+        const paved = ground(g, "castle", 40, 260, 640, 640, { size: 420, mood: [0, 3, 1, 4, 2][district % 5] });
         for (let j = 0; j < N; j++) {
           const x = X(j),
             y = Y(j),
             e = ends[j];
-          g.fillStyle = owner[j] >= 0 ? "#275b6f" : night > j / N ? "#101b31" : roofs[district];
+          g.fillStyle = (owner[j] >= 0 ? "#1f8ea6" : night > j / N ? "#101b31" : roofs[district]) + (paved ? (owner[j] >= 0 ? "b0" : "8c") : "");
           rr(g, x - unit / 2 + 2, y - unit / 2 + 2, unit - 4, unit - 4, 11);
           g.fill();
           if (j === decoy) {
@@ -752,6 +760,7 @@ export const conecta: GameDef = mission({
             continue;
           }
           if (owner[j] === -2) {
+            if (fill(g, "stoneblock", x - unit * 0.47, y - unit * 0.47, unit * 0.94, unit * 0.94)) continue;
             g.fillStyle = "#748392";
             g.fillRect(x - 25, y - 26, 50, 48);
             g.fillStyle = "#0e2134";
@@ -769,11 +778,13 @@ export const conecta: GameDef = mission({
               rr(g, x - unit * 0.48, y - unit * 0.48, unit * 0.96, unit * 0.96, 15);
               g.stroke();
             }
+            if (!fill(g, "tile", x - unit * 0.47, y - unit * 0.47, unit * 0.94, unit * 0.94)) {
             g.fillStyle = e < 4 ? (request === e ? "#86ffe6" : "#ffdc8c") : "#e2f4ff";
             rr(g, x - unit * 0.46, y - unit * 0.46, unit * 0.92, unit * 0.92, 14);
             g.fill();
+            }
             const w = rd.options[e % 4];
-            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * 0.9 });
+            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * 0.86, bare: hasArt("tile") });
           }
         }
         for (let i = 0; i < 4; i++) {
@@ -899,7 +910,7 @@ export const deletrea: GameDef = mission({
   goal: 8,
   theme: "castle",
   make(ctx) {
-    const scenery = setPiece("deletrea");
+    const scenery = setPiece("deletrea", tier(ctx));
     type Tile = { ch: string; x: number; y: number; used: boolean; shake: number };
     let rd!: Round,
       word: string[] = [],
@@ -1140,8 +1151,7 @@ export const deletrea: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
-        g.fillStyle = "#100d28cc";
-        g.fillRect(0, 143, 720, 857);
+        if (!hasArt("lift")) { g.fillStyle = "#100d28cc"; g.fillRect(0, 143, 720, 857); }
         for (const x of [121, 599]) {
           g.fillStyle = ink;
           g.fillRect(x - 3, 187, 6, 248);
@@ -1152,7 +1162,8 @@ export const deletrea: GameDef = mission({
             g.fill();
           }
         }
-        if (lift > 0) {
+        const up = art(g, "lift", runner, Math.max(294, feet - lift * (1.2 - lift) * 65) + 26, 186, { at: 1 });
+        if (lift > 0 && !up) {
           g.fillStyle = ink;
           g.fillRect(runner - 54, Math.max(294, feet - lift * (1.2 - lift) * 65), 108, 12);
         }
@@ -1171,7 +1182,9 @@ export const deletrea: GameDef = mission({
         g.fillStyle = "#291832";
         g.fillRect(0, 898, 720, 102);
         g.fillStyle = flooded ? "#09bcde" : "#ff6228";
-        for (let i = 0; i < 24; i++) {
+        if (flooded && ground(g, "river", stage.l, 960 - stone * 49, stage.r - stage.l, 90 + stone * 49, { size: 240, ox: ctx.t * 40 })) {
+        } else if (!flooded && hasArt("campfire")) for (let i = 0; i < 12; i++) art(g, "e-boom", 30 + 60 * i, 990 - stone * 30 + 6 * Math.sin(i * 3 + ctx.t * 6), 74 + stone * 34 + 8 * Math.sin(i * 5 + ctx.t * 9));
+        else for (let i = 0; i < 24; i++) {
           const h = 20 + stone * 49 + 14 * Math.sin(i * 3 + ctx.t * 6);
           g.fillRect(30 * i, 998 - h, 31, h);
         }
@@ -1183,17 +1196,18 @@ export const deletrea: GameDef = mission({
           g.stroke();
         }
         const bx = 38 + 640 * stone;
-        g.fillStyle = "#331d21";
+        const rock = art(g, "boulder", bx, 914, 96, { rot: stone * 26 });
+        if (!rock) { g.fillStyle = "#331d21";
         g.beginPath();
         g.arc(bx, 924, 35, 0, 6.29);
-        g.fill();
-        g.save();
+        g.fill(); }
+        if (!rock) { g.save();
         g.translate(bx, 924);
         g.rotate(stone * 26);
         g.strokeStyle = "#e1aa6d";
         g.lineWidth = 7;
         g.strokeRect(-18, -18, 36, 36);
-        g.restore();
+        g.restore(); }
         txt(g, "✦ " + relics, 585, 936, { size: 30, color: ink });
         g.strokeStyle = "#32d6c5";
         g.lineWidth = 10;
@@ -1222,13 +1236,16 @@ export const deletrea: GameDef = mission({
         g.quadraticCurveTo(360, cargo ? 777 : 702, 720, 622);
         g.stroke();
         for (const t of tiles) {
+          if (!fill(g, "ram", t.x - 54, t.y + 42, 108, 24)) {
           g.fillStyle = "#5b3631";
           g.fillRect(t.x - 50, t.y + 44, 100, 19);
           g.fillStyle = "#ce8654";
           g.fillRect(t.x - 50, t.y + 44, 100, 6);
+          }
           if (t.used || t === cargo) continue;
           const sx = t.shake > 0 ? Math.sin(t.shake * 60) * 8 : 0;
-          card(g, t.x - 46 + sx, t.y - 46, 92, 92, {
+          const lamp = (ctx.hintOn && t === next) || tiles[cursor] === t;
+          if (lamp || !fill(g, "tile", t.x - 48 + sx, t.y - 48, 96, 96)) card(g, t.x - 46 + sx, t.y - 46, 92, 92, {
             fill: "#ffe9a8",
             fill2: "#ffc94d",
             r: 22,
@@ -1355,7 +1372,7 @@ export const bandejas: GameDef = mission({
   goal: 10,
   theme: "sunset",
   make(ctx) {
-    const scenery = setPiece("bandejas");
+    const scenery = setPiece("bandejas", tier(ctx));
     const rank = tier(ctx),
       timer = [0, 0, 0],
       suit = uniform();
@@ -1589,7 +1606,8 @@ export const bandejas: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
-        for (let i = 0; i < 12; i++) {
+        if (hasArt("awning")) for (let i = Math.floor(stage.l / 180); i * 180 < stage.r; i++) fill(g, "awning", i * 180, 178, 181, 84);
+        else for (let i = 0; i < 12; i++) {
           g.fillStyle = i % 2 ? "#fff4d7" : awning;
           g.fillRect(i * 60, 188, 60, 61);
         }
@@ -1604,10 +1622,9 @@ export const bandejas: GameDef = mission({
           if (qty[i]) {
             const live = i === active;
             const lift = live ? Math.abs(Math.sin(ctx.t * 5)) * 13 : 0;
-            person(g, X, 497 - lift, 0.86 + i * 0.045, suit, ctx.t, { walk: live ? 1 : 0 });
-            g.fillStyle = coats[i];
-            rr(g, X - 24, 437 - lift, 48, 26, 8);
-            g.fill();
+            // the guests are the people of the journey, somebody else every wave
+            const guest = GUESTS[(i * 5 + Math.floor(cash / 3) + i) % GUESTS.length];
+            if (!who(g, guest, X, 512 - lift * 0.4, 124, ctx.t + i, { glad: live ? 0.6 : 0 })) person(g, X, 497 - lift, 0.86 + i * 0.045, suit, ctx.t, { walk: live ? 1 : 0 });
             card(g, X - 100, 260, 200, 123, {
               fill: live ? "#fffdd6" : "#304963",
               fill2: live ? "#ffbb49" : "#10223e",
@@ -1627,11 +1644,12 @@ export const bandejas: GameDef = mission({
         if (offer >= 0 && blocked < 0)
           txt(g, bargain ? "✦5" : "✦3→5", 440, 464, { size: 24, color: "#ffec84", stroke: "#291d3c", sw: 5 });
         if (blocked >= 0) txt(g, "⛓", 430, 463, { size: 37, color: "#fff" });
-        txt(g, speed === 1 ? "↟ 15" : "↟↟", 98, 960, { size: 30, color: counter >= 15 ? "#ffff83" : "#a9b9d3" });
-        txt(g, "❄ 9", 624, 960, { size: 30, color: counter >= 9 ? "#83ffff" : "#a9b9d3" });
+        txt(g, speed === 1 ? "👟 15" : "👟", 98, 960, { size: 30, color: counter >= 15 ? "#ffff83" : "#a9b9d3" });
+        txt(g, "❄️ 9", 624, 960, { size: 30, color: counter >= 9 ? "#83ffff" : "#a9b9d3" });
         if (!chain) txt(g, "◆ " + counter, 360, 955, { size: 32, color: "#fff" });
         for (let i = 0; i < 2; i++) {
-          card(g, 8, 510 + i * 215, 704, 190, { fill: "#384965", fill2: "#101825", r: 28 });
+          card(g, 8, 510 + i * 215, 704, 190, { fill: "#8a6a4a", fill2: "#3a2a20", r: 28 });
+          if (ground(g, "wood", 20, 528 + i * 215, 680, 154, { size: 300, ox: ((elapsed * 105) % 3000) * (1 - 2 * i) })) { for (let j = -1; j < 14; j++) { const X = 20 + j * 56 + (((elapsed * 105) % 56) + 56) % 56 * (1 - 2 * i) + 56 * i; if (X > 20 && X < 694) { g.fillStyle = "#00000038"; g.fillRect(X, 528 + i * 215, 6, 154); } } continue; }
           for (let j = 0; j < 10; j++) {
             g.fillStyle = "#64859a";
             g.fillRect(22 + j * 67 + ((elapsed * 105) % 42) * (1 - 2 * i) + 22 * i, 538 + i * 215, 5, 135);
@@ -1642,7 +1660,7 @@ export const bandejas: GameDef = mission({
             if (order[j] === cursor && held < 0 && cursorMoved)
               txt(g, "▼", x[j], y[j] - 92, { size: 29, color: "#ffe64e", stroke: "#2d2641", sw: 4 });
             const w = wave.options[j];
-            card(g, x[j] - 87, y[j] - 79, 174, 158, { fill: "#fff", fill2: age[j] > 1 ? "#ff6758" : "#fac884", r: 22 });
+            if (age[j] > 1 || !fill(g, "tray", x[j] - 104, y[j] - 78, 208, 150)) card(g, x[j] - 87, y[j] - 79, 174, 158, { fill: "#fff", fill2: age[j] > 1 ? "#ff6758" : "#fac884", r: 22 });
             ctx.item(g, w, w.emoji ? "w2p" : "w2e", x[j], y[j] - 12, 84, { hl: ctx.hintOn && j === active ? 1 : 0 });
             g.fillStyle = age[j] > 0.6 ? "#fb5536" : awning;
             rr(g, x[j] - 57, y[j] + 52, 114 * Math.max(0.02, 1 - age[j]), 9, 4);
@@ -1662,7 +1680,7 @@ export const bandejas: GameDef = mission({
             g.lineTo(120 + 240 * active, 390);
             g.stroke();
           }
-          card(g, a - 61, b - 60, 122, 112, { fill: "#fff", fill2: "#ffbd58", r: 20 });
+          if (!fill(g, "tray", a - 84, b - 62, 168, 118)) card(g, a - 61, b - 60, 122, 112, { fill: "#fff", fill2: "#ffbd58", r: 20 });
           const w = wave.options[j];
           ctx.item(g, w, w.emoji ? "w2p" : "w2e", a, b - 8, 74);
           for (const u of [-34, 34]) {

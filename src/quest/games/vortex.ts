@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [rail ports]
+import { art, scene } from "./paint";
 import { across, stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
@@ -407,7 +408,9 @@ export function descent(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#0a0c27";
     g.fillRect(0, 0, 720, 1000);
-    if (stage.wide) for (let i = 0; i < 120; i++) oval(g, across(i * 211), 150 + ((i * 97) % 700), 2 + (i % 2), 2, "#9fb4ff66");
+    const painted = scene(g, "space", [0, 3, 2, 1, 4][Math.min(4, Math.floor((l - 1) / 2))]);
+    if (painted) { g.fillStyle = "#070a2499"; g.fillRect(stage.l - 20, 0, stage.r - stage.l + 40, 1000); }
+    if (stage.wide && !painted) for (let i = 0; i < 120; i++) oval(g, across(i * 211), 150 + ((i * 97) % 700), 2 + (i % 2), 2, "#9fb4ff66");
     const halo = g.createRadialGradient(360, 522, 9, 360, 522, 334);
     halo.addColorStop(0, color + "80");
     halo.addColorStop(0.35, color + "23");
@@ -456,6 +459,7 @@ export function descent(c: GameCtx, radio = false) {
         label(g, m.kind === 2 ? "⚡" : "▲", b.x, b.y, 23);
       }
       if (m.kind === 1) ring(g, a.x, a.y, w + 5, "#ffa036");
+      if (art(g, m.kind === 2 ? "jellyfish" : `alien${m.kind === 1 ? 3 : 2}${t % 0.6 < 0.3 ? "a" : "b"}`, a.x, a.y, w * 2.7)) continue;
       for (const j of [-1, 1]) {
         line(g, a.x, a.y, a.x + j * w, a.y - w * 0.73, "#ff9275", 8);
         line(g, a.x, a.y, a.x + j * w, a.y + w * 0.73, "#fa4e94", 8);
@@ -505,8 +509,10 @@ export function descent(c: GameCtx, radio = false) {
     g.save();
     g.translate(p.x, p.y);
     g.rotate(angle(lane) + Math.max(0, rush) * 6.28);
+    if (!art(g, "shiphero", 0, 0, 84, { rot: Math.PI })) {
     for (const j of [-1, 1]) line(g, 0, 14, j * 34, -12, "#8ffcf6", 14);
     oval(g, 0, -5, 11, 18, "#fbffff");
+    }
     if (immune > 0 || shield) ring(g, 0, 0, vent ? 35 : 42, "#fff");
     g.restore();
     slab(g, 0, 149, 720, 51, "#141737", 12);

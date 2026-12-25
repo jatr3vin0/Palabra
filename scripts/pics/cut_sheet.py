@@ -22,6 +22,11 @@ far = nd.binary_dilation(d < 60, iterations=max(4, W // 250))                   
 inner = np.clip((spill - (.6 if GREEN else .3)) / .4, 0, 1)                                                                      # a hole or a glow deep inside: only a strong tint counts (a leaf is green too)
 a = 1 - np.where(far, spill, inner); a = np.where((d < 45) | (a < .08), 0, a); t = np.maximum(a, .08)[..., None]
 C = np.where((a > 0)[..., None], np.clip((A - (1 - t) * bg) / t, 0, 255), 0)
+# A glow, a ray or a light sky that ends in the ground without an outline is a mix with magenta: it is unmixed, so a lamp shines yellow and not pink.
+if not GREEN:
+    soft = nd.gaussian_filter(A, (1.2, 1.2, 0)); step = np.maximum(np.abs(np.diff(soft, axis=0, append=soft[-1:])).max(2), np.abs(np.diff(soft, axis=1, append=soft[:, -1:])).max(2)) < 9                  # a glow fades slowly into the ground; clothes and outlines end at once and are left alone
+    lab, _ = nd.label(step); ids = np.unique(lab[(d < 12) & step]); glow = nd.binary_dilation(np.isin(lab, ids[ids > 0]), iterations=3) & (a > 0) & (C[..., 0] - C[..., 1] > 14) & (C[..., 2] - C[..., 1] > 14)
+    u = np.where(glow, np.clip(np.maximum(C[..., 0] - C[..., 1], C[..., 2] - C[..., 1]) / 255, 0, .97), 0); C = np.where(glow[..., None], np.clip((C - u[..., None] * np.array([255, 0, 255])) / (1 - u[..., None]), 0, 255), C); a = a * (1 - u); pale = glow & (C.max(2) - C.min(2) < 60); C = np.where(pale[..., None], C * .25 + np.array([255, 238, 170]) * .75, C); a = np.where(pale, a * .75, a); a[a < .06] = 0  # what is left of a lamp's glow is warm light, never a grey ring
 solid = a > .5; blobs, n = nd.label(nd.binary_dilation(solid, iterations=max(3, W // 200))); cells = {}; faults = {}
 def fault(i, why): faults.setdefault(i, []).append(why)
 parts = []
@@ -70,6 +75,7 @@ if "--install" in sys.argv:
         if k in faults or rows[k][1] not in take and rows[k][1].split(",")[0] not in take: continue
         ws = rows[k][1].split(",")
         if ws == ["-"]: continue                                                                                                  # painted, but not wanted
-        slug = "own_" + re.sub(r"\W+", "_", unicodedata.normalize("NFD", ws[0]).encode("ascii", "ignore").decode()); o.save(f"{ROOT}/data-src/pictos-raw/{slug}.webp", "WEBP", quality=92); 
+        slug = "own_" + (v5.get(ws[0].lower()) or re.sub(r"\W+", "_", unicodedata.normalize("NFD", ws[0]).encode("ascii", "ignore").decode()))  # the word's id, so papa and papá, bajo and bajó never share a file
+        o.save(f"{ROOT}/data-src/pictos-raw/{slug}.webp", "WEBP", quality=92); 
         for w in ws: ov[v5[w.lower()]] = slug
     json.dump(ov, open(B + "pic_overrides.json", "w"), ensure_ascii=False, indent=0); print("installed; now run build_atlas.py and lookalikes.py")

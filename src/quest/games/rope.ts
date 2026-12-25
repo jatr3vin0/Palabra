@@ -1,11 +1,12 @@
 // El Ahorcado Amable: a friend hangs from balloons above a crocodile. Pop the letters of the word to
 // lift them; a letter that is not in the word costs a balloon and drops them toward the jaws.
+import { art, fill, scene, who } from "./paint";
 import { rows as glass, shaped } from "../stage";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { clamp } from "../draw";
-import { actor, line, oval, ring, slab, type G } from "./field";
+import { actor, line, oval, ring, runner, slab, type G } from "./field";
 import { debris, dread, poly, sky, text } from "./art";
 export const ahorcado: GameDef = {
   id: "ahorcado",
@@ -229,18 +230,11 @@ export function rescue(c: GameCtx) {
       const x = p.x + (i - (n - 1) / 2) * 34,
         y = p.y - 118 - (i % 2) * 24 + Math.sin(t * 2 + i) * 4;
       line(g, x, y + 24, p.x, p.y - 34, "#fff8", 2);
-      oval(g, x, y, 23, 28, colors[(i * 2 + done) % 7]);
-      oval(g, x - 7, y - 9, 6, 8, "#ffffff88");
+      if (!art(g, "ball" + ["red", "yellow", "green", "blue", "violet"][(i * 2 + done) % 5], x, y, 54)) oval(g, x, y, 23, 28, colors[(i * 2 + done) % 7]);
     }
     for (const k of [-1, 1]) line(g, p.x + k * 27, p.y - 6, p.x + k * 5, p.y - 40, "#8a5a34", 3);
-    // friend
-    const wave = complete ? Math.sin(t * 14) * 14 : scare ? Math.sin(t * 26) * 9 : 0;
-    for (const k of [-1, 1]) line(g, p.x + k * 12, p.y - 10, p.x + k * 27, p.y - 26 - (complete || scare ? 14 + wave * k : -10), "#e8b48c", 8);
-    slab(g, p.x - 15, p.y - 22, 30, 30, colors[(done + 4) % 7], 9);
-    oval(g, p.x, p.y - 34, 16, 17, "#e8b48c");
-    oval(g, p.x, p.y - 44, 17, 10, ["#6b3a20", "#2c2030", "#c98a3a"][done % 3]);
-    for (const k of [-1, 1]) oval(g, p.x + k * 6, p.y - 34, scare ? 3.4 : 2.2, scare ? 4 : 2.6, "#2a1420");
-    oval(g, p.x, p.y - 25, complete ? 6 : scare ? 4 : 4, complete ? 4 : scare ? 5 : 1.6, "#7a1f2b");
+    // The other child stands in the basket: arms up for joy, or for help when the crocodile is near.
+    runner(g, p.x, p.y + 20, 0, "ahorcado", { friend: true, size: 0.82, pose: complete ? { view: "act", f: 10 } : scare ? { view: "act", f: 2 } : { view: "front", f: 1 } });
     slab(g, p.x - 31, p.y - 6, 62, 32, "#a8703c", 8);
     for (let i = 0; i < 4; i++) line(g, p.x - 24 + i * 16, p.y - 2, p.x - 24 + i * 16, p.y + 22, "#7a4a24", 3);
     slab(g, p.x - 34, p.y - 9, 68, 9, "#c98f52", 4);
@@ -252,6 +246,7 @@ export function rescue(c: GameCtx) {
       open = Math.max(snap > 0 ? Math.abs(Math.sin(snap * 12)) * 0.9 : 0, clamp(0.75 - shownLift, 0.12, 0.7)),
       x = 300 + Math.sin(t * 0.7) * 24,
       rise = (snap > 0.6 ? 46 : 0) + clamp(0.5 - shownLift, 0, 0.5) * 50;
+    if (art(g, open > 0.36 ? "crocopen" : "crocshut", x + 10, 566 - rise * 0.7, (boss() ? 380 : 300) * (0.96 + open * 0.1), { flip: true, wide: true, at: 1 })) return;
     g.save();
     actor(g, x);
     g.translate(x, 505 - rise);
@@ -282,8 +277,10 @@ export function rescue(c: GameCtx) {
   function draw(g: G) {
     g.save();
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
-    sky(g, ...look.sky);
-    if (zone === 4) for (let i = 0; i < 26; i++) oval(g, (i * 137) % 720, 120 + ((i * 71) % 300), 2, 2, "#ffffff99");
+    const painted = scene(g, "lagoon", zone);
+    if (!painted) sky(g, ...look.sky);
+    if (painted && zone !== 4) for (let i = 0; i < 3; i++) art(g, "cloudy", ((i * 330 + t * (zone === 2 ? 60 : 12)) % 1000) - 140, 190 + i * 62, 84, { alpha: 0.8 });
+    else if (zone === 4) for (let i = 0; i < 26; i++) oval(g, (i * 137) % 720, 120 + ((i * 71) % 300), 2, 2, "#ffffff99");
     else
       for (let i = 0; i < 4; i++) {
         const x = ((i * 230 + t * (zone === 2 ? 60 : 12)) % 880) - 80;
@@ -294,10 +291,13 @@ export function rescue(c: GameCtx) {
         ])
           oval(g, x + a, 170 + i * 46 + b, r * 1.3, r, "#ffffff66");
       }
-    poly(g, look.hill, -20, 520, -20, 330, 50, 312, 96, 340, 122, 520);
-    poly(g, look.hill, 740, 520, 740, 300, 600, 318, 560, 350, 530, 520);
+    if (!painted) {
+      poly(g, look.hill, -20, 520, -20, 330, 50, 312, 96, 340, 122, 520);
+      poly(g, look.hill, 740, 520, 740, 300, 600, 318, 560, 350, 530, 520);
+    }
+    fill(g, "platgrass", 528, 300, 214, 84);
     if (zone === 4) {
-      slab(g, 640, 212, 34, 110, "#e9e3d2", 4);
+      if (!art(g, "bastion", 657, 322, 128, { at: 1 })) slab(g, 640, 212, 34, 110, "#e9e3d2", 4);
       const x = beam();
       poly(g, "#fff3b022", 657, 214, x - 150, 1010, x + 150, 1010);
       oval(g, 657, 212, 15, 15, "#fff3b0");
@@ -306,28 +306,35 @@ export function rescue(c: GameCtx) {
     for (let i = 0; i < Math.min(done, 6); i++) {
       const x = 585 + (i % 3) * 38 - (i > 2 ? 14 : 0),
         y = 318 - (i > 2 ? 34 : 0) + (complete ? -Math.abs(Math.sin(t * 9 + i)) * 14 : 0);
-      shaped(g, x, y, () => {
+      if (!who(g, ["mujer", "hombre", "ayuda", "piedad", "fiel", "abuela"][i], x, y, 78, t + i)) shaped(g, x, y, () => {
         slab(g, x - 9, y - 26, 18, 24, colors[(i + 4) % 7], 6);
         oval(g, x, y - 34, 10, 11, "#e8b48c");
       }, 1.3);
     }
     friend(g);
     crocodile(g);
+    if (painted) {
+      // The water in front of the crocodile: the letters stand on it.
+      const deep = g.createLinearGradient(0, 535, 0, 700); deep.addColorStop(0, look.sea + "00"); deep.addColorStop(1, look.sea + "d0"); g.fillStyle = deep; g.fillRect(-60, 535, 840, 520);
+    } else {
     for (let j = 0; j < 12; j++) oval(g, j * 68 + Math.sin(t * 1.3 + j) * 10, 540 + Math.sin(t * 2 + j) * 5, 54, 26, look.sea);
     g.fillStyle = look.sea;
     g.fillRect(-20, 540, 760, 480);
     g.fillStyle = "#00000022";
     g.fillRect(-20, 620, 760, 400);
+    }
     if (crow) {
       g.save();
       actor(g, crow.x);
       const f = crow.hit ? 0 : Math.sin(t * 16) * 20,
         k = Math.sign(crow.vx);
+      if (!art(g, "bat", crow.x, crow.y, 78 + f * 0.6, { rot: crow.hit ? 1.4 : 0 })) {
       for (const s of [-1, 1]) poly(g, "#1c1a2c", crow.x - 4, crow.y, crow.x + s * 46, crow.y - 16 - f, crow.x + s * 30, crow.y + 14);
       oval(g, crow.x, crow.y, 22, 15, "#2b2840");
       oval(g, crow.x + k * 19, crow.y - 9, 12, 11, "#2b2840");
       poly(g, "#ffb13d", crow.x + k * 28, crow.y - 14, crow.x + k * 46, crow.y - 7, crow.x + k * 28, crow.y - 3);
       oval(g, crow.x + k * 21, crow.y - 11, 3.4, 3.4, "#fff");
+      }
       g.restore();
       g.restore();
       if (!crow.hit) ring(g, crow.x, crow.y, 46 + Math.sin(t * 10) * 4, "#ff6a4a");
@@ -360,10 +367,11 @@ export function rescue(c: GameCtx) {
         dim = zone === 4 && Math.abs(p.x - beam()) > 170 && !wait;
       line(g, p.x, p.y + 56, p.x + Math.sin(t * 3 + i) * 8, p.y + 84, "#ffffff88", 3);
       shaped(g, p.x, p.y, () => {
-      oval(g, p.x + 3, p.y + 6, 55, 58, "#00000033");
-      oval(g, p.x, p.y, 54, 57, dim ? "#33406a" : colors[b.hue]);
-      poly(g, dim ? "#33406a" : colors[b.hue], p.x - 9, p.y + 62, p.x + 9, p.y + 62, p.x, p.y + 50);
-      if (!dim) oval(g, p.x - 18, p.y - 24, 13, 17, "#ffffff77");
+      const ball = !dim && art(g, "ball" + ["red", "yellow", "green", "blue", "violet"][b.hue % 5], p.x, p.y, 118);
+      if (!ball) oval(g, p.x + 3, p.y + 6, 55, 58, "#00000033");
+      if (!ball) oval(g, p.x, p.y, 54, 57, dim ? "#33406a" : colors[b.hue]);
+      poly(g, dim ? "#33406a" : ["#c43a30", "#e0a322", "#35a03a", "#58a8e0", "#7d43c0"][b.hue % 5], p.x - 9, p.y + 68, p.x + 9, p.y + 68, p.x, p.y + 54);
+      if (!dim && !ball) oval(g, p.x - 18, p.y - 24, 13, 17, "#ffffff77");
       text(g, b.k, p.x, p.y + 3, 54, dim ? "#7d8bbd" : "#ffffff", dim ? "#1b2447" : "#3a2030");
       }, 1.08);
       if (keyed && i === cursor) ring(g, p.x, p.y, 66, "#ffffff");

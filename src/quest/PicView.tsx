@@ -1,3 +1,8 @@
+import { useState } from "react";
+import { artSrc, hasArt } from "./art";
+import { castSrc, inCast } from "./cast";
+import { VIS } from "./engage/lines";
+import type { VisitorId } from "./engage/surprise";
 import { isPic, picStyle } from "./pictos";
 
 const cut = new Intl.Segmenter("es", { granularity: "grapheme" });
@@ -10,3 +15,12 @@ export function Pic({ e, px }: { e: string; px: number }) {
   if (isPic(e)) return <span role="img" style={picStyle(e, px)} />;
   return <span role="img" className="inline-block whitespace-nowrap leading-none" style={{ fontSize: Math.round(px * [0.88, 0.62, 0.46, 0.38][Math.min(3, Math.max(0, glyphs(e) - 1))]) }}>{e}</span>;
 }
+/** One of our own paintings (art.ts) in a page; while it is missing, the old sign `e`. `px` = size of its square. */
+export function Art({ n, px, e = "", cast = false }: { n: string; px: number | string; e?: string; cast?: boolean }) {
+  const [bad, setBad] = useState(""), box = { width: px, height: px, flexShrink: 0 } as const;
+  if (bad === n || !(cast ? inCast(n) : hasArt(n))) return <span className="inline-flex items-center justify-center leading-none" style={{ ...box, fontSize: typeof px === "number" ? px * 0.72 : px }}>{e}</span>;
+  return <img alt="" draggable={false} src={cast ? castSrc(n) : artSrc(n)} style={{ ...box, objectFit: "contain", filter: "drop-shadow(0 3px 4px rgba(20,30,60,.3))" }} onError={() => setBad(n)} />;
+}
+const GUEST: Record<VisitorId, [string, boolean]> = { mercader: ["mercader", true], tormenta: ["st31", false], perdido: ["temeroso", true], dorada: ["star", false], mensajero: ["pregonero", true] };
+/** Who comes to visit after a game. */
+export const Visitor = ({ id, px }: { id: VisitorId; px: number }) => <Art n={GUEST[id][0]} cast={GUEST[id][1]} px={px} e={VIS[id].icon} />;

@@ -1,0 +1,46 @@
+/**
+ * OUR OWN PAINTINGS for everything that is not a word, a hero or a person: things, scenery, landmarks, monsters (public/hero/art/<name>.webp) and wide
+ * backgrounds (public/hero/bg/<name>.webp). Painted from scripts/art/things.txt, cut by scripts/art/cut.py. A picture is fetched the first time it is
+ * asked for; until it is there, the caller decides what to do (functions return false).
+ */
+import artJson from "./data/art.json";
+const ART = artJson as unknown as Record<string, [number, number]>;
+const base = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
+const pics = new Map<string, HTMLImageElement | null>(), again = new Map<string, number>();
+export function artPic(path: string): HTMLImageElement | null {
+  const got = pics.get(path); if (got !== undefined) return got;
+  if (typeof Image === "undefined" || (again.get(path) ?? 0) > Date.now()) return null;
+  pics.set(path, null); const im = new Image(); im.onload = () => pics.set(path, im); im.onerror = () => { pics.delete(path); again.set(path, Date.now() + 900); }; im.src = `${base()}${path}.webp`; return null;
+}
+export const hasArt = (name: string): boolean => !!ART[name];
+/** For the pages (DOM): the address of a painting. */
+export const artSrc = (name: string): string => `${base()}art/${name}.webp`;
+type Lay = { /** 0 = (x, y) is the top, .5 the middle, 1 the foot */ at?: number; rot?: number; flip?: boolean; alpha?: number; /** measure by width instead of height */ wide?: boolean };
+/** Draws a thing `size` units high (or wide) around (x, y). False while it is on its way. */
+export function drawArt(g: CanvasRenderingContext2D, name: string, x: number, y: number, size: number, o: Lay = {}): boolean {
+  const a = ART[name], im = a && artPic(`art/${name}`); if (!a || !im) return false;
+  const h = o.wide ? (size * a[1]) / a[0] : size, w = (h * a[0]) / a[1];
+  g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); if (o.flip) g.scale(-1, 1); if (o.alpha != null) g.globalAlpha *= o.alpha;
+  g.drawImage(im, -w / 2, -h * (o.at ?? 0.5), w, h); g.restore(); return true;
+}
+/** A wide painting behind everything, as high as the glass and mirrored on both sides, so it never ends; `scroll` moves it. `foot` = where its ground begins to be cut (0..1). */
+export function drawBg(g: CanvasRenderingContext2D, name: string, x: number, y: number, w: number, h: number, scroll = 0): boolean {
+  const im = artPic(`bg/${name}`); if (!im) return false;
+  const s = Math.max(h / im.naturalHeight, w / im.naturalWidth / 2), iw = im.naturalWidth * s, ih = im.naturalHeight * s, mid = x + w / 2 - iw / 2 + scroll;
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  for (let k = Math.floor((x - mid) / iw), X = mid + k * iw; X < x + w; k++, X += iw) { if (k & 1) { g.save(); g.translate(X + iw, y + h - ih); g.scale(-1, 1); g.drawImage(im, -0.5, 0, iw + 1, ih); g.restore(); } else g.drawImage(im, X - 0.5, y + h - ih, iw + 1, ih); }
+  g.restore(); return true;
+}
+const grounds = new Map<string, CanvasPattern>();
+/** Endless painted ground seen from above (public/hero/bg/ter-<name>.webp), mirrored on all sides so that no seam shows. (ox, oy) moves it with the camera; `squash` < 1 lays it flat towards the back. */
+export function drawGround(g: CanvasRenderingContext2D, name: string, x: number, y: number, w: number, h: number, o: { size?: number; ox?: number; oy?: number; squash?: number } = {}): boolean {
+  let p = grounds.get(name);
+  if (!p) {
+    const im = artPic(`bg/ter-${name}`); if (!im) return false;
+    const n = im.naturalWidth, c = document.createElement("canvas"); c.width = c.height = n * 2; const q = c.getContext("2d")!;
+    for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { q.setTransform(sx, 0, 0, sy, sx < 0 ? n * 2 : 0, sy < 0 ? n * 2 : 0); q.drawImage(im, 0, 0); }
+    p = g.createPattern(c, "repeat")!; grounds.set(name, p);
+  }
+  const k = (o.size ?? 520) / 640; p.setTransform(new DOMMatrix([k, 0, 0, k * (o.squash ?? 1), o.ox ?? 0, o.oy ?? 0]));
+  g.fillStyle = p; g.fillRect(x, y, w, h); return true;
+}

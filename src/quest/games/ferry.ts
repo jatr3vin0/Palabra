@@ -1,3 +1,4 @@
+import { along, art, floor, hasArt } from "./paint";
 import { first, stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
@@ -352,6 +353,7 @@ export function ferry(c: GameCtx, radio = false) {
     },
   );
   function tadpole(g: G, x: number, y: number) {
+    if (art(g, "frog", x, y, 34)) return;
     oval(g, x, y, 15, 12, "#84d343");
     for (const d of [-1, 1]) {
       oval(g, x + d * 8, y - 8, 6, 6, "white");
@@ -369,10 +371,12 @@ export function ferry(c: GameCtx, radio = false) {
     for (let r = 0; r < 10; r++) {
       const y = Y(r),
         wet = r < 4;
-      g.fillStyle = !lanes[r] ? grass : wet ? (r % 2 ? water : "#126888") : r % 2 ? "#394056" : "#30394d";
-      g.fillRect(0, y - 34, 720, 68);
+      const land = floor(g, !lanes[r] ? "meadow" : wet ? "river" : "asphalt", stage.l, y - 34, stage.r - stage.l, 68.5, { size: wet ? 260 : 300, ox: wet ? t * Math.sign(lane(r, t).v) * 46 : r * 77, oy: r * 41, mood: zone });
+      if (!land) g.fillStyle = !lanes[r] ? grass : wet ? (r % 2 ? water : "#126888") : r % 2 ? "#394056" : "#30394d";
+      if (!land) g.fillRect(0, y - 34, 720, 68);
       if (!lanes[r]) {
-        for (let x = first(60); x < stage.r; x += 60) line(g, x, y + 18, x + 6, y + 8, "#6bba77", 5);
+        if (hasArt("flowers")) { for (let x = first(150, r * 40); x < stage.r + 40; x += 150) art(g, (Math.round(x / 150) + r) % 3 ? "reeds" : "flowers", x, y + 30, 44, { at: 1 }); }
+        else for (let x = first(60); x < stage.r; x += 60) line(g, x, y + 18, x + 6, y + 8, "#6bba77", 5);
         continue;
       }
       const { v, gap, phase, cycle, half: h } = lane(r, t);
@@ -385,24 +389,35 @@ export function ferry(c: GameCtx, radio = false) {
             for (let j = -2; j <= 2; j++) oval(g, x + j * 33, y + Math.sin(t + j) * 9, 6, 5, "#99d8df");
             continue;
           }
+          const low = dive && cycle > 3.55 ? (Math.floor(t * 9) % 2 ? 0.55 : 0.85) : 1, crew = Math.max(2, Math.round(h / 40)); // turtles about to dive flicker
+          g.globalAlpha = low;
+          let shown = true;
+          if (dive) for (let j = 0; j < crew; j++) shown = along(g, "turtle", x - h + ((j + 0.5) * 2 * h) / crew, y + Math.sin(t * 3 + j) * 2, (2 * h) / crew, 62, v < 0) && shown;
+          else shown = along(g, "log", x, y, 2 * h, 58, v < 0);
+          g.globalAlpha = 1;
+          if (!shown) {
           slab(g, x - h, y - 25, 2 * h, 53, "#603d35", 18);
           slab(g, x - h, y - 26, 2 * h, 44, dive && cycle > 3.55 ? "#f35d52" : dive ? "#dfac52" : "#bb7848", 18);
           for (let j of [-1, 1]) line(g, x + j * (h - 22), y - 26, x + j * (h - 22), y + 18, "#ffe2a5", 6);
+          }
           if (dive && cycle > 3.55) {
             slab(g, x - 80, y + 12, (160 * (4.94 - cycle)) / 1.39, 6, "#fff");
-            text(g, "↓↓", x, y - 4, 25);
-          } else text(g, dive ? "🐢" : r === 3 && !guest ? "🐸" : v > 0 ? "»" : "«", x, y - 3);
-          if (r === 1 && mod(i, 3) === 1) text(g, "🐍", x + 60, y, 29);
+          } else if (!dive && r === 3 && !guest) art(g, "frog", x, y, 40);
+          if (r === 1 && mod(i, 3) === 1) art(g, "snaketop", x + 60, y, 30, { flip: v < 0 });
         } else {
-          for (const j of [-1, 1])
+          const car = ["carred", "caryellow", "carblue"][mod(i + r, 3)], painted = hasArt("truck");
+          if (!painted) for (const j of [-1, 1])
             for (const k of [-1, 1]) slab(g, x + j * (h - 19) - 11, y + k * 21 - 6, 22, 12, "#0e1529", 4);
           if (bank === 2 || zone === 4) {
-            g.fillStyle = "#ffef9e70";
+            const beam = g.createLinearGradient(x + Math.sign(v) * h, 0, x + Math.sign(v) * (h + 87), 0);
+            beam.addColorStop(0, "#fff3b0b0"); beam.addColorStop(1, "#fff3b000");
+            g.fillStyle = beam;
             g.beginPath();
             g.moveTo(x + Math.sign(v) * h, y);
             for (const j of [-1, 1]) g.lineTo(x + Math.sign(v) * (h + 87), y + j * 30);
             g.fill();
           }
+          if (along(g, h > 74 ? "truck" : car, x, y, h * 2, 62, v < 0)) continue;
           slab(g, x - h, y - 22, h * 2, 44, bank === 2 ? "#1c2137" : colors[r - 5], 12);
           slab(g, x - 24, y - 19, 48, 38, "#1a3046", 8);
           slab(g, x - 14, y - 20, 25, 40, colors[r - 5], 5);
@@ -411,11 +426,12 @@ export function ferry(c: GameCtx, radio = false) {
       }
     }
     for (let i = 0; i < 5; i++) {
-      slab(g, X(i) - 58, 199, 116, 65, full.has(i) ? "#1f604b" : "#f5d787", 13);
       const w = call?.options[stops.indexOf(i)];
+      if (!art(g, "lilypad", X(i), 230, 88, { alpha: full.has(i) ? 0.6 : 1 })) slab(g, X(i) - 58, 199, 116, 65, full.has(i) ? "#1f604b" : "#f5d787", 13);
+
       if (call && w)
         c.item(g, w, call.mode, X(i), 232, 72, { box: 100, hl: +((c.hintOn || detour) && w === call.target) });
-      else text(g, full.has(i) ? "✓" : String(i + 1), X(i), 232, 33, full.has(i) ? "#fff" : "#69473a");
+      else if (full.has(i)) art(g, "frog", X(i), 230, 52);
     }
     if (clock > budget() - 10) text(g, "🪰", X(fly) + 39, 277, 17);
     if (otter >= 0) text(g, "🦦 " + Math.ceil(otime), X(otter), 231);
@@ -465,6 +481,10 @@ export function ferry(c: GameCtx, radio = false) {
         g.stroke();
       }
       oval(g, x, y + 13, 30, 15, "#13274366");
+      const leap = k > 0.05, turn = from.x < p.x - 30 && leap ? 1.57 : from.x > p.x + 30 && leap ? -1.57 : p.r > from.r && leap ? 3.14 : 0;
+      if (art(g, leap ? "frogleap" : "frog", x, y, leap ? 78 : 62, { rot: turn })) {
+        if (guest) art(g, "frog", x, y + 6, 28);
+      } else {
       oval(g, x, y, 26, 24, "#b5f570");
       for (const j of [-1, 1]) {
         oval(g, x + j * 15, y - 15, 13, 13, "white");
@@ -473,7 +493,8 @@ export function ferry(c: GameCtx, radio = false) {
       }
       if (guest) text(g, "🐸", x, y + 13, 23);
       line(g, x - 8, y + 6, x + 8, y + 6, "#287356", 4);
-    } else text(g, loss, x, y, 56);
+      }
+    } else if (!art(g, "frogleap", x, y, 66, { alpha: 0.65, rot: t * 7 })) text(g, loss, x, y, 56);
   }
   onSurge(c, () => {
     if (delay > 0) bonus += 8;

@@ -1,4 +1,5 @@
 import { stage } from "../stage";
+import { art, fill, floor, post, scene, who } from "./paint";
 import { flying } from "../hero";
 import { navigate, chosen } from "./listening";
 import { mission, onSurge, tier } from "./review";
@@ -1057,10 +1058,19 @@ export const aventura: GameDef = mission({
       },
       draw(g) {
         const t = ctx.t;
+        const [LANDS, SOIL, GROWS] = ({
+          meadow: [["meadow", "g1", "ruins", "lagoon"], "meadow", ["bush", "oak", "tulips", "sunflower"]], desert: [["desert", "g16", "ruins", "desert"], "desert", ["cactus", "redrock", "rock", "cactus"]],
+          water: [["deep"], "river", ["reeds", "crystal", "reeds", "crystal"]], sunset: [["sunset", "ruins", "planet", "g8"], "sunset", ["bush", "deadtree", "rock", "oak"]],
+          castle: [["castle", "g1", "volcano", "castle"], "castle", ["torch", "banner", "statue", "column"]], cave: [["cave", "mine", "waterworks", "cave"], "cave", ["crystal", "stalagmite", "mushroom", "lamp"]],
+          night: [["night", "space", "jungle", "night"], "night", ["mushroom", "lamp", "deadtree", "pine"]], snow: [["snow", "peaks", "snow", "peaks"], "snow", ["snowpine", "snowman", "icerock", "snowpine"]],
+        } as Record<string, [string[], string, string[]]>)[theme] ?? [["meadow"], "meadow", ["bush", "oak", "bush", "oak"]];
+        const painted = scene(g, LANDS[n % LANDS.length], 0, { scroll: -cam * 0.22, bottom: GROUND_Y + 90 });
+        if (!painted) {
         backdrop(g, ctx.W, ctx.H, theme, t);
         hills(g, 720, 560, 46, pal.h1, 4, cam * 0.12);
         hills(g, 720, 650, 56, pal.h2, 9, cam * 0.25);
-        for (let i = 0; i < 6; i++)
+        }
+        for (let i = 0; i < (painted ? 0 : 6); i++)
           cloud(
             g,
             ((((i * 380 - cam * 0.18 + t * 6) % 2400) + 2400) % 2400) - 250,
@@ -1069,7 +1079,7 @@ export const aventura: GameDef = mission({
             0.85,
           );
         // Different landmarks for the two routes through each biome.
-        if (n >= 2) {
+        if (n >= 2 && !painted) {
           const tower = theme === "water" ? "#17467577" : "#53364c66";
           g.fillStyle = tower;
           for (let j = 0; j < 5; j++) {
@@ -1086,6 +1096,7 @@ export const aventura: GameDef = mission({
         for (let i = 0; i < 14; i++) {
           const bx = ((((i * 330 - cam * 0.55) % 4600) + 4600) % 4600) - 200;
           if (bx > stage.l - 150 && bx < stage.r + 150) {
+            if (art(g, GROWS[(i * 3 + n) % 4], bx, GROUND_Y + 8, [96, 150, 118, 170, 104][i % 5], { at: 1, flip: !!(i & 1) })) continue;
             g.fillStyle = "rgba(60,150,70,.85)";
             g.beginPath();
             g.ellipse(bx, GROUND_Y - 6, 70, 34, 0, Math.PI, 0);
@@ -1111,6 +1122,13 @@ export const aventura: GameDef = mission({
               y = OY + r * TS - (bump[c * 100 + r] ? Math.sin(Math.min(1, bump[c * 100 + r]) * Math.PI) * 14 : 0);
             if (tt === GROUND) {
               const topExposed = T(c, r - 1) === AIR;
+              if (floor(g, theme === "castle" || theme === "cave" ? "dungeon" : "earth", x, y, TS + 1, TS + 1, { ox: -cam, size: 330 })) {
+                if (topExposed) {
+                  floor(g, SOIL, x, y, TS + 1, 22, { ox: -cam, size: 330 });
+                  g.fillStyle = "#ffffff40"; g.fillRect(x, y, TS + 1, 5); g.fillStyle = "#00000038"; g.fillRect(x, y + 20, TS + 1, 7);
+                }
+                continue;
+              }
               g.fillStyle = lin(g, 0, y, 0, y + TS, [
                 [0, "#9a6a3a"],
                 [1, "#6b4524"],
@@ -1134,6 +1152,7 @@ export const aventura: GameDef = mission({
                 }
               }
             } else if (tt === BRICK) {
+              if (fill(g, "brick", x, y, TS, TS / 2) && fill(g, "brick", x, y + TS / 2, TS / 2, TS / 2) && fill(g, "brick", x + TS / 2, y + TS / 2, TS / 2, TS / 2)) continue;
               g.fillStyle = "#c9702e";
               g.fillRect(x, y, TS, TS);
               g.strokeStyle = "#7a3f12";
@@ -1153,20 +1172,22 @@ export const aventura: GameDef = mission({
               g.fillRect(x + 3, y + 3, TS - 6, 5);
             } else if (tt === QBLOCK || tt === WBLOCK || tt === USED) {
               const used = tt === USED;
-              card(g, x + 2, y + 2, TS - 4, TS - 4, {
+              const gold = fill(g, used ? "usedblock" : "starblock", x + 1, y + 1, TS - 2, TS - 2);
+              if (!gold) card(g, x + 2, y + 2, TS - 4, TS - 4, {
                 fill: used ? "#b9a98a" : "#ffe27a",
                 fill2: used ? "#8a7a5c" : "#f0a41c",
                 border: used ? "#6b5a3a" : "#fff3b0",
                 r: 10,
                 shadow: 0,
               });
-              if (!used) txt(g, "?", x + 32, y + 35, { size: 44, color: "#fff7d6", stroke: "#a86d00", sw: 5 });
+              if (!used && !gold) txt(g, "?", x + 32, y + 35, { size: 44, color: "#fff7d6", stroke: "#a86d00", sw: 5 });
               if (tt === WBLOCK) {
                 const gt = lev.gates[gi];
                 const idx = gt ? [0, 1, 2].find((i) => gt.c0 + 4 + i * 4 === c) : undefined;
                 if (gt?.active && idx !== undefined) marker(idx, x + 32, y - 24);
               }
             } else if (tt === STONE) {
+              if (fill(g, "slab1", x, y, TS, TS)) continue;
               g.fillStyle = lin(g, x, y, x + TS, y + TS, [
                 [0, "#b9bdc9"],
                 [1, "#7c8296"],
@@ -1177,6 +1198,8 @@ export const aventura: GameDef = mission({
               g.lineWidth = 2.5;
               g.stroke();
             } else if (tt === PIPE_TL || tt === PIPE_TR || tt === PIPE_BL || tt === PIPE_BR) {
+              if (tt === PIPE_TL) { let rows = 1; while (T(c, r + rows) === PIPE_BL) rows++; if (post(g, "pipeup", x + TS, y, TS * 2 + 10, TS * rows)) continue; }
+              else if (painted) continue;
               const left = tt === PIPE_TL || tt === PIPE_BL,
                 cap = tt === PIPE_TL || tt === PIPE_TR;
               g.fillStyle = lin(
@@ -1207,6 +1230,7 @@ export const aventura: GameDef = mission({
                 g.fillRect(x + (left ? 2 : 0), y, TS - 2, TS + 1);
               }
             } else if (tt === BARRIER) {
+              if (fill(g, "crate", x + 2, y, TS - 4, TS)) { if (r === GR - 3) art(g, "lock", x + 32, y + 32, 46); continue; }
               g.fillStyle = lin(g, x, y, x + TS, y, [
                 [0, "#6a3a2a"],
                 [1, "#4a2418"],
@@ -1233,6 +1257,7 @@ export const aventura: GameDef = mission({
             g.beginPath();
             g.ellipse(0, 2, 40, 7, 0, 0, 6.283);
             g.fill();
+            if (fill(g, open ? "exitdoor" : "doorgold", -40, -122, 80, 126)) { g.restore(); } else {
             g.fillStyle = open
               ? "#2a1a10"
               : lin(g, -30, -100, 30, 0, [
@@ -1251,6 +1276,7 @@ export const aventura: GameDef = mission({
               g.fill();
             }
             g.restore();
+            }
             if (k === gi && gg.active && !gg.solved) marker(i, dx, GROUND_Y - 155);
             if (k === gi && gg.active && !gg.solved && Math.abs(P.x - doorX(gg, i)) < 46)
               txt(g, "▲", dx, GROUND_Y - 118, { size: 30, color: "#fff", stroke: "rgba(0,0,0,.6)", sw: 6 });
@@ -1262,6 +1288,7 @@ export const aventura: GameDef = mission({
           const x = k.x - cam;
           if (x < stage.l - 30 || x > stage.r + 30) continue;
           const sq = Math.abs(Math.cos(t * 4 + k.x * 0.01));
+          if (fill(g, "coin", x - 19 * Math.max(0.2, sq), k.y - 19, 38 * Math.max(0.2, sq), 38)) continue;
           g.fillStyle = "#ffd93d";
           g.strokeStyle = "#b07d00";
           g.lineWidth = 3;
@@ -1281,6 +1308,7 @@ export const aventura: GameDef = mission({
               ey = e.y - out * 78;
             g.save();
             g.translate(ex, ey);
+            if (art(g, "jungleflower", 0, 34, 104, { at: 1, rot: Math.sin(t * 5) * 0.08 })) { g.restore(); continue; }
             g.fillStyle = "#2f8a2f";
             g.fillRect(-4, 0, 8, 80);
             g.fillStyle = lin(g, 0, -40, 0, 8, [
@@ -1320,7 +1348,10 @@ export const aventura: GameDef = mission({
             g.ellipse(0, 2, 30, 7, 0, 0, 6.283);
             g.fill();
           }
-          if (e.kind === "spiky") {
+          const beast = art(g, { spiky: "hedgehog", flyer: "bat", wbug: "e-ladybug", walker: "crab" }[e.kind as string] ?? "crab", 0, e.kind === "flyer" ? -22 : 4 - Math.abs(Math.sin(t * 9 + e.x * 0.01)) * 3, e.kind === "flyer" ? 66 : 68, { at: e.kind === "flyer" ? 0.5 : 1, rot: Math.sin(t * 9) * 0.06 });
+          if (beast) {
+            // painted
+          } else if (e.kind === "spiky") {
             g.fillStyle = "#7a4ad6";
             g.beginPath();
             g.arc(0, -26, 26, 0, 6.283);
@@ -1354,7 +1385,7 @@ export const aventura: GameDef = mission({
             g.ellipse(0, -26, 31, 28, 0, 0, 6.283);
             g.fill();
           }
-          if (e.kind === "walker" || e.kind === "wbug") {
+          if (!beast && (e.kind === "walker" || e.kind === "wbug")) {
             g.fillStyle = "#17223c";
             for (let j = -1; j <= 1; j += 2) {
               g.beginPath();
@@ -1364,7 +1395,7 @@ export const aventura: GameDef = mission({
             g.fillStyle = e.kind === "wbug" ? "#72fff2" : "#ffe6ad";
             g.fillRect(-21, -18, 42, 4);
           }
-          if (e.kind !== "spiky") {
+          if (!beast && e.kind !== "spiky") {
             g.fillStyle = "#fff";
             g.beginPath();
             g.arc(-11, -32, 8, 0, 6.283);
@@ -1393,6 +1424,7 @@ export const aventura: GameDef = mission({
         for (const cp of lev.checks) {
           const x = cp - cam;
           if (x > stage.l - 40 && x < stage.r + 40) {
+            if (art(g, "banner", x, GROUND_Y + 4, 150, { at: 1, alpha: check >= cp ? 1 : 0.75 })) { if (check >= cp) art(g, "star", x + 30, GROUND_Y - 160, 44); continue; }
             g.fillStyle = "#e8e8f0";
             g.fillRect(x, GROUND_Y - 150, 6, 150);
             g.fillStyle = check >= cp ? "#4ade80" : "#fbbf24";
@@ -1405,6 +1437,8 @@ export const aventura: GameDef = mission({
         }
         const fx = lev.flagX - cam;
         if (fx > stage.l - 200 && fx < stage.r + 180) {
+          const goalPic = art(g, "keep", fx + 370, GROUND_Y + 8, 330, { at: 1 }) && art(g, "e-finish", fx + 40, GROUND_Y + 4, 250, { at: 1 });
+          if (!goalPic) {
           g.fillStyle = "#e8e8f0";
           g.fillRect(fx, GROUND_Y - 330, 8, 330);
           g.fillStyle = "#ffd93d";
@@ -1428,6 +1462,7 @@ export const aventura: GameDef = mission({
           g.fillStyle = "#3a2a1a";
           rr(g, cxx + 78, GROUND_Y - 110, 64, 110, 30);
           g.fill();
+          }
         }
         if (ghost) {
           const i = Math.floor(elapsed * 15);
@@ -1441,6 +1476,10 @@ export const aventura: GameDef = mission({
         for (const lift of lifts) {
           const x = lift.x - cam;
           if (x < stage.l - 90 || x > stage.r + 90 || lift.y >= GROUND_Y) continue;
+          if (fill(g, lift.kind === 4 ? "platcloud" : lift.kind === 1 ? "platsteel" : "platwood", x - 82, lift.y - (lift.kind === 4 ? 10 : 2), 164, lift.kind === 4 ? 56 : 34)) {
+            if (lift.kind === 2) txt(g, "››", x + 15 * Math.sin(t * 6), lift.y - 22, { size: 34, color: "#fff", stroke: "#203151", sw: 4 });
+            continue;
+          }
           if (lift.kind === 4) cloud(g, x - 55, lift.y - 8, 0.55, 0.9);
           g.fillStyle = lift.kind === 1 ? "#cf6148" : "#245378";
           rr(g, x - 76, lift.y, 152, 22, 10);
@@ -1511,9 +1550,7 @@ export const aventura: GameDef = mission({
           txt(g, str, x, y, { size: 21, color: "#fff", stroke: "#142247", sw: 5 });
         for (const box of caches)
           if (!box.taken && box.x - cam > stage.l - 60 && box.x - cam < stage.r + 60) {
-            g.fillStyle = "#874322";
-            g.fillRect(box.x - cam - 22, 696, 44, 48);
-            label("×", box.x - cam, 720);
+            if (!art(g, "crate", box.x - cam, 746, 58, { at: 1 })) { g.fillStyle = "#874322"; g.fillRect(box.x - cam - 22, 696, 44, 48); }
             label("↓", box.x - cam, 675);
           }
         for (const box of caches)
@@ -1535,6 +1572,7 @@ export const aventura: GameDef = mission({
           g.save();
           g.translate(x, 650);
           g.rotate(0.08 * Math.sin(t * 5));
+          if (who(g, "ogro-" + (dodges === 3 ? 12 : attack ? 7 : 1 + (Math.floor(t * 2) % 2)), 0, 96, 236, t)) { g.restore(); } else {
           g.fillStyle = dodges === 3 ? "#37ffc5" : "#842947";
           rr(g, -80, -95, 160, 190, 36);
           g.fill();
@@ -1545,13 +1583,12 @@ export const aventura: GameDef = mission({
           g.fillRect(-49, -49, 33, 12);
           g.fillRect(16, -49, 33, 12);
           g.restore();
+          }
           label(dodges === 3 ? "🔑 ↓" : dodges === 1 ? "¡salta!" : "¡cuidado!", x, 505);
           if (attack) {
             g.fillStyle = "#ff5d25";
             g.fillRect(rock - cam - 42, 737, 84, 7);
-            g.beginPath();
-            g.arc(rock - cam, 295 + 393 * (attack / 1.23) ** 3, 34, 0, 6.29);
-            g.fill();
+            if (!art(g, "boulder", rock - cam, 295 + 393 * (attack / 1.23) ** 3, 84, { rot: t * 4 })) { g.beginPath(); g.arc(rock - cam, 295 + 393 * (attack / 1.23) ** 3, 34, 0, 6.29); g.fill(); }
           }
         }
         if (!gt?.active) {

@@ -2,7 +2,8 @@
  * Vector drawing kit — gradients, soft shadows, glossy cards, particles,
  * parallax scenery and a layered paper-doll pilgrim. No bitmaps, no fetches.
  */
-import { heroComing, paintHero, POSES, running, type HeroPose } from "./hero";
+import { drawBg } from "./art";
+import { count, paintHero, POSES, running, type HeroPose } from "./hero";
 import { heroStageOf } from "./herostage";
 import { drawPic, isOwn, isPic } from "./pictos";
 import type { Word } from "./words";
@@ -116,7 +117,7 @@ export function card(g: CanvasRenderingContext2D, x: number, y: number, w: numbe
 }
 
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */
-export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string; box?: number } = {}): void {
+export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string; box?: number; bare?: boolean } = {}): void {
   g.save();
   // A tall phone stretches the board: draw answer cards in their natural proportions.
   const m = g.getTransform(), q = Math.hypot(m.a, m.b) / Math.max(1e-4, Math.hypot(m.c, m.d));
@@ -162,6 +163,9 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
         if (fits && lines.length * font * 1.08 <= width * .94) break;
         font *= .91;
       }
+      // Dark letters always lie on their own light board: the same in every game, on every ground.
+      const tall = lines.length * font * 1.08 + font * 0.5, broad = Math.min(width * 1.08, Math.max(...lines.map((l) => g.measureText(l).width)) + font * 0.9);
+      if (!o.bare) card(g, x - broad / 2, y - tall / 2, broad, tall, { fill: "#fffaf0", fill2: "#ffeccb", r: Math.min(tall / 2, font * 0.5), glow: o.hl ? "#ffd93d" : undefined });
       g.textAlign = "center";
       g.textBaseline = "middle";
       g.fillStyle = "#112440";
@@ -272,6 +276,7 @@ export function cloud(g: CanvasRenderingContext2D, x: number, y: number, s: numb
 }
 /** Full-canvas themed backdrop. */
 export function backdrop(g: CanvasRenderingContext2D, W: number, H: number, kind: keyof typeof PAL | string, t: number): void {
+  if (drawBg(g, PAL[kind] ? kind : "meadow", 0, 0, W, H, Math.sin(t * 0.05) * 30)) return; // our own painting; the drawn land below is only seen while it loads
   const p = PAL[kind] ?? PAL.meadow;
   g.fillStyle = lin(g, 0, 0, 0, H, [[0, p.top], [0.55, p.mid], [1, p.bot]]);
   g.fillRect(0, 0, W, H);
@@ -421,7 +426,6 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
   const ALL = ["belt", "shoes", "breastplate", "shield", "helmet", "sword"];
   const setMin = ALL.every((k) => T(k) > 0) ? Math.min(...ALL.map(T)) : 0;
   const armored = w.size > 0;
-  const art = null as HTMLImageElement | null; // (whole painted figures per stage: replaced by hero.ts)
   const bob = -Math.abs(Math.sin(t * 11)) * 3 * walk + Math.sin(t * 2) * 0.9 * (1 - walk);
   const robe = L.robe, rd = shade(robe, -0.22), rl = shade(robe, 0.12);
   g.save();
@@ -436,11 +440,12 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
     g.fillStyle = gr; g.fillRect(-180, -260, 360, 320);
     if (setMin >= 8) for (let i = 0; i < 8; i++) { const a = t * 1.6 + i * 0.8, r = 40 + (i % 3) * 13; g.fillStyle = `rgba(255,248,190,${0.5 + 0.4 * Math.sin(t * 5 + i)})`; g.beginPath(); g.arc(Math.cos(a) * r, -80 + Math.sin(a * 1.3) * 70, 2.4 + (i % 2), 0, 6.283); g.fill(); }
   }
-  if (L.art && !o.fall && paintHero(g, o.pose ?? (walk > 0.15 ? running(t) : POSES.idle), { who: L.art.who, skin: L.skin, stage: L.rags ? 0 : 1, gear: L.tiers ?? {} }, t)) { g.restore(); return; }
-  if (L.art && !o.fall && heroComing()) { g.restore(); return; } // the painted hero (hero.ts); what follows is the drawn fallback
+  if (L.art && paintHero(g, o.pose ?? (walk > 0.15 ? running(t) : POSES.idle), { who: L.art.who, skin: L.skin, stage: L.rags ? 0 : 1, gear: L.tiers ?? {} }, t)) { g.restore(); return; }
+  if (L.art) { g.restore(); return; } // the player is the painted hero (hero.ts) or, for the blink until his picture is there, nobody. What follows draws villagers only.
+  count("flat");
   g.translate(0, bob);
   // ---- cape (behind everything): appears with a full set from tier 4
-  if (setMin >= 4 && !art) {
+  if (setMin >= 4) {
     const cols: Array<[string, string]> = [["#c8374c", "#7a1426"], ["#c8374c", "#7a1426"], ["#4d79e0", "#1a2f80"], ["#ffb02e", "#b36b00"], ["#fff0a0", "#ffb300"]];
     const [c1, c2] = cols[Math.min(4, setMin - 4)];
     const sway = Math.sin(t * 3) * 3 + walk * 7 + Math.sin(t * 11) * walk * 2;
@@ -455,29 +460,12 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
   const fall = o.fall ?? 0;
   if ((L.burden ?? 0) > 0 || fall > 0) {
     g.save();
-    if (art) { g.translate(16 + fall * 60, -92 + fall * fall * 70); g.scale(0.8, 0.8); g.rotate(fall * 1.6); } // painted boy: a bundle peeking over the far shoulder
-    else { g.translate(-25 - fall * 60, -88 + fall * fall * 70); g.rotate(-fall * 1.6); }
+    g.translate(-25 - fall * 60, -88 + fall * fall * 70); g.rotate(-fall * 1.6);
     g.globalAlpha = 1 - fall * 0.9;
     g.fillStyle = lin(g, -20, -30, 20, 30, [[0, "#a67c4e"], [1, "#6a4a2a"]]); rr(g, -21, -32, 42, 60, 18); g.fill();
     g.strokeStyle = "#e9d6a6"; g.lineWidth = 3; g.beginPath(); g.moveTo(-21, -12); g.quadraticCurveTo(0, -4, 21, -12); g.stroke();
     g.strokeStyle = "#5a3a1a"; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-8, -32); g.lineTo(-14, -48); g.moveTo(8, -32); g.lineTo(14, -48); g.stroke();
     g.restore();
-  }
-  // ---- painted hero: the illustrated sprite replaces the vector body (the burden above still shows on the rags stage)
-  if (art && L.art) {
-    const H = 150, W = (art.naturalWidth / art.naturalHeight) * H;
-    if (L.art.n >= 9) { // a golden glow (no wings): subtle at stage 9, full radiance at stage 10
-      const k = L.art.n >= 10 ? 1 : 0.45, pulse = 0.85 + 0.15 * Math.sin(t * 3);
-      const gr = g.createRadialGradient(0, -76, 8, 0, -76, 105 * k + 40);
-      gr.addColorStop(0, `rgba(255,236,150,${0.75 * k * pulse})`); gr.addColorStop(0.55, `rgba(255,205,90,${0.32 * k})`); gr.addColorStop(1, "rgba(255,200,80,0)");
-      g.fillStyle = gr; g.fillRect(-170, -250, 340, 330);
-      if (L.art.n >= 10) for (let i = 0; i < 9; i++) { const ph = (t * 0.55 + i * 0.37) % 1; g.fillStyle = `rgba(255,248,190,${0.9 * (1 - ph)})`; g.beginPath(); g.arc(Math.sin(i * 2.3) * 46, -20 - ph * 130, 1.8 + (i % 3) * 0.8, 0, 6.283); g.fill(); }
-    }
-    g.save(); g.rotate(sw * 0.035); g.scale(1, 1 + Math.sin(t * 2) * 0.006 - Math.abs(sw) * 0.01);
-    g.drawImage(art, -W / 2, -H, W, H);
-    g.restore();
-    g.restore();
-    return;
   }
   // ---- legs & boots
   const ts = T("shoes"), ms = MAT[Math.max(0, ts - 1)];

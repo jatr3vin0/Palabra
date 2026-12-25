@@ -180,13 +180,15 @@ export function withListening(game: GameDef): GameDef {
           // Pulse all choices equally. Never disclose the answer.
           g.save();
           onStage(g);
+          const m = g.getTransform();
           g.lineWidth = 4;
           g.strokeStyle = "#80eeff";
           g.globalAlpha = 0.55 + 0.28 * Math.sin(c.t * 5);
           for (let i = 0; i < count; i++) {
             const b = badges[i];
             g.beginPath();
-            g.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+            const q = Math.hypot(m.a, m.b) / Math.hypot(m.c, m.d); // a circle on every glass, never an egg
+            g.ellipse(b.x, b.y, q < 1 ? b.radius : (b.radius * Math.min(1.25, q)) / q, q < 1 ? b.radius * q : b.radius * Math.min(1.25, q), 0, 0, Math.PI * 2);
             g.stroke();
           }
           g.restore();

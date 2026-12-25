@@ -1,4 +1,5 @@
 // CONTRACT fixed: [ola, nodriza, láser] swappable: [three descending reactor cells]
+import { art, scene } from "./paint";
 import { across, stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
@@ -706,16 +707,20 @@ export function mission(c: GameCtx, radio = false) {
     }
     steer(lane(targetLane), 700);
   });
+  const foe = (kind: number) => boss() ? "bossalien" : ["shipviolet", Math.sin(t * 8) > 0 ? "butterfly1" : "butterfly2", "wasp1", "hoverer", "bossalien"][kind % 5];
   function draw(g: G) {
+    const painted = scene(g, ["space", "planet", "space", "night", "planet"][Math.min(4, Math.floor((level - 1) / 2))], [0, 0, 3, 4, 4][Math.min(4, Math.floor((level - 1) / 2))], { scroll: -t * 7 });
     if (!sky) {
       sky = galaxy(228 + (level - 1) * 31);
       ships = [0, 1, 2, 3, 4].map(sprite);
     }
+    if (!painted) {
     g.fillStyle = "#08031e";
     g.fillRect(0, 0, 720, 1000);
     const shift = (t * 9) % 1100;
     g.drawImage(sky, 0, shift);
     g.drawImage(sky, 0, shift - 1100);
+    }
     for (let i = 0; i < 64; i++) {
       const X = across(i * 337),
         Y = (i * 211 + t * (42 + (i % 5) * 26)) % 1000;
@@ -753,7 +758,7 @@ export function mission(c: GameCtx, radio = false) {
       g.rotate(u.dive ? Math.sin(u.dive * 3) * 0.32 : Math.sin(t * 3 + u.col) * 0.07);
       if (u === carrier) {
         ring(g, 0, 0, 49, "#c993ff");
-        if (captured) g.drawImage(ships[0], -26, -90, 52, 52);
+        if (captured && !art(g, "shipviolet", 0, -64, 62)) g.drawImage(ships[0], -26, -90, 52, 52);
         else if (age > 1.6 && age < 3.2) {
           g.fillStyle = "#af6aff50";
           g.beginPath();
@@ -763,7 +768,7 @@ export function mission(c: GameCtx, radio = false) {
           g.fill();
         }
       }
-      g.drawImage(ships[u.kind], -w / 2, -w / 2, w, w);
+      if (!art(g, foe(u.kind), 0, 0, boss() ? 236 : u.kind === 3 ? 48 : 62, { rot: !boss() && u.kind < 3 ? Math.PI : 0 })) g.drawImage(ships[u.kind], -w / 2, -w / 2, w, w);
 
       if (u.flash > 0) oval(g, 0, 0, w * 0.22, w * 0.22, "#fff9b7aa");
       g.restore();
@@ -815,7 +820,7 @@ export function mission(c: GameCtx, radio = false) {
           g.translate(u, v);
           g.rotate(Math.PI * (1 - f));
           ring(g, 0, 0, 34, "#7fffe0");
-          g.drawImage(ships[converts[i]], -34, -34, 68, 68);
+          if (!art(g, foe(converts[i]), 0, 0, 68)) g.drawImage(ships[converts[i]], -34, -34, 68, 68);
           g.restore();
         }
       g.save();
@@ -830,9 +835,9 @@ export function mission(c: GameCtx, radio = false) {
         oval(g, 0, 0, 60, 60, "#33eaff33");
         ring(g, 0, 0, 60, "#9cffff");
       }
-      if (wave === 1 && !captured && !wing && age < 3.2) g.drawImage(ships[0], -79, 4, 51, 51);
-      if (wing) g.drawImage(ships[0], 22, -29, 70, 70);
-      g.drawImage(ships[0], -60, -60, 120, 120);
+      if (wave === 1 && !captured && !wing && age < 3.2 && !art(g, "shipviolet", -54, 30, 56)) g.drawImage(ships[0], -79, 4, 51, 51);
+      if (wing && !art(g, "shipviolet", 60, 8, 76)) g.drawImage(ships[0], 22, -29, 70, 70);
+      if (!art(g, "shiphero", 0, 0, 122)) g.drawImage(ships[0], -60, -60, 120, 120);
       g.restore();
     } else {
       ring(g, x, y, (0.75 - respawn) * 155, "#ff9947");

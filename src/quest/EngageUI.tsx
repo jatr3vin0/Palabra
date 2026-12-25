@@ -3,9 +3,10 @@
  * the word album, the weekly league, visitors, the golden-hour ribbon, and the PIN-gated parent panel.
  * Spanish text is fixed phrases (each gets a clip through the UI audit); numbers sit in their own elements so no sentence needs a clip per number.
  */
+import { Fit } from "./Fit";
 import { Card } from "./Card";
-import { useEffect, useMemo, useState } from "react";
-import { Pic } from "./PicView";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Pic, Visitor } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
 import { S, resetAll } from "./store";
@@ -71,10 +72,15 @@ function ToastCard({ t }: { t: Toast }) {
 }
 
 // ---------------------------------------------------------------- golden hour ribbon
+let seenHour = 0;
 export function GoldenRibbon() {
-  const [, tick] = useState(0);
+  const [, tick] = useState(0), born = useRef(0);
   useEffect(() => { const h = window.setInterval(() => tick((x) => x + 1), 1000); return () => window.clearInterval(h); }, []);
+  // In a game the star chip glows instead: a ribbon at the bottom lay over letters and buttons (25 Dec). It shows once, for the first seconds of the hour.
+  const total = useRef(0), g = E().goldenUntil;
   if (!goldenActive()) return null;
+  if (total.current !== g) { total.current = g; born.current = g !== seenHour ? now() : 0; seenHour = g; }
+  if (now() - born.current > 3500) return null;
   const left = Math.max(0, Math.ceil((E().goldenUntil - now()) / 1000));
   return (
     <div className="pointer-events-none absolute bottom-[26px] left-1/2 z-20 -translate-x-1/2 animate-pulse rounded-full bg-amber-300 px-5 py-1 text-[26px] font-extrabold text-amber-900 shadow-xl ring-2 ring-white">
@@ -162,7 +168,7 @@ export function AlbumPanel({ route, onClose, say }: { route: number; onClose: ()
         {words.map((w) => {
           const x = e.words[w.id], got = !!x?.col, si = stateIndex(w.id), r = rarityOf(w.id), can = !got && r === "common" && e.ink >= CFG.ink.inkPerCard;
           return got ? (
-            <button key={w.id} onClick={() => say(w.es)} className={`flex min-h-[92px] flex-col items-center rounded-xl p-1 shadow ${RAR[r]}`}><Pic e={w.emoji} px={34} /><div className="w-full truncate text-center text-[15px] font-extrabold">{w.es}</div><div className="text-[14px]">{STATE_ICON[si]}</div></button>
+            <button key={w.id} onClick={() => say(w.es)} className={`flex min-h-[92px] flex-col items-center rounded-xl p-1 shadow ${RAR[r]}`}><Pic e={w.emoji} px={34} /><Fit text={w.es} max={15} min={10} className="w-full text-center font-extrabold" /><div className="text-[14px]">{STATE_ICON[si]}</div></button>
           ) : (
             <button key={w.id} disabled={!can} onClick={() => doCraft(w.id)} aria-label="Carta vacía" className={`flex h-[92px] flex-col items-center justify-center rounded-xl bg-slate-200 text-slate-400 ${can ? "ring-2 ring-indigo-400" : ""}`}><div className="text-[26px] opacity-60">?</div>{can && <div className="text-[13px] font-bold text-indigo-600">🪶 10</div>}</button>
           );
@@ -238,7 +244,7 @@ export function VisitorPanel({ id, onGo, onClose, say }: { id: VisitorId; onGo: 
   useEffect(() => { const h = window.setTimeout(() => say(`${v.es}. ${v.line}`), 300); return () => window.clearTimeout(h); }, [id, say, v]);
   return (
     <Card dark>
-      <div className="text-center text-white"><div className="text-[96px]">{v.icon}</div><div className="text-[40px] font-extrabold">{v.es}</div>
+      <div className="text-center text-white"><div className="flex justify-center"><Visitor id={id} px={230} /></div><div className="text-[40px] font-extrabold">{v.es}</div>
         <div className="mt-1 text-[30px] font-bold">{v.line}</div><Gl en={v.en} className="!text-center !text-indigo-200" />
         <div className="mt-4 flex justify-center gap-3"><button className={B1} onClick={onGo}>{v.go}</button><button className={B2} onClick={onClose}>Luego</button></div></div>
     </Card>

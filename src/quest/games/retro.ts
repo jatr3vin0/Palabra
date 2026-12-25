@@ -1,4 +1,5 @@
 import { climbing } from "../hero";
+import { art, caged, fill, floor, scene, who } from "./paint";
 import { first, stage } from "../stage";
 import { effect } from "./coach";
 import { navigate, reading, chosen } from "./listening";
@@ -23,7 +24,7 @@ export const barriles: GameDef = mission({
   theme: "sunset",
   dpad: true,
   make(ctx: GameCtx) {
-    const scenery = setPiece("barriles");
+    const scenery = setPiece("barriles", Math.min(4, Math.floor((ctx.level - 1) / 2)));
     const rank = tier(ctx);
     ctx.manualEnd = true;
     let read = 0,
@@ -402,25 +403,24 @@ export const barriles: GameDef = mission({
             color: clock < 15 ? "#ff8052" : "#ffd972",
           });
         }
-        runner(g, 623, 355, 0, "#65fff0", { friend: true });
-        if (!saved && ctx.progress < ctx.goal)
-          for (let i = 0; i < 5; i++) line(g, 568 + i * 26, 265, 568 + i * 26, 360, "#405169", 7);
-        else ring(g, 623, 302, 54 + Math.sin(ctx.t * 7) * 7, "#78ffdb");
-        slab(g, 14, 271, 91, 85, "#41253c", 20);
-        slab(g, 21, 285, 75, 24, "#0c1325", 10);
-        oval(g, 44, 299, 9, 6, "#ff833c");
-        oval(g, 78, 299, 9, 6, "#ff833c");
-        if (bt < 1.7) ring(g, 58, 299, 43 + 6 * Math.cos(ctx.t * 10), "#ff672f");
+        if (!saved && ctx.progress < ctx.goal) caged(g, 556, 222, 134, 124, () => runner(g, 623, 338, 0, "#65fff0", { friend: true }));
+        else runner(g, 623, 338, 0, "#65fff0", { friend: true });
+        if (saved || ctx.progress >= ctx.goal) ring(g, 623, 302, 54 + Math.sin(ctx.t * 7) * 7, "#78ffdb");
+        if (!who(g, bt < 1.7 ? "ogro-7" : "ogro-1", 60, 340, 132, ctx.t)) slab(g, 14, 271, 91, 85, "#41253c", 20);
         if (returning > 0) line(g, 58, 326, 660, 326, "#59f5ec", 6);
         GY.forEach((y, L) => {
           if (L <= collapsed) return;
+          let steel = true;
+          for (let x = first(180); x < stage.r + 180 && steel; x += 180) steel = fill(g, tierIndex === 2 ? "platwood" : tierIndex === 4 ? "platbrass" : "platsteel", x - 181, y - 3, 184, 34);
+          if (!steel) {
           g.fillStyle = beams[tierIndex];
           g.fillRect(0, y, 720, 22);
           g.fillStyle = "#e07a4c";
           g.fillRect(0, y, 720, 6);
+          }
           g.strokeStyle = "rgba(60,20,10,.55)";
           g.lineWidth = 3;
-          for (let x = first(60, 20); x < stage.r; x += 60) {
+          if (!steel) for (let x = first(60, 20); x < stage.r; x += 60) {
             g.beginPath();
             g.moveTo(x, y);
             g.lineTo(x + 30, y + 22);
@@ -436,6 +436,7 @@ export const barriles: GameDef = mission({
         });
         LAD.forEach((x, L) => {
           if (L <= collapsed) return;
+          if (fill(g, "ladder", x - 28, GY[L + 1] - 6, 56, GY[L] - GY[L + 1] + 8)) return;
           g.strokeStyle = "#ffe08a";
           g.lineWidth = 6;
           g.beginPath();
@@ -454,8 +455,7 @@ export const barriles: GameDef = mission({
         if (rank >= 2 && spark < 4 && ctx.progress < ctx.goal) {
           const X = LAD[Math.floor(spark)],
             Y = 786 - spark * 112 - 26;
-          oval(g, X, Y, 23, 29, "#ff5c27");
-          oval(g, X, Y + 2, 12, 18, "#ffda54");
+          if (!art(g, "campfire", X, Y + 28, 78, { at: 1 })) oval(g, X, Y, 23, 29, "#ff5c27");
         }
         for (const b of barrels) {
           if (b.L <= collapsed) continue;
@@ -463,6 +463,7 @@ export const barriles: GameDef = mission({
           g.save();
           g.translate(b.x, y);
           g.rotate(b.ph * b.dir);
+          if (art(g, b.back ? "ironball" : "barrel", 0, 0, 58)) { g.restore(); if (b.style === 2) ring(g, b.x, y, 31, "#ff5a3c"); continue; }
           oval(g, 0, 0, 26, 26, "#263957");
           ring(g, 0, 0, 26, b.back ? "#6cffee" : "#ffbc72");
           g.fillStyle = b.back ? "#26b7ba" : b.style === 2 ? "#ed4738" : b.style === 1 ? "#ac8351" : "#b56330";
@@ -597,7 +598,7 @@ export const tuberias: GameDef = mission({
   theme: "cave",
   dpad: true,
   make(ctx: GameCtx) {
-    const scenery = setPiece("tuberias");
+    const scenery = setPiece("tuberias", Math.min(4, Math.floor((ctx.level - 1) / 2)));
     ctx.manualEnd = true;
     const room = Math.min(4, Math.floor((ctx.level - 1) / 2));
     const GROUND = 776,
@@ -1079,7 +1080,7 @@ export const tuberias: GameDef = mission({
             stroke: "#0b1425",
             sw: 6,
           });
-          for (let j = 0; j < 8; j++) if (!(coins & (1 << j))) oval(g, 65 + j * 84, GROUND - 50, 17, 24, "#ffce32");
+          for (let j = 0; j < 8; j++) if (!(coins & (1 << j)) && !art(g, "coin", 65 + j * 84, GROUND - 50, 46)) oval(g, 65 + j * 84, GROUND - 50, 17, 24, "#ffce32");
           runner(g, P.x, GROUND, ctx.t, "#18bbb6", { at: P.x, face: P.face });
           return;
         }
@@ -1087,12 +1088,14 @@ export const tuberias: GameDef = mission({
         if (companion) runner(g, partner, GROUND, ctx.t, "#61ffcc", { friend: true, at: partner });
 
         if (nextFire < 1.5) txt(g, "🔥", 668, 720, { size: 44, color: "#fff", stroke: "#f42", sw: 5 });
-        if (flame > 0) oval(g, flame, GROUND - 28, 29, 18, "#ff6024");
+        if (flame > 0 && !art(g, "campfire", flame, GROUND + 4, 74, { at: 1 })) oval(g, flame, GROUND - 28, 29, 18, "#ff6024");
 
         for (const [y, x0, x1] of [
           [T2, 150, 570],
           [T1, SX0, SX1],
         ]) {
+          const parts = Math.max(1, Math.round((x1 - x0) / 150)), w = (x1 - x0) / parts;
+          if ([...Array(parts)].every((_, i) => fill(g, room % 2 ? "platstone" : "platbrass", x0 + i * w - 1, y - 2, w + 2, room % 2 ? 48 : 38))) continue;
           g.fillStyle = tints[room];
           g.fillRect(x0, y, x1 - x0, 28);
           g.fillStyle = "#86a1ee";
@@ -1100,11 +1103,15 @@ export const tuberias: GameDef = mission({
           g.fillStyle = "rgba(0,0,40,.25)";
           for (let x = x0; x < x1; x += 58) g.fillRect(x, y + 10, 4, 18);
         }
+        if (floor(g, "dungeon", stage.l - 20, GROUND, stage.r - stage.l + 40, 260, { size: 300 })) { g.fillStyle = "#7fae5c"; g.fillRect(stage.l - 20, GROUND, stage.r - stage.l + 40, 9); }
+        else {
         g.fillStyle = "#3d4f8e";
         g.fillRect(0, GROUND, 720, 70);
         g.fillStyle = "#4fb866";
         g.fillRect(0, GROUND, 720, 8);
+        }
         for (const x of [90, 570]) {
+          if (art(g, "pipeup", x < 300 ? 48 : 672, T2 - 98, 104, { rot: x < 300 ? Math.PI / 2 : -Math.PI / 2 })) continue;
           g.fillStyle = "#3fa05a";
           g.fillRect(x, T2 - 120, 60, 40);
           g.fillStyle = "#5fd07a";
@@ -1120,6 +1127,10 @@ export const tuberias: GameDef = mission({
             g.translate(0, -8);
           }
           g.scale(e.vx < 0 ? -1 : 1, 1);
+          if (art(g, "w-tortuga", 0, 24, 62, { at: 1 })) {
+            if (e.armor || e.angry) ring(g, 0, -2, 38, "#ff6a3c");
+            if (e.stun > 0) ring(g, 0, 0, 44, "#ffce51", Math.min(1, e.stun / 5));
+          } else {
           oval(g, 28, 3, 14, 14, "#acd372");
           oval(g, 33, 0, 4, 5, "#152d39");
           for (let j = -1; j <= 1; j += 2) oval(g, j * 18, 18 + Math.sin(ctx.t * 11) * j * 4, 10, 7, "#a4c56a");
@@ -1128,6 +1139,7 @@ export const tuberias: GameDef = mission({
           line(g, -23, -4, 22, -4, "#a3daa5", 3);
           line(g, -9, -19, 5, 9, "#a3daa5", 3);
           if (e.stun > 0) ring(g, 0, 0, 40, "#ffce51", Math.min(1, e.stun / 5));
+          }
           g.restore();
           if (wait > 0) continue;
           card(g, e.x - 48, e.y - 140, 96, 84, {
@@ -1157,7 +1169,7 @@ export const tuberias: GameDef = mission({
           }
           line(g, kick, kickY(), kick, GROUND - 32, "#b8fffa", 6);
           ring(g, kick, kickY(), 34, "#c8ffec");
-          oval(g, kick, kickY(), 29, 21, "#25df96");
+          if (!art(g, "shell", kick, kickY(), 60, { rot: ctx.t * 9 })) oval(g, kick, kickY(), 29, 21, "#25df96");
           if (!catchCoin) {
             ring(g, jetTarget, 440, 39 + 4 * Math.sin(ctx.t * 9), "#ffde57");
             txt(g, "✦", jetTarget, 440, { size: 49, color: "#fff681", stroke: "#b35c04", sw: 4 });
@@ -1665,21 +1677,22 @@ export const comando: GameDef = mission({
       },
       draw(g) {
         const zone = boss ? 3 : (Math.floor(distance / 900) + front) % 4;
-        backdrop(
+        const painted = scene(g, front === 4 && zone === 3 ? "volcano" : ["camp", "sunset", "lagoon", "castle"][zone], front === 4 ? 1 : front % 4 === 2 ? 2 : 0, { scroll: -scroll * 0.4, bottom: GROUND + 60 - camera * 0 });
+        if (!painted) backdrop(
           g,
           ctx.W,
           ctx.H,
           zone === 0 ? "meadow" : zone === 1 ? "sunset" : zone === 2 ? "water" : "castle",
           ctx.t,
         );
-        for (let i = 0; i < 8; i++) {
+        for (let i = 0; !painted && i < 8; i++) {
           const x = i * 147 - ((scroll * 0.48) % 147) - 110,
             h = 180 + 80 * Math.sin(i * 2);
           slab(g, x, GROUND - h, 130, h, "#15283f77", 13);
           if (!zone) oval(g, x + 55, GROUND - h, 90, 60, "#317058");
           else for (let j = 0; j < 4; j++) slab(g, x + 17 + j * 26, GROUND - h + 22, 13, 27, "#ffc35b", 5);
         }
-        if (front === 4) {
+        if (front === 4 && !painted) {
           g.fillStyle = "#49123366";
           g.fillRect(0, 150, 720, 650);
         }
@@ -1689,22 +1702,17 @@ export const comando: GameDef = mission({
         g.save();
         g.translate(0, -camera);
         if (!boss && rb.some((e) => !e.dead)) {
-          slab(g, cellX - 68, cellY - 66, 136, 143, "#16213988", 14);
-          runner(g, cellX, cellY + 58, 0, "#7dffca", { friend: true });
-          for (let i = -2; i <= 2; i++) line(g, cellX + i * 26, cellY - 64, cellX + i * 26, cellY + 68, "#162139", 7);
-          ring(g, cellX, cellY + 12, 20, "#ffc655");
-          slab(g, cellX - 18, cellY + 8, 36, 30, "#ffc655", 6);
+          caged(g, cellX - 74, cellY - 76, 148, 152, () => runner(g, cellX, cellY + 60, 0, "#7dffca", { friend: true }));
         }
         if (!boss && crate < 735 && !rb.some((e) => !e.dead)) {
-          slab(g, crate - 31, 863, 62, 64, "#955036", 8);
-          line(g, crate, 864, crate, 927, "#ffcd75", 8);
-          line(g, crate - 30, 888, crate + 30, 888, "#ffcd75", 8);
+          if (!art(g, "crate", crate, 930, 76, { at: 1 })) slab(g, crate - 31, 863, 62, 64, "#955036", 8);
         }
         if (boss) {
-          slab(g, 533, 373, 199, 566, "#21304b", 28);
+          if (!fill(g, "keep", 500, 330, 262, 612)) slab(g, 533, 373, 199, 566, "#21304b", 28);
           for (let k = 0; k < 3; k++)
             if (modules[k]) {
               const y = k === 0 ? 520 : k === 1 ? 818 : 662;
+              if (art(g, "robotguard", 573, y, 150)) { if (k === 2 && (modules[0] || modules[1] || warning <= 1)) ring(g, 573, y, 74, "#5c6b8a"); else ring(g, 573, y, 74, "#ff8a4a"); slab(g, 550, y + 40, 46, 38, "#101a34", 10); txt(g, String(modules[k]), 573, y + 59, { size: 30, color: "#fff" }); continue; }
               oval(g, 573, y, 83, 73, "#384e6a");
               oval(g, 573, y, 59, 54, k === 2 && (modules[0] || modules[1] || warning <= 1) ? "#101a34" : "#ff6337");
               oval(g, 561, y - 18, 28, 18, "#ffffff76");
@@ -1723,31 +1731,30 @@ export const comando: GameDef = mission({
         slab(g, 39, 296 + camera, 167, 64, "#152642", 18);
         txt(g, "✹ ×" + grenades, 122, 328 + camera, { size: 32, color: "#8fffea" });
         if (vehicle > 0) {
-          slab(g, P.x - 78, P.y - 60, 169, 53, "#35768d", 15);
-          for (let j = -1; j <= 1; j++) oval(g, P.x + j * 53, P.y - 15, 24, 24, "#21314a");
+          if (!art(g, "tank", P.x + 6, P.y + 6, 190, { wide: true, flip: true, at: 1 })) slab(g, P.x - 78, P.y - 60, 169, 53, "#35768d", 15);
         }
+        const soil = floor(g, "earth", stage.l - 20, GROUND, stage.r - stage.l + 40, 240 + camera, { size: 330, ox: -scroll * 3 });
+        if (soil) { floor(g, ["meadow", "sunset", "meadow", "castle"][zone], stage.l - 20, GROUND, stage.r - stage.l + 40, 22, { size: 330, ox: -scroll * 3 }); g.fillStyle = "#00000038"; g.fillRect(stage.l - 20, GROUND + 20, stage.r - stage.l + 40, 7); }
+        else {
         g.fillStyle = "#cf9144";
         g.fillRect(0, GROUND, 720, 80 + camera);
         g.fillStyle = "#e3b062";
         g.fillRect(0, GROUND, 720, 8);
+        }
         g.fillStyle = "rgba(90,50,10,.35)";
-        for (let x = first(120) - ((scroll * 3) % 120); x < stage.r; x += 120) g.fillRect(x, GROUND + 30, 60, 6);
+        if (!soil) for (let x = first(120) - ((scroll * 3) % 120); x < stage.r; x += 120) g.fillRect(x, GROUND + 30, 60, 6);
         if (!boss) {
           if (distance >= 1800 && distance < 2700) {
-            g.fillStyle = "#126990";
-            g.fillRect(0, 930, 720, 70 + camera);
-            for (let i = 0; i < 11; i++) slab(g, P.x - 101 + i * 19, 930, 18, 31, "#bf7a3b", 6);
+            if (!floor(g, "river", stage.l - 20, 930, stage.r - stage.l + 40, 230 + camera, { size: 330, ox: -scroll * 3 })) { g.fillStyle = "#126990"; g.fillRect(0, 930, 720, 70 + camera); }
+            if (!fill(g, "bridge", P.x - 120, 912, 240, 74)) for (let i = 0; i < 11; i++) slab(g, P.x - 101 + i * 19, 930, 18, 31, "#bf7a3b", 6);
             if (distance > 2140 && distance < 2480)
               txt(g, "¡corre! →", 360, 463, { size: 28, color: "#fff", stroke: "#a1292f", sw: 6 });
           }
           if (sentry > 0 && sentry < 765) {
-            oval(g, sentry, 909, 45, 18, "#101725");
-            slab(g, sentry - 35, 856, 70, 55, drone === 2 ? "#e35433" : "#8d3945", 15);
-            slab(g, sentry - 32, 867, 64, 18, "#271329", 6);
-            oval(g, sentry - 14, 875, 8, 7, "#ffbc47");
+            if (!art(g, "tank", sentry, 932, 136, { wide: true, at: 1 })) slab(g, sentry - 35, 856, 70, 55, drone === 2 ? "#e35433" : "#8d3945", 15);
             if (windup > 0 || drone === 2) ring(g, sentry, 880, 48 + 8 * Math.sin(ctx.t * 10), "#ff6438");
           }
-          if (bolt > 0) oval(g, bolt, boltY, 17, 9, "#ff5927");
+          if (bolt > 0 && !art(g, "missile", bolt, boltY, 58, { wide: true, flip: true })) oval(g, bolt, boltY, 17, 9, "#ff5927");
         }
         for (const e of rb) {
           if (e.delay > 0 || e.dead > 0.5) continue;
@@ -1755,18 +1762,23 @@ export const comando: GameDef = mission({
           g.globalAlpha = e.dead > 0 ? 1 - e.dead * 2 : 1;
           const X = e.x,
             Y = e.y - 39;
-          if (e.fly) {
+          const bot = art(g, e.fly ? "hoverer" : rb.indexOf(e) % 2 ? "robot1" : "robot2", X, e.fly ? Y + 10 + 4 * Math.sin(scroll * 0.15) : e.y + 3, e.fly ? 70 : 76, { at: e.fly ? 0.5 : 1, flip: !e.fly });
+          if (bot) {
+            // painted
+          } else if (e.fly) {
             oval(g, X, Y + 14, 51, 12, "#102640");
             oval(g, X, Y + 25, 32, 5 + 4 * Math.sin(scroll * 0.15), "#6de9ff");
           } else {
             for (let j = -1; j <= 1; j += 2)
               slab(g, X + j * 19 - 10, Y + 10 + j * 4 * Math.sin(scroll * 0.17), 21, 28, "#273354", 7);
           }
+          if (!bot) {
           slab(g, X - 34, Y - 30, 68, 55, "#1b3047", 13);
           slab(g, X - 29, Y - 26, 58, 43, e.fly ? "#519ebd" : "#b57645", 10);
           slab(g, X - 30, Y - 16, 50, 17, "#081e38", 7);
           oval(g, X - 16, Y - 8, 8, 6, "#ff754d");
           line(g, X - 17, Y + 9, X + 12, Y + 9, "#d2f2ff", 3);
+          }
           card(g, e.x - 48, e.y - 160, 96, 84, {
             fill: "#fff",
             fill2: "#e6f0ff",

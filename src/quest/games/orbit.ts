@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [three mining bearings]
+import { art, scene } from "./paint";
 import { across, more, stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
@@ -536,16 +537,17 @@ export function orbit(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = ["#0c1831", "#21102e", "#2f2135", "#0b2d3c", "#381629"][zone];
     g.fillRect(0, 0, 720, 1000);
-    text(g, "◆ " + wave + " / 3", 101, 175);
-    text(g, "● " + rocks.length, 358, 175);
-    text(g, "✦ " + hits, 610, 175);
+    const painted = scene(g, zone % 2 ? "planet" : "space", [0, 0, 3, 4, 1][zone], { scroll: -t * 4 });
+    text(g, "◆ " + wave + " / 3", 101, 183);
+    text(g, "● " + rocks.length, 358, 183);
+    text(g, "✦ " + hits, 610, 183);
 
     g.save();
     g.translate(0, top);
     g.beginPath();
     g.rect(0, 0, 720, H);
     g.clip();
-    for (let i = 0; i < more(76); i++) oval(g, across(i * 149), (i * 321 + t * 4) % H, 2, 2, "#a3ceff88");
+    for (let i = 0; i < (painted ? 0 : more(76)); i++) oval(g, across(i * 149), (i * 321 + t * 4) % H, 2, 2, "#a3ceff88");
     if (gravity > 0) {
       oval(g, sx, sy, 82, 82, "#0a0a1c");
       for (let j = 0; j < 6; j++) {
@@ -564,6 +566,7 @@ export function orbit(c: GameCtx, radio = false) {
           g.save();
           g.translate(x, y);
           g.rotate(t * 0.5 + r.phase);
+          if (art(g, "asteroid", 0, 0, rad * 2.1)) { g.restore(); if (r.family) ring(g, x, y, rad * 0.72, "#80ffcf"); continue; }
           g.beginPath();
           for (let l = 0; l < 11; l++) {
             const a = (l * 2 * pi) / 11,
@@ -585,8 +588,7 @@ export function orbit(c: GameCtx, radio = false) {
         }
     }
     if (saucer > 0) {
-      oval(g, 720 - saucer * 160, 89, 17, 17, "#ffcd77");
-      oval(g, 720 - saucer * 160, 99, raids % 2 ? 37 : 24, 10, "#dc62ac");
+      if (!art(g, raids % 2 ? "mothship1" : "hoverer", 720 - saucer * 160, 96, 62, { rot: Math.sin(t * 5) * 0.1 })) oval(g, 720 - saucer * 160, 99, raids % 2 ? 37 : 24, 10, "#dc62ac");
     }
     for (const s of shots) oval(g, s.x, s.y, s.hostile ? 10 : 5, s.hostile ? 10 : 5, s.hostile ? "#ff6691" : "#99fef6");
     if (tow && !loose) line(g, tow.x, tow.y, tow.x + 102, 96, "#90fff7", 4);
@@ -594,7 +596,7 @@ export function orbit(c: GameCtx, radio = false) {
     for (const a of [wreck, tow])
       if (a) {
         ring(g, a.x, a.y, 37, a === wreck ? "#fc9e66" : "#9ff0fa");
-        ring(g, a.x, a.y, 19, "#ffd971");
+        if (!art(g, "capsule", a.x, a.y, 44, { rot: Math.sin(t * 2) * 0.4 })) ring(g, a.x, a.y, 19, "#ffd971");
       }
     if (!dead) {
       const travel = Math.hypot(ship.vx, ship.vy);
@@ -614,7 +616,7 @@ export function orbit(c: GameCtx, radio = false) {
     if (!dead) {
       g.save();
       g.translate(ship.x, ship.y);
-      oval(g, 0, 0, 34, 34, "#090f2b");
+      if (!painted) oval(g, 0, 0, 34, 34, "#090f2b");
       for (let j = 0; j < shards; j++) {
         const a = spin + (j * 2 * pi) / shards;
         oval(g, Math.cos(a) * 54, Math.sin(a) * 54, 9, 9, tint);
@@ -624,8 +626,10 @@ export function orbit(c: GameCtx, radio = false) {
       line(g, -12, 0, -29 - 5 * Math.cos(t * 30), 0, "#ffac3f", 10);
       if (immune) ring(g, 0, 0, 37, "#5dffd6", Math.min(1, immune / 2.5));
       if (push > 0) line(g, -17, 0, -42, 0, "#ff985f", 11);
-      for (const side of [-1, 1]) line(g, 23, 0, -19, side * 17, "#9cf7ff", 8);
-      line(g, -15, 0, 14, 0, "#48b4ff", 12);
+      if (!art(g, "shiphero", 0, 0, 76, { rot: Math.PI / 2 })) {
+        for (const side of [-1, 1]) line(g, 23, 0, -19, side * 17, "#9cf7ff", 8);
+        line(g, -15, 0, 14, 0, "#48b4ff", 12);
+      }
       g.restore();
     }
     if (clear || dead) text(g, clear ? "✓" : "✹", 360, H / 2, 74);

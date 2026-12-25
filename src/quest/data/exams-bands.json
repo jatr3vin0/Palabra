@@ -122,7 +122,7 @@
     "options": [
      "creer",
      "importancia",
-     "móvil"
+     "limonada"
     ],
     "unit": "s11"
    },
@@ -783,7 +783,7 @@
     "sentenceEn": "She is wearing a valuable ring.",
     "options": [
      "valioso",
-     "camarero",
+     "mariachi",
      "utilidad"
     ],
     "unit": "s19"
@@ -803,12 +803,12 @@
    },
    {
     "type": "hear-choose",
-    "es": "sandía",
-    "en": "watermelon",
-    "say": "Ahora es la temporada de las sandías.",
-    "sentenceEn": "Watermelons are in season now.",
+    "es": "manzano",
+    "en": "apple tree",
+    "say": "Hay muchos manzanos en el jardín.",
+    "sentenceEn": "There are many apple trees in the garden.",
     "options": [
-     "sandía",
+     "manzano",
      "vigilancia",
      "verso"
     ],
@@ -907,12 +907,12 @@
    },
    {
     "type": "hear-choose",
-    "es": "experimentar",
-    "en": "to experience, to experiment",
-    "say": "Es un profesor experimentado.",
-    "sentenceEn": "He is an experienced teacher.",
+    "es": "poesía",
+    "en": "poetry",
+    "say": "La poesía no es lo suyo.",
+    "sentenceEn": "She isn't much of a poet.",
     "options": [
-     "experimentar",
+     "poesía",
      "siglo",
      "broma"
     ],
@@ -1114,27 +1114,27 @@
    },
    {
     "type": "hear-choose",
-    "es": "brújula",
-    "en": "compass",
-    "say": "No sé cómo ocupar esta brújula.",
-    "sentenceEn": "I don't know how to use this compass.",
+    "es": "multar",
+    "en": "to fine",
+    "say": "Me multaron por no llevar puesto el cinturón.",
+    "sentenceEn": "I was fined for not wearing a seatbelt.",
     "options": [
      "traslado",
-     "brújula",
+     "multar",
      "desodorante"
     ],
     "unit": "s34"
    },
    {
     "type": "hear-choose",
-    "es": "mojada",
-    "en": "wet",
-    "say": "La toalla está mojada.",
-    "sentenceEn": "The towel is wet.",
+    "es": "menta",
+    "en": "mint",
+    "say": "¿Tiene caramelos de menta?",
+    "sentenceEn": "Do you have any peppermint candy?",
     "options": [
      "castaño",
      "asta",
-     "mojada"
+     "menta"
     ],
     "unit": "s31"
    },
@@ -1166,12 +1166,12 @@
    },
    {
     "type": "hear-choose",
-    "es": "zumo",
-    "en": "juice",
-    "say": "Un poco de zumo, por favor.",
-    "sentenceEn": "Some juice, please.",
+    "es": "adelgazar",
+    "en": "to lose weight",
+    "say": "El médico me aconsejó que adelgazara.",
+    "sentenceEn": "The doctor advised me to lose weight.",
     "options": [
-     "zumo",
+     "adelgazar",
      "grúa",
      "cóndor"
     ],
@@ -1199,7 +1199,7 @@
     "options": [
      "pimienta",
      "inconsciente",
-     "anticonceptivo"
+     "cacahuate"
     ],
     "unit": "s41"
    },
@@ -1270,12 +1270,12 @@
    },
    {
     "type": "hear-choose",
-    "es": "reposar",
-    "en": "to rest",
-    "say": "Un anciano reposaba bajo un árbol.",
-    "sentenceEn": "An elderly person was resting under a tree.",
+    "es": "despensa",
+    "en": "pantry",
+    "say": "Hay comida suficiente en la despensa.",
+    "sentenceEn": "There's plenty of food in the pantry.",
     "options": [
-     "reposar",
+     "despensa",
      "afeitar",
      "escondite"
     ],
@@ -1283,13 +1283,13 @@
    },
    {
     "type": "hear-choose",
-    "es": "ardilla",
-    "en": "squirrel",
-    "say": "¿Por qué os gustan tanto las ardillas?",
-    "sentenceEn": "Why do you like squirrels so much?",
+    "es": "reposar",
+    "en": "to rest",
+    "say": "Un anciano reposaba bajo un árbol.",
+    "sentenceEn": "An elderly person was resting under a tree.",
     "options": [
      "ceguera",
-     "ardilla",
+     "reposar",
      "moverse"
     ],
     "unit": "s32"
@@ -1328,7 +1328,7 @@
     "sentenceEn": "She gave out a sigh of relief.",
     "options": [
      "batir",
-     "anticonceptivo",
+     "cacahuate",
      "alivio"
     ],
     "unit": "s41"
@@ -1387,39 +1387,39 @@
    },
    {
     "type": "hear-choose",
-    "es": "tarta",
-    "en": "cake",
-    "say": "Le dejamos un poco de tarta.",
-    "sentenceEn": "We left him some cake.",
+    "es": "tamal",
+    "en": "tamale",
+    "say": "Este tamal está muy rico.",
+    "sentenceEn": "This tamale is very tasty.",
     "options": [
      "vestíbulo",
-     "tarta",
+     "tamal",
      "estancia"
     ],
     "unit": "s27"
    },
    {
     "type": "hear-choose",
-    "es": "murciélago",
-    "en": "bat",
-    "say": "¿Eso es un murciélago?",
-    "sentenceEn": "Is that a bat?",
+    "es": "cerradura",
+    "en": "lock",
+    "say": "Cambié la cerradura de mi puerta.",
+    "sentenceEn": "I changed the lock on my door.",
     "options": [
      "patinaje",
-     "murciélago",
+     "cerradura",
      "escopeta"
     ],
     "unit": "s30"
    },
    {
     "type": "hear-choose",
-    "es": "bocadillo",
-    "en": "sandwich",
-    "say": "¿Tenía bocadillos para almorzar?",
-    "sentenceEn": "Did he have sandwiches for lunch?",
+    "es": "quesadilla",
+    "en": "quesadilla",
+    "say": "Quiero una quesadilla, por favor.",
+    "sentenceEn": "I want a quesadilla, please.",
     "options": [
-     "aparcamiento",
-     "bocadillo",
+     "cochera",
+     "quesadilla",
      "válido"
     ],
     "unit": "s33"
@@ -1465,13 +1465,13 @@
    },
    {
     "type": "hear-choose",
-    "es": "pijama",
-    "en": "pajamas",
-    "say": "Algunas personas no usan pijamas.",
-    "sentenceEn": "Some people don't wear pajamas.",
+    "es": "acantilado",
+    "en": "cliff",
+    "say": "El autobús pasó sobre el acantilado.",
+    "sentenceEn": "The bus went over the cliff.",
     "options": [
      "termo",
-     "pijama",
+     "acantilado",
      "títere"
     ],
     "unit": "s31"
@@ -1496,7 +1496,7 @@
     "say": "Tu sucesor ya ha sido escogido.",
     "sentenceEn": "Your successor has already been chosen.",
     "options": [
-     "braga",
+     "maraca",
      "sucesor",
      "bañera"
     ],
@@ -1504,12 +1504,12 @@
    },
    {
     "type": "hear-choose",
-    "es": "baúl",
-    "en": "trunk, chest",
-    "say": "Pongamos esto en el baúl.",
-    "sentenceEn": "Let's put this in the trunk.",
+    "es": "afilado",
+    "en": "sharpened",
+    "say": "Tus lápices necesitan ser afilados.",
+    "sentenceEn": "Your pencils need sharpening.",
     "options": [
-     "baúl",
+     "afilado",
      "vegetal",
      "maligno"
     ],
@@ -1517,13 +1517,13 @@
    },
    {
     "type": "hear-choose",
-    "es": "proyector",
-    "en": "projector",
-    "say": "El proyector no funciona.",
-    "sentenceEn": "The projector doesn't work.",
+    "es": "susurrar",
+    "en": "to whisper",
+    "say": "Ella me lo susurró al oído.",
+    "sentenceEn": "She whispered it in my ear.",
     "options": [
      "hoguera",
-     "proyector",
+     "susurrar",
      "mozo"
     ],
     "unit": "s34"

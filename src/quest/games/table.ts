@@ -1,5 +1,6 @@
 // Mesa de estrellas: pinball against the dragon. The ball rolls down a flipper and the aim ring walks
 // from tunnel to tunnel; flip while it is on the named one and the shot goes up the tube into the dragon.
+import { art, fill, scene } from "./paint";
 import { reading } from "./listening";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -366,6 +367,14 @@ export function table(c: GameCtx) {
     g.translate(p.x + (hurtT > 0 ? Math.sin(t * 60) * 9 : 0), p.y + Math.sin(t * 1.7) * 6 + sink);
     g.scale(size, size);
     if (dead) g.rotate(Math.sin(modeT * 5) * 0.25);
+    const wide = dead ? 14 : boss ? (jaw() ? 24 : 3) : fireT > 0 ? 22 : hurtT > 0 ? 16 : 4;
+    if (art(g, `dragon${["red", "blue", "violet", "red", "violet"][zone]}`, 0, 0, 236 + flap * 0.35, { at: 0.55, alpha: hurtT > 0.5 ? 0.6 : 1 })) {
+      if (wide > 8) { // the open mouth: the moment to hit it
+        oval(g, 0, -66, 23, 5 + wide * 0.6, "#3a0c14"); oval(g, 0, -61, 13, wide * 0.34, "#ff8a3a");
+        for (const k of [-0.7, -0.25, 0.25, 0.7]) poly(g, "#fff", k * 20 - 4, -72 - wide * 0.3, k * 20 + 4, -72 - wide * 0.3, k * 20, -63 - wide * 0.2);
+      }
+      if (hurtT > 0 || dead) for (let i = 0; i < 5; i++) text(g, "✦", Math.cos(t * 5 + i * 1.26) * 66, -118 + Math.sin(t * 5 + i * 1.26) * 18, 28, "#ffe37a");
+    } else {
     g.save();
     g.translate(0, -26);
     for (const k of [-1, 1]) wing(g, k, flap);
@@ -392,6 +401,7 @@ export function table(c: GameCtx) {
         line(g, k * 36, -46, k * 10, -36, "#2a0a12", 6);
       }
     }
+    }
     g.restore();
     g.restore();
     if (fireT > 0)
@@ -404,12 +414,14 @@ export function table(c: GameCtx) {
     g.save();
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
     sky(g, ...look.sky);
-    for (let i = 0; i < 46; i++) {
+    const painted = scene(g, ["castle", "night", "deep", "volcano", "space"][zone]);
+    if (painted) { g.fillStyle = "#0a0d2652"; g.fillRect(-400, -40, 1520, 1100); }
+    for (let i = 0; !painted && i < 46; i++) {
       const y = 130 + ((i * 137) % 860);
       oval(g, (i * 211) % 720, y, 1.6 + (i % 3), 1.6 + (i % 3), i % 4 ? "#ffffff55" : look.glow + "aa");
     }
     // table bed
-    poly(g, "#00000033", 26, 400, 694, 400, 694, 700, 560, 800, 548, 1010, 172, 1010, 160, 800, 26, 700);
+    poly(g, painted ? "#0a0d2680" : "#00000033", 26, 400, 694, 400, 694, 700, 560, 800, 548, 1010, 172, 1010, 160, 800, 26, 700);
     // tubes from tunnels to the dragon
     if (!boss)
       for (let i = 0; i < 3; i++) {
@@ -462,14 +474,17 @@ export function table(c: GameCtx) {
     if (zone >= 2 && !boss) {
       const x = tail(),
         s = Math.cos(t * (0.75 + level * 0.03));
-      for (let i = 9; i >= 0; i--) oval(g, x - s * i * 26, gy + 74 + Math.sin(t * 5 + i * 0.7) * 9, 30 - i * 2, 27 - i * 2, i % 2 ? look.hide : look.belly);
-      poly(g, "#f4e6c2", x + s * 20, gy + 52, x + s * 66, gy + 74, x + s * 20, gy + 98);
+      let snake = true; // the snake that sweeps in front of the doors
+      for (let i = 9; i >= 0 && snake; i--) snake = art(g, i ? (zone === 3 ? "snakeviolet" : "snakebody") : zone === 3 ? "snakeheadviolet" : "snakehead", x - s * i * 26, gy + 74 + Math.sin(t * 5 + i * 0.7) * 9, (i ? 56 : 74) - i * 3, { rot: i || s > 0 ? 0 : Math.PI });
+      for (let i = 9; i >= 0 && !snake; i--) oval(g, x - s * i * 26, gy + 74 + Math.sin(t * 5 + i * 0.7) * 9, 30 - i * 2, 27 - i * 2, i % 2 ? look.hide : look.belly);
+      if (!snake) poly(g, "#f4e6c2", x + s * 20, gy + 52, x + s * 66, gy + 74, x + s * 20, gy + 98);
     }
     for (const p of pops) {
       const k = 1 + p.hit * 0.8;
       g.save();
       actor(g, p.x);
       oval(g, p.x, p.y + 5, 37 * k, 37 * k, "#00000066");
+      if (art(g, "bumper", p.x, p.y, 82 * k)) { if (p.hit) ring(g, p.x, p.y, 42 * k, "#ffffff"); g.restore(); g.restore(); continue; }
       oval(g, p.x, p.y, 35 * k, 35 * k, p.hit ? "#ffffff" : look.rail);
       oval(g, p.x, p.y, 25 * k, 25 * k, look.sky[1]);
       text(g, "★", p.x, p.y + 1, 30, p.hit ? "#fff" : look.glow);
@@ -485,11 +500,14 @@ export function table(c: GameCtx) {
         ux = X + k * Math.cos(p.a) * arm,
         uy = py + Math.sin(p.a) * arm;
       line(g, X, py + 7, ux, uy + 7, "#00000066", 36);
-      line(g, X, py, ux, uy, burn[i] > 0 ? "#6b2a1a" : i ? "#ff5f8a" : "#3fa0ff", 34);
-      line(g, X, py - 8, ux, uy - 8, "#ffffff77", 6);
+      g.save(); g.translate(X, py); g.rotate(Math.atan2(uy - py, ux - X)); if (i) g.scale(1, -1);
+      const pic = fill(g, "flipperbar", -24, -26, arm + 44, 52, { alpha: burn[i] > 0 ? 0.55 : 1 });
+      g.restore();
+      if (!pic) line(g, X, py, ux, uy, burn[i] > 0 ? "#6b2a1a" : i ? "#ff5f8a" : "#3fa0ff", 34);
+      if (!pic) line(g, X, py - 8, ux, uy - 8, "#ffffff77", 6);
       g.save();
       actor(g, X);
-      oval(g, X, py, 21, 21, "#fff6d8");
+      if (!pic) oval(g, X, py, 21, 21, "#fff6d8");
       oval(g, X, py, 11, 11, look.rail);
       g.restore();
       g.restore();
@@ -523,9 +541,10 @@ export function table(c: GameCtx) {
       g.save();
       actor(g, b.x);
       oval(g, b.x, b.y + 3, R + 2, R + 2, "#00000077");
-      oval(g, b.x, b.y, R, R, hot ? "#ffd23c" : "#dfe6f5");
-      oval(g, b.x - 5, b.y - 6, 6, 6, "#ffffff");
-      oval(g, b.x + 9 * Math.cos(b.spin), b.y + 9 * Math.sin(b.spin), 3, 3, "#8792ad");
+      const steel = art(g, "ironball", b.x, b.y, R * 2.1, { rot: b.spin }); if (steel && hot) ring(g, b.x, b.y, R + 1, "#ffd23c");
+      if (!steel) oval(g, b.x, b.y, R, R, hot ? "#ffd23c" : "#dfe6f5");
+      if (!steel) oval(g, b.x - 5, b.y - 6, 6, 6, "#ffffff");
+      if (!steel) oval(g, b.x + 9 * Math.cos(b.spin), b.y + 9 * Math.sin(b.spin), 3, 3, "#8792ad");
       g.restore();
       g.restore();
     }

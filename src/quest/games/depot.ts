@@ -1,3 +1,5 @@
+import { stage } from "../stage";
+import { art, fill as boxed, floor } from "./paint";
 import { surround } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
@@ -5,7 +7,7 @@ import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { line, slab, oval, ring, type G } from "./field";
+import { line, slab, oval, ring, runner, type G } from "./field";
 export const empuja: GameDef = {
   id: "empuja",
   mechanic: "sokoban",
@@ -98,6 +100,11 @@ export function depot(c: GameCtx, radio = false) {
     clock = 0,
     pace = 0,
     last = 0;
+  let stood = -1, // the hero: where he stands, which way he went, did he push, when
+    step = 0,
+    face = 1,
+    heavy = false,
+    moved = -9;
   const walls = new Set<number>(),
     history: State[] = [];
   let call: Round | undefined,
@@ -483,13 +490,16 @@ export function depot(c: GameCtx, radio = false) {
     pace = 0.52;
   }
 
+  const star = (g: G, x: number, y: number) => art(g, "plate", x, y, 88);
   function draw(g: G) {
-    g.fillStyle = "#172437";
-    g.fillRect(0, 0, 720, 1000);
+    if (!floor(g, "dungeon", stage.l, stage.t, stage.r - stage.l, stage.b - stage.t, { size: 360, dim: 0.45 })) { g.fillStyle = "#172437"; g.fillRect(0, 0, 720, 1000); }
+    const painted = floor(g, ["wood", "castle", "desert", "meadow", "snow"][(yard + room) % 5], X(0), Y(0), 552, 552, { size: 330 });
+    const wall = (x: number, y: number) => boxed(g, "stoneblock", x - 47, y - 50, 94, 98);
     msg(g, "▣ " + (room + 1) + " / 5", 119, 180);
     msg(g, "→ " + history.length + " / " + par, 360, 180);
     msg(g, "▤ " + s.pushes, 594, 180);
     surround(g, X(0), X(6), 92, Y(0), Y(48), 92, (x, y) => {
+      if (wall(x, y)) return;
       slab(g, x - 45, y - 44, 90, 90, "#1d3046", 8);
       slab(g, x - 45, y - 45, 90, 78, "#536579", 8);
     }, 0.55);
@@ -497,14 +507,19 @@ export function depot(c: GameCtx, radio = false) {
       const x = X(i),
         y = Y(i);
       if (blocked(i)) {
+        if (!wall(x, y)) {
         slab(g, x - 45, y - 44, 90, 90, "#1d3046", 8);
         slab(g, x - 45, y - 45, 90, 78, "#536579", 8);
         line(g, x - 34, y - 36, x + 31, y - 36, "#748499", 6);
-        if (i === gate) for (let dx = -29; dx <= 30; dx += 19) line(g, x + dx, y - 31, x + dx, y + 26, "#152c3e", 10);
+        }
+        if (i === gate && !art(g, "grate", x, y, 88)) for (let dx = -29; dx <= 30; dx += 19) line(g, x + dx, y - 31, x + dx, y + 26, "#152c3e", 10);
       } else {
+        if (painted) { if (i % 2) slab(g, x - 46, y - 46, 92, 92, "#0000001a", 0); }
+        else {
         slab(g, x - 46, y - 46, 92, 92, "#be9d77", 2);
         slab(g, x - 44, y - 44, 88, 88, surfaces[(yard + room) % 5], 3);
-        if (pads.includes(i)) {
+        }
+        if (pads.includes(i) && !(!call && star(g, x, y))) {
           ring(g, x, y, 37, "#147f7b");
           msg(g, call && pads[0] === i ? "★" : "●", x, y, 49, call && pads[0] === i ? "#ae5417" : "#147f7b");
         }
@@ -544,20 +559,35 @@ export function depot(c: GameCtx, radio = false) {
       const x = X(a),
         y = Y(a),
         on = pads.includes(a);
+      if (art(g, "crate", x, y, 94)) { if (on) ring(g, x, y, 44, "#5dffb0"); }
+      else {
       slab(g, x - 43, y - 42, 86, 86, on ? "#156855" : "#875235", 10);
       slab(g, x - 39, y - 39, 78, 74, on ? "#50cc97" : "#ef9548", 8);
       for (const k of [-1, 1]) line(g, x - 31, y - 30 * k, x + 31, y + 30 * k, on ? "#72edb6" : "#ffc06b", 11);
+      }
       msg(g, room === 4 ? (j ? "🪶" : "▥") : on ? "✓" : energy ? "⚡" : "", x, y, 31, "#553427");
     });
     const k = clock / 0.12,
       x = X(s.m) * (1 - k) + X(last) * k,
       y = Y(s.m) * (1 - k) + Y(last) * k;
     oval(g, x, y + 22, 33, 16, "#56392255");
-    slab(g, x - 25, y - 3, 50, 36, "#315076", 14);
-    oval(g, x, y - 9, 24, 23, "#f7b781");
-    for (const j of [-1, 1]) oval(g, x + j * 9, y - 7, 4, 5, "#302740");
-    oval(g, x, y - 25, 27, 15, "#ffcb51");
-    slab(g, x - 32, y - 23, 64, 9, "#da8136", 5);
+    if (s.m !== stood) {
+      step = s.m - stood;
+      if (step === 1 || step === -1) face = step;
+      heavy = !!history.length && history[history.length - 1].b.join() !== s.b.join();
+      stood = s.m;
+      moved = c.t;
+    }
+    const go = c.t - moved < 0.26;
+    // He looks where he goes: his back when he goes up, his face when he comes down, and he leans into a crate.
+    const up = step < -1,
+      down = step > 1,
+      frame = Math.floor(c.t * 9) % 4;
+    runner(g, x, y + 32, 0, "empuja", {
+      size: 0.88,
+      face,
+      pose: !go ? { view: "side", f: 8 } : up ? { view: "rear", f: [0, 6, 3, 1][frame] } : down ? { view: "front", f: [0, 1, 3, 4][frame] } : heavy ? { view: "act", f: 6 } : { view: "side", f: [0, 2, 3, 6][frame] },
+    });
     if (flash > 0 && cable >= 0) {
       g.save();
       g.globalAlpha = flash / 0.75;

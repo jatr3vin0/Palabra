@@ -6551,12 +6551,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/79e8be850e06e3a187194d67ec1ac78a96b25bf4.mp3": {
-"text": "Simón Dice: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/91b1c0cb0b18ee87ff018d1f278293aa0bf9ca6a.mp3": {
 "text": "por consiguiente",
 "status": "f5",
@@ -6899,12 +6893,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/c4792ad276c3bdda54e6c0c145960f4a3845439e.mp3": {
-"text": "El Laberinto: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/d11ba3bb274b5c978773f901f9f144d0788f12f4.mp3": {
 "text": "el desprendimiento",
 "status": "f5",
@@ -6931,12 +6919,6 @@
 },
 "narrator/058303aecb90224f58b935c07e785c24a11ea6e9.mp3": {
 "text": "La Ciudad Celestial",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/062166084ba6317b415e0dc3dbe0649eb1b8d8cb.mp3": {
-"text": "Arma la Frase: todo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -7361,12 +7343,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/ffe5e189ff0b128f3694a2e3fad75674c0b19b80.mp3": {
-"text": "Sube la Colina: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "villagerM/0e3d662b430cc5ccef7696430121ed9f524d8e1b.mp3": {
 "text": "agua: a… gua. ¡agua!",
 "status": "f5",
@@ -7511,12 +7487,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/b8e9d426e31b8fb8688f2ed17054d66c81c1d46d.mp3": {
-"text": "Vuelo del Ángel: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 2
-},
 "narrator/d62f901310d34064d87151691f2aecb6aba33145.mp3": {
 "text": "Comecocos de Palabras",
 "status": "f5",
@@ -7525,12 +7495,6 @@
 },
 "narrator/d7160ee5f65afa5443c176efb1b450bee185dd1f.mp3": {
 "text": "Calzado del evangelio",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/d8a4959ec0fedc9e8dbf07011e2ffb83069b85be.mp3": {
-"text": "La Gran Carrera: todo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -7633,12 +7597,6 @@
 },
 "narrator/7d389b7df5b68df9c0d76e9ab582d8490d932b09.mp3": {
 "text": "El tiempo y los planes",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/82a82a3129aa12c395a65b982fd6d269282157e9.mp3": {
-"text": "¡Cruza la Calle!: todo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -7812,12 +7770,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/3304248f38d0bfe514d1b082cde9e6cce6799e0c.mp3": {
-"text": "Sube la Colina: la casa",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/400990fce9df49cbcdbf2c769e8b2c6c8e520be7.mp3": {
 "text": "El girasol mira al sol.",
 "status": "f5",
@@ -7902,18 +7854,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/8e0cfc65cf93d5b36a410766da232f9105e9d803.mp3": {
-"text": "La Honda de David: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/8e7c56989d12e383eecd43f6388f5677d7838e65.mp3": {
-"text": "Conecta y Aprende: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/8efdfd450be490bc2cf1953607ee2addaf1f1508.mp3": {
 "text": "El Cenador de la Colina",
 "status": "f5",
@@ -7932,20 +7872,8 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/9d2e81d8ee0e6a6f92d1bdba57282194ac0fb6c0.mp3": {
-"text": "Empuja la Palabra: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/ac55e9ad4913ff4fd8dffb115a5be41f48fa1503.mp3": {
 "text": "El Tribunal de la Feria",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/b96d4bb3ac7f22049a9da8e0c4d92f5b7e9dd190.mp3": {
-"text": "Ordena el Mercado: todo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -8136,12 +8064,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/6c654f5a31aa3ab289002a0d974cf3390cd1c677.mp3": {
-"text": "El Ahorcado Amable: todo",
-"status": "f5",
-"score": 0.98,
-"tries": 1
-},
 "narrator/7516940c11abe5f635d9683000df3717be2a884b.mp3": {
 "text": "Escudo de la Fe, de oro.",
 "status": "f5",
@@ -8164,12 +8086,6 @@
 "text": "Mundo 4-3 · El Atardecer",
 "status": "f5",
 "score": 0.98,
-"tries": 1
-},
-"narrator/9b1ac10156bb1699703f5a542bb2c7a286da6350.mp3": {
-"text": "Globos de Palabras: todo",
-"status": "f5",
-"score": 1.0,
 "tries": 1
 },
 "narrator/9e1563fe1a36ba704babe853b7a503f1487839b2.mp3": {
@@ -8322,12 +8238,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/36d2446903bac54b0465b37db4a71c9e2bfdcf87.mp3": {
-"text": "Corre por el Carril: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/3d3be2e2b5040a6852afb61a2131afd7dd3d18b3.mp3": {
 "text": "La comunidad y la iglesia",
 "status": "f5",
@@ -8344,12 +8254,6 @@
 "text": "el muro. El muro es alto.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/8fea775d56c08301a041bc85dba428fd4be49a6f.mp3": {
-"text": "Deletrea la Palabra: todo",
-"status": "f5",
-"score": 0.98,
 "tries": 1
 },
 "narrator/907e914dea0a17c4e475bc37a12a209035aba72f.mp3": {
@@ -8402,12 +8306,6 @@
 },
 "narrator/df6311dbcc7131d2ba499350cdac3a8d89e2561b.mp3": {
 "text": "Etapa 3: Nivel de madera.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/f25a2534b75623468f7a5cb3a269072debe89750.mp3": {
-"text": "¡Cruza la Calle!: la casa",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -8568,18 +8466,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/02f26b49526be3ed9d6544cc2b4ecf0ef032419c.mp3": {
-"text": "Invasores de Palabras: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/035aff43938dfa1698a76b29342a070da8f33a8f.mp3": {
-"text": "Comecocos de Palabras: todo",
-"status": "f5",
-"score": 0.98,
-"tries": 1
-},
 "narrator/049edfee98ff93930bc36751a1d43ec1b652cdb5.mp3": {
 "text": "Escudo de la Fe, de hierro.",
 "status": "f5",
@@ -8594,12 +8480,6 @@
 },
 "narrator/1be1c4ddcf9646af9b7c3bd7a3a898c5fedfa20d.mp3": {
 "text": "Las gotas caen en el barro.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/2f875c3e3217f6ad54b24658ae13857f00dc55ac.mp3": {
-"text": "El Laberinto: la naturaleza",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -8690,18 +8570,6 @@
 },
 "narrator/d88818cdf58d0cefbaf20aa19236f50b4f43cc68.mp3": {
 "text": "El bastón me ayuda a subir.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/d9d3883a6315eb07399ae90bc1c67508cdb36f98.mp3": {
-"text": "Ladrillos de Palabras: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/e13678e0724b89c456d071845567ad8488daf269.mp3": {
-"text": "Parejas de la Memoria: todo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -8862,12 +8730,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/e01809c2dd2c5e6a11ace82978d87dc4ba782dbf.mp3": {
-"text": "Aventura del Peregrino: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/f9874941cf2fea4cb67bd75f3665b45af57e24da.mp3": {
 "text": "Etapa 6: Caballero de acero.",
 "status": "f5",
@@ -8964,12 +8826,6 @@
 "score": 0.96,
 "tries": 1
 },
-"narrator/3e3e664247e197ae5caf8d1d8a13d5662149c36d.mp3": {
-"text": "Las Piedras del Pantano: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/43749aa06b438605b82562290483d805632ba7a2.mp3": {
 "text": "¡Muy bien! Ganaste 3 monedas.",
 "status": "f5",
@@ -9024,12 +8880,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/7ea3a45ffb93073a1eaefa6942405b25839ee10c.mp3": {
-"text": "La Gran Carrera: los animales",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/804f37c7d469a75b297fd50336e84a215991b5d9.mp3": {
 "text": "¡Muy bien! Ganaste 7 monedas.",
 "status": "f5",
@@ -9056,12 +8906,6 @@
 },
 "narrator/82905ba0337e1ee0b641ff93bba6b094974a0697.mp3": {
 "text": "Casilla 1. Aventura guardada.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/82f4c6b64af1d2110cf84c52f2751cb543ce8699.mp3": {
-"text": "Globos de Palabras: la comida",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -9122,12 +8966,6 @@
 },
 "narrator/eb213e8ff02cdc28258ca651e397d489ea30e6f4.mp3": {
 "text": "Ahora llevas un manto blanco.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/eb4fb949cf6178ea01a840000b6da28e110bb04f.mp3": {
-"text": "La Serpiente Hambrienta: todo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -9281,12 +9119,6 @@
 "status": "f5",
 "score": 1.0,
 "tries": 3
-},
-"narrator/4fd073e5ff63f6ea1a7d76f381b3d8616baebaed.mp3": {
-"text": "Empuja la Palabra: los lugares",
-"status": "f5",
-"score": 1.0,
-"tries": 1
 },
 "narrator/585bd6d48fa45201451d95fa99cf2f16d98220b4.mp3": {
 "text": "¡Muy bien! Ganaste 36 monedas.",
@@ -9660,12 +9492,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/d820e71aefe93a5b9ffe15a7d17b164eabacf964.mp3": {
-"text": "El Ahorcado Amable: los colores",
-"status": "f5",
-"score": 0.93,
-"tries": 1
-},
 "narrator/dde8ce02dd26cb1b653842db89417d9941dfbb28.mp3": {
 "text": "la espada. La espada es de luz.",
 "status": "f5",
@@ -9722,12 +9548,6 @@
 },
 "narrator/4984025a421efb555fbc56f933fdceb83a1cdd63.mp3": {
 "text": "Es de noche. Digo buenas noches.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/79c2d59e85269a5c303481225e32630d10ffa749.mp3": {
-"text": "Simón Dice: El viaje y el camino",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -9876,12 +9696,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/6cfd44c378853462d5c531c5b0cd76699632377b.mp3": {
-"text": "Arma la Frase: Precisión y estilo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/7a96c5d5cb1b839fb7d62319fa8284045afb93f8.mp3": {
 "text": "“¡Hola, peregrino! Sigue la luz.”",
 "status": "f5",
@@ -9902,18 +9716,6 @@
 },
 "narrator/81074a5667c66a151bb7b457b25e3aec20f44896.mp3": {
 "text": "La Ruleta: Emociones y relaciones",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/864d96b9f4b9c9928c449e5a5273b4c06a0d59ea.mp3": {
-"text": "Vuelo del Ángel: Ideas abstractas",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/97450d46c417fe8a45a1561144c8c35efa65d473.mp3": {
-"text": "Arma la Frase: Fe y vida interior",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -9984,12 +9786,6 @@
 "score": 0.94,
 "tries": 1
 },
-"narrator/43080d0a9c60510b070fad34256ba195cc974df2.mp3": {
-"text": "El Laberinto: La Colina Dificultad",
-"status": "f5",
-"score": 0.97,
-"tries": 1
-},
 "narrator/471ff91d2ea14eccad65d6c5dc8efb60d7e715ab.mp3": {
 "text": "El Cuarto del Hombre del Rastrillo",
 "status": "f5",
@@ -10010,12 +9806,6 @@
 },
 "narrator/88e690d6b9c615bec4f0bd62a8ca9b0d1f197efc.mp3": {
 "text": "La familia y los amigos en detalle",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/8a74f8bdf999b2cd0be0c75ab4ce44acaffc400d.mp3": {
-"text": "Simón Dice: Emociones y relaciones",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -10146,12 +9936,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/9ef441669955ea4ae4697d9e22abbcf2c196d8c2.mp3": {
-"text": "La Gran Carrera: El Palacio Hermoso",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/cdc9788900694a5eb505cb7cbaedc2c86b81d37a.mp3": {
 "text": "el cactus. El cactus tiene espinas.",
 "status": "f5",
@@ -10260,20 +10044,8 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/5d8e483621236ac8e7dc169b213f21790ed6e6c9.mp3": {
-"text": "Vuelo del Ángel: La comida y la mesa",
-"status": "f5",
-"score": 0.97,
-"tries": 1
-},
 "narrator/62a2501240e20f672f30911d2b5b958b459a2e5e.mp3": {
 "text": "FIN DEL JUEGO. ¡No te rindas, héroe!",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/63c7d392f966c834883764f06472df28b2fd9c55.mp3": {
-"text": "Sube la Colina: Matices y conectores",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -10298,12 +10070,6 @@
 },
 "narrator/95670ea36e7dca10c6047860f2a20afb179e3ad9.mp3": {
 "text": "Etapa 10: Armadura celestial divina.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/9a1ada754e666bb2a8de9c9fede85e3a870cf319.mp3": {
-"text": "La Honda de David: El camino a Belén",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -10368,12 +10134,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/2e65caf62a43628a0cbdb7ec1c290582a7a2acbf.mp3": {
-"text": "Simón Dice: Trabajo y responsabilidad",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/313cd742be822d614820d76302f3fa42bd1821cf.mp3": {
 "text": "¡Mejora! Calzado de la Paz, de acero.",
 "status": "f5",
@@ -10412,18 +10172,6 @@
 },
 "narrator/942b40975ec15ca3ddf6bc911b23f25cef835b4c.mp3": {
 "text": "Prudencia. Escribe bien cada palabra.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/a63f27b8f7bd64956ecaaec946f91544a0519f8d.mp3": {
-"text": "El Laberinto: Los números y el tiempo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/ab7c40d032fd10c0481c3312bba63878d52fb2a6.mp3": {
-"text": "Las Piedras del Pantano: los animales",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -10494,18 +10242,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/0611527c58de72da054bc624197e44852f17fe54.mp3": {
-"text": "Sube la Colina: La Casa del Intérprete",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/118fb762023648e50658929a9ed8932dd6c98e0d.mp3": {
-"text": "El Ahorcado Amable: Fe y vida interior",
-"status": "f5",
-"score": 0.99,
-"tries": 1
-},
 "narrator/3411ef56f358165b8962d4234982336a40470d6d.mp3": {
 "text": "Cinturón de la Verdad, de plata santa.",
 "status": "f5",
@@ -10520,12 +10256,6 @@
 },
 "narrator/4e5cc98a839a2ff0b23598201360bf62208e64dd.mp3": {
 "text": "El arcoíris sale después de la lluvia.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/515e89413060167fbb2679e4784e6e3ddeda965e.mp3": {
-"text": "Globos de Palabras: La Puerta Estrecha",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -10560,18 +10290,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/b910c06054095e30c0bc4de4726d471b061fbd07.mp3": {
-"text": "Arma la Frase: Sentimientos y carácter",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/bdb52dca8756127212b687e903ac5d5c6917edf3.mp3": {
-"text": "¡Cruza la Calle!: Matices y conectores",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/c496124bfcadc8a526ba2b06f28870bfc34bfcee.mp3": {
 "text": "Yelmo de la Salvación, de plata santa.",
 "status": "f5",
@@ -10592,12 +10310,6 @@
 },
 "narrator/dfa01c410034044e54a48d9e3b20dcc43c4603f7.mp3": {
 "text": "¡Logro: Sin fallos! ¡Logro: Maratón 5!",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/e1c32fbde6ea7703fbe8626f748975d22c59f3f4.mp3": {
-"text": "El Ahorcado Amable: Precisión y estilo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -10758,12 +10470,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/d1e4dca88d2ca6a8a18096b39e2119ad401bd9e2.mp3": {
-"text": "La Honda de David: La salud y el cuerpo",
-"status": "f5",
-"score": 0.99,
-"tries": 1
-},
 "narrator/d40ab4e7ba008c2c3810651c3526657c391b41f3.mp3": {
 "text": "Cañón de Burbujas: El viaje y el camino",
 "status": "f5",
@@ -10830,12 +10536,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/24947d29d41fe3fe8a92d7862660e2ba4810e3e1.mp3": {
-"text": "Parejas de la Memoria: El camino a Belén",
-"status": "f5",
-"score": 0.96,
-"tries": 1
-},
 "narrator/44531240a847159513bc112b111c9137f1122cff.mp3": {
 "text": "«Y dijo Dios: Sea la luz: y fué la luz.»",
 "status": "f5",
@@ -10844,12 +10544,6 @@
 },
 "narrator/4a2d3baa1d2d86968a0067cdde8c2c67647e4dc3.mp3": {
 "text": "¡Logro: Maratón 5! ¡Logro: Nivel Adulto!",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/5b24be29c53f1771718da3978040bfaac1f3659f.mp3": {
-"text": "Conecta y Aprende: La ciudad y el camino",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -10980,32 +10674,8 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/63b9b1033a92faa08632ef2fb41a9b3ce6cbac33.mp3": {
-"text": "Parejas de la Memoria: La Puerta Estrecha",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/674df3e3945811e3db331c44d2bd69bb7666ff3a.mp3": {
 "text": "¡Mejora! Cinturón de la Verdad, de acero.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/700efdc770b9c7914eef0de9b3957906fa2d776b.mp3": {
-"text": "La Gran Carrera: Expresiones de uso común",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/7492d57422d4120a0fbb82499a7fb94d0117c762.mp3": {
-"text": "Vuelo del Ángel: La naturaleza y el mundo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/913f0aaa35eec7665567818742dc7106db88534c.mp3": {
-"text": "La Honda de David: Los Montes Deleitables",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -11038,12 +10708,6 @@
 "text": "¡Mejora! Yelmo de la Salvación, de acero.",
 "status": "f5",
 "score": 0.93,
-"tries": 1
-},
-"narrator/d7f570aafd8c05ffbe935ada9f6ec4ab5d84e03c.mp3": {
-"text": "Conecta y Aprende: La Feria de la Vanidad",
-"status": "f5",
-"score": 1.0,
 "tries": 1
 },
 "narrator/e4c51c989933d2ccf873ca2b63d94804b2078ec1.mp3": {
@@ -11080,18 +10744,6 @@
 "text": "Toca los números en orden: uno, dos, tres…",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/483b2addf03f9cdc01b1036f56d8138a94bee697.mp3": {
-"text": "Globos de Palabras: Los Montes Deleitables",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/5434ef85067e89288cd05da889cd56d5273524cf.mp3": {
-"text": "Comecocos de Palabras: Argumentos y debate",
-"status": "f5",
-"score": 0.99,
 "tries": 1
 },
 "narrator/5dee1d522e6e7d9c3954690b2a3705bdda8f130c.mp3": {
@@ -11208,28 +10860,10 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/08c55cfdbe775ca058de38d8941bd6204dface66.mp3": {
-"text": "Corre por el Carril: El Castillo de la Duda",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/3bab07bfbbe74a4572980d8f9e91d18708ae48f0.mp3": {
 "text": "Llave de la Promesa. Abre la última puerta.",
 "status": "f5",
 "score": 0.99,
-"tries": 1
-},
-"narrator/4e7131f8c33cff34004e893fdf3bcb04c9c250e7.mp3": {
-"text": "Corre por el Carril: Sabiduría y proverbios",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/7a1f999bc6f9fb10b12e71ff9d87fe85ddef1c8c.mp3": {
-"text": "Invasores de Palabras: La Colina Dificultad",
-"status": "f5",
-"score": 1.0,
 "tries": 1
 },
 "narrator/8ddc508d2338467ff8e343386870a055a710af87.mp3": {
@@ -11246,18 +10880,6 @@
 },
 "narrator/c508c6600967186214d9ae2363c4d04ae8c29498.mp3": {
 "text": "¡Mejora! Calzado de la Paz, de plata santa.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/caa494e9aec73b944717001c91e80b3f79b99092.mp3": {
-"text": "Deletrea la Palabra: El tiempo y los planes",
-"status": "f5",
-"score": 0.99,
-"tries": 1
-},
-"narrator/e379efdb29458079710ba9d023ee3a61484e68ac.mp3": {
-"text": "¡Cruza la Calle!: La comunidad y la iglesia",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -11288,12 +10910,6 @@
 },
 "narrator/156ddeb40d21ca7b63d1648a7e20d738a3933526.mp3": {
 "text": "¡Alto, peregrino! Rompe mis muros si puedes.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/2618e3a7ac0431295d166718cd7e413ced226a3f.mp3": {
-"text": "La Serpiente Hambrienta: Sociedad y justicia",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -11346,12 +10962,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/a1eadd63d03afb9cf4f4258c33a2e073aa18c8ad.mp3": {
-"text": "Ladrillos de Palabras: La ropa y las compras",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/a27e14279e18d34407ad8b317b18c1108e4f6636.mp3": {
 "text": "Llave pequeña. Abre una puerta cerrada aquí.",
 "status": "f5",
@@ -11388,12 +10998,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/d17300bcbbc13cb99466e609ad4ad3582f71e360.mp3": {
-"text": "Corre por el Carril: El Pantano del Desánimo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/d4a19c328fd743e5f2c207b61e979290ac358093.mp3": {
 "text": "¡Logro: Nivel Adulto! ¡Logro: Coleccionista!",
 "status": "f5",
@@ -11424,12 +11028,6 @@
 "score": 0.96,
 "tries": 1
 },
-"narrator/f90cd5e9a627f787431729dabfce8f2fa6026d72.mp3": {
-"text": "Aventura del Peregrino: Opiniones y acuerdos",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "villagerM/cbc246e4ae35a2498f317392af9e322b86f2b73c.mp3": {
 "text": "Cruza por la palabra. ¡Tú puedes, peregrino!",
 "status": "f5",
@@ -11455,12 +11053,6 @@
 "score": 0.94,
 "tries": 1
 },
-"narrator/10ccd296098fc750fe6ca5776d09f1b77138de06.mp3": {
-"text": "Empuja la Palabra: Lengua literaria y bíblica",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/2c0243d51637d91f931c3d24d87b00b9688d44fb.mp3": {
 "text": "Escucha la palabra. Toca las letras en orden.",
 "status": "f5",
@@ -11477,24 +11069,6 @@
 "text": "Empuja cada caja con palabra hasta su dibujo.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/52e237dbc4e243f0f6b875cc54400dfda089499e.mp3": {
-"text": "Parejas de la Memoria: Los Montes Deleitables",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/5bd7813bba32686f572888cbdc740c6608785a58.mp3": {
-"text": "Aventura del Peregrino: La ciudad y el camino",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/5db7c54ae5accd920611099cecd9848f0ddf1965.mp3": {
-"text": "Comecocos de Palabras: El tiempo y los planes",
-"status": "f5",
-"score": 0.99,
 "tries": 1
 },
 "narrator/6939bf8357c7e661290aa7d508dd07043f9114eb.mp3": {
@@ -11535,18 +11109,6 @@
 },
 "narrator/c35f1e8d1d1656a2a9ccb05859dfe991107c59f3.mp3": {
 "text": "Escucha la frase. Toca las palabras en orden.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/c98eaa08af27467710d27e583a3ab204a4e59124.mp3": {
-"text": "Ladrillos de Palabras: Problemas y soluciones",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/d872ddb8b4c8f210d91384de510467b4d9e6b989.mp3": {
-"text": "Empuja la Palabra: El Valle de la Humillación",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -11623,12 +11185,6 @@
 "score": 1.0,
 "tries": 3
 },
-"narrator/9f4bab9eca3d7fcae3b3d2cb83a51dfbb24c1522.mp3": {
-"text": "Invasores de Palabras: Los números y el tiempo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/bfa7dd73c4397d3ddc5704eeb23648bfe6644568.mp3": {
 "text": "Ahora puedes comprar armadura con tus monedas.",
 "status": "f5",
@@ -11695,18 +11251,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/033797f6d0d97ef05c1112dc3d90e480744f9980.mp3": {
-"text": "La Serpiente Hambrienta: Sabiduría y proverbios",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/1dd9e2f305a20fa73e6b971211c0f731fa2ccb7e.mp3": {
-"text": "Ladrillos de Palabras: Expresiones de uso común",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/1f3140acb692c54112e1bf26a21843554f7f0224.mp3": {
 "text": "Arrastra cada cosa a su cesta, o toca la cesta.",
 "status": "f5",
@@ -11715,12 +11259,6 @@
 },
 "narrator/2fba8762651818511446be878681952e03dc7452.mp3": {
 "text": "los juncos. Los juncos se mueven con el viento.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/34606a2643b22e187906a081c987550192f6f6be.mp3": {
-"text": "Las Piedras del Pantano: Problemas y soluciones",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -11769,12 +11307,6 @@
 },
 "narrator/b5dc3cbec77bb6b4c169afdc087309c16ad22735.mp3": {
 "text": "Hizo telas, y vendió; y dió cintas al mercader.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/c2f7ead05b242ec5a5eb9c11e518ff064d9814a8.mp3": {
-"text": "Conecta y Aprende: La llamada de los discípulos",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -11865,12 +11397,6 @@
 },
 "narrator/5a5d6e33ee7886381df10be59a9dd2c15e0f81f5.mp3": {
 "text": "¡Un cofre del tesoro! Escudo de la Fe, de acero.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/5cd1849f83c4eb5423517b0ca1048a38a0103121.mp3": {
-"text": "La Serpiente Hambrienta: El Pantano del Desánimo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -12177,12 +11703,6 @@
 },
 "narrator/82b3ac768f3cbeaf72cfb4784ac06d71847b96a6.mp3": {
 "text": "Casi. Practica un poco más y vuelve a intentarlo.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/82b72f135b4b2f36692867173de9dd2d95bf1fef.mp3": {
-"text": "Las Piedras del Pantano: Expresiones de uso común",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -12920,12 +12440,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/d3ccd8d089f0bcb99b21f8c0751aaf9ee7c209fc.mp3": {
-"text": "Deletrea la Palabra: El tiempo y cómo son las cosas",
-"status": "f5",
-"score": 0.99,
-"tries": 1
-},
 "narrator/da5578bca5b4354123eb2f1142b4dcfd71aeb41b.mp3": {
 "text": "¡El camino está abierto! Sigue adelante, peregrino.",
 "status": "f5",
@@ -13228,18 +12742,6 @@
 },
 "narrator/5d997c759ae9ad1a5b8c6d6fb8c3d88dafdefb5e.mp3": {
 "text": "¡Un cofre del tesoro! Espada del Espíritu, de acero.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/664a594928b11dec9922d0a19152d67432d622ea.mp3": {
-"text": "Aventura del Peregrino: La llamada de los discípulos",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/8ede94bf3a451a3782fb1163b3741d72f4ad44a6.mp3": {
-"text": "Invasores de Palabras: La rutina del día y el cuerpo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -13832,12 +13334,6 @@
 "score": 0.99,
 "tries": 1
 },
-"narrator/55ec1c34d38a103e167cc64cba15d4c4364dcab2.mp3": {
-"text": "Deletrea la Palabra: La familia y los amigos en detalle",
-"status": "f5",
-"score": 0.99,
-"tries": 1
-},
 "narrator/56f0a1a63aaad96f7197bd663ad5d4b9fd4f35b0.mp3": {
 "text": "¡Un cofre del tesoro! Cinturón de la Verdad, de hierro.",
 "status": "f5",
@@ -14095,13 +13591,6 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
-},
-"narrator/6a3c989a9117d8469c24834682410a9060063265.mp3": {
-"text": "Comecocos de Palabras: La familia y los amigos en detalle",
-"status": "f5",
-"score": 0.5,
-"heard": " Come cocos de palabras, la familia y los amigos en detalle.  [missing: komekokos]",
-"note": "accepted: Whisper spelling variant only"
 },
 "narrator/b0621e952c7df9d124cfb0bfec2f7851e4ae2d75.mp3": {
 "text": "Ayuda. Cuidado con el pantano. Pisa las piedras en orden.",
@@ -15238,12 +14727,6 @@
 "score": 0.94,
 "tries": 1
 },
-"narrator/1aab4da335de3fa54744bfef89f6f2c17d65cdd7.mp3": {
-"text": "Rayo Violeta: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/91dc222354be9c722f47e2917362ca07b0c9bc91.mp3": {
 "text": "Lluvia de Meteoros",
 "status": "f5",
@@ -15262,20 +14745,8 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/29aab2f4c3a270039ed04fa996dd73f1e2c5c2ab.mp3": {
-"text": "Nave con Módulo: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/fb79cd8bab436d64265fe706ea895fe9b87dbf6d.mp3": {
 "text": "Escuadrón de Palabras",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/30e7042e6142d2c937d93295105095e1d1798cfa.mp3": {
-"text": "Enjambre de Neón: todo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -15284,12 +14755,6 @@
 "text": "Las Campanas Voladoras",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/433341af55e58e0a491f38af42eea2fff1e04722.mp3": {
-"text": "Cápsulas de Poder: todo",
-"status": "f5",
-"score": 0.95,
 "tries": 1
 },
 "narrator/b777d0aeae1064125376be872712ef6cfa6593ee.mp3": {
@@ -15305,63 +14770,8 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/99d6c6483ae9f77533c82a815f4bffcc5ab663be.mp3": {
-"text": "Lluvia de Meteoros: todo",
-"status": "f5",
-"score": 0.98,
-"tries": 1
-},
-"narrator/a4db3164840028473370e6c7d766f4b7f83c85df.mp3": {
-"text": "Defensor del Valle: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/ef7a33a31d8266f1c57fa60474c0d567f25b8c6f.mp3": {
-"text": "El Túnel de Palabras: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/b1db8e0c7f29f44ae8ca9c0b4353488fb386906a.mp3": {
-"text": "Escuadrón de Palabras: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/19c5d5ef7cae9681d0cae12d95b1b0cac832bc3d.mp3": {
-"text": "Las Campanas Voladoras: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/76f48d071a8e4bbaffce2a8499524d759ef4f1de.mp3": {
 "text": "Defensor del Valle: la comida",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/f41f04094e5147320685b44a980e73802ac3619f.mp3": {
-"text": "El Ciempiés de Palabras: todo",
-"status": "f5",
-"score": 0.5,
-"heard": " el cien pies de palabras todo.  [missing: siempies]",
-"note": "accepted: Whisper spelling variant only"
-},
-"narrator/58348cc69578400e46230110ae86f2405c1560db.mp3": {
-"text": "Escuadrón de Palabras: la casa",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/8e156d57dd836d7aec6ae946e4be26390a41d9fe.mp3": {
-"text": "Escuadrilla del Pacífico: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/c088c284028c6b7c316838c263cca369bd0ff9c2.mp3": {
-"text": "Enjambre de Neón: El pretérito",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -15396,12 +14806,6 @@
 "score": 0.97,
 "tries": 1
 },
-"narrator/659b1d63ef8a8e1565efe38462294aa2260d0bc9.mp3": {
-"text": "Enjambre de Neón: Acciones y órdenes",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/e179335517cd21e3d2ce819ea9fcfd09c827031c.mp3": {
 "text": "Nave con Módulo: Argumentos y debate",
 "status": "f5",
@@ -15432,12 +14836,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/9e6a139380b061b23199496d656b95df0202a3f9.mp3": {
-"text": "Lluvia de Meteoros: La casa de Obed-Edom",
-"status": "f5",
-"score": 0.97,
-"tries": 1
-},
 "narrator/d472434b9eae55e90092adbb924bb0dc8fe8b75a.mp3": {
 "text": "El Túnel de Palabras: Precisión y estilo",
 "status": "f5",
@@ -15446,12 +14844,6 @@
 },
 "narrator/79fe7bb5610f58d9d387f855f3b389cdb91d5dff.mp3": {
 "text": "Defensor del Valle: Emociones y relaciones",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/f85727e39970142652dd42e05c13e25000ce9ba0.mp3": {
-"text": "Lluvia de Meteoros: El Castillo de la Duda",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -15480,20 +14872,8 @@
 "score": 0.96,
 "tries": 1
 },
-"narrator/e20205e2d3cf33d94af591699e25f3ff732f34b7.mp3": {
-"text": "Lluvia de Meteoros: El Pantano del Desánimo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/d20d88e998771564df673275703d73cadf257dc9.mp3": {
 "text": "El Túnel de Palabras: La Feria de la Vanidad",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/d494df2d7918cd420a3a25042454d766d83bea3d.mp3": {
-"text": "Enjambre de Neón: El Valle de la Humillación",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -15504,20 +14884,8 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/21ca5e32744ea1e279946cf17f81cb421d46645d.mp3": {
-"text": "Escuadrón de Palabras: La Casa del Intérprete",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/983047ef09cbcf903143944107367e6292b33c7a.mp3": {
 "text": "Escuadrilla del Pacífico: La ropa y las compras",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/f3c6539e9545d17083a19e6ebcab2d4eace88a68.mp3": {
-"text": "Escuadrón de Palabras: ¡Hola! — Primeros saludos",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -41124,12 +40492,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/6f622e822aa339dfe26515f437f0176c99b8faac.mp3": {
-"text": "Comando Palabra: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/7b4c427ee4e0d8b7f1d1c9e2346437130db56943.mp3": {
 "text": "¿Es usted el profeta?",
 "status": "f5",
@@ -41150,12 +40512,6 @@
 },
 "narrator/a31b05cf00b9752b48d4620695765a329ad51525.mp3": {
 "text": "La herida se infectó.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/b1969d5b9feae29c58f438727fd1ddacb5764cf4.mp3": {
-"text": "Simón Dice: la comida",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -41266,12 +40622,6 @@
 "text": "Ella le dio un masaje.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/4b3863e55242cd769713c3b28e0afbc7cd0df37f.mp3": {
-"text": "Gemas Rompedoras: todo",
-"status": "f5",
-"score": 0.98,
 "tries": 1
 },
 "narrator/4b9b2c525d755b0d2b97703b12bbe31a4c08d59a.mp3": {
@@ -41406,12 +40756,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/f41fc9598531eceafd984e188f4eb5a46fc75219.mp3": {
-"text": "Vigas y Barriles: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/ff89a6c9383d19d1a48c0afaa94f9e64ef1994c9.mp3": {
 "text": "¿Eso es un murciélago?",
 "status": "f5",
@@ -41460,12 +40804,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/1af3672a8c49de231ca97b25a1577f4bac75ca7a.mp3": {
-"text": "Pastillas y Virus: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/1f68780d06f43153ded11d1296d3170f09720baa.mp3": {
 "text": "Yo he bebido del grifo.",
 "status": "f5",
@@ -41510,12 +40848,6 @@
 },
 "narrator/51e129d7dbddfd66247255e4671003ec18ca6ab0.mp3": {
 "text": "Es la voz de una vieja.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/52eb2ba6a8083f388ce3e80ecd5bbeff318a724f.mp3": {
-"text": "Columnas de Gemas: todo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -42277,12 +41609,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/7ba8d958efb521c4b001f2e3657cafba23b72c2b.mp3": {
-"text": "Tuberías y Tortugas: todo",
-"status": "f5",
-"score": 0.98,
-"tries": 1
-},
 "narrator/7bd63be540a7736ae802df9a8a902cea741f9c90.mp3": {
 "text": "Esto es para uso interno.",
 "status": "f5",
@@ -42495,12 +41821,6 @@
 },
 "narrator/e1467e6b7233106beb687e7bcf4a6d04dad93849.mp3": {
 "text": "Así es como él me sonrió.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/e28e8b447133e4e9a0890bb91411688778dede58.mp3": {
-"text": "Bloques de Palabras: todo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -42775,12 +42095,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/5719b7ec137383e983ec92e2702840b8c04e5ed8.mp3": {
-"text": "Arma la Frase: los colores",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/58c623f406d214c8d48c79c558093fb0e18c8bf9.mp3": {
 "text": "Juro que es la última vez.",
 "status": "f5",
@@ -42853,12 +42167,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/8a82c4737a3608cc4dd6f3d94a29796cf91ae006.mp3": {
-"text": "Vuelo del Ángel: la comida",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/8db7b4120e338277dc5add29b8c2012f3abf43a8.mp3": {
 "text": "No necesito tu protección.",
 "status": "f5",
@@ -42891,12 +42199,6 @@
 },
 "narrator/97f2b412514947709027f11d8ea5bfe7da208862.mp3": {
 "text": "Creo que voy a desmayarme.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/995ab74ba4278a0b49f19fb199ec3c6702648c3c.mp3": {
-"text": "Burbujas de Palabras: todo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -43945,12 +43247,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/0e329ad2388d8a463faf8650c81f3de21e780872.mp3": {
-"text": "Tuberías y Tortugas: la casa",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/13c1a84951e6b2e38c3fa384a015b808a594e684.mp3": {
 "text": "La harina se hace con trigo.",
 "status": "f5",
@@ -44887,12 +44183,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/279629a40269d97ed1d601ff574559514ba0e5ff.mp3": {
-"text": "Arma la Frase: Vocabulario B1",
-"status": "f5",
-"score": 0.97,
-"tries": 1
-},
 "narrator/27afa36b18f926cddbf183179544228b010d3d70.mp3": {
 "text": "Deja la comida sobre la mesa.",
 "status": "f5",
@@ -45249,12 +44539,6 @@
 },
 "narrator/951e318b310ce27382cd1a73c76a24030588f7cc.mp3": {
 "text": "¿Los marcianos hablan inglés?",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/963693e564934ef85d2570f0a384a272776aa497.mp3": {
-"text": "¡Cruza la Calle!: los colores",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -45907,12 +45191,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/60cc79908156a39fc0ba7f2fff50c85459918158.mp3": {
-"text": "Vigas y Barriles: los animales",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/615df24af6cc95f64c98aa942c159055a027cfc9.mp3": {
 "text": "Es una buena vista desde aquí.",
 "status": "f5",
@@ -46329,12 +45607,6 @@
 },
 "narrator/d202ad07f7ac2d20e1a7b1a51828ff8b53400a19.mp3": {
 "text": "Me parece que él está enojado.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/d2b1bcfbd5bc7ef32705421cbe55ffc3cbcdd94e.mp3": {
-"text": "Simón Dice: La Puerta Estrecha",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -47191,12 +46463,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/8f1a1dda95eccd0ccc82f3aede6a38b5cb4ecadc.mp3": {
-"text": "La Gran Carrera: Vocabulario A1",
-"status": "f5",
-"score": 0.98,
-"tries": 1
-},
 "narrator/912ad86efedf322b330fa0aad87b336c2550fe64.mp3": {
 "text": "Hay una ventana a tu izquierda.",
 "status": "f5",
@@ -47437,12 +46703,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/d2fb03aad3d40b3c52c01b8dc57e855e90650489.mp3": {
-"text": "Comando Palabra: Vocabulario B2",
-"status": "f5",
-"score": 0.97,
-"tries": 1
-},
 "narrator/d3faf95902849b055f121c85ebe3cb1aba463593.mp3": {
 "text": "Se habrá roto en el transporte.",
 "status": "f5",
@@ -47679,12 +46939,6 @@
 },
 "narrator/0a8e478933e96f80ecb628f4eb15952e94a42b44.mp3": {
 "text": "Nuestro ejército atacó el reino.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/0b07019ff139094ac661996fc932d71774ce3420.mp3": {
-"text": "Vigas y Barriles: Vocabulario A1",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -48355,13 +47609,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/b13eb2443f104e92781ca64fd0cad702aabcf71d.mp3": {
-"text": "El Ciempiés de Palabras: la casa",
-"status": "f5",
-"score": 0.5,
-"heard": " el cien pies de palabras, la casa.  [missing: siempies]",
-"note": "accepted: Whisper spelling variant only"
-},
 "narrator/b18f5fba94d6cd888b6bbab7fa988bf126a14d47.mp3": {
 "text": "A ella le gusta escuchar música.",
 "status": "f5",
@@ -48394,12 +47641,6 @@
 },
 "narrator/ba04155322c88714372618dbe607863d892cd323.mp3": {
 "text": "Aquí hace mucho frío en febrero.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/baae49f3bf54a23acbd0b020efd7870416a39e2c.mp3": {
-"text": "Ladrillos de Palabras: la comida",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -49598,12 +48839,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/150adf0d99a08ea3e7fdc4b19af6a29ccfcf70e9.mp3": {
-"text": "El Laberinto: La casa de Obed-Edom",
-"status": "f5",
-"score": 0.98,
-"tries": 1
-},
 "narrator/15c1c4b0e411ff223da0ea0e834c01509c06d2ab.mp3": {
 "text": "Derramé mi café sobre la alfombra.",
 "status": "f5",
@@ -49704,12 +48939,6 @@
 "text": "Ese era uno de nuestros problemas.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/30828018c97d66abeaa465fa48f32e397af33ddf.mp3": {
-"text": "El Ahorcado Amable: Vocabulario B1",
-"status": "f5",
-"score": 0.96,
 "tries": 1
 },
 "narrator/31ec9f4642a294e439965970bbe3561c8fc1b228.mp3": {
@@ -49848,12 +49077,6 @@
 "text": "Tienes que respetar a tus mayores.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/4915e59cb94e8f4bb37eaa1373c7241879c577a8.mp3": {
-"text": "Rayo Violeta: La Colina Dificultad",
-"status": "f5",
-"score": 0.96,
 "tries": 1
 },
 "narrator/4ad3e87373cdf778d9a8ad10f47ddabfbed5afce.mp3": {
@@ -50264,12 +49487,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/d2e6f4083de1df0c18bb8e925b83a872aa6ad641.mp3": {
-"text": "El Laberinto: El viaje y el camino",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/d4a35f08ed71d34b75ac702fbd61f2ca6e26478c.mp3": {
 "text": "Atraparon al zorro con una trampa.",
 "status": "f5",
@@ -50496,12 +49713,6 @@
 "text": "Lleva una camisa blanca de algodón.",
 "status": "f5",
 "score": 0.99,
-"tries": 1
-},
-"narrator/1422a55a8e0b6ee5a469b637ab295b93ff0df8d2.mp3": {
-"text": "Deletrea la Palabra: Vocabulario A2",
-"status": "f5",
-"score": 1.0,
 "tries": 1
 },
 "narrator/143ddc61fdfdfc94c816fa28267563d0e0ff0525.mp3": {
@@ -51116,12 +50327,6 @@
 "score": 1.0,
 "tries": 2
 },
-"narrator/c631214c4bfed31d7493f6d3171554fbe37c0715.mp3": {
-"text": "Parejas de la Memoria: El pretérito",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/cb96bab8d7fb911078e409d903e5825cdb6fdd55.mp3": {
 "text": "Se desconoce la causa del incendio.",
 "status": "f5",
@@ -51160,12 +50365,6 @@
 },
 "narrator/db5a4e48d488c4b8a7362fb8180c5decec0ac45d.mp3": {
 "text": "Ella le dijo que siguiera tratando.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/dcd2f08e76bd92cd132d9a53d3044f784773b914.mp3": {
-"text": "Invasores de Palabras: El pretérito",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -51321,12 +50520,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/11680b9e2020921cb5bb1a06e3ab95d7dae77446.mp3": {
-"text": "Vuelo del Ángel: Argumentos y debate",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/12b02c7987bbb2d6a12fb9cb1fbdbd8e29a53207.mp3": {
 "text": "Ellos compraron una casa con pileta.",
 "status": "f5",
@@ -51377,12 +50570,6 @@
 },
 "narrator/1f213733e65f3068b916e6f1114764c405517063.mp3": {
 "text": "La mesera me saludó con una sonrisa.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/2a4a4ab06d5320d71fbba20c85ded662c9eb1286.mp3": {
-"text": "Columnas de Gemas: El camino a Belén",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -51579,12 +50766,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/623ab6ac5fe9f2a74eea2f8f4892634bbeadedce.mp3": {
-"text": "El Túnel de Palabras: Vocabulario A1",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/62525805d1122fbcee1e8efe459f725163c6177f.mp3": {
 "text": "Algo así podría arruinar tu carrera.",
 "status": "f5",
@@ -51693,12 +50874,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/8ba1aeb9a9b04d27ce1a96ef88bef42f5954a907.mp3": {
-"text": "Defensor del Valle: Ideas abstractas",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/8e63cddb85d1e5205041689bb9d93f0d022b237e.mp3": {
 "text": "Desde ese cerro hay muy buena vista.",
 "status": "f5",
@@ -51715,12 +50890,6 @@
 "text": "La huerta tiene una cerca de madera.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/93139e06e188afc0f656c8f24c877b51345c4cca.mp3": {
-"text": "Burbujas de Palabras: Vocabulario B1",
-"status": "f5",
-"score": 0.97,
 "tries": 1
 },
 "narrator/9316c0e5d10153d36731729781c6592ff71dcf35.mp3": {
@@ -51841,12 +51010,6 @@
 "text": "Tu sugerencia no tiene uso práctico.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/b96ed6c01fe1b4d7f8722ca77c2a2e22872d42bd.mp3": {
-"text": "El Ahorcado Amable: Ideas abstractas",
-"status": "f5",
-"score": 0.96,
 "tries": 1
 },
 "narrator/b98b9415b69499110b5610ba022cfd1218fc8a9a.mp3": {
@@ -52023,12 +51186,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/0c6acda06ad1d8f8467807fda4cb46ff7507c76f.mp3": {
-"text": "Arma la Frase: La Feria de la Vanidad",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/0c9c1b14f6bfdd0df0e485646e410bc6f68acb1f.mp3": {
 "text": "Mi hermana me plancha los pantalones.",
 "status": "f5",
@@ -52043,12 +51200,6 @@
 },
 "narrator/0ed7b35db7dc743334943584501d2d5f0d0f98b0.mp3": {
 "text": "Aquí arreglamos todo tipo de relojes.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/110b8cec69269f7eb677cdd4c8dbeecfb65df66d.mp3": {
-"text": "Escuadrilla del Pacífico: los lugares",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -52131,12 +51282,6 @@
 "score": 0.97,
 "tries": 1
 },
-"narrator/23ebbe4cc86864865c9847dd1dd4892121951a63.mp3": {
-"text": "Nave con Módulo: Opiniones y acuerdos",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/2e8753ca217da065e0f20ac1112152c45cb6c4bf.mp3": {
 "text": "Estoy vendiendo mi coche con pérdida.",
 "status": "f5",
@@ -52215,12 +51360,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/4a1cd6ad251eb23784f93b089ec6a8df5b47e12d.mp3": {
-"text": "Gemas Rompedoras: Argumentos y debate",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/515b2bbbcfd66d85617b4f63f2629eb356c69a0d.mp3": {
 "text": "Yo trabajo en una agencia de turismo.",
 "status": "f5",
@@ -52283,12 +51422,6 @@
 },
 "narrator/62e97882ea0692bf3d2ce6cc1b73b67e95dd9945.mp3": {
 "text": "Quiero un abrigo ligero de primavera.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/63da9c2154d388b9ed12fb0093ecb620ac4a0974.mp3": {
-"text": "Rayo Violeta: Los números y el tiempo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -52779,12 +51912,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/ed9936fe1210e419da86a9888cd34bbe7a0d81c8.mp3": {
-"text": "Sube la Colina: El mercado del pueblo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/f1a5c6c205794236d03c2794ed55b554d51ce896.mp3": {
 "text": "El helicóptero está volando muy bajo.",
 "status": "f5",
@@ -52881,12 +52008,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/1278ec283d27d0d87a68d94043dc5772813c361a.mp3": {
-"text": "Empuja la Palabra: La comida y la mesa",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/142f0f62f6903d554296aac3c0dcf8273addff91.mp3": {
 "text": "La trompeta es un instrumento musical.",
 "status": "f5",
@@ -52949,18 +52070,6 @@
 },
 "narrator/31ce0319ef30a928c9e5235910c88ed014efc672.mp3": {
 "text": "Los estudiantes están en recreo ahora.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/3642174962b3cca3403637ff63745c78ff9d0ba0.mp3": {
-"text": "Nave con Módulo: La ciudad y el camino",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/37532ffb8591d3eb4ba3ff0fc9801e7d96ee5378.mp3": {
-"text": "Pastillas y Virus: Sociedad y justicia",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -53139,12 +52248,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/8d0c7de13c9b3bb3b0178bfd580fcf9314d89c50.mp3": {
-"text": "Simón Dice: Lengua literaria y bíblica",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/8df9a06d12938a1afcae626086a531c9d6479047.mp3": {
 "text": "Solía echarme una siesta los domingos.",
 "status": "f5",
@@ -53319,12 +52422,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/d17ea9cbdb30eac98c1b141b2bdb57551e5ab795.mp3": {
-"text": "Burbujas de Palabras: Ideas abstractas",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/d1d988576fefc90abf70a702039b5149314af958.mp3": {
 "text": "La causa del accidente es desconocida.",
 "status": "f5",
@@ -53395,12 +52492,6 @@
 "text": "Compré aquella bufanda que vimos ayer.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/e98ce2ff6ffbd075041c2d0aee17dbaf9d72c59f.mp3": {
-"text": "Cápsulas de Poder: Argumentos y debate",
-"status": "f5",
-"score": 0.99,
 "tries": 1
 },
 "narrator/ea103e93cf11a3f586d63858239c4344c800e3a5.mp3": {
@@ -53535,12 +52626,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/2600a01d6c081eaa6ce2e156ab5087ed28fd1723.mp3": {
-"text": "Pastillas y Virus: Opiniones y acuerdos",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/2b2888196bacea2592251a98e78f53ab6f089724.mp3": {
 "text": "¿Quieres decir que yo no tengo cerebro?",
 "status": "f5",
@@ -53661,12 +52746,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/798d3094e2483520a53ddcad85796eced5852ba8.mp3": {
-"text": "¡Cruza la Calle!: La ciudad y el camino",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/7a107ef998bad97317792723f3b85a42de369597.mp3": {
 "text": "Deberías mantener el parabrisas limpio.",
 "status": "f5",
@@ -53729,18 +52808,6 @@
 },
 "narrator/908b61b4e7bea633986b91d49b7d91ace0ddfa5f.mp3": {
 "text": "Me gusta el ritmo lento de esa canción.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/91d5045d80ac8ffd667f77b6d8ac342a89697a8b.mp3": {
-"text": "Defensor del Valle: La comida y la mesa",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/9475c8c29a899a02a0fc214100a9aa41bd4bd605.mp3": {
-"text": "Columnas de Gemas: La salud y el cuerpo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -53853,12 +52920,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/bef929460da77a7bdd50d5364fcb3c1ba0f09571.mp3": {
-"text": "Comando Palabra: El Castillo de la Duda",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/bfbac3681482811e6c91e1d2ecbdf1188210eebb.mp3": {
 "text": "Este es el templo que solíamos visitar.",
 "status": "f5",
@@ -53943,20 +53004,8 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/f48c51a336b1ec7aeb68af5b61747d514f12e9bd.mp3": {
-"text": "El Laberinto: Trabajo y responsabilidad",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/fc69c6857d9a77a68a5985f2909c388c27ae25da.mp3": {
 "text": "Déjame terminar de comerme mi sándwich.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/fcba5b9f0026b6b4e8916eb3b7ff4c4f264825aa.mp3": {
-"text": "Tuberías y Tortugas: Precisión y estilo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -53991,12 +53040,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/0a774913733ebfca8a0401e1fe702ec3faca8232.mp3": {
-"text": "Conecta y Aprende: La ropa y las compras",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/1699290515c0733710da613b19bcf6668411d643.mp3": {
 "text": "¿Cuál es tu mayor fuente de inspiración?",
 "status": "f5",
@@ -54011,12 +53054,6 @@
 },
 "narrator/1d261a3ceb4bdaaae30df9f6a5039cf4c88ece31.mp3": {
 "text": "La escuela debería eliminar el uniforme.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/241c0d911fa12038cbe89d23fef5908c0288f3b1.mp3": {
-"text": "Empuja la Palabra: El mercado del pueblo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -54047,12 +53084,6 @@
 },
 "narrator/2f477217c292b4aaa161f08010c95eec8061b8d0.mp3": {
 "text": "Al teléfono, sus voces suenan parecidas.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/33c756bd581c2cbd625595a16718f572235373ba.mp3": {
-"text": "Comando Palabra: El Pantano del Desánimo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -54101,12 +53132,6 @@
 },
 "narrator/5cfae583f51ff9112141227e105d495f056764a0.mp3": {
 "text": "No puedo soportar más su comportamiento.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/69089de95570cc2f5e5649893efa76f360ea1bfa.mp3": {
-"text": "Gemas Rompedoras: El tiempo y los planes",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -54255,22 +53280,10 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/a919232449d00dab18bd3d413446f6f97d17a5a2.mp3": {
-"text": "¡Cruza la Calle!: La Feria de la Vanidad",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/b7cdef5a2a1929996532f28e785dd3b6d7f9fb18.mp3": {
 "text": "Estos consejos podrían salvarte la vida.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/b7fb8996df61839cc65ad976ea9fb9edd38c5132.mp3": {
-"text": "La Honda de David: La ropa y las compras",
-"status": "f5",
-"score": 0.97,
 "tries": 1
 },
 "narrator/b9ec0415b479eb2789f2ed161d8bf0c9d4ae348c.mp3": {
@@ -54375,12 +53388,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/ed41b7beed5c2ae1fa1ff569b7dedc7835ded6ce.mp3": {
-"text": "Vigas y Barriles: Emociones y relaciones",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/edbdde6598fd79d343c7c9d9981684e56bc6db7e.mp3": {
 "text": "Ella parecía estar sufriendo un infarto.",
 "status": "f5",
@@ -54415,12 +53422,6 @@
 "text": "Hay un manantial en el centro del pueblo.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/205e0c2d8c61e2cc7e21f9f0135987d31ea0aebe.mp3": {
-"text": "La Honda de David: Problemas y soluciones",
-"status": "f5",
-"score": 0.97,
 "tries": 1
 },
 "narrator/2550762e5468d42032012d187f1f90a22693298e.mp3": {
@@ -54479,12 +53480,6 @@
 },
 "narrator/46b623961794f8e8de5abfa366d1a8e789314fb3.mp3": {
 "text": "Están celebrando su aniversario de bodas.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/4783d03c91de7677e325abfab60a9b00573419a0.mp3": {
-"text": "Invasores de Palabras: Acciones y órdenes",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -54585,12 +53580,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/84e2622558a92fafdea0924374d831fb72195cd4.mp3": {
-"text": "Conecta y Aprende: Problemas y soluciones",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/867da3a05e0c24cbaba6b5364ce77ced91edabf6.mp3": {
 "text": "Estoy buscando a alguien para enamorarme.",
 "status": "f5",
@@ -54599,24 +53588,6 @@
 },
 "narrator/86f993f5d7a083ccb557442304576d10fbe2d99d.mp3": {
 "text": "No tienes permiso para tomar fotografías.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/8f6cbea360566173fc45fa79f913fa9a690bedcb.mp3": {
-"text": "Cápsulas de Poder: El tiempo y los planes",
-"status": "f5",
-"score": 0.99,
-"tries": 1
-},
-"narrator/90c1197bc671be0d19a61dabbb9d3193f51f7179.mp3": {
-"text": "Deletrea la Palabra: Matices y conectores",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/931e5d9edadf54d1a73320f81da2795816ff71e7.mp3": {
-"text": "Parejas de la Memoria: Fe y vida interior",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -54631,18 +53602,6 @@
 "text": "La caja contiene algo de joyería antigua.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/9e0b222abfed354251bd6e3b7a438028a92f82c1.mp3": {
-"text": "Ladrillos de Palabras: La Puerta Estrecha",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/9e6c1b3caaafc43891f676a40aa8e59cd7d7ce68.mp3": {
-"text": "Corre por el Carril: La casa de Obed-Edom",
-"status": "f5",
-"score": 0.99,
 "tries": 1
 },
 "narrator/9fa7ff093d7597854b447afdbe84e802fdddd632.mp3": {
@@ -54665,12 +53624,6 @@
 },
 "narrator/aa31173e74556a6c3dc45604f3a1857a7e12f43a.mp3": {
 "text": "¿Somos capaces de prevenir la enfermedad?",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/ab83bd83fb51fcdfdeda5b0f6d6399659f8450c2.mp3": {
-"text": "Corre por el Carril: El viaje y el camino",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -54707,12 +53660,6 @@
 },
 "narrator/c25ea00deb93320391fe306f00edacf78bfdc177.mp3": {
 "text": "Debo averiguar exactamente que salió mal.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/cb2a9db0aa061cf62701a3d81d32a3094225ed24.mp3": {
-"text": "Las Campanas Voladoras: El camino a Belén",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -54755,12 +53702,6 @@
 },
 "narrator/e7139b50974043b1c38bb1812b4ff6e830c0a0e3.mp3": {
 "text": "Busquemos otro sitio donde esconder esto.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/eb2dcce1859e64046d777ca5d0a4a11bd380d492.mp3": {
-"text": "Sube la Colina: ¡Hola! — Primeros saludos",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -54897,12 +53838,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/83f1049b4755bce1b5334a880551fe1be0d08da5.mp3": {
-"text": "Bloques de Palabras: La ropa y las compras",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/840daecfc940d0027bd071d0f5f311f22d8ecc26.mp3": {
 "text": "Escocia es famosa por sus tejidos de lana.",
 "status": "f5",
@@ -54949,12 +53884,6 @@
 "text": "Ellos se van de camping todos los veranos.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/b3e17248ea7ba4ad7ad52298a58358da9bc4c225.mp3": {
-"text": "Comecocos de Palabras: Sociedad y justicia",
-"status": "f5",
-"score": 0.99,
 "tries": 1
 },
 "narrator/bc3a7553a70e39da0e8f992a00b95289a8b72e3b.mp3": {
@@ -55071,12 +54000,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/1229416f6d3eff3f246c92d27b07c482f1491a33.mp3": {
-"text": "La Serpiente Hambrienta: El Palacio Hermoso",
-"status": "f5",
-"score": 0.97,
-"tries": 1
-},
 "narrator/12b02eaf680cbf546aa88388a0c7d3e81d637e1a.mp3": {
 "text": "Tiene muy pocos conocimientos de geografía.",
 "status": "f5",
@@ -55131,24 +54054,11 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/387ce960967382b7a820f4ee8b2d349f9c123dd5.mp3": {
-"text": "Tuberías y Tortugas: La Casa del Intérprete",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/3927bbf60b0bf3dc928b289fabc3da6fc3b7e41f.mp3": {
 "text": "El reportero se negó a revelar sus fuentes.",
 "status": "f5",
 "score": 1.0,
 "tries": 1
-},
-"narrator/3f7eed4d87caf8a717d659676c2f2c5a3116755e.mp3": {
-"text": "El Ciempiés de Palabras: Fe y vida interior",
-"status": "f5",
-"score": 0.5,
-"heard": " El cien pies de palabras. Fe y vida interior.  [missing: siempies]",
-"note": "accepted: Whisper spelling variant only"
 },
 "narrator/404311cfd8d1b924bd3f74fd4c40f5751f8cc64d.mp3": {
 "text": "¿Podrías describirle al jurado qué ocurrió?",
@@ -55174,12 +54084,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/5a6a491889a8c46f8b595c760d4266ffde6fea2b.mp3": {
-"text": "Vuelo del Ángel: Lengua literaria y bíblica",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/628b91102b499ed871d62bbfe54760ffb352632e.mp3": {
 "text": "Eres la última esperanza para la humanidad.",
 "status": "f5",
@@ -55192,24 +54096,11 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/684536ca8ad694361c2875370fb0511eb65591c3.mp3": {
-"text": "Rayo Violeta: La rutina del día y el cuerpo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/6b06b01383ada8d77eaa7b4aee91e3e214c2d8da.mp3": {
 "text": "Nuestros esfuerzos pronto darán sus frutos.",
 "status": "f5",
 "score": 1.0,
 "tries": 1
-},
-"narrator/6b6fd5ac9289b64f568ee0a3787053f5f984e5b1.mp3": {
-"text": "El Ciempiés de Palabras: Precisión y estilo",
-"status": "f5",
-"score": 0.5,
-"heard": " el 100 pies de palabras, precisión y estilo.  [missing: siempies]",
-"note": "accepted: Whisper spelling variant only"
 },
 "narrator/70f07d1b008a15cb7f6bc6c9f3b4b53daa3fd85f.mp3": {
 "text": "Sería mejor que te pusieras un impermeable.",
@@ -55221,12 +54112,6 @@
 "text": "Todos parecen sorprendidos y algo confusos.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/876934db65fc68bfe2ac80111b29eea91e737046.mp3": {
-"text": "Comecocos de Palabras: Opiniones y acuerdos",
-"status": "f5",
-"score": 0.99,
 "tries": 1
 },
 "narrator/87aaf651addc692d73fcc1c2395d4eedab63d70e.mp3": {
@@ -55289,12 +54174,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/d50b9fd3b6262e82a1c16af4398256de8a3a8fc6.mp3": {
-"text": "Conecta y Aprende: Expresiones de uso común",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/d883116f0604a08faadb00865d3fcdc93f980bac.mp3": {
 "text": "¿Puedes identificar al hombre en esta foto?",
 "status": "f5",
@@ -55313,12 +54192,6 @@
 "score": 0.99,
 "tries": 1
 },
-"narrator/ee31fd70e1cf116f67e07b215578ef964cc70cb7.mp3": {
-"text": "Las Piedras del Pantano: El Palacio Hermoso",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/eecbb612016392444a470bdd81c70556f5bbc0dc.mp3": {
 "text": "¿Quedan buenas localidades para esta noche?",
 "status": "f5",
@@ -55333,18 +54206,6 @@
 },
 "narrator/06c461ab4f1f7a89db5d452bf90a6c055caa681a.mp3": {
 "text": "¿Quién te dijo que escribieras con la zurda?",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/1246537deca9132e35307d659ca595f89651c7bf.mp3": {
-"text": "Escuadrilla del Pacífico: Acciones y órdenes",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/170f5424a970f93b86a18c6e8cf1fc24c90c029d.mp3": {
-"text": "Defensor del Valle: La naturaleza y el mundo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -55367,20 +54228,8 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/2f4301adcf738bdcf9e8e91591f9e92de721e62e.mp3": {
-"text": "El Túnel de Palabras: Emociones y relaciones",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/332ec265da3edb1ebbad297186323d0844a7100a.mp3": {
 "text": "Me pregunto como están hechos los embutidos.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/36398a012a55664984ef4d00e8996548bbaaaed6.mp3": {
-"text": "Las Campanas Voladoras: La salud y el cuerpo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -55401,18 +54250,6 @@
 "text": "Ese arquitecto construye casas muy modernas.",
 "status": "f5",
 "score": 0.97,
-"tries": 1
-},
-"narrator/5184506c78862c5c7f402c265e5d765c6ba8d9e1.mp3": {
-"text": "Columnas de Gemas: La comunidad y la iglesia",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/5a7886b1371a615c67730f27b3a6b3d638cd59f4.mp3": {
-"text": "Bloques de Palabras: Los números y el tiempo",
-"status": "f5",
-"score": 1.0,
 "tries": 1
 },
 "narrator/6fc0ef7bfca8588d87f7c8f132898b4cab32acf5.mp3": {
@@ -55451,20 +54288,8 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/bf20722d1324e262e7d1a26b207886e67653cafb.mp3": {
-"text": "Aventura del Peregrino: Matices y conectores",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/cc5450fe5d90a32eb70325f4f774cc0b76a9631a.mp3": {
 "text": "Ella estaba leyendo un manual de jardinería.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/cc996a85723f4dcf0d676aed6cec127f00859cc0.mp3": {
-"text": "Empuja la Palabra: ¡Hola! — Primeros saludos",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -55481,12 +54306,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/d1b13b90e73ea43ecf4e4483c0cd5224a70f92b8.mp3": {
-"text": "Gemas Rompedoras: Lengua literaria y bíblica",
-"status": "f5",
-"score": 0.98,
-"tries": 1
-},
 "narrator/d4b6576f378ca182e8f4a46c9cadd22627b47ed7.mp3": {
 "text": "El dictador llegó al poder hace quince años.",
 "status": "f5",
@@ -55501,12 +54320,6 @@
 },
 "narrator/dbd5fc67fdc8974623059b0f863c2feec4dcba95.mp3": {
 "text": "Los adolescentes suelen llevar ropa extraña.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/e9d51926ab4b0c3dfae8d751875e7f871cf4cfa4.mp3": {
-"text": "Aventura del Peregrino: La salud y el cuerpo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -55595,12 +54408,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/763c2ce99563c25e1aa73cf25bf9f2ca9d3a1f72.mp3": {
-"text": "Ladrillos de Palabras: Los Montes Deleitables",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/87b900a308db2807eb89b048fb3ba651452e27dd.mp3": {
 "text": "El príncipe y el bufón tenían mucho en común.",
 "status": "f5",
@@ -55637,12 +54444,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/c7697520f93145fdff124a0b1cc59fd5d54da9b1.mp3": {
-"text": "Nave con Módulo: La llamada de los discípulos",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/c8567c25b4539faf08ded6f092ec5581b076dbff.mp3": {
 "text": "Como mi sobrino aún era joven, fue perdonado.",
 "status": "f5",
@@ -55673,12 +54474,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/fd1a1b17bdd528146e82f3b1c079adfe3c1a2bdd.mp3": {
-"text": "Comecocos de Palabras: Sabiduría y proverbios",
-"status": "f5",
-"score": 0.99,
-"tries": 1
-},
 "narrator/fdecf6a0bbdf21d41bb30f18e4cb02771731de6d.mp3": {
 "text": "Este producto afirma que ayuda a perder peso.",
 "status": "f5",
@@ -55705,24 +54500,6 @@
 },
 "narrator/318b3ef9a506806e1f34d67c5d4a56280ae9b489.mp3": {
 "text": "Deberías tachar las palabras que no necesites.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/3249ec58bb61785c956209daa6e5add1a55e7475.mp3": {
-"text": "Deletrea la Palabra: La comunidad y la iglesia",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/32a1cad99ea72c8bf5985bfb5111aca1ccecd535.mp3": {
-"text": "Invasores de Palabras: Sentimientos y carácter",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/40a535551a65c709dc0617d5031fb9ec1b36c91e.mp3": {
-"text": "Burbujas de Palabras: La naturaleza y el mundo",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -55781,12 +54558,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/8fca0285e0078bae061e74ca46884f2954816433.mp3": {
-"text": "Las Campanas Voladoras: Los Montes Deleitables",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/9de4ee75e0297a4119f1aba78f70edbfb959cc5d.mp3": {
 "text": "Estamos a punto de explorar territorio virgen.",
 "status": "f5",
@@ -55841,18 +54612,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/fcb5697a633955285013b8c5a3b1f52cb0ae64ca.mp3": {
-"text": "Parejas de la Memoria: Sentimientos y carácter",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/10bdf97122128ac86fa53bce84dcc7143fbe6f31.mp3": {
-"text": "Pastillas y Virus: La llamada de los discípulos",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/2adcc44765f330834675261a91028206fb738a73.mp3": {
 "text": "Ella será la primera mujer japonesa astronauta.",
 "status": "f5",
@@ -55891,12 +54650,6 @@
 },
 "narrator/925d24a34017a98d440c9206506ffe4338bb7c66.mp3": {
 "text": "Los huéspedes deben de estar por llegar pronto.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/9d3576cb923d7edb8d250187af5b0820516e5e37.mp3": {
-"text": "El Túnel de Palabras: Trabajo y responsabilidad",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -55985,12 +54738,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/128d0865840d5c4920dd3cb9805ea8c89c39d362.mp3": {
-"text": "La Honda de David: La rutina del día y el cuerpo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/2ad975b8d82cbe643003f20b8f8e828767cf1618.mp3": {
 "text": "Científicos lo consideran un invento importante.",
 "status": "f5",
@@ -56059,12 +54806,6 @@
 },
 "narrator/1a073c7cd76fe022902d187104251bb4bb1ee88b.mp3": {
 "text": "Para soltar un tornillo, gíralo hacia la derecha.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/20734352143713a8265c4e0632946da6b7fd1123.mp3": {
-"text": "Aventura del Peregrino: La comunidad y la iglesia",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -56159,12 +54900,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/d3fd9f584d2cc4111a00ecab63cb26a6c29a46fe.mp3": {
-"text": "Bloques de Palabras: La rutina del día y el cuerpo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/e8da5aba917c831ca2e7b873be65d90735f9bf9c.mp3": {
 "text": "Todavía no han encontrado comprador para esa casa.",
 "status": "f5",
@@ -56255,12 +54990,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/de4669c02857711568dea1c2d832b4352442a11d.mp3": {
-"text": "Escuadrilla del Pacífico: El Valle de la Humillación",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/ea8404949afc9bee76ad5deb8a008580bcbca730.mp3": {
 "text": "Escuché que muchas chicas usan bikinis en esa playa.",
 "status": "f5",
@@ -56283,12 +55012,6 @@
 "text": "¿Es ético adelantarle las preguntas de la entrevista?",
 "status": "f5",
 "score": 1.0,
-"tries": 1
-},
-"narrator/ec626094d41a062971bd5971ea69bc3a1a53bc6b.mp3": {
-"text": "Cápsulas de Poder: La familia y los amigos en detalle",
-"status": "f5",
-"score": 0.99,
 "tries": 1
 },
 "narrator/0283fa785a7a421ee8af42e4fe176726737f8308.mp3": {
@@ -56327,12 +55050,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/028932bc2f6008dc6cf3f5c38a43c35242f0297c.mp3": {
-"text": "La Serpiente Hambrienta: El tiempo y cómo son las cosas",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/2bedb86b4dacab4b90ed36099072eda95d34d0d5.mp3": {
 "text": "Los exploradores descubrieron un esqueleto en la cueva.",
 "status": "f5",
@@ -56347,12 +55064,6 @@
 },
 "narrator/4cefb76e48f03e5e535b97b7a8158d1b97fb8a89.mp3": {
 "text": "Cuidado que puede romper los dientes de los engranajes.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/6060a1a1f8e87661d7cb6496bb2855ebcbf58b10.mp3": {
-"text": "Las Piedras del Pantano: El tiempo y cómo son las cosas",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -56437,12 +55148,6 @@
 },
 "narrator/2888e7fa0d8e54a8d0dbd53e98d4ed5d2c6f671f.mp3": {
 "text": "La vacunación ayuda a prevenir las enfermedades infantiles.",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/b9b6871b8042e90cd7e89d38116c62eef78c94bd.mp3": {
-"text": "La Serpiente Hambrienta: La familia y los amigos en detalle",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -58097,206 +56802,14 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/e4f6aed3b24826162a2fcaa2cdf7f6864a565a46.mp3": {
-"text": "Puentes de luz: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/e96d925030a23158ac0ebd956e84918d4cb1191d.mp3": {
 "text": "La manzana que corre",
 "status": "f5",
 "score": 1.0,
 "tries": 1
 },
-"narrator/2af97768f6deb9734691bf59de983fce4c16e662.mp3": {
-"text": "Cumbres de jade: todo",
-"status": "f5",
-"score": 0.93,
-"tries": 2
-},
-"narrator/369f59d5c79f48cfc015b8c2236f59458c651a5b.mp3": {
-"text": "Letras cruzadas: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/510594e645031b048d60a310e9866b1fa7fab3de.mp3": {
-"text": "Justa del cielo: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 4
-},
-"narrator/b67aacf375dbbc32889661aab4bdd01fd717e4e5.mp3": {
-"text": "Campo de pistas: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/a7b4be10bdee91b35cf5fcca6201004f23770b69.mp3": {
-"text": "Clave de colores: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/bf10b18eb94e761c0642a7c33c7388c22e85da66.mp3": {
 "text": "¡Cuidado con la letra!",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/f2eb94dd7c1a874e3a7986cb5d476eeb3ecaad52.mp3": {
-"text": "Alud de palabras: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/37c8b84575eb738ead02c4b7c6ae9318a31f568c.mp3": {
-"text": "Mesa de estrellas: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/3797b9709c2075d54b2adf1f7de2c46114437957.mp3": {
-"text": "Escudo de la ciudad: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/c952e1631667d0b67d0f368a94d4c17280f0e57a.mp3": {
-"text": "Clave de colores: la comida",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/07d20e16ae1a83f6b05e23060581483d236a2af7.mp3": {
-"text": "Letras cruzadas: los colores",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/483764e46731ae714e96d279786814badb0dd70d.mp3": {
-"text": "Galería de chispas: los lugares",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/847b0ae569924dba952d6f06fe7863f6a2e8a6c3.mp3": {
-"text": "Zona celeste: Fe y vida interior",
-"status": "f5",
-"score": 0.95,
-"tries": 3
-},
-"narrator/f14aa2c00be5f28de86e8ec1d5200034a7415314.mp3": {
-"text": "Galería de chispas: Vocabulario A2",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/1894c8d292f897904a6c9bc171a4b72bc5a302a3.mp3": {
-"text": "Clave de colores: La Puerta Estrecha",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/6da5f595276e5d4356d8aa38ddf6d2acf349fd8a.mp3": {
-"text": "Campo de pistas: La Colina Dificultad",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/b0763acea6ba899b03dcac5861e3c60d9678aa6c.mp3": {
-"text": "Alud de palabras: La comida y la mesa",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/135df3fc1748186baa5e338fd7b56cac34fffac1.mp3": {
-"text": "Letras cruzadas: La ciudad y el camino",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/8668a8300a1c49e6d044f2765588dbe021d01c35.mp3": {
-"text": "Puentes de luz: El tiempo y los planes",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/4075c4ccf62972d1e79aac0766775092f00bb81e.mp3": {
-"text": "Campo de pistas: Sabiduría y proverbios",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/81f8f2d7223b79e7ff7c0b75d8cfc15ac88b5832.mp3": {
-"text": "Clave de colores: Los Montes Deleitables",
-"status": "f5",
-"score": 0.99,
-"tries": 1
-},
-"narrator/c5cfd2abbacda38d66ce832b381be5ea8af0b5b7.mp3": {
-"text": "Galería de chispas: Matices y conectores",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/9b3ce5c3d24b095c12c6854331c1906916c016f5.mp3": {
-"text": "Cocina a contrarreloj: La Puerta Estrecha",
-"status": "f5",
-"score": 1.0,
-"tries": 2
-},
-"narrator/6e18af7c8e532bd4f2893f406400e8e9f087aa48.mp3": {
-"text": "Galerías de ámbar: Los números y el tiempo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/a8cf20ae4b04db8ff2d8b66a7e75fc6841724e08.mp3": {
-"text": "Alud de palabras: La naturaleza y el mundo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/02c6b104b5f269b148d5324b8462cfa5c53bec41.mp3": {
-"text": "Escudo de la ciudad: Problemas y soluciones",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/11552213da64acc0b61ff1905485c57d27b251da.mp3": {
-"text": "Cumbres de jade: El Valle de la Humillación",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/16fdcec9026beb834eccf62583d4ec12a0f4d06b.mp3": {
-"text": "Escudo de la ciudad: Expresiones de uso común",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/393c1a0abb9e5ee08a11105012136fcb5b3a652c.mp3": {
-"text": "Cocina a contrarreloj: Los Montes Deleitables",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/75686da31f9e3d7380cfce4f6d14ec204eff264b.mp3": {
-"text": "Mesa de estrellas: El tiempo y cómo son las cosas",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/762a0f7e3c1091bcc754652015160762156fe2f7.mp3": {
-"text": "Puentes de luz: La familia y los amigos en detalle",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/015924b9fc35f3969ee98509e867d1f176f869ee.mp3": {
-"text": "Mesa de estrellas: La familia y los amigos en detalle",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -59285,12 +57798,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/121b5550ad7f6ae78d462c74b386169550ae02fb.mp3": {
-"text": "Zona celeste: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/77b8ecaa7bf405d53cc43b432ba46d89278e454f.mp3": {
 "text": "Vigías de la selva",
 "status": "f5",
@@ -59317,144 +57824,6 @@
 },
 "narrator/cc7968ae32d51e98ec91be14220fbfa42e1d0d3e.mp3": {
 "text": "Cocina a contrarreloj",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/8f6a0f1e9cd33c54d49383ae9679fac7ab88ff79.mp3": {
-"text": "Galerías de ámbar: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/39b4ba85520962ab56f5e48f10e429f3f1516842.mp3": {
-"text": "Galería de chispas: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/9c01c3d8f25ca9f6bf8b2d44d5556574d5e34ec7.mp3": {
-"text": "Vigías de la selva: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/656c30ba31e4281a83ea4b1a22a50a4417c92271.mp3": {
-"text": "Cocina a contrarreloj: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/c3281873284a30e0135d036bdee6d9eab83c68ad.mp3": {
-"text": "Cumbres de jade: los lugares",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/cc962951e4c5e7ef8916704b2003f52e0ca2bbe3.mp3": {
-"text": "Campo de pistas: la naturaleza",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/90bbd57796ceaab700c6df83cc03ce6d07b41fe2.mp3": {
-"text": "Justa del cielo: Vocabulario B2",
-"status": "f5",
-"score": 0.97,
-"tries": 1
-},
-"narrator/b62cdd29fd9c728b011e91e44944361f177637a7.mp3": {
-"text": "Cumbres de jade: Vocabulario A2",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/4b19cb17f7c187a5537765b80f4b6e6b72999d16.mp3": {
-"text": "Zona celeste: Precisión y estilo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/594952a3cd8f865f8311fcf3e46c944ecbbdab51.mp3": {
-"text": "Galerías de ámbar: la naturaleza",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/987d0aa42c376543be1e7791dd366e0c16cfff61.mp3": {
-"text": "Escudo de la ciudad: Vocabulario B2",
-"status": "f5",
-"score": 0.97,
-"tries": 1
-},
-"narrator/97cb71cd9469a8cb28e25c00be911d01d25e6029.mp3": {
-"text": "Mesa de estrellas: El Palacio Hermoso",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/e06ff77da7242f209b132abfe62ef17f78d2ef89.mp3": {
-"text": "Zona celeste: Sentimientos y carácter",
-"status": "f5",
-"score": 0.99,
-"tries": 1
-},
-"narrator/4f2e2e41ca8b712f1320e45329f6496e78b37baa.mp3": {
-"text": "Letras cruzadas: La Feria de la Vanidad",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/d1d0637a4c5d2b0a4438c2797284a3b1d3627fdc.mp3": {
-"text": "Galerías de ámbar: La Colina Dificultad",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/df06dd5c531273e0a633fcdee7eb37d9067afe1c.mp3": {
-"text": "Alud de palabras: El mercado del pueblo",
-"status": "f5",
-"score": 1.0,
-"tries": 2
-},
-"narrator/bdeb85e8928b085986a27c912a69745f415db1c6.mp3": {
-"text": "Justa del cielo: El Pantano del Desánimo",
-"status": "f5",
-"score": 1.0,
-"tries": 3
-},
-"narrator/d690915490e038f37f1c8f90cfb1bd85dd7b6c00.mp3": {
-"text": "Cocina a contrarreloj: El camino a Belén",
-"status": "f5",
-"score": 0.96,
-"tries": 1
-},
-"narrator/f60c7a7ebe031753adb6ca2c7269599b5d597208.mp3": {
-"text": "Vigías de la selva: El viaje y el camino",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/6284763508e1d0ea3e498b55b85659c84dcfdd7c.mp3": {
-"text": "Justa del cielo: Expresiones de uso común",
-"status": "f5",
-"score": 1.0,
-"tries": 4
-},
-"narrator/a2e0db34bb502574947db3c798e9b586ae18a541.mp3": {
-"text": "Vigías de la selva: Emociones y relaciones",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/2a7e71ff8138ff0ceaf8c51f29180c1356da8b0c.mp3": {
-"text": "Vigías de la selva: Trabajo y responsabilidad",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/6380eab6bea40a1fdccc3a5d19829ba35e44d871.mp3": {
-"text": "Puentes de luz: El tiempo y cómo son las cosas",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -59746,30 +58115,6 @@
 "status": "f5",
 "score": 1.0,
 "tries": 7
-},
-"narrator/836a063f8ffb9ba64bc0b4502519256e68853005.mp3": {
-"text": "Burbujas de luna: La ciudad y el camino",
-"status": "f5",
-"score": 1.0,
-"tries": 3
-},
-"narrator/833fb79030c297c04a3ba6f754aa638b4b55f162.mp3": {
-"text": "Burbujas de luna: La llamada de los discípulos",
-"status": "f5",
-"score": 1.0,
-"tries": 2
-},
-"narrator/8cf4248ec1d46349ee90f6b4965fee4bacdb30e2.mp3": {
-"text": "Burbujas de luna: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 2
-},
-"narrator/1567e9c1d235d301879262607889a6d2a7d8ddd9.mp3": {
-"text": "Burbujas de luna: La Feria de la Vanidad",
-"status": "f5",
-"score": 1.0,
-"tries": 3
 },
 "narrator/55f3c73d4ff70ae01aca03117082726e6cbed1fa.mp3": {
 "text": "Arrastra y suelta. Tira la roca correcta sobre el gigante.",
@@ -73363,6 +71708,744 @@
 },
 "narrator/4d5e9fabfbce7ed836892f001a331df27bf27463.mp3": {
 "text": "¡Muy bien! Ganaste 1 moneda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6df3f50a67392a989380113174b13ddc1bd56d33.mp3": {
+"text": "papa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/108c9d05dd19baef47f4fd5c57b92ee7578aef2a.mp3": {
+"text": "nopal",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/97fa8f183bbc7943da6da461a0a71c07e1aa44bc.mp3": {
+"text": "jalar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4c046d8cc5e6deaf80c43c1e2c897d23e71e17e6.mp3": {
+"text": "popote",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/b258cf1dc1c81f6d4b28abe2cba9b5c4c2a89fc9.mp3": {
+"text": "frijol",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f22f763e1634ac908438f418a32cba93ac0d8bc5.mp3": {
+"text": "cobija",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/08f16724bc4d023aaf7c48257907ee754baf39c9.mp3": {
+"text": "florero",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c295c537e1f4b0cb7519e35cc764a1f7c16f4815.mp3": {
+"text": "alberca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f8d8e237a2fe62107fd2086d99d9239bfba56c99.mp3": {
+"text": "cartero",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/090f1f72012eaa23b7cbcc69941e3aa9ba6691d9.mp3": {
+"text": "platicar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/80962e48094e4a813b2a1234a235358542dee68c.mp3": {
+"text": "martillo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a7a20993d9136eb4a00807669d110437fca53aa6.mp3": {
+"text": "apurarse",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/73f655ea359a5a7a539efe36f422c078a4d56dfa.mp3": {
+"text": "cacahuate",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/356cb6d808c0383c5c2df0c211226b84d3e20d96.mp3": {
+"text": "carretilla",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9c087c87dba1a5e7ac39a6c0ec070a0877fec4c0.mp3": {
+"text": "refrigerador",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b8857d3d7b9847fd951f284893c0e3672a2cef64.mp3": {
+"text": "Sube en elevador.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c392e6deed920e9bb3bf5f4dfd3085e359646fcb.mp3": {
+"text": "Recoge el pastel.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/afedfa45754e4297fbec57d8f09d3c18164e6b20.mp3": {
+"text": "Devuelve la cubeta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f6fef6339b87194fd470b418b7041f9cf7188410.mp3": {
+"text": "Sube en el elevador.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/11580c1fa14dbeffa7352e29899cc3f599526935.mp3": {
+"text": "Quiero una cobija más.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f39d6fe58ee01cc0a89be8b2e3c7c89164859a2b.mp3": {
+"text": "Ustedes son mis amigos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4c66490cf3422fe554a8b4a8fbaeabc0f5f4f0d5.mp3": {
+"text": "Tengo un boleto. Recógelo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/00e3e8ce9ac6590a59a29837c0f7875109deedb7.mp3": {
+"text": "Bebo el jugo con un popote.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/60810e7a95632666f76ac95dab8f0dc0a66dc4a6.mp3": {
+"text": "Pídale el menú a la mesera.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/708d8c48d736e9bc27a2b094640f6d0582c33a6f.mp3": {
+"text": "Lanza las cobijas al carro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b505eb4ec83eeadfe90f24705afdd1e271dcff9d.mp3": {
+"text": "Sube en el elevador derecho.",
+"status": "f5",
+"score": 0.96,
+"tries": 1
+},
+"narrator/d8deb756c66285b9ed6eb6ecc908ff715e6c0db3.mp3": {
+"text": "Dame el martillo, por favor.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3ec1651a03b570168559e7fe09236e7f90d37cd6.mp3": {
+"text": "El elote tiene queso y limón.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/931ae92dfe14ea9fd9b59ca12e4899cf568652bb.mp3": {
+"text": "La niña juega en el columpio.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/308860ac8bcf4f02fb7669f41db398a510e08a9a.mp3": {
+"text": "Hay que apurarse, ya es tarde.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f3a74e5c50e6fd9b4ba861a595b3525c8bc62098.mp3": {
+"text": "Puse la fruta en la licuadora.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8d73f1bb6acbaa89b3359cf4017c77da7f19d469.mp3": {
+"text": "No hay nada en el refrigerador.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/75749f552f2c9731c1aa15c4b01c016dc9b5efc8.mp3": {
+"text": "Me gusta platicar con mi abuela.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bb541ec65d90eb56704460b3a87eb5b6d8662acf.mp3": {
+"text": "Lleva la tierra en la carretilla.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/868c7d5516dcb8e1b511645fb68af504616d7027.mp3": {
+"text": "Me dio un resfriado el mes pasado.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e983f132ddf408ae355f05802ffe0cbf1b070fbd.mp3": {
+"text": "Escapa por los techos hasta el pozo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7015674742b8d67d08fa6038c0e65509950e6187.mp3": {
+"text": "El agua de la regadera está caliente.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7e92b2ab963debd1c87aecaf54207114f9a55ebc.mp3": {
+"text": "Necesito unas tijeras para cortar el papel.",
+"status": "f5",
+"score": 0.98,
+"tries": 1
+},
+"narrator/50b412c7e517e5b8a01674a9ec9d56b818e7e876.mp3": {
+"text": "Las seis salas. Activa el elevador, rescata al músico y atrapa las cartas.",
+"status": "f5",
+"score": 0.99,
+"tries": 4
+},
+"narrator/985a3a13b1d650b87eb4840f105501b9035074a2.mp3": {
+"text": "yoyo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f37c0fbf8f5822ed8779067a94d5ac680b047a54.mp3": {
+"text": "tamal",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/84248c730f099e99ad65c2e3e1fee05bd0428cd6.mp3": {
+"text": "lentes",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8dbb4dc5ba044d20235b5325079a183d29c90854.mp3": {
+"text": "canica",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ed38d1a73b78457d1454ace8aae1f7bd0be6c57c.mp3": {
+"text": "piñata",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ff47b9e40341b3727d85d440072c60bb7edce911.mp3": {
+"text": "enojar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/21a2032267745bdde48a18f15213958b23026725.mp3": {
+"text": "tijeras",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/696e0c6af204407d737ee535e65f939335c0ee0a.mp3": {
+"text": "colibrí",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/df17447a02bffdbc5bb7eb31c070c30772bbd923.mp3": {
+"text": "cochera",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2a5b996492823f3de8cbfd3b17d4aeb164fefd7a.mp3": {
+"text": "regadera",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8280bbdc9fafdd92a793c8e1bd2a4169a4a57091.mp3": {
+"text": "mariachi",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ed80524c980d151b643d6115af77c0135f639678.mp3": {
+"text": "columpio",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e6c965605c5a7b49bd1510c4288213326f978c59.mp3": {
+"text": "trapeador",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/02b9d61962d8aebc930b7bbe71c770143f8e6168.mp3": {
+"text": "quesadilla",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/aa254270c7867819480333d1a48e46d39964d49b.mp3": {
+"text": "Salta al techo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/85ef6ea596bceeab6731ed8b4deb63bfb7aa5e24.mp3": {
+"text": "Recoge la cobija.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/255253f42dba7c16df479df06f276a70eb780d99.mp3": {
+"text": "Activa el elevador.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/61d21f1646a25fab67b1737af4b1dc40704cf83d.mp3": {
+"text": "Espera al elevador.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/47aeb30ab3f7958a422325230f3e9ce83ae223f6.mp3": {
+"text": "El yoyo sube y baja.",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/0e52e7d149365f6cace55b9038314c1fd3803bc7.mp3": {
+"text": "Este chile pica mucho.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/be8533e779f02f106fe1bb6d667c4500cbf274e0.mp3": {
+"text": "Llena la cubeta de agua.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/38892d3af95e1327b0379310bcaf34726f18f2f9.mp3": {
+"text": "La limonada está muy fría.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/920482dad9540fc194e3e7606ff8ce89df7d1f2b.mp3": {
+"text": "El cartero trae una carta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/45991f9ef38030c5ff10fcdb7470b41f7ace3503.mp3": {
+"text": "No quiero enojar a mi mamá.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8f6d0bce8fbacf682cef403731f49a74c2c5f1f4.mp3": {
+"text": "Los niños rompen la piñata.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d6d31edca093072d5b169072e50e2ee58e04758a.mp3": {
+"text": "El colibrí bebe de la flor.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/13acb08349ae82a6efcdf48cc222b1f6deecd8d2.mp3": {
+"text": "La canica rueda por el piso.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3427fd6888039967cffe7ad0962072af477f0128.mp3": {
+"text": "Esta papa está muy caliente.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/544737265dd59913df59ebd8aef54dca03f980d3.mp3": {
+"text": "No había nadie en la alberca.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c78d649ba18d96c7e013787e26e2e5ec30816808.mp3": {
+"text": "Pon tres panes en el elevador.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/da62d4a6adff9d123b37e221a857aec417ce663b.mp3": {
+"text": "El nopal tiene muchas espinas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a0feb76d50757bd230e04134be9a56cf937e7ce6.mp3": {
+"text": "Mi abuelo usa lentes para leer.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fdaaa2231a1579f1bd16e0ffe41b1e66f9c27d0e.mp3": {
+"text": "Las flores están en el florero.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9d1ed855eb7c9a16cd01c1572ff1d0ce81021319.mp3": {
+"text": "Por favor, prepárame un licuado.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/78ba0d6d2edfdbba4acd543f437669a5406034d3.mp3": {
+"text": "Quiero una quesadilla, por favor.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/75b0fc30ed8f47c3d375dbb2a6966b26291c608e.mp3": {
+"text": "La computadora está a su izquierda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/68923e166e798a13e3a113dd63e0b407f726994d.mp3": {
+"text": "¡Debes tomar el toro por los cuernos!",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fe7280b8f956e89a60609c374c3ba2162dfa3be7.mp3": {
+"text": "Me senté y abrí mi computadora portátil.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1698d06e568041b89d485edf75b004e134410a39.mp3": {
+"text": "Salta sobre la tortuga y rebota hasta el techo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1b8da34bcd5f6bdcd53a1a95093c6aefd65339a7.mp3": {
+"text": "chile",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/40fce561ed7e8d7c183a79701f7c01a68fb3072b.mp3": {
+"text": "elote",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/42298afb16c2a0ddfb1a905aa334b68c105bc7a2.mp3": {
+"text": "jaguar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/50ccf587e5f5a20b3c5e2b02591afd791cadd3c7.mp3": {
+"text": "trompo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a33f51519e72b9e6c6c900ccb5296a72b40e328a.mp3": {
+"text": "maraca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c8a1116d8e51d7fc8457c6cde13a9c56b5f9fb13.mp3": {
+"text": "cubeta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/53b81105a3735b30d14e1e48faa9ff7aa157b601.mp3": {
+"text": "licuado",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7c925ed3183cfa1214757b02cc98f468eab2cc20.mp3": {
+"text": "ustedes",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/035274bae2d7a66c24e4817df8795c66c343225d.mp3": {
+"text": "limonada",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/076c1e01b313094e8cc17b5392fb532e41aff37f.mp3": {
+"text": "banqueta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8ef8e0a487d25a29b16b5b9fe54b36b77c4e3144.mp3": {
+"text": "chamarra",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/985b4ab267fea5c2513169d122519f0634245fc3.mp3": {
+"text": "papalote",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/12a81615e4ad2a30becea6143b4f63043132e22a.mp3": {
+"text": "licuadora",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8fc8b246aff8fa37c5bc1b34d5ebd3c538d3db32.mp3": {
+"text": "computadora",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c9324a867d2d880e3d903b83d6a96ec70bb00abb.mp3": {
+"text": "Cruza la alberca.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e60a83cbff969fa669d16f6c29896d8d1d9c3227.mp3": {
+"text": "Sube al elevador.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/43f1343a4ae6718368276caf44b3f5cbc382157b.mp3": {
+"text": "Corre a los techos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b84f2cccd4e700ac76443d7bf2b8affa4d3a4f42.mp3": {
+"text": "Recoge sus cobijas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5c2c4ec48af01e3aeab474d652ccee857b6e3299.mp3": {
+"text": "El elevador del reloj",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a8ea54c668a936666b90c2aa96bc3593e8a401d2.mp3": {
+"text": "Entrégalo en el muelle.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/43008104eef6e3b3b319d164bb553eb300473ee3.mp3": {
+"text": "Hay que jalar la cuerda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6ec491e9919c3f592ad64e7609d2978ffca0e23d.mp3": {
+"text": "Dejó de cortar margaritas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8fafb78e781775c10c0990eb7993f954e1b57dfb.mp3": {
+"text": "El trompo gira muy rápido.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2df1ea215ef83c5cf039b3d535f60a501ed39655.mp3": {
+"text": "El jaguar vive en la selva.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ad1ea33107cc941ca5aa3305d8a750ee04537c16.mp3": {
+"text": "El papalote vuela muy alto.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b14a5ade9b4a1555d99f75593f92266e131d91e1.mp3": {
+"text": "Toca la maraca con la mano.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e6e518905123c67773620a932bd0d88a15c7f43b.mp3": {
+"text": "El carro está en la cochera.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/277198d66f30458f3c56b388d036badbf565e96d.mp3": {
+"text": "Pon más panes en el elevador.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/954639f1dbb90fd2e4832ceb8c12adc12c2d3190.mp3": {
+"text": "Dejé la chamarra en la clase.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7041867f018938c14e2c512176ab08463fa403d4.mp3": {
+"text": "Planté un frijol en la maceta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/aaa9b18adc874690fea9defc5d3a45d5ae26a300.mp3": {
+"text": "El mariachi canta en la plaza.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5e6fd9bdc242cf6b1f185205a2492ab34a10db73.mp3": {
+"text": "Me corté el dedo pelando papas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4827ffbae6b1886e601af2bbaec4137009005960.mp3": {
+"text": "Limpio el piso con el trapeador.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9d76fa69678a152a0058c58dfa589a85a0676226.mp3": {
+"text": "Encontré un billete en la calle.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/afa2f96b1fd1497acfaabd2a48cdae57ef5fc86b.mp3": {
+"text": "Al elefante le gusta el cacahuate.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3831a353f4f7d9c7c8ff64a059e8951cf2aebefa.mp3": {
+"text": "Encontré una moneda en la banqueta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f007d57a823c979f78ac8b18bc86ec726396418c.mp3": {
+"text": "Toma una escoba y ayúdanos a limpiar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/386cd77310cca3daea2fe13a7cb56c5aa96ab3d2.mp3": {
+"text": "El techo del vecino. Lleva la medicina en silencio y cruza el tendedero.",
+"status": "f5",
+"score": 1.0,
+"tries": 4
+},
+"narrator/53240769168e15e3385517b03d9eca1f2e4e3eb0.mp3": {
+"text": "Este tamal está muy rico.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d007ae154e5df375e4bea099de03ebd95a6f2722.mp3": {
+"text": "El cóctel de camarones estaba muy rico.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e3ce0841ba71d4abda2c9b154296c336cfc586ff.mp3": {
+"text": "La comida",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/503e7a35705e1732b428e35fa2cb9496c7674049.mp3": {
+"text": "Los colores",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d42a20cd6163a3862fe0111dcfad12d8e726fde3.mp3": {
+"text": "Los lugares",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2c148dbfbe56835a0d1dfd1ef055e36f79970e28.mp3": {
+"text": "Los animales",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/616f20ed7eec06b0c3bd864a871146328caa85d3.mp3": {
+"text": "La naturaleza",
 "status": "f5",
 "score": 1.0,
 "tries": 1

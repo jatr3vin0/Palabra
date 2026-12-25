@@ -1,11 +1,12 @@
-import { surround } from "../stage";
+import { stage as glass, surround } from "../stage";
+import { art, fill, floor as soil } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { actor, slab, line, oval, ring, type G } from "./field";
+import { actor, slab, line, oval, ring, walker, type G } from "./field";
 export const laberinto: GameDef = {
   id: "laberinto",
   mechanic: "maze",
@@ -384,10 +385,14 @@ export function garden(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#10292d";
     g.fillRect(0, 0, 720, 1000);
+    const land = (district + floor - 1) % 5, wall = ["hedge", "stoneblock", "ice", "slab2", "brick"][land];
+    const painted = soil(g, ["earth", "dungeon", "snow", "castle", "sunset"][land], glass.l - 20, glass.t - 20, glass.r - glass.l + 40, glass.b - glass.t + 40, { size: 280, dim: land === 2 ? 0.12 : 0.05 });
+    if (painted) { g.fillStyle = "#0b1c22c8"; g.fillRect(glass.l - 20, 150, glass.r - glass.l + 40, 54); }
     label(g, "◆ " + floor + " / 3", 112, 180, 22);
     if (!(keys === 2 && floor === 3 && duel < 3)) label(g, "→ " + hops, 360, 180, 22);
     label(g, "◆ " + keys + " / 2", 597, 180, 22, "#ffda65");
     surround(g, X(0), X(10), 60, Y(0), Y(120), 54, (x, y, k) => {
+      if (fill(g, wall, x - 31, y - 31, 62, 62)) return;
       slab(g, x - 30, y - 29, 60, 59, "#234d40", 7);
       slab(g, x - 29, y - 30, 58, 50, stone[(district + floor - 1) % 5], 9);
       if (k % 3) oval(g, x - 11, y - 14, 13, 8, "#ffffff42");
@@ -397,6 +402,7 @@ export function garden(c: GameCtx, radio = false) {
         y = Y(n);
       if (walls.has(n)) {
         const lock = gates.includes(n);
+        if (fill(g, lock ? "lockdoor" : wall, x - 31, y - 31, 62, 62)) continue;
         slab(g, x - 30, y - 29, 60, 59, lock ? "#915933" : "#234d40", 7);
         slab(g, x - 29, y - 30, 58, 50, lock ? "#e19a45" : stone[(district + floor - 1) % 5], 9);
         if (lock) {
@@ -407,9 +413,8 @@ export function garden(c: GameCtx, radio = false) {
           oval(g, x + 9, y, 12, 9, "#ffffff21");
         }
       } else {
-        g.fillStyle = seen.has(n) ? "#6f6349" : "#1c2839";
-        g.fillRect(x - 30, y - 30, 60, 60);
-        if (seen.has(n)) oval(g, x, y, 4, 4, "#e6bf82");
+        if (!painted) { g.fillStyle = seen.has(n) ? "#6f6349" : "#1c2839"; g.fillRect(x - 30, y - 30, 60, 60); }
+        if (seen.has(n)) oval(g, x, y, 5, 5, "#ffe0a0");
       }
     }
     if (floor > 1 && !map)
@@ -423,7 +428,7 @@ export function garden(c: GameCtx, radio = false) {
       ring(g, X(a), Y(a), 17, hot ? "#ff8758" : "#57ffdb");
       label(g, hot ? "!" : "+ ", X(a), Y(a), 27, hot ? "#ff8758" : "#57ffdb");
     }
-    if (!map) label(g, "★", X(60), Y(60), 39, "#ffcf53");
+    if (!map && !art(g, "star", X(60), Y(60), 50)) label(g, "★", X(60), Y(60), 39, "#ffcf53");
     if (flight) {
       line(g, X(vault), Y(trail), X(vault), Y(vault), "#1fb6db", 26);
       line(g, X(vault), Y(trail), X(vault), Y(vault), "#f4ffca", 9);
@@ -446,7 +451,7 @@ export function garden(c: GameCtx, radio = false) {
         if (j === keys && call) {
           call.options.forEach((w, i) => {
             const a = chests[i];
-            slab(g, X(a) - 30, Y(a) - 29, 60, 58, "#d89042");
+            if (!fill(g, "chest", X(a) - 31, Y(a) - 30, 62, 60)) slab(g, X(a) - 30, Y(a) - 29, 60, 58, "#d89042");
             c.item(g, w, call!.mode, X(a), Y(a), 68, {
               box: 74,
               hl: +((c.hintOn || wrong >= 0) && w === call!.target),
@@ -459,13 +464,14 @@ export function garden(c: GameCtx, radio = false) {
     if (keys === 2 && !flight && !cleared) {
       ring(g, X(destination()), Y(destination()), 32 + 4 * Math.sin(c.t * 7), "#ffda6a");
     }
-    label(g, "⚑", X(exit), Y(exit), 46, "#89f8e4");
+    if (!art(g, "exitdoor", X(exit), Y(exit) + 32, 74, { at: 1 })) label(g, "⚑", X(exit), Y(exit), 46, "#89f8e4");
     for (const r of patrols) {
       const x = 60 + 60 * guard(r, t),
         y = Y(r * 11);
       actor(g, x);
       if (stun || (keys === 2 && Math.abs(x - X(destination())) < 54 && Math.abs(y - Y(destination())) < 60))
         g.globalAlpha = 0.23;
+      if (art(g, alarm ? "eye1" : t % 1 < 0.5 ? "eye1" : "eye2", x, y + 29, alarm ? 74 : 66, { at: 1 })) { if (alarm) ring(g, x, y, 34, "#ff3128"); g.restore(); continue; }
       oval(g, x, y, 27, 24, alarm ? "#ff3128" : "#b44855");
       oval(g, x, y - 6, 23, 18, "#ff755e");
       oval(g, x, y - 4, 14, 12, "#fff4d7");
@@ -478,12 +484,7 @@ export function garden(c: GameCtx, radio = false) {
     if (shield) ring(g, x, y, 28, "#89effe", shield / 6);
     if (dead) label(g, "✹", x, y, 49);
     else {
-      actor(g, x);
-      oval(g, x, y + 12, 22, 15, "#1ad1b8");
-      oval(g, x, y - 6, 18, 16, "#ffe1a7");
-      slab(g, x - 25, y - 24, 50, 12, "#51efd6");
-      for (const d of [-1, 1]) oval(g, x + d * 7, y - 5, 3, 4, "#19373c");
-      g.restore();
+      walker(g, x, y + 27, "laberinto", { size: 0.72 });
     }
     if (cleared) label(g, "✓", 360, 510, 83);
   }

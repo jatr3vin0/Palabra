@@ -1,4 +1,6 @@
 import { navigate } from "./listening";
+import { stage } from "../stage";
+import { art, post, scene } from "./paint";
 import { onSurge } from "./surge";
 import { effect, guided } from "./coach";
 import { thumbs, axes } from "./thumbs";
@@ -59,6 +61,7 @@ export function glide(c: GameCtx, radio = false) {
     g.save();
     g.translate(u, h);
     g.scale(scale, scale);
+    if (art(g, Math.sin(t) > 0 ? "dove1" : "dove2", 0, 0, 52)) { g.restore(); return; }
     oval(g, 0, 0, 21, 12, "#fff8db");
     line(g, 16, -3, 29, -1, "#ffb139", 6);
     oval(g, 10, -4, 3, 3, ridge);
@@ -320,10 +323,11 @@ export function glide(c: GameCtx, radio = false) {
     grad.addColorStop(1, passed >= 30 ? "#7460ad" : horizon);
     g.fillStyle = grad;
     g.fillRect(0, 0, 720, 1000);
-    const now = c.t;
-    for (let i = 4; i > 0; i--) oval(g, 508, 373, 111 + 16 * i, 111 + 16 * i, "#ffe0a218");
-    oval(g, 508, 373, 111, 111, trim);
-    if (region === 4 || passed >= 30) oval(g, 476, 345, 99, 99, "#241446");
+    const now = c.t, late = passed >= 30;
+    const painted = scene(g, late ? "night" : ["meadow", "sunset", "peaks", "ruins", "night"][region], late || region === 2 ? 0 : region, { scroll: -z * 0.3 });
+    if (!painted) for (let i = 4; i > 0; i--) oval(g, 508, 373, 111 + 16 * i, 111 + 16 * i, "#ffe0a218");
+    if (!painted) oval(g, 508, 373, 111, 111, trim);
+    if (!painted && (region === 4 || passed >= 30)) oval(g, 476, 345, 99, 99, "#241446");
     if (region >= 2 || passed >= 30)
       for (let i = 0; i < 52; i++) {
         const u = 760 - ((i * 117 + now * 86 + z * 0.35) % 840),
@@ -346,10 +350,11 @@ export function glide(c: GameCtx, radio = false) {
     for (let i = 0; i < 13; i++) {
       const x = 903 - ((z * 0.19 + now * 16 + i * 391) % 1120),
         v = 297 + i * 57;
+      if (painted) { if (i % 3 === 0) art(g, "cloudy", x, v, 90, { alpha: 0.6 }); continue; }
       oval(g, x, v, 140, 29, "#fff4");
       oval(g, x - 39, v - 27, 57, 42, "#fff3");
     }
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; !painted && i < 7; i++) {
       const x = 918 - ((z * 0.39 + 183 * i) % 1230);
       oval(g, x, 992, 195, 247 + 113 * Math.cos(i * 4), ridge + "99");
     }
@@ -384,6 +389,10 @@ export function glide(c: GameCtx, radio = false) {
           }
 
           if (Math.floor(passed / 10) % 2) ring(g, x, v, 39, "#edfb7f");
+        }
+        if (post(g, region >= 2 ? "column" : "pipeup", x, v, region >= 2 ? 96 : 88, j === 1 ? 1000 - v : v - stage.t + 10, { down: j < 0, cap: region >= 2 ? 0.27 : 0.52 })) {
+          if ((i + 1) % 12 === 0) ring(g, x, v + j * 40, 20, col);
+          continue;
         }
         slab(g, x - 31, j === 1 ? v : 127, 62, j === 1 ? 992 - v : v - 127, "#304466", 9);
         line(g, x - 15, j === 1 ? v + 19 : 156, x - 15, j === 1 ? 949 : v - 19, "#537698", 10);
@@ -436,24 +445,19 @@ export function glide(c: GameCtx, radio = false) {
       const u = X + finish - z;
       for (let j = 0; j < 4; j++) ring(g, u, 550, 124 + j * 39 + 21 * Math.sin(now * 5), trim);
       for (let i = 0; i < 8; i++) companion(g, u + 79 * Math.sin(i + now), 500 + i * 22, 0.94, now * 14 + i);
-      oval(g, u, 644, 83, 25, "#b67547");
-      line(g, u, 634, u, 455, "#fff9d8", 6);
-      text(g, "⚑", u + 20, 454, 57);
+      if (!art(g, "platgrass", u, 660, 240, { wide: true })) oval(g, u, 644, 83, 25, "#b67547");
+      if (!art(g, "e-finish", u, 636, 170, { at: 1 })) text(g, "⚑", u + 20, 454, 57);
     }
+    if (!painted) {
     g.fillStyle = "#273857";
     g.fillRect(0, 963, 720 * view, 37);
     for (let i = 0; i < 10; i++) oval(g, 799 - ((i * 91 + z) % 910), 971, 60, 19, "#4a7588");
+    }
     if (!dead) {
       g.save();
       g.translate(X, y);
       g.rotate(Math.max(-0.42, Math.min(0.73, v / 751)));
-      line(g, -12, 3, -41, -7, "#8bc8ee", 12);
-      oval(g, 0, 0, 27, 19, "#f7feff");
-      oval(g, 19, -8, 14, 15, "#fff");
-      line(g, 31, -6, 42, -4, "#ffb039", 7);
-      oval(g, 22, -12, 4, 4, "#1c355a");
-      g.rotate(0.9 * Math.sin(air * 19));
-      oval(g, -13, -7, 19, 11, "#82baf7");
+      if (!art(g, Math.sin(air * 19) > 0 ? "dove1" : "dove2", 0, 0, 78)) { oval(g, 0, 0, 27, 19, "#f7feff"); oval(g, 19, -8, 14, 15, "#fff"); }
       g.restore();
     }
     g.restore();

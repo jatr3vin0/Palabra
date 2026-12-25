@@ -1,4 +1,5 @@
-import { across, more } from "../stage";
+import { across, more, stage } from "../stage";
+import { art, floor } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -567,7 +568,9 @@ export function mine(c: GameCtx, radio = false) {
     earth.addColorStop(1, depth === 1 ? "#482039" : "#26284b");
     g.fillStyle = earth;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < more(130); i++) {
+    const painted = floor(g, ["earth", "cave", "sunset", "dungeon", "earth"][(layer + depth - 1) % 5], stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40, { size: 330, dim: 0.06 });
+    if (painted) for (let i = 0; i < more(16); i++) art(g, ["rock", "crystal", "skull", "gemgreen"][i % 4], across(i * 293), ((i * 311) % 680) + 210, [44, 40, 34, 26][i % 4], { alpha: 0.8 });
+    for (let i = 0; !painted && i < more(130); i++) {
       const u = across(i * 293),
         v = ((i * 311) % 680) + 210;
       oval(g, u, v, 11 + (i % 6), 4, i % 2 ? "#ffb14b36" : "#180e2859");
@@ -581,7 +584,7 @@ export function mine(c: GameCtx, radio = false) {
         if (ground[j]) {
           const x = X(j),
             y = Y(j),
-            fill = size === 70 ? "#c27b4b" : "#1b172d";
+            fill = size === 70 ? "#e0a066" : "#241a24";
           oval(g, x, y, size / 2, size / 2, fill);
           if (j % W && ground[j - 1]) slab(g, x - S, y - size / 2, S, size, fill, 0);
           if (ground[j - W]) slab(g, x - size / 2, y - 61, size, 61, fill, 0);
@@ -599,10 +602,11 @@ export function mine(c: GameCtx, radio = false) {
     }
     if (bridge >= 0) caption(g, "⚒", X(bridge), Y(bridge), 32);
     if (food > 0) caption(g, (depth % 2 ? "🥕" : "🍅") + Math.ceil(food), X(at(4, 4)), Y(at(4, 4)), 32);
-    if (gem >= 0) caption(g, "💎", X(gem), Y(gem), 32);
+    if (gem >= 0 && !art(g, "gemblue", X(gem), Y(gem), 46)) caption(g, "💎", X(gem), Y(gem), 32);
     const open = saved && !beasts.length && (!radio || c.progress >= quota());
-    slab(g, X(entry) - 36, Y(entry) - 33, 72, 67, open ? "#1a996b" : "#35415c");
-    caption(g, open ? "↑" : "▥", X(entry), Y(entry), 46, open ? "#a8ffda" : "#ddddfc");
+    if (!art(g, open ? "exitdoor" : "lockdoor", X(entry), Y(entry) + 34, 78, { at: 1 })) slab(g, X(entry) - 36, Y(entry) - 33, 72, 67, open ? "#1a996b" : "#35415c");
+    else if (open) ring(g, X(entry), Y(entry), 44 + 4 * Math.sin(time * 6), "#a8ffda");
+    if (!painted) caption(g, open ? "↑" : "▥", X(entry), Y(entry), 46, open ? "#a8ffda" : "#ddddfc");
     if (!saved) {
       ring(g, X(miner), Y(miner), 34 + Math.sin(time * 4) * 5, "#ffd255");
       g.save();
@@ -614,9 +618,11 @@ export function mine(c: GameCtx, radio = false) {
     for (const a of rocks) {
       const x = X(a.pos) + (a.warn ? Math.sin(time * 39) * 6 : 0),
         y = Y(a.pos) + (a.fall * 61) / S;
+      if (!art(g, "boulder", x, y, 74)) {
       oval(g, x, y, 37, 34, "#2e273a");
       oval(g, x - 3, y - 3, 31, 27, "#716377");
       oval(g, x - 9, y - 13, 18, 10, "#ae9b95");
+      }
       if (a.warn) {
         caption(g, "!", x, y, 35, "#fff077");
         ring(g, x, y, 38, "#ff9951", a.warn / 1.65);
@@ -640,6 +646,11 @@ export function mine(c: GameCtx, radio = false) {
       g.translate(x, y);
       g.scale(1 + b.fill * 0.52, 1 + b.fill * 0.52);
       if (b.ghost) g.globalAlpha = 0.5;
+      if (art(g, ["digger2", "digger1", "horned1"][b.kind], 0, 0, 66, { flip: X(b.from) < X(b.pos) === false && b.tween > 0 })) {
+        if (b.fill) ring(g, 0, 0, 34, "#87ffdd", b.fill);
+        g.restore();
+        continue;
+      }
       for (let k = -1; k <= 1; k += 2) {
         oval(g, k * 17, -16, 9, 15, color);
         oval(g, k * 16, 16, 12, 9, "#101429");

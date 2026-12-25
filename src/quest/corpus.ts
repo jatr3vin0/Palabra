@@ -6,7 +6,7 @@ import { HERO_STAGES, stageLine } from "./herostage";
 import { allSentences, ALL_WORDS, NUMBERS, PHRASES, UNITS } from "./words";
 import { VILLAGES } from "./villageData";
 import { STATIONS } from "./stations";
-import { ALL_MISSIONS } from "./missions";
+import { ALL_MISSIONS, missionLines } from "./missions";
 import { LEVELS_PER_WORLD, WORLDS, levelName } from "./games/platformer";
 import uiLines from "./data/ui-lines.json";
 import pathLines from "./data/path-lines.json";
@@ -58,7 +58,7 @@ export function questLines(): string[] {
     }
   }
   for (let n = 1; n <= HERO_STAGES.length; n++) out.add(stageLine(n));
-  for (const m of ALL_MISSIONS) out.add(m.es);
+  for (const m of ALL_MISSIONS) for (const t of missionLines(m)) out.add(t);
   out.add("Aventura del Peregrino"); for (const w of WORLDS) out.add(w.es);
   for (let w = 0; w < WORLDS.length; w++) for (let n = 0; n < LEVELS_PER_WORLD; n++) out.add(levelName(w, n));
   for (const t of Object.values(EXAM_TASKS)) if (t) out.add(t);

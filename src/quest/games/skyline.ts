@@ -1,4 +1,5 @@
-import { across, more } from "../stage";
+import { across, more, stage } from "../stage";
+import { art, scene } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -412,16 +413,21 @@ export function skyline(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = ["#171631", "#172d47", "#36224c", "#27183c", "#400f2b"][Math.min(4, Math.floor((level - 1) / 2))];
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < 14; i++) {
+    const zone = Math.min(4, Math.floor((level - 1) / 2)), painted = scene(g, ["night", "sunset", "space", "cyber", "volcano"][zone], zone === 1 ? 3 : 0, { bottom: 900 });
+    if (painted) { g.fillStyle = "#0b102a55"; g.fillRect(stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40); }
+    for (let i = 0; !painted && i < 14; i++) {
       g.fillStyle = "rgba(216,82,92," + i * 0.009 + ")";
       g.fillRect(0, 258 + i * 42, 720, 614 - i * 42);
     }
-    for (let j = 0; j < more(113); j++)
+    for (let j = 0; !painted && j < more(113); j++)
       oval(g, across(j * 173), 220 + ((j * 47) % 540), (j % 3) + 1, (j % 3) + 1, "#ffe9bc77");
-    oval(g, 568, 336, 69, 69, "#d6abb677");
-    oval(g, 550, 314, 64, 68, "#211936");
+    if (!painted) { oval(g, 568, 336, 69, 69, "#d6abb677"); oval(g, 550, 314, 64, 68, "#211936"); }
     for (let j = 0; j < 3; j++) {
       const x = center(j);
+      if (cities[j] ? art(g, "w-edificio", x, 872, 262, { at: 1, alpha: cities[j] === 1 ? 0.75 : 1 }) : art(g, "burnthouse", x, 872, 150, { at: 1 })) {
+        if (cities[j] === 1) for (const d of [-40, 52]) art(g, "campfire", x + d, 860, 54, { at: 1 });
+        continue;
+      }
       for (let i = 0; i < 7; i++) {
         const h = cities[j] === 0 ? 14 + (i % 3) * 7 : cities[j] === 1 && i % 2 ? 24 : 51 + ((i * 53 + j * 29) % 84);
         const xx = x - 103 + i * 30;
@@ -436,13 +442,15 @@ export function skyline(c: GameCtx, radio = false) {
     for (const s of stars) {
       line(g, s.ox, s.oy, s.x, s.y, "#f18e684d", 4);
       line(g, s.x - s.vx * 0.21, s.y - s.vy * 0.21, s.x, s.y, "#ff9045", 9);
+      if (!art(g, "missile", s.x, s.y, 62, { wide: true, rot: Math.atan2(s.vy, s.vx) })) {
       oval(g, s.x, s.y, 15, 15, "#f85442");
       oval(g, s.x, s.y, 9, 9, "#fff6a3");
+      }
       if (s.smart) ring(g, s.x, s.y, 24, "#ffc967");
       if (s.warn && s.split) ring(g, s.x, s.y, 32, "#ff4f66");
       if (s.split) ring(g, s.x, s.y, 22, "#ee8bff");
     }
-    if (truck > -30 && truck < 750) {
+    if (truck > -30 && truck < 750 && !art(g, "truck", truck, 674, 84, { wide: true, at: 1 })) {
       slab(g, truck - 26, 650, 52, 19, "#6df2df", 5);
       for (const dx of [-15, 15]) oval(g, truck + dx, 670, 6, 6, "#15233d");
     }

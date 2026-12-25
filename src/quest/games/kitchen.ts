@@ -1,4 +1,5 @@
 import { stage } from "../stage";
+import { art, fill, scene } from "./paint";
 import { clamp } from "../draw";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
@@ -464,11 +465,18 @@ export function kitchen(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#27172e";
     g.fillRect(0, 0, 720, 1000);
+    const painted = scene(g, "kitchen", kitchenStyle);
+    if (painted) { g.fillStyle = "#1a102638"; g.fillRect(stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40); }
     g.save();
     g.translate(0, 170);
     g.scale(1, 0.68);
     for (let i = 0; i < 5; i++) {
       const y = Y(i * width);
+      const beam = ["platwood", "platsteel", "platbrass", "platstone", "platwood"][kitchenStyle];
+      if (painted && [0, 1, 2].every((j) => fill(g, beam, 14 + j * 230, y - 6, 233, 44))) {
+        for (const x of ladders[i] ?? []) fill(g, "ladder", X(x) - 25, y + 2, 50, 120);
+        continue;
+      }
       for (let j = Math.floor(stage.l / 60); j < stage.r / 60; j++) slab(g, j * 60 + 2, y - 95, 55, 78, (i + j) % 2 ? wall : "#241d32", 6);
       slab(g, 15, y + 4, 690, 17, "#92546b", 6);
       slab(g, 15, y, 690, 8, "#ffcd89", 4);
@@ -490,6 +498,7 @@ export function kitchen(c: GameCtx, radio = false) {
     }
     for (let j = 0; j < 3; j++) {
       const x = X(2 + 4 * j);
+      if (fill(g, "bigplate", x - 104, 836, 208, 62)) continue;
       oval(g, x, 860, 98, 14, "#87a1cb");
       oval(g, x, 855, 98, 10, "#e3f8ff");
     }
@@ -499,6 +508,16 @@ export function kitchen(c: GameCtx, radio = false) {
           y = l.y + (l.mask ? Math.sin(14 * time + i) * 3 : 0) + (l.mask & (1 << i) ? 6 : 0);
         if (i === 1 && l.warning && l.warning > 0) label(g, "↓", x, y + 21, 31, "#ffda70");
         const bun = !l.kind || l.kind === orders - 1;
+        // one painted slice, shown in three parts: every part sinks when it was stepped on
+        const slice = !l.kind ? "buntop" : bun ? "bunbottom" : l.kind === 1 ? "patty" : l.kind === 2 ? "lettuce" : "tomatoslices", tall = !l.kind ? 56 : bun ? 44 : 38;
+        g.save(); g.beginPath(); g.rect(x - 26.4, y - 90, 52.8, 120); g.clip();
+        const mid = x - (i - 1) * 52, pic = fill(g, slice, mid - 80, y + 4 - tall, 160, tall);
+        if (pic && l.kind === 1 && !bun) fill(g, "cheeseslice", mid - 76, y - tall - 4, 152, 36);
+        g.restore();
+        if (pic) {
+          if (!call && !l.fall && l.row < base && !(l.mask & (1 << i))) oval(g, x, y - 62 + 5 * Math.sin(c.t * 6), 5, 7, "#fff8c2");
+          continue;
+        }
         slab(g, x - 26, y - 17, 52, 18, bun ? "#d0713a" : l.kind === 2 ? "#459952" : "#732c2a", 7);
         slab(g, x - 26, y - 20, 52, 13, bun ? "#ffb646" : l.kind === 2 ? "#94d744" : "#bf5042", 6);
         if (!l.kind) {
@@ -525,6 +544,11 @@ export function kitchen(c: GameCtx, radio = false) {
       g.save();
       g.translate(x, y);
       if (a.stun > 0) g.rotate(Math.sin(time * 15) * 0.32);
+      if (art(g, foes.indexOf(a) % 2 ? "eggman" : "sausageman", 0, 28, 92, { at: 1, flip: a.face < 0, alpha: a.stun > 0 ? 0.75 : 1 })) {
+        if (a.stun > 0) label(g, "✦", 0, -74, 25, "#ffe676");
+        g.restore();
+        continue;
+      }
       oval(g, 0, 17, 25, 8, "#17162c");
       oval(g, 0, -5, 23, 28, a.stun > 0 ? "#846fc0" : "#ef4753");
       for (const j of [-1, 1]) {

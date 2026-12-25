@@ -10,13 +10,13 @@ only = opt("--words", ""); W = [w for w in W if w["es"] in only.split(",")] if o
 cols, per = opt("--cols", 8), opt("--per", 48); f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 17); f2 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13); sheets = {}
 def cell(tok):
     _, s, i = tok.split(":"); i = int(i); sheets.setdefault(s, Image.open(f"{ROOT}/public/pictos/s{s}.webp").convert("RGBA")); x, y = i % 12 * 192, i // 12 * 192; return sheets[s].crop((x, y, x + 192, y + 192))
-def fit(d, t, font, w):
-    while d.textlength(t, font) > w: t = t[:-2]
-    return t
+def fit(d, t, font, w):                                                          # a long line is written smaller, never cut
+    while d.textlength(t, font) > w and font.size > 7: font = font.font_variant(size=font.size - 1)
+    return font
 for p in range(0, len(W), per):
     part = W[p:p + per]; rows = -(-len(part) // cols); im = Image.new("RGB", (cols * 200, rows * 240), "#fffaf0"); d = ImageDraw.Draw(im)
     for k, w in enumerate(part):
         x, y = k % cols * 200, k // cols * 240; d.rounded_rectangle((x + 3, y + 3, x + 197, y + 237), 14, "#e9f1f4", "#b9c9d0"); c = cell(w["pic"]); im.paste(c, (x + 4, y + 4), c)
-        for t, ff, yy, col in ((w["es"], f, 198, "#1b2b4a"), (w["en"], f2, 219, "#5a6a80")): t = fit(d, t, ff, 188); d.text((x + 100 - d.textlength(t, ff) / 2, y + yy), t, font=ff, fill=col)
+        for t, ff, yy, col in ((w["es"], f, 198, "#1b2b4a"), (w["en"], f2, 219, "#5a6a80")): ff = fit(d, t, ff, 188); d.text((x + 100 - d.textlength(t, ff) / 2, y + yy), t, font=ff, fill=col)
     im.save(f"{sys.argv[2]}{p // per + 1}.png")
 print(len(W), "words with our own picture,", -(-len(W) // per), "sheets")

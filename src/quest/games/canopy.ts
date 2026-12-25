@@ -1,4 +1,5 @@
 import { POSES } from "../hero";
+import { art, fill, floor as soil, post, scene } from "./paint";
 import { extra, first, stage as glass } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
@@ -180,7 +181,7 @@ export function canopy(c: GameCtx, radio = false) {
   }
   const ledge = (i: number) => (i === 0 ? 360 : i % 2 ? 235 : 485);
   function special(g: G) {
-    slab(g, 0, 219, 720, 662, zone === 1 ? "#174c6a" : "#161730");
+    if (!scene(g, zone === 1 ? "lagoon" : "station", zone === 1 ? 2 : 0, { bottom: 881 })) slab(g, 0, 219, 720, 662, zone === 1 ? "#174c6a" : "#161730");
     if (zone === 1) {
       for (let i = 0; i < 16; i++)
         line(
@@ -195,7 +196,7 @@ export function canopy(c: GameCtx, radio = false) {
       for (let i = foot; i <= 6; i++) {
         const y = 755 + foot * 130 - i * 130;
         if (y < 260) continue;
-        slab(g, ledge(i) - 132, y, 264, 24, i === foot && age > 3 ? "#ff7067" : "#72cca6");
+        if (!fill(g, "platgrass", ledge(i) - 134, y - 7, 268, 62, { alpha: i === foot && age > 3 ? 0.65 : 1 })) slab(g, ledge(i) - 132, y, 264, 24, i === foot && age > 3 ? "#ff7067" : "#72cca6");
         if (i === foot + 1) label(g, "↑", ledge(i), y - 42, 54);
       }
       oval(g, 360, 232 + (age % 2) * 327, 14, 14, "#ff9756");
@@ -209,7 +210,7 @@ export function canopy(c: GameCtx, radio = false) {
       }
       label(g, symbols[(room + level) % 3] + "   " + core + "/4", 360, 279, 46);
       for (let i = 0; i < 3; i++) {
-        oval(g, 150 + i * 210, 450, 64, 64, "#614498");
+        if (art(g, "robotguard", 150 + i * 210, 440, 168)) oval(g, 150 + i * 210, 450, 38, 38, "#2a1c4ed0"); else oval(g, 150 + i * 210, 450, 64, 64, "#614498");
         label(g, symbols[i], 150 + i * 210, 450, 50);
       }
       if (age > 1.25 && age < 2.32) {
@@ -656,8 +657,9 @@ export function canopy(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = jungle[0];
     g.fillRect(0, 0, 720, 1000);
-    oval(g, 515 - biome * 74, 353, 104, 104, biome % 2 ? "#aadfff" : "#ffdb8e");
-    for (let k = 0; k < 3; k++)
+    const painted = scene(g, ["jungle", "ruins", "lagoon", "volcano", "jungle"][biome], biome === 4 ? 4 : 0, { scroll: camera * 0.12, bottom: 900 });
+    if (!painted) oval(g, 515 - biome * 74, 353, 104, 104, biome % 2 ? "#aadfff" : "#ffdb8e");
+    for (let k = 0; !painted && k < 3; k++)
       for (let i = 0; i < 9 + Math.ceil(extra() / 121); i++) {
         const span = 1090 + Math.ceil(extra() / 121) * 121;
         const x = glass.l + ((i * 121 + span - ((camera * (0.08 + k * 0.11)) % span)) % span) - 152;
@@ -676,19 +678,30 @@ export function canopy(c: GameCtx, radio = false) {
     for (const a of land)
       if (a.end > camera - behind + glass.l && a.x < camera + 720 * view - behind + extra()) {
         const w = a.end - a.x;
+        if (a.y === floor) {
+          if (soil(g, "earth", a.x, a.y, w, 220, { size: 300 })) {
+            soil(g, biome === 3 ? "cave" : biome === 1 ? "castle" : "meadow", a.x, a.y - 5, w, 24, { size: 300 });
+            g.fillStyle = "#00000042"; g.fillRect(a.x, a.y + 19, w, 6);
+            continue;
+          }
+        } else {
+          const parts = Math.max(1, Math.round(w / 190));
+          if ([...Array(parts)].every((_, i) => fill(g, biome === 3 ? "platlava" : biome === 1 ? "platstone" : "platgrass", a.x + (i * w) / parts - 1, a.y - 8, w / parts + 2, 58))) continue;
+        }
         slab(g, a.x, a.y, w, a.y === floor ? 170 : 39, "#53384a");
         slab(g, a.x, a.y - 5, w, 20, "#58c980");
         line(g, a.x + 8, a.y, a.end - 8, a.y, "#afeb79", 6);
         for (let x = a.x + 14; x < a.end; x += 51) line(g, x, a.y + 20, x, a.y + 27, "#38935b", 9);
       }
     for (const a of logs) {
+      if (fill(g, "crate", a.x - 35, a.y - 60, 70, 64)) continue;
       slab(g, a.x - 33, a.y - 58, 66, 59, "#b26e41");
       oval(g, a.x, a.y - 55, 33, 9, "#ecaf67");
     }
-    for (const a of stars) if (a.y) label(g, "✦", a.x, a.y, 46, "#ffed86");
+    for (const a of stars) if (a.y && !art(g, "star", a.x, a.y, 48)) label(g, "✦", a.x, a.y, 46, "#ffed86");
     for (const a of gates)
       if (!a.done) {
-        for (const x of [a.x - 330, a.x + 330]) slab(g, x - 6, floor - 86, 12, 85, "#dea653");
+        for (const x of [a.x - 330, a.x + 330]) if (!post(g, "column", x, floor - 100, 46, 102, { cap: 0.27 })) slab(g, x - 6, floor - 86, 12, 85, "#dea653");
         if (a.time > 0) {
           line(
             g,
@@ -706,6 +719,7 @@ export function canopy(c: GameCtx, radio = false) {
       if (a.hp > 0 && a.x >= camera - behind - 45 + glass.l && a.x <= camera + 720 * view + 50 - behind + extra()) {
         const x = a.x,
           v = a.y;
+        if (art(g, a.kind ? "hoverer" : "robot2", x, a.kind ? v : v + 46, a.kind ? 74 : 98, { at: a.kind ? 0.5 : 1, flip: !a.kind })) continue;
         oval(g, x, v, 37, 29, a.kind ? "#764fa5" : "#c55763");
         for (const k of [-1, 1]) oval(g, x + k * 26, v - 12, 18, 19, "#a993cd");
         slab(g, x - 27, v - 8, 54, 18, "#241b40");
@@ -714,11 +728,16 @@ export function canopy(c: GameCtx, radio = false) {
     if (boss.hp > 0) {
       const x = boss.x,
         v = boss.y;
+      if (art(g, "robotguard", x + 10, v - 62, 300)) {
+        ring(g, x, v, 66, "#8dffea", boss.hp / (24 + level * 2));
+        oval(g, x, v, 26, 26, "#ffc557"); oval(g, x, v, 13, 13, "#fff3b0");
+      } else {
       slab(g, x - 44, v - 212, 106, 260, "#311e54");
       for (let i = 0; i < 4; i++) oval(g, x + 12, v - 175 + i * 43, 69, 16, "#8862b6");
       oval(g, x, v, 61, 60, "#b74974");
       oval(g, x, v, 37, 37, "#ffc557");
       ring(g, x, v, 66, "#8dffea", boss.hp / (24 + level * 2));
+      }
       if (boss.timer < 0.8)
         label(
           g,
@@ -730,9 +749,10 @@ export function canopy(c: GameCtx, radio = false) {
     }
     for (const a of pods)
       if (!a.gone && Math.abs(a.x - hero.x) < 630) {
-        oval(g, a.x, a.y, 41, 22, a.open ? "#317663" : "#473987");
+        if (!art(g, "capsule", a.x, a.y, 92, { wide: true, alpha: a.open ? 0.6 : 1 })) oval(g, a.x, a.y, 41, 22, a.open ? "#317663" : "#473987");
         label(g, symbols[a.k], a.x, a.y, 31);
       }
+    for (const p of pits) if (soil(g, biome === 3 ? "cave" : "river", p.x, floor + 34, p.end - p.x, 160, { size: 280, ox: -clock * 20 })) { g.fillStyle = biome === 3 ? "#ff7a2c" : "#d9fbffaa"; g.fillRect(p.x, floor + 32, p.end - p.x, 5); }
     for (const p of pits)
       if (hero.x > p.x - 235 && hero.x < p.end + 180) {
         label(g, "!", p.x + 48, floor - 42, 40, "#ffcd44");
@@ -744,6 +764,7 @@ export function canopy(c: GameCtx, radio = false) {
       for (let i = 0; i < convoy; i++) {
         const x = hero.x + 42 + i * 39,
           v = hero.y - 112 - droneHeight(i);
+        if (art(g, "e-beetle", x, v, 50, { rot: Math.PI / 2 + 0.1 * Math.sin(clock * 9 + i) })) continue;
         for (const side of [-1, 1]) {
           oval(g, x + side * 18, v + 6, 10, 8, "#ffc444");
           oval(g, x + side * 19, v - 9, 16, 3 + Math.cos(clock * 32) * 2, "#baffff");
@@ -783,7 +804,8 @@ export function canopy(c: GameCtx, radio = false) {
         c.item(g, w, signal.mode, x, v, 75, { box: 90, hl: +(c.hintOn && signal.target === w) });
       }
     g.restore();
-    for (let x = first(40), j = 0; x < glass.r + 40; x += 40, j++) oval(g, x, 874 + Math.sin(clock * 5 + j) * 6, 38, 21, "#25b5c5");
+    if (soil(g, "river", glass.l - 20, 868, glass.r - glass.l + 40, glass.b - 848, { size: 280, ox: -camera - clock * 20 })) { g.fillStyle = "#d9fbff88"; g.fillRect(glass.l - 20, 866, glass.r - glass.l + 40, 4); }
+    else for (let x = first(40), j = 0; x < glass.r + 40; x += 40, j++) oval(g, x, 874 + Math.sin(clock * 5 + j) * 6, 38, 21, "#25b5c5");
     slab(g, 0, 160, 720, 59, "#123448", 0);
     label(g, "⚑ " + check + " / 3", 90, 190);
     slab(g, 189, 183, 328, 14, "#406572");

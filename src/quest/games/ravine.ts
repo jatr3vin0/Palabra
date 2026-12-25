@@ -1,4 +1,6 @@
 import { effect } from "./coach";
+import { stage } from "../stage";
+import { art, fill, plain, scene } from "./paint";
 import { navigate } from "./listening";
 import { padStart } from "./padStart";
 import { onSurge } from "./surge";
@@ -6,7 +8,7 @@ import { onSurge } from "./surge";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { clamp } from "../draw";
-import { slab, oval, line, ring, type G } from "./field";
+import { slab, oval, line, ring, runner, type G } from "./field";
 export const carriles: GameDef = {
   id: "carriles",
   mechanic: "lane-runner",
@@ -375,6 +377,9 @@ export function ravine(c: GameCtx, radio = false) {
     sky.addColorStop(1, rock);
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
+    const spin = (y: number) => { const k = Math.max(0.02, (y - 221) / 587), d = 121 * (1 / k - 1); return { k, x: center(d), z: z + d }; };
+    const painted = scene(g, ["lagoon", "ruins", "peaks", "volcano", "night"][reach], reach === 1 ? 1 : 0, { bottom: 430, scroll: -bend * 60 }) && plain(g, ["meadow", "desert", "snow", "cave", "night"][reach], 262, stage.b, spin, { size: 300 });
+    if (!painted) {
     for (let j = 3; j > 0; j--) oval(g, 465, 286, 84 + 26 * j, 84 + 26 * j, "#fffbea19");
     oval(g, 465, 286, 84, 84, "#fff2b9");
     if (reach === 4) oval(g, 445, 260, 75, 75, night);
@@ -397,6 +402,15 @@ export function ravine(c: GameCtx, radio = false) {
         for (let h = 0; h < 3; h++) slab(g, u + 10 + h * 13, y + 24, 5, 65, dawn, 2);
       }
     }
+    }
+    if (painted) {
+      // The canal: painted water that runs towards us between its two stone edges.
+      g.save(); g.beginPath();
+      for (let i = 0; i <= 26; i++) { const d = i * 22, k = scale(d); g[i ? "lineTo" : "moveTo"](center(d) - 322 * k, Y(d)); }
+      for (let i = 26; i >= 0; i--) { const d = i * 22, k = scale(d); g.lineTo(center(d) + 322 * k, Y(d)); }
+      g.lineTo(center(0) + 420, stage.b + 20); g.lineTo(center(0) - 420, stage.b + 20); g.closePath(); g.clip();
+      plain(g, "river", 262, stage.b, spin, { size: 260, mood: [0, 0, 2, 1, 4][reach] }); g.restore();
+    }
     for (let i = 25; i >= 0; i--) {
       const d = i * 24 - (z % 24),
         k = scale(d),
@@ -405,7 +419,7 @@ export function ravine(c: GameCtx, radio = false) {
         a = center(d + 24),
         v = Y(d),
         b = Y(d + 24);
-      poly(
+      if (!painted) poly(
         g,
         (i + Math.floor(z / 24)) % 2 ? water : night,
         a - 320 * kk,
@@ -425,9 +439,11 @@ export function ravine(c: GameCtx, radio = false) {
         if ((i + Math.floor(z / 24)) % 2) line(g, u + j * 106 * k, v, a + j * 106 * kk, b, foam, 5 * k);
         if ((i + Math.floor(z / 24)) % 4 === 0) {
           const x = u + j * 354 * k;
-          line(g, x, v, x, v - 143 * k, "#45273a", 29 * k);
-          oval(g, x, v - 146 * k, 24 * k, 28 * k, rail);
-          oval(g, x, v - 153 * k, 10 * k, 16 * k, "#fff");
+          const n = i + Math.floor(z / 24);
+          if (!art(g, [["oak", "bush"], ["column", "ruin"], ["snowpine", "icerock"], ["redrock", "torch"], ["lamp", "mushroom"]][reach][(n >> 2) & 1], x + j * 74 * k, v + 14 * k, (((n >> 2) & 1) ? 220 : 340) * k, { at: 1 })) {
+            line(g, x, v, x, v - 143 * k, "#45273a", 29 * k);
+            oval(g, x, v - 146 * k, 24 * k, 28 * k, rail);
+          }
         }
       }
     }
@@ -462,29 +478,33 @@ export function ravine(c: GameCtx, radio = false) {
       if (a.kind === "gap") {
         for (let j = -1; j <= 1; j++)
           if (j !== a.lane) {
+            if (art(g, band() === 1 ? "campfire" : ["crocopen", "boulder", "icerock", "redrock", "crystal"][reach], j * 211, 12, band() === 1 || reach ? 176 : 210, { at: 1, wide: !reach && band() !== 1 })) continue;
             slab(g, j * 211 - 97, -156, 194, 156, "#5a3340", 12);
             slab(g, j * 211 - 91, -149, 182, 112, "#bc5045", 8);
             label(g, band() === 1 ? "🔥" : "×", j * 211, -88, 83);
           }
       } else if (a.kind === "coin") {
         for (let j = 0; j < 3; j++) {
+          if (art(g, "coin", a.lane * 211, -42 - j * 50, 58)) continue;
           oval(g, a.lane * 211, -42 - j * 50, 25, 25, "#ffcd44");
           ring(g, a.lane * 211, -42 - j * 50, 17, "#e98a27");
         }
       } else if (a.kind === "turn") {
         for (let j = 0; j < 3; j++) {
           const x = (j - 1) * 211;
+          if (locked === j - 1) slab(g, x - 109, -258, 218, 262, foam, 40);
+          if (fill(g, "exitdoor", x - 101, -250, 202, 254)) continue;
           slab(g, x - 99, -242, 198, 235, locked === j - 1 ? foam : rail, 62);
           slab(g, x - 84, -226, 168, 227, locked === j - 1 ? water : night, 56);
           if (locked === j - 1) line(g, x - 74, -12, x + 74, -12, foam, 17);
         }
       } else if (a.kind === "branch") {
-        for (const j of [-1, 1]) line(g, j * 304, 0, j * 304, -266, "#643534", 32);
-        slab(g, -326, -252, 652, 171, "#365947", 23);
+        for (const j of [-1, 1]) if (!fill(g, "column", j * 304 - 44, -270, 88, 280)) line(g, j * 304, 0, j * 304, -266, "#643534", 32);
+        if (!fill(g, "platwood", -336, -258, 672, 176)) slab(g, -326, -252, 652, 171, "#365947", 23);
         for (const j of [-1, 0, 1]) label(g, "↓", j * 211, -158, 94);
       } else {
         if (band() === 1) for (let j = -1; j <= 1; j++) oval(g, j * 210, -52, 48, 48, "#706477");
-        slab(g, -314, -66, 628, 66, a.kind === "pit" ? "#171229" : "#75412e", 18);
+        if (a.kind === "pit" ? ![-1, 0, 1].every((j) => art(g, "thorns", j * 205, 26, 186, { at: 1 })) : !fill(g, "log", -330, -96, 660, 118)) slab(g, -314, -66, 628, 66, a.kind === "pit" ? "#171229" : "#75412e", 18);
         for (const j of [-1, 0, 1]) label(g, "↑", j * 211, -42, 72);
       }
       g.restore();
@@ -524,8 +544,7 @@ export function ravine(c: GameCtx, radio = false) {
       }
     }
     const x = 360 + lane * 211,
-      v = 807 - lift(),
-      stride = 25 * Math.sin(z * 0.25);
+      v = 807 - lift();
     oval(g, x, 812, 74, 19, night);
     for (let j = 0; j < 26; j++) {
       const f = (c.t * 2 + j * 0.347) % 1;
@@ -537,19 +556,9 @@ export function ravine(c: GameCtx, radio = false) {
     g.save();
     g.translate(x, v);
     g.rotate(bank * 0.32);
-    oval(g, 0, 1, 76, 21, rail);
-    oval(g, 0, -6, 67, 15, water);
-    line(g, -44, -7, 47, -7, foam, 5);
-    if (slide) g.scale(1, 0.43);
-    for (const j of [-1, 1]) {
-      line(g, 13 * j, -61, 18 * j + j * stride, 0, "#182c49", 24);
-      line(g, 22 * j, -105, 42 * j, -77 + j * stride, "#ffc482", 21);
-    }
-    slab(g, -35, -126, 70, 83, "#23cabe", 19);
-    slab(g, -29, -103, 58, 59, "#284f83", 13);
-    line(g, -20, -82, 20, -82, "#fdce77", 8);
-    oval(g, 0, -141, 34, 32, "#382538");
-    slab(g, -39, -169, 78, 19, "#42f0cd", 10);
+    if (!art(g, "rocketcar", 0, 12, 150)) { oval(g, 0, 1, 76, 21, rail); oval(g, 0, -6, 67, 15, water); }
+    // The hero on his board, seen from behind: knees bent, crouching under the beams, arms up in a jump.
+    runner(g, 0, -4, 0, "carriles", { size: 1.62, pose: { view: "rear", f: slide ? 9 : jump > 0 ? 12 : Math.abs(bank) > 0.5 ? 13 : 8 } });
     if (revive) label(g, "🗿", 51, -140, 32);
     if (armor) ring(g, 0, -90, 111, "#7dffec");
     g.restore();

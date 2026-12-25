@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [three shield ports]
+import { art, fill, floor, scene } from "./paint";
 import { extra, stage as glass } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
@@ -446,12 +447,18 @@ export function passage(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
+    const painted = scene(g, sector === 3 ? "planet" : sector === 1 ? "space" : "station", [0, 0, 2, 3, 4][sector], { scroll: 60 * t });
     const view = 1,
       wake = 300 * (view - 1);
     g.save();
     g.scale(1 / view, 1);
     g.translate(wake, 0);
-    for (let i = 0; i < 13 + Math.ceil(extra() / 82); i++) {
+    if (painted) for (const j of [200, 786]) {
+      floor(g, "metal", glass.l - 30, j, glass.r - glass.l + 60, 56, { size: 190, ox: -147 * t });
+      g.fillStyle = "#b9ccff30"; g.fillRect(glass.l - 30, j, glass.r - glass.l + 60, 56);
+      g.fillStyle = "#00000055"; g.fillRect(glass.l - 30, j === 200 ? 252 : 782, glass.r - glass.l + 60, 5); g.fillStyle = rail; g.fillRect(glass.l - 30, j === 200 ? 249 : 787, glass.r - glass.l + 60, 3);
+    }
+    for (let i = 0; !painted && i < 13 + Math.ceil(extra() / 82); i++) {
       const span = 1066 + Math.ceil(extra() / 82) * 82;
       const a = glass.l + ((i * 82 + span - ((147 * t) % span)) % span) - 90 - wake;
       for (const j of [206, 786]) {
@@ -488,7 +495,9 @@ export function passage(c: GameCtx, radio = false) {
         small = !unlocked,
         h = small ? 28 : 119 - l * 2;
       for (const j of [-1, 1]) {
-        slab(g, a - 31, j === -1 ? b - h - 620 : b + h, 62, 620, "#365486", 8);
+        let wall = true; // a wall of painted blocks, one above the other
+        for (let k = 0; k < 10 && wall; k++) { const v = j === -1 ? b - h - 62 * (k + 1) : b + h + 62 * k; if (v > 135 && v < 820) wall = fill(g, `blk${[7, 2, 5, 4, 1][sector]}`, a - 31, v, 62, 63); }
+        if (!wall) slab(g, a - 31, j === -1 ? b - h - 620 : b + h, 62, 620, "#365486", 8);
         slab(g, a - 39, b + j * (h + 13) - 13, 78, 26, small ? "#ffbf56" : "#5afaca", 8);
       }
 
@@ -509,10 +518,13 @@ export function passage(c: GameCtx, radio = false) {
       }
     } else {
       const b = eye();
+      const beast = art(g, "bossalien", 630, b, 290);
+      if (!beast) {
       for (let i = 0; i < 9; i++) oval(g, 684 + 30 * Math.cos(i + t), 249 + 64 * i, 83, 44, "#694798");
       oval(g, 622, b, 84, 104, "#ad5e9c");
       oval(g, 594, b, 59, 59, "#3c244d");
       oval(g, 577, b, 36, 36, "#ffb967");
+      }
       if (eyeQueued) ring(g, 589, b, 93, rail, 0.5 + 0.45 * Math.sin(t * 7));
       if (!phase()) ring(g, 589, b, 63, "#ffcf78");
       if (open > 0) ring(g, 594, b, 84, "#7afee5", open / 2.45);
@@ -527,7 +539,7 @@ export function passage(c: GameCtx, radio = false) {
     }
     for (let i = 0; i < bits.length; i++) {
       const b = contact(i);
-      oval(g, b.x, b.y, 16, 16, "#9dfaff");
+      if (!art(g, "shieldball", b.x, b.y, 38)) oval(g, b.x, b.y, 16, 16, "#9dfaff");
     }
     if (short > 0) ring(g, x, y, short * 189, "#ff3456");
     if (finish > 0)
@@ -539,11 +551,16 @@ export function passage(c: GameCtx, radio = false) {
       ring(g, px, py, 29, rail);
       line(g, px, py, px - flight * 56, py, rail + "99", 12);
     }
+    if (!art(g, "shieldball", px, py, 54, { rot: t * 4 })) {
     oval(g, px, py, 20, 20, "#4bfbe0");
     oval(g, px, py, 11, 11, "#205089");
+    }
+    line(g, x - 40, y, x - 66 - 9 * Math.sin(t * 40), y, "#50f3fe", 11);
+    if (!art(g, "shipside", x, y, 118, { wide: true })) {
     for (const j of [-1, 1]) line(g, x + 12, y, x - 26, y + 31 * j, "#73bde3", 17);
     oval(g, x, y, 45, 19, "#edf5ff");
     oval(g, x + 11, y - 6, 17, 11, "#23476b");
+    }
     if (immune > 0) ring(g, x, y, 47, "#baffff");
     if (charge > 0) ring(g, x, y, 54, "#ffee88", charge);
     g.restore();

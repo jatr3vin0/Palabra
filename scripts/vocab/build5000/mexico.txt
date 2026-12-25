@@ -1,0 +1,84 @@
+# Mexican Spanish first (owner, 25 Dec: "Tejado is not used much in Mexico"). Words of Spain, some of them rude in Mexico (coger, chaqueta), give their place in the list to everyday Mexican words.
+# old word|new word|English|example|English of the example
+tejado|colibrí|hummingbird|El colibrí bebe de la flor.|The hummingbird drinks from the flower.
+coger|platicar|to chat, to talk|Me gusta platicar con mi abuela.|I like to chat with my grandmother.
+móvil|limonada|lemonade|La limonada está muy fría.|The lemonade is very cold.
+zumo|popote|drinking straw|Bebo el jugo con un popote.|I drink the juice with a straw.
+aparcar|jalar|to pull|Hay que jalar la cuerda.|You have to pull the rope.
+aparcamiento|cochera|home garage|El carro está en la cochera.|The car is in the garage.
+frigorífico|licuadora|blender|Puse la fruta en la licuadora.|I put the fruit in the blender.
+grifo|regadera|shower head, shower|El agua de la regadera está caliente.|The water from the shower is hot.
+bocadillo|quesadilla|quesadilla|Quiero una quesadilla, por favor.|I want a quesadilla, please.
+camarero|mariachi|mariachi musician|El mariachi canta en la plaza.|The mariachi sings in the square.
+jersey|jaguar|jaguar|El jaguar vive en la selva.|The jaguar lives in the jungle.
+tarta|tamal|tamale|Este tamal está muy rico.|This tamale is very tasty.
+gamba|elote|corn on the cob|El elote tiene queso y limón.|The corn has cheese and lime.
+enfado|piñata|piñata|Los niños rompen la piñata.|The children break the piñata.
+ascensor|columpio|swing|La niña juega en el columpio.|The girl plays on the swing.
+bolígrafo|tijeras|scissors|Necesito unas tijeras para cortar el papel.|I need scissors to cut the paper.
+folio|martillo|hammer|Dame el martillo, por favor.|Give me the hammer, please.
+aseo|trapeador|mop|Limpio el piso con el trapeador.|I clean the floor with the mop.
+altavoz|cartero|mailman|El cartero trae una carta.|The mailman brings a letter.
+apetecer|apurarse|to hurry up|Hay que apurarse, ya es tarde.|We have to hurry, it is late.
+atasco|cubeta|bucket|Llena la cubeta de agua.|Fill the bucket with water.
+batido|licuado|milkshake, smoothie|Por favor, prepárame un licuado.|Please make me a milkshake.
+manta|cobija|blanket|Quiero una cobija más.|I want one more blanket.
+cometa|papalote|kite|El papalote vuela muy alto.|The kite flies very high.
+piscina|alberca|swimming pool|No había nadie en la alberca.|There was nobody in the pool.
+vosotros|ustedes|you (all)|Ustedes son mis amigos.|You are my friends.
+nevera|refrigerador|refrigerator|No hay nada en el refrigerador.|There is nothing in the refrigerator.
+acera|banqueta|sidewalk|Encontré una moneda en la banqueta.|I found a coin on the sidewalk.
+judía|frijol|bean|Planté un frijol en la maceta.|I planted a bean in the pot.
+enfadar|enojar|to make angry|No quiero enojar a mi mamá.|I don't want to make my mom angry.
+patata|papa|potato|Esta papa está muy caliente.|This potato is very hot.
+ordenador|computadora|computer|La computadora está a su izquierda.|The computer is on your left.
+chaqueta|chamarra|jacket|Dejé la chamarra en la clase.|I left the jacket in the classroom.
+billete|billete|bill, banknote|Encontré un billete en la calle.|I found a bill on the street.
+cubo|cubo|cube|
+parado|parado|standing; stopped|
+chofer|chofer|driver|
+pulgar|pulgar|thumb|
+piso|piso|floor, storey|
+menú|menú||Pídale el menú a la mesera.|Ask the waitress for the menu.
+cóctel|cóctel||El cóctel de camarones estaba muy rico.|The shrimp cocktail was very tasty.
+pelar|pelar||Me corté el dedo pelando papas.|I cut my finger peeling potatoes.
+escoba|escoba||Toma una escoba y ayúdanos a limpiar.|Take a broom and help us clean.
+resfriado|resfriado||Me dio un resfriado el mes pasado.|I caught a cold last month.
+margarita|margarita||Dejó de cortar margaritas.|She stopped picking daisies.
+cuerno|cuerno||¡Debes tomar el toro por los cuernos!|You must take the bull by the horns!
+portátil|portátil||Me senté y abrí mi computadora portátil.|I sat down and opened my laptop.
+# not for a family game → everyday Mexican words
+fusilar|lentes|glasses|Mi abuelo usa lentes para leer.|My grandfather wears glasses to read.
+fusilamiento|chile|chili pepper|Este chile pica mucho.|This chili is very hot.
+anticonceptivo|cacahuate|peanut|Al elefante le gusta el cacahuate.|The elephant likes the peanut.
+sida|nopal|prickly pear cactus|El nopal tiene muchas espinas.|The cactus has many thorns.
+autopsia|trompo|spinning top|El trompo gira muy rápido.|The top spins very fast.
+matadero|canica|marble (toy)|La canica rueda por el piso.|The marble rolls on the floor.
+ametralladora|yoyo|yo-yo|El yoyo sube y baja.|The yo-yo goes up and down.
+braga|maraca|maraca|Toca la maraca con la mano.|He plays the maraca with his hand.
+embrión|carretilla|wheelbarrow|Lleva la tierra en la carretilla.|He carries the soil in the wheelbarrow.
+chófer|florero|vase|Las flores están en el florero.|The flowers are in the vase.
+# wrong English
+billar|billar|billiards|
+altar|altar|altar|
+cenar|cenar|to have dinner|
+desayunar|desayunar|to have breakfast|
+plantar|plantar|to plant|
+sudar|sudar|to sweat|
+intermediar|intermediar|to mediate|
+rebajar|rebajar|to lower|
+alzheimer|alzheimer|Alzheimer's|
+paladar|paladar|palate|
+anochecer|anochecer|to get dark|
+enchufar|enchufar|to plug in|
+mecer|mecer|to rock|
+póster|póster|poster|
+calamar|calamar|squid|
+alfiler|alfiler|pin|
+condensar|condensar|to condense|
+escáner|escáner|scanner|
+caviar|caviar|caviar|
+estrenar|estrenar|to use for the first time|
+relatar|relatar|to tell (a story)|
+retroceder|retroceder|to go back|
+derrumbar|derrumbar|to knock down|

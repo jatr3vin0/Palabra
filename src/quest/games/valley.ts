@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [shelter beacons and rescue routes]
+import { art, floor, scene } from "./paint";
 import { POSES } from "../hero";
 import { across, more, stage } from "../stage";
 import { chosen, navigate } from "./listening";
@@ -573,17 +574,18 @@ export function patrol(c: GameCtx, radio = false) {
     sky.addColorStop(1, "#ffac69");
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    for (let i = 0; i < more(70); i++)
+    const painted = scene(g, ["sunset", "volcano", "lagoon", "space", "peaks"][valley], 0, { scroll: x * 0.12, bottom: 960 });
+    for (let i = 0; !painted && i < more(70); i++)
       oval(g, across(i * 89 + 720 - ((x * 0.1) % 720)), 300 + ((i * 57) % 288), 1.6, 1.6, "#fff8e1ab");
     const view = axes(c).wide,
       margin = 360 * (view - 1);
     g.save();
     g.scale(1 / view, 1);
     g.translate(margin, 0);
-    oval(g, 498, 576, 93, 93, light);
-    if (valley >= 2) oval(g, 462, 544, 74, 74, "#37295c");
-    for (let i = 0; i < 6; i++) slab(g, 399, 580 + i * 16, 205, 3 + i, "#df7962", 1);
-    for (let j = 0; j < 3; j++) {
+    if (!painted) oval(g, 498, 576, 93, 93, light);
+    if (valley >= 2 && !painted) oval(g, 462, 544, 74, 74, "#37295c");
+    for (let i = 0; !painted && i < 6; i++) slab(g, 399, 580 + i * 16, 205, 3 + i, "#df7962", 1);
+    for (let j = 0; !painted && j < 3; j++) {
       g.beginPath();
       g.moveTo(stage.l - margin, 1000);
       for (let i = stage.l - margin; i <= stage.r + 12 + margin; i += 12) {
@@ -594,7 +596,15 @@ export function patrol(c: GameCtx, radio = false) {
       g.fillStyle = ["#6d3963", "#432853", "#241e45"][j];
       g.fill();
     }
-    for (let i = stage.l - margin; i < stage.r + margin; i += 10) {
+    g.save();
+    g.beginPath(); g.moveTo(stage.l - margin - 12, 1100);
+    for (let i = stage.l - margin - 12; i <= stage.r + margin + 12; i += 12) g.lineTo(i, land(x + i - 360));
+    g.lineTo(stage.r + margin + 12, 1100); g.closePath(); g.clip();
+    const soil = floor(g, ["meadow", "cave", "earth", "dungeon", "snow"][valley], stage.l - margin - 12, 690, stage.r - stage.l + 2 * margin + 24, stage.b - 670, { size: 300, ox: -x });
+    if (soil) { const shade = g.createLinearGradient(0, 760, 0, 1000); shade.addColorStop(0, "#0000"); shade.addColorStop(1, "#0a0c2299"); g.fillStyle = shade; g.fillRect(stage.l - margin - 12, 690, stage.r - stage.l + 2 * margin + 24, stage.b - 670); }
+    g.restore();
+    if (soil) for (let i = stage.l - margin; i < stage.r + margin; i += 10) line(g, i, land(x + i - 360), i + 10, land(x + i - 350), ["#5f9a3c", "#ff8a4a", "#c98d4e", "#8fa0e8", "#ffffff"][valley], 6);
+    else for (let i = stage.l - margin; i < stage.r + margin; i += 10) {
       const Y = land(x + i - 360);
       slab(g, i, Y, 11, 1000 - Y, "#15192e", 0);
       line(g, i, Y, i + 10, land(x + i - 350), "#ef9a76", 4);
@@ -602,9 +612,11 @@ export function patrol(c: GameCtx, radio = false) {
     for (let i = 0; i < hubs.length; i++) {
       const X = sx(hubs[i]),
         Y = land(hubs[i]);
+      if (!art(g, "keep", X, Y + 20, 168, { wide: true, at: 1 })) {
       slab(g, X - 85, Y - 73, 170, 90, "#106369");
       slab(g, X - 53, Y - 59, 106, 72, "#12293a");
       line(g, X - 88, Y - 72, X + 88, Y - 72, "#72ffbc", 10);
+      }
       text(g, "✚", X, Y - 27, 37, "#81ffb6");
       if (dispatch && dispatch.options[i]) {
         line(g, X, Y - 72, X, Y - 137, "#b7fff7", 4);
@@ -633,6 +645,7 @@ export function patrol(c: GameCtx, radio = false) {
         Y = a.y;
       if (a.mode === "lifting") line(g, X, Y, X, Y + 48, "#ff80bc99", 31);
       if (a.swarm) {
+        if (art(g, "wasp1", X, Y, 48)) continue;
         line(g, X - 18, Y - 12, X, Y + 10, "#ffae55", 8);
         line(g, X + 18, Y - 12, X, Y + 10, "#ffae55", 8);
         continue;
@@ -640,6 +653,7 @@ export function patrol(c: GameCtx, radio = false) {
       if (a.hunter) ring(g, X, Y, 48, "#ff3046");
 
       if (a.pod) ring(g, X, Y, 43, "#e4a2ff");
+      if (art(g, a.pod ? "alien3a" : a.mode === "rogue" ? "bossalien" : "hoverer", X, Y, a.pod ? 70 : 78)) continue;
       oval(g, X, Y - 8, 23, 22, "#ed647e");
       oval(g, X, Y - 11, 16, 14, "#361c4e");
       oval(g, X, Y + 4, 46, 14, a.mode === "rogue" ? "#ff6043" : "#bb477a");
@@ -661,7 +675,7 @@ export function patrol(c: GameCtx, radio = false) {
     if (dispatch) {
       line(g, 360, y, 360, y + 55, "#61faff99", 23);
       g.save();
-      g.translate(360, y + 65);
+      g.translate(360, y + 96);
       g.scale(0.65, 0.65);
       runner(g, 0, 0, 0, "#ffe977", { friend: true });
       g.restore();
@@ -671,6 +685,7 @@ export function patrol(c: GameCtx, radio = false) {
       for (let j = -1; j <= 1; j += 2) {
         const X = 360 - face * 67;
         line(g, X - 49 * face, y + j * 44, X, y + j * 44, "#71ffeb", 7);
+        if (art(g, "shipside", X, y + j * 44, 62, { wide: true, flip: face < 0 })) continue;
         g.save();
         g.translate(X, y + j * 44);
         g.rotate((face * Math.PI) / 2);
@@ -681,8 +696,11 @@ export function patrol(c: GameCtx, radio = false) {
     if (respawn <= 0) {
       g.save();
       g.translate(360, y);
+      line(g, -46 * face, 0, (-72 - 9 * Math.sin(time * 40)) * face, 0, "#61f4ff", 10);
+      if (!art(g, "shipside", 0, 0, 124, { wide: true, flip: face < 0, rot: vy * 0.0007 * face })) {
       g.rotate((face * Math.PI) / 2 + vy * 0.0007 * face);
       g.drawImage(ship, -49, -49, 98, 98);
+      }
       if (inv > 0) ring(g, 0, 0, 52, "#aafffb");
       g.restore();
     }

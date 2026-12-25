@@ -1,6 +1,8 @@
 // Simón Dice: an echo duel. The ogre blocks the bridge; repeat the called words on the drums and every
 // right beat blasts them backwards. While you hesitate they drum you toward your own edge.
-import { across, more } from "../stage";
+import { across, more, stage } from "../stage";
+import { drawArt } from "../art";
+import { fill, floor, hasArt, scene, who } from "./paint";
 import { padStart } from "./padStart";
 import { onSurge } from "./surge";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -260,6 +262,8 @@ export function chimes(c: GameCtx) {
       drop = fall > 0.45 ? (fall - 0.45) ** 2 * 900 : 0,
       arms = boom > 0 ? Math.sin(boom * 22) : 0,
       hide = recoil > 0.3 ? "#fff3d0" : look.ogre;
+    const beat = Math.floor(t * 5) % 2, pose = fall ? (fall < 0.45 ? 10 : 11) : recoil > 0 ? 9 : red > 0 ? 7 : boom > 0 ? (boom > 0.35 ? 4 : 5) : c.progress > c.goal * 0.7 ? 6 : phase === "listen" ? 2 + beat : 1;
+    if (who(g, `ogro-${pose}`, X, 428 + drop, 265, t, { hit: recoil, shadow: !fall, rot: fall ? Math.min(1.2, fall * 0.8) : 0 })) return;
     g.save();
     actor(g, X);
     g.translate(X, 424 + drop - Math.abs(Math.sin(t * 4)) * 4);
@@ -307,14 +311,20 @@ export function chimes(c: GameCtx) {
   function draw(g: G) {
     g.save();
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
+    const painted = scene(g, "g10", zone, { bottom: 560 });
+    if (!painted) {
     sky(g, ...look.sky);
     if (zone === 4) for (let i = 0; i < more(30); i++) oval(g, across(i * 137), 120 + ((i * 71) % 300), 2, 2, "#ffffff99");
     else oval(g, 560, 220, 48, 48, "#fff7d8aa");
     poly(g, look.far, -20, 470, 80, 300, 170, 400, 300, 270, 430, 410, 560, 290, 740, 440, 740, 560, -20, 560);
+    }
     // the bridge deck between two cliffs, with a drop at both ends
     poly(g, "#00000040", 40, 430, 680, 430, 640, 500, 80, 500);
-    slab(g, 36, 418, 648, 26, look.deck, 6);
-    for (let i = 0; i < 13; i++) line(g, 60 + i * 50, 420, 60 + i * 50, 442, "#00000044", 4);
+    if (hasArt("ram")) for (let i = 0; i < 12; i++) fill(g, "log", 36 + i * 54, 414, 56, 34);
+    else {
+      slab(g, 36, 418, 648, 26, look.deck, 6);
+      for (let i = 0; i < 13; i++) line(g, 60 + i * 50, 420, 60 + i * 50, 442, "#00000044", 4);
+    }
     for (const k of [58, 662]) {
       line(g, k, 418, k, 120, "#00000055", 6);
       for (let i = 0; i < 4; i++) poly(g, "#ff4a3a", k - 14 + i * 9, 446, k - 6 + i * 9, 446, k - 10 + i * 9, 462);
@@ -330,7 +340,7 @@ export function chimes(c: GameCtx) {
     runner(g, 0, 0, fall ? t : phase === "echo" ? t * 0.35 : t * 0.15, "#18bbb6");
     g.restore();
     // drums
-    slab(g, -20, 470, 760, 560, "#160f22cc", 0);
+    if (!floor(g, "wood", stage.l, 470, stage.r - stage.l, stage.b - 470, { size: 420, mood: zone, dim: 0.35 })) slab(g, -20, 470, 760, 560, "#160f22cc", 0);
     line(g, -20, 472, 740, 472, "#ffd86a", 5);
     const said = phase === "listen" && spoken > 0 && clock > 0.2 ? seq[spoken - 1] : -1;
     [0, 1, 2, 3]
@@ -345,10 +355,15 @@ export function chimes(c: GameCtx) {
         g.save();
         actor(g, X);
         oval(g, X, Y + 40, 124, 104, "#00000066");
-        oval(g, X, Y + 26, 120, 100, "#7a2f2a");
-        for (let k = 0; k < 7; k++) line(g, X - 100 + k * 33, Y + 56 - Math.abs(k - 3) * 9, X - 90 + k * 30, Y + 108 - Math.abs(k - 3) * 12, "#ffd86a", 4);
-        oval(g, X, Y, 122, 102, rim);
-        oval(g, X, Y, 108, 89, active ? "#ffffff" : "#fff1d2");
+        if (drawArt(g, "drumtop", X, Y + 6, 262)) {
+          g.lineWidth = active ? 16 : 9; g.strokeStyle = rim; g.beginPath(); g.ellipse(X, Y + 5, 103, 103, 0, 0, 6.29); g.stroke();
+          if (active) { g.globalAlpha = 0.6; oval(g, X, Y + 5, 100, 100, "#ffffff"); g.globalAlpha = 1; }
+        } else {
+          oval(g, X, Y + 26, 120, 100, "#7a2f2a");
+          for (let k = 0; k < 7; k++) line(g, X - 100 + k * 33, Y + 56 - Math.abs(k - 3) * 9, X - 90 + k * 30, Y + 108 - Math.abs(k - 3) * 12, "#ffd86a", 4);
+          oval(g, X, Y, 122, 102, rim);
+          oval(g, X, Y, 108, 89, active ? "#ffffff" : "#fff1d2");
+        }
         g.restore();
         g.restore();
         if (covered()) text(g, "?", X, Y + 2, 96, rim);

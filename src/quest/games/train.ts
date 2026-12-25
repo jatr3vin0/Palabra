@@ -1,5 +1,9 @@
 // Arma la Frase: the sentence train. Hook the word wagons in the order you hear them while the bridge
 // crumbles behind the last one. A finished sentence gives full steam and the train leaps the canyon.
+import { emoji } from "../draw";
+import { pictureOf } from "../words";
+import { stage } from "../stage";
+import { art, fill, floor, hasArt, scene } from "./paint";
 import { mission, onSurge } from "./review";
 import type { GameDef } from "../engine";
 import { clamp, shuffle } from "../draw";
@@ -196,6 +200,14 @@ export const frases: GameDef = mission({
     function wagon(g: G, q: Wagon, x: number, y: number, w: number, dim = false) {
       const h = Math.min(92, w * 0.46),
         k = w / 200;
+      if (fill(g, "wagon", x - w * 0.55, y - h * 1.62, w * 1.1, h * 1.72)) { // the word stands on its side board
+        if (dim) { g.globalAlpha = 0.72; slab(g, x - w * 0.5, y - h * 1.6, w, h * 1.55, "#0c1430", 8); g.globalAlpha = 1; }
+        slab(g, x - w * 0.485, y - h * 1.58, w * 0.97, 9 * k + 3, dim ? "#20263f" : q.color, 4);
+        g.font = "900 40px system-ui";
+        const size = Math.min(46 * Math.max(0.62, k), (w * 0.82 * 40) / Math.max(1, g.measureText(q.s).width));
+        text(g, q.s, x, y - h * 1.02, size, dim ? "#8f9cc8" : "#4a2430", dim ? "#1a2038" : "#ffffff");
+        return;
+      }
       for (const j of [-1, 1]) {
         oval(g, x + j * w * 0.29, y - 9 * k, 17 * k, 17 * k, "#20151c");
         oval(g, x + j * w * 0.29, y - 9 * k, 7 * k, 7 * k, "#c9c4b0");
@@ -210,6 +222,7 @@ export const frases: GameDef = mission({
       text(g, q.s, x, y - 21 * k - h / 2, size, dim ? "#8f9cc8" : "#4a2430", dim ? "#1a2038" : "#ffffff");
     }
     function engine(g: G, x: number, y: number) {
+      if (art(g, "loco", x - 4, y + 6 + Math.sin(t * 22) * 1.2, 158, { at: 1 })) return;
       for (const [j, r] of [
         [-52, 15],
         [-20, 15],
@@ -294,16 +307,19 @@ export const frases: GameDef = mission({
       draw(g) {
         g.save();
         if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
-        sky(g, ...look.sky);
+        const land = scene(g, ["desert", "meadow", "snow", "sunset", "night"][zone], 0, { bottom: 620, scroll: t * 26 });
+        if (!land) sky(g, ...look.sky);
         const far = t * 26,
           went = wait > 0 && success ? 1 - wait / whole : 0;
-        if (zone === 4) for (let i = 0; i < 34; i++) oval(g, (i * 137) % 720, 120 + ((i * 71) % 260), 2, 2, "#ffffffaa");
+        if (land) {
+          // (the painted land rolls by)
+        } else if (zone === 4) for (let i = 0; i < 34; i++) oval(g, (i * 137) % 720, 120 + ((i * 71) % 260), 2, 2, "#ffffffaa");
         else oval(g, 470, 220, 44, 44, "#fff7d8cc");
-        for (let i = -1; i < 5; i++) {
+        if (!land) for (let i = -1; i < 5; i++) {
           const x = i * 210 + (far % 210);
           poly(g, look.far, x - 30, 520, x + 26, 330 + ((i + 5) % 2) * 26, x + 130, 330 + ((i + 5) % 2) * 26, x + 190, 520);
         }
-        for (let i = -1; i < 4; i++) {
+        if (!land) for (let i = -1; i < 4; i++) {
           const x = i * 290 + ((far * 2.2) % 290);
           poly(g, look.near, x, 610, x + 40, 420, x + 150, 420, x + 176, 610);
         }
@@ -320,6 +336,7 @@ export const frases: GameDef = mission({
           g.save();
           g.translate(x, rail + drop);
           if (broken) g.rotate(drop * 0.02);
+          if (hasArt("trestle")) { if (i % 4 === 0) { g.save(); g.beginPath(); g.rect(-70, -8, 140, 170); g.clip(); fill(g, "trestle", -66, -12, 132, 150); g.restore(); } line(g, -17, 0, 17, 0, "#c9c4b0", 6); g.restore(); continue; }
           slab(g, -13, 4, 26, 11, "#7a4b2e", 3);
           line(g, -17, 0, 17, 0, "#c9c4b0", 6);
           if (!broken && i % 4 === 0) line(g, 0, 16, 0, 130, "#5a3622", 11);
@@ -352,7 +369,7 @@ export const frases: GameDef = mission({
         g.restore();
         if (speed > 3) for (let i = 0; i < 9; i++) line(g, ((i * 173 + t * 1500) % 900) - 120, 150 + i * 34, ((i * 173 + t * 1500) % 900) - 10, 150 + i * 34, "#ffffff66", 4);
         // Yard
-        slab(g, -20, 590, 760, 430, look.yard, 0);
+        if (!floor(g, ["desert", "meadow", "snow", "sunset", "night"][zone], stage.l, 590, stage.r - stage.l, stage.b - 590, { size: 380, dim: 0.16 })) slab(g, -20, 590, 760, 430, look.yard, 0);
         line(g, -20, 590, 740, 590, "#00000055", 8);
         const rows = Math.max(0, ...tiles.map((q) => q.row)) + 1;
         for (let r = 0; r < rows; r++) {
@@ -377,6 +394,7 @@ export const frases: GameDef = mission({
           for (let r = 0; r < rows; r++) {
             const x = r % 2 ? 210 : 510,
               y = rowY(r);
+            if (art(g, "tunnel", x, y + 8, 158, { at: 1 })) continue;
             slab(g, x - 74, y - 122, 148, 126, look.near, 40);
             slab(g, x - 74, y - 122, 148, 22, "#ffffff3a", 12);
             for (const k of [-1, 1]) oval(g, x + k * 68, y - 52, 12, 54, "#160d18");
@@ -394,12 +412,9 @@ export const frases: GameDef = mission({
           g.restore();
         }
         if (ph.emoji) {
-          slab(g, 588, 142, 112, 112, "#6b452b", 16);
-          slab(g, 594, 148, 100, 100, "#fff6dc", 12);
-          g.font = "62px system-ui";
-          g.textAlign = "center";
-          g.textBaseline = "middle";
-          g.fillText(ph.emoji, 644, 201);
+          slab(g, 588, 160, 112, 112, "#6b452b", 16);
+          slab(g, 594, 166, 100, 100, "#fff6dc", 12);
+          emoji(g, pictureOf(ph.es, ph.emoji), 644, 217, 78);
         }
         bits.draw(g);
         if (!round && !keyed && !wait && level < 3) {

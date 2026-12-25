@@ -1,4 +1,5 @@
 import { chosen, navigate } from "./listening";
+import { art, fill, scene } from "./paint";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -369,6 +370,10 @@ export function ascent(c: GameCtx, radio = false) {
     grad.addColorStop(1, ["#ffdeac", "#ffba86", "#6ca4c9"][band]);
     g.fillStyle = grad;
     g.fillRect(0, 0, 720, 1000);
+    // Every flag lifts the climb into a new land: hills, the peaks above the clouds, the stars.
+    const lands = [["meadow", "peaks", "space"], ["sunset", "peaks", "night"], ["desert", "g16", "peaks"], ["jungle", "peaks", "space"], ["snow", "peaks", "night"]][climate];
+    const painted = scene(g, lands[band], climate === 1 || climate === 4 || band === 2 ? climate : 0, { rise: clamp((home + (top - home) * 0.5) / 45 * 3 - band, 0, 1) });
+    if (!painted) {
     const sunX = climate % 2 ? 135 : 572;
     oval(g, sunX, 324, 85, 85, glow[climate] + "55");
     oval(g, sunX, 324, 66, 66, glow[climate]);
@@ -385,7 +390,12 @@ export function ascent(c: GameCtx, radio = false) {
       oval(g, u, y, 102, 22, "#fff4");
       oval(g, u + 14, y - 19, 47, 28, "#fff3");
     }
-    for (let i = 0; i < 8; i++) {
+    }
+    for (let i = 0; painted && i < 6; i++) {
+      const y = ((i * 247 + cam * 0.45) % 1300) - 120;
+      art(g, "cloudy", ((i * 211 + 16 * t) % 980) - 130, y, 60 + (i % 3) * 22, { alpha: 0.4 });
+    }
+    for (let i = 0; !painted && i < 8; i++) {
       const u = i * 117 - 47,
         y = 595 + Math.sin(i * 5 + cam * 0.0006) * 119;
       g.beginPath();
@@ -400,8 +410,11 @@ export function ascent(c: GameCtx, radio = false) {
         const u = pos(a, t),
           y = screen(a.h);
         if (y < 110 || y > 1220 || a.gone) continue;
-        slab(g, u - a.w / 2, y, a.w, 34, "#25405b", 17);
-        slab(g, u - a.w / 2, y, a.w, 21, a.crack ? "#ff9564" : a.amp ? "#8eddff" : "#63efb1", 12);
+        const wood = fill(g, a.crack ? "platlava" : a.amp ? "platbrass" : climate === 4 || band === 1 ? "platsnow" : climate === 2 ? "platstone" : "platgrass", u - a.w / 2 - 6, y - 8, a.w + 12, a.n % 15 === 0 ? 96 : a.amp ? 62 : 66);
+        if (!wood) {
+          slab(g, u - a.w / 2, y, a.w, 34, "#25405b", 17);
+          slab(g, u - a.w / 2, y, a.w, 21, a.crack ? "#ff9564" : a.amp ? "#8eddff" : "#63efb1", 12);
+        }
 
         if (a.n % 15 === 7 && a === pair[0]) {
           oval(g, 360, y, 24, 24, "#171436");
@@ -409,16 +422,14 @@ export function ascent(c: GameCtx, radio = false) {
         }
 
         if (!a.crack && (a.spring || a.n % 15 === 13 || a.n % 15 === 6)) txt(g, "↟", u, y + 10, 28, "#152748");
-        if (a.crack) for (let i = -1; i <= 1; i++) line(g, u + 38 * i, y, u + 38 * i - 10, y + 23, "#743e38", 5);
-        if (a.amp) txt(g, "↔", u, y + 10, 25, "#1d4059");
-        if (a.spring) for (let i = 0; i < 3; i++) slab(g, u - 35, y - 10 - i * 10, 70, 8, "#ffdb55");
-        if (a.n % 15 === 0) txt(g, "⚑", u + 230, y - 27, 52);
+        if (a.crack && !wood) for (let i = -1; i <= 1; i++) line(g, u + 38 * i, y, u + 38 * i - 10, y + 23, "#743e38", 5);
+        if (a.amp) txt(g, "↔", u, y + 20, 25, "#1d4059");
+        if (a.spring && !art(g, "mushroom", u, y + 6, 74, { at: 1 })) for (let i = 0; i < 3; i++) slab(g, u - 35, y - 10 - i * 10, 70, 8, "#ffdb55");
+        if (a.n % 15 === 0 && !art(g, a.n === summit ? "e-finish" : "banner", u + 224, y + 4, 112, { at: 1 })) txt(g, "⚑", u + 230, y - 27, 52);
         if (a.n % 15 === 10 && a === pair[0] && !sleeping.has(a.n)) {
           const ex = enemy(a.n),
             ey = y - 119;
-          oval(g, ex, ey, 37, 26, "#902d52");
-          oval(g, ex, ey - 6, 34, 23, "#ff6073");
-          for (const j of [-1, 1]) oval(g, ex + j * 12, ey - 7, 6, 9, "#fff6ca");
+          if (!art(g, "bat", ex, ey + Math.sin(t * 9) * 5, 92, { rot: Math.sin(t * 5) * 0.12 })) oval(g, ex, ey, 37, 26, "#902d52");
         }
       }
     if (kit) {
@@ -455,7 +466,7 @@ export function ascent(c: GameCtx, radio = false) {
       g.save();
       g.translate(x, screen(h) - 67);
       g.rotate(bank * 0.43);
-      for (const side of [-1, 1]) {
+      if (!art(g, "hangglider", 0, -34, 138)) for (const side of [-1, 1]) {
         line(g, 0, 12, side * 98, -44, "#f4f6ff", 4);
         g.beginPath();
         g.moveTo(0, -88);

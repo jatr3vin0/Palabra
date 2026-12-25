@@ -1,4 +1,5 @@
 import { across, first, stage } from "../stage";
+import { art, fill, scene } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -42,6 +43,11 @@ function wing(g: G, p: Flyer, ally: boolean) {
   g.translate(p.x, p.y);
   const m = g.getTransform();
   g.scale(p.dir * 0.78 * Math.min(1.12, Math.hypot(m.b, m.d) / Math.hypot(m.a, m.c)), 0.78);
+  if (art(g, `${ally ? "ride" : "rideenemy"}${p.flap > 0 ? 2 : 1}`, 0, -14, ally ? 142 : p.mind === 2 ? 164 : 148)) {
+    if (ally) { g.beginPath(); g.rect(-90, -190, 180, 192); g.clip(); runner(g, -9, 30, 0, "#075972"); } // (in the saddle: the legs are behind the bird)
+    g.restore();
+    return;
+  }
   const color = ally ? "#32efe0" : p.mind === 1 ? "#eb5576" : p.mind === 2 ? "#a8bcca" : "#596dff";
   const dark = ally ? "#075972" : "#5d243e";
   // Two sweeping tails and layered feathers show direction even in silhouette.
@@ -555,11 +561,12 @@ export function roost(c: GameCtx, radio = false) {
     sky.addColorStop(1, "#ffa95c");
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    oval(g, 478 - zone * 65, 535, 129, 129, "#ffda91");
-    if (zone >= 3) oval(g, 478 - zone * 65 + 29, 510, 116, 116, "#332147");
+    const painted = scene(g, ["sunset", "lagoon", "castle", "night", "volcano"][zone], zone === 2 ? 1 : 0, { bottom: 960 });
+    if (!painted) oval(g, 478 - zone * 65, 535, 129, 129, "#ffda91");
+    if (zone >= 3 && !painted) oval(g, 478 - zone * 65 + 29, 510, 116, 116, "#332147");
     if (zone >= 2)
       for (let i = 0; i < 14; i++) slab(g, stage.l + ((i * 67 + time * 113) % (stage.r - stage.l + 60)) - 58, 297 + i * 17, 53, 3, "#ffffff52", 2);
-    for (let j = 0; j < 3; j++) {
+    for (let j = 0; !painted && j < 3; j++) {
       g.fillStyle = ["#b05a74", "#743967", "#482951"][j];
       g.beginPath();
       g.moveTo(stage.l, 970);
@@ -571,12 +578,15 @@ export function roost(c: GameCtx, radio = false) {
     for (const b of ledges) {
       if (b.end && b.end - age < 2.3) ring(g, b.x, b.y, 32, "#ff593f", 1 - (b.end - age) / 2.3);
       const X = b.x - b.w / 2;
+      const parts = Math.max(1, Math.round(b.w / 190));
+      if ([...Array(parts)].every((_, i) => fill(g, b.wood ? "platwood" : ["platgrass", "platgrass", "platstone", "platstone", "platlava"][zone], X + (i * b.w) / parts, b.y - 5, b.w / parts + 2, 50))) continue;
       slab(g, X + 12, b.y, b.w - 24, 42, "#302147", 16);
       slab(g, X, b.y, b.w, 24, "#523659", 7);
       slab(g, X, b.y, b.w, 9, b.wood ? "#affeef" : "#fac579", 5);
       for (let j = 24; j < b.w - 12; j += 27) oval(g, X + j, b.y + 21, 4, 4, "#dc8374");
     }
-    slab(g, 0, 878, 720, 124, "#51244a", 0);
+    const lava = g.createLinearGradient(0, 878, 0, 1000); lava.addColorStop(0, "#ff7a2c"); lava.addColorStop(0.35, "#d23a1c"); lava.addColorStop(1, "#5a1420");
+    g.fillStyle = lava; g.fillRect(stage.l - 20, 878, stage.r - stage.l + 40, stage.b - 860);
     for (let j = 0; j < 40 + Math.ceil((stage.r - stage.l - 720) / 19); j++) {
       const X = first(19) + j * 19,
         Y = 882 + Math.sin(time * 4 + j) * 6;
@@ -594,8 +604,10 @@ export function roost(c: GameCtx, radio = false) {
     }
     for (const e of eggs) {
       if (e.order) say(g, String(e.order), e.x, e.y - 50, 30);
+      if (!art(g, "eggsteel", e.x, e.y, 66)) {
       oval(g, e.x, e.y, 22, 31, "#fff3c6");
       oval(g, e.x - 5, e.y, 6, 8, "#dda34c");
+      }
       ring(g, e.x, e.y, 35, "#ff8e67", 1 - e.age / (8 - level * 0.24));
     }
     if (respawn <= 0) {
@@ -608,11 +620,14 @@ export function roost(c: GameCtx, radio = false) {
       textArrow(g, hero.x, hero.y - 95);
       if (timer > 3.8) ring(g, clamp(troll, 60, 660), 856, 33 + Math.cos(time * 11) * 7, "#ff773b");
       if (dragon >= -65 && dragon < 830) {
+        if (art(g, "bat", dragon, dy, 126, { wide: true })) ring(g, dragon + 27, dy, 14, "#ffdf54");
+        else {
         oval(g, dragon, dy, 47, 22, "#671e37");
         for (let i = 0; i < 5; i++)
           oval(g, dragon - 15 - i * 14, dy - Math.sin(time * 9 + i) * 11, 22 - i * 3, 17 - i * 2, "#ee4632");
         oval(g, dragon + 15, dy - 8, 7, 7, "#ffec47");
         ring(g, dragon + 27, dy, 14, "#ffdf54");
+        }
       }
     }
     slab(g, 0, 173, 720, 68, "#131634");

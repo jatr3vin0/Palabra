@@ -3,10 +3,14 @@
  * object react (mud swallows your boots, the castle shakes, the candle flares), speaks its Spanish name and
  * sentence, and shows both languages. Words found here also feed the word bank the games drill.
  */
-import { DH, DW, sfx, type Dir, type Pt, type Scene } from "./engine";
+import { DW, sfx, type Dir, type Pt, type Scene } from "./engine";
 import { FX, backdrop, card, clamp, emoji, lin, person, pilgrimLook, rng, txt } from "./draw";
-import { first, stage } from "./stage";
+import { stage } from "./stage";
+import { drawArt, drawBg, drawGround } from "./art";
+import { drawCast } from "./cast";
+import { DECOR } from "./map";
 import { S } from "./store";
+import { pictureOf } from "./words";
 import type { Fx, VObj, Village } from "./villageData";
 
 export type VHooks = { touch(o: VObj, first: boolean, found: number, total: number): void; complete(): void };
@@ -22,16 +26,11 @@ export class VillageScene implements Scene {
   anim: number[];
   touched: Set<string>;
   pending = -1;
-  private specks: Array<{ x: number; y: number; r: number }>;
-  private deco: Array<{ x: number; y: number; e: string; s: number }>;
   held: (d: Dir) => boolean = () => false;
 
   constructor(public v: Village, private hooks: VHooks) {
     this.touched = new Set(S().villages?.[v.id] ?? []);
     this.anim = v.objs.map(() => -1);
-    const r = rng(v.id.length * 977 + v.id.charCodeAt(0));
-    this.specks = Array.from({ length: 90 }, () => ({ x: r() * DW, y: TOP + 40 + r() * (DH - TOP), r: 2 + r() * 5 }));
-    this.deco = Array.from({ length: 12 }, (_, i) => ({ x: 40 + r() * 640, y: TOP + 20 + r() * 640, e: v.decor[i % v.decor.length], s: 34 + r() * 26 }));
   }
   get total(): number { return this.v.objs.length; }
   get found(): number { return this.v.objs.filter((o) => this.touched.has(o.es)).length; }
@@ -125,10 +124,10 @@ export class VillageScene implements Scene {
       if (o.fx === "fire") g.scale(1 + Math.sin(a * 30) * 0.06 * f, 1 + Math.sin(a * 24) * 0.1 * f);
       if (o.fx === "burst") g.scale(1 + 0.18 * Math.sin(k * Math.PI), 1 + 0.18 * Math.sin(k * Math.PI));
     }
-    if (o.kind === "dust") this.drawDust(g, o);
-    else if (o.kind === "cell") this.drawCell(g, o);
-    else if (o.kind === "giant") this.drawGiant(g, o);
-    else emoji(g, o.emoji, 0, 0, o.size * 0.86);
+    if (o.kind === "dust") { if (!drawArt(g, "dustpile", 0, 0, o.size)) this.drawDust(g, o); }
+    else if (o.kind === "cell") { if (!drawArt(g, "celldoor", 0, 0, o.size)) this.drawCell(g, o); }
+    else if (o.kind === "giant") drawCast(g, "gigante", 0, o.size * 0.5, 1, this.t, { tall: o.size * 1.25, face: -1, shadow: false });
+    else emoji(g, pictureOf(o.es, o.emoji), 0, 0, o.size * 0.98);
     g.restore();
     if (seen) this.label(g, o);
   }
@@ -146,7 +145,8 @@ export class VillageScene implements Scene {
     g.save(); g.translate(o.x, o.y);
     g.fillStyle = "rgba(30,18,8,.35)"; g.beginPath(); g.ellipse(0, 10, rx * 1.06, ry * 1.12, 0, 0, 6.283); g.fill();
     g.fillStyle = lin(g, 0, -ry, 0, ry, [[0, "#7a5632"], [1, "#4a3018"]]); g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, 6.283); g.fill();
-    g.fillStyle = "rgba(255,255,255,.14)"; g.beginPath(); g.ellipse(-rx * 0.25, -ry * 0.35, rx * 0.4, ry * 0.18, -0.2, 0, 6.283); g.fill();
+    drawArt(g, "mudpool", 0, 0, rx * 2.16, { wide: true });
+    g.fillStyle = "rgba(255,255,255,.06)"; g.beginPath(); g.ellipse(-rx * 0.25, -ry * 0.35, rx * 0.4, ry * 0.18, -0.2, 0, 6.283); g.fill();
     for (let i = 0; i < 6; i++) { // bubbles plop up
       const ph = (this.t * 0.8 + i * 0.37) % 1, bx = Math.sin(i * 2.3) * rx * 0.6, by = Math.cos(i * 1.7) * ry * 0.55;
       g.strokeStyle = `rgba(210,170,120,${0.7 * (1 - ph)})`; g.lineWidth = 3; g.beginPath(); g.arc(bx, by, 4 + ph * 12, 0, 6.283); g.stroke();
@@ -178,15 +178,6 @@ export class VillageScene implements Scene {
     for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(i * w * 0.18, -h / 2 + 4); g.lineTo(i * w * 0.18, h / 2 - 4); g.stroke(); }
     g.beginPath(); g.moveTo(-w / 2, -h * 0.1); g.lineTo(w / 2, -h * 0.1); g.stroke();
   }
-  private drawGiant(g: CanvasRenderingContext2D, o: VObj): void {
-    const s = o.size;
-    g.fillStyle = lin(g, 0, -s * 0.3, 0, s * 0.4, [[0, "#6d7fa8"], [1, "#3f4c70"]]);
-    g.beginPath(); g.ellipse(0, s * 0.12, s * 0.5, s * 0.3, 0, 0, 6.283); g.fill();
-    g.fillStyle = "#8a99bf"; g.beginPath(); g.arc(-s * 0.32, -s * 0.1, s * 0.22, 0, 6.283); g.fill();
-    g.strokeStyle = "#1f2540"; g.lineWidth = 5; g.lineCap = "round";
-    g.beginPath(); g.moveTo(-s * 0.42, -s * 0.12); g.lineTo(-s * 0.34, -s * 0.09); g.moveTo(-s * 0.28, -s * 0.09); g.lineTo(-s * 0.2, -s * 0.12); g.stroke();
-    txt(g, "Z z z", -s * 0.1 + Math.sin(this.t * 2) * 6, -s * 0.38 - ((this.t * 14) % 14), { size: 30, color: "rgba(255,255,255,.9)" });
-  }
 
   aside = 205; // the word card stands on the right
   private cam = NaN;
@@ -200,14 +191,14 @@ export class VillageScene implements Scene {
     const v = this.v;
     const L = stage.l, W = stage.r - L, H = stage.b - stage.t;
     g.save(); g.translate(L, stage.t); backdrop(g, W, Math.max(H, 1000), v.pal, this.t); g.restore();
-    g.fillStyle = lin(g, 0, TOP - 20, 0, stage.b, [[0, v.ground[0]], [1, v.ground[1]]]);
-    g.fillRect(L, TOP - 20, W, stage.b);
-    g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(L, TOP - 22, W, 4);
-    g.fillStyle = v.speck;
-    for (const p of this.specks) for (let x = first(720, p.x); x < stage.r; x += 720) { const s = { ...p, x }; g.globalAlpha = 0.35; g.beginPath(); g.ellipse(s.x, s.y, s.r * 1.6, s.r, 0, 0, 6.283); g.fill(); }
-    g.globalAlpha = 1;
-    for (const p of this.deco) for (let x = first(720, p.x); x < stage.r + 40; x += 720) { const d = { ...p, x }; g.globalAlpha = 0.45; emoji(g, d.e, d.x, d.y, d.s, false); }
-    g.globalAlpha = 1;
+    const far = TOP - 60; // the painted land stands behind, the painted ground lies in front, seen a little from above
+    const painted = drawBg(g, v.pal, L, stage.t, W, far - stage.t + 70) && drawGround(g, v.pal, L, far, W, stage.b - far, { squash: 0.62, oy: far });
+    if (painted) { g.globalAlpha = 0.3; g.fillStyle = v.ground[0]; g.fillRect(L, far, W, stage.b - far); g.globalAlpha = 1; g.fillStyle = lin(g, 0, far, 0, far + 90, [[0, "rgba(255,255,255,.28)"], [1, "rgba(255,255,255,0)"]]); g.fillRect(L, far, W, 90); }
+    else { g.fillStyle = lin(g, 0, TOP - 20, 0, stage.b, [[0, v.ground[0]], [1, v.ground[1]]]); g.fillRect(L, TOP - 20, W, stage.b); g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(L, TOP - 22, W, 4); }
+    // trees, banners, crystals... stand in a row at the back, where nothing is touched
+    const dec = DECOR[v.pal] ?? DECOR.meadow, r = rng(v.id.length * 31 + 7), row: Array<{ x: number; y: number; e: string; h: number; f: boolean }> = [];
+    for (let k = 0, x = L - 20; x < L + W + 60; k++, x += 86 + r() * 46) { const [e, h] = dec[Math.floor(r() * dec.length)]; row.push({ x, y: far + 16 + r() * 30, e, h: h * 0.82, f: r() < 0.5 }); }
+    row.sort((a, b) => a.y - b.y).forEach((d) => { g.fillStyle = "rgba(10,20,20,.2)"; g.beginPath(); g.ellipse(d.x, d.y - 2, d.h * 0.34, d.h * 0.08, 0, 0, 6.283); g.fill(); drawArt(g, d.e, d.x, d.y, d.h, { at: 1, flip: d.f }); });
     // mud first (it lies on the ground), then everything depth-sorted
     for (const [i, o] of v.objs.entries()) if (o.kind === "mud" || o.kind === "fog") this.drawObj(g, o, i);
     type Th = { y: number; f: () => void };

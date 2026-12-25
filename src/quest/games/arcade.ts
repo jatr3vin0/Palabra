@@ -1,7 +1,8 @@
 import { stage as glass } from "../stage";
+import { art, floor } from "./paint";
 import { navigate } from "./listening";
 import { mission, tier, onSurge } from "./review";
-import { slab, line, oval, type G } from "./field";
+import { slab, line, oval, type G, ring } from "./field";
 import { backdrop, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 
@@ -223,6 +224,7 @@ export const carrera: GameDef = mission({
       g.save();
       g.translate(X, Y);
       oval(g, 5, 12, 58, 78, "#0006");
+      if (art(g, paint === rivalPaint ? "carred" : paint === "#a3b4ce" ? "truck" : paint === "#e5e9f3" || paint === "#caedff" ? "carblue" : "caryellow", 0, 0, paint === "#a3b4ce" ? 176 : 158, { rot: -Math.PI / 2, wide: true })) { if (paint === "#51fae4") ring(g, 0, 0, 84, paint); g.restore(); return; }
       for (let i = -1; i <= 1; i += 2) {
         slab(g, i * 40 - 9, -50, 18, 35, "#111928", 5);
         slab(g, i * 40 - 9, 26, 18, 35, "#111928", 5);
@@ -490,8 +492,20 @@ export const carrera: GameDef = mission({
         const scroll = road + ctx.t * 156;
         g.fillStyle = verge;
         g.fillRect(0, 0, 720, 1000);
+        const land = ["meadow", "desert", "snow", "night", "sunset"][circuit], beside = [["treetop", "housetop", "bush"], ["cactus", "redrock", "rock"], ["snowpine", "icerock", "housetop"], ["treetop", "mushroom", "lamp"], ["treetop", "deadtree", "housetop"]][circuit];
+        const painted = floor(g, land, glass.l - 20, glass.t - 20, glass.r - glass.l + 40, glass.b - glass.t + 40, { size: 420, oy: scroll });
+        if (painted) {
+          for (let h = 0; h < (glass.wide ? 26 : 0); h++) {
+            const Y = ((h * 131 + scroll) % 1300) - 140, side = h % 2, room = side ? glass.r - 740 : -20 - glass.l, X = side ? 756 + ((h * 97) % 100) * 0.01 * room : -36 - ((h * 97) % 100) * 0.01 * room;
+            art(g, beside[h % 3], X, Y, 118 + (h % 4) * 16, { flip: !!(h & 2) });
+          }
+          g.save(); g.beginPath();
+          for (let Y = glass.t - 20; Y <= glass.b + 30; Y += 25) g.lineTo(bend(Y) + 45, Y);
+          for (let Y = glass.b + 30; Y >= glass.t - 20; Y -= 25) g.lineTo(bend(Y) + 675, Y);
+          g.closePath(); g.clip(); floor(g, "asphalt", 0, glass.t - 20, 720, glass.b - glass.t + 50, { size: 420, oy: scroll, mood: circuit === 3 ? 4 : 0 }); g.restore();
+        }
         // Sideways there is countryside on both sides of the road.
-        if (glass.wide)
+        if (glass.wide && !painted)
           for (let h = 0; h < 40; h++) {
             const Y = ((h * 131 + scroll) % 1240) - 100, side = h % 2, room = side ? glass.r - 712 : -8 - glass.l;
             const X = side ? 725 + ((h * 97) % 100) * 0.01 * room : -8 - ((h * 97) % 100) * 0.01 * room, z = 1 + (h % 3) * 0.3;
@@ -502,8 +516,7 @@ export const carrera: GameDef = mission({
         for (let Y = 0; Y < 1000; Y += 8) {
           const B = bend(Y),
             stripe = (scroll - Y + 1100) % 110;
-          g.fillStyle = asphalt;
-          g.fillRect(B + 45, Y, 630, 9);
+          if (!painted) { g.fillStyle = asphalt; g.fillRect(B + 45, Y, 630, 9); }
           g.fillStyle = stripe < 55 ? "#fa6037" : "#fff5c9";
           g.fillRect(B + 29, Y, 16, 9);
           g.fillRect(B + 675, Y, 16, 9);

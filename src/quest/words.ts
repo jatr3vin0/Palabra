@@ -12,6 +12,7 @@ import atlas from "./data/pictos-atlas.json";
 import unclear from "./data/pics-unclear.txt?raw";
 import sentencesBest from "./data/sentences-best.json";
 import { VILLAGES } from "./villageData";
+import { isOwn } from "./pictos";
 
 /** `emoji` is "" for words with no honest picture: those are drilled with text-only questions. `u` = curriculum unit. */
 export type Word = { id: string; es: string; en: string; /** the full English gloss, when `en` had to be shortened to fit on a game label */ enLong?: string; emoji: string; cat: string; say?: string; u?: string; /** station (route number 1–41) that teaches it */ st?: number };
@@ -157,6 +158,10 @@ export const ALL_WORDS: Word[] = (v5 as V5[]).map((r) => {
   const em = o?.emoji || r.emoji || "";
   return { id: o?.id ?? r.id, es: o?.es ?? r.es, en, ...(en !== enFull ? { enLong: enFull } : {}), say: o?.say, emoji: a ? `pic:${a[0]}:${a[1]}` : UNCLEAR.has(`${o?.es ?? r.es}|${em}`) ? "" : em, cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
 });
+const PLAIN = new Map<string, string>(), plain = (es: string): string => es.toLowerCase().replace(/^(el|la|los|las|un|una) /, "").replace(/[¡!¿?.]/g, "").trim();
+for (const w of ALL_WORDS) if (w.emoji && (!PLAIN.has(plain(w.es)) || isOwn(w.emoji))) PLAIN.set(plain(w.es), w.emoji);
+/** The picture of a Spanish word wherever it is written (villages, phrases): the same painting as in the games. */
+export const pictureOf = (es: string, old = ""): string => PLAIN.get(plain(es)) ?? old;
 /** One sense-checked example sentence per word (Tatoeba, CC BY 2.0 FR), spoken by the F5 voice; shown when a word is first met. */
 const SENT = new Map<string, { es: string; en: string }>();
 for (const r of v5 as V5[]) { const sx = (sentencesBest as Record<string, { es: string; en: string }>)[r.id]; if (sx) SENT.set(OLD_BY_ES.get(r.es.toLowerCase())?.id ?? r.id, sx); }

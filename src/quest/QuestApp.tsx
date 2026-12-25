@@ -1,3 +1,4 @@
+import { Fit } from "./Fit";
 import { silenced } from "./heard";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
@@ -13,12 +14,12 @@ import { LEVELS, STATION_VILLAGE, levelBoost, reviewOnly, stationGames, stationL
 import { STATIONS, STATION_COUNT, roadLevelFor, stationWords } from "./stations";
 import { VillageScene } from "./village";
 import { LEVELS_PER_WORLD, WORLDS, levelKey, levelName, sel } from "./games/platformer";
-import { EXAMS, MISSIONS, OFFICIAL, type Mission } from "./missions";
+import { EXAMS, MISSIONS, OFFICIAL, missionLines, type Mission } from "./missions";
 import { examInfo } from "./games/exam";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
-import { Pic } from "./PicView";
-import { ALL_WORDS, BANDS, sentenceOf, wordsForVillage, type Word } from "./words";
+import { Art, Pic, Visitor } from "./PicView";
+import { ALL_WORDS, BANDS, pictureOf, sentenceOf, wordsForVillage, type Word } from "./words";
 const SHOOTERS = new Set(["invasores", "selva", "zona", "misiles", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"]);
 import { T, chestLine, pieceLine, sayAs, touchLine, upgradeLine, winLine } from "./spoken";
 import { canTravelOn, commit, metCount, currentUnit, ladder, markSeen, record, resetAll, route, S, setNoNew, stationProgress, teachSet, unlockedCount, weakWords, type Gear } from "./store";
@@ -31,7 +32,7 @@ import { AlbumPanel, ChestReveal, ExitHook, GoldenRibbon, Letter, LeaguePanel, P
 import { beginGame, finishGame, setGames } from "./engage/bridge";
 import { VIS } from "./engage/lines";
 import { visit as dailyVisit } from "./engage/daily";
-import { openGrantedChest, type Summary } from "./engage/director";
+import { goldenActive, openGrantedChest, type Summary } from "./engage/director";
 import { E as engageState, resetEngage, saveEngage } from "./engage/state";
 import type { Grant } from "./engage/rewards";
 import type { VisitorId } from "./engage/surprise";
@@ -41,6 +42,8 @@ import { PathGame } from "./paths/PathGame";
 const FRIENDLY = ["parejas", "conecta", "carriles", "piedras", "bandejas"];
 type Screen = "boot" | "title" | "hub" | "play" | "result" | "village";
 const say = (t: string) => speakSpanish(t);
+/** Several recordings, one after the other. */
+const sayAll = ([t, ...rest]: string[]): void => speakSpanish(t, undefined, rest.length ? () => sayAll(rest) : undefined);
 const Gloss = ({ en, className = "" }: { en?: string; className?: string }) =>
   en && S().immersion < 2 ? <div data-en className={`text-[20px] font-semibold text-slate-500 ${className}`}>{en}</div> : null;
 
@@ -459,7 +462,7 @@ export function QuestApp(): ReactNode {
       {/* HOW TO PLAY, heard before the first plays: fills the whole phone, upright and sideways */}
       {intro && (
         <button aria-label="Jugar" className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-[4vmin] bg-[radial-gradient(circle_at_50%_38%,#16307a,#070d2b)] px-[7vw] text-center landscape:flex-row landscape:text-left" onClick={intro.go}>
-          <div className="text-[34vmin] leading-none drop-shadow-[0_0_36px_rgba(80,220,255,.65)]">{GAME_BY_ID[intro.id].icon}</div>
+          <div className="text-[34vmin] leading-none drop-shadow-[0_0_36px_rgba(80,220,255,.65)]"><Art n={`icon-${intro.id}`} px="36vmin" e={GAME_BY_ID[intro.id].icon} /></div>
           <div className="max-w-[620px] text-[clamp(22px,6.6vmin,38px)] font-black leading-tight text-white">{GAME_BY_ID[intro.id].howto.es}</div>
           <div className="flex h-[clamp(84px,24vmin,130px)] w-[clamp(84px,24vmin,130px)] shrink-0 items-center justify-center rounded-[34%] border-4 border-emerald-100 bg-emerald-500 text-[clamp(38px,11vmin,60px)] text-white shadow-[0_0_44px_rgba(16,201,138,.7)]">▶</div>
         </button>
@@ -483,14 +486,14 @@ export function QuestApp(): ReactNode {
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <button aria-label="Salir de la aldea" className={`${BTN2} !px-4 !py-2 !text-[26px]`} onClick={() => { stopSpeaking(); say(T.villageLeave); goHub(vill.v.id); }}>🛤️ Salir</button>
                   <Pill>🔍 {vill.found}/{vill.total}</Pill>
-                  <div className="min-w-0 flex-1 truncate text-right text-[26px] font-extrabold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.7)]">{vill.v.title.es}</div>
+                  <Fit text={vill.v.title.es} max={26} min={18} className="min-w-0 flex-1 text-right font-extrabold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.7)]" />
                 </div>
                 <div className="pointer-events-auto absolute inset-x-3 top-[112px] rounded-[26px] bg-white/95 p-3 shadow-xl [[data-wide]_&]:left-auto [[data-wide]_&]:w-[400px]">
                   {vill.last ? (
                     <>
                       <div className="flex items-center gap-3">
-                        <div className="text-[56px] leading-none">{vill.last.emoji || "✨"}</div>
-                        <div className="min-w-0 flex-1"><div className="truncate text-[38px] font-extrabold leading-tight text-slate-800">{vill.last.es}</div><Gloss en={vill.last.en} /></div>
+                        <div className="text-[56px] leading-none">{pictureOf(vill.last.es, vill.last.emoji) ? <Pic e={pictureOf(vill.last.es, vill.last.emoji)} px={64} /> : "✨"}</div>
+                        <div className="min-w-0 flex-1"><Fit text={vill.last.es} max={38} className="font-extrabold leading-tight text-slate-800" /><Gloss en={vill.last.en} /></div>
                         <button aria-label="Escuchar" className="pointer-events-auto h-[88px] w-[88px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(touchLine(vill.last!.es, vill.last!.say))}>🔊</button>
                       </div>
                       <div className="mt-1 text-[24px] font-bold leading-snug text-teal-800">{vill.last.say}</div>
@@ -553,15 +556,15 @@ export function QuestApp(): ReactNode {
                       <Guards key={curGame} shield={hud.shield} revive={hud.revive} className="text-sky-800" />
                     </div>
                   )}
-                  <div className={`ml-auto flex h-[52px] shrink-0 items-center whitespace-nowrap rounded-full px-3 text-[24px] font-extrabold [[data-wide]_&]:px-2 [[data-wide]_&]:text-[21px] ${featuredNow ? "bg-fuchsia-500 text-white" : "bg-white/80 text-amber-700"}`}>⭐{hud?.score ?? 0}{featuredNow && <span className="text-[18px]"> ×2</span>}</div>
+                  <div className={`ml-auto flex h-[52px] shrink-0 items-center whitespace-nowrap rounded-full px-3 text-[24px] font-extrabold [[data-wide]_&]:px-2 [[data-wide]_&]:text-[21px] ${featuredNow ? "bg-fuchsia-500 text-white" : "bg-white/80 text-amber-700"} ${goldenActive() ? "ring-4 ring-amber-300 shadow-[0_0_18px_#fcd34d]" : ""}`}>{goldenActive() ? "🌟" : "⭐"}{hud?.score ?? 0}{featuredNow && <span className="text-[18px]"> ×2</span>}</div>
                 </div>
                 {prompt && (
                   <div className="pointer-events-auto absolute left-3 right-3 top-[76px] flex items-center gap-3 rounded-3xl bg-white/92 px-4 py-2 shadow-lg">
                     <button aria-label="Escuchar" className="h-[60px] w-[60px] shrink-0 rounded-full bg-teal-500 text-[30px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => { const scene = eng.current?.scene; if (scene?.replay) scene.replay(); else say(prompt.say); }}>🔊</button>
                     {prompt.emoji && <div className="text-[54px] leading-none"><Pic e={prompt.emoji} px={54} /></div>}
                     <div className="min-w-0 flex-1 leading-tight">
-                      {prompt.es && <div className="truncate text-[38px] font-extrabold text-slate-800" style={eng.current?.scene?.replay ? { fontSize: Math.min(38, 540 / prompt.es.length) } : undefined}>{prompt.es}</div>}
-                      {prompt.sub && <div className="truncate text-[34px] font-extrabold text-orange-700">{prompt.sub}</div>}
+                      {prompt.es && <Fit text={prompt.es} max={38} className="font-extrabold text-slate-800" />}
+                      {prompt.sub && <Fit text={prompt.sub} max={34} className="font-extrabold text-orange-700" />}
                       {!prompt.es && !prompt.sub && !prompt.emoji && <div role="img" aria-label={SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? T.shootWord : T.tapWord} className="text-[40px] leading-none">👂&nbsp;<span className="text-slate-400">▸</span>&nbsp;{SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? "🎯" : "👆"}</div>}
                       <Gloss en={prompt.en} />
                     </div>
@@ -600,7 +603,7 @@ export function QuestApp(): ReactNode {
                     {s.stage < 1 ? "Con las monedas comprarás armadura. Primero llega a la Cruz." : "Con las monedas compras armadura en 🛡️."}
                   </div>
                   {summary && <ExitHook summary={summary} />}
-                  {visitor && !visitorOpen && chestQ.length === 0 && <button className={`${btn} mt-2 animate-bounce bg-indigo-500 text-white`} onClick={() => setVisitorOpen(true)}>{VIS[visitor].icon} {VIS[visitor].es}</button>}
+                  {visitor && !visitorOpen && chestQ.length === 0 && <button className={`${btn} mt-2 animate-bounce bg-indigo-500 text-white`} onClick={() => setVisitorOpen(true)}><span className="inline-flex items-center gap-2"><Visitor id={visitor} px={54} /> {VIS[visitor].es}</span></button>}
                 </div>
                 {result.practiced.length > 0 && <div className="mt-3 text-[22px] font-bold text-slate-500">Palabras que practicaste:</div>}
                 <div className="mt-1 flex max-h-[290px] flex-wrap justify-center gap-2 overflow-y-auto pb-1">
@@ -628,7 +631,7 @@ export function QuestApp(): ReactNode {
                 <div className="mt-3 grid grid-cols-2 gap-3 [[data-wide]_&]:grid-cols-4">
                   {suggestions.map((g) => (
                     <button key={g.id} className="pointer-events-auto rounded-3xl bg-white p-4 text-center shadow-lg active:scale-95" onClick={() => { setNoNew(false); say(g.name.es); playWithLesson(g.id); }}>
-                      <div className="text-[56px]">{g.icon}</div>
+                      <div className="flex justify-center text-[56px]"><Art n={`icon-${g.id}`} px={96} e={g.icon} /></div>
                       <div className="text-[24px] font-extrabold leading-tight text-slate-800">{g.name.es}</div>
                       <Gloss en={g.name.en} />
                       <div className="text-[22px] text-amber-400">{"★".repeat(S().stars[g.id] ?? 0) || "·"}</div>
@@ -670,7 +673,7 @@ export function QuestApp(): ReactNode {
                         <button key={w.id} className={`pointer-events-auto rounded-3xl p-3 shadow-lg transition active:scale-95 ${i === taught ? "bg-amber-100 ring-4 ring-amber-300" : "bg-white"}`} onClick={() => { setTaught((t) => Math.max(t, i)); say(w.es); }}>
                           <div className="flex h-[112px] items-center justify-center text-[88px] leading-none">{w.emoji ? <Pic e={w.emoji} px={104} /> : "🔤"}</div>
                           <div className={`mt-1 min-h-[64px] transition-opacity ${shown ? "opacity-100" : "opacity-0"}`}>
-                            <div className="truncate text-[34px] font-extrabold text-slate-800">{w.es}</div>
+                            <Fit text={w.es} max={34} className="font-extrabold text-slate-800" />
                             {S().immersion < 2 && <div data-en className="text-[19px] font-semibold text-slate-500">{w.en}</div>}
                           </div>
                         </button>
@@ -706,7 +709,7 @@ export function QuestApp(): ReactNode {
                     </div>
                     <button aria-label="Escuchar" className="pointer-events-auto h-[88px] w-[88px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e]" onClick={() => say(ready ? T.roadReady : T.roadClosed)}>🔊</button>
                   </div>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-2 text-[24px] font-bold text-slate-700"><span>{from.icon} {from.es}</span><span>→</span><span className="text-indigo-700">{to.icon} {to.es}</span></div>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-2 text-[24px] font-bold text-slate-700"><span className="flex items-center gap-1"><Art n={`st${k + 1}`} px={56} e={from.icon} /> {from.es}</span><span>→</span><span className="flex items-center gap-1 text-indigo-700"><Art n={`st${k + 2}`} px={56} e={to.icon} /> {to.es}</span></div>
                   {!again && k > 0 && <div className="mt-3 flex items-center gap-4 text-[44px]">🎮 <Wins n={winsAt(k)} size={44} /></div>}
                   <div className="mt-3 flex flex-wrap gap-3">
                     {ready ? <button className={`${btn} bg-emerald-500 text-white`} onClick={() => startRoad(k)}>🏃 ¡Correr!</button> : k === route() && <NextButton go={doNext} />}
@@ -724,7 +727,7 @@ export function QuestApp(): ReactNode {
               return (
                 <div className="absolute inset-x-3 bottom-3 z-20 max-h-[96%] overflow-y-auto rounded-[28px] bg-white/97 p-4 shadow-2xl">
                   <div className="flex items-center gap-3">
-                    <div className="text-[52px] leading-none">{st.icon}</div>
+                    <Art n={`st${i + 1}`} px={92} e={st.icon} />
                     <div className="min-w-0 flex-1">
                       <div className="text-[17px] font-bold uppercase tracking-wide text-slate-400">Parada {i + 1} de {STATION_COUNT} · {st.band}</div>
                       <div className="text-[28px] font-extrabold leading-tight text-indigo-700">{st.es}</div>
@@ -743,7 +746,7 @@ export function QuestApp(): ReactNode {
                       const gd = GAME_BY_ID[gid]; if (!gd) return null;
                       return (
                         <div key={gid} className="rounded-2xl bg-slate-50 p-2">
-                          <div className="flex items-center gap-2 text-[22px] font-extrabold text-slate-800"><span className="text-[30px]">{gd.icon}</span><span className="truncate">{gd.name.es}</span></div>
+                          <div className="flex items-center gap-2 text-[22px] font-extrabold text-slate-800"><Art n={`icon-${gid}`} px={48} e={gd.icon} /><span className="truncate">{gd.name.es}</span></div>
                           <div className="mt-1 grid grid-cols-5 gap-1.5">
                             {Array.from({ length: LEVELS }).map((_, n) => {
                               const lv = n + 1, stars = S().cleared?.[stationLevelKey(st.id, gid, lv)] ?? 0, open = lv === 1 || (S().cleared?.[stationLevelKey(st.id, gid, lv - 1)] ?? 0) > 0;
@@ -828,8 +831,8 @@ export function QuestApp(): ReactNode {
                       const g = GAME_BY_ID[m.game];
                       const st = S().mstars?.[m.id] ?? 0;
                       return (
-                        <button key={m.id} className="rounded-2xl bg-slate-50 p-2 text-left shadow active:scale-95" onClick={() => { setMissionsOpen(false); setNoNew(false); say(m.es); startGame(m.game, m.pack?.words ?? [], m); if (!m.pack) focusRef.current = null; missionRef.current = m; }}>
-                          <div className="flex items-center gap-2"><span className="text-[34px]">{g.icon}</span><span className="min-w-0 flex-1 text-[19px] font-extrabold leading-tight text-slate-800">{m.es}</span></div>
+                        <button key={m.id} className="rounded-2xl bg-slate-50 p-2 text-left shadow active:scale-95" onClick={() => { setMissionsOpen(false); setNoNew(false); sayAll(missionLines(m)); startGame(m.game, m.pack?.words ?? [], m); if (!m.pack) focusRef.current = null; missionRef.current = m; }}>
+                          <div className="flex items-center gap-2"><Art n={`icon-${g.id}`} px={52} e={g.icon} /><span className="min-w-0 flex-1 text-[19px] font-extrabold leading-tight text-slate-800">{m.es}</span></div>
                           <div className="text-[18px] text-amber-400">{"★".repeat(st)}<span className="text-slate-300">{"★".repeat(3 - st)}</span></div>
                         </button>
                       );
@@ -903,7 +906,7 @@ function NextButton({ go }: { go: (n: Next) => void }) {
   const g = n.kind === "game" ? GAME_BY_ID[n.game] : null;
   return (
     <button data-next={n.kind} className={`${btn} flex items-center gap-3 !rounded-[30px] !px-6 !py-3 ring-4 ring-white pal-next ${g ? "bg-amber-400 text-amber-950" : "bg-emerald-500 text-white"}`} onClick={() => go(n)}>
-      <span className="text-[56px] leading-none">{g ? g.icon : "🏃"}</span>
+      {g ? <Art n={`icon-${g.id}`} px={76} e={g.icon} /> : <Art n="gateopen" px={72} e="🏃" />}
       <span className="flex flex-col items-start gap-1 text-left text-[28px] leading-tight"><span>{g ? g.name.es : "¡Correr!"}</span>{n.kind === "game" && <Wins n={winsAt(n.i)} size={26} />}</span>
       <span className="text-[34px]">▶</span>
     </button>
@@ -997,7 +1000,7 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
               <div key={unit.id} className={`rounded-2xl p-3 ${unit.id === cur.id ? "bg-amber-50 ring-2 ring-amber-300" : "bg-slate-50"} ${open ? "" : "opacity-50"}`}>
                 <div className="flex items-center gap-2">
                   <div className="rounded-lg bg-slate-700 px-2 text-[18px] font-extrabold text-white">{unit.cefr}</div>
-                  <div className="min-w-0 flex-1 truncate text-[24px] font-bold text-slate-800">{open ? "" : "🔒 "}{unit.title}</div>
+                  <Fit text={(open ? "" : "🔒 ") + unit.title} max={24} min={18} className="min-w-0 flex-1 font-bold text-slate-800" />
                   <div className="text-[20px] font-bold text-slate-500">{done}/{total}</div>
                 </div>
                 <div className="mt-1 h-3 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-emerald-400" style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
