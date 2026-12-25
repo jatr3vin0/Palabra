@@ -1,4 +1,4 @@
-import {caption,signFilter,ink,signTop,world,headroom,safeTop} from './art.ts'
+import {caption,status,signFilter,ink,signTop,world,headroom,safeTop} from './art.ts'
 import {robe} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
@@ -52,7 +52,7 @@ function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,
  const edge=signFilter&&w>h?.16:.39,camera=clamp(s.camera,person.x-w*edge/u,person.x+w*edge/u)
  const floor=clamp(h*.71-(person.rise||0)*u,person.y*u+Math.max(h*.23,headroom(w,h,u,.014*(person.scale||1))),person.y*u+h*.81)
  const X=(x:number)=>w/2+(x-camera)*u,Y=(y:number)=>floor-y*u
- const tags:number[][]=[]
+ const tags:number[][]=[],said=new Map<string,number>()
  const label=(x:number,y:number,str:string,color='#27233c')=>{
   if(!(str=caption(str)))return
   const width=str.length*7.6+12,a=clamp(X(x),width/2,w-width/2)
@@ -62,8 +62,11 @@ function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,
   const nearby=Math.abs(a-X(avatar.x))<width/2+u*.56&&desired>playerY-u*2.3&&desired<playerY+16
   let baseline=clamp(nearby?playerY-u*2.45:desired,signFilter?safeTop(w,h)+18:18,h*.755)
   // two tags never sit on each other: the later one moves up a line
-  for(let i=0;i<4;i++){const on=tags.find(([p,q,r])=>Math.abs(p-a)<(r+width)/2+3&&Math.abs(q-baseline)<24);if(!on)break;baseline=on[1]-24}
-  tags.push([a,baseline,width])
+  const on=(y:number)=>tags.find(([p,q,r])=>Math.abs(p-a)<(r+width)/2+3&&Math.abs(q-y)<24),top=signFilter?safeTop(w,h)+18:18,start=baseline
+  if(signFilter&&said.has(str)&&!/\d/.test(str)&&Math.abs(a-said.get(str)!)<width*2.2)return // the same word twice, side by side, is only noise
+  for(let i=0;i<4;i++){const other=on(baseline);if(!other)break;baseline=other[1]-24}
+  if(baseline<top){baseline=start;for(let i=0;i<4;i++){const other=on(baseline);if(!other)break;baseline=other[1]+24}} // no room above: it goes below, never behind the hearts and the words
+  tags.push([a,baseline,width]);said.set(str,a)
   const plate=()=>{if(caption(str)){box(a-width/2,baseline-15,width,22,color,6);text(str,a,baseline+1,13)}}
   if(!world('caption',c,plate))plate()
  }
@@ -96,7 +99,8 @@ export function paintScene(c:CanvasRenderingContext2D,g:ReturnType<typeof scene>
  world("flush",c,true)
  g.over(p)
  const news=s.ttl>0?s.msg:signFilter?s.score:s.score+'   ·   '+s.coins+' monedas' // in the app the coins are already in the top row
- if(caption(news)===news){box(w*.05,h*.83,w*.9,33,'#24223dee',10);text(news,w/2,h*.83+22,Math.min(15,w/28))}
+ if(signFilter)status(c,w,h,news)
+ else if(caption(news)===news){box(w*.05,h*.83,w*.9,33,'#24223dee',10);text(news,w/2,h*.83+22,Math.min(15,w/28))}
  else{const short=caption(news);if(short){const wide=Math.min(w*.8,short.length*11+34),top=signTop(w,h);if(caption(short)){box(w/2-wide/2,top,wide,33,'#24223dee',12);text(short,w/2,top+23,16)}}}
  c.restore()
 }

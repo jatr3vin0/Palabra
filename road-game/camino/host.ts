@@ -18,7 +18,7 @@ import {length} from './route.ts'
 import {touchInput,laneAxis} from './touch.ts'
 import {ink,world} from './art.ts'
 import {heroSpot,wear} from './costume.ts'
-import {TALL,emptySigns,signLog} from './art.ts'
+import {TALL,emptySigns,signLog,heroBox} from './art.ts'
 import {portal,portalArrival} from './portal.ts'
 import type {PracticeHost} from './practice.ts'
 export type SfxName = "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump" | "warp" | "shatter" | "crash";
@@ -325,10 +325,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   context.save();context.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
   setSigns(shown)
   try{melt(()=>show!.draw(context,()=>scenery(context,w,h)),w,h)}finally{setSigns(null)}
-  hero.x=heroSpot.x;hero.y=heroSpot.y;hero.k=heroSpot.k;coinHome.x=w-46;coinHome.y=48
+  hero.x=heroSpot.x;hero.y=heroSpot.y;hero.k=heroSpot.k;{const px=w/canvas.width;heroBox.x=hero.x*px;heroBox.y=hero.y*px;heroBox.h=TALL*hero.k*px}coinHome.x=w-46;coinHome.y=48
   if(!show!.busy()){
    paintBursts(context,w,h)
-   if(sceneTime>0){const a=Math.min(1,sceneTime*2,(2.6-sceneTime)*3),size=Math.min(w*.085,h*.11);context.globalAlpha=Math.max(0,a);context.font='900 '+size+'px system-ui';context.textAlign='center';context.lineJoin='round';context.lineWidth=size*.26;context.strokeStyle='#0a0826';context.strokeText(sceneName,w/2,h*.36);context.fillStyle='#ffffff';context.fillText(sceneName,w/2,h*.36);context.globalAlpha=1}
+   if(sceneTime>0){const a=Math.min(1,sceneTime*2,(2.6-sceneTime)*3),wideView=w>h,size=wideView?Math.min(h*.1,w*.42*1.7/sceneName.length):w*.085,titleY=wideView?h*.9:h*.36;context.globalAlpha=Math.max(0,a);context.font='900 '+size+'px system-ui';context.textAlign='center';context.lineJoin='round';context.lineWidth=size*.26;context.strokeStyle='#0a0826';context.strokeText(sceneName,w/2,titleY);context.fillStyle='#ffffff';context.fillText(sceneName,w/2,titleY);context.globalAlpha=1}
   }
   const halo=(s as {halo?:number}).halo??0
   if(halo>0&&!show!.busy()&&hero.k){const px=w/canvas.width,size=74*hero.k*px,beat=1+.05*Math.sin(halo*14);context.globalAlpha=Math.min(.75,halo*1.4);context.strokeStyle='#9ff6ff';context.lineWidth=3;context.beginPath();context.ellipse(hero.x*px,hero.y*px-size*.8,size*.8*beat,size*beat,0,0,Math.PI*2);context.stroke();context.globalAlpha=1}

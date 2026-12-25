@@ -1,5 +1,5 @@
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
-import {caption,ink,world,headroom} from './art.ts'
+import {caption,ink,world,headroom,status,signFilter} from './art.ts'
 import {robe} from './costume.ts'
 import {clamp} from './route.ts'
 export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
@@ -267,5 +267,6 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
  const warning=s.cellar&&s.shadowDelay?'Sombra en '+Math.ceil(s.shadowDelay)+' s':s.carry==='key'&&s.guardDelay?'Guardia en '+Math.ceil(s.guardDelay)+' s · Corre →':''
  const news=caption(s.arena?s.retry?'Reintenta · '+(s.egg?'Atrapa':'Salta ↑'):'Huevos devueltos  '+(2-s.hp)+' / 2':
   warning||(s.ttl>0?s.msg:s.charge>.55?'¡Salta!':s.gold+' monedas · '+(s.fire.length&&s.gate?'fuego en '+Math.ceil(s.flames)+' s':'mercado')))
- if(news){const bannerWidth=Math.min(w*.78,Math.max(76,news.length*11+30));if(caption(news)){box((w-bannerWidth)/2,banner,bannerWidth,32,'#292840',12);text(news,w/2,banner+21,14)}}
+ if(signFilter)status(c,w,h,news.replace(/^🪙 \d+\s*/u,''))
+ else if(news){const bannerWidth=Math.min(w*.78,Math.max(76,news.length*11+30));if(caption(news)){box((w-bannerWidth)/2,banner,bannerWidth,32,'#292840',12);text(news,w/2,banner+21,14)}}
 }

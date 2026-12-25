@@ -43,6 +43,18 @@ function seenSign(c:CanvasRenderingContext2D,s:string,x:number,y:number){
  if(!hidden||!signLog.seen.has(name))signLog.seen.set(name,!hidden)
 }
 export const caption=(s:string)=>signFilter?signFilter(s):s
+/** Where the hero was last seen, in screen units (host.ts keeps it): signs of the screen step back when he comes near. */
+export const heroBox={x:0,y:0,h:0}
+let statusSeen=1
+/** The app's one place for the state of a scene (time left, keys, seals): a small box just under the hearts, the same on every road. It fades while the hero is behind it. */
+export function status(c:CanvasRenderingContext2D,w:number,h:number,said:string){
+ const shown=caption(said);if(!shown)return
+ c.save();c.font='900 18px "Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif'
+ const wide=Math.min(w-16,Math.max(46,c.measureText(shown).width+22)),x=8,y=safeTop(w,h)+6,near=heroBox.x+heroBox.h*.3>x&&heroBox.x-heroBox.h*.3<x+wide&&heroBox.y>y&&heroBox.y-heroBox.h<y+30
+ statusSeen+=((near?.25:1)-statusSeen)*.12
+ c.globalAlpha=statusSeen;c.fillStyle='#15323ddd';c.beginPath();c.roundRect(x,y,wide,30,12);c.fill()
+ c.fillStyle='#ffe491';c.textAlign='center';c.textBaseline='middle';c.fillText(shown,x+wide/2,y+16.5,wide-14);c.restore()
+}
 // Keep small interactables readable in a shallow landscape viewport.
 export function objectiveScale(k:string,n:number){
  if(['coin','chain','arrowKey','squareKey','key','seed','star','bread','leaves','dust','apple','child','girl','hurtGirl','berry','ring','note','lever','plant','bat','stool','violin','stamp','butterfly','pad','carrot'].includes(k))return Math.max(.56,n*1.34)
@@ -62,6 +74,8 @@ export function ink(c:CanvasRenderingContext2D){
   if(palette!.has(key))return palette!.get(key)!
   const rgb=parseInt(f.slice(1),16)
   const tint=(factor:number,light:number)=>'rgb('+[16,8,0].map((shift,i)=>Math.min(255,Math.round(((rgb>>shift)&255)*factor+light*[1,.82,.54][i]+i*4))).join(',')+')'
+  const flat=!round&&w>h*4 // a beam or a board is lit from above; the slanted light made its far end a black bar floating beside the road
+  if(flat){const b=c.createLinearGradient(0,y,0,y+h);b.addColorStop(0,tint(1.02,46));b.addColorStop(.3,f);b.addColorStop(1,tint(.66,0));if(palette!.size<1800&&Number.isInteger(x)&&Number.isInteger(y))palette!.set(key,b);return b}
   const g=round?c.createRadialGradient(x+w*.67,y+h*.28,0,x+w*.6,y+h*.37,Math.max(w,h)*.63):c.createLinearGradient(x+w*.9,y,x+w*.25,y+h)
   g.addColorStop(0,tint(1.02,50));g.addColorStop(.32,f);g.addColorStop(.81,tint(.54,0));g.addColorStop(1,tint(.38,5))
   if(palette!.size<1800&&Number.isInteger(x)&&Number.isInteger(y))palette!.set(key,g)

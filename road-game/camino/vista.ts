@@ -1,7 +1,7 @@
 import {dawn,lightRoad} from './horizon.ts'
 import {response} from './effects.ts'
 import {robe,rearHero,dress} from './costume.ts';
-import {caption,veil,signFilter,safeTop,headroom,TALL,ink,world,objectiveScale} from './art.ts';
+import {caption,status,veil,signFilter,safeTop,headroom,TALL,ink,world,objectiveScale} from './art.ts';
 import {length,run,clamp,boatAt,logSink,afloat,ferry} from './route.ts';
 export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:number,H:number){
  const {s,task,goal,pickups}=g;
@@ -120,8 +120,10 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    continue
   }
   if(s.wall){
-   band(-60,60,d,1,'#44404b');band(-3.3,3.3,d,1,s.ice?'#a6d5e9':i%2?'#baa18d':'#b99d86');
-   if(i>=140&&i<280)band(-3.3,-.9,d,1,'#e1b06b');
+   const stone=s.ice?'#a6d5e9':i%2?'#baa18d':'#b99d86'
+   // the high ledge has an edge of its own: no tile may hang between the ledge and the path (it tore the ground into wedges)
+   if(i>=139&&i<280){band(-60,-.86,d,1,'#44404b');band(-.84,60,d,1,'#44404b');band(-.84,3.3,d,1,stone);band(-3.3,-.86,d,1,'#e1b06b');band(-.86,-.84,d,1,'#9a7142')}
+   else{band(-60,60,d,1,'#44404b');band(-3.3,3.3,d,1,stone)}
    for(let x=-3+(i%2)*.6;x<3;x+=1.2)band(x,x+.03,d,1,'#75545150');
    for(let x of [-2.32,2.2])band(x,x+.13,d,1,i%3?'#f8c373':'#948471')
    continue
@@ -222,7 +224,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(s.fair){
    place(side*4.33,0,v-z,1.36,()=>{
     if(i%6===0){draw('shop');line(timber,7,-side*53,-53,-side*53,-190);poly(i%12?red:sand,-side*53,-190,-side*115,-161,-side*53,-136)}
-    else{at(0,-95,.84,()=>draw('balloon'));box(-68,-23,136,29,timber)}
+    else{const up=-88+7*Math.sin(t*1.4+i);oval(0,-3,38,8,'#5a2a2040');line(sand,3,0,up,0,-4);box(-9,-12,18,12,timber,3);at(0,up,.84,()=>draw('balloon'))}
    });continue
   }
 
@@ -556,6 +558,8 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(s.valley&&s.arena){
   const msg=s.arena<2?['¡A la izquierda!','¡Salta la onda!','¡Agáchate!'][s.counters]:'¡Salta y cae en el sello!'
   if(caption(msg)){box(W*.14,H*.267-22*u,W*.72,44*u,'#27162ef5',12*u);text(msg,W/2,H*.267,21*u,cream)}
- }else if(s.note)text(s.notice,W/2,caption(s.notice)===s.notice?H*.92:H*.5,22*u,shade);
- if(s.delay&&caption(task()[2])){box(0,H*.48,W,55,'#562134e6');text(task()[2],W/2,H*.48+32,Math.min(19,W/task()[2].length*1.7),cream)}
+ }else if(s.note&&signFilter)status(c,W,H,s.notice)
+ else if(s.note)text(s.notice,W/2,caption(s.notice)===s.notice?H*.92:H*.5,22*u,shade);
+ if(s.delay&&signFilter)status(c,W,H,task()[2])
+ else if(s.delay&&caption(task()[2])){box(0,H*.48,W,55,'#562134e6');text(task()[2],W/2,H*.48+32,Math.min(19,W/task()[2].length*1.7),cream)}
 }

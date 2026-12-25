@@ -62,8 +62,15 @@ export function director(canvas:HTMLCanvasElement,view:()=>{w:number,h:number},s
   }
   scene();const p=inside(spot()),k=irisEase((a.t-irisClose-irisPause)/irisOpen);ring(p.x,p.y,big*k*k)
  }
+ /** Long cards are read like subtitles: the sentence the voice is on (about 14 letters a second). */
+ function spokenPart(line:string,t:number){
+  if(line.length<=44)return line
+  const parts=(line.match(/[^.!?]+[.!?]+/g)??[line]).map(x=>x.trim());let at=t*14.5
+  for(const p of parts){if(at<p.length)return p;at-=p.length}
+  return parts[parts.length-1]
+ }
  function card(c:CanvasRenderingContext2D,ch:Chapter,t:number,w:number,h:number){
-  const wide=w>h,glow=ch.good?'#ffd25a':'#35e8ff',cy=h*(wide?.4:.4),n=ch.art.length,size=Math.min(wide?h*.32:w*.21,w/(n+.8)*.8)
+  const wide=w>h,glow=ch.good?'#ffd25a':'#35e8ff',cy=h*(wide?.325:.4),n=ch.art.length,size=Math.min(wide?h*.32:w*.21,w/(n+.8)*.8)
   c.save();c.globalAlpha=irisEase(t/.25)
   const bg=c.createRadialGradient(w/2,cy,10,w/2,cy,Math.max(w,h)*.75);bg.addColorStop(0,ch.good?'#5a3a12':'#1c3f8f');bg.addColorStop(.6,'#0d1450');bg.addColorStop(1,'#050820');c.fillStyle=bg;c.fillRect(0,0,w,h)
   c.save();c.translate(w/2,cy);c.rotate(t*.12);c.fillStyle=glow;c.globalAlpha*=.1;for(let i=0;i<14;i++){c.rotate(6.283/14);c.beginPath();c.moveTo(0,0);c.lineTo(-w*.09,-Math.max(w,h));c.lineTo(w*.09,-Math.max(w,h));c.fill()}c.restore()
@@ -75,9 +82,9 @@ export function director(canvas:HTMLCanvasElement,view:()=>{w:number,h:number},s
    c.fillStyle='#ffffff';c.font=size*.74+'px "Apple Color Emoji","Noto Color Emoji",system-ui';c.fillText(art,0,size*.04);c.restore()
   }
   const font=Math.min(wide?h*.085:w*.068,34),rows:string[]=[''];c.font='900 '+font+'px system-ui'
-  for(const word of ch.es.split(' ')){const row=rows.length-1;if(c.measureText(rows[row]+word).width>w*.86)rows.push(word+' ');else rows[row]+=word+' '}
+  for(const word of spokenPart(ch.es,t).split(' ')){const row=rows.length-1;if(c.measureText(rows[row]+word).width>w*.86)rows.push(word+' ');else rows[row]+=word+' '}
   c.lineWidth=7;c.lineJoin='round';c.strokeStyle='#050820'
-  for(const [i,row] of rows.entries()){const y=cy+size*.6+font*1.5+i*font*1.25;c.strokeText(row.trim(),w/2,y);c.fillStyle='#ffffff';c.fillText(row.trim(),w/2,y)}
+  for(const [i,row] of rows.entries()){const y=cy+size*.6+font*(wide?1.1:1.5)+i*font*1.25;c.strokeText(row.trim(),w/2,y);c.fillStyle='#ffffff';c.fillText(row.trim(),w/2,y)}
   c.restore()
  }
  return {iris,glide,tap,step,draw,busy:()=>!!act,act:()=>act&&{kind:act.kind,t:act.t,card:act.kind==='iris'&&!!act.chapter,opened:act.kind==='iris'&&act.opened},reset(){act=null}}

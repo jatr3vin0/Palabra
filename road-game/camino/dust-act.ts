@@ -116,7 +116,7 @@ export function dustAct(...args:Parameters<typeof scene>){
  g.over=({box,w,h,label})=>{
   if(!s.room&&barrel<6){
    // the dust drifts in and out like a breath; it hides, it never blinds
-   const gust=Math.max(0,Math.min(1,(Math.sin(s.t*2)-.1)/.8)),veil=gust*gust*(3-2*gust)*.62
+   const gust=Math.max(0,Math.min(1,(Math.sin(s.t*2)-.1)/.8)),veil=gust*gust*(3-2*gust)*.4
    if(veil>.02)box(0,0,w,h,'#ffefdf'+Math.round(veil*255).toString(16).padStart(2,'0'))
   }
   if(s.room===2)box(w*smoke/15,0,w,h,'#4c364659')

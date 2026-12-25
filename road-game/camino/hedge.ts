@@ -1,6 +1,6 @@
 import {robe} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
-import {ink,world,caption,headroom} from './art.ts'
+import {ink,world,caption,headroom,status,signFilter} from './art.ts'
 import {clamp} from './route.ts'
 export function hedgeRun(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
  const s={face:1,closed:0,deaths:0,returnPit:false,joining:false,x:0,y:0,v:0,t:0,left:90,pack:true,bag:0,track:0,spin:0,cut:false,mobs:0,plug:false,stone:false,notes:0,demo:0,played:-1,gold:0,gem:false,hp:3,round:0,side:1,clear:false,done:false,tip:'',shield:0,arm:false,hiss:0,clock:false,teeth:false,perfect:true,back:false,bridge:0}
@@ -166,5 +166,5 @@ export function paintHedge(c:CanvasRenderingContext2D,g:ReturnType<typeof hedgeR
  if(s.closed>0)text('Puerta cerrada',w/2,h*.28,22,'#fff')
  at(X(s.x),floor-s.y*u,u*.014,()=>{c.scale(s.face,1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:1,front:false,spin:s.spin}))draw('runner',s.t)})
  if(s.pack||s.stone)icon(s.x-.35,s.stone?'rock':'basket','',s.y+.5)
- const score=caption(Math.ceil(s.left)+' s   ·   '+s.notes+'/3 notas   ·   '+s.gold+' monedas');if(score){box(w*.1,h*.8,w*.8,34,'#232844',10);text(score,w/2,h*.8+22,14)}
+ const score=caption(Math.ceil(s.left)+' s   ·   '+s.notes+'/3 notas   ·   '+s.gold+' monedas');if(signFilter)status(c,w,h,Math.ceil(s.left)+' s · '+s.notes+'/3 notas');else if(score){box(w*.1,h*.8,w*.8,34,'#232844',10);text(score,w/2,h*.8+22,14)}
 }

@@ -970,7 +970,7 @@ function drawContact(c:CanvasRenderingContext2D,b:Blast,t:number,w:number,h:numb
   const coins=b.kind==='coin'?1:5
   for(let i=0;i<coins;i++){
    const a=clamp((t-i*.04)*1.5,0,1)
-   c.save();c.translate(x+((coinHome.x||w*.31)-x)*a*a+Math.sin(a*Math.PI)*(i-(coins-1)/2)*26,y+(coinHome.y-y)*a*a-67*Math.sin(a*Math.PI))
+   c.save();c.translate(x+((coinHome.x||w*.31)-x)*a*a+Math.sin(a*Math.PI)*(i-(coins-1)/2)*26,y-52*k+(coinHome.y-y+52*k)*a*a-67*Math.sin(a*Math.PI))
    c.scale(k*(.2+Math.abs(Math.cos(a*10))),k);c.globalAlpha=1-a**4
    c.beginPath();c.arc(0,0,11,0,7);c.fillStyle='#ffc230';c.fill();c.lineWidth=2;c.strokeStyle='#8f4811';c.stroke()
    c.fillStyle='#fff8b8';c.fillRect(-2,-7,4,14);c.restore()
