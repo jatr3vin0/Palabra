@@ -271,6 +271,7 @@ export const T = {
   path: "Mi camino.",
   armor: "Tu armadura.",
   cross: "Al pie de la Cruz, tu carga cayó. Ahora llevas un manto blanco.",
+  crossArmor: "Ahora puedes comprar armadura con tus monedas.",
   celeste: "¡Llegaste a la Ciudad Celestial! Muy bien, peregrino.",
   lose: "¡Casi! Inténtalo otra vez.",
   pairs: "Encuentra las parejas",

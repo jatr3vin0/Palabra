@@ -53,14 +53,17 @@ function repaint(cv: HTMLCanvasElement, L: HeroLook): void {
 function sheet(L: HeroLook, view: HeroView): HTMLCanvasElement | null {
   if (typeof document === "undefined") return null;
   const slot = `${L.who}|${view}`, key = `${L.skin}|${L.stage < 1 ? 0 : 1}|${LAYERS.map(([g]) => L.gear[g] ?? 0).join()}`;
-  const s = sheets.get(slot);
-  if (s?.key !== key) {
+  // One sheet per look, not per view: two pictures of him in different clothes on one screen (a story card over the map) used to cancel each other's loading for ever, and he stayed in his old rags.
+  const id = `${slot}|${key}`, s = sheets.get(id);
+  if (s) { sheets.delete(id); sheets.set(id, s); if (s.cv) return s.cv; }
+  else {
+    const same = [...sheets.keys()].filter((k) => k.startsWith(slot + "|")); for (const k of same.slice(0, -1)) sheets.delete(k); // the last two looks stay in memory
     const mine: Sheet = { key, cv: null }, helm = L.gear.helmet ?? 0; // under an open helmet (1-3) the face shows, under a closed one (4-8) nothing of the head does
-    sheets.set(slot, mine);
+    sheets.set(id, mine);
     const want = [`pose/${L.who}${helm > 3 ? "c" : helm ? "h" : ""}-${view}.webp`, ...LAYERS.filter(([g]) => (L.gear[g] ?? 0) > 0).map(([g, f]) => `pose/${f}-${L.gear[g]}-${view}.webp`)];
     void Promise.all(want.map(pic)).then((ims) => {
-      if (sheets.get(slot) !== mine) return;
-      if (!ims[0]) { sheets.delete(slot); return; } // no network yet: asked again at the next frame
+      if (sheets.get(id) !== mine) return;
+      if (!ims[0]) { sheets.delete(id); return; } // no network yet: asked again at the next frame
       const cv = document.createElement("canvas"); cv.width = ims[0].naturalWidth; cv.height = ims[0].naturalHeight;
       const g = cv.getContext("2d", { willReadFrequently: true })!;
       g.drawImage(ims[0], 0, 0); repaint(cv, L);
@@ -114,7 +117,7 @@ export function paintHero(g: CanvasRenderingContext2D, p: HeroPose, L: HeroLook,
   return true;
 }
 /** The burden of the first miles: a sack that weighs on the back until the Cross. */
-function burden(g: CanvasRenderingContext2D, x: number, y: number, t: number): void {
+export function burden(g: CanvasRenderingContext2D, x: number, y: number, t: number): void {
   g.save(); g.translate(x, y); g.rotate(Math.sin(t * 9) * 0.03);
   const f = g.createRadialGradient(-5, -9, 3, 0, 0, 27); f.addColorStop(0, "#a98358"); f.addColorStop(1, "#5b4027");
   g.fillStyle = f; g.strokeStyle = "#33231a"; g.lineWidth = 2; g.beginPath(); g.moveTo(-3, -24); g.bezierCurveTo(-26, -20, -27, 18, -4, 21); g.bezierCurveTo(20, 21, 22, -16, 3, -24); g.closePath(); g.fill(); g.stroke();

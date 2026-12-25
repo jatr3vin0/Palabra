@@ -7,7 +7,7 @@ import { GLASS_CSS, fitGlass, fullView, uiView } from "./full";
 import { MapScene } from "./map";
 import { countWin, nextStep, shows, winsAt, type Next } from "./loop";
 import { Guards } from "./Guards";
-import { paintHero, POSES } from "./hero";
+import { burden, paintHero, POSES } from "./hero";
 import { WorldMap, Wins } from "./WorldMap";
 import { LEVELS, STATION_VILLAGE, levelBoost, reviewOnly, stationGames, stationLevelKey } from "./kits";
 import { STATIONS, STATION_COUNT, roadLevelFor, stationWords } from "./stations";
@@ -115,7 +115,7 @@ export function QuestApp(): ReactNode {
     atRef.current = i;
     hub.current?.refresh();
     const st = STATIONS[i];
-    if (st.id === "cruz" && S().stage < 1) { const sv = S(); sv.stage = Math.max(sv.stage, 1) as 1; commit(); setCross("story"); say(T.cross); re(); }
+    if (st.id === "cruz" && S().stage < 1) { const sv = S(); sv.stage = Math.max(sv.stage, 1) as 1; commit(); setCross("story"); speakSpanish(T.cross, undefined, () => say(T.crossArmor)); re(); }
     else if (i === STATION_COUNT - 1) { setCeleste(true); say(T.celeste); }
     else say(st.es);
     if (toGames.current) { toGames.current = false; hub.current?.setFrozen(true); setStation(i); } // a trip taken for the games there: they open on arrival
@@ -771,12 +771,12 @@ export function QuestApp(): ReactNode {
             {cross === "story" && (
               <Card>
                 <div className="text-center">
-                  <div className="text-[70px]">✝️</div>
-                  <div className="text-[38px] font-extrabold text-slate-800">Al pie de la Cruz, tu carga cayó.</div>
+                  <HeroPic scene="cross" className="[[data-wide]_&]:w-[170px] mx-auto mb-2 block w-[250px] rounded-2xl shadow-xl ring-4 ring-amber-300" />
+                  <div className="text-[36px] font-extrabold leading-tight text-slate-800">Al pie de la Cruz, tu carga cayó.</div>
                   <Gloss en="At the foot of the Cross, your burden fell away." />
-                  <div className="mt-3 text-[30px] font-bold text-slate-700">Ahora llevas un manto blanco. 🤍</div>
+                  <div className="mt-2 text-[28px] font-bold leading-tight text-slate-700">Ahora llevas un manto blanco. 🤍</div>
                   <Gloss en="Now you wear a white robe." />
-                  <div className="mt-3 text-[22px] font-semibold text-slate-600">Ahora puedes comprar armadura con tus monedas.</div>
+                  <div className="mt-2 text-[22px] font-semibold leading-tight text-slate-600">Ahora puedes comprar armadura con tus monedas.</div>
                   <Gloss en="Now you can buy armor with your coins." />
                   <div className="mt-5 flex justify-center gap-3">
                     <button className={BTN1} onClick={() => { setCross(null); hub.current?.setFrozen(false); re(); }}>Seguir el camino ▶</button>
@@ -788,10 +788,11 @@ export function QuestApp(): ReactNode {
             {celeste && (
               <Card>
                 <div className="text-center">
-                  <div className="text-[70px]">🏰✨</div>
+                  <HeroPic scene="city" className="[[data-wide]_&]:w-[170px] mx-auto mb-2 block w-[250px] rounded-2xl shadow-xl ring-4 ring-amber-300" />
                   <div className="text-[38px] font-extrabold text-slate-800">¡Llegaste a la Ciudad Celestial!</div>
                   <Gloss en="You reached the Celestial City!" />
-                  <div className="mt-3 text-[24px] font-semibold text-slate-600">Sigue jugando para aprender más palabras.</div>
+                  <div className="mt-3 text-[28px] font-bold text-slate-700">Muy bien, peregrino. 👑</div>
+                  <Gloss en="Well done, pilgrim." />
                   <div className="mt-5"><button className={BTN1} onClick={() => setCeleste(false)}>Seguir ▶</button></div>
                 </div>
               </Card>
@@ -911,13 +912,36 @@ function NextButton({ go }: { go: (n: Next) => void }) {
 /** The stop where the burden falls and the armor begins. */
 const CROSS = STATIONS.findIndex((x) => x.id === "cruz");
 /** The player's own hero, dressed exactly as on the road (hero.ts). `face` = the round portrait. */
-function HeroPic({ className, face }: { className?: string; face?: boolean }) {
+/** The two great moments of the story are a picture first: the pilgrim as he is now, before the Cross (his burden falls and rolls down the hill) or before the City. */
+function moment(g: CanvasRenderingContext2D, W: number, H: number, scene: "cross" | "city", t: number, hero: () => void): void {
+  const box = (x: number, y: number, w: number, h: number, f: string, r = 6) => { g.fillStyle = f; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+  const cx = scene === "cross" ? W * 0.3 : W * 0.34, cy = H * 0.34, glow = g.createRadialGradient(cx, cy, 10, cx, cy, H * 0.55);
+  glow.addColorStop(0, "#fffbe6"); glow.addColorStop(0.5, "#ffe9a688"); glow.addColorStop(1, "#ffe9a600"); g.fillStyle = glow; g.fillRect(0, 0, W, H);
+  if (scene === "city") for (const [x, w, h, f] of [[0.04, 0.15, 0.4, "#e9b949"], [0.5, 0.15, 0.42, "#e9b949"], [0.17, 0.13, 0.55, "#f5cd62"], [0.4, 0.13, 0.52, "#f5cd62"], [0.27, 0.16, 0.68, "#ffe08a"]] as [number, number, number, string][]) {
+    const X = x * W, Y = H * 0.86 - h * H, B = w * W; box(X, Y, B, H * 0.3 + h * H, f, 8);
+    g.fillStyle = "#fff6cf"; g.beginPath(); g.moveTo(X - 6, Y + 4); g.quadraticCurveTo(X + B / 2, Y - 20, X + B / 2, Y - 62); g.quadraticCurveTo(X + B / 2, Y - 20, X + B + 6, Y + 4); g.fill();
+    for (let i = 0; i < 3; i++) box(X + B / 2 - 7, Y + 28 + i * 52, 14, 26, "#a8701f", 7);
+  }
+  g.fillStyle = scene === "cross" ? "#5c9a55" : "#cfa74a"; g.beginPath(); g.ellipse(W * 0.36, H * 1.12, W * 0.95, H * 0.33, 0, 0, 7); g.fill();
+  g.fillStyle = scene === "cross" ? "#78b868" : "#f0cf78"; g.beginPath(); g.ellipse(W * 0.36, H * 1.145, W * 0.92, H * 0.33, 0, 0, 7); g.fill();
+  if (scene === "cross") {
+    box(cx - 17, H * 0.13, 34, H * 0.7, "#6d4122"); box(cx - 17, H * 0.13, 12, H * 0.7, "#8d5a31"); box(cx - 104, H * 0.27, 208, 32, "#6d4122"); box(cx - 104, H * 0.27, 208, 12, "#8d5a31");
+  } else { box(W * 0.29, H * 0.7, W * 0.12, H * 0.16, "#fffbe6", 30); }
+  const k = H / 250; g.save(); g.translate(W * 0.68, H * 0.88); g.fillStyle = "rgba(20,30,20,.28)"; g.beginPath(); g.ellipse(0, 2, 58, 10, 0, 0, 7); g.fill();
+  g.scale(scene === "cross" ? -k : k, k); hero(); g.restore();
+  if (scene === "cross") { // it slips off his back, drops, and rolls away out of the picture
+    const a = Math.max(0, t - 1.1), f = Math.min(1, a / 0.45), r = Math.max(0, a - 0.55);
+    g.save(); g.translate(W * 0.79 + r * r * 90, H * (0.56 + 0.27 * f * f) + r * r * 26); g.scale(k * 0.95, k * 0.95); g.rotate(r * r * 3.2); burden(g, 0, 0, 0); g.restore();
+  }
+}
+function HeroPic({ className, face, scene }: { className?: string; face?: boolean; scene?: "cross" | "city" }) {
   const ref = useRef<HTMLCanvasElement>(null), s = S(), look = JSON.stringify([s.gender, s.skin, s.stage, s.gear]);
   useEffect(() => {
-    let raf = 0, last = 0;
+    let raf = 0, last = 0, from = 0;
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
-      if (now - last < 90) return;
+      from ||= now;
+      if (now - last < (scene ? 30 : 90)) return;
       last = now;
       const c = ref.current, g = c?.getContext("2d");
       if (!c || !g) return;
@@ -926,13 +950,14 @@ function HeroPic({ className, face }: { className?: string; face?: boolean }) {
       const f = g.createRadialGradient(W / 2, H * 0.45, 8, W / 2, H * 0.5, H * 0.75); f.addColorStop(0, s.stage < 1 ? "#c9d3b0" : "#fff2c4"); f.addColorStop(1, s.stage < 1 ? "#5d7a6a" : "#4a78b8");
       g.fillStyle = f; g.fillRect(0, 0, W, H);
       if (!face) { g.save(); g.translate(W / 2, H * 0.45); g.fillStyle = "rgba(255,255,255,.13)"; for (let i = 0; i < 12; i++) { g.rotate(0.5236); g.beginPath(); g.moveTo(0, 0); g.lineTo(H, -H * 0.12); g.lineTo(H, H * 0.12); g.fill(); } g.restore(); g.fillStyle = "rgba(20,40,30,.28)"; g.beginPath(); g.ellipse(W / 2, H * 0.93, W * 0.27, H * 0.03, 0, 0, 6.283); g.fill(); }
+      if (scene) { moment(g, W, H, scene, (now - from) / 1000, () => { paintHero(g, POSES.idle, hl, now / 1000); }); return; }
       const k = face ? H / 62 : H / 178;
       g.translate(W / 2, face ? H * 0.5 + 126 * k : H * 0.93); g.scale(k, k);
       paintHero(g, POSES.idle, hl, now / 1000);
     };
     raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);
-  }, [look, face]);
+  }, [look, face, scene]);
   return <canvas ref={ref} width={face ? 180 : 480} height={face ? 180 : 600} aria-label="Mi peregrino" className={className} />;
 }
 
