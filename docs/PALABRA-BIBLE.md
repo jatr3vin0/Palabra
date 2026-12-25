@@ -36,6 +36,9 @@ Core promises, in the owner's words:
 - **Congruency everywhere.** Nothing jumps: every change of scene has a transition and a spoken reason. Same buttons, same places, same look in all games and paths.
 - **Look at it as the player before showing it:** at the owner's real phone size, upright (393x750) and sideways (741x323), from start to end.
 - **Nothing is written that cannot be heard.** Every instruction and every word is spoken; some players cannot read Spanish yet. Text without a clip is not drawn (`src/quest/heard.ts`): record it or use a picture.
+- **Nothing is ever stretched** (owner, 25 Dec: "when phone is horizontal it doesn't stretch the pictures"). The game board is stretched to fill the glass, so whatever is a picture or a figure is drawn in its true shape on top of it: `actor()` for the hero and people, `art()` / `level()` in `games/paint.ts` for things and ground, `fit` text in `games/screen.ts`. The check `scripts/inspect/stretch.cjs` measures every picture of all 55 games x 10 levels, both ways: 38 games were stretched, now 0 of 550 levels. (Allowed: a spinning coin.)
+- **No game starts before its pictures are there** (25 Dec, found in our own photos: on a slow line empty white balls, or the old shapes drawn by code, flashed up first). One gate in `src/quest/engine.ts` for all 55 games: the first picture is painted under a cover (the game's icon and a bar) until everything it shows has arrived, at most 7 seconds; nothing moves and nothing can be lost meanwhile; a phone that has everything shows no cover at all. After that the coming word pictures and the bosses are fetched quietly (`data/gameart.json`, made by `scripts/art/gameart.py`), a new question prefers words whose picture is there, and a picture that is late shows its written word, never an empty ball. The word sheets are small (12 paintings, about 110 KB, in teaching order) so the first question needs 100 KB and not a megabyte. Check: `slow.cjs` (300 KB a second, empty cache): every game starts within 1 to 3 seconds.
+- **A ring around a word follows its board** (`ringBoard` in `draw.ts`): never a circle across the letters.
 - **Fix once for all.** A problem found in one game is fixed in the shared code for all 55 games and all 40 paths, then the inspector (`scripts/inspect/games.cjs`, `scripts/inspect/paths.cjs`) looks for the same problem everywhere. While fixing one bug, look for others.
 
 **Security / privacy**
@@ -58,7 +61,7 @@ Core promises, in the owner's words:
 
 **An update counts only when it is everywhere** (owner, 25 Dec: "when we do an update, I don't want it to just update one level or one game, but every level, every game, and every path"). So: (1) fix it in shared code; (2) a check that visits all 55 games x 10 levels and all 40 roads proves it (`scripts/inspect/avatars.cjs`, `paths.cjs`); (3) the photos are looked at by eye, because a check only finds what it was told to look for; (4) the roadmap (§12) is updated the same day. "Done" without these four is not done.
 
-**Mexican Spanish first** (owner, 25 Dec: tejado -> techo). Words are the ones used in Mexico: `scripts/vocab/build5000/mexico.txt` is the list of replacements (techo, chamarra, platicar, computadora, popote, papa, alberca, elevador, cobija, cubeta...). Never bring back a word that is only used in Spain or is rude in Mexico (coger, chaqueta).
+**Mexican Spanish first** (owner, 25 Dec: tejado -> techo). Words are the ones used in Mexico: `scripts/vocab/build5000/mexico.txt` is the list of replacements (techo, chamarra, platicar, computadora, popote, papa, alberca, elevador, cobija, cubeta...). Never bring back a word that is only used in Spain or is rude in Mexico (coger, chaqueta). Second reading of all 5,000 words on 25 Dec (owner: "What's seta? You mean hongo?"): 61 more words of Spain or Argentina gave their place to Mexican ones (seta, bombilla, pizarra, bañera, baloncesto, azafata, charla, carnet, computador, mate... → curita, pizarrón, basquetbol, aeromoza, plática, credencial, jitomate, pozole, ajolote, alebrije, rebozo, tianguis...). `mexico.py` can be run again and again without harm.
 
 ## 3. Stack & architecture
 
@@ -227,7 +230,7 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 ## 9f. The 5,000 words are now LIVE in the game (2026-12-15)
 
 * `src/quest/words.ts`: `ALL_WORDS` = `vocab5000.json` in teaching order; the audited A0–A1 words keep their original id/`say`/unit/emoji, new bands get units `v-A1…v-B2`. `Word.st` = station (route number); `stations.ts` `stationRange` uses it (stations 17 and 39 are empty review stops, 128–129 words elsewhere).
-* **Pictures:** 2,956 ARASAAC pictograms packed into 33 sprite sheets `public/pictos/s<station>.webp` (`scripts/vocab/build5000/build_atlas.py`; raw files in `data-src/pictos-raw`, not shipped). A word with one has `emoji = "pic:<station>:<index>"` so every `w.emoji` check still works; `src/quest/pictos.ts` + `PicView.tsx` draw the cell (canvas `emoji()` and DOM `<Pic>`). 3,973 words have a picture (emoji or pictogram); ~1,000 abstract ones are word + meaning. Credit in Settings; `public/pictos/LICENSE.txt`.
+* **Pictures** (sheets as of 25 Dec): our own paintings, 12 to a sheet of 192 px cells, sheet 1000 + 100 x station + part; the remaining ARASAAC pictograms, 24 to a sheet of 96 px cells, sheet 10 x station + part: `public/pictos/s<sheet>.webp` (`scripts/vocab/build5000/build_atlas.py`; raw files in `data-src/pictos-raw`, not shipped). A word with one has `emoji = "pic:<sheet>:<index>"` so every `w.emoji` check still works; `src/quest/pictos.ts` + `PicView.tsx` draw the cell (canvas `emoji()` and DOM `<Pic>`). 3,973 words have a picture (emoji or pictogram); ~1,000 abstract ones are word + meaning. Credit in Settings; `public/pictos/LICENSE.txt`.
 * **check-words:** pictures are required only for stations 1–2; `ALLOW_MISSING_VOICE=1` lets a preview build without the new clips. **Never ship that way to production** — the voice batch for ~4,100 new words (+ sentences + exam lines) is still to be generated (`bun scripts/gen-voice-clips.ts` then Colab).
 * **Not wired yet:** example sentences (`sentences5000.json`), band exams (`exams-bands.json`), native review of 1,177 draft meanings (`docs/REVIEW-DRAFT-MEANINGS.csv` sent to the owner), levels are frequency estimates, not a verified CEFR list.
 
@@ -272,10 +275,10 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 | 2 | **One hero, boy and girl, everywhere:** run, jump, climb, push, get hurt, win, on roads, platformer, villages and map; each of the six pieces visible on its own, in its tier | the same outfit is seen on every screen; both characters do every move; all mixes of pieces checked by the inspector |
 | 3 | **Armor economy:** prices and rewards from a simulated player, every piece felt in all 55 games and 40 roads, a moment when it saves you | no piece or tier without an effect; an upgrade is always a few sessions away |
 | 4 | **Owner plays stops 1–3 on the phone** ← WAITING FOR THE OWNER (25 Dec: first playtest gave five fixes, all done; the new link has them) | the owner says it feels good. Nothing after this starts before that |
-| 5 | **The other 37 roads** ← WE ARE HERE (roads 4–18 and 20 built and checked, to be tried by the owner), in small groups: teaching inside the action (no flashcards stopping play), no sudden jumps, all lines recorded | each group: whole road both ways, 0 cuts, owner has tried it |
-| 5b | **Every word picture says its word** (owner, 25 Dec; runs beside step 5, in teaching order: what a new player meets first is drawn first): one painted style for all, no two words that look the same | every word asked by picture has its own drawing in the owner's style; shown alone and next to its rivals, the drawing is understood without the word; `scripts/inspect/pictures.ts` finds 0 unclear and 0 look-alikes; the owner has seen every sheet |
-| 5c | **The 40 paths repainted, one at a time** (owner, 25 Dec: "completely update all of the graphics into much nicer games"), in the same 3D style as the word pictures: scenery, things, creatures, bosses. Roads 19–40 are opened and painted in one go | each road: old and new side by side, whole road both ways, 0 cuts, hero and words always clear to see; then the next one |
-| 5d | **The 55 games repainted, one at a time, game 1 with all its 10 levels, then game 2...** including every monster and every boss (owner's example: the green ogre of Simón should look like a real 3D ogre "or even better") | each game: all 10 levels photographed both ways, nothing flat or drawn by code left, plays as fast as before; then the next one |
+| 5 | **The other 37 roads**: **BUILT, all 40 open and measured (25 Dec); the owner tries them on the new link** | each road whole, both ways, as a new player: 0 sudden jumps, hero never covered (done, 80 runs); owner has tried it |
+| 5b | ← **ALSO HERE** **Every word picture says its word** (owner, 25 Dec; runs beside step 5, in teaching order: what a new player meets first is drawn first): one painted style for all, no two words that look the same | every word asked by picture has its own drawing in the owner's style; shown alone and next to its rivals, the drawing is understood without the word; `scripts/inspect/pictures.ts` finds 0 unclear and 0 look-alikes; the owner has seen every sheet |
+| 5c | **DONE 25 Dec, for the owner to try** **The 40 paths repainted, one at a time** (owner, 25 Dec: "completely update all of the graphics into much nicer games"), in the same 3D style as the word pictures: scenery, things, creatures, bosses. Roads 19–40 are opened and painted in one go | each road: old and new side by side, whole road both ways, 0 cuts, hero and words always clear to see; then the next one |
+| 5d | **DONE 25 Dec, for the owner to try** **The 55 games repainted, one at a time, game 1 with all its 10 levels, then game 2...** including every monster and every boss (owner's example: the green ogre of Simón should look like a real 3D ogre "or even better") | each game: all 10 levels photographed both ways, nothing flat or drawn by code left, plays as fast as before; then the next one |
 | 6 | **Release:** web address, progress kept safe, real iPhone and Android, music, native-speaker check of 1,177 meanings, picture licence settled (see 5b), a few families | families finish stops 1–3 without help |
 
 **Step 1 is built** (2026-12-24, in `path-link`): `src/quest/loop.ts` is the only place that decides "what is next" (`nextStep()`); `WorldMap.tsx` = the travel map; words met on a road join the pool at once (`store.pool()`), new words come in teaching order. A new player is on the first road two taps after opening. Test: `loop.cjs` (title → road → three games → next road → map, both ways).
@@ -308,8 +311,8 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 - **No press is ever lost:** a very quick tap could go down and up between two pictures of a slow phone. `Held` in `engine.ts` keeps it until the game has seen it, for the 55 games, the roads and the keyboard.
 - **Rags leave the face alone:** the paint that turns the robe into rags also browned the teeth and the white of the eyes on roads 1–13 (it looked like a moustache). `repaint()` in `hero.ts` skips the head.
 - **More checks in `paths.cjs`:** signs behind the hearts or the words, letters trimmed at the top or bottom, a new picture over the hero or past the edge, hearts lost (and lost in the first five seconds).
-- **The phone link** (25 Dec, version `1798219670-1403`) has roads 1–18 and 20, the new voice, the wave and the clearer word pictures. The voice of a first win is in the first packs.
-- **Open in the app:** roads 1–18 and 20 (`LIVE_PATHS` in `src/quest/paths/link.ts`), each measured whole, both ways, as a new player: 0 sudden jumps, hero never covered, 0 hidden signs; the journey from the title to stop 19 runs through both ways (54 checks). **The owner has not tried them yet.** Next groups: 19–24, 25–30, 31–36, 37–40.
+- **The phone link** (artifact `8305fc6c`; its live version is in the Decisions log, §13): the last one before the overhaul had roads 1–18 and 20. The voice of a first win is in the first packs.
+- **Open in the app:** all 40 roads (`LIVE_PATHS` in `src/quest/paths/link.ts`), each driven from beginning to end, upright and sideways, as a new player: 0 sudden jumps, hero never behind the words or hearts, every road can be won. **The owner has tried none of 19 to 40 yet.**
 
 **Order fixed by the owner (25 Dec):** 1. finish the word pictures, 2. pictures for words and phrases that have none, 3. prove that every picture is built in at the right word, 4. the 40 paths (5c), 5. the 55 games (5d).
 
@@ -318,69 +321,69 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 2. **Then road by road and game by game**, with the lists below. A line is ticked only when all its levels were photographed both ways and nothing drawn by code is left in the photos.
 3. Every painting is looked at at phone size before it goes in; the hero, the words and the danger must stay easier to see than the scenery.
 
-**List for 5d, the 55 games** (made on 25 Dec from photos of 4 levels of each game; "Old" = still drawn by code). [ ] = to do, [x] = done in all 10 levels.
+**List for 5d, the 55 games** (made on 25 Dec from photos of 4 levels of each game; "Old" = still drawn by code). [ ] = to do, [x] = done in all 10 levels: photographed at every level, upright and sideways (1,100 photos), and looked at by eye on 25 Dec.
 
 | # | Game | Old, to be painted | Done |
 |---|---|---|---|
-| 1 | ladrillos | castle, towers, brick wall, road, hills, paddle, ball, the giant at the end | [ ] |
-| 2 | calle | frog, 4 cars, logs, turtles, river, road, banks | [ ] |
-| 3 | serpiente | snake, apple, stones, ground, gates | [ ] |
-| 4 | empuja | crates, floor, walls, gate, targets (hero done) | [ ] |
-| 5 | laberinto | **the little figure with the green cap = old avatar**, eye monsters, walls, locks, key | [ ] |
-| 6 | parejas | table, card backs | [ ] |
-| 7 | conecta | board, city | [ ] |
-| 8 | deletrea | letter tiles, ropes, scale, crocodile water (hero done) | [ ] |
-| 9 | bandejas | the customers, stall, trays | [ ] |
-| 10 | simon | **the ogre**, drums, stage, mountains | [ ] |
-| 11 | frases | train, wagons, bridge, desert | [ ] |
-| 12 | piedras | stones, thorns, coin, swamp | [ ] |
-| 13 | escalada | platforms, mountains, sky | [ ] |
-| 14 | carriles | glider, road, gates, torches (hero done) | [ ] |
-| 15 | invasores | robots, ship, shields, space | [ ] |
-| 16 | honda | **Goliath**, his shield, the valley, stones (hero done) | [ ] |
-| 17 | aventura | all worlds: ground, enemies, bosses, castle, chests | [ ] |
-| 18 | comecocos | the eater, germs, maze | [ ] |
-| 19 | vuelo | bird, pillars, sky | [ ] |
-| 20 | ahorcado | crocodile, balloons, basket, cliffs (the child: painted since 25 Dec) | [ ] |
-| 21 | carrera | cars, road | [ ] |
-| 22 | escuadron | ship, moth aliens, space, boss | [ ] |
-| 23 | meteoros | ship, rocks | [ ] |
-| 24 | neon | light bikes, grid | [ ] |
-| 25 | bloques | blocks, crane, city | [ ] |
-| 26 | columnas | gems, crystals | [ ] |
-| 27 | pildoras | capsules, germs, bottle | [ ] |
-| 28 | gemas | gems, tower | [ ] |
-| 29 | burbujas | bubbles, launcher, sea | [ ] |
-| 30 | barriles | robot boss, barrels, ladders, beams, the prisoner | [ ] |
-| 31 | tuberias | turtles, pipes, brick | [ ] |
-| 32 | comando | soldiers robots, cage, bases, tank | [ ] |
-| 33 | aviones | **aircraft**, warships, islands, sea | [ ] |
-| 34 | rayo | ship, cannons, fortress | [ ] |
-| 35 | campanas | bee ship, clouds, bells, towers | [ ] |
-| 36 | modulo | ship, module, station | [ ] |
-| 37 | capsulas | ship, cave, enemies | [ ] |
-| 38 | defensor | ship, landers, mountains | [ ] |
-| 39 | tunel | claw ship, web, spiders | [ ] |
-| 40 | ciempies | centipede, mushrooms, spider, garden | [ ] |
-| 41 | justa | flying mounts, enemy riders, lava | [ ] |
-| 42 | piramide | cubes, snake, ball | [ ] |
-| 43 | excava | cats with masks, earth, tunnels, stones | [ ] |
-| 44 | hamburguesa | burger parts, kitchen, tomato and egg monsters | [ ] |
-| 45 | pompas | pink monsters, platforms, bubbles | [ ] |
-| 46 | arcoiris | crab monsters, islands, rainbow, sea | [ ] |
-| 47 | nieve | snow monsters, ice, mountains, boss | [ ] |
-| 48 | selva | robots, jungle, cannons, boss | [ ] |
-| 49 | zona | **ships**, ground targets, river, boss | [ ] |
-| 50 | misiles | cities, launcher, missiles | [ ] |
-| 51 | bombas | bombs, crates, walls, monsters | [ ] |
-| 52 | buscaminas | tiles, mines | [ ] |
-| 53 | adivina | **the jailer**, dungeon, lock machine | [ ] |
-| 54 | crucigrama | cliffs, bridge, lava, letter wheel | [ ] |
-| 55 | flipper | **the dragon**, table, flippers | [ ] |
+| 1 | ladrillos | castle, towers, brick wall, road, hills, paddle, ball, the giant at the end | [x] |
+| 2 | calle | frog, 4 cars, logs, turtles, river, road, banks | [x] |
+| 3 | serpiente | snake, apple, stones, ground, gates | [x] |
+| 4 | empuja | crates, floor, walls, gate, targets (hero done) | [x] |
+| 5 | laberinto | **the little figure with the green cap = old avatar**, eye monsters, walls, locks, key | [x] |
+| 6 | parejas | table, card backs | [x] |
+| 7 | conecta | board, city | [x] |
+| 8 | deletrea | letter tiles, ropes, scale, crocodile water (hero done) | [x] |
+| 9 | bandejas | the customers, stall, trays | [x] |
+| 10 | simon | **the ogre**, drums, stage, mountains | [x] |
+| 11 | frases | train, wagons, bridge, desert | [x] |
+| 12 | piedras | stones, thorns, coin, swamp | [x] |
+| 13 | escalada | platforms, mountains, sky | [x] |
+| 14 | carriles | glider, road, gates, torches (hero done) | [x] |
+| 15 | invasores | robots, ship, shields, space | [x] |
+| 16 | honda | **Goliath**, his shield, the valley, stones (hero done) | [x] |
+| 17 | aventura | all worlds: ground, enemies, bosses, castle, chests | [x] |
+| 18 | comecocos | the eater, germs, maze | [x] |
+| 19 | vuelo | bird, pillars, sky | [x] |
+| 20 | ahorcado | crocodile, balloons, basket, cliffs (the child: painted since 25 Dec) | [x] |
+| 21 | carrera | cars, road | [x] |
+| 22 | escuadron | ship, moth aliens, space, boss | [x] |
+| 23 | meteoros | ship, rocks | [x] |
+| 24 | neon | light bikes, grid | [x] |
+| 25 | bloques | blocks, crane, city | [x] |
+| 26 | columnas | gems, crystals | [x] |
+| 27 | pildoras | capsules, germs, bottle | [x] |
+| 28 | gemas | gems, tower | [x] |
+| 29 | burbujas | bubbles, launcher, sea | [x] |
+| 30 | barriles | robot boss, barrels, ladders, beams, the prisoner | [x] |
+| 31 | tuberias | turtles, pipes, brick | [x] |
+| 32 | comando | soldiers robots, cage, bases, tank | [x] |
+| 33 | aviones | **aircraft**, warships, islands, sea | [x] |
+| 34 | rayo | ship, cannons, fortress | [x] |
+| 35 | campanas | bee ship, clouds, bells, towers | [x] |
+| 36 | modulo | ship, module, station | [x] |
+| 37 | capsulas | ship, cave, enemies | [x] |
+| 38 | defensor | ship, landers, mountains | [x] |
+| 39 | tunel | claw ship, web, spiders | [x] |
+| 40 | ciempies | centipede, mushrooms, spider, garden | [x] |
+| 41 | justa | flying mounts, enemy riders, lava | [x] |
+| 42 | piramide | cubes, snake, ball | [x] |
+| 43 | excava | cats with masks, earth, tunnels, stones | [x] |
+| 44 | hamburguesa | burger parts, kitchen, tomato and egg monsters | [x] |
+| 45 | pompas | pink monsters, platforms, bubbles | [x] |
+| 46 | arcoiris | crab monsters, islands, rainbow, sea | [x] |
+| 47 | nieve | snow monsters, ice, mountains, boss | [x] |
+| 48 | selva | robots, jungle, cannons, boss | [x] |
+| 49 | zona | **ships**, ground targets, river, boss | [x] |
+| 50 | misiles | cities, launcher, missiles | [x] |
+| 51 | bombas | bombs, crates, walls, monsters | [x] |
+| 52 | buscaminas | tiles, mines | [x] |
+| 53 | adivina | **the jailer**, dungeon, lock machine | [x] |
+| 54 | crucigrama | cliffs, bridge, lava, letter wheel | [x] |
+| 55 | flipper | **the dragon**, table, flippers | [x] |
 
 **List for 5c, the 40 roads:** written by the machine (`THINGS=1` in `paths.cjs` names everything a road draws): `docs/ROADS-ART-LIST.md`.
 
-**The old avatar, found and removed for good** (25 Dec, owner: "some games still had the old style avatar"). Three causes: (1) five games drew a little person of their own (honda, empuja, ahorcado, carriles; laberinto still to do in 5d); (2) on a slow phone the old figure stepped in after 4 to 5 seconds of loading, and on a road he then stayed to the end: now nobody but the painted hero can appear, in another pose if need be, and his other views are fetched ahead; (3) a pose that does not exist fell back to the old figure without a word: now it is reported. `avatars.cjs` fails for a game without the painted hero unless it is on its list of games with no person in them.
+**The old avatar, found and removed for good** (25 Dec, owner: "some games still had the old style avatar"). Three causes: (1) five games drew a little person of their own (honda, empuja, ahorcado, carriles; laberinto was the last, done in 5d); (2) on a slow phone the old figure stepped in after 4 to 5 seconds of loading, and on a road he then stayed to the end: now nobody but the painted hero can appear, in another pose if need be, and his other views are fetched ahead; (3) a pose that does not exist fell back to the old figure without a word: now it is reported. `avatars.cjs` fails for a game without the painted hero unless it is on its list of games with no person in them.
 
 **The hero in the small games** (25 Dec, owner: "What's this? Looks ugly"): 18 of the 55 games still drew a flat stand-in (`runner()` in `games/field.ts`), although step 2 said "everywhere". Now `runner()` is the painted hero in the player's own clothes and armor, he stands, runs, jumps, falls and climbs by himself, with a soft light edge on dark floors; whoever is rescued is the other child (`friend`).
 
@@ -388,13 +391,24 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 - **Audit, all 5,000 words looked at one by one:** 3,933 had a picture (2,925 ARASAAC pictograms, 1,008 emoji), 1,067 had none. Clear: 2,326. Not clear: 1,607 (440 emoji that need a real drawing, 237 emoji on words no picture can say, 930 pictograms: coded red balls, wrong sense, or the same drawing as another word). 339 groups of pictograms look the same (814 words). Of the first 500 words, 306 were not clear. The older audit (§9h) only looked for wrong pictograms, not for unclear ones, emoji or look-alikes.
 - **Done in the engine (all 55 games and 40 roads):** `src/quest/clash.ts` decides which two words can never be answers to the same question (same meaning, same or look-alike drawing, whole and part such as fruta / manzana). An unclear picture is not shown (`data/pics-unclear.txt`, `pic_deny.txt`): the word is asked with its meaning until a new drawing arrives, and the drawing lifts it by itself. Up to stop 2 the games ask only words with a clear picture (`PICTURES_ONLY` in `store.ts`; the others are played on the road and join when drawn); after that, new words come three with a picture for every one without. 130 unclear pictures of the first 500 words were replaced by a clearer free pictogram for the time being.
 - **The style** (owner's example, 25 Dec: "apple, teddy bear and house are sooo much nicer"): bold dark outline, smooth shading and highlights, rich colour, no box. ALL word pictures end in this style, also the clear ones, because emoji look different on every phone. The "teddy bear" was drawn as a puppy: every drawing is checked for its meaning, not only for its beauty.
-- **The style, final word** (owner, 25 Dec, with his own prompt and sheet, `src-art/word-pics/sheet-1.jpg`): modern 3D game icons, Pixar / Nintendo Switch quality, bright rim light, the same boy (blue T-shirt) and girl (yellow T-shirt, braid) every time. The prompt lives in `scripts/pics/prompt.py`. Learned from sheet 1 (9 of 12 good): people complete from hair to shoes, no smoke or glass, close-ups instead of whole rooms, six pictures a sheet, a faulty one is drawn again. Our paintings have sheets of their own (100 + station, 192 px: sharp on a phone) and fill their disc.
+- **The style, final word** (owner, 25 Dec, with his own prompt and sheet, `src-art/word-pics/sheet-1.jpg`): modern 3D game icons, Pixar / Nintendo Switch quality, bright rim light, the same boy (blue T-shirt) and girl (yellow T-shirt, braid) every time. The prompt lives in `scripts/pics/prompt.py`. Learned from sheet 1 (9 of 12 good): people complete from hair to shoes, no smoke or glass, close-ups instead of whole rooms, six pictures a sheet, a faulty one is drawn again. Our paintings have sheets of their own (192 px: sharp on a phone) and fill their disc.
 - **How:** `scripts/pics/scenes.txt` (one line per word: what the picture shows) → `paint.py` or, at half price, `paint_batch.py send/get` → `cut_sheet.py` (names every picture that is cut off, missing or tinted; never installs a faulty one) → `install.sh <folder>` → `build_atlas.py`, `lookalikes.py`. Gemini is connected (owner, 25 Dec): the key sits in the environment's Network secrets, never in chat or repo. Model `gemini-nano-banana-2.1`, 12 pictures a sheet at 2K = about 6 cents, 3 cents in a batch. Sheets starting with g are painted on green (for pink and purple things), with t they may show the numbers or signs named. Every cent is in `src-art/word-pics/ledger.jsonl`; the scripts stop at 18 dollars.
 - **Two proofs for every picture** (owner, 25 Dec: "someone who does not speak a language should be able to look at the picture and understand"): `proof.py` = sheets cut from the game's own files with the word under each picture (right picture at the right word); `blind.py` = the picture alone, at button size, without its word: what does it mean? FAIL = redesigned, LOOK = judged by eye. First run: 411 words, 10 wrong, 38 to look at; all of them got a new idea, not only a new painting.
 - **Who does it:** "I" = the boy; "you" = a big hand from outside the picture points at the child; "he / she" = another child points at her; "we" = both together; "they" = three children. A quality is shown against its opposite, the opposite pale.
 - **Order:** first 500 words, then 1,000, then stop by stop, always ahead of the group of roads being opened.
 - **Not fit for a family game, to be taken out or redrawn mildly:** fusilar, fusilamiento, anticonceptivo, sida, autopsia, matadero, ametralladora, braga, embrión, expirar, abismo (its pictogram shows a person stepping off a cliff).
 - **Licence:** ARASAAC pictograms are for non-commercial use only (CC BY-NC-SA). The game is free, so this holds; if it ever earns money they must all be replaced. Our own drawings solve it.
+
+**Where 5b stands** (25 Dec, evening): **1,742 of the 5,000 words have our own painting**, 1,237 more keep a free pictogram in the old thin style, about 2,000 have no picture and are asked with their meaning. Done: the owner's own list, the first 500 words, all Mexican words of the second reading, and **every old drawing of stops 1 to 16**. Next: (1) the 1,237 old drawings of stops 17 to 41, stop by stop, so that one style is left; (2) words without any picture that a picture can say, from stop 4 on; (3) to repaint: concierto (a guitarist wears a thief's mask). **Money:** 13.19 of my own stop of 18 dollars are spent (the owner's limit is 20 a month); 4.8 dollars paint about 1,550 more pictures at half price, enough for (1), not for (2): tell the owner before the stop is reached.
+
+**How a complete overhaul is proved** (25 Dec, owner: "every level, every game, and every path"): `album.sh` photographs all 55 games x 10 levels upright and sideways (1,100 photos) into 20 contact sheets, and names every word or sign that is cut off; `scripts/inspect/stretch.cjs` compares every picture drawn with its original (0 of 550 levels stretched); `paths.cjs` drives the 40 roads whole. Looked at by eye, then ticked below.
+
+**How the paintings get into the game** (25 Dec, one way for everything):
+- **Order, cut, look, install:** lists of what to paint = `scripts/art/cast.txt` (people, monsters), `things.txt` (things `obj*`, lands `bg-*`, grounds `ter-*`), `scripts/pics/scenes.txt` (words). `paint_batch.py send / get` (3.5 cents a sheet of 12), `scripts/art/cut.py <sheet.png> <sheet> --install`. A sheet name is used ONCE: a second sheet under an old name paints the old list again. Spend is written by itself in `src-art/word-pics/ledger.jsonl`; both scripts stop at 18 dollars.
+- **The paid originals are kept:** `src-art/word-pics/` (word sheets) and `src-art/sheets/` (people, things, words from sheet b01 on; up to 1600 px).
+- **The 55 games** draw through `src/quest/art.ts` (a painting by name), `cast.ts` (people), `games/paint.ts` (ground, bricks, bars), `emo.ts` (our paintings instead of the phone's emoji, in games and menus).
+- **The 40 roads** draw through one painter, `src/quest/roadart.ts`, handed to the roads as `cfg.art` (interface `Painter` in the roads' `art.ts`): land (`bg/r00`-`r39`), ground, ledges, walls, water, ladders, roadside things (`EDGE`), light and haze per road, and every thing by name (`scripts/art/roads.txt` → `roads.py` → `data/roads.json`). A road that has no line in the tables still gets the plain ones. The old 3D library and the old hero sheets are out of the app's road file: 1.1 MB instead of 3.5.
+- `warmRoad()` fetches a road's pictures before it opens (at most 6 seconds), so nothing old flashes up first.
 
 **Small things found on the way, not to be forgotten:** about 200 recordings with a borderline Spain-style c/z, to be sampled with the owner; broken draft meanings among the 1,177 ("rebajar: to down", "calamar: to squid", "chofer: to driver"); doubled entries (pez / el pescado, mano / la mano, médico / el médico, cena / la cena); place names taught as words (málaga, murcia, alicante, nicaragua, jamaica, malta, escocia); a checkpoint halfway each road, so a phone call does not cost the whole road.
 
@@ -404,6 +418,7 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 
 ## 13. Decisions log (so we don't re-litigate)
 
+- 25 Dec, evening: word pictures travel in small sheets in teaching order; no game starts before its pictures; English words inside a painting (REPORT, NEWS, FLOUR) are a fault like a wrong picture. A line in `scenes.txt` is never deleted or commented out after its sheet was painted (the grid would shift and pictures land on wrong words): an unwanted one gets `-` as its word.
 - 24 Dec: the girl gets her own art, not a recoloured boy. Armor needs its own side and back drawings; bending the front view is not good enough.
 - 25 Dec (owner's playtest): "gira" must sound like "hira"; a spin must look 3D with wind around it; fewer words and more pictures in the games; the hero must be bigger on the roads; words must never cover him. All five are rules now, not one-time fixes.
 - 25 Dec: those drawings are in the game (one set for boy and girl). New armor art = the same poses as `src-art/hero-armor/`, first checked for missing arms.
