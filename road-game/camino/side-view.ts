@@ -1,6 +1,6 @@
 import {response} from './effects.ts'
 import {robe} from './costume.ts';
-import {caption,signFilter,safeTop,TALL,skyLight,ink,world,objectiveScale} from './art.ts';
+import {caption,status,signFilter,safeTop,TALL,skyLight,ink,world,objectiveScale} from './art.ts';
 import {platform} from './side.ts';
 import {clamp} from './route.ts';
 // THE CAMERA MOVES, IT NEVER CUTS. The zoom and the look-ahead follow the current target, and a new target used to change both in
@@ -684,7 +684,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    box(X(x-.3),Y(9),size*.6,size,clay,3);
    line(cream,4,X(x-.26),Y(8.3),X(x+.24),Y(8.74));
    }
-   if(s.cart&&x>s.x&&x-s.x<5)text('¡Salta!',X(x),Y(9.5),17,cream)
+   if(s.cart&&x>s.x&&x-s.x<5)text('¡Salta!',X(x),seen(Y(9.5)),17,cream)
   }
   if(s.cart)paint(s.x,s.y+.12,'wagon',1.6);
   if(op==='rescue')paint(tx,ty+3,'balloon',1.6)
@@ -753,6 +753,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }
  if(s.saveFx)oval(X(s.x),Y(s.y+.8),size,size*1.1,'#82eaff7f');
  const note=s.saveFx?(s.saveType==='shield'?'Escudo · Corazón protegido':'Casco · Rescate'):s.delay?task()[2]:s.note?s.notice:'';
- if(note&&caption(note)!==note)text(note,W/2,H*.32+24,20,cream)
+ if(signFilter){if(note&&note!==a.name)status(c,W,H,note)}
+ else if(note&&caption(note)!==note)text(note,W/2,H*.32+24,20,cream)
  else if(note&&!(signFilter&&note===a.name)){if(caption(note)){box(0,H*.32,W,38,'#242135db');text(note,W/2,H*.32+24,Math.min(17,W*1.55/note.length),cream)}}
 }

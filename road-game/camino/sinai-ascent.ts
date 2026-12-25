@@ -1,4 +1,4 @@
-import {headroom,ink,world,caption} from './art.ts'
+import {headroom,ink,world,caption,status,signFilter} from './art.ts'
 import {robe} from './costume.ts'
 import {resolveHeartHit} from './armor.ts'
 import {clamp} from './route.ts'
@@ -178,5 +178,6 @@ export function paintAscent(c:CanvasRenderingContext2D,g:ReturnType<typeof ascen
  at(X(s.x),Y(s.y),u*.014,()=>{if(!robe(c,{...main,clock:s.t,ground:s.ledge>=0,v:s.v,vx:1},false))draw('runner',s.t)})
  if(s.plate&&!s.flight&&!s.slide)icon(s.x+.4,s.y+1,'plate')
  const board=s.slide?'Sellos '+s.stars.toString(2).replace(/0/g,'').length+' / 3 · '+Math.floor(s.distance)+' / 29':'Fuerza '+s.power+'   ·   Sopa '+s.soup+'   ·   Carga '+Math.min(100,Math.floor((s.aim?s.force:s.hold)*100))+'%'
- if(caption(board)){box(w*.12,h*.8,w*.76,33,'#302740',12);text(board,w/2,h*.8+22,14)}
+ if(signFilter)status(c,w,h,board)
+ else if(caption(board)){box(w*.12,h*.8,w*.76,33,'#302740',12);text(board,w/2,h*.8+22,14)}
 }

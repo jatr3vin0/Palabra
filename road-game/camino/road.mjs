@@ -5415,6 +5415,18 @@ function seenSign(c                         ,s       ,x       ,y       ){
  if(!hidden||!signLog.seen.has(name))signLog.seen.set(name,!hidden)
 }
 const caption=(s       )=>signFilter?signFilter(s):s
+/** Where the hero was last seen, in screen units (host.ts keeps it): signs of the screen step back when he comes near. */
+const heroBox={x:0,y:0,h:0}
+let statusSeen=1
+/** The app's one place for the state of a scene (time left, keys, seals): a small box just under the hearts, the same on every road. It fades while the hero is behind it. */
+function status(c                         ,w       ,h       ,said       ){
+ const shown=caption(said);if(!shown)return
+ c.save();c.font='900 18px "Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif'
+ const wide=Math.min(w-16,Math.max(46,c.measureText(shown).width+22)),x=8,y=safeTop(w,h)+6,near=heroBox.x+heroBox.h*.3>x&&heroBox.x-heroBox.h*.3<x+wide&&heroBox.y>y&&heroBox.y-heroBox.h<y+30
+ statusSeen+=((near?.25:1)-statusSeen)*.12
+ c.globalAlpha=statusSeen;c.fillStyle='#15323ddd';c.beginPath();c.roundRect(x,y,wide,30,12);c.fill()
+ c.fillStyle='#ffe491';c.textAlign='center';c.textBaseline='middle';c.fillText(shown,x+wide/2,y+16.5,wide-14);c.restore()
+}
 // Keep small interactables readable in a shallow landscape viewport.
 function objectiveScale(k       ,n       ){
  if(['coin','chain','arrowKey','squareKey','key','seed','star','bread','leaves','dust','apple','child','girl','hurtGirl','berry','ring','note','lever','plant','bat','stool','violin','stamp','butterfly','pad','carrot'].includes(k))return Math.max(.56,n*1.34)
@@ -5434,6 +5446,8 @@ function ink(c                         ){
   if(palette .has(key))return palette .get(key) 
   const rgb=parseInt(f.slice(1),16)
   const tint=(factor       ,light       )=>'rgb('+[16,8,0].map((shift,i)=>Math.min(255,Math.round(((rgb>>shift)&255)*factor+light*[1,.82,.54][i]+i*4))).join(',')+')'
+  const flat=!round&&w>h*4 // a beam or a board is lit from above; the slanted light made its far end a black bar floating beside the road
+  if(flat){const b=c.createLinearGradient(0,y,0,y+h);b.addColorStop(0,tint(1.02,46));b.addColorStop(.3,f);b.addColorStop(1,tint(.66,0));if(palette .size<1800&&Number.isInteger(x)&&Number.isInteger(y))palette .set(key,b);return b}
   const g=round?c.createRadialGradient(x+w*.67,y+h*.28,0,x+w*.6,y+h*.37,Math.max(w,h)*.63):c.createLinearGradient(x+w*.9,y,x+w*.25,y+h)
   g.addColorStop(0,tint(1.02,50));g.addColorStop(.32,f);g.addColorStop(.81,tint(.54,0));g.addColorStop(1,tint(.38,5))
   if(palette .size<1800&&Number.isInteger(x)&&Number.isInteger(y))palette .set(key,g)
@@ -8740,7 +8754,7 @@ function sideView(c                         ,g                            ,W    
    box(X(x-.3),Y(9),size*.6,size,clay,3);
    line(cream,4,X(x-.26),Y(8.3),X(x+.24),Y(8.74));
    }
-   if(s.cart&&x>s.x&&x-s.x<5)text('¡Salta!',X(x),Y(9.5),17,cream)
+   if(s.cart&&x>s.x&&x-s.x<5)text('¡Salta!',X(x),seen(Y(9.5)),17,cream)
   }
   if(s.cart)paint(s.x,s.y+.12,'wagon',1.6);
   if(op==='rescue')paint(tx,ty+3,'balloon',1.6)
@@ -8809,7 +8823,8 @@ function sideView(c                         ,g                            ,W    
  }
  if(s.saveFx)oval(X(s.x),Y(s.y+.8),size,size*1.1,'#82eaff7f');
  const note=s.saveFx?(s.saveType==='shield'?'Escudo · Corazón protegido':'Casco · Rescate'):s.delay?task()[2]:s.note?s.notice:'';
- if(note&&caption(note)!==note)text(note,W/2,H*.32+24,20,cream)
+ if(signFilter){if(note&&note!==a.name)status(c,W,H,note)}
+ else if(note&&caption(note)!==note)text(note,W/2,H*.32+24,20,cream)
  else if(note&&!(signFilter&&note===a.name)){if(caption(note)){box(0,H*.32,W,38,'#242135db');text(note,W/2,H*.32+24,Math.min(17,W*1.55/note.length),cream)}}
 }
 
@@ -8983,8 +8998,10 @@ function vista(c                         ,g                       ,W       ,H   
    continue
   }
   if(s.wall){
-   band(-60,60,d,1,'#44404b');band(-3.3,3.3,d,1,s.ice?'#a6d5e9':i%2?'#baa18d':'#b99d86');
-   if(i>=140&&i<280)band(-3.3,-.9,d,1,'#e1b06b');
+   const stone=s.ice?'#a6d5e9':i%2?'#baa18d':'#b99d86'
+   // the high ledge has an edge of its own: no tile may hang between the ledge and the path (it tore the ground into wedges)
+   if(i>=139&&i<280){band(-60,-.86,d,1,'#44404b');band(-.84,60,d,1,'#44404b');band(-.84,3.3,d,1,stone);band(-3.3,-.86,d,1,'#e1b06b');band(-.86,-.84,d,1,'#9a7142')}
+   else{band(-60,60,d,1,'#44404b');band(-3.3,3.3,d,1,stone)}
    for(let x=-3+(i%2)*.6;x<3;x+=1.2)band(x,x+.03,d,1,'#75545150');
    for(let x of [-2.32,2.2])band(x,x+.13,d,1,i%3?'#f8c373':'#948471')
    continue
@@ -9085,7 +9102,7 @@ function vista(c                         ,g                       ,W       ,H   
   if(s.fair){
    place(side*4.33,0,v-z,1.36,()=>{
     if(i%6===0){draw('shop');line(timber,7,-side*53,-53,-side*53,-190);poly(i%12?red:sand,-side*53,-190,-side*115,-161,-side*53,-136)}
-    else{at(0,-95,.84,()=>draw('balloon'));box(-68,-23,136,29,timber)}
+    else{const up=-88+7*Math.sin(t*1.4+i);oval(0,-3,38,8,'#5a2a2040');line(sand,3,0,up,0,-4);box(-9,-12,18,12,timber,3);at(0,up,.84,()=>draw('balloon'))}
    });continue
   }
 
@@ -9419,8 +9436,10 @@ function vista(c                         ,g                       ,W       ,H   
  if(s.valley&&s.arena){
   const msg=s.arena<2?['¡A la izquierda!','¡Salta la onda!','¡Agáchate!'][s.counters]:'¡Salta y cae en el sello!'
   if(caption(msg)){box(W*.14,H*.267-22*u,W*.72,44*u,'#27162ef5',12*u);text(msg,W/2,H*.267,21*u,cream)}
- }else if(s.note)text(s.notice,W/2,caption(s.notice)===s.notice?H*.92:H*.5,22*u,shade);
- if(s.delay&&caption(task()[2])){box(0,H*.48,W,55,'#562134e6');text(task()[2],W/2,H*.48+32,Math.min(19,W/task()[2].length*1.7),cream)}
+ }else if(s.note&&signFilter)status(c,W,H,s.notice)
+ else if(s.note)text(s.notice,W/2,caption(s.notice)===s.notice?H*.92:H*.5,22*u,shade);
+ if(s.delay&&signFilter)status(c,W,H,task()[2])
+ else if(s.delay&&caption(task()[2])){box(0,H*.48,W,55,'#562134e6');text(task()[2],W/2,H*.48+32,Math.min(19,W/task()[2].length*1.7),cream)}
 }
 
 // Each row is a route through an optional passage. Entries in narrative order.
@@ -10477,7 +10496,8 @@ function paintAscent(c                         ,g                          ,main
  at(X(s.x),Y(s.y),u*.014,()=>{if(!robe(c,{...main,clock:s.t,ground:s.ledge>=0,v:s.v,vx:1},false))draw('runner',s.t)})
  if(s.plate&&!s.flight&&!s.slide)icon(s.x+.4,s.y+1,'plate')
  const board=s.slide?'Sellos '+s.stars.toString(2).replace(/0/g,'').length+' / 3 · '+Math.floor(s.distance)+' / 29':'Fuerza '+s.power+'   ·   Sopa '+s.soup+'   ·   Carga '+Math.min(100,Math.floor((s.aim?s.force:s.hold)*100))+'%'
- if(caption(board)){box(w*.12,h*.8,w*.76,33,'#302740',12);text(board,w/2,h*.8+22,14)}
+ if(signFilter)status(c,w,h,board)
+ else if(caption(board)){box(w*.12,h*.8,w*.76,33,'#302740',12);text(board,w/2,h*.8+22,14)}
 }
 
 
@@ -10648,7 +10668,7 @@ function paintHedge(c                         ,g                            ,mai
  if(s.closed>0)text('Puerta cerrada',w/2,h*.28,22,'#fff')
  at(X(s.x),floor-s.y*u,u*.014,()=>{c.scale(s.face,1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:1,front:false,spin:s.spin}))draw('runner',s.t)})
  if(s.pack||s.stone)icon(s.x-.35,s.stone?'rock':'basket','',s.y+.5)
- const score=caption(Math.ceil(s.left)+' s   ·   '+s.notes+'/3 notas   ·   '+s.gold+' monedas');if(score){box(w*.1,h*.8,w*.8,34,'#232844',10);text(score,w/2,h*.8+22,14)}
+ const score=caption(Math.ceil(s.left)+' s   ·   '+s.notes+'/3 notas   ·   '+s.gold+' monedas');if(signFilter)status(c,w,h,Math.ceil(s.left)+' s · '+s.notes+'/3 notas');else if(score){box(w*.1,h*.8,w*.8,34,'#232844',10);text(score,w/2,h*.8+22,14)}
 }
 
 
@@ -10705,7 +10725,7 @@ function brush(c                         ,w       ,h       ,g                   
  const edge=signFilter&&w>h?.16:.39,camera=clamp(s.camera,person.x-w*edge/u,person.x+w*edge/u)
  const floor=clamp(h*.71-(person.rise||0)*u,person.y*u+Math.max(h*.23,headroom(w,h,u,.014*(person.scale||1))),person.y*u+h*.81)
  const X=(x       )=>w/2+(x-camera)*u,Y=(y       )=>floor-y*u
- const tags           =[]
+ const tags           =[],said=new Map               ()
  const label=(x       ,y       ,str       ,color='#27233c')=>{
   if(!(str=caption(str)))return
   const width=str.length*7.6+12,a=clamp(X(x),width/2,w-width/2)
@@ -10715,8 +10735,11 @@ function brush(c                         ,w       ,h       ,g                   
   const nearby=Math.abs(a-X(avatar.x))<width/2+u*.56&&desired>playerY-u*2.3&&desired<playerY+16
   let baseline=clamp(nearby?playerY-u*2.45:desired,signFilter?safeTop(w,h)+18:18,h*.755)
   // two tags never sit on each other: the later one moves up a line
-  for(let i=0;i<4;i++){const on=tags.find(([p,q,r])=>Math.abs(p-a)<(r+width)/2+3&&Math.abs(q-baseline)<24);if(!on)break;baseline=on[1]-24}
-  tags.push([a,baseline,width])
+  const on=(y       )=>tags.find(([p,q,r])=>Math.abs(p-a)<(r+width)/2+3&&Math.abs(q-y)<24),top=signFilter?safeTop(w,h)+18:18,start=baseline
+  if(signFilter&&said.has(str)&&!/\d/.test(str)&&Math.abs(a-said.get(str) )<width*2.2)return // the same word twice, side by side, is only noise
+  for(let i=0;i<4;i++){const other=on(baseline);if(!other)break;baseline=other[1]-24}
+  if(baseline<top){baseline=start;for(let i=0;i<4;i++){const other=on(baseline);if(!other)break;baseline=other[1]+24}} // no room above: it goes below, never behind the hearts and the words
+  tags.push([a,baseline,width]);said.set(str,a)
   const plate=()=>{if(caption(str)){box(a-width/2,baseline-15,width,22,color,6);text(str,a,baseline+1,13)}}
   if(!world('caption',c,plate))plate()
  }
@@ -10749,7 +10772,8 @@ function paintScene(c                         ,g                         ,main  
  world("flush",c,true)
  g.over(p)
  const news=s.ttl>0?s.msg:signFilter?s.score:s.score+'   ·   '+s.coins+' monedas' // in the app the coins are already in the top row
- if(caption(news)===news){box(w*.05,h*.83,w*.9,33,'#24223dee',10);text(news,w/2,h*.83+22,Math.min(15,w/28))}
+ if(signFilter)status(c,w,h,news)
+ else if(caption(news)===news){box(w*.05,h*.83,w*.9,33,'#24223dee',10);text(news,w/2,h*.83+22,Math.min(15,w/28))}
  else{const short=caption(news);if(short){const wide=Math.min(w*.8,short.length*11+34),top=signTop(w,h);if(caption(short)){box(w/2-wide/2,top,wide,33,'#24223dee',12);text(short,w/2,top+23,16)}}}
  c.restore()
 }
@@ -11042,7 +11066,7 @@ function dustAct(...args                         ){
  g.over=({box,w,h,label})=>{
   if(!s.room&&barrel<6){
    // the dust drifts in and out like a breath; it hides, it never blinds
-   const gust=Math.max(0,Math.min(1,(Math.sin(s.t*2)-.1)/.8)),veil=gust*gust*(3-2*gust)*.62
+   const gust=Math.max(0,Math.min(1,(Math.sin(s.t*2)-.1)/.8)),veil=gust*gust*(3-2*gust)*.4
    if(veil>.02)box(0,0,w,h,'#ffefdf'+Math.round(veil*255).toString(16).padStart(2,'0'))
   }
   if(s.room===2)box(w*smoke/15,0,w,h,'#4c364659')
@@ -18170,7 +18194,8 @@ function paintVillage(c                         ,g                           ,ma
  const warning=s.cellar&&s.shadowDelay?'Sombra en '+Math.ceil(s.shadowDelay)+' s':s.carry==='key'&&s.guardDelay?'Guardia en '+Math.ceil(s.guardDelay)+' s · Corre →':''
  const news=caption(s.arena?s.retry?'Reintenta · '+(s.egg?'Atrapa':'Salta ↑'):'Huevos devueltos  '+(2-s.hp)+' / 2':
   warning||(s.ttl>0?s.msg:s.charge>.55?'¡Salta!':s.gold+' monedas · '+(s.fire.length&&s.gate?'fuego en '+Math.ceil(s.flames)+' s':'mercado')))
- if(news){const bannerWidth=Math.min(w*.78,Math.max(76,news.length*11+30));if(caption(news)){box((w-bannerWidth)/2,banner,bannerWidth,32,'#292840',12);text(news,w/2,banner+21,14)}}
+ if(signFilter)status(c,w,h,news.replace(/^🪙 \d+\s*/u,''))
+ else if(news){const bannerWidth=Math.min(w*.78,Math.max(76,news.length*11+30));if(caption(news)){box((w-bannerWidth)/2,banner,bannerWidth,32,'#292840',12);text(news,w/2,banner+21,14)}}
 }
 
 
@@ -19687,7 +19712,7 @@ function drawContact(c                         ,b      ,t       ,w       ,h     
   const coins=b.kind==='coin'?1:5
   for(let i=0;i<coins;i++){
    const a=clamp((t-i*.04)*1.5,0,1)
-   c.save();c.translate(x+((coinHome.x||w*.31)-x)*a*a+Math.sin(a*Math.PI)*(i-(coins-1)/2)*26,y+(coinHome.y-y)*a*a-67*Math.sin(a*Math.PI))
+   c.save();c.translate(x+((coinHome.x||w*.31)-x)*a*a+Math.sin(a*Math.PI)*(i-(coins-1)/2)*26,y-52*k+(coinHome.y-y+52*k)*a*a-67*Math.sin(a*Math.PI))
    c.scale(k*(.2+Math.abs(Math.cos(a*10))),k);c.globalAlpha=1-a**4
    c.beginPath();c.arc(0,0,11,0,7);c.fillStyle='#ffc230';c.fill();c.lineWidth=2;c.strokeStyle='#8f4811';c.stroke()
    c.fillStyle='#fff8b8';c.fillRect(-2,-7,4,14);c.restore()
@@ -20294,6 +20319,7 @@ const coachSigns                  =[
 const PICTURE=/\p{Extended_Pictographic}|[→←●○]/u
 /** A sign becomes pictures and numbers; words stay only when they can be heard. A number always has its picture, or it is not shown. '' = draw nothing. */
 function sign(text       ,heard                     ){
+ if(/^\d+[.,]\d+$/.test(text))return '⏱️ '+Math.ceil(parseFloat(text.replace(',','.'))) // seconds left over a thing
  if(!/\p{L}/u.test(text)||/^\p{L}$/u.test(text))return text // a single letter is a tile of a word that is being spelled
  if(!/^¡?(Salta|Frena|Espera|Acción|Pasa|Mantén|Centro)!?$/.test(text)&&heard(text))return text // what the thumb has to do is always a picture
  let t=/^Faltan /.test(text)?text.replace(/(cero|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)$/,n=>String(['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'].indexOf(n))):text
@@ -20308,7 +20334,7 @@ function sign(text       ,heard                     ){
   else if(/^[+−-]\d/.test(p)&&(last<0||/\d/.test(parts[last])))parts.push('🪙 '+p) // a prize without a name is coins
   else if(/\d/.test(p)&&last>=0&&!/\d/.test(parts[last]))parts[last]+=' '+p // the number belongs to the picture before it
  }
- return parts.join('  ')
+ return parts.join('  ').replace(/➡️\s*→/gu,'➡️').replace(/←\s*⬅️/gu,'⬅️')
 }
 /** Every line of the coach for the connected paths: the app records them all. */
 function coachLines(ids         ,calls                          ,tips                        ){
@@ -20382,8 +20408,15 @@ function director(canvas                  ,view                        ,say     
   }
   scene();const p=inside(spot()),k=irisEase((a.t-irisClose-irisPause)/irisOpen);ring(p.x,p.y,big*k*k)
  }
+ /** Long cards are read like subtitles: the sentence the voice is on (about 14 letters a second). */
+ function spokenPart(line       ,t       ){
+  if(line.length<=44)return line
+  const parts=(line.match(/[^.!?]+[.!?]+/g)??[line]).map(x=>x.trim());let at=t*14.5
+  for(const p of parts){if(at<p.length)return p;at-=p.length}
+  return parts[parts.length-1]
+ }
  function card(c                         ,ch        ,t       ,w       ,h       ){
-  const wide=w>h,glow=ch.good?'#ffd25a':'#35e8ff',cy=h*(wide?.4:.4),n=ch.art.length,size=Math.min(wide?h*.32:w*.21,w/(n+.8)*.8)
+  const wide=w>h,glow=ch.good?'#ffd25a':'#35e8ff',cy=h*(wide?.325:.4),n=ch.art.length,size=Math.min(wide?h*.32:w*.21,w/(n+.8)*.8)
   c.save();c.globalAlpha=irisEase(t/.25)
   const bg=c.createRadialGradient(w/2,cy,10,w/2,cy,Math.max(w,h)*.75);bg.addColorStop(0,ch.good?'#5a3a12':'#1c3f8f');bg.addColorStop(.6,'#0d1450');bg.addColorStop(1,'#050820');c.fillStyle=bg;c.fillRect(0,0,w,h)
   c.save();c.translate(w/2,cy);c.rotate(t*.12);c.fillStyle=glow;c.globalAlpha*=.1;for(let i=0;i<14;i++){c.rotate(6.283/14);c.beginPath();c.moveTo(0,0);c.lineTo(-w*.09,-Math.max(w,h));c.lineTo(w*.09,-Math.max(w,h));c.fill()}c.restore()
@@ -20395,9 +20428,9 @@ function director(canvas                  ,view                        ,say     
    c.fillStyle='#ffffff';c.font=size*.74+'px "Apple Color Emoji","Noto Color Emoji",system-ui';c.fillText(art,0,size*.04);c.restore()
   }
   const font=Math.min(wide?h*.085:w*.068,34),rows         =[''];c.font='900 '+font+'px system-ui'
-  for(const word of ch.es.split(' ')){const row=rows.length-1;if(c.measureText(rows[row]+word).width>w*.86)rows.push(word+' ');else rows[row]+=word+' '}
+  for(const word of spokenPart(ch.es,t).split(' ')){const row=rows.length-1;if(c.measureText(rows[row]+word).width>w*.86)rows.push(word+' ');else rows[row]+=word+' '}
   c.lineWidth=7;c.lineJoin='round';c.strokeStyle='#050820'
-  for(const [i,row] of rows.entries()){const y=cy+size*.6+font*1.5+i*font*1.25;c.strokeText(row.trim(),w/2,y);c.fillStyle='#ffffff';c.fillText(row.trim(),w/2,y)}
+  for(const [i,row] of rows.entries()){const y=cy+size*.6+font*(wide?1.1:1.5)+i*font*1.25;c.strokeText(row.trim(),w/2,y);c.fillStyle='#ffffff';c.fillText(row.trim(),w/2,y)}
   c.restore()
  }
  return {iris,glide,tap,step,draw,busy:()=>!!act,act:()=>act&&{kind:act.kind,t:act.t,card:act.kind==='iris'&&!!act.chapter,opened:act.kind==='iris'&&act.opened},reset(){act=null}}
@@ -20730,10 +20763,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   context.save();context.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
   setSigns(shown)
   try{melt(()=>show .draw(context,()=>scenery(context,w,h)),w,h)}finally{setSigns(null)}
-  hero.x=heroSpot.x;hero.y=heroSpot.y;hero.k=heroSpot.k;coinHome.x=w-46;coinHome.y=48
+  hero.x=heroSpot.x;hero.y=heroSpot.y;hero.k=heroSpot.k;{const px=w/canvas.width;heroBox.x=hero.x*px;heroBox.y=hero.y*px;heroBox.h=TALL*hero.k*px}coinHome.x=w-46;coinHome.y=48
   if(!show .busy()){
    paintBursts(context,w,h)
-   if(sceneTime>0){const a=Math.min(1,sceneTime*2,(2.6-sceneTime)*3),size=Math.min(w*.085,h*.11);context.globalAlpha=Math.max(0,a);context.font='900 '+size+'px system-ui';context.textAlign='center';context.lineJoin='round';context.lineWidth=size*.26;context.strokeStyle='#0a0826';context.strokeText(sceneName,w/2,h*.36);context.fillStyle='#ffffff';context.fillText(sceneName,w/2,h*.36);context.globalAlpha=1}
+   if(sceneTime>0){const a=Math.min(1,sceneTime*2,(2.6-sceneTime)*3),wideView=w>h,size=wideView?Math.min(h*.1,w*.42*1.7/sceneName.length):w*.085,titleY=wideView?h*.9:h*.36;context.globalAlpha=Math.max(0,a);context.font='900 '+size+'px system-ui';context.textAlign='center';context.lineJoin='round';context.lineWidth=size*.26;context.strokeStyle='#0a0826';context.strokeText(sceneName,w/2,titleY);context.fillStyle='#ffffff';context.fillText(sceneName,w/2,titleY);context.globalAlpha=1}
   }
   const halo=(s                  ).halo??0
   if(halo>0&&!show .busy()&&hero.k){const px=w/canvas.width,size=74*hero.k*px,beat=1+.05*Math.sin(halo*14);context.globalAlpha=Math.min(.75,halo*1.4);context.strokeStyle='#9ff6ff';context.lineWidth=3;context.beginPath();context.ellipse(hero.x*px,hero.y*px-size*.8,size*.8*beat,size*beat,0,0,Math.PI*2);context.stroke();context.globalAlpha=1}

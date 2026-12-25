@@ -89,6 +89,7 @@ const coachSigns:[RegExp,string][]=[
 const PICTURE=/\p{Extended_Pictographic}|[→←●○]/u
 /** A sign becomes pictures and numbers; words stay only when they can be heard. A number always has its picture, or it is not shown. '' = draw nothing. */
 export function sign(text:string,heard:(es:string)=>boolean){
+ if(/^\d+[.,]\d+$/.test(text))return '⏱️ '+Math.ceil(parseFloat(text.replace(',','.'))) // seconds left over a thing
  if(!/\p{L}/u.test(text)||/^\p{L}$/u.test(text))return text // a single letter is a tile of a word that is being spelled
  if(!/^¡?(Salta|Frena|Espera|Acción|Pasa|Mantén|Centro)!?$/.test(text)&&heard(text))return text // what the thumb has to do is always a picture
  let t=/^Faltan /.test(text)?text.replace(/(cero|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)$/,n=>String(['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'].indexOf(n))):text
@@ -103,7 +104,7 @@ export function sign(text:string,heard:(es:string)=>boolean){
   else if(/^[+−-]\d/.test(p)&&(last<0||/\d/.test(parts[last])))parts.push('🪙 '+p) // a prize without a name is coins
   else if(/\d/.test(p)&&last>=0&&!/\d/.test(parts[last]))parts[last]+=' '+p // the number belongs to the picture before it
  }
- return parts.join('  ')
+ return parts.join('  ').replace(/➡️\s*→/gu,'➡️').replace(/←\s*⬅️/gu,'⬅️')
 }
 /** Every line of the coach for the connected paths: the app records them all. */
 export function coachLines(ids:number[],calls:Record<number,string[][]>,tips:Record<number,string[]>){
