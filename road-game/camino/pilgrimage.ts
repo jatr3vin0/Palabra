@@ -1,5 +1,5 @@
 import {dawn,lightRoad} from './horizon.ts'
-import {caption,veil,safeTop,ink,signFilter,signTop,world,painter} from './art.ts'
+import {caption,veil,safeTop,ink,signFilter,signTop,world,painter,headroom} from './art.ts'
 import {robe,rearHero,dress} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
@@ -387,17 +387,18 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   if(!cellar)for(let j=0;j<16;j++){box(a*j,base,a-2,h,'#19203c');line('#466074',3,a*j,base,a*j+a,base)}
   for(const j of [1,13]){
    const door=j*a
+   if(cellar){at(door,base,u*.0145,()=>draw('arch'));tag(j===1?'entrada':'salida',door,base-u*3);continue}
    const middle=clamp(door,55,w-55)
    box(door-a*.8,base-u*2,a*1.6,u*2,'#0b122b',a*.6)
    line('#879cb9',2,middle,base-u*2.75,door,base-u*2.1)
    tag(j===1?'entrada':'salida',middle,base-u*3)
   }
-  box(6*a,base-u*.4,2*a,.4*u,'#bc7954')
+  if(!cellar||!painter!.slab(c,6*a,base-u*.4,2*a,.4*u,u,main.level,0,99))box(6*a,base-u*.4,2*a,.4*u,'#bc7954')
   at(a*(1+s.tx),base-s.y*u,u*.014,()=>draw('runner',s.t));return
  }
  dawn(c,w,h,h*.22,s.z,river)
  if(world('road',c,w,h,g,true,{...ink(c),sign:caption,top:safeTop(w,h),veil:(color:string,on:boolean,much:number)=>veil(c,w,h,color,on,much),hero:dress.paint?(x:number,y:number,k:number,t:number,wet:boolean)=>rearHero(c,s,x,y,k,t,wet):null}))return
- const horizon=h*(painter&&h>w?.25:.16),deep=h*.81-horizon,land=!!painter?.far(c,w,horizon+deep*.155,main.level,s.room||0,s.x*w*.02)
+ const horizon=h*(painter&&h>w?.25:.16),rise=Math.max(0,headroom(w,h,u,.012)-(h*.81-(s.y+(river?s.liftY:0))*u)),deep=h*.81-horizon+rise,land=!!painter?.far(c,w,horizon+deep*.155,main.level,s.room||0,s.x*w*.02)
  if(!land){
  oval(.73*w,horizon*.8,u*.68,u*.68,'#ffdda0')
  for(let i=0;i<16;i++){
@@ -431,7 +432,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
    }
    if(!river&&!land)for(const l of [-3,2.85])strip(d,d+1,l,l+.15,'#ffda91')
   }
-  if(j%5===0)for(const l of [-4,4])at(mid+l*project(d),horizon+(deep/u)*project(d),project(d)*.015,()=>{if(river&&land)draw('art:r-reedpond:150');else if(river){oval(0,0,79,24,'#508552');for(let n=-2;n<=2;n++)line('#91b25d',6,n*17,0,n*20,-40-20*Math.cos(j+n))}else draw('house',s.t)})
+  if(j%5===0)for(const l of [-4,4])at(mid+l*project(d),horizon+(deep/u)*project(d),project(d)*.015,()=>{if(river&&land){if(j%10===0){c.translate(l*24,0);draw('art:r-swamptree:270')}else draw('art:r-reedpond:150')}else if(river){oval(0,0,79,24,'#508552');for(let n=-2;n<=2;n++)line('#91b25d',6,n*17,0,n*20,-40-20*Math.cos(j+n))}else draw('house',s.t)})
  }
  if(land)painter!.mist(c,main.level,w,h,horizon+(deep/u)*project(34));else lightRoad(c,w,h,horizon+(deep/u)*project(35),river)
  if(river&&s.z>50&&s.z<82){
@@ -446,11 +447,15 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
  if(!river&&s.z>rooftop.start-25&&s.z<rooftop.end+2){
   const from=project(Math.max(-6,rooftop.start-s.z)),to=project(rooftop.end-s.z)
   const base=deep/u-rooftop.height
-  poly('#83493b',mid-rooftop.halfWidth*from,horizon+base*from,
+  const foot=project(Math.max(0,rooftop.start-s.z)),half=rooftop.halfWidth;let tiles=land
+  if(land&&s.z<rooftop.start){c.beginPath();c.rect(mid-half*foot,horizon+base*foot,2*half*foot,rooftop.height*foot);tiles=painter!.solid(c,main.level,'#8a5a3a',foot,mid-half*foot,horizon+base*foot)}
+  if(tiles)for(let j=rooftop.end-1;j>=Math.max(rooftop.start,Math.floor(s.z)-6);j--){const d=Math.max(-6,j-s.z);painter!.band(c,main.level,j%2?'#b96642':'#ce8050',-half,half,d,j+1-s.z-d,s.z,(x,f)=>({x:mid+x*project(f),y:horizon+base*project(f),l:project(f)}),h)}
+  else poly('#83493b',mid-rooftop.halfWidth*from,horizon+base*from,
    mid+rooftop.halfWidth*from,horizon+base*from,
    mid+rooftop.halfWidth*to,horizon+base*to,
    mid-rooftop.halfWidth*to,horizon+base*to)
  }
+ const notes:[string,number,number,string][]=[]
  for(const o of [...objects].sort((a,b)=>b.z-a.z)){
   const d=o.z-s.z
   if(o.used&&o.k==='shell'&&d>-2){at(mid+o.x*project(d),horizon+(deep/u)*project(d),project(d)*.012,()=>{c.scale(1,-.6);draw('shell',s.t)});continue}
@@ -491,18 +496,19 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
    else if(o.k==='iron'){box(-34,-67,68,66,'#364352',5);box(-30,-63,60,58,'#91a2b6',4);line('#47546a',6,-25,-55,23,-10);line('#47546a',6,25,-55,-23,-10)}else if(o.k==='bomb'){draw('sparkBomb',s.t)}else if(o.k==='pull'){for(let n=0;n<5;n++)oval(Math.sin(n+s.t*5)*12,0,80-n*14,24-4*n,n%2?'#6bc4c9':'#1d596e')}else if(o.k==='shell'||o.k==='snap'){oval(0,-8,40,20,'#283c3c');oval(0,-19,32,21,'#73ae64');oval(32,-12,13,12,'#c9da6e');oval(36,-14,3,3,'#151e38');if(o.k==='snap'&&Math.sin(s.t*4)>0)poly('#ed5641',22,-10,54,-22,50,-3)}
    else if(o.k==='ducklow'||o.k==='branch'){c.translate(0,o.k==='ducklow'?-72:0);c.scale(o.z>=150?1.9:3,1);draw('log',s.t)}else if(o.art)draw(o.art,s.t)
   })
-  if(o.k!=='dye'&&o.k!=='line'&&o.label&&d>1&&d<10&&(o.k!=='duck'||d<6))tag(o.timer&&o.k==='bomb'?'¡Explota! '+Math.ceil(s.fuse):o.label,x,y-a*(o.k==='line'?2.35:1.45),o.label==='rojo'?'#a72727':o.label==='azul'?'#194282':'#22304a')
+  if(o.k!=='dye'&&o.k!=='line'&&o.label&&d>1&&d<10&&(o.k!=='duck'||d<6))notes.push([o.timer&&o.k==='bomb'?'¡Explota! '+Math.ceil(s.fuse):o.label,x,y-a*(o.k==='line'?2.35:1.45),o.label==='rojo'?'#a72727':o.label==='azul'?'#194282':'#22304a'])
  }
  const x=mid+s.x*u,y=horizon+deep
  oval(x,y,u*.44,u*.13,'#31203277')
- const avatarLift=s.y+(river?s.liftY:0)
+ const avatarLift=s.y+(river?s.liftY:0),high=y-avatarLift*u-u*1.9,noteY=safeTop(w,h)+u*.42
+ for(const [str,tx,ty,col] of notes)if(ty-u*.3>safeTop(w,h)&&!(Math.abs(tx-x)<u*.8&&ty>high-u*.3&&ty<high+u*2.1)&&!(s.ttl>0&&ty<noteY+u*.55))tag(str,tx,ty,col)
  at(x,y-avatarLift*u,u*.012,()=>{
-  if(river){c.rotate(s.vx*.035);at(0,12,.7,()=>draw('raft',s.t));c.translate(0,-21);c.scale(.83,.83)}
+  if(river){c.rotate(s.vx*.035);at(0,land?16:12,land?1.15:.7,()=>draw('raft',s.t));c.translate(0,-21);c.scale(.83,.83)}
   if(s.dye>0){oval(0,-40,38,52,'#c23a3a99')}
   if(s.slide>0)c.scale(1,.55)
   if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,rafting:river,spin:s.spin},true))draw('boy',s.t)
  })
  if(!river&&s.z>125)at(mid,y+u*.85+u*clamp((s.z-s.cart)*.065,0,2),u*.026,()=>draw('wagon',s.t))
  if(river)tag(s.logTime>0?'¡Tronco! '+s.logTime.toFixed(1)+' s':s.crumbs+' / 2 patos',mid,signFilter?signTop(w,h)+14:h*.056);else if(s.guide&&s.dye>0)tag('Rojo · '+Math.ceil(s.dyed)+' s',mid,signFilter?signTop(w,h)+14:h*.056)
- if(s.ttl>0)tag(s.flash,mid,h*.40,'#175852')
+ if(s.ttl>0)tag(s.flash,mid,signFilter?noteY+(river||s.guide&&s.dye>0?u*.5:0):h*.40,'#175852')
 }
