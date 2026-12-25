@@ -5,7 +5,7 @@ import {platform} from './side.ts';
 import {clamp} from './route.ts';
 // THE CAMERA MOVES, IT NEVER CUTS. The zoom and the look-ahead follow the current target, and a new target used to change both in
 // a single frame: the player touched the milk and stood in another picture. Now both glide to their new value.
-type Lens={room:number,size:number,look:number,aim:number,ms:number,dim?:Record<string,number>}
+type Lens={room:number,size:number,look:number,aim:number,ms:number,giant?:number,dim?:Record<string,number>}
 const lenses=new WeakMap<object,Lens>()
 export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform>,W:number,H:number){
  const {s,zone,task,goal,items}=g,{box,line,oval,draw,at,text,star,poly}=ink(c);
@@ -227,7 +227,9 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
   if(s.room===3&&s.counter<3){
    const u=clamp(s.x+4,58,99);
-   at(X(u),Y(-.7),size*.064,()=>draw('maul',s.enemyTime));
+   // He waits on the horizon while the player helps somebody (bread for the leper), and comes close for his own fight: whoever stands near is who the words speak of.
+   const fight=['waveJump','retreat','bossLatch'].includes(g.goal()[3] as string),near=lens.giant=clamp((lens.giant??+fight)+(fight?dt:-dt)*1.3,0,1),k=near*near*(3-2*near);
+   at(X(u+(1-k)*2.4),Y(-.7+(1-k)*1.1),size*.03+(Math.min(size*.064,(Y(-.7)-top-8)/136)-size*.03)*k,()=>draw('maul',s.enemyTime));
    if(g.goal()[3]==='waveJump'){
     for(let j=0;j<3;j++)poly('#ff5738',X(s.shock+j*.52),Y(0),X(s.shock+.27+j*.52),Y(.9-j*.2),X(s.shock+.6+j*.52),Y(0));
    }
@@ -505,6 +507,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }
  }
  world('backdrop',c,W,H,s.level,cx,[5,6,7,8,10,16,18,21,22,24,26,30,33,39].includes(s.level),false)
+ world('flush',c,true) // what is painted before the floors stands behind them: the 3D layer put every floor at the very back, so a giant or a lamp of the background hid the ground he runs on
  function slab(x:number,r:number,y:number,h:number){
   if(!s.garden||y)world('platform',c,X(x),Y(y),(r-x)*size,h*size,size,s.prison||s.tombs?'#697392':s.city?'#f3c982':s.garden?'#77b64e':s.palace?'#aa4355':s.inn?'#c1734a':'#be8649')
   if(s.garden){if(!y)return;box(X(x),Y(y),(r-x)*size,size*.56,"#8a583a",7);box(X(x),Y(y),(r-x)*size,size*.24,"#89b847",5);return}
@@ -662,7 +665,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   for(let j=0;j<22;j++)oval(j*73%W,Y((t+j*.17)%3),2,2,cream)
  }
  if(s.boat)paint(s.x,s.y-(s.vehicle==='raft'?.8:0),s.vehicle);
- if(s.boost)box(X(s.x-1),Y(s.y+2),size*2*s.boost/.8,6,yellow);
+ if(s.boost&&!s.charge)box(X(s.x-1),Y(s.y+2),size*2*s.boost/.8,6,yellow);
  const [tx,ty,art,op,arg]=goal(),gx=riding?s.x:tx+s.pushed;
  if(op==="loop"){const ready=s.x>tx+(arg!-tx)*.87;paint(arg!,ty,"dock",2);if(s.loop){paint(s.x,s.y-.51,"raft",1.7);text(ready?"¡Salta!":"Espera",X(s.x),seen(Y(s.y+2.4)),19,ready?"#91ff94":cream)}}
  

@@ -780,11 +780,12 @@ function build(){
  function begin(c,w,h,id){
   frame={c,w,h,id,base:c.getTransform(),inv:c.getTransform().inverse(),list:[],layer:0,labels:[]}
  }
- function place(m,z,unit,yaw=0,pitch=.15){
+ // deep: how far the parts of a figure stand out. They lie 3 apart, so a giant as deep as he is tall swallowed his own eyes: a big figure is a relief, a small one is round.
+ function place(m,z,unit,yaw=0,pitch=.15,deep=1e9){
   const flip=m.a*m.d-m.b*m.c<0?-1:1
   angles.set(pitch,yaw*flip,-Math.atan2(m.b*flip,m.a*flip),'ZXY')
   origin.set(m.e,frame.h-m.f,z)
-  scale.set(unit*Math.hypot(m.a,m.b),unit*Math.hypot(m.c,m.d),unit*Math.hypot(m.a,m.b))
+  scale.set(unit*Math.hypot(m.a,m.b),unit*Math.hypot(m.c,m.d),Math.min(deep,unit*Math.hypot(m.a,m.b)))
   root=basis.compose(origin,rotation.setFromEuler(angles),scale)
  }
  function model(c,k,t,s){
@@ -864,7 +865,7 @@ function build(){
   }
   const flip=m.a*m.d-m.b*m.c<0?-1:1
   frame.list.push(()=>{
-   place(m,z,1,0,0)
+   place(m,z,1,0,0,Math.hypot(m.a,m.b)>.9?.18:1e9)
    if(type==='oval')ball(col,x*flip,-y,0,a*2,b*2,Math.min(a,b)*.98)
    if(type==='box')soft(col,(x+a/2)*flip,-y-b/2,0,Math.abs(a),Math.abs(b),Math.min(Math.abs(a),Math.abs(b),28)*.7)
    if(type==='line'){
