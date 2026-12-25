@@ -1,7 +1,7 @@
 # Belts: only the front of the drawn ring, laid along the waist of every pose. From behind (and on turned backs) a plain strap, no buckle.
 import sys;sys.path.insert(0,'arm')
 from lib import *;from points import *
-IT='/home/user/palabra/public/hero/items/'
+IT=os.environ['PALABRA']+'/public/hero/items/'
 # per belt, on its 256 picture: upper edge of the front (everything above is the inside of the ring); height of the strap's middle at the ends and at the centre; strap thickness; plain piece for the back (x from, x to, middle y, thickness)
 R={1:([(8,65),(20,72),(40,82),(70,94),(86,105),(92,95),(130,94),(160,97),(200,90),(225,80),(248,64)],98,120,50,(85,195,58,32)),
 2:([(8,98),(20,116),(45,126),(92,131),(98,124),(148,124),(151,131),(165,126),(185,127),(215,127),(238,115),(249,98)],118,152,40,(70,190,89,30)),

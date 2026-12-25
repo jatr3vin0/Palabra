@@ -1,4 +1,4 @@
-# All chest, belt and boot layers: 8 armors × 4 views. bake2.py [out folder]
+# All chest, belt and boot layers: 8 armors × 4 views. started by run.sh
 import sys;sys.path.insert(0,'arm')
 from belts import belt;from dress import *;from boots import boots,G
 from multiprocessing import Pool

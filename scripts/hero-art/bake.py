@@ -1,4 +1,4 @@
-# Bakes the hero's layers: for every pose of every sheet, chest / belt / boots of the 8 tiers, exactly on the body; and anchors.json for helmet, sword, shield.
+# Bakes the hero's layers: for every pose of every sheet, chest / belt / boots of the 8 tiers, exactly on the body; and anchors.json for helmet, sword, shield. CHEST, BELT AND BOOTS now come from armor/run.sh (drawn for every body position); from here only the helmets, bald heads and anchors are used.
 import json,os,sys,math,numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 from scipy import ndimage as nd

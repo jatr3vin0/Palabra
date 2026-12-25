@@ -1,8 +1,8 @@
 import os,json,math,numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 from scipy import ndimage as nd
-S=os.environ['S'];K='/home/user/palabra/docs/gemini-kit/';A=S+'/gr/src-art/hero-armor/'
-_s=open(S+'/hero/cut.py').read();exec(_s[_s.index('def key'):_s.index('out={}')])
+R=os.environ['PALABRA'];A=R+'/src-art/hero-armor/';K=A+'bare/' # run.sh sets PALABRA
+_s=open(R+'/scripts/hero-art/cut.py').read();exec(_s[_s.index('def key'):_s.index('out={}')])
 SRC={'run':('side',0),'stand':('side',8),'reach':('act',0),'bend':('act',8),'back':('back',0),'backrun':('back',8)}
 REF={'side':'1-side','act':'2-reach-and-bend','back':'3-back'}
 _c={}
