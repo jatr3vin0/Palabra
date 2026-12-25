@@ -20,8 +20,18 @@ SRCF=[]
 for s in ('run','stand','reach','bend','back','backrun'):
     q=cell(s,1)[1];on,robe,o=feetof(q,250);o=sorted(o,key=lambda z:-z[1])[:2]
     for m,_,_,cx in sorted(o,key=lambda z:z[3]): SRCF.append((s,m,whole(m,on,robe)))
+TOES=(((189,424),(189,411),(207,403),(265,398),(330,403),(357,418),(363,440),(352,460),(300,468),(225,467),(198,455)),((781,408),(786,392),(806,372),(836,358),(870,370),(897,396),(890,404),(840,414),(800,414)))
+def closed(p): # the iron boots: the standing drawing alone has bare toes and skin between the straps, all the others are closed → closed here too
+    o=p.astype(float);g=o[...,:3];sk=skin(p)&(np.indices(p.shape[:2])[0]>428);a=nd.gaussian_filter(sk.astype(float),.6)[...,None]*.85;l=g@[.3,.59,.11];g=g*(1-a)+(l[...,None]/150*np.array([142,92,68.]))*a
+    for P in TOES:
+        P=[(152+x/5,402+y/5) for x,y in P];im=Image.new('L',(2048,2048));ImageDraw.Draw(im).polygon([(x*4,y*4) for x,y in P],fill=255);k=np.asarray(im.resize((512,512),Image.LANCZOS)).astype(float)/255
+        X=[x for x,_ in P];Y=[y for _,y in P];ys,xs=np.indices(k.shape);u=(xs-min(X))/(max(X)-min(X));v=(ys-min(Y))/(max(Y)-min(Y));h=np.clip(1.12-.55*np.abs(v-.32)-.45*np.abs(u-.45),.55,1.15)[...,None]*np.array([140,90,67.])
+        g=g*(1-k[...,None])+h*k[...,None]
+    o[...,:3]=g;return np.clip(o,0,255).astype(np.uint8)
 def boot(i,t):
-    s,m,w=SRCF[i];p,q,on,bare,d=worn(s,t);near=nd.binary_dilation(w,iterations=9 if t>2 else 4);oth=np.zeros_like(m)
+    s,m,w=SRCF[i];p,q,on,bare,d=worn(s,t)
+    if t==3 and s=='stand': p=closed(p)
+    near=nd.binary_dilation(w,iterations=9 if t>2 else 4);oth=np.zeros_like(m)
     for j,(s2,m2,w2) in enumerate(SRCF):
         if s2==s and j!=i: oth|=nd.distance_transform_edt(~w)>nd.distance_transform_edt(~w2)
     r=p[...,:3].astype(float);robe=(r.min(-1)>165)&(r[...,0]-r[...,2]>9)&(r[...,0]-r[...,2]<62)&bare&~w
@@ -113,10 +123,13 @@ def boots(v,i,t,cell_): # the layer for one pose, 320 px
         if t>2: # a closed boot: no toe, heel or skin may look out of it
             solid=nd.binary_erosion(A>200,iterations=1)
             if solid.any():
-                d=nd.distance_transform_edt(~solid);w0=nd.gaussian_filter(solid.astype(float),5)+1e-4;fc=np.dstack([nd.gaussian_filter(C[...,n]*solid,5)/w0 for n in range(3)]);ly=np.where(solid.any(1))[0]
+                d=nd.distance_transform_edt(~solid);lc=C@[.3,.59,.11];sw=solid*np.where(lc>np.percentile(lc[solid],45),1.,.02);w0=nd.gaussian_filter(sw,5)+1e-5;fc=np.dstack([nd.gaussian_filter(C[...,n]*sw,5)/w0 for n in range(3)]);ly=np.where(solid.any(1))[0]
                 mm=nd.binary_dilation(m,iterations=1)&(on|m);top=np.percentile(gd[solid],2);hole=mm&(A<250)&(((d<7)&(gd>top+1))|toe);g0=c@[.3,.59,.11];mf=m.astype(float);lum=np.clip(nd.gaussian_filter(g0*mf,3)/(nd.gaussian_filter(mf,3)+1e-3)/185,.55,1.0)
-                rim=np.clip(1.9-nd.distance_transform_edt(mm),0,1);ink=np.array([58,30,26.]);f2=fc*lum[...,None]*.86;f2=f2*(1-rim[...,None])+ink*rim[...,None];w_=(1-A/255)[...,None]*hole[...,None];C=C*(1-w_)+f2*w_;A=np.where(hole,255.,A)
-        hem=(nd.binary_dilation(robe,iterations=2)&~nd.binary_dilation(skin(cell_),iterations=1))|(robe&(mine>.7));A=A*(1-nd.gaussian_filter((hem|far).astype(float),.6)*1.0);A=np.where(hem|far,0,A);A=np.where(mine>7,0,A)
+                rim=.6*np.clip(1.9-nd.distance_transform_edt(mm),0,1);ink=np.array([58,30,26.]);f2=fc*lum[...,None]*.86;f2=f2*(1-rim[...,None])+ink*rim[...,None];w_=(1-A/255)[...,None]*hole[...,None];C=C*(1-w_)+f2*w_;A=np.where(hole,255.,A)
+        hem=(nd.binary_dilation(robe,iterations=2)&~nd.binary_dilation(skin(cell_),iterations=1))|(robe&(mine>.7));A=A*(1-nd.gaussian_filter((hem|far).astype(float),.6)*1.0);A=np.where(hem|far,0,A);
+        if v=='front': # walking towards us: nothing of a boot lies above the hem of the robe
+            low=np.where(robe.any(0),319-np.argmax(robe[::-1],0),0);low=np.maximum(low,nd.median_filter(low,17));yy=np.indices(A.shape)[0];A=np.where(yy<=low[None]+1,0,A)
+        A=np.where(mine>7,0,A)
         s2=np.dstack([np.clip(C,0,255),A]);al=s2[...,3:]/255;b=L[...,3:]/255;n=al+b*(1-al);L=np.concatenate([np.where(n>0,(s2[...,:3]*al+L[...,:3]*b*(1-al))/np.maximum(n,1e-6),0),n*255],-1)
     return np.clip(L,0,255).astype(np.uint8)
 if __name__=='__main__':
