@@ -44,7 +44,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  const home=s.palace?H*.74+Math.max(0,s.y-2)*size:s.court?H*.744+Math.max(0,s.y-8)*size*.7:s.climb?H*.636+s.y*size:H*.77+Math.max(0,s.y-3)*size*.85;
  // Pan only when a ledge would leave the safe part of the screen.
  const target=goalY+(move==='bump'?1.71:0),aim=lens.aim=fresh?target:lens.aim+(target-lens.aim)*ease
- const top=safeTop(W,H),/** a sign never hides behind the hearts and the words */seen=(y:number)=>signFilter?Math.max(top+22,y):y,head=TALL*.014*size*s.body+(s.carry?size*.95:0)+(s.cart?size*.36:0)
+ const top=safeTop(W,H),/** a sign never hides behind the hearts and the words */seen=(y:number)=>signFilter&&y>-size?Math.max(top+22,y):y,head=TALL*.014*size*s.body+(s.carry?size*.95:0)+(s.cart?size*.36:0)
  const base=clamp(clamp(home,aim*size+Math.max(H*.22,top+size*.6),aim*size+H*.89),s.y*size+Math.max(H*.25,top+head),s.y*size+H*(W>H?.86:.8))
  const X=(x:number)=>(x-cx)*size,Y=(y:number)=>base-y*size;
  const clay='#c85c39',cream='#fff1c1',shade='#372d43',brown='#804535',aqua='#248681',yellow='#ffd35e';
@@ -130,7 +130,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   if(m==='quake'){
    at(X(x+4),Y(y),size*.045,()=>draw('maul',t));
    for(let i=0;i<4;i++)box(X(x+6-3.7*s.shock+i*.26),Y(y+.95-i*.18),size*.28,size*(.95-i*.18),i%2?clay:yellow);
-   text((s.pulses+1)+' / '+(n||1),X(x),Y(y+3),20,cream)
+   text((s.pulses+1)+' / '+(n||1),X(x),seen(Y(y+3)),20,cream)
   }
  }else
  if(s.garden){
@@ -164,7 +164,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    const [x,y]=g.goal();
    at(X(x+3),Y(y),size*.038,()=>{draw('guard');c.rotate(-.8+s.shock*.45);line(brown,10,-20,-60,-50,-148);box(-79,-164,56,32,yellow,7)});
    for(let k=0;k<4;k++)box(X(x+5-3*s.shock+k*.23),Y(y+.15*k+.3),size*.26,size*(.15*k+.3),k%2?yellow:clay);
-   text(s.shock>1.18?'¡Salta!':'Pisa la placa',X(x),Y(y+3.3),18,cream)
+   text(s.shock>1.18?'¡Salta!':'Pisa la placa',X(x),seen(Y(y+3.3)),18,cream)
   }
  }else
  if(s.inn){
@@ -456,7 +456,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
   for(const [x,y,bit] of [[24,0,1],[49,0,2],[34,4,4],[39,8,8],[24,4,16],[57,0,32]]){
    at(X(x),Y(y),size*.017,()=>draw(s.locks&bit?'arch':'door'));
-   if(s.locks&bit&&s.dir<0)text('← ↓',X(x),Y(y+2.65),size*.68,cream);
+   if(s.locks&bit&&s.dir<0)text('← ↓',X(x),seen(Y(y+2.65)),size*.68,cream);
    else if(s.locks&bit)star(X(x),Y(y+2.45),size*.24,yellow)
   }
   at(X(34),Y(0),size*.022,()=>draw('fountain'));
@@ -591,13 +591,13 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady)){paint(p.x,p.y,'lock');continue}
   if(p.art==="jet"){line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
   if(p.art==="awning"){at(X(p.x),Y(.5),size*.02,()=>{c.rotate(.24*g.tray(p.x));for(let k=-3;k<3;k++)box(20*k,0,20,15,k%2?(s.roofs&&g.tray(p.x)>0?"#39d880":clay):cream,4)});continue}
-  if(s.mounts&&p.art==="ice"){if(p.y%6===0)text("Frena · Acción",X(p.x),Y(p.y+1.9),15,cream);continue}
+  if(s.mounts&&p.art==="ice"){if(p.y%6===0)text("Frena · Acción",X(p.x),seen(Y(p.y+1.9)),15,cream);continue}
   if(p.art==="snowRoll"){const x=X(p.x+8*g.tray(p.x));oval(x,Y(p.y+.68),size*.71,size*.71,"#e2edff");oval(x-5,Y(p.y+.9),size*.31,size*.31,"white");continue}
   if(p.art==="lanternWay"){paint(p.x,p.y,s.wallTime?"portal":"arch");continue}
   if(p.art==="hammock"||p.art==="highVine"){const drop=s.sag&&Math.abs(s.x-p.x)<1?.48:.1;line(p.art==="hammock"?yellow:"#b8eb76",6,X(p.x-1.6),Y(p.y+.62),X(p.x),Y(p.y-drop),X(p.x+1.6),Y(p.y+.62));continue}
   if(p.art==="patrol"){if(s.prison&&s.room===2&&!s.promise)continue;paint(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,"guard",1.4);continue}
   if(p.art==="restKey"){paint(p.x,p.y,"pad");if(!s.promise)paint(p.x,p.y+.5,"bigKey");continue}
-  if(p.art==="platter"){const x=p.x+6*g.tray(p.x);paint(x,p.y,"meal",1.4);if(!s.halt)text('¡Salta!',X(x),Y(p.y+1.8),15,cream);continue}
+  if(p.art==="platter"){const x=p.x+6*g.tray(p.x);paint(x,p.y,"meal",1.4);if(!s.halt)text('¡Salta!',X(x),seen(Y(p.y+1.8)),15,cream);continue}
   if(p.art==='pendulum'){
    const xo=g.swingX(p.x),px=p.x+(p.x===49&&s.steady?5:0);
    line('#f1ce7777',4,X(px-5),Y(p.y),X(px+5),Y(p.y));
@@ -645,12 +645,12 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     const up=s.ladder&&s.lift?s.y-p.y:s.court?s.returnLift:0;
     paint(p.x,p.y+up,'lift');paint(p.x+1.5,p.opt!-up,'rock')
    }
-   text('↓',X(p.x),Y(p.y+1.5),size,cream)
+   text('↓',X(p.x),seen(Y(p.y+1.5)),size,cream)
   }else if(p.art==='ladder'){
    for(let j=p.y;j<p.opt!;j+=.35)line(cream,3,X(p.x-.4),Y(j),X(p.x+.4),Y(j));
    for(let d of [-1,1])line(brown,5,X(p.x+d*.4),Y(p.y),X(p.x+d*.4),Y(p.opt!))
    }else paint(p.x,p.y,p.art);
-  if(['chest','jar','ladder'].includes(p.art))text('↓',X(p.x),Y(p.y+1.65),size*.63,cream)
+  if(['chest','jar','ladder'].includes(p.art))text('↓',X(p.x),seen(Y(p.y+1.65)),size*.63,cream)
  }
  dimRoom('ovens',s.level===2&&!s.roots&&!s.hill&&!s.work&&!s.bath&&!s.forge&&!s.twins&&!s.dust&&!s.court&&!s.climb&&s.room===1&&!s.lit,'#25192e',.52);
  if(s.level===2&&!s.roots&&!s.hill&&!s.work&&!s.bath&&!s.forge&&!s.twins&&!s.dust&&!s.court&&!s.climb&&s.room===3&&!s.lit)paint(21,2.7,'ice',1.6);
@@ -664,7 +664,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.boat)paint(s.x,s.y-(s.vehicle==='raft'?.8:0),s.vehicle);
  if(s.boost)box(X(s.x-1),Y(s.y+2),size*2*s.boost/.8,6,yellow);
  const [tx,ty,art,op,arg]=goal(),gx=riding?s.x:tx+s.pushed;
- if(op==="loop"){const ready=s.x>tx+(arg!-tx)*.87;paint(arg!,ty,"dock",2);if(s.loop){paint(s.x,s.y-.51,"raft",1.7);text(ready?"¡Salta!":"Espera",X(s.x),Y(s.y+2.4),19,ready?"#91ff94":cream)}}
+ if(op==="loop"){const ready=s.x>tx+(arg!-tx)*.87;paint(arg!,ty,"dock",2);if(s.loop){paint(s.x,s.y-.51,"raft",1.7);text(ready?"¡Salta!":"Espera",X(s.x),seen(Y(s.y+2.4)),19,ready?"#91ff94":cream)}}
  
  if(op==='railRun'){
   for(const x of s.rails)if(s.cart){
@@ -717,7 +717,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    at(X(u),Y(floor+lift+offset),riding?size*.02:scale,()=>draw(k,t))
   }
   if(!s.trace&&alternatives.length)continue
-  if(s.trace&&s.tombs&&['squareKey','arrowKey'].includes(k)&&caption('flecha')){if(caption(k==='arrowKey'?'flecha':'cuadrada')){box(X(u)-34,Y(y+2.1)-14,68,21,shade,5);text(k==='arrowKey'?'flecha':'cuadrada',X(u),Y(y+2.1),13,cream)};continue}
+  if(s.trace&&s.tombs&&['squareKey','arrowKey'].includes(k)&&caption('flecha')){if(caption(k==='arrowKey'?'flecha':'cuadrada')){box(X(u)-34,seen(Y(y+2.1))-14,68,21,shade,5);text(k==='arrowKey'?'flecha':'cuadrada',X(u),seen(Y(y+2.1)),13,cream)};continue}
   const symbol=s.maul&&['waveJump','bossLatch','bounce'].includes(m)?'↑':s.maul&&m==='retreat'?'←':s.maul&&m==='harvest'?'●':['wrong','falseBlock','other'].includes(m)?'×':m==='echo'?'↑↑':m==='dash'||m==='wait'?'●':m==='wrong'||!['land','jump','catch','bounce','walk','push','paint','smash','attract','bump','falseBlock'].includes(m)?'↓':m==='push'?(arg!<tx?'←':'→'):'↑';
   text(symbol,X(u),seen(Y(y+(m==='bump'||m==='falseBlock'?3.5:2.3)+.13*Math.sin(t*6))),size*.76,s.climb?cream:shade)
  }
@@ -739,7 +739,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.charge)box(X(s.x-1),Y(up+2.35),size*2*Math.min(1,s.charge/(arg??.38)),6,yellow);
  world('flush',c,true)
  const dx=op==='toss'?arg!:gx;
- if((s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),Y(up+(s.carry?3:2.45)),27,cream);
+ if((s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),seen(Y(up+(s.carry?3:2.45))),27,cream);
  const px=X(gx),py=Y(aim)
  if((s.trace||!alternatives.length)&&!s.belt&&(px<8||px>W-8||py<size||py>H-5)){
   const dir=Math.atan2(py-H*.5,px-W*.5)

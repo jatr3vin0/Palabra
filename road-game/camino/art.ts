@@ -34,13 +34,13 @@ export function veil(c:CanvasRenderingContext2D,w:number,h:number,color:string,o
  c.save();c.globalAlpha=v.a*v.a*(3-2*v.a)*strength;c.fillStyle=color;c.fillRect(0,0,w,h);c.restore()
  return v.a
 }
-/** Only while the inspector watches: which signs the player could ever read, and which were painted behind the hearts and the words every time. */
-export const signLog={watch:false,seen:new Map<string,boolean>()}
-function seenSign(c:CanvasRenderingContext2D,s:string,x:number,y:number){
- const m=c.getTransform(),k=c.canvas.width/Math.max(1,c.canvas.clientWidth),px=(m.a*x+m.c*y+m.e)/k,py=(m.b*x+m.d*y+m.f)/k,name=s.replace(/\d+/g,'#')
- if(px<0||px>c.canvas.clientWidth||py<0||py>c.canvas.clientHeight||c.globalAlpha<.3)return
- const hidden=py<(c.canvas.clientHeight>c.canvas.clientWidth?74:72)
- if(!hidden||!signLog.seen.has(name))signLog.seen.set(name,!hidden)
+/** Only while the inspector watches: how often each sign was on the screen, and how often its top edge was behind the hearts or the words (`bar`: the word panel now, or nothing). */
+export const signLog={watch:false,seen:new Map<string,number[]>(),bar:null as null|{left:number,right:number,bottom:number}}
+function seenSign(c:CanvasRenderingContext2D,s:string,x:number,y:number,size:number){
+ const m=c.getTransform(),k=c.canvas.width/Math.max(1,c.canvas.clientWidth),px=(m.a*x+m.c*y+m.e)/k,py=(m.b*x+m.d*y+m.f)/k,top=py-size*.78*Math.abs(m.d)/k,name=s.replace(/\d+/g,'#'),b=signLog.bar
+ if(px<0||px>c.canvas.clientWidth||py<0||top>c.canvas.clientHeight||c.globalAlpha<.3)return
+ const n=signLog.seen.get(name)??[0,0],hidden=top<(b&&px>b.left&&px<b.right?b.bottom:c.canvas.clientHeight>c.canvas.clientWidth?74:70)
+ n[0]++;if(hidden)n[1]++;signLog.seen.set(name,n)
 }
 export const caption=(s:string)=>signFilter?signFilter(s):s
 /** Where the hero was last seen, in screen units (host.ts keeps it): signs of the screen step back when he comes near. */
@@ -85,7 +85,7 @@ export function ink(c:CanvasRenderingContext2D){
  function oval(x:number,y:number,w:number,h:number,f:string){signBoard[3]=99;if(depth&&world('shape',c,'oval',f,[x,y,w,h]))return;c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);fill(tone(f,x-w,y-h,w*2,h*2,true))}
  function poly(f:string,...v:number[]){signBoard[3]=99;if(depth&&world('shape',c,'poly',f,v))return;c.beginPath();c.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);fill(f)}
  function line(f:string,w:number,...v:number[]){signBoard[3]=99;if(depth&&world('shape',c,'line',f,[w,...v]))return;c.beginPath();c.moveTo(v[0],v[1]);for(let i=2;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);c.strokeStyle=f;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke()}
- function text(s:string,x:number,y:number,size:number,f=cream){if(signFilter){const written=s,said=signFilter(s);if(!said){if(signBoard[3]<48&&x>=signBoard[0]&&x<=signBoard[0]+signBoard[2]&&y>=signBoard[1]&&y<=signBoard[1]+signBoard[3]+4)emptySigns.add(s.replace(/\d+/g,'#'));return}s=said;if(signLog.watch)seenSign(c,written,x,y)}c.font='800 '+size+'px system-ui';if(depth&&world('shape',c,'text',f,[x,y,s]))return;c.textAlign='center';c.fillStyle=f;c.fillText(s,x,y)}
+ function text(s:string,x:number,y:number,size:number,f=cream){if(signFilter){const written=s,said=signFilter(s);if(!said){if(signBoard[3]<48&&x>=signBoard[0]&&x<=signBoard[0]+signBoard[2]&&y>=signBoard[1]&&y<=signBoard[1]+signBoard[3]+4)emptySigns.add(s.replace(/\d+/g,'#'));return}s=said;if(signLog.watch&&!thing)seenSign(c,written,x,y,size)}c.font='800 '+size+'px system-ui';if(depth&&world('shape',c,'text',f,[x,y,s]))return;c.textAlign='center';c.fillStyle=f;c.fillText(s,x,y)}
  function at(x:number,y:number,k:number,fn:()=>void){c.save();c.translate(x,y);c.scale(k,k);fn();c.restore()}
  function star(x:number,y:number,r:number,f:string){const v=[];for(let i=0;i<10;i++){let a=i*Math.PI/5,b=i%2?r*.5:r;v.push(x+Math.sin(a)*b,y-Math.cos(a)*b)}poly(f,...v)}
  function crate(x:number,y:number){
@@ -142,7 +142,10 @@ export function ink(c:CanvasRenderingContext2D){
  if(hurt){line(cream,9,-20,-60,16,-32);box(-21,-97,42,9,cream);oval(0,-93,4,3,red)}
  }
  let depth=0
- function draw(k:string,t=0){
+ /** A thing of the world (a signpost, a star with +1): what is written on it may scroll past the bar, unlike a message. */
+ let thing=0
+ function draw(k:string,t=0){thing++;try{shape_(k,t)}finally{thing--}}
+ function shape_(k:string,t=0){
   if((k==='runner'||k==='boy')&&avatar.paint?.(c,t))return
   if(!depth&&world('model',c,k,t))return
   depth++
