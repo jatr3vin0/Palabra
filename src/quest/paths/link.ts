@@ -20,14 +20,14 @@ import type { Practiced, Result } from "../engine";
 import { hasClip, speakSpanish } from "~/lib/voice";
 import type { PathConfig, PathResult, PortalGate, Say } from "./road.gen.mjs";
 
-/** Paths open in the app so far (0-based). The other stretches keep the platformer run. */
-export const LIVE_PATHS: ReadonlySet<number> = new Set([...Array(18).keys(), 19]);
+/** Paths open in the app (0-based): all 40. A stretch that is not in here keeps the platformer run. */
+export const LIVE_PATHS: ReadonlySet<number> = new Set(Array(40).keys());
 export const pathId = (k: number): string => `camino-${k + 1}`;
 export const pathOf = (id: string): number | null => { const m = /^camino-(\d+)$/.exec(id); return m ? +m[1] - 1 : null; };
 
 type Paths = typeof import("./road.gen.mjs");
 let loading: Promise<Paths> | null = null;
-/** The paths are big (3.4 MB), so they are fetched only when the player comes near one. A failed download can be tried again. */
+/** The paths are big (1.1 MB), so they are fetched only when the player comes near one. A failed download can be tried again. */
 export function loadPaths(): Promise<Paths> {
   return (loading ??= import("./road.gen.mjs").catch((e) => { loading = null; throw e; }));
 }
