@@ -258,7 +258,7 @@ export function rapids(c: GameCtx) {
       for (const d of [-1, 1])
         for (const j of [-1, 1]) line(g, x + d * 92, v - 44 + j * 16, x + d * 111, v - 44, "#fff", 7);
     }
-    if (!wet) runner(g, x, v - 108 * Math.sin(Math.PI * flight) - 50 * Math.sin((Math.PI * boost) / 0.7), now);
+    if (!wet) runner(g, x, v - 108 * Math.sin(Math.PI * flight) - 50 * Math.sin((Math.PI * boost) / 0.7), 0, "#18bbb6", { vy: flight ? (flight - 0.5) * 900 : 0 });
     else for (let i = 1; i <= 4; i++) ring(g, splashX, v, 15 * i + 60 * (1.25 - wet), foam);
     const edge = 989 - (90 * rock) / finish;
     for (let i = 0; i < 20; i++) oval(g, i * 39, edge + Math.sin(now * 6 + i) * 15, 42, 54, foam);

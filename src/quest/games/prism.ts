@@ -659,7 +659,7 @@ export function prism(c: GameCtx, radio = false) {
       g.save();
       g.translate(hero.x, y(hero.h));
       g.scale(hero.face * 0.84, 0.84);
-      runner(g, 0, 0, step > 0 || held ? time : 0, "#ffe090");
+      runner(g, 0, 0, step > 0 || held ? time : 0, "#ffe090", { vy: -hero.v });
       g.restore();
       if (blink > 0) ring(g, hero.x, y(hero.h) - 38, 43, "#fef4a987");
     }

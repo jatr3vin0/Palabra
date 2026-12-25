@@ -1,3 +1,4 @@
+import { POSES } from "../hero";
 import { extra, first, stage as glass } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
@@ -198,7 +199,7 @@ export function canopy(c: GameCtx, radio = false) {
         if (i === foot + 1) label(g, "↑", ledge(i), y - 42, 54);
       }
       oval(g, 360, 232 + (age % 2) * 327, 14, 14, "#ff9756");
-      runner(g, px, 755 + foot * 130 - climb, clock, "#ffb15d");
+      runner(g, px, 755 + foot * 130 - climb, clock, "#ffb15d", { at: px, vy: -vy });
     } else {
       for (let j = 0; j < 7; j++) {
         const u = (j + (age % 1)) / 7;
@@ -218,8 +219,8 @@ export function canopy(c: GameCtx, radio = false) {
       if (flash > 0.1) line(g, px, 735, px, 450, "#aaffff", 6);
       g.save();
       g.translate(px, 759);
-      g.scale(1, hero.duck ? 0.38 : 1);
-      runner(g, 0, 0, clock, "#ffb15d");
+      if (hero.duck) g.scale(1, 0.62);
+      runner(g, 0, 0, 0, "#ffb15d", { pose: hero.duck ? POSES.crouch : undefined });
       g.restore();
     }
   }
@@ -764,8 +765,8 @@ export function canopy(c: GameCtx, radio = false) {
     if (!retry) {
       g.save();
       g.translate(hero.x, hero.y);
-      g.scale(hero.face * 0.86, hero.duck ? 0.33 : 0.86);
-      runner(g, 0, 0, step > 0 || hold || c.held("left") || c.held("right") ? clock : 0, "#fca746");
+      g.scale(hero.face * 0.86, hero.duck ? 0.5 : 0.86);
+      runner(g, 0, 0, step > 0 || hold || c.held("left") || c.held("right") ? clock : 0, "#fca746", { vy: hero.v, pose: hero.duck ? POSES.crouch : undefined });
       slab(g, 6, -65, 40, 15, "#89f6f2");
       g.restore();
       if (blink > 0 || coat)

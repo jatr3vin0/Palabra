@@ -1,5 +1,6 @@
 // Crucigrama: climb out of the volcano on crossing words. Swipe through the letter wheel to spell the
 // word you hear; it slams into place as the next beam of the tower and you jump up before the lava comes.
+import { flying, POSES } from "../hero";
 import { shaped } from "../stage";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -290,7 +291,7 @@ export function crossings(c: GameCtx) {
       win = wait > 0 && success && round >= c.goal;
     const hx = a.x + (z.x - a.x) * f,
       hy = a.y + (z.y - a.y) * f - Math.sin(f * Math.PI) * 90 - 26;
-    if (jump >= 1 || success) runner(g, jump < 1 ? hx : z.x, (jump < 1 ? hy : z.y - 26) - (win ? Math.abs(Math.sin(t * 7)) * 30 : 0), jump < 1 || win ? t : t * 0.2);
+    if (jump >= 1 || success) runner(g, jump < 1 ? hx : z.x, (jump < 1 ? hy : z.y - 26) - (win ? Math.abs(Math.sin(t * 7)) * 30 : 0), 0, "#18bbb6", { pose: win ? POSES.cheer : jump < 1 ? flying(f < 0.4 ? -300 : f < 0.65 ? 0 : 300) : undefined, face: z.x < a.x - 4 ? -1 : 1 });
     if (win) {
       const p = view(hero.x, hero.y);
       line(g, p.x + 44, p.y - 26, p.x + 44, p.y - 130, "#e9e3d2", 6);

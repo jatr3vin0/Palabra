@@ -1,3 +1,4 @@
+import { flying } from "../hero";
 import { across, more } from "../stage";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
@@ -618,7 +619,7 @@ export function jade(c: GameCtx, runes = false) {
       X = a.x + (b.x - a.x) * jump,
       Y = a.y + (b.y - a.y) * jump - (ride ? 163 : 76) * Math.sin(Math.PI * jump) + fall * fall * 545;
     if (grace > 0 || shield > 0) ring(g, X, Y - 30, 44, "#c2fcff88");
-    runner(g, X, Y, age, "#ef6044");
+    runner(g, X, Y, 0, "#ef6044", { pose: jump > 0 && jump < 1 ? flying(jump < 0.4 ? -300 : jump < 0.65 ? 0 : 300) : undefined, face: b.x < a.x ? -1 : 1 });
     if (spell)
       for (let i = 0; i < spell.options.length; i++) {
         const p = tiles[marks[i]];

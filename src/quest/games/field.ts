@@ -1,4 +1,6 @@
-import { backdrop, rr } from "../draw";
+import { backdrop, person, pilgrimLook, rr } from "../draw";
+import { flying, type HeroPose } from "../hero";
+import { S } from "../store";
 import type { GameCtx, GameDef, Scene, Pt, Round } from "../engine";
 export type G = CanvasRenderingContext2D;
 export const tau = Math.PI * 2;
@@ -60,7 +62,35 @@ export function ring(g: G, x: number, y: number, r: number, c: string, frac = 1)
   g.arc(x, y, r, -tau / 4, tau * (frac - 0.25));
   g.stroke();
 }
-export function runner(g: G, x: number, y: number, t: number, c = "#18bbb6") {
+const rate = new Map<string, { t: number; at: number; run: boolean }>();
+export type RunnerOpt = { pose?: HeroPose; /** somebody else: the other child, in plain clothes */ friend?: boolean; face?: number; /** his place in the world and, in a jump or fall, his speed upwards (negative) or down: from these he runs, stands or flies by himself, whatever `t` does */ at?: number; vy?: number };
+/**
+ * THE HERO in every game that draws a small figure (18 of the 55): the painted one of hero.ts, in the player's own clothes and armor, feet at (x, y), about 108 units tall.
+ * `t` is the game's walking clock: he runs while it runs, and stands when it is 0, still, or slow. `c` only tells one figure from another in the same game.
+ */
+export function runner(g: G, x: number, y: number, t: number, c = "#18bbb6", o: RunnerOpt = {}) {
+  const now = performance.now() / 1000,
+    r = rate.get(c),
+    s = S(),
+    girl = s.gender === "girl";
+  if (!r) rate.set(c, { t: o.at ?? t, at: now, run: o.at === undefined && t !== 0 });
+  else if (now - r.at > 0.08) {
+    const v = o.at ?? t;
+    r.run = v !== 0 && Math.abs(v - r.t) / (now - r.at) > (o.at === undefined ? 0.5 : 14);
+    r.t = v;
+    r.at = now;
+  }
+  const look = o.friend ? pilgrimLook(girl ? "boy" : "girl", (s.skin + 2) % 5, 1, {}) : pilgrimLook(s.gender, s.skin, s.stage, (s.gear ?? {}) as Record<string, number>),
+    run = rate.get(c)!.run;
+  actor(g, x);
+  // A soft light edge, so that brown rags are seen on a dark floor too.
+  g.shadowColor = "#fff3d0";
+  g.shadowBlur = 9;
+  person(g, x, y, 0.72, look, run ? t : now, { walk: run ? 1 : 0, face: o.face, pose: o.pose ?? (Math.abs(o.vy ?? 0) > 45 ? flying(o.vy!) : undefined) });
+  g.restore();
+}
+/** A small helmeted rider, for whoever is not the hero. */
+export function rider(g: G, x: number, y: number, t: number, c = "#18bbb6") {
   actor(g, x);
   g.translate(x, y);
   const stride = Math.sin(13 * t),

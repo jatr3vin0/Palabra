@@ -608,7 +608,7 @@ export function mine(c: GameCtx, radio = false) {
       g.save();
       g.translate(X(miner), Y(miner) + 27);
       g.scale(0.62, 0.62);
-      runner(g, 0, 0, 0, "#ffb847");
+      runner(g, 0, 0, 0, "#ffb847", { friend: true });
       g.restore();
     }
     for (const a of rocks) {

@@ -689,7 +689,7 @@ export function lagoon(c: GameCtx, radio = false) {
       g.save();
       g.translate(hero.x, hero.y);
       g.scale(hero.face * 0.82, 1.05);
-      runner(g, 0, 0, hero.vx ? clock : 0, "#24d2ce");
+      runner(g, 0, 0, hero.vx ? clock : 0, "#24d2ce", { vy: hero.vy });
       ring(g, 31, -47, 10, "#fbbe5f");
       g.restore();
       if (blink > 0 || armor) ring(g, hero.x, hero.y - 36, 43, armor ? "#ffeb84" : "#bafaff77");

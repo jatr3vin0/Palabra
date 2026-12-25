@@ -552,7 +552,8 @@ export function kitchen(c: GameCtx, radio = false) {
       g.translate(x, y);
       g.scale(0.66 * player.face, 0.81);
       runner(g, 0, 0, player.phase ? time : 0, "#19bba3");
-      for (let i = -1; i <= 1; i++) oval(g, i * 15, -92, 15, 14, "#fff9e8");
+      for (let i = -1; i <= 1; i++) oval(g, 4 + i * 11, -108 - (i ? 0 : 5), 11, 10, "#fff9e8");
+      slab(g, -9, -105, 26, 9, "#fff9e8", 3);
       g.restore();
     }
     g.restore();

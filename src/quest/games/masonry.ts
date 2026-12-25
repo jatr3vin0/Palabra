@@ -525,7 +525,7 @@ export function masonry(c: GameCtx) {
     if (free > 0.7)
       for (let i = 0; i < 3; i++) {
         const f = free - 0.7 - i * 0.25;
-        if (f > 0) runner(g, 360 + (i - 1) * f * 150, 470 + f * 150, t + i, ["#18bbb6", "#ffb13d", "#ef6f8e"][i]);
+        if (f > 0) runner(g, 360 + (i - 1) * f * 150, 470 + f * 150, t + i, "freed", { friend: true });
       }
     // the aim: dots from the paddle, and a ring on the door this bounce will hit
     if (!free && !drain) {

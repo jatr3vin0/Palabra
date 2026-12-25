@@ -475,7 +475,7 @@ export function ascent(c: GameCtx, radio = false) {
     if (armor) ring(g, x, screen(h) - 37, 46, "#fc6");
     if (pulse > 1.47) ring(g, x, screen(h) - 37, (1.9 - pulse) * 810 + 40, "#c6fbff");
     if (gust > 0) txt(g, "→ → →", 360, 282, 46);
-    if (!death) runner(g, x, screen(h), t, phase ? "#ffdd53" : "#19bab1");
+    if (!death) runner(g, x, screen(h), t, "#19bab1", { at: x, vy: -v });
     slab(g, 22, 168, 150, 56, "#142e4b", 20);
     txt(g, "▲ " + top + "/" + summit, 97, 197, 28);
     if (death) txt(g, "↶  ⚑ " + home, 360, 527, 42);

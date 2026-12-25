@@ -236,7 +236,7 @@ export const frases: GameDef = mission({
       g.clip();
       g.translate(x + 49, y - 54);
       g.scale(-0.62, 0.62);
-      runner(g, 0, 0, t * 0.2);
+      runner(g, 0, 0, 0, "driver", { friend: true });
       g.restore();
       slab(g, x + 10, y - 128, 78, 14, "#7a2320", 6);
     }

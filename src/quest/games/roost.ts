@@ -6,7 +6,7 @@ import { effect, guided } from "./coach";
 
 import { T } from "../spoken";
 import { clamp } from "../draw";
-import { oval, slab, ring, runner, retain, type G } from "./field";
+import { oval, slab, ring, rider, runner, retain, type G } from "./field";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
 export const justa: GameDef = {
   id: "justa",
@@ -53,7 +53,8 @@ function wing(g: G, p: Flyer, ally: boolean) {
     g.quadraticCurveTo(-44, 46, -7, 9);
     g.fill();
   }
-  runner(g, -4, -3, 0, dark);
+  if (ally) runner(g, -4, -3, 0, dark);
+  else rider(g, -4, -3, 0, dark);
   oval(g, 0, 0, 49, 24, dark);
   oval(g, 4, -3, 44, 18, color);
   oval(g, 32, -14, 23, 24, color);

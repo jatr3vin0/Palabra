@@ -1,0 +1,60 @@
+# word that has the painting|other forms or true synonyms that may show the same one
+lee|leer
+aprende|aprender
+respondió|responder,contestar
+vive|vivir
+da|dar
+toca|tocar
+sigue|seguir,continuar
+lleva|llevar
+habló|hablar
+va|ir
+ven|venir
+celebró|celebrar
+salió|salir
+volvió|volver
+llegó|llegar
+espera|esperar
+te duele|doler
+dice|decir
+me gusta|gustar,encantar
+me visto|vestir
+entender|comprender
+come|comer
+bebe|beber
+duermo|dormir
+escribe|escribir
+abre|abrir
+cayó|caer
+ganó|ganar
+peleó|pelear
+gritó|gritar
+subió|subir
+bajó|bajar
+entró|entrar
+escuchó|escuchar
+lanzó|lanzar
+crece|crecer
+jugamos|jugar
+compro|comprar
+vende|vender
+cruza|cruzar
+mira|mirar
+vio|ver
+creó|crear
+me lavo|lavarse
+me peino|peinarse
+me levanto|levantarse
+me acuesto|acostarse
+me despierto|despertarse
+ora|orar
+escoge|escoger,elegir
+señala|señalar
+encontrar|hallar
+acabar|terminar
+comenzar|empezar
+coche|auto
+pequeña|pequeño
+prometer|la promesa
+allí|ahí
+muerte|la muerte

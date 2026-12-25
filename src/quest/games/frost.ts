@@ -610,8 +610,7 @@ export function frost(c: GameCtx, radio = false) {
       g.save();
       g.translate(hero.x, hero.y);
       g.scale(0.83 * hero.dir, 0.83);
-      runner(g, 0, 0, Math.abs(hero.vx) > 40 ? clock : 0, "#eeaf3f");
-      slab(g, -21, -62, 46, 11, "#f84858");
+      runner(g, 0, 0, Math.abs(hero.vx) > 40 ? clock : 0, "#eeaf3f", { vy: hero.vy });
       g.restore();
       if (shield || blink > 0) ring(g, hero.x, hero.y - 36, 43, shield ? "#ffc853" : "#bafeff99");
     }

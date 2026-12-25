@@ -18,4 +18,772 @@
 2|muchas gracias|the girl, complete from hair to shoes, hugs a red gift box with a golden bow with one arm, her other hand on her heart, eyes shining, head a little bowed, very thankful
 2|buenos días|close-up: the girl in bed, seen from the waist up and very big, stretches both arms and smiles; a big yellow sun rises behind the headboard; the edge of the blanket closes the picture at the bottom in a soft round shape
 2|buenas noches|close-up: the boy's head, very big, asleep on a white pillow under a blue blanket; a big yellow moon and three stars on a dark blue round sky behind him
-2|gracias|the boy and an old woman with grey hair, both complete; she has just given him a red apple, he holds it and bows his head to her with one hand on his heart
+2|gracias|a kind old woman with grey hair hands ONE red apple to the boy, both complete; the boy smiles happily up at her with bright open eyes and lays one hand on his heart to thank her; there is only one apple in the picture
+# ---- the first 500 words (25 Dec). Several words in one place (a comma list) share the picture; the engine never asks them together.
+# Sheets that start with g are painted on green (purple and pink things); sheets that start with t may show the numbers, letters or question marks named in the line.
+a01|castillo|a grey stone castle with four round towers, blue pointed roofs and a big wooden gate
+a01|silla|one wooden chair with a blue cushion
+a01|cama|one cosy wooden bed, neatly made, white pillow and blue blanket, nobody in it
+a01|ventana|one open window with a wooden frame, white curtains and a flower pot on the sill
+a01|puerta|one closed wooden door in a stone door frame, with a round golden handle
+a01|tienda|a small shop with a big red-and-white striped awning, a shop window full of bread and fruit
+a01|moneda|one big shiny gold coin with a star stamped on it, standing slightly turned
+a01|olla|one big metal cooking pot with two handles and a lid
+a01|cesta|one empty woven straw basket with a round handle
+a01|pared|a piece of an indoor wall, seen from the front, with yellow wallpaper, a white skirting board and a small picture hanging on it
+a01|ciudad|a cluster of tall modern city buildings with many lit windows and a street with a small car in front
+a01|lago|a round blue lake between green meadows and pine trees, a tiny rowing boat on it
+a02|desierto|golden sand dunes with one tall cactus and a big hot sun
+a02|cueva|a big dark cave entrance in a grey rocky mountain
+a02|pantano|a gloomy green swamp: murky water, lily pads, reeds, a dead twisted tree and a frog
+a02|santuario|the inside of a small temple with white columns, a golden altar and a ray of light falling on it
+a02|libro|one thick open book with a red cover
+a02|corona|one golden royal crown with red and blue gems
+a02|espada|one shining steel sword with a golden handle, standing diagonally
+a02|barco|one wooden sailing boat with a big white sail on a small blue wave
+a02|puente|a stone arch bridge over a small blue river
+a02|pan|one golden loaf of bread with one slice cut off
+a02|agua|a clear glass jug pouring a big splash of blue water into a glass
+a02|árbol|one big round green tree with a thick brown trunk
+a03|gato|one orange striped cat sitting, tail curled, looking at us
+a03|oveja|one fluffy white sheep, side view
+a03|pez|one orange fish with big fins, side view, two small bubbles
+a03|caballo|one brown horse with a dark mane, side view, one front leg raised
+a03|vaca|one white cow with black spots and small horns, side view
+a03|león|one lion with a big golden mane, sitting proudly
+a03|paloma|one white dove flying with open wings and a green olive twig in its beak
+a03|pájaro|one small blue bird with an orange belly sitting on a short twig, singing
+a03|serpiente|one green snake, coiled, head raised, tongue out
+a03|burro|one grey donkey with very long ears, side view
+a03|camello|one light-brown camel with two humps, side view
+a03|el mosquito|one mosquito, very big, with a long thin sting, thin legs and light-grey wings
+a04|sol|one big smiling yellow sun with thick rays
+a04|luna|one yellow crescent moon with a few small stars, on a round piece of dark blue night sky
+a04|estrella|one big plump golden five-pointed star
+a04|flor|one single red tulip with a green stem and two leaves
+a04|fuego|one bright campfire with big orange and yellow flames on crossed logs
+a04|montaña|one very high grey mountain with a white snowy top
+a04|río|a wide blue river that flows in curves through green land towards us
+a04|bosque|a dense group of many tall green pine trees and leafy trees, a small path going in
+a04|colina|one low, soft, round green hill with one small tree on top
+a04|campo|a wide flat green and golden farm field with straight rows and a wooden fence
+a04|cielo|a round piece of bright blue sky with three white clouds, nothing else
+a04|mar|the open blue sea with big waves and foam up to the horizon
+a05|mesa|one wooden table with four legs, nothing on it
+a05|saco|one big brown cloth sack tied with a rope, full
+a05|sal|a glass salt shaker with a metal top, white salt pouring out into a little heap
+a05|miel|a glass jar of golden honey with a wooden honey dipper dripping
+a05|leche|a glass bottle of white milk and a full glass of milk
+a05|queso|one yellow wedge of cheese with holes
+a05|huevo|one white egg standing in a small blue egg cup
+a05|plato|one empty round white plate with a blue rim, seen from above at an angle
+a05|trigo|a bundle of golden wheat ears tied in the middle
+a05|maíz|one yellow corn cob with green husk leaves
+a05|fruta|a wooden bowl full of different fruit: bananas, a red apple, an orange, a green pear, a slice of watermelon
+a05|planta|one green leafy plant in a brown clay pot
+g01|uva|one bunch of purple grapes with one green leaf
+g01|morado,púrpura|one big glossy splash of PURPLE paint
+g01|-|a rich folded royal cloth in deep crimson-purple with a golden border
+g01|las joyas|an open small golden box overflowing with jewels: purple, blue and red gems and a pearl necklace
+g01|el dulce|one round pink-and-white candy in a twisted wrapper
+g01|la máscara|one theatre party mask, purple and gold, with feathers
+g01|falda|one pink pleated skirt
+g01|bonita|one beautiful pink flower with sparkles all around it
+g01|primavera|a blossoming cherry tree full of pink flowers, two small birds and tulips below
+g01|cerdo|one plump pink pig, side view, curly tail
+g01|amor|the boy and the girl hug each other warmly, a big red heart above them
+g01|corazón|one big glossy red heart
+a06|piedra|three small smooth round grey pebbles
+a06|roca|one huge rough grey boulder, a tiny bird sitting on it to show how big it is
+a06|barro,el barro|a big puddle of brown sticky mud with bubbles, one brown rubber boot stuck in it
+a06|hielo|three shiny light-blue ice cubes with a small water puddle
+a06|la niebla|thick white-grey fog banks covering the lower half of dark pine trees
+a06|la carga|the boy bends forward under a huge heavy brown sack on his back, tired face
+a06|la ayuda|the boy at the top of a rock ledge pulls the girl up by the hand
+a06|la campana|one golden bell with a red ribbon, swinging
+a06|la llave,llave|one big golden old-fashioned key
+a06|la flecha|one wooden arrow with a steel point and red feathers, as shot from a bow, diagonal
+a06|el guardia|a guard in a steel helmet and a red coat, standing straight with a spear before a gate
+a06|la bota|one brown leather boot
+a07|el mapa|an unrolled old paper treasure map with a dotted red line and a red cross
+a07|la vela|one burning white candle in a golden candle holder
+a07|el cuadro|one painting of a landscape in a thick golden frame
+a07|el polvo|a wooden shelf covered with thick grey dust; a finger has drawn a clean line in it and dust flies up in little clouds
+a07|la escoba|one broom with a wooden stick and yellow bristles
+a07|el aceite|a glass bottle of golden olive oil with two green olives beside it
+a07|la lámpara,lámpara|one table lamp with a yellow lampshade, switched on
+a07|la fuente,fuente|a round stone fountain with water springing up and falling
+a07|el bastón|one curved wooden walking stick
+a07|el sudor|close-up of the boy's face, red and hot, with big sweat drops running down his forehead
+a07|el viento|a tree bent strongly to one side by the wind, leaves flying away, white curly wind lines
+a07|el cactus|one round green cactus with spines and a small red flower in a pot
+a08|la hierba|a thick tuft of long green grass blades, nothing else
+a08|el escudo,escudo|one round-topped steel shield with a golden cross and a blue field
+a08|la biblioteca|a room corner with high shelves completely full of colourful books and a ladder
+a08|el piano|one black grand piano with open lid
+a08|el violín|one brown violin with its bow
+a08|el casco|one steel knight's helmet with a red plume
+a08|el dragón|one friendly-fierce green dragon with small wings, breathing a little fire
+a08|la batalla|two crossed swords in front of two shields, sparks flying where the blades meet
+a08|la venda|an arm with a white bandage wrapped around it, the bandage roll beside it
+a08|el miedo,miedo|the girl hides behind her hands, eyes wide open, hair on end, trembling with fear
+a08|la nube|one single fluffy white cloud
+a08|el murciélago|one dark brown bat flying with spread wings
+a09|el vestido,vestido|one elegant long blue dress on a hanger
+a09|el anillo|one golden ring with a big diamond
+a09|el globo|one shiny red balloon on a string
+a09|la bandera|one red flag waving on a golden pole
+a09|el reloj|one round red alarm clock with two bells on top, no digits, only strokes and two hands
+a09|el tambor|one red drum with golden cords and two drumsticks
+a09|mundo|the planet Earth as a globe, blue seas and green continents
+a09|la cadena|one strong steel chain with thick links
+a09|el candado|one closed golden padlock
+a09|la araña|one black spider hanging on a thread in its web
+a09|la celda|a dark stone prison cell seen through thick iron bars, a small bench inside
+a09|el gigante,gigante|an enormous friendly bearded giant stands behind a tiny house that only reaches his knee
+a10|el pastor,pastor|a shepherd in a brown robe with a long crook, one white lamb in his arm, two sheep at his feet
+a10|el telescopio|one golden telescope on three legs pointing up
+a10|el girasol|one big yellow sunflower with a brown middle
+a10|la mariposa|one butterfly with wide orange and blue wings
+a10|el arcoíris|a complete rainbow over a green meadow, set on a round piece of light-blue sky
+a10|la abeja|one cute striped bee with light-blue wings
+a10|la zanahoria|one orange carrot with green leaves
+a10|familia|a father, a mother, the boy and the girl stand close together, arms around each other, smiling
+a10|madre|a young woman with brown hair and a green dress holds a small baby in her arms and smiles at it
+a10|padre|a man with a short beard and a blue shirt carries the boy on his shoulders, both laughing
+a10|hermano|the boy and the girl, brother and sister, side by side holding hands; the girl is pale grey like a statue, the boy is in full colour and a big yellow arrow above points at him
+a10|hermana|the boy and the girl, brother and sister, side by side holding hands; the boy is pale grey like a statue, the girl is in full colour and a big yellow arrow above points at her
+r01|la ayuda|the boy kneels and helps the girl, who has fallen, to stand up; he pulls her up by both hands, she smiles
+r01|la niebla|a round piece of grey-blue landscape in which thick white fog hides the lower half of dark pine trees; the round edge is clean and closed
+r01|la lámpara,lámpara|one table lamp with a warm yellow lampshade and a pull cord; no light around it
+r01|la vela|one white candle with a small orange flame in a golden candle holder; no light around it
+r01|la flecha|one wooden arrow with a steel point and red feathers, diagonal, nothing else
+r01|la venda|a boy's bent arm with a white bandage around the elbow, the rest of the bandage roll beside it, the hand is a closed fist
+a11|hijo|a father and a mother, both pale grey like statues, and between them their boy in full colour, holding their hands, a big yellow arrow above points at the boy
+a11|hija|a father and a mother, both pale grey like statues, and between them their girl in full colour, holding their hands, a big yellow arrow above points at the girl
+a11|hasta luego|the boy and the girl walk away from each other in opposite directions, both look back, smile and wave
+a11|me llamo|the boy points at himself with his thumb, proud smile, and shows a white name badge with a wavy line pinned on his T-shirt
+a11|mucho gusto|a man in a green jacket and a woman in a red dress meet and shake hands, both smile
+a11|por favor|the girl presses her palms together and looks up with big pleading eyes
+a11|perdón,lo siento|the boy with a sad guilty face looks down, one hand on his neck, a broken blue vase at his feet
+a11|de nada|a smiling man with open arms and open palms shrugs kindly, as if to say it was nothing, a small gift held by the happy girl beside him
+a11|buenas tardes|a round piece of orange sunset sky, the big sun touches green hills, a small farmhouse with lit windows
+a11|bueno|a big golden thumbs-up hand with a small golden halo above it
+a11|tierra|two open hands full of dark brown garden earth with a small green sprout
+a11|día|a small village house and a tree in bright daylight under a big sun and blue sky, in a round piece of landscape
+a12|noche|the same small village house and tree in the dark night under stars and a crescent moon, in a round piece of landscape
+a12|tinieblas|a boy with a tiny lantern stands all alone in a round piece of almost completely black darkness
+a12|imagen|one photo print with a white border showing a mountain and a sun
+a12|hombre,persona|one friendly grown man with short brown hair, a green shirt and dark trousers, standing
+a12|mujer|one friendly grown woman with shoulder-long black hair, a red blouse and a long skirt, standing
+a12|jardín|a small garden with a white fence, colourful flower beds, a round bush and a watering can
+a12|niño|one very young boy, about four years old, short blond hair, red overalls, holding a toy car
+a12|hace frío,frío|the boy in a thick coat, scarf and wool hat shivers, arms wrapped around himself, snowflakes around him
+a12|hace calor|the girl fans herself with her hand, red cheeks, sweat drops, a big burning sun above her
+a12|hace sol|the boy in sunglasses and a straw hat under a big bright sun in a cloudless round piece of sky
+a12|hace viento|the girl leans against a strong wind, her braid and her umbrella fly backwards, leaves in the air
+a12|llueve|the boy under a blue umbrella in heavy rain, a dark cloud above him, splashes on the ground
+a13|nieve|a snowman with a carrot nose and a scarf in deep white snow, snowflakes falling
+a13|nublado|a round piece of sky completely full of thick grey clouds, the sun only just peeping out behind them
+a13|caliente|one cup of hot chocolate with thick white curls of steam, very hot, red rim
+a13|nuevo|one brand-new shiny blue car with a big red bow on its roof and sparkles
+a13|viejo|one very old rusty broken blue car with a flat tyre, dents and cobwebs
+a13|limpio|one spotless white T-shirt on a hanger with sparkles and soap bubbles
+a13|sucio|one white T-shirt on a hanger full of brown mud stains, two flies
+a13|oscuro|a room with the light switched off: everything dark blue-black, only two scared white eyes can be seen
+a13|mojado|the brown puppy soaking wet, drops running down, standing in a puddle
+a13|seco|a piece of dry cracked desert ground with one dead leafless plant
+a13|invierno|a bare tree and a small house covered in deep snow, snowflakes, in a round piece of winter landscape
+a13|verano|a sandy beach with a colourful parasol, a beach ball, blue sea and a hot sun
+a14|otoño|a tree with orange and red leaves falling, a pile of leaves and a pumpkin below
+a14|tiempo|four weather signs side by side: a sun, a white cloud, a rain cloud and a snowflake
+a14|hora|one round white wall clock with thick black hands and strokes without digits, a curved yellow arrow shows the big hand going once around
+a14|mira|the boy points far away with a stretched arm and the girl beside him looks there with big surprised eyes
+a14|dice|the girl's face from the side, mouth open, a big white empty speech bubble comes out of her mouth
+a14|mañana|the sun rises behind green hills, a rooster crows on a fence, in a round piece of early-morning sky
+a14|me gusta|the boy hugs a big ice cream, eyes closed with delight, thumb up, a small red heart beside him
+a14|paz|a lion and a lamb lie quietly asleep side by side, a white dove above them
+a14|ora,oró|the girl kneels beside her bed, hands folded, eyes closed, praying
+a14|vamos|the boy and the girl hand in hand stride forward happily with backpacks, the boy points ahead
+a14|vivo,vive|a small house cut open: the boy waves from the window, a yellow arrow points into the house
+a14|jugamos|the boy and the girl play together with a big red ball
+a15|da|the boy gives the girl a big red gift with both hands, a yellow arrow goes from him to her
+a15|crece|three plants side by side: a tiny sprout, a middle plant and a tall sunflower, a yellow arrow goes up over them
+a15|como,come|the boy sits and bites into a big sandwich, cheeks full
+a15|bebo,bebe|the girl drinks a big glass of water with both hands
+a15|duermo|the boy asleep on his side hugging a pillow, mouth a little open, seen from close
+a15|lleva|the boy carries a big wooden crate in both arms, walking
+a15|grande|a huge grey elephant beside a tiny grey mouse; the elephant is in full colour with a yellow arrow above it, the mouse is very pale
+a15|pequeña|a tiny brown mouse beside a huge elephant; the mouse is in full colour with a big yellow arrow above it, the elephant is very pale
+a15|aquí|one big red map pin stuck in the ground exactly on a white target ring
+a15|toca|one pointing hand touches a big red button with the fingertip, small sparks where it touches
+a15|señala|the girl stretches her arm and points with one finger at a star
+a15|abre|a hand opens a wooden door that stands half open, bright light behind it
+a16|calle|a street with a row of colourful houses, a pavement, a street lamp and a car
+a16|gente|a crowd of about ten very different people, old and young, standing together
+a16|muro|a long outdoor wall of grey stones with ivy on it, seen from outside on grass
+a16|aprende|the boy sits at a school desk with an open book, a shining light bulb above his head
+a16|escribe|a hand with a yellow pencil writes a wavy line on a sheet of paper
+a16|lee|the girl sits and reads a big open book, eyes on the page
+a16|escoge|the boy stands before three boxes, red, blue and yellow, and takes the blue one, finger on his chin
+a16|no|the girl shakes her head, eyes closed, one hand held up as a stop sign, a big red cross beside her
+a16|nada|an open empty wooden box seen from above, a little cobweb inside, completely empty
+a16|nadie|a table with six chairs around it, all chairs empty, no people
+a16|alfombra|one red patterned oriental rug with golden fringes, lying flat
+a16|patio|a sunny inner courtyard with white arches on all sides, a small fountain and flower pots
+a17|sobre|an orange cat sits ON TOP of a wooden box, a yellow arrow points down at the top of the box
+a17|debajo|an orange cat lies UNDER a wooden table, a yellow arrow points at the cat below
+a17|dentro|an orange cat sits INSIDE an open cardboard box, only head and paws look out, a yellow arrow goes into the box
+a17|entre|an orange cat sits BETWEEN two big blue boxes, one left, one right
+a17|detrás|an orange cat hides BEHIND a big wooden box, only its ears, eyes and tail tip can be seen above it
+a17|delante|an orange cat sits IN FRONT OF a big wooden box, the box is completely behind it
+a17|cerca|the boy stands right beside a big tree and touches it, a short yellow double arrow between them
+a17|lejos|the boy, big in front, looks at a tiny tree far away on the horizon, a very long yellow double arrow between them
+a17|junto a|an orange cat sits right BESIDE a wooden box, side by side, touching it
+a17|pueblo|a small village: six little houses with red roofs around a small church on a green hill
+a17|plaza|a wide paved town square with a fountain in the middle, benches and arcaded houses around it
+a17|mercado|three market stalls with striped roofs full of vegetables, fish and fruit
+a18|derecha|a wooden signpost with one thick red arrow that points to the RIGHT
+a18|izquierda|a wooden signpost with one thick blue arrow that points to the LEFT
+a18|recto|a straight road that goes to the horizon with one thick white arrow pointing straight ahead
+a18|arriba|a tall ladder with the boy at the very top, a thick green arrow beside it points UP
+a18|abajo|a tall ladder with the girl at the very bottom, a thick orange arrow beside it points DOWN
+a18|carro|one wooden cart with two big wheels, loaded with hay, no animal
+a18|viaje|one brown suitcase with stickers, a straw hat on it and a small globe beside it
+a18|voy,va|the boy walks briskly to the right, one leg forward, a yellow arrow on the ground shows the direction
+a18|van|three children walk one behind the other to the right, a yellow arrow on the ground shows the direction
+a18|ve|a green traffic light and a man who waves the way forward with a stretched arm
+a18|ven|the girl beckons us with her hand, smiling, a curved yellow arrow comes towards her
+a18|dobla|a road that turns sharply to the side with a thick curved yellow arrow on it
+a19|sigue|the boy walks in the footprints of a duck that walks ahead of him
+a19|cruza|the girl walks over a zebra crossing from one pavement to the other
+a19|espera|the boy sits on a bench beside a big hourglass, chin on his hand, bored
+a19|pesebre|a wooden manger full of straw with a white cloth in a small stable, a star above the roof
+a19|mercader,vende|a merchant with a turban behind a stall with cloth, jugs and spices, holding out goods with a smile
+a19|compro|the girl pays with coins at a shop counter and takes a paper bag with bread
+a19|precio|one yellow price tag on a string with a golden coin beside it
+a19|caro|a tiny ring in a glass case beside a huge heap of golden coins, a shocked man looks at it
+a19|barato|a big red toy car with only one small coin beside it, the boy is happy about it
+a19|dinero|a stack of green banknotes and a pile of golden coins
+a19|ropa|a clothes line with a shirt, trousers, a dress and two socks
+a19|camisa|one light-blue button shirt with a collar and long sleeves
+a20|pantalón|one pair of blue jeans
+a20|zapato|one shiny black leather shoe with laces
+a20|sombrero|one brown felt hat with a wide brim and a band
+a20|cinturón|one brown leather belt with a golden buckle, rolled up
+a20|tela|three rolls of cloth in blue, yellow and red with a pair of scissors
+a20|abrigo|one long thick brown winter coat with big buttons and a fur collar, on a hanger
+a20|-|a workbench with a hammer, a saw, a yellow safety helmet and gloves
+a20|grupo|five children stand in a tight circle with their hands together in the middle
+a20|director|a school principal: a woman in a dark-blue suit with glasses and a folder, standing in front of a small school building
+a20|trabajador|a construction worker with a yellow helmet and an orange vest carries bricks
+a20|oficina|an office desk with a computer, a chair, a phone and piles of paper
+a20|me levanto,te levantas,se levanta,nos levantamos|the boy gets out of bed, one foot already on the floor, blanket thrown back, the morning sun in a small window
+a21|me lavo|the girl washes her face at a basin, soap foam on her cheeks, water drops
+a21|me visto|the boy pulls a green sweater over his blue T-shirt, one arm still inside the sleeve
+a21|me peino|the girl combs her long open hair in front of a small round mirror
+a21|me acuesto|the boy in blue pyjamas climbs into bed in the evening and pulls the blanket up, the lamp is still on
+a21|me despierto|the boy sits up in bed, yawning, one hand rubs his eye, a red alarm clock rings beside him
+a21|temprano|a red alarm clock in front of a sun that has only just begun to rise behind a hill, sky still dark blue above
+a21|primero|a winners' podium with three steps, the girl stands on the highest step with a golden cup, the others are empty
+a21|desayuno|a breakfast tray: a bowl of cereal, a glass of orange juice, a fried egg and toast, a small morning sun behind
+a21|cena|a dinner table with a roast chicken, two plates and two burning candles, a dark window with the moon behind
+a21|cuerpo|a wooden artist's figure of a whole human body standing with arms spread
+a21|cabeza|the boy's head from the side, in full colour, on a body that is pale grey like a statue
+a21|cara|the girl's face from the front, very big, only the face with a smile
+a22|ojo|one single big human eye with brown iris, lashes and eyebrow
+a22|boca|one smiling mouth with red lips and white teeth
+a22|mano|one open hand seen from the palm, five fingers
+a22|brazo|one strong bent arm with a flexed muscle, from the blue sleeve to the fist
+a22|pierna|one leg from the hip to the foot, in brown shorts and a red sneaker, bent at the knee
+a22|pie|one bare foot from the side
+a22|enfermo|the boy lies in bed with a thermometer in his mouth, red nose, a wet cloth on his forehead
+a22|sano|the girl, full of energy, flexes both arms, rosy cheeks, a doctor's stethoscope and an apple beside her
+a22|médico|a doctor in a white coat with a stethoscope around the neck and a small medical bag
+a22|dolor,me duele,te duele,le duele|the boy holds his swollen cheek with both hands, one tear, red zigzag pain lines around his cheek
+a22|leproso|a poor man wrapped in torn grey cloths and bandages sits on the ground and stretches out a bandaged hand
+a22|abuelo|an old man with white hair, a white moustache, glasses, a knitted vest and a walking stick
+a23|abuela|an old woman with a grey bun, glasses and a green cardigan, knitting a red scarf
+a23|amigo|the boy and another boy with curly red hair and a green T-shirt, arms around each other's shoulders, laughing
+a23|amiga|the girl and another girl with short blond hair and a blue dress, arm in arm, laughing
+a23|vecino|two houses side by side with a fence between them; over the fence a man with a watering can greets us
+a23|vecina|two houses side by side with a fence between them; over the fence a woman with a cake greets us
+a23|malo|a nasty bandit with a black eye mask and an evil grin rubs his hands
+a23|amable|the boy holds an umbrella over an old woman in the rain and carries her bag
+a23|generoso|the girl shares: she gives away most of her big basket of apples to three outstretched hands
+a23|humilde|a man kneels and washes the feet of another man in a basin
+a23|orgulloso|a man with his chin and nose high in the air, chest out, thumbs in his braces, a big golden medal
+a23|celoso|the girl, arms crossed, green in the face with envy, looks sideways at a boy with a big ice cream
+a23|paciente|an old fisherman sits calmly smiling with his rod, a long white beard, a snail beside him, the water is quiet
+a24|fiel|the brown puppy sits faithfully beside the bed of its sick old master and lays a paw on his hand
+a24|enojado|the boy with a red angry face, clenched fists, steam puffs from his ears
+a24|egoísta|a boy hugs a big heap of toys all for himself and turns away from the sad girl who holds out an empty hand
+a24|habló|the boy and the girl face each other and talk, two empty white speech bubbles above them
+a24|escuchó|the girl holds a hand behind her ear and listens, sound waves come to her ear
+a24|lanzó|the boy throws a red ball far with a big swing, a curved white line shows its flight
+a24|cayó|the boy slips on a banana peel and falls backwards, legs in the air
+a24|ganó|the girl runs through the red finish ribbon, arms up, first
+a24|celebró|the boy and the girl in party hats jump with joy, confetti and balloons
+a24|gritó|the girl shouts with her hands around her wide open mouth, big zigzag shout lines
+a24|entró|the boy walks INTO a house through an open door, a yellow arrow points into the door
+a24|salió|the boy walks OUT of a house through an open door towards us, a yellow arrow points out of the door
+a25|peleó|two knights cross their swords, clang, sparks
+a25|respondió|the girl raises her hand high at her school desk, mouth open, a white speech bubble with a green tick
+a25|volvió|the boy with a backpack comes back home, his mother waits with open arms at the door, a curved yellow arrow makes a U-turn
+a25|subió|the girl climbs UP a stone staircase, a thick green arrow follows the steps upwards
+a25|bajó|the boy walks DOWN a stone staircase, a thick orange arrow follows the steps downwards
+a25|llegué,llegaste,llegó,llegaron|the boy with a suitcase reaches the end of a road at a flag with a big red map pin, arms up, happy
+a25|valle|a deep green valley with a river between two high steep mountains
+a25|ejército|a big army of soldiers in helmets with shields and spears in tight rows
+a25|lanza|one long wooden spear with a steel tip, diagonal
+a25|rey|a king with a golden crown, a grey beard, a red cloak with white fur and a sceptre
+a25|honda|a leather sling with two cords and a round stone in its pouch, five more stones beside it
+a25|disculpe|the boy taps a tall man politely on the arm from behind and raises one finger, a friendly questioning face
+c01|rojo|one big glossy splash of RED paint
+c01|azul|one big glossy splash of BLUE paint
+c01|verde|one big glossy splash of GREEN paint
+c01|amarillo|one big glossy splash of YELLOW paint
+c01|naranja|one big glossy splash of ORANGE paint
+c01|negro|one big glossy splash of BLACK paint
+c01|blanco|one big glossy splash of WHITE paint with soft grey shading
+c01|color|a wooden painter's palette with blobs of many different colours and one brush
+c01|llama|one single plump orange flame, nothing else
+c01|español|the red-yellow-red flag of Spain waving on a pole in front of an open book
+c01|trabajo|a chef, a firefighter and a doctor stand side by side in their work clothes, arms crossed, confident
+c01|años|a birthday cake with many burning candles, a calendar and a party hat beside it
+t01|norte|a round golden compass, its thick red needle points straight UP to one big letter N at the top; no other letters
+t01|sur|a round golden compass, its thick red needle points straight DOWN to one big letter S at the bottom; no other letters
+t01|este|a round golden compass, its thick red needle points to the RIGHT to one big letter E at the right side; no other letters
+t01|oeste|a round golden compass, its thick red needle points to the LEFT to one big letter O at the left side; no other letters
+t01|quién|a dark-grey silhouette of a person's head and shoulders with a big yellow question mark on it
+t01|cuándo|a round clock with a big yellow question mark in front of it
+t01|dónde|a folded map with a red map pin and a big yellow question mark above it
+t01|cuántos|a heap of many red apples with a big yellow question mark above it
+t01|cuál|three closed doors, red, blue and green, with a big yellow question mark above them
+t01|qué|a closed gift box with a big yellow question mark on its front
+t01|¿Cómo está el tiempo?|the girl looks out of a window at a sky that is half sun and half rain cloud, a big yellow question mark above her
+t01|¿Cómo te llamas?,¿Cómo se llama usted?|a friendly man points at an empty white name badge on the girl's T-shirt, a big yellow question mark on the badge
+t02|cero|the numeral 0
+t02|uno|the numeral 1
+t02|dos|the numeral 2
+t02|tres|the numeral 3
+t02|cuatro|the numeral 4
+t02|cinco|the numeral 5
+t02|seis|the numeral 6
+t02|siete|the numeral 7
+t02|ocho|the numeral 8
+t02|nueve|the numeral 9
+t02|diez|the number 10
+t02|once|the number 11
+t03|doce|the number 12
+t03|trece|the number 13
+t03|catorce|the number 14
+t03|quince|the number 15
+t03|dieciséis|the number 16
+t03|diecisiete|the number 17
+t03|dieciocho|the number 18
+t03|diecinueve|the number 19
+t03|veinte|the number 20
+t03|fecha|a tear-off calendar page with a big 25 on it, the page is just being torn off
+t03|hoy|a calendar page with one day square circled in thick red and a big red arrow pointing down at it, a small sun above; no numbers
+t03|ayer|a calendar page with two day squares side by side: the right one pale yellow, the left one circled in thick red, a curved red arrow goes back from the right one to the left one; no numbers
+t04|enero|a tear-off calendar page with a big number 1, a snowman beside it
+t04|febrero|a tear-off calendar page with a big number 2, a carnival mask and confetti beside it
+t04|marzo|a tear-off calendar page with a big number 3, a kite in the wind beside it
+t04|abril|a tear-off calendar page with a big number 4, an umbrella with rain drops beside it
+t04|mayo|a tear-off calendar page with a big number 5, a bunch of colourful flowers beside it
+t04|junio|a tear-off calendar page with a big number 6, a big sun and cherries beside it
+t04|julio|a tear-off calendar page with a big number 7, a beach ball and a bucket beside it
+t04|agosto|a tear-off calendar page with a big number 8, a slice of watermelon and sunglasses beside it
+t04|septiembre|a tear-off calendar page with a big number 9, a school bag and a pencil beside it
+t04|octubre|a tear-off calendar page with a big number 10, orange autumn leaves and a pumpkin beside it
+t04|noviembre|a tear-off calendar page with a big number 11, a brown bare tree and mushrooms beside it
+t04|diciembre|a tear-off calendar page with a big number 12, a decorated Christmas tree beside it
+x01|tinieblas|a round piece of pitch-black night; in its middle the boy, very small and scared, holds a tiny lantern that lights only his face; everything else inside the round piece is black
+x01|hace sol|a round piece of bright blue sky, a very big smiling sun fills most of it, below it the girl in sunglasses with a parasol
+x01|señala|the girl from the waist up stretches her arm sideways and points with one long finger at a red ball beside her; a yellow arrow continues her finger
+x01|aprende|the boy sits at a school desk with an open book and raises one finger, a teacher beside him points at a green blackboard with a drawn triangle
+x01|grande|a huge light-grey elephant with a yellow arrow above it, beside it a tiny brown mouse; plain grey elephant skin
+x01|entre|two tall blue boxes stand apart; the orange cat sits in the narrow gap in the middle, one box left of it and one box right of it, two yellow arrows from the boxes point at the cat
+x01|cerca|the boy stands right beside a small round tree and hugs its trunk, a very short yellow double arrow above them
+x01|me peino|the girl, seen from the front, combs her long loose dark hair with a big red comb
+x01|generoso|the girl gives a big red apple from her full basket to a small boy with blond hair who takes it happily, a small red heart above
+x01|vecino|a man with a moustache leans with both arms on a white garden fence and waves at us, his small house right behind him
+x01|vecina|a woman with blond hair leans with both arms on a white garden fence and holds out a cake, her small house right behind her
+x01|egoísta|the boy hugs a big heap of toys (teddy bear, ball, car) tightly against his chest, turns his head away with closed eyes and nose up; a small girl holds out her empty hands to him
+x02|lanzó|the boy throws ONE red ball far away: his arm is stretched forward and empty, the only ball flies high in front of him, a curved dashed white line behind the ball
+x02|me llamo|the boy from the waist up points at himself with his thumb and smiles; on his blue T-shirt a big white name badge with a wavy line; nobody else
+x02|la niebla|a round piece of dark blue-grey evening landscape, thick white fog lies over it and only the tops of the dark pine trees look out; closed round edge
+x02|camisa|one light-blue button shirt with a collar and two long sleeves, hanging on a wooden hanger
+x02|barato|one tomato-red toy car with a small yellow price tag; beside it only one single small coin, big green tick above
+x02|cabeza|the boy's head in full colour with a big yellow arrow pointing at it from the side; his neck and shoulders are pale grey like a statue
+x03|cero|the numeral 0, plain smooth glossy plastic, red
+x03|uno|the numeral 1, plain smooth glossy plastic, blue
+x03|dos|the numeral 2, plain smooth glossy plastic, orange
+x03|tres|the numeral 3, plain smooth glossy plastic, green
+x03|cuatro|the numeral 4, plain smooth glossy plastic, red
+x03|cinco|the numeral 5, plain smooth glossy plastic, yellow
+x03|seis|the numeral 6, plain smooth glossy plastic, turquoise
+x03|siete|the numeral 7, plain smooth glossy plastic, orange
+x03|ocho|the numeral 8, plain smooth glossy plastic, blue
+x03|nueve|the numeral 9, plain smooth glossy plastic, green
+x03|diez|the number 10, plain smooth glossy plastic, red
+x03|noviembre|a tear-off calendar page with a big number 11 that is completely visible, two brown autumn leaves and one mushroom small in the corner below it
+y01|perdón,lo siento|the boy with a sad guilty face looks down, one hand on his neck, a small broken blue vase right beside his shoes
+y01|hace frío,frío|the boy in a thick blue coat, scarf and wool hat shivers, arms wrapped around himself, big snowflakes around his head
+y01|invierno|a small round snow scene: one bare tree and one tiny house with thick snow on the roof, big snowflakes above
+y01|mira|the boy points up to the side with a stretched arm, the girl beside him looks there with big surprised eyes and open mouth
+y01|me gusta|the boy hugs a big ice-cream cone, eyes closed with delight, a red heart above him
+y01|abre|the girl pulls a wooden door open by its handle, bright light behind the half-open door
+y01|cerca|the boy stands right beside a small round tree and hugs its trunk; above both a very short yellow double arrow
+y01|sigue|the boy walks right behind a small white duck, both to the right, small yellow footprints between them
+y01|pesebre|a small wooden manger full of yellow straw with a white cloth on it, a golden star above it
+y01|mercader,vende|a merchant with a turban behind a small market stall with cloth, jugs and spices, he holds out a jug with a smile
+y01|abrigo|one long brown winter coat with big buttons and a fur collar on a hanger, the whole coat down to its hem
+y01|primero|a small winners' podium with three steps, the girl stands on the highest one and lifts a golden cup, the other two steps are empty
+y02|cena|a small round dinner table with a roast chicken, two plates and one burning candle, a crescent moon and stars above it
+y02|cara|only the girl's smiling face from the front, very big, with her hair and the neck, nothing below the neck
+y02|dolor,me duele,te duele,le duele|only the boy's head and neck, very big: swollen red cheek held by his hand, one tear, red zigzag pain lines beside the cheek
+y02|leproso|a poor man wrapped in torn grey cloths and white bandages sits and stretches out a bandaged hand, the whole man with his feet
+y02|médico|a doctor in a white coat with a stethoscope around the neck and a small black medical bag, standing, the whole doctor with shoes
+y02|humilde|a man kneels and washes the feet of an old man who sits on a stool, a small basin between them
+y02|fiel|the brown puppy sits beside a small bed in which its sick old master lies and lays a paw on his hand
+y02|llegué,llegaste,llegó,llegaron|the boy with a suitcase stands at the end of a short road right beside a big red map pin, both arms up, happy
+y02|valle|a deep green valley with a blue river between two high steep mountains, one small round piece of landscape
+y02|me peino|only the girl's head and shoulders: she combs her long loose dark hair with a big red comb
+y02|me lavo|the girl's head above a small white washbasin full of water, she washes her face with both hands, soap foam on her cheeks, drops around
+y02|duermo|the boy sleeps on his side in a small bed with a blue blanket, eyes closed, mouth a little open
+t05|veinte|the number 20, plain smooth glossy blue plastic
+t05|hoy|three calendar leaves side by side: the left and the right one are small and pale grey, the MIDDLE one is big, bright yellow with a smiling sun on it, and a thick red arrow points down at it; no numbers
+t05|ayer|three calendar leaves side by side: the middle and the right one are small and pale grey, the LEFT one is big, bright yellow with a smiling sun on it, and a thick red arrow points down at it; no numbers
+z01|piedra|one small round grey pebble lying in an open hand
+z01|buenas tardes|the boy with a school bag comes along a path and greets a woman who waves back; behind them a big golden sun stands low over green hills; round piece of landscape
+z01|hasta luego|the girl rides away on a bicycle, looks back and waves; the boy waves after her; above them a small clock with a curved yellow arrow around it
+z01|debajo|an orange cat lies under a wooden table; one thick yellow arrow comes from the side and points at the cat, nothing is on the table
+z01|el sudor|the boy's head, very big, with many big blue sweat drops running down his forehead and cheeks, he wipes them with a white towel
+z01|muchas gracias|the girl hugs a very big gift, eyes closed with joy, three red hearts rise above her; an old woman beside her smiles
+z01|de nada|the girl holds a small gift, a white speech bubble with a red heart above her; the old man in front of her waves it off kindly with one hand, a white speech bubble with a yellow smiling face above him
+z01|disculpe|the girl with one raised finger and a shy smile taps a tall man, who stands with his back to her, on the arm; little tap lines at her fingertip; he looks round surprised
+z01|día|a round piece of sky and meadow cut in two halves: the left half is bright, with a big smiling sun and blue sky, in full colour; the right half is the night, pale grey and faded; a big yellow arrow points down at the bright half
+z01|noche|a round piece of sky and meadow cut in two halves: the right half is dark blue night with a big moon and stars, in full colour; the left half is the day, pale grey and faded; a big yellow arrow points down at the night half
+z01|años|four small round trees in a ring, one with pink blossoms, one green, one orange, one bare with snow; a big yellow circular arrow runs around them, a birthday cake with candles in the middle
+z01|caliente|a red-hot pot with wavy red heat lines above it; the boy's hand pulls back with a red fingertip; a thermometer beside it is red to the very top
+z02|me gusta|the boy beams and holds BOTH thumbs up, a big red heart floats beside his head, a small ice cream in front of him
+z02|vamos|the boy walks ahead and calls the others with a big wave of his arm, the girl and a curly-haired boy run after him, a big yellow arrow points forward
+z02|vivo|the boy stands in front of his small house, points at himself with one thumb and at the house with the other hand, a red heart above the roof
+z02|vive|the girl stands in the open door of her small house and waves; the boy in front of the house points at her
+z02|bonita|a girl in a pretty yellow dress with flowers in her long hair looks at herself in a hand mirror, golden sparkles all around her
+z02|toca|a hand with a stretched finger gently touches the nose of the brown puppy, tiny sparks where they touch
+z02|aprende|colourful little shapes (a star, a leaf, a triangle, a fish) fly in an arc out of an open book into the head of the boy, who smiles with a shining light bulb above him
+z02|nada|the girl holds a wooden box upside down and shakes it, nothing falls out, she looks at us and shrugs
+z02|nadie|five empty chairs in a row; above them the grey dashed outline of a person with a big red cross over it
+z02|cerca|the boy stands directly beside a small house, a very short thick yellow double arrow between him and the house; far behind, a second house is tiny and pale grey
+z02|ven|the girl kneels with both arms wide open and calls; the brown puppy runs to her, a big yellow arrow points at her
+z02|caro|a tiny ring with a HUGE yellow price tag that shows a big heap of golden coins; beside it a man turns his empty purse upside down, shocked
+z03|barato|a big red toy car with a small yellow price tag that shows one single small coin; the boy beside it holds up that coin and laughs
+z03|color|one big glossy splash of paint made of all the rainbow colours: red, orange, yellow, green, blue
+z03|persona|one plain, smooth blue 3D figure of a person, like a sign: round head, simple body, no face, no clothes
+z03|cuerpo|a man in a white T-shirt and grey sports shorts stands with arms and legs spread wide, a glowing yellow outline runs around his whole body from head to feet
+z03|malo|a big red hand with the thumb pointing DOWN
+z03|bueno|a big green hand with the thumb pointing UP
+z03|cara|the girl's head from the front: her hair, ears and neck are pale grey like a statue, only the FACE is in full colour; a big yellow arrow points at the face
+z03|te levantas|the boy gets out of bed in the morning; in front, a big hand from outside the picture points at him with one finger
+z03|se levanta|the girl gets out of her bed in the morning, stretching; the boy stands at the side and points at her
+z03|nos levantamos|the boy and the girl get up together from two small beds side by side, both stretch their arms, a morning sun above them
+z03|te duele|a big hand from outside the picture points with one finger at the girl, who holds her aching red knee, one tear, red zigzag pain lines
+z03|le duele|a boy with red curly hair sits and holds his aching red foot, red zigzag pain lines; the boy in the blue T-shirt stands beside him and points at him
+t06|llegaste|the girl with a small suitcase arrives at an open house door; a big hand from outside the picture points at her with one finger
+t06|llegó|the girl with a small suitcase has arrived at a big red map pin, arms up; the boy at the side points at her
+t06|llegaron|three children with backpacks have arrived at a big red map pin, all with their arms up, happy
+t06|come|the girl bites into a big sandwich; the boy beside her points at her
+t06|bebe|the boy drinks a big glass of water; the girl beside him points at him
+t06|va|the girl walks briskly to the right on a yellow ground arrow; the boy stays behind and points at her
+t06|ayer|three calendar leaves in a row, joined together: the LEFT leaf is big and bright yellow with a sun on it and a thick red arrow above it points down at it; the middle and the right leaf are small, blank and pale grey
+t06|veinte|the number 20, plain smooth glossy blue plastic
+t06|pantalón|one pair of long blue jeans, full length down to the ankles
+t06|sigue|the boy walks to the right in front; right behind him the girl follows in his footprints, a yellow arrow along the ground
+t06|-|the boy in a small wooden bathtub full of white foam up to his shoulders washes his hair with both hands, drops and bubbles
+t06|sano|the girl laughs and flexes both arms, rosy cheeks, a big green tick beside her, a red apple in one hand
+z04|cara|the girl's head from the front, brown hair, very big; a thick yellow ring is drawn around her FACE and a big yellow arrow points into the ring
+z04|llegaste|the girl with a small suitcase stands with both arms up beside a big red map pin; a big hand from outside the picture points at her with one finger
+z04|ven|the brown puppy on the left runs to the right; on the right the girl kneels with both arms wide open and calls it; between them a yellow arrow points to the RIGHT, at the girl
+z04|aprende|the boy sits with an open book; a star, a leaf, a triangle and a small fish jump from the book into his head one after the other, a shining light bulb above him; no smoke, no swirl, no trail
+z04|nadie|three empty chairs in a row; above them a round white sign with a red rim: a plain grey person figure crossed out by a thick red bar
+z04|hasta luego|the girl rides away to the right on a red bicycle, looks back and waves; the boy on the left waves after her; between them, above, a small clock with a curved yellow arrow around it; no landscape
+z05|buenas tardes|the boy, whole figure, stands smiling and waves at us under a wide blue sky with a big bright sun high up; beside him a round white clock whose hands show three o'clock; round piece of landscape
+b01|luz|one big shining light bulb, bright yellow, with short thick yellow rays around it
+b01|la fe|the girl kneels before a tall golden cross, eyes closed, one hand on her heart, trusting smile
+b01|la esperanza|one small green sprout grows out of a crack in dry grey stones, a warm sun above it
+b01|tú|a big hand comes from outside the picture and points with one finger at the boy, who points at himself with a surprised smile
+b01|usted|a polite open hand comes from outside the picture and presents an elegant old gentleman with hat and tie
+b01|yo|the boy points at his own chest with BOTH thumbs, big proud smile
+b01|él|a boy with red curly hair stands alone at the right in full colour, a big yellow arrow above him; at the left the girl points at him
+b01|creó|out of the clouds comes a great golden light and under it appear the earth, a sun, a moon and a tree
+b01|Dios|a great golden light breaks through white clouds from above, wide golden rays down to a small green hill
+b01|vio|the boy looks through a golden spyglass, his other eye wide open with surprise
+b01|mío|the boy hugs a big red ball tightly against himself with both arms, proud face
+b01|obedece|the brown puppy sits upright and raises its paw while the boy in front of it holds up one finger as a command
+b02|cuarto|a pizza cut into four quarters, one quarter is pulled out and has a yellow arrow above it
+b02|jefe|a man in a suit sits in a big leather chair behind a large desk and gives orders with a stretched finger to two small workers
+b02|tío|a family tree sign: the father pale grey, beside him his brother, a man with a red cap, in full colour with a yellow arrow above him, and the boy pale grey below them
+b02|pescador|a fisherman in a yellow raincoat and hat in a small boat pulls up a net full of fish
+b02|red|one big fishing net with three fish in it
+b02|maestro|a teacher with glasses stands in front of a green blackboard with a pointer, two pupils' heads from behind
+b02|trabajó|a man with rolled-up sleeves hammers a nail into a wooden plank on a workbench, sweat drops
+b02|escucharon|three children in a row all hold a hand behind their ear and listen, sound waves come to them
+b02|tarde|the boy runs with his school bag, sweating, behind him a big wall clock; the school bus is already driving away
+b02|almuerzo|a plate with rice, meat and vegetables and a glass of juice on a table, a big sun high above
+b02|nariz|one single nose from the side in a face that is pale grey, only the nose in full colour with a yellow arrow
+b02|medicina|a brown medicine bottle with a spoon full of red syrup and three pills
+b03|fiebre|the boy lies in bed with a bright red hot face, a big thermometer beside him red to the very top
+b03|diente|one single big white shiny tooth with its root
+b03|carrera|three children run a race side by side on a red track towards a black-and-white checkered finish flag
+b03|playa|a sandy beach with a palm tree, blue waves, a shell and a starfish
+b03|parque|a small green park with a slide, a swing, a bench and trees
+b03|tren|one red steam train engine with two carriages on rails
+b03|avión|one white and blue passenger aeroplane in flight
+b03|aeropuerto|an airport: a control tower, a glass building and an aeroplane on the runway
+b03|hotel|a tall hotel building with many windows and a red carpet, a porter with suitcases before the door
+b03|coche|one shiny red modern family car
+b03|baño|a bathroom: a white bathtub with foam, a toilet and a washbasin with a mirror
+b03|piso|a tall apartment house cut open, one flat in the middle is lit in full colour with a yellow arrow, the others are pale grey
+b04|correo|a red letter box with letters sticking out of it and a postman's bag beside it
+b04|carta|one white envelope with a red wax seal and a letter looking out of it
+b04|tarjeta|one blue bank card with a golden chip
+b04|café|one cup of black coffee on a saucer with coffee beans beside it and white curls of steam
+b04|comida|a table full of many foods: a roast chicken, bread, fruit, cheese and salad
+b04|fiesta|a birthday party: a cake, colourful balloons, garlands and two dancing children in party hats
+b04|música|big colourful music notes dance around a guitar and a trumpet
+b04|canción|the girl sings with a wide open mouth into a microphone, colourful music notes come out of her mouth
+b04|película|a cinema screen with a cowboy on a horse, in front of it a bucket of popcorn and red seats
+b04|foto|a camera flashes and beside it a photo print of the smiling girl
+b04|año|a big calendar surrounded by four little trees (blossoms, green, orange, snow) and a yellow circular arrow
+b04|país|a piece of land in the sea like on a map, one country bright green with a flag stuck in it, its neighbours pale grey
+b05|cuenta|a long white paper bill on a small silver tray with coins beside it, on a restaurant table
+b05|mes|one big calendar page full of small empty day boxes, a crescent moon and a full moon above it
+b05|semana|a strip of exactly seven calendar boxes in a row, a yellow bracket holds all seven together
+b05|lado|a wooden cube: one of its sides is bright red and a yellow arrow points at this side, the other sides are pale grey
+b05|cambio|two hands exchange: one gives a red apple, the other gives a green pear, two curved arrows between them
+b05|centro|a round target: only the middle dot is bright red with a yellow arrow pointing at it, the rings around are pale grey
+b05|clase|a classroom: a teacher at the blackboard and six pupils at their desks
+b05|fuerza|a very strong man lifts a huge barbell over his head with both arms
+b05|paso|two footprints in the sand and a red shoe that is just making the next step, yellow arrow forward
+b05|frente|the boy's head pale grey, only his forehead in full colour, the girl's finger taps on the forehead
+b05|explicar|the teacher shows a pupil with her finger on a blackboard how a plant grows, the pupil nods with a light bulb above him
+b05|futuro|a flying car between shining round skyscrapers, a robot waves
+b06|duda|the boy scratches his head and looks unsure at two paths that go left and right, grey curls above his head
+b06|vista|the girl stands on a mountain top, hand over her eyes, and looks far over a wide landscape
+b06|edad|four figures in a row that get bigger: a baby, a boy, a man, an old man with a stick
+b06|tercero|a winners' podium: the boy stands on the LOWEST step at the right with a bronze medal and a yellow arrow above him, the two other steps with pale grey figures
+b06|nota|a school test paper with a big golden star and a red tick on it, a red pencil beside it
+b06|dirección|a white envelope with wavy lines, a yellow arrow goes from the lines to a small house with a red map pin
+b06|entrada|a red carpet leads into a big open gate, a yellow arrow points into the gate
+b06|metro|a silver underground train comes out of a tunnel into a station platform
+b06|vida|a small heart-shaped tree with a bird, a butterfly, a flower and a baby sleeping beneath it
+b06|todo|a pizza: all eight slices are there and in full colour, a yellow circle goes around the whole pizza
+b06|más|a small heap of apples, a hand puts more apples on it, a big green plus sign beside it
+b06|menos|a heap of apples, a hand takes apples away, a big red minus sign beside it
+b07|mucho|a gigantic heap of golden coins, much higher than the tiny boy who stands beside it with open arms
+b07|poco|one single tiny spoonful of soup in a huge empty bowl, the girl looks at it sadly
+b07|otro|two identical red balls and the girl gives one away and takes ANOTHER, a blue one, a yellow arrow points at the blue one
+b07|poner|the boy puts a red vase on a table, a yellow arrow points down to the table top
+b07|sacar|the boy pulls a red toy car out of a cardboard box, a yellow arrow points up out of the box
+b07|meter|the girl puts a teddy bear into a school bag, a yellow arrow points down into the bag
+b07|tomar|a hand takes a red apple out of a bowl
+b07|dejar|the boy puts his heavy bag down on the ground and walks away from it, looking relieved
+b07|contra|the boy and the girl press their hands hard against each other, pushing in opposite directions, two red arrows meet between them
+b07|medio|a glass that is exactly half full of water, a yellow arrow points at the middle line
+b07|problema|the boy stands before a car with an open bonnet and black smoke-coloured puffs, hands in his hair, a red warning triangle
+b07|último|five ducks walk in a row to the right; the four in front are pale grey, only the LAST one is yellow with a yellow arrow above it
+b08|santo|a kind old man with a long white beard, white robe and a golden halo ring above his head, hands folded
+b08|necesitar|a thirsty man crawls through the desert and stretches his hand towards a glass of water
+b08|conocer|the boy and a new girl with black hair shake hands for the first time, both a little shy, small sparkles between them
+b08|alguien|behind a frosted door window one sees the dark silhouette of a person who knocks at the door
+b08|mayor|two brothers side by side, the small one pale grey, the big tall one in full colour with a yellow arrow above him
+b08|menor|two brothers side by side, the big tall one pale grey, the small one in full colour with a yellow arrow above him
+b08|historia|an old open book from which a small castle, a knight and a dragon rise up like a pop-up
+b08|capital|a map of a country with several small dots and one big golden star with a palace on it
+b08|quedar|two children walk away and wave; the boy stays sitting on a bench and waves after them, a red map pin above him
+b08|verdad|the girl holds one hand on her heart and the other one raised to swear, a big green tick beside her
+b08|nombre|a white name badge with a wavy line on a yellow T-shirt, a finger points at the badge
+b08|punto|one single big black dot on a white sheet of paper, a pencil has just drawn it
+b09|unir|two puzzle pieces, one red and one blue, are pushed together by two hands
+b09|entender|the girl smiles with a shining light bulb above her head and one raised finger, a solved puzzle in front of her
+b09|bajo|a very short man beside a very tall pale grey man; the short one in full colour with a yellow arrow above him
+b09|alto|a very tall thin man beside a very short pale grey man; the tall one in full colour with a yellow arrow above him
+b09|pedir|the boy sits at a restaurant table with a menu and raises his finger, a waiter writes down what he orders
+b09|claro|two squares of the same blue side by side, one very dark and pale framed, one very LIGHT with a yellow arrow above it
+b09|presentar|the boy stands in the middle and with open hands introduces the girl to a curly-haired boy, both wave at each other
+b09|pequeño|a tiny yellow chick beside a huge pale grey hen; the chick in full colour with a yellow arrow above it
+b09|allí,allá|the girl points far away with a stretched arm to a tiny house on a distant hill, a long dotted yellow line goes there
+b09|guerra|two armies with red and blue flags run at each other with spears, arrows in the air, a burning tower behind
+b09|igual|two exactly identical red cars side by side, a big yellow equals sign between them
+b09|diferente,distinto|three identical blue cubes and one red ball among them, a yellow arrow points at the red ball
+b10|obra|a building site: a yellow crane, a half-built brick wall and a cement mixer
+b10|siguiente|a queue of four people at a counter; the first one leaves, a yellow arrow points at the one who is next
+b10|nivel|a staircase of four coloured blocks that get higher, the boy jumps from the second to the third, a green arrow up
+b10|acabar|a jigsaw puzzle of a house is complete, the boy puts in the very last piece, hands up
+b10|comenzar|a runner kneels at a white starting line, a starting flag goes down, a green arrow points ahead
+b10|muerte|a grey gravestone with a cross under a bare tree, a red rose lies in front of it
+b10|falta|a jigsaw puzzle of a heart with ONE piece missing in the middle, a yellow arrow points at the hole
+b10|conseguir|the girl stands on her toes on a stool and at last takes the golden star from the highest shelf, happy
+b10|recordar|the old man looks up with a smile, in a cloud-shaped thought bubble he sees himself as a small boy with a kite
+b10|línea|a hand with a pencil draws one long straight black line along a ruler
+b10|seguridad|a big golden shield with a padlock in the middle and a green tick
+b10|aparecer|a magician with a top hat lifts his wand and a white rabbit pops up out of the hat, stars around it
+b11|ofrecer|the girl holds out a tray with cookies to the boy with a kind smile
+b11|libre|a white bird flies out of an open golden cage into the blue sky
+b11|medida|a yellow measuring tape is laid along a wooden plank
+b11|pesar|a kitchen scale with a heap of apples on it, the hand of the dial points to the right
+b11|producir|a small factory with a conveyor belt from which one toy car after the other comes out
+b11|demasiado|a glass of water runs over, the jug still pours, a big puddle on the table, the girl shocked
+b11|olvidar|the boy walks to school, behind him his school bag stands forgotten on a bench, a yellow arrow points at the bag
+b11|movimiento|a red ball bounces along with five fading copies of itself behind it and curved lines
+b11|mostrar|the girl opens her hands and shows a small butterfly to the boy, who looks amazed
+b11|traer|the brown puppy brings a stick in its mouth to the boy, a yellow arrow points to the boy
+b11|suerte|a green four-leaf clover with a golden horseshoe
+b11|apoyo|the boy holds a wobbly ladder firmly with both hands while the girl stands on it
+b12|partir|a big ship leaves the harbour, people on the pier wave white handkerchiefs
+b12|andar|an old man walks with a walking stick along a path, seen from the side
+b12|iglesia|a white village church with a bell tower and a cross on its roof
+b12|fondo|a glass tank of water; a golden coin lies at the very bottom, a yellow arrow points down at it
+b12|funcionar|golden gear wheels turn into each other, curved green arrows, a big green tick
+b12|evitar|the boy on a bicycle makes a big curve around a deep hole in the road, a yellow curved arrow
+b12|muerto|a dry grey fish skeleton-like dead tree lies fallen, all its leaves brown on the ground
+b12|antiguo|ruins of a Greek temple with broken white columns and ivy
+b12|privado|a closed garden gate with a big padlock and a red round no-entry sign, a high hedge
+b12|justicia|a golden pair of scales in perfect balance and a wooden judge's hammer
+b12|decisión|the boy stands at a fork of two paths and steps firmly onto the right one with a pointing finger
+b12|pobre|a barefoot man in patched clothes holds out an empty hat, sad face
+b13|alcanzar|the boy stretches and just touches a red balloon's string with his fingertips
+b13|echar|the girl throws a banana peel into a green dustbin, a curved arrow goes into the bin
+b13|corte|scissors cut a sheet of red paper in two along a dashed line
+b13|alrededor|the brown puppy runs around a tree, a yellow circular arrow goes all around the trunk
+b13|aumentar|a bar chart of four bars that grow higher and higher with a green arrow going up
+b13|éxito|the boy stands on a mountain top with a flag and a golden cup, arms up
+b13|serio|a man in a black suit with a stern face, eyebrows down, mouth straight, arms crossed
+b13|organizar|the girl sorts books by colour into a shelf, everything neat
+b13|perfecto|a round golden medal with a star and a hand that makes the OK sign, sparkles
+b13|estilo|a boy with sunglasses, a leather jacket and a hat stands in a cool pose
+b13|ejemplo|the boy shows a small girl how to tie a shoe, and she copies him with her own shoe
+b13|prueba|a scientist holds up a glass tube with blue liquid and looks at it closely, a green tick beside it
+b14|voz|the boy's open mouth very big from the side, coloured sound waves come out of it
+b14|peso|a black iron weight with a ring handle, very heavy, the ground cracks under it
+b14|error|a sheet of paper with a sum crossed out by a big red cross, an eraser beside it
+b14|título|a rolled diploma with a red ribbon and a black graduation cap
+b14|ciencia|a microscope, a glass flask with green liquid and an atom model
+b14|departamento|a tall modern apartment building with many balconies
+b14|informar|a newsreader sits at a desk with a microphone, behind her a screen with a world map
+b14|autor|a man with a beard writes with a feather pen in a thick book, a pile of books beside him
+b14|arte|an easel with a colourful painting, a marble bust and brushes in a jar
+b14|construcción|workers build a house: scaffolding, bricks and a crane
+b14|colegio|a big yellow school building with a clock and a yellow school bus in front
+b14|objeto|a wooden table on which lie very different things: a cup, a key, a ball and a hammer
+b15|repetir|two curved yellow arrows form a circle; inside a parrot with an open beak
+b15|científico|a scientist with wild white hair, a white coat and goggles holds a bubbling glass flask
+b15|enseñar|an old man shows the boy how to plant a small tree, both kneel, the old man points
+b15|correcto|a sheet of paper with a sum and a big green tick on it
+b15|saludo|two men lift their hats to each other and smile
+b15|tarea|the girl sits at a desk at home in the evening with a lamp and writes in an exercise book, a pile of school books
+b15|copa|one golden cup with two handles
+b15|expresión|six round faces of the same boy: happy, sad, angry, surprised, scared, bored
+b15|capítulo|an open book with a red bookmark, one part of the pages is coloured yellow, the rest is white
+b15|añadir|the cook adds one more egg to a bowl of dough, a green plus sign beside it
+b15|alumno|a pupil with a school bag and books under his arm in front of a green blackboard
+b15|conversación|two women sit on a bench and talk to each other, many white speech bubbles above them
+b16|conferencia|a speaker behind a lectern with a microphone, many heads of listeners from behind
+b16|gas|a blue gas flame ring on a kitchen stove and a grey gas bottle beside it
+b16|investigar|the girl with a detective's hat looks with a big magnifying glass at footprints
+b16|dividir|a hand with a knife cuts a cake into two equal halves
+b16|examen|a pupil sits with a sweating forehead over a test sheet, a clock above him
+b16|banda|a rock band on a small stage: a singer, a guitarist and a drummer
+b16|artista|a painter with a beret, a palette and a brush in front of an easel
+b16|pena|the girl sits with her head on her knees and cries, big tears
+b16|recuerdo|an open old box with photo prints, a seashell and a dried flower
+b16|interior|a house cut open like a doll's house: the inside rooms in full colour, the outer walls pale grey, a yellow arrow points inside
+b16|par|two red socks with white dots that belong together
+b16|imaginar|the boy lies on his back and dreams with open eyes; in a thought cloud he rides on a dragon
+b17|parte|a round cake with one slice taken out; the slice in full colour with a yellow arrow, the rest pale grey
+b17|cada|four children in a row, and each of them holds one apple; four small yellow arrows, one above each child
+b17|acuerdo|two hands shake firmly over a paper with two signatures as wavy lines
+b17|único|many grey fish swim to the left, one single golden fish swims to the right
+b17|real|a golden royal throne with red velvet, a crown and a sceptre lie on it
+b17|orden|a tidy tool wall where every tool hangs in its place in a neat row
+b17|especial|a row of brown eggs, one of them golden and sparkling
+b17|base|a tall column: only its foot stone at the bottom is in full colour with a yellow arrow, the column pale grey
+b17|mayoría|ten small figures: eight are blue, two are red; a yellow ring goes around the eight blue ones
+b17|convertir|a green frog on the left, a prince on the right, a sparkling yellow arrow from the frog to the prince
+b17|plan|a big sheet of paper with the drawing of a house, a ruler and a pencil on it
+b17|valor|a small boy with a wooden sword stands bravely before a huge growling bear
+b18|consejo|an old wise man with a raised finger speaks to the boy, who listens carefully, hand on chin
+b18|opinión|two people: one has a speech bubble with a green thumb up, the other one with a red thumb down
+b18|próximo|a road with three signposts one behind the other; the first is pale grey, the second in full colour with a yellow arrow
+b18|modelo|a small model ship in a glass bottle
+b18|justo|a judge divides a cake: two children get exactly the same slice, golden scales in balance behind
+b18|lucha|two wrestlers hold each other by the shoulders in a ring
+b18|llamada|a ringing red telephone with sound waves, its receiver jumps up
+b18|llamó|the boy calls with a telephone at his ear, speaks and smiles, sound waves
+b18|unidad|many different hands lie on top of each other in the middle
+b18|material|planks of wood, bricks, a bucket of paint, nails and a roll of wire
+b18|propiedad|a house with garden and fence, a golden key hangs above it and a man proudly puts his hand on the fence
+b18|hogar|a cosy room with a burning fireplace, an armchair and a family sitting together on a carpet
+b19|viajar|the girl with a suitcase sits in a train window and looks out at mountains
+b19|el viajero|a wanderer with a big backpack, a hat and a walking stick
+b19|la maleta|one blue travel suitcase with wheels and a handle
+b19|la estación|a railway station with a platform, a big clock and a waiting train
+b19|perderse|the boy stands in a dark wood among many paths and turns an open map around, desperate
+b19|encontrar|the girl pulls a golden key out of the high grass, beaming with joy
+b19|buscar|the boy looks under a carpet with a torch in his hand, a drawer is open behind him
+b19|el peligro|a yellow warning triangle with a black skull on it
+b19|seguro|the boy with a helmet, knee pads and a safety rope stands calmly, thumb up
+b19|peligroso|the boy balances on a thin rope high over a river with crocodiles
+b19|despacio|a snail with a big shell crawls along, a long slimy trail behind it
+b19|rápido|a cheetah runs at full speed, long speed lines behind it
+b20|cansado|the boy can hardly stand, dark rings under his eyes, arms hanging down, big yawn
+b20|descansar|the girl lies in a hammock between two palm trees with closed eyes
+b20|la posada|an old country inn with a wooden sign that shows a bed and a mug, lit windows at night
+b20|el compañero|two hikers with backpacks walk side by side, one puts his hand on the other's shoulder
+b20|la oreja|one single human ear
+b20|la espalda|a man seen from behind in a white undershirt, a yellow arrow points at his back
+b20|curar|a nurse puts a plaster on the boy's knee, he smiles again, a small green cross beside her
+b20|la herida|a scraped knee with a small red wound, a plaster beside it
+b20|fuerte|a small strong ant carries a huge stone above its head
+b20|débil|the boy tries in vain to lift a small dumb-bell from the ground, thin arms, trembling
+b20|respirar|the girl breathes in deeply with closed eyes, blue air curls go into her nose
+b20|tener hambre|the boy holds his empty stomach with both hands and stares at a plate of food in a thought bubble, tongue out
+b21|tener sed|the girl with dry lips and hanging tongue stands in the hot sun and thinks of a glass of water in a thought bubble
+b21|el pescado|a cooked fish on a plate with lemon slices and herbs
+b21|la carne|a big raw steak and a chicken leg on a wooden board
+b21|la sopa|a bowl of hot vegetable soup with a spoon and curls of steam
+b21|el vino|a bottle of red wine and a full wine glass with grapes beside it
+b21|el banquete|a very long festive table full of roast meat, fruit, candles and golden cups
+b21|probar|the cook tastes the soup from a wooden spoon with a thoughtful face
+b21|cocinar|the mother stirs in a big pot on the stove, vegetables on the board beside her
+b21|delicioso|the boy licks his lips with closed eyes before a slice of chocolate cake, thumb and finger form a ring
+b21|amargo|the girl bites into a green lemon-like fruit and screws up her whole face, tongue out
+b21|dulce|the boy with sticky cheeks bites into candy floss, lollipops and sugar cubes beside him
+b21|compartir|the boy breaks a big cookie in two and gives one half to the girl
+b22|la bendición|an old pastor lays his hand on the kneeling boy's head, a golden light from above
+b22|dar gracias|a family sits at the table with folded hands and bowed heads before the meal
+b22|pagar|the man gives banknotes to a cashier at a till
+b22|gastar|the girl walks out of a shop with six full shopping bags, her purse is empty, coins fly away with little wings
+b22|ahorrar|a hand drops a golden coin into a pink piggy bank
+b22|la oferta|a red price tag with a big percent sign on a pair of shoes, a second tag crossed out
+b22|probarse|the boy tries on a jacket that is far too big in front of a tall mirror
+b22|la talla|three identical T-shirts in a row: small, medium, large, a measuring tape below them
+b22|la túnica|one long simple white tunic of old times with a rope belt, on a wooden stand
+b22|el manto|one long red cloak with a golden clasp, on a wooden stand
+b22|prometer,la promesa|two little fingers hook into each other, a small red heart above them
+b22|planear|the girl sits before a big map with pins and strings and draws the way with a pencil
+b23|decidir|the girl stands between a red door and a blue door and puts her hand on the blue door's handle
+b23|la alegría|the boy jumps high with joy, arms and legs spread, laughing, confetti around him
+b23|la tristeza|the boy sits alone on a step, chin in his hands, tears on his cheeks, a small grey rain cloud above him
+b23|el enojo|a red furious face of a man with steam puffs from both ears and bared teeth
+b23|la paciencia|the girl sits quietly beside a small flower pot and waits for the sprout, a clock and a snail beside her
+b23|la bondad|the boy gives his own coat to a shivering poor man
+b23|valiente|a small knight with a shield stands fearlessly before a huge dragon
+b23|cobarde|a knight hides trembling behind a rock because of a tiny mouse
+b23|sabio|a wise old man with a very long white beard, a book and an owl on his shoulder
+b23|necio|a man saws off the very branch he is sitting on, grinning
+b23|quieres|a hand holds out a plate with a cookie to the girl, she looks at it with big longing eyes, a yellow question mark above the cookie
+b23|solo|one boy sits all alone on a long empty bench under a big grey sky

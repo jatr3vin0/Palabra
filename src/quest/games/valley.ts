@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [shelter beacons and rescue routes]
+import { POSES } from "../hero";
 import { across, more, stage } from "../stage";
 import { chosen, navigate } from "./listening";
 import { controls } from "./padStart";
@@ -623,7 +624,7 @@ export function patrol(c: GameCtx, radio = false) {
           line(g, 13, h - 11, 0, h, "#fff6a1", 8);
         }
         g.scale(0.73, 0.73);
-        runner(g, 0, 23, time, p.status === "ground" ? "#ffee63" : "#ff975a");
+        runner(g, 0, 23, 0, p.status === "ground" ? "#ffee63" : "#ff975a", { friend: true, pose: p.status === "ground" ? undefined : POSES.fall });
         g.restore();
         if (p.status === "fall") ring(g, X, p.y, 38, "#ffea66");
       }
@@ -662,7 +663,7 @@ export function patrol(c: GameCtx, radio = false) {
       g.save();
       g.translate(360, y + 65);
       g.scale(0.65, 0.65);
-      runner(g, 0, 0, time, "#ffe977");
+      runner(g, 0, 0, 0, "#ffe977", { friend: true });
       g.restore();
       if (routeIndex >= 0) line(g, 360, y, sx(hubs[routeIndex]), land(hubs[routeIndex]) - 55, "#75ffe982", 9);
     }

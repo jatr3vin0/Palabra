@@ -83,6 +83,8 @@ const RUN = [0, 2, 3, 6, 5, 7], BACK = [0, 6, 3, 1], FRONT = [0, 1, 3, 4, 5, 6];
 export const POSES = { idle: { view: "side", f: 8 }, crouch: { view: "side", f: 9 }, rise: { view: "side", f: 10 }, top: { view: "side", f: 11 }, fall: { view: "side", f: 12 }, land: { view: "side", f: 13 }, slide: { view: "side", f: 14 }, win: { view: "side", f: 15 }, wave: { view: "side", f: 15, wave: 0 },
   dig: { view: "act", f: 0 }, lift: { view: "act", f: 1 }, carry: { view: "act", f: 2 }, throw: { view: "act", f: 5 }, push: { view: "act", f: 6 }, pull: { view: "act", f: 7 }, climbA: { view: "act", f: 8 }, climbB: { view: "act", f: 9 }, cheer: { view: "act", f: 10 }, point: { view: "act", f: 12 }, hurt: { view: "act", f: 13 }, sit: { view: "act", f: 14 }, kneel: { view: "act", f: 15 } } as const satisfies Record<string, HeroPose>;
 export const running = (t: number, view: HeroView = "side"): HeroPose => { const r = view === "rear" ? BACK : view === "front" ? FRONT : RUN; return { view, f: r[((Math.floor(t * r.length * 1.65) % r.length) + r.length) % r.length] }; };
+/** Up and down a ladder or a wall: hand over hand as his height changes. */
+export const climbing = (y: number): HeroPose => (Math.floor(Math.abs(y) / 26) % 2 ? POSES.climbA : POSES.climbB);
 export const flying = (vy: number): HeroPose => (vy < -160 ? POSES.rise : vy < 130 ? POSES.top : POSES.fall);
 
 // ---------------------------------------------------------------- the painter

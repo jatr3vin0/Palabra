@@ -1,3 +1,4 @@
+import { climbing } from "../hero";
 import { first, stage } from "../stage";
 import { effect } from "./coach";
 import { navigate, reading, chosen } from "./listening";
@@ -401,7 +402,7 @@ export const barriles: GameDef = mission({
             color: clock < 15 ? "#ff8052" : "#ffd972",
           });
         }
-        runner(g, 623, 355, ctx.t, "#65fff0");
+        runner(g, 623, 355, 0, "#65fff0", { friend: true });
         if (!saved && ctx.progress < ctx.goal)
           for (let i = 0; i < 5; i++) line(g, 568 + i * 26, 265, 568 + i * 26, 360, "#405169", 7);
         else ring(g, 623, 302, 54 + Math.sin(ctx.t * 7) * 7, "#78ffdb");
@@ -497,7 +498,7 @@ export const barriles: GameDef = mission({
           line(g, P.x, P.y - 64, hook.x, anchor, "#82ffef", 5);
           ring(g, hook.x, anchor, 17, "#73ffee");
         }
-        runner(g, P.x, P.y, ctx.t, 0.01 < P.inv ? "#58ffff" : "#ee9748");
+        runner(g, P.x, P.y, ctx.t, "#ee9748", { at: P.x + P.y, vy: P.vy, face: P.face, pose: P.climbing ? climbing(P.y) : undefined });
         if (hammer > 0) {
           line(g, P.x, P.y - 48, P.x + 45, P.y - 105, "#ffde79", 11);
           slab(g, P.x + 13, P.y - 124, 67, 31, "#88eeff", 7);
@@ -1068,7 +1069,7 @@ export const tuberias: GameDef = mission({
         if (!jet) {
           slab(g, 279, 282, 162, 82, charges ? "#f57e33" : "#385068", 20);
           txt(g, "✦ ×" + charges, 360, 323, { size: 37, color: "#fff", stroke: "#5d2e18", sw: 5 });
-          runner(g, 536, 372, ctx.t, companion ? "#62fce4" : "#a9afbe");
+          runner(g, 536, 372, 0, "#62fce4", { friend: true });
           txt(g, companion ? "✓" : "+", 600, 327, { size: 37, color: "#fff" });
         }
         if (bonusTime > 0) {
@@ -1079,11 +1080,11 @@ export const tuberias: GameDef = mission({
             sw: 6,
           });
           for (let j = 0; j < 8; j++) if (!(coins & (1 << j))) oval(g, 65 + j * 84, GROUND - 50, 17, 24, "#ffce32");
-          runner(g, P.x, GROUND, ctx.t);
+          runner(g, P.x, GROUND, ctx.t, "#18bbb6", { at: P.x, face: P.face });
           return;
         }
 
-        if (companion) runner(g, partner, GROUND, ctx.t, "#61ffcc");
+        if (companion) runner(g, partner, GROUND, ctx.t, "#61ffcc", { friend: true, at: partner });
 
         if (nextFire < 1.5) txt(g, "🔥", 668, 720, { size: 44, color: "#fff", stroke: "#f42", sw: 5 });
         if (flame > 0) oval(g, flame, GROUND - 28, 29, 18, "#ff6024");
@@ -1163,7 +1164,7 @@ export const tuberias: GameDef = mission({
           }
         }
         if (P.inv > 0) ring(g, P.x, P.y - 42, 51, "#6bffde");
-        runner(g, P.x, P.y, ctx.t);
+        runner(g, P.x, P.y, ctx.t, "#18bbb6", { at: P.x, vy: P.vy, face: P.face });
       },
       down(p) {
         if (jet) {
@@ -1689,7 +1690,7 @@ export const comando: GameDef = mission({
         g.translate(0, -camera);
         if (!boss && rb.some((e) => !e.dead)) {
           slab(g, cellX - 68, cellY - 66, 136, 143, "#16213988", 14);
-          runner(g, cellX, cellY + 58, ctx.t, "#7dffca");
+          runner(g, cellX, cellY + 58, 0, "#7dffca", { friend: true });
           for (let i = -2; i <= 2; i++) line(g, cellX + i * 26, cellY - 64, cellX + i * 26, cellY + 68, "#162139", 7);
           ring(g, cellX, cellY + 12, 20, "#ffc655");
           slab(g, cellX - 18, cellY + 8, 36, 30, "#ffc655", 6);
@@ -1790,11 +1791,11 @@ export const comando: GameDef = mission({
           const t = Math.min(1, (3.6 - cover) * 1.45);
           const x = cellX + (Math.max(33, P.x - 85) - cellX) * t;
           const y = cellY + 58 + (GROUND - cellY - 58) * t * t;
-          runner(g, x, y, ctx.t, "#7dffca");
+          runner(g, x, y, ctx.t, "#7dffcb", { friend: true });
           if (tracer > 0) line(g, x, y - 51, impactX, 877, "#8cffff", 9);
         }
         if (burst > 0) ring(g, P.x, P.y - 55, 650 * (0.61 - burst), "#fff584");
-        runner(g, P.x, P.y, ctx.t, "#e69845");
+        runner(g, P.x, P.y, ctx.t, "#e69845", { at: P.x, vy: P.vy });
         if (P.inv > 0) ring(g, P.x, P.y - 44, 58, "#8ffcff");
         g.restore();
         void aim;
