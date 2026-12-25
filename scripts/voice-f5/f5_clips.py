@@ -32,6 +32,7 @@ ap.add_argument("--tries", type=int, default=3, help="F5 takes per line before i
 ap.add_argument("--lone-min", type=float, default=1.0, help="lone words: smallest likelihood margin over the closest-sounding neighbour that counts as verified")
 ap.add_argument("--audit", action="store_true", help="re-listen to clips already installed (score<0.97, names, shouted words) with the strict per-word check; failures are written to audit.jsonl")
 ap.add_argument("--only", default="", help="JSON list of texts to (re)do, for testing")
+ap.add_argument("--no-sounds", action="store_true", help="skip the phoneme check (English j, lisped c/z); only for testing")
 a = ap.parse_args()
 import torch
 if a.threads: torch.set_num_threads(a.threads)
@@ -73,11 +74,13 @@ def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A
     t = re.sub(r"(?<=\d)-(?=\d)", " ", t).replace("·", ".")
     t = re.sub(r"\b[A-ZÁÉÍÓÚÑÜ]{2,}\b", lambda m: m.group(0).lower(), t)
     return re.sub(r"\d+", es_num, t)
-PRON = {"entereza": "en te re za", "Apollyon": "Apolión", "José": "Xosé", "hockey": "jóquey", "champú": "cham pú", "Iré": "I ré", "oeste": "o és te", "mánopo": "mano", "gemas": "jemas", "Gemas": "Jemas", "Gira": "Jira", "Rugido": "Rujido"}
+PRON = {"entereza": "en te re za", "Apollyon": "Apolión", "hockey": "jóquey", "champú": "cham pú", "Iré": "I ré", "oeste": "o és te", "mánopo": "mano", "Rugido": "Rujido"}
 LONE_VARIANTS = {"ficha": ["ficha", "fi cha", "fichá", "ficha."], "harina": ["hariina", "ha rí na", "a ri na", "hariná", "harina"]}  # spellings tried in turn for lone words Whisper keeps mistaking for a neighbour  # spelling hints for F5 only (what Whisper must hear stays the original text)
 def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled with "y" (Latin-American yeísmo; F5 otherwise says "dy")
     t = speak(t)
     for k, v in PRON.items(): t = re.sub(r"\b" + k + r"\b", v, t)
+    t = re.sub(r"\b(?:J|G(?=[eiéí]))\w*", lambda m: m.group(0).lower(), t)   # A CAPITAL J or G makes F5 read the word as English ("Gira" -> "djira", "Justicia" -> "djusticia"; owner, 24 Dec). In lower case it is always right
+    t = re.sub(r"c(?=[eiéí])|z", "s", t); t = re.sub(r"C(?=[eiéí])|Z", "S", t)   # Latin America: "cielo", "corazón" with an s; F5 otherwise lisps now and then like in Spain
     t = re.sub(r"\b([Qq])u([eéiíEÉ])", lambda m: ("K" if m.group(1) == "Q" else "k") + m.group(2), t)   # F5 says "Qué" as "cu-é": spell it "ké" (voice input only)
     t = re.sub(r"(^|[.!?¡¿…:]\s*)Ll", r"\1Y", t)   # a line that begins with "Ll" came out as "L" ("Leva" for "Lleva", 45 of 57 failures of the 2,067 batch): spelled "Y" for the voice only
     return re.sub(r"ll", "y", t) if len(t.split()) == 1 else t
@@ -110,7 +113,16 @@ def missing_words(heard, text):
         if max([difflib.SequenceMatcher(None, w, x).ratio() for x in hw] or [0]) < 0.8: out.append(w)
     return out
 _NUMW = {fold(x) for x in ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento doscientos trescientos cuatrocientos quinientos mil veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve").split()}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sounds import Ear, faults
+ear = None if a.no_sounds else Ear(a.device)
 def check(mp3, text):
+    sc, heard = check_words(mp3, text)
+    if ear and sc >= 0.5:   # the right words can still have a wrong sound: Whisper writes "gira" for "djira"
+        bad = faults(speak(text), ear.hear(mp3))
+        if bad: return min(sc, 0.5), heard + "  [sounds: " + ", ".join(f"{w} {l}={h}" for l, w, h in bad) + "]"
+    return sc, heard
+def check_words(mp3, text):
     sc, heard = _check(mp3, text)
     if len(text.split()) >= 3 and sc >= 0.5 and not re.match(r"^(\w+): .*….* ¡\1!$", text):
         miss = missing_words(heard, text)
@@ -153,6 +165,8 @@ def lone_word(text, dest, alex_s, neighbours):
         if 0.25 <= d <= 2.6:
             sc = word_scores(dest + ".try.mp3", cands); other = max(v for k, v in sc.items() if k != text); margin = sc[text] - other
             heard = max(sc, key=sc.get)
+            bad = faults(text, ear.hear(dest + ".try.mp3")) if ear else []
+            if bad: margin = min(margin, 0.4); heard += " [sounds: " + ", ".join(f"{l}={h}" for l, _, h in bad) + "]"
             if margin > best[0]: best = (margin, f"{heard} ({margin:+.1f})"); os.replace(dest + ".try.mp3", dest)
             else: os.remove(dest + ".try.mp3")
             if best[0] >= 1.5: break

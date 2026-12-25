@@ -58,6 +58,21 @@ export function tell(es: string, how: Say = "word", done?: () => void): void {
   if (!talking) next();
 }
 
+/** Long lines are written like the subtitles of a film: the sentence the voice is on, never the whole paragraph. */
+export function subtitle(line: string): string {
+  if (line.length <= 36) return line;
+  const parts = (line.match(/[^.!?]+[.!?]+/g) ?? [line]).map((x) => x.trim()).reduce<string[]>((o, x) => (o.length && o[o.length - 1].length + x.length < 36 ? [...o.slice(0, -1), `${o[o.length - 1]} ${x}`] : [...o, x]), []);
+  const plain = (x: string) => x.toLowerCase().replace(/[^\p{L}\d]/gu, "");
+  if (parts.length < 2) return line;
+  if (!talking) return heardLast === plain(line) ? parts[parts.length - 1] : parts[0];
+  if (plain(talking.es) !== plain(line)) return parts[0];
+  heardLast = plain(line);
+  let at = ((Date.now() - since) / 1000) * 14.5; // the narrator says about 14 to 15 letters a second
+  for (const p of parts) { if (at < p.length) return p; at -= p.length; }
+  return parts[parts.length - 1];
+}
+let heardLast = "";
+
 export type Link = { pics: Record<string, string>; config: PathConfig; result(r: PathResult): Result; practiced: Map<string, Practiced> };
 export function linkPath(k: number, words: string[], leave: () => void): Link {
   const own = words.map((es) => BY_ES.get(es)).filter((w): w is Word => !!w);
@@ -75,21 +90,29 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
     onAnswer(w.id, ok, { game, meet, assisted });
     note(w, ok);
   };
-  /** One portal: a word chosen by the engine and two other pictures. */
-  const gate = (): PortalGate | null => {
+  /** One gate: a word (the one given, or the one the engine chooses) and two other pictures. */
+  const gate = (own?: Word): PortalGate | null => {
     const open = new Set(pool().map((w) => w.id));
     // every pictured word unlocked so far, plus any word already met on a road. The path's own words only when they were missed.
     const from = ALL_WORDS.filter((w) => { if (!w.emoji) return false; const c = rec(w.id); return (open.has(w.id) || !isNew(c)) && (!ownIds.has(w.id) || c.wrong > c.right) && hasClip(w.es); });
     // a word missed at an earlier portal of this run comes back first, but never at the very next one (a short gap is what makes it stick)
-    const back = from.find((w) => missed.has(w.id) && w.id !== asked[asked.length - 1]);
+    const back = own ?? from.find((w) => missed.has(w.id) && w.id !== asked[asked.length - 1]);
     const ws = back ? [back] : [];
-    for (const w of pickWords(6, from, back ? [...asked, back.id] : asked)) if (ws.length < 3 && !ws.some((o) => clash(o, w))) ws.push(w);
+    for (const w of pickWords(6, from, back ? [...asked, back.id] : asked)) if (w.id !== back?.id) if (ws.length < 3 && !ws.some((o) => clash(o, w))) ws.push(w);
     if (ws.length < 3) return null;
     const target = ws[0], stage = stageOf(target.id);
     asked.push(target.id);
     const options = ws.map((w) => ({ w, r: Math.random() })).sort((a, b) => a.r - b.r)
       .map(({ w }) => ({ right: w === target, ready: () => picReady(w.emoji), paint: (c: CanvasRenderingContext2D, x: number, y: number, size: number) => emoji(c, w.emoji, x, y, size, false) }));
-    return { es: target.es, fresh: stage === 0, written: stage >= 2, options, answer: (ok) => { if (ok) missed.delete(target.id); else missed.add(target.id); answered(target, ok, stage === 0); } };
+    // a word of this road was shown a moment ago: it is asked, not shown again, and it is a real answer
+    const fresh = !own && stage === 0;
+    return { es: target.es, fresh, written: stage >= 2, options, answer: (ok) => { if (ok) missed.delete(target.id); else missed.add(target.id); answered(target, ok, fresh); } };
+  };
+ /** A whole portal: first two words the road has just shown (the least known first), then one the engine wants back. */
+  const gates = (met: string[]): PortalGate[] => {
+    const just = met.map((es) => BY_ES.get(es)).filter((w): w is Word => !!w && !!w.emoji && hasClip(w.es) && !asked.includes(w.id))
+      .map((w) => ({ w, k: rec(w.id).box + Math.random() * 0.9 })).sort((a, b) => a.k - b.k).slice(0, 2).map((x) => gate(x.w));
+    return [...just, gate()].filter((g): g is PortalGate => !!g);
   };
   const p = perks(), s = S(), look: HeroLook = { who: s.gender ?? "boy", skin: SKINS[s.skin] ?? SKINS[1], stage: s.stage, gear: (s.gear ?? {}) as Record<string, number> };
   warmHero(look);
@@ -106,7 +129,7 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
         answered(w, outcome, false, assisted);
       },
       knows: (es) => { const w = BY_ES.get(es); return !!w && rec(w.id).box >= 2; },
-      gate,
+      gates,
       leave,
       firstGate: () => { if (s.gates) return false; s.gates = 1; commit(); return true; },
       speak: tell,

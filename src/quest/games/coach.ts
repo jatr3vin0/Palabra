@@ -304,7 +304,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       setPrompt.call(
         c,
         current.mode === "p2w"
-          ? { say: w.es, emoji: w.emoji, sub: w.en }
+          ? { say: w.es, emoji: w.emoji } // the picture is the meaning: no English beside it
           : { say: w.es, es: w.es, emoji: original?.emoji, en: original?.en },
       );
       protectedFor = 0;

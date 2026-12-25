@@ -562,7 +562,7 @@ export function QuestApp(): ReactNode {
                     <div className="min-w-0 flex-1 leading-tight">
                       {prompt.es && <div className="truncate text-[38px] font-extrabold text-slate-800" style={eng.current?.scene?.replay ? { fontSize: Math.min(38, 540 / prompt.es.length) } : undefined}>{prompt.es}</div>}
                       {prompt.sub && <div className="truncate text-[34px] font-extrabold text-orange-700">{prompt.sub}</div>}
-                      {!prompt.es && !prompt.sub && <div className="text-[26px] font-bold text-slate-500">{SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? T.shootWord : T.tapWord}</div>}
+                      {!prompt.es && !prompt.sub && !prompt.emoji && <div role="img" aria-label={SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? T.shootWord : T.tapWord} className="text-[40px] leading-none">👂&nbsp;<span className="text-slate-400">▸</span>&nbsp;{SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? "🎯" : "👆"}</div>}
                       <Gloss en={prompt.en} />
                     </div>
                     <button aria-label="Pista" disabled={!hud || hud.hints <= 0} className="h-[60px] shrink-0 rounded-2xl bg-amber-300 px-3 text-[26px] font-extrabold text-amber-900 shadow-[0_4px_0_#b7791f] active:translate-y-[2px] disabled:opacity-35" onClick={() => (eng.current?.session as Session | null)?.useHint()}>💡{hud ? hud.hints : 0}</button>

@@ -1,11 +1,26 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Dir, Engine, Result, Scene } from "../engine";
 import { STATIONS } from "../stations";
 import { Pic } from "../PicView";
 import { Guards } from "../Guards";
 import { notifyUserGesture, stopSpeaking } from "~/lib/voice";
-import { hush, linkPath, loadPaths, type Link } from "./link";
+import { hush, linkPath, loadPaths, subtitle, type Link } from "./link";
 import type { PathRun, PathState } from "./road.gen.mjs";
+
+/** One line, as large as its box allows: it is measured, so no word is ever cut off or pushed out of the bar. */
+function OneLine({ children, max, className = "" }: { children: string; max: number; className?: string }) {
+  const box = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const fit = () => { el.style.fontSize = `${max}px`; const over = el.scrollWidth / Math.max(1, el.clientWidth); if (over > 1) el.style.fontSize = `${Math.floor((max / over) * 10 - 1) / 10}px`; };
+    fit();
+    const watch = new ResizeObserver(fit); // the key and the hint light come and go beside it
+    if (el.parentElement) watch.observe(el.parentElement);
+    return () => watch.disconnect();
+  }, [children, max]);
+  return <span ref={box} data-oneline className={`block overflow-hidden whitespace-nowrap ${className}`}>{children}</span>;
+}
 
 /** Keyboard, gamepad and on-screen buttons already meet in the engine: this empty scene hands them to the path every frame. */
 class PadScene implements Scene {
@@ -83,9 +98,9 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
       eng.current.setScene(new PadScene(eng.current, g));
       g.start();
       if (document.hidden) { g.pause(); setPaused(true); }
-      const poll = () => setSt((o) => { const { heroX: x, heroY: y, heroK: k, ...rest } = g.state(), n = rest as PathState;
+      const poll = () => setSt((o) => { const { heroX: x, heroY: y, heroK: k, heroH: h, ...rest } = g.state(), n = { ...rest, line: subtitle(rest.line) } as PathState;
         const c = chipBox.current?.getBoundingClientRect(), v = chipBox.current?.closest("[data-path]")?.getBoundingClientRect();
-        if (c && v) chipBox.current!.style.opacity = x + 34 * k > c.left - v.left && x - 34 * k < c.right - v.left && y > c.top - v.top && y - 112 * k < c.bottom - v.top ? ".3" : ""; // the hero is never lost behind the words
+        if (c && v) chipBox.current!.style.opacity = c.bottom - v.top > 80 && x + 34 * k > c.left - v.left && x - 34 * k < c.right - v.left && y > c.top - v.top && y - h < c.bottom - v.top ? ".3" : ""; // the camera keeps the hero below the words (safeTop in the roads' art.ts); if a scene cannot, the words step back
         return o && (Object.keys(n) as (keyof PathState)[]).every((x) => o[x] === n[x]) ? o : n; });
       poll();
       timer = window.setInterval(poll, 100);
@@ -136,10 +151,24 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   const word = st?.word ?? "", line = st?.line ?? "", chip = playing && (word || line);
   const small = `pointer-events-auto flex h-[46px] min-w-[46px] shrink-0 items-center justify-center rounded-2xl px-2 text-[22px] font-black leading-none active:scale-95 ${glass}`;
   const again = () => { notifyUserGesture(); run.current?.again(); };
+  /** What to do now: always spoken; a tap says it again. Sideways it lives in the free middle of the top row, upright just under it, so the road itself stays free. */
+  const wd = wide ? 21 : 27, lines = wide ? 14 : 17;
+  const words = chip && (
+    <button ref={chipBox} aria-label="Escuchar otra vez" onClick={again} data-coach={`${word}|${line}`}
+      className={`pointer-events-auto flex items-center text-left transition-opacity duration-150 active:scale-[.98] ${glass} ${wide ? "h-[46px] min-w-0 flex-1 gap-2 rounded-2xl px-2" : "absolute left-2 right-2 top-[78px] min-h-[58px] gap-2.5 rounded-[22px] px-3 py-1.5"}`}>
+      <span className={`flex shrink-0 items-center justify-center rounded-full bg-cyan-400/90 text-[#07204a] ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[42px] w-[42px] text-[20px]"}`}>🔊</span>
+      {word && st.known && pics.current[word] && <span key={word} className={`shrink-0 leading-none ${st.fresh ? "pal-teach" : ""}`}><Pic e={pics.current[word]} px={wide ? 36 : 44} /></span>}
+      <span className="min-w-0 flex-1 leading-[1.08]">
+        {word && <OneLine className="font-black" max={wd}>{word}</OneLine>}
+        {line && (wide ? <OneLine className={`font-bold ${word ? "text-cyan-100" : ""}`} max={word ? lines : 18}>{line}</OneLine>
+          : <span className={`block font-bold ${word ? "text-cyan-100" : ""}`} style={{ fontSize: word ? Math.min(lines, 640 / line.length + 2) : 20 }}>{line}</span>)}
+      </span>
+    </button>
+  );
 
   return (
     <div ref={root} data-path={k + 1} className="pointer-events-auto absolute inset-0 overflow-hidden bg-[#070a2c]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
-      <style>{`.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0,inset 0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 5px #fff8,0 0 34px 6px #ffe27aaa,inset 0 0 22px #fff7;filter:brightness(1.35)}}@media (prefers-reduced-motion:reduce){.pal-lit{animation:none;box-shadow:0 0 0 4px #fff}}`}</style>
+      <style>{`.pal-teach{position:relative;z-index:5;transform-origin:100% 0;animation:pal-teach 2.2s cubic-bezier(.3,1.5,.5,1) both}@keyframes pal-teach{0%{transform:scale(.2) rotate(-14deg);opacity:0}14%{transform:scale(${wide ? 2.5 : 2.7}) rotate(4deg);opacity:1}22%,66%{transform:scale(${wide ? 2.3 : 2.5});filter:drop-shadow(0 0 14px #ffe27a) drop-shadow(0 3px 4px #0008)}100%{transform:none;filter:none}}.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0,inset 0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 5px #fff8,0 0 34px 6px #ffe27aaa,inset 0 0 22px #fff7;filter:brightness(1.35)}}@media (prefers-reduced-motion:reduce){.pal-teach{animation:none}.pal-lit{animation:none;box-shadow:0 0 0 4px #fff}}`}</style>
       <canvas ref={cv} className="absolute inset-0 block h-full w-full" style={{ touchAction: "none" }} />
 
       {/* the stretch as a line of light: from one stop to the next, a diamond for every portal */}
@@ -151,28 +180,20 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
         </div>
         <span className="text-[15px] leading-none">{to.icon}</span>
       </div>
-      <div className="pointer-events-none absolute left-2 right-2 top-[26px] flex items-center gap-2">
+      <div className="pointer-events-none absolute left-2 right-2 top-[26px] flex items-center" data-toprow style={{ gap: wide ? 8 : 5, zoom: wide ? 1 : Math.min(1, size.w / 393) }}>
         <button aria-label="Salir" className={small} onClick={onExit}>✕</button>
-        <div data-lives={st?.lives} className={`flex h-[46px] shrink-0 items-center gap-[1px] rounded-2xl px-2 text-[20px] ${glass}`}>{st && (Math.max(st.maxLives, st.lives) <= 3 ? Array.from({ length: Math.max(st.maxLives, st.lives) }).map((_, i) => <span key={i} className={i < st.lives ? "" : "opacity-30 grayscale"}>❤️</span>) : <span className="font-black">❤️ {st.lives}</span>)}</div>
-        {st && <Guards shield={st.shield} revive={st.revive} className={`h-[46px] text-[20px] rounded-2xl px-1.5 ${glass}`} />}
-        <div className="flex-1" />
-        {playing && st.secret && <button aria-label={st.inside ? "Regresar" : "Sala secreta"} className={`${small} ${st.inside ? "" : "pal-lit"} !border-amber-200 text-[24px]`} onClick={() => { notifyUserGesture(); run.current?.secret(); }}>{st.inside ? "↩" : "🗝️"}</button>}
-        {playing && st.hints > 0 && <button aria-label="Pista" className={`${small} gap-1`} onClick={() => { notifyUserGesture(); run.current?.hint(); }}>💡{st.hints}</button>}
-        <div className={`flex h-[46px] shrink-0 items-center gap-1.5 rounded-2xl px-3 text-[21px] font-extrabold tabular-nums !text-amber-200 ${glass}`}><Coin px={20} />{st?.coins ?? 0}</div>
+        {/* everything that keeps him alive in one box: hearts, shield, helmet */}
+        <div data-lives={st?.lives} className={`flex h-[46px] shrink-0 items-center gap-1.5 rounded-2xl px-2 text-[20px] ${glass}`}>
+          {st && <span className="flex items-center gap-[1px]">{Math.max(st.maxLives, st.lives) <= 3 ? Array.from({ length: Math.max(st.maxLives, st.lives) }).map((_, i) => <span key={i} className={i < st.lives ? "" : "opacity-30 grayscale"}>❤️</span>) : <span className="whitespace-nowrap font-black">❤️ {st.lives}</span>}</span>}
+          {st && <Guards shield={st.shield} revive={st.revive} className={wide || !(st.shield && st.revive) ? "" : "grid grid-cols-[auto_auto] !gap-x-[3px] !gap-y-0 text-[15px] leading-none"} />}
+        </div>
+        {wide && chip ? words : <div className="flex-1" />}
+        {playing && st.secret && <button aria-label={st.inside ? "Regresar" : "Sala secreta"} className={`${small} ${st.inside ? "" : "pal-lit"} !border-amber-200 !px-1 text-[24px]`} onClick={() => { notifyUserGesture(); run.current?.secret(); }}>{st.inside ? "↩" : "🗝️"}</button>}
+        {playing && st.hints > 0 && <button aria-label="Pista" className={`relative ${small}`} onClick={() => { notifyUserGesture(); run.current?.hint(); }}>💡<span className="absolute bottom-[2px] right-[5px] text-[15px] tabular-nums [text-shadow:0_1px_3px_#000,0_0_3px_#000]">{st.hints}</span></button>}
+        <div className={`flex h-[46px] shrink-0 items-center gap-1 rounded-2xl px-2 font-extrabold tabular-nums !text-amber-200 ${glass}`} style={{ fontSize: (st?.coins ?? 0) > 999 ? 17 : 20 }}><Coin px={20} />{st?.coins ?? 0}</div>
       </div>
 
-      {/* what to do now: always spoken; a tap says it again */}
-      {chip && (
-        <button ref={chipBox} aria-label="Escuchar otra vez" onClick={again} data-coach={`${word}|${line}`}
-          className={`pointer-events-auto absolute flex items-center gap-2.5 rounded-[22px] px-3 py-1.5 text-left transition-opacity duration-150 active:scale-[.98] ${glass}`} style={wide ? { top: 78, left: 8, maxWidth: size.w * 0.44 } : { top: 80, left: 8, right: 8 }}>
-          <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-cyan-400/90 text-[20px] text-[#07204a]">🔊</span>
-          {word && st.known && pics.current[word] && <span className="shrink-0 text-[34px] leading-none"><Pic e={pics.current[word]} px={42} /></span>}
-          <span className="min-w-0 flex-1 leading-[1.12]">
-            {word && <span className="block font-black" style={{ fontSize: Math.min(27, 300 / word.length) }}>{word}</span>}
-            {line && <span className={`block font-bold ${word ? "text-[17px] text-cyan-100" : "text-[20px]"}`}>{line}</span>}
-          </span>
-        </button>
-      )}
+      {!wide && words}
 
       {pads && (
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex items-end justify-between transition-opacity duration-200" style={{ opacity: st.busy ? 0.55 : 1, padding: wide ? "0 14px 12px" : "0 8px 14px" }}>

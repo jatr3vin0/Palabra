@@ -28,14 +28,15 @@ export function Guards({ shield, revive, className = "" }: { shield: number; rev
   return (
     <>
       {(shield > 0 || revive > 0) && (
-        <div data-guards={`${shield}/${revive}`} className={`flex shrink-0 items-center gap-1 whitespace-nowrap font-extrabold tabular-nums ${className}`}>
+        <div data-guards={`${shield}/${revive}`} className={`${/\bgrid\b/.test(className) ? "" : "flex"} shrink-0 items-center gap-1 whitespace-nowrap font-extrabold tabular-nums ${className}`}>
           {shield > 0 && <><img alt="" src={src("shield")} style={{ width: "1.27em", height: "1.27em", objectFit: "contain" }} />{shield}</>}
           {revive > 0 && <><img alt="" src={src("helmet")} style={{ width: "1.27em", height: "1.27em", objectFit: "contain" }} />{revive}</>}
         </div>
       )}
       {save && createPortal(
-        <div key={save.n} data-save={save.piece} className={`pal-save ${save.piece === "helmet" ? "pal-save-gold" : ""} pointer-events-none fixed inset-0 z-[90] grid place-items-center`}>
-          <img alt="" src={src(save.piece)} style={{ width: 170, height: 170, objectFit: "contain", marginBottom: "14%" }} />
+        <div key={save.n} data-save={save.piece} className={`pal-save ${save.piece === "helmet" ? "pal-save-gold" : ""} pointer-events-none fixed inset-0 z-[90] grid place-items-center landscape:place-items-start landscape:justify-items-end`}>
+          {/* sideways it leaps out in the free corner above the buttons: never over the word, never over the hero */}
+          <img alt="" src={src(save.piece)} className="mb-[14%] h-[170px] w-[170px] object-contain landscape:mb-0 landscape:mr-[70px] landscape:mt-[78px] landscape:h-[130px] landscape:w-[130px]" />
         </div>, document.body, // over the whole screen, whatever box the bar sits in
       )}
     </>

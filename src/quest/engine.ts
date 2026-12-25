@@ -327,8 +327,8 @@ export function sfx(k: string): void {
 }
 
 // ---------------------------------------------------------------- session
-/** Route stops where answers are pictures whenever the word has one (owner: more pictures than words at the beginning). */
-const EARLY_STATIONS = 6;
+/** How often a word that has a picture is answered with pictures once it is known (new words: always). Owner: more pictures than words. */
+const PICTURES = 0.85;
 export class Session implements GameCtx {
   readonly W = DW;
   readonly H = DH;
@@ -418,8 +418,8 @@ export class Session implements GameCtx {
       return ws0.length < n ? pickWords(n, from) : ws0;
     };
     let ws = draw(asked ? pics : src);
-    // A target that still has a picture (stages 0–2) is asked with pictures: give it picture-only company when the pool allows.
-    if (!asked && ws[0]?.emoji && stageOf(ws[0].id) <= 2 && n > 1) {
+    // A target that has a picture is asked with pictures, at every stage and every station (owner, 24 Dec: "more pictures than words"): it gets picture-only company.
+    if (!asked && ws[0]?.emoji && n > 1) {
       const t = ws[0];
       const rest = pickWords(n - 1, pics.filter((w) => !clash(w, t)), [...avoid, t.id]);
       if (rest.length === n - 1) ws = [t, ...rest];
@@ -432,9 +432,7 @@ export class Session implements GameCtx {
     // word; only then plain written Spanish ⇄ English. Words with no honest picture are met as word + meaning.
     let mode: Mode;
     if (o.mode) mode = o.mode;
-    else if (allPic) mode = (S().route ?? 0) < EARLY_STATIONS
-      ? st <= 2 || r01 < 0.8 ? "w2p" : "p2w"                       // the first stations are played with pictures: written answers are rare, English answers never
-      : st <= 1 ? "w2p" : st === 2 ? "p2w" : r01 < 0.35 ? "w2p" : r01 < 0.6 ? "p2w" : r01 < 0.8 ? "w2e" : "e2w";
+    else if (allPic) mode = st <= 2 || r01 < PICTURES ? "w2p" : "p2w"; // now and then picture → written word, so reading grows too; English never: the picture says it
     else mode = st <= 1 ? "w2e" : r01 < 0.5 ? "w2e" : "e2w";
     if (!allPic && (mode === "w2p" || mode === "p2w")) mode = mode === "w2p" ? "w2e" : "e2w";
     this.cur = target;
@@ -448,7 +446,7 @@ export class Session implements GameCtx {
         : mode === "w2e"
           ? { say: target.es, es: target.es, en: st === 0 ? target.en : undefined } // the meaning is shown only at the first, unscored meeting: later it IS the answer
           : mode === "p2w"
-            ? { say: target.es, emoji: target.emoji, en: st >= 2 ? undefined : target.en }
+            ? { say: target.es, emoji: target.emoji }
             : { say: target.es, sub: target.en },
     );
     this.curMode = mode;

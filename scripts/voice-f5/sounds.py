@@ -1,0 +1,82 @@
+"""Does a clip SOUND right? Whisper checks the words, but it writes "gira" even when the voice says "jira" with an English j (owner, 24 Dec).
+Here the sounds themselves are heard (a phoneme model), laid next to the sounds Spanish spelling asks for, and every wrong consonant is named.
+  faults(text, heard) -> [(letter, word, what was heard)]
+Only mistakes a listener notices: an English j for j/ge/gi, a Spaniard's th for c/z/s, an l for ll, a spoken h."""
+import re
+V = "aeiouáéíóúü"
+BAD_X = {"dʒ", "ʒ", "tʃ", "ʃ", "dʑ", "ʑ", "tɕ", "ɕ", "dz", "ʤ", "ʝ", "ɟ", "ts", "z", "dʒː", "tʃː"}
+OK_X = {"x", "h", "χ", "ç", "ɣ", "ʁ", "ɦ", "ħ", "ɡ", "k", "f"}
+def expect(text):
+    """[(sound class, letter, word index)] by Spanish spelling rules"""
+    out = []; words = re.findall(r"[a-záéíóúüñ]+", text.lower())
+    for wi, w in enumerate(words):
+        i = 0
+        while i < len(w):
+            c, n = w[i], w[i + 1] if i + 1 < len(w) else ""
+            if c in "aá": out.append(("a", c, wi))
+            elif c in "eé": out.append(("e", c, wi))
+            elif c in "ií": out.append(("i", c, wi))
+            elif c in "oó": out.append(("o", c, wi))
+            elif c in "uúü": out.append(("u", c, wi))
+            elif c == "c" and n == "h": out.append(("tʃ", "ch", wi)); i += 1
+            elif c == "c" and n and n in "eiéí": out.append(("s", c, wi))
+            elif c == "c": out.append(("k", c, wi))
+            elif c == "q": out.append(("k", "q", wi)); i += 1
+            elif c == "g" and n and n in "eiéí": out.append(("x", "g", wi))
+            elif c == "g" and n == "u" and i + 2 < len(w) and w[i + 2] in "eiéí": out.append(("g", "gu", wi)); i += 1
+            elif c == "g": out.append(("g", c, wi))
+            elif c == "j": out.append(("x", c, wi))
+            elif c == "l" and n == "l": out.append(("y", "ll", wi)); i += 1
+            elif c == "y": out.append(("y" if n and n in V else "i", c, wi))
+            elif c == "h":
+                if n == "i" and i + 2 < len(w) and w[i + 2] in "eé": out.append(("y", "hi", wi)); i += 1
+            elif c == "r": out.append(("r", c, wi)); i += n == "r"
+            elif c == "x": out.append(("k", c, wi)); out.append(("s", c, wi))
+            elif c in "zs": out.append(("s", c, wi))
+            elif c in "bv": out.append(("b", c, wi))
+            elif c == "ñ": out.append(("ɲ", c, wi))
+            elif c == "w": out.append(("u", c, wi))
+            else: out.append((c, c, wi))
+            i += 1
+    return out, words
+SAME = {"a": "aɐɑæʌə", "e": "eɛəɪi", "i": "iɪje", "o": "oɔʊu", "u": "uʊwoɔ", "k": "kɡxqc", "s": "sθzʃ", "x": "xhχçɣʁɦħ", "g": "ɡɣwkgx", "y": "jʝʎɟiʒl", "r": "ɾrɹdɻlʁ", "b": "βbvwp", "ɲ": "ɲnŋj", "d": "dðtɾθ", "t": "tdθ", "l": "lɫʎr", "m": "mnŋ", "n": "nŋmɲ", "p": "pbf", "f": "fpθv", "tʃ": "ʃt"}
+def cost(e, h):
+    if e == "x" and h in BAD_X: return .55
+    if e == "y" and h in ("dʒ", "ʒ", "j", "ʝ", "ʎ", "tʃ", "ʃ"): return 0
+    if e == "tʃ" and h[:2] in ("tʃ", "dʒ", "ʃ", "tɕ"): return 0 if h.startswith("t") else .3
+    if h and h[0] in SAME.get(e, e): return 0 if SAME.get(e, e).index(h[0]) < 2 else .35
+    return 1.2 if (e in "aeiou") == (h[:1] in "aeiouɐɑæʌəɛɪɔʊw") else 1.7
+def faults(text, heard):
+    E, words = expect(text); H = [x for p in heard.split() for x in ([p[0], p[1]] if p in ("aɪ", "eɪ", "oɪ", "aʊ", "eʊ", "oʊ", "ɔɪ") else [p])]
+    n, m = len(E), len(H); D = [[0.0] * (m + 1) for _ in range(n + 1)]; B = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1): D[i][0] = i * .9
+    for j in range(1, m + 1): D[0][j] = j * .9
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            D[i][j], B[i][j] = min((D[i-1][j-1] + cost(E[i-1][0], H[j-1]), 0), (D[i-1][j] + .9, 1), (D[i][j-1] + .9, 2))
+    i, j, got = n, m, {}
+    while i > 0 and j > 0:
+        if B[i][j] == 0: got[i-1] = H[j-1]; i -= 1; j -= 1
+        elif B[i][j] == 1: i -= 1
+        else: j -= 1
+    o = []
+    for k, (s, letter, w) in enumerate(E):
+        h = got.get(k)
+        if h is None: continue
+        if s == "x" and h in BAD_X: o.append(("j", words[w], h))
+        elif s == "s" and h.startswith("θ"): o.append(("s", words[w], h))
+        elif s == "y" and letter == "ll" and h.startswith("l"): o.append(("ll", words[w], h))
+    return o
+
+class Ear:
+    """facebook/wav2vec2-xlsr-53-espeak-cv-ft: writes down the sounds of a clip. About 0.5 s per clip on a CPU."""
+    REPO = "facebook/wav2vec2-xlsr-53-espeak-cv-ft"
+    def __init__(self, device="cpu"):
+        import json, torch; from huggingface_hub import hf_hub_download; from transformers import Wav2Vec2ForCTC
+        self.torch = torch; v = json.load(open(hf_hub_download(self.REPO, "vocab.json"))); self.pad = v["<pad>"]; self.names = {i: p for p, i in v.items()}
+        self.dev = device; self.model = Wav2Vec2ForCTC.from_pretrained(self.REPO).eval().to(device)
+    def hear(self, path):
+        import soundfile as sf, torchaudio.functional as AF
+        x, sr = sf.read(path); x = self.torch.tensor(x.mean(1) if x.ndim > 1 else x, dtype=self.torch.float32); x = AF.resample(x, sr, 16000); x = (x - x.mean()) / (x.std() + 1e-7)
+        with self.torch.no_grad(): q = self.model(x[None].to(self.dev)).logits[0].argmax(-1).tolist()
+        return " ".join(self.names[i] for j, i in enumerate(q) if i != self.pad and (j == 0 or q[j - 1] != i))
