@@ -112,6 +112,22 @@ export interface GameDef {
 }
 
 // ---------------------------------------------------------------- engine
+/**
+ * What is held down. A very quick tap goes down and up between two pictures of a slow phone: it stays held until one picture has seen it, so no press is ever lost.
+ * One place for the 55 games, the 40 roads, the thumb buttons and the keyboard.
+ */
+export class Held<T> extends Set<T> {
+  private unseen = new Set<T>();
+  private lifted = new Set<T>();
+  add(v: T): this { this.unseen?.add(v); this.lifted?.delete(v); return super.add(v); }
+  delete(v: T): boolean { if (!this.unseen.has(v)) return super.delete(v); this.lifted.add(v); return true; }
+  clear(): void { this.unseen.clear(); this.lifted.clear(); super.clear(); }
+  /** Down right now, for the thumb and not only for the picture. */
+  still(v: T): boolean { return this.has(v) && !this.lifted.has(v); }
+  /** The game has looked at it: from now on letting go counts at once. */
+  seen(): void { this.unseen.clear(); for (const v of this.lifted) super.delete(v); this.lifted.clear(); }
+}
+
 export class Engine {
   g: CanvasRenderingContext2D;
   scene: Scene | null = null;
@@ -119,8 +135,8 @@ export class Engine {
   dpr = 1;
   t = 0;
   ptr = { x: DW / 2, y: DH / 2, down: false };
-  keys = new Set<string>();
-  dpadHeld = new Set<Dir>();
+  keys = new Held<string>();
+  dpadHeld = new Held<Dir>();
   swipe = false;
   repeatKeys = false;
   session: Session | null = null;
@@ -183,11 +199,11 @@ export class Engine {
       const d = KEYDIR[e.key];
       if (d) {
         e.preventDefault();
-        if (!this.keys.has(e.key) || this.repeatKeys) this.scene?.dir?.(d);
+        if (!this.keys.still(e.key) || this.repeatKeys) this.scene?.dir?.(d);
         this.keys.add(e.key);
       } else if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
-        if (!this.keys.has(e.key)) this.scene?.act?.();
+        if (!this.keys.still(e.key)) this.scene?.act?.();
         this.keys.add(e.key);
       }
     });
@@ -257,6 +273,7 @@ export class Engine {
       this.session?.tick(dt);
       this.pollPad(dt);
       this.scene?.update(dt);
+      this.dpadHeld.seen(); this.keys.seen();
       const g = this.g;
       g.setTransform(this.scale * this.dpr, 0, 0, this.scale * this.dpr, 0, 0);
       this.scene?.draw(g);
