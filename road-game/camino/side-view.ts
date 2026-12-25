@@ -733,7 +733,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.fx)for(let j=0;j<9;j++)star(X(s.x+1.4*Math.cos(j*7)),Y(s.y+.7+Math.sin(j*7)),s.fx*size*.24,yellow);
  if(s.hill&&s.burden)paint(s.x-.4*s.dir,s.y+.5,'bag',.98); // the burden rides on his back, behind him: never over his body
  const up=s.y+(s.cart?.36:0) // in a cart he stands a little higher, and what he carries goes up with him
- at(X(s.x),Y(up),size*.014*s.body,()=>{if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow)c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
+ at(X(s.x),Y(up),size*.014*s.body,()=>{if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow&&!waving())c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
  if(s.cart){world('flush',c,true);at(X(s.x),Y(s.y),size*.0165,()=>{c.scale(s.dir,1);draw('wagon',t)})} // he stands IN the cart: its side is in front of his legs, and it jumps with him
  if(s.helmet&&(s.twins||s.level>=13))oval(X(s.x),Y(up+.73),size,size,'#8bdcff80');
  if(s.helmet&&!s.twins&&s.level<13)paint(s.x,up+1.38,'helm',.93);

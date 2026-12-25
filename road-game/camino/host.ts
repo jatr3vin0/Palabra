@@ -17,7 +17,7 @@ import {burst,clearBursts,coinHome,paintBursts} from './feedback.ts'
 import {length} from './route.ts'
 import {touchInput,laneAxis} from './touch.ts'
 import {ink,world} from './art.ts'
-import {heroSpot,wear} from './costume.ts'
+import {heroSpot,wear,gesture,gesturing,gestureStep} from './costume.ts'
 import {TALL,emptySigns,signLog,heroBox} from './art.ts'
 import {portal,portalArrival} from './portal.ts'
 import type {PracticeHost} from './practice.ts'
@@ -33,7 +33,7 @@ export interface RoadConfig {
   toLandscape: string;
   isBoss: boolean;
   help: { lives: number; shield: number; revive: number; hints: number; enemySlow: number; coinBonus: number };
-  hero: { stage: number; gender: "boy" | "girl"; sprite?: HTMLImageElement | null; paint?: (c: CanvasRenderingContext2D, p: { view: "side" | "act" | "rear" | "front"; f: number }, t: number) => boolean };
+  hero: { stage: number; gender: "boy" | "girl"; sprite?: HTMLImageElement | null; paint?: (c: CanvasRenderingContext2D, p: { view: "side" | "act" | "rear" | "front"; f: number; wave?: number }, t: number) => boolean };
   words?: Array<{ es: string; en: string; emoji: string }>;
   host: PracticeHost & { speak(es: string, how?: Say, done?: () => void): void; sfx(name: SfxName): void;
     /** Is there a recording of this exact line? Full-frame paths only write what can be heard. */
@@ -151,6 +151,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  function notify(kind:string,data?:any){
   if(dead)return;
   if(kind==='hinted')helped.add(data)
+  // a greeting made without the Action button (a jump beside a friend) is still a greeting: he waves when it comes out right
+  if(kind==='effect'&&(data==='wave'||data==='shake')||kind==='report'&&data[1]===true&&!data[2]&&lastCue.grip==='👋'){if(gesture.grip!=='👋'&&gesture.grip!=='🤝')gesturing(data==='shake'?'🤝':'👋',toward())}
   if(kind==='missedPast'&&ids.has(data))host.report(ids.get(data)!,false)
   if(kind==='report'){
    const [n,value,skill]=data,es=tasks[n][0];
@@ -187,10 +189,14 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!view)say(extra?.tip||game.task()[0]);else if(!extra)say(game.task()[0])
  }
  const swipes=new Set<number>(),controls=()=>extra||game;
+ /** Where the one he speaks to stands, on a road seen from behind. */
+ const toward=()=>{const b=!side&&!extra?game.goal():null,x=b?b.x-(b.art==='woman'||b.art==='wave'?.78:0)-s.x:0;return Math.abs(x)>.12?Math.sign(x):0} // .78: these two are drawn beside the spot (graphics/world.js)
+ /** The Action button. He does what its picture shows, whether or not something is near. */
+ function act(){gesturing(lastCue.grip,toward());controls().down()}
  const input={
   setLeft(v:boolean){if(running&&!study.open)left=v},setRight(v:boolean){if(running&&!study.open)right=v},
   setJump(v:boolean){if(!running||study.open)return;if(v&&!jumping)controls().jump();else if(!v&&jumping&&!extra&&s.jumps&&s.v>4)s.v*=.79;jumping=v},
-  setDown(v:boolean){if(!running||study.open)return;if(v&&!down)controls().down();down=v}
+  setDown(v:boolean){if(!running||study.open)return;if(v&&!down)act();down=v}
  };
  const abort=new AbortController(),options={signal:abort.signal},oldStyle=canvas.style.touchAction;
  canvas.style.touchAction='none';
@@ -209,7 +215,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(row&&y>=890){
    if(x<360){thumb=e.pointerId;lane=steerLane(x);target=null}
    else if(x<540)controls().jump()
-   else {swipes.add(e.pointerId);controls().down()}
+   else {swipes.add(e.pointerId);act()}
    return
   }
   if(available()&&x<182&&(high?y>=110&&y<175:y>902)){detour();return}
@@ -219,7 +225,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  canvas.addEventListener('pointermove',e=>{
   if(!running)return;
   const [x,y]=pos(e);if(gateway){if(e.buttons||e.pointerType==='touch')gateway.pointer(...(view?gateway.view(x,y):[x,y]) as [number,number],false);return}if(e.pointerId===thumb){lane=steerLane(x);return}const a=touch.move(e.pointerId,x,y,view?.w??720,!side&&!extra);
-  if(a==='action'){swipes.add(e.pointerId);controls().down()}else if(a)target=clamp(a.origin+a.dx/(view?Math.min(83,view.w*.115):83),-2.5,2.5)
+  if(a==='action'){swipes.add(e.pointerId);act()}else if(a)target=clamp(a.origin+a.dx/(view?Math.min(83,view.w*.115):83),-2.5,2.5)
  },options);
  canvas.addEventListener('pointerup',e=>{if(e.pointerId===thumb)thumb=-1;swipes.delete(e.pointerId);if(running&&touch.end(e.pointerId,performance.now())==='jump')controls().jump()},options);
  for(const type of ['pointercancel','lostpointercapture'] as const)canvas.addEventListener(type,e=>{if(e.pointerId===thumb)thumb=-1;touch.cancel(e.pointerId);swipes.delete(e.pointerId)},options);
@@ -257,7 +263,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(!extra&&study.blocking())return // a word card holds the road still: a recorded step must wait for it, or the run falls out of step
    const rows=extra&&!('k' in extra)?script!.stage:script!.main,row=rows[0]
    if(!row){script=null;return}
-   if(row[0]===0){controls().jump();rows.shift()}else if(row[0]<0){controls().down();rows.shift()}
+   if(row[0]===0){controls().jump();rows.shift()}else if(row[0]<0){act();rows.shift()}
    else{row[0]--;const [n,axis,hold]=row;if(!n)rows.shift();controls().step(1/120,axis,!!hold);return}
   }
  }
@@ -371,6 +377,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(!script&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls() as any).s.v<=0&&!(controls() as any).s.y){target=null;acc=0;break}
    seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s as any).halo>0&&(touched||seconds>12))(s as any).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
    if(script){play();if(!script)break}else controls().step(1/120,move,held)
+   gestureStep(1/120,held)
    if(!s.done&&!(!extra&&stops.has(s.n))&&cut())break
    if(!extra&&(stops.has(s.n)&&!s.done||study.blocking())){frame=requestAnimationFrame(tick);return}
   }
@@ -423,5 +430,5 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),heroH:TALL*hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,portal:!!gateway,waiting:arriving,cards:study.open,row,
    word:extra?'':game.task()[0],known:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&lesson.fresh&&seconds-lesson.at<LESSON,line:lastCue.es,press:lastCue.press.join(' '),grip:lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
   solvePortal:()=>gateway?gateway.solve():null,
-  debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main:number[][],stage:number[][]){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v:boolean){blind=v},emptySigns:()=>[...emptySigns],hiddenSigns:(bar?:{left:number,right:number,bottom:number}|null)=>{signLog.watch=true;if(bar!==undefined)signLog.bar=bar;return [...signLog.seen].filter(([t,n])=>n[0]>=12&&n[1]>n[0]*.4).map(([t,n])=>t+' ('+Math.round(100*n[1]/n[0])+'% of '+n[0]+' frames)')},heroLong:()=>TALL*heroSpot.long*(view?view.w/canvas.width:1)})}
+  debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main:number[][],stage:number[][]){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v:boolean){blind=v},emptySigns:()=>[...emptySigns],hiddenSigns:(bar?:{left:number,right:number,bottom:number}|null)=>{signLog.watch=true;if(bar!==undefined)signLog.bar=bar;return [...signLog.seen].filter(([t,n])=>n[0]>=12&&n[1]>n[0]*.4).map(([t,n])=>t+' ('+Math.round(100*n[1]/n[0])+'% of '+n[0]+' frames)')},gesture:()=>gesture,heroLong:()=>TALL*heroSpot.long*(view?view.w/canvas.width:1)})}
 }

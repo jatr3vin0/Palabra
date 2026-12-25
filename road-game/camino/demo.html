@@ -4864,11 +4864,15 @@ function outfitMenu(id       ){
  menu.onchange=()=>{visualTier=+menu.value};
  loadPilgrim(JSON.parse(document.getElementById('sheets') .textContent )).then(()=>{dressed=true}).catch(()=>{menu.hidden=true})
 }
+/** One drawing of the hero. `wave`: seconds since the arm went up (the open hand swings). */
+                                                                         
 /** The app's own painted hero (all six armor pieces, boy or girl): when it is there it draws every road's hero. False = still loading. */
-const dress                                                                                                            ={paint:null}
+const dress                                                                     ={paint:null}
 /** Paints it. While the picture is still on its way nothing is drawn: a hero who changes his face is worse than one who appears. After 4 s the drawn hero steps in. */
 let waiting=0
-function paint(c                         ,p                                            ,t       ){
+/** Only what is really there: false when the drawing is not loaded (the caller then paints him as he was). */
+const drawn=(c                         ,p     ,t       )=>{if(!dress.paint)return false;c.save();c.scale(SIZE,SIZE);const ok=dress.paint(c,p,t);c.restore();return ok}
+function paint(c                         ,p     ,t       ){
  if(!dress.paint)return false
  c.save();c.scale(SIZE,SIZE);const ok=dress.paint(c,p,t);c.restore()
  if(ok){waiting=0;return true}
@@ -4884,6 +4888,7 @@ function paint(c                         ,p                                     
 const TURN=[{view:'rear',f:12},{view:'act',f:4},{view:'front',f:0},{view:'act',f:4}]         ,TURNS=20
 let spun=0,spinEnd=0
 function twirl(c                         ,spin       ,back        ,t       ){
+ if(gesture.grip)gesture.shown++
  const a=spin*TURNS/(Math.PI/2)+(back?0:1)+.5,side=((Math.floor(a)%4)+4)%4,lean=Math.cos((a-Math.floor(a)-.5)*Math.PI/2)
  if(Math.abs(t-spinEnd)>.12)spun=t // a new spin: the wind grows from the ground
  spinEnd=t
@@ -4925,6 +4930,36 @@ function whirl(c                         ,t       ,power       ,near        ){
  }
  c.restore()
 }
+/**
+ * THE BUTTON AND THE BODY. Whatever picture is on the Action button, he does it, on every road and in every big challenge, also when nothing is near:
+ * a button that shows a hand waving and a hero who just runs on feels broken (owner, 25 Dec: "I don't see the avatar waving"; on the roads seen from behind no action had a drawing at all).
+ * The host calls gesturing() when Action is pressed (and when a greeting made by jumping comes out right); every painter of the hero goes through gesturePose().
+ */
+/** `pressed` counts the presses, `shown` the pictures in which one was seen (the inspector compares them). */
+const gesture={grip:'',age:9,side:1,shown:0,pressed:0}
+const GESTURES                                                                                  ={
+ '👋':{long:1.25,pose:age=>({view:'side',f:15,wave:age})},
+ '🤝':{long:.8,pose:()=>({view:'act',f:5})},'🙇':{long:.8,pose:()=>({view:'act',f:15})},
+ '🩹':{holds:true,pose:()=>({view:'act',f:0})},'⛏️':{pose:age=>({view:'act',f:age%.44<.2?0:1})},'🕹️':{holds:true,pose:()=>({view:'act',f:7})},
+ '💪':{holds:true,pose:()=>({view:'act',f:6})},'💥':{pose:()=>({view:'act',f:6})},'💡':{pose:()=>({view:'act',f:12})},'🐴':{pose:()=>({view:'act',f:3})},
+ '⏬':{holds:true,pose:(_,back)=>back?{view:'rear',f:9}:{view:'side',f:9}},'🌀':{pose:()=>({view:'act',f:4})}
+}
+const REACH={pose:()     =>({view:'act',f:5})} // everything else is done with the hand: take, give, open, throw, pour, touch
+const kindOf=(grip       )                        =>GESTURES[grip]??REACH
+/** `side`: where the other one stands (-1 left, 1 right) when the road is seen from behind. */
+function gesturing(grip       ,side=0){gesture.grip=grip;gesture.age=0;gesture.pressed++;if(side)gesture.side=side}
+/** Every step. It stays while the button is held, for what one does by holding. */
+function gestureStep(dt       ,held        ){
+ if(!gesture.grip)return
+ const kind=kindOf(gesture.grip)
+ gesture.age=held&&kind.holds?Math.min(gesture.age+dt,.2):gesture.age+dt
+ if(gesture.age>(kind.long??.5))gesture.grip=''
+}
+const waving=()=>gesture.grip==='👋'
+function gesturePose(back        )               {
+ if(!gesture.grip)return
+ return kindOf(gesture.grip).pose(gesture.age,back)
+}
 const RUNS={side:[0,2,3,6,5,7],rear:[0,6,3,1],front:[0,1,3,4,5,6]}
 /** The pose that tells what the hero is doing right now (cells 16 and up are the action sheet). */
 function action(s    )                 {
@@ -4951,6 +4986,8 @@ function rearHero(c                         ,s    ,x       ,y       ,k       ,t 
  const v=c.getTransform();heroSpot.x=v.e;heroSpot.y=v.f;heroSpot.k=Math.abs(v.d);heroSpot.long=Math.hypot(v.c,v.d)
  const up=s.y>.1,f=s.done?15:s.slide>0?9:up?((s.v??0)>4?10:(s.v??0)>-3?11:12):wet?8:RUNS.rear[Math.floor(t*6.6)%4]
  if(s.slide<=0&&s.spin>0&&!s.done){const ok=twirl(c,s.spin,true,t);c.restore();return ok}
+ const said=s.done?undefined:gesturePose(true),own=s.slide>0||s.slam||wet&&s.dive>0 // sliding, diving and falling with all his weight have their own drawings
+ if(said&&own)gesture.shown++;else if(said){c.save();c.scale(gesture.side,1);const ok=drawn(c,said,t);c.restore();if(ok){gesture.shown++;c.restore();return true}}
  const ok=paint(c,{view:'rear',f},t)
  // Dye carried on the back (red or yellow): part of the task, so it must be seen.
  const dye=s.dye>0||s.carry==='paint'?'#d8232f':s.carry==='yellow'?'#ffcf1f':''
@@ -4966,6 +5003,9 @@ function robe(c                         ,s    ,back=false){
  if(dress.paint){
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
   const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
+  const said=s.done||s.delay>.75?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
+  if(gesture.grip&&!free)gesture.shown++ // seen all the same: the game's own drawing shows it
+  if(said&&free){c.save();if(back)c.scale(gesture.side,1);const ok=drawn(c,said,s.clock);c.restore();if(ok){gesture.shown++;return true}}
   const f=pose??(view==='front'||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground?(v<-160?10:v<130?11:12):8)
   if(paint(c,f>=16?{view:'act',f:f-16}:{view,f},s.clock))return true
  }
@@ -6156,7 +6196,7 @@ const yard       ={
  words:[
  ['casa','Entra en la casa de la tejedora.','Ese es el castillo. Busca el tejado rojo.',[p(16,-1.55,'house','door','openHouse'),no(16,1.6,'castle')]],
  ['rojo','Tiñe la ropa de rojo. Cruza la tina y pasa bajo las sábanas.','El azul no sirve para la fiesta.',[p(11,1.65,'redDye','dip','paint'),no(11,-1.65,'blueDye'),p(17,0,'linen','wide','redLine'),p(22,-1,'linen','wide','redLine')]],
- ['hola','Salta para decir hola cuando tu amiga levante la mano.','¡No te duermas! Salta frente a tu amiga.',[p(16,0,'woman','jump','wave'),no(16,2,'bed')]],
+ ['hola','Di hola con la mano cuando veas a tu amiga.','¡No te duermas! Saluda a tu amiga.',[p(16,0,'woman','press','wave'),no(16,2,'bed')]],
  ['adiós','Di adiós al vecino. Baja la mano y sal por la derecha.','El vecino espera tu despedida. Desliza hacia abajo.',[p(10,-1,'neighbor','press','wave'),p(20,1.5,'gate','door','leave'),no(20,-1.5,'house')]],
  ['leche','Bebe la leche y derriba las cajas de un empujón.','El cántaro azul lleva agua.',[p(9,1.45,'milk','touch','strong'),no(9,-1.45,'jug'),p(18,0,'stack','smash','chips')]],
  ['castillo','Salta al castillo. Entra por la torre.','La casa no tiene almenas.',[p(12,-1.6,'castle','jump','tower'),no(12,1.6,'house')]],
@@ -9037,7 +9077,7 @@ function sideView(c                         ,g                            ,W    
  if(s.fx)for(let j=0;j<9;j++)star(X(s.x+1.4*Math.cos(j*7)),Y(s.y+.7+Math.sin(j*7)),s.fx*size*.24,yellow);
  if(s.hill&&s.burden)paint(s.x-.4*s.dir,s.y+.5,'bag',.98); // the burden rides on his back, behind him: never over his body
  const up=s.y+(s.cart?.36:0) // in a cart he stands a little higher, and what he carries goes up with him
- at(X(s.x),Y(up),size*.014*s.body,()=>{if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow)c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
+ at(X(s.x),Y(up),size*.014*s.body,()=>{if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow&&!waving())c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
  if(s.cart){world('flush',c,true);at(X(s.x),Y(s.y),size*.0165,()=>{c.scale(s.dir,1);draw('wagon',t)})} // he stands IN the cart: its side is in front of his legs, and it jumps with him
  if(s.helmet&&(s.twins||s.level>=13))oval(X(s.x),Y(up+.73),size,size,'#8bdcff80');
  if(s.helmet&&!s.twins&&s.level<13)paint(s.x,up+1.38,'helm',.93);
@@ -19274,7 +19314,7 @@ const pathVerbs                      ={
  fill:'Llena el cubo',refill:'Vuelve a llenar',pour:'Vierte el agua',walk:'Avanza',land:'Aterriza',take:'Recoge',bounce:'Rebota',serve:'Sirve',push:'Empuja',light:'Enciende',wait:'Espera',buy:'Compra',catch:'Atrapa',throw:'Lanza',pull:'Tira',chase:'Persigue',warp:'Entra',thaw:'Descongela',unlock:'Abre',paint:'Pinta',climb:'Sube',blast:'Hazlo explotar',plant:'Planta',mix:'Mezcla',rescue:'Rescata',sweep:'Barre',bow:'Haz una reverencia',protect:'Protege',open:'Abre',float:'Flota',drain:'Vacía',crawl:'Gatea',bump:'Golpea desde abajo',freeze:'Congela',stop:'Frena',board:'Sube',exit:'Sal',slide:'Deslízate',swing:'Balancéate',dig:'Cava',release:'Suelta',drink:'Bebe',sneak:'Avanza en silencio',grapple:'Usa el gancho'
 }
 const yardCalls=[
- ['Entra en la casa'],['Pisa el tinte rojo','Pasa bajo la sábana','Cruza la última sábana'],['Salta para decir hola'],['Pulsa Acción para despedirte','Sal por la puerta'],['Bebe la leche','Rompe las cajas'],['Salta al castillo'],['Pisa la teja verde','Pisa la otra teja'],['Cruza el trigo','Sigue el surco'],['Pulsa Acción para saludar'],['Recoge la olla','Llévala al fuego'],['Salta por la ventana'],['Salta por la uva','Písala en el barril'],['Pisa el barro','Deja otra huella','Cruza el barro'],['Salta al norte, hacia la N'],['Sube la colina','Toma la bandera'],['Entra en la ciudad'],['Pisa el tinte amarillo','Pinta la señal'],['Libera al pez · Acción','Devuelve el pez al agua'],['Sigue la paloma','Sigue al ave','Ve al nido'],['Salta por la estrella','Cruza las espinas'],['Toma la corona','Pulsa Acción ante el rey'],['Pulsa Acción en la palanca','Cruza el puente'],['Salta hasta el farol','Sube las escaleras'],['Salta a la campana'],['Pulsa Acción junto al guardia','Abre la cerca']
+ ['Entra en la casa'],['Pisa el tinte rojo','Pasa bajo la sábana','Cruza la última sábana'],['Pulsa Acción para saludar'],['Pulsa Acción para despedirte','Sal por la puerta'],['Bebe la leche','Rompe las cajas'],['Salta al castillo'],['Pisa la teja verde','Pisa la otra teja'],['Cruza el trigo','Sigue el surco'],['Pulsa Acción para saludar'],['Recoge la olla','Llévala al fuego'],['Salta por la ventana'],['Salta por la uva','Písala en el barril'],['Pisa el barro','Deja otra huella','Cruza el barro'],['Salta al norte, hacia la N'],['Sube la colina','Toma la bandera'],['Entra en la ciudad'],['Pisa el tinte amarillo','Pinta la señal'],['Libera al pez · Acción','Devuelve el pez al agua'],['Sigue la paloma','Sigue al ave','Ve al nido'],['Salta por la estrella','Cruza las espinas'],['Toma la corona','Pulsa Acción ante el rey'],['Pulsa Acción en la palanca','Cruza el puente'],['Salta hasta el farol','Sube las escaleras'],['Salta a la campana'],['Pulsa Acción junto al guardia','Abre la cerca']
 ]
 const marshCalls=[
  ['Recoge el pan','Lanza pan a los patos'],['Riega el árbol · Acción','Salta a la rama'],['Guía a la oveja','Salta la cerca','Entra al corral'],['Salta a la vela de color blanco'],['Saca la planta · Acción','Plántala en la isla'],['Salta por el queso','Dáselo al ratón'],['Cruza el bosque','Sigue a la sombra','Pasa bajo el pino'],['Salta y di buenos días'],['Di hasta luego · Acción','Rodea la boya','Regresa al muelle'],['Recoge pan para la mesa','Lánzalo a la mesa'],['Abre la puerta · Acción','Cruza el arco'],['Bucea por la cesta','Salta al muelle'],['Salta por la fruta','Llévala al puesto'],['Toca el hielo','Frena en la boya · Acción'],['Ve al sur por la S','Salta por la U','Recoge la R'],['Bucea en la cueva','Salta hacia la luz'],['Pisa el tinte negro','Deja una huella','Deja otra huella'],['Salta al caballo','Salta la valla'],['Rescata al pájaro · Acción','Salta al nido'],['Saca la semilla de flor · Acción','Planta la semilla','Salta a la flor'],['Ve a la playa','Recoge la concha · Acción'],['Salta a la montaña','Salta a la cima'],['Salta para espantar el mosquito','Bucea para escapar'],['Llama al tren · Acción','Salta al tren'],['Recoge la bota','Pisa el barro']
