@@ -23,7 +23,7 @@ export const apparitions:[string,string,string,string][]=[
  ['Luciérnagas del valle','candle','JAJAA','escudo'],
  ['Eclipse de murciélagos','bat','JJJJ','viento'],
  ['Pan multiplicado','bread','AAAA','pista'],
- ['Feria de cometas','ticket','JAAJ','luz'],
+ ['Feria de papalotes','ticket','JAAJ','luz'],
  ['El sello de la verdad','stamp','AAJA','escudo'],
  ['Balcones musicales','violin','JJAJA','viento'],
  ['El filón cantante','crystal','AJJAA','pista'],

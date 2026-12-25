@@ -24,11 +24,11 @@ export const forge:SidePath={id:8,name:'El Fuego tras el Muro',start:'El Cuarto 
  forgeRoom('La cámara de hielo',[
  ['salud','Lleva salud a los viajeros. Abre el botiquín y libera los dos globos.','La vasija no tiene vendas.',[[8,0,'hospital','take'],[14,0,'pot','wrong'],[23,3,'balloon','rescue'],[34,3,'balloon','rescue']]],
  ['dieciocho','Golpea el dieciocho y aterriza en la placa detrás del fuego.','Busca el uno seguido de un ocho.',[[44,0,'#18','bump'],[51,0,'#81','falseBlock'],[60,3,'pad','land']]],
- ['septiembre','Elige septiembre y sube al tejado por el elevador.','Elige el mes que viene después de agosto.',[[68,0,'@agosto','wrong'],[75,0,'@septiembre','date',6],[89,6,'chimney','land']]],
+ ['septiembre','Elige septiembre y sube al techo por el elevador.','Elige el mes que viene después de agosto.',[[68,0,'@agosto','wrong'],[75,0,'@septiembre','date',6],[89,6,'chimney','land']]],
  ['oscuro','Ilumina el pasadizo oscuro. Enciende la antorcha del fondo.','Usa la lámpara, no la sombra.',[[102,0,'darkLamp','light'],[112,0,'fire','use']]],
  ['invierno','Trae el invierno al depósito. Congela el agua y frena en la placa.','El sol derrite el hielo. Busca la nieve.',[[119,0,'snow','freeze'],[125,0,'sunset','wrong'],[140,0,'pad','stop']]]],[[83,6,'shard']],[[72,93,6]]),
  forgeRoom('Las tres válvulas',[
- ['bebé','Recoge la manta, cierra la primera válvula y abriga al bebé.','El papel no abriga al bebé.',[[7,0,'linen','take'],[13,0,'paper','wrong'],[20,3,'valve','valve',1],[31,0,'baby','serve']]],
+ ['bebé','Recoge la cobija, cierra la primera válvula y abriga al bebé.','El papel no abriga al bebé.',[[7,0,'linen','take'],[13,0,'paper','wrong'],[20,3,'valve','valve',1],[31,0,'baby','serve']]],
  ['dónde','¿Dónde está la segunda válvula? Sigue la flecha hacia arriba y ciérrala.','La otra flecha baja al sótano.',[[41,0,'north','climb',3],[47,0,'south','wrong'],[56,3,'valve','valve',2]]],
  ['cuál','¿Cuál de las dos llaves abre el paso? Elige la cuadrada y gira la tercera válvula.','La llave de flecha no encaja.',[[66,0,'arrowKey','wrong'],[73,0,'squareKey','take'],[87,3,'valve','valve',4]]],
  ['papá','Llama a papá. Salta con él y apaga la última llama.','Espera a papá junto a la palanca.',[[100,3,'neighbor','echo'],[113,3,'lever','cool']]],

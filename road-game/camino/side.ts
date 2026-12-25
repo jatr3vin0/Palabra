@@ -206,7 +206,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     case 'giant':s.body=1.9;break;
     case 'tiny':s.body=.46;break;
     case 'float':s.x=x;s.carry='balloon';s.ladder=arg!;return;
-    case 'refill':s.carry='water';flash('Cubo lleno');return;
+    case 'refill':s.carry='water';flash('Cubeta llena');return;
     case 'link':s.carry='chain';coin(5);break;
     case 'sweep':if(!s.dust&&s.carry!=='broom'){refused('Recoge la escoba');return}s.v=5;break;
     case 'latch':s.locks|=arg!;flash('Paso abierto');break;

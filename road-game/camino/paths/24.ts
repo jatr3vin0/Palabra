@@ -22,7 +22,7 @@ La balanza|142
 4:43:3 30:53:6:5 52:81:3 86:124:4 103:134:6
 27:3:pad 41:6:chest 72:0:chair 119:6:pendulum
 el precio|El precio es de cinco monedas. Usa el imán y mueve la pesa hasta la placa.|Empuja el peso desde el lado izquierdo.|7:3:magnet:take 14:3:coin:harvest 20:3:statue:push:27 35:6:shop:pay:5
-cocinar|Para cocinar usa la sartén y el huevo. Come y rompe la caja.|El cubo no sirve de sartén.|48:6:pan:take 52:0:jug:wrong 63:3:egg:power 78:3:crate:smash
+cocinar|Para cocinar usa la sartén y el huevo. Come y rompe la caja.|La cubeta no sirve de sartén.|48:6:pan:take 52:0:jug:wrong 63:3:egg:power 78:3:crate:smash
 triste|El niño triste se lastimó. Mantén Acción para ayudarlo y luego salúdalo.|Busca al niño sentado.|88:4:injured:pull:1.2 97:4:wave:bow
 la talla|Elige la talla tres y usa el abrigo contra el viento.|La talla cinco es grande.|106:4:#3:protect 111:4:#5:wrong 121:6:gust:guard
 pronto|Llegaste pronto. Espera a la sombra hasta que se ponga el sol.|Busca el banco cubierto.|128:6:chair:wait:1.8 139:0:sunset:walk
@@ -31,7 +31,7 @@ Los tres golpes|185
 3:48:3 23:48:6 55:76:3 128:152:3 144:182:6 163:180:9:5
 20:3:meal 50:0:mana 176:9:shard
 la alegría|Comparte la alegría dando pan a dos viajeros. Salta la onda de la primera baldosa.|Salta cuando llegue la raya roja.|7:3:bread:take 14:3:child:serve 22:3:neighbor:serve 30:3:pad:gavel 39:6:steps:bounce
-amargo|El café amargo te da fuerza. Rompe la caja y evita el segundo golpe.|El zumo es dulce.|50:0:coffee:power 47:0:juice:wrong 58:3:crate:smash 68:3:pad:gavel 75:3:steps:bounce
+amargo|El café amargo te da fuerza. Rompe la caja y evita el segundo golpe.|El jugo es dulce.|50:0:coffee:power 47:0:juice:wrong 58:3:crate:smash 68:3:pad:gavel 75:3:steps:bounce
 rico|El mercader rico te presta su carro. Supera las dos barreras.|Sube al carro y salta las vallas.|79:0:shop:walk 85:0:wagon:railRun:123
 cobarde|No seas cobarde. Escapa del león y salta la última onda.|Aléjate del león y salta al llegar la luz.|127:0:lion:chase 137:3:crate:land 148:3:pad:gavel 157:6:steps:bounce
 honesto|El testigo honesto señala dos globos. Libera a sus amigos y toma la llave.|Lanza las estrellas y sube la escalera.|162:6:star:rescue 170:6:star:rescue 180:6:bigKey:take

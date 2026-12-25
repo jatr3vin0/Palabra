@@ -21,7 +21,7 @@ recto|Sigue recto por el pasillo bajo hasta el letrero.|No subas al altillo. Bus
 El viento del monte|144
 4:18:2 11:42:7 45:57:4 63:78:2 80:92:3 96:117:1.8 121:142:6
 27:7:shard 16:2:lift:7 59:0:crate 91:0:crate 130:0:ladder:6
-muy|Salta muy alto. Sube con la corriente hasta la nube.|Sube por el viento o toma el ascensor.|13:2:gust:float:7 35:7:cloud:land
+muy|Salta muy alto. Sube con la corriente hasta la nube.|Sube por el viento o toma el elevador.|13:2:gust:float:7 35:7:cloud:land
 abre|Encuentra la llave y abre la cancela del monte.|La cuadrada no entra en esta cerradura.|50:4:arrowKey:take 57:4:squareKey:wrong 66:2:lock:unlock
 perdición|Escapa del camino de perdición. Corre delante de la roca y salta los obstáculos.|La roca rueda deprisa. Busca el refugio.|74:2:boulder:chase 87:3:crate:land 99:1.8:crate:land 111:1.8:grotto:walk
 escribe|Escribe una carta con la pluma y dásela a la paloma.|El pincel es para pintar.|120:0:feather:take 109:0:broom:wrong 127:0:paper:stamp 135:0:dove:bird

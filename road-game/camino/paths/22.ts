@@ -22,7 +22,7 @@ La cena suspendida|135
 4:39:3 16:43:6 46:75:4 76:109:3 90:131:6
 23:0:cage:6 71:4:platter 117:6:platter
 campeón|El campeón lleva la bandeja dorada. Toma su luz y cruza las espinas con la cena.|El plato vacío no pesa suficiente.|8:3:star:protect 15:3:meal:take 27:3:thorn:guard 37:3:pad:balance
-escucharon|Los cocineros escucharon una campana arriba. Devuelve la bandeja y toca la campana con la cabeza.|Lleva el plato al ascensor.|41:6:plate:take 24:6:lift:serve 18:6:bell:bump
+escucharon|Los cocineros escucharon una campana arriba. Devuelve la bandeja y toca la campana con la cabeza.|Lleva el plato al elevador.|41:6:plate:take 24:6:lift:serve 18:6:bell:bump
 honda|Escoge la cesta honda y lanza el balón por su red.|El plato es plano.|39:3:basket 31:3:plate:wrong 52:4:ball:take 68:4:net:throw
 se levantan|Al poner la comida en la balanza se levantan los peldaños. Alcanza la bandera.|Usa la bandeja llena.|81:3:meal:take 76:0:plate:wrong 88:3:pad:balance 95:3:steps:climb:6 108:6:flag:land
 costa|Cruza el estanque por las piedras que llevan a la costa.|Evita el fondo mojado.|114:6:stone:land 122:6:rock:land 132:0:sand:land

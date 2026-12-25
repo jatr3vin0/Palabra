@@ -182,7 +182,7 @@ export function atlas(target:HTMLElement,entries:{world:string,name:string,id:nu
   journal.rope=false;journal.ferry=true;saveJourney();card();note('Embarcadero abierto. La barca te llevará al mercado al cruzar el pantano.')
  };
  if(chapter===1){
-  el('hut').textContent='Ascensor · Cambiar planta';
+  el('hut').textContent='Elevador · Cambiar planta';
   el('dock').textContent='Escalera de servicio';
   el('hut').onclick=()=>atlas(target,entries,[9,5,9,7,6][k]);
   el('dock').onclick=()=>atlas(target,entries,[6,7,8,9,5][k]);

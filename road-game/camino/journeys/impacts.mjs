@@ -16,7 +16,7 @@ walk(1,160)
 assert(s.z<16&&!s.awarded&&s.stopReason.includes('Castillo cerrado'))
 walk(-1,165)
 assert.equal(s.awarded,1)
-assert.match(pathCall(g,false,0),/tejados/)
+assert.match(pathCall(g,false,0),/techos/)
 const h=pilgrimage(s,record,()=>{})
 const advance=(n)=>{for(let i=0;i<n;i++)h.step(1/120,0,false)}
 advance(520)

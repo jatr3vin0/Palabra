@@ -182,8 +182,8 @@ export function relayAct(...args:Parameters<typeof scene>){
  g.jump=()=>{
   if(s.room===5&&ride===1){
    ride=0
-   if(cabWindow){switching=true;switchAge=0;s.v=6.7;s.y+=.04;note('Cambia · Salta al otro ascensor');emit('callout','Cambia')}
-   else{s.y=Math.min(s.y,1.23);failLift('Ascensor · Saltaste fuera de fase')}
+   if(cabWindow){switching=true;switchAge=0;s.v=6.7;s.y+=.04;note('Cambia · Salta al otro elevador');emit('callout','Cambia')}
+   else{s.y=Math.min(s.y,1.23);failLift('Elevador · Saltaste fuera de fase')}
    return
   }
   if(s.room===6&&!message)return
@@ -198,18 +198,18 @@ export function relayAct(...args:Parameters<typeof scene>){
   rightCab=2.04-Math.sin(s.a*2.14)*1.08
   cabWindow=Math.abs(leftCab-rightCab)<.65
   if(!switching&&!ride&&near(3.04,.72)&&s.y<leftCab+.16&&leftCab<1.34){
-   ride=1;note('Ascensor izquierdo · Cambia al cruzarse')
+   ride=1;note('Elevador izquierdo · Cambia al cruzarse')
   }
   if(ride===1){
-   if(!near(3.04,.81)){failLift('Ascensor · Espera la cabina');return}
+   if(!near(3.04,.81)){failLift('Elevador · Espera la cabina');return}
    else{s.y=leftCab;s.v=0}
   }
   if(switching){
    switchAge+=dt
    if(near(6.07,.82)&&s.v<0&&s.y<=rightCab+.17&&s.y>=rightCab-.24){
-    switching=false;ride=2;transfers++;note('Cambia · Ascensor derecho');emit('wood')
+    switching=false;ride=2;transfers++;note('Cambia · Elevador derecho');emit('wood')
    }else if(s.y<.51&&switchAge>.26){
-    failLift('Ascensor · Perdiste el cruce');return
+    failLift('Elevador · Perdiste el cruce');return
    }
   }
   if(ride===2){
@@ -218,7 +218,7 @@ export function relayAct(...args:Parameters<typeof scene>){
    if(s.x>7.37)s.x=7.37
    if(s.x<5.22)s.x=5.22
   }else if(!switching&&s.x>4.01)s.x=4.01
-  say(ride===1?cabWindow?'Cambia · Salta hacia la derecha.':'Espera a que se crucen las cabinas.':ride===2?'Sube en el ascensor derecho.':'Espera la cabina izquierda.')
+  say(ride===1?cabWindow?'Cambia · Salta hacia la derecha.':'Espera a que se crucen las cabinas.':ride===2?'Sube en el elevador derecho.':'Espera la cabina izquierda.')
  }
  function choir(){
   ring=Math.floor(s.a/.94)%3

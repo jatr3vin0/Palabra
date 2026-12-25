@@ -10,7 +10,7 @@ la tormenta|Huye de la tormenta. Salta el carro y alcanza la casa seca.|No te de
 la tarea|Recoge la tarea y lánzala al carro del maestro desde la marca.|Toca al llegar a la línea.|8:-1.6:paper:press:paper 8:1.6:map:miss 20:0:wagon:toss:coins
 obedecer|Para obedecer al guía toma la izquierda y sube por la cuerda de la cerca.|Sigue la flecha del oeste.|8:-1.6:west 8:1.6:east:miss 17:0:chain:jump:wind 24:1.6:guard
 la comunidad|Ayuda a la comunidad a soltar los dos globos del prado.|Lanza una estrella desde cada orilla.|9:1.6:balloon:press:free 20:-1.6:balloon:press:free
-la hospitalidad|Practica la hospitalidad. Trae una manta seca al hospital de la loma.|Salta la cerca de entrada.|8:-1.6:linen:press:linen 8:1.6:water:miss 16:0:rail:jump 23:1.6:hospital:deliver
+la hospitalidad|Practica la hospitalidad. Trae una cobija seca al hospital de la loma.|Salta la cerca de entrada.|8:-1.6:linen:press:linen 8:1.6:water:miss 16:0:rail:jump 23:1.6:hospital:deliver
 la oración|Después de la oración tu amigo sujeta la placa. Corre al botón de la capilla.|La escuela está cerrada.|8:1.6:child:press:dash 18:0:chapel:dash 18:-1.6:school:miss
 el sermón|El sermón comienza al sonar la campana. Salta para tocarla y busca el libro.|El tambor no da la señal.|9:-1.6:bell:jump:ring:1.4 9:1.6:drum:miss 20:1.6:book:press
 la unidad|Mantengan la unidad. Recoge la venda y mantén Acción para curar al último del grupo.|Espera junto al compañero.|8:1.6:bandage:press:bandage 8:-1.6:stick:miss 18:-1.6:injured:heal

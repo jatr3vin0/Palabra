@@ -41,7 +41,7 @@ La última vuelta|142
 23:6:shard 49:6:portalV 96:6:portalV 77:0:chest 125:0:awning
 confiar|El viajero vuelve a confiar en ti. Mantén Acción para curarlo y dale la mano.|Busca al hombre con la venda.|11:3:injured:pull:1.2 19:6:wave:bow
 alegrarse|Para alegrarse todos, comparte el pan con Mnasón y su vecina.|El pan está en el horno.|29:6:bread:take 42:6:neighbor:serve 53:6:mother:serve
-probablemente|Probablemente la carta sea para el dueño. Dásela al pájaro que pasa.|Espera al ave sobre el tejado.|61:3:mail:take 75:3:dove:bird
+probablemente|Probablemente la carta sea para el dueño. Dásela al pájaro que pasa.|Espera al ave sobre el techo.|61:3:mail:take 75:3:dove:bird
 por eso|La casa está oscura. Por eso debes guiar la luciérnaga hasta la entrada.|La mariposa no brilla.|85:6:firefly:take 92:6:butterfly:wrong 104:6:darkLamp:light
 la verdad|Encuentra la verdad en el libro, sella el mensaje y entrégalo en casa de Mnasón.|Usa el sello de la puerta.|112:3:book 120:3:paper:take 128:3:stamp:stamp 137:3:house:serve
 `)

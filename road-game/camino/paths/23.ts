@@ -15,7 +15,7 @@ valle|Atraviesa el valle saltando las rocas hasta el arco bajo.|El tronco rueda 
 lanza|Recoge la pelota. Desde la marca dorada, lanza la pelota por el aro.|Toca antes de pasar el aro.|8:1.4:ball:press:ball 8:-1.5:apple:miss 21:0:ring:toss:treasure
 pescador|Ayuda al pescador. Llama al pez con el silbato y rebota hasta la red.|El pato no te impulsará.|8:-1.5:whistle:press 15:0:fish:jump:bounce 15:1.6:duck:miss 23:1.3:net
 nariz|Al acróbata le sangra la nariz. Sube con una venda a la clínica.|El pañuelo está sucio.|8:1.5:bandage:press:bandage 8:-1.5:linen:miss 15:0:stairs:jump 23:-1.5:hospital:deliver
-viajar|Para viajar por la galería llama al ascensor y rebota tres veces.|Toca cada plataforma de premio.|6:-1.5:bell:press:ride 12:0:spring:jump:pad 18:1.3:spring:jump:pad 24:0:spring:jump:pad
+viajar|Para viajar por la galería llama al elevador y rebota tres veces.|Toca cada plataforma de premio.|6:-1.5:bell:press:ride 12:0:spring:jump:pad 18:1.3:spring:jump:pad 24:0:spring:jump:pad
 la estación|Entra en la estación del tren y salta por la estrella de salida.|La tienda de la izquierda es de ropa.|8:1.5:engine:door 8:-1.5:shirt:miss 15:0:gate 23:-1.5:star:jump:coins
 volver|Para volver sigue el oeste y sube al cable de regreso.|El este lleva a los premios.|8:-1.5:west 8:1.5:east:miss 16:0:chain:jump:wind 23:1:lamp
 el peligro|Evita el peligro. Despierta al monstruo y salta el cargamento hasta la salida.|No te detengas en las cajas.|7:1.6:dragon:touch:pursuit 15:0:crate:jump 23:-1.5:gate:door:free

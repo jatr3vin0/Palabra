@@ -23,7 +23,7 @@ export const rakeShop:SidePath={id:10,name:'El Cuarto del Hombre del Rastrillo',
  ['caliente','Saca la olla caliente y enfríala en la fuente.','La jarra azul está fría.',[[121,3.5,'pot','take'],[127,3.5,'jug','wrong'],[141,0,'fountain','serve']]]]},
 {name:'El tablón basculante',width:146,spawn:[2,0],shelves:[[4,19,2.5],[21,44,4],[61,83,4],[84,102,2],[106,119,4.2],[122,142,2],[44,61,4,5],[44,50,1.6],[52,61,2.4]],props:[[19,0,'rake'],[65,4,'shard'],[89,2,'rake'],[109,0,'rake'],[130,2,'rake']],
  words:[
- ['limpio','Deja limpio el eje y devuelve el cubo. Vierte agua y empuja la estatua sobre el tablón.','El polvo atasca el eje. Busca el cubo.',[[8,0,'water','take'],[14,0,'dust','wrong'],[24,4,'gear','pour'],[4,0,'well','use'],[30,4,'statue','push',42],[64,4,'gear','land']]],
+ ['limpio','Deja limpio el eje y devuelve la cubeta. Vierte agua y empuja la estatua sobre el tablón.','El polvo atasca el eje. Busca la cubeta.',[[8,0,'water','take'],[14,0,'dust','wrong'],[24,4,'gear','pour'],[4,0,'well','use'],[30,4,'statue','push',42],[64,4,'gear','land']]],
  ['dieciséis','Golpea el dieciséis y suelta la caja colgada.','Dieciséis termina en seis.',[[73,0,'#16','bump'],[68,0,'#61','falseBlock'],[81,4,'crate','land']]],
  ['noviembre','Escoge la caja de noviembre y guárdala en el estante de otoño.','Octubre es el mes anterior.',[[88,0,'@noviembre','take'],[94,0,'@octubre','wrong'],[108,4.2,'leaves','serve']]],
  ['cerebro','Usa el cerebro. Recuerda la secuencia de luces y repítela en las placas.','Primero azul, después rojo y al final verde.',[[114,4.2,'blueDye','use'],[120,0,'redDye','use'],[129,2,'greenTile','land']]],

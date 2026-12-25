@@ -6,13 +6,13 @@ import {coachFixed} from './coach-lines.ts'
 export type Press='left'|'right'|'up'|'down'|'hold'
 export type Cue={es:string,press:Press[],grip:string}
 const coachSaid:Record<string,string>={
- 'Avanza':'Sigue adelante.','Corre a los tejados ↑':'Corre a los tejados.','Pisa el tinte rojo':'Pisa el color rojo.','Pulsa Acción para despedirte':'Di adiós con la mano.','Pulsa Acción para saludar':'Saluda con la mano.',
+ 'Avanza':'Sigue adelante.','Corre a los techos ↑':'Corre a los techos.','Pisa el tinte rojo':'Pisa el color rojo.','Pulsa Acción para despedirte':'Di adiós con la mano.','Pulsa Acción para saludar':'Saluda con la mano.',
  'Llévala al fuego':'Lleva la olla al fuego.','Salta por la uva':'Salta para tomar la uva.','Písala en el barril':'Pisa la uva en el barril.','Salta al norte, hacia la N':'Salta hacia el norte.','Pisa el tinte amarillo':'Pisa el color amarillo.',
  'Sigue la paloma':'Sigue a la paloma.','Sigue al ave':'Sigue a la paloma.','Salta por la estrella':'Salta para tomar la estrella.','Pulsa Acción ante el rey':'Saluda al rey.','Pulsa Acción en la palanca':'Tira de la palanca.','Pulsa Acción junto al guardia':'Saluda al guardia.',
- 'Llévalo al pozo':'Lleva el agua al pozo.','Alcanza la orilla':'Llega a la orilla.','Pide pan por favor':'Pide pan, por favor.','Llévalo sin saltar':'Lleva el huevo sin saltar.','Llévalo al molino':'Lleva el trigo al molino.','Huye hasta la maceta':'Corre hasta la maceta.','Toca la E':'Toca la letra E.',
+ 'Llévala al pozo':'Lleva el agua al pozo.','Alcanza la orilla':'Llega a la orilla.','Pide pan por favor':'Pide pan, por favor.','Llévalo sin saltar':'Lleva el huevo sin saltar.','Llévalo al molino':'Lleva el trigo al molino.','Huye hasta la maceta':'Corre hasta la maceta.','Toca la E':'Toca la letra E.',
  'Exprímela en la jarra':'Exprime la naranja en la jarra.','Alimenta a la vaca':'Dale hierba a la vaca.','Toma la llave de flecha':'Toma la llave con la flecha.',
  'Rescata al otro':'Libera el otro globo.','Suelta el otro':'Libera el otro globo.','Salta el otro':'Salta el otro tronco.','vecina|Salta el otro':'Salta el otro arroyo.','Salta al segundo':'Salta al segundo farol.','Salta al tercero':'Salta al tercer farol.','Ajusta el cinturón':'Ponte el cinturón.',
- 'Nos levantamos. Activa el verde':'Nos levantamos. Toca el verde.','Camina al atardecer':'Camina hacia el atardecer.','Dale pan':'Dale pan al enfermo.','Entrega en la clínica':'Lleva la venda a la clínica.','Corre al sol':'Corre hacia el sol.','Lanza al carro':'Lanza las mantas al carro.','Alcanza la bandera':'Llega a la bandera.',
+ 'Nos levantamos. Activa el verde':'Nos levantamos. Toca el verde.','Camina al atardecer':'Camina hacia el atardecer.','Dale pan':'Dale pan al enfermo.','Entrega en la clínica':'Lleva la venda a la clínica.','Corre al sol':'Corre hacia el sol.','Lanza al carro':'Lanza las cobijas al carro.','Alcanza la bandera':'Llega a la bandera.',
  'Fuego. Ve a la izquierda':'¡Fuego! Ve a la izquierda.','Onda. Salta':'Salta la onda.','Alas':'¡Agáchate!',
  // the big challenges of paths 1, 3 and 20
  'Mantén Gira para romper las cajas':'Gira para romper las cajas.','Caja. Mantén Gira':'Gira para romper las cajas.','Roca. Mantén Gira':'Gira para desviar la roca.','¡Explota! Gira o esquiva':'Gira o esquiva la bomba.','Hierro. Salta y pulsa Slam':'Salta y cae con fuerza sobre el hierro.',
@@ -27,7 +27,7 @@ const coachSaid:Record<string,string>={
 }
 /** Chapters: the big challenge of a path, announced before the scene changes. */
 export const chapters:Record<number,{es:string,art:string[]}>={
- 0:{es:'Escapa por los tejados hasta el pozo.',art:['🏃','🏠','🕳️']},
+ 0:{es:'Escapa por los techos hasta el pozo.',art:['🏃','🏠','🕳️']},
  2:{es:'El mercado está en llamas. Apaga el fuego y escapa con la llave.',art:['🔥','💧','🗝️']},
  19:{es:'Apolión cierra el paso. Rompe sus tres sellos.',art:['🐉','🔥','❄️','🌪️']}
 }
@@ -38,7 +38,7 @@ export const chapter=(id:number)=>{const es=journeyGuide[id][1]+'. '+journeyGuid
 
 const coachGrips:[RegExp,string][]=[
  [/dale la mano|mucho gusto/i,'🤝'],[/inclín|reverencia|arrodíll|saluda al rey|de usted/i,'🙇'],
- [/lanza|al blanco/i,'🎯'],[/agua|cubo|apaga|riega/i,'💧'],[/gira|caja verde/i,'🌀'],[/deslíza|agách/i,'⏬'],[/hierro|losa|rompe/i,'💥'],[/enciende|luz/i,'💡'],[/llave|abre|arco/i,'🔑'],[/empuja/i,'💪'],[/cava/i,'⛏️'],[/cura|venda/i,'🩹'],
+ [/lanza|al blanco/i,'🎯'],[/agua|cubeta|apaga|riega/i,'💧'],[/gira|caja verde/i,'🌀'],[/deslíza|agách/i,'⏬'],[/hierro|losa|rompe/i,'💥'],[/enciende|luz/i,'💡'],[/llave|abre|arco/i,'🔑'],[/empuja/i,'💪'],[/cava/i,'⛏️'],[/cura|venda/i,'🩹'],
  [/\bdi\b|saluda|despíd|adiós|reta|\bllamar? al? /i,'👋'],[/compra|vende|elige/i,'🪙'],[/monta/i,'🐴'],[/palanca|tira/i,'🕹️'],[/pan\b/i,'🍞']
 ]
 /** Words that are said with a wave: the button shows it also where one has to choose (it says nothing about which one is right). */

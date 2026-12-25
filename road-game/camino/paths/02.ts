@@ -6,8 +6,8 @@ export const market:SidePath={
  shelves:[[6,18,1.7],[17,25,3.3],[26,32,1.6],[39,44,1.4],[48,52,1],[55,58,1.8],[61,65,1],[67,78,2.8],[78,86,5],[92,99,1.6]],pits:[[46,63,'lake']],
  props:[[11,1.7,'crate'],[17,3.3,'apple'],[33,0,'sackMob'],[42,0,'sackMob'],[75,2.8,'spring'],[82,5,'chest']],
  words:[
- ['agua','Llena el cubo de agua en la fuente y llévalo al pozo.','El aceite no apaga el fuego.',[[8,1.7,'fountain','fill'],[14,1.7,'oil','wrong'],[25,0,'well','use']]],
- ['fuego','Lleva el cubo hasta el fuego y vierte el agua.','Echa agua a las llamas. Puedes volver a la fuente.',[[40,1.4,'fire','pour'],[29,1.6,'ice','wrong']]],
+ ['agua','Llena la cubeta de agua en la fuente y llévala al pozo.','El aceite no apaga el fuego.',[[8,1.7,'fountain','fill'],[14,1.7,'oil','wrong'],[25,0,'well','use']]],
+ ['fuego','Lleva la cubeta hasta el fuego y vierte el agua.','Echa agua a las llamas. Puedes volver a la fuente.',[[40,1.4,'fire','pour'],[29,1.6,'ice','wrong']]],
  ['lago','Cruza el lago por las piedras. Toca la boya de la orilla.','El lago está entre los dos muelles. Vuelve a la piedra.',[[43,1.4,'lakePool','use'],[39,1.4,'reedPool','wrong'],[50,1,'stone','land'],[56,1.8,'stone','land'],[64,1,'buoy','use']]],
  ['gato','Llama al gato con leche y rebota sobre su lomo.','Ese perro prefiere un hueso.',[[69,2.8,'milk','take'],[73,2.8,'dog','wrong'],[76,2.8,'cat','bounce'],[84,5,'fish','land']]],
  ['sal','Saca la sal de la bolsa y sazona la olla y recoge la sopa del mostrador.','El azúcar se guarda para el pastel.',[[91,0,'sugar','wrong'],[95,1.6,'salt','take'],[67,0,'pot','serve'],[100,0,'soup','take']]]
@@ -25,7 +25,7 @@ export const market:SidePath={
  props:[[26,8.3,'shard'],[29,3.7,'crate'],[46,2,'chest'],[63,1,'sackMob'],[72,2.7,'pad']],
  words:[
  ['silla','Empuja la silla y la caja sobre las dos placas de la balanza. Sube a la trampilla.','La mesa no cabe. Busca la silla.',[[6,0,'table','wrong'],[10,0,'chair','push',19],[36,0,'crate','push',44],[25,3.7,'hatch','land']]],
- ['tienda','Entra en la tienda y compra una cesta por tres monedas. Recógela en el tejado.','La tienda tiene un toldo. Busca monedas en la calle.',[[37,2,'arch','wrong'],[41,2,'shop','buy',3],[32,8.3,'basket','land']]],
+ ['tienda','Entra en la tienda y compra una cesta por tres monedas. Recógela en el techo.','La tienda tiene un toldo. Busca monedas en la calle.',[[37,2,'arch','wrong'],[41,2,'shop','buy',3],[32,8.3,'basket','land']]],
  ['saco','Salta sobre el saco que camina y lánzalo al blanco.','Cae sobre el saco y luego pulsa ↓ para lanzarlo.',[[54,1,'sack','catch'],[58,1,'basket','wrong'],[62,1,'target','throw']]],
  ['huevo','Lleva el huevo del nido a la sartén. Camina con cuidado.','Se rompió el huevo. Recoge otro en el nido.',[[69,2.7,'egg','take'],[73,2.7,'apple','wrong'],[76,2.7,'pan','fragile']]],
  ['trigo','Arranca el trigo y llévalo al molino.','Las hojas no sirven para hacer harina.',[[60,1,'leaves','wrong'],[52,1,'wheat','pull'],[8,0,'mill','serve']]]
@@ -35,7 +35,7 @@ export const market:SidePath={
  words:[
  ['serpiente','Despierta a la serpiente y escapa hasta la maceta de rayas.','La serpiente te alcanzó. Salta las cajas.',[[7,1.3,'snake','chase'],[10,1.3,'rabbit','wrong'],[27,0,'pot','walk']]],
  ['este','Sal por el este. Usa el tubo para entrar en el espejo.','El oeste queda a la izquierda. Busca la E.',[[26,0,'west','wrong'],[30,1.5,'pipe','warp',98],[101,1.8,'east','use']]],
- ['naranja','Exprime una naranja y sirve el zumo.','La manzana es roja. Busca el cítrico.',[[83,3.7,'apple','wrong'],[79,3.7,'orange','take'],[66,2,'jug','serve']]],
+ ['naranja','Exprime una naranja y sirve el jugo.','La manzana es roja. Busca el cítrico.',[[83,3.7,'apple','wrong'],[79,3.7,'orange','take'],[66,2,'jug','serve']]],
  ['vaca','Trae hierba fresca a la vaca y recoge la leche.','El caballo no da la leche que buscamos.',[[59,4,'leaves','pull'],[51,4,'horse','wrong'],[43,1.7,'cow','serve'],[69,2,'milk','take']]],
  ['sol','Abre la puerta del sol para derretir el hielo y cruza el arco.','La luna enfría el mercado. Busca el sol.',[[35,1.5,'moonGate','wrong'],[21,2.7,'sunGate','thaw'],[6,1.3,'arch','walk']]]
  ]},

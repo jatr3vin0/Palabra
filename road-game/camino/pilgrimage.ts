@@ -63,7 +63,7 @@ export function pilgrimage(main:any,signal:(k:string,data?:any)=>void,finish:()=
  for(const x of [-1.8,0,1.8])add(15,x,'wood','')
  add(22,0,'rock','desvía','boulder')
  add(29,0,'shell','alto','');add(29,-1.9,'shell','rebota','')
- add(35.5,0,'roof','tejado','star',rooftop.height)
+ add(35.5,0,'roof','techo','star',rooftop.height)
  add(40,0,'bounce','rebota')
  add(43,0,'feather','pluma','dove',2)
  add(52,0,'bomb','explota')
@@ -242,7 +242,7 @@ export function pilgrimage(main:any,signal:(k:string,data?:any)=>void,finish:()=
   }
   s.fuse=bomb?.timer?Math.max(0,bomb.timer-s.t):0
   const solid=objects.find(o=>!o.used&&['wood','bank','iron','rock'].includes(o.k)&&o.z>z&&o.z-z<5&&Math.abs(s.x-o.x)<.94)
-  say(danger?'¡Explota! Gira o esquiva.':solid?(solid.k==='rock'?'Roca · Mantén Gira':solid.k==='iron'?'Hierro · Salta y pulsa Slam':'Caja · Mantén Gira'):z<17?'Mantén Gira para romper las cajas.':z<24?'Gira para desviar la roca.':z<38?'Salta sobre la tortuga y rebota hasta el tejado.':z<42?'Rebota y atrapa la pluma.':z<64?'Hierro · Salta y pulsa Slam.':z<82?'Gira en punto. Cae con fuerza sobre la losa dura.':wash?'Pisa el tinte rojo.':gate?gate.x>0?'Rojo · Mantén Slide.':z<109?'Centro · Recoge la pluma.':'Rojo · Mantén Slide.':z<125?'Vuelve al centro y gira en la caja verde.':'¡Corre! Mantén Slide y salta al borde del hueco.')
+  say(danger?'¡Explota! Gira o esquiva.':solid?(solid.k==='rock'?'Roca · Mantén Gira':solid.k==='iron'?'Hierro · Salta y pulsa Slam':'Caja · Mantén Gira'):z<17?'Mantén Gira para romper las cajas.':z<24?'Gira para desviar la roca.':z<38?'Salta sobre la tortuga y rebota hasta el techo.':z<42?'Rebota y atrapa la pluma.':z<64?'Hierro · Salta y pulsa Slam.':z<82?'Gira en punto. Cae con fuerza sobre la losa dura.':wash?'Pisa el tinte rojo.':gate?gate.x>0?'Rojo · Mantén Slide.':z<109?'Centro · Recoge la pluma.':'Rojo · Mantén Slide.':z<125?'Vuelve al centro y gira en la caja verde.':'¡Corre! Mantén Slide y salta al borde del hueco.')
   s.vx+=(axis*5.6-s.vx)*dt*13;s.x=clamp(s.x+s.vx*dt,-2.45,2.45)
   if(action&&z>90&&(z<117.1||z>=126)&&!s.y)s.slide=.24
   const downhill=z>125&&s.slide>0&&!s.y
@@ -368,7 +368,7 @@ export function pilgrimage(main:any,signal:(k:string,data?:any)=>void,finish:()=
    main.coins+=s.gold;s.done=true;signal(s.gem?'gem':'good');finish()
   }
  }
- return {s,river,objects,step,jump,down,left,rooftop,get tip(){return s.tip},trail:{name:'Los tejados'},index:0}
+ return {s,river,objects,step,jump,down,left,rooftop,get tip(){return s.tip},trail:{name:'Los techos'},index:0}
 }
 export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrimage>,main:any,w:number,h:number){
  const {s,river,objects}=g,{box,line,poly,oval,at,text,draw}=ink(c)

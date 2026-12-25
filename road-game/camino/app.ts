@@ -977,7 +977,7 @@ if(course.id===1){
 }
 
 if(sideMode){
- el('copy').textContent='Busca el objeto en la aldea. Usa ↓ para actuar, bajar o lanzar. Salta dos veces para alcanzar los tejados. Si ves una flecha en el borde, ve en esa dirección.';
+ el('copy').textContent='Busca el objeto en la aldea. Usa ↓ para actuar, bajar o lanzar. Salta dos veces para alcanzar los techos. Si ves una flecha en el borde, ve en esa dirección.';
  el('start').textContent='Entrar en el mercado';if(course===twins){el('copy').textContent='Las puertas dobles cambian de sala con ↓. En azul las bandejas son estables. En rojo corres más, pero las bandejas se pliegan. Lleva objetos de un lado al otro.';el('start').textContent='Entrar a las salas'}
  if(course===forge){el('copy').textContent='El resplandor avisa antes de cada llamarada. Baja tras el muro con ↓ o salta por la pasarela. Golpea los bloques desde abajo. Pulsa ↓ para soltar la vasija.';el('start').textContent='Entrar al horno'}
  if(course===baths){el('copy').textContent='Usa ↓ para sumergirte y ↑ para volver a la superficie. Pulsa ↓ junto a la balsa al ver la luz verde. La corriente te lleva por debajo de las rejillas.';el('start').textContent='Explorar los baños'}
@@ -991,17 +991,17 @@ if(sideMode){
  if(course===cavern){el('copy').textContent='Evita las sombras. Cruza la columna por arriba o usa la semilla para pasar por el túnel. Lleva la piedra hasta la viga.';el('start').textContent='Entrar en la cueva'}
  if(course===inn){el('copy').textContent='Pasa bajo las mesas o salta las bandejas. Rebota sobre los sacos para llegar al desván. Lanza el balón antes de la red.';el('start').textContent='Entrar en la posada'}
  if(course===trial){el('copy').textContent='Salta cuando la onda roja alcance la baldosa. Rebota en el escalón de latón. El tercer golpe abre una escalera secreta.';el('start').textContent='Entrar al tribunal'}
- if(course===roofs){el('copy').textContent='Usa Acción en las ventanas y los toldos. Lleva el jarrón al balcón para abrir un atajo. Las palmeras quedan fuera del alcance de los chorros.';el('start').textContent='Subir a los tejados'}
+ if(course===roofs){el('copy').textContent='Usa Acción en las ventanas y los toldos. Lleva el jarrón al balcón para abrir un atajo. Las palmeras quedan fuera del alcance de los chorros.';el('start').textContent='Subir a los techos'}
  if(course===garden){el('copy').textContent='Acción sube a la balsa. Toca para saltar al ver el muelle verde. Sumérgete con Acción en los tramos azules. La rueda abre el viaje de regreso.';el('start').textContent='Cruzar en balsa'}
  if(course===prison){el('copy').textContent='Usa las bases azules para dejar o recuperar la llave. Las cadenas rojas avisan de una onda. Salta cada pulso y activa el cierre de bronce. La última placa tiene dos golpes.';el('start').textContent='Abrir las celdas'}
- if(course===mounts){el('copy').textContent='Mantén Acción para frenar en el hielo. En el ascensor espera a que las plataformas coincidan y toca para saltar. Evita las bolas de nieve.';el('start').textContent='Subir entre la nieve'}
+ if(course===mounts){el('copy').textContent='Mantén Acción para frenar en el hielo. En el elevador espera a que las plataformas coincidan y toca para saltar. Evita las bolas de nieve.';el('start').textContent='Subir entre la nieve'}
  if(course===abyss){el('copy').textContent='Las plataformas con grietas se rompen. Puedes subir por los laterales de piedra. La red devuelve al último rellano. Usa la luz para distinguir la puerta real.';el('start').textContent='Cruzar el precipicio'}
  if(course===tombs){el('copy').textContent='Sigue las figuras talladas. El farol abre un pasillo temporal. Vuelve al centro por la galería alta y activa las dos cerraduras.';el('start').textContent='Encender el farol'}
  if(course===trellis){el('copy').textContent='Cae sobre las hamacas y toca cuando la tela se tense para rebotar más alto. Usa las cuerdas para subir por los postes.';el('start').textContent='Subir al cenador'}
- if(course===city){el('copy').textContent='Usa Acción en el ascensor para subir un piso. Cruza las tres galerías, entrega el mensaje al anfitrión y camina hasta la luz detrás de las puertas.';el('start').textContent='Caminar hacia la luz'}
+ if(course===city){el('copy').textContent='Usa Acción en el elevador para subir un piso. Cruza las tres galerías, entrega el mensaje al anfitrión y camina hasta la luz detrás de las puertas.';el('start').textContent='Caminar hacia la luz'}
  if(course===dustHall){el('copy').textContent='Cuando parpadee la flecha, salta sobre la rejilla para subir con el aire. Evita el polvo por arriba o empuja el barril. Pulsa ↓ para actuar.';el('start').textContent='Entrar al desván'}
  if(course===interpreter){el('copy').textContent='Explora las tres plantas del patio. Salta dos veces para subir de piso o usa ↓ en la cadena. Pulsa ↓ para actuar. Mira a la izquierda y pulsa ↓ en un arco abierto para tomar un atajo.';el('start').textContent='Entrar al patio'}
- if(course===sinai){el('start').textContent='Subir al monte';el('copy').textContent='Mantén ↓ y pulsa ↑ para un gran salto. Usa ↓ junto a la cadena o al ascensor para subir. Salta contra la pared y vuelve a saltar para impulsarte.'}
+ if(course===sinai){el('start').textContent='Subir al monte';el('copy').textContent='Mantén ↓ y pulsa ↑ para un gran salto. Usa ↓ junto a la cadena o al elevador para subir. Salta contra la pared y vuelve a saltar para impulsarte.'}
 }
  const guide='Mantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.';
  el('gestures').textContent=sideMode?guide:'Arrastra para girar o mantén un lado. Toca para saltar. Desliza hacia abajo para frenar o usa Acción.';
