@@ -9,6 +9,7 @@ import cur from "./data/curriculum.json";
 import picsJson from "./data/pics.json";
 import v5 from "./data/vocab5000.json";
 import atlas from "./data/pictos-atlas.json";
+import unclear from "./data/pics-unclear.txt?raw";
 import sentencesBest from "./data/sentences-best.json";
 import { VILLAGES } from "./villageData";
 
@@ -147,11 +148,14 @@ export function shortGloss(en: string, max = 26): string {
   const cut = en.slice(0, max + 1).replace(/\s+\S*$/, "").replace(/[\s,;(]+$/, "");
   return cut.length >= 3 ? cut : en.slice(0, max);
 }
+/** Pictures that do not say their word: not shown (the word is asked with its meaning) until a new drawing enters the atlas. */
+const UNCLEAR = new Set((unclear as string).split("\n"));
 export const ALL_WORDS: Word[] = (v5 as V5[]).map((r) => {
   const o = OLD_BY_ES.get(r.es.toLowerCase());
   const a = AT[r.id];
   const enFull = r.es === "este" ? "east" : o?.en ?? r.en, en = shortGloss(enFull); // "este" is taught as the direction, next to norte / sur / oeste
-  return { id: o?.id ?? r.id, es: o?.es ?? r.es, en, ...(en !== enFull ? { enLong: enFull } : {}), say: o?.say, emoji: a ? `pic:${a[0]}:${a[1]}` : (o?.emoji || r.emoji || ""), cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
+  const em = o?.emoji || r.emoji || "";
+  return { id: o?.id ?? r.id, es: o?.es ?? r.es, en, ...(en !== enFull ? { enLong: enFull } : {}), say: o?.say, emoji: a ? `pic:${a[0]}:${a[1]}` : UNCLEAR.has(`${o?.es ?? r.es}|${em}`) ? "" : em, cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
 });
 /** One sense-checked example sentence per word (Tatoeba, CC BY 2.0 FR), spoken by the F5 voice; shown when a word is first met. */
 const SENT = new Map<string, { es: string; en: string }>();

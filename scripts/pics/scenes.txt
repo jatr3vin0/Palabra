@@ -1,0 +1,14 @@
+# sheet | word | what the picture shows (one line for the painter). One sheet = 12 pictures, 4 across x 3 down, in this order.
+# Rule: the picture alone must say the word, next to the other pictures of a question. Read docs/PALABRA-BIBLE.md §12, step 5b.
+1|manzana|one shiny red apple with a green leaf
+1|perro|a happy brown puppy standing on its four legs, side view, tail up, tongue out (clearly a dog, not a teddy bear)
+1|casa|a small cosy stone house with a brown tiled roof, a chimney and a blue door
+1|suelo|the corner of an empty room: the walls are pale grey and plain, the wooden floor is bright orange-brown and glows, and one big yellow arrow points DOWN at the floor
+1|techo|the same corner of an empty room seen from below: the walls are pale grey and plain, the wooden ceiling is bright orange-brown and glows, and one big yellow arrow points UP at the ceiling
+1|regalo|one gift box in red paper with a big golden bow
+1|hola|the boy faces us, big open smile, one hand raised high, waving hello
+1|adiós|the boy with a backpack walks away from us down a small path, turns his head back and waves goodbye
+1|muchas gracias|the girl hugs a gift she has just been given with one arm, her other hand on her heart, eyes shining, very thankful; the giver's open hand is still reaching in from the side
+1|buenos días|the girl sits up in bed and stretches both arms, big yellow sun rising in the window behind her
+1|buenas noches|the boy sleeps in bed under a blue blanket, moon and stars in the dark window behind him
+1|camino|a winding dirt path that goes from the front, between green hills, to the horizon

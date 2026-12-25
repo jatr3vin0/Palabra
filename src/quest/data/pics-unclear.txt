@@ -1,0 +1,551 @@
+# es|picture: pictures that do not say their word (read one by one, 25 Dec 2026). The word is asked with its meaning until it has a new drawing;
+# a drawing in pic_overrides.json lifts it by itself.
+santuario|⛪
+luz|💡
+buenos días|🌅
+buenas tardes|🌇
+buenas noches|🌙
+adiós|🚶
+hasta luego|👋🕒
+gracias|🙏
+mucho gusto|🤝
+la carga|🎒
+el polvo|💨
+la batalla|⚔️
+la fe|✝️
+la esperanza|✨
+hasta mañana|📆
+me llamo|📛
+¿Cómo te llamas?|🙋❓
+¿Cómo se llama usted?|🧑‍💼❓
+usted|🧑‍💼
+¿y tú?|➕👉
+¿y usted?|➕🧑‍💼
+soy|🙋
+eres|👉🟰
+es|🟰
+muchas gracias|💐
+de nada|😊
+perdón|🙇
+disculpe|✋
+lo siento|😔
+mi|👈🙋
+bueno|😇
+Dios|🌟✝️
+día|🌞
+principio|🔰
+creó|🛠️🌍
+vio|👁️✨
+era|⏪
+tinieblas|🌫️🌑
+mañana|📅➡️
+tienes|👉🤲
+años|🎂
+lunes|1️⃣📅
+martes|2️⃣📅
+miércoles|3️⃣📅
+jueves|4️⃣📅
+viernes|5️⃣📅
+sábado|6️⃣📅
+domingo|7️⃣📅
+hoy|📍
+hora|🕐
+¿Cómo está el tiempo?|🌦️❓
+hace sol|😎
+verano|🏖️
+primavera|🌸
+qué|❓
+cómo|🤷
+dónde|📍❓
+quién|👤❓
+cuándo|⏰❓
+cuál|☝️❓
+hay|👀📦
+está|📍
+tengo|🙋🤲
+me gusta|😍
+dice|💬
+paz|☮️
+vamos|🚶‍♂️
+quieres|👉💭
+hacer|🔨
+también|➕
+muy|💯
+ahora|⏱️
+bonita|🌺
+aquí|📌
+perdición|🔥🏙️
+están|📍📍
+cree|🙏💭
+obedece|🙇‍♀️
+nada|🚫
+nadie|👤🚫
+nunca|🔁🚫
+tampoco|➖➖
+por qué|🤔❓
+porque|🔗
+patio|🏛️⛲
+tiene|🙂🤲
+tienen|👥🤲
+tu|☝️🙂
+su|🧑🔗
+nuestro|👥🔗
+de|📤
+mío|🙋✅
+en|📍🔲
+sobre|⏫
+entre|↔️
+detrás|🧍⏪
+delante|🧍⏩
+cerca|🔎
+lejos|🏔️↔️
+junto a|👫
+recto|⏩
+arriba|🔼
+abajo|🔽
+carro|🛻
+voy|🚶➡️
+va|🧑➡️
+van|👥➡️
+ve|🟢👉
+ven|🤙
+dobla|🔀
+sigue|⏭️
+a|➡️🎯
+al|➡️🏛️
+cuesta|🏷️❓
+púrpura|🟪
+esta|👇♀️
+esto|👇
+estos|👇👇
+estas|👇👇♀️
+ese|👉🔸
+esa|👉🔹
+me levanto|🛏️⬆️
+te levantas|👉🛏️⬆️
+se levanta|🧑🛏️⬆️
+nos levantamos|👥🛏️⬆️
+me lavo|🚿
+me visto|👚
+me peino|💇
+temprano|🐓
+siempre|♾️
+después|⏭️🕐
+tenemos|👥🤲🤲
+sano|😄
+leproso|🧍🩹
+te duele|👉😖
+le duele|🧑😖
+tío|👨‍🦱
+tía|👩‍🦰
+primo|🧑‍🤝‍🧑👦
+prima|🧑‍🤝‍🧑👧
+mis|👈🙋🙋
+tus|☝️🙂🙂
+sus|🧑🔗🔗
+nuestra|👥🔗♀️
+nuestros|👥🔗🔗
+malo|😈
+amable|🤗
+generoso|🎁🙂
+humilde|🙏🌾
+orgulloso|🦚
+celoso|😒
+paciente|⏳
+tuyo|👉✅
+suyo|🧑✅
+fiel|🐕
+entró|🚪➡️
+peleó|🥊⏪
+respondió|💬↩️
+salió|🚪⬅️
+volvió|↩️🚶
+subió|⬆️🧗
+bajó|⬇️🚶
+llegué|🙋🏁
+llegaste|👉🏁
+llegó|🧑🏁
+llegaron|👥🏁
+honda|🎯
+ayer|📅⏪
+entonces|⏺️
+luego|🕒➡️
+por fin|🏁😅
+llamó|📞
+red|🕸️
+pescador|🎣
+trabajó|🛠️⏪
+escucharon|👥👂⏪
+vas|👉🚶➡️
+cuestan|🏷️🏷️❓
+se levantan|👥⬆️
+a veces|🌗
+almuerzo|🥪
+parque|🏞️
+hotel|🏩
+piso|🏢
+tarjeta|💌
+fiesta|🪅
+regalo|🎀
+canción|🎤
+foto|📷
+el viajero|🧳🚶
+llegar|🏁
+salir|🚶‍♂️🚪
+volver|↩️
+perderse|🧭
+encontrar|🔍
+seguro|🔐
+despacio|🐢
+rápido|🐇
+descansar|🛋️
+la posada|🏨
+el compañero|🚶🚶
+el corazón|🫀
+la espalda|🧍🎒
+doler|😣
+curar|🩺
+la herida|🩸
+fuerte|🏋️
+débil|🥀
+la fuerza|💪💥
+el pescado|🐠
+el banquete|🍖
+probar|👅
+amargo|🍋
+compartir|🤲
+la bendición|🙌✨
+dar gracias|🙏🏼
+el precio|💲
+gastar|💸
+ahorrar|🏦
+probarse|👗🪞
+la talla|📏
+la túnica|👘
+el manto|🧣
+pronto|⌚
+muchas veces|🔁🔁🔁
+el futuro|🔮
+el pasado|📜
+el presente|📍🕐
+esperar|⌛
+prometer|🤞
+planear|📝🗺️
+decidir|✅
+la promesa|🤙📜
+la semana que viene|📆➡️
+el año pasado|🗓️⏪
+el enojo|💢
+la paz|🕊️☮️
+la paciencia|🐌⏳
+la bondad|🤗❤️
+valiente|🦸
+cobarde|🐔
+sabio|🦉
+necio|🤡
+honesto|⚖️
+confiar|🤝🏽
+perdonar|🤝💞
+cine|🍿
+universidad|🏛️
+salud|⚕️
+joven|🧑
+adulto|🧑‍🦱
+novia|💑
+esposa|👰
+comer|🥄
+beber|🧃
+saltar|🦘
+caminar|👣
+volar|🪁
+creer|🙏🤍
+opinar|🗨️💭
+estar de acuerdo|🤝✅
+tener razón|✅🧠
+equivocarse|🙈❌
+quizás|🤔
+probablemente|🎲🤔
+seguramente|✅💯
+en mi opinión|👈💭
+por un lado|☝️⚖️
+por otro lado|✌️⚖️
+sin embargo|↩️⚡
+por eso|👉💡
+además|➕➕
+aunque|🌧️☀️
+sin duda|💯😌
+la verdad|🌟💎
+el trabajo|🛠️
+el empleo|💼
+el jefe|🧑‍💼👔
+el siervo|🙇‍♂️
+el salario|💵📅
+el deber|📌🫡
+la responsabilidad|🎒⚖️
+cumplir|✔️🤝
+ayudar|🆘
+servir|🍵
+dirigir|🧭➡️
+obedecer|🧒👍
+el esfuerzo|😤💪
+el éxito|🥇🎉
+el fracaso|😞💔
+lograr|🎯✅
+la reunión|👥🪑
+la comunidad|🏘️🤝
+el vecino|🏠👨
+la limosna|🪙🤲
+la hospitalidad|🚪🫖
+el huésped|🛎️
+congregarse|👥⛪
+la alabanza|🙌🎶
+el sermón|🗣️📖
+la ofrenda|🧺🙏
+el culto|⛪🕯️
+el ministerio|🕊️🛠️
+la unidad|🔗👥
+el prójimo|🤝🧍
+la tierra|🌍
+el cielo|🌌
+el trueno|🌩️
+sembrar|🌱🤲
+cosechar|✂️
+el fruto|🍑
+la semilla|🌰
+la raíz|🌿🪴
+florecer|🌺
+la creación|🌍🌟
+el problema|❗
+la solución|💡✅
+la dificultad|⛰️😓
+resolver|🧩✅
+intentar|🔁💪
+romper|💔
+perder|📉
+resistir|🛡️😤
+caer|🍃
+la prueba|📝🔥
+soportar|🏋️😣
+vencer|🥇
+bajar|🔻
+entrar|🔑🚪
+mirar|🔭
+vender|🏷️🤝
+abrir|🗝️
+usar|🧰
+respuesta|💬✅
+jugador|🏅
+equipo|🏐
+deporte|🏀
+campeón|🏅
+puerto|⚓
+ruta|🧭🛣️
+carretera|🚧🛣️
+barrio|🏙️🏘️
+aire|🫧
+clima|🌡️🌍
+bonito|🌈
+hermoso|🦋
+lindo|🐰
+loco|🥴
+tonto|🙃
+fácil|🟢
+difícil|🔴
+largo|↔️🪢
+corto|🤏
+el argumento|🗣️📌
+la razón|🧠💡
+la consecuencia|🎳💥
+la causa|❓💡
+el propósito|🎯🧭
+demostrar|📊👆
+afirmar|☝️✅
+negar|🙅
+admitir|🙋✋
+reconocer|👀🤝
+apoyar|🤝🧱
+rechazar|🙅‍♂️✋
+convencer|🗣️🤝
+la evidencia|🔍📄
+la conclusión|🏁📝
+contradecir|⚡🗣️
+suponer|🤔🎲
+sugerir|💡👉
+advertir|⚠️🗣️
+el compromiso|🤝🔒
+la gracia|🎁👑
+la misericordia|🤲💗
+el arrepentimiento|😢🙏
+arrepentirse|🙇💔
+la conciencia|🧠⚖️
+la culpa|😔🔨
+la salvación|🛟✝️
+la redención|⛓️🔓
+el pecado|🍎❌
+la santidad|😇✨
+la humildad|🙇🌱
+la gratitud|🙏💛
+la fidelidad|🐕❤️
+el perdón|🕊️🤍
+la sabiduría|🦉📚
+el discernimiento|🔍⚖️
+la eternidad|♾️🌌
+la justicia|⚖️
+la injusticia|⚖️❌
+el derecho|📜🛡️
+el castigo|⛓️🔒
+la libertad|🕊️🔓
+la esclavitud|⛓️👤
+el pobre|🥣
+la pobreza|🥣🕳️
+el gobierno|🏛️🏳️
+el rey|👑
+el pueblo|👥🏘️
+la guerra|💣
+el huérfano|🧒🏿
+la viuda|🖤
+defender|🛡️🙌
+oprimir|⬇️⛓️
+la confianza|🤝🔒💚
+la desconfianza|🤨🔒
+la envidia|😒💚
+los celos|👀💔
+la soledad|🧍🌫️
+la decepción|😞🎈
+reconciliar|🤝💕
+la lealtad|🐕‍🦺
+la traición|🗡️👤
+traicionar|🗡️🤝
+el rencor|😠🧱
+la compasión|🥺🤲
+la ternura|🧸💗
+la angustia|😫🌀
+la serenidad|😌🏞️
+el anhelo|🌠💭
+cuidado|🚸
+memoria|🐘
+palabra|🅰️💬
+frase|🗨️
+idioma|🗣️🌐
+cocina|🍳
+habitación|🛏️🚪
+oro|💛
+plata|🥈
+museo|🏺
+trabajar|💼
+preguntar|🙋❓
+contar|🔢🗣️
+empezar|🚦
+terminar|🏁✅
+recibir|📥
+enviar|📨
+cambiar|🔄
+mover|↔️
+sentir|💓
+morir|🥀
+crear|🎨
+minuto|⏱️
+segundo|⏲️
+siglo|🕰️💯
+artículo|📰
+revista|📕
+no obstante|🚧➡️
+a pesar de|⛈️🚶
+con respecto a|📌👀
+en cuanto a|📌🗣️
+por consiguiente|➡️✅
+de hecho|✔️🔎
+en efecto|✔️👍
+a propósito|💡➡️
+en definitiva|🏁⚖️
+si bien|⚖️☝️
+dado que|🔗📌
+puesto que|🔗✅
+así pues|💡👌
+ahora bien|⏱️➡️
+por lo tanto|➕➡️
+en resumidas cuentas|📝✂️
+la voluntad|💪🧠
+el destino|🛤️🔮
+la providencia|👁️🙏
+el misterio|🕵️❓
+la apariencia|🎭
+la esencia|💎🫀
+el sentido|🧭💬
+la paradoja|♾️🔄
+el dilema|🔀❓
+la virtud|🌟🧑
+el vicio|🚬❌
+la prudencia|🐍👀
+la templanza|⚖️🍷
+la perseverancia|🧗🔁
+la renuncia|🚪👋
+el sacrificio|🔥🙏
+la plenitud|🌕
+poco a poco|🐢🐢
+paso a paso|👣👣
+a pesar de todo|⛈️💪
+de repente|⚡
+sin querer|🙈🤷
+de memoria|🧠📖
+en vano|🕳️🏃
+tener paciencia|⏳😌
+dar la mano|🤝🖐️
+perder la fe|🕯️💨
+a solas|🧍🌌
+sano y salvo|✅🛟
+día tras día|📅📅📅
+de todo corazón|🫀💯
+con todo gusto|😊👍
+tomar en cuenta|📌🧠
+hacer caso|👂✅
+echar de menos|💭💔
+el peregrino|🥾🧳
+la peregrinación|🛤️🥾
+la senda|🌲🥾
+el abismo|🕳️⬇️
+la aflicción|😢⛈️
+el júbilo|🎉🎶
+el cántico|🎶
+el salmo|🎼
+la parábola|📖🌾
+el profeta|🧙
+la profecía|🔮📜
+la gloria|🌟
+el resplandor|✨🌟
+matizar|🎨🔍
+esclarecer|💡🔦
+discernir|🔍🤔
+ponderar|⚖️💭
+sopesar|⚖️🤲
+menoscabar|🪓📉
+ensalzar|👑🙌
+enaltecer|🏆🙌
+fomentar|🌱💦
+acatar|🧎📜
+desistir|🏳️
+persistir|🧗💪
+perseverar|🏃‍♂️🔁
+cavilar|🤔💭
+ahondar|⛏️⬇️
+inferir|🔎➡️
+aludir|☝️💬
+exhortar|📣🤝
+amonestar|☝️⚠️
+la sensatez|🧠⚖️🙂
+la mesura|📏🙂
+la insensatez|🤪
+la soberbia|🦚👑
+la mansedumbre|🐑😌
+la austeridad|🥖💧
+la clemencia|🕊️⚖️
+la rectitud|📏✔️
+la integridad|🧱💎
+la entereza|🏔️🙂
+el sosiego|🛋️😌
+el desasosiego|🌪️😟
+la presunción|🦚
+la codicia|🤑
+la avaricia|💰🔒
+la generosidad|🎁🤲
+el desprendimiento|🎁👋

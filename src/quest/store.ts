@@ -5,6 +5,8 @@
  * localStorage only; corrupt data falls back to fresh state, never a crash.
  */
 import { ALL_WORDS, BY_ID, MUNDO, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
+import { clash } from "./clash";
+export { clash } from "./clash";
 import { GAP, MASTERED_BOX, isNew, newCard, newPerTen, plan as srsPlan, review, stageOf as cardStage, type Card } from "./srs";
 import { STATION_COUNT, stationWords, unlockedWords, STATIONS } from "./stations";
 import { warm as warmUp } from "./engage/director";
@@ -117,8 +119,15 @@ export function stageOf(id: string): 0 | 1 | 2 | 3 {
   return cardStage(rec(id));
 }
 /** Words not yet introduced, in teaching order: the most useful ones not met yet come first, wherever on the road the player is. */
+let introKey = "", intro: Word[] = [];
+/** …three words with a picture for every one that no picture can say, so the first hours are pictures and the small useful words (es, de, tengo) still come. */
 export function introQueue(): Word[] {
-  return pool();
+  const ws = pool(), key = `${ws.length}|${ws[ws.length - 1]?.id}`;
+  if (key === introKey) return intro;
+  const pic = ws.filter((w) => w.emoji), text = ws.filter((w) => !w.emoji), out: Word[] = [];
+  for (let i = 0, j = 0; i < pic.length || j < text.length; ) { for (let k = 0; k < 3 && i < pic.length; k++) out.push(pic[i++]); if (j < text.length) out.push(text[j++]); }
+  introKey = key;
+  return (intro = out);
 }
 /** The next few words the child has never met (picturable ones first), for the "palabras nuevas" lesson card before a game. */
 export function teachSet(n = 4): Word[] {
@@ -131,7 +140,6 @@ export function teachSet(n = 4): Word[] {
   const fresh = introQueue().filter((w) => stageOf(w.id) === 0 && w.es.length <= 18);
   const pics = fresh.filter((w) => w.emoji);
   const out: Word[] = [];
-  const clash = (a: Word, b: Word) => a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
   for (const w of [...pics, ...fresh.filter((x) => !x.emoji)]) {
     if (out.length >= n) break;
     if (!out.some((o) => clash(o, w))) out.push(w);
@@ -177,8 +185,13 @@ let metKey = "", metAhead: Word[] = [];
 export function pool(): Word[] {
   const base = unlockedWords(route()), key = `${route()}|${Object.keys(M()).length}`;
   if (key !== metKey) { metKey = key; metAhead = ALL_WORDS.slice(base.length).filter((w) => M()[w.id]); }
-  return metAhead.length ? [...base, ...metAhead] : base;
+  if (route() > PICTURES_ONLY) return metAhead.length ? [...base, ...metAhead] : base;
+  if (early.key !== key) early = { key, ws: [...base, ...metAhead].filter((w) => w.emoji) };
+  return early.ws;
 }
+/** Up to this stop the games ask only words with a clear picture (owner: more pictures than words). A word still waiting for its drawing is played on the road, and joins the games with the drawing or after this stop. */
+const PICTURES_ONLY = 2;
+let early: { key: string; ws: Word[] } = { key: "", ws: [] };
 export function unlockedCount(): number {
   return unlockedWords(route()).length;
 }
@@ -215,12 +228,6 @@ export function weakWords(n = 8): Word[] {
 let noNew = false;
 /** Review-only stops (the Arbour, Beulah…): the engine asks only words already learned. */
 export function setNoNew(v: boolean): void { noNew = v; }
-const LOOKALIKE = [["montaña", "colina"]]; // pictures nobody could tell apart
-const bare = (t: string) => t.toLowerCase().replace(/^(el|la|los|las|the) /, "");
-/** Two words that must never be offered as answers to the same question: same word (with or without its article), same meaning, same or look-alike picture. */
-export function clash(a: Word, b: Word): boolean {
-  return bare(a.es) === bare(b.es) || bare(a.en) === bare(b.en) || (!!a.emoji && a.emoji === b.emoji) || LOOKALIKE.some((g) => g.includes(a.es) && g.includes(b.es));
-}
 export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = []): Word[] {
   const cand = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22);
   const byId = new Map(cand.map((w) => [w.id, w]));
