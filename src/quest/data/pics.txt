@@ -162,7 +162,7 @@ médico|🧑‍⚕️
 dolor|🤕
 medicina|💊
 fiebre|🌡️
-leproso|🤢
+leproso|🧍🩹
 me duele|😖
 # family and character
 tío|👨‍🦱

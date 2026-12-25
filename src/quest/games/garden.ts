@@ -384,9 +384,9 @@ export function garden(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#10292d";
     g.fillRect(0, 0, 720, 1000);
-    label(g, "◆ " + floor + " / 3", 112, 167, 24);
-    if (!(keys === 2 && floor === 3 && duel < 3)) label(g, "→ " + hops, 360, 167, 23);
-    label(g, "◆ " + keys + " / 2", 597, 167, 24, "#ffda65");
+    label(g, "◆ " + floor + " / 3", 112, 180, 22);
+    if (!(keys === 2 && floor === 3 && duel < 3)) label(g, "→ " + hops, 360, 180, 22);
+    label(g, "◆ " + keys + " / 2", 597, 180, 22, "#ffda65");
     surround(g, X(0), X(10), 60, Y(0), Y(120), 54, (x, y, k) => {
       slab(g, x - 30, y - 29, 60, 59, "#234d40", 7);
       slab(g, x - 29, y - 30, 58, 50, stone[(district + floor - 1) % 5], 9);
@@ -433,7 +433,7 @@ export function garden(c: GameCtx, radio = false) {
       label(g, "↑", 360, 333, 34);
     }
     if (keys === 2 && floor === 3 && duel < 3) {
-      label(g, "◆".repeat(duel) + "◇".repeat(3 - duel), 360, 170, 26);
+      label(g, "◆".repeat(duel) + "◇".repeat(3 - duel), 360, 181, 24);
       label(g, "◆", X(arenas[duel]), Y(arenas[duel]), 33);
       ring(g, X(arenas[duel]), Y(arenas[duel]), 30, "#ff6565", 1 - lunging / 4.8);
     }

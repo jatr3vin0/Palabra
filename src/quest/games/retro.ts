@@ -395,8 +395,8 @@ export const barriles: GameDef = mission({
       draw(g) {
         scenery(g, ctx.t);
         if (returning <= 0 && wait <= 0) {
-          slab(g, 225, 806, 270, 63, "#10213a", 16);
-          txt(g, "◷ " + Math.ceil(clock) + "   ✦ " + points, 360, 839, {
+          slab(g, 92, 806, 270, 63, "#10213a", 16);
+          txt(g, "◷ " + Math.ceil(clock) + "   ✦ " + points, 227, 839, {
             size: 29,
             color: clock < 15 ? "#ff8052" : "#ffd972",
           });

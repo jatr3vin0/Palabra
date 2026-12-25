@@ -476,9 +476,9 @@ export function orchard(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#112c30";
     g.fillRect(0, 0, 720, 1000);
-    msg(g, "◆ " + zone + " / 3", 95, 172);
-    msg(g, String(score).padStart(6, "0"), 360, 172, 25, "#fdd971");
-    msg(g, "● " + eaten + " / " + quota(), 613, 172, 26, "#ff937b");
+    msg(g, "◆ " + zone + " / 3", 95, 181, 23);
+    msg(g, String(score).padStart(6, "0"), 360, 181, 23, "#fdd971");
+    msg(g, "● " + eaten + " / " + quota(), 613, 181, 23, "#ff937b");
     surround(g, X(0), X(N - 1), 56, Y(0), Y(143), 48, (x, y, k) => {
       oval(g, x, y + 10, 34, 24, "#0b2024");
       oval(g, x, y - 2, 32, 26, k % 3 ? "#2c6b4a" : "#3b8158");

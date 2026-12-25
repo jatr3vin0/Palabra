@@ -425,9 +425,9 @@ export function chase(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#0d132c";
     g.fillRect(0, 0, 720, 1000);
-    label(g, "⚑ " + map + " / 2", 96, 172, 23);
-    label(g, String(points).padStart(6, "0"), 360, 172, 24, "#ffd271");
-    label(g, "● " + dots.size, 618, 172, 24);
+    label(g, "⚑ " + map + " / 2", 96, 181, 22);
+    label(g, String(points).padStart(6, "0"), 360, 181, 22, "#ffd271");
+    label(g, "● " + dots.size, 618, 181, 22);
     const counts = [0, 0, 0, 0];
     for (const h of hunters) counts[quadrant(h.a)]++;
     const safe = counts.indexOf(Math.min(...counts));
