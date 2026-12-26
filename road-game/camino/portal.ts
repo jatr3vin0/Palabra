@@ -14,8 +14,8 @@ const portalEase=(n:number)=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*
 /** `gates`: asked one after the other in the same flight; every next one comes faster and pays more. */
 export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>void){
  let gate=gates[0],turn=0,chain=0
- const river=setup.swift&&setup.id===1
- const [glow,warm,deep]=river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2
+ const [glow,warm,deep]=market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -53,6 +53,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
    if(river)setup.lose('splash')
+   if(market&&setup.finale&&turn>=gates.length-5)setup.lose('bell')
    setup.sfx('shatter');s.speed=3.4
    if(main.lives<Math.min(setup.maxLives,main.answerHearts??Infinity)){main.lives++;s.prize='heart'}else{s.won=5*(setup.swift?Math.min(3,chain+1):chain+1);main.coins+=s.won;s.prize='coins'}
    chain++
@@ -126,7 +127,39 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(river&&painter){
+  if(market&&painter){
+   const horizon=portalEye+54
+   const clear=setup.finale?portalEase((finishRun+(s.phase==='hit'&&s.right?portalEase(age/.4):s.phase==='exit'?1:0))/5):0
+   const scroll=Math.sin(s.travel*.08)*65
+   // Facing shop windows reflect the market. The reflected world
+   // dissolves with the last five impacts, leaving the open arch.
+   c.save();c.translate(L,T)
+   painter.back(c,FW,FH,2,0,scroll,.34)
+   c.save();c.globalAlpha=1-clear
+   c.beginPath();c.rect(FW/2,0,FW/2,FH);c.clip()
+   c.translate(FW,0);c.scale(-1,1);painter.back(c,FW,FH,2,0,scroll,.34)
+   c.restore();c.restore()
+   c.save();c.translate(L,horizon+FH);c.scale(1,-1)
+   painter.back(c,FW,FH,2,0,-scroll,.22);c.restore()
+   const ice=c.createLinearGradient(0,horizon-230,0,horizon+400)
+   ice.addColorStop(0,'rgba(41,18,70,'+(.42-.26*clear)+')')
+   ice.addColorStop(.34,'#ffd78677');ice.addColorStop(.39,'#3982aba8');ice.addColorStop(1,'#141038eb')
+   c.fillStyle=ice;c.fillRect(L,T,FW,FH)
+   for(const dir of [-1,1]){
+    const a=(s.travel*.29)%9
+    c.save();c.translate(W/2+dir*(213+36*a),horizon+53+a*a*2.6)
+    c.scale(-dir,1);c.globalAlpha=Math.min(1,a,9-a)
+    const art=setup.finale||main.n>=19?'mill':main.n>=14?'lamp':'mirror'
+    const size=(190+22*a)*(1-clear*.82)
+    painter.prop(c,art,size*.7,size,s.t)
+    c.restore()
+   }
+   if(setup.finale){
+    const size=175+clear*335
+    c.save();c.translate(W/2,horizon+95+clear*162)
+    painter.prop(c,'arch',size,size,s.t);c.restore()
+   }
+  }else if(river&&painter){
    // Each crossing is further downstream. Reeds give way to spray and
    // the bank rises into view as the player brings the raft to Help.
    const rapids=setup.finale?portalEase((finishRun+1)/5):0
@@ -191,7 +224,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
