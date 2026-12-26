@@ -269,6 +269,23 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    }
   }
   still=false;if(painted)dimRoom('arbor',dark,'#0a1230',.66);
+  if(painted&&s.paired&&painter){
+   if(s.room===4){
+    const dusk=Math.max(0,Math.min(1,(s.x-39)/29))
+    c.save();c.fillStyle='rgba(25,18,62,'+(.47*dusk)+')';c.fillRect(0,0,W,H)
+    if(X(69)<W+size*5){
+     c.translate(X(69),Y(23))
+     painter.prop(c,'arch',8*size,5.2*size,t)
+    }
+    c.restore()
+   }
+   // The messenger stays just ahead as the path turns back downhill.
+   if(s.n>1&&s.room!==4&&goal()?.[3]!=='bird'){
+    const x=s.x+3.5*Math.sin(t*1.1)
+    c.save();c.translate(X(x),Y(s.y+2.64+.35*Math.sin(t*3)))
+    c.scale(Math.cos(t*1.1)<0?-1:1,1);painter.prop(c,'dove',size*1.19,size*.92,t);c.restore()
+   }
+  }
   if(dark&&s.carry==='firefly'){const glow=c.createRadialGradient(X(s.x),Y(s.y+1),0,X(s.x),Y(s.y+1),size*5);glow.addColorStop(0,'#ffe27d90');glow.addColorStop(1,'#ffe27d00');c.fillStyle=glow;c.fillRect(0,0,W,H)}
   if(s.room===3)for(let i=0;i<38;i++)line(brown,9,X(72+i/2),Y(16*(1-(i/38)**2)),X(72+(i+1)/2),Y(16*(1-((i+1)/38)**2)));
  }else
@@ -992,8 +1009,15 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.projectile)paint(s.throwX,s.throwY,s.projectile);
  if(s.fx)for(let j=0;j<9;j++)star(X(s.x+1.4*Math.cos(j*7)),Y(s.y+.7+Math.sin(j*7)),s.fx*size*.24,yellow);
  if(s.hill&&s.burden)paint(s.x-.4*s.dir,s.y+.5,'bag',.98); // the burden rides on his back, behind him: never over his body
+ const doze=s.paired&&s.arbor&&s.room===4&&art==='chair'?Math.min(1,s.charge/1.36):0
+ if(doze&&painter){
+  const drop=Math.max(0,Math.min(1,(doze-.21)*1.65))
+  c.save();c.translate(X(s.x-.74-drop*.88),Y(s.y+.98*(1-drop*drop)))
+  c.rotate(-.31-.64*Math.sin(drop*Math.PI))
+  painter.prop(c,'paper',size*1.48,size*1.24,t);c.restore()
+ }
  const up=s.y+(s.cart?.36:0) // in a cart he stands a little higher, and what he carries goes up with him
- at(X(s.x),Y(up),size*.014*s.body,()=>{if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow&&!waving())c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
+ at(X(s.x),Y(up),size*.014*s.body,()=>{if(doze)c.rotate(.36*doze*s.dir);if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow&&!waving())c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
  if(s.cart){world('flush',c,true);at(X(s.x),Y(s.y),size*.0165,()=>{c.scale(s.dir,1);draw('wagon',t)})} // he stands IN the cart: its side is in front of his legs, and it jumps with him
  if(s.helmet&&(s.twins||s.level>=13))oval(X(s.x),Y(up+.73),size,size,'#8bdcff80');
  if(s.helmet&&!s.twins&&s.level<13)paint(s.x,up+1.38,'helm',.93);

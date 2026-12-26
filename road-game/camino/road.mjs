@@ -138,9 +138,9 @@ function portal(main    ,gates             ,setup            ,finish         ){
  const two=()=>gate.options.length===2
  const laneOf=(index       )=>two()?(index?1:-1):index-1
  const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8,bath=setup.swift&&setup.id===9
- const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12,hollow=setup.swift&&setup.id===13,peak=setup.swift&&setup.id===14
+ const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12,hollow=setup.swift&&setup.id===13,peak=setup.swift&&setup.id===14,arbor=setup.swift&&setup.id===15
  let sparks=0,heading=1
- const [glow,warm,deep]=peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -185,7 +185,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
-   if(peak&&setup.finale&&turn>=gates.length-5){
+   if((peak||arbor)&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose(turn===gates.length-1?'bell':'grow')
    }
@@ -288,7 +288,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -314,7 +314,39 @@ function portal(main    ,gates             ,setup            ,finish         ){
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(peak&&painter){
+  if(arbor&&painter){
+   const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0
+   const dawn=setup.finale?(sparks-(s.phase==='hit'&&s.right&&finishRun>=0?1-portalEase(age/.42):0))/5:.26
+   const x=W/2,y=portalEye+63
+   c.save();c.translate(L,T)
+   painter.back(c,FW,FH,15,4,Math.sin(s.t*.24)*148,.26)
+   c.fillStyle='rgba(26,13,61,'+(.74-.57*dawn)+')';c.fillRect(0,0,FW,FH);c.restore()
+   for(let j=0;j<12;j++){
+    const f=(s.travel*.029+j/12)%1,q=f*f,side=j%2?1:-1
+    const dx=145+q*820,w=125+q*635
+    if(dx-w/2>FW/2)continue
+    c.save();c.translate(x+side*dx,y+q*658)
+    c.globalAlpha=Math.min(1,f*7,8*(1-f))
+    painter.prop(c,j%3?'art:r-nighttree':'pine',w,w*1.7,s.t);c.restore()
+   }
+   c.save();c.translate(x,y+exit*132)
+   const r=101+215*dawn+exit*64,ray=c.createRadialGradient(0,-108,0,0,-108,r)
+   ray.addColorStop(0,'#fffed6');ray.addColorStop(.45,'#ffb34aaf');ray.addColorStop(1,'#ffdd8300')
+   c.fillStyle=ray;c.fillRect(-r,-108-r,r*2,r*2)
+   if(setup.finale){
+    c.save();c.globalAlpha=Math.min(1,dawn*2)
+    painter.prop(c,'cast:resplandeciente',140+dawn*92,150+dawn*105,s.t)
+    c.restore()
+   }
+   c.translate(165*Math.sin(s.t*1.6)*(1-exit),-142+40*Math.cos(s.t*3.2)+exit*148)
+   c.scale(Math.cos(s.t*1.6)<0?-1:1,1)
+   painter.prop(c,'dove',132,119,s.t)
+   if(setup.finale){
+    c.translate(0,44+exit*56);c.rotate(.2*Math.sin(s.t*4))
+    painter.prop(c,'paper',60+dawn*51+exit*121,65+exit*130,s.t)
+   }
+   c.restore()
+  }else if(peak&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.2):0
    const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
    const x=W/2,y=portalEye+38
@@ -804,7 +836,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -5344,6 +5376,23 @@ function sideView(c                         ,g                            ,W    
    }
   }
   still=false;if(painted)dimRoom('arbor',dark,'#0a1230',.66);
+  if(painted&&s.paired&&painter){
+   if(s.room===4){
+    const dusk=Math.max(0,Math.min(1,(s.x-39)/29))
+    c.save();c.fillStyle='rgba(25,18,62,'+(.47*dusk)+')';c.fillRect(0,0,W,H)
+    if(X(69)<W+size*5){
+     c.translate(X(69),Y(23))
+     painter.prop(c,'arch',8*size,5.2*size,t)
+    }
+    c.restore()
+   }
+   // The messenger stays just ahead as the path turns back downhill.
+   if(s.n>1&&s.room!==4&&goal()?.[3]!=='bird'){
+    const x=s.x+3.5*Math.sin(t*1.1)
+    c.save();c.translate(X(x),Y(s.y+2.64+.35*Math.sin(t*3)))
+    c.scale(Math.cos(t*1.1)<0?-1:1,1);painter.prop(c,'dove',size*1.19,size*.92,t);c.restore()
+   }
+  }
   if(dark&&s.carry==='firefly'){const glow=c.createRadialGradient(X(s.x),Y(s.y+1),0,X(s.x),Y(s.y+1),size*5);glow.addColorStop(0,'#ffe27d90');glow.addColorStop(1,'#ffe27d00');c.fillStyle=glow;c.fillRect(0,0,W,H)}
   if(s.room===3)for(let i=0;i<38;i++)line(brown,9,X(72+i/2),Y(16*(1-(i/38)**2)),X(72+(i+1)/2),Y(16*(1-((i+1)/38)**2)));
  }else
@@ -6067,8 +6116,15 @@ function sideView(c                         ,g                            ,W    
  if(s.projectile)paint(s.throwX,s.throwY,s.projectile);
  if(s.fx)for(let j=0;j<9;j++)star(X(s.x+1.4*Math.cos(j*7)),Y(s.y+.7+Math.sin(j*7)),s.fx*size*.24,yellow);
  if(s.hill&&s.burden)paint(s.x-.4*s.dir,s.y+.5,'bag',.98); // the burden rides on his back, behind him: never over his body
+ const doze=s.paired&&s.arbor&&s.room===4&&art==='chair'?Math.min(1,s.charge/1.36):0
+ if(doze&&painter){
+  const drop=Math.max(0,Math.min(1,(doze-.21)*1.65))
+  c.save();c.translate(X(s.x-.74-drop*.88),Y(s.y+.98*(1-drop*drop)))
+  c.rotate(-.31-.64*Math.sin(drop*Math.PI))
+  painter.prop(c,'paper',size*1.48,size*1.24,t);c.restore()
+ }
  const up=s.y+(s.cart?.36:0) // in a cart he stands a little higher, and what he carries goes up with him
- at(X(s.x),Y(up),size*.014*s.body,()=>{if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow&&!waving())c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
+ at(X(s.x),Y(up),size*.014*s.body,()=>{if(doze)c.rotate(.36*doze*s.dir);if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow&&!waving())c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
  if(s.cart){world('flush',c,true);at(X(s.x),Y(s.y),size*.0165,()=>{c.scale(s.dir,1);draw('wagon',t)})} // he stands IN the cart: its side is in front of his legs, and it jumps with him
  if(s.helmet&&(s.twins||s.level>=13))oval(X(s.x),Y(up+.73),size,size,'#8bdcff80');
  if(s.helmet&&!s.twins&&s.level<13)paint(s.x,up+1.38,'helm',.93);
@@ -18027,7 +18083,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.62][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
  const letterRun=()=>light&&s.arbor&&!s.n&&!extra
