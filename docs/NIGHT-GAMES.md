@@ -47,7 +47,7 @@
 | serpiente | ✓ | ⚠ | | | serpiente: ten different levels, bank wall rides and open the orchard with the last word |
 | honda | ✓ | ⚠ | | | honda: ten different levels, break the visor and return the last boulder |
 | arcoiris | ✓ | ⚠ | | | arcoiris: ten different levels, ride a fragile prism to break the dragon guard |
-| carrera | ✓ | | | | carrera: own sounds, clean field |
+| carrera | ✓ | ⚠ | | | carrera: ten different levels, draft and jump past twin jets on the cloud circuit |
 | misiles | ✓ | | | | misiles: own sounds, clean field |
 | modulo | ✓ | | | | modulo: own sounds, clean field |
 | ciempies | ✓ | | | | ciempies: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Carrera, engine.ts:249 and stage.ts:17–21. Repeated accelerated landscape WebKit launches without waiting for resize, calling scene.draw directly, produced canvas area warnings. Check resize and transform setup first. No evidence yet of this in real-time play.
+- Carrera, src/lib/voice.ts:426–464. L10 WebKit cold win under load had a 1304 ms delay from the last call to playback. Check buffering on device before deciding whether to warm one more clip.
 - Honda L2, WebKit phone-check reached 8/8 but reported ResizeObserver loop completed with undelivered notifications. No observer in cascade.ts. Trace shared layout writes in games/screen.ts:292, QuestApp.tsx:431 and Fit.tsx:9, and defer a size change to animation frame if confirmed.
 - Honda, sound.ts:47–51,68–73. Cold WebKit L10 had no named gong or giantfall playback in the normal-speed win. Both started in the warmed L10 capture. Please include these two in preload.
 - Serpiente, games/coach.ts:269–281. On L1 I answered veinticuatro, then tapped the apple and waited 15 simulated seconds. The speaker still showed veinticuatro over the exit with no question pending. Consider clearing the shared prompt after feedback until the next word.
@@ -1337,3 +1339,28 @@ WebKit recorded 429/429 starts with signal in the samples. A cold L10 run comple
 Open for R3. In an additional 500 armored left-only trials, two L1 runs got all eight required correct pictures with three and four errors. The bridge still allows a lucky finish. Do not reject a valid answer just because it appears in the same slot. Reassess prism recharge in the player round. Second L10 voice trace matched 16/16 without overlap. First playing event at 1.4 s from page clock origin, later starts 28–205 ms from call.
 
 Final camera build. 140/140 contracts. WebKit taps and atlas-adjusted phone 10/10 each, all 40 frames reviewed. Normal-speed WebKit 12/12 expected outcomes. Six inspections, NOPIC, stretch and FAST clear. Both ten sheets inspected. Six reckless losses. No src type errors.
+
+### carrera · round two
+
+Before. I picked the umbrella for amable, followed the dashed pass, saw the nitro meter fill at vive. The road looked nearly identical on each pair, especially upright. The turn signal could still flash after the car disappeared, and the patrol concealed itself behind the power control. Two wrong words could end the race with a third penalty from the clock. Only 4/30 wins missing every fifth call. Considered branching roads, a pursuit or a championship on different surfaces. Chose the championship because each circuit can change how to pass a car without making the three choices move sideways unexpectedly.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Grass verge, one draft car and an extended rolling start|yes|81|3|
+|2|Brick market, a free lane with speed strips|yes|60|3|
+|3|Desert dirt switchbacks with the rival rotating starting lanes|yes|72|3|
+|4|Plank bridge, bends combine with turbo pads|yes|67|3|
+|5|Snow jump event, blue rival, drift and launch ramps|yes|77|3|
+|6|Cave headlights and oil behind the lead car|yes|72|3|
+|7|Steel crossing, rotating truck and car pairs|yes|80|3|
+|8|Night jump pursuit with rain and patrol lights|yes|76|3|
+|9|Volcanic chicanes, oil, lights and alternating jumps|yes|83|3|
+|10|Marble above clouds, three final passes against the twin jets|yes|79|3|
+
+Core change. Every jump or turbo strip sits on a lane clear of the rival at the pass, independent of the correct word. Added painted ramps, turbo and oil, different bends and surfaces, slower turn lamps, pursuit lights on the car, 55–65 ms impact holds. The previous best is per circuit now. A spin leaves enough clock for another checkpoint. Three clean fuel passes can repair one heart, twice per race, with a power chime. Jet, swoop, brake and train cues distinguish the pass. I caught the jet rotated like the road cars. Checked its upright exhaust at 15/16 in WebKit.
+
+Opening taps 480/480 before and after the driving changes. Ten 55 s waits, turns and taps preserved all lives. Three armored lane probes per level, repeated ten times, no wins in 300. Periodic misses 30/30 recovered, down to one heart on some runs. Six reckless probes, four losses and two unfinished. Cold L10 voice trace matched all 16 clips, no overlap, longest observed delay 1304 ms. 446/446 sampled sound starts contained signal.
+
+Inspector exception. Sideways level 10 flagged scene cuts at frames 174, 220 and 230. I captured both sides of a repeat at frame 223. The same three plates, truck, red car, taxi and 1/16 were continuous. The fast cloud texture and stars shift under the sampler. Reproduce with LEVEL=10 and games.cjs l 0/1 10 carrera. Consider slower parallax in round four if the road feels busy.
+
+Final build. 180/180 contracts, 12/12 normal outcomes, ten WebKit taps and ten atlas-corrected phone passes. Both ten sheets and 40 phone frames inspected. NOPIC, stretch, FAST and five other inspections clear. No src type errors. Supplemental direct scene tapping, 56/60 then 55/60 full-health wins, zero wrong words. Follow-up L9/10 landscape reproduced a one-heart loss during otherwise correct play, with 16/16 still won and a canvas warning in the accelerated harness. Open for R3 to distinguish a late lane change from a test setup issue.
