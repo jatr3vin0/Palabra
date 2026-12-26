@@ -13,4 +13,5 @@ export const KITS: Record<string, Kit> = {
   aviones: { pop: "boom", flip: "jet", tick: "metalsmall", jump: "swoop", win: "cheer", bad: "metal", hit: "tin" },
   piedras: { pop: "drip", flip: "flap", tick: "stepwater", jump: "jump", win: "cheer", bad: "splash", hit: "bubbles" },
   simon: { pop: "drum1", flip: "drum2", tick: "drum3", jump: "drum4", win: "cheer", bad: "ogrelaugh", hit: "timpani" },
+  frases: { pop: "lock", flip: "lever", tick: "switch", jump: "whistle", win: "train", bad: "brake", hit: "woodbig" },
 };

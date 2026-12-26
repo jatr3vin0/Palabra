@@ -6,7 +6,7 @@ import { stage } from "../stage";
 import { art, fill, floor, hasArt, scene, squeeze } from "./paint";
 import { mission, onSurge } from "./review";
 import type { GameDef } from "../engine";
-import { clamp, shuffle } from "../draw";
+import { shuffle } from "../draw";
 import { PHRASES, type Word } from "../words";
 import { line, oval, ring, runner, slab, tau, type G } from "./field";
 import { debris, dread, poly, sky, text } from "./art";
@@ -44,8 +44,7 @@ type Wagon = {
   fx: number;
   fy: number;
 };
-const rail = 478,
-  loop = 800;
+const rail = 478;
 export const frases: GameDef = mission({
   id: "frases",
   mechanic: "sentence-builder",
@@ -83,6 +82,8 @@ export const frases: GameDef = mission({
       roll = 0,
       speed = 1,
       swap = 5,
+      direction = 1,
+      clickAt = -1,
       shake = 0,
       red = 0,
       enter = 0, // the first train stands ready: the game waits for the first tap, nothing may be half way in
@@ -90,7 +91,7 @@ export const frases: GameDef = mission({
       dist = 0,
       perfect = 0;
     const puffs: { x: number; y: number; age: number }[] = [];
-    const rowY = (r: number) => (tiles.length > 4 ? 712 + r * 124 : 762 + r * 150);
+    const rowY = (r: number) => (tiles.length > 4 ? 660 + r * 148 : 745 + r * 190);
     const big = () => (tiles.length > 4 ? 236 : 262);
     function spawn() {
       const list = phrases.filter((p) => p.es.split(" ").length <= 3 + Math.floor((level - 1) / 3) + Math.floor(c.progress / 3)),
@@ -113,6 +114,7 @@ export const frases: GameDef = mission({
       enter = gone++ ? 1 : 0;
       roll = 0; // every word starts in view
       swap = 5;
+      direction = 1;
       c.setPrompt({ say: ph.es, en: ph.en, es: undefined });
       c.say(ph.es);
       const cars = words.slice(),
@@ -128,7 +130,7 @@ export const frases: GameDef = mission({
         x: 0,
         y: 0,
         row: Math.floor(i / 2),
-        phase: i % 2 ? 580 : 180,
+        phase: i % 2 ? 1 : -1,
         used: false,
         shake: 0,
         color: paint[i % paint.length],
@@ -136,7 +138,7 @@ export const frases: GameDef = mission({
         fx: 0,
         fy: 0,
       }));
-      if (cars.length % 2 && !zone) tiles[tiles.length - 1].phase = 380;
+      if (cars.length % 2) tiles[tiles.length - 1].phase = 0;
       for (const q of tiles) q.y = rowY(q.row);
       place();
     }
@@ -144,10 +146,11 @@ export const frases: GameDef = mission({
     function place() {
       for (const q of tiles) {
         if (q.used) continue;
-        const dir = q.row % 2 ? 1 : -1,
-          a = q.phase + (zone ? dir * roll : 0);
-        q.x = ((((a + 20) % loop) + loop) % loop) - 40;
-        q.y += (rowY(q.row) - q.y) * 0.14;
+        // Each siding has stopping buffers. A wagon never leaves the
+        // glass or swaps underneath a finger on its way to the train.
+        const shift = zone ? Math.sin(roll * 0.018) * (q.row % 2 ? -1 : 1) : 0;
+        q.x = 360 + q.phase * 176 + shift * (q.phase ? 29 : 130);
+        q.y = rowY(q.row);
       }
     }
     spawn();
@@ -160,8 +163,10 @@ export const frases: GameDef = mission({
       if (ok) {
         round++;
         danger = 0;
-        if (++perfect % 3 === 0) c.extraCoins += 3;
-        c.sfx("win");
+        if (++perfect % 3 === 0) {
+          c.extraCoins += 3;
+          c.sfx("coins", { vol: 0.53 });
+        }
         c.fx.burst(300, 420, "#ffe37a", 40);
         if (round >= c.goal) c.fx.confetti(c.W);
       } else {
@@ -170,12 +175,18 @@ export const frases: GameDef = mission({
         red = 1;
       }
       wait = whole = ok ? (round >= c.goal ? 3.4 : 2.3) : 1.9;
-      c.setPrompt({ say: "", es: ph.es, en: ph.en, emoji: ph.emoji });
+      // The strip and coupled wagons already show the Spanish. Keep the meaning on one line.
+      c.setPrompt({ say: "", en: ph.en });
     }
     function hook(q: Wagon) {
       if (cooling > 0) {
-        pending = q;
-        c.sfx("tick");
+        if (pending !== q) {
+          pending = q;
+          if (t >= clickAt) {
+            c.sfx("tick", { vol: 0.42 });
+            clickAt = t + 0.16;
+          }
+        }
         return;
       }
       q.fx = q.x;
@@ -185,7 +196,6 @@ export const frases: GameDef = mission({
         lost = q;
         q.used = true;
         cooling = 0.6;
-        c.sfx("bad");
         return done(false);
       }
       q.used = true;
@@ -193,7 +203,7 @@ export const frases: GameDef = mission({
       filled++;
       cooling = 0.42;
       danger = Math.max(0, danger - 0.24);
-      c.sfx("pop");
+      c.sfx("slide", { vol: 0.45, pan: (q.x - 360) / 510 });
       if (filled >= words.length) done(true);
     }
     onSurge(c, () => {
@@ -204,7 +214,7 @@ export const frases: GameDef = mission({
       const h = Math.min(92, w * 0.46),
         k = w / 200;
       if (fill(g, "wagon", x - w * 0.55, y - h * 1.62, w * 1.1, h * 1.72)) { // the word stands on its side board
-        if (dim) { g.globalAlpha = 0.6; slab(g, x - w * 0.5, y - h * 1.6, w, h * 1.55, "#0c1430", 8); g.globalAlpha = 1; }
+        if (dim) { g.save(); g.globalAlpha *= 0.6; slab(g, x - w * 0.5, y - h * 1.6, w, h * 1.55, "#0c1430", 8); g.restore(); }
         slab(g, x - w * 0.485, y - h * 1.58, w * 0.97, 9 * k + 3, dim ? "#20263f" : q.color, 4);
         g.font = "900 40px system-ui";
         const size = Math.min(46 * Math.max(0.62, k), (w * 0.82 * 40) / Math.max(1, g.measureText(q.s).width));
@@ -270,7 +280,15 @@ export const frases: GameDef = mission({
         shown += (danger - shown) * Math.min(1, dt * 5);
         const target = wait > 0 && success ? 5 : wait > 0 ? 0.2 : 1 + filled * 0.35;
         speed += (target - speed) * Math.min(1, dt * 4);
-        for (const q of tiles) if (q.fly) q.fly = Math.min(q === lost ? 3 : 1, q.fly + dt * 2.6);
+        for (const q of tiles) if (q.fly && q.fly < (q === lost ? 3 : 1)) {
+          const was = q.fly;
+          q.fly = Math.min(q === lost ? 3 : 1, q.fly + dt * 2.6);
+          if (was < 1 && q.fly >= 1) {
+            if (q === lost) c.sfx("metal", { vol: 0.65 });
+            else c.sfx("pop", { vol: 0.58, pan: (slot(train.indexOf(q)) - 360) / 490 });
+          }
+          if (q === lost && was < 2.1 && q.fly >= 2.1) c.sfx("woodbig");
+        }
         if (Math.random() < dt * (4 + speed * 5)) puffs.push({ x: 0, y: 0, age: 0 });
         for (let i = puffs.length - 1; i >= 0; i--) if ((puffs[i].age += dt) > 1.1) puffs.splice(i, 1);
         if (pending && cooling <= 0) {
@@ -279,24 +297,22 @@ export const frases: GameDef = mission({
           if (tiles.includes(q) && !q.used && wait <= 0) hook(q);
         }
         if (wait > 0) {
+          if (success) {
+            if (wait > whole * 0.78 && wait - dt <= whole * 0.78) c.sfx("jump", { vol: 0.54 });
+            if (wait > whole * 0.26 && wait - dt <= whole * 0.26) c.sfx("landwood");
+          }
           if ((wait -= dt) > 0 || c.over) return;
           wait = 0;
           if (round >= c.goal) c.finish(c.progress >= c.goal);
           else spawn();
           return;
         }
-        roll += dt * (34 + level * 5);
+        roll += direction * dt * c.speed * (34 + level * 5);
         place();
         if (zone >= 3 && (swap -= dt) <= 0) {
           swap = 5.5 - level * 0.2;
-          const rest = tiles.filter((q) => !q.used),
-            a = rest[Math.floor(Math.random() * rest.length)],
-            b = rest.find((q) => q.row !== a?.row);
-          if (a && b) {
-            [a.row, b.row] = [b.row, a.row];
-            [a.phase, b.phase] = [b.phase, a.phase];
-            c.sfx("flip");
-          }
+          direction *= -1;
+          c.sfx("flip", { vol: 0.48 });
         }
         if (hold <= 0) danger += (dt * c.calm) / (27 - level * 1.1 - (round >= c.goal - 1 ? 4 : 0));
         if (danger >= 1) {
@@ -304,6 +320,7 @@ export const frases: GameDef = mission({
           red = 1;
           shake = 0.6;
           bits.add(tail(), rail, "#8a5a34", 20, 1.3);
+          c.sfx("plank");
           c.hurt(tail(), 420);
         }
       },
@@ -377,7 +394,7 @@ export const frases: GameDef = mission({
         // Yard
         if (!floor(g, ["desert", "meadow", "snow", "sunset", "night"][zone], stage.l, 590, stage.r - stage.l, stage.b - 590, { size: 380, dim: 0.16 })) slab(g, -20, 590, 760, 430, look.yard, 0);
         line(g, -20, 590, 740, 590, "#00000055", 8);
-        const rows = Math.max(0, ...tiles.map((q) => q.row)) + 1;
+        const rows = Math.ceil(tiles.length / 2);
         for (let r = 0; r < rows; r++) {
           for (let i = 0; i < 16; i++) slab(g, i * 50 - 22, rowY(r) + 1, 22, 10, "#00000055", 3);
           line(g, -20, rowY(r) + 2, 740, rowY(r) + 2, "#a9a493", 6);
@@ -390,12 +407,7 @@ export const frases: GameDef = mission({
           g.fillStyle = v;
           g.fillRect(-20, 594, 760, 420);
         }
-        for (const q of tiles) {
-          if (q.used) continue;
-          wagon(g, q, q.x, q.y, big(), zone === 4 && Math.abs(q.x - beam()) > 190);
-          if ((keyed && tiles[cursor] === q) || (c.hintOn && q.s === words[filled])) ring(g, q.x, q.y - 66, 112, keyed ? "#ffffff" : "#ffe37a");
-        }
-        // Tunnels hide part of the yard from level 5.
+        // Tunnels sit behind the sidings from level 5.
         if (zone === 2 || zone === 3)
           for (let r = 0; r < rows; r++) {
             const x = r % 2 ? stage.l - 22 : stage.r + 22, // the wagons come out of them at the edges; never over a word that stands still
@@ -417,6 +429,16 @@ export const frases: GameDef = mission({
           wagon(g, q, 0, 0, w);
           g.restore();
         }
+        // A car flying up from the bottom track goes behind selectable cars.
+        g.save();
+        g.globalAlpha *= 1 - enter * 0.85;
+        for (const q of tiles) {
+          if (q.used) continue;
+          if (pending === q) slab(g, q.x - big() / 2, q.y + 4, big(), 7, "#64ffec", 3);
+          wagon(g, q, q.x, q.y, big(), zone === 4 && Math.abs(q.x - beam()) > 190);
+          if ((keyed && tiles[cursor] === q) || (c.hintOn && q.s === words[filled])) ring(g, q.x, q.y - 66, 112, keyed ? "#ffffff" : "#ffe37a");
+        }
+        g.restore();
         if (ph.emoji) {
           const y = stage.wide ? stage.free + 64 : 160; // sideways under the word bar, which has two lines here
           const q = Math.max(1, squeeze(g)), w = 112 / q; // a square sign on every glass
@@ -425,10 +447,6 @@ export const frases: GameDef = mission({
           emoji(g, ph.emoji, 644, y + 57, stage.wide ? 80 : 78);
         }
         bits.draw(g);
-        if (!round && !keyed && !wait && level < 3) {
-          const q = tiles.find((a) => !a.used && a.s === words[filled]);
-          if (q && filled < 2) text(g, "👆", q.x + 40, q.y + 24 + Math.sin(c.t * 6) * 8, 58);
-        }
         dread(g, Math.max(red * 0.75, !wait && shown > 0.62 ? 0.28 + 0.12 * Math.sin(t * 9) : 0));
         g.restore();
       },
@@ -451,9 +469,7 @@ export const frases: GameDef = mission({
       down(p) {
         keyed = false;
         if (c.over || wait > 0) return;
-        const q = tiles
-          .filter((a) => !a.used && Math.abs(p.x - a.x) < 138 && Math.abs(p.y - (a.y - 56)) < 66)
-          .sort((a, b) => Math.abs(p.x - a.x) - Math.abs(p.x - b.x))[0];
+        const q = tiles.find(a => !a.used && Math.abs(p.x - a.x) <= big() * 0.55 && Math.abs(p.y - (a.y - 74)) <= 74);
         if (q) hook(q);
       },
       replay() {
@@ -462,7 +478,7 @@ export const frases: GameDef = mission({
       solve() {
         if (c.t - called < 4) return;
         const q = tiles.find((a) => !a.used && a.s === words[filled]);
-        return q && cooling <= 0 && wait <= 0 ? { x: clamp(q.x, 6, 714), y: q.y - 56 } : undefined;
+        if (q && cooling <= 0 && wait <= 0) hook(q);
       },
       dbg: () => ({ cursor, words, tiles: tiles.map((q) => ({ s: q.s, used: q.used, x: q.x, y: q.y - 72 })), filled, wait, cooling, danger, round, age: c.t - called }),
     };

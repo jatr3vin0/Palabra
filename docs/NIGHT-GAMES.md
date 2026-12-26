@@ -8,7 +8,7 @@
 | aviones | ✓ | | | | aviones: own sounds, clean field |
 | piedras | ✓ | | | | piedras: own sounds, clean field |
 | simon | ✓ | | | | simon: own sounds, clean field |
-| frases | | | | | |
+| frases | ⚠ | | | | frases: own sounds, clean field |
 | ahorcado | | | | | |
 | laberinto | | | | | |
 | empuja | | | | | |
@@ -60,6 +60,8 @@
 
 ## For Claude
 
+- Frases, landscape 741×323, levels 1/5/10. In WebKit I tapped Yo → tengo → agua. The train crossed, but the two-line meaning panel covered the confirmation at x540 y66. Also reported by all three landscape inspections. See games/screen.ts:199,282–283 and games/coach.ts:158. Reserve the actual two-line panel height before positioning the answer strip. Retest after that shared fix. No game-specific offset.
+
 - src/quest/sound.ts:29,47–51 and engine.ts:354. Launch Simón in a fresh page, tap a drum and inspect __quest.sounds. The first strike can be missing while later strikes register. The kit preload runs before sounds.bin arrives and open returns null. Queue the requested names until the fetch completes and decode them then. This affects cold starts across games. No shared mixer changes here.
 
 - The project type check reports errors outside src, including qa-tmp/dialogue-miss-audit.ts:6 (top-level await in a script). Run node_modules/.bin/tsc --noEmit -p . and check the project includes and script module settings separately.
@@ -76,3 +78,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **aviones** Level 10 logged FAST pops. Grouped simultaneous blasts, quieted volleys blocked by parachutes and separated jet, flak, sweep, rescue and touchdown cues. Larger drops stop above the thumb zone. No FAST on rerun. 28 contract cases, six clean inspections.
 - **piedras** Brought distant thorns out from under the HUD and put the aim ring behind enlarged answers. Wood, stone, water, coins and shield breaks distinguish actions. Removed double victory and repeated boost sounds. 28 contract cases, six clean inspections.
 - **simon** Replaced crossing paths with a rotating quartet and removed the first-answer giveaway. Faces remain above effects throughout the call. Four drums and ogre responses replace generic notes. WebKit taps passed 1–10. Manually chose the fountain for lámpara, lost one heart, replayed cuerpo and recovered with the body picture. Cold-start audio issue above. 28 contract cases, six clean inspections.
+- **frases** Wagons stay on visible sidings and reverse instead of teleporting. Removed the pointer that gave the answer away. Airborne cars pass behind remaining choices. Couplers lock on arrival, the whistle marks takeoff and wheels thump on landing. Manually tried a wrong wagon and assembled two sentences. All 28 contracts, src and three upright inspections clean. Three landscape inspections flag the shared strip above. Both ten-level portrait sheets reviewed.
