@@ -510,6 +510,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — 68 px or larger and clear. Short instructions. I would go back to ride the long rail and find the fountain.
 - Open — Check the row of faces against the best endings. Overnight recall unverified.
 
+## 27 · La Mina de Plata de Demas
+
+- Story — Leave the glittering silver to Demas. Get the cart and its passengers back into clean air.
+- Signature — A switch puzzle, a runaway drill or an updraft. Take the updraft. First ride one by jumping the rail. Then use it to pass crossing wagons and split tracks.
+- Curve — Learn a lift, share bread, cross the busy siding, walk the planks, pick the clock race or the quiet line. A breath outside.
+- Big moment — Five word-powered gusts lift the silver out of the way of the escaping cart.
+- Surprise — The glittering cave falls away beneath the wheels to reveal open green hills.
+- Replay — Risk the clock route, then come back by the slow line to find the three shards.
+- Before — 329 s. Beautiful blue crystals. Four hits by crossing wagons, a long indoor interruption and only nine recall gates.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
