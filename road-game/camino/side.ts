@@ -447,12 +447,17 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  if((course.id!==2||s.phase)&&solidActions.has(op)&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
+  const pictureRun=s.twins&&s.paired&&!s.n&&(op==='take'||op==='swap'||op==='serve')
+  if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
+   down();send('autoPress');return
+  }
+  if(!pictureRun&&(course.id!==2||s.phase)&&solidActions.has(op)&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
    announced=contactKey;send('callout',task()[0]+' · Acción')
   }
   if((course.id!==2||s.phase)&&!s.cart&&!s.travel&&!s.ghost&&s.ground&&Math.abs(s.y-y)<.7&&solidActions.has(op)&&
      Math.abs(priorX-x)>=.559999&&Math.abs(s.x-x)<.56){
    s.x=x+Math.sign(priorX-x)*.56;s.vx=0
+   if(pictureRun){down();send('autoPress');return}
    if(lastContact!==contactKey){lastContact=contactKey;send('contact',task()[0]+' · Pulsa Acción')}
   }
   if(s.cavern&&s.room===2&&s.y<8.8&&s.body>.55&&s.x>60&&s.x<66){s.x=s.vx>0?60:66;flash('Usa la semilla o sube a la columna')}

@@ -421,7 +421,18 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    box(x,Y(1.6),size*8,size*1.6,'#31162d52');
    box(x,Y(1.6),size*8,size*.08,lit)
   }
-  still=false;if(painted)dimRoom('red',!!s.red,'#8a1c10',.38);
+  still=false
+  if(painted&&painter){
+   dimRoom('blue',!s.red,'#053674',.39)
+   dimRoom('red',!!s.red,'#8a1c10',.38)
+   // The two chairs and their owners anchor both ends of the room.
+   if(s.room===0||s.room===4)for(const [x,y,child] of [[5,2,'pasion'],[108,2,'paciencia']] as const){
+    if(X(x)<-size||X(x)>W+size)continue
+    c.save();c.translate(X(x),Y(y))
+    if(child==='paciencia')c.scale(-1,1)
+    painter.prop(c,'cast:'+child,1.5*size,1.94*size,t);c.restore()
+   }
+  }
   if(s.room===2)box(X(12),Y(.2),size*6,H,'#3face2');
   if(s.room===3){
    const gateY=s.wallTime?7:3.8;
@@ -746,6 +757,9 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   c.save();c.translate(X(s.x),Y(s.y)+size*.96)
   c.rotate(-Math.cos(angle)*.29);c.scale(-1,1)
   painter.prop(c,'plane',size*3.35,size*1.6,t);c.restore()
+ }else if(s.boat&&s.twins&&s.vehicle==='car'&&painted&&painter){
+  c.save();c.translate(X(s.x),Y(s.y)+size*.85)
+  c.rotate(.045*Math.sin(t*9));painter.prop(c,'car',size*2.64,size*1.6,t);c.restore()
  }else if(s.boat)paint(s.x,s.y-(s.vehicle==='raft'?.8:0),s.vehicle);
  if(s.boost&&!s.charge)box(X(s.x-1),Y(s.y+2),size*2*s.boost/.8,6,yellow);
  const [tx,ty,art,op,arg]=goal(),gx=riding?s.x:tx+s.pushed;
