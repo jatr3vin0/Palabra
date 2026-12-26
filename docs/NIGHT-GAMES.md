@@ -43,7 +43,7 @@
 | flipper | ✓ | ⚠ | | | flipper: ten different levels, light the bumper bank and break three dragon rubies |
 | comando | ✓ | ⚠ | | | comando: ten different levels, rescue a squad to breach the orbital fortress |
 | meteoros | ✓ | ⚠ | | | meteoros: ten different levels, collapse the carrier with a tractor lock |
-| rayo | ✓ | | | | rayo: own sounds, clean field |
+| rayo | ✓ | ⚠ | | | rayo: ten different levels, wire the trench guns into a flagship strike |
 | serpiente | ✓ | | | | serpiente: own sounds, clean field |
 | honda | ✓ | | | | honda: own sounds, clean field |
 | arcoiris | ✓ | | | | arcoiris: own sounds, clean field |
@@ -59,6 +59,7 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Rayo, sound.ts:47–51,68–73. Cold L10 on WebKit played the boom and levelup with no named confetti start. Include the popper in warmup. The level-ten luego picture was a butterfly after a caterpillar, hard to distinguish from a picture of a butterfly in isolation. Check pictos-atlas.json (single line) pairings.
 - Meteoros L10, sound.ts:47–51,68–73. The carrier collapsed on a cold WebKit win. Brick and cheer started but no named boombig start. Please include the last hit in preloading.
 - Comando L10, engine.ts:165 calls replay when the loading cover takes over 900 ms. Cold WebKit played tienda twice and on the next run casa twice (starts 1935 and 2812 ms, both before the answer). Consider delaying initial narration until the field is visible or checking whether playback already completed recently. Also verify the cold gate, field and lock cues in sound.ts:47–51,68–73.
 - Flipper L2. Under load, engine.ts:164–167,303–312 still showed the loading cover behind moneda at the opening capture. phone-check.cjs:359–362 saw no playback in 1.8 s. Check prompt dispatch against gate opening. sound.ts:47–51,68–73 also check cold growl and giantfall, neither had named starts on the L10 trace.
@@ -1228,3 +1229,29 @@ After la niebla I left the helm alone. The tractor line was still on the old hea
 A fresh lock requires a picture tap or a deliberate shot on the bearing. Updated the contract pilot to press fire. Rocks-only play graded zero words in 100 runs. Waiting through a turn then tapping succeeded with no lost hearts on all ten. Ten mineral impacts from brick to glass to anvil, carrier engines and a warp into the final collapse. L10 launches two last mines before the sixteenth lock.
 
 140/140 contracts, WebKit tap and phone 10/10 each with atlas preflight correction. Viewed both sheets, all 40 phone frames and both orientations at 1/5/10. Six field checks, no-picture, stretch and FAST clear. All six reckless runs stalled without crash damage. Every fifth wrong from the third still won 30/30. Revisit how short the exposed flight between calls feels in round three. 540/540 sampled effects had signal. WebKit L10 completed 16/16 calls without overlap, 39–513 ms to playback. Cold last hit flagged above.
+
+### Rayo · round two
+
+After tapping color I saw a blue targeting line on a price tag for zapato. The beam stayed armed from the previous word. Armored pilots ignoring words won 17/100. Listening 55 simulated seconds left one heart at L1 and killed the ship at L2–10. The scrolling violet floor and zigzag repeat everywhere, the drones fly under the status strip and the last core ignores direct hits without a clear route to victory.
+
+Considered escorting a convoy, tunneling through shields and wiring a different live circuit through the trench walls on each sortie. Chose the circuits because a stolen turret can visibly strike the next one and send the last strike into the command ship.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Station zigzag, one straight scout|yes|69|3|
+|2|Snowfield, climb the left bank and cross to the right|yes|64|3|
+|3|Desert ladder, three cross shots and opposing wings|yes|77|3|
+|4|Ruins combine the side climb and crossbars|yes|76|3|
+|5|Volcanic mothership, seven relays reverse through weaving fighters|yes|89|3|
+|6|Lagoon, pulsing dives past a long return circuit|yes|87|3|
+|7|Peaks, diamond circuit and twin cannon volleys|yes|100|3|
+|8|Lab, two stacked loops and shield captain|yes|98|3|
+|9|Planet, branching crossfire, accelerating dives and radial salvos|yes|109|3|
+|10|Cyber city, ten-cannon return to the flagship and a core overload|yes|106|3|
+
+Steering aims, a tap or explicit action fires. Changing weapons no longer grades the selected lens, even at the transition to the boss. The contract pilot now uses the visible cursor and action. The original blind pilot still switches weapons and dodges. Zero answers and zero wins in 100 armored reruns. Waiting 55 simulated seconds then rotating and tapping preserved all hearts and scored correctly 10/10. Four consecutive links can repair one heart twice per flight. Deliberate mistakes every fifth word from the third went from 12 to 30 wins in 30 runs, with one heart left at L10.
+
+Alternating zap and glock climb the circuit. Servo movement, power on repair, anvil and boom on the flagship. 786/786 sampled effect starts had signal. Cold WebKit L10 completed all 16 calls without overlap at 34–448 ms latency. Saw both guards, the one-point core and final discharge in both orientations. Revisit the clearance between the core and middle lens in landscape and the quiet flight after a long listening wait.
+
+Contracts 140/140. Six field inspections, NOPIC, stretch and FAST clear. Reviewed both ten sheets. Random actions lost five of six. In a further 200 runs, one L1 pilot guessed eight right and one wrong in 43.7 seconds. The other 199 lost. No victory bypassed the eight required hits. Recheck rapid random guesses in round three.
+WebKit tap and phone checks 10/10 each with the atlas preflight correction. Viewed 40 phone frames and all 12 normal-speed win and loss outcomes on levels 1, 5 and 10.

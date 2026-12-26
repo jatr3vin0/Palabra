@@ -664,9 +664,13 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (Math.abs(tx - dest) > 15) input(dest > tx ? "right" : "left");
         if (frames % 137 === 0 && (!live || (blind && floor === undefined))) input("down");
       } else if (id === "rayo") {
-        const { x, y, t, tx, k, live, age, beam, boss, arrival, lenses, charges, bolts } = state;
-        const lock = live && age > 1.35 && !blind;
-        if (beam !== (lock || t >= arrival)) input("up");
+        const { x, y, t, tx, k, live, age, beam, boss, arrival, charges, bolts } = state;
+        // Align the visible lens cursor, then explicitly fire. Steering never submits.
+        if (live && !blind && age > 3.3 && state.tapped < 0) {
+          if (state.focus === pick()) input();
+          else input((state.focus + 1) % 3 === pick() ? "right" : "left");
+        }
+        if ((!live || blind) && beam !== (t >= arrival)) input("up");
         let dest =
           t >= arrival
             ? boss + Math.cos((t - arrival) * (k === 2 ? 1.24 : 0.75)) * (k === 2 ? 52 : 33)
@@ -675,8 +679,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           if (charges && t >= arrival) input("down");
           else dest = x + (x > 365 ? -133 : 133);
         }
-        if (lock) dest = lenses[pick()];
-        if (Math.abs(dest - tx) > 14) input(dest > tx ? "right" : "left");
+        if ((!live || blind) && Math.abs(dest - tx) > 14) input(dest > tx ? "right" : "left");
       } else if (id === "tunel") {
         const { live, wait, lane, ports, n, open, spikes, dive, bugs, charges } = state;
         const diff = (a) => (open ? a - lane : ((a - lane + 1.5 * n) % n) - n / 2);
