@@ -80,7 +80,15 @@ export function codes(c: GameCtx) {
     tries = 0,
     dealt = 0,
     keyed = false,
-    touched = 0;
+    lastTick = -1,
+    lastStep = 0,
+    opening = 0;
+  const centers: number[] = [], widths: number[] = [];
+  function click(i: number) {
+    if (c.t - lastTick < (slot ? 0.42 : 0.14)) return;
+    lastTick = c.t;
+    c.sfx("tick", { vol: 0.42, pitch: i % 4, pan: centers[i] / 360 - 1 });
+  }
   const boss = () => round === c.goal - 1,
     dark = () => zone === 2 || zone === 4;
   function setup() {
@@ -108,6 +116,17 @@ export function codes(c: GameCtx) {
       0,
       dials.findIndex((d) => !d.fixed),
     );
+    // Keep these widths until the next vault, so locking one wheel never shifts another.
+    const unit = Math.min(116, 676 / Math.max(1, n));
+    const wheel = Math.max(unit, 96);
+    const fixed = (676 - wheel * live) / Math.max(1, n - live);
+    let edge = n <= 5 ? 360 - unit * n / 2 : 22;
+    for (let i = 0; i < n; i++) {
+      widths[i] = dials[i].fixed ? Math.min(116, fixed) : wheel;
+      centers[i] = edge + widths[i] / 2;
+      edge += widths[i];
+    }
+    opening = 0;
     guard = 0;
     tries = 0;
     success = false;
@@ -116,15 +135,13 @@ export function codes(c: GameCtx) {
     lever = 0;
   }
   setup();
-  const cell = () => Math.min(116, 676 / Math.max(1, dials.length));
-  const dx = (i: number) => 360 + (i - (dials.length - 1) / 2) * cell();
+  const dx = (i: number) => centers[i];
   const beam = () => 360 + 300 * Math.sin(t * 1.05);
   const lit = (x: number) => !dark() || wait > 0 || Math.abs(x - beam()) < 150;
   function turn(i: number, d: number) {
     const q = dials[i];
     if (wait || !q || q.fixed || c.over) return;
     cursor = i;
-    touched++;
     q.mark = 0;
     if (slot) {
       q.spin = !q.spin;
@@ -132,7 +149,7 @@ export function codes(c: GameCtx) {
       return;
     }
     q.at = (q.at + d + q.opts.length) % q.opts.length;
-    c.sfx("tick");
+    click(i);
   }
   function finish(win: boolean) {
     const w = call.target;
@@ -141,7 +158,8 @@ export function codes(c: GameCtx) {
     success = win;
     wait = win ? (boss() ? 2.8 : 2) : 2;
     if (win) {
-      if (!tries) c.extraCoins += 2;
+      opening = 0.35;
+      if (tries === 1) c.extraCoins += 2;
       round++;
       shake = 0.4;
       c.fx.burst(360, dy, "#ffe37a", 50);
@@ -156,6 +174,7 @@ export function codes(c: GameCtx) {
   function pull() {
     // A pull meant for the last door must not test the new one.
     if (wait || next > 0 || c.over || c.t - dealt < 0.35) return;
+    c.sfx("lever", { vol: 0.5 });
     lever = 1;
     next = 0.55;
     tries++;
@@ -176,7 +195,7 @@ export function codes(c: GameCtx) {
     guard += 0.36;
     red = 0.5;
     shake = 0.35;
-    c.sfx("bad");
+    if (guard < 1) c.sfx("metal", { vol: 0.6 });
     const j = dials.findIndex((d) => !d.fixed);
     if (dials[cursor].fixed) cursor = j;
     if (guard >= 1) finish(false);
@@ -185,6 +204,14 @@ export function codes(c: GameCtx) {
     if (c.over) return;
     dt *= c.speed;
     t += dt;
+    if (opening > 0 && (opening -= dt) <= 0) {
+      c.sfx("door", { vol: 0.58 });
+      if (tries === 1) c.sfx("coins", { delay: 0.25, vol: 0.48 });
+    }
+    if (!wait && !hold && t - lastStep > 1.35 - shownGuard * 0.7) {
+      lastStep = t;
+      c.sfx("stepstone", { vol: 0.3 + shownGuard * 0.3, pan: 0.8 * (1 - shownGuard) });
+    }
     next = Math.max(0, next - dt);
     red = Math.max(0, red - dt);
     shake = Math.max(0, shake - dt);
@@ -192,8 +219,10 @@ export function codes(c: GameCtx) {
     hold = Math.max(0, hold - dt);
     bits.update(dt);
     shownGuard += (Math.min(1, guard) - shownGuard) * Math.min(1, dt * 4);
-    for (const d of dials) {
+    for (let i = 0; i < dials.length; i++) {
+      const d = dials[i];
       if (d.spin && !wait && (d.tick += dt) > (hold > 0 ? 1.4 : Math.max(0.5, 1.02 - level * 0.05))) {
+        click(i);
         d.tick = 0;
         d.at = (d.at + 1) % d.opts.length;
       }
@@ -204,13 +233,14 @@ export function codes(c: GameCtx) {
       d.view += gap * Math.min(1, dt * 14);
     }
     if (wait) {
+      if (success && round < c.goal && wait > 0.55 && wait - dt <= 0.55) c.sfx("close", { vol: 0.45 });
       if (success) shownGuard = Math.max(0, shownGuard - dt * 0.3);
       if ((wait = Math.max(0, wait - dt)) > 0) return;
       if (round >= c.goal) c.finish(c.progress >= c.goal);
       else setup();
       return;
     }
-    if (hold <= 0) guard += dt / ((46 - level * 1.8) * (boss() ? 0.75 : 1));
+    if (hold <= 0) guard += dt * c.calm / ((46 - level * 1.8) * (boss() ? 0.75 : 1));
     if (guard >= 1) finish(false);
   }
   const wanted = (i: number) => dials[i].opts.indexOf(secret[i]);
@@ -228,7 +258,7 @@ export function codes(c: GameCtx) {
   }
   function giant(g: G) {
     const s = 0.55 + shownGuard * 0.75,
-      x = 690 - shownGuard * 330,
+      x = 637 - shownGuard * 277,
       y = 398,
       step = Math.sin(t * (4 + shownGuard * 4));
     if (who(g, "carcelero", x, y + 2, 250 * s, t, { face: -1, walk: 0.4 + shownGuard * 0.6 })) return;
@@ -257,7 +287,7 @@ export function codes(c: GameCtx) {
     g.restore();
   }
   function dialFace(g: G, d: Dial, i: number) {
-    const w = cell() * 0.86,
+    const w = widths[i] * 0.9,
       x = dx(i),
       h = 96,
       on = lit(x),
@@ -298,11 +328,11 @@ export function codes(c: GameCtx) {
   }
   function draw(g: G) {
     g.save();
-    if (shake > 0) g.translate(Math.sin(t * 71) * shake * 14, Math.cos(t * 83) * shake * 10);
     const painted = floor(g, "dungeon", stage.l, stage.t, stage.r - stage.l, stage.b - stage.t, { size: 330, mood: [0, 0, 3, 1, 4][zone], dim: 0.12 });
     if (!painted) sky(g, ...look.wall);
     if (!painted) for (let r = 0; r < 16; r++)
       for (let k = 0; k < 6; k++) slab(g, -40 + k * 138 + (r % 2) * 69, 118 + r * 56, 130, 49, r % 3 === k % 3 ? "#ffffff0d" : "#0000001f", 8);
+    if (shake > 0) g.translate(Math.sin(t * 71) * shake * 14, Math.cos(t * 83) * shake * 10);
     // corridor
     slab(g, -20, 396, 760, 26, "#00000055", 0);
     for (const x of [250, 520]) {
@@ -314,13 +344,16 @@ export function codes(c: GameCtx) {
       oval(g, x, 206, 60, 60, "#ffb04a18");
     }
     giant(g);
-    runner(g, 226 + (success ? (2.8 - wait) * 20 : 0), 398, wait ? t : t * 0.25);
+    const heroX = 226 + (success ? ((round >= c.goal ? 2.8 : 2) - wait) * 20 : 0);
+    runner(g, heroX, 398, t, "#18bbb6", {at: heroX, face: 1});
     const w = call.target;
     slab(g, 28, 214, 140, 140, "#6b452b", 18);
     slab(g, 35, 221, 126, 126, "#fff6dc", 14);
     c.item(g, w, w.emoji ? "w2p" : "w2e", 98, 284, 92);
     // vault
-    const open = success ? clamp((boss() || round >= c.goal ? 2.8 : 2) - wait - 0.35, 0, 1) : 0;
+    const final = round >= c.goal;
+    const travel = success ? Math.min(1, ((final ? 2.8 : 2) - wait - 0.35) / 0.75, final ? 1 : wait / 0.55) : 0;
+    const open = travel > 0 ? travel * travel * (3 - 2 * travel) : 0;
     slab(g, 12, 436, 696, 330, "#00000066", 34);
     slab(g, 18, 440, 684, 320, look.door, 30);
     if (open > 0) {
@@ -330,7 +363,7 @@ export function codes(c: GameCtx) {
         poly(g, "#ffd23c88", 360, 600, 360 + Math.cos(a) * 330, 600 + Math.sin(a) * 140, 360 + Math.cos(a + 0.16) * 330, 600 + Math.sin(a + 0.16) * 140);
       }
       for (let i = 0; i < 26; i++) oval(g, 80 + ((i * 97) % 560), 732 - (i % 5) * 13, 16, 11, i % 2 ? "#ffc93c" : "#e8a020");
-      if (round >= c.goal) text(g, "🗝️", 360, 590, 120);
+      if (round >= c.goal) art(g, "key", 360, 590, 150);
     }
     g.save();
     if (open > 0) {
@@ -347,7 +380,13 @@ export function codes(c: GameCtx) {
       slab(g, 18, 440, 684, 320, look.door, 30);
       slab(g, 32, 454, 656, 292, "#00000033", 22);
       for (let i = 0; i < 9; i++) for (const y of [450, 750]) oval(g, 60 + i * 75, y, 7, 7, look.trim);
+      // Lower a brass shutter as the two halves return, then uncover the next word.
       dials.forEach((d, i) => dialFace(g, d, i));
+      const cover = wait && round < c.goal ? clamp(1 - wait / 0.47, 0, 1) : clamp(1 - (c.t - dealt) / 0.32, 0, 1);
+      if (cover > 0) {
+        g.globalAlpha = cover;
+        slab(g, 20, 431, 680, 338, look.door, 24);
+      }
       g.restore();
     }
     g.restore();
@@ -370,17 +409,13 @@ export function codes(c: GameCtx) {
     oval(g, 352, 813 + pullY, 8, 8, "#ffffffaa");
     for (const k of [-1, 1]) poly(g, "#ffffff99", 360 + k * 96 - 16, 876, 360 + k * 96 + 16, 876, 360 + k * 96, 900);
     bits.draw(g);
-    if (touched < 3 && !keyed && !wait) {
-      const i = dials.findIndex((d, j) => !d.fixed && (d.at !== wanted(j) || d.spin));
-      if (i >= 0) text(g, "👆", dx(i) + 16, dy + 186 + Math.sin(c.t * 6) * 9, 54);
-    } else if (!tries && !keyed && !wait && ready && dials.every((d, i) => d.at === wanted(i))) text(g, "👆", 440, 900 + Math.sin(c.t * 6) * 9, 54);
     dread(g, Math.max(red * 0.7, !wait && shownGuard > 0.68 ? 0.28 + 0.12 * Math.sin(t * 9) : 0));
     g.restore();
   }
   let grab: { i: number; y: number; moved: boolean } | undefined;
   const at = (p: Pt) => {
-    const i = Math.round((p.x - 360) / cell() + (dials.length - 1) / 2);
-    return Math.abs(p.y - dy) < 185 && i >= 0 && i < dials.length ? i : -1;
+    if (Math.abs(p.y - dy) >= 185) return -1;
+    return dials.findIndex((_, i) => Math.abs(p.x - centers[i]) <= widths[i] / 2);
   };
   onSurge(c, () => {
     hold = 14;
@@ -392,7 +427,7 @@ export function codes(c: GameCtx) {
     solve,
     down(p: Pt) {
       keyed = false;
-      if (p.y > 790) return pull();
+      if (p.y > 790 && p.x >= 178 && p.x <= 542) return pull();
       const i = at(p);
       grab = i >= 0 ? { i, y: p.y, moved: false } : undefined;
       if (i >= 0 && slot) {
@@ -436,7 +471,7 @@ export function codes(c: GameCtx) {
       if (!k || !d || d.fixed || !letters.includes(k)) return;
       const j = d.opts.indexOf(k);
       if (j >= 0) d.at = j;
-      c.sfx("tick");
+      if (j >= 0) click(cursor);
       e.preventDefault();
       e.stopPropagation();
     },

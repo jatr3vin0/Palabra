@@ -17,7 +17,7 @@
 | pildoras | ✓ | | | | pildoras: own sounds, clean field |
 | carriles | ✓ | | | | carriles: own sounds, clean field |
 | burbujas | ✓ | | | | burbujas: own sounds, clean field |
-| adivina | | | | | |
+| adivina | ⚠ | | | | adivina: own sounds, clean field |
 | buscaminas | | | | | |
 | calle | | | | | |
 | deletrea | | | | | |
@@ -60,6 +60,8 @@
 
 ## For Claude
 
+- Adivina landscape 741×323 also reproduces the shared two-line confirmation overlap at levels 1, 5 and 10 (por favor, olla, pantano at 540,66). See screen.ts and coach.ts below. The generated gameart.json also picks up sound names like bell that match art names in other games. Consider excluding sound calls in scripts/art/gameart.py.
+
 - Frases and Ahorcado (confirmed with el cactus), landscape 741×323, levels 1/5/10. In WebKit I tapped Yo → tengo → agua. The train crossed, but the two-line meaning panel covered the confirmation at x540 y66. Also reported by all three landscape inspections. See games/screen.ts:199,282–283 and games/coach.ts:158. Reserve the actual two-line panel height before positioning the answer strip. Retest after that shared fix. No game-specific offset.
 
 - src/quest/sound.ts:29,47–51 and engine.ts:354. Launch Simón in a fresh page, tap a drum and inspect __quest.sounds. The first strike can be missing while later strikes register. The kit preload runs before sounds.bin arrives and open returns null. Queue the requested names until the fetch completes and decode them then. This affects cold starts across games. No shared mixer changes here.
@@ -87,3 +89,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **pildoras** Cures burst on the treated cell, update counts immediately and stay silent on empty sweeps. Larger dose count, slide, switch, plate, bubbles, power and ward bell. WebKit level 10 wrong moneda cost one heart. After changes ciudad plus a blue drop removed four of sixteen. Ward layouts still need stronger identities. 28 contract cases, six clean inspections.
 - **carriles** Eased level 10 camera cuts in both orientations. Kept pictures above the rider, removed duplicate answer sounds and stale prompt, added material impacts, coin and landing cues. WebKit early duck hit the beam because coins consumed it. Replayed the same timing after buffering through coins and passed me peino with all three hearts. 28 contract cases, six clean inspections.
 - **burbujas** Preserved edge bubbles on descent by shifting lattice parity. Count only newly detached bubbles. Larger choices, stereo banks, freeze, gear, cascade and guard cues. WebKit primavera dropped a center shot on the guide. Split aiming from firing after a contract error. The strategy uses the same aim and still presses controls. Three consecutive contract passes. 28 contract cases, six clean inspections.
+- **adivina** Manual WebKit el cuadro opened on the first pull. Fixed unreachable first-try coins and the answer pointer leak. Preserved wide active wheels, fixed edge gaps during shake and eased vault closing. Ratchet, stone footsteps, lever, coin and door cues. Generated key preload. Contracts and portrait clean. Shared landscape confirmation strip flagged, see For Claude.
