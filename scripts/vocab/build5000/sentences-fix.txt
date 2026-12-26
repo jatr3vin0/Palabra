@@ -1,0 +1,121 @@
+# THE EXAMPLE SENTENCES, READ ONE BY ONE (26 Dec 2026). word|sentence|English. These replace the machine-chosen ones: forms of Spain or Argentina, wrong meaning of the word, bad grammar,
+# or nothing for a family. Short, everyday Mexican Spanish. Used by sentences_fix.py: a new sentence goes into the game only when its recording is there.
+cinturón|Mi cinturón es blanco.|My belt is white.
+este|El sol sale por el este.|The sun rises in the east.
+cuidado|¡Cuidado con el perro!|Careful with the dog!
+cama|El gato duerme en mi cama.|The cat sleeps on my bed.
+la ayuda|Gracias por la ayuda.|Thank you for the help.
+abajo|El perro está abajo.|The dog is down below.
+lento|El caracol es muy lento.|The snail is very slow.
+el viento|Hoy hace mucho viento.|It is very windy today.
+Dios|Dios es amor.|God is love.
+película|Me gusta esta película.|I like this movie.
+correo|El correo llega hoy.|The mail comes today.
+la zanahoria|El conejo come zanahorias.|The rabbit eats carrots.
+mañana|Trabajo por la mañana.|I work in the morning.
+familia|Quiero mucho a mi familia.|I love my family very much.
+noche|La luna sale de noche.|The moon comes out at night.
+canción|Me gusta esta canción.|I like this song.
+mamá|Mi mamá me quiere mucho.|My mom loves me very much.
+tú|Tú eres mi amigo.|You are my friend.
+dentro|El gato está dentro de la caja.|The cat is inside the box.
+perdón|Perdón, no te vi.|Sorry, I did not see you.
+coche|El coche es rojo.|The car is red.
+café|Tomo café en la mañana.|I drink coffee in the morning.
+bueno|Mi abuelo es muy bueno.|My grandfather is very good.
+tierra|La planta crece en la tierra.|The plant grows in the earth.
+niño|El niño juega en el parque.|The boy plays in the park.
+mano|Dame la mano.|Give me your hand.
+boca|Abre la boca.|Open your mouth.
+pie|Me duele el pie.|My foot hurts.
+tres|Tengo tres hermanos.|I have three brothers.
+nueve|Son las nueve de la mañana.|It is nine in the morning.
+diez|Cuenta hasta diez.|Count to ten.
+escuela|Voy a la escuela.|I go to school.
+plátano|El mono come un plátano.|The monkey eats a banana.
+feliz|Hoy estoy muy feliz.|I am very happy today.
+pantalón|Mi pantalón es azul.|My trousers are blue.
+sombrero|Mi abuelo usa sombrero.|My grandfather wears a hat.
+cerdo|El cerdo vive en la granja.|The pig lives on the farm.
+abuela|Mi abuela hace pan.|My grandmother makes bread.
+oreja|Me duele la oreja.|My ear hurts.
+brazo|Levanta el brazo.|Lift your arm.
+listo|Ya estoy listo para salir.|I am ready to go out now.
+español|Hablo un poco de español.|I speak a little Spanish.
+hora|Una hora tiene sesenta minutos.|An hour has sixty minutes.
+julio|En julio hace mucho calor.|It is very hot in July.
+verano|En verano vamos a la playa.|In summer we go to the beach.
+tiempo|Hoy hace buen tiempo.|The weather is good today.
+quién|¿Quién es ella?|Who is she?
+cara|Me lavo la cara.|I wash my face.
+cabello|Ella tiene el cabello largo.|She has long hair.
+qué|¿Qué es esto?|What is this?
+tarde|Ya es muy tarde.|It is very late now.
+martes|El martes voy al mercado.|On Tuesday I go to the market.
+cerebro|El cerebro está en la cabeza.|The brain is in the head.
+tomate|El tomate es rojo.|The tomato is red.
+cebolla|La cebolla me hace llorar.|The onion makes me cry.
+limón|El limón es muy ácido.|The lemon is very sour.
+cuándo|¿Cuándo es tu cumpleaños?|When is your birthday?
+cómo|¿Cómo te llamas?|What is your name?
+jabón|Me lavo las manos con jabón.|I wash my hands with soap.
+iglesia|El domingo vamos a la iglesia.|On Sunday we go to church.
+autobús|El autobús llega a las ocho.|The bus arrives at eight.
+cuánto|¿Cuánto cuesta esto?|How much does this cost?
+lápiz|Escribo con un lápiz.|I write with a pencil.
+pluma|El pájaro perdió una pluma.|The bird lost a feather.
+detrás|El perro está detrás de la puerta.|The dog is behind the door.
+nuestro|Nuestro perro es blanco.|Our dog is white.
+amiga|Ella es mi amiga.|She is my friend.
+hueso|El perro tiene un hueso.|The dog has a bone.
+diente|Me lavo los dientes.|I brush my teeth.
+dedo|Me corté el dedo.|I cut my finger.
+rodilla|Me duele la rodilla.|My knee hurts.
+cuello|La jirafa tiene el cuello largo.|The giraffe has a long neck.
+oír|No puedo oír la música.|I cannot hear the music.
+querer|Te quiero mucho.|I love you very much.
+amar|Amo a mi familia.|I love my family.
+enseñar|Ella me enseña español.|She teaches me Spanish.
+contestar|Contesta el teléfono, por favor.|Answer the phone, please.
+esposa|Ella es mi esposa.|She is my wife.
+tampoco|Yo tampoco tengo hambre.|I am not hungry either.
+despertar|Me gusta despertar temprano.|I like to wake up early.
+pagar|Quiero pagar la cuenta.|I want to pay the bill.
+romper|No quiero romper el vaso.|I do not want to break the glass.
+pelear|Los niños no deben pelear.|Children must not fight.
+orar|Vamos a orar juntos.|Let us pray together.
+minuto|Espera un minuto, por favor.|Wait a minute, please.
+después|Jugamos después de la cena.|We play after dinner.
+todo|Me gusta todo.|I like everything.
+nada|No hay nada en la caja.|There is nothing in the box.
+primero|Soy el primero de la fila.|I am the first in line.
+gordo|Mi gato está gordo.|My cat is fat.
+flaco|El perro está muy flaco.|The dog is very skinny.
+difícil|Este juego es difícil.|This game is difficult.
+valiente|El soldado es muy valiente.|The soldier is very brave.
+verdad|Siempre digo la verdad.|I always tell the truth.
+hambre|Tengo mucha hambre.|I am very hungry.
+sed|Tengo sed, quiero agua.|I am thirsty, I want water.
+ballena|La ballena es muy grande.|The whale is very big.
+tiburón|El tiburón tiene muchos dientes.|The shark has many teeth.
+cuerno|El toro tiene dos cuernos.|The bull has two horns.
+ala|El pájaro tiene dos alas.|The bird has two wings.
+granja|Hay vacas en la granja.|There are cows on the farm.
+raíz|El árbol tiene raíces largas.|The tree has long roots.
+arena|Los niños juegan en la arena.|The children play in the sand.
+lechuga|El conejo come lechuga.|The rabbit eats lettuce.
+refresco|Quiero un refresco frío.|I want a cold soft drink.
+guante|En invierno uso guantes.|In winter I wear gloves.
+aguja|Necesito una aguja y un hilo.|I need a needle and a thread.
+sierra|Corto la madera con la sierra.|I cut the wood with the saw.
+hacha|Corta la leña con el hacha.|Cut the firewood with the axe.
+nadie|No hay nadie en la casa.|There is nobody in the house.
+plaza|Los niños juegan en la plaza.|The children play in the square.
+barato|Este pan es barato.|This bread is cheap.
+cumpleaños|Hoy es mi cumpleaños.|Today is my birthday.
+forma|La pelota tiene forma redonda.|The ball has a round shape.
+cuenta|La cuenta, por favor.|The bill, please.
+presentar|Quiero presentar a mi hermano.|I want to introduce my brother.
+contra|Jugamos contra el otro equipo.|We play against the other team.
+santo|Dios es santo.|God is holy.
+quedar|Hoy me quedo en casa.|Today I am staying at home.

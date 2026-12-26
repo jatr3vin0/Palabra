@@ -6,7 +6,7 @@
  */
 import raw from "./data/gloss.json";
 import { commit, rec, route, S } from "./store";
-import { ALL_WORDS, SPELLED, type Word } from "./words";
+import { ALL_WORDS, sentenceOf, SPELLED, type Word } from "./words";
 
 type Entry = [en: string, word: string, order?: 1, plain?: string];
 const G = (raw as unknown as { w: Record<string, Entry> }).w;
@@ -14,6 +14,14 @@ const G = (raw as unknown as { w: Record<string, Entry> }).w;
 const LINE = (raw as unknown as { line: Record<string, [es: string, en: string, word?: string][]> }).line;
 /** Pieces whose English is not the sum of their words (scripts/link/pieces.txt). */
 const PIECE = (raw as unknown as { piece: Record<string, string> }).piece, SHOWN = (raw as unknown as { shown: Record<string, string> }).shown;
+/** Words that mean something else on the roads than in the list (nota: the music, not the grade; arco: the arch, not the bow). */
+const ROAD = new Set((raw as unknown as { road: string[] }).road);
+/** Example sentence → the word it was written for: there the word means itself and shows its own picture. */
+let about: Map<string, Map<string, Word>> | null = null;
+function aboutOf(line: string): Map<string, Word> | undefined {
+  if (!about) { about = new Map(); for (const w of ALL_WORDS) { const s = sentenceOf(w.id); if (!s) continue; const m = about.get(s.es) ?? new Map<string, Word>(); m.set(key(w.es.replace(/^(el|la|los|las) /i, "")), w); about.set(s.es, m); } }
+  return about.get(line);
+}
 /** The orders a line can begin with; each has a recording of its own. */
 export const LEADS = (raw as unknown as { lead: string[] }).lead;
 const BY_ES = SPELLED, key = (t: string) => t.toLowerCase().replace(/[^\p{L}\d]/gu, "");
@@ -68,7 +76,11 @@ const cache = new Map<string, Piece[]>();
 export function pieces(line: string): Piece[] {
   const have = cache.get(line); if (have) return have;
   if (LINE[line]) { const ps = LINE[line].map(([es, en, w]): Piece => { const [word, pic] = look(w), k = key(es); return { es, en, pic, word, order: !!G[k]?.[2], key: k }; }); cache.set(line, ps); return ps; }
-  const out: Piece[] = [], toks = line.split(/\s+/).filter(Boolean);
+  const out: Piece[] = [], toks = line.split(/\s+/).filter(Boolean), mine = aboutOf(line);
+  const meant = (k: string, i: number, after: string): Entry | undefined => {
+    const me = mine?.get(k); if (me && !/!/.test(me.en)) return [me.en.split(/[;,/(]/)[0].replace(/^(the|a|an) /, "").trim(), me.es];
+    return mine && ROAD.has(k) ? own(k) ?? G[k] : sense(k, i ? key(toks[i - 1]) : "", after);
+  };
   let es: string[] = [], en: string[] = [];
   const close = (k: string, [word, pic]: [Word | undefined, string], order: boolean, next = "") => {
     const said = es.join(" ").toLowerCase().replace(/[^\p{L}\d ]/gu, "").trim(); if (SHOWN[said]) [word, pic] = look(SHOWN[said]);
@@ -81,7 +93,7 @@ export function pieces(line: string): Piece[] {
     const two = `${key(toks[i])} ${key(toks[i + 1] ?? "")}`;
     if (!hit && G[two] && !/[.!?,…]$/.test(toks[i])) { es.push(toks[i], toks[i + 1]); en.push(G[two][0]); hit = 2; if (!JOINS.has(two) || /[.!?,…]$/.test(toks[i + 1])) close(two, look(G[two][1]), false); }
     if (hit) { i += hit - 1; continue; }
-    const t = toks[i], k = key(t), stop = /[.!?,…]$/.test(t), after = stop ? "" : `${key(toks[i + 1] ?? "")} ${key(toks[i + 2] ?? "")} ${key(toks[i + 3] ?? "")}`.trim(), g = sense(k, i ? key(toks[i - 1]) : "", after);
+    const t = toks[i], k = key(t), stop = /[.!?,…]$/.test(t), after = stop ? "" : `${key(toks[i + 1] ?? "")} ${key(toks[i + 2] ?? "")} ${key(toks[i + 3] ?? "")}`.trim(), g = meant(k, i, after);
     es.push(t); if (g) en.push(prep(k, out[out.length - 1]?.key ?? "") ?? g[0]);
     if (JOIN.has(k) && !stop && i < toks.length - 1) continue;
     close(k, look(g?.[1]), !!g?.[2], after.split(" ")[0]);

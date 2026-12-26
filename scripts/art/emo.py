@@ -31,7 +31,7 @@ for src, n in cells.items():
     else: im = Image.open(f"{R}/public/hero/art/{src[4:]}.webp").convert("RGBA")
     b = im.getchannel("A").point(lambda a: 255 * (a > 30)).getbbox(); im = im.crop(b); k = (C - 6) / max(im.size); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
     sheet.paste(im, (n % COLS * C + (C - im.width) // 2, n // COLS * C + (C - im.height) // 2))
-sheet.save(f"{R}/public/hero/emo.webp", quality=86, method=6)
+sheet.save(f"{R}/public/hero/emo.webp", quality=70, alpha_quality=75, method=6)
 json.dump(index, open(f"{R}/src/quest/data/emo.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(index), "emoji painted,", sheet.size, os.path.getsize(f"{R}/public/hero/emo.webp") // 1024, "KB")
 print("no own picture of the word:", " ".join(f"{e}{v}" for e, v in no_word)); print("not painted yet:", " ".join(f"{e}{v}" for e, v in no_art))

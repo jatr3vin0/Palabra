@@ -12,12 +12,13 @@ tok = lambda s: re.findall(r"[\wáéíóúüñ]+", s.lower())
 lines = [l.split("\t")[0] for l in open(f"{R}/scripts/link/coach-lines.tsv", encoding="utf8") if l.strip()]
 for n in os.listdir(f"{R}/src/quest/games"):
     if n.endswith(".ts"): lines += re.findall(r'howto:\s*\{\s*es:\s*"([^"]+)"', open(f"{R}/src/quest/games/{n}", encoding="utf8").read())
-F = collections.Counter(t for l in lines for t in tok(l)); G = {}; bad = []; section = ""
+F = collections.Counter(t for l in lines for t in tok(l)); G = {}; bad = []; section = ""; road = []
 for l in open(f"{R}/scripts/link/gloss.txt", encoding="utf8"):
     if l[0] in "#[" or not l.strip(): section = l; continue
     for x in l.rstrip("\n").split(" ; "):
         f, r = x.strip().split(" = "); en, _, b = r.partition(" @"); own = MORE.get(b.strip()); w = by.get(b.strip()) if b else None
         if b and not w and not own: bad.append(f"{f}@{b}")
+        if section.startswith("[on the roads"): road.append(f)
         G[f] = [en.strip(), own if own else w["es"] if w else (by[f]["es"] if f in by and not section.startswith("[in an") and not section.startswith("[orders") else "")] + ([1] if section.startswith("[orders") or section.startswith("[things to do") else [])
 for f in F:
     if f in by and f not in G:
@@ -56,7 +57,7 @@ for l in open(f"{R}/scripts/link/pieces.txt", encoding="utf8"):
             if "=" in x:
                 a, b = x.split("=", 1); b, _, p = b.partition("@"); piece[a.strip()] = b.strip()
                 if p: assert p.strip() in MORE or p.strip() in by, p; shown[a.strip()] = MORE.get(p.strip()) or by[p.strip()]["es"]
-json.dump({"w": {f: G[f] for f in sorted(G)}, "lead": lead, "line": whole, "piece": piece, "shown": shown}, open(f"{R}/src/quest/data/gloss.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+json.dump({"w": {f: G[f] for f in sorted(G)}, "lead": lead, "line": whole, "piece": piece, "shown": shown, "road": road}, open(f"{R}/src/quest/data/gloss.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
 # WHAT IS MET BEFORE A ROAD: its first words, and the orders it gives most often (road-lines.json = what a player hears there, written down by scripts/inspect/paths.cjs with HEAR=)
 L = json.load(open(f"{R}/scripts/link/road-lines.json", encoding="utf8")) if os.path.exists(f"{R}/scripts/link/road-lines.json") else {}
 W = json.load(open(f"{R}/scripts/vocab/build5000/road-words.json", encoding="utf8")); out = {}
