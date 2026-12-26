@@ -187,6 +187,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Clear of the controls from tiny to giant. Short lines. I would replay for the high beam.
 - Open — All 25 wind timings now work through the chase. A fixed movement recording still overshoots later platforms when gusts change. Test a player who adjusts jumps there.
 
+## 08 · El Cuarto de Pasión y Paciencia
+
+- Story — Passion spends everything at once. Patience keeps her reward. See what becomes of their two rooms.
+- Signature — A seesaw, twin mirrors or a toy car crossing between two versions of the room. Take the car and make the different speeds visible.
+- Curve — Take the picture through the double door, cross folding trays by car, balance a weight and carry hope through thorns. The red light asks you to wait.
+- Big moment — Steer the toy car by the last five words. Passion’s coins scatter. Patience keeps the gifts you bring her.
+- Surprise — The little car from the shelf comes back big enough to drive. Look for the two children by their chairs.
+- Replay — Find the shard under the blue chair, balance the tray, then beat the shutters to the high ledge.
+- Before — The bright playroom feels inviting, but the blue side looks brown. The first picture takes half a minute to hang. Two crashes cover speech. 321 seconds and 28 timing failures.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
