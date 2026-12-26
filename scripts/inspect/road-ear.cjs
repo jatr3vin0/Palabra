@@ -15,6 +15,7 @@ exports.install=names=>{
   if(active&&performance.now()>=active.end){
    const a=active;active=null
    timeline.push([a.end,'end',a.name])
+   if(a.task&&a.task!==step())timeline.push([a.end,'unfinished instruction',a.name,a.task,step()])
    a.el.dispatchEvent(new Event('ended'))
   }
  }
@@ -25,6 +26,7 @@ exports.install=names=>{
   if(active)timeline.push([start,'overlap',active.name,name])
   const a=active={el:this,name,end:Infinity}
   const requested=tasks.get(name)
+  a.task=requested
   if(requested&&requested!==step())timeline.push([start,'late instruction',name,requested,step()])
   tasks.delete(name)
   timeline.push([start,'start',name])
@@ -49,7 +51,9 @@ exports.test=async(p,k,errs)=>{
   end=await p.evaluate(async()=>{
    if(window.loadingDuration){await window.loadingDuration;window.loadingDuration=null}
    const state=__path.run.state()
-   if(state.picking&&!window.steered&&document.querySelector('[data-coach]')?.dataset.coach!==state.word+'|')await new Promise(ok=>setTimeout(ok,105))
+   // The bar can name the next word while its picture is still hidden
+   // behind a portal. Yield a real HUD poll even with identical text.
+   if(state.picking&&!state.busy&&!state.portal&&!window.steered)await new Promise(ok=>setTimeout(ok,105))
    // Yield at the same interval as the film so browser events land on time.
    return go(8,33)
   })
@@ -83,7 +87,7 @@ exports.test=async(p,k,errs)=>{
    if(active)busy+=ms-active[0]
    ended.set(name,ms);active=null
   }else if(event==='decision'&&(!(ended.has(name))||ms-ended.get(name)<800||active?.[2]===name))issues.push(['too soon',ms,name])
-  else if(event==='late instruction'||event==='overlap'||event==='sound'&&active&&['bad','win','wrongAnswer','heartHit','shatter'].includes(name))issues.push(row)
+  else if(event==='unfinished instruction'||event==='late instruction'||event==='overlap'||event==='sound'&&active&&['bad','win','wrongAnswer','heartHit','shatter'].includes(name))issues.push(row)
  }
  if(active)busy+=duration-active[0]
  for(const word of words)if((count.get(word)||0)<3)issues.push(['under 3',word,count.get(word)||0])
