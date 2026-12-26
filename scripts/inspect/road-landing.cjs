@@ -75,6 +75,13 @@ const path=require('node:path')
     await p.waitForFunction(()=>__path.run.state().word==='rojo'&&__path.run.state().picking,null,{timeout:8000})
     assert.equal(await p.evaluate(()=>answers.length),1)
    }
+   if(k===18){
+    const call=p.locator('button[aria-label="Acción"].pal-lit')
+    await call.waitFor({timeout:9000})
+    await call.tap()
+    await p.waitForFunction(()=>__path.run.state().word==='ropa'&&__path.run.state().picking,null,{timeout:9000})
+    assert.equal(await p.evaluate(()=>answers.length),1)
+   }
    if(k===17){
     const hearts=await p.evaluate(()=>__path.run.state().lives)
     await p.waitForFunction(()=>__path.run.state().word==='camisa'&&__path.run.state().picking,null,{timeout:11000})

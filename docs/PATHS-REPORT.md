@@ -374,6 +374,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero clear upright and sideways. Short written pairs. I would replay the last crossing and the hospital jump.
 - Open — Paired tape recorded on seed 1 and verified across all 40. The recording driver expects a restart on deliberate misses in seed 2, which the app prevents. Normal tests passed.
 
+## 19 · El Palacio Hermoso
+
+- Story — Discretion welcomes the pilgrim. Meet Prudence, Piety and Charity on the way up. See the armour before leaving for the valley.
+- Signature — A stained glass puzzle, a banquet or a golden lift. Choose the lift. Call it with the five coins, reach the gallery with a key and carry a heart upstairs.
+- Curve — A gentle ascent, the rail cart, a purple light show in the towers, care for the injured and share bread at the door.
+- Big moment — Ride through the palace roof. Five words raise the lift past the armour to the sunlit balcony.
+- Surprise — The whole gallery drops away under the pilgrim.
+- Replay — Reach the upper shards near the window and tower or get to the heart lift early with the stopper.
+- Before — Rich windows. The real cage is a yellow box and a second lift stands still. Twitches on early presses. 272 seconds and 27–28 timing issues.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
