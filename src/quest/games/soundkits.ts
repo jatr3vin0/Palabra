@@ -27,4 +27,5 @@ export const KITS: Record<string, Kit> = {
   calle: { pop: "coins", flip: "wave", tick: "stepgrass", jump: "jump", win: "cheer", bad: "splash", hit: "wood" },
   deletrea: { pop: "wood", flip: "lock", tick: "switch", jump: "hydraulic", win: "cheer", bad: "stone", hit: "plank" },
   piramide: { pop: "glass", flip: "warp", tick: "stepstone", jump: "boing", win: "cheer", bad: "shatter", hit: "brick" },
+  pompas: { pop: "popbig", flip: "bubbles", tick: "blow", jump: "jump", win: "cheer", bad: "splash", hit: "drip" },
 };
