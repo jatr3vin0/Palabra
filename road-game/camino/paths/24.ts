@@ -13,7 +13,7 @@ Las tribunas|154
 3:23:2 25:54:4 38:50:7 55:78:2 80:112:4 106:152:6
 30:4:chair 44:7:shard 73:2:pendulum 95:4:chair 131:6:pendulum
 planear|Antes de planear la defensa toma el mapa y pásaselo a la paloma.|La carta está en blanco.|9:2:map:take 13:2:paper:wrong 20:2:vine:swing:34 40:4:dove:bird
-el pescado|Toma el pescado de la bandeja y rompe la caja del muelle.|El pan es de los guardias.|49:4:fish:power 54:4:bread:wrong 66:2:crate:smash
+el pescado|Toma el pescado de la charola y rompe la caja del muelle.|El pan es de los guardias.|49:4:fish:power 54:4:bread:wrong 66:2:crate:smash
 la fiebre|Lleva agua fría a la clínica para bajar la fiebre.|El café está caliente.|76:2:water:take 80:0:coffee:wrong 94:4:hospital:serve
 clima|El clima cambió. Aprovecha la corriente de aire para subir a la cornisa.|Busca el viento y no el fuego.|108:4:gust:float:7 101:4:fire:wrong 121:6:cloud:land
 lindo|La lámpara del dibujo lindo protege del espino. Toma su luz.|La luz está en la flor.|132:6:flower:protect 137:6:stump:wrong 149:6:thorn:guard
