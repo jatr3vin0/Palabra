@@ -425,6 +425,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero at least 67 px sideways and 88 upright, clear of the strip. Quick signs. I would go back for the steam jumps.
 - Open — The guard is small in the distance. Check against other endings in the final comparison.
 
+## 22 · La Cueva a la Salida del Valle
+
+- Story — Pass the cave of the two old giants and catch up with Faithful outside.
+- Signature — Bat slalom, shrinking tunnels or an echo throw. Choose the throw. Send your blue parcel back to the cart, break a wall, cast the net and use echoes to open the cave.
+- Curve — A guided run to the throwing mark, a slide, a dragon dash, a low crawl and a climb through the roof.
+- Big moment — Crystals close across the daylight between two giant silhouettes. Steer to five words to send stones arcing back to crack the roof.
+- Surprise — The tiny silhouette on the other side is Faithful waiting for us.
+- Replay — Dive down after the wagon and climb the hidden column for shards. Catch the falling crystals.
+- Before — 320 s. Striking blue cave. Easy to walk straight past the throwing mark. A rock hit just before daylight. Generic purple gates.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |

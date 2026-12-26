@@ -49,7 +49,7 @@ const path=require('node:path')
    })
    assert.equal(pair.match.filter(Boolean).length,1,JSON.stringify(pair))
    assert(pair.en)
-   assert(pair.targets.every(t=>typeof t.key===(k===39?'string':'object')))
+   assert(pair.targets.every(t=>typeof t.key===(k===39||k===21?'string':'object')))
    const index=pair.match.indexOf(true),goal=pair.targets[index]
    const pad=p.locator('.pal-pad').first(),rect=await pad.boundingBox()
    if(process.env.OUT)await p.screenshot({path:path.join(process.env.OUT,'steer-'+(k+1)+'-'+o+'.png')})
@@ -74,6 +74,13 @@ const path=require('node:path')
     // and on to the second word without another tap or a replay.
     await p.waitForFunction(()=>__path.run.state().word==='rojo'&&__path.run.state().picking,null,{timeout:8000})
     assert.equal(await p.evaluate(()=>answers.length),1)
+   }
+   if(k===21){
+    const lives=await p.evaluate(()=>__path.run.state().lives)
+    await p.locator('button[aria-label="Saltar"].pal-lit').tap()
+    await p.locator('button[aria-label="Acción"].pal-lit').tap()
+    await p.waitForFunction(()=>__path.run.state().word==='volvió'&&__path.run.state().picking,null,{timeout:9000})
+    assert.deepEqual(await p.evaluate(()=>[answers.length,__path.run.state().lives]),[1,lives])
    }
    if(k===20){
     const hearts=await p.evaluate(()=>__path.run.state().lives)
