@@ -108,9 +108,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const zero=()=>light&&s.wall&&!s.n&&!extra
  const tune=()=>light&&s.work&&!s.n&&!extra
  const lily=()=>light&&s.bath&&!s.n&&!extra
  const seedRun=()=>light&&s.forge&&!s.n&&!extra
@@ -383,7 +384,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   }
   if(view){
    // Full frame: the coach speaks every instruction (see coaching), so only urgent calls are left to say here.
-   if(kind==='callout'&&extra){const call=heardLine(data)?data:String(data).split(/(?<=[.!])\s+/).reverse().find(heardLine);if(call&&seconds-(toldAt.get(call)??-99)>=20){toldAt.set(call,seconds);say(call,'call')}}
+   if(kind==='callout'&&extra){const call=heardLine(data)?data:String(data).split(/(?<=[.!])\s+/).reverse().find(heardLine);if(call&&wallTime()-(toldAt.get(call)??-99)>=20){toldAt.set(call,wallTime());say(call,'call')}}
    if(!pairs&&kind==='speak'&&!extra&&data!==game.task()[1])say(game.task()[0])
    effects(kind,data)
   }else
@@ -520,6 +521,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   // (milk smashing the boxes, for instance) needs no second command.
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
+   if(zero()){
+    now.es=move==='jump'?'Salta al cero.':''
+    now.press=move==='jump'&&game.goal().z-s.z<2.65&&!s.y?['up']:[]
+   }
    if(tune()){
     now.es=s.phase?'Sintoniza la pantalla.':'Sube'
     now.press=s.y<1&&game.goal()[0]-s.x<6?['up']:['right']
@@ -565,7 +570,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    const secondBeat=s.phase>0&&(side
     ?move==='bounce'&&game.task()[3].slice(0,s.phase).some((b:any)=>b[3]==='bounce')
     :move==='slam'&&game.task()[3].slice(0,s.phase).some((b:any)=>b.move==='slam'))
-   if(!move||automaticBread||secondBeat||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss'&&!courier())now.es=''
+   if(!move||automaticBread||secondBeat||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss'&&!courier()&&!zero())now.es=''
   }
   lastCue=now
   const b=controls().s as any,label=String(b.nearLabel||'').toLowerCase()
@@ -574,8 +579,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(key!==spoken){still+=dt;if(still<.12)return;spoken=key;still=quiet=0
    if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!runway()&&!lily()))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
-   if(seconds-(toldAt.get(now.es)??-99)<20)return
-   toldAt.set(now.es,seconds);say(now.es,'task');return}
+   if(wallTime()-(toldAt.get(now.es)??-99)<20)return
+   toldAt.set(now.es,wallTime());say(now.es,'task');return}
   still=0;quiet+=dt
   if(quiet>9){quiet=0;if(word)say(word);if(now.es)say(now.es,'task')}
  }
@@ -686,7 +691,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -725,7 +730,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     // The current carries the bread to the ducks. Let the child make
     // the throw when the Action button lights, without a second steer.
     const followDove=courier()&&game.goal().move==='deliver'
-    target=followDove||course.id===1&&game.goal().move==='toss'?game.goal().x:null
+    target=zero()||followDove||course.id===1&&game.goal().move==='toss'?game.goal().x:null
    }
    if(light&&!finalFlight&&s.awarded===tasks.length)break
    gestureStep(1/120,held)
