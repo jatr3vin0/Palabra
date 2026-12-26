@@ -311,7 +311,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
       </div>
       <div className="mt-1 text-[18px] font-semibold text-slate-500">Sin liga, el juego sigue completo. Sin notificaciones, nunca.</div>
       <div className="mt-3 flex flex-wrap justify-center gap-2">
-        <button data-keep="page" className={`${B2} !text-[22px]`} onClick={() => setKeep(true)}>💾 Copias</button>
+        <button data-keep="page" className={`${B2} !text-[22px]`} onClick={() => setKeep(true)}>🧳 Copias</button>
         {!confirm ? <button className={`${B2} !text-[22px] !text-rose-700`} onClick={() => setConfirm(true)}>🗑 Borrar todo</button>
           : <button className={`${btn} bg-rose-600 text-white !text-[22px]`} onClick={() => { void erase(true).finally(() => location.reload()); }}>¿Seguro? Borrar</button>}
         <button className={B1} onClick={onClose}>Listo</button>

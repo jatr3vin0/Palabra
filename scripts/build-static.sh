@@ -15,9 +15,22 @@ cat > dist-quest/_headers <<'H'
   Cache-Control: public, max-age=31536000, immutable
 /voice-clips/manifest.json
   Cache-Control: no-cache
+# A recording keeps its name when it is made again: the phone asks every day whether there is a better one (and plays the one it has meanwhile).
 /voice-clips/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/hero/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/pictos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/sfx/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/music/*
+  Cache-Control: public, max-age=2592000
+/sw.js
+  Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
 H
+# The app on the home screen, also without signal (scripts/pwa): only this build has it, not the private link and not the test builds.
+bash scripts/pwa/add.sh dist-quest
 echo "built dist-quest: $(find dist-quest -type f | wc -l) files, $(du -sh dist-quest | cut -f1)"

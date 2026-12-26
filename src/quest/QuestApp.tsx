@@ -42,6 +42,7 @@ import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
 import { copyNow, erase, stay } from "./keep";
+import { HomeButton } from "./HomeApp";
 import { music, musicOn, musicState, musicSwitch } from "./music";
 import { captions } from "./games/caption";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
@@ -845,13 +846,14 @@ export function QuestApp(): ReactNode {
                   ))}
                 </div>
                 <div className="mt-4 flex flex-wrap justify-center gap-3">
-                  <button className={BTN2} onClick={() => { S().muted = !S().muted; commit(); re(); say(sayAs(S().muted ? "Sonidos: no" : "Sonidos: sí")); }}>{S().muted ? "🔇 Sonidos: no" : "🔊 Sonidos: sí"}</button>
-                  <button className={BTN2} onClick={() => { const on = musicSwitch(); commit(); re(); say(sayAs(on ? "Música: sí" : "Música: no")); }}>{musicOn() ? "🎵 Música: sí" : "🎵 Música: no"}</button>
+                  <button className={`${BTN2} ${S().muted ? "opacity-60 grayscale" : ""}`} onClick={() => { S().muted = !S().muted; commit(); re(); say(sayAs(S().muted ? "Sonidos: no" : "Sonidos: sí")); }}>{S().muted ? "🔊 Sonidos: no" : "🔊 Sonidos: sí"}</button>
+                  <button className={`${BTN2} ${musicOn() ? "" : "opacity-60 grayscale"}`} onClick={() => { const on = musicSwitch(); commit(); re(); say(sayAs(on ? "Música: sí" : "Música: no")); }}>{musicOn() ? "🎵 Música: sí" : "🎵 Música: no"}</button>
                   <button className={BTN2} onClick={() => { S().pad = S().pad === "arrows" ? "stick" : "arrows"; commit(); re(); say(sayAs(S().pad === "arrows" ? "Mando: flechas" : "Mando: palanca")); }}>{S().pad === "arrows" ? "⬆️ Mando: flechas" : "🎮 Mando: palanca"}</button>
                   <button className={BTN2} onClick={() => { S().slow = !S().slow; setClipRate(S().slow ? 0.8 : 1); commit(); re(); say("hola"); }}>{S().slow ? "🐢 Voz lenta: sí" : "🐇 Voz lenta: no"}</button>
                 </div>
                 <div data-en className="mt-4 text-center text-[14px] leading-tight text-slate-500">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0)</div>
                 <div className="mt-4 flex justify-center gap-3">
+                  <HomeButton />
                   <EraseButton />
                   <button className={`${BTN2} !text-[22px]`} onClick={() => { setSettings(false); setParent(true); }}>👪 Padres</button>
                   <button className={BTN1} onClick={() => { setSettings(false); hub.current?.setFrozen(false); }}>Listo</button>
@@ -983,6 +985,7 @@ function Title({ onStart, re }: { onStart: () => void; re: () => void }) {
         <div className="mt-1 text-[36px] font-extrabold text-white drop-shadow-[0_3px_0_rgba(30,50,120,.85)]">El Camino del Peregrino</div>
         <div className="text-[26px] font-extrabold text-white drop-shadow-[0_2px_3px_rgba(20,40,110,.9)]">Aprende español jugando</div>
         <Gloss en="Learn Spanish by playing" className="!text-white drop-shadow-[0_2px_3px_rgba(20,40,110,.9)]" />
+        <HomeButton className="mt-3 [[data-wide]_&]:ml-4" />
       </div>
       <div>
         <div className="mb-3 text-[30px] font-extrabold leading-tight text-white drop-shadow-[0_2px_4px_rgba(0,40,20,.7)]">¿Quién eres?<Gloss en="Who are you?" className="!text-white" /></div>

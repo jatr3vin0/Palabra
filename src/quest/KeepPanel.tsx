@@ -33,17 +33,17 @@ export function KeepPanel({ onClose }: { onClose: () => void }) {
   }
   return (
     <Card>
-      <div className="text-center text-[36px] font-extrabold text-slate-800">💾 Copias del progreso</div>
+      <div className="text-center text-[36px] font-extrabold text-slate-800">🧳 Copias del progreso</div>
       <div className="mt-1 text-center text-[22px] font-bold text-slate-600">El juego guarda una copia cada día.</div>
       <div className="mt-3 space-y-2">
         {list.slice(0, 5).map((c) => (
-          <div key={c.id} data-copy className="flex items-center gap-3 rounded-2xl bg-slate-50 px-4 py-1"><What c={c} /><button aria-label="¿Volver a esta copia?" className={`${btn} !min-w-[88px] !px-3 bg-white text-slate-700 !text-[30px]`} onClick={() => { setMsg(""); setAsk({ info: c, go: () => goBack(c.id) }); say("¿Volver a esta copia?"); }}>↩️</button></div>
+          <div key={c.id} data-copy className="flex items-center gap-3 rounded-2xl bg-slate-50 px-4 py-1"><What c={c} /><button aria-label="¿Volver a esta copia?" className={`${btn} !min-w-[88px] !px-3 bg-white text-slate-700 !text-[30px]`} onClick={() => { setMsg(""); setAsk({ info: c, go: () => goBack(c.id) }); say("¿Volver a esta copia?"); }}>⏪</button></div>
         ))}
       </div>
       {msg && <div data-msg className="mt-2 text-center text-[24px] font-extrabold text-emerald-700">{msg}</div>}
       <div className="mt-4 flex flex-wrap justify-center gap-3">
-        <button data-keep="give" className={B2} onClick={() => { void giveFile().then((r) => { if (r) tell("Copia guardada."); }); }}>📤 Guardar copia</button>
-        <button data-keep="open" className={B2} onClick={() => file.current?.click()}>📥 Abrir copia</button>
+        <button data-keep="give" className={B2} onClick={() => { void giveFile().then((r) => { if (r) tell("Copia guardada."); }); }}>📦 Guardar copia</button>
+        <button data-keep="open" className={B2} onClick={() => file.current?.click()}>📬 Abrir copia</button>
         <button className={B1} onClick={onClose}>Listo</button>
       </div>
       <input ref={file} type="file" accept=".json,application/json" className="hidden" onChange={(e) => {
