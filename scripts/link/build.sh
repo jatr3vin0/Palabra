@@ -1,11 +1,20 @@
-# phone link, round 17: the real game from the first road + the tester. Voices in small packs, first roads first.
-. /tmp/claude-0/s/231072096503/scratchpad/pe.sh; cd $S/gr; D=/home/user/lk; rm -rf $D $S/dpv; bun $S/st.ts >/dev/null
-bunx vite build -c vite.quest.config.ts --base=./ --outDir $S/dpv > $S/dpv.o 2>&1 || { tail $S/dpv.o; exit 1; }
-mkdir -p $D/assets $D/v; cp $S/dpv/assets/quest-*.js $S/dpv/assets/quest-*.css $S/dpv/assets/road.gen-*.js $D/assets/; cp public/favicon.png $D/ 2>/dev/null || cp dist-preview/favicon.png $D/
+#!/usr/bin/env bash
+# The phone link (see README.md): the real game from the first road + the tester, in /home/user/lk.  PATHS=<checkout of path-doors> bash scripts/link/build.sh [folder]
+set -e; cd "$(dirname "$0")/../.."; export WORK=${WORK:-/tmp/palabra-link}; D=${1:-/home/user/lk}; : "${PATHS:?the folder of the path-doors checkout}"; mkdir -p "$WORK/v32"; rm -rf "$D" "$WORK/site"
+bun scripts/link/voice-order.ts > /dev/null
+# small copies of the voices (32 kbit), made once
+python3 - <<'P' | xargs -r -P 3 -n 40 bash -c 'for f in "$@"; do mkdir -p "$WORK/v32/$(dirname "$f")"; ffmpeg -nostdin -v error -y -i "public/voice-clips/$f" -ac 1 -ar 24000 -c:a libmp3lame -b:a 32k -write_xing 0 -id3v2_version 0 "$WORK/v32/$f"; done' _
+import json,os
+for b in json.load(open('public/voice-clips/manifest.json'))['clips'].values():
+    for f in b.values():
+        if not os.path.exists(os.environ['WORK']+'/v32/'+f): print(f)
+P
+bunx vite build -c vite.quest.config.ts --base=./ --outDir "$WORK/site" > "$WORK/site.log" 2>&1 || { tail "$WORK/site.log"; exit 1; }
+mkdir -p $D/assets $D/v; cp $WORK/site/assets/quest-*.js $WORK/site/assets/quest-*.css $WORK/site/assets/road.gen-*.js $D/assets/; cp public/favicon.png $D/ 2>/dev/null || cp dist-preview/favicon.png $D/
 cp -r public/pictos public/hero $D/; rm -f $D/hero/stage-*.webp
 python3 - $D <<'P'
 import json,re,os,sys,glob
-S=os.environ['S'];D=sys.argv[1]+'/';C='public/voice-clips/'
+S=os.environ['WORK'];D=sys.argv[1]+'/';C='public/voice-clips/'
 m=json.load(open(C+'manifest.json'))['clips'];rank=json.load(open(S+'/ranks.json'))
 live={t for t in rank}
 rows=[(rank.get(t,99) if v=='narrator' else 75,v,t,f) for v,b in m.items() for t,f in b.items()]
@@ -25,5 +34,5 @@ h=open('scripts/link/link.html').read().replace('@@JS',js).replace('@@CSS',css)
 N=json.load(open('scripts/link/names.json'));h=h.replace('@@NM',json.dumps(N['NM'],ensure_ascii=False)).replace('@@IDS',json.dumps(N['IDS']))
 open(D+'index.html','w').write(h)
 P
-python3 scripts/link/packs.py $D || exit 1
+python3 scripts/link/packs.py $D
 find $D -type f | wc -l; du -sh $D; du -sh $D/*
