@@ -35,4 +35,5 @@ export const KITS: Record<string, Kit> = {
   ladrillos: { pop: "woodbig", flip: "chain", tick: "brick", jump: "swoop", win: "cheer", bad: "stone", hit: "plank" },
   zona: { pop: "boom", flip: "jet", tick: "switch", jump: "swoop", win: "cheer", bad: "boombig", hit: "metal" },
   aventura: { pop: "brick", flip: "gate", tick: "glock", jump: "jump", win: "cheer", bad: "thunder", hit: "stone" },
+  barriles: { pop: "woodbig", flip: "lever", tick: "ratchet", jump: "jump", win: "cheer", bad: "plank", hit: "metal" },
 };
