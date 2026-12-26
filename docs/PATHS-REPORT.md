@@ -23,7 +23,7 @@
 | 21 El Valle de Sombra de Muerte | ✓ | review | — | — | 4f1718b3 | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
 | 22 La Cueva a la Salida del Valle | ✓ | review | — | — | ea73724f | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
 | 23 La Posada de Gayo | ✓ | review | — | — | 5e234600 | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
-| 24 La Feria de la Vanidad | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
+| 24 La Feria de la Vanidad | ✓ | review | — | — | cd806192 | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
 | 25 El Tribunal de la Feria | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
 | 26 La Casa de Mnasón | ✓ | — | — | — | dc9c07a6 | — | — | 20/25 |
 | 27 La Mina de Plata de Demas | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
@@ -406,7 +406,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 4–6 — 24 words heard at least three times, 32 gate decisions, 858 ms minimum gap in films. Speech 24%. The magnet has a purpose after the sale. Retention needs a child.
 - 7–9 — The shield fires back through five words. Apollyon shrinks and roses open behind the last burst. The glow leaves the lanes clear. The middle stretch still has similar lamps.
 - 10–12 — Whole hero at least 69 px sideways, 91 upright. Short signs with spoken targets. I would replay for a clean run past the three seals.
-- Open — The paired solution passes. The old loss scenario in the optional recording tool expects a restart on a single miss. Keep the gentler rule.
+- Open — The optional recording tool now checks in-place recovery on a wrong turn. It passed here and on 24. Retest the seal timing with beginners.
 
 ## 21 · El Valle de Sombra de Muerte
 
@@ -468,11 +468,20 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The whole pack floats out of the market with you.
 - Replay — Ride the high awnings, keep the spring streak and try the stall on the right for an extra heart.
 - Before — 323 s. Attractive stalls and sky. A moving ball hit the cart. The gold burst used to blanket the road. The warm-up threw the hero into an unrelated arena.
+- After — 216–217 s. Steer to fiel, release a balloon and the dog leaps for the other. Stalls move aside and balls bounce past the cart. Nearby hand taps now reach across lanes.
+- Checks — Both touch runs reached llegó. Paired wrong-turn recovery passed on 20 and 24. All 976 tasks, 92 equipment cases, 24 policies, 6 wild runs, rotation, WebKit both ways and four shared runs passed. Baseline server errors remain.
+- 1–3 — Fiel matches the first sign. All 18 guessers lost. Wrong choices correct in place. Both ayer stalls cleared on seed 23.
+- 4–6 — 24 words heard at least three times, 32 gates, speech 24%, 859 ms minimum film gap. Fiel stays with you. Retention untested.
+- 7–9 — Five balloon baskets rise above the stalls. The dog leaps to each with a chime and lands back beside the hero. Sunset colours, no gold blanket.
+- 10–12 — Whole hero at least 69 px sideways, 91 upright. Quick signs. I would take the cart through the spring detour again.
+- Open — The last baskets are small sideways. Check them on a phone.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Hand lit in wrong lane but did nothing at ayer | running roads | Bind a nearby tap to one press and line up without holding the brake. First attempt delayed el guardia on 1. | paired from three lanes, 976 tasks, wild seed 23 and road 1 |
+| Travelling stall or ball hit a correct choice | 24 | Move both outside the lane in vista.ts and match contact in route.ts. | road-ear, road-landing |
 | Trays struck the same delivery repeatedly | 23 | side.ts collects a dish once and respects enemy slowdown. Draw the whole sweep. | paired, road-landing, road-ear |
 | A tap fell short of the first ledge. Falling rock hit after the last word. | 22 | Keep lift through a short tap. The opening throw powers crystal protection in side.ts. | road-landing, paired minute under rock, refreshed tape |
 | Steam shakes a protected runner, flood can punish waiting repeatedly | 21, 30 | Separate vent bonus from hit state and cap the approaching wave in route.ts. | paired, minute at each flood and five jump pairs |
