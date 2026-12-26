@@ -331,7 +331,11 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(p.art==='pulse'){
    const d=p.z-z;
    place(0,0,d,1,()=>{box(-330,-5,660,10,'#c25239');for(let j=-3;j<=3;j++)poly(cream,100*j,-12,100*j+16,0,100*j,12)});
-   place(3.4*Math.sin(t*2.2+p.z),.34,d,1,()=>{poly(red,-30,-16,34,0,-30,16);line(cream,5,-34,0,8,0)});continue
+   const phase=s.enemyTime*2.2+p.z
+   place(3.4*Math.sin(phase),.34,d,1,()=>{
+    if(Math.cos(phase)<0)c.scale(-1,1)
+    poly(red,-30,-16,34,0,-30,16);line(cream,5,-34,0,8,0)
+   });continue
   }
   const raft=p.art==='raft'||p.art==='buoyShard',log=p.art==='log';
   const pos=raft?ferry(Math.floor(p.z/28),p.z%28,t):p.x;
@@ -454,6 +458,14 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(s.level===0&&s.n===22&&s.phase===0){const f=c.createLinearGradient(0,sky*.8,0,sky+H*.42);f.addColorStop(0,'#e5f3f500');f.addColorStop(.3,'#e5f3f5b8');f.addColorStop(.75,'#e5f3f588');f.addColorStop(1,'#e5f3f500');c.fillStyle=f;c.fillRect(0,0,W,H)}
  if(s.level===0&&s.n===24)place(0,0,700-z,1.6,()=>{draw('arch');star(0,-180,31,sand)});
  if(maze){
+   if(s.paired&&s.n>2&&!s.picking&&painter){
+    const age=s.clock-s.parryAt,block=Math.max(0,1-age/1.15)
+    const close=pickups.some(p=>p.art==='pulse'&&!p.taken&&p.z>z&&p.z-z<10)
+    if(close||block>0)place(s.x+(s.x>0?-.64:.64),s.y+.3,-.08,1,()=>{
+     c.save();c.rotate(-.11+.32*block);c.shadowBlur=22;c.shadowColor='#fff287'
+     painter!.prop(c,'shield',74+block*32,93+block*34,t);c.restore()
+    })
+   }
    if(s.n===24)place(0,0,699-z,2.3,()=>{draw('castle');at(0,0,.82,()=>draw('arch'))});
    if(s.n===5&&!s.light||s.n===23&&!s.light)box(0,0,W,H,'#1920349e');
    if(s.inPocket)place(-2,0,4,1.4,()=>{draw('arch');draw('stairs')});

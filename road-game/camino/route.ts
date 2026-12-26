@@ -19,7 +19,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  const wet=course.id===1;
  const maze=course.id===4;
  const wall=course.id===11;
- const s={sample:"",sampleUntil:0,picking:false,paired:false,engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
+ const s={parryAt:-9,sample:"",sampleUntil:0,picking:false,paired:false,engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
   shards:0,deaths:0,done:false,carry:'',effect:'',fx:0,slow:0,mask:0,loft:0,hop:0,awarded:0,pickedCoins:0,secret:0,workshop:false,well:false,planks:0,
   recall:false,notice:'',note:0,reported:[] as (boolean|null)[],footprints:[] as number[][]};
  limitHearts(s,send,course.id===4?2:Infinity)
@@ -441,8 +441,11 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(!p.taken&&p.art==='roller'&&Math.abs(p.z-s.z)<.54&&Math.abs(s.x)<2&&s.y<.65&&!s.quiet&&Math.abs(s.x-Math.sin(s.clock*2.8+p.z+seed*.3)*2.5)<1.05){
     p.taken=true;if(contact('Rodillo · Salta o usa el borde',p.z)){s.slow=1.2;s.hit=.32;s.v=4;s.jumps=1;send('buzz')}if(s.done)return
    }
-   if(!p.taken&&p.art==='pulse'&&Math.abs(p.z-s.z)<.48&&Math.abs(s.x-3.4*Math.sin(s.clock*2.2+p.z))<.66&&s.y<.58){
+   if(!p.taken&&p.art==='pulse'&&Math.abs(p.z-s.z)<.48&&Math.abs(s.x-3.4*Math.sin(s.enemyTime*2.2+p.z))<.66&&s.y<.58){
     p.taken=true;
+    // Keep the sheep's shield through the gardens. The volley can
+    // touch it once, never charge the player for a second choice.
+    if(maze&&s.paired&&s.n>2){s.parryAt=s.clock;send('guarded');continue}
     if(s.mask||s.edge){s.mask=0;flash('¡Bloqueado!')}else if(contact('Onda · Salta',p.z)){s.hit=.5;s.slow=1;if(!s.engaged)s.coins=Math.max(0,s.coins-2);flash(s.engaged?'Salta la onda':'−2 monedas');send('buzz')}
     if(s.done)return
    }
