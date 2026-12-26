@@ -90,6 +90,13 @@ export function roost(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const remove = controls(c, "justa", ["↑", "↓"]);
   let read = 0;
+  const heard = new Map<string, number>();
+  function cue(name: Parameters<GameCtx["sfx"]>[0], x: number, vol = 0.45) {
+    const now = performance.now();
+    if (now - (heard.get(name) ?? -Infinity) < 135) return;
+    heard.set(name, now);
+    c.sfx(name, { vol, pan: clamp((x - 360) / 420, -1, 1) });
+  }
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const zone = Math.floor((level - 1) / 2);
   let launch = 0,
@@ -152,7 +159,7 @@ export function roost(c: GameCtx, radio = false) {
     }
     buffer = 0;
     wind = c.round(3);
-    read = 3.2;
+    read = 4;
   }
   function closest() {
     let best: Flyer | undefined,
@@ -206,7 +213,6 @@ export function roost(c: GameCtx, radio = false) {
       lock = closest();
       hero.vy = -750;
       dive = 0;
-      c.sfx("win");
       hero.safe = Math.max(hero.safe, power);
       notice = 1.35;
       c.fx.burst(nest(i), 765, "#7fffe6", 13);
@@ -220,10 +226,12 @@ export function roost(c: GameCtx, radio = false) {
       c.fx.burst(hero.x, hero.y, "#ff5031", 34);
     }
     wind = undefined;
+    c.setPrompt({ say: "", sub: ok ? "↑" : "↶" });
   }
   const waves = 5 + Math.floor((level - 1) / 4);
   function round() {
     wave++;
+    if (wave > 1) cue("bell", 360);
     perfect = true;
     next = wave === waves ? 3 : 19 - zone * 3;
     dragon = -200;
@@ -278,7 +286,7 @@ export function roost(c: GameCtx, radio = false) {
     }
     hero.flap = 0.195;
     hero.vy = Math.max(-525, Math.min(0, hero.vy) - 382);
-    c.sfx("jump");
+    cue("jump", hero.x);
   }
   function point(p: Pt) {
     steer = clamp((p.x - 360) / 170, -1, 1);
@@ -319,6 +327,7 @@ export function roost(c: GameCtx, radio = false) {
     if (p.vy > 0 && (p !== hero || dive <= 0))
       for (const b of ledges)
         if (Y + 20 <= b.y && p.y + 20 >= b.y && Math.abs(p.x - b.x) < b.w / 2 + 8) {
+          if (p.vy > 115) cue("age" in p ? "tin" : b.wood ? "landwood" : zone < 2 ? "land" : "landstone", p.x, p === hero ? 0.5 : 0.3);
           p.y = b.y - 20;
           p.vy = 0;
           if (p === hero && b.wood && Math.abs(hero.vx) > 160) {
@@ -354,13 +363,20 @@ export function roost(c: GameCtx, radio = false) {
       return;
     }
     skid -= dt;
-    retain(ledges, (b) => !b.end || age < b.end);
+    retain(ledges, (b) => {
+      if (!b.end || age < b.end) return true;
+      cue(b.wood ? "plank" : "stone", b.x);
+      c.fx.burst(b.x, b.y, "#edbd84", 9);
+      return false;
+    });
     timer -= dt;
     if (timer <= 0) {
       timer = 6;
       troll = hero.x;
     }
+    if (timer < 4.5 && timer + dt >= 4.5) cue("fire", troll);
     if (age > next) {
+      cue("wind", stage.l);
       dragon = -65;
       dy = hero.y;
       next += 12;
@@ -372,7 +388,7 @@ export function roost(c: GameCtx, radio = false) {
         if (hero.dir < 0 && Math.abs(hero.y - dy) < 19 && hero.x > dragon) {
           c.extraCoins += 3;
           hero.safe = 3;
-          c.sfx("good");
+          cue("coins", hero.x);
           dragon = -200;
         } else hit();
       }
@@ -428,6 +444,7 @@ export function roost(c: GameCtx, radio = false) {
         hero.vy = -430;
       }
       if (hero.y > 859) {
+        cue("sizzle", hero.x);
         hit();
         hero.y = 828;
         hero.vy = -422;
@@ -435,7 +452,10 @@ export function roost(c: GameCtx, radio = false) {
     }
     for (const p of rivals) {
       if (age < p.arrival) continue;
-      if (age - p.arrival < dt && radio && !wind) c.say(colors[p.mind]);
+      if (age - p.arrival < dt) {
+        cue(p.mind === 1 ? "bird" : p.mind === 2 ? "whoosh" : "swish", p.x);
+        if (radio && !wind && age > 1.35 && notice === 0 && c.progress >= Math.floor((wave * c.goal) / waves)) c.say(colors[p.mind]);
+      }
       p.safe -= dt;
       p.flap -= dt;
       const d = gap(hero.x, p.x);
@@ -465,7 +485,7 @@ export function roost(c: GameCtx, radio = false) {
       if (height > 12 || (swoop > 0 && p === lock)) {
         swoop = dive = 0;
         lock = undefined;
-        if (wave === waves) c.sfx("win");
+        cue(wave === waves ? "bigdrum" : "pop", p.x, 0.65);
         duels++;
         if (height > 40) {
           c.extraCoins++;
@@ -476,7 +496,6 @@ export function roost(c: GameCtx, radio = false) {
         hero.safe = Math.max(1.6, hero.safe);
         eggs.push({ x: p.x, y: p.y, vx: p.vx * 0.42, vy: -81, age: 0, gone: false });
         c.fx.burst(p.x, p.y, "#ffe18b", 32);
-        c.sfx("pop");
       } else {
         p.safe = 0.55;
         p.vx = -Math.sign(d || 1) * 264;
@@ -510,13 +529,13 @@ export function roost(c: GameCtx, radio = false) {
         if (egg.order) {
           if (egg.order !== ordinal) perfect = false;
           ordinal++;
-          if (radio && ordinal < 4) c.say(order[ordinal - 1]);
+          if (radio && !wind && ordinal < 4) c.say(order[ordinal - 1]);
           if (ordinal === 4) {
             c.extraCoins += perfect ? 9 : 3;
             if (perfect) rescue = 1;
           }
         }
-        c.sfx("good");
+        cue(egg.order && perfect && ordinal === 4 ? "power" : "coin", egg.x);
         c.fx.burst(egg.x, egg.y, "#fffad1", 8);
         if (egg.order && egg.order === 3) {
           shield = 1;
@@ -529,7 +548,7 @@ export function roost(c: GameCtx, radio = false) {
         const p = flyer(egg.x, egg.y, 3);
         p.vy = -390;
         rivals.push(p);
-        c.sfx("bad");
+        cue("glass", egg.x);
       }
     }
     retain(eggs, (e) => !e.gone);
@@ -537,7 +556,7 @@ export function roost(c: GameCtx, radio = false) {
     if (!rivals.length && !eggs.length && (!radio || c.progress >= Math.floor((wave * c.goal) / waves))) {
       if (wave === waves) {
         won = 0.01;
-        c.sfx("win");
+        cue("confetti", 360, 0.7);
         for (let i = 1; i < 7; i++) c.fx.burst(100 * i, 340 + 80 * (i % 3), "#ffcc33", 25);
       } else {
         ready = 2.6;
@@ -618,7 +637,22 @@ export function roost(c: GameCtx, radio = false) {
       }
       wrappedWing(g, hero, true);
       textArrow(g, hero.x, hero.y - 95);
-      if (timer > 3.8) ring(g, clamp(troll, 60, 660), 856, 33 + Math.cos(time * 11) * 7, "#ff773b");
+      if (timer > 3.8) {
+        for (let i = -1; i <= 1; i++) {
+          const x = troll + i * (stage.r - stage.l);
+          if (x < stage.l - 65 || x > stage.r + 65) continue;
+          ring(g, x, 856, 54 + Math.cos(time * 11) * 6, "#ffbc45");
+          if (timer < 4.5) {
+            // Let just the flame break through the lava surface.
+            g.save();
+            g.beginPath();
+            g.rect(x - 60, 770, 120, 105);
+            g.clip();
+            art(g, "campfire", x, 912 + Math.sin(time * 12) * 5, 288);
+            g.restore();
+          }
+        }
+      }
       if (dragon >= -65 && dragon < 830) {
         if (art(g, "bat", dragon, dy, 126, { wide: true })) ring(g, dragon + 27, dy, 14, "#ffdf54");
         else {
@@ -644,9 +678,9 @@ export function roost(c: GameCtx, radio = false) {
       wind.options.forEach((w, i) => {
         const x = nest(i);
         for (let j = 0; j < 3; j++) oval(g, x, 713 - ((c.t * 57 + j * 14) % 42), 43 - j * 6, 5, "#81fff6aa");
-        oval(g, x, 769, 58, 56, "#40396c");
-        c.item(g, w, wind!.mode, x, 769, 84, { box: 95, hl: +(c.hintOn && w === wind!.target) });
-        if (Math.abs(hero.x - x) <= 85) textArrow(g, x, 700);
+        oval(g, x, 756, 67, 66, "#40396c");
+        c.item(g, w, wind!.mode, x, 756, 112, { box: 114, hl: +(c.hintOn && w === wind!.target) });
+        if (Math.abs(hero.x - x) <= 85) textArrow(g, x, 681);
       });
     if (ready || won) say(g, "✦ ✓ ✦", 360, 444, 37);
   }
