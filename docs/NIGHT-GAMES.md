@@ -22,7 +22,7 @@
 | calle | ✓ | ⚠ | | | calle: ten different levels, escort the frog convoy across two rivers |
 | deletrea | ✓ | ⚠ | | | deletrea: ten different levels, power the winch with each spelling |
 | piramide | ✓ | ⚠ | | | piramide: ten different levels, charge the prism and chase its light |
-| pompas | ✓ | | | | pompas: own sounds, clean field |
+| pompas | ✓ | ⚠ | | | pompas: ten different levels, ride the current and pop the moon shield |
 | vuelo | ✓ | | | | vuelo: own sounds, clean field |
 | bombas | ✓ | | | | bombas: own sounds, clean field |
 | defensor | ✓ | | | | defensor: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Pompas, sound.ts:47–51,68–73. L10 fresh WebKit recorded 16 waves for 17 launches, five confetti starts for six clears and no named boom when the alien fled. Include wave, boom and confetti in the shared preload after the sound bank arrives.
 
 - Pirámide, sound.ts:47–51,68–73. Cold WebKit L10 recorded two gongs in three clears, 15 zaps in 16 cascades, no named bell or confetti. Fresh L1 recovery trace also missed the first named crash and shatter. Include the one-off effects in the preload after sounds.bin arrives. All 16 calls completed.
 
@@ -679,3 +681,30 @@ A tougher supplemental run missed every fifth call starting on the third. All 30
 Real-time L1 with a deliberate first miss ended in a three-heart win. All 11 calls completed, 22–118 ms to start and no overlapping voice. All seven concurrent movement effects ducked. The fresh named crash was absent from the buffer trace. After recovery was added, two sets of 500 armored runs produced no wins by either taking the leftmost picture or pressing diamond every 350 ms. An additional 500 rightmost probes before recovery produced no wins. No src diagnostics, six reckless losses, 140 contract passes, all six inspections, no-picture, stretch and two ten sheets clean. One earlier landscape ten run timed out at page startup and was repeated.
 
 Final build passed ten WebKit taps and ten phone checks with the atlas preflight correction. Reviewed all 40 phone captures and repeated all 12 normal-speed outcomes after adding recovery. Six wins in 84–101 seconds and six losses.
+
+### Pompas · Round two
+
+I bubbled cara in the middle and rode up through two ledges. Then tapped the last pink creature on the floor twice. I kept shooting sideways and was stranded two floors too high. The centered gold line resembled a solution, the first shot could cross into a call, and the same pink herd lived on all ten worlds. An armored run reached the end with 13 wrong calls. Considered rising water, rotating cannons or a migrating shoal with elemental chain reactions. Chose the shoal so thumb steering, a jump and a directed bubble stay useful anywhere in the room.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+|1|Moonlit hillside, four rooms, pink swimmers, alternating banks, one vertical spout|yes|74|3|
+|2|Lagoon frogs, wooden terraces, twin sideways star bubbles|yes|71|3|
+|3|Crab reef, five rooms, four targets, tide reversals|yes|78|3|
+|4|Short snow steps with broad cutouts, higher jumps and double fountains|yes|80|3|
+|5|Crystal jellyfish terraces, six swimmers, three shell layers and crosscurrents|yes|88|3|
+|6|Waterworks, brass ledges, patrolling eyes, double fountains in reversing wind|yes|84|3|
+|7|Jungle turtles, six rooms, five targets, second firing ledge|yes|95|3|
+|8|Pink sky fleet, cloud staircase, frost jumps and triple spray|yes|88|3|
+|9|Lava, seven winged swimmers, split stairs and four armor layers|yes|95|3|
+|10|Orbital squid patrol, alien mothership, star bubbles and final capture wave|yes|87|3|
+
+An enemy tap now steers, jumps or drops and blows at the right height. Trapped swimmers show through their bubbles. The aim line waits for input. Each call powers a column and earns light toward the room. If the hunt ends early another pair arrives under grace. Catching colored bubbles strips the shell down to its core. The final call sends the boss flying, sweeps up the whole school and starts a shield and coin shower. I manually selected trabajo, saw the current rise and the next call voy, then tapped the rightmost shoe for the last zapato in a separate L10 run. Darkened bright snow and sky and enlarged the swimmers after viewing the ten sheets.
+
+102/500 blind armored wins originally, including one L1 with 13 wrong calls. Charge alone left one win in 500 with 16 errors. A miss now also punctures one of five air bubbles. Three consecutive calls repair one and can return a heart. Air exhaustion ends the hunt even in armor. Zero wins in the next 500 blind trials. All 30 additional runs with a miss every fifth call recovered. Ten WebKit touch simulations waited 20 seconds then took 130 picture taps and 576 hunting taps, down from 792 hunting taps before. No missed or misdirected picture taps in this sample.
+
+Tested the landings, bubble bursts, wind, shield, element hits and star shower through the WebKit audio graph. 520/520 sampled starts had signal. All 17 L10 calls played to completion without overlap, 27–140 ms to start. Named first-use effects still missing on a cold launch, see above.
+
+Across ten levels, 90 held firing trials left the opening call unanswered and all hearts intact. The final gameplay passed 140 contract cases. Six reckless losses, no src, FAST, inspector, no-picture or stretch flags. Reviewed all 12 outcomes at normal speed on 1, 5 and 10, in both directions. Wins took 77–91 seconds. Moving threats still need a physical thumb check on the short landscape screen.
+
+Reviewed all 40 phone frames and both ten sheets on the last contrast pass. Ten WebKit tap passes and ten phone passes with corrected atlas preflight.
