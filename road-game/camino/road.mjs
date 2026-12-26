@@ -18755,6 +18755,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    else{row[0]--;const [n,axis,hold]=row;if(!n)rows.shift();controls().step(1/120,axis,!!hold);return}
   }
  }
+ let pendingCue='',pendingAt=0,pendingX=0,pendingY=0,pendingZ=0
  let spoken='',still=0,quiet=0,lastCue=cue('Avanza'),nearSaid='',plain=0
  const toldAt=new Map               ()
  function near(){
@@ -18883,11 +18884,22 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    now.es=firstSeal?'Salta sobre el sello.':jump?'':['¡Izquierda!','Salta la onda.','¡Agáchate!'][s.counters]
    now.press=jump?['up']:s.counters===0?['left']:s.counters===1?['up']:['down']
   }
+  // The lit controls respond on the first frame. If he's already
+  // following them, don't narrate a move that will end mid-sentence.
+  // Give the full instruction on hesitation. Set pieces have their
+  // own approach time and get the call up front.
+  if(light&&!extra&&!sealFight()&&s.n>0&&!soaring()&&!cross()&&!(s.maul&&game.goal()?.[3]==='waveJump')){
+   const key=s.n+'|'+s.phase+'|'+now.es
+   if(pendingCue!==key||Math.abs(s.x-pendingX)+Math.abs(s.y-pendingY)+Math.abs((s.z||0)-pendingZ)>.28){
+    pendingCue=key;pendingAt=wallTime();pendingX=s.x;pendingY=s.y;pendingZ=s.z||0
+   }
+   if(wallTime()-pendingAt<1.15)now.es=''
+  }
   lastCue=now
   const b=controls().s       ,label=String(b.nearLabel||'').toLowerCase()
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
-  if(key!==spoken){still+=dt;if(still<.12)return;spoken=key;still=quiet=0
+  if(key!==spoken){still+=dt;if(still<(light?.015:.12))return;spoken=key;still=quiet=0
    if(light&&!extra&&!sealFight()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(wallTime()-(toldAt.get(now.es)??-99)<20)return
