@@ -37,7 +37,7 @@
 | campanas | ✓ | ⚠ | | | campanas: ten different levels, break the owl crystals with reflected volleys |
 | gemas | ✓ | ⚠ | | | gemas: ten different levels, breach the tower and free the doves |
 | escuadron | ✓ | ⚠ | | | escuadron: ten different levels, recruit the carrier escort and strike the core |
-| comecocos | ✓ | | | | comecocos: own sounds, clean field |
+| comecocos | ✓ | ⚠ | | | comecocos: ten different levels, bite into side chambers and reverse the hunt |
 | tunel | ✓ | | | | tunel: own sounds, clean field |
 | selva | ✓ | | | | selva: own sounds, clean field |
 | flipper | ✓ | | | | flipper: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Comecocos L5, sound.ts:47–51,68–73. Lose a heart then take three correct pictures. WebKit showed the heart flying and the HUD refill, but no named bell start in the cold run. Include bell in warmup.
+- Comecocos L10. At 15/16 on hermano I chose the scene of two children instead of the boy with an arrow beside a grey sibling. Confirmed the latter is pictos-atlas.json hermano [1202,5]. Consider separating these pictures for beginners or enlarging the arrow at atlas scale. The redirection to the selected picture and loss of one heart were correct.
 - Escuadrón L10, sound.ts:47–51,68–73. In a fresh WebKit win there was no named gong buffer start at boss entry. Repeated missions in a single page started gong from L2. Please include the arrival sound in the warmup.
 - Replayed both L10 finales twice per WebKit page at accelerated speed. The second Gemas victory started gate and flap and the second Campanas started harp. None of those three had a named start on the first victory. Key and gong still missing by name on replay. Verify preloading and the simultaneous source limit in sound.ts:47–51,68–76.
 - Gemas L10, sound.ts:47–51,68–73. WebKit cold win included the guard sound and 18 complete word calls. No named key, gate or flap starts on the release. Please warm the finale takes.
@@ -1081,3 +1083,30 @@ The first build stalled when a wave timer overshot zero. Clamped the transition 
 Audio probes found 788/788 nonzero Web Audio buffers in running contexts. Cold L10 win had 16/16 completed word calls with no overlap, 28–85 ms to playback. Swoop, warp, boombig and jet started. No named gong on that cold run, see For Claude. No confirmation of the rail cues in the fast clear. This checks playback events, not perceived volume or pronunciation.
 
 WebKit taps 10/10 and phone 10/10 with the atlas preflight correction. Reviewed all 40 phone shots.
+
+### Comecocos · round two
+
+The armored dot collector won 16/500 without selecting a word. In my pastor run, taking a star turned every enemy blue before I reached the picture. The ordinary pickup stole the main reward. Pairs of levels look nearly identical, and landscape has a second fake wall field around the real route. Considered changing gates, guiding a train of followers or biting into side chambers to send a pulse through the maze. Chose chambers because they separate intentional word bites from simply running straight, while keeping the reversal and chase.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Meadow hedges, one sleeping pursuer and a central tunnel|yes|78|3|
+|2|Desert gold columns, split bypasses and ambush hunter|yes|74|3|
+|3|Dungeon spokes, narrow central crossings and two escape lanes|yes|89|3|
+|4|Flooded channels combine columns and four bypasses|yes|84|3|
+|5|Blue ice guardian repelled until a full pulse reaches it|yes|97|3|
+|6|Timber switchbacks, offset portals and fourth pursuer|yes|92|3|
+|7|Cave crystals, staggered forks on opposite sides|yes|101|3|
+|8|Metal shafts and three horizontal escapes|yes|100|3|
+|9|Night circuit with all five bypass lanes|yes|105|3|
+|10|Lava spires and red guardian, thunder wave routed through corridors|yes|101|3|
+
+A picture opens in a wall, with chevrons from the available approaches. Tap for a route or turn into the opening. Replaced the false outer maze with one dark playing field. Checked connectivity and three separated positions from every open cell across both boards per level, including distance ties (30,707 layouts examined with a separate geometry script). Stars shield, words send a growing reversal down the streets. The return board turns and mirrors the crossings. A complete wave clears the board with the last word. I tapped viaje at 15/16 and saw the pulse pass through the tunnels, take out the red dragon and burst into gold.
+
+Fixed an intermediate draft passing the distractor instead of the asked word on a miss. Lowered the dragon clear of the score. L2 WebKit once recorded five taps with no answer. Removed path penalties for sleeping enemies and saw three consecutive successful L2 retries. Six reckless trials cost 15 crash hearts and had zero wins. Type check clear under src, 140/140 contracts, six inspections, NOPIC, stretch and both ten-level sheets clean. Reviewed both sheets. All ten rotation trials retained three hearts and scored two taps after two 35-second waits during development.
+
+Cold WebKit victory logged 16 complete word playbacks, no overlap, 38–375 ms to start under load. Swish on the wave, warp on recoil, thunder and boombig on the L10 sweep, confetti at the finish. Across ten accelerated checks all 385 detected buffers were nonzero in running contexts. One confusing family picture pairing reported above.
+
+An additional planner run with one intentional mistake every five calls won 12/30 and lost every run from L5 up. Added a single recovery per board on a three-word streak after damage. Watched cruza carry the heart up the ice maze and lives rise from two to three. The new bell request did not produce a named playback in that cold test (sound.ts:47–51). Retest with the same mistakes won 30/30, with one heart at L10. Planner runs use the maze graph and are separate from round three. Real-time wins and losses on 1/5/10 both ways reviewed before the recovery addition. Final reckless retest cost 16 crash hearts in six runs with no wins.
+
+Post-recovery blind replay 0/500 wins, zero accidental answers. WebKit taps and phone each 10/10 with atlas preflight correction. Reviewed all 40 screens and both refreshed sheets.
