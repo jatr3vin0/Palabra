@@ -350,7 +350,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   }
   if(axis)s.dir=Math.sign(axis);
   if(s.roofs&&!s.helmet)for(const p of items[s.room])if(p.art==='jet'&&tray(p.x)>.2&&near(p.x,0)&&s.ground){s.v=15;s.jumps=1;s.ground=false;send('water')}
-  if(s.inn&&!s.halt)for(const p of items[s.room])if(p.art==="platter"&&near(p.x+6*tray(p.x),p.y,.68)&&s.ground){s.halt=2;if(contact('Bandeja caliente · Salta','Bandeja caliente/'+p.x)){s.v=6;s.vx=-5;s.ground=false;flash('¡Bandeja caliente!');send('buzz')}if(s.done)return}
+  if(s.inn&&!s.halt)for(const p of items[s.room])if(p.art==="platter"&&near(p.x+6*tray(p.x),p.y,.68)&&s.ground){s.halt=2;if(contact('Charola caliente · Salta','Charola caliente/'+p.x)){s.v=6;s.vx=-5;s.ground=false;flash('¡Charola caliente!');send('buzz')}if(s.done)return}
   if((s.roots||s.trial||s.tombs)&&!s.stun&&!s.ghost&&!hold)for(const p of items[s.room])if(p.art==='pendulum'&&near(swingX(p.x),p.y,.6)){
     s.stun=2.5;if(contact('Cadena · Mantén Acción','Cadena/'+p.x)){s.wind=.9;s.vx=-8;flash('Mantén Acción')}if(s.done)return
    }

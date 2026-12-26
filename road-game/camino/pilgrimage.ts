@@ -382,7 +382,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   if(!(str=caption(str)))return
   const f=clamp(u*.29,12,18),pic=signRoom(str,f),width=str.length*f*.63+17+pic
   x=clamp(x,width/2,w-width/2)
-  for(let i=0;i<4;i++){const on=tags.find(([p,q,r])=>Math.abs(p-x)<(r+width)/2+3&&Math.abs(q-y)<f*2.1);if(!on)break;y=on[1]+(signFilter&&on[1]-f*3.2<safeTop(w,h)?1:-1)*f*2.15} // two signs never lie on each other, and never behind the word bar
+  let way=-1;for(let i=0;i<8;i++){const on=tags.find(([p,q,r])=>Math.abs(p-x)<(r+width)/2+3&&Math.abs(q-y)<f*2.1);if(!on)break;y=on[1]+way*f*2.15;if(way<0&&signFilter&&y-f*1.05<safeTop(w,h)){way=1;y=on[1]+f*2.15}} // two signs never lie on each other, and never behind the word bar
   tags.push([x,y,width])
   box(x-width/2,y-f,width,1.6*f,color,6);text(str,x+pic/2,y+.14*f,f,'#ffefcd');if(pic)painter!.word(c,str,x-width/2+pic/2+2,y-.2*f,f*2.5)
  }

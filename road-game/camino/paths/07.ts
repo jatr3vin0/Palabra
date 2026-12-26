@@ -9,16 +9,16 @@ export const twins:SidePath={id:7,name:'El Cuarto de Pasión y Paciencia',start:
  ['aeropuerto','Entra al aeropuerto y alcanza el avión de la pista superior.','El coche espera fuera del aeropuerto.',[[41,0,'arch','use'],[50,0,'car','wrong'],[60,2,'plane','ferry',80]]],
  ['la hierba','Arranca la hierba y alimenta al conejo del otro lado.','La flor no es hierba.',[[92,2,'leaves','pull'],[83,2,'flower','wrong'],[87,0,'portal','swap',1],[70,2,'rabbit','serve']]],
  ['el dulce','Come el dulce y rompe las cajas saltando encima.','Ese café es amargo.',[[80,0,'candy','power'],[76,0,'coffee','wrong'],[95,0,'crate','smash'],[108,2,'crate','smash']]]],[[29,0,'shard'],[29,2,'chair']]),
- chambers('Las bandejas',[
+ chambers('Las charolas',[
  ['eres','Descubre quién eres. Sigue al espejo y pisa la placa al mismo tiempo.','La placa se apagó. Espera al reflejo.',[[9,2,'mirror','wait',1],[30,2,'pad','dash',5.6]]],
  ['perdón','Pide perdón por la silla caída. Vuelve a colocarla en la marca.','Acércate al vecino y saluda.',[[41,0,'neighbor','bow'],[46,0,'chair','push',54]]],
  ['el sudor','Sécate el sudor con un paño y descansa en la sala fresca.','El papel se deshace. Busca la tela.',[[65,2,'linen','take'],[74,2,'paper','wrong'],[56,0,'portal','swap',0],[43,2,'chair','wait',.9]]],
- ['coche','Llama al coche y viaja bajo las bandejas que se pliegan.','El avión vuela. El coche va por el suelo.',[[52,0,'bell','use'],[62,0,'car','ferry',92],[67,0,'plane','wrong'],[101,0,'flag','walk']]],
+ ['coche','Llama al coche y viaja bajo las charolas que se pliegan.','El avión vuela. El coche va por el suelo.',[[52,0,'bell','use'],[62,0,'car','ferry',92],[67,0,'plane','wrong'],[101,0,'flag','walk']]],
  ['la batalla','Acaba la batalla de los juguetes. Recoge el escudo y protege al niño.','El gorro no detiene las pelotas.',[[91,2,'crest','protect'],[83,2,'hat','wrong'],[104,0,'portal','swap',1],[114,0,'child','guard']]]]),
  chambers('El contrapeso',[
- ['la fe','Pon a prueba la fe. Salta desde el resorte hacia la bandeja sobre el agua.','Salta sobre el resorte para subir.',[[10,2,'spring','bounce'],[19,2,'star','land']]],
- ['piso','Lleva el peso al otro piso para nivelar la bandeja.','La pluma no nivela la bandeja.',[[32,0,'rock','take'],[38,0,'feather','wrong'],[43,0,'portal','swap',1],[57,0,'pad','balance'],[49,4,'stairs','land']]],
- ['la bandera','Levanta la bandera saltando en el extremo del mástil.','Sube por la bandeja que acabas de nivelar.',[[63,4,'flag','bounce'],[71,2,'pad','land']]],
+ ['la fe','Pon a prueba la fe. Salta desde el resorte hacia la charola sobre el agua.','Salta sobre el resorte para subir.',[[10,2,'spring','bounce'],[19,2,'star','land']]],
+ ['piso','Lleva el peso al otro piso para nivelar la charola.','La pluma no nivela la charola.',[[32,0,'rock','take'],[38,0,'feather','wrong'],[43,0,'portal','swap',1],[57,0,'pad','balance'],[49,4,'stairs','land']]],
+ ['la bandera','Levanta la bandera saltando en el extremo del mástil.','Sube por la charola que acabas de nivelar.',[[63,4,'flag','bounce'],[71,2,'pad','land']]],
  ['carta','Lleva la carta al buzón de la sala azul.','La tarjeta no tiene sello.',[[82,2,'mail','take'],[92,2,'card','wrong'],[87,0,'portal','swap',0],[66,0,'slot','serve']]],
  ['la esperanza','Lleva la luz de la esperanza a través de los espinos hasta el farol.','La llama se apaga sin la burbuja.',[[79,0,'star','protect'],[93,0,'thorn','guard'],[113,2,'darkLamp','light']]]],[[57,6,'shard'],[57,6,'chest']],[[45,65,4,5],[54,60,6,5]]),
  chambers('Los tabiques',[

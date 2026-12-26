@@ -978,7 +978,7 @@ if(course.id===1){
 
 if(sideMode){
  el('copy').textContent='Busca el objeto en la aldea. Usa ↓ para actuar, bajar o lanzar. Salta dos veces para alcanzar los techos. Si ves una flecha en el borde, ve en esa dirección.';
- el('start').textContent='Entrar en el mercado';if(course===twins){el('copy').textContent='Las puertas dobles cambian de sala con ↓. En azul las bandejas son estables. En rojo corres más, pero las bandejas se pliegan. Lleva objetos de un lado al otro.';el('start').textContent='Entrar a las salas'}
+ el('start').textContent='Entrar en el mercado';if(course===twins){el('copy').textContent='Las puertas dobles cambian de sala con ↓. En azul las charolas son estables. En rojo corres más, pero las charolas se pliegan. Lleva objetos de un lado al otro.';el('start').textContent='Entrar a las salas'}
  if(course===forge){el('copy').textContent='El resplandor avisa antes de cada llamarada. Baja tras el muro con ↓ o salta por la pasarela. Golpea los bloques desde abajo. Pulsa ↓ para soltar la vasija.';el('start').textContent='Entrar al horno'}
  if(course===baths){el('copy').textContent='Usa ↓ para sumergirte y ↑ para volver a la superficie. Pulsa ↓ junto a la balsa al ver la luz verde. La corriente te lleva por debajo de las rejillas.';el('start').textContent='Explorar los baños'}
  if(course===rakeShop){el('copy').textContent='Las líneas muestran hasta dónde llega el rastrillo. Salta los dientes, usa los altillos o baja la palanca con ↓ para detener el mecanismo.';el('start').textContent='Entrar en el taller'}
@@ -989,7 +989,7 @@ if(sideMode){
  if(course===maul){el('copy').textContent='Salta las barreras del carro. En el puente activa ambas palancas en cualquier orden. Salta la onda, aléjate del peso y rebota sobre el cierre dorado.';el('start').textContent='Cruzar el barranco'}
  if(course===palace){el('copy').textContent='Pulsa Acción al llegar la cabina. Las escaleras funcionan siempre. Busca una ventana iluminada y detén la plataforma con el tope.';el('start').textContent='Visitar el palacio'}
  if(course===cavern){el('copy').textContent='Evita las sombras. Cruza la columna por arriba o usa la semilla para pasar por el túnel. Lleva la piedra hasta la viga.';el('start').textContent='Entrar en la cueva'}
- if(course===inn){el('copy').textContent='Pasa bajo las mesas o salta las bandejas. Rebota sobre los sacos para llegar al desván. Lanza el balón antes de la red.';el('start').textContent='Entrar en la posada'}
+ if(course===inn){el('copy').textContent='Pasa bajo las mesas o salta las charolas. Rebota sobre los sacos para llegar al desván. Lanza el balón antes de la red.';el('start').textContent='Entrar en la posada'}
  if(course===trial){el('copy').textContent='Salta cuando la onda roja alcance la baldosa. Rebota en el escalón de latón. El tercer golpe abre una escalera secreta.';el('start').textContent='Entrar al tribunal'}
  if(course===roofs){el('copy').textContent='Usa Acción en las ventanas y los toldos. Lleva el jarrón al balcón para abrir un atajo. Las palmeras quedan fuera del alcance de los chorros.';el('start').textContent='Subir a los techos'}
  if(course===garden){el('copy').textContent='Acción sube a la balsa. Toca para saltar al ver el muelle verde. Sumérgete con Acción en los tramos azules. La rueda abre el viaje de regreso.';el('start').textContent='Cruzar en balsa'}
