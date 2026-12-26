@@ -88,6 +88,16 @@ const path=require('node:path')
     await p.waitForFunction(()=>__path.run.state().word==='la cadena'&&__path.run.state().picking,null,{timeout:10000})
     assert.deepEqual(await p.evaluate(()=>[answers.length,__path.run.state().lives]),[1,lives])
    }
+   if(k===10){
+    const jump=p.locator('button[aria-label="Saltar"].pal-lit')
+    for(let i=0;i<2;i++){
+     await jump.waitFor({timeout:8000})
+     await jump.tap()
+     await jump.waitFor({state:'hidden',timeout:3000})
+    }
+    await p.waitForFunction(()=>__path.run.state().word==='lunes'&&__path.run.state().picking,null,{timeout:7000})
+    assert.equal(await p.evaluate(()=>answers.length),1)
+   }
    if(k===7||k===9){
     // No hold and no hand press. Follow the one lit jump button.
     const jump=p.locator('button[aria-label="Saltar"].pal-lit')

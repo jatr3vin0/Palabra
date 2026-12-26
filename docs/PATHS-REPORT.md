@@ -238,6 +238,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Clear of the bar and controls, readable labels. I would come back for the underwater chest.
 - Open — The breath before octubre is near six seconds. Next-day recall still needs a child.
 
+## 11 · El Cuarto del Hombre del Rastrillo
+
+- Story — A man rakes the floor and misses the crown overhead. Help the pilgrim notice what is above him.
+- Signature — Race the rake, dig for jewels or tune the antenna to stop the sweep. Take the antenna. Jump for a signal, then look up for treasure instead of watching the dirt.
+- Curve — Leap to the aerial, cross the teeth, smash the bricks, swing in a basket, pull the brake and find the stone bench.
+- Big moment — Fly in the workshop basket. Five words lift the shutters above the rake, with mira bringing the crown into the light.
+- Surprise — The same crown glints above the first dusty floor.
+- Replay — Jump over a moving rake for coins and find the high basket.
+- Before — Rich wood and light, but the floor bites too often, even during speech. 294 s, 30 timing problems each way.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
