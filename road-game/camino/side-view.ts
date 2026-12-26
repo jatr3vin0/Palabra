@@ -372,7 +372,21 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     poly('#378593',x+(j+.5)*size,Y(k+.87),x+(j+.87)*size,Y(k+.5),x+(j+.5)*size,Y(k+.13),x+(j+.13)*size,Y(k+.5))
    }
   }
-  still=false;
+  still=false
+  if(painter&&painted){
+   // The dry quay gives way to a blue grotto, then the garden opens.
+   dimRoom('depth',s.room===2,'#073a68',.47)
+   for(let x=8;x<a.width;x+=17){
+    if(X(x)<-size*2||X(x)>W+size*2)continue
+    const guide=s.room===0&&x===8||s.room===4&&x===110
+    const fountain=!guide&&s.room===3
+    const y=guide||fountain?0:s.water+.13*Math.cos(x+t*3)
+    c.save();c.translate(X(x),Y(y))
+    painter.prop(c,guide?'cast:mujer':fountain?'fountain':s.room===2?'fish':'lily',size*(fountain?3.6:1.7),size*(guide?2.5:3.2),t)
+    c.restore()
+    if(fountain)painter.jet(c,X(x),Y(2.4),Y(3.7+Math.cos(x+t*2)),size*.52,t)
+   }
+  }
   if(s.room===2)for(const [l,r] of [[19,43],[57,73]]){
    box(X(l),Y(6),(r-l)*size,4.15*size,'#163e51');
    for(let i=l;i<r;i++)box(X(i),Y(2.05),size-2,.36*size,'#81b8ba',3)
@@ -789,6 +803,10 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else if(s.boat&&s.twins&&s.vehicle==='car'&&painted&&painter){
   c.save();c.translate(X(s.x),Y(s.y)+size*.85)
   c.rotate(.045*Math.sin(t*9));painter.prop(c,'car',size*2.64,size*1.6,t);c.restore()
+ }else if(s.boat&&s.bath&&s.paired&&painter){
+  painter.jet(c,X(s.x),Y(0),Y(s.y-.42),size*.85,t)
+  c.save();c.translate(X(s.x),Y(s.y-.79))
+  painter.prop(c,'lily',size*2.25,size*1.42,t);c.restore()
  }else if(s.boat)paint(s.x,s.y-(s.vehicle==='raft'?.8:0),s.vehicle);
  if(s.boost&&!s.charge)box(X(s.x-1),Y(s.y+2),size*2*s.boost/.8,6,yellow);
  const [tx,ty,art,op,arg]=goal(),gx=riding?s.x:tx+s.pushed;
@@ -835,7 +853,12 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   if(s.garden&&s.loop&&m==='loop'||riding&&m==='railRun')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;
   oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
-    if(!s.boat){paint(u+2.6*(1-g.tide()),y-.75,k,1.2);oval(X(u),Y(y+1.35),size*.2,size*.2,g.tide()>=.08?'#5bf482':clay)}
+    if(s.bath&&s.paired&&painter){
+     if(!s.boat){
+      c.save();c.translate(X(u),Y(y-.79+.09*Math.sin(t*5)))
+      painter.prop(c,'lily',size*2.25,size*1.42,t);c.restore()
+     }
+    }else if(!s.boat){paint(u+2.6*(1-g.tide()),y-.75,k,1.2);oval(X(u),Y(y+1.35),size*.2,size*.2,g.tide()>=.08?'#5bf482':clay)}
   }else {
    const lift=m==='bump'||m==='falseBlock'?1.71:0
    const floor=s.garden&&m==='loop'?y-.7:riding?s.y:m==='exit'?ty:y

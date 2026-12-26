@@ -166,3 +166,17 @@ for(const held of [1,4,8,16,30,60]){
  }
  assert.equal(s.n,1,'frame reached after holding for '+held+' ticks')
 }
+
+// Any tide, one short tap onto the lily, no Action presses.
+for(const seed of [1,7,23])for(const held of [1,4,16,60]){
+ const g=platform(entries.find(c=>c.id===9),seed,()=>{}),s=g.s
+ s.paired=s.engaged=true
+ for(let i=0;i<260&&s.x<9.3;i++)g.step(1/120,1,false)
+ assert.equal(s.phase,1)
+ g.jump()
+ for(let i=0;i<1000&&!s.n;i++){
+  if(i===held)g.releaseJump()
+  g.step(1/120,1,false)
+ }
+ assert.equal(s.n,1,'lily '+seed+' / '+held)
+}

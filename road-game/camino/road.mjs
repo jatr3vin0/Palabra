@@ -137,9 +137,9 @@ function portal(main    ,gates             ,setup            ,finish         ){
  let gate=gates[0],turn=0,chain=0
  const two=()=>gate.options.length===2
  const laneOf=(index       )=>two()?(index?1:-1):index-1
- const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8
+ const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8,bath=setup.swift&&setup.id===9
  let sparks=0,heading=1
- const [glow,warm,deep]=forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -184,6 +184,10 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(bath&&setup.finale&&turn>=gates.length-5){
+    sparks++
+    setup.lose(turn===gates.length-1?'bell':'splash')
+   }
    if(forge&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose(turn===gates.length-1?'bell':'grow')
@@ -263,7 +267,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -289,6 +293,34 @@ function portal(main    ,gates             ,setup            ,finish         ){
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
+  if(bath&&painter){
+   const open=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.93):0
+   const lifted=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
+   c.save();c.translate(L,T);painter.back(c,FW,FH,9,0,Math.sin(s.t*.45)*92,.31)
+   c.fillStyle='rgba(8,36,69,'+(.58-.43*open)+')';c.fillRect(0,0,FW,FH);c.restore()
+   painter.pool(c,L,portalEye+56,FW,FH,128,Math.sin(s.t)*53,s.t,'water')
+   const mid=W/2,foot=portalEye+98
+   c.save();c.translate(mid,foot)
+   painter.prop(c,'fountain',290+open*145,220+open*145,s.t);c.restore()
+   // Ripples run out from the fountain. Each of the last words
+   // opens a new spout, lifting its own flower through the spray.
+   for(let j=0;j<5;j++){
+    const x=mid+([0,-1,1,-2,2][j])*149
+    const high=Math.min(1,Math.max(0,lifted-j))
+    const y=foot-35-(j===0?96:0)-high*(180+Math.sin(s.t*4+j)*33)-open*110
+    if(high>0||!j)painter.jet(c,x,foot,y,46+high*32,s.t)
+    if(j||high>0){
+     c.save();c.translate(x,y+14)
+     painter.prop(c,'lily',100+high*50,100,s.t);c.restore()
+    }
+   }
+   for(const side of [-1,1])for(let j=0;j<6;j++){
+    const f=(s.travel*.11+j/6)%1,x=mid+side*(290+f*f*540)
+    if(x<L-90||x>L+FW+90)continue
+    c.save();c.translate(x,foot+f*f*570);c.globalAlpha=Math.min(1,f*6,5*(1-f))
+    painter.prop(c,'lily',67+f*153,158,s.t);c.restore()
+   }
+  }
   if(forge&&painter){
    const open=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.91):0
    const fed=setup.finale?Math.max(0,sparks-(s.phase==='hit'&&s.right?1-portalEase(age/.42):0)):0
@@ -617,7 +649,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||forge||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -691,6 +723,11 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  if(bath&&painter){
+   painter.jet(c,hx,T+FH,hy+41+bob,114,s.t)
+   c.save();c.translate(hx,hy+85+bob);c.rotate(.12*s.lean)
+   painter.prop(c,'lily',235,147,s.t);c.restore()
+  }
   if(forge&&painter){
    c.save();c.translate(hx,hy+52+bob);c.rotate(.1*s.lean)
    painter.prop(c,'art:grate',169,65,s.t)
@@ -4371,7 +4408,7 @@ function platform(course         ,seed       ,send                              
  function near(x       ,y       ,r=1.23){return Math.abs(s.x-x)<r&&Math.abs(s.y-y)<1.1}
  // Even a tap should clear a standard two-unit ledge. A long press
  // still gives the full arc, and releasing a boost still trims it.
- function releaseJump(){if(s.jumps&&s.v>4)s.v*=s.jumps===1&&s.v<=11.7?.88:.79}
+ function releaseJump(){if(s.jumps&&s.v>4)s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
  function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  function down(){
   if(s.done||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil)return;
@@ -4423,7 +4460,7 @@ function platform(course         ,seed       ,send                              
     case 'route':if(s.dir>0)s.water=0;else s.highExit=true;break;
     case 'dive':s.carry=k;if(k==='chest')coin(9);break;
     case 'spout':if(s.y>.5){refused('Baja a la base del chorro');return}s.ladder=arg ;s.x=x;return;
-    case 'board':if(tide()<.08){refused('Espera la balsa');return}s.raftY=y;s.vehicle=k;s.boat=arg ;s.x=x;s.y=y;return;
+    case 'board':if(!s.paired&&tide()<.08){refused('Espera la balsa');return}if(s.paired)send('splash');s.raftY=y;s.vehicle=k;s.boat=arg ;s.x=x;s.y=y;return;
     case 'date':s.x=x;s.lift=true;s.ladder=arg ;return;
     case 'belt':s.belt=x;s.carry='';return;
     case 'freeze':s.frozen=true;break;
@@ -4661,7 +4698,7 @@ function platform(course         ,seed       ,send                              
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -4736,6 +4773,7 @@ function platform(course         ,seed       ,send                              
     if((x+s.pushed-arg )*d>=0){if(k==='statue')s.steady=true;if(k==='barrel')s.clean=5;if(k==='crate')s.hatch=true;earn();return}
    }
   }
+  if(s.bath&&s.paired&&op==='board'&&s.ground&&near(x,y,.64)){down();return}
   // The landing bell and the plane are on the same runway. Running
   // through both after choosing avión is sufficient, even with no hand.
   if(s.court&&s.paired&&!s.n&&(op==='use'||op==='ferry')&&near(x,y,.58)){
@@ -5211,7 +5249,21 @@ function sideView(c                         ,g                            ,W    
     poly('#378593',x+(j+.5)*size,Y(k+.87),x+(j+.87)*size,Y(k+.5),x+(j+.5)*size,Y(k+.13),x+(j+.13)*size,Y(k+.5))
    }
   }
-  still=false;
+  still=false
+  if(painter&&painted){
+   // The dry quay gives way to a blue grotto, then the garden opens.
+   dimRoom('depth',s.room===2,'#073a68',.47)
+   for(let x=8;x<a.width;x+=17){
+    if(X(x)<-size*2||X(x)>W+size*2)continue
+    const guide=s.room===0&&x===8||s.room===4&&x===110
+    const fountain=!guide&&s.room===3
+    const y=guide||fountain?0:s.water+.13*Math.cos(x+t*3)
+    c.save();c.translate(X(x),Y(y))
+    painter.prop(c,guide?'cast:mujer':fountain?'fountain':s.room===2?'fish':'lily',size*(fountain?3.6:1.7),size*(guide?2.5:3.2),t)
+    c.restore()
+    if(fountain)painter.jet(c,X(x),Y(2.4),Y(3.7+Math.cos(x+t*2)),size*.52,t)
+   }
+  }
   if(s.room===2)for(const [l,r] of [[19,43],[57,73]]){
    box(X(l),Y(6),(r-l)*size,4.15*size,'#163e51');
    for(let i=l;i<r;i++)box(X(i),Y(2.05),size-2,.36*size,'#81b8ba',3)
@@ -5628,6 +5680,10 @@ function sideView(c                         ,g                            ,W    
  }else if(s.boat&&s.twins&&s.vehicle==='car'&&painted&&painter){
   c.save();c.translate(X(s.x),Y(s.y)+size*.85)
   c.rotate(.045*Math.sin(t*9));painter.prop(c,'car',size*2.64,size*1.6,t);c.restore()
+ }else if(s.boat&&s.bath&&s.paired&&painter){
+  painter.jet(c,X(s.x),Y(0),Y(s.y-.42),size*.85,t)
+  c.save();c.translate(X(s.x),Y(s.y-.79))
+  painter.prop(c,'lily',size*2.25,size*1.42,t);c.restore()
  }else if(s.boat)paint(s.x,s.y-(s.vehicle==='raft'?.8:0),s.vehicle);
  if(s.boost&&!s.charge)box(X(s.x-1),Y(s.y+2),size*2*s.boost/.8,6,yellow);
  const [tx,ty,art,op,arg]=goal(),gx=riding?s.x:tx+s.pushed;
@@ -5674,7 +5730,12 @@ function sideView(c                         ,g                            ,W    
   if(s.garden&&s.loop&&m==='loop'||riding&&m==='railRun')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;
   oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
-    if(!s.boat){paint(u+2.6*(1-g.tide()),y-.75,k,1.2);oval(X(u),Y(y+1.35),size*.2,size*.2,g.tide()>=.08?'#5bf482':clay)}
+    if(s.bath&&s.paired&&painter){
+     if(!s.boat){
+      c.save();c.translate(X(u),Y(y-.79+.09*Math.sin(t*5)))
+      painter.prop(c,'lily',size*2.25,size*1.42,t);c.restore()
+     }
+    }else if(!s.boat){paint(u+2.6*(1-g.tide()),y-.75,k,1.2);oval(X(u),Y(y+1.35),size*.2,size*.2,g.tide()>=.08?'#5bf482':clay)}
   }else {
    const lift=m==='bump'||m==='falseBlock'?1.71:0
    const floor=s.garden&&m==='loop'?y-.7:riding?s.y:m==='exit'?ty:y
@@ -17643,9 +17704,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const lily=()=>light&&s.bath&&!s.n&&!extra
  const seedRun=()=>light&&s.forge&&!s.n&&!extra
  const hanging=()=>light&&s.twins&&!s.n&&!extra
  const candle=()=>light&&s.dust&&s.n===0&&!extra
@@ -18053,6 +18115,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // (milk smashing the boxes, for instance) needs no second command.
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
+   if(lily()){
+    now.es=s.boat?'':move==='serve'?'Entrega la carta al cartero.':'Sube a la balsa.'
+    now.press=s.boat?[]:move==='board'&&!s.y&&s.x>6?['up']:['right']
+   }
    if(seedRun()&&!s.phase){now.es='';now.press=['right']}
    if(hanging()){
     const close=move==='serve'&&Math.abs(s.x-game.goal()[0])<7
@@ -18211,7 +18277,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -18223,6 +18289,12 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    if(!move&&(runway()||(candle()||seedRun())&&!s.phase))move=1
    // Roll to the edge, then carry the jump to the frame. A player
    // who wants to go back can still steer with either thumb.
+   // Glide to a safe takeoff point. A tap anywhere along the
+   // approach can carry the pilgrim onto the waiting raft.
+   if(lily()&&!move){
+    const x=s.phase===1&&!s.y&&!s.buffer?9.4:game.goal()[0]
+    move=s.phase===0?1:clamp((x-s.x)*3-s.vx*.07,-1,1)
+   }
    if(hanging()&&!move){
     const x=game.goal()[0]-(s.phase===2&&!s.y&&!s.buffer?5.1:0)
     move=s.phase<2?1:clamp((x-s.x)*3-s.vx*.07,-1,1)
