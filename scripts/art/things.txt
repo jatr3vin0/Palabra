@@ -753,3 +753,18 @@ objroad10|r-longlog|a very long straight tree trunk with rough brown bark, a few
 strip-water|wave-front|a gigantic flood wave that rolls straight towards the viewer, seen exactly from the front like a wall of water: on top a curling crest of thick white foam with splashes, under it a steep blue-green wall of water with foam streaks, getting darker towards the bottom
 strip-water|edge-lava|the broken edge of dark volcanic rock: on top jagged black-brown rock slabs, under them a steep cracked rock wall, at the very bottom glowing orange lava light in the cracks
 ter-lava|ter-lava|glowing molten lava flowing slowly: bright orange and yellow liquid with thin dark-red cooled crust plates drifting on it, even all over
+# THE MARKET AND THE ARMORY (step 5g, 26 Dec)
+objmkt1|mkforge|a blacksmith's open market booth seen from the front: thick timber posts, a roof of red and cream striped cloth, inside a brick forge with orange glowing coals, hammers and tongs hang in a row, one shiny shield on the back wall
+objmkt1|mkfood|a baker's open market booth seen from the front: timber posts, a roof of green and cream striped cloth, on the counter round breads, honey jars, a basket of red apples and a wheel of cheese
+objmkt1|mkcards|a travelling merchant's open market booth seen from the front: timber posts, a roof of deep blue and gold striped cloth, on the counter rolled scrolls, ink bottles, small framed pictures and a brass scale
+objmkt1|mkfountain|a round stone fountain with three basins and clear blue water
+objmkt1|mkarch|a tall wooden entrance arch hung with small lanterns and coloured triangular pennants, nothing written on it
+objmkt1|mklantern|a tall wrought iron street lantern with a warm yellow light and a hanging flower basket
+objmkt1|mkcrates|a pile of wooden crates, a grain sack and a basket of vegetables
+objmkt1|mkwagon|a covered wooden travel wagon with a round cream canvas roof and big wheels, seen from the side
+objmkt1|mkmarket|a tiny travelling market: three striped tents in red, green and blue with pennants around a little fountain, on a small round piece of ground
+objmkt1|mkanvil|a black iron anvil on a tree stump, a glowing orange hot sword blade and a heavy hammer lie on it
+objmkt1|mkstand|a low round stone pedestal with three steps and a golden rim, empty on top, seen slightly from above
+objmkt1|mkpouch|an open brown leather pouch with a drawstring and a brass buckle
+bg-armory|bg-armory|the inside of a grand old stone armory hall at night: tall pointed arches, high up in the middle a round window through which one soft warm beam of light falls down onto an empty polished stone floor, deep blue shadows and warm gold light, racks with shields, helmets and spears stand dim along the far side walls, two small torches on the pillars; the middle is empty and rather dark, because a big bright hero stands there
+bg-market|bg-market|a lively old market street of a small storybook town in golden late afternoon light: timber houses with flower windows and warm lamps, lines of small coloured pennants between the roofs, far away on a hill a small shining golden city; the lower third of the picture is a wide, completely empty street of smooth pale cobblestones that runs level from the left edge to the right edge

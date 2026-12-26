@@ -73,3 +73,5 @@ cast4|herido|a tired traveller, a man with a white bandage around his head and o
 cast4|pastor|a shepherd, an old man with a gray beard, a long light brown cloak and headcloth, a tall wooden shepherd's crook, a small lamb under one arm
 cast4|reina|a kind queen with a golden crown, long dark hair, long wine-red and gold dress and an ermine collar, hands folded
 cast4|maul|MAUL, a huge grim giant: bald head, black beard, dark iron shoulder plates, fur, brown leather, holds a very big spiked wooden club on his shoulder, broad and heavy, seen from the front
+castmkt1|herrero|the blacksmith: a big, strong, kind man with a short black beard and rolled up sleeves, a heavy brown leather apron, thick gloves, a hammer resting on his right shoulder, laughing
+castmkt1|panadera|the baker woman: a round, cheerful Mexican woman with two black braids tied up with red ribbons, a white embroidered blouse, a long green skirt, a cream apron, she holds out a round loaf of bread on a cloth with both hands
