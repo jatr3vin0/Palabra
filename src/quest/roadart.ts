@@ -73,7 +73,7 @@ function far(g: G, w: number, y: number, road: number, room: number, scroll: num
 /** Roads that run away from us: [the land on both sides, the road itself, the light over them, the haze where they meet the sky]. */
 const RUN: Record<number, [land: string, road: string, light: string, haze: string]> = {
   0: ["meadow", "brick", "", "#f6cf9d"], 1: ["river", "earth", "#b9cfa4", "#dce7cd"], 4: ["meadow", "earth", "", "#f2dda6"], 11: ["meadow", "earth", "", "#dcedf0"], 17: ["night", "brick", "#8f97d6", "#41538f"], 19: ["sunset", "earth", "#c08a80", "#d9785c"],
-  20: ["cave", "earth", "#7d87bd", "#39466b"], 23: ["meadow", "earth", "#d59ac0", "#d98aa0"], 26: ["cave", "earth", "#a9a9c6", "#4b5366"], 27: ["snow", "marble", "#eadfce", "#f7f2e6"], 29: ["meadow", "earth", "#8a9f9a", "#9db0ae"], 34: ["sunset", "desert", "", "#e9b88c"],
+  20: ["cave", "earth", "#7d87bd", "#39466b"], 23: ["meadow", "earth", "#d59ac0", "#d98aa0"], 26: ["cave", "earth", "#a9a9c6", "#4b5366"], 27: ["snow", "marble", "#a7c5ee", "#c2ddf5"], 29: ["meadow", "earth", "#8a9f9a", "#9db0ae"], 34: ["sunset", "desert", "", "#e9b88c"],
   35: ["night", "earth", "#9d9dd2", "#6b86c4"], 37: ["meadow", "earth", "", "#f3dfa8"], 38: ["river", "wood", "#7379bd", "#6f6a9c"],
 };
 /** A band of the old drawing in one of these colours is another ground than the road's own. */
@@ -100,6 +100,11 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
     const l = (A.l + D.l) / 2, sy = (A.y - D.y) / (f - e), x = (o.x + q.x) / 2, up = sy > 0 ? 0.8 : -0.8; if (!sy) continue;
     pat.setTransform(new DOMMatrix([l * T, 0, 0, -sy * T, x, A.y + sy * (((z + e) % (1280 * T)))])); // the painting is nailed to the road: it comes nearer as he runs
     g.beginPath(); g.moveTo(A.x, A.y + up); g.lineTo(B.x, B.y + up); g.lineTo(C.x, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fillStyle = pat; g.fill();
+    if (road === 27 && w > 2 && w < 10) {
+      g.globalAlpha = w > 3 ? 0.49 : 0.22;
+      g.fillStyle = w > 3 ? "#363779" : "#22c7ed";
+      g.fill(); g.globalAlpha = 1;
+    }
     if (says) { g.globalAlpha = 0.6; g.fillStyle = col; g.fill(); g.globalAlpha = 1; }
     const away = Math.max(0, Math.min(0.92, (e - 9) / 20)); if (away) { g.globalAlpha = away; g.fillStyle = meanOf(name); g.fill(); g.globalAlpha = 1; } // no flicker of tiny stones far away
   }
@@ -326,7 +331,9 @@ export function warmRoad(road: number, most = 6000): Promise<void> {
   const [ledge, ground] = EARTH[road] ?? ["platgrass", "earth"], run = RUN[road], first = [`bg/${landOf(road)}`, ...(run ? [`bg/ter-${run[0]}`, `bg/ter-${run[1]}`] : [`bg/ter-${ground}`]), `art/${ledge}`, ...Object.values(ROOMS[road] ?? {}).map((n) => `bg/${n}`)];
   const all = ["road/signs", ...first, ...(USED[road] ?? []).flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
   if (!run) all.push("art/r-ladder"); if (road === 36 || road === 21) all.push("art/stalagmite"); if (road === 27) all.push("art/crystal"); for (const n of LANE[road] ?? []) if (/^[a-z]+$/.test(n)) all.push(`bg/ter-${n}`); if (LANE[road] || road === 29) all.push("art/edge-lava", "art/edge-earth", "art/wave-front");
+  if ([4,17,19,20,23,27,29,34,35,38].includes(road)) all.push("road/venda", "art/r-jug");
   if ([16,18,21,22,24,25,30,32,33,36].includes(road)) all.push("road/venda");
+  if (road === 27) all.push("art/r-salt", "cast/esperanza", "art/r-hillflag", "road/nube", "art/r-snowheap");
   if (road === 26) all.push(`bg/${landOf(26, 98)}`, "cast/mundano", "art/minecart", "art/crystal", "art/pine", "road/viento", "road/nube");
   if (road === 25) all.push("art/r-windowbig", "art/r-balcony", "road/flor", "road/libro", "art/r-house", "cast/maestro", "cast/vecino", "cast/chica", "cast/chico", "cast/mama");
   if (road === 24) all.push("cast/pregonero", "art/mkhammer", "art/w-balanza", "road/medicina", "cast/herido", "cast/fiel", "art/e-scroll", "art/r-stamp", "road/paloma", "art/star");

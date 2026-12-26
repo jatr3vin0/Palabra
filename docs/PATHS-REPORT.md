@@ -527,6 +527,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Whole hero, minimum 69 px. Short cues. I would try the timed branch.
 - Open — Compare with road 12 for cart variety. Test recall tomorrow.
 
+## 28 · El Pilar de Sal
+
+- Story — Hopeful sees the pillar. Cross the salt, dress a wound and mark the way forward for the next travellers.
+- Signature — A mirage, drifting dunes or flags that show the wind. Choose the flags. Learn the slide with a bandage, brace to push a block and brave a gale with a shield.
+- Curve — First a sweeping rescue, then a chase, the salt block, a quiet sunset and a rolling boulder.
+- Big moment — Fight a blinding crosswind. Steer to the five words to plant flags in the pass.
+- Surprise — The storm parts to show Hopeful beside a towering pillar and a clear blue trail.
+- Replay — Let the wind carry you out to the shards and try the inside line on the bends.
+- Before — 333 s. White track on white land. The flags disappeared in painted play. Long interruption mid-run. El sombrero and valiente repeated too soon.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
