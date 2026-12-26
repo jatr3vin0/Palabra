@@ -17346,7 +17346,7 @@ function director(canvas                  ,view                        ,say     
                                                                                                                                   
                 
                                                            
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
                                                                                                   
                                  
                                                                                                                                                 
@@ -17405,7 +17405,15 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const s=game.s;s.hero=cfg.hero;
  const bank=voiceBank(entries)
  const heardLine=(line       )=>!!host.voiced?.(line)
- const say=(line       ,how    ='word',done          )=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
+ const say=(line       ,how    ='word',done          )=>{
+  const clip=heardLine(line)?line:clipFor(bank,line)
+  if(!clip){done?.();return}
+  // The child may finish the action while a previous clip is playing.
+  // Keep the word and any required completion callback.
+  const n=s.n,phase=s.phase
+  const current=how==='task'&&!done&&!extra?()=>!s.done&&s.n===n&&s.phase===phase&&!gateway&&!extra:undefined
+  host.speak(clip,how,done,current)
+ }
  const pairs=!!view&&!!host.pair
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51][course.id]
  const light=pairs&&!!pace&&!!host.recall
@@ -17834,7 +17842,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // its button at throwing distance, after the child has heard it.
    // A second drum comes immediately after the first. Its lit button
    // carries the rhythm. A repeated instruction would mask the beat.
-   const secondBeat=!side&&move==='slam'&&s.phase>0&&game.task()[3].slice(0,s.phase).some((b    )=>b.move==='slam')
+   const secondBeat=s.phase>0&&(side
+    ?move==='bounce'&&game.task()[3].slice(0,s.phase).some((b    )=>b[3]==='bounce')
+    :move==='slam'&&game.task()[3].slice(0,s.phase).some((b    )=>b.move==='slam'))
    if(!move||automaticBread||secondBeat||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss'&&!courier())now.es=''
   }
   lastCue=now

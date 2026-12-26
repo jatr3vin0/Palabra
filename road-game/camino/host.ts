@@ -39,7 +39,7 @@ export interface RoadConfig {
   /** The app's painter: the land, the ground and every thing as paintings (art.ts, Painter). Without it the road draws itself. */
   art?: Painter;
   words?: Array<{ es: string; en: string; emoji: string }>;
-  host: PracticeHost & { recall?(words:string[],weakest:boolean):PortalGate[];pair?(es:string,other:string,met:string[]):PortalOption[]; speak(es: string, how?: Say, done?: () => void): void; sfx(name: SfxName): void; /** everything that is seen and should be heard: the page plays its own recordings (steps, tools, what broke) instead of the few general sounds */ heard?(kind: string, info?: { grip?: string; data?: unknown; side?: boolean }): void;
+  host: PracticeHost & { recall?(words:string[],weakest:boolean):PortalGate[];pair?(es:string,other:string,met:string[]):PortalOption[]; speak(es: string, how?: Say, done?: () => void, current?: () => boolean): void; sfx(name: SfxName): void; /** everything that is seen and should be heard: the page plays its own recordings (steps, tools, what broke) instead of the few general sounds */ heard?(kind: string, info?: { grip?: string; data?: unknown; side?: boolean }): void;
     /** Is there a recording of this exact line? Full-frame paths only write what can be heard. */
     voiced?(es: string): boolean;
     /** the page shows the instructions itself, piece by piece with pictures: the chapter cards leave their sentence to it */ strip?: boolean };
@@ -98,7 +98,15 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const s=game.s;s.hero=cfg.hero;
  const bank=voiceBank(entries)
  const heardLine=(line:string)=>!!host.voiced?.(line)
- const say=(line:string,how:Say='word',done?:()=>void)=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
+ const say=(line:string,how:Say='word',done?:()=>void)=>{
+  const clip=heardLine(line)?line:clipFor(bank,line)
+  if(!clip){done?.();return}
+  // The child may finish the action while a previous clip is playing.
+  // Keep the word and any required completion callback.
+  const n=s.n,phase=s.phase
+  const current=how==='task'&&!done&&!extra?()=>!s.done&&s.n===n&&s.phase===phase&&!gateway&&!extra:undefined
+  host.speak(clip,how,done,current)
+ }
  const pairs=!!view&&!!host.pair
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51][course.id]
  const light=pairs&&!!pace&&!!host.recall
@@ -527,7 +535,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    // its button at throwing distance, after the child has heard it.
    // A second drum comes immediately after the first. Its lit button
    // carries the rhythm. A repeated instruction would mask the beat.
-   const secondBeat=!side&&move==='slam'&&s.phase>0&&game.task()[3].slice(0,s.phase).some((b:any)=>b.move==='slam')
+   const secondBeat=s.phase>0&&(side
+    ?move==='bounce'&&game.task()[3].slice(0,s.phase).some((b:any)=>b[3]==='bounce')
+    :move==='slam'&&game.task()[3].slice(0,s.phase).some((b:any)=>b.move==='slam'))
    if(!move||automaticBread||secondBeat||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss'&&!courier())now.es=''
   }
   lastCue=now
