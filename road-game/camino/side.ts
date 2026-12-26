@@ -165,6 +165,9 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  }
  function gem(){if(s.shards>=3){s.coins+=5;return}s.shards++;send('gem');flash('Fragmento de luz  '+s.shards+'/3')}
  function near(x:number,y:number,r=1.23){return Math.abs(s.x-x)<r&&Math.abs(s.y-y)<1.1}
+ // Even a tap should clear a standard two-unit ledge. A long press
+ // still gives the full arc, and releasing a boost still trims it.
+ function releaseJump(){if(s.jumps&&s.v>4)s.v*=s.jumps===1&&s.v<=11.7?.88:.79}
  function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  function down(){
   if(s.done||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil)return;
@@ -620,5 +623,5 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(p.art==='sackMob'&&s.v<0&&(course.id!==2||!s.carry&&!(stunnedBag===p&&s.stun))){stunnedBag=p;s.stun=2;s.v=4;flash('Acción · Recoger')}
   }
  }
- return {s,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,down,reveal}
+ return {s,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }

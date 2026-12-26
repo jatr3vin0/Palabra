@@ -4319,6 +4319,9 @@ function platform(course         ,seed       ,send                              
  }
  function gem(){if(s.shards>=3){s.coins+=5;return}s.shards++;send('gem');flash('Fragmento de luz  '+s.shards+'/3')}
  function near(x       ,y       ,r=1.23){return Math.abs(s.x-x)<r&&Math.abs(s.y-y)<1.1}
+ // Even a tap should clear a standard two-unit ledge. A long press
+ // still gives the full arc, and releasing a boost still trims it.
+ function releaseJump(){if(s.jumps&&s.v>4)s.v*=s.jumps===1&&s.v<=11.7?.88:.79}
  function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  function down(){
   if(s.done||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil)return;
@@ -4774,7 +4777,7 @@ function platform(course         ,seed       ,send                              
    if(p.art==='sackMob'&&s.v<0&&(course.id!==2||!s.carry&&!(stunnedBag===p&&s.stun))){stunnedBag=p;s.stun=2;s.v=4;flash('Acción · Recoger')}
   }
  }
- return {s,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,down,reveal}
+ return {s,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }
 
 
@@ -17865,7 +17868,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  function act(){gesturing(lastCue.grip,toward());controls().down()}
  const input={
   setLeft(v        ){if(running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v        ){if(running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
-  setJump(v        ){if(!running||study.open||fork)return;if(v&&!jumping)controls().jump();else if(!v&&jumping&&!extra&&s.jumps&&s.v>4)s.v*=.79;jumping=v},
+  setJump(v        ){if(!running||study.open||fork)return;if(v&&!jumping)controls().jump();else if(!v&&jumping&&!extra){if(side)game.releaseJump();else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
   setDown(v        ){if(!running||study.open||fork)return;if(v&&!down)act();down=v}
  };
  const abort=new AbortController(),options={signal:abort.signal},oldStyle=canvas.style.touchAction;
@@ -17964,7 +17967,8 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
    if(hanging()){
-    now.press=move==='serve'&&!s.y?['up']:['right']
+    const close=move==='serve'&&Math.abs(s.x-game.goal()[0])<7
+    now.press=close&&!s.y?['up']:[s.x>game.goal()[0]?'left':'right']
     now.es=move==='serve'?'Cuélgalo en el marco.':'Entra en la sala roja.'
    }
    if(candle()){
@@ -18125,7 +18129,13 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    let held=down||!!swipes.size
    if(dock&&held&&extra&&'renderStage' in extra&&!b.tunnel&&!b.y&&(b.z<=90||b.z>=117.1&&b.z<126||b.z>=151)&&b.cool<=0)extra.down()
    let move=thumb!==-1?(!manual||b.tunnel||s.well?lane:laneAxis(lane,b.x,b.vx)):target===null?axis:clamp((target-s.x)*3-s.vx*.07,-1,1);
-   if(!move&&(hanging()&&s.phase<2||runway()||candle()&&!s.phase))move=1
+   if(!move&&(runway()||candle()&&!s.phase))move=1
+   // Roll to the edge, then carry the jump to the frame. A player
+   // who wants to go back can still steer with either thumb.
+   if(hanging()&&!move){
+    const x=game.goal()[0]-(s.phase===2&&!s.y&&!s.buffer?5.1:0)
+    move=s.phase<2?1:clamp((x-s.x)*3-s.vx*.07,-1,1)
+   }
    const laundry=dock&&extra&&'renderStage' in extra&&b.guide&&!b.tunnel
 
    // Carry the leap into the approach. Picking a sign already steers

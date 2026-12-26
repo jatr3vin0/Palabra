@@ -152,3 +152,17 @@ for(const start of [3,7]){
   assert(s.lit)
  }
 }
+
+// A short tap used to peak at 1.78 on a two-unit shelf.
+for(const held of [1,4,8,16,30,60]){
+ const g=platform(entries.find(c=>c.id===7),1,()=>{}),s=g.s
+ s.paired=s.engaged=true
+ for(let i=0;i<400&&s.x<17.65;i++)g.step(1/120,1,false)
+ assert.equal(s.phase,2)
+ g.jump()
+ for(let i=0;i<130&&!s.n;i++){
+  if(i===held)g.releaseJump()
+  g.step(1/120,1,false)
+ }
+ assert.equal(s.n,1,'frame reached after holding for '+held+' ticks')
+}
