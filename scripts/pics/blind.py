@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")); LED = f"{ROOT}/src-art/word-pics/ledger.jsonl"; MODEL = "gemini-3.8-flash"
 def opt(n, d): return type(d)(sys.argv[sys.argv.index(n) + 1]) if n in sys.argv else d
-ALL = json.load(open(sys.argv[1])); own = [w for w in ALL if w["pic"].startswith("pic:") and len(w["pic"].split(":")[1]) == 3]; only = opt("--words", "")
+ALL = json.load(open(sys.argv[1])); own = [w for w in ALL if w["pic"].startswith("pic:") and len(w["pic"].split(":")[1]) == 4]; only = opt("--words", "")
 W = [w for w in own if w["es"] in only.split(",")] if only else [w for w in own if opt("--from", 0) <= w["n"] < opt("--to", 99999)]
 sheets = {s: Image.open(f"{ROOT}/public/pictos/s{s}.webp").convert("RGBA") for s in {w["pic"].split(":")[1] for w in W}}; random.seed(7)
 def png(w):

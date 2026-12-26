@@ -5,7 +5,7 @@ import sys, json, os
 from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 def opt(n, d): return type(d)(sys.argv[sys.argv.index(n) + 1]) if n in sys.argv else d
-W = [w for w in json.load(open(sys.argv[1])) if w["pic"].startswith("pic:1") and len(w["pic"].split(":")[1]) == 3]
+W = [w for w in json.load(open(sys.argv[1])) if w["pic"].startswith("pic:") and len(w["pic"].split(":")[1]) == 4]
 only = opt("--words", ""); W = [w for w in W if w["es"] in only.split(",")] if only else [w for w in W if opt("--from", 0) <= w["n"] < opt("--to", 99999)]
 cols, per = opt("--cols", 8), opt("--per", 48); f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 17); f2 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13); sheets = {}
 def cell(tok):

@@ -76,7 +76,8 @@ def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A
     t = re.sub(r"\b[A-ZÁÉÍÓÚÑÜ]{2,}\b", lambda m: m.group(0).lower(), t)
     return re.sub(r"\d+", es_num, t)
 PRON = {"Yelmo": "Ielmo", "entereza": "en te re za", "Apollyon": "Apolión", "hockey": "jóquey", "champú": "cham pú", "Iré": "I ré", "oeste": "o és te", "mánopo": "mano", "Rugido": "Rujido"}
-LONE_VARIANTS = {"buey": ["buéi", "bu ey", "buey.", "buéy", "guey"], "ficha": ["ficha", "fi cha", "fichá", "ficha."], "harina": ["hariina", "ha rí na", "a ri na", "hariná", "harina"]}  # spellings tried in turn for lone words Whisper keeps mistaking for a neighbour  # spelling hints for F5 only (what Whisper must hear stays the original text)
+LONE_VARIANTS = {"buey": ["buéi", "bu ey", "buey.", "buéy", "guey"], "ficha": ["ficha", "fi cha", "fichá", "ficha."], "harina": ["hariina", "ha rí na", "a ri na", "hariná", "harina"],
+    "gis": ["jis", "jiis", "jís.", "hiss", "jiss."], "rehilete": ["reilete", "reiléte", "rei lé te", "re ilete."], "soya": ["sóya", "so ya", "sóia", "soia."], "pozole": ["posole", "posóle", "po só le", "posole."]}  # spellings tried in turn for lone words Whisper keeps mistaking for a neighbour  # spelling hints for F5 only (what Whisper must hear stays the original text)
 def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled with "y" (Latin-American yeísmo; F5 otherwise says "dy")
     t = speak(t)
     for k, v in PRON.items(): t = re.sub(r"\b" + k + r"\b", v, t)
@@ -86,7 +87,9 @@ def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled wi
     t = re.sub(r"(^|[.!?¡¿…:]\s*)Ll", r"\1Y", t)   # a line that begins with "Ll" came out as "L" ("Leva" for "Lleva", 45 of 57 failures of the 2,067 batch): spelled "Y" for the voice only
     return re.sub(r"ll", "y", t) if len(t.split()) == 1 else t
 def fold(s):  # sounds-alike folding for the check only (Latin-American Spanish: b/v, s/z/c, ll/y, silent h, qu/c/k are homophones, Whisper cannot tell them apart)
-    s = norm(s).replace("ll", "y").replace("qu", "k").replace("h", "")
+    s = re.sub(r"(?<=[aeou])y\b", "i", norm(s))   # "rey lete" is how "rehilete" sounds
+    s = re.sub(r"ball\b", "bol", s).replace("ll", "y")   # Whisper writes "basketball" for basquetbol
+    s = s.replace("qu", "k").replace("h", "")
     s = re.sub(r"c(?=[ei])", "s", s).replace("z", "s").replace("c", "k").replace("v", "b").replace("w", "u")
     return re.sub(r"(.)\1+", r"\1", s)
 def chunks(t, mx):
@@ -112,6 +115,8 @@ def missing_words(heard, text):
     hw = fold(heard).split(); digits = bool(re.search(r"\d", heard)); out = []
     for w in fold(speak(text)).split():
         if (len(w) < 3 and w != "no") or (digits and w in _NUMW): continue
+        two = [i for i in range(len(hw) - 1) if hw[i] + hw[i + 1] == w]   # one word written as two ("rei lete")
+        if two: del hw[two[0]:two[0] + 2]; continue
         r = [difflib.SequenceMatcher(None, w, x).ratio() for x in hw]
         if max(r or [0]) < 0.8: out.append(w)
         else: hw.pop(r.index(max(r)))

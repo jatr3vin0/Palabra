@@ -47,6 +47,66 @@ resfriado|resfriado||Me dio un resfriado el mes pasado.|I caught a cold last mon
 margarita|margarita||Dejó de cortar margaritas.|She stopped picking daisies.
 cuerno|cuerno||¡Debes tomar el toro por los cuernos!|You must take the bull by the horns!
 portátil|portátil||Me senté y abrí mi computadora portátil.|I sat down and opened my laptop.
+# second reading of the whole list (owner, 25 Dec: "What's seta? You mean hongo?"): words of Spain or Argentina whose Mexican word was already in the list, or was missing
+seta|champiñón|mushroom|Me gusta la pizza con champiñón.|I like pizza with mushroom.
+bombilla|curita|band-aid|Mamá me puso una curita en la rodilla.|Mom put a band-aid on my knee.
+bañera|tina|bathtub|El bebé juega en la tina.|The baby plays in the bathtub.
+pizarra|pizarrón|blackboard|La maestra escribe en el pizarrón.|The teacher writes on the blackboard.
+estantería|librero|bookcase|Hay muchos libros en el librero.|There are many books in the bookcase.
+baloncesto|basquetbol|basketball|Jugamos basquetbol en el parque.|We play basketball in the park.
+azafata|aeromoza|flight attendant|La aeromoza nos trae agua.|The flight attendant brings us water.
+baldosa|alcancía|piggy bank|Guardo mis monedas en la alcancía.|I keep my coins in the piggy bank.
+bollo|concha|shell; Mexican sweet bread|Quiero una concha con mi chocolate.|I want a sweet bread with my chocolate.
+bolo|boliche|bowling|Vamos a jugar boliche el sábado.|We are going bowling on Saturday.
+bolso|morral|woven bag|Llevo pan y agua en mi morral.|I carry bread and water in my bag.
+carnet|credencial|ID card|Muestra tu credencial en la puerta.|Show your ID card at the door.
+charla|plática|talk, chat|Tuvimos una plática muy bonita.|We had a very nice talk.
+charlar|chiflar|to whistle|Mi abuelo sabe chiflar muy fuerte.|My grandfather can whistle very loudly.
+comisaría|patrulla|police car|La patrulla pasa por mi calle.|The police car drives down my street.
+césped|chapulín|grasshopper|El chapulín salta muy alto.|The grasshopper jumps very high.
+embalse|rebozo|shawl|Mi abuela usa un rebozo azul.|My grandmother wears a blue shawl.
+encina|resbaladilla|playground slide|Los niños suben a la resbaladilla.|The children climb the slide.
+escaparate|aparador|shop window|Hay un vestido rojo en el aparador.|There is a red dress in the shop window.
+furgoneta|microbús|minibus|El microbús está lleno de gente.|The minibus is full of people.
+futbol|marimba|marimba|Mi tío toca la marimba.|My uncle plays the marimba.
+gaseosa|horchata|rice drink|La horchata está fría y dulce.|The rice drink is cold and sweet.
+gripe|gripa|flu, cold|No fui a la escuela porque tengo gripa.|I did not go to school because I have the flu.
+quiosco|tianguis|street market|Compramos fruta en el tianguis.|We buy fruit at the street market.
+maní|guacamole|guacamole|El guacamole lleva aguacate y limón.|Guacamole has avocado and lime.
+marrón|guacamaya|macaw|La guacamaya es roja, azul y amarilla.|The macaw is red, blue and yellow.
+nafta|atole|hot corn drink|Tomo atole caliente en la mañana.|I drink hot atole in the morning.
+oca|ajolote|axolotl|El ajolote vive en el agua.|The axolotl lives in the water.
+oliva|tamarindo|tamarind|El agua de tamarindo es mi favorita.|Tamarind water is my favorite.
+papelera|papelería|stationery store|Compré un cuaderno en la papelería.|I bought a notebook at the stationery store.
+papeleta|boleta|report card; ballot|Mi boleta tiene buenas notas.|My report card has good grades.
+pileta|arete|earring|Perdí un arete en la fiesta.|I lost an earring at the party.
+pillar|cachar|to catch|Voy a cachar la pelota.|I am going to catch the ball.
+pinchar|ponchar|to puncture|Un clavo puede ponchar la llanta.|A nail can puncture the tire.
+polideportivo|alebrije|painted fantasy animal|El alebrije tiene alas de muchos colores.|The painted animal has wings of many colors.
+rabo|el rehilete|pinwheel|El rehilete gira con el viento.|The pinwheel spins in the wind.
+rebeca|sarape|striped blanket, sarape|El sarape tiene muchos colores.|The sarape has many colors.
+rotonda|glorieta|traffic circle|Da vuelta en la glorieta.|Turn at the traffic circle.
+soja|soya|soy|La salsa de soya es salada.|Soy sauce is salty.
+serrar|serrucho|handsaw|Corta la madera con el serrucho.|Cut the wood with the handsaw.
+telediario|noticiero|news program|Mi papá ve el noticiero en la noche.|My dad watches the news at night.
+valija|huarache|leather sandal|Se me rompió un huarache.|One of my sandals broke.
+valla|barda|wall around a yard|El gato camina por la barda.|The cat walks along the wall.
+vidriera|vitral|stained glass window|La luz pasa por el vitral de la iglesia.|The light passes through the stained glass of the church.
+zapatilla|pantufla|slipper|Mi pantufla es suave y calientita.|My slipper is soft and warm.
+zoo|zócalo|main square|Hay música en el zócalo.|There is music in the main square.
+cuenco|tazón|bowl|Sirve la sopa en un tazón.|Serve the soup in a bowl.
+crío|chamaco|kid|Ese chamaco corre muy rápido.|That kid runs very fast.
+fósforo|cerillo|match|Prende la vela con un cerillo.|Light the candle with a match.
+aperitivo|botana|snack|Hay botana para todos en la mesa.|There is a snack for everyone on the table.
+bachillerato|preparatoria|high school|Mi hermana estudia en la preparatoria.|My sister studies in high school.
+chequear|checar|to check|Voy a checar la hora.|I am going to check the time.
+fichero|molcajete|stone mortar|Muele el chile en el molcajete.|Grind the chili in the stone mortar.
+magdalena|panqué|muffin, pound cake|Este panqué es de plátano.|This muffin is banana.
+mascarilla|cubrebocas|face mask|El doctor usa un cubrebocas.|The doctor wears a face mask.
+neumático|resortera|slingshot|Hizo una resortera con una rama.|He made a slingshot with a branch.
+coleta|trenza|braid|Mi hermana tiene una trenza larga.|My sister has a long braid.
+balde|el gis|chalk|Dibujo una casa con un gis.|I draw a house with a piece of chalk.
+fútbol|futbol|soccer|
 # not for a family game → everyday Mexican words
 fusilar|lentes|glasses|Mi abuelo usa lentes para leer.|My grandfather wears glasses to read.
 fusilamiento|chile|chili pepper|Este chile pica mucho.|This chili is very hot.
@@ -82,3 +142,66 @@ estrenar|estrenar|to use for the first time|
 relatar|relatar|to tell (a story)|
 retroceder|retroceder|to go back|
 derrumbar|derrumbar|to knock down|
+# meanings as in Mexico
+torta|torta|torta (sandwich on a roll)|Quiero una torta de jamón.|I want a ham torta.
+tortilla|tortilla|tortilla|
+moño|moño|bow (ribbon)|
+lazo|lazo|lasso, rope|El vaquero lanza su lazo.|The cowboy throws his lasso.
+foco|foco|light bulb; focus|
+tapa|tapa|lid, cover|
+carro|carro|car; cart|
+goma|goma|eraser; rubber|
+camión|camión|truck; bus|
+hongo|hongo|mushroom; fungus|
+aceituna|aceituna|olive|
+pendiente|pendiente|pending; slope|
+paleta|paleta|popsicle; palette|
+platillo|platillo|dish of food; saucer|
+tenis|tenis|tennis; sneakers|
+# third reading (while repainting the old drawings, 25 Dec): "computadora" is in the list already, "mate" is Argentine
+computador|jitomate|tomato|Corta el jitomate para la salsa.|Cut the tomato for the salsa.
+mate|el pozole|pozole (corn soup)|Mi abuela hace un pozole muy rico.|My grandmother makes a very tasty pozole.
+# meanings that were wrong, half or not the Mexican one (25 Dec)
+llanta|llanta|tire|
+manteca|manteca|lard|
+cochino|cochino|pig; dirty|
+nevado|nevado|snow-covered|
+nevada|nevada|snowfall|
+caballito|caballito|little horse|
+heladero|heladero|ice-cream vendor|
+ático|ático|attic|
+escondite|escondite|hiding place|
+piojo|piojo|louse|
+jugadora|jugadora|(female) player|
+angelito|angelito|little angel|
+audífono|audífono|headphone; hearing aid|
+granado|granado|pomegranate tree|
+bocina|bocina|horn; speaker|
+reverencia|reverencia|bow|
+desembocadura|desembocadura|river mouth|
+cerezo|cerezo|cherry tree|
+nogal|nogal|walnut tree|
+naranjo|naranjo|orange tree|
+atletismo|atletismo|track and field|
+peluquería|peluquería|hair salon|
+arboleda|arboleda|grove|
+calzada|calzada|roadway, avenue|
+rascacielos|rascacielos|skyscraper|
+cuna|cuna|crib, cradle|
+mango|mango|mango|
+vestuario|vestuario|locker room; wardrobe|
+pino|pino|pine tree|
+céntimo|mole|mole (chile sauce)|Mi abuela prepara pollo con mole.|My grandmother makes chicken with mole.
+aburrido|aburrido|bored; boring|
+despierto|despierto|awake|
+tele|tele|TV|
+taco|taco|taco|
+mozo|mozo|porter, bellboy
+lomo|lomo|back (of an animal); loin
+tostada|tostada|tostada (crispy tortilla with toppings)|Quiero una tostada de pollo, por favor.|I want a chicken tostada, please.
+barbacoa|barbacoa|barbacoa (slow-cooked meat)|Los domingos comemos barbacoa.|On Sundays we eat barbacoa.
+chapa|chapa|door lock; metal sheet
+mecánica|mecánica|mechanic (woman); mechanical
+pesquero|pesquero|fishing boat
+repartidor|repartidor|delivery person
+lavadero|lavadero|washing place, laundry sink

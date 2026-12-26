@@ -30,7 +30,7 @@ import { pilgrimLook, SKINS, } from "./draw";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
 import { annotateSpeakable, sayTarget } from "./speakable";
 import { AlbumPanel, ChestReveal, ExitHook, GoldenRibbon, Letter, LeaguePanel, ParentPanel, RestPanel, Toasts, VisitorPanel, limitReached, themedWords, useToasts } from "./EngageUI";
-import { beginGame, finishGame, setGames } from "./engage/bridge";
+import { beginGame, finishGame, setGames, showGrant } from "./engage/bridge";
 import { VIS } from "./engage/lines";
 import { visit as dailyVisit } from "./engage/daily";
 import { goldenActive, openGrantedChest, type Summary } from "./engage/director";
@@ -341,7 +341,7 @@ export function QuestApp(): ReactNode {
     (window as unknown as { __quest: unknown }).__quest = {
       play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true), launch: startGame, hub: goHub, engine: e,
       session: () => e.session, solve: () => (e.session?.scene ?? e.scene)?.solve?.(), save: S,
-      scene: () => e.scene, games: GAMES.map((g) => g.id), silenced: () => [...silenced],
+      scene: () => e.scene, games: GAMES.map((g) => g.id), silenced: () => [...silenced], ready: () => e.ready,
       arrive: (i: number) => arrive(i), learn: (i: number) => { for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } hub.current?.refresh(); }, villages: VILLAGES, stations: STATIONS, route: () => route(), openStation: (i: number) => { hub.current?.setFrozen(true); setStation(i); atRef.current = i; }, travel: (k: number) => { startRoad(k); },
       pickLevel: (w: number, n: number, focus?: Word[], told = true) => { sel.world = w; sel.level = n; levelPicked.current = true; setWorldMap(false); startGame("aventura", focus, undefined, w * LEVELS_PER_WORLD + n + 1, told); },
       unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().route = 40; hub.current?.setRoute(40); },
@@ -352,6 +352,7 @@ export function QuestApp(): ReactNode {
         else if (k === "world") setWorld(true); else if (k === "teach") setTeach({ words: stationWords(0).slice(0, 4), game: "parejas" });
         else if (k === "letter") setLetter(true); else if (k === "daily") setDaily({ days: 3, coins: 20, chest: true, rested: true, weeks: 3, weekReset: false });
         else if (k === "chest") { setScreen("result"); setChestQ([{ type: "chest", kind: v === "camp" ? "camp" : "milestone", reason: "qa" }]); }
+        else if (k === "card") showGrant([{ type: "card", id: v ?? "casa", dup: false, rarity: "golden" } as never]);
         else if (k === "visitor") { setScreen("result"); setVisitor((v ?? "mercader") as VisitorId); setVisitorOpen(true); }
       },
       road: (k: number) => startRoad(k), path: (k: number) => startPath(k), closeAll: () => { introRef.current = null; setIntro(null); setSettings(false); setShop(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setTeach(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); setAlbum(false); setLeague(false); setParent(false); setRest(false); setChestQ([]); setVisitorOpen(false); setLetter(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => playWithLesson(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },

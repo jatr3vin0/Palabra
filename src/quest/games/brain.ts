@@ -788,6 +788,7 @@ export const conecta: GameDef = mission({
             ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * 0.86, bare: hasArt("tile") });
           }
         }
+        g.lineCap = "round"; // a cable has a round end, not a cut block
         for (let i = 0; i < 4; i++) {
           const a = ctx.hintOn || freeze > 0 ? route[i] : paths[i];
           if (a.length > 1) {

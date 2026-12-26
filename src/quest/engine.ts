@@ -8,10 +8,14 @@
  *            Perks only change play (lives/hints/speed) — recording a word is
  *            always the truth, and an assisted (hinted) answer is not scored.
  */
-import "./emo";
+import { emoReady } from "./emo";
+import { artComing, artPic, warmArt } from "./art";
+import { heroComing } from "./hero";
+import { picHere, picsComing, warmPics } from "./pictos";
+import gameArt from "./data/gameart.json";
 import { stage } from "./stage";
 import { FX, shuffle, type Look } from "./draw";
-import { drawItem } from "./draw";
+import { drawItem, newFrame } from "./draw";
 import { perks } from "./armor";
 import { markSeen, clash, pickWords, pool, record, S, stageOf } from "./store";
 import type { Word } from "./words";
@@ -147,6 +151,24 @@ export class Engine {
   private sy = 0;
   private st = 0;
   private offs: Array<() => void> = [];
+  /** NO GAME STARTS BEFORE ITS PICTURES ARE THERE. While `gate` is set, the first picture of the game is painted again and again under a cover (that asks for everything it shows), nothing moves and no touch counts. */
+  /** true once the first picture of the game is complete (the inspector waits for it) */
+  get ready(): boolean { return !this.gate; }
+  private gate: { from: number; till: number; frames: number; most: number; open: number } | null = null;
+  private coming(): number { return artComing() + picsComing() + (heroComing() ? 1 : 0) + (emoReady() ? 0 : 1); }
+  private cover(g: CanvasRenderingContext2D, now: number): void {
+    const q = this.gate!, left = this.coming(), W = this.canvas.width, H = this.canvas.height; q.frames++; q.most = Math.max(q.most, left);
+    if (!q.open && ((q.frames > 2 && !left) || now > q.till)) { q.open = now; if (now - q.from > 900) this.scene?.replay?.(); this.session?.warm(); warmArt(((gameArt as Record<string, string[]>)[this.session?.def.id ?? ""] ?? [])); }
+    const fade = q.open ? 1 - (now - q.open) / 220 : now - q.from < 160 ? 0 : 1; // a phone that has everything shows no cover at all
+    if (q.open && fade <= 0) { this.gate = null; return; }
+    if (fade <= 0) return;
+    const u = Math.min(W, H) / 100, d = g.createLinearGradient(0, 0, 0, H); d.addColorStop(0, "#1c3a74"); d.addColorStop(1, "#0b1838");
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = fade; g.fillStyle = d; g.fillRect(0, 0, W, H);
+    const im = artPic(`art/icon-${this.session?.def.id}`), k = 38 * u * (1 + 0.04 * Math.sin(now / 240)); if (im) { const h = (k * im.naturalHeight) / im.naturalWidth; g.drawImage(im, W / 2 - k / 2, H / 2 - h / 2 - 4 * u, k, h); }
+    const w = 40 * u, y = H / 2 + 24 * u, part = q.most ? 1 - left / q.most : 1; g.lineCap = "round"; g.lineWidth = 3 * u;
+    for (const [c, e] of [["rgba(255,255,255,.22)", 1], ["#ffd24a", Math.max(0.04, part)]] as const) { g.strokeStyle = c; g.beginPath(); g.moveTo(W / 2 - w / 2, y); g.lineTo(W / 2 - w / 2 + w * e, y); g.stroke(); }
+    g.globalAlpha = 1;
+  }
 
   constructor(public canvas: HTMLCanvasElement) {
     this.g = canvas.getContext("2d", { alpha: false })!;
@@ -160,6 +182,7 @@ export class Engine {
     };
     on(canvas, "pointerdown", (e: PointerEvent) => {
       notifyUserGesture();
+      if (this.gate && !this.gate.open) return;
       canvas.setPointerCapture?.(e.pointerId);
       const p = this.toL(e);
       this.ptr = { ...p, down: true };
@@ -223,6 +246,7 @@ export class Engine {
   setScene(sc: Scene | null): void {
     this.scene?.destroy?.();
     this.scene = sc;
+    this.gate = sc && this.session ? { from: performance.now(), till: performance.now() + 7000, frames: 0, most: 0, open: 0 } : null;
     this.ptr.down = false;
   }
   held(d: Dir): boolean {
@@ -270,16 +294,16 @@ export class Engine {
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - this.last) / 1000);
       this.last = now;
+      const wait = this.gate && !this.gate.open;
       this.t += dt;
-      this.session?.tick(dt);
-      this.pollPad(dt);
-      this.scene?.update(dt);
+      if (!wait) { this.session?.tick(dt); this.pollPad(dt); this.scene?.update(dt); }
       this.dpadHeld.seen(); this.keys.seen();
       const g = this.g;
       g.setTransform(this.scale * this.dpr, 0, 0, this.scale * this.dpr, 0, 0);
-      this.scene?.draw(g);
+      newFrame(); this.scene?.draw(g);
       this.session?.fx.update(dt);
       this.session?.fx.draw(g);
+      if (this.gate) this.cover(g, now);
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
@@ -399,6 +423,8 @@ export class Session implements GameCtx {
     engine.setScene(this.scene);
     this.pushHud();
   }
+  /** The pictures of the next minutes, fetched quietly once the game is on: the words that come soonest first. */
+  warm(): void { warmPics([...pickWords(24, this.pool()), ...this.pool().slice(-160)].map((w) => w.emoji)); }
   get ptr() {
     return this.engine.ptr;
   }
@@ -427,7 +453,8 @@ export class Session implements GameCtx {
   round(n: number, o: { mode?: Mode; speak?: boolean; from?: Word[] } = {}): Round {
     // The last few targets rest, so one word is never asked every other question (a missed word still returns soon after).
     const avoid = this.recent.slice(-4);
-    const src = o.from ?? this.pool();
+    const all = o.from ?? this.pool(), now = all.filter((w) => !w.emoji || picHere(w.emoji)); // a word whose picture is still on its way waits a little, unless it would be missed
+    const src = now.filter((w) => w.emoji).length >= n + 6 ? now : all;
     const pics = src.filter((w) => w.emoji);
     const asked = o.mode === "w2p" || o.mode === "p2w";
     // The learning engine picks the target (due and failed words first, new words paced in); options are other words, never a duplicate meaning or picture.

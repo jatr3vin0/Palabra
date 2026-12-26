@@ -75,6 +75,8 @@ function sheet(L: HeroLook, view: HeroView): HTMLCanvasElement | null {
   }
   return shown.get(slot) ?? null;
 }
+/** Is he still being dressed? (No picture of him in this view on the phone yet.) */
+export const heroComing = (): boolean => [...sheets].some(([id, s]) => !s.cv && !shown.has(id.split("|").slice(0, 2).join("|")));
 /** Dress the hero before he is needed. */
 /** The files of a look are fetched as soon as he is first seen in it, all four views: when a game turns him round, the drawing is already on the phone. */
 const fetched = new Set<string>();

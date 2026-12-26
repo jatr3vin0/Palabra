@@ -16,7 +16,7 @@ A = np.asarray(Image.open(img).convert("RGB")).astype(float); H, W, _ = A.shape
 edge = np.concatenate([A[:6].reshape(-1, 3), A[-6:].reshape(-1, 3), A[:, :6].reshape(-1, 3), A[:, -6:].reshape(-1, 3)]); bg = np.median(edge, 0)
 d = np.sqrt(((A - bg) ** 2).sum(2))
 # How much magenta is mixed into a pixel, min(R,B) - G, says how see-through its edge is.
-GREEN = bg[1] > max(bg[0], bg[2])                                                                                                # sheets with purple and pink things are painted on green
+CRISP = bool(re.match(r"[nop]\d|t0[7-9]|t1\d", sheet)); GREEN = bg[1] > max(bg[0], bg[2])                                                                                                # sheets with purple and pink things are painted on green
 spill = np.clip((A[..., 1] - np.maximum(A[..., 0], A[..., 2])) / max(1, bg[1] - max(bg[0], bg[2])), 0, 1) if GREEN else np.clip((np.minimum(A[..., 0], A[..., 2]) - A[..., 1]) / max(1, min(bg[0], bg[2]) - bg[1]), 0, 1)
 far = nd.binary_dilation(d < 60, iterations=max(4, W // 250))                                                                    # close to the ground every bit counts; inside, only a clear mix
 inner = np.clip((spill - (.6 if GREEN else .3)) / .4, 0, 1)                                                                      # a hole or a glow deep inside: only a strong tint counts (a leaf is green too)
@@ -58,6 +58,11 @@ for k in range(N):
         if not edge_dark:
             xs_ = np.arange(l, r_ + 1); u = (xs_ - (l + r_) / 2) / max(1, (r_ - l) / 2); lift = (h * .075 * u ** 2 + 0).astype(int); th = max(3, h // 95)
             for x_, q in zip(xs_, lift): cell[h - q:, x_, 3] = 0 if q else cell[h - q:, x_, 3]; cell[max(0, h - q - th):h - q, x_, :3] = (70, 40, 28)
+    if CRISP:                                                                                                                     # a soft haze around the painting is no part of it: only what lies at its solid body stays
+        A8 = cell[..., 3]; body = nd.binary_opening(A8 > 225, iterations=2); body |= (A8 > 225) & nd.binary_dilation(body, iterations=8); far_ = nd.distance_transform_edt(~body); A8[far_ > max(3, W // 1100)] = 0
+        bits, nb = nd.label(A8 > 0); sizes = nd.sum(A8 > 0, bits, range(1, nb + 1)); A8[np.isin(bits, [j + 1 for j, z in enumerate(sizes) if z < h * w * .0006])] = 0
+    if any("cut off" in f_ for f_ in faults.get(k, [])):                                                                          # accepted by eye although it runs into the border: at least no square corner
+        q = int(.16 * min(h, w)); Y, X = np.ogrid[:h, :w]; dy = np.maximum(np.maximum(q - Y, Y - (h - 1 - q)), 0); dx = np.maximum(np.maximum(q - X, X - (w - 1 - q)), 0); cell[..., 3] *= np.clip(q - np.sqrt(dx * dx + dy * dy) + .5, 0, 1)
     im = Image.fromarray(cell.astype(np.uint8), "RGBA")
     f = 256 / max(im.size); im = im.resize((max(1, round(im.width * f)), max(1, round(im.height * f))), Image.LANCZOS); o = Image.new("RGBA", (256, 256)); o.paste(im, ((256 - im.width) // 2, (256 - im.height) // 2)); out[k] = o
 for k in [k for k in faults if rows[k][1].split(",")[0] in OKD and k in out]: del faults[k]

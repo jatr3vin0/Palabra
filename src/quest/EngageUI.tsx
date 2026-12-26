@@ -49,21 +49,29 @@ export function useToasts(): Toast[] {
 }
 export function Toasts({ items }: { items: Toast[] }) {
   return (
-    <div className="pal-toast pointer-events-none absolute left-1/2 top-[6px] z-20 origin-top -translate-x-1/2 scale-[.72]">{/* over the progress bar: the old spot (bottom left) covered answers and thumb buttons */}
+    <div className="pal-toast pointer-events-none absolute w-max left-1/2 top-[6px] z-20 origin-top -translate-x-1/2 scale-[.72]">{/* over the progress bar: the old spot (bottom left) covered answers and thumb buttons */}
       {items.slice(-1).map((t) => <ToastCard key={t.id} t={t} />)}
     </div>
   );
 }
+/** our own card, seen from the back: the same on every phone (a phone's 🎴 is a Japanese flower card) */
+export const CardBack = ({ px = 40 }: { px?: number }) => (
+  <svg width={px * 0.74} height={px} viewBox="0 0 74 100" className="inline-block shrink-0 align-middle" aria-hidden>
+    <defs><linearGradient id="cbk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6d5bd0" /><stop offset="1" stopColor="#2b2168" /></linearGradient></defs>
+    <rect x="3" y="3" width="68" height="94" rx="11" fill="url(#cbk)" stroke="#1b1446" strokeWidth="5" /><rect x="10" y="10" width="54" height="80" rx="7" fill="none" stroke="#ffd447" strokeWidth="4" />
+    <path d="M37 26l7.2 15 16.300 2.200-11.900 11.400 2.900 16.300L37 63l-14.500 7.900 2.900-16.300-11.900-11.400 16.300-2.200z" fill="#ffd447" stroke="#b57a00" strokeWidth="2.500" strokeLinejoin="round" />
+  </svg>
+);
 function ToastCard({ t }: { t: Toast }) {
   const [open, setOpen] = useState(false);
   useEffect(() => { const h = window.setTimeout(() => setOpen(true), 550); return () => window.clearTimeout(h); }, []);
   const w = BY_ID[t.word];
   if (!w) return null;
-  if (!open) return <div className="w-fit animate-bounce rounded-2xl bg-fuchsia-500 px-4 py-2 text-[34px] shadow-lg">🎴</div>;      // the cue: anticipation is the reward
+  if (!open) return <div className="mt-[6px] w-fit [animation:palabra-pop_.5s_ease-out] drop-shadow-lg"><CardBack px={74} /></div>;      // the cue: anticipation is the reward
   return t.kind === "card" ? (
     <div className={`flex w-fit items-center gap-2 rounded-2xl px-3 py-2 shadow-xl ring-2 ring-white ${RAR[t.rarity ?? "common"]}`}>
       <Pic e={w.emoji} px={40} />
-      <div className="leading-tight"><div className="text-[26px] font-extrabold">{w.es}</div><div className="text-[18px] font-bold">{t.dup ? "🪶 +1" : "🎴 ✨"}</div></div>
+      <div className="leading-tight"><div className="text-[26px] font-extrabold">{w.es}</div><div className="text-[18px] font-bold">{t.dup ? "🪶 +1" : <CardBack px={24} />}</div></div>
     </div>
   ) : (
     <div className="flex w-fit items-center gap-2 rounded-2xl bg-emerald-100 px-3 py-2 text-emerald-900 shadow-xl">
@@ -158,7 +166,7 @@ export function AlbumPanel({ route, onClose, say }: { route: number; onClose: ()
   return (
     <Card list onClose={onClose}>
       <div className="flex items-center gap-3"><div className="text-[44px]">📖</div><div className="flex-1"><div className="text-[36px] font-extrabold text-slate-800">Mi álbum</div><Gl en="My album" /></div>
-        <div className="rounded-2xl bg-fuchsia-100 px-3 py-1 text-[26px] font-extrabold text-fuchsia-700">🎴 {cards}</div>
+        <div className="rounded-2xl bg-fuchsia-100 px-3 py-1 text-[26px] font-extrabold text-fuchsia-700"><CardBack px={30} /> {cards}</div>
         <div className="rounded-2xl bg-indigo-100 px-3 py-1 text-[26px] font-extrabold text-indigo-700">🪶 {e.ink}</div></div>
       <div className="mt-2 flex items-center gap-2">
         <button className={`${B2} !px-4 !py-1`} disabled={st <= 0} onClick={() => setSt(st - 1)}>◀</button>

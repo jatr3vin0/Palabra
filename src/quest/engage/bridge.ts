@@ -11,6 +11,8 @@ import { E, now } from "./state";
 
 type Listener = (g: Grant[], change: Change | null) => void;
 const listeners = new Set<Listener>();
+/** QA hook: shows a card note without waiting for one */
+export const showGrant = (g: Parameters<Listener>[0]): void => { for (const f of listeners) f(g, null as unknown as Parameters<Listener>[1]); };
 export const subscribe = (f: Listener): (() => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
 let started = false;
 export function engageInit(): void {

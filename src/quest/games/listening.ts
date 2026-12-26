@@ -2,6 +2,7 @@
 // only that object's index, never the solution, and the scene still owns collisions.
 import type { GameCtx, GameDef, Round, Dir } from "../engine";
 import { onStage, stageX, stageY } from "../stage";
+import { ringBoard } from "../draw";
 type Token = Round["target"];
 type Badge = { word: Token; x: number; y: number; radius: number };
 type Intent = {
@@ -95,9 +96,7 @@ export function withListening(game: GameDef): GameDef {
           g.save();
           g.strokeStyle = "#52fff0";
           g.lineWidth = 6;
-          g.beginPath();
-          g.arc(x, y, size * 0.61, 0, 2 * Math.PI);
-          g.stroke();
+          if (!ringBoard(g, x, y, size * 0.61)) { g.beginPath(); g.arc(x, y, size * 0.61, 0, 2 * Math.PI); g.stroke(); }
           g.restore();
         }
       };
@@ -186,6 +185,7 @@ export function withListening(game: GameDef): GameDef {
           g.globalAlpha = 0.55 + 0.28 * Math.sin(c.t * 5);
           for (let i = 0; i < count; i++) {
             const b = badges[i];
+            if (ringBoard(g, b.x, b.y, b.radius)) continue;
             g.beginPath();
             const q = Math.hypot(m.a, m.b) / Math.hypot(m.c, m.d); // a circle on every glass, never an egg
             g.ellipse(b.x, b.y, q < 1 ? b.radius : (b.radius * Math.min(1.25, q)) / q, q < 1 ? b.radius * q : b.radius * Math.min(1.25, q), 0, 0, Math.PI * 2);

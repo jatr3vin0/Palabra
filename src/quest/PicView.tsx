@@ -14,7 +14,7 @@ export const glyphs = (e: string) => [...cut.segment(e)].filter((s) => s.segment
 export function Pic({ e, px }: { e: string; px: number }) {
   if (!e) return null;
   if (isPic(e)) return <span role="img" style={picStyle(e, px)} />;
-  return <span role="img" className="inline-block whitespace-nowrap leading-none" style={{ fontSize: Math.round(px * [0.88, 0.62, 0.46, 0.38][Math.min(3, Math.max(0, glyphs(e) - 1))]) }}>{e}</span>;
+  return <span role="img" className="inline-block shrink-0 whitespace-nowrap leading-none" style={{ fontSize: Math.round(px * [0.88, 0.62, 0.46, 0.38][Math.min(3, Math.max(0, glyphs(e) - 1))]) }}>{e}</span>;
 }
 /** One of our own paintings (art.ts) in a page; while it is missing, the old sign `e`. `px` = size of its square. */
 export function Art({ n, px, e = "", cast = false }: { n: string; px: number | string; e?: string; cast?: boolean }) {

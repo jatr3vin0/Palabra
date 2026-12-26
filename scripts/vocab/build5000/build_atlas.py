@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Packs the ARASAAC pictograms into one small sprite sheet per station (public/pictos/s<station>.webp, 12 columns of 96 px cells)
+"""Packs the word pictures into small sprite sheets in the order in which a stop teaches its words: a game that shows three words then fetches 100 kB, not a megabyte
+(public/pictos/s<sheet>.webp, 12 columns: our own paintings 12 to a sheet of 192 px cells, sheet 1000 + 100 * station + part; ARASAAC pictograms 24 to a sheet of 96 px cells, sheet 10 * station + part)
 and writes src/quest/data/pictos-atlas.json {wordId: [station, index]}. Raw 160 px files live in data-src/pictos-raw (not shipped: the host caps file counts).
 Credit: ARASAAC (CC BY-NC-SA 4.0), see public/pictos/LICENSE.txt."""
 import json, os, sys
@@ -26,10 +27,11 @@ def pack(sheet, ids, cell, pad, q):
     img.save(f"{OUT}/s{sheet}.webp", "WEBP", quality=q, method=4)
 for f in os.listdir(OUT):
     if f.startswith("s") and f.endswith(".webp"): os.remove(f"{OUT}/{f}")  # every sheet is made again below
-OWN = lambda wid: str(pmap[wid]).startswith("own_")  # our own paintings (scripts/pics): sheet 100 + station, 192 px cells, sharp on a phone
+OWN = lambda wid: str(pmap[wid]).startswith("own_")  # our own paintings (scripts/pics), sharp on a phone
 for st, ids in by.items():
     old, own = [w for w in ids if not OWN(w)], [w for w in ids if OWN(w)]
-    if old: pack(st, old, CELL, 4, 82)
-    if own: pack(100 + st, own, 192, 4, 88)
+    assert len(old) <= 240 and len(own) <= 1200
+    for k in range(0, len(old), 24): pack(10 * st + k // 24, old[k:k + 24], CELL, 4, 82)
+    for k in range(0, len(own), 12): pack(1000 + 100 * st + k // 12, own[k:k + 12], 192, 4, 88)
 json.dump(atlas, open(f"{ROOT}/src/quest/data/pictos-atlas.json", "w"), separators=(",", ":"))
-print(len(atlas), "pictures,", sum(v[0] >= 100 for v in atlas.values()), "of them our own paintings")
+print(len(atlas), "pictures,", sum(v[0] >= 1000 for v in atlas.values()), "of them our own paintings")

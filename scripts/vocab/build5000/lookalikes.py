@@ -7,7 +7,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 AT = json.load(open(f"{ROOT}/src/quest/data/pictos-atlas.json")); ids = list(AT); sheets = {}
 def cell(st, i):
     if st not in sheets: sheets[st] = Image.open(f"{ROOT}/public/pictos/s{st}.webp").convert("RGBA")
-    z = 192 if st >= 100 else 96; x, y = (i % 12) * z, (i // 12) * z
+    z = 192 if st >= 1000 else 96; x, y = (i % 12) * z, (i // 12) * z
     q = sheets[st].crop((x, y, x + z, y + z)); c = Image.new("RGB", (z, z), "white"); c.paste(q, (0, 0), q)
     return (1 - np.asarray(c.resize((24, 24)), dtype=float) / 255).ravel()
 V = np.array([cell(*AT[k]) for k in ids]); G = V @ V.T; sq = np.diag(G)

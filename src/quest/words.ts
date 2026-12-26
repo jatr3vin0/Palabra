@@ -73,7 +73,7 @@ export const PHRASES: Array<{ id: string; es: string; en: string }> = [
   { id: "ph-casa-blanca", es: "Mi casa es blanca", en: "My house is white" },
   { id: "ph-tengo-pan", es: "Yo tengo pan", en: "I have bread" },
   { id: "ph-luz-buena", es: "La luz es buena", en: "The light is good" },
-  { id: "ph-me-llamo", es: "Me llamo Ana", en: "My name is Ana" },
+  { id: "ph-me-llamo", es: "Me llamo Juan", en: "My name is Juan" },
   { id: "ph-buenos-dias", es: "Buenos días madre", en: "Good morning, mother" },
   { id: "ph-tengo-agua", es: "Yo tengo agua", en: "I have water" },
   { id: "ph-gracias-dios", es: "Gracias Dios mío", en: "Thank you, my God" },

@@ -8,6 +8,9 @@ for l in open(f"{H}/mexico.txt", encoding="utf8"):
     if not l.strip() or l[0] == "#": continue
     old, es, en, x, xe = (l.rstrip("\n").split("|") + [""] * 5)[:5]; w = by.get(old) or by.get(es)
     if not w: print("not in the list:", old); continue
+    now = {x["es"] for x in V}
+    if w["es"] != es and es in now: continue  # done in an earlier run ("futbol" gave its second place to "marimba")
+    if w["es"] != es and slug(w["es"]) == slug(es): w["es"] = es; n += 1  # only the spelling: fútbol → futbol keeps its place, picture and sentence
     if w["es"] != es:
         i = slug(es); j = 2
         while i in ids: i = f"{slug(es)}_{j}"; j += 1

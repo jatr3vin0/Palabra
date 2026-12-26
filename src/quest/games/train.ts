@@ -3,24 +3,25 @@
 import { emoji } from "../draw";
 import { pictureOf } from "../words";
 import { stage } from "../stage";
-import { art, fill, floor, hasArt, scene } from "./paint";
+import { art, fill, floor, hasArt, scene, squeeze } from "./paint";
 import { mission, onSurge } from "./review";
 import type { GameDef } from "../engine";
 import { clamp, shuffle } from "../draw";
 import { PHRASES, type Word } from "../words";
 import { line, oval, ring, runner, slab, tau, type G } from "./field";
 import { debris, dread, poly, sky, text } from "./art";
+/** The word whose painting says the phrase. */
 const PIC: Record<string, string> = {
-  "ph-dios-amor": "❤️",
-  "ph-casa-blanca": "🏠",
-  "ph-tengo-pan": "🍞",
-  "ph-luz-buena": "💡",
-  "ph-me-llamo": "👧",
-  "ph-buenos-dias": "🌅",
-  "ph-tengo-agua": "💧",
-  "ph-gracias-dios": "🙏",
-  "ph-peregrino": "🥾",
-  "ph-camino-largo": "🛣️",
+  "ph-dios-amor": "amor",
+  "ph-casa-blanca": "casa",
+  "ph-tengo-pan": "pan",
+  "ph-luz-buena": "luz",
+  "ph-me-llamo": "me llamo",
+  "ph-buenos-dias": "buenos días",
+  "ph-tengo-agua": "agua",
+  "ph-gracias-dios": "gracias",
+  "ph-peregrino": "peregrino",
+  "ph-camino-largo": "camino",
 };
 const LOOK = [
   { sky: ["#8fd3f0", "#f7ecc6", "#d9a066"], far: "#d08a5a", near: "#a85f3c", yard: "#6b4a3a" },
@@ -59,7 +60,7 @@ export const frases: GameDef = mission({
       zone = Math.min(4, Math.floor((level - 1) / 2)),
       look = LOOK[zone],
       bits = debris(),
-      phrases = PHRASES.map((p) => ({ ...p, emoji: PIC[p.id] ?? "", cat: "phrase" }));
+      phrases = PHRASES.map((p) => ({ ...p, emoji: pictureOf(PIC[p.id] ?? ""), cat: "phrase" }));
     let ph: Word = phrases[0],
       words: string[] = [],
       tiles: Wagon[] = [],
@@ -84,7 +85,9 @@ export const frases: GameDef = mission({
       swap = 5,
       shake = 0,
       red = 0,
-      enter = 1,
+      enter = 0, // the first train stands ready: the game waits for the first tap, nothing may be half way in
+      gone = 0,
+      dist = 0,
       perfect = 0;
     const puffs: { x: number; y: number; age: number }[] = [];
     const rowY = (r: number) => (tiles.length > 4 ? 712 + r * 124 : 762 + r * 150);
@@ -107,7 +110,7 @@ export const frases: GameDef = mission({
       lost = pending = undefined;
       success = false;
       danger = Math.min(danger, 0.1);
-      enter = 1;
+      enter = gone++ ? 1 : 0;
       roll = 0; // every word starts in view
       swap = 5;
       c.setPrompt({ say: ph.es, en: ph.en, es: undefined });
@@ -201,11 +204,11 @@ export const frases: GameDef = mission({
       const h = Math.min(92, w * 0.46),
         k = w / 200;
       if (fill(g, "wagon", x - w * 0.55, y - h * 1.62, w * 1.1, h * 1.72)) { // the word stands on its side board
-        if (dim) { g.globalAlpha = 0.72; slab(g, x - w * 0.5, y - h * 1.6, w, h * 1.55, "#0c1430", 8); g.globalAlpha = 1; }
+        if (dim) { g.globalAlpha = 0.6; slab(g, x - w * 0.5, y - h * 1.6, w, h * 1.55, "#0c1430", 8); g.globalAlpha = 1; }
         slab(g, x - w * 0.485, y - h * 1.58, w * 0.97, 9 * k + 3, dim ? "#20263f" : q.color, 4);
         g.font = "900 40px system-ui";
         const size = Math.min(46 * Math.max(0.62, k), (w * 0.82 * 40) / Math.max(1, g.measureText(q.s).width));
-        text(g, q.s, x, y - h * 1.02, size, dim ? "#8f9cc8" : "#4a2430", dim ? "#1a2038" : "#ffffff");
+        text(g, q.s, x, y - h * 1.02, size, dim ? "#dbe2ff" : "#4a2430", dim ? "#1a2038" : "#ffffff");
         return;
       }
       for (const j of [-1, 1]) {
@@ -219,10 +222,9 @@ export const frases: GameDef = mission({
       slab(g, x - w * 0.42, y - 14 * k - h, w * 0.84, h - 17 * k, dim ? "#39436a" : "#fff3d4", 7 * k);
       g.font = "900 40px system-ui";
       const size = Math.min(44 * Math.max(0.62, k), (w * 0.76 * 40) / Math.max(1, g.measureText(q.s).width));
-      text(g, q.s, x, y - 21 * k - h / 2, size, dim ? "#8f9cc8" : "#4a2430", dim ? "#1a2038" : "#ffffff");
+      text(g, q.s, x, y - 21 * k - h / 2, size, dim ? "#dbe2ff" : "#4a2430", dim ? "#1a2038" : "#ffffff");
     }
     function engine(g: G, x: number, y: number) {
-      if (art(g, "loco", x - 4, y + 6 + Math.sin(t * 22) * 1.2, 158, { at: 1 })) return;
       for (const [j, r] of [
         [-52, 15],
         [-20, 15],
@@ -263,6 +265,7 @@ export const frases: GameDef = mission({
         shake = Math.max(0, shake - dt);
         red = Math.max(0, red - dt);
         enter = Math.max(0, enter - dt * 1.6);
+        dist += dt * 170 * speed;
         bits.update(dt);
         shown += (danger - shown) * Math.min(1, dt * 5);
         const target = wait > 0 && success ? 5 : wait > 0 ? 0.2 : 1 + filled * 0.35;
@@ -327,8 +330,10 @@ export const frases: GameDef = mission({
         const front = 748 - shown * Math.max(40, 748 - tail() - 26),
           gapAt = -260 + went * 1300,
           last = round >= c.goal && went > 0;
-        for (let i = 0; i < 25; i++) {
-          const x = i * 32 + ((t * 170 * speed) % 32) - 40,
+        // One trestle stands under every `per` planks; upright they are wider apart, so that one storey reaches the ground.
+        const q0 = squeeze(g), per = q0 < 1 ? 5 : 4, span = per * 32, tall = q0 < 1 ? span * q0 * 0.99 + 6 : 150;
+        for (let i = 0; i < 25 + 2 * per; i++) {
+          const x = (i - per) * 32 + (dist % span) - 40,
             broken = !(wait > 0 && success) && x > front,
             hole = went > 0 && Math.abs(x - gapAt) < (last ? 190 : 120),
             drop = broken ? (x - front) * 1.4 + 8 : 0;
@@ -336,7 +341,7 @@ export const frases: GameDef = mission({
           g.save();
           g.translate(x, rail + drop);
           if (broken) g.rotate(drop * 0.02);
-          if (hasArt("trestle")) { if (i % 4 === 0) { g.save(); g.beginPath(); g.rect(-70, -8, 140, 170); g.clip(); fill(g, "trestle", -66, -12, 132, 150); g.restore(); } line(g, -17, 0, 17, 0, "#c9c4b0", 6); g.restore(); continue; }
+          if (hasArt("trestle")) { if (i % per === 0) { g.save(); g.beginPath(); g.rect(-span / 2 - 6, -8, span + 12, 170); g.clip(); fill(g, "trestle", -span / 2 - 2, -12, span + 4, tall); g.restore(); } line(g, -17, 0, 17, 0, "#c9c4b0", 6); g.restore(); continue; }
           slab(g, -13, 4, 26, 11, "#7a4b2e", 3);
           line(g, -17, 0, 17, 0, "#c9c4b0", 6);
           if (!broken && i % 4 === 0) line(g, 0, 16, 0, 130, "#5a3622", 11);
@@ -349,8 +354,9 @@ export const frases: GameDef = mission({
           off = enter * 420 - (went > 0.82 ? (went - 0.82) * 4200 : 0);
         g.save();
         g.translate(off, -leap);
-        for (const p of puffs) oval(g, 62 + p.age * (60 + speed * 34), rail - 140 - p.age * 74, 12 + p.age * 24, 12 + p.age * 24, "#ffffff" + (p.age < 0.5 ? "bb" : "55"));
-        engine(g, 110, rail);
+        const big0 = Math.min(158, 172 * q0), locoX = 180 - big0 / (2 * q0), puffX = locoX - (big0 / q0) * 0.24; // it ends where the first wagon begins
+        for (const p of puffs) oval(g, puffX + p.age * (60 + speed * 34), rail - big0 * 0.86 - p.age * 74, 12 + p.age * 24, 12 + p.age * 24, "#ffffff" + (p.age < 0.5 ? "bb" : "55"));
+        if (!art(g, "loco", locoX, rail + 6 + Math.sin(t * 22) * 1.2, big0, { at: 1 })) engine(g, 110, rail);
         for (let i = 0; i < words.length; i++) {
           const x = slot(i),
             q = train[i];
@@ -392,7 +398,7 @@ export const frases: GameDef = mission({
         // Tunnels hide part of the yard from level 5.
         if (zone === 2 || zone === 3)
           for (let r = 0; r < rows; r++) {
-            const x = r % 2 ? 210 : 510,
+            const x = r % 2 ? stage.l - 22 : stage.r + 22, // the wagons come out of them at the edges; never over a word that stands still
               y = rowY(r);
             if (art(g, "tunnel", x, y + 8, 158, { at: 1 })) continue;
             slab(g, x - 74, y - 122, 148, 126, look.near, 40);
@@ -412,9 +418,11 @@ export const frases: GameDef = mission({
           g.restore();
         }
         if (ph.emoji) {
-          slab(g, 588, 160, 112, 112, "#6b452b", 16);
-          slab(g, 594, 166, 100, 100, "#fff6dc", 12);
-          emoji(g, pictureOf(ph.es, ph.emoji), 644, 217, 78);
+          const y = stage.wide ? stage.free + 64 : 160; // sideways under the word bar, which has two lines here
+          const q = Math.max(1, squeeze(g)), w = 112 / q; // a square sign on every glass
+          slab(g, 644 - w / 2, y, w, 112, "#6b452b", 16 / q);
+          slab(g, 644 - w / 2 + 6 / q, y + 6, w - 12 / q, 100, "#fff6dc", 12 / q);
+          emoji(g, ph.emoji, 644, y + 57, stage.wide ? 80 : 78);
         }
         bits.draw(g);
         if (!round && !keyed && !wait && level < 3) {

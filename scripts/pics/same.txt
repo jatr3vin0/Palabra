@@ -58,3 +58,4 @@ pequeña|pequeño
 prometer|la promesa
 allí|ahí
 muerte|la muerte
+aterrizar|aterrizaje

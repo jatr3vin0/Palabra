@@ -5,7 +5,7 @@
 import { drawBg } from "./art";
 import { count, paintHero, POSES, running, type HeroPose } from "./hero";
 import { heroStageOf } from "./herostage";
-import { drawPic, isOwn, isPic } from "./pictos";
+import { drawPic, isOwn, isPic, picWanted } from "./pictos";
 import type { Word } from "./words";
 
 export const FONT = '"Baloo 2","Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif';
@@ -116,8 +116,23 @@ export function card(g: CanvasRenderingContext2D, x: number, y: number, w: numbe
   g.restore();
 }
 
+// WORD BOARDS AND THEIR RINGS. A ring that marks a choice is a circle around a picture; around a written word it follows the word's board, or it would run across the letters. The boards of this picture and of the last one, on the glass:
+type Board = { x: number; y: number; w: number; h: number };
+let boards: Board[] = [], older: Board[] = [];
+export const newFrame = (): void => { older = boards; boards = []; };
+function boardAt(g: CanvasRenderingContext2D, x: number, y: number): Board | undefined { const m = g.getTransform(), X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f, near = (b: Board) => Math.abs(b.x - X) < b.h && Math.abs(b.y - Y) < b.h * 0.6; return boards.find(near) ?? older.find(near); }
+function noteBoard(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void { const m = g.getTransform(); boards.push({ x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: (w / 2) * Math.hypot(m.a, m.b), h: (h / 2) * Math.hypot(m.c, m.d) }); }
+/** Strokes the ring (x, y, r) around the word board that lies there, in the colour and width already set; `frac` = how much of it. False: no word there, or the ring is wide enough: draw the circle. */
+export function ringBoard(g: CanvasRenderingContext2D, x: number, y: number, r: number, frac = 1): boolean {
+  const b = r < 115 ? boardAt(g, x, y) : undefined; if (!b) return false;
+  const m = g.getTransform(), kx = Math.hypot(m.a, m.b), ky = Math.hypot(m.c, m.d); if (r * Math.min(kx, ky) > b.w + 3 * ky) return false;
+  if (Math.abs(m.b) > 0.02 * kx) return true; // a turning ring: not around a word
+  const w = b.w / ky + 7, h = b.h / ky + 7, k = Math.min(h, 24), round = 4 * (w + h) - 8 * k + 2 * Math.PI * k;
+  g.save(); g.translate(x, y); g.scale(ky / kx, 1); if (frac < 1) g.setLineDash([Math.max(0, frac) * round, round]); rr(g, -w, -h, w * 2, h * 2, k); g.stroke(); g.restore(); return true;
+}
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */
 export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string; box?: number; bare?: boolean } = {}): void {
+  if (mode === "w2p" && !picWanted(w.emoji)) mode = "p2w"; // its picture is still on the way: the written word, never an empty ball
   g.save();
   // A tall phone stretches the board: draw answer cards in their natural proportions.
   const m = g.getTransform(), q = Math.hypot(m.a, m.b) / Math.max(1e-4, Math.hypot(m.c, m.d));
@@ -168,6 +183,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
       }
       // Dark letters always lie on their own light board: the same in every game, on every ground.
       const tall = lines.length * font * 1.08 + font * 0.5, broad = Math.min(width * 1.08, Math.max(...lines.map((l) => g.measureText(l).width)) + font * 0.9);
+      if (!o.bare) noteBoard(g, x, y, broad, tall);
       if (!o.bare) card(g, x - broad / 2, y - tall / 2, broad, tall, { fill: "#fffaf0", fill2: "#ffeccb", r: Math.min(tall / 2, font * 0.5), glow: o.hl ? "#ffd93d" : undefined });
       g.textAlign = "center";
       g.textBaseline = "middle";
@@ -181,6 +197,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     const most = size * 2.3 * L, fs = tw > most ? size * 0.4 * (most / tw) : size * 0.4;
     g.font = `800 ${fs}px ${FONT}`;
     const ww = Math.min(most, Math.max(size * 0.9, g.measureText(label).width + size * 0.45));
+    noteBoard(g, x, y, ww, size * 0.68);
     card(g, x - ww / 2, y - size * 0.34, ww, size * 0.68, { fill: "#ffffff", fill2: o.tint ?? (mode === "w2e" ? "#ffeccf" : "#e6efff"), r: size * 0.3, glow: o.hl ? "#ffd93d" : undefined });
     txt(g, label, x, y + 1, { size: fs, color: "#1f2a44" });
   }

@@ -1,4 +1,4 @@
-import { backdrop, person, pilgrimLook, rr } from "../draw";
+import { backdrop, person, pilgrimLook, ringBoard, rr } from "../draw";
 import { count, flying, type HeroPose } from "../hero";
 import { S } from "../store";
 import { stage } from "../stage";
@@ -68,6 +68,7 @@ export function line(g: G, x: number, y: number, X: number, Y: number, color: st
 export function ring(g: G, x: number, y: number, r: number, c: string, frac = 1) {
   g.strokeStyle = c;
   g.lineWidth = 6;
+  if (ringBoard(g, x, y, r, frac)) return;
   g.beginPath();
   g.arc(x, y, r, -tau / 4, tau * (frac - 0.25));
   g.stroke();
