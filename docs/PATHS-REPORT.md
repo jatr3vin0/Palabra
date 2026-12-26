@@ -7,7 +7,7 @@
 | 05 La Puerta Estrecha | ✓ | review | — | — | 12d6283b | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
 | 06 La Casa del Intérprete | ✓ | review | — | — | 282ab1fa | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
 | 07 La Sala del Polvo | ✓ | review | — | — | 0e170305 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
-| 08 El Cuarto de Pasión y Paciencia | ✓ | — | — | — | dc9c07a6 | — | — | 21/24 |
+| 08 El Cuarto de Pasión y Paciencia | ✓ | review | — | — | 755802d3 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
 | 09 El Fuego tras el Muro | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
 | 10 El Baño del Jardín | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
 | 11 El Cuarto del Hombre del Rastrillo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
@@ -196,11 +196,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The little car from the shelf comes back big enough to drive. Look for the two children by their chairs.
 - Replay — Find the shard under the blue chair, balance the tray, then beat the shutters to the high ledge.
 - Before — The bright playroom feels inviting, but the blue side looks brown. The first picture takes half a minute to hang. Two crashes cover speech. 321 seconds and 28 timing failures.
+- After — The jump to the picture starts the run through the red door. One jump hangs it. A short tap now clears the shelf. The car carries the pilgrim between Passion’s coins and Patience’s presents.
+- Checks — Six matched wins, 18 guessing losses, six wild runs, 92 tests. One short tap hung the picture on both browsers and orientations. Both films show 24 decisions, 32 gates and at least 859 ms after speech.
+- 1–3 — Clear goals even on the written pairs. No guessing wins. Wrong turns show the right answer and continue in place.
+- 4–6 — Three hearings or more for each word. Speech 42% over 226–227 s. Waiting and earning match the two children. Retention needs real players.
+- 7–9 — The toy car grows. The red coins run out while gifts pile up on the blue side. The children are small sideways.
+- 10–12 — Hero clear and whole. Brief lines. I would replay for the shutters and the presents.
+- Open — Verify the tray timing with a beginner who stops to look.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Quick taps missed a shelf | Side roads | A tap peaked at 1.78 units on a two-unit jump. Start on touch and retain more lift on early release. | paired, road-landing |
 | Gusts spoiled the run-up | 7 | Shield the barrel push and dragon chase from sudden wind braking. A running jump now lights the candle. | paired and paired-replay, 25 wind phases |
 | Heart lost just past the plane | 6 | The recording held Action through a crate. Moving it earlier blocked the return trip. Removed it and let either direction choice start the crossing automatically. | paired, road-landing |
 | Second bell call started on landing | 6 and shared coach | Cue consecutive rebounds with the button. Discard an instruction still waiting when the action has passed. | road-ear checks task and step at playback |
