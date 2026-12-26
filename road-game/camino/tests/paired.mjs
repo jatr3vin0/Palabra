@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict'
+import {entries} from '../courses.ts'
+import {run,length} from '../route.ts'
+import {platform} from '../side.ts'
+
+let presses=0,boosts=0,sides=0
+for(const source of entries){
+ const course=structuredClone(source)
+ if(!course.words){
+  const room=course.sections[0]
+  room.pits=[[8,12]]
+  room.words[0][3]=[[2,0,"bread","take"],[18,0,"bread","serve"]]
+ }
+ const events=[]
+ let game=(course.words?run:platform)(course,1,(...event)=>events.push(event))
+ let {s}=game
+ s.engaged=s.paired=true
+ if(!course.words){
+  // A lost footing must not erase earlier steps or charge for vocabulary.
+  s.garden=false // dry pit fixture, including the normally flooded riverbed
+  s.x=10;s.phase=1;s.carry='bread';s.ground=false;s.y=-3
+  const hearts=s.lives
+  game.step(1/120,0)
+  assert.equal(s.phase,1,course.name)
+  assert.equal(s.carry,'bread',course.name)
+  assert.equal(s.lives,hearts-1,course.name)
+  assert.equal(s.y,s.safe[1],course.name)
+  sides++
+ }else{
+  for(const [n,[es,,,beats]] of course.words.entries()){
+   const goals=beats.filter(p=>p.move!=='miss')
+   const dash=goals.findIndex(p=>p.move==='dash')
+   const press=goals.findIndex(b=>b.move==='press'&&beats.some(p=>p.move==='miss'&&p.z===b.z))
+   if(press<0&&dash<1)continue
+   const setup=(i)=>{
+    game=run(course,1,(...event)=>events.push(event));s=game.s;s.paired=s.engaged=true;s.halo=1
+    s.n=n;s.phase=i;s.x=goals[i].x;s.z=n*length+goals[i].z-.20
+    s.vx=s.brake=s.sprint=s.y=s.v=s.hunt=s.delay=0;s.carry='';s.done=false
+    events.length=0
+    const target=goals[i].x
+    for(let tick=0;tick<180&&s.phase===i;tick++)game.step(1/120,Math.max(-1,Math.min(1,(target-s.x)*2)),false)
+   }
+   if(press>=0){
+    setup(press)
+    assert.equal(events.filter(([kind])=>kind==='autoPress').length,1,es)
+    assert.equal(s.phase,press+1,es)
+    presses++
+   }
+   if(dash>0){
+    setup(dash)
+    assert.equal(s.phase,dash+1,es)
+    boosts++
+   }
+   assert(!events.some(([kind,value])=>kind==='report'&&value[1]===false),es)
+  }
+ }
+}
+assert(presses===151&&boosts===7&&sides>20)
+console.log('Paired choices:',presses,'hands-free actions,',boosts,'delayed boosts,',sides,'fall recoveries')

@@ -743,7 +743,7 @@ const game40Calls=[["Resuelve el dilema. Toma la hoja sellada", "Envíala con la
  ["Recoge el mensaje", "Pon el sello", "Entrega al rey", "Cruza la puerta a pie", "Aterriza en el amanecer"]]
 export function pathCall(g:any,side:boolean,id:number){
  const b=g.goal(),s=g.s
- if(!s.trace&&b&&g.task()[3].some((p:any)=>side?(!s.phase&&['other','wrong'].includes(p[3])||p[3]==='falseBlock'&&b[3]==='bump'):p.move==='miss'&&p.z===b.z)){
+ if(!s.paired&&!s.trace&&b&&g.task()[3].some((p:any)=>side?(!s.phase&&['other','wrong'].includes(p[3])||p[3]==='falseBlock'&&b[3]==='bump'):p.move==='miss'&&p.z===b.z)){
   const move=side?b[3]:b.move
   if(id===2&&['wait','push','catch'].includes(move))return g.task()[0]+' · '+(move==='wait'?'Espera':move==='push'?'Acción y empuja':'Salta encima')
   if(s.cart&&side&&s.rails?.some((x:number)=>x>s.x&&x-s.x<3.6))return '¡Salta la barrera!'

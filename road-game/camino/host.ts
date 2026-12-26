@@ -1,3 +1,5 @@
+import {spendProtection,wrongAnswer} from './armor.ts'
+import type {PortalOption} from './portal.ts'
 import {pathCall} from './feedback.ts'
 import {actionClip,clipFor,voiceBank} from './speech.ts'
 import {fieldMode,fieldCourse,fieldLesson} from './field.ts'
@@ -37,7 +39,7 @@ export interface RoadConfig {
   /** The app's painter: the land, the ground and every thing as paintings (art.ts, Painter). Without it the road draws itself. */
   art?: Painter;
   words?: Array<{ es: string; en: string; emoji: string }>;
-  host: PracticeHost & { speak(es: string, how?: Say, done?: () => void): void; sfx(name: SfxName): void; /** everything that is seen and should be heard: the page plays its own recordings (steps, tools, what broke) instead of the few general sounds */ heard?(kind: string, info?: { grip?: string; data?: unknown; side?: boolean }): void;
+  host: PracticeHost & { pair?(es:string,other:string,met:string[]):PortalOption[]; speak(es: string, how?: Say, done?: () => void): void; sfx(name: SfxName): void; /** everything that is seen and should be heard: the page plays its own recordings (steps, tools, what broke) instead of the few general sounds */ heard?(kind: string, info?: { grip?: string; data?: unknown; side?: boolean }): void;
     /** Is there a recording of this exact line? Full-frame paths only write what can be heard. */
     voiced?(es: string): boolean;
     /** the page shows the instructions itself, piece by piece with pictures: the chapter cards leave their sentence to it */ strip?: boolean };
@@ -53,7 +55,7 @@ export interface RoadGame {
   start(): void; pause(): void; resume(): void; destroy(): void;
   setScale(cssPixelsPerLogical: number): void;
   input: { setLeft(v: boolean): void; setRight(v: boolean): void; setJump(v: boolean): void; setDown(v: boolean): void };
-  state(): { /** where the hero stands (feet, screen points) and how big a drawing unit is */ heroX: number; heroY: number; heroK: number; /** how tall he is on the screen */ heroH: number; shield: number; revive: number; lives: number; maxLives: number; progress: number; coins: number; shards: number; task: number; tasks: number; portals: number[]; portal: boolean; waiting: boolean; cards: boolean; row: boolean;
+  state(): { /** where the hero stands (feet, screen points) and how big a drawing unit is */ heroX: number; heroY: number; heroK: number; /** how tall he is on the screen */ heroH: number; shield: number; revive: number; lives: number; maxLives: number; progress: number; coins: number; shards: number; task: number; tasks: number; portals: number[]; picking:boolean; portal: boolean; waiting: boolean; cards: boolean; row: boolean;
     /** What the page shows around the scene (full frame). */
     word: string; known: boolean; /** a word met for the first time: its picture leaps out while it is said */ fresh: boolean; line: string; press: string; grip: string; busy: boolean; scene: string; steer: boolean; secret: boolean; inside: boolean; hints: number };
   /** The page's own buttons for the bonus room, a hint and "say it again". */
@@ -96,7 +98,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const bank=voiceBank(entries)
  const heardLine=(line:string)=>!!host.voiced?.(line)
  const say=(line:string,how:Say='word',done?:()=>void)=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
- if(fieldMode(course.id))s.engaged=true
+ const pairs=!!view&&!!host.pair
+ s.paired=pairs
+ if(pairs||fieldMode(course.id))s.engaged=true
  let cards:ReturnType<typeof recognition>|undefined
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
  const stops=new Set(host.gate||host.gates?portalStops(course,journeyGuide[course.id]):[])
@@ -120,12 +124,12 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d')!.drawImage(canvas,0,0)}catch{shot=null}
   const first=!!host.firstGate?.()
   for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;reply(right)}}
-  gateway=portal(s,gates,{id:course.id,first,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:es=>host.speak(es),sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
+  gateway=portal(s,gates,{id:course.id,first,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>host.speak(es,'word',done),sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
    arriving=true;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
    if(view&&side&&heardLine(game.zone().name)){sceneName=game.zone().name;sceneTime=2.6;say(sceneName,'call')}
-   say(game.task()[0])
+   if(!pairs)say(game.task()[0])
   })
   return true
  }
@@ -134,17 +138,128 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const chosen=new Set<number>(tasks.flatMap((t:any,i:number)=>t[3].some((p:any)=>Array.isArray(p)?p[3]==='wrong':p.move==='miss')?[i]:[]))
  // THE LESSON, without stopping (full frame): when a new word comes up it is said, its picture leaps into the words panel and the world slows down for a breath.
  // It is asked later in the action itself: in the choice the level makes with it, and at the next portal.
+ // Road and task numbers are zero-based. These props already represent
+ // their word. Keep the picture through collection instead of turning it
+ // into a different object. Unlisted tasks use the word-to-prop reveal.
+ const literal:Record<number,number[]>={
+  0:[0,1,4,5,6,9,10,11,13,15,16,17,18,20,23,24],
+  1:[0,2,3,5,9,13,14,15,16,17,18,24],
+  2:[1,2,3,4,5,10,11,12,14,15,17,21],
+  3:[2,7,8,10,18],4:[0,1,3,6,7,8,9,11,13,14,15,16,17,18,22],
+  5:[0,2,3,4,8,9,11,13,14,15,16,23],6:[4,5,9,12,14,15],7:[4,8,15,17],
+  8:[2,8,9,12,17],9:[3,5,6,15,20],10:[1,3,7,11,12,17],
+  11:[1,2,3,4,5,6,7,9,10,11,14,15,19,20],12:[21],13:[17],
+  17:[1,6,11],19:[1,6,11],20:[5],21:[4],22:[2],24:[6],25:[2,5,15],
+  26:[10],27:[2,4,13],29:[3],37:[23],38:[6],
+ }
  const lesson={n:-1,es:'',at:-99,fresh:false},shownHere=new Set<string>()
+ // An answer belongs to the word, never to a jump or a button. The two signs
+ // share one clock and one layout, independent of the position of the prop.
+ type Sign=PortalOption & {turn?(c:CanvasRenderingContext2D,art:string,size:number):boolean}
+ let fork:null|{options:Sign[],art:string,age:number,reading:number,readyAt:number,repeat:number,pending:number,answer:number,ok:boolean,hint:boolean}=null
+ function speakFork(){
+  const f=fork
+  if(!f||f.answer>=0)return
+  const seq=++f.reading
+  f.readyAt=f.repeat=Infinity
+  say(lesson.es,'word',()=>{if(seq===f.reading){f.readyAt=f.age+.81;f.repeat=f.age+3}})
+ }
+ function choose(i:number){
+  const f=fork
+  if(!running||!f||f.answer>=0||!f.options[i]||f.age<.25)return
+  // A child's early tap counts once both signs are visible. The last
+  // direction wins until the voice has finished and the quiet beat passes.
+  if(f.age<f.readyAt){f.pending=i;return}
+  f.answer=f.age;f.ok=f.options[i].right
+  const id=ids.get(lesson.es)
+  if(id!==undefined)host.report(id,f.ok,f.hint)
+  helped.delete(lesson.es)
+  if(!f.ok){
+   if(spendProtection(s,'mistake'))notify('guarded')
+   else if(wrongAnswer(s,notify,lesson.es))return
+   say(lesson.es)
+  }else host.sfx('flip')
+ }
+ function placeSigns(w:number,h:number){
+  const wide=w>h,size=Math.min(106,w*.265,h*.29)
+  let span=wide?Math.min(w*.23,170):w*.232
+  let y=h*.456
+  // Leave a gap for the hero (including his sword) on the short axis.
+  const gap=Math.abs(heroBox.x-w/2),radius=size*.56+heroBox.h*.38
+  if(heroBox.y-heroBox.h<y+size*.62&&heroBox.y>y-size*.62&&Math.abs(gap-span)<radius){
+   if(wide)span=gap-radius>size*.66?gap-radius:Math.min(w*.38,gap+radius)
+   else y=Math.max(150+size*.57,heroBox.y-heroBox.h-size*.65)
+  }
+  return {size,span,y}
+ }
+ function paintSigns(c:CanvasRenderingContext2D,w:number,h:number){
+  const f=fork
+  if(!f||!f.age)return
+  const {size,span,y}=placeSigns(w,h)
+  const elapsed=f.answer<0?0:f.age-f.answer,turn=clamp((elapsed-(f.ok?0:.65))/.48,0,1)
+  const appear=clamp(f.age*4,0,1)
+  f.options.forEach((o,i)=>{
+   const right=o.right,lit=right&&(f.hint||f.answer>=0),drop=right?0:clamp(elapsed*2.8,0,1)
+   const flip=right?turn:0
+   c.save()
+   c.globalAlpha=appear*(1-drop)*(1-clamp((flip-.78)/.22,0,1))
+   c.translate(w/2+(i?span:-span),y+size*(drop*drop+.4*(1-appear))+Math.sin(f.age*3)*3)
+   c.rotate(Math.sin(f.age*3)*.035+drop*.6)
+   c.scale(f.art?Math.abs(Math.cos(flip*Math.PI)):1,1)
+   const r=size*.51
+   c.shadowColor=lit?'#ffde53':'#120e24aa';c.shadowBlur=lit?25:12;c.shadowOffsetY=lit?0:6
+   c.beginPath();c.roundRect(-r,-r,r*2,r*2,size*.19)
+   const edge=c.createLinearGradient(0,-r,0,r)
+   edge.addColorStop(0,'#fffbe1');edge.addColorStop(.5,'#e6ad57');edge.addColorStop(1,'#93502e')
+   c.fillStyle=lit?'#ffec72':edge;c.fill()
+   c.shadowColor='transparent';c.lineWidth=lit?5:2;c.strokeStyle=lit?'#fffbd2':'#582f26';c.stroke()
+   if(!f.art||flip<.5||!o.turn?.(c,f.art,size*.83))o.paint(c,0,0,size*.92)
+   c.restore()
+  })
+ }
+ function waitForChoice(dt:number){
+  const f=fork!
+  if(!f.age){
+   if(f.options.some(o=>o.failed?.())){
+    // A sheet failed all retries. Never ask for a blind guess or lock the road.
+    fork=null;s.picking=false;clear();say(lesson.es);return
+   }
+   if(!f.options.every(o=>o.ready?.()!==false))return
+   speakFork()
+  }
+  f.age+=dt
+  if(f.answer<0){
+   if(f.pending>=0&&f.age>=f.readyAt)choose(f.pending)
+   else if(f.age>=f.repeat)speakFork()
+   return
+  }
+  if(f.age-f.answer<(f.ok?.48:1.13))return
+  fork=null;s.picking=false;clear();s.trace=0;lesson.at=seconds-LESSON
+  arriving=false;warm=0;shelter(.9)
+  if(!side&&game.goal())target=game.goal().x
+ }
  function teach(){
-  if(s.done||lesson.n===s.n)return
+  if(s.done||extra||gateway||stops.has(s.n)||lesson.n===s.n)return
   const es=game.task()[0]
   lesson.fresh=es!==lesson.es&&!shownHere.has(es)&&!host.knows?.(es)
-  shownHere.add(es);lesson.n=s.n;lesson.es=es;lesson.at=seconds
-  say(es)
+  lesson.n=s.n;lesson.es=es;lesson.at=seconds
+  if(pairs){
+   lastCue=cue('')
+   const points=game.task()[3],wrong=points.find((p:any)=>side?p[3]==='wrong':p.move==='miss')
+   const options=host.pair!(es,side?wrong?.[2]||'':wrong?.art||'',[...shownHere])
+   if(options.length===2){
+    clear()
+    s.picking=true
+    const prop=side?game.goal()[2]:points.find((p:any)=>p.move!=='miss'&&p.z===wrong?.z)?.art??game.goal()?.art
+    fork={options,art:literal[course.id]?.includes(s.n)?'':prop,age:0,reading:0,readyAt:Infinity,repeat:Infinity,pending:-1,answer:-1,ok:false,hint:false}
+   }
+  }
+  shownHere.add(es)
+  if(!fork)say(es)
  }
  const chooses=()=>chosen.has(s.n)
  const LESSON=2.4,breath=()=>{const age=seconds-lesson.at;return lesson.fresh&&!extra&&age<LESSON?1-.45*Math.sin(Math.PI*clamp(age/LESSON,0,1)):1}
- const study=view?{open:false,hide(){},blocking(){teach();return false}}:fieldMode(course.id)?{open:false,hide(){},blocking(){
+ const study=view?{open:false,hide(){},blocking(){teach();return !!fork}}:fieldMode(course.id)?{open:false,hide(){},blocking(){
   if(!seenStage&&game.task()[0]===journeyGuide[course.id][0])return false
   return fieldLesson(game,say)
  }}:studyScreen(cards=recognition(game,studyDeck(course,HOST_GLOSS),notify,Math.random,es=>!!host.knows?.(es)),say,()=>{clear();acc=0},()=>{if(!s.done){say(game.task()[0]);say(actionClip(game.task()))}},host.leave&&(()=>host.leave!()))
@@ -153,10 +268,11 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  function stars(){return s.shards===3&&s.deaths<=1?3:s.pickedCoins>=.7*game.total?2:1}
  function notify(kind:string,data?:any){
   if(dead)return;
+  if(kind==='autoPress')gesturing(lastCue.grip||'✋',toward())
   if(kind==='hinted')helped.add(data)
   // a greeting made without the Action button (a jump beside a friend) is still a greeting: he waves when it comes out right
   if(kind==='effect'&&(data==='wave'||data==='shake')||kind==='report'&&data[1]===true&&!data[2]&&lastCue.grip==='👋'){if(gesture.grip!=='👋'&&gesture.grip!=='🤝')gesturing(data==='shake'?'🤝':'👋',toward())}
-  if(kind==='missedPast'&&ids.has(data))host.report(ids.get(data)!,false)
+  if(!pairs&&kind==='missedPast'&&ids.has(data))host.report(ids.get(data)!,false)
   if(kind==='report'){
    const [n,value,skill]=data,es=tasks[n][0];
    if(!ids.size)for(const word of host.nextWords(tasks.length))if(!ids.has(word.es))ids.set(word.es,word.id)
@@ -164,12 +280,12 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    // A fall or a crash is not a Spanish mistake: it costs a heart, never the word.
    const id=ids.get(es)
    // Without cards a finished task proves the word only when the player had to choose by it.
-   if(id!==undefined&&!skill){host.report(id,view&&!fieldMode(course.id)&&value===true&&!chosen.has(n)?null:value,helped.has(es));if(value===true)helped.delete(es)}
+   if(id!==undefined&&!skill&&(!pairs||value===null)){host.report(id,view&&!fieldMode(course.id)&&value===true&&!chosen.has(n)?null:value,helped.has(es));if(value===true)helped.delete(es)}
   }
   if(view){
    // Full frame: the coach speaks every instruction (see coaching), so only urgent calls are left to say here.
-   if(kind==='callout'&&extra){const call=heardLine(data)?data:String(data).split(/(?<=[.!])\s+/).reverse().find(heardLine);if(call)say(call,'call')}
-   if(kind==='speak'&&!extra&&data!==game.task()[1])say(game.task()[0])
+   if(kind==='callout'&&extra){const call=heardLine(data)?data:String(data).split(/(?<=[.!])\s+/).reverse().find(heardLine);if(call&&seconds-(toldAt.get(call)??-99)>=20){toldAt.set(call,seconds);say(call,'call')}}
+   if(!pairs&&kind==='speak'&&!extra&&data!==game.task()[1])say(game.task()[0])
    effects(kind,data)
   }else
   if(course.id===2&&extra&&kind==='callout'&&['¡Fuego!','¡Huevo!','Lanza'].includes(data))say(data)
@@ -184,8 +300,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const dock=course.id===0,row=dock&&!view
  const steerLane=(x:number)=>x<120?-1:x<240?0:1
  function clear(){thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
- function pause(){running=false;study.hide();cancelAnimationFrame(frame);clear()}
- function resume(){if(!started||running||dead||s.done)return;running=true;previous=performance.now();frame=requestAnimationFrame(tick)}
+ function pause(){if(fork)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
+ function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age)speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
  function detour(){
   if(show&&!show.busy()){const inside=!!extra||s.trailStep===6;show.iris(inside||s.trailStep?null:{es:coachTalk.secret,art:['🗝️','⭐']})}
   clear();extra=extra||s.trailStep===6?null:passage(s,notify,()=>{extra=null;if(s.trailStep<6)detour();else{clear();say(game.task()[0])}});
@@ -206,9 +322,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  }
  function act(){gesturing(lastCue.grip,toward());controls().down()}
  const input={
-  setLeft(v:boolean){if(running&&!study.open)left=v},setRight(v:boolean){if(running&&!study.open)right=v},
-  setJump(v:boolean){if(!running||study.open)return;if(v&&!jumping)controls().jump();else if(!v&&jumping&&!extra&&s.jumps&&s.v>4)s.v*=.79;jumping=v},
-  setDown(v:boolean){if(!running||study.open)return;if(v&&!down)act();down=v}
+  setLeft(v:boolean){if(running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v:boolean){if(running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
+  setJump(v:boolean){if(!running||study.open||fork)return;if(v&&!jumping)controls().jump();else if(!v&&jumping&&!extra&&s.jumps&&s.v>4)s.v*=.79;jumping=v},
+  setDown(v:boolean){if(!running||study.open||fork)return;if(v&&!down)act();down=v}
  };
  const abort=new AbortController(),options={signal:abort.signal},oldStyle=canvas.style.touchAction;
  canvas.style.touchAction='none';
@@ -222,6 +338,11 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   const [x,y]=pos(e);
   if(show?.busy()){show.tap();return}
   if(gateway){gateway.pointer(...(view?gateway.view(x,y):[x,y]) as [number,number],true);return}
+  if(view&&fork){
+   const {span,size,y:cy}=placeSigns(view.w,view.h),dx=x-view.w/2
+   if(Math.abs(y-cy)<size*.68&&Math.abs(Math.abs(dx)-span)<size*.65)choose(dx>0?1:0)
+   return
+  }
   if(arrival>.45)arriving=false
   if(view){touch.begin(e.pointerId,x,y,performance.now(),s.x);return}
   if(row&&y>=890){
@@ -235,7 +356,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   touch.begin(e.pointerId,x,y,performance.now(),s.x)
  },options);
  canvas.addEventListener('pointermove',e=>{
-  if(!running)return;
+  if(!running||fork)return;
   const [x,y]=pos(e);if(gateway){if(e.buttons||e.pointerType==='touch')gateway.pointer(...(view?gateway.view(x,y):[x,y]) as [number,number],false);return}if(e.pointerId===thumb){lane=steerLane(x);return}const a=touch.move(e.pointerId,x,y,view?.w??720,!side&&!extra);
   if(a==='action'){swipes.add(e.pointerId);act()}else if(a)target=clamp(a.origin+a.dx/(view?Math.min(83,view.w*.115):83),-2.5,2.5)
  },options);
@@ -272,7 +393,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  let script:null|{main:number[][],stage:number[][]}=null
  function play(){
   for(;;){
-   if(!extra&&study.blocking())return // a word card holds the road still: a recorded step must wait for it, or the run falls out of step
+   if(!extra&&(stops.has(s.n)||study.blocking()))return // a word card holds the road still: a recorded step must wait for it, or the run falls out of step
    const rows=extra&&!('k' in extra)?script!.stage:script!.main,row=rows[0]
    if(!row){script=null;return}
    if(row[0]===0){controls().jump();rows.shift()}else if(row[0]<0){act();rows.shift()}
@@ -287,16 +408,20 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  }
  /** One instruction at a time, always spoken: when it changes, and again when the player seems stuck. */
  function coaching(dt:number){
-  if(s.done||show?.busy()||gateway||study.open)return
+  if(s.done||show?.busy()||gateway||study.open||fork)return
   const word=extra?'':game.task()[0],now=cue(extra?extra.tip||'':pathCall(game,side,course.id),word)
   if(!extra&&!near())now.press=now.press.filter(p=>p==='left'||p==='right'||p==='up'&&/Salta/.test(now.es))
+  if(pairs&&!extra&&!side){
+   const b=game.goal()
+   if(b?.move==='press'&&game.task()[3].some((p:any)=>p.move==='miss'&&p.z===b.z))now.press=now.press.filter(p=>p!=='down')
+  }
   lastCue=now
   const b=controls().s as any,label=String(b.nearLabel||'').toLowerCase()
-  if(label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
+  if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<.12)return;spoken=key;still=quiet=0
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
-   if(seconds-(toldAt.get(now.es)??-99)<5)return
+   if(seconds-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,seconds);say(now.es,'task');return}
   still=0;quiet+=dt
   if(quiet>9){quiet=0;if(word)say(word);if(now.es)say(now.es,'task')}
@@ -356,6 +481,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   const halo=(s as {halo?:number}).halo??0
   if(halo>0&&!show!.busy()&&hero.k){const px=w/canvas.width,size=74*hero.k*px,beat=1+.05*Math.sin(halo*14);context.globalAlpha=Math.min(.75,halo*1.4);context.strokeStyle='#9ff6ff';context.lineWidth=3;context.beginPath();context.ellipse(hero.x*px,hero.y*px-size*.8,size*.8*beat,size*beat,0,0,Math.PI*2);context.stroke();context.globalAlpha=1}
   if(flash<.6){flash+=1/60;portalArrival(context,flash,course.id,w,h)}
+  if(fork&&!show!.busy())paintSigns(context,w,h)
   context.restore()
  }
  function tick(ms:number){
@@ -370,6 +496,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   }
   // While a word card is open the path stands still behind it. It is still drawn for a moment, so the card never opens over an empty screen or the portal's flash.
   const hold=!extra&&study.blocking()
+  if(fork){
+   waitForChoice(clamp((ms-previous)/1000,0,.05));previous=ms;acc=0
+   paint();if(running)frame=requestAnimationFrame(tick);return
+  }
   if(hold){if(warm>=50){previous=ms;frame=requestAnimationFrame(tick);return}warm++}
   if(arriving){
    arrival+=clamp((ms-previous)/1000,0,.05)
@@ -395,10 +525,12 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(!extra&&(stops.has(s.n)&&!s.done||study.blocking())){frame=requestAnimationFrame(tick);return}
   }
   if(!running)return;
-  if(!seenStage&&game.task()[0]===journeyGuide[course.id][0]&&!s.delay&&!extra){
+  // A last button press can cross the room boundary before the next
+  // physics step. Never let an iris take the bar away from a choice.
+  if(!fork&&!seenStage&&game.task()[0]===journeyGuide[course.id][0]&&!s.delay&&!extra){
    clear();seenStage=true
    show?.iris(chapter(course.id))
-   extra=stages[course.id](s,notify,()=>{extra=null;clear();if(show&&!s.done&&!dead)show.iris({es:coachTalk.won,art:['🏆','⭐'],good:true});if(view||!fieldMode(course.id))say(game.task()[0])})
+   extra=stages[course.id](s,notify,()=>{extra=null;clear();if(show&&!s.done&&!dead)show.iris({es:coachTalk.won,art:['🏆','⭐'],good:true});if(!pairs&&(view||!fieldMode(course.id)))say(game.task()[0])})
   }
   if(view){
    sceneTime=Math.max(0,sceneTime-1/60);coaching(1/60);paint()
@@ -432,16 +564,18 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(arriving){context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);portalArrival(context,arrival,course.id)}
   context.restore();frame=requestAnimationFrame(tick)
  }
- return {input,pause,resume,start(){if(dead||started)return;started=true;shelter(6);resume();game.reveal();if(fieldMode(course.id))study.blocking()},
+ return {input,pause,resume,start(){if(dead||started)return;started=true;shelter(6);resume();game.reveal();if(!view&&fieldMode(course.id))study.blocking()},
   destroy(){if(dead)return;pause();dead=true;abort.abort();canvas.style.touchAction=oldStyle},
   setScale(value){if(value>0)scale=value;clear()},
   frame(w,h){if(view){view.w=w;view.h=h;clear()}},
-  secret(){if(running&&!show?.busy()&&!gateway&&!study.open&&available())detour()},
-  hint(){if(running&&!extra&&!show?.busy()&&!study.open)game.hint()},
-  again(){if(!running||study.open)return;if(gateway){gateway.call();return}if(!extra)say(game.task()[0]);if(lastCue.es)say(lastCue.es,'task')},
-  steer(v){if(!running||study.open)return;if(show?.busy())return;if(gateway){if(v!==null)gateway.pointer(120+240*(v+1),700,false);return}if(v===null)thumb=-1;else{thumb=-2;lane=v;target=null}},
-  state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),heroH:TALL*hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,portal:!!gateway,waiting:arriving,cards:study.open,row,
-   word:extra?'':game.task()[0],known:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&lesson.fresh&&seconds-lesson.at<LESSON,line:lastCue.es,card:show?.act()?.es||'',cardArt:show?.act()?.art||0,press:lastCue.press.join(' '),grip:lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
+  secret(){if(running&&!fork&&!show?.busy()&&!gateway&&!study.open&&available())detour()},
+  hint(){
+   if(fork){if(running&&fork.age&&fork.answer<0&&!fork.hint&&game.hint()){fork.pending=-1;fork.hint=true;speakFork()}return}
+   if(running&&!extra&&!show?.busy()&&!study.open)game.hint()},
+  again(){if(!running||study.open)return;if(fork){if(fork.age)speakFork();return}if(gateway){gateway.call();return}if(!extra)say(game.task()[0]);if(lastCue.es)say(lastCue.es,'task')},
+  steer(v){if(!running||study.open||show?.busy())return;if(gateway){if(v!==null)gateway.pointer(120+240*(v+1),700,false);return}if(fork)return;if(v===null)thumb=-1;else{thumb=-2;lane=v;target=null}},
+  state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),heroH:TALL*hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,picking:!!fork,portal:!!gateway,waiting:arriving&&!fork,cards:study.open,row,
+   word:extra?'':game.task()[0],known:fork?lesson.fresh||fork.hint||fork.answer>=0:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&lesson.fresh&&(fork?fork.age<1.2:seconds-lesson.at<LESSON),line:fork?'':lastCue.es,card:show?.act()?.es||'',cardArt:show?.act()?.art||0,press:fork?'':lastCue.press.join(' '),grip:fork?'':lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:!fork&&available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
   solvePortal:()=>gateway?gateway.solve():null,
   debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main:number[][],stage:number[][]){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v:boolean){blind=v},emptySigns:()=>[...emptySigns],hiddenSigns:(bar?:{left:number,right:number,bottom:number}|null)=>{signLog.watch=true;if(bar!==undefined)signLog.bar=bar;return [...signLog.seen].filter(([t,n])=>n[0]>=12&&n[1]>n[0]*.4).map(([t,n])=>t+' ('+Math.round(100*n[1]/n[0])+'% of '+n[0]+' frames, at '+n[3]+','+n[2]+')')},gesture:()=>gesture,heroLong:()=>TALL*heroSpot.long*(view?view.w/canvas.width:1)})}
 }

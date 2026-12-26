@@ -19,7 +19,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  const wet=course.id===1;
  const maze=course.id===4;
  const wall=course.id===11;
- const s={sample:"",sampleUntil:0,engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
+ const s={sample:"",sampleUntil:0,picking:false,paired:false,engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
   shards:0,deaths:0,done:false,carry:'',effect:'',fx:0,slow:0,mask:0,loft:0,hop:0,awarded:0,pickedCoins:0,secret:0,workshop:false,well:false,planks:0,
   recall:false,notice:'',note:0,reported:[] as (boolean|null)[],footprints:[] as number[][]};
  limitHearts(s,send,course.id===4?2:Infinity)
@@ -85,6 +85,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   return true
  }
  function answerDecoy(){
+  if(s.paired)return
   const target=goal()
   if(!target)return
   const distance=target.z-(s.z-s.n*length)
@@ -99,6 +100,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   s.stopReason=why
  }
  function loseAnswer(){
+  if(s.paired)return false
   report(false)
   if(course.id===4)s.trace=6
   const ended=wrongAnswer(s,send,task()[0])
@@ -106,13 +108,14 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   return ended
  }
  function answerBlock(z:number,why:string){
+  if(s.paired){block(z,why);return}
   if(attempt&&loseAnswer())return
   if(!attempt&&!s.trace&&task()[3].some(b=>b.move==='miss'&&b.z===goal()?.z))why='Elige · '+task()[0]
   block(z,why)
  }
  function actionBarrier(beat:Beat,why:string){
   const z=s.n*length+beat.z
-  if(!harmfulContact(beat)){answerBlock(z,why);return}
+  if(s.paired||!harmfulContact(beat)){answerBlock(z,why);return}
   if(blockedBeat!==beat){
    blockedBeat=beat
    if(resolveHeartHit(s,send)==='ended')return
@@ -130,6 +133,15 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  }
  function fail(danger='',damaging=false){
   const why=danger||(s.pushing?'Bloque fuera de ruta':'Ruta perdida')
+  if(s.paired){
+   if((danger||damaging)&&resolveHeartHit(s,send)==='ended')return
+   send('impact',why);flash(why)
+   s.hunt=0;s.wave=0;s.hit=.6;s.slow=.7
+   if(s.pushing){s.x=0;s.vx=0}
+   const b=goal()
+   if(b)s.z=Math.min(s.z,s.n*length+b.z-1)
+   return
+  }
   const failedTrial=maze&&s.n===6&&!s.phase&&!s.practice
   if(failedTrial)s.practice=true
   if((danger||damaging||failedTrial)&&resolveHeartHit(s,send)==='ended'){report(false,true);return}
@@ -141,6 +153,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  }
  function reward(b:Beat){
   blocked=-1;blockedBeat=undefined
+  if(s.paired&&b.move==='press'&&task()[3].some(p=>p.move==='miss'&&p.z===b.z))send('autoPress')
   if(['smash','slam'].includes(b.move))send('shatter',b.move==='slam'?'¡Golpe!':'¡Roto!')
   impression(s,s.n,b.x,b.z,b.art,b.after||b.move);
   if(s.mine&&b.move==='press'&&['#2','#5'].includes(b.art)){
@@ -201,6 +214,13 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   s.stopReason="";s.clock+=dt;tickGear(s,dt);
   if(s.delay>0){s.delay=Math.max(0,s.delay-dt);if(s.delay<=0){s.recall=false;send('speak',task()[1])}return}
   for(const k of ['quiet','light','hit','slamTime','cloak','sprint','brake','buffer','grace','fx','note','slow','mask','fast','shot','trail'] as const)s[k]=Math.max(0,s[k]-dt);
+  // The boost comes from the previous step. Waiting to line up must
+  // never consume it and strand the runner at a gate he cannot re-arm.
+  if(s.paired&&s.phase){
+   const next=goal()?.move
+   if(next==='dash')s.sprint=Math.max(s.sprint,.1)
+   if(next==='shield'||next==='smash')s.mask=Math.max(s.mask,.1)
+  }
   if(course.id===0&&!maze&&!wet&&!s.well&&s.z>=131&&s.z<238&&Math.abs(s.x)<.45&&s.y<.25&&!s.workshop){
    // A central gutter catches the player and returns them to a roof.
    s.hop=.21;s.v=4.4;s.jumps=1;s.slow=.24
@@ -411,6 +431,11 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    return
   }
   if(solidContact&&(solidContact.taken||Math.abs(s.z-solidContact.z)>1.4||Math.abs(s.x-solidContact.x)>.94||s.y>.32))solidContact=undefined
+  // Reaching the prop after answering is a single action. No simulated
+  // button press (which would also brake, slam or launch a projectile).
+  const b=goal(),d=s.z-s.n*length
+  const auto=s.paired&&b?.move==='press'&&task()[3].some(p=>p.move==='miss'&&p.z===b.z)
+  if(auto&&d>=b.z-1.2&&Math.abs(s.x-b.x)<1)hold=true
   for(const p of pickups){
    const px=wet&&(p.art==='buoyShard'||p.art==='raft')?ferry(Math.floor(p.z/28),p.z%28,s.clock):p.x;
    if(!p.taken&&p.art==='roller'&&Math.abs(p.z-s.z)<.54&&Math.abs(s.x)<2&&s.y<.65&&!s.quiet&&Math.abs(s.x-Math.sin(s.clock*2.8+p.z+seed*.3)*2.5)<1.05){
@@ -461,7 +486,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    p.taken=got;if(s.well)return;
   }
   if(!s.y)s.slam=false;
-  const b=goal(),d=s.z-s.n*length;
+
   if(blockedBeat&&(blockedBeat!==b||Math.abs(blockedBeat.x-s.x)>1.2||d<blockedBeat.z-1.4))blockedBeat=undefined
   if(b&&d>=b.z-1.12&&d<=b.z+.65){
    const choice=answerDecoy()
@@ -502,12 +527,12 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    const thrown=b.move==='toss'&&s.shot&&Math.abs(s.aim-b.x)<1
    if(!thrown&&!(b.move==='eitherRail'&&Math.abs(s.x)<.68)&&Math.abs(s.x-b.x)>=range){
     const choice=task()[3].find(m=>m.move==='miss'&&m.z===b.z&&Math.abs(s.x-m.x)<.9)
-    if(choice&&choice!==wrongChoice){wrongChoice=choice;report(false)}
+    if(!s.paired&&choice&&choice!==wrongChoice){wrongChoice=choice;report(false)}
     answerBlock(s.n*length+b.z,task()[0]+' · '+(s.x<b.x?'Derecha →':'← Izquierda'));return
    }
    if(!thrown&&b.move==='toss'){answerBlock(s.n*length+b.z,s.crossing?'Lanza a las ramas · Acción':s.meadow?'Apunta y lanza · Acción':s.fair?'Apunta al aro · Acción':s.lions||s.valley?'Lanza al carro · Acción':wall?'Lanza · Salta':s.n?'Lanza a la mesa · Acción':'Dar pan · Acción');return}
    if((s.lions||s.valley||s.fog||s.fair||s.mine||s.saltRoad||s.meadow||s.ravine||s.woods||s.flowers||s.crossing)&&d>=b.z-.24){
-    const cue=b.move==='door'&&s.y>=.8?'Entra sin saltar':b.move==='press'&&!hold&&!s.brake?'Pulsa Acción':b.move==='heal'&&s.held<=.34?'Mantén Acción para curar':b.move==='jump'&&s.y<=.35?'Salta':b.move==='dip'&&s.y>=.35?'Baja al puente':''
+    const cue=b.move==='door'&&s.y>=.8?'Entra sin saltar':b.move==='press'&&!hold&&!s.brake?'Pulsa Acción':b.move==='heal'&&s.held<=.34&&(!s.paired||d>=b.z+.48)?'Mantén Acción para curar':b.move==='jump'&&s.y<=.35?'Salta':b.move==='dip'&&s.y>=.35?'Baja al puente':''
     if(cue){actionBarrier(b,cue);if(!s.done)s.z+=.59;return}
    }
    if(b.move==='surface'&&d>=b.z-.24&&(s.dive>0||s.y<=.15)){answerBlock(s.n*length+b.z,'Sal a la superficie · Salta');s.z+=.59;return}
@@ -516,7 +541,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    const gap=b.x-s.x
    if(Math.abs(gap)>=1){
     const choice=task()[3].find(m=>m.move==='miss'&&m.z===b.z&&Math.abs(s.x-m.x)<.9)
-    if(choice&&choice!==wrongChoice){wrongChoice=choice;report(false)}
+    if(!s.paired&&choice&&choice!==wrongChoice){wrongChoice=choice;report(false)}
     const reason=!s.n?(s.x>.7?'Castillo cerrado':'Busca la casa'):task()[0]
     answerBlock(s.n*length+b.z,reason+' · '+(gap<0?'← Izquierda':'Derecha →'));s.z-=.22;return
    }
@@ -533,7 +558,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   if(b&&d>=b.z-.24){
    const dx=Math.abs((b.move==='toss'?s.aim:s.x)-b.x);
    const wide=['wide','smash','shield'].includes(b.move);
-   const miss=task()[3].some(m=>m.move==='miss'&&m.z===b.z&&Math.abs(s.x-m.x)<.9);
+   const miss=!s.paired&&task()[3].some(m=>m.move==='miss'&&m.z===b.z&&Math.abs(s.x-m.x)<.9);
    if(!s.engaged&&maze&&s.n===6&&!s.phase&&s.practice&&(miss||d>=b.z+.1&&dx>1)){s.phase=2;flash('Práctica · Sin premio');return}
    const ok=b.move==='small'?s.tiny:b.move==='dash'?s.sprint>0:b.move==='slam'?!!s.slamTime&&s.y<.45:b.move==='duck'?!!s.brake||hold||s.y>.85:b.move==='heal'?s.held>.34:b.move==='dive'?s.dive>0:b.move==='surface'?s.dive===0&&s.y>.15:b.move==='toss'?s.shot>0:b.move==='jump'?s.y>.35:b.move==='press'?!!s.brake||hold:b.move==='dip'?s.y<.35:
     b.move==='door'?s.y<.8:b.move==='shield'||b.move==='smash'?!!s.mask:b.move==='deliver'?!!s.carry:true;
@@ -543,7 +568,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
      actionBarrier(b,b.move==='jump'?'Obstáculo · Salta':b.move==='duck'?'Túnel · Agáchate':'Obstáculo · Usa Acción')
      return
     }
-    if(!course.id||s.engaged&&!s.hunt&&!s.front&&!s.pushing&&['touch','door','dip','wide','press','jump','dive','duck','heal','deliver'].includes(b.move)){
+    if(s.paired||!course.id||s.engaged&&!s.hunt&&!s.front&&!s.pushing&&['touch','door','dip','wide','press','jump','dive','duck','heal','deliver'].includes(b.move)){
      if((b.move==='smash'||b.move==='shield')&&!s.mask)s.mask=2; const reason=dx>=1?(s.x<b.x?'Derecha →':'← Izquierda'):b.move==='jump'?'Salta':b.move==='press'?'Pulsa Acción':b.move==='door'?'Entra sin saltar':'Inténtalo de nuevo'
      answerBlock(s.n*length+b.z,task()[0]+' · '+(dx<1?({duck:'Agáchate',dive:'Bucea',heal:'Mantén Acción',dip:'Pisa'} as Record<string,string>)[b.move]||reason:reason));return
     }
