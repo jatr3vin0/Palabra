@@ -27,6 +27,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#cdfdff','#56daff','#172555'], // silver
   ['#befaff','#ff8a45','#22306c'], // salt
   ['#f5ffa1','#ffd064','#075765'], // river flock
+  ['#fff4c8','#ffbb51','#532249'], // shortcut flood
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -425,6 +426,28 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
       prop('sheep',dx,feet-81*(1-hop)-157*leap-92*exit*Math.abs(Math.sin(5*s.t+j)),122,108,.36+.64*hop,leap*.43,j>2)
      }
     }else prop('sheep',142,2,119,113)
+   }else if(setup.id===29){
+    const clear=Math.min(1,score*.14+exit*.52),sway=Math.sin(s.t*3)
+    land(29,0)
+    c.save();c.globalAlpha=.49*(1-clear);c.fillStyle='#160e42';c.fillRect(L,T,FW,FH);c.restore()
+    prop('castle',0,-13+exit*19,233+exit*186,211+exit*114,.54+clear)
+    painter.pool(c,L,y-29,FW,FH,103,s.travel*14,s.t,'water',29)
+    for(const side of [-1,1]){
+     const edge=side*((wide?382:229)+clear*401)
+     prop('storm',edge,-62+sway*11,wide?403:260,250,1-clear,sway*.07)
+     for(let i=0;i<5;i++){
+      const u=(i/5+s.travel*.031)%1,q=u*u
+      prop('fence',side*(215+q*661),-16+465*q,115+337*q,90+198*q,Math.min(u,1-u)*7,side*(.32+sway*.21))
+     }
+    }
+    for(let i=0;i<5;i++){
+     const lock=Math.max(0,Math.min(1,score-i)),side=i%2?-1:1
+     const jump=hit&&i===sparks-1?beat:0
+     const dx=(1-lock)*side*((wide?293:144)+i*23+21*Math.cos(i+s.t))
+     const feet=-12+17*i+5*i*i+(1-lock)*16*Math.cos(s.t*4+i)-jump*135
+     prop('boards',dx,feet,151+i*51,55+11*i,.73+.27*lock,side*(1-lock)*(.56+.3*sway))
+    }
+    prop('map',(wide?441:256)*Math.cos(s.t*1.46),-116+42*Math.sin(s.t*3),94,85,1-clear,s.t*2)
    }
   }else if(mist&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0
@@ -1205,6 +1228,10 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   if(setup.swift&&setup.id===28&&painter){
    c.save();c.translate(hx,hy+59+bob);c.rotate(.04*Math.sin(s.t*3))
    painter.prop(c,'raft',311,135,s.t);c.restore()
+  }
+  if(setup.swift&&setup.id===29&&painter){
+   c.save();c.translate(hx,hy+32+bob);c.rotate(s.lean*.16)
+   painter.prop(c,'boards',249,79,s.t);c.restore()
   }
   if(mist&&painter){
    for(const side of [-1,1]){

@@ -1,6 +1,6 @@
 import {depthPath} from '../depth-script.ts'
 export const meadow=depthPath(29,'El Prado del Atajo','El Río de Dios','Las Tentaciones del Camino',['La hierba seca','El atajo','El agua sube','Las cercas','Camino al castillo'],`
-la mentira|Tacha la mentira y entrega la carta corregida a la paloma.|Usa la tiza y no el pincel.|8:1.6:chalk:press:mail 8:-1.6:ink:miss 19:-1.6:dove:deliver
+la mentira|Tacha la mentira y entrega la carta corregida a la paloma.|Usa la tiza y no el pincel.|8:1.6:chalk:press:mail 8:-1.6:ink:miss 15:0:rail:jump 23:-1.6:dove:deliver
 el fracaso|Evita el fracaso. Deja atrás a la bestia y salta la carga del molino.|Busca la bandera antes de que te alcance.|8:-1.6:dragon:touch:pursuit 15:0:sack:jump 23:1.6:flag:touch:free
 cumplir|Para cumplir el encargo sube por la cuerda del norte y lleva la carta.|No tomes el camino del sur.|7:1.6:north:press:mail 7:-1.6:south:miss 15:0:chain:jump:wind 23:-1.6:slot:deliver
 la tierra|Planta la semilla en la tierra y rebota sobre la flor del arroyo.|Busca tierra oscura y no arena.|7:-1.5:seed:press:seed 14:0:soil:deliver 14:1.6:sand:miss 22:1.5:flower:jump:bounce

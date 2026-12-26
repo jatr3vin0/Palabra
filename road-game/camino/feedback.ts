@@ -476,7 +476,7 @@ const game29Calls=[["Ten cuidado. Ponte el casco", "Pasa bajo la rama"],
  ["Busca la razón. Espera en el libro", "Toma la hoja", "Séllala"],
  ["El propósito es enviar la carta. Tómala", "Dásela a la paloma"],
  ["Recoge la caja", "Lanza desde la marca dorada"]]
-const game30Calls=[["Corrige la mentira con tiza · Acción", "Envía la corrección a la paloma"],
+const game30Calls=[["Corrige la mentira con tiza · Acción", "Salta la cerca", "Envía la corrección a la paloma"],
  ["Evita el fracaso. Huye del dragón", "Salta el saco", "Busca la bandera"],
  ["Para cumplir el encargo elige norte · Acción", "Salta a la cadena", "Entrega en la ranura"],
  ["Semilla para la tierra · Acción", "Plántala en la tierra", "Salta a la flor"],

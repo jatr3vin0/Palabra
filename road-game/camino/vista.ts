@@ -450,6 +450,18 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(goal()?.move==='eitherRail')place(0,0,9-z%28,1,()=>draw('rail'));
   if(s.n===8&&s.tiny)place(0,0,16-z%28,1,()=>box(-295,-106,590,40,timber))
  }
+ if(s.paired&&s.meadow&&!s.n&&painter){
+  const fall=clamp((z-9)/3,0,1)
+  place(-2.42,0,14-z,1,()=>{
+   painter!.prop(c,'holeground',177,70,t)
+   if(fall<1){
+    c.save();c.globalAlpha=1-fall*fall;c.scale(1,1-fall*fall)
+    painter!.prop(c,'child',127,164,t);c.restore()
+   }
+   c.translate(42+31*Math.sin(fall*5),-75-fall*117)
+   c.rotate(.12-fall*2.5);painter!.prop(c,'map',91,86,t)
+  })
+ }
  if(s.meadow&&s.shot)place(s.aim,1+2*Math.sin((1.4-s.shot)*2),4*(1.4-s.shot),.7,()=>draw(s.carry));
  if(s.meadow&&s.hunt&&!s.huntDelay)place(0,0,-1.2,1.34,()=>draw(task()[3][0].art));
  if(s.ravine){
