@@ -412,7 +412,7 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 **Where 5b stands** (26 Dec): **every word picture in the game is our own painting: 3,012 of the 5,000 words. No old thin drawing, no phone emoji is left.** Every one was looked at on its sheet and again on a card cut from the game's own files, at its word. Look-alikes are kept apart by the machine, 0 pictures sit on two words, 0 unclear.
 Next, in this order:
 - [ ] The **1,988 words without any picture** (they are asked with their meaning), stop by stop from stop 2 (18 there, 28 in stop 3, 21 in stop 4). Many are grammar words that no picture can say (de, también, porque): those keep the meaning. First sort them: "a picture can say it" / "cannot".
-- [ ] **Money:** 17.11 dollars are spent. The owner's limit is 20 a month and all of it may be used (owner, 26 Dec: "you can spend all $20 if you need them.. just be wise with it"); both scripts stop at 19.70. What is left goes first to the second playtest (5e), then to these words. The month starts again on 1 January.
+- [ ] **Money:** 17.23 dollars are spent. The owner's limit is 20 a month and all of it may be used (owner, 26 Dec: "you can spend all $20 if you need them.. just be wise with it"); both scripts stop at 19.70. What is left goes first to the second playtest (5e), then to these words. The month starts again on 1 January.
 - [ ] Sort the credit line in the settings: it still thanks ARASAAC, whose drawings are no longer in the game.
 
 **Rules for word pictures, learned on the way** (all in `scripts/pics/`):
