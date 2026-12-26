@@ -16,7 +16,7 @@
 | columnas | ✓ | ⚠ | ✓ | | columnas: show real beam paths and bank cascade light for recovery |
 | pildoras | ✓ | ⚠ | ✓ | | pildoras: guide treatments and replenish the medicine rack |
 | carriles | ✓ | ⚠ | ✓ | | carriles: count successful gates and reward clean coin runs |
-| burbujas | ✓ | ⚠ | | | burbujas: ten different levels, break the reef supports and open the treasure |
+| burbujas | ✓ | ⚠ | ✓ | | burbujas: earn cannon repairs from successful breaks and loads |
 | adivina | ⚠ | ⚠ | | | adivina: ten different levels, brake the dials in the lantern light |
 | buscaminas | ✓ | ⚠ | | | buscaminas: ten different levels, follow the sonar to the last salvage chest |
 | calle | ✓ | ⚠ | | | calle: ten different levels, escort the frog convoy across two rivers |
@@ -1688,3 +1688,7 @@ The counter rewarded wrong turns and moved the finish goal. Now the main counter
 Separate regression on the preceding puzzle build, 700 armored blind runs. Empuja 0/100 wins, Columnas and Píldoras each 0/300 across three rail positions. These do not measure human difficulty.
 
 Reviewed both Carriles sheets, no FAST. Landscape ten.cjs took over three minutes in software Chromium. Profile the perspective river on a physical phone.
+
+### burbujas
+
+Every fifth pick wrong, L1 won but 5 and 10 stopped at 12 correct. Clear the spent prompt and pulse the star when ready to fire. Six breaks plus six loads earn a repair, twice at most. Replayed 1/5/10 in WebKit, 12/16/20 correct, 2/3/4 mistakes, 2/2/1 hearts after 50/61/78 s. Both sheets reviewed, no FAST, 28 contracts passed.
