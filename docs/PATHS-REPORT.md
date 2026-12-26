@@ -20,7 +20,7 @@
 | 18 El Paso de los Leones Encadenados | ✓ | review | — | — | cf05cae6 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
 | 19 El Palacio Hermoso | ✓ | review | — | — | ccf5db5a | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
 | 20 El Valle de la Humillación | ✓ | review | — | — | bcbfd5b3 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
-| 21 El Valle de Sombra de Muerte | ✓ | — | — | — | dc9c07a6 | — | — | 24/25 |
+| 21 El Valle de Sombra de Muerte | ✓ | review | — | — | 4f1718b3 | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
 | 22 La Cueva a la Salida del Valle | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
 | 23 La Posada de Gayo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
 | 24 La Feria de la Vanidad | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
@@ -417,11 +417,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The last light brings the whole wood out of the shadow.
 - Replay — Jump above a steaming vent for a bonus and collect the high shards.
 - Before — 354 s. The night colours work. A detour swallows the beginning and costs a heart. Three steam bumps after good answers. The last portal looks like the first.
+- After — 219–220 s. A short rest under the pine lights two lanterns. They open the mist for the player. The flood comes close but stops taking hearts while he waits.
+- Checks — 92 equipment cases, 24 policy runs, 6 wild runs, WebKit both ways, rotation and four shared runs passed. Only baseline server type errors. Touch reached jugar both ways without another press.
+- 1–3 — Match the hourglass, land at the pine. No guessing wins in 18 runs. Wrong signs drop and show the way onward.
+- 4–6 — 25 words heard at least three times, 33 gate decisions. Speech 24%, 858 ms minimum gap in both films. Resting makes paciente visible. Tomorrow still needs a child.
+- 7–9 — Twin lights split the steam and lead to five lamps above the trees. Grow tones, then the bell and a sunlit path. Lowered the arch so it stays in the sideways view.
+- 10–12 — Hero at least 67 px sideways and 88 upright, clear of the strip. Quick signs. I would go back for the steam jumps.
+- Open — The guard is small in the distance. Check against other endings in the final comparison.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Steam shakes a protected runner, flood can punish waiting repeatedly | 21, 30 | Separate vent bonus from hit state and cap the approaching wave in route.ts. | paired, minute at each flood and five jump pairs |
 | Burned after the sale | 20 | Shield reflects 15 fires. Three seals wait for the move in route.ts. | paired, road-vende, road-ear |
 | Orders still speaking after contact | shared | host.ts lights controls first and coaches on hesitation. Preserve the timed opening and set pieces. | road-ear now checks clip endings too. Allow a HUD poll after a portal. |
 | Early lift tap ignored and two cars shown | 19, 40 | Queue one call until boarding or walking away. Show the moving car at the actual floor. | paired calls all seven required lifts upstairs, touch on 19 |
