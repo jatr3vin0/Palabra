@@ -27,7 +27,7 @@
 | 25 El Tribunal de la Feria | ✓ | review | — | — | 44bcfe7d | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
 | 26 La Casa de Mnasón | ✓ | review | — | — | 96792113 | 4·3·3·6·7·5 | 9·9·8·8·8·8 | 20/25 |
 | 27 La Mina de Plata de Demas | ✓ | review | — | — | 24999a91 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
-| 28 El Pilar de Sal | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
+| 28 El Pilar de Sal | ✓ | review | — | — | 4e906b0d | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
 | 29 El Río de Dios | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
 | 30 El Prado del Atajo | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
 | 31 El Castillo de la Desesperación | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
@@ -536,11 +536,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The storm parts to show Hopeful beside a towering pillar and a clear blue trail.
 - Replay — Let the wind carry you out to the shards and try the inside line on the bends.
 - Before — 333 s. White track on white land. The flags disappeared in painted play. Long interruption mid-run. El sombrero and valiente repeated too soon.
+- After — 216–217 s. The blue trail separates the icy centre from grippy edges. Flags lean into the gusts. Five landings open a view of Hopeful and the pillar.
+- Checks — 92 scripts, 6 matching wins, 18 guessing losses, 6 wild runs, both touch runs. Replaced tiny hill flags with red pennants. Rechecked both films, details, timing, rotation and WebKit.
+- 1–3 — The wound picture leads to a single tap with the bandage. Guessing lost. The slide waits for help at the patient.
+- 4–6 — Three or more hearings. Speech 26–27%. Clothing and water fit, the wine errand less so.
+- 7–9 — Red flags show the wind and stand out in the squall. Track edges read at a glance. The salt horizon is still pale.
+- 10–12 — Hero at least 69 px and clear. Brief cues. I would replay to ride the drift.
+- Open — Check the wind with slower reactions and measure next-day recall.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| White track blended into white terrain and wind cues were missing | 28 | Blue edge shading, painted pennants and the same clock for gusts and flags | full and close films, road-landing |
 | Crossing wagons struck during recall | 27 | Slow the siding approach and brake until clear. Test waiting and jumping. | paired freight fixture, new depth tape, road-ear |
 | Quick hand tap lost between frames | all | PathGame sends the press on contact | road-landing, Chromium and WebKit |
 | Treatment stopped halfway or the patient rode above the helmet | 17, 19, 22, 23, 25, 26, 31, 33, 34, 37 | side.ts finishes one wrap while near and leaves the patient there. side-view separates both figures. | paired checks 27 pulls including 13 treatments, road-landing, close film |
