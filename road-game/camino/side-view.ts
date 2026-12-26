@@ -287,7 +287,16 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    for(let i=0;i<25;i++)for(let j=0;j<7;j++)box(X(j*5-i%2*2),Y(i*2),size*5-2,size*2-2,'#312c42a6',8);
    for(let i=0;i<26;i++){line('#a7c1b8',2,X(i),Y(0),X(i+1),Y(-1));line('#a7c1b8',2,X(i),Y(-1),X(i+1),Y(0))}
    still=false;
-   box(X(12),Y(19),10*size,3*size,Math.cos(t*2)<-.3?'#19192c':'#eda553',12);
+   if(painted&&painter){
+    const light=Math.min(1,Math.max(0,.5+(Math.cos(t*2)+.3)*1.7))
+    c.save();c.translate(X(17),Y(16))
+    c.globalAlpha*=.36+.64*light
+    painter.prop(c,'window',size*4,size*3,t)
+    c.globalAlpha*=light
+    const glow=c.createRadialGradient(0,-size,0,0,-size,5*size)
+    glow.addColorStop(0,'#ffdf90cb');glow.addColorStop(1,'#ffa95800')
+    c.fillStyle=glow;c.fillRect(-5*size,-6*size,10*size,10*size);c.restore()
+   }else box(X(12),Y(19),10*size,3*size,Math.cos(t*2)<-.3?'#19192c':'#eda553',12);
    at(X(8),Y(24),size*.014,()=>draw('signal',t));
   }else{
    sunlight(c,W*.72,H*.28,W,H,'#fff1bb');
