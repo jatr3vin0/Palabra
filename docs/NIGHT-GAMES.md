@@ -23,7 +23,7 @@
 | deletrea | ✓ | | | | deletrea: own sounds, clean field |
 | piramide | ✓ | | | | piramide: own sounds, clean field |
 | pompas | ✓ | | | | pompas: own sounds, clean field |
-| vuelo | | | | | |
+| vuelo | ✓ | | | | vuelo: own sounds, clean field |
 | bombas | | | | | |
 | defensor | | | | | |
 | justa | | | | | |
@@ -95,3 +95,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **deletrea** Rider stays on the lift as the winch returns a letter behind the clue. Softened the rack transition after a landscape cut. WebKit queued m, o, r after a and showed amo with r in transit. Chain, lock, hydraulic, gear and coin cues. Solver now selects instead of returning ignored coordinates. 28 contract cases, six clean inspections.
 - **piramide** Stabilized picture positions on landing and enlarged targets. Added break effects on misses and distinct cues for switches, tile layers, falls, shields and incoming enemies. WebKit L10 trabajó lit the left diagonal, preserved three hearts and armed two charges. 28 contract cases, six clean inspections.
 - **pompas** FAST note clusters on 5–9 came from treating every captive as another correct answer. Grouped cascade sounds and announcements, separated gusts, ground, shield and elemental effects. Fixed repeated wind reversal while retrying. WebKit L8 tarde sent the hero right and cleared two enemies. No FAST on rerun. 28 contract cases, six clean inspections.
+- **vuelo** Kept pictures clear of wings at contact. Late picture taps have time to change altitude. Removed duplicate answer sounds and crowded medal strip. Wing, wind, flock, checkpoint and beat cues. WebKit honda gained a companion and shield. Faded checkpoint return after L10 abrupt camera cut. 28 contract cases, six clean inspections.
