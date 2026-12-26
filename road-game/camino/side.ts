@@ -578,7 +578,8 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if(s.edge||stomp||hold){
      const coins=floatingCrate?2:3
      p.taken=true;coin(coins);if(stomp)s.v=8
-     send('shatter','¡Roto! +'+coins)
+     // coin() already plays the reward. Don't drown out the next instruction.
+     if(!s.paired)send('shatter','¡Roto! +'+coins)
     }
     else if((s.ground||floatingCrate&&s.water>0)&&Math.abs(s.y-p.y)<.6&&Math.abs(priorX-p.x)>=.639999&&Math.abs(s.x-p.x)<.64){
      s.x=p.x+Math.sign(priorX-p.x)*.64;s.vx=0

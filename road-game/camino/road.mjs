@@ -4436,7 +4436,8 @@ function platform(course         ,seed       ,send                              
     if(s.edge||stomp||hold){
      const coins=floatingCrate?2:3
      p.taken=true;coin(coins);if(stomp)s.v=8
-     send('shatter','¡Roto! +'+coins)
+     // coin() already plays the reward. Don't drown out the next instruction.
+     if(!s.paired)send('shatter','¡Roto! +'+coins)
     }
     else if((s.ground||floatingCrate&&s.water>0)&&Math.abs(s.y-p.y)<.6&&Math.abs(priorX-p.x)>=.639999&&Math.abs(s.x-p.x)<.64){
      s.x=p.x+Math.sign(priorX-p.x)*.64;s.vx=0
@@ -17140,7 +17141,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const heardLine=(line       )=>!!host.voiced?.(line)
  const say=(line       ,how    ='word',done          )=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,1.34][course.id]
+ const pace=[2.32,2.48,2.24][course.id]
  const light=pairs&&!!pace&&!!host.recall
  if(light)seenStage=true
  if(side)s.finishAfterFlight=light

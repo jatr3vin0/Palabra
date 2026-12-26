@@ -28,3 +28,28 @@ for(const c of entries){
 }
 assert.equal(count,976)
 console.log(entries.length,'paired courses,',count,'physical tasks completed in order')
+
+// A side-view course now ends in the air. Reaching its last prop earns
+// the flight, never the win. A second exit must not pay twice.
+const village=entries.find(c=>c.id===2)
+const file=existsSync('replays/paired/2.gz')?'replays/paired/2.gz':'replays/2.gz'
+let wins=0
+const market=platform(village,1,kind=>{if(kind==='win')wins++})
+market.s.engaged=market.s.paired=market.s.finishAfterFlight=true
+market.reveal()
+const total=village.sections.flatMap(s=>s.words).length
+for(let [n,axis,hold] of JSON.parse(gunzipSync(readFileSync(file)))){
+ if(n<0)market.down()
+ else if(!n)market.jump()
+ else while(n-->0&&market.s.awarded<total)market.step(1/120,axis,!!hold)
+ if(market.s.awarded===total)break
+}
+assert.equal(market.s.awarded,total)
+assert.equal(market.s.done,false)
+assert.equal(wins,0)
+market.finish()
+const reward=market.s.settled
+assert(reward>0)
+market.finish()
+assert.equal(market.s.settled,reward)
+assert.equal(wins,1)
