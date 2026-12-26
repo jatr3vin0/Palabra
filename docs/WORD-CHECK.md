@@ -1,15 +1,15 @@
 # Palabra word review
 
-**2,750 of 5,000 checked** · 2,347 pictures · 403 text-only cards · 1,773 available examples, including 226 pending corrections.
+**3,000 of 5,000 checked** · 2,571 pictures · 429 text-only cards · 1,914 available examples, including 235 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 439 faults on 428 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 501 faults on 488 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 56 | 379 | 4 |
+| 57 | 440 | 4 |
 
 
-Word or meaning 22 · Sentence 88 · Picture 34 · Look-alike 295 · Artwork 0
+Word or meaning 25 · Sentence 95 · Picture 40 · Look-alike 341 · Artwork 0
 
 ## Highest priority
 
@@ -2497,4 +2497,235 @@ Sheet # · first impression · teaching position
 229 · welcome · 2601<br>
 230 · eruption · 2646<br>
 231 · temptation · 2505<br>
+</details>
+
+<details>
+<summary>2751–3000 · 224 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · islands · 2908<br>
+2 · deaf · 2899<br>
+3 · retire · 2800<br>
+4 · too big · 2772<br>
+5 · carpenter · 2942<br>
+6 · cold · 2922<br>
+7 · scratch · 2987<br>
+8 · widow · 2880<br>
+9 · beet · 2995<br>
+10 · fired · 2846<br>
+11 · mail · 2948<br>
+12 · inherit · 2950<br>
+13 · cow · 2889<br>
+14 · stretch · 2886<br>
+15 · lioness · 2868<br>
+16 · quiet · 2977<br>
+17 · thinker · 2839<br>
+18 · blonde · 2753<br>
+19 · help · 2857<br>
+20 · tacos · 2842<br>
+21 · machetes · 2816<br>
+22 · lungs · 2912<br>
+23 · heat · 2769<br>
+24 · vegetarian · 2832<br>
+25 · clown · 2884<br>
+26 · bedside · 2998<br>
+27 · therapy · 2811<br>
+28 · scared · 2997<br>
+29 · dominoes · 2870<br>
+30 · wait · 2780<br>
+31 · goods · 2810<br>
+32 · vanilla · 2994<br>
+33 · sardines · 2760<br>
+34 · throw away · 2786<br>
+35 · harvest · 2782<br>
+36 · cut out · 2751<br>
+37 · pharmacy · 2929<br>
+38 · ice cream · 2873<br>
+39 · restore · 2898<br>
+40 · truck · 2768<br>
+41 · factory · 2901<br>
+42 · current · 2902<br>
+43 · pay · 2972<br>
+44 · desk · 2982<br>
+45 · tsunami · 2813<br>
+46 · dwarf · 2822<br>
+47 · reptiles · 2926<br>
+48 · breath · 2893<br>
+49 · village · 2843<br>
+50 · ashes · 2817<br>
+51 · kick · 2809<br>
+52 · shower · 2874<br>
+53 · mass · 2856<br>
+54 · funny · 2910<br>
+55 · help · 2795<br>
+56 · lilac · 2919<br>
+57 · lazy · 2825<br>
+58 · sausage · 2881<br>
+59 · wake · 2984<br>
+60 · fall · 2776<br>
+61 · lane · 2960<br>
+62 · pedal · 2906<br>
+63 · cave · 2812<br>
+64 · barbecue · 2932<br>
+65 · prize · 2958<br>
+66 · late · 2792<br>
+67 · soldiers · 2988<br>
+68 · chapel · 2821<br>
+69 · guest · 2855<br>
+70 · dance · 2885<br>
+71 · salmon · 2826<br>
+72 · fit · 2954<br>
+73 · mole · 2823<br>
+74 · interview · 2974<br>
+75 · bored · 2849<br>
+76 · carry · 2827<br>
+77 · brake · 2758<br>
+78 · tree · 2949<br>
+79 · tattoo · 2936<br>
+80 · jealous · 2944<br>
+81 · serve · 2854<br>
+82 · goalie · 2847<br>
+83 · rabbi · 2909<br>
+84 · poison · 2993<br>
+85 · truck · 2966<br>
+86 · obstacle · 2940<br>
+87 · wrestler · 2969<br>
+88 · machines · 2990<br>
+89 · oasis · 2778<br>
+90 · loyal · 2765<br>
+91 · march · 2775<br>
+92 · grow · 2859<br>
+93 · check · 2999<br>
+94 · guilty · 2830<br>
+95 · elf · 2923<br>
+96 · kick · 2989<br>
+97 · mud · 2863<br>
+98 · butterfly · 2799<br>
+99 · tostada · 2757<br>
+100 · evacuate · 2883<br>
+101 · hammer · 2877<br>
+102 · church · 2797<br>
+103 · warehouse · 2764<br>
+104 · bikini · 2798<br>
+105 · hurdles · 2964<br>
+106 · dry · 2818<br>
+107 · blessing · 2852<br>
+108 · geography · 2894<br>
+109 · pray · 2882<br>
+110 · write · 2762<br>
+111 · 80 · 3000<br>
+112 · astronaut · 2914<br>
+113 · desert · 2981<br>
+114 · bike · 2803<br>
+115 · bored · 2801<br>
+116 · base · 2897<br>
+117 · bullfighter · 2864<br>
+118 · drawer · 2952<br>
+119 · spy · 2787<br>
+120 · hi · 2975<br>
+121 · apartments · 2802<br>
+122 · splash · 2836<br>
+123 · dress up · 2781<br>
+124 · software · 2895<br>
+125 · wash feet · 2851<br>
+126 · windmill · 2876<br>
+127 · prize · 2943<br>
+128 · mortar · 2814<br>
+129 · hen · 2785<br>
+130 · thunder · 2858<br>
+131 · climb · 2860<br>
+132 · fist · 2937<br>
+133 · curtain · 2951<br>
+134 · meadow · 2871<br>
+135 · straight · 2918<br>
+136 · propose · 2838<br>
+137 · sail · 2819<br>
+138 · drool · 2850<br>
+139 · nightmare · 2985<br>
+140 · tree · 2959<br>
+141 · paragraph · 2805<br>
+142 · tornado · 2833<br>
+143 · basket · 2829<br>
+144 · diamond · 2963<br>
+145 · wet · 2774<br>
+146 · vegetables · 2980<br>
+147 · stranded · 2938<br>
+148 · sculpt · 2869<br>
+149 · miner · 2759<br>
+150 · postcard · 2771<br>
+151 · insects · 2953<br>
+152 · fable · 2976<br>
+153 · royalty · 2845<br>
+154 · wash · 2806<br>
+155 · help · 2907<br>
+156 · maracas · 2767<br>
+157 · guilty · 2861<br>
+158 · erode · 2887<br>
+159 · monk · 2865<br>
+160 · shake · 2934<br>
+161 · juggle · 2983<br>
+162 · depth · 2916<br>
+163 · pick · 2891<br>
+164 · tracks · 2790<br>
+165 · swallow · 2789<br>
+166 · referee · 2957<br>
+167 · king · 2763<br>
+168 · care · 2828<br>
+169 · traffic · 2777<br>
+170 · mime · 2755<br>
+171 · highway · 2756<br>
+172 · gel · 2824<br>
+173 · hall · 2911<br>
+174 · piñata · 2991<br>
+175 · guess · 2927<br>
+176 · thick · 2962<br>
+177 · investigate · 2996<br>
+178 · vineyard · 2973<br>
+179 · bag · 2848<br>
+180 · asthma · 2770<br>
+181 · chase · 2931<br>
+182 · proud · 2783<br>
+183 · treasure · 2804<br>
+184 · throat · 2752<br>
+185 · talk · 2779<br>
+186 · adventure · 2903<br>
+187 · tablet · 2840<br>
+188 · seller · 2773<br>
+189 · melon · 2793<br>
+190 · alphabet · 2875<br>
+191 · sealed · 2754<br>
+192 · larva · 2784<br>
+193 · stain · 2920<br>
+194 · cowboy · 2939<br>
+195 · wheel · 2956<br>
+196 · attic · 2992<br>
+197 · canoe · 2866<br>
+198 · stew · 2979<br>
+199 · factory · 2879<br>
+200 · alone · 2841<br>
+201 · noon · 2935<br>
+202 · conduct · 2978<br>
+203 · hunter · 2878<br>
+204 · effort · 2808<br>
+205 · wise · 2917<br>
+206 · pajamas · 2862<br>
+207 · dining · 2945<br>
+208 · petal · 2924<br>
+209 · wizard · 2904<br>
+210 · frozen · 2896<br>
+211 · clothes · 2761<br>
+212 · breakup · 2928<br>
+213 · pill · 2835<br>
+214 · interpreter · 2913<br>
+215 · sultan · 2933<br>
+216 · opposite · 2788<br>
+217 · strong · 2961<br>
+218 · case · 2890<br>
+219 · apply · 2971<br>
+220 · cook · 2796<br>
+221 · archaeology · 2815<br>
+222 · tilt · 2986<br>
+223 · cotton · 2947<br>
+224 · lie · 2888<br>
 </details>

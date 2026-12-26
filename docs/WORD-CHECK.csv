@@ -55,6 +55,7 @@ lana,lana,yarn,Traje becomes a dress in English.,1,How much does it cost to clea
 petrolero,petrolero,tanker,Petrolera modifies a company here. The label teaches the noun “oil tanker.”,1,El petrolero llegó al puerto. / The oil tanker arrived at the port.,2631,Sentence
 averiguar,averiguar,investigate,The indirect question needs qué with an accent.,1,Debo averiguar exactamente qué salió mal.,2637,Sentence
 diana,diana,target,Junto a means beside. “Fell short” specifies a different location.,1,The arrow landed next to the target.,2719,Sentence
+disfrazar,disfrazar,dress up,"De hombre becomes “as him,” implying a specific person.",1,She disguised herself as a man.,2781,Sentence
 hola,hola,hello,Hola and saluda both show the same boy waving hello.,2,Keep them out of the same picture choices. Teach saluda with the command in context.,12,Look-alike
 barro,barro,mud,Barro and pisa both show a brown boot in mud.,2,Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa.,22,Look-alike
 elige,elige,choose,Two stacked scenes shrink the check mark and the pointing hand to dots on a phone.,2,Crop to the top choice and enlarge it.,70,Picture
@@ -434,6 +435,67 @@ estallar,estallar,burst,estallar shares the picture for explotar. Both readings 
 tinto,tinto,wine,tinto shares the picture for vino. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2739,Look-alike
 itinerario,itinerario,route,"itinerario shares the picture for ruta, recorrido. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2741,Look-alike
 alba,alba,sunrise,alba shares the picture for amanecer. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2744,Look-alike
+mineria,minería,miner,minería shares the picture for minero. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2759,Look-alike
+prenda,prenda,clothes,prenda shares the picture for ropa. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2761,Look-alike
+redactar,redactar,write,"redactar shares the picture for escribir, escribe. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2762,Look-alike
+soberano,soberano,king,soberano shares the picture for rey. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2763,Look-alike
+lealtad,lealtad,loyal,"lealtad shares the picture for fiel, leal. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2765,Look-alike
+calido,cálido,heat,Sweating and a thermometer almost at maximum suggest extreme heat for “warm.”,2,Lower this thermometer to the middle and remove the sweat.,2769,Picture
+comerciante,comerciante,seller,"comerciante shares the picture for vender, mercader, vende, venta. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2773,Look-alike
+humedo,húmedo,wet,húmedo shares the picture for mojado. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2774,Look-alike
+circulacion,circulación,traffic,circulación shares the picture for tráfico. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2777,Look-alike
+conversar,conversar,talk,conversar shares the picture for platicar. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2779,Look-alike
+arrogante,arrogante,proud,"arrogante shares the picture for orgulloso, orgullo. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2783,Look-alike
+adelantar,adelantar,opposite,The cars follow each other. The double arrow suggests distance instead of one passing the other.,2,Move the red car alongside the blue car and curve a single arrow past it.,2788,Picture
+respaldo,respaldo,help,"respaldo shares the picture for apoyo, soporte. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2795,Look-alike
+retirado,retirado,retire,The retired worker illustrates a different sense from the remote village.,2,Mi abuelo está retirado. / My grandfather is retired.,2800,Sentence
+descubrimiento,descubrimiento,treasure,descubrimiento shares the picture for descubrir. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2804,Look-alike
+esforzar,esforzar,effort,“To make an effort” needs the reflexive form.,2,Use esforzarse for the girl pushing the rock.,2808,Word or meaning
+sujetar,sujetar,carry,sujetar shares the picture for sostener. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2827,Look-alike
+trayectoria,trayectoria,basket,The ball traces a physical path. The example is about a career.,2,Mira la trayectoria del balón. / Look at the path of the ball.,2829,Sentence
+sospechar,sospechar,guilty,sospechar shares the picture for sospecha. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2830,Look-alike
+pastilla,pastilla,pill,pastilla shares the picture for cápsula. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2835,Look-alike
+prometido,prometido,propose,The proposal shows engagement. Lo prometido means what was promised.,2,Ellos están comprometidos. / They’re engaged. To practice the exact word use Él es mi prometido. / He’s my fiancé.,2838,Sentence
+filosofo,filósofo,thinker,filósofo shares the picture for filosofía. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2839,Look-alike
+solitario,solitario,alone,solitario shares the picture for solo. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2841,Look-alike
+poblado,poblado,village,"poblado shares the picture for villa, aldea. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2843,Look-alike
+aburrido,aburrido,bored,aburrido shares the picture for aburrir. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2849,Look-alike
+el_siervo,el siervo,wash feet,"el siervo shares the picture for servidor, criado. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2851,Look-alike
+el_culto,el culto,mass,el culto shares the picture for misa. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2856,Look-alike
+florecer,florecer,grow,florecer shares the picture for florar. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2859,Look-alike
+pisar,pisar,mud,pisar shares the picture for pisa. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2863,Look-alike
+franciscano,franciscano,monk,franciscano shares the picture for monje. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2865,Look-alike
+franciscano,franciscano,monk,The English name of the religious order needs a capital.,2,Use “Franciscan.”,2865,Word or meaning
+especialmente,especialmente,Text only,The final especialmente sounds detached from calor.,2,Hoy no hace especialmente calor. / It’s not especially hot today.,2872,Sentence
+fabricacion,fabricación,factory,fabricación shares the picture for fabricar. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2879,Look-alike
+evacuar,evacuar,evacuate,evacuar shares the picture for evacuación. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2883,Look-alike
+mentiroso,mentiroso,lie,"mentiroso shares the picture for mentira, mentir. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2888,Look-alike
+pasto,pasto,cow,The cow fills the frame and the arrow points close to its hooves. Grass is easy to miss.,2,Crop the grassy foreground of prado and move the arrow directly onto a tuft.,2889,Picture
+restaurar,restaurar,restore,restaurar shares the picture for restauración. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2898,Look-alike
+fabricante,fabricante,factory,"fabricante shares the picture for fabricar, fabricación. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2901,Look-alike
+fluir,fluir,current,fluir shares the picture for corriente. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2902,Look-alike
+respaldar,respaldar,help,"respaldar shares the picture for apoyo, soporte, respaldo. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2907,Look-alike
+comico,cómico,funny,cómico shares the picture for gracioso. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2910,Look-alike
+traductor,traductor,interpreter,The headset and two speakers show an interpreter. Children cannot see any written translation.,2,Reuse the document from párrafo twice with different language labels and an arrow between them.,2913,Picture
+sabiduria,sabiduría,wise,sabiduría shares the picture for sabio. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2917,Look-alike
+temblar,temblar,cold,temblar shares the picture for temblor. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2922,Look-alike
+rodar,rodar,obstacle,A stationary rock blocking a path gives no clue to rolling.,2,Put the ball from balón on this slope and add a curved motion arrow.,2940,Picture
+premiar,premiar,prize,premiar shares the picture for premio. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2943,Look-alike
+despedida,despedida,mail,despedida shares the picture for despedir. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2948,Look-alike
+llano,llano,tree,The level ground illustrates physical flatness. The example refers to simple language.,2,El terreno es llano. / The ground is flat.,2949,Sentence
+heredar,heredar,inherit,heredar shares the picture for herencia. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2950,Look-alike
+cortina,cortina,curtain,The arrow points past the curtain into blank space.,2,Reverse the arrow so its tip lands on the red fabric.,2951,Picture
+bicho,bicho,insects,bicho shares the picture for insecto. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2953,Look-alike
+encajar,encajar,fit,encajar shares the picture for caber. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2954,Look-alike
+recompensa,recompensa,prize,"recompensa shares the picture for premio, premiar. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2958,Look-alike
+hercules,hércules,strong,The image identifies the mythological hero. His name is lowercase in both languages.,2,Use Hércules / Hercules.,2961,Word or meaning
+diamante,diamante,diamond,diamante shares the picture for joya. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2963,Look-alike
+deportista,deportista,hurdles,deportista shares the picture for atleta. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2964,Look-alike
+comprador,comprador,pay,"comprador shares the picture for comprar, compro. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,2972,Look-alike
+silenciar,silenciar,quiet,silenciar shares the picture for silencio. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2977,Look-alike
+verdura,verdura,vegetables,verdura shares the picture for vegetal. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2980,Look-alike
+verdura,verdura,vegetables,Ha comprado with ayer sounds unnatural in Mexican Spanish for a completed purchase.,2,Ella compró verduras ayer. / She bought vegetables yesterday.,2980,Sentence
+rastro,rastro,investigate,rastro shares the picture for pista. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,2996,Look-alike
 latin,latín,Rome,The language is lowercase in English.,3,Capitalize Latin.,2216,Word or meaning
 islam,islam,Islam,The name of a religion is lowercase in English.,3,Use Islam.,2253,Word or meaning
 vaticano,vaticano,Vatican,The place shown is a proper name in both languages.,3,Use Vaticano and Vatican.,2289,Word or meaning
