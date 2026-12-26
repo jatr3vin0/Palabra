@@ -4,6 +4,7 @@ const [,,o,out,list,engine='chromium']=process.argv
 const viewport=o==='p'?{width:393,height:750}:{width:741,height:323}
 const tests={
   title:['.pal-title button:has-text("Soy un niño")','[aria-label="Color 4"]','.pal-title button:has-text("Empezar")'],
+  steps:['.pal-title button:has-text("Soy una niña")','.pal-title button:has-text("Empezar")',...['derecha','izquierda','salta','abre'].map(w=>'[data-meet] [aria-label="'+w+'"]')],
   world:['[data-place="4"]','[data-place="2"]','[aria-label="Volver"]'],
   shop:['[data-slot=sword]','[data-slot=helmet]','[data-slot=shield]'],
   full:['[data-slot=sword]','[data-slot=breastplate]'],
@@ -34,7 +35,7 @@ async function main(){
   })
   await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8150/')
   await p.waitForFunction(()=>window.__quest)
-  if(k!=='title'){
+  if(!['title','steps'].includes(k)){
     await p.evaluate(([k,o])=>{
       const q=__quest,s=q.save(); s.gender=o==='l'?'girl':'boy';s.stage=1;s.coins=k==='shop'?0:340
       if(k==='full')s.gear={sword:8,shield:8,helmet:8,shoes:8,belt:8,breastplate:8}
@@ -64,6 +65,7 @@ async function main(){
   for(const sel of tests[k]){
     await p.waitForTimeout(k==='parent'?420:1350)
     const el=p.locator(sel).last()
+    if(k==='steps'&&sel.startsWith('[data-meet]'))await p.locator('[data-now='+sel.split('aria-label=')[1]).last().waitFor({timeout:4500})
     await el.waitFor({state:'visible',timeout:4000})
     await capture(await el.evaluate(e=>e.ariaLabel||e.innerText))
     await el.tap({timeout:3500})

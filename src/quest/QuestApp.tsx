@@ -3,6 +3,7 @@ import { Ask, Fit } from "./Fit";
 import { silenced } from "./heard";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, sfx, type Dir, type Hud, type Prompt, type Result } from "./engine";
+import { artPic } from "./art";
 import { TitleScene } from "./hub";
 import { Card } from "./Card";
 import { GLASS_CSS, fitGlass, fullView, uiView } from "./full";
@@ -1001,6 +1002,9 @@ function PilgrimChoice({ who, skin, chosen }: { who: "boy" | "girl"; skin: numbe
 
 function Title({ onStart }: { onStart: () => void }) {
   const [who, choose] = useState<"boy" | "girl" | null>(null), [skin, tint] = useState(S().skin);
+  useEffect(() => {
+    for (const path of ["bg/g1", "bg/ter-meadow", "art/star", "art/chest", "art/chestopen", "art/coin"]) artPic(path);
+  }, []);
   const starting = useRef(false);
   const begin = () => {
     if (!who || starting.current) return;

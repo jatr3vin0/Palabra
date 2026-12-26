@@ -79,8 +79,18 @@ const Arrow = ({ turn, px }: { turn: number; px: number }) => <svg width={px} he
 /** The first minute of all: his own thumbs, the real buttons, one order after the other. */
 function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number; onDone: () => void }) {
   const cv = useRef<HTMLCanvasElement>(null), wide = w > h, [n, setN] = useState(0), [won, setWon] = useState(false), word = list[n];
-  const g0 = useRef({ x: 0, y: 0, v: 0, face: 1, run: 0, opened: 0, chest: 0, spark: [] as { x: number; y: number; vx: number; vy: number; t: number }[], n: 0, won: false, hold: 0 }), hit = useRef(() => {});
-  hit.current = () => { if (g0.current.won) return; g0.current.won = true; setWon(true); sfx("good"); window.setTimeout(() => { if (n + 1 >= list.length) { onDone(); return; } g0.current.n = n + 1; g0.current.won = false; setWon(false); setN(n + 1); }, n + 1 >= list.length ? 1500 : 850); };
+  const g0 = useRef({ x: 0, y: 0, v: 0, face: 1, run: 0, opened: 0, chest: 0, spark: [] as { x: number; y: number; vx: number; vy: number; t: number }[], n: 0, won: false, hold: 0, target: 0 }), hit = useRef(() => {});
+  const advance = useRef(0);
+  useEffect(() => () => window.clearTimeout(advance.current), []);
+  hit.current = () => {
+    const s = g0.current;
+    if (s.won) return;
+    s.won = true; s.hold = s.target = 0; setWon(true); sfx("good");
+    advance.current = window.setTimeout(() => {
+      if (n + 1 >= list.length) { onDone(); return; }
+      s.n = n + 1; s.won = false; setWon(false); setN(n + 1);
+    }, n + 1 >= list.length ? 1100 : 800);
+  };
   useEffect(() => { let stop = speak(word.es); const id = window.setInterval(() => { if (!g0.current.won) stop = speak(word.es); }, 5000); return () => { stop(); window.clearInterval(id); }; }, [word]);
   useEffect(() => {
     const L = myLook(); warmHero(L); let raf = 0, last = performance.now();
@@ -89,9 +99,12 @@ function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw); const c = cv.current, s = g0.current; if (!c) return;
       const dt = Math.min(0.05, (now - last) / 1000), d = Math.min(2, devicePixelRatio || 1); last = now;
-      if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+      if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
       const g = c.getContext("2d")!, floor = h * (wide ? 0.63 : 0.7), k = (wide ? h * 0.42 : h * 0.24) / 150, far = Math.min(w / 2 - 62 * k, 250), act = list[s.n].es, t = now / 1000;
-      if (s.hold && !(s.won && s.y >= 0)) { s.x = Math.max(-far, Math.min(far, s.x + s.hold * dt * 250)); s.face = s.hold; s.run += dt; }
+      // A short tap on the lit arrow runs all the way to its star, even between two slow frames.
+      const move = s.target || s.hold;
+      s.x = Math.max(-far, Math.min(far, s.x));
+      if (move && !s.won) { s.x = Math.max(-far, Math.min(far, s.x + move * dt * Math.max(270, far * 2))); s.face = move; s.run += dt; }
       const home = !s.hold && !s.won && !goal(act) && Math.abs(s.x) > far * (wide ? 0.12 : 0.45) && s.y >= 0; if (home) { s.face = s.x > 0 ? -1 : 1; s.x += s.face * dt * 190; s.run += dt; }
       if (s.v || s.y < 0) { s.v += 1500 * dt; s.y = Math.min(0, s.y + s.v * dt); if (s.y === 0) s.v = 0; }
       const aim = act === "derecha" ? far : act === "izquierda" ? -far : act === "salta" ? s.x : null;
@@ -100,22 +113,30 @@ function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number
       if (!drawBg(g, "g1", 0, 0, w, h)) { g.fillStyle = "#8fd3ff"; g.fillRect(0, 0, w, h); }
       g.save(); g.beginPath(); g.ellipse(w / 2, floor + h * 0.62, w * 1.1, h * 0.64, 0, 0, 7); g.clip(); if (!drawGround(g, "meadow", 0, floor - 20, w, h - floor + 20, { size: 260 })) { g.fillStyle = "#79c257"; g.fillRect(0, floor - 20, w, h); } g.restore();
       g.save(); g.translate(w / 2, floor + 16);
-      if (aim != null && !s.won) { const y = act === "salta" ? -(150 + 62) * k : -60 * k + Math.sin(t * 3) * 5; g.save(); g.shadowColor = "#ffe27a"; g.shadowBlur = 26; drawArt(g, "star", aim, y, 64 * k); g.restore(); }
+      if (aim != null && !s.won) { const y = act === "salta" ? Math.max(-212 * k, 38 * k - floor - 16) : -60 * k + Math.sin(t * 3) * 5; g.save(); g.shadowColor = "#ffe27a"; g.shadowBlur = 26; drawArt(g, "star", aim, y, 64 * k); g.restore(); }
       if (act === "abre" && !home) { if (!s.chest) { s.face = s.x > 0 ? -1 : 1; s.chest = s.x + s.face * 92 * k; } drawArt(g, s.opened ? "chestopen" : "chest", s.chest, 4, 84 * k * (1 + (s.opened ? 0 : Math.sin(t * 6) * 0.03)), { at: 1 }); }
       g.fillStyle = "rgba(20,50,30,.22)"; g.beginPath(); g.ellipse(s.x, 2, 40 * k, 8 * k, 0, 0, 7); g.fill();
-      const pose = s.y < 0 ? (s.v < -160 ? POSES.rise : s.v < 130 ? POSES.top : POSES.fall) : act === "abre" && s.opened && t - s.opened < 0.9 ? POSES.point : s.won ? POSES.cheer : s.hold || home ? running(s.run) : POSES.idle;
+      const pose = s.y < 0 ? (s.v < -160 ? POSES.rise : s.v < 130 ? POSES.top : POSES.fall) : act === "abre" && s.opened && t - s.opened < 0.9 ? POSES.point : s.won ? POSES.cheer : move || home ? running(s.run) : POSES.idle;
       g.save(); g.translate(s.x, s.y); g.scale(k * s.face, k); paintHero(g, pose, L, t); g.restore();
       for (const q of s.spark) { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 420 * dt; const a = 1 - q.t / 0.8; if (a > 0) drawArt(g, act === "abre" ? "coin" : "star", q.x, q.y, 26 * k, { alpha: a }); }
       s.spark = s.spark.filter((q) => q.t < 0.8); g.restore();
     };
     raf = requestAnimationFrame(draw); return () => { cancelAnimationFrame(raf); window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); };
   }, [w, h]);
-  const jump = () => { const s = g0.current; if (s.y >= 0 && !s.v) { s.v = -(wide ? h * 0.42 : h * 0.24) * 3.6; sfx("jump"); } };
+  const jump = () => { const s = g0.current; if (!s.won && s.y >= 0 && !s.v) { s.v = -(wide ? h * 0.42 : h * 0.24) * 3.6; sfx("jump"); } };
   const open = () => { const s = g0.current; if (list[s.n].es !== "abre" || s.won) return; s.opened = performance.now() / 1000; for (let i = 0; i < 18; i++) s.spark.push({ x: s.chest, y: -50, vx: Math.cos(i * 1.7) * 130, vy: -140 - (i % 5) * 50, t: 0 }); sfx("coin"); hit.current(); };
+  const hand = (name: string) => !won && word.es === name && <span aria-hidden className="meet-hand pointer-events-none absolute -top-10 right-1 z-10 text-[38px]">👆</span>;
   const u = wide ? Math.max(76, Math.min(104, h * 0.29)) : Math.max(72, Math.min(112, (w - 34) * 0.235)), tall = wide ? u : Math.min(u * 1.24, h * 0.155), lit = (x: string) => (!won && word.es === x ? "pal-lit" : "");
-  const side = (d: number) => (e: React.PointerEvent) => { e.preventDefault(); notifyUserGesture(); (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); g0.current.hold = d; }, lift = () => { g0.current.hold = 0; };
-  const cell = (d: number, name: string) => <div role="button" aria-label={name} className={`flex h-full flex-1 items-center justify-center ${lit(name) && "meet-lit"} ${d > 0 ? "border-l-2 border-cyan-100/35" : ""}`} onPointerDown={side(d)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}><Arrow turn={d * 90} px={u * 0.46} /></div>;
-  const key = (name: string, look: string, by: number, go: () => void, face: ReactNode) => <button aria-label={name} className={`flex touch-none select-none items-center justify-center rounded-[28px] border-2 ${look} ${lit(name)} active:scale-95`} style={{ width: u * by, height: tall, fontSize: u * 0.46 }} onPointerDown={(e) => { e.preventDefault(); notifyUserGesture(); go(); }}>{face}</button>;
+  const side = (d: number) => (e: React.PointerEvent) => {
+    e.preventDefault(); notifyUserGesture();
+    const s = g0.current;
+    if (s.won || s.target) return;
+    if (e.isTrusted) e.currentTarget.setPointerCapture(e.pointerId);
+    if (word.es === (d > 0 ? "derecha" : "izquierda")) s.target = d;
+    else s.hold = d;
+  }, lift = () => { g0.current.hold = 0; };
+  const cell = (d: number, name: string) => <div role="button" aria-label={name} className={`relative flex h-full flex-1 items-center justify-center first:rounded-l-[26px] last:rounded-r-[26px] ${lit(name) && "meet-lit"} ${d > 0 ? "border-l-2 border-cyan-100/35" : ""}`} onPointerDown={side(d)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}><Arrow turn={d * 90} px={u * 0.46} />{hand(name)}</div>;
+  const key = (name: string, look: string, by: number, go: () => void, face: ReactNode) => <button aria-label={name} className={`relative flex touch-none select-none items-center justify-center rounded-[28px] border-2 ${look} ${lit(name)} active:scale-95`} style={{ width: u * by, height: tall, fontSize: u * 0.46 }} onPointerDown={(e) => { e.preventDefault(); notifyUserGesture(); go(); }}>{face}{hand(name)}</button>;
   return (
     <div data-meet="basics" data-now={word.es} className="absolute inset-0">
       <canvas ref={cv} className="absolute inset-0" style={{ width: w, height: h }} />
@@ -124,7 +145,7 @@ function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number
         <span className="text-left"><span data-own className="block whitespace-nowrap text-[34px] font-black leading-none">{word.es}</span>{S().immersion < 2 && <span data-en className="block whitespace-nowrap text-[19px] font-bold text-cyan-100">{english(word)}</span>}</span>
       </button>
       <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between" style={{ padding: wide ? "0 14px 12px" : "0 8px 14px" }}>
-        <div className={`flex touch-none select-none overflow-hidden rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}>{cell(-1, "izquierda")}{cell(1, "derecha")}</div>
+        <div className={`flex touch-none select-none rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}>{cell(-1, "izquierda")}{cell(1, "derecha")}</div>
         <div className="flex" style={{ gap: wide ? 12 : 8 }}>
           {key("abre", "border-amber-50 bg-amber-400/90", 1, open, "✋")}
           {key("salta", "border-emerald-50 bg-emerald-400/90 text-[#06281f]", 1.08, jump, <Arrow turn={0} px={u * 0.54} />)}
@@ -214,7 +235,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
       {/* what he has met so far, and the way on for whoever knows it */}
       {phase === "see" && <div className="pointer-events-none absolute bottom-[2.5vh] left-0 right-0 flex justify-center gap-2">{L.items.map((w, k) => <span key={w.id} className={`flex h-[54px] w-[54px] items-center justify-center rounded-2xl ${k < shelf.length ? "bg-white" : "border-2 border-dashed border-cyan-100/50"}`}>{k < shelf.length ? face(w, 46) : null}</span>)}</div>}
       <button aria-label="Salir" className={`absolute left-2 top-[26px] flex h-[46px] w-[46px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { stopSpeaking(); onExit(); }}>✕</button>
-      <button aria-label="Saltar la lección" data-skip className={`absolute right-2 top-[26px] flex h-[46px] w-[58px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { notifyUserGesture(); if (phase === "basics") { S().basics = 1; } finish(); }}>⏭</button>
+      {!L.basics.length && !L.items.length && <button aria-label="Saltar la lección" data-skip className={`absolute right-2 top-[26px] flex h-[46px] w-[58px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { notifyUserGesture(); finish(); }}>⏭</button>}
       <div className={`pointer-events-none absolute flex gap-2 ${wide ? "left-[25px] top-[88px] flex-col items-center" : "left-1/2 top-[42px] -translate-x-1/2"}`}>{order.length > 1 && order.map((p, k) => <span key={p} className={`rounded-full ${k === step ? "bg-amber-300" : k < step ? "bg-emerald-300" : "bg-white/35"}`} style={{ [wide ? "height" : "width"]: k === step ? 30 : 12, [wide ? "width" : "height"]: 12 }} />)}</div>
     </div>
   );
