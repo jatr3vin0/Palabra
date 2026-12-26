@@ -103,6 +103,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const runway=()=>light&&s.court&&s.n===0&&!extra
  const courier=()=>light&&course.id===4&&s.n===0&&!extra
  if(light)seenStage=true
  if(side)s.finishAfterFlight=light
@@ -506,9 +507,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   // (milk smashing the boxes, for instance) needs no second command.
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
-   if(s.court&&s.n===0){
+   if(runway()){
     // The bell launches the plane almost immediately. Call the
     // destination while the child is approaching, not after takeoff.
+    now.press=now.press.filter(p=>p!=='down')
     now.es=s.boat||move==='walk'?'':'Sube al avión.'
    }
    if(courier()){
@@ -533,7 +535,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<.12)return;spoken=key;still=quiet=0
-   if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!(s.court&&s.n===0)))return
+   if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!runway()))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(seconds-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,seconds);say(now.es,'task');return}
@@ -644,7 +646,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -653,6 +655,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    let held=down||!!swipes.size
    if(dock&&held&&extra&&'renderStage' in extra&&!b.tunnel&&!b.y&&(b.z<=90||b.z>=117.1&&b.z<126||b.z>=151)&&b.cool<=0)extra.down()
    let move=thumb!==-1?(!manual||b.tunnel||s.well?lane:laneAxis(lane,b.x,b.vx)):target===null?axis:clamp((target-s.x)*3-s.vx*.07,-1,1);
+   if(runway()&&!move)move=1
    const laundry=dock&&extra&&'renderStage' in extra&&b.guide&&!b.tunnel
 
    // Carry the leap into the approach. Picking a sign already steers

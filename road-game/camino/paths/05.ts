@@ -8,7 +8,7 @@ export const interpreter:SidePath={id:5,name:'La Casa del Intérprete',world:'La
  ['la cadena','Busca el eslabón en el cofre y repara la cadena de la primera puerta.','La llave abre una celda. Busca el eslabón.',[[53,0,'chest','link'],[55,0,'key','wrong'],[24,0,'chain','latch',1]]],
  ['la escoba','Recoge la escoba y barre el polvo de las dos entradas.','La pluma no limpia el suelo.',[[18,0,'broom','take'],[14,0,'feather','wrong'],[34,0,'dust','sweep'],[51,0,'dust','sweep']]],
  ['la fuente','Llena una cubeta en la fuente y riega las flores del patio.','La jarra está vacía. Busca el agua que brota.',[[34,0,'fountain','fill'],[40,0,'jug','wrong'],[21,0,'plant','pour']]],
- ['hotel','Entra al hotel por la puerta con cama y salta hacia la estrella.','La puerta de los libros va a la biblioteca.',[[32,0,'book','wrong'],[49,0,'hotel','latch',2],[59,4,'star','land']]]],[[3,0,'shard'],[44,0,'crate']]),
+ ['hotel','Entra al hotel por la puerta con cama y salta hacia la estrella.','La puerta de los libros va a la biblioteca.',[[32,0,'book','wrong'],[49,0,'hotel','latch',2],[59,4,'star','land']]]],[[3,0,'shard']]),
  court('El balcón de las visitas',[59,4],[
  ['usted','Salude de usted al visitante. Haga dos reverencias con ↓.','Espera a que el visitante responda al saludo.',[[46,4,'guard','bow'],[46,4,'guard','bow']]],
  ['la celda','Baja al sótano. Saca la llave y abre la celda del músico.','La llave redonda no encaja. Busca la de flecha.',[[28,0,'arrowKey','take'],[23,0,'key','wrong'],[8,0,'cell','free']]],

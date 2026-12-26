@@ -120,3 +120,21 @@ for(const start of [3,7]){
  }
  assert.equal(marks.length,2)
 }
+
+// The first sign steers the child to the bell, plane and arch.
+// Holding the direction alone should fly the whole crossing.
+{
+ const events=[],g=platform(entries.find(c=>c.id===5),7,k=>events.push(k))
+ const {s}=g
+ s.paired=s.engaged=true
+ const lives=s.lives
+ let peak=0
+ for(let i=0;i<1300&&!s.n;i++){
+  g.step(1/120,1,false)
+  peak=Math.max(peak,s.y)
+ }
+ assert.equal(s.n,1)
+ assert.equal(s.lives,lives)
+ assert.equal(events.filter(k=>k==='bell').length,1)
+ assert(peak>2.9)
+}

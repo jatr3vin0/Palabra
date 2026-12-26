@@ -17,7 +17,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  const two=()=>gate.options.length===2
  const laneOf=(index:number)=>two()?(index?1:-1):index-1
  const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5
- let sparks=0
+ let sparks=0,heading=1
  const [glow,warm,deep]=gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
@@ -91,6 +91,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   if(s.phase==='over')return
   s.t+=dt;const age=s.t-s.at
   if(axis&&Math.sign(axis)!==axisBefore)steer((two()?0:s.lane)+Math.sign(axis));axisBefore=Math.sign(axis)
+  if(Math.abs(s.lane-s.x)>.05)heading=Math.sign(s.lane-s.x)
   s.lean+=((s.lane-s.x)*1.1-s.lean)*Math.min(1,dt*12);s.x+=(s.lane-s.x)*Math.min(1,dt*13)
   s.shake=Math.max(0,s.shake-dt);s.travel+=dt*s.speed*5.4
   for(const p of dust){p.z-=dt*p.v*s.speed*9;if(p.z<.35)p.z+=12}
@@ -457,7 +458,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
   if(gallery&&painter){
    c.save();c.translate(hx,hy+95+bob);c.rotate(s.lean*.32+.065*Math.sin(4*s.t))
-   if(s.lean>=0)c.scale(-1,1)
+   if(heading>0)c.scale(-1,1)
    painter.prop(c,'plane',252,141,s.t);c.restore()
   }
   if(river&&painter){

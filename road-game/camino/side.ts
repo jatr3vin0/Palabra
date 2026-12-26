@@ -509,6 +509,12 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if((x+s.pushed-arg!)*d>=0){if(k==='statue')s.steady=true;if(k==='barrel')s.clean=5;if(k==='crate')s.hatch=true;earn();return}
    }
   }
+  // The landing bell and the plane are on the same runway. Running
+  // through both after choosing avión is sufficient, even with no hand.
+  if(s.court&&s.paired&&!s.n&&(op==='use'||op==='ferry')&&near(x,y,.58)){
+   if(op==='use'){send('bell');send('autoPress')}
+   down();return
+  }
   if(near(x,y)){
    if(op==='sneak'&&s.ghost){earn();return}
    if(op==='rush'&&s.ground&&s.wallTime||op==='traffic'&&s.clock%4<2.45){earn();return}
