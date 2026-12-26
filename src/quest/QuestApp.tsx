@@ -20,6 +20,7 @@ import { STATIONS, STATION_COUNT, roadLevelFor, stationWords } from "./stations"
 import { VillageScene } from "./village";
 import { LEVELS_PER_WORLD, WORLDS, levelKey, sel } from "./games/platformer";
 import type { Mission } from "./missions";
+import { ProgressPanel } from "./ProgressPanel";
 import { MissionsPanel } from "./MissionsPanel";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
@@ -28,7 +29,7 @@ import { FOODS, inBag, justEaten, type Food } from "./bag";
 import { PalaceScene, type Place } from "./palace";
 import { Bakery } from "./Bakery";
 import { Art, Pic, PieceIcon, Visitor } from "./PicView";
-import { ALL_WORDS, BY_ID, BANDS, pictureOf, wordsForVillage, type Word } from "./words";
+import { ALL_WORDS, BY_ID, pictureOf, wordsForVillage, type Word } from "./words";
 const SHOOTERS = new Set(["invasores", "selva", "zona", "misiles", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"]);
 import { T, chestLine, sayAs, touchLine } from "./spoken";
 import { Help } from "./Help";
@@ -39,7 +40,7 @@ import { say, Told } from "./Told";
 import { emoReady } from "./emo";
 import { isNew } from "./srs";
 import { pieces } from "./gloss";
-import { canTravelOn, commit, flushMastery, cefrNow, metCount, currentUnit, ladder, markSeen, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, unlockedCount, weakWords, type Gear } from "./store";
+import { canTravelOn, commit, flushMastery, cefrNow, metCount, markSeen, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, type Gear } from "./store";
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
@@ -662,7 +663,7 @@ export function QuestApp(): ReactNode {
               <>
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <Pill>🪙 {s.coins}</Pill>
-                  <button aria-label="Mi camino" className="pointer-events-auto min-h-[88px] rounded-3xl bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow active:translate-y-[2px]" onClick={() => { setPath(true); hub.current?.setFrozen(true); say(T.path); }}>
+                  <button aria-label="Mi camino" className="pointer-events-auto min-h-[88px] rounded-3xl bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow active:translate-y-[2px]" onClick={() => { setPath(true); hub.current?.setFrozen(true); }}>
                     🎓 {cefrNow().cefr} · 📚 {metCount()}
                   </button>
                   <div className="flex-1" />
@@ -915,7 +916,7 @@ export function QuestApp(): ReactNode {
                 missionRef.current = m;
               }} />}
             {world && screen === "hub" && <WorldMap at={hub.current?.at ?? route()} wide={wide} say={say} onGo={travel} onNext={() => { setWorld(false); doNext(nextStep()); }} onPalace={() => { setWorld(false); enterPalace(); }} onClose={() => { setWorld(false); hub.current?.setFrozen(false); }} hero={<HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} />}
-            {path && <Camino onClose={() => { setPath(false); hub.current?.setFrozen(false); }} say={say} />}
+            {path && <ProgressPanel wide={wide} hero={<HeroPic face className="h-full w-full rounded-full" />} play={journeyPlay(() => setPath(false))} onClose={() => { setPath(false); hub.current?.setFrozen(false); }} />}
             {shop && <Armory key={shop === true ? "hall" : shop} smith={screen === "palace" || route() < PALACE_STOP} first={shop === true ? undefined : shop} wide={wide} say={say} onClose={() => { setShop(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); re(); }} onPalace={() => { if (route() >= PALACE_STOP) { setShop(false); enterPalace("forge"); } }} />}
             {bakery && <Bakery say={(t, then) => speakSpanish(t, undefined, then)} onClose={() => { setBakery(false); palace.current?.setFrozen(false); re(); }} />}
             {forge && <Armory gift={forge} wide={wide} say={say} onClose={() => { setForge(null); re(); }} onPalace={() => {}} />}
@@ -996,63 +997,6 @@ function HeroPic({ className, face }: { className?: string; face?: boolean }) {
 function Pill({ children }: { children: ReactNode }) {
   return <div className="whitespace-nowrap rounded-full bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow">{children}</div>;
 }
-function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => void }) {
-  const rows = ladder();
-  const cur = currentUnit();
-  const weak = weakWords(8);
-  const unlocked = unlockedCount();
-  const now = cefrNow();
-  const firstIdx = (id: string) => ALL_WORDS.findIndex((w) => w.u === id);
-  return (
-    <Card list onClose={onClose} title={<><div className="text-[36px] font-extrabold text-slate-800">🎓 Mi camino</div><Gloss en="My path — from first words to fluent" /></>}>
-      <div>
-        <div className="mt-3 grid grid-cols-5 gap-1.5">
-          {BANDS.filter((b) => now.share(b) !== null).map((b) => {
-            const pct = now.share(b);
-            return (
-              <div key={b} className={`rounded-2xl px-1 py-2 text-center ${b === now.cefr ? "bg-amber-200 ring-4 ring-amber-400" : pct !== null ? "bg-emerald-50" : "bg-slate-100 opacity-70"}`}>
-                <div className="text-[26px] font-extrabold text-slate-800">{b}</div>
-                <div className="text-[16px] font-bold text-slate-500">{pct !== null ? `${pct}%` : "pronto"}</div>
-              </div>
-            );
-          })}
-        </div>
-        {(S().exams ?? []).length > 0 && <div className="mt-2 text-[20px] font-extrabold text-emerald-700">{(S().exams ?? []).map((b) => `🎓 ${b} aprobado`).join("   ")}</div>}
-        <div className="mt-4 grid grid-cols-1 gap-2 [[data-wide]_&]:grid-cols-2">
-          {rows.map(({ unit, done, total }) => {
-            const open = firstIdx(unit.id) < unlocked;
-            return (
-              <div key={unit.id} className={`rounded-2xl p-3 ${unit.id === cur.id ? "bg-amber-50 ring-2 ring-amber-300" : "bg-slate-50"} ${open ? "" : "opacity-50"}`}>
-                <div className="flex items-center gap-2">
-                  <div className="rounded-lg bg-slate-700 px-2 text-[18px] font-extrabold text-white">{unit.cefr}</div>
-                  <Fit text={(open ? "" : "🔒 ") + unit.title} max={24} min={18} className="min-w-0 flex-1 font-bold text-slate-800" />
-                  <div className="text-[20px] font-bold text-slate-500">{done}/{total}</div>
-                </div>
-                <div className="mt-1 h-3 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-emerald-400" style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
-                {unit.id === cur.id && unit.verse && (
-                  <button className="mt-2 w-full rounded-xl bg-white p-2 text-left text-[20px] italic text-slate-700" onClick={() => say(unit.verse!.text)}>
-                    🔊 «{unit.verse.text.length > 150 ? unit.verse.text.slice(0, 150) + "…" : unit.verse.text}» <span className="not-italic font-bold text-slate-500">— {unit.verse.ref}</span>
-                  </button>
-                )}
-              </div>
-            );
-          })}
-        </div>
-        <div className="mt-4 text-[26px] font-extrabold text-slate-800">💪 Palabras difíciles <span className="text-[18px] font-bold text-slate-500">(las repetimos en todos los juegos)</span></div>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {weak.length === 0 && <div className="text-[20px] text-slate-500">¡Ninguna todavía!</div>}
-          {weak.map((w) => (
-            <button data-own key={w.id} className="min-h-[88px] rounded-3xl bg-rose-100 px-5 py-1 text-[24px] font-bold text-rose-800" onClick={() => say(w.es)}>
-              <Pic e={w.emoji} px={22} /> {w.es} <span data-en className="text-[16px] font-medium opacity-70">{w.en}</span>
-            </button>
-          ))}
-        </div>
-        <div className="mt-5 flex justify-center"><button className={BTN1} onClick={onClose}>Listo</button></div>
-      </div>
-    </Card>
-  );
-}
-
 function PilgrimChoice({ who, skin, chosen }: { who: "boy" | "girl"; skin: number; chosen: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {

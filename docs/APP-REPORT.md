@@ -96,3 +96,5 @@ Adventure now opens at the first unfinished level, with eight painted landscapes
 [League](app/compare-league.webp) opens with medals, a portrait, weekly points and the gap to the next pilgrim. The ghost opens the names and earned titles. Play goes to the next game or road. Checked first, fourth, hidden last place and competition off in both browsers, both ways.
 
 [Missions](app/compare-missions.webp) starts on an unfinished game. Choose a painting, choose a topic and press Play. The notebook and cap separate practice from official exams. Both browsers reached all 217 choices across 55 games, seven reviews and five exams. The first grid clipped a row sideways. The paged grid fits.
+
+[Progress](app/compare-camino.webp) puts the child on a trail from A0 to B2. The books open unit counts and recorded verses. The rewind button opens difficult words. Roads and learned words have separate bars. Checked all five levels and eight difficult words. Browsing changed no learning records.
