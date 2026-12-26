@@ -26,7 +26,7 @@
 | 24 La Feria de la Vanidad | ✓ | review | — | — | cd806192 | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
 | 25 El Tribunal de la Feria | ✓ | review | — | — | 44bcfe7d | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
 | 26 La Casa de Mnasón | ✓ | review | — | — | 96792113 | 4·3·3·6·7·5 | 9·9·8·8·8·8 | 20/25 |
-| 27 La Mina de Plata de Demas | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
+| 27 La Mina de Plata de Demas | ✓ | review | — | — | 24999a91 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
 | 28 El Pilar de Sal | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
 | 29 El Río de Dios | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
 | 30 El Prado del Atajo | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
@@ -519,11 +519,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The glittering cave falls away beneath the wheels to reveal open green hills.
 - Replay — Risk the clock route, then come back by the slow line to find the three shards.
 - Before — 329 s. Beautiful blue crystals. Four hits by crossing wagons, a long indoor interruption and only nine recall gates.
+- After — 221–222 s. Jump at the gust. The cart brakes as another crosses. Jump or wait for an opening. Five answers clear the crystals above the treetops.
+- Checks — Two films and details, 92 scripts, 6 matching wins, 18 guessing losses, 6 wild runs, both touch runs, rotation and WebKit. No freight hits on either timeline.
+- 1–3 — Aire has two paintings. One jump after the choice. Guessing runs lost. The crossing waits in place.
+- 4–6 — At least three hearings, 24% speech. The fresh air and rail fit the mine. A couple of errands on foot feel less connected.
+- 7–9 — Riding the gusts above the silver works. Bright against the blue crystals, sharp contrast with the hills. Check the return to blue after the outdoor stretch.
+- 10–12 — Whole hero, minimum 69 px. Short cues. I would try the timed branch.
+- Open — Compare with road 12 for cart variety. Test recall tomorrow.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Crossing wagons struck during recall | 27 | Slow the siding approach and brake until clear. Test waiting and jumping. | paired freight fixture, new depth tape, road-ear |
 | Quick hand tap lost between frames | all | PathGame sends the press on contact | road-landing, Chromium and WebKit |
 | Treatment stopped halfway or the patient rode above the helmet | 17, 19, 22, 23, 25, 26, 31, 33, 34, 37 | side.ts finishes one wrap while near and leaves the patient there. side-view separates both figures. | paired checks 27 pulls including 13 treatments, road-landing, close film |
 | Missed la fiebre returned as fiebre with the same learning id | 25 and other article variants | link.ts preserves the spoken form on a gate retry without changing the engine draw | road-fair seed 23 left, road-landing forced gate retry |
