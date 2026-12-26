@@ -74,7 +74,7 @@ export function graceAct(...args:Parameters<typeof scene>){
  g.paint=({rect,icon,oval,X,Y,u,label,poly,line})=>{
   if(!s.room){
    const dy=(x:number)=>hill(x)-hill(s.x)
-   for(let i=0;i<50;i++)rect(i*.2,dy(i*.2)-1.25,.23,1.25,'#815441')
+   const top=Array.from({length:81},(_,i)=>[X(i*.2-3),Y(dy(i*.2-3))]).flat();poly('#815441',...top,X(13),Y(-8),X(-3),Y(-8));line('#3f7d2a',u*.2,...top);line('#8ccb4a',u*.09,...top)
    rect(1.1,2+dy(2),1.8,.22,'#c09358');rect(8.9,1.9+dy(9),1.1,.22,'#c09358')
    label(9,3+dy(9),burden?'pesado':'libre')
    oval(X(8),Y(1+dy(8)),u*1.45,u*3,'#fff7b888')

@@ -19,6 +19,10 @@ export interface Painter{
  /** A cut through the ground seen from the front; a crack or pit across the way; the ground of a chapter in which he runs towards us; a flood that rolls towards us. */
  face(c:CanvasRenderingContext2D,look:'roof'|'earth'|'stone'|'lava',x:number,y:number,w:number,h:number,ox?:number,part?:number):boolean
  rift(c:CanvasRenderingContext2D,look:'roof'|'earth'|'stone'|'lava',x:number,y:number,w:number,h:number,ox?:number):boolean
+ /** a hole in the ground of a chapter, seen from the side */
+ shaft(c:CanvasRenderingContext2D,road:number,x:number,y:number,w:number,h:number,u:number,ox:number):boolean
+ /** a pointed rock, standing or hanging; (x,y) = the middle of its foot */
+ spike(c:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,down:boolean,icy:boolean):boolean
  lane(c:CanvasRenderingContext2D,road:number,w:number,h:number,top:{l:number,r:number,y:number},low:{l:number,r:number,y:number},z:number,foot:number,per:number,wide:number):boolean
  wave(c:CanvasRenderingContext2D,w:number,y:number,high:number,t:number):boolean
  /** Has a sign that says this a painting of its word, ready to be drawn? And the painting itself, centred. */

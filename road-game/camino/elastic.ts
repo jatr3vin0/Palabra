@@ -1,3 +1,4 @@
+import {painter} from './art.ts'
 import {scene} from './scene.ts'
 import {clamp} from './route.ts'
 
@@ -226,8 +227,8 @@ export function elasticAct(...args:Parameters<typeof scene>){
    return
   }
   if(s.room===2){
-   box(0,Y(.28),w,h+Math.abs(Y(.28)),'#55426a')
-   for(let i=0;i<5;i++)poly(i%2?'#69577d':'#6e617f',X(i*2.6-.8),Y(.27),X(i*2.6),Y(2.10+i%3*.55),X(i*2.6+.75),Y(.27))
+   if(!painter)box(0,Y(.28),w,h+Math.abs(Y(.28)),'#55426a')
+   for(let i=0;i<5;i++)poly(i%2?'#69577d':'#6e617f',X(i*2.6-.8),Y(painter?0:.27),X(i*2.6),Y(2.10+i%3*.55),X(i*2.6+.75),Y(painter?0:.27))
    rect(4.45,5.82,1.60,.20,'#aa8b69')
    icon('bell',4.80,6.68,'campana',.91)
    icon('flag',8.1,Math.max(2.4,s.y+.26),flag?'viento':'',flag?.94:.7)

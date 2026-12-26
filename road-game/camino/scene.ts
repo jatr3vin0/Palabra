@@ -50,7 +50,7 @@ function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,
  const {s}=g,pen=ink(c),{at,text,line,draw,oval,star}=pen,road=g.main?.level??0
  // Painted: a big wall or slope of a chapter gets the stones or planks of its road under its own colour (a small sign or a see-through light stays as it is).
  const box=(x:number,y:number,b:number,d:number,f:string,r=0)=>{if(painter&&/^#[0-9a-f]{6}$/i.test(f)&&b>u*.8&&d>u*.8){c.beginPath();c.roundRect(x,y,b,d,r);if(painter.solid(c,road,f,u,x,y))return}pen.box(x,y,b,d,f,r)}
- const poly=(f:string,...v:number[])=>{if(painter&&/^#[0-9a-f]{6}$/i.test(f)&&v.length>=8){const xs=v.filter((_,i)=>!(i&1)),ys=v.filter((_,i)=>i&1),w=Math.max(...xs)-Math.min(...xs),d=Math.max(...ys)-Math.min(...ys);if(w>u*1.5&&d>u*1.5){c.beginPath();for(let i=0;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);c.closePath();if(painter.solid(c,road,f,u,v[0],v[1]))return}}pen.poly(f,...v)}
+ const poly=(f:string,...v:number[])=>{if(painter&&v.length===6&&SPIKE.has(f)){const ys=[v[1],v[3],v[5]],base=v[1],tip=ys.find(q=>Math.abs(q-base)>1)??base,l=Math.min(v[0],v[2],v[4]),r=Math.max(v[0],v[2],v[4]);if(painter.spike(c,(l+r)/2,base,r-l,Math.abs(tip-base),tip>base,f==='#f22650'))return}if(painter&&f==='#ffa3af')return;if(painter&&/^#[0-9a-f]{6}$/i.test(f)&&v.length>=8){const xs=v.filter((_,i)=>!(i&1)),ys=v.filter((_,i)=>i&1),w=Math.max(...xs)-Math.min(...xs),d=Math.max(...ys)-Math.min(...ys);if(w>u*1.5&&d>u*1.5){c.beginPath();for(let i=0;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);c.closePath();if(painter.solid(c,road,f,u,v[0],v[1]))return}}pen.poly(f,...v)}
  const u=Math.min(w/10.5,h/8.9),person=g.s as any
  const edge=signFilter&&w>h?.16:.39,camera=clamp(s.camera,person.x-w*edge/u,person.x+w*edge/u)
  const floor=clamp(h*.71-(person.rise||0)*u,person.y*u+Math.max(h*.23,headroom(w,h,u,.014*(person.scale||1))),person.y*u+h*.81)
@@ -80,10 +80,11 @@ function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,
   if(signFilter&&/\p{L}{2}/u.test(str)&&(Math.abs(x-person.x)>2.4||Math.abs(y-person.y)>2.6))return
   if(str&&X(x)>=-u*.35&&X(x)<=w+u*.35&&Y(y)>0&&Y(y)<h+u*.4)label(x,y+1.25*size,str)
  }
- const rect=(x:number,y:number,b:number,d:number,color:string)=>{if(d>.1&&painter&&WET.has(color)&&painter.pool(c,X(x),Y(y+d),b*u,d*u,u,camera*u,s.t,'water'))return;if(b>=1.4&&d>=.15&&d<=1.2&&b>d*1.6&&painter?.slab(c,X(x),Y(y+d),b*u,d*u,u,g.main?.level??0,camera*u))return;box(X(x),Y(y+d),b*u,d*u,color,3);if(b>=.55&&d>=.15)world('platform',c,X(x),Y(y+d),b*u,d*u,u,color)}
+ const rect=(x:number,y:number,b:number,d:number,color:string)=>{if(painter&&PIT.has(color)&&painter.shaft(c,road,X(x),Y(y+d),b*u,Math.max(d,2.6)*u,u,camera*u))return;if(d>.1&&painter&&WET.has(color)&&painter.pool(c,X(x),Y(y+d),b*u,d*u,u,camera*u,s.t,'water'))return;if(b>=1.4&&d>=.15&&d<=1.2&&b>d*1.6&&painter?.slab(c,X(x),Y(y+d),b*u,d*u,u,g.main?.level??0,camera*u))return;box(X(x),Y(y+d),b*u,d*u,color,3);if(b>=.55&&d>=.15)world('platform',c,X(x),Y(y+d),b*u,d*u,u,color)}
  return {c,u,w,h,X,Y,label,icon,rect,at,box,text,line,draw,oval,poly,star}
 }
 /** Colours of water: a bar in one of them is a pool with waves, never a stone ledge (26 Dec: seven roads had water that looked like a bridge). */
+const PIT=new Set(['#17172b','#24233a','#281724']),SPIKE=new Set(['#69577d','#6e617f','#746779','#f22650']) // the colours of holes and of pointed rocks in the chapters
 const WET=new Set('#166b89 #518b9c #438fac #438fa3 #357e9f #5ba8a7 #2b6688 #509baa #499eb6 #378db0 #213f5c #3178ab #327696 #559aa9 #317ea8 #37677f'.split(' '))
 export function paintScene(c:CanvasRenderingContext2D,g:ReturnType<typeof scene>,main:any,w:number,h:number){
  const {s}=g,p=brush(c,w,h,g),{box,at,X,Y,u,draw,text}=p
