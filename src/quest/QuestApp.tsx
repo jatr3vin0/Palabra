@@ -339,11 +339,15 @@ export function QuestApp(): ReactNode {
     e.session = null;
     e.swipe = false;
     const sc: VillageScene = new VillageScene(v, {
-      touch: (o, _first, found, total) => { setVill({ v, last: o, found, total }); say(touchLine(o.es, o.say)); },
+      touch: (o, first, found, total) => {
+        setVill({ v, last: o, found, total });
+        const done = first && found === total && !S().vdone?.includes(v.id);
+        say(touchLine(o.es, o.say), () => { if (done && e.scene === sc) say(T.villageDone); });
+      },
       complete: () => {
         const s = S();
         const done = (s.vdone ??= []);
-        if (!done.includes(v.id)) { done.push(v.id); s.coins += 8; sc.fx.confetti(720); sc.fx.popup(360, 520, "+8 🪙", "#ffd93d"); commit(); say(T.villageDone); re(); }
+        if (!done.includes(v.id)) { done.push(v.id); s.coins += 8; sc.fx.confetti(720); sc.fx.popup(360, 520, "+8 🪙", "#ffd93d"); commit(); re(); }
       },
     });
     sc.held = (d: Dir) => e.held(d);
@@ -408,7 +412,7 @@ export function QuestApp(): ReactNode {
       unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().route = 40; hub.current?.setRoute(40); },
       engage: (k: string, v?: string) => {   // QA hook (scripts/ui-audit.cjs): open each engagement screen
         if (k === "album") setAlbum(true); else if (k === "league") setLeague(true); else if (k === "parent") setParent(true); else if (k === "rest") setRest(true);
-        else if (k === "village") enterVillage(VILLAGES[0].id); else if (k === "nochest") setChestQ([]); else if (k === "shop") setShop((v as Gear) ?? true); else if (k === "palace") { enterPalaceRef.current(v as Place); if (!v) palace.current?.skip(); } else if (k === "gate") { S().palace = undefined; enterPalaceRef.current(); } else if (k === "bakery") setBakery(true); else if (k === "camino") setPath(true); else if (k === "missions") setMissionsOpen(true); else if (k === "settings") setSettings(true); else if (k === "picker") setPicker(true);
+        else if (k === "village") enterVillage(v ?? VILLAGES[0].id); else if (k === "nochest") setChestQ([]); else if (k === "shop") setShop((v as Gear) ?? true); else if (k === "palace") { enterPalaceRef.current(v as Place); if (!v) palace.current?.skip(); } else if (k === "gate") { S().palace = undefined; enterPalaceRef.current(); } else if (k === "bakery") setBakery(true); else if (k === "camino") setPath(true); else if (k === "missions") setMissionsOpen(true); else if (k === "settings") setSettings(true); else if (k === "picker") setPicker(true);
         else if (k === "forge") setForge({ piece: PIECES[0].id, tier: 2 }); else if (k === "cross") setCross("story"); else if (k === "celeste") setCeleste(true); else if (k === "barrier") setBarrier(0);
         else if (k === "world") setWorld(true); else if (k === "teach") { const l = lessonFor("parejas"); if (l) setMeet({ lesson: l, go: () => {} }); }
         else if (k === "letter") setLetter(true); else if (k === "daily") setDaily({ days: 3, coins: 20, chest: true, rested: true, weeks: 3, weekReset: false });
@@ -542,6 +546,7 @@ export function QuestApp(): ReactNode {
                 {S().pad !== "arrows" && <StickPad eng={eng} rep={false} />}
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <button aria-label="Salir de la aldea" className={`${BTN2} !px-4 !py-2 !text-[26px]`} onClick={() => { stopSpeaking(); say(T.villageLeave); goHub(vill.v.id); }}>🛤️ Salir</button>
+                  <div className="hidden [[data-wide]_&]:block [[data-wide]_&]:flex-1" />
                   <Pill>🔍 {vill.found}/{vill.total}</Pill>
                   <Fit text={vill.v.title.es} max={26} min={18} className="min-w-0 flex-1 text-right font-extrabold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.7)]" />
                 </div>
@@ -563,7 +568,7 @@ export function QuestApp(): ReactNode {
                     </>
                   )}
                   <div className="mt-2 flex justify-end">
-                    <button className={`${BTN1} !px-4 !py-2 !text-[22px]`} onClick={() => { setNoNew(false); const g = FRIENDLY[Math.floor(Math.random() * FRIENDLY.length)]; startGame(g, wordsForVillage(vill.v.id)); }}>🎮 Jugar con estas palabras</button>
+                    <button className={`${vill.found === vill.total ? BTN1 + " pal-next" : BTN2} !px-4 !py-2 !text-[22px]`} onClick={() => { setNoNew(false); const g = FRIENDLY[Math.floor(Math.random() * FRIENDLY.length)]; startGame(g, wordsForVillage(vill.v.id)); }}>🎮 Jugar con estas palabras</button>
                   </div>
                 </div>
               </>

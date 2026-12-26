@@ -44,3 +44,7 @@ The first approach always passes the chained lions. Leaving the gate early keeps
 ## Rewards and results
 
 A win rendered two pages at once. Now the chest comes first, then the result and next step. Its draw is saved on opening. Closing the game before or after that tap restores the same chest, then returns to the journey. Ten taps, two reload points, two browsers, both ways. The daily fixture made no announcement. The reward values are unchanged.
+
+## Villages
+
+The sideways entrance cut off the first row. A star now picks out one discovery. Taps immediately animate and save the object. Walking through mud no longer repeats its line every 1.4 seconds. Both engines tapped all 81 objects across nine villages, rotated, reloaded a partial search and checked the existing eight-coin award once per village.

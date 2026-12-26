@@ -71,6 +71,20 @@ async function main(){
     frames.push({file,at,tap,screen:k})
   }
   await p.waitForTimeout(180);await capture()
+  if(k==='village'){
+    for(let i=0;i<2;i++){
+      for(let j=0;j<2;j++){await p.waitForTimeout(1750);await capture()}
+      const [x,y,word]=await p.evaluate(i=>{
+        const scene=__quest.scene(),o=scene.v.objs[i],wide=innerWidth>innerHeight
+        const scale=wide?innerHeight/640:innerWidth/720
+        return [innerWidth/2+(o.x-360-(wide?scene.aside:0))*scale,(o.y-scene.top(innerHeight/scale))*scale,o.es]
+      },i)
+      await capture(word)
+      await p.touchscreen.tap(x,y)
+      await p.waitForTimeout(220);await capture()
+      assert.equal(await p.evaluate(()=>__quest.scene().found),i+1)
+    }
+  }
   for(const sel of tests[k]){
     await p.waitForTimeout(k==='parent'?420:1350)
     const el=p.locator(sel).last()
