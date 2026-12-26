@@ -1,15 +1,15 @@
 # Palabra word review
 
-**250 of 5,000 checked** · 248 pictures · 2 text-only cards · 112 available examples, including 21 pending corrections.
+**500 of 5,000 checked** · 488 pictures · 12 text-only cards · 319 available examples, including 64 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 13 faults on 13 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 34 faults on 34 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 3 | 10 | 0 |
+| 9 | 25 | 0 |
 
 
-Word or meaning 2 · Sentence 3 · Picture 4 · Look-alike 4 · Artwork 0
+Word or meaning 3 · Sentence 10 · Picture 5 · Look-alike 16 · Artwork 0
 
 ## Highest priority
 
@@ -18,6 +18,12 @@ Word or meaning 2 · Sentence 3 · Picture 4 · Look-alike 4 · Artwork 0
 | 73 | corazón | 1 | “I know it in my heart” loses “está” and changes what is known. | Sé que está en mi corazón. / I know it’s in my heart. |
 | 171 | la fuente | 1 | A stone fountain with a jet is labeled “the spring.” | Use “the fountain” and combine this sense with fuente. Keep natural spring for manantial. |
 | 196 | apunta | 1 | The boy points with his finger. “Aim!” and “Aim at the star” teach a different action. | Keep the art and use “Point!” and “Point at the star.” |
+| 317 | nariz | 1 | “Long nose” teaches long for grande. | She has a big nose. |
+| 391 | caliente | 1 | “Too hot” adds excess to muy caliente. | The water was very hot yesterday. |
+| 418 | bajo | 1 | The arrow marks a short man. “Low, under” and the cat under a chair teach another sense. | Use “short in height” and “Mi hermano es bajo. / My brother is short.” |
+| 454 | comprar | 1 | “Did you decide to buy” leaves the purchase open. Compraste says it happened. | Which shoes did you end up buying? |
+| 456 | sala | 1 | “Classroom” conflicts with the living room and sofa. | Some kids came into the living room. |
+| 500 | reina | 1 | Meeting the queen adds an introduction that haber visto does not imply. | I remember seeing the queen. |
 | 12 | hola | 2 | Hola and saluda both show the same boy waving hello. | Keep them out of the same picture choices. Teach saluda with the command in context. |
 | 22 | barro | 2 | Barro and pisa both show a brown boot in mud. | Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa. |
 | 70 | elige | 2 | Two stacked scenes shrink the check mark and the pointing hand to dots on a phone. | Crop to the top choice and enlarge it. |
@@ -28,12 +34,27 @@ Word or meaning 2 · Sentence 3 · Picture 4 · Look-alike 4 · Artwork 0
 | 186 | padre | 2 | Padre and papá both show a father carrying his son on his shoulders. Both answers fit. | Accept either picture or keep the two apart. |
 | 233 | ella | 2 | Two tiny scenes make ella look like a girl with a dog. The second scene adds a competing subject. | Crop to the top girl and arrow and enlarge both. |
 | 236 | fuera | 2 | Two nearly identical doghouses halve the size of the outside cue. | Use only the upper doghouse and dog, enlarged. |
+| 282 | yelmo | 2 | Yelmo and el casco are mirror-like silver helmets with red plumes. | Reserve this knight helmet for yelmo. Teach el casco separately. |
+| 290 | cámara | 2 | Foto and cámara both feature a large camera. The printed photo is tiny. | Crop foto to its printed portrait. Keep cámara. |
+| 311 | conejo | 2 | “A rabbit has long ears” changes plural to singular and grandes to long. | Rabbits have big ears. |
+| 324 | atrás | 2 | Atrás and adelante have the same up-right arrow. The distant figure looks like a destination. | Keep the boy facing right and move the arrow behind him pointing left. |
+| 333 | hace frío | 2 | Hace frío and frío show the identical shivering child. | Keep the art and separate the two in picture rounds. |
+| 352 | taza | 2 | Taza and café are both steaming cups of coffee. | Remove the liquid and steam from taza. Keep its blue handle and saucer. |
+| 358 | abrir | 2 | Abrir and abre use the same girl opening the door. | Keep the art. Test the command separately from the infinitive. |
+| 387 | cine | 2 | Cine and película both show red seats and a cowboy on screen. | Crop película to the screen. Keep the seats in cine. |
+| 429 | correr | 2 | Correr and corre share the same running boy. | Separate the command and infinitive in picture choices. |
+| 430 | caminar | 2 | Caminar and camina show the same walking boy. | Separate the command and infinitive in picture choices. |
+| 431 | saltar | 2 | Saltar and salta show the same jump over a puddle. | Separate the command and infinitive in picture choices. |
+| 470 | escalera | 2 | The example uses stairs while the art shows a ladder. | Sube por la escalera de mano. / Climb up the ladder. |
+| 486 | cuánto | 2 | Countable candies suggest cuántos. The example asks a price. | Replace the jar with the gift from regalo and put the question mark on a price tag. |
+| 494 | maestro | 2 | Maestro and profesor both show a teacher pointing at a chalkboard. | Accept either or keep them apart. |
+| 495 | alumno | 2 | Alumno and estudiante both show a pupil with backpack and books. | Accept either or keep them apart. |
 
 ## How I checked
 
 I used the game’s ALL_WORDS order at `802e6f61`. It combines 183 duplicate entries, leaving 5,000. CSV IDs come from vocab5000. I used the final picture and English chosen by words.ts, including inherited pictures and curriculum overrides. I matched pending examples by Spanish spelling. A blank example or text-only card is outside the corresponding check.
 
-I saved guesses from numbered, shuffled sheets before matching them to the answers. These are my estimates of what a child might say. I compared small versions side by side and reopened suspected problems large. I reviewed positions 1–250 twice. Pairs flag possible confusion if offered together. The game may already separate some of them.
+I saved guesses from numbered, shuffled sheets before matching them to the answers. These are my estimates of what a child might say. I compared small versions side by side and reopened suspected problems large. I reviewed positions 1–500 twice. Pairs flag possible confusion if offered together. The game may already separate some of them.
 
 ## Blind notes
 
@@ -291,4 +312,251 @@ Sheet # · first impression · teaching position
 246 · telescope · 207<br>
 247 · orange · 93<br>
 248 · baby · 229<br>
+</details>
+
+<details>
+<summary>251–500 · 240 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · feather · 492<br>
+2 · rain · 336<br>
+3 · tomato · 403<br>
+4 · backpack · 491<br>
+5 · A · 326<br>
+6 · soup · 355<br>
+7 · cut · 459<br>
+8 · pencil · 489<br>
+9 · camera · 290<br>
+10 · March · 335<br>
+11 · jump · 431<br>
+12 · fridge · 467<br>
+13 · bus · 476<br>
+14 · juice · 357<br>
+15 · king · 499<br>
+16 · cookie · 411<br>
+17 · clean · 392<br>
+18 · Tuesday · 379<br>
+19 · trash · 466<br>
+20 · street · 471<br>
+21 · pray · 349<br>
+22 · dark · 299<br>
+23 · island · 481<br>
+24 · 0 · 441<br>
+25 · new car · 416<br>
+26 · surprise · 362<br>
+27 · 11 · 292<br>
+28 · 6 · 277<br>
+29 · ladder · 470<br>
+30 · 17 · 439<br>
+31 · man · 261<br>
+32 · cart · 475<br>
+33 · August · 446<br>
+34 · 15 · 339<br>
+35 · market · 472<br>
+36 · potato · 404<br>
+37 · write · 428<br>
+38 · monkey · 371<br>
+39 · mouse · 314<br>
+40 · leaf · 482<br>
+41 · woman · 363<br>
+42 · wet · 341<br>
+43 · frog · 373<br>
+44 · glass · 353<br>
+45 · soap · 461<br>
+46 · sea · 480<br>
+47 · girl · 263<br>
+48 · open · 358<br>
+49 · tall · 417<br>
+50 · letter · 252<br>
+51 · 3 · 274<br>
+52 · storm · 484<br>
+53 · Thursday · 380<br>
+54 · 4 · 275<br>
+55 · time · 332<br>
+56 · drink · 270<br>
+57 · spring · 448<br>
+58 · fork · 460<br>
+59 · bear · 372<br>
+60 · 14 · 377<br>
+61 · like · 348<br>
+62 · grandma · 316<br>
+63 · hot · 391<br>
+64 · Friday · 381<br>
+65 · chicken · 305<br>
+66 · October · 345<br>
+67 · Monday · 378<br>
+68 · happy · 306<br>
+69 · sad · 307<br>
+70 · teach · 494<br>
+71 · bad · 413<br>
+72 · 16 · 393<br>
+73 · cloudy · 295<br>
+74 · full · 422<br>
+75 · hot · 384<br>
+76 · hat · 310<br>
+77 · boy · 262<br>
+78 · walk · 430<br>
+79 · December · 450<br>
+80 · duck · 312<br>
+81 · rose · 488<br>
+82 · cake · 410<br>
+83 · farmer · 498<br>
+84 · queen · 500<br>
+85 · mouth · 267<br>
+86 · leg · 320<br>
+87 · strong · 427<br>
+88 · bananas · 304<br>
+89 · far · 324<br>
+90 · animals · 483<br>
+91 · repeat · 321<br>
+92 · shirt · 308<br>
+93 · tired · 424<br>
+94 · May · 444<br>
+95 · 20 · 440<br>
+96 · arm · 319<br>
+97 · pig · 313<br>
+98 · kitchen · 455<br>
+99 · Spanish · 328<br>
+100 · crate · 465<br>
+101 · today · 364<br>
+102 · bike · 478<br>
+103 · what time · 451<br>
+104 · run · 429<br>
+105 · July · 340<br>
+106 · TV · 382<br>
+107 · hospital · 294<br>
+108 · April · 389<br>
+109 · 12 · 334<br>
+110 · sunny · 443<br>
+111 · 25th · 288<br>
+112 · 2 · 273<br>
+113 · snowman · 445<br>
+114 · truck · 477<br>
+115 · where · 301<br>
+116 · face · 350<br>
+117 · ear · 318<br>
+118 · stove · 468<br>
+119 · who · 346<br>
+120 · roof · 457<br>
+121 · coffee · 255<br>
+122 · Sunday · 331<br>
+123 · head · 265<br>
+124 · gray · 487<br>
+125 · rabbit · 311<br>
+126 · 1 · 272<br>
+127 · paper · 490<br>
+128 · music box · 414<br>
+129 · go · 323<br>
+130 · watermelon · 408<br>
+131 · armchair · 469<br>
+132 · bottle · 464<br>
+133 · peace · 303<br>
+134 · sock · 368<br>
+135 · church · 473<br>
+136 · policeman · 390<br>
+137 · mirror · 463<br>
+138 · college · 388<br>
+139 · soil · 258<br>
+140 · fall · 396<br>
+141 · cold · 333<br>
+142 · 10 · 281<br>
+143 · wash · 438<br>
+144 · donkey · 398<br>
+145 · dry · 447<br>
+146 · turtle · 374<br>
+147 · winter · 300<br>
+148 · living room · 456<br>
+149 · meat · 402<br>
+150 · old · 337<br>
+151 · sun · 325<br>
+152 · talk · 453<br>
+153 · helmet · 282<br>
+154 · eye · 266<br>
+155 · class · 496<br>
+156 · cook · 437<br>
+157 · radio · 386<br>
+158 · ugly · 415<br>
+159 · September · 298<br>
+160 · summer · 342<br>
+161 · seasons · 329<br>
+162 · empty · 423<br>
+163 · rooster · 399<br>
+164 · lemon · 406<br>
+165 · elephant · 375<br>
+166 · November · 394<br>
+167 · nose · 317<br>
+168 · rain · 479<br>
+169 · pants · 309<br>
+170 · 5 · 276<br>
+171 · apple · 254<br>
+172 · which · 302<br>
+173 · ice cream · 409<br>
+174 · late · 365<br>
+175 · hair · 351<br>
+176 · professor · 383<br>
+177 · 7 · 278<br>
+178 · short · 420<br>
+179 · wind · 287<br>
+180 · doctor · 497<br>
+181 · grandpa · 315<br>
+182 · floor · 458<br>
+183 · onion · 405<br>
+184 · good · 257<br>
+185 · strawberry · 407<br>
+186 · angry · 425<br>
+187 · close · 359<br>
+188 · gift · 256<br>
+189 · dirty · 421<br>
+190 · fish · 401<br>
+191 · 9 · 280<br>
+192 · cold · 338<br>
+193 · student · 495<br>
+194 · eat · 269<br>
+195 · numbers · 327<br>
+196 · sing · 432<br>
+197 · brain · 395<br>
+198 · read · 361<br>
+199 · cry · 434<br>
+200 · January · 385<br>
+201 · skirt · 367<br>
+202 · village · 474<br>
+203 · 13 · 376<br>
+204 · student · 286<br>
+205 · cinema · 387<br>
+206 · towel · 462<br>
+207 · swim · 436<br>
+208 · how many · 486<br>
+209 · scissors · 493<br>
+210 · hand · 264<br>
+211 · phone · 289<br>
+212 · February · 442<br>
+213 · healthy · 296<br>
+214 · garden · 283<br>
+215 · flag · 251<br>
+216 · 18 · 297<br>
+217 · school · 285<br>
+218 · weather · 343<br>
+219 · coffee · 352<br>
+220 · short · 418<br>
+221 · spoon · 354<br>
+222 · buy · 454<br>
+223 · dance · 433<br>
+224 · grow · 253<br>
+225 · sick · 426<br>
+226 · hen · 400<br>
+227 · sleep · 271<br>
+228 · laugh · 435<br>
+229 · foot · 268<br>
+230 · clothes · 366<br>
+231 · cap · 370<br>
+232 · play · 360<br>
+233 · rice · 356<br>
+234 · 8 · 279<br>
+235 · sugar · 412<br>
+236 · June · 293<br>
+237 · coat · 369<br>
+238 · long · 419<br>
+239 · 19 · 344<br>
+240 · ready · 322<br>
 </details>

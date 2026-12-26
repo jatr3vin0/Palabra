@@ -2,6 +2,12 @@ id,word,child,fault,severity,fix,position,kind
 corazon,corazón,heart,“I know it in my heart” loses “está” and changes what is known.,1,Sé que está en mi corazón. / I know it’s in my heart.,73,Sentence
 la_fuente,la fuente,fountain,A stone fountain with a jet is labeled “the spring.”,1,Use “the fountain” and combine this sense with fuente. Keep natural spring for manantial.,171,Word or meaning
 apunta,apunta,point,The boy points with his finger. “Aim!” and “Aim at the star” teach a different action.,1,Keep the art and use “Point!” and “Point at the star.”,196,Word or meaning
+nariz,nariz,nose,“Long nose” teaches long for grande.,1,She has a big nose.,317,Sentence
+caliente,caliente,hot,“Too hot” adds excess to muy caliente.,1,The water was very hot yesterday.,391,Sentence
+bajo_2,bajo,short,"The arrow marks a short man. “Low, under” and the cat under a chair teach another sense.",1,Use “short in height” and “Mi hermano es bajo. / My brother is short.”,418,Word or meaning
+comprar,comprar,buy,“Did you decide to buy” leaves the purchase open. Compraste says it happened.,1,Which shoes did you end up buying?,454,Sentence
+sala,sala,living room,“Classroom” conflicts with the living room and sofa.,1,Some kids came into the living room.,456,Sentence
+reina,reina,queen,Meeting the queen adds an introduction that haber visto does not imply.,1,I remember seeing the queen.,500,Sentence
 hola,hola,hello,Hola and saluda both show the same boy waving hello.,2,Keep them out of the same picture choices. Teach saluda with the command in context.,12,Look-alike
 barro,barro,mud,Barro and pisa both show a brown boot in mud.,2,Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa.,22,Look-alike
 elige,elige,choose,Two stacked scenes shrink the check mark and the pointing hand to dots on a phone.,2,Crop to the top choice and enlarge it.,70,Picture
@@ -12,3 +18,18 @@ saluda,saluda,hello,“Wave” requires a gesture that saluda does not specify.,
 padre,padre,dad,Padre and papá both show a father carrying his son on his shoulders. Both answers fit.,2,Accept either picture or keep the two apart.,186,Look-alike
 ella,ella,girl and dog,Two tiny scenes make ella look like a girl with a dog. The second scene adds a competing subject.,2,Crop to the top girl and arrow and enlarge both.,233,Picture
 fuera,fuera,dog outside,Two nearly identical doghouses halve the size of the outside cue.,2,"Use only the upper doghouse and dog, enlarged.",236,Picture
+yelmo,yelmo,helmet,Yelmo and el casco are mirror-like silver helmets with red plumes.,2,Reserve this knight helmet for yelmo. Teach el casco separately.,282,Look-alike
+camara,cámara,camera,Foto and cámara both feature a large camera. The printed photo is tiny.,2,Crop foto to its printed portrait. Keep cámara.,290,Look-alike
+conejo,conejo,rabbit,“A rabbit has long ears” changes plural to singular and grandes to long.,2,Rabbits have big ears.,311,Sentence
+atras,atrás,far,Atrás and adelante have the same up-right arrow. The distant figure looks like a destination.,2,Keep the boy facing right and move the arrow behind him pointing left.,324,Look-alike
+hace_frio,hace frío,cold,Hace frío and frío show the identical shivering child.,2,Keep the art and separate the two in picture rounds.,333,Look-alike
+taza,taza,coffee,Taza and café are both steaming cups of coffee.,2,Remove the liquid and steam from taza. Keep its blue handle and saucer.,352,Look-alike
+abrir,abrir,open,Abrir and abre use the same girl opening the door.,2,Keep the art. Test the command separately from the infinitive.,358,Look-alike
+cine,cine,cinema,Cine and película both show red seats and a cowboy on screen.,2,Crop película to the screen. Keep the seats in cine.,387,Look-alike
+correr,correr,run,Correr and corre share the same running boy.,2,Separate the command and infinitive in picture choices.,429,Look-alike
+caminar,caminar,walk,Caminar and camina show the same walking boy.,2,Separate the command and infinitive in picture choices.,430,Look-alike
+saltar,saltar,jump,Saltar and salta show the same jump over a puddle.,2,Separate the command and infinitive in picture choices.,431,Look-alike
+escalera,escalera,ladder,The example uses stairs while the art shows a ladder.,2,Sube por la escalera de mano. / Climb up the ladder.,470,Sentence
+cuanto,cuánto,how many,Countable candies suggest cuántos. The example asks a price.,2,Replace the jar with the gift from regalo and put the question mark on a price tag.,486,Picture
+maestro,maestro,teach,Maestro and profesor both show a teacher pointing at a chalkboard.,2,Accept either or keep them apart.,494,Look-alike
+alumno,alumno,student,Alumno and estudiante both show a pupil with backpack and books.,2,Accept either or keep them apart.,495,Look-alike
