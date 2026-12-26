@@ -44,7 +44,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  const heat=(x:number)=>s.clean||s.room===4&&((s.valves&(x<45?1:x<75?2:4))||s.valves===7)||s.room===2&&s.jam&&x===23?0:(s.clock+x*.09+seed*.28)%4.1;
  const tide=()=>Math.cos(s.clock*1.64+seed*.3);
  const cage=(x:number)=>s.inn&&s.steady?1:s.stopper?0:(1+Math.sin(s.clock*1.8+(x===64?Math.PI:0)))*.5;
- const rakeX=(x:number)=>x+(s.halt?0:6*Math.sin(s.clock*1.65+x+seed*.12));
+ const rakeX=(x:number)=>x+(s.halt?0:6*Math.sin((s.paired?s.enemyTime:s.clock)*1.65+x+seed*.12));
  const swingX=(x:number)=>x+(s.steady&&x===49?5:0)+Math.sin(s.clock*1.85+seed*.09+x)*((s.clean||s.steady)?2.1:5.3);
  const wrongButtons:Record<string,string>={
   land:'Aterriza sobre la plataforma',jump:'Salta',bounce:'Salta y cae encima',
@@ -167,7 +167,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  function near(x:number,y:number,r=1.23){return Math.abs(s.x-x)<r&&Math.abs(s.y-y)<1.1}
  // Even a tap should clear a standard two-unit ledge. A long press
  // still gives the full arc, and releasing a boost still trims it.
- function releaseJump(){if(s.jumps&&s.v>4)s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
+ function releaseJump(){if(s.jumps&&s.v>4&&!(s.work&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
  function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  function down(){
   if(s.done||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil)return;
@@ -258,7 +258,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     case 'serve':case 'pour':case 'unlock':case 'fragile':
      if(!s.carry){refused(op==='unlock'?'Trae la llave':op==='pour'?'Recoge lo que vas a verter':'Recoge lo que vas a entregar');return}flash(op==='pour'?'¡Fuego apagado!':op==='unlock'?'¡Arco abierto!':'¡Entregado!');break;
     case 'light':s.lit=true;break;
-    case 'use':break;
+    case 'use':if(s.paired&&s.work&&!s.n)s.halt=3;break;
     case 'chase':if(s.arbor||s.mounts||s.abyss||s.tombs||s.city)s.checkpoint=[x,y];s.chaser=Math.max(0,s.x-4);s.chaseDelay=2;flash('¡Corre! →');break;
     case 'warp':s.mirror=12;position(arg!,0);break;
     case 'buy':if(s.coins-s.spent<arg!){refused('Te faltan monedas');return}s.spent+=arg!;s.carry='basket';flash('Cesta · −3');break;
@@ -384,6 +384,14 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     s.stun=2.5;if(contact('Cadena · Mantén Acción','Cadena/'+p.x)){s.wind=.9;s.vx=-8;flash('Mantén Acción')}if(s.done)return
    }
    if(s.work&&!s.halt&&!s.stun)for(const p of items[s.room]){
+   if(p.art==='rake'&&s.paired){
+    // The moving teeth sweep a coin into the air. Jump for it or
+    // leave it behind. Nothing at floor level can steal a word.
+    if(!p.taken&&s.y>p.y+1.15&&!s.ground&&near(rakeX(p.x),p.y+2.1,.85)){
+     p.taken=true;coin(2)
+    }
+    continue
+   }
    if(p.art==='rake'&&near(rakeX(p.x),p.y,.58)&&s.y<p.y+.45){
     s.stun=2.3;if(contact('Salta sobre el rastrillo','Salta sobre el rastrillo/'+p.x)){s.vx=-9;s.wind=.46;s.v=4.5;s.ground=false;flash('¡Salta sobre el rastrillo!');send('buzz')}if(s.done)return
    }
@@ -424,7 +432,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.buffer>0&&(s.coyote||s.jumps<2)){
    if(op==='echo'&&near(x,y)&&s.ground){s.echo++;flash(task()[0]+' '+s.echo+'/2');if(s.echo===2){s.echo=0;earn();return}}
    if(s.carry==='egg'){miss(false,'No saltes con el huevo',false,true);return}
-   s.v=s.boost>.56?19.7:s.coyote?11.7:10.6;s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
+   s.v=s.boost>.56?19.7:s.coyote?(s.work&&s.paired&&!s.n&&s.phase?14.6:11.7):10.6;s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
   }
   const speed=s.city&&s.n!==5&&s.n!==19?4.04:s.trellis?4.52:s.abyss&&s.n!==4&&s.n!==17?5.17:s.mounts&&s.room!==3?4.62:s.prison?4.28:s.garden&&s.room!==2?3.76:s.trial&&s.room!==3&&s.room!==0?4.45:s.cavern&&s.room!==1?4.78:s.stroll?2.7:s.twins&&s.red?6.25:s.wind?2.7:s.carry==='egg'?3.2:s.mirror?6.35:5.65;
   if(s.cart){s.vx=7.5;const rail=s.rails.find(a=>Math.abs(s.x-a)<.38);if(rail!==undefined&&s.y<s.fromY+1){if(resolveHeartHit(s,send)==='ended')return;send('impact','Barrera · Salta antes');position(s.depart,s.fromY);flash('¡Salta antes de la barrera!');return}
@@ -457,7 +465,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -531,6 +539,9 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     s.pushed+=dt*s.vx*.65;s.x=x+s.pushed-.87*d;
     if((x+s.pushed-arg!)*d>=0){if(k==='statue')s.steady=true;if(k==='barrel')s.clean=5;if(k==='crate')s.hatch=true;earn();return}
    }
+  }
+  if(s.work&&s.paired&&!s.n&&s.ground&&near(x,y,.65)){
+   down();return
   }
   if(s.bath&&s.paired&&op==='board'&&s.ground&&near(x,y,.64)){down();return}
   // The landing bell and the plane are on the same runway. Running
