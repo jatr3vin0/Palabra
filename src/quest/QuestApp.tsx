@@ -402,7 +402,7 @@ export function QuestApp(): ReactNode {
         if (id === "exit") { stopSpeaking(); goHub(); return; }
         if (id === "view") { say(T.viewP); return; }
         sc.setFrozen(true);
-        if (id === "forge") { say(T.armorP); setShop(upgradable()[0] ?? true); } else if (id === "food") { say(T.supperP); setBakery(true); } else { say(T.studyP); setAlbum(true); }
+        if (id === "forge") { say(T.armorP); setShop(upgradable()[0] ?? true); } else if (id === "food") { say(T.supperP); setBakery(true); } else { setAlbum(true); }
       },
     }, first ? undefined : to, first);
     sc.held = (d: Dir) => e.held(d);
@@ -675,7 +675,7 @@ export function QuestApp(): ReactNode {
                 </div>
                 <div className="absolute right-3 top-[116px] flex flex-col gap-3 [[data-wide]_&]:right-[312px] [[data-wide]_&]:top-3 [[data-wide]_&]:flex-row-reverse [[data-wide]_&]:items-center">
                   {shows("map") && <button aria-label="El mapa" className={`${BTN2} !rounded-full !p-2 !text-[34px] ring-4 ring-amber-300`} onClick={() => { setWorld(true); hub.current?.setFrozen(true); }}>🗺️</button>}
-                  {shows("album") && <button aria-label="Álbum" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setAlbum(true); hub.current?.setFrozen(true); say(T.album); }}>📖</button>}
+                  {shows("album") && <button aria-label="Álbum" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setAlbum(true); hub.current?.setFrozen(true); }}>📖</button>}
                   {shows("league") && engageState().parent.competition && <button aria-label="Liga" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setLeague(true); hub.current?.setFrozen(true); }}>🏆</button>}
                   <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-amber-700 shadow" title="millas">🥾 {Math.round(engageState().miles)}</div>
                   {engageState().ws.n > 0 && <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-red-600 shadow" title="semanas">🔥 {engageState().ws.n}</div>}
@@ -720,7 +720,7 @@ export function QuestApp(): ReactNode {
             {/* ------------------------------------------------ RESULT */}
             {screen === "play" && !onPath && <Toasts items={toasts} />}
             {screen === "play" && <GoldenRibbon />}
-            {album && <AlbumPanel route={route()} say={say} onClose={() => { setAlbum(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); }} />}
+            {album && <AlbumPanel wide={wide} play={journeyPlay(() => { setAlbum(false); palace.current?.setFrozen(false); })} route={route()} say={say} onClose={() => { setAlbum(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); }} />}
             {league && <LeaguePanel wide={wide} hero={() => <HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} play={journeyPlay(() => setLeague(false))} say={say} onClose={() => { setLeague(false); hub.current?.setFrozen(false); }} />}
             {parent && <ParentPanel onClose={() => { setParent(false); hub.current?.setFrozen(false); }} />}
             {rest && <RestPanel onParent={() => { setRest(false); setParent(true); }} onClose={() => setRest(false)} />}

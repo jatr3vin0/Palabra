@@ -1,6 +1,6 @@
 /** @jsxImportSource ~/quest/paint */
-import { useLayoutEffect, type ReactNode } from "react";
-import { speakSpanish, stopSpeaking } from "~/lib/voice";
+import { useLayoutEffect, useState, type ReactNode } from "react";
+import { speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
 import { artSrc } from "./art";
 import { Art } from "./PicView";
 
@@ -30,8 +30,19 @@ export function JourneyPanel({ page, scene, line, emblem, tools, onClose, childr
 }
 
 export function PlayPicture({ image, onGo }: { image: ReactNode; onGo: () => void }) {
-  return <button aria-label="¡Jugar!" className="pal-next flex min-h-[108px] min-w-[284px] items-center justify-center gap-8 rounded-full border-[5px] border-amber-100 bg-emerald-600 px-10 text-[58px] leading-none text-white shadow-[0_9px_0_#064e3b] active:scale-95" onClick={onGo}>
-    {image}<span>▶</span>
+  const [waiting, wait] = useState(false);
+  useLayoutEffect(() => {
+    if (!waiting) return;
+    const until = performance.now() + 4000;
+    const id = window.setInterval(() => {
+      if (voicePhase() !== "idle" && performance.now() < until) return;
+      window.clearInterval(id);
+      onGo();
+    }, 55);
+    return () => window.clearInterval(id);
+  }, [waiting]);
+  return <button aria-label="¡Jugar!" className="pal-next flex min-h-[108px] min-w-[284px] items-center justify-center gap-8 rounded-full border-[5px] border-amber-100 bg-emerald-600 px-10 text-[58px] leading-none text-white shadow-[0_9px_0_#064e3b] active:scale-95" disabled={waiting} onClick={()=>voicePhase()==="idle" ? onGo() : wait(true)}>
+    {image}<span className={waiting ? "animate-pulse" : ""}>▶</span>
   </button>;
 }
 

@@ -17,7 +17,7 @@ const tests={
   villageWin:['[aria-label=Abrir]','button:has-text("Genial")'],
   adventure:['[data-adventure] section:first-child > button:first-of-type','[data-adventure] .pal-next'],
   adventureWin:['[aria-label=Abrir]','button:has-text("Genial")'],
-  win:['[aria-label=Abrir]','button:has-text("Genial")','[data-coins]'],lose:[],daily:[],album:['[data-album-prev]','[data-album-next]'],collection:['[data-collected]:first-of-type','[data-album-next]'],station:['[data-game].pal-next'],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:['[data-mission-next]','[data-mission-prev]','[data-mode="1"]','[data-mode="2"]','[data-mode="0"]','[data-mission="parejas:libre"]','[data-topic]:nth-child(2)','[data-journey=missions] .pal-next'],league:['[data-standing]','[data-standing]','[data-journey=league] .pal-next'],camino:['[data-units]','[data-journey=progress] [data-close]','[data-practice]','[data-journey=progress] [data-close]','[data-journey=progress] .pal-next'],picker:['[data-suggestion]:first-child'],celeste:[],visitor:[]
+  win:['[aria-label=Abrir]','button:has-text("Genial")','[data-coins]'],lose:[],daily:[],album:['[data-album-prev]','[data-album-next]','[data-ink]','[data-journey=album] .pal-next'],collection:['[data-collected]:first-of-type','[data-collected]:nth-child(2)','[data-preview]','[data-more-cards]','[data-album-next]'],station:['[data-game].pal-next'],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:['[data-mission-next]','[data-mission-prev]','[data-mode="1"]','[data-mode="2"]','[data-mode="0"]','[data-mission="parejas:libre"]','[data-topic]:nth-child(2)','[data-journey=missions] .pal-next'],league:['[data-standing]','[data-standing]','[data-journey=league] .pal-next'],camino:['[data-units]','[data-journey=progress] [data-close]','[data-practice]','[data-journey=progress] [data-close]','[data-journey=progress] .pal-next'],picker:['[data-suggestion]:first-child'],celeste:[],visitor:[]
 }
 async function main(){
  const b=await ({chromium,webkit})[engine].launch(),errors=[]
@@ -123,6 +123,10 @@ async function main(){
   const data=await p.evaluate(()=>({voices:vs,sounds:__quest.sounds,route:__quest.route(),phase:document.querySelector('[data-meet]')?.dataset.meet}))
   for(const v of data.voices)v.text=names[v.src]||v.src
   fs.writeFileSync(dir+'/film.json',JSON.stringify({t0,frames,...data}))
+  if(k==='album'){
+    for(const line of ['Mi álbum','Las cartas repetidas se vuelven tinta.'])assert.ok(data.voices.some(v=>v.text===line&&v.end&&v.end-v.at+120>=v.duration*1000),line)
+    assert.equal(await p.locator('[data-journey=album]').count(),0)
+  }
   if(k==='sentences'){
     assert.equal(data.voices.length,1,'one call for the sentence')
     const v=data.voices[0]

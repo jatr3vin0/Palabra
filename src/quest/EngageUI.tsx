@@ -142,65 +142,90 @@ function Reward({ g }: { g: Grant }) {
 }
 
 // ---------------------------------------------------------------- album
-export function AlbumPanel({ route, onClose, say }: { route: number; onClose: () => void; say: (t: string) => void }) {
+export function AlbumPanel({ route, onClose, say, play, wide }: { play: ReactNode; wide: boolean; route: number; onClose: () => void; say: (t: string) => void }) {
   const last = Math.min(route, STATIONS.length - 1);
   const [st, setSt] = useState(() => {
     for (let i = last; i >= 0; i--) if (setProgress(i).have) return i;
     return last;
   });
   const [listening, listen] = useState("");
-  const turn = (i: number) => { listen(""); setSt(i); speakSpanish(STATIONS[i].es); };
+  const [offset, setOffset] = useState(0);
+  const turn = (i: number) => { setOffset(0); listen(""); setSt(i); speakSpanish(STATIONS[i].es); };
   const [, force] = useState(0);
   const e = E(), words = useMemo(() => stationWords(st), [st]), prog = setProgress(st);
   const canCraft = e.ink >= CFG.ink.inkPerCard;
-  const empty = !prog.have && !canCraft;
   // Keep the original slot under the finger when a card is made.
   const slots = useMemo(() => words.slice().sort((a, b) => Number(!!e.words[b.id]?.col) - Number(!!e.words[a.id]?.col)), [words, e]);
   const cards = Object.values(e.words).filter((x) => x.col).length;
-  const doCraft = (id: string) => { const g = craft(id); if (g) { force((x) => x + 1); say(BY_ID[id]?.es ?? ""); } };
+  const available = slots.filter(w=>e.words[w.id]?.col || (canCraft && rarityOf(w.id)==="common"));
+  const perPage = wide ? 4 : 6;
+  const start = Math.floor(Math.min(offset,Math.max(0,available.length-1))/perPage)*perPage;
+  const page = available.slice(start,start+perPage);
+  const selected = page.find(w => w.id === listening) ?? page.find(w => e.words[w.id]?.col);
+  const doCraft = (id: string) => { if (craft(id)) { force(x => x + 1); listen(id); say(BY_ID[id].es); } };
+  const ink = <Art n="r-inkpurple" px={62} />;
   return (
-    <Card list onClose={onClose} title={<div className="flex items-center gap-3"><div className="text-[44px]">📖</div><div className="flex-1"><div className="text-[36px] font-extrabold text-slate-800">Mi álbum</div><Gl en="My album" /></div>
-        <div className="rounded-2xl bg-fuchsia-100 px-3 py-1 text-[26px] font-extrabold text-fuchsia-700"><CardBack px={30} /> {cards}</div>
-        <div className="rounded-2xl bg-indigo-100 px-3 py-1 text-[26px] font-extrabold text-indigo-700">🪶 {e.ink}</div></div>}>
-      <div className="mt-2 flex items-center gap-2">
-        <button className={`${B2} !px-4 !py-1`} disabled={st <= 0} data-album-prev onClick={() => turn(st - 1)}>◀</button>
-        <div className="flex-1 text-center"><div className="text-[26px] font-extrabold text-slate-800">{STATIONS[st].es}</div><div className="text-[20px] font-bold text-slate-500">{prog.have}/{prog.total} · {STATIONS[st].band}</div></div>
-        <button className={`${B2} !px-4 !py-1`} data-album-next disabled={st >= last} onClick={() => turn(st + 1)}>▶</button>
-      </div>
-      <div className={empty ? "[[data-wide]_&]:grid [[data-wide]_&]:grid-cols-2 [[data-wide]_&]:items-center [[data-wide]_&]:gap-6" : ""}>
-        {empty ? (
-          <div className="relative my-4 flex items-center justify-center overflow-hidden rounded-[36px] bg-gradient-to-b from-indigo-950 via-blue-900 to-cyan-700 py-4 shadow-inner">
-            <span className="-rotate-12"><CardBack px={110} /></span>
-            <span className="pal-rattle drop-shadow-xl"><Art n="chestopen" px={210} /></span>
-            <span className="rotate-12"><CardBack px={110} /></span>
-          </div>
+    <JourneyPanel page="album" line="Mi álbum" scene={`r${String(Math.min(st,39)).padStart(2,"0")}`} emblem={<Art n="bookpile" px={58} />}
+      onClose={onClose} action={play} tools={<div className="ml-auto flex items-center gap-2 rounded-full bg-indigo-950/90 px-4 py-1 text-[28px]"><CardBack px={44} />{cards}{ink}{e.ink}</div>}>
+      <div className="grid h-full grid-rows-[auto_1fr_1fr] gap-5 [[data-wide]_&]:grid-cols-[.8fr_1fr] [[data-wide]_&]:grid-rows-[auto_1fr]">
+        <div className="flex items-center gap-3 rounded-full bg-indigo-950/85 p-2 [[data-wide]_&]:col-start-2">
+          <button className={B2} disabled={st <= 0} data-album-prev onClick={() => turn(st - 1)}>◀</button>
+          <button className="min-w-0 flex-1" data-line={STATIONS[st].es} onClick={()=>say(STATIONS[st].es)}>
+            <Fit text={STATIONS[st].es} max={31} min={22} className="font-black leading-tight" />
+            <div className="mt-1 flex items-center gap-3 text-[24px]"><Meter value={prog.have} total={prog.total} />{prog.have}/{prog.total}</div>
+          </button>
+          <button className={B2} data-album-next disabled={st >= last} onClick={() => turn(st + 1)}>▶</button>
+        </div>
+        <div className="flex min-h-0 min-w-0 items-center justify-center [[data-wide]_&]:col-start-1 [[data-wide]_&]:row-span-2 [[data-wide]_&]:row-start-1">
+          {selected ? (
+            <button key={selected.id} data-preview data-line={selected.es} onClick={()=>say(selected.es)}
+              className={`relative flex h-full w-[86%] flex-col items-center justify-center rounded-[52px] border-[10px] border-amber-300 px-5 shadow-2xl [animation:palabra-pop_.4s_ease-out] active:scale-95 ${RAR[rarityOf(selected.id)]}`}>
+              <span className="absolute left-5 top-5 text-[52px]">{STATE_ICON[stateIndex(selected.id)]}</span>
+              <span className="absolute right-5 top-5"><Art n="e-sound" px={65} /></span>
+              <Pic e={selected.emoji} px={wide?184:284} />
+              <Fit own text={selected.es} max={52} min={25} className="w-full leading-tight" />
+              {S().immersion<2 && <span data-en className="w-full"><Fit text={selected.en.split(/[;(]/)[0].trim()} max={29} min={19} className="leading-tight" /></span>}
+            </button>
+          ) : (
+            <div key={st} className="flex items-center justify-center drop-shadow-xl">
+              <span className="-mr-14 -rotate-12"><CardBack px={195} /></span>
+              <span className="pal-rattle z-10"><Art n="chestopen" px={385} /></span>
+              <span className="-ml-14 rotate-12"><CardBack px={195} /></span>
+            </div>
+          )}
+        </div>
+        {!page.length ? (
+          <button data-ink className="flex items-center justify-center gap-5 self-center rounded-[48px] bg-indigo-950/90 py-7 text-[54px] shadow-lg active:scale-95"
+            onClick={()=>say("Las cartas repetidas se vuelven tinta.")}>
+            <span className="-rotate-12"><CardBack px={145} /></span><span className="-ml-16 rotate-12"><CardBack px={145} /></span>
+            <span className="text-amber-300 [animation:pal-bob_2s_infinite]">➜</span><Art n="r-inkpurple" px={154} /><Art n="e-sound" px={60} />
+          </button>
         ) : (
-        <div key={st} className="my-3 grid grid-cols-3 gap-3 [[data-wide]_&]:grid-cols-6">
-          {slots.map((w) => {
-            const got = !!e.words[w.id]?.col, r = rarityOf(w.id);
-            if (!got && (!canCraft || r !== "common")) return null;
-            return got ? (
-              <button data-collected key={w.id} onClick={() => { listen(w.id); say(w.es); }} className={`relative flex min-h-[186px] min-w-0 flex-col items-center justify-center rounded-3xl p-2 shadow-md active:scale-95 ${RAR[r]} ${listening === w.id ? "ring-4 ring-cyan-500" : ""}`}>
-                <span className="absolute right-2 top-1 text-[24px]">{STATE_ICON[stateIndex(w.id)]}</span>
-                <Pic e={w.emoji} px={96} />
-                <Fit own text={w.es} max={28} min={18} className="w-full text-center font-extrabold" />
-                {S().immersion < 2 && <span data-en className="w-full"><Fit text={w.en.split(/[;(]/)[0].trim()} max={21} min={16} className="text-center font-bold" /></span>}
-              </button>
-            ) : (
-              <button key={w.id} onClick={() => doCraft(w.id)} aria-label="Carta vacía" className="flex min-h-[186px] flex-col items-center justify-center gap-2 rounded-3xl bg-indigo-100 text-[24px] font-bold text-indigo-800 ring-2 ring-indigo-400">
-                <CardBack px={88} /><span>🪶 {CFG.ink.inkPerCard}</span>
-              </button>
-            );
-          })}
-        </div>
+          <div className="flex min-h-0 items-center gap-3 rounded-[36px] bg-indigo-950/80 p-4">
+            <div key={st+":"+start} className="grid h-full min-w-0 flex-1 grid-cols-3 grid-rows-2 gap-4 [[data-wide]_&]:grid-cols-4 [[data-wide]_&]:grid-rows-1">
+            {page.map(w => {
+              const got = !!e.words[w.id]?.col, r = rarityOf(w.id);
+              return got ? (
+                <button data-collected key={w.id} data-line={w.es} onClick={() => { listen(w.id); say(w.es); }}
+                  className={`flex min-h-0 min-w-0 flex-col items-center justify-center rounded-3xl p-2 shadow-md active:scale-95 ${RAR[r]} ${selected?.id===w.id ? "ring-[7px] ring-amber-300" : ""}`}>
+                  <Pic e={w.emoji} px={108} />
+                  <Fit own text={w.es} max={28} min={17} className="w-full leading-tight" />
+                </button>
+              ) : (
+                <button data-craft key={w.id} onClick={()=>doCraft(w.id)} aria-label="Carta vacía" className="flex min-h-0 flex-col items-center justify-center rounded-3xl bg-indigo-100 text-[29px] text-indigo-900 active:scale-95">
+                  <CardBack px={95} /><span className="flex items-center">{ink}{CFG.ink.inkPerCard}</span>
+                </button>
+              );
+            })}
+            </div>
+            {available.length>perPage && <button data-more-cards className="flex h-full w-[90px] flex-col items-center justify-center gap-4 rounded-3xl bg-indigo-800 text-[28px] active:scale-95"
+              onClick={()=>{ const next=start+perPage<available.length ? start+perPage : 0; setOffset(next); listen(""); const card=available[next]; say(e.words[card.id]?.col ? card.es : "Cambio tinta por cartas."); }}>
+              <span className="text-[43px]">▶</span>{1+start/perPage}/{Math.ceil(available.length/perPage)}
+            </button>}
+          </div>
         )}
-        <div>
-        <div className="mt-2 text-center text-[18px] font-semibold text-slate-500">{e.ink >= CFG.ink.inkPerCard ? "Toca una carta vacía para crearla con tinta." : "Las cartas repetidas se vuelven tinta."}</div>
-        <Gl en={e.ink >= CFG.ink.inkPerCard ? "Tap an empty card to craft it with ink." : "Duplicate cards turn into ink."} className="!text-center" />
-        <div className="mt-3 text-center"><button className={B1} onClick={onClose}>Volver</button></div>
-        </div>
       </div>
-    </Card>
+    </JourneyPanel>
   );
 }
 

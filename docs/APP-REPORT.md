@@ -100,3 +100,7 @@ Adventure now opens at the first unfinished level, with eight painted landscapes
 [Progress](app/compare-camino.webp) puts the child on a trail from A0 to B2. The books open unit counts and recorded verses. The rewind button opens difficult words. Roads and learned words have separate bars. Checked all five levels and eight difficult words. Browsing changed no learning records.
 
 [Sentence train](app/sentences-p.html) now shows the whole recorded line in order before the child can answer. The first runs exposed “a”, “esa” and “sobre” inside unshown sentences. Leaving a lesson could also stop the first recording. The new test skips the directions, rotates the phone, taps and presses Enter during two examples and checks the recording actually ends with the card still visible in Chromium and WebKit.
+
+## Three more changes after reviewing the films
+
+[Album](app/compare-album.webp) · [Collected cards](app/compare-collection.webp). A shelf, a single-card carousel and an enlarged card with a page of choices were the options. The last keeps the other pictures in sight. Replaced the empty white list with a chest, a spoken ink demonstration and Play. Checked eight quick craft taps, a reload, a rotation and the longest word. The price stayed at ten ink.
