@@ -39,4 +39,5 @@ export const KITS: Record<string, Kit> = {
   invasores: { pop: "boom", flip: "zapbig", tick: "switch", jump: "field", win: "cheer", bad: "shatter", hit: "metal" },
   neon: { pop: "popbig", flip: "glock", tick: "zap", jump: "field", win: "cheer", bad: "zapbig", hit: "punch" },
   bloques: { pop: "anvil", flip: "gear", tick: "metal", jump: "whoosh", win: "cheer", bad: "brick", hit: "landstone" },
+  campanas: { pop: "blow", flip: "bell", tick: "switch", jump: "gong", win: "cheer", bad: "shatter", hit: "cymbal" },
 };

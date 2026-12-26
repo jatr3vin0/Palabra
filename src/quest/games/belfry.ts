@@ -40,6 +40,13 @@ export function chime(c: GameCtx, radio = false) {
   const sky = Math.min(4, Math.floor((l - 1) / 2));
   const horizon = ["#23678a", "#9c566b", "#354e8b", "#713791", "#1d234f"][sky];
   const glow = ["#fff88e", "#ffe696", "#84fcff", "#f6adff", "#94ffd4"][sky];
+  const heard = new Map<string, number>();
+  function cue(name: Parameters<GameCtx["sfx"]>[0], X: number, vol = 0.45) {
+    const now = performance.now();
+    if (now - (heard.get(name) ?? -Infinity) < 135) return;
+    heard.set(name, now);
+    c.sfx(name, { vol, pan: clamp((X - 360) / 410, -1, 1) });
+  }
   const notes: (Pt & { life: number })[] = [];
   let noteCount = 0,
     tapped = -1,
@@ -56,14 +63,14 @@ export function chime(c: GameCtx, radio = false) {
     ey = atY;
     echo = 1.46;
     for (let i = -1; i <= 1; i++) notes.push({ x: clamp(atX + i * 101, 54, 666), y: atY - 126, life: 3.4 });
-    c.sfx("jump");
+    cue("bell", atX, 0.6);
   }
   function music(dt: number) {
     if (echo > 0) {
       echo -= dt;
       const r = (1.46 - echo) * 524;
-      if (r > 200 && r - 524 * dt <= 200) c.sfx("flip");
-      if (r > 375 && r - 524 * dt <= 375) c.sfx("good");
+      if (r > 200 && r - 524 * dt <= 200) cue("triangle", ex, 0.38);
+      if (r > 375 && r - 524 * dt <= 375) cue("sleigh", ex, 0.38);
       for (const b of sparks)
         if (b.y < 948 && Math.abs(Math.hypot(b.x - ex, b.y - ey) - r) < 38) {
           notes.push({ x: b.x, y: b.y, life: 3.4 });
@@ -74,6 +81,7 @@ export function chime(c: GameCtx, radio = false) {
         if (m.life && Math.abs(Math.hypot(m.x - ex, m.y - ey) - r) < 43) {
           m.life = 0;
           score += 60;
+          cue(m.ground ? "boom" : "flap", m.x);
           c.fx.burst(m.x, m.y, glow, 10);
         }
     }
@@ -87,8 +95,9 @@ export function chime(c: GameCtx, radio = false) {
       if (Math.hypot(x - a.x, y - a.y) < 40) {
         a.life = 0;
         score += 45;
-        c.sfx("flip");
+        cue("kalimba", a.x, 0.38);
         if (++noteCount % 5 === 0) {
+          cue("power", x);
           release = 2.75;
           cool = 0;
           c.fx.burst(x, y, glow, 16);
@@ -164,13 +173,13 @@ export function chime(c: GameCtx, radio = false) {
         reflected++;
         score += 120;
       }
-    c.sfx("flip");
+    cue("cowbell", bx);
     c.fx.burst(bx, by, "#fffabd", 7);
   }
   function ground() {
     if (cool > 0) {
       queuedBlast = true;
-      c.sfx("tick");
+      cue("tick", x, 0.3);
       return;
     }
     queuedBlast = false;
@@ -178,12 +187,12 @@ export function chime(c: GameCtx, radio = false) {
     py = y - 242;
     blast = 0.51;
     cool = 1.45;
-    c.sfx("jump");
+    cue("boom", px);
     for (const m of mobs)
-      if (m.ground && Math.hypot(m.x - px, m.y - py) < 110) {
+      if (m.life && m.ground && Math.hypot(m.x - px, m.y - py) < 110) {
         if (chain >= 2) {
           shield = Math.min(3, shield + 1);
-          c.sfx("good");
+          cue("guard", m.x);
         }
         m.life = 0;
         score += 250;
@@ -192,13 +201,13 @@ export function chime(c: GameCtx, radio = false) {
   }
   // Bullets wear down the armor bars. Ramming an enemy costs a heart at once.
   function hurt(ram = false) {
-    if (immune > 0 || (call && (tapped >= 0 || read < 1.2))) return;
+    if (immune > 0 || (call && (tapped >= 0 || read < 4))) return;
     immune = 1.68;
     c.fx.burst(x, y, "#ff745d", 10);
     if (shield && !ram) {
       shield--;
       effect(c, "guard", x, y);
-      c.sfx("bad");
+      cue("metal", x);
       return;
     }
     wings = 0;
@@ -209,7 +218,7 @@ export function chime(c: GameCtx, radio = false) {
       c.hurt(x, y);
     } else {
       effect(c, "guard", x, y);
-      c.sfx("bad");
+      cue("metal", x);
     }
   }
   let call: Round | undefined;
@@ -246,7 +255,7 @@ export function chime(c: GameCtx, radio = false) {
       if (turns % 3 !== tapped && cycle <= 0) {
         turns++;
         cycle = 0.115;
-        c.sfx("flip");
+        cue("cowbell", bx);
       }
     }
     if (queued && bell && cycle <= 0 && Math.abs(x - bx) < 92) {
@@ -300,7 +309,7 @@ export function chime(c: GameCtx, radio = false) {
       if (tapped >= 0) {
         vy = 440;
         if (turns % 3 === tapped) by = Math.min(620, by + vy * dt);
-      } else if (!call || read >= 3.2 || vy < 0) {
+      } else if (!call || read >= 4 || vy < 0) {
         vy = Math.min(222, vy + dt * 318);
         by += vy * dt;
       }
@@ -311,7 +320,7 @@ export function chime(c: GameCtx, radio = false) {
       if (call && by > 753) by = 753;
       const second = duo && tapped < 0 && Math.hypot(x2 - bx, y2 - by) < 61;
       if (
-        (!call || tapped >= 0 || read >= 3.2) &&
+        (!call || tapped >= 0 || read >= 4) &&
         (tapped < 0 || turns % 3 === tapped) &&
         (second || Math.hypot(x - bx, y - by) < (arms > 0 && match() ? 123 : 61)) &&
         vy > 0
@@ -319,6 +328,7 @@ export function chime(c: GameCtx, radio = false) {
         if (call) {
           const ok = !!match();
           c.answer(ok, bx, by);
+          c.setPrompt({ say: "", sub: ok ? "♫" : "↶" });
           call = undefined;
           tapped = -1;
           queued = false;
@@ -367,7 +377,6 @@ export function chime(c: GameCtx, radio = false) {
         bell = false;
         // Let the streak animation clear the upper row before calling the next bell.
         next = t + 2.25;
-        c.sfx("good");
         c.fx.burst(x, y, "#fff68c", 14);
       }
     }
@@ -393,16 +402,22 @@ export function chime(c: GameCtx, radio = false) {
       wave++;
     }
     if (gun <= 0) {
+      cue(release > 0 ? "zapbig" : "zap", x, 0.3);
       gun = release > 0 ? 0.079 : 0.156;
       stars.push({ x, y: y - 24 });
       if (wings) for (const j of [-1, 1]) stars.push({ x: x + j * 64, y: y - 24 });
       if (duo) stars.push({ x: x2, y: y2 - 24 });
     }
     for (const m of mobs) {
+      if (!m.life) continue;
       m.y += dt * (m.ground ? 99 : 171);
       m.x += dt * (m.v + (sky >= 1 && !m.ground ? 114 * Math.sin(m.y * 0.025) : 0));
-      if (m.x > 680 || m.x < 40) m.v *= -1;
+      if (m.x > 680 || m.x < 40) {
+        m.v = m.x > 680 ? -Math.abs(m.v) : Math.abs(m.v);
+        m.x = clamp(m.x, 40, 680);
+      }
       if ((m.f -= dt) <= 0 && m.y < 711) {
+        cue(m.ground ? "whip" : "swish", m.x, 0.32);
         m.f = m.ground ? 1.92 : 3;
         const a = Math.atan2(y - m.y, x - m.x);
         sparks.push({ x: m.x, y: m.y, vx: Math.cos(a) * 190, vy: Math.sin(a) * 190 });
@@ -412,6 +427,7 @@ export function chime(c: GameCtx, radio = false) {
       if (!m.ground && Math.hypot(m.x - x, m.y - y) < 46) hurt(true);
     }
     if (t >= end && stun <= 0 && (fan -= dt) <= 0) {
+      cue("wind", ox());
       fan = 1.12 - 0.024 * l;
       const a = Math.atan2(y - 303, x - ox());
       if (sky >= 4)
@@ -422,7 +438,7 @@ export function chime(c: GameCtx, radio = false) {
     }
     for (const s of stars) {
       s.y -= dt * 944;
-      if (call && s.y < 380 && [155, 360, 565].some((a) => Math.abs(a - s.x) < 65)) {
+      if (call && s.y < 380 && Math.abs(155 + 205 * Math.round((s.x - 155) / 205) - s.x) < 75) {
         s.y = -99;
         continue;
       }
@@ -444,16 +460,18 @@ export function chime(c: GameCtx, radio = false) {
           m.life = 0;
           s.y = -99;
           score += 35;
+          cue("flap", m.x);
           c.fx.burst(m.x, m.y, "#ffc382", 7);
         }
       if (t >= end && stun > 0 && Math.hypot(s.x - ox(), s.y - 303) < 81) {
         s.y = -99;
+        cue("hand", ox(), 0.36);
         c.fx.burst(ox(), 303, "white", 3);
         if (!--owl) {
           finale = 1.05;
           sparks.length = 0;
           c.fx.burst(ox(), 303, glow, 52);
-          c.sfx("good");
+          cue("gong", ox(), 0.7);
           return;
         }
       }
@@ -503,7 +521,7 @@ export function chime(c: GameCtx, radio = false) {
     tapped = -1;
     if (!bell || cycle > 0 || Math.abs((duo && owner ? x2 : x) - bx) > 92) {
       queued = true;
-      c.sfx("tick");
+      cue("tick", x, 0.3);
       if (bell || cloud) steer({ x: bx, y: 695 });
       return;
     }
@@ -554,6 +572,11 @@ export function chime(c: GameCtx, radio = false) {
       line(g, a.x + 11, a.y, a.x + 11, a.y - 33, glow, 6);
       line(g, a.x + 11, a.y - 33, a.x + 26, a.y - 25, glow, 6);
     }
+    // Enemies enter from behind the instrument strip, never through the prompt.
+    g.save();
+    g.beginPath();
+    g.rect(stage.l, 211, stage.r - stage.l, stage.b - 211);
+    g.clip();
     for (const m of mobs) {
       if (art(g, m.ground ? "horned1" : Math.sin(t * 15) > 0 ? "owlred1" : "owlred2", m.x, m.y, m.ground ? 88 : 74)) continue;
       if (m.ground) {
@@ -565,6 +588,7 @@ export function chime(c: GameCtx, radio = false) {
         oval(g, m.x, m.y + 7, 7, 7, "#ffc08a");
       }
     }
+    g.restore();
     if (t >= end) {
       const a = ox();
       if (!art(g, Math.sin(t * 7) > 0 ? "owlred1" : "owlred2", a, 305, 214)) {
@@ -626,9 +650,9 @@ export function chime(c: GameCtx, radio = false) {
       call.options.forEach((w, i) => {
         const a = 155 + 205 * i,
           b = 302;
-        ring(g, a, b, 57, i === turns % 3 ? "#fff481" : "#193957", 1);
-        c.item(g, w, call!.mode, a, b, 91, { box: 190, hl: +(c.hintOn && w === call!.target) });
-        if (i === turns % 3) label(g, "▼", a, b + 70, 29, "#fff481");
+        ring(g, a, b, 66, i === turns % 3 ? "#fff481" : "#193957", 1);
+        c.item(g, w, call!.mode, a, b, 108, { box: 158, hl: +(c.hintOn && w === call!.target) });
+        if (i === turns % 3) label(g, "▼", a, b + 82, 29, "#fff481");
       });
   }
   onSurge(c, () => {

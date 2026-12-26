@@ -34,7 +34,7 @@
 | invasores | ⚠ | | | | invasores: own sounds, clean field |
 | neon | ✓ | | | | neon: own sounds, clean field |
 | bloques | ✓ | | | | bloques: own sounds, clean field |
-| campanas | | | | | |
+| campanas | ✓ | | | | campanas: own sounds, clean field |
 | gemas | | | | | |
 | escuadron | | | | | |
 | comecocos | | | | | |
@@ -110,3 +110,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **invasores** Paused hidden bullets while docking and kept gap drags separate from fire after a failed six-second reminder check. Three straight 28-case passes. Bigger depot pictures, march, turns, fleet rows, repairs and enemy shots have distinct cues. WebKit moneda charged a triple beam. Six inspections flag shared fade coverage (8.3–14.3%). See For Claude.
 - **neon** Before all ten levels flooded the mixer with tap sounds. Throttled gun bursts and separated five drone impacts, magnet and exit. Spent shots now leave the whole landscape stage and live shots can hit on its left. Reset wire after death and show all six charges. Tested WebKit landscape arriba and comunidad. 28 contract cases, six clean inspections.
 - **bloques** Larger pictures and action cue after choosing. Bridge extension no longer echoes a correct word. Distinct ratchet, drop, anvil, hydraulic and train cues. WebKit cuerpo plus down completed a row and moved the cart. Cold WebKit log empty, Chromium recorded the drop sequence. Openings 1 and 2 still mirror a symmetric gap. 28 contract cases, six clean inspections.
+- **campanas** Fixed defeated enemies still firing and hitting in the same frame. Enemies enter below the prompt, four protected seconds, larger pictures. Bell, echo, reflected notes, armor and owl volley cues. WebKit 10 van triggered triple fire. Compass for abrigo cost one heart. 28 contract cases, six clean inspections.
