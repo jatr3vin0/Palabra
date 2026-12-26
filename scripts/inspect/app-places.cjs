@@ -11,7 +11,7 @@ const tests={
   shop:['[data-slot=sword]','[data-slot=helmet]','[data-slot=shield]'],
   full:['[data-slot=sword]','[data-slot=breastplate]'],
   arrival:['[aria-label=Abrir]','button:has-text("Genial")','[data-stage=result] .pal-next','.pal-next'],
-  gate:[],palace:['[aria-label=Armadura]'],village:[],settings:['[data-voice-speed]','.pal-card button:has-text("Mando")','.pal-card button:has-text("Borrar progreso")','dialog button:has-text("Volver")'],
+  gate:[],palace:['[aria-label=Armadura]'],village:[],settings:['[data-option=music]','[data-option=music]','[data-option=effects]','[data-option=effects]','[data-voice-speed]','.pal-card button:has-text("Mando")','.pal-card button:has-text("Borrar progreso")','dialog button:has-text("Volver")'],
   chest:['[aria-label=Abrir]','button:has-text("Genial")'],
   parent:[...('1234')].map(d=>'.pal-card button:text-is("'+d+'")').concat('[data-keep=page]'),
   villageWin:['[aria-label=Abrir]','button:has-text("Genial")'],
@@ -123,6 +123,12 @@ async function main(){
   const data=await p.evaluate(()=>({voices:vs,sounds:__quest.sounds,route:__quest.route(),phase:document.querySelector('[data-meet]')?.dataset.meet}))
   for(const v of data.voices)v.text=names[v.src]||v.src
   fs.writeFileSync(dir+'/film.json',JSON.stringify({t0,frames,...data}))
+  if(k==='settings'){
+    for(const line of ['Ajustes','Música: SÍ','Música: NO','Sonidos apagados','Sonidos activados','Voz lenta','Mando con flechas']){
+      const src=require('../../public/voice-clips/manifest.json').clips.narrator[line]
+      assert.ok(src&&data.voices.some(v=>v.src===src&&v.end),line+' '+data.voices.map(v=>v.text))
+    }
+  }
   if(k==='bakery'){
     assert.deepEqual(await p.evaluate(()=>[__quest.save().bag,__quest.save().coins]),[['pan','miel','queso'],305])
     for(const line of ['la cena','El pan','miel','El queso','¡Gracias!'])assert.ok(data.voices.some(v=>v.text===line&&v.end&&v.end-v.at+120>=v.duration*1000),line)

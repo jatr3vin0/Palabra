@@ -31,10 +31,11 @@ import { Bakery } from "./Bakery";
 import { Art, Pic, PieceIcon, Visitor } from "./PicView";
 import { ALL_WORDS, BY_ID, pictureOf, wordsForVillage, type Word } from "./words";
 const SHOOTERS = new Set(["invasores", "selva", "zona", "misiles", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"]);
-import { T, chestLine, sayAs, touchLine } from "./spoken";
+import { T, chestLine, touchLine } from "./spoken";
 import { Help } from "./Help";
 import { armorWord, lessonFor, readyPhrases, type Lesson } from "./lesson";
-import { PlayPicture } from "./JourneyPanel";
+import { uiEn } from "./ui-en";
+import { JourneyPanel, PlayPicture } from "./JourneyPanel";
 import { Meet, SentenceCard } from "./Meet";
 import { say, Told } from "./Told";
 import { emoReady } from "./emo";
@@ -671,7 +672,7 @@ export function QuestApp(): ReactNode {
                   <div className="flex-1" />
                   {shows("missions") && <button aria-label="Misiones" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setMissionsOpen(true); hub.current?.setFrozen(true); }}>🎯</button>}
                   <button aria-label="Armadura" className={`${BTN2} relative !rounded-full grid place-items-center !p-1 !text-[30px] ${upgradable().length ? "animate-pulse ring-4 ring-amber-300" : "ring-2 ring-amber-300"}`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say(T.armor); }}><HeroPic face className="h-[72px] w-[72px] rounded-full" />{upgradable().length ? <span className="absolute -right-1 -top-2 rounded-full bg-amber-400 px-1.5 text-[16px] font-extrabold text-amber-950">⬆</span> : null}</button>
-                  <button aria-label="Ajustes" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setSettings(true); speakSpanish("Ajustes"); hub.current?.setFrozen(true); }}>⚙️</button>
+                  <button aria-label="Ajustes" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setSettings(true); hub.current?.setFrozen(true); }}>⚙️</button>
                 </div>
                 <div className="absolute right-3 top-[116px] flex flex-col gap-3 [[data-wide]_&]:right-[312px] [[data-wide]_&]:top-3 [[data-wide]_&]:flex-row-reverse [[data-wide]_&]:items-center">
                   {shows("map") && <button aria-label="El mapa" className={`${BTN2} !rounded-full !p-2 !text-[34px] ring-4 ring-amber-300`} onClick={() => { setWorld(true); hub.current?.setFrozen(true); }}>🗺️</button>}
@@ -923,34 +924,75 @@ export function QuestApp(): ReactNode {
             {bakery && <Bakery wide={wide} say={(t, then) => speakSpanish(t, undefined, then)} onClose={() => { setBakery(false); palace.current?.setFrozen(false); re(); }} />}
             {forge && <Armory gift={forge} wide={wide} say={say} onClose={() => { setForge(null); re(); }} onPalace={() => {}} />}
             {settings && (
-              <Card>
-                <div className="text-center text-[38px] font-extrabold text-slate-800">Ajustes ⚙️</div>
-                <div className="mt-3 text-[24px] font-bold text-slate-600">Ayuda en inglés</div><Gloss en="English help" />
-                <div className="mt-1 flex flex-wrap justify-center gap-2">
-                  {["Mucho", "Algo", "Poco", "Nada"].map((l, i) => (
-                    <button key={l} aria-pressed={S().immersion === i} className={`${btn} ${S().immersion === i ? "bg-emerald-500 text-white" : "bg-white text-slate-700"} !text-[22px]`} onClick={() => { S().immersion = i as 0 | 1 | 2 | 3; commit(); re(); speakSpanish(l); }}>{l}</button>
-                  ))}
-                </div>
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  <button aria-pressed={!S().muted} className={`${BTN2} ${S().muted ? "opacity-60 grayscale" : ""}`} onClick={() => { S().muted = !S().muted; commit(); re(); say(sayAs(S().muted ? "Sonidos: no" : "Sonidos: sí")); }}>{S().muted ? "🔊 Sonidos: no" : "🔊 Sonidos: sí"}</button>
-                  <button aria-pressed={musicOn()} className={`${BTN2} ${musicOn() ? "" : "opacity-60 grayscale"}`} onClick={() => { const on = musicSwitch(); commit(); re(); say(sayAs(on ? "Música: sí" : "Música: no")); }}>{musicOn() ? "🎵 Música: sí" : "🎵 Música: no"}</button>
-                  <button className={BTN2} onClick={() => { S().pad = S().pad === "arrows" ? "stick" : "arrows"; commit(); re(); say(sayAs(S().pad === "arrows" ? "Mando: flechas" : "Mando: palanca")); }}>{S().pad === "arrows" ? "⬆️ Mando: flechas" : "🎮 Mando: palanca"}</button>
-                  <button data-voice-speed aria-pressed={!!S().slow} className={BTN2} onClick={() => { S().slow = !S().slow; setClipRate(S().slow ? 0.8 : 1); commit(); re(); speakSpanish(sayAs(S().slow ? "Voz lenta: sí" : "Voz lenta: no"), undefined, () => { if (document.querySelector("[data-voice-speed]")) speakSpanish("hola"); }); }}>{S().slow ? "🐢 Voz lenta: sí" : "🐇 Voz lenta: no"}</button>
-                </div>
-                <div data-en className="mt-4 text-center text-[14px] leading-tight text-slate-500">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0)</div>
-                <div className="mt-4 flex justify-center gap-3">
-                  <HomeButton />
-                  {!engageState().parent.pin && <EraseButton />}
-                  <button className={`${BTN2} !text-[22px]`} onClick={() => { setSettings(false); setParent(true); }}>👪 Padres</button>
-                  <button className={BTN1} onClick={() => { setSettings(false); hub.current?.setFrozen(false); }}>Listo</button>
-                </div>
-              </Card>
+              <SettingsPanel wide={wide} refresh={re} onParents={() => { setSettings(false); setParent(true); }}
+                onClose={() => { setSettings(false); hub.current?.setFrozen(false); }} />
             )}
           </div>
         </div>
       </div>
     </div>
   );
+}
+
+function SettingsPanel({ wide, refresh, onParents, onClose }: { wide: boolean; refresh: () => void; onParents: () => void; onClose: () => void }) {
+  const s = S();
+  const [credits, showCredits] = useState(false);
+  const change = (line: string, sample = false) => {
+    commit(); refresh();
+    speakSpanish(line, undefined, sample ? () => { if (document.querySelector("[data-voice-speed]")) speakSpanish("hola"); } : undefined);
+  };
+  const switches = [
+    { id: "effects", icon: "🔊", help: s.muted ? "Sonidos: no" : "Sonidos: sí", on: !s.muted, line: s.muted ? "Sonidos apagados" : "Sonidos activados",
+      tap: () => { s.muted = !s.muted; change(s.muted ? "Sonidos apagados" : "Sonidos activados"); } },
+    { id: "music", icon: "🎵", help: musicOn() ? "Música: sí" : "Música: no", on: musicOn(), line: "Música",
+      tap: () => change(musicSwitch() ? "Música: SÍ" : "Música: NO") },
+    { id: "pad", help: s.pad === "arrows" ? "Mando: flechas" : "Mando: palanca", icon: s.pad === "arrows" ? "⬆️" : "🎮", line: s.pad === "arrows" ? "Mando con flechas" : "Mando de palanca",
+      tap: () => { s.pad = s.pad === "arrows" ? "stick" : "arrows"; change(s.pad === "arrows" ? "Mando con flechas" : "Mando de palanca"); } },
+    { id: "speed", help: s.slow ? "Voz lenta: sí" : "Voz lenta: no", icon: s.slow ? "🐢" : "🐇", on: !!s.slow, line: "Voz lenta",
+      tap: () => { s.slow = !s.slow; setClipRate(s.slow ? 0.8 : 1); change(s.slow ? "Voz lenta" : "Voz normal", true); } }
+  ];
+  const done = <button onClick={onClose} className="pal-next flex min-h-[110px] items-center gap-5 rounded-full border-4 border-emerald-100 bg-emerald-600 px-14 text-[39px] shadow-[0_8px_0_#064e3b] active:scale-95"><Art n="e-check" px={66} />Listo</button>;
+  return <div className="pal-card contents">
+    <JourneyPanel page="settings" scene="camp" line="Ajustes" emblem={<Pic e="⚙️" px={70} />} onClose={onClose}
+      tools={<><button aria-expanded={credits} className="ml-auto h-[90px] w-[90px] rounded-full bg-indigo-950/90 text-[44px] active:scale-95" onClick={()=>showCredits(!credits)}>ⓘ</button>{wide && <><HomeButton />{done}</>}</>}
+      action={wide ? undefined : done}>
+      <div className="grid h-full grid-rows-[auto_1fr_auto] gap-6 [[data-wide]_&]:grid-cols-[.93fr_1.07fr] [[data-wide]_&]:grid-rows-[1fr_auto] [[data-wide]_&]:gap-4">
+        <div className="flex flex-col justify-center gap-4 rounded-[44px] bg-indigo-950/85 p-5 shadow-xl">
+          {credits ? (
+            <div data-en className="text-center text-[23px] font-semibold leading-tight">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0)</div>
+          ) : <>
+            <button onClick={()=>speakSpanish("Ayuda en inglés")} className="flex min-h-[88px] items-center justify-center gap-4 text-[34px] active:scale-95"><Art n="bookpile" px={78} /><span>Ayuda en inglés<Gloss en="English help" className="!text-sky-100" /></span><Art n="e-sound" px={50} /></button>
+            <div className="grid grid-cols-4 gap-3">
+              {["Mucho","Algo","Poco","Nada"].map((line,i)=>
+                <button key={line} aria-pressed={s.immersion===i} className={`flex flex-col items-center justify-center gap-3 rounded-3xl py-5 text-[28px] shadow-lg active:scale-95 ${s.immersion===i?"bg-amber-300 text-indigo-950 ring-4 ring-amber-100":"bg-indigo-800 text-white"}`}
+                  onClick={()=>{ s.immersion=i as 0|1|2|3; change(line); }}>
+                  <span className="flex h-[61px] items-end gap-2">{[0,1,2].map(n=><span key={n} className={`w-[22px] rounded-md bg-current transition-opacity ${n<3-i?"":"opacity-20"}`} style={{height:27+17*n}} />)}</span>
+                  {line}
+                </button>)}
+            </div>
+          </>}
+        </div>
+        <div className="grid min-h-0 grid-cols-2 grid-rows-2 gap-4 [[data-wide]_&]:row-span-2">
+          {switches.map(item=><button key={item.id} data-option={item.id} data-voice-speed={item.id==="speed"||undefined} aria-pressed={item.on}
+            className="flex min-h-0 flex-col items-center justify-center gap-4 rounded-[42px] border-4 border-white bg-sky-50/95 p-3 text-indigo-950 shadow-xl active:scale-95 [[data-wide]_&]:gap-2" onClick={item.tap}>
+            <span className="flex items-center gap-6">
+              <span key={item.icon} className={`[animation:palabra-pop_.35s_ease-out] ${item.on===false && item.id!=="speed"?"grayscale":""}`}><Pic e={item.icon} px={wide?100:139} /></span>
+              {item.on===undefined ? <span className="text-[48px]">⇄</span> :
+                <span className={`flex h-[62px] w-[112px] items-center rounded-full p-2 shadow-inner ${item.on?"bg-emerald-600":"bg-slate-500"}`}>
+                  <span className={`grid h-[46px] w-[46px] place-items-center rounded-full bg-white text-[32px] leading-none shadow transition-transform ${item.on?"translate-x-[50px] text-emerald-700":"text-slate-500"}`}>{item.on?"✓":"✕"}</span>
+                </span>}
+            </span>
+            <span className="w-full leading-tight"><Fit text={item.line} max={31} min={22} className="w-full leading-tight" /><Gloss en={uiEn(item.help)} /></span>
+          </button>)}
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-3 rounded-[36px] bg-indigo-950/85 p-3">
+          <button className={`${BTN2} flex items-center gap-2 !p-3`} onClick={onParents}><Pic e="👪" px={64} />Padres</button>
+          {!wide && <HomeButton className="!px-3" />}
+          {!engageState().parent.pin && <EraseButton />}
+        </div>
+      </div>
+    </JourneyPanel>
+  </div>;
 }
 
 /** The painted icon of one armor piece at a tier (falls back to the piece\'s emoji). */
