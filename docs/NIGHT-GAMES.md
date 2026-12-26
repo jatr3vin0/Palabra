@@ -13,7 +13,7 @@
 | laberinto | ✓ | ⚠ | | | laberinto: ten different levels, break the final seal |
 | empuja | ✓ | ✓ | | | empuja: ten different levels, power the freight lift |
 | escalada | ✓ | ⚠ | | | escalada: ten different levels, catch the summit current |
-| columnas | ✓ | | | | columnas: own sounds, clean field |
+| columnas | ✓ | ⚠ | | | columnas: ten different levels, split the light |
 | pildoras | ✓ | | | | pildoras: own sounds, clean field |
 | carriles | ✓ | | | | carriles: own sounds, clean field |
 | burbujas | ✓ | | | | burbujas: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Columnas L10, src/lib/voice.ts:426–464. A fresh WebKit run logged three play attempts within 77 ms on bastar and no playing event until barrio 5.7 seconds later. All four once-listeners fired on barrio, which can make a request-based overlap counter look like four voices. Direct playback of the manifest file started at 98 ms and ended at 1218 ms. Check clip-retry and clip-end-silent against the actual file on each playing event. No evidence that the file is corrupt.
 
 - Escalada L4, src/lib/voice.ts:298, scripts/qa/phone-check.cjs:89,360. One WebKit run under load reported noclip 4 and passed because it excludes unavailable calls. The recap showed olla, cesta, libro and pantano. All four have narrator manifest entries and nonempty files on the preview. Log manifest state at first call and flag a run with zero eligible words separately. Cause not established.
 
@@ -430,3 +432,30 @@ Forced an incorrect summit pick on every level both ways. All 20 lost one heart 
 Extended the blind check after an initially green suite. Full armor and aiming only for the middle won 75/500. Counting offered lanes let a wrong answer reset the route. Now two earned landings in one lane require a lateral move even after falling. Same middle-only strategy won 0/500. Added both flank strategies to the permanent suite alongside center. All 90 portrait and three consecutive 90-case armored runs passed. No reckless wins, 2/3 L1 losses and 3/3 L10. Both ten sheets reviewed, no FAST, src diagnostics, stretch or inspector findings, including text fallback.
 
 WebKit 10/10 taps and 10/10 phone checks with the atlas preflight correction. One L4 run excluded all four words from its voice check. Three fresh L4 repeats passed with clips present for all 12 new calls. Reviewed 40 phone frames and the first moves, ten seconds, right, wrong, win and loss in both orientations at 1/5/10. All twelve real-time outcomes matched.
+
+### Columnas · Split the light
+
+Reviewed WebKit 1/5/10 both ways and played imagen then missed silla. The word lingered through two drops, the next choices appeared under the previous explosion and every mine looked the same. The central arrow looked like a recommendation before touching anything. Full armor let a player select the center blindly and win 56/500. Considered a rising flood, racing a rival and optical puzzles. Chose optics because rotating the tip can change a whole cascade and the player can see its path before dropping.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+| 1 | Cave, single diagonal and a shallow center | yes | 67 | 3 |
+| 2 | Mine, mirrored launch and raised outer sockets | yes | 65 | 3 |
+| 3 | Underwater trench between twin towers | yes | 76 | 3 |
+| 4 | Forest, offset high bank and reversed aim | yes | 76 | 3 |
+| 5 | Volcano, split the tip into two diagonal blasts | yes | 88 | 3 |
+| 6 | Snowfield, drill down through matching facets | yes | 88 | 3 |
+| 7 | Torch cavern, stretch a diagonal through a fourth gem | yes | 97 | 3 |
+| 8 | Station, steep bank and choice of drill or diagonal | yes | 96 | 3 |
+| 9 | Orbit, combine forks, drill and long shots | yes | 107 | 3 |
+| 10 | Palace, three-way opening from a narrow saddle and orbiting jewels | yes | 107 | 3 |
+
+Moving light traces the projection from the tip. The rail mirrors the predicted pattern. Each meter fill banks a spectrum shot that can turn occupied paths even without a matching color. Sweeps wait for the chain to resolve. The final spoken choice only arrives after enough cascades and launches the trophy. Tested all 50 combinations of opening bed and tip color for an available ray and no preexisting three. Removed an accidental diagonal in the last bed.
+
+On WebKit the rotate button cost a heart before answering ganó. It now cycles the piece safely. Tap strategy presses the displayed rotate button before choosing and locates the actual drop control rather than assuming one phone height. On a miss the old pictures remain for the correction and a quick second tap cannot spend another heart. Subsequent charges move after two successful picks at the same socket. Contract strategies include both flanks and center.
+
+All 180 contracts passed. Blind center 0/500. WebKit taps and phone 10/10 each with atlas preflight corrected. Rotated the piece then the phone and tapped the target at every level, all 10 scored exactly once undamaged. Ten deliberate final misses with immediate double input each cost one heart and allowed recovery, 29 spectrum shots across those runs. Six reckless losses. Inspections, text fallback, stretch, FAST and src checks clean. Viewed both ten sheets, all 40 phone captures, both trophy shots and all twelve real-time outcomes at 1/5/10. The other three falling games passed their 84 default cases on the control revision.
+
+Glass landings, moving harp rays, glockenspiel chains, sparkle on spectrum discharge and bell at the trophy. All 508 sampled sources had signal and running contexts in accelerated WebKit. The initial normal-speed trace missed bastar, see For Claude.
+
+With a single observer per media element the next L10 run completed all 17 subsequent calls on the matching manifest files, 14–40 ms to start, no overlaps. The opening clip also started and ended before the first tracked call. All 15 glass cues during speech were ducked to 0.36. Other falling games passed all 84 cases again on this build.
