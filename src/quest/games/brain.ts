@@ -1495,6 +1495,7 @@ export const bandejas: GameDef = mission({
     }
     function deal() {
       day++;
+      if (day > 1) ctx.sfx("bell", { vol: 0.44 });
       inspector = ctx.goal - ctx.progress <= 3;
       if (inspector) {
         blocked = -1;
@@ -1541,11 +1542,12 @@ export const bandejas: GameDef = mission({
       // The parcel is the vocabulary choice. A near miss on the counter
       // steers a correct parcel home without turning it into a wrong word.
       i = active;
+      serving = false;
       if (j === active && qty[j] > 1) conveyor = j;
       if (i === blocked) {
         blocked = -1;
+        ctx.sfx("pop", { vol: 0.58 });
         ctx.fx.burst(360, 380, "#ffb142", 26);
-        ctx.sfx("pop");
       }
       if (j !== active) {
         perfect = false;
@@ -1563,11 +1565,11 @@ export const bandejas: GameDef = mission({
         perfect = false;
         conveyor = -1;
         ctx.hurt(x[j], y[j]);
-        age[j] = 0;
+        age.fill(0);
         chain = 0;
         return;
       }
-      age[j] = 0;
+      age.fill(0);
       served = i;
       originX = dragX || x[j];
       originY = dragY || y[j];
@@ -1588,19 +1590,32 @@ export const bandejas: GameDef = mission({
         if (inspector && perfect && !qty.some(Boolean)) {
           ctx.extraCoins += 5;
           ctx.fx.confetti(720);
-          ctx.sfx("win");
+          ctx.sfx("coins", { vol: 0.65 });
         }
         ctx.answer(true, 120 + i * 240, 385, wave.options[i]);
         const waiting = [0, 1, 2].filter((k) => qty[k] > 0);
         request(waiting.length ? shuffle(waiting)[0] : -1);
         ctx.extraCoins += Math.floor(receipt / 3);
         if (chain % 4 === 0) freeze = 4;
-      } else ctx.sfx("good");
+      } else ctx.sfx("gear", { vol: 0.44, pan: (x[j] - 360) / 500 });
+    }
+    let lastTap = -1;
+    function queueClick() {
+      if (ctx.t - lastTap < 0.14) return;
+      lastTap = ctx.t;
+      ctx.sfx("tick", { vol: 0.38 });
+    }
+    function liftTray(j: number) {
+      held = j;
+      serving = true;
+      ctx.sfx("flip", { vol: 0.52, pan: (x[j] - 360) / 500 });
     }
     return {
       update(dt) {
         misfire = Math.max(0, misfire - dt);
+        const rolling = cart > 0;
         cart = Math.max(0, cart - (dt * speed) / 0.76);
+        if (rolling && !cart && served >= 0) ctx.sfx("coin", { vol: 0.46, pan: (served - 1) * 0.5 });
         if (arm > 0) {
           if ((arm -= dt) <= 0) {
             served = -1;
@@ -1609,8 +1624,7 @@ export const bandejas: GameDef = mission({
           return;
         }
         if (nextTray >= 0) {
-          held = nextTray;
-          serving = true;
+          liftTray(nextTray);
           nextTray = -1;
           if (dropAt >= 0) {
             const lane = dropAt;
@@ -1625,13 +1639,17 @@ export const bandejas: GameDef = mission({
           return;
         }
         elapsed += dt;
+        if (!hot && elapsed % 35 > 20) ctx.sfx("cowbell", { vol: 0.5 });
         hot = elapsed % 35 > 20 ? 1 : 0;
         freeze -= dt;
         for (let j = 0; j < 3; j++)
           if (active >= 0) {
             if ((serving || ctx.t - asked >= 8) && freeze <= 0 && j === active && ctx.t - asked >= 4) {
-              age[j] += (dt * ctx.calm) / (22 - rank * 3);
-              if (age[j] > 1.1) age[j] = 0;
+              // One freshness clock for the entire belt. A lone shrinking
+              // bar on the requested parcel would give away the word.
+              const fresh = age[j] + (dt * ctx.calm) / (22 - rank * 3);
+              if (age[j] < 0.9 && fresh >= 0.9) ctx.sfx("clock");
+              age.fill(fresh > 1.1 ? 0 : fresh);
               timer[j] -= (dt * ctx.calm * (inspector ? 2 : hot ? 1.5 : 1)) / (27 - rank * 3);
               if (timer[j] <= 0) {
                 perfect = false;
@@ -1656,10 +1674,11 @@ export const bandejas: GameDef = mission({
                       : market === 4
                         ? Math.sin(u + day) * Math.cos(0.7 * u)
                         : Math.sin(u);
-              x[j] =
+              const targetX =
                 k === 1
                   ? 360 - (moving ? 218 * (market === 4 ? sway : Math.sin(0.65 * u + level)) : 0)
                   : (k === 0 ? 175 : 545) + (moving ? 76 * sway : 0);
+              x[j] += (targetX - x[j]) * Math.min(1, dt * 8);
               y[j] = k === 1 ? 820 : 606;
             }
           }
@@ -1715,17 +1734,7 @@ export const bandejas: GameDef = mission({
             g.fillRect(22 + j * 67 + ((elapsed * 105) % 42) * (1 - 2 * i) + 22 * i, 538 + i * 215, 5, 135);
           }
         }
-        for (let j = 0; j < 3; j++)
-          if (active >= 0 && held !== j) {
-            if (order[j] === cursor && held < 0 && cursorMoved)
-              txt(g, "▼", x[j], y[j] - 92, { size: 29, color: "#ffe64e", stroke: "#2d2641", sw: 4 });
-            const w = wave.options[j];
-            if (age[j] > 1 || !fill(g, "tray", x[j] - 104, y[j] - 78, 208, 150)) card(g, x[j] - 87, y[j] - 79, 174, 158, { fill: "#fff", fill2: age[j] > 1 ? "#ff6758" : "#fac884", r: 22 });
-            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x[j], y[j] - 12, 84, { hl: ctx.hintOn && j === active ? 1 : 0 });
-            g.fillStyle = age[j] > 0.6 ? "#fb5536" : awning;
-            rr(g, x[j] - 57, y[j] + 52, 114 * Math.max(0.02, 1 - age[j]), 9, 4);
-            g.fill();
-          }
+        // Put moving deliveries and the drag line under the remaining stock.
         if (held >= 0 || (served >= 0 && cart > 0)) {
           const j = held >= 0 ? held : served;
           const t = 1 - cart;
@@ -1742,7 +1751,7 @@ export const bandejas: GameDef = mission({
           }
           if (!fill(g, "tray", a - 84, b - 62, 168, 118)) card(g, a - 61, b - 60, 122, 112, { fill: "#fff", fill2: "#ffbd58", r: 20 });
           const w = wave.options[j];
-          ctx.item(g, w, w.emoji ? "w2p" : "w2e", a, b - 8, 74);
+          ctx.item(g, w, w.emoji ? "w2p" : "w2e", a, b - 8, 74, { box: 112 });
           for (const u of [-34, 34]) {
             g.fillStyle = "#151e40";
             g.beginPath();
@@ -1750,6 +1759,17 @@ export const bandejas: GameDef = mission({
             g.fill();
           }
         }
+        for (let j = 0; j < 3; j++)
+          if (active >= 0 && held !== j) {
+            if (order[j] === cursor && held < 0 && cursorMoved)
+              txt(g, "▼", x[j], y[j] - 92, { size: 29, color: "#ffe64e", stroke: "#2d2641", sw: 4 });
+            const w = wave.options[j];
+            if (age[j] > 1 || !fill(g, "tray", x[j] - 104, y[j] - 78, 208, 150)) card(g, x[j] - 87, y[j] - 79, 174, 158, { fill: "#fff", fill2: age[j] > 1 ? "#ff6758" : "#fac884", r: 22 });
+            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x[j], y[j] - 6, stage.wide ? 107 : 115, { box: 146, hl: ctx.hintOn && j === active ? 1 : 0 });
+            g.fillStyle = age[j] > 0.6 ? "#fb5536" : awning;
+            rr(g, x[j] - 57, y[j] + 68, 114 * Math.max(0.02, 1 - age[j]), 9, 4);
+            g.fill();
+          }
         if (misfire > 0) {
           g.fillStyle = "#e8433844";
           g.fillRect(0, 510, 720, 400);
@@ -1759,30 +1779,30 @@ export const bandejas: GameDef = mission({
         if (active < 0) return;
         if (arm > 0) {
           if (conveyor >= 0) {
-            ctx.sfx("tick");
+            queueClick();
             return;
           }
           nextTray = qty.findIndex((_, j) => Math.abs(x[j] - p.x) < 92 && Math.abs(y[j] - p.y) < 84);
           dropAt = -1;
-          ctx.sfx("tick");
+          queueClick();
           return;
         }
         if (p.y >= 914) {
           if (p.x < 192 && counter >= 15 && speed === 1) {
             speed = 1.35;
             counter -= 15;
-            ctx.sfx("good");
+            ctx.sfx("power");
           } else if (p.x >= 524 && counter >= 9) {
             freeze = 8;
             counter -= 9;
-            ctx.sfx("good");
+            ctx.sfx("glass");
           }
           return;
         }
         if (offer >= 0 && !bargain && p.x > 256 && p.x < 464 && p.y > 412 && p.y < 488 && blocked < 0) {
           bargain = 5;
           timer[offer] *= 0.55;
-          ctx.sfx("tick");
+          ctx.sfx("stamp");
           return;
         }
         if (p.y < 505) {
@@ -1796,9 +1816,7 @@ export const bandejas: GameDef = mission({
         }
         for (let i = 0; i < 3; i++)
           if (Math.abs(x[i] - p.x) < 92 && Math.abs(y[i] - p.y) < 84) {
-            held = i;
-            serving = true;
-            ctx.sfx("flip");
+            liftTray(i);
             break;
           }
       },
@@ -1820,18 +1838,18 @@ export const bandejas: GameDef = mission({
         if (active < 0) return;
         if (arm > 0) {
           if (conveyor >= 0) {
-            ctx.sfx("tick");
+            queueClick();
             return;
           }
           if (nextTray >= 0) dropAt = cursor;
           else nextTray = order.indexOf(cursor);
-          ctx.sfx("tick");
+          queueClick();
           return;
         }
         serving = true;
         if (held < 0) {
           const j = order.indexOf(cursor);
-          held = j;
+          liftTray(j);
         } else serve(cursor);
       },
       dir(d) {
@@ -1844,9 +1862,11 @@ export const bandejas: GameDef = mission({
       },
       solve() {
         if (arm > 0 || ctx.t - asked < 4) return;
-        if (blocked >= 0) return { x: 360, y: 380 };
-        const i = active;
-        if (i >= 0) return { x: x[i], y: y[i], to: { x: 120 + i * 240, y: 340 } };
+        // The in-page inspector calls solve directly, without a pointer
+        // driver. Use the same two actions as picking up and dropping.
+        if (active < 0) return;
+        if (held < 0) liftTray(active);
+        else serve(active);
       },
     };
   },

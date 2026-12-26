@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- | --- |
 | conecta | ✓ | | | | conecta: own sounds, clean field |
 | parejas | ✓ | | | | parejas: own sounds, clean field |
-| bandejas | | | | | |
+| bandejas | ✓ | | | | bandejas: own sounds, clean field |
 | aviones | | | | | |
 | piedras | | | | | |
 | simon | | | | | |
@@ -70,3 +70,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 
 - **conecta** Five streets grow across the phone so even the last board fits a thumb after rotation. Switches, rising electrical pulses, rewinds and a district surge replace duplicate answer notes. Direct decoy taps now register. Both ten-level views reviewed, no FAST. 31 contract cases, six clean inspections.
 - **parejas** Cards ripple closed and sonar flips them back gradually to prevent full-frame cuts. Rings pass behind the deck. Card slides, shuffles, glass, clock, coin and wave cues replace repeated generic ticks and double rewards. 28 contract cases, six clean inspections.
+- **bandejas** Shared freshness bars stop leaking the order. Enlarged stock stays above moving carts. Plate lifts, gears, coins, clock and chains follow service. The solver now performs pickup and delivery because ten ignored returned coordinates. 28 contract cases, six clean inspections.
