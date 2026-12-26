@@ -100,6 +100,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — The ground hero stayed clear of the bar and buttons in both orientations. The raft is small sideways. The prompts are short. I would replay to look for the hidden hollow.
 - Open — Check how a child manages the jumps and steering without the platforming replay.
 
+## 03 · La Aldea de la Moralidad
+
+- Story — Mr. Worldly Wiseman directs the pilgrim toward Legality. The attractive village is a detour and cannot lift the burden.
+- Signature — I considered a bucket chain, the runaway sacks and the mirror market. The mirror can turn the whole village around.
+- Curve — Fill the bucket, put out the fire, balance the bakery loads and cross the reversed market.
+- Big moment — Fly through a reflected village. Hear five words to break out through the arch, starting with the least familiar of the five.
+- Surprise — Two windmills turn in opposite directions and the second village melts away.
+- Replay — Find the high shard on the scale, then try the ladder above the mirrored shop.
+- Before — The rooftops and shop fronts look good. A long separate challenge after *fuego* repeats instructions. Speech covered two breaks, with 29 timing failures in 332 seconds.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
