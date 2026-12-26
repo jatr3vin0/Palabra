@@ -54,7 +54,7 @@
 | capsulas | ✓ | | | | capsulas: own sounds, clean field |
 | nieve | ✓ | | | | nieve: own sounds, clean field |
 | tuberias | ✓ | | | | tuberias: own sounds, clean field |
-| excava | | | | | |
+| excava | ✓ | | | | excava: own sounds, clean field |
 | hamburguesa | | | | | |
 | crucigrama | | | | | |
 
@@ -130,3 +130,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **capsulas** Larger couriers drawn above ships, protection on approach. Replaced constant impact bursts with a shield ripple and one field cue per convoy. Added fire, equipment and core sounds. FAST cleared across ten. WebKit sideways L10 de nada unlocked double fire and equipped speed. 28 contract cases, six clean inspections.
 - **nieve** Blind L1 won once with 8 lucky hits. Limited repeated correct post to two, keeping engine words unchanged. Blind strategy stays leftmost after placement changes. Three full passes. Larger plates and protected tap traversal. Snow steps, ice, roll and thaw replace stacked notes. WebKit L5 bonita scored, cold sound log empty. 28 contract cases, six clean inspections.
 - **tuberias** Larger turtle plates. Stopped bonus steering at the finger, corrected jet facing, stationary legs and shell fade. Scaled simulation with speed. Hydraulic, metal, water, alarm and coin cues. WebKit landscape L10 la vela scored and advanced to olla. 28 contract cases, six clean inspections.
+- **excava** Matched stride to digging, walking and carrying. Pump respects tapped direction. Reused pathfinding buffers, extended quake warnings, enlarged bins. Added rock, tunnel, pump and rescue cues. WebKit L10 silla triggered marked faults and warning rocks. 28 contract cases, six clean inspections.

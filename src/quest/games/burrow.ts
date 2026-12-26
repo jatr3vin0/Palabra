@@ -110,6 +110,15 @@ export function mine(c: GameCtx, radio = false) {
     supply = 0,
     silence = 0,
     bonus = 0;
+  let stride = 0.245;
+  const last = { stone: 0, stepdirt: 0, stepstone: 0, creak: 0, fall: 0, popbig: 0, hydraulic: 0,
+    warp: 0, sizzle: 0, fire: 0, ratchet: 0, thud: 0, drag: 0 };
+  function cue(name: keyof typeof last, cell: number, vol = 0.46) {
+    const now = performance.now();
+    if (now < last[name]) return;
+    last[name] = now + (name === "stepstone" ? 275 : 160);
+    c.sfx(name, { pan: (X(cell) - 360) / 365, vol });
+  }
   function warn(word: string) {
     if (radio && !kit && silence <= 0) {
       c.say(word);
@@ -135,6 +144,7 @@ export function mine(c: GameCtx, radio = false) {
     // Loosen the supports beneath the closest rocks. Their fall still uses
     // the same warning, crush and gem physics as digging by hand.
     quake = 1.45;
+    c.sfx("pop", { vol: 0.57 });
     fault.fill(0);
     let count = 0;
     const pattern = (depth + layer - 1) % 5;
@@ -154,7 +164,7 @@ export function mine(c: GameCtx, radio = false) {
             if (col < W - 1) fault[n + 1] = 1;
           }
         }
-        r.warn = 0.48;
+        r.warn = Math.max(0.85, c.speed * 0.7);
       }
     for (let x = 0; x < W; x++) fault[W * Math.floor(pos / W) + x] = 1;
     for (let i = 0; i < fault.length; i++)
@@ -168,7 +178,6 @@ export function mine(c: GameCtx, radio = false) {
         b.delay = 1.85;
       }
     blink = Math.max(blink, 1.65);
-    c.sfx("pop");
   }
   function collect() {
     const i = bins.indexOf(pos);
@@ -272,7 +281,7 @@ export function mine(c: GameCtx, radio = false) {
     if (helmet) {
       helmet = 0;
       effect(c, "guard", X(pos), Y(pos));
-      c.sfx("bad");
+      c.sfx("guard");
     } else {
       c.hurt(X(pos), Y(pos));
       away = 0.85;
@@ -285,19 +294,19 @@ export function mine(c: GameCtx, radio = false) {
     if (blocked(n)) return;
     prev = pos;
     pos = n;
-    walking = ground[n] ? 0.16 : carrying ? 0.49 : drill > 0 ? 0.115 : 0.245;
+    stride = walking = ground[n] ? 0.16 : carrying ? 0.49 : drill > 0 ? 0.115 : 0.245;
     if (prev === bridge) {
       ground[prev] = 0;
       bridge = -1;
-      c.sfx("pop");
+      c.sfx("plank");
       for (const b of beasts) if (b.pos === prev) b.delay = 2.5;
     }
     if (!ground[n]) points(1 + Math.floor(n / (W * 3)));
     if (!ground[n]) {
       ground[n] = 1;
-      c.sfx("tick");
+      cue("stepdirt", n);
       c.fx.burst(X(n), Y(n), "#df9044", 5);
-    }
+    } else cue(carrying ? "drag" : "stepstone", n, 0.31);
   }
   function range(target: number, dir: number, origin = pos, reach = hose) {
     let p = origin;
@@ -308,17 +317,17 @@ export function mine(c: GameCtx, radio = false) {
     }
     return 0;
   }
-  function pump() {
+  function pump(aim?: Beast) {
     if (read || away || exit) return;
     if (carrying) {
       routeTo = entry;
-      c.sfx("tick");
+      c.sfx("lever");
       return;
     }
     // Snap the hose to an exposed creature when the facing tunnel is empty.
     let nearest = hose + 1;
     for (const b of beasts)
-      if (!b.gone && !b.ghost)
+      if ((!aim || b === aim) && !b.gone && !b.ghost)
         for (let d = 0; d < 4; d++) {
           const distance = range(b.pos, d);
           if (distance && distance < nearest) {
@@ -329,7 +338,7 @@ export function mine(c: GameCtx, radio = false) {
     held = tap = -1;
     pumping = true;
     nozzle = 0.42;
-    c.sfx("pop");
+    cue("hydraulic", pos);
   }
   function capture(b: Beast, stone = false) {
     b.gone = true;
@@ -339,28 +348,29 @@ export function mine(c: GameCtx, radio = false) {
       warn(T.tankExc);
     }
     stone ? crushed++ : popped++;
+    cue(stone ? "thud" : "popbig", b.pos, 0.61);
     c.fx.burst(X(b.pos), Y(b.pos), stone ? "#ffad55" : "#7dffe1", 19);
     if (stone) {
       helmet = 1;
       c.extraCoins++;
     }
-    c.sfx("good");
     if (hook === b) release();
   }
+  const queue = new Int16Array(W * H), first = new Int16Array(W * H);
   function path(start: number, target: number, dig: boolean) {
     if (start === target) return -1;
-    const q = [start],
-      first = new Int16Array(W * H);
+    queue[0] = start;
+    let count = 1;
     first.fill(-1);
     first[start] = 4;
-    for (let k = 0; k < q.length; k++)
+    for (let k = 0; k < count; k++)
       for (let d = 0; d < 4; d++) {
-        const j = adjacent(q[k], d);
+        const j = adjacent(queue[k], d);
         if (dig && start === pos && kit && bins.includes(j) && j !== target) continue;
         if (blocked(j) || first[j] !== -1 || (!dig && !ground[j]) || (dig && !safe(j) && j !== target)) continue;
-        first[j] = k ? first[q[k]] : d;
+        first[j] = k ? first[queue[k]] : d;
         if (j === target) return first[j];
-        q.push(j);
+        queue[count++] = j;
       }
     return -1;
   }
@@ -373,11 +383,12 @@ export function mine(c: GameCtx, radio = false) {
         if (!a.warn) {
           a.warn = 1.65;
           if (a === treasure) warn(T.mineRock);
-          c.sfx("tick");
+          cue("creak", a.pos);
         }
         a.warn -= dt;
         if (a.warn <= 0) {
           a.warn = 0;
+          cue("fall", a.pos);
           a.fall = 0.01;
           if (++falls === 2) {
             food = 8;
@@ -401,8 +412,8 @@ export function mine(c: GameCtx, radio = false) {
           const next = adjacent(under, 2);
           if (next < 0 || !ground[next] || blocked(next)) {
             a.gone = true;
+            cue("stone", under);
             c.fx.burst(X(under), Y(under), "#ae7f6a", 12);
-            c.sfx("pop");
           }
         }
       }
@@ -424,18 +435,18 @@ export function mine(c: GameCtx, radio = false) {
       gem = -1;
       drill = 8;
       c.extraCoins += 3;
-      c.sfx("good");
+      c.sfx("coins");
     }
     if (food > 0 && pos === at(4, 4)) {
       food = 0;
       points(200);
       helmet = 1;
-      c.sfx("good");
+      c.sfx("power");
     }
     if (carrying && pos === entry && !walking) {
       carrying = false;
       blink = 3;
-      c.sfx("good");
+      c.sfx("gate");
     }
     silence -= dt;
     bonus = Math.sign(bonus) * Math.max(0, Math.abs(bonus) - dt);
@@ -475,14 +486,14 @@ export function mine(c: GameCtx, radio = false) {
         carrying = true;
         release();
         rescues++;
-        c.sfx("good");
+        c.sfx("bell");
         flare = 1.4;
         helmet = 1;
       }
       if (pos === entry && saved && !beasts.length && (!radio || c.progress >= quota())) {
         if (perfect) c.extraCoins += 2;
         exit = 1.7;
-        c.sfx("good");
+        c.sfx("door");
         return;
       }
       const key = dirs.findIndex((d) => c.held(d as "up" | "down" | "left" | "right"));
@@ -512,7 +523,7 @@ export function mine(c: GameCtx, radio = false) {
       if (hook) {
         const beat = Math.floor(hook.fill * 4);
         hook.fill += dt * 1.32;
-        if (Math.floor(hook.fill * 4) > beat) c.sfx("tick");
+        if (Math.floor(hook.fill * 4) > beat) cue("ratchet", pos, 0.33);
         hook.fire = 0;
         if (hook.fill >= 1) capture(hook);
       }
@@ -524,6 +535,7 @@ export function mine(c: GameCtx, radio = false) {
       b.anger -= dt;
       b.delay -= dt;
       if (b.fire > 0) {
+        if (b.fire >= 0.34 && b.fire - dt < 0.34) cue("fire", b.pos);
         b.fire -= dt;
         if (b.fire < 0.34 && range(pos, b.dir, b.pos, 3)) hit();
         continue;
@@ -543,6 +555,7 @@ export function mine(c: GameCtx, radio = false) {
         if (dir >= 0) {
           b.dir = dir;
           if (b.kind === 2 && !b.ghost && range(pos, dir, b.pos, 3) && b.anger <= 0) {
+            cue("sizzle", b.pos);
             b.fire = 1.42;
             warn(T.mineFire);
             b.anger = 4.5;
@@ -550,7 +563,7 @@ export function mine(c: GameCtx, radio = false) {
             b.from = b.pos;
             b.pos = adjacent(b.pos, dir);
             b.tween = 1;
-            if (!ground[b.pos] && !b.ghost) warn(T.dangerGhost);
+            if (!ground[b.pos] && !b.ghost) { cue("warp", b.pos); warn(T.dangerGhost); }
             b.ghost = !ground[b.pos];
             if (carrying && Math.abs(X(b.pos) - X(pos)) + Math.abs(Y(b.pos) - Y(pos)) < S * 4)
               warn([T.escapeLeft, T.jetUp, T.jetDown, T.escapeRight][path(pos, b.pos, true)] ?? T.dangerGhost);
@@ -663,7 +676,7 @@ export function mine(c: GameCtx, radio = false) {
     }
     if (Y(pos) <= 260) slab(g, 0, 163, 720, 56, "#1e1631", 0);
     if (!away) {
-      const f = Math.min(1, walking / 0.245),
+      const f = Math.min(1, walking / stride),
         x = X(pos) + (X(prev) - X(pos)) * f,
         y = Y(pos) + (Y(prev) - Y(pos)) * f;
       let j = pos;
@@ -699,7 +712,7 @@ export function mine(c: GameCtx, radio = false) {
           y = Y(bins[i]);
         slab(g, x - 35, y - 39, 70, 78, "#21788f", 15);
         slab(g, x - 15, y - 45, 30, 8, "#c2ffff", 3);
-        c.item(g, w, kit!.mode, x, y, 68, { box: 71, hl: +(c.hintOn && w === kit!.target) });
+        c.item(g, w, kit!.mode, x, y, 91, { box: 92, hl: +(c.hintOn && w === kit!.target) });
       });
   }
   function order(d: number) {
@@ -792,7 +805,7 @@ export function mine(c: GameCtx, radio = false) {
             for (let i = 0; i < 4; i++)
               if (range(b.pos, i)) {
                 face = i;
-                pump();
+                pump(b);
                 return;
               }
           }
