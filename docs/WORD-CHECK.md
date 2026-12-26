@@ -1,15 +1,15 @@
 # Palabra word review
 
-**4,250 of 5,000 checked** · 3,512 pictures · 738 text-only cards · 2,485 available examples, including 284 pending corrections.
+**4,500 of 5,000 checked** · 3,709 pictures · 791 text-only cards · 2,584 available examples, including 292 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 709 faults on 689 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 745 faults on 724 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 83 | 622 | 4 |
+| 88 | 653 | 4 |
 
 
-Word or meaning 46 · Sentence 135 · Picture 68 · Look-alike 460 · Artwork 0
+Word or meaning 53 · Sentence 143 · Picture 71 · Look-alike 478 · Artwork 0
 
 ## Highest priority
 
@@ -3704,4 +3704,208 @@ Sheet # · first impression · teaching position
 167 · eat · 4141<br>
 168 · hive · 4232<br>
 169 · tennis · 4236<br>
+</details>
+
+<details>
+<summary>4251–4500 · 197 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · plum · 4453<br>
+2 · mane · 4461<br>
+3 · snack · 4271<br>
+4 · cable · 4289<br>
+5 · lentils · 4378<br>
+6 · run · 4372<br>
+7 · broken · 4364<br>
+8 · beetle · 4473<br>
+9 · serape · 4380<br>
+10 · retired · 4454<br>
+11 · xray · 4314<br>
+12 · mushrooms · 4353<br>
+13 · stationery · 4486<br>
+14 · volleyball · 4359<br>
+15 · listen · 4472<br>
+16 · den · 4496<br>
+17 · 300 · 4351<br>
+18 · wand · 4463<br>
+19 · share · 4333<br>
+20 · caterpillar · 4312<br>
+21 · pitchfork · 4360<br>
+22 · market · 4471<br>
+23 · compass · 4338<br>
+24 · ram · 4445<br>
+25 · pins · 4444<br>
+26 · fig tree · 4393<br>
+27 · swing · 4305<br>
+28 · plug · 4309<br>
+29 · pear tree · 4421<br>
+30 · cut · 4369<br>
+31 · sandals · 4349<br>
+32 · apple tree · 4278<br>
+33 · dresser · 4427<br>
+34 · music · 4383<br>
+35 · chickpeas · 4458<br>
+36 · bacon · 4340<br>
+37 · bells · 4481<br>
+38 · drain · 4366<br>
+39 · trail · 4323<br>
+40 · kite · 4297<br>
+41 · sewer · 4452<br>
+42 · hoodie · 4432<br>
+43 · synagogue · 4286<br>
+44 · blinds · 4388<br>
+45 · window · 4401<br>
+46 · wasp · 4290<br>
+47 · hide · 4300<br>
+48 · jellyfish · 4363<br>
+49 · bucket · 4466<br>
+50 · thirsty · 4426<br>
+51 · pencil case · 4477<br>
+52 · 24 · 4397<br>
+53 · empress · 4313<br>
+54 · southwest · 4384<br>
+55 · beans · 4431<br>
+56 · fish · 4425<br>
+57 · pot · 4415<br>
+58 · bunk bed · 4361<br>
+59 · vase · 4284<br>
+60 · switch · 4302<br>
+61 · sink · 4441<br>
+62 · mountain · 4347<br>
+63 · atole · 4258<br>
+64 · napkin · 4412<br>
+65 · snake · 4275<br>
+66 · butcher · 4257<br>
+67 · redhead · 4345<br>
+68 · warm · 4406<br>
+69 · fencing · 4449<br>
+70 · wheel · 4253<br>
+71 · stained glass · 4308<br>
+72 · prank · 4337<br>
+73 · cabinet · 4282<br>
+74 · eyelid · 4303<br>
+75 · parsley · 4420<br>
+76 · bow · 4310<br>
+77 · square · 4499<br>
+78 · crossbow · 4497<br>
+79 · bladder · 4341<br>
+80 · whisper · 4409<br>
+81 · feed · 4480<br>
+82 · glue · 4402<br>
+83 · molcajete · 4304<br>
+84 · chestnut · 4264<br>
+85 · sticky · 4456<br>
+86 · carnation · 4419<br>
+87 · gears · 4342<br>
+88 · bored · 4291<br>
+89 · love letter · 4335<br>
+90 · sharp · 4371<br>
+91 · ring · 4423<br>
+92 · fang · 4348<br>
+93 · seat · 4255<br>
+94 · slip · 4479<br>
+95 · skyscrapers · 4434<br>
+96 · grove · 4468<br>
+97 · save · 4399<br>
+98 · sailboat · 4405<br>
+99 · syringe · 4490<br>
+100 · wash · 4457<br>
+101 · relax · 4386<br>
+102 · tickle · 4422<br>
+103 · jester · 4414<br>
+104 · sweep · 4437<br>
+105 · juice · 4365<br>
+106 · crowd · 4390<br>
+107 · slide · 4459<br>
+108 · coffee maker · 4292<br>
+109 · northeast · 4373<br>
+110 · blister · 4268<br>
+111 · drill · 4487<br>
+112 · paint · 4357<br>
+113 · tablecloth · 4385<br>
+114 · fine · 4254<br>
+115 · rocking horse · 4277<br>
+116 · save · 4398<br>
+117 · hail · 4410<br>
+118 · patch · 4382<br>
+119 · happy · 4317<br>
+120 · delivery · 4440<br>
+121 · expired · 4408<br>
+122 · logbook · 4417<br>
+123 · rodents · 4272<br>
+124 · purse · 4462<br>
+125 · puzzle · 4280<br>
+126 · dusk · 4287<br>
+127 · lynx · 4298<br>
+128 · enlarge · 4350<br>
+129 · skate · 4436<br>
+130 · chick · 4482<br>
+131 · mannequin · 4379<br>
+132 · pull · 4352<br>
+133 · bowl · 4370<br>
+134 · briefcase · 4279<br>
+135 · soccer · 4491<br>
+136 · haircut · 4276<br>
+137 · shampoo · 4416<br>
+138 · dizzy · 4288<br>
+139 · dye · 4266<br>
+140 · life ring · 4465<br>
+141 · cheetah · 4344<br>
+142 · thread · 4446<br>
+143 · squid · 4396<br>
+144 · shelve · 4256<br>
+145 · cork · 4403<br>
+146 · moth · 4469<br>
+147 · trumpet · 4470<br>
+148 · cold · 4500<br>
+149 · quotes · 4267<br>
+150 · balance · 4273<br>
+151 · freckles · 4281<br>
+152 · recycle · 4263<br>
+153 · braid · 4467<br>
+154 · hood · 4339<br>
+155 · chew · 4343<br>
+156 · bookshelf · 4368<br>
+157 · baptism · 4301<br>
+158 · scream · 4356<br>
+159 · mother · 4488<br>
+160 · blender · 4394<br>
+161 · daffodils · 4411<br>
+162 · angel · 4307<br>
+163 · apple tree · 4316<br>
+164 · goal · 4374<br>
+165 · splash · 4429<br>
+166 · wood · 4362<br>
+167 · eel · 4442<br>
+168 · tag · 4395<br>
+169 · dump · 4392<br>
+170 · shave · 4476<br>
+171 · wheat · 4407<br>
+172 · sink · 4376<br>
+173 · baker · 4260<br>
+174 · ditch · 4274<br>
+175 · disembark · 4259<br>
+176 · bait · 4474<br>
+177 · workshop · 4498<br>
+178 · cleaner · 4455<br>
+179 · crawl · 4435<br>
+180 · kangaroo · 4443<br>
+181 · goodbye · 4299<br>
+182 · sickle · 4346<br>
+183 · blanket · 4485<br>
+184 · mayo · 4283<br>
+185 · mollusks · 4492<br>
+186 · pitcher · 4293<br>
+187 · mud · 4265<br>
+188 · faint · 4262<br>
+189 · cushion · 4296<br>
+190 · swamp · 4450<br>
+191 · bow · 4439<br>
+192 · parachute · 4464<br>
+193 · chin · 4460<br>
+194 · alebrije · 4495<br>
+195 · clogged · 4354<br>
+196 · excavator · 4493<br>
+197 · annoyed · 4489<br>
 </details>
