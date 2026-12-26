@@ -29,7 +29,7 @@ export const GEMS: Gem[] = [
 const LEFT: Gear[] = ["helmet", "breastplate", "sword"], RIGHT: Gear[] = ["belt", "shoes", "shield"];
 const WHY = { cross: "Primero llega a la Cruz.", goal: "Cumple la meta.", coins: "Te faltan monedas.", max: "¡Nivel máximo! Armadura gloriosa." } as const;
 const CROSS = 13; // the stop where the burden falls and the armor begins
-const myLook = () => { const s = S(), L = pilgrimLook(s.gender, s.skin, s.stage, (s.gear ?? {}) as Record<string, number>); return { who: L.art!.who, skin: L.skin, stage: s.stage, gear: { ...(L.tiers ?? {}) } }; };
+export const myLook = () => { const s = S(), L = pilgrimLook(s.gender, s.skin, s.stage, (s.gear ?? {}) as Record<string, number>); return { who: L.art!.who, skin: L.skin, stage: s.stage, gear: { ...(L.tiers ?? {}) } }; };
 
 export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { smith?: boolean; gift?: Show; wide: boolean; say: (t: string) => void; onClose: () => void; onPalace: () => void; first?: Gear }) {
   const [pick, setPick] = useState<Gear | null>(null), [busy, setBusy] = useState(false), [fresh, setFresh] = useState<Gear | null>(null), [, re] = useReducer((n: number) => n + 1, 0);
@@ -49,7 +49,7 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
       const W = b.offsetWidth, H = b.offsetHeight, w = Math.round(W * k), h = Math.round(H * k);
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
       const top = m.offsetTop, room = m.offsetHeight, full = !!stage.show, feet = full && !wide ? H * 0.8 : top + room - (wide ? 46 : 58);
-      stage.place(W, H, full && wide ? W / 2 : m.offsetLeft + m.offsetWidth / 2 - (full ? 0 : 10), feet, Math.min((feet - (wide ? 24 : top + 6)) * (full && wide ? 0.88 : 1), wide ? 9999 : W * 1.02));
+      stage.place(W, H, full && wide ? W / 2 : m.offsetLeft + m.offsetWidth / 2 - (full ? 0 : 10), feet, Math.min((feet - (wide ? 24 : top + 6)) * (full && wide ? 0.88 : 1), wide ? 9999 : W * 0.95));
       stage.update(dt);
       const g = c.getContext("2d")!; g.setTransform(k, 0, 0, k, 0, 0); stage.draw(g);
     };

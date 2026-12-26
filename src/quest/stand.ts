@@ -4,10 +4,11 @@
  */
 import DATA from "./data/stand.json";
 import type { HeroLook } from "./hero";
+import { skinAll, skinTint } from "./skin";
 
 type Box = [number, number, number, number, number, number]; // where it lies in its file, and where it belongs on the doll
-const J = DATA as unknown as { size: [number, number]; arms: Record<string, [number, number, number, number]>; boy: Record<string, Record<string, Box>>; girl: Record<string, Record<string, Box>> };
-const [W, H] = J.size, U = 150 / (0.945 * H), FOOT = 0.977 * H, FIST: [number, number] = [209, 750], GRIP: [number, number] = [662, 706];
+const J = DATA as unknown as { size: [number, number]; arms: Record<string, [number, number, number, number]>; /** the drawn fist: [x, y of the grip on the doll, x of its three cells in fist.webp, x, y of a cell on the doll] */ fist: { long: number; turn: number; grip: number; size: number; boy: number[]; girl: number[] }; boy: Record<string, Record<string, Box>>; girl: Record<string, Record<string, Box>> };
+const [W, H] = J.size, U = 150 / (0.945 * H), FOOT = 0.977 * H, GRIP: [number, number] = [662, 706];
 const base = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
 const pics = new Map<string, Promise<HTMLImageElement | null>>();
 const pic = (f: string): Promise<HTMLImageElement | null> => {
@@ -15,14 +16,7 @@ const pic = (f: string): Promise<HTMLImageElement | null> => {
   if (!p) { p = new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => { window.setTimeout(() => pics.delete(f), 700); ok(null); }; im.src = `${base()}stand/${f}.webp`; }); pics.set(f, p); while (pics.size > 9) pics.delete(pics.keys().next().value!); }
   return p;
 };
-const hex = (h: string): number[] => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-/** His skin takes the player's colour (the doll was painted in one). */
-function tint(g: CanvasRenderingContext2D, skin: string): void {
-  const s = hex(skin), k = [s[0] / 241, s[1] / 192, s[2] / 143]; if (Math.abs(k[0] - 1) + Math.abs(k[1] - 1) <= 0.02) return;
-  const im = g.getImageData(0, 0, W, H), d = im.data;
-  for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 8) continue; const r = d[i], q = d[i + 1], b = d[i + 2], m = Math.max(r, q, b), sat = (m - Math.min(r, q, b)) / (m || 1); if (r > 165 && sat > 0.27 && r - q > 22) { d[i] = Math.min(255, r * k[0]); d[i + 1] = Math.min(255, q * k[1]); d[i + 2] = Math.min(255, b * k[2]); } }
-  g.putImageData(im, 0, 0);
-}
+const tint = (g: CanvasRenderingContext2D, skin: string, w = W, h = H, all = false): void => { const im = g.getImageData(0, 0, w, h); if (all) skinAll(im.data, skin); else skinTint(im.data, w, h, skin, { core: 7, near: 7, min: 150, pale: 0.67 }); g.putImageData(im, 0, 0); };
 const keyOf = (L: HeroLook): string => `${L.who}|${L.skin}|${L.stage < 1 ? 0 : 1}|${["helmet", "breastplate", "belt", "shoes", "shield", "sword"].map((p) => L.gear[p] ?? 0).join()}`;
 const dressed = new Map<string, HTMLCanvasElement | null>(); let last: HTMLCanvasElement | null = null;
 /** The dressed doll; null while its paintings are still coming. The last six looks stay ready. */
@@ -34,15 +28,25 @@ export function standing(L: HeroLook): HTMLCanvasElement | null {
 }
 async function dress(L: HeroLook): Promise<HTMLCanvasElement | null> {
   const t = (p: string) => (L.stage < 1 ? 0 : (L.gear[p] ?? 0)), tiers = [...new Set(["helmet", "breastplate", "belt", "shoes"].map(t).filter(Boolean))], armed = t("sword") || t("shield");
-  const [doll, arms, ...sets] = await Promise.all([pic(`${L.who}-${L.stage < 1 ? "r" : "0"}`), armed ? pic("arms") : null, ...tiers.map((n) => pic(`${L.who}-${n}`))]);
-  if (!doll || (armed && !arms) || sets.some((s) => !s)) return null;
-  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d", { willReadFrequently: true })!; g.drawImage(doll, 0, 0); tint(g, L.skin);
-  const hand = document.createElement("canvas"); hand.width = 120; hand.height = 100; const hg = hand.getContext("2d")!; hg.beginPath(); hg.ellipse(60, 50, 52, 44, 0, 0, 6.283); hg.clip(); hg.drawImage(cv, 60 - FIST[0], 50 - FIST[1]);
-  const lay = (tier: number, name: string, off = false) => { const b = tier && J[L.who][tier]?.[name]; if (!b) return; g.globalCompositeOperation = off ? "destination-out" : "source-over"; g.drawImage(sets[tiers.indexOf(tier)]!, b[0], b[1], b[2], b[3], b[4], b[5], b[2], b[3]); g.globalCompositeOperation = "source-over"; };
+  const [doll, arms, fist, ...sets] = await Promise.all([pic(`${L.who}-${L.stage < 1 ? "r" : "0"}`), armed ? pic("arms") : null, t("sword") ? pic("fist") : null, ...tiers.map((n) => pic(`${L.who}-${n}`))]);
+  if (!doll || (armed && !arms) || (t("sword") && !fist) || sets.some((s) => !s)) return null;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d", { willReadFrequently: true })!; g.drawImage(doll, 0, 0);
+  // THE SWORD IS IN THE HAND: the open hand of the doll goes, a fist that was drawn around a sword comes; the sword lies between its wrist and its fingers.
+  const F = J.fist, [fx, fy, cell, cx, cy] = F[L.who], hand = document.createElement("canvas"); hand.width = hand.height = F.size;
+  if (fist) {
+    g.globalCompositeOperation = "destination-out"; g.drawImage(fist, cell, 0, F.size, F.size, cx, cy, F.size, F.size); g.globalCompositeOperation = "source-over"; g.drawImage(fist, cell + F.size, 0, F.size, F.size, cx, cy, F.size, F.size);
+    const hg = hand.getContext("2d", { willReadFrequently: true })!; hg.drawImage(fist, cell + 2 * F.size, 0, F.size, F.size, 0, 0, F.size, F.size); tint(hg, L.skin, F.size, F.size);
+  }
+  tint(g, L.skin);
+  const lay = (tier: number, name: string, off = false) => { const b = tier && J[L.who][tier]?.[name]; if (!b) return; const im = sets[tiers.indexOf(tier)]!;
+    g.globalCompositeOperation = off ? "destination-out" : "source-over"; g.drawImage(im, b[0], b[1], b[2], b[3], b[4], b[5], b[2], b[3]); g.globalCompositeOperation = "source-over";
+    const own = off ? null : J[L.who][tier]?.[`${name}S`]; // where a helmet leaves the eyes free, between the straps of a sandal: his skin, a layer of its own
+    if (own) { const [x, y, w, h, X, Y] = own, cv = document.createElement("canvas"); cv.width = w; cv.height = h; const o = cv.getContext("2d", { willReadFrequently: true })!; o.drawImage(im, x, y, w, h, 0, 0, w, h); tint(o, L.skin, w, h, true); g.drawImage(cv, X, Y); }
+  };
   const [helm, chest, belt, shoes] = ["helmet", "breastplate", "belt", "shoes"].map(t);
   lay(helm, "helmetX", true); lay(shoes, "shoesX", true); lay(shoes, "shoes"); lay(chest, "breastplateX", true); lay(chest, "breastplate"); if (helm) lay(chest, "neck"); lay(belt, chest === belt ? "beltA" : "belt"); lay(helm, "helmet");
   const arm = (name: string, [x, y]: [number, number], h: number, rot: number, hold: number) => { const b = J.arms[name], w = (b[2] * h) / b[3]; g.save(); g.translate(x, y); g.rotate(rot); g.drawImage(arms!, b[0], b[1], b[2], b[3], -w / 2, -h * hold, w, h); g.restore(); };
-  if (t("sword")) { arm(`sword-${t("sword")}`, FIST, 480, 0.157, 0.055); g.drawImage(hand, FIST[0] - 60, FIST[1] - 50); }
+  if (t("sword")) { arm(`sword-${t("sword")}`, [fx, fy], F.long, (F.turn * Math.PI) / 180, F.grip); g.drawImage(hand, cx, cy); }
   if (t("shield")) arm(`shield-${t("shield")}`, GRIP, 366, 0, 0.5);
   return cv;
 }

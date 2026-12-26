@@ -5,7 +5,7 @@ Every helmet was painted on his own head in every pose (sheets src-art/hero-hats
 import sys, os, json, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-D = sys.argv[1]; P = "public/hero/pose/"; C, Z, Q = 320, 200, 512; EIGHT = np.ones((3, 3))
+D = sys.argv[1]; P = "public/hero/pose/"; C, Z, Q, TOP = 320, 200, 512, 64; EIGHT = np.ones((3, 3))
 T = [("side", f) for f in range(8, 16)] + [("act", f) for f in (1, 2, 3, 10, 11, 13, 14, 15)]; S = [("side", f) for f in range(8)] + [("act", f) for f in (0, 4, 5, 6, 7, 8, 9, 12)]
 meta = json.load(open(f"{D}/meta.json")); anch = json.load(open("src/quest/data/hero-anchors.json")); sheets = {}
 def cell(name, i):
@@ -22,9 +22,9 @@ def key(a):  # magenta away, soft edge, no pink rim
 big = lambda m, n: (lambda l: np.isin(l, np.flatnonzero(np.bincount(l.ravel()) >= n)[1:]))(nd.label(m, EIGHT)[0])
 def skinny(c): r, g, b = c[..., 0], c[..., 1], c[..., 2]; return (r > 150) & (b > .42 * r) & (b < .8 * r) & (g > .58 * r) & (g < .92 * r) & (g > b)  # skin; not hair (less blue), not gold, not bronze
 def frame(im, f): return im[(f // 4) * C:(f // 4) * C + C, (f % 4) * C:(f % 4) * C + C]
-def small(rgb, al, x, y):  # from the painted cell to the frame of the game
+def small(rgb, al, x, y, top=0):  # from the painted cell to the frame of the game; helmets have TOP more rows above it, for crests, wings and the halo
     pre = Image.fromarray(np.clip(np.dstack([rgb * al[..., None], al * 255]), 0, 255).astype(np.uint8), "RGBA"); q = np.stack([np.asarray(Image.fromarray(np.asarray(pre)[..., j]).resize((Z, Z), Image.LANCZOS)).astype(float) for j in range(4)], -1)
-    out = np.zeros((C, C, 4)); a = q[..., 3:] / 255; q[..., :3] = np.where(a > .01, q[..., :3] / np.maximum(a, .01), 0); x0, y0, x1, y1 = max(0, x), max(0, y), min(C, x + Z), min(C, y + Z); out[y0:y1, x0:x1] = q[y0 - y:y1 - y, x0 - x:x1 - x]; return np.clip(out, 0, 255)
+    y += top; H = C + top; out = np.zeros((H, C, 4)); a = q[..., 3:] / 255; q[..., :3] = np.where(a > .01, q[..., :3] / np.maximum(a, .01), 0); x0, y0, x1, y1 = max(0, x), max(0, y), min(C, x + Z), min(H, y + Z); out[y0:y1, x0:x1] = q[y0 - y:y1 - y, x0 - x:x1 - x]; return np.clip(out, 0, 255)
 def shift(a, b, m):  # does the painted sheet lie exactly on ours? (measured on the robe)
     a, b, m = a[::4, ::4], b[::4, ::4], m[::4, ::4]; best = (1e9, 0, 0)
     for dy in (0, -1, 1):
@@ -35,7 +35,8 @@ def shift(a, b, m):  # does the painted sheet lie exactly on ours? (measured on 
 def big_of(im):  # our own frame at the painted size
     return np.asarray(Image.fromarray(im).resize((Q, Q), Image.LANCZOS)).astype(float)
 bodies = {(w, v): np.array(Image.open(f"{P}{w}-{v}.webp").convert("RGBA")) for w in ("boy", "girl") for v in ("side", "act")}
-hat = {(t, v): np.zeros((C * 4, C * 4, 4), np.uint8) for t in range(1, 9) for v in ("side", "act")}; under = {}
+tall = lambda im, f: im[(f // 4) * (C + TOP):(f // 4) * (C + TOP) + C + TOP, (f % 4) * C:(f % 4) * C + C]
+hat = {(t, v): np.zeros(((C + TOP) * 4, C * 4, 4), np.uint8) for t in range(1, 9) for v in ("side", "act")}; under = {}
 def one(job):
     v, f = job; res = {}
     if True:
@@ -62,28 +63,24 @@ def one(job):
             m = nd.binary_opening(d, EIGHT, iterations=2); l, n = nd.label(m, EIGHT)
             if not n: print("nothing", t, v, f); continue
             zs = np.bincount(l.ravel()); zs[0] = 0; main = l == zs.argmax(); keep = nd.binary_dilation(main, EIGHT, iterations=3) & d
-            if t == 8: keep |= d & big(d, 90) & (yy < cy - 20 * Q / Z) & (col[..., 0] - col[..., 2] > 20)  # the halo floats free
-            if t == 8:  # a halo that would float out of the frame comes down, behind the helmet
-                ring = keep & ~nd.binary_dilation(main, EIGHT, iterations=4); r = np.where(ring.any(1))[0]; need = int(np.ceil((3 - (y + r.min() / U)) * U)) if len(r) else 0
-                if need > 0:
-                    m2, c2, a2 = (np.roll(q, need, 0) for q in (ring, col, al)); m2 &= ~nd.binary_dilation(main, EIGHT, iterations=2); keep = (keep & ~ring) | m2; al = np.where(ring, 0, al); col, al = np.where(m2[..., None], c2, col), np.where(m2, a2, al)
+            # the halo of the eighth floats free: it came out thin and broken in many poses, so hero.ts draws it (halo)
             if not shut: keep |= nd.binary_closing(np.pad(keep, 30), EIGHT, iterations=14)[30:-30, 30:-30] & on & (yy < cy - 14 * U)  # above the rim everything painted is helmet
             if shut: keep |= nd.binary_closing(np.pad(keep, 20), EIGHT, iterations=9)[20:-20, 20:-20] & on & ~(skin & below)
             hole = nd.binary_fill_holes(keep) & ~keep; keep |= hole & ~big(hole, 260 if t < 4 else 6000)
             soft = np.clip(nd.gaussian_filter(keep.astype(float), 1.1) * 2 - .35, 0, 1) * np.where(keep, 1, 0); edge = nd.binary_dilation(keep, EIGHT, iterations=1) & (al < .95); soft = np.where(edge, al, soft)
-            res[t] = (small(col, soft * al, x, y).astype(np.uint8), small(col, al, x, y).astype(np.uint8), small(col, keep.astype(float), x, y)[..., 3] > 128, (dy, dx))
+            res[t] = (small(col, soft * al, x, y, TOP).astype(np.uint8), small(col, al, x, y).astype(np.uint8), small(col, keep.astype(float), x, y)[..., 3] > 128, (dy, dx))
     return v, f, res
 import multiprocessing as mp
 F = [int(q) for q in os.environ["F"].split(",")] if os.environ.get("F") else range(16)
-with mp.Pool(4) as pool:
+with mp.Pool(int(os.environ.get("JOBS", 2))) as pool:
     for v, f, res in pool.imap_unordered(one, [(v, f) for v in ("side", "act") for f in F]):
         for t, (h, p_, m_, mv) in res.items():
-            hat[t, v][(f // 4) * C:(f // 4) * C + C, (f % 4) * C:(f % 4) * C + C] = h; under[t, v, f] = (p_.astype(float), m_)
+            tall(hat[t, v], f)[:] = h; under[t, v, f] = (p_.astype(float), m_)
             if mv != (0, 0): print("moved", t, v, f, mv)
 # one helmet that came out in another metal gets the one of a pose that looks the same way
 for t, v, f, v2, f2 in ((8, "side", 8, "side", 14),):
     if f not in F or f2 not in F: continue
-    dx, dy = [round(a - b) for a, b in zip(anch[v][f]["h"], anch[v2][f2]["h"])]; mv = lambda a: nd.shift(a.astype(float), (dy, dx) + (0,) * (a.ndim - 2), order=0); frame(hat[t, v], f)[:] = mv(frame(hat[t, v2], f2)); p_, m_ = under[t, v2, f2]; under[t, v, f] = (mv(p_), mv(m_) > .5)
+    dx, dy = [round(a - b) for a, b in zip(anch[v][f]["h"], anch[v2][f2]["h"])]; mv = lambda a: nd.shift(a.astype(float), (dy, dx) + (0,) * (a.ndim - 2), order=0); tall(hat[t, v], f)[:] = mv(tall(hat[t, v2], f2)); p_, m_ = under[t, v2, f2]; under[t, v, f] = (mv(p_), mv(m_) > .5)
 for (t, v), im in hat.items(): Image.fromarray(im).save(f"{P}helmet-{t}-{v}.webp", quality=92, method=6)
 hair = lambda c: (c[..., :3].max(2) < 150) & (c[..., 0] >= c[..., 1]) & (c[..., 3] > 40)
 for kind, tiers in (("h", (1, 2, 3)), ("c", (4, 5, 6, 7, 8))):
@@ -112,7 +109,7 @@ for v in ("side", "act"):
         for f in range(16):
             o = frame(out, f); hx, hy = anch[v][f]["h"]; yy, xx = np.indices((C, C))
             for t in (1, 2, 3):
-                h = np.asarray(Image.open(f"{P}helmet-{t}-{v}.webp").convert("RGBA")); h = frame(h, f)[..., 3]; vis = (o[..., 3] > 30) & (h < 70) & ((hair(o)) | (o[..., :3].max(2) < 130)) & (yy < hy + 2) & (np.hypot(xx - hx, yy - hy) < 80); void = (o[..., 3] < 30) & (h < 30); l, n = nd.label(vis, EIGHT)
+                h = np.asarray(Image.open(f"{P}helmet-{t}-{v}.webp").convert("RGBA")); h = tall(h, f)[TOP:, :, 3]; vis = (o[..., 3] > 30) & (h < 70) & ((hair(o)) | (o[..., :3].max(2) < 130)) & (yy < hy + 2) & (np.hypot(xx - hx, yy - hy) < 80); void = (o[..., 3] < 30) & (h < 30); l, n = nd.label(vis, EIGHT)
                 for i, sl in enumerate(nd.find_objects(l), 1):
                     m = l == i; ring = nd.binary_dilation(m, EIGHT, iterations=2) & ~m; flesh = skinny(o[..., :3].astype(float)) & (o[..., 3] > 150) & (h < 70)
                     if m.sum() < 220 and void[ring].mean() > .22 and flesh[ring].mean() < .12: o[nd.binary_dilation(m, EIGHT, iterations=1) & ~flesh] = 0; n_ += 1

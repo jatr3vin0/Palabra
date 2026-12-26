@@ -5,6 +5,7 @@
  * Feet at (0,0), 150 units tall.
  */
 import anchorsJson from "./data/hero-anchors.json";
+import { skinTint } from "./skin";
 
 export type HeroView = "side" | "act" | "rear" | "front";
 export type HeroLook = { who: "boy" | "girl"; skin: string; stage: number; gear: Record<string, number> };
@@ -12,6 +13,7 @@ export type HeroPose = { view: HeroView; f: number; /** seconds since he raised 
 type Anchor = { h: [number, number]; t: number; n: [number, number]; a: number; H: [number, number][] };
 const ANCHORS = anchorsJson as unknown as Record<HeroView, Anchor[]>;
 const C = 320, MID = 160, FOOT = 311, K = 150 / 290;
+const TOP = 64, CH = C + TOP; // every drawing has room above it in the dressed sheet: crests, wings and the halo rise over the frame he was painted in
 const base = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
 
 // ---------------------------------------------------------------- pictures
@@ -35,20 +37,17 @@ type Sheet = { key: string; cv: HTMLCanvasElement | null };
 const sheets = new Map<string, Sheet>();   // slot (who + view) → the newest outfit asked for; the old one stays on screen until the new one is ready
 const shown = new Map<string, HTMLCanvasElement>();
 const LAYERS = [["shoes", "boots"], ["breastplate", "chest"], ["belt", "belt"], ["helmet", "helmet"]] as const;
-const hex = (h: string): number[] => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
 /** The white robe becomes rags, the skin takes the player's colour. */
 function repaint(cv: HTMLCanvasElement, L: HeroLook, view: HeroView): void {
   const g = cv.getContext("2d", { willReadFrequently: true })!, im = g.getImageData(0, 0, cv.width, cv.height), d = im.data;
-  const s = hex(L.skin), k = [s[0] / 241, s[1] / 192, s[2] / 143], tint = Math.abs(k[0] - 1) + Math.abs(k[1] - 1) > 0.02, rags = L.stage < 1;
   const cols = cv.width / C, heads = ANCHORS[view].map((A) => A.h);
-  if (!tint && !rags) return;
-  for (let i = 0; i < d.length; i += 4) {
+  if (L.stage < 1) for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 8) continue;
     const r = d[i], gr = d[i + 1], b = d[i + 2], mx = Math.max(r, gr, b), sat = (mx - Math.min(r, gr, b)) / (mx || 1);
-    if (r > 165 && sat > 0.27 && r - gr > 22) { if (tint) { d[i] = Math.min(255, r * k[0]); d[i + 1] = Math.min(255, gr * k[1]); d[i + 2] = Math.min(255, b * k[2]); } }
-    else if (sat < 0.3 && mx > 105) { if (rags) { const x = (i >> 2) % cv.width, y = ((i >> 2) / cv.width) | 0, H = heads[((y / C) | 0) * cols + ((x / C) | 0)]; if (H && (x % C - H[0]) ** 2 + (y % C - H[1]) ** 2 < 1300) continue; /* his teeth and the white of his eyes are not cloth */ const n = Math.sin(x * 0.19 + Math.sin(y * 0.11) * 2) * Math.sin(y * 0.16) > 0.55 ? 0.8 : 1; d[i] = r * 0.64 * n; d[i + 1] = gr * 0.52 * n; d[i + 2] = b * 0.4 * n; } }
+    if (sat < 0.3 && mx > 105 && !(r > 165 && sat > 0.27 && r - gr > 22)) { const x = (i >> 2) % cv.width, y = ((i >> 2) / cv.width) | 0, H = heads[((y / CH) | 0) * cols + ((x / C) | 0)]; if (H && (x % C - H[0]) ** 2 + (y % CH - TOP - H[1]) ** 2 < 1300) continue; /* his teeth and the white of his eyes are not cloth */ const n = Math.sin(x * 0.19 + Math.sin(y * 0.11) * 2) * Math.sin(y * 0.16) > 0.55 ? 0.8 : 1; d[i] = r * 0.64 * n; d[i + 1] = gr * 0.52 * n; d[i + 2] = b * 0.4 * n; }
   }
+  skinTint(d, cv.width, cv.height, L.skin);
   g.putImageData(im, 0, 0);
 }
 function sheet(L: HeroLook, view: HeroView): HTMLCanvasElement | null {
@@ -65,10 +64,15 @@ function sheet(L: HeroLook, view: HeroView): HTMLCanvasElement | null {
     void Promise.all(want.map(pic)).then((ims) => {
       if (sheets.get(id) !== mine) return;
       if (!ims[0]) { sheets.delete(id); return; } // no network yet: asked again at the next frame
-      const cv = document.createElement("canvas"); cv.width = ims[0].naturalWidth; cv.height = ims[0].naturalHeight;
+      const cv = document.createElement("canvas"); const w = ims[0].naturalWidth, rows = ims[0].naturalHeight / C; cv.width = w; cv.height = rows * CH;
       const g = cv.getContext("2d", { willReadFrequently: true })!;
-      g.drawImage(ims[0], 0, 0); repaint(cv, L, view);
-      for (const im of ims.slice(1)) if (im) g.drawImage(im, 0, 0);
+      const lay = (im: HTMLImageElement | HTMLCanvasElement) => { const h = ("naturalHeight" in im ? im.naturalHeight : im.height) / rows; for (let q = 0; q < rows; q++) g.drawImage(im, 0, q * h, w, h, 0, (q + 1) * CH - h, w, h); }; // helmets come with the room above them, the rest without
+      lay(ims[0]); repaint(cv, L, view);
+      for (const [i, im] of ims.slice(1).entries()) if (im) {
+        if (helm < 6 || i < ims.length - 2 || view === "front" || view === "rear") { lay(im); continue; }
+        const own = document.createElement("canvas"); own.width = im.naturalWidth; own.height = im.naturalHeight; const o = own.getContext("2d", { willReadFrequently: true })!; o.drawImage(im, 0, 0); // in the last three helmets his face is part of the painting: it takes his colour too
+        const d = o.getImageData(0, 0, own.width, own.height); skinTint(d.data, own.width, own.height, L.skin, { pure: true, near: 2 }); o.putImageData(d, 0, 0); lay(own); own.width = 0;
+      }
       mine.cv = cv; shown.set(slot, cv);
       for (const w of want) pics.delete(w); // the decoded pictures are big: only the dressed sheet stays in memory
     });
@@ -142,12 +146,13 @@ export function paintHero(g: CanvasRenderingContext2D, p: HeroPose, L: HeroLook,
   if (L.stage < 1 && p.view !== "rear") burden(g, bx - 3, by + 2, t);
   if (back && p.view !== "rear") { if (sword) thing(`sword-${sword}`, bx - 2, by + 4, 88, -0.62); if (shield) thing(`shield-${shield}`, bx - 6, by + 6, 52, A.a * -1); }
   const calm = p.view === "side" && p.f === 8;
+  if (calm && sword) thing(`sword-${sword}`, X(lead[0]), Y(lead[1]), 82, 2.72, 0.84); // at rest the point looks at the ground, as in the owner's sheet; behind the hand, so the fingers lie over the grip
   if (!back && sword && !calm) thing(`sword-${sword}`, X(lead[0]), Y(lead[1]), 82, p.view === "front" ? -0.5 : 0.55 + Math.sin(t * 9) * 0.05, 0.84);
   const bun = (L.gear.helmet ? RIM : BUN)[p.view], tie = () => braid(g, X(A.h[0] + bun[0] * Math.cos(A.t) - bun[1] * Math.sin(A.t)), Y(A.h[1] + bun[0] * Math.sin(A.t) + bun[1] * Math.cos(A.t)), t, p.view === "rear" ? 0 : p.view === "front" ? -1.1 : (p.view === "side" ? FLY : FLY_ACT)[p.f] ?? 1.15);
   if (L.who === "girl" && p.view !== "rear") tie();
   if (p.wave !== undefined) greet(g, cv, p.wave);
-  else g.drawImage(cv, (p.f % cols) * C, Math.floor(p.f / cols) * C, C, C, -MID * K, -FOOT * K, C * K, C * K);
-  if (calm && sword) thing(`sword-${sword}`, X(lead[0]) + 1, Y(lead[1]), 82, 2.72, 0.84); // at rest the point looks at the ground, as in the owner's sheet
+  else g.drawImage(cv, (p.f % cols) * C + 1, Math.floor(p.f / cols) * CH + 1, C - 2, CH - 2, (1 - MID) * K, (1 - TOP - FOOT) * K, (C - 2) * K, (CH - 2) * K); // one pixel inside its cell: the soles of the drawing above it are not his
+  if (L.gear.helmet === 8 && (p.view === "side" || p.view === "act")) halo(g, X(A.h[0]), Y(A.h[1]), A.t, t);
   if (!back && shield) thing(`shield-${shield}`, X(trail[0]) + (p.view === "front" ? 2 : -1), Y(trail[1]) - 3, 50, p.view === "front" ? 0 : -0.12);
   if (p.view === "rear") {
     if (L.stage < 1) burden(g, 0, by + 4, t);
@@ -168,12 +173,18 @@ function greet(g: CanvasRenderingContext2D, cv: HTMLCanvasElement, age: number):
   const path = (P: [number, number][]) => { g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); };
   const beat = age * 15, up = Math.min(1, age * 7), arm = Math.sin(beat) * 0.17 * up, hand = Math.sin(beat - 0.7) * 0.3 * up;
   g.save(); g.scale(K, K); g.translate(-MID, -FOOT);
-  const cell = (f: number) => g.drawImage(cv, (f % 4) * C, Math.floor(f / 4) * C, C, C, 0, 0, C, C);
-  g.save(); g.beginPath(); g.rect(-20, -20, 360, 360); ARM.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip("evenodd"); cell(15); g.restore();
+  const cell = (f: number) => g.drawImage(cv, (f % 4) * C + 1, Math.floor(f / 4) * CH + 1, C - 2, CH - 2, 1, 1 - TOP, C - 2, CH - 2);
+  g.save(); g.beginPath(); g.rect(-20, -20 - TOP, 360, 360 + TOP); ARM.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip("evenodd"); cell(15); g.restore();
   g.translate(...ELBOW); g.rotate(arm); g.translate(-ELBOW[0], -ELBOW[1]);
   g.save(); g.translate(...WRIST); g.rotate(hand); g.scale(-1.12, 1.12); g.translate(-PALM_AT[0], -PALM_AT[1]); path(PALM); g.clip(); cell(12); g.restore();
   g.save(); path(FOREARM); g.clip(); cell(15); g.restore();
   g.restore();
+}
+/** The halo of the last helmet: one clean ring of light in every pose, it breathes and leans with the head (from the front and from behind it is part of the painting). */
+function halo(g: CanvasRenderingContext2D, x: number, y: number, tilt: number, t: number): void {
+  g.save(); g.translate(x, y); g.rotate(tilt + 0.06); g.translate(1, -45 + Math.sin(t * 2.4) * 1.1);
+  const ring = (c: string, w: number) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.ellipse(0, 0, 15, 4.4, 0, 0, 6.2832); g.stroke(); };
+  ring("rgba(255,224,130,.28)", 7.5); ring("#a8701c", 3.4); ring("#ffd65c", 2.2); g.beginPath(); g.ellipse(0, -0.3, 15, 4.4, 0, 0.5, 2.3); g.strokeStyle = "#fff6d0"; g.lineWidth = 1.1; g.stroke(); g.restore();
 }
 /** The burden of the first miles: a sack that weighs on the back until the Cross. */
 export function burden(g: CanvasRenderingContext2D, x: number, y: number, t: number): void {
