@@ -375,7 +375,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           if (d >= 4) input();
         }
       } else if (id === "hamburguesa") {
-        const d = scene.plan(state.call ? (blind ? 0 : pick()) : -1);
+        const d = scene.plan(state.call ? (blind ? 0 : state.plates[pick()]) : -1);
         if (d != null) input(["left", "up", "down", "right"][d]);
       } else if (id === "arcoiris") {
         const p = scene.plan(state.cache && !blind ? pick() : 0);

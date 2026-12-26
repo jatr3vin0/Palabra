@@ -55,10 +55,11 @@
 | nieve | ✓ | ✓ | | | nieve: ten different levels, chase a marked patrol and kick off the avalanche |
 | tuberias | ✓ | ✓ | | | tuberias: ten different levels, bank turtle shells through staggered pump valves |
 | excava | ✓ | ⚠ | | | excava: ten different levels, chase burrowers and blast open the lift |
-| hamburguesa | ✓ | | | | hamburguesa: own sounds, clean field |
+| hamburguesa | ✓ | ⚠ | | | hamburguesa: ten different levels, ride falling layers and ring the banquet bell |
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Hamburguesa, games/coach.ts:261, games/radio.ts:18–23, src/lib/voice.ts:386–392. Cold WebKit L10 after unlock, one initial barco in the call log, same clip ended at 2681 and 3756 ms, both 0.672 s before the answer, no speaker tap. Check first-clip queue deduplication. At sound.ts:47–51,68–73 warm gong too. Both wins had the bell graphic but no named gong start.
 - Excava, src/lib/voice.ts:426–464 and sound.ts:47–51,68–73. Cold WebKit L10 uva showed playing, abort at time zero, playing, then exactly one 0.6 s completion. Check initial unlock on device. No named boombig start at final release in this capture either. Warm it alongside the kit.
 - Misiles, sound.ts:47–51,68–73. Cold WebKit L10 win, last station field and confetti present but no named boombig. Warm it with the kit. First espada (and queso in Arcoíris) had two time-zero playing events with an abort between and one completed clip. Inspect src/lib/voice.ts:426–464 for initial media readiness.
 - Carrera, engine.ts:249 and stage.ts:17–21. Repeated accelerated landscape WebKit launches without waiting for resize, calling scene.draw directly, produced canvas area warnings. Restoring the engine scale in the probe cleared the failed cases. No evidence of this in real-time play.
@@ -1523,3 +1524,27 @@ Tapped usted, ojo, then the distant creature, miner and lift. The hose now follo
 Blind armored wins 18/100 to 0/100. Periodic mistakes 12/30 to 30/30 wins. Full tap-only runs 40/40. 55 s then rotation and tap 10/10. Reckless lost hearts at both ends with no wins. WebKit tap and atlas-adjusted phone 10/10 each. Viewed phone screens. Hydraulic hose, ratchet, bell, gate, repair power and boombig release. All 536 sampled buffer starts had signal. All 16 L10 calls ended without overlap, cold audio flags above.
 
 140/140 contracts. Viewed 12/12 normal outcomes, before and after sheets both ways. Six inspections, NOPIC, stretch, src and FAST clean on the last build. Phone and normal runs preceded the final arrow and scenery opacity adjustment.
+
+### Hamburguesa
+I played la batalla, cuántos, la flecha and el arcoíris, then tapped the bun under the gold ring. The first shift was already too punishing. Frequent taps on a fresh layer could push the next announcement back forever. Only 2/40 repeated-tap probes got a second order served within 22.5 s and only 1/40 finished both shifts that way. At four ingredients the top bun on the plate sits just six units below a layer still in play. The ten kitchens looked alike, even at the last serving. Compared conveyor belts, shrinking floors and a traveling kitchen with regional recipes and different ladder routes. Picked the traveling kitchen to keep taps precise and make each recipe change how the stack falls.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Kitchen, four ladder banks and a single sausage|yes|75|3|
+|2|Lagoon, alternating crossovers and a crab|yes|77|3|
+|3|Meadow, ride a lettuce layer|yes|76|3|
+|4|Jungle, turtle with staggered ladders and lettuce lift|yes|82|3|
+|5|Palace feast, giant and sliding tomato on four layers|yes|91|3|
+|6|Snow, penguin skates on alternate floors|yes|78|3|
+|7|Sea, crab and lettuce over a patty, offset ladder pairs|yes|93|3|
+|8|Space, cloud floors with alternating inside and outside access|yes|85|3|
+|9|Volcano, dragon beside lettuce lift and tomato slide|yes|91|3|
+|10|Castle, ring the final service bell with the last word after plating|yes|92|3|
+
+Reaching a tapped layer no longer postpones the next word. A crossing can spend a pepper charge defensively. A full chute sends a press to another stack and grants rush. A three-chain can mend twice. After two successful pulls in one lane, the next delivery changes lane. QA follows the physical order on sighted runs and keeps the left chute for blind runs. Moved plates away from live buns. I saw the first adjustment push them off the wide screen and into portrait controls despite clean inspections. Re-spaced the shelves and verified the wide plates on vende. Kept stun sparkles upright after a stretch finding, three clean repeats.
+
+Second-order probe 2/40 to 40/40. Rapid picture and ingredient taps 1/40 to 40/40 clears, slower pepper play 36/40 to 40/40. Armored blind left 16/100 to zero. Periodic errors 8/30 to 29/30, then 30/30 after shelf spacing. Six reckless losses. Rotation after 55 s 10/10. 140/140 contracts and six inspections, NOPIC, FAST and src clear. Viewed both ten sheets. Recheck how easy 6 and 8 feel after the two longer event rounds. Ladders, shaker, pot, plate, squish, repair power and final gong. 667/667 sampled starts with signal.
+
+Two normal L10 sound traces. All 17 calls finished once in the first, 18 calls and 19 completions in the second. No overlap, but barco played twice before the answer. The gong was not confirmed in either. Logged both for the shared owner. Saw the last vaca above the bell with all 12 layers plated clear of controls.
+
+Final WebKit taps and atlas-adjusted phone 10/10 each. Viewed both phone sheets and all 12 expected normal-speed outcomes at 1, 5 and 10.
