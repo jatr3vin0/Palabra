@@ -459,6 +459,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Whole hero, at least 62 px upright and 74 sideways. A short sharing cue before landing. I would replay to find the flour loft.
 - Open — The luggage cart has nearly ten seconds without a new word. It has jumps to play. Watch the beginner there.
 
+## 24 · La Feria de la Vanidad
+
+- Story — Pass the stalls with Faithful. The loyal dog stays with the traveller who chose him, past the prizes to the quieter road.
+- Signature — Ring toss, tightrope or a dog who fetches balloons. Choose the dog. He catches the second balloon, clears a lane through the rolling balls and finds five friends overhead.
+- Curve — One hand cue, a run on the awnings, a cart and three springs. Stop to help the injured before taking off.
+- Big moment — The dog rides in a balloon basket. Fly to five words above the fair to release his friends, each in a different basket.
+- Surprise — The whole pack floats out of the market with you.
+- Replay — Ride the high awnings, keep the spring streak and try the stall on the right for an extra heart.
+- Before — 323 s. Attractive stalls and sky. A moving ball hit the cart. The gold burst used to blanket the road. The warm-up threw the hero into an unrelated arena.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |

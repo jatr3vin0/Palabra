@@ -75,6 +75,12 @@ const path=require('node:path')
     await p.waitForFunction(()=>__path.run.state().word==='rojo'&&__path.run.state().picking,null,{timeout:8000})
     assert.equal(await p.evaluate(()=>answers.length),1)
    }
+   if(k===23){
+    const lives=await p.evaluate(()=>__path.run.state().lives)
+    await p.locator('button[aria-label="Acción"].pal-lit').tap()
+    await p.waitForFunction(()=>__path.run.state().word==='llegó'&&__path.run.state().picking,null,{timeout:9000})
+    assert.deepEqual(await p.evaluate(()=>[answers.length,__path.run.state().lives]),[1,lives])
+   }
    if(k===22){
     const lives=await p.evaluate(()=>__path.run.state().lives)
     await p.waitForFunction(()=>__path.run.debug().s.vehicle==='plate'&&__path.run.debug().s.boat)
