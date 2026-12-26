@@ -46,7 +46,7 @@
 | rayo | ✓ | | | | rayo: own sounds, clean field |
 | serpiente | ✓ | | | | serpiente: own sounds, clean field |
 | honda | ✓ | | | | honda: own sounds, clean field |
-| arcoiris | | | | | |
+| arcoiris | ✓ | | | | arcoiris: own sounds, clean field |
 | carrera | | | | | |
 | misiles | | | | | |
 | modulo | | | | | |
@@ -122,3 +122,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **rayo** Enemies enter below the status strip. Destroyed ships no longer ram or fire in their last frame. Pulse kills count, edge bounce fixed, longer safe listening. Rising relay cues, turret, parry, medal and core sounds. WebKit 10 me duele triggered the relay, rank and charge rose to three. 28 contract cases, six clean inspections.
 - **serpiente** Larger fruit plates above snake, painted egg and pepper. Turns rustle in stereo. Timed portal, bank, theft, hatch, molt and exit sounds. Egg cannot shorten stronger slowdown. WebKit landscape 10 derecha gave two safety turns, tapped apple to steer, wrong abuelo lost one heart and both turns. 28 contract cases, six clean inspections.
 - **honda** Tap leads a moving stone and waits for the shield. Pull still uses aim and wind. Extended safe reading, moved shield below choices, reset stale ring. Painted retaliation, sling, armor, footfall and giant fall cues. WebKit 8 el pastor hit and wrong malo showed the thumb with a tumbling boulder. 28 contract cases, six clean inspections.
+- **arcoiris** Widened raised-shelf spacing so neighboring catch zones cannot overlap. Larger gems clear hero. Safe listening, missed gem removes stored ride, terrain landings, arc pitches, crabs and hazards. WebKit 10 toca, tap next cloud, luna reached ledge 3 with both words. First landing log silent, later cloud and crab cues present. 28 contract cases, six clean inspections.
