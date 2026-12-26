@@ -155,7 +155,7 @@ function demo(g: G, id: Pilot, elapsed: number, preview?: Preview) {
     // The same painted things as in the game itself.
     if (ship) {
       const hit = t > 0.82;
-      [180, 355, 530].forEach((u, i) => { if (!art(g, id === "zona" ? "hoverer" : `alien${i + 1}`, u, 450, i === 2 && hit ? 104 : 84, { alpha: i === 2 && hit ? 0.35 : 1 })) slab(g, u - 62, 432, 124, 34, "#50e8cb"); });
+      [180, 355, 530].forEach((u, i) => { if (!art(g, id === "zona" ? "hoverer" : `alien${i + 1}a`, u, 450, i === 2 && hit ? 104 : 84, { alpha: i === 2 && hit ? 0.35 : 1 })) slab(g, u - 62, 432, 124, 34, "#50e8cb"); });
       ring(g, 530, 450, 56, "#ffe081", Math.max(0, t - 0.4) * 2.4);
       if (t > 0.62 && !hit) slab(g, 526, 556 - ((t - 0.62) / 0.2) * 100, 8, 26, "#fff6a8", 4);
       if (!art(g, id === "zona" ? "jetblue" : "shiphero", x, 580, 92)) g.fillText("🚀", x, 580);

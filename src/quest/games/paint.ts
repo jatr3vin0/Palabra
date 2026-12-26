@@ -125,12 +125,12 @@ export function floor(g: G, name: string, x: number, y: number, w: number, h: nu
  */
 export function chasm(g: G, name: string, x0: number, x1: number, top: number, o: { bottom?: number; ox?: number; size?: number; glow?: boolean; seed?: number } = {}): void {
   const bottom = o.bottom ?? stage.b + 12, w = x1 - x0, q = squeeze(g), n = Math.max(4, Math.round((bottom - top) / 26)), seed = o.seed ?? 0;
-  const rock = (k: number) => Math.abs(Math.sin(seed * 12.9 + k * 78.2) * 43758.5) % 1, deep = (bottom - top) / n;
+  const rock = (k: number) => Math.abs(Math.sin(seed * 12.9 + k * 78.2) * 43758.5) % 1, deep = (bottom - top) / n, bite = Math.min(13, w * 0.07), rim = Math.min(3, w * 0.02);
   const shape = () => {
-    g.beginPath(); g.moveTo(x0 + 3 / q, top - 2);
-    for (let i = 1; i <= n; i++) g.lineTo(x0 + (3 + rock(i) * 13) / q, top + deep * i);
-    for (let i = n; i >= 1; i--) g.lineTo(x1 - (3 + rock(i + 50) * 13) / q, top + deep * i);
-    g.lineTo(x1 - 3 / q, top - 2); g.closePath();
+    g.beginPath(); g.moveTo(x0 + rim / q, top - 2);
+    for (let i = 1; i <= n; i++) g.lineTo(x0 + (rim + rock(i) * bite) / q, top + deep * i);
+    for (let i = n; i >= 1; i--) g.lineTo(x1 - (rim + rock(i + 50) * bite) / q, top + deep * i);
+    g.lineTo(x1 - rim / q, top - 2); g.closePath();
   };
   g.save(); g.beginPath(); g.rect(x0 - 1, top, w + 2, bottom - top); g.clip();
   if (!floor(g, name, x0 - 1, top, w + 2, bottom - top, { ox: o.ox, size: o.size ?? 330 })) { g.fillStyle = "#6b4524"; g.fillRect(x0 - 1, top, w + 2, bottom - top); }
@@ -140,16 +140,16 @@ export function chasm(g: G, name: string, x0: number, x1: number, top: number, o
   if (o.glow) { const f = g.createLinearGradient(0, bottom - (bottom - top) * 0.62, 0, bottom); f.addColorStop(0, "rgba(255,90,20,0)"); f.addColorStop(1, "rgba(255,110,24,.62)"); g.fillStyle = f; g.fillRect(x0, top, w, bottom - top); }
   const side = Math.min(46 / q, w * 0.3);
   for (const [a, b] of [[x0, x0 + side], [x1, x1 - side]]) { const s = g.createLinearGradient(a, 0, b, 0); s.addColorStop(0, "rgba(4,2,8,.75)"); s.addColorStop(1, "rgba(4,2,8,0)"); g.fillStyle = s; g.fillRect(Math.min(a, b), top - 2, side, bottom - top + 4); }
-  shape(); g.strokeStyle = "rgba(20,10,14,.85)"; g.lineWidth = 6; g.stroke(); // the broken edge
+  shape(); g.strokeStyle = "rgba(20,10,14,.85)"; g.lineWidth = rim * 2; g.stroke(); // the broken edge
   g.restore();
 }
 /** Painted ground that runs to the horizon (a runner's road): `at(y)` tells for a line of the glass how big things are there (k), where the middle is (x) and how far away it is (z). */
-export function plain(g: G, name: string, top: number, bottom: number, at: (y: number) => { k: number; x: number; z: number }, o: { size?: number; mood?: number } = {}): boolean {
+export function plain(g: G, name: string, top: number, bottom: number, at: (y: number) => { k: number; x: number; z: number }, o: { size?: number; mood?: number; /** <1: the pattern repeats more often along the road */ squash?: number } = {}): boolean {
   let ok = true;
   for (let y = top, n = 0; y < bottom && ok; n++) {
     const h = Math.min(bottom - y, 3 + (y - top) * 0.014), a = at(y), b = at(y + h), sy = h / Math.max(1e-3, a.z - b.z);
     g.save(); g.transform(a.k, 0, 0, sy, a.x, y);
-    ok = drawGround(g, name, (stage.l - 40 - a.x) / a.k, 0, (stage.r - stage.l + 80) / a.k, (h + 0.8) / sy, { size: o.size ?? 420, oy: a.z });
+    ok = drawGround(g, name, (stage.l - 40 - a.x) / a.k, 0, (stage.r - stage.l + 80) / a.k, (h + 0.8) / sy, { size: o.size ?? 420, oy: a.z, squash: o.squash });
     g.restore(); y += h;
   }
   if (ok && o.mood && LIGHT[o.mood]) { g.save(); g.globalCompositeOperation = "multiply"; g.fillStyle = LIGHT[o.mood]; g.fillRect(stage.l - 40, top, stage.r - stage.l + 80, bottom - top); g.restore(); }

@@ -409,7 +409,7 @@ export function ravine(c: GameCtx, radio = false) {
       for (let i = 0; i <= 26; i++) { const d = i * 22, k = scale(d); g[i ? "lineTo" : "moveTo"](center(d) - 322 * k, Y(d)); }
       for (let i = 26; i >= 0; i--) { const d = i * 22, k = scale(d); g.lineTo(center(d) + 322 * k, Y(d)); }
       g.lineTo(center(0) + 420, stage.b + 20); g.lineTo(center(0) - 420, stage.b + 20); g.closePath(); g.clip();
-      plain(g, reach === 3 ? "lava" : "river", 262, stage.b, spin, { size: reach === 3 ? 340 : 260, mood: [0, 0, 2, 0, 4][reach] }); g.restore();
+      plain(g, reach === 3 ? "lava" : "river", 262, stage.b, spin, { size: reach === 3 ? 400 : 260, squash: reach === 3 ? 0.3 : 1, mood: [0, 0, 2, 0, 4][reach] }); g.restore();
     }
     for (let i = 25; i >= 0; i--) {
       const d = i * 24 - (z % 24),

@@ -6,6 +6,7 @@
 import { artPic, drawBg, drawGround, groundPattern } from "./art";
 import artJson from "./data/art.json";
 import { drawCast } from "./cast";
+import { chasm } from "./games/paint";
 import castJson from "./data/cast.json";
 import roadsJson from "./data/roads.json";
 import thingsJson from "./data/road-things.json";
@@ -273,9 +274,20 @@ function pool(g: G, x: number, y: number, w: number, h: number, u: number, ox: n
   if (x > 3000 || x + w < 0) return true;
   const l = Math.max(x, -u), r = Math.min(x + w, 3000);
   g.save(); g.beginPath(); g.moveTo(l, y + h); for (let a = l; a < r + 6; a += 6) g.lineTo(Math.min(a, r), y + Math.sin((a + ox) / (u * 0.45) + t * 2.4) * u * 0.05); g.lineTo(r, y + h); g.closePath(); g.clip();
-  const ok = drawGround(g, kind === "mud" ? "earth" : kind === "lava" ? "sunset" : "river", l, y - u * 0.1, r - l, h, { size: u * 6, ox: -ox + Math.sin(t * 0.5) * u * 0.6, oy: y + t * u * 0.12, squash: 0.6 });
-  if (ok) { if (kind !== "water") { g.fillStyle = kind === "mud" ? "rgba(52,74,30,.45)" : "rgba(255,70,10,.45)"; g.fillRect(l, y - u, r - l, h + u); } const d = g.createLinearGradient(0, y, 0, y + u * 4); d.addColorStop(0, "rgba(255,255,255,.4)"); d.addColorStop(0.05, "rgba(255,255,255,0)"); d.addColorStop(1, "rgba(6,20,50,.55)"); g.fillStyle = d; g.fillRect(l, y - u * 0.1, r - l, h); }
+  const ok = drawGround(g, kind === "mud" ? "earth" : kind === "lava" ? "lava" : "river", l, y - u * 0.1, r - l, h, { size: u * 6, ox: -ox + Math.sin(t * 0.5) * u * 0.6, oy: y + t * u * 0.12, squash: 0.6 });
+  if (ok) { if (kind === "mud") { g.fillStyle = "rgba(52,74,30,.45)"; g.fillRect(l, y - u, r - l, h + u); } const d = g.createLinearGradient(0, y, 0, y + u * 4); d.addColorStop(0, "rgba(255,255,255,.4)"); d.addColorStop(0.05, "rgba(255,255,255,0)"); d.addColorStop(1, "rgba(6,20,50,.55)"); g.fillStyle = d; g.fillRect(l, y - u * 0.1, r - l, h);
+    if (h < u * 1.6 && kind !== "lava") { const e = g.createLinearGradient(0, y, 0, y + h); e.addColorStop(0.25, "rgba(4,24,52,0)"); e.addColorStop(1, "rgba(4,24,52,.72)"); g.fillStyle = e; g.fillRect(l, y, r - l, h); for (const [a, b] of [[x, x + u * 0.3], [x + w, x + w - u * 0.3]]) { const q = g.createLinearGradient(a, 0, b, 0); q.addColorStop(0, "rgba(4,20,44,.6)"); q.addColorStop(1, "rgba(4,20,44,0)"); g.fillStyle = q; g.fillRect(Math.min(a, b), y - u * 0.1, u * 0.3, h + u * 0.1); } } } // a small basin: dark at the bottom and along its walls
   g.restore(); return ok;
+}
+/** A hole in the ground of a chapter seen from the side: the same one as in the games (games/paint.ts, chasm). */
+function shaft(g: G, road: number, x: number, y: number, w: number, h: number, u: number, ox: number): boolean {
+  const name = (EARTH[road] ?? ["", "earth"])[1]; if (!groundPattern(g, name)) return false;
+  chasm(g, name, x, x + w, y, { bottom: y + Math.max(h, u * 7), ox, size: u * 6, seed: Math.round((x + ox) / u) }); return true;
+}
+/** A pointed rock that stands on the ground (or hangs from above). */
+function spike(g: G, x: number, y: number, w: number, h: number, down: boolean, icy: boolean): boolean {
+  const im = artPic(icy ? "art/crystal" : "art/stalagmite"); if (!im) return false;
+  g.save(); g.translate(x, y); if (down) g.scale(1, -1); g.drawImage(im, -w * 0.6, -h * 1.03, w * 1.2, h * 1.06); g.restore(); return true;
 }
 // ---- signs ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 /**
@@ -307,10 +319,10 @@ const word = (g: G, said: string, x: number, y: number, size: number): void => {
 export function warmRoad(road: number, most = 6000): Promise<void> {
   const [ledge, ground] = EARTH[road] ?? ["platgrass", "earth"], run = RUN[road], first = [`bg/${landOf(road)}`, ...(run ? [`bg/ter-${run[0]}`, `bg/ter-${run[1]}`] : [`bg/ter-${ground}`]), `art/${ledge}`, ...Object.values(ROOMS[road] ?? {}).map((n) => `bg/${n}`)];
   const all = [...first, ...(USED[road] ?? []).flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
-  if (!run) all.push("art/r-ladder"); for (const n of LANE[road] ?? []) if (/^[a-z]+$/.test(n)) all.push(`bg/ter-${n}`); if (LANE[road] || road === 29) all.push("art/edge-lava", "art/edge-earth", "art/wave-front");
+  if (!run) all.push("art/r-ladder"); if (road === 36 || road === 21) all.push("art/stalagmite"); if (road === 27) all.push("art/crystal"); for (const n of LANE[road] ?? []) if (/^[a-z]+$/.test(n)) all.push(`bg/ter-${n}`); if (LANE[road] || road === 29) all.push("art/edge-lava", "art/edge-earth", "art/wave-front");
   for (const n of beside) all.push(`art/${n.split(":")[1]}`);
   for (const n of run ? ["river", "roof", "marble", "wood", "earth", "meadow", "snow", "cave"] : ["river", "cave"]) artPic(`bg/ter-${n}`); for (const n of ["bg/cave", "art/platstone", "art/r-arch", ...(run ? ["art/edge-roof", "art/edge-earth", "art/edge-stone"] : []), ...([3, 29, 34, 35].includes(road) ? ["art/edge-lava", "art/edge-earth", "art/edge-stone", "art/wave-front"] : [])]) artPic(n); // for later on the road: not waited for
   return new Promise((done) => { const look = () => { const left = all.filter((p) => !artPic(p)).length; if (!left || Date.now() > end) done(); else setTimeout(look, 80); }; look(); });
 }
-export const roadPainter = { thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit, face, rift, lane, wave, knows, word };
+export const roadPainter = { thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit, face, rift, shaft, spike, lane, wave, knows, word };
 export type RoadPainter = typeof roadPainter;
