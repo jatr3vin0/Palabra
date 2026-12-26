@@ -728,7 +728,6 @@ export const conecta: GameDef = mission({
           }
           if (load >= 4 && surge > 0 && cut) night += 0.12;
           surge = 2;
-          ctx.answer(true, X(j), Y(j), rd.options[i]);
           if (++clean >= 4 && ctx.lives < fullLives && restored < Math.ceil(ctx.goal / 8)) {
             ctx.lives++;
             restored++;
@@ -736,6 +735,7 @@ export const conecta: GameDef = mission({
             ctx.sfx("power", { vol: 0.52 });
             ctx.fx.burst(X(j), Y(j), "#63ffca", 22);
           }
+          ctx.answer(true, X(j), Y(j), rd.options[i]);
           pulse = i;
           train = 1.55;
           paid[i] = 1;

@@ -2,7 +2,7 @@
 
 | Game | R1 | R2 | R3 | R4 | Last commit subject |
 | --- | --- | --- | --- | --- | --- |
-| conecta | ✓ | ✓ | ⚠ | | conecta: hold through bends and restore power after a blackout |
+| conecta | ✓ | ✓ | ⚠ | | conecta: show a repaired heart on the earning link |
 | parejas | ✓ | ✓ | ⚠ | | parejas: clear the chest before dealing and repair leaks with clean pairs |
 | bandejas | ✓ | ✓ | ⚠ | | bandejas: protect outgoing deliveries and earn hearts from market sales |
 | aviones | ✓ | ✓ | | | aviones: ten different levels, bank into the rescue and strike the fleet |
@@ -1595,7 +1595,7 @@ WebKit portrait, game clock. I chose matches on screenshots. The input driver fo
 | 9 | Win | 43.33 | 2 | 2.45 | 4 | City before transpose |
 | 10 | Win → win | 40.88 → 42.58 | 2 → 1 | 2.45 | 4 → 5 | Extra deliberate rejection on new board |
 
-Three losses at twelve correct showed the longer circuits gave no recovery. Four clean links can now repair a heart, limited to one repair per eight goal words rounded up. Hold a destination through bends or trace by hand. A turn cue follows a committed choice and the rejected station stays outlined until the prompt changes. Portrait projects the long street vertically for five wider columns. Updated contract driver directions to follow the visible axis, no assertion changes. Both ten sheets reviewed before and after. Runs above are faster than the intended beginner pace because the visible board is matched in advance and a held destination takes bends automatically. Long unbroken words still shrink.
+Three losses at twelve correct showed the longer circuits gave no recovery. Four clean links can now repair a heart, limited to one repair per eight goal words rounded up. Hold a destination through bends or trace by hand. A turn cue follows a committed choice and the rejected station stays outlined until the prompt changes. Portrait projects the long street vertically for five wider columns. Updated contract driver directions to follow the visible axis, no assertion changes. Both ten sheets reviewed before and after. Runs above are faster than the intended beginner pace because the visible board is matched in advance and a held destination takes bends automatically. Long unbroken words still shrink. Follow-up from bandejas: apply recovery before the scoring HUD snapshot. Verified L3 went from two hearts to three on the fourth clean link without another tap. Rechecked both ten sheets and 80 portrait contracts.
 
 Source type check clear. Contracts 80/80 upright and 80/80 armored sideways. WebKit taps 10/10. Inspectors clear including NOPIC and stretch. No FAST sound. Reckless 0/6 wins, five losses and one timeout. Supplementary WebKit phone sweep passed 10/10 with the atlas preflight substitution.
 
