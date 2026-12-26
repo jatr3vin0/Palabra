@@ -139,8 +139,12 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             const pair=await p.evaluate(()=>{
               const {cards,preview}=__quest.session().scene.dbg();
               if(preview<=0)throw Error("Missed face-up preview");
-              const b=document.querySelector("canvas").getBoundingClientRect();
-              return cards.filter(c=>c.w.id===cards[0].w.id).map(c=>[b.left+b.width*(c.x+95)/720,b.top+b.height*(c.y+75)/1000]);
+              // The first canvas is the hidden ambient glow. Tap both visible
+              // faces from this preview, using the live board and card width.
+              const b=document.querySelector(".pal-display > canvas").getBoundingClientRect();
+              if (!b.width || !b.height) throw Error("No visible board");
+              const { W, H }=__quest.session().scene.dbg();
+              return cards.filter(c=>c.w.id===cards[0].w.id).map(c=>[b.left+b.width*(c.x+W/2)/720,b.top+b.height*(c.y+H/2)/1000]);
             });
             for(const point of pair){await p.touchscreen.tap(...point);taps++;await p.waitForTimeout(160);}
             await p.waitForTimeout(1200);

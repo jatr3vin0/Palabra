@@ -3,7 +3,7 @@
 | Game | R1 | R2 | R3 | R4 | Last commit subject |
 | --- | --- | --- | --- | --- | --- |
 | conecta | ✓ | ✓ | | | conecta: ten different levels, power a city by rail |
-| parejas | ✓ | | | | parejas: own sounds, clean field |
+| parejas | ✓ | ✓ | | | parejas: ten different levels, dive for treasure with sonar |
 | bandejas | ✓ | | | | bandejas: own sounds, clean field |
 | aviones | ✓ | | | | aviones: own sounds, clean field |
 | piedras | ✓ | | | | piedras: own sounds, clean field |
@@ -162,3 +162,30 @@ Before changing it I played the first two calls by touch and inspected WebKit pl
 One tap now reaches one bend, with express power from batteries. Tap again to keep laying track. The train and town show earned progress. A short breaker delay buffers the next choice. Removed the idle cursor. A legitimate hand-drawn detour could block the next line. Reproduced the detour in WebKit, rotated, then verified automatic rerouting preserved all three credits with zero mistakes. Checked 1,094 grid edges on 43 boards. Switches, charge, train and festival bell follow their events. Neither ten sheet reported FAST.
 
 Times above use contract A. Portrait and armored landscape passed 80 cases each. The deliberate wrong player now cycles over the actual route count because level 1 has three lines. WebKit taps and phone checks passed 10/10 each. No careless wins. Both inspector sets, no-picture and stretch clean. Reviewed both ten sheets, WebKit phone captures (preflight substitution above), normal-speed victories and defeats both ways at 1/5/10 and the final train crossing. The first board can still be solved by repeating taps once the correct destination is known. Check how often people choose to trace instead in R3.
+
+### Parejas
+
+I tapped pesebre and its picture as the deck folded. It scored, but the flying edge made the picture nearly disappear. On all ten sheets the garden, empty lower field and tiny special symbols obscured the dive. A hidden timed swap could invalidate a remembered location. The extra peek was tiny, consumed even during preview, and indistinguishable from a counter. I considered drifting cards, a chase against a diver, branching currents and sonar treasure hunts. I chose treasure hunts because the player can use memory of a fixed place and deliberately play the second card where its echo will reveal the most.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Lagoon with three neighboring pairs, shell for a second look | Yes | 71 | 3 |
+| 2 | Island anchorage, two columns and a shell that echoes along both axes | Yes | 71 | 3 |
+| 3 | Open sea, row sonar and turtle air refill | Yes | 88 | 3 |
+| 4 | Long canal, four across and a cross-shaped sweep | Yes | 87 | 3 |
+| 5 | Sunken ruins, diagonal echoes and a key pair that reveals the entire board | Yes | 88 | 3 |
+| 6 | Ice shelf, pause the air gauge and reveal cards two steps away | Yes | 86 | 3 |
+| 7 | Crystal cave, vertical and diagonal echoes on a taller deck | Yes | 102 | 3 |
+| 8 | Waterworks, alternating row and column currents | Yes | 102 | 3 |
+| 9 | Night lagoon, reveal far corners and diagonal lines | Yes | 101 | 3 |
+| 10 | Six gems, alternating diagonals and crosses, treasure rises to the palace | Yes | 119 | 3 |
+
+The second card directs the echo. Removed unseen position swaps and the idle cursor. Gave the opening layout and early taps more reading time, separated the shell from the pairs, kept spent cards in place and replaced the instant air penalty with a wave warning. Discovery mistakes cost air, known mismatches go through the engine. The final pair brings up the chest before the victory screen.
+
+In WebKit I paired marzo and ocho upright, el violín and alfombra sideways. A separate simulation held the first card for 120 seconds without losing air to time or moving the deck, checked a preview tap preserved the shell, used it once and reached 24/24. I inspected the chest, coins and palace transition. Card, harp, bubbles, ice, lock, coins and treasure sounds follow the action. An accelerated WebKit sample of four pairs per level counted 272 buffer starts with nonzero audio on running contexts. This checks playback activity only. Cold first-use cues still suffer the shared preload issue above.
+
+I caught a negative sonar radius on the first build and made drawing and timing share a single duration. The original tap strategy also selected the hidden pal-glow canvas. Both simulated taps landed at (0,0), while the visible board measured 393×660. The strategy now uses that board and actual card dimensions. Same timings and assertions. Three straight ten-level tap passes. A separate rotation test used the two rendered face centers. Switching to landscape after selecting the last card preserved it and scored its partner on levels 1, 2, 5, 7, 8 and 10.
+
+Contract A times above. Both 70-case suites passed three times after the radius fix and on the final layout. No careless wins. Six field inspections, missing pictures and stretch clean. Viewed both ten sheets and checked their event logs for rapid repetition. The shell may still need a clearer introduction for first-time players who never touch it.
+
+Three ten-level WebKit phone passes with the noted preflight substitution. Reviewed all 40 final phone captures, normal-speed wins and losses both ways at 1, 5 and 10. Wins took 71, 88 and 118–120 seconds.
