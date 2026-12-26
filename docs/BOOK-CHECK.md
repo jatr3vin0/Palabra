@@ -22,7 +22,7 @@ Marks: **ok** = as in the book · **fixed** = was wrong, put right on 26 Decembe
 | 12 | El Cuarto del Hombre del Rastrillo | Second part: a man looks only down, with a muck-rake in his hand, and does not see the crown (2:174) | the man with his rake | ok. **kept:** in the book this room comes before the bath. |
 | 13 | El Camino del Muro de la Salvación | The way is fenced with a wall called Salvation; Formalist and Hypocrisy climb over it | Hipocresía | ok |
 | 14 | La Cruz | The burden falls off and rolls into the sepulchre; three Shining Ones (1:208) | Un Resplandeciente | ok |
-| 15 | La Hondonada de los Tres Durmientes | Simple, Sloth and Presumption sleep with fetters on their feet (1:284) | Descuidado | ok |
+| 15 | La Hondonada de los Tres Durmientes | Simple, Sloth and Presumption sleep with fetters on their heels (1:225) | Descuidado | ok |
 | 16 | La Colina Dificultad | The spring, the steep path; Timorous and Mistrust run back because of the lions (1:253) | Temeroso | ok |
 | 17 | El Cenador de la Colina | He falls asleep in the arbour and loses his roll; "one came to him, and awaked him" (1:253) | was Piedad, now a Shining One who wakes him | **fixed** |
 | 18 | **El Paso del Gigante Grim** | Second part: before the lions stands Giant Grim, also called Bloody-man; Great-heart beats him (2:304, 2:449) | the giant with the club | **fixed:** we called him Maul. Giant Maul comes only at the end of the Valley of the Shadow (2:535). New name on the map, on the roads and in the voice. |
