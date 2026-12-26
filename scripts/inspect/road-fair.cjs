@@ -11,6 +11,10 @@ exports.install=({policy,seed})=>{
  const run=__path.run,host=__path.link.config.host
  const choices=window.decisions=[],reports=window.reports=[],memory=new Map()
  window.gateOutcomes=[]
+ // Gates and signs send their sounds directly, outside the footsteps
+ // and action events. Keep those sounds in the film and the voice check.
+ const sfx=host.sfx
+ host.sfx=name=>{noise.push([F,name]);return sfx(name)}
  for(const method of ['gates','recall']){
   const make=host[method]
   if(make)host[method]=(...args)=>make(...args).map(g=>({...g,answer(ok){window.gateOutcomes.push([F,g.es,ok]);g.answer(ok)}}))

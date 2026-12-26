@@ -68,6 +68,8 @@ exports.test=async(p,k,errs)=>{
  }
  if(active)busy+=duration-active[0]
  for(const word of words)if((count.get(word)||0)<3)issues.push(['under 3',word,count.get(word)||0])
+ for(const [f,es,ok] of gates)if(!ok)issues.push(['missed gate',f,es])
+ for(const [f,es,,ok] of decisions)if(!ok)issues.push(['missed sign',f,es])
  if(busy>duration/2)issues.push(['speech over half'])
  if(!data.done||!data.lives||data.unmatched)issues.push(['unfinished',end,data.unmatched])
  for(const issue of issues)console.log('FAIL',...issue)
