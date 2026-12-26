@@ -14,7 +14,7 @@
 | empuja | ✓ | ✓ | | | empuja: ten different levels, power the freight lift |
 | escalada | ✓ | ⚠ | | | escalada: ten different levels, catch the summit current |
 | columnas | ✓ | ⚠ | | | columnas: ten different levels, split the light |
-| pildoras | ✓ | | | | pildoras: own sounds, clean field |
+| pildoras | ✓ | ⚠ | | | pildoras: ten different levels, trace the cure through anchored colonies |
 | carriles | ✓ | | | | carriles: own sounds, clean field |
 | burbujas | ✓ | | | | burbujas: own sounds, clean field |
 | adivina | ⚠ | | | | adivina: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Píldoras, src/lib/voice.ts:426–464. WebKit phone L4 reported SOUND 1/4 desierto, the first word. A separate normal-speed L10 with per-element media listeners missed sagrado. The initial play rejected with NotSupportedError after 135 ms. Both retries rejected in the same millisecond before the media error event. Direct WebKit playback of sagrado, desierto and bastar succeeded three times each with the same files. Try reloading a failed source after verifying the HTTP status and content type, log el.error and readyState, and retry only while the word is still current. Trigger unknown.
 
 - Columnas L10, src/lib/voice.ts:426–464. A fresh WebKit run logged three play attempts within 77 ms on bastar and no playing event until barrio 5.7 seconds later. All four once-listeners fired on barrio, which can make a request-based overlap counter look like four voices. Direct playback of the manifest file started at 98 ms and ended at 1218 ms. Check clip-retry and clip-end-silent against the actual file on each playing event. No evidence that the file is corrupt.
 
@@ -459,3 +461,30 @@ All 180 contracts passed. Blind center 0/500. WebKit taps and phone 10/10 each w
 Glass landings, moving harp rays, glockenspiel chains, sparkle on spectrum discharge and bell at the trophy. All 508 sampled sources had signal and running contexts in accelerated WebKit. The initial normal-speed trace missed bastar, see For Claude.
 
 With a single observer per media element the next L10 run completed all 17 subsequent calls on the matching manifest files, 14–40 ms to start, no overlaps. The opening clip also started and ended before the first tracked call. All 15 glass cues during speech were ducked to 0.36. Other falling games passed all 84 cases again on this build.
+
+### Píldoras · Trace a cure through a colony
+
+WebKit 1/5/10 both ways and a manual colina drop showed ten copies of the lab. Treating a neighbor dropped an untouched germ, the last ward silently replaced the same pair and rotate submitted the center answer on saco. Blind center won 45/500 with armor. Considered a gravity flip, racing a spreading infection and linked field hospitals. Chose field hospitals with anchored colonies so rotating each half to send the cure around a corner stays predictable.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+| 1 | Lab, central four and exposed contact | yes | 63 | 3 |
+| 2 | Camp, separated outer patients | yes | 61 | 3 |
+| 3 | Waterworks, stepped intake on two heights | yes | 83 | 3 |
+| 4 | Library, high inner beds and offset flanks | yes | 76 | 3 |
+| 5 | Jungle, first protected cell and deeper core nodes | yes | 93 | 3 |
+| 6 | Canyon, staggered bridge over a second row | yes | 95 | 3 |
+| 7 | Mountain, two high shoulders and low center | yes | 114 | 3 |
+| 8 | White terraces, two protected strains and center opening | yes | 122 | 3 |
+| 9 | Orbital clinic, double banks with isolated pockets | yes | 119 | 3 |
+| 10 | Hall, armored high wings, square nodes and at least three final charges | yes | 128 | 3 |
+
+Anchored the colonies. Capsule halves still fall when their partner dissolves. A chain charges diagonal treatment and the landing shows nearby contacts. The third clean ward exposes a finite segmented shield. Treat each cluster to release the next spoken charge. The last word sends the strain flying and restores a beating heart. The rotation and correction protections from Columnas now apply here. WebKit L5 vestido, rotate then drop, took ten infections down to six. A second drop on the left exposed the next picture under the fading impact. Delayed refill to let the ring clear.
+
+Before replacing automatic cures I used correct words without aiming. All 50 attempts at 1–5 won. Rinses now clear old medicine only. The manual power can still treat one cell. Two of thirty L10 runs initially left only one segment. Reserved three, then replayed thirty each at L5 and L10 with a deliberate wrong final choice and double input. All 60 recovered with one life spent, and L10 had three shield hits every time. The data generator split shared drawing references after the added art. Grouped the painting keys ahead of variant definitions so it now finds all four sets.
+
+180 contracts passed, 0/500 armored center-only wins, 0/100 wins answering correctly without aiming, six reckless losses. The minimum interval between a landing and the next call was 833 ms across 130 transitions. WebKit taps 10/10. Phone with corrected atlas preflight 9/10, then three L4 repeats passed after missed desierto. Reviewed both ten sheets, 40 phone images, shield and heart in both orientations and all twelve normal-speed runs. No inspector, text fallback, stretch, FAST or src issues. All 90 default sibling contracts passed.
+
+Clinking plate, bubble clusters, metal shell, serum, rinse, gong and final cheer. Accelerated WebKit probes found signal and running contexts for all 524 source starts. First L10 trace missed one of 18 calls, see For Claude.
+
+The repeated L10 trace completed all 18 matching files without overlap. Starts were 16–148 ms after the observed call or initial launch. Seventeen plate cues under speech were ducked to 0.36. Checked the twelve additional L4 frames.
