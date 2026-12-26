@@ -6,7 +6,7 @@
 | parejas | ✓ | ✓ | ⚠ | | parejas: clear the chest before dealing and repair leaks with clean pairs |
 | bandejas | ✓ | ✓ | ⚠ | | bandejas: protect outgoing deliveries and earn hearts from market sales |
 | aviones | ✓ | ✓ | ✓ | | aviones: lead the flagship and rescue a lost pilot |
-| piedras | ✓ | ✓ | | | piedras: ten different levels, surf the salvage trail to the waterfall gate |
+| piedras | ✓ | ✓ | ✓ | | piedras: light the next raft prize and bank a rescue |
 | simon | ✓ | ✓ | | | simon: ten different levels, hold the bridge with an ordered drum reply |
 | frases | ⚠ | ⚠ | | | frases: ten different levels, ring the crossing bell to brace the next bridge |
 | ahorcado | ⚠ | ⚠ | | | ahorcado: ten different levels, spell the rescue and land the balloon on a moving deck |
@@ -1644,3 +1644,7 @@ For the remaining twelve I use WebKit touch replays with a controlled clock. Mat
 ### aviones
 
 A fifth-choice miss run lost all three hearts by rescue 12 on L10. After the last parachute it was easy to sit out of firing range with no indication of the lead needed. Four consecutive rescues with both escorts now bring back one pilot once per sortie. The unshielded flagship gets a pulse and a lead arrow. A first replay missed the arrow in the capture tool because the canvas already had a text wrapper. Capturing before launch and tapping at the drawn arrow then the landing bay won L1/5/10 in 66/70/68 s with 1/2/1 hearts and 1/2/3 misses. Both sheets reviewed, no FAST, 28 contracts passed.
+
+### piedras
+
+Picking pictures alone lost at 5/8, 4/12 and 5/16. The first raft needs a clear invitation to steer. Added a pulse and dotted wake to the closest prize only after takeoff. Six pickups and a shield can restore one lost heart on the next correct landing, synchronized with the HUD. Tapped the closest painted prize between words. L1/5/10 wins in 77/99/109 s, 3/2/1 hearts, 1/2/3 misses. Reviewed both sheets, no FAST, 28 contracts passed.

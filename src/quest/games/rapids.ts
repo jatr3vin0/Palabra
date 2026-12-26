@@ -153,6 +153,8 @@ export function rapids(c: GameCtx) {
     for (let i = 1; i < 3; i++) if (Math.abs(p.x - point(row, i)) < Math.abs(p.x - point(row, best))) best = i;
     return best;
   }
+  const hearts = c.lives;
+  let salvaged = false, heart = 0;
   function collect(row: number) {
     const k = pearl(row);
     if (Math.abs(x - point(row, k)) < 83) {
@@ -192,6 +194,7 @@ export function rapids(c: GameCtx) {
       return;
     }
     dt *= c.speed;
+    heart = Math.max(0, heart - dt / c.speed);
     shake = Math.max(0, shake - dt);
     t += dt;
     if (ride && boost > 0 && boost <= dt) c.sfx("landwood", { vol: 0.45 });
@@ -213,6 +216,12 @@ export function rapids(c: GameCtx) {
       if (flight === 1 && call) {
         flight = 0;
         const ok = call.options[(lane + 3 - shift) % 3] === call.target;
+        if (ok && !salvaged && chain >= 6 && shield && c.lives < hearts) {
+          salvaged = true;
+          c.lives++;
+          heart = 1;
+          c.sfx("power", { vol: 0.54 });
+        }
         c.answer(ok, x, 756);
         call = undefined;
         c.setPrompt({ say: "", sub: ok ? "←   ◆   →" : "↶" });
@@ -337,6 +346,13 @@ export function rapids(c: GameCtx) {
           if (flight < 0.1) c.item(g, w, call.mode, u, y, 102, { box: 124, hl: +(c.hintOn && w === call.target) });
         } else if (y < v) {
           if (k === pearl(row)) {
+            if (ride && row === upcoming()) {
+              // Show the next steering move, never the launch answer.
+              const gap = u - x;
+              if (Math.abs(gap) > 90)
+                for (let j = 1; j < 5; j++) oval(g, x + gap * j / 5, v - 54 + (y - v + 54) * j / 5, 6, 6, "#ffdf75");
+              ring(g, u, y, 47 + 6 * Math.sin(now * 5), "#fff6c5");
+            }
             ring(g, u, y, 34 + 4 * Math.sin(now * 5), "#ffc133");
             if (!art(g, prize, u, y, 65)) oval(g, u, y, 23, 23, "#ffbe30");
           } else if (k === danger(row)) {
@@ -386,6 +402,7 @@ export function rapids(c: GameCtx) {
       if (i < chain) art(g, prize, 284 + 46 * i, 183, 37);
       else oval(g, 284 + 46 * i, 183, 12, 12, "#365774");
     }
+    if (heart > 0) art(g, "pwheart", 483, 182, 42 + 9 * Math.sin(heart * Math.PI));
     if (shield) art(g, "shieldball", 433, 183, 46);
     label(g, ride ? "←  ◆  →" : shield ? "◈" : "↥", 581, 183, 34, foam);
   }
