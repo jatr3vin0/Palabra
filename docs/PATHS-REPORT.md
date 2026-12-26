@@ -442,6 +442,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — The seed shrinks the hero for two crawls, as small as 29 px upright. No bar collisions. Short directions. I would replay to take the low route.
 - Open — Check the tiny passage on a physical phone. The small hero is intentional but might need stronger rim light.
 
+## 23 · La Posada de Gayo
+
+- Story — At Gaius’s inn, share bread with a child. Help feed the whole house in time for supper.
+- Signature — Soup springs, a bell relay or a flying plate. The plate delivers bread to the high table, catches hot dishes and flies straight down the hall.
+- Curve — Gentle ride, mouse chase, score a goal, rush down the mantel and race the luggage cart. Stop by the candles.
+- Big moment — Bring five dishes home by riding the plate into five words. Race the plates spinning past and fill the supper table.
+- Surprise — The empty hall fills with hungry friends.
+- Replay — Catch every hot dish, bounce into the flour loft and look under the tables for shards.
+- Before — 321 s. Warm painted kitchen. The first toss repeats the cave. Hot trays hit four times, twice on the first word, twice for hearts.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
