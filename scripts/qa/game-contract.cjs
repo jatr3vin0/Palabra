@@ -481,10 +481,10 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           const d = state.deduction;
           const flag = state.started && !state.scanning && d < 0;
           let dest = !state.started
-            ? 14
+            ? state.lead
             : state.scanning
               ? state.report
-                ? state.markers[blind ? 0 : pick()]
+                ? state.markers[blind ? 0 : (pick() + state.shift) % 3]
                 : -1
               : Math.abs(d) - 1;
           const i = state.cursor;

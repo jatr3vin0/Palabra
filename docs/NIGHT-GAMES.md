@@ -18,7 +18,7 @@
 | carriles | ✓ | ⚠ | | | carriles: ten different levels, surf the sluices to the palace |
 | burbujas | ✓ | ⚠ | | | burbujas: ten different levels, break the reef supports and open the treasure |
 | adivina | ⚠ | ⚠ | | | adivina: ten different levels, brake the dials in the lantern light |
-| buscaminas | ✓ | | | | buscaminas: own sounds, clean field |
+| buscaminas | ✓ | ⚠ | | | buscaminas: ten different levels, follow the sonar to the last salvage chest |
 | calle | ✓ | | | | calle: own sounds, clean field |
 | deletrea | ✓ | | | | deletrea: own sounds, clean field |
 | piramide | ✓ | | | | piramide: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Buscaminas, sound.ts:47–51,68–73. On a fresh WebKit page, finish the fourth field at L10. The extraction gate had no matching buffer start. Three of four levelup sounds and fifteen of sixteen sonar bells started by name. Include these in shared preload. All 16 words completed.
 
 - Adivina, WebKit L5 portrait. The same ResizeObserver warning noted for Ahorcado fired after a win. Check the result-panel observers there. Landscape at L1, 5 and 10 still hides 60–80% of confirmation text around x540 y66, including santuario and rojo. The letter wheels and clues were clear. Check the shared status strip layout in screen.ts and coach.ts.
 
@@ -567,3 +569,26 @@ The ten sheets exposed cramped fixed letters. Two rows now keep active wheels wi
 Tap strategy now follows the spoken spelling and displayed glyph and operates the real lever. Previously it just tapped the clue and could report no answers. Normal L10 completed 16/16 voice files with no overlap. All 38 overlapping effects showed gain 0.36. All 764 sampled starts had signal. Ratchets, footsteps on wood or stone, sparkle, lever, door and coins. Shared confirmation and observer issues above.
 
 140 contracts passed after the clue adjustment. WebKit taps 10/10 and phone 10/10 with corrected atlas preflight. Two sets of 40 phone frames and both ten sheets checked. All twelve split-layout normal outcomes as expected. No src, FAST, upright inspector, no-picture or stretch issues. Six reckless losses.
+
+### Buscaminas · Round two
+
+After paciente and ojo I found a chest, then put a flag over a confirmed safe 2. It hid the clue and a normal dig did nothing. The mode switch was below the landscape glass and the same daily pattern ended every dive. Considered moving mines, hidden channels and four expeditions with a final salvage signal. Chose salvage so numbers remain trustworthy and a mined route ends in a spoken choice.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+|1|Shell undersea, short square sweep|Yes|54|3|
+|2|Buoy in timber, follow the horizontal channel|Yes|51|3|
+|3|Anchor in the ruins, vertical reach|Yes|59|3|
+|4|Ice shards, diagonal beams with nearby cross|Yes|56|3|
+|5|Whale rescue at sea, two-step diamond|Yes|64|3|
+|6|Turtle in hedges, short compass beams|Yes|60|3|
+|7|Star cave, diagonal rays with distant side returns|Yes|67|3|
+|8|Key mine, tall search corridor|Yes|65|3|
+|9|Night lantern, broad horizontal sector|Yes|73|3|
+|10|Palace ruby, full diagonal and axial rays|Yes|69|3|
+
+The prize marks the opening. Each subsequent field changes the scan shape. Spend a pulse to cascade from a safe echo. Flags cannot bury confirmed returns. The daily field varies by level and date. The fourth dig site now ends with a locked chest and a final spoken signal. On WebKit I missed hielo and recovered with ve. In the next version I selected creó to see the ruby emerge. Moved the landscape switch and counters apart after the lightning key hid the counts. Shortened the rows after the portrait up button clipped bottom tiles at L2/5/6/8/9. Removed a phantom fourth circle and a duplicate chest in the finale.
+
+An independent numbers-only solver cleared 8,640 fields, including 441 where the generator reduced mine count. The armored first-position player won 95/500 before, 0/500 after rotating the picture layout after two successes at a site. Contract follows the visible beacon and physical order. Bell for scan, drip on refused flag, field for cascade, gate and levelup for recovery. WebKit recorded 316 nonempty effect starts in a running context over ten stages and 16/16 complete nonoverlapping words in a separate L10 win. Cold effect omissions above. First four optimal runs are short and puzzle difficulty still varies by draw.
+
+140/140 contracts. Ten WebKit tap and ten phone passes with atlas preflight correction. Three independent layout runs checked 2,160 plates against screen and controls with no overlaps. 30/30 deliberate final misses cost a heart and recovered. Six reckless trials never won. Both ten sheets, all 40 final phone captures and twelve real-time outcomes checked. No src errors, inspector, stretch, no-picture or FAST flags.
