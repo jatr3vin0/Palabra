@@ -10,18 +10,18 @@ I checked **3,941 pictured cards**, **1,059 text-only cards** and **2,869 exampl
 |---|---:|---:|---:|---:|
 | Word or meaning | 21 | 54 | 0 | 75 |
 | Sentence | 30 | 115 | 0 | 145 |
-| Picture | 33 | 93 | 0 | 126 |
+| Picture | 35 | 95 | 0 | 130 |
 | Look-alike | 0 | 72 | 0 | 72 |
 | Artwork | 0 | 0 | 4 | 4 |
-| **Total** | **84** | **334** | **4** | **422** |
+| **Total** | **86** | **336** | **4** | **426** |
 
-The CSV lists 408 primary cards. Each look-alike row names the other word and counts the pair once. A card may have separate findings for different problems.
+The CSV lists 412 primary cards. Each look-alike row names the other word and counts the pair once. A card may have separate findings for different problems.
 
 ## Final picture-only review
 
-I compared **3,343 pictured cards** in positions 1–4,000, including inherited art. The other **657 cards** in that range are text only. I used two fresh mixed orders, positions 1–1,000 first and then 1,001–5,000. I viewed 12 large numbered pictures per sheet and recorded a first guess for each before opening that group’s key. I compared the art with the first English meaning in the vocabulary source and reopened suspected faults at full size. The guesses are my estimates of what an eight-year-old might say.
+I compared **3,512 pictured cards** in positions 1–4,250, including inherited art. The other **738 cards** in that range are text only. I used two fresh mixed orders, positions 1–1,000 first and then 1,001–5,000. I viewed 12 large numbered pictures per sheet and recorded a first guess for each before opening that group’s key. I compared the art with the first English meaning in the vocabulary source and reopened suspected faults at full size. The guesses are my estimates of what an eight-year-old might say.
 
-I added **56 picture findings** in those positions, 17 in the first 1,000 and 39 in the rest. Of the new findings, 17 teach something false and 39 are confusing.
+I added **60 picture findings** in those positions, 17 in the first 1,000 and 43 in the rest. Of the new findings, 19 teach something false and 41 are confusing.
 
 The old blind guess for *carro* was “cart,” which matches the game’s short English label. The source entry begins “car; cart.” The earlier report passed the image against the displayed meaning and failed to flag that it taught the secondary meaning. In the new pass the guess was “hay cart.” The existing *coche* image shows a passenger car.
 
@@ -5688,7 +5688,7 @@ Picture number · first guess · teaching position · answer · first English me
 </details>
 
 <details>
-<summary>1,001–5,000 · 2,427 guesses saved</summary>
+<summary>1,001–5,000 · 2,596 guesses saved</summary>
 
 Picture number · first guess · teaching position · answer · first English meaning
 
@@ -5702,6 +5702,7 @@ Picture number · first guess · teaching position · answer · first English me
 9 · restore painting · 2340 · restauración · restoration<br>
 10 · eraser · 3282 · borrador · draft<br>
 11 · cold · 2922 · temblar · to shiver<br>
+12 · curl hair · 4140 · rizar · to curl<br>
 13 · hurt foot · 1065 · le duele · it hurts him / her<br>
 14 · long · 1532 · extenso · extensive<br>
 15 · explore cave · 1974 · explorar · to explore<br>
@@ -5710,15 +5711,18 @@ Picture number · first guess · teaching position · answer · first English me
 18 · trophy · 2958 · recompensa · reward<br>
 19 · sleeve · 1919 · manga · sleeve<br>
 20 · blonde · 2753 · rubia · blonde<br>
+21 · carriage · 4176 · carroza · carriage<br>
 22 · massage · 2248 · masaje · massage<br>
 23 · tear · 2052 · lágrima · tear<br>
 24 · prisoner · 1523 · prisionero · prisoner<br>
 25 · mosque · 2253 · islam · islam<br>
 26 · pantry · 3086 · almacenar · to store<br>
 27 · cactus · 3082 · nopal · prickly pear cactus<br>
+31 · tusk · 4034 · trompa · trunk (elephant)<br>
 32 · wet · 3843 · mojada · wet<br>
 34 · cabin · 2294 · cabaña · cabin<br>
 35 · artist · 1008 · artista · artist<br>
+36 · proud · 4096 · la soberbia · arrogance<br>
 37 · waterfall · 3787 · catarata · waterfall<br>
 38 · trail · 3072 · sendero · trail<br>
 39 · teenager · 2541 · adolescencia · adolescence<br>
@@ -5727,6 +5731,7 @@ Picture number · first guess · teaching position · answer · first English me
 42 · wood · 2676 · madera · wood<br>
 45 · sailor · 3310 · marinero · sailor<br>
 47 · share umbrella · 3200 · simpático · nice<br>
+49 · boar · 4225 · jabalí · boar<br>
 50 · snowplow · 3174 · despejar · to clear<br>
 51 · joint · 3331 · ligamento · ligament<br>
 52 · liver · 3129 · hígado · liver<br>
@@ -5759,16 +5764,21 @@ Picture number · first guess · teaching position · answer · first English me
 88 · expired milk · 3208 · expirar · to expire<br>
 89 · bumped head · 3088 · distraído · distracted<br>
 90 · armor · 3428 · armadura · armor<br>
+91 · grapefruit · 4018 · toronja · grapefruit<br>
 92 · phone case · 2890 · funda · cover<br>
 93 · give flowers · 1342 · agradecer · to thank<br>
+94 · hammock · 4129 · reposar · to rest<br>
 95 · bathtub · 3710 · tina · bathtub<br>
 96 · village · 2843 · poblado · village<br>
 97 · whale · 1808 · océano · ocean<br>
+98 · magazine · 4101 · revista · magazine<br>
 99 · olive tree · 2414 · olivo · olive<br>
 100 · throw a ball · 2084 · arrojar · to throw<br>
 101 · drummer · 3841 · bombo · bass drum<br>
 102 · drive · 1345 · conducir · to drive<br>
 103 · cold breath · 2893 · aliento · breath<br>
+104 · greedy · 4119 · la avaricia · avarice<br>
+105 · sandpaper · 4012 · áspero · rough<br>
 106 · dinosaur · 2394 · dinosaurio · dinosaur<br>
 107 · police questioning · 3685 · interrogación · interrogation<br>
 108 · taxi · 1477 · taxi · taxi<br>
@@ -5776,6 +5786,8 @@ Picture number · first guess · teaching position · answer · first English me
 110 · stretch · 3759 · calentamiento · warm-up<br>
 111 · shopping cart · 2623 · carrito · cart<br>
 112 · tsunami · 2813 · tsunami · tsunami<br>
+113 · news · 4121 · noticia · news<br>
+114 · display case · 4200 · joyería · jewelry<br>
 115 · inhaler · 2770 · asma · asthma<br>
 116 · shepherd · 3573 · rebaño · herd<br>
 117 · no smoking · 1397 · prohibir · to forbid<br>
@@ -5794,6 +5806,7 @@ Picture number · first guess · teaching position · answer · first English me
 134 · walnut · 3300 · nuez · walnut<br>
 135 · canoe · 2866 · canoa · canoe<br>
 136 · cereal · 2222 · cereal · cereal<br>
+137 · flat tire · 4233 · ponchar · to puncture<br>
 138 · pinky promise · 2172 · la promesa · the promise<br>
 139 · swan · 3810 · cisne · swan<br>
 141 · kiss · 1672 · beso · kiss<br>
@@ -5816,6 +5829,7 @@ Picture number · first guess · teaching position · answer · first English me
 160 · fishing boat · 3285 · barca · boat<br>
 161 · plow · 2640 · arar · to plough<br>
 162 · help on ladder · 2907 · respaldar · to back up<br>
+163 · ship wheel · 4039 · timón · rudder<br>
 166 · noon · 2935 · mediodía · noon<br>
 167 · teach · 1837 · lección · lesson<br>
 168 · sigh · 3393 · suspiro · sigh<br>
@@ -5824,11 +5838,13 @@ Picture number · first guess · teaching position · answer · first English me
 173 · muscle · 2082 · músculo · muscle<br>
 175 · save money · 1921 · ahorro · savings<br>
 176 · stop stealing · 1316 · ilegal · illegal<br>
+177 · chest · 4235 · baúl · trunk<br>
 178 · go in · 1301 · entró · entered<br>
 179 · sick · 3146 · gripa · flu<br>
 180 · baby doctor · 3488 · pediatra · pediatrician<br>
 181 · elephant family · 3491 · manada · herd<br>
 182 · dream · 1673 · soñar · to dream<br>
+184 · footbridge · 4009 · pasarela · footbridge<br>
 185 · flea · 3928 · pulga · flea<br>
 187 · plug in · 1124 · conectar · to connect<br>
 188 · bedroom · 3205 · póster · poster<br>
@@ -5842,6 +5858,7 @@ Picture number · first guess · teaching position · answer · first English me
 198 · share cookie · 2006 · compartir · to share<br>
 200 · bookmark · 1355 · capítulo · chapter<br>
 202 · village · 1938 · aldea · village<br>
+203 · curl · 4250 · rizo · curl<br>
 204 · crafts · 3667 · artesanía · handicrafts<br>
 205 · curtain · 2951 · cortina · curtain<br>
 206 · eggshell · 3944 · cáscara · shell<br>
@@ -5906,6 +5923,7 @@ Picture number · first guess · teaching position · answer · first English me
 276 · dinner · 2620 · cenar · to have dinner<br>
 277 · lion costume · 2781 · disfrazar · to disguise<br>
 279 · piglets · 3615 · cerda · sow<br>
+280 · send · 4104 · enviar · to send<br>
 281 · spicy · 3416 · picante · spicy<br>
 283 · betray · 2055 · traidor · traitor<br>
 284 · widow · 2880 · viuda · widow<br>
@@ -5920,6 +5938,7 @@ Picture number · first guess · teaching position · answer · first English me
 294 · sun through clouds · 3859 · el resplandor · the radiance<br>
 295 · sports · 1181 · deporte · sport<br>
 296 · arrive · 1649 · llegada · arrival<br>
+297 · checklist · 4100 · lista · list<br>
 298 · best friends · 1655 · amistad · friendship<br>
 299 · red card · 2129 · expulsar · to expel<br>
 300 · empanadas · 3732 · empanada · turnover<br>
@@ -5952,6 +5971,7 @@ Picture number · first guess · teaching position · answer · first English me
 332 · security camera · 2163 · vigilancia · surveillance<br>
 333 · bless · 2167 · la bendición · the blessing<br>
 334 · astronaut · 2914 · astronauta · astronaut<br>
+335 · nut and bolt · 4207 · tuerca · nut<br>
 336 · tower · 3035 · torre · tower<br>
 337 · filing cabinet · 1327 · archivo · file<br>
 339 · folder · 3260 · carpeta · folder<br>
@@ -5969,6 +5989,7 @@ Picture number · first guess · teaching position · answer · first English me
 353 · wine cellar · 3031 · bodega · wine cellar<br>
 355 · temperature · 1088 · extremo · extreme<br>
 356 · chimney · 2523 · chimenea · chimney<br>
+357 · mop · 4142 · suciedad · dirt<br>
 359 · play · 1046 · escena · scene<br>
 360 · mechanic · 1536 · mecánico · mechanic<br>
 362 · tattoo · 2454 · tatuar · to tattoo<br>
@@ -5977,6 +5998,7 @@ Picture number · first guess · teaching position · answer · first English me
 365 · poison warning · 1317 · peligro · danger<br>
 366 · paella · 3418 · paella · paella<br>
 367 · secret · 2669 · secreto · secret<br>
+368 · climb tree · 4226 · trepar · to climb<br>
 369 · neighbor · 1100 · habitante · inhabitant<br>
 370 · saw branch · 2165 · necio · foolish<br>
 371 · cardboard · 3121 · cartón · cardboard<br>
@@ -5986,11 +6008,13 @@ Picture number · first guess · teaching position · answer · first English me
 376 · film pirate · 2059 · filmar · to film<br>
 377 · cathedral · 3084 · basílica · basilica<br>
 378 · Japanese · 1142 · japonés · Japanese<br>
+379 · jam · 4014 · mermelada · jam<br>
 380 · measuring jug · 1929 · litro · litre<br>
 381 · lend pencil · 2023 · préstamo · loan<br>
 382 · cat ate bird · 2587 · sospecha · suspicion<br>
 383 · go out · 1178 · salió · went out<br>
 385 · tractor · 2743 · tractor · tractor<br>
+386 · phoenix · 4052 · fénix · phoenix<br>
 387 · heat · 2011 · calor · heat<br>
 389 · syringe · 2379 · inyección · injection<br>
 390 · cape · 2170 · el manto · the cloak<br>
@@ -5999,12 +6023,14 @@ Picture number · first guess · teaching position · answer · first English me
 394 · here · 1431 · llegaste · you arrived<br>
 395 · knight · 1217 · atacar · to attack<br>
 396 · duct tape · 3364 · adhesivo · adhesive<br>
+397 · shipwreck · 4127 · naufragio · shipwreck<br>
 398 · mark answers · 2256 · corrección · correction<br>
 399 · students · 3574 · preparatoria · high school<br>
 400 · crib · 3015 · cuna · crib<br>
 402 · flood · 3120 · inundación · flood<br>
 403 · dance · 2885 · bailarín · dancer<br>
 404 · solve puzzle · 1313 · comprender · to understand<br>
+405 · walnut tree · 4065 · nogal · walnut tree<br>
 406 · feast · 1858 · el banquete · the banquet<br>
 407 · glass pane · 2458 · vidrio · glass (material)<br>
 408 · injured · 2610 · padecer · to suffer<br>
@@ -6035,9 +6061,11 @@ Picture number · first guess · teaching position · answer · first English me
 436 · flash · 2193 · flash · flash<br>
 437 · vein · 2131 · vena · vein<br>
 438 · loud · 2858 · el trueno · the thunder<br>
+439 · bike parts · 4054 · desmontar · to take apart<br>
 441 · octopus · 3894 · pulpo · octopus<br>
 442 · divorce · 2203 · divorcio · divorce<br>
 443 · fold shirt · 3014 · doblar · to fold<br>
+444 · ice cream seller · 4060 · heladero · ice-cream vendor<br>
 445 · pull apart · 1053 · separar · to separate<br>
 446 · wave · 1960 · ola · wave<br>
 448 · canary · 1506 · canario · canary<br>
@@ -6053,6 +6081,7 @@ Picture number · first guess · teaching position · answer · first English me
 459 · scold · 1697 · acusar · to accuse<br>
 460 · scrape · 1676 · herida · wound<br>
 461 · shoelaces · 2428 · suelto · loose<br>
+463 · water plant · 4056 · brotar · to sprout<br>
 464 · teddy bear · 3779 · peluche · teddy<br>
 465 · ingredients · 2285 · ingrediente · ingredient<br>
 466 · lips · 1793 · labio · lip<br>
@@ -6067,6 +6096,7 @@ Picture number · first guess · teaching position · answer · first English me
 477 · fifth · 2445 · quinta · fifth (feminine)<br>
 478 · campfire · 3700 · fogata · campfire<br>
 479 · elf · 2923 · elfo · elf<br>
+480 · blow · 4193 · el rehilete · pinwheel<br>
 481 · decorations · 2257 · decoración · decoration<br>
 482 · recycle · 3852 · reciclaje · recycling<br>
 483 · memorial · 3166 · difunto · deceased<br>
@@ -6088,11 +6118,13 @@ Picture number · first guess · teaching position · answer · first English me
 501 · bookstore · 3092 · librería · bookstore<br>
 502 · cornfield · 1835 · cultivo · crop<br>
 504 · price · 1022 · costar · to cost<br>
+505 · Band-Aid · 4030 · curita · band-aid<br>
 506 · wash feet · 2851 · el siervo · the servant<br>
 508 · angel · 1082 · ángel · angel<br>
 509 · discount shoes · 1116 · oferta · offer<br>
 510 · nurse · 2407 · sanar · to heal<br>
 511 · temperature · 1421 · temperatura · temperature<br>
+512 · vegetables · 4240 · hortaliza · vegetables<br>
 513 · slope · 1461 · pendiente · slope<br>
 514 · railing · 2226 · balcón · balcony<br>
 515 · assembly line · 2901 · fabricante · manufacturer<br>
@@ -6121,6 +6153,7 @@ Picture number · first guess · teaching position · answer · first English me
 541 · choose · 2483 · optar · to choose<br>
 542 · taste · 1774 · sabor · flavor<br>
 545 · write with quill · 2320 · manuscrito · manuscript<br>
+547 · tiles · 4174 · azulejo · tile<br>
 548 · belly · 3169 · vientre · belly<br>
 549 · cowboy · 3326 · ganadero · rancher<br>
 550 · visitor · 2500 · la hospitalidad · hospitality<br>
@@ -6139,10 +6172,12 @@ Picture number · first guess · teaching position · answer · first English me
 563 · tuck in · 1272 · cubrir · to cover<br>
 565 · scanner · 3425 · escáner · scanner<br>
 566 · caress · 2212 · afecto · affection<br>
+567 · shipyard · 4214 · astillero · shipyard<br>
 568 · paint nails · 3977 · esmalte · nail polish<br>
 569 · tourist · 1202 · extranjero · foreign<br>
 570 · motorcycle · 1899 · moto · motorcycle<br>
 571 · squeezed · 2737 · estrecho · narrow<br>
+572 · gas station · 4124 · gasolinera · gas station<br>
 573 · photo album · 3100 · biografía · biography<br>
 574 · king · 1552 · emperador · emperor<br>
 575 · mourning · 3586 · viudo · widower<br>
@@ -6155,6 +6190,7 @@ Picture number · first guess · teaching position · answer · first English me
 582 · celebrate · 2197 · entusiasmo · enthusiasm<br>
 583 · marathon · 2272 · maratón · marathon<br>
 584 · silly · 2008 · tonto · silly<br>
+585 · calf · 4037 · ternero · calf<br>
 586 · car crash · 1165 · daño · damage<br>
 587 · caress · 1721 · cariño · affection<br>
 589 · vegetarian · 2832 · vegetariano · vegetarian<br>
@@ -6203,6 +6239,7 @@ Picture number · first guess · teaching position · answer · first English me
 637 · waiting alone · 2094 · soltero · single<br>
 638 · baby · 1749 · nene · baby<br>
 640 · pharmacy · 2929 · farmacia · pharmacy<br>
+641 · beehive · 4232 · colmena · hive<br>
 642 · wedding · 1729 · boda · wedding<br>
 643 · flood damage · 2452 · catástrofe · catastrophe<br>
 644 · bar · 1357 · bar · bar<br>
@@ -6233,9 +6270,11 @@ Picture number · first guess · teaching position · answer · first English me
 677 · walk dog · 2569 · pasear · to go for a walk<br>
 678 · acrobat · 2704 · ágil · agile<br>
 679 · repeat · 1029 · repetir · to repeat<br>
+680 · pregnant · 4130 · gestación · pregnancy<br>
 681 · muzzle · 3837 · hocico · muzzle<br>
 682 · prank · 1688 · broma · joke<br>
 683 · award · 3998 · galardón · award<br>
+684 · cough syrup · 4190 · jarabe · syrup<br>
 685 · cross street · 1959 · atravesar · to cross<br>
 686 · bless · 2056 · bendecir · to bless<br>
 687 · sword fight · 1405 · combate · fight<br>
@@ -6273,6 +6312,7 @@ Picture number · first guess · teaching position · answer · first English me
 727 · receptionist · 2067 · recepción · reception<br>
 728 · whisk · 3472 · batir · to beat<br>
 729 · invisible man · 2158 · invisible · invisible<br>
+730 · counter · 4023 · mostrador · counter<br>
 731 · ruined wall · 1900 · ruina · ruin<br>
 733 · cut out · 2751 · recorte · cut<br>
 734 · merchant · 1056 · vende · he / she sells<br>
@@ -6289,6 +6329,7 @@ Picture number · first guess · teaching position · answer · first English me
 746 · flax · 3746 · lino · flax<br>
 747 · boss · 1704 · patrón · boss<br>
 748 · molcajete · 2814 · mortero · mortar<br>
+749 · prune · 4201 · jardinero · gardener<br>
 751 · backyard · 1226 · exterior · outside<br>
 752 · crown · 1510 · divino · divine<br>
 753 · metal detector · 1548 · detectar · to detect<br>
@@ -6315,6 +6356,7 @@ Picture number · first guess · teaching position · answer · first English me
 782 · garlic · 3210 · ajo · garlic<br>
 783 · ripple · 1581 · onda · wave<br>
 784 · copy · 2457 · copiar · to copy<br>
+785 · roundabout · 4199 · glorieta · traffic circle<br>
 786 · unlock · 1002 · solución · solution<br>
 787 · calculate · 1545 · cálculo · calculation<br>
 788 · sticker · 3199 · adherir · to stick<br>
@@ -6333,6 +6375,7 @@ Picture number · first guess · teaching position · answer · first English me
 803 · ice · 3335 · iceberg · iceberg<br>
 805 · phone · 1382 · celular · cell phone<br>
 806 · tuck in · 2436 · acostar · to put to bed<br>
+807 · tie up boat · 4016 · amarrar · to tie up<br>
 808 · happy face · 1782 · sonrisa · smile<br>
 810 · orange grove · 3451 · huerto · orchard<br>
 811 · whiskey · 2551 · whisky · whisky<br>
@@ -6352,8 +6395,10 @@ Picture number · first guess · teaching position · answer · first English me
 828 · drawer · 2952 · cajón · drawer<br>
 829 · hold ladder · 2795 · respaldo · backup<br>
 830 · cool guy · 1017 · estilo · style<br>
+831 · dough rises · 4227 · levadura · yeast<br>
 832 · copy · 1634 · copia · copy<br>
 833 · infection · 2138 · infección · infection<br>
+834 · running of bulls · 4049 · encierro · running of the bulls<br>
 835 · power cord · 1386 · cable · cable<br>
 836 · newborn · 1831 · nacimiento · birth<br>
 837 · rowboat · 2603 · bote · small boat<br>
@@ -6402,6 +6447,7 @@ Picture number · first guess · teaching position · answer · first English me
 889 · lever · 3589 · palanca · lever<br>
 890 · diagonal line · 2273 · diámetro · diameter<br>
 891 · brake · 2758 · freno · brake<br>
+892 · shoot a goal · 4002 · penal · penalty kick<br>
 893 · waterfall · 3950 · manantial · spring<br>
 894 · fans · 2731 · aficionado · fan<br>
 895 · fired · 3785 · desempleado · unemployed<br>
@@ -6436,6 +6482,7 @@ Picture number · first guess · teaching position · answer · first English me
 929 · messy room · 2255 · desorden · disorder<br>
 930 · get sick · 2475 · enfermar · to get sick<br>
 931 · silly · 1741 · locura · madness<br>
+932 · hut · 4122 · choza · hut<br>
 933 · give flowers · 3415 · agradecimiento · gratitude<br>
 934 · Rubik's cube · 2675 · resolver · to solve<br>
 935 · kingdom · 1231 · reino · kingdom<br>
@@ -6464,10 +6511,12 @@ Picture number · first guess · teaching position · answer · first English me
 962 · saw · 3845 · serrucho · handsaw<br>
 963 · thirty · 2049 · treinta · 30<br>
 964 · mourning · 3475 · luto · mourning<br>
+965 · sharpen · 4185 · afilar · to sharpen<br>
 966 · intestines · 2705 · intestino · intestine<br>
 967 · wipe · 3343 · trapo · rag<br>
 968 · archery · 1658 · disparar · to shoot<br>
 969 · storybook · 1200 · personaje · character (in a story)<br>
+970 · bounce · 4106 · mover · to move<br>
 971 · Olympic torch · 3522 · olimpiada · Olympic Games<br>
 973 · buildings · 3439 · edificio · building<br>
 975 · hand signs · 1985 · gesto · gesture<br>
@@ -6489,6 +6538,7 @@ Picture number · first guess · teaching position · answer · first English me
 991 · factory · 1734 · fábrica · factory<br>
 992 · Roman · 1398 · romano · roman<br>
 994 · furniture · 2511 · mueble · furniture<br>
+995 · beaver · 4206 · castor · beaver<br>
 996 · worried · 3178 · preocuparse · worried<br>
 997 · dry off · 2818 · secar · to dry<br>
 998 · spinning top · 3884 · trompo · spinning top<br>
@@ -6540,6 +6590,7 @@ Picture number · first guess · teaching position · answer · first English me
 1053 · bus driver · 3279 · chofer · driver<br>
 1054 · dog visits grandpa · 1563 · fiel · faithful<br>
 1055 · willow · 3823 · sauce · willow<br>
+1056 · armpit · 4069 · axila · armpit<br>
 1057 · pharmacist · 3420 · farmacéutico · pharmacist<br>
 1058 · delivery · 3861 · recibir · to receive<br>
 1059 · flute · 2485 · flauta · flute<br>
@@ -6599,6 +6650,7 @@ Picture number · first guess · teaching position · answer · first English me
 1119 · confession · 1546 · confesar · to confess<br>
 1120 · respect · 1024 · respeto · respect<br>
 1121 · grip rope · 1620 · agarrar · to grab<br>
+1122 · wheelbarrow · 4157 · carretilla · wheelbarrow<br>
 1123 · heaven · 1073 · creación · creation<br>
 1124 · hug grandma · 2647 · apapachar · to cuddle<br>
 1125 · complain · 3216 · quejarse · to complain<br>
@@ -6631,6 +6683,7 @@ Picture number · first guess · teaching position · answer · first English me
 1155 · increase · 1257 · aumento · increase<br>
 1156 · zip mouth · 3311 · mudo · mute<br>
 1157 · sow seeds · 3356 · siembra · sowing<br>
+1158 · minibus · 4213 · microbús · minibus<br>
 1159 · ice cream comparison · 1037 · doble · double<br>
 1160 · lemonade · 1115 · limonada · lemonade<br>
 1161 · play catch · 2682 · jugada · move<br>
@@ -6684,12 +6737,14 @@ Picture number · first guess · teaching position · answer · first English me
 1215 · lift weights · 1752 · pesado · heavy<br>
 1216 · stream · 2709 · arroyo · stream<br>
 1218 · bracelet · 3625 · pulsera · bracelet<br>
+1219 · silver · 4166 · plateado · silver<br>
 1220 · comfort · 3651 · consolar · to comfort<br>
 1221 · anchor · 3949 · ancla · anchor<br>
 1222 · key in lock · 3267 · chapa · door lock<br>
 1224 · comfort · 2014 · perdonar · to forgive<br>
 1225 · side · 2565 · lateral · side (adj.)<br>
 1226 · route map · 1442 · ruta · route<br>
+1230 · greedy · 4099 · la codicia · greed<br>
 1231 · gong · 3176 · gong · gong<br>
 1232 · basket of vegetables · 1984 · vegetal · vegetable<br>
 1234 · hurt hand · 1353 · equivocar · to make a mistake<br>
@@ -6705,8 +6760,10 @@ Picture number · first guess · teaching position · answer · first English me
 1250 · fishing boat · 3990 · pesquero · fishing boat<br>
 1251 · set bird free · 1772 · liberar · to free<br>
 1252 · soft · 3156 · blando · soft<br>
+1253 · hide behind mom · 4162 · temeroso · fearful<br>
 1254 · tank · 2437 · tanque · tank<br>
 1255 · recipe · 2063 · receta · recipe<br>
+1256 · locked chest · 4026 · cofre · chest<br>
 1257 · shawl · 3897 · rebozo · shawl<br>
 1258 · thermos · 3024 · termo · thermos<br>
 1259 · let go balloon · 1004 · alcanzar · to reach<br>
@@ -6718,6 +6775,7 @@ Picture number · first guess · teaching position · answer · first English me
 1265 · thinker · 2839 · filósofo · philosopher<br>
 1266 · welcome · 1619 · invitado · guest<br>
 1267 · heavy sack · 3686 · pesada · heavy<br>
+1268 · bench players · 4067 · banquillo · bench<br>
 1270 · rescue · 2110 · rescatar · to rescue<br>
 1271 · meringue · 3406 · merengue · meringue<br>
 1272 · beanie · 3585 · gorro · cap<br>
@@ -6730,6 +6788,7 @@ Picture number · first guess · teaching position · answer · first English me
 1281 · barefoot · 3154 · aliviar · to relieve<br>
 1282 · surgery · 2444 · cirugía · surgery<br>
 1284 · show butterfly · 2507 · demostrar · to demonstrate<br>
+1285 · lose weight · 4064 · adelgazar · to lose weight<br>
 1286 · wish · 1586 · apuntar · to point<br>
 1288 · worship · 1879 · adorar · to adore<br>
 1289 · read · 1629 · lectura · reading<br>
@@ -6742,6 +6801,7 @@ Picture number · first guess · teaching position · answer · first English me
 1297 · soccer ball · 2692 · balón · ball<br>
 1298 · worm in apple · 3323 · gusano · worm<br>
 1299 · pray · 3633 · rezo · prayer<br>
+1300 · creation · 4112 · crear · to create<br>
 1301 · fifth · 2396 · quinto · fifth<br>
 1302 · princess in gold · 3001 · dorada · golden<br>
 1303 · cancel · 1514 · cancelar · to cancel<br>
@@ -6752,6 +6812,7 @@ Picture number · first guess · teaching position · answer · first English me
 1308 · hip · 3258 · cadera · hip<br>
 1309 · hungry · 3728 · hambriento · hungry<br>
 1310 · throw ball · 2134 · cachar · to catch<br>
+1311 · stem · 4222 · capullo · bud<br>
 1312 · cover up · 2696 · tapar · to cover<br>
 1313 · reindeer · 3975 · reno · reindeer<br>
 1314 · pruning shears · 2816 · machete · machete<br>
@@ -6778,6 +6839,7 @@ Picture number · first guess · teaching position · answer · first English me
 1338 · spaghetti · 1789 · pasta · pasta<br>
 1339 · strongman · 3519 · robusto · sturdy<br>
 1340 · wash feet · 3235 · la humildad · the humility<br>
+1341 · twenty-five · 4128 · veinticinco · 25<br>
 1342 · Mexican official · 1585 · presidenta · president (woman)<br>
 1343 · fan · 3399 · inconsciente · unconscious<br>
 1344 · swim race · 3555 · natación · swimming<br>
@@ -6794,6 +6856,7 @@ Picture number · first guess · teaching position · answer · first English me
 1360 · stacked cubes · 1495 · sólido · solid<br>
 1361 · T-shirt · 1956 · playera · T-shirt<br>
 1362 · first place · 2184 · campeonato · championship<br>
+1363 · headlight · 4230 · intermitente · blinker<br>
 1364 · food · 1399 · alimento · food<br>
 1366 · mummy · 3911 · momia · mummy<br>
 1367 · swallow · 2789 · tragar · to swallow<br>
@@ -6823,6 +6886,7 @@ Picture number · first guess · teaching position · answer · first English me
 1396 · opposites · 2151 · contraste · contrast<br>
 1397 · plug in · 2549 · desconectar · to disconnect<br>
 1398 · clown · 2910 · cómico · funny<br>
+1399 · hot dog · 4007 · mostaza · mustard<br>
 1400 · wrestler · 2969 · luchador · fighter<br>
 1401 · jealous · 3982 · envidiar · to envy<br>
 1402 · trailer · 2373 · caravana · camping trailer<br>
@@ -6833,6 +6897,8 @@ Picture number · first guess · teaching position · answer · first English me
 1408 · drought · 2502 · la sequía · the drought<br>
 1409 · machine · 1404 · máquina · machine<br>
 1410 · study · 1890 · educar · to education<br>
+1411 · mop · 4006 · trapeador · mop<br>
+1413 · chocolates · 4073 · bombón · chocolate<br>
 1414 · bay · 2597 · bahía · bay<br>
 1415 · tilted table · 3773 · desigual · uneven<br>
 1416 · height · 3637 · estatura · height<br>
@@ -6844,6 +6910,7 @@ Picture number · first guess · teaching position · answer · first English me
 1422 · party surprise · 1362 · sorprender · to surprise<br>
 1423 · basketball hoop · 2829 · trayectoria · path<br>
 1424 · build fence · 3562 · vallar · to fence<br>
+1425 · pull bull's tail · 4139 · enfurecer · to infuriate<br>
 1426 · growth · 3541 · gráfica · graph<br>
 1427 · oil well · 1906 · petróleo · oil (petroleum)<br>
 1428 · seeds · 3211 · fertilizante · fertilizer<br>
@@ -6851,13 +6918,16 @@ Picture number · first guess · teaching position · answer · first English me
 1431 · sow seeds · 2331 · sembrar · to sow<br>
 1433 · injured · 2708 · sufrimiento · suffering<br>
 1434 · loud · 1656 · ruido · noise<br>
+1435 · lobster · 4134 · langosta · lobster<br>
 1437 · crash · 3578 · atropellar · to run over<br>
+1438 · concha · 4197 · concha · sweet bread<br>
 1439 · incense · 3458 · incienso · incense<br>
 1440 · general · 2194 · veterano · veteran<br>
 1441 · amusement park · 1764 · feria · fair<br>
 1442 · Mass · 2480 · misa · mass<br>
 1443 · get married · 2725 · casarse · to get married<br>
 1444 · send money · 2122 · transferencia · transfer<br>
+1445 · underline · 4071 · tachar · to cross out<br>
 1446 · pearl · 2152 · perla · pearl<br>
 1447 · betray · 3045 · la traición · the betrayal<br>
 1448 · lose match · 2000 · derrota · defeat<br>
@@ -6870,6 +6940,7 @@ Picture number · first guess · teaching position · answer · first English me
 1456 · treasure · 2018 · tesoro · treasure<br>
 1457 · catch · 1884 · atrapar · to catch<br>
 1459 · king · 2763 · soberano · sovereign<br>
+1460 · row · 4145 · remar · to row<br>
 1461 · lamb · 3019 · cordero · lamb<br>
 1462 · hurdle · 2964 · deportista · athlete<br>
 1463 · throw · 3802 · esquivar · to dodge<br>
@@ -6899,6 +6970,7 @@ Picture number · first guess · teaching position · answer · first English me
 1491 · guide dog · 2496 · guiar · to guide<br>
 1492 · warehouse · 2764 · almacén · warehouse<br>
 1493 · standing · 2422 · parado · standing<br>
+1494 · give · 4212 · da · gives<br>
 1495 · read with surprise · 1033 · interesante · interesting<br>
 1496 · objects · 3201 · redondo · round<br>
 1497 · microphone · 2716 · micro · microphone<br>
@@ -6924,6 +6996,7 @@ Picture number · first guess · teaching position · answer · first English me
 1521 · marching band · 3925 · desfilar · to parade<br>
 1522 · feather · 3701 · liviano · light<br>
 1523 · nurse · 1852 · curar · to heal<br>
+1524 · barn · 4247 · granero · barn<br>
 1525 · yolk · 3931 · yema · yolk<br>
 1526 · jump · 1882 · salto · jump<br>
 1527 · fix clock · 2472 · arreglo · repair<br>
@@ -6948,6 +7021,7 @@ Picture number · first guess · teaching position · answer · first English me
 1547 · bricklayer · 1021 · trabajador · worker<br>
 1548 · hunter · 2878 · cazador · hunter<br>
 1549 · hockey · 2397 · hockey · hockey<br>
+1550 · finish puzzle · 4102 · terminar · to finish<br>
 1551 · stop · 1227 · parar · to stop<br>
 1552 · three crosses · 3012 · calvario · calvary<br>
 1553 · squeeze · 2606 · presionar · to press<br>
@@ -6969,6 +7043,7 @@ Picture number · first guess · teaching position · answer · first English me
 1575 · stranger · 1274 · extraño · strange<br>
 1576 · judge · 3103 · magistrado · judge<br>
 1577 · filing cabinet · 3600 · archivar · to file<br>
+1578 · opera box · 4068 · palco · box<br>
 1579 · chocolates · 2249 · variado · varied<br>
 1580 · apple · 1419 · fruto · fruit (result)<br>
 1582 · move house · 2362 · mudar · to move<br>
@@ -6993,10 +7068,12 @@ Picture number · first guess · teaching position · answer · first English me
 1602 · rocket · 3002 · cohete · rocket<br>
 1603 · heavy sack · 1391 · cargar · to carry<br>
 1604 · antenna · 2204 · antena · antenna<br>
+1605 · five hundred · 4219 · quinientos · 500<br>
 1606 · arrest · 1549 · arrestar · to arrest<br>
 1608 · woven bag · 2848 · morral · woven bag<br>
 1609 · school · 1163 · colegio · school<br>
 1612 · palm · 1455 · palma · palm<br>
+1613 · dive · 4001 · nadador · swimmer<br>
 1614 · certificate · 1584 · certificado · certificate<br>
 1615 · lasso · 2495 · lazo · lasso<br>
 1616 · rectangle · 3532 · rectángulo · rectangle<br>
@@ -7037,6 +7114,7 @@ Picture number · first guess · teaching position · answer · first English me
 1654 · speaker · 1130 · sonido · sound<br>
 1655 · want a car · 1401 · insistir · to insist<br>
 1656 · bowling · 3886 · boliche · bowling<br>
+1657 · national anthem · 4087 · el cántico · the canticle<br>
 1659 · insult · 1880 · insultar · to insult<br>
 1660 · patience · 1864 · la paciencia · patience<br>
 1661 · campground · 3229 · camping · camping<br>
@@ -7055,6 +7133,7 @@ Picture number · first guess · teaching position · answer · first English me
 1675 · pipes · 3459 · tubería · pipe<br>
 1676 · orange tree · 3890 · naranjo · orange tree<br>
 1677 · bishop · 1755 · obispo · bishop<br>
+1678 · plug · 4041 · enchufe · plug<br>
 1679 · collect money · 2671 · la ofrenda · the offering<br>
 1680 · Ferris wheel · 2161 · atracción · attraction<br>
 1681 · hug · 2539 · abrazar · to hug<br>
@@ -7063,9 +7142,11 @@ Picture number · first guess · teaching position · answer · first English me
 1684 · concert · 1334 · concierto · concert<br>
 1686 · go home · 3444 · regresar · to come back<br>
 1687 · islands · 2908 · archipiélago · archipelago<br>
+1688 · scratch · 4074 · rascar · to scratch<br>
 1691 · cheetah · 3196 · rapidez · speed<br>
 1692 · computer · 2202 · monitor · monitor<br>
 1693 · train length · 2579 · longitud · length<br>
+1694 · open bottle · 4196 · destapar · to open<br>
 1695 · register · 3268 · matrícula · registration<br>
 1696 · fax · 2652 · fax · fax<br>
 1697 · spray paint · 3337 · aerosol · aerosol<br>
@@ -7075,6 +7156,7 @@ Picture number · first guess · teaching position · answer · first English me
 1702 · pray · 2882 · rogar · to beg<br>
 1703 · eight eggs with 12 · 2080 · docena · dozen<br>
 1704 · give coat · 2009 · la bondad · kindness<br>
+1705 · patience · 4105 · tener paciencia · to be patient<br>
 1706 · wardrobe · 3251 · armario · wardrobe<br>
 1708 · pioneer · 2237 · pionero · pioneer<br>
 1709 · sports announcer · 3699 · comentarista · commentator<br>
@@ -7087,9 +7169,11 @@ Picture number · first guess · teaching position · answer · first English me
 1717 · scuba diver · 3877 · buzo · diver<br>
 1719 · desk · 2982 · escritorio · desk<br>
 1720 · fake smile · 2302 · hipócrita · hypocrite<br>
+1721 · axolotl · 4151 · ajolote · axolotl<br>
 1722 · fishing · 1573 · pescador · fisherman<br>
 1723 · purple · 3479 · morada · purple<br>
 1724 · mix · 1685 · mezcla · mixture<br>
+1725 · sewing machine · 4188 · confección · making (clothes)<br>
 1726 · blow up balloon · 3185 · hinchar · to inflate<br>
 1727 · mother cat · 3058 · cría · young (animal)<br>
 1728 · bread · 2710 · trozo · piece<br>
@@ -7106,6 +7190,7 @@ Picture number · first guess · teaching position · answer · first English me
 1741 · suit · 1765 · traje · suit<br>
 1742 · report card · 3696 · boleta · report card<br>
 1743 · apply for job · 2971 · currículum · curriculum vitae<br>
+1744 · cherry tree · 4170 · cerezo · cherry tree<br>
 1745 · hay truck · 2966 · camioneta · pickup truck<br>
 1746 · lane · 2960 · carril · lane<br>
 1747 · alone · 2841 · solitario · lonely<br>
@@ -7119,11 +7204,13 @@ Picture number · first guess · teaching position · answer · first English me
 1758 · ferry · 2703 · ferry · ferry<br>
 1759 · folk dancer · 3947 · faja · girdle<br>
 1760 · binoculars · 2268 · observador · observer<br>
+1761 · crocodile · 4180 · caimán · alligator<br>
 1763 · bored · 2849 · aburrido · bored<br>
 1764 · bus passenger · 1833 · pasajero · passenger<br>
 1765 · tamarind · 2420 · tamarindo · tamarind<br>
 1766 · sell house · 3551 · inmobiliaria · real estate<br>
 1767 · room · 2674 · habitación · room<br>
+1768 · comb · 4158 · peine · comb<br>
 1769 · tornado · 2833 · tornado · tornado<br>
 1770 · give money · 1714 · honesto · honest<br>
 1771 · toxic waste · 2120 · tóxico · toxic<br>
@@ -7133,6 +7220,7 @@ Picture number · first guess · teaching position · answer · first English me
 1775 · lens · 2634 · lente · lens<br>
 1776 · relax · 1221 · disfrutar · to enjoy<br>
 1777 · folk dance · 1145 · tradición · tradition<br>
+1778 · sketch · 4011 · boceto · sketch<br>
 1779 · hula hoop · 3413 · aro · hoop<br>
 1780 · savanna · 3454 · sabana · savannah<br>
 1782 · tusks · 3503 · marfil · ivory<br>
@@ -7141,11 +7229,13 @@ Picture number · first guess · teaching position · answer · first English me
 1785 · get up · 1439 · se levantan · they get up<br>
 1786 · night sky · 3486 · astro · star<br>
 1787 · cough germs · 3937 · contagiar · to infect<br>
+1788 · calf · 4144 · becerro · calf<br>
 1789 · falcon · 2717 · halcón · falcon<br>
 1790 · robot · 1846 · robot · robot<br>
 1791 · duel · 1595 · pelea · fight<br>
 1792 · ripe · 1659 · maduro · ripe<br>
 1793 · multiply · 2339 · multiplicar · to multiply<br>
+1794 · scroll · 4168 · pergamino · parchment<br>
 1796 · puzzle piece · 1281 · pieza · piece<br>
 1797 · anvil · 1871 · hierro · iron<br>
 1798 · hit baseball · 3215 · béisbol · baseball<br>
@@ -7170,6 +7260,7 @@ Picture number · first guess · teaching position · answer · first English me
 1818 · thumb · 3596 · pulgar · thumb<br>
 1819 · procession · 2582 · procesión · procession<br>
 1820 · magician · 1473 · magia · magic<br>
+1821 · trailer · 4244 · remolque · trailer<br>
 1822 · storybook · 1702 · poesía · poetry<br>
 1824 · bakery · 1582 · establecimiento · establishment<br>
 1827 · raffle · 3355 · lotería · lottery<br>
@@ -7181,6 +7272,7 @@ Picture number · first guess · teaching position · answer · first English me
 1834 · break piggy bank · 2181 · destrozar · to destroy<br>
 1835 · weave · 2068 · tejido · fabric<br>
 1836 · cheek · 3276 · mejilla · cheek<br>
+1837 · banner · 4210 · estandarte · banner<br>
 1841 · router · 2157 · wifi · wifi<br>
 1842 · strike · 1993 · huelga · strike<br>
 1844 · ramp · 3191 · discapacidad · disability<br>
@@ -7189,9 +7281,11 @@ Picture number · first guess · teaching position · answer · first English me
 1847 · volume · 1366 · volumen · volume<br>
 1848 · sailing ship · 3941 · fragata · frigate<br>
 1849 · shelter · 2478 · refugio · shelter<br>
+1850 · cliff · 4161 · acantilado · cliff<br>
 1851 · full · 2351 · satisfecho · satisfied<br>
 1852 · roast beef · 3149 · asado · roast<br>
 1853 · protect Earth · 2665 · ecología · ecology<br>
+1854 · snake · 4079 · víbora · viper<br>
 1857 · cyclist · 2234 · ciclista · cyclist<br>
 1858 · basketball court · 2438 · cancha · court<br>
 1859 · meeting · 1207 · reunión · meeting<br>
@@ -7208,6 +7302,7 @@ Picture number · first guess · teaching position · answer · first English me
 1873 · volcano · 2646 · erupción · eruption<br>
 1874 · puma · 2423 · puma · puma<br>
 1875 · discount · 3765 · rebajar · to lower<br>
+1876 · dog nose · 4046 · chato · flat-nosed<br>
 1877 · pay · 1174 · pago · payment<br>
 1878 · scared knight · 1713 · cobarde · cowardly<br>
 1879 · studying · 3139 · escritora · writer<br>
@@ -7229,6 +7324,7 @@ Picture number · first guess · teaching position · answer · first English me
 1898 · proud · 1069 · orgulloso · proud<br>
 1899 · squeeze balloon · 1297 · presión · pressure<br>
 1900 · Noah's ark · 3190 · arca · chest<br>
+1901 · take apart roof · 4061 · maqueta · model<br>
 1903 · judge · 1726 · juzgar · to judge<br>
 1904 · merchant · 2773 · comerciante · trader<br>
 1905 · jaw · 3580 · mandíbula · jaw<br>
@@ -7247,6 +7343,7 @@ Picture number · first guess · teaching position · answer · first English me
 1920 · interpreter · 2913 · traductor · translator<br>
 1922 · stable · 3184 · establo · stable<br>
 1923 · explorer · 2571 · explorador · explorer<br>
+1924 · way home · 4066 · atajo · shortcut<br>
 1925 · blood vessel · 2405 · arteria · artery<br>
 1926 · vaccinate · 3055 · vacunación · vaccination<br>
 1927 · choose door · 1855 · decidir · to decide<br>
@@ -7257,6 +7354,7 @@ Picture number · first guess · teaching position · answer · first English me
 1932 · engineer · 1730 · ingeniero · engineer<br>
 1933 · cabin · 3683 · albergue · hostel<br>
 1934 · geode · 1526 · mineral · mineral<br>
+1935 · water tank · 4215 · cisterna · tank<br>
 1936 · width · 2020 · ancho · wide<br>
 1937 · let go balloon · 2072 · soltar · to let go<br>
 1938 · juggle · 2983 · hábil · skillful<br>
@@ -7284,6 +7382,7 @@ Picture number · first guess · teaching position · answer · first English me
 1963 · marching soldiers · 1009 · marcha · march<br>
 1964 · clown · 1878 · gracioso · funny<br>
 1965 · parking ticket · 1892 · multa · fine<br>
+1966 · devil · 4231 · diabólico · devilish<br>
 1967 · laugh · 3840 · carcajada · laughing<br>
 1968 · vampire · 2276 · vampiro · vampire<br>
 1969 · paw · 1844 · pata · paw<br>
@@ -7294,12 +7393,14 @@ Picture number · first guess · teaching position · answer · first English me
 1975 · bug spray · 3611 · insecticida · insecticide<br>
 1976 · thunderstorm · 1460 · temporal · temporary<br>
 1977 · city · 1094 · urbano · urban<br>
+1978 · shoe sole · 4042 · suela · sole<br>
 1979 · nightmare · 2985 · pesadilla · nightmare<br>
 1981 · prism · 3262 · prisma · prism<br>
 1982 · storytime · 2097 · narrar · to narrate<br>
 1983 · printer ink · 3556 · cartucho · cartridge<br>
 1984 · stressed · 2053 · estrés · stress<br>
 1985 · almonds · 3874 · almendra · almond<br>
+1986 · flowerpot · 4186 · maceta · pot<br>
 1987 · tennis · 1950 · tenis · tennis<br>
 1989 · love animals · 2482 · mascota · pet<br>
 1990 · take photo · 3706 · fotografiar · to photograph<br>
@@ -7315,6 +7416,7 @@ Picture number · first guess · teaching position · answer · first English me
 2002 · keepsakes · 1003 · recuerdo · memory<br>
 2004 · science · 1011 · ciencia · science<br>
 2005 · skeleton · 3549 · esqueleto · skeleton<br>
+2006 · punch · 4184 · puñetazo · punch<br>
 2009 · baptize · 3379 · bautizar · to baptize<br>
 2010 · police car · 3193 · patrulla · police car<br>
 2011 · corn harvest · 2111 · campesino · farmer<br>
@@ -7358,6 +7460,7 @@ Picture number · first guess · teaching position · answer · first English me
 2055 · rappel · 3636 · escalada · climbing<br>
 2056 · statue · 1537 · monumento · monument<br>
 2057 · miner · 1457 · minero · miner<br>
+2058 · bark · 4017 · ladrar · to bark<br>
 2059 · laws · 3234 · la ley · the law<br>
 2060 · zoo · 3504 · zoológico · zoo<br>
 2061 · serving of cake · 3671 · ración · portion<br>
@@ -7372,6 +7475,7 @@ Picture number · first guess · teaching position · answer · first English me
 2071 · throat · 3996 · paladar · palate<br>
 2072 · bronze · 2127 · bronce · bronze<br>
 2073 · referee · 2957 · árbitro · referee<br>
+2075 · feed elephant · 4133 · cuidador · caregiver<br>
 2076 · water depth · 2916 · marea · tide<br>
 2077 · steal · 1648 · robo · theft<br>
 2078 · camping · 3159 · acampar · to camp<br>
@@ -7379,12 +7483,15 @@ Picture number · first guess · teaching position · answer · first English me
 2081 · fill bucket · 1615 · llenar · to fill<br>
 2082 · rich · 2130 · millonario · millionaire<br>
 2083 · carry boulder · 2677 · soportar · to endure<br>
+2084 · sloth · 4043 · perezoso · sloth<br>
 2085 · stick · 3400 · vara · rod<br>
 2086 · personal trainer · 1944 · entrenar · to train<br>
 2087 · exam · 2041 · examinar · to examine<br>
 2088 · prison · 1295 · prisión · prison<br>
 2089 · audience · 2154 · aplaudir · to applaud<br>
 2090 · reporter · 2278 · reportero · reporter<br>
+2091 · alone · 4086 · a solas · alone<br>
+2092 · tombstone · 4050 · lápida · gravestone<br>
 2093 · road · 1189 · carretera · highway<br>
 2094 · drawing · 1666 · dibujo · drawing<br>
 2095 · slice of cake · 1814 · pedazo · piece<br>
@@ -7394,10 +7501,12 @@ Picture number · first guess · teaching position · answer · first English me
 2100 · tangled cords · 2316 · complicado · complicated<br>
 2101 · subtitles · 2433 · subtítulo · subtitle<br>
 2102 · bored · 2801 · aburrir · to bore<br>
+2103 · turn page · 4120 · página · page<br>
 2104 · light bulb · 2651 · foco · light bulb<br>
 2105 · play soccer · 1430 · jugador · player<br>
 2106 · climb rock · 2680 · ascenso · promotion<br>
 2107 · grocery shopping · 1876 · súper · supermarket<br>
+2108 · butcher · 4057 · carnicero · butcher<br>
 2109 · gorge · 3725 · barranco · ravine<br>
 2110 · driving simulator · 3280 · simulador · simulator<br>
 2111 · film lions · 1486 · documental · documentary<br>
@@ -7415,6 +7524,7 @@ Picture number · first guess · teaching position · answer · first English me
 2127 · cavern · 2812 · caverna · cavern<br>
 2128 · spaceship · 1718 · nave · ship<br>
 2129 · bus terminal · 1942 · terminal · terminal<br>
+2130 · jack-in-the-box · 4082 · de repente · suddenly<br>
 2131 · miner · 3036 · mina · mine<br>
 2132 · village · 1314 · villa · town<br>
 2134 · checkerboard · 3248 · tablero · board<br>
@@ -7424,10 +7534,12 @@ Picture number · first guess · teaching position · answer · first English me
 2138 · pray · 1873 · oración · prayer<br>
 2139 · magic trick · 1408 · desaparecer · to disappear<br>
 2140 · globe · 1513 · continente · continent<br>
+2141 · belly button · 4008 · ombligo · belly button<br>
 2142 · fortress · 2536 · fortaleza · fortress<br>
 2143 · tree · 2959 · roble · oak<br>
 2145 · fish with legs · 2326 · peculiar · peculiar<br>
 2146 · chalkboard · 3768 · pizarrón · blackboard<br>
+2147 · stretcher · 4192 · camilla · stretcher<br>
 2148 · retire · 3162 · jubilado · retired<br>
 2149 · computer · 2104 · computadora · computer<br>
 2150 · wake up · 1063 · nos levantamos · we get up<br>
@@ -7477,9 +7589,11 @@ Picture number · first guess · teaching position · answer · first English me
 2201 · measure height · 3261 · medición · measurement<br>
 2202 · redheads · 1092 · generación · generation<br>
 2203 · pipe · 1788 · tubo · tube<br>
+2204 · tighten · 4249 · aflojar · to loosen<br>
 2205 · world unity · 1670 · humanidad · humanity<br>
 2206 · notice butterfly · 2632 · vistazo · glance<br>
 2207 · billboard · 1723 · publicidad · advertising<br>
+2208 · washing machine · 4224 · lavadora · washing machine<br>
 2209 · metric ton · 2469 · tonelada · ton<br>
 2210 · lid · 2557 · tapa · lid<br>
 2211 · shell collection · 1417 · colección · collection<br>
@@ -7490,6 +7604,7 @@ Picture number · first guess · teaching position · answer · first English me
 2219 · study at night · 1232 · tarea · task<br>
 2222 · empty gift · 3240 · la decepción · the disappointment<br>
 2223 · video game · 2605 · videojuego · video game<br>
+2224 · entry hall · 4027 · vestíbulo · lobby<br>
 2225 · jungle adventure · 1456 · aventura · adventure<br>
 2226 · projector · 2004 · proyectar · to project<br>
 2227 · sausages · 3881 · salchicha · sausage<br>
@@ -7502,11 +7617,14 @@ Picture number · first guess · teaching position · answer · first English me
 2234 · slice of pie · 2604 · tercio · third<br>
 2236 · muffin · 3106 · panqué · muffin<br>
 2237 · corn cob · 3875 · elote · corn on the cob<br>
+2238 · fig · 4248 · higo · fig<br>
 2239 · shh · 1883 · callar · to be quiet<br>
 2241 · traffic jam · 1416 · tráfico · traffic<br>
 2242 · waiting for train · 2780 · retraso · delay<br>
+2243 · pantry · 4189 · despensa · pantry<br>
 2244 · paint stroke · 3771 · trazo · stroke<br>
 2246 · fan · 3795 · abanico · fan<br>
+2247 · goblet · 4164 · cáliz · chalice<br>
 2248 · solar panel · 1292 · solar · solar<br>
 2249 · buildings · 1368 · vivienda · housing<br>
 2250 · phone · 2600 · telefónico · telephone<br>
@@ -7518,14 +7636,17 @@ Picture number · first guess · teaching position · answer · first English me
 2256 · buffalo · 3252 · búfalo · buffalo<br>
 2257 · weather · 1708 · clima · climate<br>
 2258 · Christian · 1121 · cristiano · Christian<br>
+2260 · orchid · 4239 · orquídea · orchid<br>
 2261 · haystack · 1970 · paja · straw<br>
 2262 · prisoner · 1365 · cárcel · jail<br>
 2263 · zipper · 1725 · cierre · closing<br>
 2264 · blue ball · 2585 · esfera · sphere<br>
+2267 · tower · 4032 · torreón · large tower<br>
 2268 · push wheelchair · 2828 · enfermero · nurse<br>
 2269 · bakery at night · 2792 · madrugada · early morning<br>
 2270 · taco stand · 2842 · taquería · taco shop<br>
 2271 · medal · 1469 · medalla · medal<br>
+2272 · land bridge · 4077 · istmo · isthmus<br>
 2273 · objects · 1016 · objeto · object<br>
 2275 · sling · 1438 · honda · sling<br>
 2276 · marionette · 3896 · marioneta · puppet<br>
@@ -7535,6 +7656,7 @@ Picture number · first guess · teaching position · answer · first English me
 2281 · repair clock · 2093 · reparar · to repair<br>
 2282 · experiment · 2077 · experimento · experiment<br>
 2283 · obstacle · 1955 · obstáculo · obstacle<br>
+2284 · footprints · 4242 · ensuciar · to dirty<br>
 2286 · thick · 3334 · gruesa · thick<br>
 2287 · robot and laptop · 1947 · programar · to program<br>
 2288 · hammer nail · 1654 · golpear · to hit<br>
@@ -7544,6 +7666,7 @@ Picture number · first guess · teaching position · answer · first English me
 2292 · choose · 1696 · escoger · to choose<br>
 2293 · send mail · 2576 · domicilio · address<br>
 2294 · fast · 3494 · veloz · quick<br>
+2296 · millet · 4137 · mijo · millet<br>
 2297 · launch · 2035 · lanzamiento · launch<br>
 2298 · neighbors · 3384 · vecindario · neighborhood<br>
 2300 · cross street · 1392 · cruzar · to cross<br>
@@ -7552,9 +7675,11 @@ Picture number · first guess · teaching position · answer · first English me
 2303 · tuna · 2525 · atún · tuna<br>
 2304 · pay · 1381 · cobrar · to charge<br>
 2306 · howl · 3126 · coyote · coyote<br>
+2308 · sad · 4109 · la aflicción · the affliction<br>
 2309 · man · 2544 · varón · male<br>
 2310 · old-fashioned wig · 2040 · marqués · marquis<br>
 2311 · lioness · 2868 · hembra · female<br>
+2312 · hundredth birthday · 4117 · siglo · century<br>
 2313 · museum · 3434 · museo · museum<br>
 2314 · surprise toy · 1640 · sorpresa · surprise<br>
 2315 · ten calendars · 1071 · década · decade<br>
@@ -7569,6 +7694,7 @@ Picture number · first guess · teaching position · answer · first English me
 2324 · seal · 3929 · foca · seal<br>
 2325 · rich · 1795 · riqueza · wealth<br>
 2327 · goblin · 3638 · duende · elf<br>
+2328 · nursery · 4015 · vivero · nursery (plants)<br>
 2329 · cathedral plaza · 3880 · zócalo · main square<br>
 2330 · dinosaur costume · 3560 · disfraz · costume<br>
 2331 · push · 2553 · empujar · to push<br>
@@ -7591,10 +7717,12 @@ Picture number · first guess · teaching position · answer · first English me
 2349 · mountain range · 3383 · cordillera · mountain range<br>
 2351 · burden · 1806 · esclavo · slave<br>
 2353 · wash dog · 2806 · bañar · to bathe<br>
+2355 · mask · 4223 · cubrebocas · face mask<br>
 2356 · ribbons · 2386 · tira · strip<br>
 2357 · twins · 2742 · gemelo · twin<br>
 2358 · lots of money · 1981 · muchísimo · very much<br>
 2359 · army · 1185 · ejército · army<br>
+2360 · honey · 4010 · cucharada · tablespoon<br>
 2361 · goalie · 2847 · portero · goalkeeper<br>
 2362 · imagine · 2198 · aprendizaje · learning<br>
 2364 · railroad tracks · 1136 · vía · way<br>
@@ -7614,6 +7742,7 @@ Picture number · first guess · teaching position · answer · first English me
 2380 · rubber band · 3786 · estirar · to stretch<br>
 2381 · mourning · 2547 · duelo · grief<br>
 2382 · blow candles · 3397 · soplar · to blow<br>
+2383 · arrest · 4218 · apresar · to arrest<br>
 2385 · axle · 1968 · eje · axis<br>
 2386 · retire · 3222 · jubilación · retirement<br>
 2387 · fancy flowers · 1259 · bello · beautiful<br>
@@ -7622,6 +7751,7 @@ Picture number · first guess · teaching position · answer · first English me
 2390 · silhouette · 3883 · silueta · silhouette<br>
 2392 · tie shoes · 2630 · atar · to tie<br>
 2393 · Earth's core · 2430 · núcleo · core<br>
+2394 · crumbs · 4025 · miga · crumb<br>
 2395 · advice · 2722 · aconsejar · to advise<br>
 2398 · cashier · 3320 · cajero · cashier<br>
 2399 · jog · 2574 · corredor · runner<br>
@@ -7634,7 +7764,10 @@ Picture number · first guess · teaching position · answer · first English me
 2407 · apartments · 2802 · inmueble · building<br>
 2408 · puppy in basket · 3408 · cachorro · puppy<br>
 2409 · well · 2390 · pozo · well<br>
+2410 · door handle · 4051 · manija · handle<br>
+2411 · hot spring · 4035 · balneario · spa<br>
 2413 · family tree · 1206 · familiar · family (adj.)<br>
+2414 · hare · 4053 · liebre · hare<br>
 2415 · slingshot · 3569 · resortera · slingshot<br>
 2416 · aqueduct · 3099 · acueducto · aqueduct<br>
 2417 · dig · 3704 · cavar · to dig<br>
@@ -7644,6 +7777,7 @@ Picture number · first guess · teaching position · answer · first English me
 2422 · guard · 1521 · guarda · guard<br>
 2423 · bullet and cannonball · 1945 · bala · bullet<br>
 2424 · stadium · 1736 · estadio · stadium<br>
+2425 · rock cradle · 4209 · mecer · to rock<br>
 2426 · sandwich · 3114 · sándwich · sandwich<br>
 2427 · secret book · 2754 · confidencial · confidential<br>
 2428 · microwave · 3984 · microondas · microwave<br>
@@ -7654,6 +7788,7 @@ Picture number · first guess · teaching position · answer · first English me
 2436 · iron clothes · 3312 · plancha · iron<br>
 2437 · game tokens · 2460 · ficha · token<br>
 2438 · waiter · 1451 · restaurante · restaurant<br>
+2439 · cheer winner · 4220 · aclamar · to acclaim<br>
 2440 · wipe window · 1770 · limpiar · to clean<br>
 2441 · furious · 1904 · rabia · rabies<br>
 2442 · knit · 3426 · tejer · to knit<br>
@@ -7669,6 +7804,7 @@ Picture number · first guess · teaching position · answer · first English me
 2452 · sparkler · 3995 · bengala · sparkler<br>
 2454 · garage · 2527 · garaje · garage<br>
 2455 · lose money · 1352 · pérdida · loss<br>
+2456 · moving truck · 4171 · mobiliario · furniture<br>
 2457 · torta · 2125 · torta · torta (sandwich on a roll)<br>
 2458 · we're here · 1305 · llegaron · they arrived<br>
 2459 · visit grandma · 1038 · visitar · to visit<br>
@@ -7680,11 +7816,13 @@ Picture number · first guess · teaching position · answer · first English me
 2465 · alphabet · 2875 · alfabeto · alphabet<br>
 2467 · exit · 1238 · salida · exit<br>
 2468 · caviar · 3401 · caviar · caviar<br>
+2469 · chew · 4152 · mascar · to chew<br>
 2470 · balance · 3698 · equilibrar · to balance<br>
 2471 · golden calf · 2227 · ídolo · idol<br>
 2472 · tunnel · 2062 · túnel · tunnel<br>
 2473 · leak · 2520 · fuga · leak<br>
 2474 · paint · 3912 · óleo · oil<br>
+2475 · archaeologist · 4159 · arqueólogo · archaeologist<br>
 2476 · grill · 3481 · parrilla · grill<br>
 2477 · lead · 1934 · liderar · to lead<br>
 2478 · stop · 1751 · paro · stop<br>
@@ -7725,6 +7863,7 @@ Picture number · first guess · teaching position · answer · first English me
 2521 · mother cat · 3242 · la ternura · the tenderness<br>
 2522 · physical therapy · 2427 · rehabilitación · rehabilitation<br>
 2523 · beach vacation · 1370 · vacaciones · vacation<br>
+2524 · carry sleeping woman · 4148 · desmayar · to faint<br>
 2527 · water · 3110 · cristalino · crystalline<br>
 2528 · column · 1783 · pilar · pillar<br>
 2529 · guess gift · 2927 · adivinar · to guess<br>
@@ -7746,6 +7885,7 @@ Picture number · first guess · teaching position · answer · first English me
 2546 · Moses · 2399 · moisés · moses<br>
 2547 · rabbi · 2909 · rabino · rabbi<br>
 2548 · desk · 2513 · despacho · office<br>
+2549 · horchata · 4028 · horchata · rice drink<br>
 2550 · one hundred · 1198 · ciento · hundred<br>
 2551 · rent house · 1744 · renta · rent (money)<br>
 2552 · hide · 3690 · asomar · to peek out<br>
@@ -7754,6 +7894,7 @@ Picture number · first guess · teaching position · answer · first English me
 2555 · fire · 2721 · arder · to burn<br>
 2557 · suitcase · 1441 · la maleta · the suitcase<br>
 2558 · salmon · 2826 · salmón · salmon<br>
+2559 · snowy cabin · 4179 · chalet · house<br>
 2560 · diamond · 2470 · joya · jewel<br>
 2561 · knead dough · 3623 · arcilla · clay<br>
 2562 · conquistador · 3758 · conquistador · conqueror<br>
@@ -7761,6 +7902,7 @@ Picture number · first guess · teaching position · answer · first English me
 2564 · waves erode cliff · 2887 · erosión · erosion<br>
 2566 · translate · 1669 · traducir · to translate<br>
 2567 · chestnut · 3516 · castaño · chestnut<br>
+2568 · fishing · 4098 · el sosiego · calm<br>
 2569 · coward · 2997 · fobia · phobia<br>
 2571 · lagoon · 2526 · laguna · lagoon<br>
 2573 · guard · 2277 · guardián · guardian<br>
@@ -7780,6 +7922,8 @@ Picture number · first guess · teaching position · answer · first English me
 2589 · grave · 2540 · fallecer · to die<br>
 2590 · hill path · 3677 · ladera · slope<br>
 2591 · rugby · 2510 · rugby · rugby<br>
+2592 · copier · 4203 · fotocopia · photocopy<br>
+2594 · bell peppers · 4146 · pimiento · pepper<br>
 2597 · rooster comb · 2570 · cresta · comb (of a rooster)<br>
 2598 · beggar · 3817 · mendigo · beggar<br>
 2599 · clean shirt · 3299 · limpia · clean<br>
@@ -7794,6 +7938,7 @@ Picture number · first guess · teaching position · answer · first English me
 2609 · broken leg · 3680 · yeso · plaster<br>
 2610 · karate · 3470 · taekwondo · taekwondo<br>
 2611 · Saint Peter · 2323 · apóstol · apostle<br>
+2612 · pomegranate tree · 4062 · granado · pomegranate tree<br>
 2613 · avocado · 3820 · aguacate · avocado<br>
 2614 · dike · 3629 · dique · dam<br>
 2615 · pool table · 3345 · billar · billiards<br>
@@ -7810,6 +7955,7 @@ Picture number · first guess · teaching position · answer · first English me
 2626 · grasshopper swarm · 2206 · plaga · plague<br>
 2627 · arm wrestle · 1490 · competir · to compete<br>
 2628 · mix colors · 1888 · combinar · to combine<br>
+2629 · cherries · 4078 · cereza · cherry<br>
 2630 · put block in · 1594 · caber · to fit<br>
 2632 · tug of war · 1940 · disputa · dispute<br>
 2633 · waiting · 3090 · demora · delay<br>
@@ -7828,6 +7974,7 @@ Picture number · first guess · teaching position · answer · first English me
 2647 · container ship · 2389 · buque · ship<br>
 2648 · orange drink · 1908 · bebida · drink<br>
 2649 · no walking · 2196 · prohibición · prohibition<br>
+2650 · magnifying glass · 4241 · lupa · magnifying glass<br>
 2651 · price · 2591 · importe · amount<br>
 2653 · tape and ribbon · 1881 · cinta · ribbon<br>
 2654 · scientist · 1270 · científico · scientist<br>
@@ -7836,6 +7983,7 @@ Picture number · first guess · teaching position · answer · first English me
 2661 · hen with chicks · 2785 · criar · to raise<br>
 2662 · farmer · 3062 · agricultor · farmer<br>
 2663 · lawyer · 3212 · abogada · lawyer<br>
+2664 · garbage collector · 4031 · basurero · garbage collector<br>
 2665 · maze · 3414 · laberinto · maze<br>
 2666 · friar · 2395 · monje · monk<br>
 2667 · take ring · 1354 · guardar · to keep<br>
@@ -7856,6 +8004,7 @@ Picture number · first guess · teaching position · answer · first English me
 2687 · finish line · 1579 · meta · goal<br>
 2688 · filter · 2232 · filtrar · to filter<br>
 2689 · groceries · 1214 · compra · purchase<br>
+2690 · tennis · 4236 · tenista · tennis player<br>
 2691 · scrap metal · 3953 · chatarra · scrap<br>
 2692 · alien · 3849 · extraterrestre · alien<br>
 2693 · sad mask · 1918 · tragedia · tragedy<br>
@@ -7891,6 +8040,7 @@ Picture number · first guess · teaching position · answer · first English me
 2726 · go home · 1299 · volvió · returned<br>
 2727 · give flower · 2535 · gratitud · gratitude<br>
 2728 · construction worker · 1798 · obrero · worker<br>
+2729 · moat · 4205 · foso · moat<br>
 2730 · microphone · 2365 · micrófono · microphone<br>
 2731 · cut out · 3330 · recortar · to cut out<br>
 2732 · us · 2656 · nosotros · us<br>
@@ -7914,6 +8064,7 @@ Picture number · first guess · teaching position · answer · first English me
 2751 · electricity · 1154 · eléctrico · electric<br>
 2752 · hawk hunting · 3018 · cazar · to hunt<br>
 2753 · prophet · 3008 · profeta · prophet<br>
+2754 · prune roses · 4234 · podar · to prune<br>
 2755 · salad · 2304 · ensalada · salad<br>
 2756 · steep hill · 1396 · dificultad · difficulty<br>
 2757 · older lady · 1250 · señora · lady<br>
@@ -7935,6 +8086,7 @@ Picture number · first guess · teaching position · answer · first English me
 2776 · appointment · 1264 · cita · appointment<br>
 2777 · raise flag · 3545 · izar · to hoist<br>
 2778 · transportation · 2143 · transportar · to transport<br>
+2779 · cake · 4187 · bizcocho · sponge cake<br>
 2780 · earring · 3687 · arete · earring<br>
 2781 · bury bone · 2534 · enterrar · to bury<br>
 2782 · yarn · 2566 · lana · wool<br>
@@ -7950,6 +8102,7 @@ Picture number · first guess · teaching position · answer · first English me
 2795 · talk · 1565 · habló · spoke<br>
 2796 · traffic · 2788 · adelantar · to overtake<br>
 2797 · illustrator · 1988 · ilustrar · to illustrate<br>
+2799 · hose · 4163 · manguera · hose<br>
 2800 · eyebrow · 3150 · ceja · eyebrow<br>
 2801 · constellation · 3295 · constelación · constellation<br>
 2803 · landslide · 3923 · derrumbe · collapse<br>
@@ -7957,6 +8110,7 @@ Picture number · first guess · teaching position · answer · first English me
 2805 · alien · 3143 · marciano · martian<br>
 2807 · paper clip · 2368 · clip · clip<br>
 2808 · stage king · 1090 · actor · actor<br>
+2810 · wheat · 4156 · cebada · barley<br>
 2812 · family tree · 2583 · pariente · relative<br>
 2813 · miss grandma · 1412 · extrañar · to miss (someone)<br>
 2814 · around the world · 2494 · rotación · rotation<br>
@@ -7969,6 +8123,7 @@ Picture number · first guess · teaching position · answer · first English me
 2822 · attic · 2992 · ático · attic<br>
 2823 · school uniform · 1520 · uniforme · uniform<br>
 2824 · robber with shield · 2344 · villano · villain<br>
+2825 · prisoner · 4173 · recluso · prisoner<br>
 2826 · line · 1738 · fila · row<br>
 2827 · subway · 3167 · subterráneo · underground<br>
 2828 · screw · 3718 · tornillo · screw<br>
@@ -7993,6 +8148,7 @@ Picture number · first guess · teaching position · answer · first English me
 2850 · lie · 2888 · mentiroso · liar<br>
 2851 · lamp off · 3594 · apagado · off<br>
 2852 · scold · 2026 · castigo · punishment<br>
+2853 · chaos · 4013 · alboroto · uproar<br>
 2854 · hair salon · 3999 · peluquería · hair salon<br>
 2855 · watchtower · 2519 · vigilar · to watch over<br>
 2856 · ignore · 1318 · ignorar · to ignore<br>
@@ -8014,14 +8170,17 @@ Picture number · first guess · teaching position · answer · first English me
 2875 · paint gold · 2633 · dorado · golden<br>
 2876 · car crash · 2622 · choque · crash<br>
 2877 · river islands · 2317 · delta · delta<br>
+2878 · blind · 4131 · ceguera · blindness<br>
 2880 · hang picture · 1750 · colgar · to hang<br>
 2882 · Mona Lisa · 2479 · retrato · portrait<br>
 2884 · big and small · 2473 · inmenso · immense<br>
 2885 · candies · 3325 · caramelo · candy<br>
+2886 · pendant · 4202 · colgante · pendant<br>
 2887 · check · 3016 · cheque · check<br>
 2890 · power tower · 1622 · electricidad · electricity<br>
 2891 · clear box · 2211 · transparente · transparent<br>
 2892 · lizard · 3946 · lagarto · lizard<br>
+2893 · scar · 4138 · cicatriz · scar<br>
 2894 · Mexican man · 3371 · poncho · poncho<br>
 2895 · press button · 3542 · pulsar · to press<br>
 2896 · sing · 1877 · canto · singing<br>
@@ -8029,6 +8188,7 @@ Picture number · first guess · teaching position · answer · first English me
 2898 · altar · 2116 · altar · altar<br>
 2899 · decorate hat · 3404 · adornar · to decorate<br>
 2900 · bundle · 3604 · bulto · lump<br>
+2901 · tear down house · 4154 · demoler · to demolish<br>
 2902 · detective · 2354 · detective · detective<br>
 2903 · barbed wire · 3533 · alambre · wire<br>
 2904 · fish net · 1306 · red · net<br>
@@ -8044,6 +8204,7 @@ Picture number · first guess · teaching position · answer · first English me
 2915 · spiral · 2512 · espiral · spiral<br>
 2916 · horse stable · 2192 · rancho · ranch<br>
 2917 · fan · 3720 · ventilador · fan<br>
+2918 · polish · 4143 · pulir · to polish<br>
 2919 · fishbowl · 3766 · acuario · aquarium<br>
 2920 · fix chair · 2504 · arreglar · to fix<br>
 2921 · furious · 2153 · furioso · furious<br>
@@ -8051,6 +8212,7 @@ Picture number · first guess · teaching position · answer · first English me
 2925 · bury · 3507 · entierro · burial<br>
 2926 · battery · 1843 · batería · battery<br>
 2927 · couple · 1195 · pareja · couple<br>
+2928 · ice skate · 4080 · patinar · to skate<br>
 2930 · can't sleep · 3054 · insomnio · insomnia<br>
 2931 · macaw · 3151 · guacamaya · macaw<br>
 2932 · crosswalk · 3563 · peatón · pedestrian<br>
@@ -8084,6 +8246,7 @@ Picture number · first guess · teaching position · answer · first English me
 2965 · bubble · 3155 · burbuja · bubble<br>
 2966 · shipping container · 2408 · contenedor · container<br>
 2968 · hair gel · 2824 · gel · gel<br>
+2969 · chew sandwich · 4141 · bocado · bite<br>
 2970 · cut cake · 1135 · dividir · to divide<br>
 2971 · internet · 3873 · internet · internet<br>
 2972 · cinnamon · 3613 · canela · cinnamon<br>
@@ -8100,6 +8263,7 @@ Picture number · first guess · teaching position · answer · first English me
 2988 · makeup · 3098 · maquillaje · makeup<br>
 2989 · tip hats · 1242 · saludo · greeting<br>
 2990 · make a wish · 1170 · deseo · wish<br>
+2991 · push · 4019 · empujón · push<br>
 2992 · bake · 2609 · casero · homemade<br>
 2994 · black horse · 2047 · salvaje · wild<br>
 2996 · fairy tale · 1096 · novela · novel<br>
@@ -8111,12 +8275,17 @@ Picture number · first guess · teaching position · answer · first English me
 3005 · tired hiker · 1387 · cansar · to tire<br>
 3007 · hole · 2608 · agujero · hole<br>
 3008 · lost · 2233 · confuso · confusing<br>
+3009 · messy room · 4126 · desordenar · to mess up<br>
+3010 · barefoot · 4147 · descalzo · barefoot<br>
 3011 · bloom · 2859 · florecer · to bloom<br>
 3012 · pond · 3791 · estanque · pond<br>
 3013 · knight and dragon · 3253 · atrevido · daring<br>
 3014 · roller coaster · 1694 · divertido · fun<br>
 3016 · deliver · 1598 · entrega · delivery<br>
 3017 · floor tiles · 1832 · esquina · corner<br>
+3018 · town crier · 4094 · pregonar · to proclaim<br>
+3021 · snack platter · 4169 · botana · snack<br>
 3023 · melon · 2793 · melón · melon<br>
+3024 · bull's-eye · 4005 · dardo · dart<br>
 3025 · hummingbird · 3515 · colibrí · hummingbird<br>
 </details>
