@@ -106,7 +106,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Signature — I considered a bucket chain, the runaway sacks and the mirror market. The mirror can turn the whole village around.
 - Curve — Fill the bucket, put out the fire, balance the bakery loads and cross the reversed market.
 - Big moment — Fly through a reflected village. Hear five words to break out through the arch, starting with the least familiar of the five.
-- Surprise — Two windmills turn in opposite directions and the second village melts away.
+- Surprise — The market doubles in a glassy street. The two sides part to reveal the arch.
 - Replay — Find the high shard on the scale, then try the ladder above the mirrored shop.
 - Before — The rooftops and shop fronts look good. A long separate challenge after *fuego* repeats instructions. Speech covered two breaks, with 29 timing failures in 332 seconds.
 
@@ -114,6 +114,10 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Actions vanished just as signs arrived | Side roads, seen on 3 | Let the hero finish the reach or wave as he approaches the pair. Clear old gestures on entry | paths, road-monkey |
+| A blank pause before the last five | Recall flights | A word was too recent to repeat. Steer through independent coin trails during the pause | road-film |
+| No film after a room change | Side roads | Wait for the bar only when the curtain is open | road-film |
+| Early loss cut short the wild test | All | Re-enter on loss, check for stale state and play the remaining time | road-monkey, six full runs on 3 |
 | Uneven recorded durations | All | Browser events could wait behind 150 simulated frames. Yield every eight frames. Road 1 now measures 207.7 s in the audio run | road-film with FILM_LOG, road-ear |
 | A late throw instruction | 2 | Announce the throw on pickup, light the button in range | road-landing, road-ear |
 | Final mistake cut off its own correction | All | Reveal the correct sign and replay the word before spending the last heart | road-vende last |

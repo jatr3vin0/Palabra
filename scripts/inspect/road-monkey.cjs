@@ -9,13 +9,13 @@ if(require.main===module){
 }
 module.exports=async(page,k,o,errors)=>{
  const seed=Number(process.env.SEED)
- await page.evaluate(seed=>{
+ const install=({seed,elapsed})=>{
   const run=__path.run,h=__path.link.config.host
-  let r=seed,checkpoint=0,progress='',reports=0
+  let r=seed,checkpoint=elapsed,progress='',reports=0
   const report=h.report
   h.report=(...a)=>{if(a[1]!==null)reports++;return report(...a)}
   const random=()=>((r=Math.imul(r,1664525)+1013904223>>>0)/4294967296)
-  window.F=0
+  window.F=elapsed
   window.scramble=()=>{
    const d=run.debug(),input=run.input
    for(let i=0;i<30;i++){
@@ -39,19 +39,38 @@ module.exports=async(page,k,o,errors)=>{
    const pad=pads[Math.floor(random()*pads.length)]?.getBoundingClientRect()
    return {x:random()*innerWidth,y:90+random()*(innerHeight-90),pad:pad&&[pad.left+random()*pad.width,pad.top+pad.height*.5]}
   }
- },seed)
+ }
+ await page.evaluate(install,{seed,elapsed:0})
  const init=page.viewportSize()
- let res
- for(let i=0;i<120;i++){
+ let res,restarts=0,elapsed=0
+ // A loss shouldn't shorten a two-minute stress run. Re-enter through
+ // the app and check that the new pilgrim starts with a clean slate.
+ for(let i=0;i<240;i++){
   if(i===7||i===21)await page.setViewportSize(i===7?{width:init.height,height:init.width}:init)
   if(i===13)await page.evaluate(()=>{__path.run.pause();frames_(30);__path.run.resume()})
   res=await page.evaluate(()=>scramble())
-  if(res.frames)break
+  if(res.frames){
+   if(res.frames>=3600||res.stalled)break
+   if(res.frames<=elapsed)throw Error('retry without progress')
+   elapsed=res.frames
+   await page.mouse.up()
+   await page.evaluate(()=>{window.previousRun=__path.run;__quest.closeAll()})
+   await page.waitForFunction(()=>!document.querySelector('[data-path]'),null,{polling:25,timeout:3000})
+   await page.evaluate(k=>__quest.path(k),k)
+   await page.waitForFunction(()=>window.__path?.run&&__path.run!==previousRun,null,{polling:25,timeout:10000})
+   await page.evaluate(()=>{
+    const run=__path.run,s=run.state(),d=run.debug()
+    if(s.task||s.portal||s.lives<=0||d.s.done||d.gesture().grip)throw Error('stale run on retry')
+    __path.link.config.host.speak=(es,how,done)=>done?.()
+   })
+   await page.evaluate(install,{seed:seed+(++restarts)*317,elapsed})
+   continue
+  }
   await page.mouse.up()
   if(res.pad){await page.mouse.move(...res.pad);await page.mouse.down()}
   await page.touchscreen.tap(res.x,res.y)
  }
- const ok=!!res.frames&&!res.stalled&&!errors.length
- console.log('MONKEY',k+1,o,seed,ok?'PASS':'FAIL',JSON.stringify(res),errors.slice(0,2))
+ const ok=res.frames>=3600&&!res.stalled&&!errors.length
+ console.log('MONKEY',k+1,o,seed,ok?'PASS':'FAIL',JSON.stringify({...res,restarts}),errors.slice(0,2))
  if(!ok){await page.screenshot({path:(process.env.OUT||'.')+'/monkey-'+[k,o,seed].join('-')+'.png'});process.exitCode=1}
 }
