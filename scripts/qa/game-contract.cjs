@@ -650,14 +650,19 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         else if (!flight && (boss ? !phase && open <= 0 : live && !blind && listen > 3.2 && Math.abs(dest - y) < 18))
           input();
       } else if (id === "campanas") {
-        const { tx, t, end, cloud, bell, bx, turns, cycle, sparks, read, live, x, y } = state;
-        let dest = t >= end ? 360 + 213 * Math.sin((t - end + 0.36) * 1.4) : 360 + 232 * Math.sin(t * 1.1);
+        const { tx, t, cloud, bell, bx, turns, cycle, sparks, read, live, x, y, shift, tapped, focused } = state;
+        let dest = 360 + 232 * Math.sin(t * 1.1);
         if (cloud || bell) {
           dest = bx;
-          if (bell && live && !blind && turns % 3 !== pick() && cycle <= 0 && read > 1) input("up");
+          // Follow every bell. Also test bombing without choosing and committing each fixed face.
+          if (live && tapped < 0 && cycle <= 0 && read > 1) {
+            const station = blind ? floor : (pick() + shift) % 3;
+            if (station !== undefined && (!focused || turns % 3 !== station)) input("up");
+            else if (read > 4) input("down");
+          }
         } else if (sparks.some((b) => Math.hypot(b.x - x, b.y - y) < 90)) dest = x + (x > 360 ? -135 : 135);
         if (Math.abs(tx - dest) > 15) input(dest > tx ? "right" : "left");
-        if (frames % 137 === 0) input("down");
+        if (frames % 137 === 0 && (!live || (blind && floor === undefined))) input("down");
       } else if (id === "rayo") {
         const { x, y, t, tx, k, live, age, beam, boss, arrival, lenses, charges, bolts } = state;
         const lock = live && age > 1.35 && !blind;
@@ -1153,7 +1158,7 @@ if (require.main === module)
           if (process.env.LEVELS === "1-10" || [1, 5, 10].includes(level)) {
             for (const pack of ["long", "short", "text"]) cases.push({ id, level, test: "B", pack });
             // Keep the existing blind probes and camp each thermal or winch floor.
-            if (id === "justa" || id === "invasores" || id === "neon")
+            if (id === "justa" || id === "invasores" || id === "neon" || id === "campanas")
               for (const floor of [0, 1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });

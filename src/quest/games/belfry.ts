@@ -34,9 +34,24 @@ type Spark = Pt & { vx: number; vy: number };
 type Mob = Pt & { ground: boolean; life: number; v: number; f: number };
 export function chime(c: GameCtx, radio = false) {
   c.manualEnd = true;
-  const l = (c as GameCtx & { level?: number }).level ?? 1,
-    end = 29 + Math.floor(l / 3) * 2,
-    full = 43 + 3 * l;
+  const l = clamp(c.level, 1, 10);
+  const [land, landmark, flyer, turret] = [
+    ["meadow", "r-windmill", "owlred1", "horned1"],
+    ["lagoon", "r-sailwhite", "parrot", "crab"],
+    ["jungle", "r-palm", "wasp1", "horned2"],
+    ["desert", "cactus", "wasp1", "cannon"],
+    ["peaks", "snowpine", "bat", "dragonblue"],
+    ["sunset", "r-sailviolet", "r-crow", "cannon"],
+    ["cave", "crystal", "bat", "horned3"],
+    ["castle", "bastion", "r-crow", "dragonred"],
+    ["night", "r-nighttree", "wasp1", "dragonviolet"],
+    ["r38", "r-moongate", "owlred1", "dragonviolet"],
+  ][l - 1];
+  const full = 2 + Math.floor(l / 2);
+  let end = Infinity, shift = 0, last = -1, same = 0, focused = false;
+  let recoil = 0, freeze = 0, finishHit = false, volley = 0;
+  const bossY = 480;
+  const face = (i: number) => call!.options[(i + 3 - shift) % 3];
   const sky = Math.min(4, Math.floor((l - 1) / 2));
   const horizon = ["#23678a", "#9c566b", "#354e8b", "#713791", "#1d234f"][sky];
   const glow = ["#fff88e", "#ffe696", "#84fcff", "#f6adff", "#94ffd4"][sky];
@@ -138,7 +153,9 @@ export function chime(c: GameCtx, radio = false) {
     owl = full,
     fan = 0,
     score = 0;
-  const ox = () => 360 + 213 * Math.sin((t - end) * 1.4);
+  // The owl keeps the opposite half of the sky while a bell is in play.
+  let owlX = 360;
+  const ox = () => owlX;
   function steer(p: Pt) {
     tx = clamp(p.x, 46, 674);
     ty = clamp(p.y, 424, 802);
@@ -157,7 +174,7 @@ export function chime(c: GameCtx, radio = false) {
     read = 0,
     reflected = 0;
   const remove = controls(c, "campanas", ["↻", "◎"]);
-  const match = () => call && call.target === call.options[turns % 3];
+  const match = () => call && call.target === face(turns % 3);
   function flip(second = false) {
     if (!bell || cycle > 0 || Math.abs((second ? x2 : x) - bx) > 92 || by > (second ? y2 : y) + 35) return;
     vy = -213;
@@ -201,7 +218,7 @@ export function chime(c: GameCtx, radio = false) {
   }
   // Bullets wear down the armor bars. Ramming an enemy costs a heart at once.
   function hurt(ram = false) {
-    if (immune > 0 || (call && (tapped >= 0 || read < 4))) return;
+    if (immune > 0 || call || c.t < 5 || finishHit) return;
     immune = 1.68;
     c.fx.burst(x, y, "#ff745d", 10);
     if (shield && !ram) {
@@ -226,17 +243,46 @@ export function chime(c: GameCtx, radio = false) {
     read = 0;
     tapped = -1;
     stars.length = 0;
-    if (radio && c.progress < c.goal) call = c.round(3);
+    focused = false;
+    if (radio && c.progress < c.goal) {
+      call = c.round(3);
+      // Move the whole rack after two successful catches at one station.
+      shift = same >= 2 && call.options.indexOf(call.target) === last ? (count % 2) + 1 : 0;
+    }
   }
   function update(dt: number) {
     if (c.over) return;
+    if (freeze > 0) { freeze -= dt; return; }
     dt *= c.speed;
+    recoil = Math.max(0, recoil - dt);
     if (finale > 0) {
       finale -= dt;
+      if (finale <= 1.6 && finale + dt > 1.6) {
+        cue("harp", 360);
+        c.fx.burst(360, 505, "#fff7b0", 32);
+      }
       if (finale <= 0) c.finish(c.progress >= c.goal);
       return;
     }
     t += dt;
+    if (end === Infinity && c.progress >= c.goal - full && t >= next - 1.45) {
+      end = t;
+      fan = 1.3;
+      cue("swoop", 360);
+    }
+    if (t >= end && !finishHit) {
+      const swing = Math.sin((t - end) * 1.4);
+      const goalX = owlet ? (bx < 360 ? 486 : 234) + 66 * swing : 360 + 213 * swing;
+      owlX += clamp(goalX - owlX, -dt * 345, dt * 345);
+    }
+    if (finishHit && echo < 0.86) {
+      finishHit = false;
+      finale = 2.35;
+      sparks.length = mobs.length = stars.length = 0;
+      cue("gong", ox(), 0.68);
+      c.fx.burst(ox(), bossY, glow, 48);
+      return;
+    }
     release -= dt;
     broken -= dt;
     music(dt);
@@ -269,11 +315,11 @@ export function chime(c: GameCtx, radio = false) {
     read += dt;
     if (chainTTL < 0) chain = 0;
 
-    if (t >= end && !cloud && !bell && stun <= 0 && t >= next) {
+    if (t >= end && !cloud && !bell && stun <= 0 && t >= next && !finishHit) {
       owlet = true;
       bell = true;
-      by = 345;
-      bx = ox() + (count % 2 ? 82 : -82);
+      by = 470;
+      bx = ox() > 360 ? 143 : 577;
       vy = 98;
       turns = 0;
       pass = 0;
@@ -286,7 +332,7 @@ export function chime(c: GameCtx, radio = false) {
     blast -= dt;
     cycle -= dt;
     const u = +c.held("right") - +c.held("left");
-    if (u) steer({ x: x + u * 560 * dt, y });
+    if (u && tapped < 0) steer({ x: x + u * 560 * dt, y });
     const r = Math.min(1, (dt * 866) / Math.max(1, Math.hypot(tx - x, ty - y)));
     x += (tx - x) * r;
     y += (ty - y) * r;
@@ -317,17 +363,22 @@ export function chime(c: GameCtx, radio = false) {
         by = 260;
         vy = 42;
       }
-      if (call && by > 753) by = 753;
+      if (call && tapped < 0) by = clamp(by, 450, 558);
       const second = duo && tapped < 0 && Math.hypot(x2 - bx, y2 - by) < 61;
       if (
-        (!call || tapped >= 0 || read >= 4) &&
+        (!call || tapped >= 0) &&
         (tapped < 0 || turns % 3 === tapped) &&
         (second || Math.hypot(x - bx, y - by) < (arms > 0 && match() ? 123 : 61)) &&
         vy > 0
       ) {
         if (call) {
           const ok = !!match();
-          c.answer(ok, bx, by);
+          freeze = 0.055;
+          if (ok) {
+            same = last === turns % 3 ? same + 1 : 1;
+            last = turns % 3;
+          }
+          c.answer(ok, bx, by, call.target);
           c.setPrompt({ say: "", sub: ok ? "♫" : "↶" });
           call = undefined;
           tapped = -1;
@@ -339,7 +390,7 @@ export function chime(c: GameCtx, radio = false) {
           }
           if (!ok) {
             broken = 0.85;
-            immune = 1.5;
+            immune = 2.15;
             c.fx.burst(x, y, "#ff7542", 27);
             wings = 0;
             shield = 0;
@@ -357,7 +408,14 @@ export function chime(c: GameCtx, radio = false) {
           immune = 3;
         }
         if (owlet) {
-          stun = !radio || c.progress >= c.goal ? 5.3 : 0;
+          // One shell per bell. Gunfire can clear the sky but never ends the duel.
+          if (radio) {
+            owl = c.goal - c.progress;
+            recoil = 0.64;
+            finishHit = owl === 0;
+            cue("glass", ox(), 0.48);
+            c.fx.burst(ox(), bossY, glow, 16);
+          } else stun = 5.3;
           owlet = false;
           wings = 2;
           immune = 2.5;
@@ -367,7 +425,7 @@ export function chime(c: GameCtx, radio = false) {
           arms = 7;
         }
         if (turns >= 2) {
-          score += turns * 110;
+          score += Math.min(turns, 3) * 110;
           immune = 1.55;
         }
         armor = Math.min(3, armor + 1);
@@ -376,7 +434,7 @@ export function chime(c: GameCtx, radio = false) {
         else shield = Math.min(3, shield + 1);
         bell = false;
         // Let the streak animation clear the upper row before calling the next bell.
-        next = t + 2.25;
+        next = t + 2.65;
         c.fx.burst(x, y, "#fff68c", 14);
       }
     }
@@ -389,16 +447,24 @@ export function chime(c: GameCtx, radio = false) {
     }
     if (t >= wave * 3 + 0.5 && t < end - 2) {
       const a = 101 + ((wave * 5 + l) % 6) * 105;
-      mobs.push({ x: a, y: 165, ground: true, life: 1, v: 0, f: 1.3 });
-      for (let i = 0; i < 3; i++)
+      const pattern = l === 9 ? [2, 4, 5, 6, 7, 8][wave % 6] : l;
+      if (l > 1) mobs.push({ x: a, y: 165, ground: true, life: 1, v: 0, f: 2.4 });
+      const size = l === 1 ? 2 : l < 5 ? 3 : l < 8 ? 4 : 5;
+      for (let i = 0; i < size; i++) {
+        const side = (wave + i) % 2 ? -1 : 1;
+        const rank = i - (size - 1) / 2;
+        // Stagger the coast patrol, split the jungle V, then cross the two.
+        const file = pattern === 2 || pattern === 4 || pattern === 6;
+        const dive = pattern === 5 || pattern === 8 || pattern === 10;
         mobs.push({
-          x: i * 195 + 151,
-          y: 120 - i * 76,
+          x: file ? 360 + (pattern === 2 ? 1 : side) * 254 : 360 + rank * (480 / (size - 1)),
+          y: 178 - (file ? i * 102 : dive ? 105 * Math.abs(rank) : 67 * Math.abs(rank)),
           ground: false,
           life: 1,
-          v: 108 * ((wave + (sky >= 3 ? i : 0)) % 2 ? -1 : 1),
-          f: 1.9 + i * 0.4,
+          v: file ? -128 * (pattern === 2 ? 1 : side) : l === 1 ? 0 : dive ? -rank * 70 : side * 82,
+          f: 2.1 + i * 0.32,
         });
+      }
       wave++;
     }
     if (gun <= 0) {
@@ -410,7 +476,9 @@ export function chime(c: GameCtx, radio = false) {
     }
     for (const m of mobs) {
       if (!m.life) continue;
-      m.y += dt * (m.ground ? 99 : 171);
+      if (m.f < 1.2 && m.f + dt >= 1.2 && m.y < 600) cue("tick", m.x, 0.32);
+      const dive = l >= 5 && !m.ground && m.y > 555;
+      m.y += dt * (m.ground ? 99 : dive ? 240 : 151);
       m.x += dt * (m.v + (sky >= 1 && !m.ground ? 114 * Math.sin(m.y * 0.025) : 0));
       if (m.x > 680 || m.x < 40) {
         m.v = m.x > 680 ? -Math.abs(m.v) : Math.abs(m.v);
@@ -421,20 +489,26 @@ export function chime(c: GameCtx, radio = false) {
         m.f = m.ground ? 1.92 : 3;
         const a = Math.atan2(y - m.y, x - m.x);
         sparks.push({ x: m.x, y: m.y, vx: Math.cos(a) * 190, vy: Math.sin(a) * 190 });
-        if (sky >= 2 && m.ground)
+        if (l >= 6 && !m.ground) {
+          const angle = l === 6 ? a - 0.56 : a + Math.sin(t * 3);
+          sparks.push({ x: m.x, y: m.y, vx: 206 * Math.cos(angle), vy: 206 * Math.sin(angle) });
+        }
+        if (l >= 4 && m.ground)
           sparks.push({ x: m.x, y: m.y, vx: 180 * Math.cos(a + 0.42), vy: 180 * Math.sin(a + 0.42) });
       }
       if (!m.ground && Math.hypot(m.x - x, m.y - y) < 46) hurt(true);
     }
     if (t >= end && stun <= 0 && (fan -= dt) <= 0) {
       cue("wind", ox());
-      fan = 1.12 - 0.024 * l;
-      const a = Math.atan2(y - 303, x - ox());
-      if (sky >= 4)
+      volley++;
+      fan = 1.94 - 0.048 * l;
+      const a = Math.atan2(y - bossY, x - ox());
+      if (l >= 9 || (l === 5 && volley % 2))
         for (let h = 0; h < 8; h++)
-          sparks.push({ x: ox(), y: 303, vx: 147 * Math.cos(h * 0.785 + t), vy: 147 * Math.sin(h * 0.785 + t) });
-      for (let i = -3; i <= 3; i++)
-        sparks.push({ x: ox(), y: 303, vx: 212 * Math.cos(a + 0.31 * i), vy: 212 * Math.sin(a + 0.31 * i) });
+          sparks.push({ x: ox(), y: bossY, vx: 147 * Math.cos(h * 0.785 + t), vy: 147 * Math.sin(h * 0.785 + t) });
+      const rays = l < 4 ? 1 : l < 7 ? 2 : 3;
+      for (let i = -rays; i <= rays; i++)
+        sparks.push({ x: ox(), y: bossY, vx: 212 * Math.cos(a + 0.31 * i), vy: 212 * Math.sin(a + 0.31 * i) });
     }
     for (const s of stars) {
       s.y -= dt * 944;
@@ -463,7 +537,7 @@ export function chime(c: GameCtx, radio = false) {
           cue("flap", m.x);
           c.fx.burst(m.x, m.y, "#ffc382", 7);
         }
-      if (t >= end && stun > 0 && Math.hypot(s.x - ox(), s.y - 303) < 81) {
+      if (!radio && t >= end && stun > 0 && Math.hypot(s.x - ox(), s.y - bossY) < 81) {
         s.y = -99;
         cue("hand", ox(), 0.36);
         c.fx.burst(ox(), 303, "white", 3);
@@ -491,10 +565,11 @@ export function chime(c: GameCtx, radio = false) {
   function solve() {
     let dest = 360 + 232 * Math.sin(t * 1.1),
       h = 706;
+    if (call && read >= 4 && tapped < 0) selectFace(call.target);
     if (t >= end && !bell && !cloud) dest = 360 + 213 * Math.sin((t - end + 0.36) * 1.4);
     else if (cloud || bell) {
       dest = bx;
-      if (bell && call && !match() && read > 1) flip();
+
       h = 545;
     } else {
       const m = mobs.find((m) => m.ground && m.y > 272 && m.y < 620);
@@ -513,11 +588,41 @@ export function chime(c: GameCtx, radio = false) {
     steer({ x: dest, y: h });
   }
   function selectFace(word: Round["target"]) {
-    tapped = call?.options.indexOf(word) ?? -1;
+    if (!call || tapped >= 0) return;
+    tapped = (call.options.indexOf(word) + shift) % 3;
+    focused = true;
     queued = false;
   }
   navigate(c, selectFace, selectFace);
+  function catchBell() {
+    if (call && focused) selectFace(face(turns % 3));
+    else ground();
+  }
   function juggle() {
+    if (call) {
+      if (tapped >= 0) return;
+      if (focused) turns++;
+      focused = true;
+      cycle = 0.25;
+      if (cloud) { cloud = false; bell = true; badX = 0; }
+      vy = -175;
+      by = Math.max(470, by);
+      cue("cowbell", bx);
+      c.fx.burst(bx, by, "#fffabd", 7);
+      return;
+    }
+    if (radio && !bell) {
+      // A spin between calls sweeps sparks into the note meter.
+      if (cycle > 0) { cue("tick", x, 0.3); return; }
+      cycle = 0.55;
+      cue("swish", x);
+      for (const b of sparks) if (Math.hypot(x - b.x, y - b.y) < 146) {
+        notes.push({ x: b.x, y: b.y, life: 2 });
+        b.y = 1200;
+        reflected++;
+      }
+      return;
+    }
     tapped = -1;
     if (!bell || cycle > 0 || Math.abs((duo && owner ? x2 : x) - bx) > 92) {
       queued = true;
@@ -533,7 +638,7 @@ export function chime(c: GameCtx, radio = false) {
     skyColor.addColorStop(1, "#163746");
     g.fillStyle = skyColor;
     g.fillRect(0, 0, 720, 1000);
-    const painted = scene(g, ["meadow", "sunset", "peaks", "castle", "night"][sky], 0, { rise: Math.min(1, t / Math.max(20, end)) });
+    const painted = scene(g, land, 0, { rise: Math.min(1, t / Math.max(20, end)) });
     if (painted) for (let i = 0; i < more(7); i++) {
       const h = ((t * (52 + (i % 3) * 40) + i * 317) % 1240) - 110, u = i > 6 ? across(i * 317) : i % 2 ? 60 + Math.sin(i) * 90 : 660 + Math.sin(i) * 90;
       art(g, "cloudy", u, h, 190 + (i % 3) * 60, { wide: true, alpha: 0.55, flip: i % 2 > 0 });
@@ -548,7 +653,7 @@ export function chime(c: GameCtx, radio = false) {
     for (let i = 0; i < (stage.wide ? 14 : 6); i++) {
       const u = i < 6 ? (i % 2 ? 658 : 62) : i % 2 ? Math.min(stage.r - 50, 790 + (i % 3) * 90) : stage.l + 60 + (i % 3) * 65,
         v = ((i * 277 + t * 191) % 1600) - 204;
-      if (art(g, i % 3 ? "bastion" : "platgrass", u, v + 60, i % 3 ? 176 : 190, { wide: i % 3 === 0 })) continue;
+      if (art(g, landmark, u, v + 60, 155, { alpha: 0.72, wide: true })) continue;
       slab(g, u - 41, v, 82, 171, "#17273e", 8);
       for (let k = 0; k < 3; k++) slab(g, u - 29 + k * 22, v + 18, 12, 47, glow, 5);
       g.fillStyle = sky % 2 ? "#bd6272" : "#537a9e";
@@ -559,10 +664,27 @@ export function chime(c: GameCtx, radio = false) {
       g.fill();
       oval(g, u, v - 87, 7, 7, glow);
     }
-    if (echo > 0 || finale > 0)
+    if (finale > 0) {
+      const p = 1 - finale / 2.35;
+      const lift = Math.min(1, p * 1.6);
+      art(g, Math.sin(finale * 14) > 0 ? "owlred1" : "owlred2", ox() + (ox() > 360 ? 1 : -1) * 940 * lift * lift, bossY - 178 * lift, 198 - lift * 110, { rot: 1.7 * lift });
+      for (let i = 0; i < full; i++) {
+        const angle = i * 2 * Math.PI / full + p * 4;
+        art(g, "bell", 360 + 246 * Math.cos(angle) * lift, 505 + 187 * Math.sin(angle) * lift, 93, { rot: Math.sin(angle) * 0.52 });
+      }
+      art(g, "beeplane", x + (360 - x) * lift, y + (505 - y) * lift, 110 + 94 * lift, { rot: Math.sin(p * 6.28) * 0.48 });
+      for (let j = 0; j < 3; j++) ring(g, 360, 505, (p * 860 + j * 90) % 690, glow);
+      return;
+    }
+    g.save();
+    g.beginPath();
+    const ceiling = call ? 384 : 213;
+    g.rect(stage.l, ceiling, stage.r - stage.l, stage.b - ceiling);
+    g.clip();
+    if (echo > 0)
       for (let k = 0; k < 5; k++) {
-        const r = finale > 0 ? (1.06 - finale) * 821 : (1.46 - echo) * 524;
-        if (r > k * 31) ring(g, finale > 0 ? ox() : ex, finale > 0 ? 303 : ey, r - k * 31, k % 2 ? glow + "81" : glow);
+        const r = (1.46 - echo) * 524;
+        if (r > k * 31) ring(g, ex, ey, r - k * 31, k % 2 ? glow + "81" : glow);
       }
     if (broken > 0)
       for (let j = 0; j < 8; j++)
@@ -578,7 +700,10 @@ export function chime(c: GameCtx, radio = false) {
     g.rect(stage.l, 211, stage.r - stage.l, stage.b - 211);
     g.clip();
     for (const m of mobs) {
-      if (art(g, m.ground ? "horned1" : Math.sin(t * 15) > 0 ? "owlred1" : "owlred2", m.x, m.y, m.ground ? 88 : 74)) continue;
+      if (m.f < 1.2 && m.y < 711) ring(g, m.x, m.y, 47 + m.f * 14, "#ffac64", 1 - m.f / 1.2);
+      const wing = Math.sin(t * 14) > 0;
+      const body = wing && flyer === "owlred1" ? "owlred2" : flyer;
+      if (art(g, m.ground ? turret : body, m.x, m.y, m.ground ? 88 : 72, { rot: m.ground ? 0 : m.v * 0.0018, flip: m.v < 0 })) continue;
       if (m.ground) {
         slab(g, m.x - 36, m.y - 34, 72, 68, "#472942", 16);
         label(g, "✹", m.x, m.y, 48, "#ff887a");
@@ -590,28 +715,22 @@ export function chime(c: GameCtx, radio = false) {
     }
     g.restore();
     if (t >= end) {
-      const a = ox();
-      if (!art(g, Math.sin(t * 7) > 0 ? "owlred1" : "owlred2", a, 305, 214)) {
-      for (const j of [-1, 1]) oval(g, a + j * 81, 305 + 19 * Math.sin(t * 7), 54, 40, "#58395d");
-      oval(g, a, 309, 87, 84, "#913d63");
-      for (const j of [-1, 1]) {
-        oval(g, a + 32 * j, 295, 30, 34, "#ffdf88");
-        oval(g, a + 32 * j, 301, 15, 21, "#2e2134");
+      const a = ox() + recoil * Math.sin(t * 39) * 17;
+      if (fan < 1.2) ring(g, a, bossY, 88 + 13 * fan, "#ffbe66", 1 - fan / 1.2);
+      art(g, Math.sin(t * 7) > 0 ? "owlred1" : "owlred2", a, bossY, 160 + recoil * 30, { rot: Math.cos(t * 5) * 0.13 });
+      for (let i = 0; i < owl; i++) {
+        const angle = i * Math.PI * 2 / full + t;
+        art(g, "crystal", a + 102 * Math.cos(angle), bossY + 75 * Math.sin(angle), 37);
       }
-      oval(g, a, 336, 13, 20, "#ff8d41");
-      }
-      slab(g, a - 75, 383, (150 * owl) / full, 10, "#ffdb75", 4);
     }
     if (cloud && badX && !art(g, "cloudy", badX, by + 6, 172, { wide: true, alpha: 0.95 })) for (let j = -1; j <= 1; j++) oval(g, badX + j * 40, by + 16 * Math.abs(j), 42, 39, "#dedbf6");
-    if (t >= end) {
-      for (const j of [-1, 1]) label(g, stun > 0 ? "✧" : "♢", ox() + j * 100, 316, 48, "#fff679");
-    }
     if (cloud && !art(g, "cloudy", bx, by + 6, 178, { wide: true })) for (let j = -1; j <= 1; j++) oval(g, bx + j * 41, by + 17 * Math.abs(j), 44, 39, "#fff7ed");
 
     if (duo && !art(g, "biplane", x2, y2, 92)) {
       oval(g, x2, y2, 39, 27, "#ff94bf");
       oval(g, x2, y2, 17, 38, "#ef528d");
     }
+    if (!call && cycle > 0) ring(g, x, y, 146, glow, cycle / 0.55);
     if (arms > 0) ring(g, x, y, 114, "#ffec91");
     for (const s of stars) line(g, s.x, s.y, s.x, s.y + 27, "#bafffd", 8);
     if (cool <= 0) ring(g, x, y - 242, 67, "#fff9");
@@ -637,6 +756,7 @@ export function chime(c: GameCtx, radio = false) {
     slab(g, x - 22, y - 16, 44, 23, "#213c57", 10);
     }
     if (shield || immune > 0) ring(g, x, y, 59, "#acfbff");
+    g.restore();
     slab(g, 10, 159, 700, 55, "#1d394a", 18);
     for (let i = 0; i < 3; i++) slab(g, 45 + 38 * i, 174, 31, 20, i < armor ? glow : "#35436a", 5);
     for (let i = 0; i < 5; i++) oval(g, 307 + 26 * i, 821, 8, 8, release > 0 || i < noteCount % 5 ? glow : "#1d2c48");
@@ -647,12 +767,13 @@ export function chime(c: GameCtx, radio = false) {
     oval(g, 647, 184, 13, 19, duo ? "#ff9ab4" : "#677787");
     label(g, duo ? "−" : "+", 683, 183, 28);
     if (call)
-      call.options.forEach((w, i) => {
+      call.options.forEach((_, i) => {
+        const w = face(i);
         const a = 155 + 205 * i,
           b = 302;
-        ring(g, a, b, 66, i === turns % 3 ? "#fff481" : "#193957", 1);
+        ring(g, a, b, 66, focused && i === turns % 3 ? "#fff481" : "#193957", 1);
         c.item(g, w, call!.mode, a, b, 108, { box: 158, hl: +(c.hintOn && w === call!.target) });
-        if (i === turns % 3) label(g, "▼", a, b + 82, 29, "#fff481");
+        if (focused && i === turns % 3) label(g, "▼", a, b + 82, 29, "#fff481");
       });
   }
   onSurge(c, () => {
@@ -668,9 +789,9 @@ export function chime(c: GameCtx, radio = false) {
     destroy: remove,
     dir(d: string) {
       if (d === "up") juggle();
-      else if (d === "down") ground();
+      else if (d === "down") catchBell();
       else {
-        tapped = -1;
+        if (tapped >= 0) return;
         steer({ x: tx + (d === "right" ? 29 : -29), y: ty });
       }
     },
@@ -685,12 +806,12 @@ export function chime(c: GameCtx, radio = false) {
         return;
       }
       if (p.y > 841) {
-        if (duo && p.x > 530) {
+        if (!radio && duo && p.x > 530) {
           flip(true);
           return;
         }
         if (p.x < 360) juggle();
-        else ground();
+        else catchBell();
       } else steer(p);
     },
     move(p: Pt) {
@@ -711,7 +832,7 @@ export function chime(c: GameCtx, radio = false) {
       live: !!call,
       t,
       y,
-      turns,
+      turns, shift, tapped, focused,
       duo,
       x2,
       bx,

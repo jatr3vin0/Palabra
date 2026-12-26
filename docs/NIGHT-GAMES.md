@@ -34,7 +34,7 @@
 | invasores | ⚠ | ⚠ | | | invasores: ten different levels, crack the escort shells and link three prism cannons |
 | neon | ✓ | ⚠ | | | neon: ten different levels, thread the live wire through moving beacons |
 | bloques | ✓ | ⚠ | | | bloques: ten different levels, weld a bridge and send the convoy across |
-| campanas | ✓ | | | | campanas: own sounds, clean field |
+| campanas | ✓ | ⚠ | | | campanas: ten different levels, break the owl crystals with reflected volleys |
 | gemas | ✓ | | | | gemas: own sounds, clean field |
 | escuadron | ✓ | | | | escuadron: own sounds, clean field |
 | comecocos | ✓ | | | | comecocos: own sounds, clean field |
@@ -59,6 +59,7 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Campanas L10, sound.ts:47–51,68–73. Cold WebKit victory recorded all 16 complete word calls and the cheer, but no named gong, harp or swoop buffer starts. Include the entrance and finale takes in shared warmup.
 - Neón L10, word pictures. The prompt toca offered a hand touching a puppy and a drum. Both have a plausible reading. Review that combination in the shared distractor selection. The game uses the supplied choices unchanged.
 - Neón L10, sound.ts:47–51,68–73. In a cold WebKit victory field, glock and power started, no named open, thunder or warp buffer start for the guardian and escape. Please include these in shared sound warmup.
 - Invasores R2, padStart.ts:192,206–207,221–224. Captured frame 104 with the demo across all three no-picture labels and again sideways across three pictures, clear at 116. NOPIC called “and you?” blank once in three samples. It was painted beneath the fade. Finish fading before starting. In sound.ts:47–51,68–73, fresh L10 reached confetti without a named power or boombig playback. Include both in the warmup.
@@ -1004,3 +1005,26 @@ I pressed rotate under el sudor and lost a heart to the globe with the middle ar
 Rotation now waits for an explicit choice. Correct charges earn suspension cables. Rows weld spans and a four streak can splice two gaps and recover a heart. The final charge launches the crossing when the deck is ready. Playing the finale caught a second bridge and dragon behind it. Rechecked the isolated crossing. A fixed middle socket won 0/60 after moving repeated sockets. Rotation regression passed three times, with three hearts retained after turning mid-question on all ten levels.
 
 180/180 contracts. WebKit taps and phone 10/10 each using the atlas correction. Six reckless losses. Clean source types, six inspections, no-picture, stretch and sound rates. Saw both sheets, 40 phone captures and real-time WebKit wins and losses in both orientations at 1/5/10. Hydraulic lift, weld anvil and train departure. 542/542 measured sources active, all 18 L10 calls finished without overlap. First start took 984 ms. Shared cold audio issue remains.
+
+### Campanas · round two
+
+Mesa had a yellow arrow under a calendar before I moved. During llegaron the owl flew behind the pointing child, then its health stayed full despite a direct hit. Seven of 100 armored runs won just following the bell. Most openings were the same red flock in pairs of identical landscapes. Considered racing the owl, playing a pitched sequence and shattering the owl's defenses with the reflected volley. Picked the last because the more fire you catch in your sound wave the more firepower you earn, and the word itself can drive off the owl.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Meadow windmills, two slow parallel sentries|yes|70|3|
+|2|Sails and a single-file coastal patrol|yes|66|3|
+|3|Jungle wasps split out of a V|yes|78|2|
+|4|Desert crossing files and split cannon shots|yes|74|3|
+|5|Snow peaks, diving bats and radial owl volleys|yes|84|2|
+|6|Sunset sails and crows with paired shots|yes|80|3|
+|7|Crystal cave with weaving bats and wider fans|yes|90|3|
+|8|Castle dive, five crows and red dragon|yes|86|3|
+|9|Night forest cycles the earlier formations under radial fire|yes|94|3|
+|10|Moon gates, seven crystals and the last bell flight|yes|91|3|
+
+No automatic catch. Tap a picture or focus with spin and commit with the blast button. Without focus, bombing still attacks turrets. A spin between calls turns nearby sparks into notes. Two successes on one station rotate the rack if a third would land there. No wins camping any station across 300 armored trials. The flock now winds up below the pictures. Each boss bell strips a crystal. The last word sends the owl fleeing among resonating bells. Caught it jumping sides on abrigo, smoothed the turn and replayed la llave. Glass, swish, cowbell, kalimba and wind. Measured 759/759 active sources, 16/16 complete L10 clips without overlap. Cold finale caveat above.
+
+200/200 contracts, six reckless losses. Clean source types, six inspections, no-picture, stretch and both ten sheets. Viewed 40 phone shots. WebKit taps and phone 10/10 each with the atlas preflight correction, before the final owl easing. Waited 35 seconds, rotated, answered and waited again on all levels. All kept three hearts. L3 and L5 lost a heart in one correct run while later shields held. Revisit that curve in round three.
+
+One landscape L1 run timed out across a controls rebuild. Reran with the current strategy. Saw real-time WebKit win and loss at 1/5/10 both ways. On the final build, also steered and bombed without selecting for 35 seconds before turning the phone on all ten levels. Two taps scored twice each time without losing a heart.
