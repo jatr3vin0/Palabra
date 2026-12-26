@@ -22,6 +22,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#affbff','#e4a2ff','#21164b'], // echo cave
   ['#fff4c8','#ffbb51','#6d202c'], // supper
   ['#fff5ac','#ff8a7d','#55184f'], // market balloons
+  ['#fff4c8','#ffbb51','#6d202c'], // trial
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -286,6 +287,30 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
      prop(animals[j],dx,base-30,83,79,alpha)
      prop('basket',dx,base,104,61,alpha)
     }
+   }else if(setup.id===24){
+    land(24,0)
+    c.fillStyle='rgba(65,12,36,'+(.38-.33*exit)+')';c.fillRect(L,T,FW,FH)
+    for(let j=0;j<10;j++){
+     const u=(s.travel*.021+j/10)%1,q=u*u
+     const side=j%2?1:-1
+     prop('paper',side*(279+q*657),-124+551*q+51*Math.sin(s.t*2+j),61+130*q,83+152*q,Math.min(.81,u*7,(1-u)*8)*(1-exit),s.t*.7+j)
+    }
+    const ring=setup.finale?beat:.18*Math.sin(s.t*2)
+    prop('art:mkhammer',-32,-96+82*ring,176,190,1-exit,-.35-.95*ring)
+    if(setup.finale)prop('cast:fiel',wide?438:273,42,156,234)
+    else prop('art:w-balanza',207,-22,161,182)
+    for(let j=0;j<5;j++){
+     const release=setup.finale?Math.min(1,Math.max(0,score-j)):0
+     const seat=(j-2)*(wide?130:92)
+     const base=21-Math.abs(j-2)*18
+     prop('paper',seat,base,91,108,1-release,.08*(j-2))
+     prop('stamp',seat,base-13,51,49,1-release)
+     if(release){
+      const dy=base-release*(72+19*Math.cos(j*3))-exit*247+15*Math.sin(s.t*5+j)
+      prop('dove',seat*(1.16+exit*1.29),dy,108,95,release,.16*Math.sin(s.t*5+j),j>2)
+     }
+    }
+    if(hit)prop('star',s.pick*211*(1-flight)+(sparks-3)*(wide?130:92)*flight,248*(1-flight)-beat*108,130,130,1,flight*5)
    }
   }else if(mist&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0

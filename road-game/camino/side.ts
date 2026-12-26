@@ -498,7 +498,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern||s.inn)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern||s.inn)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||(s.roots||s.trial)&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -527,6 +527,17 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.y< -2){miss(true,'Caída',true);return}
   if(s.chaser>=0&&s.chaseDelay>0)s.chaseDelay=Math.max(0,s.chaseDelay-dt)
   else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:(s.hill||s.dust)&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(climb||s.hill||s.dust||s.y<1.2)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
+  // Hold the last ripple under his feet until he jumps. A late
+  // jump releases the same wave, with no second countdown.
+  if(s.paired&&op==='gavel'&&Math.abs(x-s.x)<1.4){
+   s.chaser=-1
+   if(s.x>x&&s.vx>0){s.x=x;s.vx=0}
+   s.shock=Math.min(1.66,s.shock+dt*s.stats.enemySlow)
+   if(s.shock>=1.32&&s.y>y+.7&&s.y<y+4){
+    s.shock=0;s.v=13;s.steady=x===148;send('bell');earn()
+   }
+   return
+  }
   if(op==="gavel"&&Math.abs(x-s.x)<1.4){s.chaser=-1;s.shock+=dt*s.stats.enemySlow;if(s.shock>1.66){s.shock=0;if(s.y>y+.7){s.v=13;s.steady=x===148;earn()}else if(contact('Onda · Salta al ver la señal')){flash('¡Salta cuando llegue la onda!');send('buzz')}return}}
   if(op==='waveJump'){
     if(!s.shock)s.shock=65;

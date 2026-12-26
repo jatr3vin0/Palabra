@@ -3,7 +3,7 @@ export const trial=scenePath(24,'El Tribunal de la Feria','La Feria de la Vanida
 La escalinata|145|4|9
 1:32:9 18:57:6 38:79:3 84:113:3 117:139:4
 9:0:ladder:9 22:9:chair 22:6:shard 7:0:burrow:61 61:0:burrow:7
-el médico|El médico necesita ayuda. Rescata a los dos pacientes de los globos.|Busca la señal de la clínica.|9:9:hospital:walk 17:9:star:rescue 29:9:star:rescue
+el médico|el médico|Lleva la medicina al enfermo.|9:9:medicine:take 17:9:pad:gavel 29:9:injured:serve
 la cena|Comparte la cena. Come el pan y rompe las cajas de provisiones.|La taza está vacía.|37:6:bread:power 43:6:jug:wrong 52:6:crate:smash
 bonito|Elige el farol bonito de colores. Usa su luz para cruzar las espinas.|El otro no tiene luz.|60:3:lamp:protect 66:3:darkLamp:wrong 75:3:thorn:guard
 los zapatos|Busca los zapatos reforzados y pisa los cristales.|El sombrero no protege los pies.|84:0:boot:protect 90:0:hat:wrong 103:3:ice:guard

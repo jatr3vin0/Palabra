@@ -377,3 +377,16 @@ for(const side of [-1,0,1]){
  assert.equal(s.lives,hearts)
  assert(!marks.includes('report'))
 }
+
+{
+ const marks=[],g=platform(entries.find(c=>c.id===24),1,k=>marks.push(k)),s=g.s
+ Object.assign(s,{paired:true,engaged:true,n:0,phase:1,x:17,y:9,ground:true,halo:0,carry:'medicine'})
+ const hearts=s.lives
+ for(let i=0;i<7200;i++)g.step(1/120,0)
+ assert.equal(s.phase,1)
+ g.jump()
+ for(let i=0;i<100&&s.phase===1;i++)g.step(1/120,0)
+ assert.equal(s.phase,2)
+ assert.equal(s.lives,hearts)
+ assert(!marks.includes('heartHit')&&!marks.includes('report'))
+}

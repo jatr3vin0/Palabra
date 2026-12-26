@@ -143,6 +143,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   ['#affbff','#e4a2ff','#21164b'], // echo cave
   ['#fff4c8','#ffbb51','#6d202c'], // supper
   ['#fff5ac','#ff8a7d','#55184f'], // market balloons
+  ['#fff4c8','#ffbb51','#6d202c'], // trial
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -407,6 +408,30 @@ function portal(main    ,gates             ,setup            ,finish         ){
      prop(animals[j],dx,base-30,83,79,alpha)
      prop('basket',dx,base,104,61,alpha)
     }
+   }else if(setup.id===24){
+    land(24,0)
+    c.fillStyle='rgba(65,12,36,'+(.38-.33*exit)+')';c.fillRect(L,T,FW,FH)
+    for(let j=0;j<10;j++){
+     const u=(s.travel*.021+j/10)%1,q=u*u
+     const side=j%2?1:-1
+     prop('paper',side*(279+q*657),-124+551*q+51*Math.sin(s.t*2+j),61+130*q,83+152*q,Math.min(.81,u*7,(1-u)*8)*(1-exit),s.t*.7+j)
+    }
+    const ring=setup.finale?beat:.18*Math.sin(s.t*2)
+    prop('art:mkhammer',-32,-96+82*ring,176,190,1-exit,-.35-.95*ring)
+    if(setup.finale)prop('cast:fiel',wide?438:273,42,156,234)
+    else prop('art:w-balanza',207,-22,161,182)
+    for(let j=0;j<5;j++){
+     const release=setup.finale?Math.min(1,Math.max(0,score-j)):0
+     const seat=(j-2)*(wide?130:92)
+     const base=21-Math.abs(j-2)*18
+     prop('paper',seat,base,91,108,1-release,.08*(j-2))
+     prop('stamp',seat,base-13,51,49,1-release)
+     if(release){
+      const dy=base-release*(72+19*Math.cos(j*3))-exit*247+15*Math.sin(s.t*5+j)
+      prop('dove',seat*(1.16+exit*1.29),dy,108,95,release,.16*Math.sin(s.t*5+j),j>2)
+     }
+    }
+    if(hit)prop('star',s.pick*211*(1-flight)+(sparks-3)*(wide?130:92)*flight,248*(1-flight)-beat*108,130,130,1,flight*5)
    }
   }else if(mist&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0
@@ -4142,7 +4167,7 @@ const trial=scenePath(24,'El Tribunal de la Feria','La Feria de la Vanidad','De 
 La escalinata|145|4|9
 1:32:9 18:57:6 38:79:3 84:113:3 117:139:4
 9:0:ladder:9 22:9:chair 22:6:shard 7:0:burrow:61 61:0:burrow:7
-el médico|El médico necesita ayuda. Rescata a los dos pacientes de los globos.|Busca la señal de la clínica.|9:9:hospital:walk 17:9:star:rescue 29:9:star:rescue
+el médico|el médico|Lleva la medicina al enfermo.|9:9:medicine:take 17:9:pad:gavel 29:9:injured:serve
 la cena|Comparte la cena. Come el pan y rompe las cajas de provisiones.|La taza está vacía.|37:6:bread:power 43:6:jug:wrong 52:6:crate:smash
 bonito|Elige el farol bonito de colores. Usa su luz para cruzar las espinas.|El otro no tiene luz.|60:3:lamp:protect 66:3:darkLamp:wrong 75:3:thorn:guard
 los zapatos|Busca los zapatos reforzados y pisa los cristales.|El sombrero no protege los pies.|84:0:boot:protect 90:0:hat:wrong 103:3:ice:guard
@@ -5260,7 +5285,7 @@ function platform(course         ,seed       ,send                              
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern||s.inn)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern||s.inn)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||(s.roots||s.trial)&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -5289,6 +5314,17 @@ function platform(course         ,seed       ,send                              
   if(s.y< -2){miss(true,'Caída',true);return}
   if(s.chaser>=0&&s.chaseDelay>0)s.chaseDelay=Math.max(0,s.chaseDelay-dt)
   else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:(s.hill||s.dust)&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(climb||s.hill||s.dust||s.y<1.2)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
+  // Hold the last ripple under his feet until he jumps. A late
+  // jump releases the same wave, with no second countdown.
+  if(s.paired&&op==='gavel'&&Math.abs(x-s.x)<1.4){
+   s.chaser=-1
+   if(s.x>x&&s.vx>0){s.x=x;s.vx=0}
+   s.shock=Math.min(1.66,s.shock+dt*s.stats.enemySlow)
+   if(s.shock>=1.32&&s.y>y+.7&&s.y<y+4){
+    s.shock=0;s.v=13;s.steady=x===148;send('bell');earn()
+   }
+   return
+  }
   if(op==="gavel"&&Math.abs(x-s.x)<1.4){s.chaser=-1;s.shock+=dt*s.stats.enemySlow;if(s.shock>1.66){s.shock=0;if(s.y>y+.7){s.v=13;s.steady=x===148;earn()}else if(contact('Onda · Salta al ver la señal')){flash('¡Salta cuando llegue la onda!');send('buzz')}return}}
   if(op==='waveJump'){
     if(!s.shock)s.shock=65;
@@ -5628,7 +5664,7 @@ function sideView(c                         ,g                            ,W    
    at(a+3.5*size,H*.46,size*.019,()=>draw('shield'))
   }
   still=false;
-  if(g.goal()[3]==='gavel'){
+  if(!s.paired&&g.goal()[3]==='gavel'){
    const [x,y]=g.goal();
    at(X(x+3),Y(y),size*.038,()=>{draw('guard');c.rotate(-.8+s.shock*.45);line(brown,10,-20,-60,-50,-148);box(-79,-164,56,32,yellow,7)});
    for(let k=0;k<4;k++)box(X(x+5-3*s.shock+k*.23),Y(y+.15*k+.3),size*.26,size*(.15*k+.3),k%2?yellow:clay);
@@ -6430,6 +6466,19 @@ function sideView(c                         ,g                            ,W    
  }else if(s.boat)paint(s.x,s.y-(s.vehicle==='raft'?.8:0),s.vehicle);
  if(s.boost&&!s.charge)box(X(s.x-1),Y(s.y+2),size*2*s.boost/.8,6,yellow);
  const [tx,ty,art,op,arg]=goal(),gx=riding?s.x:tx+s.pushed;
+ if(s.paired&&op==='gavel'&&painter&&X(tx)>-size*5&&X(tx)<W+size){
+  const beat=Math.min(1,s.shock/1.32)
+  c.save();c.translate(X(tx+3.35),Y(ty))
+  painter.prop(c,'cast:pregonero',size*1.55,size*2.5,t)
+  c.translate(-size,size*(-.92-.84*(1-beat)))
+  c.rotate(-1.1*beat)
+  painter.prop(c,'art:mkhammer',size*1.6,size*1.6,t);c.restore()
+  for(let j=0;j<3;j++){
+   c.save();c.translate(X(tx+.58+2*(1-beat)+.49*j),Y(ty+.29+.2*Math.sin(9*t+j)))
+   c.globalAlpha=1-j*.27
+   painter.prop(c,'star',size*(.93-.22*j),size*(.93-.22*j),t);c.restore()
+  }
+ }
  if(op==="loop"){const ready=s.x>tx+(arg -tx)*.87;paint(arg ,ty,"dock",2);if(s.loop){paint(s.x,s.y-.51,"raft",1.7);text(ready?"¡Salta!":"Espera",X(s.x),seen(Y(s.y+2.4)),19,ready?"#91ff94":cream)}}
  
  if(op==='railRun'){
@@ -18582,9 +18631,11 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const trialJump=()=>light&&s.trial&&!s.n&&!extra
+ const hammer=()=>light&&s.trial&&!extra&&game.goal()?.[3]==='gavel'
  const fetchBalloon=()=>light&&s.fair&&!s.n&&!extra
  const supper=()=>light&&s.inn&&!s.n&&!extra
  const echoThrow=()=>light&&s.cavern&&!s.n&&!extra
@@ -19137,6 +19188,8 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     :move==='slam'&&game.task()[3].slice(0,s.phase).some((b    )=>b.move==='slam'))
    if(!move||automaticBread||secondBeat||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss'&&!courier()&&!zero()&&!watchful()&&!seller()&&!fetchBalloon())now.es=''
   }
+  if(trialJump()){now.es=s.phase===2?'Lleva la medicina al enfermo.':'';now.press=[]}
+  if(hammer()){now.press=s.shock>=1.18?['up']:[];now.es=s.shock>0?'Salta la onda.':''}
   if(sealFight()){
    const jump=s.arena>=2
    const firstSeal=!s.counters&&s.arena>1&&s.x<-.8
@@ -19147,7 +19200,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // following them, don't narrate a move that will end mid-sentence.
   // Give the full instruction on hesitation. Set pieces have their
   // own approach time and get the call up front.
-  if(light&&!extra&&!sealFight()&&s.n>0&&!soaring()&&!cross()&&!(s.maul&&game.goal()?.[3]==='waveJump')){
+  if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&s.n>0&&!soaring()&&!cross()&&!(s.maul&&game.goal()?.[3]==='waveJump')){
    const key=s.n+'|'+s.phase+'|'+now.es
    if(pendingCue!==key||Math.abs(s.x-pendingX)+Math.abs(s.y-pendingY)+Math.abs((s.z||0)-pendingZ)>.28){
     pendingCue=key;pendingAt=wallTime();pendingX=s.x;pendingY=s.y;pendingZ=s.z||0
@@ -19159,7 +19212,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<(light?.015:.12))return;spoken=key;still=quiet=0
-   if(light&&!extra&&!sealFight()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!supper()&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
+   if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!supper()&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(wallTime()-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,wallTime());say(now.es,'task');return}
@@ -19274,7 +19327,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -19289,6 +19342,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // Glide to a safe takeoff point. A tap anywhere along the
    // approach can carry the pilgrim onto the waiting raft.
    if(sealFight()&&s.arena>=2&&!axis&&thumb===-1)move=clamp((game.seal()-s.x)*3-s.vx*.07,-1,1)
+   if(trialJump()&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
    if(supper()&&!move)move=s.phase===2?clamp((34-s.x)*3-s.vx*.07,-1,1):1
    if(echoThrow()&&!move){
     const aim=s.phase?25:s.ground&&!s.y&&!s.buffer?4.1:9

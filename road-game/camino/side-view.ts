@@ -172,7 +172,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    at(a+3.5*size,H*.46,size*.019,()=>draw('shield'))
   }
   still=false;
-  if(g.goal()[3]==='gavel'){
+  if(!s.paired&&g.goal()[3]==='gavel'){
    const [x,y]=g.goal();
    at(X(x+3),Y(y),size*.038,()=>{draw('guard');c.rotate(-.8+s.shock*.45);line(brown,10,-20,-60,-50,-148);box(-79,-164,56,32,yellow,7)});
    for(let k=0;k<4;k++)box(X(x+5-3*s.shock+k*.23),Y(y+.15*k+.3),size*.26,size*(.15*k+.3),k%2?yellow:clay);
@@ -974,6 +974,19 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else if(s.boat)paint(s.x,s.y-(s.vehicle==='raft'?.8:0),s.vehicle);
  if(s.boost&&!s.charge)box(X(s.x-1),Y(s.y+2),size*2*s.boost/.8,6,yellow);
  const [tx,ty,art,op,arg]=goal(),gx=riding?s.x:tx+s.pushed;
+ if(s.paired&&op==='gavel'&&painter&&X(tx)>-size*5&&X(tx)<W+size){
+  const beat=Math.min(1,s.shock/1.32)
+  c.save();c.translate(X(tx+3.35),Y(ty))
+  painter.prop(c,'cast:pregonero',size*1.55,size*2.5,t)
+  c.translate(-size,size*(-.92-.84*(1-beat)))
+  c.rotate(-1.1*beat)
+  painter.prop(c,'art:mkhammer',size*1.6,size*1.6,t);c.restore()
+  for(let j=0;j<3;j++){
+   c.save();c.translate(X(tx+.58+2*(1-beat)+.49*j),Y(ty+.29+.2*Math.sin(9*t+j)))
+   c.globalAlpha=1-j*.27
+   painter.prop(c,'star',size*(.93-.22*j),size*(.93-.22*j),t);c.restore()
+  }
+ }
  if(op==="loop"){const ready=s.x>tx+(arg!-tx)*.87;paint(arg!,ty,"dock",2);if(s.loop){paint(s.x,s.y-.51,"raft",1.7);text(ready?"¡Salta!":"Espera",X(s.x),seen(Y(s.y+2.4)),19,ready?"#91ff94":cream)}}
  
  if(op==='railRun'){
