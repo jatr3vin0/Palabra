@@ -19,7 +19,7 @@
 | 17 El Paso del Gigante Grim | ✓ | review | — | — | e3512e65 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
 | 18 El Paso de los Leones Encadenados | ✓ | review | — | — | cf05cae6 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
 | 19 El Palacio Hermoso | ✓ | review | — | — | ccf5db5a | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
-| 20 El Valle de la Humillación | ✓ | — | — | — | dc9c07a6 | — | — | 21/24 |
+| 20 El Valle de la Humillación | ✓ | review | — | — | bcbfd5b3 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
 | 21 El Valle de Sombra de Muerte | ✓ | — | — | — | dc9c07a6 | — | — | 24/25 |
 | 22 La Cueva a la Salida del Valle | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
 | 23 La Posada de Gayo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
@@ -400,11 +400,20 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The fire goes backwards and the valley turns green again.
 - Replay — Jump for the chain and pool shards and try each seal without waiting for help.
 - Before — Dramatic sunset. The moving fire hit as early as 3 s after a correct vende. 323 s with 26 listening issues. The seals gave little time to react.
+- After — 224–227 s. The seller turns into the magnet, the shop says what it sells and one steer carries the child to vestido. The shield catches the volley.
+- Checks — 32 touch cases including late art, hints and one heart in Chromium and WebKit. Waited a minute at each seal. 92 equipment cases, both films, rotation, 6 wild runs and 24 policy runs passed. Server errors unchanged.
+- 1–3 — The seller matches at a glance. All 18 guessers lost. One wrong choice lit the seller and cost just one heart. The last heart shows the correction before loss.
+- 4–6 — 24 words heard at least three times, 32 gate decisions, 858 ms minimum gap in films. Speech 24%. The magnet has a purpose after the sale. Retention needs a child.
+- 7–9 — The shield fires back through five words. Apollyon shrinks and roses open behind the last burst. The glow leaves the lanes clear. The middle stretch still has similar lamps.
+- 10–12 — Whole hero at least 69 px sideways, 91 upright. Short signs with spoken targets. I would replay for a clean run past the three seals.
+- Open — The paired solution passes. The old loss scenario in the optional recording tool expects a restart on a single miss. Keep the gentler rule.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Burned after the sale | 20 | Shield reflects 15 fires. Three seals wait for the move in route.ts. | paired, road-vende, road-ear |
+| Orders still speaking after contact | shared | host.ts lights controls first and coaches on hesitation. Preserve the timed opening and set pieces. | road-ear now checks clip endings too. Allow a HUD poll after a portal. |
 | Early lift tap ignored and two cars shown | 19, 40 | Queue one call until boarding or walking away. Show the moving car at the actual floor. | paired calls all seven required lifts upstairs, touch on 19 |
 | Gold review caption stayed on the last task in flight | All | Show the active gate recording in road-film. | Palace ending, tus then sueño then humilde |
 | Claws reached through the safe middle | 18 | Shorten the reach during an approach. Keep the centre safe and remove backwards movement in route.ts. | paired, 105 positions and two touch runs |
