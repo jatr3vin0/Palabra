@@ -476,6 +476,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Whole hero at least 69 px sideways, 91 upright. Quick signs. I would take the cart through the spring detour again.
 - Open — The last baskets are small sideways. Check them on a phone.
 
+## 25 · El Tribunal de la Feria
+
+- Story — Carry medicine past the court to a hurt witness. Stand by Faithful when the judge calls. Keep his fate off screen.
+- Signature — Whispering galleries, a paper chase or the judge’s hammer. Choose the hammer. Learn one ringing jump on the stairs. Return for three harder crossings and break the seals on the witness papers.
+- Curve — Cross the steps with the doctor’s medicine. Swing to the gallery, tip the balance and ride the court rail. One quiet letter.
+- Big moment — Hear the hammer in the long hall. Five word landings unlock five witness scrolls in the sight of Faithful.
+- Surprise — The papers scatter into white doves above the court.
+- Replay — Try the passage beneath the stairs and reach for shards above the benches.
+- Before — 329 s. Grand chamber, same balloon rescue as the fair. A separate throwing challenge hit during its own instruction. The original hammer repeated until the jump was timed exactly.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
