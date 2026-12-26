@@ -98,3 +98,5 @@ Adventure now opens at the first unfinished level, with eight painted landscapes
 [Missions](app/compare-missions.webp) starts on an unfinished game. Choose a painting, choose a topic and press Play. The notebook and cap separate practice from official exams. Both browsers reached all 217 choices across 55 games, seven reviews and five exams. The first grid clipped a row sideways. The paged grid fits.
 
 [Progress](app/compare-camino.webp) puts the child on a trail from A0 to B2. The books open unit counts and recorded verses. The rewind button opens difficult words. Roads and learned words have separate bars. Checked all five levels and eight difficult words. Browsing changed no learning records.
+
+[Sentence train](app/sentences-p.html) now shows the whole recorded line in order before the child can answer. The first runs exposed “a”, “esa” and “sobre” inside unshown sentences. Leaving a lesson could also stop the first recording. The new test skips the directions, rotates the phone, taps and presses Enter during two examples and checks the recording actually ends with the card still visible in Chromium and WebKit.

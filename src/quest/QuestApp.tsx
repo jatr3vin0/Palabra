@@ -35,7 +35,7 @@ import { T, chestLine, sayAs, touchLine } from "./spoken";
 import { Help } from "./Help";
 import { armorWord, lessonFor, readyPhrases, type Lesson } from "./lesson";
 import { PlayPicture } from "./JourneyPanel";
-import { Meet } from "./Meet";
+import { Meet, SentenceCard } from "./Meet";
 import { say, Told } from "./Told";
 import { emoReady } from "./emo";
 import { isNew } from "./srs";
@@ -594,6 +594,8 @@ export function QuestApp(): ReactNode {
         }}
         onDone={() => { setMeet(null); meet.go(); }} />}
       {asking && screen === "play" && <Help id={asking} onDone={() => { delete document.body.dataset.palHelp; setAsking(null); }} />}
+      {screen === "play" && curGame === "frases" && prompt?.en && prompt.say.includes(" ") && hasClip(prompt.say) &&
+        <SentenceCard key={prompt.say} line={prompt.say} />}
       <Told key={shop || forge ? "gear" : "road"} quiet={screen === "play" || !!onPath || !!meet} />
       {onPath && (
         <PathGame key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}

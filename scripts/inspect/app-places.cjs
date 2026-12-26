@@ -5,6 +5,7 @@ const viewport=o==='p'?{width:393,height:750}:{width:741,height:323}
 const tests={
   title:['.pal-title button:has-text("Soy un niño")','[aria-label="Color 4"]','.pal-title button:has-text("Empezar")'],
   steps:['.pal-title button:has-text("Soy una niña")','.pal-title button:has-text("Empezar")',...['derecha','izquierda','salta','abre'].map(w=>'[data-meet] [aria-label="'+w+'"]')],
+  sentences:[],
   cards:['[data-word]','[data-word]','[data-word]'],
   world:['[data-place="4"]','[data-place="2"]','[aria-label="Volver"]'],
   shop:['[data-slot=sword]','[data-slot=helmet]','[data-slot=shield]'],
@@ -60,6 +61,7 @@ async function main(){
     await p.evaluate(k=>{
       const q=__quest
       if(k==='arrival'){q.fresh(0);q.save().basics=1;q.path(0)}
+      else if(k==='sentences')q.play('frases')
       else if(k==='cards'){q.save().basics=1;q.setRoute(0);q.road(0)}
       else if(k==='station')q.openStation(2)
       else if(k==='adventure')q.launch('aventura')
@@ -121,6 +123,12 @@ async function main(){
   const data=await p.evaluate(()=>({voices:vs,sounds:__quest.sounds,route:__quest.route(),phase:document.querySelector('[data-meet]')?.dataset.meet}))
   for(const v of data.voices)v.text=names[v.src]||v.src
   fs.writeFileSync(dir+'/film.json',JSON.stringify({t0,frames,...data}))
+  if(k==='sentences'){
+    assert.equal(data.voices.length,1,'one call for the sentence')
+    const v=data.voices[0]
+    assert.ok(v.end&&v.end-v.at+120>=v.duration*1000,'complete sentence')
+    assert.equal(await p.locator('[data-meet=sentence]').count(),0)
+  }
   if(k==='camino'){
     for(const line of ['Mi camino.','Niveles','Palabras difíciles'])assert.ok(data.voices.some(v=>v.text===line&&v.end&&v.end-v.at+120>=v.duration*1000),line)
     assert.equal(await p.locator('[data-journey=progress]').count(),0)

@@ -1,6 +1,6 @@
 /** @jsxImportSource ~/quest/paint */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { hasClip, notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
+import { hasClip, notifyUserGesture, onVoicePhase, speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
 import { drawArt, drawBg, drawGround } from "./art";
 import { myLook } from "./Armory";
 import { sfx } from "./engine";
@@ -166,7 +166,8 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const order = useMemo(() => (["basics", "see", "find", "how"] as Phase[]).filter((p) => (p === "basics" ? L.basics.length : p === "see" ? L.items.length : p === "find" ? quiz.length : L.how.length)), [L, quiz]);
   const [phase, setPhase] = useState<Phase>(order[0]), [i, setI] = useState(0), [spoken, setSpoken] = useState(false), [off, setOff] = useState(false), [miss, setMiss] = useState<string | null>(null), [slips, setSlips] = useState(0), [hit, setHit] = useState(false), [lit, setLit] = useState(-1);
   const live = useRef(true), done = useRef(false);
-  useEffect(() => { live.current = true; return () => { live.current = false; stopSpeaking(); }; }, []);
+  useEffect(() => { live.current = true; return () => { live.current = false; if (!done.current) stopSpeaking(); }; }, []);
+  // finish/exit already stopped the lesson. A second stop on unmount would cut the game’s first call.
   // Completing or skipping a screen cannot grant credit. Only its own presentation can.
   const shown = useRef(new Set<string>());
   const introduce = (word: Word) => {
@@ -327,4 +328,55 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
       <div className={`pointer-events-none absolute flex gap-2 ${wide ? "left-[25px] top-[88px] flex-col items-center" : "left-1/2 top-[42px] -translate-x-1/2"}`}>{order.length > 1 && order.map((p, k) => <span key={p} className={`rounded-full ${k === step ? "bg-amber-300" : k < step ? "bg-emerald-300" : "bg-white/35"}`} style={{ [wide ? "height" : "width"]: k === step ? 30 : 12, [wide ? "width" : "height"]: 12 }} />)}</div>
     </div>
   );
+}
+
+/** The train asks for every written word, including the little words inside a picture's caption.
+ * Show the engine's actual sentence, in order, while its recording plays. No extra learning credit. */
+export function SentenceCard({ line }: { line: string }) {
+  const panel = useRef<HTMLDialogElement>(null), [open,setOpen] = useState(true);
+  const parts = useMemo(() => pieces(line), [line]);
+  useLayoutEffect(() => {
+    const el = panel.current;
+    if (!open || !el) return;
+    // Use the existing help pause, including keyboard and controller input.
+    document.body.dataset.palHelp = "sentence";
+    el.showModal();
+    const block = (e: KeyboardEvent) => e.stopImmediatePropagation();
+    window.addEventListener("keydown", block, true);
+    const start = performance.now();
+    let heard = false, replayed = false;
+    const unlisten = onVoicePhase(phase => { if (phase === "speaking" && performance.now()-start>100) heard = true; });
+    const timer = window.setInterval(() => {
+      const age = performance.now() - start;
+      if (age >= 120 && voicePhase() === "speaking") heard = true;
+      if (age < 6500 && (age < 350 || voicePhase() !== "idle")) return;
+      // Closing a preceding lesson can cancel the game's first call.
+      if (!heard && !replayed && hasClip(line)) { replayed = true; speakSpanish(line); return; }
+      if (age >= 1450 && (heard || age >= 3000)) setOpen(false);
+    }, 70);
+    return () => {
+      window.clearInterval(timer); unlisten(); window.removeEventListener("keydown", block, true);
+      if (document.body.dataset.palHelp === "sentence") delete document.body.dataset.palHelp;
+      el.close();
+    };
+  }, [open,line]);
+  if (!open) return null;
+  const count = parts.length;
+  return <dialog ref={panel} data-page data-meet="sentence" data-now={line} data-line={line} onCancel={e=>e.preventDefault()}
+    className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_70%)] p-0 text-white outline-none">
+    <div className="flex h-full items-center justify-center gap-[3vmin] p-[4vmin]">
+      {parts.map((part,i)=>{
+        const pic = part.pic || part.word?.emoji;
+        return <div key={i} className="flex min-w-0 flex-1 flex-col items-center gap-[3vmin] text-center" style={{maxWidth:"55vh",animation:`pal-bob 2.2s ${i*.12}s ease-in-out infinite`}}>
+          <div className="grid aspect-square w-full max-w-[44vh] place-items-center overflow-hidden rounded-[6vmin] bg-white shadow-xl">
+            {pic ? <Pic e={pic} px={Math.floor(Math.min(innerWidth*.75/count,innerHeight*.37))} /> : <Art n="e-sound" px="70%" />}
+          </div>
+          <div className="w-full rounded-2xl bg-indigo-950/80 px-2 py-3">
+            <div data-own className="break-words text-[clamp(17px,4.8vmin,34px)] font-black leading-tight text-amber-200">{part.es}</div>
+            {S().immersion<2 && <div data-en className="break-words text-[clamp(14px,3.6vmin,21px)] leading-tight text-sky-100">{part.en}</div>}
+          </div>
+        </div>;
+      })}
+    </div>
+  </dialog>;
 }
