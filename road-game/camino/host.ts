@@ -193,7 +193,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  // An answer belongs to the word, never to a jump or a button. The two signs
  // share one clock and one layout, independent of the position of the prop.
  type Sign=PortalOption & {turn?(c:CanvasRenderingContext2D,art:string,size:number):boolean}
- let fork:null|{options:Sign[],art:string,age:number,reading:number,readyAt:number,repeat:number,pending:number,launch:number,answer:number,ok:boolean,hint:boolean}=null
+ let fork:null|{options:Sign[],art:string,age:number,reading:number,readyAt:number,repeat:number,pending:number,launch:number,answer:number,ok:boolean,hint:boolean,last?:boolean}=null
  function speakFork(){
   const f=fork
   if(!f||f.answer>=0)return
@@ -218,7 +218,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!f.ok){
    missedWords.add(lesson.es)
    if(spendProtection(s,'mistake'))notify('guarded')
-   else if(wrongAnswer(s,notify,lesson.es))return
+   // As in the tunnel, let the correct picture and the voice land
+   // before the loss screen takes the last mistake away.
+   else if(s.lives===1)f.last=true
+   else wrongAnswer(s,notify,lesson.es)
    say(lesson.es)
   }else host.sfx('flip')
  }
@@ -299,6 +302,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    return
   }
   if(f.age-f.answer<(f.ok?.48:1.13))return
+  if(f.last){wrongAnswer(s,notify,lesson.es);return}
   fork=null;s.picking=false;s.flight=null;clear();s.trace=0;lesson.at=seconds-LESSON
   arriving=false;warm=0;shelter(.9)
   if(light&&s.n>=5){
@@ -596,7 +600,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   const hold=!extra&&study.blocking()
   if(fork){
    waitForChoice(clamp((ms-previous)/1000,0,.05));previous=ms;acc=0
-   paint();if(running)frame=requestAnimationFrame(tick);return
+   if(running){paint();frame=requestAnimationFrame(tick)}return
   }
   if(hold){if(warm>=50){previous=ms;frame=requestAnimationFrame(tick);return}warm++}
   if(arriving){
