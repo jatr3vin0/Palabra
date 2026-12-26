@@ -44,7 +44,7 @@
 | comando | ✓ | ⚠ | | | comando: ten different levels, rescue a squad to breach the orbital fortress |
 | meteoros | ✓ | ⚠ | | | meteoros: ten different levels, collapse the carrier with a tractor lock |
 | rayo | ✓ | ⚠ | | | rayo: ten different levels, wire the trench guns into a flagship strike |
-| serpiente | ✓ | | | | serpiente: own sounds, clean field |
+| serpiente | ✓ | ⚠ | | | serpiente: ten different levels, bank wall rides and open the orchard with the last word |
 | honda | ✓ | | | | honda: own sounds, clean field |
 | arcoiris | ✓ | | | | arcoiris: own sounds, clean field |
 | carrera | ✓ | | | | carrera: own sounds, clean field |
@@ -59,6 +59,7 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Serpiente, games/coach.ts:269–281. On L1 I answered veinticuatro, then tapped the apple and waited 15 simulated seconds. The speaker still showed veinticuatro over the exit with no question pending. Consider clearing the shared prompt after feedback until the next word.
 - Rayo, sound.ts:47–51,68–73. Cold L10 on WebKit played the boom and levelup with no named confetti start. Include the popper in warmup. The level-ten luego picture was a butterfly after a caterpillar, hard to distinguish from a picture of a butterfly in isolation. Check pictos-atlas.json (single line) pairings.
 - Meteoros L10, sound.ts:47–51,68–73. The carrier collapsed on a cold WebKit win. Brick and cheer started but no named boombig start. Please include the last hit in preloading.
 - Comando L10, engine.ts:165 calls replay when the loading cover takes over 900 ms. Cold WebKit played tienda twice and on the next run casa twice (starts 1935 and 2812 ms, both before the answer). Consider delaying initial narration until the field is visible or checking whether playback already completed recently. Also verify the cold gate, field and lock cues in sound.ts:47–51,68–73.
@@ -1255,3 +1256,29 @@ Alternating zap and glock climb the circuit. Servo movement, power on repair, an
 
 Contracts 140/140. Six field inspections, NOPIC, stretch and FAST clear. Reviewed both ten sheets. Random actions lost five of six. In a further 200 runs, one L1 pilot guessed eight right and one wrong in 43.7 seconds. The other 199 lost. No victory bypassed the eight required hits. Recheck rapid random guesses in round three.
 WebKit tap and phone checks 10/10 each with the atlas preflight correction. Viewed 40 phone frames and all 12 normal-speed win and loss outcomes on levels 1, 5 and 10.
+
+### Serpiente · round two
+
+Tapped verano and rey, saw the score rise to 500 while the red counter still said 0/3. A ghost apple and tiny arrow compete for attention. The boards look identical in pairs and even a perfect armored pilot took 160 s on L1. On six of ten straight-ahead probes a wall crash rerolled the unanswered word. The other four never crashed.
+
+Considered a racing rival, a growing hedge and a harvest that stores wall rides, then uses the final picture as a portal. Chose the harvest so a correct picture shortens the tail AND visibly fills the orchard, while each region still asks the player to steer through real gates.
+
+First audio run had 25 complete lines and no overlap, yet the running-apple announcement was requested twice 699 ms apart when the rival stole it. Reserve it for a newly mobile apple. Tested the proposed thirty orchard plans for connected cells and three opening choices across every legal starting fruit position. A rotated night board initially put a rock on the tail, corrected before play.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Meadow, straight side tunnels, fixed apples|yes|83|3|
+|2|Snow, offset ice fins and running fruit|yes|82|3|
+|3|Cactus bridge with top-to-bottom travel|yes|89|3|
+|4|Two bent log barriers, paired sides and vertical shortcut|yes|82|3|
+|5|Crystal cave, incubating thief and central passage|yes|84|3|
+|6|River drift, two log banks and escaping apples|yes|83|3|
+|7|Castle corners, three vertical escape routes|yes|92|3|
+|8|Hot stone diagonals, chili and a shedding tail|yes|84|3|
+|9|Night star field mixes cross-board escapes, rival and heat|yes|91|3|
+|10|Marble orchard, early hatching rival and radiant final door|yes|92|3|
+
+Correct pictures now count toward the harvest, trim the tail and bank turns. A four-link recovery can mend a heart twice. Blue edges wrap horizontally and pink vertically. Removed the ghost apple during calls. After camino and me levanto I caught my third shield covering the score and removed that duplicate display. Retested a tapped apple after veinticuatro. The counter reached 3/3 and the snake waited for a new command at the apple with a gold door visible. The last spoken pickup becomes the exit itself. Warp, hatch, sizzle, power and confetti cues. WebKit L10 recorded 16 complete calls, no overlaps, 23–340 ms to playback. 330/330 sampled effects had signal.
+
+The seven wall hits in the new straight-ahead probe shed the tail without replacing the question. Three other runs hit pictures first. Ten long waits, rotations and taps preserved all hearts. Clean routes 60/60 across 720 answers, one-in-five mistakes 30/30 wins. Six reckless losses. Both contracts 140/140 combined. Watch the crowded north edge on L10 and the stale prompt reported above.
+WebKit taps and phone 10/10 each with atlas preflight correction. Reviewed 40 phone captures, 12/12 normal-speed outcomes and both ten sheets. Six field checks, no-picture, stretch and FAST clear. After a final L8 contrast adjustment, repeated both sheets, L8 taps, phone, both field checks and stretch successfully.
