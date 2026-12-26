@@ -76,3 +76,25 @@ for(const start of [3,7]){
  assert.equal(wallet.lives,1)
  assert.equal(wrongAnswer(wallet,emit,'vende'),true)
 }
+
+// Sinai: the lamp earned on azul intercepts the rock. Armor slows
+// the rock, never the pilgrim, and a block spends no shield charge.
+{
+ const sinai=entries.find(c=>c.id===3)
+ const guard=[]
+ const bare=platform(sinai,1,()=>{})
+ const armored=platform(sinai,1,kind=>guard.push(kind),{crossStoryComplete:true,help:{shield:1,enemySlow:.7}})
+ for(const {s} of [bare,armored]){
+  s.paired=s.engaged=true
+  s.room=1;s.n=5;s.x=19;s.y=0
+ }
+ const rock=bare.items[1].find(p=>p.art==='fall')
+ for(let i=0;i<90;i++){bare.step(1/120,0);armored.step(1/120,0)}
+ assert.equal(bare.s.clock,armored.s.clock)
+ assert(armored.fallY(rock)>bare.fallY(rock))
+ for(let i=0;i<240;i++)armored.step(1/120,0)
+ assert.equal(armored.s.shield,1)
+ assert.equal(armored.s.lives,3)
+ assert.equal(guard.filter(k=>k==='guarded').length,1)
+ assert(!guard.includes('heartHit'))
+}
