@@ -698,6 +698,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (live && !blind && warn > 1.1) {
           dest = 48 + 52 * (marked[pick()] % 13);
           h = 842;
+          if (Math.abs(dest - tx) <= 13) { input(); h = ty; }
         }
         if (Math.abs(dest - tx) > 13) input(dest > tx ? "right" : "left");
         if (Math.abs(h - ty) > 12) input(h > ty ? "down" : "up");

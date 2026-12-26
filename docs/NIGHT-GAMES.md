@@ -50,7 +50,7 @@
 | carrera | ✓ | | | | carrera: own sounds, clean field |
 | misiles | ✓ | | | | misiles: own sounds, clean field |
 | modulo | ✓ | | | | modulo: own sounds, clean field |
-| ciempies | | | | | |
+| ciempies | ✓ | | | | ciempies: own sounds, clean field |
 | capsulas | | | | | |
 | nieve | | | | | |
 | tuberias | | | | | |
@@ -126,3 +126,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **carrera** Fuel now meets the hood and stays visible, late picture taps wait for the lane change. Buffered nitro with ring, lower blink rates, engine, traffic, skid and pass sounds. Solver steers instead of just returning a point. WebKit buenos días 10 passed both vehicles and early nitro 1 fired after flor. Cold audio logged only switch. 34 contract cases, six clean inspections.
 - **misiles** Separated three launcher effects from interceptions, splits, repairs and wave clear. Seven FAST levels before, zero after. Cycle skips empty launchers without blocking resupply. Bigger pictures and safe reading. Landscape WebKit 10 ayer sent lateral blasts, x4 to x6. First audio log silent. 28 contract cases, six clean inspections.
 - **modulo** Held enemy approach for listening and stopped stray fire through choices. Charge, orb, shield, gate and warp cues. WebKit portrait L1 and sideways L10 picture taps scored, including compañero in the bottom lane. 28 contract cases, six clean inspections.
+- **ciempies** Stopped automatic answers. Tap a pod or aim and press action, also in the contract strategy. Grouped mushroom fronts, separated segment, key, guard and insect cues. FAST cleared on ten sheet. WebKit L1 missed then recovered on sobre. Three contract passes. 28 contract cases, six clean inspections.
