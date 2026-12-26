@@ -304,6 +304,19 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    }
   }
   still=false;
+  if(s.paired&&painter){
+   if(s.room===4)for(let j=0;j<3;j++){
+    const x=X(75+j*5.8)
+    if(x<-3*size||x>W+3*size)continue
+    c.save();c.translate(x,Y(.25))
+    painter.prop(c,'hollow',3.8*size,1.4*size,t)
+    c.translate(size*.94,-size*.48);c.rotate(-1.42+.013*Math.sin(t*1.4+j))
+    painter.prop(c,'cast:descuidado',size*1.5,size*2.25,t)
+    c.rotate(1.42);painter.prop(c,'chain',size*.85,size*.64,t)
+    c.restore()
+   }
+   dimRoom('woods',s.room===3,'#28133c',.32)
+  }
   for(let j=0;j<40;j++)oval((j*217+t*5)%W,Y((j*23.59)%8+Math.sin(j+t)*.47),2,2,'#fcdb81');
   if(s.travel)line(cream,3,X(s.x),Y(s.y+1),X(s.travel),Y(7))
  }else
@@ -736,7 +749,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
  }
  const paint=(x:number,y:number,k:string,z=1)=>at(X(x),Y(y),size*.013*z,()=>draw(k,t));
- for(const p of items[s.room])if((!p.taken||p.art==='rake')&&p.x>cx-(p.art==='rake'?7:2)&&p.x<cx+v+(p.art==='rake'?7:2)){
+ for(const p of items[s.room])if((!p.taken||p.art==='rake'||s.roots&&p.art==='pendulum')&&p.x>cx-(p.art==='rake'||p.art==='pendulum'?7:2)&&p.x<cx+v+(p.art==='rake'||p.art==='pendulum'?7:2)){
   if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady)){paint(p.x,p.y,'lock');continue}
   if(p.art==="jet"){if(!painter?.jet(c,X(p.x),Y(0),Y(2+2*g.tray(p.x)),size*.8,g.s.clock))line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
   if(p.art==="awning"){at(X(p.x),Y(.5),size*.02,()=>{c.rotate(.24*g.tray(p.x));for(let k=-3;k<3;k++)box(20*k,0,20,15,k%2?(s.roofs&&g.tray(p.x)>0?"#39d880":clay):cream,4)});continue}
@@ -749,6 +762,16 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   if(p.art==="restKey"){paint(p.x,p.y,"pad");if(!s.promise)paint(p.x,p.y+.5,"bigKey");continue}
   if(p.art==="platter"){const x=p.x+6*g.tray(p.x);paint(x,p.y,"meal",1.4);if(!s.halt)text('¡Salta!',X(x),seen(Y(p.y+1.8)),15,cream);continue}
   if(p.art==='pendulum'){
+   if(s.paired&&s.roots&&painter){
+    const x=X(g.swingX(p.x)),y=Y(p.y+.65)
+    if(x<-2*size||x>W+2*size)continue
+    line('#f9c475',size*.05,X(p.x),Y(p.y+7),x,y)
+    c.save();c.translate(x,y)
+    const lamp=c.createRadialGradient(0,0,0,0,0,size*2.45)
+    lamp.addColorStop(0,'#ffffdc');lamp.addColorStop(.33,'#ffb631aa');lamp.addColorStop(1,'#ff990000')
+    c.fillStyle=lamp;c.fillRect(-size*2.5,-size*2.5,size*5,size*5)
+    painter.prop(c,'lamp',size*1.15,size*1.6,t);c.restore();continue
+   }
    const xo=g.swingX(p.x),px=p.x+(p.x===49&&s.steady?5:0);
    line('#f1ce7777',4,X(px-5),Y(p.y),X(px+5),Y(p.y));
    for(let j=0;j<17;j++){
@@ -906,6 +929,11 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.engaged)(s as any).marker={x:X(gx),y:Y(ty)}
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
+  if(s.roots&&s.paired&&painter&&m==='climb'&&k==='chain'){
+   painter.ladder(c,X(x),Y(y),Y(y+(goal()[4]||4)),size*1.1)
+   paint(x,y,'chain')
+   continue
+  }
   if(s.hill&&s.paired&&painter){
    if(m==='release')continue
    if(m==='echo'){
@@ -950,7 +978,10 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.helmet&&(s.twins||s.level>=13))oval(X(s.x),Y(up+.73),size,size,'#8bdcff80');
  if(s.helmet&&!s.twins&&s.level<13)paint(s.x,up+1.38,'helm',.93);
  if(s.promise)paint(s.x-.72,up+.5,"bigKey",.8);
- if(s.carry)paint(s.x,up+1.92,s.carry,.86);
+ if(s.roots&&s.paired&&s.carry==='child'&&painter){
+  c.save();c.translate(X(s.x-1.21*s.dir),Y(up+.08*Math.abs(Math.sin(t*11))))
+  c.scale(s.dir,1);painter.prop(c,'cast:chico',size*1.2,size*1.58,t);c.restore()
+ }else if(s.carry)paint(s.x,up+1.92,s.carry,.86);
  if(s.charge)box(X(s.x-1),Y(up+2.35),size*2*Math.min(1,s.charge/(arg??.38)),6,yellow);
  world('flush',c,true)
  const dx=op==='toss'?arg!:gx;

@@ -17,9 +17,9 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  const two=()=>gate.options.length===2
  const laneOf=(index:number)=>two()?(index?1:-1):index-1
  const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8,bath=setup.swift&&setup.id===9
- const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12
+ const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12,hollow=setup.swift&&setup.id===13
  let sparks=0,heading=1
- const [glow,warm,deep]=hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -64,6 +64,10 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(hollow&&setup.finale&&turn>=gates.length-5){
+    sparks++
+    setup.lose(turn===gates.length-1?'bell':'gem')
+   }
    if(hill&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose(turn===gates.length-1?'bell':'grow')
@@ -159,7 +163,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -185,7 +189,40 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(hill&&painter){
+  if(hollow&&painter){
+   const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.19):0
+   const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
+   const x=W/2,y=portalEye+86
+   c.save();c.translate(L,T);painter.back(c,FW,FH,13,3,Math.sin(s.t*.3)*94,.39)
+   c.fillStyle='rgba(13,12,52,'+(.6-.38*exit)+')';c.fillRect(0,0,FW,FH);c.restore()
+   c.save();c.translate(x,y);painter.prop(c,'art:r-moongate',222+score*25,363,s.t)
+   c.translate(0,-139)
+   const fog=c.createRadialGradient(0,0,3,0,0,134+score*52)
+   fog.addColorStop(0,'#97fff6');fog.addColorStop(1,'#267bec00')
+   c.globalCompositeOperation='lighter';c.fillStyle=fog;c.fillRect(-410,-410,820,820);c.restore()
+   if(setup.finale){
+    c.save();c.translate(x+44*Math.sin(2*s.t),y+exit*103)
+    painter.prop(c,'cast:chico',100+exit*67,140+exit*98,s.t);c.restore()
+   }
+   for(let i=0;i<5;i++){
+    const f=setup.finale?Math.max(0,Math.min(1,score-i)):.27
+    const bx=x+(i-2)*137,by=T-8,h=portalEye-T-(i===2?233:154)+Math.sin(i*2)*34
+    c.save();c.translate(bx,by);c.rotate(Math.sin(s.t*1.66+i*.4)*.21)
+    c.beginPath();c.moveTo(0,0);c.lineTo(0,h);c.lineWidth=4;c.strokeStyle='#ccb988';c.stroke()
+    c.translate(0,h)
+    const r=62+116*f
+    const glow=c.createRadialGradient(0,25,0,0,25,r)
+    glow.addColorStop(0,'#ffffdb');glow.addColorStop(.33,'#ffb03fad');glow.addColorStop(1,'#ff910000')
+    c.globalAlpha=f;c.fillStyle=glow;c.fillRect(-r,25-r,r*2,r*2)
+    c.globalAlpha=.46+.54*f;c.translate(0,98)
+    painter.prop(c,'lamp',86+f*41,117+f*34,s.t);c.restore()
+   }
+   for(let j=0;j<18;j++){
+    const f=(j*.32+s.travel*.026)%1,side=j%2?1:-1
+    c.save();c.translate(x+side*(116+451*f+74*Math.sin(j+s.t)),y+f*498+85*Math.sin(j*5+s.t))
+    c.globalAlpha=Math.min(1,f*7,(1-f)*6);painter.prop(c,'art:r-firefly',33+47*f,65,s.t);c.restore()
+   }
+  }else if(hill&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.16):0
    const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
    const x=W/2,y=portalEye+74,clear=score/5
@@ -620,7 +657,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
