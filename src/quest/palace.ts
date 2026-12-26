@@ -40,7 +40,7 @@ const GUESTS = [{ n: "abuela", x: 1560, v: 26, y: 205 }, { n: "chico", x: 2150, 
 const LONG = 5.4, SHORT = 2.3; // the way up to the gate: the first time, and later
 
 export class PalaceScene implements Scene {
-  px = 400; py = 170; tx = 520; ty = 170; face = 1; walk = 0; t = 0;
+  px = 400; py = 170; tx = 744; ty = 170; face = 1; walk = 0; t = 0;
   fx = new FX();
   held: (d: Dir) => boolean = () => false;
   frozen = false;
@@ -48,7 +48,7 @@ export class PalaceScene implements Scene {
   private cam = NaN; private aim: Place | null = null; private used: Place | null = "exit"; private strike = 0; private guests = GUESTS.map((p) => ({ ...p })); private wonder = 0; private hop: { i: number; t: number } | null = null;
   constructor(private hooks: { open(id: Place): void; say(line: string): void; inside(): void }, to?: Place, first = false) {
     this.first = first; this.way = to ? 0 : first ? LONG : SHORT;
-    warmArt(["bg/palace", ...PLACES.map((p) => `art/${p.art}`), ...THINGS.map((p) => `art/${p.art}`), "art/pbdove"]);
+    warmArt(["bg/palgate-p", "bg/palgate-l", "art/pblion", "art/pblionr", "art/pbpost", "bg/palace", ...PLACES.map((p) => `art/${p.art}`), ...THINGS.map((p) => `art/${p.art}`), "art/pbdove"]);
     if (to) { this.lit = 0; this.goTo(to); }
   }
   /** QA: straight into the hall. */
@@ -60,7 +60,7 @@ export class PalaceScene implements Scene {
   /** Glass → hall: how big it is drawn, how wide and high the glass is in units of the hall, and where wall and floor meet. */
   view() { const W0 = stage.r - stage.l, H0 = stage.b - stage.t, k = stage.wide ? 1 : 1.58; return { k, W: W0 / k, H: H0 / k, kerb: (H0 / k) * (stage.wide ? 0.6 : 0.56) }; }
   down(p: Pt): void {
-    if (this.arriving) { this.at = Math.max(this.at, this.way - 0.55); return; }
+    if (this.arriving) { if (this.first && this.at < 3.1) return; this.at = Math.max(this.at, this.way - 0.55); return; }
     if (this.frozen) return;
     const v = this.view(), x = (p.x - stage.l) / v.k + this.cam, y = (p.y - stage.t) / v.k - v.kerb;
     const i = THINGS.findIndex((q) => Math.abs(q.x - x) < 62 && y > 20 - q.h && y < 62);
@@ -72,7 +72,7 @@ export class PalaceScene implements Scene {
   dir(): void {}
   update(dt: number): void {
     this.t += dt; this.fx.update(dt);
-    if (this.arriving) { if (!artPic(stage.wide ? "bg/palgate-l" : "bg/palgate-p") && this.t < 4) return; this.at += dt; walkSound(dt, true, "stepstone"); if (this.first && !this.roared && this.at > 1.75) { this.roared = true; sfx("roar"); this.hooks.say(T.lionP); } if (!this.arriving) this.hooks.inside(); return; }
+    if (this.arriving) { if (!artPic(stage.wide ? "bg/palgate-l" : "bg/palgate-p") && this.t < 4) return; this.at += dt; walkSound(dt, !this.first || this.at < 1.55 || this.at > 3.1, "stepstone"); if (this.first && !this.roared && this.at > 1.75) { this.roared = true; sfx("roar"); this.hooks.say(T.lionP); } if (!this.arriving) this.hooks.inside(); return; }
     this.lit = Math.max(0, this.lit - dt * 1.5); if (this.hop && (this.hop.t += dt) > 0.6) this.hop = null;
     for (const p of this.guests) { p.x += p.v * dt; if (p.x < 640 || p.x > LEN - 120) p.v = -p.v; }
     if ((this.strike += dt) > 1.3) { this.strike = 0; if (!this.frozen) this.fx.burst(820 - 84, 4, "#ffc14d", 9); }
@@ -136,7 +136,7 @@ export class PalaceScene implements Scene {
 
   // ---------------------------------------------------------------- the great hall
   private drawHall(g: G): void {
-    const { k, W, H, kerb } = this.view(), t = this.t, want = clamp(this.px - W / 2, 0, LEN - W);
+    const { k, W, H, kerb } = this.view(), t = this.t, want = clamp(this.px - W / 2 + (stage.wide ? 0 : 55), 0, LEN - W);
     this.cam = Number.isNaN(this.cam) ? want : this.cam + (want - this.cam) * 0.1;
     const cam = this.cam, band = H - kerb;
     g.save(); g.translate(stage.l, stage.t); g.scale(k, k);

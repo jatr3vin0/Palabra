@@ -360,17 +360,19 @@ export function QuestApp(): ReactNode {
     focusRef.current = null; missionRef.current = null; roadRef.current = null;
     e.session = null; e.swipe = false;
     const first = !S().palace;
-    setInside(!!to);
+    setInside(!first && !!to);
     const sc: PalaceScene = new PalaceScene({
-      say, inside: () => setInside(true),
+      say, inside: () => {
+        setInside(true);
+        if (first) { S().palace = 1; commit(); if (to) sc.goTo(to); }
+      },
       open: (id) => {
         if (id === "exit") { stopSpeaking(); goHub(); return; }
         if (id === "view") { say(T.viewP); return; }
         sc.setFrozen(true);
         if (id === "forge") { say(T.armorP); setShop(upgradable()[0] ?? true); } else if (id === "food") { say(T.supperP); setBakery(true); } else { say(T.studyP); setAlbum(true); }
       },
-    }, to, first);
-    if (first && !to) { S().palace = 1; commit(); }
+    }, first ? undefined : to, first);
     sc.held = (d: Dir) => e.held(d);
     palace.current = sc;
     e.setScene(fullView(sc));
@@ -570,7 +572,7 @@ export function QuestApp(): ReactNode {
                   <Pill>🪙 {s.coins}</Pill>
                   <div className="flex-1" />
                   {(s.bag ?? []).length > 0 && <span className="flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[34px] shadow"><Art n="mkbasket" px={54} e="🧺" />{FOODS.filter((f) => inBag(f.id)).map((f) => <span key={f.id}>{f.icon}</span>)}</span>}
-                  <button aria-label="Armadura" className={`${BTN2} relative !rounded-full grid place-items-center !p-1 ring-2 ring-amber-300`} onClick={() => { palace.current?.setFrozen(true); setShop(true); say(T.armor); }}><HeroPic face className="h-[72px] w-[72px] rounded-full" /></button>
+                  {inside && <button aria-label="Armadura" className={`${BTN2} relative !rounded-full grid place-items-center !p-1 ring-2 ring-amber-300`} onClick={() => { palace.current?.goTo("forge"); }}><HeroPic face className="h-[72px] w-[72px] rounded-full" /></button>}
                 </div>
               </>
             )}

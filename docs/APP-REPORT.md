@@ -36,3 +36,7 @@ Kept the winding landscape over a list or carousel. The top row tracks 40 roads.
 ## Armory
 
 Alternating two outfits showed an open hand through the sword. One tap now holds the full preview, a second restores the equipped piece. The highlight follows the painted grip. The metal no longer flashes white across the face. WebKit rotated in place for all nine outfits on each pilgrim. All 36 views and 18 empty-purse saves passed. See app/outfits.webp.
+
+## Palace
+
+The first approach always passes the chained lions. Leaving the gate early keeps that scene for next time. The sideways caption moved off the chains. The pilgrim walks past the bell toward the armory.
