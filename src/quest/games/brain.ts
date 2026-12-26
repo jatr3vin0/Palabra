@@ -34,10 +34,15 @@ export const parejas: GameDef = mission({
     const deck = top + Math.ceil(2 * pairs / cols) * dy;
     rows.now = [174, deck + 151];
     type Cd = {
-      w: Word; pic: boolean; x: number; y: number; met: boolean;
+      w: Word; pic: boolean; phrase: boolean; x: number; y: number; met: boolean;
       open: number; done: boolean; flash: number; reveal: number; tool: string;
     };
     let board = 0, rival = 0, ice = 0, eyes = 1, run = 0, flips = 0;
+    // On deeper dives a visible mismatch floods half the tank. A second
+    // costs a heart. Six uninterrupted rescues patch the leak.
+    // Count lost air in sixths. Two blind misses and the next wave
+    // warn of the same danger even if the cards were never seen.
+    let leak = 0, flood = 0;
     const pulseDuration = 1.55;
     let sonar = 0, ox = 0, oy = 0, sinking = 0, warning = 0;
     let preview = 0, closing = 0, lock = 0, first: Cd | null = null;
@@ -62,7 +67,7 @@ export const parejas: GameDef = mission({
           level >= 3 && slot === 2 ? "turtle" :
           level >= 2 && slot === 1 ? "r-seashell" : "";
         return {
-          ...c, tool, met: false, x: 360 + (i % cols - (cols - 1) / 2) * pitch - W / 2,
+          ...c, phrase: /\s/.test(c.pic ? c.w.en : c.w.es), tool, met: false, x: 360 + (i % cols - (cols - 1) / 2) * pitch - W / 2,
           y: top + Math.floor(i / cols) * dy, open: 0, done: false, flash: 0, reveal: 0,
         };
       });
@@ -105,6 +110,7 @@ export const parejas: GameDef = mission({
         }
         return;
       }
+      const visible = Math.max(preview, closing) > 0.82 || c.reveal > 0.5;
       if (preview > 0) {
         // One full breath to find the second card even after an early tap.
         closing = Math.max(preview < 0.82 ? preview : 0.82 + 1.6 * ctx.speed, closing);
@@ -115,7 +121,7 @@ export const parejas: GameDef = mission({
         ice = 8;
         ctx.sfx("glass", { vol: 0.48 });
       } else if (c.tool === "turtle") {
-        rival = Math.max(0, rival - 0.24);
+        rival = Math.max(leak / 6, rival - 0.24);
         ctx.sfx("bubbles", { vol: 0.42 });
       } else if (c.tool === "r-seashell") {
         for (const a of cards) if (!a.done && a !== c && (a.x === c.x || a.y === c.y)) a.flash = 2;
@@ -139,7 +145,11 @@ export const parejas: GameDef = mission({
         first = null;
         recovered++;
         run++;
-        rival = Math.max(0, rival - 0.13);
+        if (leak && run === 6) {
+          leak = 0;
+          ctx.sfx("bubbles", { vol: 0.45 });
+        }
+        rival = Math.max(leak / 6, rival - 0.13);
         if (rival < 1) warning = 0;
         if (a.tool === "key" || c.tool === "key") {
           opened = true;
@@ -168,12 +178,25 @@ export const parejas: GameDef = mission({
         lock = 1.34 * ctx.speed;
         run = 0;
         sinking = 0.85;
-        // A first look is a fair guess: it only feeds the red bar. Missing a card you already turned over costs a heart.
-        if ((a.met && c.met) || cards.some((q) => q !== a && q.w.id === a.w.id && q.met)) {
+        // A blind flip can still be a first look, even in deep water.
+        const deepMiss = level >= 6 && visible;
+        if ((deepMiss && leak >= 3) || (a.met && c.met) || cards.some((q) => q !== a && q.w.id === a.w.id && q.met)) {
+          if (leak) rival = Math.max(0, rival - leak / 6);
+          leak = 0;
           rival += 0.1;
           ctx.answer(false, c.x + W / 2, c.y + H / 2, a.w);
         } else {
-          rival += 0.2;
+          if (level >= 6) {
+            leak = Math.min(6, leak + (deepMiss ? 3 : 2));
+            rival = Math.max(rival, leak / 6);
+            if (leak === 6) {
+              // Resolve the wave during the mismatch animation. No new
+              // prompt or listening timer runs while the wave breaks.
+              flood = 0.9 * ctx.speed;
+              lock = Math.max(lock, flood / ctx.calm + 0.1 * ctx.speed);
+              ctx.sfx("wave", { vol: 0.48 });
+            }
+          } else rival += 0.2;
           a.flash = c.flash = 0.9;
           ctx.sfx("bad");
           ctx.fx.burst(c.x + W / 2, c.y + H / 2, "#ff6a4a", 20);
@@ -186,11 +209,6 @@ export const parejas: GameDef = mission({
         shellTap = Math.max(0, shellTap - dt);
         sonar = Math.max(0, sonar - dt);
         sinking = Math.max(0, sinking - dt);
-        if (treasure > 0) {
-          const old = treasure;
-          treasure = Math.max(0, treasure - dt / ctx.speed);
-          if (old > 1.36 && treasure <= 1.36) ctx.sfx("sparkle", { vol: 0.5 });
-        }
         if (Math.max(preview, closing) > 0.82 && Math.max(preview, closing) <= dt + 0.82) ctx.sfx("slide", { vol: 0.45 });
         preview -= dt;
         closing = Math.max(0, closing - dt);
@@ -199,6 +217,11 @@ export const parejas: GameDef = mission({
           if (cards.includes(card)) flip(card);
         }
         ice -= dt;
+        if (flood > 0 && (flood -= dt * ctx.calm) <= 0) {
+          leak = warning = 0;
+          rival = 0.25;
+          ctx.hurt(360, deck + 74);
+        }
         if (preview <= 0 && ice <= 0 && !first && flips && lock <= 0) {
           rival += (dt * ctx.calm) / (75 - 10 * rank);
           if (rival >= 1) {
@@ -208,11 +231,22 @@ export const parejas: GameDef = mission({
             } else if ((warning -= dt * ctx.calm) <= 0) {
               warning = 0;
               ctx.hurt(360, deck + 74);
+              leak = 0;
               rival = 0.25;
             }
           } else warning = 0;
         }
-        if (lock > 0 && (lock -= dt) <= 0 && !first) {
+        // A queued second flip can start the chest in this very tick.
+        // Drive the overlay from the same countdown as the deal so that
+        // the first-touch pause never freezes a gem over the new cards.
+        const locked = lock > 0;
+        lock = Math.max(0, lock - dt);
+        if (treasure > 0) {
+          const old = treasure;
+          treasure = lock / ctx.speed;
+          if (old > 1.36 && treasure <= 1.36) ctx.sfx("sparkle", { vol: 0.5 });
+        }
+        if (locked && !lock && !first) {
           for (const c of cards) if (!c.done) c.open = 0;
           if (recovered === cards.length / 2 && !ctx.over) {
             buffered.length = 0;
@@ -261,6 +295,7 @@ export const parejas: GameDef = mission({
         g.fillRect(124, base + 31, 362, 16);
         g.fillStyle = ice > 0 ? "#92dfff" : "#57f3bd";
         g.fillRect(124, base + 31, 362 * Math.max(0, 1 - rival), 16);
+        if (leak) art(g, "r-bigwave", 486 - 362 * leak / 6, base + 38, flood > 0 ? 78 : 41, { rot: 0.12 * Math.sin(t * 4) });
         card(g, 522, base - 65, 168, 130, { fill: eyes ? "#0da6ad" : "#536885", fill2: "#102946", shadow: 0, r: 27 });
         art(g, "r-seashell", 573, base, shellTap > 0 ? 56 : 68, { rot: eyes ? Math.sin(t * 3) * 0.13 : 0 });
         txt(g, "×" + eyes, 644, base, { size: 39, color: "#e5ffff" });
@@ -295,7 +330,7 @@ export const parejas: GameDef = mission({
               fill: "#fffef9", fill2: c.done ? "#99e5cd" : c.pic ? "#d3ecff" : "#ffefd6",
               r: 22, shadow: 0, border: c === first ? "#ffbd36" : c.done ? "#39d1a0" : "#fff",
             });
-            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, { box: W - 12, bare: true });
+            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, { box: stage.wide && c.phrase ? Math.min(W - 12, H * 0.82) : W - 12, bare: true });
           } else {
             card(g, -W / 2, -H / 2, W, H, { fill: "#193f69", fill2: "#041b36", border: "#e6c188", r: 22, shadow: 0 });
             if (c.tool) {
@@ -320,7 +355,7 @@ export const parejas: GameDef = mission({
         if (treasure > 0) {
           const last = ctx.progress >= ctx.goal;
           const total = last ? 3.35 : level === 5 || level === 10 ? 2.4 : 1.9;
-          const f = clamp((total - treasure - 0.35) * 1.9, 0, 1);
+          const f = Math.min(clamp((total - treasure - 0.35) * 1.9, 0, 1), treasure / 0.28);
           if (!f) return;
           const y = (stage.free + stage.b) * 0.5;
           g.save();

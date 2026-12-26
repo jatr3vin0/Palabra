@@ -3,7 +3,7 @@
 | Game | R1 | R2 | R3 | R4 | Last commit subject |
 | --- | --- | --- | --- | --- | --- |
 | conecta | ✓ | ✓ | ⚠ | | conecta: hold through bends and restore power after a blackout |
-| parejas | ✓ | ✓ | | | parejas: ten different levels, dive for treasure with sonar |
+| parejas | ✓ | ✓ | ⚠ | | parejas: clear the chest before dealing and repair leaks with clean pairs |
 | bandejas | ✓ | ✓ | | | bandejas: ten different levels, run the market and ring the tip bell |
 | aviones | ✓ | ✓ | | | aviones: ten different levels, bank into the rescue and strike the fleet |
 | piedras | ✓ | ✓ | | | piedras: ten different levels, surf the salvage trail to the waterfall gate |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | ⚠ | | | crucigrama: ten different levels, spell a bridge past the rising tide |
 
 ## For Claude
+
+- Parejas L8, portrait. `src/quest/draw.ts:134` splits on any slash. With `tiene` in `src/quest/data/vocab5000.json` line 1 the meaning "he / she has" became just "he" on the answer card. Keep the shared verb with its alternatives or use a complete first gloss. Affects every game using meaning().
 
 - Conecta R3, L7 portrait. In `src/quest/data/pics.txt` line 294 the blue embrace for *el consuelo* read as a sofa to me. I chose an adult with a child twice instead and lost. Suggest a close-up of one person consoling another, with faces and arms recognizable at 50 px.
 - Crucigrama, same games/screen.ts:199,282–283 and games/coach.ts:158 strip overlap at 1/5/10. WebKit L5 upright also emitted a ResizeObserver notification after the win. Check Fit.tsx:9 and QuestApp.tsx:431. Cold WebKit L10 had no named boombig at the flag, see sound.ts:47–51,68–73.
@@ -1595,4 +1597,23 @@ WebKit portrait, game clock. I chose matches on screenshots. The input driver fo
 
 Three losses at twelve correct showed the longer circuits gave no recovery. Four clean links can now repair a heart, limited to one repair per eight goal words rounded up. Hold a destination through bends or trace by hand. A turn cue follows a committed choice and the rejected station stays outlined until the prompt changes. Portrait projects the long street vertically for five wider columns. Updated contract driver directions to follow the visible axis, no assertion changes. Both ten sheets reviewed before and after. Runs above are faster than the intended beginner pace because the visible board is matched in advance and a held destination takes bends automatically. Long unbroken words still shrink.
 
-Source type check clear. Contracts 80/80 upright and 80/80 armored sideways. WebKit taps 10/10. Inspectors clear including NOPIC and stretch. No FAST sound. Reckless 0/6 wins, five losses and one timeout. Supplementary WebKit phone sweep with the atlas preflight substitution still running at commit.
+Source type check clear. Contracts 80/80 upright and 80/80 armored sideways. WebKit taps 10/10. Inspectors clear including NOPIC and stretch. No FAST sound. Reckless 0/6 wins, five losses and one timeout. Supplementary WebKit phone sweep passed 10/10 with the atlas preflight substitution.
+
+### parejas
+
+I memorized each face-up deal from the screenshot. Taps on the two cards were 350 ms apart. The driver paused between pairs for the voice and card animation. Deliberate misses were moved off the final forced pair where necessary. The error column counts scored word errors, excluding speculative flips and flooding.
+
+| Level | Result | Seconds | Hearts | Gap s | Errors | Observation |
+|---|---|---:|---:|---:|---:|---|
+| 1 | Win | 56.27 | 2 | 4.70 | 1 | Before fix the new hand waited under a frozen chest. Saw all four deals clear on replay |
+| 2 | Win | 47.33 | 3 | 4.45 | 0 | Two-column deal, first guesses drained air |
+| 3 | Win | 59.23 | 3 | 4.10 | 0 | Five sets of three pairs |
+| 4 | Win | 59.97 | 3 | 4.10 | 0 | Four columns, last pair forced |
+| 5 | Win | 60.34 | 3 | 4.10 | 0 | Key and longer chest transition |
+| 6 | Win | 59.98 | 2 | 4.10 | 1 | Half tank then a heart |
+| 7 | Win → win | 72.98 | 3 → 2 | 4.10 | 0 | Wave cost a heart without marking a wrong word |
+| 8 | Win → win | 72.96 → 72.98 | 3 → 2 | 4.10 | 1 | Shared gloss issue above, visible miss on replay |
+| 9 | Win → win | 72.98 → 73.33 | 3 → 2 | 4.10 | 0 | Flood after repeated guesses |
+| 10 | Win | 85.92 | 2 | 4.10 | 1 | Six pairs per board, five deliberate misses |
+
+The queued final flip started its overlay a tick behind the lock. One countdown now controls both and fades the treasure before the deal. Added landscape phrase padding. Early shallow guesses still cost air. On deep dives a leak limits recovery until six clean pairs. Repeated visible mistakes cost a heart through the engine. Accumulated blind guesses can exhaust the tank and trigger a wave during the mismatch animation. Only levels 7–9 were replayed manually after the final pressure adjustment. All levels passed the final contracts (70 each orientation), WebKit tap and supplementary phone runs (10 each with the documented atlas substitution for phone), inspections and stretch. Both ten sheets viewed before and after, no FAST. No source type errors. Reckless play lost five runs and timed out once, no wins. Voice checked by playback events, no listening assessment.
