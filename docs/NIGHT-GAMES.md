@@ -48,7 +48,7 @@
 | honda | ✓ | | | | honda: own sounds, clean field |
 | arcoiris | ✓ | | | | arcoiris: own sounds, clean field |
 | carrera | ✓ | | | | carrera: own sounds, clean field |
-| misiles | | | | | |
+| misiles | ✓ | | | | misiles: own sounds, clean field |
 | modulo | | | | | |
 | ciempies | | | | | |
 | capsulas | | | | | |
@@ -124,3 +124,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **honda** Tap leads a moving stone and waits for the shield. Pull still uses aim and wind. Extended safe reading, moved shield below choices, reset stale ring. Painted retaliation, sling, armor, footfall and giant fall cues. WebKit 8 el pastor hit and wrong malo showed the thumb with a tumbling boulder. 28 contract cases, six clean inspections.
 - **arcoiris** Widened raised-shelf spacing so neighboring catch zones cannot overlap. Larger gems clear hero. Safe listening, missed gem removes stored ride, terrain landings, arc pitches, crabs and hazards. WebKit 10 toca, tap next cloud, luna reached ledge 3 with both words. First landing log silent, later cloud and crab cues present. 28 contract cases, six clean inspections.
 - **carrera** Fuel now meets the hood and stays visible, late picture taps wait for the lane change. Buffered nitro with ring, lower blink rates, engine, traffic, skid and pass sounds. Solver steers instead of just returning a point. WebKit buenos días 10 passed both vehicles and early nitro 1 fired after flor. Cold audio logged only switch. 34 contract cases, six clean inspections.
+- **misiles** Separated three launcher effects from interceptions, splits, repairs and wave clear. Seven FAST levels before, zero after. Cycle skips empty launchers without blocking resupply. Bigger pictures and safe reading. Landscape WebKit 10 ayer sent lateral blasts, x4 to x6. First audio log silent. 28 contract cases, six clean inspections.

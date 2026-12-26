@@ -88,11 +88,18 @@ export function skyline(c: GameCtx, radio = false) {
     tally = 0,
     perfect = true,
     stopped = false;
+  const soundAt = new Map<string, number>();
+  function cue(key: Parameters<GameCtx["sfx"]>[0], x: number, vol = 0.47, pitch = 0) {
+    const now = performance.now();
+    if (now - (soundAt.get(key) ?? -Infinity) < 155) return;
+    soundAt.set(key, now);
+    c.sfx(key, { pan: clamp((x - 360) / 480, -1, 1), vol, pitch });
+  }
   function supply() {
     if (!radio || call || c.over || c.progress >= quota()) return;
     targeted = false;
     call = c.round(3);
-    read = 3.2;
+    read = 3.8;
   }
   function activate() {
     if (!call) return -1;
@@ -102,7 +109,6 @@ export function skyline(c: GameCtx, radio = false) {
     reload = 1.65;
     if (!ok) {
       c.fx.burst(center(chosen), 665, "#ff5137", 32);
-      c.sfx("bad");
     }
     call = undefined;
     if (ok) ammo[chosen] += 3;
@@ -151,11 +157,11 @@ export function skyline(c: GameCtx, radio = false) {
   }
   function choose(i: number) {
     if (!call && !ammo[i]) {
-      c.sfx("bad");
+      cue("ratchet", center(i));
       return;
     }
+    if (i !== chosen) cue("flip", center(i), 0.32);
     chosen = i;
-    c.sfx("tick");
   }
   function send(p: Pt) {
     if (c.over || clear || read) return;
@@ -168,7 +174,7 @@ export function skyline(c: GameCtx, radio = false) {
     if (!ammo[chosen]) {
       const alt = ammo.findIndex((a) => a > 0);
       if (alt < 0) {
-        c.sfx("bad");
+        cue("ratchet", center(chosen));
         return;
       }
       chosen = alt;
@@ -188,7 +194,7 @@ export function skyline(c: GameCtx, radio = false) {
     });
     ammo[chosen]--;
     total++;
-    c.sfx("pop");
+    cue("pop", x, 0.49);
   }
   function field(x: number, y: number, secondary = false, station = -1) {
     fields.push({ x, y, life: 0, r: 14, combo: 0, secondary, station });
@@ -200,7 +206,7 @@ export function skyline(c: GameCtx, radio = false) {
     perfect = false;
     streak = 0;
     cities[i]--;
-    c.fx.burst(center(i), ground, "#ff8854", 16);
+    if (cities[i]) cue("fire", center(i));
     if (cities[i] === 0) {
       ammo[i] = 0;
       c.hurt(center(i), ground);
@@ -208,7 +214,8 @@ export function skyline(c: GameCtx, radio = false) {
         cities[i] = 1;
         ammo[i] = 3;
       }
-    } else c.sfx("bad");
+    }
+    c.fx.burst(center(i), ground, "#ff8854", cities[i] ? 16 : 38);
   }
   function update(dt: number) {
     if (c.over || c.lives <= 0) return;
@@ -249,7 +256,7 @@ export function skyline(c: GameCtx, radio = false) {
           cities[repair] = 1;
           ammo[repair] = 2;
         } else points += 350;
-        c.sfx("good");
+        cue(repair >= 0 ? "power" : "coins", center(priority));
       }
     }
     if (!call && reload <= 0 && c.progress < quota()) {
@@ -276,9 +283,10 @@ export function skyline(c: GameCtx, radio = false) {
       o.y = o.oy + (o.ty - o.oy) * f;
       if (f >= 1) {
         field(o.tx, o.ty, false, o.station);
+        cue(o.station === 0 ? "thunder" : o.station === 1 ? "field" : o.station === 2 ? "zapbig" : "boom", o.tx, 0.56);
         if (o.station >= 0) {
           c.fx.burst(o.tx, o.ty, colors[o.station], 28);
-          c.sfx("good");
+
           if (o.station !== 1)
             for (const sign of [-1, 1]) {
               const horizontal = o.station === 0;
@@ -310,14 +318,14 @@ export function skyline(c: GameCtx, radio = false) {
       if (Math.hypot(s.x - truck, s.y - 661) < 42) {
         truck = 900;
         stopped = true;
-        c.sfx("bad");
+        cue("metal", s.x);
       }
       if (s.split && s.y >= 451) {
         s.split = false;
         split++;
         spawn(s.x, s.y, (s.city + 2) % 3, false);
         spawn(s.x, s.y, (s.city + 1) % 3, false);
-        c.sfx("tick");
+        cue("whip", s.x);
       }
       for (const f of fields)
         if (Math.hypot(f.x - s.x, f.y - s.y) < f.r + 11) {
@@ -332,6 +340,7 @@ export function skyline(c: GameCtx, radio = false) {
           if (!f.combo && f.station >= 0 && cities[f.station]) {
             refill(f.station, 2);
             cities[f.station] = 2;
+            cue("gear", center(f.station), 0.36);
             c.fx.burst(center(f.station), base, "#8affe8", 12);
           }
           f.combo++;
@@ -342,9 +351,10 @@ export function skyline(c: GameCtx, radio = false) {
           combo = Math.max(combo, f.combo);
           saved++;
           s.gone = true;
-          c.fx.burst(s.x, s.y, "#ffed91", 10);
+          cue(f.combo >= 3 ? "bell" : "popbig", s.x, 0.45, Math.min(f.combo, 6));
+          c.fx.burst(s.x, s.y, "#ffed91", 18);
           field(s.x, s.y, true);
-          c.sfx("good");
+
           break;
         }
       if (!s.gone && s.y >= ground) impact(s);
@@ -353,6 +363,7 @@ export function skyline(c: GameCtx, radio = false) {
     if (sent === count && plane <= 360 && !stars.length && c.lives > 0 && (!radio || c.progress >= quota())) {
       stock = ammo[0] + ammo[1] + ammo[2];
       clear = 2.95;
+      cue("confetti", 360, 0.71);
       for (let j = 0; j < 3; j++)
         if (cities[j]) c.fx.burst(center(j), 330 + 70 * (j % 2), colors[j], wave === 4 ? 55 : 24);
       tally = 0;
@@ -360,7 +371,7 @@ export function skyline(c: GameCtx, radio = false) {
       points += cities.filter(Boolean).length * 300 + stock * 30;
       if (perfect && !stopped) c.extraCoins += 3;
       c.extraCoins += Math.min(3, Math.floor(stock / 3));
-      c.sfx("good");
+
     }
   }
   function pilot() {
@@ -393,11 +404,17 @@ export function skyline(c: GameCtx, radio = false) {
     if (call && sent === count && !stars.length) return { pad: index < 0 ? chosen : index, x: 360, y: 325 };
   }
   function control(d: Dir) {
-    if (d === "left" || d === "right") choose((chosen + (d === "left" ? 2 : 1)) % 3);
+    if (d === "left" || d === "right" || d === "down") {
+      // Skip an empty launcher when cycling. Any supply can reload its own pad.
+      for (let step = 1; step <= 3; step++) {
+        const i = (chosen + step * (d === "left" ? 2 : 1)) % 3;
+        if (call || ammo[i] || step === 3) return choose(i);
+      }
+    }
     else if (d === "up") {
       const p = targeted ? aim : track(chosen);
       send(p ?? aim);
-    } else choose((chosen + 1) % 3);
+    }
   }
   function launch(i: number) {
     if (i < 0 || !call) return;
@@ -482,13 +499,13 @@ export function skyline(c: GameCtx, radio = false) {
       const x = center(j);
       glass(g, x - 98, 691, 196, 114, j === chosen ? "#196676" : "#33345c");
       const w = call?.options[j];
-      if (w && call) c.item(g, w, call.mode, x - 24, 748, 84, { box: 98, hl: +(c.hintOn && call.target === w) });
+      if (w && call) c.item(g, w, call.mode, x - 24, 746, 94, { box: 98, hl: +(c.hintOn && call.target === w) });
       // Keep city health inside the pad, above the right thumb.
       label(g, "×" + ammo[j], x + 59, 728, 26);
       label(g, ["×", "◆", "◆◆"][cities[j]], x + 59, 768, 26, cities[j] ? "#ffda78" : "#ff645c");
       line(g, x - 83, 694, x + 83, 694, colors[j], 5);
       if (w) {
-        ring(g, x - 24, 748, 50 + Math.sin(c.t * 5) * 3, colors[j]);
+        ring(g, x - 24, 746, 56 + Math.sin(c.t * 5) * 3, colors[j]);
         label(g, ["↔", "◎", "↕"][j], x + 19, 670, 32, colors[j]);
       }
       if (chosen === j) label(g, "▼", x - 23, 668, 30, "#ffe587");
@@ -523,7 +540,7 @@ export function skyline(c: GameCtx, radio = false) {
           targeted = true;
           aim.x = clamp(p.x, 25, 695);
           aim.y = clamp(p.y, 230, 635);
-          c.sfx("tick");
+          cue("tick", aim.x);
           c.fx.burst(aim.x, aim.y, "#8affff", 10);
           read = reading(c, 0);
         } else send(p);
