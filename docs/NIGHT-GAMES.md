@@ -9,7 +9,7 @@
 | piedras | ✓ | ✓ | | | piedras: ten different levels, surf the salvage trail to the waterfall gate |
 | simon | ✓ | ✓ | | | simon: ten different levels, hold the bridge with an ordered drum reply |
 | frases | ⚠ | ⚠ | | | frases: ten different levels, ring the crossing bell to brace the next bridge |
-| ahorcado | ⚠ | | | | ahorcado: own sounds, clean field |
+| ahorcado | ⚠ | ⚠ | | | ahorcado: ten different levels, spell the rescue and land the balloon on a moving deck |
 | laberinto | ✓ | | | | laberinto: own sounds, clean field |
 | empuja | ✓ | | | | empuja: own sounds, clean field |
 | escalada | ✓ | | | | escalada: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Intermittent WebKit “ResizeObserver loop completed with undelivered notifications.” Ahorcado phone levels 5 and 6 around results, also level 1 sideways after the win. No observer in rope.ts. Check Fit.tsx:9, games/screen.ts:292 and QuestApp.tsx:431 with an observer trace while the results panel mounts. Compare sizes before writing dimensions back, and defer feedback into the next frame. Three instrumented runs did not reproduce so the exact callback is unconfirmed.
 
 - scripts/qa/phone-check.cjs:45–50, 241–269 and 287–295. With just the atlas preflight corrected, Frases showed LATE on every level. A trace in WebKit showed a full yard and an empty text array every frame. engine.ts:181 saves fillText before watch patches its prototype. Install a forwarding observer with addInitScript before navigation and enable collection in watch. Retain the existing position, time, visibility and exact word checks. Also applies to Deletrea. Used a temporary copy outside the repository to check this independently.
 
@@ -314,3 +316,28 @@ On the normal-speed WebKit palace run I captured 15 calls after attaching the li
 The first phone runs showed LATE even after correcting the tiles' reported centers to the lettering. Tracing found zero text calls in the observer. With the early observer and atlas corrections above, 10/10 WebKit levels passed. Suppressing the canvas lettering in a separate negative control failed LATE 1/1 as intended. The repository phone script itself still needs the shared changes. Reviewed all 40 captures, both ten sheets, the final jump and the normal-speed WebKit approach, answer, error, win and loss at 1/5/10 both ways. Held the cars level during flight after the sideways ruler flagged shearing. Three repeated stretch runs clean. 140/140 contracts, no reckless wins, clean upright and no-picture fields, no FAST, no src diagnostics. The three landscape checks still flag the shared confirmation strip. The bell can cross the departing final car briefly after scoring. The later night crossing relies on an earlier switch pattern. Watch for repetition in round three.
 
 A rotation probe initially missed the third wagon at L8. The screenshot put mío at y230 while the probe tapped y210 using the full board height, ignoring the cropped stage. Tapping the actual drawn text after rotating on the second tap passed 30/30 with three hearts. The committed tap strategy follows the painted word positions and the spoken sentence. All ten WebKit levels passed. A second audio run caught a nonzero bell on every level that offers it.
+
+### Ahorcado · Land the basket
+
+Before, watched the approach, success, mistake, loss and win both ways at 1/5/10. Tapped L A G O at the lake and then an incorrect I on the head picture. The rescue rose through the prompt, leaving unused answers behind. Identical lagoon and jaws across ten stages. The vertical drop could record a vocabulary error without a wrong letter. In landscape the sign fills a long blank plank. Considered catching the bat, aiming a rescue net or steering a balloon onto a deck. Chose a timed basket landing because completing the word gives the player a visible destination and a chance to improve the next rescue.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Lagoon, stationary letters and a steady raft with an automatic rescue | Yes | 48 | 3 |
+| 2 | River bend, buoy and a full swing for timing the landing | Yes | 50 | 3 |
+| 3 | Jungle falls, floating letters and a moving raft | Yes | 60 | 3 |
+| 4 | Marsh, opposing rows, channel buoy and moving raft | Yes | 60 | 3 |
+| 5 | Frozen river, drifting ice and a smaller window on the floe | Yes | 65 | 3 |
+| 6 | Sunset harbor, a crosswind shifts balloon rows and basket, sailboat | Yes | 64 | 3 |
+| 7 | Crystal cave, flying bat, three ranks upright and wind at sea | Yes | 74 | 3 |
+| 8 | Open sea, whirlpool and longer deck traverse | Yes | 69 | 3 |
+| 9 | Night watch, beacon with gusts, bat and long traverse | Yes | 80 | 3 |
+| 10 | Golden city, violet rescue ship and a fleet sails in on the last word | Yes | 74 | 3 |
+
+The first revision let the blind armored player win level 2 with nine failed rescues. Correct letters now buy altitude but never repair broken lines. A second unprotected spelling error loses the word. After the fix, three consecutive full armored contracts passed and a separate 50 blind runs per level with armor won zero of 500. A second tap in a burst balloon's footprint cannot spill into the next row. Waiting before the first letter is safe. Once moving, a timeout or a bat can take a heart but never records a wrong word. In each level I tested a 45-second idle period, a timed landing, one absorbed miss, a broken line and a forced descent. All ten ended with two hearts, one credit and zero vocabulary errors.
+
+Manually popped T R E S, tapped the star as the plumb line crossed it and saw the buoy beside the next passenger. The line highlights only after solving. The boat catches late players without a bonus. Replaced the hanging box with a wicker basket, squared the clue sign, moved the water below the spelling, closed the gaps between waves on the wide screen and kept impacts off the lettering. The first transition could jump 31 points in one frame. Faded out the boat and eased the incoming balloons to full brightness.
+
+Normal-speed WebKit voice traces after the first call at levels 1 and 10 showed 7/7 and 15/15 playing and ended, no voice overlap, 17–47 ms to playing. In the level 1 run all seven recorded pops during speech started with a 0.36 mixer gain target. Verified the reduced setting, not the perceived loudness on an iPhone. The first takeoff and landing were not logged in that run, consistent with the shared audio warmup issue. The kit adds wind, a release flap, wooden landing, sleigh bells over ice, water on boats and sparkle for a clean drop.
+
+Final 140/140 contracts, tap 10/10 spelling the call from painted letters, WebKit phone 10/10 with atlas preflight correction. Inspected all 40 phone pictures, 24 extra L5/6 captures, both ten sheets and both finales. No FAST, no stretch, no src diagnostics, no reckless wins. Three additional L10 inspections found no cut. Upright and no-picture inspections clean. All three sideways inspections flag the shared confirmation clipping. The normal-speed 1/5/10 WebKit wins and losses worked both ways but the L1 sideways win still logged a shared resize error. Earlier phone runs flagged the same error at 5 and 6. Three separate L5 replays passed, L6 passed twice then reproduced, then three instrumented L6 runs passed. Keep flagged. The quick driver beats the first two stages under a minute and can finish before the first bat comes close.
