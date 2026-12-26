@@ -108,9 +108,11 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const seller=()=>light&&s.valley&&!s.n&&!extra
+ const sealFight=()=>light&&s.valley&&!!s.arena&&!extra
  const balcony=()=>light&&s.palace&&!s.n&&!extra
  const watchful=()=>light&&s.lions&&!s.n&&!extra
  const warning=()=>light&&s.maul&&!s.n&&!extra
@@ -539,6 +541,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     const near=s.rails.some((x:number)=>x>=s.x-.38&&x-s.x<4.8)
     now.press=near&&s.ground?['up']:[]
    }
+   if(seller()){
+    now.es=s.phase?'La tienda vende imanes.':''
+    now.press=[]
+   }
    if(balcony()){
     now.es=s.phase&&!s.ladder?'Sube en la cabina.':''
     now.press=s.ladder?[]:s.phase===2&&Math.abs(s.x-15)<1.05?['down']:['right']
@@ -630,14 +636,19 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    const secondBeat=s.phase>0&&(side
     ?move==='bounce'&&game.task()[3].slice(0,s.phase).some((b:any)=>b[3]==='bounce')
     :move==='slam'&&game.task()[3].slice(0,s.phase).some((b:any)=>b.move==='slam'))
-   if(!move||automaticBread||secondBeat||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss'&&!courier()&&!zero()&&!watchful())now.es=''
+   if(!move||automaticBread||secondBeat||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss'&&!courier()&&!zero()&&!watchful()&&!seller())now.es=''
+  }
+  if(sealFight()){
+   const jump=s.arena>=2
+   now.es=jump?(s.counters===0?'Salta sobre el sello.':''):['¡Izquierda!','Salta la onda.','¡Agáchate!'][s.counters]
+   now.press=jump?['up']:s.counters===0?['left']:s.counters===1?['up']:['down']
   }
   lastCue=now
   const b=controls().s as any,label=String(b.nearLabel||'').toLowerCase()
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<.12)return;spoken=key;still=quiet=0
-   if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
+   if(light&&!extra&&!sealFight()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(wallTime()-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,wallTime());say(now.es,'task');return}
@@ -751,7 +762,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?.89:1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -765,6 +776,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    // who wants to go back can still steer with either thumb.
    // Glide to a safe takeoff point. A tap anywhere along the
    // approach can carry the pilgrim onto the waiting raft.
+   if(sealFight()&&s.arena>=2&&!axis&&thumb===-1)move=clamp((game.seal()-s.x)*3-s.vx*.07,-1,1)
    if(balcony()&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
    if(light&&s.lions&&!extra&&target!==null&&!s.phase&&s.z-s.n*length<4.44&&thumb===-1&&!axis){
     move=clamp(-s.x*3-s.vx*.07,-1,1)
@@ -815,7 +827,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     // The current carries the bread to the ducks. Let the child make
     // the throw when the Action button lights, without a second steer.
     const followDove=courier()&&game.goal().move==='deliver'
-    target=zero()||watchful()||followDove||course.id===1&&game.goal().move==='toss'?game.goal().x:null
+    target=zero()||seller()||watchful()||followDove||course.id===1&&game.goal().move==='toss'?game.goal().x:null
    }
    if(light&&!finalFlight&&s.awarded===tasks.length)break
    gestureStep(1/120,held)

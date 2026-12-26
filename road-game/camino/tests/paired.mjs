@@ -283,3 +283,31 @@ for(const c of entries)for(const [room,zone] of (c.words?[]:c.sections).entries(
  }
 }
 assert.equal(calls,7)
+
+// The valley used to hit on the run to the seller and again every
+// few seconds at the seals. Wait a minute at each attack, then act.
+{
+ const c=entries.find(c=>c.id===19)
+ const first=run(c,1,()=>{}),body=first.s
+ Object.assign(body,{paired:true,engaged:true,z:3.4,halo:0})
+ const hearts=body.lives
+ first.step(1/120,0)
+ assert(body.parryAt>=0)
+ assert.equal(body.lives,hearts)
+ for(const counters of [0,1,2]){
+  const marks=[],g=run(c,1,k=>{if(k==='report')marks.push(k)}),s=g.s
+  const n=15+counters*2
+  Object.assign(s,{paired:true,engaged:true,n,counters,arena:.01,z:n*length+23,phase:c.words[n][3].filter(b=>b.move!=='miss').length,halo:0})
+  for(let i=0;i<7200;i++)g.step(1/120,0)
+  assert(s.arena>1.4&&s.arena<1.51)
+  if(counters===1)g.jump()
+  for(let i=0;i<260&&s.arena<2;i++)g.step(1/120,counters===0?-1:0,counters===2)
+  for(let i=0;i<960;i++)g.step(1/120,Math.max(-1,Math.min(1,(g.seal()-s.x)*3-s.vx*.07)))
+  assert(s.arena>6)
+  g.jump()
+  for(let i=0;i<160&&s.arena;i++)g.step(1/120,0)
+  assert.equal(s.counters,counters+1)
+  assert.equal(s.deaths,0)
+  assert.equal(marks.length,0)
+ }
+}

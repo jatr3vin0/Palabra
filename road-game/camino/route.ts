@@ -357,6 +357,9 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
      s.tested=true;
      const safe=s.counters===0?s.x<-.8:s.counters===1?s.y>.48:hold||s.brake;
      if(!safe&&!(s.guardian&&s.brake)){
+      // The shield holds this attack. A late dodge, jump or block
+      // still releases it, with no loop of lost hearts.
+      if(s.paired){s.arena=1.49;s.tested=false;return}
       if(contact(['Muévete a la izquierda','Salta la onda','Mantén Acción'][s.counters], 'arena/'+s.counters+'/'+Math.floor(s.clock/3))){
        s.arena=.01;s.tested=false;s.hit=.42;send('buzz');return
       }
@@ -367,7 +370,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
     if(a>=2){
      if(Math.abs(s.x-seal())<1&&s.y>.4)s.crossed=true;
      if(s.crossed&&Math.abs(s.x-seal())<1&&!s.y){s.counters++;s.arena=0;collect(8);send('gem');flash(s.counters===3?'¡El valle está libre!':'¡Sello recuperado!')}
-     else if(a>6){send('impact','Tiempo · Repite el sello');s.arena=.01;s.tested=s.crossed=false}
+     else if(a>6&&!s.paired){send('impact','Tiempo · Repite el sello');s.arena=.01;s.tested=s.crossed=false}
     }
     return
    }
@@ -375,7 +378,8 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    const b=goal(),cave=s.n>=5&&s.n<10&&s.x<-.9;
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
    if(s.n<15&&dist>3&&dist<4&&!cave&&!s.y&&!s.brake&&!hold&&!s.mask&&Math.abs(s.x-Math.sin(s.enemyTime+s.n)*1.65)<1&&!s.hit){
-    s.hit=.7;if(contact('Fuego · Salta o mantén Acción')){s.slow=1.3;s.v=4;send('buzz')}if(s.done)return
+    if(s.paired){s.hit=.7;s.parryAt=s.clock;send('guarded')}
+    else {s.hit=.7;if(contact('Fuego · Salta o mantén Acción')){s.slow=1.3;s.v=4;send('buzz')}if(s.done)return}
    }
    if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    s.z+=dt*(s.cart?6:hold||s.brake?2.1:s.slow?2.3:s.sprint||s.hunt?5.9:cave?3.18:3.91)
