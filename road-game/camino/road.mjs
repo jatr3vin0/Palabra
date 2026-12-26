@@ -4503,7 +4503,7 @@ function platform(course         ,seed       ,send                              
     if(Math.abs(s.x-x)<.9){s.v=12;s.jumps=1;coin(3);earn();return}
    }
   }
-  if(s.dust&&!s.clean&&s.y<1.25&&s.body<=1){
+  if(s.dust&&!(s.paired&&(op==='push'||s.chaser>=0))&&!s.clean&&s.y<1.25&&s.body<=1){
    for(const p of items[s.room])if(p.art==='vent'&&Math.abs(s.x-p.x)<1.15&&vent(p)<1.4){
     if(s.v>0)s.v=Math.max(s.v,13);else s.wind=.21
    }
@@ -4553,6 +4553,9 @@ function platform(course         ,seed       ,send                              
   // Jumping to the candle sign already chose its flame. Pick it up
   // at the start of the run and let the child push the barrel.
   if(s.paired&&s.dust&&!s.n&&op==='take'&&k==='fire'&&near(x,y,.88)){
+   down();send('autoPress');return
+  }
+  if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
   if((course.id!==2||s.phase)&&solidActions.has(op)&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
@@ -17897,7 +17900,14 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // (milk smashing the boxes, for instance) needs no second command.
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
-   if(candle()&&!s.phase){now.es='';now.press=[]}
+   if(candle()){
+    if(!s.phase){now.es='';now.press=[]}
+    // Call the candle during the last rolls, before take-off.
+    if(move==='push'&&s.pushed>8.3||move==='light'){
+     now.es='Enciende la vela.'
+     if(move==='light')now.press=s.ground&&s.y<1?['up']:[]
+    }
+   }
    if(runway()){
     // The bell launches the plane almost immediately. Call the
     // destination while the child is approaching, not after takeoff.

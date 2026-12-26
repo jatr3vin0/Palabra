@@ -516,7 +516,14 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   // (milk smashing the boxes, for instance) needs no second command.
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
-   if(candle()&&!s.phase){now.es='';now.press=[]}
+   if(candle()){
+    if(!s.phase){now.es='';now.press=[]}
+    // Call the candle during the last rolls, before take-off.
+    if(move==='push'&&s.pushed>8.3||move==='light'){
+     now.es='Enciende la vela.'
+     if(move==='light')now.press=s.ground&&s.y<1?['up']:[]
+    }
+   }
    if(runway()){
     // The bell launches the plane almost immediately. Call the
     // destination while the child is approaching, not after takeoff.

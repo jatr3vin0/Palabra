@@ -138,3 +138,17 @@ for(const start of [3,7]){
  assert.equal(events.filter(k=>k==='bell').length,1)
  assert(peak>2.9)
 }
+
+// A running jump carries the flame straight to the candle.
+{
+ for(const offset of [0,10,20]){
+  const g=platform(entries.find(c=>c.id===6),7,()=>{}),s=g.s
+  s.engaged=s.paired=true
+  for(let i=0;i<820&&!s.n;i++){
+   if(i===658+offset)g.jump()
+   g.step(1/120,1,false)
+  }
+  assert.equal(s.n,1,'jump offset '+offset)
+  assert(s.lit)
+ }
+}
