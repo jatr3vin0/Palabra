@@ -184,7 +184,7 @@ function hudRows(shell: HTMLElement, w: number, h: number, ox: number, oy: numbe
   });
   // The note "you won a card": in its true shape, over the way to the flag, upright and sideways: never on the hearts, the word, an answer or a thumb button.
   const z = 0.52 * k, note = (n: string, v: string) => shell.style.setProperty(`--t-${n}`, v);
-  note("l", ((upright ? w * 0.855 : w * 0.46 - 58 * k) - x0) / ox + "px"); note("t", (upright ? 6 : 3) / oy + "px"); note("a", "-100%"); note("x", String(z / ox)); note("y", String(z / oy));
+  note("l", ((upright ? w * 0.855 : w * 0.46 - 40 * k) - x0) / ox + "px"); note("t", (upright ? 6 : 3) / oy + "px"); note("a", "-100%"); note("x", String(z / ox)); note("y", String(z / oy));
 }
 
 export function mobile() {
