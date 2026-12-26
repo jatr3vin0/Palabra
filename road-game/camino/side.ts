@@ -45,7 +45,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  const tide=()=>Math.cos(s.clock*1.64+seed*.3);
  const cage=(x:number)=>s.inn&&s.steady?1:s.stopper?0:(1+Math.sin(s.clock*1.8+(x===64?Math.PI:0)))*.5;
  const rakeX=(x:number)=>x+(s.halt?0:6*Math.sin((s.paired?s.enemyTime:s.clock)*1.65+x+seed*.12));
- const swingX=(x:number)=>x+(s.steady&&x===49?5:0)+Math.sin(s.clock*1.85+seed*.09+x)*((s.clean||s.steady)?2.1:5.3);
+ const swingX=(x:number)=>x+(s.steady&&x===49?5:0)+Math.sin((s.paired?s.enemyTime:s.clock)*1.85+seed*.09+x)*((s.clean||s.steady)?2.1:5.3);
  const wrongButtons:Record<string,string>={
   land:'Aterriza sobre la plataforma',jump:'Salta',bounce:'Salta y cae encima',
   bump:'Golpea desde abajo',paint:'Salta para marcar la luz',catch:'Salta encima',
@@ -380,7 +380,11 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(axis)s.dir=Math.sign(axis);
   if(s.roofs&&!s.helmet)for(const p of items[s.room])if(p.art==='jet'&&tray(p.x)>.2&&near(p.x,0)&&s.ground){s.v=15;s.jumps=1;s.ground=false;send('water')}
   if(s.inn&&!s.halt)for(const p of items[s.room])if(p.art==="platter"&&near(p.x+6*tray(p.x),p.y,.68)&&s.ground){s.halt=2;if(contact('Charola caliente · Salta','Charola caliente/'+p.x)){s.v=6;s.vx=-5;s.ground=false;flash('¡Charola caliente!');send('buzz')}if(s.done)return}
-  if((s.roots||s.trial||s.tombs)&&!s.stun&&!s.ghost&&!hold)for(const p of items[s.room])if(p.art==='pendulum'&&near(swingX(p.x),p.y,.6)){
+  if((s.roots||s.trial||s.tombs)&&!s.stun&&!s.ghost&&(!hold||s.paired))for(const p of items[s.room])if(p.art==='pendulum'&&near(swingX(p.x),p.y,.6)){
+    if(s.paired){
+     if(!p.taken){p.taken=true;coin(1)}
+     continue
+    }
     s.stun=2.5;if(contact('Cadena · Mantén Acción','Cadena/'+p.x)){s.wind=.9;s.vx=-8;flash('Mantén Acción')}if(s.done)return
    }
    if(s.work&&!s.halt&&!s.stun)for(const p of items[s.room]){
@@ -465,7 +469,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }

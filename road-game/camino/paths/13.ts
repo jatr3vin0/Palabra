@@ -1,7 +1,7 @@
 import {scenePath} from '../side-script.ts';
 export const sleepers=scenePath(13,'La Hondonada de los Tres Durmientes','La Cruz','La Cruz y la Colina',`
 La raíz hueca|144
-3:23:2 25:44:3.8 48:69:2.3 73:88:4 93:112:2 118:140:3.5
+3:23:2 22:44:3.8 48:69:2.3 73:88:4 93:112:2 118:140:3.5
 17:0:pendulum 38:3.8:pendulum 69:0:pendulum 99:2:pendulum 121:0:pendulum
 vamos|Di «vamos» y guía al niño hasta la cuerda de salida.|Busca al niño de la izquierda.|8:0:child:take 13:0:guard:wrong 23:0:chain:climb:3.8 32:3.8:flag:serve
 calle|Entra en la calle de las casas y toca la puerta del fondo.|El sendero de pinos sale de la calle.|42:0:house:walk 48:0:pine:wrong 59:0:door:open
