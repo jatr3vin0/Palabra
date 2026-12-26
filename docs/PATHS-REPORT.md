@@ -16,7 +16,7 @@
 | 14 La Hondonada de los Tres Durmientes | ✓ | review | — | — | 7fbbb406 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
 | 15 La Colina Dificultad | ✓ | review | — | — | cb210f0f | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
 | 16 El Cenador de la Colina | ✓ | review | — | — | 292a50bd | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
-| 17 El Paso del Gigante Grim | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
+| 17 El Paso del Gigante Grim | ✓ | review | — | — | e3512e65 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
 | 18 El Paso de los Leones Encadenados | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
 | 19 El Palacio Hermoso | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
 | 20 El Valle de la Humillación | ✓ | — | — | — | dc9c07a6 | — | — | 21/24 |
@@ -349,11 +349,21 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — A giant who filled the pass dwindles into the distance.
 - Replay — Drop below the ink platform for a shard, or find the high ledge above the guard.
 - Before — Striking fire against blue rock. Grim disappears from the story too soon. The old stage hit twice. 298 s, 27–28 listening issues.
+- After — Jump to the ink. Fire marks the approaching wave. The shield catches it on a late jump. Help the traveller and retreat. Great-heart drives Grim back when the words land.
+- Checks — 235–237 s, 41% speech, ≥859 ms in films. Two touch deliveries, six matches, 18 guessing losses, six wild runs and 92 source checks passed. After sound changes both full runs, WebKit, turn and four shared roads passed. Zero cuts.
+- 1–3 — Both signs clear. Guessing loses. Deliberately missing the wave and shield kept the traveller in place.
+- 4–6 — 25 words heard three times or more. The red wave call ends 810 ms before jumping and the retreat call ends before reaching safety. Healing gives the chase a purpose.
+- 7–9 — Grim looms above falling stones. Five shield strikes push him into the distance. Good scale, busy at the edges.
+- 10–12 — Landing is visible through sparks. Cues short. I would replay for the rail jumps.
+- Open — Compare the fire against the lions in round four. Tomorrow’s recall needs a family test.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Wave and retreat sent the hero back | 17 | Hold the wave at contact and leave the retreat open in side.ts. | paired waits six seconds then clears both |
+| Hand and foot sounds too close | All accelerated roads | Space by elapsed time in host.ts. | road-ear checks rapid sounds |
+| Shard flash hid the next jump | All | Gold sparks skip the pilgrim and the glow has a clear centre in feedback.ts. | Road 17 at 5.7–6.6 s, ten frames a second |
 | Thorns after taking the star | 16 | The guard step spent protection inside a continuous hedge. Clear adjacent thorns as part of the same crossing in side.ts. | paired walks past x=24, both ear runs |
 | Missed rail barriers returned the cart to the start | 15, 17, 19, 23, 25, 26, 33 | Wait at the pole until a jump clears it. No second grade or heart lost. | paired on nine rides, paired-replay |
 | Flash behind dove | 15 | Fade daylight through a painted window with the opening cycle in side-view. | paths sideways at escoge |
