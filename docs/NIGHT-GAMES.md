@@ -11,7 +11,7 @@
 | frases | ⚠ | | | | frases: own sounds, clean field |
 | ahorcado | ⚠ | | | | ahorcado: own sounds, clean field |
 | laberinto | ✓ | | | | laberinto: own sounds, clean field |
-| empuja | | | | | |
+| empuja | ✓ | | | | empuja: own sounds, clean field |
 | escalada | | | | | |
 | columnas | | | | | |
 | pildoras | | | | | |
@@ -81,3 +81,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **frases** Wagons stay on visible sidings and reverse instead of teleporting. Removed the pointer that gave the answer away. Airborne cars pass behind remaining choices. Couplers lock on arrival, the whistle marks takeoff and wheels thump on landing. Manually tried a wrong wagon and assembled two sentences. All 28 contracts, src and three upright inspections clean. Three landscape inspections flag the shared strip above. Both ten-level portrait sheets reviewed.
 - **ahorcado** Removed first-letter giveaway and offscreen wrapping. Lit letters stay painted outside the beam and flights go behind choices. The crow and sinking wait for play. Distinct pops, crow, snap and lift cues. Manually spelled el cactus in level 10 WebKit landscape including both Cs from one tap. Contracts and portrait clean. Shared landscape confirmation strip flagged, see For Claude.
 - **laberinto** Wrong choices used to reveal the next target. Cleared stale movement on arrival and raised pictures off patrols. Added ground-specific steps, keys, gates, warnings and landing cues. Manually tried a miss, then pájaro and barro. Concurrent WebKit stalled, serial taps passed 1/5/10. 28 contract cases, six clean inspections.
+- **empuja** Landing arrows now execute charged pushes. Crates slide and stamp onto pads. Surface footsteps, hydraulic boosts, switches and undo cues replace generic ticks. WebKit manual play confirmed la flecha → crate → arrow moved two squares and docked. 28 contract cases, six clean inspections.

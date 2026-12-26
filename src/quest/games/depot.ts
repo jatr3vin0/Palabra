@@ -212,8 +212,11 @@ export function depot(c: GameCtx, radio = false) {
     energy = 1;
     loading++;
     par++;
-    if (room < 4) s.open = true;
-    c.sfx("flip");
+    if (room < 4 && !s.open) {
+      s.open = true;
+      c.sfx("flip", { vol: 0.55 });
+    } else c.sfx("power", { vol: 0.48 });
+    if (c.progress >= quota()) c.setPrompt({ say: "", sub: "▣ + ▣" });
     c.fx.burst(X(s.m), Y(s.m), "#61fff2", 24);
     if (filled(s.b)) finishRoom();
   }
@@ -223,11 +226,16 @@ export function depot(c: GameCtx, radio = false) {
       return;
     }
     clear = 1.3;
+    c.sfx("bell", { vol: 0.62 });
     for (const dock of pads) c.fx.burst(X(dock), Y(dock), "#fcd65c", 30);
-    c.sfx("good");
+
   }
   function afterMove(push: boolean) {
-    if (push) energy = 0;
+    if (push) {
+      energy = 0;
+      const previous = history[history.length - 1];
+      if (s.b.some((a, j) => a !== previous.b[j] && pads.includes(a))) c.sfx("stamp", { vol: 0.62 });
+    }
     if (filled(s.b)) {
       finishRoom();
       return;
@@ -235,7 +243,7 @@ export function depot(c: GameCtx, radio = false) {
     if (!plan()) {
       stuck = true;
       job = [];
-      c.sfx("bad");
+      c.sfx("brake");
       return;
     }
     if (push || ++stride >= 3) dispatch();
@@ -341,18 +349,31 @@ export function depot(c: GameCtx, radio = false) {
     }
     return stops[d];
   }
+  const steps = ["stepwood", "stepstone", "stepdirt", "stepgrass", "stepsnow"] as const;
+  let footAt = 0, bumpAt = 0;
+  function foot() {
+    if (performance.now() < footAt) return;
+    footAt = performance.now() + 135;
+    c.sfx(steps[(yard + room) % 5], { vol: 0.51, pan: (X(s.m) - 360) / 460 });
+  }
+  function bump() {
+    if (performance.now() < bumpAt) return;
+    bumpAt = performance.now() + 220;
+    c.sfx("tick", { vol: 0.42 });
+  }
   function press(d: number) {
     if (clear || c.over) return;
     if (call) {
       const index = sockets.indexOf(d);
       if (index < 0) {
-        c.sfx("tick");
+        bump();
         return;
       }
       deliver(index);
       return;
     }
     if (d === 5) {
+      c.sfx("ratchet");
       load(true);
       return;
     }
@@ -365,8 +386,8 @@ export function depot(c: GameCtx, radio = false) {
         last = s.m;
         clock = 0;
         stuck = !plan();
-        c.sfx("flip");
-      }
+        c.sfx("servo");
+      } else bump();
       return;
     }
     if (room === 4) {
@@ -380,7 +401,18 @@ export function depot(c: GameCtx, radio = false) {
       last = s.m;
       s = u;
       clock = 0.12;
-      if (d === 6 && radio) c.say(T.switchD);
+      if (d === 6) {
+        c.sfx("lever");
+        if (radio) c.say(T.switchD);
+      } else {
+        const prev = history[history.length - 1];
+        if (u.crack && !prev.crack) c.sfx("shatter");
+        else if (u.open && !prev.open) c.sfx("gate");
+        else if (u.lit && !prev.lit) c.sfx("switch");
+        else if (u.m === 29 && prev.m + delta[d] === 19) c.sfx("warp");
+        else if (u.pushes > prev.pushes) c.sfx("drag", { vol: 0.55 });
+        else foot();
+      }
       afterMove(u.pushes > history[history.length - 1].pushes);
       return;
     }
@@ -389,8 +421,8 @@ export function depot(c: GameCtx, radio = false) {
       j = s.b.indexOf(n),
       end = n + delta[d];
     if (blocked(n) || (j >= 0 && (blocked(end) || s.b.includes(end)))) {
+      bump();
       c.fx.burst(X(n), Y(n), "#ff6635", 12);
-      c.sfx("bad");
       job = [];
       return;
     }
@@ -409,10 +441,10 @@ export function depot(c: GameCtx, radio = false) {
           s.b[j] += delta[d];
           s.pushes++;
         }
+        c.sfx("jump", { vol: 0.56 });
         c.fx.burst(X(s.b[j]), Y(s.b[j]), "#66fff7", 20);
-      }
-      c.sfx("pop");
-    } else c.sfx("tick");
+      } else c.sfx("pop", { vol: 0.6 });
+    } else foot();
     afterMove(j >= 0);
   }
   navigate(
@@ -429,6 +461,14 @@ export function depot(c: GameCtx, radio = false) {
   // Route taps through open floor only. A crate tap while adjacent
   // requests a single push. Other cargo is never moved by pathfinding.
   function route(dest: number) {
+    // A painted landing arrow is an action, not a request to walk
+    // around the crate and stand on the pad.
+    if (room < 4 && energy && !stuck) {
+      for (let d = 0; d < 4; d++) if (land(d) === dest) {
+        press(d);
+        return;
+      }
+    }
     if (room === 4) {
       if (dest === s.other) press(6);
       else if (delta.includes(dest - s.m)) press(delta.indexOf(dest - s.m));
@@ -451,7 +491,7 @@ export function depot(c: GameCtx, radio = false) {
           paths.set(b, path);
         }
       }
-    c.sfx("tick");
+    bump();
   }
   function update(dt: number) {
     dt *= c.speed;
@@ -464,6 +504,7 @@ export function depot(c: GameCtx, radio = false) {
       clear = Math.max(0, clear - dt);
       if (!clear) {
         if (history.length <= par) {
+          c.sfx("coins", { vol: 0.54 });
           medals.push(names[room]);
           c.extraCoins++;
         }
@@ -556,8 +597,10 @@ export function depot(c: GameCtx, radio = false) {
       }
     }
     s.b.forEach((a, j) => {
-      const x = X(a),
-        y = Y(a),
+      const before = history[history.length - 1]?.b[j] ?? a;
+      const slide = Math.pow(clock / 0.12, 2);
+      const x = X(a) + (X(before) - X(a)) * slide,
+        y = Y(a) + (Y(before) - Y(a)) * slide,
         on = pads.includes(a);
       if (art(g, "crate", x, y, 94)) { if (on) ring(g, x, y, 44, "#5dffb0"); }
       else {
@@ -574,7 +617,7 @@ export function depot(c: GameCtx, radio = false) {
     if (s.m !== stood) {
       step = s.m - stood;
       if (step === 1 || step === -1) face = step;
-      heavy = !!history.length && history[history.length - 1].b.join() !== s.b.join();
+      heavy = !!history.length && history[history.length - 1].pushes < s.pushes;
       stood = s.m;
       moved = c.t;
     }
@@ -609,10 +652,10 @@ export function depot(c: GameCtx, radio = false) {
         const cell = s.m + delta[sockets[i]],
           w = call.options[i],
           u = X(cell),
-          v = Y(cell);
+          v = Y(cell) + (sockets[i] === 1 ? -18 : 0);
         line(g, x + (u - x) * 0.42, y + (v - y) * 0.42, u, v, "#215d63", 7);
-        ring(g, u, v, 41 + Math.sin(c.t * 5) * 2, "#58fff1");
-        c.item(g, w, call.mode, u, v, 78, { box: 84, hl: +(c.hintOn && w === call.target) });
+        ring(g, u, v, 50 + Math.sin(c.t * 5) * 2, "#58fff1");
+        c.item(g, w, call.mode, u, v, 86, { box: 88, hl: +(c.hintOn && w === call.target) });
       }
     } else if (!clear) {
       for (const px of [124, 514]) {
@@ -650,7 +693,7 @@ export function depot(c: GameCtx, radio = false) {
     next: () => plan()?.[0],
     act() {
       if (call) {
-        c.sfx("tick");
+        bump();
         return;
       }
       job = [];
