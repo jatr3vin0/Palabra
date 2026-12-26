@@ -9,7 +9,7 @@
 | 07 La Sala del Polvo | ✓ | review | — | — | 0e170305 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
 | 08 El Cuarto de Pasión y Paciencia | ✓ | review | — | — | 755802d3 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
 | 09 El Fuego tras el Muro | ✓ | review | — | — | 1e5cb3ba | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/25 |
-| 10 El Baño del Jardín | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
+| 10 El Baño del Jardín | ✓ | review | — | — | dba31034 | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
 | 11 El Cuarto del Hombre del Rastrillo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
 | 12 El Camino del Muro de la Salvación | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
 | 13 La Cruz | ✓ | — | — | — | dc9c07a6 | — | — | 20/25 |
@@ -230,11 +230,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The little pad becomes a flying carpet of flowers.
 - Replay — Look for the chest under the dock and try the high exit.
 - Before — Beautiful terraces but identical rows of trees and an empty stretch on the raft. 298 s, 28–29 timing failures. Español only once.
+- After — One jump boards the lily on any tide. Call the postman during the crossing. Swim into deeper blue light and steer above the pool to raise the lilies.
+- Checks — 225–226 s, 39% voice. Six matching wins, 18 blind losses, six wild runs, WebKit, both complete replays and 92 equipment cases passed. Types unchanged. Rotation and real taps on the first build.
+- 1–3 — Jump light at the quay, miércoles on a calendar. Guessing lost, a missed jump can be taken again on the quay.
+- 4–6 — Three hearings or more for each of 25 words, 33 gate decisions. 858 ms minimum pause. Delivery follows its call by over two seconds.
+- 7–9 — A flower takes flight. Each of five answers lifts a separate jet. The last sky no longer paints over the fountain.
+- 10–12 — Clear of the bar and controls, readable labels. I would come back for the underwater chest.
+- Open — The breath before octubre is near six seconds. Next-day recall still needs a child.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Repeated hand presses on the quay | 10 | Landing boards the raft regardless of the tide. A short jump now clears a 2.2 shelf. | paired, road-landing |
 | Heat cost hearts during speech | 9 | Four grates threw the hero. They now lift him on warm air without losing a heart. | road-ear, paired-replay |
 | Quick taps missed a shelf | Side roads | A tap peaked at 1.78 units on a two-unit jump. Start on touch and retain more lift on early release. | paired, road-landing |
 | Gusts spoiled the run-up | 7 | Shield the barrel push and dragon chase from sudden wind braking. A running jump now lights the candle. | paired and paired-replay, 25 wind phases |
