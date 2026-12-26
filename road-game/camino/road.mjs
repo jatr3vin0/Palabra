@@ -6499,7 +6499,7 @@ function paintRoad(c                         ,g                              ,ma
  const avatarLift=s.y+(river?s.liftY:0),high=y-avatarLift*u-u*1.9,noteY=safeTop(w,h)+u*.42
  for(const [str,tx,ty,col] of notes)if(ty-u*.3>safeTop(w,h)&&!(Math.abs(tx-x)<u*.8&&ty>high-u*.3&&ty<high+u*2.1)&&!(s.ttl>0&&ty<noteY+u*.55))tag(str,tx,ty,col)
  at(x,y-avatarLift*u,u*.012,()=>{
-  if(river){c.rotate(s.vx*.035);at(0,land?16:12,land?1.15:.7,()=>draw('raft',s.t));c.translate(0,-21);c.scale(.83,.83)}
+  if(river){c.rotate(s.vx*.035);at(0,land?16:12,land?1.15:.7,()=>draw('raft',s.t));c.translate(0,-21);c.scale(.97,.97)}
   if(s.slide>0&&!dress.paint)c.scale(1,.55)
   if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,rafting:river,spin:s.spin,slide:s.slide},true))draw('boy',s.t)
   if(s.dye>0&&s.slide<=0&&s.spin<=0)at(0,-38,.5,()=>draw('redDye',s.t)) // the pot of red dye on his back: part of the task, so it must be seen
