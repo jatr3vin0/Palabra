@@ -36,9 +36,12 @@ export const DECOR: Record<string, Array<[string, number]>> = {
   cave: [["crystal", 96], ["stalagmite", 116], ["torch", 108], ["mushroom", 84]], night: [["pine", 158], ["deadtree", 132], ["mushroom", 82], ["pine", 134], ["lamp", 116]],
   snow: [["snowpine", 146], ["icerock", 92], ["snowman", 108], ["snowpine", 122]], sunset: [["burnthouse", 124], ["barrel", 80], ["ruin", 96], ["campfire", 74], ["deadtree", 128]],
 };
-/** Who waits at each stop (cast.ts), after the story. */
-export const WHO = ("obstinado evangelista ayuda mundano evangelista buenavoluntad interprete servicial pasion interprete prudencia hombre hipocresia resplandeciente descuidado temeroso piedad gigante vigilante discrecion " +
-  "apolion valiente fiel mujer mercader pregonero abuela mundano esperanza conocimiento ignorancia gigante sincero vigilante conocimiento flexible esperanza descuidado caridad valiente rey").split(" ");
+/**
+ * Who waits at each stop (cast.ts), after the book (docs/BOOK-CHECK.md). Some stand in for others: mujer = the damsel Innocent at the bath, maul = Giant Grim before the lions, guardia = Great-heart, panadera = Gaius's cook,
+ * maestro = Mnason, the old disciple, mundano = Demas, pastor = the shepherd of the lambs at the river, ignorancia with his map = Vain-confidence, valiente and conocimiento = the shepherds, hombre with his hoe = the man with the muck-rake and the King's gardener.
+ */
+export const WHO = ("obstinado evangelista ayuda mundano evangelista buenavoluntad interprete servicial pasion interprete mujer hombre hipocresia resplandeciente descuidado temeroso resplandeciente maul vigilante discrecion " +
+  "apolion guardia fiel panadera mercader pregonero maestro mundano esperanza pastor ignorancia gigante valiente vigilante conocimiento resplandeciente esperanza descuidado hombre esperanza rey").split(" ");
 
 export class MapScene implements Scene {
   cam = 0;

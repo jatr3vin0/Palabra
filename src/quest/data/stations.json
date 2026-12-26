@@ -309,11 +309,11 @@
   {
    "route": 18,
    "id": "paso-maul",
-   "es": "El Paso del Gigante Maul",
-   "en": "Giant Maul's Pass",
+   "es": "El Paso del Gigante Grim",
+   "en": "Giant Grim's Pass",
    "kind": "new",
    "part": 2,
-   "visual": "Broken ravine for Maul's encounter with Great-heart",
+   "visual": "Broken ravine for Grim's encounter with Great-heart",
    "game": "boss",
    "twist": "a boss with many phases",
    "words": [

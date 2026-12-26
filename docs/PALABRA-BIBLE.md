@@ -117,7 +117,7 @@ TanStack Start + React 19 + Tailwind 4 + Bun + Vite 7. The quest is a **custom C
 | 15 | La Hondonada de los Tres Durmientes | stealth | B1 |
 | 16 | La Colina Dificultad | climb | B1 |
 | 17 | El Cenador de la Colina | rest-review | B1 |
-| 18 | El Paso del Gigante Maul | boss | B1 |
+| 18 | El Paso del Gigante Grim | boss | B1 |
 | 19 | El Paso de los Leones Encadenados | stealth | B1 |
 | 20 | El Palacio Hermoso | match | B1 |
 | 21 | El Valle de la Humillación | boss | B1 |
