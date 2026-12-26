@@ -31,7 +31,7 @@
 | zona | ⚠ | ⚠ | | | zona: ten different levels, escort the squadron and break the flagship with the last word |
 | aventura | ✓ | ⚠ | | | aventura: ten different levels, ride the cache trail into the dragon duel |
 | barriles | ✓ | ⚠ | | | barriles: ten different levels, reverse the barrels and hammer through the rescue lock |
-| invasores | ⚠ | | | | invasores: own sounds, clean field |
+| invasores | ⚠ | ⚠ | | | invasores: ten different levels, crack the escort shells and link three prism cannons |
 | neon | ✓ | | | | neon: own sounds, clean field |
 | bloques | ✓ | | | | bloques: own sounds, clean field |
 | campanas | ✓ | | | | campanas: own sounds, clean field |
@@ -59,6 +59,7 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Invasores R2, padStart.ts:192,206–207,221–224. Captured frame 104 with the demo across all three no-picture labels and again sideways across three pictures, clear at 116. NOPIC called “and you?” blank once in three samples. It was painted beneath the fade. Finish fading before starting. In sound.ts:47–51,68–73, fresh L10 reached confetti without a named power or boombig playback. Include both in the warmup.
 
 - Barriles and Zona. sound.ts:47–51,68–73. In fresh WebKit L10 victories the Barriles return and cage release had no named boombig, key or open starts. Plank and cheer did start. In Zona only two coins and two levelup starts across three sectors. Please include the first takes in shared warmup, especially one-off finale sounds.
 
@@ -932,3 +933,26 @@ A steel return now strikes the guard. A tap during the swing powers it with a ha
 In WebKit I swung to el pastor and tienen. First hammer press too early. Buffered it until the picture appears. The fast picture-only runs lasted 37–58 s, shorter than the manual climb and still a focus for round three. All ten won with three hearts after a 35 s simulated opening wait and rotation. Recovered in 30/30 extra runs with mistakes on the third and every fifth call thereafter. Blind wins fell from 2/500 to 0/500. Cues include rung clicks, terrain steps, ratchet, guard, anvil, plank, key and blast. Cold start issue above.
 
 Reviewed both ten-level sheets and the phone captures. Contracts 220/220, taps 10/10 and WebKit phone 10/10 with the temporary atlas preflight correction above. Six inspections, missing pictures, stretch and source types clean. Reckless play lost five and stalled once, including one crash during active play with the word visible. Buffered hammer 360/360. Fresh saves at 1/5/10 kept hearts and links on a first unfamiliar miss, lost one each on a repeat miss and recovered both after three hits. All 512 sampled sources had signal. The 16 victory-run calls played without overlap. I checked timing and signal, not listening quality. Cold boombig still needs the shared mixer fix.
+
+### Invasores · round two
+
+I tapped ayer, saw a burst, then sat under four unused charges with nothing showing how to aim. The first, middle and last skies looked interchangeable. The two fleets evaporated in 30–35 seconds and the last word still left ordinary cleanup. Considered towing the pillboxes, banking shots off the walls, and cracking the command ship with three linked prisms. Chose linked prisms so every repaired bunker visibly changes the next attack while the thumb still steers the beam.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|First three-prism volley against straight fire over the stars|yes|63|3|
+|2|Jungle bee planes weave shots through the bunkers|yes|59|3|
+|3|Snow bats bob behind alternate shells and drop slow fire|yes|65|3|
+|4|Planet wings mix both attacks and the staggered ice formation|yes|63|3|
+|5|Reef crab, destroy seven shells to silence its cannon|yes|77|3|
+|6|Lab robots, sweeping beam angles|yes|67|3|
+|7|Volcanic rockets bring a three-lane barrage|yes|64|3|
+|8|Night ghosts bob through the barrage|yes|62|3|
+|9|Cyber guards combine drifting ranks, shells and swinging sights|yes|63|3|
+|10|Station warships protect a second gun and the alien commander|yes|69|3|
+
+Three waves. Follow the sights and break the orange ring before the attacker fires. Cracking the escort shells also drains the flagship ring. The last word links the three shelters. In WebKit I chose the heart for corazón on L10 and saw the commander caught in the three beams, spun away and scattered into gold. Fixed a queue initialization crash during development. A swipe across the middle no longer docks there in transit. Enemies, bullets and shields wait for the choice.
+
+Found an armored exploit outside the usual tests. Fighting normally and always choosing the middle bay won 46/200. The three crystals now break on paid misses. Four consecutive repairs recover a prism and a missing heart. Same middle strategy won 0/200. Added three separate camping cases per level to the contract alongside the unchanged weaving case, which still checks six-second reminders. Only that case leaves a word unanswered for six seconds. A lucky guess is still possible. The periodic error probe (third call and every fifth after it, otherwise precise combat) went from 12/30 wins to 30/30. Fresh saves at 1, 5 and 10 kept all hearts and crystals after the first miss, lost one each after the second, restored both on the fourth hit. On all ten levels I tested rotation and two 35 s simulated waits with WebKit picture taps, two answers and three hearts. Six reckless losses, no crashes while the word was up. Watch the step from reef to lab in round three. Lab fights ended ten seconds sooner.
+
+Reviewed both ten-level sheets, 40 phone captures and WebKit wins and losses at 1/5/10 both ways. Contracts 200/200, WebKit taps 10/10 and phone 10/10 with the atlas preflight substitution. Source types and aspect ratios clean. Five of six standard inspections clean, one landscape and one NOPIC overlap during the demo, see above. Switch warns, glass breaks, thunder marks shutdown, power and boombig lead to confetti. 686/686 nonzero running sources in the accelerated sample. All 16 Spanish calls on the L10 win completed without overlap, 86–336 ms to start. Missing cold cues flagged above.

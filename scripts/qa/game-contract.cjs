@@ -1021,7 +1021,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       } else if (id === "invasores") {
         if (state.loading) {
           // Keep firing and weaving between the depots when ignoring calls.
-          const aim = blind ? 245 + 24 * Math.sin(frames / 23) : 133 + 227 * pick();
+          const aim = blind
+            ? floor === undefined ? 245 + 24 * Math.sin(frames / 23) : 133 + 227 * floor
+            : 133 + 227 * pick();
           if (controller) {
             if (Math.abs(aim - state.x) > 32 && Math.abs(state.aim - state.x) < 5)
               dir(aim > state.x ? "right" : "left");
@@ -1076,7 +1078,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         c.fx.update(1 / 60);
       }
     }
-    if (id === "invasores" && blind) {
+    if (id === "invasores" && blind && floor === undefined) {
       if (speech.length < 2 || speech.some((s, i) => i && Math.abs(s.time - speech[i - 1].time - 6) > 0.05))
         throw Error("Expected unanswered reminders every six seconds");
     }
@@ -1149,7 +1151,7 @@ if (require.main === module)
           if (process.env.LEVELS === "1-10" || [1, 5, 10].includes(level)) {
             for (const pack of ["long", "short", "text"]) cases.push({ id, level, test: "B", pack });
             // Keep the existing blind probes and camp each thermal or winch floor.
-            if (id === "justa")
+            if (id === "justa" || id === "invasores")
               for (const floor of [0, 1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
