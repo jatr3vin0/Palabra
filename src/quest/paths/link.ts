@@ -44,12 +44,14 @@ export function sayClip(t: string): void { if (hasClip(t) || !hasClip("hola")) s
 
 // ---- one voice, one line at a time. voice.ts keeps a single waiting line, and a path often has two to say (the word, then what to do with it).
 type Line = { es: string; how: Say; done?: () => void; line?: string };
+const said = new Map<string, number>();
 let waiting: Line[] = [], talking: Line | null = null, since = 0;
 /** Forget everything still waiting to be said (leaving the path, or the app went to the background). */
-export function hush(): void { waiting = []; talking = null; }
+export function hush(): void { said.clear(); waiting = []; talking = null; }
 function next(): void {
   const l = waiting.shift();
   if (!l) return;
+  said.set(l.es, performance.now());
   talking = l; since = Date.now();
   speakSpanish(l.es, undefined, () => { if (talking !== l) return; talking = null; if (l.line) heardLast = l.line; l.done?.(); next(); });
 }
@@ -61,6 +63,8 @@ export function tell(es: string, how: Say = "word", done?: () => void): void {
   let line: string | undefined;
   if (how === "task" || how === "call") { // an instruction: said as this player can take it (gloss.ts), and shown piece by piece
     const n = told(es, wanted === es || (told(es).times > 0 && how === "task")); // told a second time (he seems stuck), or asked for: all of it
+    // Different directions can reduce to the very same beginner clip.
+    if (!done && wanted !== es && !n.times && performance.now() - (said.get(n.told.say) ?? -Infinity) < 20000) return;
     for (const k of lines.keys()) if (k !== es) lines.delete(k);
     if (!n.times++) heardLine(n.told.show.filter((p) => !p.silent));
     wanted = ""; line = es; es = n.told.say;

@@ -41,7 +41,7 @@
 | 39 El Río de la Muerte | ✓ | — | — | — | dc9c07a6 | — | — | 13/23 |
 | 40 La Ciudad Celestial | ✓ | — | — | — | dc9c07a6 | — | — | 7/23 |
 
-The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. Round one covers shared choices. No road has yet passed the twelve questions. The app bundle uses codex-paths at dc9c07a6. No individual road redesign has started.
+The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. Round one covers shared choices. No road has yet passed the twelve questions. Round two is in progress on road 1.
 
 ## What the player sees
 
@@ -74,6 +74,8 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The roofs fall away and the field opens into a sunrise.
 - Replay — Take the high spring for a shard, find the well and catch the faster ribbon of light.
 - Before — The long roof chase after just two words drowned the opening in commands. The well and flying gates felt good. The 322-second timing run had 35 failures, including inadequate recall for all 25 words.
+
+- First pass — Moved the flight to the fence. 275 seconds, one repeated *salta*. Shortening different instructions produced the same recording. Checking the actual clip and shortening the crossings gave 237.4 seconds with 22% speech, 25/25 landings and 42/42 gates on seed 7. Review in progress.
 
 ## Bugs
 
