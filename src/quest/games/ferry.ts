@@ -6,7 +6,7 @@ import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { slab, oval, line, type G } from "./field";
+import { ring, slab, oval, line, type G } from "./field";
 import { clamp } from "../draw";
 export const calle: GameDef = {
   id: "calle",
@@ -147,15 +147,16 @@ export function ferry(c: GameCtx, radio = false) {
       cool = 0.25;
       clock = budget();
       berthed = sailing = early = false;
+      c.sfx("guard");
       c.fx.burst(p.x, Y(9), "#65ffcf", 28);
-      c.sfx("good");
       return;
     }
     streak = 0;
     loss = reason;
     delay = 1.1;
-    c.fx.burst(p.x, Y(p.r), "#fb7e64", 19);
+    c.sfx(reason === "◷" ? "clock" : p.r < 4 ? "splash" : p.r === 4 ? "whip" : "brake");
     c.hurt(p.x, Y(p.r));
+    c.fx.burst(p.x, Y(p.r), "#fb7e64", 19);
   }
   function hop(d: Dir) {
     if (delay || c.over) return;
@@ -169,16 +170,15 @@ export function ferry(c: GameCtx, radio = false) {
       if (Math.sin(charge * 5) > 0.35) {
         clock += 4;
         c.extraCoins += 2;
+        c.sfx("pop");
         c.fx.burst(p.x, Y(4), "#ffe66c", 28);
-      }
-      c.sfx("good");
+      } else c.sfx("flip", { vol: 0.55 });
       return;
     }
     from = p;
     p = dest(p, d);
     cool = 0.23;
     hops++;
-    c.sfx("tick");
     if (!p.r) {
       const bay = Math.round((p.x - 72) / 144);
       if (bay === croc(t) && bay >= 0) {
@@ -188,6 +188,7 @@ export function ferry(c: GameCtx, radio = false) {
       const i = dock(p);
       if (i >= 0 && i === otter) {
         otter = -1;
+        c.sfx("coins");
         bonus = 4;
         p = from;
         c.extraCoins += 2;
@@ -195,7 +196,7 @@ export function ferry(c: GameCtx, radio = false) {
       }
       if (i < 0) {
         p = from;
-        c.sfx("bad");
+        c.sfx("block", { vol: 0.48 });
         return;
       }
       if (call) {
@@ -225,9 +226,14 @@ export function ferry(c: GameCtx, radio = false) {
       full.add(i);
       p.x = X(i);
       delay = c.progress >= c.goal ? 2 : 1.6;
-      c.sfx("good");
-      c.fx.burst(p.x, Y(0), "#ffe793", 16);
+      c.fx.burst(p.x, Y(0), "#ffe793", 22 + 5 * convoy);
     } else if (!safe(p, t)) die(p.r < 4 ? "≈" : "✹");
+    else {
+      const row = lane(p.r, t);
+      const surface = !lanes[p.r] ? "stepgrass" : p.r > 4 ? "stepstone"
+        : sinks(p.r, Math.round((p.x - row.phase) / row.gap)) ? "stepwater" : "stepwood";
+      c.sfx(surface, { vol: 0.48, pan: p.x / 360 - 1, pitch: (hops % 3) - 1 });
+    }
   }
   function update(dt: number) {
     if (c.over) return;
@@ -236,11 +242,17 @@ export function ferry(c: GameCtx, radio = false) {
       const d = plan(route);
       if (d) hop(d);
     }
+    const previous = t;
     t += dt;
+    if (!delay && !berthed) {
+      if (mod(previous + level, 6) < 4.94 && mod(t + level, 6) >= 4.94) c.sfx("bubbles", { vol: 0.44 });
+      if (croc(previous) !== croc(t) && croc(t) >= 0) c.sfx("splash", { vol: 0.42, pan: croc(t) / 2 - 1 });
+    }
     if (delay) {
       cool = Math.max(0, cool - dt);
-      if (c.progress >= c.goal && Math.floor(delay * 5) !== Math.floor((delay - dt) * 5)) {
-        c.fx.burst(X(Math.floor(delay * 5) % 5), Y(1) + Math.floor(delay * 5) * 30, "#ffde64", 15);
+      if (c.progress >= c.goal && Math.floor(delay * 3) !== Math.floor((delay - dt) * 3)) {
+        c.sfx("drip", { vol: 0.45, pitch: 10 - Math.floor(delay * 3) });
+        c.fx.burst(X(Math.floor(delay * 3) % 5), Y(1) + Math.floor(delay * 3) * 30, "#ffde64", 15);
       }
       delay = Math.max(0, delay - dt);
       if (!delay) {
@@ -271,10 +283,18 @@ export function ferry(c: GameCtx, radio = false) {
     }
 
     clock -= dt;
-    if (p.r === 3 && Math.abs(mod(p.x - lane(3, t).phase + 171.5, 343) - 171.5) < 41) guest = true;
+    if (!guest && p.r === 3) {
+      const { phase, gap } = lane(3, t);
+      const raft = Math.round((p.x - phase) / gap);
+      if (!sinks(3, raft) && Math.abs(p.x - phase - gap * raft) < 41) {
+        guest = true;
+        c.sfx("boing", { vol: 0.5 });
+      }
+    }
     if (clock < 8 && clock + dt >= 8 && full.size) {
       otter = [...full][0];
       otime = 5;
+      c.sfx("whistle", { vol: 0.4 });
     }
     if (otter >= 0 && (otime -= dt) <= 0) {
       full.delete(otter);
@@ -387,7 +407,7 @@ export function ferry(c: GameCtx, radio = false) {
             for (let j = -2; j <= 2; j++) oval(g, x + j * 33, y + Math.sin(t + j) * 9, 6, 5, "#99d8df");
             continue;
           }
-          const low = dive && cycle > 3.55 ? (Math.floor(t * 9) % 2 ? 0.55 : 0.85) : 1, crew = stage.wide ? Math.max(3, Math.round((h * g.getTransform().a) / g.getTransform().d / 42)) : Math.max(2, Math.round(h / 40)); // turtles about to dive flicker
+          const low = dive && cycle > 3.55 ? (0.68 + 0.19 * Math.sin(t * 12)) : 1, crew = stage.wide ? Math.max(3, Math.round((h * g.getTransform().a) / g.getTransform().d / 42)) : Math.max(2, Math.round(h / 40)); // turtles about to dive flicker
           g.globalAlpha = low;
           let shown = true;
           if (dive) for (let j = 0; j < crew; j++) shown = along(g, "turtle", x - h + ((j + 0.5) * 2 * h) / crew, y + Math.sin(t * 3 + j) * 2, (2 * h) / crew, 62, v < 0) && shown;
@@ -428,13 +448,13 @@ export function ferry(c: GameCtx, radio = false) {
       if (!art(g, "lilypad", X(i), 230, 88, { alpha: full.has(i) ? 0.6 : 1 })) slab(g, X(i) - 58, 199, 116, 65, full.has(i) ? "#1f604b" : "#f5d787", 13);
 
       if (call && w)
-        c.item(g, w, call.mode, X(i), 232, 72, { box: 100, hl: +((c.hintOn || detour) && w === call.target) });
+        c.item(g, w, call.mode, X(i), 234, 84, { box: 124, hl: +(c.hintOn && w === call.target) });
       else if (full.has(i)) art(g, "frog", X(i), 230, 52);
     }
-    if (clock > budget() - 10) text(g, "🪰", X(fly) + 39, 277, 17);
-    if (otter >= 0) text(g, "🦦 " + Math.ceil(otime), X(otter), 231);
-    if (croc(t) >= 0) text(g, "🐊", X(croc(t)), 286, 23);
-    if (route < 0) text(g, "🐍", snake(t), Y(4), 39);
+    if (call && clock > budget() - 10) art(g, "r-firefly", X(fly) + (fly === 4 ? -71 : 71), 268 + 4 * Math.sin(t * 4), 29);
+    if (otter >= 0) art(g, "e-otter", X(otter), 231, 68);
+    if (croc(t) >= 0) art(g, "crocopen", X(croc(t)), 301, 55);
+    if (route < 0) art(g, "snaketop", snake(t), Y(4), 61);
     else if (!sailing)
       for (let n = 0; n < 5; n++) line(g, n * 144 + 22, Y(4) + 24, n * 144 + 120, Y(4) + 24, "#ffd958", 5);
     if (zone === 4) {
@@ -446,8 +466,7 @@ export function ferry(c: GameCtx, radio = false) {
     }
     if (route >= 0 && call) {
       const tx = X(route);
-      line(g, tx - 13, 281, tx, 268, "#fff98b", 7);
-      line(g, tx, 268, tx + 13, 281, "#fff98b", 7);
+      ring(g, tx, 234, 54, "#fff98b");
     }
     if (berthed) {
       const pulse = Math.sin(charge * 5);

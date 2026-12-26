@@ -19,7 +19,7 @@
 | burbujas | ✓ | | | | burbujas: own sounds, clean field |
 | adivina | ⚠ | | | | adivina: own sounds, clean field |
 | buscaminas | ✓ | | | | buscaminas: own sounds, clean field |
-| calle | | | | | |
+| calle | ✓ | | | | calle: own sounds, clean field |
 | deletrea | | | | | |
 | piramide | | | | | |
 | pompas | | | | | |
@@ -91,3 +91,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **burbujas** Preserved edge bubbles on descent by shifting lattice parity. Count only newly detached bubbles. Larger choices, stereo banks, freeze, gear, cascade and guard cues. WebKit primavera dropped a center shot on the guide. Split aiming from firing after a contract error. The strategy uses the same aim and still presses controls. Three consecutive contract passes. 28 contract cases, six clean inspections.
 - **adivina** Manual WebKit el cuadro opened on the first pull. Fixed unreachable first-try coins and the answer pointer leak. Preserved wide active wheels, fixed edge gaps during shake and eased vault closing. Ratchet, stone footsteps, lever, coin and door cues. Generated key preload. Contracts and portrait clean. Shared landscape confirmation strip flagged, see For Claude.
 - **buscaminas** Separated radio choices from mines. Three spaced safe sites are shuffled independently of the answer. Only the correct word opens its site. Added sonar, flag, smoke, excavation and chest cues. WebKit level 10 compass for silla cost a heart without opening a tile. Oficina revealed a 2 and added 18 seconds. The four survey boards need distinct opening silhouettes. 28 contract cases, six clean inspections.
+- **calle** Larger landing pictures, painted animals and gentler turtle warning. Prevented passenger pickup on turtles without passengers. Grass, road, raft, splash, shield and rescue cues. WebKit oscuro reached the last dock with three lives. One landscape L1 frame-26 cut, cause unconfirmed. Three independent repeats and full landscape rerun clean. 28 contract cases, six clean inspections.
