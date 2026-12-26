@@ -30,7 +30,7 @@ import { Bakery } from "./Bakery";
 import { Art, Pic, PieceIcon, Visitor } from "./PicView";
 import { ALL_WORDS, BY_ID, BANDS, pictureOf, wordsForVillage, type Word } from "./words";
 const SHOOTERS = new Set(["invasores", "selva", "zona", "misiles", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"]);
-import { T, chestLine, sayAs, touchLine, winLine } from "./spoken";
+import { T, chestLine, sayAs, touchLine } from "./spoken";
 import { Help } from "./Help";
 import { armorWord, lessonFor, readyPhrases, type Lesson } from "./lesson";
 import { Meet } from "./Meet";
@@ -237,7 +237,7 @@ export function QuestApp(): ReactNode {
       setChestQ(chests);
     }
     commit();
-    const m = missionRef.current, said = m?.official ? (r.win ? T.examPass : T.examFail) : (r.win ? winLine(r.coins) : T.lose);
+    const m = missionRef.current, said = m?.official ? (r.win ? T.examPass : T.examFail) : (r.win ? "¡Excelente!" : "¡Casi!");
     setResult({ ...r, gameId: id, first, chest, said });
     setScreen("result");
     setPrompt(null);
@@ -711,18 +711,22 @@ export function QuestApp(): ReactNode {
             {letter && <Letter onClose={() => setLetter(false)} />}
             {screen === "result" && result && !chestQ.length && !visitorOpen && !letter && !meet && !forge && !picker && !shop && (() => {
               const onRoad = roadRef.current != null, adv = result.gameId === "aventura" && !onRoad, again = () => { const k = pathOf(result.gameId); if (k != null) startPath(k); else startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1); };
-              const next = result.win && !onRoad && !missionRef.current && !returnVillage.current, back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
+              const next = result.win && !onRoad && !missionRef.current && !returnVillage.current && nextStep().kind !== "end", back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
               const big = (es: string, art: string, e: string, go: () => void) => <button className={`${btn} pal-next flex items-center gap-3 !rounded-[30px] bg-emerald-500 !px-6 !py-2 text-white ring-4 ring-white`} onClick={go}><Art n={art} px={72} e={e} /><span className="text-[30px]">{es}</span><span className="text-[34px]">▶</span></button>;
               const doors: Door[] = [];
               if (adv && result.win && sel.level + 1 < LEVELS_PER_WORLD) doors.push({ es: "Siguiente nivel", art: "r-hillflag", e: "⏭", go: () => { sel.level++; startGame("aventura"); } });
               if (adv && result.win && sel.level + 1 >= LEVELS_PER_WORLD && sel.world + 1 < WORLDS.length) doors.push({ es: "Mundo siguiente", e: "🌍", go: () => { sel.world++; sel.level = 0; startGame("aventura"); } });
+              const advance = !next && adv ? doors.shift() : undefined;
+              const home = result.win && !onRoad && !next && !advance;
               if (adv) doors.push({ es: "Niveles", e: "🗺️", go: () => { levelPicked.current = false; setWorldMap(true); setResult(null); } });
               if (result.win) doors.push({ es: "Otra vez", art: "e-rewind", e: "🔁", go: again });
               if (!onRoad) doors.push({ es: "Otro juego", art: "e-gamepad", e: "🎮", go: () => setPicker(true) });
-              if (!(onRoad && result.win)) doors.push(returnVillage.current ? { es: "A la aldea", pic: pictureOf("la aldea"), e: "🏘️", go: back } : { es: "Al camino", pic: pictureOf("el camino"), e: "🛤️", go: back });
+              if (!home && !(onRoad && result.win)) doors.push(returnVillage.current ? { es: "A la aldea", pic: pictureOf("la aldea"), e: "🏘️", go: back } : { es: "Al camino", pic: pictureOf("el camino"), e: "🛤️", go: back });
               return (
                 <ResultPage wide={wide} key={`${result.gameId}${result.said}`} r={result} said={result.said} summary={summary} say={say} doors={doors}
-                  main={next ? <NextButton go={doNext} /> : !result.win ? big("Otra vez", "e-rewind", "🔁", again) : onRoad ? big("¡Seguir el camino!", "gateopen", "🛤️", back) : null}
+                  main={next ? <NextButton go={doNext} /> : !result.win ? big("Otra vez", "e-rewind", "🔁", again) : onRoad ? big("¡Seguir el camino!", "gateopen", "🛤️", back)
+                    : advance ? big(advance.es, advance.art ?? "gateopen", advance.e ?? "▶", advance.go)
+                    : returnVillage.current ? big("A la aldea", `st${1 + STATIONS.findIndex((st) => STATION_VILLAGE[st.id] === returnVillage.current)}`, "🏘️", back) : big("Al camino", "gateopen", "🛤️", back)}
                   extra={<>
                     {!result.chest && upgradable().length > 0 && <button data-upgrade className="pointer-events-auto flex min-h-[88px] animate-pulse items-center gap-2 rounded-3xl bg-amber-300 px-4 text-[24px] font-extrabold text-amber-950 shadow-[0_5px_0_#b7791f]" onClick={() => route() >= PALACE_STOP ? enterPalace("forge") : setShop(true)}><Art n="mkhammer" px={62} e="🔨" />{upgradable().slice(0, 2).map((g) => <PieceIcon key={g} piece={g} tier={tierOf(g) + 1} size={58} />)}<Art n="pbcastle" px={72} e="🏰" /></button>}
                     {visitor && !visitorOpen && chestQ.length === 0 && <button aria-label={VIS[visitor].es} className="pointer-events-auto grid h-[92px] w-[92px] animate-bounce place-items-center rounded-full bg-indigo-500 shadow-[0_5px_0_rgba(0,0,0,.35)] ring-4 ring-white" onClick={() => setVisitorOpen(true)}><Visitor id={visitor} px={72} /></button>}

@@ -81,3 +81,5 @@ app/hour-p.html uses one real-time browser profile on the reward build (before l
 The follow-up lesson now asks the same engine for its usual road cards after the four controls. It adds gira and corre before the first run. Later cues still need road support.
 
 The revised first five minutes reach the road at 39.5 / 39.2 seconds. All 239 plays finished without overlap or early stops in these runs. See app/first-five-p.html and first-five-l.html.
+
+Seven early stops in the hour were result totals. Short praise now finishes. Tap the coins for the number. Village wins point home and standalone adventure wins point to the next level.

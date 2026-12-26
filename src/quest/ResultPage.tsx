@@ -11,6 +11,8 @@ import { Art, Pic } from "./PicView";
 import { landOf } from "./roadart";
 import { StagePage, starsAct } from "./StagePage";
 import { route, S } from "./store";
+import { winLine } from "./spoken";
+import { hasClip } from "~/lib/voice";
 import { Line } from "./Told";
 
 /**
@@ -38,14 +40,14 @@ export function ResultPage({ r, wide, said, summary, extra, main, doors, say }: 
     <StagePage name="result" bg={landOf(Math.min(39, route()))} light={r.win ? "gold" : "blue"} rays={r.win} party={r.win} act={act}>
         <Line key={said} t={said} wide={wide} />
         <div className="flex items-center gap-3 text-white">
-          <div className="flex shrink-0 items-center gap-1 rounded-full bg-amber-300 py-1 pl-2 pr-4 text-[32px] font-extrabold tabular-nums text-amber-950"><Art n="coin" px={44} e="🪙" />+{r.coins}</div>
+          <button disabled={!r.win || !hasClip(winLine(r.coins))} data-coins onClick={() => say(winLine(r.coins))} className="flex min-h-[90px] shrink-0 items-center gap-1 rounded-full bg-amber-300 py-1 pl-2 pr-4 text-[32px] font-extrabold tabular-nums text-amber-950 shadow active:scale-95"><Art n="coin" px={52} e="🪙" />+{r.coins}</button>
           {short ? <Bar from={null} to={<Art n="star" px={46} e="⭐" />} share={(r.progress ?? 0) / r.goal!} n={`${r.progress ?? 0} / ${r.goal}`} colour="bg-gradient-to-r from-amber-300 to-orange-400" />
             : <Bar from={null} to={<Art n="chest" px={52} e="🎁" />} share={(bar - milesToChest()) / bar} n={`${Math.round(E().miles)} / ${bar}`} colour="bg-gradient-to-r from-emerald-300 to-teal-400" />}
           {h && h.type === "rival_close" && <button aria-label={HOOK[h.type][1]} onClick={() => say(HOOK[h.type][1])} className="flex min-h-[84px] shrink-0 items-center gap-1 rounded-full border-2 border-cyan-100/50 bg-[#10204f] pl-2 pr-4 text-[28px] font-extrabold tabular-nums"><Art n="e-finish" px={44} e="🏁" />{h.n}</button>}
           {summary?.rankChange != null && summary.rankChange > 0 && <div className="shrink-0 rounded-full bg-emerald-400 px-3 py-1 text-[28px] font-extrabold tabular-nums text-emerald-950">⬆ {summary.rankChange}</div>}
         </div>
         {words.length > 0 && (
-          <div ref={row} className={`-mx-4 grid auto-cols-[158px] grid-flow-col [justify-content:safe_center] gap-2.5 overflow-x-auto px-4 pb-2 pt-1 [scrollbar-width:none] [[data-wide]_&]:auto-cols-[214px] ${words.length > 4 ? "grid-rows-2" : ""}`}>
+          <div ref={row} className={`-mx-4 grid auto-cols-[158px] grid-flow-col [justify-content:safe_center] gap-2.5 overflow-x-auto px-4 pb-2 pt-1 [scrollbar-width:none] [[data-wide]_&]:auto-cols-[214px] ${words.length > 4 && !(wide && doors.length >= 4) ? "grid-rows-2" : ""}`}>
             {words.map((w) => (
               <button data-own key={w.id} onClick={() => say(w.es)} className={`relative flex min-h-[88px] flex-col items-center justify-center rounded-[22px] bg-white px-1.5 pb-1.5 pt-2 shadow-[0_4px_0_rgba(0,0,0,.35)] ring-4 active:scale-95 [[data-wide]_&]:flex-row [[data-wide]_&]:gap-2 [[data-wide]_&]:px-2 [[data-wide]_&]:py-1 ${w.wrong ? "ring-orange-400" : "ring-emerald-400"}`}>
                 <Pic e={w.emoji} px={wide ? 66 : 76} />
@@ -54,9 +56,9 @@ export function ResultPage({ r, wide, said, summary, extra, main, doors, say }: 
             ))}
           </div>
         )}
-        <div className="flex flex-wrap items-center justify-center gap-3 [[data-wide]_&]:flex-nowrap">
+        <div className={`flex flex-wrap items-center justify-center gap-3 ${doors.length < 4 ? "[[data-wide]_&]:flex-nowrap" : ""}`}>
           {extra}{main}
-          <div className={`flex justify-center gap-3 ${main ? "w-full [[data-wide]_&]:w-auto" : "w-full"}`}>
+          <div className={`flex justify-center gap-3 ${main && doors.length < 4 ? "w-full [[data-wide]_&]:w-auto" : "w-full"}`}>
             {doors.map((d) => <button key={d.es} onClick={d.go} className="flex min-h-[96px] min-w-[120px] max-w-[210px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[24px] bg-white px-2 py-1.5 text-center text-[22px] font-extrabold leading-[1.05] text-slate-800 shadow-[0_5px_0_rgba(0,0,0,.35)] active:translate-y-[3px]">{d.pic ? <Pic e={d.pic} px={52} /> : <Art n={d.art ?? ""} px={52} e={d.e} />}<span>{d.es}</span></button>)}
           </div>
         </div>

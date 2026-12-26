@@ -13,7 +13,9 @@ const tests={
   gate:[],palace:['[aria-label=Armadura]'],village:[],settings:['[data-voice-speed]','.pal-card button:has-text("Mando")','.pal-card button:has-text("Borrar progreso")','dialog button:has-text("Volver")'],
   chest:['[aria-label=Abrir]','button:has-text("Genial")'],
   parent:[...('1234')].map(d=>'.pal-card button:text-is("'+d+'")').concat('[data-keep=page]'),
-  win:['[aria-label=Abrir]','button:has-text("Genial")'],lose:[],daily:[],album:['[data-album-prev]','[data-album-next]'],collection:['[data-collected]:first-of-type','[data-album-next]'],station:['[data-game].pal-next'],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:['[data-suggestion]:first-child'],celeste:[],visitor:[]
+  villageWin:['[aria-label=Abrir]','button:has-text("Genial")'],
+  adventureWin:['[aria-label=Abrir]','button:has-text("Genial")'],
+  win:['[aria-label=Abrir]','button:has-text("Genial")','[data-coins]'],lose:[],daily:[],album:['[data-album-prev]','[data-album-next]'],collection:['[data-collected]:first-of-type','[data-album-next]'],station:['[data-game].pal-next'],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:['[data-suggestion]:first-child'],celeste:[],visitor:[]
 }
 async function main(){
  const b=await ({chromium,webkit})[engine].launch(),errors=[]
@@ -59,6 +61,8 @@ async function main(){
       if(k==='arrival'){q.fresh(0);q.save().basics=1;q.path(0)}
       else if(k==='cards'){q.save().basics=1;q.setRoute(0);q.road(0)}
       else if(k==='station')q.openStation(2)
+      else if(k==='adventureWin'){q.engage('village');q.pickLevel(0,0)}
+      else if(k==='villageWin'){q.engage('village');q.play('parejas',undefined,undefined,2)}
       else if(['win','lose'].includes(k))q.play('parejas',undefined,undefined,2)
       else if(k!=='road')q.engage(k==='full'?'shop':k==='collection'?'album':k)
     },k)
@@ -67,7 +71,7 @@ async function main(){
       await p.evaluate(()=>__path.win())
       await p.locator('[data-stage=chest]').waitFor()
     }
-    if(['win','lose'].includes(k)){
+    if(['win','lose','villageWin','adventureWin'].includes(k)){
       await p.waitForFunction(()=>__quest.ready()&&__quest.session())
       await p.evaluate(win=>{
         const c=__quest.session()
@@ -76,9 +80,9 @@ async function main(){
         }
         if(win)c.progress=c.goal
         c.finish(win)
-      },k==='win')
+      },k!=='lose')
       await p.waitForFunction(()=>document.body.dataset.screen==='result')
-      await p.locator(k==='win'?'[data-stage=chest]':'[data-stage=result]').waitFor()
+      await p.locator(k!=='lose'?'[data-stage=chest]':'[data-stage=result]').waitFor()
     }
   }
   const t0=await p.evaluate(()=>performance.now()),frames=[]
@@ -116,6 +120,12 @@ async function main(){
   for(const v of data.voices)v.text=names[v.src]||v.src
   fs.writeFileSync(dir+'/film.json',JSON.stringify({t0,frames,...data}))
   if(k==='title')assert.equal(data.phase,'basics')
+  if(['win','lose','villageWin','adventureWin'].includes(k)){
+    const cue=data.voices.find(v=>v.text===(k==='lose'?'¡Casi!':'¡Excelente!'))
+    assert.ok(cue?.end && cue.end-cue.at+120>=cue.duration*1000,k+' needs a complete result cue')
+    if(k==='win')assert.ok(data.voices.some(v=>v.text.includes('monedas')), 'coin total must play')
+    assert.equal(await p.locator('[data-stage=result] .pal-next').count(),1,k+' needs one next step')
+  }
   if(['win','lose'].includes(k))assert.equal(await p.locator('[data-stage=result]').count(),1)
   if(k==='world')assert.equal(data.route,3)
   console.log(k,frames.length,data.voices.length)
