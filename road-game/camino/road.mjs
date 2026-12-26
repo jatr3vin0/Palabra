@@ -135,6 +135,8 @@ const portalEase=(n       )=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*
 /** `gates`: asked one after the other in the same flight; every next one comes faster and pays more. */
 function portal(main    ,gates             ,setup            ,finish         ){
  let gate=gates[0],turn=0,chain=0
+ const two=()=>gate.options.length===2
+ const laneOf=(index       )=>two()?(index?1:-1):index-1
  const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5
  let sparks=0
  const [glow,warm,deep]=gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
@@ -157,7 +159,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
  // across the flight. Their pattern is independent of the answers.
  const bonus                          =[]
  /** The next gate of the same flight rises out of the light: no new tunnel, no waiting. */
- function onward(){gate=gates[++turn];pace();orbs=string();shards.length=0;s.f=s.calls=0;s.prize='';s.right=false;s.speed=Math.max(1,s.speed);go('learn');call()}
+ function onward(){gate=gates[++turn];if(two())s.lane=0;s.waited=0;pace();orbs=string();shards.length=0;s.f=s.calls=0;s.prize='';s.right=false;s.speed=Math.max(1,s.speed);go('learn');call()}
  const dust=Array.from({length:64},()=>({a:rnd()*Math.PI*2,r:1.2+rnd()*2.6,z:rnd()*12,v:.7+rnd()*.7}))
  const shards                                                                            =[]
  const go=(phase               )=>{s.phase=phase;s.at=s.t}
@@ -177,7 +179,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
  function steer(lane       ){s.touched=true;const next=Math.max(-1,Math.min(1,lane));if(next!==s.lane&&s.phase!=='hit'){s.lane=next;setup.sfx('flip')}}
  function gateZ(){const p=Math.min(1,s.f/flight);return portalHero+(portalFar-portalHero)*Math.pow(1-p,.62)}
  function land(){
-  s.pick=s.lane;s.right=!!gate.options[s.lane+1]?.right
+  s.pick=s.lane;s.right=!!gate.options[two()?(s.lane>0?1:0):s.lane+1]?.right
   go('hit');gate.answer(s.right)
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
@@ -209,7 +211,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
  function step(dt       ,axis=0){
   if(s.phase==='over')return
   s.t+=dt;const age=s.t-s.at
-  if(axis&&Math.sign(axis)!==axisBefore)steer(s.lane+Math.sign(axis));axisBefore=Math.sign(axis)
+  if(axis&&Math.sign(axis)!==axisBefore)steer((two()?0:s.lane)+Math.sign(axis));axisBefore=Math.sign(axis)
   s.lean+=((s.lane-s.x)*1.1-s.lean)*Math.min(1,dt*12);s.x+=(s.lane-s.x)*Math.min(1,dt*13)
   s.shake=Math.max(0,s.shake-dt);s.travel+=dt*s.speed*5.4
   for(const p of dust){p.z-=dt*p.v*s.speed*9;if(p.z<.35)p.z+=12}
@@ -233,12 +235,14 @@ function portal(main    ,gates             ,setup            ,finish         ){
    if(!gate.options.every(o=>o.ready?.()!==false))s.at=s.t
    else if(age>=learn){go('fly');if(!s.calls)call()}}
   else if(s.phase==='fly'){
-   const wait=!s.touched&&s.f/flight>=.2
+   // No gate in the middle of a written pair. Coast in sight of both
+   // signs until the child steers, even on a later gate in this flight.
+   const wait=two()?s.lane===0&&s.f/flight>=.75:!s.touched&&s.f/flight>=.2
    if(wait){s.waited+=dt;if(s.waited>3.6){s.waited=0;call()}}
    else if(s.f<flight-(setup.swift?.06:.85)||s.t>=spokenAt+.81)s.f+=dt
    s.speed=wait?.5:1+portalEase((s.f/flight-.6)/.4)*1.1
    for(const o of orbs)if(!o.got&&!o.missed&&s.f>=o.p*flight){if(Math.abs(s.x-o.lane)<.55){o.got=true;main.coins++;setup.sfx('tick')}else o.missed=true}
-   if(s.f>=flight)land()
+   if(s.f>=flight&&!wait)land()
   }else if(s.phase==='hit'){
    if(!s.right&&age>=.3&&age-dt<.3)call()
    if(age>.35)s.speed+=((s.right?1.8:1)-s.speed)*Math.min(1,dt*3)
@@ -534,7 +538,8 @@ function portal(main    ,gates             ,setup            ,finish         ){
   // the three gates
   if(s.phase==='fly'||s.phase==='hit'&&age<.5){
    const z=s.phase==='fly'?gateZ():portalHero*Math.max(.35,1-age*1.3),born=s.phase==='fly'?portalEase(s.f/.45):1,u=portalFocus/z
-   for(let i=-1;i<=1;i++){
+   for(let j=0;j<gate.options.length;j++){
+    const i=laneOf(j),option=gate.options[j]
     if(s.phase==='hit'&&i===s.pick)continue
     const on=i===s.lane,[x,base]=portalAt(i*portalLane,portalFloor,z),k=(on?1.05:.97)*u,w=k*.98,h=k*1.42*born,top=base-h
     c.save();if(s.phase==='hit')c.globalAlpha=Math.max(0,1-age*2.4)
@@ -544,9 +549,26 @@ function portal(main    ,gates             ,setup            ,finish         ){
     const frame=()=>{c.beginPath();c.moveTo(x-w/2,base);c.lineTo(x-w/2,top+h*.36);c.quadraticCurveTo(x-w/2,top+h*.08,x,top-h*.04);c.quadraticCurveTo(x+w/2,top+h*.08,x+w/2,top+h*.36);c.lineTo(x+w/2,base);c.closePath()}
     const pane=c.createLinearGradient(x-w/2,top,x+w/2,base);pane.addColorStop(0,'#ffffffee');pane.addColorStop(.5,on?'#fff6dcf5':'#e7f3ffee');pane.addColorStop(1,'#c9defff0');c.fillStyle=pane;frame();c.fill()
     c.save();frame();c.clip();c.globalAlpha*=.4;c.fillStyle='#ffffff';const slide=((s.t*.55+i*.3)%1.6)*w*2-w*1.4;c.beginPath();c.moveTo(x+slide,top-9);c.lineTo(x+slide+w*.22,top-9);c.lineTo(x+slide-w*.2,base);c.lineTo(x+slide-w*.42,base);c.fill();c.restore()
-    if(born>.5)gate.options[i+1]?.paint(c,x,base-h*.54,w*.86*born)
+    if(born>.5&&!two())option.paint(c,x,base-h*.54,w*.86*born)
     neon(on?warm:glow,on?Math.max(3,u*.035):Math.max(2,u*.022),1,frame)
     if(on)neon('#ffffff',Math.max(1,u*.01),.8,frame)
+    if(two()&&born>.5){
+     // Keep the text out of the rider's path. As the gates approach,
+     // move the boards apart without letting them cross the glass edge.
+     const r=Math.min(154,1.53*u)*born,mid=360+i*Math.min(193,1.85*u)
+     const cy=Math.min(536,base-h*.85)
+     c.save();c.translate(mid,cy)
+     round(-r,-53,2*r,106,17)
+     c.fillStyle='#fff6d9';c.fill();c.lineWidth=6;c.strokeStyle='#cf923c';c.stroke()
+     if(option.day){
+      c.fillStyle='#ad3937';round(-r+3,-51,r*2-6,20,8);c.fill()
+      c.fillStyle='#39233a'
+      for(const k of [-.63,.63]){round(k*r-5,-61,10,22,4);c.fill()}
+     }
+     c.scale(1.67,1.67)
+     option.paint(c,0,0,(2*r-24)/1.67)
+     c.restore()
+    }
     c.restore()
    }
   }
@@ -596,7 +618,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    c.fillStyle='#fffdf4';c.beginPath();c.arc(W/2,y,size*.62,0,6.283);c.fill()
    for(let i=0;i<3;i++){c.save();c.translate(W/2,y);c.rotate(s.t*(i%2?-1:1)*(.7+i*.4));neon(i===1?'#ffffff':color,3.5-i*.6,.9,()=>{c.beginPath();c.arc(0,0,size*(.68+i*.09),i,i+3.9)});c.restore()}
    right.paint(c,W/2,y,size*.86)
-   if(word){c.font='900 '+Math.min(74,1050/gate.es.length)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.lineWidth=14;c.lineJoin='round';c.strokeStyle='#0a0826';c.strokeText(gate.es,W/2,y+size*.98);c.fillStyle='#ffffff';c.fillText(gate.es,W/2,y+size*.98);c.textBaseline='alphabetic'}
+   if(word&&!right.label){c.font='900 '+Math.min(74,1050/gate.es.length)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.lineWidth=14;c.lineJoin='round';c.strokeStyle='#0a0826';c.strokeText(gate.es,W/2,y+size*.98);c.fillStyle='#ffffff';c.fillText(gate.es,W/2,y+size*.98);c.textBaseline='alphabetic'}
   }
   if(s.phase==='learn'&&gate.fresh){const k=portalEase(age/.35)*(1-portalEase((age-learn+.3)/.3));holo(250*k,520,glow,true)}
   if(s.phase==='hit'||s.phase==='exit'){
@@ -637,7 +659,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   c.restore()
  }
  setup.sfx('warp')
- return {s,step,draw,view,pointer,call,solve:()=>gate.options.findIndex(o=>o.right)-1}
+ return {s,step,draw,view,pointer,call,two,solve:()=>laneOf(gate.options.findIndex(o=>o.right))}
 }
 // After the portal the path is shown through fading light, and waits for the player's first move.
 function portalArrival(c                         ,age       ,id       ,w=0,h=0){
@@ -17333,7 +17355,7 @@ function director(canvas                  ,view                        ,say     
                                                                 
                                               
                                                                                                                          
-                                                                                                                                                                                                                                                                                                                                                                                                                                                 
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
                                                              
                                                                                                                                                                                                                                                                           
                                                                               
@@ -17870,7 +17892,12 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   const aura=c.createRadialGradient(x,y,0,x,y,size)
   aura.addColorStop(0,'#fffde1');aura.addColorStop(.48,river?'#70fce8cc':'#ffd54dba');aura.addColorStop(1,'#ffae0000')
   c.fillStyle=aura;c.fillRect(x-size,y-size,size*2,size*2)
-  returning.option.paint(c,x,y,size)
+  if(returning.option.label){
+   const width=Math.min(w*.414,190)
+   c.fillStyle='#fff6d9';c.beginPath();c.roundRect(x-width/2,y-21,width,42,12);c.fill()
+   c.strokeStyle='#cf923c';c.lineWidth=3;c.stroke()
+   returning.option.paint(c,x,y,width-14)
+  }else returning.option.paint(c,x,y,size)
   c.restore()
  }
  function paint(){
@@ -17997,7 +18024,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    if(running&&!extra&&!show?.busy()&&!study.open)game.hint()},
   again(){if(!running||study.open)return;if(fork){if(fork.age&&fork.launch<0)speakFork();return}if(gateway){gateway.call();return}if(!extra)say(game.task()[0]);if(lastCue.es)say(lastCue.es,'task')},
   steer(v){if(!running||study.open||show?.busy())return;if(gateway){if(v!==null)gateway.pointer(120+240*(v+1),700,false);return}if(fork){if(v)choose(v>0?1:0);return}if(v===null)thumb=-1;else{thumb=-2;lane=v;target=null}},
-  state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),heroH:TALL*hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,picking:!!fork,portal:!!gateway,waiting:arriving&&!fork,cards:study.open,row,
+  state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),heroH:TALL*hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,picking:!!fork,portal:!!gateway,twoLanes:!!gateway?.two(),waiting:arriving&&!fork,cards:study.open,row,
    word:extra?'':game.task()[0],known:fork?lesson.fresh||fork.hint||fork.answer>=0:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&lesson.fresh&&(fork?fork.age<1.2:seconds-lesson.at<LESSON),line:fork?'':lastCue.es,card:show?.act()?.es||'',cardArt:show?.act()?.art||0,press:fork?'':lastCue.press.join(' '),grip:fork?'':lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:!fork&&available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
   solvePortal:()=>gateway?gateway.solve():null,
   debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main           ,stage           ){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v        ){blind=v},emptySigns:()=>[...emptySigns],hiddenSigns:(bar                                               )=>{signLog.watch=true;if(bar!==undefined)signLog.bar=bar;return [...signLog.seen].filter(([t,n])=>n[0]>=12&&n[1]>n[0]*.4).map(([t,n])=>t+' ('+Math.round(100*n[1]/n[0])+'% of '+n[0]+' frames, at '+n[3]+','+n[2]+')')},gesture:()=>gesture,heroLong:()=>TALL*heroSpot.long*(view?view.w/canvas.width:1)})}
