@@ -29,9 +29,17 @@ exports.install=({policy,seed})=>{
   }
   draw(img,...a)
  }
+ const written=[],drawText=ctx.fillText.bind(ctx)
+ ctx.fillText=function(str,x,y,width){
+  if(width>0&&ctx.textAlign==='center'&&ctx.textBaseline==='middle'){
+   const pt=ctx.getTransform().transformPoint(new DOMPoint(x,y))
+   written.push({key:'word/'+str,x:pt.x/canvas.width,y:pt.y/canvas.height,width:width/canvas.width})
+  }
+  drawText(...arguments)
+ }
  let age=0,last='',chosen=false,rand=seed,gateAge=0
  const randomIndex=n=>Math.floor(((rand=Math.imul(rand,22695477)+1>>>0)/4294967296)*n)
- window.beforeGlass=()=>{sheets.length=0}
+ window.beforeGlass=()=>{sheets.length=written.length=0}
  window.readGlass=(picking,portal)=>{
   if(!picking){age=0;chosen=false}
   const word=window.heard_?.findLast(e=>e[1]==='word')?.[2]
@@ -47,9 +55,17 @@ exports.install=({policy,seed})=>{
    if(window.inspectTurn){const po=run.debug().portal();window.gatesSeen.at(-1).push(po.s.lane,run.state().picking,run.state().busy)}
    return
   }
-  if(!picking||chosen||cards.length<2)return
+  if(!picking||chosen)return
+  if(written.length>=2){
+   const text=written.slice(-2)
+   if(text[0].x<.5&&text[1].x>.5&&Math.abs(text[0].y-text[1].y)<.02){
+    cards.splice(0,cards.length,...text)
+    memory.set(word,'word/'+word)
+   }
+  }
+  if(cards.length<2)return
   const bar=document.querySelector('[data-coach]'),pic=bar?.querySelector('[role=img][style*=background]')
-  if(pic&&bar.dataset.coach===word+'|'){
+  if(pic&&!cards[0].key.startsWith("word/")&&bar.dataset.coach===word+'|'){
    const style=pic.style,w=parseFloat(style.width)
    memory.set(word,sig(style.backgroundImage,-parseFloat(style.backgroundPositionX)/w,-parseFloat(style.backgroundPositionY)/w))
   }
@@ -81,7 +97,7 @@ exports.test=async(p,k,o,policy,errs)=>{
   const d=__path.run.debug(),s=__path.run.state(),words=__path.link.config.host.nextWords(99)
   const graded=reports.filter(e=>e[2]!==null)
   const mismatch=decisions.filter(([f,w,i,ok],n)=>graded[n]?.[0]!==f||graded[n]?.[1]!==words.find(a=>a.es===w)?.id||graded[n]?.[2]!==ok)
-  return {f:F,won:d.s.done&&s.lives>0,lives:s.lives,n:s.task,total:s.tasks,word:s.word,gateErrors:gateOutcomes.filter(e=>!e[2]),missing:words.filter(w=>!w.emoji).map(w=>w.es),decisions:decisions.length,reports:graded.length,mismatch,wrong:graded.filter(e=>e[2]===false).length,unmatched:window.unmatched}
+  return {f:F,won:d.s.done&&s.lives>0,lives:s.lives,n:s.task,total:s.tasks,word:s.word,gateErrors:gateOutcomes.filter(e=>!e[2]),missing:words.filter(w=>!decisions.some(([,es])=>es===w.es)).map(w=>w.es),decisions:decisions.length,reports:graded.length,mismatch,wrong:graded.filter(e=>e[2]===false).length,unmatched:window.unmatched}
  })
  if(process.env.TRACE)console.log(await p.evaluate(()=>[reports.filter(a=>a[2]!==null&&!decisions.some(b=>b[0]===a[0])).slice(0,3),decisions,window.gateOutcomes,window.gatesSeen,window.hits,__path.run.debug().s.lastMiss,noise.filter(a=>/wrong|heart|impact/i.test(a[1])).slice(-10)]))
  const ok=!errs.length&&!r.unmatched&&r.reports===r.decisions&&(policy==='match'?r.won&&!r.gateErrors.length&&r.decisions===r.total&&!r.mismatch.length&&!r.wrong:r.wrong>0&&(k<2||!r.won&&r.lives<=0))

@@ -1,53 +1,57 @@
-| Road | 1 | 2 | 3 | 4 | Last shared source | Before | After | Pictured tasks |
+| Road | 1 | 2 | 3 | 4 | Last shared source | Before | After | Paintings / tasks |
 |---|---|---|---|---|---|---|---|---:|
-| 01 El Campo del Evangelista | open | — | — | — | 0707084d | — | — | 25/25 |
-| 02 El Pantano del Desánimo | open | — | — | — | 0707084d | — | — | 25/25 |
-| 03 La Aldea de la Moralidad | open | — | — | — | 0707084d | — | — | 24/24 |
-| 04 El Monte Sinaí | open | — | — | — | 0707084d | — | — | 24/24 |
-| 05 La Puerta Estrecha | open | — | — | — | 0707084d | — | — | 25/25 |
-| 06 La Casa del Intérprete | open | — | — | — | 0707084d | — | — | 25/25 |
-| 07 La Sala del Polvo | open | — | — | — | 0707084d | — | — | 23/24 |
-| 08 El Cuarto de Pasión y Paciencia | open | — | — | — | 0707084d | — | — | 21/24 |
-| 09 El Fuego tras el Muro | open | — | — | — | 0707084d | — | — | 23/25 |
-| 10 El Baño del Jardín | open | — | — | — | 0707084d | — | — | 23/25 |
-| 11 El Cuarto del Hombre del Rastrillo | open | — | — | — | 0707084d | — | — | 23/24 |
-| 12 El Camino del Muro de la Salvación | open | — | — | — | 0707084d | — | — | 22/24 |
-| 13 La Cruz | open | — | — | — | 0707084d | — | — | 20/25 |
-| 14 La Hondonada de los Tres Durmientes | open | — | — | — | 0707084d | — | — | 21/25 |
-| 15 La Colina Dificultad | open | — | — | — | 0707084d | — | — | 23/24 |
-| 16 El Cenador de la Colina | open | — | — | — | 0707084d | — | — | 22/24 |
-| 17 El Paso del Gigante Grim | open | — | — | — | 0707084d | — | — | 22/25 |
-| 18 El Paso de los Leones Encadenados | open | — | — | — | 0707084d | — | — | 21/25 |
-| 19 El Palacio Hermoso | open | — | — | — | 0707084d | — | — | 22/24 |
-| 20 El Valle de la Humillación | open | — | — | — | 0707084d | — | — | 21/24 |
-| 21 El Valle de Sombra de Muerte | open | — | — | — | 0707084d | — | — | 24/25 |
-| 22 La Cueva a la Salida del Valle | open | — | — | — | 0707084d | — | — | 23/25 |
-| 23 La Posada de Gayo | open | — | — | — | 0707084d | — | — | 23/24 |
-| 24 La Feria de la Vanidad | open | — | — | — | 0707084d | — | — | 22/24 |
-| 25 El Tribunal de la Feria | open | — | — | — | 0707084d | — | — | 21/25 |
-| 26 La Casa de Mnasón | open | — | — | — | 0707084d | — | — | 20/25 |
-| 27 La Mina de Plata de Demas | open | — | — | — | 0707084d | — | — | 22/24 |
-| 28 El Pilar de Sal | open | — | — | — | 0707084d | — | — | 22/24 |
-| 29 El Río de Dios | open | — | — | — | 0707084d | — | — | 22/25 |
-| 30 El Prado del Atajo | open | — | — | — | 0707084d | — | — | 22/25 |
-| 31 El Castillo de la Desesperación | open | — | — | — | 0707084d | — | — | 20/24 |
-| 32 Los Montes Deleitables | open | — | — | — | 0707084d | — | — | 20/24 |
-| 33 El Precipicio del Error | open | — | — | — | 0707084d | — | — | 15/25 |
-| 34 Las Tumbas del Monte Cautela | open | — | — | — | 0707084d | — | — | 14/25 |
-| 35 La Encrucijada del Adulador | open | — | — | — | 0707084d | — | — | 20/24 |
-| 36 La Tierra Encantada | open | — | — | — | 0707084d | — | — | 14/24 |
-| 37 El Cenador del Perezoso | open | — | — | — | 0707084d | — | — | 12/24 |
-| 38 Los Jardines de Beulah | open | — | — | — | 0707084d | — | — | 12/24 |
-| 39 El Río de la Muerte | open | — | — | — | 0707084d | — | — | 13/23 |
-| 40 La Ciudad Celestial | open | — | — | — | 0707084d | — | — | 7/23 |
+| 01 El Campo del Evangelista | open | — | — | — | d57c148a | — | — | 25/25 |
+| 02 El Pantano del Desánimo | open | — | — | — | d57c148a | — | — | 25/25 |
+| 03 La Aldea de la Moralidad | open | — | — | — | d57c148a | — | — | 24/24 |
+| 04 El Monte Sinaí | open | — | — | — | d57c148a | — | — | 24/24 |
+| 05 La Puerta Estrecha | open | — | — | — | d57c148a | — | — | 25/25 |
+| 06 La Casa del Intérprete | open | — | — | — | d57c148a | — | — | 25/25 |
+| 07 La Sala del Polvo | open | — | — | — | d57c148a | — | — | 23/24 |
+| 08 El Cuarto de Pasión y Paciencia | open | — | — | — | d57c148a | — | — | 21/24 |
+| 09 El Fuego tras el Muro | open | — | — | — | d57c148a | — | — | 23/25 |
+| 10 El Baño del Jardín | open | — | — | — | d57c148a | — | — | 23/25 |
+| 11 El Cuarto del Hombre del Rastrillo | open | — | — | — | d57c148a | — | — | 23/24 |
+| 12 El Camino del Muro de la Salvación | open | — | — | — | d57c148a | — | — | 22/24 |
+| 13 La Cruz | open | — | — | — | d57c148a | — | — | 20/25 |
+| 14 La Hondonada de los Tres Durmientes | open | — | — | — | d57c148a | — | — | 21/25 |
+| 15 La Colina Dificultad | open | — | — | — | d57c148a | — | — | 23/24 |
+| 16 El Cenador de la Colina | open | — | — | — | d57c148a | — | — | 22/24 |
+| 17 El Paso del Gigante Grim | open | — | — | — | d57c148a | — | — | 22/25 |
+| 18 El Paso de los Leones Encadenados | open | — | — | — | d57c148a | — | — | 21/25 |
+| 19 El Palacio Hermoso | open | — | — | — | d57c148a | — | — | 22/24 |
+| 20 El Valle de la Humillación | open | — | — | — | d57c148a | — | — | 21/24 |
+| 21 El Valle de Sombra de Muerte | open | — | — | — | d57c148a | — | — | 24/25 |
+| 22 La Cueva a la Salida del Valle | open | — | — | — | d57c148a | — | — | 23/25 |
+| 23 La Posada de Gayo | open | — | — | — | d57c148a | — | — | 23/24 |
+| 24 La Feria de la Vanidad | open | — | — | — | d57c148a | — | — | 22/24 |
+| 25 El Tribunal de la Feria | open | — | — | — | d57c148a | — | — | 21/25 |
+| 26 La Casa de Mnasón | open | — | — | — | d57c148a | — | — | 20/25 |
+| 27 La Mina de Plata de Demas | open | — | — | — | d57c148a | — | — | 22/24 |
+| 28 El Pilar de Sal | open | — | — | — | d57c148a | — | — | 22/24 |
+| 29 El Río de Dios | open | — | — | — | d57c148a | — | — | 22/25 |
+| 30 El Prado del Atajo | open | — | — | — | d57c148a | — | — | 22/25 |
+| 31 El Castillo de la Desesperación | open | — | — | — | d57c148a | — | — | 20/24 |
+| 32 Los Montes Deleitables | open | — | — | — | d57c148a | — | — | 20/24 |
+| 33 El Precipicio del Error | open | — | — | — | d57c148a | — | — | 15/25 |
+| 34 Las Tumbas del Monte Cautela | open | — | — | — | d57c148a | — | — | 14/25 |
+| 35 La Encrucijada del Adulador | open | — | — | — | d57c148a | — | — | 20/24 |
+| 36 La Tierra Encantada | open | — | — | — | d57c148a | — | — | 14/24 |
+| 37 El Cenador del Perezoso | open | — | — | — | d57c148a | — | — | 12/24 |
+| 38 Los Jardines de Beulah | open | — | — | — | d57c148a | — | — | 12/24 |
+| 39 El Río de la Muerte | open | — | — | — | d57c148a | — | — | 13/23 |
+| 40 La Ciudad Celestial | open | — | — | — | d57c148a | — | — | 7/23 |
 
-The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. No road has passed the twelve questions. This is a shared development checkpoint. The app bundle uses codex-paths at 0707084d. No individual road redesign has started.
+The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. No road has passed the twelve questions. This is a shared development checkpoint. The app bundle uses codex-paths at d57c148a. No individual road redesign has started.
 
 ## What the player sees
 
-In the market a child hears *vende* and can tap the seller beside the flower. The seller turns into the magnet after the answer. A wrong tap drops the flower, lights the seller and spends a heart or shield. A hint marks the answer assisted. The same rules apply across the journey. A task with no approved picture is shown and spoken without a vocabulary score. That leaves roads 37–40 below fourteen pictured decisions each.
+Steer the pilgrim left or right. He leaps into the seller for *vende*, then the seller turns into the magnet. All roads pair paintings with paintings, or words with words. Of 976 targets, 823 are illustrated, 151 have written signs and two have calendar signs. They all use the same jump. The bar shows a new word with its English. A wrong landing costs a heart or shield and reveals the right sign.
 
-## What was checked
+## Current check
+
+Roads 1, 3, 13, 20 and 40 passed all ten matching runs in Chromium, seed 7, both orientations. All 121 tasks were graded correctly in each orientation. The remaining runs and film reviews are open.
+
+## Earlier checks before written signs
 
 - Before changes, the catalog covered 976 prompts and the two equipment runs passed 86 child scripts. Eighty baseline sheets were captured locally. Some runs logged resource errors, so the captures are comparison material only. The server type check had eight errors and none in src.
 - In WebKit, a fresh player matching the bar to the two drawn images reached the end of 40/40 roads both ways on seed 1, including focused reruns for roads 11 and 19. Across those runs, 823/823 pictured decisions per orientation were correct with one graded report each. Only 12 of 80 runs passed the strict all-words test. The other 68 exited 1 for missing pictures. These runs span development builds and use recorded movement between decisions. They do not prove a child can navigate every obstacle.
@@ -157,6 +161,8 @@ No new lines requested. The baseline has 73 COACH lines absent from the narrator
 
 ## Pictures wanted
 
+No requests. The owner approved two written signs for these words. Saturday and Wednesday use calendar signs.
+
 - **07** · soy
 - **08** · eres, principio, era
 - **09** · sábado, tienes
@@ -194,6 +200,5 @@ No new lines requested. The baseline has 73 COACH lines absent from the narrator
 
 ## For Claude
 
-- src/quest/words.ts lines 155–162 and the picture atlas. For each pathWords(k) spelling, check SPELLED and the returned picture token. All 150 referenced sheets exist locally. The 153 entries above lack a usable picture. Road 20 starts with *vende*, *vestido*, then *estos*. The third word has no matching picture. Please supply or approve distinct paintings for these exact meanings. Do not reinstate drawings rejected for ambiguity.
 - public/voice-clips/manifest.json line 1, clips.narrator. Compare the keys to COACH.json for the missing lines above. Please review availability before release.
 - All 40 openings need their five most frequent instructions checked after the shared coach changes. Compare the lines actually played by road-ear with the introductions. Wait for final pacing before recording replacements.

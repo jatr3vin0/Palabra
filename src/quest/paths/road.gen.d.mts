@@ -1,6 +1,6 @@
 /** Types of the generated path bundle (`bash scripts/build-paths.sh`). Source: branch `path-doors`, road-game/camino/host.ts. */
 export type PathWord = { id: string; es: string; en: string; emoji: string };
-export type PortalOption = { right: boolean; ready?(): boolean; failed?(): boolean; paint(c: CanvasRenderingContext2D, x: number, y: number, size: number): void };
+export type PortalOption = { label?: string; day?: boolean; right: boolean; ready?(): boolean; failed?(): boolean; paint(c: CanvasRenderingContext2D, x: number, y: number, size: number): void };
 export type PortalGate = { es: string; fresh: boolean; written: boolean; options: PortalOption[]; answer(right: boolean): void };
 /** word: the Spanish word being played · task: what to do now · call: urgent, now · near: the name of a thing beside the hero */
 export type Say = "word" | "task" | "call" | "near";

@@ -109,6 +109,33 @@ export function tiles(line: string, max = 3, room = 9999, wide = false): { at: n
 }
 
 export type Link = { pics: Record<string, string>; config: PathConfig; result(r: PathResult): Result; practiced: Map<string, Practiced> };
+// Distinct unpictured list words. Avoid articles, accents and silent h
+// deciding a pair. This small pool also covers a first visit to a road.
+const signs = ["porque", "nunca", "soy", "muy", "frase", "ahora", "cuesta", "siempre", "hay", "tuyo", "por fin", "hacer", "memoria", "entonces", "además", "opinar", "lograr", "tampoco", "quizás", "resistir", "reconocer", "sin duda", "la voluntad", "la prudencia", "la gratitud", "en vano", "el propósito", "la conclusión", "la eternidad", "el presente"].map(es => BY_ES.get(es)).filter((w): w is Word => !!w && !w.emoji);
+const sound = (es: string) => es.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^(el|la|los|las) /, "").replace(/[h ]/g, "").replace(/z|c(?=[ie])/g, "s").replace(/v/g, "b").replace(/ll/g, "y");
+function contrasted(a: Word, b: Word) {
+  const x = sound(a.es), y = sound(b.es);
+  return x[0] !== y[0] && x.slice(-2) !== y.slice(-2) && x.replace(/[^aeiou]/g, "") !== y.replace(/[^aeiou]/g, "") && !x.includes(y) && !y.includes(x) && !clash(a, b);
+}
+function written(target: Word): PortalGate["options"] {
+  const day = target.es === "sábado" || target.es === "miércoles";
+  const pool = day ? [BY_ES.get(target.es === "sábado" ? "domingo" : "viernes")!] : signs.filter(w => contrasted(target, w));
+  const close = pool.filter(w => Math.abs(w.es.length - target.es.length) <= 3);
+  const from = close.length ? close : pool;
+  const foil = from[Math.floor(Math.random() * from.length)];
+  if (!foil) return [];
+  const pair = [target, foil].map(w => ({
+    right: w === target, label: w.es, day,
+    paint(c: CanvasRenderingContext2D, x: number, y: number, width: number) {
+      c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#2a1830";
+      c.font = "900 30px 'Nunito', sans-serif";
+      const px = Math.min(30, width * 30 / c.measureText(w.es).width);
+      c.font = `900 ${px}px 'Nunito', sans-serif`;
+      c.fillText(w.es, x, y + (day ? 7 : 1), width);
+    },
+  }));
+  return Math.random() < .5 ? pair : pair.reverse();
+}
 export function linkPath(k: number, words: string[], leave: () => void): Link {
   readyRoad(k);
   // Keep the road's exact spoken spelling as the lookup key, but report the
@@ -122,7 +149,8 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
   const familiar = ["casa", "leche", "sol", "gato", "pan"].map(es => BY_ES.get(es)!);
   const pair = (es: string, other: string, met: string[]): PortalGate["options"] => {
     const target = BY_ES.get(es);
-    if (!target || !isPic(target.emoji)) return [];
+    if (!target) return [];
+    if (!isPic(target.emoji)) return written(target);
     const different = (w?: Word): w is Word => !!w && isPic(w.emoji) && w.emoji !== target.emoji && !clash(target, w);
     const prop = BY_ES.get(roadWord(other) || other.replace(/^@/, ""));
     const past = met.map(t => BY_ES.get(t)).filter(different);
