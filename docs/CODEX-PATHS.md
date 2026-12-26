@@ -12,6 +12,13 @@ Read this file whole before you touch anything, and **read it again every time y
 - **Finish what you start.** One finished road is worth more than three started ones. The first ten roads are what every player meets: give them the most.
 - **Shared before single:** what helps all 40 roads is built once in the shared code.
 
+## Owner update · 26 December · overrides conflicting instructions below
+
+- For a word without a usable picture, use **two written signs**. Say the word. At first show it with English on the bar. The other sign must be another hard-to-draw list word, unmistakably different in print and sound. Never pair *esta* with *está* or *tus* with *sus*. Never mix a painting and a written choice. *sábado* and *miércoles* keep calendar signs. This applies to all 153 gaps and supersedes the picture-only rule for those words.
+- The hero runs, jumps or flies to the word. A tap may steer him but a stationary quiz cannot replace the game.
+- Push each completed step to the two assigned branches even when checks are red. Mark unfinished commits work in progress and name failing checks. Road duration and spaced recall belong to round two.
+- If a problem persists, use the simplest lawful solution, record it in PATHS-REPORT, put outside dependencies under For Claude and continue.
+
 ## 0. What this is, and why you are here
 
 Palabra is a free game for families that teaches **Mexican Spanish** to people who know none, on the theme of *The Pilgrim's Progress*. The journey has 40 roads (running and platform levels, 23 to 25 tasks each, 3 to 4 minutes). Each task has one Spanish word. Between the roads the player plays 55 arcade games; another worker has those.
