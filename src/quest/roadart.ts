@@ -333,7 +333,7 @@ export function warmRoad(road: number, most = 6000): Promise<void> {
   if (!run) all.push("art/r-ladder"); if (road === 36 || road === 21) all.push("art/stalagmite"); if (road === 27) all.push("art/crystal"); for (const n of LANE[road] ?? []) if (/^[a-z]+$/.test(n)) all.push(`bg/ter-${n}`); if (LANE[road] || road === 29) all.push("art/edge-lava", "art/edge-earth", "art/wave-front");
   if ([4,17,19,20,23,27,29,34,35,38].includes(road)) all.push("road/venda", "art/r-jug");
   if ([16,18,21,22,24,25,30,32,33,36].includes(road)) all.push("road/venda");
-  if (road === 27) all.push("art/r-salt", "cast/esperanza", "art/r-hillflag", "road/nube", "art/r-snowheap");
+  if (road === 27) all.push("art/r-salt", "cast/esperanza", "road/bandera", "road/nube", "art/r-snowheap");
   if (road === 26) all.push(`bg/${landOf(26, 98)}`, "cast/mundano", "art/minecart", "art/crystal", "art/pine", "road/viento", "road/nube");
   if (road === 25) all.push("art/r-windowbig", "art/r-balcony", "road/flor", "road/libro", "art/r-house", "cast/maestro", "cast/vecino", "cast/chica", "cast/chico", "cast/mama");
   if (road === 24) all.push("cast/pregonero", "art/mkhammer", "art/w-balanza", "road/medicina", "cast/herido", "cast/fiel", "art/e-scroll", "art/r-stamp", "road/paloma", "art/star");
