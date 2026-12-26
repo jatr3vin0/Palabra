@@ -18,7 +18,7 @@
 | 16 El Cenador de la Colina | ✓ | review | — | — | 292a50bd | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
 | 17 El Paso del Gigante Grim | ✓ | review | — | — | e3512e65 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
 | 18 El Paso de los Leones Encadenados | ✓ | review | — | — | cf05cae6 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
-| 19 El Palacio Hermoso | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
+| 19 El Palacio Hermoso | ✓ | review | — | — | ccf5db5a | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
 | 20 El Valle de la Humillación | ✓ | — | — | — | dc9c07a6 | — | — | 21/24 |
 | 21 El Valle de Sombra de Muerte | ✓ | — | — | — | dc9c07a6 | — | — | 24/25 |
 | 22 La Cueva a la Salida del Valle | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
@@ -383,11 +383,20 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The whole gallery drops away under the pilgrim.
 - Replay — Reach the upper shards near the window and tower or get to the heart lift early with the stopper.
 - Before — Rich windows. The real cage is a yellow box and a second lift stands still. Twitches on early presses. 272 seconds and 27–28 timing issues.
+- After — One lift, one call. The women welcome the traveller on the landings. Purple, amber and blue light distinguish the galleries. The last words lift the whole platform into daylight.
+- Checks — Both 226 s, 40% speech, ≥858 ms after words. Six matches, 18 guessing losses, six wild runs, touch calls, WebKit, turn, four shared roads and 92 scripts passed. No cuts. Refilmed with the balcony preloaded.
+- 1–3 — Compro leads to the same picture. Guessing fails. Even a very early call boards at the next stop.
+- 4–6 — All 24 heard at least three times. The instruction ends before boarding. Bringing the heart upstairs is my favourite act.
+- 7–9 — Riding through the roof past armour and stained glass feels earned. Both hands and the landing stay visible. The windows are busy.
+- 10–12 — No overlap with the bar or pad. Cues short. I would replay for the hidden upper shard.
+- Open — Films 1–18 label the parked task in the gold caption during flight. The white speech line and actual game are separate. Refilm with corrected labels at final verification.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Early lift tap ignored and two cars shown | 19, 40 | Queue one call until boarding or walking away. Show the moving car at the actual floor. | paired calls all seven required lifts upstairs, touch on 19 |
+| Gold review caption stayed on the last task in flight | All | Show the active gate recording in road-film. | Palace ending, tus then sueño then humilde |
 | Claws reached through the safe middle | 18 | Shorten the reach during an approach. Keep the centre safe and remove backwards movement in route.ts. | paired, 105 positions and two touch runs |
 | Wave and retreat sent the hero back | 17 | Hold the wave at contact and leave the retreat open in side.ts. | paired waits six seconds then clears both |
 | Hand and foot sounds too close | All accelerated roads | Space by elapsed time in host.ts. | road-ear checks rapid sounds |
