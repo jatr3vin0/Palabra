@@ -1,15 +1,15 @@
 # Palabra word review
 
-**2,250 of 5,000 checked** · 1,916 pictures · 334 text-only cards · 1,487 available examples, including 206 pending corrections.
+**2,500 of 5,000 checked** · 2,116 pictures · 384 text-only cards · 1,635 available examples, including 220 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 329 faults on 323 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 371 faults on 364 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 46 | 282 | 1 |
+| 51 | 316 | 4 |
 
 
-Word or meaning 15 · Sentence 70 · Picture 29 · Look-alike 215 · Artwork 0
+Word or meaning 20 · Sentence 75 · Picture 32 · Look-alike 244 · Artwork 0
 
 ## Highest priority
 
@@ -61,10 +61,10 @@ Word or meaning 15 · Sentence 70 · Picture 29 · Look-alike 215 · Artwork 0
 | 2080 | docena | 1 | The carton has eight eggs next to 12. | Duplicate four eggs and arrange twelve in two rows of six. |
 | 2114 | reemplazar | 1 | Piano became keyboard in English. | I need to replace my piano with a new one. |
 | 2206 | plaga | 1 | The Spanish says origin. The translation says carry. The drawing shows crop pests. | Una plaga dañó el maíz. / Pests damaged the corn. |
-| 12 | hola | 2 | Hola and saluda both show the same boy waving hello. | Keep them out of the same picture choices. Teach saluda with the command in context. |
-| 22 | barro | 2 | Barro and pisa both show a brown boot in mud. | Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa. |
-| 70 | elige | 2 | Two stacked scenes shrink the check mark and the pointing hand to dots on a phone. | Crop to the top choice and enlarge it. |
-| 102 | sigue | 2 | Sigue and camina both show walking. The small arrow follows the walker without showing who leads. | Keep camina. For sigue put the arrow behind the leader and highlight the child following. |
+| 2313 | cáncer | 1 | Debe saber is present. “Must have known” changes time and “a cancer” is awkward here. | El médico estudia el cáncer. / The doctor studies cancer. |
+| 2329 | regla | 1 | The ruler is paired only with “rule” and an example about rules. | Teach “ruler” with “Trae tu regla. / Bring your ruler.” |
+| 2410 | mercurio | 1 | The image shows liquid mercury. The example teaches the planet Mercury. | El mercurio es un metal. / Mercury is a metal. |
+| 2450 | triángulo | 1 | The pine has curved edges and no three straight sides. | Enlarge the blue triangle from forma. Use it alone. |
 
 ## How I checked
 
@@ -2052,4 +2052,211 @@ Sheet # · first impression · teaching position
 207 · wrong · 2175<br>
 208 · land · 2148<br>
 209 · promise · 2171<br>
+</details>
+
+<details>
+<summary>2251–2500 · 200 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · iris · 2260<br>
+2 · microphone · 2365<br>
+3 · paint · 2287<br>
+4 · on time · 2275<br>
+5 · Moses · 2399<br>
+6 · apron · 2456<br>
+7 · flute · 2485<br>
+8 · bandit · 2489<br>
+9 · sick · 2401<br>
+10 · diagonal · 2273<br>
+11 · immigrate · 2374<br>
+12 · cold · 2371<br>
+13 · court · 2438<br>
+14 · patch · 2442<br>
+15 · greet · 2497<br>
+16 · manager · 2492<br>
+17 · sick · 2453<br>
+18 · trailer · 2373<br>
+19 · cargo · 2389<br>
+20 · fish · 2421<br>
+21 · father · 2434<br>
+22 · leash · 2491<br>
+23 · pottery · 2378<br>
+24 · nurse · 2407<br>
+25 · barrel · 2271<br>
+26 · stamp · 2360<br>
+27 · oven · 2476<br>
+28 · sculpt · 2266<br>
+29 · shelter · 2478<br>
+30 · drain · 2372<br>
+31 · subtitles · 2433<br>
+32 · send · 2384<br>
+33 · slip · 2356<br>
+34 · dive · 2380<br>
+35 · TV · 2455<br>
+36 · king · 2254<br>
+37 · obey · 2499<br>
+38 · corner · 2447<br>
+39 · germ · 2325<br>
+40 · grave · 2361<br>
+41 · menu · 2274<br>
+42 · move · 2362<br>
+43 · copy · 2457<br>
+44 · stand · 2422<br>
+45 · TV · 2311<br>
+46 · sink · 2446<br>
+47 · intersection · 2461<br>
+48 · salad · 2304<br>
+49 · dinosaur · 2394<br>
+50 · cube · 2284<br>
+51 · steel · 2411<br>
+52 · stinky · 2366<br>
+53 · slip · 2337<br>
+54 · rocket · 2377<br>
+55 · turn · 2385<br>
+56 · conduct · 2332<br>
+57 · diploma · 2404<br>
+58 · chef · 2263<br>
+59 · bench · 2387<br>
+60 · copper · 2486<br>
+61 · salsa · 2383<br>
+62 · radar · 2295<br>
+63 · surgery · 2444<br>
+64 · tank · 2437<br>
+65 · teach · 2328<br>
+66 · pets · 2482<br>
+67 · sailor · 2464<br>
+68 · flexible · 2349<br>
+69 · mercury · 2410<br>
+70 · submarine · 2305<br>
+71 · battery · 2417<br>
+72 · guard · 2277<br>
+73 · fragile · 2281<br>
+74 · cement · 2283<br>
+75 · multiply · 2339<br>
+76 · dam · 2416<br>
+77 · ingredients · 2285<br>
+78 · painting · 2479<br>
+79 · manuscript · 2320<br>
+80 · disaster · 2452<br>
+81 · saint · 2323<br>
+82 · cabin · 2294<br>
+83 · well · 2390<br>
+84 · donate · 2333<br>
+85 · syringe · 2379<br>
+86 · fracture · 2363<br>
+87 · laces · 2309<br>
+88 · tangled · 2316<br>
+89 · ballerina · 2435<br>
+90 · centimeter · 2267<br>
+91 · bat · 2432<br>
+92 · drone · 2327<br>
+93 · deep · 2425<br>
+94 · lightning · 2336<br>
+95 · Vatican · 2289<br>
+96 · islands · 2317<br>
+97 · epidemic · 2376<br>
+98 · theater · 2392<br>
+99 · restore · 2340<br>
+100 · pray · 2388<br>
+101 · expel · 2297<br>
+102 · visit · 2471<br>
+103 · artery · 2405<br>
+104 · biology · 2291<br>
+105 · observe · 2268<br>
+106 · priest · 2335<br>
+107 · singer · 2265<br>
+108 · chemistry · 2488<br>
+109 · global · 2494<br>
+110 · fake · 2302<br>
+111 · blind · 2496<br>
+112 · bedtime · 2475<br>
+113 · tonne · 2469<br>
+114 · fossil · 2355<br>
+115 · pipe · 2382<br>
+116 · monk · 2395<br>
+117 · float · 2477<br>
+118 · infection · 2319<br>
+119 · lasso · 2495<br>
+120 · tattoo · 2454<br>
+121 · fifth · 2396<br>
+122 · mess · 2255<br>
+123 · full · 2351<br>
+124 · ruler · 2329<br>
+125 · neuron · 2474<br>
+126 · click · 2290<br>
+127 · horizontal · 2321<br>
+128 · panda · 2415<br>
+129 · flamingo · 2440<br>
+130 · quarter · 2409<br>
+131 · vampire · 2276<br>
+132 · violin · 2282<br>
+133 · laces · 2428<br>
+134 · fail · 2292<br>
+135 · ribbons · 2386<br>
+136 · hockey · 2397<br>
+137 · clip · 2368<br>
+138 · pill · 2463<br>
+139 · soy · 2441<br>
+140 · ambulance · 2459<br>
+141 · core · 2430<br>
+142 · tamale · 2322<br>
+143 · decor · 2257<br>
+144 · pine · 2450<br>
+145 · decorate · 2391<br>
+146 · cone · 2259<br>
+147 · lonely · 2439<br>
+148 · export · 2279<br>
+149 · welcome · 2500<br>
+150 · glass · 2458<br>
+151 · vitamins · 2413<br>
+152 · beans · 2431<br>
+153 · opera · 2258<br>
+154 · turn · 2451<br>
+155 · tuck in · 2436<br>
+156 · gather · 2334<br>
+157 · raw · 2487<br>
+158 · generator · 2299<br>
+159 · pause · 2252<br>
+160 · mass · 2480<br>
+161 · happy · 2424<br>
+162 · coast · 2490<br>
+163 · sow · 2331<br>
+164 · northeast · 2300<br>
+165 · coral · 2315<br>
+166 · violets · 2406<br>
+167 · theater · 2493<br>
+168 · mold · 2369<br>
+169 · olive · 2414<br>
+170 · rain · 2462<br>
+171 · tokens · 2460<br>
+172 · explore · 2286<br>
+173 · lose · 2481<br>
+174 · fat · 2429<br>
+175 · container · 2408<br>
+176 · correct · 2256<br>
+177 · laurel · 2465<br>
+178 · detective · 2354<br>
+179 · choose · 2483<br>
+180 · steal · 2344<br>
+181 · Islam · 2253<br>
+182 · relax · 2449<br>
+183 · pyramid · 2346<br>
+184 · composer · 2358<br>
+185 · fifth · 2445<br>
+186 · therapy · 2427<br>
+187 · male · 2381<br>
+188 · weird · 2326<br>
+189 · ballet · 2468<br>
+190 · burger · 2303<br>
+191 · marathon · 2272<br>
+192 · fix · 2472<br>
+193 · diamond · 2470<br>
+194 · jaguar · 2262<br>
+195 · give money · 2293<br>
+196 · bust · 2393<br>
+197 · big · 2473<br>
+198 · reporter · 2278<br>
+199 · tamarind · 2420<br>
+200 · puma · 2423<br>
 </details>
