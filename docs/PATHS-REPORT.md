@@ -544,6 +544,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero at least 69 px and clear. Brief cues. I would replay to ride the drift.
 - Open — Check the wind with slower reactions and measure next-day recall.
 
+## 29 · El Río de Dios
+
+- Story — The pilgrims rest by fruit trees. Bring the shepherd his lambs.
+- Signature — A talking wheel, a diving race or a lamb ferry. Take the ferry. Start with a short hop in the orchard, then ride to the island and between the distant docks.
+- Curve — A helmet for the branch, a warm-up landing, a flowering springboard, floating boxes and a spinning wheel. Rest by the book.
+- Big moment — Hear five calls on a rushing river. Each landing brings a lamb down from the bank to the raft.
+- Surprise — The little flock hops up around the shepherd when the raft arrives.
+- Replay — Ride the widest part of the bend to pick up river shards and look for the lamp hint.
+- Before — 335 s. Beautiful orchard. The rule sign stopped him next to thorns that took a heart. A missed landing sent the raft back for another lap.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
