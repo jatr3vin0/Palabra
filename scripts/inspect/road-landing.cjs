@@ -3,6 +3,10 @@
 const {chromium,webkit}=require('playwright')
 const assert=require('node:assert/strict')
 const path=require('node:path')
+// The word picture for cerca means nearby. A jump or a sheep pen
+// needs the wooden fence, even when that word is never asked.
+const props=require('../../src/quest/data/roads.json')
+for(const obstacle of ['rail','pen'])assert.deepEqual(props[obstacle].slice(0,2),['art','r-fence'])
 ;(async()=>{
  const browser=await (process.env.BROWSER==='webkit'?webkit:chromium).launch()
  try{
@@ -77,6 +81,11 @@ const path=require('node:path')
    }
    if(k===29){
     const lives=await p.evaluate(()=>__path.run.state().lives)
+    if(o==='l'){
+     await p.locator('button[aria-label="Saltar"].pal-lit').waitFor()
+     await p.waitForTimeout(2400)
+     assert.deepEqual(await p.evaluate(()=>[answers.length,__path.run.state().lives]),[1,lives])
+    }
     await p.locator('button[aria-label="Saltar"].pal-lit').tap()
     await p.waitForFunction(()=>__path.run.state().word==='el fracaso'&&__path.run.state().picking,null,{timeout:9900})
     assert.deepEqual(await p.evaluate(()=>[answers.length,__path.run.state().lives]),[1,lives])
