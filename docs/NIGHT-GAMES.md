@@ -21,7 +21,7 @@
 | buscaminas | ✓ | ⚠ | | | buscaminas: ten different levels, follow the sonar to the last salvage chest |
 | calle | ✓ | ⚠ | | | calle: ten different levels, escort the frog convoy across two rivers |
 | deletrea | ✓ | ⚠ | | | deletrea: ten different levels, power the winch with each spelling |
-| piramide | ✓ | | | | piramide: own sounds, clean field |
+| piramide | ✓ | ⚠ | | | piramide: ten different levels, charge the prism and chase its light |
 | pompas | ✓ | | | | pompas: own sounds, clean field |
 | vuelo | ✓ | | | | vuelo: own sounds, clean field |
 | bombas | ✓ | | | | bombas: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Pirámide, sound.ts:47–51,68–73. Cold WebKit L10 recorded two gongs in three clears, 15 zaps in 16 cascades, no named bell or confetti. Fresh L1 recovery trace also missed the first named crash and shatter. Include the one-off effects in the preload after sounds.bin arrives. All 16 calls completed.
 
 - Deletrea, sound.ts:47–51,68–73. Fresh L10 WebKit win recorded no named harp, 15 gear and 15 coin starts for 16 hoists. Preload one-off sounds including harp and gear. All 16 voice files completed.
 
@@ -648,3 +650,32 @@ Chain, lock, hydraulic, wood, gear and coin follow the lift. WebKit sampled 554 
 140/140 contracts, ten WebKit tap and ten phone passes with the atlas and early text observer corrections described above. Six reckless losses. No src, FAST, inspector, no-picture or stretch flags. Two additional sets of 30 rapid-input trials included 634 letters with repeated keys and 1,530 letters in long prompts, checking idle safety and lever discharge. Reviewed both ten sheets and 40 phone captures.
 
 Normal-speed WebKit play at 1, 5 and 10 in both orientations gave six wins in 75–140 seconds and six losses in 16–18 seconds. Reviewed opening, ten seconds, spelling, mistake and both results.
+
+### Pirámide · Round two
+
+Two manual hops on the opening rings and the diamond brought up mercader. Tapping it sent me seven hops over the summit through a red ball's spawn. A blocked route could drop the tap. An egg warning was at the foot of the stairs even though it spawned at the top. I had no clue why a fully gold floor sometimes kept running or why a green ball took the gold away. An armored climber blindly taking the left picture won 43/500. Considered shifting blocks mid-hop, racing a rival painter, or charging a prism to flood each terrace in gold. Chose the prism because it rewards deliberate routes and keeps every landing trustworthy.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+|1|Jungle triangle, three runes, two charged hops and rolling balls|yes|81|3|
+|2|Crystal mine, layered blocks, chase a spare light one step and get a third charged hop|yes|82|3|
+|3|Violet ruins, four pictures, fragile blocks and green twins stealing gold|yes|90|3|
+|4|Ice ridge, six rows from the start and two-step light chase with charged wings|yes|97|3|
+|5|Lagoon dragon, tide sweeps across a whole row, return gems to clear the attack|yes|100|3|
+|6|Desert, side volleys from the edge and a second pattern of double blocks|yes|110|3|
+|7|Cave, three peaks, five runes, three-hop chase and hatching pursuer|yes|95|3|
+|8|Volcano, pursuit combined with flanking shots and molten lateral rays|yes|89|3|
+|9|Stellar crossing, early hatch with three charged steps and lateral rays|yes|101|3|
+|10|Planet, fire gems at the violet dragon, last hatch pursues as a dragon, gold wave and coins|yes|102|3|
+
+Landing a call charges the visible sockets, gilds crossed paths and freezes pursuers. Players can tap the spare gem or use the diamond between calls. Armor mitigates damage but misses drain a socket down to two repairs owed. Each of the two shorter peaks needs one extra keystone. The last charge lights remaining tiles, with more coins for painting them yourself. Held movement cannot postpone a call. Routes look for safe steps and resume the same chosen climb after a hit. Warnings point at the correct spawns. Removed chatter from hunters and lifts.
+
+The first light rule still let an armored left-only run win on L3 with six misses. After adding keystones I caught the unchanged choice count playing se levantan and chasing the gem to the blue dragon. Now the extra WebKit probe asserts the actual count on every call. Thirty runs with 20 seconds idle and 396 picture taps reached the top undamaged. Thirty more recovered from an intentional second-call error. The automated routes may be too safe for advanced players. Check that against human reaction delays in round three. Never assume chance wins are impossible.
+
+The original gold wave could trigger ten separate brick sounds from a corner. Batched it by distance and stepped up the harp once per band. Normal L10 recorded at most six harp starts in any second. All 16 calls played through without overlap, 17–114 ms to start, zap ducked to 0.36. 580/580 sampled sources had signal. Shared cold effects above. I played ven to dismiss the dragon, moved its clipped wing inward and played el bastón on the last terrace to verify clearance. Reviewed both outcomes and first ten seconds on six normal-speed WebKit runs each way across 1, 5 and 10, wins in 87–111 seconds. The audio timing and final wing adjustment were checked separately.
+
+A tougher supplemental run missed every fifth call starting on the third. All 30 bare players lost, including all three level-one attempts. Three clean calls now return a lost heart and mend one cracked socket on this peak. I saw the heart travel up on el piano and disappear before vestido. The recovery run then won 29/30, losing once on L10 to two wrong calls and a crash. These are outcome probes with deliberate misses, separate from the zero-error contracts. The test drives the route automatically, so the human pacing assessment still belongs in round three.
+
+Real-time L1 with a deliberate first miss ended in a three-heart win. All 11 calls completed, 22–118 ms to start and no overlapping voice. All seven concurrent movement effects ducked. The fresh named crash was absent from the buffer trace. After recovery was added, two sets of 500 armored runs produced no wins by either taking the leftmost picture or pressing diamond every 350 ms. An additional 500 rightmost probes before recovery produced no wins. No src diagnostics, six reckless losses, 140 contract passes, all six inspections, no-picture, stretch and two ten sheets clean. One earlier landscape ten run timed out at page startup and was repeated.
+
+Final build passed ten WebKit taps and ten phone checks with the atlas preflight correction. Reviewed all 40 phone captures and repeated all 12 normal-speed outcomes after adding recovery. Six wins in 84–101 seconds and six losses.
