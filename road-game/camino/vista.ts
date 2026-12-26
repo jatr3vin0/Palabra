@@ -467,7 +467,14 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
     })
    }
    if(s.n===24)place(0,0,699-z,2.3,()=>{draw('castle');at(0,0,.82,()=>draw('arch'))});
-   if(s.n===5&&!s.light||s.n===23&&!s.light)box(0,0,W,H,'#1920349e');
+   if(s.n===5||s.n===23){
+    // Let the shade fall and lift over the approach, even when the
+    // lantern expires just as the next pair comes into view.
+    const depth=z-s.n*28
+    const shade=clamp(Math.min(depth,28-depth)/5,0,1)
+    const lit=clamp(Math.min(3.4-s.light,s.light)/.94,0,1)
+    c.save();c.globalAlpha=shade*(1-lit);box(0,0,W,H,'#1920349e');c.restore()
+   }
    if(s.inPocket)place(-2,0,4,1.4,()=>{draw('arch');draw('stairs')});
    if(s.light)place(s.x+1.1,1,1,1,()=>draw('firefly',t));
    if(s.hunt&&!s.huntDelay&&!s.fog)place(s.x+.75,0,-.7,1,()=>draw(s.n===9?'spider':'bee',t));

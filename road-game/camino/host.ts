@@ -102,6 +102,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const pairs=!!view&&!!host.pair
  const pace=[2.32,2.48,2.24,2.16,2.31][course.id]
  const light=pairs&&!!pace&&!!host.recall
+ const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
  const courier=()=>light&&course.id===4&&s.n===0&&!extra
  if(light)seenStage=true
  if(side)s.finishAfterFlight=light
@@ -510,6 +511,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     if(move==='deliver')now.es='Dáselo a la paloma.'
     else now.es=''
    }
+   if(drum()){
+    now.es='Salta al tambor.'
+    now.press=['up']
+   }
    const automaticBread=course.id===1&&s.n===0&&!s.phase
    // Announce the throw as soon as the bread is in hand. Only light
    // its button at throwing distance, after the child has heard it.
@@ -629,7 +634,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;

@@ -517,9 +517,14 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(Math.abs(gap)>=(['shield','smash','wide'].includes(b.move)?1.5:1)){
     answerBlock(s.n*length+b.z,task()[0]+' · '+(gap<0?'← Izquierda':'Derecha →'));return
    }
+   // On the garden drums a jump is enough. Keep manual plunges,
+   // but let a child strike the skin by coming down on it.
+   if(s.paired&&b.art==='drum'&&b.move==='slam'&&d>=b.z-.24&&!s.slamTime&&s.y>.06){
+    s.slamTime=.65;s.slam=true;s.v=-13
+   }
    if(d>=b.z-.24&&b.move==='slam'&&(!s.slamTime||s.y>=.45)){
     if(s.slamTime&&s.v<0){s.z=s.n*length+b.z-.26;return}
-    answerBlock(s.n*length+b.z,s.y>.06?'Pulsa Acción al caer':'Salta y pulsa Acción');s.z+=.59;return
+    answerBlock(s.n*length+b.z,s.paired&&b.art==='drum'?'Salta':s.y>.06?'Pulsa Acción al caer':'Salta y pulsa Acción');s.z+=.59;return
    }
    if(d>=b.z-.24&&(b.move==='shield'||b.move==='smash')&&!s.mask){fail('Obstáculo · Usa Acción',true);return}
    if(d>=b.z-.24&&b.move==='dash'&&!s.sprint){fail('Obstáculo · Acelera',true);return}

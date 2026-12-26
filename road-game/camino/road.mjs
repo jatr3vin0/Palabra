@@ -1749,9 +1749,14 @@ function run(course       ,seed       ,send      ,armor           ={}){
    if(Math.abs(gap)>=(['shield','smash','wide'].includes(b.move)?1.5:1)){
     answerBlock(s.n*length+b.z,task()[0]+' · '+(gap<0?'← Izquierda':'Derecha →'));return
    }
+   // On the garden drums a jump is enough. Keep manual plunges,
+   // but let a child strike the skin by coming down on it.
+   if(s.paired&&b.art==='drum'&&b.move==='slam'&&d>=b.z-.24&&!s.slamTime&&s.y>.06){
+    s.slamTime=.65;s.slam=true;s.v=-13
+   }
    if(d>=b.z-.24&&b.move==='slam'&&(!s.slamTime||s.y>=.45)){
     if(s.slamTime&&s.v<0){s.z=s.n*length+b.z-.26;return}
-    answerBlock(s.n*length+b.z,s.y>.06?'Pulsa Acción al caer':'Salta y pulsa Acción');s.z+=.59;return
+    answerBlock(s.n*length+b.z,s.paired&&b.art==='drum'?'Salta':s.y>.06?'Pulsa Acción al caer':'Salta y pulsa Acción');s.z+=.59;return
    }
    if(d>=b.z-.24&&(b.move==='shield'||b.move==='smash')&&!s.mask){fail('Obstáculo · Usa Acción',true);return}
    if(d>=b.z-.24&&b.move==='dash'&&!s.sprint){fail('Obstáculo · Acelera',true);return}
@@ -5933,7 +5938,14 @@ function vista(c                         ,g                       ,W       ,H   
     })
    }
    if(s.n===24)place(0,0,699-z,2.3,()=>{draw('castle');at(0,0,.82,()=>draw('arch'))});
-   if(s.n===5&&!s.light||s.n===23&&!s.light)box(0,0,W,H,'#1920349e');
+   if(s.n===5||s.n===23){
+    // Let the shade fall and lift over the approach, even when the
+    // lantern expires just as the next pair comes into view.
+    const depth=z-s.n*28
+    const shade=clamp(Math.min(depth,28-depth)/5,0,1)
+    const lit=clamp(Math.min(3.4-s.light,s.light)/.94,0,1)
+    c.save();c.globalAlpha=shade*(1-lit);box(0,0,W,H,'#1920349e');c.restore()
+   }
    if(s.inPocket)place(-2,0,4,1.4,()=>{draw('arch');draw('stairs')});
    if(s.light)place(s.x+1.1,1,1,1,()=>draw('firefly',t));
    if(s.hunt&&!s.huntDelay&&!s.fog)place(s.x+.75,0,-.7,1,()=>draw(s.n===9?'spider':'bee',t));
@@ -17320,6 +17332,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const pairs=!!view&&!!host.pair
  const pace=[2.32,2.48,2.24,2.16,2.31][course.id]
  const light=pairs&&!!pace&&!!host.recall
+ const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
  const courier=()=>light&&course.id===4&&s.n===0&&!extra
  if(light)seenStage=true
  if(side)s.finishAfterFlight=light
@@ -17728,6 +17741,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     if(move==='deliver')now.es='Dáselo a la paloma.'
     else now.es=''
    }
+   if(drum()){
+    now.es='Salta al tambor.'
+    now.press=['up']
+   }
    const automaticBread=course.id===1&&s.n===0&&!s.phase
    // Announce the throw as soon as the bread is in hand. Only light
    // its button at throwing distance, after the child has heard it.
@@ -17847,7 +17864,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
