@@ -1,5 +1,5 @@
 import { backdrop, person, pilgrimLook, ringBoard, rr } from "../draw";
-import { count, flying, type HeroPose } from "../hero";
+import { count, flying, heading, type HeroPose } from "../hero";
 import { S } from "../store";
 import { stage } from "../stage";
 import type { GameCtx, GameDef, Scene, Pt, Round } from "../engine";

@@ -9,6 +9,8 @@ import { drawCast } from "./cast";
 import castJson from "./data/cast.json";
 import roadsJson from "./data/roads.json";
 import thingsJson from "./data/road-things.json";
+import { drawPic, picReady } from "./pictos";
+import { ALL_WORDS } from "./words";
 type G = CanvasRenderingContext2D;
 type Thing = [kind: "art" | "cast" | "road", name: string, x: number, y: number, w: number, h: number, flags: string];
 const THINGS = roadsJson as unknown as Record<string, Thing>, CAST = castJson as unknown as Record<string, [number, number, number]>, USED = thingsJson as unknown as Record<string, string[]>;
@@ -110,13 +112,17 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
 function pit(g: G, look: "roof" | "earth" | "stone", a: number, b: number, near: number, far: number, z: number, p: (x: number, y: number, d: number) => { x: number; y: number; l: number }, bottom: number): boolean {
   const im = artPic(`art/edge-${look}`); if (!im) return false; if (far < -4 || near >= far) return true;
   const W = 7, iw = im.naturalWidth, ih = im.naturalHeight, deep = (W * ih) / iw, up = deep * 0.05, rnd = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); }, from = Math.max(near, -4.5), wide = b - a, small = wide < 2;
-  const rim: { x: number; y: number; l: number }[] = [], nA = small ? 3 : 16, jx = Math.min(0.16, wide * 0.1);
-  for (let i = 0; i <= nA; i++) rim.push(p(a + (wide * i) / nA, 0, from - (i % nA ? rnd(i * 3.1 + a) * 0.34 : 0)));
+  const rim: { x: number; y: number; l: number }[] = [], nA = Math.max(2, Math.round(wide / 0.4)), jx = Math.min(0.16, wide * 0.1), bump = look === "roof" ? 0.2 : 0.08;
+  for (let i = 0; i <= nA; i++) rim.push(p(a + (wide * i) / nA, 0, from - (i % nA ? (rnd(i * 3.1 + a) > 0.72 ? 0.42 : rnd(i * 5.3 + a) * 0.12) : 0)));
+  const edge = (dy: number, start: boolean) => rim.forEach((q, i) => { if (!i) { if (start) g.moveTo(q.x, q.y + dy * q.l); return; } const o = rim[i - 1], c = p(a + (wide * (i - 0.5)) / nA, 0, from + bump); g.quadraticCurveTo(c.x, Math.min(o.y, q.y) - Math.abs(c.y - rim[0].y) * 1.3 + dy * q.l, q.x, q.y + dy * q.l); }); // round tile ends, some are gone
   const side = (x: number, s: number, back: boolean) => { const o: typeof rim = []; const v0 = Math.ceil((z + from) * 2), v1 = Math.min(Math.floor((z + far) * 2), v0 + 90); for (let v = v0; v <= v1; v++) o.push(p(x + s * rnd(v * 1.7 + s) * jx, 0, v / 2 - z)); return back ? o.reverse() : o; };
   const right = side(b, 1, false), left = side(a, -1, true), F = p(a, 0, far), G2 = p(b, 0, far);
-  g.save(); g.beginPath(); for (const [i, q] of rim.entries()) if (i) g.lineTo(q.x, q.y); else g.moveTo(q.x, q.y);
+  g.save(); g.beginPath(); edge(0, true);
   for (const q of right) g.lineTo(q.x, q.y); g.lineTo(G2.x, G2.y - up * G2.l); g.lineTo(F.x, F.y - up * F.l); for (const q of left) g.lineTo(q.x, q.y); g.closePath();
   g.save(); g.clip(); const top = F.y, low = Math.min(bottom, p(a, 0, from).y), deepest = g.createLinearGradient(0, top, 0, Math.max(top + 1, low)); deepest.addColorStop(0, "#1a1017"); deepest.addColorStop(0.5, "#0b070d"); deepest.addColorStop(1, "#050308"); g.fillStyle = deepest; g.fillRect(Math.min(F.x, rim[0].x) - 900, top - F.l, 4000, low - top + F.l * 2);
+  const down = deep * 1.9, floor = small ? null : groundPattern(g, look === "roof" ? "wood" : "earth"); // the ground far below, only just to be seen
+  if (floor && F.l > 8) for (let i = 0; i < 5; i++) { const e = from + ((far - from) * i) / 5, f = from + ((far - from) * (i + 1)) / 5, A = p(a, -down, e), B = p(b, -down, e), C = p(b, -down, f), D = p(a, -down, f); if (D.y > bottom + 40) continue; const T = 5 / 1280, l = (A.l + D.l) / 2, sy = (A.y - D.y) / (f - e); floor.setTransform(new DOMMatrix([l * T, 0, 0, -sy * T, (A.x + B.x) / 2, A.y + sy * ((z + e) % (1280 * T))])); g.beginPath(); g.moveTo(A.x, A.y + 0.8); g.lineTo(B.x, B.y + 0.8); g.lineTo(C.x, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fillStyle = floor; g.fill(); }
+  if (floor) { const m = p((a + b) / 2, -down, (Math.max(from, -1) + far) / 2), r = Math.max(4, m.l * wide * 0.62), d = g.createRadialGradient(m.x, m.y, r * 0.1, m.x, m.y, r); d.addColorStop(0, "rgba(10,5,14,.5)"); d.addColorStop(0.6, "rgba(8,4,12,.8)"); d.addColorStop(1, "rgba(5,3,8,.95)"); g.fillStyle = d; g.fillRect(m.x - 4000, top - F.l, 8000, low - top + F.l * 2); }
   if (F.l * wide > 3) for (let x = Math.floor(a / W) * W; x < b; x += W) { const q = p(x, 0, far); g.drawImage(im, 0, 0, iw, ih, q.x, q.y - up * q.l, W * q.l + 0.6, deep * q.l); } // the far wall
   for (const [x, s] of [[a - jx * 0.6, 1], [b + jx * 0.6, -1]] as const) for (let v = Math.floor(z + Math.min(far, from + 26)); v >= z + from - 1; v--) { // the two side walls, one step at a time
     const e = Math.max(from - 0.4, v - z), f = Math.min(far, v + 1 - z); if (f <= e) continue; const A = p(x, 0, e), B = p(x, 0, f), D = p(x, -deep, e), C = p(x, -deep, f); if (Math.abs(B.y - A.y) < 0.3) continue;
@@ -127,10 +133,44 @@ function pit(g: G, look: "roof" | "earth" | "stone", a: number, b: number, near:
     g.beginPath(); g.moveTo(A.x, A.y - up * A.l); g.lineTo(B.x, B.y - up * B.l); g.lineTo(C.x, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fillStyle = s > 0 ? "rgba(8,4,16,.5)" : "rgba(8,4,16,.34)"; g.fill();
   }
   g.restore();
-  g.lineJoin = "round"; const l = p(a, 0, from).l; const line = (q: typeof rim, col: string, w: number, dy: number) => { if (q.length < 2) return; g.beginPath(); q.forEach((o, i) => (i ? g.lineTo(o.x, o.y + dy * o.l) : g.moveTo(o.x, o.y + dy * o.l))); g.strokeStyle = col; g.lineWidth = Math.max(0.8, w * l); g.stroke(); };
-  line(rim, "rgba(30,12,16,.85)", 0.055, 0); line(rim, "rgba(255,226,180,.75)", 0.03, 0.045); // the broken near edge catches the light
+  g.lineJoin = "round"; const l = p(a, 0, from).l;
+  for (const [col, w, dy] of [["rgba(44,14,14,.9)", 0.07, 0.0], ["rgba(255,196,140,.55)", 0.035, 0.06]] as const) { g.beginPath(); edge(dy, true); g.strokeStyle = col; g.lineWidth = Math.max(0.8, w * l); g.stroke(); } // the near edge: its own shadow, and a little light on the tiles
   g.lineWidth = 1; for (const q of [right, left]) for (let i = 1; i < q.length; i++) { g.beginPath(); g.moveTo(q[i - 1].x, q[i - 1].y); g.lineTo(q[i].x, q[i].y); g.strokeStyle = "rgba(30,12,16,.8)"; g.lineWidth = Math.max(0.6, 0.05 * q[i].l); g.stroke(); }
   g.restore(); return true;
+}
+/** A cut through the ground, seen from the front: broken edge on top, earth, stones or lava rock going down into the dark. `ox` = how far the road has scrolled. */
+function face(g: G, look: "roof" | "earth" | "stone" | "lava", x: number, y: number, w: number, h: number, ox = 0, part = 1): boolean {
+  const im = artPic(`art/edge-${look}`); if (!im) return false; const all = h / part, W = (all * im.naturalWidth) / im.naturalHeight; g.save(); g.beginPath(); g.rect(x, y - h * 0.04, w, h * 1.04); g.clip();
+  for (let X = x - (((ox % W) + W) % W); X < x + w; X += W) g.drawImage(im, X, y - h * 0.04, W + 0.6, all * 1.06); g.restore(); return true;
+}
+/** A crack or pit across the way, seen a little from above: the far wall (`face`), and the broken rim of the near side in front of it. */
+function rift(g: G, look: "roof" | "earth" | "stone" | "lava", x: number, y: number, w: number, h: number, ox = 0): boolean {
+  if (!face(g, look, x, y, w, h, ox)) return false; const n = Math.max(4, Math.round(w / (h * 0.5))), rnd = (i: number) => { const v = Math.sin((i + Math.round(ox)) * 127.1) * 43758.5; return v - Math.floor(v); }, rim = h * 0.2;
+  const d = g.createLinearGradient(0, y + h * 0.3, 0, y + h); d.addColorStop(0, "rgba(6,3,10,0)"); d.addColorStop(1, look === "lava" ? "rgba(120,20,0,.25)" : "rgba(6,3,10,.85)"); g.fillStyle = d; g.fillRect(x, y, w, h);
+  g.save(); g.lineJoin = "round"; const path = (dy: number) => { g.beginPath(); for (let i = 0; i <= n; i++) { const X = x + (w * i) / n, Y = y + h - rim * rnd(i) + dy; if (i) g.lineTo(X, Y); else g.moveTo(X, Y); } };
+  path(0); g.strokeStyle = "rgba(20,8,14,.9)"; g.lineWidth = Math.max(2, h * 0.09); g.stroke(); path(h * 0.05); g.strokeStyle = "rgba(255,226,180,.6)"; g.lineWidth = Math.max(1, h * 0.035); g.stroke(); g.restore(); return true;
+}
+/**
+ * The ground of a chapter in which he runs towards us (roads 21 and 30): the land from the horizon `top.y` to the lower edge of the glass, and the road on it, wide near us and narrow far away. `foot` = the height of his feet on the
+ * glass, `z` = where he is, `per` = points for one step of the road: the stones stay under the things that lie on them.
+ */
+const LANE: Record<number, [land: string, road: string, light: string, haze: string]> = { 3: ["sunset", "desert", "", "#6d4a4c"], 20: ["cave", "brick", "#9aa3d2", "#39466b"] };
+function lane(g: G, road: number, w: number, h: number, top: { l: number; r: number; y: number }, low: { l: number; r: number; y: number }, z: number, foot: number, per: number, wide: number): boolean {
+  const [land, own, light, haze] = LANE[road] ?? RUN[road] ?? ["meadow", "earth", "", "#fff"], A = groundPattern(g, land), B = groundPattern(g, own); if (!A || !B) return false; const T = 15 / 1280, step = 4, y0 = Math.round(top.y);
+  g.save();
+  for (let y = y0; y < h; y += step) {
+    const k = (y - top.y) / (low.y - top.y), l = top.l + (low.l - top.l) * k, r = top.r + (low.r - top.r) * k, mid = (l + r) / 2, u = (r - l) / wide, sy = Math.abs(per) * T, turn = (z + (y - foot) / per) / T;
+    for (const [pat, a, b, big] of [[A, 0, w, 1.6], [B, l, r, 1]] as const) { pat.setTransform(new DOMMatrix([u * T * big, 0, 0, sy * big, mid, y - ((turn * Math.sign(per)) % (1280 * big)) * sy])); g.fillStyle = pat; g.fillRect(a, y, b - a, step); }
+    g.fillStyle = "rgba(20,12,24,.35)"; g.fillRect(l - u * 0.16, y, u * 0.2, step); g.fillRect(r - u * 0.04, y, u * 0.2, step); // the edge of the path lies in the shade of the grass
+  }
+  if (light) { g.globalCompositeOperation = "multiply"; g.globalAlpha = 0.6; g.fillStyle = light; g.fillRect(0, y0, w, h - y0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }
+  const f = g.createLinearGradient(0, y0 - h * 0.12, 0, y0 + h * 0.2); f.addColorStop(0, `${haze}00`); f.addColorStop(0.38, `${haze}cc`); f.addColorStop(1, `${haze}00`); g.fillStyle = f; g.fillRect(0, y0 - h * 0.12, w, h * 0.32); g.restore(); return true;
+}
+/** A flood that rolls towards us, from one side of the glass to the other: its foot on `y`, `high` points tall. Two rows of the painted wave, the front one a little lower and faster. */
+function wave(g: G, w: number, y: number, high: number, t: number): boolean {
+  const im = artPic("art/wave-front"); if (!im) return false; const W = (high * im.naturalWidth) / im.naturalHeight; g.save();
+  for (const [k, dy, v] of [[1, -high * 0.16, -0.07], [0.86, 0, 0.11]] as const) { const D = W * k, H = high * k, o = (((t * v * W) % (2 * D)) + 2 * D) % (2 * D), up = Math.sin(t * 3 + k * 9) * high * 0.03; for (let i = -1; i * D - o < w + D; i++) { const X = i * D - o; if (X + D < 0) continue; if (((i % 2) + 2) % 2) { g.save(); g.translate(X + D, 0); g.scale(-1, 1); g.drawImage(im, -0.5, y - H + dy + up, D + 1, H); g.restore(); } else g.drawImage(im, X - 0.5, y - H + dy + up, D + 1, H); } }
+  const d = g.createLinearGradient(0, y - high * 0.16, 0, y + high * 0.1); d.addColorStop(0, "rgba(255,255,255,0)"); d.addColorStop(0.6, "rgba(235,250,255,.75)"); d.addColorStop(1, "rgba(235,250,255,0)"); g.fillStyle = d; g.fillRect(0, y - high * 0.16, w, high * 0.26); g.restore(); return true; // the foam it pushes before it
 }
 /** The light of the place over the ground, and the haze where it meets the painted land. */
 function mist(g: G, road: number, w: number, h: number, y: number): void {
@@ -237,15 +277,40 @@ function pool(g: G, x: number, y: number, w: number, h: number, u: number, ox: n
   if (ok) { if (kind !== "water") { g.fillStyle = kind === "mud" ? "rgba(52,74,30,.45)" : "rgba(255,70,10,.45)"; g.fillRect(l, y - u, r - l, h + u); } const d = g.createLinearGradient(0, y, 0, y + u * 4); d.addColorStop(0, "rgba(255,255,255,.4)"); d.addColorStop(0.05, "rgba(255,255,255,0)"); d.addColorStop(1, "rgba(6,20,50,.55)"); g.fillStyle = d; g.fillRect(l, y - u * 0.1, r - l, h); }
   g.restore(); return ok;
 }
+// ---- signs ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+/**
+ * A SIGN CARRIES THE PICTURE OF ITS OWN WORD (owner, 26 Dec: "rápido looks like a path"): what stands under a sign is a lever, a gate, a flag; what the word means is shown by our painting of that word.
+ * What the sign says -> the word whose painting it gets (1 = the same word). Left out on purpose: names of things that stand right there (mapa, cofre) and words that mean something else on the roads (control, prueba, alto = stop).
+ */
+const SIGNS: Record<string, string | 1> = {
+  abajo: 1, abierta: "abierto", abierto: 1, abre: "abrir", agárrate: "agarrar", aire: 1, amanecer: 1, apaga: "apagar", apagado: 1, arriba: 1, atajo: 1, ayuda: 1, azul: 1, baja: "bajar",
+  barre: "barrer", caliente: 1, carga: 1, centro: 1, cerca: 1, cerrada: 1, cerrado: "cerrar", cierra: "cerrar", comiendo: "comer", corre: "correr", corta: "corto", corto: 1, cruza: 1,
+  cuerda: 1, cueva: 1, cuidado: "peligro", curado: "curar", curar: 1, debajo: 1, dentro: 1, derecha: 1, descansa: "descansar", descanso: 1, despacio: 1, despierta: "despertar", despierto: 1,
+  detrás: 1, difícil: 1, dorada: 1, dos: 1, duerme: "dormir", duro: 1, empuja: "empujar", encendido: 1, enciende: "encender", encima: 1, entrada: 1, entrega: 1, espera: 1, excelente: 1,
+  explota: "explotar", falsa: "falso", "falta llave": "llave", frena: "frenar", frágil: 1, frío: 1, fuerte: 1, gira: "girar", grande: 1, guardián: "guardia", hondo: "profundo", huerto: 1,
+  huye: "huir", izquierda: 1, lanza: "lanzar", larga: "largo", largo: 1, lento: 1, libertad: 1, libre: 1, limpio: 1, lista: "listo", listos: "listo", llave: 1, lleno: 1, lleva: 1,
+  llueve: "lluvia", lluvia: 1, mojado: 1, orilla: 1, paciencia: 1, paciente: 1, para: "parar", peligro: 1, pequeño: 1, pesado: 1, peso: 1, polen: 1, polvo: 1, primero: 1, protección: 1,
+  recoge: "recoger", rescata: "rescatar", rojo: 1, romper: 1, rota: "roto", rápido: 1, río: 1, salida: 1, salta: "saltar", "se abre": "abrir", "se levanta": 1, seco: 1, segundo: 1, seguro: 1,
+  sendero: 1, silencio: 1, sol: 1, sombra: 1, suave: 1, sube: "subir", sucio: 1, sótano: 1, tarde: 1, techo: 1, tercero: 1, tira: "jalar", tres: 1, tumba: 1, uno: 1, vacío: 1, vapor: 1,
+  ve: 1, velocidad: 1, ven: 1, verdad: 1, verde: 1, viento: 1, árbol: 1,
+};
+const signPics = new Map<string, string>(), signKey = (said: string): string => said.toLowerCase().replace(/·.*|[¡!¿?.\d↑↓→←✓:]/g, "").trim();
+function signPic(said: string): string {
+  if (!signPics.size) { const own = new Map<string, string>(); for (const w of ALL_WORDS) { const k = w.es.toLowerCase().replace(/^(el|la|los|las|un|una) /, ""); if (w.emoji.startsWith("pic:") && !own.has(k)) own.set(k, w.emoji); } for (const [k, v] of Object.entries(SIGNS)) signPics.set(k, own.get(v === 1 ? k : v) ?? ""); }
+  return signPics.get(signKey(said)) ?? "";
+}
+/** Has this sign a painting, and is it on the phone? (Asking fetches it; the sign grows by the picture as soon as it is there.) */
+const knows = (said: string): boolean => { const p = signPic(said); return !!p && picReady(p); };
+const word = (g: G, said: string, x: number, y: number, size: number): void => { const p = signPic(said); if (p) drawPic(g, p, x, y, size); };
 // ---- before a road opens ----------------------------------------------------------------------------------------------------------------------------------------------------------
 /** Fetches what a road shows (its land, ground, ledges and things); done when all is there, or after `most` ms: a slow line never locks the door. */
 export function warmRoad(road: number, most = 6000): Promise<void> {
   const [ledge, ground] = EARTH[road] ?? ["platgrass", "earth"], run = RUN[road], first = [`bg/${landOf(road)}`, ...(run ? [`bg/ter-${run[0]}`, `bg/ter-${run[1]}`] : [`bg/ter-${ground}`]), `art/${ledge}`, ...Object.values(ROOMS[road] ?? {}).map((n) => `bg/${n}`)];
   const all = [...first, ...(USED[road] ?? []).flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
-  if (!run) all.push("art/r-ladder");
+  if (!run) all.push("art/r-ladder"); for (const n of LANE[road] ?? []) if (/^[a-z]+$/.test(n)) all.push(`bg/ter-${n}`); if (LANE[road] || road === 29) all.push("art/edge-lava", "art/edge-earth", "art/wave-front");
   for (const n of beside) all.push(`art/${n.split(":")[1]}`);
-  for (const n of run ? ["river", "roof", "marble", "wood", "earth", "meadow", "snow", "cave"] : ["river", "cave"]) artPic(`bg/ter-${n}`); for (const n of ["bg/cave", "art/platstone", "art/r-arch", ...(run ? ["art/edge-roof", "art/edge-earth", "art/edge-stone"] : [])]) artPic(n); // for later on the road: not waited for
+  for (const n of run ? ["river", "roof", "marble", "wood", "earth", "meadow", "snow", "cave"] : ["river", "cave"]) artPic(`bg/ter-${n}`); for (const n of ["bg/cave", "art/platstone", "art/r-arch", ...(run ? ["art/edge-roof", "art/edge-earth", "art/edge-stone"] : []), ...([3, 29, 34, 35].includes(road) ? ["art/edge-lava", "art/edge-earth", "art/edge-stone", "art/wave-front"] : [])]) artPic(n); // for later on the road: not waited for
   return new Promise((done) => { const look = () => { const left = all.filter((p) => !artPic(p)).length; if (!left || Date.now() > end) done(); else setTimeout(look, 80); }; look(); });
 }
-export const roadPainter = { thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit };
+export const roadPainter = { thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit, face, rift, lane, wave, knows, word };
 export type RoadPainter = typeof roadPainter;

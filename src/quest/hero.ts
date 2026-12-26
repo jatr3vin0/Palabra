@@ -118,7 +118,7 @@ export function heading(g: CanvasRenderingContext2D, x: number, y: number, key: 
 const seen = { x: 0, y: 0, face: 1, sum: 0, n: 0 };
 function watch(g: CanvasRenderingContext2D, p: HeroPose): void {
   const n = (globalThis as unknown as { __people?: Record<string, number> }).__people; if (!n) return;
-  const m = g.getTransform(), k = 720 / Math.max(1, g.canvas.width), x = m.e * k, dx = x - seen.x, face = m.a < 0 ? -1 : 1; seen.x = x;
+  const m = g.getTransform(), k = 720 / Math.max(1, g.canvas.width), x = m.e * k, dx = x - seen.x, face = m.a < 0 ? -1 : 1; seen.x = x; n.face = face; n.pose = p.view === "side" ? p.f : p.view === "act" ? 100 + p.f : p.view === "rear" ? 200 + p.f : 300 + p.f;
   if (Math.abs(dx) > 90 || p.view === "rear" || p.view === "front" || Math.abs(m.b) > Math.abs(m.a) * 0.3) { seen.sum = 0; return; }
   seen.sum = Math.sign(dx) === Math.sign(seen.sum) || !dx ? seen.sum + dx : dx; if (Math.abs(seen.sum) < 14) return;
   n.moved = (n.moved ?? 0) + 1; if (Math.sign(seen.sum) !== face) n.back = (n.back ?? 0) + 1;

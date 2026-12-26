@@ -10,7 +10,7 @@
  */
 import { emoReady } from "./emo";
 import { artComing, artPic, warmArt } from "./art";
-import { heroComing } from "./hero";
+import { heroComing, steer } from "./hero";
 import { picHere, picsComing, warmPics } from "./pictos";
 import gameArt from "./data/gameart.json";
 import { stage } from "./stage";
@@ -171,6 +171,7 @@ export class Engine {
   }
 
   constructor(public canvas: HTMLCanvasElement) {
+    steer.x = () => (this.held("left") ? -1 : this.held("right") ? 1 : 0); // the hero looks where the thumb sends him (hero.ts, heading)
     this.g = canvas.getContext("2d", { alpha: false })!;
     // Inside a game, only text that can be heard is drawn (heard.ts).
     const write = this.g.fillText.bind(this.g), outline = this.g.strokeText.bind(this.g);
