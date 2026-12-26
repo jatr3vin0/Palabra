@@ -890,7 +890,7 @@ function robe(c                         ,s    ,back=false){
    const targetScale=Math.min(scale,Math.min(92,h*.25)/TALL)
    const sz=scale+(targetScale-scale)*advance
    const px=x0+(mid-x0)*advance+(x-mid)*progress
-   const py=feet+(y+TALL*sz*.94-base)*progress-Math.sin(Math.PI*progress)*Math.min(35,h*.064)
+   const py=feet+(y+TALL*sz-base)*progress*(2-progress)
    const heading=(land>0?mid-x:start>0?x-mid:mid-x0)
    const dir=heading<0?-1:1
    const moving=approach<1||progress>0
@@ -17104,8 +17104,8 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  function placeSigns(w       ,h       ){
   const wide=w>h,size=Math.min(106,w*.265,h*.29)
   const written=!!fork?.options[0].label
-  const half=written?Math.min(121,w*.228):size*.51
-  let span=wide?Math.min(w*.23,170):w*(written?.249:.232)
+  const half=written?Math.min(wide?105:121,w*(wide?.146:.228)):size*.51
+  const span=wide?Math.min(w*.16,124):w*(written?.249:.232)
   let y=h*.456
   // Jump under the sign. A fixed symmetric layout leaves room for a
   // landing, and never moves the target in response to steering.
@@ -17166,6 +17166,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   }
   f.age+=dt
   if(f.answer<0){
+   // Sliding the direction pad across a boundary keeps the run going.
+   // A held thumb may change its mind until take-off.
+   if(f.launch<0&&f.age>.25&&left!==right)f.pending=right?1:0
    if(f.launch>=0){
     if(f.age-f.launch>=.38)contact()
    }else if(f.pending>=0&&f.age>=f.readyAt-.38){

@@ -189,8 +189,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  function placeSigns(w:number,h:number){
   const wide=w>h,size=Math.min(106,w*.265,h*.29)
   const written=!!fork?.options[0].label
-  const half=written?Math.min(121,w*.228):size*.51
-  let span=wide?Math.min(w*.23,170):w*(written?.249:.232)
+  const half=written?Math.min(wide?105:121,w*(wide?.146:.228)):size*.51
+  const span=wide?Math.min(w*.16,124):w*(written?.249:.232)
   let y=h*.456
   // Jump under the sign. A fixed symmetric layout leaves room for a
   // landing, and never moves the target in response to steering.
@@ -251,6 +251,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   }
   f.age+=dt
   if(f.answer<0){
+   // Sliding the direction pad across a boundary keeps the run going.
+   // A held thumb may change its mind until take-off.
+   if(f.launch<0&&f.age>.25&&left!==right)f.pending=right?1:0
    if(f.launch>=0){
     if(f.age-f.launch>=.38)contact()
    }else if(f.pending>=0&&f.age>=f.readyAt-.38){
