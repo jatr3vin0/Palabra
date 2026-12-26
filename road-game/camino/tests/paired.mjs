@@ -336,3 +336,15 @@ assert.equal(calls,7)
  assert.equal(s.lives,hearts)
  assert(s.wave<=s.z%length+2.01)
 }
+
+// A blue crystal catches the next rock even without a helmet. The
+// player may wait under it without losing the chain or a word.
+{
+ const marks=[],g=platform(entries.find(c=>c.id===21),1,k=>marks.push(k)),s=g.s
+ Object.assign(s,{paired:true,engaged:true,n:1,x:38,y:0,halo:0})
+ const hearts=s.lives
+ for(let i=0;i<7200;i++)g.step(1/120,0)
+ assert(marks.includes('guarded'))
+ assert(!marks.includes('heartHit')&&!marks.includes('report'))
+ assert.equal(s.lives,hearts)
+}
