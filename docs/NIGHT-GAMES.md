@@ -15,7 +15,7 @@
 | escalada | ✓ | ⚠ | ✓ | | escalada: mark the wind drift and restock at climbing camps |
 | columnas | ✓ | ⚠ | ✓ | | columnas: show real beam paths and bank cascade light for recovery |
 | pildoras | ✓ | ⚠ | ✓ | | pildoras: guide treatments and replenish the medicine rack |
-| carriles | ✓ | ⚠ | | | carriles: ten different levels, surf the sluices to the palace |
+| carriles | ✓ | ⚠ | ✓ | | carriles: count successful gates and reward clean coin runs |
 | burbujas | ✓ | ⚠ | | | burbujas: ten different levels, break the reef supports and open the treasure |
 | adivina | ⚠ | ⚠ | | | adivina: ten different levels, brake the dials in the lantern light |
 | buscaminas | ✓ | ⚠ | | | buscaminas: ten different levels, follow the sonar to the last salvage chest |
@@ -1680,3 +1680,11 @@ A zero mask still showed a rightward ray. Added move/rotate symbols instead and 
 ### pildoras
 
 Picture-only attempts stalled before the core. Two steering attempts ran out of doses at 15/18. Added a move, rotation or contact signal for the current alignment after charging. New previews now include a surviving strain when available. The board can still change before it falls. Serum earns two extra doses, completed wards can restore a heart with consecutive correct charges. Following the signal and dropping won in 51/75/126 s with 3/2/1 hearts and 2/3/4 errors. Both sheets, no FAST, 34 contracts passed.
+
+### carriles
+
+The counter rewarded wrong turns and moved the finish goal. Now the main counter tracks correct gates and shows distance left separately, including detours. Twelve river coins and a clean third gate unlock a rescue, twice at most. L10 picture-only play lost at 12/16. Triggering the lit wave after picking lanes made the difference. Wins in 91/113/123 s with 3/3/2 hearts and 1/2/3 mistakes. 28 contracts passed.
+
+Separate regression on the preceding puzzle build, 700 armored blind runs. Empuja 0/100 wins, Columnas and Píldoras each 0/300 across three rail positions. These do not measure human difficulty.
+
+Reviewed both Carriles sheets, no FAST. Landscape ten.cjs took over three minutes in software Chromium. Profile the perspective river on a physical phone.

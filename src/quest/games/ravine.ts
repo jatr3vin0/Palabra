@@ -192,6 +192,8 @@ export function ravine(c: GameCtx, radio = false) {
     }
   }
   const lift = () => 137 * Math.sin((jump * Math.PI) / 0.86);
+  const fullHearts = c.lives;
+  let buoy = 0, repairs = 0;
   function check(a: Obstacle) {
     let ok = true;
     const aligned = Math.abs(lane - a.lane) < 0.42;
@@ -218,6 +220,13 @@ export function ravine(c: GameCtx, radio = false) {
       if (call) {
         const w = call.target;
         const x = 360 + lane * 210;
+        // Each twelve river coins unlock a rescue on a clean third gate.
+        if (ok && clean && c.combo >= 2 && c.lives < fullHearts && coins >= 12 * (repairs + 1) && repairs < 2) {
+          repairs++;
+          c.lives++;
+          buoy = 1;
+          c.sfx("power", { vol: 0.5 });
+        }
         c.answer(ok, x, 699, w);
         const sparks = ok ? 30 + Math.min(10, c.combo) * 4 : 53;
         for (const side of [-1, 1]) c.fx.burst(x + side * 64, 683, ok ? "#65ffe8" : "#ff713c", sparks);
@@ -339,6 +348,7 @@ export function ravine(c: GameCtx, radio = false) {
     }
     smash = Math.max(0, smash - dt);
     grace = Math.max(0, grace - dt);
+    buoy = Math.max(0, buoy - dt / c.speed);
     turbo -= dt;
     magnet -= dt;
     const event = track[next];
@@ -646,8 +656,9 @@ export function ravine(c: GameCtx, radio = false) {
       g.fillRect(0, 0, 720, 1000);
     }
     slab(g, 12, 161, 696, 55, "#24233d", 19);
-    label(g, Math.floor(z / 10) + " / " + Math.ceil(finish / 10) + " m", 149, 187, 23);
-    label(g, "↱ " + turns + "/" + track.length / 5, 381, 187, 23);
+    label(g, Math.max(0, Math.ceil((finish - z) / 10)) + " m", 149, 187, 23);
+    label(g, "↱ " + c.progress + "/" + c.goal, 366, 187, 27);
+    if (buoy > 0) art(g, "pwheart", 481, 187, 42 + 10 * buoy);
     label(g, "● " + coins, 592, 187, 24, "#ffe47a");
   }
   onSurge(c, () => {
