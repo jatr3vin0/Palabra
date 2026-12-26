@@ -66,3 +66,7 @@ Three paintings replace the wall of locks. Green points to the next game or the 
 ## Arrival
 
 The station name interrupted the next lesson. The walk now starts with the announcement. A fast tap can no longer start the lesson mid-walk. Both arrival films finished all seven clips.
+
+## Other games and side pages
+
+Larger paintings identify the four game choices. Entering one no longer puts the game title in the lesson queue. The league, missions and progress screens still depend on reading. A seeded story page may omit the introduction normally played during travel.

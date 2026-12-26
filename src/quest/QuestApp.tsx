@@ -495,6 +495,7 @@ export function QuestApp(): ReactNode {
     setVisitor(null);
     startGame(FRIENDLY[Math.floor(Math.random() * FRIENDLY.length)], ws.length >= 4 ? ws : undefined);
   };
+  useEffect(() => { if (picker) speakSpanish("¿Otro juego?"); }, [picker]);
   const suggestions = GAMES.filter((g) => g.id !== curGame)
     .sort((a, b) => (s.last[a.id] ?? 0) - (s.last[b.id] ?? 0))
     .slice(0, 4);
@@ -722,16 +723,16 @@ export function QuestApp(): ReactNode {
               );
             })()}
             {picker && (
-              <Card dark>
+              <Card dark list>
                 <div className="text-center text-[34px] font-extrabold text-white">¿Otro juego?</div>
                 <Gloss en="Another game?" className="!text-center !text-slate-300" />
                 <div className="mt-3 grid grid-cols-2 gap-3 [[data-wide]_&]:grid-cols-4">
                   {suggestions.map((g) => (
-                    <button key={g.id} className="pointer-events-auto rounded-3xl bg-white p-4 text-center shadow-lg active:scale-95" onClick={() => { setNoNew(false); say(g.name.es); startGame(g.id); }}>
-                      <div className="flex justify-center text-[56px]"><Art n={`icon-${g.id}`} px={96} e={g.icon} /></div>
-                      <div className="text-[24px] font-extrabold leading-tight text-slate-800">{g.name.es}</div>
+                    <button data-suggestion={g.id} key={g.id} className="pointer-events-auto flex min-w-0 flex-col items-center justify-center rounded-[34px] bg-gradient-to-b from-white to-sky-100 p-4 text-center shadow-lg active:scale-95" onClick={() => { stopSpeaking(); setNoNew(false); startGame(g.id); }}>
+                      <div className="flex justify-center text-[56px]"><Art n={`icon-${g.id}`} px={174} e={g.icon} /></div>
+                      <Fit text={g.name.es} max={30} min={20} className="mt-2 w-full font-extrabold leading-tight text-indigo-950" />
                       <Gloss en={g.name.en} />
-                      <div className="text-[22px] text-amber-400">{"★".repeat(S().stars[g.id] ?? 0) || "·"}</div>
+                      {!!S().stars[g.id] && <div className="text-[26px] text-amber-500">{"★".repeat(S().stars[g.id])}</div>}
                     </button>
                   ))}
                 </div>

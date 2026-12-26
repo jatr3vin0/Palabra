@@ -13,7 +13,7 @@ const tests={
   gate:[],palace:['[aria-label=Armadura]'],village:[],settings:['[data-voice-speed]','.pal-card button:has-text("Mando")','.pal-card button:has-text("Borrar progreso")','dialog button:has-text("Volver")'],
   chest:['[aria-label=Abrir]','button:has-text("Genial")'],
   parent:[...('1234')].map(d=>'.pal-card button:text-is("'+d+'")').concat('[data-keep=page]'),
-  win:['[aria-label=Abrir]','button:has-text("Genial")'],lose:[],daily:[],album:['[data-album-prev]','[data-album-next]'],collection:['[data-collected]:first-of-type','[data-album-next]'],station:['[data-game].pal-next'],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:[]
+  win:['[aria-label=Abrir]','button:has-text("Genial")'],lose:[],daily:[],album:['[data-album-prev]','[data-album-next]'],collection:['[data-collected]:first-of-type','[data-album-next]'],station:['[data-game].pal-next'],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:['[data-suggestion]:first-child'],celeste:[],visitor:[]
 }
 async function main(){
  const b=await ({chromium,webkit})[engine].launch(),errors=[]
