@@ -1,0 +1,14 @@
+id,word,child,fault,severity,fix,position,kind
+corazon,corazón,heart,“I know it in my heart” loses “está” and changes what is known.,1,Sé que está en mi corazón. / I know it’s in my heart.,73,Sentence
+la_fuente,la fuente,fountain,A stone fountain with a jet is labeled “the spring.”,1,Use “the fountain” and combine this sense with fuente. Keep natural spring for manantial.,171,Word or meaning
+apunta,apunta,point,The boy points with his finger. “Aim!” and “Aim at the star” teach a different action.,1,Keep the art and use “Point!” and “Point at the star.”,196,Word or meaning
+hola,hola,hello,Hola and saluda both show the same boy waving hello.,2,Keep them out of the same picture choices. Teach saluda with the command in context.,12,Look-alike
+barro,barro,mud,Barro and pisa both show a brown boot in mud.,2,Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa.,22,Look-alike
+elige,elige,choose,Two stacked scenes shrink the check mark and the pointing hand to dots on a phone.,2,Crop to the top choice and enlarge it.,70,Picture
+sigue,sigue,walk,Sigue and camina both show walking. The small arrow follows the walker without showing who leads.,2,Keep camina. For sigue put the arrow behind the leader and highlight the child following.,102,Look-alike
+perro,perro,dog,“How do you call your dog?” asks about the method of calling it.,2,¿Cómo se llama tu perro? / What’s your dog’s name?,107,Sentence
+lento,lento,fast and slow,The rabbit and snail show opposite speeds with no cue for which to name.,2,"Highlight the snail and fade the rabbit, as in pequeño.",137,Picture
+saluda,saluda,hello,“Wave” requires a gesture that saluda does not specify.,2,Use “Say hello!” and “Say hello to your friend.”,164,Sentence
+padre,padre,dad,Padre and papá both show a father carrying his son on his shoulders. Both answers fit.,2,Accept either picture or keep the two apart.,186,Look-alike
+ella,ella,girl and dog,Two tiny scenes make ella look like a girl with a dog. The second scene adds a competing subject.,2,Crop to the top girl and arrow and enlarge both.,233,Picture
+fuera,fuera,dog outside,Two nearly identical doghouses halve the size of the outside cue.,2,"Use only the upper doghouse and dog, enlarged.",236,Picture
