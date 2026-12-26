@@ -122,12 +122,12 @@ const path=require('node:path')
     await p.waitForFunction(next=>__path.run.state().word===next&&__path.run.state().picking,k===15?'sobre':k===14?'señala':'lunes',{timeout:7000})
     assert.equal(await p.evaluate(()=>answers.length),1)
    }
-   if(k===7||k===9){
+   if(k===7||k===9||k===16){
     // No hold and no hand press. Follow the one lit jump button.
     const jump=p.locator('button[aria-label="Saltar"].pal-lit')
     await jump.waitFor({timeout:9000})
     await jump.tap()
-    await p.waitForFunction(next=>__path.run.state().word===next&&__path.run.state().picking,k===9?'años':'me llamo',{timeout:10000})
+    await p.waitForFunction(next=>__path.run.state().word===next&&__path.run.state().picking,k===16?'precio':k===9?'años':'me llamo',{timeout:10000})
     assert.equal(await p.evaluate(()=>answers.length),1)
    }
    if(k===1){

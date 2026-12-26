@@ -340,6 +340,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Body clear of the bar and buttons. Short cues. I would chase the bird again for the low shard.
 - Open — The fallen roll is small at phone size. Test recall tomorrow with families.
 
+## 17 · El Paso del Gigante Grim
+
+- Story — Deliver the warning. Cross the pass with Great-heart, help the injured traveller and keep Grim from barring the road to the lions.
+- Signature — A rolling boulder, a race against a falling bridge or Grim’s travelling shock wave. Choose the wave. A small jump over it becomes a rail vault, a shock to dodge and a final shield rally.
+- Curve — Hop to ink, carry the message, jump the cart barriers, ring the bell, feed the travellers and spring onto the latch.
+- Big moment — Charge Great-heart’s shield with five words. The impacts break through Grim’s line and the knight drives him back.
+- Surprise — A giant who filled the pass dwindles into the distance.
+- Replay — Drop below the ink platform for a shard, or find the high ledge above the guard.
+- Before — Striking fire against blue rock. Grim disappears from the story too soon. The old stage hit twice. 298 s, 27–28 listening issues.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
