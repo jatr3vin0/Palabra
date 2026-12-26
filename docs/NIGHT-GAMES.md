@@ -48,7 +48,7 @@
 | honda | ✓ | ⚠ | | | honda: ten different levels, break the visor and return the last boulder |
 | arcoiris | ✓ | ⚠ | | | arcoiris: ten different levels, ride a fragile prism to break the dragon guard |
 | carrera | ✓ | ⚠ | | | carrera: ten different levels, draft and jump past twin jets on the cloud circuit |
-| misiles | ✓ | | | | misiles: own sounds, clean field |
+| misiles | ✓ | ⚠ | | | misiles: ten different levels, defend the grid and bring down the last raider |
 | modulo | ✓ | | | | modulo: own sounds, clean field |
 | ciempies | ✓ | | | | ciempies: own sounds, clean field |
 | capsulas | ✓ | | | | capsulas: own sounds, clean field |
@@ -59,6 +59,7 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Misiles, sound.ts:47–51,68–73. Cold WebKit L10 win, last station field and confetti present but no named boombig. Warm it with the kit. First espada (and queso in Arcoíris) had two time-zero playing events with an abort between and one completed clip. Inspect src/lib/voice.ts:426–464 for initial media readiness.
 - Carrera, engine.ts:249 and stage.ts:17–21. Repeated accelerated landscape WebKit launches without waiting for resize, calling scene.draw directly, produced canvas area warnings. Check resize and transform setup first. No evidence yet of this in real-time play.
 - Carrera, src/lib/voice.ts:426–464. L10 WebKit cold win under load had a 1304 ms delay from the last call to playback. Check buffering on device before deciding whether to warm one more clip.
 - Honda L2, WebKit phone-check reached 8/8 but reported ResizeObserver loop completed with undelivered notifications. No observer in cascade.ts. Trace shared layout writes in games/screen.ts:292, QuestApp.tsx:431 and Fit.tsx:9, and defer a size change to animation frame if confirmed.
@@ -1337,6 +1338,7 @@ I tapped abrigo, the arrow and de nada to cross three palace gaps. Captured the 
 WebKit recorded 429/429 starts with signal in the samples. A cold L10 run completed all 16 matching clips. For queso, WebKit emitted playing twice at time zero on a single play attempt, with an abort in between and only one ending. No human listening judgment. The tide can still get very far below an efficient climber.
 
 Open for R3. In an additional 500 armored left-only trials, two L1 runs got all eight required correct pictures with three and four errors. The bridge still allows a lucky finish. Do not reject a valid answer just because it appears in the same slot. Reassess prism recharge in the player round. Second L10 voice trace matched 16/16 without overlap. First playing event at 1.4 s from page clock origin, later starts 28–205 ms from call.
+Art follow-up for R3. Magnification while reviewing missile paintings revealed pbfire is a fireplace. Replace that small falling fire hazard on 8 and 10 with the painted e-comet.
 
 Final camera build. 140/140 contracts. WebKit taps and atlas-adjusted phone 10/10 each, all 40 frames reviewed. Normal-speed WebKit 12/12 expected outcomes. Six inspections, NOPIC, stretch and FAST clear. Both ten sheets inspected. Six reckless losses. No src type errors.
 
@@ -1364,3 +1366,26 @@ Opening taps 480/480 before and after the driving changes. Ten 55 s waits, turns
 Inspector exception. Sideways level 10 flagged scene cuts at frames 174, 220 and 230. I captured both sides of a repeat at frame 223. The same three plates, truck, red car, taxi and 1/16 were continuous. The fast cloud texture and stars shift under the sampler. Reproduce with LEVEL=10 and games.cjs l 0/1 10 carrera. Consider slower parallax in round four if the road feels busy.
 
 Final build. 180/180 contracts, 12/12 normal outcomes, ten WebKit taps and ten atlas-corrected phone passes. Both ten sheets and 40 phone frames inspected. NOPIC, stretch, FAST and five other inspections clear. No src type errors. Supplemental direct scene tapping, 56/60 then 55/60 full-health wins, zero wrong words. Follow-up L9/10 landscape reproduced a one-heart loss during otherwise correct play, with 16/16 still won and a canvas warning in the accelerated harness. Open for R3 to distinguish a late lane change from a test setup issue.
+
+### misiles · round two
+
+I used espera on the left and ven in the middle. The different ripples were readable, but after the call the pads turned into empty glass with counts. A truck crossed the roofs, the same town appeared ten times, and the last wave could end long after the last word. Nine wins in 100 blind armored runs. Considered moving batteries, changing the sky traffic or a city evacuation. Chose different raids with a city power grid because moving the launch buttons would undermine aiming and a missed supply should matter to the buildings.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Night town, one guided missile and propeller bomber|yes|94|3|
+|2|Lagoon homes, paired iron balls on separate approaches|yes|90|3|
+|3|Sunset keep, first comet fractures into three|yes|94|3|
+|4|Jungle hotel, opening pair with a splitting bomb|yes|93|3|
+|5|Orbital castles, early saucer launch and evasive fragments|yes|97|3|
+|6|Ice ridge, first shard dodges the edge of a blast|yes|93|3|
+|7|Neon, converging pincer and reflected launch positions|yes|96|3|
+|8|Ruins, two-height approach and a second jet payload|yes|94|3|
+|9|Volcano, forked stones and extra mirrored salvo|yes|97|3|
+|10|Palace, double bomber drop, last station brings down the core|yes|94|3|
+
+Paid mistakes black out districts and cut off the truck delivery. All three dark loses the city. A three-hit sequence restores one connection, up to two hearts per game. The launcher remains available during a blackout. Aiming still pauses the raid, arrows on empty pads show their burst pattern. Truck deliveries tick, splitting and evasive interceptions crack and zap, boss destruction holds 75 ms. The last call waits until the raid is repelled. Saw serpiente at the palace and its aimed final shot. Cold L10 completed 16 matching clips, with the first media anomaly and missing named explosion above. Other starts 56–588 ms with no overlap measured.
+
+Armored blind wins 9/100 to 0/100. Recovery with one mistake in five 12/30 to 30/30. All ten 55-second waits, rotations and taps kept all lives. Five reckless losses, one unfinished. No src type errors.
+
+140/140 contracts. WebKit 10/10 taps, 10/10 phone with atlas correction. Both sheets and 40 phone frames reviewed. Six inspections, NOPIC, FAST and stretch clear. Normal-speed WebKit 12/12 expected outcomes. 532/532 sampled sound starts had signal.
