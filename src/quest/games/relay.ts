@@ -35,8 +35,22 @@ type Shot = Pt & { v: number; power: number };
 export function passage(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const l = (c as GameCtx & { level?: number }).level ?? 1,
-    total = c.goal,
+    maxLives = c.lives,
     max = 59 + 3 * l;
+  // At the last station the eye guards the final word instead of following it.
+  let total = c.goal - Number(l === 10), core = false, freeze = 0, repairs = 2;
+  const [room, lining, sentry, drive] = [
+    ["station", "metal", "alien1a", "gemblue"],
+    ["deep", "water", "crab", "gemgreen"],
+    ["space", "night", "mothship1", "gemviolet"],
+    ["mine", "earth", "robot1", "gemorange"],
+    ["peaks", "snow", "dragonblue", "icerock"],
+    ["lab", "marble", "robot2", "gemred"],
+    ["planet", "cave", "alien3b", "spaceshield"],
+    ["cyber", "metal", "robotguard", "r-turbo"],
+    ["volcano", "lava", "dragonred", "redrock"],
+    ["palace", "castle", "dragonviolet", "gemyellow"],
+  ][l - 1];
   let x = 152,
     y = 510,
     tx = x,
@@ -75,7 +89,7 @@ export function passage(c: GameCtx, radio = false) {
     autoCharge = false,
     eyeQueued = false;
   const gate = () => (unlocked ? 599 - travel * 282 : 599),
-    slot = () => stage % 2 === 0,
+    slot = () => l === 1 || (stage % 2 === 0 && l !== 2 && l !== 4 && l !== 8 && l !== 9),
     center = () => [379, 551, 665, 401, 514, 620, 349, 546][(stage + l - 1) % 8];
   const gap = () =>
     clamp(
@@ -119,8 +133,7 @@ export function passage(c: GameCtx, radio = false) {
     px = x + side * 68;
     py = y;
   }
-  let queuedLaunch = false,
-    flank = false;
+  let queuedLaunch = false;
   function launch() {
     if (call && intent < 0 && listen < 3.8) {
       queuedLaunch = true;
@@ -174,7 +187,7 @@ export function passage(c: GameCtx, radio = false) {
     tx = clamp(p.x, 86, 399);
     ty = clamp(p.y, 267, 772);
   }
-  function hit(wall = false) {
+  function hit(wall = false, rebound = false) {
     const hitX = x, hitY = y;
     if (wall) {
       retries++;
@@ -194,7 +207,7 @@ export function passage(c: GameCtx, radio = false) {
       dock();
       shield = 3;
       attack = 0;
-    } else if (immune > 0 || (call && (listen < 3.8 || intent >= 0))) return;
+    } else if (immune > 0 || (call && !rebound)) return;
     else if (!--shield) {
       c.hurt(x, y);
       shield = 3;
@@ -202,6 +215,7 @@ export function passage(c: GameCtx, radio = false) {
       effect(c, "guard", x, y);
       cue("guard");
     }
+    freeze = 0.06;
     immune = 1.37;
     c.fx.burst(hitX, hitY, "#fe945b", 14);
   }
@@ -228,13 +242,38 @@ export function passage(c: GameCtx, radio = false) {
     if ((intent < 0 && listen < 3.8) || flight !== 1 || px < gate() - 38) return;
     const i = call.options.findIndex((_, i) => Math.abs(port(i) - py) < 54);
     flight = -1;
-    if (i < 0 || (intent >= 0 && intent !== i)) return;
+    if (i < 0) {
+      // A manual shot between the ports ricochets. No picture was selected.
+      if (intent < 0) {
+        cue("metal", gate(), 0.6);
+        c.fx.burst(gate(), py, "#ff976f", 15);
+        hit(false, true);
+      }
+      return;
+    }
+    if (intent >= 0 && intent !== i) return;
     tow = intent >= 0;
     intent = -1;
     const ok = call.options[i] === call.target;
     c.answer(ok, gate(), py);
+    freeze = 0.055;
     call = undefined;
     if (ok) {
+      if (c.combo === 3 && repairs && c.lives < maxLives) {
+        repairs--;
+        c.lives++;
+        (c as GameCtx & { pushHud?: () => void }).pushHud?.();
+        cue("power", x);
+        c.fx.burst(x, y, "#caffaf", 22);
+      }
+      if (core) {
+        finish = 1;
+        stage = total;
+        cue("boombig", 570, 0.86);
+        cue("confetti", 500);
+        for (let i = 0; i < 3; i++) c.fx.burst(570, port(i), rail, 41);
+        return;
+      }
       unlocked = true;
       warp = 2.4;
       c.fx.burst(589, py, rail, 26);
@@ -257,6 +296,7 @@ export function passage(c: GameCtx, radio = false) {
   }
   function update(dt: number) {
     if (c.over) return;
+    if (freeze > 0) { freeze -= dt; return; }
     dt *= c.speed;
     if (finish > 0) {
       finish -= dt;
@@ -284,7 +324,7 @@ export function passage(c: GameCtx, radio = false) {
     attack -= dt;
     const u = +c.held("right") - +c.held("left"),
       v = +c.held("down") - +c.held("up");
-    if (u || v) steer({ x: x + u * 534 * dt, y: y + v * 534 * dt });
+    if ((u || v) && intent < 0) steer({ x: x + u * 534 * dt, y: y + v * 534 * dt });
     const r = Math.min(1, (dt * 805) / Math.max(1, Math.hypot(tx - x, ty - y)));
     x += (tx - x) * r;
     y += (ty - y) * r;
@@ -297,7 +337,7 @@ export function passage(c: GameCtx, radio = false) {
     open -= dt;
     dropTime -= dt;
     vent -= dt;
-    if (dropTime > 0 && stage < total) {
+    if (dropTime > 0 && stage < total && !core) {
       const at = 130 + dropTime * 176;
       for (const i of [0, 1]) {
         if (restore >= 0 && i !== restore) continue;
@@ -357,19 +397,19 @@ export function passage(c: GameCtx, radio = false) {
         lastCount = k;
         cue("glock", x, 0.35, k * 3);
       }
-    } else if (!call && gun <= 0) {
+    } else if (!call && !core && gun <= 0) {
       cue("pop", x, 0.31, 0, 310);
       gun = 0.182;
       shots.push({ x: x + 33, y, v: 896, power: 1 });
     }
-    if (attack <= 0 && (!call || listen > 3.8)) {
+    if (attack <= 0 && !call && !core && (stage === total || unlocked)) {
       attack = stage < total ? 2.15 : 1.13;
-      // The first shots at a waiting player come head on. After a few seconds they also come from behind.
-      const rear = stage < total && (stage % 2 === 1 || (!!call && listen > 5 && (flank = !flank)));
+      const rear = stage < total && l >= 3 && (stage % 2 === 1 || l === 6 || l === 9);
+      const crossfire = l >= 3 && stage < total && (stage % 2 || l === 3 || l === 4 || l >= 8);
       cue(stage === total ? "fire" : "jet", rear ? 0 : 711, 0.4);
-      if (sector >= 1 && stage < total && stage % 2)
+      if (crossfire)
         orbs.push({ x: 620, y: y + (y > 520 ? -140 : 140), v: -221, power: 1 });
-      if (sector >= 3) orbs.push({ x: 663, y: stage === total ? eye() + 45 : gap(), v: -310, power: 1 });
+      if (sector >= 3 || (l === 5 && stage < total)) orbs.push({ x: 663, y: stage === total ? eye() + 45 : gap(), v: -310, power: 1 });
       orbs.push({ x: rear ? -8 : 713, y: stage === total ? eye() : y, v: rear ? 204 : -213, power: 1 });
       if (stage === total) for (const j of [-1, 1]) orbs.push({ x: 635, y: eye() + j * 90, v: -244, power: 1 });
     }
@@ -420,6 +460,18 @@ export function passage(c: GameCtx, radio = false) {
         cue(hp > 0 ? "anvil" : "boombig", 576, hp > 0 ? 0.42 : 0.88);
         c.fx.burst(576, eye(), "#fff39c", 6);
         if (hp <= 0) {
+          if (l === 10 && !core) {
+            core = true;
+            total = c.goal;
+            aimEye = eyeQueued = autoCharge = holding = false;
+            orbs.length = shots.length = 0;
+            age = charge = open = travel = 0;
+            jet = restore = -1;
+            dock();
+            freeze = 0.075;
+            c.fx.burst(580, eye(), rail, 52);
+            return;
+          }
           finish = 1;
           orbs.length = shots.length = 0;
           c.fx.burst(580, eye(), rail, 56);
@@ -461,14 +513,18 @@ export function passage(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    const painted = scene(g, sector === 3 ? "planet" : sector === 1 ? "space" : "station", [0, 0, 2, 3, 4][sector], { scroll: 60 * t });
+    const painted = scene(g, room, [0, 0, 2, 3, 4][sector], { scroll: 60 * t });
+    if (painted) {
+      g.fillStyle = "#08133144";
+      g.fillRect(glass.l, 208, glass.r - glass.l, 580);
+    }
     const view = 1,
       wake = 300 * (view - 1);
     g.save();
     g.scale(1 / view, 1);
-    g.translate(wake, 0);
+    g.translate(wake, freeze > 0 && !call ? Math.sin(c.t * 94) * 5 : 0);
     if (painted) for (const j of [200, 786]) {
-      floor(g, "metal", glass.l - 30, j, glass.r - glass.l + 60, 56, { size: 190, ox: -147 * t });
+      floor(g, lining, glass.l - 30, j, glass.r - glass.l + 60, 56, { size: 190, ox: -147 * t });
       g.fillStyle = "#b9ccff30"; g.fillRect(glass.l - 30, j, glass.r - glass.l + 60, 56);
       g.fillStyle = "#00000055"; g.fillRect(glass.l - 30, j === 200 ? 252 : 782, glass.r - glass.l + 60, 5); g.fillStyle = rail; g.fillRect(glass.l - 30, j === 200 ? 249 : 787, glass.r - glass.l + 60, 3);
     }
@@ -504,6 +560,10 @@ export function passage(c: GameCtx, radio = false) {
       }
     }
     if (stage < total) {
+      if (core) {
+        art(g, sentry, 419, 520, 215, { wide: true, flip: true, alpha: 0.67 });
+        for (let i = 0; i < 3; i++) line(g, 460, 510, 531, port(i), rail, 5);
+      }
       const a = gate(),
         b = gap(),
         small = !unlocked,
@@ -515,24 +575,19 @@ export function passage(c: GameCtx, radio = false) {
         slab(g, a - 39, b + j * (h + 13) - 13, 78, 26, small ? "#ffbf56" : "#5afaca", 8);
       }
 
-      if (dropTime > 0)
+      if (dropTime > 0 && !core)
         for (let i = 0; i < 2; i++) {
           if (restore >= 0 && restore !== i) continue;
           const X = 130 + 176 * dropTime,
             Y = 410 + 213 * i;
           oval(g, X, Y, 28, 28, "#162648");
           ring(g, X, Y, 25, "#ffc959");
-          if (i === 0) {
-            ring(g, X, Y, 12, rail);
-            oval(g, X, Y, 4, 4, "white");
-          } else for (let d = -1; d <= 1; d += 2) line(g, X - 9, Y + 12 * d, X + 10, Y, rail, 7);
+          art(g, i === 0 ? drive : "r-turbo", X, Y, 38, { wide: true, rot: i === 0 ? 0 : Math.PI / 2 });
         }
-      if (small) {
-        ring(g, a, b, 20, "#ffca68");
-      }
+      if (!call && small) ring(g, a, b, 20, "#ffca68");
     } else {
       const b = eye();
-      const beast = art(g, "bossalien", 630, b, 290);
+      const beast = art(g, sentry, 570, b, 230, { wide: true, flip: l === 5 || l >= 9 });
       if (!beast) {
       for (let i = 0; i < 9; i++) oval(g, 684 + 30 * Math.cos(i + t), 249 + 64 * i, 83, 44, "#694798");
       oval(g, 622, b, 84, 104, "#ad5e9c");
@@ -579,7 +634,7 @@ export function passage(c: GameCtx, radio = false) {
     if (charge > 0) ring(g, x, y, 54, "#ffee88", charge);
     g.restore();
     slab(g, 0, 153, 720, 64, "#122543", 10);
-    label(g, "⚑ " + stage + "/" + total, 138, 184);
+    label(g, "⚑ " + stage + "/" + c.goal, 138, 184);
     label(g, "◇ " + blocks, 360, 184);
     for (let i = 0; i < 3; i++) slab(g, 520 + i * 39, 174, 32, 19, i < shield ? rail : "#3e4568", 5);
     if (call)
@@ -598,7 +653,7 @@ export function passage(c: GameCtx, radio = false) {
     slab(g, 286, 786, 148, 84, "#264472", 22);
     if (open > 0 || holding) {
       ring(g, 360, 828, 28, rail, Math.max(0.09, charge));
-      label(g, "⚡", 360, 828, 28);
+      art(g, "bolt", 360, 828, 36);
     } else {
       const d = flight ? -1 : 1;
       ring(g, 360 - 28 * d, 828, 16, rail);

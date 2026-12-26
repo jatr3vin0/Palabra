@@ -49,7 +49,7 @@
 | arcoiris | ✓ | ⚠ | | | arcoiris: ten different levels, ride a fragile prism to break the dragon guard |
 | carrera | ✓ | ⚠ | | | carrera: ten different levels, draft and jump past twin jets on the cloud circuit |
 | misiles | ✓ | ⚠ | | | misiles: ten different levels, defend the grid and bring down the last raider |
-| modulo | ✓ | | | | modulo: own sounds, clean field |
+| modulo | ✓ | ✓ | | | modulo: ten different levels, tow through crossfire and breach the dragon core |
 | ciempies | ✓ | | | | ciempies: own sounds, clean field |
 | capsulas | ✓ | | | | capsulas: own sounds, clean field |
 | nieve | ✓ | | | | nieve: own sounds, clean field |
@@ -60,7 +60,7 @@
 
 ## For Claude
 - Misiles, sound.ts:47–51,68–73. Cold WebKit L10 win, last station field and confetti present but no named boombig. Warm it with the kit. First espada (and queso in Arcoíris) had two time-zero playing events with an abort between and one completed clip. Inspect src/lib/voice.ts:426–464 for initial media readiness.
-- Carrera, engine.ts:249 and stage.ts:17–21. Repeated accelerated landscape WebKit launches without waiting for resize, calling scene.draw directly, produced canvas area warnings. Check resize and transform setup first. No evidence yet of this in real-time play.
+- Carrera, engine.ts:249 and stage.ts:17–21. Repeated accelerated landscape WebKit launches without waiting for resize, calling scene.draw directly, produced canvas area warnings. Restoring the engine scale in the probe cleared the failed cases. No evidence of this in real-time play.
 - Carrera, src/lib/voice.ts:426–464. L10 WebKit cold win under load had a 1304 ms delay from the last call to playback. Check buffering on device before deciding whether to warm one more clip.
 - Honda L2, WebKit phone-check reached 8/8 but reported ResizeObserver loop completed with undelivered notifications. No observer in cascade.ts. Trace shared layout writes in games/screen.ts:292, QuestApp.tsx:431 and Fit.tsx:9, and defer a size change to animation frame if confirmed.
 - Honda, sound.ts:47–51,68–73. Cold WebKit L10 had no named gong or giantfall playback in the normal-speed win. Both started in the warmed L10 capture. Please include these two in preload.
@@ -1365,7 +1365,7 @@ Opening taps 480/480 before and after the driving changes. Ten 55 s waits, turns
 
 Inspector exception. Sideways level 10 flagged scene cuts at frames 174, 220 and 230. I captured both sides of a repeat at frame 223. The same three plates, truck, red car, taxi and 1/16 were continuous. The fast cloud texture and stars shift under the sampler. Reproduce with LEVEL=10 and games.cjs l 0/1 10 carrera. Consider slower parallax in round four if the road feels busy.
 
-Final build. 180/180 contracts, 12/12 normal outcomes, ten WebKit taps and ten atlas-corrected phone passes. Both ten sheets and 40 phone frames inspected. NOPIC, stretch, FAST and five other inspections clear. No src type errors. Supplemental direct scene tapping, 56/60 then 55/60 full-health wins, zero wrong words. Follow-up L9/10 landscape reproduced a one-heart loss during otherwise correct play, with 16/16 still won and a canvas warning in the accelerated harness. Open for R3 to distinguish a late lane change from a test setup issue.
+Final build. 180/180 contracts, 12/12 normal outcomes, ten WebKit taps and ten atlas-corrected phone passes. Both ten sheets and 40 phone frames inspected. NOPIC, stretch, FAST and five other inspections clear. No src type errors. Supplemental direct scene tapping, 56/60 then 55/60 full-health wins, zero wrong words. Follow-up L9/10 landscape reproduced a one-heart loss during otherwise correct play, with 16/16 still won and a canvas warning in the accelerated harness. Follow-up during Módulo. Restoring the engine canvas scale before every simulated draw gave 60/60 full-health wins. The earlier probe omitted that step.
 
 ### misiles · round two
 
@@ -1389,3 +1389,26 @@ Paid mistakes black out districts and cut off the truck delivery. All three dark
 Armored blind wins 9/100 to 0/100. Recovery with one mistake in five 12/30 to 30/30. All ten 55-second waits, rotations and taps kept all lives. Five reckless losses, one unfinished. No src type errors.
 
 140/140 contracts. WebKit 10/10 taps, 10/10 phone with atlas correction. Both sheets and 40 phone frames reviewed. Six inspections, NOPIC, FAST and stretch clear. Normal-speed WebKit 12/12 expected outcomes. 532/532 sampled sound starts had signal.
+
+### modulo · round two
+
+Before. In landscape I picked lunes and me llamo and watched the ship pull itself through both doors. Overlapping red shots could hide what the pod did. Five pairs shared three rooms, every boss looked the same, and all ten waits of 55 s ended in death on an unanswered call. Considered steerable pod ricochets, moving ports and changing the bulkhead plus the guardian. Chose the last so the shield can leave and return while all pictures stay in place.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Station, fixed openings and front fire|yes|83|3|
+|2|Deep water, sweeping locks and a crab|yes|81|3|
+|3|Star field, offset volleys and a saucer|yes|97|3|
+|4|Mine, sweeps plus crossfire|yes|92|3|
+|5|Frozen pass, second oscillation and a blue dragon|yes|103|2|
+|6|Lab, rear attack at every crossing|yes|99|2|
+|7|Planet, extra volley through the passage|yes|107|2|
+|8|Cyber corridor, sweep and weaving shot on every gate|yes|100|3|
+|9|Lava tube, rear shots, moving slits and a red dragon|yes|113|3|
+|10|Palace, charge through the violet dragon armor to expose the three final ports|yes|106|2|
+
+The ship now has a safe listening window of unlimited length. A deliberate shot into a wall chips the shield instead of marking a word wrong. Before this second change reckless pilots could keep missing the ports for a minute with no consequences. Two sweeps now lost all six reckless runs each. Waiting for 55 s, rotating and touching preserved all hearts 10/10 twice after 0/10 before. Full directed WebKit scene taps with engine scale 60/60. Occasional mistakes 12/30 to 27/30, all three failures on the last dragon with four mistakes and depleted armor. Reassess the last volley in round three.
+
+The violet dragon opens its core after the duel. I saw oeste with three final ports at 15/16. Completing the correct launch shatters the core. Ports remain fixed across the ten places, with changing firing patterns and module pickups. Three clean launches can repair a heart twice. Wall impacts use metal and guard, power on repairs, heavy blast at the core. WebKit voice trace 16/16 complete without overlap, 28–713 ms, one named boombig.
+
+140/140 contracts, 12/12 normal outcomes. 10/10 taps and 10/10 atlas-adjusted phones on WebKit. Reviewed both sheets and phone frames. Six inspections, NOPIC, stretch and FAST clear. No src type errors. 596/596 sampled audio starts with signal. The last dragon still needs the human-reaction pass.
