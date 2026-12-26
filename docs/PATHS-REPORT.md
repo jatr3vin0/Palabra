@@ -408,6 +408,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Whole hero at least 69 px sideways, 91 upright. Short signs with spoken targets. I would replay for a clean run past the three seals.
 - Open — The paired solution passes. The old loss scenario in the optional recording tool expects a restart on a single miss. Keep the gentler rule.
 
+## 21 · El Valle de Sombra de Muerte
+
+- Story — Catch the last light under the pine. Great-heart goes ahead through the mist between the ditch and the mire.
+- Signature — Echo footsteps, a rope between the trees or twin lanterns. Choose the lanterns. They catch the sunset, part the steam and lead through the flood.
+- Curve — Wait with paciente. Bounce above water, ring bells, run from the rising wave. Cool off after the vents.
+- Big moment — Carry the lanterns up through the black trees. Light five beacons by flying to the words and see who has been leading the way.
+- Surprise — The last light brings the whole wood out of the shadow.
+- Replay — Jump above a steaming vent for a bonus and collect the high shards.
+- Before — 354 s. The night colours work. A detour swallows the beginning and costs a heart. Three steam bumps after good answers. The last portal looks like the first.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
