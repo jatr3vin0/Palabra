@@ -56,9 +56,11 @@
 | tuberias | ✓ | | | | tuberias: own sounds, clean field |
 | excava | ✓ | | | | excava: own sounds, clean field |
 | hamburguesa | ✓ | | | | hamburguesa: own sounds, clean field |
-| crucigrama | | | | | |
+| crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Crucigrama also reproduces games/screen.ts:199,282–283 and games/coach.ts:158 confirmation overlap. WebKit landscape la venda and oficina cover the green strip. Inspector also caught mucho gusto at 192,138 in portrait. Check both orientations when sizing the shared strip.
 
 - Invasores also shows the games/padStart.ts:192,206–207,221–224 demo covering the first three pictures. Frame 103 visually confirmed in portrait L1 and landscape L10. Same fix as Zona below.
 
@@ -134,3 +136,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **tuberias** Larger turtle plates. Stopped bonus steering at the finger, corrected jet facing, stationary legs and shell fade. Scaled simulation with speed. Hydraulic, metal, water, alarm and coin cues. WebKit landscape L10 la vela scored and advanced to olla. 28 contract cases, six clean inspections.
 - **excava** Matched stride to digging, walking and carrying. Pump respects tapped direction. Reused pathfinding buffers, extended quake warnings, enlarged bins. Added rock, tunnel, pump and rescue cues. WebKit L10 silla triggered marked faults and warning rocks. 28 contract cases, six clean inspections.
 - **hamburguesa** Separated chopping, climbing, pepper and plates from answer sounds. Spaced optional speech away from tickets. Painted snack bonuses, larger pictures and stationary-only chute focus. WebKit L6 siete scored and the stack cascaded. Ten sheet FAST cleared. Regenerated art preload, which also indexes quoted sound names matching art. 28 contract cases, six clean inspections.
+- **crucigrama** Removed the answer-tracing hand and duplicate partial strings. Lava waits for a letter and stays behind the word. Wheel pauses for a drag. Two larger rows fit landscape. Letter, undo, landing and ember sounds. WebKit me llamo, la venda and L10 oficina scored. 28 contract passes, ten sheet clear of FAST. Four of six inspections flagged shared confirmation overlap only, see For Claude.
