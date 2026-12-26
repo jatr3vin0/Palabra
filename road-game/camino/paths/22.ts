@@ -1,9 +1,9 @@
 import {scenePath} from '../side-script.ts'
 export const inn=scenePath(22,'La Posada de Gayo','La Cueva a la Salida del Valle','De la Sombra a la Feria',`
 La mesa larga|154
-4:46:3 49:85:3 91:119:3 122:150:4
+27:46:3 49:85:3 91:119:3 122:150:4
 18:3:platter 37:3:platter 76:3:platter 101:3:platter 136:0:chest
-suyo|El plato con pan es suyo. Cárgalo y lánzalo al carro desde la marca.|Deja la sopa para Gayo.|7:3:bread:take 13:3:soup:wrong 21:3:plate:take 29:3:wagon:toss:35
+suyo|Comparte el pan.|Recoge el pan.|7:0:bread:take 15:0:soup:wrong 10:0:plate:ferry:31 35:3:child:serve
 egoísta|El ratón egoísta quiere todo el queso. Huye y salta la caja con la última ración.|Salta al mantel y escapa por la derecha.|42:0:mouse:chase 56:3:crate:land 68:3:cheese:take
 fútbol|Para jugar al fútbol recoge el balón y lánzalo a través de la red.|La naranja no es un balón.|77:0:ball:take 84:0:orange:wrong 97:0:net:throw
 jugador|El jugador tiene que saltar sobre el charco. Rebota hasta la portería.|Cae en el centro del resorte.|106:3:spring:bounce 124:4:net:land

@@ -823,7 +823,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
  }
  const paint=(x:number,y:number,k:string,z=1)=>at(X(x),Y(y),size*.013*z,()=>draw(k,t));
- for(const p of items[s.room])if((!p.taken||p.art==='rake'||s.roots&&p.art==='pendulum')&&p.x>cx-(p.art==='rake'||p.art==='pendulum'?7:2)&&p.x<cx+v+(p.art==='rake'||p.art==='pendulum'?7:2)){
+ for(const p of items[s.room])if((!p.taken||p.art==='rake'||s.roots&&p.art==='pendulum')&&p.x>cx-(p.art==='rake'||p.art==='pendulum'||p.art==='platter'?7:2)&&p.x<cx+v+(p.art==='rake'||p.art==='pendulum'||p.art==='platter'?7:2)){
   if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady)){paint(p.x,p.y,'lock');continue}
   if(p.art==="jet"){if(!painter?.jet(c,X(p.x),Y(0),Y(2+2*g.tray(p.x)),size*.8,g.s.clock))line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
   if(p.art==="awning"){at(X(p.x),Y(.5),size*.02,()=>{c.rotate(.24*g.tray(p.x));for(let k=-3;k<3;k++)box(20*k,0,20,15,k%2?(s.roofs&&g.tray(p.x)>0?"#39d880":clay):cream,4)});continue}
@@ -834,7 +834,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   if(p.art==="hammock"||p.art==="highVine"){const drop=s.sag&&Math.abs(s.x-p.x)<1?.48:.1;line(p.art==="hammock"?yellow:"#b8eb76",6,X(p.x-1.6),Y(p.y+.62),X(p.x),Y(p.y-drop),X(p.x+1.6),Y(p.y+.62));continue}
   if(p.art==="patrol"){if(s.prison&&s.room===2&&!s.promise)continue;paint(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,"guard",1.4);continue}
   if(p.art==="restKey"){paint(p.x,p.y,"pad");if(!s.promise)paint(p.x,p.y+.5,"bigKey");continue}
-  if(p.art==="platter"){const x=p.x+6*g.tray(p.x);paint(x,p.y,"meal",1.4);if(!s.halt)text('¡Salta!',X(x),seen(Y(p.y+1.8)),15,cream);continue}
+  if(p.art==="platter"){const x=p.x+6*g.tray(p.x);paint(x,p.y,"meal",1.4);if(!s.paired&&!s.halt)text('¡Salta!',X(x),seen(Y(p.y+1.8)),15,cream);continue}
   if(p.art==='pendulum'){
    if(s.paired&&s.roots&&painter){
     const x=X(g.swingX(p.x)),y=Y(p.y+.65)
@@ -963,6 +963,10 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else if(s.boat&&s.twins&&s.vehicle==='car'&&painted&&painter){
   c.save();c.translate(X(s.x),Y(s.y)+size*.85)
   c.rotate(.045*Math.sin(t*9));painter.prop(c,'car',size*2.64,size*1.6,t);c.restore()
+ }else if(s.boat&&s.inn&&painter){
+  c.save();c.translate(X(s.x),Y(s.y)+size*.41)
+  c.rotate(-.16*Math.cos((s.x-10)*Math.PI/21))
+  painter.prop(c,'plate',size*3.1,size*1.35,t);c.restore()
  }else if(s.boat&&s.bath&&s.paired&&painter){
   painter.jet(c,X(s.x),Y(0),Y(s.y-.42),size*.85,t)
   c.save();c.translate(X(s.x),Y(s.y-.79))

@@ -3986,9 +3986,9 @@ la medicina|Busca la medicina y mantén Acción para curar al guía antes de sal
 
 const inn=scenePath(22,'La Posada de Gayo','La Cueva a la Salida del Valle','De la Sombra a la Feria',`
 La mesa larga|154
-4:46:3 49:85:3 91:119:3 122:150:4
+27:46:3 49:85:3 91:119:3 122:150:4
 18:3:platter 37:3:platter 76:3:platter 101:3:platter 136:0:chest
-suyo|El plato con pan es suyo. Cárgalo y lánzalo al carro desde la marca.|Deja la sopa para Gayo.|7:3:bread:take 13:3:soup:wrong 21:3:plate:take 29:3:wagon:toss:35
+suyo|Comparte el pan.|Recoge el pan.|7:0:bread:take 15:0:soup:wrong 10:0:plate:ferry:31 35:3:child:serve
 egoísta|El ratón egoísta quiere todo el queso. Huye y salta la caja con la última ración.|Salta al mantel y escapa por la derecha.|42:0:mouse:chase 56:3:crate:land 68:3:cheese:take
 fútbol|Para jugar al fútbol recoge el balón y lánzalo a través de la red.|La naranja no es un balón.|77:0:ball:take 84:0:orange:wrong 97:0:net:throw
 jugador|El jugador tiene que saltar sobre el charco. Rebota hasta la portería.|Cae en el centro del resorte.|106:3:spring:bounce 124:4:net:land
@@ -4707,7 +4707,7 @@ function platform(course         ,seed       ,send                              
   if(a?.[3]==='bird')return [a[0]+5*Math.sin(s.clock*2),a[1],a[2],a[3]];
   return a?.[3]==='catch'?[a[0]+Math.sin(s.enemyTime*1.55)*(course.id===2?.65:1.8),...a.slice(1)]         :a
  };
- const tray=(x       )=>Math.cos(s.clock*2.25+x*.24);
+ const tray=(x       )=>Math.cos((s.paired&&s.inn?s.enemyTime:s.clock)*2.25+x*.24);
  const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
  const lampGuard=()=>s.paired&&(s.level===3&&s.n>=3||s.cavern&&s.n>=1)
  const fallY=(p    )=>{const f=(s.enemyTime+seed*.31+p.x)%4.2;return f<2.7?p.opt:p.opt-(p.opt-p.y)*((f-2.7)/1.5)**2};
@@ -5033,6 +5033,13 @@ function platform(course         ,seed       ,send                              
    if(f>=1){s.travel=0;position(s.x,s.y);earn()}return
   }
   if(s.belt){s.belt+=dt*4;if(s.belt>30){miss(false,'Se pasó la vasija',false,true)};return}
+  if(s.boat&&s.inn&&s.vehicle==='plate'){
+   const f=clamp((s.x-10)/(s.boat-10),0,1)
+   s.y=3*f+Math.sin(f*Math.PI)*2.25
+   s.x=Math.min(s.boat,s.x+dt*5.1)
+   if(s.x===s.boat){position(s.x,3);send('bell');earn()}
+   return
+  }
   if(s.boat){if(s.vehicle==='raft')s.y=s.raftY+.18*Math.sin(s.clock*5);if(s.vehicle==='plane')s.y=Math.sin((s.x-(s.court?10:60))/(s.court?32:20)*Math.PI)*3+(s.court?0:2);s.x=Math.min(s.x+dt*4.6,s.boat);if(s.x===s.boat){position(s.x,s.vehicle==='raft'?s.raftY:0);earn()}return}
   if(s.ladder){s.y=Math.min(s.y+(s.lift?2.6:4)*dt,s.ladder);if(s.y===s.ladder){position(s.x,s.y);if(s.court&&s.x===39)s.returnLift=4;if(['spout','date','cage','choice','fork','climb','float'].includes(goal()[3])&&goal()[0]===s.x)earn()}return}
   const [x,y,k,op,arg]=goal();
@@ -5075,7 +5082,12 @@ function platform(course         ,seed       ,send                              
   if(axis)s.dir=Math.sign(axis);
   if(s.paired&&op==='toss'&&s.x>x&&Math.abs(s.x-arg )<1.4)s.dir=-1
   if(s.roofs&&!s.helmet)for(const p of items[s.room])if(p.art==='jet'&&tray(p.x)>.2&&near(p.x,0)&&s.ground){s.v=15;s.jumps=1;s.ground=false;send('water')}
-  if(s.inn&&!s.halt)for(const p of items[s.room])if(p.art==="platter"&&near(p.x+6*tray(p.x),p.y,.68)&&s.ground){s.halt=2;if(contact('Charola caliente · Salta','Charola caliente/'+p.x)){s.v=6;s.vx=-5;s.ground=false;flash('¡Charola caliente!');send('buzz')}if(s.done)return}
+  // Help Gaius catch his dishes. Clear each tray from the table once.
+  if(s.inn&&s.paired)for(const p of items[s.room]){
+   if(p.art!=='platter'||p.taken||!near(p.x+6*tray(p.x),p.y,.68))continue
+   p.taken=true;coin(2)
+  }
+  if(s.inn&&!s.paired&&!s.halt)for(const p of items[s.room])if(p.art==="platter"&&near(p.x+6*tray(p.x),p.y,.68)&&s.ground){s.halt=2;if(contact('Charola caliente · Salta','Charola caliente/'+p.x)){s.v=6;s.vx=-5;s.ground=false;flash('¡Charola caliente!');send('buzz')}if(s.done)return}
   if((s.roots||s.trial||s.tombs)&&!s.stun&&!s.ghost&&(!hold||s.paired))for(const p of items[s.room])if(p.art==='pendulum'&&near(swingX(p.x),p.y,.6)){
     if(s.paired){
      if(!p.taken){p.taken=true;coin(1)}
@@ -5169,7 +5181,7 @@ function platform(course         ,seed       ,send                              
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern||s.inn)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -5257,6 +5269,7 @@ function platform(course         ,seed       ,send                              
   if(s.bath&&s.paired&&op==='board'&&s.ground&&near(x,y,.64)){down();return}
   // The landing bell and the plane are on the same runway. Running
   // through both after choosing avión is sufficient, even with no hand.
+  if(s.inn&&s.paired&&!s.n&&op==='ferry'&&near(x,y,.58)){down();return}
   if(s.court&&s.paired&&!s.n&&(op==='use'||op==='ferry')&&near(x,y,.58)){
    if(op==='use'){send('bell');send('autoPress')}
    down();return
@@ -6187,7 +6200,7 @@ function sideView(c                         ,g                            ,W    
   }
  }
  const paint=(x       ,y       ,k       ,z=1)=>at(X(x),Y(y),size*.013*z,()=>draw(k,t));
- for(const p of items[s.room])if((!p.taken||p.art==='rake'||s.roots&&p.art==='pendulum')&&p.x>cx-(p.art==='rake'||p.art==='pendulum'?7:2)&&p.x<cx+v+(p.art==='rake'||p.art==='pendulum'?7:2)){
+ for(const p of items[s.room])if((!p.taken||p.art==='rake'||s.roots&&p.art==='pendulum')&&p.x>cx-(p.art==='rake'||p.art==='pendulum'||p.art==='platter'?7:2)&&p.x<cx+v+(p.art==='rake'||p.art==='pendulum'||p.art==='platter'?7:2)){
   if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady)){paint(p.x,p.y,'lock');continue}
   if(p.art==="jet"){if(!painter?.jet(c,X(p.x),Y(0),Y(2+2*g.tray(p.x)),size*.8,g.s.clock))line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
   if(p.art==="awning"){at(X(p.x),Y(.5),size*.02,()=>{c.rotate(.24*g.tray(p.x));for(let k=-3;k<3;k++)box(20*k,0,20,15,k%2?(s.roofs&&g.tray(p.x)>0?"#39d880":clay):cream,4)});continue}
@@ -6198,7 +6211,7 @@ function sideView(c                         ,g                            ,W    
   if(p.art==="hammock"||p.art==="highVine"){const drop=s.sag&&Math.abs(s.x-p.x)<1?.48:.1;line(p.art==="hammock"?yellow:"#b8eb76",6,X(p.x-1.6),Y(p.y+.62),X(p.x),Y(p.y-drop),X(p.x+1.6),Y(p.y+.62));continue}
   if(p.art==="patrol"){if(s.prison&&s.room===2&&!s.promise)continue;paint(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,"guard",1.4);continue}
   if(p.art==="restKey"){paint(p.x,p.y,"pad");if(!s.promise)paint(p.x,p.y+.5,"bigKey");continue}
-  if(p.art==="platter"){const x=p.x+6*g.tray(p.x);paint(x,p.y,"meal",1.4);if(!s.halt)text('¡Salta!',X(x),seen(Y(p.y+1.8)),15,cream);continue}
+  if(p.art==="platter"){const x=p.x+6*g.tray(p.x);paint(x,p.y,"meal",1.4);if(!s.paired&&!s.halt)text('¡Salta!',X(x),seen(Y(p.y+1.8)),15,cream);continue}
   if(p.art==='pendulum'){
    if(s.paired&&s.roots&&painter){
     const x=X(g.swingX(p.x)),y=Y(p.y+.65)
@@ -6327,6 +6340,10 @@ function sideView(c                         ,g                            ,W    
  }else if(s.boat&&s.twins&&s.vehicle==='car'&&painted&&painter){
   c.save();c.translate(X(s.x),Y(s.y)+size*.85)
   c.rotate(.045*Math.sin(t*9));painter.prop(c,'car',size*2.64,size*1.6,t);c.restore()
+ }else if(s.boat&&s.inn&&painter){
+  c.save();c.translate(X(s.x),Y(s.y)+size*.41)
+  c.rotate(-.16*Math.cos((s.x-10)*Math.PI/21))
+  painter.prop(c,'plate',size*3.1,size*1.35,t);c.restore()
  }else if(s.boat&&s.bath&&s.paired&&painter){
   painter.jet(c,X(s.x),Y(0),Y(s.y-.42),size*.85,t)
   c.save();c.translate(X(s.x),Y(s.y-.79))
@@ -18468,9 +18485,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const supper=()=>light&&s.inn&&!s.n&&!extra
  const echoThrow=()=>light&&s.cavern&&!s.n&&!extra
  const twilight=()=>light&&s.fog&&!s.n&&!extra
  const seller=()=>light&&s.valley&&!s.n&&!extra
@@ -18906,6 +18924,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     const near=s.rails.some((x       )=>x>=s.x-.38&&x-s.x<4.8)
     now.press=near&&s.ground?['up']:[]
    }
+   if(supper()){
+    now.es=s.boat&&s.x>=22||s.phase===2?'Comparte el pan.':''
+    now.press=s.phase===2&&Math.abs(s.x-35)<1.18?['down']:[]
+   }
    if(echoThrow()){
     const ready=s.phase&&Math.abs(s.x-25)<1.34&&s.ground&&!s.projectile
     now.press=ready?['down']:!s.phase&&s.ground&&!s.y?['up']:[]
@@ -19034,7 +19056,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<(light?.015:.12))return;spoken=key;still=quiet=0
-   if(light&&!extra&&!sealFight()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
+   if(light&&!extra&&!sealFight()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!supper()&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(wallTime()-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,wallTime());say(now.es,'task');return}
@@ -19149,7 +19171,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -19164,6 +19186,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // Glide to a safe takeoff point. A tap anywhere along the
    // approach can carry the pilgrim onto the waiting raft.
    if(sealFight()&&s.arena>=2&&!axis&&thumb===-1)move=clamp((game.seal()-s.x)*3-s.vx*.07,-1,1)
+   if(supper()&&!move)move=s.phase===2?clamp((34-s.x)*3-s.vx*.07,-1,1):1
    if(echoThrow()&&!move){
     const aim=s.phase?25:s.ground&&!s.y&&!s.buffer?4.1:9
     move=clamp((aim-s.x)*3-s.vx*.07,-1,1)

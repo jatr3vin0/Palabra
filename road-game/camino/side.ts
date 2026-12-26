@@ -24,7 +24,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(a?.[3]==='bird')return [a[0]+5*Math.sin(s.clock*2),a[1],a[2],a[3]];
   return a?.[3]==='catch'?[a[0]+Math.sin(s.enemyTime*1.55)*(course.id===2?.65:1.8),...a.slice(1)] as Point:a
  };
- const tray=(x:number)=>Math.cos(s.clock*2.25+x*.24);
+ const tray=(x:number)=>Math.cos((s.paired&&s.inn?s.enemyTime:s.clock)*2.25+x*.24);
  const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
  const lampGuard=()=>s.paired&&(s.level===3&&s.n>=3||s.cavern&&s.n>=1)
  const fallY=(p:any)=>{const f=(s.enemyTime+seed*.31+p.x)%4.2;return f<2.7?p.opt:p.opt-(p.opt-p.y)*((f-2.7)/1.5)**2};
@@ -350,6 +350,13 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(f>=1){s.travel=0;position(s.x,s.y);earn()}return
   }
   if(s.belt){s.belt+=dt*4;if(s.belt>30){miss(false,'Se pasó la vasija',false,true)};return}
+  if(s.boat&&s.inn&&s.vehicle==='plate'){
+   const f=clamp((s.x-10)/(s.boat-10),0,1)
+   s.y=3*f+Math.sin(f*Math.PI)*2.25
+   s.x=Math.min(s.boat,s.x+dt*5.1)
+   if(s.x===s.boat){position(s.x,3);send('bell');earn()}
+   return
+  }
   if(s.boat){if(s.vehicle==='raft')s.y=s.raftY+.18*Math.sin(s.clock*5);if(s.vehicle==='plane')s.y=Math.sin((s.x-(s.court?10:60))/(s.court?32:20)*Math.PI)*3+(s.court?0:2);s.x=Math.min(s.x+dt*4.6,s.boat);if(s.x===s.boat){position(s.x,s.vehicle==='raft'?s.raftY:0);earn()}return}
   if(s.ladder){s.y=Math.min(s.y+(s.lift?2.6:4)*dt,s.ladder);if(s.y===s.ladder){position(s.x,s.y);if(s.court&&s.x===39)s.returnLift=4;if(['spout','date','cage','choice','fork','climb','float'].includes(goal()[3])&&goal()[0]===s.x)earn()}return}
   const [x,y,k,op,arg]=goal();
@@ -392,7 +399,12 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(axis)s.dir=Math.sign(axis);
   if(s.paired&&op==='toss'&&s.x>x&&Math.abs(s.x-arg!)<1.4)s.dir=-1
   if(s.roofs&&!s.helmet)for(const p of items[s.room])if(p.art==='jet'&&tray(p.x)>.2&&near(p.x,0)&&s.ground){s.v=15;s.jumps=1;s.ground=false;send('water')}
-  if(s.inn&&!s.halt)for(const p of items[s.room])if(p.art==="platter"&&near(p.x+6*tray(p.x),p.y,.68)&&s.ground){s.halt=2;if(contact('Charola caliente · Salta','Charola caliente/'+p.x)){s.v=6;s.vx=-5;s.ground=false;flash('¡Charola caliente!');send('buzz')}if(s.done)return}
+  // Help Gaius catch his dishes. Clear each tray from the table once.
+  if(s.inn&&s.paired)for(const p of items[s.room]){
+   if(p.art!=='platter'||p.taken||!near(p.x+6*tray(p.x),p.y,.68))continue
+   p.taken=true;coin(2)
+  }
+  if(s.inn&&!s.paired&&!s.halt)for(const p of items[s.room])if(p.art==="platter"&&near(p.x+6*tray(p.x),p.y,.68)&&s.ground){s.halt=2;if(contact('Charola caliente · Salta','Charola caliente/'+p.x)){s.v=6;s.vx=-5;s.ground=false;flash('¡Charola caliente!');send('buzz')}if(s.done)return}
   if((s.roots||s.trial||s.tombs)&&!s.stun&&!s.ghost&&(!hold||s.paired))for(const p of items[s.room])if(p.art==='pendulum'&&near(swingX(p.x),p.y,.6)){
     if(s.paired){
      if(!p.taken){p.taken=true;coin(1)}
@@ -486,7 +498,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern||s.inn)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -574,6 +586,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.bath&&s.paired&&op==='board'&&s.ground&&near(x,y,.64)){down();return}
   // The landing bell and the plane are on the same runway. Running
   // through both after choosing avión is sufficient, even with no hand.
+  if(s.inn&&s.paired&&!s.n&&op==='ferry'&&near(x,y,.58)){down();return}
   if(s.court&&s.paired&&!s.n&&(op==='use'||op==='ferry')&&near(x,y,.58)){
    if(op==='use'){send('bell');send('autoPress')}
    down();return
