@@ -53,7 +53,7 @@
 | ciempies | ✓ | | | | ciempies: own sounds, clean field |
 | capsulas | ✓ | | | | capsulas: own sounds, clean field |
 | nieve | ✓ | | | | nieve: own sounds, clean field |
-| tuberias | ✓ | | | | tuberias: own sounds, clean field |
+| tuberias | ✓ | | | | tuberias: apply the mission speed once |
 | excava | ✓ | | | | excava: own sounds, clean field |
 | hamburguesa | ✓ | | | | hamburguesa: own sounds, clean field |
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
@@ -133,7 +133,7 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **ciempies** Stopped automatic answers. Tap a pod or aim and press action, also in the contract strategy. Grouped mushroom fronts, separated segment, key, guard and insect cues. FAST cleared on ten sheet. WebKit L1 missed then recovered on sobre. Three contract passes. 28 contract cases, six clean inspections.
 - **capsulas** Larger couriers drawn above ships, protection on approach. Replaced constant impact bursts with a shield ripple and one field cue per convoy. Added fire, equipment and core sounds. FAST cleared across ten. WebKit sideways L10 de nada unlocked double fire and equipped speed. 28 contract cases, six clean inspections.
 - **nieve** Blind L1 won once with 8 lucky hits. Limited repeated correct post to two, keeping engine words unchanged. Blind strategy stays leftmost after placement changes. Three full passes. Larger plates and protected tap traversal. Snow steps, ice, roll and thaw replace stacked notes. WebKit L5 bonita scored, cold sound log empty. 28 contract cases, six clean inspections.
-- **tuberias** Larger turtle plates. Stopped bonus steering at the finger, corrected jet facing, stationary legs and shell fade. Scaled simulation with speed. Hydraulic, metal, water, alarm and coin cues. WebKit landscape L10 la vela scored and advanced to olla. 28 contract cases, six clean inspections.
+- **tuberias** Larger turtle plates. Stopped bonus steering at the finger, corrected jet facing, stationary legs and shell fade. Follow-up corrected double scaling because mission already applies speed. Retested 28 contracts, six inspections and ten sheet. Hydraulic, metal, water, alarm and coin cues. WebKit landscape L10 la vela scored and advanced to olla. 28 contract cases, six clean inspections.
 - **excava** Matched stride to digging, walking and carrying. Pump respects tapped direction. Reused pathfinding buffers, extended quake warnings, enlarged bins. Added rock, tunnel, pump and rescue cues. WebKit L10 silla triggered marked faults and warning rocks. 28 contract cases, six clean inspections.
 - **hamburguesa** Separated chopping, climbing, pepper and plates from answer sounds. Spaced optional speech away from tickets. Painted snack bonuses, larger pictures and stationary-only chute focus. WebKit L6 siete scored and the stack cascaded. Ten sheet FAST cleared. Regenerated art preload, which also indexes quoted sound names matching art. 28 contract cases, six clean inspections.
 - **crucigrama** Removed the answer-tracing hand and duplicate partial strings. Lava waits for a letter and stays behind the word. Wheel pauses for a drag. Two larger rows fit landscape. Letter, undo, landing and ember sounds. WebKit me llamo, la venda and L10 oficina scored. 28 contract passes, ten sheet clear of FAST. Four of six inspections flagged shared confirmation overlap only, see For Claude.

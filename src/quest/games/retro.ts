@@ -768,7 +768,7 @@ export const tuberias: GameDef = mission({
     return {
       update(dt) {
         if (ctx.over) return;
-        dt *= ctx.speed;
+        // mission() has already applied ctx.speed.
         P.inv = Math.max(0, P.inv - dt);
         if (read > 0) {
           read = reading(ctx, read - dt);
