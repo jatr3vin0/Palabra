@@ -53,3 +53,24 @@ assert(reward>0)
 market.finish()
 assert.equal(market.s.settled,reward)
 assert.equal(wins,1)
+
+// The barrel and the escape from the dragon need a reliable run-up.
+// Vary the actual wind phase separately from the randomized word signs.
+{
+ const course=entries.find(c=>c.id===6)
+ const frames=JSON.parse(gunzipSync(readFileSync('replays/paired/6.gz')))
+ for(let seed=1;seed<=25;seed++){
+  const g=platform(course,seed,()=>{})
+  g.s.paired=g.s.engaged=true
+  g.reveal()
+  const lives=g.s.lives
+  for(let [n,axis,hold] of frames){
+   if(n<0)g.down()
+   else if(!n)g.jump()
+   else while(n-->0)g.step(1/120,axis,!!hold)
+   if(g.s.n>=3)break
+  }
+  assert.equal(g.s.n,3,'opening gust '+seed)
+  assert(g.s.lives>=lives)
+ }
+}
