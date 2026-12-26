@@ -221,6 +221,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — The hero stays clear of the bar and the controls. Short labels. I would return to find the upper shelf.
 - Open — Try larger drops in the final comparison. Check next-day recognition with a child.
 
+## 10 · El Baño del Jardín
+
+- Story — Innocent takes the family to the garden bath. Deliver the letter, dive through the channels and bring water back to the terrace.
+- Signature — A lily raft, a bubble lift or racing the drain. Choose the lily. Leap aboard, ride the fountain and steer it through the sluices.
+- Curve — First jump off the quay, two ducks, swim under the grate, then a quiet prayer before the fountain bursts.
+- Big moment — Steer to five words to open the jets. The fountain lifts the lilies and the pilgrim together.
+- Surprise — The little pad becomes a flying carpet of flowers.
+- Replay — Look for the chest under the dock and try the high exit.
+- Before — Beautiful terraces but identical rows of trees and an empty stretch on the raft. 298 s, 28–29 timing failures. Español only once.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
