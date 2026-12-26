@@ -1,4 +1,4 @@
-import {ink,world} from './art.ts'
+import {ink,world,painter} from './art.ts'
 import {robe} from './costume.ts'
 import {spendProtection,wrongAnswer} from './armor.ts'
 // LIGHT PORTAL: the way from one section of a path to the next. The world bursts into light, the pilgrim flies down a neon
@@ -6,7 +6,7 @@ import {spendProtection,wrongAnswer} from './armor.ts'
 // The host chooses the word, the pictures and keeps the score; this file only plays the scene.
 export type PortalOption={label?:string,day?:boolean,right:boolean,/** false while the picture is still arriving */ready?():boolean,failed?():boolean,paint(c:CanvasRenderingContext2D,x:number,y:number,size:number):void}
 export type PortalGate={es:string,/** first meeting: the picture is shown before it is asked */fresh:boolean,/** the written word may be read before answering */written:boolean,options:PortalOption[],answer(right:boolean):void}
-export type PortalSetup={id:number,/** first portal ever: the gates wait for the player's first move */first:boolean,/** the very first portal explains itself out loud before it asks */intro?:string,streak:number,maxLives:number,shot:HTMLCanvasElement|null,say(es:string,done?:()=>void):void,sfx(name:string):void,lose(kind:string,data?:any):void}
+export type PortalSetup={id:number,swift?:boolean,finale?:boolean,wait?:(es:string)=>number,/** first portal ever: the gates wait for the player's first move */first:boolean,/** the very first portal explains itself out loud before it asks */intro?:string,streak:number,maxLives:number,shot:HTMLCanvasElement|null,say(es:string,done?:()=>void):void,sfx(name:string):void,lose(kind:string,data?:any):void}
 const portalHues:[string,string,string][]=[['#35e8ff','#ffb648','#0b1040'],['#ff5fd2','#47c8ff','#1a0a3c'],['#7dffb0','#5b8cff','#04203a'],['#ffd25a','#ff6b8b','#2a0b38'],['#9d8bff','#4dffe0','#0d0b3e']]
 const portalWidth=720,portalHeight=1000,portalEye=430,portalFocus=590,portalHero=3.2,portalFar=6.5,portalLane=1.15,portalFloor=2
 const portalAt=(x:number,y:number,z:number):[number,number]=>[portalWidth/2+x*portalFocus/z,portalEye+y*portalFocus/z]
@@ -14,9 +14,15 @@ const portalEase=(n:number)=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*
 /** `gates`: asked one after the other in the same flight; every next one comes faster and pays more. */
 export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>void){
  let gate=gates[0],turn=0,chain=0
- const [glow,warm,deep]=portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
- const pace=()=>{learn=(gate.fresh?2.1:.3)+(setup.intro&&!turn?3.4:0);flight=Math.max(turn?2.6:3.6,(gate.fresh?turn?4.1:5.2:turn?3.4:4.5)-(setup.streak+chain)*.2)}
+ const pace=()=>{
+  if(setup.swift){
+   learn=(gate.fresh?1.3:.14)+(setup.intro&&!turn?3.4:0)
+   flight=setup.finale?Math.max(1.65,2.15-turn*.03):gate.fresh?2.3:2.05
+   return
+  }
+  learn=(gate.fresh?2.1:.3)+(setup.intro&&!turn?3.4:0);flight=Math.max(turn?2.6:3.6,(gate.fresh?turn?4.1:5.2:turn?3.4:4.5)-(setup.streak+chain)*.2)}
  pace()
  const s={t:0,f:0,phase:'enter' as 'enter'|'learn'|'fly'|'hit'|'exit'|'over',at:0,lane:0,x:0,lean:0,touched:!setup.first,travel:0,speed:1,shake:0,right:false,pick:0,prize:'',won:0,calls:0,waited:0,last:false,told:false}
  let axisBefore=0,random=(setup.id*7919+main.n*104729+1)>>>0
@@ -29,9 +35,10 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  const dust=Array.from({length:64},()=>({a:rnd()*Math.PI*2,r:1.2+rnd()*2.6,z:rnd()*12,v:.7+rnd()*.7}))
  const shards:{x:number,y:number,u:number,v:number,a:number,w:number,r:number,c:string}[]=[]
  const go=(phase:typeof s.phase)=>{s.phase=phase;s.at=s.t}
- let spokenAt=Infinity,reading=0
+ let spokenAt=Infinity,reading=0,delayed=false
  const call=()=>{
-  s.calls++
+  if(!s.calls&&setup.wait&&setup.wait(gate.es)>0){delayed=true;return}
+  delayed=false;s.calls++
   if(setup.say.length<2){setup.say(gate.es);spokenAt=s.t;return}
   const seq=++reading;spokenAt=Infinity
   setup.say(gate.es,()=>{if(seq===reading)spokenAt=s.t})
@@ -45,7 +52,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
    setup.sfx('shatter');s.speed=3.4
-   if(main.lives<Math.min(setup.maxLives,main.answerHearts??Infinity)){main.lives++;s.prize='heart'}else{s.won=5*(chain+1);main.coins+=s.won;s.prize='coins'}
+   if(main.lives<Math.min(setup.maxLives,main.answerHearts??Infinity)){main.lives++;s.prize='heart'}else{s.won=5*(setup.swift?Math.min(3,chain+1):chain+1);main.coins+=s.won;s.prize='coins'}
    chain++
   }else{
    chain=0;setup.sfx('crash');s.shake=.55;s.speed=.35;s.prize='broken'
@@ -74,20 +81,21 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     else go('exit')
     return
    }
+   if(delayed){call();s.at=s.t;return}
    if(!gate.options.every(o=>o.ready?.()!==false))s.at=s.t
    else if(age>=learn){go('fly');if(!s.calls)call()}}
   else if(s.phase==='fly'){
    const wait=!s.touched&&s.f/flight>=.2
    if(wait){s.waited+=dt;if(s.waited>3.6){s.waited=0;call()}}
-   else if(s.f<flight-.85||s.t>=spokenAt+.81)s.f+=dt
+   else if(s.f<flight-(setup.swift?.04:.85)||s.t>=spokenAt+.81)s.f+=dt
    s.speed=wait?.5:1+portalEase((s.f/flight-.6)/.4)*1.1
    for(const o of orbs)if(!o.got&&!o.missed&&s.f>=o.p*flight){if(Math.abs(s.x-o.lane)<.55){o.got=true;main.coins++;setup.sfx('tick')}else o.missed=true}
    if(s.f>=flight)land()
   }else if(s.phase==='hit'){
    if(!s.right&&age>=.3&&age-dt<.3)call()
    if(age>.35)s.speed+=((s.right?1.8:1)-s.speed)*Math.min(1,dt*3)
-   if(turn+1<gates.length&&!s.last){if(age>=(s.right?.95:2.3))onward()}
-   else if(age>=(s.right?1.75:2.6))go('exit')
+   if(turn+1<gates.length&&!s.last){if(age>=(s.right?setup.swift?.55:.95:2.3))onward()}
+   else if(age>=(s.right?setup.swift?.78:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
    if(age>=.5){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
@@ -115,11 +123,32 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const sky=c.createRadialGradient(W/2,portalEye,6,W/2,portalEye,760)
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
+  if(setup.finale&&painter){
+   // We break out above the roofs. Use the actual road landscape, with
+   // the sky opening and the horizon dropping as the last five lights land.
+   const dawn=portalEase((turn-gates.length+6)/5)
+   c.save();c.translate(L,T)
+   painter.back(c,FW,FH,setup.id,0,Math.sin(s.t*.19)*44,dawn)
+   c.fillStyle='rgba(40,14,62,'+(.64-.52*dawn)+')';c.fillRect(0,0,FW,FH)
+   c.restore()
+   const r=170+160*dawn+14*Math.sin(s.t*5)
+   const sun=c.createRadialGradient(W/2,portalEye,8,W/2,portalEye,r)
+   sun.addColorStop(0,'#fffef2');sun.addColorStop(.28,'#ffe383bb');sun.addColorStop(1,'#ffa43100')
+   c.fillStyle=sun;c.fillRect(W/2-r,portalEye-r,r*2,r*2)
+   for(let i=0;i<6;i++){
+    const a=(i*2.7+s.travel*.34)%15,u=1+a*a*.025
+    c.save();c.translate(W*.5+(i%2?1:-1)*(158+a*28),portalEye+28+a*a*1.45)
+    c.rotate((i%2?1:-1)*.08)
+    painter.prop(c,'house',74*u,82*u,s.t);c.restore()
+   }
+   c.save();c.translate(W/2+120*Math.sin(s.t*1.2),portalEye-20+20*Math.sin(s.t*2.5))
+   painter.prop(c,'dove',98,98,s.t);c.restore()
+  }
   // stained glass walls and pointed arches of light
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=count;i>=0;i--){
+  for(let i=setup.finale?0:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -183,7 +212,8 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   // the word: a hologram while learning, the big reveal after the choice
   const right=gate.options.find(o=>o.right)
   // how many gates this flight has, and which one this is
-  if(gates.length>1)for(let i=0;i<gates.length;i++){const x=W/2+(i-(gates.length-1)/2)*44,y=338,done=i<turn||i===turn&&s.phase==='hit';c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle=done?'#ffd25a':'#070a2ccc';c.fillRect(-9,-9,18,18);neon(i===turn?'#ffffff':glow,2.4,1,()=>{c.beginPath();c.rect(-9,-9,18,18)});c.restore()}
+  const start=setup.finale?Math.floor(turn/5)*5:0,end=setup.finale?Math.min(start+5,gates.length):gates.length
+  if(gates.length>1)for(let i=start;i<end;i++){const x=W/2+(i-(start+end-1)/2)*44,y=338,done=i<turn||i===turn&&s.phase==='hit';c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle=done?'#ffd25a':'#070a2ccc';c.fillRect(-9,-9,18,18);neon(i===turn?'#ffffff':glow,2.4,1,()=>{c.beginPath();c.rect(-9,-9,18,18)});c.restore()}
   const holo=(size:number,y:number,color:string,word:boolean)=>{
    if(!right||size<8)return
    c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(W/2,y,size*.3,W/2,y,size*1.25);g.addColorStop(0,color+'99');g.addColorStop(1,color+'00');c.fillStyle=g;c.fillRect(W/2-size*1.3,y-size*1.3,size*2.6,size*2.6);c.restore()
