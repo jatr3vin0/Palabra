@@ -1,15 +1,15 @@
 # Palabra word review
 
-**3,500 of 5,000 checked** · 3,003 pictures · 497 text-only cards · 2,157 available examples, including 254 pending corrections.
+**3,750 of 5,000 checked** · 3,186 pictures · 564 text-only cards · 2,278 available examples, including 267 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 606 faults on 589 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 648 faults on 630 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 69 | 533 | 4 |
+| 76 | 568 | 4 |
 
 
-Word or meaning 29 · Sentence 116 · Picture 54 · Look-alike 407 · Artwork 0
+Word or meaning 39 · Sentence 124 · Picture 56 · Look-alike 429 · Artwork 0
 
 ## Highest priority
 
@@ -64,7 +64,7 @@ Word or meaning 29 · Sentence 116 · Picture 54 · Look-alike 407 · Artwork 0
 | 2313 | cáncer | 1 | Debe saber is present. “Must have known” changes time and “a cancer” is awkward here. | El médico estudia el cáncer. / The doctor studies cancer. |
 | 2329 | regla | 1 | The ruler is paired only with “rule” and an example about rules. | Teach “ruler” with “Trae tu regla. / Bring your ruler.” |
 | 2410 | mercurio | 1 | The image shows liquid mercury. The example teaches the planet Mercury. | El mercurio es un metal. / Mercury is a metal. |
-| 2450 | triángulo | 1 | The pine has curved edges and no three straight sides. | Enlarge the blue triangle from forma. Use it alone. |
+| 2450 | triángulo | 1 | The pine has curved edges and no three straight sides. | Enlarge the blue triangle beside the fish in aprende (#744). Use it alone. |
 
 ## How I checked
 
@@ -3174,4 +3174,194 @@ Sheet # · first impression · teaching position
 224 · blow · 3397<br>
 225 · caviar · 3401<br>
 226 · southeast · 3319<br>
+</details>
+
+<details>
+<summary>3501–3750 · 183 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · park · 3579<br>
+2 · campfire · 3700<br>
+3 · raise · 3545<br>
+4 · wire · 3533<br>
+5 · rectangle · 3532<br>
+6 · hike · 3517<br>
+7 · resurrection · 3566<br>
+8 · sunset · 3607<br>
+9 · balance · 3698<br>
+10 · cobbler · 3571<br>
+11 · toilet · 3715<br>
+12 · dairy · 3510<br>
+13 · shepherd · 3573<br>
+14 · ski · 3523<br>
+15 · linen · 3746<br>
+16 · ankle · 3538<br>
+17 · commentator · 3699<br>
+18 · hide · 3690<br>
+19 · pantry · 3514<br>
+20 · peel · 3527<br>
+21 · allergy · 3657<br>
+22 · ice cream · 3662<br>
+23 · popsicle · 3624<br>
+24 · roach · 3739<br>
+25 · tweezers · 3505<br>
+26 · prehistoric · 3537<br>
+27 · flashlight · 3747<br>
+28 · crafts · 3667<br>
+29 · piglets · 3615<br>
+30 · land · 3665<br>
+31 · slingshot · 3569<br>
+32 · danger · 3648<br>
+33 · athletics · 3694<br>
+34 · stripe · 3536<br>
+35 · goblin · 3638<br>
+36 · fin · 3502<br>
+37 · jaw · 3580<br>
+38 · chestnut · 3516<br>
+39 · deodorant · 3583<br>
+40 · loyal · 3646<br>
+41 · knife · 3605<br>
+42 · sponge · 3695<br>
+43 · stew · 3672<br>
+44 · puppet · 3547<br>
+45 · notepad · 3678<br>
+46 · scissors · 3673<br>
+47 · fan · 3720<br>
+48 · uppercase · 3666<br>
+49 · heat · 3656<br>
+50 · roller coaster · 3626<br>
+51 · basement · 3511<br>
+52 · meal · 3660<br>
+53 · leg · 3614<br>
+54 · detergent · 3529<br>
+55 · empanada · 3732<br>
+56 · heel · 3565<br>
+57 · costume · 3560<br>
+58 · climb · 3636<br>
+59 · brush · 3730<br>
+60 · bandage · 3577<br>
+61 · pray · 3633<br>
+62 · Olympics · 3522<br>
+63 · pumpkin · 3735<br>
+64 · juice · 3540<br>
+65 · rib · 3520<br>
+66 · cabin · 3683<br>
+67 · mask · 3727<br>
+68 · fence · 3562<br>
+69 · school · 3574<br>
+70 · coffin · 3621<br>
+71 · mallet · 3681<br>
+72 · thigh · 3559<br>
+73 · broken · 3627<br>
+74 · bundle · 3604<br>
+75 · hospital · 3628<br>
+76 · vulture · 3618<br>
+77 · friends · 3620<br>
+78 · mole · 3669<br>
+79 · measure · 3637<br>
+80 · uphill · 3677<br>
+81 · skeleton · 3549<br>
+82 · smooth · 3736<br>
+83 · vest · 3567<br>
+84 · gunpowder · 3639<br>
+85 · gum · 3561<br>
+86 · overflow · 3610<br>
+87 · ID · 3608<br>
+88 · deer · 3693<br>
+89 · hummingbird · 3515<br>
+90 · mail · 3702<br>
+91 · swim · 3555<br>
+92 · interrogate · 3685<br>
+93 · waterfall · 3581<br>
+94 · dig · 3704<br>
+95 · roses · 3501<br>
+96 · vine · 3722<br>
+97 · speedboat · 3640<br>
+98 · bath · 3710<br>
+99 · strong · 3519<br>
+100 · hat · 3585<br>
+101 · granddaughter · 3598<br>
+102 · carve · 3609<br>
+103 · widower · 3586<br>
+104 · light · 3701<br>
+105 · growth · 3541<br>
+106 · tram · 3742<br>
+107 · eyelid · 3593<br>
+108 · southwest · 3716<br>
+109 · sidewalk · 3612<br>
+110 · hungry · 3728<br>
+111 · photo · 3706<br>
+112 · bracelet · 3625<br>
+113 · fish · 3508<br>
+114 · nurse · 3535<br>
+115 · potion · 3512<br>
+116 · slice · 3671<br>
+117 · sale · 3550<br>
+118 · lever · 3589<br>
+119 · traffic light · 3544<br>
+120 · earring · 3687<br>
+121 · press · 3542<br>
+122 · realtor · 3551<br>
+123 · journey · 3582<br>
+124 · seats · 3622<br>
+125 · macaw · 3526<br>
+126 · tooth · 3634<br>
+127 · printer · 3674<br>
+128 · pancreas · 3521<br>
+129 · cinnamon · 3613<br>
+130 · bakery · 3738<br>
+131 · electrician · 3530<br>
+132 · cheeks · 3734<br>
+133 · ox · 3688<br>
+134 · dam · 3629<br>
+135 · screw · 3718<br>
+136 · tire · 3557<br>
+137 · breakfast · 3632<br>
+138 · goat · 3709<br>
+139 · bury · 3507<br>
+140 · heavy · 3686<br>
+141 · tip · 3729<br>
+142 · grades · 3696<br>
+143 · rhino · 3543<br>
+144 · comfort · 3651<br>
+145 · insecticide · 3611<br>
+146 · pole · 3663<br>
+147 · zoo · 3504<br>
+148 · file · 3600<br>
+149 · sweep · 3531<br>
+150 · water · 3591<br>
+151 · tusks · 3503<br>
+152 · hook · 3564<br>
+153 · off · 3594<br>
+154 · oatmeal · 3740<br>
+155 · demolish · 3568<br>
+156 · cycling · 3606<br>
+157 · therapy · 3587<br>
+158 · cart · 3539<br>
+159 · fish · 3653<br>
+160 · cast · 3680<br>
+161 · cove · 3719<br>
+162 · yacht · 3691<br>
+163 · take off · 3631<br>
+164 · paddle · 3575<br>
+165 · clay · 3623<br>
+166 · bush · 3553<br>
+167 · cold · 3676<br>
+168 · hit · 3578<br>
+169 · old · 3717<br>
+170 · grease · 3668<br>
+171 · cross · 3563<br>
+172 · noise · 3602<br>
+173 · containers · 3597<br>
+174 · blacksmith · 3658<br>
+175 · canyon · 3725<br>
+176 · beam · 3592<br>
+177 · thumb · 3596<br>
+178 · seaweed · 3588<br>
+179 · tie · 3570<br>
+180 · repent · 3645<br>
+181 · runny nose · 3684<br>
+182 · ink · 3556<br>
+183 · multiply · 3711<br>
 </details>
