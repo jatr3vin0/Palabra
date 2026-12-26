@@ -587,7 +587,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(light&&!extra?1.82:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(light&&!extra?2.32:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
