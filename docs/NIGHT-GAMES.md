@@ -17,7 +17,7 @@
 | pildoras | ✓ | ⚠ | ✓ | | pildoras: guide treatments and replenish the medicine rack |
 | carriles | ✓ | ⚠ | ✓ | | carriles: count successful gates and reward clean coin runs |
 | burbujas | ✓ | ⚠ | ✓ | | burbujas: earn cannon repairs from successful breaks and loads |
-| adivina | ⚠ | ⚠ | | | adivina: ten different levels, brake the dials in the lantern light |
+| adivina | ⚠ | ⚠ | | ✓ | adivina: brake moving wheels before testing the lock |
 | buscaminas | ✓ | ⚠ | | | buscaminas: ten different levels, follow the sonar to the last salvage chest |
 | calle | ✓ | ⚠ | | | calle: ten different levels, escort the frog convoy across two rivers |
 | deletrea | ✓ | ⚠ | | | deletrea: ten different levels, power the winch with each spelling |
@@ -1692,3 +1692,11 @@ Reviewed both Carriles sheets, no FAST. Landscape ten.cjs took over three minute
 ### burbujas
 
 Every fifth pick wrong, L1 won but 5 and 10 stopped at 12 correct. Clear the spent prompt and pulse the star when ready to fire. Six breaks plus six loads earn a repair, twice at most. Replayed 1/5/10 in WebKit, 12/16/20 correct, 2/3/4 mistakes, 2/2/1 hearts after 50/61/78 s. Both sheets reviewed, no FAST, 28 contracts passed.
+
+## Last round — five weakest
+
+My five based on the round-two play notes across 55. I weighted unclear controls, tempting blind play, tight sight lines and little room for recovery above scenery. I kept the games in road order for this pass.
+
+### adivina
+
+Considered longer holds, a slower giant and a two-stage handle. Chose the handle. Before, two faint arrows stayed the same when pulling would jam. Both after sheets show a blue pause brake or green keys. Braking catches visible letters with a latch sound, no free grade. Pull again to risk the lock. 28 contracts and three WebKit taps passed, no FAST.
