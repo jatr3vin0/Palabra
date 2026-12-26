@@ -41,7 +41,7 @@
 | tunel | ✓ | ⚠ | | | tunel: ten different levels, drill through ten cores and escape the spike ring |
 | selva | ✓ | ⚠ | | | selva: ten different levels, break the guardian shield with a drone convoy |
 | flipper | ✓ | ⚠ | | | flipper: ten different levels, light the bumper bank and break three dragon rubies |
-| comando | ✓ | | | | comando: own sounds, clean field |
+| comando | ✓ | ⚠ | | | comando: ten different levels, rescue a squad to breach the orbital fortress |
 | meteoros | ✓ | | | | meteoros: own sounds, clean field |
 | rayo | ✓ | | | | rayo: own sounds, clean field |
 | serpiente | ✓ | | | | serpiente: own sounds, clean field |
@@ -59,6 +59,7 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Comando L10, engine.ts:165 calls replay when the loading cover takes over 900 ms. Cold WebKit played tienda twice and on the next run casa twice (starts 1935 and 2812 ms, both before the answer). Consider delaying initial narration until the field is visible or checking whether playback already completed recently. Also verify the cold gate, field and lock cues in sound.ts:47–51,68–73.
 - Flipper L2. Under load, engine.ts:164–167,303–312 still showed the loading cover behind moneda at the opening capture. phone-check.cjs:359–362 saw no playback in 1.8 s. Check prompt dispatch against gate opening. sound.ts:47–51,68–73 also check cold growl and giantfall, neither had named starts on the L10 trace.
 - Selva L10, src/quest/data/pictos-atlas.json (single line). For ganó I picked the child on a podium, lost a heart and was shown the runner crossing the tape. Avoid this pairing. sound.ts:47–51,68–73, two cold WebKit wins lacked named jet, zapbig, boombig and stepgrass starts. Preload the kit and special effects before play.
 - Túnel, sound.ts:47–51,68–73. WebKit cold L10 reached the core blast and exit. No named boombig or warp starts. Include those in warmup. The stock inspector at L1 sideways also missed a clipped lower answer before my fix. Check the physical radius against the viewport bottom, not only the center.
@@ -1182,3 +1183,26 @@ The last three tunnels now feed the moving dragon directly. Tapped cinturón to 
 Both contract sets passed (140 cases). Ten WebKit rotation probes kept the prompt and three hearts through 35 simulated seconds each way after launch. I inspected rotated 1/5/10 and replaced the L5 serving dome with an actual seashell. Distinct pin sounds include glass, glockenspiel, bubbles, wood block, cowbell, zap and sleigh bells. Revisit the size of the landscape pins and the narrow margin for a learner on L10.
 
 Six field inspections, no-picture and stretch clear. Both ten sheets reviewed, no FAST. No careless wins. Normal speed WebKit 12/12 expected outcomes, taps 10/10. Reviewed 40 phone frames with corrected atlas preflight. First pass 9/10, L2 missed moneda while the loading cover was up. Three isolated retries passed. Separate L2 replay played moneda after 65 ms. L10 played 16/16 calls without overlap (40–1258 ms). Across the ten sound probes 304/304 started buffers had signal. Missing named starts flagged above.
+
+### Comando · round two
+
+Calle and el violín freed the same companion in the same camp I saw at L10. The ground ran under planted feet. A fixed firing position won 7/100 armored attempts. Once I had the last word, firing repeatedly at identical robots could win the siege. Considered an escort vehicle, alternating zip lines and a growing rescue squad that breaches the fortress. Picked the squad because each freed traveler can help open the final lock and the last word can free the last captive.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Grass camp, single high scout between two ground bots, no fortress laser|yes|67|3|
+|2|Desert trucks, winged scouts, fourth target and first laser|yes|64|3|
+|3|Snow patrol, white jets pass counter to tracked units|yes|69|3|
+|4|Mine, split heights and crate trucks on timber|yes|65|3|
+|5|Lagoon, biplanes on the pier and alternating laser windows at the warship|yes|74|3|
+|6|Jungle, heavy guards with a tank battery and rush patrol|yes|71|3|
+|7|Volcano, armored convoy under jet cover|yes|79|3|
+|8|Laboratory, blue jets in reversed stagger over steel|yes|75|3|
+|9|Alien ridge with a mothership battery and shorter sentry warning|yes|82|3|
+|10|Orbital station, staggered strike craft and a 21-hit alien fortress with a final cage rescue|yes|79|3|
+
+Changed routes, patrols, ground sounds, shot queue and rescue formations. Three clean rescues can restore a heart twice. The test player follows the visible formation and waits for input to open instead of sending a direction every frame during narration (599 switch starts dropped to 15). No assertions changed. First revision cut fixed-slot armored wins from 7/100 to zero. With one error every fifth choice the player won 30/30, with one heart left on L10. Recheck late armor strength in round three.
+
+At L10 I fired grenades and shots, then tapped quieres to reach 16/16. The tank hid two allies so the hero now dismounts and carries its armor. Reviewed fresh WebKit closeups in both orientations. All three companions are visible. Even with both towers and the core at zero, progress stayed at 15/16 until cueva or la abeja. The flag and squad replaced the machines. Cold replay had 17 completed playbacks for 16 prompts with the opening duplicate above.
+
+Final build passed 140/140 contracts and 12/12 normal-speed WebKit outcomes. Taps and phone each 10/10 with atlas preflight correction. Reviewed all 50 phone frames including streaks and both ten sheets. Six field checks, no-picture and stretch clear, no FAST, six careless losses. All 548 sampled effect starts had signal. Check the crowded landing after the second rescue again in round three.

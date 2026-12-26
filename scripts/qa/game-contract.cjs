@@ -351,13 +351,13 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           hold(Math.abs(dx) > 17 ? Math.sign(dx) : 0, jump ? -1 : 0);
         }
       } else if (id === "comando") {
-        if (!state.fin) {
+        if (!state.fin && !state.read) {
           const jump = state.boss
             ? state.warning < 0.36
             : (state.sentry > state.x && state.sentry - state.x < 89) ||
               (state.boltY > 850 && state.bolt > state.x && state.bolt - state.x < 117);
           if (!state.vy && jump) input("up");
-          if (!state.boss && state.focus !== (blind ? 0 : pick())) input("right");
+          if (!state.boss && state.rb.length && state.focus !== (blind ? 0 : (pick() + state.shift) % choices)) input("right");
           else if (!state.read && state.wait <= 0 && state.cool <= 0) input();
         }
       } else if (id === "piramide") {
