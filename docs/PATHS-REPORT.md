@@ -118,6 +118,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Whole and clear of the bar in the replay, but the 64 px pilgrim can blend into the houses. Short captions. I would replay to find the high route.
 - Open — Check the side-view pace without scripted controls and lift the hero out of the brown roofs on visual review.
 
+## 04 · El Monte Sinaí
+
+- Story — Frightened under the overhang, the pilgrim finds Evangelist and a way back to the path.
+- Signature — A dog rescue, a chain lift or storm lamps. Pick lamps. Paint three blue, see them catch falling rocks, carry their light through the storm.
+- Curve — Bounce off the dog, climb by lantern light, rest at the bed, escape the lion, cross the lake and ride the storm.
+- Big moment — Steer through thunder to the last five words. Each right answer sends a wave of light through the falling stone.
+- Surprise — Through a break in the storm the pilgrim sees Evangelist waiting.
+- Replay — Try the high wall and the chain instead of the lift. Look above the last crank for a shard.
+- Before — The jumps up the painted cliff are a good start. Repeated purple flights interrupt the climb and a separate ascent delays the plate. Three rock hits, two during speech. The 299.7 second run failed 29 timing checks.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
