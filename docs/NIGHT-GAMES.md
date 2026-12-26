@@ -12,7 +12,7 @@
 | ahorcado | ⚠ | ⚠ | | | ahorcado: ten different levels, spell the rescue and land the balloon on a moving deck |
 | laberinto | ✓ | ⚠ | | | laberinto: ten different levels, break the final seal |
 | empuja | ✓ | ✓ | | | empuja: ten different levels, power the freight lift |
-| escalada | ✓ | | | | escalada: own sounds, clean field |
+| escalada | ✓ | ⚠ | | | escalada: ten different levels, catch the summit current |
 | columnas | ✓ | | | | columnas: own sounds, clean field |
 | pildoras | ✓ | | | | pildoras: own sounds, clean field |
 | carriles | ✓ | | | | carriles: own sounds, clean field |
@@ -59,6 +59,12 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Escalada L4, src/lib/voice.ts:298, scripts/qa/phone-check.cjs:89,360. One WebKit run under load reported noclip 4 and passed because it excludes unavailable calls. The recap showed olla, cesta, libro and pantano. All four have narrator manifest entries and nonempty files on the preview. Log manifest state at first call and flag a run with zero eligible words separately. Cause not established.
+
+- Escalada L10, sound.ts:47–51,68–73. Reproduced the Laberinto cold-load defect at the summit. Three wins in the same WebKit page all requested harp, but the source trace at the finish recorded only cheer for the first, then harp and cheer for both replays. Include one-off finale samples in shared preload.
+
+- Escalada L10 portrait, src/quest/data/pictos-atlas.json:1, curriculum.json:1, vocab5000.json:1 and engine.ts:487–498. Heard carro, saw a hay cart (carro, s1305 tile 9) and a red car with a child (barato, s1307 tile 2). Tapped the car and lost a heart. The vocabulary itself accepts both senses. Keep these pictures apart in distractor selection across games or illustrate barato with a low price on an ordinary item. No word filtering in the game.
 
 - Empuja, scripts/qa/phone-check.cjs:360–361. One WebKit L2 run under load reported SOUND 1/4 adiós. Three separate repeats passed. Direct playback started in 37 ms and ended normally. Capture the requested clip, playing, pause and error timestamps when this recurs. The observer checks a time window without matching the audio source. Cause unknown.
 
@@ -399,3 +405,28 @@ A visual check caught a fourth connection over the up control at L4 and clipped 
 A second 500-trial batch on that layout caught an L1 blind win with eight lucky choices and no mistakes. Now rotate the pictures around the worker if one direction or one position in clockwise order would score a third time running. No change to word selection or scoring. Updated the contract driver's correct and wrong steering for that rotation. The blind driver still chooses the second socket. All 20 recovery runs and 912 clearance measurements repeated on this version.
 
 Final build passed 140 contracts plus three more armored suites and 500 blind trials. WebKit taps and phone 10/10 each with corrected atlas preflight. Inspected all 40 phone captures, both ten sheets and the lift. No FAST, stretch or src diagnostics. Six clean inspections and text fallback clean. Reckless L1 incurred wrong answers but stalled without losing every heart, L10 lost all three trials. No reckless wins. All twelve normal-speed WebKit outcomes at 1/5/10 matched expectations.
+
+### Escalada · Catch the summit current
+
+On WebKit 1/5/10 both ways I saw identical paired skies, a bat drawn below its hit point and a wing disappear on the right when I tapped oeste. More serious, after launching then doing nothing for 15 seconds, all 20 runs answered by themselves. Fourteen took an immediate wrong answer and six earned at least one accidental match. I considered a chase against rising fog, moving supply platforms or glider routes through changing air currents. Chose currents and an explicit summit landing so a beginner can listen without a timer while still steering between boosts.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+| 1 | Fixed meadow steps, peaks then orbit | yes | 65 | 3 |
+| 2 | Drifting wood over the lagoon, circling kite | yes | 63 | 3 |
+| 3 | Cloud staircase at dusk and owl crossings | yes | 69 | 3 |
+| 4 | Stone ruins, ledges linger then sweep past bats | yes | 68 | 3 |
+| 5 | Desert spring launch on step three and wing patrol | yes | 74 | 3 |
+| 6 | Steel above lava with a comet crossing | yes | 73 | 3 |
+| 7 | Jungle switchbacks through center, second owl | yes | 80 | 3 |
+| 8 | Alternating mobile beams from building site to station | yes | 79 | 3 |
+| 9 | Ice, double spring route, surging steps and comet | yes | 87 | 3 |
+| 10 | Palace ascent, spring and center weave to the luminous gate | yes | 86 | 3 |
+
+Apex now holds until a picture tap or explicit steering confirmation. Contract player steers by displayed lane and confirms after four seconds. Center camping remains a blind strategy. No idle progress or penalty in 20 repeated waits. Rotation 75 ms after tapping scored correctly on all ten. Folded wings, aligned sentries with contact, protected split ledges against spring overshoots. The final Spanish landing opens the summit celebration. Surface steps, enemy flap, guard, cloth, jet, checkpoints and harp. Kept sky and space announcements on the meadow ascent alone after the audio trace showed they also played inside the palace.
+
+Forced an incorrect summit pick on every level both ways. All 20 lost one heart then recovered and won with the full count. Final WebKit L10 voice trace recorded 16/16 clips finishing without overlap, 29–107 ms to start. The 13 steps under speech had mixer target 0.36. This measures playback and timing only. Cold first harp and ambiguous car illustration remain shared issues above.
+
+Extended the blind check after an initially green suite. Full armor and aiming only for the middle won 75/500. Counting offered lanes let a wrong answer reset the route. Now two earned landings in one lane require a lateral move even after falling. Same middle-only strategy won 0/500. Added both flank strategies to the permanent suite alongside center. All 90 portrait and three consecutive 90-case armored runs passed. No reckless wins, 2/3 L1 losses and 3/3 L10. Both ten sheets reviewed, no FAST, src diagnostics, stretch or inspector findings, including text fallback.
+
+WebKit 10/10 taps and 10/10 phone checks with the atlas preflight correction. One L4 run excluded all four words from its voice check. Three fresh L4 repeats passed with clips present for all 12 new calls. Reviewed 40 phone frames and the first moves, ten seconds, right, wrong, win and loss in both orientations at 1/5/10. All twelve real-time outcomes matched.
