@@ -13,7 +13,7 @@
 | 11 El Cuarto del Hombre del Rastrillo | ✓ | review | — | — | b510e975 | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
 | 12 El Camino del Muro de la Salvación | ✓ | review | — | — | 3c0b3f1f | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
 | 13 La Cruz | ✓ | review | — | — | c5031686 | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
-| 14 La Hondonada de los Tres Durmientes | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
+| 14 La Hondonada de los Tres Durmientes | ✓ | review | — | — | 7fbbb406 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
 | 15 La Colina Dificultad | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
 | 16 El Cenador de la Colina | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
 | 17 El Paso del Gigante Grim | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
@@ -298,11 +298,20 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The child follows on foot and reappears through the mist.
 - Replay — Light the swinging lamps, duck into the burrow and return for the high shard.
 - Before — Beautiful willows but the chain hits before the instruction explains the defense. 299 s, 30–31 timing failures.
+- After — Vamos brings the child to your side. One tap climbs the chain to a real ledge. Swinging lights pay for passing close. The child waits in the moon gate.
+- Checks — 232–233 s, 43% voice. Six matches won, 18 blind runs lost. WebKit, rotation, six wild runs, real touches and four shared checks passed. The old replay failed at task one. Recorded again, then 92 cases passed. Types unchanged.
+- 1–3 — The rope and the lit hand agree. Guessing failed. No heart taken by a swinging weight.
+- 4–6 — 25 words heard at least three times. 33 gate decisions, shortest gap 858 ms. Caminar slows the pilgrim beside the sleepers.
+- 7–9 — A trail of lanterns leads back to the child. The last five lights change the color of the hollow. High lights sit near the top sideways.
+- 10–12 — Clear of the bar and controls, short calls. I would replay to search the roots.
+- Open — The sleepers use one repeated figure. Check recognition after a night away.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Swinging chains hit during instructions | 14, 25, 34 | Contact now earns a coin once. Regenerated all three physical runs. | paired-replay and road-fair both ways, seed 7 |
+| Climb ended in midair | 14 | Extended the landing under the chain. | road-landing, replay |
 | Salta twice within five seconds | All, seen on 12 | Time by elapsed seconds and check the shortened recording even if the full instruction was heard before. | road-ear |
 | Roller hits during speech | 12 | The moving rock now gives a short lift and respects enemy slowdown. | road-ear, paired-replay |
 | Ten lost hearts, four during speech | 11 | Rakes hit a runner even during a call. The sweep now carries bonus coins, slows with armor and stops on a signal. | road-ear, road-landing, paired-replay |
