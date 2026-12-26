@@ -1,6 +1,6 @@
 id,word,child,fault,severity,fix,position,kind
 corazon,corazón,heart,“I know it in my heart” loses “está” and changes what is known.,1,Sé que está en mi corazón. / I know it’s in my heart.,73,Sentence
-la_fuente,la fuente,fountain,A stone fountain with a jet is labeled “the spring.”,1,Use “the fountain” and combine this sense with fuente. Keep natural spring for manantial.,171,Word or meaning
+la_fuente,la fuente,fountain,A stone fountain with a jet is labeled “the spring.”,1,Use “the fountain” and combine this sense with fuente. Keep natural spring for manantial (#3950).,171,Word or meaning
 apunta,apunta,point,The boy points with his finger. “Aim!” and “Aim at the star” teach a different action.,1,Keep the art and use “Point!” and “Point at the star.”,196,Word or meaning
 nariz,nariz,nose,“Long nose” teaches long for grande.,1,She has a big nose.,317,Sentence
 caliente,caliente,hot,“Too hot” adds excess to muy caliente.,1,The water was very hot yesterday.,391,Sentence
@@ -75,6 +75,10 @@ tumbar,tumbar,demolish,"The wrecking ball demonstrates tumbar, “to knock down.
 polvora,pólvora,gunpowder,Bare “powder” suggests any powder. The fuse and barrel show gunpowder.,1,Use “gunpowder.”,3639,Word or meaning
 manteca,manteca,grease,The example translates manteca as butter. The card teaches lard in Mexican Spanish.,1,La masa lleva manteca. / The dough contains lard.,3668,Sentence
 tornillo,tornillo,screw,Derecha and “left” give opposite instructions.,1,"Para aflojar un tornillo común, gíralo a la izquierda. / To loosen a standard screw, turn it to the left.",3718,Sentence
+carcajada,carcajada,laugh,“Laughing” suggests a verb. Carcajada names a burst of laughter.,1,Use “a loud laugh.”,3840,Word or meaning
+quemadura,quemadura,burn,The picture shows a cooking burn. English adds sun exposure absent from the Spanish.,1,My burn hurts.,3898,Sentence
+silaba,sílaba,syllable,"Three train cars group mariposa as MA, RI, POSA. The word has four syllables.",1,"Use four equal cars labeled MA, RI, PO and SA.",3966,Picture
+cuchilla,cuchilla,razor,The arrow points to the dark handle of a razor. The blade is silver.,1,Move the arrowhead onto the long silver edge.,3991,Picture
 hola,hola,hello,Hola and saluda both show the same boy waving hello.,2,Keep them out of the same picture choices. Teach saluda with the command in context.,12,Look-alike
 barro,barro,mud,Barro and pisa both show a brown boot in mud.,2,Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa.,22,Look-alike
 elige,elige,choose,Two stacked scenes shrink the check mark and the pointing hand to dots on a phone.,2,Crop to the top choice and enlarge it.,70,Picture
@@ -610,7 +614,7 @@ morada,morada,purple,"morada shares the picture for morado, púrpura. Both readi
 veloz,veloz,cheetah,"veloz shares the picture for rápido, rapidez. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,3494,Look-alike
 almacenamiento,almacenamiento,pantry,almacenamiento shares the picture for almacenar. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,3514,Look-alike
 calzada,calzada,cart,A horse and cart occupy most of the small patch of roadway.,2,Reuse the road from carril and highlight its entire paved width.,3539,Picture
-coctel,cóctel,juice,The juice drink and shrimp cocktail are different uses of cóctel.,2,Preparé un cóctel de frutas. / I made a fruit cocktail. Use a fruit drink example such as El cóctel de naranja lleva hielo. / The orange mocktail has ice.,3540,Sentence
+coctel,cóctel,juice,The juice drink and shrimp cocktail are different uses of cóctel.,2,El cóctel sin alcohol lleva hielo. / The nonalcoholic cocktail has ice.,3540,Sentence
 esqueleto,esqueleto,skeleton,Comparing someone’s thin body to a skeleton gives children a taunt to repeat.,2,Vimos un esqueleto en el museo. / We saw a skeleton at the museum.,3549,Sentence
 rebaja,rebaja,sale,rebaja shares the picture for oferta. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,3550,Look-alike
 inmobiliaria,inmobiliaria,realtor,The person handing over keys suggests a real estate agent. “Real estate” alone leaves the noun unclear.,2,"Teach agencia inmobiliaria / real estate agency, or the adjective in a phrase.",3551,Word or meaning
@@ -643,6 +647,30 @@ rutina,rutina,Text only,Se hicieron a means they got used to the routine. “Bec
 hambriento,hambriento,hungry,hambriento shares the picture for hambre. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,3728,Look-alike
 caricia,caricia,cheeks,"caricia shares the picture for cariño, afecto. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,3734,Look-alike
 agresion,agresión,Text only,“The foreign aggression” introduces a specific attack absent from the Spanish.,2,We must defend our country against foreign aggression.,3750,Sentence
+desechar,desechar,discard,desechar shares the picture for descartar. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,3753,Look-alike
+conquistador,conquistador,conqueror,"conquistador shares the picture for conquista, conquistar. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,3758,Look-alike
+rebajar,rebajar,sale,"rebajar shares the picture for oferta, rebaja. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,3765,Look-alike
+rebajar,rebajar,sale,A shop discount illustrates lowering prices. The sentence uses the figurative rebajarse.,2,Van a rebajar el precio de los zapatos. / They’re going to lower the price of the shoes.,3765,Sentence
+desempleado,desempleado,fired,desempleado shares the picture for desempleo. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,3785,Look-alike
+dibujante,dibujante,draw,dibujante shares the picture for ilustrar. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,3792,Look-alike
+voltear,voltear,flip,Mis ojos and mi cabeza sound translated. The English uses a different sense from turning something over.,2,Voy a voltear el hot cake. / I’m going to flip the pancake.,3799,Sentence
+esquivar,esquivar,throw,esquivar shares the picture for esquiva. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,3802,Look-alike
+esquivar,esquivar,throw,"The ball trails and arrow lead away from the boy, which reads as throwing it.",2,Reverse the ball’s direction and show it going past his ducked head.,3802,Picture
+bache,bache,pavement,The tire covers the hole and the arrow lands on intact pavement.,2,Move the tire aside and point to the exposed hole.,3826,Picture
+estricto,estricto,Text only,“Both of my parents are not strict” leaves room for one to be strict.,2,My parents aren’t strict with me.,3828,Sentence
+casamiento,casamiento,wedding,casamiento shares the picture for boda. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,3833,Look-alike
+cambiar,cambiar,swap,cambiar shares the picture for cambio. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,3856,Look-alike
+la_cumbre,la cumbre,snow,"The arrow floats off the mountain beside a slope, away from the summit.",2,Move the tip to the base of the flag on the peak.,3858,Picture
+mayordomo,mayordomo,waiter,Mayordomo and mesero both look like waiters in black ties carrying trays.,2,Keep mesero. For mayordomo place the existing figure at the doorway from anfitrión with house keys.,3879,Look-alike
+albanil,albañil,worker,A worker in a hard hat gives no clue to the brickwork.,2,Use the bricklayer from construir and keep the two apart as choices.,3887,Picture
+acordarse,acordarse,remember,acordarse shares the picture for recordar. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,3900,Look-alike
+oleo,óleo,palette,“Oil” by itself suggests a liquid. The artwork shows tubes of paint.,2,Teach “oil paint.”,3912,Word or meaning
+desfilar,desfilar,march,desfilar shares the picture for desfile. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,3925,Look-alike
+faja,faja,sash,The red fabric tied around the waist is a sash. “Girdle” suggests a different garment.,2,Use “sash” for this picture.,3947,Word or meaning
+ustedes,ustedes,pick,A single finger singles out one child. The target is plural “you.”,2,Replace the pointing finger with a bracket spanning all three listeners.,3956,Picture
+cacahuate,cacahuate,peanut,“The elephant likes the peanut” suggests a specific peanut instead of a general preference.,2,Al elefante le gustan los cacahuates. / The elephant likes peanuts.,3968,Sentence
+pildora,píldora,pill,"píldora shares the picture for cápsula, pastilla. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,3979,Look-alike
+envidiar,envidiar,jealous,envidiar shares the picture for envidia. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,3982,Look-alike
 latin,latín,Rome,The language is lowercase in English.,3,Capitalize Latin.,2216,Word or meaning
 islam,islam,Islam,The name of a religion is lowercase in English.,3,Use Islam.,2253,Word or meaning
 vaticano,vaticano,Vatican,The place shown is a proper name in both languages.,3,Use Vaticano and Vatican.,2289,Word or meaning

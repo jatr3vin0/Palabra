@@ -1,22 +1,22 @@
 # Palabra word review
 
-**3,750 of 5,000 checked** · 3,186 pictures · 564 text-only cards · 2,278 available examples, including 267 pending corrections.
+**4,000 of 5,000 checked** · 3,343 pictures · 657 text-only cards · 2,388 available examples, including 276 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 648 faults on 630 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 676 faults on 656 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 76 | 568 | 4 |
+| 80 | 592 | 4 |
 
 
-Word or meaning 39 · Sentence 124 · Picture 56 · Look-alike 429 · Artwork 0
+Word or meaning 42 · Sentence 129 · Picture 63 · Look-alike 442 · Artwork 0
 
 ## Highest priority
 
 | Position | Word | Level | Problem | Fix |
 |---:|---|---:|---|---|
 | 73 | corazón | 1 | “I know it in my heart” loses “está” and changes what is known. | Sé que está en mi corazón. / I know it’s in my heart. |
-| 171 | la fuente | 1 | A stone fountain with a jet is labeled “the spring.” | Use “the fountain” and combine this sense with fuente. Keep natural spring for manantial. |
+| 171 | la fuente | 1 | A stone fountain with a jet is labeled “the spring.” | Use “the fountain” and combine this sense with fuente. Keep natural spring for manantial (#3950). |
 | 196 | apunta | 1 | The boy points with his finger. “Aim!” and “Aim at the star” teach a different action. | Keep the art and use “Point!” and “Point at the star.” |
 | 317 | nariz | 1 | “Long nose” teaches long for grande. | She has a big nose. |
 | 391 | caliente | 1 | “Too hot” adds excess to muy caliente. | The water was very hot yesterday. |
@@ -3364,4 +3364,168 @@ Sheet # · first impression · teaching position
 181 · runny nose · 3684<br>
 182 · ink · 3556<br>
 183 · multiply · 3711<br>
+</details>
+
+<details>
+<summary>3751–4000 · 157 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · greenhouse · 3965<br>
+2 · mailbox · 3971<br>
+3 · willow · 3823<br>
+4 · dive · 3877<br>
+5 · bricklayer · 3860<br>
+6 · marbles · 3842<br>
+7 · snout · 3837<br>
+8 · driver · 3985<br>
+9 · soaked · 3843<br>
+10 · puddle · 3776<br>
+11 · heater · 3936<br>
+12 · match · 3763<br>
+13 · avocado · 3820<br>
+14 · melt · 3755<br>
+15 · conqueror · 3758<br>
+16 · drummer · 3841<br>
+17 · pitcher · 3952<br>
+18 · germs · 3937<br>
+19 · shirts · 3994<br>
+20 · sausages · 3881<br>
+21 · almond · 3874<br>
+22 · corn · 3875<br>
+23 · sled · 3788<br>
+24 · flea · 3928<br>
+25 · injection · 3922<br>
+26 · spring · 3950<br>
+27 · cricket · 3992<br>
+28 · forest · 3806<br>
+29 · chalk · 3822<br>
+30 · dizzy · 3963<br>
+31 · sparkler · 3995<br>
+32 · fan · 3795<br>
+33 · swap · 3856<br>
+34 · gate · 3910<br>
+35 · hairy · 3967<br>
+36 · seagull · 3796<br>
+37 · crab · 3819<br>
+38 · rope · 3812<br>
+39 · vinegar · 3813<br>
+40 · pilgrimage · 3863<br>
+41 · lookout · 3830<br>
+42 · fishbowl · 3766<br>
+43 · deliver · 3861<br>
+44 · quarantine · 3943<br>
+45 · fishing boat · 3990<br>
+46 · remember · 3900<br>
+47 · chalkboard · 3768<br>
+48 · shrimp · 3789<br>
+49 · lock · 3882<br>
+50 · landslide · 3923<br>
+51 · reindeer · 3975<br>
+52 · mace · 3927<br>
+53 · puppet · 3896<br>
+54 · ticket · 3760<br>
+55 · ship · 3941<br>
+56 · sunlight · 3859<br>
+57 · smoothie · 3767<br>
+58 · network · 3873<br>
+59 · horn · 3899<br>
+60 · sash · 3947<br>
+61 · syllable · 3966<br>
+62 · draw · 3792<br>
+63 · recycle · 3852<br>
+64 · salon · 3999<br>
+65 · microwave · 3984<br>
+66 · tree · 3808<br>
+67 · razor · 3991<br>
+68 · tailor · 3951<br>
+69 · paint · 3771<br>
+70 · cards · 3831<br>
+71 · bowling · 3886<br>
+72 · bounce · 3851<br>
+73 · palette · 3912<br>
+74 · pick · 3956<br>
+75 · laugh · 3840<br>
+76 · stretch · 3786<br>
+77 · doctor · 3757<br>
+78 · sew · 3838<br>
+79 · archaeologist · 3935<br>
+80 · anchor · 3949<br>
+81 · fatten · 3892<br>
+82 · cassava · 3942<br>
+83 · straw · 3814<br>
+84 · sale · 3765<br>
+85 · waiter · 3969<br>
+86 · teddy bear · 3779<br>
+87 · trout · 3825<br>
+88 · bleed · 3914<br>
+89 · yolk · 3931<br>
+90 · flip · 3799<br>
+91 · crane · 3790<br>
+92 · snow · 3858<br>
+93 · mint · 3784<br>
+94 · melt · 3834<br>
+95 · burn · 3898<br>
+96 · silhouette · 3883<br>
+97 · discard · 3753<br>
+98 · scrap · 3953<br>
+99 · mare · 3855<br>
+100 · waiter · 3879<br>
+101 · waterfall · 3787<br>
+102 · magnet · 3781<br>
+103 · closet · 3778<br>
+104 · launch · 3997<br>
+105 · olives · 3960<br>
+106 · wedding · 3833<br>
+107 · shell · 3944<br>
+108 · mailman · 3815<br>
+109 · belly · 3801<br>
+110 · shawl · 3897<br>
+111 · UFO · 3770<br>
+112 · 200 · 3783<br>
+113 · lizard · 3946<br>
+114 · rifle · 3751<br>
+115 · lice · 3829<br>
+116 · nails · 3977<br>
+117 · pavement · 3826<br>
+118 · mummy · 3911<br>
+119 · plateau · 3987<br>
+120 · collapse · 3756<br>
+121 · altar · 3959<br>
+122 · pill · 3979<br>
+123 · march · 3925<br>
+124 · pond · 3791<br>
+125 · square · 3880<br>
+126 · orange tree · 3890<br>
+127 · peanut · 3968<br>
+128 · seal · 3929<br>
+129 · seafood · 3844<br>
+130 · pet · 3793<br>
+131 · octopus · 3894<br>
+132 · clinic · 3958<br>
+133 · pharaoh · 3888<br>
+134 · jealous · 3982<br>
+135 · swan · 3810<br>
+136 · stretch · 3759<br>
+137 · pan · 3920<br>
+138 · fired · 3785<br>
+139 · soil · 3986<br>
+140 · throat · 3996<br>
+141 · stall · 3916<br>
+142 · award · 3998<br>
+143 · rain · 3836<br>
+144 · alien · 3849<br>
+145 · worker · 3887<br>
+146 · tilt · 3773<br>
+147 · top · 3884<br>
+148 · trip · 3754<br>
+149 · wig · 3933<br>
+150 · goose · 3974<br>
+151 · beg · 3817<br>
+152 · saw · 3845<br>
+153 · newspaper · 3872<br>
+154 · taste · 3983<br>
+155 · throw · 3802<br>
+156 · tomb · 3962<br>
+157 · garage · 3848<br>
 </details>
