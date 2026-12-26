@@ -27,7 +27,7 @@
 | bombas | ✓ | | | | bombas: own sounds, clean field |
 | defensor | ✓ | | | | defensor: own sounds, clean field |
 | justa | ✓ | | | | justa: own sounds, clean field |
-| ladrillos | | | | | |
+| ladrillos | ✓ | | | | ladrillos: own sounds, clean field |
 | zona | | | | | |
 | aventura | | | | | |
 | barriles | | | | | |
@@ -99,3 +99,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **bombas** Painted crates, larger pictures above the action, visible exit lock and blast warning. Material steps, kicks, enemy cues and rate-limited explosions. WebKit touched pictures and planted bombs at 1 and 10. 28 contract cases, six clean inspections.
 - **defensor** Revived an actual lost traveler when paying a heart. Larger fixed picture rail with matching port numbers, no idle redocking. WebKit missed cara, waited at the same port, rescued compañero with two hearts. L5 long pack lost to ramming during the approach. Extended visible protection through the four-second listening window, then three consecutive contract passes. Stereo flybys, bolts, pickup and enemy impacts. 28 contract cases, six clean inspections.
 - **justa** Larger nests, four-second look, flame painted at the actual strike including wrapped edges. WebKit L5 tela launched, won a duel and collected one egg. Cold WebKit sound log empty on that play. Chromium logs distinguish egg coins from answers, wings, landings, crumbling ledges and strikes. 28 contract cases, six clean inspections.
+- **ladrillos** WebKit camisa tap missed the moving door and shutters hid pictures. Predictive picture taps now steer the return, locks leave art visible, aim dots return after a lost ball. WebKit años and dos scored at 8. Tap checks 1/7/8/10 recorded 11 correct, zero wrong. Split paddle, wall, brick, lock, prize and giant cues. FAST clusters gone. 28 contract cases, six clean inspections.
