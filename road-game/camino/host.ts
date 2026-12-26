@@ -37,7 +37,7 @@ export interface RoadConfig {
   /** The app's painter: the land, the ground and every thing as paintings (art.ts, Painter). Without it the road draws itself. */
   art?: Painter;
   words?: Array<{ es: string; en: string; emoji: string }>;
-  host: PracticeHost & { speak(es: string, how?: Say, done?: () => void): void; sfx(name: SfxName): void;
+  host: PracticeHost & { speak(es: string, how?: Say, done?: () => void): void; sfx(name: SfxName): void; /** everything that is seen and should be heard: the page plays its own recordings (steps, tools, what broke) instead of the few general sounds */ heard?(kind: string, info?: { grip?: string; data?: unknown; side?: boolean }): void;
     /** Is there a recording of this exact line? Full-frame paths only write what can be heard. */
     voiced?(es: string): boolean;
     /** the page shows the instructions itself, piece by piece with pictures: the chapter cards leave their sentence to it */ strip?: boolean };
@@ -174,7 +174,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   }else
   if(course.id===2&&extra&&kind==='callout'&&['¡Fuego!','¡Huevo!','Lanza'].includes(data))say(data)
   if(!view&&kind==='speak'&&(!fieldMode(course.id)||extra||data!==game.task()[1]))say(extra?data:game.task()[0]);
-  if(signals[kind])host.sfx(signals[kind]);
+  if(host.heard)host.heard(kind,{grip:lastCue.grip,data});else if(signals[kind])host.sfx(signals[kind]);
   if(kind==='win'||kind==='lose'){
    const win=kind==='win';pause();
    onDone({win,stars:win?stars():0,coins:win?s.settled:0,shards:s.shards,deaths:s.deaths,seconds,wordsHeard:[...heard]})
@@ -195,6 +195,15 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  /** Where the one he speaks to stands, on a road seen from behind. */
  const toward=()=>{const b=!side&&!extra?game.goal():null,x=b?b.x-(b.art==='woman'||b.art==='wave'?.78:0)-s.x:0;return Math.abs(x)>.12?Math.sign(x):0} // .78: these two are drawn beside the spot (graphics/world.js)
  /** The Action button. He does what its picture shows, whether or not something is near. */
+ /** Steps while he runs, the landing after a jump, and the sound of what his hands do. */
+ let stepped=0,wasUp=0,pressedAt=0,handsAt=0
+ function footsteps(dt:number){
+  if(!host.heard)return
+  const h=controls().s as any,up=(h.y??0)>.12||h.ground===false
+  handsAt-=dt;if(gesture.pressed!==pressedAt){pressedAt=gesture.pressed;if(handsAt<=0){handsAt=.22;host.heard('act',{grip:gesture.grip})}}
+  if(up)wasUp+=dt;else{if(wasUp>.16)host.heard('land',{side:heroSpot.dir!==0});wasUp=0}
+  if(!up&&heroSpot.run&&!h.delay&&!s.done&&!show?.busy()&&!gateway){if((stepped+=dt)>.29){stepped=0;host.heard('step',{side:heroSpot.dir!==0})}}else stepped=.2
+ }
  function act(){gesturing(lastCue.grip,toward());controls().down()}
  const input={
   setLeft(v:boolean){if(running&&!study.open)left=v},setRight(v:boolean){if(running&&!study.open)right=v},
@@ -381,6 +390,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    rest.on=false;seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s as any).halo>0&&(touched||seconds>12))(s as any).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
    if(script){play();if(!script)break}else controls().step(1/120,move,held)
    gestureStep(1/120,held)
+   if(view)footsteps(1/120)
    if(!s.done&&!(!extra&&stops.has(s.n))&&cut())break
    if(!extra&&(stops.has(s.n)&&!s.done||study.blocking())){frame=requestAnimationFrame(tick);return}
   }

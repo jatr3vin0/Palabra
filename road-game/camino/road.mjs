@@ -861,8 +861,8 @@ function robe(c                         ,s    ,back=false){
  if(dress.paint){
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
   const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!rest.on&&!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
-  const low=!!s.duck||back&&s.slide>0,said=s.done||s.delay>.75||low?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
-  if(gesture.grip&&!free)gesture.shown++ // seen all the same: the game's own drawing shows it
+  const own=!!gesture.grip&&!['✋','⏬'].includes(gesture.grip),low=back&&s.slide>0||!!s.duck&&!own/* with the button he crouches here: seen; opening, lighting and healing keep their own picture */,said=s.done||s.delay>.75||low?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
+  if(gesture.grip&&(!free||low))gesture.shown++ // seen all the same: the game's own drawing shows it
   if(said&&free){c.save();if(back)c.scale(gesture.side,1);const ok=drawn(c,said,s.clock);c.restore();if(ok){gesture.shown++;return true}}
   heroSpot.dir=0;heroSpot.run=ground&&run&&pose===undefined&&!low
   if(view==='side'&&turning(c,s.clock)&&free&&paint(c,{view:'front',f:0},s.clock))return true
@@ -2453,7 +2453,7 @@ words:[
  ['español','Busca la carta en español. Sube a la balsa al oír la señal y dásela al cartero.','La otra carta está en inglés. Busca la bandera española.',[[5,0,'@hola','take'],[10,0,'@hello','wrong'],[15,2.2,'raft','board',40],[43,2.2,'neighbor','serve']]],
  ['años','Celebra tres años de viaje. Enciende las tres velas y lleva el pastel al muelle.','Cuenta las velas, una por cada año.',[[52,4,'candle','light'],[59,4,'candle','light'],[66,4,'candle','light'],[70,2.3,'cake','take'],[40,2.2,'dock','serve']]],
  ['dos','Reúne dos patos en la orilla y salta sobre su nido.','El pez se queda en el agua.',[[74,0,'duck','take'],[79,0,'fish','wrong'],[84,0,'duck','use'],[93,4,'nest','land']]],
- ['miércoles','Abre la ducha del miércoles y recoge la toalla de arriba.','El martes viene antes del miércoles.',[[100,0,'@martes','wrong'],[108,0,'@miércoles','date',2],[117,2,'linen','take']]],
+ ['miércoles','Abre la regadera del miércoles y recoge la toalla de arriba.','El martes viene antes del miércoles.',[[100,0,'@martes','wrong'],[108,0,'@miércoles','date',2],[117,2,'linen','take']]],
  ['cinco','Golpea el cinco y recoge la moneda de la quinta baldosa.','Cuenta los dedos de una mano.',[[122,0,'#5','bump'],[116,0,'#4','falseBlock'],[130,2,'coin','land']]]]},
 {name:'El nivel del agua',width:132,spawn:[2,0],shelves:[[4,17,2],[38,57,4],[63,78,3],[81,103,4],[106,129,2]],props:[[38,0,'ladder',4],[73,0,'chest'],[103,0,'ladder',4]],
 words:[
@@ -16765,7 +16765,7 @@ function director(canvas                  ,view                        ,say     
                                                                                                                                   
                 
                                                            
-                                                                                                         
+                                                                                                                                                                                                                                                                                                                                                  
                                                                                                   
                                  
                                                                                                                                                 
@@ -16902,7 +16902,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   }else
   if(course.id===2&&extra&&kind==='callout'&&['¡Fuego!','¡Huevo!','Lanza'].includes(data))say(data)
   if(!view&&kind==='speak'&&(!fieldMode(course.id)||extra||data!==game.task()[1]))say(extra?data:game.task()[0]);
-  if(signals[kind])host.sfx(signals[kind]);
+  if(host.heard)host.heard(kind,{grip:lastCue.grip,data});else if(signals[kind])host.sfx(signals[kind]);
   if(kind==='win'||kind==='lose'){
    const win=kind==='win';pause();
    onDone({win,stars:win?stars():0,coins:win?s.settled:0,shards:s.shards,deaths:s.deaths,seconds,wordsHeard:[...heard]})
@@ -16923,6 +16923,15 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  /** Where the one he speaks to stands, on a road seen from behind. */
  const toward=()=>{const b=!side&&!extra?game.goal():null,x=b?b.x-(b.art==='woman'||b.art==='wave'?.78:0)-s.x:0;return Math.abs(x)>.12?Math.sign(x):0} // .78: these two are drawn beside the spot (graphics/world.js)
  /** The Action button. He does what its picture shows, whether or not something is near. */
+ /** Steps while he runs, the landing after a jump, and the sound of what his hands do. */
+ let stepped=0,wasUp=0,pressedAt=0,handsAt=0
+ function footsteps(dt       ){
+  if(!host.heard)return
+  const h=controls().s       ,up=(h.y??0)>.12||h.ground===false
+  handsAt-=dt;if(gesture.pressed!==pressedAt){pressedAt=gesture.pressed;if(handsAt<=0){handsAt=.22;host.heard('act',{grip:gesture.grip})}}
+  if(up)wasUp+=dt;else{if(wasUp>.16)host.heard('land',{side:heroSpot.dir!==0});wasUp=0}
+  if(!up&&heroSpot.run&&!h.delay&&!s.done&&!show?.busy()&&!gateway){if((stepped+=dt)>.29){stepped=0;host.heard('step',{side:heroSpot.dir!==0})}}else stepped=.2
+ }
  function act(){gesturing(lastCue.grip,toward());controls().down()}
  const input={
   setLeft(v        ){if(running&&!study.open)left=v},setRight(v        ){if(running&&!study.open)right=v},
@@ -17109,6 +17118,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    rest.on=false;seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s       ).halo>0&&(touched||seconds>12))(s       ).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
    if(script){play();if(!script)break}else controls().step(1/120,move,held)
    gestureStep(1/120,held)
+   if(view)footsteps(1/120)
    if(!s.done&&!(!extra&&stops.has(s.n))&&cut())break
    if(!extra&&(stops.has(s.n)&&!s.done||study.blocking())){frame=requestAnimationFrame(tick);return}
   }
