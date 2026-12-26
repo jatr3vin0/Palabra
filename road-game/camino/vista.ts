@@ -475,6 +475,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  for(const e of s.echoes){const age=t-e.time,d=e.room*28+e.y-z;if(age<3&&d> -1.6)place(e.x,0,d,1,()=>response(c,e,age))}
  if(t<s.sampleUntil)place(0,.65,3,1.25,()=>draw(s.sample,t))
  else for(const b of task()[3]){
+  if(s.picking||s.paired&&b.move==='miss')continue
   const d=s.n*length+b.z-z;
   if((!current||b.z<current.z)&&(!['house','castle','gate','city','linen','wave','woman','neighbor','tree','bridge','redDye','blueDye'].includes(b.art)||d< -1.8))continue
   const active=b.z===current?.z&&b===current;

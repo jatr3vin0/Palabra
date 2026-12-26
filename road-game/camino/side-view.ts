@@ -15,14 +15,14 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  const box=quiet(pen.box),line=quiet(pen.line),oval=quiet(pen.oval),draw=quiet(pen.draw),at=quiet(pen.at),text=quiet(pen.text),star=quiet(pen.star),poly=quiet(pen.poly),sunlight=quiet(skyLight)
  const paper=(f:string|CanvasGradient)=>{if(!still){c.fillStyle=f;c.fillRect(0,0,W,H)}}
  let [goalX,goalY,,move]=goal()
- if(s.level===2&&!s.phase&&!s.trace){
+ if(!s.paired&&s.level===2&&!s.phase&&!s.trace){
   const other=task()[3].find(p=>p[3]==='wrong')!;
   goalX=(goalX+other[0])/2;goalY=(goalY+other[1])/2
  }
  const a=zone(),t=s.clock,closest=H>W?W/11.2:H/8,baseSize=s.palace?Math.max(closest*.96,Math.min(H/15,W/16)):s.court?Math.max(closest*.95,Math.min(H/20,W/16)):s.climb?Math.max(closest*.96,Math.min(H/12,W/15)):flat(H,W)
  // As close as possible: the frame is only as wide as the player and the things that matter now (both choices, or the target).
  function flat(H:number,W:number){
-  const seen=s.level===2&&!s.phase&&!s.trace?task()[3].filter(p=>p[3]==='wrong'||p===task()[3].find(q=>q[3]!=='wrong')).map(p=>p[0]):[goalX+s.pushed]
+  const seen=!s.paired&&s.level===2&&!s.phase&&!s.trace?task()[3].filter(p=>p[3]==='wrong'||p===task()[3].find(q=>q[3]!=='wrong')).map(p=>p[0]):[goalX+s.pushed]
   const span=Math.max(s.x,...seen)-Math.min(s.x,...seen)
   // Never farther away than this, or the hero turns into an ant (owner, 24 Dec). A target outside the frame has its arrow at the edge.
   return H>W?W/clamp(span+4,9.5,seen.length>1?12.2:11.2):Math.min(H/7.6,Math.max(H/8.4,W/clamp(span+4,12,20)))
@@ -735,11 +735,11 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
 
  for(const e of s.echoes)if(e.room===s.room&&t-e.time<4&&Math.abs(e.x-s.x)<v)at(X(e.x),Y(e.y),size*.014,()=>response(c,e,t-e.time));
  // Use the live goal (moving catches, changed lever, refill, alternate ladder).
- const alternatives=task()[3].filter(([,,,m])=>((m==='other'||m==='wrong')&&!s.phase)||m==='falseBlock'&&op==='bump'&&art!=='brick')
+ const alternatives=task()[3].filter(([,,,m])=>((m==='other'||!s.paired&&m==='wrong')&&!s.phase)||m==='falseBlock'&&op==='bump'&&art!=='brick')
  ;(s as any).origin={u:X(s.x)/W,v:Y(s.y+.9)/H}
  if(s.engaged)(s as any).marker={x:X(gx),y:Y(ty)}
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
- else for(const [x,y,k,m] of [...alternatives,goal()]){
+ else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
   if(s.garden&&s.loop&&m==='loop'||riding&&m==='railRun')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;
   oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
@@ -775,16 +775,16 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.charge)box(X(s.x-1),Y(up+2.35),size*2*Math.min(1,s.charge/(arg??.38)),6,yellow);
  world('flush',c,true)
  const dx=op==='toss'?arg!:gx;
- if((s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),seen(Y(up+(s.carry?3:2.45))),27,cream);
+ if(!s.picking&&(s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),seen(Y(up+(s.carry?3:2.45))),27,cream);
  const px=X(gx),py=Y(aim)
- if((s.trace||!alternatives.length)&&!s.belt&&(px<8||px>W-8||py<size||py>H-5)){
+ if(!s.picking&&(s.trace||!alternatives.length)&&!s.belt&&(px<8||px>W-8||py<size||py>H-5)){
   const dir=Math.atan2(py-H*.5,px-W*.5)
   const edgeX=clamp(px,24,W-24),edgeY=clamp(py,H*.18,H*.82)
   oval(edgeX,edgeY,20,20,'#102636ed')
   c.save();c.translate(edgeX,edgeY);c.rotate(dir)
   poly('#ffe199',12,0,-7,-9,-3,0,-7,9);c.restore()
  }
- if(s.trace){
+ if(!s.picking&&s.trace){
   c.save();c.setLineDash([8,7]);line('#ffe35d',4,X(s.x),Y(s.y+.6),clamp(X(dx),19,W-19),clamp(Y(ty+.5),H*.22,H*.78));c.restore();
   star(clamp(X(dx),19,W-19),clamp(Y(ty+.5),H*.22,H*.78),12,yellow)
  }

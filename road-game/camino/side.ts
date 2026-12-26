@@ -8,7 +8,7 @@ export type Zone={name:string,width:number,spawn:number[],shelves:number[][],pit
 export type SidePath={id:number,name:string,start:string,world:string,sections:Zone[]};
 export function platform(course:SidePath,seed:number,send:(event:string,data?:any)=>void,armor:ArmorInput={}){
  const peak=course.id===14,climb=course.id===3||course.id===31||course.id===32||course.id===36||peak||course.id===15;
- const s={sample:"",sampleUntil:0,engaged:false,ghost:0,echoes:[] as Echo[],level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map<number,number>(),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[] as Point[],lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
+ const s={sample:"",sampleUntil:0,picking:false,paired:false,engaged:false,ghost:0,echoes:[] as Echo[],level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map<number,number>(),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[] as Point[],lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
   coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[] as (boolean|null)[],
   pushed:0,charge:0,chaseDelay:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
   awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
@@ -77,6 +77,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   return result!=='ended'
  }
  function rejectAnswer(cue='',skill=false){
+  if(s.paired){if(cue)refused(cue);return false}
   report(false,skill)
   if(course.id===2)s.trace=6
   const ended=wrongAnswer(s,send,task()[0])
@@ -94,6 +95,23 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.delay||s.done||answer&&rejectAnswer('',!!reason))return;
   const damage=cost?resolveHeartHit(s,send,fall):null
   if(damage==='ended')return
+  if(s.paired&&answer){
+   // Keep the last earned step. Give a mistimed throw back to the hand.
+   if(s.belt)s.belt=goal()[0]
+   if(s.race<0||reason==='Se apagó el botón'||reason==='Se agotó el tiempo'){
+    s.race=0;s.phase=Math.max(0,s.phase-1);s.charge=0
+   }
+   if(reason)refused(reason)
+   return
+  }
+  if(s.paired&&fall){
+   position(s.safe[0],s.safe[1]);s.delay=.35;s.chaser=-1
+   send('impact',reason);return
+  }
+  if(s.paired&&cost){
+   if(s.chaser>=0)s.chaser=Math.max(0,s.x-5)
+   s.chaseDelay=1.2;send('impact',reason);return
+  }
   if(damage==='revive'||damage==='shield'&&fall){
    report(false,true);position(s.safe[0],s.safe[1]);s.delay=.4;return
   }
@@ -152,7 +170,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(op==='throw'&&["sack","net","ball"].includes(s.carry)&&x-s.x>0&&x-s.x<10){
    s.projectile=s.carry;s.throwX=s.x;s.throwY=s.y+1;s.carry='';return
   }
-  if(!s.phase&&task()[3].some(([a,b,,move])=>['wrong','other'].includes(move)&&near(a,b)&&Math.hypot(a-s.x,b-s.y)<Math.hypot(x-s.x,y-s.y))){
+  if(!s.paired&&!s.phase&&task()[3].some(([a,b,,move])=>['wrong','other'].includes(move)&&near(a,b)&&Math.hypot(a-s.x,b-s.y)<Math.hypot(x-s.x,y-s.y))){
    selectedPush=-1
    rejectAnswer()
    return
@@ -162,7 +180,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if(s.winch===3){s.steady=true;earn()}else flash('Otra palanca');return
   }
   if(near(x,y)){
-   if(course.id===2&&s.engaged&&!s.phase&&op==='push'){selectedPush=s.n;return}
+   if(course.id===2&&s.engaged&&!s.paired&&!s.phase&&op==='push'){selectedPush=s.n;return}
    switch(op){
     case 'loop':s.loop=.01;s.buffer=0;return;
     case 'spell':s.letters+=k;flash(s.letters);if(s.letters===(s.prison?'SUR':'LUZ'))coin(9);break;
@@ -450,7 +468,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(op==='toss'){s.throwX-=dt*12;s.throwY=y+.65+Math.sin(Math.PI*(s.throwX-x)/6)*1.8;if(s.throwX<x){s.projectile='';earn()}return}
    if(s.projectile==='star'||s.projectile==='sparkBomb'){s.throwY+=dt*8;if(s.throwY>y+3){s.projectile='';coin(3);earn()}return}
    s.throwX+=dt*13;s.throwY-=dt*.72;
-   if(["sack","net","ball"].includes(s.projectile)&&s.throwX>=x){s.projectile='';if(Math.abs(s.throwY-y-1)<1.3)earn();else miss(false,'',false,true);return}
+   if(["sack","net","ball"].includes(s.projectile)&&s.throwX>=x){const item=s.projectile;s.projectile=''
+    if(Math.abs(s.throwY-y-1)<1.3)earn()
+    else{if(s.paired)s.carry=item;miss(false,'',false,true)}
+    return}
    if(s.projectile==='sackMob'){
     const hit=items[s.room].find(p=>!p.taken&&['sackMob','pad'].includes(p.art)&&Math.abs(p.x-s.throwX)<.55);
     if(hit){hit.taken=true;s.projectile='';coin(5)}
@@ -458,7 +479,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    }
   }
   if(s.clock<s.sampleUntil)return
-  if(course.id===2&&!s.phase&&(op==='wait'||op==='catch')){
+  if(!s.paired&&course.id===2&&!s.phase&&(op==='wait'||op==='catch')){
    const other=task()[3].find(p=>p[3]==='wrong')!;
    const onWrong=near(other[0],other[1])
    if(!onWrong)wrongTime=0
@@ -467,7 +488,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if(wrongTime>=(arg??0)&&wrongTime<10){wrongTime=10;rejectAnswer();return}
    }
   }
-  if(op==='push'&&(course.id!==2||!s.engaged||s.phase||selectedPush===s.n)){
+  if(op==='push'&&(course.id!==2||s.paired||!s.engaged||s.phase||selectedPush===s.n)){
    const bx=x+s.pushed,d=Math.sign(arg!-x);
    if(Math.abs(s.y-y)<.75&&s.vx*d>0&&(s.x-bx)*d>=-.89&&(s.x-bx)*d<.25){
     s.pushed+=dt*s.vx*.65;s.x=x+s.pushed-.87*d;

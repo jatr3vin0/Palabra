@@ -1,12 +1,12 @@
 import {ink,world} from './art.ts'
 import {robe} from './costume.ts'
-import {wrongAnswer} from './armor.ts'
+import {spendProtection,wrongAnswer} from './armor.ts'
 // LIGHT PORTAL: the way from one section of a path to the next. The world bursts into light, the pilgrim flies down a neon
 // cathedral, hears ONE word and steers into the gate that shows it. It runs between sections, so it never touches a level's layout.
 // The host chooses the word, the pictures and keeps the score; this file only plays the scene.
-export type PortalOption={right:boolean,/** false while the picture is still arriving */ready?():boolean,paint(c:CanvasRenderingContext2D,x:number,y:number,size:number):void}
+export type PortalOption={right:boolean,/** false while the picture is still arriving */ready?():boolean,failed?():boolean,paint(c:CanvasRenderingContext2D,x:number,y:number,size:number):void}
 export type PortalGate={es:string,/** first meeting: the picture is shown before it is asked */fresh:boolean,/** the written word may be read before answering */written:boolean,options:PortalOption[],answer(right:boolean):void}
-export type PortalSetup={id:number,/** first portal ever: the gates wait for the player's first move */first:boolean,/** the very first portal explains itself out loud before it asks */intro?:string,streak:number,maxLives:number,shot:HTMLCanvasElement|null,say(es:string):void,sfx(name:string):void,lose(kind:string,data?:any):void}
+export type PortalSetup={id:number,/** first portal ever: the gates wait for the player's first move */first:boolean,/** the very first portal explains itself out loud before it asks */intro?:string,streak:number,maxLives:number,shot:HTMLCanvasElement|null,say(es:string,done?:()=>void):void,sfx(name:string):void,lose(kind:string,data?:any):void}
 const portalHues:[string,string,string][]=[['#35e8ff','#ffb648','#0b1040'],['#ff5fd2','#47c8ff','#1a0a3c'],['#7dffb0','#5b8cff','#04203a'],['#ffd25a','#ff6b8b','#2a0b38'],['#9d8bff','#4dffe0','#0d0b3e']]
 const portalWidth=720,portalHeight=1000,portalEye=430,portalFocus=590,portalHero=3.2,portalFar=6.5,portalLane=1.15,portalFloor=2
 const portalAt=(x:number,y:number,z:number):[number,number]=>[portalWidth/2+x*portalFocus/z,portalEye+y*portalFocus/z]
@@ -29,7 +29,13 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  const dust=Array.from({length:64},()=>({a:rnd()*Math.PI*2,r:1.2+rnd()*2.6,z:rnd()*12,v:.7+rnd()*.7}))
  const shards:{x:number,y:number,u:number,v:number,a:number,w:number,r:number,c:string}[]=[]
  const go=(phase:typeof s.phase)=>{s.phase=phase;s.at=s.t}
- const call=()=>{s.calls++;setup.say(gate.es)}
+ let spokenAt=Infinity,reading=0
+ const call=()=>{
+  s.calls++
+  if(setup.say.length<2){setup.say(gate.es);spokenAt=s.t;return}
+  const seq=++reading;spokenAt=Infinity
+  setup.say(gate.es,()=>{if(seq===reading)spokenAt=s.t})
+ }
  function steer(lane:number){s.touched=true;const next=Math.max(-1,Math.min(1,lane));if(next!==s.lane&&s.phase!=='hit'){s.lane=next;setup.sfx('flip')}}
  function gateZ(){const p=Math.min(1,s.f/flight);return portalHero+(portalFar-portalHero)*Math.pow(1-p,.62)}
  function land(){
@@ -44,8 +50,11 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   }else{
    chain=0;setup.sfx('crash');s.shake=.55;s.speed=.35;s.prize='broken'
    // The last heart is taken after the right picture has been shown, so a loss still teaches the word.
-   s.last=main.lives<=1
-   if(!s.last)wrongAnswer(main,()=>{},gate.es)
+   if(main.shield>0&&spendProtection(main,'mistake'))setup.lose('guarded')
+   else{
+    s.last=main.lives<=1
+    if(!s.last)wrongAnswer(main,()=>{},gate.es)
+   }
   }
  }
  function step(dt:number,axis=0){
@@ -58,18 +67,24 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   for(const p of shards){p.x+=p.u*dt;p.y+=p.v*dt;p.v+=900*dt;p.a+=p.r*dt}
   if(s.phase==='enter'){s.speed=2.6-portalEase(age/.8)*1.6;if(age>=.55&&!s.calls&&!s.told){if(setup.intro){s.told=true;setup.say(setup.intro)}else call()};if(age>=.8)go('learn')}
   else if(s.phase==='learn'){
-   // On a slow connection the tunnel simply goes on until all the pictures are here (at most 5 s).
-   if(!gate.options.every(o=>o.ready?.()!==false)&&s.t<5.8)s.at=s.t
-   else if(age>=learn){go('fly');if(gate.fresh||setup.intro)call()}}
+   // The atlas retries slow downloads. If one actually fails, pass this
+   // gate without a reward, penalty or answer and keep the next one.
+   if(gate.options.some(o=>o.failed?.())){
+    if(turn+1<gates.length)onward()
+    else go('exit')
+    return
+   }
+   if(!gate.options.every(o=>o.ready?.()!==false))s.at=s.t
+   else if(age>=learn){go('fly');if(!s.calls)call()}}
   else if(s.phase==='fly'){
    const wait=!s.touched&&s.f/flight>=.2
    if(wait){s.waited+=dt;if(s.waited>3.6){s.waited=0;call()}}
-   else{const before=s.f;s.f+=dt;if(before<flight*.5&&s.f>=flight*.5)call()}
+   else if(s.f<flight-.85||s.t>=spokenAt+.81)s.f+=dt
    s.speed=wait?.5:1+portalEase((s.f/flight-.6)/.4)*1.1
    for(const o of orbs)if(!o.got&&!o.missed&&s.f>=o.p*flight){if(Math.abs(s.x-o.lane)<.55){o.got=true;main.coins++;setup.sfx('tick')}else o.missed=true}
    if(s.f>=flight)land()
   }else if(s.phase==='hit'){
-   if(age>=.3&&age-dt<.3)call()
+   if(!s.right&&age>=.3&&age-dt<.3)call()
    if(age>.35)s.speed+=((s.right?1.8:1)-s.speed)*Math.min(1,dt*3)
    if(turn+1<gates.length&&!s.last){if(age>=(s.right?.95:2.3))onward()}
    else if(age>=(s.right?1.75:2.6))go('exit')

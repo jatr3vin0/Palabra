@@ -7,7 +7,10 @@ export {length,clamp} from '../route.ts';
 import {writeFileSync,existsSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
 function record(g,seed){
- const file='replays/'+g.s.level+'.gz'
+ // The old standalone demo still restarts these rooms after a rock hit.
+ // RECORD_PAIRED=1 targets the in-app rules and keeps those tapes separate.
+ if(process.env.RECORD_PAIRED)g.s.engaged=g.s.paired=true
+ const file=(process.env.RECORD_PAIRED?'replays/paired/':'replays/')+g.s.level+'.gz'
  if(!process.env.RECORD||seed!==1||existsSync(file))return g
  const frames=[]
  for(const k of ['step','down','jump']){
