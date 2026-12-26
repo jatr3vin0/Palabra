@@ -76639,6 +76639,48 @@
 "status": "f5",
 "score": 1.0,
 "tries": 4
+},
+"narrator/e235ba7abdc54bfa183c10722729ed2484d6ed47.mp3": {
+"text": "Los platos están en el fregadero.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0704c2cdcbf36a0ffaa8e4ec2c0b9a1c3ef9c71d.mp3": {
+"text": "La jacaranda tiene flores moradas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/39969d5fa949ce5d23c05d156e4afbc262b19cae.mp3": {
+"text": "El conejo duerme en su madriguera.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9d2239293e87bcf7eedb24fd8ce9aa69a353a097.mp3": {
+"text": "El armadillo tiene una coraza dura.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3198b77cea102b268712fe9adaabf2f025fc89ab.mp3": {
+"text": "El pelícano guarda peces en el pico.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/54e80bd524877a22052c507cc1279baca29e6f80.mp3": {
+"text": "El ciempiés camina con muchas patas.",
+"status": "f5",
+"score": 0.93,
+"tries": 3
+},
+"narrator/d30b7925d26ca7b63079f0a52bbe4af18c672735.mp3": {
+"text": "La morsa tiene dos colmillos largos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }
