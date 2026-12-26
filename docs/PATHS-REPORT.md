@@ -272,6 +272,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — The smallest hero was 69 px, clear of the bar. Short labels. I would replay for the high lane.
 - Open — Check the throw instruction and recall with a beginner.
 
+## 13 · La Cruz
+
+- Story — The pilgrim climbs with his burden. At the cross it falls into the tomb. The three Shining Ones meet him.
+- Signature — A wind lift, a musical ladder or a change of weight. Choose weight. Jump with the girl, climb with the sack, then feel how light the pilgrim is without it.
+- Curve — Copy two jumps, climb the vines, ride the hill wind, dance on drums, then stand still at the cross.
+- Big moment — Fly to the last five words. Each lifts the mist, revealing the three figures and their gifts.
+- Surprise — Espera is won by standing still. The burden rolls away into the tomb.
+- Replay — Look for the high vineyard shard and ring the bell over the cave.
+- Before — Green hills, lively drums, but the backpack shoots off the edge and the light fills only a corner. 299 s and 30 timing failures.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
