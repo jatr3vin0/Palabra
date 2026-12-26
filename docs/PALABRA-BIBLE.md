@@ -79,11 +79,18 @@ TanStack Start + React 19 + Tailwind 4 + Bun + Vite 7. The quest is a **custom C
 | Words, pictures | `words.ts`, `data/pics*.txt`, `data/pics.json` |
 | Spoken lines | `spoken.ts`, `corpus.ts`, `speakable.ts`, `data/ui-lines.json` |
 | Villages / missions | `village.ts`, `villageData.ts`, `missions.ts` |
+| **The gentle start** (teaching a beginner) | `lesson.ts` (what is new for this player), `Meet.tsx` (the page before every game, level and road), `gloss.ts` + `data/gloss.json` (a spoken line in pieces with picture and English; made by `scripts/link/gloss.py` from `gloss.txt`, `lines.txt`, `pieces.txt`), `Strip.tsx` / `Told.tsx` (how it is shown), `games/caption.ts` (the same inside the games), `Help.tsx` ("?" of all 55 games), `ui-en.ts` (English of the app's own texts), `heard.ts` (nothing written that has no recording), `clash.ts` (which words may never be answers together) |
+| Words in bars and on plates | `Fit.tsx` (`Fit` = never cut; `Ask` = the word bar of all 55 games), `draw.ts` (`drawItem`, letters never under 10 points, `halves` = break at a syllable) |
+| Great moments, map, castle, armory | `StagePage.tsx`, `ResultPage.tsx`, `WorldMap.tsx`, `palace.ts`, `Armory.tsx` + `armoryStage.ts`, `Guards.tsx`, `Bakery.tsx` |
+| Pictures | `pictos.ts` (word pictures), `art.ts` (things), `cast.ts` (story people), `hero.ts` + `skin.ts` + `stand.ts` (hero and armor), `roadart.ts` (roads), `emo.ts` (no phone emoji anywhere), `scripts/pics/`, `scripts/hero-art/`, `scripts/art/` |
+| Sounds | `sound.ts` + `data/sfx.json`, `games/soundkits.ts`, `paths/roadsound.ts`, `docs/SOUNDS.md` |
+| Shared frame of the 55 games | `games/screen.ts` (upright / sideways), `coach.ts` + `radio.ts` (what the voice says), `padStart.ts`, `surge.ts`, `playHelp.ts`, `dock.ts` |
+| **Inspectors** (`scripts/inspect/`) | `games.cjs` (answers blank, covered, cut, tiny, mute), `ten.cjs` (photos of the ten levels), `peek.cjs` (answer shown before the player acts), `taught.ts` + `taught.cjs` (a beginner is never asked what he has not met), `bar.cjs` (all words through the word bar), `bare.cjs` (Spanish without help), `screens.cjs` (the 32 app screens), `paths.cjs` + `roadbar.cjs` (40 roads), `safari.py` (the same in Safari's engine), `avatars.cjs`, `armor.cjs`, `stretch.cjs`, `pictures.cjs`, `slow.cjs`, `level.cjs`, `album.sh` |
 | Voice pipeline | `scripts/voice.sh`, `gen-voice-clips.ts`, `scripts/voice-f5/*`, `voice-check.py`, `colab/palabra_voice.ipynb` |
 
 **Debug API** (headless tests): `window.__quest`: `play(id)`, `solve()`, `session()`, `save()`, `hub`, `engine`, `scene`, `games`, `learn(i)`, `arrive(i)`, `setRoute`, `road(k)`, `unlockAll()`, `openStation(i)`, `closeAll()`…
 
-**Tests we have:** bot play-throughs via Playwright (`/tmp` scratch scripts; each game exposes `solve()`), `scripts/ui-audit.cjs` (every visible text must have a clip; writes `ui-lines.json`), `scripts/check-words.ts` (every word has picture/English/clip; run by the build), `scripts/voice-check.py`. **No human has play-tested the newest build on a real phone.**
+**Tests we have:** bot play-throughs via Playwright (`/tmp` scratch scripts; each game exposes `solve()`), `scripts/ui-audit.cjs` (every visible text must have a clip; writes `ui-lines.json`), `scripts/check-words.ts` (every word has picture/English/clip; run by the build), `scripts/voice-check.py`.
 
 ## 4. The learning engine (`srs.ts`)
 
