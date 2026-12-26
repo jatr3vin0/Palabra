@@ -18,7 +18,9 @@ module.exports=async (page,k,o,dir,errors)=>{
   }
   window.sample=()=>{
    d.blind(true)
-   for(let i=0;i<150;i++){
+   // Yield to the browser for pending image and audio events. A 150-frame
+   // batch could make one missed event look like a five-second silence.
+   for(let i=0;i<8;i++){
     if(window.loadingDuration)return 'audio'
     let end=go(1,33)||((d.s.done||!d.playing())?'end':''),t=F*.033,s=__path.run.state()
     const state=[s.task,d.s.phase,s.portal&&d.portal()?.s.phase,s.scene,s.lives,window.pressed_,s.busy,s.picking].join('/')
@@ -64,7 +66,7 @@ module.exports=async (page,k,o,dir,errors)=>{
   }
  },{from,to,detail})
  let end
- for(let i=0;!end&&i<1200;i++){
+ for(let i=0;!end&&i<6000;i++){
   end=await page.evaluate(()=>sample())
   if(end==='glass'||end==='last'){
    // The canvas alone omits the speaker, English, hearts and the two thumb pads.
@@ -85,6 +87,10 @@ module.exports=async (page,k,o,dir,errors)=>{
   }
  }
  const {jpg,...summary}=await page.evaluate(()=>({jpg:sheet(),frames:film.length,time:F*.033,done:__path.run.debug().s.done,task:__path.run.state().task}))
+ if(process.env.FILM_LOG){
+  const history=await page.evaluate(()=>({timeline,decisions,gateOutcomes,noise}))
+  fs.writeFileSync(file+'.json',JSON.stringify(history))
+ }
  fs.writeFileSync(file+'.jpg',Buffer.from(jpg.split(',')[1],'base64'))
  console.log(file,end,summary,errors.slice(0,2))
  if(!summary.frames||!['range','end'].includes(end)||!detail&&!summary.done||errors.length)process.exitCode=1

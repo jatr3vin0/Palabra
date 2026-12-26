@@ -1,7 +1,7 @@
 | Road | 1 | 2 | 3 | 4 | Last shared source | Before | After | Paintings / tasks |
 |---|---|---|---|---|---|---|---|---:|
 | 01 El Campo del Evangelista | ✓ | review | — | — | bc2ee536 | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
-| 02 El Pantano del Desánimo | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
+| 02 El Pantano del Desánimo | ✓ | review | — | — | bad88632 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
 | 03 La Aldea de la Moralidad | ✓ | — | — | — | dc9c07a6 | — | — | 24/24 |
 | 04 El Monte Sinaí | ✓ | — | — | — | dc9c07a6 | — | — | 24/24 |
 | 05 La Puerta Estrecha | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
@@ -92,10 +92,20 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Replay — Try the upstream hollow and take the floating shard on the fast line.
 - Before — The first rescue interrupted the bread for the ducks with fifteen more spoken cues. Four pink tunnels felt detached from the marsh. The original 333.6 s timing run had 28 failures.
 
+- Change — Carry the bread into range, say *lanza* before the throw and put the duck on the raft. The channels run past logs, frogs and buoys. The dock comes alongside at the end.
+- Checks — All 24 fairness runs, six wild runs, two WebKit runs, two full visual checks and 92 road test scripts passed during development. Touch tests fed the ducks both ways in both browsers. Final films ran 208.2 / 208.0 seconds, with at least 859 ms of space before each answer. The separate 209.3 s timing run had 28% speech.
+- Questions 1–3 — Clear pair. Guessing lost. A wrong choice lights the match and keeps the footing.
+- 4–6 — All 25 words three times, with quiet between them. Test recall tomorrow with a child. The bread, boat and diving fit, though the train is an odd detour.
+- 7–9 — A duck rides the rapids. The wave rises and Help arrives. The logs now stay clear of the pictures.
+- 10–12 — The ground hero stayed clear of the bar and buttons in both orientations. The raft is small sideways. The prompts are short. I would replay to look for the hidden hollow.
+- Open — Check how a child manages the jumps and steering without the platforming replay.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Uneven recorded durations | All | Browser events could wait behind 150 simulated frames. Yield every eight frames. Road 1 now measures 207.7 s in the audio run | road-film with FILM_LOG, road-ear |
+| A late throw instruction | 2 | Announce the throw on pickup, light the button in range | road-landing, road-ear |
 | Final mistake cut off its own correction | All | Reveal the correct sign and replay the word before spending the last heart | road-vende last |
 | Flash hid successful flight landings | All | Focus the burst on the gate and lift its picture above the hero | road-film, portal-delay |
 | Hidden sentence and a second hand press | Both road types, especially 20 | Choose by the painted word, then handle the paired press on contact | road-vende, paired |

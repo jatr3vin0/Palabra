@@ -36,11 +36,13 @@ exports.install=names=>{
 exports.test=async(p,k,errs)=>{
  await p.evaluate(()=>{window.eyes=false;window.fastGlass=true})
  let end
- for(let i=0;i<1200&&!end;i++){
+ for(let i=0;i<12000&&!end;i++){
   end=await p.evaluate(async()=>{
    if(window.loadingDuration){await window.loadingDuration;window.loadingDuration=null}
-   if(__path.run.state().picking)await new Promise(ok=>setTimeout(ok,105))
-   return go(75,33)
+   const state=__path.run.state()
+   if(state.picking&&!window.steered&&document.querySelector('[data-coach]')?.dataset.coach!==state.word+'|')await new Promise(ok=>setTimeout(ok,105))
+   // Yield at the same interval as the film so browser events land on time.
+   return go(8,33)
   })
  }
  const data=await p.evaluate(()=>({timeline,noise,heard:window.heard_||[],words:__path.link.config.host.nextWords(99).map(w=>w.es),decisions,gates:gateOutcomes,duration:F*33,done:__path.run.debug().s.done,lives:__path.run.state().lives,unmatched:window.unmatched}))
