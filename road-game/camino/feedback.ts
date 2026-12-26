@@ -810,7 +810,7 @@ export function burst(kind:string,title:string,anchor?:any){
  if(bursts.length>=7)bursts.shift()
  bursts.push({kind,title,elapsed:0,start:now,px:anchor?.u??.5,py:anchor?.v??.66})
 }
-export function paintBursts(c:CanvasRenderingContext2D,w:number,h:number){
+export function paintBursts(c:CanvasRenderingContext2D,w:number,h:number,hero?:{x:number,y:number,h:number}){
  const now=performance.now(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  for(const b of bursts){
   b.elapsed+=b.drawn===undefined?65:Math.min(65,Math.max(0,now-b.drawn))
@@ -836,20 +836,30 @@ export function paintBursts(c:CanvasRenderingContext2D,w:number,h:number){
    const a=t-j*.21
    if(a<0||a>1.12)continue
    const x=(j===0?b.px:j===1?.22:.78)*w,y=(j===0?b.py:.31+.08*j)*h
-   const radius=(small?34:gold?149:112)*scale
+   const radius=(small?34:gold?123:112)*scale
    c.globalAlpha=Math.max(0,1-a*2.6)
    const glow=c.createRadialGradient(x,y,0,x,y,radius)
-   glow.addColorStop(0,'#fffed5');glow.addColorStop(.36,colors[0]);glow.addColorStop(1,'transparent')
+   // Let the child see the next landing through a shower of sparks.
+   if(gold&&hero){
+    c.globalAlpha*=.53
+    glow.addColorStop(0,'transparent');glow.addColorStop(.43,'#ffb12400');glow.addColorStop(.65,'#ffbf23be')
+   }else{glow.addColorStop(0,'#fffed5');glow.addColorStop(.36,colors[0])}
+   glow.addColorStop(1,'transparent')
    c.fillStyle=glow;c.fillRect(x-radius,y-radius,2*radius,2*radius)
    c.strokeStyle='#fff9d2';c.lineWidth=6*scale
    c.beginPath();c.arc(x,y,radius*Math.min(1,a*3),0,7);c.stroke()
-   const n=small?10:hit?42:58
+   const n=small?10:hit?42:gold&&hero?31:58
    for(let i=0;i<n;i++){
     const angle=i*2.399+j,life=.52+(i%7)*.098
     if(a>life)continue
     const dx=Math.cos(angle),dy=Math.sin(angle),r=radius*(.45+.1*(i%8))*(1-Math.exp(-4*a))
     const px=x+dx*r,py=y+dy*r+radius*(a*a*.98-a*.54)
     c.globalAlpha=Math.min(1,(life-a)*3.5)
+    if(gold&&hero&&hero.h>0){
+     const distance=Math.hypot(px-hero.x,py-hero.y+hero.h*.5)/hero.h
+     if(distance<.65)continue
+     c.globalAlpha*=Math.min(1,(distance-.65)*3)
+    }
     c.strokeStyle=colors[i%4];c.lineWidth=scale*(2+i%4)
     const tail=radius*(.03+.18*Math.exp(-5*a))
     c.beginPath();c.moveTo(px,py);c.lineTo(px-dx*tail,py-dy*tail);c.stroke()

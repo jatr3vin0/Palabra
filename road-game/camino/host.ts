@@ -419,13 +419,18 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const toward=()=>{const b=!side&&!extra?game.goal():null,x=b?b.x-(b.art==='woman'||b.art==='wave'?.78:0)-s.x:0;return Math.abs(x)>.12?Math.sign(x):0} // .78: these two are drawn beside the spot (graphics/world.js)
  /** The Action button. He does what its picture shows, whether or not something is near. */
  /** Steps while he runs, the landing after a jump, and the sound of what his hands do. */
- let stepped=0,wasUp=0,pressedAt=0,handsAt=0
+ let footAt=0,stepped=0,wasUp=0,pressedAt=0,handsAt=0
  function footsteps(dt:number){
   if(!host.heard)return
   const h=controls().s as any,up=(h.y??0)>.12||h.ground===false
-  handsAt-=dt;if(gesture.pressed!==pressedAt){pressedAt=gesture.pressed;if(handsAt<=0){handsAt=.22;host.heard('act',{grip:gesture.grip})}}
+  // A fast stretch must not compress a held action into a rattle.
+  if(gesture.pressed!==pressedAt){
+   pressedAt=gesture.pressed
+   const now=wallTime()
+   if(now>=handsAt){handsAt=now+.23;host.heard('act',{grip:gesture.grip})}
+  }
   if(up)wasUp+=dt;else{if(wasUp>.16)host.heard('land',{side:heroSpot.dir!==0});wasUp=0}
-  if(!up&&heroSpot.run&&!h.delay&&!s.done&&!show?.busy()&&!gateway){if((stepped+=dt)>.29){stepped=0;host.heard('step',{side:heroSpot.dir!==0})}}else stepped=.2
+  if(!up&&heroSpot.run&&!h.delay&&!s.done&&!show?.busy()&&!gateway){if((stepped+=dt)>.29&&wallTime()>=footAt){stepped=0;footAt=wallTime()+.15;host.heard('step',{side:heroSpot.dir!==0})}}else stepped=.2
  }
  function act(){gesturing(lastCue.grip,toward());controls().down()}
  const input={
@@ -701,7 +706,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   try{melt(()=>show!.draw(context,()=>scenery(context,w,h)),w,h)}finally{setSigns(null)}
   hero.x=heroSpot.x;hero.y=heroSpot.y;hero.k=heroSpot.k;{const px=w/canvas.width;heroBox.x=hero.x*px;heroBox.y=hero.y*px;heroBox.h=TALL*hero.k*px}coinHome.x=w-46;coinHome.y=48
   if(!show!.busy()){
-   paintBursts(context,w,h)
+   paintBursts(context,w,h,heroBox)
    if(sceneTime>0){const a=Math.min(1,sceneTime*2,(2.6-sceneTime)*3),wideView=w>h,size=wideView?Math.min(h*.1,w*.42*1.7/sceneName.length):Math.min(w*.085,w*1.62/sceneName.length),titleY=wideView?h*.9:h*.36;context.globalAlpha=Math.max(0,a);context.font='900 '+size+'px system-ui';context.textAlign='center';context.lineJoin='round';context.lineWidth=size*.26;context.strokeStyle='#0a0826';context.strokeText(sceneName,w/2,titleY);context.fillStyle='#ffffff';context.fillText(sceneName,w/2,titleY);context.globalAlpha=1}
   }
   const halo=(s as {halo?:number}).halo??0
@@ -736,7 +741,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
