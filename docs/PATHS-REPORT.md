@@ -49,7 +49,7 @@ Steer the pilgrim left or right. He leaps into the seller for *vende*, then the 
 
 ## Current check
 
-Roads 1, 3, 13, 20 and 40 passed all ten matching runs in Chromium, seed 7, both orientations. All 121 tasks were graded correctly in each orientation. Across all 40 roads on seed 7, the first sweep passed 64 of 80 runs. The bar and voice kept the article but the sign dropped it on roads 26, 29, 30, 32, 33, 34, 36 and 37. All 16 reruns passed after preserving the spoken spelling. Combined, 1,952 of 1,952 decisions matched across both orientations. Further seeds, guessing checks and film reviews are open.
+Roads 1, 3, 13, 20 and 40 passed all ten matching runs in Chromium, seed 7, both orientations. All 121 tasks were graded correctly in each orientation. Across all 40 roads on seed 7, the first sweep passed 64 of 80 runs. The bar and voice kept the article but the sign dropped it on roads 26, 29, 30, 32, 33, 34, 36 and 37. All 16 reruns passed after preserving the spoken spelling. Combined, 1,952 of 1,952 decisions matched across both orientations. Seeds 1 and 23 passed another 160/160. Across all three seeds, both orientations and all 40 roads, 5,856 decisions matched what was painted or written, with one correct graded report each and no portal errors. Recorded controls handled movement between decisions. Guessing checks and film reviews are open.
 
 Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The hero reached the chosen sign with one graded report, clear of the pad. Road-film now captures the entire phone screen including the controls and bar. The first written jump in road 40 still looks a little high above the walkway in portrait.
 
