@@ -198,7 +198,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    const hit=setup.finale&&finishRun>=0&&s.phase==='hit'&&s.right
    const flash=hit?portalEase(age/.41):1
    const morning=Math.min(1,(sparks-1+flash)*.15+exit*.55)
-   const x=W/2,y=portalEye+32
+   const x=W/2,y=portalEye+32,wide=width>height
    c.save();c.translate(L,T)
    painter.back(c,FW,FH,20,0,-s.x*70,.6)
    if(morning){c.globalAlpha=morning;painter.back(c,FW,FH,14,4,-s.x*70,.6);c.globalAlpha=1}
@@ -211,21 +211,21 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     c.globalAlpha=Math.min(1,u*9,7*(1-u))
     painter.prop(c,morning>j/19?'pine':'art:r-nighttree',w,1.65*w,s.t);c.restore()
    }
-   c.save();c.translate(x,y+18+exit*84)
-   const size=135+morning*147
+   c.save();c.translate(x+(wide?410:166)*(1-morning),y+88+exit*84)
+   const size=110+morning*162
    if(setup.finale)painter.prop(c,'cast:guardia',size,size,s.t)
    else painter.prop(c,'lamp',116,116,s.t)
    c.restore()
    for(let j=0;j<5;j++){
-    const a=(j-2)*.64
+    const a=(j-2)*.56
     const lit=setup.finale?Math.min(1,Math.max(0,sparks-j-1+flash)):0
-    c.save();c.translate(x+Math.sin(a)*217,y-54-Math.cos(a)*(119+morning*132)+Math.sin(s.t*2+j)*8)
+    c.save();c.translate(x+Math.sin(a)*(wide?532:307),y+(wide?39:-85)-Math.cos(a)*(wide?79:141)+Math.sin(s.t*2+j)*8)
     c.globalAlpha=.57+.43*lit
     if(lit){c.shadowColor='#ffdd5b';c.shadowBlur=22*lit}
     painter.prop(c,lit?'lamp':'darkLamp',68+lit*31,78+lit*31,s.t);c.restore()
    }
    for(const side of [-1,1]){
-    c.save();c.translate(x+side*(95+morning*538+Math.sin(s.t*1.45)*41),y+8)
+    c.save();c.translate(x+side*(137+morning*538+Math.sin(s.t*1.45)*41),y+88)
     c.globalAlpha=(1-morning)*.79
     painter.prop(c,'cloud',340,208,s.t);c.restore()
    }

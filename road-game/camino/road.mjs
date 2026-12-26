@@ -319,7 +319,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    const hit=setup.finale&&finishRun>=0&&s.phase==='hit'&&s.right
    const flash=hit?portalEase(age/.41):1
    const morning=Math.min(1,(sparks-1+flash)*.15+exit*.55)
-   const x=W/2,y=portalEye+32
+   const x=W/2,y=portalEye+32,wide=width>height
    c.save();c.translate(L,T)
    painter.back(c,FW,FH,20,0,-s.x*70,.6)
    if(morning){c.globalAlpha=morning;painter.back(c,FW,FH,14,4,-s.x*70,.6);c.globalAlpha=1}
@@ -332,21 +332,21 @@ function portal(main    ,gates             ,setup            ,finish         ){
     c.globalAlpha=Math.min(1,u*9,7*(1-u))
     painter.prop(c,morning>j/19?'pine':'art:r-nighttree',w,1.65*w,s.t);c.restore()
    }
-   c.save();c.translate(x,y+18+exit*84)
-   const size=135+morning*147
+   c.save();c.translate(x+(wide?410:166)*(1-morning),y+88+exit*84)
+   const size=110+morning*162
    if(setup.finale)painter.prop(c,'cast:guardia',size,size,s.t)
    else painter.prop(c,'lamp',116,116,s.t)
    c.restore()
    for(let j=0;j<5;j++){
-    const a=(j-2)*.64
+    const a=(j-2)*.56
     const lit=setup.finale?Math.min(1,Math.max(0,sparks-j-1+flash)):0
-    c.save();c.translate(x+Math.sin(a)*217,y-54-Math.cos(a)*(119+morning*132)+Math.sin(s.t*2+j)*8)
+    c.save();c.translate(x+Math.sin(a)*(wide?532:307),y+(wide?39:-85)-Math.cos(a)*(wide?79:141)+Math.sin(s.t*2+j)*8)
     c.globalAlpha=.57+.43*lit
     if(lit){c.shadowColor='#ffdd5b';c.shadowBlur=22*lit}
     painter.prop(c,lit?'lamp':'darkLamp',68+lit*31,78+lit*31,s.t);c.restore()
    }
    for(const side of [-1,1]){
-    c.save();c.translate(x+side*(95+morning*538+Math.sin(s.t*1.45)*41),y+8)
+    c.save();c.translate(x+side*(137+morning*538+Math.sin(s.t*1.45)*41),y+88)
     c.globalAlpha=(1-morning)*.79
     painter.prop(c,'cloud',340,208,s.t);c.restore()
    }
@@ -2044,6 +2044,16 @@ function run(course       ,seed       ,send      ,armor           ={}){
    if(s.fog)s.light=3;if(s.lions)s.quiet=1.05;report(true);s.carry='';collect(s.edge?2:1);send('good');s.awarded++;
   }
  }
+ let lastVent=-1
+ function waveCaughtUp(dt       ,dist       ,rate       ,gap       ){
+  if(!s.front)return false
+  s.wave+=dt*rate*s.stats.enemySlow
+  // The wave can catch up but can't keep charging for a missed button.
+  if(s.paired)s.wave=Math.min(dist+2,s.wave)
+  if(s.wave<=dist+gap)return false
+  fail('La ola te alcanzó')
+  return true
+ }
  function step(dt       ,axis       ,hold=false){
   if(s.done)return;
   if(s.hunt&&s.huntDelay>0)s.huntDelay=Math.max(0,s.huntDelay-dt)
@@ -2128,7 +2138,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
    if(s.phase&&goal()?.move==='shield')s.mask=Math.max(s.mask,.15)
    s.front=s.n>=11&&s.n<14&&!s.escaped;
    if(s.front&&Math.abs(s.x)>1&&s.y>.55){s.escaped=true;flash('¡Saliste por la cerca!');collect(5)}
-   if(s.front){s.wave+=dt*3.46*s.stats.enemySlow;if(s.wave>dist+6){fail('La ola te alcanzó');return}}
+   if(waveCaughtUp(dt,dist,3.46,6))return
    const b=goal(),low=Math.abs(s.x)<1.2,storm=s.n>=5&&s.n<20;
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
    if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.25){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
@@ -2179,14 +2189,9 @@ function run(course       ,seed       ,send      ,armor           ={}){
    s.front=s.n>=11&&s.n<=13;
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
    if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
-   if(s.front){
-    s.wave+=dt*3.4*s.stats.enemySlow
-    // A wave must never keep charging for a missed button.
-    if(s.paired)s.wave=Math.min(dist+2,s.wave)
-    else if(s.wave>dist+5){fail('La ola te alcanzó');return}
-   }
-   if(s.paired&&s.n>=15&&s.n<20&&dist>3&&dist<4&&!s.hit){
-    s.hit=.65
+   if(waveCaughtUp(dt,dist,3.4,5))return
+   if(s.paired&&s.n>=15&&s.n<20&&dist>3&&dist<4&&lastVent!==s.n){
+    lastVent=s.n
     if(s.y>.3)collect(3)
     else if(s.clock%4>2.45)send('guarded')
    }
@@ -7072,7 +7077,7 @@ function vista(c                         ,g                       ,W       ,H   
  if(s.front&&list.length>crowd)list[crowd].d+=.9; // seen from the front he is painted over whatever he stands beside
  if(s.fog&&s.paired&&painter){
   const vent=s.n>=15&&s.n<20&&z%length<5
-  const wake=s.n?1:clamp((z-8)/3,0,1)
+  const wake=s.n?1:clamp((z-6)/2.7,0,1)
   for(const side of [-1,1]){
    if(wake)place(s.x+side*(.95+.18*Math.sin(t*3)),.58+s.y+.14*Math.cos(t*4+side),.13,1,()=>{
     const w=65*wake
@@ -18690,7 +18695,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  if(!cfg.hero.paint&&course.id>=1&&cfg.hero.gender==='boy'&&typeof preparePilgrim==='function')void preparePilgrim().catch(()=>{});
  const signals                       ={pitch:'tick',bell:'good',bad:'bad',jump:'jump',win:'win',good:'good',coin:'tick',gem:'flip',wood:'pop',buzz:'bad',pop:'pop',water:'pop'};
  function stars(){return s.shards===3&&s.deaths<=1?3:s.pickedCoins>=.7*game.total?2:1}
+ let pineUntil=0
  function notify(kind       ,data     ){
+  if(kind==='effect'&&data==='rest'&&twilight())pineUntil=wallTime()+.7
   if(dead)return;
   if(kind==='autoPress')gesturing(lastCue.grip||'✋',toward())
   if(kind==='hinted')helped.add(data)
@@ -19082,7 +19089,8 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    if(running)frame=requestAnimationFrame(tick);return
   }
   // While a word card is open the path stands still behind it. It is still drawn for a moment, so the card never opens over an empty screen or the portal's flash.
-  const hold=!extra&&study.blocking()
+  if(left||right||down||jumping||thumb!==-1||touch.driving())pineUntil=0
+  const hold=!extra&&study.blocking()||wallTime()<pineUntil
   if(fork){
    waitForChoice(clamp((ms-previous)/1000,0,.05));previous=ms;acc=0
    if(running){paint();frame=requestAnimationFrame(tick)}return

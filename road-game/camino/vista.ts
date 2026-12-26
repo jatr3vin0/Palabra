@@ -606,7 +606,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(s.front&&list.length>crowd)list[crowd].d+=.9; // seen from the front he is painted over whatever he stands beside
  if(s.fog&&s.paired&&painter){
   const vent=s.n>=15&&s.n<20&&z%length<5
-  const wake=s.n?1:clamp((z-8)/3,0,1)
+  const wake=s.n?1:clamp((z-6)/2.7,0,1)
   for(const side of [-1,1]){
    if(wake)place(s.x+side*(.95+.18*Math.sin(t*3)),.58+s.y+.14*Math.cos(t*4+side),.13,1,()=>{
     const w=65*wake

@@ -206,6 +206,16 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(s.fog)s.light=3;if(s.lions)s.quiet=1.05;report(true);s.carry='';collect(s.edge?2:1);send('good');s.awarded++;
   }
  }
+ let lastVent=-1
+ function waveCaughtUp(dt:number,dist:number,rate:number,gap:number){
+  if(!s.front)return false
+  s.wave+=dt*rate*s.stats.enemySlow
+  // The wave can catch up but can't keep charging for a missed button.
+  if(s.paired)s.wave=Math.min(dist+2,s.wave)
+  if(s.wave<=dist+gap)return false
+  fail('La ola te alcanzó')
+  return true
+ }
  function step(dt:number,axis:number,hold=false){
   if(s.done)return;
   if(s.hunt&&s.huntDelay>0)s.huntDelay=Math.max(0,s.huntDelay-dt)
@@ -290,7 +300,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(s.phase&&goal()?.move==='shield')s.mask=Math.max(s.mask,.15)
    s.front=s.n>=11&&s.n<14&&!s.escaped;
    if(s.front&&Math.abs(s.x)>1&&s.y>.55){s.escaped=true;flash('¡Saliste por la cerca!');collect(5)}
-   if(s.front){s.wave+=dt*3.46*s.stats.enemySlow;if(s.wave>dist+6){fail('La ola te alcanzó');return}}
+   if(waveCaughtUp(dt,dist,3.46,6))return
    const b=goal(),low=Math.abs(s.x)<1.2,storm=s.n>=5&&s.n<20;
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
    if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.25){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
@@ -341,14 +351,9 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    s.front=s.n>=11&&s.n<=13;
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
    if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
-   if(s.front){
-    s.wave+=dt*3.4*s.stats.enemySlow
-    // A wave must never keep charging for a missed button.
-    if(s.paired)s.wave=Math.min(dist+2,s.wave)
-    else if(s.wave>dist+5){fail('La ola te alcanzó');return}
-   }
-   if(s.paired&&s.n>=15&&s.n<20&&dist>3&&dist<4&&!s.hit){
-    s.hit=.65
+   if(waveCaughtUp(dt,dist,3.4,5))return
+   if(s.paired&&s.n>=15&&s.n<20&&dist>3&&dist<4&&lastVent!==s.n){
+    lastVent=s.n
     if(s.y>.3)collect(3)
     else if(s.clock%4>2.45)send('guarded')
    }

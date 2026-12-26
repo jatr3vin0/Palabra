@@ -322,7 +322,17 @@ assert.equal(calls,7)
   const {lives,coins}=s
   for(let i=0;i<(n===11?7200:23);i++)g.step(1/120,0)
   assert.equal(s.lives,lives)
+  assert.equal(s.hit,0)
   if(n===11)assert(s.wave<=s.z%length+2.01)
   else if(jump)assert(s.coins>=coins+3)
  }
+}
+
+{
+ const g=run(entries.find(c=>c.id===29),1,()=>{}),s=g.s
+ Object.assign(s,{paired:true,engaged:true,n:11,z:11*length+3.1,halo:0})
+ const hearts=s.lives
+ for(let i=0;i<7200;i++)g.step(1/120,0,true)
+ assert.equal(s.lives,hearts)
+ assert(s.wave<=s.z%length+2.01)
 }
