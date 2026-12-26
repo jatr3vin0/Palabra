@@ -6,7 +6,7 @@ const path=require('node:path')
 ;(async()=>{
  const browser=await (process.env.BROWSER==='webkit'?webkit:chromium).launch()
  try{
-  for(const k of [0,19,39])for(const [o,width,height] of [['p',393,750],['l',741,323]]){
+  for(const k of (process.env.ROADS||'0,1,19,39').split(',').map(Number))for(const [o,width,height] of [['p',393,750],['l',741,323]]){
    const p=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width,height}})
    p.setDefaultTimeout(15000)
    const errors=[]
@@ -72,6 +72,13 @@ const path=require('node:path')
     // A single real steering gesture must take us through the house
     // and on to the second word without another tap or a replay.
     await p.waitForFunction(()=>__path.run.state().word==='rojo'&&__path.run.state().picking,null,{timeout:8000})
+    assert.equal(await p.evaluate(()=>answers.length),1)
+   }
+   if(k===1){
+    const throwBread=p.locator('button[aria-label="Acción"].pal-lit')
+    await throwBread.waitFor({timeout:8000})
+    await throwBread.tap()
+    await p.waitForFunction(()=>__path.run.state().word==='árbol'&&__path.run.state().picking,null,{timeout:8000})
     assert.equal(await p.evaluate(()=>answers.length),1)
    }
    assert.deepEqual(errors,[])
