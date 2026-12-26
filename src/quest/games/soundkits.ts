@@ -45,4 +45,5 @@ export const KITS: Record<string, Kit> = {
   comecocos: { pop: "popbig", flip: "warp", tick: "soft", jump: "magic", win: "cheer", bad: "squish", hit: "thud" },
   tunel: { pop: "squish", flip: "warp", tick: "switch", jump: "zapbig", win: "levelup", bad: "shatter", hit: "metal" },
   selva: { pop: "jump", flip: "open", tick: "clave", jump: "flap", win: "cheer", bad: "woodbig", hit: "punch" },
+  flipper: { pop: "cowbell", flip: "lever", tick: "switch", jump: "boing", win: "cheer", bad: "fire", hit: "metal" },
 };

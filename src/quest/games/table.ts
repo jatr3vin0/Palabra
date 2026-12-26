@@ -1,7 +1,7 @@
 // Mesa de estrellas: pinball against the dragon. The ball rolls down a flipper and the aim ring walks
 // from tunnel to tunnel; flip while it is on the named one and the shot goes up the tube into the dragon.
 import { art, fill, scene } from "./paint";
-import { reading } from "./listening";
+import { navigate, reading } from "./listening";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -101,13 +101,20 @@ export function table(c: GameCtx) {
     for (let i = 0; i < 3; i++) if (Math.abs(v - spots[s ? i : 2 - i]) < 0.095) return i;
     return -1;
   }
+  const recent = new Map<string, number>();
+  function cue(key: Parameters<GameCtx["sfx"]>[0], x: number, vol = 0.46, pitch = 0) {
+    const now = performance.now();
+    if (now - (recent.get(key) ?? -Infinity) < 140) return;
+    recent.set(key, now);
+    c.sfx(key, { vol, pitch, pan: clamp((x - 360) / 370, -1, 1) });
+  }
   function next() {
     if (c.progress >= c.goal) {
       boss = true;
       shake = 0.7;
       fireT = 0.8;
       c.setPrompt({ say: "", sub: "🐉" });
-      c.sfx("bad");
+      cue("growl", 360, 0.76);
       return;
     }
     call = c.round(3);
@@ -129,7 +136,7 @@ export function table(c: GameCtx) {
   function flip(i: number) {
     if (mode === "ready") return launch();
     if (burn[i] > 0) {
-      c.sfx("bad");
+      cue("sizzle", px[i]);
       return;
     }
     bats[i].up = 0.15;
@@ -140,9 +147,21 @@ export function table(c: GameCtx) {
       to = shot >= 0 ? { ...gate(shot, t + 0.26) } : { x: clamp(360 + aim * 860, 60, 660), y: gy + 20 };
       flips++;
       go("shot");
-      c.sfx("jump");
-    } else c.sfx("tick");
+      cue("flip", px[i], 0.64);
+    } else cue("switch", px[i]);
   }
+  // A picture tap reserves a physical shot. Wait for its own timing window.
+  // If the tail blocks it, bank a neutral return and try on the next roll.
+  function reserve(word: Round["target"]) {
+    if (!call || gone || boss) return;
+    const i = call.options.indexOf(word);
+    if (i < 0) return;
+    if (mode === "ready") return launch();
+    if (mode !== "roll" || burn[side] > 0) return;
+    const aligned = lock();
+    if ((aligned === i && !swept(gate(i, t + 0.26).x, t + 0.26)) || (aligned < 0 && u > 0.95)) flip(side);
+  }
+  navigate(c, reserve, reserve);
   function rebound(x: number, y: number) {
     b.x = clamp(x, 60, 660);
     b.y = y;
@@ -155,32 +174,31 @@ export function table(c: GameCtx) {
     shot = -1;
     if (i < 0) return rebound(to.x, to.y);
     if (swept(to.x)) {
+      cue("whip", to.x);
       c.fx.burst(to.x, to.y + 40, look.hide, 18);
-      c.sfx("tick");
       shake = 0.2;
       return rebound(to.x, to.y + 50);
     }
     if (boss) {
       if (!jaw() || Math.abs(gate(0).x - to.x) > 95) {
-        c.sfx("tick");
+        cue("anvil", to.x);
         return rebound(to.x, to.y + 60);
       }
       hp--;
       hurtT = 0.8;
       shake = 0.6;
+      cue(hp ? "gong" : "giantfall", to.x, 0.8);
       c.fx.burst(to.x, to.y, "#ffe37a", 40);
       bits.add(to.x, to.y, look.hide, 20, 1.3);
-      c.sfx("good");
       if (hp <= 0) {
         go("won");
         embers.length = 0;
         c.fx.confetti(c.W);
-        c.sfx("win");
         return;
       }
       return rebound(to.x, to.y + 90);
     }
-    if (!call) return rebound(to.x, to.y + 50);
+    if (!call || gone) return rebound(to.x, to.y + 50);
     const ok = call.options[i] === call.target;
     gone = { i, age: 0, ok };
     c.answer(ok, to.x, to.y);
@@ -209,6 +227,7 @@ export function table(c: GameCtx) {
       if (b.x < 46 || b.x > 674) {
         b.x = clamp(b.x, 46, 674);
         b.vx *= -0.85;
+        cue("metalsmall", b.x, 0.32);
       }
       if (b.y < 540 && b.vy < 0 && b.y > 400) b.vy = Math.max(b.vy, -520);
       if (b.y < 500 && b.vy < 0) b.vy *= -0.4;
@@ -223,22 +242,22 @@ export function table(c: GameCtx) {
           b.vx = (dx / q) * v + (Math.random() - 0.5) * 60;
           b.vy = (dy / q) * v;
           p.hit = 0.25;
+          cue(p.x === 360 ? "pop" : "glock", p.x, 0.48, (p.x - 360) / 40);
           c.fx.burst(b.x, b.y, look.glow, 7);
-          c.sfx("pop");
         }
       }
       for (const m of coins)
         if (!m.got && Math.hypot(m.x - b.x, m.y - b.y) < 40) {
           m.got = 0.01;
           c.extraCoins++;
-          c.sfx("tick");
+          cue("coin", m.x);
         }
       // Two slopes lead every falling ball onto a flipper. Only letting it roll off loses it.
       if (b.y > 706 && b.vy > 0) {
         side = b.x < 360 ? 0 : 1;
         u = clamp(((side ? px[1] - b.x : b.x - px[0]) / arm) * 0.35, -0.12, 0.16);
         go("roll");
-        c.sfx("tick");
+        cue("rim", b.x, 0.4);
         return;
       }
     }
@@ -283,11 +302,11 @@ export function table(c: GameCtx) {
         if (bats[e.i].up > 0) {
           c.extraCoins += 2;
           c.fx.popup(e.x, e.y - 40, "✦ +2", "#ffe37a");
-          c.sfx("good");
+          cue("coins", e.x);
         } else {
           burn[e.i] = 1.6;
           bits.add(e.x, e.y, "#ff7a2a", 12);
-          c.sfx("bad");
+          cue("sizzle", e.x);
         }
         embers.splice(k, 1);
       }
@@ -327,8 +346,8 @@ export function table(c: GameCtx) {
         hurtT = 0.8;
         shake = 0.5;
         bits.add(360, 290, look.hide, 24, 1.3);
+        cue("bell", 360, 0.7);
         c.fx.burst(360, 290, "#ffe37a", 44);
-        c.sfx("pop");
         rebound(360, 505);
         b.vx = (Math.random() < 0.5 ? -1 : 1) * 260;
       }
@@ -345,7 +364,7 @@ export function table(c: GameCtx) {
         b.y = 720;
         c.hurt(360, 880);
       }
-    } else if (mode === "won" && modeT > 2.6) c.finish(true);
+    } else if (mode === "won" && modeT > 2.6) c.finish(c.progress >= c.goal);
   }
   function wing(g: G, k: number, flap: number) {
     poly(g, look.hide, k * 30, 20, k * 120, -60 - flap, k * 235, -38 - flap * 1.4, k * 205, 10 - flap * 0.6, k * 160, 6, k * 132, 44, k * 92, 34, k * 60, 70);
@@ -410,12 +429,17 @@ export function table(c: GameCtx) {
         oval(g, p.x + Math.sin(i * 9 + t * 7) * f * 190, p.y + 20 + f * 400, 14 + f * 34, 14 + f * 34, i % 2 ? "#ff7a2a66" : "#ffd23c66");
       }
   }
+  let dawn = 0;
   function draw(g: G) {
     g.save();
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
     sky(g, ...look.sky);
+    g.save();
+    g.globalAlpha *= dawn;
     const painted = scene(g, ["castle", "night", "deep", "volcano", "space"][zone]);
     if (painted) { g.fillStyle = "#0a0d2652"; g.fillRect(-400, -40, 1520, 1100); }
+    g.restore();
+    if (painted) dawn = Math.min(1, dawn + 0.065);
     for (let i = 0; !painted && i < 46; i++) {
       const y = 130 + ((i * 137) % 860);
       oval(g, (i * 211) % 720, y, 1.6 + (i % 3), 1.6 + (i % 3), i % 4 ? "#ffffff55" : look.glow + "aa");
@@ -467,7 +491,7 @@ export function table(c: GameCtx) {
         g.restore();
         g.restore();
         const w = call?.options[i];
-        if (w && !(gone?.ok && gone.i === i)) c.item(g, w, call!.mode, p.x, p.y, 84, { box: 94, hl: +(c.hintOn && w === call!.target) });
+        if (w && !(gone?.ok && gone.i === i)) c.item(g, w, call!.mode, p.x, p.y, 96, { box: 104, hl: +((c.hintOn || gone?.ok === false) && w === call!.target) });
         else text(g, "★", p.x, p.y, 56, "#ffe37a");
         g.restore();
       }
@@ -475,8 +499,8 @@ export function table(c: GameCtx) {
       const x = tail(),
         s = Math.cos(t * (0.75 + level * 0.03));
       let snake = true; // the snake that sweeps in front of the doors
-      for (let i = 9; i >= 0 && snake; i--) snake = art(g, i ? (zone === 3 ? "snakeviolet" : "snakebody") : zone === 3 ? "snakeheadviolet" : "snakehead", x - s * i * 26, gy + 74 + Math.sin(t * 5 + i * 0.7) * 9, (i ? 56 : 74) - i * 3, { rot: i || s > 0 ? 0 : Math.PI });
-      for (let i = 9; i >= 0 && !snake; i--) oval(g, x - s * i * 26, gy + 74 + Math.sin(t * 5 + i * 0.7) * 9, 30 - i * 2, 27 - i * 2, i % 2 ? look.hide : look.belly);
+      for (let i = 9; i >= 0 && snake; i--) snake = art(g, i ? (zone === 3 ? "snakeviolet" : "snakebody") : zone === 3 ? "snakeheadviolet" : "snakehead", x - s * i * 26, gy + 91 + Math.sin(t * 5 + i * 0.7) * 5, (i ? 43 : 55) - i * 2, { rot: i || s > 0 ? 0 : Math.PI });
+      for (let i = 9; i >= 0 && !snake; i--) oval(g, x - s * i * 26, gy + 91 + Math.sin(t * 5 + i * 0.7) * 5, 30 - i * 2, 27 - i * 2, i % 2 ? look.hide : look.belly);
       if (!snake) poly(g, "#f4e6c2", x + s * 20, gy + 52, x + s * 66, gy + 74, x + s * 20, gy + 98);
     }
     for (const p of pops) {
@@ -517,7 +541,7 @@ export function table(c: GameCtx) {
           const m = seat(i, spots[q]);
           oval(g, m.x, m.y + 32, 7, 7, Math.abs(u - spots[q]) < 0.095 ? "#ffe37a" : "#ffffff88");
         }
-      if (burn[i] > 0) for (let q = 0; q < 5; q++) text(g, "🔥", X + k * (20 + q * 28), py - 14 + Math.sin(t * 12 + q) * 6, 30);
+      if (burn[i] > 0) for (let q = 0; q < 5; q++) art(g, "pbfire", X + k * (20 + q * 28), py - 14 + Math.sin(t * 12 + q) * 6, 38);
     });
     for (const e of embers) {
       oval(g, e.x, e.y, 26, 26, "#ff7a2a88");
@@ -530,7 +554,7 @@ export function table(c: GameCtx) {
         a = seat(side, u),
         e = i >= 0 ? gate(i, t) : { x: clamp(360 + (side ? -1 : 1) * (0.57 - u) * 860, 60, 660), y: gy + 70 };
       for (let k = 1; k < 14; k++) {
-        const f = k / 14;
+        const f = (k / 14) * (i >= 0 ? 0.8 : 1);
         oval(g, a.x + (e.x - a.x) * f, a.y + (e.y - a.y) * f, 5, 5, i >= 0 ? "#ffe37a" : "#ffffff66");
       }
       if (i >= 0) ring(g, e.x, e.y, (boss ? 92 : 82) + Math.sin(t * 12) * 3, "#ffe37a");
@@ -549,9 +573,13 @@ export function table(c: GameCtx) {
       g.restore();
     }
     if (boss && mode !== "won") text(g, "●".repeat(hp), 360, 170, 30, "#ffe37a");
-    // the thumb that matters right now
-    if (mode === "ready") text(g, "👆", 360, 850 + Math.sin(c.t * 5) * 10, 62);
-    else if (mode === "roll" && flips < 3 && target >= 0) text(g, "👆", side ? 600 : 120, 915 + Math.sin(c.t * 12) * 6, 58);
+    // Pulse the launch ball or the actual pivot under the active thumb.
+    if (mode === "ready" || (mode === "roll" && flips < 3 && target >= 0)) {
+      const launchCue = mode === "ready";
+      const x = launchCue ? b.x : px[side], y = launchCue ? b.y : py;
+      ring(g, x, y, 39 + 8 * Math.sin(c.t * 6), "#fff4a8");
+      ring(g, x, y, 49 + 8 * Math.sin(c.t * 6), "#ffdb6577");
+    }
     if (mode !== "won") dread(g, Math.max(red * 0.75, mode === "roll" && u > 0.9 ? 0.35 : 0));
     g.restore();
   }
