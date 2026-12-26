@@ -5,7 +5,7 @@
 | 03 La Aldea de la Moralidad | ✓ | review | — | — | 69b80457 | 5·5·3·6·7·6 | 8·9·8·8·7·8 | 24/24 |
 | 04 El Monte Sinaí | ✓ | review | — | — | 38146911 | 4·4·3·6·6·6 | 8·9·8·8·7·8 | 24/24 |
 | 05 La Puerta Estrecha | ✓ | review | — | — | 12d6283b | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
-| 06 La Casa del Intérprete | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
+| 06 La Casa del Intérprete | ✓ | review | — | — | 282ab1fa | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
 | 07 La Sala del Polvo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
 | 08 El Cuarto de Pasión y Paciencia | ✓ | — | — | — | dc9c07a6 | — | — | 21/24 |
 | 09 El Fuego tras el Muro | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
@@ -162,11 +162,21 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — Fly right through the picture and meet the Interpreter in the morning light.
 - Replay — Pick up the shard by the bell, then take the high shelves over the lift and the way above the workshop.
 - Before — Six minutes. The same shelves everywhere, seven seconds of waiting on the plane and a long interruption between finding the key and freeing the musician. Some words heard once. 26 and 29 timing failures.
+- After — The jump to avión rings the bell, boards the plane and carries you over the fountain. Removed the crate that caught you after landing or on the return. The same plane banks between pictures.
+- Checks — Six matches and 18 guessing losses on the first gallery pass. Retested the single gesture in Chromium and WebKit both ways. Six wild runs. Both final films have 222 frames. Voice 43% of 236–237 s. 92 test runs passed.
+- 1–3 — Clear signs and a single gesture. Guessing loses. Correction is local. No second hand press to board.
+- 4–6 — At least three hearings each, 853 ms minimum after the clip. One bell call leaves space for the balloon. The family reunion and picture belong here. Retention untested.
+- 7–9 — The gold frame grows and you fly into it. The Interpreter appears in daylight. The rooms change colour but still share the same shelves.
+- 10–12 — Hero whole, small upright at 64 px. Brief captions. I would replay to catch the shard above the lift.
+- Open — The lift and chest come quickly together. Check a new player can follow both.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Heart lost just past the plane | 6 | The recording held Action through a crate. Moving it earlier blocked the return trip. Removed it and let either direction choice start the crossing automatically. | paired, road-landing |
+| Second bell call started on landing | 6 and shared coach | Cue consecutive rebounds with the button. Discard an instruction still waiting when the action has passed. | road-ear checks task and step at playback |
+| Written signs skipped in later flights | Shared recall | Fly left or right to two written signs. Wait safely in the middle and repeat the word. | portal-delay, road-fair |
 | Two drum beats buried the repeated command | 5 | The second drum lights the same button and the beat can be heard. The new shield changed running time. Recorded five more walking frames after the key | road-ear, paired-replay |
 | False failures on guesses | 4 | The observer scored choices before seeing the bar. Wait for the reference, then score the independent guess against the learning record. All 24 reruns passed | road-fair, ROTATE also passed the jump, room change, flight and summit |
 | Falling rocks took hearts during speech | 4 | The three lamps catch the stone. Use the armor clock for falling rocks on every side road | paired, road-ear |
