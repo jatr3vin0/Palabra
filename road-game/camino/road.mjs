@@ -333,7 +333,9 @@ function portal(main    ,gates             ,setup            ,finish         ){
   // the word: a hologram while learning, the big reveal after the choice
   const right=gate.options.find(o=>o.right)
   // how many gates this flight has, and which one this is
-  const start=setup.finale?Math.floor(turn/5)*5:0,end=setup.finale?Math.min(start+5,gates.length):gates.length
+  const lastFive=Math.max(0,gates.length-5)
+  const start=!setup.finale?0:turn>=lastFive?lastFive:Math.floor(turn/6)*6
+  const end=!setup.finale||turn>=lastFive?gates.length:Math.min(start+6,lastFive)
   if(gates.length>1)for(let i=start;i<end;i++){const x=W/2+(i-(start+end-1)/2)*44,y=338,done=i<turn||i===turn&&s.phase==='hit';c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle=done?'#ffd25a':'#070a2ccc';c.fillRect(-9,-9,18,18);neon(i===turn?'#ffffff':glow,2.4,1,()=>{c.beginPath();c.rect(-9,-9,18,18)});c.restore()}
   const holo=(size       ,y       ,color       ,word        )=>{
    if(!right||size<8)return
@@ -17053,7 +17055,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  if(pairs||fieldMode(course.id))s.engaged=true
  let cards                                         
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
- const stops=new Set(light?[9,14,19,24]:host.gate||host.gates?portalStops(course,journeyGuide[course.id]):[])
+ const stops=new Set(light?[12,17,22]:host.gate||host.gates?portalStops(course,journeyGuide[course.id]):[])
  const marks=[...stops]
  let asked=0,gateway                               =null,arrival=0,arriving=false,warm=0,streak=0,easing=1,flash=1
  // The first moments in a new place are safe: nobody loses a heart to something they could not see coming.
@@ -17066,12 +17068,13 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const missedWords=new Set        ()
  const spokenAt=new Map               ()
  const wallTime=()=>performance.now()/1000
+ function cooldown(es       ){return light?Math.max(0,20.2+(spokenAt.get(es)??-99)-wallTime()):0}
  function recallFlight(){
   finalFlight=true
   const words=tasks.map(t=>t[0])
   // The final run builds from older targets to the newest. Each of the
   // five newest returns again after the intervening gates.
-  const order=[12,13,14,15,20,21,22,23,16,24,17,18,19]
+  const order=[14,15,16,17,20,21,22,23,18,24,19]
   const flight=host.recall (order.map(i=>words[i]),false)
   const final=host.recall (words.slice(-5),true)
   const missed=host.recall ([...missedWords].filter(w=>!words.slice(-5).includes(w)),true)
@@ -17080,11 +17083,14 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  function openGateway(){
   stops.delete(s.n)
   // the words of the stretch just walked: they were shown on the road, here they are asked
-  const until=light?asked+5:s.n
+  const until=light?s.n-8:s.n
   const met=[...new Set(tasks.slice(asked,until).map((t    )=>t[0]          ))]
   const one=host.gates?null:host.gate?.(),gates=host.gates?host.gates(met):one?[one]:[]
   asked=until
   if(light)gates.push(...host.recall (met.filter(es=>!gates.some(g=>g.es===es)),false))
+  // A recent echo might still be ringing. Let an older gate lead,
+  // retaining all three of the engine's questions.
+  if(light)gates.sort((a,b)=>cooldown(a.es)-cooldown(b.es))
   return enterFlight(gates,false)
  }
  function enterFlight(gates             ,finale        ){
@@ -17094,7 +17100,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d') .drawImage(canvas,0,0)}catch{shot=null}
   const first=!!host.firstGate?.()
   for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;if(!right)missedWords.add(g.es);reply(right)}}
-  gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:es=>light?Math.max(0,20.2+ (spokenAt.get(es)??-99)-wallTime()):0,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(es,wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name           ),lose:notify},()=>{
+  gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(es,wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name           ),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
    arriving=!finale;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
@@ -17234,8 +17240,8 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(f.age-f.answer<(f.ok?.48:1.13))return
   fork=null;s.picking=false;s.flight=null;clear();s.trace=0;lesson.at=seconds-LESSON
   arriving=false;warm=0;shelter(.9)
-  if(light&&s.n>=13){
-   const es=tasks[s.n-13][0]
+  if(light&&s.n>=5){
+   const es=tasks[s.n-5][0]
    const option=host.pair (es,'',[...shownHere]).find(o=>o.right)
    if(option){
     returning={option,at:wallTime()}
@@ -17416,18 +17422,22 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  /** One instruction at a time, always spoken: when it changes, and again when the player seems stuck. */
  function coaching(dt       ){
   if(s.done||show?.busy()||gateway||study.open||fork)return
+  if(returning&&wallTime()-returning.at>=1.24)returning=undefined
   const word=extra?'':game.task()[0],now=cue(extra?extra.tip||'':pathCall(game,side,course.id),word)
   if(!extra&&!near())now.press=now.press.filter(p=>p==='left'||p==='right'||p==='up'&&/Salta/.test(now.es))
   if(pairs&&!extra&&!side){
    const b=game.goal()
    if(b?.move==='press'&&game.task()[3].some((p    )=>p.move==='miss'&&p.z===b.z))now.press=now.press.filter(p=>p!=='down')
   }
+  // Show the thumb cue immediately. A short automatic follow-through
+  // (milk smashing the boxes, for instance) needs no second command.
+  if(light&&!extra&&(!game.goal()||returning||s.phase>0&&!now.press.length))now.es=''
   lastCue=now
   const b=controls().s       ,label=String(b.nearLabel||'').toLowerCase()
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<.12)return;spoken=key;still=quiet=0
-   if(light&&(!now.press.length||returning||!game.goal()))return
+   if(light&&!extra&&(returning||!game.goal()||s.n>=5&&!now.press.length))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(seconds-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,seconds);say(now.es,'task');return}
