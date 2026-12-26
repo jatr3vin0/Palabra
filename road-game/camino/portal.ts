@@ -14,9 +14,9 @@ const portalEase=(n:number)=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*
 /** `gates`: asked one after the other in the same flight; every next one comes faster and pays more. */
 export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>void){
  let gate=gates[0],turn=0,chain=0
- const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4
+ const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5
  let sparks=0
- const [glow,warm,deep]=garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -61,6 +61,10 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(gallery&&setup.finale&&turn>=gates.length-5){
+    sparks++
+    setup.lose(turn===gates.length-1?'bell':'grow')
+   }
    if(garden&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose(turn===gates.length-1?'effect':'grow',turn===gates.length-1?'unlock':undefined)
@@ -121,7 +125,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -147,7 +151,36 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(garden&&painter){
+  if(gallery&&painter){
+   const through=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.85):0
+   const lit=setup.finale?Math.max(0,sparks-(s.phase==='hit'&&s.right?1-portalEase(age/.4):0)):0
+   c.save();c.translate(L,T)
+   painter.back(c,FW,FH,5,0,Math.sin(s.travel*.088)*60,.75)
+   c.fillStyle='rgba(29,15,65,'+(.64-lit*.08)+')';c.fillRect(0,0,FW,FH)
+   c.restore()
+   // The framed landscape on the workshop wall becomes a way out.
+   const frameSize=150+lit*66+through*Math.max(FW,FH)*1.8
+   c.save();c.translate(W/2,portalEye+frameSize*.4)
+   painter.prop(c,'picture',frameSize,frameSize,s.t)
+   c.restore()
+   if(through){
+    c.save();c.globalAlpha=portalEase(through*1.7)
+    c.translate(L,T);painter.back(c,FW,FH,4,0,0,.7);c.restore()
+    c.save();c.translate(W/2,portalEye+206);c.globalAlpha=through
+    painter.prop(c,'cast:interprete',250*through,320*through,s.t);c.restore()
+   }
+   // Things the child brought through these rooms float out of their frames.
+   for(let j=0;j<6;j++){
+    const f=(s.travel*.05+j/6)%1,u=f*f
+    const side=j%2?1:-1,x=W/2+side*(135+u*FW*.57)
+    const size=44+u*188
+    if(x+size<L||x-size>L+FW)continue
+    c.save();c.globalAlpha=(1-through)*portalEase(f*6)
+    c.translate(x,portalEye+55+u*230+42*Math.sin(s.t*2+j))
+    c.rotate(side*(.2+Math.sin(s.t+j)*.24))
+    painter.prop(c,['book','balloon','violin','butterfly','bell','picture'][j],size,size,s.t);c.restore()
+   }
+  }else if(garden&&painter){
    const opening=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.74):0
    const dusk=setup.finale?.74:main.n<15?.24:main.n<20?.44:.6
    const path=setup.finale?portalEase((finishRun+1)/5):0
@@ -344,7 +377,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -400,6 +433,11 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  if(gallery&&painter){
+   c.save();c.translate(hx,hy+95+bob);c.rotate(s.lean*.32+.065*Math.sin(4*s.t))
+   if(s.lean>=0)c.scale(-1,1)
+   painter.prop(c,'plane',252,141,s.t);c.restore()
+  }
   if(river&&painter){
    const tilt=.065*Math.sin(4*s.t)+.12*s.lean
    c.save();c.translate(hx,hy+48+bob);c.rotate(tilt)
