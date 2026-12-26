@@ -17,8 +17,9 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  const two=()=>gate.options.length===2
  const laneOf=(index:number)=>two()?(index?1:-1):index-1
  const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8,bath=setup.swift&&setup.id===9
+ const workshop=setup.swift&&setup.id===10
  let sparks=0,heading=1
- const [glow,warm,deep]=bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -63,6 +64,10 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(workshop&&setup.finale&&turn>=gates.length-5){
+    sparks++
+    setup.lose(turn===gates.length-1?'bell':'gem')
+   }
    if(bath&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose(turn===gates.length-1?'bell':'splash')
@@ -146,7 +151,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -172,7 +177,34 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(bath&&painter){
+  if(workshop&&painter){
+   const opening=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.95):0
+   const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
+   const x=W/2,y=portalEye+40
+   c.save();c.translate(L,T);painter.back(c,FW,FH,10,0,s.travel*17,.58-.45*opening)
+   c.fillStyle='rgba(29,10,37,'+(.66-.4*opening)+')';c.fillRect(0,0,FW,FH);c.restore()
+   // Five pairs of wooden shutters. Only the word opens the next pair.
+   const r=124+score*40+opening*215
+   const light=c.createRadialGradient(x,y-70,0,x,y-70,r)
+   light.addColorStop(0,'#fff5ab');light.addColorStop(.38,'#ffb331ae');light.addColorStop(1,'#ea6c0000')
+   c.fillStyle=light;c.fillRect(x-r,y-70-r,r*2,r*2)
+   c.save();c.translate(x,y+opening*50);c.rotate(.065*Math.sin(s.t*3))
+   painter.prop(c,'crown',174+score*27+opening*155,330,s.t);c.restore()
+   for(const side of [-1,1]){
+    for(let j=0;j<5;j++){
+     const slide=portalEase(Math.max(0,Math.min(1,score-j)))
+     c.save();c.translate(x+side*(167+slide*241+opening*180),y+46-60*j)
+     painter.prop(c,'plank',336,68,s.t);c.restore()
+    }
+    for(let j=0;j<4;j++){
+     const f=(s.travel*.035+j*.25)%1,u=230+f*f*450
+     if(u>FW/2+136)continue
+     c.save();c.translate(x+side*u,portalEye+90+560*f*f);c.globalAlpha=Math.min(1,f*9,6*(1-f))
+     c.rotate(side*Math.cos(f*4)*.18)
+     painter.prop(c,j%2?'art:r-hayrack':'basket',126+172*f,95+140*f,s.t);c.restore()
+    }
+   }
+  }else if(bath&&painter){
    const open=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.93):0
    const lifted=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
    c.save();c.translate(L,T);painter.back(c,FW,FH,9,0,Math.sin(s.t*.45)*92,.31)
@@ -527,7 +559,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -601,6 +633,10 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  if(workshop&&painter){
+   c.save();c.translate(hx,hy+113+bob);c.rotate(.18*s.lean)
+   painter.prop(c,'basket',235,148,s.t);c.restore()
+  }
   if(bath&&painter){
    painter.jet(c,hx,T+FH,hy+41+bob,114,s.t)
    c.save();c.translate(hx,hy+85+bob);c.rotate(.12*s.lean)

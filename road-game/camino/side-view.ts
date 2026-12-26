@@ -350,6 +350,22 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    at(x+3*size,Y(1.2),.021*size,()=>draw('gear',s.halt?0:t));
   }
   still=false;
+  if(s.paired&&painted&&painter){
+   dimRoom('rafters',s.room===1,'#3b266b',.34)
+   for(let j=13;j<a.width;j+=28){
+    if(X(j)<-size*3||X(j)>W+size*3)continue
+    c.save();c.translate(X(j),Y(0))
+    painter.prop(c,j===13&&!s.room?'cast:hombre':yard?'art:r-haystack':'art:r-hayrack',size*2.8,size*2.45,t);c.restore()
+    if(j===13){
+     const y=Y(5.3+.14*Math.sin(t*3))
+     c.save();c.translate(X(j),y)
+     const ray=c.createRadialGradient(0,0,2,0,0,2*size)
+     ray.addColorStop(0,'#fffab1');ray.addColorStop(1,'#ffbd3900')
+     c.fillStyle=ray;c.fillRect(-2*size,-2*size,4*size,4*size)
+     painter.prop(c,'crown',size*1.4,size,t);c.restore()
+    }
+   }
+  }
   if(s.room===3&&!s.steady)line('#fbc16b',size*.43,X(44),Y(4),X(57),Y(8));
   if(s.room===1)for(const x of [41]){line('#d8a765',4,X(x),0,X(x),Y(4.9));at(X(x),Y(4.5),.023*size,()=>draw('basket'))}
   if(s.travel){
@@ -692,7 +708,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
  }
  const paint=(x:number,y:number,k:string,z=1)=>at(X(x),Y(y),size*.013*z,()=>draw(k,t));
- for(const p of items[s.room])if(!p.taken&&p.x>cx-2&&p.x<cx+v+2){
+ for(const p of items[s.room])if((!p.taken||p.art==='rake')&&p.x>cx-(p.art==='rake'?7:2)&&p.x<cx+v+(p.art==='rake'?7:2)){
   if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady)){paint(p.x,p.y,'lock');continue}
   if(p.art==="jet"){if(!painter?.jet(c,X(p.x),Y(0),Y(2+2*g.tray(p.x)),size*.8,g.s.clock))line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
   if(p.art==="awning"){at(X(p.x),Y(.5),size*.02,()=>{c.rotate(.24*g.tray(p.x));for(let k=-3;k<3;k++)box(20*k,0,20,15,k%2?(s.roofs&&g.tray(p.x)>0?"#39d880":clay):cream,4)});continue}
@@ -715,6 +731,17 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   if(s.peak&&p.art==='rail')continue
   if(p.art==='rake'){
     const x=g.rakeX(p.x);
+    if(s.paired&&painter){
+     if(X(x)<-size*2||X(x)>W+size*2)continue
+     c.save();c.translate(X(x),Y(p.y))
+     c.globalAlpha=.86
+     painter.prop(c,'pile',size*1.9,size*.78,t)
+     if(!p.taken&&!s.halt){
+      c.translate(0,-size*(1.92+.14*Math.cos(t*4)))
+      painter.prop(c,'coin',size*.81,size*.81,t)
+     }
+     c.restore()
+    }
     line('#ffd8869a',3,X(p.x-6),Y(p.y),X(p.x+6),Y(p.y));
     line(brown,size*.15,X(p.x),Y(p.y+7.8),X(x),Y(p.y+.55));
     box(X(x-.87),Y(p.y+.71),size*1.74,size*.26,s.halt?aqua:clay);
