@@ -16,7 +16,7 @@
 | columnas | ✓ | | | | columnas: own sounds, clean field |
 | pildoras | ✓ | | | | pildoras: own sounds, clean field |
 | carriles | ✓ | | | | carriles: own sounds, clean field |
-| burbujas | | | | | |
+| burbujas | ✓ | | | | burbujas: own sounds, clean field |
 | adivina | | | | | |
 | buscaminas | | | | | |
 | calle | | | | | |
@@ -86,3 +86,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **columnas** Moved the shared puzzle rail clear of rotation. Solver now releases after four seconds through the same function as a tap, since ten ignores returned coordinates. Glass landings, harp refraction and rising chain chimes. Removed false timer and duplicate swoops. WebKit confirmed rightmost amarillo then a hard drop. All ten still share one cave, a round two priority. 28 contract cases, six clean inspections.
 - **pildoras** Cures burst on the treated cell, update counts immediately and stay silent on empty sweeps. Larger dose count, slide, switch, plate, bubbles, power and ward bell. WebKit level 10 wrong moneda cost one heart. After changes ciudad plus a blue drop removed four of sixteen. Ward layouts still need stronger identities. 28 contract cases, six clean inspections.
 - **carriles** Eased level 10 camera cuts in both orientations. Kept pictures above the rider, removed duplicate answer sounds and stale prompt, added material impacts, coin and landing cues. WebKit early duck hit the beam because coins consumed it. Replayed the same timing after buffering through coins and passed me peino with all three hearts. 28 contract cases, six clean inspections.
+- **burbujas** Preserved edge bubbles on descent by shifting lattice parity. Count only newly detached bubbles. Larger choices, stereo banks, freeze, gear, cascade and guard cues. WebKit primavera dropped a center shot on the guide. Split aiming from firing after a contract error. The strategy uses the same aim and still presses controls. Three consecutive contract passes. 28 contract cases, six clean inspections.

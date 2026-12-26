@@ -905,7 +905,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
             turn = (blind ? 1 : pick()) - state.rail;
             if (!turn && state.age < 4) turn = null;
           } else {
-            const shot = scene.solve();
+            const shot = state.plan();
             const theta = Math.max(-2.95, Math.min(-0.19, Math.atan2(Math.min(-60, shot.y - 700), shot.x - 360)));
             if (Math.abs(theta - state.angle) > 0.028) turn = theta - state.angle;
           }
