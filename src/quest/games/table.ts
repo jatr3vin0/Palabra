@@ -193,6 +193,17 @@ export function table(c: GameCtx) {
     b.vy = 170;
     go("fly");
   }
+  function lightPin(p: typeof pops[number]) {
+    if (p.lit) return;
+    p.lit = true;
+    c.fx.burst(p.x, p.y, look.glow, 9);
+    if (!pops.every(pin => pin.lit)) return;
+    net = Math.min(2, net + 1);
+    rescue = 0.85;
+    burn[0] = burn[1] = 0;
+    cue("power", 360, 0.62);
+    for (const pin of pops) pin.lit = false;
+  }
   function arrive() {
     const i = shot;
     shot = -1;
@@ -215,6 +226,15 @@ export function table(c: GameCtx) {
       repeats = lastHit === i ? repeats + 1 : 1;
       lastHit = i;
       chain++;
+      // Route the tunnel's current to the nearest dark cap on that side.
+      let nearest: typeof pops[number] | undefined;
+      for (const p of pops)
+        if (!p.lit && (!nearest || Math.abs(p.x - to.x) < Math.abs(nearest.x - to.x))) nearest = p;
+      if (nearest) {
+        nearest.hit = 0.25;
+        cue(chime, nearest.x, 0.38, (nearest.x - 360) / 55);
+        lightPin(nearest);
+      }
       // Three consecutive bell strikes refill a lost heart twice per table.
       if (chain === 3 && repairs < 2 && c.lives < fullLives) {
         c.lives++;
@@ -271,15 +291,7 @@ export function table(c: GameCtx) {
           if (p.hit > 0) continue; // A compressed cap rebounds silently until reset.
           p.hit = 0.25;
           cue(chime, p.x, 0.42, (p.x - 360) / 55);
-          if (!p.lit) {
-            p.lit = true;
-            if (pops.every(pin => pin.lit)) {
-              net = Math.min(2, net+1);
-              rescue = 0.85;
-              cue("power",360,0.62);
-              for (const pin of pops) pin.lit = false;
-            }
-          }
+          lightPin(p);
           c.fx.burst(b.x, b.y, look.glow, 7);
         }
       }
@@ -563,12 +575,21 @@ export function table(c: GameCtx) {
       for (let i = 9; i >= 0 && !snake; i--) oval(g, x - s * i * 26, gy + 91 + Math.sin(t * 5 + i * 0.7) * 5, 30 - i * 2, 27 - i * 2, i % 2 ? look.hide : look.belly);
       if (!snake) poly(g, "#f4e6c2", x + s * 20, gy + 52, x + s * 66, gy + 74, x + s * 20, gy + 98);
     }
+    for (let i = 1; i < pops.length; i++) {
+      const a = pops[i - 1], z = pops[i];
+      const live = rescue > 0 || (a.lit && z.lit);
+      line(g, a.x, a.y, z.x, z.y, "#071829aa", 13);
+      line(g, a.x, a.y, z.x, z.y, live ? "#a0ffeb" : "#d2eaff55", live ? 7 : 3);
+    }
     for (const p of pops) {
       const k = 1 + p.hit * 0.8;
       g.save();
       actor(g, p.x, p.y);
       oval(g, p.x, p.y + 5, 37 * k, 37 * k, "#00000066");
-      if (p.lit || rescue > 0) ring(g,p.x,p.y,46,look.glow);
+      if (p.lit || rescue > 0) {
+        ring(g, p.x, p.y, 46, "#a0ffeb");
+        ring(g, p.x, p.y, 50 + 3 * Math.sin(6 * t), look.glow);
+      }
       if (art(g, cap, p.x, p.y, 82 * k)) { if (p.hit) ring(g, p.x, p.y, 42 * k, "#ffffff"); g.restore(); g.restore(); continue; }
       oval(g, p.x, p.y, 35 * k, 35 * k, p.hit ? "#ffffff" : look.rail);
       oval(g, p.x, p.y, 25 * k, 25 * k, look.sky[1]);

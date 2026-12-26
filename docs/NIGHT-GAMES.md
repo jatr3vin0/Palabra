@@ -40,7 +40,7 @@
 | comecocos | ✓ | ⚠ | | | comecocos: ten different levels, bite into side chambers and reverse the hunt |
 | tunel | ✓ | ⚠ | | | tunel: ten different levels, drill through ten cores and escape the spike ring |
 | selva | ✓ | ⚠ | | | selva: ten different levels, break the guardian shield with a drone convoy |
-| flipper | ✓ | ⚠ | | | flipper: ten different levels, light the bumper bank and break three dragon rubies |
+| flipper | ✓ | ⚠ | | ✓ | flipper: route tunnel strikes through a bank of rescue lights |
 | comando | ✓ | ⚠ | | | comando: ten different levels, rescue a squad to breach the orbital fortress |
 | meteoros | ✓ | ⚠ | | | meteoros: ten different levels, collapse the carrier with a tractor lock |
 | rayo | ✓ | ⚠ | | | rayo: ten different levels, wire the trench guns into a flagship strike |
@@ -1708,3 +1708,7 @@ Considered a longer fuse, a blast preview and a reachable refuge. Chose boots on
 ### invasores
 
 Considered a wider beam, a slower last attacker and tapping a moving attacker to intercept. Chose intercept. Steering cancels it. Before, three thin rays left you estimating contact. Both after sheets still mostly catch the shared demo and active volley. An extra WebKit L10 close-up showed the aim brackets around vulnerable rows. Separate far-drone presses at 1/5/10 moved the ship and fired once each. 37 contracts passed, no FAST. Concurrent WebKit GPU crashes also here. Serial 1/5/10 taps passed. Shared start panel remains.
+
+### flipper
+
+Considered larger pins, extra drains and powering the rescue bank from the chosen tunnel. Chose the bank. Each success lights the closest dark bumper. Finishing the bank also cools both paddles. Before, a lucky rebound was the only way to advance that bank. Compared both sheets, the lit links are especially clear at 6 and 10. Sideways individual bell caps still look small. 28 contracts and all three serial WebKit tap checks passed. No FAST.
