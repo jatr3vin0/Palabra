@@ -258,6 +258,7 @@ export function hourAct(...args:Parameters<typeof scene>){
     const a=i*Math.PI/6
     const x=Math.cos(a),y=Math.sin(a)
     line('#715d69',u*.048,X(5.04+2.75*x),Y(1.95+1.44*y),X(5.04+2.95*x),Y(1.95+1.57*y))
+    c.fillStyle='#4a3340';c.font=`800 ${u*.38}px system-ui`;c.textAlign='center';c.fillText(String((14-i)%12+1),X(5.04+2.42*x),Y(1.95+1.2*y)+u*.13) // a clock face with its numbers
    }
    line('#397d85',u*.104,X(5.04),Y(1.95),X(m.x),Y(m.y))
    line('#a3465f',u*.098,X(5.04),Y(1.95),X(h.x),Y(h.y))
