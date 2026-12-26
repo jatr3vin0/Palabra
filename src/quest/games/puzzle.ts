@@ -731,6 +731,19 @@ function puzzle(v: Variant): GameDef {
         const v = grid[y]?.[x];
         return v?.kind === "virus" && v.k === k;
       }
+      let savedWard = 0;
+      // Read the same contact geometry as the landing. No target is
+      // chosen for the player. Both sides may contain usable doses.
+      function treatment(p: Piece, col: number) {
+        if (!fits(grid, p.cells, col, p.r, C, R)) return false;
+        const r = dropRow(p, col);
+        for (const q of p.cells) {
+          const x = col + q.dc, y = r + q.dr;
+          for (let j = 0; j < (serum ? 6 : 4); j++)
+            if (contact(x + (j < 4 ? dx[j] : j === 4 ? -1 : 1), y + (j < 4 ? dy[j] : 1), q.cell.k)) return true;
+        }
+        return false;
+      }
       function inject(x: number, y: number, k: number): number {
         if (!contact(x, y, k)) return 0;
         const a = grid[y][x]!;
@@ -1246,6 +1259,19 @@ function puzzle(v: Variant): GameDef {
       const take = () => {
         const p = nextP;
         nextP = queue.shift()!;
+        // Mix the incoming prescription before its first preview. A
+        // rotation cannot help if neither half matches a surviving strain.
+        if (lab && !special && !core && infection) {
+          let color = -1;
+          scan: for (const row of grid) for (const a of row) if (a?.kind === "virus") {
+            color = a.k;
+            if (color === nextP.cells[0].cell.k || color === nextP.cells[1].cell.k) {
+              color = -1;
+              break scan;
+            }
+          }
+          if (color >= 0) nextP.cells[pid % 2].cell.k = color;
+        }
         queue.push(generate());
         return p;
       };
@@ -1520,6 +1546,10 @@ function puzzle(v: Variant): GameDef {
             if (fever >= 3) {
               slow = 5;
               serum = true;
+              if (!special) {
+                extraDoses += 2;
+                ctx.fx.popup(98, 423, "+2", vitals);
+              }
               fever = 0;
               ctx.sfx("power", { vol: 0.65 });
             } else ctx.sfx("bubbles", { vol: 0.58, pitch: n * 2 });
@@ -1917,6 +1947,12 @@ function puzzle(v: Variant): GameDef {
         if (ctx.over || charged || rejected || !piece || phase !== "place") return;
         rail = i;
         charged = rd.options[(i + 3 - railShift) % 3] === rd.target;
+        if (lab && charged && !special && ward > savedWard + 1 && ctx.lives < startingHearts && ctx.combo >= 1) {
+          savedWard++;
+          rescue = 1;
+          ctx.lives++;
+          ctx.sfx("power", { vol: 0.5 });
+        }
         if (prism && charged && !special && redeemedLight < 2 && lights >= 3 * (redeemedLight + 1)
             && ctx.lives < startingHearts && ctx.combo >= 1) {
           redeemedLight++;
@@ -2018,7 +2054,7 @@ function puzzle(v: Variant): GameDef {
       return {
         update(dt) {
           if (ctx.over) return;
-          if (prism) rescue = Math.max(0, rescue - dt / ctx.speed);
+          if (prism || lab) rescue = Math.max(0, rescue - dt / ctx.speed);
           if (siege) {
             impact = Math.max(0, impact - dt);
             rescue = Math.max(0, rescue - dt / ctx.speed);
@@ -2171,7 +2207,10 @@ function puzzle(v: Variant): GameDef {
           if (painted() && !siege) { g.fillStyle = "#0a10288c"; for (const [x, w, h] of [[34, 116, lab ? 480 : 260], [548, 144, 470]]) { rr(g, x, 226, w, h, 22); g.fill(); } }
           if (steel) bridge(g);
           if (prism && !coronation) grotto(g);
-          if (lab) monitor(g);
+          if (lab) {
+            monitor(g);
+            if (rescue) art(g, puzzleArt.heart, 92, 576, 68);
+          }
           if (siege) fortress(g);
           g.save();
           g.fillStyle = "rgba(10,16,40,.72)";
@@ -2402,11 +2441,22 @@ function puzzle(v: Variant): GameDef {
             txt(g, "→", 380, 770, { size: 40, color: rampart });
             txt(g, "✹", 453, 770, { size: 65, color: GEM[k] });
           } else if (lab && piece) {
+            if (!dropping && phase === "place") {
+              let left = false, right = false;
+              const hit = treatment(piece, piece.c);
+              if (!hit) for (let col = 0; col < C; col++) {
+                if (col === piece.c || !treatment(piece, col)) continue;
+                if (col < piece.c) left = true;
+                else right = true;
+              }
+              const signal = hit ? "⇓" : left && right ? "↔" : left ? "⇐" : right ? "⇒" : "↻";
+              txt(g, signal, 360, 776, { size: 54, color: hit ? "#79ffbc" : "#ffdd72", stroke: "#0a1832", sw: 6 });
+            }
             for (let i = 0; i < 2; i++) {
               const k = piece.cells[i].cell.k;
-              drawCell(g, v, { k }, 200 + i * 218, 746, 52);
-              txt(g, "→", 278 + i * 218, 772, { size: 31, color: vitals });
-              drawCell(g, v, { k, kind: "virus" }, 304 + i * 218, 746, 52);
+              drawCell(g, v, { k }, 165 + i * 266, 746, 52);
+              txt(g, "→", 240 + i * 266, 772, { size: 31, color: vitals });
+              drawCell(g, v, { k, kind: "virus" }, 265 + i * 266, 746, 52);
             }
           } else if (prism && piece) {
             const tip = piece.cells[piece.cells.length - 1];
