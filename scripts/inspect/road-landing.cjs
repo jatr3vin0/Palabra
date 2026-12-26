@@ -112,14 +112,14 @@ const path=require('node:path')
     await p.waitForFunction(()=>__path.run.state().word==='martes'&&__path.run.state().picking,null,{timeout:7000})
     assert.equal(await p.evaluate(()=>answers.length),1)
    }
-   if(k===10){
+   if(k===10||k===14){
     const jump=p.locator('button[aria-label="Saltar"].pal-lit')
     for(let i=0;i<2;i++){
      await jump.waitFor({timeout:8000})
      await jump.tap()
      await jump.waitFor({state:'hidden',timeout:3000})
     }
-    await p.waitForFunction(()=>__path.run.state().word==='lunes'&&__path.run.state().picking,null,{timeout:7000})
+    await p.waitForFunction(next=>__path.run.state().word===next&&__path.run.state().picking,k===14?'señala':'lunes',{timeout:7000})
     assert.equal(await p.evaluate(()=>answers.length),1)
    }
    if(k===7||k===9){

@@ -306,6 +306,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Clear of the bar and controls, short calls. I would replay to search the roots.
 - Open — The sleepers use one repeated figure. Check recognition after a night away.
 
+## 15 · La Colina Dificultad
+
+- Story — Drink at the spring. Keep climbing the steep way even when Timorous turns back. Reach the refuge.
+- Signature — A cable race, a rolling rock or a hang glider. Take the glider. Catch air at the roof, jump the ridge train and finally fly from the terrace.
+- Curve — Climb to the house, bounce on a star, rest under the pine, slip through the cave and vault the rails.
+- Big moment — Volar sends the pilgrim out over the reservoir. Five words raise him on currents of air to the refuge.
+- Surprise — The glider opens above the last cliff and the peak drops away.
+- Replay — Take the low path under the house to the shard, then catch the gears and train chest.
+- Before — Big scenery and good vertical movement. Hard to judge the landings. 311–312 s and 29 timing problems including a hit during speech.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
