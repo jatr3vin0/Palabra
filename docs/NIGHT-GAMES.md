@@ -25,7 +25,7 @@
 | pompas | ✓ | | | | pompas: own sounds, clean field |
 | vuelo | ✓ | | | | vuelo: own sounds, clean field |
 | bombas | ✓ | | | | bombas: own sounds, clean field |
-| defensor | | | | | |
+| defensor | ✓ | | | | defensor: own sounds, clean field |
 | justa | | | | | |
 | ladrillos | | | | | |
 | zona | | | | | |
@@ -97,3 +97,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **pompas** FAST note clusters on 5–9 came from treating every captive as another correct answer. Grouped cascade sounds and announcements, separated gusts, ground, shield and elemental effects. Fixed repeated wind reversal while retrying. WebKit L8 tarde sent the hero right and cleared two enemies. No FAST on rerun. 28 contract cases, six clean inspections.
 - **vuelo** Kept pictures clear of wings at contact. Late picture taps have time to change altitude. Removed duplicate answer sounds and crowded medal strip. Wing, wind, flock, checkpoint and beat cues. WebKit honda gained a companion and shield. Faded checkpoint return after L10 abrupt camera cut. 28 contract cases, six clean inspections.
 - **bombas** Painted crates, larger pictures above the action, visible exit lock and blast warning. Material steps, kicks, enemy cues and rate-limited explosions. WebKit touched pictures and planted bombs at 1 and 10. 28 contract cases, six clean inspections.
+- **defensor** Revived an actual lost traveler when paying a heart. Larger fixed picture rail with matching port numbers, no idle redocking. WebKit missed cara, waited at the same port, rescued compañero with two hearts. L5 long pack lost to ramming during the approach. Extended visible protection through the four-second listening window, then three consecutive contract passes. Stereo flybys, bolts, pickup and enemy impacts. 28 contract cases, six clean inspections.
