@@ -52,12 +52,15 @@ exports.install=({policy,seed})=>{
   const cards=sheets.filter(z=>z.width>.04&&z.x>0&&z.x<1&&z.y>0&&z.y<1).sort((a,b)=>a.x-b.x)
   if(portal){
    if(cards.length===1&&cards[0].width>.105&&Math.abs(cards[0].x-.5)<.01&&word)memory.set(word,cards[0].key)
-   if(cards.length!==3){gateAge=0;return}
+   const pair=written.length===2&&written[0].x<.5&&written[1].x>.5&&Math.abs(written[0].y-written[1].y)<.02
+   if(pair)cards.splice(0,cards.length,...written)
+   else if(cards.length!==3){gateAge=0;return}
    if(++gateAge!==13)return
    const i=cards.findIndex(v=>v.key===memory.get(word))
    if(i<0&&policy==='match')window.unmatched??=[F,word,cards,memory.get(word)]
    ;(window.gatesSeen??=[]).push([F,word,i])
-   run.steer(policy==='match'?i-1:policy==='right'?1:policy==='random'?randomIndex(3)-1:-1)
+   const index=policy==='match'?i:policy==='right'?cards.length-1:policy==='random'?randomIndex(cards.length):0
+   run.steer(pair?(index===0?-1:1):index-1)
    if(window.inspectTurn){const po=run.debug().portal();window.gatesSeen.at(-1).push(po.s.lane,run.state().picking,run.state().busy)}
    return
   }

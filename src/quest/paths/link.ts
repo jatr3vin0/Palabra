@@ -210,14 +210,19 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
   // Bonus flights reuse words the child has already met. They never draw
   // from, append to or reorder the engine's three normal portal questions.
   const recall = (texts: string[], weakest: boolean): PortalGate[] => {
-    const seen = own.filter(w => practiced.has(w.id) && isPic(w.emoji));
-    const queue = texts.map(es => seen.find(w => w.es === es)).filter((w): w is Word => !!w);
+    const met = own.filter(w => practiced.has(w.id));
+    const seen = met.filter(w => isPic(w.emoji));
+    const queue = texts.map(es => met.find(w => w.es === es)).filter((w): w is Word => !!w);
     const rank = (w: Word) => {
       const card = rec(w.id);
       return card.box * 10 + card.right - card.wrong * 2 - (practiced.get(w.id)?.wrong ?? 0) * 5;
     };
     if (weakest) queue.sort((a,b) => rank(a) - rank(b));
     return queue.flatMap(target => {
+      if (!isPic(target.emoji)) {
+        const options = written(target);
+        return options.length === 2 ? [{es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}] : [];
+      }
       const choices = [target];
       for (const w of [...seen, ...familiar].map(w => ({w, draw: Math.random()})).sort((a,b) => a.draw-b.draw).map(e => e.w)) {
         if (choices.every(c => w.id !== c.id && w.emoji !== c.emoji && !clash(c,w))) choices.push(w);

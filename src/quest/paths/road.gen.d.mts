@@ -32,7 +32,7 @@ export type PathResult = { win: boolean; stars: 0 | 1 | 2 | 3; coins: number; sh
 export type PathState = {
   /** where the hero stands (feet, screen points) and how big a drawing unit is */ heroX: number; heroY: number; heroK: number; /** how tall he is on the screen */ heroH: number; /** hits the shield can still take · falls the helmet can still undo */ shield: number; revive: number; lives: number; maxLives: number; progress: number; coins: number; shards: number; task: number; tasks: number;
   /** Tasks at which a portal opens. */ portals: number[];
-  picking: boolean; portal: boolean; /** the path stands still until the player moves */ waiting: boolean; /** a word card is open */ cards: boolean; /** the path draws its own button row */ row: boolean;
+  picking: boolean; portal: boolean; twoLanes: boolean; /** the path stands still until the player moves */ waiting: boolean; /** a word card is open */ cards: boolean; /** the path draws its own button row */ row: boolean;
   word: string; /** the word has been found: its picture may be shown */ known: boolean; /** a word met for the first time: its picture leaps out while it is said */ fresh: boolean; /** the spoken instruction */ line: string; /** the sentence of the chapter card that is open, and how many pictures the card draws itself */ card: string; cardArt: number;
   /** buttons that do the job now: left right up down hold */ press: string; /** picture for the action button */ grip: string;
   /** a change of scene is playing */ busy: boolean; scene: string; /** walks while the thumb rests on the pad (path 1) */ steer: boolean;
