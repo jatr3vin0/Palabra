@@ -11,7 +11,7 @@
 | 09 El Fuego tras el Muro | ✓ | review | — | — | 1e5cb3ba | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/25 |
 | 10 El Baño del Jardín | ✓ | review | — | — | dba31034 | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
 | 11 El Cuarto del Hombre del Rastrillo | ✓ | review | — | — | b510e975 | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
-| 12 El Camino del Muro de la Salvación | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
+| 12 El Camino del Muro de la Salvación | ✓ | review | — | — | 3c0b3f1f | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
 | 13 La Cruz | ✓ | — | — | — | dc9c07a6 | — | — | 20/25 |
 | 14 La Hondonada de los Tres Durmientes | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
 | 15 La Colina Dificultad | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
@@ -264,11 +264,20 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The wall races past while the arch grows large enough to swallow the cart.
 - Replay — Ride the left parapet for its shard and reach the chest on the sunny stretch.
 - Before — Sunny but almost empty with hedges the size of the wall. Three roller impacts, two hearts lost. 317–319 s and 28 timing failures.
+- After — Coast from the empty bag into a lit leap to zero. The wall rises, Hipocresía peeks over it, the rollers lift the cart and the bell swings overhead.
+- Checks — 214 s, 33% voice. Six matches won and 18 guesses lost. Both WebKit and real pad runs, rotation, six wild runs, four shared checks and 92 equipment cases passed. Types unchanged.
+- 1–3 — The zero is straight ahead after steering. Guessing lost. Miss the jump and the cue stays. Rollers no longer throw the hero.
+- 4–6 — Three hearings or more for 24 words, 32 gate decisions and at least 860 ms after the clip. Dice calls back to the guard at the bell.
+- 7–9 — The cart runs between broken walls. The bell swings and the arch fills the screen. The open fields are quieter than the workshop.
+- 10–12 — The smallest hero was 69 px, clear of the bar. Short labels. I would replay for the high lane.
+- Open — Check the throw instruction and recall with a beginner.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Salta twice within five seconds | All, seen on 12 | Time by elapsed seconds and check the shortened recording even if the full instruction was heard before. | road-ear |
+| Roller hits during speech | 12 | The moving rock now gives a short lift and respects enemy slowdown. | road-ear, paired-replay |
 | Ten lost hearts, four during speech | 11 | Rakes hit a runner even during a call. The sweep now carries bonus coins, slows with armor and stops on a signal. | road-ear, road-landing, paired-replay |
 | Repeated hand presses on the quay | 10 | Landing boards the raft regardless of the tide. A short jump now clears a 2.2 shelf. | paired, road-landing |
 | Heat cost hearts during speech | 9 | Four grates threw the hero. They now lift him on warm air without losing a heart. | road-ear, paired-replay |
