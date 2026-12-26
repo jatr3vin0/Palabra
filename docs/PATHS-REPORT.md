@@ -132,6 +132,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Falling rocks took hearts during speech | 4 | The three lamps catch the stone. Use the armor clock for falling rocks on every side road | paired, road-ear |
 | Actions vanished just as signs arrived | Side roads, seen on 3 | Let the hero finish the reach or wave as he approaches the pair. Clear old gestures on entry | paths, road-monkey |
 | A blank pause before the last five | Recall flights | A word was too recent to repeat. Steer through independent coin trails during the pause | road-film |
 | No film after a room change | Side roads | Wait for the bar only when the curtain is open | road-film |
