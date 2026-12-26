@@ -1,9 +1,9 @@
 import {scenePath} from '../side-script.ts'
 export const garden=scenePath(28,'El Río de Dios','El Pilar de Sal','Las Tentaciones del Camino',`
-El huerto|147
-4:31:3 32:53:4 69:98:3 102:122:4 125:145:3
-18:0:apple 21:0:shard 37:4:thorn 85:0:chest
-cuidado|Ten cuidado con las ramas. Ponte el casco y pasa por el jardín.|El sombrero se rompe.|8:3:helm:protect 14:3:hat:wrong 26:3:branch:guard
+El huerto|147|4|3
+1:14:3 23:31:3 32:53:4 69:98:3 102:122:4 125:145:3
+18:0:apple 21:0:shard 37:4:apple 85:0:chest
+cuidado|cuidado|El sombrero se rompe.|8:3:helm:protect 12:3:hat:wrong 14:3:raft:loop:24 30:3:branch:guard
 regla|Lee la regla del muelle y entrega el aviso al pájaro antes de embarcar.|Busca el cartel del puerto.|36:4:sign:wait:.7 44:4:mail:take 49:4:dove:bird 53:4:raft:ferry:71
 el éxito|Para alcanzar el éxito toma la luz y cruza las espinas sin tocar el agua.|La rama seca no da luz.|74:3:star:protect 80:3:branch:wrong 92:3:thorn:guard
 letra|Guía la luciérnaga a la lámpara y busca cada letra de LUZ en orden.|Empieza por la ele.|101:0:firefly:take 107:4:lamp:light 111:4:L:spell 116:4:U:spell 121:4:Z:spell

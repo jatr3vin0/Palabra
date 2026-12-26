@@ -949,6 +949,15 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  dimRoom('ovens',s.level===2&&!s.roots&&!s.hill&&!s.work&&!s.bath&&!s.forge&&!s.twins&&!s.dust&&!s.court&&!s.climb&&s.room===1&&!s.lit,'#25192e',.52);
  if(s.level===2&&!s.roots&&!s.hill&&!s.work&&!s.bath&&!s.forge&&!s.twins&&!s.dust&&!s.court&&!s.climb&&s.room===3&&!s.lit)paint(21,2.7,'ice',1.6);
  for(const [x,y] of s.paint){paint(x,y,'lamp');oval(X(x),Y(y+.72),size*.51,size*.51,s.palace||s.room===3?'#c761ff99':'#37baff99')}
+ if(s.paired&&s.garden&&s.room===0&&s.n<2&&painter&&X(30)>-size*3&&X(30)<W+size*3){
+  c.save();c.translate(X(30),Y(3))
+  painter.prop(c,'art:oak',size*5.7,size*5.9,t)
+  for(let j=-1;j<=1;j++){
+   c.save();c.translate(size*j*1.4,-size*(3.67-.43*Math.abs(j)+.06*Math.sin(t*4+j)))
+   painter.prop(c,'apple',size,size,t);c.restore()
+  }
+  c.restore()
+ }
  if(s.paired&&s.roofs&&!s.n&&s.phase&&painter&&X(9)>-3*size){
   const height=s.ladder?s.y:4
   c.save();c.translate(X(9),Y(height))
@@ -1001,7 +1010,20 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    painter.prop(c,'star',size*(.93-.22*j),size*(.93-.22*j),t);c.restore()
   }
  }
- if(op==="loop"){const ready=s.x>tx+(arg!-tx)*.87;paint(arg!,ty,"dock",2);if(s.loop){paint(s.x,s.y-.51,"raft",1.7);text(ready?"¡Salta!":"Espera",X(s.x),seen(Y(s.y+2.4)),19,ready?"#91ff94":cream)}}
+ if(s.paired&&s.garden&&op==='loop'&&painter){
+  const bank=arg!,lit=s.loop>4.23
+  if(X(bank)<W+size*2){
+   c.save();c.translate(X(bank),Y(ty-.68))
+   if(lit){c.shadowColor='#4bfe98';c.shadowBlur=size*.85}
+   painter.prop(c,'dock',size*3.35,size*1.76,t);c.restore()
+  }
+  if(s.loop){
+   c.save();c.translate(X(s.x),Y(s.y-.87));c.rotate(.049*Math.cos(3*s.loop))
+   painter.prop(c,'raft',size*4.3,size*1.63,t)
+   c.translate(-size*1.14,-size*.78)
+   painter.prop(c,'sheep',size*1.42,size*1.37,t);c.restore()
+  }
+ }else if(op==="loop"){const ready=s.x>tx+(arg!-tx)*.87;paint(arg!,ty,"dock",2);if(s.loop){paint(s.x,s.y-.51,"raft",1.7);text(ready?"¡Salta!":"Espera",X(s.x),seen(Y(s.y+2.4)),19,ready?"#91ff94":cream)}}
  
  if(op==='railRun'){
   for(const x of s.rails)if(s.cart){

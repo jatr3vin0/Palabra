@@ -338,10 +338,14 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   for(const k of ['ghost','halt','stroke','dive','wallTime','clean','wind','bow','returnLift','delay','buffer','coyote','fx','note','mirror','hold','stun'] as const)s[k]=Math.max(0,s[k]-dt);
   if(s.delay)return;
   if(s.loop){
-   s.loop+=dt;const [x,y,,,end]=goal(),f=(1-Math.cos(s.loop*.57))*.5;
+   // Wait at the far bank. A jump pressed as the dock lights up
+   // carries through the last stretch instead of skipping across it.
+   s.loop=s.paired?Math.min(Math.PI/.57,s.loop+dt):s.loop+dt
+   const [x,y,,,end]=goal(),f=(1-Math.cos(s.loop*.57))*.5;
    s.x=x+(end!-x)*f;s.y=y-.66*Math.sin(s.loop*1.14);
    for(const p of items[s.room])if(!p.taken&&p.art==='shard'&&Math.abs(s.x-p.x)<.6){p.taken=true;gem()}
-   if(s.buffer&&f>.87){s.loop=0;position(end!,y);s.v=6;s.ground=false;earn()}return
+   if(s.paired&&s.buffer&&f>.87&&f<.99){s.buffer=.13;return}
+   if(s.buffer&&f>.87){if(s.paired)send('jump');s.loop=0;position(end!,y);s.v=6;s.ground=false;earn()}return
   }
   if(s.pair){
    if(s.pair===1){s.y=16+4*Math.abs(Math.sin(s.clock));if(Math.abs(s.y-18)<.65&&(axis<0||s.buffer)){s.pair=2;s.buffer=0}else if(axis<0)flash('Salta a la misma altura')}
@@ -504,7 +508,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern||s.inn||s.roofs)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||(s.roots||s.trial)&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  if(s.paired&&s.garden&&!s.n&&op==='loop'&&near(x,y,.56)&&s.ground){
+   down();send('autoPress');return
+  }
+  const pictureRun=s.paired&&!s.n&&(s.garden&&op==='protect'||(s.palace||s.cavern||s.inn||s.roofs)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||(s.roots||s.trial)&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }

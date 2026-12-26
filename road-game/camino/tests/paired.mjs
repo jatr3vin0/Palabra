@@ -428,3 +428,22 @@ for(const jump of [false,true]){
  assert.equal(s.lives,hearts)
  assert(!marks.includes('heartHit')&&!marks.includes('report'))
 }
+
+// Catch the dock on approach or after a full minute drifting there.
+for(const seconds of [4.32,60]){
+ const marks=[],g=platform(entries.find(c=>c.id===28),1,k=>marks.push(k)),s=g.s
+ Object.assign(s,{paired:true,engaged:true,n:0,phase:1,x:14,y:3,ground:true,halo:0,helmet:true})
+ const hearts=s.lives
+ g.down()
+ for(let i=0;i<seconds*120;i++)g.step(1/120,0)
+ assert(s.loop&&s.x>=22.7)
+ g.jump()
+ for(let i=0;i<153&&s.loop;i++)g.step(1/120,0)
+ assert.equal(s.phase,2)
+ assert.equal(s.x,24)
+ Object.assign(s,{n:1,index:1,phase:0,x:36.55,y:4,v:0,ground:true,helmet:false})
+ for(let i=0;i<100;i++)g.step(1/120,0)
+ assert.equal(s.phase,1)
+ assert.equal(s.lives,hearts)
+ assert(!marks.includes('heartHit')&&!marks.includes('report'))
+}
