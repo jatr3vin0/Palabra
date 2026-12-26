@@ -413,14 +413,25 @@ export const conecta: GameDef = mission({
   make(ctx) {
     const rank = tier(ctx),
       size = 5 + rank,
-      unit = 640 / size,
-      N = size * size;
-    const X = (i: number) => 40 + ((i % size) + 0.5) * unit,
-      Y = (i: number) => 260 + (Math.floor(i / size) + 0.5) * unit;
+      // Five streets fit the short side of a phone. Grow eastward so a
+      // rotation only changes the pitch, never a wire or a cell index.
+      streets = 5,
+      unit = 700 / size,
+      N = size * streets;
+    const top = () => stage.wide ? stage.free : 260;
+    const pitch = () => stage.wide ? (stage.b - stage.free) / streets : 128;
+    const X = (i: number) => 10 + ((i % size) + 0.5) * unit,
+      Y = (i: number) => top() + (Math.floor(i / size) + 0.5) * pitch();
     const cell = (x: number, y: number) =>
-      x < 40 || x >= 680 || y < 260 || y >= 900
+      x < 10 || x >= 710 || y < top() || y >= top() + streets * pitch()
         ? -1
-        : Math.floor((x - 40) / unit) + size * Math.floor((y - 260) / unit);
+        : Math.floor((x - 10) / unit) + size * Math.floor((y - top()) / pitch());
+    let nextSound = 0;
+    function wireSound(j: number, sound: "flip" | "tick" | "pop" | "close", pitch = 0) {
+      if (ctx.t < nextSound) return;
+      nextSound = ctx.t + 0.14;
+      ctx.sfx(sound, { pan: (X(j) - 360) / 520, vol: 0.44, pitch });
+    }
     const power = ["#29e3c4", "#ffae46", "#87bcff", "#fc86d5"];
     let decoy = -1,
       repair = false;
@@ -496,16 +507,17 @@ export const conecta: GameDef = mission({
       // Rotate and mirror the street plan between boards.
       const order: number[] = [];
       function block(x: number, y: number) {
-        if ((district + board) % 2 === 0) [x, y] = [y, x];
+        if (size === streets && (district + board) % 2 === 0) [x, y] = [y, x];
         if ((level + board) % 2) x = size - 1 - x;
-        if ((district + board) % 3 === 0) y = size - 1 - y;
+        if ((district + board) % 3 === 0) y = streets - 1 - y;
         order.push(y * size + x);
       }
-      for (let l = 0, r = size - 1; l <= r; l++, r--) {
+      for (let l = 0, r = size - 1, bottom = streets - 1; l <= bottom; l++, r--, bottom--) {
         for (let x = l; x <= r; x++) block(x, l);
-        for (let y = l + 1; y <= r; y++) block(r, y);
-        for (let x = r - 1; x >= l; x--) block(x, r);
-        for (let y = r - 1; y > l; y--) block(l, y);
+        if (l === bottom) break;
+        for (let y = l + 1; y <= bottom; y++) block(r, y);
+        for (let x = r - 1; x >= l; x--) block(x, bottom);
+        for (let y = bottom - 1; y > l; y--) block(l, y);
       }
       barriers.clear();
       valves.clear();
@@ -570,6 +582,7 @@ export const conecta: GameDef = mission({
           owner[p.pop()!] = -1;
           count--;
         }
+        wireSound(j, "close");
         cut = true;
         return;
       }
@@ -577,7 +590,7 @@ export const conecta: GameDef = mission({
       if (owner[j] >= 0) return;
       if (valves.has(j) && valves.get(j) !== k) {
         ctx.fx.burst(X(j), Y(j), "#ffac48", 12);
-        ctx.sfx("tick");
+        wireSound(j, "tick");
         return;
       }
       if (ends[j] >= 0 && ends[j] !== i + 4) {
@@ -592,20 +605,21 @@ export const conecta: GameDef = mission({
       p.push(j);
       owner[j] = i;
       count++;
+      if (ends[j] < 0) wireSound(j, "pop", Math.min(6, p.length - 2));
       if (ends[j] === i + 4) {
         if (!paid[i]) {
           if (++load === 3 && !cut) {
             freeze = 4;
             bonus++;
             ctx.extraCoins++;
-            ctx.fx.burst(360, 545, "#ffd85a", 34);
+            ctx.sfx("power", { vol: 0.58 });
+            ctx.fx.burst(360, 228, "#ffd85a", 34);
           }
           if (load >= 4 && surge > 0 && cut) night += 0.12;
           surge = 2;
           ctx.answer(true, X(j), Y(j), rd.options[i]);
           pulse = i;
           train = 1.55;
-          ctx.sfx("good");
           paid[i] = 1;
           request = -1;
           // Route power to the opposite feeder first so a sweep along
@@ -623,6 +637,7 @@ export const conecta: GameDef = mission({
         }
         live = -1;
         if (owner.indexOf(-1) < 0 && paths.every((q, h) => last(q) === last(route[h]))) {
+          ctx.sfx("field", { vol: 0.65 });
           if (!cut) {
             bonus += 3;
             ctx.extraCoins += 3;
@@ -635,6 +650,7 @@ export const conecta: GameDef = mission({
           // reopen only the cables that need rerouting and show the detour.
           for (let h = 0; h < 4; h++)
             if (paths[h].length !== route[h].length || paths[h].some((v, j) => v !== route[h][j])) clear(h);
+          ctx.sfx("gear");
           freeze = show = 6;
           guide = paths.findIndex((p) => !p.length);
         }
@@ -655,7 +671,6 @@ export const conecta: GameDef = mission({
     function short(j: number, i: number) {
       if (paid[i]) return;
       ctx.answer(false, X(j), Y(j), rd.options[i]);
-      ctx.sfx("bad");
       for (const a of paths[i]) ctx.fx.burst(X(a), Y(a), "#ff7150", 7);
       ctx.fx.burst(X(j), Y(j), "#ff675a", 22);
       tracing = false;
@@ -675,6 +690,7 @@ export const conecta: GameDef = mission({
         if (paths[i].length) cut = true;
         clear(i);
         live = i;
+        wireSound(j, "flip");
         paths[i].push(j);
         owner[j] = i;
         count++;
@@ -684,7 +700,9 @@ export const conecta: GameDef = mission({
     // dragging, backtracking and the directional cursor remain free-form.
     function contact(j: number) {
       if (j < 0 || wait > 0) return;
-      const k = ends[j] - 4;
+      // A decoy is a choice even when tapped before laying any wire.
+      const k = j === decoy ? 4 : ends[j] - 4;
+      if (k === 4 && request < 0) return;
       if (k < 0) {
         if (live >= 0 && ends[j] < 0) {
           const start = last(paths[live]);
@@ -717,7 +735,6 @@ export const conecta: GameDef = mission({
       if (live === k) {
         armed = k;
         cursor = last(paths[k]);
-        ctx.sfx("tick");
       }
     }
     return {
@@ -753,24 +770,26 @@ export const conecta: GameDef = mission({
           g.fillStyle = i / 22 < lit ? "#fff3a8" : "#486286";
           for (let y = 241; y > 252 - h; y -= 10) g.fillRect(x + 6, y, 12, 4);
         }
-        const paved = ground(g, "castle", 40, 260, 640, 640, { size: 420, mood: [0, 3, 1, 4, 2][district % 5] });
+        const dy = pitch();
+        const plate = stage.wide ? dy * 0.67 : Math.min(unit, dy) * 0.85;
+        const paved = ground(g, "castle", 10, top(), 700, dy * streets, { size: 420, mood: [0, 3, 1, 4, 2][district % 5] });
         for (let j = 0; j < N; j++) {
           const x = X(j),
             y = Y(j),
             e = ends[j];
           g.fillStyle = (owner[j] >= 0 ? "#1f8ea6" : night > j / N ? "#101b31" : roofs[district]) + (paved ? (owner[j] >= 0 ? "b0" : "8c") : "");
-          rr(g, x - unit / 2 + 2, y - unit / 2 + 2, unit - 4, unit - 4, 11);
+          rr(g, x - unit / 2 + 2, y - dy / 2 + 2, unit - 4, dy - 4, 11);
           g.fill();
           if (j === decoy) {
             g.fillStyle = "#b3c2d7";
-            rr(g, x - unit * 0.46, y - unit * 0.46, unit * 0.92, unit * 0.92, 14);
+            rr(g, x - unit * 0.46, y - dy * 0.46, unit * 0.92, dy * 0.92, 14);
             g.fill();
             const w = rd.options[4];
-            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * 0.9, alpha: grey(4) ? 0.25 : 1 });
+            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, plate, { box: Math.min(unit, dy) * 0.86, alpha: grey(4) ? 0.25 : 1 });
             continue;
           }
           if (owner[j] === -2) {
-            if (fill(g, "stoneblock", x - unit * 0.47, y - unit * 0.47, unit * 0.94, unit * 0.94)) continue;
+            if (fill(g, "stoneblock", x - unit * 0.47, y - dy * 0.47, unit * 0.94, dy * 0.94)) continue;
             g.fillStyle = "#748392";
             g.fillRect(x - 25, y - 26, 50, 48);
             g.fillStyle = "#0e2134";
@@ -785,16 +804,16 @@ export const conecta: GameDef = mission({
             if (e === request || (request < 0 && e === guide)) {
               g.strokeStyle = "#4bf9e1";
               g.lineWidth = 6 + 2 * Math.sin(ctx.t * 7);
-              rr(g, x - unit * 0.48, y - unit * 0.48, unit * 0.96, unit * 0.96, 15);
+              rr(g, x - unit * 0.48, y - dy * 0.48, unit * 0.96, dy * 0.96, 15);
               g.stroke();
             }
-            if (!fill(g, "tile", x - unit * 0.47, y - unit * 0.47, unit * 0.94, unit * 0.94)) {
+            if (!fill(g, "tile", x - unit * 0.47, y - dy * 0.47, unit * 0.94, dy * 0.94)) {
             g.fillStyle = e < 4 ? (request === e ? "#86ffe6" : "#ffdc8c") : "#e2f4ff";
-            rr(g, x - unit * 0.46, y - unit * 0.46, unit * 0.92, unit * 0.92, 14);
+            rr(g, x - unit * 0.46, y - dy * 0.46, unit * 0.92, dy * 0.92, 14);
             g.fill();
             }
             const w = rd.options[e % 4];
-            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * (e < 4 ? 0.74 : 0.86), bare: hasArt("tile"), alpha: e >= 4 && !paid[e - 4] && grey(e - 4) ? 0.25 : 1 });
+            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, plate, { box: Math.min(unit, dy) * (e < 4 ? 0.74 : 0.86), bare: hasArt("tile"), alpha: e >= 4 && !paid[e - 4] && grey(e - 4) ? 0.25 : 1 });
           }
         }
         g.lineCap = "round"; // a cable has a round end, not a cut block
@@ -842,7 +861,7 @@ export const conecta: GameDef = mission({
             end = last(route[live]);
           g.strokeStyle = tint[live];
           g.lineWidth = 6;
-          rr(g, X(end) - unit * 0.47, Y(end) - unit * 0.47, unit * 0.94, unit * 0.94, 13);
+          rr(g, X(end) - unit * 0.47, Y(end) - dy * 0.47, unit * 0.94, dy * 0.94, 13);
           g.stroke();
           g.strokeStyle = "#fff";
           g.lineWidth = 4;
@@ -852,8 +871,13 @@ export const conecta: GameDef = mission({
         }
         g.lineWidth = 4;
         g.strokeStyle = "#ffcb42";
-        rr(g, X(cursor) - unit * 0.47, Y(cursor) - unit * 0.47, unit * 0.94, unit * 0.94, 11);
+        rr(g, X(cursor) - unit * 0.47, Y(cursor) - dy * 0.47, unit * 0.94, dy * 0.94, 11);
         g.stroke();
+        if (stage.wide) {
+          g.fillStyle = "#fc784d";
+          g.fillRect(10, stage.b - 5, night * 700, 5);
+          return;
+        }
         txt(g, "⚡ " + count + " / " + (N - barriers.size) + "    ★ " + bonus, 159, 964, {
           size: 29,
           color: "#96fff2",

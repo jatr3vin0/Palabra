@@ -7,4 +7,5 @@ import type { SoundName } from "../sound";
 export type Kit = Partial<Record<"pop" | "flip" | "tick" | "jump" | "win" | "bad" | "hit", SoundName>>;
 export const GENERAL: Required<Kit> = { pop: "pop", flip: "swish", tick: "tap", jump: "jump", win: "win", bad: "wrong", hit: "soft" };
 export const KITS: Record<string, Kit> = {
+  conecta: { pop: "zap", flip: "switch", tick: "metalsmall", jump: "field", win: "levelup", bad: "zapbig", hit: "tin" },
 };

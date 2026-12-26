@@ -1,0 +1,71 @@
+# Night review
+
+| Game | R1 | R2 | R3 | R4 | Last commit subject |
+| --- | --- | --- | --- | --- | --- |
+| conecta | ✓ | | | | conecta: own sounds, clean field |
+| parejas | | | | | |
+| bandejas | | | | | |
+| aviones | | | | | |
+| piedras | | | | | |
+| simon | | | | | |
+| frases | | | | | |
+| ahorcado | | | | | |
+| laberinto | | | | | |
+| empuja | | | | | |
+| escalada | | | | | |
+| columnas | | | | | |
+| pildoras | | | | | |
+| carriles | | | | | |
+| burbujas | | | | | |
+| adivina | | | | | |
+| buscaminas | | | | | |
+| calle | | | | | |
+| deletrea | | | | | |
+| piramide | | | | | |
+| pompas | | | | | |
+| vuelo | | | | | |
+| bombas | | | | | |
+| defensor | | | | | |
+| justa | | | | | |
+| ladrillos | | | | | |
+| zona | | | | | |
+| aventura | | | | | |
+| barriles | | | | | |
+| invasores | | | | | |
+| neon | | | | | |
+| bloques | | | | | |
+| campanas | | | | | |
+| gemas | | | | | |
+| escuadron | | | | | |
+| comecocos | | | | | |
+| tunel | | | | | |
+| selva | | | | | |
+| flipper | | | | | |
+| comando | | | | | |
+| meteoros | | | | | |
+| rayo | | | | | |
+| serpiente | | | | | |
+| honda | | | | | |
+| arcoiris | | | | | |
+| carrera | | | | | |
+| misiles | | | | | |
+| modulo | | | | | |
+| ciempies | | | | | |
+| capsulas | | | | | |
+| nieve | | | | | |
+| tuberias | | | | | |
+| excava | | | | | |
+| hamburguesa | | | | | |
+| crucigrama | | | | | |
+
+## For Claude
+
+- The project type check reports errors outside src, including qa-tmp/dialogue-miss-audit.ts:6 (top-level await in a script). Run node_modules/.bin/tsc --noEmit -p . and check the project includes and script module settings separately.
+
+## Pictures wanted
+
+## Round one
+
+Checks use the local static build and Chromium. Each R1 tick requires visual ten-level review, a clean src type filter, the default contract and the six portrait and landscape inspections at levels 1, 5 and 10. Sound evidence comes from the event log, not listening. Commit subjects identify the containing commit without a self-referencing hash.
+
+- **conecta** Five streets grow across the phone so even the last board fits a thumb after rotation. Switches, rising electrical pulses, rewinds and a district surge replace duplicate answer notes. Direct decoy taps now register. Both ten-level views reviewed, no FAST. 31 contract cases, six clean inspections.
