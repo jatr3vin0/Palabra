@@ -24,7 +24,7 @@
 | piramide | ✓ | | | | piramide: own sounds, clean field |
 | pompas | ✓ | | | | pompas: own sounds, clean field |
 | vuelo | ✓ | | | | vuelo: own sounds, clean field |
-| bombas | | | | | |
+| bombas | ✓ | | | | bombas: own sounds, clean field |
 | defensor | | | | | |
 | justa | | | | | |
 | ladrillos | | | | | |
@@ -96,3 +96,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **piramide** Stabilized picture positions on landing and enlarged targets. Added break effects on misses and distinct cues for switches, tile layers, falls, shields and incoming enemies. WebKit L10 trabajó lit the left diagonal, preserved three hearts and armed two charges. 28 contract cases, six clean inspections.
 - **pompas** FAST note clusters on 5–9 came from treating every captive as another correct answer. Grouped cascade sounds and announcements, separated gusts, ground, shield and elemental effects. Fixed repeated wind reversal while retrying. WebKit L8 tarde sent the hero right and cleared two enemies. No FAST on rerun. 28 contract cases, six clean inspections.
 - **vuelo** Kept pictures clear of wings at contact. Late picture taps have time to change altitude. Removed duplicate answer sounds and crowded medal strip. Wing, wind, flock, checkpoint and beat cues. WebKit honda gained a companion and shield. Faded checkpoint return after L10 abrupt camera cut. 28 contract cases, six clean inspections.
+- **bombas** Painted crates, larger pictures above the action, visible exit lock and blast warning. Material steps, kicks, enemy cues and rate-limited explosions. WebKit touched pictures and planted bombs at 1 and 10. 28 contract cases, six clean inspections.

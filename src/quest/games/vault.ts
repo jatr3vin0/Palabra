@@ -247,6 +247,16 @@ export function vault(c: GameCtx, radio = false) {
       }
     }
   }
+  const surfaces = ["stepstone", "stepdirt", "stepsnow", "stepstone", "stepmetal"] as const;
+  const pickups = ["", "campfire", "bomb", "lever"];
+  const heard: Record<string, number> = {};
+  function cue(name: Parameters<GameCtx["sfx"]>[0], tile: number, vol = 0.46) {
+    const now = performance.now();
+    if (now - (heard[name] ?? -Infinity) < 140) return;
+    heard[name] = now;
+    c.sfx(name, { pan: X(tile) / 360 - 1, vol });
+  }
+  const unlocked = () => !masks.length && (!radio || c.progress >= quota());
   function plant() {
     if (!retry && !clear && !c.over && seeds.length) {
       const s = seeds.find((a) => a.pos === pos);
@@ -254,31 +264,33 @@ export function vault(c: GameCtx, radio = false) {
         const mid = adj(pos, face),
           t = mid < 0 ? -1 : adj(mid, face);
         if (t >= 0 && !blocked(t)) {
+          cue("whoosh", t);
           s.pos = t;
           s.kicked = true;
           if (t === (stage === 1 ? 22 : 58)) {
             wall[40] = 0;
             protect = true;
             left += 5;
-            c.sfx("good");
+            cue("gate", t);
           }
           return;
         }
       }
       if (remote && !s) {
+        cue("flip", pos);
         for (const a of seeds) if (a.wait > 0) burst(a);
         return;
       }
     }
     if (retry || clear || c.over) return;
     if (seeds.length >= capacity || seeds.some((s) => s.pos === pos)) {
-      c.sfx("tick");
+      cue("block", pos);
       for (const s of seeds) c.fx.burst(X(s.pos), Y(s.pos), "#ffb952", 8);
       return;
     }
     seeds.push({ pos, wait: 1.85, size: range, bend: charge });
     charge = 0;
-    c.sfx("tick");
+    cue("tick", pos);
   }
   function burst(a: Seed, n = 1) {
     if (n > 1) {
@@ -287,6 +299,7 @@ export function vault(c: GameCtx, radio = false) {
       if (radio && !call) c.say(numbers[Math.min(10, n)]);
     }
     a.wait = -1;
+    cue(a.bend || n > 1 ? "boombig" : "pop", a.pos, 0.8);
     c.fx.burst(X(a.pos), Y(a.pos), a.bend ? "#55fff5" : "#ff9852", a.bend ? 38 : 19);
     rays(
       a.pos,
@@ -296,6 +309,7 @@ export function vault(c: GameCtx, radio = false) {
         if (wall[i] === 2) {
           wall[i] = 0;
           broke++;
+          cue("plank", i);
           if (i === 42) remote = true;
           if (a.kicked && i === (stage === 1 ? 3 : 27)) {
             protect = true;
@@ -316,7 +330,6 @@ export function vault(c: GameCtx, radio = false) {
       },
       a.bend,
     );
-    c.sfx("pop");
   }
   const blocked = (p: number) => p < 0 || wall[p] || seeds.some((a) => a.pos === p);
   function hit(force = false) {
@@ -325,7 +338,7 @@ export function vault(c: GameCtx, radio = false) {
       protect = false;
       blink = 1.6;
       effect(c, "guard", X(pos), Y(pos));
-      c.sfx("bad");
+      cue("guard", pos);
       return;
     }
     perfect = false;
@@ -361,6 +374,7 @@ export function vault(c: GameCtx, radio = false) {
     const s = seeds.find((a) => a.pos === t);
     if (s && kick && !blocked(adj(t, d))) {
       s.kicked = true;
+      cue("swish", t);
       s.dir = d;
       s.pos = adj(t, d);
       s.delay = 0.1;
@@ -371,6 +385,7 @@ export function vault(c: GameCtx, radio = false) {
     prev = pos;
     pos = t;
     walk = 0.168;
+    cue(surfaces[(sector + stage - 1) % 5], pos, 0.36);
   }
   function update(dt: number) {
     if (c.over) return;
@@ -448,15 +463,15 @@ export function vault(c: GameCtx, radio = false) {
           capacity = 2;
           glove = true;
         }
+        cue(prize[pos] === 3 ? "servo" : prize[pos] === 1 ? "fire" : "power", pos, 0.55);
         prize[pos] = 0;
-        c.sfx("good");
       }
       if (pos === exit && !masks.length && !glow[pos] && (!radio || c.progress >= quota())) {
         if (perfect) c.extraCoins += 3;
         if (left >= 40) c.extraCoins++;
         clear = 1.4;
         for (const k of [18, 26, 54, 62, exit]) c.fx.burst(X(k), Y(k), "#ffdb48", 25);
-        c.sfx("good");
+        cue("door", exit, 0.66);
         return;
       }
       const key = dirs.findIndex((d) => c.held(d));
@@ -464,13 +479,18 @@ export function vault(c: GameCtx, radio = false) {
       tap = -1;
     }
     for (let i = 0; i < N; i++) glow[i] = Math.max(0, glow[i] - dt);
-    for (const s of seeds) if (s.wait > 0 && (s.wait -= dt) <= 0) burst(s);
+    for (const s of seeds) if (s.wait > 0) {
+      s.wait -= dt;
+      if (s.wait <= 0) burst(s);
+      else if (s.wait <= 0.65 && s.wait + dt > 0.65) cue("clock", s.pos);
+    }
     retain(seeds, (a) => a.wait > 0);
     if (glow[pos]) hit();
     for (const a of masks) {
       if (glow[a.pos]) {
         a.gone = true;
         hits++;
+        cue(a.kind === 2 ? "troll" : a.kind === 1 ? "squish" : "growl", a.pos);
         c.fx.burst(X(a.pos), Y(a.pos), "#95ffce", 15);
         continue;
       }
@@ -623,12 +643,12 @@ export function vault(c: GameCtx, radio = false) {
           ring(g, x, y, 30, "#ffea87");
           slab(g, x - 26, y - 15, 52, 30, "#50234c");
           label(g, "➜", x, y, 32, "#fff8b2");
-        } else if (prize[i]) label(g, prize[i] === 3 ? "📡" : prize[i] === 1 ? "📦" : "🛢️", x, y, 30);
+        } else if (prize[i]) art(g, pickups[prize[i]], x, y, 37);
       } else if (i === exit) {
-        if (art(g, masks.length ? "lockdoor" : "exitdoor", x, y + 32, 74, { at: 1 })) { if (!masks.length) ring(g, x, y, 38 + 3 * Math.sin(time * 6), "#7dffd8"); }
-        else slab(g, x - 28, y - 31, 56, 62, masks.length ? "#82455b" : "#16b997");
-        if (!painted) label(g, masks.length ? "▥" : "➜", x, y, 36);
-      } else if (prize[i]) label(g, prize[i] === 3 ? "📡" : prize[i] === 1 ? "🔥" : "💣", x, y, 30, "#ffdd73");
+        if (art(g, unlocked() ? "exitdoor" : "lockdoor", x, y + 32, 74, { at: 1 })) { if (unlocked()) ring(g, x, y, 38 + 3 * Math.sin(time * 6), "#7dffd8"); }
+        else slab(g, x - 28, y - 31, 56, 62, unlocked() ? "#16b997" : "#82455b");
+        if (!painted) label(g, unlocked() ? "➜" : "▥", x, y, 36);
+      } else if (prize[i]) art(g, pickups[prize[i]], x, y, 54);
       if (i === 36 && wall[i]) label(g, "⚠", x, y, 21);
       if (glow[i]) {
         if (art(g, "e-boom", x, y, 80 + Math.sin(time * 28) * 6)) continue;
@@ -639,7 +659,7 @@ export function vault(c: GameCtx, radio = false) {
     }
     for (const s of seeds) {
       g.save();
-      g.globalAlpha = 0.86 + 0.14 * Math.sin(time * (s.wait < 0.65 ? 24 : 10));
+      g.globalAlpha = 0.86 + 0.14 * Math.sin(time * (s.wait < 0.65 ? 16 : 10));
       rays(
         s.pos,
         s.size,
@@ -652,14 +672,6 @@ export function vault(c: GameCtx, radio = false) {
       );
       g.restore();
     }
-    if (call)
-      for (let i = 0; i < call.options.length; i++) {
-        const x = X(slots[i]),
-          y = Y(slots[i]),
-          w = call.options[i];
-        slab(g, x - 34, y - 30, 68, 60, "#1b7277");
-        c.item(g, w, call.mode, x, y, 68, { box: 70, hl: +(c.hintOn && call.target === w) });
-      }
     for (const a of seeds) {
       const x = X(a.pos),
         y = Y(a.pos);
@@ -698,9 +710,20 @@ export function vault(c: GameCtx, radio = false) {
       oval(g, x + 22, y - 19, 16, 16, "#9b1641");
       label(g, String(Math.ceil(s.wait)), x + 22, y - 19, 24);
     }
+    if (call)
+      for (let i = 0; i < call.options.length; i++) {
+        const x = X(slots[i]),
+          y = Y(slots[i]),
+          w = call.options[i];
+        slab(g, x - 34, y - 30, 68, 60, "#1b7277");
+        c.item(g, w, call.mode, x, y, 80, { box: 92, hl: +(c.hintOn && call.target === w) });
+      }
     slab(g, 0, 159, 720, 58, "#171734", 0);
     label(g, "◆ " + stage + " / " + stages, 89, 191);
-    label(g, (remote ? "📡" : "") + (glove ? "🧤" : "") + (kick ? "👟" : "") + "◉ " + masks.length, 269, 191);
+    if (remote) art(g, "lever", 173, 189, 37);
+    if (glove) art(g, "e-handup", 211, 189, 36);
+    if (kick) art(g, "e-boots", 249, 189, 38);
+    label(g, "◉ " + masks.length, 322, 191);
     label(
       g,
       (charge ? ["", "↱", "↰", "↔", "↕", "✥"][charge] : "✦") + " " + range,
