@@ -25,7 +25,7 @@ if(process.env.EAR||process.env.FILM){
  await p.addInitScript(require('./road-ear.cjs').install,names)
 }
 await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8150/');await p.waitForFunction(()=>window.__quest,null,{timeout:40000,polling:50});
-await p.evaluate(([k,words,fresh])=>{const q=__quest;q.save().gender="boy";q.save().route=k;q.save().gates=1;q.closeAll();if(!fresh)for(let i=0;i<=k;i++)q.learn(i);const r=Math.random;Math.random=()=>.93;window.__restore=()=>Math.random=r;if(!fresh)for(const w of words)localStorage.setItem('camino.object.v1.'+w,'1');q.path(k)},[k,JSON.parse(fs.readFileSync(R+'STRINGS.json')),!!process.env.FRESH]);
+await p.evaluate(([k,words,fresh,first,girl])=>{const q=__quest;q.save().gender=girl?"girl":"boy";q.save().route=k;q.save().gates=first?0:1;q.closeAll();if(!fresh)for(let i=0;i<=k;i++)q.learn(i);const r=Math.random;Math.random=()=>.93;window.__restore=()=>Math.random=r;if(!fresh)for(const w of words)localStorage.setItem('camino.object.v1.'+w,'1');q.path(k)},[k,JSON.parse(fs.readFileSync(R+'STRINGS.json')),!!process.env.FRESH,!!process.env.FIRST_GATE,!!process.env.GIRL]);
 for(let i=0;i<400&&!(await p.evaluate(()=>!!window.__path?.run.debug));i++)await p.waitForTimeout(50);
 await p.evaluate(seed=>{__restore();if(seed){let r=seed;Math.random=()=>(r=Math.imul(r,1664525)+1013904223>>>0)/4294967296}},+process.env.SEED);
 if(process.env.MONKEY)await p.evaluate(()=>window.monkey=true);

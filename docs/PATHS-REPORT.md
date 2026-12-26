@@ -1,6 +1,6 @@
 | Road | 1 | 2 | 3 | 4 | Last shared source | Before | After | Paintings / tasks |
 |---|---|---|---|---|---|---|---|---:|
-| 01 El Campo del Evangelista | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
+| 01 El Campo del Evangelista | ✓ | review | — | — | bc2ee536 | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
 | 02 El Pantano del Desánimo | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
 | 03 La Aldea de la Moralidad | ✓ | — | — | — | dc9c07a6 | — | — | 24/24 |
 | 04 El Monte Sinaí | ✓ | — | — | — | dc9c07a6 | — | — | 24/24 |
@@ -74,11 +74,13 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The roofs fall away and the field opens into a sunrise.
 - Replay — Take the high spring for a shard, find the well and catch the faster ribbon of light.
 - Before — The long roof chase after just two words drowned the opening in commands. The well and flying gates felt good. The 322-second timing run had 35 failures, including inadequate recall for all 25 words.
-
-- First pass — Moved the flight to the fence. 275 seconds, one repeated *salta*. Shortening different instructions produced the same recording. Checking the actual clip and shortening the crossings gave 237.4 seconds with 22% speech, 25/25 landings and 42/42 gates on seed 7. Review in progress.
-
-- Second pass — Fewer gates. Echo the fifth previous word in a moving light and give each flight lane its own pad position. Seed 7 took 219.4 / 222.1 seconds with 25% / 24% speech. Both 218-frame films took 230 seconds. All 24 fairness runs and six wild runs passed. The white flash at each gate was distracting. Switching to a local burst and a sunrise-to-road dissolve for review.
-- Touch — The old pad required another press after a sign even to enter the first house. Let landing carry the runner into the approach until the next action or a change of direction.
+- Change — Three crossings and a fence flight. The fifth previous word flies back with its picture. A single touch reaches the house. One control per lane, bigger pictures, a local burst and a sunrise dissolve replace repeated flashes.
+- Checks — 25/25 words heard three times, 25 signs and 33 gates passed each way. Speech took 25% of 217.2 / 219.6 seconds on seed 7. The browser used recording lengths, with scripted movement between answers. The complete fairness, wild and WebKit checks ran before the final visual changes. All 92 road test scripts passed.
+- Questions 1–3 — Yes, both signs are clear. No, guessing lost. Yes, the right picture stays lit, even on the last heart.
+- 4–6 — Three spaced hearings each. Tomorrow’s recall needs a child test. The voice rests. Carrying milk through boxes is silly but gives the strength to break them.
+- 7–9 — The roofs fall away as you fly into daybreak. The accelerating last five earn the light. The blue tunnels still look too alike for a top visual mark.
+- 10–12 — The hero stays whole in the checked gameplay, 92 px upright and 72 px sideways on the ground. The flying hero is smaller. No long reading in the films. I would replay for the well and shards.
+- Open — Keep this on the visual review list. Check new-player difficulty without the recorded controls in round three.
 
 ## Bugs
 
@@ -219,6 +221,8 @@ No requests. The owner approved two written signs for these words. Saturday and 
 - **40** · el dilema, la parábola, discernir, la insensatez, la templanza, sin querer, la gloria, menoscabar, fomentar, perseverar, inferir, exhortar, la austeridad, la integridad, la presunción, artículo
 
 ## For Claude
+
+- Road 1, src/quest/paths/link.ts, firstGate. The inspectors normally replay after the initial tunnel explanation. The girl first-visit run passed 58 decisions. Verify the opening explanation and next-day recall with a child.
 
 - public/voice-clips/manifest.json line 1, clips.narrator. Compare the keys to COACH.json for the missing lines above. Please review availability before release.
 - All 40 openings need their five most frequent instructions checked after the shared coach changes. Compare the lines actually played by road-ear with the introductions. Wait for final pacing before recording replacements.
