@@ -207,8 +207,23 @@ export function mission(c: GameCtx, radio = false) {
     deflected = 0,
     burst = 0;
   const unmount = controls(c, "escuadron", ["↑", "↓"]);
+  const lastCue = new Map<string, number>();
+  function cue(sound: Parameters<GameCtx["sfx"]>[0], at: number, vol = 0.45, interval = 145) {
+    const now = performance.now();
+    if (now - (lastCue.get(sound) ?? -Infinity) < interval) return;
+    lastCue.set(sound, now);
+    c.sfx(sound, { vol, pan: clamp((at - 360) / 540, -1, 1) });
+  }
   function precision() {
     if (respawn > 0 || victory) return;
+    if (rd && correction <= 0) {
+      if (targetLane === -1) {
+        targetLane = clamp(Math.round((tx - 120) / 240), 0, 2);
+        cue("tick", lane(targetLane));
+      }
+      steer(lane(targetLane), 700);
+      return;
+    }
     if (focus >= 4) {
       focus = 0;
       burst = 0.65;
@@ -309,7 +324,7 @@ export function mission(c: GameCtx, radio = false) {
   function pickup() {
     targetLane = -1;
     rd = c.round(3);
-    retain(shots, (s) => !s.enemy);
+    shots.length = 0;
     approach = 0;
     py = 510;
     // The session handles first exposures, picture clues and spoken-only prompts.
@@ -364,8 +379,8 @@ export function mission(c: GameCtx, radio = false) {
   function deflect(u: Unit) {
     if (ricochet > 0) return;
     ricochet = 0.14;
+    cue("metalsmall", u.x);
     c.fx.burst(u.x, u.y + (boss() ? 60 : 24), "#8ceeff", 5);
-    c.sfx("tick");
   }
   function hit(u: Unit, damage: number) {
     if (u.hp <= 0 || u.y < 185) return;
@@ -375,6 +390,7 @@ export function mission(c: GameCtx, radio = false) {
     if (u === carrier && !captured && age < 3.2) return deflect(u);
     if (u === carrier && captured && !u.dive) return deflect(u);
     u.hp = Math.max(0, u.hp - damage);
+    if (u.hp) cue(boss() ? "anvil" : "tin", u.x, 0.38, 225);
     u.flash = 0.09;
     if (!u.hp) {
       if (u.leader?.hp && u.leader.dive) {
@@ -406,6 +422,7 @@ export function mission(c: GameCtx, radio = false) {
         wing = true;
         shield = 3;
         rescues++;
+        cue("power", x, 0.75);
         immune = 2;
         c.fx.burst(x, y, "#8bfaff", 21);
       }
@@ -413,14 +430,14 @@ export function mission(c: GameCtx, radio = false) {
         score += ++combo * 35;
       } else score += (boss() ? 1000 : 100) * mult;
       if (units.length % 8 === 1 && !boss()) shield = Math.min(3, shield + 1);
+      cue(boss() ? "boombig" : ["pop", "popbig", "punch", "thud", "metal"][u.kind % 5] as Parameters<GameCtx["sfx"]>[0], u.x, boss() ? 0.95 : 0.48);
       c.fx.burst(u.x, u.y, boss() ? "#ffb437" : "#47e4ff", boss() ? 36 : 9);
-      c.sfx("pop");
     }
   }
   // Bullets wear down three shield bars. Ramming a fighter costs a heart at once.
   // A new word grants a moment to read. The autopilot flight to a tapped answer is protected.
   function danger(ram = false) {
-    if (immune > 0 || respawn > 0 || victory || (rd && (approach < 1.2 || targetLane >= 0 || correction > 0))) return;
+    if (immune > 0 || respawn > 0 || victory || (rd)) return;
     immune = 1.5;
     if (ram) {
       c.hurt(x, y);
@@ -442,6 +459,7 @@ export function mission(c: GameCtx, radio = false) {
     }
   }
   function fireAt(u: Unit) {
+    cue("swoop", u.x, 0.38);
     const a = Math.atan2(x - u.x, y - u.y),
       fan = boss() && sector >= 3 ? 2 : boss() || wave >= 3 ? 1 : 0;
     for (let j = -fan; j <= fan; j++) {
@@ -475,7 +493,7 @@ export function mission(c: GameCtx, radio = false) {
       }
       if (railX && railClock >= 1.2 && railClock < 1.6 && Math.abs(x - railX) < 42) danger();
     }
-    laser -= dt;
+    if (!rd) laser -= dt;
     immune -= dt;
     ricochet -= dt;
     fire -= dt;
@@ -489,11 +507,14 @@ export function mission(c: GameCtx, radio = false) {
       const dx = +c.held("right") - +c.held("left"),
         dy = +c.held("down") - +c.held("up");
       if (dx || dy) steer(x + dx * dt * 520, y + dy * dt * 520);
+      // A held thumb must not fight the tapped cargo lock.
+      if (targetLane >= 0) steer(lane(targetLane), 700);
       const step = Math.min(1, (dt * 880) / (Math.hypot(tx - x, ty - y) || 1));
       lean += (clamp((tx - x) * 0.006, -0.32, 0.32) - lean) * Math.min(1, dt * 12);
       x += (tx - x) * step;
       y += (ty - y) * step;
-      if (fire <= 0) {
+      if (!rd && fire <= 0) {
+        cue(laser > 0 ? "zapbig" : "zap", x, 0.32, 235);
         fire = laser > 0 ? 0.09 : 0.16;
         if (challenge()) aimed += wing ? 2 : 1;
         shots.push({ x, y: y - 43, vx: 0, vy: -920, enemy: false, manual: manual > 0 });
@@ -607,10 +628,10 @@ export function mission(c: GameCtx, radio = false) {
         c.sfx("flip");
         c.fx.burst(x, y, "#dfb4ff", 8);
       }
-      if (laser > 0 && Math.abs(u.x - x) < (boss() ? 101 : 44) && u.y < y) hit(u, dt * 5);
+      if (!rd && laser > 0 && Math.abs(u.x - x) < (boss() ? 101 : 44) && u.y < y) hit(u, dt * 5);
     }
     retain(units, (u) => u.hp > 0);
-    if (units.length && !challenge() && correction <= 0 && (!rd || approach > 1.2)) {
+    if (units.length && !challenge() && correction <= 0 && !rd) {
       if ((volley -= dt) <= 0) {
         volley = boss() ? 1.55 : 1.65 - level * 0.045;
         fireAt(units[Math.floor(Math.random() * units.length)]);
@@ -618,6 +639,7 @@ export function mission(c: GameCtx, radio = false) {
       if (!boss() && (dive -= dt) <= 0) {
         dive = 4.7 - level * 0.19;
         raids++;
+        cue("jet", x, 0.5);
         const leader =
           units
             .slice()
@@ -645,7 +667,7 @@ export function mission(c: GameCtx, radio = false) {
           s.grazed = true;
           focus = Math.min(4, focus + 1);
           score += 40;
-          c.sfx("tick");
+          cue("swish", s.x, 0.32);
         }
         if (Math.hypot(s.x - x, s.y - y) < 24 || (wing && Math.hypot(s.x - x - 56, s.y - y) < 20)) {
           danger();
@@ -673,10 +695,10 @@ export function mission(c: GameCtx, radio = false) {
       if (boss()) {
         for (let i = 0; i < 7; i++)
           c.fx.burst(87 + 91 * i, 298 + Math.abs(i - 3) * 77, i % 2 ? "#49faff" : "#ffb840", 34);
-        c.sfx("win");
+        cue("confetti", x, 0.8);
         victory = 0.01;
         shots.length = 0;
-        c.sfx("good");
+
       } else {
         if (challenge()) perfect = Math.min(100, Math.round((100 * landed) / Math.max(1, aimed)));
         if (challenge() && combo >= 6) {
@@ -703,7 +725,7 @@ export function mission(c: GameCtx, radio = false) {
     if (correction > 0) return;
     if (targetLane < 0) {
       targetLane = i;
-      c.sfx("tick");
+      cue("tick", x);
     }
     steer(lane(targetLane), 700);
   });
@@ -726,7 +748,7 @@ export function mission(c: GameCtx, radio = false) {
         Y = (i * 211 + t * (42 + (i % 5) * 26)) % 1000;
       line(g, X, Y, X, Y + 3 + (i % 6), "#caf4ff99", 1.7);
     }
-    if (laser > 0 && respawn <= 0) {
+    if (!rd && laser > 0 && respawn <= 0) {
       g.save();
       g.globalCompositeOperation = "lighter";
       for (let i = 3; i >= 0; i--)
@@ -774,29 +796,6 @@ export function mission(c: GameCtx, radio = false) {
       g.restore();
     }
 
-    if (rd && correction <= 0) {
-      for (let i = 0; i < rd.options.length; i++) {
-        const X = lane(i),
-          hint = c.hintOn && rd.target === rd.options[i];
-        if (targetLane === i) {
-          line(g, x, y, X, py, "#93fff9aa", 24);
-          line(g, x, y, X, py, "#fff9ab", 6);
-          ring(g, X, py, 65, "#ffef9b");
-        }
-        line(g, X, py - 90, X, py, "#84edf888", 10);
-        ring(g, X, py, 57, "#42f7ff55");
-        g.save();
-        g.translate(X, py);
-        g.rotate(t * 2);
-        for (let j = 0; j < 2; j++) {
-          ring(g, 0, 0, 58, hint ? "#ffcf4e" : "#6cf4ff", 0.32);
-          oval(g, 0, -58, 6, 6, "#fff");
-          g.rotate(Math.PI);
-        }
-        g.restore();
-        c.item(g, rd.options[i], rd.mode, X, py, 88, { hl: +hint });
-      }
-    }
     for (const s of shots) {
       if (s.enemy) {
         oval(g, s.x, s.y, 19, 19, "#ff20403f");
@@ -848,6 +847,29 @@ export function mission(c: GameCtx, radio = false) {
     oval(g, 360, 837, 34, 34, "#10183d");
     label(g, focus === 4 ? "⚡" : "◎", 360, 837, 41);
     if (freeze > 0) label(g, "❄ " + freeze.toFixed(1), 361, 251, 24, "#8cffff");
+    if (rd && correction <= 0) {
+      for (let i = 0; i < rd.options.length; i++) {
+        const X = lane(i),
+          hint = c.hintOn && rd.target === rd.options[i];
+        if (targetLane === i) {
+          line(g, x, y, X, py, "#93fff9aa", 24);
+          line(g, x, y, X, py, "#fff9ab", 6);
+          ring(g, X, py, 65, "#ffef9b");
+        }
+        line(g, X, py - 90, X, py, "#84edf888", 10);
+        ring(g, X, py, 57, "#42f7ff55");
+        g.save();
+        g.translate(X, py);
+        g.rotate(t * 2);
+        for (let j = 0; j < 2; j++) {
+          ring(g, 0, 0, 58, hint ? "#ffcf4e" : "#6cf4ff", 0.32);
+          oval(g, 0, -58, 6, 6, "#fff");
+          g.rotate(Math.PI);
+        }
+        g.restore();
+        c.item(g, rd.options[i], rd.mode, X, py, 108, { hl: +hint });
+      }
+    }
     if (rd && correction > 0) {
       slab(g, 118, 467, 484, 128, "#120d30ee", 25);
       c.item(g, rd.target, rd.target.emoji ? "w2p" : "w2e", 230, 531, 85);
@@ -911,7 +933,7 @@ export function mission(c: GameCtx, radio = false) {
       drag = undefined;
     },
     hint() {
-      c.sfx("tick");
+      cue("tick", x);
     },
     solve() {
       if (respawn > 0 || victory) return;
