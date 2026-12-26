@@ -204,7 +204,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     const frame=()=>{c.beginPath();c.moveTo(x-w/2,base);c.lineTo(x-w/2,top+h*.36);c.quadraticCurveTo(x-w/2,top+h*.08,x,top-h*.04);c.quadraticCurveTo(x+w/2,top+h*.08,x+w/2,top+h*.36);c.lineTo(x+w/2,base);c.closePath()}
     const pane=c.createLinearGradient(x-w/2,top,x+w/2,base);pane.addColorStop(0,'#ffffffee');pane.addColorStop(.5,on?'#fff6dcf5':'#e7f3ffee');pane.addColorStop(1,'#c9defff0');c.fillStyle=pane;frame();c.fill()
     c.save();frame();c.clip();c.globalAlpha*=.4;c.fillStyle='#ffffff';const slide=((s.t*.55+i*.3)%1.6)*w*2-w*1.4;c.beginPath();c.moveTo(x+slide,top-9);c.lineTo(x+slide+w*.22,top-9);c.lineTo(x+slide-w*.2,base);c.lineTo(x+slide-w*.42,base);c.fill();c.restore()
-    if(born>.5)gate.options[i+1]?.paint(c,x,base-h*.44,w*.7*born)
+    if(born>.5)gate.options[i+1]?.paint(c,x,base-h*.54,w*.86*born)
     neon(on?warm:glow,on?Math.max(3,u*.035):Math.max(2,u*.022),1,frame)
     if(on)neon('#ffffff',Math.max(1,u*.01),.8,frame)
     c.restore()
@@ -226,7 +226,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const lastFive=Math.max(0,gates.length-5)
   const start=!setup.finale?0:turn>=lastFive?lastFive:Math.floor(turn/6)*6
   const end=!setup.finale||turn>=lastFive?gates.length:Math.min(start+6,lastFive)
-  if(gates.length>1)for(let i=start;i<end;i++){const x=W/2+(i-(start+end-1)/2)*44,y=338,done=i<turn||i===turn&&s.phase==='hit';c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle=done?'#ffd25a':'#070a2ccc';c.fillRect(-9,-9,18,18);neon(i===turn?'#ffffff':glow,2.4,1,()=>{c.beginPath();c.rect(-9,-9,18,18)});c.restore()}
+  if(gates.length>1)for(let i=start;i<end;i++){const x=W/2+(i-(start+end-1)/2)*44,y=width>height?375:338,done=i<turn||i===turn&&s.phase==='hit';c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle=done?'#ffd25a':'#070a2ccc';c.fillRect(-9,-9,18,18);neon(i===turn?'#ffffff':glow,2.4,1,()=>{c.beginPath();c.rect(-9,-9,18,18)});c.restore()}
   const holo=(size:number,y:number,color:string,word:boolean)=>{
    if(!right||size<8)return
    c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(W/2,y,size*.3,W/2,y,size*1.25);g.addColorStop(0,color+'99');g.addColorStop(1,color+'00');c.fillStyle=g;c.fillRect(W/2-size*1.3,y-size*1.3,size*2.6,size*2.6);c.restore()
@@ -248,7 +248,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    }
   }else{
    // what to listen for: tap to hear it again
-   const y=258,talk=s.t%4.4<1.1,show=gate.written,label=show?gate.es:'',size=show?Math.min(46,760/label.length):0
+   const y=width>height?299:258,talk=s.t%4.4<1.1,show=gate.written,label=show?gate.es:'',size=show?Math.min(46,760/label.length):0
    c.font='900 '+(size||10)+'px system-ui';const text=show?c.measureText(label).width:0,w=Math.max(236,text+170)
    c.fillStyle='#070a2ccc';round(W/2-w/2,y-46,w,92,46);c.fill();neon(glow,3,1,()=>round(W/2-w/2,y-46,w,92,46))
    const left=show?W/2-w/2+62:W/2-46
