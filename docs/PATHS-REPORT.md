@@ -65,6 +65,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - On road 40, seed 23, always left, always right and random all won before the refill change. All six retests lost across the two orientations. Matching the painted cards won both runs with seven correct decisions. Those runs still failed the all-words check for 16 missing paintings. The same check after the refill change reached the end of roads 1, 3, 13 and 20 with 25, 24, 20 and 21 correct picture matches respectively. The last two exited 1 for the listed gaps.
 - The chapter, last recall, pacing, integration of the cards into the scenery, prop sizes, hero clearance and full film review are still open. No journey or weakest-ten pass yet.
 
+## 01 · El Campo del Evangelista
+
+- Story — Evangelist points across the field. Follow his light away from the city and reach the gate.
+- Signature — I considered dyeing the roofs, riding a bell rope and catching light. Catching light connects the field to the final dash.
+- Curve — An easy house, a greeting, the rooftops and the well. Let familiar words drift back as lights. Save the hardest flight for the fence.
+- Big moment — The light breaks apart in the wind. Fly to the words by ear to bring the light back, with the least secure words leading the final five.
+- Surprise — The roofs fall away and the field opens into a sunrise.
+- Replay — Take the high spring for a shard, find the well and catch the faster ribbon of light.
+- Before — The long roof chase after just two words drowned the opening in commands. The well and flying gates felt good. The 322-second timing run had 35 failures, including inadequate recall for all 25 words.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |

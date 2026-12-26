@@ -203,6 +203,30 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
       .map((w) => ({ w, k: rec(w.id).box + Math.random() * 0.9 })).sort((a, b) => a.k - b.k).slice(0, 2).map((x) => gate(x.w));
     return [...just, gate()].filter((g): g is PortalGate => !!g);
   };
+  // Bonus flights reuse words the child has already met. They never draw
+  // from, append to or reorder the engine's three normal portal questions.
+  const recall = (texts: string[], weakest: boolean): PortalGate[] => {
+    const seen = own.filter(w => practiced.has(w.id) && isPic(w.emoji));
+    const queue = texts.map(es => seen.find(w => w.es === es)).filter((w): w is Word => !!w);
+    const rank = (w: Word) => {
+      const card = rec(w.id);
+      return card.box * 10 + card.right - card.wrong * 2 - (practiced.get(w.id)?.wrong ?? 0) * 5;
+    };
+    if (weakest) queue.sort((a,b) => rank(a) - rank(b));
+    return queue.flatMap(target => {
+      const choices = [target];
+      for (const w of [...seen, ...familiar].map(w => ({w, draw: Math.random()})).sort((a,b) => a.draw-b.draw).map(e => e.w)) {
+        if (choices.every(c => w.id !== c.id && w.emoji !== c.emoji && !clash(c,w))) choices.push(w);
+        if (choices.length === 3) break;
+      }
+      if (choices.length < 3) return [];
+      const options = choices.map(w => ({ w, draw: Math.random() })).sort((a,b) => a.draw-b.draw).map(({ w }) => ({
+        right: w.id === target.id, ready: () => picWanted(w.emoji), failed: () => picReady(w.emoji) && !picWanted(w.emoji),
+        paint: (c: CanvasRenderingContext2D,x: number,y: number,size: number) => drawPic(c,w.emoji,x,y,size),
+      }));
+      return [{es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}];
+    });
+  };
   const p = playPerks(), s = S(), look: HeroLook = { who: s.gender ?? "boy", skin: SKINS[s.skin] ?? SKINS[1], stage: s.stage, gear: (s.gear ?? {}) as Record<string, number> };
   warmHero(look); standing(look);
   const config: PathConfig = {
@@ -217,7 +241,7 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
         if (outcome === null) { if (isNew(rec(id))) { markSeen(id); onAnswer(id, true, { game, meet: true }); } return; }
         answered(w, outcome, false, assisted);
       },
-      pair,
+      pair, recall,
       knows: (es) => { const w = BY_ES.get(es); return !!w && rec(w.id).box >= 2; },
       gates,
       leave,

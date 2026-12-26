@@ -10,9 +10,11 @@ if(require.main===module){
 exports.install=({policy,seed})=>{
  const run=__path.run,host=__path.link.config.host
  const choices=window.decisions=[],reports=window.reports=[],memory=new Map()
- const gates=host.gates
  window.gateOutcomes=[]
- host.gates=met=>gates(met).map(g=>({...g,answer(ok){window.gateOutcomes.push([F,g.es,ok]);g.answer(ok)}}))
+ for(const method of ['gates','recall']){
+  const make=host[method]
+  if(make)host[method]=(...args)=>make(...args).map(g=>({...g,answer(ok){window.gateOutcomes.push([F,g.es,ok]);g.answer(ok)}}))
+ }
  const report=host.report
  let attempt
  host.report=(...a)=>{
