@@ -16,7 +16,7 @@
 | columnas | ✓ | ⚠ | | | columnas: ten different levels, split the light |
 | pildoras | ✓ | ⚠ | | | pildoras: ten different levels, trace the cure through anchored colonies |
 | carriles | ✓ | ⚠ | | | carriles: ten different levels, surf the sluices to the palace |
-| burbujas | ✓ | | | | burbujas: own sounds, clean field |
+| burbujas | ✓ | ⚠ | | | burbujas: ten different levels, break the reef supports and open the treasure |
 | adivina | ⚠ | | | | adivina: own sounds, clean field |
 | buscaminas | ✓ | | | | buscaminas: own sounds, clean field |
 | calle | ✓ | | | | calle: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Burbujas L10, sound.ts:47–51,68–73. In a fresh WebKit page shoot all four supports. Only two chain samples started and there was no key source on the last release. Same pattern in the interactive tap test. Include chain, key and metal in the shared preload fix.
 
 - Carriles, sound.ts:47–51,68–73. On a fresh WebKit level 10 win, the last answer played two notes and sparkle but the requested gong was missing from the source log. Include gate and gong in the shared one-off preload fix. The three media AbortErrors at startup were silent unlock attempts before the first word.
 
@@ -515,3 +517,26 @@ A fully armored rider always choosing center won 97/500. After two successful tu
 Water strokes, slides, wave, gate and gong. 505/505 sampled sources running with signal. WebKit L10 completed 16/16 exact voice files without overlap, 32–123 ms to begin and gain 0.36 on all 28 overlapping effects. Missing cold gong flagged above. The finish banner cut through the star and the palace background dropped out. Removed the banner and kept the painted hall. Rechecked both finishes at 5 and 10 in both orientations.
 
 Both ten sheets reviewed, no FAST. All 140 contracts passed again after the finish art fix. The shared demo still teaches jumps before the L1 slalom.
+
+### Burbujas · Round two
+
+A mercader load and two taps removed both stars. But the cannon hid its color under the picture, all ten levels had the same coral, and the L10 miss covered the next picture. 50/50 perfect-language runs won firing straight up. Considered moving reefs, timed color quotas and breaking supports to release a treasure. Chose the supports because a child can follow the existing star and still discover a faster bank shot without a timer chasing the voice.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+| 1 | Deep reef, open central arch and one shell support | yes | 77 | 3 |
+| 2 | Lagoon, tapered pyramid and hermit crab | yes | 76 | 3 |
+| 3 | Ruins, separated hanging teeth around the anchor | yes | 89 | 3 |
+| 4 | Waterworks, stepped diagonal and two break points | yes | 88 | 3 |
+| 5 | Open sea, whale, broad split V and cross-channel release | yes | 101 | 3 |
+| 6 | Cavern, diamond split around a crystal | yes | 98 | 3 |
+| 7 | Courtyard pool, offset columns and crosscurrent | yes | 113 | 3 |
+| 8 | Jellyfish cavern, three fingers and third chain | yes | 110 | 3 |
+| 9 | Island, twin suspended pods with thin necks | yes | 119 | 3 |
+| 10 | Palace, battlements, four alternating chains and a castle in the chest | yes | 123 | 3 |
+
+Split the loaded picture from the colored ball, held the next call through a miss and froze descent during flight. Used the same five-unit integration for the guide and shot. Two WebKit sweeps at mixed 30/60/90/120 Hz matched all 504 predicted sockets including 242 bank shots. Stored the final word for the chest even if the reef needs extra shots. The cannon must hit the hanging stars. Straight up went from 50/50 wins to 0/50. Rotated visible loaders after two same-port successes. The contract player follows that arrangement. Center-only armored wins fell from 22/500 to 0/500.
+
+Manually missed the chest, then hit right, left, right, left and chose the market for compro. All three hearts and 20/20. Ran three recovery trials per level, four misses and a wrong final word. All 30 won with one heart. Removed a duplicate prize and faded debris behind the chains. Saw the final word and open chest in both orientations. 140/140 contracts on both revisions, six reckless losses, WebKit tap and phone with corrected atlas preflight 10/10 each. Reviewed both ten sheets, 40 phone frames and L10 normal wins and losses. No src, inspector, no-picture, stretch or FAST findings.
+
+Reviewed L1 and L5 runs both ways. Twelve real-time outcomes as expected. All 589 sampled starts had signal and a running context. The repeat L10 trace captured the first word too, 20/20 completed with no overlap, 17–154 ms latency and 15 drips under voice at 0.36. Chain and key cold starts flagged above.

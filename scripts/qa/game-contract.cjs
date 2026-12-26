@@ -913,7 +913,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (state.phase === "aim" && state.reload <= 0 && frames % 3 === 0) {
           let turn = 0;
           if (!state.charge) {
-            turn = (blind ? 1 : pick()) - state.rail;
+            turn = (blind ? 1 : (pick() + state.shift) % 3) - state.rail;
             if (!turn && state.age < 4) turn = null;
           } else {
             const shot = state.plan();
