@@ -52,7 +52,7 @@
 | modulo | ✓ | ✓ | | | modulo: ten different levels, tow through crossfire and breach the dragon core |
 | ciempies | ✓ | ✓ | | | ciempies: ten different levels, split spore beds and break the scorpion coil |
 | capsulas | ✓ | ✓ | | | capsulas: ten different levels, dash through the convoy and lead the reactor shot |
-| nieve | ✓ | | | | nieve: own sounds, clean field |
+| nieve | ✓ | ✓ | | | nieve: ten different levels, chase a marked patrol and kick off the avalanche |
 | tuberias | ✓ | | | | tuberias: apply the mission speed once |
 | excava | ✓ | | | | excava: own sounds, clean field |
 | hamburguesa | ✓ | | | | hamburguesa: own sounds, clean field |
@@ -1458,3 +1458,24 @@ The directional bot missed a touch problem. Repeated direct taps on the boss aim
 |10|Palace, violet dragon inside eight orbiting rocks, last dash through the broken shield|yes|87|3|
 
 140/140 contracts, 12/12 normal outcomes, 10/10 WebKit taps and 10/10 atlas-adjusted phones. Six inspections, NOPIC, stretch, FAST and src clear. Reviewed both sheets, phone frames and cesta in front of the final dragon. 60/60 direct touch repeats on the last build. Blind armored wins 1/100 to 0/100, waiting 55 s then rotating and tapping preserved the word and hearts 10/10. Reckless lost 6/6. Occasional mistakes 12/30 to 30/30. WebKit 16/16 calls complete without overlap, 21–340 ms, 638/638 effect starts with signal. Perfect runs all have full health, check if the late fields need sharper attacks under human timing.
+
+### Round 2 · nieve
+
+Before at 1/5/10 both ways. After llegué the frozen enemy was easy to kick but tapping another ledge just threw into space. Direct picture and enemy taps stalled 40/40. Enemies crowded the posts. Fifteen armored blind wins in 100 because a miss could reset the same-post limit. Compared moving lifts, a timed ascent and a cascade from ledge to ledge. Chose the cascade to turn each correct supply into a chance to sweep several patrols in one kick.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Short cascade, penguins and narrow alternating drops|yes|97|3|
+|2|Camp, wolves on a single-sided wooden fall|yes|88|3|
+|3|Cave, bats with short surges above zigzag stone|yes|100|3|
+|4|Mine, staggered switchbacks and rushing patrols|yes|86|3|
+|5|Peak, cloud shelf and an early ice dragon|yes|97|3|
+|6|Castle, plated guards along descending steps|yes|89|3|
+|7|Forest, owl patrols on turf and strong side drops|yes|95|3|
+|8|Station, rushing robots and twin hail shots|yes|91|3|
+|9|Lava, long edge drops to a catch ledge|yes|96|3|
+|10|Palace, brass staircase and a four-hit violet dragon before the last avalanche|yes|89|3|
+
+A creature tap starts a pursuit. The pilgrim crosses toward the shared middle, jumps or drops to the right ledge and throws. Tap a frozen foe to send it rolling. Movement takes over immediately. I had to shorten the first shelves after seeing that the ball bounced at both ends without ever dropping. Patrols step out of play on the supply ledge, and successful deliveries alone use up a post. Three in a row can recharge a heart twice or extend the blizzard to the next row. At the summit, defeating the patrol opens one last delivery that brings down three snowballs. Supply gust, repair and thunder join the rolling impacts. The direct-tap probe improved from zero clears to 40/40 twice. The room with the first dragon runs longer than its successor. Recheck that jump in difficulty in round three.
+
+140/140 contracts. WebKit 12/12 normal outcomes including the repeated first slope, 10/10 taps and 10/10 atlas-adjusted phones. Reviewed both sheets and phone shots. Six inspections, NOPIC, stretch, FAST and src clear. Blind armor 15/100 to zero. 55 s wait, turn and tap 10/10, periodic mistakes 12/30 to 30/30, reckless 0/6 wins. Saw puente under the summit ice. All 18 voice events completed without overlap in the final duel run, 29–188 ms. 630/630 sampled sound starts with signal.
