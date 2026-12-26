@@ -604,7 +604,28 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   })
  });
  if(s.front&&list.length>crowd)list[crowd].d+=.9; // seen from the front he is painted over whatever he stands beside
- if(s.fog&&s.n>=15&&s.n<20&&z%28<4&&s.clock%4>2.45)place(0,0,3.5-z%28,1,()=>{for(let i=-3;i<=3;i++)oval(i*85,-20,42,33,'#e2feff99')})
+ if(s.fog&&s.paired&&painter){
+  const vent=s.n>=15&&s.n<20&&z%length<5
+  const wake=s.n?1:clamp((z-8)/3,0,1)
+  for(const side of [-1,1]){
+   if(wake)place(s.x+side*(.95+.18*Math.sin(t*3)),.58+s.y+.14*Math.cos(t*4+side),.13,1,()=>{
+    const w=65*wake
+    const beam=c.createRadialGradient(0,-w*.44,0,0,-w*.44,w*1.4)
+    beam.addColorStop(0,'#fff593de');beam.addColorStop(1,'#ff981100')
+    c.fillStyle=beam;c.fillRect(-w*1.4,-w*1.84,w*2.8,w*2.8)
+    c.rotate(.18*Math.sin(t*3+side))
+    painter!.prop(c,'lamp',w,w,t)
+   })
+   if(vent){
+    const split=clamp((z%length-1)/2,0,1)
+    place(side*(.68+split*1.8),.22*split,3.5-z%length,1,()=>{
+     c.globalAlpha=.61-.39*split
+     painter!.prop(c,'cloud',151,95,t)
+    })
+   }
+  }
+ }
+ if(s.fog&&!s.paired&&s.n>=15&&s.n<20&&z%28<4&&s.clock%4>2.45)place(0,0,3.5-z%28,1,()=>{for(let i=-3;i<=3;i++)oval(i*85,-20,42,33,'#e2feff99')})
  if(s.fog&&s.hunt&&!s.huntDelay)place(0,0,-1.6,1.27,()=>draw('boulder'));
  list.sort((a,b)=>s.front?a.d-b.d:b.d-a.d);for(const item of list){
   if(s.level<2)c.globalAlpha=clamp(1-(item.d-8)*.026,.14,1);

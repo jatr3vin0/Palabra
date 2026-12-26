@@ -311,3 +311,18 @@ assert.equal(calls,7)
   assert.equal(marks.length,0)
  }
 }
+
+// Steam opens around the lanterns. A jump earns the bonus once.
+// Waiting to line up with the balloon can't drain the whole life bar.
+{
+ const course=entries.find(c=>c.id===20)
+ for(const n of [11,15,16,17,18,19])for(const jump of [false,true]){
+  const g=run(course,1,()=>{}),s=g.s
+  Object.assign(s,{paired:true,engaged:true,n,clock:3,z:n*length+3.1,x:0,y:jump?.85:0,halo:0})
+  const {lives,coins}=s
+  for(let i=0;i<(n===11?7200:23);i++)g.step(1/120,0)
+  assert.equal(s.lives,lives)
+  if(n===11)assert(s.wave<=s.z%length+2.01)
+  else if(jump)assert(s.coins>=coins+3)
+ }
+}

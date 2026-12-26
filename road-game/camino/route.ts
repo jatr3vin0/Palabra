@@ -341,8 +341,18 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    s.front=s.n>=11&&s.n<=13;
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
    if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
-   if(s.front){s.wave+=dt*(3.4*s.stats.enemySlow);if(s.wave>dist+5){fail('La ola te alcanzó');return}}
-   if(s.n>=15&&s.n<20&&dist>3&&dist<4&&s.clock%4>2.45&&!s.y&&!s.hit){s.hit=.65;if(contact('Vapor · Salta')){s.v=5;s.slow=1;send('buzz')}if(s.done)return}
+   if(s.front){
+    s.wave+=dt*3.4*s.stats.enemySlow
+    // A wave must never keep charging for a missed button.
+    if(s.paired)s.wave=Math.min(dist+2,s.wave)
+    else if(s.wave>dist+5){fail('La ola te alcanzó');return}
+   }
+   if(s.paired&&s.n>=15&&s.n<20&&dist>3&&dist<4&&!s.hit){
+    s.hit=.65
+    if(s.y>.3)collect(3)
+    else if(s.clock%4>2.45)send('guarded')
+   }
+   if(!s.paired&&s.n>=15&&s.n<20&&dist>3&&dist<4&&s.clock%4>2.45&&!s.y&&!s.hit){s.hit=.65;if(contact('Vapor · Salta')){s.v=5;s.slow=1;send('buzz')}if(s.done)return}
    const red=b?.move==='green'&&s.clock%4>=2.45&&b.z-dist<2.4;
    if(red)s.stopReason='Espera la luz verde · Wait for green'
    s.z+=dt*(red?0:s.hunt||s.sprint?6:hold||s.brake?1.9:s.slow?2.2:s.front?4.55:Math.abs(s.x)<.58&&s.n>=5&&s.n<10?5.3:3.96)
