@@ -33,6 +33,14 @@ function msg(g: G, t: string, x: number, y: number, size = 27, col = "#e7ffff") 
 export function swarm(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const heard = new Map<string, number>();
+  function cue(name: Parameters<GameCtx["sfx"]>[0], X: number, vol = 0.45) {
+    const now = performance.now();
+    if (now - (heard.get(name) ?? -Infinity) < 135) return;
+    heard.set(name, now);
+    c.sfx(name, { vol, pan: clamp((X - 360) / (360 - stage.l), -1, 1) });
+  }
+  const impacts = ["pop", "squish", "boom", "glass", "whip"] as const;
   const foes: Foe[] = [],
     shots: Pulse[] = [];
   let x = 360,
@@ -86,7 +94,7 @@ export function swarm(c: GameCtx, radio = false) {
       mult = Math.min(50, mult + (gem.bonus ? 2 : 1));
 
       score += mult * 12;
-      c.sfx("flip");
+      cue(combo % 7 === 0 ? "power" : gem.bonus ? "coin" : "flip", gem.x, 0.36);
     }
     retain(gems, (a) => a.ttl > 0);
     if (!call) return;
@@ -138,9 +146,9 @@ export function swarm(c: GameCtx, radio = false) {
       f.hp = 0;
       score += mult * 90;
       kills++;
+      cue("zapbig", f.x);
       c.fx.burst(f.x, f.y, neon, 14);
       gems.push({ x: f.x, y: f.y, ttl: 5, bonus: true });
-      c.sfx("flip");
       break;
     }
   }
@@ -157,14 +165,14 @@ export function swarm(c: GameCtx, radio = false) {
   function panic() {
     if (dead || c.over) return;
     if (!charges) {
-      c.sfx("tick");
+      cue("switch", x, 0.3);
       c.fx.burst(x, y, "#ff8075", 8);
       return;
     }
     charges--;
     burst = 0.6;
     immune = 2;
-    c.sfx("jump");
+    cue("jump", x, 0.55);
     for (const f of foes) if (Math.hypot(x - f.x, y - f.y) < 310) f.hp = 0;
   }
 
@@ -198,7 +206,7 @@ export function swarm(c: GameCtx, radio = false) {
     if (!call && t >= next && c.progress < c.goal) {
       call = c.round(3);
       shots.length = 0;
-      warm = 3.2;
+      warm = 4;
       lock = -1;
       dwell = 0;
       mx = my = 0;
@@ -229,6 +237,7 @@ export function swarm(c: GameCtx, radio = false) {
       selected = i;
       beam = 0.45;
       c.answer(ok, u.x, u.y);
+      c.setPrompt({ say: "", sub: ok ? "⚡" : "↶" });
       mx = my = 0;
       call = undefined;
       warm = 0;
@@ -245,7 +254,7 @@ export function swarm(c: GameCtx, radio = false) {
         if (unlocked) {
           electric = 5;
           immune = 5;
-          c.sfx("flip");
+          cue("open", gate.x);
         } else for (let j = 0; j < 2 + sector; j++) spawn((j + named) % 2);
 
         score += 500;
@@ -270,6 +279,11 @@ export function swarm(c: GameCtx, radio = false) {
       if (!dead) {
         x = 360;
         y = 451;
+        head = 0;
+        length = 1;
+        wire[0].x = x;
+        wire[0].y = y;
+        mx = my = 0;
         immune = 2.5;
         for (const f of foes) if (Math.hypot(x - f.x, y - f.y) < 146) f.hp = 0;
       }
@@ -293,7 +307,7 @@ export function swarm(c: GameCtx, radio = false) {
     if (unlocked && Math.hypot(x - gate.x, y - gate.y) < 51) {
       won = true;
       exit = 0.85;
-      c.sfx("jump");
+      cue("warp", gate.x, 0.7);
       c.fx.burst(gate.x, gate.y, neon, 56);
       foes.length = shots.length = 0;
       return;
@@ -328,7 +342,7 @@ export function swarm(c: GameCtx, radio = false) {
     if (fire <= 0 && distToThreat < Infinity) {
       shots.push({ x, y, vx: dx * 783, vy: dy * 783 });
       fire = electric > 0 ? 0.078 : 0.136;
-      c.sfx("tick");
+      cue("tick", x, 0.3);
     }
     for (const s of shots) {
       s.x += s.vx * dt;
@@ -338,13 +352,16 @@ export function swarm(c: GameCtx, radio = false) {
       if (call)
         for (const p of wells) {
           if (Math.hypot(p.x - s.x, p.y - s.y) > 68) continue;
-          s.x = -200;
+          s.x = stage.l - 200;
           ripple = 0.32;
           rx = p.x;
           ry = p.y;
           for (const f of foes)
             if (f.hp > 0 && f.age >= 0 && Math.hypot(f.x - p.x, f.y - p.y) < 112) {
-              if (--f.hp === 0) c.fx.burst(f.x, f.y, "#ff71dc", 7);
+              if (--f.hp === 0) {
+                cue(impacts[f.kind], f.x);
+                c.fx.burst(f.x, f.y, "#ff71dc", 7);
+              } else cue("metal", f.x, 0.32);
             }
           break;
         }
@@ -352,6 +369,7 @@ export function swarm(c: GameCtx, radio = false) {
     for (const f of foes) {
       f.age += dt;
       if (f.age < 0 || f.hp <= 0) continue;
+      if (f.age < dt && f.kind === 4) cue("swoop", f.x, 0.35);
       arc(f);
       if (!f.hp) continue;
       const dist = Math.max(1, Math.hypot(f.x - x, f.y - y)),
@@ -369,9 +387,10 @@ export function swarm(c: GameCtx, radio = false) {
         f.y = clamp(f.y + dt * (ny * speed + nx * side), 211, 705);
       }
       for (const s of shots)
-        if (s.x >= 0 && Math.hypot(s.x - f.x, s.y - f.y) < (f.kind === 2 ? 38 : 25)) {
-          s.x = -200;
+        if (s.x >= stage.l && Math.hypot(s.x - f.x, s.y - f.y) < (f.kind === 2 ? 38 : 25)) {
+          s.x = stage.l - 200;
           f.hp--;
+          cue(f.hp ? "metal" : impacts[f.kind], f.x, f.hp ? 0.32 : 0.5);
           if (!f.hp) {
             score += mult * 40;
             ripple = 0.55;
@@ -386,7 +405,7 @@ export function swarm(c: GameCtx, radio = false) {
             break;
           }
         }
-      if (f.hp && dist < (f.kind === 2 ? 51 : 35) && !immune && warm < 2) {
+      if (f.hp && dist < (f.kind === 2 ? 51 : 35) && !immune && warm <= 0) {
         f.hp = 0;
         restored = Math.ceil(mult / 2);
         returnTime = 6;
@@ -552,20 +571,20 @@ export function swarm(c: GameCtx, radio = false) {
     if (call)
       call.options.forEach((w, i) => {
         const p = wells[i];
-        ring(g, p.x, p.y, 64, neon);
+        ring(g, p.x, p.y, 70, neon);
         if (lock === i) ring(g, p.x, p.y, 76, "#fff", Math.min(1, dwell / 0.5));
-        c.item(g, w, call!.mode, p.x, p.y, 98, { hl: +(c.hintOn && w === call!.target) });
+        c.item(g, w, call!.mode, p.x, p.y, 110, { hl: +(c.hintOn && w === call!.target) });
       });
     msg(g, "◆ " + named + "/" + c.goal, 95, 186, 23);
     msg(g, Math.ceil(limit - t) + " s", 360, 186, 26, "#77ffd6");
     msg(g, score + " ×" + mult, 592, 186, 23);
     if (!painted) slab(g, 0, 729, 720, 271, "#0e1733");
     else { g.fillStyle = "#0b1030a8"; g.fillRect(stage.l - 20, 729, stage.r - stage.l + 40, 320); }
-    for (let i = 0; i < 5; i++) oval(g, 304 + 28 * i, 766, 9, 9, i < charges ? neon : "#314068");
+    for (let i = 0; i < 6; i++) oval(g, 290 + 28 * i, 766, 9, 9, i < charges ? neon : "#314068");
     if (electric > 0) line(g, 249, 735, 249 + Math.min(222, electric * 80), 735, neon, 9);
   }
   onSurge(c, () => {
-    charges += 2;
+    charges = Math.min(7, charges + 2);
     panic();
   });
   return {

@@ -37,4 +37,5 @@ export const KITS: Record<string, Kit> = {
   aventura: { pop: "brick", flip: "gate", tick: "glock", jump: "jump", win: "cheer", bad: "thunder", hit: "stone" },
   barriles: { pop: "woodbig", flip: "lever", tick: "ratchet", jump: "jump", win: "cheer", bad: "plank", hit: "metal" },
   invasores: { pop: "boom", flip: "zapbig", tick: "switch", jump: "field", win: "cheer", bad: "shatter", hit: "metal" },
+  neon: { pop: "popbig", flip: "glock", tick: "zap", jump: "field", win: "cheer", bad: "zapbig", hit: "punch" },
 };

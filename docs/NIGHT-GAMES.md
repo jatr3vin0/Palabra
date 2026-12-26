@@ -32,7 +32,7 @@
 | aventura | ✓ | | | | aventura: own sounds, clean field |
 | barriles | ✓ | | | | barriles: own sounds, clean field |
 | invasores | ⚠ | | | | invasores: own sounds, clean field |
-| neon | | | | | |
+| neon | ✓ | | | | neon: own sounds, clean field |
 | bloques | | | | | |
 | campanas | | | | | |
 | gemas | | | | | |
@@ -108,3 +108,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **aventura** WebKit oficina had six repeated note events in the recent log. Separated ground, lift, egg, brick, key, checkpoint and guardian cues from Spanish. Alfombra triggered the arc, grass steps, glock and landing. Retired stale prompt. Map and platformer inspected together. Inspector opens world 1 stage 1 irrespective of LEVEL. ten uses eight worlds and repeats the first two pairs at 9 and 10, so these are not ten unique stages. 28 contract cases, six clean inspections.
 - **barriles** Moved larger pictures above the rider and painted hammer. Corrected flawless bonus after misses. Solver presses grab instead of returning ignored coordinates. Added chain, footsteps, ladders, rolling impacts and spark cues. WebKit 10 hasta mañana then escribe hit twice, returned iron balls and awarded the hammer. Cold first chain missing. 40 contract cases, six clean inspections.
 - **invasores** Paused hidden bullets while docking and kept gap drags separate from fire after a failed six-second reminder check. Three straight 28-case passes. Bigger depot pictures, march, turns, fleet rows, repairs and enemy shots have distinct cues. WebKit moneda charged a triple beam. Six inspections flag shared fade coverage (8.3–14.3%). See For Claude.
+- **neon** Before all ten levels flooded the mixer with tap sounds. Throttled gun bursts and separated five drone impacts, magnet and exit. Spent shots now leave the whole landscape stage and live shots can hit on its left. Reset wire after death and show all six charges. Tested WebKit landscape arriba and comunidad. 28 contract cases, six clean inspections.
