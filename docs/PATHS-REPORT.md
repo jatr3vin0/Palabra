@@ -323,6 +323,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero clear both ways. Short cues. I would replay for the low shard and the train.
 - Open — Check the cliff against the best finales in round four. Recall tomorrow still needs families.
 
+## 16 · El Cenador de la Colina
+
+- Story — Carry a message uphill. Fall asleep under the arbour, lose the roll and wake at the call of a Shining One.
+- Signature — Considered a collapsing bridge, a turning sundial and a dove chase. Follow the dove, first with a letter and finally back to the lost roll.
+- Curve — Two easy hops, a dark courtyard lit by a firefly, a thorn gate, a slide and a chase, then rest at the chair.
+- Big moment — Steer by five spoken words through the darkening trees as the messenger circles back and daylight breaks.
+- Surprise — The scroll slips away from the sleeping pilgrim and comes to rest under his seat.
+- Replay — Take the low shard under the letter or catch the one beyond the slide.
+- Before — Beautiful valley, same view for too long. The letter and waking are easy to miss. 343 s, 27 listening failures, a thorn hit during speech.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
