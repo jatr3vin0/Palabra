@@ -112,3 +112,18 @@ Adventure now opens at the first unfinished level, with eight painted landscapes
 ### Full armor
 
 [Whole outfits and enlarged grips](app/armor-fit.webp) · [Boy upright](app/armor-boy-p.html) / [sideways](app/armor-boy-l.html) · [Girl upright](app/armor-girl-p.html) / [sideways](app/armor-girl-l.html). The fingers close around the hilt. The blade clears the boots, all six pieces fit and no buttons cover the hero. Checked 72 combinations of pilgrim, tier, orientation and browser. No gear changes needed. All 24 names played to the end when heard in turn. Fast selection can replace a queued name.
+
+## Fresh skip runs
+
+[Upright](app/skip-hour-p.html) / [sideways](app/skip-hour-l.html) · 3,604 seconds each on 3dc00fdb with the sentence fix. These replace an interrupted portrait recording. Each started empty, skipped every optional lesson and completed two roads and six games. The third road replay stalled again. We returned through the map to play more without advancing either save.
+
+| Phone | Skips | Quiz, gate and game prompts | Missing introductions | Early audio stops |
+| --- | ---: | ---: | ---: | ---: |
+| 393 × 750 | 8 | 186 | 0 | 18 |
+| 741 × 323 | 7 | 226 | 0 | 12 |
+
+Each target had appeared and a matching recording had finished before the question. All tracked road tasks had previews. No overlapping voices in 2,225 plays. The audit does not cover every spoken road direction. See “For Claude” above. Replayed 12 distinct train sentences at slow speed in both browsers, both ways. The examples stayed up through the last syllable.
+
+To repeat, serve a static build, set QUEST_URL and run app-film.cjs with SKIP=1 HOUR=1 QUICK=1 for p and l in separate output folders. Pass both folders to app-prompts.cjs with COMPLETE=1 and to app-phrase-replay.cjs. All three scripts are under scripts/inspect.
+
+WebKit opened all 81 films, including 7,746 frames from these two runs. The largest file was 214,124 bytes. Ten browser regression suites passed on the final static build.
