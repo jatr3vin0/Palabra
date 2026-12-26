@@ -449,7 +449,8 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if(state.ride) {
           if(state.lane!==state.pearl)input(state.lane<state.pearl?"right":"left");
         } else if (!state.wet && !state.flight && state.marked) {
-          const dest = state.marked && !blind ? pick() : 0;
+          // Follow the picture to its displayed column. Blind play still jumps left.
+          const dest = blind ? 0 : (pick() + state.shift) % choices;
           input(dest === state.lane ? undefined : dest > state.lane ? "right" : "left");
         }
       } else if (id === "honda") {

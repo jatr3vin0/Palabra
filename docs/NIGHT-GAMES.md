@@ -6,7 +6,7 @@
 | parejas | ✓ | ✓ | | | parejas: ten different levels, dive for treasure with sonar |
 | bandejas | ✓ | ✓ | | | bandejas: ten different levels, run the market and ring the tip bell |
 | aviones | ✓ | ✓ | | | aviones: ten different levels, bank into the rescue and strike the fleet |
-| piedras | ✓ | | | | piedras: own sounds, clean field |
+| piedras | ✓ | ✓ | | | piedras: ten different levels, surf the salvage trail to the waterfall gate |
 | simon | ✓ | | | | simon: own sounds, clean field |
 | frases | ⚠ | | | | frases: own sounds, clean field |
 | ahorcado | ⚠ | | | | ahorcado: own sounds, clean field |
@@ -237,3 +237,28 @@ A held direction now yields to the tapped parachute until contact. Three consecu
 Normal-speed WebKit driver wins and losses reviewed both ways at 1/5/10, wins in 62, 85 and 103–104 seconds before the last landing adjustment. On the revised build I tapped gritó correctly, deliberately missed limpio and recovered on cielo with two hearts. Both 70-case contracts passed. No reckless wins. Six field checks, missing art and stretch clean. Both ten sheets reviewed without FAST. Sampled 821 running, non-silent WebKit buffer starts across the ten levels in the first revision. Level 3 briefly showed fallback scenery on the first loaded sheet, then the ice arrived. See shared preload note. Perfect steering still finishes with full hearts. Revisit danger with human reaction time in round three.
 
 WebKit multi-page workers stalled. Repeated with independent browsers, one page at a time per browser. 10/10 taps and 10/10 phone checks with the noted atlas preflight substitution. Reviewed all 40 phone frames. Additional final-bay test waited ten seconds, tapped the painted target against an opposing hold and finished with endWin true at every level.
+
+### Piedras · read the crossing, ride the current
+
+Before edits I reviewed both views on 1/5/10, including the two outcomes. Tapped humilde and steered at the right coin. The rider floated above the logs, the first coins often needed no steering, and the last ride ended with no meaningful landing. Tapping a distant coin could even jump to an unrelated answer below. Considered a precision charge meter, branching river routes or a chase. Chose changing routes with a visible salvage trail because the first jump should still be a single deliberate tap, and the raft should reward reading the river.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Open river, diagonal coin line and a single reef | Yes | 61 | 3 |
+| 2 | Lily pool, return to center and two reefs | Yes | 57 | 3 |
+| 3 | Timber run, full crossing to avoid logs | Yes | 68 | 3 |
+| 4 | Palm swamp, returning route with snapping crocodiles | Yes | 64 | 3 |
+| 5 | Glacier race on ice with sapphire trails and three icebergs | Yes | 73 | 3 |
+| 6 | Crystal cave with an eddy pulling at the oars | Yes | 69 | 3 |
+| 7 | Canyon slalom across alternating crocodiles | Yes | 76 | 3 |
+| 8 | Night lilies, violet trail and sustained whirlpools | Yes | 72 | 3 |
+| 9 | Sunset ice with changing routes and obstacle types | Yes | 79 | 3 |
+| 10 | Gold river, changing rapid patterns and last leap into the sun gate | Yes | 75 | 3 |
+
+A named launch now carries three steering decisions. The raft lifts with the rider. Left or right during flight queues the first paddle stroke. A final spoken landing opens the treasure above the waterfall. Fitted logs and crocodiles by width after seeing one span two lanes. Corrected gaps in the wide waterfall with repeated art and reviewed the finale again. Wood, glass, water and bubbles warn of the approaching lane. Gem pickups sparkle, the gate opens with the door cue. WebKit sample across ten levels recorded 659 non-silent starts.
+
+A blind armored L3 run won on the left with 13 errors. After two successful jumps from one lane, rotate the engine's three paintings if needed to require a different bank. Test steering follows the visible shift. Blind play still jumps left. Three consecutive 70-case armored passes. In separate WebKit checks at every level, tapped above the launch row and verified no answer, tapped the correct picture and immediately pressed the opposing direction. Ten correct launches. Drove into the first hazard and then jumped it on a second run. Ten single-heart crashes without word penalties and ten escapes with two bonus coins.
+
+The phone frames showed the helmet touching the central choice, then the inspector caught the runner covering pictures in flight. Raised the launch row and its tap area, and fold the badges away once committed. Three consecutive L1 inspections and all six field checks now show zero coverage. Tapped la esperanza and watched the selected rim stay lit through takeoff. In landscape, tapped escudo and steered right, center, left to earn the bubble. The first jump was silent on a cold WebKit load. Subsequent paddle, ice and gem cues registered. See the shared sound note. Normal-speed driver wins and losses reviewed on 1/5/10 in both views before the final spacing change, wins at 61, 73 and 75 seconds.
+
+Final checks passed both 70-case contracts, ten WebKit taps, ten WebKit phone runs with the documented preflight substitution, no-picture and stretch. Inspected all 40 phone pictures and both ten sheets, no FAST. Reckless players lost all six runs. The timed player keeps all hearts, so still check how easy the shield is to maintain during round three.
