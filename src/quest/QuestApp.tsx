@@ -309,7 +309,14 @@ export function QuestApp(): ReactNode {
     const e = eng.current;
     if (!e) return;
     const lesson = met ? null : lessonFor(pathId(k), { road: k });
-    if (lesson) { roadRef.current = k; setBarrier(null); setDialog(null); setPicker(false); setResult(null); loadPaths().catch(() => {}); setMeet({ lesson, go: () => startPath(k, true) }); return; }
+    if (lesson) {
+      roadRef.current = k; setBarrier(null); setDialog(null); setPicker(false); setResult(null);
+      loadPaths().catch(() => {});
+      // The first lesson reserves the order slots for controls. After they're learned,
+      // ask the engine once for the normal road lesson, just as on a return visit.
+      setMeet({ lesson, go: () => startPath(k, !lesson.basics.length || !S().basics) });
+      return;
+    }
     commit();
     focusRef.current = null; missionRef.current = null; levelRef.current = null; roadRef.current = k;
     setNoNew(false);

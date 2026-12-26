@@ -20,7 +20,9 @@ The default boy floated above two tiny choices. Choosing a pilgrim and closing b
 
 - WebKit fails keep.cjs “the phone is full” with a zero-length event diary, on both the original and revised build. At full capacity keep.ts has no diary space to reclaim. Chromium passes all 23. Check actual writing and recovery on a full iPhone.
 
-- The first road lesson supplies derecha, izquierda, salta, abre, casa, rojo and hola. At about 33–45 seconds the road already uses corre, gira and desvía. The engine omits road orders when basics are present. Schedule each new cue before its first use in the road.
+- The engine reserves two order slots per ordinary road lesson. Later cues such as desvía and alto still need just-in-time introductions in the road.
+- On the third road the recorded controls repeatedly stalled at a ladder with “piedra”, and at a door with “agua” on reentry. Check the replay against the current physics. This does not establish a defect in manual play.
+- Immediate reload during music startup intermittently reported teller.mp3 access control in WebKit. Same test passed unchanged on repeat.
 - Eight baseline TypeScript errors are outside src in serve.ts and vercel-entry.ts (server build and Bun types).
 
 ## First controls
@@ -70,3 +72,12 @@ The station name interrupted the next lesson. The walk now starts with the annou
 ## Other games and side pages
 
 Larger paintings identify the four game choices. Entering one no longer puts the game title in the lesson queue. The league, missions and progress screens still depend on reading. A seeded story page may omit the introduction normally played during travel.
+
+
+## First hour
+
+app/hour-p.html uses one real-time browser profile on the reward build (before later fixes). 3,600 seconds, 4,369 frames, 910 clips, zero overlaps, 21 cuts. Both roads and six wins by 22:32. The third road could not be cleared by the replay. Returned to the swamp, found all nine objects, played the visitor challenge and continued through other games. 21 game endings including retries. No progress was injected.
+
+The follow-up lesson now asks the same engine for its usual road cards after the four controls. It adds gira and corre before the first run. Later cues still need road support.
+
+The revised first five minutes reach the road at 39.5 / 39.2 seconds. All 239 plays finished without overlap or early stops in these runs. See app/first-five-p.html and first-five-l.html.
