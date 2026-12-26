@@ -131,7 +131,7 @@ export function crossing(c: GameCtx, radio = false) {
     kills = 0,
     hull = 3;
   const carrier = () => 360 + 171 * Math.sin(landing * 1.19);
-  const big = () => 360 + 193 * Math.sin((t - finalTime) * 1.18);
+  const big = (lead = 0) => 360 + 193 * Math.sin((t - finalTime + lead) * 1.18);
   let gunOn = true,
     crewY = -1,
     crew = 0,
@@ -238,6 +238,8 @@ export function crossing(c: GameCtx, radio = false) {
     next = 1.6,
     dy = 0,
     read = 0;
+  const maxHearts = c.lives;
+  let rescueChain = 0, recovered = false, rescueHeart = 0;
   function supplies(dt: number) {
     if (!radio) return;
     if (!drop && t >= next && c.progress < c.goal - 1) {
@@ -258,6 +260,14 @@ export function crossing(c: GameCtx, radio = false) {
       if (Math.hypot(x - (125 + 235 * i), y - dy) > 60) continue;
       const w = drop.target,
         ok = drop.options[i] === w;
+      rescueChain = ok ? rescueChain + 1 : 0;
+      // Four uninterrupted rescues with a full wing bring one pilot back.
+      if (!recovered && rescueChain >= 4 && escort === 2 && c.lives < maxHearts) {
+        recovered = true;
+        rescueHeart = 1;
+        c.lives++;
+        c.sfx("power", { vol: 0.56 });
+      }
       c.answer(ok, x, y);
       if (ok) {
         sortie = 1.5;
@@ -304,6 +314,7 @@ export function crossing(c: GameCtx, radio = false) {
     }
     t += dt;
     smoke -= dt;
+    rescueHeart = Math.max(0, rescueHeart - dt / (1.05 * c.speed));
     flare -= dt;
     if (sortie > 0) {
       const old = sortie;
@@ -552,7 +563,7 @@ export function crossing(c: GameCtx, radio = false) {
       return;
     }
     let dest = 360;
-    if (t >= finalTime) dest = 360 + 193 * Math.sin((t - finalTime + 0.42) * 1.18);
+    if (t >= finalTime) dest = big(0.42);
     else {
       const a = flyers.find((b) => b.time > -0.35 && b.y < 721);
       if (a) {
@@ -643,6 +654,12 @@ export function crossing(c: GameCtx, radio = false) {
       if (flagship === "mothship1") art(g, flagship, big(), 303, 228);
       else plane(g, big(), 308, -1.56, "#a04749", 0, flagship);
       if (c.progress < c.goal - 1) art(g, "shieldball", big(), 305, 215, { alpha: 0.47 });
+      if (radio && c.progress === c.goal - 1) {
+        // Show where to steer once the shield drops.
+        const pulse = 0.5 + 0.5 * Math.sin(t * 5);
+        ring(g, big(), 303, 106 + 12 * pulse, "#ffdf77");
+        text(g, "↑", big(0.42), 476 + 18 * pulse, 52);
+      }
       slab(g, 175, 207, (370 * heavy) / max, 13, "#ffc057", 6);
     }
     for (const a of flyers) if (a.alive && a.y > 165) plane(g, a.x, a.y, -0.62, "#fa8354", 0, scout);
@@ -670,6 +687,8 @@ export function crossing(c: GameCtx, radio = false) {
     g.restore();
     if (immune || spin) ring(g, x, y, 65, "#befff8");
     g.restore();
+    if (rescueHeart > 0)
+      art(g, "pwheart", 110 + (bombX - 110) * rescueHeart, 242 + 395 * rescueHeart, 62 + 24 * Math.sin(rescueHeart * Math.PI));
     if (drop && !landing)
       drop.options.forEach((w, i) => {
         const u = 125 + i * 235;

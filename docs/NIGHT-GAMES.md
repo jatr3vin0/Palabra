@@ -1,11 +1,11 @@
 # Night review
 
-| Game | R1 | R2 | R3 | R4 | Last commit subject |
+| Game | R1 | R2 | Player | Five | Last commit subject |
 | --- | --- | --- | --- | --- | --- |
 | conecta | ✓ | ✓ | ⚠ | | conecta: show a repaired heart on the earning link |
 | parejas | ✓ | ✓ | ⚠ | | parejas: clear the chest before dealing and repair leaks with clean pairs |
 | bandejas | ✓ | ✓ | ⚠ | | bandejas: protect outgoing deliveries and earn hearts from market sales |
-| aviones | ✓ | ✓ | | | aviones: ten different levels, bank into the rescue and strike the fleet |
+| aviones | ✓ | ✓ | ✓ | | aviones: lead the flagship and rescue a lost pilot |
 | piedras | ✓ | ✓ | | | piedras: ten different levels, surf the salvage trail to the waterfall gate |
 | simon | ✓ | ✓ | | | simon: ten different levels, hold the bridge with an ordered drum reply |
 | frases | ⚠ | ⚠ | | | frases: ten different levels, ring the crossing bell to brace the next bridge |
@@ -1576,7 +1576,9 @@ Added a short settle or lift on the wide racks, immediate taps remain. Diagonal 
 
 Updated WebKit tap strategy 10/10. Three more normal-speed L5 portrait losses and wins without the observer warning. The original phone sweep and normal outcomes included the build before the final camera clamp.
 
-## Round three
+## Last round — first 15
+
+The revised plan ends after the first 15, five redesigns and one sweep. First three below include extra levels played before the change.
 
 WebKit portrait, game clock. I chose matches on screenshots. The input driver follows the words from the narrator playback events using the visible matches, with 350 ms reaction steps and deliberate errors about once in five choices. No route, correct-answer index or solver used to choose. Results read after the run. The gap column gives the longest measured interval between inputs, including holds and startup, as a conservative proxy for inactivity during play. It excludes the end animation. It does not measure still frames or establish audio quality.
 
@@ -1636,3 +1638,9 @@ Matched shelves on screenshots and followed played clips. L1 was an individual t
 | 10 | Win | 48.59 | 1 | 3.85 | 4 | 18 orders and palace win, includes 1 s observation after celebration |
 
 Two full markets with at least 18 in sales restore one missing heart before the HUD refresh, except at the finish. No customer choice awards credit twice. Early levels remain short when answered immediately. Source type check clear, 140/140 contracts, WebKit taps and supplementary phone runs 10/10 each, six reckless losses. Both ten sheets inspected before and after. No FAST or stretch and clean layout checks.
+
+For the remaining twelve I use WebKit touch replays with a controlled clock. Match the displayed prompt to the Spanish identity of a painted item and tap its screen coordinates, usually after 0.8–1.2 s, deliberately substituting a different picture every fifth choice. This simulates understanding a picture, not recognition of its pixels or listening comprehension. No solver or target index in these runs. Screens inspected separately. Times below are game seconds. Record other formats separately.
+
+### aviones
+
+A fifth-choice miss run lost all three hearts by rescue 12 on L10. After the last parachute it was easy to sit out of firing range with no indication of the lead needed. Four consecutive rescues with both escorts now bring back one pilot once per sortie. The unshielded flagship gets a pulse and a lead arrow. A first replay missed the arrow in the capture tool because the canvas already had a text wrapper. Capturing before launch and tapping at the drawn arrow then the landing bay won L1/5/10 in 66/70/68 s with 1/2/1 hearts and 1/2/3 misses. Both sheets reviewed, no FAST, 28 contracts passed.
