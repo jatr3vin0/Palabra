@@ -40,7 +40,7 @@
 | comecocos | ✓ | ⚠ | | | comecocos: ten different levels, bite into side chambers and reverse the hunt |
 | tunel | ✓ | ⚠ | | | tunel: ten different levels, drill through ten cores and escape the spike ring |
 | selva | ✓ | ⚠ | | | selva: ten different levels, break the guardian shield with a drone convoy |
-| flipper | ✓ | | | | flipper: own sounds, clean field |
+| flipper | ✓ | ⚠ | | | flipper: ten different levels, light the bumper bank and break three dragon rubies |
 | comando | ✓ | | | | comando: own sounds, clean field |
 | meteoros | ✓ | | | | meteoros: own sounds, clean field |
 | rayo | ✓ | | | | rayo: own sounds, clean field |
@@ -59,6 +59,7 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Flipper L2. Under load, engine.ts:164–167,303–312 still showed the loading cover behind moneda at the opening capture. phone-check.cjs:359–362 saw no playback in 1.8 s. Check prompt dispatch against gate opening. sound.ts:47–51,68–73 also check cold growl and giantfall, neither had named starts on the L10 trace.
 - Selva L10, src/quest/data/pictos-atlas.json (single line). For ganó I picked the child on a podium, lost a heart and was shown the runner crossing the tape. Avoid this pairing. sound.ts:47–51,68–73, two cold WebKit wins lacked named jet, zapbig, boombig and stepgrass starts. Preload the kit and special effects before play.
 - Túnel, sound.ts:47–51,68–73. WebKit cold L10 reached the core blast and exit. No named boombig or warp starts. Include those in warmup. The stock inspector at L1 sideways also missed a clipped lower answer before my fix. Check the physical radius against the viewport bottom, not only the center.
 - Comecocos L5, sound.ts:47–51,68–73. Lose a heart then take three correct pictures. WebKit showed the heart flying and the HUD refill, but no named bell start in the cold run. Include bell in warmup.
@@ -1158,3 +1159,26 @@ Tapping falda recruited a drone and then left me firing into a crate with no mov
 Directional cues, changing patrols and jumps, staggered drones and a protected last pickup. The camera now keeps the guardian clear of the choices. I tapped da at L10 and van at L5, saw the convoy strike and the flag reach 3/3. Delayed the score until the explosion clears. Rotating a third identical target position cut blind wins to 0/300. Two limited repairs for three clean pickups after damage raised periodic-error wins from 9 to 30/30. Revisit the forgiving late stages with human reaction delays.
 
 180/180 contracts, six field checks, no-picture, stretch, reckless and both ten sheets checked. WebKit taps and phone 10/10 each with corrected atlas preflight. Reviewed 40 phone frames and 12 normal-speed outcomes before final score timing adjustment. Cold L10 replay completed 25/25 voice calls without overlap, up to 956 ms latency. Special effects requested but missing starts flagged above.
+
+### Flipper · round two
+
+The table repeats in pairs, the final three strikes forget the words, and I saw a neutral shot hit the wrong picture after tapping leche. All three hearts could go in four seconds. Considered linked tables, multiball and a bank of musical bumpers charging the final three tunnels. Picked the bumper bank because a pinball player can chase rebounds for a rescue while keeping one ball and one spoken target in sight.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Castle with twin round bumpers, two slopes and a safety net|yes|64|3|
+|2|Meadow sunflower arch, raised outer tunnels|yes|71|3|
+|3|Snow valley of four ice pins and lateral drift|yes|65|3|
+|4|Mine crystal bridge combines drift with a lowered center|yes|62|3|
+|5|Reef shell triangle, sweeping snake and safe bank return|yes|70|3|
+|6|Ruins, paired bell banks with bobbing targets|yes|65|3|
+|7|Volcano, stepped rock bank and wave tunnels|yes|76|3|
+|8|Palace, low amber pin between violet sweeps|yes|61|3|
+|9|Planet, shield banks and falling embers to bat back|yes|80|3|
+|10|Five-star constellation with burning bats, moving dragon and three ruby strikes|yes|83|3|
+
+The last three tunnels now feed the moving dragon directly. Tapped cinturón to break the last ruby and watched the dragon fall. Neutral shots bank below the picture rail. A compressed bumper no longer rattles continuously, and the return chute cuts short a trapped orbit. Lighting the bank earns a save. Three clean hits after a miss can recover one heart, twice. Periodic-error probe rose from 12/30 to 30/30 wins, finishing L10 on one heart. After two successes from the same tunnel the rack can rotate without changing the word set. Adapted the test player's visual aim to the rotated rack. Blind armored center wins fell from 27/100 to 0/100.
+
+Both contract sets passed (140 cases). Ten WebKit rotation probes kept the prompt and three hearts through 35 simulated seconds each way after launch. I inspected rotated 1/5/10 and replaced the L5 serving dome with an actual seashell. Distinct pin sounds include glass, glockenspiel, bubbles, wood block, cowbell, zap and sleigh bells. Revisit the size of the landscape pins and the narrow margin for a learner on L10.
+
+Six field inspections, no-picture and stretch clear. Both ten sheets reviewed, no FAST. No careless wins. Normal speed WebKit 12/12 expected outcomes, taps 10/10. Reviewed 40 phone frames with corrected atlas preflight. First pass 9/10, L2 missed moneda while the loading cover was up. Three isolated retries passed. Separate L2 replay played moneda after 65 ms. L10 played 16/16 calls without overlap (40–1258 ms). Across the ten sound probes 304/304 started buffers had signal. Missing named starts flagged above.

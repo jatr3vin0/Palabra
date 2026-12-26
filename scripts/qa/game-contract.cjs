@@ -506,7 +506,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         const flip = () => input(state.side ? "right" : "left");
         if (state.ready) input();
         else if (state.mode === "roll" && !state.burn) {
-          const hit = state.boss ? state.lock === 0 : blind ? state.u > 0.5 : state.want >= 0 && state.lock === pick();
+          const hit = blind ? state.u > 0.5 : state.want >= 0 && state.lock === (pick() + state.shift) % 3;
           if ((hit && (blind || state.clear)) || state.u > 0.96) flip();
         }
       } else if (id === "misiles") {
