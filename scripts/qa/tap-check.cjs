@@ -82,11 +82,11 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                   };
                   // One market wave announces several parcels. The coach replaces
                   // say during setup. Follow subsequent calls as phone-check does.
-                  if(id==="bandejas" || id==="frases" || id==="ahorcado"){
+                  if(id==="bandejas" || id==="frases" || id==="ahorcado" || id==="adivina"){
                     let dispatch=n.say;
                     Object.defineProperty(n,"say",{configurable:true,get(){return dispatch;},set(fn){
                       dispatch=function(line){
-                        if (id === "frases" || id === "ahorcado") W.sentence = line;
+                        if (id === "frases" || id === "ahorcado" || id === "adivina") W.sentence = line;
                         const parcel=W.cards?.find(w=>w.es===line);
                         if(parcel)W.t=parcel.id;
                         return fn.apply(this,arguments);
@@ -114,6 +114,10 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                     if (c && c.isConnected && !(id==="conecta" && m==="p2w")) {
                       const k = g.getTransform(),
                         bb = c.getBoundingClientRect();
+                      if (id === "adivina") W.board = [
+                        bb.left + k.e * bb.width / c.width, bb.top + k.f * bb.height / c.height,
+                        k.a * bb.width / c.width, k.d * bb.height / c.height,
+                      ];
                       W.pos[w.id] = {
                         x: bb.left + ((k.a * x + k.c * y + k.e) * bb.width) / c.width,
                         y: bb.top + ((k.b * x + k.d * y + k.f) * bb.height) / c.height,
@@ -159,6 +163,37 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             await p.waitForTimeout(1700);
           }
           let taps = 0;
+          if (id === "adivina") {
+            // Use the spoken spelling, displayed letter and spinning indicator only.
+            // Start a frozen dial by touching the clue, then stop each wheel in turn.
+            const heard = await p.evaluate(() => W.sentence);
+            if (!heard) throw Error("Missing vault call");
+            const spelling = heard.toUpperCase().normalize("NFC")
+              .replace(/[ÁÉÍÓÚÜ]/g, ch => "AEIOUU"["ÁÉÍÓÚÜ".indexOf(ch)]).replace(/[^A-ZÑ]/g,"");
+            const press = async (x,y) => {
+              const [left,top,sx,sy] = await p.evaluate(()=>W.board);
+              await p.touchscreen.tap(left + sx*x,top + sy*y);
+              taps++;
+            };
+            await press(98,284);
+            for (let n=0;n<320;n++) {
+              await p.waitForTimeout(90);
+              const dials=await p.evaluate(()=>__quest.session().scene.dbg().dials.map(({letter,x,y,spin})=>({letter,x,y,spin})));
+              if (dials.length !== spelling.length) throw Error("Spelling length changed");
+              const i=dials.findIndex((d,i)=>d.spin || d.letter!==spelling[i]);
+              if (i<0) {
+                await press(360,880);
+                break;
+              }
+              const d=dials[i];
+              if (!d.spin || d.letter===spelling[i]) {
+                await press(d.x,d.y);
+                await p.waitForTimeout(170);
+              }
+            }
+            await p.waitForTimeout(250);
+            if (!await p.evaluate(()=>W.ans.length===1&&W.ans[0])) throw Error("Vault did not open");
+          }
           if (id === "ahorcado") {
             // Tap each distinct balloon once, preserving Ñ as a separate consonant.
             const heard = await p.evaluate(() => W.sentence);
@@ -221,7 +256,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
               await p.waitForTimeout(110);
             }
           }
-          for (let k = 0; id !== "parejas" && id !== "deletrea" && id !== "frases" && id !== "ahorcado" && k < (id === "simon" ? 10 : id==="bandejas"?7:5); k++) {
+          for (let k = 0; id !== "parejas" && id !== "deletrea" && id !== "frases" && id !== "ahorcado" && id !== "adivina" && k < (id === "simon" ? 10 : id==="bandejas"?7:5); k++) {
             const o = await p.evaluate((id) => {
               // A Simón round contains several spoken answers. Follow speech in order,
               // never the private solution or the round's original target after each tap.

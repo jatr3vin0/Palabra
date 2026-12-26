@@ -17,7 +17,7 @@
 | pildoras | ✓ | ⚠ | | | pildoras: ten different levels, trace the cure through anchored colonies |
 | carriles | ✓ | ⚠ | | | carriles: ten different levels, surf the sluices to the palace |
 | burbujas | ✓ | ⚠ | | | burbujas: ten different levels, break the reef supports and open the treasure |
-| adivina | ⚠ | | | | adivina: own sounds, clean field |
+| adivina | ⚠ | ⚠ | | | adivina: ten different levels, brake the dials in the lantern light |
 | buscaminas | ✓ | | | | buscaminas: own sounds, clean field |
 | calle | ✓ | | | | calle: own sounds, clean field |
 | deletrea | ✓ | | | | deletrea: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Adivina, WebKit L5 portrait. The same ResizeObserver warning noted for Ahorcado fired after a win. Check the result-panel observers there. Landscape at L1, 5 and 10 still hides 60–80% of confirmation text around x540 y66, including santuario and rojo. The letter wheels and clues were clear. Check the shared status strip layout in screen.ts and coach.ts.
 
 - Burbujas L10, sound.ts:47–51,68–73. In a fresh WebKit page shoot all four supports. Only two chain samples started and there was no key source on the last release. Same pattern in the interactive tap test. Include chain, key and metal in the shared preload fix.
 
@@ -540,3 +542,28 @@ Split the loaded picture from the colored ball, held the next call through a mis
 Manually missed the chest, then hit right, left, right, left and chose the market for compro. All three hearts and 20/20. Ran three recovery trials per level, four misses and a wrong final word. All 30 won with one heart. Removed a duplicate prize and faded debris behind the chains. Saw the final word and open chest in both orientations. 140/140 contracts on both revisions, six reckless losses, WebKit tap and phone with corrected atlas preflight 10/10 each. Reviewed both ten sheets, 40 phone frames and L10 normal wins and losses. No src, inspector, no-picture, stretch or FAST findings.
 
 Reviewed L1 and L5 runs both ways. Twelve real-time outcomes as expected. All 589 sampled starts had signal and a running context. The repeat L10 trace captured the first word too, 20/20 completed with no overlap, 17–154 ms latency and 15 drips under voice at 0.36. Chain and key cold starts flagged above.
+
+### Adivina · Round two
+
+At L10 I stopped the dark left wheel on D, pulled while others spun and saw the guard lunge. No explanation of the jam. The initial frozen wheel could only stop on a wrong letter, all ten corridors looked alike and the fastest player finished L1 in 24 seconds. Considered a patrol route, hidden codes and a moving light to steal time. Chose the light because it rewards watching the giant while leaving every letter readable.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+| 1 | Castle approach, hand wheels and three keys | yes | 24 | 3 |
+| 2 | Tower, moving lantern buys time on each fresh wheel | yes | 23 | 3 |
+| 3 | Reading room, brake rolling letters at the index | yes | 74 | 3 |
+| 4 | Archive, adjacent wheels counter-rotate | yes | 54 | 3 |
+| 5 | Crystal chamber, four live positions and roaming light | yes | 33 | 3 |
+| 6 | Inn, reversed sweep and a rolling final lock | yes | 34 | 3 |
+| 7 | Armory, hand and moving locks alternate | yes | 74 | 3 |
+| 8 | Forge, starts in motion with opposite gearing | yes | 71 | 3 |
+| 9 | Prison, every lock spins under a quicker light | yes | 99 | 3 |
+| 10 | Palace, reversed sweep and treasure behind the last combination | yes | 105 | 3 |
+
+Brighter unlit letters, center pointers, red jam feedback, queued early lever and one reprieve per illuminated handle. Stop on the displayed letter, including mid-roll. Wrong pulls spend guard distance. The third failed pull can cost a life. The guard moves only after engagement. In WebKit I opened diciembre on the first pull. Tested a 55-second wait on the first and second words at every level. The second wait preserved all three lives, then failed pulls cost one life on each level.
+
+The ten sheets exposed cramped fixed letters. Two rows now keep active wheels wide. A long no-picture clue crossed the left edge. Constrained text to its plaque and rechecked all ten long-word screenshots. With 350 ms per move and 1.8 s to listen, the long-word run measured 56, 54, 85, 88, 94, 93, 124, 133, 154 and 149 s. All ten wins, 252 spinning stops without a mismatch. This timed probe uses known answers. Manual locks remain quicker than spinning ones, especially the drop from 4 to 5. Recheck in round three.
+
+Tap strategy now follows the spoken spelling and displayed glyph and operates the real lever. Previously it just tapped the clue and could report no answers. Normal L10 completed 16/16 voice files with no overlap. All 38 overlapping effects showed gain 0.36. All 764 sampled starts had signal. Ratchets, footsteps on wood or stone, sparkle, lever, door and coins. Shared confirmation and observer issues above.
+
+140 contracts passed after the clue adjustment. WebKit taps 10/10 and phone 10/10 with corrected atlas preflight. Two sets of 40 phone frames and both ten sheets checked. All twelve split-layout normal outcomes as expected. No src, FAST, upright inspector, no-picture or stretch issues. Six reckless losses.
