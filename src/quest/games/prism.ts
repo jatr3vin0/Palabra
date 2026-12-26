@@ -109,6 +109,8 @@ export function prism(c: GameCtx, radio = false) {
     frost = 0,
     warned = false,
     boosts = 0;
+  let shift = 0, lastGem = -1, sameGem = 0;
+  const lane = (i: number) => (i + shift) % 3;
   const gemX = (i: number) => {
     const b = land[shelf];
     return (b.left + b.right) / 2 + (i - 1) * (shelf ? 123 : 159);
@@ -145,6 +147,9 @@ export function prism(c: GameCtx, radio = false) {
     climb = -1;
     jump = step = tap = 0;
     cache = c.round(3);
+    // Rotate the whole rack. Keep the supplied words and their order intact.
+    shift = sameGem >= 2 && cache.options.indexOf(cache.target) === lastGem
+      ? 1 + Math.floor(Math.random() * 2) : 0;
 
   }
   function cross() {
@@ -166,10 +171,12 @@ export function prism(c: GameCtx, radio = false) {
     const x = gemX(i),
       v = y(land[shelf].h + 146);
     const w = cache.target,
-      ok = w === cache.options[i];
+      ok = w === cache.options[(i + 3 - shift) % 3];
     const lives = protection();
     c.answer(ok, x, v);
     if (ok) {
+      sameGem = lastGem === i ? sameGem + 1 : 1;
+      lastGem = i;
       if (c.combo % 3 === 0 && integrity < 3) {
         integrity++;
         if (c.lives < startingLives) {
@@ -634,7 +641,7 @@ export function prism(c: GameCtx, radio = false) {
     c,
     (word) => {
       const i = cache?.options.indexOf(word) ?? -1;
-      if (i >= 0) travelTo(i);
+      if (i >= 0) travelTo(lane(i));
     },
     () => {
       read = reading(c, 0);
@@ -642,7 +649,7 @@ export function prism(c: GameCtx, radio = false) {
     },
   );
   function pilot() {
-    travelTo(cache ? cache.options.indexOf(cache.target) : 0);
+    travelTo(cache ? lane(cache.options.indexOf(cache.target)) : 0);
   }
   function travelTo(goal: number) {
     const p = plan(goal);
@@ -694,6 +701,11 @@ export function prism(c: GameCtx, radio = false) {
     if (ride || trail) {
       g.save();
       g.globalAlpha = ride ? 1 : trail / 0.82;
+      if (ride) {
+        const v = y(land[destination].h);
+        ring(g, landing, v, 34 + 12 * Math.sin(ride * Math.PI), "#fef7a5");
+        art(g, "gemyellow", landing, v - 14, 44, { alpha: 1 - ride });
+      }
       for (let k = 0; k < 7; k++) {
         g.beginPath();
         g.lineWidth = 7;
@@ -754,7 +766,7 @@ export function prism(c: GameCtx, radio = false) {
     if (!cache && rockH && hazard > 3) {
       const v = y(rockH);
       if (windup) ring(g, rockX, Math.max(257, v), 39 + 7 * Math.sin(time * 6), "#ffb661");
-      art(g, level === 6 ? "icerock" : level === 8 || level === 10 ? "pbfire" :
+      art(g, level === 6 ? "icerock" : level === 8 || level === 10 ? "e-comet" :
         peak === 2 ? "bolt" : "rock", rockX, Math.max(257, v), 58);
     }
     if (bonus > 0) {
@@ -776,7 +788,7 @@ export function prism(c: GameCtx, radio = false) {
       for (let i = 0; i < cache.options.length; i++) {
         const x = gemX(i),
           v = y(land[shelf].h + 146),
-          w = cache.options[i];
+          w = cache.options[(i + 3 - shift) % 3];
         g.save();
         g.translate(x, v);
         g.rotate(Math.PI / 4);
@@ -876,6 +888,7 @@ export function prism(c: GameCtx, radio = false) {
       sea,
       camera,
       boosts,
+      shift,
       cache,
       frost,
       shelf,

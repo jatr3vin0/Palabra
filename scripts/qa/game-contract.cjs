@@ -378,7 +378,8 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         const d = scene.plan(state.call ? (blind ? 0 : state.plates[pick()]) : -1);
         if (d != null) input(["left", "up", "down", "right"][d]);
       } else if (id === "arcoiris") {
-        const p = scene.plan(state.cache && !blind ? pick() : 0);
+        // Read the rotated rack for word play. Blind play camps the physical left.
+        const p = scene.plan(state.cache && !blind ? (pick() + state.shift) % 3 : 0);
         hold(p?.dx ?? 0, p?.dy ?? 0, !!p?.cast);
       } else if (id === "pompas") {
         const p = scene.plan(state.signal && !blind ? pick() : 0);

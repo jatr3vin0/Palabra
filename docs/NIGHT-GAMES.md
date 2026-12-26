@@ -46,7 +46,7 @@
 | rayo | ✓ | ⚠ | | | rayo: ten different levels, wire the trench guns into a flagship strike |
 | serpiente | ✓ | ⚠ | | | serpiente: ten different levels, bank wall rides and open the orchard with the last word |
 | honda | ✓ | ⚠ | | | honda: ten different levels, break the visor and return the last boulder |
-| arcoiris | ✓ | ⚠ | | | arcoiris: ten different levels, ride a fragile prism to break the dragon guard |
+| arcoiris | ✓ | ⚠ | | ✓ | arcoiris: rotate the gem rack and mark the bridge landing |
 | carrera | ✓ | ⚠ | | | carrera: ten different levels, draft and jump past twin jets on the cloud circuit |
 | misiles | ✓ | ⚠ | | | misiles: ten different levels, defend the grid and bring down the last raider |
 | modulo | ✓ | ✓ | | | modulo: ten different levels, tow through crossfire and breach the dragon core |
@@ -1712,3 +1712,7 @@ Considered a wider beam, a slower last attacker and tapping a moving attacker to
 ### flipper
 
 Considered larger pins, extra drains and powering the rescue bank from the chosen tunnel. Chose the bank. Each success lights the closest dark bumper. Finishing the bank also cools both paddles. Before, a lucky rebound was the only way to advance that bank. Compared both sheets, the lit links are especially clear at 6 and 10. Sideways individual bell caps still look small. 28 contracts and all three serial WebKit tap checks passed. No FAST.
+
+### arcoiris
+
+Considered taxing repeated casts, rotating the physical rack and shortening the recovery streak. Chose rotation. After two successes at one position the next required slot must move. Updated the strategy to follow the displayed position. Blind still takes physical left. Armored L1 left-only 2/500 wins before, 0/500 after. Kept the three pictures clear and added a temporary gold destination to the rainbow in transit. Both orientations show the route, easiest to see at 3 and 10. A comet replaces the fireplace at 8/10. 28 contracts and three serial WebKit tests passed. No FAST.
