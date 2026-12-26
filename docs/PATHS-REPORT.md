@@ -1,47 +1,47 @@
 | Road | 1 | 2 | 3 | 4 | Last shared source | Before | After | Paintings / tasks |
 |---|---|---|---|---|---|---|---|---:|
-| 01 El Campo del Evangelista | open | — | — | — | dc9c07a6 | — | — | 25/25 |
-| 02 El Pantano del Desánimo | open | — | — | — | dc9c07a6 | — | — | 25/25 |
-| 03 La Aldea de la Moralidad | open | — | — | — | dc9c07a6 | — | — | 24/24 |
-| 04 El Monte Sinaí | open | — | — | — | dc9c07a6 | — | — | 24/24 |
-| 05 La Puerta Estrecha | open | — | — | — | dc9c07a6 | — | — | 25/25 |
-| 06 La Casa del Intérprete | open | — | — | — | dc9c07a6 | — | — | 25/25 |
-| 07 La Sala del Polvo | open | — | — | — | dc9c07a6 | — | — | 23/24 |
-| 08 El Cuarto de Pasión y Paciencia | open | — | — | — | dc9c07a6 | — | — | 21/24 |
-| 09 El Fuego tras el Muro | open | — | — | — | dc9c07a6 | — | — | 23/25 |
-| 10 El Baño del Jardín | open | — | — | — | dc9c07a6 | — | — | 23/25 |
-| 11 El Cuarto del Hombre del Rastrillo | open | — | — | — | dc9c07a6 | — | — | 23/24 |
-| 12 El Camino del Muro de la Salvación | open | — | — | — | dc9c07a6 | — | — | 22/24 |
-| 13 La Cruz | open | — | — | — | dc9c07a6 | — | — | 20/25 |
-| 14 La Hondonada de los Tres Durmientes | open | — | — | — | dc9c07a6 | — | — | 21/25 |
-| 15 La Colina Dificultad | open | — | — | — | dc9c07a6 | — | — | 23/24 |
-| 16 El Cenador de la Colina | open | — | — | — | dc9c07a6 | — | — | 22/24 |
-| 17 El Paso del Gigante Grim | open | — | — | — | dc9c07a6 | — | — | 22/25 |
-| 18 El Paso de los Leones Encadenados | open | — | — | — | dc9c07a6 | — | — | 21/25 |
-| 19 El Palacio Hermoso | open | — | — | — | dc9c07a6 | — | — | 22/24 |
-| 20 El Valle de la Humillación | open | — | — | — | dc9c07a6 | — | — | 21/24 |
-| 21 El Valle de Sombra de Muerte | open | — | — | — | dc9c07a6 | — | — | 24/25 |
-| 22 La Cueva a la Salida del Valle | open | — | — | — | dc9c07a6 | — | — | 23/25 |
-| 23 La Posada de Gayo | open | — | — | — | dc9c07a6 | — | — | 23/24 |
-| 24 La Feria de la Vanidad | open | — | — | — | dc9c07a6 | — | — | 22/24 |
-| 25 El Tribunal de la Feria | open | — | — | — | dc9c07a6 | — | — | 21/25 |
-| 26 La Casa de Mnasón | open | — | — | — | dc9c07a6 | — | — | 20/25 |
-| 27 La Mina de Plata de Demas | open | — | — | — | dc9c07a6 | — | — | 22/24 |
-| 28 El Pilar de Sal | open | — | — | — | dc9c07a6 | — | — | 22/24 |
-| 29 El Río de Dios | open | — | — | — | dc9c07a6 | — | — | 22/25 |
-| 30 El Prado del Atajo | open | — | — | — | dc9c07a6 | — | — | 22/25 |
-| 31 El Castillo de la Desesperación | open | — | — | — | dc9c07a6 | — | — | 20/24 |
-| 32 Los Montes Deleitables | open | — | — | — | dc9c07a6 | — | — | 20/24 |
-| 33 El Precipicio del Error | open | — | — | — | dc9c07a6 | — | — | 15/25 |
-| 34 Las Tumbas del Monte Cautela | open | — | — | — | dc9c07a6 | — | — | 14/25 |
-| 35 La Encrucijada del Adulador | open | — | — | — | dc9c07a6 | — | — | 20/24 |
-| 36 La Tierra Encantada | open | — | — | — | dc9c07a6 | — | — | 14/24 |
-| 37 El Cenador del Perezoso | open | — | — | — | dc9c07a6 | — | — | 12/24 |
-| 38 Los Jardines de Beulah | open | — | — | — | dc9c07a6 | — | — | 12/24 |
-| 39 El Río de la Muerte | open | — | — | — | dc9c07a6 | — | — | 13/23 |
-| 40 La Ciudad Celestial | open | — | — | — | dc9c07a6 | — | — | 7/23 |
+| 01 El Campo del Evangelista | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
+| 02 El Pantano del Desánimo | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
+| 03 La Aldea de la Moralidad | ✓ | — | — | — | dc9c07a6 | — | — | 24/24 |
+| 04 El Monte Sinaí | ✓ | — | — | — | dc9c07a6 | — | — | 24/24 |
+| 05 La Puerta Estrecha | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
+| 06 La Casa del Intérprete | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
+| 07 La Sala del Polvo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
+| 08 El Cuarto de Pasión y Paciencia | ✓ | — | — | — | dc9c07a6 | — | — | 21/24 |
+| 09 El Fuego tras el Muro | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
+| 10 El Baño del Jardín | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
+| 11 El Cuarto del Hombre del Rastrillo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
+| 12 El Camino del Muro de la Salvación | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
+| 13 La Cruz | ✓ | — | — | — | dc9c07a6 | — | — | 20/25 |
+| 14 La Hondonada de los Tres Durmientes | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
+| 15 La Colina Dificultad | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
+| 16 El Cenador de la Colina | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
+| 17 El Paso del Gigante Grim | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
+| 18 El Paso de los Leones Encadenados | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
+| 19 El Palacio Hermoso | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
+| 20 El Valle de la Humillación | ✓ | — | — | — | dc9c07a6 | — | — | 21/24 |
+| 21 El Valle de Sombra de Muerte | ✓ | — | — | — | dc9c07a6 | — | — | 24/25 |
+| 22 La Cueva a la Salida del Valle | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
+| 23 La Posada de Gayo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
+| 24 La Feria de la Vanidad | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
+| 25 El Tribunal de la Feria | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
+| 26 La Casa de Mnasón | ✓ | — | — | — | dc9c07a6 | — | — | 20/25 |
+| 27 La Mina de Plata de Demas | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
+| 28 El Pilar de Sal | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
+| 29 El Río de Dios | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
+| 30 El Prado del Atajo | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
+| 31 El Castillo de la Desesperación | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
+| 32 Los Montes Deleitables | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
+| 33 El Precipicio del Error | ✓ | — | — | — | dc9c07a6 | — | — | 15/25 |
+| 34 Las Tumbas del Monte Cautela | ✓ | — | — | — | dc9c07a6 | — | — | 14/25 |
+| 35 La Encrucijada del Adulador | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
+| 36 La Tierra Encantada | ✓ | — | — | — | dc9c07a6 | — | — | 14/24 |
+| 37 El Cenador del Perezoso | ✓ | — | — | — | dc9c07a6 | — | — | 12/24 |
+| 38 Los Jardines de Beulah | ✓ | — | — | — | dc9c07a6 | — | — | 12/24 |
+| 39 El Río de la Muerte | ✓ | — | — | — | dc9c07a6 | — | — | 13/23 |
+| 40 La Ciudad Celestial | ✓ | — | — | — | dc9c07a6 | — | — | 7/23 |
 
-The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. No road has passed the twelve questions. This is a shared development checkpoint. The app bundle uses codex-paths at dc9c07a6. No individual road redesign has started.
+The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. Round one covers shared choices. No road has yet passed the twelve questions. The app bundle uses codex-paths at dc9c07a6. No individual road redesign has started.
 
 ## What the player sees
 
@@ -49,7 +49,7 @@ Steer the pilgrim left or right. He leaps into the seller for *vende*, then the 
 
 ## Current check
 
-Roads 1, 3, 13, 20 and 40 passed all ten matching runs in Chromium, seed 7, both orientations. All 121 tasks were graded correctly in each orientation. Across all 40 roads on seed 7, the first sweep passed 64 of 80 runs. The bar and voice kept the article but the sign dropped it on roads 26, 29, 30, 32, 33, 34, 36 and 37. All 16 reruns passed after preserving the spoken spelling. Combined, 1,952 of 1,952 decisions matched across both orientations. Seeds 1 and 23 passed another 160/160. Across all three seeds, both orientations and all 40 roads, 5,856 decisions matched what was painted or written, with one correct graded report each and no portal errors. Recorded controls handled movement between decisions. All 720 guessing checks met the test thresholds. All 684 attempts on roads 3–40 exhausted their hearts. On road 2, always left in portrait on seed 1 won with ten errors. The introductory roads now allow five extra hearts in place of unlimited refills. The same run now loses, with six missed choices. Rechecking both introductory roads.
+Roads 1, 3, 13, 20 and 40 passed all ten matching runs in Chromium, seed 7, both orientations. All 121 tasks were graded correctly in each orientation. Across all 40 roads on seed 7, the first sweep passed 64 of 80 runs. The bar and voice kept the article but the sign dropped it on roads 26, 29, 30, 32, 33, 34, 36 and 37. All 16 reruns passed after preserving the spoken spelling. Combined, 1,952 of 1,952 decisions matched across both orientations. Seeds 1 and 23 passed another 160/160. Across all three seeds, both orientations and all 40 roads, 5,856 decisions matched what was painted or written, with one correct graded report each and no portal errors. Recorded controls handled movement between decisions. All 720 guessing checks met the test thresholds. All 684 attempts on roads 3–40 exhausted their hearts. On road 2, always left in portrait on seed 1 won with ten errors. The introductory roads now allow five extra hearts in place of unlimited refills. The same run now loses, with six missed choices. All 48 reruns on the two opening roads passed. Combining the reruns with the unchanged roads gives 240/240 matching wins and 720/720 guessing losses. Browser results here cover Chromium. WebKit and the full film review are still due. Strings and static builds passed. The unit run passed 92 child scripts before the final two-road limit change. The eight baseline server type errors remain unchanged.
 
 Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The hero reached the chosen sign with one graded report, clear of the pad. Road-film now captures the entire phone screen including the controls and bar. The first written jump in road 40 still looks a little high above the walkway in portrait.
 
