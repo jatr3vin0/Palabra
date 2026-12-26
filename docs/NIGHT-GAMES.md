@@ -42,7 +42,7 @@
 | selva | ✓ | ⚠ | | | selva: ten different levels, break the guardian shield with a drone convoy |
 | flipper | ✓ | ⚠ | | | flipper: ten different levels, light the bumper bank and break three dragon rubies |
 | comando | ✓ | ⚠ | | | comando: ten different levels, rescue a squad to breach the orbital fortress |
-| meteoros | ✓ | | | | meteoros: own sounds, clean field |
+| meteoros | ✓ | ⚠ | | | meteoros: ten different levels, collapse the carrier with a tractor lock |
 | rayo | ✓ | | | | rayo: own sounds, clean field |
 | serpiente | ✓ | | | | serpiente: own sounds, clean field |
 | honda | ✓ | | | | honda: own sounds, clean field |
@@ -59,6 +59,7 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Meteoros L10, sound.ts:47–51,68–73. The carrier collapsed on a cold WebKit win. Brick and cheer started but no named boombig start. Please include the last hit in preloading.
 - Comando L10, engine.ts:165 calls replay when the loading cover takes over 900 ms. Cold WebKit played tienda twice and on the next run casa twice (starts 1935 and 2812 ms, both before the answer). Consider delaying initial narration until the field is visible or checking whether playback already completed recently. Also verify the cold gate, field and lock cues in sound.ts:47–51,68–73.
 - Flipper L2. Under load, engine.ts:164–167,303–312 still showed the loading cover behind moneda at the opening capture. phone-check.cjs:359–362 saw no playback in 1.8 s. Check prompt dispatch against gate opening. sound.ts:47–51,68–73 also check cold growl and giantfall, neither had named starts on the L10 trace.
 - Selva L10, src/quest/data/pictos-atlas.json (single line). For ganó I picked the child on a podium, lost a heart and was shown the runner crossing the tape. Avoid this pairing. sound.ts:47–51,68–73, two cold WebKit wins lacked named jet, zapbig, boombig and stepgrass starts. Preload the kit and special effects before play.
@@ -1206,3 +1207,24 @@ Changed routes, patrols, ground sounds, shot queue and rescue formations. Three 
 At L10 I fired grenades and shots, then tapped quieres to reach 16/16. The tank hid two allies so the hero now dismounts and carries its armor. Reviewed fresh WebKit closeups in both orientations. All three companions are visible. Even with both towers and the core at zero, progress stayed at 15/16 until cueva or la abeja. The flag and squad replaced the machines. Cold replay had 17 completed playbacks for 16 prompts with the opening duplicate above.
 
 Final build passed 140/140 contracts and 12/12 normal-speed WebKit outcomes. Taps and phone each 10/10 with atlas preflight correction. Reviewed all 50 phone frames including streaks and both ten sheets. Six field checks, no-picture and stretch clear, no FAST, six careless losses. All 548 sampled effect starts had signal. Check the crowded landing after the second rescue again in round three.
+
+### Meteoros · round two
+
+After la niebla I left the helm alone. The tractor line was still on the old heading when la llave appeared. A rocks-only pilot got 44 credits and 100 wrong answers in 100 runs. Waiting 55 simulated seconds cost at least one heart on all ten levels and ended six. Same brown ring and two lands everywhere. Considered docking mines, a slalom through gates and collapsing each belt into ammunition against its carrier. Chose collapse to make steering and the gravity well reinforce each other and end the hunt for a final tiny drifting rock.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Space, three starting asteroids, quiet carrier|yes|67|3|
+|2|Twin inbound ice columns, white jets|yes|65|3|
+|3|Cross currents carry crystals in opposing lanes|yes|78|3|
+|4|Alternating metal mine shafts|yes|76|3|
+|5|Blue reef orbit, early raid and carrier fan|yes|89|3|
+|6|Amber rain weaving down through sunset|yes|86|3|
+|7|Red volcanic diagonal charge|yes|97|3|
+|8|Station shields converge in opposite diagonals|yes|96|3|
+|9|Violet counter-rotating fragments and five-shot fan|yes|108|3|
+|10|Cyber sky, star spiral and alien carrier with orbital armor|yes|106|3|
+
+A fresh lock requires a picture tap or a deliberate shot on the bearing. Updated the contract pilot to press fire. Rocks-only play graded zero words in 100 runs. Waiting through a turn then tapping succeeded with no lost hearts on all ten. Ten mineral impacts from brick to glass to anvil, carrier engines and a warp into the final collapse. L10 launches two last mines before the sixteenth lock.
+
+140/140 contracts, WebKit tap and phone 10/10 each with atlas preflight correction. Viewed both sheets, all 40 phone frames and both orientations at 1/5/10. Six field checks, no-picture, stretch and FAST clear. All six reckless runs stalled without crash damage. Every fifth wrong from the third still won 30/30. Revisit how short the exposed flight between calls feels in round three. 540/540 sampled effects had signal. WebKit L10 completed 16/16 calls without overlap, 39–513 ms to playback. Cold last hit flagged above.

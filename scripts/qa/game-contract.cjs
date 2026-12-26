@@ -744,8 +744,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           const p = crystals[pick()];
           aim = Math.atan2(p.y - ship.y, p.x - ship.x);
         }
-        if (!clear && !dead) {
-          if (
+        if (!clear && !dead && !state.finale) {
+          if (!blind && live && warm < 1.6 && state.selected === pick() && state.chosen < 0) input();
+          else if (
             immune < 0.3 &&
             warp &&
             (rocks.some((r) => distance(r) < [19, 35, 57][r.size] + 58) ||
