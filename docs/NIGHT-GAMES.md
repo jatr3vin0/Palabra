@@ -7,7 +7,7 @@
 | bandejas | ✓ | ✓ | | | bandejas: ten different levels, run the market and ring the tip bell |
 | aviones | ✓ | ✓ | | | aviones: ten different levels, bank into the rescue and strike the fleet |
 | piedras | ✓ | ✓ | | | piedras: ten different levels, surf the salvage trail to the waterfall gate |
-| simon | ✓ | | | | simon: own sounds, clean field |
+| simon | ✓ | ✓ | | | simon: ten different levels, hold the bridge with an ordered drum reply |
 | frases | ⚠ | | | | frases: own sounds, clean field |
 | ahorcado | ⚠ | | | | ahorcado: own sounds, clean field |
 | laberinto | ✓ | | | | laberinto: own sounds, clean field |
@@ -262,3 +262,26 @@ A blind armored L3 run won on the left with 13 errors. After two successful jump
 The phone frames showed the helmet touching the central choice, then the inspector caught the runner covering pictures in flight. Raised the launch row and its tap area, and fold the badges away once committed. Three consecutive L1 inspections and all six field checks now show zero coverage. Tapped la esperanza and watched the selected rim stay lit through takeoff. In landscape, tapped escudo and steered right, center, left to earn the bubble. The first jump was silent on a cold WebKit load. Subsequent paddle, ice and gem cues registered. See the shared sound note. Normal-speed driver wins and losses reviewed on 1/5/10 in both views before the final spacing change, wins at 61, 73 and 75 seconds.
 
 Final checks passed both 70-case contracts, ten WebKit taps, ten WebKit phone runs with the documented preflight substitution, no-picture and stretch. Inspected all 40 phone pictures and both ten sheets, no FAST. Reckless players lost all six runs. The timed player keeps all hearts, so still check how easy the shield is to maintain during round three.
+
+### Simón · drum the giant off the crossing
+
+The first ten sheets repeated the same canyon and planks. Watched 1/5/10 both ways through both outcomes. The thin bridge barely registered a hit, the listening dots disappeared at the change of turn, and the later pictures moved before I could plan a reply. During dos, then hielo and octubre, I suspected a boundary race. Reproduced on all ten levels with the first correct tap immediately before echo and the second immediately after it. Lost a heart every time. Considered hiding the pictures, matching a second rhythm, or making the bridge itself react to successful word strings. Chose the bridge so the only sequence to remember is Spanish and a good reply buys room to think.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Canyon, fixed quartet and star volley | Yes | 29 | 3 |
+| 2 | Jungle bridge with a swaying set and fireflies | Yes | 31 | 3 |
+| 3 | Mine, crystal blasts and quarter turn on handoff | Yes | 35 | 3 |
+| 4 | Lagoon, current plus reversed turn and shells | Yes | 34 | 3 |
+| 5 | Volcano, orbiting set and comet barrage | Yes | 41 | 3 |
+| 6 | Snow pass, swinging orbit and snowballs | Yes | 41 | 3 |
+| 7 | Station, expanding ellipse, alternating turns and lightning | Yes | 46 | 3 |
+| 8 | Moonlit cloud deck, half steps on the swing | Yes | 46 | 3 |
+| 9 | Ruins, mirrored orbits by list and crystal volley | Yes | 53 | 3 |
+| 10 | Palace, orbit changes direction per strike, golden bridge collapses | Yes | 54 | 3 |
+
+Queued and live taps now resolve in order. Repeated the original transition test and the tighter 119-frame case three times each at all ten levels. All gave 3/3 and three hearts. After one answer in a two-word list the speaker issued only the remaining word at each level. A three-hit bubble absorbs an enemy stroke. A wrong word cannot immediately chain into a second edge loss. Giant telegraphs and bass strokes start after the call and grace period. Locked the shake to the bridge, planted the hero's feet, kept beat markers visible through the reply, moved feedback onto the bridge after seeing buenas noches clipped on the right drum. The controller caught a delayed initial reveal. Restored the first call exactly at the end of the demo fade and repeated the full upright suite three times.
+
+One normal-speed WebKit level 10 win with media events captured had 16 calls, 16 playing and ended pairs, 19–52 ms to playing and no recorded percussion start during a playing interval. Only 12 of the 16 strikes had drum samples logged. The shared cold-load issue remains. Accelerated ten-level sample counted 463 non-silent starts. Reviewed wins and losses both views at 1/5/10, and the bridge collapse in both orientations. The faster driver still clears the early duels well below a minute. Kept the short list to let a beginner respond immediately. Check the real recall burden in round three.
+
+One initial WebKit L8 phone run missed pantano. The subsequent full run passed 10/10 with the documented preflight substitution and three more separate L8 runs passed. These were randomized, so the exact clip is not cleared by that evidence. All 40 phone pictures and 12 additional L8 pictures reviewed. The first two frames often show the demo, so also checked live play. Both 70-case contracts passed, taps 10/10, reckless wins zero, six fields plus no pictures and stretch clean, both ten sheets reviewed with no FAST.
