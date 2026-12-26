@@ -15,7 +15,7 @@
 | 13 La Cruz | ✓ | review | — | — | c5031686 | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
 | 14 La Hondonada de los Tres Durmientes | ✓ | review | — | — | 7fbbb406 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
 | 15 La Colina Dificultad | ✓ | review | — | — | cb210f0f | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
-| 16 El Cenador de la Colina | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
+| 16 El Cenador de la Colina | ✓ | review | — | — | 292a50bd | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
 | 17 El Paso del Gigante Grim | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
 | 18 El Paso de los Leones Encadenados | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
 | 19 El Palacio Hermoso | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
@@ -327,16 +327,24 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 
 - Story — Carry a message uphill. Fall asleep under the arbour, lose the roll and wake at the call of a Shining One.
 - Signature — Considered a collapsing bridge, a turning sundial and a dove chase. Follow the dove, first with a letter and finally back to the lost roll.
-- Curve — Two easy hops, a dark courtyard lit by a firefly, a thorn gate, a slide and a chase, then rest at the chair.
+- Curve — Three easy hops, a dark courtyard lit by a firefly, a thorn gate, a slide and a chase, then rest at the chair.
 - Big moment — Steer by five spoken words through the darkening trees as the messenger circles back and daylight breaks.
 - Surprise — The scroll slips away from the sleeping pilgrim and comes to rest under his seat.
 - Replay — Take the low shard under the letter or catch the one beyond the slide.
 - Before — Beautiful valley, same view for too long. The letter and waking are easy to miss. 343 s, 27 listening failures, a thorn hit during speech.
+- After — Jump up to the letter, then to the moving dove. The light clears both ends of the hedge. The traveller nods off as the paper falls. Blue trees part and the Shining One appears.
+- Checks — Both 237 s, 45% speech, 858 ms minimum in films. Six matches, 18 guessing losses, six wild runs, WebKit, turn, four shared roads, both touch deliveries, 92 source checks. No cuts.
+- 1–3 — The pair is clear. No wins by guessing. Missed jumps cost no word and the second thorn no longer stings.
+- 4–6 — 24 words at least three times. Quiet at the bench. The early letter gives the final search a purpose.
+- 7–9 — A dove brings back the roll in a tunnel of blue pines. Gold light grows with the last answers and the bell rings. The valley could vary more.
+- 10–12 — Body clear of the bar and buttons. Short cues. I would chase the bird again for the low shard.
+- Open — The fallen roll is small at phone size. Test recall tomorrow with families.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Thorns after taking the star | 16 | The guard step spent protection inside a continuous hedge. Clear adjacent thorns as part of the same crossing in side.ts. | paired walks past x=24, both ear runs |
 | Missed rail barriers returned the cart to the start | 15, 17, 19, 23, 25, 26, 33 | Wait at the pole until a jump clears it. No second grade or heart lost. | paired on nine rides, paired-replay |
 | Flash behind dove | 15 | Fade daylight through a painted window with the opening cycle in side-view. | paths sideways at escoge |
 | Swinging chains hit during instructions | 14, 25, 34 | Contact now earns a coin once. Regenerated all three physical runs. | paired-replay and road-fair both ways, seed 7 |
