@@ -162,10 +162,11 @@ export function rescue(c: GameCtx) {
     const u = clamp((1.38 - wait) / 0.67, 0, 1);
     return { x: launchX + (deckX() - launchX) * u, y: 333 + u * u * 462 - Math.sin(Math.PI * u) * 29 };
   }
+  const linedUp = (x: number) => Math.abs(x - deckX()) <= (level < 5 ? 87 : 67);
   function release(auto = false) {
     if (!complete || dropped || !wait || c.over) return;
     launchX = basket().x;
-    precise = !auto && Math.abs(launchX - deckX()) <= (level < 5 ? 87 : 67);
+    precise = !auto && linedUp(launchX);
     dropped = true;
     wait = 1.38;
     c.sfx("flap", { vol: 0.55, pan: (launchX - 360) / 410 });
@@ -477,10 +478,17 @@ export function rescue(c: GameCtx) {
       }
       art(g, island, x, 912, 209, { at: 1 });
       if (!dropped) {
-        const p = basket(), aligned = Math.abs(p.x - x) <= (level < 5 ? 87 : 67);
+        const p = basket(), aligned = linedUp(p.x);
         line(g, p.x, p.y + 36, p.x, 778, aligned ? "#92fff0" : "#ffffffa0", 4);
         art(g, "star", x, 763, aligned ? 88 : 57);
-        if (aligned) ring(g, x, 763, 56, "#fff7ae");
+        if (aligned) {
+          ring(g, x, 763, 56, "#fff7ae");
+          const tip = 688 + 12 * Math.sin(flight * 6);
+          for (const sign of [-1, 1]) line(g, x + sign * 24, tip - 24, x, tip, "#ffe37b", 9);
+        }
+      } else if (landed && precise) {
+        const rise = 1 - wait / 0.71;
+        art(g, "r-buoy", x + 92, 792 - 108 * rise, 76, { alpha: Math.min(1, wait * 6) });
       }
       friend(g);
       g.restore();
