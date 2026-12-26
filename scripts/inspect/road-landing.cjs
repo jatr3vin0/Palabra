@@ -75,6 +75,11 @@ const path=require('node:path')
     await p.waitForFunction(()=>__path.run.state().word==='rojo'&&__path.run.state().picking,null,{timeout:8000})
     assert.equal(await p.evaluate(()=>answers.length),1)
    }
+   if(k===17){
+    const hearts=await p.evaluate(()=>__path.run.state().lives)
+    await p.waitForFunction(()=>__path.run.state().word==='camisa'&&__path.run.state().picking,null,{timeout:11000})
+    assert.deepEqual(await p.evaluate(()=>[answers.length,__path.run.state().lives]),[1,hearts])
+   }
    if(k===4){
     // Map and dove stand on different lanes. One jump to the map should
     // suffice. Keep the delivery visible long enough to hear the cue.

@@ -357,6 +357,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Landing is visible through sparks. Cues short. I would replay for the rail jumps.
 - Open — Compare the fire against the lions in round four. Tomorrow’s recall needs a family test.
 
+## 18 · El Paso de los Leones Encadenados
+
+- Story — At night Watchful guides the pilgrim between two lions chained outside the palace.
+- Signature — A roar to jump, a moving refuge or a narrow path lit by Watchful. Choose the path. Learn its width at the merchant and use it again between two lunges.
+- Curve — A guided crossing, cart jumps, two lions at a time, a quiet island, a run to the last lamp.
+- Big moment — Five words bring Watchful closer as the lions strain against their chains. Reach the palace as their chains pull them up short.
+- Surprise — The claws stop on either side of the traveller.
+- Replay — Three jump rewards by the chain, hospital and green tile. Chase the lit centre for a clean run.
+- Before — Moonlit road has lovely depth. Several hits including an attack before collecting the magnet. The jaws reached through the middle. 314 s with 30 listening issues.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
