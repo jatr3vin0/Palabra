@@ -23,6 +23,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#fff4c8','#ffbb51','#6d202c'], // supper
   ['#fff5ac','#ff8a7d','#55184f'], // market balloons
   ['#fff4c8','#ffbb51','#6d202c'], // trial
+  ['#fffcc4','#ff865d','#452754'], // windows
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -311,6 +312,38 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
      }
     }
     if(hit)prop('star',s.pick*211*(1-flight)+(sparks-3)*(wide?130:92)*flight,248*(1-flight)-beat*108,130,130,1,flight*5)
+   }else if(setup.id===25){
+    land(25,setup.finale?4:0)
+    c.fillStyle='rgba(35,19,60,'+(.45-.34*exit)+')';c.fillRect(L,T,FW,FH)
+    const people=['cast:vecino','cast:chica','cast:maestro','cast:chico','cast:mama']
+    for(let j=0;j<10;j++){
+     const u=(s.travel*.03+j/10)%1,q=u*u,k=.51+1.42*q
+     const side=j%2?1:-1,dx=side*(277+q*754),dy=82+421*q
+     const a=Math.min(1,u*6,(1-u)*7)
+     prop('house',dx,dy,288*k,342*k,a)
+     prop('flower',dx-side*63*k,dy-66*k,86*k,87*k,a,.16*Math.sin(j+s.t*3))
+    }
+    if(setup.finale){
+     for(let j=0;j<5;j++){
+      const lit=Math.min(1,Math.max(0,score-j))
+      const dx=(j-2)*(wide?179:125)
+      const base=(wide?5:-45)-Math.abs(j-2)*(wide?19:47)-24*lit
+      const rise=(1-lit)*95
+      prop('window',dx,base,wide?168:124,203,.55+.45*lit)
+      prop(people[j],dx,base+rise,110,159,lit,.04*Math.sin(s.t*4+j),j>2)
+      if(j===2)prop('book',dx,base-23+rise,77,69,lit)
+      prop('balcony',dx,base+38,wide?183:141,87)
+      for(const side of [-1,1]){
+       prop('flower',dx+side*(wide?59:42),base+20+exit*96,56+exit*36,55+exit*36,lit,side*(.18+exit*1.2))
+      }
+     }
+     if(hit)prop('flower',s.pick*211*(1-flight)+(sparks-3)*(wide?179:125)*flight,258*(1-flight)-beat*148,122,124,1,flight*5)
+    }else{
+     prop('window',0,-25,195,198)
+     prop('cast:maestro',0,-20,131,174)
+     prop('book',0,-44,84,65)
+     prop('balcony',0,22,202,102)
+    }
    }
   }else if(mist&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0

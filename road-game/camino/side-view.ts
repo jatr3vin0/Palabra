@@ -934,7 +934,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    line(brown,5,X(p.x),Y(p.y),X(p.x),Y(p.opt!));
    for(let j=p.y;j<p.opt!;j+=1)paint(p.x,j,'chain',.85);
    if(p.art==='lift'){
-    const up=s.ladder&&s.lift?s.y-p.y:s.court?s.returnLift:0;
+    const up=s.ladder&&s.lift&&s.x===p.x?s.y-p.y:s.court?s.returnLift:0;
     paint(p.x,p.y+up,'lift');paint(p.x+1.5,p.opt!-up,'rock')
    }
    text('↓',X(p.x),seen(Y(p.y+1.5)),size,cream)
@@ -949,6 +949,17 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  dimRoom('ovens',s.level===2&&!s.roots&&!s.hill&&!s.work&&!s.bath&&!s.forge&&!s.twins&&!s.dust&&!s.court&&!s.climb&&s.room===1&&!s.lit,'#25192e',.52);
  if(s.level===2&&!s.roots&&!s.hill&&!s.work&&!s.bath&&!s.forge&&!s.twins&&!s.dust&&!s.court&&!s.climb&&s.room===3&&!s.lit)paint(21,2.7,'ice',1.6);
  for(const [x,y] of s.paint){paint(x,y,'lamp');oval(X(x),Y(y+.72),size*.51,size*.51,s.palace||s.room===3?'#c761ff99':'#37baff99')}
+ if(s.paired&&s.roofs&&!s.n&&s.phase&&painter&&X(9)>-3*size){
+  const height=s.ladder?s.y:4
+  c.save();c.translate(X(9),Y(height))
+  painter.prop(c,'window',3.2*size,3.2*size,t)
+  c.translate(0,size*1.24);painter.prop(c,'balcony',size*3.9,size*1.61,t)
+  for(const dir of [-1,1]){
+   c.save();c.translate(dir*size*1.36,-size*(1+height*.14))
+   painter.prop(c,'flower',size*1.21,size*1.21,t);c.restore()
+  }
+  c.restore()
+ }
  if(s.ladder&&s.lift&&s.forge)paint(s.x,s.y,'lift');
  if(s.water){
   box(0,Y(s.water),W,H,'#158bb89c');
@@ -974,6 +985,12 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else if(s.boat)paint(s.x,s.y-(s.vehicle==='raft'?.8:0),s.vehicle);
  if(s.boost&&!s.charge)box(X(s.x-1),Y(s.y+2),size*2*s.boost/.8,6,yellow);
  const [tx,ty,art,op,arg]=goal(),gx=riding?s.x:tx+s.pushed;
+ if(s.paired&&op==='pull'&&arg&&s.charge&&painter){
+  const wind=s.charge/arg*Math.PI*4
+  c.save();c.translate(X(tx+.83*Math.cos(wind)),Y(ty+.91+.25*Math.sin(wind)))
+  c.rotate(.22*Math.sin(wind))
+  painter.prop(c,'bandage',size,size,t);c.restore()
+ }
  if(s.paired&&op==='gavel'&&painter&&X(tx)>-size*5&&X(tx)<W+size){
   const beat=Math.min(1,s.shock/1.32)
   c.save();c.translate(X(tx+3.35),Y(ty))

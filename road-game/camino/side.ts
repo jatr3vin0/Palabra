@@ -202,7 +202,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     case 'pay':if(s.carry==='ticket')break;if(s.coins-s.spent<arg!){refused('Te faltan monedas');return}s.spent+=arg!;s.carry='ticket';break;
     case 'railRun':s.cart=arg!;s.x=x;s.depart=x;s.fromY=y;s.rails=[x+(arg!-x)*.32,x+(arg!-x)*.73];return;
     case 'soar':s.travel=arg!;s.depart=s.x;s.fromY=y;s.vehicle='cape';return;
-    case 'shutter':s.hatch=true;break;
+    case 'shutter':
+     s.hatch=true
+     if(s.roofs&&s.paired&&!s.n){s.lift=true;s.ladder=4;s.x=x;send('bell')}
+     break;
     case 'healHeart':{const before=s.lives++;if(s.lives>before)flash('¡Corazón! +1');break}
     case 'cage':
      if(cage(x)>.23){
@@ -270,7 +273,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     case 'warp':s.mirror=12;position(arg!,0);break;
     case 'buy':if(s.coins-s.spent<arg!){refused('Te faltan monedas');return}s.spent+=arg!;s.carry='basket';flash('Cesta · −3');break;
     case 'thaw':flash('¡Se derrite el hielo!');s.lit=true;break;
-    case 'pull':s.hold=.55;return;
+    case 'pull':
+     // Keep holding the bandage for its full animation on one tap.
+     // Leaving the patient still breaks contact and resets the wrap.
+     s.hold=s.paired&&arg?arg+.04:.55;return;
     default:{
      const cue=wrongButtons[op]
      if(cue){rejectAnswer(cue);return}
@@ -498,7 +504,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern||s.inn)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||(s.roots||s.trial)&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern||s.inn||s.roofs)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||(s.roots||s.trial)&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }

@@ -390,3 +390,24 @@ for(const side of [-1,0,1]){
  assert.equal(s.lives,hearts)
  assert(!marks.includes('heartHit')&&!marks.includes('report'))
 }
+
+// A single tap must keep the dressing in place for each authored duration.
+// Isolate the treatment on the same safe ground, away from other hazards.
+let dressings=0
+for(const c of entries)if(!c.words)for(const room of c.sections)for(const task of room.words){
+ for(const [, ,art,op,duration=.38] of task[3]){
+  if(op!=='pull')continue
+  const course=structuredClone(entries.find(c=>c.id===25))
+  course.sections[0].words[0][3]=[[9,0,art,op,duration],[17,4,'bandage','take']]
+  const marks=[],g=platform(course,1,k=>marks.push(k)),s=g.s
+  Object.assign(s,{paired:true,engaged:true,x:9,y:0,ground:true,carry:'bandage'})
+  g.down()
+  for(let i=0;i<Math.floor(duration*120)-1;i++)g.step(1/120,0)
+  assert.equal(s.phase,0)
+  for(let i=0;i<4;i++)g.step(1/120,0)
+  assert.equal(s.phase,1,task[0])
+  assert(!marks.includes('heartHit')&&!marks.includes('report'))
+  dressings++
+ }
+}
+assert(dressings>=27)
