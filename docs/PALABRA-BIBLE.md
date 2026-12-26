@@ -507,6 +507,10 @@ Next, in this order:
 
 **Later (not now):** rival races, profiles/sync between devices, handheld version, example sentences and band exams, new games.
 
+**NIGHT JOB FOR CODEX (owner, 26 Dec: "I want to leave it working for hours … all 55").** Branch `codex-night`, the whole job is `docs/CODEX-NIGHT.md` there. Codex owns the 55 game files + `games/soundkits.ts`: round 1 own sounds and a clean field in all 55, round 2 ten really different levels and the feel, round 3 all 550 levels played like a person, round 4 the weakest games again, then the final check and the book check (`docs/BOOK-CHECK.md`). **Until it is merged Claude does not edit those game files** (only words, voice, teaching engine, roads, app, shared code). Then: read `docs/NIGHT-GAMES.md`, look at all 55 `ten.cjs` pictures both ways, merge into `path-link`, do its "For Claude" and "Pictures wanted" lists.
+- [ ] Codex's work read, looked at, merged
+- Found while preparing it: our inspector `games.cjs` stood still in every game that waits for the first touch; it plays on now (also `stretch.cjs`, `avatars.cjs`), so earlier "0 faults" of those three must be run again in 5f.
+
 ## 13. Decisions log (so we don't re-litigate)
 - **26 Dec, owner:** "Quit asking permission for routine stuff. You have permission for everything necessary to make sure this game is amazing and improving meeting all my requirements." = build, paint, test, save, push to our own branches and update the phone link without asking. Still his alone: merging to `master`, going over 30 dollars a month, secrets and accounts, releasing to the public.
 
