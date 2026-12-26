@@ -85,6 +85,7 @@ TanStack Start + React 19 + Tailwind 4 + Bun + Vite 7. The quest is a **custom C
 | Pictures | `pictos.ts` (word pictures), `art.ts` (things), `cast.ts` (story people), `hero.ts` + `skin.ts` + `stand.ts` (hero and armor), `roadart.ts` (roads), `emo.ts` (no phone emoji anywhere), `scripts/pics/`, `scripts/hero-art/`, `scripts/art/` |
 | Sounds | `sound.ts` + `data/sfx.json`, `games/soundkits.ts`, `paths/roadsound.ts`, `docs/SOUNDS.md` |
 | Progress, copies | `keep.ts`, `KeepPanel.tsx`; inspector `scripts/inspect/keep.cjs` |
+| App on the home screen, without signal | `scripts/pwa/` (worker, manifest, icon), `HomeApp.tsx`; inspector `scripts/inspect/pwa.cjs` |
 | Music | `music.ts` (which place plays what, how loud), `public/music`, `scripts/music/pieces.txt` + `build.py`; inspector `scripts/inspect/music.cjs` |
 | Shared frame of the 55 games | `games/screen.ts` (upright / sideways), `coach.ts` + `radio.ts` (what the voice says), `padStart.ts`, `surge.ts`, `playHelp.ts`, `dock.ts` |
 | **Inspectors** (`scripts/inspect/`) | `games.cjs` (answers blank, covered, cut, tiny, mute), `ten.cjs` (photos of the ten levels), `peek.cjs` (answer shown before the player acts), `taught.ts` + `taught.cjs` (a beginner is never asked what he has not met), `bar.cjs` (all words through the word bar), `bare.cjs` (Spanish without help), `screens.cjs` (the 32 app screens), `paths.cjs` + `roadbar.cjs` (40 roads), `safari.py` (the same in Safari's engine), `avatars.cjs`, `armor.cjs`, `stretch.cjs`, `pictures.cjs`, `slow.cjs`, `level.cjs`, `album.sh` |
@@ -308,6 +309,13 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 - `scripts/inspect/keep.cjs` destroys the progress in every way we could think of (23 tests: cleared, cut in half, nonsense, empty, words gone, phone full, erased by a child, wrong files, other phone, browser without the second store): 0 faults.
 - Known limit: an iPhone deletes what a website stored after seven days without a visit, unless the game was added to the home screen. So the released game needs the home-screen step (part c) and should ask for it.
 - Found on the way: the parents' page (behind its PIN) had every English line twice, and "Voz lenta" said a line without a recording; `screens.cjs` opens these pages now and finds two English lines under one Spanish one everywhere.
+
+**Step 6, part c, an app on the home screen, also without signal: BUILT 26 Dec, waits for the web address** (`scripts/pwa/`, `src/quest/HomeApp.tsx`; only `scripts/build-static.sh` switches it on, never the private link or the tests).
+- Starts, speaks and plays without signal everything that was opened before; a game that was never opened does not break. Sound is given piece by piece, as an iPhone asks for it. The icon is put together from our own paintings (`scripts/pwa/icon.py`).
+- **Found on the way, would have hurt after the release:** the settings for the web address told every phone to keep a recording for a year. A recording keeps its name when it is made again, so an improved "agáchate" would never have reached a player who had the old one. Now asked anew every day, and at once with every new version.
+- "Instalar" on the title and in the settings: Android and computers one button, iPhone three pictures (no website may do it by itself there).
+- `scripts/inspect/pwa.cjs`: 9 tests, 0 faults (in Chromium). **To test on a real iPhone at the release:** the three pictures match the phone, sound without signal, and that the app on the home screen begins with its own empty memory (then: Padres → Copias).
+- `screens.cjs` also finds every emoji of the phone on the app's pages now (0 left) and opens 35 pages both ways.
 
 **Step 1 is built** (2026-12-24, in `path-link`): `src/quest/loop.ts` is the only place that decides "what is next" (`nextStep()`); `WorldMap.tsx` = the travel map; words met on a road join the pool at once (`store.pool()`), new words come in teaching order. A new player is on the first road two taps after opening. Test: `loop.cjs` (title → road → three games → next road → map, both ways).
 
