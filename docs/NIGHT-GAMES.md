@@ -8,7 +8,7 @@
 | aviones | ✓ | ✓ | | | aviones: ten different levels, bank into the rescue and strike the fleet |
 | piedras | ✓ | ✓ | | | piedras: ten different levels, surf the salvage trail to the waterfall gate |
 | simon | ✓ | ✓ | | | simon: ten different levels, hold the bridge with an ordered drum reply |
-| frases | ⚠ | | | | frases: own sounds, clean field |
+| frases | ⚠ | ⚠ | | | frases: ten different levels, ring the crossing bell to brace the next bridge |
 | ahorcado | ⚠ | | | | ahorcado: own sounds, clean field |
 | laberinto | ✓ | | | | laberinto: own sounds, clean field |
 | empuja | ✓ | | | | empuja: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- scripts/qa/phone-check.cjs:45–50, 241–269 and 287–295. With just the atlas preflight corrected, Frases showed LATE on every level. A trace in WebKit showed a full yard and an empty text array every frame. engine.ts:181 saves fillText before watch patches its prototype. Install a forwarding observer with addInitScript before navigation and enable collection in watch. Retain the existing position, time, visibility and exact word checks. Also applies to Deletrea. Used a temporary copy outside the repository to check this independently.
 
 - src/quest/engine.ts:162–166 and art.ts:16–23. On a loaded machine the Bandejas level 2 portrait ten sheet showed the words and trays but no speaker, boot, ice or meadow texture, plus two substitute people. All arrived in the second frame. Reproduce with a cold cache and concurrent browser checks. The cover has a timeout and quiet loads do not count. Log which visible assets are still pending when the cover opens and prioritize those requests. No shared changes here.
 
@@ -285,3 +287,30 @@ Queued and live taps now resolve in order. Repeated the original transition test
 One normal-speed WebKit level 10 win with media events captured had 16 calls, 16 playing and ended pairs, 19–52 ms to playing and no recorded percussion start during a playing interval. Only 12 of the 16 strikes had drum samples logged. The shared cold-load issue remains. Accelerated ten-level sample counted 463 non-silent starts. Reviewed wins and losses both views at 1/5/10, and the bridge collapse in both orientations. The faster driver still clears the early duels well below a minute. Kept the short list to let a beginner respond immediately. Check the real recall burden in round three.
 
 One initial WebKit L8 phone run missed pantano. The subsequent full run passed 10/10 with the documented preflight substitution and three more separate L8 runs passed. These were randomized, so the exact clip is not cleared by that evidence. All 40 phone pictures and 12 additional L8 pictures reviewed. The first two frames often show the demo, so also checked live play. Both 70-case contracts passed, taps 10/10, reckless wins zero, six fields plus no pictures and stretch clean, both ten sheets reviewed with no FAST.
+
+Follow-up on Simón. Requested pantano individually in WebKit. Playback started in 33 ms and reached ended in 881 ms. This confirms the asset works in isolation.
+
+### Frases · The crossing bell
+
+Before, watched both ways at 1/5/10 through wins and losses. Three correctly tapped wagons four frames apart scored wrong at all ten levels. A third touch displaced the second. A slow landscape Dios es amor worked. The spare wagon still looked available after departure, night yards obscured the letters, and the bridge timer could punish listening. The scenery repeated in pairs. Considered sorting freight by color, shifting track switches by hand, or ringing a moving crossing bell on the completed train's leap. Chose the bell because it gives the thumb a real job during departure without introducing another rule while listening.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Desert, stationary wagons, train leaps the first gap | Yes | 66 | 3 |
+| 2 | Station, fixed crossing bell awards a brace and a coin | Yes | 66 | 3 |
+| 3 | Jungle, sidings begin to glide together | Yes | 81 | 3 |
+| 4 | Lagoon, opposing sidings and bell sweeps across the yard | Yes | 77 | 3 |
+| 5 | Ice pass, glacial blocks scroll behind a stop-and-slide lift | Yes | 92 | 3 |
+| 6 | Mine, each track begins a different part of the glide | Yes | 88 | 3 |
+| 7 | Volcano, switch throws the tracks into reverse | Yes | 101 | 3 |
+| 8 | Cloud crossing, bell circles above and below the rails | Yes | 100 | 3 |
+| 9 | Moonlit forest, orbit plus reversing sidings on dark rails | Yes | 113 | 3 |
+| 10 | Palace, final answer carries the train past the golden gate in a shower of medals | Yes | 111 | 3 |
+
+The phone tap strategy now plays the spoken sentence in sequence. It caught the displaced wagon on the old build. All 30 quick sequences on the repaired queue scored once with full hearts. On the lagoon I tapped Mi casa es blanca at 90 ms intervals and caught the moving bell. Idle for 45 simulated seconds on each level cost nothing. Two action presses awarded exactly one coin and blocked one subsequent bridge collapse at 2–10. Level 1 correctly lost a heart to the unprotected collapse. The brace cannot absorb a vocabulary mistake. Removed duplicate speed scaling, kept the wagons bright at night, cleared decoys at departure and hid the sign that covered the last car in the palace leap.
+
+On the normal-speed WebKit palace run I captured 15 calls after attaching the listener, 15 starts in 15–39 ms, 15 ends before the next call, no recorded effect starting inside those intervals. The first call predates the listener. The engine cycled through the same five phrases. A ten-level accelerated sample logged 469 nonzero audio buffers with the context running. This measures playback, not perceived balance. Lift, coupler, whistle, wood landing, sleigh bells on ice, gate in the palace, a chime for the brace and metal when it breaks.
+
+The first phone runs showed LATE even after correcting the tiles' reported centers to the lettering. Tracing found zero text calls in the observer. With the early observer and atlas corrections above, 10/10 WebKit levels passed. Suppressing the canvas lettering in a separate negative control failed LATE 1/1 as intended. The repository phone script itself still needs the shared changes. Reviewed all 40 captures, both ten sheets, the final jump and the normal-speed WebKit approach, answer, error, win and loss at 1/5/10 both ways. Held the cars level during flight after the sideways ruler flagged shearing. Three repeated stretch runs clean. 140/140 contracts, no reckless wins, clean upright and no-picture fields, no FAST, no src diagnostics. The three landscape checks still flag the shared confirmation strip. The bell can cross the departing final car briefly after scoring. The later night crossing relies on an earlier switch pattern. Watch for repetition in round three.
+
+A rotation probe initially missed the third wagon at L8. The screenshot put mío at y230 while the probe tapped y210 using the full board height, ignoring the cropped stage. Tapping the actual drawn text after rotating on the second tap passed 30/30 with three hearts. The committed tap strategy follows the painted word positions and the spoken sentence. All ten WebKit levels passed. A second audio run caught a nonzero bell on every level that offers it.

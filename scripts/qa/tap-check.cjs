@@ -30,6 +30,23 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
         });
         const p = await cx.newPage();
         try {
+          if (id === "frases") await p.addInitScript(() => {
+            // Watch actual wagon lettering before the engine binds its text writer.
+            // A rotated stage can crop the board, so never assume a fixed 720:1000 map.
+            window.wagons = new Map();
+            const write = CanvasRenderingContext2D.prototype.fillText;
+            CanvasRenderingContext2D.prototype.fillText = function (word, x, y) {
+              const b = this.canvas.getBoundingClientRect();
+              if (this.canvas.isConnected && b.width > 300) {
+                const pt = this.getTransform().transformPoint({ x, y });
+                wagons.set(word, [
+                  b.left + b.width * pt.x / this.canvas.width,
+                  b.top + b.height * pt.y / this.canvas.height,
+                ]);
+              }
+              return write.apply(this, arguments);
+            };
+          });
           await p.goto(URL);
           await p.waitForFunction(() => window.__quest);
           await p.evaluate(
@@ -65,10 +82,11 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                   };
                   // One market wave announces several parcels. The coach replaces
                   // say during setup. Follow subsequent calls as phone-check does.
-                  if(id==="bandejas"){
+                  if(id==="bandejas" || id==="frases"){
                     let dispatch=n.say;
                     Object.defineProperty(n,"say",{configurable:true,get(){return dispatch;},set(fn){
                       dispatch=function(line){
+                        if (id === "frases") W.sentence = line;
                         const parcel=W.cards?.find(w=>w.es===line);
                         if(parcel)W.t=parcel.id;
                         return fn.apply(this,arguments);
@@ -135,6 +153,21 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             await p.waitForTimeout(1700);
           }
           let taps = 0;
+          if (id === "frases") {
+            // Read the spoken sentence, then tap the matching visible wagons
+            // in quick succession. Later taps must not replace queued ones.
+            const words = await p.evaluate(() => W.sentence?.split(" "));
+            if (!words?.length) throw Error("No sentence heard");
+            for (const word of words) {
+              const point = await p.evaluate((word) => wagons.get(word), word);
+              if (!point) throw Error("Missing wagon " + word);
+              await p.touchscreen.tap(...point);
+              taps++;
+              await p.waitForTimeout(85);
+            }
+            await p.waitForTimeout(2100);
+            if (!await p.evaluate(() => W.ans.length === 1 && W.ans[0])) throw Error("Rapid wagon sequence lost");
+          }
           if(id==="parejas"){
             const pair=await p.evaluate(()=>{
               const {cards,preview}=__quest.session().scene.dbg();
@@ -167,7 +200,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
               await p.waitForTimeout(110);
             }
           }
-          for (let k = 0; id !== "parejas" && id !== "deletrea" && k < (id === "simon" ? 10 : id==="bandejas"?7:5); k++) {
+          for (let k = 0; id !== "parejas" && id !== "deletrea" && id !== "frases" && k < (id === "simon" ? 10 : id==="bandejas"?7:5); k++) {
             const o = await p.evaluate((id) => {
               // A Simón round contains several spoken answers. Follow speech in order,
               // never the private solution or the round's original target after each tap.
