@@ -221,7 +221,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=.5){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=(river&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -260,18 +260,20 @@ function portal(main    ,gates             ,setup            ,finish         ){
    painter.wave(c,FW,line+62+rapids*85,53+rapids*82,s.t)
    c.restore()
    for(let i=0;i<10;i++){
-    const a=(i*1.9+s.travel*.42)%19,u=.5+a*a*.013
-    const x=W/2+(i%2?1:-1)*(144+a*23),y=portalEye+26+a*a*1.52
+    const a=(i*1.9+s.travel*.42)%19,u=.5+a*a*.007
+    const x=W/2+(i%2?1:-1)*(184+a*28),y=portalEye+26+a*a*1.52
     if(x+100*u<L||x-100*u>L+FW||y-125*u>T+FH)continue
     c.save();c.translate(x,y+5*Math.sin(i+s.t*3));c.globalAlpha=Math.min(1,a*.5)
-    const art=i%3===0?'reedPool':stage===0?'log':stage===1?'frog':stage===2?'buoy':'hollow'
+    const art=i%3===0?'reedPool':stage===0?'log':stage===1?'frog':stage===2?'buoy':'log'
     painter.prop(c,art,126*u,95*u,s.t);c.restore()
    }
    if(rapids){
-    c.save();c.translate(W/2+160,portalEye+35)
-    const size=90+105*rapids
+    const docking=s.phase==='exit'?portalEase(age/.88):0
+    const size=85+110*rapids+95*docking
+    const beside=s.pick*portalLane*portalFocus/portalHero+(s.pick===1?-128:128)
+    c.save();c.translate(W/2+214+(beside-214)*docking,portalEye+35+286*docking)
     painter.prop(c,'dock',size*1.6,size*.5,s.t)
-    c.translate(0,-size*.22);c.scale(-1,1)
+    c.translate(0,-size*.22);c.scale(docking&&s.pick===1?1:-1,1)
     painter.prop(c,'cast:ayuda',size*.77,size,s.t);c.restore()
    }
   }else if(setup.finale&&painter){
@@ -17497,7 +17499,13 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   }
   // Show the thumb cue immediately. A short automatic follow-through
   // (milk smashing the boxes, for instance) needs no second command.
-  if(light&&!extra&&(!game.goal()||returning||s.phase>0&&!now.press.length))now.es=''
+  if(light&&!extra){
+   const move=game.goal()?.move
+   const automaticBread=course.id===1&&s.n===0&&!s.phase
+   // Announce the throw as soon as the bread is in hand. Only light
+   // its button at throwing distance, after the child has heard it.
+   if(!move||automaticBread||returning||s.phase>0&&!now.press.length&&move!=='toss')now.es=''
+  }
   lastCue=now
   const b=controls().s       ,label=String(b.nearLabel||'').toLowerCase()
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}

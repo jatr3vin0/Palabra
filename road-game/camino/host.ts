@@ -498,7 +498,13 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   }
   // Show the thumb cue immediately. A short automatic follow-through
   // (milk smashing the boxes, for instance) needs no second command.
-  if(light&&!extra&&(!game.goal()||returning||s.phase>0&&!now.press.length))now.es=''
+  if(light&&!extra){
+   const move=game.goal()?.move
+   const automaticBread=course.id===1&&s.n===0&&!s.phase
+   // Announce the throw as soon as the bread is in hand. Only light
+   // its button at throwing distance, after the child has heard it.
+   if(!move||automaticBread||returning||s.phase>0&&!now.press.length&&move!=='toss')now.es=''
+  }
   lastCue=now
   const b=controls().s as any,label=String(b.nearLabel||'').toLowerCase()
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
