@@ -108,3 +108,7 @@ Adventure now opens at the first unfinished level, with eight painted landscapes
 [Bakery](app/compare-bakery.webp). Tried the idea of a menu, a recipe and a supper tray. The tray puts Charity behind the food in the palace kitchen. Tap a food to hear it. Pay with its coin button. A check appears in the basket. In both browsers an empty purse and repeat taps were safe. All three cost 35 together. After a reload the first game got one extra heart, hint and shield. The second got none.
 
 [Settings](app/compare-settings.webp). Considered folding groups, a carousel and a picture board. The board keeps the four switches visible. Bars show how much English help remains. The music switch uses the actual on and off clips. The first sideways film caught Done covering the controller. Moving Done to the top fixed it. Credits open under ⓘ. Tested wrong and correct PINs, repeated taps near Delete, rotation and reload.
+
+### Full armor
+
+[Whole outfits and enlarged grips](app/armor-fit.webp) · [Boy upright](app/armor-boy-p.html) / [sideways](app/armor-boy-l.html) · [Girl upright](app/armor-girl-p.html) / [sideways](app/armor-girl-l.html). The fingers close around the hilt. The blade clears the boots, all six pieces fit and no buttons cover the hero. Checked 72 combinations of pilgrim, tier, orientation and browser. No gear changes needed. All 24 names played to the end when heard in turn. Fast selection can replace a queued name.

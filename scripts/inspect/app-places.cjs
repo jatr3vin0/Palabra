@@ -10,6 +10,8 @@ const tests={
   world:['[data-place="4"]','[data-place="2"]','[aria-label="Volver"]'],
   shop:['[data-slot=sword]','[data-slot=helmet]','[data-slot=shield]'],
   full:['[data-slot=sword]','[data-slot=breastplate]'],
+  'armor-boy':['[data-slot=sword]','[data-slot=shield]','[data-slot=breastplate]','[data-slot=belt]','[data-slot=shoes]','[data-slot=helmet]'],
+  'armor-girl':['[data-slot=sword]','[data-slot=shield]','[data-slot=breastplate]','[data-slot=belt]','[data-slot=shoes]','[data-slot=helmet]'],
   arrival:['[aria-label=Abrir]','button:has-text("Genial")','[data-stage=result] .pal-next','.pal-next'],
   gate:[],palace:['[aria-label=Armadura]'],village:[],settings:['[data-option=music]','[data-option=music]','[data-option=effects]','[data-option=effects]','[data-voice-speed]','.pal-card button:has-text("Mando")','.pal-card button:has-text("Borrar progreso")','dialog button:has-text("Volver")'],
   chest:['[aria-label=Abrir]','button:has-text("Genial")'],
@@ -54,8 +56,9 @@ async function main(){
   if(!['title','steps'].includes(k)){
     await p.evaluate(([k,o])=>{
       const q=__quest,s=q.save(); s.gender=o==='l'?'girl':'boy';s.stage=1;s.coins=k==='shop'?0:340
-      if(k==='full')s.gear={sword:8,shield:8,helmet:8,shoes:8,belt:8,breastplate:8}
-      q.setRoute(k==='station'?2:3);q.closeAll();q.hub()
+      if(k.startsWith('armor-'))s.gender=k.slice(6)
+      if(k==='full'||k.startsWith('armor-'))s.gear={sword:8,shield:8,helmet:8,shoes:8,belt:8,breastplate:8}
+      q.setRoute(k.startsWith('armor-')?40:k==='station'?2:3);q.closeAll();q.hub()
     },[k,o])
     await p.waitForTimeout(350)
     await p.evaluate(k=>{
@@ -68,7 +71,7 @@ async function main(){
       else if(k==='adventureWin'){q.engage('village');q.pickLevel(0,0)}
       else if(k==='villageWin'){q.engage('village');q.play('parejas',undefined,undefined,2)}
       else if(['win','lose'].includes(k))q.play('parejas',undefined,undefined,2)
-      else if(k!=='road')q.engage(k==='full'?'shop':k==='collection'?'album':k)
+      else if(k!=='road')q.engage(k==='full'||k.startsWith('armor-')?'shop':k==='collection'?'album':k)
     },k)
     if(k==='arrival'){
       await p.waitForFunction(()=>window.__path?.win)
@@ -91,6 +94,20 @@ async function main(){
   }
   const t0=await p.evaluate(()=>performance.now()),frames=[]
   async function capture(tap=''){
+    if(k.startsWith('armor-')){
+      const [gender,gear,coins]=await p.evaluate(()=>{const s=__quest.save();return [s.gender,s.gear,s.coins]})
+      assert.equal(gender,k.slice(6))
+      assert.deepEqual(gear,{sword:8,shield:8,helmet:8,shoes:8,belt:8,breastplate:8})
+      assert.equal(coins,340)
+      assert.equal(await p.locator('[data-slot]').count(),6)
+      // Before selecting a piece the hammer leads to the palace. A selected
+      // max-tier piece must have no purchase action.
+      assert.equal(await p.locator('[data-slot] img[src*="mkhammer"]').count(),0)
+      if(frames.length>1){
+        assert.equal(await p.locator('[data-slot][aria-pressed=true]').count(),1)
+        assert.equal(await p.locator('[data-forge]').count(),0)
+      }else assert.equal(await p.locator('[data-forge] img[src*="pbcastle"]').count(),1)
+    }
     const file=(frames.length+1)+'.jpg',at=await p.evaluate(()=>performance.now())
     await p.screenshot({path:dir+'/'+file,quality:80})
     frames.push({file,at,tap,screen:k})
@@ -118,6 +135,18 @@ async function main(){
     await capture(await el.evaluate(e=>e.ariaLabel||e.innerText))
     await el.tap({timeout:3500})
     await p.waitForTimeout(190);await capture()
+    if(k.startsWith('armor-')){
+      assert.equal(await el.getAttribute('aria-pressed'),'true',sel)
+      // Let the child hear each full name and material. Capture while the pilgrim is moving.
+      const label=await el.getAttribute('aria-label')
+      for(let n=0;n<4;n++){
+        const voice=await p.evaluate(()=>vs.at(-1))
+        if(voice?.end&&names[voice.src]?.startsWith(label))break
+        await p.waitForTimeout(1640);await capture()
+      }
+      const voice=await p.evaluate(()=>vs.at(-1))
+      assert.ok(voice?.end&&names[voice.src]?.startsWith(label)&&voice.end-voice.at+120>=voice.duration*1000,label)
+    }
   }
   for(let i=0;i<(k==='gate'?5:2);i++){await p.waitForTimeout(1790);await capture()}
   const data=await p.evaluate(()=>({voices:vs,sounds:__quest.sounds,route:__quest.route(),phase:document.querySelector('[data-meet]')?.dataset.meet}))
