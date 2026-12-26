@@ -25,7 +25,7 @@
 | pompas | ✓ | ⚠ | | | pompas: ten different levels, ride the current and pop the moon shield |
 | vuelo | ✓ | ⚠ | | | vuelo: ten different levels, guide the flock through shifting arches and drive the dragon away |
 | bombas | ✓ | ⚠ | | | bombas: ten different levels, bank bent blasts and breach the keeper’s vault |
-| defensor | ✓ | | | | defensor: own sounds, clean field |
+| defensor | ✓ | ✓ | | | defensor: ten different levels, evacuate the valley and defend three shelters |
 | justa | ✓ | | | | justa: own sounds, clean field |
 | ladrillos | ✓ | | | | ladrillos: own sounds, clean field |
 | zona | ⚠ | | | | zona: own sounds, clean field |
@@ -765,3 +765,32 @@ Viewed the normal-speed wins and losses in both orientations on 1/5/10, wins in 
 
 Open finding for round three. One of 500 final armored blind runs won (L1, first available slot, 8 correct guesses in 10 calls, 170 s). All eight were scored through the engine. No scoring bypass, but the extended blind check failed. I did not give the game foreknowledge of where the child will go, change the goal, or take away earned answers. Test a second independent use of each recovered word in the escape route. Concurrent WebKit pages also timed out taking extra end screenshots on 4/7. Repeated separately.
 Three consecutive independent WebKit phone passes each at 4, 7 and 9 after excluding the exit row.
+
+### 24 · Defensor, round two
+
+I tapped the traveler on the right, then the dark picture for tinieblas. Clear pickup, but the passenger dangled at the lower counter, lasers kept firing through the dispatch area and the three identical keeps gave little help with navigation. Pairs of valleys repeated. Shooting felt disconnected from where I took passengers. The standard airborne blind strategy won 0/500. Flying to one fixed port instead won 56/500 armored games including L1 with 12 errors.
+
+Considered racing an evac train, steering a carrier or defending three independent shelters. Chose shelters so a wrong route stresses a particular place, and the team you rescue at each port can help hold the next wave.
+
+The village restores an extra shield and sustains the escort longer, the center grants rear fire and the keep grants a fan volley. A bad landing loses the escort and breaks one of that station's two beams. Lose both and evacuation fails. Three consecutive rescues can repair a different station and return a heart. I tapped the left traveler in landscape, chose fruta and saw the shield rise to three, escorts join and the carrier take damage.
+
+I found a stall in successful games. Picking someone up at the destination could leave the ship motionless until the timeout and another word. In 160 runs including 120 stress runs there were 21 extra calls, 10 games over 150 seconds and a maximum of 179 seconds. After lifting the passenger clear before docking, all 160 won with exactly the required calls and a maximum of 131 seconds. Fixed-port blind wins fell to 0/500. In 30 games with every fifth call wrong starting on call three, 29 recovered and one L10 failed. A fresh start, 35 seconds waiting and a turn of the phone worked on all ten levels.
+
+At 393×660 on L9 the first tap at (82,498) steered instead of locking onto the traveler. I captured the press at y811 and the ring at y735, 76 units apart for a 70-unit radius. Including only the arrow missed three times. The hit area now follows the full length from the animated chevron to the feet. Kept the original test coordinates.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Sunset meadow, one hover patrol, five protected seconds|yes|74|3|
+|2|Windmill with short and long relay legs and bee planes|yes|69|3|
+|3|Volcanic gate and diving red dragons|yes|76|3|
+|4|Waterfall refuge, reversed relay and weaving wasps|yes|78|3|
+|5|Lagoon warship sends flanking pairs, rescue beams drain its hull|yes|94|3|
+|6|Snow ridges, drifting blue abductors and a fourth wave|yes|107|3|
+|7|Moon gate, hunters split their fire|yes|117|3|
+|8|Factory shelves and robots, reversed pickup route|yes|110|2|
+|9|Cloud palace, violet dragons, triple volleys and relay|yes|115|3|
+|10|Sun gate, mothership sends pairs every eight seconds, last delivery blasts fleet clear|yes|123|3|
+
+L10 normal WebKit win recorded all 16 calls from start to end with no overlap and 20–58 ms to playback. A losing probe also played all six. Zap, hydraulic, whip and shatter dropped to 0.36 gain under speech. Servo, engine, shield, bell and rescue power reached the audio graph. 631/631 sampled starts with signal across the ten levels. No physical speaker test.
+
+Final build 140/140 contracts, ten WebKit taps plus three consecutive L9 repeats, 10/10 WebKit phone checks with atlas correction. No source errors, inspection, stretch, missing-picture or FAST flags. Six reckless runs, no wins and 12 crash hearts lost. Reviewed both level sheets, 40 phone frames, normal-speed wins and losses both ways on 1/5/10. On short phones the right pickup ring is still close to Up. The arrow and traveler remain visible. Check one-thumb comfort on hardware and the L7 to L8 timing dip in round three.
