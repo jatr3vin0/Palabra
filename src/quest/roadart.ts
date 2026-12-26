@@ -326,6 +326,7 @@ export function warmRoad(road: number, most = 6000): Promise<void> {
   const [ledge, ground] = EARTH[road] ?? ["platgrass", "earth"], run = RUN[road], first = [`bg/${landOf(road)}`, ...(run ? [`bg/ter-${run[0]}`, `bg/ter-${run[1]}`] : [`bg/ter-${ground}`]), `art/${ledge}`, ...Object.values(ROOMS[road] ?? {}).map((n) => `bg/${n}`)];
   const all = ["road/signs", ...first, ...(USED[road] ?? []).flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
   if (!run) all.push("art/r-ladder"); if (road === 36 || road === 21) all.push("art/stalagmite"); if (road === 27) all.push("art/crystal"); for (const n of LANE[road] ?? []) if (/^[a-z]+$/.test(n)) all.push(`bg/ter-${n}`); if (LANE[road] || road === 29) all.push("art/edge-lava", "art/edge-earth", "art/wave-front");
+  if (road === 17) all.push("cast/vigilante", "art/r-castle", "art/lamp", "road/leon", "road/cadena");
   if (road === 16) all.push("cast/maul", "cast/guardia", "road/fuego", "art/boulder", "road/escudo");
   if (road === 15) all.push("art/r-nighttree", "art/pine", "art/r-arch", "road/paloma", "cast/resplandeciente", "art/e-scroll");
   if (road === 14) all.push("art/r-windowbig", "art/hangglider", "art/r-hillflag", "cast/temeroso", "road/fuente", "road/nube", "art/r-house");
