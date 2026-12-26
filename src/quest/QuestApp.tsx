@@ -30,6 +30,7 @@ import { Art, Pic, PieceIcon, Visitor } from "./PicView";
 import { ALL_WORDS, BANDS, pictureOf, wordsForVillage, type Word } from "./words";
 const SHOOTERS = new Set(["invasores", "selva", "zona", "misiles", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"]);
 import { T, chestLine, sayAs, touchLine, winLine } from "./spoken";
+import { Help } from "./Help";
 import { armorWord, lessonFor, readyPhrases, type Lesson } from "./lesson";
 import { Meet } from "./Meet";
 import { say, Told } from "./Told";
@@ -231,6 +232,9 @@ export function QuestApp(): ReactNode {
   }, []);
 
   /** THE STANDARD MEETING before every game, level and road (lesson.ts, Meet.tsx): new words and orders first, each with its picture, then the play. */
+  /** The "?" of the games (playHelp.ts): the game whose help page is open. */
+  const [asking, setAsking] = useState<string | null>(null);
+  useEffect(() => { const on = () => setAsking(document.body.dataset.palHelp ? (eng.current?.session?.def.id ?? null) : null); window.addEventListener("palabra:help", on); return () => window.removeEventListener("palabra:help", on); }, []);
   const [meet, setMeet] = useState<{ lesson: Lesson; go: () => void; exit?: () => void } | null>(null);
   const lost = useRef<string | null>(null); // the game he has just lost: the words that beat him are shown once more
   const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1, told = false) => {
@@ -501,6 +505,7 @@ export function QuestApp(): ReactNode {
       {meet && <Meet key={meet.lesson.id + meet.lesson.items.map((w) => w.id).join()} lesson={meet.lesson} onExit={() => { setMeet(null); (meet.exit ?? goHub)(); }}
         onMet={(ws) => { for (const w of ws) if (stageOf(w.id) === 0) { markSeen(w.id); if (/[ ]/.test(w.es) && /^ph-/.test(w.id)) continue; onAnswer(w.id, true, { game: meet.lesson.id, meet: true }); } commit(); }}
         onDone={() => { setMeet(null); meet.go(); }} />}
+      {asking && screen === "play" && <Help id={asking} onDone={() => { delete document.body.dataset.palHelp; setAsking(null); }} />}
       <Told quiet={screen === "play" || !!onPath || !!meet} />
       {onPath && (
         <PathGame key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}
@@ -614,7 +619,7 @@ export function QuestApp(): ReactNode {
                       const { es, sub } = prompt, sign = sub && !/[\p{L}\d]/u.test(sub) ? sub : "", spanish = es ?? (sub && sub === prompt.say ? sub : undefined), asked = !sign && sub && sub !== spanish ? sub : undefined, help = S().immersion < 2 ? prompt.en : undefined;
                       if (spanish || asked) return <Ask es={spanish} en={asked ?? help} asked={!!asked} wide={wide} />;
                       if (sign) return <div data-ask className="min-w-0 flex-1 whitespace-nowrap text-[34px] font-extrabold leading-none text-orange-700">{sign}</div>;
-                      return <div className="min-w-0 flex-1 leading-tight">{!prompt.emoji && <div role="img" aria-label={SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? T.shootWord : T.tapWord} className="text-[40px] leading-none">👂&nbsp;<span className="text-slate-400">▸</span>&nbsp;{SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? "🎯" : "👆"}</div>}<Gloss en={prompt.en} /></div>;
+                      return <div data-ask className={`min-w-0 flex-1 leading-tight ${wide ? "flex items-center gap-4 overflow-hidden whitespace-nowrap" : ""}`} /* sideways in one row: two rows covered the ✓ strip below */>{!prompt.emoji && <div role="img" aria-label={SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? T.shootWord : T.tapWord} className="text-[40px] leading-none">👂&nbsp;<span className="text-slate-400">▸</span>&nbsp;{SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? "🎯" : "👆"}</div>}<Gloss en={prompt.en} /></div>;
                     })()}
                     <button aria-label="Pista" disabled={!hud || hud.hints <= 0} className="h-[60px] shrink-0 rounded-2xl bg-amber-300 px-3 text-[26px] font-extrabold text-amber-900 shadow-[0_4px_0_#b7791f] active:translate-y-[2px] disabled:opacity-35" onClick={() => (eng.current?.session as Session | null)?.useHint()}>💡{hud ? hud.hints : 0}</button>
                   </div>

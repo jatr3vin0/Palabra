@@ -182,9 +182,9 @@ function hudRows(shell: HTMLElement, w: number, h: number, ox: number, oy: numbe
     const set = (n: string, v: number, u = "") => shell.style.setProperty(`--h${i + 1}-${n}`, v + u);
     set("l", (r.l - x0) / ox, "px"); set("t", r.t / oy, "px"); set("w", (r.r - r.l) / r.z, "px"); set("d", 52 / r.z, "px"); set("x", r.z / ox); set("y", r.z / oy);
   });
-  // The note "you won a card": in its true shape. Upright over the points; sideways under the hearts, above the thumb buttons (or, where a game has none, over the hearts), never on the word.
-  const pads = !!document.getElementById("arcade-controls"), z = 0.52 * k, note = (n: string, v: string) => shell.style.setProperty(`--t-${n}`, v);
-  note("l", ((upright ? (document.getElementById("pal-help") ? w * 0.855 : w - 8) : pads ? 8 : 52 * k) - x0) / ox + "px"); note("t", (upright ? 6 : pads ? 56 * k : 3) / oy + "px"); note("a", upright ? "-100%" : "0%"); note("x", String(z / ox)); note("y", String(z / oy));
+  // The note "you won a card": in its true shape, over the way to the flag, upright and sideways: never on the hearts, the word, an answer or a thumb button.
+  const z = 0.52 * k, note = (n: string, v: string) => shell.style.setProperty(`--t-${n}`, v);
+  note("l", ((upright ? w * 0.855 : w * 0.46 - 58 * k) - x0) / ox + "px"); note("t", (upright ? 6 : 3) / oy + "px"); note("a", "-100%"); note("x", String(z / ox)); note("y", String(z / oy));
 }
 
 export function mobile() {

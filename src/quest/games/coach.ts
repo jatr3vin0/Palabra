@@ -1,6 +1,6 @@
 import { stageOf } from "../store";
 import { stage } from "../stage";
-import { playHelp } from "./playHelp";
+import { pace, playHelp } from "./playHelp";
 import { onInterrupt } from "./interrupt";
 import { gameRadio } from "./radio";
 import { captionOn } from "./caption";
@@ -354,10 +354,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
   }
   scene.update = (dt) => {
     if (c.over) removePower();
-    const prefs = typeof document !== "undefined" ? document.body?.dataset : undefined;
-    if (prefs?.palHelp) return;
-    const selected = prefs?.palSpeed;
-    s.pace = selected === "practice" ? 0.5 : selected === "gentle" ? 0.65 : 0.8;
+    s.pace = pace();
     surgeTime = Math.max(0, surgeTime - dt);
     if (s.prize && (s.prize.age += dt) >= 1.8) s.prize = undefined;
     for (const wave of s.waves) wave.age += dt;

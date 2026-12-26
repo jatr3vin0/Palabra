@@ -133,12 +133,30 @@ export function ringBoard(g: CanvasRenderingContext2D, x: number, y: number, r: 
 /** What stands on an answer plate for a word without a picture: the first sense only ("weight; peso (coin)" -> "weight"); clash.ts sees to it that two answers never share one. */
 export const meaning = (en: string): string => en.split(/[,;(/]/)[0].replace(/\s+/g, " ").trim() || en;
 /** The answers drawn in the picture on the glass, for the inspector (scripts/inspect/games.cjs): none of them may be an empty plate (owner, 26 Dec: "Words are spoken but there's nothing"). */
-export type Plate = { x: number; y: number; w: number; h: number; pic: boolean; label: string };
+export type Plate = { x: number; y: number; w: number; h: number; pic: boolean; label: string; /** height of its letters */ fs?: number };
 let plates: Plate[] = [], shown: Plate[] = [];
 export const platesNow = (): Plate[] => shown;
-function notePlate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, pic: boolean, label: string): void { const m = g.getTransform(); if (g.globalAlpha > 0.6) { const p = { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: w * Math.hypot(m.a, m.b), h: h * Math.hypot(m.c, m.d), pic, label }; plates.push(p); (globalThis as { plate_?: (g: CanvasRenderingContext2D, p: Plate) => void }).plate_?.(g, p); } }
+function notePlate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, pic: boolean, label: string, fs?: number): void { const m = g.getTransform(); if (g.globalAlpha > 0.6) { const p = { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: w * Math.hypot(m.a, m.b), h: h * Math.hypot(m.c, m.d), pic, label, fs: fs && fs * Math.hypot(m.c, m.d) }; plates.push(p); (globalThis as { plate_?: (g: CanvasRenderingContext2D, p: Plate) => void }).plate_?.(g, p); } }
 /** An answer is written past the "only what can be heard" filter of the board (heard.ts, engine.ts): the English meaning has no clip, and an answer without letters can not be played. */
 const writer = (g: CanvasRenderingContext2D): ((t: string, x: number, y: number) => void) => (g as CanvasRenderingContext2D & { always?: (t: string, x: number, y: number) => void }).always ?? ((t, x, y) => g.fillText(t, x, y));
+/** Letters under 10.5 real pixels cannot be read on a phone: this is that height in the units of the drawing. A long word may then stand out a little over its plate. */
+const ratio = { c: null as HTMLCanvasElement | null, at: 0, k: 1 };
+function readable(g: CanvasRenderingContext2D): number {
+  const c = g.canvas, now = performance.now();
+  if (ratio.c !== c || now - ratio.at > 700) { ratio.c = c; ratio.at = now; ratio.k = (c.getBoundingClientRect().height || c.height) / Math.max(1, c.height); }
+  const m = g.getTransform(); return 10.5 / Math.max(1e-3, Math.hypot(m.c, m.d) * ratio.k);
+}
+/** A long Spanish word on a narrow plate stands on two lines, broken between two syllables as in a children's reader: "menos-cabar". */
+const VOWEL = /[aeiouáéíóúü]/i, PAIR = /^(?:[bcdfgpt]r|[bcfgp]l|ch|ll|rr|qu|gu(?=[eiéí]))/i;
+export function halves(word: string): [string, string] | null {
+  let best = 0;
+  for (let i = 2; i <= word.length - 2; i++) {
+    const pair = PAIR.test(word.slice(i)), next = word[i + (pair ? 2 : 1)] ?? "";
+    if (VOWEL.test(word[i]) || !VOWEL.test(next) || PAIR.test(word.slice(i - 1))) continue; // a syllable begins with a consonant (or an inseparable pair) and its vowel
+    if (!best || Math.abs(i - word.length / 2) < Math.abs(best - word.length / 2)) best = i;
+  }
+  return best ? [word.slice(0, best) + "-", word.slice(best)] : null;
+}
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */
 export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string; box?: number; bare?: boolean } = {}): void {
   if (mode === "w2p" && !picWanted(w.emoji)) mode = "p2w"; // its picture is still on the way: the written word, never an empty ball
@@ -191,8 +209,18 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
         if (fits && lines.length * font * 1.08 <= high * .94) break;
         font *= .91;
       }
+      const least = readable(g), cut = font < least * 0.8 && words.length === 1 && mode !== "w2e" ? halves(label.trim()) : null;
+      if (cut) {
+        g.font = `800 ${o.box}px ${FONT}`; const wide = Math.max(...cut.map((l) => g.measureText(l).width)) / o.box;
+        font = Math.min(o.box * .32, (width * .94) / wide, (high * .94) / 2.16); lines.splice(0, lines.length, ...cut); g.font = `800 ${font}px ${FONT}`;
+      }
+      if (font < least) { // as big as it must be to be read, as long as it does not run into its neighbours
+        g.font = `800 ${font}px ${FONT}`;
+        const broadest = Math.max(...lines.map((l) => g.measureText(l).width));
+        font = Math.min(least, font * Math.max(1, (width * 1.3) / broadest), Math.max(font, (high * 1.15) / (lines.length * 1.08))); g.font = `800 ${font}px ${FONT}`;
+      }
       // Dark letters always lie on their own light board: the same in every game, on every ground.
-      const tall = lines.length * font * 1.08 + font * 0.5, broad = Math.min(width * 1.08, Math.max(...lines.map((l) => g.measureText(l).width)) + font * 0.9);
+      const tall = lines.length * font * 1.08 + font * 0.5, broad = Math.min(Math.max(width * 1.08, Math.max(...lines.map((l) => g.measureText(l).width)) + font * 0.5), Math.max(...lines.map((l) => g.measureText(l).width)) + font * 0.9);
       if (!o.bare) noteBoard(g, x, y, broad, tall);
       if (!o.bare) card(g, x - broad / 2, y - tall / 2, broad, tall, { fill: "#fffaf0", fill2: "#ffeccb", r: Math.min(tall / 2, font * 0.5), glow: o.hl ? "#ffd93d" : undefined });
       g.textAlign = "center";
@@ -200,18 +228,18 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
       g.fillStyle = "#112440";
       const write = writer(g);
       for (let i = 0; i < lines.length; i++) write(lines[i], x, y + (i - (lines.length - 1) / 2) * font * 1.08);
-      notePlate(g, x, y, Math.max(...lines.map((l) => g.measureText(l).width)), lines.length * font, false, label);
+      notePlate(g, x, y, Math.max(...lines.map((l) => g.measureText(l).width)), lines.length * font, false, label, font);
       g.restore();
       return;
     }
     g.font = `800 ${size * 0.4}px ${FONT}`;
     const tw = Math.max(size * 0.9, g.measureText(label).width + size * 0.45);
-    const most = size * 2.3 * L, fs = tw > most ? size * 0.4 * (most / tw) : size * 0.4;
+    const most0 = size * 2.3 * L, fs0 = tw > most0 ? size * 0.4 * (most0 / tw) : size * 0.4, fs = Math.max(fs0, Math.min(readable(g), size * 0.5, fs0 * 1.35)), most = most0 * Math.max(1, fs / fs0);
     g.font = `800 ${fs}px ${FONT}`;
     const ww = Math.min(most, Math.max(size * 0.9, g.measureText(label).width + size * 0.45));
     noteBoard(g, x, y, ww, size * 0.68);
     card(g, x - ww / 2, y - size * 0.34, ww, size * 0.68, { fill: "#ffffff", fill2: o.tint ?? (mode === "w2e" ? "#ffeccf" : "#e6efff"), r: size * 0.3, glow: o.hl ? "#ffd93d" : undefined });
-    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#1f2a44"; writer(g)(label, x, y + 1); notePlate(g, x, y, g.measureText(label).width, fs, false, label);
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#1f2a44"; writer(g)(label, x, y + 1); notePlate(g, x, y, g.measureText(label).width, fs, false, label, fs);
   }
   g.restore();
 }

@@ -301,7 +301,7 @@ export class Engine {
     const loop = (now: number) => {
       const dt = Math.min(0.05, (now - this.last) / 1000);
       this.last = now;
-      const wait = this.gate && !this.gate.open;
+      const wait = (this.gate && !this.gate.open) || document.body.dataset.palHelp; // the pictures are still coming, or the help page is open
       this.t += dt;
       if (!wait) { this.session?.tick(dt); this.pollPad(dt); this.scene?.update(dt); }
       this.dpadHeld.seen(); this.keys.seen();

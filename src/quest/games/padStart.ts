@@ -1,5 +1,6 @@
 import { emoText } from "../emo";
 import type { Dir, GameCtx, Scene, Session } from "../engine";
+import { pace, playHelp } from "./playHelp";
 import { screen } from "./screen";
 import { stage } from "../stage";
 import { mountPower, recharge } from "./surge";
@@ -175,6 +176,7 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
   const { update, draw, down, act, dir, destroy, solve } = scene;
   const remove = controls(c, id);
   const unmount = mountPower(c, id, () => c.fx.confetti(c.W), true);
+  const unhelp = playHelp(c);
   const answer = c.answer;
   c.answer = function (...args) {
     answer.apply(c, args);
@@ -204,7 +206,7 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
       return;
     }
     if (fading > 0) return void (fading -= dt); // the example is gone before anything moves: it never lies on the first answers
-    update(dt * 0.8);
+    update(dt * pace());
   };
   scene.draw = (g) => {
     g.save();
@@ -228,6 +230,7 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
   scene.destroy = () => {
     remove();
     unmount();
+    unhelp?.();
     c.answer = answer;
     destroy?.();
   };
