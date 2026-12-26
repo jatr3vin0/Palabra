@@ -26,9 +26,12 @@ module.exports=async (page,k,o,dir,errors)=>{
     const state=[s.task,d.s.phase,s.portal&&d.portal()?.s.phase,s.scene,s.lives,window.pressed_,s.busy,s.picking].join('/')
     if(end==='unmatched'||t>=to)return end||'range'
     if(end&&list.length&&t-last<.1)return end
-    if(s.picking&&!window.barReady){return 'bar'}
-    if(!s.picking){window.barReady=false;cardAt=-1}
-    if(s.picking&&!detail){
+    // A scene change can already have the next pair queued. The HUD
+    // mounts only when the curtain opens. Keep filming the transition.
+    const showing=s.picking&&!s.busy&&!s.portal
+    if(showing&&!window.barReady)return 'bar'
+    if(!showing){window.barReady=false;cardAt=-1}
+    if(showing&&!detail){
      // The first frame can still be waiting for the atlas. Take the picture
      // after the pair has arrived, before the player makes a decision.
      if(cardAt<0)cardAt=t
@@ -81,7 +84,11 @@ module.exports=async (page,k,o,dir,errors)=>{
    end=null
   }
   if(end==='bar'){
-   await page.waitForFunction(()=>document.querySelector('[data-coach]')?.dataset.coach===__path.run.state().word+'|',null,{polling:25,timeout:3000})
+   try{await page.waitForFunction(()=>document.querySelector('[data-coach]')?.dataset.coach===__path.run.state().word+'|',null,{polling:25,timeout:3000})}
+   catch(error){
+    console.error(await page.evaluate(()=>[F,__path.run.state(),document.querySelector('[data-coach]')?.dataset.coach]))
+    throw error
+   }
    await page.evaluate(()=>window.barReady=true)
    end=null
   }
