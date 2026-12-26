@@ -12,11 +12,15 @@ vecino,vecino,neighbor,Ser amigo means being a friend. Being friendly is differe
 sentar,sentar,sit,The girl seats herself. Sentar alone normally means seating someone else.,1,"Teach sentarse, “to sit down.”",598,Word or meaning
 ayer,ayer,today,“Too hot” adds excess to muy caliente.,1,The water was very hot yesterday.,615,Sentence
 cuerno,cuerno,bull head,The arrow lands on the bull’s hair between the horns.,1,Move the arrowhead onto one horn and fade the forehead.,678,Picture
-resultado,resultado,add,The apples show one plus one plus one leading to a group of four.,1,Remove one apple from the result and show three separate apples.,815,Picture
 ser,ser,Text only,"“Permanent” gives a false rule. Age and occupations can change, and location can persist.",1,Use “to be (identity or trait)” and introduce examples.,817,Word or meaning
 casi,casi,target,The arrow hits the bullseye. That shows success instead of almost getting there.,1,Move the arrowhead just short of the target and leave a visible gap.,851,Picture
 titulo,título,graduate,The diploma teaches a degree while the example asks for a book title.,1,Use libro with an arrow to the title line on the cover.,881,Word or meaning
 llamado,llamado,ring,A ringing phone suggests llamada. The example uses llamado to introduce a name.,1,Reuse nombre with a readable Juan badge.,969,Picture
+entrada,entrada,enter,“Enseñé mi entrada a la puerta” directs the ticket at the door. The picture shows the entrance itself.,1,Aquí está la entrada. / Here’s the entrance.,1030,Sentence
+tio,tío,uncle,The two men are linked above the child as parents. The chart gives the uncle no separate branch.,1,Use text until the chart shows a parent and the parent’s brother as siblings.,1059,Picture
+tratar,tratar,Text only,Siguiera tratando means keep trying. “Try harder” changes the instruction.,1,She told him to keep trying.,1078,Sentence
+ciento,ciento,100,The grid has eight rows of ten under the number 100. That makes 80.,1,Add two rows of ten and move 100 clear of the grid.,1198,Picture
+estudio,estudio,Text only,Estudio means “I study” here. The gloss gives only nouns.,1,El estudio tiene una ventana. / The studio has a window.,1245,Sentence
 hola,hola,hello,Hola and saluda both show the same boy waving hello.,2,Keep them out of the same picture choices. Teach saluda with the command in context.,12,Look-alike
 barro,barro,mud,Barro and pisa both show a brown boot in mud.,2,Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa.,22,Look-alike
 elige,elige,choose,Two stacked scenes shrink the check mark and the pointing hand to dots on a phone.,2,Crop to the top choice and enlarge it.,70,Picture
@@ -69,7 +73,6 @@ romper,romper,break,romper and rompe share the same broken plate picture.,2,Keep
 volar,volar,fly,volar and vuela share the same flying dove picture.,2,Keep the art and separate these answers in picture rounds.,607,Look-alike
 orar,orar,pray,orar and ora share the same bedside prayer picture.,2,Keep the art and separate these answers in picture rounds.,610,Look-alike
 ayer,ayer,today,The arrow marks a sunlit day without identifying today. It looks like hoy.,2,Put the circle from hoy on the middle page and point to the previous page.,615,Picture
-ultimo,último,first,The bright duckling is leftmost and nearest. The direction of the line is hard to see.,2,Use tercero only as a template. Highlight the last duckling and add a clear arrow showing the direction of travel.,630,Picture
 delgado,delgado,thin,delgado and flaco share the same thin man picture.,2,Keep the art and separate these answers in picture rounds.,633,Look-alike
 facil,fácil,light,A floating feather suggests light weight. The book example means easy to understand.,2,Reuse the math scene from difícil with one simple sum and the smile from feliz.,634,Picture
 pobre,pobre,poor,Su pobre perro expresses pity. The picture shows lack of money.,2,La familia es pobre. / The family is poor.,639,Sentence
@@ -111,3 +114,33 @@ alla,allá,there,allá and allí share the same distant house picture.,2,Keep th
 responder,responder,answer,responder and contestar share the same raised hand picture.,2,Keep the art and separate these answers in picture rounds.,976,Look-alike
 echar,echar,throw away,The arrow puts a banana peel in a recycling bin.,2,Keep the throwing gesture. Swap in the bin from basura without a recycling symbol.,986,Picture
 carrera,carrera,race,“Fue ahora” jars with the ongoing race and the expression is contrarreloj.,2,Ahora era una carrera contrarreloj. / It was now a race against time.,994,Sentence
+tocar,tocar,touch,tocar shares the picture for toca. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1006,Look-alike
+tocar,tocar,touch,The nose tap teaches touch. The piano example switches to playing an instrument.,2,Toca la nariz del perro. / Touch the dog’s nose.,1006,Sentence
+llamada,llamada,phone,llamada shares the picture for llamado. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1010,Look-alike
+acompanar,acompañar,grandma,Walking together illustrates going with someone. The piano uses musical accompaniment.,2,Voy a acompañar a mi abuela. / I’m going with my grandmother.,1012,Sentence
+detalle,detalle,magnify,“En detalles” is the wrong form for “in detail.”,2,Hablamos del plan en detalle. / We discussed the plan in detail.,1019,Sentence
+encantar,encantar,like,"encantar shares the picture for me gusta, gustar. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,1026,Look-alike
+repetir,repetir,repeat,repetir shares the picture for otra vez. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1029,Look-alike
+controlar,controlar,remote,controlar shares the picture for control. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1044,Look-alike
+doctor,doctor,doctor,Doctor and médico both show a man with a white coat and stethoscope.,2,Accept both words or separate these choices.,1052,Look-alike
+costo,costo,cost,costo shares the picture for costar. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1055,Look-alike
+vende,vende,merchant,"vende shares the picture for vender, mercader. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,1056,Look-alike
+creacion,creación,creation,creación shares the picture for creó. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1073,Look-alike
+actor,actor,actor,Actor and actuar both feature a crowned performer between red curtains.,2,Keep the art and separate these choices.,1090,Look-alike
+naturaleza,naturaleza,nature,The forest shows the natural world. Human nature is another sense.,2,Me gusta estar en la naturaleza. / I like being out in nature.,1093,Sentence
+urbano,urbano,city,urbano shares the picture for ciudad. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1094,Look-alike
+habitante,habitante,neighbor,habitante shares the picture for vecino. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1100,Look-alike
+cargo,cargo,Text only,Cargo is a verb here. The gloss lists nouns.,2,Hay un cargo extra. / There is an extra charge.,1118,Sentence
+respetar,respetar,respect,respetar shares the picture for respeto. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1120,Look-alike
+corriente,corriente,current,"Arrows point both ways along the same stretch of river, obscuring the current.",2,Turn all the arrows downstream with the boat.,1131,Picture
+tradicion,tradición,Mexican,tradición shares the picture for tradicional. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1145,Look-alike
+senalar,señalar,point,señalar shares the picture for señala. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1151,Look-alike
+venta,venta,merchant,"venta shares the picture for vender, mercader, vende. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,1155,Look-alike
+salio,salió,leave,salió shares the picture for salir. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1178,Look-alike
+bajo,bajó,down,"bajó shares the picture for baja, bajar. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,1179,Look-alike
+escucho,escuchó,listen,"escuchó shares the picture for escucha, escuchar. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,1180,Look-alike
+gano,ganó,win,ganó shares the picture for ganar. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1183,Look-alike
+doler,doler,hurt,doler shares the picture for te duele. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1191,Look-alike
+personaje,personaje,story,The book characters and gloss refer to a story. The example asks about a historical figure.,2,¿Quién es tu personaje favorito del cuento? / Who’s your favorite character in the story?,1200,Sentence
+elegir,elegir,choose,elegir shares the picture for escoge. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,1204,Look-alike
+copa,copa,trophy,Copa and premio both display a gold trophy. The English could suggest a drinking cup.,2,Use “trophy cup” and separate the two pictures.,1235,Look-alike

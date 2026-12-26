@@ -1,15 +1,15 @@
 # Palabra word review
 
-**1,000 of 5,000 checked** · 916 pictures · 84 text-only cards · 658 available examples, including 140 pending corrections.
+**1,250 of 5,000 checked** · 1,102 pictures · 148 text-only cards · 840 available examples, including 154 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 112 faults on 110 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 145 faults on 142 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 18 | 94 | 0 |
+| 22 | 123 | 0 |
 
 
-Word or meaning 6 · Sentence 28 · Picture 16 · Look-alike 62 · Artwork 0
+Word or meaning 6 · Sentence 37 · Picture 17 · Look-alike 85 · Artwork 0
 
 ## Highest priority
 
@@ -28,11 +28,15 @@ Word or meaning 6 · Sentence 28 · Picture 16 · Look-alike 62 · Artwork 0
 | 598 | sentar | 1 | The girl seats herself. Sentar alone normally means seating someone else. | Teach sentarse, “to sit down.” |
 | 615 | ayer | 1 | “Too hot” adds excess to muy caliente. | The water was very hot yesterday. |
 | 678 | cuerno | 1 | The arrow lands on the bull’s hair between the horns. | Move the arrowhead onto one horn and fade the forehead. |
-| 815 | resultado | 1 | The apples show one plus one plus one leading to a group of four. | Remove one apple from the result and show three separate apples. |
 | 817 | ser | 1 | “Permanent” gives a false rule. Age and occupations can change, and location can persist. | Use “to be (identity or trait)” and introduce examples. |
 | 851 | casi | 1 | The arrow hits the bullseye. That shows success instead of almost getting there. | Move the arrowhead just short of the target and leave a visible gap. |
 | 881 | título | 1 | The diploma teaches a degree while the example asks for a book title. | Use libro with an arrow to the title line on the cover. |
 | 969 | llamado | 1 | A ringing phone suggests llamada. The example uses llamado to introduce a name. | Reuse nombre with a readable Juan badge. |
+| 1030 | entrada | 1 | “Enseñé mi entrada a la puerta” directs the ticket at the door. The picture shows the entrance itself. | Aquí está la entrada. / Here’s the entrance. |
+| 1059 | tío | 1 | The two men are linked above the child as parents. The chart gives the uncle no separate branch. | Use text until the chart shows a parent and the parent’s brother as siblings. |
+| 1078 | tratar | 1 | Siguiera tratando means keep trying. “Try harder” changes the instruction. | She told him to keep trying. |
+| 1198 | ciento | 1 | The grid has eight rows of ten under the number 100. That makes 80. | Add two rows of ten and move 100 clear of the grid. |
+| 1245 | estudio | 1 | Estudio means “I study” here. The gloss gives only nouns. | El estudio tiene una ventana. / The studio has a window. |
 | 12 | hola | 2 | Hola and saluda both show the same boy waving hello. | Keep them out of the same picture choices. Teach saluda with the command in context. |
 | 22 | barro | 2 | Barro and pisa both show a brown boot in mud. | Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa. |
 | 70 | elige | 2 | Two stacked scenes shrink the check mark and the pointing hand to dots on a phone. | Crop to the top choice and enlarge it. |
@@ -61,10 +65,6 @@ Word or meaning 6 · Sentence 28 · Picture 16 · Look-alike 62 · Artwork 0
 | 495 | alumno | 2 | Alumno and estudiante both show a pupil with backpack and books. | Accept either or keep them apart. |
 | 508 | sobre | 2 | The arrow points to the cat’s tail instead of the relation to the box. | Move the tip to where the paws touch the top. |
 | 513 | come | 2 | come and comer share the same sandwich picture. | Keep the art and separate these answers in picture rounds. |
-| 515 | jugamos | 2 | jugamos and jugar share the same ball toss picture. | Keep the art and separate these answers in picture rounds. |
-| 516 | recto | 2 | “Sigue recto esta calle” mixes two ways of giving directions. | Sigue recto por esta calle. / Go straight along this street. |
-| 519 | escribe | 2 | escribe and escribir share the same writing hand picture. | Keep the art and separate these answers in picture rounds. |
-| 542 | ver | 2 | ver and vio share the same spyglass picture. | Keep the art and separate these answers in picture rounds. |
 
 ## How I checked
 
@@ -1017,4 +1017,197 @@ Sheet # · first impression · teaching position
 191 · factory · 830<br>
 192 · defend · 987<br>
 193 · ask · 759<br>
+</details>
+
+<details>
+<summary>1001–1250 · 186 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · blame · 1167<br>
+2 · march · 1009<br>
+3 · abandoned · 1036<br>
+4 · grandma · 1012<br>
+5 · trophy · 1235<br>
+6 · welcome · 1038<br>
+7 · repeat · 1029<br>
+8 · effort · 1209<br>
+9 · present · 1194<br>
+10 · meeting · 1207<br>
+11 · quiet · 1084<br>
+12 · cost · 1055<br>
+13 · owner · 1199<br>
+14 · planet · 1122<br>
+15 · family tree · 1206<br>
+16 · road · 1189<br>
+17 · comb · 1064<br>
+18 · story · 1200<br>
+19 · down · 1179<br>
+20 · cost · 1022<br>
+21 · tax · 1243<br>
+22 · crash · 1134<br>
+23 · plan · 1111<br>
+24 · festival · 1109<br>
+25 · body · 1058<br>
+26 · painter · 1008<br>
+27 · feelings · 1087<br>
+28 · listen · 1180<br>
+29 · punch · 1225<br>
+30 · point · 1151<br>
+31 · slice · 1135<br>
+32 · distance · 1076<br>
+33 · electricity · 1154<br>
+34 · neighbor · 1100<br>
+35 · home · 1224<br>
+36 · generations · 1092<br>
+37 · profile · 1107<br>
+38 · team · 1184<br>
+39 · builder · 1021<br>
+40 · card · 1086<br>
+41 · enemies · 1249<br>
+42 · team · 1007<br>
+43 · his foot hurts · 1065<br>
+44 · growth · 1023<br>
+45 · cashier · 1241<br>
+46 · thief · 1150<br>
+47 · remote · 1044<br>
+48 · actor · 1090<br>
+49 · respect · 1024<br>
+50 · yard · 1226<br>
+51 · kingdom · 1231<br>
+52 · small · 1161<br>
+53 · actor · 1146<br>
+54 · injured · 1148<br>
+55 · modern · 1051<br>
+56 · protect · 1091<br>
+57 · unroll · 1119<br>
+58 · test · 1123<br>
+59 · sports · 1181<br>
+60 · opposites · 1246<br>
+61 · low · 1040<br>
+62 · bigger · 1037<br>
+63 · throw · 1218<br>
+64 · doctor · 1052<br>
+65 · connect · 1124<br>
+66 · school · 1163<br>
+67 · unlock · 1002<br>
+68 · current · 1131<br>
+69 · investigate · 1153<br>
+70 · greet · 1242<br>
+71 · lemonade · 1115<br>
+72 · like · 1026<br>
+73 · patience · 1177<br>
+74 · phone · 1010<br>
+75 · station · 1050<br>
+76 · Mexican · 1145<br>
+77 · traffic · 1147<br>
+78 · exit · 1238<br>
+79 · languages · 1143<br>
+80 · hate · 1211<br>
+81 · throw away · 1220<br>
+82 · call · 1186<br>
+83 · lawyer · 1244<br>
+84 · wish · 1170<br>
+85 · cool · 1017<br>
+86 · news · 1039<br>
+87 · finish · 1041<br>
+88 · remove · 1172<br>
+89 · hurt · 1191<br>
+90 · read · 1033<br>
+91 · pack · 1015<br>
+92 · colors · 1061<br>
+93 · sign · 1237<br>
+94 · win · 1183<br>
+95 · half · 1164<br>
+96 · merchant · 1155<br>
+97 · Christian · 1121<br>
+98 · memories · 1003<br>
+99 · smart · 1160<br>
+100 · around · 1032<br>
+101 · shock · 1102<br>
+102 · favorite · 1125<br>
+103 · brain · 1175<br>
+104 · study · 1232<br>
+105 · choose · 1138<br>
+106 · captain · 1140<br>
+107 · separate · 1053<br>
+108 · wide · 1239<br>
+109 · fairy tale · 1096<br>
+110 · inn · 1190<br>
+111 · Japan · 1142<br>
+112 · permission · 1141<br>
+113 · ten calendars · 1071<br>
+114 · temperature · 1088<br>
+115 · famous · 1025<br>
+116 · neighbor · 1067<br>
+117 · treasure · 1201<br>
+118 · lost · 1188<br>
+119 · ground floor · 1034<br>
+120 · great · 1079<br>
+121 · science · 1011<br>
+122 · respect · 1120<br>
+123 · danger · 1205<br>
+124 · army · 1185<br>
+125 · discount · 1116<br>
+126 · tracks · 1136<br>
+127 · route · 1045<br>
+128 · things · 1016<br>
+129 · stop · 1227<br>
+130 · canal · 1139<br>
+131 · angel · 1082<br>
+132 · erase · 1075<br>
+133 · win · 1031<br>
+134 · dove · 1137<br>
+135 · fingerprint · 1114<br>
+136 · invite · 1089<br>
+137 · 100 · 1198<br>
+138 · crime · 1098<br>
+139 · pretend · 1018<br>
+140 · build · 1027<br>
+141 · tidy · 1081<br>
+142 · judge · 1176<br>
+143 · on · 1144<br>
+144 · worry · 1197<br>
+145 · magnify · 1019<br>
+146 · doctor · 1234<br>
+147 · choose · 1204<br>
+148 · directions · 1202<br>
+149 · expensive · 1060<br>
+150 · uncle · 1059<br>
+151 · lady · 1250<br>
+152 · creation · 1073<br>
+153 · technology · 1020<br>
+154 · wake up · 1063<br>
+155 · theater · 1046<br>
+156 · together · 1192<br>
+157 · organs · 1074<br>
+158 · Mexican · 1117<br>
+159 · let go · 1004<br>
+160 · merchant · 1056<br>
+161 · sound · 1130<br>
+162 · port · 1182<br>
+163 · damaged · 1165<br>
+164 · frame · 1080<br>
+165 · high · 1113<br>
+166 · enter · 1030<br>
+167 · pay · 1174<br>
+168 · gas · 1101<br>
+169 · girl · 1066<br>
+170 · knight · 1217<br>
+171 · reunion · 1212<br>
+172 · office · 1001<br>
+173 · rest · 1221<br>
+174 · proud · 1069<br>
+175 · nature · 1093<br>
+176 · talk · 1162<br>
+177 · city · 1094<br>
+178 · groceries · 1214<br>
+179 · heavy · 1035<br>
+180 · couple · 1195<br>
+181 · cookies · 1247<br>
+182 · correct · 1049<br>
+183 · leave · 1178<br>
+184 · transport · 1072<br>
+185 · touch · 1006<br>
+186 · weird · 1166<br>
 </details>
