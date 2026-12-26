@@ -217,7 +217,15 @@ const every = (i: number, n: number, at = 0): boolean => (i + 3000) % n === at;
 const EDGE: Record<number, (i: number, side: number) => Edge> = {
   0: (i, s) => i < 124 || (i > 421 && i < 467) ? (every(i, 12, s < 0 ? 0 : 6) ? ["art:r-house:219", 5.6, 1.75] : every(i, 12, s < 0 ? 6 : 0) ? ["art:oak:330", 5.4, 1.05] : every(i, 18, 3) ? ["lamp", 3.8, 1.1] : every(i, 18, 9) ? ["art:flowers:90", 3.9, 1] : null) : false,
   1: (i, s) => every(i, 12, s < 0 ? 0 : 6) ? ["art:r-swamptree:360", 5.6, 1.05] : every(i, 6, 3) ? ["art:r-reedpond:120", 3.9, 1.1] : every(i, 9) ? ["art:lilypad:90", 3.4, 1] : ["art:reeds:80", 4.2, 1.1],
-  4: (i) => every(i, 15) ? ["lamp", 3.7, 1.1] : ["art:hedge:300", 4.6, 1.05],
+  4: (i, side) => {
+    // The five gardens change as the pilgrim moves into the evening.
+    const tall = every(i, 12, side < 0 ? 0 : 6);
+    if (i < 140) return tall ? ["art:oak:320", 5.65, 1.1] : every(i, 6, 3) ? ["art:flowers:128", 4, 1.1] : ["art:hedge:300", 4.6, 1];
+    if (i < 280) return tall ? ["art:r-willow:340", 5.7, 1.06] : every(i, 9) ? ["lamp", 3.85, 1] : ["art:bush:165", 4.35, 1];
+    if (i < 420) return every(i, 15) ? ["art:statue:118", 4.52, 1.1] : ["art:hedge:300", 4.6, 1.12];
+    if (i < 560) return tall ? ["art:r-goldtree:300", 5.7, 1.2] : ["art:sunflower:105", 4.25, .93];
+    return tall ? ["art:r-nighttree:350", 5.9, 1.03] : every(i, 9) ? ["art:r-torchpost:72", 3.9, 1.3] : ["art:hedge:300", 4.6, 1];
+  },
   11: (i, s) => every(i, 18, s < 0 ? 0 : 9) ? ["art:oak:330", 6.2, 1.1] : every(i, 18, s < 0 ? 9 : 0) ? ["art:r-haystack:200", 5.7, 1] : null,
   17: (i, s) => every(i, 12) ? ["art:r-torchpost:70", 3.75, 1.35] : every(i, 12, s < 0 ? 3 : 9) ? ["art:r-willow:340", 5.9, 1.05] : null,
   19: (i, s) => every(i, 9) ? ["fire", 3.9, 1.5] : every(i, 9, s < 0 ? 3 : 6) ? ["art:deadtree:260", 5.2, 1.1] : ["art:redrock:260", 5.2, 1.1],

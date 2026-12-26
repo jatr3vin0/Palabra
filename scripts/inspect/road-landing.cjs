@@ -45,7 +45,7 @@ const path=require('node:path')
     const h=__path.link.config.host,report=h.report
     window.answers=[];window.samples=[]
     h.report=(...a)=>{if(a[1]!==null)answers.push(a);report(...a)}
-    return {targets,match,word,en:bar.querySelector('[data-en]').textContent}
+    return {targets,match,word,id:h.nextWords(99).find(w=>w.es===word)?.id,en:bar.querySelector('[data-en]').textContent}
    })
    assert.equal(pair.match.filter(Boolean).length,1,JSON.stringify(pair))
    assert(pair.en)
@@ -64,7 +64,8 @@ const path=require('node:path')
    await p.touchscreen.tap(rect.x+rect.width*(index?.75:.25),rect.y+rect.height/2)
    await p.waitForFunction(()=>answers.length)
    const seen=await p.evaluate(()=>({samples,answers}))
-   assert.deepEqual(seen.answers,[[pair.word,true,false]])
+   assert(pair.id)
+   assert.deepEqual(seen.answers,[[pair.id,true,false]])
    const hit=seen.samples.find(([x,y,h])=>Math.abs(x-goal.x)<24&&Math.abs(y-h-goal.y)<65)
    assert(hit,'the hero must physically reach the chosen sign')
    assert(seen.samples.every(([x,y,h])=>x-h*.25>rect.x+rect.width||y<rect.y),'thumb pad over the jump')
@@ -72,6 +73,13 @@ const path=require('node:path')
     // A single real steering gesture must take us through the house
     // and on to the second word without another tap or a replay.
     await p.waitForFunction(()=>__path.run.state().word==='rojo'&&__path.run.state().picking,null,{timeout:8000})
+    assert.equal(await p.evaluate(()=>answers.length),1)
+   }
+   if(k===4){
+    // Map and dove stand on different lanes. One jump to the map should
+    // suffice. Keep the delivery visible long enough to hear the cue.
+    await p.waitForFunction(()=>__path.run.state().line==='Dáselo a la paloma.',null,{timeout:8000})
+    await p.waitForFunction(()=>__path.run.state().word==='el viento'&&__path.run.state().picking,null,{timeout:8000})
     assert.equal(await p.evaluate(()=>answers.length),1)
    }
    if(k===1){
