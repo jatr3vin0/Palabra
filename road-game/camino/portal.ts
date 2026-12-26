@@ -31,6 +31,9 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  const zig=rnd()<.5?-1:1
  const string=()=>[.3,.42,.54,.66].map((p,i)=>({p,lane:[zig,0,-zig,0][i]*(turn%2?-1:1),got:false,missed:false}))
  let orbs=string()
+ // If a review has to wait for spacing, string a few extra coins
+ // across the flight. Their pattern is independent of the answers.
+ const bonus:{lane:number,at:number}[]=[]
  /** The next gate of the same flight rises out of the light: no new tunnel, no waiting. */
  function onward(){gate=gates[++turn];pace();orbs=string();shards.length=0;s.f=s.calls=0;s.prize='';s.right=false;s.speed=Math.max(1,s.speed);go('learn');call()}
  const dust=Array.from({length:64},()=>({a:rnd()*Math.PI*2,r:1.2+rnd()*2.6,z:rnd()*12,v:.7+rnd()*.7}))
@@ -38,7 +41,12 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  const go=(phase:typeof s.phase)=>{s.phase=phase;s.at=s.t}
  let spokenAt=Infinity,reading=0,delayed=false
  const call=()=>{
-  if(!s.calls&&setup.wait&&setup.wait(gate.es)>0){delayed=true;return}
+  const gap=!s.calls&&setup.wait?setup.wait(gate.es):0
+  if(gap>0){
+   if(!delayed)for(let i=0;1+i*.85<gap-.15;i++)bonus.push({lane:[zig,0,-zig,0][i%4],at:s.t+1+i*.85})
+   delayed=true;return
+  }
+  bonus.length=0
   delayed=false;s.calls++
   if(setup.say.length<2){setup.say(gate.es);spokenAt=s.t;return}
   const seq=++reading;spokenAt=Infinity
@@ -84,7 +92,13 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     else go('exit')
     return
    }
-   if(delayed){call();s.at=s.t;return}
+   if(delayed){
+    if(bonus.length&&s.t>=bonus[0].at){
+     const coin=bonus[0];bonus.shift()
+     if(Math.abs(s.x-coin.lane)<.55){main.coins++;setup.sfx('tick')}
+    }
+    call();s.at=s.t;return
+   }
    if(!gate.options.every(o=>o.ready?.()!==false))s.at=s.t
    else if(age>=learn){go('fly');if(!s.calls)call()}}
   else if(s.phase==='fly'){
@@ -146,11 +160,25 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    ice.addColorStop(.34,'#ffd78677');ice.addColorStop(.39,'#3982aba8');ice.addColorStop(1,'#141038eb')
    c.fillStyle=ice;c.fillRect(L,T,FW,FH)
    for(const dir of [-1,1]){
+    // Receding rows of shop fronts meet their reflections at the sill.
+    for(let j=0;j<3;j++){
+     const depth=((s.travel*.12+j*3)%9)/9
+     const size=(192+depth*depth*610)*(1-.48*clear)
+     const u=W/2+dir*(143+depth*depth*495+clear*370)
+     const v=horizon+depth*depth*95
+     if(u+size/2<L||u-size/2>L+FW)continue
+     const fade=Math.min(1,depth*7,(1-depth)*7)
+     const place=j===1?'house':'shop'
+     c.save();c.translate(u,v);c.scale(-dir,1);c.globalAlpha=fade
+     painter.prop(c,place,size,size,s.t)
+     c.scale(1,-1);c.globalAlpha=fade*.28
+     painter.prop(c,place,size,size,s.t);c.restore()
+    }
     const a=(s.travel*.29)%9
-    c.save();c.translate(W/2+dir*(213+36*a),horizon+53+a*a*2.6)
+    c.save();c.translate(W/2+dir*(186+33*a),horizon+53+a*a*2.6)
     c.scale(-dir,1);c.globalAlpha=Math.min(1,a,9-a)
     const art=setup.finale||main.n>=19?'mill':main.n>=14?'lamp':'mirror'
-    const size=(190+22*a)*(1-clear*.82)
+    const size=(224+28*a)*(1-clear*.82)
     painter.prop(c,art,size*.7,size,s.t)
     c.restore()
    }
@@ -250,12 +278,13 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   for(const p of dust){const z=p.z+.3,x=Math.cos(p.a)*p.r,y=Math.sin(p.a)*p.r*.8-.2;if(y>portalFloor)continue;c.globalAlpha=Math.min(.75,(12-p.z)/8);c.strokeStyle='#ffffff';c.lineWidth=Math.min(4,3/z);c.beginPath();c.moveTo(...portalAt(x,y,z));c.lineTo(...portalAt(x,y,z+.18+.24*s.speed));c.stroke()}
   c.globalAlpha=1;c.globalCompositeOperation='source-over'
   // orbs on the way: small coins that keep the hands busy
-  if(s.phase==='fly')for(const o of orbs){
-   if(o.got||o.missed)continue
-   const z=portalHero+(o.p*flight-s.f)*3.1;if(z>9)continue
-   const [x,y]=portalAt(o.lane*portalLane,portalFloor-.5,z),r=portalFocus/z*.14
+  function orb(lane:number,until:number){
+   const z=portalHero+until*3.1;if(z>9)return
+   const [x,y]=portalAt(lane*portalLane,portalFloor-.5,z),r=portalFocus/z*.14
    const g=c.createRadialGradient(x,y,0,x,y,r*2.6);g.addColorStop(0,'#ffffff');g.addColorStop(.3,'#ffe27a');g.addColorStop(1,'#ffb03000');c.fillStyle=g;c.fillRect(x-r*3,y-r*3,r*6,r*6)
   }
+  if(s.phase==='fly')for(const o of orbs)if(!o.got&&!o.missed)orb(o.lane,o.p*flight-s.f)
+  if(delayed)for(const o of bonus)orb(o.lane,o.at-s.t)
   // the three gates
   if(s.phase==='fly'||s.phase==='hit'&&age<.5){
    const z=s.phase==='fly'?gateZ():portalHero*Math.max(.35,1-age*1.3),born=s.phase==='fly'?portalEase(s.f/.45):1,u=portalFocus/z
