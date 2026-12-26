@@ -108,9 +108,11 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const echoHill=()=>light&&s.hill&&!s.n&&!extra
+ const cross=()=>light&&s.hill&&s.n===tasks.length-1&&!extra
  const zero=()=>light&&s.wall&&!s.n&&!extra
  const tune=()=>light&&s.work&&!s.n&&!extra
  const lily=()=>light&&s.bath&&!s.n&&!extra
@@ -521,6 +523,15 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   // (milk smashing the boxes, for instance) needs no second command.
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
+   if(echoHill()){
+    now.es=s.phase?'Salta a la bandera.':'Salta dos veces con la niña.'
+    const atJump=s.ground&&(s.phase?s.x>=13.3:s.y<1||Math.abs(s.x-8)<1)
+    now.press=atJump?['up']:['right']
+   }
+   if(cross()){
+    now.es=s.burden?'Espera dos segundos sin moverte.':'Camina a la luz.'
+    now.press=s.burden&&Math.abs(s.x-106)<1.25?[]:['right']
+   }
    if(zero()){
     now.es=move==='jump'?'Salta al cero.':''
     now.press=move==='jump'&&game.goal().z-s.z<2.65&&!s.y?['up']:[]
@@ -691,7 +702,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -705,6 +716,13 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    // who wants to go back can still steer with either thumb.
    // Glide to a safe takeoff point. A tap anywhere along the
    // approach can carry the pilgrim onto the waiting raft.
+   if(echoHill()&&!move){
+    const landing=s.phase?19:8
+    const waiting=s.ground&&!s.buffer&&(s.phase?s.y<3:s.y<1)
+    const aim=waiting?landing-4.35:landing
+    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
+   }
+   if(cross()&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
    if(tune()&&!move){
     const x=game.goal()[0]-(!s.y&&!s.buffer?4.5:0)
     move=clamp((x-s.x)*3-s.vx*.07,-1,1)

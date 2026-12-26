@@ -138,9 +138,9 @@ function portal(main    ,gates             ,setup            ,finish         ){
  const two=()=>gate.options.length===2
  const laneOf=(index       )=>two()?(index?1:-1):index-1
  const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8,bath=setup.swift&&setup.id===9
- const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11
+ const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12
  let sparks=0,heading=1
- const [glow,warm,deep]=rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -185,6 +185,10 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(hill&&setup.finale&&turn>=gates.length-5){
+    sparks++
+    setup.lose(turn===gates.length-1?'bell':'grow')
+   }
    if(rampart&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose('bell')
@@ -276,7 +280,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -302,7 +306,37 @@ function portal(main    ,gates             ,setup            ,finish         ){
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(rampart&&painter){
+  if(hill&&painter){
+   const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.16):0
+   const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
+   const x=W/2,y=portalEye+74,clear=score/5
+   c.save();c.translate(L,T);painter.back(c,FW,FH,12,setup.finale?4:1,Math.sin(s.t*.22)*133,.7*clear)
+   c.fillStyle='rgba(46,32,85,'+(.57-.46*clear)+')';c.fillRect(0,0,FW,FH);c.restore()
+   const sun=c.createRadialGradient(x,y-80,2,x,y-80,147+clear*422)
+   sun.addColorStop(0,'#fffbe9');sun.addColorStop(.47,'#ffed989a');sun.addColorStop(1,'#ffe39900')
+   c.fillStyle=sun;c.fillRect(L,T,FW,FH)
+   c.save();c.translate(x,y);painter.prop(c,'cross',135+122*clear,218+180*clear,s.t);c.restore()
+   for(let j=0;j<7;j++){
+    const f=(s.travel*.03+j/7)%1,u=f*f
+    c.save();c.translate(x+(j%2?1:-1)*(135+u*570),y+u*622)
+    c.globalAlpha=Math.min(f*8,1,(1-f)*5)*.8
+    painter.prop(c,'dove',80+u*92,99,s.t)
+    c.restore()
+   }
+   if(setup.finale&&score>0){
+    for(let j=0;j<3;j++){
+     const rise=portalEase(Math.max(0,Math.min(score-j,1))),side=[-1,1,0][j]
+     if(!rise)continue
+     c.save();c.globalAlpha=rise;c.translate(x+side*(204+38*exit),y+125-rise*104+side*53+14*Math.sin(2*s.t+j))
+     if(side>0)c.scale(-1,1)
+     painter.prop(c,'cast:resplandeciente',166+75*exit,184+90*exit,s.t)
+     const gift=portalEase(Math.max(0,Math.min(score-3,1)))
+     c.translate(0,58+14*exit)
+     c.globalAlpha=gift
+     painter.prop(c,['robe','paper','star'][j],88+29*exit,88+29*exit,s.t);c.restore()
+    }
+   }
+  }else if(rampart&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.17):0
    const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
    const x=W/2,y=portalEye+98
@@ -707,7 +741,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -5283,7 +5317,35 @@ function sideView(c                         ,g                            ,W    
    }else if(s.room!==4)at(x,Y(0),size*.018,()=>draw('wheat'))
   }
   still=false;
-  if(s.room===4){
+  if(painted&&s.paired&&painter){
+   if(s.room===1||s.room===3){
+    for(let i=Math.floor(cx/6);i<(cx+v+2)/6;i++){
+     c.save();c.translate(X(i*6),Y(0))
+     painter.prop(c,s.room===1?'grape':'flower',size*1.5,size*1.7,t);c.restore()
+    }
+   }
+   if(s.room===4){
+    const age=s.released?t-s.released:-1
+    dimRoom('cross',s.x>=92&&s.burden,'#281740',.28)
+    if(X(106)>-4*size&&X(106)<W+4*size){
+     c.save();c.translate(X(106),Y(0))
+     const glow=c.createRadialGradient(0,-size*3,0,0,-size*3,size*5)
+     glow.addColorStop(0,'#fff9c0');glow.addColorStop(1,'#ffda6900')
+     c.fillStyle=glow;c.fillRect(-5*size,-8*size,10*size,10*size)
+     painter.prop(c,'cross',size*4.7,size*5.5,t);c.restore()
+    }
+    if(X(111)>-size*2&&X(111)<W+size*2){
+     c.save();c.translate(X(111),Y(0))
+     painter.prop(c,'art:r-tombdoor',size*3,size*2.8,t);c.restore()
+    }
+    if(age>=0&&age<1.55){
+     const f=Math.min(age/1.37,1),height=Math.max(0,1.2-4*age*age)+.24*Math.abs(Math.sin(f*11))
+     const d=size*1.32*clamp((1.55-age)*3.5,0,1)
+     c.save();c.translate(X(105.6+f*5.4),Y(.58+height));c.rotate(f*9);c.translate(0,d*.5)
+     painter.prop(c,'bag',d,d,t);c.restore()
+    }
+   }
+  }else if(s.room===4){
    at(X(106),Y(0),size*.032,()=>draw('cross'));
    const age=s.released?t-s.released:22;
    if(age<4)at(X(106+age*3),Y(Math.max(0,1.6-age*age)),size*.011,()=>{c.rotate(age*6);draw('bag')});
@@ -5671,6 +5733,7 @@ function sideView(c                         ,g                            ,W    
   if(p.art==="jet"){if(!painter?.jet(c,X(p.x),Y(0),Y(2+2*g.tray(p.x)),size*.8,g.s.clock))line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
   if(p.art==="awning"){at(X(p.x),Y(.5),size*.02,()=>{c.rotate(.24*g.tray(p.x));for(let k=-3;k<3;k++)box(20*k,0,20,15,k%2?(s.roofs&&g.tray(p.x)>0?"#39d880":clay):cream,4)});continue}
   if(s.mounts&&p.art==="ice"){if(p.y%6===0)text("Frena · Acción",X(p.x),seen(Y(p.y+1.9)),15,cream);continue}
+  if(s.hill&&s.paired&&painted&&['cross','hidden'].includes(p.art))continue
   if(p.art==="snowRoll"){const x=X(p.x+8*g.tray(p.x));oval(x,Y(p.y+.68),size*.71,size*.71,"#e2edff");oval(x-5,Y(p.y+.9),size*.31,size*.31,"white");continue}
   if(p.art==="lanternWay"){paint(p.x,p.y,s.wallTime?"portal":"arch");continue}
   if(p.art==="hammock"||p.art==="highVine"){const drop=s.sag&&Math.abs(s.x-p.x)<1?.48:.1;line(p.art==="hammock"?yellow:"#b8eb76",6,X(p.x-1.6),Y(p.y+.62),X(p.x),Y(p.y-drop),X(p.x+1.6),Y(p.y+.62));continue}
@@ -5835,6 +5898,14 @@ function sideView(c                         ,g                            ,W    
  if(s.engaged)(s       ).marker={x:X(gx),y:Y(ty)}
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
+  if(s.hill&&s.paired&&painter){
+   if(m==='release')continue
+   if(m==='echo'){
+    c.save();c.translate(X(x+1.37),Y(y+Math.max(0,Math.sin(t*6))*1.17))
+    painter.prop(c,k,size*1.7,size*2,t)
+    c.restore();continue
+   }
+  }
   if(s.garden&&s.loop&&m==='loop'||riding&&m==='railRun')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;
   oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
@@ -17822,9 +17893,11 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const echoHill=()=>light&&s.hill&&!s.n&&!extra
+ const cross=()=>light&&s.hill&&s.n===tasks.length-1&&!extra
  const zero=()=>light&&s.wall&&!s.n&&!extra
  const tune=()=>light&&s.work&&!s.n&&!extra
  const lily=()=>light&&s.bath&&!s.n&&!extra
@@ -18235,6 +18308,15 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // (milk smashing the boxes, for instance) needs no second command.
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
+   if(echoHill()){
+    now.es=s.phase?'Salta a la bandera.':'Salta dos veces con la niña.'
+    const atJump=s.ground&&(s.phase?s.x>=13.3:s.y<1||Math.abs(s.x-8)<1)
+    now.press=atJump?['up']:['right']
+   }
+   if(cross()){
+    now.es=s.burden?'Espera dos segundos sin moverte.':'Camina a la luz.'
+    now.press=s.burden&&Math.abs(s.x-106)<1.25?[]:['right']
+   }
    if(zero()){
     now.es=move==='jump'?'Salta al cero.':''
     now.press=move==='jump'&&game.goal().z-s.z<2.65&&!s.y?['up']:[]
@@ -18405,7 +18487,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -18419,6 +18501,13 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // who wants to go back can still steer with either thumb.
    // Glide to a safe takeoff point. A tap anywhere along the
    // approach can carry the pilgrim onto the waiting raft.
+   if(echoHill()&&!move){
+    const landing=s.phase?19:8
+    const waiting=s.ground&&!s.buffer&&(s.phase?s.y<3:s.y<1)
+    const aim=waiting?landing-4.35:landing
+    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
+   }
+   if(cross()&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
    if(tune()&&!move){
     const x=game.goal()[0]-(!s.y&&!s.buffer?4.5:0)
     move=clamp((x-s.x)*3-s.vx*.07,-1,1)
