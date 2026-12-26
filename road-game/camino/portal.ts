@@ -241,8 +241,8 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     const foods=['bread','cheese','soup','apple','orange']
     for(let j=0;j<12;j++){
      const u=(s.travel*.032+j/12)%1,q=u*u
-     const dx=(j%2?1:-1)*(218+q*882),dy=-74+q*440+Math.sin(s.t*4+j)*37
-     const k=.55+q*1.35,a=Math.min(1,u*8,(1-u)*6)*(1-exit)
+     const dx=(j%2?1:-1)*(277+q*882),dy=-74+q*440+Math.sin(s.t*4+j)*37
+     const k=.55+q*1.35,a=Math.min(.78,u*8,(1-u)*6)*(1-exit)
      prop('plate',dx,dy+46*k,192*k,121*k,a,.24*Math.sin(s.t*4+j))
      prop(foods[j%5],dx,dy,91*k,89*k,a,.28*Math.sin(j+3*s.t))
     }
@@ -1018,7 +1018,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
   if(setup.swift&&setup.id===22&&painter){
-   c.save();c.translate(hx,hy+80+bob);c.rotate(s.lean*.25)
+   c.save();c.translate(hx,hy+90+bob);c.rotate(s.lean*.25)
    painter.prop(c,'plate',263,136,s.t);c.restore()
   }
   if(mist&&painter){

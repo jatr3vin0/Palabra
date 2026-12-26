@@ -964,9 +964,9 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   c.save();c.translate(X(s.x),Y(s.y)+size*.85)
   c.rotate(.045*Math.sin(t*9));painter.prop(c,'car',size*2.64,size*1.6,t);c.restore()
  }else if(s.boat&&s.inn&&painter){
-  c.save();c.translate(X(s.x),Y(s.y)+size*.41)
+  c.save();c.translate(X(s.x),Y(s.y)+size*1.09)
   c.rotate(-.16*Math.cos((s.x-10)*Math.PI/21))
-  painter.prop(c,'plate',size*3.1,size*1.35,t);c.restore()
+  painter.prop(c,'plate',size*2.25,size*2.25,t);c.restore()
  }else if(s.boat&&s.bath&&s.paired&&painter){
   painter.jet(c,X(s.x),Y(0),Y(s.y-.42),size*.85,t)
   c.save();c.translate(X(s.x),Y(s.y-.79))

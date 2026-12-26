@@ -362,8 +362,8 @@ function portal(main    ,gates             ,setup            ,finish         ){
     const foods=['bread','cheese','soup','apple','orange']
     for(let j=0;j<12;j++){
      const u=(s.travel*.032+j/12)%1,q=u*u
-     const dx=(j%2?1:-1)*(218+q*882),dy=-74+q*440+Math.sin(s.t*4+j)*37
-     const k=.55+q*1.35,a=Math.min(1,u*8,(1-u)*6)*(1-exit)
+     const dx=(j%2?1:-1)*(277+q*882),dy=-74+q*440+Math.sin(s.t*4+j)*37
+     const k=.55+q*1.35,a=Math.min(.78,u*8,(1-u)*6)*(1-exit)
      prop('plate',dx,dy+46*k,192*k,121*k,a,.24*Math.sin(s.t*4+j))
      prop(foods[j%5],dx,dy,91*k,89*k,a,.28*Math.sin(j+3*s.t))
     }
@@ -1139,7 +1139,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
   if(setup.swift&&setup.id===22&&painter){
-   c.save();c.translate(hx,hy+80+bob);c.rotate(s.lean*.25)
+   c.save();c.translate(hx,hy+90+bob);c.rotate(s.lean*.25)
    painter.prop(c,'plate',263,136,s.t);c.restore()
   }
   if(mist&&painter){
@@ -4020,7 +4020,7 @@ const inn=scenePath(22,'La Posada de Gayo','La Cueva a la Salida del Valle','De 
 La mesa larga|154
 27:46:3 49:85:3 91:119:3 122:150:4
 18:3:platter 37:3:platter 76:3:platter 101:3:platter 136:0:chest
-suyo|Comparte el pan.|Recoge el pan.|7:0:bread:take 15:0:soup:wrong 10:0:plate:ferry:31 35:3:child:serve
+suyo|suyo|Comparte el pan.|7:0:bread:take 15:0:soup:wrong 10:0:plate:ferry:31 35:3:child:serve
 egoísta|El ratón egoísta quiere todo el queso. Huye y salta la caja con la última ración.|Salta al mantel y escapa por la derecha.|42:0:mouse:chase 56:3:crate:land 68:3:cheese:take
 fútbol|Para jugar al fútbol recoge el balón y lánzalo a través de la red.|La naranja no es un balón.|77:0:ball:take 84:0:orange:wrong 97:0:net:throw
 jugador|El jugador tiene que saltar sobre el charco. Rebota hasta la portería.|Cae en el centro del resorte.|106:3:spring:bounce 124:4:net:land
@@ -6373,9 +6373,9 @@ function sideView(c                         ,g                            ,W    
   c.save();c.translate(X(s.x),Y(s.y)+size*.85)
   c.rotate(.045*Math.sin(t*9));painter.prop(c,'car',size*2.64,size*1.6,t);c.restore()
  }else if(s.boat&&s.inn&&painter){
-  c.save();c.translate(X(s.x),Y(s.y)+size*.41)
+  c.save();c.translate(X(s.x),Y(s.y)+size*1.09)
   c.rotate(-.16*Math.cos((s.x-10)*Math.PI/21))
-  painter.prop(c,'plate',size*3.1,size*1.35,t);c.restore()
+  painter.prop(c,'plate',size*2.25,size*2.25,t);c.restore()
  }else if(s.boat&&s.bath&&s.paired&&painter){
   painter.jet(c,X(s.x),Y(0),Y(s.y-.42),size*.85,t)
   c.save();c.translate(X(s.x),Y(s.y-.79))
