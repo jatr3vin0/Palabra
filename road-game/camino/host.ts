@@ -480,12 +480,15 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   }
   const halo=(s as {halo?:number}).halo??0
   if(halo>0&&!show!.busy()&&hero.k){const px=w/canvas.width,size=74*hero.k*px,beat=1+.05*Math.sin(halo*14);context.globalAlpha=Math.min(.75,halo*1.4);context.strokeStyle='#9ff6ff';context.lineWidth=3;context.beginPath();context.ellipse(hero.x*px,hero.y*px-size*.8,size*.8*beat,size*beat,0,0,Math.PI*2);context.stroke();context.globalAlpha=1}
-  if(flash<.6){flash+=1/60;portalArrival(context,flash,course.id,w,h)}
+  if(flash<.6)portalArrival(context,flash,course.id,w,h)
   if(fork&&!show!.busy())paintSigns(context,w,h)
   context.restore()
  }
  function tick(ms:number){
   if(!running)return;
+  // A portal fades in real time, even on a slow phone or while a
+  // question holds the physics clock. Never cover the first jump.
+  if(view&&flash<.6)flash+=Math.max(0,ms-previous)/1000
   if(show?.busy()){const dt=clamp((ms-previous)/1000,0,.05);previous=ms;acc=0;show.step(dt);paint();if(!show.busy()){before=place();shelter(1)}frame=requestAnimationFrame(tick);return}
   if(!gateway&&!extra&&stops.has(s.n)&&!s.done)openGateway()
   if(gateway){
