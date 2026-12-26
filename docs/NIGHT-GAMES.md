@@ -55,7 +55,7 @@
 | nieve | ✓ | | | | nieve: own sounds, clean field |
 | tuberias | ✓ | | | | tuberias: own sounds, clean field |
 | excava | ✓ | | | | excava: own sounds, clean field |
-| hamburguesa | | | | | |
+| hamburguesa | ✓ | | | | hamburguesa: own sounds, clean field |
 | crucigrama | | | | | |
 
 ## For Claude
@@ -73,6 +73,8 @@
 - The project type check reports errors outside src, including qa-tmp/dialogue-miss-audit.ts:6 (top-level await in a script). Run node_modules/.bin/tsc --noEmit -p . and check the project includes and script module settings separately.
 
 ## Pictures wanted
+
+- **hamburguesa** A steaming cup of black coffee on a saucer for El café. The nearest existing pot (e-teapot) is ambiguous.
 
 ## Round one
 
@@ -131,3 +133,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **nieve** Blind L1 won once with 8 lucky hits. Limited repeated correct post to two, keeping engine words unchanged. Blind strategy stays leftmost after placement changes. Three full passes. Larger plates and protected tap traversal. Snow steps, ice, roll and thaw replace stacked notes. WebKit L5 bonita scored, cold sound log empty. 28 contract cases, six clean inspections.
 - **tuberias** Larger turtle plates. Stopped bonus steering at the finger, corrected jet facing, stationary legs and shell fade. Scaled simulation with speed. Hydraulic, metal, water, alarm and coin cues. WebKit landscape L10 la vela scored and advanced to olla. 28 contract cases, six clean inspections.
 - **excava** Matched stride to digging, walking and carrying. Pump respects tapped direction. Reused pathfinding buffers, extended quake warnings, enlarged bins. Added rock, tunnel, pump and rescue cues. WebKit L10 silla triggered marked faults and warning rocks. 28 contract cases, six clean inspections.
+- **hamburguesa** Separated chopping, climbing, pepper and plates from answer sounds. Spaced optional speech away from tickets. Painted snack bonuses, larger pictures and stationary-only chute focus. WebKit L6 siete scored and the stack cascaded. Ten sheet FAST cleared. Regenerated art preload, which also indexes quoted sound names matching art. 28 contract cases, six clean inspections.
