@@ -22,3 +22,7 @@ A quick tap stalled at the first star for over 6.5 seconds before the fix. Each 
 ## Journey
 
 Kept the winding landscape over a list or carousel. The top row tracks 40 roads. Selecting a distant place still offers the current game or road. The castle appears at Palacio after Leones. Existing upgrades between the Cross and the palace are still available in the armor view. Turning the phone recenters the selected stop.
+
+## Armory
+
+Alternating two outfits showed an open hand through the sword. One tap now holds the full preview, a second restores the equipped piece. The highlight follows the painted grip. The metal no longer flashes white across the face. WebKit rotated in place for all nine outfits on each pilgrim. All 36 views and 18 empty-purse saves passed. See app/outfits.webp.

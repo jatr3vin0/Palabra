@@ -4,6 +4,7 @@ import { check, finePerks, MATERIALS, MAX_TIER, PIECE_BY_ID, setBonus, tierOf, u
 import { ArmoryStage, GLOW, type Show } from "./armoryStage";
 import { pilgrimLook } from "./draw";
 import { warmHero } from "./hero";
+import { speakSpanish, stopSpeaking } from "~/lib/voice";
 import { standing } from "./stand";
 import { heroStageOf, stageLine } from "./herostage";
 import { Art, PieceIcon } from "./PicView";
@@ -13,7 +14,7 @@ import { armorWord } from "./lesson";
 
 /**
  * THE ARMORY (owner, 26 Dec: his figure covers the whole page, the armor is put on him, nearly no words).
- * Six pieces stand around him as pictures; a touched piece is tried on: it comes and goes on his body, and the gem it strengthens shows "3 ➜ 4".
+ * Six pieces stand around him as pictures; a touched piece stays on until another tap, and the gem it strengthens shows "3 ➜ 4".
  * It is MADE in the armory of the palace (`smith`); from anywhere else the hammer leads there. `gift` = a chest gave it: the same show, without the anvil.
  */
 export type Gem = { piece: Gear; art: string; val: (p: Perks) => string };
@@ -36,6 +37,7 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
   const [pick, setPick] = useState<Gear | null>(null), [busy, setBusy] = useState(false), [fresh, setFresh] = useState<Gear | null>(null), [, re] = useReducer((n: number) => n + 1, 0);
   const box = useRef<HTMLDivElement>(null), mid = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), st = useRef<ArmoryStage | null>(null);
   const s = S(), can = upgradable(), stage = (st.current ??= new ArmoryStage(myLook()));
+  const lineTimer = useRef(0);
   const play = (show: Show) => { setBusy(true); setPick(null); stage.start(show, () => { stage.look = myLook(); setBusy(false); setFresh(show.piece); re(); }); };
   useEffect(() => {
     warmHero(myLook()); standing(myLook());
@@ -49,31 +51,32 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
       slow = slow * 0.95 + (dt > 0.03 ? 0.05 : 0); if (slow > 0.6 && k > 1) { k = 1; slow = 0; } // a weak phone gets a softer picture, never a slow one
       const W = b.offsetWidth, H = b.offsetHeight, w = Math.round(W * k), h = Math.round(H * k);
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-      const top = m.offsetTop, room = m.offsetHeight, full = !!stage.show, feet = full && !wide ? H * 0.8 : top + room - (wide ? 46 : 58);
-      stage.place(W, H, full && wide ? W / 2 : m.offsetLeft + m.offsetWidth / 2 - (full ? 0 : 10), feet, Math.min((feet - (wide ? 24 : top + 6)) * (full && wide ? 0.88 : 1), wide ? 9999 : W * 0.95));
+      const wide = W > H, top = m.offsetTop, room = m.offsetHeight, full = !!stage.show, feet = full && !wide ? H * 0.8 : top + room - (wide ? 46 : 58);
+      stage.place(W, H, full && wide ? W / 2 : m.offsetLeft + m.offsetWidth / 2 - (full ? 0 : 10), feet, Math.min((feet - (wide ? 40 : top + 16)) * (full ? 0.88 : 1), full ? W * 1.2 : (m.clientWidth - (wide ? 315 : 302)) * 1.58));
       stage.update(dt);
       const g = c.getContext("2d")!; g.setTransform(k, 0, 0, k, 0, 0); stage.draw(g);
     };
     raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(lineTimer.current); };
   }, []);
   useLayoutEffect(() => { stage.pick = busy ? null : pick; stage.since = stage.t; }, [pick, busy]);
-  const touch = (g: Gear, quiet = false) => { const w = quiet ? undefined : armorWord(g); if (w) markSeen(w.id); /* picture, name and its English stand there */ setFresh(null); setPick(g); const t = tierOf(g), d = PIECE_BY_ID[g]; if (!quiet) say(t ? pieceLine(d.es, MATERIALS[t - 1].es) : d.es); };
+  const touch = (g: Gear, quiet = false) => { const w = quiet ? undefined : armorWord(g); if (w) markSeen(w.id); /* picture, name and its English stand there */ setFresh(null); setPick(g); const t = tierOf(g), d = PIECE_BY_ID[g]; if (!quiet) speakSpanish(t ? pieceLine(d.es, MATERIALS[t - 1].es) : d.es); };
   const forge = (g: Gear) => {
+    if (busy || stage.show) return;
     const c = check(g);
     if (!c.ok) return say(WHY[c.reason!]);
     if (!smith) return onPalace();
     const t = upgrade(g); if (!t) return;
-    play({ piece: g, tier: t }); window.setTimeout(() => say(upgradeLine(PIECE_BY_ID[g].es, MATERIALS[t - 1].es)), 2100);
+    play({ piece: g, tier: t }); lineTimer.current = window.setTimeout(() => say(upgradeLine(PIECE_BY_ID[g].es, MATERIALS[t - 1].es)), 2100);
   };
   const now = finePerks(), then = pick && tierOf(pick) < MAX_TIER ? finePerks(pick) : null, n = heroStageOf(s.stage, (s.gear ?? {}) as Record<string, number>), set = setBonus();
   const slot = (g: Gear) => {
     const t = tierOf(g), c = check(g), on = pick === g, col = t ? GLOW[t - 1] : "#64748b";
     return (
-      <button key={g} aria-label={PIECE_BY_ID[g].es} data-slot={g} onClick={() => touch(g)}
+      <button key={g} aria-label={PIECE_BY_ID[g].es} data-slot={g} aria-pressed={on} onClick={() => on ? setPick(null) : touch(g)}
         className={`pointer-events-auto relative grid min-h-[88px] w-full flex-1 place-items-center rounded-[26px] border-4 bg-slate-950/55 transition active:scale-95 ${on ? "scale-105" : ""}`}
         style={{ borderColor: on ? "#aee6ff" : col, boxShadow: on ? "0 0 26px #7dd3fc" : t >= 5 ? `0 0 18px ${col}88` : "0 4px 0 rgba(0,0,0,.35)", maxHeight: 172 }}>
-        <PieceIcon piece={g} tier={t || 1} size={wide ? 104 : 108} dim={!t} />
+        <PieceIcon piece={g} tier={t || 1} size={wide ? 104 : 108} dim={!t && !on} />
         <span className="absolute inset-x-2 bottom-1.5 flex gap-[3px]">{Array.from({ length: MAX_TIER }).map((_, k) => <span key={k} className="h-[7px] flex-1 rounded-full" style={{ background: k < t ? GLOW[k] : "rgba(255,255,255,.2)" }} />)}</span>
         {c.ok && <span className="absolute -right-3 -top-3 animate-bounce"><Art n="mkhammer" px={58} e="🔨" /></span>}
         {c.reason === "max" && <span className="absolute -right-2 -top-4 text-[38px]">👑</span>}
@@ -82,7 +85,8 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
   };
   const c = pick ? check(pick) : null, d = pick ? PIECE_BY_ID[pick] : null, tier = pick ? tierOf(pick) : 0;
   const bar = (x: number) => <div className="h-[18px] min-w-0 flex-1 overflow-hidden rounded-full bg-white/20"><div className="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-300" style={{ width: `${Math.min(100, Math.round(x * 100))}%` }} /></div>;
-  const shut = <button aria-label="Volver" data-close className="pointer-events-auto grid h-[88px] w-[88px] shrink-0 place-items-center rounded-full bg-white text-[34px] font-black text-slate-700 shadow-[0_4px_0_rgba(0,0,0,.35)] active:translate-y-[2px]" onClick={onClose}>✕</button>;
+  const close = () => { stopSpeaking(); onClose(); };
+  const shut = <button aria-label="Volver" data-close className="pointer-events-auto grid h-[88px] w-[88px] shrink-0 place-items-center rounded-full bg-white text-[34px] font-black text-slate-700 shadow-[0_4px_0_rgba(0,0,0,.35)] active:translate-y-[2px]" onClick={close}>✕</button>;
   const head = (
     <div className="flex shrink-0 items-center gap-3">
       <span className="flex items-center gap-1 whitespace-nowrap rounded-full bg-slate-950/70 px-4 py-2 text-[28px] font-extrabold text-amber-200">🪙 {s.coins}</span>
@@ -144,7 +148,7 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
           </div>
         </div>
       </div>
-      {gift && !busy && fresh && <button aria-label="Seguir" className="pointer-events-auto absolute bottom-6 right-6 z-10 grid h-[112px] w-[150px] animate-pulse place-items-center rounded-[34px] bg-amber-400 text-[56px] text-amber-950 shadow-[0_6px_0_#b7791f]" onClick={onClose}>▶</button>}
+      {gift && !busy && fresh && <button aria-label="Seguir" className="pointer-events-auto absolute bottom-6 right-6 z-10 grid h-[112px] w-[150px] animate-pulse place-items-center rounded-[34px] bg-amber-400 text-[56px] text-amber-950 shadow-[0_6px_0_#b7791f]" onClick={close}>▶</button>}
     </div>
   );
 }

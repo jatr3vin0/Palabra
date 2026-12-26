@@ -515,7 +515,7 @@ export function QuestApp(): ReactNode {
         onMet={(ws) => { for (const w of ws) if (stageOf(w.id) === 0) { markSeen(w.id); if (/^ord-/.test(w.id) || (/[ ]/.test(w.es) && /^ph-/.test(w.id))) continue; onAnswer(w.id, true, { game: meet.lesson.id, meet: true }); } commit(); }}
         onDone={() => { setMeet(null); meet.go(); }} />}
       {asking && screen === "play" && <Help id={asking} onDone={() => { delete document.body.dataset.palHelp; setAsking(null); }} />}
-      <Told quiet={screen === "play" || !!onPath || !!meet} />
+      <Told key={shop || forge ? "gear" : "road"} quiet={screen === "play" || !!onPath || !!meet} />
       {onPath && (
         <PathGame key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}
           onDone={(r) => { setPathRun(null); settle(pathId(pathRun.k), r); }}
