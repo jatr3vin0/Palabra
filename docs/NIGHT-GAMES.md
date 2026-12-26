@@ -37,7 +37,7 @@
 | campanas | ✓ | | | | campanas: own sounds, clean field |
 | gemas | ✓ | | | | gemas: own sounds, clean field |
 | escuadron | ✓ | | | | escuadron: own sounds, clean field |
-| comecocos | | | | | |
+| comecocos | ✓ | | | | comecocos: own sounds, clean field |
 | tunel | | | | | |
 | selva | | | | | |
 | flipper | | | | | |
@@ -113,3 +113,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **campanas** Fixed defeated enemies still firing and hitting in the same frame. Enemies enter below the prompt, four protected seconds, larger pictures. Bell, echo, reflected notes, armor and owl volley cues. WebKit 10 van triggered triple fire. Compass for abrigo cost one heart. 28 contract cases, six clean inspections.
 - **gemas** Correct armed preview, bigger choices, stone impact at bolt arrival. Separate parry, volley and cascade sounds. Tower defeat no longer depends on an unused emergency save. WebKit el bastón 10 and tarde 1 hit the tower and advanced the countdown. 28 contract cases, six clean inspections.
 - **escuadron** Cargo interrupts crossfire and banks laser time. Larger pictures above the fleet, action locks the chosen lane even against held steering. Distinct volleys, dives, hulls, armor and rescue cues. WebKit llueve powered the beam, wrong grupo cost one heart and showed the family. Sector pairs still look alike. 28 contract cases, six clean inspections.
+- **comecocos** Larger choices spaced by both screen and maze distance, off edge rows. Verified reachability from 4,920 combinations of cell, bonus, board and level with other answers blocked. WebKit taps 1/4/10 clean. Alternate bites, tunnel, hunter chain, gem cues. Stars no longer shorten a stronger reward. Art generator also picked up brick and coin for Invasores and Neon. 28 contract cases, six clean inspections.
