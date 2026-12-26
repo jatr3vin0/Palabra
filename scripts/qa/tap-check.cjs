@@ -136,7 +136,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             { id, level },
           );
           await p.waitForTimeout(id==="parejas"?1550:5500);
-          if (id === "columnas" || id === "pildoras" || id === "bloques") {
+          if (id === "columnas" || id === "pildoras" || id === "bloques" || id === "gemas") {
             // Rotate the suspended piece before answering. A rotation must
             // never spend the center picture, even if it happens to match.
             await p.locator('#arcade-controls [data-dir="up"]').tap();
@@ -265,7 +265,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
               // never the private solution or the round's original target after each tap.
               if (id === "simon" && __quest.session().scene.dbg().phase !== "echo") return null;
               // Drive the next two pieces home using the visible down button.
-              if ((id === "columnas" || id === "pildoras" || id === "bloques") && W.index > 0) {
+              if ((id === "columnas" || id === "pildoras" || id === "bloques" || id === "gemas") && W.index > 0) {
                 const b = document.querySelector('#arcade-controls [data-dir="down"]').getBoundingClientRect();
                 return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
               }

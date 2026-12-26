@@ -35,7 +35,7 @@
 | neon | ✓ | ⚠ | | | neon: ten different levels, thread the live wire through moving beacons |
 | bloques | ✓ | ⚠ | | | bloques: ten different levels, weld a bridge and send the convoy across |
 | campanas | ✓ | ⚠ | | | campanas: ten different levels, break the owl crystals with reflected volleys |
-| gemas | ✓ | | | | gemas: own sounds, clean field |
+| gemas | ✓ | ⚠ | | | gemas: ten different levels, breach the tower and free the doves |
 | escuadron | ✓ | | | | escuadron: own sounds, clean field |
 | comecocos | ✓ | | | | comecocos: own sounds, clean field |
 | tunel | ✓ | | | | tunel: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Replayed both L10 finales twice per WebKit page at accelerated speed. The second Gemas victory started gate and flap and the second Campanas started harp. None of those three had a named start on the first victory. Key and gong still missing by name on replay. Verify preloading and the simultaneous source limit in sound.ts:47–51,68–76.
+- Gemas L10, sound.ts:47–51,68–73. WebKit cold win included the guard sound and 18 complete word calls. No named key, gate or flap starts on the release. Please warm the finale takes.
 - Campanas L10, sound.ts:47–51,68–73. Cold WebKit victory recorded all 16 complete word calls and the cheer, but no named gong, harp or swoop buffer starts. Include the entrance and finale takes in shared warmup.
 - Neón L10, word pictures. The prompt toca offered a hand touching a puppy and a drum. Both have a plausible reading. Review that combination in the shared distractor selection. The game uses the supplied choices unchanged.
 - Neón L10, sound.ts:47–51,68–73. In a cold WebKit victory field, glock and power started, no named open, thunder or warp buffer start for the guardian and escape. Please include these in shared sound warmup.
@@ -1028,3 +1030,28 @@ No automatic catch. Tap a picture or focus with spin and commit with the blast b
 200/200 contracts, six reckless losses. Clean source types, six inspections, no-picture, stretch and both ten sheets. Viewed 40 phone shots. WebKit taps and phone 10/10 each with the atlas preflight correction, before the final owl easing. Waited 35 seconds, rotated, answered and waited again on all levels. All kept three hearts. L3 and L5 lost a heart in one correct run while later shields held. Revisit that curve in round three.
 
 One landscape L1 run timed out across a controls rebuild. Reran with the current strategy. Saw real-time WebKit win and loss at 1/5/10 both ways. On the final build, also steered and bombed without selecting for 35 seconds before turning the phone on all ten levels. Two taps scored twice each time without losing a heart.
+
+### Gemas · round two
+
+Rotate under vive cost me a heart and switched to el sudor during the explosion. The added WebKit check failed on the old game. Fixed-center armored play won 16/100. All ten had one mine and one orange guard. The bolt was hidden behind the board and the wall fell before impact. Considered digging veins, competing in a treasure race or breaking a cage with matching shots. Kept the siege and chose the cage so each hit frees more of a visible bird and the last spoken charge breaks its lock.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Brick mine, low center seam|yes|73|3|
+|2|Crab lagoon, alternating outer shots|yes|72|3|
+|3|Wasp jungle, stepped flank and creeping shot|yes|85|3|
+|4|Beetle dunes, collapsing pincer|yes|87|3|
+|5|Ice dragon, two separated lanes and three doves|yes|101|3|
+|6|Bat cave, odd then even patrol|yes|102|3|
+|7|Foundry cannon, alternating triple batteries|yes|114|3|
+|8|Volcanic dragon, reverse sweep|yes|115|3|
+|9|Night crow, forked towers and crossing volleys|yes|124|3|
+|10|Violet dragon, four-lane volleys and seven doves|yes|122|3|
+
+Rotation no longer spends a picture. Added a ceiling kick and delayed the next word through the correction. The rack changes after two correct answers from one port when a third would match. Each trio earns a countershield. Timed matches intercept the guard's patrol. Now the shot passes in front of the board and the masonry breaks on impact. The final word is reserved for the lock. Moved the dragon off the dove after inspecting limpio and checked the release again with trigo.
+
+WebKit rotation failed before the fix and passed three times after. Rotated piece then phone on all ten, ten correct taps with all hearts intact. 0/300 armored fixed-position wins, 180/180 contracts, five reckless losses and a timeout without a win. Also 102/102 default cases across the three other games sharing puzzle.ts. Source types, inspections, stretch and no-picture clean. Stone, glass on ice, shield catch and fuse glock. Measured 558/558 active sources and 18 complete L10 calls without overlap. Cold release issue above.
+
+Extra check using strong placements and one wrong word every five calls won 6/30 before recovery, failing every level after 2. The third and sixth wall breaks now each restore one missing heart. Watched the loss on caliente and the first heart rise from the ice wall. Same strategy won 30/30 after, most with one heart left. Fixed-position retest still 0/300. These use a planner, separate from the round three player test.
+
+WebKit taps and phone 10/10 each with atlas preflight correction. Saw both final sheets and all 40 phone shots. Saw real-time wins and losses on 1/5/10 both ways before adding heart recovery. Extra 90 reckless runs at 1/5/10 after recovery had zero wins.

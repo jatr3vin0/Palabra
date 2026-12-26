@@ -633,7 +633,19 @@ function puzzle(v: Variant): GameDef {
       const crossing = ["meadow","mine","lagoon","peaks","castle","waterworks","snow","volcano","site","r38"][ctx.level - 1];
       const prismLand = ["cave", "mine", "deep", "r35", "volcano", "snow", "r16", "station", "space", "palace"][ctx.level - 1];
       const wardLand = ["lab", "camp", "waterworks", "r07", "jungle", "r34", "r31", "r27", "cyber", "r18"][ctx.level - 1];
-      const painted = () => v.rowShift ? !!artPic(`bg/${crossing}`) : v.linked ? !!artPic(`bg/${wardLand}`) : v.id === "columnas" ? !!artPic(`bg/${prismLand}`) : !!artPic(`bg/${{ bloques: "castle", columnas: "cave", pildoras: "lab", gemas: "mine" }[v.id as "bloques"]}`);
+      const [citadel, guard, masonry, beds] = [
+        ["mine", "horned3", "brick", "011110"],
+        ["lagoon", "crab", "cubeteal", "211112"],
+        ["jungle", "wasp1", "crate", "122100"],
+        ["desert", "e-beetle", "cubegold", "321123"],
+        ["peaks", "dragonblue", "ice", "132231"],
+        ["cave", "bat", "cubeviolet", "232123"],
+        ["site", "cannon", "usedblock", "313132"],
+        ["volcano", "dragonred", "cubered", "432234"],
+        ["night", "r-crow", "cubeblue", "341243"],
+        ["r37", "dragonviolet", "starblock", "424424"],
+      ][ctx.level - 1] ?? ["mine", "horned3", "brick", "011110"];
+      const painted = () => v.rowShift ? !!artPic(`bg/${crossing}`) : v.linked ? !!artPic(`bg/${wardLand}`) : v.id === "columnas" ? !!artPic(`bg/${prismLand}`) : !!artPic(`bg/${citadel}`);
       /** 0..3 = right, down, left, up: where the other half of this pill is. */
       const half = (r: number, c: number): number | undefined => {
         const a = grid[r]?.[c]; if (!lab || !a || a.kind || a.pid == null) return undefined;
@@ -1046,30 +1058,52 @@ function puzzle(v: Variant): GameDef {
         parry = 0,
         salvo = 0;
       const rampart = ["#ffbc57", "#a6ffeb", "#9fafff", "#ffaaeb", "#ff644b"][site];
+      let wallShown = 0, shielded = false, impact = 0, rescue = 0;
+      // The incoming stones follow the guard's patrol, one column per arrow.
+      const patrols = [
+        [2], [0, 5], [1, 2, 3, 4], [0, 5, 1, 4, 2, 3], [0, 2, 4],
+        [1, 3, 5, 4, 2, 0], [0, 3], [5, 4, 3, 2, 1, 0], [0, 5, 1, 4, 3, 2], [0, 1, 5, 2, 4, 3],
+      ][level - 1] ?? [2];
       function lane(i: number) {
-        const offset =
-          site === 0
-            ? 2
-            : site === 1
-              ? (salvo % 2) * 4
-              : site === 2
-                ? salvo * 2
-                : site === 3
-                  ? 5 - (salvo % 6)
-                  : salvo % 2
-                    ? 1
-                    : 0;
-        return (offset + i * (site === 4 ? 2 : 1)) % C;
+        if (level === 10) return (patrols[salvo % patrols.length] + [0, 2, 3, 5][i]) % C;
+        const step = level === 5 ? 3 : level === 7 || level === 9 ? 2 : 1;
+        return (patrols[salvo % patrols.length] + i * step) % C;
+      }
+      const limit = () => special ? 9 : Math.min(8, 2 + Math.floor(7 * ctx.progress / ctx.goal));
+      const victoryTime = 2.7;
+      function flight(g: CanvasRenderingContext2D) {
+        const t = Math.min(1, crossingTime / victoryTime);
+        const open = Math.min(1, Math.max(0, (t - 0.22) * 2));
+        const swing = Math.sin(open * 1.57);
+        art(g, guard, 360 - 900 * t * t, 309 - Math.sin(t * Math.PI) * 103, 166, { rot: -t * 3 });
+        art(g, "cage", 360, 492 + 624 * open * open, 272, { rot: open * 0.5 });
+        art(g, "lock", 360 + 450 * open, 570 + open * 336, 74, { rot: open * 6 });
+        for (let j = 0; j < (level === 10 ? 7 : level === 5 ? 3 : 1); j++) {
+          const side = j % 2 ? -1 : 1, rank = Math.ceil(j / 2);
+          art(g, (ctx.t * 5 + j) % 2 < 1 ? "dove1" : "dove2",
+            360 + side * rank * 94 * swing, 476 - 140 * swing + rank * 78 * swing,
+            j ? 90 : 104 + swing * 111, { flip: side < 0 });
+        }
+        if (t < 0.22) art(g, "key", 360, 791 - 995 * t, 96, { rot: -t * 5 });
       }
       function fortress(g: CanvasRenderingContext2D) {
         g.fillStyle = painted() ? "#130e3230" : "#130e32ba";
-        g.fillRect(-300, 143, 1320, 748);
-        const wallY = 643 - (9 - rivalHeight) * 25;
-        for (let row = 0; row < 9 - rivalHeight; row++)
+        g.fillRect(-1200, 143, 3120, 748);
+        g.fillStyle = "#10152c98";
+        rr(g, 535, 221, 165, 472, 26);
+        g.fill();
+        rr(g, 12, 650, 165, 55, 20);
+        g.fill();
+        const wallY = 643 - (9 - wallShown) * 25;
+        g.save();
+        g.translate(impact * 23 * Math.sin(ctx.t * 64), 0);
+        art(g, "cage", 94, 558, 156, { wide: true });
+        art(g, "dove1", 94, 540, 75);
+        for (let row = 0; row < 9 - wallShown; row++)
           for (let j = 0; j < 4; j++) {
             const x = 26 + j * 34,
               y = 619 - row * 25;
-            if (fill(g, puzzleArt.wall, x - 1, y - 1, 36, 28)) continue;
+            if (fill(g, masonry, x - 1, y - 1, 36, 28)) continue;
             g.fillStyle = row % 2 ? "#574469" : "#433955";
             g.fillRect(x, y, 32, 23);
             g.fillStyle = rampart;
@@ -1077,11 +1111,11 @@ function puzzle(v: Variant): GameDef {
           }
         if (rivalHeight < 9) {
           g.fillStyle = rampart;
-          if (!art(g, puzzleArt.rivals[Math.min(2, Math.floor(rivalHeight / 3))], 93, wallY + 4 + Math.abs(Math.sin(ctx.t * 5)) * -6, 104, { at: 1 })) for (let j = 0; j < 3; j++) g.fillRect(26 + j * 54, wallY - 23, 26, 24);
+          if (!art(g, guard, 93, Math.min(476, wallY) - Math.abs(Math.sin(ctx.t * 5)) * 6, 116, { at: 1, wide: true, rot: pressure + 1 >= rivalPace() ? 0.11 * Math.sin(ctx.t * 9) : 0 })) for (let j = 0; j < 3; j++) g.fillRect(26 + j * 54, wallY - 23, 26, 24);
           if (
             !special &&
             ctx.progress < ctx.goal &&
-            rivalHeight === Math.min(8, 3 + Math.floor((3 * ctx.progress) / ctx.goal) * 3)
+            rivalHeight === limit()
           ) {
             g.strokeStyle = "#61e5ff";
             g.lineWidth = 6;
@@ -1097,8 +1131,21 @@ function puzzle(v: Variant): GameDef {
             txt(g, "▼", x, BY - 21 + 5 * Math.sin(ctx.t * 7), { size: 30, color: turns <= 1 ? "#ff5d54" : rampart });
           }
         } else txt(g, "✓", 96, 548, { size: 85, color: "#9dffee" });
+        g.restore();
+        if (shielded) art(g, "bigshield", 613, 448, 105);
+        if (rescue > 0) art(g, puzzleArt.heart, 95, 250 + 190 * rescue, 66 + 12 * rescue);
+        if (rejected) art(g, "gemred", 610, 420 + (1.36 - rejected) * 88, 68, { rot: rejected * 5 });
+        if (rivalHeight === 8 && !special) art(g, "lock", 94, 607, 66);
+        txt(g, "✦ " + score, 617, 609, { size: score > 9999 ? 23 : 28, color: "#fff" });
+        for (let i = 0; i < 3; i++) {
+          g.fillStyle = i < attackMeter ? rampart : "#705366";
+          g.fillRect(564 + i * 40, 650, 34, 15);
+        }
+      }
+      function shot(g: CanvasRenderingContext2D) {
+        const wallY = 643 - (9 - wallShown) * 25;
         if (bolt > 0) {
-          const t = 1 - bolt / 0.65;
+          const t = 1 - bolt / 0.37;
           g.beginPath();
           g.moveTo(fromX, fromY);
           g.quadraticCurveTo(100, 220, 94, wallY);
@@ -1125,12 +1172,6 @@ function puzzle(v: Variant): GameDef {
           g.arc(360, 450, 218, -2.32, -0.82);
           g.stroke();
         }
-        txt(g, "✦ " + score, 615, 609, { size: 28, color: rampart });
-        for (let i = 0; i < 3; i++) {
-          g.fillStyle = i < attackMeter ? rampart : "#705366";
-          g.fillRect(564 + i * 40, 650, 34, 15);
-        }
-        if (!pid || special) txt(g, "⚔" + (special ? " " + enemy : ""), 617, 502, { size: 42, color: rampart });
       }
       let pressure = 0,
         rivalHeight = 0,
@@ -1233,7 +1274,7 @@ function puzzle(v: Variant): GameDef {
         charged = false;
         called = ctx.t;
         rd = ctx.round(3);
-        if (prism || lab || steel) {
+        {
           railFocus = false;
           // A charge powers two drops. After two in the same socket,
           // route the next charge elsewhere, even if a mistake intervenes.
@@ -1301,7 +1342,7 @@ function puzzle(v: Variant): GameDef {
               return;
             }
             salvo = 0;
-            rivalHeight = pressure = 0;
+            wallShown = rivalHeight = pressure = 0;
             wind = true;
             ctx.fx.confetti(720);
           }
@@ -1309,7 +1350,7 @@ function puzzle(v: Variant): GameDef {
         // Reserve the last spoken charge until the player has built the
         // required cascades. Keep the prism live for any extra drops.
         const buildCrown = !special && ctx.progress === ctx.goal - 1 &&
-          ((prism && lights < resonance) || (steel && deck < spans));
+          ((prism && lights < resonance) || (steel && deck < spans) || (siege && rivalHeight < 8));
         const reserve = level === 10 ? 3 : 2;
         const needTreatment = lab && !special && (core ? infection > 0 : ctx.progress >= ctx.goal - reserve);
         if (!pid || (charged && !buildCrown && !needTreatment && (core || pid % 2 === 0) && ctx.progress < ctx.goal)) {
@@ -1345,13 +1386,15 @@ function puzzle(v: Variant): GameDef {
         if (fork) grid[R - h][col(1)]!.k = tip;
         if (shaft) grid[R - h + 1][col(2)]!.k = tip;
       }
-      if (v.id === "gemas")
-        for (let i = 0; i <= rank; i++)
-          for (let x = 0; x < C; x++)
-            grid[R - i - 1][x] = { kind: "gem", k: (i + Math.floor((x + (level % 3)) / ((level % 2) + 1))) % 4 };
       if (siege) {
         const k = nextP.cells[1].cell.k;
-        for (let x = 1; x <= 3; x++) grid[R - 1 - rank][x] = { k, kind: "gem" };
+        for (let x = 0; x < C; x++) {
+          const height = Number(beds[x]);
+          for (let i = 0; i < height; i++) {
+            const linked = i === height - 1 && (x === 2 || (level <= 4 && x >= 1 && x <= 3));
+            grid[R - 1 - i][x] = { k: linked ? k : (x + i + k + level) % 4, kind: "gem" };
+          }
+        }
       }
       function sweep() {
         pending = false;
@@ -1570,7 +1613,8 @@ function puzzle(v: Variant): GameDef {
             ctx.fx.burst(360, 500, GEM[color], 32);
           }
           // A matching charge on the warned turn intercepts the volley before junk lands.
-          if (rivalHeight < 9 && pressure + 1 >= rivalPace() && v.find(grid, C, R)) {
+          if (rivalHeight < 9 && pressure + 1 >= rivalPace() && (v.find(grid, C, R) || shielded)) {
+            if (!v.find(grid, C, R)) shielded = false;
             parry = 0.8;
             pressure = -1;
             salvo++;
@@ -1578,7 +1622,7 @@ function puzzle(v: Variant): GameDef {
           }
           if (++pressure >= rivalPace() && rivalHeight < 9) {
             pressure = 0;
-            ctx.sfx("ogre", { vol: 0.62, pan: -0.6 });
+            ctx.sfx(level === 5 || level === 8 || level === 10 ? "fire" : "ogre", { vol: 0.62, pan: -0.6 });
             if (special && enemy === 3) {
               jam = 3;
               ctx.fx.popup(360, 420, "✋", "#ffba85");
@@ -1625,7 +1669,7 @@ function puzzle(v: Variant): GameDef {
         // A new listening round freezes the field. Let the 750 ms
         // impact ring dissipate before a low dose can freeze it over
         // the answer rail. This follows the player's pace at all ranks.
-        const refill = lab && !special && (core || pid % 2 === 0 || (ward === 3 && !infection));
+        const refill = !special && ((lab && (core || pid % 2 === 0 || (ward === 3 && !infection))) || (siege && pid % 2 === 0));
         popT = steel ? 0.18 : refill ? Math.max(0.32, ctx.speed * 0.66) : 0.32;
         if (!prism && !lab && (!steel || !hammer)) ctx.sfx("tick");
       };
@@ -1653,6 +1697,7 @@ function puzzle(v: Variant): GameDef {
           return;
         }
         const t = rotCells(piece);
+        if (siege && !t.r && t.cells[1].dr < 0) t.r++;
         for (const k of [0, -1, 1, -2, 2])
           if (fits(grid, t.cells, t.c + k, t.r, C, R)) {
             spin = dropRow(piece) - piece.r <= 1;
@@ -1733,7 +1778,7 @@ function puzzle(v: Variant): GameDef {
           const huge = !!v.rowShift && rows >= 4;
           score += rows * 100 * combo * (spin ? 2 : 1) * (back && huge ? 2 : 1) * Math.min(16, 2 ** (chainDepth - 1));
           if (v.id === "gemas") {
-            bolt = 0.65;
+            bolt = 0.37;
             ctx.sfx("pop", { vol: 0.62, pitch: Math.min(8, chainDepth * 2) });
             for (let r = 0; r < R; r++)
               for (let c = 0; c < C; c++)
@@ -1748,10 +1793,8 @@ function puzzle(v: Variant): GameDef {
               attackMeter = 0;
               ctx.fx.popup(360, 437, "⛈", "#fff");
             }
-            // Reinforcements arrive in thirds. Break the final gate with a blast
-            // after loading the last spoken charge.
-            const cap =
-              special || ctx.progress >= ctx.goal ? 9 : Math.min(8, 3 + Math.floor((3 * ctx.progress) / ctx.goal) * 3);
+            // More masonry becomes vulnerable as the rack charges. The final word unlocks the cage.
+            const cap = limit();
             if (rivalHeight === cap) {
               parry = 0.8;
               pressure = 0;
@@ -1769,7 +1812,7 @@ function puzzle(v: Variant): GameDef {
           back = huge;
 
           ctx.fx.burst(360, 530, "#55ffcf", 32);
-          popT = 0.3;
+          popT = siege ? (pid % 2 ? 0.39 : Math.max(0.39, 0.66 * ctx.speed)) : 0.3;
           phase = "pop";
           if (lab) ctx.sfx("popbig", { pitch: Math.min(chainDepth, 6) });
           else if (!prism && !steel && !siege) ctx.sfx("pop");
@@ -1862,6 +1905,7 @@ function puzzle(v: Variant): GameDef {
             if (s > best.s) best = { rot, c, s };
           }
           t = rotCells(t);
+          if (siege && !t.r && t.cells[1].dr < 0) t.r++;
         }
         return best;
       };
@@ -1872,7 +1916,7 @@ function puzzle(v: Variant): GameDef {
         charged = rd.options[(i + 3 - railShift) % 3] === rd.target;
         ctx.answer(charged, port(i), 782, rd.target);
         if (charged) {
-          if (prism || lab || steel) {
+          {
             run = previousPort === i ? run + 1 : 1;
             previousPort = i;
             ctx.setPrompt({ say: "", sub: "↻   ↓" });
@@ -1921,9 +1965,24 @@ function puzzle(v: Variant): GameDef {
             }
           }
           if (siege) {
+            if (!special && ctx.progress >= ctx.goal && rivalHeight >= 8) {
+              rivalHeight = 9;
+              crossingTime = 0;
+              convoy = victoryTime;
+              piece = null;
+              ctx.setPrompt({ say: "" });
+              ctx.sfx("key");
+              ctx.fx.confetti(720);
+              return;
+            }
+            if (ctx.combo > 0 && ctx.combo % 3 === 0 && !shielded) {
+              shielded = true;
+              ctx.sfx("guard", { vol: 0.48 });
+              ctx.fx.burst(613, 448, rampart, 18);
+            }
             // The word arms the lower socket. Rotate the fuse into a matching group.
             piece.cells[1].cell.kind = "crash";
-            ctx.setPrompt({ say: "", sub: "✦" });
+            ctx.sfx("glock", { vol: 0.45, pitch: piece.cells[1].cell.k });
           }
           ctx.fx.burst(port(i), 782, "#47ffda", 35 + ctx.combo * 3);
           slow = 3;
@@ -1937,8 +1996,11 @@ function puzzle(v: Variant): GameDef {
             ctx.sfx("metal",{pan:(i-1)*0.66,vol:0.55});
             ctx.fx.burst(100+520*ctx.progress/ctx.goal,196,"#ff884b",24);
           }
-          if (prism || lab || steel) rejected = 1.36;
-          else if (!ctx.over) load();
+          if (siege) {
+            shielded = false;
+            ctx.sfx("shatter", { pan: (i - 1) * 0.7, vol: 0.53 });
+          }
+          rejected = 1.36;
         }
       }
       const launch = () => (charged ? turn() : release(rail));
@@ -1946,6 +2008,25 @@ function puzzle(v: Variant): GameDef {
       return {
         update(dt) {
           if (ctx.over) return;
+          if (siege) {
+            impact = Math.max(0, impact - dt);
+            rescue = Math.max(0, rescue - dt / ctx.speed);
+            if (freeze > 0) { freeze = Math.max(0, freeze - dt / ctx.speed); return; }
+            if (convoy && !special) {
+              const step = dt / ctx.speed;
+              crossingTime += step;
+              if (crossingTime >= 0.59 && crossingTime - step < 0.59) {
+                ctx.sfx("gate");
+                ctx.fx.burst(360, 552, rampart, 52);
+              }
+              if (crossingTime >= 1.23 && crossingTime - step < 1.23) {
+                ctx.sfx("flap");
+                ctx.fx.confetti(720);
+              }
+              if (crossingTime >= victoryTime) ctx.finish(ctx.progress >= ctx.goal && rivalHeight === 9);
+              return;
+            }
+          }
           if (steel) {
             rivet=Math.max(0,rivet-dt);
             if (freeze>0) {freeze=Math.max(0,freeze-dt/ctx.speed);return;}
@@ -1968,7 +2049,17 @@ function puzzle(v: Variant): GameDef {
           glow = Math.max(0, glow - dt);
           {
             if (siege && bolt > 0 && bolt <= dt) {
-              ctx.sfx("stone", { pan: -0.65, vol: 0.55 });
+              // Two supply caches in the tower. Only a matching blast can reach them.
+              if (!special && ctx.lives < 3 && ((wallShown < 3 && rivalHeight >= 3) || (wallShown < 6 && rivalHeight >= 6))) {
+                ctx.lives++;
+                rescue = 1;
+                ctx.sfx("power", { vol: 0.54, pan: -0.52 });
+                ctx.fx.burst(95, 440, "#ff96bc", 18);
+              }
+              wallShown = rivalHeight;
+              freeze = 0.058;
+              impact = 0.28;
+              ctx.sfx(level === 5 ? "glass" : "stone", { pan: -0.65, vol: 0.55 });
               ctx.fx.burst(93, 643 - (9 - rivalHeight) * 25, rampart, 32);
             }
             bolt = Math.max(0, bolt - dt);
@@ -2061,6 +2152,9 @@ function puzzle(v: Variant): GameDef {
             if (!scene(g, crossing)) scenery(g, ctx.t);
           } else if (lab) {
             if (!scene(g, wardLand)) scenery(g, ctx.t);
+          } else if (siege) {
+            if (!scene(g, citadel)) scenery(g, ctx.t);
+            if (convoy && !special) { flight(g); return; }
           } else if (!prism || !scene(g, prismLand)) scenery(g, ctx.t);
           if (steel && convoy && !special) { crossingFinale(g); return; }
           if (painted() && !siege) { g.fillStyle = "#0a10288c"; for (const [x, w, h] of [[34, 116, lab ? 480 : 260], [548, 144, 470]]) { rr(g, x, 226, w, h, 22); g.fill(); } }
@@ -2099,7 +2193,7 @@ function puzzle(v: Variant): GameDef {
                   BX + c * cs,
                   BY + boardRow(r) * cs,
                   cs,
-                  a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * (prism || lab || steel ? 14 : 30)) : alpha,
+                  a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * (14)) : alpha,
                   half(r, c),
                 );
                 if (a.ice) {
@@ -2278,6 +2372,7 @@ function puzzle(v: Variant): GameDef {
           }
           if (coronation) { grotto(g); return; }
           if (v.id === "columnas") txt(g, "↺", 92, 447, { size: 58, color: "#fff", stroke: "#122341", sw: 5 });
+          if (siege) shot(g);
           if (steel && rejected) {
             art(g,kit!.screw,92,530+100*(1-rejected/1.36),75,{rot:rejected*6});
           }
@@ -2285,9 +2380,9 @@ function puzzle(v: Variant): GameDef {
             for (let i = 0; i < 3; i++) {
               const w = rd.options[(i + 3 - railShift) % 3],
                 x = port(i);
-              card(g, x - 68, 715, 136, 134, { fill: i === rail && (!(prism || lab || steel) || railFocus) ? "#ffe6a1" : "#447194", fill2: "#102039", r: 30 });
+              card(g, x - 68, 715, 136, 134, { fill: i === rail && railFocus ? "#ffe6a1" : "#447194", fill2: "#102039", r: 30 });
               ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, 108, { hl: +((ctx.hintOn || rejected > 0) && w === rd.target) });
-              if (i === rail && (!(prism || lab || steel) || (railFocus && !rejected))) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
+              if (i === rail && railFocus && !rejected) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
             }
           } else if (siege && piece) {
             const k = piece.cells[1].cell.k;
@@ -2382,7 +2477,7 @@ function puzzle(v: Variant): GameDef {
         dir(d) {
           if (!charged) {
             if (rejected) return;
-            if ((prism || lab || steel) && d === "up") return turn();
+            if (d === "up") return turn();
             railFocus = true;
             if (d === "left" || d === "right") rail = Math.max(0, Math.min(2, rail + (d === "left" ? -1 : 1)));
             else release(rail);
@@ -2417,7 +2512,10 @@ function puzzle(v: Variant): GameDef {
           if (phase === "place" && piece && !dropping) {
             if (jam > 0) return;
             const m = bestMove();
-            for (let i = 0; i < m.rot; i++) piece = rotCells(piece!);
+            for (let i = 0; i < m.rot; i++) {
+              piece = rotCells(piece!);
+              if (siege && !piece.r && piece.cells[1].dr < 0) piece.r++;
+            }
             piece!.c = m.c;
             hardDrop();
           }

@@ -1163,7 +1163,7 @@ if (require.main === module)
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "conecta") cases.push({ id, level, test: "C", pack: "normal", lane: 2 });
-            if (id === "zona" || id === "carrera" || id === "escalada" || id === "bloques" || id === "columnas" || id === "pildoras")
+            if (id === "zona" || id === "carrera" || id === "escalada" || id === "bloques" || id === "columnas" || id === "pildoras" || id === "gemas")
               for (const lane of [0, 2]) cases.push({ id, level, test: "C", pack: "normal", lane });
             for (const test of ["C", "D", "E"]) cases.push({ id, level, test, pack: "normal" });
           }
