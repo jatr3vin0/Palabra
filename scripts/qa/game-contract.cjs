@@ -343,7 +343,8 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (state.read || state.wait > 0) hold(0, 0);
         else if (state.bonusTime > 0) hold(state.coins & 1 ? 1 : -1, 0);
         else {
-          const t = state.foes[blind ? 0 : pick()];
+          // The valve order now changes. Blind play still camps the physical left pipe.
+          const t = blind ? state.foes.reduce((a,b)=>a.x<b.x?a:b) : state.foes[pick()];
           const dx = t.x - state.x,
             near = Math.abs(dx) < 45;
           const danger = state.flame > state.x && state.flame - state.x < Math.max(65, (198 + state.v) * 0.33);

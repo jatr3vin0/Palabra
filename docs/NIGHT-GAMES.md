@@ -53,7 +53,7 @@
 | ciempies | ✓ | ✓ | | | ciempies: ten different levels, split spore beds and break the scorpion coil |
 | capsulas | ✓ | ✓ | | | capsulas: ten different levels, dash through the convoy and lead the reactor shot |
 | nieve | ✓ | ✓ | | | nieve: ten different levels, chase a marked patrol and kick off the avalanche |
-| tuberias | ✓ | | | | tuberias: apply the mission speed once |
+| tuberias | ✓ | ✓ | | | tuberias: ten different levels, bank turtle shells through staggered pump valves |
 | excava | ✓ | | | | excava: own sounds, clean field |
 | hamburguesa | ✓ | | | | hamburguesa: own sounds, clean field |
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
@@ -1479,3 +1479,24 @@ Before at 1/5/10 both ways. After llegué the frozen enemy was easy to kick but 
 A creature tap starts a pursuit. The pilgrim crosses toward the shared middle, jumps or drops to the right ledge and throws. Tap a frozen foe to send it rolling. Movement takes over immediately. I had to shorten the first shelves after seeing that the ball bounced at both ends without ever dropping. Patrols step out of play on the supply ledge, and successful deliveries alone use up a post. Three in a row can recharge a heart twice or extend the blizzard to the next row. At the summit, defeating the patrol opens one last delivery that brings down three snowballs. Supply gust, repair and thunder join the rolling impacts. The direct-tap probe improved from zero clears to 40/40 twice. The room with the first dragon runs longer than its successor. Recheck that jump in difficulty in round three.
 
 140/140 contracts. WebKit 12/12 normal outcomes including the repeated first slope, 10/10 taps and 10/10 atlas-adjusted phones. Reviewed both sheets and phone shots. Six inspections, NOPIC, stretch, FAST and src clear. Blind armor 15/100 to zero. 55 s wait, turn and tap 10/10, periodic mistakes 12/30 to 30/30, reckless 0/6 wins. Saw puente under the summit ice. All 18 voice events completed without overlap in the final duel run, 29–188 ms. 630/630 sampled sound starts with signal.
+
+### Round 2 · tuberias
+
+Before at 1/5/10 both ways. For vamos I tapped the left turtle and the player jumped under the middle one, costing a heart. All the pumps looked alike. The jet ricochet often seemed disconnected from the shell above it. Compared a moving waterline, changing floor heights and draining a guarded pump by banking shells. Chose the guarded pumps because the water jet gives another steering decision after every hit.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Waterworks, brass floor and slow patrols|yes|63|3|
+|2|Lagoon, shifting wood and an armored carrier|yes|60|3|
+|3|Mine, three independently raised stone valves|yes|69|3|
+|4|Cave, opposite staircase and shifting outlets|yes|66|3|
+|5|Deep, bubbles guard the lift and jellyfish signal fire|yes|79|3|
+|6|Ice, changing patrol stride under a penguin|yes|77|3|
+|7|Forest, moving star on the jet|yes|81|3|
+|8|Laboratory, shorter flame cycle and pulsing patrol|yes|80|3|
+|9|Lava, sweeping jet prize and armored bubbles|yes|87|3|
+|10|Castle, last bank sends the violet dragon up the shaft|yes|83|3|
+
+Both the sign and turtle now track a specific carrier. The directional jump buffers a landing press. After two successful drains on one outlet, the next delivery needs another. I changed the blind strategy to follow the physically leftmost turtle after lane assignments change. Blind armored wins 27/100 to zero. On WebKit, alternating body and picture runs went from 20/40 clears to 40/40, 480 correct kicks, no wrong selections. Wait 55 s then rotate and tap 10/10. Regular mistakes 12/30 to 30/30 with two possible repairs for three correct. Reckless lost all six, including four fire hits. The top guard gets thrown off by the last jet. Blocks ring on a bubble deflection, repair plays power, the last release plays boombig. The upper guard is largely scenery. Reassess the jet's steering reward and late pressure in round three.
+
+140/140 contracts, 12/12 normal outcomes, WebKit 10/10 tap and 10/10 atlas-adjusted phone levels. Both sheets and phone frames reviewed. Six inspections, NOPIC, stretch, FAST and src clear. Saw adiós in the dragon room. All 16 calls completed without overlap. First call started after 973 ms, the rest after 37–206 ms. 612/612 sampled sound starts with signal.
