@@ -56,4 +56,5 @@ export const KITS: Record<string, Kit> = {
   misiles: { pop: "swoop", flip: "servo", tick: "switch", jump: "whistle", win: "cheer", bad: "boombig", hit: "boom" },
   modulo: { pop: "zap", flip: "servo", tick: "switch", jump: "zapbig", win: "levelup", bad: "metal", hit: "thunder" },
   ciempies: { pop: "squish", flip: "bushes", tick: "wood", jump: "power", win: "cheer", bad: "thud", hit: "soft" },
+  capsulas: { pop: "boom", flip: "warp", tick: "coin", jump: "jet", win: "levelup", bad: "metalsmall", hit: "zapbig" },
 };

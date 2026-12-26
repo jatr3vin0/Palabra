@@ -113,7 +113,17 @@ export function flight(c: GameCtx, radio = false) {
   const slots = [T.slotSpeed, T.slotRocket, T.slotDouble, T.slotLaser, T.slotOption, T.slotShield];
   const boiling = (j: number) =>
     centre(j * SPAN + 1110) + (j % 2 ? -1 : 1) * (half(j * SPAN + 1110) - 54 - 55 * Math.sin(t * 3));
+  const cues = { zap: 0, field: 0, metal: 0, boom: 0, fire: 0, punch: 0, glass: 0, servo: 0 };
+  function cue(name: keyof typeof cues, at: number, vol = 0.44) {
+    const now = performance.now();
+    if (now < cues[name]) return false;
+    cues[name] = now + (name === "zap" ? 360 : name === "field" ? 920 : 165);
+    c.sfx(name, { pan: clamp((at - 360) / 390, -1, 1), vol });
+    return true;
+  }
+  let deflect = 0, shieldHeard = false;
   function manifest(dt: number) {
+    deflect -= dt;
     wingTime -= dt;
     boost -= dt;
     wrong -= dt;
@@ -122,6 +132,7 @@ export function flight(c: GameCtx, radio = false) {
       dispatch -= dt;
       if (dispatch > 0 || c.progress >= c.goal) return;
       delivery = c.round(3);
+      shieldHeard = false;
       retain(bolts, (b) => b.bad);
       approach = 0;
       targetLane = -1;
@@ -159,7 +170,6 @@ export function flight(c: GameCtx, radio = false) {
         tier = Math.min(4, tier + 1);
         boost = 5.8;
         trailFire = 2.8;
-        c.sfx("good");
         // The shock front clears incoming fire, including the red hoops.
         retain(bolts, (b) => !b.bad);
 
@@ -283,14 +293,14 @@ export function flight(c: GameCtx, radio = false) {
       called = 0;
     }
     armor = 2;
-    c.sfx("good");
-    effect(c, "gain", x, y, "✓  Equipped   ·   " + slots[bank - 1]);
+    c.sfx("power");
+    effect(c, "gain", x, y);
     c.fx.popup(x, y - 59, gear[bank - 1], "#7dffdd");
     bank = 0;
   }
   // Bullets wear down one armor bar. Ramming a ship smashes full armor, and costs a heart without it.
   function harm(ram = false) {
-    if (immune > 0 || targetLane >= 0 || respawn > 0 || victory || c.over) return;
+    if (immune > 0 || (delivery && approach < 3.2) || targetLane >= 0 || respawn > 0 || victory || c.over) return;
     clean = false;
     streak = 0;
     immune = 2.1;
@@ -298,12 +308,12 @@ export function flight(c: GameCtx, radio = false) {
       effect(c, "guard", x, y, barrier ? "Shield blocked the hit" : "Armor absorbed the hit");
       if (barrier) barrier = false;
       else armor = ram ? 0 : armor - 1;
+      c.sfx("guard");
       c.fx.burst(x, y, "#68ebff", 12);
-      c.sfx("bad");
       return;
     }
-    c.fx.burst(x, y, "#ff8d52", 24);
     c.hurt(x, y);
+    c.fx.burst(x, y, "#ff8d52", 24);
     tier = 1;
     boost = 0;
     respawn = 1.05;
@@ -347,6 +357,7 @@ export function flight(c: GameCtx, radio = false) {
   function spawn() {
     const section = Math.floor(distance / SPAN),
       kind = (pack + level + section) % 4;
+    cue("servo", 710);
     const n = kind === 2 ? 1 : 3 + (pack % 2);
     for (let j = 0; j < n; j++) {
       const X = 760 + 73 * j,
@@ -369,6 +380,7 @@ export function flight(c: GameCtx, radio = false) {
     cycle += dt;
     storm -= dt;
     if (cycle < 1.5 || storm > 0) return;
+    c.sfx("thunder", { vol: 0.5 });
     const fan = (core < coreMax * 0.5 ? 2 : 1) + Number(band >= 3);
     if (band >= 2 && storm <= 0) {
       const flank = band === 4 ? Math.sin(cycle * 3) * 100 : 90;
@@ -454,7 +466,7 @@ export function flight(c: GameCtx, radio = false) {
       if (clean) {
         c.extraCoins += 4;
         barrier = true;
-        c.sfx("good");
+        c.sfx("coins");
       }
       clean = true;
       c.sfx("flip");
@@ -497,6 +509,7 @@ export function flight(c: GameCtx, radio = false) {
         for (const wall of [-1, 1]) bolts.push({ x: x + 26, y, wall, dx: 343, dy: 0, bad: false });
       }
       const guns = Math.max(tier, spread ? 3 : 1);
+      cue("zap", x, 0.3);
       lastVolley = guns;
       if (guns % 2) fire(x + 29, y, 735, 0);
       else for (const sign of [-1, 1]) fire(x + 26, y + sign * 11, 735, 0);
@@ -523,7 +536,7 @@ export function flight(c: GameCtx, radio = false) {
         bank = (bank % MAX) + 1;
         armor = Math.min(2, armor + 1);
         immune = Math.max(immune, 1.1);
-        a.x = -100;
+        a.x = -Infinity;
         c.sfx("tick");
         c.fx.burst(x, y, "#f7c362", 9);
         effect(c, "gain", x, y, "+  Capsule   ·   Equip " + slots[bank - 1]);
@@ -539,6 +552,7 @@ export function flight(c: GameCtx, radio = false) {
       e.y = centre(local) + e.origin * half(local) + (e.kind === 2 ? 0 : Math.sin(e.phase * 2.35) * 47);
       if (e.kind === 3) e.y += (y - e.y) * clamp((410 - e.x) / 360, 0, 0.45);
       if (e.x < 660 && e.x > 115 && e.fire <= 0) {
+        cue("fire", e.x);
         const angle = Math.atan2(y - e.y, x - e.x);
         fire(e.x, e.y, Math.cos(angle) * 189, Math.sin(angle) * 189, true);
         if (e.kind === 2) bolts[bolts.length - 1].ring = true;
@@ -557,19 +571,20 @@ export function flight(c: GameCtx, radio = false) {
         b.y = centre(a) + b.wall * half(a) * 0.78;
       }
       if (rock(distance + b.x, b.y, 3)) {
-        b.x = -200;
+        b.x = -Infinity;
         continue;
       }
       // The courier convoy intercepts fire on its perimeter. Hull contact
       // is the only way to claim cargo, even with a beam or escort equipped.
       if (delivery && couriers.some((p) => Math.hypot((p.x - b.x) * axes(c).wide, p.y - b.y) < 80)) {
-        c.fx.burst(b.x, b.y, "#7df5ff", 3);
-        b.x = -200;
+        if (!shieldHeard) shieldHeard = cue("field", b.x, 0.31);
+        deflect = 0.16;
+        b.x = -Infinity;
         continue;
       }
       if (b.bad) {
         if (Math.hypot((x - b.x) * axes(c).wide, y - b.y) < 27) {
-          b.x = -200;
+          b.x = -Infinity;
           harm();
         }
         continue;
@@ -577,17 +592,19 @@ export function flight(c: GameCtx, radio = false) {
       const hoop = bolts.find((a) => a.ring && a.x > 0 && Math.hypot(b.x - a.x, b.y - a.y) < 25);
       if (hoop) {
         ringKills++;
+        cue("glass", hoop.x);
         c.fx.burst(hoop.x, hoop.y, "#fff", 4);
-        hoop.x = b.x = -200;
+        hoop.x = b.x = -Infinity;
         if (ringKills % 3 === 0) {
           bank = (bank % MAX) + 1;
-          c.sfx("good");
+          c.sfx("coin");
         }
         continue;
       }
 
       if (distance === END && b.x > 549 && Math.abs(b.y - bossY()) < 109) {
         if ((!radio || locked) && exposed() && Math.abs(b.y - bossY()) < 46) {
+          cue("metal", 608);
           core--;
           flash = 0.1;
           if (core <= 0) {
@@ -595,28 +612,29 @@ export function flight(c: GameCtx, radio = false) {
             effect(c, "gain", x, y, "✓  Core destroyed");
             c.fx.burst(608, bossY(), "#ff9a42", 54);
             victory = 0.01;
-            c.sfx("good");
+            c.sfx("boombig");
             break;
           }
         }
-        b.x = -200;
+        b.x = -Infinity;
         continue;
       }
       for (const e of enemies)
         if (e.hp > 0 && Math.hypot(b.x - e.x, b.y - e.y) < 32) {
           if (b.wall && e.kind !== 2) continue;
           if (e.kind === 3 && (escort || wingTime > 0) && boost > 0 && e.hp > 1 && b.echo?.target !== echo?.target) {
-            b.x = -200;
+            b.x = -Infinity;
             break;
           }
           e.flash = 0.12;
-          b.x = -200;
+          b.x = -Infinity;
+          if (e.hp > 1) cue("punch", e.x);
           if (--e.hp === 0) {
             kills++;
             streak++;
-            c.sfx("pop");
+            const burst = cue("boom", e.x, 0.62);
             effect(c, "blast", e.x, e.y);
-            c.fx.burst(e.x, e.y, "#ffcf56", 10);
+            if (burst) c.fx.burst(e.x, e.y, "#ffcf56", 10);
             if (streak % 9 === 0) {
               armor = Math.min(2, armor + 1);
               c.extraCoins++;
@@ -834,31 +852,6 @@ export function flight(c: GameCtx, radio = false) {
       }
       g.restore();
     }
-    if (delivery) {
-      for (let i = 0; i < delivery.options.length; i++) {
-        const p = couriers[i],
-          hint = +(showRoute(c, delivery) && delivery.options[i] === delivery.target);
-        if (i === targetLane) {
-          line(g, x, y, p.x, p.y, "#ffd63e77", 32);
-          line(g, x, y, p.x, p.y, "#fff9ab", 7);
-          ring(g, p.x, p.y, 78 + 7 * Math.sin(t * 26), "#ffe596");
-        }
-        line(g, p.x + 18, p.y, p.x + 92, p.y, "#8cfae987", 8);
-        g.save();
-        g.translate(p.x, p.y);
-        g.scale(1 / view, 1);
-        oval(g, 0, 0, 60, 60, "#071b37");
-        if (hint) {
-          const dy = -92 + Math.sin(t * 7) * 6;
-          line(g, -16, dy, 0, dy + 14, "#ffda60", 10);
-          line(g, 0, dy + 14, 16, dy, "#ffda60", 10);
-        }
-        g.restore();
-        ring(g, p.x, p.y, 55, hint ? "#ffcd57" : "#43e9d3");
-        ring(g, p.x, p.y, 62 + 5 * Math.sin(6 * t), "#8bfff0aa", 0.75);
-        c.item(g, delivery.options[i], delivery.mode, p.x, p.y, 84, { hl: hint });
-      }
-    }
     if (respawn <= 0) {
       for (let k = 1; k <= (wingTime > 0 ? 2 : escort); k++) {
         const p = trail[(tail + 90 - k * 19) % 90],
@@ -907,6 +900,32 @@ export function flight(c: GameCtx, radio = false) {
       }
       if (immune > 0 || barrier) ring(g, 0, 0, 48, barrier ? "#61f8d7" : "#f8ffffaa");
       g.restore();
+    }
+    if (delivery) {
+      for (let i = 0; i < delivery.options.length; i++) {
+        const p = couriers[i],
+          hint = +(showRoute(c, delivery) && delivery.options[i] === delivery.target);
+        if (i === targetLane) {
+          line(g, x, y, p.x, p.y, "#ffd63e77", 32);
+          line(g, x, y, p.x, p.y, "#fff9ab", 7);
+          ring(g, p.x, p.y, 78 + 7 * Math.sin(t * 26), "#ffe596");
+        }
+        line(g, p.x + 18, p.y, p.x + 92, p.y, "#8cfae987", 8);
+        g.save();
+        g.translate(p.x, p.y);
+        g.scale(1 / view, 1);
+        oval(g, 0, 0, 60, 60, "#071b37");
+        if (hint) {
+          const dy = -92 + Math.sin(t * 7) * 6;
+          line(g, -16, dy, 0, dy + 14, "#ffda60", 10);
+          line(g, 0, dy + 14, 16, dy, "#ffda60", 10);
+        }
+        g.restore();
+        if (deflect > 0) ring(g, p.x, p.y, 74 - 65 * deflect, "#acffff", deflect * 21);
+        ring(g, p.x, p.y, 55, hint ? "#ffcd57" : "#43e9d3");
+        ring(g, p.x, p.y, 62 + 5 * Math.sin(6 * t), "#8bfff0aa", 0.75);
+        c.item(g, delivery.options[i], delivery.mode, p.x, p.y, 96, { hl: hint });
+      }
     }
     slab(g, 0, 171, 720, 69, "#0b0e26");
     label(g, distance >= END ? "◈" : "◆ " + (checkpoint / SPAN + 1) + "/" + sections, 102, 201, 25, "#a3ecff");

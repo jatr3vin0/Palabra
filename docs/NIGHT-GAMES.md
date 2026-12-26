@@ -51,7 +51,7 @@
 | misiles | ✓ | | | | misiles: own sounds, clean field |
 | modulo | ✓ | | | | modulo: own sounds, clean field |
 | ciempies | ✓ | | | | ciempies: own sounds, clean field |
-| capsulas | | | | | |
+| capsulas | ✓ | | | | capsulas: own sounds, clean field |
 | nieve | | | | | |
 | tuberias | | | | | |
 | excava | | | | | |
@@ -127,3 +127,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **misiles** Separated three launcher effects from interceptions, splits, repairs and wave clear. Seven FAST levels before, zero after. Cycle skips empty launchers without blocking resupply. Bigger pictures and safe reading. Landscape WebKit 10 ayer sent lateral blasts, x4 to x6. First audio log silent. 28 contract cases, six clean inspections.
 - **modulo** Held enemy approach for listening and stopped stray fire through choices. Charge, orb, shield, gate and warp cues. WebKit portrait L1 and sideways L10 picture taps scored, including compañero in the bottom lane. 28 contract cases, six clean inspections.
 - **ciempies** Stopped automatic answers. Tap a pod or aim and press action, also in the contract strategy. Grouped mushroom fronts, separated segment, key, guard and insect cues. FAST cleared on ten sheet. WebKit L1 missed then recovered on sobre. Three contract passes. 28 contract cases, six clean inspections.
+- **capsulas** Larger couriers drawn above ships, protection on approach. Replaced constant impact bursts with a shield ripple and one field cue per convoy. Added fire, equipment and core sounds. FAST cleared across ten. WebKit sideways L10 de nada unlocked double fire and equipped speed. 28 contract cases, six clean inspections.
