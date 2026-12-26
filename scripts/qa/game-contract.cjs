@@ -1001,7 +1001,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       } else if (id === "carriles") {
         const event = state.event;
         if (event?.kind === "turn") {
-          const lane = blind ? 0 : pick() - 1;
+          const lane = blind ? 0 : (pick() + state.shift) % 3 - 1;
           if (state.aim !== lane) {
             const d = lane > state.aim ? "right" : "left";
             if (controller) dir(d);

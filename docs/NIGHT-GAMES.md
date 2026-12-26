@@ -15,7 +15,7 @@
 | escalada | ✓ | ⚠ | | | escalada: ten different levels, catch the summit current |
 | columnas | ✓ | ⚠ | | | columnas: ten different levels, split the light |
 | pildoras | ✓ | ⚠ | | | pildoras: ten different levels, trace the cure through anchored colonies |
-| carriles | ✓ | | | | carriles: own sounds, clean field |
+| carriles | ✓ | ⚠ | | | carriles: ten different levels, surf the sluices to the palace |
 | burbujas | ✓ | | | | burbujas: own sounds, clean field |
 | adivina | ⚠ | | | | adivina: own sounds, clean field |
 | buscaminas | ✓ | | | | buscaminas: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Carriles, sound.ts:47–51,68–73. On a fresh WebKit level 10 win, the last answer played two notes and sparkle but the requested gong was missing from the source log. Include gate and gong in the shared one-off preload fix. The three media AbortErrors at startup were silent unlock attempts before the first word.
 
 - Píldoras, src/lib/voice.ts:426–464. WebKit phone L4 reported SOUND 1/4 desierto, the first word. A separate normal-speed L10 with per-element media listeners missed sagrado. The initial play rejected with NotSupportedError after 135 ms. Both retries rejected in the same millisecond before the media error event. Direct WebKit playback of sagrado, desierto and bastar succeeded three times each with the same files. Try reloading a failed source after verifying the HTTP status and content type, log el.error and readyState, and retry only while the word is still current. Trigger unknown.
 
@@ -488,3 +490,28 @@ Before replacing automatic cures I used correct words without aiming. All 50 att
 Clinking plate, bubble clusters, metal shell, serum, rinse, gong and final cheer. Accelerated WebKit probes found signal and running contexts for all 524 source starts. First L10 trace missed one of 18 calls, see For Claude.
 
 The repeated L10 trace completed all 18 matching files without overlap. Starts were 16–148 ms after the observed call or initial launch. Seventeen plate cues under speech were ducked to 0.36. Checked the twelve additional L4 frames.
+
+### Carriles · Round two
+
+The first word arrived just before a beam. I tapped the picture, saw the lock, then lost a heart while looking back down. The alignment check covered the head, two neighbouring rivers looked alike and the final door ran into an ordinary stretch of water. Considered racing a rival, branching canals and a sequence of surf skills. Chose surf skills so a new player can practice one movement at a time while an experienced one can bank the wave for a hard passage.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+| 1 | Lagoon, follow the coins past crocodiles | yes | 68 | 3 |
+| 2 | Jungle, jump the first log | yes | 64 | 3 |
+| 3 | Ruins, duck the first beam | yes | 73 | 3 |
+| 4 | Waterworks, reverse the order of vault and duck | yes | 69 | 3 |
+| 5 | Peaks, two ice channels around a jump and moon doors | yes | 77 | 3 |
+| 6 | Crystal cave, thorns then a low beam | yes | 73 | 3 |
+| 7 | Volcano, double vault into a slide | yes | 80 | 3 |
+| 8 | Canyon, weave through fire between duck and leap | yes | 76 | 3 |
+| 9 | Night, four sequences including consecutive slaloms | yes | 82 | 3 |
+| 10 | Palace locks, sun gates and waves part for the castle | yes | 78 | 3 |
+
+Moved the check to the side, removed competing narration and buffered the wave. Tapping any picture banks a route that handles hazards while steering for coins remains optional. The D-pad player can still steer, duck and vault manually. I took tía through the crocodiles with all hearts. Held the opposite direction during a picture tap in WebKit on each level. All ten first gates scored without damage.
+
+A fully armored rider always choosing center won 97/500. After two successful turns to the same lane the next correct exit has to be elsewhere. Only the physical arrangement changes. The test player maps to that visible order while blind play still takes center. Repeated blind wins 0/500. Six reckless losses, 140 contract passes, WebKit taps and phone 10/10 each with corrected atlas preflight. Reviewed 40 phone frames and normal wins and losses both ways at 1, 5 and 10. Inspector, no-picture, stretch and src checks clean.
+
+Water strokes, slides, wave, gate and gong. 505/505 sampled sources running with signal. WebKit L10 completed 16/16 exact voice files without overlap, 32–123 ms to begin and gain 0.36 on all 28 overlapping effects. Missing cold gong flagged above. The finish banner cut through the star and the palace background dropped out. Removed the banner and kept the painted hall. Rechecked both finishes at 5 and 10 in both orientations.
+
+Both ten sheets reviewed, no FAST. All 140 contracts passed again after the finish art fix. The shared demo still teaches jumps before the L1 slalom.
