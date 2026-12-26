@@ -29,7 +29,7 @@
 | justa | ✓ | ⚠ | | | justa: ten different levels, bank the dive and protect three nests |
 | ladrillos | ✓ | ⚠ | | | ladrillos: ten different levels, bank through ten forts to free the prisoners |
 | zona | ⚠ | ⚠ | | | zona: ten different levels, escort the squadron and break the flagship with the last word |
-| aventura | ✓ | | | | aventura: own sounds, clean field |
+| aventura | ✓ | ⚠ | | | aventura: ten different levels, ride the cache trail into the dragon duel |
 | barriles | ✓ | | | | barriles: own sounds, clean field |
 | invasores | ⚠ | | | | invasores: own sounds, clean field |
 | neon | ✓ | | | | neon: own sounds, clean field |
@@ -59,6 +59,9 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Aventura. scripts/inspect/games.cjs:23 always picks 0,0, even for NOPIC. scripts/inspect/ten.cjs:18 cycles worlds, repeating 1 and 2 at 9 and 10. scripts/inspect/stretch.cjs:18 combines two stage indices. Match QuestApp.tsx pickLevel and phone-check by using Math.floor((level-1)/4) and (level-1)%4. Forward the no-picture pool too. Verified with temporary copies outside the repo. Compare the first ten stages with the stock sheet.
+- Aventura L6. src/lib/voice.ts:426–464. WebKit flagged one missing playing event for casa under load. Three new phone runs passed. Check actual source and readyState on each attempt, since a later play event alone does not identify which clip started.
 
 - Ladrillos, sound.ts:47–51,68–73. L10 WebKit fresh win captured two named chain starts for the three intermediate keys, no named giantfall or confetti on the last key and release. Include in the shared warmup. All 16 spoken words played.
 
@@ -879,3 +882,28 @@ Removed the timed raid during listening. Guard volleys rearm visibly between hit
 Viewed both ten sheets after retrying a browser startup timeout. No FAST. Sampled 567/567 running sources with signal. On a live WebKit L10 win all sixteen words and three existing blockade cues finished without overlap. Speech started 63–948 ms after the calls under heavy load. Effects during speech ducked to 0.36. First-shot consistency still belongs to the shared loader.
 
 Blind armored lane runs won 0/300 before and 0/300 after.
+
+### Aventura · round two
+
+Played 1, 5 and 10 both ways. Tapping trabajador worked but after the arc the pilgrim stood against a pipe. Jump then right worked. The chain of identical loud notes competed with the next choice. The first ten real map stages repeat scenery at 3/7, 5/8 and 9/10. The desert timer could punish a player walking out of shelter with no warning. Considered a speed trial, themed obstacle runs and a single moving companion. Chose authored obstacle runs with a traveling reward, since reaching the right cache can launch the exact jump the player needs next.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Haystacks, acorn trail, only block hits and pipe jumps|yes|74|3|
+|2|Windmill, doors, stair runs and overhead bricks|yes|79|3|
+|3|Ruined arches, moving bugs and first gap jumps|yes|74|3|
+|4|Lagoon, stair and gap combinations before a key throw|yes|79|3|
+|5|Palm gorge, snapping pipes, jacket, rain and red dragon|yes|78|3|
+|6|Canyon flyers over a crossing into stairs|yes|75|3|
+|7|Mine patrol, spikes, overhead cover and spark trail|yes|77|3|
+|8|Sunset bridge, snapping pipes, spikes and guardian|yes|79|3|
+|9|Open sea, breathing pools and eight obstacle types|yes|86|3|
+|10|Whirlpool, underwater double crossings and three shields on the blue dragon|yes|83|3|
+
+The sprint already remembered the selected picture. It was the runway position that missed raised obstacles. Springs now take account of the next solid obstacle too. A stopped pilgrim sees a direction arrow. Five pickups add a coin and protection. Softer pitched glock for the chain, water steps even above the surface, thunder before rain and a wave on the last blow. Removed the torch blur, tiny held-object text and ghost caption. Manually tapped the wrong picture for detrás, saw a splash and a heart lost. Tapping the calendar for mayo sent the last dragon away with two hearts left. The distinction between the picture of a heel and the child behind the crate was difficult for me.
+
+140/140 contracts, 10/10 taps, 30/30 additional wins after two deliberate mistakes per stage. No reckless wins, four wrong at each end of the range, one hazard heart at ten, none with words active. L1 landscape WebKit navigation dropped before loading, reran successfully. Reviewed the six real-time win/loss pairs, all 40 phone frames, twelve retry frames and both standard sheets. 35 s wait then rotation and first picture tap on every stage. No loss while listening. Extended idle after landing took a heart on 5–8 and 10 after 6.85–8.55 s, with no word on screen. L5 at 8.55 s was the shower. The shop still looks tiny sideways.
+
+WebKit sampled 698/698 nonzero running sources. All ten words completed in the L10 win, no overlap, 185–580 ms from request to playback. Water steps ducked to 0.36. Phone with atlas substitution flagged casa on L6. Three consecutive L6 passes on retry. Source checks clear.
+
+Targeted L6 WebKit replay with five learned words. Both casa calls played the exact clip after 79 and 70 ms. All nine completed without overlap. No known cause for the first miss. Reviewed the two extra sheets in actual map order. Both sets of inspections clear, including L10 without pictures and 35 kinds in the corrected stretch run. No FAST.
