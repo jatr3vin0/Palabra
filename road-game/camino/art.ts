@@ -40,13 +40,13 @@ export const avatar:{paint:null|((c:CanvasRenderingContext2D,t:number)=>boolean)
 export let signFilter:null|((s:string)=>string)=null
 export function setSigns(f:null|((s:string)=>string)){signFilter=f}
 /** Where a score badge may start on a full screen: just under the mission bar, so it never lies on the hearts or the words. */
-export const signTop=(w:number,h:number)=>signFilter&&h>w?Math.max(h*.2,154):h*.24
+export const signTop=(w:number,h:number)=>signFilter&&h>w?Math.max(h*.2,174):h*.24
 /** The hero's size against the scene: the painter draws him 150 units tall. Owner, 24 Dec: "very small avatar" (it was .75). Every scene uses this one number. */
 export const SIZE=.92
 /** How tall he stands, in drawing units (host.ts reports it, the inspector measures it). */
 export const TALL=150*SIZE
 /** Where the picture is free: below the hearts, and upright also below the words. The hero's head and what he carries never go above it (owner, 24 Dec: "covered by words a couple of times"). */
-export const safeTop=(w:number,h:number)=>signFilter?h>w?151:82:h*.08
+export const safeTop=(w:number,h:number)=>signFilter?h>w?170:82:h*.08
 /** The highest his feet may be drawn so that all of him stays in the free part. A scene pans down by the difference: `floor=Math.max(floor,s.y*u+headroom(w,h,u))`. */
 export const headroom=(w:number,h:number,u:number,scale=.014)=>safeTop(w,h)+TALL*scale*u
 /** Sun or moon of a side view: a soft light that keeps its size while the camera zooms (it used to be a grey ball that grew). */
@@ -72,7 +72,7 @@ function seenSign(c:CanvasRenderingContext2D,s:string,x:number,y:number,size:num
  const m=c.getTransform(),k=c.canvas.width/Math.max(1,c.canvas.clientWidth),px=(m.a*x+m.c*y+m.e)/k,py=(m.b*x+m.d*y+m.f)/k,top=py-size*.78*Math.abs(m.d)/k,name=s.replace(/\d+/g,'#'),b=signLog.bar
  if(px<0||px>c.canvas.clientWidth||py<0||top>c.canvas.clientHeight||c.globalAlpha<.3)return
  const n=signLog.seen.get(name)??[0,0],hidden=top<(b&&px>b.left&&px<b.right?b.bottom:c.canvas.clientHeight>c.canvas.clientWidth?74:70)
- n[0]++;if(hidden)n[1]++;signLog.seen.set(name,n)
+ n[0]++;if(hidden){n[1]++;n[2]=Math.round(top);n[3]=Math.round(px)}signLog.seen.set(name,n)
 }
 export const caption=(s:string)=>signFilter?signFilter(s):s
 /** The painting of a sign's own word (0 = none): how much wider the board gets, for letters of this size. */

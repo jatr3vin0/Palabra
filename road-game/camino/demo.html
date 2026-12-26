@@ -5711,13 +5711,13 @@ const avatar                                                              ={pain
 let signFilter                          =null
 function setSigns(f                          ){signFilter=f}
 /** Where a score badge may start on a full screen: just under the mission bar, so it never lies on the hearts or the words. */
-const signTop=(w       ,h       )=>signFilter&&h>w?Math.max(h*.2,154):h*.24
+const signTop=(w       ,h       )=>signFilter&&h>w?Math.max(h*.2,174):h*.24
 /** The hero's size against the scene: the painter draws him 150 units tall. Owner, 24 Dec: "very small avatar" (it was .75). Every scene uses this one number. */
 const SIZE=.92
 /** How tall he stands, in drawing units (host.ts reports it, the inspector measures it). */
 const TALL=150*SIZE
 /** Where the picture is free: below the hearts, and upright also below the words. The hero's head and what he carries never go above it (owner, 24 Dec: "covered by words a couple of times"). */
-const safeTop=(w       ,h       )=>signFilter?h>w?151:82:h*.08
+const safeTop=(w       ,h       )=>signFilter?h>w?170:82:h*.08
 /** The highest his feet may be drawn so that all of him stays in the free part. A scene pans down by the difference: `floor=Math.max(floor,s.y*u+headroom(w,h,u))`. */
 const headroom=(w       ,h       ,u       ,scale=.014)=>safeTop(w,h)+TALL*scale*u
 /** Sun or moon of a side view: a soft light that keeps its size while the camera zooms (it used to be a grey ball that grew). */
@@ -5743,7 +5743,7 @@ function seenSign(c                         ,s       ,x       ,y       ,size    
  const m=c.getTransform(),k=c.canvas.width/Math.max(1,c.canvas.clientWidth),px=(m.a*x+m.c*y+m.e)/k,py=(m.b*x+m.d*y+m.f)/k,top=py-size*.78*Math.abs(m.d)/k,name=s.replace(/\d+/g,'#'),b=signLog.bar
  if(px<0||px>c.canvas.clientWidth||py<0||top>c.canvas.clientHeight||c.globalAlpha<.3)return
  const n=signLog.seen.get(name)??[0,0],hidden=top<(b&&px>b.left&&px<b.right?b.bottom:c.canvas.clientHeight>c.canvas.clientWidth?74:70)
- n[0]++;if(hidden)n[1]++;signLog.seen.set(name,n)
+ n[0]++;if(hidden){n[1]++;n[2]=Math.round(top);n[3]=Math.round(px)}signLog.seen.set(name,n)
 }
 const caption=(s       )=>signFilter?signFilter(s):s
 /** The painting of a sign's own word (0 = none): how much wider the board gets, for letters of this size. */
@@ -10877,7 +10877,7 @@ function paintRoad(c                         ,g                              ,ma
   if(!(str=caption(str)))return
   const f=clamp(u*.29,12,18),pic=signRoom(str,f),width=str.length*f*.63+17+pic
   x=clamp(x,width/2,w-width/2)
-  for(let i=0;i<4;i++){const on=tags.find(([p,q,r])=>Math.abs(p-x)<(r+width)/2+3&&Math.abs(q-y)<f*2.1);if(!on)break;y=on[1]-f*2.15} // two signs never lie on each other
+  for(let i=0;i<4;i++){const on=tags.find(([p,q,r])=>Math.abs(p-x)<(r+width)/2+3&&Math.abs(q-y)<f*2.1);if(!on)break;y=on[1]+(signFilter&&on[1]-f*3.2<safeTop(w,h)?1:-1)*f*2.15} // two signs never lie on each other, and never behind the word bar
   tags.push([x,y,width])
   box(x-width/2,y-f,width,1.6*f,color,6);text(str,x+pic/2,y+.14*f,f,'#ffefcd');if(pic)painter .word(c,str,x-width/2+pic/2+2,y-.2*f,f*2.5)
  }
