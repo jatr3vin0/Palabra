@@ -643,6 +643,7 @@ export function vault(c: GameCtx, radio = false) {
       if (!frozen && a.pos === pos && a.slide < 0.45) hit();
     }
     retain(masks, (a) => !a.gone);
+    findShelter();
     if (!escaping && unlocked() && !wall[exit]) {
       escaping = true;
       cue("lock", exit, .6);
@@ -661,6 +662,23 @@ export function vault(c: GameCtx, radio = false) {
       tap = hold = -1;
     },
   );
+  let shelter = -1;
+  const warn = (i: number) => { danger[i] = 1; };
+  function findShelter() {
+    shelter = -1;
+    if (!seeds.length || call || retry || clear) return;
+    danger.fill(0);
+    for (const s of seeds) rays(s.pos, s.size, warn, s.bend);
+    if (!danger[pos]) return;
+    // Use the same walkable cells as a tap. Never direct the player to a word.
+    const n = paths(pos, true);
+    for (let j = 1; j < n; j++) {
+      const cell = q[j];
+      if (danger[cell] || cell === exit || prize[cell]) continue;
+      shelter = cell;
+      return;
+    }
+  }
   function pilot() {
     travelTo(call ? slots[call.options.indexOf(call.target)] : -1);
   }
@@ -797,7 +815,7 @@ export function vault(c: GameCtx, radio = false) {
     }
     for (const s of seeds) {
       g.save();
-      g.globalAlpha = 0.86 + 0.14 * Math.sin(time * (s.wait < 0.65 ? 16 : 10));
+      g.globalAlpha = 0.86 + 0.14 * Math.sin(time * (s.wait < 0.65 ? 14 : 10));
       rays(
         s.pos,
         s.size,
@@ -809,6 +827,11 @@ export function vault(c: GameCtx, radio = false) {
         s.bend,
       );
       g.restore();
+    }
+    if (shelter >= 0 && !call && seeds.length && !retry && !clear) {
+      const x = X(shelter), y = Y(shelter);
+      ring(g, x, y, 29 + 3 * Math.sin(time * 7), "#85ffd3");
+      art(g, "e-boots", x, y - 4 * Math.sin(time * 7), 51);
     }
     for (const a of seeds) {
       const x = X(a.pos),

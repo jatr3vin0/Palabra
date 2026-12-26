@@ -24,7 +24,7 @@
 | piramide | ✓ | ⚠ | | | piramide: ten different levels, charge the prism and chase its light |
 | pompas | ✓ | ⚠ | | | pompas: ten different levels, ride the current and pop the moon shield |
 | vuelo | ✓ | ⚠ | | | vuelo: ten different levels, guide the flock through shifting arches and drive the dragon away |
-| bombas | ✓ | ⚠ | | | bombas: ten different levels, bank bent blasts and breach the keeper’s vault |
+| bombas | ✓ | ⚠ | | ⚠ | bombas: mark the nearest reachable refuge during a fuse |
 | defensor | ✓ | ✓ | | | defensor: ten different levels, evacuate the valley and defend three shelters |
 | justa | ✓ | ⚠ | | | justa: ten different levels, bank the dive and protect three nests |
 | ladrillos | ✓ | ⚠ | | | ladrillos: ten different levels, bank through ten forts to free the prisoners |
@@ -1700,3 +1700,7 @@ My five based on the round-two play notes across 55. I weighted unclear controls
 ### adivina
 
 Considered longer holds, a slower giant and a two-stage handle. Chose the handle. Before, two faint arrows stayed the same when pulling would jam. Both after sheets show a blue pause brake or green keys. Braking catches visible letters with a latch sound, no free grade. Pull again to risk the lock. 28 contracts and three WebKit taps passed, no FAST.
+
+### bombas
+
+Considered a longer fuse, a blast preview and a reachable refuge. Chose boots on the nearest free tile outside all live blast arms. Tap there to run. The red cross used to show danger alone. Both new sheets retain the cross and the picture rows, the escape marker is small and only visible while threatened. Moving guards can still close the route. 28 contracts, no FAST. Two three-page WebKit runs stalled with GPU process crashes in GradientRendererCG. Serial WebKit 1/5/10 passed with 2/3/3 answers. No gradient code in vault.ts. Previously observed 1/500 lucky armored win remains possible.
