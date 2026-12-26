@@ -4,7 +4,7 @@
 const {chromium}=require("playwright");
 (async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:393,height:750}});p.on("pageerror",e=>console.log("ERR",e.message));
 await p.addInitScript(()=>{HTMLMediaElement.prototype.play=()=>Promise.resolve()});
-await p.goto(process.env.QUEST_URL||"http://127.0.0.1:8150/");await p.waitForFunction(()=>window.__quest,{timeout:40000});let faults=0;
+await p.goto(process.env.QUEST_URL||"http://127.0.0.1:8150/");await p.waitForFunction(()=>window.__quest,null,{timeout:40000,polling:50});let faults=0;
 for(const [route,stage] of [[0,0],[0,3],[3,2],[6,1],[6,4],[12,5],[25,4],[40,5]]){
  const r=await p.evaluate(async([route,stage])=>{const q=__quest,s=q.save();s.route=route;s.gates=1;q.closeAll();for(let j=0;j<Math.ceil(stage/2);j++)for(let i=0;i<=route;i++)q.learn(i);q.play("ladrillos",2);for(let i=0;i<60&&!q.session?.();i++)await new Promise(f=>setTimeout(f,50));
   const c=q.session(),o={n:0,pic:0,modes:{},bad:[]};let last=null;const sp=c.setPrompt;c.setPrompt=function(x){last=x;return sp.call(this,x)};

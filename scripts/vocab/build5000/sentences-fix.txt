@@ -107,7 +107,7 @@ lechuga|El conejo come lechuga.|The rabbit eats lettuce.
 refresco|Quiero un refresco frío.|I want a cold soft drink.
 guante|En invierno uso guantes.|In winter I wear gloves.
 aguja|Necesito una aguja y un hilo.|I need a needle and a thread.
-sierra|Corto la madera con la sierra.|I cut the wood with the saw.
+sierra|Hay mucha nieve en la sierra.|There is a lot of snow in the mountain range.
 hacha|Corta la leña con el hacha.|Cut the firewood with the axe.
 nadie|No hay nadie en la casa.|There is nobody in the house.
 plaza|Los niños juegan en la plaza.|The children play in the square.
@@ -119,3 +119,188 @@ presentar|Quiero presentar a mi hermano.|I want to introduce my brother.
 contra|Jugamos contra el otro equipo.|We play against the other team.
 santo|Dios es santo.|God is holy.
 quedar|Hoy me quedo en casa.|Today I am staying at home.
+ahí|Pon la caja ahí.|Put the box there.
+obra|Hay una obra en mi calle.|There is a building site on my street.
+corte|Me gusta tu corte de pelo.|I like your haircut.
+falta|Hay falta de agua.|There is a lack of water.
+metro|La mesa mide un metro.|The table measures one meter.
+sacar|Voy a sacar la ropa de la maleta.|I am going to take the clothes out of the suitcase.
+profesional|Ella es una cocinera profesional.|She is a professional cook.
+voz|Ella tiene una voz bonita.|She has a pretty voice.
+algo|Quiero comer algo.|I want to eat something.
+menor|Mi hermano menor tiene seis años.|My younger brother is six years old.
+peso|El doctor revisa mi peso.|The doctor checks my weight.
+llamado|Un niño llamado Juan vive aquí.|A boy called Juan lives here.
+quien|Ella es quien me ayudó.|She is the one who helped me.
+energía|Hoy tengo mucha energía.|Today I have a lot of energy.
+visitar|Quiero visitar a mi abuela.|I want to visit my grandmother.
+tipo|¿Qué tipo de música te gusta?|What kind of music do you like?
+doctor|El doctor me dio una medicina.|The doctor gave me a medicine.
+cuerpo|El agua es buena para el cuerpo.|Water is good for the body.
+invitar|Quiero invitar a mis amigos.|I want to invite my friends.
+sufrir|El paciente no debe sufrir.|The patient must not suffer.
+investigar|La policía va a investigar el robo.|The police are going to investigate the theft.
+canal|El barco va por el canal.|The boat goes along the canal.
+espíritu|Ella tiene un espíritu alegre.|She has a cheerful spirit.
+juez|El juez escucha a todos.|The judge listens to everyone.
+atacar|El león va a atacar.|The lion is going to attack.
+disfrutar|Vamos a disfrutar la fiesta.|Let us enjoy the party.
+golpe|El golpe me dolió mucho.|The blow hurt me a lot.
+rural|Vivo en una zona rural.|I live in a rural area.
+detener|El policía detiene el tráfico.|The police officer stops the traffic.
+cita|Tengo una cita con el doctor.|I have an appointment with the doctor.
+marcar|Marca la respuesta correcta.|Mark the correct answer.
+extraño|Escuché un ruido extraño.|I heard a strange noise.
+pieza|Falta una pieza del rompecabezas.|A piece of the puzzle is missing.
+religión|Respeto tu religión.|I respect your religion.
+poeta|Mi tía es poeta.|My aunt is a poet.
+héroe|El bombero es un héroe.|The firefighter is a hero.
+recoger|Voy a recoger mis juguetes.|I am going to pick up my toys.
+matrimonio|Fue un matrimonio muy feliz.|It was a very happy marriage.
+cargar|¿Me ayudas a cargar la caja?|Will you help me carry the box?
+columna|La columna es de piedra.|The column is made of stone.
+cura|Buscan una cura para la enfermedad.|They are looking for a cure for the illness.
+deportivo|Tengo un reloj deportivo.|I have a sports watch.
+evolución|Estudiamos la evolución de la música.|We study the evolution of music.
+magia|El mago hace trucos de magia.|The magician does magic tricks.
+sólido|El hielo es sólido.|Ice is solid.
+guarda|El guarda cuida la puerta.|The guard watches the door.
+retirar|Quiero retirar dinero del banco.|I want to withdraw money from the bank.
+oído|Me duele el oído.|My ear hurts.
+paga|El viernes recibo mi paga.|On Friday I receive my pay.
+infantil|Es una canción infantil.|It is a children's song.
+patrón|Mi patrón es muy amable.|My boss is very kind.
+partida|La partida del tren es a las seis.|The departure of the train is at six.
+aviso|Hay un aviso en la puerta.|There is a notice on the door.
+tender|Voy a tender la ropa.|I am going to hang out the clothes.
+limpiar|Voy a limpiar mi cuarto.|I am going to clean my room.
+arrancar|El carro no quiere arrancar.|The car does not want to start.
+juntar|Vamos a juntar las mesas.|Let us put the tables together.
+labio|Tengo los labios secos.|My lips are dry.
+despedir|Voy a despedir a mi hermano.|I am going to say goodbye to my brother.
+dictar|La maestra va a dictar diez palabras.|The teacher is going to dictate ten words.
+callar|Es hora de callar y escuchar.|It is time to be quiet and listen.
+oración|Digo una oración antes de dormir.|I say a prayer before sleeping.
+cubierta|El marinero limpia la cubierta.|The sailor cleans the deck.
+servidor|Soy tu humilde servidor.|I am your humble servant.
+ola|Hoy las olas están altas.|Today the waves are high.
+roto|El vaso está roto.|The glass is broken.
+aplicar|Hay que aplicar la crema dos veces.|You have to apply the cream twice.
+delicado|El vidrio es muy delicado.|Glass is very delicate.
+ancho|El río es muy ancho.|The river is very wide.
+don|Ella tiene un don para la música.|She has a gift for music.
+sacerdote|El sacerdote ora en el templo.|The priest prays in the temple.
+figura|El triángulo es una figura.|The triangle is a figure.
+corregir|La maestra va a corregir la tarea.|The teacher is going to correct the homework.
+cubo|El cubo tiene seis lados.|The cube has six sides.
+materia|Mi materia favorita es el arte.|My favorite subject is art.
+norma|Hay que respetar las normas.|One must respect the rules.
+modesto|Es un hombre muy modesto.|He is a very modest man.
+hipócrita|No seas hipócrita.|Do not be a hypocrite.
+hamburguesa|Quiero una hamburguesa con queso.|I want a hamburger with cheese.
+menudo|Es un hombre menudo y ágil.|He is a small and agile man.
+imitar|El perico sabe imitar voces.|The parakeet can imitate voices.
+el propósito|¿Cuál es el propósito del viaje?|What is the purpose of the trip?
+obligar|No me puedes obligar a comer eso.|You cannot force me to eat that.
+impedir|La lluvia nos va a impedir salir.|The rain is going to prevent us from going out.
+físico|Hago ejercicio físico.|I do physical exercise.
+sensación|Es una sensación muy bonita.|It is a very nice feeling.
+suelto|El perro anda suelto.|The dog is loose.
+bate|Le pego a la pelota con el bate.|I hit the ball with the bat.
+quinta|Es mi quinta visita.|It is my fifth visit.
+copiar|Voy a copiar la palabra en mi cuaderno.|I am going to copy the word in my notebook.
+arreglo|El arreglo del carro es caro.|The repair of the car is expensive.
+empujar|Ayúdame a empujar la puerta.|Help me push the door.
+atar|Voy a atar la cuerda al árbol.|I am going to tie the rope to the tree.
+bote|El bote está en el lago.|The boat is on the lake.
+eterno|El amor de Dios es eterno.|God's love is eternal.
+trozo|Dame un trozo de pan.|Give me a piece of bread.
+azar|Elige una carta al azar.|Pick a card by chance.
+autopista|El carro va por la autopista.|The car goes along the highway.
+retirado|Vive en un pueblo retirado.|He lives in a remote town.
+bikini|El bikini está en la maleta.|The bikini is in the suitcase.
+tsunami|El tsunami llegó a la costa.|The tsunami reached the coast.
+tatuaje|Tiene un tatuaje en el brazo.|He has a tattoo on his arm.
+grueso|Este libro es muy grueso.|This book is very thick.
+veneno|Esa planta tiene veneno.|That plant has poison.
+solamente|Solamente tengo una moneda.|I only have one coin.
+cría|La leona cuida a su cría.|The lioness takes care of her young.
+librería|Compré el libro en la librería.|I bought the book in the bookstore.
+codo|Me duele el codo.|My elbow hurts.
+tobillo|Me duele el tobillo.|My ankle hurts.
+cartón|La caja es de cartón.|The box is made of cardboard.
+afortunado|Soy un hombre afortunado.|I am a lucky man.
+hada|El hada tiene alas.|The fairy has wings.
+trazar|Voy a trazar una línea en el papel.|I am going to draw a line on the paper.
+borrador|El borrador está junto al lápiz.|The eraser is next to the pencil.
+sentencia|El juez leyó la sentencia.|The judge read the sentence.
+plancha|La plancha está muy caliente.|The iron is very hot.
+lomo|El niño va en el lomo del burro.|The boy rides on the donkey's back.
+adornar|Vamos a adornar el árbol.|Let us decorate the tree.
+vara|La maestra señala con una vara.|The teacher points with a stick.
+cachorro|El cachorro duerme mucho.|The puppy sleeps a lot.
+zurdo|Mi hermano es zurdo.|My brother is left-handed.
+termómetro|El termómetro marca treinta grados.|The thermometer reads thirty degrees.
+batir|Voy a batir los huevos.|I am going to beat the eggs.
+desodorante|El desodorante huele bien.|The deodorant smells good.
+pulsar|Hay que pulsar el botón.|You have to press the button.
+viudo|Mi abuelo es viudo.|My grandfather is a widower.
+archivar|Voy a archivar los papeles.|I am going to file the papers.
+castellano|El castellano es mi idioma.|Spanish is my language.
+rezo|El rezo es a las siete.|The prayer is at seven.
+pensión|Dormimos en una pensión.|We slept in a guesthouse.
+cocido|El cocido está muy caliente.|The stew is very hot.
+tijera|La tijera corta el papel.|The scissors cut the paper.
+suspender|Van a suspender el partido.|They are going to call off the game.
+negativa|Su negativa me sorprendió.|His refusal surprised me.
+fundir|El calor va a fundir el hielo.|The heat is going to melt the ice.
+taquilla|Compra los boletos en la taquilla.|Buy the tickets at the ticket office.
+nervio|Me lastimé un nervio.|I hurt a nerve.
+ordenada|Mi hermana es muy ordenada.|My sister is very tidy.
+principalmente|Comemos principalmente arroz.|We eat mainly rice.
+escopeta|El cazador tiene una escopeta.|The hunter has a shotgun.
+baraja|La baraja está en la mesa.|The deck of cards is on the table.
+buzo|El buzo ve muchos peces.|The diver sees many fish.
+envidiar|No debes envidiar a nadie.|You must not envy anyone.
+amarrar|Voy a amarrar el bote.|I am going to tie up the boat.
+terminar|Voy a terminar mi tarea.|I am going to finish my homework.
+arriesgar|No debes arriesgar tu vida.|You must not risk your life.
+desordenar|No debes desordenar el cuarto.|You must not mess up the room.
+puñetazo|Dio un puñetazo en la mesa.|He gave the table a punch.
+acantilado|El castillo está en el acantilado.|The castle is on the cliff.
+peine|El peine está en el baño.|The comb is in the bathroom.
+escondite|Este es mi escondite secreto.|This is my secret hiding place.
+brújula|La brújula señala el norte.|The compass points north.
+engranaje|El engranaje mueve la rueda.|The gear moves the wheel.
+la austeridad|Vive con mucha austeridad.|He lives with great austerity.
+litera|Duermo en la litera de arriba.|I sleep in the top bunk bed.
+taladro|El taladro hace mucho ruido.|The drill makes a lot of noise.
+afeitar|Mi papá se va a afeitar.|My dad is going to shave.
+cuatrocientos|Hay cuatrocientos árboles en el parque.|There are four hundred trees in the park.
+trasero|El asiento trasero es grande.|The rear seat is big.
+herradura|El caballo perdió una herradura.|The horse lost a horseshoe.
+localidad|Vivo en una localidad pequeña.|I live in a small town.
+embutido|Me gusta el pan con embutido.|I like bread with sausage.
+estrenar|Voy a estrenar mis zapatos.|I am going to wear my shoes for the first time.
+internar|Van a internar al enfermo.|They are going to admit the sick man.
+aspirar|Hay que aspirar aire limpio.|One must inhale clean air.
+encantado|Estoy encantado de conocerte.|I am delighted to meet you.
+intimidad|Respeto tu intimidad.|I respect your privacy.
+planificar|Vamos a planificar el viaje.|Let us plan the trip.
+venganza|La venganza no es buena.|Revenge is not good.
+ejemplar|Es un alumno ejemplar.|He is an exemplary student.
+cola|Hay una cola muy larga en la tienda.|There is a very long line at the shop.
+claro|Mi camisa es azul claro.|My shirt is light blue.
+real|La corona real es de oro.|The royal crown is made of gold.
+frente|Me duele la frente.|My forehead hurts.
+cambio|Te propongo un cambio.|I propose an exchange to you.
+junto|El gato duerme junto al perro.|The cat sleeps next to the dog.
+departamento|Vivo en un departamento.|I live in an apartment.
+ordenar|Voy a ordenar mi cuarto.|I am going to tidy my room.
+genio|El genio sale de la lámpara.|The genie comes out of the lamp.
+caballero|El caballero lleva una espada.|The knight carries a sword.
+recortar|Voy a recortar una estrella.|I am going to cut out a star.
+tejer|Mi abuela sabe tejer bufandas.|My grandmother knows how to knit scarves.
+bata|El doctor usa una bata blanca.|The doctor wears a white lab coat.
+perezoso|El perezoso duerme en el árbol.|The sloth sleeps in the tree.
+melena|El león tiene una melena grande.|The lion has a big mane.

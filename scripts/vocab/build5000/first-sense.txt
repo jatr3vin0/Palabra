@@ -1,0 +1,47 @@
+# THE MEANING THAT THE PICTURE SHOWS COMES FIRST (26 Dec 2026). word|English. Found by comparing every picture's order (scripts/pics/scenes.txt) with the first English of its word:
+# "banca" showed a bench and said "banking", "concha" showed a sweet bread and said "shell". Read by sentences_fix.py.
+cola|line (queue), tail
+sierra|mountain range; saw
+claro|light, clear, of course
+real|royal; real
+frente|forehead; front
+punto|dot, point
+cambio|exchange, change
+junto|next to, together
+obra|building site; work (of art)
+corte|cut; court
+puesto|stall, stand; post, position
+departamento|apartment; department
+diario|diary; daily
+ordenar|to tidy; to order
+canal|canal; channel
+cargar|to carry, to load
+combate|fight, combat
+pendiente|slope; pending
+genio|genie; genius; temper
+novio|groom; boyfriend, fiancé
+caballero|knight, gentleman
+pata|paw; leg (of an animal or table)
+cubierta|deck; cover
+caravana|camping trailer, caravan
+banca|bench; banking
+cresta|comb (of a rooster), crest
+bote|small boat; jar
+camioneta|pickup truck, van
+recortar|to cut out, to trim
+tejer|to knit, to weave
+pinza|tweezers; clip
+raya|stripe, line; ray (fish)
+bata|lab coat, robe
+esmalte|nail polish; enamel
+bengala|sparkler, flare
+perezoso|sloth; lazy
+destapar|to open, to uncover
+melena|mane, long hair
+transbordador|space shuttle; ferry
+presentar|to introduce, to present
+concha|sweet bread; shell
+carro|car; cart
+suspender|to call off, to suspend
+repente|suddenly (de repente)
+menudo|small (a menudo: often)
