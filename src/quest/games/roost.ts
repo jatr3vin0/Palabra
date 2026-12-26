@@ -5,7 +5,7 @@ import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { effect, guided } from "./coach";
 
-import { T } from "../spoken";
+
 import { clamp } from "../draw";
 import { oval, slab, ring, rider, runner, retain, type G } from "./field";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
@@ -43,7 +43,7 @@ function wing(g: G, p: Flyer, ally: boolean) {
   g.translate(p.x, p.y);
   const m = g.getTransform();
   g.scale(p.dir * 0.78 * Math.min(1.12, Math.hypot(m.b, m.d) / Math.hypot(m.a, m.c)), 0.78);
-  if (art(g, `${ally ? "ride" : "rideenemy"}${p.flap > 0 ? 2 : 1}`, 0, -14, ally ? 142 : p.mind === 2 ? 164 : 148)) {
+  if (art(g, ally ? (p.flap > 0 ? "ride2" : "ride1") : (p.flap > 0 ? "rideenemy2" : "rideenemy1"), 0, -14, ally ? 142 : p.mind === 2 ? 164 : 148)) {
     if (ally) { g.beginPath(); g.rect(-90, -190, 180, 192); g.clip(); runner(g, -9, 30, 0, "#075972"); } // (in the saddle: the legs are behind the bird)
     g.restore();
     return;
@@ -97,7 +97,32 @@ export function roost(c: GameCtx, radio = false) {
     heard.set(name, now);
     c.sfx(name, { vol, pan: clamp((x - 360) / 420, -1, 1) });
   }
-  const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const level = c.level;
+  const [skyName, stone, hazard, crown] = [
+    ["sunset", "platgrass", "cloudy", "dove1"],
+    ["r28", "platwood", "r-bigwave", "r-windmill"],
+    ["snow", "platsnow", "r-snowheap", "ice"],
+    ["lagoon", "platcloud", "r-bigwave", "e-wave"],
+    ["castle", "platbrass", "campfire", "dragonblue"],
+    ["peaks", "platcloud", "cloudy", "r-springbox"],
+    ["night", "platstone", "r-bigwave", "bat"],
+    ["cyber", "platsteel", "bolt", "portal"],
+    ["r30", "platsnow", "r-snowheap", "dragonviolet"],
+    ["volcano", "platlava", "campfire", "dragonred"],
+  ][level - 1];
+  const water = hazard === "r-bigwave", ice = stone === "platsnow";
+  const boss = level === 5 || level === 10;
+  const maxLives = c.lives;
+  const scorched = [false, false, false];
+  let breeze = false, freeze = 0, swoosh = 0, crashX = 0, crashY = 0;
+  let warningY = 0;
+  let hunt: Egg | undefined, restore = 0, broken = -1, lastDive = 0;
+  const spring = level === 2 || level === 4 || level === 6 || level >= 9;
+  const ledgeLayout = [
+    [595,595,462,360], [533,628,403,250], [670,489,569,388],
+    [450,660,534,479], [550,550,423,360], [620,413,513,280],
+    [538,655,402,504], [447,447,600,360], [645,492,386,245], [499,622,422,454],
+  ][level - 1];
   const zone = Math.floor((level - 1) / 2);
   let launch = 0,
     swoop = 0,
@@ -137,8 +162,7 @@ export function roost(c: GameCtx, radio = false) {
   let wind: Round | undefined,
     power = 0,
     notice = 0;
-  const order = [T.firstEgg, T.secondEgg, T.thirdEgg],
-    colors = ["", T.powerRed, T.grayBird, T.powerBlue];
+
   let troll = 0,
     timer = 0,
     skid = 0,
@@ -148,13 +172,19 @@ export function roost(c: GameCtx, radio = false) {
     ordinal = 1,
     perfect = true,
     rescue = 0;
-  const nestSpacing = 172;
+  const nestSpacing = 172, nestY = 682;
+  const showdown = () => wave === waves && c.progress === c.goal - 1;
+  const crownX = () => 360 + Math.sin(time * 1.36) * 202;
+  const crownY = () => 365 + Math.sin(time * 2.1) * 35;
   const nest = (i: number) => 360 + (i - 1) * nestSpacing;
   function mark() {
     if (!radio || wind || c.progress >= Math.floor((wave * c.goal) / waves) || respawn > 0) return;
-    if (launch > 0 || swoop > 0 || age < 1.35) return;
-    if (hero.y > 656) {
-      hero.y = 650;
+    if (launch > 0 || swoop > 0 || age < 1.35 || lastDive) return;
+    // The last thermal is reserved for the decisive dive.
+    if (showdown() && (rivals.length || eggs.length)) return;
+    hunt = undefined;
+    if (hero.y > nestY - 145) {
+      hero.y = nestY - 145;
       hero.vy = -285;
     }
     buffer = 0;
@@ -204,8 +234,18 @@ export function roost(c: GameCtx, radio = false) {
       return;
     }
     const ok = wind.options[i] === wind.target;
-    c.answer(ok, nest(i), 766);
+    c.answer(ok, nest(i), nestY);
     if (ok) {
+      if (c.progress === c.goal) lastDive = .94;
+      // A clean crosswind from another thermal can cool a burned nest.
+      if (scorched.some(Boolean) && !scorched[i]) breeze = true;
+      if (breeze && c.combo >= 3) {
+        breeze = false;
+        scorched[scorched.indexOf(true)] = false;
+        restore = 1.3;
+        if (c.lives < maxLives) c.lives++;
+        cue("harp", hero.x);
+      }
       shield = 1;
       power = 5.8;
       launch = 0.58;
@@ -215,8 +255,17 @@ export function roost(c: GameCtx, radio = false) {
       dive = 0;
       hero.safe = Math.max(hero.safe, power);
       notice = 1.35;
-      c.fx.burst(nest(i), 765, "#7fffe6", 13);
+      c.fx.burst(nest(i), nestY, "#7fffe6", 13);
     } else {
+      breeze = false;
+      broken = i;
+      const repeated = scorched[i];
+      scorched[i] = true;
+      if ((repeated || scorched.every(Boolean)) && !c.over) {
+        hero.vy = 380;
+        c.fx.burst(hero.x, hero.y, "#ff9530", 56);
+        c.finish(false);
+      }
       shield = 0;
       power = 0;
       notice = -1.5;
@@ -226,14 +275,15 @@ export function roost(c: GameCtx, radio = false) {
       c.fx.burst(hero.x, hero.y, "#ff5031", 34);
     }
     wind = undefined;
-    c.setPrompt({ say: "", sub: ok ? "↑" : "↶" });
+    c.setPrompt({ say: "" });
   }
   const waves = 5 + Math.floor((level - 1) / 4);
   function round() {
     wave++;
     if (wave > 1) cue("bell", 360);
     perfect = true;
-    next = wave === waves ? 3 : 19 - zone * 3;
+    warningY = 0;
+    next = level === 1 ? Infinity : wave === waves ? 3 : boss || level >= 7 ? 2.7 : 18 - zone * 2;
     dragon = -200;
     timer = 0;
     ordinal = 1;
@@ -242,16 +292,16 @@ export function roost(c: GameCtx, radio = false) {
     const offset = (wave + level) % 3;
     for (const [a, b, w] of [
       [360, 770, 240],
-      [105, 595, 165],
-      [615, 595, 165],
-      [360, 462, 140],
+      [105, ledgeLayout[0], 165],
+      [615, ledgeLayout[1], 165],
+      [360, ledgeLayout[2], 140],
     ]) {
-      const x = a === 360 ? a + (b === 462 ? (offset - 1) * 125 : 0) : a;
+      const x = b === ledgeLayout[2] ? ledgeLayout[3] + (offset - 1) * 55 : a;
       ledges.push({
         x,
         home: x,
-        wood: b === 462 || a === 105,
-        end: wave < 2 || b === 770 ? undefined : b === 462 ? 7 : a === 105 ? 12 : 19,
+        wood: b === ledgeLayout[2] || a === 105,
+        end: wave < 2 || b === 770 ? undefined : b === ledgeLayout[2] ? 7 : a === 105 ? 12 : 19,
         y: b + (a === 105 ? offset * 30 : a === 615 ? -offset * 24 : 0),
         w: w - level * 3,
         phase: b,
@@ -260,7 +310,7 @@ export function roost(c: GameCtx, radio = false) {
     if (wave === 3) {
       for (let i = 0; i < 3; i++)
         eggs.push({ x: 185 + i * 175, y: 322 + i * 24, vx: 0, vy: -50, age: -i * 0.7, gone: false, order: i + 1 });
-      if (radio) c.say(order[0]);
+      cue("tin", 360);
       return;
     }
     const n = wave === 1 ? 2 : wave === 2 ? 3 : wave === waves ? 5 : 4;
@@ -274,7 +324,7 @@ export function roost(c: GameCtx, radio = false) {
       p.arrival = 0.7 + i * (wave === waves ? 1.3 : 2.2);
       rivals.push(p);
     }
-    hero.safe = Math.max(hero.safe, 3.2);
+    hero.safe = Math.max(hero.safe, level === 1 && wave === 1 ? 6 : 3.2);
   }
   round();
   function flap() {
@@ -293,7 +343,8 @@ export function roost(c: GameCtx, radio = false) {
     hold = 0.38;
   }
   function hit() {
-    if (hero.safe > 0 || respawn > 0) return;
+    if (hero.safe > 0 || respawn > 0 || lastDive || wind) return;
+    freeze = .055;
     hero.safe = 1.6;
     hero.vy = -335;
     hero.vx *= -0.5;
@@ -330,15 +381,39 @@ export function roost(c: GameCtx, radio = false) {
           if (p.vy > 115) cue("age" in p ? "tin" : b.wood ? "landwood" : zone < 2 ? "land" : "landstone", p.x, p === hero ? 0.5 : 0.3);
           p.y = b.y - 20;
           p.vy = 0;
-          if (p === hero && b.wood && Math.abs(hero.vx) > 160) {
-            skid = 0.42;
+          if (p === hero && spring && b.home === 105 && Y + 21 < b.y && !wind) {
+            hero.vy = -574;
+            hero.flap = .18;
+            cue("boing", b.x);
+            c.fx.burst(b.x, b.y, "#8ceeff", 12);
+          } else if (p === hero && (b.wood || ice) && Math.abs(hero.vx) > (ice ? 64 : 160)) {
+            skid = ice ? .76 : .42;
             p.vx *= 0.998;
           } else p.vx *= 0.94;
         }
   }
   function tick(dt: number) {
     if (c.over) return;
+    if (freeze > 0) { freeze -= dt; return; }
     dt *= c.speed;
+    restore -= dt;
+    swoosh -= dt;
+    if (lastDive > 0) {
+      lastDive = Math.max(0, lastDive - dt);
+      hero.dir = crownX() < hero.x ? -1 : 1;
+      hero.x += (crownX() - hero.x) * Math.min(1, dt * 8);
+      hero.y += ((lastDive > .45 ? 290 : crownY()) - hero.y) * Math.min(1, dt * 12);
+      if (!lastDive) {
+        launch = power = hero.vx = hero.vy = 0;
+        cue(boss ? "thunder" : "bigdrum", hero.x, .8);
+        freeze = .07;
+        c.fx.burst(hero.x, hero.y, "#ffdf83", 60);
+        duels++;
+        won = .01;
+        cue("confetti", 360, .65);
+      }
+      return;
+    }
     if (read > 0) {
       read = reading(c, read - dt);
       return;
@@ -374,16 +449,22 @@ export function roost(c: GameCtx, radio = false) {
       timer = 6;
       troll = hero.x;
     }
-    if (timer < 4.5 && timer + dt >= 4.5) cue("fire", troll);
-    if (age > next) {
+    if (timer < 4.5 && timer + dt >= 4.5 && level > 1) cue(water ? "splash" : ice ? "glass" : hazard === "bolt" ? "zap" : hazard === "cloudy" ? "wind" : "fire", troll);
+    if (!warningY && next - age < 1.35 && !wind) {
+      warningY = clamp(hero.y, 376, 619);
+      cue("whistle", stage.l, .34);
+    }
+    if (wind && next - age < 1.35) next += dt;
+    if (age > next && !wind && warningY) {
       cue("wind", stage.l);
       dragon = -65;
-      dy = hero.y;
+      dy = warningY;
+      warningY = 0;
       next += 12;
-      if (radio && !wind) c.say(T.watchBird);
+
     }
     if (dragon >= -65 && dragon < 830) {
-      dragon += dt * 288;
+      dragon += dt * (boss ? 248 : 288) * c.calm;
       if (respawn <= 0 && Math.hypot(hero.x - dragon, hero.y - dy) < 65) {
         if (hero.dir < 0 && Math.abs(hero.y - dy) < 19 && hero.x > dragon) {
           c.extraCoins += 3;
@@ -424,6 +505,14 @@ export function roost(c: GameCtx, radio = false) {
         hero.vy = clamp((lock.y - hero.y) * 8, -340, 610);
       } else {
         swoop = 0;
+        if (hunt?.gone || (hunt && (c.held("left") || c.held("right")))) hunt = undefined;
+        if (hunt && !wind) {
+          const d = gap(hunt.x, hero.x);
+          steer = clamp((d - hero.vx * .16) / 70, -1, 1);
+          hold = .18;
+          if (hero.y > hunt.y + 33 && hero.vy > -100) flap();
+          if (hunt.y > hero.y + 48) { dive = .25; hero.vy = 350; }
+        }
         if (buffer > 0) {
           if (hero.y < 700 && hero.x >= 102 && hero.x <= 618) {
             buffer = 0;
@@ -439,12 +528,13 @@ export function roost(c: GameCtx, radio = false) {
       }
       if (Math.abs(hero.vx) > 24) hero.dir = Math.sign(hero.vx);
       slide(hero, dt);
-      if (timer < 4.5 && timer > 3.8 && hero.y > 774 && Math.abs(gap(hero.x, troll)) < 60) {
+      if (wind) { hero.y = Math.min(hero.y, nestY - 145); hero.safe = Math.max(hero.safe, .4); }
+      if (level > 1 && timer < 4.5 && timer > 3.8 && hero.y > 774 && Math.abs(gap(hero.x, troll)) < 60) {
         hit();
         hero.vy = -430;
       }
       if (hero.y > 859) {
-        cue("sizzle", hero.x);
+        cue(water ? "splash" : ice ? "glass" : hazard === "cloudy" ? "wind" : "sizzle", hero.x);
         hit();
         hero.y = 828;
         hero.vy = -422;
@@ -454,7 +544,7 @@ export function roost(c: GameCtx, radio = false) {
       if (age < p.arrival) continue;
       if (age - p.arrival < dt) {
         cue(p.mind === 1 ? "bird" : p.mind === 2 ? "whoosh" : "swish", p.x);
-        if (radio && !wind && age > 1.35 && notice === 0 && c.progress >= Math.floor((wave * c.goal) / waves)) c.say(colors[p.mind]);
+
       }
       p.safe -= dt;
       p.flap -= dt;
@@ -463,7 +553,11 @@ export function roost(c: GameCtx, radio = false) {
         hero.y +
         (p.mind === 1 ? -61 : p.mind === 2 ? 33 : Math.sin(age * 4) * 76 - 20) +
         Math.sin(age * 2 + p.mind) * 46;
-      const cap = 98 + level * 6 + wave * 11 + p.mind * 9;
+      const cap = (98 + level * 6 + wave * 11 + p.mind * 9) * c.calm;
+      if (level >= 7 && p.mind === 2 && p.y < 525 && Math.abs(d) < 86 && p.vy > 0 && p.vy < 185) {
+        p.vy = 316 * c.calm;
+        cue("swoop", p.x, .31);
+      }
       p.vx += clamp(d * 1.9 - p.vx, -dt * 238, dt * 238);
       p.vx = clamp(p.vx, -cap, cap);
       if (Math.abs(p.vx) > 10) p.dir = Math.sign(p.vx);
@@ -487,6 +581,10 @@ export function roost(c: GameCtx, radio = false) {
         lock = undefined;
         cue(wave === waves ? "bigdrum" : "pop", p.x, 0.65);
         duels++;
+        freeze = .052;
+        swoosh = .45;
+        crashX = p.x;
+        crashY = p.y;
         if (height > 40) {
           c.extraCoins++;
           c.fx.popup(hero.x, hero.y - 70, "+1", "#fce579");
@@ -529,7 +627,7 @@ export function roost(c: GameCtx, radio = false) {
         if (egg.order) {
           if (egg.order !== ordinal) perfect = false;
           ordinal++;
-          if (radio && !wind && ordinal < 4) c.say(order[ordinal - 1]);
+
           if (ordinal === 4) {
             c.extraCoins += perfect ? 9 : 3;
             if (perfect) rescue = 1;
@@ -553,7 +651,7 @@ export function roost(c: GameCtx, radio = false) {
     }
     retain(eggs, (e) => !e.gone);
     if (notice === 0) mark();
-    if (!rivals.length && !eggs.length && (!radio || c.progress >= Math.floor((wave * c.goal) / waves))) {
+    if (!lastDive && !rivals.length && !eggs.length && (!radio || c.progress >= Math.floor((wave * c.goal) / waves))) {
       if (wave === waves) {
         won = 0.01;
         cue("confetti", 360, 0.7);
@@ -580,7 +678,7 @@ export function roost(c: GameCtx, radio = false) {
     sky.addColorStop(1, "#ffa95c");
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    const painted = scene(g, ["sunset", "lagoon", "castle", "night", "volcano"][zone], zone === 2 ? 1 : 0, { bottom: 960 });
+    const painted = scene(g, skyName, 0, { bottom: 960 });
     if (!painted) oval(g, 478 - zone * 65, 535, 129, 129, "#ffda91");
     if (zone >= 3 && !painted) oval(g, 478 - zone * 65 + 29, 510, 116, 116, "#332147");
     if (zone >= 2)
@@ -594,24 +692,36 @@ export function roost(c: GameCtx, radio = false) {
       g.lineTo(stage.r + 24, 980);
       g.fill();
     }
+    g.save();
+    if (freeze > 0) g.translate(4 * Math.sin(c.t * 106), -3);
+    // Keep the horizon and danger boundary fixed during a call.
+    if (hazard === "campfire") fill(g, "edge-lava", stage.l, 868, stage.r - stage.l, stage.b - 850);
+    else for (let x = first(156); x < stage.r + 156; x += 156)
+      art(g, water ? "wave-front" : ice ? "r-snowheap" : level === 8 ? "platsteel" : "cloudy",
+        x, 924 + 7 * Math.sin(time * 2 + x), 235, { wide:true });
+    if (wind) {
+      g.beginPath();
+      g.rect(stage.l, 238, stage.r - stage.l, nestY - 310);
+      g.clip();
+    }
     for (const b of ledges) {
+      if (spring && b.home === 105) art(g, "r-springbox", b.x, b.y - 22, 50);
       if (b.end && b.end - age < 2.3) ring(g, b.x, b.y, 32, "#ff593f", 1 - (b.end - age) / 2.3);
       const X = b.x - b.w / 2;
-      const parts = Math.max(1, Math.round(b.w / 190));
-      if ([...Array(parts)].every((_, i) => fill(g, b.wood ? "platwood" : ["platgrass", "platgrass", "platstone", "platstone", "platlava"][zone], X + (i * b.w) / parts, b.y - 5, b.w / parts + 2, 50))) continue;
+      if (fill(g, b.wood && !ice ? "platwood" : stone, X, b.y - 5, b.w, 50)) continue;
       slab(g, X + 12, b.y, b.w - 24, 42, "#302147", 16);
       slab(g, X, b.y, b.w, 24, "#523659", 7);
       slab(g, X, b.y, b.w, 9, b.wood ? "#affeef" : "#fac579", 5);
       for (let j = 24; j < b.w - 12; j += 27) oval(g, X + j, b.y + 21, 4, 4, "#dc8374");
     }
-    const lava = g.createLinearGradient(0, 878, 0, 1000); lava.addColorStop(0, "#ff7a2c"); lava.addColorStop(0.35, "#d23a1c"); lava.addColorStop(1, "#5a1420");
-    g.fillStyle = lava; g.fillRect(stage.l - 20, 878, stage.r - stage.l + 40, stage.b - 860);
-    for (let j = 0; j < 40 + Math.ceil((stage.r - stage.l - 720) / 19); j++) {
-      const X = first(19) + j * 19,
-        Y = 882 + Math.sin(time * 4 + j) * 6;
-      oval(g, X, Y, 20, 12, "#ff6942");
-      oval(g, X, Y, 10, 5, "#ffd06e");
+    if ((wave === 1 && boss && age < 2.6) || showdown() || lastDive || won) {
+      const fade = Math.max(0, 1 - won * 1.6);
+      if (fade > 0) art(g, boss ? crown : "mdstar", crownX() + Math.sin(won * 4) * 59,
+        crownY() + 146 * won, (boss ? 155 : 81) * fade, { rot: won * 5 + .1 * Math.sin(5 * time) });
+      if (wave === waves && !won) ring(g, crownX(), crownY(), 82, "#ffe077");
     }
+    if (swoosh > 0) art(g, "e-boom", crashX, crashY, 184 - swoosh * 170, { alpha: Math.min(1, swoosh * 4) });
+    if (notice < 0) art(g, "e-comet", nest(broken), 812 + notice * 140, 142, {rot: 2.3});
     for (const p of rivals) {
       if (age >= p.arrival) {
         wrappedWing(g, p, false);
@@ -622,6 +732,7 @@ export function roost(c: GameCtx, radio = false) {
       } else if (p.arrival - age < 1) ring(g, p.x, p.y, 42, "#ffb396", 1 - (p.arrival - age));
     }
     for (const e of eggs) {
+      if (hunt === e) ring(g, e.x, e.y, 50, "#65fcd5");
       if (e.order) say(g, String(e.order), e.x, e.y - 50, 30);
       if (!art(g, "eggsteel", e.x, e.y, 66)) {
       oval(g, e.x, e.y, 22, 31, "#fff3c6");
@@ -637,7 +748,7 @@ export function roost(c: GameCtx, radio = false) {
       }
       wrappedWing(g, hero, true);
       textArrow(g, hero.x, hero.y - 95);
-      if (timer > 3.8) {
+      if (!won && !lastDive && level > 1 && timer > 3.8) {
         for (let i = -1; i <= 1; i++) {
           const x = troll + i * (stage.r - stage.l);
           if (x < stage.l - 65 || x > stage.r + 65) continue;
@@ -648,13 +759,13 @@ export function roost(c: GameCtx, radio = false) {
             g.beginPath();
             g.rect(x - 60, 770, 120, 105);
             g.clip();
-            art(g, "campfire", x, 912 + Math.sin(time * 12) * 5, 288);
+            art(g, hazard, x, 884 + Math.sin(time * 12) * 5, 218);
             g.restore();
           }
         }
       }
-      if (dragon >= -65 && dragon < 830) {
-        if (art(g, "bat", dragon, dy, 126, { wide: true })) ring(g, dragon + 27, dy, 14, "#ffdf54");
+      if (!lastDive && !won && dragon >= -65 && dragon < 830) {
+        if (art(g, crown, dragon, dy, 126, { wide: true })) ring(g, dragon + 27, dy, 14, "#ffdf54");
         else {
         oval(g, dragon, dy, 47, 22, "#671e37");
         for (let i = 0; i < 5; i++)
@@ -664,25 +775,33 @@ export function roost(c: GameCtx, radio = false) {
         }
       }
     }
+    if (warningY && !wind && !lastDive && !won) {
+      art(g, crown, 46, warningY, 77, { alpha:.8 });
+      ring(g, 46, warningY, 52, "#ffc767", clamp(1 - (next - age) / 1.35, 0, 1));
+    }
+    g.restore();
     slab(g, 0, 173, 720, 68, "#131634");
     say(g, "◆ " + wave + " / " + waves, 103, 206);
-    say(g, "⚔ " + duels, 342, 206);
+    for (let i = 0; i < 3; i++)
+      art(g, scorched[i] ? "r-crack" : "eggsteel", 316 + 44 * i, 207, 42 + (restore > 0 ? 6 * restore : 0));
     say(g, "◉ " + collected, 579, 206);
     if (power > 0) slab(g, 100, 230, (520 * power) / 5.8, 7, "#58ffdd");
     if (launch > 0)
       for (let i = 0; i < 7; i++) {
         const u = (launch * 1.5 + i / 7) % 1;
-        oval(g, nest(gust) + (hero.x - nest(gust)) * (1 - u), hero.y + u * (770 - hero.y), 44 * u + 9, 10, "#88ffde9c");
+        oval(g, nest(gust) + (hero.x - nest(gust)) * (1 - u), hero.y + u * (nestY - hero.y), 44 * u + 9, 10, "#88ffde9c");
       }
     if (wind)
       wind.options.forEach((w, i) => {
         const x = nest(i);
-        for (let j = 0; j < 3; j++) oval(g, x, 713 - ((c.t * 57 + j * 14) % 42), 43 - j * 6, 5, "#81fff6aa");
-        oval(g, x, 756, 67, 66, "#40396c");
-        c.item(g, w, wind!.mode, x, 756, 112, { box: 114, hl: +(c.hintOn && w === wind!.target) });
-        if (Math.abs(hero.x - x) <= 85) textArrow(g, x, 681);
+        if (scorched[i]) art(g, "r-crack", x, nestY + 87, 43);
+        for (let j = 0; j < 3; j++) oval(g, x, nestY - 43 - ((c.t * 57 + j * 14) % 42), 43 - j * 6, 5, "#81fff6aa");
+        oval(g, x, nestY, 67, 66, "#40396c");
+        c.item(g, w, wind!.mode, x, nestY, 112, { box: 114, hl: +(c.hintOn && w === wind!.target) });
+        if (Math.abs(hero.x - x) <= 85) textArrow(g, x, nestY - 75);
       });
-    if (ready || won) say(g, "✦ ✓ ✦", 360, 444, 37);
+    if (won) art(g, "bigshield", 360, 483 - 29 * Math.sin(won * 2), Math.min(208, won * 540));
+    else if (ready) art(g, "mdstar", 360, 433, 94, {rot:ready * 2});
   }
   function textArrow(g: G, x: number, y: number) {
     g.fillStyle = "#7fffee";
@@ -741,6 +860,13 @@ export function roost(c: GameCtx, radio = false) {
       if (p.y > 895 && Math.abs(p.x - 360) < 100) {
         plunge();
         return;
+      }
+      if (!wind) {
+        for (const egg of eggs) if (Math.hypot(gap(p.x, egg.x), egg.y - p.y) < 75) {
+          hunt = egg;
+          c.sfx("tick");
+          return;
+        }
       }
       if (!wind && power > 0)
         for (const r of rivals)

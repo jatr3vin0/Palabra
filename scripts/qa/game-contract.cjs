@@ -362,7 +362,8 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         const d = scene.plan(state.target < 0 ? -1 : state.marks[blind ? 0 : pick()]);
         if (d != null && d >= 0) input(["left", "up", "down", "right"][d]);
       } else if (id === "justa") {
-        const p = scene.plan(state.target < 0 || blind ? -1 : pick());
+        // Keep the no-answer flight and also try camping each of the three thermals.
+        const p = scene.plan(state.target < 0 ? -1 : blind ? (floor ?? -1) : pick());
         hold(p?.ax ?? 0, p?.down ? 1 : 0, p?.up && frames % 2 === 0);
       } else if (id === "excava") {
         const d = scene.plan(state.kit ? state.bins[blind ? 0 : pick()] : -1);
@@ -1145,7 +1146,9 @@ if (require.main === module)
           // Full release sweep also exercises stress, blind, wrong and gamepad play between milestones.
           if (process.env.LEVELS === "1-10" || [1, 5, 10].includes(level)) {
             for (const pack of ["long", "short", "text"]) cases.push({ id, level, test: "B", pack });
-            // Keep the shuffled first-option probe and also camp each physical winch floor.
+            // Keep the existing blind probes and camp each thermal or winch floor.
+            if (id === "justa")
+              for (const floor of [0, 1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "conecta") cases.push({ id, level, test: "C", pack: "normal", lane: 2 });

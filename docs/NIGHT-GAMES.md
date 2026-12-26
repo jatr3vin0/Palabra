@@ -26,7 +26,7 @@
 | vuelo | ✓ | ⚠ | | | vuelo: ten different levels, guide the flock through shifting arches and drive the dragon away |
 | bombas | ✓ | ⚠ | | | bombas: ten different levels, bank bent blasts and breach the keeper’s vault |
 | defensor | ✓ | ✓ | | | defensor: ten different levels, evacuate the valley and defend three shelters |
-| justa | ✓ | | | | justa: own sounds, clean field |
+| justa | ✓ | ⚠ | | | justa: ten different levels, bank the dive and protect three nests |
 | ladrillos | ✓ | | | | ladrillos: own sounds, clean field |
 | zona | ⚠ | | | | zona: own sounds, clean field |
 | aventura | ✓ | | | | aventura: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Justa, art.ts:10–23,40–41 and games/paint.ts:107. With several WebKit runs active, the first portrait ten.cjs capture for L2 used the fallback until the second frame. The first L5 rider also used fallback art. Both loaded in the phone shots. Prioritize the active background and mount before warming the other arenas. A normal cold L10 WebKit win had all 16 words but no named thunder or confetti in the launch trace. See sound.ts:47–51,68–73 for first-use decoding.
 
 - Bombas, sound.ts:47–51,68–73. Cold WebKit L10 win logged 15 named sleigh starts across 16 freezes, one lock and one door across two rooms and no named finale confetti. Preload these one-shot samples. All 16 words completed without overlap.
 
@@ -794,3 +796,32 @@ At 393×660 on L9 the first tap at (82,498) steered instead of locking onto the 
 L10 normal WebKit win recorded all 16 calls from start to end with no overlap and 20–58 ms to playback. A losing probe also played all six. Zap, hydraulic, whip and shatter dropped to 0.36 gain under speech. Servo, engine, shield, bell and rescue power reached the audio graph. 631/631 sampled starts with signal across the ten levels. No physical speaker test.
 
 Final build 140/140 contracts, ten WebKit taps plus three consecutive L9 repeats, 10/10 WebKit phone checks with atlas correction. No source errors, inspection, stretch, missing-picture or FAST flags. Six reckless runs, no wins and 12 crash hearts lost. Reviewed both level sheets, 40 phone frames, normal-speed wins and losses both ways on 1/5/10. On short phones the right pickup ring is still close to Up. The arrow and traveler remain visible. Check one-thumb comfort on hardware and the L7 to L8 timing dip in round three.
+
+### 25 · Justa, round two
+
+I flapped up, heard cuestan, took the shoes and tapped the next marked rider for a second strike. Very satisfying vault. Then I was left with an arrow in the speaker bar and no obvious way to catch a falling egg. All the mounted rivals look red yet the game could say gray or blue. The first five pairs of opening views repeat the same fight over orange lava. The late fight felt over before I could steer. Camping one thermal won the first armored L1 trial with four wrong calls.
+
+Considered a race along cliff faces, an escort for baby birds, a floating joust tournament and a nest defense. Picked the tournament because height, a banked dive and a stolen egg can decide the same encounter, and the arenas can teach different ways to fly.
+
+Tap an egg to pursue it or steer manually. The springs launch a rider, ice carries the landing, diving rivals rush low, a whistle and closing ring forecast the passing threat's height. The final call is held until the arena is clear. Its thermal fires the rider at the title star or dragon. On L10 I chose nuestros, missed debajo on purpose and saw the comet, a scorched egg and a lost heart. On another run I tapped the shivering child for frío on 15/16 and watched the bird strike the dragon for the shield. I then changed the exit so the dragon tumbles into the arena instead of flying behind the hearts, and cleared the suspended launch trail.
+
+Kept the original no-answer flight (0/500 wins before changes). Added a strategy to the contract for camping each of the three positions. An independent armored test won 106/500 this way before changes. A three-error limit with streak repair still allowed a 12/15 lucky run on L6. Now a second miss at a burned nest or burning all three ends the flight. Requiring three crosses for repair made the recovery test fall to 21/30. A streak of at least three including a fresh thermal now cools one and can restore a heart. All 30 recovered with a miss on call three and each fifth thereafter.
+
+Removed mismatched color calls, competing egg and bat announcements and the arrow in the word strip. First phone pass failed all ten levels. The right circle touched Up. Moved the rider's approach, dive effect, picture row, selected marker and arena clip together. Fresh start, 35 seconds of listening, turn and correct tap worked at all ten levels.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Sunset above the clouds, straight perches and protected opening joust|yes|101|3|
+|2|Windmill meadow, left spring vault above a breaking wave|yes|94|3|
+|3|Snowfield, long skid on landing and an icy shelf to the right|yes|98|3|
+|4|Lagoon, reversed climb with spring and tidal spout|yes|93|3|
+|5|Castle, brass gallery, blue dragon pass and last duel|yes|112|3|
+|6|Mountain clouds, low spring, high shelf, side gust and airborne spring box|yes|103|3|
+|7|Night crossing, steep-diving rival and bat warning|yes|109|3|
+|8|Steel arena with high wings, low middle, electric vent and passing portal|yes|104|3|
+|9|Frozen hall, spring into ice, diving riders, violet dragon|yes|111|3|
+|10|Volcano, flame jets, spring and red dragon knocked out by last call|yes|110|3|
+
+200/200 contracts, 0/1,500 armored fixed-position wins in three fresh batches, ten WebKit taps, three passes of all ten phone levels with atlas correction in separate browsers. I ended a hung extra multi-context browser and repeated separately. No source, inspector, stretch, NOPIC or FAST flags. A ten.cjs startup timed out under load, rerun succeeded. Reviewed both sheets, 40 phone frames, normal wins and losses 1/5/10 both ways. Four reckless losses, two stalls, no wins. Good pilots still finished with full hearts throughout, revisit pressure in round three.
+
+Wing beats, landings, hits, glass, gust warning, spring, coins, fire, wave bell and final drum. WebKit sampled 489/489 sources with signal during development. Both L10 wins played all 16 exact words to completion without overlap, final playback delay 17–378 ms. Cold one-shots and a fallback frame flagged above. No physical speaker test.
