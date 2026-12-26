@@ -22,7 +22,7 @@
 | 20 El Valle de la Humillación | ✓ | review | — | — | bcbfd5b3 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
 | 21 El Valle de Sombra de Muerte | ✓ | review | — | — | 4f1718b3 | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
 | 22 La Cueva a la Salida del Valle | ✓ | review | — | — | ea73724f | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
-| 23 La Posada de Gayo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
+| 23 La Posada de Gayo | ✓ | review | — | — | 5e234600 | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
 | 24 La Feria de la Vanidad | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
 | 25 El Tribunal de la Feria | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
 | 26 La Casa de Mnasón | ✓ | — | — | — | dc9c07a6 | — | — | 20/25 |
@@ -451,11 +451,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The empty hall fills with hungry friends.
 - Replay — Catch every hot dish, bounce into the flour loft and look under the tables for shards.
 - Before — 321 s. Warm painted kitchen. The first toss repeats the cave. Hot trays hit four times, twice on the first word, twice for hearts.
+- After — 218–219 s with actual clip lengths. Suyo leads to a loaf. Fly across the room on a plate, stop beside the child and share it. Trays reward catches once.
+- Checks — Both solutions recorded again. 976 prompts, 92 equipment cases, 24 policy runs, 6 wild runs, both WebKit runs, rotation and four shared runs passed. Server type errors unchanged.
+- 1–3 — Two written signs match the spoken choice. All 18 guessing runs lost. A miss shows the other sign in place. Two touch runs reached egoísta with one sharing press.
+- 4–6 — 24 words heard at least three times, 32 gate decisions. Speech 26%, 859 ms minimum gap in both films. Serving makes sense here. Retention needs a child.
+- 7–9 — Ride between spinning dishes. Five answers set the table, each with a sound and another guest. Moved the side plates away from the signs.
+- 10–12 — Whole hero, at least 62 px upright and 74 sideways. A short sharing cue before landing. I would replay to find the flour loft.
+- Open — The luggage cart has nearly ten seconds without a new word. It has jumps to play. Watch the beginner there.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Trays struck the same delivery repeatedly | 23 | side.ts collects a dish once and respects enemy slowdown. Draw the whole sweep. | paired, road-landing, road-ear |
 | A tap fell short of the first ledge. Falling rock hit after the last word. | 22 | Keep lift through a short tap. The opening throw powers crystal protection in side.ts. | road-landing, paired minute under rock, refreshed tape |
 | Steam shakes a protected runner, flood can punish waiting repeatedly | 21, 30 | Separate vent bonus from hit state and cap the approaching wave in route.ts. | paired, minute at each flood and five jump pairs |
 | Burned after the sale | 20 | Shield reflects 15 fires. Three seals wait for the move in route.ts. | paired, road-vende, road-ear |
