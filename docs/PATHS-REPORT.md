@@ -25,7 +25,7 @@
 | 23 La Posada de Gayo | ✓ | review | — | — | 5e234600 | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
 | 24 La Feria de la Vanidad | ✓ | review | — | — | cd806192 | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
 | 25 El Tribunal de la Feria | ✓ | review | — | — | 44bcfe7d | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
-| 26 La Casa de Mnasón | ✓ | — | — | — | dc9c07a6 | — | — | 20/25 |
+| 26 La Casa de Mnasón | ✓ | review | — | — | 96792113 | 4·3·3·6·7·5 | 9·9·8·8·8·8 | 20/25 |
 | 27 La Mina de Plata de Demas | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
 | 28 El Pilar de Sal | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
 | 29 El Río de Dios | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
@@ -502,11 +502,20 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — A street of strangers turns into a family of hosts. Flowers spill over the balconies.
 - Replay — Climb to the three roof shards. Find the fountain for a hint.
 - Before — 307 s. Lovely skyline. A long detour in the house before treating the first injury. Both opening instructions came too late. A tap let the bandage fall before the job was done.
+- After — 223–224 s. Open the window, ride it to the roof and tap to dress the wound. A tap lasts the whole wrap. Patient and helper stand side by side.
+- Checks — 92 scripts, 6 matching wins, 18 guessing losses, 6 wild runs, rotation and WebKit. Both films and close views. Touch on 1, 20, 25 and 26 in both browsers before the patient placement pass.
+- 1–3 — Bandage after curar and two bright hand cues. Guessing lost. Waiting for the window costs nothing.
+- 4–6 — At least three hearings each, 32% speech. Strong welcome and care. Cart ride gives a useful break from speech.
+- 7–9 — The window carries you. Answering brings five hosts out on their balconies. The roofs are vivid, the flowers small sideways.
+- 10–12 — 68 px or larger and clear. Short instructions. I would go back to ride the long rail and find the fountain.
+- Open — Check the row of faces against the best endings. Overnight recall unverified.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Quick hand tap lost between frames | all | PathGame sends the press on contact | road-landing, Chromium and WebKit |
+| Treatment stopped halfway or the patient rode above the helmet | 17, 19, 22, 23, 25, 26, 31, 33, 34, 37 | side.ts finishes one wrap while near and leaves the patient there. side-view separates both figures. | paired checks 27 pulls including 13 treatments, road-landing, close film |
 | Missed la fiebre returned as fiebre with the same learning id | 25 and other article variants | link.ts preserves the spoken form on a gate retry without changing the engine draw | road-fair seed 23 left, road-landing forced gate retry |
 | Hand lit in wrong lane but did nothing at ayer | running roads | Bind a nearby tap to one press and line up without holding the brake. First attempt delayed el guardia on 1. | paired from three lanes, 976 tasks, wild seed 23 and road 1 |
 | Travelling stall or ball hit a correct choice | 24 | Move both outside the lane in vista.ts and match contact in route.ts. | road-ear, road-landing |
