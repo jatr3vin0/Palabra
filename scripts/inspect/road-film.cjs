@@ -45,7 +45,11 @@ module.exports=async (page,k,o,dir,errors)=>{
     const tile=document.createElement('canvas');tile.width=w;tile.height=h+48
     const g=tile.getContext('2d');g.fillStyle='#131626';g.fillRect(0,0,w,h+48);g.drawImage(c,0,0,w,h)
     g.font='bold 11px sans-serif';g.fillStyle='#ffd372'
-    g.fillText(t.toFixed(1)+'s  ♥'+s.lives+'  '+s.word,3,h+13,w-6)
+    // During flight the road task stays parked on the previous word.
+    // Subtitle the recording actually played for this gate instead.
+    const gate=d.portal()?.s
+    const spoken=gate?.calls?timeline.findLast(a=>a[1]==='start')?.[2]:''
+    g.fillText(t.toFixed(1)+'s  ♥'+s.lives+'  '+(s.portal?spoken||'':s.word),3,h+13,w-6)
     const lines=timeline.slice(heard).filter(a=>a[1]==='start').map(a=>a[2])
     const active=timeline.at(-1)
     if(!lines.length&&active?.[1]==='start')lines.push(active[2])
