@@ -153,6 +153,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Clear hero and short calls. I would return for the upper wall and try to keep the shield.
 - Open — The gate still fades briefly back to the path before the prize.
 
+## 06 · La Casa del Intérprete
+
+- Story — The Interpreter shows the pilgrim what pictures can teach. Find a way into the picture at the end of the gallery.
+- Signature — A clockwork elevator, a parade of books or a plane that flies through paintings. Take the plane. The opening flight teaches how it banks.
+- Curve — Cross the fountain, free the musician, climb the library, chase the butterfly, then hang a painting before morning.
+- Big moment — Steer the plane to the last five words. Each success makes the landscape inside the frame grow brighter and nearer.
+- Surprise — Fly right through the picture and meet the Interpreter in the morning light.
+- Replay — Pick up the shard by the bell, then take the high shelves over the lift and the way above the workshop.
+- Before — Six minutes. The same shelves everywhere, seven seconds of waiting on the plane and a long interruption between finding the key and freeing the musician. Some words heard once. 26 and 29 timing failures.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
