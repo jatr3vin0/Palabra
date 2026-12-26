@@ -531,7 +531,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   at(hx,hy-6+bob,1.26,()=>{c.rotate(s.lean*.3+(s.phase==='hit'&&!s.right?Math.sin(s.t*30)*.08:0));if(!robe(c,{...main,clock:s.t,ground:true,front:false,y:0,v:0,vx:1,delay:0,done:false},true))sketch('boy',s.t)})
   world('flush',c)
   if(garden&&painter){
-   const side=s.x>.42?-1:1
+   const side=-1
    c.save();c.translate(hx+side*69,hy-4+bob);c.rotate(side*.16)
    painter.prop(c,'shield',82,93,s.t)
    for(let j=0;j<sparks;j++){
@@ -5927,7 +5927,7 @@ function vista(c                         ,g                       ,W       ,H   
    if(s.paired&&s.n>2&&!s.picking&&painter){
     const age=s.clock-s.parryAt,block=Math.max(0,1-age/1.15)
     const close=pickups.some(p=>p.art==='pulse'&&!p.taken&&p.z>z&&p.z-z<10)
-    if(close||block>0)place(s.x+(s.x>0?-.64:.64),s.y+.3,-.08,1,()=>{
+    if(close||block>0)place(s.x-.64,s.y+.3,-.08,1,()=>{
      c.save();c.rotate(-.11+.32*block);c.shadowBlur=22;c.shadowColor='#fff287'
      painter .prop(c,'shield',74+block*32,93+block*34,t);c.restore()
     })
@@ -17725,7 +17725,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    const automaticBread=course.id===1&&s.n===0&&!s.phase
    // Announce the throw as soon as the bread is in hand. Only light
    // its button at throwing distance, after the child has heard it.
-   if(!move||automaticBread||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss')now.es=''
+   // A second drum comes immediately after the first. Its lit button
+   // carries the rhythm. A repeated instruction would mask the beat.
+   const secondBeat=!side&&move==='slam'&&s.phase>0&&game.task()[3].slice(0,s.phase).some((b    )=>b.move==='slam')
+   if(!move||automaticBread||secondBeat||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss')now.es=''
   }
   lastCue=now
   const b=controls().s       ,label=String(b.nearLabel||'').toLowerCase()
