@@ -325,6 +325,13 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  }
  for(const p of pickups)if(!p.taken&&p.art!=='ramp'){
   if(p.art==='roller'){
+   if(s.paired&&painter){
+    if(!s.quiet)place(2.5*Math.sin(s.enemyTime*2.8+p.z+s.seed*.3),.05,p.z-z,1,()=>{
+     c.save();c.translate(0,-32);c.rotate(s.enemyTime*5);c.translate(0,32)
+     painter!.prop(c,'boulder',81,66,t);c.restore()
+    })
+    continue
+   }
    place(0,0,p.z-z,1,()=>{box(-205,-3,410,8,s.quiet?'#7ce4b7':'#e8553b')});
    if(!s.quiet)place(2.5*Math.sin(t*2.8+p.z+s.seed*.3),.05,p.z-z,1.3,()=>{oval(0,-32,44,35,shade);at(0,-32,1,()=>{c.rotate(t*5);line('#ac8e89',9,-30,0,30,0);line('#ac8e89',9,0,-30,0,30)})});continue
   }
@@ -483,6 +490,9 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    if(s.n===17)for(let j=0;j<2;j++)place(j?-2.95:2.95,0,17*28+8+5*j-z,1,()=>{box(-34,-107,68,107,'#45703e',9);box(-34,-108,68,16,'#b5bc63',5)});
   }
  if(s.wall){
+  if(s.paired&&painter&&64-z>=-3&&64-z<50){
+   place(-3.9,1.32+.25*Math.sin(t*3),64-z,1.2,()=>{painter!.prop(c,'cast:hipocresia',140,181,t)})
+  }
   if(s.shot)place(s.aim,1+Math.sin(s.shot*2)*1.4,5*(1.4-s.shot),.75,()=>draw(s.carry||'jug'));
   if(s.n>=22)place(0,0,680-z,2,()=>draw('cross'));
   if(s.n>=20&&s.n<22)place(-2,0,606-z,1,()=>draw('hollow'));

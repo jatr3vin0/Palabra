@@ -438,8 +438,12 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   if(auto&&d>=b.z-1.2&&Math.abs(s.x-b.x)<1)hold=true
   for(const p of pickups){
    const px=wet&&(p.art==='buoyShard'||p.art==='raft')?ferry(Math.floor(p.z/28),p.z%28,s.clock):p.x;
-   if(!p.taken&&p.art==='roller'&&Math.abs(p.z-s.z)<.54&&Math.abs(s.x)<2&&s.y<.65&&!s.quiet&&Math.abs(s.x-Math.sin(s.clock*2.8+p.z+seed*.3)*2.5)<1.05){
-    p.taken=true;if(contact('Rodillo · Salta o usa el borde',p.z)){s.slow=1.2;s.hit=.32;s.v=4;s.jumps=1;send('buzz')}if(s.done)return
+   if(!p.taken&&p.art==='roller'&&Math.abs(p.z-s.z)<.54&&Math.abs(s.x)<2&&s.y<.65&&!s.quiet&&Math.abs(s.x-Math.sin((s.paired?s.enemyTime:s.clock)*2.8+p.z+seed*.3)*2.5)<1.05){
+    p.taken=true
+    // A low marble roller carries the cart up the parapet. Keep
+    // the old arc, without a stun or damage in the middle of a word.
+    if(s.paired){s.slow=1.2;s.v=4;s.jumps=1;send('jump');continue}
+    if(contact('Rodillo · Salta o usa el borde',p.z)){s.slow=1.2;s.hit=.32;s.v=4;s.jumps=1;send('buzz')}if(s.done)return
    }
    if(!p.taken&&p.art==='pulse'&&Math.abs(p.z-s.z)<.48&&Math.abs(s.x-3.4*Math.sin(s.enemyTime*2.2+p.z))<.66&&s.y<.58){
     p.taken=true;
