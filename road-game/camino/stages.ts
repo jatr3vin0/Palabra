@@ -45,7 +45,7 @@ function stage<T extends JourneyControls>(create:(m:any,e:(kind:string,data?:any
   const before=Math.floor(main.coins/30)
   const level=create(main,emit,()=>{
    const gained=Math.max(0,Math.floor(main.coins/30)-before)
-   if(gained){main.lives+=gained;emit('speak','Treinta monedas. ¡Una vida más!')}
+   if(gained){const beforeLives=main.lives;main.lives+=gained;if(main.lives>beforeLives)emit('speak','Treinta monedas. ¡Una vida más!')}
    finish()
   })
   const advance=level.step.bind(level)

@@ -45,12 +45,12 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
    setup.sfx('shatter');s.speed=3.4
-   if(main.lives<setup.maxLives){main.lives++;s.prize='heart'}else{s.won=5*(chain+1);main.coins+=s.won;s.prize='coins'}
+   if(main.lives<Math.min(setup.maxLives,main.answerHearts??Infinity)){main.lives++;s.prize='heart'}else{s.won=5*(chain+1);main.coins+=s.won;s.prize='coins'}
    chain++
   }else{
    chain=0;setup.sfx('crash');s.shake=.55;s.speed=.35;s.prize='broken'
    // The last heart is taken after the right picture has been shown, so a loss still teaches the word.
-   if(main.shield>0&&spendProtection(main,'mistake'))setup.lose('guarded')
+   if(main.shield>0&&spendProtection(main,'mistake')){s.prize='shield';setup.lose('guarded')}
    else{
     s.last=main.lives<=1
     if(!s.last)wrongAnswer(main,()=>{},gate.es)
@@ -200,7 +200,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     const y=925-portalEase((since-.3)/.6)*45;c.save();c.globalAlpha=Math.min(1,(since-.25)*4)
     c.font='900 66px system-ui';c.textAlign='center';c.lineWidth=12;c.strokeStyle='#0a0826'
     if(s.prize==='coins'){star(W/2-52,y-22,32,'#ffd54a');c.strokeText('+'+s.won,W/2+34,y);c.fillStyle='#ffe27a';c.fillText('+'+s.won,W/2+34,y)}
-    else{const label=s.prize==='heart'?'+♥':'−♥';c.strokeText(label,W/2,y);c.fillStyle=s.prize==='heart'?'#ff7d9c':'#ff5a5a';c.fillText(label,W/2,y)}
+    else if(s.prize!=='shield'){const label=s.prize==='heart'?'+♥':'−♥';c.strokeText(label,W/2,y);c.fillStyle=s.prize==='heart'?'#ff7d9c':'#ff5a5a';c.fillText(label,W/2,y)}
     c.restore()
    }
   }else{

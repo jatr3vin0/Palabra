@@ -38,7 +38,7 @@ function spendProtection(s     ,reason                 ){
  if(s[key]<=0)return false;
  s[key]--;s.saveType=key;s.saveFx=1.8;return true
 }
-                                                                                                                                                                                                                   
+                                                                                                                                                                                                                                        
 function resolveHeartHit(s            ,emit                              ,fall=false){
  if(s.done)return 'ended'
  if((s.halo??0)>0){emit('guarded');return 'heart'}
@@ -53,6 +53,9 @@ function resolveHeartHit(s            ,emit                              ,fall=f
 }
 function wrongAnswer(s            ,emit                              ,word       ){
  if(s.done)return true
+ // Only a vocabulary mistake reduces the maximum refill. A later
+ // heart can still replace any heart lost to a fall or collision.
+ if(s.answerHearts!==undefined)s.answerHearts=Math.max(0,s.answerHearts-1)
  return takeHeart(s,emit,word)==='ended'
 }
 function takeHeart(s            ,emit                              ,answer        ){
@@ -75,11 +78,11 @@ function settleCoins(s                                  ){
 }
 
 // Install on the final wallet (spreading equipment would discard accessors).
-function limitHearts(s                            ,emit                                ,remaining=Infinity){
+function limitHearts(s                                                 ,emit                                ,remaining=Infinity){
  // Five hearts at most, or as many as the breastplate gives (up to seven).
  const most=Math.max(5,s.lives);let hearts=s.lives
  Object.defineProperty(s,'lives',{enumerable:true,get:()=>hearts,set(value       ){
-  const next=Math.max(0,Math.min(most,value,hearts+remaining))
+  const next=Math.max(0,Math.min(most,s.answerHearts??Infinity,value,hearts+remaining))
   remaining-=Math.max(0,next-hearts)
   hearts=next
   if(value>hearts){
@@ -163,12 +166,12 @@ function portal(main    ,gates             ,setup            ,finish         ){
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
    setup.sfx('shatter');s.speed=3.4
-   if(main.lives<setup.maxLives){main.lives++;s.prize='heart'}else{s.won=5*(chain+1);main.coins+=s.won;s.prize='coins'}
+   if(main.lives<Math.min(setup.maxLives,main.answerHearts??Infinity)){main.lives++;s.prize='heart'}else{s.won=5*(chain+1);main.coins+=s.won;s.prize='coins'}
    chain++
   }else{
    chain=0;setup.sfx('crash');s.shake=.55;s.speed=.35;s.prize='broken'
    // The last heart is taken after the right picture has been shown, so a loss still teaches the word.
-   if(main.shield>0&&spendProtection(main,'mistake'))setup.lose('guarded')
+   if(main.shield>0&&spendProtection(main,'mistake')){s.prize='shield';setup.lose('guarded')}
    else{
     s.last=main.lives<=1
     if(!s.last)wrongAnswer(main,()=>{},gate.es)
@@ -318,7 +321,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
     const y=925-portalEase((since-.3)/.6)*45;c.save();c.globalAlpha=Math.min(1,(since-.25)*4)
     c.font='900 66px system-ui';c.textAlign='center';c.lineWidth=12;c.strokeStyle='#0a0826'
     if(s.prize==='coins'){star(W/2-52,y-22,32,'#ffd54a');c.strokeText('+'+s.won,W/2+34,y);c.fillStyle='#ffe27a';c.fillText('+'+s.won,W/2+34,y)}
-    else{const label=s.prize==='heart'?'+♥':'−♥';c.strokeText(label,W/2,y);c.fillStyle=s.prize==='heart'?'#ff7d9c':'#ff5a5a';c.fillText(label,W/2,y)}
+    else if(s.prize!=='shield'){const label=s.prize==='heart'?'+♥':'−♥';c.strokeText(label,W/2,y);c.fillStyle=s.prize==='heart'?'#ff7d9c':'#ff5a5a';c.fillText(label,W/2,y)}
     c.restore()
    }
   }else{
@@ -1395,7 +1398,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
    if(p.taken||Math.abs(p.z-s.z)>.54||Math.abs(px-s.x)>.79)continue;
    let got=true;
    switch(p.art){
-    case 'heartShop':if(!s.brake||s.coins<10)continue;s.coins-=10;s.lives++;flash('Corazón · −10');break;case 'capGem':if(s.y<1)continue;gem();break;
+    case 'heartShop':if(!s.brake||s.coins<10||s.lives>=((s                          ).answerHearts??Infinity))continue;s.coins-=10;s.lives++;flash('Corazón · −10');break;case 'capGem':if(s.y<1)continue;gem();break;
     case 'rampGem':if(!s.loft)continue;gem();break;
     case 'bayGem':if(!s.brake)continue;gem();break;
     case 'hidden':case 'stairGem':if(!s.brake)continue;gem();s.inPocket=true;s.slow=1.9;break;
@@ -3903,7 +3906,7 @@ function platform(course         ,seed       ,send                              
     case 'railRun':s.cart=arg ;s.x=x;s.depart=x;s.fromY=y;s.rails=[x+(arg -x)*.32,x+(arg -x)*.73];return;
     case 'soar':s.travel=arg ;s.depart=s.x;s.fromY=y;s.vehicle='cape';return;
     case 'shutter':s.hatch=true;break;
-    case 'healHeart':if(s.lives<5)flash('¡Corazón! +1');s.lives++;break;
+    case 'healHeart':{const before=s.lives++;if(s.lives>before)flash('¡Corazón! +1');break}
     case 'cage':if(cage(x)>.23){refused('Espera la cabina');return}s.ladder=arg ;s.lift=true;s.x=x;return;
     case 'take':s.carry=k;break;
     case 'slide':case 'swing':s.travel=arg ;s.depart=s.x;s.fromY=s.y;s.vehicle=op;return;
@@ -3994,7 +3997,7 @@ function platform(course         ,seed       ,send                              
    if(p.art==='stopper'){s.stopper=true;p.taken=true;flash('Cabina sujeta');return}
    if(p.art==='portalV'&&(s.steady||s.room===4)){position(items[s.room].find(o=>o.art==='portalV'&&o!==p) .x,6);return}
    if(p.art==='awning'&&tray(p.x)>0){s.v=19;s.jumps=1;s.ground=false;send('jump');return}
-   if(p.art==='heartShop'&&s.coins-s.spent>=10){s.spent+=10;p.taken=true;s.lives++;flash('Corazón · −10');return}
+   if(p.art==='heartShop'&&s.coins-s.spent>=10&&s.lives<((s                          ).answerHearts??Infinity)){s.spent+=10;p.taken=true;s.lives++;flash('Corazón · −10');return}
    if(s.inn&&p.art==="stairs"){position(s.x,s.y>1?0:3);return}
    if(p.art==="cage"&&cage(p.x)<.23){s.ladder=p.opt ;s.lift=true;s.x=p.x;return}
    if(['ladder','chain','lift'].includes(p.art)){s.lift=p.art==='lift';s.ladder=p.opt ;s.x=p.x;return}
@@ -4274,7 +4277,7 @@ function platform(course         ,seed       ,send                              
    if(s.trial&&p.art==='meal'){p.taken=true;coin(2);flash('Comida · +2')}
    if(s.work&&p.art==='chair'){p.taken=true;s.halt=3;flash('Descanso · 3 s');send('good')}
    if(s.work&&p.art==='basket'){p.taken=true;coin(3);flash('Cesta · +3');send('burst','Cesta · +3')}
-   if(p.art==='mana'){p.taken=true;if(s.lives<5)flash('Maná · +1');s.lives++}
+   if(p.art==='mana'){p.taken=true;const before=s.lives++;if(s.lives>before)flash('Maná · +1')}
    if(p.art==='shard'){p.taken=true;gem()}
    if(p.art==='spring'&&s.v<=0){s.v=15;s.ground=false;send('jump')}
    if(['crate','brick','cracked','stack'].includes(p.art)){
@@ -14584,7 +14587,7 @@ function stage                           (create                                
   const before=Math.floor(main.coins/30)
   const level=create(main,emit,()=>{
    const gained=Math.max(0,Math.floor(main.coins/30)-before)
-   if(gained){main.lives+=gained;emit('speak','Treinta monedas. ¡Una vida más!')}
+   if(gained){const beforeLives=main.lives;main.lives+=gained;if(main.lives>beforeLives)emit('speak','Treinta monedas. ¡Una vida más!')}
    finish()
   })
   const advance=level.step.bind(level)
@@ -16988,6 +16991,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const say=(line       ,how    ='word',done          )=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
  const pairs=!!view&&!!host.pair
  s.paired=pairs
+ // Like the first two field courses, allow two earned hearts on top of
+ // the starting kit. The introductory roads keep their unlimited refills.
+ if(pairs&&course.id>=2)s.answerHearts=s.lives+2
  if(pairs||fieldMode(course.id))s.engaged=true
  let cards                                         
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.

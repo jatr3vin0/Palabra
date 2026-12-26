@@ -449,7 +449,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(p.taken||Math.abs(p.z-s.z)>.54||Math.abs(px-s.x)>.79)continue;
    let got=true;
    switch(p.art){
-    case 'heartShop':if(!s.brake||s.coins<10)continue;s.coins-=10;s.lives++;flash('Corazón · −10');break;case 'capGem':if(s.y<1)continue;gem();break;
+    case 'heartShop':if(!s.brake||s.coins<10||s.lives>=((s as {answerHearts?:number}).answerHearts??Infinity))continue;s.coins-=10;s.lives++;flash('Corazón · −10');break;case 'capGem':if(s.y<1)continue;gem();break;
     case 'rampGem':if(!s.loft)continue;gem();break;
     case 'bayGem':if(!s.brake)continue;gem();break;
     case 'hidden':case 'stairGem':if(!s.brake)continue;gem();s.inPocket=true;s.slow=1.9;break;

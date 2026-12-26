@@ -57,3 +57,22 @@ for(const source of entries){
 }
 assert(presses===151&&boosts===7&&sides>20)
 console.log('Paired choices:',presses,'hands-free actions,',boosts,'delayed boosts,',sides,'fall recoveries')
+
+// A late course used to give away more hearts than it asked questions.
+// Even a reward after EVERY miss cannot cancel a vocabulary loss. Falls
+// can still be healed. Starting armor adds to this allowance as usual.
+import {limitHearts,wrongAnswer,resolveHeartHit} from '../armor.ts'
+for(const start of [3,7]){
+ const wallet={lives:start,coins:0,shield:0,answerHearts:start+2}
+ const emit=()=>{}
+ limitHearts(wallet,emit)
+ for(let i=0;i<start+1;i++){
+  resolveHeartHit(wallet,emit)
+  wallet.lives++
+  assert.equal(wallet.lives,Math.min(start,start+2-i))
+  assert.equal(wrongAnswer(wallet,emit,'vende'),false)
+  wallet.lives++
+ }
+ assert.equal(wallet.lives,1)
+ assert.equal(wrongAnswer(wallet,emit,'vende'),true)
+}

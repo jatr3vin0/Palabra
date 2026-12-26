@@ -37,7 +37,7 @@ export function spendProtection(s     ,reason                 ){
  if(s[key]<=0)return false;
  s[key]--;s.saveType=key;s.saveFx=1.8;return true
 }
-                                                                                                                                                                                                                   
+                                                                                                                                                                                                                                        
 export function resolveHeartHit(s            ,emit                              ,fall=false){
  if(s.done)return 'ended'
  if((s.halo??0)>0){emit('guarded');return 'heart'}
@@ -52,6 +52,9 @@ export function resolveHeartHit(s            ,emit                              
 }
 export function wrongAnswer(s            ,emit                              ,word       ){
  if(s.done)return true
+ // Only a vocabulary mistake reduces the maximum refill. A later
+ // heart can still replace any heart lost to a fall or collision.
+ if(s.answerHearts!==undefined)s.answerHearts=Math.max(0,s.answerHearts-1)
  return takeHeart(s,emit,word)==='ended'
 }
 function takeHeart(s            ,emit                              ,answer        ){
@@ -74,11 +77,11 @@ export function settleCoins(s                                  ){
 }
 
 // Install on the final wallet (spreading equipment would discard accessors).
-export function limitHearts(s                            ,emit                                ,remaining=Infinity){
+export function limitHearts(s                                                 ,emit                                ,remaining=Infinity){
  // Five hearts at most, or as many as the breastplate gives (up to seven).
  const most=Math.max(5,s.lives);let hearts=s.lives
  Object.defineProperty(s,'lives',{enumerable:true,get:()=>hearts,set(value       ){
-  const next=Math.max(0,Math.min(most,value,hearts+remaining))
+  const next=Math.max(0,Math.min(most,s.answerHearts??Infinity,value,hearts+remaining))
   remaining-=Math.max(0,next-hearts)
   hearts=next
   if(value>hearts){
