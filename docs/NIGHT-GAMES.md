@@ -3,7 +3,7 @@
 | Game | R1 | R2 | R3 | R4 | Last commit subject |
 | --- | --- | --- | --- | --- | --- |
 | conecta | ✓ | | | | conecta: own sounds, clean field |
-| parejas | | | | | |
+| parejas | ✓ | | | | parejas: own sounds, clean field |
 | bandejas | | | | | |
 | aviones | | | | | |
 | piedras | | | | | |
@@ -69,3 +69,4 @@
 Checks use the local static build and Chromium. Each R1 tick requires visual ten-level review, a clean src type filter, the default contract and the six portrait and landscape inspections at levels 1, 5 and 10. Sound evidence comes from the event log, not listening. Commit subjects identify the containing commit without a self-referencing hash.
 
 - **conecta** Five streets grow across the phone so even the last board fits a thumb after rotation. Switches, rising electrical pulses, rewinds and a district surge replace duplicate answer notes. Direct decoy taps now register. Both ten-level views reviewed, no FAST. 31 contract cases, six clean inspections.
+- **parejas** Cards ripple closed and sonar flips them back gradually to prevent full-frame cuts. Rings pass behind the deck. Card slides, shuffles, glass, clock, coin and wave cues replace repeated generic ticks and double rewards. 28 contract cases, six clean inspections.

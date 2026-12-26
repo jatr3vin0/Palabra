@@ -37,6 +37,7 @@ export const parejas: GameDef = mission({
       open: number;
       done: boolean;
       flash: number;
+      reveal: number;
     };
     const rank = tier(ctx);
     const duel = false;
@@ -77,7 +78,7 @@ export const parejas: GameDef = mission({
           z.flash = 1.6;
       }
       if (best) best.flash = 1.55;
-      ctx.sfx("good");
+      ctx.sfx("pop", { vol: 0.45, pan: (ox - 360) / 500 });
     }
     let flips = 0,
       run = 0,
@@ -89,6 +90,7 @@ export const parejas: GameDef = mission({
     const chest = new Set<string>();
     let cards: Cd[] = [],
       preview = 0,
+      closing = 0,
       lock = 0,
       first: Cd | null = null;
     onSurge(ctx, () => {
@@ -100,6 +102,7 @@ export const parejas: GameDef = mission({
     function deal() {
       cursor = 0;
       board++;
+      if (board > 1) ctx.sfx("shuffle", { vol: 0.55 });
       clock = 0;
       mist = 0;
       preview = 3.25;
@@ -129,6 +132,7 @@ export const parejas: GameDef = mission({
         open: 0,
         done: false,
         flash: 0,
+        reveal: 0,
       }));
     }
     deal();
@@ -137,29 +141,39 @@ export const parejas: GameDef = mission({
     const buffered: Cd[] = [];
     const flip = (c: Cd) => {
       if (ctx.over || c.done || c === first) return;
-      if (preview > 0) preview = 0;
+      if (preview > 0) {
+        closing = Math.min(preview, 0.82);
+        preview = 0;
+        ctx.sfx("slide", { vol: 0.42 });
+      }
       cursor = cards.indexOf(c);
       if ((preview > 0 || lock > 0) && !ctx.over && !c.done && c !== first && !buffered.includes(c)) {
-        if (buffered.length < 2) buffered.push(c);
-        ctx.sfx("tick");
+        if (buffered.length < 2) {
+          buffered.push(c);
+          ctx.sfx("tick", { vol: 0.36 });
+        }
         return;
       }
       if (ctx.over || preview > 0 || lock > 0 || c.done || c.open > 0.5 || c === first) return;
       if (c.hazard === 1) {
         c.hazard = 0;
+        ctx.sfx("glass", { vol: 0.52 });
         ctx.fx.burst(c.x + 94, c.y + 85, "#91eafd", 22);
-        ctx.sfx("tick");
         ice = 2;
       }
       if (c.hazard === 2) {
         for (const a of cards) if (a !== c && !a.done && Math.abs(a.x - c.x) + Math.abs(a.y - c.y) < 225) a.flash = 1.3;
+        ctx.sfx("blow", { vol: 0.5 });
         ctx.fx.burst(c.x + 94, c.y + 85, "#ff8222", 25);
       }
-      if (c.hazard === 3) ice = 7;
+      if (c.hazard === 3) {
+        ice = 7;
+        ctx.sfx("clock", { vol: 0.5 });
+      }
       c.hazard = 0;
       flips++;
       c.open = 0.5;
-      ctx.sfx("flip");
+      ctx.sfx("flip", { vol: 0.58, pan: (c.x + W / 2 - 360) / 500 });
       if (!first) {
         ctx.say(c.w.es);
         ctx.setPrompt({ say: c.w.es, sub: "♫" });
@@ -182,6 +196,7 @@ export const parejas: GameDef = mission({
         rival = Math.max(0, rival - 0.05);
         if (run % 3 === 0) {
           eyes++;
+          ctx.sfx("coins", { vol: 0.55 });
           ctx.extraCoins += 3;
           ctx.fx.popup(360, 480, "★ +3", "#fff290");
         }
@@ -191,7 +206,7 @@ export const parejas: GameDef = mission({
         ping(c);
         if (cards.every((a) => a.done)) {
           ctx.fx.confetti(720);
-          ctx.sfx("win");
+          if (ctx.progress + 1 < ctx.goal) ctx.sfx("confetti", { vol: 0.55 });
         }
         rival = Math.max(0, rival - 0.08);
         ctx.answer(true, c.x + W / 2, c.y + H / 2, c.w);
@@ -229,9 +244,11 @@ export const parejas: GameDef = mission({
         if (rank === 3 && board > 1 && clock > 12) {
           mist = 3;
           clock = 0;
-          ctx.sfx("tick");
+          ctx.sfx("wave", { vol: 0.4 });
         }
+        if (preview > 0.82 && preview <= dt + 0.82) ctx.sfx("slide", { vol: 0.45 });
         preview -= dt;
+        closing = Math.max(0, closing - dt);
         if (preview <= 0 && lock <= 0 && buffered.length) {
           const card = buffered.shift()!;
           if (cards.includes(card)) flip(card);
@@ -252,7 +269,7 @@ export const parejas: GameDef = mission({
               [a.x, b.x] = [b.x, a.x];
               [a.y, b.y] = [b.y, a.y];
               a.flash = b.flash = 1;
-              ctx.sfx("tick");
+              ctx.sfx("shuffle", { vol: 0.58 });
             }
           }
         }
@@ -264,7 +281,10 @@ export const parejas: GameDef = mission({
           }
         }
         for (const c of cards) {
+          // Sonar can expose a whole row at once. Turn the cards over
+          // instead of flashing a wall of white into view for a frame.
           c.flash = Math.max(0, c.flash - dt);
+          c.reveal = clamp(c.reveal + (c.flash > 0 ? 1 : -1) * dt * 3.6, 0, 1);
           if (c.open > 0 && c.open < 1) c.open = Math.min(1, c.open + dt * 7);
         }
       },
@@ -280,14 +300,6 @@ export const parejas: GameDef = mission({
           g.arc(i % 2 ? 694 : 22, y, 5 + (i % 7), 0, 6.29);
           g.stroke();
         }
-        if (rank < 2)
-          txt(
-            g,
-            "✦ " + loot,
-            stage.wide ? 648 : 360,
-            stage.wide ? 197 : 816,
-            { size: stage.wide ? 24 : 36, color: "#b7ffee" },
-          );
         g.fillStyle = "#07182f";
         rr(g, 34, 180, 643, 35, 12);
         g.fill();
@@ -296,16 +308,34 @@ export const parejas: GameDef = mission({
         g.fillRect(188, 191, 296 * rival, 11);
         g.fillStyle = "#54e7bb";
         g.fillRect(188 + 296 * rival, 191, 296 * (1 - rival), 11);
-        txt(g, "◉ ×" + eyes, stage.wide ? 548 : 580, 196, { size: 28, color: "#aaffff" });
+        txt(g, "✦ " + loot, 630, 196, { size: 25, color: "#b7ffee" });
+        txt(g, "◉ ×" + eyes, 534, 196, { size: 28, color: "#aaffff" });
         if (sinking > 0) {
           g.fillStyle = "#ff482855";
           g.fillRect(0, 1000 - sinking * 420, 720, 420);
         }
+        // Let the pulse travel through the gaps, behind every answer.
+        if (sonar > 0) {
+          g.save();
+          g.lineWidth = 5;
+          g.strokeStyle = "#92ffff";
+          g.globalAlpha = sonar * 0.55;
+          for (let j = 0; j < 2; j++) {
+            g.beginPath();
+            g.arc(ox, oy, 6 + j * 62 + (1.25 - sonar) * 436, 0, 6.29);
+            g.stroke();
+          }
+          g.restore();
+        }
         for (const c of cards) {
-          const up = preview > 0 || c.done || c.open > 0.5 || c.flash > 0;
+          // Turn the deck down in a ripple, keeping a tapped card face up.
+          const delay = (c.x - 40) / 215 * 0.18 + (c.y - 226) / 164 * 0.05;
+          const turn = Math.max(c.reveal, clamp((Math.max(preview, closing) - delay) / 0.31, 0, 1));
+          const exposed = c.done || c.open > 0;
+          const up = turn > 0.5 || exposed;
           g.save();
           g.translate(c.x + W / 2, c.y + H / 2);
-          const k = c.done ? 1 : c.open > 0 && c.open < 1 ? Math.abs(Math.cos(c.open * Math.PI)) : 1;
+          const k = exposed ? (c.done ? 1 : Math.abs(Math.cos(c.open * Math.PI))) : Math.abs(Math.cos(turn * Math.PI));
           g.scale(Math.max(0.05, k), 1);
           if (mist > 0 && c.y === 390 && !up && !ctx.hintOn) {
             card(g, -W / 2, -H / 2, W, H, { fill: "#91a2b7", fill2: "#546d90", r: 23 });
@@ -344,18 +374,6 @@ export const parejas: GameDef = mission({
           }
           if (c.hazard > 0 && !up) txt(g, signs[c.hazard], c.x + 164, c.y + 29, { size: 35, color: "#fff" });
         }
-        if (sonar > 0) {
-          g.save();
-          g.lineWidth = 5;
-          g.strokeStyle = "#92ffff";
-          g.globalAlpha = sonar * 0.55;
-          for (let j = 0; j < 2; j++) {
-            g.beginPath();
-            g.arc(ox, oy, 6 + j * 62 + (1.25 - sonar) * 436, 0, 6.29);
-            g.stroke();
-          }
-          g.restore();
-        }
       },
       dir(d) {
         const at = cards[cursor];
@@ -372,8 +390,9 @@ export const parejas: GameDef = mission({
       },
       dbg: () => ({ cards, cursor, first: cards.indexOf(first!), lock, preview }),
       down(p) {
-        if (p.y < 225 && p.y > 160 && p.x > 476 && eyes > 0) {
+        if (p.y < 225 && p.y > 160 && p.x > 476 && p.x < 590 && eyes > 0) {
           eyes--;
+          ctx.sfx("open", { vol: 0.5 });
           preview = 1.6;
           return;
         }

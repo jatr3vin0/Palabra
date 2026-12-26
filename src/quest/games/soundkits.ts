@@ -8,4 +8,5 @@ export type Kit = Partial<Record<"pop" | "flip" | "tick" | "jump" | "win" | "bad
 export const GENERAL: Required<Kit> = { pop: "pop", flip: "swish", tick: "tap", jump: "jump", win: "win", bad: "wrong", hit: "soft" };
 export const KITS: Record<string, Kit> = {
   conecta: { pop: "zap", flip: "switch", tick: "metalsmall", jump: "field", win: "levelup", bad: "zapbig", hit: "tin" },
+  parejas: { pop: "drip", flip: "card", tick: "chip", jump: "slide", win: "cheer", bad: "splash", hit: "bubbles" },
 };
