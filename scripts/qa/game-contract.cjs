@@ -384,7 +384,10 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           if (controller) button(4);
           else document.getElementById("pal-power").click();
         }
-        const p = scene.plan(state.supply && !blind ? pick() : 0);
+        // Nieve places the engine options on physical posts. Blind play
+        // always goes to the leftmost visible post, regardless of word order.
+        const left = state.boxes.reduce((best, b, i) => b.x < state.boxes[best].x ? i : best, 0);
+        const p = scene.plan(state.supply && !blind ? pick() : left);
         hold(p?.dx ?? 0, p?.dy ?? 0, !!p?.fire);
       } else if (id === "selva") {
         const {
