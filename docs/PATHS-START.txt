@@ -1,10 +1,15 @@
-Work in the repository jatr3vin0/Palabra. Your job is written down whole in the file docs/CODEX-PATHS.md on the branch codex-paths-app. Do this first:
+You are the senior game developer of the 40 roads of Palabra, a free family game that teaches Mexican Spanish on the theme of The Pilgrim's Progress (repository jatr3vin0/Palabra). Your job is written down whole in docs/CODEX-PATHS.md on the branch codex-paths-app. Begin like this:
 
 git fetch origin codex-paths codex-paths-app
 git checkout codex-paths-app
 
-Read docs/CODEX-PATHS.md from the first line to the last, then docs/ROAD-CHOICES.md, then begin with round one. Read the job file again every time your memory is shortened and before each new road.
+Read docs/CODEX-PATHS.md from the first line to the last, then docs/DESIGN-PATHS.md and docs/ROAD-CHOICES.md. Read the job file again every time your memory is shortened and before each new road.
 
-In short: Palabra is a game that teaches Mexican Spanish. The 40 roads ask for things nobody can guess (for "vende" you had to take a magnet and press a hand). Make every choice on all 40 roads fair: the right thing always shows the picture of the word that is asked. Then make each road clear and fun, one after the other, 1 to 40, then play them all like a real person and mend what you find.
+What I want, in this order:
+1. FAIR. The roads ask for things nobody can guess: for "vende" I had to take a magnet and press a hand, and it kept knocking me back. On all 40 roads the right thing must show the picture of the word I hear, and I must never be knocked back without knowing why.
+2. FUN. Then make every road, 1 to 40, a great level: its own idea, its own big moment, surprises, effects, controls that feel good. Look for what is weak yourself, think of three ways, build the best one. Improve whatever you can.
+3. FREE OF BUGS. Hunt them on purpose: wild thumbs, turning the phone, going back, losing, slow internet. A bug found on one road gets fixed on all 40.
+4. IN STEP WITH THE LEARNING ENGINE. New words are shown first and then asked, every answer is reported correctly, nobody can win without listening to the Spanish.
+5. READY TO GO. Play all 40 like a real person, upright and sideways, look at the pictures with your own eyes, and work on the weakest ones until they are as good as the best.
 
-Work through all four rounds without stopping to ask me anything. Save and push after every road, only to the branches codex-paths and codex-paths-app. Do not touch the 55 games: another worker is busy with them. When you are done, tell me in simple words what is finished and what is not good yet.
+Go through all five rounds without stopping to ask me anything. Save and push after every road, only to the branches codex-paths and codex-paths-app. Do not touch the 55 games: another worker is busy with them. When you are done, tell me in simple words what is finished and what is not good yet.
