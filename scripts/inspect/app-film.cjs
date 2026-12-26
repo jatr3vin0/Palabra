@@ -3,6 +3,9 @@
 // Real clock, real media, fresh profile. No lesson, win, reward or save is injected.
 const fs = require('fs'), pw = require('playwright'), z = require('zlib')
 const [,, o, dir, limit='3600'] = process.argv, engine = process.env.BROWSER || 'chromium'
+// TRIP=1 records finer frames around changes, through arrival at place four.
+// Seed 24 matches the recorded road controls in the paths inspector.
+const trip=!!process.env.TRIP
 const land = o === 'l', viewport = land ? { width:741,height:323 } : { width:393,height:750 }
 const read = f => {
   const file = 'road-game/camino/'+f
@@ -38,6 +41,26 @@ async function film() {
     }
   })
   try{
+    if(trip)await p.addInitScript(()=>{
+      window.__pathSeed=24
+      // The market also tosses one independent coin per object pair, AFTER
+      // cloning its layout. Match the inspector's .93 for just those tosses.
+      // Leave the word selector, rewards, clock and all other randomness alone.
+      // fieldCourse captures its random function before it clones the layout.
+      const clone=window.structuredClone, original=Math.random
+      let remaining=0
+      Math.random=()=>remaining>0&&remaining-- ? .93 : original()
+      window.structuredClone=function(value,...args){
+        const copy=clone.call(window,value,...args)
+        if(copy?.id===2&&Array.isArray(copy.sections)&&copy.sections.every(s=>Array.isArray(s.words))){
+          remaining=copy.sections.reduce((n,room)=>n+room.words.length,0)
+          Math.random=original
+          queueMicrotask(()=>{remaining=0})
+          window.structuredClone=clone
+        }
+        return copy
+      }
+    })
     await p.goto(url); await p.waitForFunction(()=>window.__quest)
     const t0=await p.evaluate(()=>performance.now())
     const frames=[], sounds=new Map(), save=async()=>{
@@ -45,7 +68,7 @@ async function film() {
       for(const v of r.voices)v.text=names[v.src]||v.src
       fs.writeFileSync(dir+'/film.json',JSON.stringify({t0,frames,sounds:[...sounds.values()],...r,errs}))
     }
-    let due=t0, prev='', since=t0, last=0, path=0, shot=0
+    let due=t0, prev='', since=t0, last=0, path=0, shot=0, nextFrame=0, lastDetail='', change=0
     // These are touches on the visible phone only. Never advance the save to get past a stuck replay.
     const touch=async(x,y,label,screen)=>{
       const file=(++shot)+'.jpg'
@@ -57,6 +80,7 @@ async function film() {
     while(true){
       const s=await p.evaluate(skip=>{
         const q=__quest, m=[...document.querySelectorAll('[data-meet]')].at(-1), stage=[...document.querySelectorAll('[data-stage]')].at(-1)?.dataset.stage
+        const beat=document.querySelector('[data-beat]')?.dataset.beat
         const road=document.querySelector('[data-path]')?.dataset.path
         const c=q.session(), game=c&&!c.over&&!road&&!m&&document.body.dataset.screen==='play'
         if(game&&window.game_!==c){window.game_=c;window.count_=(window.count_||0)+1}
@@ -81,7 +105,7 @@ async function film() {
           document.querySelector('[data-stage=result] .pal-next')||document.querySelector('.pal-next'))
         const r=target?.getBoundingClientRect()
         const visible=r&&target.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
-        return {now:performance.now(),stage, task:road&&window.__path?.run?.state().task, road:+road||0,ready:!!window.__path?.run?.debug&&window.__path!==window.lastPath, game:game&&q.ready()?window.count_:0,
+        return {now:performance.now(),stage,beat, task:road&&window.__path?.run?.state().task, road:+road||0,ready:!!window.__path?.run?.debug&&window.__path!==window.lastPath, game:game&&q.ready()?window.count_:0,
           screen:m?[m.dataset.meet,m.dataset.now].join(' '):stage||road&&'road '+road||game&&c.def.id||document.body.dataset.screen,
           label:target?.ariaLabel||target?.dataset.word||target?.dataset.find||target?.innerText.split('\n')[0],
           point:visible&&[r.x+r.width/2,r.y+r.height/2], events:actions.splice(0),sounds:q.sounds.slice(-40),
@@ -93,9 +117,24 @@ async function film() {
       if(!s.road)path=0
       if(s.road&&s.ready&&s.road!==path){
         const k=s.road-1, rows=JSON.parse(z.gunzipSync(read('replays/'+k+'.gz'))), extra=JSON.parse(read('journeys/controls.json'))[k]
-        await p.evaluate(([rows,extra,audit])=>{
+        await p.evaluate(([rows,extra,audit,market])=>{
           window.lastPath=__path
           const run=__path.run,d=run.debug()
+          // Road 3's older input recording walks into a stone. The current game also
+          // needs an Action press before pushing. Time that press on the physics tick.
+          if(market){
+            const game=d.game,step=game.step
+            let selected=-1
+            game.step=function(...args){
+              const goal=game.goal(),s=d.s
+              if(!s.done&&!s.delay&&!s.phase&&goal?.[3]==='push'&&s.n!==selected&&Math.abs(s.x-goal[0])<1.18&&Math.abs(s.y-goal[1])<1){
+                selected=s.n
+                run.input.setDown(true);run.input.setDown(false)
+                actions.push({at:performance.now(),tap:'action'})
+              }
+              return step.apply(this,args)
+            }
+          }
           if(audit){
             const host=__path.link.config.host,gates=host.gates
             host.gates=(...args)=>{
@@ -133,11 +172,17 @@ async function film() {
             requestAnimationFrame(drive)
           }
           drive()
-        },[rows,extra,!!process.env.SKIP]);path=s.road
+        },[rows,extra,!!process.env.SKIP,trip&&k===2]);path=s.road
       }
-      const age=s.now-since, tap=s.point&&age>1200&&s.now-last>1450
+      const age=s.now-since
+      const detail=(s.screen.split(' ')[0])+' '+(s.beat||'')+' '+s.route+' '+s.wins
+      if(detail!==lastDetail){change=s.now;lastDetail=detail;nextFrame=s.now}
+      const near=trip && (s.now-change<1850 || ['hub','result','chest','title'].includes(s.screen))
+      const arrived=trip&&s.route===3&&s.screen==='hub'&&s.label
+      const tap=!arrived&&s.point&&age>1200&&s.now-last>1450
       const solve=s.game&&age>850&&s.now-last>650
-      if(s.now>=due||tap||solve||s.events.length){
+      if(s.now>=due||tap||solve||s.events.length||near&&s.now>=nextFrame){
+        nextFrame=s.now+215
         const file=(++shot)+'.jpg'
         const action=await p.evaluate(({solve,word})=>{
           if(!solve)return ''
@@ -153,12 +198,12 @@ async function film() {
           setTimeout(()=>p.mouse.up().catch(()=>{}),hold)
         }
         await p.screenshot({path:dir+'/'+file,quality:65,timeout:8000})
-        frames.push({file,at:s.now,screen:s.screen,tap:tap?s.label:action,events:s.events})
+        frames.push({file,at:s.now,screen:s.screen,...(trip?{route:s.route,wins:s.wins,beat:s.beat,near}:{}),tap:tap?s.label:action,events:s.events})
         if(tap||solve)last=s.now
         if(s.now>=due)due+=2000
         if(shot%10===0)await save()
       }
-      if(t>=+limit || (s.wins>=6&&s.route>=2&&age>1050&&!process.env.HOUR)){await save();break}
+      if((arrived&&age>2500)||t>=+limit || (!trip&&s.wins>=6&&s.route>=2&&age>1050&&!process.env.HOUR)){await save();break}
       if(age>16000&&shot%10===0){
         fs.writeFileSync(dir+'/state.json',JSON.stringify(await p.evaluate(()=>({
           buttons:[...document.querySelectorAll('button')].map(b=>[b.ariaLabel,b.innerText]),game:__quest.session()?.def?.id,word:__quest.session()?.cur?.es,stage:document.body.dataset.screen
@@ -207,6 +252,23 @@ async function film() {
       }
       if(age>180000&&!s.game&&!s.road){await save();throw Error('stalled '+id)}
       await p.waitForTimeout(s.road?62:92)
+    }
+    if(trip){
+      const assert=require('node:assert/strict')
+      const last=frames.at(-1)
+      assert.deepEqual([last.route,last.wins,last.screen],[3,6,'hub'],'did not arrive at fourth place')
+      assert.deepEqual([...new Set(frames.filter(f=>f.screen.startsWith('road ')).map(f=>f.screen))],['road 1','road 2','road 3'])
+      assert.deepEqual([...new Set(frames.filter(f=>f.screen==='result').map(f=>[f.route,f.wins].join('/')))],
+        ['1/0','1/1','1/2','1/3','2/3','2/4','2/5','2/6','3/6'])
+      if(frames.some(f=>f.beat)){
+        for(let i=1;i<=3;i++){
+          const stops=frames.filter(f=>f.route===i&&f.screen==='hub')
+          const n=(i-1)*3
+          assert.deepEqual([...new Set(stops.filter(f=>!f.beat).map(f=>f.wins))],i===3?[n]:[n,n+1,n+2,n+3])
+          assert.ok(stops.some(f=>f.beat==='arrival'))
+          if(i<3)assert.ok(stops.some(f=>f.beat==='unlock'&&f.wins===n+3))
+        }
+      }
     }
     if(errs.length)throw Error(errs.join(', '))
   }finally{await b.close()}

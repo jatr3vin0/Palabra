@@ -94,5 +94,9 @@ const B = "min-h-[88px] min-w-[88px] rounded-3xl px-5 text-[28px] font-extrabold
 
 /** Three lamps: one lights with each game won at a stop. */
 export function Wins({ n, size = 30, of = 3 }: { n: number; size?: number; of?: number }) {
-  return <span className="inline-flex gap-1.5 align-middle" data-wins={n}>{Array.from({ length: of }).map((_, i) => <span key={i} className={`rounded-full border-4 ${i < n ? "border-amber-500 bg-amber-300 shadow-[0_0_12px_#fcd34d]" : "border-slate-400 bg-slate-200/60"}`} style={{ width: size, height: size }} />)}</span>;
+  return <span className="inline-flex items-center rounded-full bg-[#0a1433]/90 px-1 align-middle" data-wins={n}>
+    {Array.from({ length: of }, (_, i) => <span key={i} className={i < n ? "drop-shadow-[0_0_7px_#ffc846]" : "rounded-full bg-slate-500/60 brightness-125 grayscale"}>
+      <Art n="lamp" px={size} />
+    </span>)}
+  </span>;
 }

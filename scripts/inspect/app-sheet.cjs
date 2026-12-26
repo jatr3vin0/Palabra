@@ -1,4 +1,4 @@
-// node scripts/inspect/app-sheet.cjs ../before-p docs/app/before-p [screen regexp]
+// node scripts/inspect/app-sheet.cjs ../before-p docs/app/before-p [screen regexp or @changes]
 // One scrollable film. Split only the thumbnail atlas to keep every file below 250 kB.
 // Requires Python 3 + Pillow. No network, absolute paths or screenshot data in the captions.
 const {execFileSync}=require('child_process')
@@ -19,7 +19,10 @@ for i,v in enumerate(d['voices']):
     if end-v['at']+120<v['duration']*1000: cuts.append((time(v['at']),v['text']))
     if i+1<len(d['voices']) and d['voices'][i+1]['at']<end-20: overlaps.append(time(v['at']))
 for i,f in enumerate(frames):
-    if len(sys.argv)>3 and not re.search(sys.argv[3],f['screen']): continue
+    if len(sys.argv)>3:
+        if sys.argv[3]=='@changes':
+            if not f.get('near') and not (i+1<len(frames) and frames[i+1].get('near')): continue
+        elif not re.search(sys.argv[3],f['screen']): continue
     t=f['at']; b=frames[i+1]['at'] if i+1<len(frames) else t+2000
     a=frames[i-1]['at'] if i else d['t0']
     sound=[e['name'] for e in d['sounds'] if t<=e['at']<b]
@@ -30,7 +33,8 @@ for i,f in enumerate(frames):
             lines.append(esc(v['text'])+f" <small>{v['duration']:.2f}s"+(' cut' if end-v['at']+120<v['duration']*1000 else '')+'</small>')
     taps=[time(e['at'])+' '+e['tap'] for e in f.get('events',[])]
     if f.get('tap'): taps.append(f['tap'].replace('👧','girl'))
-    label=f'<b>{time(t)}s · {esc(f["screen"])}</b><em>{esc(" / ".join(taps)) or "—"}</em>'+(' · '.join(lines) or '—')+'<div>'+esc(', '.join(sound) or '—')+'</div>'
+    scene=f['screen']+(' · '+f['beat'] if f.get('beat') else '')
+    label=f'<b>{time(t)}s · {esc(scene)}</b><em>{esc(" / ".join(taps)) or "—"}</em>'+(' · '.join(lines) or '—')+'<div>'+esc(', '.join(sound) or '—')+'</div>'
     pictures.append(src/f['file']);cards.append(label)
 assert cards
 land=Image.open(pictures[0]).width>500

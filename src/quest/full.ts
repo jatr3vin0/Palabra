@@ -17,6 +17,12 @@ export function fitGlass(shell: HTMLElement, vw: number, vh: number, s: number):
   set("--uw", v.w + "px"); set("--uh", v.h + "px"); set("--uz", String(v.u / s));
 }
 export const GLASS_CSS = `
+ @media(prefers-reduced-motion:no-preference){
+  .pal-pass{pointer-events:none;position:absolute;inset:0;z-index:999;background:radial-gradient(ellipse at center,#ffe99955,#50286699);animation:pal-pass .38s ease-out both}
+  @keyframes pal-pass{to{opacity:0}}
+  [data-stage]>[data-lid]{animation:pal-rise .28s ease-out both}
+  @keyframes pal-rise{from{opacity:.6;transform:translateY(20px)}}
+ }
  @keyframes pal-fill{from{transform:scaleX(0)}}
  @keyframes pal-bob{50%{transform:translateY(-9px)}}
  .pal-rattle{animation:pal-rattle 1.1s ease-in-out infinite}@keyframes pal-rattle{0%,46%,100%{transform:none}54%{transform:translateY(-14px) rotate(-6deg)}64%{transform:translateY(-16px) rotate(6deg)}74%{transform:translateY(-8px) rotate(-4deg)}84%{transform:rotate(3deg)}}

@@ -18,6 +18,10 @@ The default boy floated above two tiny choices. Choosing a pilgrim and closing b
 
 ## For Claude
 
+- The market shuffles each pair separately from the road seed. The saved inputs can stall at agua or lago, and the stone at piedra now needs Action. The film driver matches the recorded layout and presses Action. Please update the reference replay. No evidence of a blocked manual route.
+- One sideways start showed controls on a blank road before the first draw. Preloading the paintings during departure removed it in both final films. Check the road canvas on slow connections. The media probe still flags short road segments, including salta and sigue upright. Some flags are buffering within one clip.
+- The legacy 60% rule in store.ts can offer the next road with fewer than three wins. Neither new player triggered it. The app continues to respect that saved progress.
+
 - WebKit fails keep.cjs “the phone is full” with a zero-length event diary, on both the original and revised build. At full capacity keep.ts has no diary space to reclaim. Chromium passes all 23. Check actual writing and recovery on a full iPhone.
 
 - The engine reserves two order slots per ordinary road lesson. The first entry in roads-teach.json lists 16 orders and 25 words but omits both desvía and alto. Introduce later cues as they come up on the road.
@@ -127,3 +131,11 @@ Each target had appeared and a matching recording had finished before the questi
 To repeat, serve a static build, set QUEST_URL and run app-film.cjs with SKIP=1 HOUR=1 QUICK=1 for p and l in separate output folders. Pass both folders to app-prompts.cjs with COMPLETE=1 and to app-phrase-replay.cjs. All three scripts are under scripts/inspect.
 
 WebKit opened all 81 films, including 7,746 frames from these two runs. The largest file was 214,124 bytes. Ten browser regression suites passed on the final static build.
+
+## One journey to place four
+
+Before, results bypassed the place and the next button changed colour and meaning. Now the hero walks in, one lamp shines for each win, and the third opens the gate. Stars show score. The green button points to the next game or road. Losing lights nothing. Leaving and returning tomorrow keeps the same step.
+
+Compare app/connections-before-{p,l}.html with app/connections-{p,l}.html. Full runs are app/four-places-{p,l}.html. Two fresh Chromium saves reached Aldea de la Moralidad in 30m52s and 31m07s. Each ran three roads, won three games twice and stopped with the next game ready. Recorded controls and game solvers, real clock and media, no progress injected. Repeat with TRIP=1 QUICK=1 and app-film.cjs, then app-sheet.cjs with @changes for the short version.
+
+4,493 frames and 1,284 media playing events, zero overlaps. The two sideways ¡Excelente! fragments were one start and one end in the voice log. WebKit opened all 87 sheets. Chromium and WebKit passed rotation, retry, mid-game exit, next-day reload and gate checks. Both phone layouts passed screens and bare. No physical iPhone or child playtest.

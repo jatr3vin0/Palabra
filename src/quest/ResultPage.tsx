@@ -56,11 +56,12 @@ export function ResultPage({ r, wide, said, summary, extra, main, doors, say }: 
             ))}
           </div>
         )}
-        <div className={`flex flex-wrap items-center justify-center gap-3 ${doors.length < 4 ? "[[data-wide]_&]:flex-nowrap" : ""}`}>
-          {extra}{main}
-          <div className={`flex justify-center gap-3 ${main && doors.length < 4 ? "w-full [[data-wide]_&]:w-auto" : "w-full"}`}>
-            {doors.map((d) => <button key={d.es} onClick={d.go} className="flex min-h-[96px] min-w-[120px] max-w-[210px] flex-1 flex-col items-center justify-center gap-0.5 rounded-[24px] bg-white px-2 py-1.5 text-center text-[22px] font-extrabold leading-[1.05] text-slate-800 shadow-[0_5px_0_rgba(0,0,0,.35)] active:translate-y-[3px]">{d.pic ? <Pic e={d.pic} px={52} /> : <Art n={d.art ?? ""} px={52} e={d.e} />}<span>{d.es}</span></button>)}
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {extra}
+            {doors.map((d) => <button key={d.es} aria-label={d.es} onClick={d.go} className="grid h-[90px] w-[90px] place-items-center rounded-full border-2 border-cyan-100/50 bg-[#10204f] shadow active:scale-95">{d.pic ? <Pic e={d.pic} px={62} /> : <Art n={d.art ?? ""} px={62} e={d.e} />}</button>)}
           </div>
+          {main}
         </div>
     </StagePage>
   );
