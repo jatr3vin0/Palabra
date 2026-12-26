@@ -507,7 +507,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    const automaticBread=course.id===1&&s.n===0&&!s.phase
    // Announce the throw as soon as the bread is in hand. Only light
    // its button at throwing distance, after the child has heard it.
-   if(!move||automaticBread||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss')now.es=''
+   // A second drum comes immediately after the first. Its lit button
+   // carries the rhythm. A repeated instruction would mask the beat.
+   const secondBeat=!side&&move==='slam'&&s.phase>0&&game.task()[3].slice(0,s.phase).some((b:any)=>b.move==='slam')
+   if(!move||automaticBread||secondBeat||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss')now.es=''
   }
   lastCue=now
   const b=controls().s as any,label=String(b.nearLabel||'').toLowerCase()

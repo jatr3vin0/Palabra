@@ -461,7 +461,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    if(s.paired&&s.n>2&&!s.picking&&painter){
     const age=s.clock-s.parryAt,block=Math.max(0,1-age/1.15)
     const close=pickups.some(p=>p.art==='pulse'&&!p.taken&&p.z>z&&p.z-z<10)
-    if(close||block>0)place(s.x+(s.x>0?-.64:.64),s.y+.3,-.08,1,()=>{
+    if(close||block>0)place(s.x-.64,s.y+.3,-.08,1,()=>{
      c.save();c.rotate(-.11+.32*block);c.shadowBlur=22;c.shadowColor='#fff287'
      painter!.prop(c,'shield',74+block*32,93+block*34,t);c.restore()
     })

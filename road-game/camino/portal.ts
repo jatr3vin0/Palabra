@@ -410,7 +410,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   at(hx,hy-6+bob,1.26,()=>{c.rotate(s.lean*.3+(s.phase==='hit'&&!s.right?Math.sin(s.t*30)*.08:0));if(!robe(c,{...main,clock:s.t,ground:true,front:false,y:0,v:0,vx:1,delay:0,done:false},true))sketch('boy',s.t)})
   world('flush',c)
   if(garden&&painter){
-   const side=s.x>.42?-1:1
+   const side=-1
    c.save();c.translate(hx+side*69,hy-4+bob);c.rotate(side*.16)
    painter.prop(c,'shield',82,93,s.t)
    for(let j=0;j<sparks;j++){
