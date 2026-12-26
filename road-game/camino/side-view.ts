@@ -240,12 +240,39 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    line('#2e2739',size*.18,x,y+size,x+3*size,y+size*1.6,x+6*size,y)
   }
   still=false;
+  if(painter&&s.paired){
+   // At the first ledge Great-heart catches a ripple from the giant.
+   // Use the same stone and ember trail again at full size by the cart.
+   const pulse=(x:number,y:number,k:number)=>{
+    if(X(x)>W+size*2||X(x)<-size*4)return
+    c.save();c.translate(X(x),Y(y));c.scale(k,k)
+    const light=c.createRadialGradient(0,0,0,0,0,size*1.7)
+    light.addColorStop(0,'#ff4020');light.addColorStop(1,'#fa230000')
+    c.fillStyle=light;c.fillRect(-size*2,-size*2,size*4,size*4)
+    for(let j=0;j<3;j++){
+     c.save();c.translate(size*j*.65,-size*.17*Math.abs(Math.sin(s.enemyTime*12+j)))
+     c.globalAlpha=1-j*.22
+     painter.prop(c,'fire',size*(1.05-j*.23),size*(1.16-j*.23),t);c.restore()
+    }
+    c.restore()
+   }
+   if(!s.n&&s.x<14){
+    const x=Math.max(3.7,9.6-s.enemyTime*6)
+    pulse(x,0,.63)
+    c.save();c.translate(X(4.6),Y(3))
+    painter.prop(c,'guard',size*1.72,size*2.3,t);c.restore()
+   }
+   if(s.cart&&s.room===3){
+    for(const x of s.rails)if(x>s.x-.55)pulse(x,s.fromY,.59)
+   }
+   if(move==='waveJump'&&s.shock)pulse(s.shock,0,1.1)
+  }
   if(s.room===3&&s.counter<3){
    const u=clamp(s.x+4,58,99);
    // He waits on the horizon while the player helps somebody (bread for the leper), and comes close for his own fight: whoever stands near is who the words speak of.
    const fight=['waveJump','retreat','bossLatch'].includes(g.goal()[3] as string),near=lens.giant=clamp((lens.giant??+fight)+(fight?dt:-dt)*1.3,0,1),k=near*near*(3-2*near);
    at(X(u+(1-k)*2.4),Y(-.7+(1-k)*1.1),size*.03+(Math.min(size*.064,(Y(-.7)-top-8)/136)-size*.03)*k,()=>draw('maul',s.enemyTime));
-   if(g.goal()[3]==='waveJump'){
+   if(g.goal()[3]==='waveJump'&&!(painter&&s.paired)){
     for(let j=0;j<3;j++)poly('#ff5738',X(s.shock+j*.52),Y(0),X(s.shock+.27+j*.52),Y(.9-j*.2),X(s.shock+.6+j*.52),Y(0));
    }
    if(g.goal()[3]==='retreat'){
