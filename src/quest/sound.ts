@@ -23,12 +23,14 @@ let busy: number[] = [];
 const where = (): string => ((window as unknown as { __HERO_BASE?: string }).__HERO_BASE || "/hero/").replace(/hero\/$/, "sfx/");
 const DUCK = 0.36; // how loud the sounds are while the narrator speaks
 
+/** Names a game asked for before the file was here: opened the moment it comes, so the first hit of a game is heard too. */
+const wanted = new Set<string>();
 /** Fetches the file and opens the mixer; safe to call again and again. The first touch wakes it on a phone. */
 export function warmSounds(): void {
   if (typeof window === "undefined") return;
   if (!loading) {
     loading = true;
-    fetch(`${where()}sounds.bin`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))).then((b) => { file = b; }).catch(() => { window.setTimeout(() => { loading = false; }, 8000); });
+    fetch(`${where()}sounds.bin`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))).then((b) => { file = b; const w = [...wanted]; wanted.clear(); preload(w); }).catch(() => { window.setTimeout(() => { loading = false; }, 8000); });
   }
   if (ac) return;
   try {
@@ -46,6 +48,7 @@ export function warmSounds(): void {
 /** Opens the recordings a game is about to need, so the first one is not late. */
 export function preload(names: string[]): void { for (const n of names) for (let i = 0; i < (TAKES[n]?.length ?? 0); i++) open(n, i); }
 function open(name: string, i: number): AudioBuffer | null {
+  if (!file || !ac) wanted.add(name);
   const got = ready.get(name) ?? ready.set(name, []).get(name)!;
   if (got[i] !== undefined || !ac || !file) return got[i] ?? null;
   got[i] = null;

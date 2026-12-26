@@ -1,5 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
-import { Fit } from "./Fit";
+import { Ask, Fit } from "./Fit";
 import { silenced } from "./heard";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, sfx, type Dir, type Hud, type Prompt, type Result } from "./engine";
@@ -528,7 +528,7 @@ export function QuestApp(): ReactNode {
                     <>
                       <div className="flex items-center gap-3">
                         <div className="text-[56px] leading-none">{pictureOf(vill.last.es, vill.last.emoji) ? <Pic e={pictureOf(vill.last.es, vill.last.emoji)} px={64} /> : "✨"}</div>
-                        <div className="min-w-0 flex-1"><Fit text={vill.last.es} max={38} className="font-extrabold leading-tight text-slate-800" /><Gloss en={vill.last.en} /></div>
+                        <div className="min-w-0 flex-1"><Fit own text={vill.last.es} max={38} className="font-extrabold leading-tight text-slate-800" /><Gloss en={vill.last.en} /></div>
                         <button aria-label="Escuchar" className="pointer-events-auto h-[88px] w-[88px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(touchLine(vill.last!.es, vill.last!.say))}>🔊</button>
                       </div>
                       <div className="mt-1 text-[24px] font-bold leading-snug text-teal-800">{vill.last.say}</div>
@@ -596,10 +596,6 @@ export function QuestApp(): ReactNode {
             {screen === "play" && !pathRun && (
               <>
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2 [[data-wide]_&]:gap-1.5">
-                  {/* how far it is to the goal: a thin line on top, as on the roads */}
-                  <div data-goal className="absolute -top-[10px] left-1 right-1 h-[9px] overflow-hidden rounded-full bg-white/60 shadow-inner">
-                    <div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-emerald-400 transition-all duration-300" style={{ width: `${hud ? (hud.progress / hud.goal) * 100 : 0}%` }} />
-                  </div>
                   <button aria-label="Salir" className={`${BTN2} !min-h-0 !min-w-[70px] shrink-0 !px-0 !py-1 !text-[28px]`} onClick={exitGame}>✕</button>
                   {hud && !curGame.startsWith("examen") && (
                     <div className="flex h-[52px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-white/80 px-3 text-[26px] font-extrabold text-rose-600 [[data-wide]_&]:gap-0.5 [[data-wide]_&]:px-2 [[data-wide]_&]:text-[23px]">
@@ -607,18 +603,19 @@ export function QuestApp(): ReactNode {
                       <Guards key={curGame} shield={hud.shield} revive={hud.revive} className="text-sky-800" />
                     </div>
                   )}
-                  <div className={`ml-auto flex h-[52px] shrink-0 items-center whitespace-nowrap rounded-full px-3 text-[24px] font-extrabold [[data-wide]_&]:px-2 [[data-wide]_&]:text-[21px] ${featuredNow ? "bg-fuchsia-500 text-white" : "bg-white/80 text-amber-700"} ${goldenActive() ? "ring-4 ring-amber-300 shadow-[0_0_18px_#fcd34d]" : ""}`}>{goldenActive() ? "🌟" : "⭐"}{hud?.score ?? 0}{featuredNow && <span className="text-[18px]"> ×2</span>}</div>
+                  {/* the coins, and behind them how far it is to the flag: the plate fills up with every right answer */}
+                  <div data-goal className={`relative flex h-[52px] min-w-fit flex-1 items-center overflow-hidden whitespace-nowrap rounded-full px-3 text-[24px] font-extrabold [[data-wide]_&]:px-2 [[data-wide]_&]:text-[21px] ${featuredNow ? "bg-fuchsia-500 text-white" : "bg-white/80 text-amber-800"} ${goldenActive() ? "ring-4 ring-amber-300 shadow-[0_0_18px_#fcd34d]" : ""}`}><span className={`absolute inset-y-0 left-0 transition-all duration-500 ${featuredNow ? "bg-fuchsia-300/50" : "bg-gradient-to-r from-amber-300 to-emerald-300"}`} style={{ width: `${hud?.progress ? 8 + (hud.progress / hud.goal) * 92 : 0}%` }} /><span className="relative flex items-center">{goldenActive() ? "🌟" : "⭐"}{hud?.score ?? 0}{featuredNow && <span className="text-[18px]"> ×2</span>}</span><span className="relative ml-auto pl-2"><Art n="e-flag" px={34} e="🏁" /></span></div>
                 </div>
                 {prompt && (
                   <div className="pointer-events-auto absolute left-3 right-3 top-[76px] flex items-center gap-3 rounded-3xl bg-white/92 px-4 py-2 shadow-lg">
                     <button aria-label="Escuchar" className="h-[60px] w-[60px] shrink-0 rounded-full bg-teal-500 text-[30px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => { const scene = eng.current?.scene; if (scene?.replay) scene.replay(); else say(prompt.say); }}>🔊</button>
                     {prompt.emoji && <div className="text-[54px] leading-none"><Pic e={prompt.emoji} px={54} /></div>}
-                    <div className="min-w-0 flex-1 leading-tight">
-                      {prompt.es && <Fit text={prompt.es} max={38} className="font-extrabold text-slate-800" />}
-                      {prompt.sub && <Fit text={prompt.sub} max={34} className="font-extrabold text-orange-700" />}
-                      {!prompt.es && !prompt.sub && !prompt.emoji && <div role="img" aria-label={SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? T.shootWord : T.tapWord} className="text-[40px] leading-none">👂&nbsp;<span className="text-slate-400">▸</span>&nbsp;{SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? "🎯" : "👆"}</div>}
-                      <Gloss en={prompt.en} />
-                    </div>
+                    {(() => { // Spanish on top, its English under it; a sign (♫ ⚡ ◆) stands alone; nothing yet = "listen, then touch"
+                      const { es, sub } = prompt, sign = sub && !/[\p{L}\d]/u.test(sub) ? sub : "", spanish = es ?? (sub && sub === prompt.say ? sub : undefined), asked = !sign && sub && sub !== spanish ? sub : undefined, help = S().immersion < 2 ? prompt.en : undefined;
+                      if (spanish || asked) return <Ask es={spanish} en={asked ?? help} asked={!!asked} wide={wide} />;
+                      if (sign) return <div data-ask className="min-w-0 flex-1 whitespace-nowrap text-[34px] font-extrabold leading-none text-orange-700">{sign}</div>;
+                      return <div className="min-w-0 flex-1 leading-tight">{!prompt.emoji && <div role="img" aria-label={SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? T.shootWord : T.tapWord} className="text-[40px] leading-none">👂&nbsp;<span className="text-slate-400">▸</span>&nbsp;{SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? "🎯" : "👆"}</div>}<Gloss en={prompt.en} /></div>;
+                    })()}
                     <button aria-label="Pista" disabled={!hud || hud.hints <= 0} className="h-[60px] shrink-0 rounded-2xl bg-amber-300 px-3 text-[26px] font-extrabold text-amber-900 shadow-[0_4px_0_#b7791f] active:translate-y-[2px] disabled:opacity-35" onClick={() => (eng.current?.session as Session | null)?.useHint()}>💡{hud ? hud.hints : 0}</button>
                   </div>
                 )}

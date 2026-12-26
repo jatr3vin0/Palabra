@@ -183,7 +183,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
             {spoken && <span className="meet-hand absolute -bottom-3 -right-2 text-[52px]" aria-hidden>👆</span>}
           </span>
           <span className={wide ? "max-w-[46vw] text-left" : "w-[88vw] text-center"}>
-            <Fit text={item.es} max={wide ? 58 : 62} className="font-black leading-none text-white" />
+            <Fit own text={item.es} max={wide ? 58 : 62} className="font-black leading-none text-white" />
             {en && <span data-en className="mt-1 block text-[26px] font-bold text-cyan-200">{english(item)}</span>}
             {use && <span className={`mt-3 flex flex-col rounded-[22px] bg-[#0b1747]/60 px-3 py-2 ${wide ? "" : "items-center text-center"}`}><span className={`flex w-full ${wide ? "" : "justify-center"}`}><Strip tiles={pieces(use.es).map((p) => ({ ...p, help: p.word?.id === item.id ? 1 : (Math.min(1, help(p)) as 0 | 1) }))} wide={false} gold={item.es} size={0.86} /></span>{en && use.en && <span data-en className="mt-1 text-[15px] font-bold leading-tight text-cyan-200">{use.en}</span>}</span>}
           </span>

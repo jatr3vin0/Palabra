@@ -1,3 +1,4 @@
+// @ts-nocheck: a small tool run by bun, not a part of the app
 // Which voice line is needed first (1 = the first road): the link sends its voice packs in this order. Writes ranks.json to $WORK.
 const R=import.meta.dir+"/../../src/quest/";
 const { ALL_WORDS, sentenceOf } = await import(R+"words"); const { STATIONS } = await import(R+"stations"); const { questLines } = await import(R+"corpus"); const { T } = await import(R+"spoken"); const { GAMES } = await import(R+"games"); const { ZONES } = await import(R+"hub");

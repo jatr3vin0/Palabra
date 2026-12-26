@@ -1,3 +1,4 @@
+// @ts-nocheck: a small tool run by bun, not a part of the app
 /** Writes docs/FIRST-500.md from the engine's own data (never by hand, so it can not lie): bun scripts/vocab/first500md.ts */
 const mem = new Map<string, string>(); Object.assign(globalThis, { localStorage: { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v), removeItem: (k: string) => void mem.delete(k) } });
 const { ALL_WORDS } = await import("../../src/quest/words"), { STATIONS } = await import("../../src/quest/stations"), { roadPlan, howWords, HOW } = await import("../../src/quest/lesson"), { stationGames } = await import("../../src/quest/kits"), { GAME_BY_ID } = await import("../../src/quest/games");

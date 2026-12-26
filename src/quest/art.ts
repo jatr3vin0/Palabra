@@ -8,7 +8,7 @@ const ART = artJson as unknown as Record<string, [number, number]>;
 const base = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
 const pics = new Map<string, HTMLImageElement | null>(), again = new Map<string, number>();
 export function artPic(path: string): HTMLImageElement | null {
-  const got = pics.get(path); if (got !== undefined) return got;
+  const got = pics.get(path); if (got !== undefined) { if (!got && !hush) quiet.delete(path); return got; }
   if (typeof Image === "undefined" || (again.get(path) ?? 0) > Date.now()) return null;
   pics.set(path, null); const im = new Image(); im.onload = () => pics.set(path, im); im.onerror = () => { pics.delete(path); again.set(path, Date.now() + 900); }; im.src = `${base()}${path}.webp`; return null;
 }
@@ -16,11 +16,11 @@ export function artPic(path: string): HTMLImageElement | null {
 export const artComing = (): number => { let n = 0; for (const [p, im] of pics) if (!im && !quiet.has(p)) n++; return n; };
 /** Fetches paintings quietly, three at a time: what comes later in a game (its boss, the next world). */
 const quiet = new Set<string>(), later: string[] = [];
-let busy = 0;
+let busy = 0, hush = false; // hush: warmArt is asking, not the game
 export function warmArt(paths: string[]): void {
   if (typeof Image === "undefined") return;
   for (const p of paths) if (!pics.has(p) && !later.includes(p)) later.push(p);
-  const pump = () => { while (busy < 3 && later.length) { const p = later.shift()!; if (pics.has(p)) continue; busy++; quiet.add(p); artPic(p); const look = () => { if (pics.get(p) || !pics.has(p)) { quiet.delete(p); busy--; pump(); } else window.setTimeout(look, 60); }; look(); } };
+  const pump = () => { while (busy < 3 && later.length) { const p = later.shift()!; if (pics.has(p)) continue; busy++; quiet.add(p); hush = true; artPic(p); hush = false; const look = () => { if (pics.get(p) || !pics.has(p)) { quiet.delete(p); busy--; pump(); } else window.setTimeout(look, 60); }; look(); } };
   pump();
 }
 export const hasArt = (name: string): boolean => !!ART[name];

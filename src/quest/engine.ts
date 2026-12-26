@@ -159,11 +159,11 @@ export class Engine {
   /** NO GAME STARTS BEFORE ITS PICTURES ARE THERE. While `gate` is set, the first picture of the game is painted again and again under a cover (that asks for everything it shows), nothing moves and no touch counts. */
   /** true once the first picture of the game is complete (the inspector waits for it) */
   get ready(): boolean { return !this.gate; }
-  private gate: { from: number; till: number; frames: number; most: number; open: number } | null = null;
+  private gate: { from: number; /** real time: 7 s after the last picture that came, 30 s at most */ till: number; end: number; last: number; frames: number; most: number; open: number } | null = null;
   private coming(): number { return artComing() + picsComing() + (heroComing() ? 1 : 0) + (emoReady() ? 0 : 1); }
   private cover(g: CanvasRenderingContext2D, now: number): void {
-    const q = this.gate!, left = this.coming(), W = this.canvas.width, H = this.canvas.height; q.frames++; q.most = Math.max(q.most, left);
-    if (!q.open && ((q.frames > 2 && !left) || now > q.till)) { q.open = now; if (now - q.from > 900) this.scene?.replay?.(); this.session?.warm(); warmArt(((gameArt as Record<string, string[]>)[this.session?.def.id ?? ""] ?? [])); }
+    const q = this.gate!, left = this.coming(), W = this.canvas.width, H = this.canvas.height; q.frames++; q.most = Math.max(q.most, left); if (left < q.last) q.till = Date.now() + 7000; q.last = left;
+    if (!q.open && ((q.frames > 2 && !left) || Date.now() > Math.min(q.till, q.end))) { q.open = now; if (now - q.from > 900) this.scene?.replay?.(); this.session?.warm(); warmArt(((gameArt as Record<string, string[]>)[this.session?.def.id ?? ""] ?? [])); }
     const fade = q.open ? 1 - (now - q.open) / 220 : now - q.from < 160 ? 0 : 1; // a phone that has everything shows no cover at all
     if (q.open && fade <= 0) { this.gate = null; return; }
     if (fade <= 0) return;
@@ -253,7 +253,7 @@ export class Engine {
   setScene(sc: Scene | null): void {
     this.scene?.destroy?.();
     this.scene = sc;
-    this.gate = sc && this.session ? { from: performance.now(), till: performance.now() + 7000, frames: 0, most: 0, open: 0 } : null;
+    this.gate = sc && this.session ? { from: performance.now(), till: Date.now() + 7000, end: Date.now() + 30000, last: 0, frames: 0, most: 0, open: 0 } : null;
     this.ptr.down = false;
   }
   held(d: Dir): boolean {

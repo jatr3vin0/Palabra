@@ -4,6 +4,7 @@ engine.ts fetches them quietly as soon as the game has started, so that a boss o
 import json, os, re
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."); G = f"{R}/src/quest/games/"; D = f"{R}/src/quest/data/"; ART, CAST = (json.load(open(D + f)) for f in ("art.json", "cast.json")); out = {}
 def names(src):
+    src = re.sub(r'\b(?:sound|play|playNote|sfx|fx|preload)\(\s*"[a-z0-9-]+"', '', src)  # the name of a sound is not a picture
     got = set(re.findall(r'"([a-z][a-z0-9-]+)"', src)); r = [f"art/{n}" for n in sorted(got) if n in ART and not n.startswith("icon-")] + [f"cast/{n}" for n in sorted(got) if n in CAST]
     for p in set(re.findall(r'`([a-z][a-z0-9-]*)\$\{', src)): r += [f"art/{n}" for n in ART if n.startswith(p)] + [f"cast/{n}" for n in CAST if n.startswith(p)]
     return r

@@ -1,3 +1,4 @@
+// @ts-nocheck: a small tool run by bun, not a part of the app
 /**
  * Simulates a learner for a year to test the learning engine (src/quest/srs.ts) against a no-scheduling baseline.
  *   bun scripts/sim-srs.ts [promptsPerDay=40] [days=365]

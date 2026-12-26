@@ -49,7 +49,7 @@ export function ResultPage({ r, wide, said, summary, extra, main, doors, say }: 
             {words.map((w) => (
               <button data-own key={w.id} onClick={() => say(w.es)} className={`relative flex min-h-[88px] flex-col items-center justify-center rounded-[22px] bg-white px-1.5 pb-1.5 pt-2 shadow-[0_4px_0_rgba(0,0,0,.35)] ring-4 active:scale-95 [[data-wide]_&]:flex-row [[data-wide]_&]:gap-2 [[data-wide]_&]:px-2 [[data-wide]_&]:py-1 ${w.wrong ? "ring-orange-400" : "ring-emerald-400"}`}>
                 <Pic e={w.emoji} px={wide ? 66 : 76} />
-                <span className="w-full min-w-0 [[data-wide]_&]:flex-1"><Fit text={w.es} max={27} min={18} className="text-center font-extrabold leading-[1.1] text-slate-800 [[data-wide]_&]:text-left" />{help && <span data-en className="block"><Fit text={w.en.split(/[;(]/)[0].trim()} max={20} min={17} className="text-center font-semibold leading-[1.1] text-slate-500 [[data-wide]_&]:text-left" /></span>}</span>
+                <span className="w-full min-w-0 [[data-wide]_&]:flex-1"><Fit own text={w.es} max={27} min={18} className="text-center font-extrabold leading-[1.1] text-slate-800 [[data-wide]_&]:text-left" />{help && <span data-en className="block"><Fit text={w.en.split(/[;(]/)[0].trim()} max={20} min={17} className="text-center font-semibold leading-[1.1] text-slate-500 [[data-wide]_&]:text-left" /></span>}</span>
               </button>
             ))}
           </div>

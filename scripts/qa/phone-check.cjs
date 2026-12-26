@@ -42,7 +42,7 @@ const EN =
 function watch([id, level, src]) {
   const EN = new RegExp(src, "i"),
     eng = (window.ENG = new Set()),
-    fill = CanvasRenderingContext2D.prototype.fillText;
+    fill = window.fill0_ || CanvasRenderingContext2D.prototype.fillText;
   let tiles;
   const tiled = id === "frases" || id === "deletrea";
   let chipWidth, chipToken;
@@ -282,6 +282,16 @@ async function check(b, id, level) {
     er = [];
   p.on("pageerror", (e) => er.push(e.message));
   await p.addInitScript(iosAudio);
+  // The engine keeps its own copy of fillText from the start: from the first line on, every call goes through one door that watch() can listen at.
+  await p.addInitScript(() => {
+    const P = CanvasRenderingContext2D.prototype,
+      f = (window.fill0_ = P.fillText);
+    let now = f;
+    const door = function (...a) {
+      return now.apply(this, a);
+    };
+    Object.defineProperty(P, "fillText", { configurable: true, get: () => door, set: (v) => (now = v) });
+  });
   await p.goto(URL);
   await p.waitForFunction(() => window.__quest, null, { timeout: 40000 });
   await p.evaluate(() => {
@@ -416,7 +426,9 @@ async function check(b, id, level) {
 }
 (async () => {
   const manifest = await (await fetch(new globalThis.URL("voice-clips/manifest.json", URL))).json();
-  const atlas = await fetch(new globalThis.URL("pictos/s5.webp", URL));
+  // any sheet of word pictures that exists in this build (the numbers change when pictures are painted again)
+  const sheet = require("fs").readdirSync(require("path").join(__dirname, "../../public/pictos")).find((f) => /^s\d+\.webp$/.test(f));
+  const atlas = await fetch(new globalThis.URL("pictos/" + sheet, URL));
   if (
     !Object.keys(manifest.clips?.narrator || {}).length ||
     !atlas.ok ||

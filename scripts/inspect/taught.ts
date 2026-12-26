@@ -1,3 +1,4 @@
+// @ts-nocheck: a small tool run by bun, not a part of the app
 /**
  * THE GENTLE START, MEASURED (bible §12, step 5i): a player who knows no Spanish walks the whole journey, a road and then three games at every stop, one word in seven wrong.
  *   bun scripts/inspect/taught.ts [levels per game = 1] [stops = 41]

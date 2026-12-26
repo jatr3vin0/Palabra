@@ -189,7 +189,7 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
   const start = () => {
     if (panel) delete panel.dataset.demo;
     ready = false;
-    fading = 0.3;
+    fading = 0.22;
   };
   scene.act = () => (ready ? start() : act?.());
   scene.dir = (d) => (ready ? start() : dir?.(d));
@@ -203,7 +203,7 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
       if (!controller && elapsed >= 3.6) start();
       return;
     }
-    fading -= dt;
+    if (fading > 0) return void (fading -= dt); // the example is gone before anything moves: it never lies on the first answers
     update(dt * 0.8);
   };
   scene.draw = (g) => {
@@ -220,7 +220,7 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
     g.restore();
     if (ready || fading > 0) {
       g.save();
-      g.globalAlpha = ready ? 1 : fading / 0.3;
+      g.globalAlpha = ready ? 1 : fading / 0.22;
       demo(g, id, elapsed, scene.preview);
       g.restore();
     }

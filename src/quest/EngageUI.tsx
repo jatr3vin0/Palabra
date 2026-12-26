@@ -154,7 +154,7 @@ export function AlbumPanel({ route, onClose, say }: { route: number; onClose: ()
         {words.map((w) => {
           const x = e.words[w.id], got = !!x?.col, si = stateIndex(w.id), r = rarityOf(w.id), can = !got && r === "common" && e.ink >= CFG.ink.inkPerCard;
           return got ? (
-            <button key={w.id} onClick={() => say(w.es)} className={`flex min-h-[92px] flex-col items-center rounded-xl p-1 shadow ${RAR[r]}`}><Pic e={w.emoji} px={34} /><Fit text={w.es} max={15} min={10} className="w-full text-center font-extrabold" /><div className="text-[14px]">{STATE_ICON[si]}</div></button>
+            <button key={w.id} onClick={() => say(w.es)} className={`flex min-h-[92px] flex-col items-center rounded-xl p-1 shadow ${RAR[r]}`}><Pic e={w.emoji} px={34} /><Fit own text={w.es} max={15} min={10} className="w-full text-center font-extrabold" /><div className="text-[14px]">{STATE_ICON[si]}</div></button>
           ) : (
             <button key={w.id} disabled={!can} onClick={() => doCraft(w.id)} aria-label="Carta vacía" className={`flex h-[92px] flex-col items-center justify-center rounded-xl bg-slate-200 text-slate-400 ${can ? "ring-2 ring-indigo-400" : ""}`}><div className="text-[26px] opacity-60">?</div>{can && <div className="text-[13px] font-bold text-indigo-600">🪶 10</div>}</button>
           );
