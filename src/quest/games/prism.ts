@@ -91,10 +91,9 @@ export function prism(c: GameCtx, radio = false) {
     boosts = 0;
   const gemX = (i: number) => {
     const b = land[shelf];
-    return (b.left + b.right) / 2 + (i - 1) * (shelf ? 96 : 159);
+    return (b.left + b.right) / 2 + (i - 1) * (shelf ? 123 : 159);
   };
   const words = [T.powerRed, T.orangeP, T.goldBell, T.pigmentGreen, T.powerBlue, T.indigoP, T.violetP];
-  let asked = 0; // seconds the word has been waiting
   let order = 0,
     streak = 0,
     lastCast = -10,
@@ -108,12 +107,23 @@ export function prism(c: GameCtx, radio = false) {
     flawless = true;
   const weak = (a: Crab) => a.x + (Math.floor(time) % 2 ? 1 : -1) * 22;
   const quota = () => Math.floor((c.goal * peak) / peaks);
+  const soundAt = new Map<string, number>();
+  function cue(key: Parameters<GameCtx["sfx"]>[0], x = hero.x, vol = 0.46, pitch = 0) {
+    const now = performance.now();
+    if (now - (soundAt.get(key) ?? -Infinity) < 145) return;
+    soundAt.set(key, now);
+    c.sfx(key, { pan: clamp((x - 360) / 500, -1, 1), vol, pitch });
+  }
+  const landingSound = () => {
+    const k = (zone + peak - 1) % 5;
+    cue(k < 2 ? "stepgrass" : k === 2 ? "stepsnow" : k === 3 ? "landstone" : "soft");
+  };
   function gems(i: number) {
     if (!radio || cache || c.progress >= quota()) return;
     shelf = i;
-    read = 3.2;
+    read = 3.8;
     cache = c.round(3);
-    asked = 0;
+
   }
   function cross() {
     if (ride || stone < 0 || stone === tiers) return;
@@ -127,12 +137,12 @@ export function prism(c: GameCtx, radio = false) {
     arc = undefined;
     hero.face = Math.sign(landing - originX) || 1;
     blink = 1.9;
-    c.sfx("flip");
+    cue("flip", landing, 0.53);
   }
   function claim(i: number) {
     if (!cache || !cache.options[i]) return;
     const x = gemX(i),
-      v = y(land[shelf].h + 121);
+      v = y(land[shelf].h + 146);
     const w = cache.target,
       ok = w === cache.options[i];
     c.answer(ok, x, v);
@@ -145,6 +155,7 @@ export function prism(c: GameCtx, radio = false) {
       c.fx.burst(x, v, "#a6ffff", 15);
     } else {
       sea = Math.min(sea, hero.h - 160);
+      charged = false;
       blink = 2.4;
       c.fx.burst(x, v, "#ff7334", 28);
     }
@@ -212,7 +223,7 @@ export function prism(c: GameCtx, radio = false) {
       if (stone !== shelf) return;
       const i = cache.options.findIndex((_, j) => Math.abs(gemX(j) - hero.x) < 53);
       if (i < 0) {
-        const nearest = clamp(1 + Math.round((hero.x - gemX(1)) / (shelf ? 96 : 159)), 0, 2);
+        const nearest = clamp(1 + Math.round((hero.x - gemX(1)) / (shelf ? 123 : 159)), 0, 2);
         tap = Math.sign(gemX(nearest) - hero.x);
         step = 0.16;
         return;
@@ -240,7 +251,7 @@ export function prism(c: GameCtx, radio = false) {
     stone = -1;
     casts++;
     cool = 0.34;
-    c.sfx("pop");
+    cue("pop", hero.x, 0.55, arc.ink);
   }
   function input(d: Dir) {
     if (read || ride) return;
@@ -305,11 +316,12 @@ export function prism(c: GameCtx, radio = false) {
         dwell = 0;
         hero.v = 0;
         step = tap = 0;
-        c.sfx("good");
+        landingSound();
         for (const a of crabs)
           if (!a.dead && !a.guard && a.bar === land[stone]) {
             a.dead = true;
             broken++;
+            cue("popbig", a.x);
             c.fx.burst(a.x, y(a.bar.h) - 22, colors[stone % 7], 25);
           }
       }
@@ -330,6 +342,7 @@ export function prism(c: GameCtx, radio = false) {
       hazard -= dt;
       if (hazard < 0) {
         hazard = 5;
+        cue(peak === 2 ? "wave" : "fall", hero.x, 0.48);
         rockX = peak === 2 ? (zone >= 3 ? 705 : 15) : hero.x;
         rockH = hero.h + (peak === 2 ? 35 : 460);
       }
@@ -339,9 +352,10 @@ export function prism(c: GameCtx, radio = false) {
         if (peak === 3 || (zone >= 2 && peak === 1)) rockX += Math.sin(time * 7) * dt * 199;
         if (Math.hypot(hero.x - rockX, hero.h + 32 - rockH) < 33 && blink <= 0) {
           rockH = 0;
-          if (frost > 0) frost = 0;
+          if (frost > 0) { frost = 0; cue("glass"); }
           else if (streak > 1) {
             streak = 0;
+            cue("guard");
             blink = 1;
           } else hurt();
           return;
@@ -352,6 +366,7 @@ export function prism(c: GameCtx, radio = false) {
       bonus -= dt;
       hero.x = clamp(hero.x + dt * 315 * (+c.held("right") - +c.held("left") || held || tap), 25, 695);
       if (Math.abs(hero.x - 360) < 54) {
+        cue("coins");
         c.extraCoins += 6;
         bonus = 0;
         frost = 6;
@@ -367,7 +382,7 @@ export function prism(c: GameCtx, radio = false) {
       c.say(T.prismFlood);
     }
     if (hero.h - sea > 190) warned = false;
-    if (cache && (asked += dt) > 8) sea += dt * 22; // the water does not wait for ever
+    // The tide rises between calls. Listening is safe even during a replay.
     if (!cache && frost <= 0) sea += dt * (52 + level * 2.3 + peak * 4 + Math.min(38, Math.max(0, dwell - 3) * 7));
     for (const a of arcs) {
       a.life -= dt;
@@ -375,7 +390,9 @@ export function prism(c: GameCtx, radio = false) {
       if (a.sink) {
         if (!a.paid) {
           a.paid = true;
+          cue("swish", a.x);
           if (a.life > 0 && a.ink === order % 7) {
+            cue("glock", a.x, 0.5, order % 7);
             order++;
             c.extraCoins++;
             frost = Math.max(1.25, frost);
@@ -383,6 +400,7 @@ export function prism(c: GameCtx, radio = false) {
             if (order === 7) c.extraCoins += 10;
           }
           if (a.life > 0 && !secret && Math.abs(a.h - land[2].h) < 55 && Math.abs(a.x + a.span - land[2].left) < 162) {
+            cue("magic");
             secret = true;
             bonus = 4;
             hero.x = 90;
@@ -434,7 +452,7 @@ export function prism(c: GameCtx, radio = false) {
       arc = undefined;
       stone = -1;
       jump = 0;
-      c.sfx("tick");
+      cue("jump");
     }
     const old = hero.h;
     hero.x = cache
@@ -461,6 +479,7 @@ export function prism(c: GameCtx, radio = false) {
         for (let i = 0; i < land.length; i++) {
           const b = land[i];
           if (hero.x >= b.left && hero.x <= b.right && old >= b.h && hero.h <= b.h) {
+            if (hero.v < -100) landingSound();
             hero.h = b.h;
             hero.v = 0;
             stone = i;
@@ -470,7 +489,7 @@ export function prism(c: GameCtx, radio = false) {
               dwell = 0;
               blink = Math.max(blink, 1.22);
 
-              c.sfx("good");
+              cue("bell", hero.x, 0.41, i);
             }
           }
         }
@@ -493,6 +512,7 @@ export function prism(c: GameCtx, radio = false) {
             shortcut = true;
             c.fx.popup(a.x, y(a.bar.h), "↑↑", "#fff");
           }
+          cue(a.guard ? "boom" : "popbig", a.x);
           c.fx.burst(a.x, y(a.bar.h) - 28, "#ffe99b", 14);
           break;
         }
@@ -504,11 +524,12 @@ export function prism(c: GameCtx, radio = false) {
           if (!a.guard) a.dead = true;
           else blink = 1.2;
           stomp++;
-          c.sfx("pop");
+          cue("boing");
         } else if (blink <= 0 && hero.v === 0 && Math.abs(hero.h - a.bar.h) < 24) {
           if (frost > 0) {
             frost = 0;
             blink = 1.5;
+            cue("glass");
             c.fx.burst(hero.x, y(hero.h), "#b0fcff", 16);
             continue;
           }
@@ -524,8 +545,9 @@ export function prism(c: GameCtx, radio = false) {
     if ((!radio || c.progress >= quota()) && high === tiers && !crabs.some((a) => a.guard && !a.dead)) {
       if (flawless) c.extraCoins += 2;
       clear = 1.45;
+      cue("confetti");
       for (let i = 0; i < 7; i++) c.fx.burst(100 + i * 85, 335 + (i % 2) * 165, colors[i], 15);
-      c.sfx("win");
+
     }
   }
   function plan(index: number) {
@@ -690,14 +712,14 @@ export function prism(c: GameCtx, radio = false) {
     if (cache)
       for (let i = 0; i < cache.options.length; i++) {
         const x = gemX(i),
-          v = y(land[shelf].h + 121),
+          v = y(land[shelf].h + 146),
           w = cache.options[i];
         g.save();
         g.translate(x, v);
         g.rotate(Math.PI / 4);
-        if (!art(g, "blk5", 0, 0, 76)) slab(g, -35, -35, 70, 70, "#327abf", 10);
+        if (!art(g, "blk5", 0, 0, 92)) slab(g, -35, -35, 70, 70, "#327abf", 10);
         g.restore();
-        c.item(g, w, cache.mode, x, v, 70, { box: 85, hl: +(c.hintOn && w === cache.target) });
+        c.item(g, w, cache.mode, x, v, 96, { box: 102, hl: +(c.hintOn && w === cache.target) });
       }
     slab(g, 0, 162, 720, 52, "#112744", 0);
     text(g, "▲ " + peak + " / " + peaks, 103, 189);
@@ -712,7 +734,7 @@ export function prism(c: GameCtx, radio = false) {
     );
     if (clear || retry) {
       slab(g, 120, 390, 480, 85, "#14203b");
-      text(g, clear ? "🌈 ✓" : "↶", 360, 432, 30);
+      text(g, clear ? "✓" : "↶", 360, 432, 30);
     }
   }
   onSurge(c, () => {

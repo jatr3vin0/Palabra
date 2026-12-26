@@ -25,7 +25,7 @@ const N = 13,
   delta = [-1, -N, N, 1],
   start = 162;
 const X = (a: number) => 60 + 50 * (a % N),
-  Y = (a: number) => 220 + 44 * Math.floor(a / N);
+  Y = (a: number) => 258 + 40 * Math.floor(a / N);
 function label(g: G, t: string, x: number, y: number, size = 26, col = "#fff5d6") {
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
@@ -75,6 +75,8 @@ export function chase(c: GameCtx, radio = false) {
     appear = 0,
     perfect = true,
     runner = 0;
+  let lastBite = -Infinity, lastHunter = -Infinity;
+  const pan = () => (X(a) - 360) / 440;
   function reset() {
     source = -1;
     a = from = start;
@@ -100,10 +102,10 @@ export function chase(c: GameCtx, radio = false) {
     if (!radio || call || c.progress >= Math.ceil((c.goal * map) / 2)) return;
     delay -= dt;
     if (delay > 0) return;
-    const options = [30, 34, 54, 62, 108, 112, 132, 140, 80, 88, 4, 8, 158, 166];
+    const options = [30, 34, 54, 62, 108, 112, 132, 140, 80, 88, 28, 36, 56, 60, 106, 114, 82, 86, 32, 136];
     fruit = [];
     for (const b of options.sort((m, n) => dist[a][m] - dist[a][n])) {
-      if (dist[a][b] < 4 || !open(b) || fruit.some((u) => dist[u][b] < 5)) continue;
+      if ((bonus > 0 && dist[110][b] < 2) || dist[a][b] < 4 || !open(b) || fruit.some((u) => dist[u][b] < 5 || Math.hypot(X(u) - X(b), Y(u) - Y(b)) < 125)) continue;
       fruit.push(b);
       if (fruit.length === 3) break;
     }
@@ -182,13 +184,17 @@ export function chase(c: GameCtx, radio = false) {
       if (fright) {
         const k = Math.min(chain++, 3);
         points += 200 * 2 ** k;
+        if (performance.now() - lastHunter > 140) {
+          lastHunter = performance.now();
+          c.sfx("pop", { pitch: k * 3, pan: pan() });
+        }
         c.fx.popup(X(a), Y(a), "+" + 200 * 2 ** k, "#6fffee");
         c.fx.burst(X(a), Y(a), "#62ffee", 28);
         h.eye = a;
 
         h.retreat = 3.4;
         h.a = h.from = 84;
-        c.sfx("good");
+
       } else {
         perfect = false;
         runner = 0;
@@ -212,26 +218,33 @@ export function chase(c: GameCtx, radio = false) {
     from = a;
     a = roads[a][d];
     steps++;
-    if (Math.abs(a - from) === 12) tunnels++;
+    if (Math.abs(a - from) === 12) {
+      tunnels++;
+      c.sfx("flip", { pan: pan(), vol: 0.48 });
+    }
     if (dots.delete(a)) {
       eaten++;
       points += 10;
       if (++runner % 24 === 0) {
         points += 120;
+        c.sfx("coins", { vol: 0.55 });
         grace = Math.max(grace, 1.5);
         c.fx.popup(X(a), Y(a), "+120", "#fff");
       }
-      c.sfx("tick");
+      if (!stars.has(a) && !(call && fruit.includes(a)) && performance.now() - lastBite > 135) {
+        lastBite = performance.now();
+        c.sfx("tick", { pitch: eaten % 2 ? 5 : -1, vol: 0.38, pan: pan() });
+      }
     }
     if (bonus > 0 && a === 110) {
       bonus = 0;
       points += 600;
       fright = Math.max(fright, 3);
-      c.sfx("good");
+      c.sfx("sparkle", { pan: pan() });
     }
     collect();
     if (stars.delete(a)) {
-      fright = Math.max(3.7, 6.5 - 0.18 * level - map * 0.35);
+      fright = Math.max(fright, 3.7, 6.5 - 0.18 * level - map * 0.35);
       chain = 0;
       c.sfx("jump");
     }
@@ -241,8 +254,9 @@ export function chase(c: GameCtx, radio = false) {
     if (dots.size || (radio && c.progress < Math.ceil((c.goal * map) / 2))) return false;
     if (perfect) c.extraCoins += 3;
     wait = 1.5;
+    c.sfx("confetti");
     for (const corner of [28, 36, 132, 140]) c.fx.burst(X(corner), Y(corner), "#ffdb55", 36);
-    c.sfx("good");
+
     return true;
   }
   function pulse(dt: number) {
@@ -318,7 +332,8 @@ export function chase(c: GameCtx, radio = false) {
       pulse(dt);
       if (complete()) return;
     }
-    if (appear < 2 && t > 8 + appear * 14) {
+    if (appear < 2 && !call && t > 8 + appear * 14) {
+      c.sfx("triangle", { vol: 0.42 });
       bonus = 6;
       appear++;
     }
@@ -428,14 +443,14 @@ export function chase(c: GameCtx, radio = false) {
     g.fillRect(0, 0, 720, 1000);
     const land = [["meadow", "hedge"], ["dungeon", "stoneblock"], ["snow", "ice"], ["night", "slab2"], ["castle", "slab1"]][(zone + map - 1) % 5];
     floor(g, land[0], stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40, { size: 340, dim: 0.42 });
-    slab(g, X(0) - 26, 158, X(N - 1) - X(0) + 52, 46, "#0d132cd9", 14);
-    label(g, "⚑ " + map + " / 2", 96, 181, 22);
-    label(g, String(points).padStart(6, "0"), 360, 181, 22, "#ffd271");
-    label(g, "● " + dots.size, 618, 181, 22);
+    slab(g, X(0) - 26, 189, X(N - 1) - X(0) + 52, 38, "#0d132cd9", 14);
+    label(g, "⚑ " + map + " / 2", 96, 209, 22);
+    label(g, String(points).padStart(6, "0"), 360, 209, 22, "#ffd271");
+    label(g, "● " + dots.size, 618, 209, 22);
     const counts = [0, 0, 0, 0];
     for (const h of hunters) counts[quadrant(h.a)]++;
     const safe = counts.indexOf(Math.min(...counts));
-    surround(g, X(0) - 26, X(N - 1) + 26, 50, Y(0), Y(168), 44, (x, y) => {
+    surround(g, X(0) - 26, X(N - 1) + 26, 50, Y(0), Y(168), 40, (x, y) => {
       if (fill(g, land[1], x - 25, y - 22, 50, 46)) return;
       slab(g, x - 24, y - 21, 48, 42, walls[(zone + map - 1) % 5], 10);
       slab(g, x - 19, y - 19, 38, 38, "#192555", 8);
@@ -462,7 +477,7 @@ export function chase(c: GameCtx, radio = false) {
       }
     g.globalAlpha = 1;
     for (const row of passages) for (const u of [18, 702]) label(g, "↔", u, Y(row * N), 28, "#75ebd8");
-    if (bonus > 0) label(g, appear === 1 ? "🍒" : "🍓", X(110), Y(110), 37);
+    if (bonus > 0) art(g, appear === 1 ? "gemred" : "gemgreen", X(110), Y(110), 39);
     function render(n: number, prev: number, f: number) {
       g.save();
       const k = Math.abs(n - prev) === 12 ? 1 : Math.min(1, f);
@@ -473,16 +488,16 @@ export function chase(c: GameCtx, radio = false) {
       if (h.retreat) {
         const k = Math.min(1, (3.4 - h.retreat) / 1.9),
           q = h.eye ?? 84;
-        label(g, "👀", X(q) + (X(84) - X(q)) * k, Y(q) + (Y(84) - Y(q)) * k, 19);
+        art(g, "germscared", X(q) + (X(84) - X(q)) * k, Y(q) + (Y(84) - Y(q)) * k, 30 - 12 * k);
         continue;
       }
       render(h.a, h.from, enemyT / slow());
-      if (asleep()) label(g, "💤", 24, -24 + Math.sin(c.t * 3 + i) * 3, 24);
+      if (asleep()) g.globalAlpha = 0.62;
       // The game is paused during the listening preview. Keep all cards readable.
       if (call && fruit.some((v) => Math.min(dist[h.a][v], dist[h.from][v]) <= 1)) g.globalAlpha = 0.17;
-      const color = fright ? (fright < 1 && Math.sin(t * 24) > 0 ? "white" : "#5195ef") : palette[i];
+      const color = fright ? (fright < 1 && Math.sin(t * 13) > 0 ? "white" : "#5195ef") : palette[i];
       if (fright) ring(g, 0, 0, 24 + Math.sin(t * 9) * 3, "#65fff3");
-      if (!(fright && fright < 1 && Math.sin(t * 24) > 0) && art(g, fright ? "germscared" : "germ" + ["yellow", "purple", "blue", "green"][i % 4], 0, -3, 56, { rot: Math.sin(t * 7 + i) * 0.14 })) { g.restore(); continue; }
+      if (!(fright && fright < 1 && Math.sin(t * 13) > 0) && art(g, fright ? "germscared" : "germ" + ["yellow", "purple", "blue", "green"][i % 4], 0, -3, 56, { rot: Math.sin(t * 7 + i) * 0.14 })) { g.restore(); continue; }
       g.save();
       g.rotate(t * (fright ? -4 : 2));
       for (let j = 0; j < 6; j++) {
@@ -506,11 +521,10 @@ export function chase(c: GameCtx, radio = false) {
     g.restore();
     if (call)
       call.options.forEach((w, i) =>
-        c.item(g, w, call!.mode, X(fruit[i]), Y(fruit[i]), 68, { box: 79, hl: +(c.hintOn && w === call!.target) }),
+        c.item(g, w, call!.mode, X(fruit[i]), Y(fruit[i]), 95, { box: 99, hl: +(c.hintOn && w === call!.target) }),
       );
     if (fright) {
-      label(g, "◎", 50, 814, 36, "#5bfde8");
-      line(g, 80, 814, 80 + fright * 51, 814, "#6cdbff", 8);
+      line(g, 241, 181, 241 + fright * 29, 181, "#6cdbff", 6);
     }
   }
   onSurge(c, () => {

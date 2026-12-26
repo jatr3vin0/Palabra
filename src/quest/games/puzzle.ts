@@ -887,6 +887,7 @@ function puzzle(v: Variant): GameDef {
         slow = 0,
         panic = false;
       const siege = v.id === "gemas";
+      const armedPreview: Cell = { kind: "crash", k: 0 };
       let bolt = 0,
         fromX = 0,
         fromY = 0,
@@ -1007,7 +1008,7 @@ function puzzle(v: Variant): GameDef {
       function challenge() {
         if (pid || special) return;
         special = true;
-        ctx.sfx("win");
+        ctx.sfx(steel ? "gong" : "win");
         if (v.linked) {
           const chief = grid.flat().find((c) => c?.kind === "virus");
           if (chief) chief.armor = 2;
@@ -1065,7 +1066,14 @@ function puzzle(v: Variant): GameDef {
         ctx.sfx("flip");
       };
       // Three feed rails. Steer the suspended piece to its matching socket, then release.
-      const port = (i: number) => 194 + 166 * i;
+      // Leave the bottom-right rotate control a full gutter, including the card rim.
+      const port = (i: number) => 138 + 163 * i;
+      let lastShift = -Infinity;
+      function slide() {
+        if ((!prism && !lab && !steel && !siege) || !piece || ctx.t - lastShift < 0.14) return;
+        lastShift = ctx.t;
+        ctx.sfx(steel ? "ratchet" : lab ? "slide" : siege ? "metalsmall" : "chip", { vol: 0.35, pan: 2 * piece.c / (C - 1) - 1 });
+      }
       let rail = 1,
         called = 0;
       function load() {
@@ -1083,13 +1091,14 @@ function puzzle(v: Variant): GameDef {
           const col = 1 + ((pid + site) % 5);
           for (let i = 0; i < 2; i++) grid[R - 2][col + i] = { kind: "virus", k: nextP.cells[i].cell.k };
           infection = 2;
+          ctx.sfx("drip", { vol: 0.45 });
         }
         if (lab && !special && !countVirus() && ward < 3) {
           for (const row of grid) row.fill(null);
           outbreak();
           if (pid) {
+            ctx.sfx("bell");
             ctx.fx.confetti(720);
-            ctx.sfx("win");
           }
         }
         if (
@@ -1108,7 +1117,7 @@ function puzzle(v: Variant): GameDef {
         ) {
           {
             convoy = 1.6;
-            ctx.sfx("win");
+            ctx.sfx(steel ? "train" : prism || lab ? "confetti" : "win");
             ctx.fx.confetti(720);
             return;
           }
@@ -1196,12 +1205,18 @@ function puzzle(v: Variant): GameDef {
           for (const row of grid) for (let x = 0; x < C; x++) if (row[x]?.k === k) row[x] = null;
         }
         if (v.id === "pildoras") {
-          cure: for (const row of grid)
+          // The intervention belongs at the cleared cell, even under reversed gravity.
+          for (let y = 0; y < R; y++)
             for (let x = 0; x < C; x++)
-              if (row[x]?.kind === "virus") {
-                row[x] = null;
-                break cure;
+              if (grid[y][x]?.kind === "virus") {
+                grid[y][x] = null;
+                infection = countVirus();
+                ctx.sfx("magic", { vol: 0.55, pan: 2 * x / (C - 1) - 1 });
+                ctx.fx.burst(BX + (x + 0.5) * cs, BY + (boardRow(y) + 0.5) * cs, vitals, 20);
+                settle(v, grid);
+                return;
               }
+          return;
         }
         if (v.id === "bloques") grid[R - 1].fill(null);
         if (v.id === "columnas") {
@@ -1274,6 +1289,7 @@ function puzzle(v: Variant): GameDef {
           if (y >= 0 && y < R && x >= 0 && x < C)
             grid[y][x] = { ...q.cell, pid, family: charged ? rd.target.cat : undefined };
         }
+        if (lab) ctx.sfx("tick", { vol: 0.42, pan: 2 * p.c / (C - 1) - 1 });
         if (lab && charged) {
           let n = 0;
           for (const q of p.cells) {
@@ -1294,8 +1310,8 @@ function puzzle(v: Variant): GameDef {
             if (fever >= 3) {
               slow = 5;
               fever = 0;
-              ctx.sfx("win");
-            } else ctx.sfx("good");
+              ctx.sfx("power", { vol: 0.65 });
+            } else ctx.sfx("bubbles", { vol: 0.58, pitch: n * 2 });
             settle(v, grid);
           }
         }
@@ -1311,10 +1327,11 @@ function puzzle(v: Variant): GameDef {
             rayY = y;
             rayColor = k;
             glow = 0.68;
-            ctx.sfx("good");
+            ctx.sfx("harp", { vol: 0.6, pan: d * 0.55 });
           }
         }
         if (steel && charged && slam) {
+          ctx.sfx("pop", { vol: 0.6, pan: 2 * p.c / (C - 1) - 1 });
           hammer = 0.38;
           blastRow = p.r;
           // Crush the last open rivet only on rows actually crossed by this beam.
@@ -1327,7 +1344,6 @@ function puzzle(v: Variant): GameDef {
             weld--;
             ctx.fx.burst(BX + (hole + 0.5) * cs, BY + (r + 0.5) * cs, girder, 23);
           }
-          ctx.sfx("pop");
         }
         slam = false;
         if (special && v.id === "columnas") {
@@ -1336,7 +1352,7 @@ function puzzle(v: Variant): GameDef {
               const a = grid[r][x];
               if (a?.fuse && a.fuse <= pid) {
                 grid[r].fill(null);
-                ctx.sfx("pop");
+                ctx.sfx("boom");
                 ctx.fx.burst(BX + x * cs, BY + r * cs, "#ffb822", 35);
               }
             }
@@ -1351,6 +1367,8 @@ function puzzle(v: Variant): GameDef {
           for (let r = R - 1; r >= R - 4; r--)
             if (!grid[r][x]) {
               grid[r][x] = { kind: "virus", k: ri(3) };
+              infection++;
+              ctx.sfx("squish", { vol: 0.5 });
               break;
             }
         }
@@ -1362,14 +1380,15 @@ function puzzle(v: Variant): GameDef {
             ctx.fx.burst(360, 500, GEM[color], 32);
           }
           // A matching charge on the warned turn intercepts the volley before junk lands.
-          if (pressure + 1 >= rivalPace() && v.find(grid, C, R)) {
+          if (rivalHeight < 9 && pressure + 1 >= rivalPace() && v.find(grid, C, R)) {
             parry = 0.8;
             pressure = -1;
             salvo++;
-            ctx.sfx("good");
+            ctx.sfx("guard", { vol: 0.66 });
           }
           if (++pressure >= rivalPace() && rivalHeight < 9) {
             pressure = 0;
+            ctx.sfx("ogre", { vol: 0.62, pan: -0.6 });
             if (special && enemy === 3) {
               jam = 3;
               ctx.fx.popup(360, 420, "✋", "#ffba85");
@@ -1388,6 +1407,7 @@ function puzzle(v: Variant): GameDef {
           for (const row of grid) for (const a of row) if (a?.kind === "junk" && a.pid! <= pid) a.kind = "gem";
           if (wind && grid[2].some(Boolean)) {
             wind = false;
+            ctx.sfx("power");
             slow = 7;
             pending = true;
             ctx.fx.popup(360, 485, "❤", "#fc8");
@@ -1409,10 +1429,11 @@ function puzzle(v: Variant): GameDef {
         }
         piece = null;
         if (pending) sweep();
+        if (prism) ctx.sfx("tick", { vol: 0.5, pan: 2 * p.c / (C - 1) - 1 });
         ctx.fx.burst(BX + (p.c + 0.5) * cs, BY + (p.r + 0.5) * cs, "#ffad53", 13);
         phase = "pop";
         popT = steel ? 0.18 : 0.32;
-        ctx.sfx("tick");
+        if (!prism && !lab && (!steel || !hammer)) ctx.sfx("tick");
       };
       const hardDrop = () => {
         if (!piece || phase !== "place") return;
@@ -1422,20 +1443,26 @@ function puzzle(v: Variant): GameDef {
         slam = true;
         dropping = 1;
         startX = -1;
-        ctx.sfx("pop");
+        ctx.sfx(steel || siege ? "jump" : "pop");
       };
       const move = (dc: number) => {
-        if (!dropping && piece && phase === "place" && fits(grid, piece.cells, piece.c + dc, piece.r, C, R))
+        if (!dropping && piece && phase === "place" && fits(grid, piece.cells, piece.c + dc, piece.r, C, R)) {
           piece.c += dc;
+          slide();
+        }
       };
-      const turn = () => {
+      const turn = (silent = false) => {
         if (jam > 0 || !piece || dropping || phase !== "place") return;
+        if (steel && piece.norot) {
+          if (!silent) ctx.sfx("block", { vol: 0.35 });
+          return;
+        }
         const t = rotCells(piece);
         for (const k of [0, -1, 1, -2, 2])
           if (fits(grid, t.cells, t.c + k, t.r, C, R)) {
             spin = dropRow(piece) - piece.r <= 1;
             piece = { ...t, c: t.c + k };
-            ctx.sfx("flip");
+            if (!silent) ctx.sfx("flip", prism ? { vol: 0.52, pitch: t.cells[0].cell.k } : undefined);
             return;
           }
       };
@@ -1446,23 +1473,23 @@ function puzzle(v: Variant): GameDef {
           const rows = m.filter((row) => row.some(Boolean)).length;
           rowsCleared += rows;
           if (prism) {
+            ctx.sfx(lights + 1 === resonance ? "bell" : "glock", { pitch: Math.min(10, chainDepth * 3), vol: 0.75 });
             lights++;
             matched = true;
             for (let r = 0; r < R; r++)
               for (let c = 0; c < C; c++)
                 if (m[r][c]) ctx.fx.burst(BX + (c + 0.5) * cs, BY + (r + 0.5) * cs, GEM[grid[r][c]!.k], 12);
             ctx.fx.burst(360 + (Math.min(lights, resonance) - 1 - resonance / 2) * 55 + 22, 192, "#fffa95", 20);
-            if (chainDepth) ctx.sfx("win");
           }
           if (steel) {
             deck += rows;
+            ctx.sfx(deck >= spans && deck - rows < spans ? "bell" : "hydraulic", { vol: 0.62, pitch: Math.min(6, rows * 2) });
             flash = 0.5;
             for (let r = 0; r < R; r++)
               if (m[r][0]) {
                 ctx.fx.burst(360, BY + (r + 0.5) * cs, girder, 38);
                 ctx.fx.burst(100 + 520 * Math.min(1, deck / spans), 201, "#fff198", 20);
               }
-            ctx.sfx("good");
           }
           let bonus = 0;
           for (let r = 0; r < R; r++)
@@ -1508,6 +1535,7 @@ function puzzle(v: Variant): GameDef {
           score += rows * 100 * combo * (spin ? 2 : 1) * (back && huge ? 2 : 1) * Math.min(16, 2 ** (chainDepth - 1));
           if (v.id === "gemas") {
             bolt = 0.65;
+            ctx.sfx("pop", { vol: 0.62, pitch: Math.min(8, chainDepth * 2) });
             for (let r = 0; r < R; r++)
               for (let c = 0; c < C; c++)
                 if (m[r][c]) {
@@ -1530,9 +1558,10 @@ function puzzle(v: Variant): GameDef {
               pressure = 0;
               score += 250;
             }
+            const wasStanding = rivalHeight < 9;
             rivalHeight = Math.min(cap, rivalHeight + chainDepth + Number(rows >= 3));
-            ctx.fx.burst(93, 643 - (9 - rivalHeight) * 25, rampart, 32);
-            if (rivalHeight === 9 && wind) {
+            if (rivalHeight === 9 && wasStanding) {
+              ctx.sfx("giantfall", { pan: -0.6 });
               ctx.fx.confetti(720);
               wind = false;
               score += 1000;
@@ -1543,7 +1572,8 @@ function puzzle(v: Variant): GameDef {
           ctx.fx.burst(360, 530, "#55ffcf", 32);
           popT = 0.3;
           phase = "pop";
-          ctx.sfx("pop");
+          if (lab) ctx.sfx("popbig", { pitch: Math.min(chainDepth, 6) });
+          else if (!prism && !steel && !siege) ctx.sfx("pop");
           return;
         }
         if (v.rowShift && !dig && charged && pid % 5 === 0 && !chainDepth) {
@@ -1559,7 +1589,7 @@ function puzzle(v: Variant): GameDef {
         panic = grid[2].some(Boolean);
         if (panic) {
           slow = 3;
-          ctx.sfx("tick");
+          ctx.sfx(prism ? "gong" : lab || steel ? "clock" : "tick");
         }
         if (v.linked) {
           if (pid % 4 === 0 && charged) sweep();
@@ -1623,6 +1653,7 @@ function puzzle(v: Variant): GameDef {
         charged = rd.options[i] === rd.target;
         ctx.answer(charged, port(i), 782, rd.target);
         if (charged) {
+          if (steel) ctx.setPrompt({ say: "", sub: "↻   ↓" });
           if (dig) {
             let row = R - 1;
             while (row >= 0 && !grid[row].some((a) => a?.kind === "junk")) row--;
@@ -1635,7 +1666,7 @@ function puzzle(v: Variant): GameDef {
           if (siege) {
             // The word arms the lower socket. Rotate the fuse into a matching group.
             piece.cells[1].cell.kind = "crash";
-            ctx.sfx("flip");
+            ctx.setPrompt({ say: "", sub: "✦" });
           }
           ctx.fx.burst(port(i), 782, "#47ffda", 35 + ctx.combo * 3);
           slow = 3;
@@ -1652,6 +1683,10 @@ function puzzle(v: Variant): GameDef {
           if (ctx.over) return;
           glow = Math.max(0, glow - dt);
           {
+            if (siege && bolt > 0 && bolt <= dt) {
+              ctx.sfx("stone", { pan: -0.65, vol: 0.55 });
+              ctx.fx.burst(93, 643 - (9 - rivalHeight) * 25, rampart, 32);
+            }
             bolt = Math.max(0, bolt - dt);
             parry = Math.max(0, parry - dt);
             pulse = Math.max(0, pulse - dt);
@@ -1707,6 +1742,7 @@ function puzzle(v: Variant): GameDef {
               removeMarked(v, grid, m);
               settle(v, grid);
             }
+            if (lab) infection = countVirus();
             afterPop();
             return;
           }
@@ -1877,18 +1913,23 @@ function puzzle(v: Variant): GameDef {
             if (!pid && !special) txt(g, "≡ 40", 627, 505, { size: 26, color: "#a9bcd1" });
           } else if (prism) {
             txt(g, "✦ " + score, 610, 620, { size: 28, color: "#fff" });
-            if (!pid || special) txt(g, "◷ " + Math.ceil(roundTime), 620, 500, { size: 26, color: "#ffe39b" });
+            if (special) txt(g, "◷ " + Math.ceil(roundTime), 620, 500, { size: 26, color: "#ffe39b" });
             else drawCell(g, v, { k: Math.floor((120 - roundTime) / 20) % 5 }, 596, 482, 46);
             if (matched) txt(g, "×" + combo, 620, 680, { size: 27, color: "#ffe796" });
           } else if (lab) {
-            if (!pid || special) txt(g, special ? "∞" : "✹ +", 625, 503, { size: 35, color: vitals });
+            if (special) txt(g, "∞", 625, 503, { size: 35, color: vitals });
             drawCell(g, v, { k: 0, kind: "virus" }, 550, 577, 44);
             txt(g, "× " + infection, 640, 598, { size: 36, color: "#fff" });
             txt(g, "✦ " + score, 618, 671, { size: 28, color: vitals });
           }
           txt(g, "▼", nx, 245, { size: 20, color: "#fff", stroke: "#192343", sw: 4 });
           if (siege) {
-            for (const q of nextP.cells) drawCell(g, v, q.cell, 596, 292 + q.dr * 52, 50);
+            // The partner of a charged drop is always armed too.
+            for (const q of nextP.cells) {
+              const armed = q.dr === 1 && charged && (pid % 2 === 0 || ctx.progress >= ctx.goal);
+              armedPreview.k = q.cell.k;
+              drawCell(g, v, armed ? armedPreview : q.cell, 596, 292 + q.dr * 52, 50);
+            }
           } else if (lab) {
             for (const q of nextP.cells) drawCell(g, v, q.cell, 570 + q.dc * 48, 314, 48, 1, halfOf(nextP, nextP.cells.indexOf(q)));
           } else if (prism) {
@@ -1898,11 +1939,11 @@ function puzzle(v: Variant): GameDef {
               const p = i === 0 ? nextP : queue[i - 1];
               for (const q of p.cells) drawCell(g, v, q.cell, nx - 15 + q.dc * 18, 276 + i * 63 + q.dr * 18, 18);
             }
-          txt(g, noHold() ? "×" : "⇄", 93, 274, { size: 38, color: steel && swapped ? "#596986" : "#fff" });
+          txt(g, noHold() ? "×" : "⇄", 93, 274, { size: 38, color: (steel || siege) && swapped ? "#596986" : "#fff" });
           if (hold) for (const q of hold.cells) drawCell(g, v, q.cell, 74 + q.dc * 21, 310 + q.dr * 21, 21);
           if (v.linked) {
             txt(g, special ? (inverted ? "↑ " + Math.ceil(reverseFor) : "∞") : "◒ " + (ctx.goal * 3 + extraDoses - pid), 95, 430, {
-              size: 22,
+              size: 29,
               color: "#fff",
               stroke: "#112245",
               sw: 4,
@@ -1930,7 +1971,7 @@ function puzzle(v: Variant): GameDef {
               const w = rd.options[i],
                 x = port(i);
               card(g, x - 68, 715, 136, 134, { fill: i === rail ? "#ffe6a1" : "#447194", fill2: "#102039", r: 30 });
-              ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, 95, { hl: +(ctx.hintOn && w === rd.target) });
+              ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, steel || siege ? 108 : 95, { hl: +(ctx.hintOn && w === rd.target) });
               if (i === rail) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
             }
           } else if (siege && piece) {
@@ -1979,7 +2020,7 @@ function puzzle(v: Variant): GameDef {
             return;
           }
           if (prism && !charged && p.x < 160 && p.y >= 380 && p.y < 510) {
-            for (let i = 1; i < piece.cells.length; i++) turn();
+            for (let i = 1; i < piece.cells.length; i++) turn(i > 1);
             return;
           }
           if (!charged) {
@@ -1987,7 +2028,7 @@ function puzzle(v: Variant): GameDef {
             return;
           }
           if (v.id === "columnas" && p.x < 160 && p.y >= 380 && p.y < 510) {
-            for (let j = 1; j < piece.cells.length; j++) turn();
+            for (let j = 1; j < piece.cells.length; j++) turn(j > 1);
             return;
           }
           if (p.x < 165 && p.y < 373) {
@@ -2005,8 +2046,10 @@ function puzzle(v: Variant): GameDef {
           if (dragged) {
             const mean = piece.cells.reduce((a, q) => a + q.dc, 0) / piece.cells.length;
             const want = Math.round((p.x - BX) / cs - 0.5 - mean);
+            const from = piece.c;
             while (piece.c < want && fits(grid, piece.cells, piece.c + 1, piece.r, C, R)) piece.c++;
             while (piece.c > want && fits(grid, piece.cells, piece.c - 1, piece.r, C, R)) piece.c--;
+            if (piece.c !== from) slide();
           }
         },
         up() {
@@ -2045,8 +2088,10 @@ function puzzle(v: Variant): GameDef {
           filled: grid.flat().filter(Boolean).length,
         }),
         solve() {
-          if (piece && !dropping && !charged && ctx.progress < ctx.goal)
-            return ctx.t - called >= 4 ? { x: port(rd.options.indexOf(rd.target)), y: 782 } : undefined;
+          if (piece && !dropping && !charged) {
+            if (ctx.t - called >= 4) release(rd.options.indexOf(rd.target));
+            return;
+          }
           if (phase === "place" && piece && !dropping) {
             if (jam > 0) return;
             const m = bestMove();

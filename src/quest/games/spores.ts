@@ -124,11 +124,11 @@ export function garden(c: GameCtx, radio = false) {
   emerge();
   function steer(p: Pt) {
     tx = clamp(p.x, 36, 684);
-    ty = clamp(p.y, 749, 942);
+    ty = clamp(p.y, call ? 840 : 749, 942);
   }
   // Bullets wear down the armor bars. Ramming an enemy costs a heart at once.
   function hurt(ram = false) {
-    if (immune > 0 || (call && (warn < 1.2 || tapped >= 0))) return;
+    if (immune > 0 || (call && (warn < 4 || tapped >= 0))) return;
     clean = false;
     immune = 1.8;
     c.fx.burst(x, screenY(y), "#ff9073", 16);
@@ -162,6 +162,15 @@ export function garden(c: GameCtx, radio = false) {
       a.body.pop();
     }
   }
+  // Neighboring cells burst together. Voice one impact per front while every cell ripples.
+  const last = { squish: -Infinity, bubbles: -Infinity, wood: -Infinity, bow: -Infinity };
+  function sound(name: keyof typeof last, at: number) {
+    const now = performance.now();
+    if (now - last[name] < 155) return false;
+    last[name] = now;
+    c.sfx(name, { pan: (at - 360) / 400, vol: name === "bow" ? 0.3 : 0.52 });
+    return true;
+  }
   function cut(a: Chain, i: number) {
     if (solo && (t % 1.2 > 0.85 || Math.abs(col(a.body[0]) - x) > 19)) {
       const z = a.body[0] - 13;
@@ -185,8 +194,8 @@ export function garden(c: GameCtx, radio = false) {
       chains.push({ body: tail, dir: -a.dir, up: a.up, blue: a.blue, fall: a.body.length ? 2 : 0 });
     }
     if (cell >= 13) caps[cell] = 2;
-    c.fx.burst(col(cell), screenY(row(cell)), "#ffd376", 10);
-    c.sfx("pop");
+    if (sound("squish", col(cell))) c.fx.burst(col(cell), screenY(row(cell)), "#ffd376", 10);
+    else exploding[cell] = 0.38;
   }
   function detonate(j: number) {
     const X = col(j),
@@ -194,8 +203,7 @@ export function garden(c: GameCtx, radio = false) {
     exploding[j] = 0.38;
     caps[j] = 0;
     poison.delete(j);
-    c.fx.burst(X, screenY(Y), spore, 9);
-    c.sfx("pop");
+    if (sound("bubbles", X)) c.fx.burst(X, screenY(Y), spore, 9);
     // Break one segment per nearby chain. A severed tail becomes a new attacker.
     for (let h = chains.length - 1; h >= 0; h--) {
       const a = chains[h];
@@ -218,8 +226,11 @@ export function garden(c: GameCtx, radio = false) {
   let call: Round | undefined,
     next = 1.8,
     warn = 0;
-  const marked = [132, 136, 140],
-    hits = [0, 0, 0];
+  const marked = [132, 136, 140];
+  function nearest() {
+    if (tx < (col(marked[0]) + col(marked[1])) / 2) return 0;
+    return tx > (col(marked[1]) + col(marked[2])) / 2 ? 2 : 1;
+  }
   const remove = controls(c, "ciempies", ["↑", "↓"]);
   const quota = () => Math.ceil((wave * c.goal) / total);
   function bloom(dt: number) {
@@ -229,7 +240,7 @@ export function garden(c: GameCtx, radio = false) {
       warn = 0;
       tapped = -1;
       shots.length = 0;
-      hits.fill(0);
+      ty = Math.max(ty, 860);
       for (let i = 0; i < 3; i++) {
         const j = (marked[i] = 131 + i * 4 + ((l + wave + step + i) % 2));
         caps[j] = 3;
@@ -240,9 +251,7 @@ export function garden(c: GameCtx, radio = false) {
   }
   function purge(i: number) {
     if (!call) return;
-    if (tapped >= 0) {
-      if (i !== tapped) return;
-    } else if (warn < 3.2 || ++hits[i] < 2) return;
+    if (i !== tapped) return;
     tapped = -1;
     const w = call.target,
       ok = call.options[i] === w,
@@ -254,7 +263,6 @@ export function garden(c: GameCtx, radio = false) {
       root = j;
       blast = 1.25;
       exploding[j] = 0.38;
-      c.sfx("jump");
       rapid = 8;
       barrier = 3;
       immune = 2.75;
@@ -270,6 +278,11 @@ export function garden(c: GameCtx, radio = false) {
     }
     call = undefined;
     next = t + 1.92;
+  }
+  function sparse() {
+    let count = 0;
+    for (let i = 117; i < caps.length; i++) if (caps[i] && ++count === 4) return false;
+    return true;
   }
   function update(dt: number) {
     if (c.over) return;
@@ -290,7 +303,7 @@ export function garden(c: GameCtx, radio = false) {
       if (Math.hypot(x - loot.x, y - loot.y) < 57) {
         bunker = 7;
         loot = undefined;
-        c.sfx("good");
+        c.sfx("key");
       } else if (loot.y > 980) loot = undefined;
     }
     if (bunker > 0 && x < 101 && y > 828) {
@@ -302,12 +315,14 @@ export function garden(c: GameCtx, radio = false) {
     }
     scorp += dt * 134;
     if (scorp > 830) {
+      c.sfx("guiro", { vol: 0.4 });
       scorp = -240;
       sy = 1 + ((sy + 2) % 9);
     }
     const venom = 13 * sy + Math.round((scorp - 48) / 52);
     if (scorp >= 30 && scorp <= 690 && caps[venom]) poison.add(venom);
-    if (flea < 0 && caps.slice(117).filter(Boolean).length < 4 && t > drop) {
+    if (flea < 0 && t > drop && sparse()) {
+      c.sfx("flap", { vol: 0.34 });
       flea = 215;
       drop = t + 9;
     }
@@ -347,6 +362,7 @@ export function garden(c: GameCtx, radio = false) {
 
       pass++;
       const match = pass % 3 !== 0;
+      c.sfx("shaker", { pan: -side, vol: 0.42 });
       spiders.push({
         match,
         word: match ? hunt : blue ? T.bugRed : T.bugBlue,
@@ -362,22 +378,25 @@ export function garden(c: GameCtx, radio = false) {
       a.y = clamp(a.base + 42 * Math.sin(a.x * 0.028), 730, 950);
       if (Math.hypot(a.x - x, a.y - y) < 48) {
         hurt();
-        a.x = -180;
+        a.x = -Infinity;
       }
     }
-    if (tapped >= 0 && Math.abs(x - col(marked[tapped])) < 12 && Math.abs(y - 844) < 20 && gun <= 0) {
+    if (call && tapped >= 0 && Math.abs(x - col(marked[tapped])) < 12 && Math.abs(y - 844) < 20 && gun <= 0) {
+      sound("bow", x);
       shots.push({ x: col(marked[tapped]), y: 816 });
       gun = 0.105;
-    } else if (gun <= 0) {
+    } else if (!call && gun <= 0) {
+      sound("bow", x);
       shots.push({ x, y: y - 22 });
       gun = rapid > 0 ? 0.085 : 0.158;
     }
     for (const s of shots) {
       s.y -= dt * 893;
-      for (const a of spiders)
+      if (!call) for (const a of spiders)
         if (Math.hypot(a.x - s.x, a.y - s.y) < 28) {
+          c.sfx("punch", { vol: 0.48 });
           c.fx.burst(a.x, screenY(a.y), "#ffb698", 8);
-          a.x = -180;
+          a.x = -Infinity;
           s.y = 0;
           if (a.match) {
             const bonus = Math.abs(y - a.y) < 58 ? 60 : 10;
@@ -404,12 +423,11 @@ export function garden(c: GameCtx, radio = false) {
         if (caps[i] === 4) {
           barrier = 3;
           caps[i] = 1;
-          c.sfx("good");
+          c.sfx("guard");
         }
         if (!--caps[i]) {
           poison.delete(i);
-          c.sfx("tick");
-          c.fx.burst(col(i), screenY(row(i)), "#ffd095", 4);
+          if (sound("wood", col(i))) c.fx.burst(col(i), screenY(row(i)), "#ffd095", 4);
         }
       }
     }
@@ -435,7 +453,7 @@ export function garden(c: GameCtx, radio = false) {
       }
       rest = 1.75;
       barrier = 3;
-      c.sfx("good");
+      c.sfx("coins");
     }
     if (chains.length) rest = 0;
     if (step > 0 && step % 13 === 0 && web <= 0) {
@@ -464,14 +482,15 @@ export function garden(c: GameCtx, radio = false) {
     for (const a of chains)
       for (const i of a.body) if (row(i) > 700 && Math.abs(col(i) - x) < 81) h = row(i) > 841 ? 749 : 940;
     if (call) {
-      dest = col(marked[call.options.indexOf(call.target)]);
-      h = 844;
+      aimPod(call.target);
+      return;
     }
     steer({ x: dest, y: h });
   }
   function aimPod(word: Round["target"]) {
     const i = call?.options.indexOf(word) ?? -1;
     if (i < 0) return;
+    if (tapped !== i) shots.length = 0;
     tapped = i;
     steer({ x: col(marked[i]), y: 844 });
   }
@@ -540,8 +559,8 @@ export function garden(c: GameCtx, radio = false) {
         oval(g, u, v, 23, 22, "#163544");
         oval(g, u, v, 20, 19, i ? (a.blue ? "#5cb4ff" : "#fb6456") : "#ffca49");
         }
-        if (!keyed && !!a.blue === blue && i === Math.min(3, a.body.length - 1)) label(g, "🔑", u, v, 25);
-        if (solo && t % 1.2 <= 0.85) label(g, T.faceBug, u, v - 35, 18);
+        if (!keyed && !!a.blue === blue && i === Math.min(3, a.body.length - 1)) art(g, "key", u, v, 36);
+        if (solo && t % 1.2 <= 0.85) ring(g, u, v, 33, spore);
         if (i && !pic) oval(g, u - 5, v - 6, 8, 6, "#e1f996");
         else if (!pic)
           for (const j of [-1, 1]) {
@@ -577,7 +596,7 @@ export function garden(c: GameCtx, radio = false) {
         const a = col(marked[i]),
           b = screenY(row(marked[i]));
         c.item(g, w, call!.mode, a, b, 94, { hl: +(c.hintOn && w === call!.target) });
-        ring(g, a, b, 55, warn < 3.2 ? "#acbdc6" : hits[i] ? "#ff765e" : "#ffda6b", Math.min(1, warn / 3.2));
+        ring(g, a, b, 55, i === (tapped < 0 ? nearest() : tapped) ? "#ffda6b" : "#acbdc6", 3);
       });
     slab(g, 8, 149, 704, 49, "#11212b", 12);
     label(g, "⚑ " + wave + " / " + total, 125, 181);
@@ -599,6 +618,7 @@ export function garden(c: GameCtx, radio = false) {
       });
     },
     act() {
+      if (call) return aimPod(call.options[nearest()]);
       steer({ x: tx, y: ty < 850 ? 915 : 765 });
     },
     draw,

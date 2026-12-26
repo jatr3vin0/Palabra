@@ -1,0 +1,343 @@
+# Night review
+
+| Game | R1 | R2 | R3 | R4 | Last commit subject |
+| --- | --- | --- | --- | --- | --- |
+| conecta | ✓ | ✓ | | | conecta: ten different levels, power a city by rail |
+| parejas | ✓ | ✓ | | | parejas: ten different levels, dive for treasure with sonar |
+| bandejas | ✓ | ✓ | | | bandejas: ten different levels, run the market and ring the tip bell |
+| aviones | ✓ | ✓ | | | aviones: ten different levels, bank into the rescue and strike the fleet |
+| piedras | ✓ | ✓ | | | piedras: ten different levels, surf the salvage trail to the waterfall gate |
+| simon | ✓ | ✓ | | | simon: ten different levels, hold the bridge with an ordered drum reply |
+| frases | ⚠ | ⚠ | | | frases: ten different levels, ring the crossing bell to brace the next bridge |
+| ahorcado | ⚠ | ⚠ | | | ahorcado: ten different levels, spell the rescue and land the balloon on a moving deck |
+| laberinto | ✓ | | | | laberinto: own sounds, clean field |
+| empuja | ✓ | | | | empuja: own sounds, clean field |
+| escalada | ✓ | | | | escalada: own sounds, clean field |
+| columnas | ✓ | | | | columnas: own sounds, clean field |
+| pildoras | ✓ | | | | pildoras: own sounds, clean field |
+| carriles | ✓ | | | | carriles: own sounds, clean field |
+| burbujas | ✓ | | | | burbujas: own sounds, clean field |
+| adivina | ⚠ | | | | adivina: own sounds, clean field |
+| buscaminas | ✓ | | | | buscaminas: own sounds, clean field |
+| calle | ✓ | | | | calle: own sounds, clean field |
+| deletrea | ✓ | | | | deletrea: own sounds, clean field |
+| piramide | ✓ | | | | piramide: own sounds, clean field |
+| pompas | ✓ | | | | pompas: own sounds, clean field |
+| vuelo | ✓ | | | | vuelo: own sounds, clean field |
+| bombas | ✓ | | | | bombas: own sounds, clean field |
+| defensor | ✓ | | | | defensor: own sounds, clean field |
+| justa | ✓ | | | | justa: own sounds, clean field |
+| ladrillos | ✓ | | | | ladrillos: own sounds, clean field |
+| zona | ⚠ | | | | zona: own sounds, clean field |
+| aventura | ✓ | | | | aventura: own sounds, clean field |
+| barriles | ✓ | | | | barriles: own sounds, clean field |
+| invasores | ⚠ | | | | invasores: own sounds, clean field |
+| neon | ✓ | | | | neon: own sounds, clean field |
+| bloques | ✓ | | | | bloques: own sounds, clean field |
+| campanas | ✓ | | | | campanas: own sounds, clean field |
+| gemas | ✓ | | | | gemas: own sounds, clean field |
+| escuadron | ✓ | | | | escuadron: own sounds, clean field |
+| comecocos | ✓ | | | | comecocos: own sounds, clean field |
+| tunel | ✓ | | | | tunel: own sounds, clean field |
+| selva | ✓ | | | | selva: own sounds, clean field |
+| flipper | ✓ | | | | flipper: own sounds, clean field |
+| comando | ✓ | | | | comando: own sounds, clean field |
+| meteoros | ✓ | | | | meteoros: own sounds, clean field |
+| rayo | ✓ | | | | rayo: own sounds, clean field |
+| serpiente | ✓ | | | | serpiente: own sounds, clean field |
+| honda | ✓ | | | | honda: own sounds, clean field |
+| arcoiris | ✓ | | | | arcoiris: own sounds, clean field |
+| carrera | ✓ | | | | carrera: own sounds, clean field |
+| misiles | ✓ | | | | misiles: own sounds, clean field |
+| modulo | ✓ | | | | modulo: own sounds, clean field |
+| ciempies | ✓ | | | | ciempies: own sounds, clean field |
+| capsulas | ✓ | | | | capsulas: own sounds, clean field |
+| nieve | ✓ | | | | nieve: own sounds, clean field |
+| tuberias | ✓ | | | | tuberias: apply the mission speed once |
+| excava | ✓ | | | | excava: own sounds, clean field |
+| hamburguesa | ✓ | | | | hamburguesa: own sounds, clean field |
+| crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
+
+## For Claude
+
+- Intermittent WebKit “ResizeObserver loop completed with undelivered notifications.” Ahorcado phone levels 5 and 6 around results, also level 1 sideways after the win. No observer in rope.ts. Check Fit.tsx:9, games/screen.ts:292 and QuestApp.tsx:431 with an observer trace while the results panel mounts. Compare sizes before writing dimensions back, and defer feedback into the next frame. Three instrumented runs did not reproduce so the exact callback is unconfirmed.
+
+- scripts/qa/phone-check.cjs:45–50, 241–269 and 287–295. With just the atlas preflight corrected, Frases showed LATE on every level. A trace in WebKit showed a full yard and an empty text array every frame. engine.ts:181 saves fillText before watch patches its prototype. Install a forwarding observer with addInitScript before navigation and enable collection in watch. Retain the existing position, time, visibility and exact word checks. Also applies to Deletrea. Used a temporary copy outside the repository to check this independently.
+
+- src/quest/engine.ts:162–166 and art.ts:16–23. On a loaded machine the Bandejas level 2 portrait ten sheet showed the words and trays but no speaker, boot, ice or meadow texture, plus two substitute people. All arrived in the second frame. Reproduce with a cold cache and concurrent browser checks. The cover has a timeout and quiet loads do not count. Log which visible assets are still pending when the cover opens and prioritize those requests. No shared changes here.
+
+- scripts/qa/phone-check.cjs:419 fetches pictos/s5.webp. Stock run aborts before opening a game because this retired picture returns 404 even with the manifest present. Select a published picture from the current index. For R2 phone results I ran a temporary copy outside the checkout pointing only this preflight at pictos/s1100.webp (HTTP 200 image/webp). All browser assertions unchanged.
+
+- Crucigrama also reproduces games/screen.ts:199,282–283 and games/coach.ts:158 confirmation overlap. WebKit landscape la venda and oficina cover the green strip. Inspector also caught mucho gusto at 192,138 in portrait. Check both orientations when sizing the shared strip.
+
+- Invasores also shows the games/padStart.ts:192,206–207,221–224 demo covering the first three pictures. Frame 103 visually confirmed in portrait L1 and landscape L10. Same fix as Zona below.
+
+- Zona, games/padStart.ts:192,206–207,221–224. Run LEVEL=1 node scripts/inspect/games.cjs p 0/1 10 zona and save canvas at frame 103. Reproduced visually in portrait L1 and landscape L10. The translucent demo of three saucers covers the lower half of each first answer as the game starts underneath. Finish fading before updating the game. Also check the first press during the fade.
+
+- Adivina landscape 741×323 also reproduces the shared two-line confirmation overlap at levels 1, 5 and 10 (por favor, olla, pantano at 540,66). See screen.ts and coach.ts below. The generated gameart.json also picks up sound names like bell that match art names in other games. Consider excluding sound calls in scripts/art/gameart.py.
+
+- Frases and Ahorcado (confirmed with el cactus), landscape 741×323, levels 1/5/10. In WebKit I tapped Yo → tengo → agua. The train crossed, but the two-line meaning panel covered the confirmation at x540 y66. Also reported by all three landscape inspections. See games/screen.ts:199,282–283 and games/coach.ts:158. Reserve the actual two-line panel height before positioning the answer strip. Retest after that shared fix. No game-specific offset.
+
+- src/quest/sound.ts:29,47–51 and engine.ts:354. Launch Simón in a fresh page, tap a drum and inspect __quest.sounds. The first strike can be missing while later strikes register. The kit preload runs before sounds.bin arrives and open returns null. Queue the requested names until the fetch completes and decode them then. This affects cold starts across games. No shared mixer changes here.
+
+- The project type check reports errors outside src, including qa-tmp/dialogue-miss-audit.ts:6 (top-level await in a script). Run node_modules/.bin/tsc --noEmit -p . and check the project includes and script module settings separately.
+
+## Pictures wanted
+
+- **hamburguesa** A steaming cup of black coffee on a saucer for El café. The nearest existing pot (e-teapot) is ambiguous.
+
+## Round one
+
+Checks use the local static build and Chromium. Each R1 tick requires visual ten-level review, a clean src type filter, the default contract and the six portrait and landscape inspections at levels 1, 5 and 10. Sound evidence comes from the event log, not listening. Commit subjects identify the containing commit without a self-referencing hash.
+
+- **conecta** Five streets grow across the phone so even the last board fits a thumb after rotation. Switches, rising electrical pulses, rewinds and a district surge replace duplicate answer notes. Direct decoy taps now register. Both ten-level views reviewed, no FAST. 31 contract cases, six clean inspections.
+- **parejas** Cards ripple closed and sonar flips them back gradually to prevent full-frame cuts. Rings pass behind the deck. Card slides, shuffles, glass, clock, coin and wave cues replace repeated generic ticks and double rewards. 28 contract cases, six clean inspections.
+- **bandejas** Shared freshness bars stop leaking the order. Enlarged stock stays above moving carts. Plate lifts, gears, coins, clock and chains follow service. The solver now performs pickup and delivery because ten ignored returned coordinates. 28 contract cases, six clean inspections.
+- **aviones** Level 10 logged FAST pops. Grouped simultaneous blasts, quieted volleys blocked by parachutes and separated jet, flak, sweep, rescue and touchdown cues. Larger drops stop above the thumb zone. No FAST on rerun. 28 contract cases, six clean inspections.
+- **piedras** Brought distant thorns out from under the HUD and put the aim ring behind enlarged answers. Wood, stone, water, coins and shield breaks distinguish actions. Removed double victory and repeated boost sounds. 28 contract cases, six clean inspections.
+- **simon** Replaced crossing paths with a rotating quartet and removed the first-answer giveaway. Faces remain above effects throughout the call. Four drums and ogre responses replace generic notes. WebKit taps passed 1–10. Manually chose the fountain for lámpara, lost one heart, replayed cuerpo and recovered with the body picture. Cold-start audio issue above. 28 contract cases, six clean inspections.
+- **frases** Wagons stay on visible sidings and reverse instead of teleporting. Removed the pointer that gave the answer away. Airborne cars pass behind remaining choices. Couplers lock on arrival, the whistle marks takeoff and wheels thump on landing. Manually tried a wrong wagon and assembled two sentences. All 28 contracts, src and three upright inspections clean. Three landscape inspections flag the shared strip above. Both ten-level portrait sheets reviewed.
+- **ahorcado** Removed first-letter giveaway and offscreen wrapping. Lit letters stay painted outside the beam and flights go behind choices. The crow and sinking wait for play. Distinct pops, crow, snap and lift cues. Manually spelled el cactus in level 10 WebKit landscape including both Cs from one tap. Contracts and portrait clean. Shared landscape confirmation strip flagged, see For Claude.
+- **laberinto** Wrong choices used to reveal the next target. Cleared stale movement on arrival and raised pictures off patrols. Added ground-specific steps, keys, gates, warnings and landing cues. Manually tried a miss, then pájaro and barro. Concurrent WebKit stalled, serial taps passed 1/5/10. 28 contract cases, six clean inspections.
+- **empuja** Landing arrows now execute charged pushes. Crates slide and stamp onto pads. Surface footsteps, hydraulic boosts, switches and undo cues replace generic ticks. WebKit manual play confirmed la flecha → crate → arrow moved two squares and docked. 28 contract cases, six clean inspections.
+- **escalada** Cleared stale word and wind on retry, grounded the ready pose and kept vortex pull off answer landings. Layered pictures over effects. Material steps, glider, springs, warp, bats and armor have distinct cues. WebKit wrong vestido cost one heart, then castillo launched the glider. Adjacent climates still look too alike for round two. 28 contract cases, six clean inspections.
+- **columnas** Moved the shared puzzle rail clear of rotation. Solver now releases after four seconds through the same function as a tap, since ten ignores returned coordinates. Glass landings, harp refraction and rising chain chimes. Removed false timer and duplicate swoops. WebKit confirmed rightmost amarillo then a hard drop. All ten still share one cave, a round two priority. 28 contract cases, six clean inspections.
+- **pildoras** Cures burst on the treated cell, update counts immediately and stay silent on empty sweeps. Larger dose count, slide, switch, plate, bubbles, power and ward bell. WebKit level 10 wrong moneda cost one heart. After changes ciudad plus a blue drop removed four of sixteen. Ward layouts still need stronger identities. 28 contract cases, six clean inspections.
+- **carriles** Eased level 10 camera cuts in both orientations. Kept pictures above the rider, removed duplicate answer sounds and stale prompt, added material impacts, coin and landing cues. WebKit early duck hit the beam because coins consumed it. Replayed the same timing after buffering through coins and passed me peino with all three hearts. 28 contract cases, six clean inspections.
+- **burbujas** Preserved edge bubbles on descent by shifting lattice parity. Count only newly detached bubbles. Larger choices, stereo banks, freeze, gear, cascade and guard cues. WebKit primavera dropped a center shot on the guide. Split aiming from firing after a contract error. The strategy uses the same aim and still presses controls. Three consecutive contract passes. 28 contract cases, six clean inspections.
+- **adivina** Manual WebKit el cuadro opened on the first pull. Fixed unreachable first-try coins and the answer pointer leak. Preserved wide active wheels, fixed edge gaps during shake and eased vault closing. Ratchet, stone footsteps, lever, coin and door cues. Generated key preload. Contracts and portrait clean. Shared landscape confirmation strip flagged, see For Claude.
+- **buscaminas** Separated radio choices from mines. Three spaced safe sites are shuffled independently of the answer. Only the correct word opens its site. Added sonar, flag, smoke, excavation and chest cues. WebKit level 10 compass for silla cost a heart without opening a tile. Oficina revealed a 2 and added 18 seconds. The four survey boards need distinct opening silhouettes. 28 contract cases, six clean inspections.
+- **calle** Larger landing pictures, painted animals and gentler turtle warning. Prevented passenger pickup on turtles without passengers. Grass, road, raft, splash, shield and rescue cues. WebKit oscuro reached the last dock with three lives. One landscape L1 frame-26 cut, cause unconfirmed. Three independent repeats and full landscape rerun clean. 28 contract cases, six clean inspections.
+- **deletrea** Rider stays on the lift as the winch returns a letter behind the clue. Softened the rack transition after a landscape cut. WebKit queued m, o, r after a and showed amo with r in transit. Chain, lock, hydraulic, gear and coin cues. Solver now selects instead of returning ignored coordinates. 28 contract cases, six clean inspections.
+- **piramide** Stabilized picture positions on landing and enlarged targets. Added break effects on misses and distinct cues for switches, tile layers, falls, shields and incoming enemies. WebKit L10 trabajó lit the left diagonal, preserved three hearts and armed two charges. 28 contract cases, six clean inspections.
+- **pompas** FAST note clusters on 5–9 came from treating every captive as another correct answer. Grouped cascade sounds and announcements, separated gusts, ground, shield and elemental effects. Fixed repeated wind reversal while retrying. WebKit L8 tarde sent the hero right and cleared two enemies. No FAST on rerun. 28 contract cases, six clean inspections.
+- **vuelo** Kept pictures clear of wings at contact. Late picture taps have time to change altitude. Removed duplicate answer sounds and crowded medal strip. Wing, wind, flock, checkpoint and beat cues. WebKit honda gained a companion and shield. Faded checkpoint return after L10 abrupt camera cut. 28 contract cases, six clean inspections.
+- **bombas** Painted crates, larger pictures above the action, visible exit lock and blast warning. Material steps, kicks, enemy cues and rate-limited explosions. WebKit touched pictures and planted bombs at 1 and 10. 28 contract cases, six clean inspections.
+- **defensor** Revived an actual lost traveler when paying a heart. Larger fixed picture rail with matching port numbers, no idle redocking. WebKit missed cara, waited at the same port, rescued compañero with two hearts. L5 long pack lost to ramming during the approach. Extended visible protection through the four-second listening window, then three consecutive contract passes. Stereo flybys, bolts, pickup and enemy impacts. 28 contract cases, six clean inspections.
+- **justa** Larger nests, four-second look, flame painted at the actual strike including wrapped edges. WebKit L5 tela launched, won a duel and collected one egg. Cold WebKit sound log empty on that play. Chromium logs distinguish egg coins from answers, wings, landings, crumbling ledges and strikes. 28 contract cases, six clean inspections.
+- **ladrillos** WebKit camisa tap missed the moving door and shutters hid pictures. Predictive picture taps now steer the return, locks leave art visible, aim dots return after a lost ball. WebKit años and dos scored at 8. Tap checks 1/7/8/10 recorded 11 correct, zero wrong. Split paddle, wall, brick, lock, prize and giant cues. FAST clusters gone. 28 contract cases, six clean inspections.
+- **zona** Gun stream stops for live word towers. Larger pictures, clear reticle, missile tracks the chosen tower at the edge of the canyon. Distinct wing guns, drone, blockade, shield and treasure sounds. WebKit L10 uva scored with three hearts. 34 contract passes. All six inspections flag 9.1% coverage during shared demo fade, no other findings. See For Claude.
+- **aventura** WebKit oficina had six repeated note events in the recent log. Separated ground, lift, egg, brick, key, checkpoint and guardian cues from Spanish. Alfombra triggered the arc, grass steps, glock and landing. Retired stale prompt. Map and platformer inspected together. Inspector opens world 1 stage 1 irrespective of LEVEL. ten uses eight worlds and repeats the first two pairs at 9 and 10, so these are not ten unique stages. 28 contract cases, six clean inspections.
+- **barriles** Moved larger pictures above the rider and painted hammer. Corrected flawless bonus after misses. Solver presses grab instead of returning ignored coordinates. Added chain, footsteps, ladders, rolling impacts and spark cues. WebKit 10 hasta mañana then escribe hit twice, returned iron balls and awarded the hammer. Cold first chain missing. 40 contract cases, six clean inspections.
+- **invasores** Paused hidden bullets while docking and kept gap drags separate from fire after a failed six-second reminder check. Three straight 28-case passes. Bigger depot pictures, march, turns, fleet rows, repairs and enemy shots have distinct cues. WebKit moneda charged a triple beam. Six inspections flag shared fade coverage (8.3–14.3%). See For Claude.
+- **neon** Before all ten levels flooded the mixer with tap sounds. Throttled gun bursts and separated five drone impacts, magnet and exit. Spent shots now leave the whole landscape stage and live shots can hit on its left. Reset wire after death and show all six charges. Tested WebKit landscape arriba and comunidad. 28 contract cases, six clean inspections.
+- **bloques** Larger pictures and action cue after choosing. Bridge extension no longer echoes a correct word. Distinct ratchet, drop, anvil, hydraulic and train cues. WebKit cuerpo plus down completed a row and moved the cart. Cold WebKit log empty, Chromium recorded the drop sequence. Openings 1 and 2 still mirror a symmetric gap. 28 contract cases, six clean inspections.
+- **campanas** Fixed defeated enemies still firing and hitting in the same frame. Enemies enter below the prompt, four protected seconds, larger pictures. Bell, echo, reflected notes, armor and owl volley cues. WebKit 10 van triggered triple fire. Compass for abrigo cost one heart. 28 contract cases, six clean inspections.
+- **gemas** Correct armed preview, bigger choices, stone impact at bolt arrival. Separate parry, volley and cascade sounds. Tower defeat no longer depends on an unused emergency save. WebKit el bastón 10 and tarde 1 hit the tower and advanced the countdown. 28 contract cases, six clean inspections.
+- **escuadron** Cargo interrupts crossfire and banks laser time. Larger pictures above the fleet, action locks the chosen lane even against held steering. Distinct volleys, dives, hulls, armor and rescue cues. WebKit llueve powered the beam, wrong grupo cost one heart and showed the family. Sector pairs still look alike. 28 contract cases, six clean inspections.
+- **comecocos** Larger choices spaced by both screen and maze distance, off edge rows. Verified reachability from 4,920 combinations of cell, bonus, board and level with other answers blocked. WebKit taps 1/4/10 clean. Alternate bites, tunnel, hunter chain, gem cues. Stars no longer shorten a stronger reward. Art generator also picked up brick and coin for Invasores and Neon. 28 contract cases, six clean inspections.
+- **tunel** Avoid spawning an answer at the resting steering destination. Extended safe listening to 3.7 game seconds. Cards above ship and shockwave. Separate rail, split, spike and enemy sounds. WebKit triangle stayed at three hearts through 5.75 s idle then tela triggered drill. 28 contract cases, six clean inspections.
+- **selva** Wrong supply now holds the correct picture before the next order. Larger crates, no preselected gold ring until steering, animated convoy boost. Terrain, weapons, gates, enemy variants and boss armor cues replace premature victory sounds. WebKit missed lejos then recovered on nublado. 28 contract cases, six clean inspections.
+- **flipper** Picture reserves timed shot with neutral bank on missed window. Distinct plunger, pivots, bumpers, coins, dragon and deflection audio. Raised visibility by separating tail, dots and larger doors. Background fades in after frame 51 cut, three clean repeats. WebKit 7 lleva scored and car for llueve cost a heart. Cold sound log only showed rim on first shot, see mixer note. 28 contract cases, six clean inspections.
+- **comando** Larger topmost placards, bounded homing step and cleared old bullets. Camera-correct impacts, terrain, sentry, weapon and armor cues. Solver fires at placard as ten ignores returned points. WebKit sideways 10 rescued la araña and after choosing moon for tierra lost one heart with earth still visible. First shot log silent. 28 contract cases, six clean inspections.
+- **meteoros** Fixed invisible word lottery on unlabeled escape pods. They now grant emergency warp without word credit. Stray bolts stop at crystals, larger plates sit over ship, deliberate action locks aim. Quieter cannons, three rock sizes, tow and saucer cues. WebKit 10 estrella gave two warps and shattered the field. 28 contract cases, six clean inspections.
+- **rayo** Enemies enter below the status strip. Destroyed ships no longer ram or fire in their last frame. Pulse kills count, edge bounce fixed, longer safe listening. Rising relay cues, turret, parry, medal and core sounds. WebKit 10 me duele triggered the relay, rank and charge rose to three. 28 contract cases, six clean inspections.
+- **serpiente** Larger fruit plates above snake, painted egg and pepper. Turns rustle in stereo. Timed portal, bank, theft, hatch, molt and exit sounds. Egg cannot shorten stronger slowdown. WebKit landscape 10 derecha gave two safety turns, tapped apple to steer, wrong abuelo lost one heart and both turns. 28 contract cases, six clean inspections.
+- **honda** Tap leads a moving stone and waits for the shield. Pull still uses aim and wind. Extended safe reading, moved shield below choices, reset stale ring. Painted retaliation, sling, armor, footfall and giant fall cues. WebKit 8 el pastor hit and wrong malo showed the thumb with a tumbling boulder. 28 contract cases, six clean inspections.
+- **arcoiris** Widened raised-shelf spacing so neighboring catch zones cannot overlap. Larger gems clear hero. Safe listening, missed gem removes stored ride, terrain landings, arc pitches, crabs and hazards. WebKit 10 toca, tap next cloud, luna reached ledge 3 with both words. First landing log silent, later cloud and crab cues present. 28 contract cases, six clean inspections.
+- **carrera** Fuel now meets the hood and stays visible, late picture taps wait for the lane change. Buffered nitro with ring, lower blink rates, engine, traffic, skid and pass sounds. Solver steers instead of just returning a point. WebKit buenos días 10 passed both vehicles and early nitro 1 fired after flor. Cold audio logged only switch. 34 contract cases, six clean inspections.
+- **misiles** Separated three launcher effects from interceptions, splits, repairs and wave clear. Seven FAST levels before, zero after. Cycle skips empty launchers without blocking resupply. Bigger pictures and safe reading. Landscape WebKit 10 ayer sent lateral blasts, x4 to x6. First audio log silent. 28 contract cases, six clean inspections.
+- **modulo** Held enemy approach for listening and stopped stray fire through choices. Charge, orb, shield, gate and warp cues. WebKit portrait L1 and sideways L10 picture taps scored, including compañero in the bottom lane. 28 contract cases, six clean inspections.
+- **ciempies** Stopped automatic answers. Tap a pod or aim and press action, also in the contract strategy. Grouped mushroom fronts, separated segment, key, guard and insect cues. FAST cleared on ten sheet. WebKit L1 missed then recovered on sobre. Three contract passes. 28 contract cases, six clean inspections.
+- **capsulas** Larger couriers drawn above ships, protection on approach. Replaced constant impact bursts with a shield ripple and one field cue per convoy. Added fire, equipment and core sounds. FAST cleared across ten. WebKit sideways L10 de nada unlocked double fire and equipped speed. 28 contract cases, six clean inspections.
+- **nieve** Blind L1 won once with 8 lucky hits. Limited repeated correct post to two, keeping engine words unchanged. Blind strategy stays leftmost after placement changes. Three full passes. Larger plates and protected tap traversal. Snow steps, ice, roll and thaw replace stacked notes. WebKit L5 bonita scored, cold sound log empty. 28 contract cases, six clean inspections.
+- **tuberias** Larger turtle plates. Stopped bonus steering at the finger, corrected jet facing, stationary legs and shell fade. Follow-up corrected double scaling because mission already applies speed. Retested 28 contracts, six inspections and ten sheet. Hydraulic, metal, water, alarm and coin cues. WebKit landscape L10 la vela scored and advanced to olla. 28 contract cases, six clean inspections.
+- **excava** Matched stride to digging, walking and carrying. Pump respects tapped direction. Reused pathfinding buffers, extended quake warnings, enlarged bins. Added rock, tunnel, pump and rescue cues. WebKit L10 silla triggered marked faults and warning rocks. 28 contract cases, six clean inspections.
+- **hamburguesa** Separated chopping, climbing, pepper and plates from answer sounds. Spaced optional speech away from tickets. Painted snack bonuses, larger pictures and stationary-only chute focus. WebKit L6 siete scored and the stack cascaded. Ten sheet FAST cleared. Regenerated art preload, which also indexes quoted sound names matching art. 28 contract cases, six clean inspections.
+- **crucigrama** Removed the answer-tracing hand and duplicate partial strings. Lava waits for a letter and stays behind the word. Wheel pauses for a drag. Two larger rows fit landscape. Letter, undo, landing and ember sounds. WebKit me llamo, la venda and L10 oficina scored. 28 contract passes, ten sheet clear of FAST. Four of six inspections flagged shared confirmation overlap only, see For Claude.
+
+## Round two
+
+### Conecta
+
+Before changing it I played the first two calls by touch and inspected WebKit play through wins and losses in both orientations at 1, 5 and 10. A release could carry a tap round an extra bend. The yellow cursor impersonated the starting point. A celebration hid the next picture, and the same green pavement and skyline survived through level 10. Three wrong presses could end the game almost together. I considered a timed chase, moving endpoints, and fixed street maps with working relay stations. I chose stations because the child can listen and plan without a moving target. Route power across ten settlements and watch a light train revive the town.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Light the town with three horizontal feeds | Yes | 64 | 3 |
+| 2 | Four vertical feeds between lagoon docks | Yes | 61 | 3 |
+| 3 | Windmill spiral with one-way entries | Yes | 81 | 3 |
+| 4 | Waterworks relays power the next stretch | Yes | 82 | 3 |
+| 5 | Folded castle streets, clean-board reward and royal arrival | Yes | 82 | 3 |
+| 6 | Mine sidings and a spare picture | Yes | 82 | 3 |
+| 7 | Snow repairs with paired directional switches | Yes | 103 | 3 |
+| 8 | Two battery stops on volcanic loops | Yes | 103 | 3 |
+| 9 | Night city with three-switch turns | Yes | 102 | 3 |
+| 10 | Split switches and a train into the golden gate | Yes | 103 | 3 |
+
+One tap now reaches one bend, with express power from batteries. Tap again to keep laying track. The train and town show earned progress. A short breaker delay buffers the next choice. Removed the idle cursor. A legitimate hand-drawn detour could block the next line. Reproduced the detour in WebKit, rotated, then verified automatic rerouting preserved all three credits with zero mistakes. Checked 1,094 grid edges on 43 boards. Switches, charge, train and festival bell follow their events. Neither ten sheet reported FAST.
+
+Times above use contract A. Portrait and armored landscape passed 80 cases each. The deliberate wrong player now cycles over the actual route count because level 1 has three lines. WebKit taps and phone checks passed 10/10 each. No careless wins. Both inspector sets, no-picture and stretch clean. Reviewed both ten sheets, WebKit phone captures (preflight substitution above), normal-speed victories and defeats both ways at 1/5/10 and the final train crossing. The first board can still be solved by repeating taps once the correct destination is known. Check how often people choose to trace instead in R3.
+
+### Parejas
+
+I tapped pesebre and its picture as the deck folded. It scored, but the flying edge made the picture nearly disappear. On all ten sheets the garden, empty lower field and tiny special symbols obscured the dive. A hidden timed swap could invalidate a remembered location. The extra peek was tiny, consumed even during preview, and indistinguishable from a counter. I considered drifting cards, a chase against a diver, branching currents and sonar treasure hunts. I chose treasure hunts because the player can use memory of a fixed place and deliberately play the second card where its echo will reveal the most.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Lagoon with three neighboring pairs, shell for a second look | Yes | 71 | 3 |
+| 2 | Island anchorage, two columns and a shell that echoes along both axes | Yes | 71 | 3 |
+| 3 | Open sea, row sonar and turtle air refill | Yes | 88 | 3 |
+| 4 | Long canal, four across and a cross-shaped sweep | Yes | 87 | 3 |
+| 5 | Sunken ruins, diagonal echoes and a key pair that reveals the entire board | Yes | 88 | 3 |
+| 6 | Ice shelf, pause the air gauge and reveal cards two steps away | Yes | 86 | 3 |
+| 7 | Crystal cave, vertical and diagonal echoes on a taller deck | Yes | 102 | 3 |
+| 8 | Waterworks, alternating row and column currents | Yes | 102 | 3 |
+| 9 | Night lagoon, reveal far corners and diagonal lines | Yes | 101 | 3 |
+| 10 | Six gems, alternating diagonals and crosses, treasure rises to the palace | Yes | 119 | 3 |
+
+The second card directs the echo. Removed unseen position swaps and the idle cursor. Gave the opening layout and early taps more reading time, separated the shell from the pairs, kept spent cards in place and replaced the instant air penalty with a wave warning. Discovery mistakes cost air, known mismatches go through the engine. The final pair brings up the chest before the victory screen.
+
+In WebKit I paired marzo and ocho upright, el violín and alfombra sideways. A separate simulation held the first card for 120 seconds without losing air to time or moving the deck, checked a preview tap preserved the shell, used it once and reached 24/24. I inspected the chest, coins and palace transition. Card, harp, bubbles, ice, lock, coins and treasure sounds follow the action. An accelerated WebKit sample of four pairs per level counted 272 buffer starts with nonzero audio on running contexts. This checks playback activity only. Cold first-use cues still suffer the shared preload issue above.
+
+I caught a negative sonar radius on the first build and made drawing and timing share a single duration. The original tap strategy also selected the hidden pal-glow canvas. Both simulated taps landed at (0,0), while the visible board measured 393×660. The strategy now uses that board and actual card dimensions. Same timings and assertions. Three straight ten-level tap passes. A separate rotation test used the two rendered face centers. Switching to landscape after selecting the last card preserved it and scored its partner on levels 1, 2, 5, 7, 8 and 10.
+
+Contract A times above. Both 70-case suites passed three times after the radius fix and on the final layout. No careless wins. Six field inspections, missing pictures and stretch clean. Viewed both ten sheets and checked their event logs for rapid repetition. The shell may still need a clearer introduction for first-time players who never touch it.
+
+Three ten-level WebKit phone passes with the noted preflight substitution. Reviewed all 40 final phone captures, normal-speed wins and losses both ways at 1, 5 and 10. Wins took 71, 88 and 118–120 seconds.
+
+### Bandejas
+
+I served viernes and pez upright and vamos sideways. Customers changed identity with each tip, equipment was hard to see, and every shift used the same counter. Holding the correct tray to 102% of its freshness duration and releasing left one of three hearts and zero credit across all ten levels in a WebKit simulation. Considered physically steering a trolley, throwing with momentum, or direct dispatch with a precision bonus. Chose direct dispatch because listeners can always tap a moving tray and experienced players can drag it to a tip bell.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Single orders at the street stall, three trays | Yes | 58 | 3 |
+| 2 | Field market, hay carts and multi-unit trolley orders | Yes | 67 | 3 |
+| 3 | Harbor, four trays bobbing against the tide and rush tips | Yes | 67 | 3 |
+| 4 | Brick market, moving tip bell | Yes | 69 | 3 |
+| 5 | Station, express plate runs and a departing train | Yes | 87 | 3 |
+| 6 | Frozen market, five trays sliding on two shelves | Yes | 86 | 3 |
+| 7 | Mine carts, double receipts after two in a row | Yes | 105 | 3 |
+| 8 | Night trucks, wider lower shelf and shorter rush cycles | Yes | 105 | 3 |
+| 9 | Lava counter, five trays on opposing compound paths | Yes | 102 | 3 |
+| 10 | Palace banquet, moving bell, marble service and a treasure procession | Yes | 106 | 3 |
+
+Stable guests now follow tickets. Tap for direct dispatch or drag onto the bell for extra coins. Late service breaks the streak and costs till money, with a clock warning. Waiting or lifting a correct order never costs a heart. Wrong orders go through the engine. Bigger equipment buttons, separate boot and ice effects, visible till balance and actual multiplier. Adjusted plates after seeing them float above the goods. Bell, plates, gears, till, sleigh, wave, fire, engine and procession cues. The accelerated WebKit sound sample found 471 non-silent buffer starts across the ten levels.
+
+Retested the old expiry boundary at all ten levels. Each correct tray now scores with three hearts. Dragged from the rendered tray center onto the counter at all ten levels, alternating orientations. All scored with a tip. Saw the wrong ice animation when buying boots during a streak freeze. Bound the burst to the purchase and verified three consecutive speed bursts on level 10, reaching 18/18 each time.
+
+Both 70-case contracts passed. WebKit taps and phone 10/10 each with the noted preflight substitution, all 40 phone frames reviewed. No reckless wins. Six field inspections, missing pictures and stretch clean. Both ten sheets reviewed, no FAST. The portrait cold-load issue above cleared on repeat. Reviewed wins and losses at normal speed upright and sideways on 1/5/10. Wins took 58, 87–89 and 107–108 seconds. First-timers may miss the precision bonus until their first drag.
+
+### Aviones · rescue, counterstrike, carrier landing
+
+Before edits I watched both orientations at 1/5/10 through the normal-speed win and loss runs and tried a picture rescue. Three problems stood out. The rescue burst sounded and looked like a crash under my jet. The same diagonal ships and two islands repeated. Holding the other direction during a picture tap left the pilot at the opposite edge with zero progress on all ten levels. A defeated flyer could even fire in its last frame. I considered moving the supplies, making a precision landing course, or changing patrols and counterstrikes. Chose patrols because keeping the parachutes steady lets a beginner listen while the enemy changes the flight plan.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Single ship, island patrol in lanes, three-shot command plane | Yes | 63 | 3 |
+| 2 | Rock channel and mirrored crossing pairs | Yes | 61 | 3 |
+| 3 | Ice field, folding wings and ship fire | Yes | 74 | 3 |
+| 4 | Thawing strait, weaving crosses and alternating salvos | Yes | 72 | 3 |
+| 5 | Cloud raid, looping yellow planes and saucer flagship | Yes | 85 | 3 |
+| 6 | Canyon flight with sharp lane breaks | Yes | 83 | 3 |
+| 7 | Volcano convoy, serpentine dives and drifting salvos | Yes | 95 | 3 |
+| 8 | Islands above the clouds, sliding wing wall | Yes | 94 | 3 |
+| 9 | Lava gauntlet cycles through seven earlier patterns | Yes | 105 | 3 |
+| 10 | Orbital spiral, flagship adds wingmen and seven-shot fan at half hull, spoken landing and flyby | Yes | 104 | 3 |
+
+A held direction now yields to the tapped parachute until contact. Three consecutive ten-level WebKit checks scored 1/1 with no lost hearts after ten seconds of listening and an opposing hold. Glance time holds at higher speeds. The forward rocket trail, blue shield, jet cue and returning escorts separate a rescue from red smoke and a metal impact. A strike now earns formation credit and ends the fallen plane's attacks. Loops recharge when empty. Flagship warns before firing. Found the pilot behind a landing option in the first finale capture. Banked the squadron alongside before opening the bays and rechecked both views. Changed the patrol saucers so the flagship reads separately.
+
+Normal-speed WebKit driver wins and losses reviewed both ways at 1/5/10, wins in 62, 85 and 103–104 seconds before the last landing adjustment. On the revised build I tapped gritó correctly, deliberately missed limpio and recovered on cielo with two hearts. Both 70-case contracts passed. No reckless wins. Six field checks, missing art and stretch clean. Both ten sheets reviewed without FAST. Sampled 821 running, non-silent WebKit buffer starts across the ten levels in the first revision. Level 3 briefly showed fallback scenery on the first loaded sheet, then the ice arrived. See shared preload note. Perfect steering still finishes with full hearts. Revisit danger with human reaction time in round three.
+
+WebKit multi-page workers stalled. Repeated with independent browsers, one page at a time per browser. 10/10 taps and 10/10 phone checks with the noted atlas preflight substitution. Reviewed all 40 phone frames. Additional final-bay test waited ten seconds, tapped the painted target against an opposing hold and finished with endWin true at every level.
+
+### Piedras · read the crossing, ride the current
+
+Before edits I reviewed both views on 1/5/10, including the two outcomes. Tapped humilde and steered at the right coin. The rider floated above the logs, the first coins often needed no steering, and the last ride ended with no meaningful landing. Tapping a distant coin could even jump to an unrelated answer below. Considered a precision charge meter, branching river routes or a chase. Chose changing routes with a visible salvage trail because the first jump should still be a single deliberate tap, and the raft should reward reading the river.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Open river, diagonal coin line and a single reef | Yes | 61 | 3 |
+| 2 | Lily pool, return to center and two reefs | Yes | 57 | 3 |
+| 3 | Timber run, full crossing to avoid logs | Yes | 68 | 3 |
+| 4 | Palm swamp, returning route with snapping crocodiles | Yes | 64 | 3 |
+| 5 | Glacier race on ice with sapphire trails and three icebergs | Yes | 73 | 3 |
+| 6 | Crystal cave with an eddy pulling at the oars | Yes | 69 | 3 |
+| 7 | Canyon slalom across alternating crocodiles | Yes | 76 | 3 |
+| 8 | Night lilies, violet trail and sustained whirlpools | Yes | 72 | 3 |
+| 9 | Sunset ice with changing routes and obstacle types | Yes | 79 | 3 |
+| 10 | Gold river, changing rapid patterns and last leap into the sun gate | Yes | 75 | 3 |
+
+A named launch now carries three steering decisions. The raft lifts with the rider. Left or right during flight queues the first paddle stroke. A final spoken landing opens the treasure above the waterfall. Fitted logs and crocodiles by width after seeing one span two lanes. Corrected gaps in the wide waterfall with repeated art and reviewed the finale again. Wood, glass, water and bubbles warn of the approaching lane. Gem pickups sparkle, the gate opens with the door cue. WebKit sample across ten levels recorded 659 non-silent starts.
+
+A blind armored L3 run won on the left with 13 errors. After two successful jumps from one lane, rotate the engine's three paintings if needed to require a different bank. Test steering follows the visible shift. Blind play still jumps left. Three consecutive 70-case armored passes. In separate WebKit checks at every level, tapped above the launch row and verified no answer, tapped the correct picture and immediately pressed the opposing direction. Ten correct launches. Drove into the first hazard and then jumped it on a second run. Ten single-heart crashes without word penalties and ten escapes with two bonus coins.
+
+The phone frames showed the helmet touching the central choice, then the inspector caught the runner covering pictures in flight. Raised the launch row and its tap area, and fold the badges away once committed. Three consecutive L1 inspections and all six field checks now show zero coverage. Tapped la esperanza and watched the selected rim stay lit through takeoff. In landscape, tapped escudo and steered right, center, left to earn the bubble. The first jump was silent on a cold WebKit load. Subsequent paddle, ice and gem cues registered. See the shared sound note. Normal-speed driver wins and losses reviewed on 1/5/10 in both views before the final spacing change, wins at 61, 73 and 75 seconds.
+
+Final checks passed both 70-case contracts, ten WebKit taps, ten WebKit phone runs with the documented preflight substitution, no-picture and stretch. Inspected all 40 phone pictures and both ten sheets, no FAST. Reckless players lost all six runs. The timed player keeps all hearts, so still check how easy the shield is to maintain during round three.
+
+### Simón · drum the giant off the crossing
+
+The first ten sheets repeated the same canyon and planks. Watched 1/5/10 both ways through both outcomes. The thin bridge barely registered a hit, the listening dots disappeared at the change of turn, and the later pictures moved before I could plan a reply. During dos, then hielo and octubre, I suspected a boundary race. Reproduced on all ten levels with the first correct tap immediately before echo and the second immediately after it. Lost a heart every time. Considered hiding the pictures, matching a second rhythm, or making the bridge itself react to successful word strings. Chose the bridge so the only sequence to remember is Spanish and a good reply buys room to think.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Canyon, fixed quartet and star volley | Yes | 29 | 3 |
+| 2 | Jungle bridge with a swaying set and fireflies | Yes | 31 | 3 |
+| 3 | Mine, crystal blasts and quarter turn on handoff | Yes | 35 | 3 |
+| 4 | Lagoon, current plus reversed turn and shells | Yes | 34 | 3 |
+| 5 | Volcano, orbiting set and comet barrage | Yes | 41 | 3 |
+| 6 | Snow pass, swinging orbit and snowballs | Yes | 41 | 3 |
+| 7 | Station, expanding ellipse, alternating turns and lightning | Yes | 46 | 3 |
+| 8 | Moonlit cloud deck, half steps on the swing | Yes | 46 | 3 |
+| 9 | Ruins, mirrored orbits by list and crystal volley | Yes | 53 | 3 |
+| 10 | Palace, orbit changes direction per strike, golden bridge collapses | Yes | 54 | 3 |
+
+Queued and live taps now resolve in order. Repeated the original transition test and the tighter 119-frame case three times each at all ten levels. All gave 3/3 and three hearts. After one answer in a two-word list the speaker issued only the remaining word at each level. A three-hit bubble absorbs an enemy stroke. A wrong word cannot immediately chain into a second edge loss. Giant telegraphs and bass strokes start after the call and grace period. Locked the shake to the bridge, planted the hero's feet, kept beat markers visible through the reply, moved feedback onto the bridge after seeing buenas noches clipped on the right drum. The controller caught a delayed initial reveal. Restored the first call exactly at the end of the demo fade and repeated the full upright suite three times.
+
+One normal-speed WebKit level 10 win with media events captured had 16 calls, 16 playing and ended pairs, 19–52 ms to playing and no recorded percussion start during a playing interval. Only 12 of the 16 strikes had drum samples logged. The shared cold-load issue remains. Accelerated ten-level sample counted 463 non-silent starts. Reviewed wins and losses both views at 1/5/10, and the bridge collapse in both orientations. The faster driver still clears the early duels well below a minute. Kept the short list to let a beginner respond immediately. Check the real recall burden in round three.
+
+One initial WebKit L8 phone run missed pantano. The subsequent full run passed 10/10 with the documented preflight substitution and three more separate L8 runs passed. These were randomized, so the exact clip is not cleared by that evidence. All 40 phone pictures and 12 additional L8 pictures reviewed. The first two frames often show the demo, so also checked live play. Both 70-case contracts passed, taps 10/10, reckless wins zero, six fields plus no pictures and stretch clean, both ten sheets reviewed with no FAST.
+
+Follow-up on Simón. Requested pantano individually in WebKit. Playback started in 33 ms and reached ended in 881 ms. This confirms the asset works in isolation.
+
+### Frases · The crossing bell
+
+Before, watched both ways at 1/5/10 through wins and losses. Three correctly tapped wagons four frames apart scored wrong at all ten levels. A third touch displaced the second. A slow landscape Dios es amor worked. The spare wagon still looked available after departure, night yards obscured the letters, and the bridge timer could punish listening. The scenery repeated in pairs. Considered sorting freight by color, shifting track switches by hand, or ringing a moving crossing bell on the completed train's leap. Chose the bell because it gives the thumb a real job during departure without introducing another rule while listening.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Desert, stationary wagons, train leaps the first gap | Yes | 66 | 3 |
+| 2 | Station, fixed crossing bell awards a brace and a coin | Yes | 66 | 3 |
+| 3 | Jungle, sidings begin to glide together | Yes | 81 | 3 |
+| 4 | Lagoon, opposing sidings and bell sweeps across the yard | Yes | 77 | 3 |
+| 5 | Ice pass, glacial blocks scroll behind a stop-and-slide lift | Yes | 92 | 3 |
+| 6 | Mine, each track begins a different part of the glide | Yes | 88 | 3 |
+| 7 | Volcano, switch throws the tracks into reverse | Yes | 101 | 3 |
+| 8 | Cloud crossing, bell circles above and below the rails | Yes | 100 | 3 |
+| 9 | Moonlit forest, orbit plus reversing sidings on dark rails | Yes | 113 | 3 |
+| 10 | Palace, final answer carries the train past the golden gate in a shower of medals | Yes | 111 | 3 |
+
+The phone tap strategy now plays the spoken sentence in sequence. It caught the displaced wagon on the old build. All 30 quick sequences on the repaired queue scored once with full hearts. On the lagoon I tapped Mi casa es blanca at 90 ms intervals and caught the moving bell. Idle for 45 simulated seconds on each level cost nothing. Two action presses awarded exactly one coin and blocked one subsequent bridge collapse at 2–10. Level 1 correctly lost a heart to the unprotected collapse. The brace cannot absorb a vocabulary mistake. Removed duplicate speed scaling, kept the wagons bright at night, cleared decoys at departure and hid the sign that covered the last car in the palace leap.
+
+On the normal-speed WebKit palace run I captured 15 calls after attaching the listener, 15 starts in 15–39 ms, 15 ends before the next call, no recorded effect starting inside those intervals. The first call predates the listener. The engine cycled through the same five phrases. A ten-level accelerated sample logged 469 nonzero audio buffers with the context running. This measures playback, not perceived balance. Lift, coupler, whistle, wood landing, sleigh bells on ice, gate in the palace, a chime for the brace and metal when it breaks.
+
+The first phone runs showed LATE even after correcting the tiles' reported centers to the lettering. Tracing found zero text calls in the observer. With the early observer and atlas corrections above, 10/10 WebKit levels passed. Suppressing the canvas lettering in a separate negative control failed LATE 1/1 as intended. The repository phone script itself still needs the shared changes. Reviewed all 40 captures, both ten sheets, the final jump and the normal-speed WebKit approach, answer, error, win and loss at 1/5/10 both ways. Held the cars level during flight after the sideways ruler flagged shearing. Three repeated stretch runs clean. 140/140 contracts, no reckless wins, clean upright and no-picture fields, no FAST, no src diagnostics. The three landscape checks still flag the shared confirmation strip. The bell can cross the departing final car briefly after scoring. The later night crossing relies on an earlier switch pattern. Watch for repetition in round three.
+
+A rotation probe initially missed the third wagon at L8. The screenshot put mío at y230 while the probe tapped y210 using the full board height, ignoring the cropped stage. Tapping the actual drawn text after rotating on the second tap passed 30/30 with three hearts. The committed tap strategy follows the painted word positions and the spoken sentence. All ten WebKit levels passed. A second audio run caught a nonzero bell on every level that offers it.
+
+### Ahorcado · Land the basket
+
+Before, watched the approach, success, mistake, loss and win both ways at 1/5/10. Tapped L A G O at the lake and then an incorrect I on the head picture. The rescue rose through the prompt, leaving unused answers behind. Identical lagoon and jaws across ten stages. The vertical drop could record a vocabulary error without a wrong letter. In landscape the sign fills a long blank plank. Considered catching the bat, aiming a rescue net or steering a balloon onto a deck. Chose a timed basket landing because completing the word gives the player a visible destination and a chance to improve the next rescue.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Lagoon, stationary letters and a steady raft with an automatic rescue | Yes | 48 | 3 |
+| 2 | River bend, buoy and a full swing for timing the landing | Yes | 50 | 3 |
+| 3 | Jungle falls, floating letters and a moving raft | Yes | 60 | 3 |
+| 4 | Marsh, opposing rows, channel buoy and moving raft | Yes | 60 | 3 |
+| 5 | Frozen river, drifting ice and a smaller window on the floe | Yes | 65 | 3 |
+| 6 | Sunset harbor, a crosswind shifts balloon rows and basket, sailboat | Yes | 64 | 3 |
+| 7 | Crystal cave, flying bat, three ranks upright and wind at sea | Yes | 74 | 3 |
+| 8 | Open sea, whirlpool and longer deck traverse | Yes | 69 | 3 |
+| 9 | Night watch, beacon with gusts, bat and long traverse | Yes | 80 | 3 |
+| 10 | Golden city, violet rescue ship and a fleet sails in on the last word | Yes | 74 | 3 |
+
+The first revision let the blind armored player win level 2 with nine failed rescues. Correct letters now buy altitude but never repair broken lines. A second unprotected spelling error loses the word. After the fix, three consecutive full armored contracts passed and a separate 50 blind runs per level with armor won zero of 500. A second tap in a burst balloon's footprint cannot spill into the next row. Waiting before the first letter is safe. Once moving, a timeout or a bat can take a heart but never records a wrong word. In each level I tested a 45-second idle period, a timed landing, one absorbed miss, a broken line and a forced descent. All ten ended with two hearts, one credit and zero vocabulary errors.
+
+Manually popped T R E S, tapped the star as the plumb line crossed it and saw the buoy beside the next passenger. The line highlights only after solving. The boat catches late players without a bonus. Replaced the hanging box with a wicker basket, squared the clue sign, moved the water below the spelling, closed the gaps between waves on the wide screen and kept impacts off the lettering. The first transition could jump 31 points in one frame. Faded out the boat and eased the incoming balloons to full brightness.
+
+Normal-speed WebKit voice traces after the first call at levels 1 and 10 showed 7/7 and 15/15 playing and ended, no voice overlap, 17–47 ms to playing. In the level 1 run all seven recorded pops during speech started with a 0.36 mixer gain target. Verified the reduced setting, not the perceived loudness on an iPhone. The first takeoff and landing were not logged in that run, consistent with the shared audio warmup issue. The kit adds wind, a release flap, wooden landing, sleigh bells over ice, water on boats and sparkle for a clean drop.
+
+Final 140/140 contracts, tap 10/10 spelling the call from painted letters, WebKit phone 10/10 with atlas preflight correction. Inspected all 40 phone pictures, 24 extra L5/6 captures, both ten sheets and both finales. No FAST, no stretch, no src diagnostics, no reckless wins. Three additional L10 inspections found no cut. Upright and no-picture inspections clean. All three sideways inspections flag the shared confirmation clipping. The normal-speed 1/5/10 WebKit wins and losses worked both ways but the L1 sideways win still logged a shared resize error. Earlier phone runs flagged the same error at 5 and 6. Three separate L5 replays passed, L6 passed twice then reproduced, then three instrumented L6 runs passed. Keep flagged. The quick driver beats the first two stages under a minute and can finish before the first bat comes close.

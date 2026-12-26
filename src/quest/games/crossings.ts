@@ -6,7 +6,6 @@ import { shaped, stage as glass } from "../stage";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { clamp } from "../draw";
 import { line, oval, ring, runner, slab, tau, type G } from "./field";
 import { debris, dread, poly, sky, text } from "./art";
 import { shuffle } from "./rope";
@@ -59,7 +58,7 @@ export function crossings(c: GameCtx) {
     keyed = false,
     dragging = false,
     finger: Pt | undefined,
-    solved = 0,
+    started = false,
     ember = 4,
     turn = 0,
     jump = 1;
@@ -113,7 +112,10 @@ export function crossings(c: GameCtx) {
     c.say(w.es);
     given = Math.max(0, code.length - 7);
     need = code.slice(given);
-    place(plain(w.es), code);
+    started = false;
+    dragging = false;
+    place(code, code);
+    if (!round) cam.x = (code.length - 1) / 2;
     deal();
     lava = Math.min(lava, 0.12);
     success = false;
@@ -123,12 +125,21 @@ export function crossings(c: GameCtx) {
   }
   setup();
   const spin = () => (zone === 1 || zone >= 3 ? turn : 0);
-  const reachR = () => (tiles.length > 6 ? 150 : 132);
+  const reachR = () => (tiles.length > 6 ? 139 : 131);
   function spot(i: number): Pt {
+    // Two opposed racks leave a full thumb of height per key on a short phone.
+    if (glass.wide) {
+      const half = Math.ceil(tiles.length / 2), lower = i >= half,
+        n = lower ? tiles.length - half : half, col = lower ? tiles.length - i - 1 : i;
+      return {
+        x: 360 + (col - (n - 1) / 2) * 110 + (lower ? -1 : 1) * Math.sin(spin()) * 23,
+        y: tiles.length === 1 ? 800 : lower ? 893 : 702,
+      };
+    }
     const a = (i / tiles.length) * tau - tau / 4 + spin();
     return { x: wheel.x + Math.cos(a) * reachR() * 1.22, y: wheel.y + Math.sin(a) * reachR() };
   }
-  const size = () => (tiles.length > 6 ? 45 : 52);
+  const size = () => glass.wide ? 76 : tiles.length > 6 ? 45 : 52;
   function finish(win: boolean) {
     const w = call.target;
     c.answer(win, 360, 380);
@@ -145,7 +156,7 @@ export function crossings(c: GameCtx) {
       });
       b.at = t;
       if (lava < 0.4) c.extraCoins += 2;
-      solved++;
+      c.sfx("jump", { vol: 0.46 });
       round++;
       shake = 0.3;
       jump = 0;
@@ -159,17 +170,32 @@ export function crossings(c: GameCtx) {
       beams.pop();
     }
   }
+  const due = { wood: 0, paper: 0, sizzle: 0, lever: 0 };
+  function sound(name: keyof typeof due, i: number) {
+    const now = performance.now();
+    if (now < due[name]) return;
+    due[name] = now + 145;
+    c.sfx(name, { pan: (spot(i).x - 360) / 320, vol: 0.48, pitch: Math.min(8, trace.length) });
+  }
+  function undo() {
+    const i = trace.pop();
+    if (i !== undefined) sound("paper", i);
+  }
   function add(i: number) {
-    if (wait || next > 0 || c.over || !tiles[i] || tiles[i].hot > 0) return;
+    if (wait || next > 0 || c.over || !tiles[i]) return;
+    if (tiles[i].hot > 0) {
+      sound("sizzle", i);
+      return;
+    }
+    started = true;
     if (trace.length > 1 && trace[trace.length - 2] === i) {
-      trace.pop();
-      c.sfx("tick");
+      undo();
       return;
     }
     if (trace.includes(i)) return;
     trace.push(i);
     tiles[i].pop = 0.2;
-    c.sfx("tick");
+    sound("wood", i);
     if (trace.length < need.length) return;
     if (trace.map((j) => tiles[j].k).join("") === need) return finish(true);
     // Full length and not the word: the lava jumps.
@@ -191,7 +217,8 @@ export function crossings(c: GameCtx) {
     red = Math.max(0, red - dt);
     shake = Math.max(0, shake - dt);
     hold = Math.max(0, hold - dt);
-    turn += dt * (0.14 + level * 0.02) * (zone === 4 ? Math.sin(t * 0.3) * 1.6 : 1);
+    if (started && !dragging) turn += dt * (0.14 + level * 0.02) * (zone === 4 ? Math.sin(t * 0.3) * 1.6 : 1);
+    if (jump < 1 && jump + dt * 1.8 >= 1) c.sfx("landstone", { vol: 0.54 });
     jump = Math.min(1, jump + dt * 1.8);
     bits.update(dt);
     for (const q of tiles) {
@@ -200,7 +227,7 @@ export function crossings(c: GameCtx) {
     }
     shownLava += (Math.min(1, lava) - shownLava) * Math.min(1, dt * 3.5);
     const b = beams[beams.length - 1],
-      goal = wait && success ? b : beams[beams.length - 2],
+      goal = wait ? b : beams[beams.length - 2],
       mid = b ? cell(b, (b.code.length - 1) / 2) : { x: 0, y: 0 };
     // Where the hero stands: on top of the last finished word.
     const stand = goal ? (goal.flat ? cell(goal, goal.code.length - 1) : cell(goal, 0)) : { x: b ? b.x - 1 : -1, y: b ? b.y + 1 : 0 };
@@ -217,12 +244,17 @@ export function crossings(c: GameCtx) {
       }
       return;
     }
+    if (!started) return;
     if (hold <= 0) lava += dt / (44 - level * 1.8);
     // Sparks cover one letter of the wheel for a moment. They never touch a letter in use.
     if (zone >= 2 && zone !== 3 && hold <= 0 && (ember -= dt) <= 0) {
       ember = 5.5 - level * 0.2;
       const free = tiles.map((_, i) => i).filter((i) => !trace.includes(i));
-      if (free.length) tiles[free[Math.floor(Math.random() * free.length)]].hot = 1.5;
+      if (free.length) {
+        const i = free[Math.floor(Math.random() * free.length)];
+        tiles[i].hot = 1.5;
+        sound("sizzle", i);
+      }
     }
     if (lava >= 1) finish(false);
   }
@@ -239,7 +271,8 @@ export function crossings(c: GameCtx) {
   const view = (x: number, y: number): Pt => ({ x: 360 + (x - cam.x) * unit, y: 372 + (y - cam.y) * unit });
   function draw(g: G) {
     const tall = last() && !last().flat ? last().code.length : 1,
-      scale = Math.min(1, 5.8 / tall, 11.5 / Math.max(1, last()?.flat ? last().code.length : 1));
+      scale = Math.min(1, 5.4 / tall, 11.5 / Math.max(1, last()?.flat ? last().code.length : 1));
+    g.save();
     g.save();
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
     sky(g, ...look.sky);
@@ -257,23 +290,29 @@ export function crossings(c: GameCtx) {
       const y = 600 - ((t * (30 + (i % 5) * 14) + i * 71) % 480);
       oval(g, 60 + ((i * 157) % 600) + Math.sin(t + i) * 14, y, 3 + (i % 3), 3 + (i % 3), look.top + "99");
     }
+    g.restore();
     g.save();
     g.beginPath();
     g.rect(-20, 118, 760, 482);
     g.clip();
+    // lava
+    const y = 600 - shownLava * 250;
+    for (let i = 0; i < 13; i++) oval(g, i * 62 - 10, y + Math.sin(t * 2.4 + i) * 9, 50, 26, look.hot);
+    g.fillStyle = look.hot;
+    g.fillRect(-20, y + 4, 760, 620);
+    for (let i = 0; i < 9; i++) oval(g, (i * 91 + t * 24) % 760, y + 24 + (i % 3) * 26, 26, 6, look.top + "aa");
     g.save();
     g.translate(360, 372);
     g.scale(scale, scale);
     g.translate(-360, -372);
     beams.forEach((b, n) => {
-      const live = n === beams.length - 1 && !(wait && success);
+      const live = n === beams.length - 1 && !wait;
       Array.from(b.code).forEach((k, i) => {
         const p = cell(b, i),
           q = view(p.x, p.y);
         if (q.y < -100 || q.y > 1000) return;
-        const old = taken.get(p.x + "," + p.y),
-          typed = live && i >= given && trace.length > i - given ? tiles[trace[i - given]]?.k : "",
-          show = !live || i < given || !!old;
+        const typed = live && i >= given && trace.length > i - given ? tiles[trace[i - given]]?.k : "",
+          show = !live || i < given;
         const land = !live && n === beams.length - 1 ? Math.max(0, 0.3 - (t - b.at) + i * 0.03) * 160 : 0;
         slab(g, q.x - 25, q.y - 22 - land, 50, 50, "#00000055", 9);
         if (!show || !fill(g, "tile", q.x - 26, q.y - 26 - land, 52, 53)) slab(g, q.x - 25, q.y - 25 - land, 50, 49, show ? look.beam : typed ? "#ffe37a" : "#ffffff2e", 9);
@@ -282,7 +321,7 @@ export function crossings(c: GameCtx) {
           g.lineWidth = 3;
           g.strokeRect(q.x - 22, q.y - 22, 44, 43);
         }
-        const s = show ? (live ? k : k) : typed || (c.hintOn && i === given + trace.length ? k : "");
+        const s = show ? k : typed || (c.hintOn && i === given + trace.length ? k : "");
         if (s) text(g, s, q.x, q.y + 1 - land, 34, "#5a2f2a", "#fff6dc");
       });
     });
@@ -293,33 +332,36 @@ export function crossings(c: GameCtx) {
       win = wait > 0 && success && round >= c.goal;
     const hx = a.x + (z.x - a.x) * f,
       hy = a.y + (z.y - a.y) * f - Math.sin(f * Math.PI) * 90 - 26;
-    if (jump >= 1 || success) runner(g, jump < 1 ? hx : z.x, (jump < 1 ? hy : z.y - 26) - (win ? Math.abs(Math.sin(t * 7)) * 30 : 0), 0, "#18bbb6", { pose: win ? POSES.cheer : jump < 1 ? flying(f < 0.4 ? -300 : f < 0.65 ? 0 : 300) : undefined, face: z.x < a.x - 4 ? -1 : 1 });
+    const top = 372 + (Math.max(glass.free, 166) - 372) / scale + 125;
+    const feet = Math.max(top, (jump < 1 ? hy : z.y - 26) - (win ? Math.abs(Math.sin(t * 7)) * 30 : 0));
+    if (jump >= 1 || success) runner(g, Math.min(659, Math.max(61, jump < 1 ? hx : z.x)), feet, 0, "#18bbb6", { pose: win ? POSES.cheer : jump < 1 ? flying(f < 0.4 ? -300 : f < 0.65 ? 0 : 300) : undefined, face: z.x < a.x - 4 ? -1 : 1 });
     if (win) {
-      const p = view(hero.x, hero.y);
+      const p = { x: z.x, y: feet + 26 };
       line(g, p.x + 44, p.y - 26, p.x + 44, p.y - 130, "#e9e3d2", 6);
       poly(g, "#ff5f5f", p.x + 46, p.y - 130, p.x + 104, p.y - 112 + Math.sin(t * 6) * 5, p.x + 46, p.y - 92);
     }
     g.restore();
-    // lava
-    const y = 600 - shownLava * 250;
-    for (let i = 0; i < 13; i++) oval(g, i * 62 - 10, y + Math.sin(t * 2.4 + i) * 9, 50, 26, look.hot);
-    g.fillStyle = look.hot;
-    g.fillRect(-20, y + 4, 760, 620);
-    for (let i = 0; i < 9; i++) oval(g, (i * 91 + t * 24) % 760, y + 24 + (i % 3) * 26, 26, 6, look.top + "aa");
     g.restore();
     // picture
     const w = call.target;
+    shaped(g, 84, 219, () => {
     if (!fill(g, "tile", 16, 154, 136, 138)) { slab(g, 20, 156, 128, 128, "#6b452b", 18); slab(g, 27, 163, 114, 114, "#fff6dc", 14); }
-    c.item(g, w, w.emoji ? "w2p" : "w2e", 84, 219, 84);
+    }, 1.22);
+    c.item(g, w, w.emoji ? "w2p" : "w2e", 84, 219, 98);
     // wheel
     slab(g, -20, 598, 760, 430, "#1a1020", 0);
     line(g, -20, 600, 740, 600, look.top, 5);
     floor(g, ["lava", "river", "sunset", "meadow", "dungeon"][zone], glass.l - 40, 602, glass.r - glass.l + 80, glass.b - 560, { size: 300, dim: zone ? 0.5 : 0.15 });
+    if (glass.wide) {
+      slab(g, 106, 605, 508, 386, look.rock, 72);
+      floor(g, "wood", 123, 619, 474, 356, { size: 300, dim: 0.33 });
+    } else {
     oval(g, wheel.x, wheel.y + 6, 268, 190, "#00000066");
     oval(g, wheel.x, wheel.y, 262, 186, look.rock);
     g.save(); g.beginPath(); g.ellipse(wheel.x, wheel.y, 252, 178, 0, 0, 6.29); g.clip();
     if (!floor(g, "wood", wheel.x - 256, wheel.y - 182, 512, 364, { size: 300, dim: 0.28 })) oval(g, wheel.x, wheel.y, 250, 176, "#ffffff14");
     g.restore();
+    }
     const pts = trace.map(spot);
     if (dragging && finger) pts.push(finger);
     for (let i = 1; i < pts.length; i++) {
@@ -329,28 +371,26 @@ export function crossings(c: GameCtx) {
     tiles.forEach((q, i) => {
       const p = spot(i),
         on = trace.includes(i),
-        s = size() * (1 + q.pop * 1.4);
+        s = size() * (1 + q.pop * 0.48);
       shaped(g, p.x, p.y, () => {
       oval(g, p.x, p.y + 5, s, s * 0.96, "#00000077");
       oval(g, p.x, p.y, s, s * 0.96, on ? look.top : "#fff3d4");
       text(g, q.k, p.x, p.y + 2, s * 1.05, on ? "#7a2a1a" : "#4a2f5a", "#ffffff");
-      if (q.hot > 0) text(g, "🔥", p.x, p.y - 4 + Math.sin(t * 14) * 3, s * 1.5);
-      }, 1.15);
+      if (q.hot > 0) ring(g, p.x, p.y, s - 4, "#ff551c", q.hot / 1.5);
+      }, glass.wide ? 1.03 : 1.15);
       if (keyed && i === cursor) ring(g, p.x, p.y, s + 9, "#ffffff");
     });
-    const guess = trace.map((j) => tiles[j].k).join("");
-    if (guess) text(g, guess, 360, wheel.y, Math.min(58, 260 / guess.length), "#ffffff");
+
     bits.draw(g);
-    // A first-time hand traces the first word from letter to letter.
-    if (!solved && !keyed && !dragging && !wait && !trace.length) {
-      const path: number[] = [];
-      for (const k of need) path.push(tiles.findIndex((q, i) => q.k === k && !path.includes(i)));
-      const u = ((c.t * 0.9) % (path.length + 0.6)) - 0.3,
-        i = clamp(Math.floor(u), 0, path.length - 1),
-        A = spot(path[i]),
-        B = spot(path[Math.min(path.length - 1, i + 1)]),
-        q = clamp(u - i, 0, 1);
-      text(g, "👆", A.x + (B.x - A.x) * q + 14, A.y + (B.y - A.y) * q + 40, 56);
+    // Pulse every letter equally until the first selection.
+    if (!started && !keyed && !wait) {
+      const phase = (t * 0.6) % 1;
+      for (let i = 0; i < tiles.length; i++) {
+        const p = spot(i);
+        g.globalAlpha = (1 - phase) * 0.75;
+        ring(g, p.x, p.y, size() + 4 + phase * 5, "#ffe1a4");
+      }
+      g.globalAlpha = 1;
     }
     dread(g, Math.max(red * 0.7, !wait && shownLava > 0.66 ? 0.28 + 0.12 * Math.sin(t * 9) : 0));
     g.restore();
@@ -360,7 +400,7 @@ export function crossings(c: GameCtx) {
       d = r;
     tiles.forEach((_, i) => {
       const q = spot(i),
-        e = Math.hypot(q.x - p.x, q.y - p.y);
+        e = Math.hypot((q.x - p.x) * (glass.wide ? 2.65 : 1), q.y - p.y);
       if (e < d) {
         d = e;
         best = i;
@@ -379,7 +419,7 @@ export function crossings(c: GameCtx) {
     solve,
     down(p: Pt) {
       keyed = false;
-      const i = near(p, 78);
+      const i = near(p, glass.wide ? 97 : 78);
       if (i < 0) {
         if (p.y > 600) trace = [];
         return;
@@ -399,8 +439,8 @@ export function crossings(c: GameCtx) {
     up(p: Pt) {
       // Tapping letters one by one works too. A tap on the last letter takes it back; a short swipe is dropped for free.
       if (dragging) {
-        const i = near(p, 78);
-        if (!fresh && i === trace[trace.length - 1] && i >= 0) trace.pop();
+        const i = near(p, glass.wide ? 97 : 78);
+        if (!fresh && i === trace[trace.length - 1] && i >= 0) undo();
       }
       dragging = false;
       finger = undefined;
@@ -408,8 +448,11 @@ export function crossings(c: GameCtx) {
     dir(d: Dir) {
       keyed = true;
       const n = tiles.length;
-      if (d === "left" || d === "right") cursor = (cursor + (d === "right" ? 1 : n - 1)) % n;
-      else if (d === "down") trace.pop();
+      if (d === "left" || d === "right") {
+        cursor = (cursor + (d === "right" ? 1 : n - 1)) % n;
+        sound("lever", cursor);
+      }
+      else if (d === "down") undo();
       else add(cursor);
     },
     act() {
@@ -421,7 +464,7 @@ export function crossings(c: GameCtx) {
     },
     typed(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || wait) return;
-      if (e.key === "Backspace") trace.pop();
+      if (e.key === "Backspace") undo();
       else if (e.key.length === 1) {
         const k = plain(e.key),
           i = tiles.findIndex((q, j) => q.k === k && !trace.includes(j));

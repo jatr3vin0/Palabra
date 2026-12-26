@@ -384,7 +384,10 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           if (controller) button(4);
           else document.getElementById("pal-power").click();
         }
-        const p = scene.plan(state.supply && !blind ? pick() : 0);
+        // Nieve places the engine options on physical posts. Blind play
+        // always goes to the leftmost visible post, regardless of word order.
+        const left = state.boxes.reduce((best, b, i) => b.x < state.boxes[best].x ? i : best, 0);
+        const p = scene.plan(state.supply && !blind ? pick() : left);
         hold(p?.dx ?? 0, p?.dy ?? 0, !!p?.fire);
       } else if (id === "selva") {
         const {
@@ -446,7 +449,8 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if(state.ride) {
           if(state.lane!==state.pearl)input(state.lane<state.pearl?"right":"left");
         } else if (!state.wet && !state.flight && state.marked) {
-          const dest = state.marked && !blind ? pick() : 0;
+          // Follow the picture to its displayed column. Blind play still jumps left.
+          const dest = blind ? 0 : (pick() + state.shift) % choices;
           input(dest === state.lane ? undefined : dest > state.lane ? "right" : "left");
         }
       } else if (id === "honda") {
@@ -698,6 +702,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (live && !blind && warn > 1.1) {
           dest = 48 + 52 * (marked[pick()] % 13);
           h = 842;
+          if (Math.abs(dest - tx) <= 13) { input(); h = ty; }
         }
         if (Math.abs(dest - tx) > 13) input(dest > tx ? "right" : "left");
         if (Math.abs(h - ty) > 12) input(h > ty ? "down" : "up");
@@ -811,7 +816,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       } else if (id === "conecta") {
         const { cursor, request, live, route, paths, paid, wait, size, age } = state;
         if (wait <= 0 && frames % 3 === 0 && age >= 4) {
-          const k = live >= 0 ? live : blind ? (lane === 2 ? paid.findLastIndex((x) => !x) : paid.findIndex((x) => !x)) : wrong ? (request + 1) % 4 : request;
+          const k = live >= 0 ? live : blind ? (lane === 2 ? paid.findLastIndex((x) => !x) : paid.findIndex((x) => !x)) : wrong ? (request + 1) % route.length : request;
           if (k >= 0) {
             const j = route[k][live < 0 ? 0 : paths[k].length];
             input(
@@ -905,7 +910,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
             turn = (blind ? 1 : pick()) - state.rail;
             if (!turn && state.age < 4) turn = null;
           } else {
-            const shot = scene.solve();
+            const shot = state.plan();
             const theta = Math.max(-2.95, Math.min(-0.19, Math.atan2(Math.min(-60, shot.y - 700), shot.x - 360)));
             if (Math.abs(theta - state.angle) > 0.028) turn = theta - state.angle;
           }

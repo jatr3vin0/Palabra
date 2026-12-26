@@ -148,11 +148,11 @@ export function jade(c: GameCtx, runes = false) {
     if (ok) {
       refract(at, true);
       charges = 2;
-      c.sfx("win");
       freeze = 2.6 - 0.18 * zone;
       shield = 1;
       c.fx.burst(p.x, p.y, "#baffff", 15);
     } else {
+      c.fx.burst(p.x, p.y, "#ff7042", 44);
       charges = 0;
       grace = 2;
       nextBall = Math.min(clock + 1.2, nextBall);
@@ -233,7 +233,7 @@ export function jade(c: GameCtx, runes = false) {
     to = dest;
     jump = 0.001;
     moves++;
-    c.sfx(lift ? "flip" : "jump");
+    c.sfx(lift ? "flip" : "jump", { vol: lift ? 0.65 : 0.38, pan: tiles[dest].x / 360 - 1 });
   }
   function move(i: number) {
     if (clear || fall) return;
@@ -251,6 +251,7 @@ export function jade(c: GameCtx, runes = false) {
             (e) => !e.ball && Math.abs(tiles[e.pos].x - p.x) < scale * 1.2 && Math.abs(tiles[e.pos].r - p.r) < 2,
           )
         ) {
+          c.sfx("coins");
           c.extraCoins += 6;
           c.fx.popup(p.x, p.y, "+6", "#fff");
         }
@@ -259,7 +260,7 @@ export function jade(c: GameCtx, runes = false) {
         return;
       }
       fall = 0.001;
-      c.sfx("bad");
+      c.sfx("fall");
       return;
     }
     launch(p.links[i]);
@@ -270,6 +271,7 @@ export function jade(c: GameCtx, runes = false) {
     for (let i = 0; i < lifts.length; i++) {
       const lift = lifts[i];
       if (lift.y && Math.hypot(lift.x - p.x, lift.y - p.y) < 49) {
+        c.sfx("switch", { vol: 0.38 });
         route = -2 - i;
         return;
       }
@@ -284,7 +286,7 @@ export function jade(c: GameCtx, runes = false) {
     }
   }
   function activate() {
-    if (spell && marks.includes(at) && !jump) {
+    if (spell && marks.includes(at) && !jump && !read) {
       cast();
       return;
     }
@@ -309,18 +311,19 @@ export function jade(c: GameCtx, runes = false) {
       ride = false;
     }
     if (charges > 0) {
+      c.sfx("harp", { pitch: 4 - charges * 2, vol: 0.48 });
       refract(at, false);
       charges--;
-      c.sfx("flip");
     } else if (p.value < p.layers) {
       if (++streak % 8 === 0) shield = 1;
       p.value++;
+      c.sfx("pop", { pitch: Math.min(9, streak), vol: 0.45, pan: p.x / 360 - 1 });
       c.fx.burst(p.x, p.y, "#ffe486", 6);
-      c.sfx("tick");
     } else if (p.fragile) {
+      c.sfx("stone");
       p.value = 0;
       streak = 0;
-    }
+    } else c.sfx("tick", { vol: 0.36 });
     count();
     checkClear();
   }
@@ -331,8 +334,8 @@ export function jade(c: GameCtx, runes = false) {
       if (runes) c.say([T.noneJade, T.oneJade, T.twoJade][leftDiscs]);
       clear = 1.65;
       routesReset();
+      c.sfx("gong", { vol: 0.62 });
       for (const t of tiles) c.fx.burst(t.x, t.y, "#ffda49", 8);
-      c.sfx("good");
     }
   }
   function lose() {
@@ -343,7 +346,7 @@ export function jade(c: GameCtx, runes = false) {
     if (shield > 0 && !fall) {
       shield--;
       effect(c, "guard", p.x, p.y);
-      c.sfx("bad");
+      c.sfx("guard");
     } else c.hurt(p.x, p.y);
     at = to = 0;
     grace = 3;
@@ -421,16 +424,19 @@ export function jade(c: GameCtx, runes = false) {
       return;
     }
     if (clock >= pair) {
+      c.sfx("glock", { vol: 0.5 });
       pair = Infinity;
       for (let i = 0; i < 2; i++)
         enemies.push({ pos: i + 1, dest: i + 1, step: 0, period: 1.45, ball: true, role: twins[i], gone: false });
     }
     if (clock >= cross) {
+      c.sfx("swoop", { pan: -0.7, vol: 0.42 });
       cross = clock + 11;
       const j = index(rows - 2 - (zone >= 2 ? board % 2 : 0), 0);
       enemies.push({ pos: j, dest: j, step: 0, period: 0.84, ball: true, role: T.sideHop, gone: false });
     }
     if (clock >= nextBall) {
+      c.sfx(balls % 3 === 2 ? "sparkle" : "drum2", { vol: 0.45 });
       if (zone >= 3 && balls % 2 === 0) {
         const flank = index(2, board % 2 ? 0 : 2);
         enemies.push({ pos: flank, dest: flank, step: 0, period: 0.85, ball: true, gone: false });
@@ -447,6 +453,7 @@ export function jade(c: GameCtx, runes = false) {
       nextBall = clock + 4.6 - level * 0.15;
     }
     if (clock >= nextHunter) {
+      c.sfx("roll", { vol: 0.45 });
       enemies.push({
         pos: 0,
         dest: 0,
@@ -489,6 +496,7 @@ export function jade(c: GameCtx, runes = false) {
           }
           if (a.r === rows - 1) {
             if (e.role === "hatch") {
+              c.sfx("growl", { vol: 0.5 });
               e.ball = false;
               e.role = undefined;
               e.period = 0.39;
@@ -507,7 +515,7 @@ export function jade(c: GameCtx, runes = false) {
           e.gone = true;
           c.extraCoins++;
           if (e.role === twins[chosen]) freeze = 3;
-          c.sfx("good");
+          c.sfx("coin");
           continue;
         }
         lose();
@@ -628,13 +636,13 @@ export function jade(c: GameCtx, runes = false) {
       for (let i = 0; i < spell.options.length; i++) {
         const p = tiles[marks[i]];
         const X = clamp(p.x, 92, 628);
-        const Y = p.y + (marks[i] === at ? 34 : -8);
-        oval(g, X, Y, 43, 40, "#513e88");
-        c.item(g, spell.options[i], spell.mode, X, Y, spell.mode === "w2p" ? 68 : 74, {
-          box: 88,
+        const Y = p.y - 8;
+        if (at === marks[i] || selected === marks[i]) ring(g, X, Y, 54 + Math.sin(age * 6) * 2, "#fff584");
+        oval(g, X, Y, 49, 49, "#513e88");
+        c.item(g, spell.options[i], spell.mode, X, Y, 86, {
+          box: 102,
           hl: +(c.hintOn && spell.target === spell.options[i]),
         });
-        if (at === marks[i]) ring(g, X, Y, 46 + Math.sin(age * 6) * 4, "#fff584");
       }
     if (freeze > 0) {
       slab(g, 0, 222, (720 * freeze) / 5.5, 11, "#76ffff");

@@ -39,6 +39,8 @@ export function garden(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const district = Math.min(4, Math.floor((level - 1) / 2));
+  const footsteps = ["stepgrass", "stepstone", "stepsnow", "stepmetal", "stepdirt"] as const;
+  let stepAt = 0, bumpAt = 0;
   const stone = ["#35845e", "#437bbe", "#b9693f", "#8656b1", "#bd435f"];
   let beacon = -1,
     flight = 0,
@@ -115,9 +117,15 @@ export function garden(c: GameCtx, radio = false) {
   function open(a: number) {
     if (!call || !chests.includes(a)) return !radio;
     const ok = a === tools[keys];
+    // Stop the previous walk before the next call. The teaching pause
+    // otherwise freezes the sprite over the parcel it just approached.
+    from = me;
+    queued = -1;
+    cool = 0;
     c.answer(ok, X(a), Y(a));
     call = undefined;
     if (ok) {
+      c.sfx("pop", { vol: 0.46 });
       shield = 6;
       stun = 2;
       alarm = 0;
@@ -198,7 +206,7 @@ export function garden(c: GameCtx, radio = false) {
     return n < 0 || n >= 121 || Math.abs((n % 11) - (a % 11)) > 1 || walls.has(n) ? -1 : n;
   }
   function step(d: number) {
-    if (flight) {
+    if (flight || read > 0) {
       queued = d;
       return;
     }
@@ -208,7 +216,13 @@ export function garden(c: GameCtx, radio = false) {
       return;
     }
     const n = neighbor(me, d);
-    if (n < 0) return;
+    if (n < 0) {
+      if (performance.now() >= bumpAt) {
+        bumpAt = performance.now() + 470;
+        c.sfx("block", { vol: 0.35, pan: (X(me) - 360) / 500 });
+      }
+      return;
+    }
     rested = 0;
     from = me;
     me = n;
@@ -219,26 +233,30 @@ export function garden(c: GameCtx, radio = false) {
       found |= 1;
       map = true;
       shield = 5;
-      c.sfx("good");
+      c.sfx("magic", { vol: 0.58 });
     }
     if (n === 101 || n === 62) {
       alarm = 4;
       quiet = false;
-      c.sfx("tick");
+      c.sfx("whistle", { vol: 0.57 });
     }
     if (n === 107 || n === 58) {
       alarm = 0;
+      c.sfx("field", { vol: 0.54 });
       shield = Math.max(shield, 2);
     }
     if (floor === 3 && keys === 2 && duel < 3 && n === arenas[duel]) {
       duel++;
       shield = 3.5;
       lunging = 0;
-      c.sfx("good");
+      c.sfx("shatter");
       beacon = -1;
       c.fx.burst(X(n), Y(n), "#49ecff", 32);
     }
-    c.sfx("tick");
+    if (performance.now() >= stepAt && !chests.includes(n)) {
+      stepAt = performance.now() + 135;
+      c.sfx(footsteps[(district + floor - 1) % 5], { vol: 0.52, pan: (X(n) - 360) / 500 });
+    }
     const unlock = open(n);
     if (unlock && n === tools[keys]) {
       walls.delete(gates[keys]);
@@ -251,8 +269,8 @@ export function garden(c: GameCtx, radio = false) {
       cool = 0;
       queued = -1;
       chests = [];
+      c.sfx("flip", { vol: 0.63 });
       c.fx.burst(X(vault), Y(vault) + 106, "#61eafd", 44);
-      c.sfx("good");
       c.fx.burst(X(n), Y(n), "#ffda6f", 10);
     }
     if (n === exit && (keys < 2 || (floor === 3 && duel < 3))) {
@@ -266,7 +284,7 @@ export function garden(c: GameCtx, radio = false) {
       for (const i of [12, 16, 20, 48, 50]) c.fx.burst(X(i), Y(i), "#ffde51", 32);
       cleared = true;
       wait = 1.1;
-      c.sfx("good");
+      c.sfx("door");
     }
   }
   function update(dt: number) {
@@ -281,7 +299,7 @@ export function garden(c: GameCtx, radio = false) {
       if (!flight) {
         me = from = vault;
         seen.add(me);
-        c.sfx("jump");
+        c.sfx("jump", { vol: 0.5 });
         reveal();
         if (keys === 2 && floor === 3 && me === destination()) duel++;
       }
@@ -300,14 +318,16 @@ export function garden(c: GameCtx, radio = false) {
         } else if (floor === 3) c.finish(c.progress >= c.goal);
         else {
           floor++;
+          c.sfx(floor === 2 ? "wave" : "gong", { vol: 0.58 });
           setup();
         }
       }
       return;
     }
     age += dt;
-    if (floor === 2) water += dt * 0.24;
+    if (floor === 2) water += dt * c.calm * 0.24;
     if (floor === 3 && keys === 2 && duel < 3 && row(me) < 3) {
+      if (lunging < 3.7 && lunging + dt >= 3.7) c.sfx("growl", { vol: 0.52 });
       lunging += dt;
       if (lunging > 4.8) {
         lunging = 0;
@@ -442,25 +462,7 @@ export function garden(c: GameCtx, radio = false) {
       label(g, "◆", X(arenas[duel]), Y(arenas[duel]), 33);
       ring(g, X(arenas[duel]), Y(arenas[duel]), 30, "#ff6565", 1 - lunging / 4.8);
     }
-    for (let j = 0; j < 2; j++) {
-      const x = X(gates[j]),
-        y = Y(gates[j]);
-
-      if (j < keys) label(g, "↑", x, y, 37, "#72ebaf");
-      else {
-        if (j === keys && call) {
-          call.options.forEach((w, i) => {
-            const a = chests[i];
-            if (!fill(g, "chest", X(a) - 31, Y(a) - 30, 62, 60)) slab(g, X(a) - 30, Y(a) - 29, 60, 58, "#d89042");
-            c.item(g, w, call!.mode, X(a), Y(a), 68, {
-              box: 74,
-              hl: +((c.hintOn || wrong >= 0) && w === call!.target),
-            });
-          });
-          continue;
-        }
-      }
-    }
+    for (let j = 0; j < keys; j++) label(g, "↑", X(gates[j]), Y(gates[j]), 37, "#72ebaf");
     if (keys === 2 && !flight && !cleared) {
       ring(g, X(destination()), Y(destination()), 32 + 4 * Math.sin(c.t * 7), "#ffda6a");
     }
@@ -485,6 +487,15 @@ export function garden(c: GameCtx, radio = false) {
     if (dead) label(g, "✹", x, y, 49);
     else {
       walker(g, x, y + 27, "laberinto", { size: 0.72 });
+    }
+    // The contents sit above their chests, clear of the patrol lane.
+    // A miss belongs to the previous call and never highlights the next.
+    if (call) for (let i = 0; i < chests.length; i++) {
+      const a = chests[i], w = call.options[i];
+      if (!fill(g, "chest", X(a) - 31, Y(a) - 30, 62, 60)) slab(g, X(a) - 30, Y(a) - 29, 60, 58, "#d89042");
+      c.item(g, w, call.mode, X(a), Y(a) - (row(a) === 8 || row(a) === 4 ? 53 : 18), glass.wide ? 90 : 84, {
+        box: 97, hl: +(c.hintOn && w === call.target),
+      });
     }
     if (cleared) label(g, "✓", 360, 510, 83);
   }

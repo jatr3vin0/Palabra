@@ -1,5 +1,5 @@
 import { stage } from "../stage";
-import { art, fill, floor } from "./paint";
+import { along, art, fill, floor } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -33,8 +33,28 @@ function label(g: G, t: string, x: number, y: number, size = 27, col = "#fff9e1"
 export function rapids(c: GameCtx) {
   c.manualEnd = true;
   const remove = controls(c, "piedras", ["↥"]);
-  const zone = Math.min(4, Math.floor((c.level - 1) / 2)),
-    finish = c.goal * 3;
+  const level = Math.min(10, c.level), zone = Math.floor((level - 1) / 2);
+  const [water, land, pad, ...grow] = [
+    ["river", "meadow", "stepstone", "reeds", "bush", "flowers"],
+    ["water", "meadow", "lilypad", "mushroom", "r-swamptree", "lily"],
+    ["river", "earth", "log", "deadtree", "rock", "r-hollowlog"],
+    ["water", "desert", "lilypad", "r-palm", "reeds", "jungleflower"],
+    ["river", "snow", "ice", "snowpine", "icerock", "crystal"],
+    ["water", "cave", "stepstone", "crystal", "mushroom", "rock"],
+    ["river", "desert", "log", "redrock", "r-palm", "cactus"],
+    ["night", "night", "lilypad", "r-nighttree", "r-firefly", "lily"],
+    ["water", "sunset", "ice", "r-goldtree", "r-palm", "crystal"],
+    ["river", "castle", "stepstone", "r-goldtree", "r-sungate", "flowers"],
+  ][level - 1];
+  // A crossing is one named launch and three steering beats. The last
+  // crossing is just the leap to the crown above the falls.
+  const finish = (c.goal - 1) * 4;
+  const v = 758, step = 160;
+  // Clear even the tall helmet at the middle launch. Ease the extra
+  // separation away in flight so raft contact still lands at v.
+  const launchGap = 53;
+  const launchY = v - step - launchGap;
+  let complete = 0, stop = 0, shake = 0, paddle = 0, queued = -1;
   const color = ["#0b6980", "#1f6958", "#294477", "#773758", "#251849"][zone];
   const foam = ["#59e4ee", "#abef93", "#b3d7ff", "#ffd092", "#c6acff"][zone];
   let rock = 0,
@@ -51,7 +71,8 @@ export function rapids(c: GameCtx) {
     boost = 0,
     splashX = 360;
   let call: Round | undefined;
-  const step = 175;
+
+  let paddleAt = 0;
   const point = (row: number, k: number) => {
     const phase = (zone === 1 ? k * 2 : row * 1.7) + c.level;
     const sweep = zone >= 3 ? Math.sin(row + t) * 16 : 0;
@@ -59,26 +80,58 @@ export function rapids(c: GameCtx) {
       140 + k * 220 + sweep + (row % 3 === 1 ? 20 : 24 + zone * 5) * Math.sin(phase + t * (k === 1 ? -1.14 : 1.05))
     );
   };
-  const duration = () => 3.35 - 0.038 * c.level - (0.43 * rock) / finish;
-  const pearl = (r: number) => (c.level + Math.floor(r / 3) + (r % 3 === 2 ? 1 : zone >= 2 ? 2 : 1)) % 3;
-  const danger = (r: number) =>
-    // Spikes on every crossing. Three gold stones in a row earn the bubble that absorbs one hit.
-    r % 3 === 2 || (zone >= 2 && r % 3 === 0) ? (pearl(r) + 1 + (r % 2)) % 3 : -1;
+  const beat = () => 2.07 - 0.026 * level - 0.12 * rock / finish;
+  const leg = () => Math.min(2, Math.floor(ride));
+  const upcoming = () => rock + 2 + leg();
+  // Routes are independent of every word, including the launch lane.
+  const paths = [
+    [0, 1, 2], [1, 0, 1], [0, 2, 1], [1, 2, 0], [2, 1, 0],
+    [1, 0, 2], [0, 2, 0], [2, 0, 1], [1, 2, 1], [2, 0, 2],
+  ];
+  function pearl(row: number) {
+    const run = Math.floor((row - 2) / 4), i = (row - 2) % 4;
+    const pattern = level >= 9 ? (level + run - 1) % 10 : level - 1;
+    const k = paths[pattern][i];
+    return run % 2 ? 2 - k : k;
+  }
+  function danger(row: number) {
+    if (level === 1 && (row === 2 || row % 4 === 0)) return -1;
+    if (level < 5 && row % 4 === 0) return -1;
+    return (pearl(row) + 1 + row % 2) % 3;
+  }
+  const obstacle = (row: number) => {
+    const pattern = level >= 9 ? (row + level) % 7 : level - 1;
+    return pattern === 2 ? "r-longlog" : pattern === 4 ? "icerock" :
+      pattern === 5 ? "crystal" : pattern === 3 || pattern === 6 ? "crocshut" : "thorns";
+  };
+  const eddy = (row: number) => level >= 8 || (level === 6 && row % 4 === 2);
+  const prize = level === 5 ? "gemblue" : level === 8 ? "gemviolet" : level === 10 ? "gemyellow" : "coin";
+  let lastLanding = -1, sameBank = 0, shift = 0;
+  const column = (index: number) => (index + shift) % 3;
   function ask() {
     lane = 1;
     call = c.round(3);
+    // A channel closes after two successful launches there. Rotate the
+    // three paintings together, never changing the lesson or marking a stone.
+    shift = sameBank >= 2 && call.options.indexOf(call.target) === lastLanding
+      ? (Math.random() < 0.5 ? 1 : 2) : 0;
     reading(c, 0);
   }
   ask();
   function steer(k: number) {
-    lane = clamp(k, 0, 2);
-    c.sfx("tick");
+    const next = clamp(k, 0, 2);
+    if (next !== lane && performance.now() >= paddleAt) {
+      paddleAt = performance.now() + 145;
+      c.sfx(ride ? "tick" : "stepstone", { vol: 0.43, pan: (next - 1) * 0.55 });
+    }
+    lane = next;
   }
   function jump() {
-    if (c.over || wet || flight) return;
+    if (c.over || wet || flight || complete) return;
     if (ride) {
+      if (boost) return;
       boost = 0.7;
-      c.sfx("jump");
+      c.sfx("flip");
       return;
     }
     if (!call) return;
@@ -86,14 +139,15 @@ export function rapids(c: GameCtx) {
     flight = 0.001;
     c.sfx("jump");
   }
-  navigate(c, (word) => {
+  function select(word: Round["target"]) {
     if (!call || flight || wet) return;
     const k = call.options.indexOf(word);
     if (k >= 0) {
-      lane = k;
+      lane = column(k);
       jump();
     }
-  });
+  }
+  navigate(c, select, select);
   function nearest(p: Pt, row: number) {
     let best = 0;
     for (let i = 1; i < 3; i++) if (Math.abs(p.x - point(row, i)) < Math.abs(p.x - point(row, best))) best = i;
@@ -104,26 +158,49 @@ export function rapids(c: GameCtx) {
     if (Math.abs(x - point(row, k)) < 83) {
       chain++;
       c.extraCoins += 1 + Math.min(3, chain);
-      if (chain >= 3) shield = true;
-      c.sfx(chain % 2 ? "pop" : "good");
+      if (chain >= 3 && !shield) {
+        shield = true;
+        c.sfx("field", { vol: 0.55 });
+      }
+      c.sfx(prize === "coin" ? "coin" : "sparkle", { vol: 0.58, pitch: Math.min(7, chain), pan: (x - 360) / 480 });
       c.fx.burst(x, 756, "#fff290", 16 + Math.min(chain, 8) * 2);
-    } else if (danger(row) >= 0 && Math.abs(x - point(row, danger(row))) < 70 && boost <= 0) {
+    } else if (danger(row) >= 0 && Math.abs(x - point(row, danger(row))) < 70) {
+      if (boost > 0) {
+        c.extraCoins += 2;
+        c.fx.burst(x, v, foam, 24);
+        c.sfx("coins", { vol: 0.52 });
+        return;
+      }
+      stop = 0.046;
+      shake = 0.21;
       chain = 0;
-      c.fx.burst(x, 756, shield ? foam : "#ff8051", 30);
       if (!shield) c.hurt(x, 756);
-      else c.sfx("bad");
+      else c.sfx("popbig");
+      c.fx.burst(x, 756, shield ? foam : "#ff8051", 30);
       shield = false;
     }
   }
   function update(dt: number) {
     if (c.over) return;
+    if (stop > 0) {
+      stop -= dt;
+      return;
+    }
+    if (complete) {
+      complete += dt;
+      if (complete > 1.4) c.finish(c.progress >= c.goal);
+      return;
+    }
     dt *= c.speed;
+    shake = Math.max(0, shake - dt);
     t += dt;
+    if (ride && boost > 0 && boost <= dt) c.sfx("landwood", { vol: 0.45 });
     boost = Math.max(0, boost - dt);
     if (wet) {
       wet = Math.max(0, wet - dt);
       view = rock + wet / 1.25;
       if (!wet) {
+        c.sfx("pop", { vol: 0.42 });
         x = startX;
         ask();
       }
@@ -135,7 +212,7 @@ export function rapids(c: GameCtx) {
       view = rock + flight;
       if (flight === 1 && call) {
         flight = 0;
-        const ok = call.options[lane] === call.target;
+        const ok = call.options[(lane + 3 - shift) % 3] === call.target;
         c.answer(ok, x, 756);
         call = undefined;
         c.setPrompt({ say: "", sub: ok ? "←   ◆   →" : "↶" });
@@ -143,55 +220,74 @@ export function rapids(c: GameCtx) {
           chain = 0;
           shield = false;
           wet = 1.25;
+          stop = 0.042;
+          shake = 0.2;
+          queued = -1;
           splashX = x;
           c.fx.burst(x, 756, "#ff7154", 40);
         } else {
+          sameBank = lastLanding === lane ? sameBank + 1 : 1;
+          lastLanding = lane;
+          if (rock === finish) {
+            complete = 0.001;
+            startX = x;
+            view = rock + 1;
+            c.sfx("door", { vol: 0.62 });
+            for (let i = 0; i < 5; i++) c.fx.burst(100 + 130 * i, 420 + (i % 2) * 120, "#ffdf76", 32);
+            return;
+          }
           ride = 0.001;
+          if (queued >= 0) steer(queued);
+          queued = -1;
           boost = 0;
-          c.sfx("good");
+          c.sfx("landwood", { vol: 0.55 });
           c.fx.burst(x, 756, foam, 34);
         }
       }
       return;
     }
     if (ride) {
-      const old = ride;
-      ride = Math.min(1, ride + dt / duration());
-      const row = rock + (ride < 0.4 ? 2 : 3);
-      const pull =
-        zone === 4 && boost <= 0 && Math.abs(x - point(row, (pearl(row) + 3 - (1 + (row % 2))) % 3)) < 72 ? 410 : 660;
+      const row = upcoming(), before = leg();
+      const slow = eddy(row) && !boost && Math.abs(x - point(row, 3 - pearl(row) - danger(row))) < 70;
+      const pull = slow ? 460 : 690;
+      paddle = clamp((point(row, lane) - x) / 90, -1, 1);
       x += clamp(point(row, lane) - x, -dt * pull, dt * pull);
-      view = rock + 1 + Math.min(2, ride * 2.55);
-      if (old < 0.3922 && ride >= 0.3922) collect(rock + 2);
-      if (old < 0.7844 && ride >= 0.7844) collect(rock + 3);
+      const advance = dt / beat();
+      // A surface cue precedes the bite or impact. Pan to the obstacle.
+      if (danger(row) >= 0 && ride < before + 0.28 && ride + advance >= before + 0.28) {
+        const hazard = obstacle(row);
+        c.sfx(hazard === "crocshut" ? "bubbles" : hazard === "r-longlog" ? "wood" :
+          hazard === "icerock" || hazard === "crystal" ? "glass" : "drip",
+          { vol: 0.36, pan: (danger(row) - 1) * 0.55 });
+      }
+      ride += advance;
+      view = rock + 1 + Math.min(3, ride);
+      if (ride >= before + 1) collect(row);
       if (c.over) return;
-      if (ride === 1) {
-        rock += 3;
+      if (ride >= 3) {
+        rock += 4;
         ride = 0;
         view = rock;
         startX = x;
-        if (rock >= finish) {
-          for (let i = 0; i < 5; i++) c.fx.burst(100 + 130 * i, 420 + (i % 2) * 120, "#ffdf76", 32);
-          c.sfx("win");
-          c.finish(c.progress >= c.goal);
-        } else ask();
+        c.sfx(rock === finish ? "wave" : pad === "ice" ? "stepsnow" : pad === "log" ? "landwood" : "landstone", { vol: 0.48 });
+        ask();
       }
     }
   }
   function draw(g: G) {
-    const v = 765;
+    g.save();
+    if (shake) g.translate(28 * shake * Math.sin(87 * shake), 0);
     const now = c.t;
     g.fillStyle = color;
     g.fillRect(0, 0, 720, 1000);
     const drift = view * step + now * 34, wide = stage.r - stage.l + 60;
-    const painted = floor(g, zone === 1 ? "water" : "river", stage.l - 30, stage.t - 30, wide, stage.b - stage.t + 60, { size: 420, oy: drift, mood: zone });
+    const painted = floor(g, water, stage.l - 30, stage.t - 30, wide, stage.b - stage.t + 60, { size: 420, oy: drift, mood: zone });
     for (let i = 0; i < (painted ? 30 : 76); i++) {
       const u = (i * 173) % 730,
         y = 210 + ((i * 91 + view * step + now * (40 + (i % 5) * 12)) % 810);
       line(g, u, y, u + 3, y + 14 + (i % 5) * 6, foam + "4a", 4);
     }
     // The banks: painted land with rocks, reeds and bushes that travel with the river.
-    const land = ["meadow", "meadow", "snow", "sunset", "night"][zone], grow = [["reeds", "bush", "rock"], ["reeds", "deadtree", "mushroom"], ["snowpine", "icerock", "rock"], ["bush", "rock", "reeds"], ["mushroom", "rock", "deadtree"]][zone];
     const shore = painted && [stage.l - 30, 700].every((u, side) => floor(g, land, u, stage.t - 30, side ? stage.r + 30 - 700 : 20 - u, stage.b - stage.t + 60, { size: 420, oy: view * step }));
     if (shore) for (let side = 0; side < 2; side++) for (let j = -1; j < 9; j++) {
       const n = Math.floor(view * step / 118) - j, y = 118 * j + ((view * step) % 118), out = side ? stage.r - 700 : 20 - stage.l;
@@ -209,49 +305,65 @@ export function rapids(c: GameCtx) {
         oval(g, side * 720, y, 33 + 14 * Math.sin(j * 23 + view), 36, "#123145");
         oval(g, side * 720, y - 6, 28, 20, zone === 2 ? "#c9edff" : "#448c78");
       }
-    for (let row = rock + 3; row > rock; row--) {
-      const y = v + (view - row) * step;
-      if (y > 935) continue;
+    if (rock === finish) {
+      const h = 342 + 67 * Math.sin(complete * 2);
+      along(g, "wave-front", 360, h + 104 + 5 * Math.sin(now * 4), 748, 64);
+      art(g, complete ? "chestopen" : level === 10 ? "r-sungate" : "gate", 360, h, 212);
+      if (complete) {
+        for (let i = 0; i < 10; i++) {
+          const a = i * Math.PI / 5;
+          art(g, prize, 360 + Math.cos(a) * 272 * complete, h + 154 * Math.sin(a) * complete, 53);
+        }
+      }
+    }
+    for (let row = rock === finish ? rock + 1 : rock + 4; row > rock; row--) {
+      const gap = call ? launchGap * (1 - flight) : 0;
+      const y = v + (view - row) * step - gap * (row === rock + 1 ? 1 : row === rock + 2 ? 0.5 : 0);
+      if (y > 935 || y < 266) continue;
       for (let k = 0; k < 3; k++) {
         const u = point(row, k);
         if (row === rock + 1) {
           if (!call) continue;
           oval(g, u, y + 17, 96, 51, foam);
-          if (!fill(g, zone === 1 ? "lilypad" : "stepstone", u - 104, y - 62, 208, 134)) {
+          if (!fill(g, pad, u - 104, y - 62, 208, 134)) {
             oval(g, u, y + 10, 87, 52, "#263952");
             oval(g, u, y, 85, 50, "#91b2b5");
             oval(g, u, y - 8, 75, 40, "#e0e7ce");
           }
-          const w = call.options[k];
-          c.item(g, w, call.mode, u, y, 91, { box: 124, hl: +(c.hintOn && w === call.target) });
-          if (lane === k) ring(g, u, y, 61 + 4 * Math.sin(now * 7), "#ffe888");
+          const w = call.options[(k + 3 - shift) % 3];
+          if (lane === k) ring(g, u, y, 71 + 3 * Math.sin(now * 7), "#ffe888");
+          // Takeoff commits the choice. Fold the badges back into the
+          // stones as the runner crosses them. Keep the chosen rim lit.
+          if (flight < 0.1) c.item(g, w, call.mode, u, y, 102, { box: 124, hl: +(c.hintOn && w === call.target) });
         } else if (y < v) {
           if (k === pearl(row)) {
             ring(g, u, y, 34 + 4 * Math.sin(now * 5), "#ffc133");
-            if (!art(g, "coin", u, y, 56)) oval(g, u, y, 23, 23, "#ffbe30");
+            if (!art(g, prize, u, y, 65)) oval(g, u, y, 23, 23, "#ffbe30");
           } else if (k === danger(row)) {
-            if (!art(g, "thorns", u, y - 8, 112)) oval(g, u, y, 40, 24, "#8d2244");
-          } else if (zone === 4) {
-            for (let j = 1; j <= 3; j++) ring(g, u, y, 11 * j + 6 * Math.sin(now * 5 + j), "#c8aaff72", 0.72);
+            const kind = obstacle(row);
+            const bite = kind === "crocshut" && v - y < 117;
+            if (ride && row === upcoming() && v - y < 117) ring(g, u, y, 76 - (v - y) / 6, "#ff7c4b");
+            art(g, bite ? "crocopen" : kind, u, y, kind === "r-longlog" || kind === "crocshut" ? 153 : 109, { wide: true, flip: k === 2 });
+          } else if (eddy(row)) {
+            art(g, "r-whirlpool", u, y, 131, { wide: true, rot: 0.21 * Math.sin(now * 4) });
           } else oval(g, u, y, 33, 9, foam + "60");
         }
       }
     }
-    if (rock + 3 === finish && ride) {
-      const y = v + (view - finish) * step - 80;
-      for (let j = 0; j < 20; j++)
-        line(g, j * 38, y - 65, j * 38, y + 10 * Math.sin(now * 9 + j), j % 2 ? foam : "#f3fcff", 36);
-      if (!art(g, "e-finish", 360, y - 20, 120)) label(g, "⚑", 360, y - 20, 62, "#183253");
-    }
     if (!ride && !wet) {
-      const y = v + (view - rock) * step;
+      const y = complete ? v : v + (view - rock) * step;
       oval(g, startX, y + 12, 87, 37, "#21425c");
-      if (!fill(g, zone === 1 ? "lilypad" : "stepstone", startX - 108, y - 58, 216, 130)) oval(g, startX, y, 89, 33, "#8ccda0");
-      if (!flight)
-        for (let i = 1; i < 7; i++)
-          oval(g, x + ((point(rock + 1, lane) - x) * i) / 10, v - (step * i) / 10, 5, 5, "#ffe888");
+      if (!fill(g, pad, startX - 108, y - 58, 216, 130)) oval(g, startX, y, 89, 33, "#8ccda0");
+      if (!flight && !complete)
+        for (let i = 1; i < 6; i++)
+          oval(g, x + ((point(rock + 1, lane) - x) * i) / 10, v - ((v - launchY) * i) / 10, 5, 5, "#ffe888");
     }
-    if (ride && !art(g, "raft", x, v + 40, 172, { rot: Math.sin(now * 5) * 0.08 })) {
+    const lift = 69 * Math.sin(Math.PI * boost / 0.7);
+    if (ride) {
+      art(g, "wave-front", x, v + 54, 197, { wide: true, alpha: 0.68 });
+      if (shield) art(g, "shieldball", x, v - 60 - lift, 172, { alpha: 0.48 });
+    }
+    if (ride && !art(g, "raft", x, v - 24 - lift, 172, { rot: paddle * 0.18 + Math.sin(now * 5) * 0.06 })) {
       for (let i = 0; i < 14; i++) {
         const y = v + Math.sin(now * 8 + i) * 13 + Math.abs(i - 7) * 5;
         oval(g, x + (i - 7) * 18, y + 27, 30, 39, foam);
@@ -259,17 +371,22 @@ export function rapids(c: GameCtx) {
       }
     }
     if (ride) {
-      if (shield) ring(g, x, v - 49, 62, "#97ffdf");
+      if (shield) ring(g, x, v - 49 - lift, 62, "#97ffdf");
       for (const d of [-1, 1])
         for (const j of [-1, 1]) line(g, x + d * 92, v - 44 + j * 16, x + d * 111, v - 44, "#fff", 7);
     }
-    if (!wet) runner(g, x, v - 108 * Math.sin(Math.PI * flight) - 50 * Math.sin((Math.PI * boost) / 0.7), 0, "#18bbb6", { vy: flight ? (flight - 0.5) * 900 : 0 });
+    if (!wet) runner(g, x, v - 108 * Math.sin(Math.PI * flight) - (ride ? lift : 0), 0, "#18bbb6", { vy: flight ? (flight - 0.5) * 900 : 0 });
     else for (let i = 1; i <= 4; i++) ring(g, splashX, v, 15 * i + 60 * (1.25 - wet), foam);
     const edge = 989 - (90 * rock) / finish;
     for (let i = 0; i < 20; i++) oval(g, i * 39, edge + Math.sin(now * 6 + i) * 15, 42, 54, foam);
+    g.restore();
     slab(g, 30, 157, 660, 52, "#102841", 18);
     label(g, "⚑ " + c.progress + " / " + c.goal, 135, 183);
-    for (let i = 0; i < 5; i++) oval(g, 275 + 42 * i, 184, 12, 12, i < chain ? "#ffd058" : "#365774");
+    for (let i = 0; i < 3; i++) {
+      if (i < chain) art(g, prize, 284 + 46 * i, 183, 37);
+      else oval(g, 284 + 46 * i, 183, 12, 12, "#365774");
+    }
+    if (shield) art(g, "shieldball", 433, 183, 46);
     label(g, ride ? "←  ◆  →" : shield ? "◈" : "↥", 581, 183, 34, foam);
   }
   onSurge(c, () => {
@@ -283,23 +400,28 @@ export function rapids(c: GameCtx) {
     destroy: remove,
     solve() {
       if (call && !flight) {
-        lane = call.options.indexOf(call.target);
+        lane = column(call.options.indexOf(call.target));
         jump();
-      } else if (ride) lane = pearl(rock + (ride < 0.4 ? 2 : 3));
+      } else if (ride) lane = pearl(upcoming());
     },
     down(p: Pt) {
-      if (ride) steer(nearest(p, rock + (ride < 0.4 ? 2 : 3)));
-      else if (!flight && call) {
+      if (flight) queued = nearest(p, rock + 2);
+      else if (ride) steer(nearest(p, upcoming()));
+      else if (call && Math.abs(p.y - launchY) <= 78) {
         steer(nearest(p, rock + 1));
         jump();
       }
     },
     dir(d: Dir) {
+      if (flight && (d === "left" || d === "right")) {
+        queued = clamp((queued < 0 ? lane : queued) + (d === "left" ? -1 : 1), 0, 2);
+        return;
+      }
       if (flight || wet) return;
       if (d === "left" || d === "right") steer(lane + (d === "left" ? -1 : 1));
       else jump();
     },
     act: jump,
-    dbg: () => ({ rock, wet, flight, ride, lane, pearl: pearl(rock + (ride < 0.4 ? 2 : 3)), marked: !!call }),
+    dbg: () => ({ rock, wet, flight, ride, lane, shift, pearl: pearl(upcoming()), marked: !!call }),
   };
 }

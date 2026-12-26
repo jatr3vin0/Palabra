@@ -107,6 +107,13 @@ export function passage(c: GameCtx, radio = false) {
     x: x + 79 * Math.cos(t * 3 + i * Math.PI),
     y: y + 74 * Math.sin(t * 3 + i * Math.PI),
   });
+  const sounds = new Map<string, number>();
+  function cue(key: Parameters<GameCtx["sfx"]>[0], at = x, vol = 0.45, pitch = 0, ms = 145) {
+    const now = performance.now();
+    if (now - (sounds.get(key) ?? -Infinity) < ms) return;
+    sounds.set(key, now);
+    c.sfx(key, { vol, pitch, pan: clamp((at - 360) / 520, -1, 1) });
+  }
   function dock() {
     flight = 0;
     px = x + side * 68;
@@ -115,20 +122,21 @@ export function passage(c: GameCtx, radio = false) {
   let queuedLaunch = false,
     flank = false;
   function launch() {
-    if (call && intent < 0 && listen < 3.2) {
+    if (call && intent < 0 && listen < 3.8) {
       queuedLaunch = true;
-      c.sfx("tick");
+      cue("tick");
       return;
     }
     if (flight) {
       flight = -1;
+      cue("swish", px);
       return;
     }
     launchMatch = !phase();
     flight = 1;
     px = x + 58;
     py = y;
-    c.sfx("flip");
+    cue("swoop");
   }
   function trigger() {
     if (stage === total && (open > 0 || holding)) {
@@ -136,13 +144,13 @@ export function passage(c: GameCtx, radio = false) {
       else holding = true;
     } else if (intent >= 0 && call) {
       c.fx.burst(px, py, rail, 7);
-      c.sfx("tick");
+      cue("tick");
     } else launch();
   }
   function swap() {
     side *= -1;
     if (flight) flight = -1;
-    c.sfx("tick");
+    cue("flip");
   }
   function release() {
     if (!holding) return;
@@ -167,6 +175,7 @@ export function passage(c: GameCtx, radio = false) {
     ty = clamp(p.y, 267, 772);
   }
   function hit(wall = false) {
+    const hitX = x, hitY = y;
     if (wall) {
       retries++;
       stageCode = -1;
@@ -185,16 +194,16 @@ export function passage(c: GameCtx, radio = false) {
       dock();
       shield = 3;
       attack = 0;
-    } else if (immune > 0) return;
+    } else if (immune > 0 || (call && (listen < 3.8 || intent >= 0))) return;
     else if (!--shield) {
       c.hurt(x, y);
       shield = 3;
     } else {
       effect(c, "guard", x, y);
-      c.sfx("bad");
+      cue("guard");
     }
     immune = 1.37;
-    c.fx.burst(x, y, "#fe945b", 14);
+    c.fx.burst(hitX, hitY, "#fe945b", 14);
   }
   let call: Round | undefined,
     listen = 0;
@@ -203,6 +212,7 @@ export function passage(c: GameCtx, radio = false) {
     if (!call) {
       if (age < 0.65) return;
       call = c.round(3);
+      orbs.length = 0;
       dock();
       intent = -1;
       queuedLaunch = false;
@@ -210,12 +220,12 @@ export function passage(c: GameCtx, radio = false) {
       listen = 0;
     }
     listen += dt;
-    if (queuedLaunch && listen >= 3.2 && !flight) {
+    if (queuedLaunch && listen >= 3.8 && !flight) {
       queuedLaunch = false;
       launch();
     }
     if (intent >= 0 && !flight && Math.abs(port(intent) - y) < 17) launch();
-    if ((intent < 0 && listen < 3.2) || flight !== 1 || px < gate() - 38) return;
+    if ((intent < 0 && listen < 3.8) || flight !== 1 || px < gate() - 38) return;
     const i = call.options.findIndex((_, i) => Math.abs(port(i) - py) < 54);
     flight = -1;
     if (i < 0 || (intent >= 0 && intent !== i)) return;
@@ -228,7 +238,6 @@ export function passage(c: GameCtx, radio = false) {
       unlocked = true;
       warp = 2.4;
       c.fx.burst(589, py, rail, 26);
-      c.sfx("jump");
       locks++;
       bits.length < 2 && bits.push(stage);
       blocks++;
@@ -296,7 +305,7 @@ export function passage(c: GameCtx, radio = false) {
           jet = i;
           restore = -1;
           dropTime = 0;
-          c.sfx("good");
+          cue(i ? "power" : "gear");
           break;
         }
       }
@@ -311,14 +320,14 @@ export function passage(c: GameCtx, radio = false) {
         chain++;
         immune = 1.1;
 
-        c.sfx("good");
+        cue("gate", 580, 0.66);
       }
       if (px > 747) flight = -1;
     } else {
       const a = x + side * 68 - px,
         b = y - py,
         d = Math.hypot(a, b);
-      if (d < dt * 900) dock();
+      if (d < dt * 900) { dock(); cue("lock", x, 0.34); }
       else {
         px += (a * dt * 900) / d;
         py += (b * dt * 900) / d;
@@ -338,7 +347,7 @@ export function passage(c: GameCtx, radio = false) {
         unlocked = false;
         tow = false;
         attack = 0;
-        c.sfx("tick");
+        cue("warp", x);
       }
     }
     if (holding) {
@@ -346,15 +355,18 @@ export function passage(c: GameCtx, radio = false) {
       const k = Math.min(3, Math.floor(charge * 3) + 1);
       if (k > lastCount) {
         lastCount = k;
+        cue("glock", x, 0.35, k * 3);
       }
-    } else if (gun <= 0) {
+    } else if (!call && gun <= 0) {
+      cue("pop", x, 0.31, 0, 310);
       gun = 0.182;
       shots.push({ x: x + 33, y, v: 896, power: 1 });
     }
-    if (attack <= 0) {
+    if (attack <= 0 && (!call || listen > 3.8)) {
       attack = stage < total ? 2.15 : 1.13;
       // The first shots at a waiting player come head on. After a few seconds they also come from behind.
       const rear = stage < total && (stage % 2 === 1 || (!!call && listen > 5 && (flank = !flank)));
+      cue(stage === total ? "fire" : "jet", rear ? 0 : 711, 0.4);
       if (sector >= 1 && stage < total && stage % 2)
         orbs.push({ x: 620, y: y + (y > 520 ? -140 : 140), v: -221, power: 1 });
       if (sector >= 3) orbs.push({ x: 663, y: stage === total ? eye() + 45 : gap(), v: -310, power: 1 });
@@ -368,20 +380,20 @@ export function passage(c: GameCtx, radio = false) {
         const b = contact(i);
         if (Math.hypot(b.x - a.x, b.y - a.y) < 30) {
           bits.splice(i, 1);
-          a.x = -200;
+          a.x = -Infinity;
           blocks++;
-          c.sfx("tick");
+          cue("shatter", b.x);
         }
       }
       if (Math.hypot(px - a.x, py - a.y) < 36) {
-        a.x = -200;
+        a.x = -Infinity;
         blocks++;
-        c.sfx("tick");
+        cue("metalsmall", px);
         continue;
       }
       if (Math.hypot(x - a.x, y - a.y) < 39) {
         hit();
-        a.x = -200;
+        a.x = -Infinity;
       }
     }
     for (const s of shots) {
@@ -389,8 +401,9 @@ export function passage(c: GameCtx, radio = false) {
       if (s.power > 1)
         for (const a of orbs)
           if (Math.hypot(a.x - s.x, a.y - s.y) < 36) {
-            a.x = -200;
+            a.x = -Infinity;
             pierced++;
+            cue("glass", s.x);
             if (pierced % 4 === 0) shield = 3;
           }
       if (jet === 0 && stage === total) s.y += clamp(eye() - s.y, -dt * 199, dt * 199);
@@ -398,18 +411,19 @@ export function passage(c: GameCtx, radio = false) {
       if (jet === 1 && stage < total && vent <= 0 && Math.abs(s.x - gate()) < 25 && Math.abs(s.y - gap()) < 56) {
         shield = 3;
         vent = 4;
-        c.sfx("tick");
+        cue("field");
       }
-      if (stage < total && Math.abs(s.x - gate()) < 34 && Math.abs(s.y - gap()) > 28) s.x = 866;
+      if (stage < total && Math.abs(s.x - gate()) < 34 && Math.abs(s.y - gap()) > 28) s.x = Infinity;
       if ((open > 0 || !radio) && stage === total && Math.abs(s.x - 582) < 44 && Math.abs(s.y - eye()) < 57) {
         hp -= s.power;
-        s.x = 880;
+        s.x = Infinity;
+        cue(hp > 0 ? "anvil" : "boombig", 576, hp > 0 ? 0.42 : 0.88);
         c.fx.burst(576, eye(), "#fff39c", 6);
         if (hp <= 0) {
           finish = 1;
           orbs.length = shots.length = 0;
           c.fx.burst(580, eye(), rail, 56);
-          c.sfx("jump");
+          cue("confetti", 576);
           return;
         }
       }
@@ -429,7 +443,7 @@ export function passage(c: GameCtx, radio = false) {
     if (call) {
       const dest = port(call.options.indexOf(call.target));
       steer({ x: 154, y: dest });
-      if (listen > 3.15 && !flight && Math.abs(y - dest) < 18) launch();
+      if (listen > 3.75 && !flight && Math.abs(y - dest) < 18) launch();
       return;
     }
     if ((slot() ? 1 : -1) !== side) swap();
@@ -572,7 +586,7 @@ export function passage(c: GameCtx, radio = false) {
       call.options.forEach((w, i) => {
         const b = port(i);
         const aligned = Math.abs(y - b) < 54;
-        ring(g, 599, b, 62, aligned ? "#ffff85" : "#91cdea", Math.min(1, listen / 3.2));
+        ring(g, 599, b, 62, aligned ? "#ffff85" : "#91cdea", Math.min(1, listen / 3.8));
         c.item(g, w, call!.mode, 599, b, 106, { hl: +(c.hintOn && call!.target === w) });
         if (aligned)
           for (let j = 0; j < 3; j++) {
@@ -622,7 +636,7 @@ export function passage(c: GameCtx, radio = false) {
           autoCharge = holding = true;
         } else {
           eyeQueued = true;
-          c.sfx("tick");
+          cue("tick");
           c.fx.burst(584, eye(), rail, 8);
         }
         return;

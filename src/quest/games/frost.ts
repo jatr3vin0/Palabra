@@ -101,6 +101,16 @@ export function frost(c: GameCtx, radio = false) {
     gate = false,
     saves = 0;
   const quota = () => Math.floor((round * c.goal) / stages);
+  const nextCue = { stepsnow: 0, shatter: 0, coin: 0, land: 0, glass: 0, block: 0, drip: 0, roll: 0 };
+  function iceSound(name: keyof typeof nextCue, x: number, vol = 0.45) {
+    const now = performance.now();
+    if (nextCue[name] > now) return;
+    nextCue[name] = now + (name === "stepsnow" ? 310 : 165);
+    c.sfx(name, { vol, pan: (x - 360) / 400 });
+  }
+  // Spread supplies across the ledge. A pilot camping one post must move
+  // to a different picture after two deliveries, even across stage changes.
+  let lastPost = -1, run = 0;
   function stock(r: number) {
     if (!radio || supply || c.progress >= quota()) return;
     locked = -1;
@@ -112,6 +122,14 @@ export function frost(c: GameCtx, radio = false) {
     const bar = ice[r];
     boxes.length = 0;
     for (const x of [bar.left + 78, (bar.left + bar.right) / 2, bar.right - 78]) boxes.push({ x, y: bar.y - 36 });
+    let post = supply.options.indexOf(supply.target);
+    if (post === lastPost && run >= 2) {
+      const other = (post + 1 + Math.floor(Math.random() * 2)) % 3;
+      [boxes[post], boxes[other]] = [boxes[other], boxes[post]];
+      post = other;
+    }
+    run = post === lastPost ? run + 1 : 1;
+    lastPost = post;
     voice = 2;
   }
   function grab() {
@@ -134,7 +152,7 @@ export function frost(c: GameCtx, radio = false) {
             c.fx.burst(a.x, screenY(gustY), "#72ddff", 14);
           }
         shots.length = 0;
-        c.sfx("win");
+        c.sfx("wind", { vol: 0.55 });
         blink = Math.max(2, blink);
         shield = true;
         c.fx.burst(b.x, screenY(b.y), "#fff25e", 15);
@@ -205,7 +223,7 @@ export function frost(c: GameCtx, radio = false) {
     if (shield) {
       shield = false;
       effect(c, "guard", hero.x, screenY(hero.y - 30));
-      c.sfx("bad");
+      c.sfx("guard");
       return;
     }
     c.hurt(hero.x, screenY(hero.y - 30));
@@ -218,14 +236,14 @@ export function frost(c: GameCtx, radio = false) {
       a.dir *= -1;
       blink = 1.7;
       a.x = a.dir > 0 ? a.ice.left + 42 : a.ice.right - 42;
-      c.sfx("jump");
+      c.sfx("ogre");
       return;
     }
     a.gone = true;
     launches++;
     rolls.push({ x: a.x, y: a.ice.y, dx: hero.dir * 504, dy: 0, life: 3.1, hits: 0, marked: a.mark });
     loot.push({ x: a.x, y: a.ice.y - 36 });
-    c.sfx("pop");
+    iceSound("roll", a.x, 0.6);
   }
   function fire() {
     if (read || clear || retry || c.over) return;
@@ -253,13 +271,14 @@ export function frost(c: GameCtx, radio = false) {
     if (close) hero.dir = Math.sign(close.x - hero.x) || hero.dir;
     snow.push({ x: hero.x, y: hero.y - 32, speed: hero.dir * 540, life: power === 2 ? 0.98 : 0.55 });
     throwTime = 0.205;
-    c.sfx("tick");
+    c.sfx("tick", { vol: 0.36 });
   }
   function roll(dt: number) {
     for (const b of rolls) {
       b.life -= dt;
       b.x += b.dx * dt;
       if (b.x < 28 || b.x > 692) {
+        iceSound("block", b.x);
         b.dx = -b.dx;
         b.x = clamp(b.x, 28, 692);
       }
@@ -268,7 +287,7 @@ export function frost(c: GameCtx, radio = false) {
       b.y += dt * b.dy;
       for (const bar of ice)
         if (before <= bar.y && b.y >= bar.y && b.x >= bar.left && b.x <= bar.right) {
-          if (b.dy > 200) falls++;
+          if (b.dy > 200) { falls++; iceSound("land", b.x); }
           b.dy = 0;
           b.y = bar.y;
         }
@@ -280,12 +299,13 @@ export function frost(c: GameCtx, radio = false) {
           if (b.hits >= 2 && radio && !supply) c.say(b.hits >= 3 ? T.snowThree : T.chargeTwo);
           if (b.hits >= 1) {
             potion = { x: a.x, y: a.ice.y - 32, kind: b.marked ? 3 : (round + launches) % 4, ttl: 6 };
-            if (radio && !supply) c.say(colors[potion.kind]);
+            if (radio && !supply && b.hits === 1) c.say(colors[potion.kind]);
           }
           chain = Math.max(chain, b.hits);
           loot.push({ x: a.x, y: a.ice.y - 30 });
+          iceSound("shatter", a.x, 0.62);
           c.fx.burst(a.x, screenY(a.ice.y - 33), "#cafbff", 18 + b.hits * 4);
-          c.sfx("good");
+
           if (b.hits >= 2) shield = true;
         }
     }
@@ -330,7 +350,7 @@ export function frost(c: GameCtx, radio = false) {
         duration = 7;
         power = potion.kind;
         potion = undefined;
-        c.sfx("good");
+        c.sfx("power");
       } else if (potion.ttl <= 0) potion = undefined;
     }
     if (ride && (ride.life <= 0 || jump > 0 || down > 0)) {
@@ -347,7 +367,7 @@ export function frost(c: GameCtx, radio = false) {
     if (jump > 0 && (ground > 0 || (power === 3 && hero.y > 355))) {
       hero.vy = -765;
       ground = jump = 0;
-      c.sfx("pop");
+      c.sfx("jump", { vol: 0.48 });
     }
     const old = hero.y;
     hero.vy += dt * 1510;
@@ -361,6 +381,8 @@ export function frost(c: GameCtx, radio = false) {
           hero.x >= bar.left &&
           hero.x <= bar.right
         ) {
+          if (hero.vy > 180) iceSound("land", hero.x);
+          else if (Math.abs(hero.vx) > 65) iceSound("stepsnow", hero.x, 0.32);
           hero.vy = 0;
           hero.y = bar.y;
           ground = 0.11;
@@ -377,7 +399,8 @@ export function frost(c: GameCtx, radio = false) {
         c.extraCoins += 5;
         shield = true;
         boost = 6;
-        c.fx.popup(360, hero.y - 80, "🚪 +5", "#fff");
+        c.sfx("gate");
+        c.fx.popup(360, screenY(hero.y - 80), "+5", "#fff");
         if (radio && !supply) c.say(T.gateF);
       }
     }
@@ -394,6 +417,7 @@ export function frost(c: GameCtx, radio = false) {
           p.life = 0;
           a.snow = Math.min(a.max, a.snow + (boost > 0 || power === 1 ? 2 : 1));
           a.thaw = a.snow === a.max ? 5 - (3 - (a.hp ?? 3)) * 0.8 : 2.2;
+          iceSound(a.snow === a.max ? "glass" : "stepsnow", p.x);
           c.fx.burst(p.x, screenY(p.y), "#faffff", 8);
           break;
         }
@@ -409,6 +433,7 @@ export function frost(c: GameCtx, radio = false) {
         }
         a.thaw -= dt;
         if (a.thaw <= 0) {
+          if (a.snow === a.max) iceSound("drip", a.x);
           a.angry = true;
           a.snow--;
           a.thaw = 0.5;
@@ -424,6 +449,7 @@ export function frost(c: GameCtx, radio = false) {
       if (supply) continue;
       if (a.max > 3 && a.timer > 1 && a.timer - dt <= 1 && !a.snow && radio) c.say(weather[a.attack ?? 0]);
       if (a.max > 3 && !a.snow && (a.timer -= dt) <= 0) {
+        c.sfx(!a.attack ? "whoosh" : a.attack === 2 ? "growl" : "wind", { vol: 0.55 });
         if (!a.attack) {
           a.dir = hero.x > a.x ? 1 : -1;
           a.x = clamp(a.x + a.dir * 110, a.ice.left + 40, a.ice.right - 40);
@@ -440,7 +466,7 @@ export function frost(c: GameCtx, radio = false) {
       if (foes.some((a) => a.snow === a.max && Math.hypot(p.x - a.x, p.y - a.ice.y + 33) < 42)) {
         p.life = 0;
         if (++saves % 2 === 0) shield = true;
-        c.sfx("tick");
+        iceSound("block", p.x);
         continue;
       }
       if (!(supply && locked >= 0) && Math.hypot(p.x - hero.x, p.y - hero.y + 32) < 31) {
@@ -453,12 +479,12 @@ export function frost(c: GameCtx, radio = false) {
       if (Math.hypot(p.x - hero.x, p.y - hero.y + 34) < 50) {
         p.y = 0;
         if (chain >= 2 && c.extraCoins < stages) c.extraCoins++;
-        c.sfx("good");
+        iceSound("coin", p.x);
       }
     retain(loot, (p) => p.y > 0);
     if (!foes.length && (!radio || c.progress >= quota())) {
       clear = 1.45;
-      c.sfx("win");
+      c.sfx("sleigh");
       for (let j = 1; j <= 6; j++) c.fx.burst(100 * j, 360 + (j % 2) * 166, "#9eeaff", 22);
     }
   }
@@ -509,10 +535,10 @@ export function frost(c: GameCtx, radio = false) {
     c,
     (word) => {
       const i = supply?.options.indexOf(word) ?? -1;
-      if (i >= 0) travelTo(i);
+      if (i >= 0 && locked !== i) travelTo(i);
     },
-    () => {
-      locked = -1;
+    (word) => {
+      locked = supply?.options.indexOf(word) ?? -1;
       firing = kick = false;
       read = reading(c, 0);
     },
@@ -628,7 +654,7 @@ export function frost(c: GameCtx, radio = false) {
           w = supply.options[i];
         slab(g, b.x - 40, b.y - 86, 80, 73, "#28578c");
         line(g, b.x, b.y - 12, b.x, b.y + 25, "#ffcf73", 4);
-        c.item(g, w, supply.mode, b.x, b.y - 51, 72, { box: 92, hl: +(c.hintOn && w === supply.target) });
+        c.item(g, w, supply.mode, b.x, b.y - 51, 96, { box: 100, hl: +(c.hintOn && w === supply.target) });
       }
     g.restore();
     slab(g, 0, 160, 720, 54, "#14213d", 0);
