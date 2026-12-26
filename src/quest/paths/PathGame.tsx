@@ -126,7 +126,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   const wide = size.w > size.h, share = (n: number) => `${(n / Math.max(1, st?.tasks ?? 1)) * 100}%`;
   // Thumb-sized: a fifth of the phone's width each, all of the ground under the hero's feet.
   const u = wide ? Math.max(76, Math.min(104, size.h * 0.29)) : Math.max(72, Math.min(112, (size.w - 34) * 0.235)), tall = wide ? u : Math.min(u * 1.24, size.h * 0.155);
-  const lit = (p: string) => !!st && st.press.split(" ").includes(p), hold = lit("hold");
+  const lit = (p: string) => !!st && !st.portal && st.press.split(" ").includes(p), hold = lit("hold");
   const playing = !!st && !st.portal && !st.cards && !st.busy && !paused, pads = !!st && !st.cards && !paused; // the buttons stay in place through a change of scene, and a thumb that is held down keeps holding
   const act = pads && st.portal ? "✋" : st?.grip || "✋";
 
@@ -138,7 +138,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
       onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); press(d); }} onPointerUp={() => release(d)} onPointerCancel={() => release(d)} onLostPointerCapture={() => release(d)} onContextMenu={(e) => e.preventDefault()}>{face}{hand(on)}</button>
   );
   /** One pad under the left thumb: slide from side to side without lifting it. Path 1 has a middle: straight on. */
-  const zones = st?.steer && !st.picking && !st.portal ? 3 : 2;
+  const zones = st?.portal || (st?.steer && !st.picking) ? 3 : 2;
   const [zone, setZone] = useState<number | null>(null);
   const slide = (e: React.PointerEvent<HTMLDivElement>, down: boolean) => {
     if (!down && zone === null) return;
@@ -210,7 +210,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
           <div className={`pal-pad pointer-events-auto flex touch-none select-none overflow-hidden rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}
             onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); slide(e, true); }} onPointerMove={(e) => slide(e, false)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}>
             {cell(0, "Izquierda", lit("left") || !!st.waiting, <Arrow turn={-90} px={u * 0.46} />)}
-            {zones === 3 && cell(1, "Adelante", !lit("left") && !lit("right"), WALK?.emoji ? <Pic e={WALK.emoji} px={Math.round(u * 0.52)} /> : <span style={{ fontSize: u * 0.42 }}>👣</span>)}
+            {st.portal ? cell(1, "Adelante", false, <Arrow turn={0} px={u * 0.46} />) : zones === 3 && cell(1, "Adelante", !lit("left") && !lit("right"), WALK?.emoji ? <Pic e={WALK.emoji} px={Math.round(u * 0.52)} /> : <span style={{ fontSize: u * 0.42 }}>👣</span>)}
             {cell(zones - 1, "Derecha", lit("right") || !!st.waiting, <Arrow turn={90} px={u * 0.46} />)}
           </div>
           {!st.portal && !st.picking && (

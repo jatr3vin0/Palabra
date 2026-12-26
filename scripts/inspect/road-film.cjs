@@ -21,7 +21,7 @@ module.exports=async (page,k,o,dir,errors)=>{
    for(let i=0;i<150;i++){
     if(window.loadingDuration)return 'audio'
     let end=go(1,33)||((d.s.done||!d.playing())?'end':''),t=F*.033,s=__path.run.state()
-    const state=[s.task,d.s.phase,s.portal,s.scene,s.lives,window.pressed_,s.busy,s.picking].join('/')
+    const state=[s.task,d.s.phase,s.portal&&d.portal()?.s.phase,s.scene,s.lives,window.pressed_,s.busy,s.picking].join('/')
     if(end==='unmatched'||t>=to)return end||'range'
     if(end&&list.length&&t-last<.1)return end
     if(s.picking&&!window.barReady){return 'bar'}
@@ -32,6 +32,8 @@ module.exports=async (page,k,o,dir,errors)=>{
      if(cardAt<0)cardAt=t
      if(t-cardAt<.72||!(window.heard_||[]).some(a=>a[2]===s.word&&a[1]==='word'))continue
     }
+    // Capture every set of airborne choices once it has opened up.
+    if(!detail&&s.portal&&d.portal()?.s.phase==='fly'&&d.portal().s.f<.87)continue
     if(!end&&(t<from||t<next&&(detail||key===state||t-last<.28)))continue
     key=state;last=t;next=detail?next+.1:t+4.5
     if(!end){d.blind(false);end=go(1,33);d.blind(true)}
