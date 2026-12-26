@@ -80,6 +80,18 @@ const path=require('node:path')
     await p.locator('button[aria-label="Saltar"].pal-lit').tap()
     await p.waitForFunction(()=>__path.run.state().word==='la cena'&&__path.run.state().picking,null,{timeout:10000})
     assert.deepEqual(await p.evaluate(()=>[answers.length,__path.run.state().lives]),[1,lives])
+    // Isolated link check after touch play. A miss at a gate puts
+    // the same id back in the engine pool under its dictionary name.
+    const repeat=await p.evaluate(()=>{
+     const {link}=__path,h=link.config.host
+     const first=h.gates(['la fiebre'])[0]
+     first.answer(false)
+     const back=h.gates([])[0]
+     back.answer(true)
+     const score=link.practiced.get(h.nextWords(99).find(w=>w.es==='la fiebre').id)
+     return [first.es,back.es,score.right,score.wrong]
+    })
+    assert.deepEqual(repeat,['la fiebre','la fiebre',1,1])
    }
    if(k===23){
     const lives=await p.evaluate(()=>__path.run.state().lives)

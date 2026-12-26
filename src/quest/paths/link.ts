@@ -194,6 +194,10 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
     const ws = back ? [back] : [];
     for (const w of pickWords(6, from, back ? [...asked, back.id] : asked)) if (w.id !== back?.id) if (ws.length < 3 && !ws.some((o) => clash(o, w))) ws.push(w);
     if (ws.length < 3) return null;
+    // The engine can return a missed road word by its shorter dictionary
+    // spelling. Keep its id and position, and replay the version he heard.
+    const again = byId.get(ws[0].id);
+    if (!own && again && hasClip(again.es)) ws[0] = again;
     const target = ws[0], stage = stageOf(target.id);
     asked.push(target.id);
     const options = ws.map((w) => ({ w, r: Math.random() })).sort((a, b) => a.r - b.r)
