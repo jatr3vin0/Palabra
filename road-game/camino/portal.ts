@@ -14,7 +14,8 @@ const portalEase=(n:number)=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*
 /** `gates`: asked one after the other in the same flight; every next one comes faster and pays more. */
 export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>void){
  let gate=gates[0],turn=0,chain=0
- const [glow,warm,deep]=setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const river=setup.swift&&setup.id===1
+ const [glow,warm,deep]=river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -51,6 +52,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(river)setup.lose('splash')
    setup.sfx('shatter');s.speed=3.4
    if(main.lives<Math.min(setup.maxLives,main.answerHearts??Infinity)){main.lives++;s.prize='heart'}else{s.won=5*(setup.swift?Math.min(3,chain+1):chain+1);main.coins+=s.won;s.prize='coins'}
    chain++
@@ -123,7 +125,35 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const sky=c.createRadialGradient(W/2,portalEye,6,W/2,portalEye,760)
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
-  if(setup.finale&&painter){
+  const finishRun=turn-gates.length+5
+  if(river&&painter){
+   // Each crossing is further downstream. Reeds give way to spray and
+   // the bank rises into view as the player brings the raft to Help.
+   const rapids=setup.finale?portalEase((finishRun+1)/5):0
+   const stage=setup.finale?3:main.n<14?0:main.n<19?1:2
+   c.save();c.translate(L,T)
+   painter.back(c,FW,FH,1,0,Math.sin(s.t*.38)*45,.42)
+   const line=portalEye+4-T
+   painter.pool(c,0,line,FW,FH-line+30,85,s.travel*9,s.t,'water',1)
+   c.fillStyle='rgba(11,39,53,'+(.23+.17*stage/3-.3*rapids)+')';c.fillRect(0,0,FW,FH)
+   painter.wave(c,FW,line+62+rapids*85,53+rapids*82,s.t)
+   c.restore()
+   for(let i=0;i<10;i++){
+    const a=(i*1.9+s.travel*.42)%19,u=.5+a*a*.013
+    const x=W/2+(i%2?1:-1)*(144+a*23),y=portalEye+26+a*a*1.52
+    if(x+100*u<L||x-100*u>L+FW||y-125*u>T+FH)continue
+    c.save();c.translate(x,y+5*Math.sin(i+s.t*3));c.globalAlpha=Math.min(1,a*.5)
+    const art=i%3===0?'reedPool':stage===0?'log':stage===1?'frog':stage===2?'buoy':'hollow'
+    painter.prop(c,art,126*u,95*u,s.t);c.restore()
+   }
+   if(rapids){
+    c.save();c.translate(W/2+160,portalEye+35)
+    const size=90+105*rapids
+    painter.prop(c,'dock',size*1.6,size*.5,s.t)
+    c.translate(0,-size*.22);c.scale(-1,1)
+    painter.prop(c,'cast:ayuda',size*.77,size,s.t);c.restore()
+   }
+  }else if(setup.finale&&painter){
    // We break out above the roofs. Use the actual road landscape, with
    // the sky opening and the horizon dropping as the last five lights land.
    const won=s.phase==='hit'&&s.right?portalEase(age/.4):s.phase==='exit'?1:0
@@ -159,7 +189,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=setup.finale?0:count;i>=0;i--){
+  for(let i=river||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -181,7 +211,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    c.globalAlpha=1;c.fillStyle=g;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineTo(...d);c.lineTo(...e);c.fill()
   }
   for(const x of [-1.5,-.5,.5,1.5])neon(glow,2,.5,()=>{c.beginPath();c.moveTo(...portalAt(x*portalLane,portalFloor,near));c.lineTo(...portalAt(x*portalLane,portalFloor,far))})
-  for(let i=0;i<14;i++){const z=i*.75-s.travel%.75+.9;if(z<1.2)continue;c.globalAlpha=Math.min(.42,1.5/z)*.8;c.strokeStyle=warm;c.lineWidth=4/z;c.beginPath();c.moveTo(...portalAt(-1.5*portalLane,portalFloor,z));c.lineTo(...portalAt(1.5*portalLane,portalFloor,z));c.stroke()}
+  if(!river)for(let i=0;i<14;i++){const z=i*.75-s.travel%.75+.9;if(z<1.2)continue;c.globalAlpha=Math.min(.42,1.5/z)*.8;c.strokeStyle=warm;c.lineWidth=4/z;c.beginPath();c.moveTo(...portalAt(-1.5*portalLane,portalFloor,z));c.lineTo(...portalAt(1.5*portalLane,portalFloor,z));c.stroke()}
   for(const p of dust){const z=p.z+.3,x=Math.cos(p.a)*p.r,y=Math.sin(p.a)*p.r*.8-.2;if(y>portalFloor)continue;c.globalAlpha=Math.min(.75,(12-p.z)/8);c.strokeStyle='#ffffff';c.lineWidth=Math.min(4,3/z);c.beginPath();c.moveTo(...portalAt(x,y,z));c.lineTo(...portalAt(x,y,z+.18+.24*s.speed));c.stroke()}
   c.globalAlpha=1;c.globalCompositeOperation='source-over'
   // orbs on the way: small coins that keep the hands busy
@@ -214,6 +244,12 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  if(river&&painter){
+   const tilt=.065*Math.sin(4*s.t)+.12*s.lean
+   c.save();c.translate(hx,hy+48+bob);c.rotate(tilt)
+   painter.prop(c,'raft',220,90,s.t)
+   c.translate(78,-43+Math.abs(Math.sin(s.t*4))*-23);painter.prop(c,'duck',67,60,s.t);c.restore()
+  }
   world('begin',c,W,H,setup.id)
   at(hx,hy-6+bob,1.26,()=>{c.rotate(s.lean*.3+(s.phase==='hit'&&!s.right?Math.sin(s.t*30)*.08:0));if(!robe(c,{...main,clock:s.t,ground:true,front:false,y:0,v:0,vx:1,delay:0,done:false},true))sketch('boy',s.t)})
   world('flush',c)

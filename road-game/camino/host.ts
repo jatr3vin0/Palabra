@@ -99,7 +99,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const heardLine=(line:string)=>!!host.voiced?.(line)
  const say=(line:string,how:Say='word',done?:()=>void)=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
  const pairs=!!view&&!!host.pair
- const light=pairs&&course.id===0&&!!host.recall
+ const pace=[2.32,2.48][course.id]
+ const light=pairs&&!!pace&&!!host.recall
  if(light)seenStage=true
  s.paired=pairs
  // Keep the two introductory roads forgiving without letting coin
@@ -108,7 +109,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  if(pairs||fieldMode(course.id))s.engaged=true
  let cards:ReturnType<typeof recognition>|undefined
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
- const stops=new Set(light?[12,17,22]:host.gate||host.gates?portalStops(course,journeyGuide[course.id]):[])
+ const stops=new Set(light?[tasks.length-13,tasks.length-8,tasks.length-3]:host.gate||host.gates?portalStops(course,journeyGuide[course.id]):[])
  const marks=[...stops]
  let asked=0,gateway:ReturnType<typeof portal>|null=null,arrival=0,arriving=false,warm=0,streak=0,easing=1,flash=1
  // The first moments in a new place are safe: nobody loses a heart to something they could not see coming.
@@ -127,7 +128,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   const words=tasks.map(t=>t[0])
   // The final run builds from older targets to the newest. Each of the
   // five newest returns again after the intervening gates.
-  const order=[14,15,16,17,20,21,22,23,18,24,19]
+  const order=[-11,-10,-9,-8,-5,-4,-3,-2,-7,-1,-6].map(offset=>words.length+offset)
   const flight=host.recall!(order.map(i=>words[i]),false)
   const final=host.recall!(words.slice(-5),true)
   const missed=host.recall!([...missedWords].filter(w=>!words.slice(-5).includes(w)),true)
@@ -555,10 +556,11 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!returning)return
   const t=(wallTime()-returning.at)/1.24
   if(t>=1){returning=undefined;return}
-  const x=w*.5+Math.sin(t*Math.PI)*Math.min(w*.27,142),y=h*(.32+.27*t),size=Math.min(h*.18,78)
+  const river=course.id===1
+  const x=w*.5+(river?-1:1)*Math.sin(t*Math.PI)*Math.min(w*.27,142),y=h*(.32+.27*t),size=Math.min(h*.18,78)
   c.save();c.globalAlpha=Math.min(1,t*8,(1-t)*6)
   const aura=c.createRadialGradient(x,y,0,x,y,size)
-  aura.addColorStop(0,'#fffde1');aura.addColorStop(.48,'#ffd54dba');aura.addColorStop(1,'#ffae0000')
+  aura.addColorStop(0,'#fffde1');aura.addColorStop(.48,river?'#70fce8cc':'#ffd54dba');aura.addColorStop(1,'#ffae0000')
   c.fillStyle=aura;c.fillRect(x-size,y-size,size*2,size*2)
   returning.option.paint(c,x,y,size)
   c.restore()
@@ -607,7 +609,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(light&&!extra?2.32:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
