@@ -30,6 +30,7 @@ import { T, chestLine, sayAs, touchLine, winLine } from "./spoken";
 import { canTravelOn, commit, metCount, currentUnit, ladder, markSeen, record, resetAll, route, S, setNoNew, stationProgress, teachSet, unlockedCount, weakWords, type Gear } from "./store";
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
+import { soundLog } from "./sound";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
 import { annotateSpeakable, sayTarget } from "./speakable";
 import { AlbumPanel, ChestReveal, ExitHook, GoldenRibbon, Letter, LeaguePanel, ParentPanel, RestPanel, Toasts, VisitorPanel, limitReached, themedWords, useToasts } from "./EngageUI";
@@ -378,7 +379,7 @@ export function QuestApp(): ReactNode {
     (window as unknown as { __quest: unknown }).__quest = {
       play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true), launch: startGame, hub: goHub, engine: e,
       session: () => e.session, solve: () => (e.session?.scene ?? e.scene)?.solve?.(), save: S,
-      scene: () => e.scene, games: GAMES.map((g) => g.id), silenced: () => [...silenced], plates: platesNow, words: ALL_WORDS, ready: () => e.ready,
+      scene: () => e.scene, games: GAMES.map((g) => g.id), silenced: () => [...silenced], plates: platesNow, sounds: soundLog, words: ALL_WORDS, ready: () => e.ready,
       arrive: (i: number) => arrive(i), learn: (i: number) => { for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } hub.current?.refresh(); }, villages: VILLAGES, stations: STATIONS, route: () => route(), openStation: (i: number) => { hub.current?.setFrozen(true); setStation(i); atRef.current = i; }, travel: (k: number) => { startRoad(k); },
       pickLevel: (w: number, n: number, focus?: Word[], told = true) => { sel.world = w; sel.level = n; levelPicked.current = true; setWorldMap(false); startGame("aventura", focus, undefined, w * LEVELS_PER_WORLD + n + 1, told); },
       unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().route = 40; hub.current?.setRoute(40); },

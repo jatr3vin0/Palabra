@@ -1,0 +1,10 @@
+/**
+ * THE OWN SOUNDS OF EVERY GAME (docs/SOUNDS.md). The old general calls of a game, c.sfx("pop") …, are played with the recording given here; without an entry the
+ * general one is used. Special moments call a recording by its name: c.sfx("drum1"). All names: src/quest/data/sfx.json; what they are: scripts/sfx/sounds.txt.
+ *   hit = what is heard when something bursts (fx.burst) and the game itself made no sound in that moment
+ */
+import type { SoundName } from "../sound";
+export type Kit = Partial<Record<"pop" | "flip" | "tick" | "jump" | "win" | "bad" | "hit", SoundName>>;
+export const GENERAL: Required<Kit> = { pop: "pop", flip: "swish", tick: "tap", jump: "jump", win: "win", bad: "wrong", hit: "soft" };
+export const KITS: Record<string, Kit> = {
+};

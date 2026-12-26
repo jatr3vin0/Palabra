@@ -76,7 +76,6 @@ export function mission(def: GameDef): GameDef {
           }
           return scene;
         },
-        true,
       );
     },
   };

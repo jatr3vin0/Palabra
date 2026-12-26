@@ -61,7 +61,7 @@ export function drawingSurface(g: G) {
     if (stage.wide && flat() && world(Math.min(x, x + w)) <= 1.5 && world(Math.max(x, x + w)) >= 718.5) {
       const X = out(x + w); x = out(x); w = X - x;
       if (y <= 1 && stage.t < 0) { h -= stage.t; y += stage.t; }
-    }
+    } else if (!stage.wide && stage.t < 0 && y <= 1 && h > 0 && x <= 1 && x + w >= 719 && upper(y) <= 1.5) { h -= stage.t; y += stage.t; }
     g.fillRect(x, y, w, h);
   };
   /** A painted backdrop goes on as its own mirror image: sharp, and without a seam. */
@@ -72,6 +72,14 @@ export function drawingSurface(g: G) {
     const left = (world(x) - stage.l) * u, right = (stage.r - world(x + w)) * u;
     if (left > 0.5) { g.save(); g.translate(x + 0.6 / place().a, 0); g.scale(-1, 1); g.drawImage(img, 0, 0, Math.min(size.width, left * k), size.height, 0, y, Math.min(w, left), h); g.restore(); }
     if (right > 0.5) { const v = Math.min(w, right); g.save(); g.translate(x + w - 0.6 / place().a, 0); g.scale(-1, 1); g.drawImage(img, size.width - v * k, 0, v * k, size.height, -v, y, v, h); g.restore(); }
+  }
+  /** Upright the board begins a little under the top of the glass: the sky of a backdrop goes on up there, as its own mirror image. */
+  const upper = (y: number) => { const m = place(); return stage.t + ((m.d * y + m.f) * (stage.b - stage.t)) / g.canvas.height; };
+  function above(a: [CanvasImageSource, number, number, number?, number?]) {
+    const [img, x, y] = a, size = img as HTMLCanvasElement, w = a[3] ?? size.width, h = a[4] ?? size.height, m = place();
+    if (!flat() || m.a <= 0 || m.d <= 0 || upper(y) > 1.5 || upper(y) < stage.t || world(x) > 1.5 || world(x + w) < 718.5) return;
+    const need = Math.min(h, ((upper(y) - stage.t) * g.canvas.height) / (stage.b - stage.t) / m.d), k = size.height / h;
+    if (need > 0.5) { g.save(); g.translate(0, y + 0.6 / m.d); g.scale(1, -1); g.drawImage(img, 0, 0, size.width, Math.max(1, need * k), x, 0, w, need); g.restore(); }
   }
   const text = (kind: "fillText" | "strokeText") => (t: string, x: number, y: number, max?: number) => {
     const q = proportion();
@@ -116,6 +124,7 @@ export function drawingSurface(g: G) {
       }
     }
     if (stage.wide && (args.length as number) <= 5) mirror(a);
+    else if (!stage.wide && stage.t < 0 && (args.length as number) <= 5) above(a);
     g.drawImage(...args);
   }
   function arc(x: number, y: number, r: number, a: number, b: number, ccw = false) {
@@ -188,7 +197,9 @@ export function mobile() {
 }
 /** Height of the strip with hearts and word, sideways, in real pixels. */
 const STRIP = 53;
-/** Sideways: which rows of the board to show (top, bottom, in game units: empty rows are left out, so everything gets bigger), and px kept free for thumbs. */
+/** The little strip under the word with the last answer and the streak: its height in real pixels (both ways) and, upright, where the word bar ends when it has two lines. */
+const NOTE = 19, BAR = 122;
+/** Which rows of the board to show (top, bottom, in game units: empty rows are left out, so everything gets bigger), and px kept free for thumbs. */
 const WIDE: Record<string, [number?, number?, number?, number?]> = {
   adivina: [130, 950], ahorcado: [130, 960], arcoiris: [165, 900], aviones: [160, 900], bandejas: [165, 985], barriles: [170, 880],
   bloques: [145, 870], bombas: [170, 800], burbujas: [165, 900], buscaminas: [170, 815], calle: [165, 870], campanas: [160, 960],
@@ -256,13 +267,20 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
       const full = w / (s * 720);
       scaleX = full;
       stage.wide = !upright;
-      if (upright) plainStage();
-      else {
+      const small = Math.min(1.35, upright ? w / 393 : h / 323), note = NOTE * small;
+      if (upright) {
+        // The same rule as sideways: the first row the game uses begins under the word and the strip of the last answer. The sky above it goes on behind the hearts.
+        plainStage();
+        const top = (window as unknown as { __rows?: boolean }).__rows ? 1000 : (WIDE[id]?.[0] ?? 165), H = h - deck, bar = BAR * small, q = (bar + note + 7) / H;
+        stage.t = Math.min(0, (top - 1000 * q) / (1 - q));
+        const u = (1000 - stage.t) / H;
+        Object.assign(stage, { free: Math.max(top, stage.t + (bar + note + 7) * u), note: stage.t + (bar + 3 + note / 2) * u, noteX: 360, noteK: small * u });
+      } else {
         // Sideways: the action between the thumbs, in nearly its real shape; the same world goes on to all four edges.
         const [top, bottom, l, r] = (window as unknown as { __rows?: boolean }).__rows ? [] : [...(mine ?? WIDE[id]?.slice(0, 2) ?? []), ...(WIDE[id]?.slice(2) ?? [])], pad = padSize(w, h);
         const left = l ?? (pads ? 2 * pad + 14 : 0), right = r ?? (pads ? (pads.querySelector("[data-dir=act]") ? 2 : 1) * (pad + 8) + 8 : 0);
-        const y0 = top ?? 95, y1 = bottom ?? 1000, ux = (w - left - right) / 720, uy = (h - STRIP) / (y1 - y0);
-        Object.assign(stage, { l: -left / ux, r: 720 + right / ux, t: y0 - STRIP / uy, b: y1, free: y0 });
+        const y0 = top ?? 95, y1 = bottom ?? 1000, ux = (w - left - right) / 720, strip = STRIP + note, uy = (h - strip) / (y1 - y0);
+        Object.assign(stage, { l: -left / ux, r: 720 + right / ux, t: y0 - strip / uy, b: y1, free: y0, note: y0 - (note / 2 + 1) / uy, noteX: (w * 0.73 - left) / ux, noteK: small / uy });
       }
       glow.style.display = deck ? "" : "none";
       shell!.style.setProperty("--pal-up", -deck / 2 / s + "px");

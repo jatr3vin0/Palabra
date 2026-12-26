@@ -17,13 +17,11 @@ type Card = { message: string; tone: Tone; left: number };
 type Coach = {
   firstLook?: Round;
   chain: number;
-  prize?: { name: string; age: number; at: number; rail?: boolean; x?: number };
+  prize?: { name: string; age: number };
   waves: Wave[];
   card?: Card;
   instruction?: string;
   pace: number;
-  standalone:boolean;
-  compact?:boolean;
 };
 const states = new WeakMap<GameCtx, Coach>();
 const colors = { gain: "#71ffbe", loss: "#ff9385", guard: "#ffce60", guide: "#8aeaff", blast: "#ffb742" };
@@ -148,102 +146,52 @@ function drawWave(g: G, w: Wave, reduced: boolean) {
   }
   g.restore();
 }
-// A short, non-interactive reward ribbon. Its position is independent of the contact point.
-function ribbon(g: G, s: Coach, reduced: boolean) {
-  const prize = s.prize;
-  if (!prize || s.chain < 2) return;
-  const t = prize.age,
-    gold = s.chain >= 3;
-  const ink = gold ? "#ffe379" : "#79ffea",
-    m = g.getTransform();
-  const pop = reduced ? 1 : 1 + 0.16 * Math.sin(Math.min(1, t * 3.8) * Math.PI);
+/**
+ * The strip under the word (stage.note): what was just answered, and the streak. Its place is kept free in every game, upright and sideways,
+ * so nothing that is said about an answer ever lies on the answers (owner, 26 Dec: "the right answer was covered up").
+ */
+function strip(g: G, s: Coach, reduced: boolean) {
+  const card = s.card, prize = s.prize && s.chain > 1 ? s.prize : undefined;
+  if (!card && !prize) return;
+  const m = g.getTransform(), k = stage.noteK, tone = colors[card?.tone ?? "gain"], gold = s.chain > 2, ink = gold ? "#ffe379" : "#79ffea", t = prize?.age ?? 9;
   g.save();
-  g.translate(prize.x ?? 360, prize.at);
-  // The ship crosses both standard ribbon positions after unlocking a bulkhead.
-  if (prize.rail) g.scale(0.56, 0.56);
-  if (!reduced && t < 0.85) {
-    g.save();
-    g.scale(m.d / m.a, 1);
-    g.globalAlpha = 0.95 * (1 - t / 0.85);
-    for (const side of [-1, 1]) {
-      g.save();
-      g.scale(side, 1);
-      for (let j = 0; j < 7; j++) {
-        const len = 24 + ((j * 79) % 124),
-          pos = 196 + t * (136 + ((j * 113) % 198));
-        g.fillStyle = j % 2 ? ink : "#fff";
-        g.fillRect(pos, j * 9 - 29, len, j % 2 ? 6 : 3);
-      }
-      g.restore();
-    }
+  g.translate(stage.noteX, stage.note);
+  g.scale((m.d / m.a) * k, k); // from here on: real pixels, true shapes
+  g.globalAlpha = Math.min(1, Math.max((card?.left ?? 0) * 4, prize ? (1.8 - t) * 4 : 0));
+  g.textAlign = "left"; g.textBaseline = "middle"; g.lineJoin = "round";
+  const font = "800 14px system-ui", stars = prize ? Math.min(5, s.chain) : 0;
+  g.font = font;
+  const words = card?.message ?? "", w1 = words ? g.measureText(words).width : 0, w2 = prize ? 30 + stars * 11 : 0, w = 22 + w1 + (w1 && w2 ? 9 : 0) + w2;
+  if (prize && !reduced && t < 0.8) { // light shoots out to both sides, inside the strip
+    g.save(); g.globalAlpha *= 1 - t / 0.8;
+    for (const side of [-1, 1]) for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? ink : "#fff"; g.fillRect(side * (w / 2 + 3 + t * (40 + ((i * 113) % 150))) - (side < 0 ? 16 + i * 3 : 0), i * 3 - 9, 16 + i * 3, 1.6); }
     g.restore();
   }
-  g.scale((m.d / m.a) * pop, pop);
-  g.globalAlpha = Math.min(1, (1.8 - t) * 4);
-  const fill = g.createLinearGradient(-245, 0, 245, 0);
-  fill.addColorStop(0, "#100b32dd");
-  fill.addColorStop(0.5, gold ? "#914008" : "#0c5265");
-  fill.addColorStop(1, "#100b32dd");
-  g.beginPath();
-  g.moveTo(-253, -37);
-  g.lineTo(253, -37);
-  g.lineTo(224, 37);
-  g.lineTo(-224, 37);
-  g.closePath();
-  g.fillStyle = fill;
-  g.fill();
-  g.lineWidth = 4;
-  g.strokeStyle = ink;
-  g.stroke();
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.font = "950 italic 35px system-ui";
-  g.fillStyle = "#fff";
-  g.fillText("★".repeat(Math.min(5, s.chain)), 44, 0, 325);
-  g.translate(-174, 0);
-  g.rotate(-0.12);
-  g.fillStyle = ink;
-  g.beginPath();
-  for (let i = 0; i < 16; i++) {
-    const r = i % 2 ? 40 : 52;
-    g.lineTo(Math.cos((i * Math.PI) / 8) * r, Math.sin((i * Math.PI) / 8) * r);
+  slab(g, -w / 2, -9.5, w, 19, prize && gold ? "#5a2a08f5" : "#07152bf5", 9.5);
+  g.strokeStyle = prize && gold ? ink : tone; g.lineWidth = 1.6; g.stroke();
+  let x = -w / 2 + 11;
+  if (words) { g.fillStyle = tone; g.font = font; g.fillText(words, x, 0.5); x += w1 + 9; }
+  if (prize) {
+    const pop = reduced ? 1 : 1 + 0.45 * Math.max(0, Math.sin(Math.min(1, t * 3.2) * Math.PI));
+    g.save(); g.translate(x + 11, 0); g.scale(pop, pop); g.rotate(-0.1);
+    g.fillStyle = ink; g.beginPath();
+    for (let i = 0; i < 16; i++) { const r = i % 2 ? 9 : 12; g.lineTo(Math.cos((i * Math.PI) / 8) * r * 1.12, Math.sin((i * Math.PI) / 8) * r); }
+    g.closePath(); g.fill();
+    g.fillStyle = "#102039"; g.font = "900 11.5px system-ui"; g.textAlign = "center"; g.fillText("×" + s.chain, 0, 0.5); g.restore();
+    g.fillStyle = ink; g.font = "900 12px system-ui"; g.textAlign = "center";
+    for (let i = 0; i < stars; i++) { const at = Math.max(0, Math.min(1, t * 7 - i)); if (reduced || at) g.fillText("★", x + 31 + i * 11, 0.5 - (reduced ? 0 : 4 * Math.sin(at * Math.PI))); }
   }
-  g.closePath();
-  g.fill();
-  g.fillStyle = "#102039";
-  g.font = "1000 32px system-ui";
-  g.fillText("×" + s.chain, 0, 0, 62);
   g.restore();
 }
 function paint(g: G, s: Coach, reduced: boolean) {
   for (const w of s.waves) drawWave(g, w, reduced);
-  ribbon(g, s, reduced);
-  const card = s.card;
-  if (!card) return;
-  g.save();
-  const m = g.getTransform(),
-    ratio = m.d / m.a;
-  g.translate(s.standalone?338:360, Math.max(s.compact?170:197, stage.wide ? stage.free + (s.compact ? 28 : 36) : 0)); // sideways never behind the word bar
-  g.scale(Math.min(1, ratio * 1.25), s.compact?.76:1);
-  g.globalAlpha = Math.min(1, card.left * 4);
-  const width = ratio < 0.75 ? 830 : s.standalone?435:654;
-  slab(g, -width / 2, -30, width, 60, "#07152bf5", 18);
-  g.strokeStyle = colors[card.tone];
-  g.lineWidth = 3;
-  g.stroke();
-  g.fillStyle = colors[card.tone];
-  g.font = "800 31px system-ui";
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.fillText(card.message, 0, 0, width - 26);
-  g.restore();
+  strip(g, s, reduced);
 }
 
 // Preserve the session's vocabulary selection, grading and life rules.
 // Game-specific powers live at each collision. The shared layer presents rewards and tracks consecutive matches.
-export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => S, compact=false): S {
-  const s: Coach = { chain: 0, waves: [], pace: 0.8,standalone:typeof document!=="undefined"&&!document.getElementById("toolbar") };
-  s.compact=compact;
+export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => S): S {
+  const s: Coach = { chain: 0, waves: [], pace: 0.8 };
   states.set(c, s);
   const { round, answer, hurt, setPrompt, finish } = c;
   const resetInput = onInterrupt(() => {
@@ -339,13 +287,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       s.chain++;
       // Let the spoken word lead. Accent the third consecutive match once.
       if (s.chain % 3 === 0 && !s.prize) c.sfx("win");
-      const railY = id === "bandejas" ? 957 : id === "parejas" ? 942 : id === "deletrea" ? 940 : id === "gemas" ? 861 : id === "pildoras" ? 861 : id === "columnas" ? 867 : id === "bloques" ? 861 : id === "burbujas" ? 827 : id === "buscaminas" ? 843 : id === "conecta" ? 960 : id === "empuja" ? 871 : id === "serpiente" ? 861 : id === "bombas" ? 838 : id === "excava" ? 838 : id === "laberinto" ? 861 : id === "comecocos" ? 868 : id === "selva" ? 838 : id === "nieve" ? 838 : id === "arcoiris" ? 838 : id === "pompas" ? 838 : id === "hamburguesa" ? 838 : id === "justa" ? 862 : id === "piramide" ? 831 : id === "escalada" ? 830 : id === "modulo" ? 246
-        : id === "aventura" ? 310
-        : id === "barriles" || id === "tuberias" || id === "ciempies" || id === "misiles" ? 835
-        : id === "comando" || id === "tunel" ? 859 : 0;
-      s.prize = railY
-        ? { name: rewards[id], age: 0, at: railY, rail: true, x: id === "buscaminas" ? 205 : id === "conecta" ? 502 : id === "bombas" || id === "excava" || id === "selva" || id === "nieve" || id === "arcoiris" || id === "pompas" || id === "hamburguesa" || id === "barriles" || id === "piramide" ? 264 : 360 }
-        : { name: rewards[id], age: 0, at: y < 465 ? 718 : 318 };
+      s.prize = { name: rewards[id], age: 0 };
     }
     const reveal = w ? w.es + (w.emoji && !isPic(w.emoji) ? "  " + w.emoji : "") : ""; // never the English word: what cannot be heard is not written
     show(
@@ -398,7 +340,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
   };
   let surgeTime = 0;
   const unmount = mountPower(c, id, (name) => {
-    s.prize = { name, age: 0, at: 320 };
+    s.prize = { name, age: 0 };
     effect(c, "gain", 360, 540);
     surgeTime = 0.88;
     if (!reduced) for (const x of [130, 590]) effect(c, "blast", x, 555);

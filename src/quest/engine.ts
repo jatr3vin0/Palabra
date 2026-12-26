@@ -18,6 +18,8 @@ import { FX, shuffle, type Look } from "./draw";
 import { drawItem, newFrame } from "./draw";
 import { playPerks } from "./bag";
 import { perks } from "./armor";
+import { preload, rightSound, sound, warmSounds, type SoundName, type SoundOpts } from "./sound";
+import { GENERAL, KITS, type Kit } from "./games/soundkits";
 import { markSeen, clash, pickWords, pool, record, S, stageOf } from "./store";
 import type { Word } from "./words";
 import { heardText } from "./heard";
@@ -97,7 +99,8 @@ export interface GameCtx {
   finish(win: boolean): void;
   item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string; box?: number; /** the card under it is light already: no board of its own */ bare?: boolean }): void;
   held(d: Dir): boolean;
-  sfx(k: "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump"): void;
+  /** One of the general sounds (each game's kit says which recording that is: games/soundkits.ts) or any recording by its name (data/sfx.json). */
+  sfx(k: GameSound, o?: SoundOpts): void;
 }
 
 export interface GameDef {
@@ -345,8 +348,16 @@ function tone(f: number, d: number, type: OscillatorType = "sine", v = 0.12, del
     /* audio unavailable */
   }
 }
-export function sfx(k: string): void {
+export type GameSound = "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump" | SoundName;
+let kit: Kit = GENERAL;
+/** The recordings of the game that begins now (undefined: the general ones, for map, menus and roads). */
+export function useKit(id?: string): void { kit = { ...GENERAL, ...(id ? KITS[id] : undefined) }; warmSounds(); preload([...Object.values(kit), "note", "sparkle", "wrong", "thud"] as string[]); }
+const BIG: Record<string, () => boolean> = {
+  crash: () => sound("thud") , celebrate: () => sound("sparkle", { vol: 0.8 }), guard: () => sound("guard"), forge: () => sound("anvil"), coin: () => sound("coin"), warp: () => sound("warp"), shatter: () => sound("shatter"),
+};
+export function sfx(k: string, o?: SoundOpts): void {
   if (S().muted) return;
+  if (k === "good" ? rightSound(1) : BIG[k] ? BIG[k]() : sound((kit as Record<string, string>)[k] ?? k, o)) return; // a recording; the old tones only until the file has arrived
   if (k === "crash") {
     tone(160, .55, "sawtooth", .18, 0, -126);
     tone(91, .72, "sine", .31, .015, -59);
@@ -425,6 +436,7 @@ export class Session implements GameCtx {
     this.goal = def.goal + (def.exam ? 0 : Math.min(def.goal, Math.floor((level - 1) / 2) * 2)); // higher levels: a few more rounds…
     if (!def.exam) this.speed = Math.min(1.8, this.speed * (1 + 0.06 * (level - 1))); // …and faster
     engine.session = this;
+    useKit(def.id); this.bursts();
     engine.swipe = !!def.swipe;
     engine.repeatKeys = !!def.repeat;
     this.scene = def.make(this);
@@ -449,8 +461,15 @@ export class Session implements GameCtx {
   item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string; box?: number; /** the card under it is light already: no board of its own */ bare?: boolean }): void {
     drawItem(g, w, mode, x, y, size, o);
   }
-  sfx(k: "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump"): void {
-    sfx(k);
+  sfx(k: GameSound, o?: SoundOpts): void {
+    this.noisy = this.t;
+    if (k === "good") rightSound(this.combo) || sfx(k); else sfx(k, o);
+  }
+  private noisy = -1;
+  /** Something burst on the field and the game was silent about it: the game's own "hit" is heard. */
+  private bursts(): void {
+    const burst = this.fx.burst;
+    this.fx.burst = (x, y, color, n) => { burst.call(this.fx, x, y, color, n); if (!this.over && this.t - this.noisy > 0.06) { this.noisy = this.t; sfx("hit"); } };
   }
   say(text: string): void {
     speakSpanish(text);
@@ -528,7 +547,8 @@ export class Session implements GameCtx {
       else pr.wrong++;
       this.practiced.set(w.id, pr);
     }
-    sfx(correct ? "celebrate" : "crash");
+    this.noisy = this.t;
+    if (!correct) sfx("crash");
     if (correct) {
       this.correct++;
       this.progress++;
@@ -538,7 +558,7 @@ export class Session implements GameCtx {
       // Early on the written word appears only now, after the child has matched the sound to the picture.
       const reveal = w && !this.def.exam && (meet || this.curStage <= 1) ? w.es : null;
       if (!this.def.exam) this.fx.popup(x, y - 20, this.combo >= 3 ? `¡x${this.combo}!` : reveal ?? "¡Bien!", "#ffffff");
-      sfx("good");
+      if (!rightSound(this.combo)) sfx("good");
       if (!this.scene.replay && this.curMode === "e2w" && w) this.say(w.es);
       this.assisted = false;
       if (this.progress >= this.goal && !this.manualEnd) this.finishIn(0.9, true);

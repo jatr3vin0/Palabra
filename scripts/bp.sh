@@ -9,7 +9,7 @@ if false >/dev/null 2>&1; then bun scripts/check-words.ts; else echo "(bun not f
 bunx vite build -c vite.quest.config.ts --base=./ --outDir "$OUT"
 mv "$OUT/quest.html" "$OUT/index.html"
 cp public/favicon.png "$OUT/"
-cp -r public/hero "$OUT/hero"
+cp -r public/hero "$OUT/hero"; cp -r public/sfx "$OUT/sfx"
 cp -r public/pictos "$OUT/pictos"
 python3 - <<'PY'
 import json, os, subprocess, concurrent.futures as cf, tempfile, re

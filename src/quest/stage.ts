@@ -3,11 +3,14 @@
  * Sideways (games/screen.ts) the action keeps 0..720 between the thumbs and the WORLD goes on past it to the edges of the glass:
  * scenery, traffic and anything that scrolls must be drawn and kept alive from stage.l to stage.r, never from 0 to 720.
  */
-/** `free` = the first row under the strip with the hearts and the word (sideways only; upright 0). */
-export const stage = { l: 0, r: 720, t: 0, b: 1000, free: 0, wide: false };
+/**
+ * `free` = the first row the game may use: under the hearts, the word and the little strip with the last answer (0 where the app draws its own screens).
+ * `note` = the middle of that little strip, `noteX` its middle from side to side, `noteK` its size: all that is ever said about an answer is said there, never on the field.
+ */
+export const stage = { l: 0, r: 720, t: 0, b: 1000, free: 0, wide: false, note: 172, noteX: 360, noteK: 1.4 };
 /** Sideways only: the rows (top, bottom) a game is really using now, when they change from round to round. screen.ts shows exactly those, as big as they fit. */
 export const rows: { now?: [number, number] } = {};
-export const plainStage = () => Object.assign(stage, { l: 0, r: 720, t: 0, b: 1000, free: 0, wide: false });
+export const plainStage = () => Object.assign(stage, { l: 0, r: 720, t: 0, b: 1000, free: 0, wide: false, note: 172, noteX: 360, noteK: 1.4 });
 type G = CanvasRenderingContext2D;
 /** Game units -> canvas pixels, for the whole canvas. */
 export function onStage(g: G): void {

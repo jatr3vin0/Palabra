@@ -136,7 +136,7 @@ export const meaning = (en: string): string => en.split(/[,;(/]/)[0].replace(/\s
 export type Plate = { x: number; y: number; w: number; h: number; pic: boolean; label: string };
 let plates: Plate[] = [], shown: Plate[] = [];
 export const platesNow = (): Plate[] => shown;
-function notePlate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, pic: boolean, label: string): void { const m = g.getTransform(); if (g.globalAlpha > 0.6) plates.push({ x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: w * Math.hypot(m.a, m.b), h: h * Math.hypot(m.c, m.d), pic, label }); }
+function notePlate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, pic: boolean, label: string): void { const m = g.getTransform(); if (g.globalAlpha > 0.6) { const p = { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: w * Math.hypot(m.a, m.b), h: h * Math.hypot(m.c, m.d), pic, label }; plates.push(p); (globalThis as { plate_?: (g: CanvasRenderingContext2D, p: Plate) => void }).plate_?.(g, p); } }
 /** An answer is written past the "only what can be heard" filter of the board (heard.ts, engine.ts): the English meaning has no clip, and an answer without letters can not be played. */
 const writer = (g: CanvasRenderingContext2D): ((t: string, x: number, y: number) => void) => (g as CanvasRenderingContext2D & { always?: (t: string, x: number, y: number) => void }).always ?? ((t, x, y) => g.fillText(t, x, y));
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */

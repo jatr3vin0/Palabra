@@ -1,0 +1,154 @@
+# THE SOUNDS (docs/SOUNDS.md). name | longest second | loudness against the usual (dB) | recordings, one per take, "xN" = the first N that fit
+# K: Kenney (CC0) · V: VCSL, Versilian Community Sample Library (CC0) · S: sfx-kit (CC0) · O: Oculus Audio Pack 1 (CC BY 4.0, credit in the settings)
+# A name with =60 after a recording is a note: 60 = middle C; the game plays it higher or lower.
+# --- the answer, the player, the prizes
+note | 1.1 | 0 | V:Marimba_hit_Outrigger_C4_med_01=60 V:Marimba_hit_Outrigger_F3_med_01=53 V:Marimba_hit_Outrigger_B4_med_01=71 V:Marimba_hit_Outrigger_F5_med_01=77
+harp | 1.4 | -2 | V:KSHarp_C3_mf3=48 V:KSHarp_F4_mf1=65 V:KSHarp_C5_mf1=72 V:KSHarp_G5_mf1=79
+glock | 1.2 | -5 | V:glock_medium_G4_01=79 V:glock_medium_C5_01=84 V:glock_medium_G5_01=91
+bell | 1.6 | -2 | V:chimes_C3_f_rr1=60 V:chimes_E4_ff_rr2=76 V:chimes_A#3_ff_rr1=70
+hand | 1.3 | -2 | V:sus_C4_r01_main=60 V:sus_E4_r01_main=64 V:sus_C5_r01_main=72
+kalimba | 1.0 | -2 | V:Mbira6_Normal_MainSpirit_B3_k12_vl3_rr2=59 V:Mbira6_Normal_MainSpirit_F#4_k14_vl3_rr2=66
+wrong | 0.8 | -2 | O:UIAlert_CasualMusicalError
+sparkle | 1.1 | -4 | S:shimmer-short-sparkle S:shimmer-short-bright O:UIMisc_BelltreeUp
+magic | 1.4 | -2 | O:MAGSpel_MagicSpell x2
+power | 1.2 | -1 | O:UIMisc_Powerup x2
+win | 4.2 | 0 | O:MUSCStngr_VictoryOrchestral x3
+lose | 2.8 | -3 | O:MUSCStngr_LossMallet O:MUSCStngr_LossPiano
+levelup | 2.2 | -1 | O:MUSCStngr_LevelUpMallet O:MUSCStngr_LevelUpOrchestral
+cheer | 2.2 | -4 | S:celebration-applause-big
+clap | 0.35 | -3 | V:Clap_rr1 V:Clap_rr2 V:Clap_rr3
+confetti | 1.0 | -4 | S:celebration-popper S:celebration-confetti
+coin | 0.8 | -3 | S:money-coin-drop O:OBJCoin_CoinDrop K:handleCoins K:handleCoins2
+coins | 1.4 | -3 | S:money-coins-pour S:money-coin-stack
+triangle | 1.1 | -6 | V:triangle1_hit_mp V:triangle2_hit_mp
+tap | 0.2 | -6 | O:UIClick_WoodConfirm S:click-tap-medium S:click-tap-soft
+open | 0.7 | -4 | K:maximize_005 K:open_001
+close | 0.6 | -5 | K:minimize_005 K:close_001
+guard | 0.9 | -1 | O:WEAPSwrd_SwordClash K:impactMetal_heavy_000 K:impactMetal_heavy_002
+ouch | 0.5 | 0 | K:impactPunch_medium_000 K:impactPunch_medium_002 K:impactPunch_medium_004
+# --- feet and body
+stepgrass | 0.3 | -9 | K:footstep_grass_000 K:footstep_grass_001 K:footstep_grass_002 K:footstep_grass_003
+stepwood | 0.3 | -9 | K:footstep_wood_000 K:footstep_wood_001 K:footstep_wood_002 K:footstep_wood_003
+stepstone | 0.3 | -9 | K:footstep_concrete_000 K:footstep_concrete_001 K:footstep_concrete_002 K:footstep_concrete_003
+stepsnow | 0.35 | -9 | K:footstep_snow_000 K:footstep_snow_001 K:footstep_snow_002 K:footstep_snow_003
+stepdirt | 0.3 | -9 | O:FEETHmn_ShoeDirtRun x4
+stepmetal | 0.3 | -10 | O:FEETHmn_ShoeMetalRun x4
+stepwater | 0.45 | -9 | O:BOATRow_RowboatOarRowing x3
+land | 0.4 | -5 | O:FEETHmn_ShoeGrassLand x2 O:FEETHmn_ShoeDirtLand x2
+landwood | 0.4 | -5 | O:FEETHmn_ShoeWoodLand x2
+landstone | 0.4 | -5 | O:FEETHmn_ShoeConcreteLand x2
+jump | 0.35 | -5 | O:WHSH_WhooshSmall x3
+whoosh | 0.6 | -4 | O:WHSH_WhooshMedium x3
+swish | 0.35 | -5 | S:swish-soft S:swish-medium O:SWSH_Swoosh_OS_01 O:SWSH_Swoosh_OS_02
+swoop | 1.0 | -4 | S:whoosh-slow-medium S:whoosh-medium-medium
+cloth | 0.4 | -7 | K:cloth1 K:cloth2 K:cloth3 K:cloth4
+flap | 0.35 | -5 | K:clothBelt K:clothBelt2 S:foley-fabric-touch
+sword | 0.5 | -3 | O:WEAPSwrd_Sword x2 K:knifeSlice K:knifeSlice2
+draw | 0.6 | -4 | K:drawKnife1 K:drawKnife2 O:WEAPSwrd_SwordScrape x1
+climb | 0.25 | -8 | K:impactWood_light_000 K:impactWood_light_001 K:impactWood_light_003
+bushes | 0.6 | -6 | O:VEGELeaf_MovementThroughBushes x3
+# --- things and what they are made of
+wood | 0.4 | -3 | K:impactWood_medium_000 K:impactWood_medium_001 K:impactWood_medium_002 K:impactWood_medium_003
+woodbig | 0.7 | -1 | K:impactWood_heavy_000 K:impactWood_heavy_001 K:impactWood_heavy_003 O:WOODImpt_LargeWoodDrop
+plank | 0.4 | -3 | K:impactPlank_medium_000 K:impactPlank_medium_001 K:impactPlank_medium_003
+stone | 0.4 | -3 | K:impactMining_000 K:impactMining_001 K:impactMining_002 K:impactMining_004
+brick | 0.45 | -2 | K:impactGeneric_light_000 K:impactGeneric_light_001 K:impactGeneric_light_002 K:impactGeneric_light_004
+drag | 0.7 | -5 | O:WOODFric_LargeWoodMetalDrag K:scratch_001 K:scratch_003
+metal | 0.5 | -4 | K:impactMetal_medium_000 K:impactMetal_medium_001 K:impactMetal_medium_003
+metalsmall | 0.35 | -5 | K:impactMetal_light_000 K:impactMetal_light_001 K:impactMetal_light_002
+tin | 0.45 | -4 | K:impactTin_medium_000 K:impactTin_medium_001 K:impactTin_medium_003
+pot | 0.6 | -4 | K:metalPot1 K:metalPot2 K:metalPot3
+plate | 0.4 | -4 | K:impactPlate_medium_000 K:impactPlate_medium_001 K:impactPlate_light_002
+glass | 0.5 | -5 | K:impactGlass_medium_000 K:impactGlass_medium_001 K:impactGlass_light_002
+shatter | 0.9 | -2 | O:GLASBrk_WindowPaneSmallBreak K:impactGlass_heavy_000 K:impactGlass_heavy_002
+soft | 0.35 | -3 | K:impactSoft_medium_000 K:impactSoft_medium_001 K:impactSoft_medium_002
+thud | 0.45 | 0 | K:impactSoft_heavy_000 K:impactSoft_heavy_001 K:impactSoft_heavy_003
+punch | 0.45 | 0 | K:impactPunch_heavy_000 K:impactPunch_heavy_001 K:impactPunch_heavy_003
+anvil | 0.9 | -3 | V:Anvil_Hit1_v2_rr1_Mid V:Anvil_Hit2_v2_rr1_Mid O:METLImpt_HammerAnvil
+cowbell | 0.5 | -5 | V:Cowbell1_Hit_v3_rr1_Mid V:Cowbell2_Normal_v2_rr1_Mid
+block | 0.25 | -5 | V:wood_click_mp V:wood_click_f_rr1 V:wood_click3_vl1
+clave | 0.3 | -6 | V:claves_mf V:claves_mf_2
+gong | 2.6 | -1 | V:gong_mf V:gong_2_mp
+cymbal | 1.6 | -5 | V:susCymb1_hit_mp1 V:susCymb1_hit_f1
+tambourine | 0.4 | -6 | V:Tamb1_Hit_v2_rr1_Mid V:Tamb1_Shake_rr1_Mid
+shaker | 0.2 | -9 | V:Mid_ShakerDouble_Down_rr1 V:Mid_ShakerDouble_Up_rr1
+guiro | 0.4 | -7 | V:guiro_short V:guiro_short3
+ratchet | 0.7 | -7 | V:Ratchet1_Crank_rr1_Mid V:Ratchet2_Crank_v1_rr1_Mid S:mechanical-ratchet-light
+whip | 0.3 | -4 | V:slapstick_quiet_rr1 V:slapstick_quiet_rr2
+vibraslap | 0.9 | -7 | V:vibraslap_rr1
+sleigh | 0.5 | -7 | V:Sleighbells_Hit_rr1_Mid V:Sleighbells_Hit_rr2_Mid
+# --- drums (Tambor)
+drum1 | 0.9 | 1 | V:TomL_HitS_v3_rr1_Mid V:TomL_HitS_v3_rr2_Mid
+drum2 | 0.9 | 1 | V:TomH_HitS_v3_rr1_Mid V:TomH_HitS_v3_rr2_Mid
+drum3 | 0.8 | 1 | V:Tumba_HitN_v3_rr1_Sum V:Tumba_HitN_v3_rr2_Sum
+drum4 | 0.8 | 1 | V:Quinto_HitN_v3_rr1_Sum V:Quinto_HitN_v3_rr2_Sum
+bigdrum | 1.2 | 1 | V:BDrumNew_hit_v5_rr1_Sum V:BDrumNew_hit_v5_rr2_Sum
+timpani | 1.6 | 0 | V:Timpani2_Hit_v3_rr1_Sum V:Timpani4_Hit_v3_rr1_Sum
+rim | 0.3 | -5 | V:TomH_rimS_v2_rr1_Mid V:TomL_rimS_v2_rr1_Mid
+roll | 1.5 | -4 | V:TomL_RollS_v1_rr1_Mid O:MUSCStngr_MarchingSnare
+# --- balls, bubbles, water, air, fire
+boing | 0.6 | -4 | O:TOONBoing_BounceCartoony x4
+pop | 0.25 | -4 | S:pop-small-bubble S:pop-medium-bubble S:pop-small-in
+popbig | 0.4 | -2 | S:pop-large-bubble S:pop-large-out
+blow | 0.5 | -5 | S:transform-inflate S:transform-grow
+splash | 0.9 | -2 | S:props-splash
+drip | 0.4 | -6 | S:props-drip
+bubbles | 1.0 | -7 | O:WATRBubl_WaterBubbles
+wave | 1.8 | -5 | O:WATRWave_OceanWaves V:OceanDrum_Sus_1_Mid
+wind | 1.6 | -7 | O:WINDVege_WindTreesBirdsFlies
+thunder | 2.2 | -1 | S:cinematic-thunder-big
+fire | 1.2 | -5 | K:thrusterFire_000 K:thrusterFire_002
+boom | 1.1 | 0 | K:explosionCrunch_000 K:explosionCrunch_002 K:explosionCrunch_003
+boombig | 1.8 | 1 | K:lowFrequency_explosion_000 K:lowFrequency_explosion_001
+zap | 0.35 | -7 | K:laserSmall_000 K:laserSmall_001 K:laserSmall_002
+zapbig | 0.7 | -5 | K:laserLarge_000 K:laserLarge_002
+field | 0.9 | -6 | K:forceField_000 K:forceField_002
+jet | 0.6 | -7 | K:thrusterFire_001 K:thrusterFire_003
+warp | 1.2 | -4 | S:riser-1s-soft S:reverse-whoosh-medium-soft
+fall | 0.9 | -5 | S:faller-1s-soft
+# --- doors, machines, paper, games of the table
+door | 0.7 | -3 | K:doorOpen_1 K:doorOpen_2 K:doorClose_1 K:doorClose_2
+gate | 0.9 | -3 | O:DOORMetl_HatchOpen O:DOORMetl_HatchClose
+creak | 0.7 | -7 | K:creak1 K:creak2 K:creak3
+chain | 1.0 | -6 | O:CHAINMvmt_ChainsCreepy x2
+lock | 0.6 | -4 | O:MECHLock_DoorUnlockKey x2 K:metalLatch
+key | 0.5 | -4 | O:OBJKey_KeyDrop x2
+lever | 0.5 | -4 | O:MECHLvr_LeverPull x3
+switch | 0.25 | -5 | O:MECHSwtch_SwitchSmallOn x2 K:switch_002 K:switch_005
+gear | 0.6 | -6 | S:mechanical-slider-heavy S:mechanical-slider-light
+servo | 0.6 | -7 | O:MOTRSrvo_Servo x2
+hydraulic | 0.9 | -5 | O:MACHInd_Hydraulic
+tick | 0.12 | -10 | K:tick_001 K:tick_002 K:tick_004
+clock | 0.5 | -8 | S:time-clock
+card | 0.3 | -5 | K:cardPlace1 K:cardPlace2 K:cardPlace3 K:cardPlace4
+slide | 0.35 | -7 | K:cardSlide1 K:cardSlide3 K:cardSlide5 K:cardSlide7
+shuffle | 1.0 | -5 | K:cardShuffle K:cardFan1
+chip | 0.3 | -4 | K:chipLay1 K:chipLay2 K:chipLay3
+dice | 0.7 | -4 | K:dieThrow1 K:dieThrow2 K:diceThrow1
+page | 0.6 | -5 | K:bookFlip1 K:bookFlip2 K:bookFlip3
+paper | 0.8 | -6 | O:PAPRRip_PaperTear O:PAPRHndl_PaperCrumple
+write | 0.35 | -8 | K:scratch_002 K:scratch_004 K:scratch_005
+stamp | 0.3 | -3 | K:bookPlace1 K:bookPlace2 K:bookPlace3
+bag | 0.6 | -5 | O:OBJBag_KnapsackLeatherOpen O:OBJBag_KnapsackLeatherClose
+bow | 0.4 | -5 | S:zip-out-soft S:zip-out-medium
+chop | 0.5 | -3 | K:chop O:WEAPAxe_WoodCutAxe
+sizzle | 0.9 | -8 | O:WATRPlmb_FaucetWaterRun
+engine | 1.0 | -8 | O:VEHCar_CarEngineHigh
+brake | 0.6 | -7 | O:METLFric_ScratchCreepy x1
+train | 1.6 | -5 | O:TRNElec_TrainPassby
+whistle | 0.7 | -7 | K:phaserUp4
+# --- creatures
+ogre | 0.8 | -2 | O:CREAHmn_OgreHurt x3
+ogrelaugh | 1.5 | -4 | O:CREAHmn_OgreLaugh x2
+giant | 0.9 | -1 | O:CREAHmn_GiantHurt x3
+giantlaugh | 1.7 | -3 | O:CREAHmn_GiantLaugh x2
+giantfall | 1.8 | -2 | O:CREAHmn_GiantDeath x2
+troll | 0.7 | -3 | O:CREAHmn_TrollHurt x3
+growl | 1.2 | -3 | O:CREAMnstr_CreatureCreepy x3
+horse | 1.6 | -4 | O:ANMLHors_HorseNeigh_OS
+sheep | 1.0 | -5 | O:ANMLFarm_Sheep x2
+dog | 0.7 | -5 | O:ANMLDog_DogBark x2
+hen | 0.9 | -6 | O:BIRDFowl_Chicken
+duck | 0.7 | -6 | O:BIRDFowl_Duck
+bird | 1.2 | -8 | O:AMBForst_ForestBirds x3
+squish | 0.5 | -5 | K:slime_000 K:slime_001
