@@ -17015,9 +17015,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const say=(line       ,how    ='word',done          )=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
  const pairs=!!view&&!!host.pair
  s.paired=pairs
- // Like the first two field courses, allow two earned hearts on top of
- // the starting kit. The introductory roads keep their unlimited refills.
- if(pairs&&course.id>=2)s.answerHearts=s.lives+2
+ // Keep the two introductory roads forgiving without letting coin
+ // pickups pay for guessing every sign. Falls are still recoverable.
+ if(pairs)s.answerHearts=s.lives+(course.id<2?5:2)
  if(pairs||fieldMode(course.id))s.engaged=true
  let cards                                         
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
