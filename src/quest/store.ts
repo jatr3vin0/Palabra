@@ -257,6 +257,15 @@ export function ladder(): { cefr: string; unit: Unit; done: number; total: numbe
     return { cefr: u.cefr, unit: u, done: ws.filter((w) => rec(w.id).box >= 2).length, total: ws.length };
   });
 }
+/**
+ * The level on the badge, by the words he has really learned (not only met). Held against the table of Milton & Alexiou (2009: words known at each level; English A1 under 1,500, A2 1,500-2,500, B1 2,750-3,250,
+ * B2 from 3,250; there is none for Spanish). C1 and C2 are more than words, so the game never claims them.
+ */
+export const LEVEL_FROM: [string, number][] = [["A0", 0], ["A1", 300], ["A2", 1500], ["B1", 2500], ["B2", 3250]];
+export function cefrNow(): { cefr: string; learned: number; share: (cefr: string) => number | null } {
+  const learned = learnedCount(), end = (i: number) => LEVEL_FROM[i + 1]?.[1] ?? ALL_WORDS.length;
+  return { cefr: LEVEL_FROM.filter(([, n]) => learned >= n).at(-1)![0], learned, share: (c) => { const i = LEVEL_FROM.findIndex(([b]) => b === c); return i < 0 ? null : Math.round(100 * Math.max(0, Math.min(1, (learned - LEVEL_FROM[i][1]) / (end(i) - LEVEL_FROM[i][1])))); } };
+}
 /** The newest unit that has been unlocked (the one the child is working in). */
 export function currentUnit(): Unit {
   const last = pool()[pool().length - 1];

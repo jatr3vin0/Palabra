@@ -33,7 +33,7 @@ import { Line, say, Told } from "./Told";
 import { emoReady } from "./emo";
 import { isNew } from "./srs";
 import { pieces } from "./gloss";
-import { canTravelOn, commit, metCount, currentUnit, ladder, markSeen, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, unlockedCount, weakWords, type Gear } from "./store";
+import { canTravelOn, commit, cefrNow, metCount, currentUnit, ladder, markSeen, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, unlockedCount, weakWords, type Gear } from "./store";
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
@@ -567,7 +567,7 @@ export function QuestApp(): ReactNode {
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <Pill>🪙 {s.coins}</Pill>
                   <button aria-label="Mi camino" className="pointer-events-auto min-h-[88px] rounded-3xl bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow active:translate-y-[2px]" onClick={() => { setPath(true); hub.current?.setFrozen(true); say(T.path); }}>
-                    🎓 {currentUnit().cefr} · 📚 {metCount()}
+                    🎓 {cefrNow().cefr} · 📚 {metCount()}
                   </button>
                   <div className="flex-1" />
                   {shows("missions") && <button aria-label="Misiones" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setMissionsOpen(true); hub.current?.setFrozen(true); say(T.missions); }}>🎯</button>}
@@ -971,20 +971,18 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
   const cur = currentUnit();
   const weak = weakWords(8);
   const unlocked = unlockedCount();
+  const now = cefrNow();
   const firstIdx = (id: string) => ALL_WORDS.findIndex((w) => w.u === id);
   return (
     <Card list onClose={onClose} title={<><div className="text-[36px] font-extrabold text-slate-800">🎓 Mi camino</div><Gloss en="My path — from first words to fluent" /></>}>
       <div>
         <div className="mt-3 grid grid-cols-7 gap-1.5">
           {BANDS.map((b) => {
-            const us = rows.filter((r) => r.cefr === b);
-            const tot = us.reduce((a, r) => a + r.total, 0);
-            const done = us.reduce((a, r) => a + r.done, 0);
-            const pct = tot ? Math.round((done / tot) * 100) : 0;
+            const pct = now.share(b);
             return (
-              <div key={b} className={`rounded-2xl px-1 py-2 text-center ${b === cur.cefr ? "bg-amber-200 ring-4 ring-amber-400" : tot ? "bg-emerald-50" : "bg-slate-100 opacity-70"}`}>
+              <div key={b} className={`rounded-2xl px-1 py-2 text-center ${b === now.cefr ? "bg-amber-200 ring-4 ring-amber-400" : pct !== null ? "bg-emerald-50" : "bg-slate-100 opacity-70"}`}>
                 <div className="text-[26px] font-extrabold text-slate-800">{b}</div>
-                <div className="text-[16px] font-bold text-slate-500">{tot ? `${pct}%` : "pronto"}</div>
+                <div className="text-[16px] font-bold text-slate-500">{pct !== null ? `${pct}%` : "pronto"}</div>
               </div>
             );
           })}
@@ -1070,7 +1068,7 @@ function Joystick({ onChange, size = 156, className = "" }: { onChange: (x: numb
   };
   const end = () => { id.current = null; setK({ x: 0, y: 0 }); onChange(0, 0); };
   return (
-    <div ref={base} aria-label="Palanca" role="slider" style={{ width: size, height: size, touchAction: "none" }}
+    <div ref={base} data-lid aria-label="Palanca" role="slider" style={{ width: size, height: size, touchAction: "none" }}
       className={`pointer-events-auto absolute select-none rounded-full bg-white/25 ring-4 ring-white/60 ${className}`}
       onPointerDown={(e) => { e.preventDefault(); id.current = e.pointerId; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); move(e); }}
       onPointerMove={(e) => { if (id.current === e.pointerId) move(e); }} onPointerUp={end} onPointerCancel={end}>

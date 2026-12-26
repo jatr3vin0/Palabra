@@ -12022,7 +12022,7 @@
 "elder/0d188eed2749a9faae9818d443338518c827827c.mp3": {
 "text": "Pon una bomba y apártate. ¡Bum! Ya hay una puerta.",
 "status": "f5",
-"score": 0.97,
+"score": 1.0,
 "tries": 1
 },
 "narrator/485b3c8f2f8995d00aa169c668018351c8635c75.mp3": {
@@ -17905,8 +17905,8 @@
 "narrator/23907324751e34e3797d13801559c2d29055523e.mp3": {
 "text": "bache",
 "status": "f5",
-"score": 1.0,
-"tries": 2
+"score": 0.89,
+"tries": 3
 },
 "narrator/24699dd61391b24768496f3872b95c7f3dccbef3.mp3": {
 "text": "trazo",
@@ -73917,6 +73917,438 @@
 },
 "narrator/9f4fd903b474da3b4c13da91fae9e898103a128d.mp3": {
 "text": "A mi abuela le gusta apapachar a sus nietos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/178202c535935c97d8c59f8fd2cd7eea9a82514a.mp3": {
+"text": "usa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/987f2040bb786a338397ad71b7ca1a03026c6741.mp3": {
+"text": "cae",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/0bd7e6d25964ddb865aeda59ffe88911a2199db5.mp3": {
+"text": "pide",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6ad314068266f5d613d7f448db804c3ce5944d65.mp3": {
+"text": "huye",
+"status": "f5",
+"score": 1.0,
+"tries": 6
+},
+"narrator/6cba110deefbf9309b39b2247ea54d1c90dcac35.mp3": {
+"text": "rema",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ddc6af35b89d7234a4df409969cdd916acf1693d.mp3": {
+"text": "dale",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f8515fb2f6061929c8695e6332787cd171e9dc3a.mp3": {
+"text": "reta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2825b96c0accd044ed8140fcfbcaeaa01e5eb9a9.mp3": {
+"text": "canta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2a256ad398882c76bab557baf20b3eca9a51d2a2.mp3": {
+"text": "imita",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2cc3ac9b3217e945f944924fa561e94cd4eedf78.mp3": {
+"text": "rodea",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/496378de3ff34f1afceedd274fcfe2910c07aa44.mp3": {
+"text": "ponla",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5c7df1d9c630997af537e2a12d3671dd1b732efb.mp3": {
+"text": "evita",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6a1d0a101c6a49bf4c164789fad3e3ebade16d06.mp3": {
+"text": "sella",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7cef3f3476f3242df18861f124a303c20088f80b.mp3": {
+"text": "frena",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7ff630e4488388d9085a5d1a10ac0b197c875aa6.mp3": {
+"text": "habla",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/87d17255116c03af3860ddefcc308fbb40d68cd3.mp3": {
+"text": "salva",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c1dbd5ad4d505b9f9b9da0768f6eab18c234bdad.mp3": {
+"text": "monta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cb10b0e3e7a10fa7b10bf7d070dddb22c2724615.mp3": {
+"text": "reúne",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ceab62cf73bf8b28f49b765577e84d5759b5b622.mp3": {
+"text": "avisa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/db1e7b19fa037a6aa3e11817104be7bb4426a77f.mp3": {
+"text": "hazte",
+"status": "f5",
+"score": 1.0,
+"tries": 8
+},
+"narrator/e203c697a80e89f582d45ac1a7b4749260b7b6fe.mp3": {
+"text": "llena",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f002747bd0a6aac34f89e130d16a21b3490dc86e.mp3": {
+"text": "ponte",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0113567724670f4605ee427ac4424b4f5468207f.mp3": {
+"text": "repite",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0f1f43c8c546f5c94e3a971e8fc8ee09969559df.mp3": {
+"text": "voltea",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2638257d4da1318ef4ea870769850facd3c79b97.mp3": {
+"text": "bombea",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/31ac9d3e569603335aa6b1bb3cf24a1d1319f4e9.mp3": {
+"text": "sujeta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3802650889f20dee63bf87ca79e5c5d5c1f630e2.mp3": {
+"text": "mejora",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4732b77cdd67e54b2dac7345a0bd16ff84b9da25.mp3": {
+"text": "enfría",
+"status": "f5",
+"score": 0.92,
+"tries": 1
+},
+"narrator/4cb2ce101a833615b6b9235265afe5650d0cc07d.mp3": {
+"text": "súbete",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5e62f6a0cd02db44472e959fe9e87d47f8ab34af.mp3": {
+"text": "abriga",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/734842212277eb4deca3341411eb12f3db693524.mp3": {
+"text": "inicia",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/763799610bd3c7c778300b0ae96311c8ab6947ca.mp3": {
+"text": "libera",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7922309c9d978a04a4c8fcb3c0d21db2f7619633.mp3": {
+"text": "navega",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8ee0eedacce517c8565340ab308f24fa39d7c0e2.mp3": {
+"text": "patina",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a05e0e109c7035c38891740690e58c6d38b7ea5c.mp3": {
+"text": "planea",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/aa3e60cadb7c663c747996761b6dd70206c38936.mp3": {
+"text": "alinea",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b1ba2b71cb457b5037a9c40ae925387621247c74.mp3": {
+"text": "coloca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c738ed9744cd28e7b78fb2b586d84fbef4bbbba9.mp3": {
+"text": "agarra",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/eebbf3565c7b449c2f18ab5fd48f43f29a425edb.mp3": {
+"text": "cuelga",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/04b48779c027fe1a183b582ebde71d1003ea7a43.mp3": {
+"text": "levanta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/27bbcf29869126988839302d3ec990c4a058636f.mp3": {
+"text": "aléjate",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3050a7b5f5ccdefa70dadfb33b0fb194c271b748.mp3": {
+"text": "resiste",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/36b65a707962fd3ec002b0bff0a0e3c8a61f60c6.mp3": {
+"text": "alcanza",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3a0bcca30ffe8189e705dab274d1db16bb2726e6.mp3": {
+"text": "dónalas",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/45a0978ba345f07bd2b52e44525b7401d14b9e0b.mp3": {
+"text": "explota",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7b0fb6b4796aa72b69ac361dae00c181e95c37a6.mp3": {
+"text": "quédate",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7c49af3c17c6e0920f3063acb692de394eb97ac0.mp3": {
+"text": "distrae",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7e783693eeddeeaf32a17963a2b2a1c521460714.mp3": {
+"text": "desliza",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/845da6489143fcb0a2dd344c424fe535c28165e9.mp3": {
+"text": "corrige",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/87dc5aa5aa4e84cc5afd24735d97766515ec0aa8.mp3": {
+"text": "congela",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8ac182f928443d980feb065e8ad7e51904bb34d9.mp3": {
+"text": "aplasta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/904d6cf86bb20c7221c8911163710c2427b88f3f.mp3": {
+"text": "exprime",
+"status": "f5",
+"score": 0.86,
+"tries": 1
+},
+"narrator/91d75dc7f713775e3a542c8092cd8fb37a398c30.mp3": {
+"text": "arranca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/db18bce2212b185a0625e8bb306436c33fdde885.mp3": {
+"text": "enjuaga",
+"status": "f5",
+"score": 0.86,
+"tries": 1
+},
+"narrator/f944ca59636c8c50b83614da9f6c2d2c6f2b6be3.mp3": {
+"text": "recobra",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fbfe06ab8204e201ad19c5813150c42b31843d7d.mp3": {
+"text": "derriba",
+"status": "f5",
+"score": 0.88,
+"tries": 1
+},
+"narrator/35a0ae6ffa185fd1293f0a7751e022d4ceda2eb2.mp3": {
+"text": "descansa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3cc808c001d328d3e0e5c55d1a9134209b08a723.mp3": {
+"text": "aterriza",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/45d08990a2c728516b1e1ded2188b4a8db67364d.mp3": {
+"text": "acompaña",
+"status": "f5",
+"score": 0.88,
+"tries": 1
+},
+"narrator/5e9b13086ebfe078dd20803540dd3dba6646c422.mp3": {
+"text": "recupera",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6c0e35174e8900044d8052241aab0a08ec9d52d2.mp3": {
+"text": "encadena",
+"status": "f5",
+"score": 0.94,
+"tries": 1
+},
+"narrator/6f8eb81ff569083fe78f357dc705da8c943ad19f.mp3": {
+"text": "destruye",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7de846f927962154296575442324a2ec9532d9f0.mp3": {
+"text": "devuelve",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/95ff61b3f3a2ec1791539433530b0fdd07346ae9.mp3": {
+"text": "mantente",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d918f813895a4566960330b93e4873c2c67144de.mp3": {
+"text": "completa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/da594ff47a369e3bb3a7f9742d59f6793e8130c3.mp3": {
+"text": "ejercita",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ff854738793aed73b8329f5387f12b2ddbd1070c.mp3": {
+"text": "acércate",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5516d5301383665449391d9efdd1471b7d751ad4.mp3": {
+"text": "equilibra",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b1d816a351b9e0fa536d05d3ea618e171ce172c6.mp3": {
+"text": "atraviesa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cfeadd1189e91cf5d768a9ac338aa04cc9e050e4.mp3": {
+"text": "prepárate",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9f5009e0b31322f82d286166ddff2c79ee2d7fa5.mp3": {
+"text": "balancéate",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0d60e8c55ea9d7868ec2cc6f99c80c8154f0a07c.mp3": {
+"text": "arrodíllate",
 "status": "f5",
 "score": 1.0,
 "tries": 1

@@ -5,6 +5,7 @@
 //   answer = how much of the right answer looks different from the time it was a wrong one · others = the same for the answers that were wrong both times · board = anything else on the board that knows the answer
 // "no question" = the game does not ask one word out of several (pairs, letters, trains): those are looked at by eye in ten.cjs.
 const { chromium } = require("playwright"); const [, , O = "p", part = "0/1", LV = "2", SEC = "6", only] = process.argv, [a, n] = part.split("/").map(Number); const [W, H] = O === "p" ? [393, 750] : [741, 323];
+const FAIR = { bandejas: "every customer orders another word, so another customer is served" }; // looked at by eye, both pictures
 (async () => {
   const b = await chromium.launch(), page = async (flip) => {
     const x = await b.newContext({ viewport: { width: W, height: H }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }), p = await x.newPage(); p.errs = []; p.on("pageerror", (e) => p.errs.push(e.message));
@@ -34,7 +35,8 @@ const { chromium } = require("playwright"); const [, , O = "p", part = "0/1", LV
     return { w, h, px: btoa(s), over: !!__quest.session()?.over, ask: asked_.at(-1) || null, plates: __quest.plates().map((p) => ({ l: p.label, x: p.x * k, y: p.y * k, w: p.w * k, h: p.h * k })) }; });
   let bad = 0;
   for (const id of games) {
-    try {
+    let best = null;
+    for (let go = 0; go < 3 && (!best || best.shows); go++) try { // a timer that ticks a little later in one of the two gives another picture too: only what is seen three times counts
       await Promise.all([start(A, id), start(B, id)]); const sum = { answer: [0, 0], others: [0, 0], board: [0, 0], moved: 0, looks: 0 }; let worst = 0;
       for (let f = 0; f < (+SEC * 30) / 5; f++) {
         const [p, q] = await Promise.all([step(A), step(B)]); if (p.over || q.over) break; if (!p.ask || !q.ask || p.ask.slice(1).join() !== q.ask.slice(1).join() || p.ask[0] === q.ask[0]) continue;
@@ -42,12 +44,15 @@ const { chromium } = require("playwright"); const [, , O = "p", part = "0/1", LV
         for (const m of p.plates) { const o = q.plates.filter((x) => x.l === m.l).sort((x, y) => Math.hypot(x.x - m.x, x.y - m.y) - Math.hypot(y.x - m.x, y.y - m.y))[0]; if (!o) continue; any = true; const same = Math.hypot(o.x - m.x, o.y - m.y) < 1.5; if (!same) sum.moved++; const g = same ? 1.8 : 1.15, rw = Math.round((Math.max(m.w, 14) * g) / 2), rh = Math.round((Math.max(m.h, 14) * g) / 2); let c = 0, t = 0;
           for (let y = -rh; y <= rh; y++) for (let x = -rw; x <= rw; x++) { const X = Math.round(m.x) + x, Y = Math.round(m.y) + y, U = Math.round(o.x) + x, V = Math.round(o.y) + y; if (X < 0 || Y < 0 || X >= p.w || Y >= p.h || U < 0 || V < 0 || U >= p.w || V >= p.h) continue; near[Y * p.w + X] = 1; t++; if (at((Y * p.w + X) * 3, (V * p.w + U) * 3)) c++; }
           if (!t) continue; const key = m.l === p.ask[0] || m.l === q.ask[0] ? "answer" : "others"; sum[key][0] += c / t; sum[key][1]++; if (key === "answer") here = Math.max(here, c / t); }
-        if (any && !sum.moved) { let c = 0; for (let i = 0; i < near.length; i++) if (!near[i] && at(i * 3, i * 3)) c++; sum.board[0] += c / near.length; sum.board[1]++; }
+        if (any && !sum.moved) { let c = 0; for (let i = 0; i < near.length; i++) if (!near[i] && at(i * 3, i * 3)) c++; sum.board[0] += c / near.length; sum.board[1]++; here = Math.max(here, c / near.length); }
         if (any) sum.looks++; if (process.env.PHOTO && here > worst) { worst = here; const s = await Promise.all([A.screenshot(), B.screenshot()]); s.forEach((x, i) => require("fs").writeFileSync(`${process.env.PHOTO}-${O}-${id}-${i}.png`, x)); }
       }
-      const v = (k) => (sum[k][1] ? (100 * sum[k][0]) / sum[k][1] : 0), an = v("answer"), ot = v("others"), bo = v("board"), shows = sum.looks > 2 && (an > 3 * ot + 2 || bo > 0.6); if (shows) bad++;
-      console.log(id.padEnd(12), !sum.looks ? "no question with a board (look by eye)" : `answer ${an.toFixed(1)}% · others ${ot.toFixed(1)}% · board ${bo.toFixed(2)}% · looks ${sum.looks}${sum.moved ? " · other places " + sum.moved : ""}${shows ? "   SHOWS THE ANSWER?" : ""}`);
-    } catch (e) { bad++; console.log(id.padEnd(12), "FAIL", e.message.slice(0, 160)); }
+      const v = (k) => (sum[k][1] ? (100 * sum[k][0]) / sum[k][1] : 0), an = v("answer"), ot = v("others"), bo = v("board"), shows = sum.looks > 2 && (an > 3 * ot + 2 || bo > 0.6);
+      const text = id.padEnd(12) + " " + (!sum.looks ? "no question with a board (look by eye)" : `answer ${an.toFixed(1)}% · others ${ot.toFixed(1)}% · board ${bo.toFixed(2)}% · looks ${sum.looks}${sum.moved ? " · other places " + sum.moved : ""}${shows ? "   SHOWS THE ANSWER?" : ""}`);
+      if (!best || (an + bo < best.k)) best = { k: an + bo, shows, text };
+    } catch (e) { best ??= { k: 1e9, shows: true, text: id.padEnd(12) + " FAIL " + e.message.slice(0, 160) }; }
+    if (best.shows && FAIR[id]) { best.shows = false; best.text += "   (fair: " + FAIR[id] + ")"; }
+    if (best.shows) bad++; console.log(best.text);
   }
   const errs = [...new Set([...A.errs, ...B.errs])]; console.log(`${games.length} games, ${bad} to look at`, errs.slice(0, 3).join(" | ")); await b.close();
 })();

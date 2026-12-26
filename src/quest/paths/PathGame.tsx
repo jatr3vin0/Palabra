@@ -161,6 +161,11 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   /** What to do now: always spoken; a tap says it again. Sideways it lives in the free middle of the top row, upright just under it, so the road itself stays free. */
   const strip = cut.current(line, word, false), lead = strip.lead, group = strip.of[Math.min(strip.of.length - 1, st?.part ?? 0)] ?? [];
   const row = [...lead, ...group], alone = row.length === 1; // one thing to show: large, the picture beside its word
+  /** The two buttons that come and go. Sideways they stand under the coins, so that the words keep the whole top row. */
+  const more = <>
+        {playing && st.secret && <button aria-label={st.inside ? "Regresar" : "Sala secreta"} className={`${small} ${st.inside ? "" : "pal-lit"} !border-amber-200 !px-1 text-[24px]`} onClick={() => { notifyUserGesture(); run.current?.secret(); }}>{st.inside ? "↩" : "🗝️"}</button>}
+        {playing && st.hints > 0 && <button aria-label="Pista" className={`relative ${small}`} onClick={() => { notifyUserGesture(); run.current?.hint(); }}>💡<span className="absolute bottom-[2px] right-[5px] text-[15px] tabular-nums [text-shadow:0_1px_3px_#000,0_0_3px_#000]">{st.hints}</span></button>}
+  </>;
   const words = chip && (
     <button ref={chipBox} aria-label="Escuchar otra vez" onClick={again} data-coach={`${word}|${line}`}
       className={`pointer-events-auto flex items-center text-left transition-opacity duration-150 active:scale-[.98] ${glass} ${wide ? "h-[50px] min-w-0 flex-1 gap-2 rounded-2xl px-2" : "absolute left-2 right-2 top-[76px] min-h-[58px] gap-2.5 rounded-[22px] px-2.5 py-1"}`}>
@@ -183,20 +188,20 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
         </div>
         <Art n={`st${Math.min(k + 2, STATIONS.length)}`} px={22} e={to.icon} />
       </div>
-      <div className="pointer-events-none absolute left-2 right-2 top-[26px] flex items-center" data-toprow style={{ gap: wide ? 8 : 5, zoom: wide ? 1 : Math.min(1, size.w / 393) }}>
+      <div className={`pointer-events-none absolute left-2 right-2 flex items-center ${wide ? "top-[23px]" : "top-[26px]"}`} data-toprow style={{ gap: wide ? 8 : 5, zoom: wide ? 1 : Math.min(1, size.w / 393) }}>
         <button aria-label="Salir" className={small} onClick={onExit}>✕</button>
         {/* everything that keeps him alive in one box: hearts, shield, helmet */}
         <div data-lives={st?.lives} className={`flex h-[46px] shrink-0 items-center gap-1.5 rounded-2xl px-2 text-[20px] ${glass}`}>
-          {st && <span className="flex items-center gap-[1px]">{Math.max(st.maxLives, st.lives) <= 3 ? Array.from({ length: Math.max(st.maxLives, st.lives) }).map((_, i) => <span key={i} className={i < st.lives ? "" : "opacity-30 grayscale"}>❤️</span>) : <span className="whitespace-nowrap font-black">❤️ {st.lives}</span>}</span>}
+          {st && <span className="flex items-center gap-[1px]">{!wide && Math.max(st.maxLives, st.lives) <= 3 ? Array.from({ length: Math.max(st.maxLives, st.lives) }).map((_, i) => <span key={i} className={i < st.lives ? "" : "opacity-30 grayscale"}>❤️</span>) : <span className="whitespace-nowrap font-black">❤️ {st.lives}</span>}</span>}
           {st && <Guards shield={st.shield} revive={st.revive} className={wide || !(st.shield && st.revive) ? "" : "grid grid-cols-[auto_auto] !gap-x-[3px] !gap-y-0 text-[15px] leading-none"} />}
         </div>
         {wide && chip ? words : <div className="flex-1" />}
-        {playing && st.secret && <button aria-label={st.inside ? "Regresar" : "Sala secreta"} className={`${small} ${st.inside ? "" : "pal-lit"} !border-amber-200 !px-1 text-[24px]`} onClick={() => { notifyUserGesture(); run.current?.secret(); }}>{st.inside ? "↩" : "🗝️"}</button>}
-        {playing && st.hints > 0 && <button aria-label="Pista" className={`relative ${small}`} onClick={() => { notifyUserGesture(); run.current?.hint(); }}>💡<span className="absolute bottom-[2px] right-[5px] text-[15px] tabular-nums [text-shadow:0_1px_3px_#000,0_0_3px_#000]">{st.hints}</span></button>}
+        {!wide && more}
         <div className={`flex h-[46px] shrink-0 items-center gap-1 rounded-2xl px-2 font-extrabold tabular-nums !text-amber-200 ${glass}`} style={{ fontSize: (st?.coins ?? 0) > 999 ? 17 : 20 }}><Coin px={20} />{st?.coins ?? 0}</div>
       </div>
 
       {!wide && words}
+      {wide && <div data-more className="pointer-events-none absolute right-2 top-[80px] flex flex-col items-end gap-1.5">{more}</div>}
       {st?.card && (() => { const c = cut.current(st.card, "", true), of = c.of[Math.min(c.of.length - 1, st.part ?? 0)] ?? []; return (
         <div key={st.card} data-chapter={st.card} className="pointer-events-none absolute left-[4%] right-[4%] flex justify-center text-center" style={{ top: st.cardArt > 1 ? (wide ? "60%" : "54%") : wide ? "34%" : "36%" }}><Strip tiles={of} wide={false} size={wide ? 1.75 : 1.6} /></div>
       ); })()}

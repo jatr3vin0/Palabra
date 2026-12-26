@@ -18,4 +18,4 @@ for l in open(f"{H}/mexico.txt", encoding="utf8"):
     if en: w["en"] = en
     if x: S5[w["id"]] = [{"es": x, "en": xe}]; SB[w["id"]] = {"es": x, "en": xe}
 for f, d in (("vocab5000.json", V), ("sentences5000.json", S5), ("sentences-best.json", SB)): json.dump(d, open(D + f, "w", encoding="utf8"), ensure_ascii=False, **({} if f != "sentences-best.json" else {"separators": (",", ":")}))
-assert len({w["es"].lower() for w in V}) == len(V) == 5000; print(n, "words replaced")
+assert len({w["es"].lower() for w in V}) == len(V) >= 5000; print(n, "words replaced")

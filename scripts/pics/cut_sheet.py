@@ -27,6 +27,14 @@ if not GREEN:
     soft = nd.gaussian_filter(A, (1.2, 1.2, 0)); step = np.maximum(np.abs(np.diff(soft, axis=0, append=soft[-1:])).max(2), np.abs(np.diff(soft, axis=1, append=soft[:, -1:])).max(2)) < 9                  # a glow fades slowly into the ground; clothes and outlines end at once and are left alone
     lab, _ = nd.label(step); ids = np.unique(lab[(d < 12) & step]); glow = nd.binary_dilation(np.isin(lab, ids[ids > 0]), iterations=3) & (a > 0) & (C[..., 0] - C[..., 1] > 14) & (C[..., 2] - C[..., 1] > 14)
     u = np.where(glow, np.clip(np.maximum(C[..., 0] - C[..., 1], C[..., 2] - C[..., 1]) / 255, 0, .97), 0); C = np.where(glow[..., None], np.clip((C - u[..., None] * np.array([255, 0, 255])) / (1 - u[..., None]), 0, 255), C); a = a * (1 - u); pale = glow & (C.max(2) - C.min(2) < 60); C = np.where(pale[..., None], C * .25 + np.array([255, 238, 170]) * .75, C); a = np.where(pale, a * .75, a); a[a < .06] = 0  # what is left of a lamp's glow is warm light, never a grey ring
+def place(opt):                                                                                                                   # the places on the sheet of the words named after an option
+    ws = sys.argv[sys.argv.index(opt) + 1].split(",") if opt in sys.argv else []; m = np.zeros((H, W), bool)
+    for k, r_ in enumerate(rows):
+        if r_[1].split(",")[0] in ws: r, c = divmod(k, COLS); m[r * H // ROWS:(r + 1) * H // ROWS, c * W // COLS:(c + 1) * W // COLS] = True
+    return m
+gone = place("--noglow"); clear = place("--clear")
+if gone.any(): a = np.where(gone & nd.binary_dilation(np.isin(lab, ids[ids > 0]), iterations=4), 0, a)                             # --noglow word: the light around it goes away altogether, up to its outline
+if clear.any(): m_ = np.where(clear, np.clip(np.minimum(C[..., 0], C[..., 2]) - C[..., 1], 0, 255), 0); C[..., 0] -= m_; C[..., 2] -= m_ * .6   # --clear word: glass and nets lose the pink that shines through them
 solid = a > .5; blobs, n = nd.label(nd.binary_dilation(solid, iterations=max(3, W // 200))); cells = {}; faults = {}
 def fault(i, why): faults.setdefault(i, []).append(why)
 parts = []
@@ -48,12 +56,16 @@ for k in range(N):
     s = mask & solid                                                                                                              # cut off = a long dead-straight end exactly on the border of its place
     for name, line, pos, want, span in (("top", s[y0], y0, r * H / ROWS, x1 - x0), ("bottom", s[y1 - 1], y1, (r + 1) * H / ROWS, x1 - x0), ("left", s[:, x0], x0, c * W / COLS, y1 - y0), ("right", s[:, x1 - 1], x1, (c + 1) * W / COLS, y1 - y0)):
         if abs(pos - want) < W * .012 and line.sum() > span * .1: fault(k, "cut off at the " + name)
+    # sawn off = a straight end that is not closed by a dark outline (a branch, a cloth, a spoon that simply stops), wherever it lies
+    for name, cut, sub, span in (("top", s[y0:y0 + 4, x0:x1], C[y0 + 2, x0:x1], x1 - x0), ("bottom", s[y1 - 4:y1, x0:x1], C[y1 - 3, x0:x1], x1 - x0), ("left", s[y0:y1, x0:x0 + 4].T, C[y0:y1, x0 + 2], y1 - y0), ("right", s[y0:y1, x1 - 4:x1].T, C[y0:y1, x1 - 3], y1 - y0)):
+        flat = cut.all(0); runs, m_ = nd.label(flat); size_ = nd.sum(flat, runs, range(1, m_ + 1)) if m_ else [0]; j_ = int(np.argmax(size_)) + 1
+        if max(size_) > span * .05 and sub[runs == j_].mean() > 100: fault(k, f"sawn off at the {name}")
     left = (np.clip((np.minimum(C[..., 0], C[..., 2]) - C[..., 1]) / 255, 0, 1) > .35) & (a > .3) & mask
     if not GREEN and left.sum() > (mask & solid).sum() * .004: fault(k, f"magenta left in it ({left.sum() / max(1, (mask & solid).sum()):.1%})")
     # a person painted down to the waist ends in a dead-straight line: round it off and close it with an outline
     cell = np.dstack([C, a * mask * 255])[y0:y1, x0:x1].copy(); h, w = cell.shape[:2]; row = np.where(cell[max(0, h - 4), :, 3] > 128)[0]
     above = np.where(cell[int(h * .93), :, 3] > 128)[0]                                                                           # a foot or a round base gets narrower towards its end, a cut waist does not
-    if len(row) and np.ptp(row) + 1 > .22 * w and len(row) > .85 * (np.ptp(row) + 1) and np.ptp(row) > .9 * np.ptp(above):
+    if len(row) and np.ptp(row) + 1 > .22 * w and len(row) > .85 * (np.ptp(row) + 1) and np.ptp(row) > .9 * np.ptp(above) and sum("sawn off" in f_ for f_ in faults.get(k, [])) < 4:
         l, r_ = row.min(), row.max(); body = cell[int(h * .97), l:r_ + 1, :3]; edge_dark = (cell[h - max(3, h // 90):h - 1, l:r_ + 1, :3].mean() < 95)                        # already ends in a dark outline: it is finished
         if not edge_dark:
             xs_ = np.arange(l, r_ + 1); u = (xs_ - (l + r_) / 2) / max(1, (r_ - l) / 2); lift = (h * .075 * u ** 2 + 0).astype(int); th = max(3, h // 95)

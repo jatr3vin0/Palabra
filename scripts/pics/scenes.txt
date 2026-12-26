@@ -3334,3 +3334,202 @@ g95|atrás|the boy stands and looks at us, one very big yellow arrow starts at h
 g95|tormenta|a very dark storm cloud with two yellow lightning bolts and heavy rain over a bending palm tree and high waves
 g95|tubo|one short thick green metal pipe lying down, open at both ends, you can look through it
 g95|pieza|one single orange jigsaw puzzle piece, big, and beside it the small grey puzzle with a gap of the same shape
+# ---- 26 Dec: 183 new words (scripts/vocab/build5000/more183.txt), "la salvación" again (it was a lifeguard), and a second try for two hard ones
+v01|palomitas|a red-and-white striped paper box full of popcorn, a few pieces jumping out
+v01|pingüino|one friendly black-and-white penguin standing, orange beak and feet, front view
+v01|hipopótamo|one big grey hippopotamus, side view, mouth wide open with two big teeth
+v01|patineta|one skateboard with a wooden deck and four orange wheels, slightly turned
+v01|triciclo|one red child's tricycle with three wheels and a small seat
+v01|crayola|one thick red wax crayon with its paper wrapper and a red scribble line under its tip
+v01|papaya|one papaya cut in half, orange flesh with black seeds, the green-yellow skin outside
+v01|flan|one round caramel flan on a white plate, shiny brown caramel running down
+v01|koala|one grey koala with big round ears hugging a tree branch
+v01|avestruz|one ostrich running, long bare neck, long legs, black and white feathers
+v01|raspado|a paper cone with a big dome of shaved ice, red syrup on top, a small spoon in it
+v01|dado|one white die with black dots, tumbling, three sides seen
+v02|chanclas|a pair of blue flip-flops seen from above
+v02|carrusel|a small merry-go-round with a striped roof and three painted wooden horses on golden poles
+v02|mecedora|one wooden rocking chair with curved runners, side view, two small curved motion arrows
+v02|colador|one round metal kitchen strainer with a handle, water dripping through its fine mesh
+v02|fregadero|a kitchen sink of steel with a tap running water and two dirty plates in it
+v02|balero|the Mexican wooden toy: a painted barrel-shaped ball with a hole, tied by a string to a wooden stick
+v02|subibaja|a seesaw in a park, the boy up on one end and the girl down on the other end
+v02|trineo|one wooden sled with curved red runners on a small mound of snow
+v02|fleco|the face of the girl, her straight bangs over the forehead shine orange-gold and one big yellow arrow points at them
+v02|coleta|the head of the girl from the side, her long hair tied high in one ponytail with a red band, one yellow arrow points at the ponytail
+v02|espantapájaros|one friendly scarecrow with a straw hat, patched shirt, arms on a wooden cross, straw coming out of the sleeves
+v02|esquites|a clear cup full of yellow corn kernels with cream, white cheese and red chili on top, a spoon in it
+v03|bolillo|one golden crusty Mexican bread roll, pointed at both ends with one cut along the top
+v03|gordita|one thick round golden corn cake cut open at the side and filled with beans, cheese and green salsa
+v03|enchilada|three rolled tortillas on an oval plate covered with red sauce, white cream lines and crumbled cheese
+v03|chilaquiles|a plate of tortilla chips covered with green salsa, cream, cheese and onion rings, a fried egg on top
+v03|lava|glowing orange lava flowing down black rock in thick streams
+v03|combi|one old rounded green-and-white minibus van, side view, passengers' windows, a door that slides
+v03|excavadora|one yellow excavator with tracks and a long arm, its bucket full of earth
+v03|motoneta|one light-blue motor scooter with a brown seat, side view
+v03|abrelatas|one hand can opener with a turning key, biting the edge of an open tin can
+v03|cucharón|one steel ladle full of red soup above a pot of soup
+v03|brocha|one wide flat house painter's brush with a wooden handle, blue paint on its bristles and a blue stripe under it
+v03|desarmador|one screwdriver with a yellow handle turning a big screw
+v04|silbato|one shiny metal whistle on a red cord, three small lines of sound coming out
+v04|tapete|one small oval woven rug with colourful stripes and fringes, lying flat
+v04|perico|one small green parakeet with a yellow face and a short hooked beak on a wooden perch
+v04|tucán|one black toucan with a white chest and a huge orange beak on a branch
+v04|mapache|one grey raccoon with a black mask around the eyes and a ringed tail, holding a cookie
+v04|zorrillo|one black skunk with a white stripe on its back and its big tail raised, a small green cloud of bad smell behind it
+v04|camaleón|one green chameleon with a curled tail on a branch, its long tongue out to catch a fly
+v04|hámster|one round orange-and-white hamster running inside a wheel
+v04|potro|a small brown foal with long thin legs standing next to its big mother horse, a yellow arrow points at the foal
+v04|mula|one brown mule with long ears carrying two big sacks on its back
+v04|orangután|one orange-haired orangutan with long arms hanging from a branch
+v04|catarina|one round red ladybug with black dots on a green leaf
+v05|luciérnaga|one friendly firefly flying in a dark blue night, its tail shining bright yellow
+v05|renacuajo|three black tadpoles with round heads and thin tails swimming in clear water among green plants
+v05|acordeón|one red accordion with white piano keys, its bellows open wide
+v05|clarinete|one long black clarinet with silver keys, slanted
+v05|trombón|one long golden trombone with its slide pulled out
+v05|saxofón|one curved golden saxophone with many keys
+v05|tuba|a man in a band uniform playing a huge golden tuba, its wide bell above his head
+v05|pandero|one round tambourine with a white skin and small silver cymbals in its wooden frame
+v05|raqueta|one tennis racket with a red frame hitting a yellow ball
+v05|patín|one white roller skate boot with four orange wheels
+v05|visor|one blue diving mask with a clear glass and a black strap
+v05|snorkel|the face of the boy under water with a diving mask, breathing through an orange snorkel tube that comes out above the water
+v06|sombrilla|one big red-and-yellow beach umbrella standing in the sand over a towel
+v06|overol|one pair of blue denim overalls with straps and a front pocket, laid flat
+v06|camisón|one long white nightgown with small blue stars and short sleeves
+v06|tirantes|a boy's trousers held up by two bright red suspenders over a white shirt, a yellow arrow points at them
+v06|diadema|the head of the girl with a bright red headband with a small bow in her hair, a yellow arrow points at it
+v06|agujeta|one brown shoe with its long yellow shoelace untied, a yellow arrow points at the lace
+v06|biberón|one baby bottle full of milk with a rubber top
+v06|chupón|one baby pacifier with a blue ring
+v06|babero|a happy baby at the table with a yellow bib around its neck, food on its cheeks, an arrow points at the bib
+v06|carriola|one blue baby stroller with a hood and four wheels, a baby's hand waving out of it
+v06|sonaja|one round red baby rattle with a white handle, small sound lines around it
+v06|andadera|a baby standing in a round walker seat on small wheels, feet on the floor
+v07|edredón|one thick puffy blue comforter with a square pattern, folded on the foot of a bed
+v07|petate|one woven straw mat, half unrolled on the floor
+v07|recogedor|one red dustpan with a handle, a broom sweeps a little heap of dust into it
+v07|plumero|one feather duster with colourful feathers wiping dust off a shelf
+v07|estropajo|one rough green scouring pad full of foam scrubbing a dirty pan
+v07|tendedero|a clothesline between two poles with a shirt, a sock and a towel hanging on it with clothespins
+v07|perchero|one standing wooden coat rack with a hat, a coat and a scarf on its hooks
+v07|jarro|one brown Mexican clay mug with a painted white flower, steam-free hot chocolate in it
+v07|cazuela|one wide low clay pot with two small handles, full of red stew
+v07|comal|one round flat black griddle over a flame with three tortillas on it
+v07|metate|a grey three-legged flat grinding stone with its stone roller and corn dough on it
+v07|tortillero|one round woven basket with a lid, half open, full of warm tortillas in a cloth
+v08|rallador|one steel box grater with a piece of orange cheese and grated cheese falling
+v08|batidora|one electric hand mixer with two beaters in a bowl of cream
+v08|tostador|one shiny red toaster with two slices of toast jumping out
+v08|pelador|one small hand peeler taking a long peel off a potato
+v08|rodillo|one wooden rolling pin on flat dough
+v08|destapador|one bottle opener taking the cap off a glass bottle of orange soda, the cap jumps up
+v08|escurridor|one dish rack with three clean wet plates and a cup, water drops falling
+v08|cantimplora|one round green metal canteen with a strap and a cap
+v08|garrafón|one very big blue plastic water jug of twenty litres next to a small glass
+v08|tinaco|a flat house roof with one big black round water tank with a lid on it, an arrow points at the tank
+v08|cilantro|one fresh bunch of green cilantro tied with a string
+v08|chayote|one light green pear-shaped chayote squash with deep folds, and one cut half
+v09|jícama|one round brown jicama root, one cut half showing white crisp flesh with chili powder and lime
+v09|tomatillo|three small green tomatoes in open dry papery husks
+v09|mamey|one mamey fruit cut in half: rough brown skin, bright salmon-orange flesh, one long shiny black seed
+v09|tuna|two oval red-green cactus fruits with small spines growing on a green cactus pad
+v09|sope|one thick round corn base with a raised edge, topped with beans, lettuce, cream and cheese
+v09|chicharrón|a big crunchy golden piece of puffy pork rind on brown paper
+v09|buñuelo|one big round thin golden fried disk with bubbles, covered with sugar and cinnamon, on a plate
+v09|polvorón|one round crumbly cookie split in brown, yellow and white parts, crumbs beside it
+v09|cajeta|a small glass jar full of brown caramel, a spoon lifts a thick shiny thread out of it
+v09|estambre|two big balls of yarn, blue and yellow, with two knitting needles stuck in one
+v09|dedal|the tip of a finger wearing a small silver thimble with tiny dots, pushing a needle through cloth
+v09|listón|one long curled red satin ribbon tied in a bow
+v10|engrapadora|one red office stapler pressing two sheets of paper together
+v10|sacapuntas|one small metal pencil sharpener with a yellow pencil in it and curled wood shavings
+v10|plastilina|four sticks of modeling clay in different colours and a small dinosaur made of green clay
+v10|acuarela|one open paint box with round watercolour paints, a wet brush and a painted blue wave on paper
+v10|fólder|one yellow cardboard file folder with white sheets of paper sticking out
+v10|liga|one stretched red rubber band around a rolled sheet of paper
+v10|rastrillo|one garden rake with a long wooden handle pulling dry orange leaves into a heap
+v10|podadora|one red lawn mower with four wheels cutting a stripe in tall green grass
+v10|aspersor|one garden sprinkler on green grass throwing water in a wide fan
+v10|bisagra|one big brass door hinge with six screws, half open, joining a door to its frame
+v10|cerrojo|one iron sliding bolt closed across a wooden door, an arrow shows how it slides
+v10|reja|one black iron gate of upright bars with pointed tips, closed
+v11|tope|a road with one yellow-and-black striped speed bump across it, a small car just climbing over it
+v11|cajuela|the back of a red car with its trunk open and two suitcases inside
+v11|volquete|one big yellow dump truck tipping its load of stones
+v11|balsa|one raft of tied logs with a small sail on water
+v11|trajinera|one flat Mexican boat with a roof and a big arch of colourful paper flowers, a boatman with a long pole
+v11|parapente|a person hanging under a wide curved orange paraglider above green mountains
+v11|binoculares|one pair of black binoculars
+v11|tripié|one camera standing on a black three-legged tripod, a yellow arrow points at the legs
+v11|catalejo|one long brass pirate spyglass pulled out in three pieces
+v11|dirigible|one long silver airship with a small cabin below, flying between two clouds
+v11|mosquitero|a bed under a fine white hanging net, two mosquitoes stay outside
+v11|barranca|a very deep green-and-brown canyon with steep walls and a tiny river far below
+v12|cenote|a round hole in the rock seen from above with clear turquoise water, hanging roots and a wooden ladder
+v12|cráter|the round open top of a volcano seen from above, glowing red inside
+v12|géiser|a tall column of hot water shooting up out of rocky ground
+v12|duna|one big smooth golden sand dune with wind ripples and footprints
+v12|pradera|a wide green meadow full of small yellow and white flowers under a blue sky
+v12|glaciar|a huge wall of blue-white ice ending in a cold sea, pieces falling off
+v12|avalancha|a white cloud of snow rushing down a steep mountain toward small pine trees
+v12|estalactita|a dark cave with long stone points hanging from the ceiling, a drop falls from one, an arrow points at it
+v12|remolino|a round whirlpool turning in blue water with a hole in the middle
+v12|cometa|one bright comet with a long shining blue-white tail crossing a dark starry sky
+v12|helecho|one green fern with long feathery leaves in a clay pot
+v12|musgo|a round grey stone half covered with thick soft bright green moss, an arrow points at the moss
+v13|hiedra|an old brick wall with green ivy leaves climbing up it
+v13|maguey|one big blue-green maguey plant with thick pointed leaves growing in a rosette from dry earth
+v13|tulipán|one red tulip with two long green leaves
+v13|cempasúchil|a bunch of bright orange round marigold flowers
+v13|puercoespín|one brown porcupine with long black-and-white quills standing up
+v13|armadillo|one grey-brown armadillo with its banded shell, side view
+v13|tlacuache|one grey opossum with a white face and a long bare tail, three babies riding on its back
+v13|nutria|one brown otter floating on its back in the water holding a shell
+v13|alce|one big brown moose with huge flat antlers
+v13|bisonte|one big dark brown bison with a shaggy hump and short horns
+v13|alpaca|one fluffy white alpaca with a long neck and a funny tuft of hair
+v13|morsa|one big brown walrus with two long white tusks and whiskers on ice
+v14|pelícano|one white pelican with a huge orange beak with a fish in its pouch
+v14|garza|one tall white heron with long thin legs and a long neck standing in shallow water
+v14|quetzal|one bright green quetzal with a red breast and very long green tail feathers
+v14|gorrión|one small brown sparrow on a wire
+v14|mantarraya|one big flat grey-blue manta ray with wide wings swimming, a long thin tail
+v14|erizo|one small brown hedgehog with short spines and a friendly face, half rolled up
+v14|ciempiés|one long orange centipede with many legs, curved
+v14|libélula|one blue dragonfly with four clear wings on a green stem
+v14|madriguera|a cut through the ground: a rabbit's round tunnel home under the grass with two rabbits inside
+v14|panal|one piece of golden honeycomb with six-sided cells, honey dripping, two bees on it
+v14|quiosco|one round open pavilion with a pointed roof, thin iron pillars and steps, in the middle of a town square
+v14|campanario|one tall white church tower with a big bronze bell in its open arch, an arrow points at the tower
+v15|veladora|one white candle burning inside a tall decorated glass
+v15|montura|one brown leather horse saddle with a horn and stirrups on a wooden stand
+v15|estetoscopio|one stethoscope with blue tubes and a silver disk, laid in a curve
+v15|telar|one wooden loom with stretched threads and a half-finished colourful striped cloth
+v15|malabarista|a cheerful man in a striped vest juggling five coloured balls in an arc
+v15|trapecista|a person in a sparkling suit swinging on a trapeze high in a circus tent
+v15|barrendero|a man in an orange vest sweeping a street with a big broom, a trash cart beside him
+v15|plomero|a man in blue overalls with a wrench fixing a leaking pipe
+v15|leñador|a bearded man in a red checked shirt with an axe on his shoulder next to a pile of logs
+v15|la salvación|one big warm shining hand reaches down out of golden light and lifts a small child in a grey tunic out of a deep dark pit of earth
+v15|tope|a small car driving over one big yellow-and-black striped hump that lies across a grey road, side view, two curved motion lines at the wheels
+v15|cenote|a cut through the ground: a round pool of clear turquoise water deep in a rock hole, tree roots hanging down from the edge, green jungle above, a person swimming
+g96|guayaba|two guavas, one whole and yellow-green, one cut in half and showing pinkish-orange flesh with small seeds
+g96|lombriz|one long brown-orange earthworm coming out of a small heap of dark earth
+g96|bugambilia|a branch full of bright magenta-pink bougainvillea flowers over a white wall
+g96|jacaranda|one tree covered with violet flowers, violet petals on the ground
+g96|pitahaya|one dragon fruit cut in half: bright pink skin with green tips, white flesh with tiny black seeds
+g96|mazapán|one round beige peanut candy disk, a little broken, on its open wrapper with a red rose on it
+v16|tuna|two oval red-green cactus fruits with small spines standing on top of one small whole round green cactus pad, the whole pad seen with its rounded lower end
+v16|cajeta|a small glass jar full of brown caramel, one short whole silver spoon stands in it, caramel running down the outside of the jar
+v16|dedal|one shiny silver thimble with tiny dots standing alone, a needle with red thread lying in front of it
+v16|campanario|one tall white church tower with a big bronze bell in its open arch and a cross on top; on its left side one yellow arrow whose tip touches the tower
+v16|barrendero|a man in an orange vest and cap sweeping dry leaves off a street with ONE single big broom held in both hands
+v16|sacapuntas|one small metal pencil sharpener, the pointed end of a yellow pencil is pushed into its hole, the pencil's pink eraser end points away, curled wood shavings come out on top
+v16|camaleón|one green chameleon with a curled tail sitting on a short whole branch with two round ends, its long tongue out to catch a fly
+v16|tucán|one black toucan with a white chest and a huge orange beak sitting on a short whole branch with two round ends
+v16|orangután|one orange-haired orangutan with very long arms sitting on the ground, eating a banana
+v16|la salvación|the boy up to his chest in dark deep water stretches one arm up; a big strong hand of golden light holds his hand tight and pulls him up, he smiles
+v16|snorkel|the face of the boy under water with a diving mask, breathing through a bright orange snorkel tube that comes out of the water, one yellow arrow points at the orange tube
+v16|estropajo|one rough round green scouring pad of tangled fibres (no yellow sponge) with foam, scrubbing a black dirty pan

@@ -1431,7 +1431,7 @@
     "say": "¿Le gusta el lomo de cerdo?",
     "sentenceEn": "Do you like pork loin?",
     "options": [
-     "ciervo",
+     "venado",
      "lomo",
      "tejer"
     ],
@@ -1522,7 +1522,7 @@
     "say": "Ella me lo susurró al oído.",
     "sentenceEn": "She whispered it in my ear.",
     "options": [
-     "hoguera",
+     "fogata",
      "susurrar",
      "mozo"
     ],

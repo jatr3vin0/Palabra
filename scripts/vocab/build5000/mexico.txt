@@ -234,3 +234,8 @@ galleta|galleta|cookie, biscuit|Come todas las galletas que quieras.|Eat all the
 ardilla|ardilla|squirrel|¿Por qué te gustan tanto las ardillas?|Why do you like squirrels so much?
 comedia|comedia|comedy|Vimos una comedia romántica.|We watched a romantic comedy.
 asignar|asignar|to assign|Me asignaron una recámara nueva.|They gave me a new bedroom.
+# 26 Dec: four more where Mexico has its own everyday word (their paintings stay: scripts/vocab/build5000/more183.py hands them over)
+bandeja|charola|tray|La charola tiene dos vasos.|The tray has two glasses on it.
+ciervo|venado|deer|El venado corre por el bosque.|The deer runs through the forest.
+escorpión|alacrán|scorpion|El alacrán vive bajo la piedra.|The scorpion lives under the stone.
+hoguera|fogata|campfire|Nos sentamos cerca de la fogata.|We sit near the campfire.

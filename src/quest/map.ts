@@ -167,7 +167,7 @@ export class MapScene implements Scene {
     strokeRoad(Math.max(y0, ry), y1, 1, false);
     strokeRoad(y0, Math.min(y1, ry), 0.5, true);
     // scenery + gates + stations, back (top of screen) to front
-    const keep = this.route > 0 ? this.castle() : null;
+    const keep = this.route > 0 ? this.castle() : null; this.findLids(g);
     for (let i = STATION_COUNT - 1; i >= 0; i--) {
       const ny = nodeY(i), sy = ny - this.cam;
       if (sy < -200 || sy > V + 260) continue;
@@ -219,7 +219,7 @@ export class MapScene implements Scene {
     const gy = gateY(k), { x, y: sy } = this.gateSpot(k);
     if (gy - this.cam < -90 || gy - this.cam > reach() + 90) return;
     const done = k < this.route, open = k === this.route, ready = open && canTravelOn(k), stars = S().stars[`camino-${k + 1}`] ?? 0;
-    g.save(); g.translate(x, sy + (stage.wide ? 0 : open && !ready ? 6 : 24)); // upright, clear of the name above it
+    g.save(); g.translate(x, sy + (stage.wide ? 0 : open && !ready ? 6 : done ? 50 : 24)); // upright, clear of the name above it
     if (open && !ready) drawArt(g, "gate", 0, 0, 90); // the road is really shut until the three lamps burn
     if (ready) { const r = 104 + Math.sin(this.t * 5) * 9, q = g.createRadialGradient(0, 0, 10, 0, 0, r); q.addColorStop(0, "rgba(126,240,168,.95)"); q.addColorStop(1, "rgba(126,240,168,0)"); g.fillStyle = q; g.fillRect(-r, -r, r * 2, r * 2); }
     const z = ready ? 108 + Math.sin(this.t * 5) * 6 : done ? 68 : open ? 52 : 58;
@@ -227,6 +227,15 @@ export class MapScene implements Scene {
     if (done && stars) txt(g, "★".repeat(stars), 0, 44, { size: 21, color: "#ffc41a", stroke: "#5b3a00", sw: 4 });
     if (ready) this.arrow(g, 0, -92);
     g.restore();
+  }
+  private lids: number[][] = [];
+  private lidsAt = -1;
+  /** Would the name of a place at (x, y) lie under a button of the glass ([data-lid])? */
+  private under(x: number, y: number): boolean { return this.lids.some(([l, t, r, b]) => x + 165 > l && x - 165 < r && y + 158 > t && y + 84 < b); }
+  private findLids(g: CanvasRenderingContext2D): void {
+    if (Math.abs(this.t - this.lidsAt) < 0.4) return;
+    this.lidsAt = this.t; const c = g.canvas.getBoundingClientRect(), m = g.getTransform(), k = g.canvas.width / Math.max(1, c.width);
+    this.lids = [...document.querySelectorAll("[data-lid],[data-next]")].map((e) => { const q = e.getBoundingClientRect(), X = (v: number) => ((v - c.left) * k - m.e) / m.a, Y = (v: number) => ((v - c.top) * k - m.f) / m.d; return [X(q.left) + 14, Y(q.top) + 14, X(q.right) - 14, Y(q.bottom) - 14]; });
   }
   private drawStation(g: CanvasRenderingContext2D, i: number): void {
     const { x, y: sy } = this.spot(nodeY(i));
@@ -240,7 +249,8 @@ export class MapScene implements Scene {
     g.fillStyle = cur ? "#ffd93d" : reached ? "#f4ecd6" : "#6f7490"; g.beginPath(); g.ellipse(0, 38, RX, RY, 0, 0, 6.283); g.fill();
     if (reached && tot > 0) { g.lineWidth = 9; g.strokeStyle = "rgba(60,40,10,.25)"; g.beginPath(); g.ellipse(0, 38, RX - 5, RY - 5, 0, 0, 6.283); g.stroke(); g.strokeStyle = l >= tot ? "#2fc27d" : "#ff9f1c"; g.beginPath(); g.ellipse(0, 38, RX - 5, RY - 5, 0, Math.PI / 2, Math.PI / 2 + (l / tot) * 6.283); g.stroke(); }
     drawArt(g, `st${i + 1}`, 0, -14, 176, { wide: true, alpha: reached ? 1 : 0.55 });
-    // name plate
+    // name plate: never half under the joystick or the yellow button
+    if (this.under(x, sy)) { g.restore(); return; }
     let fs = 21; g.font = `800 ${fs}px sans-serif`; const maxW = 330;
     const wd = g.measureText(st.es).width; if (wd > maxW - 30) { fs = Math.max(14, Math.floor(fs * (maxW - 30) / wd)); }
     g.font = `800 ${fs}px sans-serif`; const w = Math.min(maxW, g.measureText(st.es).width + 30);
