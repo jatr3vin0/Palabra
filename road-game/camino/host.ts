@@ -159,7 +159,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  // An answer belongs to the word, never to a jump or a button. The two signs
  // share one clock and one layout, independent of the position of the prop.
  type Sign=PortalOption & {turn?(c:CanvasRenderingContext2D,art:string,size:number):boolean}
- let fork:null|{options:Sign[],art:string,age:number,reading:number,readyAt:number,repeat:number,pending:number,answer:number,ok:boolean,hint:boolean}=null
+ let fork:null|{options:Sign[],art:string,age:number,reading:number,readyAt:number,repeat:number,pending:number,launch:number,answer:number,ok:boolean,hint:boolean}=null
  function speakFork(){
   const f=fork
   if(!f||f.answer>=0)return
@@ -172,8 +172,11 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!running||!f||f.answer>=0||!f.options[i]||f.age<.25)return
   // A child's early tap counts once both signs are visible. The last
   // direction wins until the voice has finished and the quiet beat passes.
-  if(f.age<f.readyAt){f.pending=i;return}
-  f.answer=f.age;f.ok=f.options[i].right
+  if(f.launch<0)f.pending=i
+ }
+ function contact(){
+  const f=fork!
+  f.answer=f.age;f.ok=f.options[f.pending].right
   const id=ids.get(lesson.es)
   if(id!==undefined)host.report(id,f.ok,f.hint)
   helped.delete(lesson.es)
@@ -185,20 +188,29 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  }
  function placeSigns(w:number,h:number){
   const wide=w>h,size=Math.min(106,w*.265,h*.29)
-  let span=wide?Math.min(w*.23,170):w*.232
+  const written=!!fork?.options[0].label
+  const half=written?Math.min(121,w*.228):size*.51
+  let span=wide?Math.min(w*.23,170):w*(written?.249:.232)
   let y=h*.456
-  // Leave a gap for the hero (including his sword) on the short axis.
-  const gap=Math.abs(heroBox.x-w/2),radius=size*.56+heroBox.h*.38
-  if(heroBox.y-heroBox.h<y+size*.62&&heroBox.y>y-size*.62&&Math.abs(gap-span)<radius){
-   if(wide)span=gap-radius>size*.66?gap-radius:Math.min(w*.38,gap+radius)
-   else y=Math.max(150+size*.57,heroBox.y-heroBox.h-size*.65)
-  }
-  return {size,span,y}
+  // Jump under the sign. A fixed symmetric layout leaves room for a
+  // landing, and never moves the target in response to steering.
+  if(wide)y=Math.max(78+size*.54,h*.395)
+  else y=Math.max(152+size*.54,h*.402)
+  return {size,span,y,half}
+ }
+ function flight(w:number,h:number){
+  const f=fork!
+  const {size,span,y}=placeSigns(w,h)
+  const start=f.launch<0?0:clamp((f.age-f.launch)/.38,0,1)
+  const back=f.answer<0?0:clamp((f.age-f.answer)/.46,0,1)
+  const approach=clamp(f.age/.55,0,1)
+  return {x:w*.5+(f.pending===1?span:-span),y:y+size*(f.options[0].label?.39:.51),
+   start,back,approach,clock:f.age,k:canvas.width/w,w,h}
  }
  function paintSigns(c:CanvasRenderingContext2D,w:number,h:number){
   const f=fork
   if(!f||!f.age)return
-  const {size,span,y}=placeSigns(w,h)
+  const {size,span,y,half}=placeSigns(w,h)
   const elapsed=f.answer<0?0:f.age-f.answer,turn=clamp((elapsed-(f.ok?0:.65))/.48,0,1)
   const appear=clamp(f.age*4,0,1)
   f.options.forEach((o,i)=>{
@@ -209,14 +221,21 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    c.translate(w/2+(i?span:-span),y+size*(drop*drop+.4*(1-appear))+Math.sin(f.age*3)*3)
    c.rotate(Math.sin(f.age*3)*.035+drop*.6)
    c.scale(f.art?Math.abs(Math.cos(flip*Math.PI)):1,1)
-   const r=size*.51
+   const r=o.label?size*.39:size*.51
    c.shadowColor=lit?'#ffde53':'#120e24aa';c.shadowBlur=lit?25:12;c.shadowOffsetY=lit?0:6
-   c.beginPath();c.roundRect(-r,-r,r*2,r*2,size*.19)
+   c.beginPath();c.roundRect(-half,-r,half*2,r*2,size*.16)
    const edge=c.createLinearGradient(0,-r,0,r)
    edge.addColorStop(0,'#fffbe1');edge.addColorStop(.5,'#e6ad57');edge.addColorStop(1,'#93502e')
    c.fillStyle=lit?'#ffec72':edge;c.fill()
    c.shadowColor='transparent';c.lineWidth=lit?5:2;c.strokeStyle=lit?'#fffbd2':'#582f26';c.stroke()
-   if(!f.art||flip<.5||!o.turn?.(c,f.art,size*.83))o.paint(c,0,0,size*.92)
+   if(o.label){
+    c.fillStyle='#fff6d9';c.beginPath();c.roundRect(4-half,4-r,half*2-8,r*2-8,size*.13);c.fill()
+    if(o.day){
+     c.fillStyle='#af3539';c.beginPath();c.roundRect(4-half,4-r,half*2-8,15,[10,10,0,0]);c.fill()
+     for(const x of [-.64,.64]){c.fillStyle='#47364c';c.beginPath();c.roundRect(x*half-3,-r-3,6,15,3);c.fill()}
+    }
+    o.paint(c,0,0,half*2-17)
+   }else if(!f.art||flip<.5||!o.turn?.(c,f.art,size*.83))o.paint(c,0,0,size*.92)
    c.restore()
   })
  }
@@ -225,19 +244,23 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!f.age){
    if(f.options.some(o=>o.failed?.())){
     // A sheet failed all retries. Never ask for a blind guess or lock the road.
-    fork=null;s.picking=false;clear();say(lesson.es);return
+    fork=null;s.picking=false;s.flight=null;clear();say(lesson.es);return
    }
    if(!f.options.every(o=>o.ready?.()!==false))return
    speakFork()
   }
   f.age+=dt
   if(f.answer<0){
-   if(f.pending>=0&&f.age>=f.readyAt)choose(f.pending)
-   else if(f.age>=f.repeat)speakFork()
+   if(f.launch>=0){
+    if(f.age-f.launch>=.38)contact()
+   }else if(f.pending>=0&&f.age>=f.readyAt-.38){
+    f.launch=f.age
+    host.heard?.('jump',{side})
+   }else if(f.age>=f.repeat)speakFork()
    return
   }
   if(f.age-f.answer<(f.ok?.48:1.13))return
-  fork=null;s.picking=false;clear();s.trace=0;lesson.at=seconds-LESSON
+  fork=null;s.picking=false;s.flight=null;clear();s.trace=0;lesson.at=seconds-LESSON
   arriving=false;warm=0;shelter(.9)
   if(!side&&game.goal())target=game.goal().x
  }
@@ -254,7 +277,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     clear()
     s.picking=true
     const prop=side?game.goal()[2]:points.find((p:any)=>p.move!=='miss'&&p.z===wrong?.z)?.art??game.goal()?.art
-    fork={options,art:literal[course.id]?.includes(s.n)?'':prop,age:0,reading:0,readyAt:Infinity,repeat:Infinity,pending:-1,answer:-1,ok:false,hint:false}
+    fork={options,art:options[0].label||literal[course.id]?.includes(s.n)?'':prop,age:0,reading:0,readyAt:Infinity,repeat:Infinity,pending:-1,launch:-1,answer:-1,ok:false,hint:false}
    }
   }
   shownHere.add(es)
@@ -303,8 +326,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const dock=course.id===0,row=dock&&!view
  const steerLane=(x:number)=>x<120?-1:x<240?0:1
  function clear(){thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
- function pause(){if(fork)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
- function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age)speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
+ function pause(){if(fork&&fork.launch<0)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
+ function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age&&fork.launch<0)speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
  function detour(){
   if(show&&!show.busy()){const inside=!!extra||s.trailStep===6;show.iris(inside||s.trailStep?null:{es:coachTalk.secret,art:['🗝️','⭐']})}
   clear();extra=extra||s.trailStep===6?null:passage(s,notify,()=>{extra=null;if(s.trailStep<6)detour();else{clear();say(game.task()[0])}});
@@ -342,8 +365,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(show?.busy()){show.tap();return}
   if(gateway){gateway.pointer(...(view?gateway.view(x,y):[x,y]) as [number,number],true);return}
   if(view&&fork){
-   const {span,size,y:cy}=placeSigns(view.w,view.h),dx=x-view.w/2
-   if(Math.abs(y-cy)<size*.68&&Math.abs(Math.abs(dx)-span)<size*.65)choose(dx>0?1:0)
+   const {span,size,half,y:cy}=placeSigns(view.w,view.h),dx=x-view.w/2
+   if(Math.abs(y-cy)<size*.68&&Math.abs(Math.abs(dx)-span)<Math.min(span-2,half+12))choose(dx>0?1:0)
    return
   }
   if(arrival>.45)arriving=false
@@ -474,6 +497,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(blind)return
   const {w,h}=view!
   context.save();context.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
+  if(fork)s.flight=flight(w,h)
   setSigns(shown)
   try{melt(()=>show!.draw(context,()=>scenery(context,w,h)),w,h)}finally{setSigns(null)}
   hero.x=heroSpot.x;hero.y=heroSpot.y;hero.k=heroSpot.k;{const px=w/canvas.width;heroBox.x=hero.x*px;heroBox.y=hero.y*px;heroBox.h=TALL*hero.k*px}coinHome.x=w-46;coinHome.y=48
@@ -576,10 +600,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   frame(w,h){if(view){view.w=w;view.h=h;clear()}},
   secret(){if(running&&!fork&&!show?.busy()&&!gateway&&!study.open&&available())detour()},
   hint(){
-   if(fork){if(running&&fork.age&&fork.answer<0&&!fork.hint&&game.hint()){fork.pending=-1;fork.hint=true;speakFork()}return}
+   if(fork){if(running&&fork.age&&fork.launch<0&&!fork.hint&&game.hint()){fork.pending=-1;fork.hint=true;speakFork()}return}
    if(running&&!extra&&!show?.busy()&&!study.open)game.hint()},
-  again(){if(!running||study.open)return;if(fork){if(fork.age)speakFork();return}if(gateway){gateway.call();return}if(!extra)say(game.task()[0]);if(lastCue.es)say(lastCue.es,'task')},
-  steer(v){if(!running||study.open||show?.busy())return;if(gateway){if(v!==null)gateway.pointer(120+240*(v+1),700,false);return}if(fork)return;if(v===null)thumb=-1;else{thumb=-2;lane=v;target=null}},
+  again(){if(!running||study.open)return;if(fork){if(fork.age&&fork.launch<0)speakFork();return}if(gateway){gateway.call();return}if(!extra)say(game.task()[0]);if(lastCue.es)say(lastCue.es,'task')},
+  steer(v){if(!running||study.open||show?.busy())return;if(gateway){if(v!==null)gateway.pointer(120+240*(v+1),700,false);return}if(fork){if(v)choose(v>0?1:0);return}if(v===null)thumb=-1;else{thumb=-2;lane=v;target=null}},
   state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),heroH:TALL*hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,picking:!!fork,portal:!!gateway,waiting:arriving&&!fork,cards:study.open,row,
    word:extra?'':game.task()[0],known:fork?lesson.fresh||fork.hint||fork.answer>=0:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&lesson.fresh&&(fork?fork.age<1.2:seconds-lesson.at<LESSON),line:fork?'':lastCue.es,card:show?.act()?.es||'',cardArt:show?.act()?.art||0,press:fork?'':lastCue.press.join(' '),grip:fork?'':lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:!fork&&available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
   solvePortal:()=>gateway?gateway.solve():null,

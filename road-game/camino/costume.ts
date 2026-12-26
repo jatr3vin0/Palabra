@@ -1,4 +1,4 @@
-import {world,avatar,SIZE} from './art.ts'
+import {world,avatar,SIZE,TALL} from './art.ts'
 // The sprite renderer is bundled by build.mjs directly from the supplied fit study.
 declare function costume(view:string,grounded:boolean,running:boolean,dir:number,pose:number|undefined,ctx:CanvasRenderingContext2D,time:number,tier:number,velocity:number):void;
 declare function loadPilgrim(source:unknown):Promise<void>;
@@ -174,6 +174,30 @@ export function robe(c:CanvasRenderingContext2D,s:any,back=false){
  world('flush',c,'bodies') // everything drawn before him stands behind him: the floors used to be painted over his head
  const spot=c.getTransform();heroSpot.x=spot.e;heroSpot.y=spot.f;heroSpot.k=Math.abs(spot.d);heroSpot.long=Math.hypot(spot.c,spot.d)
  if(dress.paint){
+  // Steering launches a jump to the lower edge of either sign. Use the
+  // normal armored run and jump frames. Restore the world landing spot
+  // exactly, including on a moving platform or after a resize.
+  if(s.picking&&s.flight){
+   const {x,y,start,back:land,approach,clock,k,w,h}=s.flight
+   const x0=spot.e/k,y0=spot.f/k,scale=heroSpot.long/k
+   const progress=start-land
+   const mid=w/2,base=Math.max(y+Math.min(96,h*.26),h*(w>h?.77:.735))
+   const advance=approach*(1-land)
+   const feet=y0+(base-y0)*advance
+   const targetScale=Math.min(scale,Math.min(92,h*.25)/TALL)
+   const sz=scale+(targetScale-scale)*advance
+   const px=x0+(mid-x0)*advance+(x-mid)*progress
+   const py=feet+(y+TALL*sz*.94-base)*progress-Math.sin(Math.PI*progress)*Math.min(35,h*.064)
+   const heading=(land>0?mid-x:start>0?x-mid:mid-x0)
+   const dir=heading<0?-1:1
+   const moving=approach<1||progress>0
+   const view=back&&!progress?'rear':'side'
+   const f=progress>0?(land>0?12:start<.65?10:11):moving?RUNS[view][Math.floor(clock*13)%RUNS[view].length]:8
+   heroSpot.x=px*k;heroSpot.y=py*k;heroSpot.k=heroSpot.long=sz*k;heroSpot.dir=view==='side'?dir:0;heroSpot.run=moving&&!progress
+   c.save();c.setTransform(sz*k*(view==='side'?dir:1),0,0,sz*k,px*k,py*k)
+   const ok=paint(c,{view,f},clock)
+   c.restore();return ok
+  }
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
   const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!rest.on&&!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
   const own=!!gesture.grip&&!['✋','⏬'].includes(gesture.grip),low=back&&s.slide>0||!!s.duck&&!own/* with the button he crouches here: seen; opening, lighting and healing keep their own picture */,said=s.done||s.delay>.75||low?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first

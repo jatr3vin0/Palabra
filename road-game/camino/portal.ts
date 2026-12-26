@@ -4,7 +4,7 @@ import {spendProtection,wrongAnswer} from './armor.ts'
 // LIGHT PORTAL: the way from one section of a path to the next. The world bursts into light, the pilgrim flies down a neon
 // cathedral, hears ONE word and steers into the gate that shows it. It runs between sections, so it never touches a level's layout.
 // The host chooses the word, the pictures and keeps the score; this file only plays the scene.
-export type PortalOption={right:boolean,/** false while the picture is still arriving */ready?():boolean,failed?():boolean,paint(c:CanvasRenderingContext2D,x:number,y:number,size:number):void}
+export type PortalOption={label?:string,day?:boolean,right:boolean,/** false while the picture is still arriving */ready?():boolean,failed?():boolean,paint(c:CanvasRenderingContext2D,x:number,y:number,size:number):void}
 export type PortalGate={es:string,/** first meeting: the picture is shown before it is asked */fresh:boolean,/** the written word may be read before answering */written:boolean,options:PortalOption[],answer(right:boolean):void}
 export type PortalSetup={id:number,/** first portal ever: the gates wait for the player's first move */first:boolean,/** the very first portal explains itself out loud before it asks */intro?:string,streak:number,maxLives:number,shot:HTMLCanvasElement|null,say(es:string,done?:()=>void):void,sfx(name:string):void,lose(kind:string,data?:any):void}
 const portalHues:[string,string,string][]=[['#35e8ff','#ffb648','#0b1040'],['#ff5fd2','#47c8ff','#1a0a3c'],['#7dffb0','#5b8cff','#04203a'],['#ffd25a','#ff6b8b','#2a0b38'],['#9d8bff','#4dffe0','#0d0b3e']]
