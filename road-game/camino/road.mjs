@@ -149,6 +149,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   ['#befaff','#ff8a45','#22306c'], // salt
   ['#f5ffa1','#ffd064','#075765'], // river flock
   ['#fff4c8','#ffbb51','#532249'], // shortcut flood
+  ['#fffcd7','#ffbe42','#290b3a'], // Promise
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -569,6 +570,32 @@ function portal(main    ,gates             ,setup            ,finish         ){
      prop('boards',dx,feet,151+i*51,55+11*i,.73+.27*lock,side*(1-lock)*(.56+.3*sway))
     }
     prop('map',(wide?441:256)*Math.cos(s.t*1.46),-116+42*Math.sin(s.t*3),94,85,1-clear,s.t*2)
+   }else if(setup.id===30){
+    land(30,1)
+    const day=Math.min(1,score*.052+exit*.87)
+    land(29,0,day)
+    const rise=exit*423,turns=score*Math.PI*2
+    const sway=Math.sin(s.t*2.2)
+    prop('cast:gigante',(wide?-367:-215)-exit*324,59+11*sway,wide?397:258,wide?367:348,1-exit,.07*sway)
+    for(const side of [-1,1]){
+     for(let i=0;i<4;i++){
+      const u=(s.travel*.029+i/4)%1,q=u*u,k=.64+q*1.83
+      const dx=side*(282+q*682),feet=-48+472*q
+      prop('art:celldoor',dx,feet,k*267,k*313,(1-exit)*Math.min(1,8*u,8*(1-u)))
+      prop('torch',dx-side*99*k,feet-87*k,81*k,117*k,1-exit)
+     }
+    }
+    prop('lock',0,23-rise,wide?319:302,wide?243:311,1-exit)
+    for(let i=0;i<5;i++){
+     const loose=Math.min(1,Math.max(0,score-i)),side=i%2?1:-1
+     const dx=(i-2)*(wide?82:66)+side*235*loose
+     const bottom=23+18*Math.sin(s.t*3+i)+loose*411
+     for(let j=0;j<3;j++)prop('chain',dx+side*loose*j*36,bottom-j*101,108,137,(1-loose)*.94,.14*sway+loose*1.77)
+    }
+    c.save();c.translate(x+beat*79*s.pick,y-(wide?92:109)+13*sway-116*exit)
+    c.rotate(turns-.68);c.shadowColor='#ffb411';c.shadowBlur=38+beat*39
+    c.translate(0,75+beat*29)
+    painter.prop(c,'bigKey',184+beat*79,174+beat*64,s.t);c.restore()
    }
   }else if(mist&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0
@@ -4552,7 +4579,7 @@ admitir|Para admitir al viajero guía la luz hasta el farol y abre la puerta.|La
 
 
 const prison=scenePath(30,'El Castillo de la Desesperación','El Prado del Atajo','El Castillo y los Montes',`
-El rastrillo|148
+El rastrillo|148|5|3
 4:31:3 33:73:4 56:85:7 81:112:3 115:141:4
 15:0:shard 26:0:patrol 54:4:patrol 89:0:patrol 137:0:chest
 el trabajo|Termina el trabajo de la entrada. Empuja el bloque bajo el rastrillo y baja la palanca.|Empuja desde el lado de la celda.|9:3:crate:push:21 28:3:lever:latch:1
@@ -5343,14 +5370,24 @@ function platform(course         ,seed       ,send                              
   }
   if(s.prison||s.city){
    if(op==='quake'&&Math.abs(s.x-x)<1.4&&s.y>=y-.2){
-    s.shock+=dt*s.stats.enemySlow;
-    if(s.shock>=1.63){
-     s.shock=0;
-     if(s.y>y+.57){s.pulses++;if(s.pulses>=(arg||1)){s.pulses=0;earn();return}flash('¡Otra onda!')}
-     else{s.pulses=0;if(contact('Onda · Salta')){send('buzz');flash('¡Salta el pulso!')}if(s.done)return}
+    // Keep the crest at the plate until the jump clears it.
+    // Waiting on a double pulse must not erase the first jump.
+    if(s.paired){
+     s.shock=Math.min(1.63,s.shock+dt*s.stats.enemySlow)
+     if(s.shock>=1.63&&s.y>y+.57){
+      s.shock=0;send('bell')
+      if(++s.pulses>=(arg||1)){s.pulses=0;earn();return}
+     }
+    }else{
+     s.shock+=dt*s.stats.enemySlow;
+     if(s.shock>=1.63){
+      s.shock=0;
+      if(s.y>y+.57){s.pulses++;if(s.pulses>=(arg||1)){s.pulses=0;earn();return}flash('¡Otra onda!')}
+      else{s.pulses=0;if(contact('Onda · Salta')){send('buzz');flash('¡Salta el pulso!')}if(s.done)return}
+     }
     }
    }
-   if(!s.stun&&(s.room!==2||s.promise))for(const p of items[s.room])if(p.art==='patrol'&&near(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,.65)){s.stun=2;if(contact('Guardia · Salta','Guardia/'+p.x)){s.vx=-8;s.v=5;s.ground=false;s.wind=.45;send('buzz')}if(s.done)return}
+   if(!s.paired&&!s.stun&&(s.room!==2||s.promise))for(const p of items[s.room])if(p.art==='patrol'&&near(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,.65)){s.stun=2;if(contact('Guardia · Salta','Guardia/'+p.x)){s.vx=-8;s.v=5;s.ground=false;s.wind=.45;send('buzz')}if(s.done)return}
   }
   if(axis)s.dir=Math.sign(axis);
   if(s.paired&&op==='toss'&&s.x>x&&Math.abs(s.x-arg )<1.4)s.dir=-1
@@ -5745,7 +5782,7 @@ function sideView(c                         ,g                            ,W    
   }
   for(let i=0;i<44;i++)star((i*71+t*14)%W,(i*37+t*9)%H,2+Math.sin(i+t*4),'#fffce1');
   const [x,y,,m]=g.goal();
-  if(m==='quake')for(let i=0;i<4;i++)box(X(x+6-3.7*s.shock+i*.26),Y(y+.95-i*.18),size*.28,size*(.95-i*.18),i%2?clay:yellow);
+  if(!s.paired&&m==='quake')for(let i=0;i<4;i++)box(X(x+6-3.7*s.shock+i*.26),Y(y+.95-i*.18),size*.28,size*(.95-i*.18),i%2?clay:yellow);
  }else
  if(s.trellis){
   box(0,0,W,H,'#24514a');
@@ -5801,7 +5838,7 @@ function sideView(c                         ,g                            ,W    
   }
   still=false;
   const [x,y,,m,n]=g.goal();
-  if(m==='quake'){
+  if(!s.paired&&m==='quake'){
    at(X(x+4),Y(y),size*.045,()=>draw('maul',t));
    for(let i=0;i<4;i++)box(X(x+6-3.7*s.shock+i*.26),Y(y+.95-i*.18),size*.28,size*(.95-i*.18),i%2?clay:yellow);
    text((s.pulses+1)+' / '+(n||1),X(x),seen(Y(y+3)),20,cream)
@@ -6496,6 +6533,17 @@ function sideView(c                         ,g                            ,W    
   if(p.art==="snowRoll"){const x=X(p.x+8*g.tray(p.x));oval(x,Y(p.y+.68),size*.71,size*.71,"#e2edff");oval(x-5,Y(p.y+.9),size*.31,size*.31,"white");continue}
   if(p.art==="lanternWay"){paint(p.x,p.y,s.wallTime?"portal":"arch");continue}
   if(p.art==="hammock"||p.art==="highVine"){const drop=s.sag&&Math.abs(s.x-p.x)<1?.48:.1;line(p.art==="hammock"?yellow:"#b8eb76",6,X(p.x-1.6),Y(p.y+.62),X(p.x),Y(p.y-drop),X(p.x+1.6),Y(p.y+.62));continue}
+  if(p.art==='patrol'&&s.paired&&painter){
+   const closed=!!(s.locks&1),feet=Y(p.y+(closed?1.66:0)),left=X(p.x)
+   if(left>-4*size&&left<W+4*size){
+    c.save();c.translate(left,feet);c.globalAlpha=closed?.71:.93
+    c.save();c.translate((closed?.38:1.51)*size*Math.sin(s.enemyTime*1.3+p.x),0)
+    painter.prop(c,'guard',size*1.55,size*2.28,t);c.restore()
+    if(closed)painter.prop(c,'art:celldoor',size*2.7,size*3.1,t)
+    c.restore()
+   }
+   continue
+  }
   if(p.art==="patrol"){if(s.prison&&s.room===2&&!s.promise)continue;paint(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,"guard",1.4);continue}
   if(p.art==="restKey"){paint(p.x,p.y,"pad");if(!s.promise)paint(p.x,p.y+.5,"bigKey");continue}
   if(p.art==="platter"){const x=p.x+6*g.tray(p.x);paint(x,p.y,"meal",1.4);if(!s.paired&&!s.halt)text('¡Salta!',X(x),seen(Y(p.y+1.8)),15,cream);continue}
@@ -6661,6 +6709,25 @@ function sideView(c                         ,g                            ,W    
  // Stand beside the patient so the robe never covers the dressing.
  const treating=s.paired&&op==='pull'&&!!arg
  const patient=tx+(s.tombs&&art==='mother'?-1:1)*1.54
+ if(s.paired&&s.prison&&!s.n&&painter&&X(24)<W+4*size&&X(24)>-4*size){
+  const lift=s.phase?1:clamp(s.pushed/12,0,1)
+  c.save();c.translate(X(24),Y(3+3.64*lift))
+  painter.prop(c,'art:celldoor',size*3.89,size*4.56,t)
+  c.translate(-size*1.83,0);c.rotate(lift*Math.PI*3)
+  painter.prop(c,'gear',size*1.21,size*1.21,t);c.restore()
+ }
+ if(s.paired&&op==='quake'&&painter&&X(tx)>-size*7&&X(tx)<W+size){
+  const f=s.shock/1.63
+  if(s.prison){
+   c.save();c.translate(X(tx+4.2),Y(ty+.52*Math.sin(Math.PI*f)))
+   c.rotate(-.13*f);painter.prop(c,'cast:gigante',size*4.6,size*5.17,t);c.restore()
+  }
+  for(let i=0;i<4;i++){
+   c.save();c.translate(X(tx+.47+3.45*(1-f)+i*.55),Y(ty+.41*Math.abs(Math.sin(t*6-i))))
+   if(f>.7){c.shadowColor='#ffbb39';c.shadowBlur=size*.55}
+   painter.prop(c,s.city?'crystal':'rock',size*(1.13-.19*i),size*(1.05-.18*i),t);c.restore()
+  }
+ }
  if(s.paired&&op==='gavel'&&painter&&X(tx)>-size*5&&X(tx)<W+size){
   const beat=Math.min(1,s.shock/1.32)
   c.save();c.translate(X(tx+3.35),Y(ty))
@@ -18904,9 +18971,11 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const crank=()=>light&&s.prison&&!extra&&!s.n
+ const tremor=()=>light&&!extra&&(s.prison||s.city)&&game.goal()?.[3]==='quake'
  const fenceRun=()=>light&&s.meadow&&!extra&&!s.n
  const lambFerry=()=>light&&s.garden&&!extra&&(!s.n||s.loop)
  const saltSlide=()=>light&&s.saltRoad&&!extra&&!s.n
@@ -19467,6 +19536,14 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     :move==='slam'&&game.task()[3].slice(0,s.phase).some((b    )=>b.move==='slam'))
    if(!move||automaticBread||secondBeat||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss'&&!courier()&&!zero()&&!watchful()&&!seller()&&!fetchBalloon())now.es=''
   }
+  if(crank()){
+   now.es=s.phase?'Baja la palanca.':'Empuja la caja.'
+   now.press=s.phase&&Math.abs(s.x-28)<.66?['down']:[]
+  }
+  if(tremor()){
+   now.press=s.shock>=1.16&&s.ground?['up']:[]
+   now.es=s.shock&&!s.pulses?'Salta la onda.':''
+  }
   if(fenceRun()){
    const rail=game.goal()?.move==='jump'
    now.press=rail&&s.z>13.12&&!s.y?['up']:[]
@@ -19506,7 +19583,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // following them, don't narrate a move that will end mid-sentence.
   // Give the full instruction on hesitation. Set pieces have their
   // own approach time and get the call up front.
-  if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&!lambFerry()&&!fenceRun()&&s.n>0&&!soaring()&&!cross()&&!(s.maul&&game.goal()?.[3]==='waveJump')){
+  if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&!lambFerry()&&!fenceRun()&&!crank()&&!tremor()&&s.n>0&&!soaring()&&!cross()&&!(s.maul&&game.goal()?.[3]==='waveJump')){
    const key=s.n+'|'+s.phase+'|'+now.es
    if(pendingCue!==key||Math.abs(s.x-pendingX)+Math.abs(s.y-pendingY)+Math.abs((s.z||0)-pendingZ)>.28){
     pendingCue=key;pendingAt=wallTime();pendingX=s.x;pendingY=s.y;pendingZ=s.z||0
@@ -19518,7 +19595,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<(light?.015:.12))return;spoken=key;still=quiet=0
-   if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&!lambFerry()&&!fenceRun()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!supper()&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
+   if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&!lambFerry()&&!fenceRun()&&!crank()&&!tremor()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!supper()&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(wallTime()-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,wallTime());say(now.es,'task');return}
@@ -19633,7 +19710,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(fenceRun()?(game.goal()?.move==="jump"?1.04:1.67):lambFerry()?(s.loop?1.57:s.phase===1?1.12:1.68):saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(crank()?(s.phase?1.08:1.87):tremor()&&s.shock?.82:fenceRun()?(game.goal()?.move==="jump"?1.04:1.67):lambFerry()?(s.loop?1.57:s.phase===1?1.12:1.68):saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -19649,6 +19726,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // approach can carry the pilgrim onto the waiting raft.
    if(sealFight()&&s.arena>=2&&!axis&&thumb===-1)move=clamp((game.seal()-s.x)*3-s.vx*.07,-1,1)
    if((trialJump()||windowLift()||lambFerry()&&!s.n)&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
+   if(crank()&&!move)move=clamp(((s.phase?28:21)-s.x)*3-s.vx*.07,-1,1)
    if(supper()&&!move)move=s.phase===2?clamp((34-s.x)*3-s.vx*.07,-1,1):1
    if(echoThrow()&&!move){
     const aim=s.phase?25:s.ground&&!s.y&&!s.buffer?4.1:9

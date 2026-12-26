@@ -28,6 +28,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#befaff','#ff8a45','#22306c'], // salt
   ['#f5ffa1','#ffd064','#075765'], // river flock
   ['#fff4c8','#ffbb51','#532249'], // shortcut flood
+  ['#fffcd7','#ffbe42','#290b3a'], // Promise
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -448,6 +449,32 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
      prop('boards',dx,feet,151+i*51,55+11*i,.73+.27*lock,side*(1-lock)*(.56+.3*sway))
     }
     prop('map',(wide?441:256)*Math.cos(s.t*1.46),-116+42*Math.sin(s.t*3),94,85,1-clear,s.t*2)
+   }else if(setup.id===30){
+    land(30,1)
+    const day=Math.min(1,score*.052+exit*.87)
+    land(29,0,day)
+    const rise=exit*423,turns=score*Math.PI*2
+    const sway=Math.sin(s.t*2.2)
+    prop('cast:gigante',(wide?-367:-215)-exit*324,59+11*sway,wide?397:258,wide?367:348,1-exit,.07*sway)
+    for(const side of [-1,1]){
+     for(let i=0;i<4;i++){
+      const u=(s.travel*.029+i/4)%1,q=u*u,k=.64+q*1.83
+      const dx=side*(282+q*682),feet=-48+472*q
+      prop('art:celldoor',dx,feet,k*267,k*313,(1-exit)*Math.min(1,8*u,8*(1-u)))
+      prop('torch',dx-side*99*k,feet-87*k,81*k,117*k,1-exit)
+     }
+    }
+    prop('lock',0,23-rise,wide?319:302,wide?243:311,1-exit)
+    for(let i=0;i<5;i++){
+     const loose=Math.min(1,Math.max(0,score-i)),side=i%2?1:-1
+     const dx=(i-2)*(wide?82:66)+side*235*loose
+     const bottom=23+18*Math.sin(s.t*3+i)+loose*411
+     for(let j=0;j<3;j++)prop('chain',dx+side*loose*j*36,bottom-j*101,108,137,(1-loose)*.94,.14*sway+loose*1.77)
+    }
+    c.save();c.translate(x+beat*79*s.pick,y-(wide?92:109)+13*sway-116*exit)
+    c.rotate(turns-.68);c.shadowColor='#ffb411';c.shadowBlur=38+beat*39
+    c.translate(0,75+beat*29)
+    painter.prop(c,'bigKey',184+beat*79,174+beat*64,s.t);c.restore()
    }
   }else if(mist&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0

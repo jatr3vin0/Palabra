@@ -447,3 +447,33 @@ for(const seconds of [4.32,60]){
  assert.equal(s.lives,hearts)
  assert(!marks.includes('heartHit')&&!marks.includes('report'))
 }
+
+// A patrol cannot spend hearts under a word. Both castles let a late
+// jump catch the current ripple, including the second of a pair.
+{
+ const events=[],g=platform(entries.find(c=>c.id===30),1,k=>events.push(k)),s=g.s
+ Object.assign(s,{paired:true,engaged:true,n:2,index:2,phase:0,x:54,y:4,ground:true,locks:1})
+ const hearts=s.lives
+ for(let i=0;i<7200;i++)g.step(1/120,0)
+ assert.equal(s.lives,hearts)
+ assert.equal(s.x,54)
+ assert(!events.includes('heartHit'))
+}
+for(const id of [30,39]){
+ const events=[],src=entries.find(c=>c.id===id),g=platform(src,1,k=>events.push(k)),s=g.s
+ const index=id===30?2:1,phase=id===30?2:1
+ Object.assign(s,{paired:true,engaged:true,room:3,index,phase,n:src.sections.slice(0,3).reduce((t,r)=>t+r.words.length,0)+index})
+ const [x,y,,op,hits]=g.goal(),hearts=s.lives
+ assert.equal(op,'quake')
+ Object.assign(s,{x,y,ground:true})
+ for(let n=0;n<(hits||1);n++){
+  for(let i=0;i<7200;i++)g.step(1/120,0)
+  assert.equal(s.phase,phase)
+  assert.equal(s.pulses,n)
+  g.jump()
+  for(let i=0;i<120;i++)g.step(1/120,0)
+ }
+ assert.equal(s.phase,phase+1)
+ assert.equal(s.lives,hearts)
+ assert(!events.includes('heartHit'))
+}

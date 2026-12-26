@@ -1,6 +1,6 @@
 import {scenePath} from '../side-script.ts'
 export const prison=scenePath(30,'El Castillo de la Desesperación','El Prado del Atajo','El Castillo y los Montes',`
-El rastrillo|148
+El rastrillo|148|5|3
 4:31:3 33:73:4 56:85:7 81:112:3 115:141:4
 15:0:shard 26:0:patrol 54:4:patrol 89:0:patrol 137:0:chest
 el trabajo|Termina el trabajo de la entrada. Empuja el bloque bajo el rastrillo y baja la palanca.|Empuja desde el lado de la celda.|9:3:crate:push:21 28:3:lever:latch:1

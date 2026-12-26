@@ -81,7 +81,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
   for(let i=0;i<44;i++)star((i*71+t*14)%W,(i*37+t*9)%H,2+Math.sin(i+t*4),'#fffce1');
   const [x,y,,m]=g.goal();
-  if(m==='quake')for(let i=0;i<4;i++)box(X(x+6-3.7*s.shock+i*.26),Y(y+.95-i*.18),size*.28,size*(.95-i*.18),i%2?clay:yellow);
+  if(!s.paired&&m==='quake')for(let i=0;i<4;i++)box(X(x+6-3.7*s.shock+i*.26),Y(y+.95-i*.18),size*.28,size*(.95-i*.18),i%2?clay:yellow);
  }else
  if(s.trellis){
   box(0,0,W,H,'#24514a');
@@ -137,7 +137,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
   still=false;
   const [x,y,,m,n]=g.goal();
-  if(m==='quake'){
+  if(!s.paired&&m==='quake'){
    at(X(x+4),Y(y),size*.045,()=>draw('maul',t));
    for(let i=0;i<4;i++)box(X(x+6-3.7*s.shock+i*.26),Y(y+.95-i*.18),size*.28,size*(.95-i*.18),i%2?clay:yellow);
    text((s.pulses+1)+' / '+(n||1),X(x),seen(Y(y+3)),20,cream)
@@ -832,6 +832,17 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   if(p.art==="snowRoll"){const x=X(p.x+8*g.tray(p.x));oval(x,Y(p.y+.68),size*.71,size*.71,"#e2edff");oval(x-5,Y(p.y+.9),size*.31,size*.31,"white");continue}
   if(p.art==="lanternWay"){paint(p.x,p.y,s.wallTime?"portal":"arch");continue}
   if(p.art==="hammock"||p.art==="highVine"){const drop=s.sag&&Math.abs(s.x-p.x)<1?.48:.1;line(p.art==="hammock"?yellow:"#b8eb76",6,X(p.x-1.6),Y(p.y+.62),X(p.x),Y(p.y-drop),X(p.x+1.6),Y(p.y+.62));continue}
+  if(p.art==='patrol'&&s.paired&&painter){
+   const closed=!!(s.locks&1),feet=Y(p.y+(closed?1.66:0)),left=X(p.x)
+   if(left>-4*size&&left<W+4*size){
+    c.save();c.translate(left,feet);c.globalAlpha=closed?.71:.93
+    c.save();c.translate((closed?.38:1.51)*size*Math.sin(s.enemyTime*1.3+p.x),0)
+    painter.prop(c,'guard',size*1.55,size*2.28,t);c.restore()
+    if(closed)painter.prop(c,'art:celldoor',size*2.7,size*3.1,t)
+    c.restore()
+   }
+   continue
+  }
   if(p.art==="patrol"){if(s.prison&&s.room===2&&!s.promise)continue;paint(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,"guard",1.4);continue}
   if(p.art==="restKey"){paint(p.x,p.y,"pad");if(!s.promise)paint(p.x,p.y+.5,"bigKey");continue}
   if(p.art==="platter"){const x=p.x+6*g.tray(p.x);paint(x,p.y,"meal",1.4);if(!s.paired&&!s.halt)text('¡Salta!',X(x),seen(Y(p.y+1.8)),15,cream);continue}
@@ -997,6 +1008,25 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  // Stand beside the patient so the robe never covers the dressing.
  const treating=s.paired&&op==='pull'&&!!arg
  const patient=tx+(s.tombs&&art==='mother'?-1:1)*1.54
+ if(s.paired&&s.prison&&!s.n&&painter&&X(24)<W+4*size&&X(24)>-4*size){
+  const lift=s.phase?1:clamp(s.pushed/12,0,1)
+  c.save();c.translate(X(24),Y(3+3.64*lift))
+  painter.prop(c,'art:celldoor',size*3.89,size*4.56,t)
+  c.translate(-size*1.83,0);c.rotate(lift*Math.PI*3)
+  painter.prop(c,'gear',size*1.21,size*1.21,t);c.restore()
+ }
+ if(s.paired&&op==='quake'&&painter&&X(tx)>-size*7&&X(tx)<W+size){
+  const f=s.shock/1.63
+  if(s.prison){
+   c.save();c.translate(X(tx+4.2),Y(ty+.52*Math.sin(Math.PI*f)))
+   c.rotate(-.13*f);painter.prop(c,'cast:gigante',size*4.6,size*5.17,t);c.restore()
+  }
+  for(let i=0;i<4;i++){
+   c.save();c.translate(X(tx+.47+3.45*(1-f)+i*.55),Y(ty+.41*Math.abs(Math.sin(t*6-i))))
+   if(f>.7){c.shadowColor='#ffbb39';c.shadowBlur=size*.55}
+   painter.prop(c,s.city?'crystal':'rock',size*(1.13-.19*i),size*(1.05-.18*i),t);c.restore()
+  }
+ }
  if(s.paired&&op==='gavel'&&painter&&X(tx)>-size*5&&X(tx)<W+size){
   const beat=Math.min(1,s.shock/1.32)
   c.save();c.translate(X(tx+3.35),Y(ty))

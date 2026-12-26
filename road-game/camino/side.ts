@@ -397,14 +397,24 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   }
   if(s.prison||s.city){
    if(op==='quake'&&Math.abs(s.x-x)<1.4&&s.y>=y-.2){
-    s.shock+=dt*s.stats.enemySlow;
-    if(s.shock>=1.63){
-     s.shock=0;
-     if(s.y>y+.57){s.pulses++;if(s.pulses>=(arg||1)){s.pulses=0;earn();return}flash('¡Otra onda!')}
-     else{s.pulses=0;if(contact('Onda · Salta')){send('buzz');flash('¡Salta el pulso!')}if(s.done)return}
+    // Keep the crest at the plate until the jump clears it.
+    // Waiting on a double pulse must not erase the first jump.
+    if(s.paired){
+     s.shock=Math.min(1.63,s.shock+dt*s.stats.enemySlow)
+     if(s.shock>=1.63&&s.y>y+.57){
+      s.shock=0;send('bell')
+      if(++s.pulses>=(arg||1)){s.pulses=0;earn();return}
+     }
+    }else{
+     s.shock+=dt*s.stats.enemySlow;
+     if(s.shock>=1.63){
+      s.shock=0;
+      if(s.y>y+.57){s.pulses++;if(s.pulses>=(arg||1)){s.pulses=0;earn();return}flash('¡Otra onda!')}
+      else{s.pulses=0;if(contact('Onda · Salta')){send('buzz');flash('¡Salta el pulso!')}if(s.done)return}
+     }
     }
    }
-   if(!s.stun&&(s.room!==2||s.promise))for(const p of items[s.room])if(p.art==='patrol'&&near(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,.65)){s.stun=2;if(contact('Guardia · Salta','Guardia/'+p.x)){s.vx=-8;s.v=5;s.ground=false;s.wind=.45;send('buzz')}if(s.done)return}
+   if(!s.paired&&!s.stun&&(s.room!==2||s.promise))for(const p of items[s.room])if(p.art==='patrol'&&near(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,.65)){s.stun=2;if(contact('Guardia · Salta','Guardia/'+p.x)){s.vx=-8;s.v=5;s.ground=false;s.wind=.45;send('buzz')}if(s.done)return}
   }
   if(axis)s.dir=Math.sign(axis);
   if(s.paired&&op==='toss'&&s.x>x&&Math.abs(s.x-arg!)<1.4)s.dir=-1
