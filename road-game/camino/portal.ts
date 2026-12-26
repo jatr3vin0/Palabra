@@ -126,18 +126,29 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   if(setup.finale&&painter){
    // We break out above the roofs. Use the actual road landscape, with
    // the sky opening and the horizon dropping as the last five lights land.
-   const dawn=portalEase((turn-gates.length+6)/5)
+   const won=s.phase==='hit'&&s.right?portalEase(age/.4):s.phase==='exit'?1:0
+   const dawn=portalEase((turn-gates.length+5+won)/5)
    c.save();c.translate(L,T)
    painter.back(c,FW,FH,setup.id,0,Math.sin(s.t*.19)*44,dawn)
    c.fillStyle='rgba(40,14,62,'+(.64-.52*dawn)+')';c.fillRect(0,0,FW,FH)
    c.restore()
    const r=170+160*dawn+14*Math.sin(s.t*5)
+   if(dawn){
+    c.save();c.translate(W/2,portalEye);c.rotate(s.t*.13);c.globalCompositeOperation='lighter'
+    const beam=c.createLinearGradient(0,0,r*2,0)
+    beam.addColorStop(0,'#ffe3ab75');beam.addColorStop(1,'#ffc87400')
+    c.fillStyle=beam;c.globalAlpha=dawn
+    for(let i=0;i<16;i++){
+     c.rotate(Math.PI/8);c.beginPath();c.moveTo(0,0);c.lineTo(r*2,-34);c.lineTo(r*2,i%2?40:106);c.fill()
+    }
+    c.restore()
+   }
    const sun=c.createRadialGradient(W/2,portalEye,8,W/2,portalEye,r)
    sun.addColorStop(0,'#fffef2');sun.addColorStop(.28,'#ffe383bb');sun.addColorStop(1,'#ffa43100')
    c.fillStyle=sun;c.fillRect(W/2-r,portalEye-r,r*2,r*2)
    for(let i=0;i<6;i++){
     const a=(i*2.7+s.travel*.34)%15,u=1+a*a*.025
-    c.save();c.translate(W*.5+(i%2?1:-1)*(158+a*28),portalEye+28+a*a*1.45)
+    c.save();c.globalAlpha=Math.min(1,a*.6);c.translate(W*.5+(i%2?1:-1)*(158+a*28),portalEye+28+a*a*1.45+dawn*320)
     c.rotate((i%2?1:-1)*.08)
     painter.prop(c,'house',74*u,82*u,s.t);c.restore()
    }
@@ -247,14 +258,19 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   }
   // first portal: a hand shows how to steer
   if(s.phase==='fly'&&!s.touched){const x=W/2+Math.sin(s.t*2.4)*210;c.font='92px "Apple Color Emoji","Noto Color Emoji",system-ui';c.textAlign='center';neon('#ffffff',5,.7,()=>{c.beginPath();c.moveTo(W/2-220,900);c.lineTo(W/2+220,900)});c.fillText('👆',x,975)}
-  if(s.phase==='hit'&&age<.22){c.globalAlpha=(1-age/.22)*(s.right?.85:.5);c.fillStyle=s.right?'#ffffff':'#ff3850';c.fillRect(L,T,FW,FH);c.globalAlpha=1}
+  if(s.phase==='hit'&&age<.32){
+   const color=s.right?warm:'#ff3850',r=155+age*480
+   const flare=c.createRadialGradient(hx,hy-140,4,hx,hy-140,r)
+   flare.addColorStop(0,color+'00');flare.addColorStop(.64,color+'88');flare.addColorStop(1,color+'00')
+   c.globalAlpha=1-age/.32;c.fillStyle=flare;c.fillRect(hx-r,hy-140-r,r*2,r*2);c.globalAlpha=1
+  }
   // entering: the world the player was in bursts open
   if(s.phase==='enter'){
    const e=portalEase(age/.8),r=e*Math.max(760,FW*.75)
    if(setup.shot){c.save();c.beginPath();c.rect(L,T,FW,FH);c.arc(W/2,portalEye,r,Math.PI*2,0,true);c.clip();c.translate(W/2,portalEye);c.scale(1+e*.9,1+e*.9);c.rotate(e*.22);c.translate(-W/2,-portalEye);c.fillStyle='#0a0826';c.fillRect(-2000,-1600,5000,5000);c.drawImage(setup.shot,-last.ox,-last.oy,last.W,last.H);c.restore()}
    c.globalCompositeOperation='lighter';neon('#ffffff',10*(1-e)+2,1,()=>{c.beginPath();c.arc(W/2,portalEye,Math.max(1,r),0,6.283)});neon(glow,22*(1-e)+3,1,()=>{c.beginPath();c.arc(W/2,portalEye,Math.max(1,r*.94),0,6.283)});c.globalCompositeOperation='source-over'
   }
-  if(s.phase==='exit'||s.phase==='over'){const e=s.phase==='over'?1:portalEase(age/.5);const g=c.createRadialGradient(W/2,portalEye,0,W/2,portalEye,60+e*Math.max(900,FW));g.addColorStop(0,'#ffffff');g.addColorStop(.75,'#ffffff');g.addColorStop(1,'#ffffff00');c.globalAlpha=e;c.fillStyle=g;c.fillRect(L,T,FW,FH);c.globalAlpha=1}
+  if(!setup.finale&&(s.phase==='exit'||s.phase==='over')){const e=s.phase==='over'?1:portalEase(age/.5);const g=c.createRadialGradient(W/2,portalEye,0,W/2,portalEye,60+e*Math.max(900,FW));g.addColorStop(0,'#ffffff');g.addColorStop(.75,'#ffffff');g.addColorStop(1,'#ffffff00');c.globalAlpha=e;c.fillStyle=g;c.fillRect(L,T,FW,FH);c.globalAlpha=1}
   c.restore()
  }
  setup.sfx('warp')

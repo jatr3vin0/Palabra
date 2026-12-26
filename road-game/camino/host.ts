@@ -157,6 +157,14 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
    arriving=!finale;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
+   if(finale&&view){
+    // Keep the earned sunrise through touchdown, even on a quick exit.
+    flash=1
+    last=Object.assign(document.createElement('canvas'),{width:canvas.width,height:canvas.height})
+    last.getContext('2d')!.drawImage(canvas,0,0)
+    melting=1;meltFrom=performance.now()
+    if(!side)target=s.x
+   }
    if(view&&side&&heardLine(game.zone().name)){sceneName=game.zone().name;sceneTime=2.6;say(sceneName,'call')}
    if(!pairs)say(game.task()[0])
   })
@@ -606,9 +614,13 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    let move=thumb!==-1?(!manual||b.tunnel||s.well?lane:laneAxis(lane,b.x,b.vx)):target===null?axis:clamp((target-s.x)*3-s.vx*.07,-1,1);
    const laundry=dock&&extra&&'renderStage' in extra&&b.guide&&!b.tunnel
 
-   if(!script&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls() as any).s.v<=0&&!(controls() as any).s.y){target=null;acc=0;rest.on=true;break}
+   // Carry the leap into the approach. Picking a sign already steers
+   // the pilgrim: a new press is only needed to change course.
+   const coasting=light&&!extra&&target!==null
+   if(!script&&!coasting&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls() as any).s.v<=0&&!(controls() as any).s.y){target=null;acc=0;rest.on=true;break}
    rest.on=false;seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s as any).halo>0&&(touched||seconds>12))(s as any).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
    if(script){play();if(!script)break}else controls().step(1/120,move,held)
+   if(coasting&&s.phase>0&&game.goal())target=null
    if(light&&!finalFlight&&s.awarded===tasks.length)break
    gestureStep(1/120,held)
    if(view)footsteps(1/120)
