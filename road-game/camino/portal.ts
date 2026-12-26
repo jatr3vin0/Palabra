@@ -212,7 +212,9 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   // the word: a hologram while learning, the big reveal after the choice
   const right=gate.options.find(o=>o.right)
   // how many gates this flight has, and which one this is
-  const start=setup.finale?Math.floor(turn/5)*5:0,end=setup.finale?Math.min(start+5,gates.length):gates.length
+  const lastFive=Math.max(0,gates.length-5)
+  const start=!setup.finale?0:turn>=lastFive?lastFive:Math.floor(turn/6)*6
+  const end=!setup.finale||turn>=lastFive?gates.length:Math.min(start+6,lastFive)
   if(gates.length>1)for(let i=start;i<end;i++){const x=W/2+(i-(start+end-1)/2)*44,y=338,done=i<turn||i===turn&&s.phase==='hit';c.save();c.translate(x,y);c.rotate(Math.PI/4);c.fillStyle=done?'#ffd25a':'#070a2ccc';c.fillRect(-9,-9,18,18);neon(i===turn?'#ffffff':glow,2.4,1,()=>{c.beginPath();c.rect(-9,-9,18,18)});c.restore()}
   const holo=(size:number,y:number,color:string,word:boolean)=>{
    if(!right||size<8)return
