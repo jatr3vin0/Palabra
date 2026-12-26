@@ -204,6 +204,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero clear and whole. Brief lines. I would replay for the shutters and the presents.
 - Open — Verify the tray timing with a beginner who stops to look.
 
+## 09 · El Fuego tras el Muro
+
+- Story — The Interpreter shows the pilgrim the fire that water cannot put out. Find the oil that keeps it burning behind the wall.
+- Signature — A runaway kiln, a smoke maze or a grate that lifts you on warm air. Take the grate. The same rising heat carries you up behind the wall.
+- Curve — Plant the garden, climb the chimneys, learn to use the grates, cross the ice room, close three valves and take the dove home.
+- Big moment — Guide the drops of oil with five words as water falls. Watch the central fire grow.
+- Surprise — The wall opens. There is a second side to the hearth.
+- Replay — Look below the first grate, stop the belt and reach the upper shelf in the ice room.
+- Before — Dramatic first view but little variation down the chimneys. Four hits from fire, two during speech. Both runs took 305 s with 31 timing failures.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
