@@ -14,7 +14,7 @@
 | 12 El Camino del Muro de la Salvación | ✓ | review | — | — | 3c0b3f1f | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
 | 13 La Cruz | ✓ | review | — | — | c5031686 | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
 | 14 La Hondonada de los Tres Durmientes | ✓ | review | — | — | 7fbbb406 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
-| 15 La Colina Dificultad | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
+| 15 La Colina Dificultad | ✓ | review | — | — | cb210f0f | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
 | 16 El Cenador de la Colina | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
 | 17 El Paso del Gigante Grim | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
 | 18 El Paso de los Leones Encadenados | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
@@ -41,7 +41,7 @@
 | 39 El Río de la Muerte | ✓ | — | — | — | dc9c07a6 | — | — | 13/23 |
 | 40 La Ciudad Celestial | ✓ | — | — | — | dc9c07a6 | — | — | 7/23 |
 
-The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. Round one covers shared choices. No road has yet passed the twelve questions. Round two is in progress on road 1.
+The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. Round one covers shared choices. No road has yet passed the twelve questions. Round two reviews are provisional until the journey and comparison runs.
 
 ## What the player sees
 
@@ -315,11 +315,20 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The glider opens above the last cliff and the peak drops away.
 - Replay — Take the low path under the house to the shard, then catch the gears and train chest.
 - Before — Big scenery and good vertical movement. Hard to judge the landings. 311–312 s and 29 timing problems including a hit during speech.
+- After — A short jump catches air at the house. The cave window now glows behind the dove instead of flashing black. The cape instruction ends before takeoff.
+- Checks — 229 s both ways, 38% speech, ≥861 ms after words in films. Six matches, 18 guessing losses, six wild runs, two touch climbs, WebKit, turn, four shared roads and 92 source checks passed. Both reruns show zero cuts.
+- 1–3 — See the two destinations together. Guessing fails. A missed rail jump now waits on the spot.
+- 4–6 — All 24 heard at least three times. Room to breathe while vaulting poles. Volar comes back in flight.
+- 7–9 — The house is a launch ramp. Train, cave and a red glider above the reservoir. Bell at the refuge. The white cards could separate more from the clouds.
+- 10–12 — Hero clear both ways. Short cues. I would replay for the low shard and the train.
+- Open — Check the cliff against the best finales in round four. Recall tomorrow still needs families.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Missed rail barriers returned the cart to the start | 15, 17, 19, 23, 25, 26, 33 | Wait at the pole until a jump clears it. No second grade or heart lost. | paired on nine rides, paired-replay |
+| Flash behind dove | 15 | Fade daylight through a painted window with the opening cycle in side-view. | paths sideways at escoge |
 | Swinging chains hit during instructions | 14, 25, 34 | Contact now earns a coin once. Regenerated all three physical runs. | paired-replay and road-fair both ways, seed 7 |
 | Climb ended in midair | 14 | Extended the landing under the chain. | road-landing, replay |
 | Salta twice within five seconds | All, seen on 12 | Time by elapsed seconds and check the shortened recording even if the full instruction was heard before. | road-ear |
