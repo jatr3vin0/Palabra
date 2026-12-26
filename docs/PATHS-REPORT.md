@@ -10,7 +10,7 @@
 | 08 El Cuarto de Pasión y Paciencia | ✓ | review | — | — | 755802d3 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
 | 09 El Fuego tras el Muro | ✓ | review | — | — | 1e5cb3ba | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/25 |
 | 10 El Baño del Jardín | ✓ | review | — | — | dba31034 | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
-| 11 El Cuarto del Hombre del Rastrillo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
+| 11 El Cuarto del Hombre del Rastrillo | ✓ | review | — | — | b510e975 | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
 | 12 El Camino del Muro de la Salvación | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
 | 13 La Cruz | ✓ | — | — | — | dc9c07a6 | — | — | 20/25 |
 | 14 La Hondonada de los Tres Durmientes | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
@@ -247,11 +247,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The same crown glints above the first dusty floor.
 - Replay — Jump over a moving rake for coins and find the high basket.
 - Before — Rich wood and light, but the floor bites too often, even during speech. 294 s, 30 timing problems each way.
+- After — Two jumps tune the television and stop the sweep. The rake offers a coin overhead. Steer the basket through the rafters to reveal the crown.
+- Checks — 223–224 s, 42% voice. Six matching wins, 18 blind losses, six wild runs, both WebKit and touch runs, rotation, four shared checks and 92 equipment cases passed. Types unchanged.
+- 1–3 — Television leads to two lit jumps. Blind strategies lost. Miss a jump and try again from the floor. No rake damage.
+- 4–6 — All 24 words three times or more, 32 gates. Minimum pause 858 ms. Looking up pays at the antenna, the rake and the crown.
+- 7–9 — Each answer opens another pair of shutters. Strong finish with mira, warm sparks and the bell. The rake itself looks plainer than the workshop.
+- 10–12 — Hero clear of bar and buttons. Short calls. I would return for the moving coins.
+- Open — Check the second jump with a young player and test recall tomorrow.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Ten lost hearts, four during speech | 11 | Rakes hit a runner even during a call. The sweep now carries bonus coins, slows with armor and stops on a signal. | road-ear, road-landing, paired-replay |
 | Repeated hand presses on the quay | 10 | Landing boards the raft regardless of the tide. A short jump now clears a 2.2 shelf. | paired, road-landing |
 | Heat cost hearts during speech | 9 | Four grates threw the hero. They now lift him on warm air without losing a heart. | road-ear, paired-replay |
 | Quick taps missed a shelf | Side roads | A tap peaked at 1.78 units on a two-unit jump. Start on touch and retain more lift on early release. | paired, road-landing |
