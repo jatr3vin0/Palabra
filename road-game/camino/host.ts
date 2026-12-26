@@ -419,7 +419,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  function act(){gesturing(lastCue.grip,toward());controls().down()}
  const input={
   setLeft(v:boolean){if(running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v:boolean){if(running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
-  setJump(v:boolean){if(!running||study.open||fork)return;if(v&&!jumping)controls().jump();else if(!v&&jumping&&!extra&&s.jumps&&s.v>4)s.v*=.79;jumping=v},
+  setJump(v:boolean){if(!running||study.open||fork)return;if(v&&!jumping)controls().jump();else if(!v&&jumping&&!extra){if(side)game.releaseJump();else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
   setDown(v:boolean){if(!running||study.open||fork)return;if(v&&!down)act();down=v}
  };
  const abort=new AbortController(),options={signal:abort.signal},oldStyle=canvas.style.touchAction;
@@ -518,7 +518,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
    if(hanging()){
-    now.press=move==='serve'&&!s.y?['up']:['right']
+    const close=move==='serve'&&Math.abs(s.x-game.goal()[0])<7
+    now.press=close&&!s.y?['up']:[s.x>game.goal()[0]?'left':'right']
     now.es=move==='serve'?'Cuélgalo en el marco.':'Entra en la sala roja.'
    }
    if(candle()){
@@ -679,7 +680,13 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    let held=down||!!swipes.size
    if(dock&&held&&extra&&'renderStage' in extra&&!b.tunnel&&!b.y&&(b.z<=90||b.z>=117.1&&b.z<126||b.z>=151)&&b.cool<=0)extra.down()
    let move=thumb!==-1?(!manual||b.tunnel||s.well?lane:laneAxis(lane,b.x,b.vx)):target===null?axis:clamp((target-s.x)*3-s.vx*.07,-1,1);
-   if(!move&&(hanging()&&s.phase<2||runway()||candle()&&!s.phase))move=1
+   if(!move&&(runway()||candle()&&!s.phase))move=1
+   // Roll to the edge, then carry the jump to the frame. A player
+   // who wants to go back can still steer with either thumb.
+   if(hanging()&&!move){
+    const x=game.goal()[0]-(s.phase===2&&!s.y&&!s.buffer?5.1:0)
+    move=s.phase<2?1:clamp((x-s.x)*3-s.vx*.07,-1,1)
+   }
    const laundry=dock&&extra&&'renderStage' in extra&&b.guide&&!b.tunnel
 
    // Carry the leap into the approach. Picking a sign already steers
