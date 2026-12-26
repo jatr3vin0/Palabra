@@ -67,7 +67,10 @@ export function journey(days: number, seed: number) {
           lesson(game, k);
           const road = roadPlan(k).words.map(es => SPELLED.get(es)).filter((w): w is Word => !!w);
           road.forEach((w, i) => {
-            show(w); now += 240000 / road.length;
+            // Hold time and all eight questions constant. In the control only
+            // the eight tested objects are shown during the four-minute road.
+            if (!process.env.SHORT_ROAD || (i + 3 < road.length && (i % 6 === 1 || i % 6 === 2))) show(w);
+            now += 240000 / road.length;
             if (i % 6 === 4 || i % 6 === 5) ask(road[i - 3], game);
           });
           peak = Math.max(peak, work());
