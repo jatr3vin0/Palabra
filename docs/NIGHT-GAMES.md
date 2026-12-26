@@ -45,7 +45,7 @@
 | meteoros | ✓ | ⚠ | | | meteoros: ten different levels, collapse the carrier with a tractor lock |
 | rayo | ✓ | ⚠ | | | rayo: ten different levels, wire the trench guns into a flagship strike |
 | serpiente | ✓ | ⚠ | | | serpiente: ten different levels, bank wall rides and open the orchard with the last word |
-| honda | ✓ | | | | honda: own sounds, clean field |
+| honda | ✓ | ⚠ | | | honda: ten different levels, break the visor and return the last boulder |
 | arcoiris | ✓ | | | | arcoiris: own sounds, clean field |
 | carrera | ✓ | | | | carrera: own sounds, clean field |
 | misiles | ✓ | | | | misiles: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Honda L2, WebKit phone-check reached 8/8 but reported ResizeObserver loop completed with undelivered notifications. No observer in cascade.ts. Trace shared layout writes in games/screen.ts:292, QuestApp.tsx:431 and Fit.tsx:9, and defer a size change to animation frame if confirmed.
+- Honda, sound.ts:47–51,68–73. Cold WebKit L10 had no named gong or giantfall playback in the normal-speed win. Both started in the warmed L10 capture. Please include these two in preload.
 - Serpiente, games/coach.ts:269–281. On L1 I answered veinticuatro, then tapped the apple and waited 15 simulated seconds. The speaker still showed veinticuatro over the exit with no question pending. Consider clearing the shared prompt after feedback until the next word.
 - Rayo, sound.ts:47–51,68–73. Cold L10 on WebKit played the boom and levelup with no named confetti start. Include the popper in warmup. The level-ten luego picture was a butterfly after a caterpillar, hard to distinguish from a picture of a butterfly in isolation. Check pictos-atlas.json (single line) pairings.
 - Meteoros L10, sound.ts:47–51,68–73. The carrier collapsed on a cold WebKit win. Brick and cheer started but no named boombig start. Please include the last hit in preloading.
@@ -1282,3 +1284,29 @@ Correct pictures now count toward the harvest, trim the tail and bank turns. A f
 
 The seven wall hits in the new straight-ahead probe shed the tail without replacing the question. Three other runs hit pictures first. Ten long waits, rotations and taps preserved all hearts. Clean routes 60/60 across 720 answers, one-in-five mistakes 30/30 wins. Six reckless losses. Both contracts 140/140 combined. Watch the crowded north edge on L10 and the stale prompt reported above.
 WebKit taps and phone 10/10 each with atlas preflight correction. Reviewed 40 phone captures, 12/12 normal-speed outcomes and both ten sheets. Six field checks, no-picture, stretch and FAST clear. After a final L8 contrast adjustment, repeated both sheets, L8 taps, phone, both field checks and stretch successfully.
+
+### Honda · round two
+
+Tapped the middle picture for de nada. The boulder dropped, but the next question put Goliath back in the same canyon and repeating fire kept selecting the center. The blind armored pilot won 24/100. All ten levels passed an opening wait and rotation. After the first hit the same wait took lives on every level and ended six. At night a stray incoming stone can also take a shot intended for a picture.
+
+Considered pursuing the giant up the pass, breaking moving siege gear and returning his own volley through the last boulder. Chose the return shot. Wind and shields keep the physical sling relevant, the final sling duel exposes the last three choices, and only the spoken hit can topple the giant.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Stationary canyon boulders|yes|62|3|
+|2|Meadow lifts the hanging rocks vertically|yes|61|3|
+|3|Snow ridge, swinging ice and glass cracks|yes|67|3|
+|4|Ruined arches combine vertical lift and pendulums|yes|66|3|
+|5|Desert wind and the first thrown stones|yes|78|3|
+|6|Peaks, crystals orbit in crosswinds|yes|77|3|
+|7|Castle shield crosses the iron balls, gold pierces|yes|92|3|
+|8|Mine hoists golden blocks through a shield and wind|yes|92|3|
+|9|Night volley, moving violet gems and intercepts|yes|99|3|
+|10|Volcanic pass combines all defenses, final orange stone breaks the giant’s charge|yes|101|3|
+
+A fresh direction or a physical shot now aims each word. Neutral fire can repel a stone or hit the breastplate. Threats and the giant hold at a safe distance while listening. The pre-finale duel opens the visor. Only the next correct boulder ends the fight. Golden hits pierce a shield and can recover up to two hearts. Material impacts range from glass to anvil and the last boulder triggers the giant’s fall.
+
+The first shield sweep missed two of 720 directed taps. The last fractional frame could close a clear lane. Reserved shots now require a clear arrival window and retain the selected rock through a deflection. Three more sweeps of 720 each had no misses or wrong answers. Calculated WebKit sling pulls 300/300. All ten post-answer waits, rotations and taps preserved all hearts. 517/517 sampled effect starts had signal. Cold L10 completed 16/16 word calls, 19–640 ms to start with no overlap. Watch the shield timing on a physical phone.
+
+Final build 140/140 contracts, zero answers in 100 armored blind runs, 30/30 wins with every fifth answer wrong, five reckless losses and one stall. Both sheets and 40 phone frames reviewed, 12/12 expected normal-speed outcomes. Six inspections, NOPIC, stretch and FAST clear. WebKit tap 10/10. Voice retest completed 16/16 with no overlap, 20–663 ms. WebKit phone with atlas preflight correction passed 9/10 initially, L2 observer error above.
+Three isolated L2 reruns passed with 8/8 each. The original observer failure remains open.
