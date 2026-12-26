@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- | --- |
 | conecta | ✓ | ✓ | ⚠ | | conecta: hold through bends and restore power after a blackout |
 | parejas | ✓ | ✓ | ⚠ | | parejas: clear the chest before dealing and repair leaks with clean pairs |
-| bandejas | ✓ | ✓ | | | bandejas: ten different levels, run the market and ring the tip bell |
+| bandejas | ✓ | ✓ | ⚠ | | bandejas: protect outgoing deliveries and earn hearts from market sales |
 | aviones | ✓ | ✓ | | | aviones: ten different levels, bank into the rescue and strike the fleet |
 | piedras | ✓ | ✓ | | | piedras: ten different levels, surf the salvage trail to the waterfall gate |
 | simon | ✓ | ✓ | | | simon: ten different levels, hold the bridge with an ordered drum reply |
@@ -1617,3 +1617,22 @@ I memorized each face-up deal from the screenshot. Taps on the two cards were 35
 | 10 | Win | 85.92 | 2 | 4.10 | 1 | Six pairs per board, five deliberate misses |
 
 The queued final flip started its overlay a tick behind the lock. One countdown now controls both and fades the treasure before the deal. Added landscape phrase padding. Early shallow guesses still cost air. On deep dives a leak limits recovery until six clean pairs. Repeated visible mistakes cost a heart through the engine. Accumulated blind guesses can exhaust the tank and trigger a wave during the mismatch animation. Only levels 7–9 were replayed manually after the final pressure adjustment. All levels passed the final contracts (70 each orientation), WebKit tap and supplementary phone runs (10 each with the documented atlas substitution for phone), inspections and stretch. Both ten sheets viewed before and after, no FAST. No source type errors. Reckless play lost five runs and timed out once, no wins. Voice checked by playback events, no listening assessment.
+
+### bandejas
+
+Matched shelves on screenshots and followed played clips. L1 was an individual tap trial, L2–10 used the visual mapping driver. The opening concepto produced two media playing events at the same timestamp once. No audible duplication established. The shared slash issue above also reduced es to “he” on L1, L6 and L8. I had to infer the answer by elimination. Three taps on a two-item común order charged the last tap to anular. Replayed that timing with consultar after the fix and kept all hearts. During dispatch only duplicate taps on the outgoing or just-rejected tray are ignored. Other early choices stay buffered.
+
+| Level | Result | Seconds | Hearts | Gap s | Wrong | Observation |
+|---|---|---:|---:|---:|---:|---|
+| 1 | Win | 21.76 | 1 | 1.65 | 2 | Bought boots, quick pre-change run |
+| 2 | Win | 29.68 | 1 | 4.55 | 2 | Watched bulk delivery before changes |
+| 3 | Win | 28.98 | 2 | 3.85 | 2 | Duplicate press retest then fresh full run |
+| 4 | Win | 32.93 | 2 | 3.50 | 2 | Retried deliberate error once cart cleared |
+| 5 | Win | 38.80 | 2 | 3.50 | 3 | First spotted delayed heart display |
+| 6 | Win | 37.68 | 2 | 4.15 | 3 | Fresh replay showed +1 and heart in same deal |
+| 7 | Win | 43.34 | 1 | 3.15 | 4 | Purchased speed with receipts |
+| 8 | Win | 46.13 | 1 | 3.85 | 4 | Three lower slots accessible |
+| 9 | Win | 45.07 | 1 | 4.20 | 4 | Four automatic portions from one choice |
+| 10 | Win | 48.59 | 1 | 3.85 | 4 | 18 orders and palace win, includes 1 s observation after celebration |
+
+Two full markets with at least 18 in sales restore one missing heart before the HUD refresh, except at the finish. No customer choice awards credit twice. Early levels remain short when answered immediately. Source type check clear, 140/140 contracts, WebKit taps and supplementary phone runs 10/10 each, six reckless losses. Both ten sheets inspected before and after. No FAST or stretch and clean layout checks.

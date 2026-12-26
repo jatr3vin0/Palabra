@@ -1754,6 +1754,9 @@ export const bandejas: GameDef = mission({
       originY = 0,
       cart = 0,
       misfire = 0;
+    const maxHearts = ctx.lives;
+    // Each two full markets fund one recovery from their receipts.
+    let takings = 0, rebate = 0;
     let speed = 1,
       counter = 0,
       day = 0;
@@ -1870,6 +1873,7 @@ export const bandejas: GameDef = mission({
       if (tip) receipt += 2;
       if (level >= 7 && chain >= 2) receipt *= 2;
       counter += receipt;
+      takings += receipt;
       if (--qty[i] === 0) {
         conveyor = -1;
         tip = false;
@@ -1878,6 +1882,14 @@ export const bandejas: GameDef = mission({
           ctx.extraCoins += 5;
           ctx.fx.confetti(720);
           ctx.sfx("coins", { vol: 0.65 });
+        }
+        if ((ctx.progress + 1) % 6 === 0) {
+          if (takings >= 18 && ctx.lives < maxHearts && ctx.progress + 1 < ctx.goal) {
+            ctx.lives++;
+            rebate = 1.1 * ctx.speed;
+            ctx.sfx("power", { vol: 0.58 });
+          }
+          takings = 0;
         }
         ctx.answer(true, 120 + i * 240, 385, wave.options[i]);
         const waiting = [0, 1, 2].filter((k) => qty[k] > 0);
@@ -1903,6 +1915,7 @@ export const bandejas: GameDef = mission({
     }
     return {
       update(dt) {
+        rebate = Math.max(0, rebate - dt);
         perk = Math.max(0, perk - dt);
         misfire = Math.max(0, misfire - dt);
         const rolling = cart > 0;
@@ -2050,10 +2063,17 @@ export const bandejas: GameDef = mission({
             txt(g, i ? "9" : "15", x0 + 144, baseline, { size: wide ? 49 : 33 });
           }
         }
-        art(g, inspector ? "r-manastar" : "coin", 242, baseline, wide ? 93 : 48);
-        txt(g, String(counter), 319, baseline, { size: wide ? 50 : 34 });
+        if (rebate <= 0) {
+          art(g, inspector ? "r-manastar" : "coin", 242, baseline, wide ? 93 : 48);
+          txt(g, String(counter), 319, baseline, { size: wide ? 50 : 34 });
+        }
         art(g, hot ? "pbfire" : vehicle, 410, baseline, wide ? 86 : 45);
         txt(g, "×" + (hot ? 2 : 1) * (chain >= 4 ? 2 : 1) * (level >= 7 && chain >= 2 ? 2 : 1), 481, baseline, { size: wide ? 40 : 28 });
+        if (rebate > 0) {
+          const u = rebate / (1.1 * ctx.speed);
+          art(g, "e-sparkles", 287, baseline, 106 + 24 * Math.sin(u * Math.PI), { alpha: u });
+          txt(g, "+1", 288, baseline - (1 - u) * 31, { size: 56, color: "#fffbd2", stroke: "#ae1939", sw: 6 });
+        }
         if (perk > 0) {
           const f = 1 - perk;
           for (let i = 0; i < 7; i++) {
@@ -2144,6 +2164,12 @@ export const bandejas: GameDef = mission({
         }
         const j = order.findIndex((_, k) => Math.abs(x[k] - p.x) < 107 && Math.abs(y[k] - p.y) < 94);
         if (j < 0) return;
+        // Quantity is automatic. Do not charge the tail of a multi-tap
+        // against a new ticket while the original tray is still in flight.
+        if (arm > 0 && (served === j || (misfire > 0 && missed === j))) {
+          queueClick();
+          return;
+        }
         if (arm > 0 || conveyor >= 0) {
           if (conveyor < 0) { nextTray = j; dropAt = -1; }
           queueClick();
