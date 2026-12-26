@@ -25,7 +25,7 @@ Made by the machine on 25 Dec 2026, not by memory: every road was driven from be
 | 14 | La Hondonada de los Tres Durmientes | 69 | [x] | [x] | [x] | [x] |
 | 15 | La Colina Dificultad | 59 | [x] | [x] | [x] | [x] |
 | 16 | El Cenador de la Colina | 65 | [x] | [x] | [x] | [x] |
-| 17 | El Paso del Gigante Maul | 71 | [x] | [x] | [x] | [x] |
+| 17 | El Paso del Gigante Grim | 71 | [x] | [x] | [x] | [x] |
 | 18 | El Paso de los Leones Encadenados | 68 | [x] | [x] | [x] | [x] |
 | 19 | El Palacio Hermoso | 76 | [x] | [x] | [x] | [x] |
 | 20 | El Valle de la Humillación | 64 | [x] | [x] | [x] | [x] |

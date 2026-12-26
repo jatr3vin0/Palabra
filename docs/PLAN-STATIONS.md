@@ -29,7 +29,7 @@ A second pass (theme fit) will swap words between neighbouring stations so a pla
 | 15 | La Hondonada de los Tres Durmientes | new | B1 | 1708–1829 | stealth | wake the right one; do not wake the others |
 | 16 | La Colina Dificultad | existing | B1 | 1830–1951 | climb | climb the hill |
 | 17 | El Cenador de la Colina | new | B1 | 1952–2073 | rest-review | rest and review: a gentle revision stop |
-| 18 | El Paso del Gigante Maul | new (Part II) | B1 | 2074–2195 | boss | a boss with many phases |
+| 18 | El Paso del Gigante Grim | new (Part II) | B1 | 2074–2195 | boss | a boss with many phases |
 | 19 | El Paso de los Leones Encadenados | new | B1 | 2196–2317 | stealth | timing: cross when the chain is slack |
 | 20 | El Palacio Hermoso | existing | B1 | 2318–2439 | match | welcome: pictures and words |
 | 21 | El Valle de la Humillación | existing | B1 | 2440–2561 | boss | Apollyon |

@@ -117,7 +117,7 @@ TanStack Start + React 19 + Tailwind 4 + Bun + Vite 7. The quest is a **custom C
 | 15 | La Hondonada de los Tres Durmientes | stealth | B1 |
 | 16 | La Colina Dificultad | climb | B1 |
 | 17 | El Cenador de la Colina | rest-review | B1 |
-| 18 | El Paso del Gigante Maul | boss | B1 |
+| 18 | El Paso del Gigante Grim | boss | B1 |
 | 19 | El Paso de los Leones Encadenados | stealth | B1 |
 | 20 | El Palacio Hermoso | match | B1 |
 | 21 | El Valle de la Humillación | boss | B1 |
@@ -378,12 +378,12 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 9. [~] The same pretend beginner plays again: before and after side by side. Then **the audit the owner asked for**: what can still be better, done, checked again; then the owner plays stops 1 to 3. **The audit (26 Dec), found and fixed so far:** the title had no English; the results came without help; ~170 app texts were only Spanish; 335 spoken lines had a hole in their meaning (108 left: names, Bible verses, exam labels); letters in the word bar shrank to 8 points sideways; a new word's big picture lay on its own text; "tira de la palanca" was explained as "pull of the lever"; signs on roads 1 and 2 slid behind the word bar; "Escucha" had its English twice.
 
 **THE BOOK CHECK** (step 5h, owner 26 Dec; after 5g and before 5f, because it can change things that 5f must check). His words: "check the book's pilgrims progress and Christiana by John Bunyan only. The originals. To see what we are lacking or need to change to keep it more true to the storyline ... So the kids not only learned the Spanish, but also the story line". The source is the original text of both parts, nothing retold:
-1. [ ] Both parts read from beginning to end; a table in `docs/BOOK-CHECK.md`: what happens in the book, in order, with place, people and things | where it is in our game (stop, road, game, story card) | right, missing, wrong or in the wrong order | what we do about it.
-2. [ ] The 41 places stand in the order of the book and have their right names; every road shows what happens on that stretch.
-3. [ ] The people say and do what they do in the book (Evangelist, Obstinate, Pliable, Help, Worldly Wiseman, Good-will, Interpreter, the three Shining Ones, Watchful, Discretion, Prudence, Piety, Charity, Apollyon, Faithful, Talkative, Hopeful, By-ends, Giant Despair, the Shepherds, Ignorance; second part: Christiana, Mercy, the four boys, Great-heart, Honest, Ready-to-halt, Feeble-mind, Despondency and Much-afraid, Valiant-for-truth, Stand-fast, Madam Bubble).
-4. [ ] The girl's journey is Christiana's where the second part tells it differently.
+1. [x] Both parts read from beginning to end; a table in `docs/BOOK-CHECK.md`: what happens in the book, in order, with place, people and things | where it is in our game (stop, road, game, story card) | right, missing, wrong or in the wrong order | what we do about it. **Done 26 Dec, place by place:** `docs/BOOK-CHECK.md` (every place, person and thing looked up in the text, with its line).
+2. [x] The 41 places stand in the order of the book and have their right names; every road shows what happens on that stretch. **Result:** 39 of 41 stand in the order of the book, two pairs are turned round and stay so (reason in the file). One wrong name: stop 18 is Giant **Grim**, not Maul (map, roads, voice).
+3. [~] The people say and do what they do in the book (Evangelist, Obstinate, Pliable, Help, Worldly Wiseman, Good-will, Interpreter, the three Shining Ones, Watchful, Discretion, Prudence, Piety, Charity, Apollyon, Faithful, Talkative, Hopeful, By-ends, Giant Despair, the Shepherds, Ignorance; second part: Christiana, Mercy, the four boys, Great-heart, Honest, Ready-to-halt, Feeble-mind, Despondency and Much-afraid, Valiant-for-truth, Stand-fast, Madam Bubble). **Built 26 Dec:** nine stops had the wrong person beside them on the map (Pliable at the Flatterer, Charity in Beulah ...); each has the right one now. Those who are not in the game yet are listed for the story videos.
+4. [~] The girl's journey is Christiana's where the second part tells it differently. **26 Dec:** six places are hers (11, 12, 18, 24, 27, 38). Open, for the story videos: in the book she has no burden.
 5. [ ] The story is told in few easy words with pictures, every word spoken; no long texts.
-6. [ ] The owner's own additions stay and are marked as such: armor that gets better in eight steps, coins, power-ups, arcade games.
+6. [x] The owner's own additions stay and are marked as such: armor that gets better in eight steps, coins, power-ups, arcade games. Listed in `docs/BOOK-CHECK.md`.
 
 **THE COMPLETE CHECK** (step 5f; starts when 5b, 5e and 5g are done; run on the very build that goes to the phone). A line is ticked only with "all of all", never from a sample:
 1. [ ] 550 of 550 levels **played to the end** (won), upright and sideways: no crash, no stop, no level that cannot be won.

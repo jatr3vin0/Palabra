@@ -41,8 +41,8 @@ Make the 40 stretches feel different (a new hazard, rhythm or set-piece every ti
 | 13 | La Cruz → La Hondonada de los Tres Durmientes | Quiet grassy hollow, three sleeping figures, chains in the grass |
 | 14 | La Hondonada de los Tres Durmientes → La Colina Dificultad | Steep switchbacks and slopes |
 | 15 | La Colina Dificultad → El Cenador de la Colina | Leafy shelter built into a switchback, a bench overlooking the climb |
-| 16 | El Cenador de la Colina → El Paso del Gigante Maul | Broken ravine for Maul's encounter with Great-heart |
-| 17 | El Paso del Gigante Maul → El Paso de los Leones Encadenados | Narrow moonlit causeway between the lions, the gatekeeper's lantern ahead |
+| 16 | El Cenador de la Colina → El Paso del Gigante Grim | Broken ravine for Maul's encounter with Great-heart |
+| 17 | El Paso del Gigante Grim → El Paso de los Leones Encadenados | Narrow moonlit causeway between the lions, the gatekeeper's lantern ahead |
 | 18 | El Paso de los Leones Encadenados → El Palacio Hermoso | Palace with pillars and gold roofs |
 | 19 | El Palacio Hermoso → El Valle de la Humillación | Dark valley, Apollyon |
 | 20 | El Valle de la Humillación → El Valle de Sombra de Muerte | Dark trail between a bog and a sheer drop, safe patches in the fog |
@@ -66,7 +66,7 @@ Make the 40 stretches feel different (a new hazard, rhythm or set-piece every ti
 | 38 | Los Jardines de Beulah → El Río de la Muerte | Wide dark crossing, moving water, the city's lights on the far bank |
 | 39 | El Río de la Muerte → La Ciudad Celestial | Golden gates and light |
 
-Difficulty over the whole road: stretches 0–7 gentle (a 7-year-old can finish them), 8–19 moderate, 20–31 demanding, 32–39 hard; bosses at stretches leading to Gigante Maul (k=17), Apolión (k=20), the Castillo de la Desesperación (k=31) and the final river (k=39).
+Difficulty over the whole road: stretches 0–7 gentle (a 7-year-old can finish them), 8–19 moderate, 20–31 demanding, 32–39 hard; bosses at stretches leading to Gigante Grim (k=17), Apolión (k=20), the Castillo de la Desesperación (k=31) and the final river (k=39).
 Repeating landscapes (rivers, mountains, fog, caves, gardens) must each get their own twist — not a palette swap.
 
 ## 3. Game design requirements
