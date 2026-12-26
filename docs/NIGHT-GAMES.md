@@ -31,7 +31,7 @@
 | zona | ⚠ | | | | zona: own sounds, clean field |
 | aventura | ✓ | | | | aventura: own sounds, clean field |
 | barriles | ✓ | | | | barriles: own sounds, clean field |
-| invasores | | | | | |
+| invasores | ⚠ | | | | invasores: own sounds, clean field |
 | neon | | | | | |
 | bloques | | | | | |
 | campanas | | | | | |
@@ -59,6 +59,8 @@
 | crucigrama | | | | | |
 
 ## For Claude
+
+- Invasores also shows the games/padStart.ts:192,206–207,221–224 demo covering the first three pictures. Frame 103 visually confirmed in portrait L1 and landscape L10. Same fix as Zona below.
 
 - Zona, games/padStart.ts:192,206–207,221–224. Run LEVEL=1 node scripts/inspect/games.cjs p 0/1 10 zona and save canvas at frame 103. Reproduced visually in portrait L1 and landscape L10. The translucent demo of three saucers covers the lower half of each first answer as the game starts underneath. Finish fading before updating the game. Also check the first press during the fade.
 
@@ -105,3 +107,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **zona** Gun stream stops for live word towers. Larger pictures, clear reticle, missile tracks the chosen tower at the edge of the canyon. Distinct wing guns, drone, blockade, shield and treasure sounds. WebKit L10 uva scored with three hearts. 34 contract passes. All six inspections flag 9.1% coverage during shared demo fade, no other findings. See For Claude.
 - **aventura** WebKit oficina had six repeated note events in the recent log. Separated ground, lift, egg, brick, key, checkpoint and guardian cues from Spanish. Alfombra triggered the arc, grass steps, glock and landing. Retired stale prompt. Map and platformer inspected together. Inspector opens world 1 stage 1 irrespective of LEVEL. ten uses eight worlds and repeats the first two pairs at 9 and 10, so these are not ten unique stages. 28 contract cases, six clean inspections.
 - **barriles** Moved larger pictures above the rider and painted hammer. Corrected flawless bonus after misses. Solver presses grab instead of returning ignored coordinates. Added chain, footsteps, ladders, rolling impacts and spark cues. WebKit 10 hasta mañana then escribe hit twice, returned iron balls and awarded the hammer. Cold first chain missing. 40 contract cases, six clean inspections.
+- **invasores** Paused hidden bullets while docking and kept gap drags separate from fire after a failed six-second reminder check. Three straight 28-case passes. Bigger depot pictures, march, turns, fleet rows, repairs and enemy shots have distinct cues. WebKit moneda charged a triple beam. Six inspections flag shared fade coverage (8.3–14.3%). See For Claude.
