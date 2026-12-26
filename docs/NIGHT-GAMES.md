@@ -27,7 +27,7 @@
 | bombas | ✓ | ⚠ | | | bombas: ten different levels, bank bent blasts and breach the keeper’s vault |
 | defensor | ✓ | ✓ | | | defensor: ten different levels, evacuate the valley and defend three shelters |
 | justa | ✓ | ⚠ | | | justa: ten different levels, bank the dive and protect three nests |
-| ladrillos | ✓ | | | | ladrillos: own sounds, clean field |
+| ladrillos | ✓ | ⚠ | | | ladrillos: ten different levels, bank through ten forts to free the prisoners |
 | zona | ⚠ | | | | zona: own sounds, clean field |
 | aventura | ✓ | | | | aventura: own sounds, clean field |
 | barriles | ✓ | | | | barriles: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Ladrillos, sound.ts:47–51,68–73. L10 WebKit fresh win captured two named chain starts for the three intermediate keys, no named giantfall or confetti on the last key and release. Include in the shared warmup. All 16 spoken words played.
 
 - Justa, art.ts:10–23,40–41 and games/paint.ts:107. With several WebKit runs active, the first portrait ten.cjs capture for L2 used the fallback until the second frame. The first L5 rider also used fallback art. Both loaded in the phone shots. Prioritize the active background and mount before warming the other arenas. A normal cold L10 WebKit win had all 16 words but no named thunder or confetti in the launch trace. See sound.ts:47–51,68–73 for first-use decoding.
 
@@ -825,3 +827,30 @@ Removed mismatched color calls, competing egg and bat announcements and the arro
 200/200 contracts, 0/1,500 armored fixed-position wins in three fresh batches, ten WebKit taps, three passes of all ten phone levels with atlas correction in separate browsers. I ended a hung extra multi-context browser and repeated separately. No source, inspector, stretch, NOPIC or FAST flags. A ten.cjs startup timed out under load, rerun succeeded. Reviewed both sheets, 40 phone frames, normal wins and losses 1/5/10 both ways. Four reckless losses, two stalls, no wins. Good pilots still finished with full hearts throughout, revisit pressure in round three.
 
 Wing beats, landings, hits, glass, gust warning, spring, coins, fire, wave bell and final drum. WebKit sampled 489/489 sources with signal during development. Both L10 wins played all 16 exact words to completion without overlap, final playback delay 17–378 ms. Cold one-shots and a fallback frame flagged above. No physical speaker test.
+
+### 26 · Ladrillos, round two
+
+I tapped cesta, banked the next return into boca and stopped to listen to vende. The ball went past the paddle and I lost a heart. On the first view there is a drifting circle but no clear destination. Every wall has the same silhouette, giant and background. Automatic centered returns can score a word with no new intent.
+
+Considered a scrolling tunnel, a series of tiny bank-shot rooms, or a siege of ten strongholds. Chose the siege because a single rally can open a physical breach, earn a different weapon and ultimately free the prisoners.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Low meadow fort, sentry, fixed doors and a single swinging lock|yes|51|3|
+|2|Windmill, crow and crate towers, sliding doors widen the ram|yes|57|3|
+|3|Blue dragon, split ice staircase, staggered doors and two keys|yes|73|3|
+|4|Lagoon, timber piles and bobbing doors with wide and frost bonuses|yes|86|3|
+|5|Brass fairground, giant behind bars, shield against rocks and three moving chains|yes|59|3|
+|6|Canyon arch, machine guard and forked volleys|yes|65|3|
+|7|Night ogre, timed shutters and a rock shield|yes|77|3|
+|8|Steel portal and flying sentry, ice slows the barrage while doors rise and fall|yes|82|3|
+|9|Fire dragon, broken lava peaks, split volleys and falling stones|yes|62|3|
+|10|Doubting Castle, Giant Despair, moving shutters, twin fire, shield and four chains|yes|64|3|
+
+The last chain now exposes the final word. Ringing all three doors shows the first action without pointing to the right one. A wrong shot cracks one of the three crystals, shortens the paddle and sends a rock down. Three good shots repair a crystal and can restore a heart. Tapped luna sideways, waited through viejo, then took the old car, still three hearts. Tapped the L10 lock, watched the shield stop a rock and the first key vanish in a blast. A very shallow return can take several seconds to reach the beam.
+
+The old blind rally won 12/500 armored trials. It still got one lucky L2 win after protection. Central catches now hold for a fresh shot. Observed 0/1,500 wins in three new batches. All 30 recovery trials won with every fifth call wrong starting on the third. In earlier L8 and L10 trials even correct play could submit a neighbor. Reproduced on a glancing save with a shutter closed. Matched the collision to the projected contact, left a full key step at the tip and require a steady 65 ms line. No failures in 200 extra late-level trials.
+
+Final 140/140 contracts, ten WebKit taps and ten phone passes with the atlas correction. Six reckless losses. No inspection, stretch, missing-picture, FAST or source flags. Reviewed the two ten-level sheets, all 40 phone captures, normal 1/5/10 wins and losses both ways. L1 still short at 48–53 s for a practiced pilot and L4 can take longer than L5. WebKit sampled 709/709 running sources with signal. All 16 L10 words completed without overlap, first at 782 ms on the page clock, then 17–44 ms after the calls. Brick, ram, gate and fall sounds ducked to 0.36 during speech. Cold one-shots above.
+
+Open for round three. Two fresh WebKit sweeps across all ten levels passed a 35 s simulated wait, rotation, picture tap, another 35 s wait and second tap, with two correct and three hearts each time. On a third sweep the first tap at L6 timed out after rotation. Ten isolated L6 first taps passed. Alternating 5 and 6 reproduced the timeout after five sessions, but a rerun instrumented to capture the failure passed all three transitions and 7–10. No confirmed cause. Check on device with a retained save.

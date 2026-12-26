@@ -5,8 +5,7 @@ import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Round, Pt } from "../engine";
 import { drawArt } from "../art";
-import { stage } from "../stage";
-import { art, fill, hasArt, light, scene, stones } from "./paint";
+import { art, fill, hasArt, light, scene, stones, who } from "./paint";
 import { clamp } from "../draw";
 import { actor, line, oval, ring, runner, slab, type G } from "./field";
 import { debris, dread, poly, sky, text } from "./art";
@@ -31,7 +30,9 @@ const py = 822,
   left = 27,
   right = 693,
   top = 196,
-  reach = 1.3;
+  reach = 1.3,
+  // Leave enough room for a whole eight-unit key step at the shortest paddle tip.
+  scoringFace = .84, neutral = .12;
 const LOOK = [
   { sky: ["#8fc7e8", "#f6e3b4", "#c9b07a"], brick: ["#b9836a", "#a8725c", "#c89478"], hill: "#7f9a62" },
   { sky: ["#f0a86a", "#f9dca2", "#b98a5a"], brick: ["#9a6a72", "#8a5a66", "#ad7a80"], hill: "#8a6a52" },
@@ -45,6 +46,30 @@ export function masonry(c: GameCtx) {
     zone = Math.min(4, Math.floor((level - 1) / 2)),
     look = LOOK[zone],
     bits = debris();
+  const [land, tower, masonry, keeper, missile] = [
+    ["g1", "keep", "brick", "guardia", "ironball"],
+    ["r28", "r-windmill", "crate", "r-crow", "ballgreen"],
+    ["snow", "pbcastle", "platsnow", "dragonblue", "snowball"],
+    ["lagoon", "r-hiddenhouse", "platwood", "crocshut", "ballblue"],
+    ["r23", "r-lockgate", "platbrass", "goliat-3", "ballyellow"],
+    ["desert", "r-arch", "stoneblock", "robotguard", "ballred"],
+    ["night", "r-castle", "platstone", "ogro-1", "ballviolet"],
+    ["cyber", "portal", "platsteel", "dragonviolet", "ironball"],
+    ["volcano", "burnthouse", "platlava", "dragonred", "ballred"],
+    ["r30", "keep", "stoneblock", "giant1", "ballyellow"],
+  ][level - 1];
+  const towers = [
+    [3,3,2,1,1,1,2,3,3], [1,3,5,2,1,2,5,3,1],
+    [6,4,3,1,0,1,3,4,6], [5,2,5,0,1,0,5,2,5],
+    [2,6,2,2,1,2,2,6,2], [6,5,1,0,0,0,1,5,6],
+    [2,3,6,1,1,1,6,3,2], [6,1,4,2,0,2,4,1,6],
+    [3,6,4,1,2,1,4,6,3], [6,3,6,2,2,2,6,3,6],
+  ][level - 1];
+  const seals = level < 3 ? 1 : level < 5 ? 2 : level < 10 ? 3 : 4;
+  let finalShot = false, intent = false, listen = 0, freeze = 0, buffered = false;
+  let shards = 0, guard = 0, stunned = 0, shock = 0, impactX = 360;
+  let lined = -1, focus = 0, hook = false;
+  const full = c.lives;
   const heard = new Map<string, number>();
   function cue(name: Parameters<GameCtx["sfx"]>[0], px: number, vol = 0.45) {
     const now = performance.now();
@@ -72,7 +97,7 @@ export function masonry(c: GameCtx) {
     red = 0,
     rage = 0,
     boss = false,
-    chains = 3,
+    chains = seals,
     free = 0,
     throwIn = 3,
     touched = false,
@@ -82,24 +107,24 @@ export function masonry(c: GameCtx) {
     shut: { i: number; age: number; ok: boolean } | undefined;
   // Two towers, a curtain wall and battlements: 9 columns, tall at the sides and the middle.
   for (let col = 0; col < 9; col++) {
-    const high = [5, 5, 4, 2, 2, 2, 4, 5, 5][col]; // low in the middle: the giant leans on it and looks at you
+    const high = towers[col];
     for (let row = 0; row < high; row++) bricks.push({ x: 56 + col * 76, y: 416 - row * 38, hue: (col * 2 + row) % 3, fall: 0 });
   }
   const total = bricks.length;
   const half = () => (wide > 0 ? 138 : small > 0 ? 66 : 104 - level * 1.5);
   const speed = () => (430 + level * 13 + Math.min(returns, 8) * 14) * (wide > 6 ? 0.85 : 1);
   function door(i: number, when = t): Pt {
-    const slide = zone === 0 ? 0 : zone === 2 ? 16 : 34;
+    const slide = level === 1 ? 0 : level === 2 ? 12 : zone === 2 ? 16 : 28;
     return {
       x: 130 + i * 230 + Math.sin(when * (0.8 + level * 0.04) + i * 1.9) * slide,
-      y: 520 + (zone === 4 ? Math.sin(when * 1.2 + i * 2.1) * 26 : 0),
+      y: 526 + (level === 3 ? (i === 1 ? -16 : 25) : level === 4 || level === 8 || zone === 4 ? Math.sin(when * 1.2 + i * 2.1) * 26 : 0),
     };
   }
-  const lockAt = (when = t): Pt => ({ x: 360 + Math.sin(when * (0.8 + level * 0.05)) * 215, y: 470 });
+  const lockAt = (when = t): Pt => ({ x: 360 + Math.sin(when * (.57 + level * .048)) * (level < 3 ? 97 : 210), y: 500 + (level >= 5 ? 48 * Math.sin(when * 1.5) : 0) });
   const spots = () => (boss ? 1 : call && wait <= 0 ? 3 : 0);
   const spot = (i: number, when = t) => (boss ? lockAt(when) : door(i, when));
   // Stormy nights slam a shutter over one door at a time. The ball only bounces off it.
-  const shuttered = (i: number, when = t) => zone === 3 && !boss && Math.floor(when / 1.5) % 5 === [0, 2, 4][i];
+  const shuttered = (i: number, when = t) => (zone === 3 || level === 10) && !boss && !finalShot && Math.floor(when / 1.5) % 5 === [0, 2, 4][i];
   function angleTo(i: number, bx: number, delay = 0) {
     let when = t + delay,
       p = spot(i, when);
@@ -145,7 +170,7 @@ export function masonry(c: GameCtx) {
     for (const off of [i < 0 ? 0.97 : angleTo(i, l.x, l.time) / reach, 0.97, -0.97, 0.45, -0.45, 0.25, -0.25]) {
       const px = clamp(l.x - off * h, -30, 750),
         real = (l.x - px) / h;
-      const lock = Math.abs(real) < 0.92 ? lockOn(real * reach, l.x, l.time) : -1;
+      const lock = (boss || Math.abs(real) > neutral) && Math.abs(real) < scoringFace ? lockOn(real * reach, l.x, l.time) : -1;
       if (i >= 0 && lock === i) return px;
       const tip = Math.abs(real) > 0.94,
         near = Math.min(...[0, 1, 2].slice(0, spots()).map((k) => Math.abs(angleTo(k, l.x, l.time) - real * reach)));
@@ -157,14 +182,19 @@ export function masonry(c: GameCtx) {
     return safe;
   }
   function next() {
-    if (c.progress >= c.goal) {
+    if (!finalShot && c.progress === c.goal - 1) {
       boss = true;
       rage = 1;
       shake = 0.6;
-      c.setPrompt({ say: "", sub: "🔒" });
+      c.setPrompt({ say: "" });
       cue("giantlaugh", 360, 0.65);
       return;
     }
+    intent = hook = false;
+    lined = -1;
+    focus = 0;
+    listen = 4;
+    buffered = false;
     call = c.round(3);
     // A ball already in the air was aimed at the old doors. It may not choose for the new ones.
     b.lock = -1;
@@ -177,7 +207,16 @@ export function masonry(c: GameCtx) {
     ball.lock = i;
   }
   function serve() {
-    if (!ready || drain > 0 || free || c.over) return;
+    if (free || c.over) return;
+    if (drain > 0) { buffered = true; return; }
+    if (!ready) {
+      // A second press reels in a descending ball, never chooses a door.
+      const l = landing();
+      if (l) goto = l.x;
+      cue("tick", x, .33);
+      return;
+    }
+    intent = true;
     const i = lockOn(angle, b.x);
     ready = false;
     launch(b, i < 0 ? angle : angleTo(i, b.x), i);
@@ -186,13 +225,14 @@ export function masonry(c: GameCtx) {
   // A picture tap aims at the moving door, including the next return from the paddle.
   // A late tap may miss the catch, but cannot accidentally choose its neighbour.
   function aimAt(word: Round["target"]) {
-    if (!call || wait > 0 || drain > 0 || boss) return;
+    if (!call || wait > 0 || boss) return;
     const i = call.options.indexOf(word);
     if (i < 0) return;
-    touched = true;
+    intent = touched = true;
     if (ready) {
       angle = angleTo(i, b.x);
       serve();
+      if (!ready) launch(b, angle, i);
     } else if (b.vy > 0) goto = steer(i);
   }
   navigate(c, aimAt, aimAt);
@@ -212,10 +252,33 @@ export function masonry(c: GameCtx) {
     }
     const ok = call.options[i] === call.target;
     c.answer(ok, p.x, p.y);
-    c.setPrompt({ say: "", sub: ok ? "✦" : "↶" });
+    c.setPrompt({ say: "" });
+    impactX = p.x;
+    shock = .52;
+    freeze = .054;
+    intent = false;
     shut = { i, age: 0, ok };
     if (ok) {
       streak++;
+      if (finalShot) {
+        free = .001;
+        drops.length = extras.length = 0;
+        c.fx.confetti(c.W);
+        cue("confetti", p.x);
+      }
+      if (streak % 3 === 0 && shards) {
+        shards--;
+        if (c.lives < full) c.lives++;
+        cue("harp", p.x);
+      }
+      if (level === 2 || level === 4) wide = 5.6;
+      if (level === 3 || level === 4 || level === 8) stunned = 2.8;
+      if (level === 5 || level === 7 || level === 10) guard = 1;
+      if (level === 6 || level >= 9) {
+        for (const k of [-1, 1]) if (extras.length < 4)
+          extras.push({ x:p.x, y:p.y - 52, vx:k * speed() * .62, vy:-speed() * .78, lock:-1 });
+        cue("magic", p.x);
+      }
       fire = 1.5;
       returns = 0;
       shake = 0.45;
@@ -232,31 +295,48 @@ export function masonry(c: GameCtx) {
       rage = 1;
       small = 5;
       wide = 0;
+      guard = 0;
+      stunned = 0;
       drops.push({ x: p.x, y: p.y + 40, kind: "rock" });
+      if (++shards >= 3 && !c.over) {
+        c.fx.burst(x, py, "#ff7c51", 50);
+        c.finish(false);
+      }
     }
-    wait = ok ? 1.05 : 1.2;
+    wait = ok ? 1.48 : 1.6;
   }
   function hitLock(ball: Ball) {
     const p = lockAt();
     ball.lock = -1;
     ball.vy = Math.abs(ball.vy);
+    hook = false;
     chains--;
+    freeze = .065;
+    impactX = p.x;
+    shock = .52;
     shake = 0.5;
     rage = 1;
     bits.add(p.x, p.y, "#c9a64a", 18, 1.2);
     cue(chains ? "chain" : "giantfall", p.x, 0.7);
     c.fx.burst(p.x, p.y, "#ffe37a", 36);
     if (chains <= 0) {
-      free = 0.001;
+      boss = false;
+      finalShot = true;
+      wait = .92;
       drops.length = extras.length = 0;
-      c.fx.confetti(c.W);
-      cue("confetti", 360);
     }
   }
   function fly(ball: Ball, dt: number) {
     const steps = Math.ceil((speed() * dt) / 8);
     if (Math.abs(ball.vx) < 12) ball.vx = ball.vx < 0 ? -12 : 12;
     for (let k = 0; k < steps; k++) {
+      if (ball === b && ball.lock >= 0 && ball.vy < 0 && spots()) {
+        // Follow the moving frame until impact, even on a steep cross-court bank.
+        const p = spot(ball.lock);
+        const a = Math.atan2(p.x - ball.x, Math.max(1, ball.y - p.y));
+        ball.vx = Math.sin(a) * speed();
+        ball.vy = -Math.cos(a) * speed();
+      }
       ball.x += (ball.vx * dt) / steps;
       ball.y += (ball.vy * dt) / steps;
       if (ball.x < left || ball.x > right) {
@@ -280,7 +360,9 @@ export function masonry(c: GameCtx) {
             if (boss) hitLock(ball);
             else smash(i, ball);
             if (free || c.over) return;
-          } else if (fire <= 0 && ball.y > p.y) {
+          } else if (ball.lock >= 0 && i !== ball.lock) {
+            continue;
+          } else if (ball.y > p.y) {
             cue("wood", ball.x);
             // A loose ball bounces off without choosing anything.
             ball.lock = -1;
@@ -300,17 +382,40 @@ export function masonry(c: GameCtx) {
         if (q.fall || Math.abs(ball.x - q.x) > 37 + r || Math.abs(ball.y - q.y) > 18 + r) continue;
         q.fall = 0.001;
         if (Math.random() < 0.2) drops.push({ x: q.x, y: q.y, kind: Math.random() < 0.3 ? "wide" : "coin" });
-        cue("brick", q.x);
+        cue(level === 3 ? "glass" : level === 4 || level === 2 ? "wood" : level === 8 ? "metal" : "brick", q.x);
         if (fire <= 0) {
           if (Math.abs(ball.x - q.x) / 37 > Math.abs(ball.y - q.y) / 18) ball.vx = Math.sign(ball.x - q.x) * Math.abs(ball.vx);
           else ball.vy = Math.sign(ball.y - q.y) * Math.abs(ball.vy);
         }
         break;
       }
+      // Use the same intersection as landing() and the projected aim dots.
+      // Even a few pixels of integration past the beam can turn a save into an answer.
+      if (ball.vy > 0 && ball.y >= py - 28 && ball.y - ball.vy * dt / steps < py - 28) {
+        const contact = mirror(ball.x - (ball.y - py + 28) * ball.vx / ball.vy);
+        if (Math.abs(contact - x) < half() + r) ball.x = contact;
+      }
+      const central = Math.abs(ball.x - x) <= half() * neutral && !chosen(c);
+      if (ball === b && call && wait <= 0 && (!intent || central) && ball.vy > 0 && ball.y >= py - 28) {
+        // Listening is safe even after a fast rally. Hold the return for a fresh aim.
+        x = goto = ball.x;
+        ball.y = py - 30;
+        ball.vx = ball.vy = 0;
+        angle = .35;
+        ready = true;
+        intent = false;
+        cue("metal", x);
+        return;
+      }
       if (ball.vy > 0 && ball.y > py - 28 && ball.y < py + 8 && Math.abs(ball.x - x) < half() + r) {
         const a = clamp(((ball.x - x) / half()) * reach, -reach, reach);
         // Bonus balls only knock bricks loose. A last-moment save off the very tip of the paddle chooses nothing.
-        const i = ball === b && Math.abs(ball.x - x) < half() * 0.92 ? lockOn(a, ball.x) : -1;
+        const target = call && wait <= 0 ? chosen(c) : undefined;
+        const at = (boss || Math.abs(ball.x - x) > half() * neutral) && Math.abs(ball.x - x) < half() * scoringFace ? lockOn(a, ball.x) : -1;
+        // Do not score a fleeting line through another door while the player is steering.
+        const i = ball !== b ? -1 : target && call ? call.options.indexOf(target) :
+          boss ? (hook ? 0 : at) : intent && at === lined && focus >= .065 ? at : -1;
+        if (ball === b) { focus = 0; lined = -1; }
         if (ball === b) returns++;
         ball.y = py - 28;
         launch(ball, i < 0 ? a : angleTo(i, ball.x), i);
@@ -320,8 +425,14 @@ export function masonry(c: GameCtx) {
   }
   function update(dt: number) {
     if (c.over) return;
+    if (freeze > 0) { freeze -= dt; return; }
+    if (call && wait <= 0) listen = Math.max(0, listen - dt);
     dt *= c.speed;
-    if (zone === 3 && !boss && Math.floor(t / 1.5) !== Math.floor((t + dt) / 1.5)) cue("gate", 360);
+    // Slow the approach for a new call. The ball still rebounds at full speed after a choice.
+    if (call && wait <= 0 && listen > 0 && !ready && b.lock < 0 && b.vy > 0) dt *= .59;
+    stunned = Math.max(0, stunned - dt);
+    shock = Math.max(0, shock - dt);
+    if ((zone === 3 || level === 10) && !boss && !finalShot && Math.floor(t / 1.5) !== Math.floor((t + dt) / 1.5)) cue("gate", 360);
     t += dt;
     shake = Math.max(0, shake - dt);
     red = Math.max(0, red - dt);
@@ -355,7 +466,10 @@ export function masonry(c: GameCtx) {
       next();
     }
     const key = Number(c.held("right")) - Number(c.held("left"));
+    if (key) { intent = true; hook = false; }
     if (ready) {
+      if (hook && boss && !drain) { angle = angleTo(0, b.x); serve(); return; }
+      if (buffered && !drain) { buffered = false; serve(); return; }
       if (key) angle = clamp(angle + key * dt * 1.5, -reach, reach);
       if (drain > 0) drain = Math.max(0, drain - dt);
       x += clamp(360 - x, -dt * 900, dt * 900);
@@ -364,32 +478,52 @@ export function masonry(c: GameCtx) {
       goto = x;
       return;
     }
+    if (hook && boss && b.vy > 0) goto = steer(0);
     if (key) goto = x + key * 850 * dt;
     // The beam may slide partly off the board, so a ball in the corner can still be sent anywhere.
     goto = clamp(goto, -30, 750);
     x += clamp(goto - x, -dt * 1700, dt * 1700);
-    trail.unshift({ x: b.x, y: b.y });
-    if (trail.length > 12) trail.pop();
+    if (call && wait <= 0 && b.vy > 0) {
+      const l = landing();
+      const off = l ? (l.x - x) / half() : 2;
+      const at = l && Math.abs(off) > neutral && Math.abs(off) < scoringFace ? lockOn(off * reach, l.x, l.time) : -1;
+      if (at !== lined) { lined = at; focus = 0; }
+      focus += dt;
+    } else { lined = -1; focus = 0; }
+    const dot = trail.length < 12 ? {x:0,y:0} : trail.pop()!;
+    dot.x = b.x; dot.y = b.y;
+    trail.unshift(dot);
+    if (call && wait <= 0 && !intent && listen && b.vy > 0) {
+      const l = landing();
+      if (l) goto = l.x;
+    }
     fly(b, dt);
     for (const e of extras) if (!free && !c.over) fly(e, dt);
     for (let i = extras.length - 1; i >= 0; i--) if (extras[i].y > 1010) extras.splice(i, 1);
     if (free || c.over) return;
-    if (boss && (throwIn -= dt) <= 0) {
+    if (boss && (throwIn -= dt * c.calm) <= 0) {
       throwIn = Math.max(2.4, 3.8 - level * 0.14);
       rage = 1;
       cue("giant", x);
       drops.push({ x: clamp(x + (Math.random() - 0.5) * 260, 60, 660), y: 330, kind: "rock" });
     }
-    if (zone >= 2 && !boss && (throwIn -= dt) <= 0) {
+    if (zone >= 2 && !boss && intent && (throwIn -= dt * c.calm) <= 0) {
       throwIn = 5.5 - zone * 0.5;
       cue("fall", 360);
       drops.push({ x: 80 + Math.random() * 560, y: 250, kind: "rock" });
     }
     for (const d of drops) {
-      d.y += dt * (d.kind === "rock" ? 330 : 190);
+      if (d.kind === "rock" && call && !intent && wait <= 0) continue;
+      d.y += dt * (d.kind === "rock" ? 330 * c.calm * (stunned ? .22 : 1) : 190);
       if (d.y > py - 34 && d.y < py + 20 && Math.abs(d.x - x) < half() + 14) {
         d.y = 2000;
         if (d.kind === "rock") {
+          if (guard) {
+            guard = 0;
+            cue("shatter", d.x);
+            c.fx.burst(d.x, py - 34, "#6fe8ff", 21);
+            continue;
+          }
           small = 5;
           wide = 0;
           shake = 0.35;
@@ -413,6 +547,16 @@ export function masonry(c: GameCtx) {
     }
     for (let i = drops.length - 1; i >= 0; i--) if (drops[i].y > 1020) drops.splice(i, 1);
     if (b.y > 1010) {
+      if ((!boss && (wait > 0 || !intent || listen > 0 || chosen(c))) || hook) {
+        b.x = x = goto = clamp(b.x, 93, 627);
+        b.y = py - 30;
+        b.vx = b.vy = 0;
+        b.lock = -1;
+        angle = .35;
+        ready = true;
+        cue("power", x, .36);
+        return;
+      }
       const spare = extras.pop();
       if (spare) {
         Object.assign(b, spare);
@@ -432,7 +576,8 @@ export function masonry(c: GameCtx) {
   }
   function solve() {
     if (drain > 0 || free) return;
-    const i = boss ? 0 : call ? call.options.indexOf(call.target) : -1;
+    const i = boss ? 0 : call && wait <= 0 ? call.options.indexOf(call.target) : -1;
+    if (i >= 0) intent = true;
     if (ready) {
       if (i < 0) return;
       angle = angleTo(i, b.x);
@@ -448,12 +593,18 @@ export function masonry(c: GameCtx) {
     const lean = Math.sin(t * 1.3) * 5,
       up = boss ? 0 : 14 - rage * 12,
       mood = free ? 4 : boss || rage > 0.75 ? 3 : rage > 0.35 ? 2 : 1;
+    if (level < 10) {
+      const y = 389 + up + (free ? free * free * 156 : 0) - (boss ? Math.abs(Math.sin(t * 4)) * 42 : 0);
+      if (level === 1 || level === 5 || level === 7) who(g, keeper, 360 + lean, y, 176 + 19 * rage, t);
+      else art(g, keeper, 360 + lean, y, 150 + 16 * rage, {at:1, rot:free ? free * 4 : .1 * Math.sin(t * 3)});
+      return;
+    }
     art(g, `giant${mood}`, 360 + lean + (free ? Math.sin(t * 40) * 6 : 0), 374 + up + (boss && !free ? -Math.abs(Math.sin(t * 6)) * 8 * rage : 0) + (free ? Math.min(300, free * free * 90) : 0), 206, { at: 1 });
   }
   function draw(g: G) {
     g.save();
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 16, Math.cos(t * 83) * shake * 11);
-    const painted = scene(g, "g1", zone);
+    const painted = scene(g, land, 0);
     if (!painted) sky(g, ...look.sky);
     if (zone === 4 && !painted) for (let i = 0; i < 24; i++) oval(g, (i * 137) % 720, 130 + ((i * 71) % 260), 2, 2, "#ffffff88");
     if (zone === 2 || zone === 3)
@@ -472,7 +623,7 @@ export function masonry(c: GameCtx) {
     const sunk = free ? Math.min(300, free * free * 60) : 0;
     g.save();
     g.translate(0, sunk);
-    if (!(stage.wide ? art(g, "keep", 360, 450, 330, { at: 1 }) : fill(g, "keep", 176, 150, 368, 300))) {
+    if (!(art(g, tower, 360, 450, 276, { at: 1 }))) {
       poly(g, look.brick[1], 206, 445, 206, 206, 514, 206, 514, 445);
       for (let i = 0; i < 6; i++) slab(g, 206 + i * 55, 184, 33, 34, look.brick[1], 3);
       poly(g, "#1d1426", 252, 445, 252, 290, 290, 238, 360, 220, 430, 238, 468, 290, 468, 445);
@@ -487,12 +638,12 @@ export function masonry(c: GameCtx) {
         y = q.y + f * f * 900,
         shakeX = q.fall && q.fall < 0.3 ? Math.sin(t * 80) * 3 : 0;
       slab(g, q.x - 37 + shakeX, y - 18, 74, 36, "#00000055", 5);
-      if (!stones(g, q.fall ? "brickcrack" : "brick", q.x - 39 + shakeX, y - 20, 78, 40, { rot: q.fall ? f * (q.hue - 1) * 1.4 : 0 })) {
+      if (!stones(g, q.fall ? "brickcrack" : masonry, q.x - 39 + shakeX, y - 20, 78, 40, { rot: q.fall ? f * (q.hue - 1) * 1.4 : 0 })) {
         slab(g, q.x - 36 + shakeX, y - 18, 72, 33, q.fall && fire > 0 ? "#ff9a4a" : look.brick[q.hue], 5);
         line(g, q.x - 28 + shakeX, y - 12, q.x + 28 + shakeX, y - 12, "#ffffff55", 3);
       } else if (q.hue !== 1 && !q.fall) slab(g, q.x - 37, y - 18, 74, 36, q.hue ? "#ffffff1c" : "#3a1e1222", 5);
     }
-    if (painted) light(g, zone, 0.6); // wall, keep and giant stand in the same light as the land
+    if (painted) light(g, zone, 0.18); // wall, keep and giant stand in the same light as the land
     // doors
     const shown = call;
     if (shown && !boss)
@@ -537,8 +688,10 @@ export function masonry(c: GameCtx) {
       if (chains < 2) line(g, p.x + 30, p.y - 14, p.x + 6, p.y + 20, "#3b2418", 4);
       g.restore();
       g.restore();
-      text(g, "●".repeat(chains), 360, 170, 30, "#ffe37a");
+      for (let i=0;i<chains;i++) art(g,"key", 360 + 53 * (i - (chains - 1) / 2), 421, 43);
+      ring(g, p.x, p.y, 75 + Math.sin(t * 5) * 7, "#ffe7a2");
     }
+    if (shock > 0) art(g, red > 0 ? "e-comet" : "e-boom", impactX, 502 - 100 * (.52 - shock), 212 - shock * 185, {alpha:Math.min(1,shock * 5)});
     bits.draw(g);
     // freed pilgrims run out of the gate
     if (free > 0.7)
@@ -552,12 +705,12 @@ export function masonry(c: GameCtx) {
       const off = l ? (l.x - x) / half() : 9;
       if (l && l.time < 1.1 && Math.abs(off) <= 1.12) {
         const a = ready ? angle : clamp(off * reach, -reach, reach),
-          i = Math.abs(off) < 0.92 || ready ? lockOn(a, l.x, l.time) : -1,
+          i = Math.abs(off) < scoringFace || ready ? lockOn(a, l.x, l.time) : -1,
           A = i < 0 ? a : angleTo(i, l.x, l.time),
           far = i < 0 ? 250 : (py - 60 - spot(i).y) / Math.cos(A);
         for (let k = 1; k * 26 < far; k++)
           oval(g, mirror(l.x + Math.sin(A) * k * 26), py - 28 - Math.cos(A) * k * 26, 5, 5, i < 0 ? "#ffffff99" : "#ffe37a");
-        if (i >= 0) {
+        if (i >= 0 && (ready || boss || (i === lined && focus >= .065))) {
           const p = spot(i, t);
           ring(g, p.x, p.y, 74 + Math.sin(t * 10) * 3, "#ffe37a");
         }
@@ -581,7 +734,7 @@ export function masonry(c: GameCtx) {
     for (const e of extras) if (!art(g, "ironball", e.x, e.y, 27)) oval(g, e.x, e.y, 12, 12, "#bfe9ff");
     if (!free) {
       if (fire > 0) oval(g, b.x, b.y, 26, 26, "#ff7a2a88");
-      if (!art(g, "ironball", b.x, b.y, r * 2.5)) {
+      if (!art(g, fire > 0 ? "pbfire" : missile, b.x, b.y, fire > 0 ? 58 : r * 2.5)) {
         oval(g, b.x, b.y + 2, r + 2, r + 2, "#2a1420");
         oval(g, b.x, b.y, r, r, fire > 0 ? "#ffd23c" : "#e9eef6");
         oval(g, b.x - 4, b.y - 5, 5, 5, "#ffffff");
@@ -606,9 +759,16 @@ export function masonry(c: GameCtx) {
       for (const k of [-1, 1]) slab(g, x + k * (w - 20) - 7, py - 13, 14, 26, "#e8c15a", 4);
       line(g, x - w + 30, py - 6, x + w - 30, py - 6, "#ffffff66", 3);
     }
+    if (call && !ready && !wait) ring(g, x, py, w * neutral, "#b6fff4");
+    if (guard) art(g, "bigshield", x, py + 20, 54);
+    if (stunned) art(g, "ice", x, py + 20, 48);
+    if (!free) for (let i=0;i<3;i++) art(g, i < shards ? "r-crack" : "crystal", 311 + 49*i, 915, 46);
     if (!touched && ready && !holding) {
       const u = (c.t % 1.6) / 1.6;
-      ring(g, 360 + Math.sin(u * Math.PI * 2) * 90, 906, 21 + 5 * Math.sin(u * Math.PI * 2), "#fff8dc");
+      for (let i=0;i<3;i++) {
+        const p = door(i);
+        ring(g, p.x, p.y, 74 + u * 17, "#ffedac", 1 - u);
+      }
     }
     if (free < 0.1) dread(g, Math.max(red * 0.7, b.vy > 0 && b.y > 700 && Math.abs(b.x - x) > w ? 0.22 : 0));
     g.restore();
@@ -627,8 +787,10 @@ export function masonry(c: GameCtx) {
     solve,
     act: serve,
     dir(d: Dir) {
+      hook = false;
+      intent = true;
       if (d === "up") return serve();
-      if (d === "down") return;
+      if (d === "down") return serve();
       const k = d === "right" ? 1 : -1;
       if (ready) {
         // step from door to door
@@ -637,6 +799,14 @@ export function masonry(c: GameCtx) {
       } else goto = (Math.sign(goto - x) === k ? goto : x) + k * 8;
     },
     down(p: Pt) {
+      intent = true;
+      hook = false;
+      if (boss && Math.hypot(p.x - lockAt().x, p.y - lockAt().y) < 100) {
+        hook = true;
+        if (ready) { angle = angleTo(0, b.x); serve(); }
+        else { goto = steer(0); cue("tick", x); }
+        return;
+      }
       holding = true;
       if (ready) point(p);
       else goto = p.x;
@@ -649,7 +819,7 @@ export function masonry(c: GameCtx) {
     up(p: Pt) {
       if (!holding) return;
       holding = false;
-      if (ready && drain <= 0) {
+      if (ready) {
         point(p);
         touched = true;
         serve();
