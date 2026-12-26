@@ -448,13 +448,7 @@ export class TitleScene implements Scene {
   t = 0;
   update(dt: number): void { this.t += dt; }
   draw(g: CanvasRenderingContext2D): void {
-    const H = stage.b, L = stage.l, W = stage.r - L, s = S();
-    g.save(); g.translate(L, 0); backdrop(g, W, H, "meadow", this.t); g.restore();
-    // Sideways the pilgrim stands on the left and the choices on the right.
-    const x = stage.wide ? L + W * 0.25 : DW / 2, y = stage.wide ? H - 84 : H * 0.655, top = y - 70;
-    // a little road
-    g.fillStyle = "rgba(255,240,190,.9)";
-    g.beginPath(); g.moveTo(x - 70, H); g.quadraticCurveTo(x - 10, (H + top) / 2, x - 30, top); g.lineTo(x + 30, top); g.quadraticCurveTo(x + 40, (H + top) / 2, x + 150, H); g.fill();
-    person(g, x, y, stage.wide ? 2.05 : 2.5, pilgrimLook(s.gender ?? "boy", s.skin, 0, {}), this.t, { glow: false });
+    const { l, r, b } = stage;
+    g.save(); g.translate(l, 0); backdrop(g, r - l, b, "meadow", this.t); g.restore();
   }
 }

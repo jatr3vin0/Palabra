@@ -3,23 +3,25 @@ import { Ask, Fit } from "./Fit";
 import { silenced } from "./heard";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, sfx, type Dir, type Hud, type Prompt, type Result } from "./engine";
+import { artPic } from "./art";
 import { TitleScene } from "./hub";
 import { Card } from "./Card";
 import { GLASS_CSS, fitGlass, fullView, uiView } from "./full";
-import { MapScene } from "./map";
-import { countWin, nextStep, shows, winsAt, type Next } from "./loop";
+import { MapScene, PALACE_STOP } from "./map";
+import { countWin, nextLevel, nextStep, shows, winsAt, type Next } from "./loop";
 import { Guards } from "./Guards";
-import { paintHero, POSES } from "./hero";
+import { paintHero, POSES, warmHero } from "./hero";
 import { ResultPage, type Door } from "./ResultPage";
 import { Aside, cityAct, crossAct, Go, Row, Says, StagePage, Tag, withAct } from "./StagePage";
-import { landOf } from "./roadart";
+import { landOf, warmRoad } from "./roadart";
 import { WorldMap, Wins } from "./WorldMap";
 import { LEVELS, STATION_VILLAGE, levelBoost, reviewOnly, stationGames, stationLevelKey } from "./kits";
 import { STATIONS, STATION_COUNT, roadLevelFor, stationWords } from "./stations";
 import { VillageScene } from "./village";
-import { LEVELS_PER_WORLD, WORLDS, levelKey, levelName, sel } from "./games/platformer";
-import { EXAMS, MISSIONS, OFFICIAL, missionLines, type Mission } from "./missions";
-import { examInfo } from "./games/exam";
+import { LEVELS_PER_WORLD, WORLDS, levelKey, sel } from "./games/platformer";
+import type { Mission } from "./missions";
+import { ProgressPanel } from "./ProgressPanel";
+import { MissionsPanel } from "./MissionsPanel";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
 import { Armory } from "./Armory";
@@ -27,32 +29,34 @@ import { FOODS, inBag, justEaten, type Food } from "./bag";
 import { PalaceScene, type Place } from "./palace";
 import { Bakery } from "./Bakery";
 import { Art, Pic, PieceIcon, Visitor } from "./PicView";
-import { ALL_WORDS, BANDS, pictureOf, wordsForVillage, type Word } from "./words";
+import { ALL_WORDS, BY_ID, pictureOf, wordsForVillage, type Word } from "./words";
 const SHOOTERS = new Set(["invasores", "selva", "zona", "misiles", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"]);
-import { T, chestLine, sayAs, touchLine, winLine } from "./spoken";
+import { T, chestLine, touchLine } from "./spoken";
 import { Help } from "./Help";
 import { armorWord, lessonFor, readyPhrases, type Lesson } from "./lesson";
-import { Meet } from "./Meet";
+import { uiEn } from "./ui-en";
+import { JourneyPanel, PlayPicture } from "./JourneyPanel";
+import { Meet, SentenceCard } from "./Meet";
 import { say, Told } from "./Told";
 import { emoReady } from "./emo";
 import { isNew } from "./srs";
 import { pieces } from "./gloss";
-import { canTravelOn, commit, flushMastery, cefrNow, metCount, currentUnit, ladder, markSeen, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, unlockedCount, weakWords, type Gear } from "./store";
+import { canTravelOn, commit, flushMastery, cefrNow, metCount, markSeen, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, type Gear } from "./store";
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
-import { copyNow, erase, stay } from "./keep";
+import { copyNow, stay } from "./keep";
 import { HomeButton } from "./HomeApp";
 import { music, musicOn, musicState, musicSwitch } from "./music";
 import { captions } from "./games/caption";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
 import { annotateSpeakable, sayTarget } from "./speakable";
-import { AlbumPanel, CardBack, ChestReveal, GoldenRibbon, Letter, LeaguePanel, ParentPanel, RestPanel, Toasts, VisitorPanel, limitReached, themedWords, useToasts } from "./EngageUI";
+import { AlbumPanel, CardBack, ChestReveal, EraseButton, GoldenRibbon, Letter, LeaguePanel, ParentPanel, RestPanel, Toasts, VisitorPanel, limitReached, themedWords, useToasts } from "./EngageUI";
 import { beginGame, finishGame, setGames, showGrant, onAnswer } from "./engage/bridge";
 import { VIS } from "./engage/lines";
 import { visit as dailyVisit } from "./engage/daily";
 import { goldenActive, openGrantedChest, type Summary } from "./engage/director";
-import { E as engageState, resetEngage, saveEngage } from "./engage/state";
+import { E as engageState, resetEngage, saveEngage, flushEngage } from "./engage/state";
 import type { Grant } from "./engage/rewards";
 import type { VisitorId } from "./engage/surprise";
 import { LIVE_PATHS, loadPaths, pathId, pathOf } from "./paths/link";
@@ -74,7 +78,7 @@ export function QuestApp(): ReactNode {
   const cv = useRef<HTMLCanvasElement>(null);
   const eng = useRef<Engine | null>(null);
   const hub = useRef<MapScene | null>(null);
-  const atRef = useRef<number | null>(null); // station the pilgrim last stood at
+  const pendingLight = useRef<number | null>(null);
   const pendingTravel = useRef<{ from: number; to: number } | null>(null); // a stretch was just won: walk to the next station
   const levelRef = useRef<{ station: number; game: string; level: number } | null>(null);
   const [scale, setScale] = useState(0.6);
@@ -102,6 +106,7 @@ export function QuestApp(): ReactNode {
   const [dpadOn, setDpadOn] = useState(false);
   const [missionsOpen, setMissionsOpen] = useState(false);
   const [worldMap, setWorldMap] = useState(false);
+  const [walking, setWalking] = useState(false);
   const [world, setWorld] = useState(false); // the map of the whole journey
   const levelPicked = useRef(false);
   const roadRef = useRef<number | null>(null);
@@ -135,13 +140,12 @@ export function QuestApp(): ReactNode {
 
   // ---------------------------------------------------------------- engine
   /** The pilgrim has just reached station i: story beats of the journey. */
-  const arrive = useCallback((i: number) => {
-    atRef.current = i;
+  const arrive = useCallback((i: number, announced = false) => {
     hub.current?.refresh();
     const st = STATIONS[i];
     if (st.id === "cruz" && S().stage < 1) { const sv = S(); sv.stage = Math.max(sv.stage, 1) as 1; commit(); setCross("story"); sayAll([T.cross, T.crossArmor]); re(); }
     else if (i === STATION_COUNT - 1) { setCeleste(true); say(T.celeste); }
-    else say(st.es);
+    else if (!announced) say(st.es);
     if (toGames.current) { toGames.current = false; hub.current?.setFrozen(true); setStation(i); } // a trip taken for the games there: they open on arrival
   }, []);
 
@@ -152,6 +156,8 @@ export function QuestApp(): ReactNode {
     missionRef.current = null;
     levelPicked.current = false;
     roadRef.current = null;
+    levelRef.current = null;
+    setStation(null);
     setBarrier(null);
     setMeet(null);
     if (!dailyChecked.current) { dailyChecked.current = true; const d = dailyVisit(); if (d) { S().coins += d.coins; commit(); setDaily({ days: d.days, coins: d.coins, chest: d.chest.length > 0, rested: d.returned, weeks: d.weeks, weekReset: d.weekReset }); window.setTimeout(() => say(T.daily), 400); } if (limitReached()) setRest(true); }
@@ -163,21 +169,37 @@ export function QuestApp(): ReactNode {
     e.session = null;
     e.swipe = false;
     const rt = route();
+    const light = pendingLight.current; pendingLight.current = null;
     const pt = pendingTravel.current; pendingTravel.current = null;
     const h: MapScene = new MapScene(
       {
-        station: (i) => { h.setFrozen(true); setStation(i); atRef.current = i; say(STATIONS[i].es); },
+        moving: setWalking,
+        station: (i) => { h.setFrozen(true); setStation(i); say(STATIONS[i].es); },
         road: (k) => { h.setFrozen(true); setBarrier(k); say(canTravelOn(k) ? T.roadReady : T.roadClosed); if (LIVE_PATHS.has(k)) loadPaths().catch(() => {}); },
         locked: () => say(T.stationLocked),
         palace: () => enterPalaceRef.current(),
       },
       rt,
-      pt ? pt.from : Math.min(atRef.current ?? rt, rt),
+      pt ? pt.from : rt,
     );
     hub.current = h;
     e.setScene(fullView(h));
-    if (pt) { h.centerOn(pt.from); h.setFrozen(true); window.setTimeout(() => h.travelTo(pt.to, () => { h.setFrozen(false); arrive(pt.to); }), 700); }
-    else h.centerOn(h.at);
+    if (pt) {
+      h.centerOn(pt.from); h.setFrozen(true);
+      const name = STATIONS[pt.to];
+      const announce = name.id !== "cruz" && pt.to < STATION_COUNT - 1;
+      sound("stepgrass", { vol: .55 });
+      h.travelTo(pt.to, () => {
+        h.setFrozen(false);
+        arrive(pt.to, announce);
+      });
+      if (announce) speakSpanish(name.es);
+    } else {
+      h.centerOn(rt);
+      if (light === rt && rt > 0 && rt < STATION_COUNT - 1) {
+        h.play(nextStep().kind === "road" ? "unlock" : "light", () => {});
+      } else setWalking(false);
+    }
     setScreen("hub");
     setPrompt(null);
     setHud(null);
@@ -189,6 +211,9 @@ export function QuestApp(): ReactNode {
 
   /** Every game and every path opens the same way: golden hour, featured game, surprise visitor, warm-up window (engagement layer). */
   const openSession = useCallback((id: string, exam: boolean) => {
+    pendingLight.current = null;
+    pendingTravel.current = null;
+    toGames.current = false;
     setGames(GAMES.map((g) => g.id));
     const info = beginGame(id, exam);                // engagement layer: golden hour, featured game, surprise visitor, warm-up window
     setFeaturedNow(info.featured); setSummary(null); setChestQ([]); setVisitor(info.visitor); setVisitorOpen(false);
@@ -206,18 +231,25 @@ export function QuestApp(): ReactNode {
     if ((id === "aventura" || pathOf(id) != null) && roadRef.current != null && r.win) { const k = roadRef.current; if ((s.route ?? 0) <= k) { s.route = k + 1; s.coins += 25; } pendingTravel.current = { from: k, to: k + 1 }; toGames.current = (s.route ?? 0) > k + 1; } // a road always ends where it leads, also when it is run again
     const lr = levelRef.current;
     if (lr && lr.game === id && roadRef.current == null && r.win) { const sid = STATIONS[lr.station].id, key = stationLevelKey(sid, lr.game, lr.level), cl = (s.cleared ??= {}); cl[key] = Math.max(cl[key] ?? 0, r.stars); cl[sid] = Math.max(cl[sid] ?? 0, r.stars); }
-    if (r.win && roadRef.current == null && pathOf(id) == null && !missionRef.current) countWin(lr?.station ?? route());
+    if (r.win && roadRef.current == null && pathOf(id) == null && !missionRef.current) {
+      const stop = lr?.station ?? route(), before = winsAt(stop);
+      countWin(stop);
+      if (winsAt(stop) > before) pendingLight.current = stop;
+    }
     if (id === "aventura" && r.win) { const lk = levelKey(sel.world, sel.level), lv = (s.lv ??= {}); lv[lk] = Math.max(lv[lk] ?? 0, Math.max(1, r.stars)); }
     // 🎁 the engagement layer decides every reward: miles, the first-clear / personal-best chest, the exit hook (docs/DESIGN-ENGAGEMENT.md)
     let chest: { es: string; en: string } | undefined;
-    let pendingSay = "";
     const lvl = id === "aventura" ? sel.world * LEVELS_PER_WORLD + sel.level + 1 : (pathOf(id) ?? (lr?.level ?? 1) - 1) + 1;
     const fin = finishGame({ game: id, level: lvl, win: r.win, stars: r.stars, score: r.score, goal: r.goal, progress: r.progress });
     setSummary(fin.summary);
     const chests = fin.summary.rewards.filter((g): g is Extract<Grant, { type: "chest" }> => g.type === "chest");   // first-clear / personal-best / full camp bar (each opened with the cue-then-reveal screen)
-    if (chests.length) { setChestQ(chests); pendingSay = T.chestFound; }
+    if (chests.length) {
+      engageState().pendingChests = chests;
+      flushEngage();
+      setChestQ(chests);
+    }
     commit();
-    const m = missionRef.current, said = m?.official ? (r.win ? T.examPass : T.examFail) : pendingSay || (r.win ? winLine(r.coins) : T.lose);
+    const m = missionRef.current, said = m?.official ? (r.win ? T.examPass : T.examFail) : (r.win ? "¡Excelente!" : "¡Casi!");
     setResult({ ...r, gameId: id, first, chest, said });
     setScreen("result");
     setPrompt(null);
@@ -231,7 +263,7 @@ export function QuestApp(): ReactNode {
       }
       commit();
     }
-    say(said);
+    say(chests.length ? T.chestFound : said);
   }, []);
 
   /** THE STANDARD MEETING before every game, level and road (lesson.ts, Meet.tsx): new words and orders first, each with its picture, then the play. */
@@ -289,7 +321,14 @@ export function QuestApp(): ReactNode {
     const e = eng.current;
     if (!e) return;
     const lesson = met ? null : lessonFor(pathId(k), { road: k });
-    if (lesson) { roadRef.current = k; setBarrier(null); setDialog(null); setPicker(false); setResult(null); loadPaths().catch(() => {}); setMeet({ lesson, go: () => startPath(k, true) }); return; }
+    if (lesson) {
+      roadRef.current = k; setBarrier(null); setDialog(null); setPicker(false); setResult(null);
+      loadPaths().catch(() => {});
+      // The first lesson reserves the order slots for controls. After they're learned,
+      // ask the engine once for the normal road lesson, just as on a return visit.
+      setMeet({ lesson, go: () => startPath(k, !lesson.basics.length || !S().basics) });
+      return;
+    }
     commit();
     focusRef.current = null; missionRef.current = null; levelRef.current = null; roadRef.current = k;
     setNoNew(false);
@@ -313,18 +352,32 @@ export function QuestApp(): ReactNode {
 
   /** THE NEXT THING TO DO, from wherever it is offered. */
   const doNext = useCallback((n: Next) => {
-    if (n.kind === "road") { setStation(null); startRoad(n.k); }
-    else if (n.kind === "game") playAt(n.i, n.game, n.level);
+    if (n.kind === "end") return;
+    const h = hub.current;
+    const start = () => n.kind === "road" ? startRoad(n.k) : playAt(n.i, n.game, n.level);
+    stopSpeaking();
+    setStation(null); setBarrier(null);
+    if (!h || (screenRef.current !== "hub" && screenRef.current !== "title")) { start(); return; }
+    if (h.motion) return;
+    const i = n.kind === "road" ? n.k : n.i;
+    // Use the walk and the lesson to fetch this road's first paintings.
+    if (n.kind === "road" && LIVE_PATHS.has(n.k)) {
+      void Promise.all([loadPaths(), warmRoad(n.k)]).catch(() => {}); // PathGame owns retry and fallback
+    }
+    const launch = () => n.kind === "road" ? h.play("launch", start) : h.play("game", start, "icon-" + n.game);
+    if (h.at !== i) { h.setFrozen(true); h.travelTo(i, launch); }
+    else launch();
   }, [startRoad, playAt]);
   /** The map of the whole journey: walk to any reached place, or run the road that leads there. */
   const travel = useCallback((i: number, run: boolean) => {
     const h = hub.current;
+    if (i < 0 || i >= STATION_COUNT || i > route() + (run && canTravelOn(route()) ? 1 : 0)) return;
     setWorld(false);
     if (!h) return;
     h.setFrozen(true);
-    if (run && i > 0) { const go = () => { atRef.current = i - 1; startRoad(i - 1); }; if (h.at === i - 1) go(); else h.travelTo(i - 1, go); }
+    if (run && i > 0) doNext({ kind: "road", k: i - 1 });
     else { toGames.current = true; if (h.at === i) arrive(i); else h.travelTo(i, () => arrive(i)); }
-  }, [startRoad, arrive]);
+  }, [doNext, arrive]);
 
   const enterVillage = useCallback((id: string) => {
     const e = eng.current, v = VILLAGE_BY_ID[id];
@@ -334,11 +387,15 @@ export function QuestApp(): ReactNode {
     e.session = null;
     e.swipe = false;
     const sc: VillageScene = new VillageScene(v, {
-      touch: (o, _first, found, total) => { setVill({ v, last: o, found, total }); say(touchLine(o.es, o.say)); },
+      touch: (o, first, found, total) => {
+        setVill({ v, last: o, found, total });
+        const done = first && found === total && !S().vdone?.includes(v.id);
+        say(touchLine(o.es, o.say), () => { if (done && e.scene === sc) say(T.villageDone); });
+      },
       complete: () => {
         const s = S();
         const done = (s.vdone ??= []);
-        if (!done.includes(v.id)) { done.push(v.id); s.coins += 8; sc.fx.confetti(720); sc.fx.popup(360, 520, "+8 🪙", "#ffd93d"); commit(); say(T.villageDone); re(); }
+        if (!done.includes(v.id)) { done.push(v.id); s.coins += 8; sc.fx.confetti(720); sc.fx.popup(360, 520, "+8 🪙", "#ffd93d"); commit(); re(); }
       },
     });
     sc.held = (d: Dir) => e.held(d);
@@ -358,17 +415,19 @@ export function QuestApp(): ReactNode {
     focusRef.current = null; missionRef.current = null; roadRef.current = null;
     e.session = null; e.swipe = false;
     const first = !S().palace;
-    setInside(!!to);
+    setInside(!first && !!to);
     const sc: PalaceScene = new PalaceScene({
-      say, inside: () => setInside(true),
+      say, inside: () => {
+        setInside(true);
+        if (first) { S().palace = 1; commit(); if (to) sc.goTo(to); }
+      },
       open: (id) => {
         if (id === "exit") { stopSpeaking(); goHub(); return; }
         if (id === "view") { say(T.viewP); return; }
         sc.setFrozen(true);
-        if (id === "forge") { say(T.armorP); setShop(upgradable()[0] ?? true); } else if (id === "food") { say(T.supperP); setBakery(true); } else { say(T.studyP); setAlbum(true); }
+        if (id === "forge") { say(T.armorP); setShop(upgradable()[0] ?? true); } else if (id === "food") { setBakery(true); } else { setAlbum(true); }
       },
-    }, to, first);
-    if (first && !to) { S().palace = 1; commit(); }
+    }, first ? undefined : to, first);
     sc.held = (d: Dir) => e.held(d);
     palace.current = sc;
     e.setScene(fullView(sc));
@@ -387,18 +446,21 @@ export function QuestApp(): ReactNode {
     eng.current = e;
     e.setScale(0.6);
     e.start();
-    if (S().gender) goHub();
+    const pending = engageState().pendingChests;
+    if (S().gender && Array.isArray(pending) && pending.length) {
+      setChestQ(pending); setScreen("result");
+    } else if (S().gender) goHub();
     else { e.setScene(fullView(new TitleScene())); setScreen("title"); }
     (window as unknown as { __quest: unknown }).__quest = {
       music: musicState, copyNow: () => { commit(); flushMastery(); return copyNow(); }, play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true), launch: startGame, hub: goHub, engine: e,
       session: () => e.session, solve: () => (e.session?.scene ?? e.scene)?.solve?.(), save: S,
       scene: () => e.scene, games: GAMES.map((g) => g.id), silenced: () => [...silenced], captions, tell: say, gear: giveGear, fresh: (at: number) => { resetAll(); resetEngage(); Object.assign(S(), { gender: "boy", route: at, cross: true, basics: at ? 1 : 0 }); for (let i = 0; i < at; i++) for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } commit(); }, known: (id: string) => !isNew(rec(id)), met: (line: string) => pieces(line).map((p) => [p.es, p.word ? (isNew(rec(p.word.id)) ? 0 : 1) : 2]), plates: platesNow, sounds: soundLog, words: ALL_WORDS, ready: () => e.ready,
-      arrive: (i: number) => arrive(i), learn: (i: number) => { for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } hub.current?.refresh(); }, villages: VILLAGES, stations: STATIONS, route: () => route(), openStation: (i: number) => { hub.current?.setFrozen(true); setStation(i); atRef.current = i; }, travel: (k: number) => { startRoad(k); },
+      arrive: (i: number) => arrive(i), learn: (i: number) => { for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } hub.current?.refresh(); }, villages: VILLAGES, stations: STATIONS, route: () => route(), openStation: (i: number) => { hub.current?.setFrozen(true); setStation(i); }, travel: (k: number) => { startRoad(k); },
       pickLevel: (w: number, n: number, focus?: Word[], told = true) => { sel.world = w; sel.level = n; levelPicked.current = true; setWorldMap(false); startGame("aventura", focus, undefined, w * LEVELS_PER_WORLD + n + 1, told); },
       unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().route = 40; hub.current?.setRoute(40); },
       engage: (k: string, v?: string) => {   // QA hook (scripts/ui-audit.cjs): open each engagement screen
         if (k === "album") setAlbum(true); else if (k === "league") setLeague(true); else if (k === "parent") setParent(true); else if (k === "rest") setRest(true);
-        else if (k === "village") enterVillage(VILLAGES[0].id); else if (k === "nochest") setChestQ([]); else if (k === "shop") setShop((v as Gear) ?? true); else if (k === "palace") { enterPalaceRef.current(v as Place); if (!v) palace.current?.skip(); } else if (k === "gate") { S().palace = undefined; enterPalaceRef.current(); } else if (k === "bakery") setBakery(true); else if (k === "camino") setPath(true); else if (k === "missions") setMissionsOpen(true); else if (k === "settings") setSettings(true); else if (k === "picker") setPicker(true);
+        else if (k === "village") enterVillage(v ?? VILLAGES[0].id); else if (k === "nochest") setChestQ([]); else if (k === "shop") setShop((v as Gear) ?? true); else if (k === "palace") { enterPalaceRef.current(v as Place); if (!v) palace.current?.skip(); } else if (k === "gate") { S().palace = undefined; enterPalaceRef.current(); } else if (k === "bakery") setBakery(true); else if (k === "camino") setPath(true); else if (k === "missions") setMissionsOpen(true); else if (k === "settings") setSettings(true); else if (k === "picker") setPicker(true);
         else if (k === "forge") setForge({ piece: PIECES[0].id, tier: 2 }); else if (k === "cross") setCross("story"); else if (k === "celeste") setCeleste(true); else if (k === "barrier") setBarrier(0);
         else if (k === "world") setWorld(true); else if (k === "teach") { const l = lessonFor("parejas"); if (l) setMeet({ lesson: l, go: () => {} }); }
         else if (k === "letter") setLetter(true); else if (k === "daily") setDaily({ days: 3, coins: 20, chest: true, rested: true, weeks: 3, weekReset: false });
@@ -465,43 +527,82 @@ export function QuestApp(): ReactNode {
     setVisitor(null);
     startGame(FRIENDLY[Math.floor(Math.random() * FRIENDLY.length)], ws.length >= 4 ? ws : undefined);
   };
+  useEffect(() => { if (picker) speakSpanish("¿Otro juego?"); }, [picker]);
   const suggestions = GAMES.filter((g) => g.id !== curGame)
     .sort((a, b) => (s.last[a.id] ?? 0) - (s.last[b.id] ?? 0))
     .slice(0, 4);
   const onPath = screen === "play" && pathRun;
+  const showHubControls = screen === "hub" && !walking && station == null && barrier == null && !shop && !path && !missionsOpen &&
+    !settings && !cross && !celeste && !meet && !daily && !world && !worldMap && !album && !parent && !league && !rest && !picker && !letter;
+  // An early Play tap belongs to this page only, even if the player backs out mid-name.
+  const naming = useRef<{ play?: () => void } | null>(null);
+  const nameWorld = (text: string) => {
+    if (naming.current) return;
+    const cue: { play?: () => void } = {};
+    naming.current = cue;
+    say(text, () => {
+      if (naming.current !== cue) return;
+      naming.current = null;
+      cue.play?.();
+    });
+  };
+  const chooseLevel = (wi: number, ni: number) => {
+    const play = () => {
+      sel.world = wi; sel.level = ni; levelPicked.current = true;
+      setWorldMap(false); setNoNew(false); stopSpeaking(); startGame("aventura");
+    };
+    if (naming.current) naming.current.play ??= play;
+    else play();
+  };
+  const levelCount = WORLDS.length * LEVELS_PER_WORLD;
+  let nextAdventureLevel = 0;
+  while (worldMap && nextAdventureLevel < levelCount - 1 && (S().lv?.[levelKey(Math.floor(nextAdventureLevel / LEVELS_PER_WORLD), nextAdventureLevel % LEVELS_PER_WORLD)] ?? 0) > 0) nextAdventureLevel++;
+  useLayoutEffect(() => {
+    if (worldMap) box.current?.querySelector("[data-adventure] .pal-next")?.closest("section")?.scrollIntoView({ block: "center" });
+  }, [worldMap, wide, nextAdventureLevel]);
+  const journeyPlay = (close: () => void) => {
+    const n = nextStep();
+    return <PlayPicture image={<Art n={n.kind === "game" ? `icon-${n.game}` : n.kind === "end" ? "pbcastle" : "gateopen"} px={90} />}
+      onGo={() => { close(); if (n.kind === "end") goHub(); else doNext(n); }} />;
+  };
   const exitGame = () => { stopSpeaking(); goHub(); };
 
   return (
     <div ref={box} onClick={(e) => { const t = sayTarget(e.target); if (t) say(t); }} className="fixed inset-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-sky-900 via-indigo-900 to-slate-900 select-none touch-none">
       <style>{GLASS_CSS}</style>
+      {screen === "hub" && walking && <span data-beat={hub.current?.motion} />}
+      {screen !== "boot" && screen !== "title" &&
+        <div key={meet ? "lesson" : chestQ.length ? "chest" : screen} aria-hidden className="pal-pass" />}
       {/* a path fills the whole screen; the board above it only carries messages meanwhile */}
       {/* AVENTURA, choose a level: real pixels, so every button is thumb-size upright and sideways. A world says its name when touched. */}
       {worldMap && (
-        <div data-page className="absolute inset-0 z-40 overflow-y-auto bg-[radial-gradient(circle_at_50%_0%,#1d3f8f,#070d2b)] px-3 pb-6 pt-3">
-          <div className="mx-auto max-w-[680px]">
-            <div className="flex items-center gap-3">
-              <button aria-label="Volver" className="h-[48px] w-[48px] shrink-0 rounded-2xl bg-white text-[22px] font-extrabold text-slate-800 shadow active:scale-95" onClick={() => { setWorldMap(false); hub.current?.setFrozen(false); if (screenRef.current === "result") goHub(); }}>✕</button>
-              <button className="min-h-[48px] flex-1 text-left text-[22px] font-black leading-tight text-white" onClick={() => say("Aventura del Peregrino")}>🍄 Aventura del Peregrino</button>
+        <div data-page data-adventure className="absolute inset-0 z-40 flex flex-col bg-gradient-to-b from-sky-900 to-indigo-950">
+            <div className="mx-auto flex w-full max-w-[704px] items-center gap-3 px-3 py-2">
+              <button aria-label="Volver" className="h-[48px] w-[48px] shrink-0 rounded-2xl bg-white text-[22px] font-extrabold text-slate-800 shadow active:scale-95" onClick={() => { naming.current = null; stopSpeaking(); setWorldMap(false); hub.current?.setFrozen(false); if (screenRef.current === "result") goHub(); }}>✕</button>
+              <button className="min-h-[48px] flex-1 text-left text-[22px] font-black leading-tight text-white" data-line="Aventura del Peregrino" onClick={() => nameWorld("Aventura del Peregrino")}>Aventura del Peregrino</button>
             </div>
-            <div className="mt-3 grid gap-3 landscape:grid-cols-2">
+            <div className="touch-pan-y overflow-y-auto px-3 pb-6">
+            <div className="mx-auto grid max-w-[680px] gap-3 landscape:grid-cols-2">
               {WORLDS.map((w, wi) => {
                 const prevDone = (wi === 0) || (S().lv?.[levelKey(wi - 1, LEVELS_PER_WORLD - 1)] ?? 0) > 0;
                 return (
-                  <div key={w.id} className={`rounded-3xl border border-white/15 bg-white/10 p-3 ${prevDone ? "" : "opacity-55"}`}>
-                    <button className="flex min-h-[44px] w-full items-center gap-2 text-left text-[19px] font-extrabold text-white" onClick={() => say(w.es)}><span className="text-[28px]">{w.icon}</span><span className="flex-1">{w.es}</span><span>{prevDone ? "🔊" : "🔒"}</span></button>
-                    <div className="mt-1 grid grid-cols-4 gap-2">
+                  <section key={w.id} className={`relative isolate overflow-hidden rounded-3xl border border-white/25 bg-sky-800 p-3 shadow-lg ${prevDone ? "" : "opacity-75"}`}>
+                    <img alt="" src={`${(window as unknown as { __HERO_BASE?: string }).__HERO_BASE || "/hero/"}bg/${w.id}.webp`} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+                    <button className="mb-10 flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-950/80 px-3 text-[19px] font-extrabold text-white active:scale-95" data-line={w.es} onClick={() => nameWorld(w.es)}><Art n="r-speaker" px={28} />{w.es}</button>
+                    <div className="grid grid-cols-4 gap-2">
                       {Array.from({ length: LEVELS_PER_WORLD }).map((_, ni) => {
                         const st = S().lv?.[levelKey(wi, ni)] ?? 0;
                         const open = prevDone && (ni === 0 || (S().lv?.[levelKey(wi, ni - 1)] ?? 0) > 0);
+                        const index = wi * LEVELS_PER_WORLD + ni, next = index === nextAdventureLevel;
                         return (
-                          <button key={ni} disabled={!open} className={`min-h-[60px] rounded-2xl text-center shadow ${open ? "bg-white active:scale-95" : "bg-slate-300/70"}`} onClick={() => { sel.world = wi; sel.level = ni; levelPicked.current = true; setWorldMap(false); setNoNew(false); say(levelName(wi, ni)); startGame("aventura"); }}>
-                            <div className="text-[20px] font-extrabold leading-tight text-slate-800">{wi + 1}-{ni + 1}</div>
-                            <div className="text-[13px] leading-tight text-amber-500">{open ? "★".repeat(st) + "☆".repeat(3 - st) : "🔒"}</div>
+                          <button key={ni} data-adventure-level={index} disabled={!open} className={`flex min-h-[64px] flex-col items-center justify-center rounded-2xl font-black shadow active:scale-95 ${next ? "pal-next bg-emerald-700 text-white ring-4 ring-amber-200" : open ? "bg-white text-indigo-950" : "bg-indigo-950/75 text-sky-100"}`} onClick={() => chooseLevel(wi, ni)}>
+                            <span className="text-[20px] leading-tight">{wi + 1}-{ni + 1}</span>
+                            {!open ? <Art n="mdlock" px={24} /> : st ? <span className={`text-[16px] leading-tight ${next ? "text-amber-200" : "text-amber-700"}`}>{"★".repeat(st) + "☆".repeat(3 - st)}</span> : <span className="text-[20px] leading-tight text-amber-200">▶</span>}
                           </button>
                         );
                       })}
                     </div>
-                  </div>
+                  </section>
                 );
               })}
             </div>
@@ -510,10 +611,18 @@ export function QuestApp(): ReactNode {
       )}
       {/* HOW TO PLAY, heard before the first plays: fills the whole phone, upright and sideways */}
       {meet && <Meet key={meet.lesson.id + meet.lesson.items.map((w) => w.id).join()} lesson={meet.lesson} onExit={() => { setMeet(null); (meet.exit ?? goHub)(); }}
-        onMet={(ws) => { for (const w of ws) if (stageOf(w.id) === 0) { markSeen(w.id); if (/^ord-/.test(w.id) || (/[ ]/.test(w.es) && /^ph-/.test(w.id))) continue; onAnswer(w.id, true, { game: meet.lesson.id, meet: true }); } commit(); }}
+        onMet={(w) => {
+          if (stageOf(w.id) === 0) {
+            markSeen(w.id);
+            if (!/^ord-/.test(w.id) && !(/[ ]/.test(w.es) && /^ph-/.test(w.id))) onAnswer(w.id, true, { game: meet.lesson.id, meet: true });
+          }
+          commit();
+        }}
         onDone={() => { setMeet(null); meet.go(); }} />}
       {asking && screen === "play" && <Help id={asking} onDone={() => { delete document.body.dataset.palHelp; setAsking(null); }} />}
-      <Told quiet={screen === "play" || !!onPath || !!meet} />
+      {screen === "play" && curGame === "frases" && prompt?.en && prompt.say.includes(" ") && hasClip(prompt.say) &&
+        <SentenceCard key={prompt.say} line={prompt.say} />}
+      <Told key={shop || forge ? "gear" : "road"} quiet={screen === "play" || !!onPath || !!meet} />
       {onPath && (
         <PathGame key={pathRun.n} k={pathRun.k} eng={eng} onExit={exitGame}
           onDone={(r) => { setPathRun(null); settle(pathId(pathRun.k), r); }}
@@ -524,7 +633,7 @@ export function QuestApp(): ReactNode {
           <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none", visibility: onPath ? "hidden" : undefined }} />
           <div className="pointer-events-none absolute inset-0 font-sans" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
             {/* ------------------------------------------------ TITLE */}
-            {screen === "title" && <Title onStart={() => { S().stage = 0; commit(); say(T.welcome); startRoad(0); }} re={re} />}
+            {screen === "title" && <Title onStart={() => { S().stage = 0; commit(); goHub(); doNext(nextStep()); }} />}
 
             {/* ------------------------------------------------ VILLAGE */}
             {screen === "village" && vill && (
@@ -532,6 +641,7 @@ export function QuestApp(): ReactNode {
                 {S().pad !== "arrows" && <StickPad eng={eng} rep={false} />}
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <button aria-label="Salir de la aldea" className={`${BTN2} !px-4 !py-2 !text-[26px]`} onClick={() => { stopSpeaking(); say(T.villageLeave); goHub(vill.v.id); }}>🛤️ Salir</button>
+                  <div className="hidden [[data-wide]_&]:block [[data-wide]_&]:flex-1" />
                   <Pill>🔍 {vill.found}/{vill.total}</Pill>
                   <Fit text={vill.v.title.es} max={26} min={18} className="min-w-0 flex-1 text-right font-extrabold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.7)]" />
                 </div>
@@ -553,7 +663,7 @@ export function QuestApp(): ReactNode {
                     </>
                   )}
                   <div className="mt-2 flex justify-end">
-                    <button className={`${BTN1} !px-4 !py-2 !text-[22px]`} onClick={() => { setNoNew(false); const g = FRIENDLY[Math.floor(Math.random() * FRIENDLY.length)]; startGame(g, wordsForVillage(vill.v.id)); }}>🎮 Jugar con estas palabras</button>
+                    <button className={`${vill.found === vill.total ? BTN1 + " pal-next" : BTN2} !px-4 !py-2 !text-[22px]`} onClick={() => { setNoNew(false); const g = FRIENDLY[Math.floor(Math.random() * FRIENDLY.length)]; startGame(g, wordsForVillage(vill.v.id)); }}>🎮 Jugar con estas palabras</button>
                   </div>
                 </div>
               </>
@@ -568,37 +678,35 @@ export function QuestApp(): ReactNode {
                   <Pill>🪙 {s.coins}</Pill>
                   <div className="flex-1" />
                   {(s.bag ?? []).length > 0 && <span className="flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[34px] shadow"><Art n="mkbasket" px={54} e="🧺" />{FOODS.filter((f) => inBag(f.id)).map((f) => <span key={f.id}>{f.icon}</span>)}</span>}
-                  <button aria-label="Armadura" className={`${BTN2} relative !rounded-full grid place-items-center !p-1 ring-2 ring-amber-300`} onClick={() => { palace.current?.setFrozen(true); setShop(true); say(T.armor); }}><HeroPic face className="h-[72px] w-[72px] rounded-full" /></button>
+                  {inside && <button aria-label="Armadura" className={`${BTN2} relative !rounded-full grid place-items-center !p-1 ring-2 ring-amber-300`} onClick={() => { palace.current?.goTo("forge"); }}><HeroPic face className="h-[72px] w-[72px] rounded-full" /></button>}
                 </div>
               </>
             )}
 
             {/* ------------------------------------------------ HUB HUD */}
-            {screen === "hub" && station == null && barrier == null && !shop && !path && !missionsOpen && !settings && !cross && !celeste && !meet && !daily && !world && (
+            {showHubControls && (
               <Joystick size={132} className="bottom-[78px] left-3" onChange={(x, y) => hub.current?.setStick(wide ? -x : y)} />
             )}
-            {screen === "hub" && (
+            {showHubControls && (
               <>
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <Pill>🪙 {s.coins}</Pill>
-                  <button aria-label="Mi camino" className="pointer-events-auto min-h-[88px] rounded-3xl bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow active:translate-y-[2px]" onClick={() => { setPath(true); hub.current?.setFrozen(true); say(T.path); }}>
+                  <button aria-label="Mi camino" className="pointer-events-auto min-h-[88px] rounded-3xl bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow active:translate-y-[2px]" onClick={() => { setPath(true); hub.current?.setFrozen(true); }}>
                     🎓 {cefrNow().cefr} · 📚 {metCount()}
                   </button>
                   <div className="flex-1" />
-                  {shows("missions") && <button aria-label="Misiones" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setMissionsOpen(true); hub.current?.setFrozen(true); say(T.missions); }}>🎯</button>}
+                  {shows("missions") && <button aria-label="Misiones" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setMissionsOpen(true); hub.current?.setFrozen(true); }}>🎯</button>}
                   <button aria-label="Armadura" className={`${BTN2} relative !rounded-full grid place-items-center !p-1 !text-[30px] ${upgradable().length ? "animate-pulse ring-4 ring-amber-300" : "ring-2 ring-amber-300"}`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say(T.armor); }}><HeroPic face className="h-[72px] w-[72px] rounded-full" />{upgradable().length ? <span className="absolute -right-1 -top-2 rounded-full bg-amber-400 px-1.5 text-[16px] font-extrabold text-amber-950">⬆</span> : null}</button>
                   <button aria-label="Ajustes" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setSettings(true); hub.current?.setFrozen(true); }}>⚙️</button>
                 </div>
                 <div className="absolute right-3 top-[116px] flex flex-col gap-3 [[data-wide]_&]:right-[312px] [[data-wide]_&]:top-3 [[data-wide]_&]:flex-row-reverse [[data-wide]_&]:items-center">
                   {shows("map") && <button aria-label="El mapa" className={`${BTN2} !rounded-full !p-2 !text-[34px] ring-4 ring-amber-300`} onClick={() => { setWorld(true); hub.current?.setFrozen(true); }}>🗺️</button>}
-                  {shows("album") && <button aria-label="Álbum" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setAlbum(true); hub.current?.setFrozen(true); say(T.album); }}>📖</button>}
-                  {shows("league") && engageState().parent.competition && <button aria-label="Liga" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setLeague(true); hub.current?.setFrozen(true); say(T.league); }}>🏆</button>}
+                  {shows("album") && <button aria-label="Álbum" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setAlbum(true); hub.current?.setFrozen(true); }}>📖</button>}
+                  {shows("league") && engageState().parent.competition && <button aria-label="Liga" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setLeague(true); hub.current?.setFrozen(true); }}>🏆</button>}
                   <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-amber-700 shadow" title="millas">🥾 {Math.round(engageState().miles)}</div>
                   {engageState().ws.n > 0 && <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-red-600 shadow" title="semanas">🔥 {engageState().ws.n}</div>}
                 </div>
-                {station == null && barrier == null && !shop && !path && !missionsOpen && !settings && !cross && !celeste && !world && (
-                  <div className="absolute bottom-4 left-[170px] right-3 flex justify-end [[data-wide]_&]:justify-center"><NextButton go={doNext} /></div>
-                )}
+                <div className="absolute bottom-5 left-[152px] right-4 flex justify-end [[data-wide]_&]:left-[36%] [[data-wide]_&]:justify-center"><NextButton go={doNext} /></div>
               </>
             )}
 
@@ -638,49 +746,75 @@ export function QuestApp(): ReactNode {
             {/* ------------------------------------------------ RESULT */}
             {screen === "play" && !onPath && <Toasts items={toasts} />}
             {screen === "play" && <GoldenRibbon />}
-            {album && <AlbumPanel route={route()} say={say} onClose={() => { setAlbum(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); }} />}
-            {league && <LeaguePanel say={say} onClose={() => { setLeague(false); hub.current?.setFrozen(false); }} />}
+            {album && <AlbumPanel wide={wide} play={journeyPlay(() => { setAlbum(false); palace.current?.setFrozen(false); })} route={route()} say={say} onClose={() => { setAlbum(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); }} />}
+            {league && <LeaguePanel wide={wide} hero={() => <HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} play={journeyPlay(() => setLeague(false))} say={say} onClose={() => { setLeague(false); hub.current?.setFrozen(false); }} />}
             {parent && <ParentPanel onClose={() => { setParent(false); hub.current?.setFrozen(false); }} />}
             {rest && <RestPanel onParent={() => { setRest(false); setParent(true); }} onClose={() => setRest(false)} />}
-            {screen === "result" && chestQ.length > 0 && (
-              <ChestReveal key={chestQ.length} grant={chestQ[0]} onOpen={() => { const c = openGrantedChest(chestQ[0]); say(T.chestOpen); return c; }}
-                onClose={(contents) => { if (contents.some((g) => g.type === "gear")) giveGear(); setChestQ((q) => q.slice(1)); }} />
+            {screen === "result" && chestQ.length > 0 && !meet && !forge && (
+              <ChestReveal key={chestQ.length} grant={chestQ[0]} revealed={engageState().revealed}
+                onOpen={() => {
+                  const state = engageState();
+                  const contents = state.revealed = openGrantedChest(chestQ[0]);
+                  flushEngage();
+                  const card = contents.find((g) => g.type === "card");
+                  const word = card && BY_ID[card.id];
+                  if (word) speakSpanish(word.es);
+                  else say(T.chestOpen);
+                  return contents;
+                }}
+                onClose={(contents) => {
+                  const state = engageState(), remaining = chestQ.slice(1);
+                  delete state.revealed;
+                  state.pendingChests = remaining;
+                  setChestQ(remaining);
+                  if (!remaining.length && !result) goHub();
+                  if (contents.some((g) => g.type === "gear")) giveGear();
+                  else if (remaining.length) say(T.chestFound);
+                  else if (result) say(result.said);
+                  flushEngage();
+                }} />
             )}
             {screen === "result" && chestQ.length === 0 && visitorOpen && visitor && (
               <VisitorPanel id={visitor} say={say} onClose={() => setVisitorOpen(false)} onGo={() => visitorGo(visitor)} />
             )}
             {letter && <Letter onClose={() => setLetter(false)} />}
-            {screen === "result" && result && (() => {
+            {screen === "result" && result && !chestQ.length && !visitorOpen && !letter && !meet && !forge && !picker && !shop && (() => {
               const onRoad = roadRef.current != null, adv = result.gameId === "aventura" && !onRoad, again = () => { const k = pathOf(result.gameId); if (k != null) startPath(k); else startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1); };
-              const next = result.win && !onRoad && !missionRef.current && !returnVillage.current, back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
+              const next = result.win && !onRoad && !missionRef.current && !returnVillage.current && nextStep().kind !== "end", back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
               const big = (es: string, art: string, e: string, go: () => void) => <button className={`${btn} pal-next flex items-center gap-3 !rounded-[30px] bg-emerald-500 !px-6 !py-2 text-white ring-4 ring-white`} onClick={go}><Art n={art} px={72} e={e} /><span className="text-[30px]">{es}</span><span className="text-[34px]">▶</span></button>;
               const doors: Door[] = [];
               if (adv && result.win && sel.level + 1 < LEVELS_PER_WORLD) doors.push({ es: "Siguiente nivel", art: "r-hillflag", e: "⏭", go: () => { sel.level++; startGame("aventura"); } });
               if (adv && result.win && sel.level + 1 >= LEVELS_PER_WORLD && sel.world + 1 < WORLDS.length) doors.push({ es: "Mundo siguiente", e: "🌍", go: () => { sel.world++; sel.level = 0; startGame("aventura"); } });
+              const advance = !next && adv ? doors.shift() : undefined;
+              const home = result.win && !onRoad && !next && !advance;
               if (adv) doors.push({ es: "Niveles", e: "🗺️", go: () => { levelPicked.current = false; setWorldMap(true); setResult(null); } });
               if (result.win) doors.push({ es: "Otra vez", art: "e-rewind", e: "🔁", go: again });
               if (!onRoad) doors.push({ es: "Otro juego", art: "e-gamepad", e: "🎮", go: () => setPicker(true) });
-              if (!(onRoad && result.win)) doors.push(returnVillage.current ? { es: "A la aldea", pic: pictureOf("la aldea"), e: "🏘️", go: back } : { es: "Al camino", pic: pictureOf("el camino"), e: "🛤️", go: back });
+              if (!home && !next && !(onRoad && result.win)) doors.push(returnVillage.current ? { es: "A la aldea", pic: pictureOf("la aldea"), e: "🏘️", go: back } : { es: "Al camino", pic: pictureOf("el camino"), e: "🛤️", go: back });
               return (
                 <ResultPage wide={wide} key={`${result.gameId}${result.said}`} r={result} said={result.said} summary={summary} say={say} doors={doors}
-                  main={next ? <NextButton go={doNext} /> : !result.win ? big("Otra vez", "e-rewind", "🔁", again) : onRoad ? big("¡Seguir el camino!", "gateopen", "🛤️", back) : null}
+                  main={next ? <JourneyButton kind="light" i={levelRef.current?.station ?? route()} go={back} />
+                    : !result.win ? <JourneyButton kind="retry" i={roadRef.current ?? levelRef.current?.station ?? route()} game={onRoad ? undefined : result.gameId} go={again} />
+                    : onRoad ? <JourneyButton kind="arrival" i={roadRef.current! + 1} go={back} />
+                    : advance ? big(advance.es, advance.art ?? "gateopen", advance.e ?? "▶", advance.go)
+                    : returnVillage.current ? big("A la aldea", `st${1 + STATIONS.findIndex((st) => STATION_VILLAGE[st.id] === returnVillage.current)}`, "🏘️", back) : big("Al camino", "gateopen", "🛤️", back)}
                   extra={<>
-                    {!result.chest && upgradable().length > 0 && <button data-upgrade className="pointer-events-auto flex min-h-[88px] animate-pulse items-center gap-2 rounded-3xl bg-amber-300 px-4 text-[24px] font-extrabold text-amber-950 shadow-[0_5px_0_#b7791f]" onClick={() => enterPalace("forge")}><Art n="mkhammer" px={62} e="🔨" />{upgradable().slice(0, 2).map((g) => <PieceIcon key={g} piece={g} tier={tierOf(g) + 1} size={58} />)}<Art n="pbcastle" px={72} e="🏰" /></button>}
-                    {visitor && !visitorOpen && chestQ.length === 0 && <button aria-label={VIS[visitor].es} className="pointer-events-auto grid h-[92px] w-[92px] animate-bounce place-items-center rounded-full bg-indigo-500 shadow-[0_5px_0_rgba(0,0,0,.35)] ring-4 ring-white" onClick={() => setVisitorOpen(true)}><Visitor id={visitor} px={72} /></button>}
+                    {!result.chest && upgradable().length > 0 && <button data-upgrade className="pointer-events-auto flex min-h-[88px] animate-pulse items-center gap-2 rounded-3xl bg-amber-300 px-4 text-[24px] font-extrabold text-amber-950 shadow-[0_5px_0_#b7791f]" onClick={() => route() >= PALACE_STOP ? enterPalace("forge") : setShop(true)}><Art n="mkhammer" px={62} e="🔨" />{upgradable().slice(0, 2).map((g) => <PieceIcon key={g} piece={g} tier={tierOf(g) + 1} size={58} />)}<Art n="pbcastle" px={72} e="🏰" /></button>}
+                    {visitor && !visitorOpen && chestQ.length === 0 && <button aria-label={VIS[visitor].es} className="pointer-events-auto grid h-[92px] w-[92px] place-items-center rounded-full bg-indigo-500 shadow-[0_5px_0_rgba(0,0,0,.35)] ring-4 ring-white" onClick={() => setVisitorOpen(true)}><Visitor id={visitor} px={72} /></button>}
                   </>} />
               );
             })()}
             {picker && (
-              <Card dark>
+              <Card dark list>
                 <div className="text-center text-[34px] font-extrabold text-white">¿Otro juego?</div>
                 <Gloss en="Another game?" className="!text-center !text-slate-300" />
                 <div className="mt-3 grid grid-cols-2 gap-3 [[data-wide]_&]:grid-cols-4">
                   {suggestions.map((g) => (
-                    <button key={g.id} className="pointer-events-auto rounded-3xl bg-white p-4 text-center shadow-lg active:scale-95" onClick={() => { setNoNew(false); say(g.name.es); startGame(g.id); }}>
-                      <div className="flex justify-center text-[56px]"><Art n={`icon-${g.id}`} px={96} e={g.icon} /></div>
-                      <div className="text-[24px] font-extrabold leading-tight text-slate-800">{g.name.es}</div>
+                    <button data-suggestion={g.id} key={g.id} className="pointer-events-auto flex min-w-0 flex-col items-center justify-center rounded-[34px] bg-gradient-to-b from-white to-sky-100 p-4 text-center shadow-lg active:scale-95" onClick={() => { stopSpeaking(); setNoNew(false); startGame(g.id); }}>
+                      <div className="flex justify-center text-[56px]"><Art n={`icon-${g.id}`} px={174} e={g.icon} /></div>
+                      <Fit text={g.name.es} max={30} min={20} className="mt-2 w-full font-extrabold leading-tight text-indigo-950" />
                       <Gloss en={g.name.en} />
-                      <div className="text-[22px] text-amber-400">{"★".repeat(S().stars[g.id] ?? 0) || "·"}</div>
+                      {!!S().stars[g.id] && <div className="text-[26px] text-amber-500">{"★".repeat(S().stars[g.id])}</div>}
                     </button>
                   ))}
                 </div>
@@ -716,7 +850,7 @@ export function QuestApp(): ReactNode {
                   </div>
                   {!again && k > 0 && !ready && <div className="flex items-center gap-3 text-[40px]"><Art n="e-gamepad" px={54} e="🎮" /><Wins n={winsAt(k)} size={40} /></div>}
                   <div className="flex items-center gap-3">
-                    {ready ? <button className={`${btn} pal-next flex items-center gap-2 !rounded-[30px] bg-emerald-500 text-[30px] text-white ring-4 ring-white`} onClick={() => startRoad(k)}><Art n="gateopen" px={64} e="🏃" />¡Correr!<span className="text-[32px]">▶</span></button> : k === route() && <NextButton go={doNext} />}
+                    {ready ? <JourneyButton kind="road" i={k} go={() => doNext({ kind: "road", k })} /> : k === route() && <NextButton go={doNext} />}
                     <button aria-label="Escuchar" className="pointer-events-auto h-[88px] w-[88px] shrink-0 rounded-full bg-teal-500 text-[38px] text-white shadow-[0_4px_0_#0f766e]" onClick={() => say(ready ? T.roadReady : T.roadClosed)}>🔊</button>
                     <button aria-label="Volver" data-close className="pointer-events-auto h-[88px] w-[88px] shrink-0 rounded-full bg-white text-[34px] font-black text-slate-700 shadow-[0_4px_0_rgba(0,0,0,.22)] ring-2 ring-slate-200" onClick={close}>✕</button>
                   </div>
@@ -728,7 +862,8 @@ export function QuestApp(): ReactNode {
             {station != null && screen === "hub" && (() => {
               const i = station, st = STATIONS[i], pr = stationProgress(i), games = stationGames(st), vil = STATION_VILLAGE[st.id];
               const close = () => { setStation(null); hub.current?.setFrozen(false); stopSpeaking(); };
-              const go = (game: string, level: number) => playAt(i, game, level);
+              const go = (game: string, level: number) => doNext({ kind: "game", i, game, level });
+              const next = nextStep(), ready = canTravelOn(i);
               return (
                 <div className="absolute inset-x-3 bottom-3 z-20 max-h-[96%] overflow-y-auto rounded-[28px] bg-white/97 p-4 shadow-2xl">
                   <div className="flex items-center gap-3">
@@ -749,26 +884,38 @@ export function QuestApp(): ReactNode {
                   <div className="mt-2 grid gap-2 [[data-wide]_&]:grid-flow-col [[data-wide]_&]:auto-cols-fr">
                     {games.map((gid) => {
                       const gd = GAME_BY_ID[gid]; if (!gd) return null;
+                      const level = nextLevel(i, gid), active = next.kind === "game" && next.i === i && gid === next.game;
+                      const stars = (lv: number) => S().cleared?.[stationLevelKey(st.id, gid, lv)] ?? 0;
+                      const replay = Array.from({ length: LEVELS }, (_, k) => k + 1).filter((lv) => lv !== level && (lv === 1 || stars(lv - 1)));
                       return (
-                        <div key={gid} className="rounded-2xl bg-slate-50 p-2">
-                          <div className="flex items-center gap-2 text-[22px] font-extrabold text-slate-800"><Art n={`icon-${gid}`} px={48} e={gd.icon} /><span className="min-w-0 leading-tight"><span className="block truncate">{gd.name.es}</span><Gloss en={gd.name.en} className="truncate !text-[17px]" /></span></div>
-                          <div className="mt-1 grid grid-cols-5 gap-1.5">
-                            {Array.from({ length: LEVELS }).map((_, n) => {
-                              const lv = n + 1, stars = S().cleared?.[stationLevelKey(st.id, gid, lv)] ?? 0, open = lv === 1 || (S().cleared?.[stationLevelKey(st.id, gid, lv - 1)] ?? 0) > 0;
-                              return (
-                                <button key={lv} disabled={!open} aria-label={`Nivel ${lv}`} className={`pointer-events-auto h-[88px] rounded-xl text-[30px] font-extrabold shadow ${open ? "bg-white text-slate-800 active:scale-95" : "bg-slate-200 text-slate-400"}`} onClick={() => go(gid, lv)}>
-                                  {open ? lv : "🔒"}<div className="-mt-1 text-[18px] leading-none text-amber-400">{stars ? "★".repeat(stars) : ""}</div>
-                                </button>
-                              );
-                            })}
-                          </div>
+                        <div key={gid} className="min-w-0 rounded-3xl bg-indigo-50 p-2">
+                          <button data-game={gid} data-level={level} className={`pointer-events-auto flex w-full items-center gap-3 rounded-3xl p-3 shadow-md active:scale-95 [[data-wide]_&]:flex-col ${active ? "pal-next bg-emerald-600 text-white" : "bg-white text-indigo-950"}`} onClick={() => go(gid, level)}>
+                            <Art n={`icon-${gid}`} px={126} e={gd.icon} />
+                            <span className="min-w-0 flex-1 [[data-wide]_&]:w-full">
+                              <Fit text={gd.name.es} max={31} min={21} className="font-extrabold leading-tight" />
+                              {S().immersion < 2 && <span data-en className="block"><Fit text={gd.name.en} max={21} min={16} className="font-semibold leading-tight" /></span>}
+                            </span>
+                            <span className={`rounded-full px-5 py-1 text-[26px] font-extrabold ${active ? "bg-amber-300 text-indigo-950" : "bg-indigo-100"}`}>{level}/{LEVELS} ▶</span>
+                          </button>
+                          {replay.length > 0 && (
+                            <details className="pointer-events-auto mt-2">
+                              <summary className="flex min-h-[88px] cursor-pointer items-center justify-center gap-3 rounded-2xl bg-white text-[24px] font-extrabold text-indigo-900" onClick={() => speakSpanish("Otra vez")}>
+                                <Art n="e-rewind" px={52} /> Otra vez
+                              </summary>
+                              <div className="mt-2 grid grid-cols-5 gap-2 [[data-wide]_&]:grid-cols-4">
+                                {replay.map((lv) => <button key={lv} aria-label={`Nivel ${lv}`} className="min-h-[88px] rounded-xl bg-white text-[28px] font-black text-indigo-950 shadow active:scale-95" onClick={() => go(gid, lv)}>
+                                  {lv}<div className="text-[20px] leading-none text-amber-500">{"★".repeat(stars(lv))}</div>
+                                </button>)}
+                              </div>
+                            </details>
+                          )}
                         </div>
                       );
                     })}
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {vil && <button className={BTN2} onClick={() => { close(); enterVillage(vil); }}>🏘️ Explorar</button>}
-                    {i < STATION_COUNT - 1 && <button className={`${btn} bg-emerald-500 text-white`} onClick={() => { setStation(null); setBarrier(i); say(canTravelOn(i) ? T.roadReady : T.roadClosed); }}>🏃 Camino</button>}
+                    {i < STATION_COUNT - 1 && <button className={ready ? BTN1 + " pal-next" : BTN2} onClick={() => { setStation(null); setBarrier(i); say(canTravelOn(i) ? T.roadReady : T.roadClosed); }}>{ready ? "🏃" : "🔒"} Camino</button>}
                     <button className={BTN2} onClick={close}>Volver</button>
                   </div>
                 </div>
@@ -791,74 +938,21 @@ export function QuestApp(): ReactNode {
             )}
 
             {/* ------------------------------------------------ SHOP */}
-            {missionsOpen && (
-              <Card list onClose={() => { setMissionsOpen(false); hub.current?.setFrozen(false); }} title={<><div className="text-[36px] font-extrabold text-slate-800">🎯 Misiones</div><Gloss en="Missions — the same games, different words" /></>}>
-                <div>
-                  <div className="mt-3 text-[24px] font-extrabold text-slate-700">🎓 Exámenes oficiales</div>
-                  <div className="mt-1 grid grid-cols-1 gap-2 [[data-wide]_&]:grid-cols-3">
-                    {OFFICIAL.map((m) => (
-                      <button key={m.id} className={`rounded-2xl p-3 text-left shadow ${(S().exams ?? []).includes(m.exam!) ? "bg-emerald-100" : "bg-amber-100"}`} onClick={() => { setMissionsOpen(false); setNoNew(false); say(m.es); startGame(m.game, [], m); focusRef.current = null; missionRef.current = m; }}>
-                        <div className="text-[28px] font-extrabold text-slate-800">{(S().exams ?? []).includes(m.exam!) ? "✅" : "🎓"} {m.es}</div>
-                        <div className="text-[16px] font-semibold text-slate-600">{`${examInfo(m.exam!).n} preguntas · ${examInfo(m.exam!).pass} para aprobar`} · sin ayudas ni armadura</div>
-                        <Gloss en={`${examInfo(m.exam!).n} questions, ${examInfo(m.exam!).pass} to pass, no help and no armor`} className="!text-[15px]" />
-                      </button>
-                    ))}
-                  </div>
-                  <div className="mt-4 text-[22px] font-extrabold text-slate-700">📝 Repasos <span className="text-[15px] font-bold text-slate-500">(práctica, no dan insignia)</span></div>
-                  <div className="mt-1 grid grid-cols-2 gap-2 [[data-wide]_&]:grid-cols-4">
-                    {EXAMS.map((m) => (
-                      <button key={m.id} className="rounded-2xl bg-amber-50 p-3 text-left shadow" onClick={() => { setMissionsOpen(false); setNoNew(false); say(m.es); startGame(m.game, m.pack!.words, m); }}>
-                        <div className="text-[26px] font-extrabold text-slate-800">📝 {m.es}</div>
-                        <div className="text-[16px] font-semibold text-slate-500">{m.pack!.words.length} palabras · {S().mstars?.[m.id] ? "★".repeat(S().mstars![m.id]) : "sin jugar"}</div>
-                        <Gloss en={`${m.pack!.words.length} words${S().mstars?.[m.id] ? "" : ", not played yet"}`} className="!text-[15px]" />
-                      </button>
-                    ))}
-                  </div>
-                  <div className="mt-4 text-[24px] font-extrabold text-slate-700">🎮 {MISSIONS.length} misiones <span className="text-[16px] font-bold text-slate-500">(un juego + un tema)</span></div>
-                  <div className="mt-1 grid grid-cols-2 gap-2 [[data-wide]_&]:grid-cols-4">
-                    {MISSIONS.map((m) => {
-                      const g = GAME_BY_ID[m.game];
-                      const st = S().mstars?.[m.id] ?? 0;
-                      return (
-                        <button key={m.id} className="rounded-2xl bg-slate-50 p-2 text-left shadow active:scale-95" onClick={() => { setMissionsOpen(false); setNoNew(false); sayAll(missionLines(m)); startGame(m.game, m.pack?.words ?? [], m); if (!m.pack) focusRef.current = null; missionRef.current = m; }}>
-                          <div className="flex items-center gap-2"><Art n={`icon-${g.id}`} px={52} e={g.icon} /><span className="min-w-0 flex-1 text-[19px] font-extrabold leading-tight text-slate-800">{m.es}{m.en !== m.es && <Gloss en={m.en} className="!text-[15px]" />}</span></div>
-                          <div className="text-[18px] text-amber-400">{"★".repeat(st)}<span className="text-slate-300">{"★".repeat(3 - st)}</span></div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div className="mt-4 flex justify-center"><button className={BTN1} onClick={() => { setMissionsOpen(false); hub.current?.setFrozen(false); }}>Listo</button></div>
-                </div>
-              </Card>
-            )}
-            {world && screen === "hub" && <WorldMap at={hub.current?.at ?? route()} wide={wide} say={say} onGo={travel} onPalace={() => { setWorld(false); enterPalace(); }} onClose={() => { setWorld(false); hub.current?.setFrozen(false); }} hero={<HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} />}
-            {path && <Camino onClose={() => { setPath(false); hub.current?.setFrozen(false); }} say={say} />}
-            {shop && <Armory key={shop === true ? "hall" : shop} smith={screen === "palace"} first={shop === true ? undefined : shop} wide={wide} say={say} onClose={() => { setShop(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); re(); }} onPalace={() => { setShop(false); enterPalace("forge"); }} />}
-            {bakery && <Bakery say={(t, then) => speakSpanish(t, undefined, then)} onClose={() => { setBakery(false); palace.current?.setFrozen(false); re(); }} />}
+            {missionsOpen && <MissionsPanel wide={wide} onClose={() => { setMissionsOpen(false); hub.current?.setFrozen(false); }}
+              onGo={m => {
+                setMissionsOpen(false); setNoNew(false);
+                startGame(m.game, m.pack?.words ?? [], m);
+                if (!m.pack) focusRef.current = null;
+                missionRef.current = m;
+              }} />}
+            {world && screen === "hub" && <WorldMap at={hub.current?.at ?? route()} wide={wide} say={say} onGo={travel} onNext={() => { setWorld(false); doNext(nextStep()); }} onPalace={() => { setWorld(false); enterPalace(); }} onClose={() => { setWorld(false); hub.current?.setFrozen(false); }} hero={<HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} />}
+            {path && <ProgressPanel wide={wide} hero={<HeroPic face className="h-full w-full rounded-full" />} play={journeyPlay(() => setPath(false))} onClose={() => { setPath(false); hub.current?.setFrozen(false); }} />}
+            {shop && <Armory key={shop === true ? "hall" : shop} smith={screen === "palace" || route() < PALACE_STOP} first={shop === true ? undefined : shop} wide={wide} say={say} onClose={() => { setShop(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); re(); }} onPalace={() => { if (route() >= PALACE_STOP) { setShop(false); enterPalace("forge"); } }} />}
+            {bakery && <Bakery wide={wide} say={(t, then) => speakSpanish(t, undefined, then)} onClose={() => { setBakery(false); palace.current?.setFrozen(false); re(); }} />}
             {forge && <Armory gift={forge} wide={wide} say={say} onClose={() => { setForge(null); re(); }} onPalace={() => {}} />}
             {settings && (
-              <Card>
-                <div className="text-center text-[38px] font-extrabold text-slate-800">Ajustes ⚙️</div>
-                <div className="mt-3 text-[24px] font-bold text-slate-600">Ayuda en inglés</div><Gloss en="English help" />
-                <div className="mt-1 flex flex-wrap justify-center gap-2">
-                  {["Mucho", "Algo", "Poco", "Nada"].map((l, i) => (
-                    <button key={l} className={`${btn} ${S().immersion === i ? "bg-emerald-500 text-white" : "bg-white text-slate-700"} !text-[22px]`} onClick={() => { S().immersion = i as 0 | 1 | 2 | 3; commit(); re(); }}>{l}</button>
-                  ))}
-                </div>
-                <div className="mt-4 flex flex-wrap justify-center gap-3">
-                  <button className={`${BTN2} ${S().muted ? "opacity-60 grayscale" : ""}`} onClick={() => { S().muted = !S().muted; commit(); re(); say(sayAs(S().muted ? "Sonidos: no" : "Sonidos: sí")); }}>{S().muted ? "🔊 Sonidos: no" : "🔊 Sonidos: sí"}</button>
-                  <button className={`${BTN2} ${musicOn() ? "" : "opacity-60 grayscale"}`} onClick={() => { const on = musicSwitch(); commit(); re(); say(sayAs(on ? "Música: sí" : "Música: no")); }}>{musicOn() ? "🎵 Música: sí" : "🎵 Música: no"}</button>
-                  <button className={BTN2} onClick={() => { S().pad = S().pad === "arrows" ? "stick" : "arrows"; commit(); re(); say(sayAs(S().pad === "arrows" ? "Mando: flechas" : "Mando: palanca")); }}>{S().pad === "arrows" ? "⬆️ Mando: flechas" : "🎮 Mando: palanca"}</button>
-                  <button className={BTN2} onClick={() => { S().slow = !S().slow; setClipRate(S().slow ? 0.8 : 1); commit(); re(); say("hola"); }}>{S().slow ? "🐢 Voz lenta: sí" : "🐇 Voz lenta: no"}</button>
-                </div>
-                <div data-en className="mt-4 text-center text-[14px] leading-tight text-slate-500">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0)</div>
-                <div className="mt-4 flex justify-center gap-3">
-                  <HomeButton />
-                  <EraseButton />
-                  <button className={`${BTN2} !text-[22px]`} onClick={() => { setSettings(false); setParent(true); }}>👪 Padres</button>
-                  <button className={BTN1} onClick={() => { setSettings(false); hub.current?.setFrozen(false); }}>Listo</button>
-                </div>
-              </Card>
+              <SettingsPanel wide={wide} refresh={re} onParents={() => { setSettings(false); setParent(true); }}
+                onClose={() => { setSettings(false); hub.current?.setFrozen(false); }} />
             )}
           </div>
         </div>
@@ -867,24 +961,87 @@ export function QuestApp(): ReactNode {
   );
 }
 
-/** "Erase everything": the first tap asks (written and spoken), the second one within six seconds does it. The browser's own question box is blocked inside some viewers. */
-function EraseButton() {
-  const [sure, setSure] = useState(false);
-  useEffect(() => { if (!sure) return; const h = window.setTimeout(() => setSure(false), 6000); return () => window.clearTimeout(h); }, [sure]);
-  return <button className={`${btn} !text-[20px] ${sure ? "bg-rose-600 text-white" : "bg-rose-100 text-rose-700"}`} onClick={() => { if (!sure) { setSure(true); say("¿Borrar todo el progreso?"); return; } void erase().finally(() => window.location.reload()); }}>{sure ? "¿Borrar todo el progreso?" : "Borrar progreso"}</button>;
+function SettingsPanel({ wide, refresh, onParents, onClose }: { wide: boolean; refresh: () => void; onParents: () => void; onClose: () => void }) {
+  const s = S();
+  const [credits, showCredits] = useState(false);
+  const change = (line: string, sample = false) => {
+    commit(); refresh();
+    speakSpanish(line, undefined, sample ? () => { if (document.querySelector("[data-voice-speed]")) speakSpanish("hola"); } : undefined);
+  };
+  const switches = [
+    { id: "effects", icon: "🔊", help: s.muted ? "Sonidos: no" : "Sonidos: sí", on: !s.muted, line: s.muted ? "Sonidos apagados" : "Sonidos activados",
+      tap: () => { s.muted = !s.muted; change(s.muted ? "Sonidos apagados" : "Sonidos activados"); } },
+    { id: "music", icon: "🎵", help: musicOn() ? "Música: sí" : "Música: no", on: musicOn(), line: "Música",
+      tap: () => change(musicSwitch() ? "Música: SÍ" : "Música: NO") },
+    { id: "pad", help: s.pad === "arrows" ? "Mando: flechas" : "Mando: palanca", icon: s.pad === "arrows" ? "⬆️" : "🎮", line: s.pad === "arrows" ? "Mando con flechas" : "Mando de palanca",
+      tap: () => { s.pad = s.pad === "arrows" ? "stick" : "arrows"; change(s.pad === "arrows" ? "Mando con flechas" : "Mando de palanca"); } },
+    { id: "speed", help: s.slow ? "Voz lenta: sí" : "Voz lenta: no", icon: s.slow ? "🐢" : "🐇", on: !!s.slow, line: "Voz lenta",
+      tap: () => { s.slow = !s.slow; setClipRate(s.slow ? 0.8 : 1); change(s.slow ? "Voz lenta" : "Voz normal", true); } }
+  ];
+  const done = <button onClick={onClose} className="pal-next flex min-h-[110px] items-center gap-5 rounded-full border-4 border-emerald-100 bg-emerald-600 px-14 text-[39px] shadow-[0_8px_0_#064e3b] active:scale-95"><Art n="e-check" px={66} />Listo</button>;
+  return <div className="pal-card contents">
+    <JourneyPanel page="settings" scene="camp" line="Ajustes" emblem={<Pic e="⚙️" px={70} />} onClose={onClose}
+      tools={<><button aria-expanded={credits} className="ml-auto h-[90px] w-[90px] rounded-full bg-indigo-950/90 text-[44px] active:scale-95" onClick={()=>showCredits(!credits)}>ⓘ</button>{wide && <><HomeButton />{done}</>}</>}
+      action={wide ? undefined : done}>
+      <div className="grid h-full grid-rows-[auto_1fr_auto] gap-6 [[data-wide]_&]:grid-cols-[.93fr_1.07fr] [[data-wide]_&]:grid-rows-[1fr_auto] [[data-wide]_&]:gap-4">
+        <div className="flex flex-col justify-center gap-4 rounded-[44px] bg-indigo-950/85 p-5 shadow-xl">
+          {credits ? (
+            <div data-en className="text-center text-[23px] font-semibold leading-tight">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0)</div>
+          ) : <>
+            <button onClick={()=>speakSpanish("Ayuda en inglés")} className="flex min-h-[88px] items-center justify-center gap-4 text-[34px] active:scale-95"><Art n="bookpile" px={78} /><span>Ayuda en inglés<Gloss en="English help" className="!text-sky-100" /></span><Art n="e-sound" px={50} /></button>
+            <div className="grid grid-cols-4 gap-3">
+              {["Mucho","Algo","Poco","Nada"].map((line,i)=>
+                <button key={line} aria-pressed={s.immersion===i} className={`flex flex-col items-center justify-center gap-3 rounded-3xl py-5 text-[28px] shadow-lg active:scale-95 ${s.immersion===i?"bg-amber-300 text-indigo-950 ring-4 ring-amber-100":"bg-indigo-800 text-white"}`}
+                  onClick={()=>{ s.immersion=i as 0|1|2|3; change(line); }}>
+                  <span className="flex h-[61px] items-end gap-2">{[0,1,2].map(n=><span key={n} className={`w-[22px] rounded-md bg-current transition-opacity ${n<3-i?"":"opacity-20"}`} style={{height:27+17*n}} />)}</span>
+                  {line}
+                </button>)}
+            </div>
+          </>}
+        </div>
+        <div className="grid min-h-0 grid-cols-2 grid-rows-2 gap-4 [[data-wide]_&]:row-span-2">
+          {switches.map(item=><button key={item.id} data-option={item.id} data-voice-speed={item.id==="speed"||undefined} aria-pressed={item.on}
+            className="flex min-h-0 flex-col items-center justify-center gap-4 rounded-[42px] border-4 border-white bg-sky-50/95 p-3 text-indigo-950 shadow-xl active:scale-95 [[data-wide]_&]:gap-2" onClick={item.tap}>
+            <span className="flex items-center gap-6">
+              <span key={item.icon} className={`[animation:palabra-pop_.35s_ease-out] ${item.on===false && item.id!=="speed"?"grayscale":""}`}><Pic e={item.icon} px={wide?100:139} /></span>
+              {item.on===undefined ? <span className="text-[48px]">⇄</span> :
+                <span className={`flex h-[62px] w-[112px] items-center rounded-full p-2 shadow-inner ${item.on?"bg-emerald-600":"bg-slate-500"}`}>
+                  <span className={`grid h-[46px] w-[46px] place-items-center rounded-full bg-white text-[32px] leading-none shadow transition-transform ${item.on?"translate-x-[50px] text-emerald-700":"text-slate-500"}`}>{item.on?"✓":"✕"}</span>
+                </span>}
+            </span>
+            <span className="w-full leading-tight"><Fit text={item.line} max={31} min={22} className="w-full leading-tight" /><Gloss en={uiEn(item.help)} /></span>
+          </button>)}
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-3 rounded-[36px] bg-indigo-950/85 p-3">
+          <button className={`${BTN2} flex items-center gap-2 !p-3`} onClick={onParents}><Pic e="👪" px={64} />Padres</button>
+          {!wide && <HomeButton className="!px-3" />}
+          {!engageState().parent.pin && <EraseButton />}
+        </div>
+      </div>
+    </JourneyPanel>
+  </div>;
 }
+
 /** The painted icon of one armor piece at a tier (falls back to the piece\'s emoji). */
 /** The painted portrait of the hero at his current stage (falls back to the drawn hero while art is missing). */
 /** The one big button that always knows what comes next: a game of this stop (with its three lamps) or the road onward. */
 function NextButton({ go }: { go: (n: Next) => void }) {
   const n = nextStep();
   if (n.kind === "end") return null;
-  const g = n.kind === "game" ? GAME_BY_ID[n.game] : null;
+  return <JourneyButton kind={n.kind} i={n.kind === "game" ? n.i : n.k} game={n.kind === "game" ? n.game : undefined} go={() => go(n)} />;
+}
+
+function JourneyButton({ kind, i, game, go }: { kind: "game" | "road" | "arrival" | "light" | "retry"; i: number; game?: string; go: () => void }) {
+  const g = game && GAME_BY_ID[game];
+  const label = kind === "retry" ? "Otra vez" : kind === "arrival" ? "¡Seguir el camino!" : kind === "light" ? "Al camino" : g ? g.name.es : "¡Correr!";
+  const lamps = kind === "game" || kind === "light" || (kind === "retry" && game && !canTravelOn(i));
+  const gate = !canTravelOn(i) ? "gate" : kind === "light" && i === route() ? "e-sparkles" : "gateopen";
   return (
-    <button data-next={n.kind} className={`${btn} flex items-center gap-3 !rounded-[30px] !px-6 !py-3 ring-4 ring-white pal-next ${g ? "bg-amber-400 text-amber-950" : "bg-emerald-500 text-white"}`} onClick={() => go(n)}>
-      {g ? <Art n={`icon-${g.id}`} px={76} e={g.icon} /> : <Art n="gateopen" px={72} e="🏃" />}
-      <span className="flex flex-col items-start gap-1 text-left text-[28px] leading-tight"><span>{g ? g.name.es : "¡Correr!"}{g && <Gloss en={g.name.en} className="!text-[19px] !text-amber-900" />}</span>{n.kind === "game" && <Wins n={winsAt(n.i)} size={26} />}</span>
-      <span className="text-[34px]">▶</span>
+    <button aria-label={label} data-next={kind} className={`${btn} pal-next flex items-center justify-center gap-2 !rounded-full border-4 border-amber-100 bg-gradient-to-b from-emerald-400 to-teal-800 !px-5 !py-2 text-white`} onClick={go}>
+      <Art n={kind === "retry" ? "e-rewind" : kind === "light" ? `st${i + 1}` : g ? `icon-${g.id}` : "mdrun"} px={86} />
+      {lamps ? <><Wins n={winsAt(i)} size={56} /><Art n={gate} px={80} /></>
+        : <><Art n={kind === "retry" && g ? `icon-${g.id}` : "gateopen"} px={86} /><Art n={`st${i + (kind === "arrival" ? 1 : 2)}`} px={98} /></>}
+      <span className="mr-2 text-[44px]">▶</span>
     </button>
   );
 }
@@ -919,91 +1076,71 @@ function HeroPic({ className, face }: { className?: string; face?: boolean }) {
 function Pill({ children }: { children: ReactNode }) {
   return <div className="whitespace-nowrap rounded-full bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow">{children}</div>;
 }
-function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => void }) {
-  const rows = ladder();
-  const cur = currentUnit();
-  const weak = weakWords(8);
-  const unlocked = unlockedCount();
-  const now = cefrNow();
-  const firstIdx = (id: string) => ALL_WORDS.findIndex((w) => w.u === id);
-  return (
-    <Card list onClose={onClose} title={<><div className="text-[36px] font-extrabold text-slate-800">🎓 Mi camino</div><Gloss en="My path — from first words to fluent" /></>}>
-      <div>
-        <div className="mt-3 grid grid-cols-5 gap-1.5">
-          {BANDS.filter((b) => now.share(b) !== null).map((b) => {
-            const pct = now.share(b);
-            return (
-              <div key={b} className={`rounded-2xl px-1 py-2 text-center ${b === now.cefr ? "bg-amber-200 ring-4 ring-amber-400" : pct !== null ? "bg-emerald-50" : "bg-slate-100 opacity-70"}`}>
-                <div className="text-[26px] font-extrabold text-slate-800">{b}</div>
-                <div className="text-[16px] font-bold text-slate-500">{pct !== null ? `${pct}%` : "pronto"}</div>
-              </div>
-            );
-          })}
-        </div>
-        {(S().exams ?? []).length > 0 && <div className="mt-2 text-[20px] font-extrabold text-emerald-700">{(S().exams ?? []).map((b) => `🎓 ${b} aprobado`).join("   ")}</div>}
-        <div className="mt-4 grid grid-cols-1 gap-2 [[data-wide]_&]:grid-cols-2">
-          {rows.map(({ unit, done, total }) => {
-            const open = firstIdx(unit.id) < unlocked;
-            return (
-              <div key={unit.id} className={`rounded-2xl p-3 ${unit.id === cur.id ? "bg-amber-50 ring-2 ring-amber-300" : "bg-slate-50"} ${open ? "" : "opacity-50"}`}>
-                <div className="flex items-center gap-2">
-                  <div className="rounded-lg bg-slate-700 px-2 text-[18px] font-extrabold text-white">{unit.cefr}</div>
-                  <Fit text={(open ? "" : "🔒 ") + unit.title} max={24} min={18} className="min-w-0 flex-1 font-bold text-slate-800" />
-                  <div className="text-[20px] font-bold text-slate-500">{done}/{total}</div>
-                </div>
-                <div className="mt-1 h-3 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-emerald-400" style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
-                {unit.id === cur.id && unit.verse && (
-                  <button className="mt-2 w-full rounded-xl bg-white p-2 text-left text-[20px] italic text-slate-700" onClick={() => say(unit.verse!.text)}>
-                    🔊 «{unit.verse.text.length > 150 ? unit.verse.text.slice(0, 150) + "…" : unit.verse.text}» <span className="not-italic font-bold text-slate-500">— {unit.verse.ref}</span>
-                  </button>
-                )}
-              </div>
-            );
-          })}
-        </div>
-        <div className="mt-4 text-[26px] font-extrabold text-slate-800">💪 Palabras difíciles <span className="text-[18px] font-bold text-slate-500">(las repetimos en todos los juegos)</span></div>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {weak.length === 0 && <div className="text-[20px] text-slate-500">¡Ninguna todavía!</div>}
-          {weak.map((w) => (
-            <button data-own key={w.id} className="min-h-[88px] rounded-3xl bg-rose-100 px-5 py-1 text-[24px] font-bold text-rose-800" onClick={() => say(w.es)}>
-              <Pic e={w.emoji} px={22} /> {w.es} <span data-en className="text-[16px] font-medium opacity-70">{w.en}</span>
-            </button>
-          ))}
-        </div>
-        <div className="mt-5 flex justify-center"><button className={BTN1} onClick={onClose}>Listo</button></div>
-      </div>
-    </Card>
-  );
+function PilgrimChoice({ who, skin, chosen }: { who: "boy" | "girl"; skin: number; chosen: boolean }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = ref.current!, g = c.getContext("2d")!, start = performance.now();
+    const look = { who, skin: pilgrimLook(who, skin, 0, {}).skin, stage: 0, gear: {} };
+    warmHero(look, ["side", "act"]);
+    let frame = 0;
+    const draw = (now: number) => {
+      const t = (now - start) / 1000, hop = chosen && t < 0.6 ? Math.sin(t * Math.PI / 0.6) : 0;
+      const cycle = (t + (who === "girl" ? 2.6 : 0)) % 5.2;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
+      g.fillStyle = "rgba(5,19,43,.38)"; g.beginPath(); g.ellipse(110, 418, 87 - 24 * hop, 16, 0, 0, 7); g.fill();
+      g.translate(110, 416 - 36 * hop + Math.sin(3 * cycle) * 3);
+      g.scale(who === "girl" ? -2.24 : 2.24, 2.24);
+      paintHero(g, chosen && t < 0.95 ? POSES.cheer : cycle < 0.8 ? POSES.wave : POSES.idle, look, t);
+      frame = requestAnimationFrame(draw);
+    };
+    frame = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(frame);
+  }, [who, skin, chosen]);
+  return <canvas ref={ref} width={220} height={440} className="min-h-0 w-full flex-1 object-contain object-bottom" />;
 }
 
-function Title({ onStart, re }: { onStart: () => void; re: () => void }) {
-  const s = S();
+function Title({ onStart }: { onStart: () => void }) {
+  const [who, choose] = useState<"boy" | "girl" | null>(null), [skin, tint] = useState(S().skin);
+  useEffect(() => {
+    for (const path of ["bg/g1", "bg/ter-meadow", "art/star", "art/chest", "art/chestopen", "art/coin"]) artPic(path);
+  }, []);
+  const starting = useRef(false);
+  const begin = () => {
+    if (!who || starting.current) return;
+    starting.current = true;
+    Object.assign(S(), { gender: who, skin }); onStart();
+  };
   return (
-    <div className="pal-title pointer-events-auto absolute inset-0 flex flex-col items-center justify-between px-6 pb-8 pt-12 text-center">
-      <div>
-        <div className="text-[96px] font-black leading-none text-white drop-shadow-[0_6px_0_rgba(30,50,120,.7)]">Palabra</div>
-        <div className="mt-1 text-[36px] font-extrabold text-white drop-shadow-[0_3px_0_rgba(30,50,120,.85)]">El Camino del Peregrino</div>
-        <div className="text-[26px] font-extrabold text-white drop-shadow-[0_2px_3px_rgba(20,40,110,.9)]">Aprende español jugando</div>
-        <Gloss en="Learn Spanish by playing" className="!text-white drop-shadow-[0_2px_3px_rgba(20,40,110,.9)]" />
-        <HomeButton className="mt-3 [[data-wide]_&]:ml-4" />
+    <div className="pal-title pointer-events-auto absolute inset-0 grid items-center text-center text-white">
+      <div className="pal-logo">
+        <div className="font-black leading-none" onClick={() => say("Palabra")}>Palabra</div>
+        <div className="text-[35px] font-black leading-tight" onClick={() => say("El Camino del Peregrino")}>El Camino del Peregrino</div>
+        <Gloss en="Learn Spanish by playing" className="!text-[23px] !text-cyan-100" />
+        <HomeButton className="mt-3" />
       </div>
-      <div>
-        <div className="mb-3 text-[30px] font-extrabold leading-tight text-white drop-shadow-[0_2px_4px_rgba(0,40,20,.7)]">¿Quién eres?<Gloss en="Who are you?" className="!text-white" /></div>
-        <div className="flex justify-center gap-4">
-          {(["boy", "girl"] as const).map((g) => (
-            <button key={g} className={`${btn} !text-[28px] leading-tight ${s.gender === g ? "bg-emerald-500 text-white" : "bg-white text-slate-700"}`} onClick={() => { s.gender = g; commit(); re(); say(g === "boy" ? T.boy : T.girl); }}>
-              <span className="flex items-center gap-2"><span className="text-[44px]">{g === "boy" ? "🧒" : "👧"}</span><span>{g === "boy" ? "Soy un niño" : "Soy una niña"}<Gloss en={g === "boy" ? "I am a boy" : "I am a girl"} className={s.gender === g ? "!text-white" : ""} /></span></span>
-            </button>
-          ))}
-        </div>
-        <div className="mt-5 flex justify-center gap-4">
-          {SKINS.map((c, i) => (
-            <button key={c} aria-label={`Color ${i + 1}`} className={`h-[84px] w-[84px] rounded-full border-[6px] shadow ${s.skin === i ? "scale-110 border-emerald-400" : "border-white"}`} style={{ background: c }} onClick={() => { s.skin = i; commit(); re(); }} />
-          ))}
-        </div>
-        <div className="mt-6">
-          <button disabled={!s.gender} className={`${BTN1} !px-10 !text-[32px] leading-tight disabled:opacity-40`} onClick={onStart}>¡Empezar el camino! ▶<Gloss en="Start the road!" className="!text-white" /></button>
-        </div>
+      <div className="pal-pair">
+        {(["boy", "girl"] as const).map((g) => (
+          <button key={g} data-pilgrim={g} aria-pressed={who === g} className="flex min-h-0 flex-col items-center justify-end transition active:scale-95"
+            onClick={() => { choose(g); stopSpeaking(); say(g === "boy" ? T.boy : T.girl); }}>
+            <PilgrimChoice who={g} skin={skin} chosen={who === g} />
+            <span className="w-full rounded-[28px] bg-[#081939]/95 py-3 text-[31px] font-black leading-tight shadow-lg">
+              {g === "boy" ? "Soy un niño" : "Soy una niña"}
+              <Gloss en={g === "boy" ? "I am a boy" : "I am a girl"} className="!text-[23px] !text-cyan-100" />
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="pal-start flex flex-col items-center justify-center gap-6">
+        {who ? <>
+          <div className="flex justify-center gap-4">
+            {SKINS.map((c, i) => (
+              <button key={c} aria-label={`Color ${i + 1}`} aria-pressed={skin === i} className={`h-[88px] w-[88px] rounded-full border-[6px] shadow-lg transition active:scale-90 ${skin === i ? "border-amber-300 ring-4 ring-white" : "border-white/75"}`} style={{ background: c }} onClick={() => tint(i)} />
+            ))}
+          </div>
+          <button className={`${BTN1} pal-next flex items-center gap-5 !rounded-[36px] !px-10 !text-[34px] leading-tight ring-4 ring-white`} onClick={begin}>
+            <Art n="gateopen" px={86} /><span>¡Empezar el camino!<Gloss en="Start the road!" className="!text-white" /></span><span>▶</span>
+          </button>
+        </> : <div className="rounded-[32px] bg-[#081939]/85 px-9 py-4 text-[38px] font-black leading-tight" onClick={() => say("¿Quién eres?")}>¿Quién eres?<Gloss en="Who are you?" className="!text-[26px] !text-cyan-100" /></div>}
       </div>
     </div>
   );

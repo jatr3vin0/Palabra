@@ -2,6 +2,7 @@
  * Persistent state of the engagement layer: local-first (no account, nothing leaves the device), one key, tolerant of corrupt data.
  * Plus the append-only event log (counts and ids only — never free text, never location).
  */
+import type { Grant } from "./rewards";
 import { put } from "../keep";
 import { CFG } from "./config";
 
@@ -20,6 +21,8 @@ export type WordX = {
 };
 export type Visitor = { id: string; seed: number; at: number; tgt?: string } | null;
 export type Engage = {
+  pendingChests?: Extract<Grant, { type: "chest" }>[];
+  revealed?: Grant[];
   v: 1;
   words: Record<string, WordX>;
   sinceDrop: number;        // qualifying actions since the last card drop (pity timer)

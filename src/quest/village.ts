@@ -9,7 +9,7 @@ import { stage } from "./stage";
 import { drawArt, drawBg, drawGround } from "./art";
 import { drawCast } from "./cast";
 import { DECOR } from "./map";
-import { S } from "./store";
+import { S, commit } from "./store";
 import { pictureOf } from "./words";
 import type { Fx, VObj, Village } from "./villageData";
 
@@ -21,11 +21,12 @@ const FX_COL: Record<Fx, string> = {
 const TOP = 330; // the ground begins here (HUD owns the sky above)
 
 export class VillageScene implements Scene {
-  px = 360; py = 925; tx = 360; ty = 925; face = 1; walk = 0; t = 0; sink = 0;
+  px = 218; py = 892; tx = 218; ty = 892; face = 1; walk = 0; t = 0; sink = 0;
   fx = new FX();
   anim: number[];
   touched: Set<string>;
   pending = -1;
+  private inPool = false;
   held: (d: Dir) => boolean = () => false;
 
   constructor(public v: Village, private hooks: VHooks) {
@@ -51,6 +52,7 @@ export class VillageScene implements Scene {
       this.touched.add(o.es);
       const s = S();
       (s.villages ??= {})[this.v.id] = [...this.touched];
+      commit();
     }
     this.fx.burst(o.x, o.y - o.size * 0.2, FX_COL[o.fx], 22);
     if (o.fx === "sink") this.sink = 1;
@@ -68,7 +70,9 @@ export class VillageScene implements Scene {
     this.pending = best;
     if (best >= 0) {
       const o = this.v.objs[best];
-      this.tx = o.kind === "mud" ? o.x : o.x; this.ty = o.kind === "mud" ? o.y : o.y + o.size * 0.5 + 8;
+      this.tx = o.kind === "mud" ? o.x : o.x + (o.x > 460 ? -100 : 100);
+      this.ty = o.kind === "mud" ? o.y + 58 : Math.min(890, o.y + o.size * 0.5 + 8);
+      this.trigger(best);
     } else { this.tx = clamp(p.x, 40, 680); this.ty = clamp(p.y, TOP, 960); }
   }
   dir(): void {}
@@ -91,9 +95,9 @@ export class VillageScene implements Scene {
       this.walk = 1;
     } else this.walk = Math.max(0, this.walk - dt * 6);
     this.sink += ((mud ? 0.75 : 0) - this.sink) * Math.min(1, dt * 5);
-    if (this.pending >= 0 && d < 14) { const i = this.pending; this.pending = -1; this.trigger(i); }
-    // walking into the mud counts as touching it
-    if (mud) { const i = this.v.objs.indexOf(mud); if (this.anim[i] < 0 || this.anim[i] > 1.4) { if (this.walk > 0.5) this.trigger(i); } }
+    if (mud && !this.inPool && this.pending < 0) this.trigger(this.v.objs.indexOf(mud));
+    this.inPool = !!mud;
+    if (this.pending >= 0 && d < 14) this.pending = -1;
     this.anim = this.anim.map((a) => (a >= 0 ? (a > 1.4 ? -1 : a + dt) : -1));
   }
 
@@ -108,7 +112,7 @@ export class VillageScene implements Scene {
     g.fillStyle = "rgba(0,0,0,.22)"; g.beginPath(); g.ellipse(o.x, o.y + o.size * 0.42, o.size * 0.42, o.size * 0.1, 0, 0, 6.283); g.fill();
     if (!seen) {
       const pulse = 0.5 + 0.5 * Math.sin(this.t * 4 + i);
-      g.strokeStyle = `rgba(255,224,102,${0.35 + 0.4 * pulse})`; g.lineWidth = 6; g.beginPath(); g.arc(o.x, o.y, o.size * (0.62 + 0.04 * pulse), 0, 6.283); g.stroke();
+      g.strokeStyle = `rgba(255,224,102,${0.25 + 0.18 * pulse})`; g.lineWidth = 6; g.beginPath(); g.arc(o.x, o.y, o.size * (0.62 + 0.04 * pulse), 0, 6.283); g.stroke();
     }
     if (live && (o.fx === "glow" || o.fx === "fire")) {
       const gr = g.createRadialGradient(o.x, o.y, 4, o.x, o.y, o.size * (0.9 + 0.2 * Math.sin(a * 14)));
@@ -180,12 +184,10 @@ export class VillageScene implements Scene {
   }
 
   aside = 205; // the word card stands on the right
-  private cam = NaN;
-  /** Upright the whole village fits; sideways the view follows the pilgrim up and down. */
+  /** Keep all three rows in reach, including the one named by the introduction. */
   top(h: number): number {
     if (h >= 1000) return (1000 - h) * 0.8;
-    const aim = clamp(this.py - h * 0.62, TOP - 150, 1030 - h);
-    return (this.cam = Number.isNaN(this.cam) ? aim : this.cam + (aim - this.cam) * 0.08);
+    return Math.max(this.py + 24 - h, Math.min(278, 918 - h));
   }
   draw(g: CanvasRenderingContext2D): void {
     const v = this.v;
@@ -216,6 +218,17 @@ export class VillageScene implements Scene {
       },
     });
     th.sort((a, b) => a.y - b.y).forEach((o) => o.f());
+    const hint = v.objs.find((o) => !this.touched.has(o.es));
+    if (hint) {
+      const pulse = Math.sin(this.t * 4), r = Math.min(69, hint.size * 0.57) + pulse * 5;
+      g.save();
+      g.translate(hint.x, hint.y);
+      g.shadowColor = "#ffb000"; g.shadowBlur = 14;
+      g.strokeStyle = "#ffef83"; g.lineWidth = 8;
+      g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke();
+      drawArt(g, "star", r * 0.74, -r * 0.7, 48 + 6 * pulse);
+      g.restore();
+    }
     this.fx.draw(g);
     const vg = g.createRadialGradient(L + W / 2, stage.t + H / 2, Math.max(W, H) * 0.38, L + W / 2, stage.t + H / 2, Math.max(W, H) * 0.78);
     vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(10,10,30,.3)");

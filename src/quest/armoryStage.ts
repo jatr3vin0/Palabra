@@ -2,6 +2,7 @@
  * THE HERO ON HIS STAND (the armory, owner 26 Dec: "have the figure of the player cover the whole page and just insert the armor ... animations around the armor").
  * Only the painting: the hall, the light, the hero as big as the page (the big standing doll, stand.ts: the running frames of the games are too small for this), a piece tried on, and the smith's show when a piece gets better. The buttons around him are Armory.tsx.
  */
+import standData from "./data/stand.json";
 import { artPic, drawArt } from "./art";
 import { tierOf, PIECES } from "./armor";
 import { clamp, FX } from "./draw";
@@ -12,7 +13,7 @@ import type { Gear } from "./store";
 
 type G = CanvasRenderingContext2D;
 /** Where a piece sits on him, in his own units (feet at 0, 150 tall), seen from the front. */
-const SPOT: Record<Gear, [number, number]> = { helmet: [0, -128], breastplate: [0, -90], belt: [0, -74], shoes: [0, -14], shield: [30, -66], sword: [-32, -40] };
+const SPOT: Record<Gear, [number, number]> = { helmet: [0, -128], breastplate: [0, -90], belt: [0, -74], shoes: [0, -14], shield: [30, -66], sword: [-27, -61] };
 export type Show = { piece: Gear; tier: number; chest?: boolean };
 const STRIKES = [0.35, 0.8, 1.25], FLY = 1.55, ON = 2.0, CHEER = 3.1, END = 4.5;
 
@@ -31,7 +32,15 @@ export class ArmoryStage {
   start(s: Show, done: () => void): void { this.pick = null; this.joy = 9; this.show = { ...s, t: 0, done }; }
   /** A tap jumps to the end of the show. */
   skip(): void { const s = this.show; if (s && s.t > ON) s.t = Math.max(s.t, END); }
-  private at(g: Gear): [number, number] { const [x, y] = SPOT[g]; return [this.cx + x * this.k, this.feet + y * this.k]; }
+  private at(g: Gear): [number, number] {
+    if (g === "sword") {
+      const [w, h] = standData.size, [x, y] = standData.fist[this.look.who];
+      const unit = 150 * this.k / (0.945 * h);
+      return [this.cx + (x - w / 2) * unit, this.feet + (y - 0.977 * h) * unit];
+    }
+    const [x, y] = SPOT[g];
+    return [this.cx + x * this.k, this.feet + y * this.k];
+  }
   update(dt: number): void {
     this.t += dt; this.joy += dt; this.fx.update(dt); this.flash = Math.max(0, this.flash - dt * 2.2);
     const s = this.show; if (!s) return;
@@ -58,16 +67,30 @@ export class ArmoryStage {
     // light that circles him: the more armor, the more of it
     const ring = (front: boolean) => { g.save(); g.globalCompositeOperation = "lighter"; const n = 6 + Math.round(power * 28); for (let i = 0; i < n; i++) { const m = this.motes[i], a = m.a + t * m.v * 1.6, z = Math.sin(a); if (z > 0 !== front) continue; const x = cx + Math.cos(a) * 58 * k * m.r, y = feet - ((m.h + t * 0.05 * m.v) % 1) * tall * 1.05 + z * 8 * k, r = (2.6 + 2.2 * Math.sin(t * 3 + i)) * (0.7 + 0.35 * z) + 2; const q = g.createRadialGradient(x, y, 0, x, y, r * 3); q.addColorStop(0, "rgba(255,246,200,.95)"); q.addColorStop(0.35, "rgba(255,210,100,.5)"); q.addColorStop(1, "rgba(255,190,70,0)"); g.fillStyle = q; g.fillRect(x - r * 3, y - r * 3, r * 6, r * 6); } g.restore(); };
     ring(false);
-    // the light lifts him while the new piece settles, he lands, and hops for joy; squashed a little where he lands, stretched on the way up
-    const lift = s && s.t > ON && s.t < CHEER ? Math.sin(((s.t - ON) / (CHEER - ON)) * Math.PI) ** 0.7 * 11 : 0, h = s && s.t >= CHEER ? Math.sin((s.t - CHEER) * 6.7) : this.joy < 0.47 ? Math.sin(this.joy * 6.7) : 0, hop = Math.abs(h) * (s ? 11 : 8);
-    const soft = s && s.t >= CHEER ? 0.05 * (0.5 - Math.abs(h)) : this.joy < 0.47 ? 0.04 * (Math.abs(h) - 0.5) : 0, br = 1 + Math.sin(t * 1.9) * 0.006;
-    const put = (L: HeroLook, a: number) => { g.save(); g.translate(cx, feet - (hop + lift) * k); g.globalAlpha = a; g.rotate(lift ? Math.sin(t * 3) * 0.02 : 0); g.scale(k * (1 + soft), k * (br - soft)); if (!paintStanding(g, L)) paintHero(g, { view: "front", f: 1 }, L, t); g.restore(); };
-    put(this.look, 1);
-    if (total > 0) { g.save(); g.translate(cx, feet - (hop + lift) * k); g.scale(k, k); paintShine(g, this.look, s ? (s.t - ON - 0.25) / 0.8 : this.joy < 0.9 ? this.joy / 0.9 : ((t + 3.4) % 5) / 1.1); g.restore(); }
-    if (this.pick && !s) { // tried on: the better piece comes and goes on him like a dream, he really wears it only when it is made
-      const next = Math.min(8, tierOf(this.pick) + 1), a = clamp(0.5 - Math.cos((t - this.since) * 2.4) * 0.75, 0, 1), tried = { ...this.look, stage: Math.max(1, this.look.stage), gear: { ...this.look.gear, [this.pick]: next } };
-      if (next > (this.look.gear[this.pick] ?? 0) && a > 0.01 && standing(tried)) put(tried, a);
-      { const [x, y] = this.at(this.pick), r = (13 + Math.sin(t * 4) * 1.6) * k; g.save(); g.globalCompositeOperation = "lighter"; const q = g.createRadialGradient(x, y, r * 0.2, x, y, r); q.addColorStop(0, "rgba(140,220,255,.32)"); q.addColorStop(0.8, "rgba(140,220,255,.12)"); q.addColorStop(1, "rgba(140,220,255,0)"); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); g.strokeStyle = "rgba(170,232,255,.75)"; g.lineWidth = 3; g.setLineDash([10, 9]); g.lineDashOffset = -t * 30; g.beginPath(); g.arc(x, y, r * 0.96, 0, 6.283); g.stroke(); g.restore(); }
+    // Show one complete outfit. Blending two dolls leaves the open hand visible through the grip.
+    const lift = s && s.t > ON && s.t < CHEER ? Math.sin(((s.t - ON) / (CHEER - ON)) * Math.PI) ** 0.7 * 11 : 0;
+    const hop = s && s.t >= CHEER ? Math.abs(Math.sin((s.t - CHEER) * 6.7)) * 11 : this.joy < 0.47 ? Math.sin(this.joy * 6.7) * 8 : 0;
+    let outfit = this.look;
+    if (this.pick && !s) {
+      const next = Math.min(8, tierOf(this.pick) + 1);
+      const tried = { ...this.look, stage: Math.max(1, this.look.stage), gear: { ...this.look.gear, [this.pick]: next } };
+      if (standing(tried)) outfit = tried;
+    }
+    g.save();
+    g.translate(cx, feet - (hop + lift + Math.sin(t * 1.9) * 0.5) * k);
+    g.rotate(lift ? Math.sin(t * 3) * 0.02 : 0);
+    g.scale(k, k);
+    if (standing(outfit)) paintStanding(g, outfit);
+    else paintHero(g, { view: "front", f: 1 }, outfit, t);
+    if (total || this.pick) {
+      g.globalAlpha = 0.29;
+      paintShine(g, outfit, s ? (s.t - ON - 0.25) / 0.8 : this.pick ? (t - this.since) / 0.85 : this.joy < 0.9 ? this.joy / 0.9 : ((t + 3.4) % 5) / 1.1);
+    }
+    g.restore();
+    if (this.pick && !s && t - this.since < 0.8) {
+      const [x,y] = this.at(this.pick), u = (t - this.since) / 0.8;
+      g.save(); g.globalAlpha = 1 - u; g.strokeStyle = "#acfcff"; g.lineWidth = 4;
+      g.beginPath(); g.arc(x, y, (10 + u * 14) * k, 0, 2 * Math.PI); g.stroke(); g.restore();
     }
     ring(true);
     if (s) this.smith(g, s);

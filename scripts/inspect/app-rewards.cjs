@@ -1,0 +1,38 @@
+// Complete a session in isolation, lose the page on both sides of the open tap, then resume.
+const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict')
+async function test(engine,wide){
+ const b=await engine.launch(),errors=[]
+ try{
+ const p=await b.newPage({isMobile:true,hasTouch:true,viewport:wide?{width:741,height:323}:{width:393,height:750}})
+ p.on('pageerror',e=>errors.push(e.message))
+ p.setDefaultTimeout(6500)
+ await p.goto(process.env.QUEST_URL)
+ await p.waitForFunction(()=>window.__quest)
+ await p.evaluate(()=>{const q=__quest;q.fresh(1);q.hub();q.closeAll();q.play('parejas',undefined,undefined,2)})
+ await p.waitForFunction(()=>__quest.ready()&&__quest.session())
+ await p.evaluate(()=>{const c=__quest.session();c.progress=c.goal;c.finish(true)})
+ const chest=p.locator('[data-stage=chest]'),read=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('palabra.quest.engage.v1')))
+ await chest.waitFor().catch(async e=>{console.log(await p.evaluate(()=>[document.body.dataset.screen,document.body.innerText.slice(-100),__quest.session()?.t]),errors);throw e})
+ assert.equal(await p.locator('[data-stage=result]').count(),0,'results block the chest')
+ const coins=await p.evaluate(()=>__quest.save().coins)
+ await p.reload()
+ await chest.waitFor().catch(async e=>{console.log(await p.evaluate(()=>[document.body.dataset.screen,document.body.innerText.slice(-100),__quest.session()?.t]),errors);throw e})
+ const open=p.locator('[aria-label=Abrir]')
+ await open.evaluate(el=>{for(let i=0;i<10;i++)el.click()})
+ const done=chest.locator('button:has-text("Genial")')
+ await done.waitFor()
+ assert.equal((await read()).chestsOpened,1)
+ await p.reload()
+ await done.waitFor()
+ await done.tap()
+ await p.waitForFunction(()=>document.body.dataset.screen==='hub')
+ await p.reload()
+ await p.waitForFunction(()=>window.__quest&&document.body.dataset.screen==='hub')
+ assert.equal(await chest.count(),0)
+ assert.equal((await read()).chestsOpened,1)
+ assert.equal(await p.evaluate(()=>__quest.save().coins),coins)
+ assert.deepEqual(errors,[])
+ console.log(engine.name(),wide?'l':'p','pass')
+ }finally{await b.close()}
+}
+;(async()=>{for(const engine of [chromium,webkit])for(const wide of [false,true])await test(engine,wide)})().catch(e=>{console.error(e);process.exitCode=1})

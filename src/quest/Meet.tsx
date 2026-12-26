@@ -1,12 +1,13 @@
 /** @jsxImportSource ~/quest/paint */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { hasClip, notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
+import { hasClip, notifyUserGesture, onVoicePhase, speakSpanish, stopSpeaking, voicePhase } from "~/lib/voice";
 import { drawArt, drawBg, drawGround } from "./art";
 import { myLook } from "./Armory";
 import { sfx } from "./engine";
 import { Fit } from "./Fit";
 import { GAME_BY_ID } from "./games";
 import { paintHero, POSES, running, warmHero, type HeroPose } from "./hero";
+import { picReady, warmPics } from "./pictos";
 import type { Lesson } from "./lesson";
 import { Art, Pic } from "./PicView";
 import { help, pieces } from "./gloss";
@@ -77,10 +78,21 @@ function Demo({ es, px }: { es: string; px: number }) {
 const goal = (act: string) => act === "derecha" || act === "izquierda";
 const Arrow = ({ turn, px }: { turn: number; px: number }) => <svg width={px} height={px} viewBox="0 0 48 48" style={{ transform: `rotate(${turn}deg)` }}><path d="M24 6 42 26H31v16H17V26H6z" fill="currentColor" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" /></svg>;
 /** The first minute of all: his own thumbs, the real buttons, one order after the other. */
-function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number; onDone: () => void }) {
+function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number; onStep: (word: Word, last: boolean) => void }) {
   const cv = useRef<HTMLCanvasElement>(null), wide = w > h, [n, setN] = useState(0), [won, setWon] = useState(false), word = list[n];
-  const g0 = useRef({ x: 0, y: 0, v: 0, face: 1, run: 0, opened: 0, chest: 0, spark: [] as { x: number; y: number; vx: number; vy: number; t: number }[], n: 0, won: false, hold: 0 }), hit = useRef(() => {});
-  hit.current = () => { if (g0.current.won) return; g0.current.won = true; setWon(true); sfx("good"); window.setTimeout(() => { if (n + 1 >= list.length) { onDone(); return; } g0.current.n = n + 1; g0.current.won = false; setWon(false); setN(n + 1); }, n + 1 >= list.length ? 1500 : 850); };
+  const g0 = useRef({ x: 0, y: 0, v: 0, face: 1, run: 0, opened: 0, chest: 0, spark: [] as { x: number; y: number; vx: number; vy: number; t: number }[], n: 0, won: false, hold: 0, target: 0 }), hit = useRef(() => {});
+  const advance = useRef(0);
+  useEffect(() => () => window.clearTimeout(advance.current), []);
+  hit.current = () => {
+    const s = g0.current;
+    if (s.won) return;
+    s.won = true; s.hold = s.target = 0; setWon(true); sfx("good");
+    advance.current = window.setTimeout(() => {
+      onStep(word, n + 1 >= list.length);
+      if (n + 1 >= list.length) return;
+      s.n = n + 1; s.won = false; setWon(false); setN(n + 1);
+    }, n + 1 >= list.length ? 1100 : 800);
+  };
   useEffect(() => { let stop = speak(word.es); const id = window.setInterval(() => { if (!g0.current.won) stop = speak(word.es); }, 5000); return () => { stop(); window.clearInterval(id); }; }, [word]);
   useEffect(() => {
     const L = myLook(); warmHero(L); let raf = 0, last = performance.now();
@@ -89,9 +101,12 @@ function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw); const c = cv.current, s = g0.current; if (!c) return;
       const dt = Math.min(0.05, (now - last) / 1000), d = Math.min(2, devicePixelRatio || 1); last = now;
-      if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+      if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
       const g = c.getContext("2d")!, floor = h * (wide ? 0.63 : 0.7), k = (wide ? h * 0.42 : h * 0.24) / 150, far = Math.min(w / 2 - 62 * k, 250), act = list[s.n].es, t = now / 1000;
-      if (s.hold && !(s.won && s.y >= 0)) { s.x = Math.max(-far, Math.min(far, s.x + s.hold * dt * 250)); s.face = s.hold; s.run += dt; }
+      // A short tap on the lit arrow runs all the way to its star, even between two slow frames.
+      const move = s.target || s.hold;
+      s.x = Math.max(-far, Math.min(far, s.x));
+      if (move && !s.won) { s.x = Math.max(-far, Math.min(far, s.x + move * dt * Math.max(270, far * 2))); s.face = move; s.run += dt; }
       const home = !s.hold && !s.won && !goal(act) && Math.abs(s.x) > far * (wide ? 0.12 : 0.45) && s.y >= 0; if (home) { s.face = s.x > 0 ? -1 : 1; s.x += s.face * dt * 190; s.run += dt; }
       if (s.v || s.y < 0) { s.v += 1500 * dt; s.y = Math.min(0, s.y + s.v * dt); if (s.y === 0) s.v = 0; }
       const aim = act === "derecha" ? far : act === "izquierda" ? -far : act === "salta" ? s.x : null;
@@ -100,22 +115,30 @@ function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number
       if (!drawBg(g, "g1", 0, 0, w, h)) { g.fillStyle = "#8fd3ff"; g.fillRect(0, 0, w, h); }
       g.save(); g.beginPath(); g.ellipse(w / 2, floor + h * 0.62, w * 1.1, h * 0.64, 0, 0, 7); g.clip(); if (!drawGround(g, "meadow", 0, floor - 20, w, h - floor + 20, { size: 260 })) { g.fillStyle = "#79c257"; g.fillRect(0, floor - 20, w, h); } g.restore();
       g.save(); g.translate(w / 2, floor + 16);
-      if (aim != null && !s.won) { const y = act === "salta" ? -(150 + 62) * k : -60 * k + Math.sin(t * 3) * 5; g.save(); g.shadowColor = "#ffe27a"; g.shadowBlur = 26; drawArt(g, "star", aim, y, 64 * k); g.restore(); }
+      if (aim != null && !s.won) { const y = act === "salta" ? Math.max(-212 * k, 38 * k - floor - 16) : -60 * k + Math.sin(t * 3) * 5; g.save(); g.shadowColor = "#ffe27a"; g.shadowBlur = 26; drawArt(g, "star", aim, y, 64 * k); g.restore(); }
       if (act === "abre" && !home) { if (!s.chest) { s.face = s.x > 0 ? -1 : 1; s.chest = s.x + s.face * 92 * k; } drawArt(g, s.opened ? "chestopen" : "chest", s.chest, 4, 84 * k * (1 + (s.opened ? 0 : Math.sin(t * 6) * 0.03)), { at: 1 }); }
       g.fillStyle = "rgba(20,50,30,.22)"; g.beginPath(); g.ellipse(s.x, 2, 40 * k, 8 * k, 0, 0, 7); g.fill();
-      const pose = s.y < 0 ? (s.v < -160 ? POSES.rise : s.v < 130 ? POSES.top : POSES.fall) : act === "abre" && s.opened && t - s.opened < 0.9 ? POSES.point : s.won ? POSES.cheer : s.hold || home ? running(s.run) : POSES.idle;
+      const pose = s.y < 0 ? (s.v < -160 ? POSES.rise : s.v < 130 ? POSES.top : POSES.fall) : act === "abre" && s.opened && t - s.opened < 0.9 ? POSES.point : s.won ? POSES.cheer : move || home ? running(s.run) : POSES.idle;
       g.save(); g.translate(s.x, s.y); g.scale(k * s.face, k); paintHero(g, pose, L, t); g.restore();
       for (const q of s.spark) { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 420 * dt; const a = 1 - q.t / 0.8; if (a > 0) drawArt(g, act === "abre" ? "coin" : "star", q.x, q.y, 26 * k, { alpha: a }); }
       s.spark = s.spark.filter((q) => q.t < 0.8); g.restore();
     };
     raf = requestAnimationFrame(draw); return () => { cancelAnimationFrame(raf); window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); };
   }, [w, h]);
-  const jump = () => { const s = g0.current; if (s.y >= 0 && !s.v) { s.v = -(wide ? h * 0.42 : h * 0.24) * 3.6; sfx("jump"); } };
+  const jump = () => { const s = g0.current; if (!s.won && s.y >= 0 && !s.v) { s.v = -(wide ? h * 0.42 : h * 0.24) * 3.6; sfx("jump"); } };
   const open = () => { const s = g0.current; if (list[s.n].es !== "abre" || s.won) return; s.opened = performance.now() / 1000; for (let i = 0; i < 18; i++) s.spark.push({ x: s.chest, y: -50, vx: Math.cos(i * 1.7) * 130, vy: -140 - (i % 5) * 50, t: 0 }); sfx("coin"); hit.current(); };
+  const hand = (name: string) => !won && word.es === name && <span aria-hidden className="meet-hand pointer-events-none absolute -top-10 right-1 z-10 text-[38px]">👆</span>;
   const u = wide ? Math.max(76, Math.min(104, h * 0.29)) : Math.max(72, Math.min(112, (w - 34) * 0.235)), tall = wide ? u : Math.min(u * 1.24, h * 0.155), lit = (x: string) => (!won && word.es === x ? "pal-lit" : "");
-  const side = (d: number) => (e: React.PointerEvent) => { e.preventDefault(); notifyUserGesture(); (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); g0.current.hold = d; }, lift = () => { g0.current.hold = 0; };
-  const cell = (d: number, name: string) => <div role="button" aria-label={name} className={`flex h-full flex-1 items-center justify-center ${lit(name) && "meet-lit"} ${d > 0 ? "border-l-2 border-cyan-100/35" : ""}`} onPointerDown={side(d)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}><Arrow turn={d * 90} px={u * 0.46} /></div>;
-  const key = (name: string, look: string, by: number, go: () => void, face: ReactNode) => <button aria-label={name} className={`flex touch-none select-none items-center justify-center rounded-[28px] border-2 ${look} ${lit(name)} active:scale-95`} style={{ width: u * by, height: tall, fontSize: u * 0.46 }} onPointerDown={(e) => { e.preventDefault(); notifyUserGesture(); go(); }}>{face}</button>;
+  const side = (d: number) => (e: React.PointerEvent) => {
+    e.preventDefault(); notifyUserGesture();
+    const s = g0.current;
+    if (s.won || s.target) return;
+    if (e.isTrusted) e.currentTarget.setPointerCapture(e.pointerId);
+    if (word.es === (d > 0 ? "derecha" : "izquierda")) s.target = d;
+    else s.hold = d;
+  }, lift = () => { g0.current.hold = 0; };
+  const cell = (d: number, name: string) => <div role="button" aria-label={name} className={`relative flex h-full flex-1 items-center justify-center first:rounded-l-[26px] last:rounded-r-[26px] ${lit(name) && "meet-lit"} ${d > 0 ? "border-l-2 border-cyan-100/35" : ""}`} onPointerDown={side(d)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}><Arrow turn={d * 90} px={u * 0.46} />{hand(name)}</div>;
+  const key = (name: string, look: string, by: number, go: () => void, face: ReactNode) => <button aria-label={name} className={`relative flex touch-none select-none items-center justify-center rounded-[28px] border-2 ${look} ${lit(name)} active:scale-95`} style={{ width: u * by, height: tall, fontSize: u * 0.46 }} onPointerDown={(e) => { e.preventDefault(); notifyUserGesture(); go(); }}>{face}{hand(name)}</button>;
   return (
     <div data-meet="basics" data-now={word.es} className="absolute inset-0">
       <canvas ref={cv} className="absolute inset-0" style={{ width: w, height: h }} />
@@ -124,7 +147,7 @@ function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number
         <span className="text-left"><span data-own className="block whitespace-nowrap text-[34px] font-black leading-none">{word.es}</span>{S().immersion < 2 && <span data-en className="block whitespace-nowrap text-[19px] font-bold text-cyan-100">{english(word)}</span>}</span>
       </button>
       <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between" style={{ padding: wide ? "0 14px 12px" : "0 8px 14px" }}>
-        <div className={`flex touch-none select-none overflow-hidden rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}>{cell(-1, "izquierda")}{cell(1, "derecha")}</div>
+        <div className={`flex touch-none select-none rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}>{cell(-1, "izquierda")}{cell(1, "derecha")}</div>
         <div className="flex" style={{ gap: wide ? 12 : 8 }}>
           {key("abre", "border-amber-50 bg-amber-400/90", 1, open, "✋")}
           {key("salta", "border-emerald-50 bg-emerald-400/90 text-[#06281f]", 1.08, jump, <Arrow turn={0} px={u * 0.54} />)}
@@ -135,30 +158,113 @@ function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number
 }
 
 type Phase = "basics" | "see" | "find" | "how";
-export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onMet: (ws: Word[]) => void; onDone: () => void; onExit: () => void }) {
+export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onMet: (word: Word) => void; onDone: () => void; onExit: () => void }) {
   const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 393, h: 750 }), wide = size.w > size.h, en = S().immersion < 2;
   useLayoutEffect(() => { const b = box.current!, f = () => setSize({ w: b.clientWidth, h: b.clientHeight }); f(); const o = new ResizeObserver(f); o.observe(b); return () => o.disconnect(); }, []);
+  useEffect(() => { warmPics([...L.basics, ...L.items, ...L.how].map(picOf)); }, [L]);
   const quiz = useMemo(() => (L.items.length > 1 ? [...L.items].sort(() => Math.random() - 0.5).slice(0, 3) : []), [L]);
   const order = useMemo(() => (["basics", "see", "find", "how"] as Phase[]).filter((p) => (p === "basics" ? L.basics.length : p === "see" ? L.items.length : p === "find" ? quiz.length : L.how.length)), [L, quiz]);
   const [phase, setPhase] = useState<Phase>(order[0]), [i, setI] = useState(0), [spoken, setSpoken] = useState(false), [off, setOff] = useState(false), [miss, setMiss] = useState<string | null>(null), [slips, setSlips] = useState(0), [hit, setHit] = useState(false), [lit, setLit] = useState(-1);
   const live = useRef(true), done = useRef(false);
-  useEffect(() => { live.current = true; return () => { live.current = false; stopSpeaking(); }; }, []);
-  const finish = () => { if (done.current) return; done.current = true; stopSpeaking(); onMet([...L.basics, ...L.items]); onDone(); };
-  const next = (from: Phase) => { if (!live.current) return; if (from === "basics") { S().basics = 1; } const at = order.indexOf(from) + 1; if (at >= order.length) { finish(); return; } setI(0); setPhase(order[at]); };
+  useEffect(() => { live.current = true; return () => { live.current = false; if (!done.current) stopSpeaking(); }; }, []);
+  // finish/exit already stopped the lesson. A second stop on unmount would cut the game’s first call.
+  // Completing or skipping a screen cannot grant credit. Only its own presentation can.
+  const shown = useRef(new Set<string>());
+  const introduce = (word: Word) => {
+    if (!live.current || done.current || shown.current.has(word.id)) return;
+    shown.current.add(word.id);
+    onMet(word);
+  };
+  const exit = () => {
+    if (done.current) return;
+    done.current = true; stopSpeaking(); onExit();
+  };
+  const finish = () => {
+    if (!live.current || done.current) return;
+    if (![...L.basics, ...L.items].every(w => shown.current.has(w.id))) { exit(); return; }
+    done.current = true; stopSpeaking(); onDone();
+  };
+  const next = (from: Phase) => { if (!live.current || done.current) return; const at = order.indexOf(from) + 1; if (at >= order.length) { finish(); return; } setI(0); setPhase(order[at]); };
   // (2) one new word at a time: said, then the hand asks for a touch; who only watches is taken on as well
   const item = L.items[Math.min(i, L.items.length - 1)];
   /** From the fourth stop on he also hears the word in a sentence. */
   const sx = item && route() >= 3 ? sentenceOf(item.id) : undefined, use = item && /^ph-/.test(item.id) ? item : sx && sx.es.length <= 44 && hasClip(sx.es) ? sx : undefined; // (a sentence of the sentence game shows its own pieces)
-  const take = () => { if (off || phase !== "see") return; sfx("pop"); setOff(true); window.setTimeout(() => { if (!live.current) return; setOff(false); if (i + 1 < L.items.length) setI(i + 1); else next("see"); }, 330); };
+  // A tap during the recording counts once, when the word has finished.
+  const heard = useRef(false), queued = useRef(false), leaving = useRef(false);
+  const take = () => {
+    if (leaving.current || phase !== "see") return;
+    if (!heard.current) { queued.current = true; return; }
+    leaving.current = true;
+    sfx("pop"); setOff(true);
+    window.setTimeout(() => {
+      if (!live.current) return;
+      setOff(false);
+      if (i + 1 < L.items.length) setI(i + 1); else next("see");
+    }, 330);
+  };
   const taker = useRef(take); taker.current = take;
-  useEffect(() => { if (phase !== "see") return; setSpoken(false); let auto = 0, stopIt = () => {}; const stop = speak(item.es, () => { setSpoken(true); auto = window.setTimeout(() => { stopIt = speak(use?.es ?? item.es, () => { auto = window.setTimeout(() => taker.current(), 2400); }); }, use ? 500 : 2600); }); return () => { stop(); stopIt(); window.clearTimeout(auto); }; }, [phase, i]);
+  useLayoutEffect(() => {
+    if (phase !== "see") return;
+    heard.current = queued.current = leaving.current = false;
+    setSpoken(false);
+    let auto = 0, stop = () => {};
+    const start = performance.now();
+    const read = () => {
+      if (!picReady(picOf(item)) && performance.now() - start < 6000) {
+        auto = window.setTimeout(read, 75); return;
+      }
+      stop = speak(item.es, () => {
+        if (!live.current || done.current) return;
+        introduce(item);
+        setSpoken(true);
+        heard.current = true;
+        if (queued.current) { taker.current(); return; }
+        auto = window.setTimeout(() => {
+          if (leaving.current) return;
+          heard.current = false;
+          stop = speak(use?.es ?? item.es, () => {
+            heard.current = true;
+            if (queued.current) taker.current();
+            else auto = window.setTimeout(() => taker.current(), 1300);
+          });
+        }, use ? 500 : 1450);
+      });
+    };
+    auto = window.setTimeout(read, 140);
+    return () => { stop(); window.clearTimeout(auto); };
+  }, [phase, i]);
   // (3) which one is it?
   const ask = quiz[Math.min(i, quiz.length - 1)];
-  useEffect(() => { if (phase !== "find") return; setSlips(0); setHit(false); const id = window.setTimeout(() => speak(ask.es), 260); return () => window.clearTimeout(id); }, [phase, i]);
+  const pending = useRef<Word | null>(null);
+  useLayoutEffect(() => {
+    if (phase !== "find") return;
+    pending.current = null; heard.current = false;
+    setSlips(0); setHit(false);
+    let stop = () => {};
+    const id = window.setTimeout(() => {
+      stop = speak(ask.es, () => {
+        heard.current = true;
+        if (pending.current) choose.current(pending.current);
+      });
+    }, 220);
+    return () => { window.clearTimeout(id); stop(); };
+  }, [phase, i]);
   const pick = (w: Word) => {
     if (hit) return; notifyUserGesture();
-    if (w.id !== ask.id) { sfx("bad"); setMiss(w.id); setSlips(slips + 1); window.setTimeout(() => setMiss(null), 420); speak(ask.es); return; }
+    if (!heard.current) { pending.current ??= w; return; }
+    if (w.id !== ask.id) { sfx("bad"); setMiss(w.id); setSlips(slips + 1); window.setTimeout(() => setMiss(null), 420); repeat(); return; }
     sfx("good"); setHit(true); window.setTimeout(() => { if (!live.current) return; if (i + 1 < quiz.length) setI(i + 1); else next("find"); }, 800);
+  };
+  const choose = useRef(pick); choose.current = pick;
+  const repeat = () => {
+    if (!heard.current || hit) return;
+    heard.current = false;
+    pending.current = null;
+    speak(ask.es, () => {
+      if (!live.current) return;
+      heard.current = true;
+      if (pending.current) choose.current(pending.current);
+    });
   };
   // (4) how it is played: one picture after the other lights up with its word; later on the whole sentence
   const def = GAME_BY_ID[L.id], whole = route() >= 8;
@@ -174,15 +280,19 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   return (
     <div ref={box} data-page data-meet={phase} data-now={phase === "see" ? item?.es : phase === "find" ? ask?.es : ""} className="absolute inset-0 z-50 overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       <style>{CSS}</style>
-      {phase === "basics" && <FirstSteps list={L.basics} w={size.w} h={size.h} onDone={() => next("basics")} />}
+      {phase === "basics" && <FirstSteps list={L.basics} w={size.w} h={size.h} onStep={(word, last) => {
+        if (last) S().basics = 1;
+        introduce(word);
+        if (last) next("basics");
+      }} />}
       {phase === "see" && item && (
         <button key={item.id} data-word={item.es} className={`absolute inset-0 flex items-center justify-center ${wide ? "flex-row gap-[4vw] pb-[8vh]" : "flex-col gap-3 pb-[13vh]"} ${off ? "meet-off" : "meet-in"}`} onClick={() => { notifyUserGesture(); take(); }}>
-          <span className="relative flex items-center justify-center rounded-[36px] bg-white shadow-[0_0_60px_rgba(120,220,255,.55)]" style={{ width: big * 1.12, height: big * 1.12 }}>
+          <span className="relative flex items-center justify-center transition-transform active:scale-95 rounded-[36px] bg-white shadow-[0_0_60px_rgba(120,220,255,.55)]" style={{ width: big * 1.12, height: big * 1.12 }}>
             {ACT[item.es] ? <Demo es={item.es} px={big} /> : face(item, big)}
             {ACT[item.es] && picOf(item) && <span className="absolute left-2 top-2 rounded-2xl bg-sky-100 p-1"><Pic e={picOf(item)} px={big * 0.26} /></span>}
             {spoken && <span className="meet-hand absolute -bottom-3 -right-2 text-[52px]" aria-hidden>👆</span>}
           </span>
-          <span className={wide ? "max-w-[46vw] text-left" : "w-[88vw] text-center"}>
+          <span className={wide ? "w-[43vw] text-left" : "w-[88vw] text-center"}>
             <Fit own text={item.es} max={wide ? 58 : 62} className="font-black leading-none text-white" />
             {en && <span data-en className="mt-1 block text-[26px] font-bold text-cyan-200">{english(item)}</span>}
             {use && <span className={`mt-3 flex flex-col rounded-[22px] bg-[#0b1747]/60 px-3 py-2 ${wide ? "" : "items-center text-center"}`}><span className={`flex w-full ${wide ? "" : "justify-center"}`}><Strip tiles={pieces(use.es).map((p) => ({ ...p, help: p.word?.id === item.id ? 1 : (Math.min(1, help(p)) as 0 | 1) }))} wide={false} gold={item.es} size={0.86} /></span>{en && use.en && <span data-en className="mt-1 text-[15px] font-bold leading-tight text-cyan-200">{use.en}</span>}</span>}
@@ -191,9 +301,9 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
       )}
       {phase === "find" && ask && (
         <div key={ask.id} className={`meet-in absolute inset-0 flex items-center justify-center ${wide ? "flex-col gap-3" : "flex-col gap-6 pb-[8vh]"}`}>
-          <button className={`flex items-center gap-3 rounded-[26px] px-6 ${wide ? "py-1" : "py-3"} ${glass}`} onClick={() => { notifyUserGesture(); speak(ask.es); }}><span className="text-[34px]">🔊</span><span className="whitespace-nowrap text-[clamp(28px,9vmin,44px)] font-black leading-none">{ask.es}</span></button>
+          <button className={`flex items-center gap-3 rounded-[26px] px-6 ${wide ? "py-1" : "py-3"} ${glass}`} onClick={() => { notifyUserGesture(); repeat(); }}><span className="text-[34px]">🔊</span><span className="font-black leading-none" style={{ fontSize: Math.max(18, Math.min(44, (size.w - 150) * 1.65 / ask.es.length)) }}>{ask.es}</span></button>
           <div className="flex flex-wrap items-center justify-center gap-3" style={{ maxWidth: wide ? "100%" : "94vw" }}>
-            {L.items.map((w) => { const px = wide ? Math.min(size.h * 0.54, ((size.w - 60) / L.items.length - 12) / 1.12) : Math.min(size.w * 0.38, size.h * 0.21); return (
+            {L.items.map((w) => { const px = wide ? Math.min(size.h * 0.54, ((size.w - 60) / L.items.length - 12) / 1.12) : Math.min(size.w * 0.38, (size.h * 0.66 / Math.ceil(L.items.length / 2) - 12) / 1.12); return (
               <button key={w.id} data-find={w.es} className={`flex items-center justify-center rounded-[28px] shadow-xl ${hit && w.id === ask.id ? "meet-yes bg-emerald-200 ring-[6px] ring-emerald-400" : miss === w.id ? "meet-no bg-rose-200" : slips && w.id === ask.id ? "pal-lit bg-white" : "bg-white active:scale-95"}`} style={{ width: px * 1.12, height: px * 1.12 }} onClick={() => pick(w)}>{face(w, px)}</button>); })}
           </div>
         </div>
@@ -212,10 +322,61 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
         </button>
       )}
       {/* what he has met so far, and the way on for whoever knows it */}
-      {phase === "see" && <div className="pointer-events-none absolute bottom-[2.5vh] left-0 right-0 flex justify-center gap-2">{L.items.map((w, k) => <span key={w.id} className={`flex h-[54px] w-[54px] items-center justify-center rounded-2xl ${k < shelf.length ? "bg-white" : "border-2 border-dashed border-cyan-100/50"}`}>{k < shelf.length ? face(w, 46) : null}</span>)}</div>}
-      <button aria-label="Salir" className={`absolute left-2 top-[26px] flex h-[46px] w-[46px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { stopSpeaking(); onExit(); }}>✕</button>
-      <button aria-label="Saltar la lección" data-skip className={`absolute right-2 top-[26px] flex h-[46px] w-[58px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { notifyUserGesture(); if (phase === "basics") { S().basics = 1; } finish(); }}>⏭</button>
+      {phase === "see" && <div className="pointer-events-none absolute bottom-[2.5vh] left-0 right-0 flex justify-center gap-2" style={{scale: Math.min(1, (size.w - 20) / (62 * L.items.length))}}>{L.items.map((w, k) => <span key={w.id} className={`flex h-[54px] w-[54px] items-center justify-center rounded-2xl ${k < shelf.length ? "bg-white" : "border-2 border-dashed border-cyan-100/50"}`}>{k < shelf.length ? face(w, 46) : null}</span>)}</div>}
+      <button aria-label="Salir" className={`absolute left-2 top-[26px] flex h-[46px] w-[46px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={exit}>✕</button>
+      {phase === "how" && <button aria-label="Saltar la lección" data-skip className={`absolute right-2 top-[26px] flex h-[46px] w-[58px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { notifyUserGesture(); finish(); }}>⏭</button>}
       <div className={`pointer-events-none absolute flex gap-2 ${wide ? "left-[25px] top-[88px] flex-col items-center" : "left-1/2 top-[42px] -translate-x-1/2"}`}>{order.length > 1 && order.map((p, k) => <span key={p} className={`rounded-full ${k === step ? "bg-amber-300" : k < step ? "bg-emerald-300" : "bg-white/35"}`} style={{ [wide ? "height" : "width"]: k === step ? 30 : 12, [wide ? "width" : "height"]: 12 }} />)}</div>
     </div>
   );
+}
+
+/** The train asks for every written word, including the little words inside a picture's caption.
+ * Show the engine's actual sentence, in order, while its recording plays. No extra learning credit. */
+export function SentenceCard({ line }: { line: string }) {
+  const panel = useRef<HTMLDialogElement>(null), [open,setOpen] = useState(true);
+  const parts = useMemo(() => pieces(line), [line]);
+  useLayoutEffect(() => {
+    const el = panel.current;
+    if (!open || !el) return;
+    // Use the existing help pause, including keyboard and controller input.
+    document.body.dataset.palHelp = "sentence";
+    el.showModal();
+    const block = (e: KeyboardEvent) => e.stopImmediatePropagation();
+    window.addEventListener("keydown", block, true);
+    const start = performance.now();
+    let heard = false, replayed = false;
+    const unlisten = onVoicePhase(phase => { if (phase === "speaking" && performance.now()-start>100) heard = true; });
+    const timer = window.setInterval(() => {
+      const age = performance.now() - start;
+      if (age >= 120 && voicePhase() === "speaking") heard = true;
+      if (age < 6500 && (age < 350 || voicePhase() !== "idle")) return;
+      // Closing a preceding lesson can cancel the game's first call.
+      if (!heard && !replayed && hasClip(line)) { replayed = true; speakSpanish(line); return; }
+      if (age >= 1450 && (heard || age >= 3000)) setOpen(false);
+    }, 70);
+    return () => {
+      window.clearInterval(timer); unlisten(); window.removeEventListener("keydown", block, true);
+      if (document.body.dataset.palHelp === "sentence") delete document.body.dataset.palHelp;
+      el.close();
+    };
+  }, [open,line]);
+  if (!open) return null;
+  const count = parts.length;
+  return <dialog ref={panel} data-page data-meet="sentence" data-now={line} data-line={line} onCancel={e=>e.preventDefault()}
+    className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_70%)] p-0 text-white outline-none">
+    <div className="flex h-full items-center justify-center gap-[3vmin] p-[4vmin]">
+      {parts.map((part,i)=>{
+        const pic = part.pic || part.word?.emoji;
+        return <div key={i} className="flex min-w-0 flex-1 flex-col items-center gap-[3vmin] text-center" style={{maxWidth:"55vh",animation:`pal-bob 2.2s ${i*.12}s ease-in-out infinite`}}>
+          <div className="grid aspect-square w-full max-w-[44vh] place-items-center overflow-hidden rounded-[6vmin] bg-white shadow-xl">
+            {pic ? <Pic e={pic} px={Math.floor(Math.min(innerWidth*.75/count,innerHeight*.37))} /> : <Art n="e-sound" px="70%" />}
+          </div>
+          <div className="w-full rounded-2xl bg-indigo-950/80 px-2 py-3">
+            <div data-own className="break-words text-[clamp(17px,4.8vmin,34px)] font-black leading-tight text-amber-200">{part.es}</div>
+            {S().immersion<2 && <div data-en className="break-words text-[clamp(14px,3.6vmin,21px)] leading-tight text-sky-100">{part.en}</div>}
+          </div>
+        </div>;
+      })}
+    </div>
+  </dialog>;
 }

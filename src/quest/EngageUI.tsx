@@ -4,16 +4,20 @@
  * the word album, the weekly league, visitors, the golden-hour ribbon, and the PIN-gated parent panel.
  * Spanish text is fixed phrases (each gets a clip through the UI audit); numbers sit in their own elements so no sentence needs a clip per number.
  */
+import { Line } from "./Told";
+import { T, sayAs } from "./spoken";
+import { speakSpanish } from "~/lib/voice";
 import { Fit } from "./Fit";
 import { Card } from "./Card";
 import { KeepPanel } from "./KeepPanel";
 import { erase } from "./keep";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { JourneyPanel, Meter } from "./JourneyPanel";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Art, GUEST, Pic } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
 import { S, route } from "./store";
-import { E, events, now, saveEngage, weekKey } from "./engage/state";
+import { E, events, flushEngage, now, saveEngage, weekKey } from "./engage/state";
 import { CFG } from "./engage/config";
 import { STATES, rarityOf, stateIndex } from "./engage/mastery";
 import { craft, goldenActive, type Grant } from "./engage/rewards";
@@ -104,18 +108,19 @@ export function GoldenRibbon() {
 }
 
 // ---------------------------------------------------------------- chest
-export function ChestReveal({ grant, onOpen, onClose }: { grant: Extract<Grant, { type: "chest" }>; onOpen: () => Grant[]; onClose: (contents: Grant[]) => void }) {
-  const [contents, setContents] = useState<Grant[] | null>(null);
+export function ChestReveal({ grant, revealed, onOpen, onClose }: { revealed?: Grant[]; grant: Extract<Grant, { type: "chest" }>; onOpen: () => Grant[]; onClose: (contents: Grant[]) => void }) {
+  const [contents, setContents] = useState<Grant[] | null>(revealed ?? null);
+  const opened = useRef(!!revealed), closed = useRef(false);
   const [shake, setShake] = useState(true);
   useEffect(() => { const h = window.setTimeout(() => setShake(false), 5000); return () => window.clearTimeout(h); }, []);
-  const open = () => { if (!contents) setContents(onOpen()); };
+  const open = () => { if (!opened.current) { opened.current = true; setContents(onOpen()); } };
   const act = useMemo(() => withAct({ art: contents ? "chestopen" : "chest" }, contents ? undefined : POSES.point), [contents]);
   return (
     <StagePage name="chest" roomy bg={landOf(Math.min(39, route()))} rays party={!!contents} act={act} over={!contents && <button aria-label="Abrir" className={`absolute bottom-0 left-1/2 h-[62%] w-[46%] ${shake ? "pal-rattle" : ""}`} onClick={open} />}>
       {!contents ? (
-        <><div className="text-center text-[38px] font-extrabold leading-tight">{grant.kind === "camp" ? "¡Cofre del campamento!" : "¡Un cofre!"}</div><Row><Go amber es="Abrir" art="key" e="🗝️" go={open} /></Row></>
+        <><div className="text-center text-[38px] font-extrabold leading-tight">{grant.kind === "camp" ? "¡Cofre del campamento!" : <Line t={T.chestFound} wide={innerWidth > innerHeight} />}</div><Row><Go amber es="Abrir" art="key" e="🗝️" go={open} /></Row></>
       ) : (
-        <><div className="flex flex-wrap items-center justify-center gap-3">{contents.map((g, i) => <Reward key={i} g={g} />)}</div><Row><Go es="¡Genial!" go={() => onClose(contents)} /></Row></>
+        <><div className="flex flex-wrap items-center justify-center gap-3">{contents.map((g, i) => <Reward key={i} g={g} />)}</div><Row><Go es="¡Genial!" go={() => { if (!closed.current) { closed.current = true; onClose(contents); } }} /></Row></>
       )}
     </StagePage>
   );
@@ -125,8 +130,8 @@ function Reward({ g }: { g: Grant }) {
     const w = BY_ID[g.id];
     return w ? (
       <div className={`flex items-center gap-3 rounded-3xl px-5 py-3 shadow-xl ${RAR[g.rarity]}`}>
-        <Pic e={w.emoji} px={64} />
-        <div className="text-left leading-tight"><div data-own className="text-[36px] font-extrabold">{w.es}</div><Gl en={w.en} /><div className="text-[20px] font-bold">{RAR_ES[g.rarity]}</div></div>
+        <Pic e={w.emoji} px={102} />
+        <div className="min-w-0 text-left leading-tight"><div data-own className="text-[36px] font-extrabold">{w.es}</div><Gl en={w.en} /><div className="text-[20px] font-bold">{RAR_ES[g.rarity]}</div></div>
         {g.dup && <div className="text-[24px] font-extrabold">🪶 +1</div>}
       </div>
     ) : null;
@@ -137,86 +142,160 @@ function Reward({ g }: { g: Grant }) {
 }
 
 // ---------------------------------------------------------------- album
-export function AlbumPanel({ route, onClose, say }: { route: number; onClose: () => void; say: (t: string) => void }) {
-  const [st, setSt] = useState(Math.min(route, STATIONS.length - 1));
+export function AlbumPanel({ route, onClose, say, play, wide }: { play: ReactNode; wide: boolean; route: number; onClose: () => void; say: (t: string) => void }) {
+  const last = Math.min(route, STATIONS.length - 1);
+  const [st, setSt] = useState(() => {
+    for (let i = last; i >= 0; i--) if (setProgress(i).have) return i;
+    return last;
+  });
+  const [listening, listen] = useState("");
+  const [offset, setOffset] = useState(0);
+  const turn = (i: number) => { setOffset(0); listen(""); setSt(i); speakSpanish(STATIONS[i].es); };
   const [, force] = useState(0);
   const e = E(), words = useMemo(() => stationWords(st), [st]), prog = setProgress(st);
+  const canCraft = e.ink >= CFG.ink.inkPerCard;
+  // Keep the original slot under the finger when a card is made.
+  const slots = useMemo(() => words.slice().sort((a, b) => Number(!!e.words[b.id]?.col) - Number(!!e.words[a.id]?.col)), [words, e]);
   const cards = Object.values(e.words).filter((x) => x.col).length;
-  const doCraft = (id: string) => { const g = craft(id); if (g) { force((x) => x + 1); say(BY_ID[id]?.es ?? ""); } };
+  const available = slots.filter(w=>e.words[w.id]?.col || (canCraft && rarityOf(w.id)==="common"));
+  const perPage = wide ? 4 : 6;
+  const start = Math.floor(Math.min(offset,Math.max(0,available.length-1))/perPage)*perPage;
+  const page = available.slice(start,start+perPage);
+  const selected = page.find(w => w.id === listening) ?? page.find(w => e.words[w.id]?.col);
+  const doCraft = (id: string) => { if (craft(id)) { force(x => x + 1); listen(id); say(BY_ID[id].es); } };
+  const ink = <Art n="r-inkpurple" px={62} />;
   return (
-    <Card list onClose={onClose} title={<div className="flex items-center gap-3"><div className="text-[44px]">📖</div><div className="flex-1"><div className="text-[36px] font-extrabold text-slate-800">Mi álbum</div><Gl en="My album" /></div>
-        <div className="rounded-2xl bg-fuchsia-100 px-3 py-1 text-[26px] font-extrabold text-fuchsia-700"><CardBack px={30} /> {cards}</div>
-        <div className="rounded-2xl bg-indigo-100 px-3 py-1 text-[26px] font-extrabold text-indigo-700">🪶 {e.ink}</div></div>}>
-      <div className="mt-2 flex items-center gap-2">
-        <button className={`${B2} !px-4 !py-1`} disabled={st <= 0} onClick={() => setSt(st - 1)}>◀</button>
-        <div className="flex-1 text-center"><div className="text-[26px] font-extrabold text-slate-800">{STATIONS[st].es}</div><div className="text-[20px] font-bold text-slate-500">{prog.have}/{prog.total} · {STATIONS[st].band}</div></div>
-        <button className={`${B2} !px-4 !py-1`} disabled={st >= route} onClick={() => setSt(st + 1)}>▶</button>
-      </div>
-      <div className="mt-3 grid grid-cols-5 gap-2 [[data-wide]_&]:grid-cols-10">
-        {words.map((w) => {
-          const x = e.words[w.id], got = !!x?.col, si = stateIndex(w.id), r = rarityOf(w.id), can = !got && r === "common" && e.ink >= CFG.ink.inkPerCard;
-          return got ? (
-            <button key={w.id} onClick={() => say(w.es)} className={`flex min-h-[92px] flex-col items-center rounded-xl p-1 shadow ${RAR[r]}`}><Pic e={w.emoji} px={34} /><Fit own text={w.es} max={15} min={10} className="w-full text-center font-extrabold" /><div className="text-[14px]">{STATE_ICON[si]}</div></button>
+    <JourneyPanel page="album" line="Mi álbum" scene={`r${String(Math.min(st,39)).padStart(2,"0")}`} emblem={<Art n="bookpile" px={58} />}
+      onClose={onClose} action={play} tools={<div className="ml-auto flex items-center gap-2 rounded-full bg-indigo-950/90 px-4 py-1 text-[28px]"><CardBack px={44} />{cards}{ink}{e.ink}</div>}>
+      <div className="grid h-full grid-rows-[auto_1fr_1fr] gap-5 [[data-wide]_&]:grid-cols-[.8fr_1fr] [[data-wide]_&]:grid-rows-[auto_1fr]">
+        <div className="flex items-center gap-3 rounded-full bg-indigo-950/85 p-2 [[data-wide]_&]:col-start-2">
+          <button className={B2} disabled={st <= 0} data-album-prev onClick={() => turn(st - 1)}>◀</button>
+          <button className="min-w-0 flex-1" data-line={STATIONS[st].es} onClick={()=>say(STATIONS[st].es)}>
+            <Fit text={STATIONS[st].es} max={31} min={22} className="font-black leading-tight" />
+            <div className="mt-1 flex items-center gap-3 text-[24px]"><Meter value={prog.have} total={prog.total} />{prog.have}/{prog.total}</div>
+          </button>
+          <button className={B2} data-album-next disabled={st >= last} onClick={() => turn(st + 1)}>▶</button>
+        </div>
+        <div className="flex min-h-0 min-w-0 items-center justify-center [[data-wide]_&]:col-start-1 [[data-wide]_&]:row-span-2 [[data-wide]_&]:row-start-1">
+          {selected ? (
+            <button key={selected.id} data-preview data-line={selected.es} onClick={()=>say(selected.es)}
+              className={`relative flex h-full w-[86%] flex-col items-center justify-center rounded-[52px] border-[10px] border-amber-300 px-5 shadow-2xl [animation:palabra-pop_.4s_ease-out] active:scale-95 ${RAR[rarityOf(selected.id)]}`}>
+              <span className="absolute left-5 top-5 text-[52px]">{STATE_ICON[stateIndex(selected.id)]}</span>
+              <span className="absolute right-5 top-5"><Art n="e-sound" px={65} /></span>
+              <Pic e={selected.emoji} px={wide?184:284} />
+              <Fit own text={selected.es} max={52} min={25} className="w-full leading-tight" />
+              {S().immersion<2 && <span data-en className="w-full"><Fit text={selected.en.split(/[;(]/)[0].trim()} max={29} min={19} className="leading-tight" /></span>}
+            </button>
           ) : (
-            <button key={w.id} disabled={!can} onClick={() => doCraft(w.id)} aria-label="Carta vacía" className={`flex h-[92px] flex-col items-center justify-center rounded-xl bg-slate-200 text-slate-400 ${can ? "ring-2 ring-indigo-400" : ""}`}><div className="text-[26px] opacity-60">?</div>{can && <div className="text-[13px] font-bold text-indigo-600">🪶 10</div>}</button>
-          );
-        })}
+            <div key={st} className="flex items-center justify-center drop-shadow-xl">
+              <span className="-mr-14 -rotate-12"><CardBack px={195} /></span>
+              <span className="pal-rattle z-10"><Art n="chestopen" px={385} /></span>
+              <span className="-ml-14 rotate-12"><CardBack px={195} /></span>
+            </div>
+          )}
+        </div>
+        {!page.length ? (
+          <button data-ink className="flex items-center justify-center gap-5 self-center rounded-[48px] bg-indigo-950/90 py-7 text-[54px] shadow-lg active:scale-95"
+            onClick={()=>say("Las cartas repetidas se vuelven tinta.")}>
+            <span className="-rotate-12"><CardBack px={145} /></span><span className="-ml-16 rotate-12"><CardBack px={145} /></span>
+            <span className="text-amber-300 [animation:pal-bob_2s_infinite]">➜</span><Art n="r-inkpurple" px={154} /><Art n="e-sound" px={60} />
+          </button>
+        ) : (
+          <div className="flex min-h-0 items-center gap-3 rounded-[36px] bg-indigo-950/80 p-4">
+            <div key={st+":"+start} className="grid h-full min-w-0 flex-1 grid-cols-3 grid-rows-2 gap-4 [[data-wide]_&]:grid-cols-4 [[data-wide]_&]:grid-rows-1">
+            {page.map(w => {
+              const got = !!e.words[w.id]?.col, r = rarityOf(w.id);
+              return got ? (
+                <button data-collected key={w.id} data-line={w.es} onClick={() => { listen(w.id); say(w.es); }}
+                  className={`flex min-h-0 min-w-0 flex-col items-center justify-center rounded-3xl p-2 shadow-md active:scale-95 ${RAR[r]} ${selected?.id===w.id ? "ring-[7px] ring-amber-300" : ""}`}>
+                  <Pic e={w.emoji} px={108} />
+                  <Fit own text={w.es} max={28} min={17} className="w-full leading-tight" />
+                </button>
+              ) : (
+                <button data-craft key={w.id} onClick={()=>doCraft(w.id)} aria-label="Carta vacía" className="flex min-h-0 flex-col items-center justify-center rounded-3xl bg-indigo-100 text-[29px] text-indigo-900 active:scale-95">
+                  <CardBack px={95} /><span className="flex items-center">{ink}{CFG.ink.inkPerCard}</span>
+                </button>
+              );
+            })}
+            </div>
+            {available.length>perPage && <button data-more-cards className="flex h-full w-[90px] flex-col items-center justify-center gap-4 rounded-3xl bg-indigo-800 text-[28px] active:scale-95"
+              onClick={()=>{ const next=start+perPage<available.length ? start+perPage : 0; setOffset(next); listen(""); const card=available[next]; say(e.words[card.id]?.col ? card.es : "Cambio tinta por cartas."); }}>
+              <span className="text-[43px]">▶</span>{1+start/perPage}/{Math.ceil(available.length/perPage)}
+            </button>}
+          </div>
+        )}
       </div>
-      <div className="mt-2 text-center text-[18px] font-semibold text-slate-500">{e.ink >= CFG.ink.inkPerCard ? "Toca una carta vacía para crearla con tinta." : "Las cartas repetidas se vuelven tinta."}</div>
-      <Gl en={e.ink >= CFG.ink.inkPerCard ? "Tap an empty card to craft it with ink." : "Duplicate cards turn into ink."} className="!text-center" />
-      <div className="mt-3 text-center"><button className={B1} onClick={onClose}>Volver</button></div>
-    </Card>
+    </JourneyPanel>
   );
 }
 
 // ---------------------------------------------------------------- league
-export function LeaguePanel({ onClose, say }: { onClose: () => void; say: (t: string) => void }) {
-  const v = view(), e = E();
-  const Row = ({ r, n }: { r: { name: string; pts: number; me: boolean }; n?: number }) => (
-    <div className={`flex items-center gap-3 rounded-2xl px-4 py-2 ${r.me ? "bg-amber-200 ring-2 ring-amber-400" : "bg-slate-100"}`}>
-      {n != null && <div className="w-8 text-[26px] font-extrabold text-slate-500">{n}</div>}
-      <div className="flex-1 text-[26px] font-extrabold text-slate-800">{r.me ? "Tú" : r.name}</div>
-      <div className="text-[26px] font-extrabold tabular-nums text-indigo-700">{r.pts}</div>
-    </div>
-  );
+export function LeaguePanel({ onClose, play, hero, wide, say }: { onClose: () => void; play: ReactNode; hero: () => ReactNode; wide: boolean; say: (t: string) => void }) {
+  const [detail, setDetail] = useState(false);
+  const v = view(), e = E(), enabled = e.parent.competition;
+  const medal = ["e-gold", "e-silver", "e-bronze"];
+  const tier = ["e-bronze", "e-silver", "e-gold", "gemblue", "e-sparkles"][CFG.league.tiers.indexOf(v.tier)];
+  const near = [...v.podium, ...v.ahead, v.me, ...(v.behind ? [v.behind] : [])].filter((r, i, all) => all.findIndex(t => t.id === r.id) === i);
+  const target = v.me.pts + (v.toPass ?? 0);
+  const ghost = (look: number, px: number) => <span className="inline-flex" style={{ animation: "pal-bob 2.4s infinite ease-in-out", animationDelay: -look / 3 + "s", filter: `hue-rotate(${look * 49}deg)` }}><Art n="e-ghost" px={px} /></span>;
   return (
-    <Card>
-      <div className="text-center"><div className="text-[44px]">🏆</div><div className="text-[36px] font-extrabold text-slate-800">Liga {v.tier}</div><Gl en={`League ${v.tier}`} className="!text-center" /></div>
-      {!e.parent.competition ? (
-        <div className="mt-3 text-center text-[24px] font-bold text-slate-600">La liga está apagada.<Gl en="The league is off." className="!text-center" /></div>
-      ) : (
-        <>
-          <div className="mt-3 flex flex-col gap-2">
-            {v.podium.map((r, i) => <Row key={r.id} r={r} n={i + 1} />)}
-            {v.ahead.length > 0 && <div className="text-center text-[20px] font-bold text-slate-400">· · ·</div>}
-            {v.ahead.map((r) => <Row key={r.id} r={r} />)}
-            {!v.podium.some((r) => r.me) && <Row r={v.me} n={v.rank ?? undefined} />}
-            {v.behind && !v.podium.some((r) => r.id === v.behind!.id) && <Row r={v.behind} />}
+    <JourneyPanel page="league" scene="peaks" onClose={onClose} line={enabled ? T.league : "La liga está apagada."} emblem={<Art n={tier} px={70} />}
+      tools={enabled && <button data-standing aria-pressed={detail} aria-label="Peregrinos fantasma" onClick={() => { setDetail(!detail); speakSpanish(detail ? T.league : "Peregrinos fantasma"); }}
+        className="ml-auto flex h-[90px] min-w-[98px] items-center justify-center rounded-3xl bg-indigo-950/85 px-3 text-[46px] active:scale-95"><Art n={detail ? "e-gold" : "e-ghost"} px={70} />{detail ? "‹" : "≡"}</button>}
+      action={enabled ? play : undefined}>
+      {!enabled ? <div className="grid h-full place-items-center"><Art n="mdlock" px={230} /></div> : detail ? (
+        <div className="mx-auto h-full max-w-[1160px] overflow-y-auto rounded-[44px] bg-indigo-950/90 p-5">
+          <div className="grid gap-3 [[data-wide]_&]:grid-cols-2">
+            {near.map((r,i) => <div key={r.id} className={`flex min-h-[96px] items-center gap-4 rounded-3xl px-4 text-[30px] ${r.me ? "bg-amber-300 text-indigo-950" : "bg-white/10"}`}>
+              {i < 3 && <Art n={medal[i]} px={62} />}
+              {r.me ? <span className="h-[78px] w-[78px]">{hero()}</span> : ghost(r.look, 70)}
+              <span data-name className="flex-1">{r.me ? v.rank && "#" + v.rank : r.name}</span>
+              {v.rival?.name === r.name && <Art n="e-finish" px={52} />}
+              <span>{r.pts}</span><Art n="mdstar" px={52} />
+            </div>)}
           </div>
-          {v.rival && (
-            <div className="mt-3 rounded-2xl bg-indigo-50 p-3 text-center">
-              <div className="text-[20px] font-bold text-indigo-600">Tu rival<Gl en="Your rival" className="!text-center" /></div>
-              <div className="text-[30px] font-extrabold text-indigo-900">{v.rival.name}</div>
-              <div className="text-[26px] font-extrabold text-indigo-800"><span className="tabular-nums">{v.rival.gap}</span> <span className="text-[20px]">{v.rival.ahead ? "puntos adelante" : "puntos atrás"}</span><Gl en={v.rival.ahead ? "points ahead" : "points behind"} className="!text-center" /></div>
-              {v.toPass != null && v.toPass > 0 && <div className="mt-1 text-[22px] font-bold text-emerald-700">Una palabra dorada te pasa. <span className="tabular-nums">{v.toPass}</span> <span className="text-[18px]">puntos</span></div>}
-            </div>
-          )}
-          {v.improve != null && <div className="mt-2 text-center text-[24px] font-extrabold text-emerald-700">📈 Mejoraste <span className="tabular-nums">{v.improve}%</span><Gl en="You improved" className="!text-center" /></div>}
-          <div className="mt-1 text-center text-[18px] font-semibold text-slate-500">Los peregrinos fantasma caminan contigo. Nunca hay nadie real.<Gl en="Ghost pilgrims walk with you. They are never real people." className="!text-center" /></div>
           <Titles say={say} />
-        </>
+        </div>
+      ) : (
+        <div className={`mx-auto flex h-full max-w-[1420px] items-center justify-center gap-7 ${wide ? "" : "flex-col"}`}>
+          <div className="flex h-full max-h-[584px] min-h-0 w-full flex-1 items-end justify-center gap-2">
+            {[1,0,2].map(i => {
+              const row = v.podium[i], size = wide ? 112 : 158;
+              return <div key={row.id} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end">
+                <div className="mb-2 grid place-items-center" style={{ width: size, height: size }}>{row.me ? hero() : ghost(row.look, size)}</div>
+                <div className={`flex w-full flex-col items-center justify-center rounded-t-[38px] border-4 border-b-0 border-white/70 bg-gradient-to-b text-indigo-950 shadow-lg ${["from-amber-100 to-amber-400","from-sky-50 to-slate-300","from-orange-100 to-orange-400"][i]}`} style={{ height: ["64%","53%","45%"][i] }}>
+                  <div className="flex items-center gap-1 text-[46px] leading-none"><Art n={medal[i]} px={wide ? 70 : 92} />{i+1}</div>
+                  <div className="mt-2 flex items-center gap-1 text-[34px] leading-none"><Art n="mdstar" px={44} />{row.pts}</div>
+                </div>
+              </div>;
+            })}
+          </div>
+          <div data-my-score className={`flex w-full flex-col justify-center gap-5 rounded-[42px] border-4 border-amber-200 bg-indigo-950/95 p-7 shadow-xl ${wide ? "max-w-[596px]" : ""}`}>
+            <div className="flex items-center gap-4">
+              <div className="h-[126px] w-[126px] shrink-0">{hero()}</div>
+              {v.rank != null && <span data-rank className="text-[42px] text-amber-200">#{v.rank}</span>}
+              <div className="ml-auto flex items-center gap-2 text-[58px] leading-none"><Art n="mdstar" px={72} />{v.me.pts}</div>
+            </div>
+            <Meter value={v.me.pts} total={target || 1} />
+            <div className="flex items-center justify-between gap-3 text-[36px]">
+              {v.improve != null && <span>{v.improve >= 0 ? "↗" : "↘"} {Math.abs(v.improve)}%</span>}
+              <span className="ml-auto flex items-center gap-3 text-amber-200">
+                {v.toPass == null ? <Art n="e-gold" px={74} /> : <>+{v.toPass} <Art n="mdstar" px={56} /> ➜ {ghost(0, 72)}</>}
+              </span>
+            </div>
+          </div>
+        </div>
       )}
-      <div className="mt-3 text-center"><button className={B1} onClick={onClose}>Volver</button></div>
-    </Card>
+    </JourneyPanel>
   );
 }
 function Titles({ say }: { say: (t: string) => void }) {
   const e = E(), [, f] = useState(0), mine = TITLES.filter((t) => e.titles.includes(t.id));
   if (!mine.length) return null;
   return (
-    <div className="mt-3 text-center"><div className="text-[20px] font-bold text-slate-500">Mis títulos<Gl en="My titles" className="!text-center" /></div>
+    <div className="mt-3 text-center"><div className="flex justify-center"><Art n="e-scroll" px={68} /></div>
       <div className="mt-1 flex flex-wrap justify-center gap-2">{mine.map((t) => (
-        <button key={t.id} onClick={() => { say(t.es); setShelf([t.id, ...e.shelf.filter((x) => x !== t.id)]); f((x) => x + 1); }} className={`rounded-full px-3 py-1 text-[20px] font-extrabold shadow ${e.shelf.includes(t.id) ? "bg-amber-200 text-amber-900" : "bg-slate-100 text-slate-700"}`}>🎖️ {t.es}</button>
+        <button key={t.id} onClick={() => { say(t.es); setShelf([t.id, ...e.shelf.filter((x) => x !== t.id)]); f((x) => x + 1); }} className={`min-h-[90px] rounded-full px-5 py-1 text-[27px] font-extrabold shadow ${e.shelf.includes(t.id) ? "bg-amber-200 text-amber-900" : "bg-slate-100 text-slate-700"}`} data-line={t.es}><Art n="e-gold" px={58} /> {t.es}</button>
       ))}</div></div>
   );
 }
@@ -267,16 +346,47 @@ export function playedTodayMin(): number {
 }
 export const limitReached = (): boolean => { const l = E().parent.limitMin; return !!l && playedTodayMin() >= l; };
 
+/** Confirmation opens away from the first tap and blocks the controls underneath. */
+export function EraseButton({ all = false }: { all?: boolean }) {
+  const prompt = useRef<HTMLDialogElement>(null), busy = useRef(false);
+  const question = all ? "¿Seguro? Borrar" : "¿Borrar todo el progreso?";
+  const [asking, ask] = useState(false);
+  useEffect(() => {
+    const d = prompt.current;
+    if (!d || d.open) return;
+    d.showModal();
+    speakSpanish(sayAs(question));
+    const timer = window.setTimeout(() => d.close(), 6000);
+    return () => window.clearTimeout(timer);
+  }, [asking, question]);
+  const accept = () => {
+    if (!prompt.current?.open || busy.current) return;
+    busy.current = true;
+    void erase(all).finally(() => location.reload());
+  };
+  if (!asking) return <button className={`${btn} !text-[20px] bg-rose-100 text-rose-700`} onClick={() => ask(true)}>{all ? "Borrar todo" : "Borrar progreso"}</button>;
+  return (
+    <dialog ref={prompt} onClose={() => ask(false)} className="fixed inset-x-0 bottom-auto top-[10vh] mx-auto my-0 max-w-[94vw] rounded-3xl bg-white p-4 shadow-2xl backdrop:bg-slate-950/80">
+      <div className="flex flex-col gap-4">
+        <button autoFocus className="min-h-14 rounded-2xl bg-emerald-600 px-6 font-extrabold text-white" onClick={() => prompt.current?.close()}>Volver</button>
+        <button className="min-h-14 rounded-2xl bg-rose-700 px-6 font-extrabold text-white" onClick={accept}>{question}</button>
+      </div>
+    </dialog>
+  );
+}
+
 // ---------------------------------------------------------------- parent panel (PIN-gated)
 export function ParentPanel({ onClose }: { onClose: () => void }) {
-  const e = E(), [authed, setAuthed] = useState(false), [pin, setPin] = useState(""), [msg, setMsg] = useState(""), [, force] = useState(0), [confirm, setConfirm] = useState(false), [keep, setKeep] = useState(false);
+  const e = E(), [authed, setAuthed] = useState(false), [pin, setPin] = useState(""), [msg, setMsg] = useState(""), [, force] = useState(0), [keep, setKeep] = useState(false);
   const has = !!e.parent.pin;
+  useEffect(() => { speakSpanish(has ? "Para padres" : "Crea un PIN"); }, []);
+
   const key = (d: string) => {
     const p = (pin + d).slice(0, 4); setPin(p); setMsg("");
     if (p.length < 4) return;
-    if (!has) { e.parent.pin = p; saveEngage(); setAuthed(true); setPin(""); }
+    if (!has) { e.parent.pin = p; flushEngage(); setAuthed(true); setPin(""); }
     else if (p === e.parent.pin) { setAuthed(true); setPin(""); }
-    else { setMsg("PIN incorrecto"); setPin(""); }
+    else { speakSpanish(sayAs("PIN incorrecto")); setMsg("PIN incorrecto"); setPin(""); }
   };
   if (!authed) {
     return (
@@ -312,8 +422,8 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
       <div className="mt-1 text-[18px] font-semibold text-slate-500">Sin liga, el juego sigue completo. Sin notificaciones, nunca.</div>
       <div className="mt-3 flex flex-wrap justify-center gap-2">
         <button data-keep="page" className={`${B2} !text-[22px]`} onClick={() => setKeep(true)}>🧳 Copias</button>
-        {!confirm ? <button className={`${B2} !text-[22px] !text-rose-700`} onClick={() => setConfirm(true)}>🗑 Borrar todo</button>
-          : <button className={`${btn} bg-rose-600 text-white !text-[22px]`} onClick={() => { void erase(true).finally(() => location.reload()); }}>¿Seguro? Borrar</button>}
+        <EraseButton />
+        <EraseButton all />
         <button className={B1} onClick={onClose}>Listo</button>
       </div>
     </Card>

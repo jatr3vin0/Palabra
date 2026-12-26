@@ -67,7 +67,7 @@ export function Told({ quiet }: { /** a game, a road or a lesson is on: they exp
   if (!now || quiet) return null;
   const wide = innerWidth > innerHeight, rows = rowsOf(now.tiles, wide);
   return (
-    <div ref={box} key={now.n} data-told={now.t} className="pointer-events-none fixed left-1/2 z-[70] flex max-w-[96vw] flex-col items-center gap-1 rounded-[22px] border-2 border-cyan-100/70 bg-[#0b1747]/90 px-4 py-2 shadow-[0_6px_30px_rgba(0,0,0,.45)]" style={{ bottom: "max(10px, env(safe-area-inset-bottom))", fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
+    <div ref={box} key={now.n} data-told={now.t} className="pointer-events-none fixed left-1/2 z-[70] flex max-w-[96vw] flex-col items-center gap-1 rounded-[22px] border-2 border-cyan-100/70 bg-[#0b1747]/90 px-4 py-2 shadow-[0_6px_30px_rgba(0,0,0,.45)]" style={{ ...(wide && document.body.dataset.screen === "palace" ? { left: "80%", top: "20%" } : { bottom: "max(10px, env(safe-area-inset-bottom))" }), fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       {rows.map((r, i) => <span key={i} className="flex max-w-full justify-center" style={{ width: "max-content", maxWidth: "calc(96vw - 36px)" }}><Strip tiles={r} wide={wide} size={wide ? 0.9 : 0.86} /></span>)}
     </div>
   );
