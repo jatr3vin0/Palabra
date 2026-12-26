@@ -1,15 +1,15 @@
 # Palabra word review
 
-**2,000 of 5,000 checked** · 1,707 pictures · 293 text-only cards · 1,328 available examples, including 195 pending corrections.
+**2,250 of 5,000 checked** · 1,916 pictures · 334 text-only cards · 1,487 available examples, including 206 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 283 faults on 277 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 329 faults on 323 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 41 | 242 | 0 |
+| 46 | 282 | 1 |
 
 
-Word or meaning 14 · Sentence 65 · Picture 22 · Look-alike 182 · Artwork 0
+Word or meaning 15 · Sentence 70 · Picture 29 · Look-alike 215 · Artwork 0
 
 ## Highest priority
 
@@ -56,15 +56,15 @@ Word or meaning 14 · Sentence 65 · Picture 22 · Look-alike 182 · Artwork 0
 | 1919 | manga | 1 | Izquierda is translated as right. | Súbete la manga izquierda. / Roll up your left sleeve. |
 | 1944 | entrenar | 1 | A racehorse became a horse being prepared for one race. | I’m training a racehorse. |
 | 1954 | crema | 1 | The finger scooping skin cream conflicts with cream for coffee. | Me pongo crema en las manos. / I put cream on my hands. |
+| 2005 | propuesta | 1 | Estoy is present. “Agreed” is past. | I agree with the proposal. |
+| 2048 | atmósfera | 1 | The arrow marks Africa instead of the air around Earth. The example uses the mood of a hotel. | Point to the blue rim and use “La atmósfera rodea la Tierra. / The atmosphere surrounds Earth.” |
+| 2080 | docena | 1 | The carton has eight eggs next to 12. | Duplicate four eggs and arrange twelve in two rows of six. |
+| 2114 | reemplazar | 1 | Piano became keyboard in English. | I need to replace my piano with a new one. |
+| 2206 | plaga | 1 | The Spanish says origin. The translation says carry. The drawing shows crop pests. | Una plaga dañó el maíz. / Pests damaged the corn. |
 | 12 | hola | 2 | Hola and saluda both show the same boy waving hello. | Keep them out of the same picture choices. Teach saluda with the command in context. |
 | 22 | barro | 2 | Barro and pisa both show a brown boot in mud. | Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa. |
 | 70 | elige | 2 | Two stacked scenes shrink the check mark and the pointing hand to dots on a phone. | Crop to the top choice and enlarge it. |
 | 102 | sigue | 2 | Sigue and camina both show walking. The small arrow follows the walker without showing who leads. | Keep camina. For sigue put the arrow behind the leader and highlight the child following. |
-| 107 | perro | 2 | “How do you call your dog?” asks about the method of calling it. | ¿Cómo se llama tu perro? / What’s your dog’s name? |
-| 137 | lento | 2 | The rabbit and snail show opposite speeds with no cue for which to name. | Highlight the snail and fade the rabbit, as in pequeño. |
-| 164 | saluda | 2 | “Wave” requires a gesture that saluda does not specify. | Use “Say hello!” and “Say hello to your friend.” |
-| 186 | padre | 2 | Padre and papá both show a father carrying his son on his shoulders. Both answers fit. | Accept either picture or keep the two apart. |
-| 233 | ella | 2 | Two tiny scenes make ella look like a girl with a dog. The second scene adds a competing subject. | Crop to the top girl and arrow and enlarge both. |
 
 ## How I checked
 
@@ -1836,4 +1836,220 @@ Sheet # · first impression · teaching position
 216 · family · 1893<br>
 217 · give · 1840<br>
 218 · conqueror · 1975<br>
+</details>
+
+<details>
+<summary>2001–2250 · 209 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · catalog · 2081<br>
+2 · rich · 2130<br>
+3 · accent · 2083<br>
+4 · audience · 2137<br>
+5 · noble · 2040<br>
+6 · Ferris wheel · 2161<br>
+7 · stress · 2053<br>
+8 · hot · 2011<br>
+9 · toilet paper · 2037<br>
+10 · doctor · 2041<br>
+11 · betray · 2055<br>
+12 · brave · 2088<br>
+13 · hole · 2213<br>
+14 · chemistry · 2044<br>
+15 · funeral · 2156<br>
+16 · forest · 2064<br>
+17 · break · 2181<br>
+18 · monastery · 2228<br>
+19 · scold · 2045<br>
+20 · lend · 2023<br>
+21 · sorry · 2014<br>
+22 · muscle · 2082<br>
+23 · monster · 2028<br>
+24 · anger · 2013<br>
+25 · locked · 2024<br>
+26 · missing · 2107<br>
+27 · antenna · 2204<br>
+28 · treasure · 2018<br>
+29 · replace · 2114<br>
+30 · transport · 2143<br>
+31 · pioneer · 2237<br>
+32 · Rome · 2216<br>
+33 · square · 2091<br>
+34 · gamble · 2180<br>
+35 · light · 2121<br>
+36 · vote · 2092<br>
+37 · confused · 2095<br>
+38 · share · 2006<br>
+39 · priest · 2033<br>
+40 · download · 2123<br>
+41 · launch · 2035<br>
+42 · sandwich · 2125<br>
+43 · farmer · 2111<br>
+44 · recipe · 2063<br>
+45 · environment · 2150<br>
+46 · protein · 2149<br>
+47 · cheat · 2032<br>
+48 · shout · 2078<br>
+49 · perfume · 2239<br>
+50 · console · 2223<br>
+51 · pests · 2206<br>
+52 · general · 2194<br>
+53 · cyclist · 2234<br>
+54 · contrast · 2151<br>
+55 · cemetery · 2141<br>
+56 · divorce · 2203<br>
+57 · width · 2020<br>
+58 · profit · 2025<br>
+59 · Africa · 2048<br>
+60 · Viking · 2101<br>
+61 · catch · 2134<br>
+62 · swan · 2002<br>
+63 · sell · 2106<br>
+64 · broken · 2243<br>
+65 · bless · 2056<br>
+66 · rich · 2085<br>
+67 · infection · 2138<br>
+68 · mirror · 2166<br>
+69 · actress · 2036<br>
+70 · vertical · 2140<br>
+71 · accelerate · 2079<br>
+72 · helicopter · 2200<br>
+73 · apps · 2221<br>
+74 · same · 2236<br>
+75 · protest · 2050<br>
+76 · x-ray · 2145<br>
+77 · fare · 2051<br>
+78 · unfair · 2160<br>
+79 · dictionary · 2144<br>
+80 · horse · 2127<br>
+81 · calendar · 2086<br>
+82 · mystery · 2103<br>
+83 · confess · 2218<br>
+84 · absent · 2240<br>
+85 · passport · 2069<br>
+86 · trade · 2046<br>
+87 · film · 2059<br>
+88 · golf · 2179<br>
+89 · cleaning · 2132<br>
+90 · weather · 2057<br>
+91 · invisible · 2158<br>
+92 · solve · 2031<br>
+93 · beauty · 2007<br>
+94 · descend · 2126<br>
+95 · facade · 2191<br>
+96 · flash · 2193<br>
+97 · circus · 2034<br>
+98 · list · 2208<br>
+99 · satellite · 2117<br>
+100 · medicine · 2217<br>
+101 · volcano · 2195<br>
+102 · trash · 2183<br>
+103 · rage · 2153<br>
+104 · cheeks · 2212<br>
+105 · argue · 2105<br>
+106 · cereal · 2222<br>
+107 · save · 2168<br>
+108 · transfer · 2122<br>
+109 · download · 2119<br>
+110 · visit · 2060<br>
+111 · fish · 2030<br>
+112 · tunnel · 2062<br>
+113 · lost · 2233<br>
+114 · sunrise · 2205<br>
+115 · footprints · 2066<br>
+116 · rescue · 2110<br>
+117 · replace · 2162<br>
+118 · camera · 2004<br>
+119 · fix · 2093<br>
+120 · hurricane · 2102<br>
+121 · monster · 2021<br>
+122 · learn · 2198<br>
+123 · first · 2184<br>
+124 · coin · 2096<br>
+125 · imitate · 2190<br>
+126 · spend · 2012<br>
+127 · tag · 2089<br>
+128 · invitation · 2022<br>
+129 · filter · 2232<br>
+130 · audience · 2154<br>
+131 · missile · 2054<br>
+132 · cinema · 2038<br>
+133 · 12 · 2080<br>
+134 · bounce · 2128<br>
+135 · absorb · 2214<br>
+136 · give · 2009<br>
+137 · bless · 2167<br>
+138 · surrender · 2133<br>
+139 · surveillance · 2163<br>
+140 · insects · 2187<br>
+141 · pearl · 2152<br>
+142 · return · 2075<br>
+143 · yummy · 2173<br>
+144 · invent · 2241<br>
+145 · cardinal · 2112<br>
+146 · relay · 2224<br>
+147 · gallery · 2042<br>
+148 · 30 · 2049<br>
+149 · ranch · 2192<br>
+150 · inside · 2211<br>
+151 · too much · 2027<br>
+152 · oxygen · 2207<br>
+153 · loom · 2068<br>
+154 · forest · 2219<br>
+155 · plant · 2147<br>
+156 · happy · 2197<br>
+157 · promise · 2172<br>
+158 · puppet · 2090<br>
+159 · play · 2065<br>
+160 · throw · 2084<br>
+161 · experiment · 2077<br>
+162 · correct · 2135<br>
+163 · scared · 2174<br>
+164 · silly · 2008<br>
+165 · crowd · 2100<br>
+166 · imagine · 2098<br>
+167 · rent · 2155<br>
+168 · altar · 2116<br>
+169 · railing · 2226<br>
+170 · read · 2097<br>
+171 · saw · 2165<br>
+172 · computer · 2104<br>
+173 · release · 2072<br>
+174 · tear · 2052<br>
+175 · comic · 2201<br>
+176 · diamond · 2199<br>
+177 · keep out · 2118<br>
+178 · idol · 2227<br>
+179 · dynamite · 2229<br>
+180 · nun · 2108<br>
+181 · chocolate · 2249<br>
+182 · pizza · 2061<br>
+183 · wifi · 2157<br>
+184 · cape · 2170<br>
+185 · baby · 2039<br>
+186 · cover · 2109<br>
+187 · red card · 2129<br>
+188 · massage · 2248<br>
+189 · heavy · 2010<br>
+190 · pulse · 2246<br>
+191 · thirsty · 2164<br>
+192 · light · 2003<br>
+193 · architect · 2115<br>
+194 · sofa · 2230<br>
+195 · vein · 2131<br>
+196 · monitor · 2202<br>
+197 · no walking · 2196<br>
+198 · scold · 2026<br>
+199 · reception · 2067<br>
+200 · pray · 2015<br>
+201 · sea · 2099<br>
+202 · wait · 2094<br>
+203 · black horse · 2047<br>
+204 · taste · 2169<br>
+205 · toxic · 2120<br>
+206 · coach · 2074<br>
+207 · wrong · 2175<br>
+208 · land · 2148<br>
+209 · promise · 2171<br>
 </details>
