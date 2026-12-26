@@ -1,15 +1,15 @@
 # Palabra word review
 
-**1,500 of 5,000 checked** · 1,316 pictures · 184 text-only cards · 1,016 available examples, including 173 pending corrections.
+**1,750 of 5,000 checked** · 1,489 pictures · 261 text-only cards · 1,174 available examples, including 182 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 182 faults on 179 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 230 faults on 225 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 29 | 153 | 0 |
+| 33 | 197 | 0 |
 
 
-Word or meaning 10 · Sentence 48 · Picture 19 · Look-alike 105 · Artwork 0
+Word or meaning 12 · Sentence 54 · Picture 19 · Look-alike 145 · Artwork 0
 
 ## Highest priority
 
@@ -44,6 +44,10 @@ Word or meaning 10 · Sentence 48 · Picture 19 · Look-alike 105 · Artwork 0
 | 1416 | tráfico | 1 | Traffic rules and traffic signs are different. | You must obey traffic signs. |
 | 1440 | costa | 1 | The arrow ends offshore in the blue water. | Shorten it to land on the coastline. |
 | 1475 | virus | 1 | Only the plural “viruses” is offered for un virus. | Give “virus” first and “viruses” for los virus. |
+| 1535 | fortuna | 1 | “Those who look for it” replaces los valientes. | Fortune favors the brave. |
+| 1645 | salón | 1 | The example teaches classroom, missing from the gloss. The empty hall has no desks. | Use “classroom” and the art from clase with the focus on the room. |
+| 1680 | actividad | 1 | “More room” changes tiempo to space. | We have more time for activities. |
+| 1702 | poesía | 1 | “She isn’t much of a poet” judges ability. The Spanish only says poetry isn’t her thing. | Poetry isn’t her thing. |
 | 12 | hola | 2 | Hola and saluda both show the same boy waving hello. | Keep them out of the same picture choices. Teach saluda with the command in context. |
 | 22 | barro | 2 | Barro and pisa both show a brown boot in mud. | Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa. |
 | 70 | elige | 2 | Two stacked scenes shrink the check mark and the pointing hand to dots on a phone. | Crop to the top choice and enlarge it. |
@@ -61,10 +65,6 @@ Word or meaning 10 · Sentence 48 · Picture 19 · Look-alike 105 · Artwork 0
 | 329 | años | 2 | Años and año both show one cycle of four seasons. | Use the same calendar for both and test number in a sentence. |
 | 333 | hace frío | 2 | Hace frío and frío show the identical shivering child. | Keep the art and separate the two in picture rounds. |
 | 352 | taza | 2 | Taza and café are both steaming cups of coffee. | Remove the liquid and steam from taza. Keep its blue handle and saucer. |
-| 358 | abrir | 2 | Abrir and abre use the same girl opening the door. | Keep the art. Test the command separately from the infinitive. |
-| 387 | cine | 2 | Cine and película both show red seats and a cowboy on screen. | Crop película to the screen. Keep the seats in cine. |
-| 429 | correr | 2 | Correr and corre share the same running boy. | Separate the command and infinitive in picture choices. |
-| 430 | caminar | 2 | Caminar and camina show the same walking boy. | Separate the command and infinitive in picture choices. |
 
 ## How I checked
 
@@ -1431,4 +1431,184 @@ Sheet # · first impression · teaching position
 212 · metal · 1407<br>
 213 · deep · 1358<br>
 214 · hair · 1256<br>
+</details>
+
+<details>
+<summary>1501–1750 · 173 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · beauty · 1679<br>
+2 · cell · 1503<br>
+3 · chase · 1728<br>
+4 · Greek · 1684<br>
+5 · cheers · 1683<br>
+6 · jobs · 1578<br>
+7 · welcome · 1619<br>
+8 · alike · 1678<br>
+9 · hammer · 1654<br>
+10 · prank · 1688<br>
+11 · news · 1724<br>
+12 · record · 1610<br>
+13 · mountain · 1664<br>
+14 · hospital · 1531<br>
+15 · paint · 1665<br>
+16 · bully · 1589<br>
+17 · young · 1675<br>
+18 · wedding · 1729<br>
+19 · answer · 1570<br>
+20 · hearing · 1661<br>
+21 · fisher · 1573<br>
+22 · calculate · 1545<br>
+23 · burn · 1657<br>
+24 · rebel · 1507<br>
+25 · fit · 1594<br>
+26 · choose · 1696<br>
+27 · tourist · 1540<br>
+28 · remove · 1630<br>
+29 · fall · 1566<br>
+30 · world · 1513<br>
+31 · schedule · 1687<br>
+32 · shoot · 1658<br>
+33 · wish · 1580<br>
+34 · hide · 1743<br>
+35 · anniversary · 1524<br>
+36 · judge · 1726<br>
+37 · translate · 1669<br>
+38 · talk · 1565<br>
+39 · weather · 1708<br>
+40 · return · 1714<br>
+41 · African · 1547<br>
+42 · kiss · 1672<br>
+43 · whole · 1607<br>
+44 · certificate · 1584<br>
+45 · wound · 1676<br>
+46 · copy · 1634<br>
+47 · fear · 1713<br>
+48 · read · 1652<br>
+49 · crystal · 1526<br>
+50 · notice · 1695<br>
+51 · joy · 1700<br>
+52 · track · 1599<br>
+53 · add · 1561<br>
+54 · accuse · 1609<br>
+55 · magnet · 1682<br>
+56 · money · 1517<br>
+57 · leave · 1525<br>
+58 · friends · 1655<br>
+59 · deliver · 1598<br>
+60 · fight · 1595<br>
+61 · long · 1532<br>
+62 · electricity · 1551<br>
+63 · boss · 1704<br>
+64 · disguise · 1732<br>
+65 · poor · 1601<br>
+66 · tractor · 1509<br>
+67 · hall · 1645<br>
+68 · poetry · 1702<br>
+69 · drums · 1674<br>
+70 · arrive · 1564<br>
+71 · king · 1552<br>
+72 · shop · 1582<br>
+73 · scold · 1697<br>
+74 · ripe · 1659<br>
+75 · rent · 1744<br>
+76 · silly · 1741<br>
+77 · design · 1632<br>
+78 · laugh · 1636<br>
+79 · up · 1571<br>
+80 · stage · 1628<br>
+81 · fashion · 1613<br>
+82 · beauty · 1593<br>
+83 · exit · 1748<br>
+84 · surprise · 1640<br>
+85 · ad · 1642<br>
+86 · mix · 1685<br>
+87 · power · 1622<br>
+88 · glory · 1510<br>
+89 · luck · 1535<br>
+90 · detect · 1548<br>
+91 · bitter · 1712<br>
+92 · spear · 1572<br>
+93 · measure · 1623<br>
+94 · dream · 1673<br>
+95 · hold · 1620<br>
+96 · boy · 1663<br>
+97 · president · 1585<br>
+98 · team · 1560<br>
+99 · space · 1718<br>
+100 · read · 1629<br>
+101 · surface · 1693<br>
+102 · uniform · 1520<br>
+103 · noise · 1656<br>
+104 · engineer · 1730<br>
+105 · guide · 1647<br>
+106 · oath · 1637<br>
+107 · fill · 1615<br>
+108 · number · 1539<br>
+109 · zipper · 1725<br>
+110 · world · 1670<br>
+111 · point · 1586<br>
+112 · confess · 1546<br>
+113 · date · 1555<br>
+114 · hug · 1740<br>
+115 · finish · 1579<br>
+116 · joy · 1643<br>
+117 · arrest · 1549<br>
+118 · groom · 1597<br>
+119 · tip · 1624<br>
+120 · explosion · 1576<br>
+121 · bowling · 1604<br>
+122 · drawing · 1666<br>
+123 · chest · 1617<br>
+124 · prisoner · 1523<br>
+125 · hang · 1750<br>
+126 · cheeks · 1721<br>
+127 · doubt · 1577<br>
+128 · shout · 1691<br>
+129 · engaged · 1653<br>
+130 · smoke · 1644<br>
+131 · sizes · 1710<br>
+132 · line · 1738<br>
+133 · mechanic · 1536<br>
+134 · shout · 1569<br>
+135 · face · 1667<br>
+136 · lion · 1606<br>
+137 · arrive · 1649<br>
+138 · rat · 1746<br>
+139 · factory · 1734<br>
+140 · stick · 1735<br>
+141 · hate · 1603<br>
+142 · baby · 1749<br>
+143 · groom · 1671<br>
+144 · guard · 1521<br>
+145 · license · 1668<br>
+146 · return · 1627<br>
+147 · wedding · 1519<br>
+148 · map · 1707<br>
+149 · return · 1574<br>
+150 · hurt · 1677<br>
+151 · snail · 1575<br>
+152 · statue · 1537<br>
+153 · Christmas · 1650<br>
+154 · sick · 1563<br>
+155 · night · 1550<br>
+156 · pay · 1662<br>
+157 · stadium · 1736<br>
+158 · cute · 1709<br>
+159 · talk · 1631<br>
+160 · leaves · 1621<br>
+161 · cancel · 1514<br>
+162 · chase · 1602<br>
+163 · knight · 1633<br>
+164 · bird · 1506<br>
+165 · silly · 1706<br>
+166 · ad · 1723<br>
+167 · cycle · 1727<br>
+168 · shoes · 1705<br>
+169 · steal · 1648<br>
+170 · fun · 1694<br>
+171 · drop · 1581<br>
+172 · lab · 1511<br>
+173 · boy · 1690<br>
 </details>
