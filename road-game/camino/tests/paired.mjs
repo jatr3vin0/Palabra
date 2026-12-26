@@ -364,3 +364,16 @@ assert.equal(calls,7)
  assert.equal(s.lives,hearts)
  assert(!marks.includes('heartHit')&&!marks.includes('report'))
 }
+
+// Sideways and upright random taps both stranded the runner at ayer.
+// A single tap beside the pine should carry through to the sunset.
+for(const side of [-1,0,1]){
+ const marks=[],g=run(entries.find(c=>c.id===23),1,k=>marks.push(k)),s=g.s
+ Object.assign(s,{paired:true,engaged:true,n:2,phase:1,z:2*length+(side?15.15:14.21),x:side*2.56,halo:0})
+ const hearts=s.lives
+ g.down()
+ for(let i=0;i<165&&s.phase===1;i++)g.step(1/120,side)
+ assert.equal(s.phase,2)
+ assert.equal(s.lives,hearts)
+ assert(!marks.includes('report'))
+}

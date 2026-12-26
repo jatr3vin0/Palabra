@@ -2004,11 +2004,14 @@ function run(course       ,seed       ,send      ,armor           ={}){
   if(s.jumps<2){s.v=s.jumps?6.7:7.3;s.jumps++;s.slam=false;s.grace=.14;send('jump')}
   else s.buffer=.1;
  }
+ let reaching               
  let submitted=false,attempt=false
  function down(){
   if(s.done||s.delay)return
   if(submitDecoy())return
   submitted=true
+  const step=goal()
+  if(s.paired&&s.phase&&step?.move==='press'&&step.z-(s.z-s.n*length)<=1.8)reaching=step
   if((wall||s.lions||s.valley||s.fair||s.meadow||s.crossing)&&s.engaged&&s.carry&&goal()?.move==='toss'){jump();return}
   if(wet&&!s.delay&&s.carry==='bread'&&goal()?.move==='toss'){jump();return}
   if(s.delay)return;
@@ -2193,6 +2196,15 @@ function run(course       ,seed       ,send      ,armor           ={}){
    if(s.n===22&&s.phase===1&&!s.dive)s.trail=.5;
    if(s.ice&&s.brake)s.vx*=.86;
   }
+  // A lit hand acts on the nearby prop. Keep the tap while the
+  // runner crosses to it, even if a steering thumb is still down.
+  // Bind it to this one step, never a sign, jump or later press.
+  if(s.paired&&s.phase){
+   const step=goal()
+   if(step!==reaching)reaching=undefined
+   if(step?.move==='press'&&step.z-dist<=1.8&&hold&&Math.abs(s.x-step.x)>=.9)reaching=step
+   if(reaching){axis=clamp((reaching.x-s.x)*3-s.vx*.07,-1,1);hold=true}
+  }else reaching=undefined
   s.vx+=clamp(axis*(swim?3.5:5.15)-s.vx,-dt*accel,dt*accel);
   s.x=clamp(s.x+s.vx*dt,-2.56,2.56);
   
@@ -18997,6 +19009,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(!extra&&!near())now.press=now.press.filter(p=>p==='left'||p==='right'||p==='up'&&/Salta/.test(now.es))
   if(pairs&&!extra&&!side){
    const b=game.goal()
+   if(s.phase&&b?.move==='press')now.press=b.z+s.n*length-s.z<=1.8?['down']:now.press.filter(p=>p!=='down')
    if(course.id===1&&b?.move==='toss'&&b.z+s.n*length-s.z<=5&&!now.press.includes('down'))now.press.push('down')
    if(b?.move==='press'&&game.task()[3].some((p    )=>p.move==='miss'&&p.z===b.z))now.press=now.press.filter(p=>p!=='down')
   }

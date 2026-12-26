@@ -537,6 +537,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!extra&&!near())now.press=now.press.filter(p=>p==='left'||p==='right'||p==='up'&&/Salta/.test(now.es))
   if(pairs&&!extra&&!side){
    const b=game.goal()
+   if(s.phase&&b?.move==='press')now.press=b.z+s.n*length-s.z<=1.8?['down']:now.press.filter(p=>p!=='down')
    if(course.id===1&&b?.move==='toss'&&b.z+s.n*length-s.z<=5&&!now.press.includes('down'))now.press.push('down')
    if(b?.move==='press'&&game.task()[3].some((p:any)=>p.move==='miss'&&p.z===b.z))now.press=now.press.filter(p=>p!=='down')
   }
