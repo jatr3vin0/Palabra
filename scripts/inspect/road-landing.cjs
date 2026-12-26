@@ -6,7 +6,7 @@ const path=require('node:path')
 ;(async()=>{
  const browser=await (process.env.BROWSER==='webkit'?webkit:chromium).launch()
  try{
-  for(const k of [19,39])for(const [o,width,height] of [['p',393,750],['l',741,323]]){
+  for(const k of [0,19,39])for(const [o,width,height] of [['p',393,750],['l',741,323]]){
    const p=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width,height}})
    p.setDefaultTimeout(15000)
    const errors=[]
@@ -68,6 +68,12 @@ const path=require('node:path')
    const hit=seen.samples.find(([x,y,h])=>Math.abs(x-goal.x)<24&&Math.abs(y-h-goal.y)<65)
    assert(hit,'the hero must physically reach the chosen sign')
    assert(seen.samples.every(([x,y,h])=>x-h*.25>rect.x+rect.width||y<rect.y),'thumb pad over the jump')
+   if(k===0){
+    // A single real steering gesture must take us through the house
+    // and on to the second word without another tap or a replay.
+    await p.waitForFunction(()=>__path.run.state().word==='rojo'&&__path.run.state().picking,null,{timeout:8000})
+    assert.equal(await p.evaluate(()=>answers.length),1)
+   }
    assert.deepEqual(errors,[])
    console.log(k+1,o,pair.word,'jump',index,hit.map(Math.round))
    await p.close()

@@ -77,6 +77,9 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 
 - First pass — Moved the flight to the fence. 275 seconds, one repeated *salta*. Shortening different instructions produced the same recording. Checking the actual clip and shortening the crossings gave 237.4 seconds with 22% speech, 25/25 landings and 42/42 gates on seed 7. Review in progress.
 
+- Second pass — Fewer gates. Echo the fifth previous word in a moving light and give each flight lane its own pad position. Seed 7 took 219.4 / 222.1 seconds with 25% / 24% speech. Both 218-frame films took 230 seconds. All 24 fairness runs and six wild runs passed. The white flash at each gate was distracting. Switching to a local burst and a sunrise-to-road dissolve for review.
+- Touch — The old pad required another press after a sign even to enter the first house. Let landing carry the runner into the approach until the next action or a change of direction.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
