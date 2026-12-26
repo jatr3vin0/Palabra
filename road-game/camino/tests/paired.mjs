@@ -98,3 +98,25 @@ for(const start of [3,7]){
  assert.equal(guard.filter(k=>k==='guarded').length,1)
  assert(!guard.includes('heartHit'))
 }
+
+// Both garden drums must accept a jump with no action button.
+{
+ const course=entries.find(c=>c.id===4),marks=[]
+ const g=run(course,1,(k,v)=>{if(k==='shatter')marks.push(v)})
+ const {s}=g
+ s.n=course.words.findIndex(w=>w[0]==='el tambor')
+ assert(s.n>=0)
+ s.engaged=s.paired=true
+ const hearts=s.lives
+ for(let i=0;i<2;i++){
+  const b=g.goal()
+  assert.equal(b.art,'drum')
+  s.z=length*s.n+b.z-1.6
+  s.x=b.x;s.y=s.v=s.vx=s.slamTime=s.jumps=0
+  g.jump()
+  for(let j=0;j<155&&s.phase===i;j++)g.step(1/120,0,false)
+  assert.equal(s.phase,i+1)
+  assert.equal(s.lives,hearts)
+ }
+ assert.equal(marks.length,2)
+}
