@@ -878,7 +878,7 @@ export function QuestApp(): ReactNode {
                 </div>
                 <div className="mt-4 text-center text-[14px] leading-tight text-slate-500">Pictogramas: ARASAAC (arasaac.org), autor Sergio Palao, propiedad del Gobierno de Aragón — licencia CC BY-NC-SA 4.0. Uso no comercial.</div>
                 <div className="mt-4 flex justify-center gap-3">
-                  <button className={`${btn} bg-rose-100 text-rose-700 !text-[20px]`} onClick={() => { if (confirm("¿Borrar todo el progreso?")) { resetAll(); resetEngage(); setSettings(false); window.location.reload(); } }}>Borrar progreso</button>
+                  <EraseButton />
                   <button className={`${BTN2} !text-[22px]`} onClick={() => { setSettings(false); setParent(true); }}>👪 Padres</button>
                   <button className={BTN1} onClick={() => { setSettings(false); hub.current?.setFrozen(false); }}>Listo</button>
                 </div>
@@ -891,6 +891,12 @@ export function QuestApp(): ReactNode {
   );
 }
 
+/** "Erase everything": the first tap asks (written and spoken), the second one within six seconds does it. The browser's own question box is blocked inside some viewers. */
+function EraseButton() {
+  const [sure, setSure] = useState(false);
+  useEffect(() => { if (!sure) return; const h = window.setTimeout(() => setSure(false), 6000); return () => window.clearTimeout(h); }, [sure]);
+  return <button className={`${btn} !text-[20px] ${sure ? "bg-rose-600 text-white" : "bg-rose-100 text-rose-700"}`} onClick={() => { if (!sure) { setSure(true); say("¿Borrar todo el progreso?"); return; } resetAll(); resetEngage(); window.location.reload(); }}>{sure ? "¿Borrar todo el progreso?" : "Borrar progreso"}</button>;
+}
 const heroBase = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
 const heroNow = () => ({ n: heroStageOf(S().stage, (S().gear ?? {}) as Record<string, number>), who: S().gender === "girl" ? "girl" : "boy" });
 /** The painted icon of one armor piece at a tier (falls back to the piece\'s emoji). */

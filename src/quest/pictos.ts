@@ -52,11 +52,13 @@ export function picReady(e: string): boolean {
   const { s } = parse(e);
   return !!sheet(s) || sheets.get(s) === null;
 }
+/** A picture in CSS. The phone link carries its pictures in bundles (one page there may hold 512 files) and gives the address itself; in the real app every picture is its own file. */
+export const cssUrl = (path: string): string => (window as unknown as { __PIC_CSS?: (p: string) => string }).__PIC_CSS?.(path) ?? `url("${path}")`;
 /** CSS for a DOM element `px` square showing the pictogram. */
 export function picStyle(e: string, px: number): Record<string, string | number> {
   const { s, i } = parse(e), CELL = cellOf(s), k = px / CELL;
   return {
-    width: px, height: px, flexShrink: 0, display: "inline-block", backgroundImage: `url(${base()}s${s}.webp)`, backgroundRepeat: "no-repeat",
+    width: px, height: px, flexShrink: 0, display: "inline-block", backgroundImage: cssUrl(`${base()}s${s}.webp`), backgroundRepeat: "no-repeat",
     backgroundSize: `${COLS * CELL * k}px auto`, backgroundPosition: `-${(i % COLS) * CELL * k}px -${Math.floor(i / COLS) * CELL * k}px`,
   };
 }

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Palabra: El Camino</title>
+    <meta name="claude:search" content="Palabra, a private test build of the Spanish-learning pilgrimage: 40 adventure roads and 55 arcade games, boy or girl hero, armor, recorded Spanish voice.">
+    <meta name="theme-color" content="#1e1b4b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Palabra" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="modulepreload" crossorigin href="./assets/@@JS" />
+    <link rel="stylesheet" crossorigin href="./assets/@@CSS" />
+    <style>html,body,#root{margin:0;height:100%;background:#0f172a;overscroll-behavior:none}html,body{position:fixed;inset:0;width:100%;overflow:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%;-webkit-touch-callout:none}body,body *{-webkit-user-select:none;user-select:none}
+#pm{position:fixed;inset:0;z-index:99999;background:#1b1446;color:#fff;font:16px/1.35 system-ui,sans-serif;padding:18px 16px 40px;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#pm>*{max-width:560px;margin-left:auto;margin-right:auto}
+#pm[hidden],#pb[hidden],#pm [hidden]{display:none}
+#pm h1{font-weight:800;font-size:26px;line-height:1.15;margin-top:0;margin-bottom:12px}#pm h2{font-weight:700;font-size:17px;margin-top:22px;margin-bottom:8px}#pm p{margin-top:6px;margin-bottom:0;color:#d5cffa}
+#pm button{border:0;border-radius:14px;font:inherit;touch-action:manipulation;color:#14213d;background:#ffd447}
+#pj button{display:block;width:100%;min-height:64px;font-size:21px;font-weight:800;margin-bottom:10px;background:#4ee0c1}
+#pj button.s{min-height:48px;font-size:16px;font-weight:700;background:#3a2f7d;color:#fff}
+#pm .l{display:grid;grid-template-columns:repeat(var(--n,10),1fr);gap:5px}#pm .l button{min-height:44px;font-weight:700;background:#3a2f7d;color:#fff;padding:0;border-radius:10px}
+#pm .l button[aria-pressed=true]{background:#4ee0c1;color:#14213d}
+#pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#pg button{padding:10px 12px;text-align:left;min-height:64px}#pg button.d{background:#4ee0c1}#pg b{display:block;line-height:1.2}#pg small{font-size:13px}
+#pb{position:fixed;left:50%;transform:translateX(-50%);top:4px;z-index:99998;border:0;border-radius:14px;padding:10px 16px;font:700 15px system-ui;background:#ffd447;color:#14213d}</style>
+    <script>
+window.__HERO_BASE='hero/';window.__PICTO_BASE='pictos/';
+// The pictures come in bundles too (scripts/link/packs.py): this page may hold 512 files, the game has about 1,400 pictures. Every <img>, canvas picture and CSS picture asks here.
+{const got=[],url={},css={},nap=k=>new Promise(r=>setTimeout(r,k)),table=(async()=>{for(;;)try{const r=await fetch('pictures.json');if(!r.ok)throw 0;return(await r.json()).at}catch{await nap(900)}})();
+ const pull=p=>got[p]??=(async()=>{for(let t=3;;)try{const r=await fetch('p/'+String(p).padStart(3,'0')+'.webp');if(!r.ok)throw 0;return await r.blob()}catch(e){if(!--t){delete got[p];throw e}await nap(700)}})();
+ const pic=u=>url[u]??=(async()=>{const a=(await table)[u];if(!a)throw 0;return URL.createObjectURL((await pull(a[0])).slice(a[1],a[1]+a[2],'image/webp'))})().catch(e=>{delete url[u];throw e});
+ const ours=u=>/^(hero|pictos)\//.test(u),P=HTMLImageElement.prototype,D=Object.getOwnPropertyDescriptor(P,'src'),A=Element.prototype.setAttribute;
+ const put=(im,u)=>{if(!ours(u)){im._want='';return D.set.call(im,u)}if(im._want===u)return;im._want=u;pic(u).then(b=>{if(im._want===u)D.set.call(im,b)},()=>{if(im._want===u){im._want='';im.dispatchEvent(new Event('error'))}})};
+ Object.defineProperty(P,'src',{...D,set(u){put(this,String(u))}});P.setAttribute=function(n,v){n==='src'?put(this,String(v)):A.call(this,n,v)};
+ window.__PIC_CSS=u=>{const n='--pic-'+u.replace(/\W/g,'_');if(!css[u]){css[u]=1;pic(u).then(b=>document.documentElement.style.setProperty(n,'url('+b+')'),()=>{delete css[u]})}return'var('+n+')'};
+ window.__picPacks=()=>Object.keys(got).length}
+// The voice comes in packs of about 1 MB, the first roads first. A line whose pack is not here yet waits for it (voice.ts, "later:").
+window.__clipBoot=fetch('voices.json').then(r=>r.json()).then(({boot,rank,clips})=>{
+ const manifest={clips:{}},at={},got={},busy={},url={},pos={};
+ clips.forEach(([t,p,n,v='narrator'],i)=>{const f=v+'/'+i;(manifest.clips[v]??={})[t]=f;at[f]=[p,pos[p]??0,n];pos[p]=(pos[p]??0)+n});
+ const get=async(p,tries=3)=>{for(;;){try{const r=await fetch('v/'+String(p).padStart(2,'0')+'.mp3');if(!r.ok)throw 0;return await r.blob()}catch(e){if(!--tries)throw e;await new Promise(k=>setTimeout(k,900))}}};
+ const pack=p=>got[p]?Promise.resolve(got[p]):busy[p]??=get(p).then(b=>(got[p]=b),e=>{delete busy[p];throw e});
+ const make=f=>url[f]??=URL.createObjectURL(got[at[f][0]].slice(at[f][1],at[f][1]+at[f][2],'audio/mpeg'));
+ let near=1;window.__voiceNear=n=>{near=n};window.__voicePacks=()=>Object.keys(got).length+'/'+rank.length;
+ (async()=>{for(;;){let route=near;try{route=Math.max(near,(window.__quest?.save().route??0)+1)}catch{}
+  const next=rank.findIndex((r,p)=>!got[p]&&(r<=2||r>=near&&r<=near+1||r>=route&&r<=route+2));
+  if(next<0)await new Promise(k=>setTimeout(k,2500));else await pack(next).catch(()=>new Promise(k=>setTimeout(k,3000)))}})();
+ return{manifest,url:f=>got[at[f][0]]?make(f):'later:'+f,load:f=>pack(at[f][0]).then(()=>make(f))};
+});
+</script>
+  </head>
+  <body>
+    <div id="root"></div>
+<div id="pm"><h1>Palabra</h1>
+<div id="pj"><button id="pc" hidden>Continue the journey</button><button id="pn">Start the journey</button></div>
+<p id="ps">The real game, from the first road, the way a new player sees it.</p>
+<h2>Try one piece on its own</h2>
+<p>This does not change your journey.</p>
+<h2>Hero and armor</h2><div class="l" id="ph" style="--n:2"></div><div class="l" id="pa" style="--n:9;margin-top:6px"></div>
+<h2>Roads</h2><div class="l" id="pr"></div>
+<h2>Games: pick a level, then a game</h2><div class="l" id="pl"></div><div id="pg" style="margin-top:10px"></div></div>
+<button id="pb" hidden>Menu</button>
+<script>{
+const NM=@@NM;const IDS=@@IDS;
+const $=i=>document.getElementById(i),L=(()=>{try{localStorage.setItem('pv-t','1');localStorage.removeItem('pv-t');return localStorage}catch{return null}})();
+const get=(k,d)=>{try{return JSON.parse(L.getItem(k))??d}catch{return d}},put=(k,v)=>{try{L.setItem(k,JSON.stringify(v))}catch{}};
+// Two separate saves, so that trying a piece never touches the journey.
+const swap=want=>{if(!L)return;const cur=get('pv-mode','tester');if(cur===want)return;const keys=Object.keys(L).filter(k=>!k.startsWith('pv-')),old={};for(const k of keys)old[k]=L.getItem(k);put('pv-'+cur,old);for(const k of keys)L.removeItem(k);for(const[k,v]of Object.entries(get('pv-'+want,{})))L.setItem(k,v);put('pv-mode',want)};
+let mode='';
+const load=m=>new Promise(ok=>{if(mode){ok(mode===m);return}mode=m;swap(m);const s=document.createElement('script');s.type='module';s.crossOrigin='';s.src='./assets/@@JS';document.body.append(s);const t=setInterval(()=>{if(window.__quest){clearInterval(t);ok(true)}},60)});
+const journey=async fresh=>{if(fresh&&L){swap(mode||get('pv-mode','tester'));if(get('pv-mode','tester')==='journey'){for(const k of Object.keys(L))if(!k.startsWith('pv-'))L.removeItem(k)}else L.removeItem('pv-journey')}put('pv-started',1);
+ if(mode==='tester'){put('pv-go',1);location.reload();return}
+ $('ps').textContent='Opening…';await load('journey');$('pm').hidden=true};
+let sure=0;$('pn').onclick=()=>{if(get('pv-started',0)&&Date.now()>sure){sure=Date.now()+5000;$('pn').textContent='Tap again to erase this journey and start over';setTimeout(()=>{if(!mode)$('pn').textContent='Start over from the first road'},5000);return}journey(true)};$('pc').onclick=()=>journey(false);
+if(get('pv-started',0)){$('pc').hidden=false;$('pn').textContent='Start over from the first road';$('pn').className='s'}
+if(get('pv-go',0)){try{L.removeItem('pv-go')}catch{}journey(false)}
+const pick=(box,list,cur,set)=>{list.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',v===cur);b.onclick=()=>{set(v);for(const x of $(box).children)x.setAttribute('aria-pressed',x===b)};$(box).append(b)})};
+let lv=1,who=get('pv-who','girl'),arm=get('pv-arm',0),seen=false,opened=get('pv-opened',[]);
+pick('ph',[['girl','Girl'],['boy','Boy']],who,v=>put('pv-who',who=v));pick('pa',[[0,'None'],...[1,2,3,4,5,6,7,8].map(n=>[n,n])],arm,v=>put('pv-arm',arm=v));pick('pl',[1,2,3,4,5,6,7,8,9,10].map(n=>[n,n]),1,v=>lv=v);
+const start=async(run,near)=>{if(mode==='journey'){location.reload();return}await load('tester');await window.__clipBoot.catch(()=>{});window.__voiceNear?.(near);const q=window.__quest,s=q.save();for(let i=0;i<3;i++)q.learn(i);
+ s.gender=who;s.stage=2;s.gear=Object.fromEntries(['belt','breastplate','shoes','shield','helmet','sword'].map(k=>[k,arm]));q.closeAll();run(q,s);$('pm').hidden=true;$('pb').hidden=true;seen=false};
+for(let n=1;n<=40;n++){const b=document.createElement('button');b.textContent=n;b.onclick=()=>start((q,s)=>{s.route=n-1;q.path(n-1)},n);$('pr').append(b)}
+IDS.forEach((id,n)=>{const b=document.createElement('button'),t=document.createElement('b'),m=document.createElement('small');b.dataset.g=id;t.textContent=(n+1)+'. '+NM[id][0];m.textContent=NM[id][1];b.append(t,m);if(opened.includes(id))b.className='d';
+ b.onclick=()=>start((q,s)=>{if(id==='aventura')q.pickLevel(Math.floor((lv-1)/4),(lv-1)%4,undefined,false);else q.launch(id,undefined,undefined,lv);b.className='d';if(!opened.includes(id)){opened.push(id);put('pv-opened',opened)}},1);$('pg').append(b)});
+setInterval(()=>{const q=window.__quest;if(mode!=='tester'||!q||!$('pm').hidden)return;const s=q.session(),on=s&&!s.over||!s&&document.body.dataset.screen==='play';if(on)seen=true;$('pb').hidden=on||!seen},500);
+$('pb').onclick=()=>{window.__quest.closeAll();$('pm').hidden=false;$('pb').hidden=true};
+}</script>
+  </body>
+</html>

@@ -4,6 +4,7 @@
  * An emoji without a painting, or a sheet still on its way, stays what it was.
  */
 import emoJson from "./data/emo.json";
+import { cssUrl } from "./pictos";
 const CELL = 128, COLS = 20, MAP = emoJson as Record<string, number>;
 const HAS = /[\u231A-\u23FF\u2600-\u27BF\u2B50\u2B55]|[\uD83C-\uD83E]/, ONE = /\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?|[\u{1F3FB}-\u{1F3FF}])*/gu;
 type Bit = string | number;
@@ -42,7 +43,7 @@ export const onEmo = (f: () => void): (() => void) => { waiting.add(f); return (
 export function emoStyle(b: number): Record<string, string | number> {
   const n = b < 0 ? -1 - b : b, W = 1.16, rowsN = Math.ceil((1 + Math.max(...Object.values(MAP).map((x) => (x < 0 ? -1 - x : x)))) / COLS);
   return { display: "inline-block", width: `${W}em`, height: `${W}em`, verticalAlign: "-0.22em", flexShrink: 0, transform: b < 0 ? "scaleX(-1)" : "none",
-    background: `url("${base()}emo.webp") ${-(n % COLS) * W}em ${-Math.floor(n / COLS) * W}em / ${COLS * W}em ${rowsN * W}em no-repeat` };
+    background: `${cssUrl(`${base()}emo.webp`)} ${-(n % COLS) * W}em ${-Math.floor(n / COLS) * W}em / ${COLS * W}em ${rowsN * W}em no-repeat` };
 }
 /** For buttons that a game builds by hand (no React): the text with its emoji painted. */
 export function emoText(el: HTMLElement, t: string): void {
