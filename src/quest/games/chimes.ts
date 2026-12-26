@@ -58,7 +58,7 @@ export function chimes(c: GameCtx) {
     bits = debris(),
     waves: { x: number; y: number; age: number; color: string }[] = [];
   // Which drum stands on which spot. From level 3 they trade places after the call, so ears beat eyes.
-  let places = [0, 1, 2, 3],
+  let targetTurn = 0,
     t = 0,
     turn = 0,
     lag = 0, // ground lost by waiting or missing
@@ -70,30 +70,31 @@ export function chimes(c: GameCtx) {
     fall = 0,
     beat = 0,
     keyed = false,
-    heard = 0; // seconds since this list began
-  const drums = homes.map((p) => ({ ...p, vx: 0, vy: 0 }));
+    nextImpact = 0;
+  const drums = homes.map((p) => ({ ...p }));
   const x = (i: number) => drums[i].x,
     y = (i: number) => drums[i].y;
-  const covered = () => zone >= 3 && phase === "listen" && list > 0 && heard > 1.3; // a look first, then the covers go on
+  // Move as a rigid four-point constellation. Independent springs
+  // between shuffled seats could put two answers on the same pixel.
+  const angles = [-3, 3, -1, 1].map(n => n * Math.PI / 4);
+  const heads = ["drum1", "drum2", "drum3", "drum4"] as const;
+  const lastBeat = [-1, -1, -1, -1];
   function settle(dt: number) {
-    const orbit = zone === 2 || zone === 4;
-    if (orbit && phase === "echo") turn += dt * (0.22 + c.level * 0.02);
+    if (!zone) return;
+    if (phase === "echo" && (zone === 2 || zone === 4))
+      targetTurn += dt * (0.22 + c.level * 0.02) * (zone === 4 && list % 2 ? -1 : 1);
+    const delta = targetTurn - turn;
+    turn += clamp(delta * 5, -2.2, 2.2) * Math.min(dt, 0.05);
     for (let i = 0; i < 4; i++) {
-      const p = homes[places[i]];
-      let X = p.x,
-        Y = p.y;
-      if (orbit) {
-        const a = Math.atan2((p.y - 705) / 113, (p.x - 360) / 170) + turn;
-        X = 360 + Math.cos(a) * 232;
-        Y = 712 + Math.sin(a) * 128;
-      }
-      // A soft spring: they start slowly, slide and stop, so the eye can follow who goes where.
-      const d = drums[i], h = Math.min(dt, 0.034);
-      d.vx += (90 * (X - d.x) - 19 * d.vx) * h;
-      d.vy += (90 * (Y - d.y) - 19 * d.vy) * h;
-      d.x += d.vx * h;
-      d.y += d.vy * h;
+      const a = angles[i] + turn;
+      drums[i].x = 360 + Math.cos(a) * 232;
+      drums[i].y = 710 + Math.sin(a) * 132;
     }
+  }
+  function drum(i: number) {
+    if (t - lastBeat[i] < 0.14) return;
+    lastBeat[i] = t;
+    c.sfx(heads[i], { vol: 0.57, pan: (x(i) - 360) / 490 });
   }
   const pictures =
     new Set(
@@ -109,7 +110,7 @@ export function chimes(c: GameCtx) {
     // Only the round's own word may be new. Every other word in the list has been met before; with too few of them the list stays short.
     const known = other.filter((i) => stageOf(round.options[i].id) > 0);
     const usable = [lead, ...known];
-    const want = known.length ? length : 1;
+    const want = known.length ? Math.min(length, c.goal - c.progress) : 1;
     seq = shuffle(usable.slice(0, want));
     while (seq.length < want) {
       const next = shuffle(
@@ -123,7 +124,7 @@ export function chimes(c: GameCtx) {
   function replay() {
     if (c.over || phase === "next" || phase === "retry") return;
     // Replay only the pending suffix. Already answered words cannot earn credit twice.
-    clock = 0.2;
+    clock = Math.max(0.2, 0.24 - t);
     phase = "listen";
     spoken = index;
     c.setPrompt({ say: "", sub: "🔊" });
@@ -132,14 +133,17 @@ export function chimes(c: GameCtx) {
     grace = 0;
   begin();
   const early: number[] = [];
-  function strike(i: number) {
+  function strike(i: number, queued = false) {
     if (phase === "listen" && i >= 0 && early.length < seq.length - index) {
       early.push(i);
-      c.sfx("tick");
-      c.fx.burst(x(i), y(i), "#8bfff6", 12);
+      drum(i);
+      flash = i;
+      failed = false;
+      glow = 0.22;
       return;
     }
     if (phase !== "echo" || c.over || i < 0) return;
+    if (!queued) drum(i);
     const word = round.options[seq[index]];
     const ok = round.options[i] === word;
     c.answer(ok, x(i), y(i), word);
@@ -156,7 +160,7 @@ export function chimes(c: GameCtx) {
     if (ok) {
       lag = Math.max(0, lag - 0.14);
       waves.push({ x: x(i), y: y(i), age: 0, color: colors[i] });
-      c.sfx("jump");
+
     } else {
       lag += 0.4;
       boom = 0.7;
@@ -175,7 +179,7 @@ export function chimes(c: GameCtx) {
         clock = 2.6;
         fall = 0.001;
         c.fx.confetti(c.W);
-        c.sfx("win");
+        c.sfx("giantfall", { vol: 0.8 });
       }
     }
   }
@@ -183,7 +187,7 @@ export function chimes(c: GameCtx) {
     if (c.over) return;
     glow = Math.max(0, glow - dt);
     t += dt;
-    heard = phase === "listen" ? heard + dt : 0;
+
     recoil = Math.max(0, recoil - dt);
     boom = Math.max(0, boom - dt);
     red = Math.max(0, red - dt);
@@ -194,6 +198,10 @@ export function chimes(c: GameCtx) {
     for (let k = waves.length - 1; k >= 0; k--) {
       const w = waves[k];
       if (w.age < 0.34 && w.age + dt >= 0.34) {
+        if (t >= nextImpact && !fall) {
+          c.sfx("ogre", { vol: 0.47, pan: 0.4 });
+          nextImpact = t + 0.35;
+        }
         recoil = 0.45;
         shake = Math.max(shake, 0.16);
         bits.add(ogreX() - 30, 330, w.color, 8);
@@ -209,6 +217,7 @@ export function chimes(c: GameCtx) {
       if ((beat += dt) > 0.7) {
         beat = 0;
         boom = Math.max(boom, 0.28);
+        c.sfx("bigdrum", { vol: 0.34, pan: 0.38 });
       }
       if (goal <= -1) {
         lag -= 0.75;
@@ -217,7 +226,7 @@ export function chimes(c: GameCtx) {
         c.hurt(120, 380);
         if (c.over) return;
       }
-      if (!glow && early.length) strike(early.shift()!);
+      if (!glow && early.length) strike(early.shift()!, true);
       return;
     }
     clock -= dt;
@@ -246,10 +255,8 @@ export function chimes(c: GameCtx) {
       phase = "echo";
       grace = 1.2;
       if (zone === 1 || zone >= 3) {
-        const from = places.slice();
-        do places = shuffle([0, 1, 2, 3]);
-        while (places.every((p, i) => p === from[i]));
-        c.sfx("flip");
+        targetTurn += (zone >= 3 && list % 2 ? -1 : 1) * Math.PI / 2;
+        c.sfx("swish", { vol: 0.5 });
       }
       c.setPrompt({ say: "", sub: "👆" });
     }
@@ -342,12 +349,11 @@ export function chimes(c: GameCtx) {
     // drums
     if (!floor(g, "wood", stage.l, 470, stage.r - stage.l, stage.b - 470, { size: 420, mood: zone, dim: 0.35 })) slab(g, -20, 470, 760, 560, "#160f22cc", 0);
     line(g, -20, 472, 740, 472, "#ffd86a", 5);
-    const said = phase === "listen" && spoken > 0 && clock > 0.2 ? seq[spoken - 1] : -1;
+
     [0, 1, 2, 3]
       .sort((a, b) => y(a) - y(b))
       .forEach((i) => {
-        const w = round.options[i],
-          active = flash === i && glow > 0,
+        const active = flash === i && glow > 0,
           rim = active && failed ? "#ff4066" : colors[i],
           press = active ? Math.sin((glow / 0.48) * Math.PI) * 14 : 0,
           X = x(i),
@@ -366,11 +372,6 @@ export function chimes(c: GameCtx) {
         }
         g.restore();
         g.restore();
-        if (covered()) text(g, "?", X, Y + 2, 96, rim);
-        else c.item(g, w, w.emoji ? "w2p" : "w2e", X, Y, w.emoji ? 116 : 74, { hl: +(phase === "echo" && c.hintOn && i === seq[index]) });
-        if (keyed) text(g, "↑←→↓"[i], X + 84, Y - 76, 34, rim);
-        // The first list of the first level shows which drum was named. After that only the voice does.
-        if (said === i && c.level === 1 && list === 0) ring(g, X, Y, 132 + Math.sin(t * 12) * 5, "#ffffff");
         if (active) ring(g, X, Y, 118 + 60 * (0.48 - glow), rim);
       });
     for (const w of waves) {
@@ -390,11 +391,17 @@ export function chimes(c: GameCtx) {
       oval(g, u, 500, 16, 14, "#00000077");
       oval(g, u, 500, on || heard ? 14 : 9, on || heard ? 12 : 8, on ? "#48ebba" : heard ? "#ffce74" : "#8a86a8");
     }
-    if (phase === "echo" && list === 0 && !index && !keyed) {
-      const i = c.level === 1 ? seq[0] : -1;
-      if (i >= 0) text(g, "👆", x(i) + 50, y(i) + 78 + Math.sin(c.t * 6) * 9, 60);
-    }
     dread(g, Math.max(red * 0.75, phase === "echo" && shove < -0.62 ? 0.28 + 0.12 * Math.sin(t * 9) : 0));
+    // padStart owns the first 0.3s fade (0.24 on this clock). Show one
+    // set of pictures at a time. All four stay readable through each call.
+    if (t >= 0.24) for (let i = 0; i < 4; i++) {
+      const w = round.options[i];
+      const press = flash === i ? Math.sin(glow / 0.48 * Math.PI) * 14 : 0;
+      c.item(g, w, w.emoji ? "w2p" : "w2e", x(i), y(i) + press, 112, {
+        box: stage.wide ? 118 : 152, hl: +(phase === "echo" && c.hintOn && i === seq[index]),
+      });
+      if (keyed) text(g, "↑←→↓"[i], x(i) + 84, y(i) - 76, 34, colors[i]);
+    }
     g.restore();
   }
   onSurge(c, () => {
@@ -420,7 +427,7 @@ export function chimes(c: GameCtx) {
     },
     preview(g: G, i: number, x: number, y: number) {
       const word = round.options[i];
-      c.item(g, word, word.emoji ? "w2p" : "w2e", x, y, word.emoji ? 88 : 51);
+      c.item(g, word, word.emoji ? "w2p" : "w2e", x, y, word.emoji ? 88 : 51, { box: 115 });
     },
     dbg: () => ({ seq, phase, index, spoken, layout: drums.flatMap((p) => [p.x, p.y]), lag, shove }),
   };
