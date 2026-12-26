@@ -396,7 +396,19 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    box(x+4.7*size,Y(14),size*.74,size*14,'#422632');
    box(x+4.83*size,Y(14),size*.16,size*14,'#c0774a');
   }
-  still=false;
+  still=false
+  if(painted&&painter){
+   dimRoom('ice',s.room===3,'#224c90',.46)
+   // Warm air leaking through the masonry. The oil can is first
+   // glimpsed through gaps in the pipework.
+   for(let x=10;x<a.width;x+=25){
+    if(X(x)<-size*2||X(x)>W+size*2)continue
+    c.save();c.translate(X(x),Y(0))
+    c.globalAlpha=.82
+    painter.prop(c,x===10&&s.room===0?'cast:interprete':s.room===3?'ice':x%2?'oil':'torch',size*1.6,size*(x===10?2.5:1.6),t)
+    c.restore()
+   }
+  }
   if(s.room===2){
    box(X(14),Y(.1),size*16,.6*size,shade);
    for(let i=0;i<16;i++)oval(X(14+(i+t*4)%16),Y(-.17),size*.23,size*.23,cream);
@@ -697,8 +709,25 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   }
   if(p.art==='burner'){
    const heat=g.heat(p.x);paint(p.x,p.y,'vent');
-   if(heat>2.2)oval(X(p.x),Y(p.y),size,.2*size,heat<3.15?yellow:clay);
-   if(heat>3.15)paint(p.x,p.y,'fire',1.8);
+   if(s.paired&&s.forge&&painted&&painter){
+    const x=X(p.x),y=Y(p.y),rise=Math.min(1,Math.max(0,heat-2.09))
+    if(rise>0){
+     const glow=c.createRadialGradient(x,y,0,x,y,size*1.8)
+     glow.addColorStop(0,'#ffb120');glow.addColorStop(1,'#fa802600')
+     c.save();c.globalCompositeOperation='lighter';c.globalAlpha=rise
+     c.fillStyle=glow;c.fillRect(x-size*2,y-size*2,4*size,3*size)
+     for(let j=0;j<5;j++){
+      const lift=((t*.9+j*.4)%1)
+      c.save();c.translate(x+Math.sin(j*2.4+t)*size*.66,y-size*rise*lift*2.3)
+      c.globalAlpha=rise*(1-lift)
+      painter.prop(c,'fire',size*.42,size*.62,t);c.restore()
+     }
+     c.restore()
+    }
+   }else{
+    if(heat>2.2)oval(X(p.x),Y(p.y),size,.2*size,heat<3.15?yellow:clay);
+    if(heat>3.15)paint(p.x,p.y,'fire',1.8)
+   }
    continue
   }
   if(s.forge&&s.room===2&&!s.jam&&p.art==='shard'){paint(p.x,p.y,'lock');continue}

@@ -389,7 +389,14 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    }
   }
   {
-   for(const p of items[s.room])if(p.art==='burner'&&heat(p.x)>3.15&&near(p.x,p.y,.7)){s.clean=1.5;if(contact('¡Calor!','¡Calor!/'+p.x)){s.wind=.52;s.v=6.8;s.ground=false;flash('¡Calor!')}if(s.done)return}
+   for(const p of items[s.room])if(p.art==='burner'&&heat(p.x)>3.15&&near(p.x,p.y,.7)){s.clean=1.5
+    // The grate is a spring, including while a word is being spoken.
+    // Preserve the old arc for the crossing, without charging a heart.
+    if(s.paired||contact('¡Calor!','¡Calor!/'+p.x)){
+     s.wind=.52;s.v=6.8;s.ground=false
+     if(s.paired)send('jump');else flash('¡Calor!')
+    }
+    if(s.done)return}
    if(op==='bump'&&s.v>0&&s.y>y+.68&&s.y<y+1.7){
     if(task()[3].some(([u,h,k,o])=>o==='falseBlock'&&Math.abs(s.x-u)<.84)){miss(false,'',false,true);return}
     if(Math.abs(s.x-x)<.9){s.v=12;s.jumps=1;coin(3);earn();return}
@@ -450,7 +457,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.twins&&s.paired&&!s.n&&(op==='take'||op==='swap'||op==='serve')
+  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }

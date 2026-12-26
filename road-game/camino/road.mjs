@@ -137,9 +137,9 @@ function portal(main    ,gates             ,setup            ,finish         ){
  let gate=gates[0],turn=0,chain=0
  const two=()=>gate.options.length===2
  const laneOf=(index       )=>two()?(index?1:-1):index-1
- const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7
+ const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8
  let sparks=0,heading=1
- const [glow,warm,deep]=toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -184,6 +184,10 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(forge&&setup.finale&&turn>=gates.length-5){
+    sparks++
+    setup.lose(turn===gates.length-1?'bell':'grow')
+   }
    if(toys&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose(turn===gates.length-1?'bell':'gem')
@@ -259,7 +263,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -285,7 +289,43 @@ function portal(main    ,gates             ,setup            ,finish         ){
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(toys&&painter){
+  if(forge&&painter){
+   const open=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.91):0
+   const fed=setup.finale?Math.max(0,sparks-(s.phase==='hit'&&s.right?1-portalEase(age/.42):0)):0
+   c.save();c.translate(L,T);painter.back(c,FW,FH,8,0,Math.sin(s.t*.42)*72,.35)
+   c.fillStyle='rgba(26,12,51,'+(.61-.31*open)+')';c.fillRect(0,0,FW,FH);c.restore()
+   // Water from the front, oil from the far side. The wall parts
+   // during the last five answers so both streams are visible.
+   const fire=W/2,foot=portalEye+116,rift=38+fed*23+open*102
+   const size=(92+fed*36+open*185)*(1+.044*Math.sin(s.t*14))
+   c.save();c.translate(fire,foot)
+   const glow=c.createRadialGradient(0,-90,1,0,-90,size*1.6)
+   glow.addColorStop(0,'#fff3ad');glow.addColorStop(.28,'#ff7917c0');glow.addColorStop(1,'#d4250700')
+   c.fillStyle=glow;c.fillRect(-size*1.6,-90-size*1.6,size*3.2,size*3.2)
+   painter.prop(c,'art:campfire',size,size,s.t);c.restore()
+   for(const side of [-1,1]){
+    for(let j=0;j<5;j++){
+     const width=153+(j%2)*40,x=fire+side*(rift+width/2+4)
+     c.save();c.translate(x,foot+89-j*72)
+     c.globalAlpha=(1-open*.65)*.8
+     painter.prop(c,'brick',width,82,s.t);c.restore()
+    }
+    const x=fire+side*(rift+65),y=foot-161
+    c.save();c.translate(x,y);c.rotate(side*-.69+.06*Math.sin(s.t*5))
+    painter.prop(c,side<0?'water':'oil',125,139,s.t);c.restore()
+    for(let j=0;j<8;j++){
+     const f=(j*.125+s.t*1.45)%1
+     c.save();c.translate(x-side*(48+(rift+5)*f),y-55+f*f*178)
+     c.globalAlpha=1-f*.63
+     if(side>0)c.filter='hue-rotate(195deg) saturate(165%)'
+     painter.prop(c,'droplet',19,23,s.t);c.restore()
+    }
+   }
+   if(open){
+    c.save();c.translate(fire+170*open,foot+84)
+    painter.prop(c,'dove',142*open,128*open,s.t);c.restore()
+   }
+  }else if(toys&&painter){
    const open=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.79):0
    // One playroom, two speeds. Coins run out on the red side.
    // On the blue side the presents from the last five words stay.
@@ -577,7 +617,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||toys||forge||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -651,6 +691,16 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  if(forge&&painter){
+   c.save();c.translate(hx,hy+52+bob);c.rotate(.1*s.lean)
+   painter.prop(c,'art:grate',169,65,s.t)
+   c.globalCompositeOperation='lighter'
+   for(let i=-2;i<=2;i++){
+    c.save();c.translate(i*25,65+Math.sin(i+s.t*11)*20)
+    painter.prop(c,'fire',45,69,s.t);c.restore()
+   }
+   c.restore()
+  }
   if(toys&&painter){
    c.save();c.translate(hx,hy+98+bob)
    c.rotate(s.lean*.14+.02*Math.sin(s.travel*3))
@@ -4543,7 +4593,14 @@ function platform(course         ,seed       ,send                              
    }
   }
   {
-   for(const p of items[s.room])if(p.art==='burner'&&heat(p.x)>3.15&&near(p.x,p.y,.7)){s.clean=1.5;if(contact('¡Calor!','¡Calor!/'+p.x)){s.wind=.52;s.v=6.8;s.ground=false;flash('¡Calor!')}if(s.done)return}
+   for(const p of items[s.room])if(p.art==='burner'&&heat(p.x)>3.15&&near(p.x,p.y,.7)){s.clean=1.5
+    // The grate is a spring, including while a word is being spoken.
+    // Preserve the old arc for the crossing, without charging a heart.
+    if(s.paired||contact('¡Calor!','¡Calor!/'+p.x)){
+     s.wind=.52;s.v=6.8;s.ground=false
+     if(s.paired)send('jump');else flash('¡Calor!')
+    }
+    if(s.done)return}
    if(op==='bump'&&s.v>0&&s.y>y+.68&&s.y<y+1.7){
     if(task()[3].some(([u,h,k,o])=>o==='falseBlock'&&Math.abs(s.x-u)<.84)){miss(false,'',false,true);return}
     if(Math.abs(s.x-x)<.9){s.v=12;s.jumps=1;coin(3);earn();return}
@@ -4604,7 +4661,7 @@ function platform(course         ,seed       ,send                              
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.twins&&s.paired&&!s.n&&(op==='take'||op==='swap'||op==='serve')
+  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -5178,7 +5235,19 @@ function sideView(c                         ,g                            ,W    
    box(x+4.7*size,Y(14),size*.74,size*14,'#422632');
    box(x+4.83*size,Y(14),size*.16,size*14,'#c0774a');
   }
-  still=false;
+  still=false
+  if(painted&&painter){
+   dimRoom('ice',s.room===3,'#224c90',.46)
+   // Warm air leaking through the masonry. The oil can is first
+   // glimpsed through gaps in the pipework.
+   for(let x=10;x<a.width;x+=25){
+    if(X(x)<-size*2||X(x)>W+size*2)continue
+    c.save();c.translate(X(x),Y(0))
+    c.globalAlpha=.82
+    painter.prop(c,x===10&&s.room===0?'cast:interprete':s.room===3?'ice':x%2?'oil':'torch',size*1.6,size*(x===10?2.5:1.6),t)
+    c.restore()
+   }
+  }
   if(s.room===2){
    box(X(14),Y(.1),size*16,.6*size,shade);
    for(let i=0;i<16;i++)oval(X(14+(i+t*4)%16),Y(-.17),size*.23,size*.23,cream);
@@ -5479,8 +5548,25 @@ function sideView(c                         ,g                            ,W    
   }
   if(p.art==='burner'){
    const heat=g.heat(p.x);paint(p.x,p.y,'vent');
-   if(heat>2.2)oval(X(p.x),Y(p.y),size,.2*size,heat<3.15?yellow:clay);
-   if(heat>3.15)paint(p.x,p.y,'fire',1.8);
+   if(s.paired&&s.forge&&painted&&painter){
+    const x=X(p.x),y=Y(p.y),rise=Math.min(1,Math.max(0,heat-2.09))
+    if(rise>0){
+     const glow=c.createRadialGradient(x,y,0,x,y,size*1.8)
+     glow.addColorStop(0,'#ffb120');glow.addColorStop(1,'#fa802600')
+     c.save();c.globalCompositeOperation='lighter';c.globalAlpha=rise
+     c.fillStyle=glow;c.fillRect(x-size*2,y-size*2,4*size,3*size)
+     for(let j=0;j<5;j++){
+      const lift=((t*.9+j*.4)%1)
+      c.save();c.translate(x+Math.sin(j*2.4+t)*size*.66,y-size*rise*lift*2.3)
+      c.globalAlpha=rise*(1-lift)
+      painter.prop(c,'fire',size*.42,size*.62,t);c.restore()
+     }
+     c.restore()
+    }
+   }else{
+    if(heat>2.2)oval(X(p.x),Y(p.y),size,.2*size,heat<3.15?yellow:clay);
+    if(heat>3.15)paint(p.x,p.y,'fire',1.8)
+   }
    continue
   }
   if(s.forge&&s.room===2&&!s.jam&&p.art==='shard'){paint(p.x,p.y,'lock');continue}
@@ -17557,9 +17643,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const seedRun=()=>light&&s.forge&&!s.n&&!extra
  const hanging=()=>light&&s.twins&&!s.n&&!extra
  const candle=()=>light&&s.dust&&s.n===0&&!extra
  const runway=()=>light&&s.court&&s.n===0&&!extra
@@ -17966,6 +18053,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // (milk smashing the boxes, for instance) needs no second command.
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
+   if(seedRun()&&!s.phase){now.es='';now.press=['right']}
    if(hanging()){
     const close=move==='serve'&&Math.abs(s.x-game.goal()[0])<7
     now.press=close&&!s.y?['up']:[s.x>game.goal()[0]?'left':'right']
@@ -18072,6 +18160,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    const width=Math.min(w*.414,190)
    c.fillStyle='#fff6d9';c.beginPath();c.roundRect(x-width/2,y-21,width,42,12);c.fill()
    c.strokeStyle='#cf923c';c.lineWidth=3;c.stroke()
+   if(returning.option.day){
+    c.fillStyle='#a63733';c.beginPath();c.roundRect(x-width/2+2,y-21,width-4,11,6);c.fill()
+   }
    returning.option.paint(c,x,y,width-14)
   }else returning.option.paint(c,x,y,size)
   c.restore()
@@ -18120,7 +18211,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -18129,7 +18220,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    let held=down||!!swipes.size
    if(dock&&held&&extra&&'renderStage' in extra&&!b.tunnel&&!b.y&&(b.z<=90||b.z>=117.1&&b.z<126||b.z>=151)&&b.cool<=0)extra.down()
    let move=thumb!==-1?(!manual||b.tunnel||s.well?lane:laneAxis(lane,b.x,b.vx)):target===null?axis:clamp((target-s.x)*3-s.vx*.07,-1,1);
-   if(!move&&(runway()||candle()&&!s.phase))move=1
+   if(!move&&(runway()||(candle()||seedRun())&&!s.phase))move=1
    // Roll to the edge, then carry the jump to the frame. A player
    // who wants to go back can still steer with either thumb.
    if(hanging()&&!move){
