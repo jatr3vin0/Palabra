@@ -9,7 +9,7 @@ type Act={kind:'iris',t:number,shot:HTMLCanvasElement|null,x:number,y:number,cha
  {kind:'glide',t:number,time:number,from:number[],to:number[],s:any}
 const irisClose=.42,irisOpen=.5,irisPause=.12
 const irisEase=(n:number)=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*x)}
-export function director(canvas:HTMLCanvasElement,view:()=>{w:number,h:number},say:(es:string,done:()=>void)=>void,sfx:(name:string)=>void){
+export function director(canvas:HTMLCanvasElement,view:()=>{w:number,h:number},say:(es:string,done:()=>void)=>void,sfx:(name:string)=>void,/** the page itself writes the sentence, as a strip of pictures */strip=false){
  let act:Act|null=null
  const spot=()=>{const {w}=view(),k=w/canvas.width;return {x:heroSpot.x*k,y:heroSpot.y*k,k:heroSpot.k*k}}
  const inside=(p:{x:number,y:number,k:number})=>{const {w,h}=view();return {x:Math.min(w*.9,Math.max(w*.1,p.x)),y:Math.min(h*.85,Math.max(h*.2,p.y-50*p.k))}}
@@ -25,7 +25,7 @@ export function director(canvas:HTMLCanvasElement,view:()=>{w:number,h:number},s
  }
  /** Chapter cards leave when the sentence has been heard; a tap skips the rest. */
  function tap(){if(act?.kind==='iris'&&act.chapter&&act.t>irisClose+.55&&!act.opened)act.heard=true}
- function stay(a:Act){return a.kind==='iris'&&!!a.chapter&&!a.opened&&a.t>=irisClose+irisPause&&(!a.heard||a.t<irisClose+1.5)&&a.t<irisClose+9}
+ function stay(a:Act){return a.kind==='iris'&&!!a.chapter&&!a.opened&&a.t>=irisClose+irisPause&&(!a.heard||a.t<irisClose+(strip?2.8:1.5))&&a.t<irisClose+9}
  function step(dt:number){
   if(!act)return false
   if(act.kind==='glide'){act.t+=dt;if(act.t>=act.time)act=null;return true}
@@ -70,22 +70,23 @@ export function director(canvas:HTMLCanvasElement,view:()=>{w:number,h:number},s
   return parts[parts.length-1]
  }
  function card(c:CanvasRenderingContext2D,ch:Chapter,t:number,w:number,h:number){
-  const wide=w>h,glow=ch.good?'#ffd25a':'#35e8ff',cy=h*(wide?.325:.4),n=ch.art.length,size=Math.min(wide?h*.32:w*.21,w/(n+.8)*.8)
+  const wide=w>h,glow=ch.good?'#ffd25a':'#35e8ff',cy=h*(wide?.325:.4),n=strip&&ch.art.length<2?0:ch.art.length,size=Math.min(wide?h*.32:w*.21,w/(n+.8)*.8)
   c.save();c.globalAlpha=irisEase(t/.25)
   const bg=c.createRadialGradient(w/2,cy,10,w/2,cy,Math.max(w,h)*.75);bg.addColorStop(0,ch.good?'#5a3a12':'#1c3f8f');bg.addColorStop(.6,'#0d1450');bg.addColorStop(1,'#050820');c.fillStyle=bg;c.fillRect(0,0,w,h)
   c.save();c.translate(w/2,cy);c.rotate(t*.12);c.fillStyle=glow;c.globalAlpha*=.1;for(let i=0;i<14;i++){c.rotate(6.283/14);c.beginPath();c.moveTo(0,0);c.lineTo(-w*.09,-Math.max(w,h));c.lineTo(w*.09,-Math.max(w,h));c.fill()}c.restore()
   c.textAlign='center';c.textBaseline='middle'
-  for(const [i,art] of ch.art.entries()){
+  for(const [i,art] of ch.art.slice(0,n).entries()){
    const k=Math.min(1,Math.max(0,(t-.12-i*.2)/.3)),pop=k<=0?0:1+Math.sin(k*Math.PI)*.35*(1-k)-Math.pow(1-k,3),x=w/2+(i-(n-1)/2)*size*1.32
    if(pop<=0)continue
    c.save();c.translate(x,cy+Math.sin(t*2.6+i)*4);c.scale(pop,pop);c.fillStyle='#ffffff18';c.strokeStyle=glow;c.lineWidth=3;c.shadowColor=glow;c.shadowBlur=22;c.beginPath();c.roundRect(-size*.6,-size*.6,size*1.2,size*1.2,size*.3);c.fill();c.stroke();c.shadowBlur=0
    c.fillStyle='#ffffff';c.font=size*.74+'px "Apple Color Emoji","Noto Color Emoji",system-ui';c.fillText(art,0,size*.04);c.restore()
   }
+  if(strip){c.restore();return}
   const font=Math.min(wide?h*.085:w*.068,34),rows:string[]=[''];c.font='900 '+font+'px system-ui'
   for(const word of spokenPart(ch.es,t).split(' ')){const row=rows.length-1;if(c.measureText(rows[row]+word).width>w*.86)rows.push(word+' ');else rows[row]+=word+' '}
   c.lineWidth=7;c.lineJoin='round';c.strokeStyle='#050820'
   for(const [i,row] of rows.entries()){const y=cy+size*.6+font*(wide?1.1:1.5)+i*font*1.25;c.strokeText(row.trim(),w/2,y);c.fillStyle='#ffffff';c.fillText(row.trim(),w/2,y)}
   c.restore()
  }
- return {iris,glide,tap,step,draw,busy:()=>!!act,act:()=>act&&{kind:act.kind,t:act.t,card:act.kind==='iris'&&!!act.chapter,opened:act.kind==='iris'&&act.opened},reset(){act=null}}
+ return {iris,glide,tap,step,draw,busy:()=>!!act,act:()=>act&&{kind:act.kind,t:act.t,card:act.kind==='iris'&&!!act.chapter,es:act.kind==='iris'&&!act.opened&&act.t>irisClose&&act.chapter?act.chapter.es:'',art:act.kind==='iris'&&act.chapter?act.chapter.art.length:0,opened:act.kind==='iris'&&act.opened},reset(){act=null}}
 }
