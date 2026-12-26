@@ -18,8 +18,8 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
-   learn=(gate.fresh?1.3:.14)+(setup.intro&&!turn?3.4:0)
-   flight=setup.finale?Math.max(1.65,2.15-turn*.03):gate.fresh?2.3:2.05
+   learn=(gate.fresh?1.3:.08)+(setup.intro&&!turn?3.4:0)
+   flight=setup.finale?Math.max(1.46,1.76-turn*.025):gate.fresh?1.96:1.62
    return
   }
   learn=(gate.fresh?2.1:.3)+(setup.intro&&!turn?3.4:0);flight=Math.max(turn?2.6:3.6,(gate.fresh?turn?4.1:5.2:turn?3.4:4.5)-(setup.streak+chain)*.2)}
@@ -87,15 +87,15 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   else if(s.phase==='fly'){
    const wait=!s.touched&&s.f/flight>=.2
    if(wait){s.waited+=dt;if(s.waited>3.6){s.waited=0;call()}}
-   else if(s.f<flight-(setup.swift?.04:.85)||s.t>=spokenAt+.81)s.f+=dt
+   else if(s.f<flight-(setup.swift?.06:.85)||s.t>=spokenAt+.81)s.f+=dt
    s.speed=wait?.5:1+portalEase((s.f/flight-.6)/.4)*1.1
    for(const o of orbs)if(!o.got&&!o.missed&&s.f>=o.p*flight){if(Math.abs(s.x-o.lane)<.55){o.got=true;main.coins++;setup.sfx('tick')}else o.missed=true}
    if(s.f>=flight)land()
   }else if(s.phase==='hit'){
    if(!s.right&&age>=.3&&age-dt<.3)call()
    if(age>.35)s.speed+=((s.right?1.8:1)-s.speed)*Math.min(1,dt*3)
-   if(turn+1<gates.length&&!s.last){if(age>=(s.right?setup.swift?.55:.95:2.3))onward()}
-   else if(age>=(s.right?setup.swift?.78:1.75:2.6))go('exit')
+   if(turn+1<gates.length&&!s.last){if(age>=(s.right?setup.swift?.435:.95:2.3))onward()}
+   else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
    if(age>=.5){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
