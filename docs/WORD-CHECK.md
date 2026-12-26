@@ -1,79 +1,675 @@
 # Palabra word review
 
-**5,000 of 5,000 checked** · 3,941 pictures · 1,059 text-only cards · 2,869 available examples, including 304 pending corrections.
+**5,000 words checked** · [50 most serious findings in pictures](words/worst.jpg) · [All findings and fixes](WORD-CHECK.csv)
 
-[All findings and fixes](WORD-CHECK.csv) · 785 faults on 763 cards. Each confusing pair counts once.
+Most pictures are bright, consistent and easy to recognize on a phone. The bolillo, ajolote and skateboard were clear at a glance. The biggest problems are small details that change the answer. A child who counts the eggs gets eight for a dozen. The arrow for cría points to the mother cat. Correct those details first. Most fixes can use the art you already have.
 
-| 1 · False | 2 · Confusing | 3 · Art |
-|---:|---:|---:|
-| 91 | 690 | 4 |
+I checked **3,941 pictured cards**, **1,059 text-only cards** and **2,869 examples**. I used all 304 pending corrections in place of the old sentences. I checked the first 1,000 words twice.
 
+| Kind | 1 · Teaches something false | 2 · Confusing | 3 · Appearance | Total |
+|---|---:|---:|---:|---:|
+| Word or meaning | 21 | 54 | 0 | 75 |
+| Sentence | 30 | 115 | 0 | 145 |
+| Picture | 16 | 54 | 0 | 70 |
+| Look-alike | 0 | 72 | 0 | 72 |
+| Artwork | 0 | 0 | 4 | 4 |
+| **Total** | **67** | **295** | **4** | **366** |
 
-Word or meaning 66 · Sentence 154 · Picture 74 · Look-alike 491 · Artwork 0
+The CSV lists 353 primary cards. Each look-alike row names the other word and counts the pair once. A card may have separate findings for different problems.
 
-## Highest priority
+## 50 worst first
 
-| Position | Word | Level | Problem | Fix |
-|---:|---|---:|---|---|
-| 73 | corazón | 1 | “I know it in my heart” loses “está” and changes what is known. | Sé que está en mi corazón. / I know it’s in my heart. |
-| 171 | la fuente | 1 | A stone fountain with a jet is labeled “the spring.” | Use “the fountain” and combine this sense with fuente. Keep natural spring for manantial (#3950). |
-| 196 | apunta | 1 | The boy points with his finger. “Aim!” and “Aim at the star” teach a different action. | Keep the art and use “Point!” and “Point at the star.” |
-| 317 | nariz | 1 | “Long nose” teaches long for grande. | She has a big nose. |
-| 391 | caliente | 1 | “Too hot” adds excess to muy caliente. | The water was very hot yesterday. |
-| 418 | bajo | 1 | The arrow marks a short man. “Low, under” and the cat under a chair teach another sense. | Use “short in height” and “Mi hermano es bajo. / My brother is short.” |
-| 454 | comprar | 1 | “Did you decide to buy” leaves the purchase open. Compraste says it happened. | Which shoes did you end up buying? |
-| 456 | sala | 1 | “Classroom” conflicts with the living room and sofa. | Some kids came into the living room. |
-| 500 | reina | 1 | Meeting the queen adds an introduction that haber visto does not imply. | I remember seeing the queen. |
-| 526 | vecino | 1 | Ser amigo means being a friend. Being friendly is different. | Sé amable con tus vecinos. / Be friendly to your neighbors. |
-| 598 | sentar | 1 | The girl seats herself. Sentar alone normally means seating someone else. | Teach sentarse, “to sit down.” |
-| 615 | ayer | 1 | “Too hot” adds excess to muy caliente. | The water was very hot yesterday. |
-| 678 | cuerno | 1 | The arrow lands on the bull’s hair between the horns. | Move the arrowhead onto one horn and fade the forehead. |
-| 817 | ser | 1 | “Permanent” gives a false rule. Age and occupations can change, and location can persist. | Use “to be (identity or trait)” and introduce examples. |
-| 851 | casi | 1 | The arrow hits the bullseye. That shows success instead of almost getting there. | Move the arrowhead just short of the target and leave a visible gap. |
-| 881 | título | 1 | The diploma teaches a degree while the example asks for a book title. | Use libro with an arrow to the title line on the cover. |
-| 969 | llamado | 1 | A ringing phone suggests llamada. The example uses llamado to introduce a name. | Reuse nombre with a readable Juan badge. |
-| 1030 | entrada | 1 | “Enseñé mi entrada a la puerta” directs the ticket at the door. The picture shows the entrance itself. | Aquí está la entrada. / Here’s the entrance. |
-| 1059 | tío | 1 | The two men are linked above the child as parents. The chart gives the uncle no separate branch. | Use text until the chart shows a parent and the parent’s brother as siblings. |
-| 1078 | tratar | 1 | Siguiera tratando means keep trying. “Try harder” changes the instruction. | She told him to keep trying. |
-| 1198 | ciento | 1 | The grid has eight rows of ten under the number 100. That makes 80. | Add two rows of ten and move 100 clear of the grid. |
-| 1245 | estudio | 1 | Estudio means “I study” here. The gloss gives only nouns. | El estudio tiene una ventana. / The studio has a window. |
-| 1316 | ilegal | 1 | Parar means stop here. The English says park. | Es ilegal estacionar el carro ahí. / It’s illegal to park the car there. |
-| 1353 | equivocar | 1 | For making a mistake yourself the form needs se. | Use equivocarse. / To make a mistake. |
-| 1382 | celular | 1 | Deje without the accent is the wrong form for “I left.” | Dejé mi celular en casa. / I left my cell phone at home. |
-| 1401 | insistir | 1 | Insistir takes en before the clause. | Ella insistió en que yo fuera. / She insisted that I go. |
-| 1416 | tráfico | 1 | Traffic rules and traffic signs are different. | You must obey traffic signs. |
-| 1440 | costa | 1 | The arrow ends offshore in the blue water. | Shorten it to land on the coastline. |
-| 1475 | virus | 1 | Only the plural “viruses” is offered for un virus. | Give “virus” first and “viruses” for los virus. |
-| 1535 | fortuna | 1 | “Those who look for it” replaces los valientes. | Fortune favors the brave. |
-| 1645 | salón | 1 | The example teaches classroom, missing from the gloss. The empty hall has no desks. | Use “classroom” and the art from clase with the focus on the room. |
-| 1680 | actividad | 1 | “More room” changes tiempo to space. | We have more time for activities. |
-| 1702 | poesía | 1 | “She isn’t much of a poet” judges ability. The Spanish only says poetry isn’t her thing. | Poetry isn’t her thing. |
-| 1789 | pasta | 1 | Spaghetti and toothpaste are different senses of pasta. | Me gusta la pasta con tomate. / I like pasta with tomato sauce. |
-| 1817 | trampa | 1 | Bear traps became steel traps in English. | Use “El ratón vio la trampa. / The mouse saw the trap.” |
-| 1859 | respirar | 1 | Breath is a noun. The verb needs an e. | I can’t breathe through my nose. |
-| 1890 | educar | 1 | “To education” is ungrammatical. | Use “to educate.” |
-| 1904 | rabia | 1 | A furious face is paired with the disease rabies. | Use “rage, anger” for this picture. |
-| 1919 | manga | 1 | Izquierda is translated as right. | Súbete la manga izquierda. / Roll up your left sleeve. |
-| 1944 | entrenar | 1 | A racehorse became a horse being prepared for one race. | I’m training a racehorse. |
-| 1954 | crema | 1 | The finger scooping skin cream conflicts with cream for coffee. | Me pongo crema en las manos. / I put cream on my hands. |
-| 2005 | propuesta | 1 | Estoy is present. “Agreed” is past. | I agree with the proposal. |
-| 2048 | atmósfera | 1 | The arrow marks Africa instead of the air around Earth. The example uses the mood of a hotel. | Point to the blue rim and use “La atmósfera rodea la Tierra. / The atmosphere surrounds Earth.” |
-| 2080 | docena | 1 | The carton has eight eggs next to 12. | Duplicate four eggs and arrange twelve in two rows of six. |
-| 2114 | reemplazar | 1 | Piano became keyboard in English. | I need to replace my piano with a new one. |
-| 2206 | plaga | 1 | The Spanish says origin. The translation says carry. The drawing shows crop pests. | Una plaga dañó el maíz. / Pests damaged the corn. |
-| 2313 | cáncer | 1 | Debe saber is present. “Must have known” changes time and “a cancer” is awkward here. | El médico estudia el cáncer. / The doctor studies cancer. |
-| 2329 | regla | 1 | The ruler is paired only with “rule” and an example about rules. | Teach “ruler” with “Trae tu regla. / Bring your ruler.” |
-| 2410 | mercurio | 1 | The image shows liquid mercury. The example teaches the planet Mercury. | El mercurio es un metal. / Mercury is a metal. |
-| 2450 | triángulo | 1 | The pine has curved edges and no three straight sides. | Enlarge the blue triangle beside the fish in aprende (#744). Use it alone. |
+The ranking favors wrong quantities, reversed actions and labels that teach a different word. The sheet shows the same 50 in the same order. A correct drawing can appear here when the label or sentence is the problem.
+
+| Rank | Position | Word | Blind guess | Problem | Fix |
+|---:|---:|---|---|---|---|
+| 1 | 2080 | docena | 12 | The carton has eight eggs next to 12. | Duplicate four eggs and arrange twelve in two rows of six. |
+| 2 | 1198 | ciento | 100 | The grid under 100 has only eight rows of ten dots. That makes 80. | Add two rows of ten and move 100 clear of the grid. |
+| 3 | 3419 | restar | subtract | The picture shows six apples with one being picked up. The equation says 5 − 2. | Keep five apples in total and show two of them moving away together. |
+| 4 | 3409 | retroceder | park | The headlights face the direction of the arrow. The car is moving forward out of the garage. | Reverse the arrow so the car backs into the garage. |
+| 5 | 3058 | cría | mother | The arrow points to the adult cat while cría names the young. | Move the tip onto one of the kittens. |
+| 6 | 3395 | infarto | heartbreak | A crying child and a broken heart teach emotional heartbreak for a heart attack. | Remove the broken heart and reuse the adult from panza clutching his chest in pain. |
+| 7 | 851 | casi | target | The arrow hits the bullseye. That shows success instead of almost getting there. | Move the arrowhead just short of the target and leave a visible gap. |
+| 8 | 2450 | triángulo | pine | The pine has curved edges and no three straight sides. | Enlarge the blue triangle beside the fish in aprende (#744). Use it alone. |
+| 9 | 2048 | atmósfera | Africa | The arrow marks Africa instead of the air around Earth. The example uses the mood of a hotel. | Point to the blue rim and use “La atmósfera rodea la Tierra. / The atmosphere surrounds Earth.” |
+| 10 | 4829 | dado | die | Two visible faces of a standard die both show five dots. | Remove the center dot from the top to leave four. Keep five and three on the sides. |
+| 11 | 4996 | malabarista | juggle | The juggler has seven balls. The example specifies five. | El malabarista lanza siete pelotas. / The juggler tosses seven balls. |
+| 12 | 3966 | sílaba | syllable | Mariposa has four syllables. The train puts PO and SA together on the third car. | Use four equal cars labeled MA, RI, PO and SA. |
+| 13 | 3991 | cuchilla | razor | The arrow points to the dark handle of a razor. The blade is silver. | Move the arrowhead onto the long silver edge. |
+| 14 | 4034 | trompa | tusk | The arrow points to the tusk below the trunk. | Move it to the raised tip of the trunk. Translate the example as “The elephant has a long trunk.” |
+| 15 | 678 | cuerno | bull head | The arrow lands on the bull’s hair between the horns. | Move the arrowhead onto one horn and fade the forehead. |
+| 16 | 1440 | costa | sea | The arrow ends offshore in the blue water. | Shorten it to land on the coastline. |
+| 17 | 3331 | ligamento | joint | The arrow marks a pad between bones. A ligament should connect one bone to another. | Add a narrow band connecting the two bones along the side of this joint and point to that band. |
+| 18 | 1904 | rabia | angry | A furious face is paired with the disease rabies. | Use “rage, anger” for this picture. |
+| 19 | 418 | bajo | short | The arrow marks a short man. “Low, under” and the cat under a chair teach another sense. | Use “short in height” and “Mi hermano es bajo. / My brother is short.” |
+| 20 | 171 | la fuente | fountain | A stone fountain with a jet is labeled “the spring.” | Use “the fountain” and combine this sense with fuente. Keep natural spring for manantial (#3950). |
+| 21 | 2329 | regla | ruler | The ruler is paired only with “rule” and an example about rules. | Teach “ruler” with “Trae tu regla. / Bring your ruler.” |
+| 22 | 4465 | salvavidas | life ring | The picture shows a life ring. The label gives a life jacket or lifeguard. The example uses lifeboats. | Teach “life ring” and use Me lanzaron un salvavidas. / They threw me a life ring. |
+| 23 | 4398 | atajar | save | The short label says “to take a shortcut.” The goalkeeper is saving a shot. | Use “to save a shot” here. |
+| 24 | 2065 | reproducir | play | The short label “to reproduce” is paired with a media play button. | Put “to play (media)” first. |
+| 25 | 3568 | tumbar | demolish | The wrecking ball demonstrates tumbar, “to knock down.” “To lie down” requires tumbarse. | Keep the picture and use “to knock down.” |
+| 26 | 1919 | manga | sleeve | Izquierda is translated as right. | Súbete la manga izquierda. / Roll up your left sleeve. |
+| 27 | 3718 | tornillo | screw | Derecha and “left” give opposite instructions. | Para aflojar un tornillo común, gíralo a la izquierda. / To loosen a standard screw, turn it to the left. |
+| 28 | 3508 | pescar | fish | Abuelo is translated as uncle. | My grandfather loves fishing. |
+| 29 | 4339 | capucha | hood | “Open the hood” suggests a car. Quítate tells the child to take off the hood shown. | Take your hood off. |
+| 30 | 456 | sala | living room | “Classroom” conflicts with the living room and sofa. | Some kids came into the living room. |
+| 31 | 1890 | educar | study | “To education” is ungrammatical. | Use “to educate.” |
+| 32 | 1645 | salón | hall | The example teaches classroom, missing from the gloss. The empty hall has no desks. | Use “classroom” and the art from clase with the focus on the room. |
+| 33 | 3516 | castaño | chestnut | The nut is a castaña. Castaño names the tree or the color. | Keep this image for castaña (#4264). Use the brown swatch from pardo to teach the color castaño. |
+| 34 | 3510 | lácteo | dairy | “Milk” alone teaches leche. The picture and example cover dairy products. | Use “dairy” for lácteo. |
+| 35 | 3172 | asar | roast | Carne asada in Mexico means grilled meat. A pot roast uses a different method. | Voy a asar el pollo. / I’m going to roast the chicken. |
+| 36 | 3668 | manteca | grease | The example translates manteca as butter. The card teaches lard in Mexican Spanish. | La masa lleva manteca. / The dough contains lard. |
+| 37 | 4263 | reciclar | recycle | Solía reciclar means used to recycle. English changes tense and changes the action to using recycled paper. | This store used to recycle paper. |
+| 38 | 4464 | paracaídas | parachute | A single parachute has only the plural English label. | Use “parachute” for el paracaídas. |
+| 39 | 3639 | pólvora | gunpowder | Bare “powder” suggests any powder. The fuse and barrel show gunpowder. | Use “gunpowder.” |
+| 40 | 2566 | lana | yarn | Traje becomes a dress in English. | How much does it cost to clean a wool suit? |
+| 41 | 2114 | reemplazar | replace | Piano became keyboard in English. | I need to replace my piano with a new one. |
+| 42 | 2781 | disfrazar | dress up | De hombre becomes “as him,” implying a specific person. | She disguised herself as a man. |
+| 43 | 3178 | preocuparse | anxious | “Worried” is an adjective. The verb means “to worry.” | Use “to worry.” |
+| 44 | 1353 | equivocar | lost glove | “To make a mistake” calls for equivocarse. The card leaves off se. | Use equivocarse. / To make a mistake. |
+| 45 | 2561 | enamorar | love | “To fall in love” requires the reflexive form used in the example. | Teach enamorarse. Use Me enamoré de ti. / I fell in love with you. |
+| 46 | 1859 | respirar | breathe | The English says “I can’t breath.” The verb needs the final e in breathe. | I can’t breathe through my nose. |
+| 47 | 196 | apunta | point | The boy points at a star. “Aim!” and “Aim at the star” cue a different action. | Keep the art and use “Point!” and “Point at the star.” |
+| 48 | 1475 | virus | germs | The only English label is plural “viruses.” The example uses un virus. | Give “virus” first and “viruses” for los virus. |
+| 49 | 1382 | celular | phone | “Yo deje” needs a written accent on dejé to mean “I left.” | Dejé mi celular en casa. / I left my cell phone at home. |
+| 50 | 1817 | trampa | trap | Bear traps became steel traps in English. | Use “El ratón vio la trampa. / The mouse saw the trap.” |
 
 ## How I checked
 
-I used the game’s ALL_WORDS order at `802e6f61`. It combines 183 duplicate entries, leaving 5,000. CSV IDs come from vocab5000. I used the final picture and English chosen by words.ts, including inherited pictures and curriculum overrides. I matched pending examples by Spanish spelling. A blank example or text-only card is outside the corresponding check.
+I used Palabra’s ALL_WORDS order at 802e6f61. The game combines 183 duplicate entries in the 5,183-row source. CSV IDs are the retained vocabulary IDs. I checked the final picture assignment, including inherited pictures, the short English shown in play and the full meaning when available. I matched pending sentences by Spanish spelling. A blank example means there was no sentence to assess.
 
-I saved guesses from numbered, shuffled sheets before matching them to the answers. These are my estimates of what a child might say. I compared small versions side by side and reopened suspected problems large. I reviewed positions 1–1,000 twice. Pairs flag possible confusion if offered together. The game may already separate some of them.
+I recorded an impression for each numbered picture in shuffled order before opening the answer key for that batch. The child column records my guesses. No children took part. I viewed the drawings together at phone size, then reopened possible faults large. I judged hard-to-draw words by how well the picture helps recall the meaning and whether it suggests a wrong word.
+
+I tested the listed look-alike pairs with the game’s clash function. The CSV includes only pairs it allows. Whether they appear together also depends on the lesson and game mode. This review does not simulate every combination in play.
+
+<details>
+<summary>580 look-alike pairs already separated by the game · excluded from fault counts</summary>
+
+Position and word · position and word
+
+2 izquierda · 2729 izquierdo<br>
+3 salta · 431 saltar<br>
+3 salta · 1882 salto<br>
+4 corre · 429 correr<br>
+5 toca · 1006 tocar<br>
+6 escucha · 575 escuchar<br>
+6 escucha · 1180 escuchó<br>
+7 mira · 574 mirar<br>
+17 campo · 1254 rural<br>
+24 colina · 1951 cerro<br>
+25 ciudad · 1094 urbano<br>
+34 el guardia · 1521 guarda<br>
+34 el guardia · 2277 guardián<br>
+37 sube · 560 subir<br>
+37 sube · 1571 subió<br>
+38 baja · 561 bajar<br>
+38 baja · 1179 bajó<br>
+49 bosque · 2064 forestal<br>
+68 abre · 358 abrir<br>
+68 abre · 1815 apertura<br>
+69 entra · 559 entrar<br>
+69 entra · 1301 entró<br>
+71 toma · 567 tomar<br>
+72 empuja · 2553 empujar<br>
+75 busca · 562 buscar<br>
+87 tienda · 1582 establecimiento<br>
+92 este · 1803 oriente<br>
+99 espera · 556 esperar<br>
+101 cruza · 1392 cruzar<br>
+101 cruza · 1959 atravesar<br>
+102 sigue · 791 seguir<br>
+103 rompe · 602 romper<br>
+104 atrapa · 1884 atrapar<br>
+122 morado · 942 púrpura<br>
+122 morado · 3479 morada<br>
+130 pisa · 2863 pisar<br>
+132 recoge · 1348 recoger<br>
+133 lleva · 565 llevar<br>
+136 rápido · 3196 rapidez<br>
+136 rápido · 3494 veloz<br>
+136 rápido · 4344 deprisa<br>
+147 disculpe · 1800 disculpa<br>
+161 vuela · 607 volar<br>
+162 suelta · 2072 soltar<br>
+163 une · 824 unir<br>
+171 la fuente · 929 fuente<br>
+176 el casco · 282 yelmo<br>
+181 correo · 3702 correspondencia<br>
+187 música · 1333 musical<br>
+190 creó · 1073 creación<br>
+190 creó · 4112 crear<br>
+193 camina · 430 caminar<br>
+194 jala · 4352 jalar<br>
+195 cava · 3704 cavar<br>
+196 apunta · 1586 apuntar<br>
+197 dispara · 1658 disparar<br>
+198 esquiva · 3802 esquivar<br>
+199 ven · 547 venir<br>
+201 premio · 2943 premiar<br>
+201 premio · 2958 recompensa<br>
+212 noche · 1550 nocturno<br>
+224 vio · 542 ver<br>
+229 bebé · 1749 nene<br>
+229 bebé · 2039 infante<br>
+238 ganar · 1183 ganó<br>
+261 hombre · 2544 varón<br>
+262 niño · 1663 infantil<br>
+269 comer · 513 come<br>
+270 beber · 589 bebe<br>
+271 dormir · 664 duermo<br>
+286 estudiante · 495 alumno<br>
+289 teléfono · 2600 telefónico<br>
+306 feliz · 648 contento<br>
+306 feliz · 2424 alegre<br>
+321 otra vez · 1029 repetir<br>
+333 hace frío · 338 frío<br>
+341 mojado · 2774 húmedo<br>
+348 me gusta · 803 gustar<br>
+348 me gusta · 1026 encantar<br>
+349 ora · 610 orar<br>
+349 ora · 1432 oró<br>
+350 cara · 1667 rostro<br>
+358 abrir · 1815 apertura<br>
+360 jugar · 515 jugamos<br>
+360 jugar · 2682 jugada<br>
+361 leer · 590 lee<br>
+361 leer · 1652 lector<br>
+366 ropa · 2761 prenda<br>
+383 profesor · 494 maestro<br>
+392 limpio · 3299 limpia<br>
+403 tomate · 1761 jitomate<br>
+419 largo · 1532 extenso<br>
+424 cansado · 3427 cansancio<br>
+428 escribir · 519 escribe<br>
+428 escribir · 2762 redactar<br>
+431 saltar · 1882 salto<br>
+432 cantar · 1877 canto<br>
+435 reír · 1636 risa<br>
+453 dice · 786 decir<br>
+454 comprar · 941 compro<br>
+454 comprar · 2972 comprador<br>
+480 mar · 2099 marítimo<br>
+497 médico · 1052 doctor<br>
+499 rey · 2763 soberano<br>
+507 lejos · 2530 lejano<br>
+512 obedece · 2499 obedecer<br>
+512 obedece · 3339 obediente<br>
+515 jugamos · 2682 jugada<br>
+519 escribe · 2762 redactar<br>
+526 vecino · 1100 habitante<br>
+528 trabajo · 555 trabajar<br>
+528 trabajo · 1578 labor<br>
+529 medicina · 1813 remedio<br>
+530 dolor · 839 me duele<br>
+544 hablar · 1565 habló<br>
+546 ir · 4596 va<br>
+548 dar · 4212 da<br>
+550 querer · 738 quieres<br>
+553 pensar · 1369 pensamiento<br>
+553 pensar · 1952 reflexión<br>
+555 trabajar · 1578 labor<br>
+557 llegar · 1564 llegó<br>
+557 llegar · 1649 llegada<br>
+558 salir · 1178 salió<br>
+559 entrar · 1301 entró<br>
+560 subir · 1571 subió<br>
+561 bajar · 1179 bajó<br>
+563 encontrar · 1374 hallar<br>
+569 vivir · 661 vive<br>
+569 vivir · 1995 residir<br>
+569 vivir · 2471 habitar<br>
+570 morir · 883 muerte<br>
+570 morir · 2540 fallecer<br>
+575 escuchar · 1180 escuchó<br>
+576 aprender · 744 aprende<br>
+576 aprender · 2198 aprendizaje<br>
+577 enseñar · 1796 enseñanza<br>
+578 preguntar · 759 pregunta<br>
+579 contestar · 976 responder<br>
+579 contestar · 1570 respondió<br>
+580 entender · 1313 comprender<br>
+586 joven · 1675 juventud<br>
+590 lee · 1652 lector<br>
+600 vender · 833 mercader<br>
+600 vender · 1056 vende<br>
+600 vender · 1155 venta<br>
+600 vender · 2773 comerciante<br>
+600 vender · 3153 mercante<br>
+601 pagar · 1662 paga<br>
+606 viajar · 1869 recorrer<br>
+608 pelear · 1434 peleó<br>
+608 pelear · 1595 pelea<br>
+609 descansar · 4129 reposar<br>
+610 orar · 1432 oró<br>
+617 después · 1435 luego<br>
+623 mucho · 1981 muchísimo<br>
+632 flaco · 633 delgado<br>
+638 rico · 1795 riqueza<br>
+641 valiente · 2088 coraje<br>
+641 valiente · 3253 atrevido<br>
+641 valiente · 4533 intrépido<br>
+644 mentira · 1838 mentir<br>
+644 mentira · 2888 mentiroso<br>
+646 hambre · 3728 hambriento<br>
+648 contento · 2424 alegre<br>
+649 tranquilo · 3052 sereno<br>
+649 tranquilo · 3653 la serenidad<br>
+649 tranquilo · 4098 el sosiego<br>
+659 señala · 1151 señalar<br>
+660 crece · 2673 crecer<br>
+661 vive · 1995 residir<br>
+661 vive · 2471 habitar<br>
+663 chico · 1690 muchacho<br>
+666 gente · 3238 el pueblo<br>
+667 escoge · 1204 elegir<br>
+667 escoge · 1696 escoger<br>
+667 escoge · 2483 optar<br>
+669 mío · 773 mi<br>
+679 cola · 1738 fila<br>
+682 granja · 2715 finca<br>
+711 vino · 2739 tinto<br>
+730 cuarto · 2674 habitación<br>
+744 aprende · 2198 aprendizaje<br>
+751 precio · 2591 importe<br>
+752 barato · 2619 barata<br>
+757 sano · 2693 saludable<br>
+763 amable · 3200 simpático<br>
+763 amable · 3465 amigable<br>
+771 allí · 856 ahí<br>
+771 allí · 968 allá<br>
+788 solo · 2841 solitario<br>
+788 solo · 4086 a solas<br>
+791 seguir · 853 continuar<br>
+803 gustar · 1026 encantar<br>
+806 diferente · 963 distinto<br>
+831 pasado · 3068 pasada<br>
+832 lado · 2565 lateral<br>
+833 mercader · 1056 vende<br>
+833 mercader · 1155 venta<br>
+833 mercader · 2773 comerciante<br>
+833 mercader · 3153 mercante<br>
+838 me despierto · 4552 despertarse<br>
+843 generoso · 4333 la generosidad<br>
+844 celoso · 3037 los celos<br>
+846 educación · 1890 educar<br>
+850 control · 1044 controlar<br>
+854 movimiento · 2128 moverse<br>
+854 movimiento · 4106 mover<br>
+855 cambio · 3856 cambiar<br>
+859 igual · 2236 idéntico<br>
+873 acabar · 4102 terminar<br>
+874 dirección · 2576 domicilio<br>
+879 vestir · 945 me visto<br>
+880 celebrar · 1303 celebró<br>
+883 muerte · 2540 fallecer<br>
+888 comenzar · 3447 empezar<br>
+890 compañero · 3620 acompañante<br>
+899 recordar · 3900 acordarse<br>
+925 duda · 1577 dudar<br>
+927 explicar · 1415 explicación<br>
+930 mostrar · 2507 demostrar<br>
+932 apoyo · 2515 soporte<br>
+932 apoyo · 2795 respaldo<br>
+932 apoyo · 2907 respaldar<br>
+932 apoyo · 3230 apoyar<br>
+934 jefe · 1704 patrón<br>
+936 consejo · 2722 aconsejar<br>
+937 suerte · 1535 fortuna<br>
+937 suerte · 3132 afortunado<br>
+941 compro · 2972 comprador<br>
+942 púrpura · 3479 morada<br>
+947 te duele · 1191 doler<br>
+950 humilde · 3235 la humildad<br>
+954 acercar · 3091 aproximar<br>
+969 llamado · 1010 llamada<br>
+976 responder · 1570 respondió<br>
+987 defensa · 1472 defensor<br>
+987 defensa · 3440 defender<br>
+991 líder · 1828 dirigente<br>
+991 líder · 1934 liderar<br>
+991 líder · 2590 gobernante<br>
+1001 oficina · 2513 despacho<br>
+1022 costar · 1055 costo<br>
+1023 aumentar · 1257 aumento<br>
+1024 respeto · 1120 respetar<br>
+1037 doble · 3662 duplicar<br>
+1038 visitar · 2060 visitante<br>
+1056 vende · 1155 venta<br>
+1056 vende · 2773 comerciante<br>
+1056 vende · 3153 mercante<br>
+1069 orgulloso · 1802 orgullo<br>
+1069 orgulloso · 2783 arrogante<br>
+1069 orgulloso · 4096 la soberbia<br>
+1072 transporte · 2143 transportar<br>
+1073 creación · 4112 crear<br>
+1084 silencio · 2977 silenciar<br>
+1084 silencio · 3221 silencioso<br>
+1116 oferta · 3550 rebaja<br>
+1116 oferta · 3765 rebajar<br>
+1117 tradicional · 1145 tradición<br>
+1124 conectar · 1363 conexión<br>
+1125 favorito · 4509 predilecto<br>
+1131 corriente · 2902 fluir<br>
+1143 lenguaje · 2672 idioma<br>
+1148 sufrir · 2610 padecer<br>
+1148 sufrir · 2708 sufrimiento<br>
+1150 robar · 1648 robo<br>
+1153 investigar · 2637 averiguar<br>
+1155 venta · 2773 comerciante<br>
+1155 venta · 3153 mercante<br>
+1166 raro · 2326 peculiar<br>
+1172 quitar · 1630 retirar<br>
+1192 reunir · 1779 juntar<br>
+1192 reunir · 2334 congregarse<br>
+1197 preocupar · 3178 preocuparse<br>
+1201 descubrir · 2804 descubrimiento<br>
+1204 elegir · 1696 escoger<br>
+1204 elegir · 2483 optar<br>
+1206 familiar · 2583 pariente<br>
+1218 lanzar · 1300 lanzó<br>
+1218 lanzar · 2084 arrojar<br>
+1221 disfrutar · 2449 gozar<br>
+1227 parar · 1751 paro<br>
+1238 salida · 1748 partida<br>
+1239 amplio · 2020 ancho<br>
+1249 enemigo · 4523 enemistad<br>
+1258 diseño · 1632 diseñar<br>
+1259 bello · 1679 precioso<br>
+1259 bello · 2007 hermoso<br>
+1260 enorme · 2473 inmenso<br>
+1273 inicio · 1377 comienzo<br>
+1274 extraño · 1804 desconocido<br>
+1299 volvió · 1574 volver<br>
+1299 volvió · 1627 regreso<br>
+1299 volvió · 2075 retorno<br>
+1299 volvió · 3444 regresar<br>
+1300 lanzó · 2084 arrojar<br>
+1314 villa · 1938 aldea<br>
+1314 villa · 2843 poblado<br>
+1315 exacto · 1976 preciso<br>
+1319 prestar · 2023 préstamo<br>
+1320 sentimiento · 1393 emoción<br>
+1327 archivo · 3600 archivar<br>
+1337 confianza · 1865 confiar<br>
+1338 florar · 2859 florecer<br>
+1342 agradecer · 2535 gratitud<br>
+1342 agradecer · 3415 agradecimiento<br>
+1345 conducir · 3373 conducción<br>
+1353 equivocar · 2175 equivocarse<br>
+1358 profundo · 2425 hondura<br>
+1359 discutir · 2666 debatir<br>
+1369 pensamiento · 1952 reflexión<br>
+1372 sostener · 2827 sujetar<br>
+1373 mirada · 2632 vistazo<br>
+1384 protesta · 2050 protestar<br>
+1390 gritar · 1569 gritó<br>
+1392 cruzar · 1959 atravesar<br>
+1403 diálogo · 3314 dialogar<br>
+1406 desastre · 2452 catástrofe<br>
+1410 columna · 1783 pilar<br>
+1412 extrañar · 4813 echar de menos<br>
+1416 tráfico · 2777 circulación<br>
+1434 peleó · 1595 pelea<br>
+1440 costa · 3074 costero<br>
+1442 ruta · 1989 recorrido<br>
+1442 ruta · 2741 itinerario<br>
+1442 ruta · 3296 trayecto<br>
+1453 inventar · 2241 invento<br>
+1457 minero · 2759 minería<br>
+1457 minero · 3036 mina<br>
+1472 defensor · 3440 defender<br>
+1489 kilo · 3097 kilogramo<br>
+1496 calcular · 1545 cálculo<br>
+1521 guarda · 2277 guardián<br>
+1525 inmigrante · 2374 emigrar<br>
+1525 inmigrante · 2538 emigrante<br>
+1535 fortuna · 3132 afortunado<br>
+1546 confesar · 2218 confesión<br>
+1549 arrestar · 1849 captura<br>
+1549 arrestar · 4218 apresar<br>
+1563 fiel · 2560 leal<br>
+1563 fiel · 2765 lealtad<br>
+1563 fiel · 3646 la fidelidad<br>
+1564 llegó · 1649 llegada<br>
+1566 cayó · 2337 caer<br>
+1566 cayó · 2356 caído<br>
+1574 volver · 1627 regreso<br>
+1574 volver · 2075 retorno<br>
+1574 volver · 3444 regresar<br>
+1589 amenaza · 1809 amenazar<br>
+1594 caber · 2954 encajar<br>
+1599 pista · 2996 rastro<br>
+1623 medir · 3261 medición<br>
+1627 regreso · 2075 retorno<br>
+1627 regreso · 3444 regresar<br>
+1631 platicar · 2779 conversar<br>
+1634 copia · 2457 copiar<br>
+1637 jurar · 3271 juramento<br>
+1643 felicidad · 1700 alegría<br>
+1643 felicidad · 4317 el júbilo<br>
+1659 maduro · 3135 madurez<br>
+1671 marido · 1776 esposo<br>
+1679 precioso · 2007 hermoso<br>
+1685 mezcla · 1958 mezclar<br>
+1694 divertido · 3626 divertirse<br>
+1696 escoger · 2483 optar<br>
+1700 alegría · 4317 el júbilo<br>
+1706 loco · 1741 locura<br>
+1708 clima · 2057 climático<br>
+1718 nave · 2628 espacial<br>
+1721 cariño · 2212 afecto<br>
+1721 cariño · 3734 caricia<br>
+1724 actualidad · 4121 noticia<br>
+1724 actualidad · 4527 noticiero<br>
+1729 boda · 3833 casamiento<br>
+1732 engañar · 2728 engaño<br>
+1743 vergüenza · 3411 avergonzar<br>
+1744 renta · 2155 rentar<br>
+1749 nene · 2039 infante<br>
+1759 explotar · 2738 estallar<br>
+1775 exceso · 2027 excesivo<br>
+1778 fallar · 1827 fracaso<br>
+1779 juntar · 2334 congregarse<br>
+1802 orgullo · 2783 arrogante<br>
+1802 orgullo · 4096 la soberbia<br>
+1806 esclavo · 3435 la esclavitud<br>
+1811 rescate · 2110 rescatar<br>
+1812 filosofía · 2839 filósofo<br>
+1816 diablo · 4231 diabólico<br>
+1818 ligero · 3701 liviano<br>
+1826 despedir · 2948 despedida<br>
+1828 dirigente · 1934 liderar<br>
+1828 dirigente · 2590 gobernante<br>
+1838 mentir · 2888 mentiroso<br>
+1843 batería · 2417 pila<br>
+1848 caos · 2255 desorden<br>
+1849 captura · 4218 apresar<br>
+1851 dictar · 2702 dictado<br>
+1852 curar · 2407 sanar<br>
+1856 sabio · 2917 sabiduría<br>
+1861 delicioso · 2537 exquisito<br>
+1863 la tristeza · 4109 la aflicción<br>
+1864 la paciencia · 4105 tener paciencia<br>
+1874 brillante · 2699 brillar<br>
+1874 brillante · 3061 brillo<br>
+1878 gracioso · 2910 cómico<br>
+1880 insultar · 1891 insulto<br>
+1887 conductor · 3279 chofer<br>
+1889 injusto · 2160 injusticia<br>
+1893 bienvenido · 2601 acoger<br>
+1895 filtro · 2232 filtrar<br>
+1903 fabricar · 2879 fabricación<br>
+1903 fabricar · 2901 fabricante<br>
+1909 aislar · 3265 aislamiento<br>
+1920 admirar · 2377 admiración<br>
+1930 invadir · 1973 invasión<br>
+1934 liderar · 2590 gobernante<br>
+1938 aldea · 2843 poblado<br>
+1939 atleta · 2964 deportista<br>
+1946 adolescente · 2541 adolescencia<br>
+1961 servidor · 2714 criado<br>
+1961 servidor · 2851 el siervo<br>
+1963 anciano · 3717 vejez<br>
+1964 caza · 3018 cazar<br>
+1965 infancia · 3111 niñez<br>
+1974 explorar · 2286 exploración<br>
+1975 conquista · 2683 conquistar<br>
+1975 conquista · 3758 conquistador<br>
+1979 roto · 3627 rota<br>
+1984 vegetal · 2980 verdura<br>
+1988 ilustrar · 3792 dibujante<br>
+1989 recorrido · 2741 itinerario<br>
+1989 recorrido · 3296 trayecto<br>
+1995 residir · 2471 habitar<br>
+2000 derrota · 2481 derrotar<br>
+2004 proyectar · 3376 proyector<br>
+2009 la bondad · 4526 bondadoso<br>
+2014 perdonar · 3236 el perdón<br>
+2021 bestia · 2028 monstruo<br>
+2026 castigo · 2045 castigar<br>
+2031 solucionar · 2675 resolver<br>
+2044 químico · 2488 química<br>
+2046 intercambio · 3377 intercambiar<br>
+2055 traidor · 3045 la traición<br>
+2055 traidor · 3241 traicionar<br>
+2075 retorno · 3444 regresar<br>
+2079 acelerar · 3403 acelerador<br>
+2088 coraje · 3253 atrevido<br>
+2088 coraje · 4533 intrépido<br>
+2089 etiqueta · 4395 etiquetar<br>
+2093 reparar · 2472 arreglo<br>
+2095 confusión · 2233 confuso<br>
+2109 cubierto · 2696 tapar<br>
+2114 reemplazar · 2162 sustituir<br>
+2119 descarga · 2123 descargar<br>
+2128 moverse · 4106 mover<br>
+2129 expulsar · 2297 expulsión<br>
+2135 corregir · 2256 corrección<br>
+2137 aplauso · 2154 aplaudir<br>
+2138 infección · 2319 infectar<br>
+2150 ecológico · 2665 ecología<br>
+2171 prometer · 2172 la promesa<br>
+2187 insecto · 2953 bicho<br>
+2212 afecto · 3734 caricia<br>
+2300 noreste · 4373 nordeste<br>
+2337 caer · 2356 caído<br>
+2340 restauración · 2898 restaurar<br>
+2365 micrófono · 2716 micro<br>
+2371 temblor · 2922 temblar<br>
+2374 emigrar · 2538 emigrante<br>
+2384 envío · 4104 enviar<br>
+2385 giro · 2451 girar<br>
+2388 rezar · 3633 rezo<br>
+2395 monje · 2865 franciscano<br>
+2396 quinto · 2445 quinta<br>
+2446 hundir · 4441 hundimiento<br>
+2463 cápsula · 2835 pastilla<br>
+2463 cápsula · 3979 píldora<br>
+2470 joya · 2963 diamante<br>
+2480 misa · 2856 el culto<br>
+2499 obedecer · 3339 obediente<br>
+2515 soporte · 2795 respaldo<br>
+2515 soporte · 2907 respaldar<br>
+2515 soporte · 3230 apoyar<br>
+2521 himno · 4087 el cántico<br>
+2535 gratitud · 3415 agradecimiento<br>
+2547 duelo · 3475 luto<br>
+2555 fallecido · 3166 difunto<br>
+2560 leal · 2765 lealtad<br>
+2560 leal · 3646 la fidelidad<br>
+2567 ascender · 2680 ascenso<br>
+2567 ascender · 2686 subida<br>
+2572 apretar · 2606 presionar<br>
+2575 amanecer · 2744 alba<br>
+2586 campamento · 3369 carpa<br>
+2587 sospecha · 2830 sospechar<br>
+2593 equilibrio · 3698 equilibrar<br>
+2593 equilibrio · 4273 equilibrado<br>
+2594 reclamo · 3216 quejarse<br>
+2594 reclamo · 3417 reclamación<br>
+2596 chocar · 2622 choque<br>
+2610 padecer · 2708 sufrimiento<br>
+2627 evacuación · 2883 evacuar<br>
+2643 imprimir · 3674 impresora<br>
+2648 herencia · 2950 heredar<br>
+2680 ascenso · 2686 subida<br>
+2683 conquistar · 3758 conquistador<br>
+2698 goma · 3282 borrador<br>
+2699 brillar · 3061 brillo<br>
+2700 calmar · 4488 tranquilizar<br>
+2714 criado · 2851 el siervo<br>
+2731 aficionado · 3213 afición<br>
+2741 itinerario · 3296 trayecto<br>
+2759 minería · 3036 mina<br>
+2765 lealtad · 3646 la fidelidad<br>
+2769 cálido · 3656 caluroso<br>
+2773 comerciante · 3153 mercante<br>
+2775 desfile · 3925 desfilar<br>
+2780 retraso · 3090 demora<br>
+2783 arrogante · 4096 la soberbia<br>
+2786 descartar · 3753 desechar<br>
+2795 respaldo · 2907 respaldar<br>
+2795 respaldo · 3230 apoyar<br>
+2800 retirado · 3162 jubilado<br>
+2800 retirado · 3222 jubilación<br>
+2800 retirado · 4454 jubilar<br>
+2801 aburrir · 2849 aburrido<br>
+2801 aburrir · 4291 aburrimiento<br>
+2811 psicología · 3020 psicólogo<br>
+2835 pastilla · 3979 píldora<br>
+2841 solitario · 4086 a solas<br>
+2846 desempleo · 3785 desempleado<br>
+2849 aburrido · 4291 aburrimiento<br>
+2879 fabricación · 2901 fabricante<br>
+2907 respaldar · 3230 apoyar<br>
+2938 auxilio · 3119 socorro<br>
+2943 premiar · 2958 recompensa<br>
+2944 envidia · 3982 envidiar<br>
+2962 grueso · 3334 gruesa<br>
+2977 silenciar · 3221 silencioso<br>
+3005 derribar · 3568 tumbar<br>
+3045 la traición · 3241 traicionar<br>
+3046 la compasión · 3438 la misericordia<br>
+3052 sereno · 3653 la serenidad<br>
+3052 sereno · 4098 el sosiego<br>
+3072 sendero · 4323 la senda<br>
+3077 alivio · 3154 aliviar<br>
+3086 almacenar · 3514 almacenamiento<br>
+3087 contaminación · 3286 contaminar<br>
+3108 ansioso · 3161 angustia<br>
+3142 flojo · 4043 perezoso<br>
+3162 jubilado · 3222 jubilación<br>
+3162 jubilado · 4454 jubilar<br>
+3196 rapidez · 3494 veloz<br>
+3196 rapidez · 4344 deprisa<br>
+3200 simpático · 3465 amigable<br>
+3204 iluminar · 3358 iluminado<br>
+3208 expirar · 4408 caducidad<br>
+3211 fertilizante · 3412 abono<br>
+3216 quejarse · 3417 reclamación<br>
+3222 jubilación · 4454 jubilar<br>
+3233 arrepentirse · 3645 el arrepentimiento<br>
+3253 atrevido · 4533 intrépido<br>
+3287 sudeste · 3319 sureste<br>
+3338 aterrizar · 3665 aterrizaje<br>
+3399 inconsciente · 4262 desmayo<br>
+3494 veloz · 4344 deprisa<br>
+3516 castaño · 4264 castaña<br>
+3531 barrer · 4437 barrido<br>
+3550 rebaja · 3765 rebajar<br>
+3653 la serenidad · 4098 el sosiego<br>
+3676 enfriar · 4555 enfriamiento<br>
+3698 equilibrar · 4273 equilibrado<br>
+3716 suroeste · 4384 sudoeste<br>
+3935 arqueología · 4159 arqueólogo<br>
+3946 lagarto · 4522 lagartija<br>
+4099 la codicia · 4119 la avaricia<br>
+4121 noticia · 4527 noticiero<br>
+4152 mascar · 4343 masticar<br>
+4595 ¿Cómo te llamas? · 4687 ¿Cómo se llama usted?<br>
+</details>
 
 ## Blind notes
-
 
 <details>
 <summary>1–250 · 248 pictures in shuffled order</summary>
