@@ -5,10 +5,9 @@ import { STATIONS } from "../stations";
 import { Art, Pic } from "../PicView";
 import { Guards } from "../Guards";
 import { notifyUserGesture, stopSpeaking } from "~/lib/voice";
-import { broad, hush, linkPath, loadPaths, tiles, wantAll, type Link, says } from "./link";
+import { BY_ES, broad, hush, linkPath, loadPaths, tiles, wantAll, type Link, says } from "./link";
 import { Strip } from "../Strip";
 import { warmRoad } from "../roadart";
-import { SPELLED } from "../words";
 import { rec } from "../store";
 import type { Tile } from "./link";
 import type { PathRun, PathState } from "./road.gen.mjs";
@@ -17,7 +16,7 @@ import type { PathRun, PathState } from "./road.gen.mjs";
 
 /** So many pieces of a line at a time. */
 const MAX = 3;
-const BY_ES = SPELLED, WALK = BY_ES.get("camina");
+const WALK = BY_ES.get("camina");
 /** Keyboard, gamepad and on-screen buttons already meet in the engine: this empty scene hands them to the path every frame. */
 class PadScene implements Scene {
   constructor(private e: Engine, private run: PathRun) {}
@@ -25,7 +24,7 @@ class PadScene implements Scene {
   update(): void {
     const { input } = this.run, h = (d: Dir) => this.e.held(d), st = this.run.state();
     const jump = h("up") || this.e.keys.has(" ") || this.pulse > 0;
-    if (st.steer && !st.portal) {
+    if (st.steer && !st.picking && !st.portal) {
       // Path 1 walks while a direction is held; the keyboard and a gamepad steer the same way as the thumb pad.
       const kb = this.e.keys.size > 0 || !this.e.dpadHeld.size, side = kb ? Number(h("right")) - Number(h("left")) : 0;
       if (side) { this.run.steer(side); this.walking = true; } else if (this.walking) { this.run.steer(null); this.walking = false; }
@@ -139,7 +138,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
       onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); press(d); }} onPointerUp={() => release(d)} onPointerCancel={() => release(d)} onLostPointerCapture={() => release(d)} onContextMenu={(e) => e.preventDefault()}>{face}{hand(on)}</button>
   );
   /** One pad under the left thumb: slide from side to side without lifting it. Path 1 has a middle: straight on. */
-  const zones = st?.steer && !st.portal ? 3 : 2;
+  const zones = st?.steer && !st.picking && !st.portal ? 3 : 2;
   const [zone, setZone] = useState<number | null>(null);
   const slide = (e: React.PointerEvent<HTMLDivElement>, down: boolean) => {
     if (!down && zone === null) return;
@@ -151,7 +150,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   };
   const lift = () => { setZone(null); release("left"); release("right"); run.current?.steer(null); };
   const gate = !!st?.portal;
-  useEffect(() => { if (zone !== null) lift(); }, [pads, gate]); // a portal and the word cards start with a fresh touch
+  useEffect(() => { if (zone !== null) lift(); }, [pads, gate, st?.picking]); // a portal and the word cards start with a fresh touch
   const cell = (i: number, name: string, on: boolean, face: ReactNode) => (
     <div key={i} aria-label={name} role="img" className={`relative flex h-full flex-1 items-center justify-center ${zone === i ? "bg-cyan-300/45" : ""} ${on ? "pal-lit" : ""} ${i ? "border-l-2 border-cyan-100/35" : ""}`}>{face}{hand(on)}</div>
   );
@@ -214,7 +213,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
             {zones === 3 && cell(1, "Adelante", !lit("left") && !lit("right"), WALK?.emoji ? <Pic e={WALK.emoji} px={Math.round(u * 0.52)} /> : <span style={{ fontSize: u * 0.42 }}>👣</span>)}
             {cell(zones - 1, "Derecha", lit("right") || !!st.waiting, <Arrow turn={90} px={u * 0.46} />)}
           </div>
-          {!st.portal && (
+          {!st.portal && !st.picking && (
             <div className="flex" style={{ gap: wide ? 12 : 8 }}>
               {button("down", "Acción", "border-amber-50 bg-amber-400/85 shadow-[0_0_18px_rgba(255,190,60,.55)]", lit("down") || hold, 1, <span className="relative">{act}{hold && <span className="absolute -inset-3 animate-spin rounded-full border-4 border-white/30 border-t-white" />}</span>)}
               {button("up", "Saltar", "border-emerald-50 bg-emerald-400/85 text-[#06281f] shadow-[0_0_18px_rgba(90,255,180,.5)]", lit("up"), 1.08, <Arrow turn={0} px={u * 0.54} />)}

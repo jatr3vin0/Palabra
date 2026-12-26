@@ -1,0 +1,91 @@
+// Start the actual first task without a replay or a simulated voice. Tap the
+// painted seller, never the hand. Inspect game state only after the tap.
+const {chromium,webkit}=require('playwright')
+const assert=require('node:assert/strict')
+const path=require('node:path')
+const url=process.env.QUEST_URL||'http://127.0.0.1:8123/'
+const browser=process.env.BROWSER==='webkit'?webkit:chromium
+;(async()=>{
+ const b=await browser.launch()
+ try{
+  for(const wide of [false,true])for(const mode of (process.env.MODES||'right,wrong,hint,quick,idle,known,slow').split(',')){
+   const p=await b.newPage({serviceWorkers:mode==='slow'?'block':'allow',hasTouch:true,isMobile:true,viewport:wide?{width:741,height:323}:{width:393,height:750}})
+   p.setDefaultTimeout(12000)
+   const errs=[]
+   p.on('pageerror',e=>errs.push(e.message))
+   await p.addInitScript(()=>{
+    window.painted=[]
+    const proto=CanvasRenderingContext2D.prototype,draw=proto.drawImage
+    proto.drawImage=function(image,...a){
+     if(this.canvas.closest('[data-path]')&&/pictos\/s\d+\.webp/.test(image.src)&&a.length===8){
+      const [x,y,w,h,u,v,W,H]=a,m=this.getTransform(),pt=m.transformPoint(new DOMPoint(u+W/2,v+H/2)),r=this.canvas.getBoundingClientRect()
+      if(W*Math.hypot(m.a,m.b)*r.width/this.canvas.width>65){
+       painted.push({url:image.src,x:x/w,y:y/h,px:r.x+pt.x*r.width/this.canvas.width,py:r.y+pt.y*r.height/this.canvas.height})
+       if(painted.length>2)painted.shift()
+      }
+     }
+     return draw.call(this,image,...a)
+    }
+   })
+   let release,held=false
+   if(mode==='slow'){
+    const ready=new Promise(ok=>release=ok)
+    await p.route('**/pictos/s3000.webp',async route=>{held=true;await ready;await route.continue()})
+   }
+   await p.goto(url,{waitUntil:'domcontentloaded'})
+   await p.waitForFunction(()=>window.__quest)
+   await p.evaluate(known=>{
+    __quest.closeAll();__quest.save().route=19
+    if(known){
+     __quest.save().gender='girl'
+     // Two right answers earn box 1. Only a due review earns box 2.
+     const now=Date.now
+     try{Date.now=()=>now()-7*86400000;__quest.learn(19)}finally{Date.now=now}
+     __quest.learn(19)
+    }
+    __quest.path(19)
+   },mode==='known')
+   if(mode==='slow'){
+    await p.waitForFunction(()=>window.__path?.run.state().picking)
+    await p.waitForTimeout(1100)
+    assert(held,'seller request is held at the network')
+    assert.equal(await p.evaluate(()=>painted.length),0,'neither option appears without the seller')
+    release()
+   }
+   if(mode==='known'){
+    await p.waitForFunction(()=>document.querySelector('[data-coach="vende|"]')&&painted.length===2)
+    assert.equal(await p.locator('[data-coach] [role=img][style*=background]').count(),0)
+    await p.locator('[aria-label=Pista]').tap()
+   }
+   await p.waitForFunction(()=>document.querySelector('[data-coach="vende|"] [role=img][style*=background]')&&painted.length===2)
+   await p.evaluate(()=>{
+    const h=__path.link.config.host,r=h.report
+    window.answers=[]
+    h.report=(...a)=>{if(a[1]!==null)answers.push(a);r(...a)}
+   })
+   if(mode==='hint')await p.locator('[aria-label=Pista]').tap()
+   await p.waitForTimeout(mode==='quick'?410:mode==='idle'?6200:2050)
+   assert.deepEqual(await p.evaluate(()=>answers),[])
+   const spot=await p.evaluate(wrong=>{
+    const st=getComputedStyle(document.querySelector('[data-coach] [role=img][style*=background]'))
+    const same=a=>st.backgroundImage.includes(a.url)&&a.x===Math.round(-parseFloat(st.backgroundPositionX)/parseFloat(st.width))&&a.y===Math.round(-parseFloat(st.backgroundPositionY)/parseFloat(st.height))
+    if(painted.filter(same).length!==1)return null
+    return painted.find(a=>same(a)!==wrong)
+   },mode==='wrong')
+   if(!spot)console.error(await p.evaluate(()=>[painted,document.querySelector('[data-coach] [role=img][style*=background]').style.cssText]))
+   assert(spot,'one visible match')
+   if(process.env.OUT&&mode==='right')await p.screenshot({path:path.join(process.env.OUT,'vende-'+(wide?'l':'p')+'.png')})
+   await p.touchscreen.tap(spot.px,spot.py)
+   if(mode==='quick')assert.deepEqual(await p.evaluate(()=>answers),[])
+   await p.waitForFunction(()=>answers.length>0)
+   await p.waitForFunction(()=>__path.run.debug().s.phase>=1)
+   const r=await p.evaluate(()=>({answers,lives:__path.run.state().lives,task:__path.run.state().task,phase:__path.run.debug().s.phase}))
+   console.log(wide?'l':'p',mode,JSON.stringify(r),errs)
+   assert.deepEqual(errs,[])
+   assert.deepEqual(r.answers,[['vende',mode!=='wrong',mode==='hint'||mode==='known']])
+   assert.equal(r.lives,mode==='wrong'?2:3)
+   assert.equal(r.task,0)
+   await p.close()
+  }
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

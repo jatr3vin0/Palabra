@@ -1,0 +1,57 @@
+// Wild thumbs through PadScene, not the recorded controls. Leave QA evidence
+// for each seed including the last successful step and whether hearts ran out.
+if(require.main===module){
+ const {spawnSync}=require('node:child_process')
+ for(const seed of (process.env.SEEDS||'1,7,23').split(',')){
+  const child=spawnSync(process.execPath,[require.resolve('./paths.cjs'),...process.argv.slice(2)],{stdio:'inherit',env:{...process.env,MONKEY:'1',SEED:seed,FRESH:'1',DPR:'.55'}})
+  if(child.status!==0)process.exitCode=1
+ }
+}
+module.exports=async(page,k,o,errors)=>{
+ const seed=Number(process.env.SEED)
+ await page.evaluate(seed=>{
+  const run=__path.run,h=__path.link.config.host
+  let r=seed,checkpoint=0,progress='',reports=0
+  const report=h.report
+  h.report=(...a)=>{if(a[1]!==null)reports++;return report(...a)}
+  const random=()=>((r=Math.imul(r,1664525)+1013904223>>>0)/4294967296)
+  window.F=0
+  window.scramble=()=>{
+   const d=run.debug(),input=run.input
+   for(let i=0;i<30;i++){
+    F++
+    if(F%6===1){
+     input.setLeft(random()<.3);input.setRight(random()<.56)
+     input.setJump(random()<.43);input.setDown(random()<.44)
+     if(run.state().steer||run.state().portal)run.steer(Math.floor(random()*3)-1)
+     if(random()<.04)run.hint()
+    }
+    d.blind(F%8!==0);frames_(1,1000/30)
+    const s=run.state()
+    for(const [key,v] of Object.entries({...d.s,...s}))if(typeof v==='number'&&!Number.isFinite(v))throw Error('nonfinite '+key+' at '+F)
+    if(s.task<0||s.task>=s.tasks||s.lives<0)throw Error('bounds '+F)
+    const body=d.stage()?.s||d.s
+    const key=[s.task,d.s.phase,s.scene,s.portal,s.picking,Math.floor((body.z??body.x??0)/3)].join('/')
+    if(key!==progress){progress=key;checkpoint=F}
+    if(d.s.done||s.lives<=0||F>=3600)return {frames:F,task:s.task,hearts:s.lives,reports,stalled:F-checkpoint>1350,progress}
+   }
+   const pads=[...document.querySelectorAll('[data-path] .pal-pad')].filter(e=>e.offsetWidth)
+   const pad=pads[Math.floor(random()*pads.length)]?.getBoundingClientRect()
+   return {x:random()*innerWidth,y:90+random()*(innerHeight-90),pad:pad&&[pad.left+random()*pad.width,pad.top+pad.height*.5]}
+  }
+ },seed)
+ const init=page.viewportSize()
+ let res
+ for(let i=0;i<120;i++){
+  if(i===7||i===21)await page.setViewportSize(i===7?{width:init.height,height:init.width}:init)
+  if(i===13)await page.evaluate(()=>{__path.run.pause();frames_(30);__path.run.resume()})
+  res=await page.evaluate(()=>scramble())
+  if(res.frames)break
+  await page.mouse.up()
+  if(res.pad){await page.mouse.move(...res.pad);await page.mouse.down()}
+  await page.touchscreen.tap(res.x,res.y)
+ }
+ const ok=!!res.frames&&!res.stalled&&!errors.length
+ console.log('MONKEY',k+1,o,seed,ok?'PASS':'FAIL',JSON.stringify(res),errors.slice(0,2))
+ if(!ok){await page.screenshot({path:(process.env.OUT||'.')+'/monkey-'+[k,o,seed].join('-')+'.png'});process.exitCode=1}
+}

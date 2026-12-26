@@ -1,0 +1,199 @@
+| Road | 1 | 2 | 3 | 4 | Last shared source | Before | After | Pictured tasks |
+|---|---|---|---|---|---|---|---|---:|
+| 01 El Campo del Evangelista | open | — | — | — | 0707084d | — | — | 25/25 |
+| 02 El Pantano del Desánimo | open | — | — | — | 0707084d | — | — | 25/25 |
+| 03 La Aldea de la Moralidad | open | — | — | — | 0707084d | — | — | 24/24 |
+| 04 El Monte Sinaí | open | — | — | — | 0707084d | — | — | 24/24 |
+| 05 La Puerta Estrecha | open | — | — | — | 0707084d | — | — | 25/25 |
+| 06 La Casa del Intérprete | open | — | — | — | 0707084d | — | — | 25/25 |
+| 07 La Sala del Polvo | open | — | — | — | 0707084d | — | — | 23/24 |
+| 08 El Cuarto de Pasión y Paciencia | open | — | — | — | 0707084d | — | — | 21/24 |
+| 09 El Fuego tras el Muro | open | — | — | — | 0707084d | — | — | 23/25 |
+| 10 El Baño del Jardín | open | — | — | — | 0707084d | — | — | 23/25 |
+| 11 El Cuarto del Hombre del Rastrillo | open | — | — | — | 0707084d | — | — | 23/24 |
+| 12 El Camino del Muro de la Salvación | open | — | — | — | 0707084d | — | — | 22/24 |
+| 13 La Cruz | open | — | — | — | 0707084d | — | — | 20/25 |
+| 14 La Hondonada de los Tres Durmientes | open | — | — | — | 0707084d | — | — | 21/25 |
+| 15 La Colina Dificultad | open | — | — | — | 0707084d | — | — | 23/24 |
+| 16 El Cenador de la Colina | open | — | — | — | 0707084d | — | — | 22/24 |
+| 17 El Paso del Gigante Grim | open | — | — | — | 0707084d | — | — | 22/25 |
+| 18 El Paso de los Leones Encadenados | open | — | — | — | 0707084d | — | — | 21/25 |
+| 19 El Palacio Hermoso | open | — | — | — | 0707084d | — | — | 22/24 |
+| 20 El Valle de la Humillación | open | — | — | — | 0707084d | — | — | 21/24 |
+| 21 El Valle de Sombra de Muerte | open | — | — | — | 0707084d | — | — | 24/25 |
+| 22 La Cueva a la Salida del Valle | open | — | — | — | 0707084d | — | — | 23/25 |
+| 23 La Posada de Gayo | open | — | — | — | 0707084d | — | — | 23/24 |
+| 24 La Feria de la Vanidad | open | — | — | — | 0707084d | — | — | 22/24 |
+| 25 El Tribunal de la Feria | open | — | — | — | 0707084d | — | — | 21/25 |
+| 26 La Casa de Mnasón | open | — | — | — | 0707084d | — | — | 20/25 |
+| 27 La Mina de Plata de Demas | open | — | — | — | 0707084d | — | — | 22/24 |
+| 28 El Pilar de Sal | open | — | — | — | 0707084d | — | — | 22/24 |
+| 29 El Río de Dios | open | — | — | — | 0707084d | — | — | 22/25 |
+| 30 El Prado del Atajo | open | — | — | — | 0707084d | — | — | 22/25 |
+| 31 El Castillo de la Desesperación | open | — | — | — | 0707084d | — | — | 20/24 |
+| 32 Los Montes Deleitables | open | — | — | — | 0707084d | — | — | 20/24 |
+| 33 El Precipicio del Error | open | — | — | — | 0707084d | — | — | 15/25 |
+| 34 Las Tumbas del Monte Cautela | open | — | — | — | 0707084d | — | — | 14/25 |
+| 35 La Encrucijada del Adulador | open | — | — | — | 0707084d | — | — | 20/24 |
+| 36 La Tierra Encantada | open | — | — | — | 0707084d | — | — | 14/24 |
+| 37 El Cenador del Perezoso | open | — | — | — | 0707084d | — | — | 12/24 |
+| 38 Los Jardines de Beulah | open | — | — | — | 0707084d | — | — | 12/24 |
+| 39 El Río de la Muerte | open | — | — | — | 0707084d | — | — | 13/23 |
+| 40 La Ciudad Celestial | open | — | — | — | 0707084d | — | — | 7/23 |
+
+The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. No road has passed the twelve questions. This is a shared development checkpoint. The app bundle uses codex-paths at 0707084d. No individual road redesign has started.
+
+## What the player sees
+
+In the market a child hears *vende* and can tap the seller beside the flower. The seller turns into the magnet after the answer. A wrong tap drops the flower, lights the seller and spends a heart or shield. A hint marks the answer assisted. The same rules apply across the journey. A task with no approved picture is shown and spoken without a vocabulary score. That leaves roads 37–40 below fourteen pictured decisions each.
+
+## What was checked
+
+- Before changes, the catalog covered 976 prompts and the two equipment runs passed 86 child scripts. Eighty baseline sheets were captured locally. Some runs logged resource errors, so the captures are comparison material only. The server type check had eight errors and none in src.
+- In WebKit, a fresh player matching the bar to the two drawn images reached the end of 40/40 roads both ways on seed 1, including focused reruns for roads 11 and 19. Across those runs, 823/823 pictured decisions per orientation were correct with one graded report each. Only 12 of 80 runs passed the strict all-words test. The other 68 exited 1 for missing pictures. These runs span development builds and use recorded movement between decisions. They do not prove a child can navigate every obstacle.
+- On roads 1, 3, 13 and 20 the always-left player lost 8/8 runs on seed 7. Three seeds of wild inputs passed 24/24 short runs including retries after fixes. These stop after two minutes or loss. The full three-seed matrix, full-length visual checks and physical iPhone checks remain open.
+- Ten direct Chromium taps and ten WebKit taps on the market covered both orientations, correct, wrong, hint, quick and idle. Four more Chromium checks passed for a returning girl after a spaced review and a deliberately delayed seller request. The bar hid the learned picture until a hint. Both cards waited for the delayed painting. The first seller answer registered 0.83 seconds after the recording ended in the separate timing run.
+- Road 20, seed 7, timing check exited 1. It took 331 seconds with 40% speech. None of the 21 card or nine portal decisions was too early. The check flagged all 24 words for fewer than three standalone hearings, two early repeats and two impact events over speech. The timing tool uses clip metadata and the speech queue. It cannot certify audibility or all late instructions.
+- The full road test suite passed 92 child scripts across both kits. The paired replay covered 976 physical tasks, with separate checks for 151 automatic presses, seven delayed boosts, 25 falls and three portal timing or armor scenarios. The static build and strings checks passed. The type check exited 2 with the same eight server errors as before and zero src errors.
+- The road 20 preview sheets contain 173 frames each. Initial captures through the Python server dropped files. Both orientations completed without resource errors through a local Bun server. The timing and sheet runs differ by about 17 seconds. Treat the sheets as a preview of the canvas, not a frame-accurate recording of the entire phone interface.
+- On road 40, seed 23, always left, always right and random all won before the refill change. All six retests lost across the two orientations. Matching the painted cards won both runs with seven correct decisions. Those runs still failed the all-words check for 16 missing paintings. The same check after the refill change reached the end of roads 1, 3, 13 and 20 with 25, 24, 20 and 21 correct picture matches respectively. The last two exited 1 for the listed gaps.
+- The chapter, last recall, pacing, integration of the cards into the scenery, prop sizes, hero clearance and full film review are still open. No journey or weakest-ten pass yet.
+
+## Bugs
+
+| Symptom | Where | Cause and change | Regression check |
+|---|---|---|---|
+| Hidden sentence and a second hand press | Both road types, especially 20 | Choose by the painted word, then handle the paired press on contact | road-vende, paired |
+| Wrong target or a skipped word | All | Preserve spoken spelling for the bar and use the canonical learning id for grading | road-fair |
+| A fall or missed throw erased progress | Side roads | Restore safe footing, held item and task phase | paired, paired-replay |
+| Waiting exhausted the boost before its gate | Running roads | Preserve the earned boost through the next move | paired |
+| New cards lost the word bar | 11 and 19 | A chapter opened in the same frame. Keep the chapter and card separate | road-fair |
+| Early taps vanished or idling filled the voice queue | All | Hold the last tap until the end of speech plus 0.81 s. Arm the idle repeat once per recording | road-vende |
+| Portal flash lingered while frames were skipped | All | Drive the fade by elapsed time | road-film |
+| Unlimited reward hearts let a player guess through the whole road | Reproduced on 40 | Limit refills after wrong words on 3–40 to the starting hearts plus two, with shields intact. Falls can still heal | paired, road-fair |
+| A failed picture or a late voice allowed blind portal guesses | All | Wait for both. Skip failed sheets without grading. Honor a shield on the last heart | portal-delay |
+
+## Lines wanted
+
+No new lines requested. The baseline has 73 COACH lines absent from the narrator manifest. The list below is for existing recordings only.
+
+<details><summary>Existing COACH lines missing from the manifest</summary>
+
+- Abre la válvula. Busca la llave abajo.
+- Ayuda al viajero. ¡Hay leones!
+- Ayuda al viajero. ¡Viene el agua!
+- Busca al testigo y a sus amigos.
+- Busca el corazón y vuelve.
+- Busca la salida.
+- Busca las tres llaves del río.
+- Busca tres letras.
+- Cava y no te duermas.
+- Congela al duende. Salta a la estrella.
+- Corre por los techos.
+- Corre, agáchate y toma la liana.
+- Cruza el agua en la balsa.
+- Cruza el jardín hasta la puerta.
+- Cruza la sal y frena.
+- Cruza los seis cuartos.
+- Cruza por arriba.
+- Cuida a las ovejas.
+- Cuida la vela y sal del humo.
+- Cuida las plantas y la abeja.
+- El camino corto cuesta tres monedas.
+- El muro se cae. ¡Corre!
+- Empuja el bloque sobre la sal.
+- Empuja la caja a la derecha.
+- Es hora de cenar. Lleva la comida.
+- Escucha el número y salta.
+- Escucha la palabra. Entra por su puerta.
+- Espera y cruza la reja.
+- Está lejos. Toma fuerza y salta.
+- Forma la palabra sol.
+- Gira en la caja verde.
+- Lanza la bolsa al aro.
+- Lanza las piedras y abre la puerta.
+- Limpia la máquina.
+- Lleva el mensaje al rey.
+- Lleva esta llave a la puerta.
+- Lleva la balsa a las banderas.
+- Lleva la medicina al vecino.
+- Lleva la sopa al carro.
+- Lleva todo a la puerta dorada.
+- Los tres duermen. ¡Silencio!
+- Maneja el carro sobre los rieles.
+- Nada y toma tres gotas.
+- Plata a la izquierda. Salida a la derecha.
+- Pon el peso a la derecha.
+- Pon la fruta en la cesta.
+- Premio a la izquierda. Salida a la derecha.
+- Protege el corazón.
+- Rema hasta el huerto.
+- Salta al resorte y toca la campana.
+- Salta de una pared a otra.
+- Salta sobre la tortuga y sube.
+- Salta tres veces sobre el dragón.
+- Salta y cae a la izquierda.
+- Salta y flota con la capa.
+- Salta y recoge las tres letras.
+- Salta y recoge los tres sellos.
+- Salta y toma el tesoro.
+- Sigue las huellas. No tomes regalos.
+- Sube a la plataforma y salta.
+- Sube por el reloj.
+- Sube por la montaña.
+- Sube y toca la campana.
+- Suelta la antorcha y toma la llave.
+- Tira de las dos palancas.
+- Toca las campanas. Abre la puerta.
+- Todo está al revés. Gira en el arco.
+- Toma el camino alto.
+- Ve a la Cruz. Hay viento.
+- ¡Es Apolión! Rompe tres sellos.
+- ¡Fuego! Apaga el fuego con agua.
+- ¡Silencio! Busca la llave.
+- ¡Tormenta! Corre con el viajero.
+
+</details>
+
+## Pictures wanted
+
+- **07** · soy
+- **08** · eres, principio, era
+- **09** · sábado, tienes
+- **10** · miércoles, hay
+- **11** · está
+- **12** · cómo, tengo
+- **13** · muy, perdición, nunca, por qué, tiene
+- **14** · hacer, ahora, tampoco, porque
+- **15** · están
+- **16** · también, cree
+- **17** · estas, siempre, usar
+- **18** · cuesta, esta, ese, mis
+- **19** · esto, tus
+- **20** · estos, esa, sus
+- **21** · a veces
+- **22** · tuyo, entonces
+- **23** · suyo
+- **24** · por fin, vas
+- **25** · pronto, opinar, quizás, sin duda
+- **26** · muchas veces, tener razón, el presente, probablemente, por eso
+- **27** · seguramente, además
+- **28** · sin embargo, aunque
+- **29** · frase, la razón, el propósito
+- **30** · cumplir, la consecuencia, admitir
+- **31** · memoria, lograr, el deber, afirmar
+- **32** · resistir, la responsabilidad, el argumento, la causa
+- **33** · reconocer, suponer, el compromiso, la santidad, la eternidad, el derecho, contar, de hecho, en definitiva, la apariencia
+- **34** · la redención, la evidencia, la gracia, sugerir, en efecto, la desconfianza, el anhelo, si bien, así pues, la providencia, la esencia
+- **35** · la conclusión, no obstante, dado que, ahora bien
+- **36** · convencer, el discernimiento, contradecir, por consiguiente, el gobierno, oprimir, el rencor, a propósito, puesto que, la voluntad
+- **37** · el sentido, de memoria, la virtud, la plenitud, sentir, ensalzar, acatar, aludir, amonestar, la clemencia, la entereza, el desprendimiento
+- **38** · la paradoja, el vicio, la perseverancia, en vano, la profecía, matizar, desistir, ponderar, enaltecer, cavilar, la sensatez, la rectitud
+- **39** · la prudencia, la renuncia, hacer caso, esclarecer, sopesar, persistir, ahondar, la mesura, la mansedumbre, el desasosiego
+- **40** · el dilema, la parábola, discernir, la insensatez, la templanza, sin querer, la gloria, menoscabar, fomentar, perseverar, inferir, exhortar, la austeridad, la integridad, la presunción, artículo
+
+## For Claude
+
+- src/quest/words.ts lines 155–162 and the picture atlas. For each pathWords(k) spelling, check SPELLED and the returned picture token. All 150 referenced sheets exist locally. The 153 entries above lack a usable picture. Road 20 starts with *vende*, *vestido*, then *estos*. The third word has no matching picture. Please supply or approve distinct paintings for these exact meanings. Do not reinstate drawings rejected for ambiguity.
+- public/voice-clips/manifest.json line 1, clips.narrator. Compare the keys to COACH.json for the missing lines above. Please review availability before release.
+- All 40 openings need their five most frequent instructions checked after the shared coach changes. Compare the lines actually played by road-ear with the introductions. Wait for final pacing before recording replacements.

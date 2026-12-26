@@ -1,12 +1,13 @@
 /** Types of the generated path bundle (`bash scripts/build-paths.sh`). Source: branch `path-doors`, road-game/camino/host.ts. */
 export type PathWord = { id: string; es: string; en: string; emoji: string };
-export type PortalOption = { right: boolean; ready?(): boolean; paint(c: CanvasRenderingContext2D, x: number, y: number, size: number): void };
+export type PortalOption = { right: boolean; ready?(): boolean; failed?(): boolean; paint(c: CanvasRenderingContext2D, x: number, y: number, size: number): void };
 export type PortalGate = { es: string; fresh: boolean; written: boolean; options: PortalOption[]; answer(right: boolean): void };
 /** word: the Spanish word being played · task: what to do now · call: urgent, now · near: the name of a thing beside the hero */
 export type Say = "word" | "task" | "call" | "near";
 export type PathHost = {
   nextWords(n: number): PathWord[];
   report(id: string, outcome: boolean | null, assisted?: boolean): void;
+  pair?(es: string, other: string, met: string[]): PortalOption[];
   knows?(es: string): boolean;
   gate?(): PortalGate | null;
   /** the whole portal: several gates in one flight. `met` = the road's words played since the last portal */ gates?(met: string[]): PortalGate[];
@@ -30,7 +31,7 @@ export type PathResult = { win: boolean; stars: 0 | 1 | 2 | 3; coins: number; sh
 export type PathState = {
   /** where the hero stands (feet, screen points) and how big a drawing unit is */ heroX: number; heroY: number; heroK: number; /** how tall he is on the screen */ heroH: number; /** hits the shield can still take · falls the helmet can still undo */ shield: number; revive: number; lives: number; maxLives: number; progress: number; coins: number; shards: number; task: number; tasks: number;
   /** Tasks at which a portal opens. */ portals: number[];
-  portal: boolean; /** the path stands still until the player moves */ waiting: boolean; /** a word card is open */ cards: boolean; /** the path draws its own button row */ row: boolean;
+  picking: boolean; portal: boolean; /** the path stands still until the player moves */ waiting: boolean; /** a word card is open */ cards: boolean; /** the path draws its own button row */ row: boolean;
   word: string; /** the word has been found: its picture may be shown */ known: boolean; /** a word met for the first time: its picture leaps out while it is said */ fresh: boolean; /** the spoken instruction */ line: string; /** the sentence of the chapter card that is open, and how many pictures the card draws itself */ card: string; cardArt: number;
   /** buttons that do the job now: left right up down hold */ press: string; /** picture for the action button */ grip: string;
   /** a change of scene is playing */ busy: boolean; scene: string; /** walks while the thumb rests on the pad (path 1) */ steer: boolean;

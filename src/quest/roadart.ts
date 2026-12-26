@@ -322,5 +322,21 @@ function prop(g: G, k: string, w: number, h: number, t: number): boolean {
   const s = Math.min(w / size[0], h / size[1]); g.save(); g.fillStyle = "rgba(5,10,36,.4)"; g.beginPath(); g.ellipse(0, 0, size[0] * s * 0.42, size[0] * s * 0.09, 0, 0, 6.283); g.fill(); g.scale(s, s);
   if (!name) g.translate(-(a[2] + a[4] / 2), -(a[3] + a[5])); const ok = who ? drawCast(g, name, 0, 0, 1, t, { tall: 420, face: 1, shadow: false }) : thing(g, name ? `${k}:${size[0]}` : k, t); g.restore(); return ok;
 }
+export function roadWord(k: string): string {
+  const thing = THINGS[k];
+  return thing?.[0] === "road" ? thing[1].replaceAll("_", " ") : "";
+}
+/** Fit the actual prop inside the turning card without distorting tall figures. */
+export function revealProp(g: G, k: string, size: number): boolean {
+  const a = THINGS[k];
+  if (!a) return false;
+  g.save();
+  const scale = size / Math.max(a[4], a[5]);
+  g.scale(scale, scale);
+  g.translate(-a[2] - a[4] / 2, -a[3] - a[5] / 2);
+  const ok = thing(g, k, 0);
+  g.restore();
+  return ok;
+}
 export const roadPainter = { prop, thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit, face, rift, shaft, spike, lane, wave, knows, word };
 export type RoadPainter = typeof roadPainter;
