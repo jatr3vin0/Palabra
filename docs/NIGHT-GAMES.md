@@ -19,7 +19,7 @@
 | burbujas | ✓ | ⚠ | | | burbujas: ten different levels, break the reef supports and open the treasure |
 | adivina | ⚠ | ⚠ | | | adivina: ten different levels, brake the dials in the lantern light |
 | buscaminas | ✓ | ⚠ | | | buscaminas: ten different levels, follow the sonar to the last salvage chest |
-| calle | ✓ | | | | calle: own sounds, clean field |
+| calle | ✓ | ⚠ | | | calle: ten different levels, escort the frog convoy across two rivers |
 | deletrea | ✓ | | | | deletrea: own sounds, clean field |
 | piramide | ✓ | | | | piramide: own sounds, clean field |
 | pompas | ✓ | | | | pompas: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Calle, sound.ts:47–51,68–73. Win L10 in a fresh WebKit page. The frog parade produced nine drip starts and the cheer but no named thunder start. Include thunder, sleigh and whistle in the shared preload. All 16 Spanish calls played.
 
 - Buscaminas, sound.ts:47–51,68–73. On a fresh WebKit page, finish the fourth field at L10. The extraction gate had no matching buffer start. Three of four levelup sounds and fifteen of sixteen sonar bells started by name. Include these in shared preload. All 16 words completed.
 
@@ -592,3 +594,30 @@ The prize marks the opening. Each subsequent field changes the scan shape. Spend
 An independent numbers-only solver cleared 8,640 fields, including 441 where the generator reduced mine count. The armored first-position player won 95/500 before, 0/500 after rotating the picture layout after two successes at a site. Contract follows the visible beacon and physical order. Bell for scan, drip on refused flag, field for cascade, gate and levelup for recovery. WebKit recorded 316 nonempty effect starts in a running context over ten stages and 16/16 complete nonoverlapping words in a separate L10 win. Cold effect omissions above. First four optimal runs are short and puzzle difficulty still varies by draw.
 
 140/140 contracts. Ten WebKit tap and ten phone passes with atlas preflight correction. Three independent layout runs checked 2,160 plates against screen and controls with no overlaps. 30/30 deliberate final misses cost a heart and recovered. Six reckless trials never won. Both ten sheets, all 40 final phone captures and twelve real-time outcomes checked. No src errors, inspector, stretch, no-picture or FAST flags.
+
+### Calle · Round two
+
+I lost ven on the left dock. Five targets crowded the opening, the frog blended into the bank and the return after a miss put me in the snake lane. All ten crossings looked like the same road. Considered a chase, a timed slalom or a rescue relay. Chose two relays because each spoken destination can actually save a passenger, with a safe bank for planning and a timing reward for launching.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+|1|Meadow islands, two road lanes, three opening docks|Yes|58|3|
+|2|Brick road refuge, first diving turtles|Yes|60|3|
+|3|Desert boardwalk, freight truck and snake bank|Yes|72|3|
+|4|Marble crossing, stone rafts with a moving snake|Yes|64|3|
+|5|Snow rescue, ice rafts and a surfacing crocodile|Yes|74|3|
+|6|Marsh, cracked timber and a safe final island|Yes|67|3|
+|7|Underground steel floats, crystal verge and headlights|Yes|76|3|
+|8|Rooftop convoy, brass floats, truck in first lane|Yes|80|3|
+|9|Night rain and diving turtles between cracked logs|Yes|89|3|
+|10|Two truck lanes, cloud crossing, star parade|Yes|83|3|
+
+The gold launch earns a shield. A bad delivery sends a passenger back and loses a buoy. Four lost buoys sink the ferry even with armor, and reaching the next bank renews them. Checked the wave and loss screen on an armored L5 run with seven hearts left. A clear launch ring, warning ripples, reversed turtle heading and protected waiting after a mistake make danger easier to read. Kept free hopping as well as assisted routes.
+
+After a guided crash on peleó, aligned route prediction and traffic to a fixed clock and reused the route search buffers. The same crash was intermittent and did not reproduce in the isolated old simulation. In WebKit I delivered hija with all hearts. Standalone simulation on the new build passed 360 routes over three paces with variable 10–50 ms frames, 5,040 deliveries. Another 30 recovered after one deliberate mistake and waits of 57.6 game seconds on each bank. Early runs remain short for an expert.
+
+An earlier full WebKit L10 trace recorded all 16 clips to the end without overlap. All 72 concurrent footsteps, splashes and bubbles started with ducking at 0.36. 652 nonzero effect starts across ten sampled stages. Cold thunder still missing on the parade. The buoy rule can end a run before all armor is spent, worth checking with new players.
+
+The shortest-route armored player won 22/500 before changes. One trial still got through with 14 misses after scattering passengers. With buoys alone, one in 1,500 still won with three misses. Each bank now ends with a starred escort and all five docks reopened. The engine goal is unchanged. The relay needs two additional correct calls and an extra delivery for each passenger lost. I launched duermo from the middle bank and watched the nine-frog star parade and the result. The automated solver steering only every eighth frame lost a separate attempt in traffic.
+
+Final relay version passed 140 contracts, ten WebKit taps and ten phone checks with corrected atlas preflight. No wins in three sets of 500 blind armored runs. Six reckless losses. The new WebKit L10 win recorded 18/18 clips to completion without overlap, with all 80 concurrent samples ducked. Checked all 40 phone frames, both ten sheets and 12 normal-speed outcomes. No src, FAST, inspector, no-picture or stretch flags. An intermediate landscape ten run timed out before page initialization. The retry and final run both loaded.
