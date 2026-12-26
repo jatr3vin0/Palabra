@@ -2,14 +2,14 @@ import {tips,trails} from './trails.ts'
 import {clamp} from './route.ts'
 import {ink,world,headroom,painter} from './art.ts'
 import {resolveHeartHit} from './armor.ts'
-import {robe} from './costume.ts'
+import {robe,stride} from './costume.ts'
 export function passage(main:any,signal:(kind:string,data?:any)=>void,finish:()=>void){
  const trail=trails[main.level],index=main.trailStep||0,k=trail.steps[index];
  const has=(...keys:string[])=>keys.includes(k);
  const gap=has('slide','pipe','glide','lift','vine','hook','ice');
  const slope=(x:number)=>k==='slide'?clamp((6-x)*.8,0,3.6):k==='glide'&&x<4.5?4:0;
  const floor=(x:number)=>gap&&x>(k==='slide'?6:4.5)&&x<10.8||k==='cart'&&(Math.abs(x-6)<.83||Math.abs(x-11)<.83)?-4:slope(x);
- const s={coins:0,x:1.5,y:slope(1.5),v:0,t:0,p:0,box:4,hit:0,held:false,grab:false,jumps:0,ground:true,run:0,boost:0,shot:0,won:0,fail:0,wall:0,frost:0,ride:false,charge:0,alpha:1,body:1,slam:false,launch:0,ledge:false};
+ const s={coins:0,x:1.5,y:slope(1.5),v:0,t:0,p:0,box:4,hit:0,held:false,grab:false,jumps:0,ground:true,run:0,boost:0,shot:0,won:0,fail:0,wall:0,frost:0,ride:false,charge:0,alpha:1,body:1,slam:false,launch:0,ledge:false,push:0};
  const reset={...s},variant=.48*Math.sin(main.level*2+index);
  const swing=()=>7.5+4*Math.sin(1.86*s.t);
  const altitude=()=>2.2+.8*Math.sin(s.t*2);
@@ -100,7 +100,7 @@ export function passage(main:any,signal:(kind:string,data?:any)=>void,finish:()=
   if(main.done)return
   if(s.won){s.won-=dt;if(s.won<=0)finish();return}
   if(s.fail){s.fail-=dt;if(s.fail<=0)Object.assign(s,reset);return}
-  s.t+=dt;s.held=hold;
+  s.t+=dt;s.held=hold;s.push=axis;
   let v=axis*5.6;
   const near=(x:number,r=.8)=>Math.abs(s.x-x)<r;
   const prev=s.y,old=s.x;
@@ -306,7 +306,7 @@ export function drawPassage(c:CanvasRenderingContext2D,g:ReturnType<typeof passa
  if(k==='glide')poly(red,s.x,-s.y-1.1,s.x-2,-s.y-.45,s.x-2.1,-s.y-1.5);
  if(k==='tail')for(let i=0;i<8;i++)oval(s.x-.12*i,-s.y-.52-i*.09+.24*Math.sin(t*18+i*.43),.23,.23,i%2?inked:'#db8553');
  c.save();c.globalAlpha=s.alpha;
- at(s.x,-s.y-(s.ride?.85:0),.015*s.body,()=>{if(!robe(c,{...main,clock:s.t,front:false,ground:s.ground,vx:1,v:s.v,pushed:has('statue','block')&&s.box>4,tugging:k==='root'&&s.charge,ladder:k==='bean'&&s.held,projectile:s.shot,echoes:[]}))draw('runner',t)});
+ at(s.x,-s.y-(s.ride?.85:0),.015*s.body,()=>{const go=stride(s,s.x,s.t,s.push);c.scale(go.dir,1);if(!robe(c,{...main,clock:s.t,front:false,ground:s.ground,vx:go.vx,v:s.v,pushed:has('statue','block')&&s.box>4,tugging:k==='root'&&s.charge,ladder:k==='bean'&&s.held,projectile:s.shot,echoes:[]}))draw('runner',t)});
  c.restore();
  world('flush',c,true)
  if(k==='torch'){const light=c.createRadialGradient(s.x,-1,1,s.x,-1,4.2+s.p*4);light.addColorStop(0,'#06042200');light.addColorStop(1,'#070822da');c.fillStyle=light;c.fillRect(0,-9,16,10)}

@@ -1,6 +1,6 @@
 import {dawn,lightRoad} from './horizon.ts'
 import {caption,veil,safeTop,ink,signFilter,signTop,world,painter,headroom} from './art.ts'
-import {robe,rearHero,dress} from './costume.ts'
+import {robe,rearHero,dress,stride} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
 const rooftop = { start: 33, end: 38, halfWidth: 1.05, height: 3.6 }
@@ -11,7 +11,7 @@ export function pilgrimage(main:any,signal:(k:string,data?:any)=>void,finish:()=
  const river=main.level===1
  const objects:Relic[]=[]
  function add(z:number,x:number,k:string,label:string,art='crate',y=0){objects.push({z,x,k,label,art,y,used:false,timer:0})}
- const s={wellOpening:0,lean:0,logTime:0,crumbFlight:0,liftY:0,relic:false,momentum:0,dyed:0,deflect:0,flipped:0,waitFuse:false,fuse:0,t:0,z:0,x:0,vx:0,y:0,v:0,jumps:0,spin:0,cool:0,double:false,slam:false,dye:0,guide:0,waiting:false,slide:0,boost:0,check:0,bank:0,gold:0,deaths:0,cart:-30,tunnel:false,tx:1,feathers:0,elapsed:0,crumbs:0,freeze:0,gates:0,saved:0,grace:0,flash:'',ttl:0,tip:'',done:false,gem:false,roof:0,slow:0}
+ const s={wellOpening:0,push:0,lean:0,logTime:0,crumbFlight:0,liftY:0,relic:false,momentum:0,dyed:0,deflect:0,flipped:0,waitFuse:false,fuse:0,t:0,z:0,x:0,vx:0,y:0,v:0,jumps:0,spin:0,cool:0,double:false,slam:false,dye:0,guide:0,waiting:false,slide:0,boost:0,check:0,bank:0,gold:0,deaths:0,cart:-30,tunnel:false,tx:1,feathers:0,elapsed:0,crumbs:0,freeze:0,gates:0,saved:0,grace:0,flash:'',ttl:0,tip:'',done:false,gem:false,roof:0,slow:0}
  
  let featherShieldGranted=false
  const heard=new Set<Relic>()
@@ -216,6 +216,7 @@ export function pilgrimage(main:any,signal:(k:string,data?:any)=>void,finish:()=
   if(river)return floatStep(dt,axis,action)
   if(s.tunnel){
    say('Salta al arco de salida. Entrada te devuelve al pozo.')
+   s.push=axis
    s.tx=clamp(s.tx+axis*4*dt,0,12)
    if(s.tx>5&&s.tx<7&&s.y<.4)s.tx=axis>=0?5:7
    if(s.tx<.25||s.tx>11.7){if(s.tx<1)for(const p of objects)if(p.k==='well'||p.k==='pit')p.used=false;
@@ -383,18 +384,20 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   box(x-width/2,y-f,width,1.6*f,color,6);text(str,x,y+.14*f,f,'#ffefcd')
  }
  if(night){
-  const a=w/14,cellar=painter?.back(c,w,h,main.level,99,0,0)&&painter.slab(c,-u,base,w+2*u,h,u,main.level,0,99)
-  if(!cellar)for(let j=0;j<16;j++){box(a*j,base,a-2,h,'#19203c');line('#466074',3,a*j,base,a*j+a,base)}
+  // The well room is wider than an upright phone: the picture walks along with him, so both arches are seen whole.
+  const a=Math.max(w/14,u*.86),side=u*.75,room=14*a+2*side,look=clamp(a*(1+s.tx)+side-w/2,0,Math.max(0,room-w)),X=(v:number)=>v*a+side-look+Math.max(0,w-room)/2
+  const cellar=painter?.back(c,w,h,main.level,99,look*.5,0)&&painter.slab(c,-u,base,w+2*u,h,u,main.level,look,99)
+  if(!cellar)for(let j=-1;j<16;j++){box(X(j),base,a-2,h,'#19203c');line('#466074',3,X(j),base,X(j)+a,base)}
   for(const j of [1,13]){
-   const door=j*a
+   const door=X(j)
    if(cellar){at(door,base,u*.0145,()=>draw('arch'));tag(j===1?'entrada':'salida',door,base-u*3);continue}
-   const middle=clamp(door,55,w-55)
    box(door-a*.8,base-u*2,a*1.6,u*2,'#0b122b',a*.6)
-   line('#879cb9',2,middle,base-u*2.75,door,base-u*2.1)
-   tag(j===1?'entrada':'salida',middle,base-u*3)
+   tag(j===1?'entrada':'salida',door,base-u*3)
   }
-  if(!cellar||!painter!.slab(c,6*a,base-u*.4,2*a,.4*u,u,main.level,0,99))box(6*a,base-u*.4,2*a,.4*u,'#bc7954')
-  at(a*(1+s.tx),base-s.y*u,u*.014,()=>draw('runner',s.t));return
+  if(cellar)at(X(7),base+u*.05,u*.0135,()=>draw('boulder'));else box(X(6),base-u*.4,2*a,.4*u,'#bc7954')
+  const go=stride(s,s.tx,s.t,s.push),x=X(1+s.tx)
+  oval(x,base,u*.4,u*.09,'#0d0a2466')
+  at(x,base-s.y*u,u*.014,()=>{c.scale(go.dir,1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:go.vx,front:false,spin:s.spin}))draw('runner',s.t)});return
  }
  dawn(c,w,h,h*.22,s.z,river)
  if(world('road',c,w,h,g,true,{...ink(c),sign:caption,top:safeTop(w,h),veil:(color:string,on:boolean,much:number)=>veil(c,w,h,color,on,much),hero:dress.paint?(x:number,y:number,k:number,t:number,wet:boolean)=>rearHero(c,s,x,y,k,t,wet):null}))return
@@ -434,6 +437,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   }
   if(j%5===0)for(const l of [-4,4])at(mid+l*project(d),horizon+(deep/u)*project(d),project(d)*.015,()=>{if(river&&land){if(j%10===0){c.translate(l*24,0);draw('art:r-swamptree:270')}else draw('art:r-reedpond:150')}else if(river){oval(0,0,79,24,'#508552');for(let n=-2;n<=2;n++)line('#91b25d',6,n*17,0,n*20,-40-20*Math.cos(j+n))}else draw('house',s.t)})
  }
+ if(land&&!river)for(const o of [...objects].reverse())if(o.k==='gap'&&o.z-s.z<30&&o.z+4-s.z>-4)painter!.pit(c,'roof',-3,3,o.z-s.z,o.z+4-s.z,s.z,(x,y,f)=>{const l=project(f);return{x:mid+x*l,y:horizon+(deep/u-y)*l,l}},h)
  if(land)painter!.mist(c,main.level,w,h,horizon+(deep/u)*project(34));else lightRoad(c,w,h,horizon+(deep/u)*project(35),river)
  if(river&&s.z>50&&s.z<82){
   for(const [index,offset] of [0,.7,1.4].entries()){

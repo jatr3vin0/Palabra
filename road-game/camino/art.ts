@@ -14,6 +14,8 @@ export interface Painter{
  walled(road:number):boolean
  wall(c:CanvasRenderingContext2D,road:number,side:number,v:number,z:number,p:(x:number,y:number,d:number)=>{x:number,y:number,l:number}):void
  solid(c:CanvasRenderingContext2D,road:number,col:string,u:number,x:number,y:number):boolean
+ /** A hole in a road that runs away from us: far wall, side walls, darkness, broken rim. Drawn after the ground, before the things. */
+ pit(c:CanvasRenderingContext2D,look:'roof'|'earth'|'stone',a:number,b:number,near:number,far:number,z:number,p:(x:number,y:number,d:number)=>{x:number,y:number,l:number},bottom:number):boolean
  ladder(c:CanvasRenderingContext2D,x:number,y0:number,y1:number,w:number):boolean
  jet(c:CanvasRenderingContext2D,x:number,y0:number,y1:number,w:number,t:number):boolean
  edge(road:number,i:number,side:number):null|[thing:string,x:number,size:number]|false
