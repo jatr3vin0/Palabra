@@ -847,17 +847,11 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           const k = live >= 0 ? live : blind ? (lane === 2 ? paid.findLastIndex((x) => !x) : paid.findIndex((x) => !x)) : wrong ? (request + 1) % route.length : request;
           if (k >= 0) {
             const j = route[k][live < 0 ? 0 : paths[k].length];
-            input(
-              cursor % size !== j % size
-                ? cursor % size < j % size
-                  ? "right"
-                  : "left"
-                : cursor !== j
-                  ? cursor < j
-                    ? "down"
-                    : "up"
-                  : null,
-            );
+            // The long street runs down the screen when the phone turns.
+            const across = cursor % size !== j % size;
+            const vertical = state.turned ? across : !across;
+            const forward = across ? cursor % size < j % size : cursor < j;
+            input(cursor === j ? null : vertical ? (forward ? "down" : "up") : (forward ? "right" : "left"));
           }
         }
       } else if (id === "crucigrama") {

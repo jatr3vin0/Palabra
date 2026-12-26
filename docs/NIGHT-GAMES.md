@@ -2,7 +2,7 @@
 
 | Game | R1 | R2 | R3 | R4 | Last commit subject |
 | --- | --- | --- | --- | --- | --- |
-| conecta | ✓ | ✓ | | | conecta: ten different levels, power a city by rail |
+| conecta | ✓ | ✓ | ⚠ | | conecta: hold through bends and restore power after a blackout |
 | parejas | ✓ | ✓ | | | parejas: ten different levels, dive for treasure with sonar |
 | bandejas | ✓ | ✓ | | | bandejas: ten different levels, run the market and ring the tip bell |
 | aviones | ✓ | ✓ | | | aviones: ten different levels, bank into the rescue and strike the fleet |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | ⚠ | | | crucigrama: ten different levels, spell a bridge past the rising tide |
 
 ## For Claude
+
+- Conecta R3, L7 portrait. In `src/quest/data/pics.txt` line 294 the blue embrace for *el consuelo* read as a sofa to me. I chose an adult with a child twice instead and lost. Suggest a close-up of one person consoling another, with faces and arms recognizable at 50 px.
 - Crucigrama, same games/screen.ts:199,282–283 and games/coach.ts:158 strip overlap at 1/5/10. WebKit L5 upright also emitted a ResizeObserver notification after the win. Check Fit.tsx:9 and QuestApp.tsx:431. Cold WebKit L10 had no named boombig at the flag, see sound.ts:47–51,68–73.
 - Hamburguesa, games/coach.ts:261, games/radio.ts:18–23, src/lib/voice.ts:386–392. Cold WebKit L10 after unlock, one initial barco in the call log, same clip ended at 2681 and 3756 ms, both 0.672 s before the answer, no speaker tap. Check first-clip queue deduplication. At sound.ts:47–51,68–73 warm gong too. Both wins had the bell graphic but no named gong start.
 - Excava, src/lib/voice.ts:426–464 and sound.ts:47–51,68–73. Cold WebKit L10 uva showed playing, abort at time zero, playing, then exactly one 0.6 s completion. Check initial unlock on device. No named boombig start at final release in this capture either. Warm it alongside the kit.
@@ -1571,3 +1573,26 @@ Added a short settle or lift on the wide racks, immediate taps remain. Diagonal 
 140/140 contracts. Reckless L1 and 10 had 3 and 8 scored misses and no wins. Viewed both ten sheets, 12 normal outcomes and all phone levels. WebKit phone with atlas substitution 10/10. Portrait inspections, NOPIC, stretch, src and FAST clear. All three landscape inspections still flag the shared confirmation. Stock taps originally produced none on the clue. Updated strategy to use the spoken spelling and displayed keys, requiring an actual correct answer. One S was unavailable in L10. Wait only for a red key to cool, fail if it is missing. L10 passed three immediate repeats.
 
 Updated WebKit tap strategy 10/10. Three more normal-speed L5 portrait losses and wins without the observer warning. The original phone sweep and normal outcomes included the build before the final camera clamp.
+
+## Round three
+
+WebKit portrait, game clock. I chose matches on screenshots. The input driver follows the words from the narrator playback events using the visible matches, with 350 ms reaction steps and deliberate errors about once in five choices. No route, correct-answer index or solver used to choose. Results read after the run. The gap column gives the longest measured interval between inputs, including holds and startup, as a conservative proxy for inactivity during play. It excludes the end animation. It does not measure still frames or establish audio quality.
+
+### conecta
+
+| Level | Result | Seconds | Hearts | Gap s | Wrong | Observation |
+|---|---|---:|---:|---:|---:|---|
+| 1 | Win | 29.66 | 1 | 1.20 | 2 | Tap trial before repairs |
+| 2 | Win | 28.29 | 1 | 1.40 | 2 | Tap trial before repairs |
+| 3 | Loss → win | 27.62 → 35.81 | 0 → 2 | 1.05 → 2.10 | 3 | First repair trial |
+| 4 | Loss → win | 26.24 → 38.26 | 0 → 2 | 1.05 → 2.45 | 3 | Bridges now stay inside cells |
+| 5 | Loss → win | 26.64 → 37.55 | 0 → 2 | 1.05 → 2.45 | 3 | Castle reached |
+| 6 | Win | 34.75 | 2 | 2.45 | 3 | Extra decoy present |
+| 7 | Loss → win | 29.86 → 44.72 | 0 → 2 | 2.45 | 5 → 4 | Ambiguous embrace. Replay on wider board with different words |
+| 8 | Win | 40.53 | 2 | 2.45 | 4 | Volcano before transpose |
+| 9 | Win | 43.33 | 2 | 2.45 | 4 | City before transpose |
+| 10 | Win → win | 40.88 → 42.58 | 2 → 1 | 2.45 | 4 → 5 | Extra deliberate rejection on new board |
+
+Three losses at twelve correct showed the longer circuits gave no recovery. Four clean links can now repair a heart, limited to one repair per eight goal words rounded up. Hold a destination through bends or trace by hand. A turn cue follows a committed choice and the rejected station stays outlined until the prompt changes. Portrait projects the long street vertically for five wider columns. Updated contract driver directions to follow the visible axis, no assertion changes. Both ten sheets reviewed before and after. Runs above are faster than the intended beginner pace because the visible board is matched in advance and a held destination takes bends automatically. Long unbroken words still shrink.
+
+Source type check clear. Contracts 80/80 upright and 80/80 armored sideways. WebKit taps 10/10. Inspectors clear including NOPIC and stretch. No FAST sound. Reckless 0/6 wins, five losses and one timeout. Supplementary WebKit phone sweep with the atlas preflight substitution still running at commit.
