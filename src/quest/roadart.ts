@@ -10,8 +10,7 @@ import { chasm } from "./games/paint";
 import castJson from "./data/cast.json";
 import roadsJson from "./data/roads.json";
 import thingsJson from "./data/road-things.json";
-import { drawPic, picReady } from "./pictos";
-import { ALL_WORDS } from "./words";
+import signsJson from "./data/signs.json";
 type G = CanvasRenderingContext2D;
 type Thing = [kind: "art" | "cast" | "road", name: string, x: number, y: number, w: number, h: number, flags: string];
 const THINGS = roadsJson as unknown as Record<string, Thing>, CAST = castJson as unknown as Record<string, [number, number, number]>, USED = thingsJson as unknown as Record<string, string[]>;
@@ -270,14 +269,21 @@ function slab(g: G, x: number, y: number, w: number, h: number, u: number, road:
   return bar(g, ledge, x - u * 0.05, y - u * 0.06, w + u * 0.1, top === 1 ? u * 0.62 : Math.min(u * 1.05, Math.max(u * 0.7, h * 1.15)));
 }
 /** Water, mud or lava between two shores, with a moving edge of light. */
-function pool(g: G, x: number, y: number, w: number, h: number, u: number, ox: number, t: number, kind: "water" | "mud" | "lava"): boolean {
+function pool(g: G, x: number, y: number, w: number, h: number, u: number, ox: number, t: number, kind: "water" | "mud" | "lava", road?: number): boolean {
   if (x > 3000 || x + w < 0) return true;
   const l = Math.max(x, -u), r = Math.min(x + w, 3000);
   g.save(); g.beginPath(); g.moveTo(l, y + h); for (let a = l; a < r + 6; a += 6) g.lineTo(Math.min(a, r), y + Math.sin((a + ox) / (u * 0.45) + t * 2.4) * u * 0.05); g.lineTo(r, y + h); g.closePath(); g.clip();
   const ok = drawGround(g, kind === "mud" ? "earth" : kind === "lava" ? "lava" : "river", l, y - u * 0.1, r - l, h, { size: u * 6, ox: -ox + Math.sin(t * 0.5) * u * 0.6, oy: y + t * u * 0.12, squash: 0.6 });
   if (ok) { if (kind === "mud") { g.fillStyle = "rgba(52,74,30,.45)"; g.fillRect(l, y - u, r - l, h + u); } const d = g.createLinearGradient(0, y, 0, y + u * 4); d.addColorStop(0, "rgba(255,255,255,.4)"); d.addColorStop(0.05, "rgba(255,255,255,0)"); d.addColorStop(1, "rgba(6,20,50,.55)"); g.fillStyle = d; g.fillRect(l, y - u * 0.1, r - l, h);
     if (h < u * 1.6 && kind !== "lava") { const e = g.createLinearGradient(0, y, 0, y + h); e.addColorStop(0.25, "rgba(4,24,52,0)"); e.addColorStop(1, "rgba(4,24,52,.72)"); g.fillStyle = e; g.fillRect(l, y, r - l, h); for (const [a, b] of [[x, x + u * 0.3], [x + w, x + w - u * 0.3]]) { const q = g.createLinearGradient(a, 0, b, 0); q.addColorStop(0, "rgba(4,20,44,.6)"); q.addColorStop(1, "rgba(4,20,44,0)"); g.fillStyle = q; g.fillRect(Math.min(a, b), y - u * 0.1, u * 0.3, h + u * 0.1); } } } // a small basin: dark at the bottom and along its walls
-  g.restore(); return ok;
+  g.restore();
+  if (ok && road !== undefined && h > u * 1.6) for (const [a, out] of [[x, -1], [x + w, 1]]) { // a deep basin has walls of stone, it is not a block of water standing in the air
+    const b = u * 0.42, q = out < 0 ? a - b : a, top = y - u * 0.22, pat = q > 3000 || q + b < 0 ? null : groundPattern(g, (EARTH[road] ?? ["", "earth"])[1]); if (!pat) continue;
+    const k = (u * 5) / 640; pat.setTransform(new DOMMatrix([k, 0, 0, k, q, y])); g.save(); g.beginPath(); g.roundRect(q, top, b, h + u * 3, [u * 0.1, u * 0.1, 0, 0]); g.fillStyle = pat; g.fill();
+    const s = g.createLinearGradient(q, 0, q + b, 0); s.addColorStop(0, out < 0 ? "rgba(255,255,255,.28)" : "rgba(8,16,40,.5)"); s.addColorStop(0.5, "rgba(0,0,0,0)"); s.addColorStop(1, out < 0 ? "rgba(8,16,40,.5)" : "rgba(255,255,255,.2)"); g.fillStyle = s; g.fill(); g.lineWidth = Math.max(1.5, u * 0.04); g.strokeStyle = "rgba(20,12,34,.55)"; g.stroke();
+    g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(q - u * 0.05, top, b + u * 0.1, u * 0.09); g.restore();
+  }
+  return ok;
 }
 /** A hole in the ground of a chapter seen from the side: the same one as in the games (games/paint.ts, chasm). */
 function shaft(g: G, road: number, x: number, y: number, w: number, h: number, u: number, ox: number): boolean {
@@ -294,31 +300,15 @@ function spike(g: G, x: number, y: number, w: number, h: number, down: boolean, 
  * A SIGN CARRIES THE PICTURE OF ITS OWN WORD (owner, 26 Dec: "rápido looks like a path"): what stands under a sign is a lever, a gate, a flag; what the word means is shown by our painting of that word.
  * What the sign says -> the word whose painting it gets (1 = the same word). Left out on purpose: names of things that stand right there (mapa, cofre) and words that mean something else on the roads (control, prueba, alto = stop).
  */
-const SIGNS: Record<string, string | 1> = {
-  abajo: 1, abierta: "abierto", abierto: 1, abre: "abrir", agárrate: "agarrar", aire: 1, amanecer: 1, apaga: "apagar", apagado: 1, arriba: 1, atajo: 1, ayuda: 1, azul: 1, baja: "bajar",
-  barre: "barrer", caliente: 1, carga: 1, centro: 1, cerca: 1, cerrada: 1, cerrado: "cerrar", cierra: "cerrar", comiendo: "comer", corre: "correr", corta: "corto", corto: 1, cruza: 1,
-  cuerda: 1, cueva: 1, cuidado: "peligro", curado: "curar", curar: 1, debajo: 1, dentro: 1, derecha: 1, descansa: "descansar", descanso: 1, despacio: 1, despierta: "despertar", despierto: 1,
-  detrás: 1, difícil: 1, dorada: 1, dos: 1, duerme: "dormir", duro: 1, empuja: "empujar", encendido: 1, enciende: "encender", encima: 1, entrada: 1, entrega: 1, espera: 1, excelente: 1,
-  explota: "explotar", falsa: "falso", "falta llave": "llave", frena: "frenar", frágil: 1, frío: 1, fuerte: 1, gira: "girar", grande: 1, guardián: "guardia", hondo: "profundo", huerto: 1,
-  huye: "huir", izquierda: 1, lanza: "lanzar", larga: "largo", largo: 1, lento: 1, libertad: 1, libre: 1, limpio: 1, lista: "listo", listos: "listo", llave: 1, lleno: 1, lleva: 1,
-  llueve: "lluvia", lluvia: 1, mojado: 1, orilla: 1, paciencia: 1, paciente: 1, para: "parar", peligro: 1, pequeño: 1, pesado: 1, peso: 1, polen: 1, polvo: 1, primero: 1, protección: 1,
-  recoge: "recoger", rescata: "rescatar", rojo: 1, romper: 1, rota: "roto", rápido: 1, río: 1, salida: 1, salta: "saltar", "se abre": "abrir", "se levanta": 1, seco: 1, segundo: 1, seguro: 1,
-  sendero: 1, silencio: 1, sol: 1, sombra: 1, suave: 1, sube: "subir", sucio: 1, sótano: 1, tarde: 1, techo: 1, tercero: 1, tira: "jalar", tres: 1, tumba: 1, uno: 1, vacío: 1, vapor: 1,
-  ve: 1, velocidad: 1, ven: 1, verdad: 1, verde: 1, viento: 1, árbol: 1,
-};
-const signPics = new Map<string, string>(), signKey = (said: string): string => said.toLowerCase().replace(/·.*|[¡!¿?.\d↑↓→←✓:]/g, "").trim();
-function signPic(said: string): string {
-  if (!signPics.size) { const own = new Map<string, string>(); for (const w of ALL_WORDS) { const k = w.es.toLowerCase().replace(/^(el|la|los|las|un|una) /, ""); if (w.emoji.startsWith("pic:") && !own.has(k)) own.set(k, w.emoji); } for (const [k, v] of Object.entries(SIGNS)) signPics.set(k, own.get(v === 1 ? k : v) ?? ""); }
-  return signPics.get(signKey(said)) ?? "";
-}
-/** Has this sign a painting, and is it on the phone? (Asking fetches it; the sign grows by the picture as soon as it is there.) */
-const knows = (said: string): boolean => { const p = signPic(said); return !!p && picReady(p); };
-const word = (g: G, said: string, x: number, y: number, size: number): void => { const p = signPic(said); if (p) drawPic(g, p, x, y, size); };
+const signKey = (said: string): string => said.toLowerCase().replace(/·.*|[¡!¿?.\d↑↓→←✓:]/g, "").trim(), SIGNS = signsJson as Record<string, number>, SIGN = 96;
+/** Has this sign a painting? (All of them are on one small sheet, fetched before the road opens.) */
+const knows = (said: string): boolean => signKey(said) in SIGNS && !!artPic("road/signs");
+function word(g: G, said: string, x: number, y: number, size: number): void { const i = SIGNS[signKey(said)], im = i === undefined ? null : artPic("road/signs"); if (im) g.drawImage(im, (i % 12) * SIGN, Math.floor(i / 12) * SIGN, SIGN, SIGN, x - size / 2, y - size / 2, size, size); }
 // ---- before a road opens ----------------------------------------------------------------------------------------------------------------------------------------------------------
 /** Fetches what a road shows (its land, ground, ledges and things); done when all is there, or after `most` ms: a slow line never locks the door. */
 export function warmRoad(road: number, most = 6000): Promise<void> {
   const [ledge, ground] = EARTH[road] ?? ["platgrass", "earth"], run = RUN[road], first = [`bg/${landOf(road)}`, ...(run ? [`bg/ter-${run[0]}`, `bg/ter-${run[1]}`] : [`bg/ter-${ground}`]), `art/${ledge}`, ...Object.values(ROOMS[road] ?? {}).map((n) => `bg/${n}`)];
-  const all = [...first, ...(USED[road] ?? []).flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
+  const all = ["road/signs", ...first, ...(USED[road] ?? []).flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
   if (!run) all.push("art/r-ladder"); if (road === 36 || road === 21) all.push("art/stalagmite"); if (road === 27) all.push("art/crystal"); for (const n of LANE[road] ?? []) if (/^[a-z]+$/.test(n)) all.push(`bg/ter-${n}`); if (LANE[road] || road === 29) all.push("art/edge-lava", "art/edge-earth", "art/wave-front");
   for (const n of beside) all.push(`art/${n.split(":")[1]}`);
   for (const n of run ? ["river", "roof", "marble", "wood", "earth", "meadow", "snow", "cave"] : ["river", "cave"]) artPic(`bg/ter-${n}`); for (const n of ["bg/cave", "art/platstone", "art/r-arch", ...(run ? ["art/edge-roof", "art/edge-earth", "art/edge-stone"] : []), ...([3, 29, 34, 35].includes(road) ? ["art/edge-lava", "art/edge-earth", "art/edge-stone", "art/wave-front"] : [])]) artPic(n); // for later on the road: not waited for
