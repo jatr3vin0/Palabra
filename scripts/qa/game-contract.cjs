@@ -750,9 +750,11 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         const { x, y, wells, gate, live, unlocked, targets, immune, t } = state;
         const dest = unlocked
           ? gate
-          : live && !blind
-            ? wells[pick()]
-            : { x: 360 + 200 * Math.cos(t), y: 430 + 120 * Math.sin(t) };
+          : state.relay
+            ? state.relay
+            : live && (!blind || floor !== undefined)
+              ? wells[blind ? floor : pick()]
+              : { x: 360 + 200 * Math.cos(t), y: 430 + 120 * Math.sin(t) };
         if (targets.some((f) => f.age > 0 && Math.hypot(f.x - x, f.y - y) < 105) && !immune) input();
         if (frames % 3 === 0) {
           if (Math.abs(x - dest.x) > 8) input(dest.x > x ? "right" : "left");
@@ -1151,7 +1153,7 @@ if (require.main === module)
           if (process.env.LEVELS === "1-10" || [1, 5, 10].includes(level)) {
             for (const pack of ["long", "short", "text"]) cases.push({ id, level, test: "B", pack });
             // Keep the existing blind probes and camp each thermal or winch floor.
-            if (id === "justa" || id === "invasores")
+            if (id === "justa" || id === "invasores" || id === "neon")
               for (const floor of [0, 1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });

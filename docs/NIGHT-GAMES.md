@@ -32,7 +32,7 @@
 | aventura | ✓ | ⚠ | | | aventura: ten different levels, ride the cache trail into the dragon duel |
 | barriles | ✓ | ⚠ | | | barriles: ten different levels, reverse the barrels and hammer through the rescue lock |
 | invasores | ⚠ | ⚠ | | | invasores: ten different levels, crack the escort shells and link three prism cannons |
-| neon | ✓ | | | | neon: own sounds, clean field |
+| neon | ✓ | ⚠ | | | neon: ten different levels, thread the live wire through moving beacons |
 | bloques | ✓ | | | | bloques: own sounds, clean field |
 | campanas | ✓ | | | | campanas: own sounds, clean field |
 | gemas | ✓ | | | | gemas: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Neón L10, word pictures. The prompt toca offered a hand touching a puppy and a drum. Both have a plausible reading. Review that combination in the shared distractor selection. The game uses the supplied choices unchanged.
+- Neón L10, sound.ts:47–51,68–73. In a cold WebKit victory field, glock and power started, no named open, thunder or warp buffer start for the guardian and escape. Please include these in shared sound warmup.
 - Invasores R2, padStart.ts:192,206–207,221–224. Captured frame 104 with the demo across all three no-picture labels and again sideways across three pictures, clear at 116. NOPIC called “and you?” blank once in three samples. It was painted beneath the fade. Finish fading before starting. In sound.ts:47–51,68–73, fresh L10 reached confetti without a named power or boombig playback. Include both in the warmup.
 
 - Barriles and Zona. sound.ts:47–51,68–73. In fresh WebKit L10 victories the Barriles return and cage release had no named boombig, key or open starts. Plank and cheer did start. In Zona only two coins and two levelup starts across three sectors. Please include the first takes in shared warmup, especially one-off finale sounds.
@@ -956,3 +958,28 @@ Three waves. Follow the sights and break the orange ring before the attacker fir
 Found an armored exploit outside the usual tests. Fighting normally and always choosing the middle bay won 46/200. The three crystals now break on paid misses. Four consecutive repairs recover a prism and a missing heart. Same middle strategy won 0/200. Added three separate camping cases per level to the contract alongside the unchanged weaving case, which still checks six-second reminders. Only that case leaves a word unanswered for six seconds. A lucky guess is still possible. The periodic error probe (third call and every fifth after it, otherwise precise combat) went from 12/30 wins to 30/30. Fresh saves at 1, 5 and 10 kept all hearts and crystals after the first miss, lost one each after the second, restored both on the fourth hit. On all ten levels I tested rotation and two 35 s simulated waits with WebKit picture taps, two answers and three hearts. Six reckless losses, no crashes while the word was up. Watch the step from reef to lab in round three. Lab fights ended ten seconds sooner.
 
 Reviewed both ten-level sheets, 40 phone captures and WebKit wins and losses at 1/5/10 both ways. Contracts 200/200, WebKit taps 10/10 and phone 10/10 with the atlas preflight substitution. Source types and aspect ratios clean. Five of six standard inspections clean, one landscape and one NOPIC overlap during the demo, see above. Switch warns, glass breaks, thunder marks shutdown, power and boombig lead to confetti. 686/686 nonzero running sources in the accelerated sample. All 16 Spanish calls on the L10 win completed without overlap, 86–336 ms to start. Missing cold cues flagged above.
+
+### Neón · round two
+
+On subió the pulse erased everything nearby before the trail could do much. The next three choices arrived while I was still looking for somewhere to go. Same blue horizon in every world. The ship could be pulled into a well without steering. Real-time clears took 26–35 s. Considered drawing closed loops, racing a ghost and routing lightning between beacons. Chose the beacons because they give a new pilot a destination while letting a practiced one drag the live wire through enemies for gems.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|
+|1|City, four lamps around the perimeter|yes|62|3|
+|2|Lagoon, cross the center five times to blue gems|yes|59|3|
+|3|Peaks, star circuit between ice rocks and flanking bats|yes|77|3|
+|4|Ruins, alternating diagonal and vertical jewel runs|yes|75|3|
+|5|Laboratory, battery discharges knock back the sentry|yes|68|3|
+|6|Cave, crystals slide across the route|yes|73|3|
+|7|Volcano, red rocks and charging bombs|yes|83|3|
+|8|Waterworks, moving lightning in two axes|yes|79|3|
+|9|Space, violet relay with a second flank|yes|91|3|
+|10|Station, rotating battery route, alien shield and portal collapse|yes|84|3|
+
+Correct docking turns flight into a live circuit. Lights move from the ship to the next beacon, dots count the remaining legs. Tapping a moving beacon tracks it. Draw the trail through pursuers to pull in their stars. Last link hits the guardian. On WebKit L10 I flew from derecha to three batteries. In a separate finale I tapped the hand touching the dog for toca, watched the commander spin out and tapped the portal to win. The drum distractor was also plausible for toca.
+
+Removed passive suction. The four-second grace period uses real time. Reckless steering took six crash hearts at L1 and nine at L10, all during active movement. Six idle tests lost none. All 10 simulated WebKit pointer runs won after rotation and a 35 s opening wait. The first extra L3 run stalled when my probe compounded canvas scaling. Resetting the transform each frame as engine.ts:308 does fixed that probe. No retry taps in the final sweep.
+
+Always choosing the middle with armor originally won 21/100. A paid error now empties the pulse bank and heats the wire, completing routes cools it. Full overload collapses the circuit. Retest 0/100. Kept the original orbit test and added all three fixed choices. All 30 probes with a miss every fifth call after two successes still won. On new saves at 1, 5 and 10, the free miss left the wire cold and the next raised heat by 40. Three routes later it was 10 and the fourth correct dock restored the missing heart.
+
+Contracts 200/200, WebKit taps and phone 10/10 each with the atlas preflight correction. Source types, six inspections, no-picture, sound rate and stretch clean. Viewed both sheets and all 40 phone captures. WebKit real-time win and loss at 1, 5 and 10 in both orientations before the final heat change. Measured 714/714 running nonzero sources and all 16 L10 calls finished without overlap. Glock on contact, power at circuit completion, fire on short, warp at escape. Cold first-use sound gaps above.
