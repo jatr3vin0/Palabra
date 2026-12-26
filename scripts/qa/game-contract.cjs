@@ -296,7 +296,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           act = false;
         if (!read && wait <= 0 && !saved) {
           const goal = c.progress >= c.goal ? { L: 4, x: 639 }
-            : blind && floor ? prizes.find(q => q.L === floor)
+            // The introductory scaffold has three live floors. Keep the
+            // fourth camper moving toward the highest available winch.
+            : blind && floor ? prizes.find(q => q.L === Math.min(prizes.length, floor))
             : prizes[blind ? 0 : pick()];
           if (clim) ay = lad < goal.L ? -1 : 1;
           else if (L !== goal.L) {

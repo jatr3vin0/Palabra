@@ -30,7 +30,7 @@
 | ladrillos | ✓ | ⚠ | | | ladrillos: ten different levels, bank through ten forts to free the prisoners |
 | zona | ⚠ | ⚠ | | | zona: ten different levels, escort the squadron and break the flagship with the last word |
 | aventura | ✓ | ⚠ | | | aventura: ten different levels, ride the cache trail into the dragon duel |
-| barriles | ✓ | | | | barriles: own sounds, clean field |
+| barriles | ✓ | ⚠ | | | barriles: ten different levels, reverse the barrels and hammer through the rescue lock |
 | invasores | ⚠ | | | | invasores: own sounds, clean field |
 | neon | ✓ | | | | neon: own sounds, clean field |
 | bloques | ✓ | | | | bloques: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Barriles and Zona. sound.ts:47–51,68–73. In fresh WebKit L10 victories the Barriles return and cage release had no named boombig, key or open starts. Plank and cheer did start. In Zona only two coins and two levelup starts across three sectors. Please include the first takes in shared warmup, especially one-off finale sounds.
 
 - Aventura. scripts/inspect/games.cjs:23 always picks 0,0, even for NOPIC. scripts/inspect/ten.cjs:18 cycles worlds, repeating 1 and 2 at 9 and 10. scripts/inspect/stretch.cjs:18 combines two stage indices. Match QuestApp.tsx pickLevel and phone-check by using Math.floor((level-1)/4) and (level-1)%4. Forward the no-picture pool too. Verified with temporary copies outside the repo. Compare the first ten stages with the stock sheet.
 - Aventura L6. src/lib/voice.ts:426–464. WebKit flagged one missing playing event for casa under load. Three new phone runs passed. Check actual source and readyState on each attempt, since a later play event alone does not identify which clip started.
@@ -907,3 +909,26 @@ The sprint already remembered the selected picture. It was the runway position t
 WebKit sampled 698/698 nonzero running sources. All ten words completed in the L10 win, no overlap, 185–580 ms from request to playback. Water steps ducked to 0.36. Phone with atlas substitution flagged casa on L6. Three consecutive L6 passes on retry. Source checks clear.
 
 Targeted L6 WebKit replay with five learned words. Both casa calls played the exact clip after 79 and 70 ms. All nine completed without overlap. No known cause for the first miss. Reviewed the two extra sheets in actual map order. Both sets of inspections clear, including L10 without pictures and 35 kinds in the corrected stretch run. No FAST.
+
+### Barriles · round two
+
+Played 1, 5 and 10 both ways. I swung to barato and me levanto but the ogre hardly reacted, all ten towers were the same building and a tap just below the prompt could silently disable hammers. The touch route took only 31–47 seconds in the simulated direct runs while manual climbing took 77–126. Two armored blind wins in 500, both L1 after eight or more misses. Considered building the scaffold as you climb, running from a flood and using the winch to break the gaoler’s hold. Chose the counterattack. The return trip should be a playable strike with its own reward.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Worksite, three winches and return strike|yes|101|3|
+|2|Jungle, wooden beams and shells dropping down ladders|yes|93|3|
+|3|Snowbank, four winches and paired snowballs|yes|106|3|
+|4|Mine conveyors, falling stones and a second drop|yes|96|3|
+|5|Waterworks, blue dragon launching paired raids every second throw|yes|117|3|
+|6|Lab, switchback ladders, conveyors and spark bombs|yes|117|3|
+|7|Lava tower, red dragon, moving fire and bouncing rock|yes|122|3|
+|8|Orbital platforms, iron balls and fire without the bounce|yes|116|3|
+|9|Castle, mixed conveyor, bounce, fire and ladder traps|yes|123|3|
+|10|Station, alien captain, bouncing bombs and collapsing rescue climb|yes|117|3|
+
+A steel return now strikes the guard. A tap during the swing powers it with a hammer and extra time. A damaged cable loses a link only if the engine took protection or a life. Three good pulls repair it. The last blow throws the guard off, breaks the cage and sends a flying key along the way to the prisoner. Removed the invisible hammer switch, made a single tap climb one ladder and checked the full crossing of a falling load past each rung. At L1 the fourth camper targets the highest of three live winches. Kept all four camper tests and the shuffled first option.
+
+In WebKit I swung to el pastor and tienen. First hammer press too early. Buffered it until the picture appears. The fast picture-only runs lasted 37–58 s, shorter than the manual climb and still a focus for round three. All ten won with three hearts after a 35 s simulated opening wait and rotation. Recovered in 30/30 extra runs with mistakes on the third and every fifth call thereafter. Blind wins fell from 2/500 to 0/500. Cues include rung clicks, terrain steps, ratchet, guard, anvil, plank, key and blast. Cold start issue above.
+
+Reviewed both ten-level sheets and the phone captures. Contracts 220/220, taps 10/10 and WebKit phone 10/10 with the temporary atlas preflight correction above. Six inspections, missing pictures, stretch and source types clean. Reckless play lost five and stalled once, including one crash during active play with the word visible. Buffered hammer 360/360. Fresh saves at 1/5/10 kept hearts and links on a first unfamiliar miss, lost one each on a repeat miss and recovered both after three hits. All 512 sampled sources had signal. The 16 victory-run calls played without overlap. I checked timing and signal, not listening quality. Cold boombig still needs the shared mixer fix.
