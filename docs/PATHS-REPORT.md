@@ -21,7 +21,7 @@
 | 19 El Palacio Hermoso | ✓ | review | — | — | ccf5db5a | 4·4·3·5·7·5 | 9·9·8·8·8·8 | 22/24 |
 | 20 El Valle de la Humillación | ✓ | review | — | — | bcbfd5b3 | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 21/24 |
 | 21 El Valle de Sombra de Muerte | ✓ | review | — | — | 4f1718b3 | 4·3·4·5·6·5 | 9·9·8·8·8·8 | 24/25 |
-| 22 La Cueva a la Salida del Valle | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
+| 22 La Cueva a la Salida del Valle | ✓ | review | — | — | ea73724f | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
 | 23 La Posada de Gayo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
 | 24 La Feria de la Vanidad | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
 | 25 El Tribunal de la Feria | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
@@ -434,11 +434,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The tiny silhouette on the other side is Faithful waiting for us.
 - Replay — Dive down after the wagon and climb the hidden column for shards. Catch the falling crystals.
 - Before — 320 s. Striking blue cave. Easy to walk straight past the throwing mark. A rock hit just before daylight. Generic purple gates.
+- After — 222–223 s. A tap clears the first ledge. The pilgrim scoops up the parcel and turns to throw. Crystal light takes the hit from loose rock.
+- Checks — Replayed 976 tasks under paired rules. 92 equipment cases, 24 policy runs, 6 wild runs, WebKit both ways, rotation and four shared runs passed. Server errors unchanged.
+- 1–3 — Tuyo has two clear written signs. One steer, one jump and the lit throw reached volvió in both touch runs. No guessing wins. Wrong choices correct in place.
+- 4–6 — 25 words heard at least three times, 33 gate decisions. Speech 27%, 859 ms minimum gap in films. The throw returns at the wall, web and roof. Retention untested.
+- 7–9 — Blue gems fly back into the ceiling with each answer. Crystals sweep past the two giants, then Faithful steps into the light. The first throw shows a clear arc.
+- 10–12 — The seed shrinks the hero for two crawls, as small as 29 px upright. No bar collisions. Short directions. I would replay to take the low route.
+- Open — Check the tiny passage on a physical phone. The small hero is intentional but might need stronger rim light.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| A tap fell short of the first ledge. Falling rock hit after the last word. | 22 | Keep lift through a short tap. The opening throw powers crystal protection in side.ts. | road-landing, paired minute under rock, refreshed tape |
 | Steam shakes a protected runner, flood can punish waiting repeatedly | 21, 30 | Separate vent bonus from hit state and cap the approaching wave in route.ts. | paired, minute at each flood and five jump pairs |
 | Burned after the sale | 20 | Shield reflects 15 fires. Three seals wait for the move in route.ts. | paired, road-vende, road-ear |
 | Orders still speaking after contact | shared | host.ts lights controls first and coaches on hesitation. Preserve the timed opening and set pieces. | road-ear now checks clip endings too. Allow a HUD poll after a portal. |
