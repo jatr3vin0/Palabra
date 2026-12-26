@@ -1,0 +1,138 @@
+// From the repo root: QUEST_URL=http://127.0.0.1:8150/ node scripts/inspect/app-film.cjs p ../before-p [seconds]
+// Road inputs come from PATHS (path-doors checkout) or the local origin/codex-paths ref.
+// Real clock, real media, fresh profile. No lesson, win, reward or save is injected.
+const fs = require('fs'), pw = require('playwright'), z = require('zlib')
+const [,, o, dir, limit='3600'] = process.argv, engine = process.env.BROWSER || 'chromium'
+const land = o === 'l', viewport = land ? { width:741,height:323 } : { width:393,height:750 }
+const read = f => {
+  const file = 'road-game/camino/'+f
+  return process.env.PATHS ? fs.readFileSync(process.env.PATHS+'/'+file) :
+    require('child_process').execFileSync('git',['show','origin/codex-paths:'+file],{maxBuffer:10e6})
+}
+const clips = JSON.parse(fs.readFileSync('public/voice-clips/manifest.json')).clips
+const names = Object.fromEntries(Object.values(clips).flatMap(group=>Object.entries(group).map(([s,f])=>[f,s])))
+const url = process.env.QUEST_URL || 'http://127.0.0.1:8150/'
+async function film() {
+  fs.mkdirSync(dir,{recursive:true})
+  const b = await pw[engine].launch(), p = await b.newPage({viewport, isMobile:true, hasTouch:true})
+  const errs=[]
+  p.on('pageerror',e=>{console.error(e.message); errs.push(e.message)})
+  await p.addInitScript(()=>{
+    window.__palabraQA=true
+    const play=HTMLMediaElement.prototype.play, seen=new WeakSet()
+    window.voices=[]; window.actions=[]
+    HTMLMediaElement.prototype.play=function(){
+      if(!seen.has(this)){
+        seen.add(this)
+        let v
+        const end=()=>{if(v){v.end=performance.now();v=null}}
+        this.addEventListener('playing',()=>{
+          end()
+          if(!this.currentSrc.includes('voice-clips/'))return
+          v={at:performance.now(),src:this.currentSrc.split('voice-clips/')[1].split('?')[0],duration:this.duration/this.playbackRate}
+          voices.push(v)
+        })
+        for(const e of ['ended','pause','emptied','error']) this.addEventListener(e,end)
+      }
+      return play.call(this)
+    }
+  })
+  try{
+    await p.goto(url); await p.waitForFunction(()=>window.__quest)
+    const t0=await p.evaluate(()=>performance.now())
+    const frames=[], sounds=new Map(), save=async()=>{
+      const r=await p.evaluate(()=>({voices,actions,route:__quest.route(),stops:__quest.save().stops,log:window.__palabraAudio}))
+      for(const v of r.voices)v.text=names[v.src]||v.src
+      fs.writeFileSync(dir+'/film.json',JSON.stringify({t0,frames,sounds:[...sounds.values()],...r,errs}))
+    }
+    let due=t0, prev='', since=t0, last=0, path=0, shot=0
+    while(true){
+      const s=await p.evaluate(()=>{
+        const q=__quest, m=[...document.querySelectorAll('[data-meet]')].at(-1), stage=[...document.querySelectorAll('[data-stage]')].at(-1)?.dataset.stage
+        const road=document.querySelector('[data-path]')?.dataset.path
+        const c=q.session(), game=c&&!c.over&&!road&&!m&&document.body.dataset.screen==='play'
+        if(game&&window.game_!==c){window.game_=c;window.count_=(window.count_||0)+1}
+        const btns=[...document.querySelectorAll('button,[role=button]')]
+        const target=m ? m.dataset.meet==='basics'?m.querySelector('[aria-label="'+m.dataset.now+'"]'):m.dataset.meet==='see'?m.querySelector('[data-word]'):m.dataset.meet==='find'?m.querySelector('[data-find="'+m.dataset.now+'"]'):null :
+          stage==='chest'&&!document.querySelector('[data-stage=result]')?btns.find(x=>x.ariaLabel==='Abrir'||x.innerText.includes('Genial')) :
+          document.querySelector('.pal-title')?btns.find(x=>x.matches('.pal-title button')&&(q.save().gender||document.querySelector('.pal-title .pal-next')?x.innerText.includes('Empezar'):x.innerText.includes('niña'))) :
+          document.querySelector('.pal-next')
+        const r=target?.getBoundingClientRect()
+        return {now:performance.now(),stage, road:+road||0,ready:!!window.__path?.run?.debug, game:game&&q.ready()?window.count_:0,
+          screen:m?[m.dataset.meet,m.dataset.now].join(' '):stage||road&&'road '+road||game&&c.def.id||document.body.dataset.screen,
+          label:target?.ariaLabel||target?.dataset.word||target?.dataset.find||target?.innerText.split('\n')[0],
+          point:r&&[r.x+r.width/2,r.y+r.height/2], events:actions.splice(0),sounds:q.sounds.slice(-40),
+          word:game?c.cur?.es:'',route:q.route(),wins:Object.values(q.save().stops||{}).reduce((a,b)=>a+b,0)}
+      })
+      for(const e of s.sounds)sounds.set(e.at+e.name,e)
+      const t=(s.now-t0)/1000, id=s.screen+' '+(s.label||'')
+      if(id!==prev){console.log(t.toFixed(1),id,s.route,s.wins);prev=id;since=s.now;await save()}
+      if(!s.road)path=0
+      if(s.road&&s.ready&&s.road!==path){
+        const k=s.road-1, rows=JSON.parse(z.gunzipSync(read('replays/'+k+'.gz'))), extra=JSON.parse(read('journeys/controls.json'))[k]
+        await p.evaluate(([rows,extra])=>{
+          const run=__path.run,d=run.debug()
+          // Observe discrete jumps/actions as the game's replay consumes them.
+          const watch=a=>{a.map=f=>{const list=Array.prototype.map.call(a,f);list.shift=function(){
+            const row=Array.prototype.shift.call(this)
+            if(row[0]<0||row.length<=2)actions.push({at:performance.now(),tap:row[0]<0?'action':'jump'})
+            return row
+          };return list};return a}
+          d.script(watch(rows),watch(extra))
+          let wait=false,portal,last=0
+          function drive(){
+            if(!document.querySelector('[data-path]')||__path.run!==run)return
+            const {cards}=run.debug(),po=d.portal(),now=performance.now()
+            if(cards?.pending()&&now-last>1100){last=now;actions.push({at:now,tap:'card '+cards.solve()});cards.answer(cards.solve())}
+            if(po&&po.s.phase==='fly'){
+              const x=po.solve()+1
+              if(portal!==po||x!==window.lane_){actions.push({at:now,tap:'lane '+(x+1)});portal=po;window.lane_=x}
+              po.pointer(120+240*x,700,false)
+            }
+            const w=run.state().waiting
+            if(w!==wait){wait=w;dispatchEvent(new KeyboardEvent(w?'keydown':'keyup',{key:'ArrowRight'}));if(w)actions.push({at:now,tap:'right'})}
+            requestAnimationFrame(drive)
+          }
+          drive()
+        },[rows,extra]);path=s.road
+      }
+      const age=s.now-since, tap=s.point&&age>1200&&s.now-last>1450
+      const solve=s.game&&age>850&&s.now-last>650
+      if(s.now>=due||tap||solve||s.events.length){
+        const file=(++shot)+'.jpg'
+        const action=await p.evaluate(({solve,word})=>{
+          if(!solve)return ''
+          const c=__quest.session()
+          if(!c||c.over)return ''
+          if(c.scene.listening?.())c.scene.resume()
+          __quest.solve()
+          return 'solve '+(word||'')
+        },{solve,word:s.word})
+        if(tap){
+          await p.mouse.move(...s.point);await p.mouse.down()
+          const hold=/derecha|izquierda/.test(s.label)?1150:92
+          setTimeout(()=>p.mouse.up().catch(()=>{}),hold)
+        }
+        await p.screenshot({path:dir+'/'+file,quality:65,timeout:8000})
+        frames.push({file,at:s.now,screen:s.screen,tap:tap?s.label:action,events:s.events})
+        if(tap||solve)last=s.now
+        if(s.now>=due)due+=2000
+        if(shot%10===0)await save()
+      }
+      if(t>=+limit || (s.wins>=6&&s.route>=2&&age>1050&&!process.env.HOUR)){await save();break}
+      if(age>16000&&shot%10===0){
+        fs.writeFileSync(dir+'/state.json',JSON.stringify(await p.evaluate(()=>({
+          buttons:[...document.querySelectorAll('button')].map(b=>[b.ariaLabel,b.innerText]),game:__quest.session()?.def?.id,word:__quest.session()?.cur?.es,stage:document.body.dataset.screen
+        }))))
+      }
+      if(fs.existsSync(dir+'/tap.json')){
+        const [x,y]=JSON.parse(fs.readFileSync(dir+'/tap.json'));fs.renameSync(dir+'/tap.json',dir+'/tap-'+shot+'.json')
+        await p.touchscreen.tap(x,y);frames.at(-1).tap='touch '+x+','+y
+      }
+      if(age>180000&&!s.game&&!s.road){await save();throw Error('stalled '+id)}
+      await p.waitForTimeout(s.road?62:92)
+    }
+    if(errs.length)throw Error(errs.join(', '))
+  }finally{await b.close()}
+}
+film().catch(e=>{console.error(e);process.exitCode=1})

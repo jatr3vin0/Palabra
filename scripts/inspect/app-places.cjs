@@ -1,0 +1,84 @@
+// Individual, seeded UI films (never used to count a journey win).
+const {chromium,webkit}=require('playwright'),fs=require('fs'),assert=require('node:assert/strict')
+const [,,o,out,list,engine='chromium']=process.argv
+const viewport=o==='p'?{width:393,height:750}:{width:741,height:323}
+const tests={
+  title:['.pal-title button:has-text("Soy un niño")','[aria-label="Color 4"]','.pal-title button:has-text("Empezar")'],
+  world:['[data-place="4"]','[data-place="2"]','[aria-label="Volver"]'],
+  shop:['[data-slot=sword]','[data-slot=helmet]','[data-slot=shield]'],
+  full:['[data-slot=sword]','[data-slot=breastplate]'],
+  gate:[],palace:['[aria-label=Armadura]'],village:[],settings:[],
+  chest:['[aria-label=Abrir]','button:has-text("Genial")'],
+  parent:[...('1234')].map(d=>'.pal-card button:text-is("'+d+'")').concat('[data-keep=page]'),
+  win:[],lose:[],daily:[],album:[],station:[],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:[]
+}
+async function main(){
+ const b=await ({chromium,webkit})[engine].launch(),errors=[]
+ const names=Object.fromEntries(Object.values(JSON.parse(fs.readFileSync('public/voice-clips/manifest.json')).clips).flatMap(g=>Object.entries(g).map(([t,f])=>[f,t])))
+ try{
+ for(const k of list?list.split(','):Object.keys(tests)){
+  const dir=out+'/'+k+'-'+o;fs.mkdirSync(dir,{recursive:true})
+  const p=await b.newPage({viewport,isMobile:true,hasTouch:true})
+  p.on('pageerror',e=>errors.push(k+' '+e.message))
+  await p.addInitScript(()=>{
+    window.vs=[]
+    const play=HTMLMediaElement.prototype.play, known=new WeakSet()
+    HTMLMediaElement.prototype.play=function(){
+      if(!known.has(this)){
+        known.add(this);let v
+        this.addEventListener('playing',()=>{if(this.currentSrc.includes('voice-clips/'))vs.push(v={at:performance.now(),duration:this.duration/this.playbackRate,src:this.currentSrc.split('voice-clips/')[1].split('?')[0]})})
+        for(const e of ['pause','ended','emptied'])this.addEventListener(e,()=>{if(v)v.end??=performance.now()})
+      }
+      return play.call(this)
+    }
+  })
+  await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8150/')
+  await p.waitForFunction(()=>window.__quest)
+  if(k!=='title'){
+    await p.evaluate(([k,o])=>{
+      const q=__quest,s=q.save(); s.gender=o==='l'?'girl':'boy';s.stage=1;s.coins=k==='shop'?0:340
+      if(k==='full')s.gear={sword:8,shield:8,helmet:8,shoes:8,belt:8,breastplate:8}
+      q.setRoute(3);q.closeAll();q.hub()
+    },[k,o])
+    await p.waitForTimeout(350)
+    await p.evaluate(k=>{
+      const q=__quest
+      if(k==='station')q.openStation(2)
+      else if(['win','lose'].includes(k))q.play('parejas',undefined,undefined,2)
+      else if(k!=='road')q.engage(k==='full'?'shop':k)
+    },k)
+    if(['win','lose'].includes(k)){
+      await p.waitForFunction(()=>__quest.ready()&&__quest.session())
+      await p.evaluate(w=>__quest.session().finish(w),k==='win')
+      await p.waitForFunction(()=>document.body.dataset.screen==='result')
+      await p.evaluate(()=>__quest.engage('nochest'))
+    }
+  }
+  const t0=await p.evaluate(()=>performance.now()),frames=[]
+  async function capture(tap=''){
+    const file=(frames.length+1)+'.jpg',at=await p.evaluate(()=>performance.now())
+    await p.screenshot({path:dir+'/'+file,quality:80})
+    frames.push({file,at,tap,screen:k})
+  }
+  await p.waitForTimeout(180);await capture()
+  for(const sel of tests[k]){
+    await p.waitForTimeout(k==='parent'?420:1350)
+    const el=p.locator(sel).last()
+    await el.waitFor({state:'visible',timeout:4000})
+    await capture(await el.evaluate(e=>e.ariaLabel||e.innerText))
+    await el.tap({timeout:3500})
+    await p.waitForTimeout(190);await capture()
+  }
+  for(let i=0;i<(k==='gate'?5:2);i++){await p.waitForTimeout(1790);await capture()}
+  const data=await p.evaluate(()=>({voices:vs,sounds:__quest.sounds,route:__quest.route(),phase:document.querySelector('[data-meet]')?.dataset.meet}))
+  for(const v of data.voices)v.text=names[v.src]||v.src
+  fs.writeFileSync(dir+'/film.json',JSON.stringify({t0,frames,...data}))
+  if(k==='title')assert.equal(data.phase,'basics')
+  if(k==='world')assert.equal(data.route,3)
+  console.log(k,frames.length,data.voices.length)
+  await p.close()
+ }
+ assert.deepEqual(errors,[])
+ }finally{await b.close()}
+}
+main().catch(e=>{console.error(e);process.exitCode=1})

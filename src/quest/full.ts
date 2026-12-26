@@ -21,7 +21,16 @@ export const GLASS_CSS = `
  .pal-fed{animation:pal-fed 2.2s ease-in-out both}@keyframes pal-fed{0%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.12)}24%,72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-240px) scale(.4)}}
  .pal-save{animation:pal-save 1s ease-out both;box-shadow:inset 0 0 90px 18px rgba(110,205,255,.85)}.pal-save-gold{box-shadow:inset 0 0 90px 18px rgba(255,214,90,.9)}.pal-save img{animation:pal-leap 1s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 0 22px rgba(150,225,255,.95))}.pal-save-gold img{filter:drop-shadow(0 0 22px rgba(255,220,110,.95))}@keyframes pal-save{0%,55%{opacity:1}100%{opacity:0}}@keyframes pal-leap{0%{transform:scale(.25) rotate(-14deg)}30%{transform:scale(1.12) rotate(4deg)}55%{transform:scale(1)}100%{transform:scale(1.05)}}
  .pal-next{animation:pal-next 1.5s ease-in-out infinite}@keyframes pal-next{50%{box-shadow:0 0 0 10px rgba(255,236,160,.75),0 0 44px 10px rgba(255,220,120,.9)}}.pal-next>:last-child{animation:pal-nudge .75s ease-in-out infinite alternate}@keyframes pal-nudge{to{transform:translateX(9px)}}
- [data-wide] .pal-title{left:46%!important;padding-top:14px;padding-bottom:14px}[data-wide] .pal-title>:first-child>:first-child{font-size:70px}[data-wide] .pal-title>:first-child>:nth-child(2){font-size:28px}[data-wide] .pal-title>:first-child>:nth-child(n+3){display:inline-block;font-size:20px!important;margin:0 6px}
+ .pal-title{grid-template-rows:auto minmax(0,1fr) 256px;gap:26px;padding:38px 36px 44px;background:linear-gradient(#08245e99,transparent 45%,#09203e88)}
+ .pal-logo{text-shadow:0 6px 0 #143466,0 8px 22px #061542}
+ .pal-logo>:first-child{font-size:112px;color:#fff3bd}
+ .pal-pair{display:flex;max-height:760px;height:100%;align-self:center;gap:26px;min-height:0}
+ .pal-pair>button{flex:1;min-width:0;border-radius:200px 200px 32px 32px;background:linear-gradient(#fff6,#fff1);border:5px solid #fffc;box-shadow:inset 0 0 46px #fff5,0 10px 28px #09203e66}
+ .pal-pair>button[aria-pressed=true]{border-color:#ffe875;background:linear-gradient(#ffde7c,#ffe08e33);box-shadow:0 0 40px #ffdb58}
+ .pal-pair>button[aria-pressed=true]>span{background:#074b55}
+ [data-wide] .pal-title{grid-template-columns:1fr 1.1fr;grid-template-rows:1fr 1fr;padding:34px 44px}
+ [data-wide] .pal-pair{grid-row:1/3;grid-column:1}
+ [data-wide] .pal-logo,[data-wide] .pal-start{grid-column:2}
  .pal-flow[data-cols="2"]{columns:2;column-gap:44px}
  .pal-flow[data-cols="2"]>*:not(:only-child):not(:has(>:nth-child(4))),.pal-flow[data-cols="2"]>.flex,.pal-flow[data-cols="2"]>.grid,.pal-flow[data-cols="2"]>*>*{break-inside:avoid}
  body:not([data-screen=play]) .pal-shell{overflow:visible!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}

@@ -9,7 +9,7 @@ import { GLASS_CSS, fitGlass, fullView, uiView } from "./full";
 import { MapScene } from "./map";
 import { countWin, nextStep, shows, winsAt, type Next } from "./loop";
 import { Guards } from "./Guards";
-import { paintHero, POSES } from "./hero";
+import { paintHero, POSES, warmHero } from "./hero";
 import { ResultPage, type Door } from "./ResultPage";
 import { Aside, cityAct, crossAct, Go, Row, Says, StagePage, Tag, withAct } from "./StagePage";
 import { landOf } from "./roadart";
@@ -524,7 +524,7 @@ export function QuestApp(): ReactNode {
           <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none", visibility: onPath ? "hidden" : undefined }} />
           <div className="pointer-events-none absolute inset-0 font-sans" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
             {/* ------------------------------------------------ TITLE */}
-            {screen === "title" && <Title onStart={() => { S().stage = 0; commit(); say(T.welcome); startRoad(0); }} re={re} />}
+            {screen === "title" && <Title onStart={() => { S().stage = 0; commit(); startRoad(0); }} />}
 
             {/* ------------------------------------------------ VILLAGE */}
             {screen === "village" && vill && (
@@ -976,34 +976,68 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
   );
 }
 
-function Title({ onStart, re }: { onStart: () => void; re: () => void }) {
-  const s = S();
+function PilgrimChoice({ who, skin, chosen }: { who: "boy" | "girl"; skin: number; chosen: boolean }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = ref.current!, g = c.getContext("2d")!, start = performance.now();
+    const look = { who, skin: pilgrimLook(who, skin, 0, {}).skin, stage: 0, gear: {} };
+    warmHero(look, ["side", "act"]);
+    let frame = 0;
+    const draw = (now: number) => {
+      const t = (now - start) / 1000, hop = chosen && t < 0.6 ? Math.sin(t * Math.PI / 0.6) : 0;
+      const cycle = (t + (who === "girl" ? 2.6 : 0)) % 5.2;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
+      g.fillStyle = "rgba(5,19,43,.38)"; g.beginPath(); g.ellipse(110, 418, 87 - 24 * hop, 16, 0, 0, 7); g.fill();
+      g.translate(110, 416 - 36 * hop + Math.sin(3 * cycle) * 3);
+      g.scale(who === "girl" ? -2.24 : 2.24, 2.24);
+      paintHero(g, chosen && t < 0.95 ? POSES.cheer : cycle < 0.8 ? POSES.wave : POSES.idle, look, t);
+      frame = requestAnimationFrame(draw);
+    };
+    frame = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(frame);
+  }, [who, skin, chosen]);
+  return <canvas ref={ref} width={220} height={440} className="min-h-0 w-full flex-1 object-contain object-bottom" />;
+}
+
+function Title({ onStart }: { onStart: () => void }) {
+  const [who, choose] = useState<"boy" | "girl" | null>(null), [skin, tint] = useState(S().skin);
+  const starting = useRef(false);
+  const begin = () => {
+    if (!who || starting.current) return;
+    starting.current = true;
+    Object.assign(S(), { gender: who, skin }); onStart();
+  };
   return (
-    <div className="pal-title pointer-events-auto absolute inset-0 flex flex-col items-center justify-between px-6 pb-8 pt-12 text-center">
-      <div>
-        <div className="text-[96px] font-black leading-none text-white drop-shadow-[0_6px_0_rgba(30,50,120,.7)]">Palabra</div>
-        <div className="mt-1 text-[36px] font-extrabold text-white drop-shadow-[0_3px_0_rgba(30,50,120,.85)]">El Camino del Peregrino</div>
-        <div className="text-[26px] font-extrabold text-white drop-shadow-[0_2px_3px_rgba(20,40,110,.9)]">Aprende español jugando</div>
-        <Gloss en="Learn Spanish by playing" className="!text-white drop-shadow-[0_2px_3px_rgba(20,40,110,.9)]" />
-        <HomeButton className="mt-3 [[data-wide]_&]:ml-4" />
+    <div className="pal-title pointer-events-auto absolute inset-0 grid items-center text-center text-white">
+      <div className="pal-logo">
+        <div className="font-black leading-none" onClick={() => say("Palabra")}>Palabra</div>
+        <div className="text-[35px] font-black leading-tight" onClick={() => say("El Camino del Peregrino")}>El Camino del Peregrino</div>
+        <Gloss en="Learn Spanish by playing" className="!text-[23px] !text-cyan-100" />
+        <HomeButton className="mt-3" />
       </div>
-      <div>
-        <div className="mb-3 text-[30px] font-extrabold leading-tight text-white drop-shadow-[0_2px_4px_rgba(0,40,20,.7)]">¿Quién eres?<Gloss en="Who are you?" className="!text-white" /></div>
-        <div className="flex justify-center gap-4">
-          {(["boy", "girl"] as const).map((g) => (
-            <button key={g} className={`${btn} !text-[28px] leading-tight ${s.gender === g ? "bg-emerald-500 text-white" : "bg-white text-slate-700"}`} onClick={() => { s.gender = g; commit(); re(); say(g === "boy" ? T.boy : T.girl); }}>
-              <span className="flex items-center gap-2"><span className="text-[44px]">{g === "boy" ? "🧒" : "👧"}</span><span>{g === "boy" ? "Soy un niño" : "Soy una niña"}<Gloss en={g === "boy" ? "I am a boy" : "I am a girl"} className={s.gender === g ? "!text-white" : ""} /></span></span>
-            </button>
-          ))}
-        </div>
-        <div className="mt-5 flex justify-center gap-4">
-          {SKINS.map((c, i) => (
-            <button key={c} aria-label={`Color ${i + 1}`} className={`h-[84px] w-[84px] rounded-full border-[6px] shadow ${s.skin === i ? "scale-110 border-emerald-400" : "border-white"}`} style={{ background: c }} onClick={() => { s.skin = i; commit(); re(); }} />
-          ))}
-        </div>
-        <div className="mt-6">
-          <button disabled={!s.gender} className={`${BTN1} !px-10 !text-[32px] leading-tight disabled:opacity-40`} onClick={onStart}>¡Empezar el camino! ▶<Gloss en="Start the road!" className="!text-white" /></button>
-        </div>
+      <div className="pal-pair">
+        {(["boy", "girl"] as const).map((g) => (
+          <button key={g} data-pilgrim={g} aria-pressed={who === g} className="flex min-h-0 flex-col items-center justify-end transition active:scale-95"
+            onClick={() => { choose(g); stopSpeaking(); say(g === "boy" ? T.boy : T.girl); }}>
+            <PilgrimChoice who={g} skin={skin} chosen={who === g} />
+            <span className="w-full rounded-[28px] bg-[#081939]/95 py-3 text-[31px] font-black leading-tight shadow-lg">
+              {g === "boy" ? "Soy un niño" : "Soy una niña"}
+              <Gloss en={g === "boy" ? "I am a boy" : "I am a girl"} className="!text-[23px] !text-cyan-100" />
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="pal-start flex flex-col items-center justify-center gap-6">
+        {who ? <>
+          <div className="flex justify-center gap-4">
+            {SKINS.map((c, i) => (
+              <button key={c} aria-label={`Color ${i + 1}`} aria-pressed={skin === i} className={`h-[88px] w-[88px] rounded-full border-[6px] shadow-lg transition active:scale-90 ${skin === i ? "border-amber-300 ring-4 ring-white" : "border-white/75"}`} style={{ background: c }} onClick={() => tint(i)} />
+            ))}
+          </div>
+          <button className={`${BTN1} pal-next flex items-center gap-5 !rounded-[36px] !px-10 !text-[34px] leading-tight ring-4 ring-white`} onClick={begin}>
+            <Art n="gateopen" px={86} /><span>¡Empezar el camino!<Gloss en="Start the road!" className="!text-white" /></span><span>▶</span>
+          </button>
+        </> : <div className="rounded-[32px] bg-[#081939]/85 px-9 py-4 text-[38px] font-black leading-tight" onClick={() => say("¿Quién eres?")}>¿Quién eres?<Gloss en="Who are you?" className="!text-[26px] !text-cyan-100" /></div>}
       </div>
     </div>
   );
