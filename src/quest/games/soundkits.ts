@@ -54,4 +54,5 @@ export const KITS: Record<string, Kit> = {
   arcoiris: { pop: "harp", flip: "swoop", tick: "triangle", jump: "jump", win: "cheer", bad: "splash", hit: "shatter" },
   carrera: { pop: "whoosh", flip: "lever", tick: "switch", jump: "jet", win: "cheer", bad: "brake", hit: "boom" },
   misiles: { pop: "swoop", flip: "servo", tick: "switch", jump: "whistle", win: "cheer", bad: "boombig", hit: "boom" },
+  modulo: { pop: "zap", flip: "servo", tick: "switch", jump: "zapbig", win: "levelup", bad: "metal", hit: "thunder" },
 };
