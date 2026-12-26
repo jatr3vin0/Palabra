@@ -1,12 +1,12 @@
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {caption,ink,world,headroom,status,signFilter,safeTop,painter} from './art.ts'
-import {robe} from './costume.ts'
+import {robe,stride} from './costume.ts'
 import {clamp} from './route.ts'
 export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
  const items=[
   [2,'barrel','pesado'],[4,'pot','ligero'],[8,'jug','agua'],[14,'jar','espejo'],[22,'bread','pan']
  ].map(([x,k,label])=>({x:+x,k:String(k),label:String(label),taken:false}))
- const s={onRoof:false,mirrorCoins:0,stack:0,x:0,y:0,v:0,dir:1,t:0,gate:false,door:false,fire:[10],carry:'',ash:0,sideAsh:0,key:false,cellarKey:false,cellarChest:false,guardDelay:0,shadowDelay:0,ghost:9,charge:0,mirror:false,cellar:false,hp:2,arena:false,retry:false,queued:false,leaping:false,actionLabel:"",windup:0,ball:0,egg:true,stun:0,shot:'',shotTime:0,sx:0,dx:1,ride:0,gold:0,tip:'',ttl:0,msg:'',done:false,secret:false,high:false,loaf:false,ovenTime:0,flour:false,inv:0,started:false,flames:15}
+ const s={push:0,onRoof:false,mirrorCoins:0,stack:0,x:0,y:0,v:0,dir:1,t:0,gate:false,door:false,fire:[10],carry:'',ash:0,sideAsh:0,key:false,cellarKey:false,cellarChest:false,guardDelay:0,shadowDelay:0,ghost:9,charge:0,mirror:false,cellar:false,hp:2,arena:false,retry:false,queued:false,leaping:false,actionLabel:"",windup:0,ball:0,egg:true,stun:0,shot:'',shotTime:0,sx:0,dx:1,ride:0,gold:0,tip:'',ttl:0,msg:'',done:false,secret:false,high:false,loaf:false,ovenTime:0,flour:false,inv:0,started:false,flames:15}
  const near=(x:number,r=1)=>Math.abs(s.x-x)<r
  const vendor=()=>17+2*Math.sin(s.t*1.7)
  function note(str:string){s.msg=str;s.ttl=1.6;emit('coin')}
@@ -125,6 +125,7 @@ export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
   const tip=s.cellar?'Esquiva la sombra. Salta y pulsa Acción en la salida.':s.mirror?(s.secret?'Vuelve por la puerta de espejo.':'Busca el corazón y vuelve por la puerta de espejo.'):!s.gate?s.carry==='barrel'?'Mira a la derecha y lanza · Acción':s.carry?'Suelta la olla · Acción':'Toma el barril pesado · Acción':s.fire.length?s.carry==='jug'?'Apaga el fuego · Acción':'Recoge agua de la jarra · Acción':!s.door?s.carry==='key'?'Corre hasta la cerradura. Suelta la llave para frenar al guardia.':'Cava dos veces en la ceniza. Lleva la llave a la puerta.':'Ve a pie o salta con pan al tarro'
   if(!s.arena&&s.x<29&&s.tip!==tip){s.tip=tip;emit('speak',tip)}
   if(s.mirror)axis=-axis
+  s.push=axis
   if(axis)s.dir=axis>0?1:-1
   if(held&&!s.y)s.charge+=dt;else if(!held)s.charge=0
   s.x=clamp(s.x+axis*dt*(s.carry==='jug'?2.4:4.4),mode?10:s.arena?29:0,s.cellar?16:s.mirror?19:!s.gate?5.3:s.fire.length?11:!s.door?20.7:30.5)
@@ -265,7 +266,7 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
    put(s.sx,s.shot,'',.7+lift)
   }
  }
- at(X(s.x),base-u*s.y,u*.014,()=>{c.scale(s.dir*(s.mirror?-1:1),s.charge>0&&!s.y?.7:1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:1},false))draw('runner',s.t)})
+ at(X(s.x),base-u*s.y,u*.014,()=>{c.scale(s.dir*(s.mirror?-1:1),1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y||s.onRoof,vx:stride(s,s.x,s.t,s.push).vx,duck:s.charge>.12&&!s.y},false))draw('runner',s.t)})
  if(s.carry)put(s.x,s.carry==='jar'?'mirror':s.carry,'',s.y+1.9)
  const banner=h*.29
  const warning=s.cellar&&s.shadowDelay?'Sombra en '+Math.ceil(s.shadowDelay)+' s':s.carry==='key'&&s.guardDelay?'Guardia en '+Math.ceil(s.guardDelay)+' s · Corre →':''

@@ -140,18 +140,45 @@ export function rearHero(c:CanvasRenderingContext2D,s:any,x:number,y:number,k:nu
  if(ok&&s.slide<=0)dyePack(c,s)
  c.restore();return ok
 }
+/**
+ * WHICH WAY HE LOOKS, AND WHETHER HE WALKS. Every scene seen from the side asks here (owner, 26 Dec: "I'm clicking to go backwards, the girl still faces the front").
+ * He looks where his thumb sends him, or where he is really going when nobody touches the arrows; he walks only while his place changes. `who` = the scene's own state, `x` = his place, `t` = its clock.
+ */
+const steps=new WeakMap<object,{x:number,t:number,dir:number,vx:number,moved:number}>()
+export function stride(who:object,x:number,t:number,axis=0){
+ let k=steps.get(who);if(!k||t<k.t)steps.set(who,k={x,t,dir:k?.dir??1,vx:0,moved:-9})
+ const dt=t-k.t
+ if(dt>.004){
+  const v=(x-k.x)/dt,real=Math.abs(v)>.35&&Math.abs(x-k.x)<1.5 // a jump to another place is not a walk
+  if(real)k.moved=t
+  const to=axis?Math.sign(axis):real?Math.sign(v):0
+  if(to)k.dir=to
+  k.vx=axis||t-k.moved<.09?k.dir:0;k.x=x;k.t=t
+ }
+ return k
+}
+/** Turning round is a movement too: for a blink he is seen from the front, then he looks the other way (no picture that is only flipped over). */
+let looked=1,lookedAt=-9,turned=-9
+function turning(c:CanvasRenderingContext2D,t:number){
+ const m=c.getTransform(),to=m.a*m.d-m.b*m.c<0?-1:1
+ if(to!==looked){if(t-lookedAt<.2&&t>=lookedAt)turned=t;looked=to}
+ lookedAt=t;heroSpot.dir=to
+ return t>=turned&&t-turned<.085
+}
 /** Where the hero was drawn last, in canvas pixels: scene changes open and close around the player. */
 /** Where he was last painted. k: size up and down the screen; long: his own size, also when he swims or leans. */
-export const heroSpot={x:0,y:0,k:1,long:1}
+export const heroSpot={x:0,y:0,k:1,long:1,/** which way he looks: 1 right, -1 left, 0 from behind or in front */dir:0,/** does he run in the picture */run:false}
 export function robe(c:CanvasRenderingContext2D,s:any,back=false){
  world('flush',c,'bodies') // everything drawn before him stands behind him: the floors used to be painted over his head
  const spot=c.getTransform();heroSpot.x=spot.e;heroSpot.y=spot.f;heroSpot.k=Math.abs(spot.d);heroSpot.long=Math.hypot(spot.c,spot.d)
  if(dress.paint){
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
   const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
-  const low=back&&(s.slide>0||s.duck),said=s.done||s.delay>.75||low?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
+  const low=!!s.duck||back&&s.slide>0,said=s.done||s.delay>.75||low?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
   if(gesture.grip&&!free)gesture.shown++ // seen all the same: the game's own drawing shows it
   if(said&&free){c.save();if(back)c.scale(gesture.side,1);const ok=drawn(c,said,s.clock);c.restore();if(ok){gesture.shown++;return true}}
+  heroSpot.dir=0;heroSpot.run=ground&&run&&pose===undefined&&!low
+  if(view==='side'&&turning(c,s.clock)&&free&&paint(c,{view:'front',f:0},s.clock))return true
   const f=pose??(low?9:view==='front'||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground?(v<-160?10:v<130?11:12):8)
   if(paint(c,f>=16?{view:'act',f:f-16}:{view,f},s.clock)){return true}
  }

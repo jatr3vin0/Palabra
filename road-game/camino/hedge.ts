@@ -1,9 +1,9 @@
-import {robe} from './costume.ts'
+import {robe,stride} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {ink,world,caption,headroom,status,signFilter,painter} from './art.ts'
 import {clamp} from './route.ts'
 export function hedgeRun(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
- const s={face:1,closed:0,deaths:0,returnPit:false,joining:false,x:0,y:0,v:0,t:0,left:90,pack:true,bag:0,track:0,spin:0,cut:false,mobs:0,plug:false,stone:false,notes:0,demo:0,played:-1,gold:0,gem:false,hp:3,round:0,side:1,clear:false,done:false,tip:'',shield:0,arm:false,hiss:0,clock:false,teeth:false,perfect:true,back:false,bridge:0}
+ const s={push:0,face:1,closed:0,deaths:0,returnPit:false,joining:false,x:0,y:0,v:0,t:0,left:90,pack:true,bag:0,track:0,spin:0,cut:false,mobs:0,plug:false,stone:false,notes:0,demo:0,played:-1,gold:0,gem:false,hp:3,round:0,side:1,clear:false,done:false,tip:'',shield:0,arm:false,hiss:0,clock:false,teeth:false,perfect:true,back:false,bridge:0}
  const tune=[1,3,2]
  const near=(x:number)=>Math.abs(s.x-x)<.85
  const bossCue=()=>(s.side===1)!==(s.hp===2)?'¡Izquierda!':'¡Derecha!'
@@ -54,7 +54,7 @@ export function hedgeRun(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
   if(s.notes===3||s.x<19)s.left-=dt*(s.x>11&&s.x<16?2:1)
   if(s.closed>0){s.closed-=dt;s.left=90;return}
   if(s.left<=0){s.closed=1.4;s.deaths++;s.round=s.hiss=s.y=s.v=s.spin=s.shield=0;s.side=1;s.returnPit=false;s.joining=false;emit('impact','Puerta cerrada · Vuelve al cruce');emit('bad');s.left=90;s.x=0;s.track=0;s.perfect=false;s.pack=true;s.gold=0;s.back=false;s.bridge=0;s.clock=false;s.notes=0;s.demo=0;s.played=-1;s.hp=3;s.arm=false;s.cut=false;s.clear=false;s.plug=false;s.bag=0;s.teeth=false;s.stone=false;s.mobs=0;return}
-  if(axis)s.face=Math.sign(axis)
+  s.push=axis;if(axis)s.face=Math.sign(axis)
   s.v-=20*dt;s.y=Math.max(0,s.y+s.v*dt)
   if(!s.track&&axis)s.track=Math.sign(axis)
   if(s.joining){
@@ -166,7 +166,7 @@ export function paintHedge(c:CanvasRenderingContext2D,g:ReturnType<typeof hedgeR
   if(s.bridge>0)box(X(12),floor,u*4*s.bridge,12,'#ffb94f');icon(30.5,'guard','×'+s.hp,1.6);oval(X(30.5+s.side*.6),floor-u*1.5,u*.3,u*.14,'#eec884');line('#fe9841',7,X(30.5),floor-u*1.6,X(30.5+s.side),floor-u*(1.6-.7*s.round))
  }
  if(s.closed>0)text('Puerta cerrada',w/2,h*.28,22,'#fff')
- at(X(s.x),floor-s.y*u,u*.014,()=>{c.scale(s.face,1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:1,front:false,spin:s.spin}))draw('runner',s.t)})
+ at(X(s.x),floor-s.y*u,u*.014,()=>{c.scale(s.face,1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:stride(s,s.x,s.t,s.push).vx,front:false,spin:s.spin}))draw('runner',s.t)})
  if(s.pack||s.stone)icon(s.x-.35,s.stone?'rock':'basket','',s.y+.5)
  const score=caption(Math.ceil(s.left)+' s   ·   '+s.notes+'/3 notas   ·   '+s.gold+' monedas');if(signFilter)status(c,w,h,Math.ceil(s.left)+' s'+(fast?' · prisa ×2':'')+' · '+s.notes+'/3 notas');else if(score){box(w*.1,h*.8,w*.8,34,'#232844',10);text(score,w/2,h*.8+22,14)}
 }
