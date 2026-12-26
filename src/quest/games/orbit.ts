@@ -82,6 +82,13 @@ export function orbit(c: GameCtx, radio = false) {
     spin = 0,
     volley = 0;
   const crystals: Pt[] = [];
+  const soundAt = new Map<string, number>();
+  function cue(key: Parameters<GameCtx["sfx"]>[0], x = ship.x, vol = 0.48, ms = 145) {
+    const now = performance.now();
+    if (now - (soundAt.get(key) ?? -Infinity) < ms) return;
+    soundAt.set(key, now);
+    c.sfx(key, { pan: clamp((x - 360) / 540, -1, 1), vol });
+  }
   function place() {
     const edge = ship.y < H / 2 ? H - 92 : 97;
     crystals.length = 0;
@@ -89,7 +96,7 @@ export function orbit(c: GameCtx, radio = false) {
     selected = -1;
     lock = 0;
   }
-  type Salvage = Body & { word: Round["target"]; ttl: number };
+  type Salvage = Body & { ttl: number };
   let active: Round | undefined,
     wreck: Salvage | undefined,
     tow: Salvage | undefined,
@@ -116,12 +123,12 @@ export function orbit(c: GameCtx, radio = false) {
     move(a, dt);
     a.ttl -= dt;
     if (near(ship, a) < 44) {
-      if (a.word === active?.target) {
-        warp++;
-        immune = 3;
-        saves++;
-        c.sfx("good");
-      } else c.sfx("bad");
+      // Both visible rescue pods are cargo, never a second hidden vocabulary test.
+      warp++;
+      immune = Math.max(immune, 3);
+      saves++;
+      cue("power", a.x);
+      c.fx.burst(a.x, a.y + top, "#82fff2", 14);
       return;
     }
     if (a.ttl > 0) return a;
@@ -138,7 +145,7 @@ export function orbit(c: GameCtx, radio = false) {
       chosen = -1;
       active = call = c.round(3);
       retain(shots, (s) => s.hostile);
-      warm = 3.2;
+      warm = 3.8;
       const r = rocks.find((v) => !v.family && v.size === 2) ?? rocks.find((v) => !v.family);
       if (r) r.family = call;
       lock = 0;
@@ -195,7 +202,6 @@ export function orbit(c: GameCtx, radio = false) {
       gravity = 1.25;
       shards = 4 + Math.min(c.combo, 4);
       volley = 0;
-      c.sfx("good");
       c.fx.burst(sx, sy + top, tint, 32);
     } else {
       dead = 1.2;
@@ -257,31 +263,31 @@ export function orbit(c: GameCtx, radio = false) {
       } else if (call) {
         place();
       }
-      c.sfx("flip");
-    }
+      cue("flip");
+    } else if (!warp) cue("switch");
   }
   function hurt() {
     // A new word grants a moment to read. After that the rocks are as solid as ever.
-    if (immune || dead || clear || (call && warm > 2)) return;
+    if (immune || dead || clear || (call && (warm > 0 || chosen >= 0))) return;
     dead = 1.2;
     if (active) {
-      wreck = { ...ship, vx: ship.vx * 0.2 + 12, vy: ship.vy * 0.2, ttl: 12, word: active.target };
+      wreck = { ...ship, vx: ship.vx * 0.2 + 12, vy: ship.vy * 0.2, ttl: 12 };
     }
-    c.fx.burst(ship.x, top + ship.y, "#ffb879", 19);
     c.hurt(ship.x, top + ship.y);
+    c.fx.burst(ship.x, top + ship.y, "#ffb879", 19);
   }
   function crack(i: number, s: Bolt) {
     const r = rocks[i];
     rocks.splice(i, 1);
     hits++;
-    c.sfx("pop");
+    cue(r.size === 2 ? "boom" : r.size === 1 ? "pop" : "brick", r.x, r.size === 2 ? 0.65 : 0.43);
     c.fx.burst(r.x, top + r.y, "#eecc98", 9);
     if (r.family) {
       if (active === r.family) jam = 5;
       if (!r.size && !rocks.some((o) => o.family === r.family) && !r.beamed) {
         families++;
         warp++;
-        c.sfx("good");
+        cue("coins", r.x);
       }
       if (s.wrapped) {
         immune = Math.max(immune, 2);
@@ -321,7 +327,7 @@ export function orbit(c: GameCtx, radio = false) {
       wrapped: false,
     });
     cool = jam > 0 ? 0.167 : 0.238;
-    c.sfx("tick");
+    cue(jam > 0 ? "zapbig" : "zap", ship.x, 0.32, 265);
   }
   function tick(dt: number) {
     t += dt;
@@ -391,7 +397,7 @@ export function orbit(c: GameCtx, radio = false) {
       });
       shards--;
       volley = 0.14;
-      c.sfx("flip");
+      cue("swish", ship.x, 0.35, 220);
     }
     for (const r of rocks) {
       move(r, dt);
@@ -408,10 +414,11 @@ export function orbit(c: GameCtx, radio = false) {
       hostile = zone >= 2 ? 5.2 : 6.8;
       saucer = 4.4;
       raids++;
+      cue("jet", 0, 0.5);
       if (active) {
         if (raids % 2 === 1) {
           loose = false;
-          tow = { x: stage.l - 80, y: 118, vx: 32, vy: 14, ttl: 9, word: active.options[(wave + raids) % 2] };
+          tow = { x: stage.l - 80, y: 118, vx: 32, vy: 14, ttl: 9 };
         }
       }
     }
@@ -457,13 +464,19 @@ export function orbit(c: GameCtx, radio = false) {
         }
         continue;
       }
+      // Crystals accept only a tractor lock. Stop stray fire at the near rim.
+      if (call && crystals.some(p => Math.hypot(p.x - s.x, p.y - s.y) < 62)) {
+        s.life = 0;
+        continue;
+      }
       if (tow && !loose && saucer > 0 && s.x > tow.x + 12 && s.x < tow.x + 83 && Math.abs(s.y - 108) < 18) {
         loose = true;
         s.life = 0;
-        c.sfx("flip");
+        cue("chain", s.x);
         continue;
       }
       if (saucer > 0 && near(s, { x: 720 - saucer * 160, y: 96 }) < 36) {
+        cue("shatter", s.x);
         c.fx.burst(720 - saucer * 160, 96 + top, "#dc62ac", 16);
         saucer = 0;
         if (!loose) tow = undefined;
@@ -482,8 +495,9 @@ export function orbit(c: GameCtx, radio = false) {
     retain(shots, (s) => s.life > 0);
     if (!rocks.length && (!radio || c.progress >= Math.ceil((wave * c.goal) / 3))) {
       clear = 1.5;
+      cue("confetti", 360, 0.72);
       for (let j = 0; j < 7; j++) c.fx.burst(100 + j * 86, top + H / 2 + Math.sin(j * 2) * 130, tint, 30);
-      c.sfx("win");
+
     }
   }
   function update(dt: number) {
@@ -528,7 +542,7 @@ export function orbit(c: GameCtx, radio = false) {
     if (i < 0) return;
     if (chosen < 0) {
       chosen = i;
-      c.sfx("tick");
+      cue("tick");
     }
     immune = Math.max(immune, 0.25);
     desired = bearing(crystals[i]);
@@ -603,16 +617,6 @@ export function orbit(c: GameCtx, radio = false) {
       if (travel > 22) line(g, ship.x, ship.y, ship.x + ship.vx * 0.35, ship.y + ship.vy * 0.35, "#64f0ef82", 3);
       for (const s of shots) if (!s.hostile && s.wrapped) ring(g, s.x, s.y, 10, "#ffe086");
     }
-    if (call)
-      call.options.forEach((w, i) => {
-        const p = crystals[i];
-        ring(g, p.x, p.y, 54, "#ffce61", 1 - Math.max(0, warm) / 3.2);
-        if (i === selected || i === chosen) {
-          line(g, ship.x, ship.y, p.x, p.y, "#7affe677", 6);
-          ring(g, p.x, p.y, 52, "#ffdf67", lock / (chosen >= 0 ? 0.28 : 0.9));
-        }
-        c.item(g, w, call!.mode, p.x, p.y, 84, { hl: +(c.hintOn && w === call!.target) });
-      });
     if (!dead) {
       g.save();
       g.translate(ship.x, ship.y);
@@ -632,6 +636,16 @@ export function orbit(c: GameCtx, radio = false) {
       }
       g.restore();
     }
+    if (call)
+      call.options.forEach((w, i) => {
+        const p = crystals[i];
+        ring(g, p.x, p.y, 61, "#ffce61", 1 - Math.max(0, warm) / 3.8);
+        if (i === selected || i === chosen) {
+          line(g, ship.x, ship.y, p.x, p.y, "#7affe677", 6);
+          ring(g, p.x, p.y, 59, "#ffdf67", lock / (chosen >= 0 ? 0.28 : 0.9));
+        }
+        c.item(g, w, call!.mode, p.x, p.y, 98, { hl: +(c.hintOn && w === call!.target) });
+      });
     if (clear || dead) text(g, clear ? "✓" : "✹", 360, H / 2, 74);
     if (!shooting) text(g, "Ⅱ", ship.x, ship.y - 50, 36);
     g.restore();
@@ -661,8 +675,9 @@ export function orbit(c: GameCtx, radio = false) {
     },
     act() {
       if (call) {
+        if (selected >= 0 && chosen < 0) chosen = selected;
         shooting = true;
-        c.sfx("tick");
+        cue("tick");
         return;
       }
       if (shards) {
@@ -671,7 +686,7 @@ export function orbit(c: GameCtx, radio = false) {
         c.sfx("jump");
       } else {
         shooting = !shooting;
-        c.sfx(shooting ? "pop" : "flip");
+        cue(shooting ? "switch" : "lever");
       }
     },
     dbg: () => ({

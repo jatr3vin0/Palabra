@@ -47,4 +47,5 @@ export const KITS: Record<string, Kit> = {
   selva: { pop: "jump", flip: "open", tick: "clave", jump: "flap", win: "cheer", bad: "woodbig", hit: "punch" },
   flipper: { pop: "cowbell", flip: "lever", tick: "switch", jump: "boing", win: "cheer", bad: "fire", hit: "metal" },
   comando: { pop: "zap", flip: "lever", tick: "switch", jump: "jump", win: "cheer", bad: "boom", hit: "metal" },
+  meteoros: { pop: "stone", flip: "warp", tick: "servo", jump: "jet", win: "cheer", bad: "boombig", hit: "brick" },
 };
