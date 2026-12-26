@@ -6,7 +6,7 @@
 | parejas | ✓ | | | | parejas: own sounds, clean field |
 | bandejas | ✓ | | | | bandejas: own sounds, clean field |
 | aviones | ✓ | | | | aviones: own sounds, clean field |
-| piedras | | | | | |
+| piedras | ✓ | | | | piedras: own sounds, clean field |
 | simon | | | | | |
 | frases | | | | | |
 | ahorcado | | | | | |
@@ -72,3 +72,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **parejas** Cards ripple closed and sonar flips them back gradually to prevent full-frame cuts. Rings pass behind the deck. Card slides, shuffles, glass, clock, coin and wave cues replace repeated generic ticks and double rewards. 28 contract cases, six clean inspections.
 - **bandejas** Shared freshness bars stop leaking the order. Enlarged stock stays above moving carts. Plate lifts, gears, coins, clock and chains follow service. The solver now performs pickup and delivery because ten ignored returned coordinates. 28 contract cases, six clean inspections.
 - **aviones** Level 10 logged FAST pops. Grouped simultaneous blasts, quieted volleys blocked by parachutes and separated jet, flak, sweep, rescue and touchdown cues. Larger drops stop above the thumb zone. No FAST on rerun. 28 contract cases, six clean inspections.
+- **piedras** Brought distant thorns out from under the HUD and put the aim ring behind enlarged answers. Wood, stone, water, coins and shield breaks distinguish actions. Removed double victory and repeated boost sounds. 28 contract cases, six clean inspections.

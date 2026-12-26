@@ -51,7 +51,8 @@ export function rapids(c: GameCtx) {
     boost = 0,
     splashX = 360;
   let call: Round | undefined;
-  const step = 175;
+  const step = 163; // keep the far thorns below the progress strip
+  let paddleAt = 0;
   const point = (row: number, k: number) => {
     const phase = (zone === 1 ? k * 2 : row * 1.7) + c.level;
     const sweep = zone >= 3 ? Math.sin(row + t) * 16 : 0;
@@ -71,14 +72,19 @@ export function rapids(c: GameCtx) {
   }
   ask();
   function steer(k: number) {
-    lane = clamp(k, 0, 2);
-    c.sfx("tick");
+    const next = clamp(k, 0, 2);
+    if (next !== lane && performance.now() >= paddleAt) {
+      paddleAt = performance.now() + 145;
+      c.sfx(ride ? "tick" : "stepstone", { vol: 0.43, pan: (next - 1) * 0.55 });
+    }
+    lane = next;
   }
   function jump() {
     if (c.over || wet || flight) return;
     if (ride) {
+      if (boost) return;
       boost = 0.7;
-      c.sfx("jump");
+      c.sfx("flip");
       return;
     }
     if (!call) return;
@@ -104,14 +110,17 @@ export function rapids(c: GameCtx) {
     if (Math.abs(x - point(row, k)) < 83) {
       chain++;
       c.extraCoins += 1 + Math.min(3, chain);
-      if (chain >= 3) shield = true;
-      c.sfx(chain % 2 ? "pop" : "good");
+      if (chain >= 3 && !shield) {
+        shield = true;
+        c.sfx("field", { vol: 0.55 });
+      }
+      c.sfx("coin", { vol: 0.58, pitch: Math.min(7, chain), pan: (x - 360) / 480 });
       c.fx.burst(x, 756, "#fff290", 16 + Math.min(chain, 8) * 2);
     } else if (danger(row) >= 0 && Math.abs(x - point(row, danger(row))) < 70 && boost <= 0) {
       chain = 0;
-      c.fx.burst(x, 756, shield ? foam : "#ff8051", 30);
       if (!shield) c.hurt(x, 756);
-      else c.sfx("bad");
+      else c.sfx("popbig");
+      c.fx.burst(x, 756, shield ? foam : "#ff8051", 30);
       shield = false;
     }
   }
@@ -119,11 +128,13 @@ export function rapids(c: GameCtx) {
     if (c.over) return;
     dt *= c.speed;
     t += dt;
+    if (ride && boost > 0 && boost <= dt) c.sfx("landwood", { vol: 0.45 });
     boost = Math.max(0, boost - dt);
     if (wet) {
       wet = Math.max(0, wet - dt);
       view = rock + wet / 1.25;
       if (!wet) {
+        c.sfx("pop", { vol: 0.42 });
         x = startX;
         ask();
       }
@@ -148,7 +159,7 @@ export function rapids(c: GameCtx) {
         } else {
           ride = 0.001;
           boost = 0;
-          c.sfx("good");
+          c.sfx("landwood", { vol: 0.55 });
           c.fx.burst(x, 756, foam, 34);
         }
       }
@@ -171,10 +182,14 @@ export function rapids(c: GameCtx) {
         view = rock;
         startX = x;
         if (rock >= finish) {
+          c.sfx("wave", { vol: 0.52 });
           for (let i = 0; i < 5; i++) c.fx.burst(100 + 130 * i, 420 + (i % 2) * 120, "#ffdf76", 32);
-          c.sfx("win");
+
           c.finish(c.progress >= c.goal);
-        } else ask();
+        } else {
+          c.sfx(zone === 1 ? "land" : "landstone", { vol: 0.48 });
+          ask();
+        }
       }
     }
   }
@@ -223,8 +238,8 @@ export function rapids(c: GameCtx) {
             oval(g, u, y - 8, 75, 40, "#e0e7ce");
           }
           const w = call.options[k];
-          c.item(g, w, call.mode, u, y, 91, { box: 124, hl: +(c.hintOn && w === call.target) });
-          if (lane === k) ring(g, u, y, 61 + 4 * Math.sin(now * 7), "#ffe888");
+          if (lane === k) ring(g, u, y, 71 + 3 * Math.sin(now * 7), "#ffe888");
+          c.item(g, w, call.mode, u, y, 102, { box: 124, hl: +(c.hintOn && w === call.target) });
         } else if (y < v) {
           if (k === pearl(row)) {
             ring(g, u, y, 34 + 4 * Math.sin(now * 5), "#ffc133");
@@ -248,7 +263,7 @@ export function rapids(c: GameCtx) {
       oval(g, startX, y + 12, 87, 37, "#21425c");
       if (!fill(g, zone === 1 ? "lilypad" : "stepstone", startX - 108, y - 58, 216, 130)) oval(g, startX, y, 89, 33, "#8ccda0");
       if (!flight)
-        for (let i = 1; i < 7; i++)
+        for (let i = 1; i < 6; i++)
           oval(g, x + ((point(rock + 1, lane) - x) * i) / 10, v - (step * i) / 10, 5, 5, "#ffe888");
     }
     if (ride && !art(g, "raft", x, v + 40, 172, { rot: Math.sin(now * 5) * 0.08 })) {
