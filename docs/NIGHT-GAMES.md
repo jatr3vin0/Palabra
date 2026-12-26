@@ -28,7 +28,7 @@
 | defensor | ✓ | ✓ | | | defensor: ten different levels, evacuate the valley and defend three shelters |
 | justa | ✓ | ⚠ | | | justa: ten different levels, bank the dive and protect three nests |
 | ladrillos | ✓ | ⚠ | | | ladrillos: ten different levels, bank through ten forts to free the prisoners |
-| zona | ⚠ | | | | zona: own sounds, clean field |
+| zona | ⚠ | ⚠ | | | zona: ten different levels, escort the squadron and break the flagship with the last word |
 | aventura | ✓ | | | | aventura: own sounds, clean field |
 | barriles | ✓ | | | | barriles: own sounds, clean field |
 | invasores | ⚠ | | | | invasores: own sounds, clean field |
@@ -854,3 +854,28 @@ The old blind rally won 12/500 armored trials. It still got one lucky L2 win aft
 Final 140/140 contracts, ten WebKit taps and ten phone passes with the atlas correction. Six reckless losses. No inspection, stretch, missing-picture, FAST or source flags. Reviewed the two ten-level sheets, all 40 phone captures, normal 1/5/10 wins and losses both ways. L1 still short at 48–53 s for a practiced pilot and L4 can take longer than L5. WebKit sampled 709/709 running sources with signal. All 16 L10 words completed without overlap, first at 782 ms on the page clock, then 17–44 ms after the calls. Brick, ram, gate and fall sounds ducked to 0.36 during speech. Cold one-shots above.
 
 Open for round three. Two fresh WebKit sweeps across all ten levels passed a 35 s simulated wait, rotation, picture tap, another 35 s wait and second tap, with two correct and three hearts each time. On a third sweep the first tap at L6 timed out after rotation. Ten isolated L6 first taps passed. Alternating 5 and 6 reproduced the timeout after five sessions, but a rerun instrumented to capture the failure passed all three transitions and 7–10. No confirmed cause. Check on device with a retained save.
+
+### Zona · round two
+
+Played 1, 5 and 10 both ways. In the phone trial I sent a missile at the paints, then waited at amigo. An enemy flew through the answer, took a heart and reset my approach. Five and ten looked like the same cave. The last call came long before the last blockade, and the core could take two bombs from one tap. Considered branching rivers, a timed bombing course and an escort campaign. Chose escorts because the bridge the player opens can change how the squadron fights the next raid, without rushing a listener.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Meadow river, straight raiders and a tank|yes|87|3|
+|2|Desert pass, split attack and cannon|yes|82|3|
+|3|Ice bends, wedge and armored lead patrol|yes|82|3|
+|4|Above the clouds, gliders and split wedge|yes|75|3|
+|5|Fleet crossing in formation and flagship broadside|yes|73|3|
+|6|Rooftop fighters double back over the city|yes|71|3|
+|7|Cave with a lava channel, falling shots and fourth lock|yes|83|3|
+|8|Runway through the tanks, alien split attack|yes|79|3|
+|9|Volcanic bends, aiming wedges and crossfire|yes|85|3|
+|10|Spiraling raiders, cloud trail, crack the giant crab and hit its last relay|yes|84|3|
+
+Removed the timed raid during listening. Guard volleys rearm visibly between hits. One touch spends one bomb. Restored steering after a crash and cleared the missile on reset. Misses scatter the escorts, three consecutive hits can repair a heart. A hit holds for 60–65 ms and shakes the field. Final call follows the third blockade. Manually tapped the fountain on the crab at 15/16 and saw the missile, wingmen and flyover. Switch, swoop, anvil, jet, whip, glass and heavy blast accompany the campaign.
+
+180/180 contracts. Six reckless losses with zero crash hearts while choosing. WebKit ten taps and ten phone passes with atlas substitution. 35 simulated seconds before and after rotation on successive calls on every level left two correct, no wrong, three lives and no active raiders during listening. Saw the 40 phone captures and 1/5/10 real-time wins and losses in both views. 19/30 recovery wins with one miss per five from call three. Recheck double losses after a miss and L3 difficulty in round three. Shared demo fade still covers 9.1% in all six inspections and without pictures. No stretch or source flags.
+
+Viewed both ten sheets after retrying a browser startup timeout. No FAST. Sampled 567/567 running sources with signal. On a live WebKit L10 win all sixteen words and three existing blockade cues finished without overlap. Speech started 63–948 ms after the calls under heavy load. Effects during speech ducked to 0.36. First-shot consistency still belongs to the shared loader.
+
+Blind armored lane runs won 0/300 before and 0/300 after.
