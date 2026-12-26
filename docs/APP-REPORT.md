@@ -90,3 +90,7 @@ Adventure now opens at the first unfinished level, with eight painted landscapes
 
 - Pictures of the pilgrim dodging and stopping, plus a picture cue for each mission goal. The narrator already has “desvía” and “alto”.
 - Short recorded explanations for league rank, mission targets and progress totals. The first word of each lesson should have the voice to itself.
+
+## Picture-first pass
+
+[League](app/compare-league.webp) opens with medals, a portrait, weekly points and the gap to the next pilgrim. The ghost opens the names and earned titles. Play goes to the next game or road. Checked first, fourth, hidden last place and competition off in both browsers, both ways.

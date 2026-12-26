@@ -16,7 +16,7 @@ const tests={
   villageWin:['[aria-label=Abrir]','button:has-text("Genial")'],
   adventure:['[data-adventure] section:first-child > button:first-of-type','[data-adventure] .pal-next'],
   adventureWin:['[aria-label=Abrir]','button:has-text("Genial")'],
-  win:['[aria-label=Abrir]','button:has-text("Genial")','[data-coins]'],lose:[],daily:[],album:['[data-album-prev]','[data-album-next]'],collection:['[data-collected]:first-of-type','[data-album-next]'],station:['[data-game].pal-next'],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:['[data-suggestion]:first-child'],celeste:[],visitor:[]
+  win:['[aria-label=Abrir]','button:has-text("Genial")','[data-coins]'],lose:[],daily:[],album:['[data-album-prev]','[data-album-next]'],collection:['[data-collected]:first-of-type','[data-album-next]'],station:['[data-game].pal-next'],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:['[data-standing]','[data-standing]','[data-journey=league] .pal-next'],camino:[],picker:['[data-suggestion]:first-child'],celeste:[],visitor:[]
 }
 async function main(){
  const b=await ({chromium,webkit})[engine].launch(),errors=[]
@@ -121,6 +121,11 @@ async function main(){
   const data=await p.evaluate(()=>({voices:vs,sounds:__quest.sounds,route:__quest.route(),phase:document.querySelector('[data-meet]')?.dataset.meet}))
   for(const v of data.voices)v.text=names[v.src]||v.src
   fs.writeFileSync(dir+'/film.json',JSON.stringify({t0,frames,...data}))
+  if(k==='league'){
+    for(const line of ['Liga.','Peregrinos fantasma'])assert.ok(data.voices.some(v=>v.text===line&&v.end&&v.end-v.at+120>=v.duration*1000),line)
+    assert.equal(await p.locator('[data-journey=league]').count(),0)
+    assert.ok(data.phase||await p.evaluate(()=>!!__quest.session()||!!window.__path))
+  }
   if(k==='adventure'){
     assert.ok(data.voices.some(v=>v.text==='La Pradera'&&v.end&&v.end-v.at+100>=v.duration*1000),'play world name')
     assert.ok(data.phase,'level opens its lesson')

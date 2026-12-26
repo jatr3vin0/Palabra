@@ -11,7 +11,8 @@ import { Fit } from "./Fit";
 import { Card } from "./Card";
 import { KeepPanel } from "./KeepPanel";
 import { erase } from "./keep";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { JourneyPanel, Meter } from "./JourneyPanel";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Art, GUEST, Pic } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
@@ -204,53 +205,72 @@ export function AlbumPanel({ route, onClose, say }: { route: number; onClose: ()
 }
 
 // ---------------------------------------------------------------- league
-export function LeaguePanel({ onClose, say }: { onClose: () => void; say: (t: string) => void }) {
-  const v = view(), e = E();
-  const Row = ({ r, n }: { r: { name: string; pts: number; me: boolean }; n?: number }) => (
-    <div className={`flex items-center gap-3 rounded-2xl px-4 py-2 ${r.me ? "bg-amber-200 ring-2 ring-amber-400" : "bg-slate-100"}`}>
-      {n != null && <div className="w-8 text-[26px] font-extrabold text-slate-500">{n}</div>}
-      <div className="flex-1 text-[26px] font-extrabold text-slate-800">{r.me ? "Tú" : r.name}</div>
-      <div className="text-[26px] font-extrabold tabular-nums text-indigo-700">{r.pts}</div>
-    </div>
-  );
+export function LeaguePanel({ onClose, play, hero, wide, say }: { onClose: () => void; play: ReactNode; hero: () => ReactNode; wide: boolean; say: (t: string) => void }) {
+  const [detail, setDetail] = useState(false);
+  const v = view(), e = E(), enabled = e.parent.competition;
+  const medal = ["e-gold", "e-silver", "e-bronze"];
+  const tier = ["e-bronze", "e-silver", "e-gold", "gemblue", "e-sparkles"][CFG.league.tiers.indexOf(v.tier)];
+  const near = [...v.podium, ...v.ahead, v.me, ...(v.behind ? [v.behind] : [])].filter((r, i, all) => all.findIndex(t => t.id === r.id) === i);
+  const target = v.me.pts + (v.toPass ?? 0);
+  const ghost = (look: number, px: number) => <span className="inline-flex" style={{ animation: "pal-bob 2.4s infinite ease-in-out", animationDelay: -look / 3 + "s", filter: `hue-rotate(${look * 49}deg)` }}><Art n="e-ghost" px={px} /></span>;
   return (
-    <Card>
-      <div className="text-center"><div className="text-[44px]">🏆</div><div className="text-[36px] font-extrabold text-slate-800">Liga {v.tier}</div><Gl en={`League ${v.tier}`} className="!text-center" /></div>
-      {!e.parent.competition ? (
-        <div className="mt-3 text-center text-[24px] font-bold text-slate-600">La liga está apagada.<Gl en="The league is off." className="!text-center" /></div>
-      ) : (
-        <>
-          <div className="mt-3 flex flex-col gap-2">
-            {v.podium.map((r, i) => <Row key={r.id} r={r} n={i + 1} />)}
-            {v.ahead.length > 0 && <div className="text-center text-[20px] font-bold text-slate-400">· · ·</div>}
-            {v.ahead.map((r) => <Row key={r.id} r={r} />)}
-            {!v.podium.some((r) => r.me) && <Row r={v.me} n={v.rank ?? undefined} />}
-            {v.behind && !v.podium.some((r) => r.id === v.behind!.id) && <Row r={v.behind} />}
+    <JourneyPanel page="league" scene="peaks" onClose={onClose} line={enabled ? T.league : "La liga está apagada."} emblem={<Art n={tier} px={70} />}
+      tools={enabled && <button data-standing aria-pressed={detail} aria-label="Peregrinos fantasma" onClick={() => { setDetail(!detail); speakSpanish(detail ? T.league : "Peregrinos fantasma"); }}
+        className="ml-auto flex h-[90px] min-w-[98px] items-center justify-center rounded-3xl bg-indigo-950/85 px-3 text-[46px] active:scale-95"><Art n={detail ? "e-gold" : "e-ghost"} px={70} />{detail ? "‹" : "≡"}</button>}
+      action={enabled ? play : undefined}>
+      {!enabled ? <div className="grid h-full place-items-center"><Art n="mdlock" px={230} /></div> : detail ? (
+        <div className="mx-auto h-full max-w-[1160px] overflow-y-auto rounded-[44px] bg-indigo-950/90 p-5">
+          <div className="grid gap-3 [[data-wide]_&]:grid-cols-2">
+            {near.map((r,i) => <div key={r.id} className={`flex min-h-[96px] items-center gap-4 rounded-3xl px-4 text-[30px] ${r.me ? "bg-amber-300 text-indigo-950" : "bg-white/10"}`}>
+              {i < 3 && <Art n={medal[i]} px={62} />}
+              {r.me ? <span className="h-[78px] w-[78px]">{hero()}</span> : ghost(r.look, 70)}
+              <span data-name className="flex-1">{r.me ? v.rank && "#" + v.rank : r.name}</span>
+              {v.rival?.name === r.name && <Art n="e-finish" px={52} />}
+              <span>{r.pts}</span><Art n="mdstar" px={52} />
+            </div>)}
           </div>
-          {v.rival && (
-            <div className="mt-3 rounded-2xl bg-indigo-50 p-3 text-center">
-              <div className="text-[20px] font-bold text-indigo-600">Tu rival<Gl en="Your rival" className="!text-center" /></div>
-              <div className="text-[30px] font-extrabold text-indigo-900">{v.rival.name}</div>
-              <div className="text-[26px] font-extrabold text-indigo-800"><span className="tabular-nums">{v.rival.gap}</span> <span className="text-[20px]">{v.rival.ahead ? "puntos adelante" : "puntos atrás"}</span><Gl en={v.rival.ahead ? "points ahead" : "points behind"} className="!text-center" /></div>
-              {v.toPass != null && v.toPass > 0 && <div className="mt-1 text-[22px] font-bold text-emerald-700">Una palabra dorada te pasa. <span className="tabular-nums">{v.toPass}</span> <span className="text-[18px]">puntos</span></div>}
-            </div>
-          )}
-          {v.improve != null && <div className="mt-2 text-center text-[24px] font-extrabold text-emerald-700">📈 Mejoraste <span className="tabular-nums">{v.improve}%</span><Gl en="You improved" className="!text-center" /></div>}
-          <div className="mt-1 text-center text-[18px] font-semibold text-slate-500">Los peregrinos fantasma caminan contigo. Nunca hay nadie real.<Gl en="Ghost pilgrims walk with you. They are never real people." className="!text-center" /></div>
           <Titles say={say} />
-        </>
+        </div>
+      ) : (
+        <div className={`mx-auto flex h-full max-w-[1420px] items-center justify-center gap-7 ${wide ? "" : "flex-col"}`}>
+          <div className="flex h-full max-h-[584px] min-h-0 w-full flex-1 items-end justify-center gap-2">
+            {[1,0,2].map(i => {
+              const row = v.podium[i], size = wide ? 112 : 158;
+              return <div key={row.id} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end">
+                <div className="mb-2 grid place-items-center" style={{ width: size, height: size }}>{row.me ? hero() : ghost(row.look, size)}</div>
+                <div className={`flex w-full flex-col items-center justify-center rounded-t-[38px] border-4 border-b-0 border-white/70 bg-gradient-to-b text-indigo-950 shadow-lg ${["from-amber-100 to-amber-400","from-sky-50 to-slate-300","from-orange-100 to-orange-400"][i]}`} style={{ height: ["64%","53%","45%"][i] }}>
+                  <div className="flex items-center gap-1 text-[46px] leading-none"><Art n={medal[i]} px={wide ? 70 : 92} />{i+1}</div>
+                  <div className="mt-2 flex items-center gap-1 text-[34px] leading-none"><Art n="mdstar" px={44} />{row.pts}</div>
+                </div>
+              </div>;
+            })}
+          </div>
+          <div data-my-score className={`flex w-full flex-col justify-center gap-5 rounded-[42px] border-4 border-amber-200 bg-indigo-950/95 p-7 shadow-xl ${wide ? "max-w-[596px]" : ""}`}>
+            <div className="flex items-center gap-4">
+              <div className="h-[126px] w-[126px] shrink-0">{hero()}</div>
+              {v.rank != null && <span data-rank className="text-[42px] text-amber-200">#{v.rank}</span>}
+              <div className="ml-auto flex items-center gap-2 text-[58px] leading-none"><Art n="mdstar" px={72} />{v.me.pts}</div>
+            </div>
+            <Meter value={v.me.pts} total={target || 1} />
+            <div className="flex items-center justify-between gap-3 text-[36px]">
+              {v.improve != null && <span>{v.improve >= 0 ? "↗" : "↘"} {Math.abs(v.improve)}%</span>}
+              <span className="ml-auto flex items-center gap-3 text-amber-200">
+                {v.toPass == null ? <Art n="e-gold" px={74} /> : <>+{v.toPass} <Art n="mdstar" px={56} /> ➜ {ghost(0, 72)}</>}
+              </span>
+            </div>
+          </div>
+        </div>
       )}
-      <div className="mt-3 text-center"><button className={B1} onClick={onClose}>Volver</button></div>
-    </Card>
+    </JourneyPanel>
   );
 }
 function Titles({ say }: { say: (t: string) => void }) {
   const e = E(), [, f] = useState(0), mine = TITLES.filter((t) => e.titles.includes(t.id));
   if (!mine.length) return null;
   return (
-    <div className="mt-3 text-center"><div className="text-[20px] font-bold text-slate-500">Mis títulos<Gl en="My titles" className="!text-center" /></div>
+    <div className="mt-3 text-center"><div className="flex justify-center"><Art n="e-scroll" px={68} /></div>
       <div className="mt-1 flex flex-wrap justify-center gap-2">{mine.map((t) => (
-        <button key={t.id} onClick={() => { say(t.es); setShelf([t.id, ...e.shelf.filter((x) => x !== t.id)]); f((x) => x + 1); }} className={`rounded-full px-3 py-1 text-[20px] font-extrabold shadow ${e.shelf.includes(t.id) ? "bg-amber-200 text-amber-900" : "bg-slate-100 text-slate-700"}`}>🎖️ {t.es}</button>
+        <button key={t.id} onClick={() => { say(t.es); setShelf([t.id, ...e.shelf.filter((x) => x !== t.id)]); f((x) => x + 1); }} className={`min-h-[90px] rounded-full px-5 py-1 text-[27px] font-extrabold shadow ${e.shelf.includes(t.id) ? "bg-amber-200 text-amber-900" : "bg-slate-100 text-slate-700"}`} data-line={t.es}><Art n="e-gold" px={58} /> {t.es}</button>
       ))}</div></div>
   );
 }
