@@ -17,9 +17,9 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  const two=()=>gate.options.length===2
  const laneOf=(index:number)=>two()?(index?1:-1):index-1
  const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8,bath=setup.swift&&setup.id===9
- const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11
+ const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12
  let sparks=0,heading=1
- const [glow,warm,deep]=rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -64,6 +64,10 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(hill&&setup.finale&&turn>=gates.length-5){
+    sparks++
+    setup.lose(turn===gates.length-1?'bell':'grow')
+   }
    if(rampart&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose('bell')
@@ -155,7 +159,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -181,7 +185,37 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(rampart&&painter){
+  if(hill&&painter){
+   const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.16):0
+   const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
+   const x=W/2,y=portalEye+74,clear=score/5
+   c.save();c.translate(L,T);painter.back(c,FW,FH,12,setup.finale?4:1,Math.sin(s.t*.22)*133,.7*clear)
+   c.fillStyle='rgba(46,32,85,'+(.57-.46*clear)+')';c.fillRect(0,0,FW,FH);c.restore()
+   const sun=c.createRadialGradient(x,y-80,2,x,y-80,147+clear*422)
+   sun.addColorStop(0,'#fffbe9');sun.addColorStop(.47,'#ffed989a');sun.addColorStop(1,'#ffe39900')
+   c.fillStyle=sun;c.fillRect(L,T,FW,FH)
+   c.save();c.translate(x,y);painter.prop(c,'cross',135+122*clear,218+180*clear,s.t);c.restore()
+   for(let j=0;j<7;j++){
+    const f=(s.travel*.03+j/7)%1,u=f*f
+    c.save();c.translate(x+(j%2?1:-1)*(135+u*570),y+u*622)
+    c.globalAlpha=Math.min(f*8,1,(1-f)*5)*.8
+    painter.prop(c,'dove',80+u*92,99,s.t)
+    c.restore()
+   }
+   if(setup.finale&&score>0){
+    for(let j=0;j<3;j++){
+     const rise=portalEase(Math.max(0,Math.min(score-j,1))),side=[-1,1,0][j]
+     if(!rise)continue
+     c.save();c.globalAlpha=rise;c.translate(x+side*(204+38*exit),y+125-rise*104+side*53+14*Math.sin(2*s.t+j))
+     if(side>0)c.scale(-1,1)
+     painter.prop(c,'cast:resplandeciente',166+75*exit,184+90*exit,s.t)
+     const gift=portalEase(Math.max(0,Math.min(score-3,1)))
+     c.translate(0,58+14*exit)
+     c.globalAlpha=gift
+     painter.prop(c,['robe','paper','star'][j],88+29*exit,88+29*exit,s.t);c.restore()
+    }
+   }
+  }else if(rampart&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.17):0
    const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
    const x=W/2,y=portalEye+98
@@ -586,7 +620,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){

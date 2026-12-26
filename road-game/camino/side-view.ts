@@ -325,7 +325,35 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    }else if(s.room!==4)at(x,Y(0),size*.018,()=>draw('wheat'))
   }
   still=false;
-  if(s.room===4){
+  if(painted&&s.paired&&painter){
+   if(s.room===1||s.room===3){
+    for(let i=Math.floor(cx/6);i<(cx+v+2)/6;i++){
+     c.save();c.translate(X(i*6),Y(0))
+     painter.prop(c,s.room===1?'grape':'flower',size*1.5,size*1.7,t);c.restore()
+    }
+   }
+   if(s.room===4){
+    const age=s.released?t-s.released:-1
+    dimRoom('cross',s.x>=92&&s.burden,'#281740',.28)
+    if(X(106)>-4*size&&X(106)<W+4*size){
+     c.save();c.translate(X(106),Y(0))
+     const glow=c.createRadialGradient(0,-size*3,0,0,-size*3,size*5)
+     glow.addColorStop(0,'#fff9c0');glow.addColorStop(1,'#ffda6900')
+     c.fillStyle=glow;c.fillRect(-5*size,-8*size,10*size,10*size)
+     painter.prop(c,'cross',size*4.7,size*5.5,t);c.restore()
+    }
+    if(X(111)>-size*2&&X(111)<W+size*2){
+     c.save();c.translate(X(111),Y(0))
+     painter.prop(c,'art:r-tombdoor',size*3,size*2.8,t);c.restore()
+    }
+    if(age>=0&&age<1.55){
+     const f=Math.min(age/1.37,1),height=Math.max(0,1.2-4*age*age)+.24*Math.abs(Math.sin(f*11))
+     const d=size*1.32*clamp((1.55-age)*3.5,0,1)
+     c.save();c.translate(X(105.6+f*5.4),Y(.58+height));c.rotate(f*9);c.translate(0,d*.5)
+     painter.prop(c,'bag',d,d,t);c.restore()
+    }
+   }
+  }else if(s.room===4){
    at(X(106),Y(0),size*.032,()=>draw('cross'));
    const age=s.released?t-s.released:22;
    if(age<4)at(X(106+age*3),Y(Math.max(0,1.6-age*age)),size*.011,()=>{c.rotate(age*6);draw('bag')});
@@ -713,6 +741,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   if(p.art==="jet"){if(!painter?.jet(c,X(p.x),Y(0),Y(2+2*g.tray(p.x)),size*.8,g.s.clock))line("#74eaff",size*.54,X(p.x),Y(0),X(p.x),Y(2+2*g.tray(p.x)));continue}
   if(p.art==="awning"){at(X(p.x),Y(.5),size*.02,()=>{c.rotate(.24*g.tray(p.x));for(let k=-3;k<3;k++)box(20*k,0,20,15,k%2?(s.roofs&&g.tray(p.x)>0?"#39d880":clay):cream,4)});continue}
   if(s.mounts&&p.art==="ice"){if(p.y%6===0)text("Frena · Acción",X(p.x),seen(Y(p.y+1.9)),15,cream);continue}
+  if(s.hill&&s.paired&&painted&&['cross','hidden'].includes(p.art))continue
   if(p.art==="snowRoll"){const x=X(p.x+8*g.tray(p.x));oval(x,Y(p.y+.68),size*.71,size*.71,"#e2edff");oval(x-5,Y(p.y+.9),size*.31,size*.31,"white");continue}
   if(p.art==="lanternWay"){paint(p.x,p.y,s.wallTime?"portal":"arch");continue}
   if(p.art==="hammock"||p.art==="highVine"){const drop=s.sag&&Math.abs(s.x-p.x)<1?.48:.1;line(p.art==="hammock"?yellow:"#b8eb76",6,X(p.x-1.6),Y(p.y+.62),X(p.x),Y(p.y-drop),X(p.x+1.6),Y(p.y+.62));continue}
@@ -877,6 +906,14 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.engaged)(s as any).marker={x:X(gx),y:Y(ty)}
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
+  if(s.hill&&s.paired&&painter){
+   if(m==='release')continue
+   if(m==='echo'){
+    c.save();c.translate(X(x+1.37),Y(y+Math.max(0,Math.sin(t*6))*1.17))
+    painter.prop(c,k,size*1.7,size*2,t)
+    c.restore();continue
+   }
+  }
   if(s.garden&&s.loop&&m==='loop'||riding&&m==='railRun')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;
   oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
