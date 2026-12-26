@@ -259,7 +259,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    const step=goal()
    if(step!==reaching)reaching=undefined
    if(step?.move==='press'&&step.z-dist<=1.8&&hold&&Math.abs(s.x-step.x)>=.9)reaching=step
-   if(reaching){axis=clamp((reaching.x-s.x)*3-s.vx*.07,-1,1);hold=true}
+   if(reaching&&Math.abs(reaching.x-s.x)>=.76)axis=clamp((reaching.x-s.x)*3-s.vx*.07,-1,1)
   }else reaching=undefined
   s.vx+=clamp(axis*(swim?3.5:5.15)-s.vx,-dt*accel,dt*accel);
   s.x=clamp(s.x+s.vx*dt,-2.56,2.56);
@@ -473,6 +473,8 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   const b=goal(),d=s.z-s.n*length
   const fetched=s.fair&&!s.n&&s.phase===2&&b?.art==='balloon'
   const auto=s.paired&&b?.move==='press'&&(fetched||task()[3].some(p=>p.move==='miss'&&p.z===b.z))
+  // Resolve the intent at contact. It must not put the brakes on.
+  if(b&&reaching===b)hold=true
   if(auto&&d>=b.z-1.2&&Math.abs(s.x-b.x)<1)hold=true
   for(const p of pickups){
    const px=wet&&(p.art==='buoyShard'||p.art==='raft')?ferry(Math.floor(p.z/28),p.z%28,s.clock):p.x;
