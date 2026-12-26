@@ -813,6 +813,8 @@ function puzzle(v: Variant): GameDef {
       const shaft = level === 6 || level >= 8;
       const longRay = level === 7 || level >= 9;
       let rejected = 0, railFocus = false, railShift = 0, previousPort = -1, run = 0;
+      const startingHearts = ctx.lives;
+      let redeemedLight = 0;
       let rayReach = 0, coronation = false, spectrum = false;
       function refract(x: number, y: number, color: number) {
         let best = 0, mask = 0;
@@ -872,6 +874,7 @@ function puzzle(v: Variant): GameDef {
         g.restore();
       }
       function grotto(g: CanvasRenderingContext2D) {
+        if (rescue > 0) art(g, puzzleArt.heart, 96, 553, 72);
         const stone = 360 - resonance * 26;
         g.fillStyle = "#081327db";
         rr(g, stone - 7, 166, resonance * 52 + 14, 55, 18);
@@ -1914,6 +1917,13 @@ function puzzle(v: Variant): GameDef {
         if (ctx.over || charged || rejected || !piece || phase !== "place") return;
         rail = i;
         charged = rd.options[(i + 3 - railShift) % 3] === rd.target;
+        if (prism && charged && !special && redeemedLight < 2 && lights >= 3 * (redeemedLight + 1)
+            && ctx.lives < startingHearts && ctx.combo >= 1) {
+          redeemedLight++;
+          rescue = 1;
+          ctx.lives++;
+          ctx.sfx("power", { vol: 0.55 });
+        }
         ctx.answer(charged, port(i), 782, rd.target);
         if (charged) {
           {
@@ -2008,6 +2018,7 @@ function puzzle(v: Variant): GameDef {
       return {
         update(dt) {
           if (ctx.over) return;
+          if (prism) rescue = Math.max(0, rescue - dt / ctx.speed);
           if (siege) {
             impact = Math.max(0, impact - dt);
             rescue = Math.max(0, rescue - dt / ctx.speed);
@@ -2401,9 +2412,17 @@ function puzzle(v: Variant): GameDef {
             const tip = piece.cells[piece.cells.length - 1];
             const d = refract(piece.c, dropRow(piece) + tip.dr, tip.cell.k);
             // Mirror the actual landing pattern on the rail.
-            drawCell(g, v, tip.cell, 336, 720, 48);
-            for (let dir = -1; dir <= 1; dir++) if ((d || 4) & (1 << (dir + 1)))
-              for (let j = 1; j <= 2; j++) drawCell(g, v, tip.cell, 336 + dir * j * 51, 720 + j * 44, 48);
+            if (!d) {
+              txt(g, "←  ↻  →", 360, 773, { size: 43, color: "#ffec94", stroke: "#122341", sw: 5 });
+            } else {
+              const long = extensions(piece.c, dropRow(piece) + tip.dr, d);
+              drawCell(g, v, tip.cell, 338, 712, 44);
+              for (let dir = -1; dir <= 1; dir++) {
+                const bit = 1 << (dir + 1);
+                if (d & bit) for (let j = 1; j <= (long & bit ? 3 : 2); j++)
+                  drawCell(g, v, tip.cell, 338 + dir * j * 48, 712 + j * 39, 44);
+              }
+            }
           } else if (steel) {
             for (let i = 0; i < 3; i++)
               txt(g, "⌄", 360, 731 + i * 28 + Math.sin(ctx.t * 7) * 7, { size: 45, color: girder });

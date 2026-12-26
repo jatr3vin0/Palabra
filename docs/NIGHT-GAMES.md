@@ -13,7 +13,7 @@
 | laberinto | ✓ | ⚠ | ✓ | | laberinto: show the next exit and let a repaired lock restore health |
 | empuja | ✓ | ✓ | ⚠ | | empuja: route a star tap behind the crate and spend medals on repairs |
 | escalada | ✓ | ⚠ | ✓ | | escalada: mark the wind drift and restock at climbing camps |
-| columnas | ✓ | ⚠ | | | columnas: ten different levels, split the light |
+| columnas | ✓ | ⚠ | ✓ | | columnas: show real beam paths and bank cascade light for recovery |
 | pildoras | ✓ | ⚠ | | | pildoras: ten different levels, trace the cure through anchored colonies |
 | carriles | ✓ | ⚠ | | | carriles: ten different levels, surf the sluices to the palace |
 | burbujas | ✓ | ⚠ | | | burbujas: ten different levels, break the reef supports and open the treasure |
@@ -1672,3 +1672,7 @@ The worker walked onto the empty goal, leaving the cargo behind. A tap on an una
 ### escalada
 
 A player waiting for a picture never left camp. Wind marker leads the next platform, including its lateral travel, and disappears during word calls. The first correct supply after a higher camp can repair one heart. Touching the rendered marker, then choosing the word picture with every fifth wrong won 1/5/10 in 59/61/75 s with 3/3/2 hearts. Both sheets, no FAST, 34 contracts passed.
+
+### columnas
+
+A zero mask still showed a rightward ray. Added move/rotate symbols instead and included third facets in the preview. Three cascades and consecutive correct charges can recover a heart twice. L5 and L10 originally lost on the third error. Rotating when indicated, shifting, dropping and matching the words won 1/5/10 in 100/119/112 s with 2/2/1 hearts after 2/3/4 errors. Both sheets inspected, no FAST and 34 contracts passed.
