@@ -150,6 +150,7 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Two drum beats buried the repeated command | 5 | The second drum lights the same button and the beat can be heard. The new shield changed running time. Recorded five more walking frames after the key | road-ear, paired-replay |
 | False failures on guesses | 4 | The observer scored choices before seeing the bar. Wait for the reference, then score the independent guess against the learning record. All 24 reruns passed | road-fair, ROTATE also passed the jump, room change, flight and summit |
 | Falling rocks took hearts during speech | 4 | The three lamps catch the stone. Use the armor clock for falling rocks on every side road | paired, road-ear |
 | Actions vanished just as signs arrived | Side roads, seen on 3 | Let the hero finish the reach or wave as he approaches the pair. Clear old gestures on entry | paths, road-monkey |
