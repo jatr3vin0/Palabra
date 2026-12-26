@@ -1,6 +1,6 @@
 import { setPiece } from "./scenery";
 // Continuous falling pieces. Matching a side battery grants power while gravity stays live.
-import { art, boxed, fill, squeeze } from "./paint";
+import { art, boxed, fill, scene, squeeze } from "./paint";
 import { artPic } from "../art";
 import { mission, tier, onSurge } from "./review";
 import { card, lin, rr, txt } from "../draw";
@@ -613,7 +613,8 @@ function puzzle(v: Variant): GameDef {
     dpad: false,
     make(ctx: GameCtx) {
       const scenery = setPiece(v.id as "bloques" | "columnas" | "pildoras" | "gemas", Math.min(4, Math.floor(((ctx as GameCtx & { level: number }).level - 1) / 2)));
-      const painted = () => !!artPic(`bg/${{ bloques: "castle", columnas: "cave", pildoras: "lab", gemas: "mine" }[v.id as "bloques"]}`);
+      const prismLand = ["cave", "mine", "deep", "r35", "volcano", "snow", "r16", "station", "space", "palace"][ctx.level - 1];
+      const painted = () => v.id === "columnas" ? !!artPic(`bg/${prismLand}`) : !!artPic(`bg/${{ bloques: "castle", columnas: "cave", pildoras: "lab", gemas: "mine" }[v.id as "bloques"]}`);
       /** 0..3 = right, down, left, up: where the other half of this pill is. */
       const half = (r: number, c: number): number | undefined => {
         const a = grid[r]?.[c]; if (!lab || !a || a.kind || a.pid == null) return undefined;
@@ -730,23 +731,43 @@ function puzzle(v: Variant): GameDef {
         lights = 0,
         matched = false;
       const resonance = 3 + site;
+      // Each ray uses two occupied facets. Preview and impact read the
+      // same mask, before any of the facets have changed color.
+      const fork = level === 5 || level >= 9;
+      const shaft = level === 6 || level >= 8;
+      const longRay = level === 7 || level >= 9;
+      let rejected = 0, railFocus = false, railShift = 0, previousPort = -1, run = 0;
+      let rayReach = 0, coronation = false, spectrum = false;
       function refract(x: number, y: number, color: number) {
-        // Prefer a diagonal with a matching facet. Neither direction can jump empty space.
-        let best = 0,
-          dir = 0;
-        for (const d of [-1, 1]) {
-          const a = grid[y + 1]?.[x + d],
-            b = grid[y + 2]?.[x + 2 * d];
+        let best = 0, mask = 0;
+        for (let d = -1; d <= 1; d++) {
+          if (!d && !shaft && !spectrum) continue;
+          const a = grid[y + 1]?.[x + d], b = grid[y + 2]?.[x + 2*d];
           if (!a || !b || a.ice || b.ice) continue;
           const n = Number(a.k === color) + Number(b.k === color);
-          if (n > best) {
-            best = n;
-            dir = d;
-          }
+          if (!n && !spectrum) continue;
+          const bit = 1 << (d + 1);
+          if (fork || spectrum) mask |= bit;
+          else if (n > best) { best = n; mask = bit; }
         }
-        return dir;
+        return mask;
       }
-      function beam(g: CanvasRenderingContext2D, x: number, y: number, d: number, k: number, a: number) {
+      function extensions(x: number, y: number, mask: number) {
+        if (!longRay) return 0;
+        let result = 0;
+        for (let d = -1; d <= 1; d++) {
+          const bit = 1 << (d + 1), a = grid[y + 3]?.[x + 3*d];
+          if ((mask & bit) && a && !a.ice) result |= bit;
+        }
+        return result;
+      }
+      function rays(g: CanvasRenderingContext2D, x: number, y: number, mask: number, reach: number, k: number, alpha: number) {
+        for (let d = -1; d <= 1; d++) {
+          const bit = 1 << (d + 1);
+          if (mask & bit) beam(g, x, y, d, k, alpha, reach & bit ? 3 : 2);
+        }
+      }
+      function beam(g: CanvasRenderingContext2D, x: number, y: number, d: number, k: number, a: number, span: number) {
         const px = BX + (x + 0.5) * cs,
           py = BY + (y + 0.5) * cs;
         g.save();
@@ -754,50 +775,59 @@ function puzzle(v: Variant): GameDef {
         g.lineCap = "round";
         g.beginPath();
         g.moveTo(px, py);
-        g.lineTo(px + 2 * d * cs, py + 2 * cs);
+        g.lineTo(px + span * d * cs, py + span * cs);
         g.strokeStyle = GEM[k];
         g.lineWidth = 13;
         g.stroke();
         g.strokeStyle = "#fff";
         g.lineWidth = 3;
         g.stroke();
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i <= span; i++) {
           g.beginPath();
           g.arc(px + d * i * cs, py + i * cs, 19, 0, 6.29);
           g.stroke();
         }
+        // A moving glint shows which end of the column casts the ray.
+        const progress = (ctx.t * 1.2) % 1;
+        g.fillStyle = "#fff";
+        g.beginPath();
+        g.arc(px + d * span * cs * progress, py + span * cs * progress, 6, 0, Math.PI * 2);
+        g.fill();
         g.restore();
       }
       function grotto(g: CanvasRenderingContext2D) {
-        g.fillStyle = lin(g, 0, 148, 720, 897, [
-          [0, "#0b0924"],
-          [0.58, GEM[site] + "66"],
-          [1, "#060a23"],
-        ]);
-        if (!painted()) g.fillRect(0, 145, 720, 745);
-        else for (let j = 0; j < 6; j++) art(g, j % 3 ? "crystal" : `gem${HUE[(site + j) % 5]}`, j % 2 ? 640 - j * 4 : 66 + j * 6, 712 + (j % 3) * 6, j % 3 ? 150 - j * 12 : 60, { at: 1, flip: !!(j & 1) });
-        for (let j = 0; j < (painted() ? 0 : 20); j++) {
-          const side = j % 2 ? 1 : -1,
-            x = 360 + side * (175 + j * 10),
-            h = 115 + 72 * Math.cos(site + j * 4);
-          g.fillStyle = GEM[(site + j) % 5] + "45";
-          g.beginPath();
-          g.moveTo(x - 26, 710);
-          g.lineTo(x - side * 30, 710 - h);
-          g.lineTo(x + 32, 710);
-          g.fill();
-          g.strokeStyle = "#ffffff55";
-          g.lineWidth = 2;
-          g.stroke();
-        }
+        const stone = 360 - resonance * 26;
+        g.fillStyle = "#081327db";
+        rr(g, stone - 7, 166, resonance * 52 + 14, 55, 18);
+        g.fill();
+        const lit = spectrum || coronation ? resonance : lights % resonance;
         for (let j = 0; j < resonance; j++)
-          drawCell(g, v, { k: (j + site) % 5 }, 360 + (j - resonance / 2) * 55, 169, 45, j < lights ? 1 : 0.25);
+          drawCell(g, v, { k: (j + site) % 5 }, stone + j * 52 + 3, 170, 46, j < lit ? 1 : 0.34);
+        const pulse = Math.sin(ctx.t * 3);
+        art(g, "crystal", 96, 619, (spectrum ? 152 : 110) + pulse * 4);
+        if (spectrum) {
+          for (let i = 0; i < 5; i++) {
+            const t = i * 2 * Math.PI / 5 + ctx.t * 2;
+            drawCell(g, v, { k: i }, 78 + Math.sin(t) * 69, 599 + Math.cos(t) * 63, 35);
+          }
+        }
+        if (coronation) {
+          g.fillStyle = "#071431b8";
+          rr(g, 130, 246, 460, 445, 62);
+          g.fill();
+          const t = Math.min(1, (2.4 - convoy) / 1.45);
+          for (let j = 0; j < resonance; j++) {
+            const a = j * Math.PI * 2 / resonance + t * 4;
+            drawCell(g, v, { k: (j + site) % 5 }, 330 + Math.cos(a) * 183 * t, 445 + Math.sin(a) * 165 * t, 60);
+          }
+          art(g, "ui-copa", 360, 465, 80 + 155 * t);
+        }
         if (convoy > 0) {
           for (let i = 0; i < 5; i++) {
             g.strokeStyle = GEM[i];
             g.lineWidth = 11;
             g.beginPath();
-            g.arc(360, 465, (1.6 - convoy) * 290 + i * 26, 0, 6.29);
+            g.arc(360, 465, ((coronation ? 2.4 : 1.6) - convoy) * 290 + i * 26, 0, 6.29);
             g.stroke();
           }
         }
@@ -1081,6 +1111,12 @@ function puzzle(v: Variant): GameDef {
         charged = false;
         called = ctx.t;
         rd = ctx.round(3);
+        if (prism) {
+          railFocus = false;
+          // A charge powers two drops. After two in the same socket,
+          // route the next charge elsewhere, even if a mistake intervenes.
+          railShift = run >= 2 && rd.options.indexOf(rd.target) === previousPort ? 1 + ri(2) : 0;
+        }
       }
       const spawn = () => {
         if (ctx.over) return;
@@ -1156,7 +1192,10 @@ function puzzle(v: Variant): GameDef {
             ctx.fx.confetti(720);
           }
         }
-        if (!pid || (charged && pid % 2 === 0 && ctx.progress < ctx.goal)) {
+        // Reserve the last spoken charge until the player has built the
+        // required cascades. Keep the prism live for any extra drops.
+        const buildCrown = prism && !special && ctx.progress === ctx.goal - 1 && lights < resonance;
+        if (!pid || (charged && !buildCrown && pid % 2 === 0 && ctx.progress < ctx.goal)) {
           load();
         }
         swapped = false;
@@ -1174,19 +1213,24 @@ function puzzle(v: Variant): GameDef {
         }
       }
       if (prism) {
+        // The first piece always projects one legal ray. Mirror the mine,
+        // including its launch column, without reflecting the input.
         const beds = [
-          [1, 2, 2, 2, 1, 1],
-          [2, 1, 2, 2, 1, 3],
-          [4, 3, 2, 2, 1, 2],
-          [2, 4, 2, 2, 1, 4],
-          [5, 4, 2, 2, 1, 5],
-        ][site];
+          [1, 1, 2, 2, 1, 1], [2, 1, 2, 2, 1, 2],
+          [3, 1, 2, 2, 1, 3], [4, 2, 2, 2, 1, 2],
+          [1, 2, 2, 2, 1, 4], [4, 3, 2, 2, 1, 4],
+          [4, 3, 3, 3, 2, 1], [5, 3, 3, 3, 2, 2],
+          [3, 3, 3, 3, 2, 5], [3, 5, 3, 4, 2, 5],
+        ][level - 1];
+        const col = (x: number) => level % 2 ? x : C - 1 - x;
+        nextP.c = col(2);
+        const tip = nextP.cells[nextP.cells.length - 1].cell.k;
+        const h = beds[2];
         for (let x = 0; x < C; x++)
-          for (let i = 0; i < beds[x]; i++) grid[R - 1 - i][x] = { kind: "gem", k: (x * 2 + i + site + level) % 5 };
-        const tip = nextP.cells[nextP.cells.length - 1].cell;
-        grid[R - 2][3]!.k = tip.k;
-        grid[R - 1][4]!.k = (tip.k + 2) % 5;
-        grid[R - 1][1]!.k = (tip.k + 1) % 5;
+          for (let i = 0; i < beds[x]; i++)
+            grid[R - 1 - i][col(x)] = { kind: "gem", k: (tip + 2 * x + i + 10 - (5 + h)) % 5 };
+        if (fork) grid[R - h][col(1)]!.k = tip;
+        if (shaft) grid[R - h + 1][col(2)]!.k = tip;
       }
       if (v.id === "gemas")
         for (let i = 0; i <= rank; i++)
@@ -1319,15 +1363,25 @@ function puzzle(v: Variant): GameDef {
           const tip = p.cells[p.cells.length - 1],
             y = p.r + tip.dr,
             k = tip.cell.k;
-          const d = refract(p.c, y, k);
-          if (d) {
-            for (let i = 1; i <= 2; i++) grid[y + i][p.c + i * d]!.k = k;
-            rayDir = d;
+          const mask = refract(p.c, y, k);
+          if (mask) {
+            rayReach = extensions(p.c, y, mask);
+            for (let d = -1; d <= 1; d++) {
+              const bit = 1 << (d + 1);
+              if (mask & bit)
+                for (let i = 1; i <= (rayReach & bit ? 3 : 2); i++) grid[y + i][p.c + i * d]!.k = k;
+            }
+            if (spectrum) {
+              spectrum = false;
+              ctx.sfx("sparkle", { vol: 0.6 });
+              ctx.fx.burst(BX + (p.c + 0.5) * cs, BY + (y + 0.5) * cs, "#77fff5", 42);
+            }
+            rayDir = mask;
             rayX = p.c;
             rayY = y;
             rayColor = k;
             glow = 0.68;
-            ctx.sfx("harp", { vol: 0.6, pan: d * 0.55 });
+            ctx.sfx("harp", { vol: 0.6, pan: mask === 1 ? -0.55 : mask === 4 ? 0.55 : 0, pitch: rayReach ? 5 : mask & (mask - 1) ? 3 : 0 });
           }
         }
         if (steel && charged && slam) {
@@ -1413,7 +1467,7 @@ function puzzle(v: Variant): GameDef {
             ctx.fx.popup(360, 485, "❤", "#fc8");
           }
         }
-        if (prism && pid % 5 === 0 && charged && !glow) {
+        if (prism && pid % 5 === 0 && charged && !glow && !v.find(grid, C, R)) {
           const k = p.cells[0].cell.k;
           for (const row of grid)
             for (let i = 0; i < C; i++)
@@ -1428,7 +1482,7 @@ function puzzle(v: Variant): GameDef {
           clears++;
         }
         piece = null;
-        if (pending) sweep();
+        if (pending && !prism) sweep();
         if (prism) ctx.sfx("tick", { vol: 0.5, pan: 2 * p.c / (C - 1) - 1 });
         ctx.fx.burst(BX + (p.c + 0.5) * cs, BY + (p.r + 0.5) * cs, "#ffad53", 13);
         phase = "pop";
@@ -1473,13 +1527,17 @@ function puzzle(v: Variant): GameDef {
           const rows = m.filter((row) => row.some(Boolean)).length;
           rowsCleared += rows;
           if (prism) {
-            ctx.sfx(lights + 1 === resonance ? "bell" : "glock", { pitch: Math.min(10, chainDepth * 3), vol: 0.75 });
+            ctx.sfx((lights + 1) % resonance === 0 ? "bell" : "glock", { pitch: Math.min(10, chainDepth * 3), vol: 0.75 });
             lights++;
+            if (lights % resonance === 0) {
+              spectrum = true;
+              ctx.fx.burst(96, 616, "#ffe275", 30);
+            }
             matched = true;
             for (let r = 0; r < R; r++)
               for (let c = 0; c < C; c++)
                 if (m[r][c]) ctx.fx.burst(BX + (c + 0.5) * cs, BY + (r + 0.5) * cs, GEM[grid[r][c]!.k], 12);
-            ctx.fx.burst(360 + (Math.min(lights, resonance) - 1 - resonance / 2) * 55 + 22, 192, "#fffa95", 20);
+            ctx.fx.burst(360 + ((lights - 1) % resonance + 0.5 - resonance / 2) * 52, 192, "#fffa95", 20);
           }
           if (steel) {
             deck += rows;
@@ -1576,6 +1634,9 @@ function puzzle(v: Variant): GameDef {
           else if (!prism && !steel && !siege) ctx.sfx("pop");
           return;
         }
+        // Clear the high stack only after registering every projected
+        // match and chain. Earlier sweeps could steal a player's ray.
+        if (prism && pending) sweep();
         if (v.rowShift && !dig && charged && pid % 5 === 0 && !chainDepth) {
           sweep();
           ctx.fx.popup(360, 630, "▰ −1", "#81ffe3");
@@ -1648,11 +1709,23 @@ function puzzle(v: Variant): GameDef {
       };
 
       function release(i: number) {
-        if (ctx.over || charged || !piece || phase !== "place") return;
+        if (ctx.over || charged || rejected || !piece || phase !== "place") return;
         rail = i;
-        charged = rd.options[i] === rd.target;
+        charged = rd.options[(i + 3 - railShift) % 3] === rd.target;
         ctx.answer(charged, port(i), 782, rd.target);
         if (charged) {
+          if (prism) {
+            run = previousPort === i ? run + 1 : 1;
+            previousPort = i;
+            ctx.setPrompt({ say: "", sub: "↻   ↓" });
+            if (!special && ctx.progress >= ctx.goal && lights >= resonance) {
+              coronation = true;
+              convoy = 2.4;
+              piece = null;
+              ctx.fx.confetti(720);
+              return;
+            }
+          }
           if (steel) ctx.setPrompt({ say: "", sub: "↻   ↓" });
           if (dig) {
             let row = R - 1;
@@ -1673,7 +1746,10 @@ function puzzle(v: Variant): GameDef {
           score += 100;
         } else {
           ctx.fx.burst(port(i), 782, "#ff5119", 58);
-          if (!ctx.over) load();
+          // Let the correction land before the next round. Its red
+          // feedback has priority over a quick success for 1.6 seconds.
+          if (prism) rejected = 1.36;
+          else if (!ctx.over) load();
         }
       }
       const launch = () => (charged ? turn() : release(rail));
@@ -1681,6 +1757,11 @@ function puzzle(v: Variant): GameDef {
       return {
         update(dt) {
           if (ctx.over) return;
+          if (rejected) {
+            rejected = Math.max(0, rejected - dt / ctx.speed);
+            if (!rejected) load();
+            return;
+          }
           glow = Math.max(0, glow - dt);
           {
             if (siege && bolt > 0 && bolt <= dt) {
@@ -1693,6 +1774,10 @@ function puzzle(v: Variant): GameDef {
             flash = Math.max(0, flash - dt);
             hammer = Math.max(0, hammer - dt);
             if (convoy > 0) {
+              if (coronation && convoy > 1 && convoy - dt <= 1) {
+                ctx.sfx("bell");
+                ctx.fx.burst(360, 465, "#ffde74", 54);
+              }
               if ((convoy -= dt) <= 0) ctx.finish(ctx.progress >= ctx.goal);
               return;
             }
@@ -1765,10 +1850,10 @@ function puzzle(v: Variant): GameDef {
           }
         },
         draw(g) {
-          scenery(g, ctx.t);
+          if (!prism || !scene(g, prismLand)) scenery(g, ctx.t);
           if (painted() && !siege) { g.fillStyle = "#0a10288c"; for (const [x, w, h] of [[34, 116, lab ? 480 : 260], [548, 144, 470]]) { rr(g, x, 226, w, h, 22); g.fill(); } }
           if (steel) bridge(g);
-          if (prism) grotto(g);
+          if (prism && !coronation) grotto(g);
           if (lab) monitor(g);
           if (siege) fortress(g);
           g.save();
@@ -1802,7 +1887,7 @@ function puzzle(v: Variant): GameDef {
                   BX + c * cs,
                   BY + boardRow(r) * cs,
                   cs,
-                  a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * 30) : alpha,
+                  a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * (prism ? 14 : 30)) : alpha,
                   half(r, c),
                 );
                 if (a.ice) {
@@ -1836,7 +1921,7 @@ function puzzle(v: Variant): GameDef {
               g.globalAlpha = 1;
             }
           }
-          if (prism && glow > 0) beam(g, rayX, rayY, rayDir, rayColor, Math.min(1, glow * 3));
+          if (prism && glow > 0) rays(g, rayX, rayY, rayDir, rayReach, rayColor, Math.min(1, glow * 3));
           if (piece && phase === "place") {
             const gr = dropRow(piece);
             for (const q of piece.cells) {
@@ -1897,7 +1982,7 @@ function puzzle(v: Variant): GameDef {
               const tip = piece.cells[piece.cells.length - 1],
                 y = gr + tip.dr,
                 d = refract(piece.c, y, tip.cell.k);
-              if (d) beam(g, piece.c, y, d, tip.cell.k, 0.64 + 0.3 * Math.sin(ctx.t * 7));
+              if (d) rays(g, piece.c, y, d, extensions(piece.c, y, d), tip.cell.k, 0.64 + 0.3 * Math.sin(ctx.t * 7));
               g.strokeStyle = charged ? GEM[tip.cell.k] : "#c3eaff";
               g.lineWidth = 3;
               rr(g, BX + piece.c * cs - 2, BY + (piece.r - 1) * cs - 2, cs + 4, piece.cells.length * cs + 4, 19);
@@ -1965,14 +2050,15 @@ function puzzle(v: Variant): GameDef {
           }
           if (v.rowShift && pid >= ctx.goal * 2 && !clears)
             txt(g, "▰ 1", 95, 430, { size: 30, color: "#fff", stroke: "#112245", sw: 4 });
+          if (coronation) { grotto(g); return; }
           if (v.id === "columnas") txt(g, "↺", 92, 447, { size: 58, color: "#fff", stroke: "#122341", sw: 5 });
           if (!charged && phase === "place") {
             for (let i = 0; i < 3; i++) {
-              const w = rd.options[i],
+              const w = rd.options[(i + 3 - railShift) % 3],
                 x = port(i);
-              card(g, x - 68, 715, 136, 134, { fill: i === rail ? "#ffe6a1" : "#447194", fill2: "#102039", r: 30 });
-              ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, steel || siege ? 108 : 95, { hl: +(ctx.hintOn && w === rd.target) });
-              if (i === rail) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
+              card(g, x - 68, 715, 136, 134, { fill: i === rail && (!prism || railFocus) ? "#ffe6a1" : "#447194", fill2: "#102039", r: 30 });
+              ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, steel || siege || prism ? 108 : 95, { hl: +((ctx.hintOn || rejected > 0) && w === rd.target) });
+              if (i === rail && (!prism || (railFocus && !rejected))) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
             }
           } else if (siege && piece) {
             const k = piece.cells[1].cell.k;
@@ -1989,7 +2075,11 @@ function puzzle(v: Variant): GameDef {
             }
           } else if (prism && piece) {
             const tip = piece.cells[piece.cells.length - 1];
-            for (let j = 0; j < 3; j++) drawCell(g, v, tip.cell, 286 + j * 47, 787 - j * 25, 42);
+            const d = refract(piece.c, dropRow(piece) + tip.dr, tip.cell.k);
+            // Mirror the actual landing pattern on the rail.
+            drawCell(g, v, tip.cell, 336, 720, 48);
+            for (let dir = -1; dir <= 1; dir++) if ((d || 4) & (1 << (dir + 1)))
+              for (let j = 1; j <= 2; j++) drawCell(g, v, tip.cell, 336 + dir * j * 51, 720 + j * 44, 48);
           } else if (steel) {
             for (let i = 0; i < 3; i++)
               txt(g, "⌄", 360, 731 + i * 28 + Math.sin(ctx.t * 7) * 7, { size: 45, color: girder });
@@ -2000,7 +2090,7 @@ function puzzle(v: Variant): GameDef {
             });
         },
         down(p) {
-          if (ctx.over) return;
+          if (ctx.over || rejected) return;
           if (!piece || dropping) return;
           if (v.rowShift && !pid && p.x < 170 && p.y >= 385 && p.y < 485) {
             mine();
@@ -2062,6 +2152,9 @@ function puzzle(v: Variant): GameDef {
         },
         dir(d) {
           if (!charged) {
+            if (prism && rejected) return;
+            if (prism && d === "up") return turn();
+            railFocus = true;
             if (d === "left" || d === "right") rail = Math.max(0, Math.min(2, rail + (d === "left" ? -1 : 1)));
             else release(rail);
             return;
@@ -2077,7 +2170,7 @@ function puzzle(v: Variant): GameDef {
           target: rd.target.es,
           pid,
           charged,
-          rail,
+          rail, railShift, lights, resonance, rejected,
           age: ctx.t - called,
           jam,
           dropping,
@@ -2089,7 +2182,7 @@ function puzzle(v: Variant): GameDef {
         }),
         solve() {
           if (piece && !dropping && !charged) {
-            if (ctx.t - called >= 4) release(rd.options.indexOf(rd.target));
+            if (ctx.t - called >= 4) release((rd.options.indexOf(rd.target) + railShift) % 3);
             return;
           }
           if (phase === "place" && piece && !dropping) {

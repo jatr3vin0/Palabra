@@ -935,7 +935,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         };
         if (state.phase === "place" && state.piece && !state.dropping && frames % 4 === 0) {
           if (!state.charged) {
-            const aim = blind ? 1 : pick();
+            const aim = blind ? lane : (pick() + state.railShift) % choices;
             if (aim !== state.rail) press(aim > state.rail ? "right" : "left");
             else if (state.age >= 4) press("down");
           } else if (state.jam <= 0) {
@@ -1149,7 +1149,7 @@ if (require.main === module)
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "conecta") cases.push({ id, level, test: "C", pack: "normal", lane: 2 });
-            if (id === "zona" || id === "carrera" || id === "escalada")
+            if (id === "zona" || id === "carrera" || id === "escalada" || id === "columnas")
               for (const lane of [0, 2]) cases.push({ id, level, test: "C", pack: "normal", lane });
             for (const test of ["C", "D", "E"]) cases.push({ id, level, test, pack: "normal" });
           }

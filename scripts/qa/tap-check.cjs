@@ -132,6 +132,12 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             { id, level },
           );
           await p.waitForTimeout(id==="parejas"?1550:5500);
+          if (id === "columnas") {
+            // Rotate the suspended prism before answering. A rotation must
+            // never spend the center picture, even if it happens to match.
+            await p.locator('#arcade-controls [data-dir="up"]').tap();
+            if (await p.evaluate(() => W.ans.length)) throw Error("Rotation submitted an answer");
+          }
           if(id==="buscaminas"){
             // Start sonar by tapping the animated beacon.
             await p.touchscreen.tap(167,306);
@@ -221,7 +227,11 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
               // never the private solution or the round's original target after each tap.
               if (id === "simon" && __quest.session().scene.dbg().phase !== "echo") return null;
               // Drive the next two pieces home using the visible down button.
-              if ((id === "bloques" || id === "columnas" || id === "pildoras" || id === "gemas") && W.index > 0) return {x:353,y:619};
+              if (id === "columnas" && W.index > 0) {
+                const b = document.querySelector('#arcade-controls [data-dir="down"]').getBoundingClientRect();
+                return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
+              }
+              if ((id === "bloques" || id === "pildoras" || id === "gemas") && W.index > 0) return {x:353,y:619};
               if(id==="bandejas" && __quest.session().scene.dbg().arm>0)return null;
               const z = W.pos[id === "simon" ? W.sequence[W.index] : W.t];
               return z &&
