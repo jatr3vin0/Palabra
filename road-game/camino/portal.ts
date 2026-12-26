@@ -17,9 +17,9 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  const two=()=>gate.options.length===2
  const laneOf=(index:number)=>two()?(index?1:-1):index-1
  const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8,bath=setup.swift&&setup.id===9
- const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12,hollow=setup.swift&&setup.id===13,peak=setup.swift&&setup.id===14,arbor=setup.swift&&setup.id===15,grim=setup.swift&&setup.id===16
+ const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12,hollow=setup.swift&&setup.id===13,peak=setup.swift&&setup.id===14,arbor=setup.swift&&setup.id===15,grim=setup.swift&&setup.id===16,lions=setup.swift&&setup.id===17
  let sparks=0,heading=1
- const [glow,warm,deep]=grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -64,7 +64,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
-   if((peak||arbor||grim)&&setup.finale&&turn>=gates.length-5){
+   if((peak||arbor||grim||lions)&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose(turn===gates.length-1?'bell':'grow')
    }
@@ -167,7 +167,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -193,7 +193,38 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(grim&&painter){
+  if(lions&&painter){
+   const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.16):0
+   const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.42):0)
+   const x=W/2,y=portalEye+68
+   c.save();c.translate(L,T);painter.back(c,FW,FH,17,4,-s.x*58,.56)
+   c.fillStyle='rgba(10,10,45,'+(.51-.41*exit)+')';c.fillRect(0,0,FW,FH);c.restore()
+   c.save();c.translate(x,y+exit*165)
+   const w=197+score*31+exit*273
+   painter.prop(c,'art:r-castle',w,w*.8,s.t)
+   const r=87+score*32+exit*154
+   const ray=c.createRadialGradient(0,-44,0,0,-44,r)
+   ray.addColorStop(0,'#fffbea');ray.addColorStop(.36,'#ffbb68d9');ray.addColorStop(1,'#ffbd5200')
+   c.fillStyle=ray;c.fillRect(-r,-44-r,2*r,2*r)
+   c.translate(0,59);painter.prop(c,'cast:vigilante',w*.38,w*.54,s.t);c.restore()
+   for(const side of [-1,1]){
+    const paw=.5+.5*Math.sin(s.t*2.6*(main.stats?.enemySlow??1)+side*1.7)
+    const reach=109*paw*(1-exit)
+    c.save();c.translate(x+side*(339-reach+exit*328),y+21+paw*36);c.scale(side,1)
+    for(let j=0;j<6;j++){
+     c.save();c.translate(33+j*(42+7*paw),-75+(1-paw)*41*Math.sin(j*.63))
+     c.rotate(1.57);painter.prop(c,'chain',56,72,s.t);c.restore()
+    }
+    c.rotate(-.08*paw);painter.prop(c,'lion',215,234,s.t);c.restore()
+    for(let j=0;j<5;j++){
+     const f=(s.travel*.024+j/5)%1,q=f*f
+     if(185+q*745>FW/2+75)continue
+     c.save();c.translate(x+side*(185+q*745),y+85+q*536)
+     c.globalAlpha=Math.min(1,f*7,5*(1-f))
+     painter.prop(c,'lamp',55+q*109,77+q*206,s.t);c.restore()
+    }
+   }
+  }else if(grim&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.19):0
    const hit=s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?Math.sin(Math.PI*Math.min(1,age/.44)):0
    const x=W/2,y=portalEye+82
@@ -743,7 +774,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){

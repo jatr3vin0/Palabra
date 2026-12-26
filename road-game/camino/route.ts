@@ -385,7 +385,10 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    const b=goal(),stop=hold&&Math.abs(s.x)>2&&dist<6;
    if(b?.move==='heal'&&!(s.brake||hold))s.held=0;
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
-   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){
+    if(s.paired){s.hunt=0;send('guarded')} // The chain reaches its limit.
+    else{fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   }
    const high=s.n>=10&&s.n<15&&Math.abs(s.x)<.7||s.n>=15&&dist>12&&dist<19&&s.x<-.85;
    s.loft=high?.78:0;
    for(const p of prides){

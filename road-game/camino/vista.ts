@@ -435,7 +435,32 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(s.pushing)place(s.x,0,1.5,1.2,()=>draw(s.crossing&&s.n===12||s.flowers&&s.n===4||s.woods&&s.n===7?'statue':s.ravine?'rock':s.meadow?'boards':'crate'));
  if(s.saltRoad&&s.hunt&&!s.huntDelay)place(0,0,-1.45,1,()=>draw(s.n===20?'boulder':'maul'));
  if(s.crossing||s.flowers||s.lions||s.valley||s.fog||s.mine||s.ravine||s.saltRoad){
-  for(const p of g.prides){
+  if(s.lions&&s.paired&&painter){
+   for(const at of [6,286,426,676])place(2.63,0,at-z,1,()=>{
+    painter!.prop(c,'cast:vigilante',128,210,t)
+   })
+   for(const p of g.prides){
+    const d=p.z-z
+    if(d>29||d< -2)continue
+    // The rings straighten, but the lion stays outside the lit centre.
+    const stretch=p.spent?0:clamp((g.paw(p)+.34)/1.34,0,1)
+    const reach=stretch*(p.z%length===4?.36:.91)
+    place(p.side*2.81,0,d,1,()=>{
+     c.save();c.scale(p.side,1)
+     for(let j=1;j<=3;j++){
+      c.save();c.translate(70-(68+reach*100)*j/4,-25+Math.sin(j*.785)*(1-stretch)*16)
+      c.rotate(1.57);painter!.prop(c,'chain',39,46,t);c.restore()
+     }
+     c.translate(-reach*100,0);c.rotate(-.1*stretch)
+     painter!.prop(c,'lion',138,159,t);c.restore()
+    })
+    if(p.z%length===4)place(0,0,d,1,()=>{
+     const r=c.createRadialGradient(0,0,0,0,0,117)
+     r.addColorStop(0,'#fff8b19c');r.addColorStop(1,'#ffc33500')
+     c.save();c.scale(1,.34);c.fillStyle=r;c.fillRect(-117,-117,234,234);c.restore()
+    })
+   }
+  }else for(const p of g.prides){
    if(p.z-z>36||p.z-z< -2)continue;
    if(s.lions&&p.spent){place(p.side*2.53,0,p.z-z,.85,()=>draw('lion',t));continue}
    const a=g.paw(p),side=p.side,d=p.z-z;
@@ -450,7 +475,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   }
   if(s.quiet)place(s.x,0,0,1,()=>oval(0,-61,58,69,'#ffe88655'));
   if(s.shot)place(s.aim,1+2*Math.sin((1.4-s.shot)*2),4*(1.4-s.shot),.7,()=>draw(s.valley?'linen':'mail'));
-  if(s.hunt&&!s.huntDelay&&!s.valley&&!s.crossing&&!s.flowers&&!s.fog&&!s.saltRoad)place(s.x,0,-1.6,.79,()=>draw('lion'));
+  if(s.hunt&&!s.huntDelay&&!(s.lions&&s.paired)&&!s.valley&&!s.crossing&&!s.flowers&&!s.fog&&!s.saltRoad)place(s.x,0,-1.6,.79,()=>draw('lion'));
   if(goal()?.after==='five')for(let i=-2;i<=2;i++){const d=s.n*28+goal()!.z-z;place(goal()!.x+i*.55*clamp(d/5,0,1),.7+.24*Math.cos(i),d,.65,()=>draw('coin',t))}
  }
  for(const [x,a] of s.footprints)place(x,.02,a-z,1,()=>{oval(-10,0,7,15,timber);oval(10,21,7,15,timber)});
