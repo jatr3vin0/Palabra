@@ -61,3 +61,28 @@ for(const mode of ['missing','shield','last'])check(mode)
  assert.equal(done,1)
  assert.equal(main.lives,3)
 }
+
+// Moving into either written sign is the answer. Drifting straight
+// between the two repeats the word and costs nothing.
+{
+ const main={n:20,lives:3,coins:0,shield:0},answers=[],calls=[]
+ const gates=['muy','porque'].map((es,i)=>({
+  es,options:[0,1].map(j=>({right:i!==j})),answer:ok=>answers.push(ok)
+ }))
+ const f=portal(main,gates,{id:6,swift:true,first:false,streak:0,maxLives:3,
+  say(es,end){calls.push(es);end()},sfx(){},lose(){}},()=>{})
+ const tick=n=>{for(let i=0;i<n;i++)f.step(.01)}
+ tick(700)
+ assert.equal(f.solve(),1)
+ assert.deepEqual(answers,[])
+ assert.deepEqual(calls,['muy','muy'])
+ f.pointer(600,700,true)
+ tick(400)
+ assert.equal(f.solve(),-1)
+ assert.deepEqual(answers,[true])
+ assert.equal(f.s.lane,0)
+ f.pointer(120,700,true)
+ tick(320)
+ assert.deepEqual(answers,[true,true])
+ assert.equal(main.lives,3)
+}
