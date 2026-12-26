@@ -65,7 +65,7 @@ export function ravine(c: GameCtx, radio = false) {
     if (!swell || smash > 0 || c.over) return;
     smash = 1.65 + 0.25 * swell;
     swell = 0;
-    c.sfx("good");
+    c.sfx("wave");
     c.fx.burst(360 + lane * 211, 760, "#76ffff", 44);
   }
   function section(j: number) {
@@ -106,6 +106,7 @@ export function ravine(c: GameCtx, radio = false) {
     impact = 0,
     pressure = 0,
     bend = 0,
+    bendTarget = 0,
     start: Pt | undefined;
   let call: Round | undefined;
   const zones = [T.jungleR, T.templeR, T.riverR],
@@ -130,16 +131,19 @@ export function ravine(c: GameCtx, radio = false) {
     fork.lane = call.options.indexOf(call.target) - 1;
   }
   const speed = () => 91 + z * 0.006 + level * 1.2;
+  // A visible beam behind a coin line is already actionable. The coins
+  // must neither consume a crouch nor trigger it a whole span too early.
+  const obstacleAhead = () => track[next]?.kind === "coin" ? track[next + 1] : track[next];
   function input(d: Dir) {
     if (c.over) return;
-    const obstacle = track[next];
+    const obstacle = obstacleAhead();
     if (
       obstacle &&
       (obstacle.z - z) / speed() > 0.58 &&
       ((d === "up" && (obstacle.kind === "pit" || obstacle.kind === "log")) ||
         (d === "down" && obstacle.kind === "branch"))
     ) {
-      if (queued !== d) c.sfx("tick");
+      if (queued !== d) c.sfx("switch", { vol: 0.4 });
       queued = d;
       return;
     }
@@ -155,8 +159,9 @@ export function ravine(c: GameCtx, radio = false) {
       }
       if (track[next]?.kind === "turn") locked = undefined;
       last = z;
+      const prior = aim;
       aim = clamp(aim + (d === "left" ? -1 : 1), -1, 1);
-      c.sfx("tick");
+      if (prior !== aim) c.sfx("tick", { vol: 0.4, pan: aim * 0.7 });
     } else if (!jump && !slide) {
       if (d === "up") {
         jump = 0.86;
@@ -174,10 +179,16 @@ export function ravine(c: GameCtx, radio = false) {
     if (a.kind === "coin") {
       if (aligned || magnet > 0) {
         coins += 3;
-        if (turns === 1 || turns === 4) revive = true;
-        c.sfx("pop");
+        if (turns === 1 || turns === 4) {
+          revive = true;
+          c.sfx("bell", { vol: 0.5 });
+        }
+        c.sfx("pop", { vol: 0.55, pan: lane * 0.7 });
         c.fx.burst(360 + lane * 211, 760, "#ffe369", 13);
-        if (coins % 9 === 0) armor = 1;
+        if (coins % 9 === 0 && !armor) {
+          armor = 1;
+          c.sfx("guard", { vol: 0.45 });
+        }
       }
       return;
     }
@@ -189,7 +200,6 @@ export function ravine(c: GameCtx, radio = false) {
         const w = call.target;
         const x = 360 + lane * 210;
         c.answer(ok, x, 699, w);
-        c.sfx(ok ? "jump" : "flip");
         const sparks = ok ? 30 + Math.min(10, c.combo) * 4 : 53;
         for (const side of [-1, 1]) c.fx.burst(x + side * 64, 683, ok ? "#65ffe8" : "#ff713c", sparks);
         if (!ok && !c.over) {
@@ -197,12 +207,11 @@ export function ravine(c: GameCtx, radio = false) {
           section(track.length / 5);
           finish = track[track.length - 1].z + 220;
         }
-        c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+        c.setPrompt({ say: "", sub: "↱" });
         if (ok) {
           pressure = 0;
           armor = 1;
           swell = Math.min(3, swell + 1);
-          c.sfx("good");
           if (c.progress >= c.goal) {
             smash = 3;
             c.fx.confetti(720);
@@ -214,13 +223,13 @@ export function ravine(c: GameCtx, radio = false) {
         }
         call = undefined;
       }
-      bend = a.lane;
+      bendTarget = a.lane;
       turns++;
       if (clean && ok) {
         coins += 2;
       }
       clean = true;
-      if (turns % 2 === 0 && turns < stages && radio) c.say(zones[band()]);
+      if (turns < stages && turns === Math.ceil(band() * stages / 3) && radio) c.say(zones[band()]);
     } else if (a.kind === "gap") ok = aligned;
     else if (a.kind === "branch") {
       ok = slide > 0.04;
@@ -231,14 +240,14 @@ export function ravine(c: GameCtx, radio = false) {
     }
     if (a.kind !== "turn" && (smash > 0 || grace > 0)) {
       ok = true;
+      c.sfx(a.kind === "gap" ? "stone" : a.kind === "pit" ? "splash" : "plank", { vol: 0.52, pan: lane * 0.7 });
       c.fx.burst(360 + lane * 211, 723, foam, 32);
-      c.sfx("pop");
     }
     if (ok) {
       if (++letters === trail.length) {
         magnet = 7;
         letters = 0;
-        c.sfx("good");
+        c.sfx("power", {vol: 0.55});
       }
       if (
         (a.kind === "branch" && slide < 0.24) ||
@@ -249,6 +258,7 @@ export function ravine(c: GameCtx, radio = false) {
         if (radio) c.say(T.almostR);
         if (near === 3) {
           near = 0;
+          c.sfx("jet", { vol: 0.55 });
           turbo = 3.5;
           armor = 1;
         }
@@ -275,7 +285,7 @@ export function ravine(c: GameCtx, radio = false) {
         if (armor) armor = 0;
         else revive = false;
         effect(c, "guard", 360 + lane * 211, 784);
-        c.sfx("bad");
+        c.sfx("guard");
       } else c.hurt(360 + lane * 211, 784);
     }
   }
@@ -297,7 +307,7 @@ export function ravine(c: GameCtx, radio = false) {
       !stun &&
       !jump &&
       !slide &&
-      (!track[next] || (track[next].z - z) / speed() <= 0.58 || queued === "left" || queued === "right")
+      (!obstacleAhead() || (obstacleAhead().z - z) / speed() <= 0.58 || queued === "left" || queued === "right")
     ) {
       const d = queued;
       queued = undefined;
@@ -319,13 +329,18 @@ export function ravine(c: GameCtx, radio = false) {
       return;
     }
     pressure = Math.max(0, pressure - dt * 0.053);
-    bend *= Math.exp(-dt * 1.8);
-    if (locked !== undefined && event?.kind === "turn") aim = locked;
+    bendTarget *= Math.exp(-dt * 1.8);
+    bend += (bendTarget - bend) * (1 - Math.exp(-dt * 7));
+    if (locked !== undefined) {
+      if (event?.kind === "turn") aim = locked;
+      else if (event?.kind === "gap") aim = event.lane;
+    }
     bank += (clamp(aim - lane, -1, 1) - bank) * Math.min(1, dt * 12);
     const rate = next % 5 === 3 && turns ? 3 : band() === 2 ? 4.4 : 5.7;
     lane += clamp(aim - lane, -dt * rate, dt * rate);
     z += dt * speed() * (turbo > 0 || smash > 0 ? 1.14 : 1);
     route();
+    if (jump && jump <= dt) c.sfx(reach === 3 ? "fire" : "splash", { vol: 0.42, pan: lane * 0.7 });
     jump = Math.max(0, jump - dt);
     slide = Math.max(0, slide - dt);
     const a = track[next];
@@ -474,7 +489,7 @@ export function ravine(c: GameCtx, radio = false) {
         const cx = a.kind === "gap" ? a.lane * 211 : 0;
         for (let k = 0; k < 3; k++) oval(g, cx, -33 - k * 22 - (a.kind === "pit" ? 68 : 0), 12, 12, "#ffe475");
       }
-      if (i % 5 === 2 && [1, 4].includes(Math.floor(i / 5))) label(g, "🗿", a.lane * 211, -201, 32);
+      if (a.kind === "coin" && (Math.floor(i / 5) === 1 || Math.floor(i / 5) === 4)) ring(g, a.lane * 211, -92, 94, foam);
       if (a.kind === "gap") {
         for (let j = -1; j <= 1; j++)
           if (j !== a.lane) {
@@ -509,23 +524,6 @@ export function ravine(c: GameCtx, radio = false) {
       }
       g.restore();
     }
-    // Every door carries its own picture from the moment the word is called: large above the far doors, then riding down onto them.
-    if (call) {
-      const d = track[turns * 5 + 4].z - z,
-        k = scale(d),
-        near = clamp((k - 0.36) / 0.34, 0, 1),
-        gap = Math.max(176, 211 * k),
-        mid = clamp(center(d), 72 + gap, 648 - gap) * (1 - near) + center(d) * near,
-        top = Math.max(318, Y(d) - 242 * k - 78),
-        y = top * (1 - near) + (Y(d) - 135 * k) * near;
-      for (let i = 0; i < 3; i++) {
-        const w = call.options[i],
-          x = mid + (i - 1) * gap,
-          size = Math.max(w.emoji ? 118 : 72, (w.emoji ? 145 : 83) * k);
-        if (near < 1) line(g, x, y + size * 0.4, center(d) + (i - 1) * 211 * k, Y(d) - 200 * k, "#ffffff88", 5);
-        c.item(g, w, w.emoji ? "w2p" : "w2e", x, y, size, { hl: +(c.hintOn && w === call.target) });
-      }
-    }
     if (finalRun()) {
       for (let h = 0; h < 2; h++)
         for (let i = 0; i < 16; i++) {
@@ -559,7 +557,7 @@ export function ravine(c: GameCtx, radio = false) {
     if (!art(g, "rocketcar", 0, 12, 150)) { oval(g, 0, 1, 76, 21, rail); oval(g, 0, -6, 67, 15, water); }
     // The hero on his board, seen from behind: knees bent, crouching under the beams, arms up in a jump.
     runner(g, 0, -4, 0, "carriles", { size: 1.62, pose: { view: "rear", f: slide ? 9 : jump > 0 ? 12 : Math.abs(bank) > 0.5 ? 13 : 8 } });
-    if (revive) label(g, "🗿", 51, -140, 32);
+    if (revive) ring(g, 0, -90, 122, rail);
     if (armor) ring(g, 0, -90, 111, "#7dffec");
     g.restore();
     if (pressure > 0)
@@ -596,6 +594,19 @@ export function ravine(c: GameCtx, radio = false) {
     if (queued === "up" || queued === "down") {
       ring(g, 665, 686, 40, foam);
       label(g, queued === "up" ? "↑" : "↓", 665, 686, 51, foam);
+    }
+    // Keep the three doors legible above the rider even at the crest of a jump.
+    if (call) {
+      const d = track[turns * 5 + 4].z - z;
+      const k = scale(d);
+      const y = Math.max(stage.free + 83, 313) + 61 * k;
+      for (let i = 0; i < 3; i++) {
+        const w = call.options[i], x = 360 + (i - 1) * 211;
+        const selected = locked === i - 1;
+        line(g, x, y, center(d) + (i - 1) * 211 * k, Y(d) - 130 * k, selected ? foam : "#ffffff88", selected ? 7 : 3);
+        if (selected) ring(g, x, y, 83, foam);
+        c.item(g, w, w.emoji ? "w2p" : "w2e", x, y, w.emoji ? 121 + 16 * k : 92, { box: 188, hl: +(c.hintOn && w === call.target) });
+      }
     }
     if (impact) {
       g.fillStyle = "#ef463533";
