@@ -18,6 +18,10 @@ export type Card = {
   firstGame?: string;
   otherDay?: boolean;
   otherGame?: boolean;
+  easy?: number; // half-credit successes, lifetime counts stay intact
+  challenge?: boolean; // an unaided success with 4+ choices or on an exam
+  refresh?: "waiting" | "shown" | "retry"; // returning after a week away
+  recovering?: number; // half-points still needed after a lapse
   s?: number; // 1 once it has been shown (picture + sound) but never asked
 };
 const MIN = 60e3, DAY = 86400e3;
@@ -129,8 +133,15 @@ export function plan(o: PlanOptions): string[] {
 
 
 /** A legacy daily card keeps its credit. A new one needs evidence of transfer. */
-export const learned = (c: Card): boolean => c.box >= 2 &&
-  (c.firstDay === undefined || (c.right >= 3 && !!c.otherDay && !!c.otherGame));
+export function learned(c: Card): boolean {
+  if (c.box < 2 || c.recovering) return false;
+  if (c.firstDay === undefined) return c.challenge === undefined;
+  if (!c.otherDay || !c.otherGame || c.right < 3) return false;
+  if (c.challenge === undefined) return true; // earned under the old save format
+  // One road success plus two independent challenges still takes three turns.
+  const credit = c.right - (c.easy ?? 0) / 2;
+  return c.challenge && credit >= 2.5 && (c.right >= c.wrong + 3 || c.streak >= 5);
+}
 
 /** A road names many objects. Only a small group is practised between roads. */
 export function roomForPractice(cards: Card[], now: number): number {

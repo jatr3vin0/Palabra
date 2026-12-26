@@ -37,12 +37,13 @@ assert.equal(st.rec(c).wrong,1);
 assert.equal(st.learnedCount(),2);
 
 st.resetAll(); st.beginPractice("simon",false);
-st.markSeen(a); st.record(a,true);
+st.markSeen(a); assert.equal(st.pickWords(4)[0].id,a); st.record(a,true);
 assert.equal(st.learnedCount(),0);
 st.record(a,true); clock += GAP[1]; st.record(a,true);
 assert.equal(st.rec(a).box,2); assert.equal(st.learnedCount(),0);
 clock += GAP[2]; st.record(a,true); assert.equal(st.learnedCount(),0);
 st.beginPractice("piedras",false);
+assert.equal(st.pickWords(4)[0].id,a);
 const before = {...st.rec(a)};
 st.record(a,true,true); st.record(a,false,true); assert.deepEqual(st.rec(a),before);
 assert.equal(st.learnedCount(),0); st.record(a,true); assert.equal(st.learnedCount(),1);
@@ -99,3 +100,54 @@ for (const game of GAMES) for (let level=1; level<=10; level++) {
   boards++;
 }
 console.log("Passed save migration, proof, hints, spacing, road, retry, journey and return checks;", boards, "fresh word boards");
+
+// A good road result and small boards count half, even when the caller
+// accidentally supplies the number of portal options instead of two.
+st.resetAll(); st.beginPractice("camino-1",true); st.markSeen(a);
+st.record(a,true,false,6);
+assert.equal(st.rec(a).easy,1);
+for (const n of [2,3,2,3]) {
+  clock += GAP[2];
+  st.beginPractice(n===2 ? "simon" : "piedras",false);
+  st.record(a,true,false,n);
+}
+assert.equal(st.rec(a).right,5); assert.equal(st.learnedCount(),0);
+st.record(a,true,true,6); assert.equal(st.learnedCount(),0);
+st.record(a,true); assert.equal(st.learnedCount(),0); // unreported choice count
+st.record(a,true,false,4); assert.equal(st.learnedCount(),1);
+
+st.resetAll(); st.beginPractice("simon",false);
+for (const w of words.slice(0,12)) st.markSeen(w.id);
+const large = st.pickWords(4), target = large[0];
+st.pickWords(3,words.filter(w=>w.id!==target.id),[target.id]); // picture redraw
+st.record(target.id,true); assert.equal(st.rec(target.id).challenge,true);
+st.beginPractice("piedras",false);
+for (const w of words.slice(0,12)) {
+  st.record(w.id,true,false,2); st.record(w.id,true,false,2);
+}
+clock += 30*3600000;
+st.beginPractice("simon",false);
+for (const w of words.slice(0,12)) st.record(w.id,true,false,2);
+assert(!st.rec(b).refresh); assert.equal(st.rec(b).challenge,false);
+st.beginPractice("examen_a0",false); st.record(b,true,false,2);
+assert.equal(st.rec(b).challenge,true); assert(learned(st.rec(b)));
+for (const gap of [7,60]) {
+  clock += gap*GAP[2];
+  const lesson = lessonFor("simon")!;
+  assert(lesson.again); assert.equal(lesson.items.length,3);
+  assert(lesson.items.every(w=>w.emoji && !isNew(st.rec(w.id)) && st.stageOf(w.id)===0));
+  for (const w of lesson.items) st.markSeen(w.id);
+  const first = st.pickWords(4)[0];
+  assert(lesson.items.includes(first)); assert.equal(st.stageOf(first.id),1);
+  st.record(first.id,false,false,4); assert.equal(st.stageOf(first.id),0);
+  assert(!learned(st.rec(first.id)));
+  const misses = {...st.rec(first.id)};
+  st.record(first.id,true,false,4); assert.deepEqual(st.rec(first.id),misses);
+  st.flushMastery(); st.rereadStore();
+  const replay = lessonFor("piedras")!;
+  assert.equal(replay.items[0].id,first.id);
+  for (const w of replay.items) st.markSeen(w.id);
+  assert.equal(st.stageOf(first.id),1);
+  st.record(first.id,true,false,4); assert(!learned(st.rec(first.id)));
+}
+console.log("Passed partial credit, board redraw, exam, 30-hour, 7-day and 60-day return checks");

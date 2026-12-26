@@ -4,7 +4,7 @@
  * lessonFor() says what this player meets now, Meet.tsx shows it: at most four things, an order he will hear (salta, agáchate) before a name, always with its picture.
  */
 import { GAME_BY_ID } from "./games";
-import { beginPractice, rec, route, S, teachSet, weakWords, type Gear } from "./store";
+import { beginPractice, pool, rec, route, S, teachSet, weakWords, type Gear } from "./store";
 import { isNew } from "./srs";
 import teachJson from "./data/roads-teach.json";
 import { clash } from "./clash";
@@ -57,6 +57,21 @@ export function lessonFor(id: string, o: { focus?: Word[] | null; road?: number;
   if (def?.exam) return null;
   const plan = o.road != null ? roadPlan(o.road) : null, all = plan ? orderWords(plan.orders.join(", ")) : howWords(id);
   const basics = plan && !S().basics ? words(BASICS.join(", ")) : [];
+  // Replay the existing picture + voice lesson and its small find board.
+  // Misses come first, then the controls for this activity and curriculum order.
+  if (!basics.length && id !== "frases") {
+    const source = o.focus && o.focus.length >= 5 ? o.focus : pool();
+    const old = [...new Set([...all,...source])].filter(w => {
+      const phase = rec(w.id).refresh;
+      return w.emoji && (phase === "waiting" || phase === "retry");
+    });
+    const items: Word[] = [];
+    for (const w of old.sort((a,b) => Number(rec(b.id).refresh === "retry") - Number(rec(a.id).refresh === "retry"))) {
+      if (!items.some(o => clash(o,w))) items.push(w);
+      if (items.length === 3) break;
+    }
+    if (items.length) return { id, road:o.road, basics, items, again:true, how: plan ? [] : howWords(id) };
+  }
   const orders = all.filter((w, i) => unmet(w) && w.emoji && !basics.includes(w) && !all.slice(0, i).some((o) => unmet(o) && o.emoji === w.emoji)).slice(0, basics.length ? 0 : 2) /* da and entrega share a picture: never both at once */, room = (basics.length ? 3 : 4) - orders.length;
   const met = plan ? 9 : ALL_WORDS.filter((w) => w.emoji && !unmet(w)).length, must = Math.max(0, (NEED[id] ?? 4) - met - orders.length);
   if (id === "frases") { // the sentences themselves (the very first ones), or the one new word that is in them

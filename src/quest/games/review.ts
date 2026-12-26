@@ -1,3 +1,4 @@
+import { markSeen, noteBoard, rec } from "../store";
 import { controls } from "./padStart";
 import { impact } from "./impact";
 
@@ -16,11 +17,23 @@ export function mission(def: GameDef): GameDef {
         c,
         id,
         () => {
+          const draw = c.round;
+          c.round = (...args) => {
+            const round = draw.apply(c, args);
+            noteBoard(round.options);
+            return round;
+          };
           const grade = c.answer,
             blast = impact(c);
           c.answer = (ok, x, y, w) => {
             if (c.over) return;
             grade.call(c, ok, x, y, w);
+            // A fixed board may ask another tile before the next lesson.
+            if (!ok && w?.emoji && rec(w.id).refresh === "retry") {
+              c.setPrompt({ say: w.es, emoji: w.emoji });
+              c.say(w.es);
+              markSeen(w.id);
+            }
             blast.fire(ok, x, y);
           };
           const scene = def.make(c);

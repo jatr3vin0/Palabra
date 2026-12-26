@@ -36,7 +36,7 @@ export function journey(days: number, seed: number) {
       const end = morning + minutes * 60000;
       const away = player === "breaks" && ((day > 7 && day <= 14) || (day > 30 && day <= 60));
       const ask = (w: Word, game: string) => {
-        if (isNew(st.rec(w.id))) { show(w); return; } // unscored meeting
+        if (isNew(st.rec(w.id)) || st.stageOf(w.id) === 0) { show(w); return; } // unscored meeting
         const m = mem.get(w.id)!;
         const age = (now - m.last) / DAY;
         const read = player === "age5" && (!w.emoji || st.stageOf(w.id) === 3);

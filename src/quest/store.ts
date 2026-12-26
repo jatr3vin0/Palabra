@@ -104,25 +104,59 @@ export function rec(id: string): Rec {
 }
 // The lesson is opened once before each game, including games with no new items.
 let activity = "", road = false, recent: string[] = [], warmAnswers = 0;
+let board: string[] = [];
+/** Games with multiple targets can supply the final, possibly reshuffled board. */
+export function noteBoard(options: Word[]): void {
+  board = options.map(w => TWIN[w.id] ?? w.id);
+}
 export function beginPractice(id: string, onRoad: boolean): void {
   activity = onRoad ? "camino" : id;
   road = onRoad;
+  board = [];
   const last = Object.values(M()).reduce((t,c) => Math.max(t, c.last || 0), 0);
-  if (last && Date.now() - last >= 7 * 86400e3) warmAnswers = 4;
+  if (last && Date.now() - last >= 7 * 86400e3) {
+    recent = [];
+    warmAnswers = 4;
+    const m = M();
+    for (const id of Object.keys(m)) {
+      const c = rec(id);
+      if (BY_ID[id]?.emoji && c.right + c.wrong && c.refresh !== "retry") m[id] = { ...c, refresh: "waiting" };
+    }
+    saveMastery();
+  }
   if (!last) { recent = []; warmAnswers = 0; }
 }
 /** Record one answer. `assisted` (a hint was used) never changes anything. */
-export function record(id: string, correct: boolean, assisted = false): void {
+export function record(id: string, correct: boolean, assisted = false, choices?: number): void {
   if (assisted) return;
   const m = M(); id = TWIN[id] ?? id;
   const before = rec(id), now = Date.now();
+  const exam = activity.startsWith("examen_");
+  if (before.refresh && before.refresh !== "shown" && !exam) return;
   const c = review(before, correct, now);
+  const hard = !road && (exam || (choices ?? (board.includes(id) ? board.length : 0)) >= 4);
+  // A saved word already earned without choice metadata keeps its credit.
+  if (before.challenge !== undefined || !learned(before)) {
+    c.challenge = !!before.challenge || (correct && hard);
+    if (correct && !hard) c.easy = (before.easy ?? 0) + 1;
+  }
+  // A high box can survive a two-box drop. Require three fresh points
+  // before counting it again. An easy hit contributes just half a point.
+  if (!correct && (c.box >= 2 || before.refresh || before.recovering)) c.recovering = 6;
+  if (correct && c.recovering) {
+    c.recovering -= hard ? 2 : 1;
+    if (c.recovering <= 0) delete c.recovering;
+  }
+  if (before.refresh) {
+    if (correct) delete c.refresh;
+    else c.refresh = "retry";
+  }
   if (road && (before.parked || isNew(before))) {
     // Keep the evidence from the road, including errors. Recognition there alone
     // cannot graduate an object, even if two portals repeat it.
     c.box = 0; c.parked = true;
   } else c.parked = false;
-  if (correct && !(before.firstDay === undefined && before.box >= 2)) {
+  if (correct && !(before.firstDay === undefined && before.box >= 2 && before.challenge === undefined)) {
     const d = new Date(now), day = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
     c.firstDay ??= day;
     if (activity) c.firstGame ??= activity;
@@ -137,7 +171,10 @@ export function record(id: string, correct: boolean, assisted = false): void {
 /** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */
 export function markSeen(id: string): void {
   const m = M(); id = TWIN[id] ?? id;
-  if (m[id]) return;
+  if (m[id]) {
+    if (m[id].refresh) { m[id].refresh = "shown"; saveMastery(); }
+    return;
+  }
   m[id] = { ...newCard(), s: 1, parked: true, last: Date.now() };
   saveMastery();
 }
@@ -146,7 +183,11 @@ export function markSeen(id: string): void {
  * from its card. A miss drops boxes, so a word the child stumbles on comes back with pictures again.
  */
 export function stageOf(id: string): 0 | 1 | 2 | 3 {
-  return cardStage(rec(id));
+  const c = rec(id);
+  // Meet already calls markSeen for stage zero. A missed return must get
+  // another picture and voice before the next graded question.
+  if (c.refresh === "waiting" || c.refresh === "retry") return 0;
+  return c.refresh === "shown" ? 1 : cardStage(c);
 }
 /** Words not yet introduced, in teaching order: the most useful ones not met yet come first, wherever on the road the player is. */
 let introKey = "", intro: Word[] = [];
@@ -164,7 +205,7 @@ export function teachSet(n = 4, must = 0): Word[] {
   // Fill unused places from encounters first. Only teach extra words when a board needs them.
   if (noNew) return [];
   const seenCards = pool().map((w) => rec(w.id)).filter((c) => !isNew(c));
-  const room = warmAnswers ? 0 : Math.max(0, roomForPractice(seenCards, Date.now()) - seenCards.filter(c => c.parked).length);
+  const room = warmAnswers || seenCards.some(c => c.refresh) ? 0 : Math.max(0, roomForPractice(seenCards, Date.now()) - seenCards.filter(c => c.parked).length);
   if (room === 0 && !must) return [];
   n = Math.min(n, Math.max(Math.min(4, room), must)); // `must`: a board needs so many words he knows
   const fresh = introQueue().filter((w) => stageOf(w.id) === 0 && w.es.length <= 18);
@@ -263,11 +304,12 @@ export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = 
   const fits = from.filter(w => w.es.length <= long);
   const known = fits.filter(w => !isNew(rec(w.id)));
   const now = Date.now(), skip = new Set(exclude);
-  const active = known.filter(w => !rec(w.id).parked);
+  const ready = known.filter(w => stageOf(w.id) !== 0);
+  const active = ready.filter(w => !rec(w.id).parked || rec(w.id).refresh === "shown");
   // Compute capacity BEFORE recent targets are excluded. Otherwise every
   // exclusion makes room for another new word on a small board.
   const room = warmAnswers ? 0 : roomForPractice(Object.keys(M()).filter(id => BY_ID[id]).map(rec), now);
-  const waiting = known.filter(w => rec(w.id).parked);
+  const waiting = ready.filter(w => rec(w.id).parked && !rec(w.id).refresh);
   const rank = (w: Word) => {
     const c = rec(w.id);
     return c.right > 0 ? 0 : c.wrong ? 1 : /^ord-/.test(w.id) ? 2 : 3;
@@ -275,7 +317,7 @@ export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = 
   waiting.sort((a,b) => rank(a) - rank(b) || rec(a.id).last - rec(b.id).last);
   // The opening hand must be large enough for a miss to rest. Once there
   // are five playable words, misses freeze admissions, even across games.
-  const slots = warmAnswers && active.length ? 0 : Math.max(room, 5 - active.length);
+  const slots = warmAnswers || ready.length < known.length ? 0 : Math.max(room, 5 - active.length);
   const group = [...active, ...waiting.slice(0, slots)];
   const options = group.length ? group : known.length ? known : fits;
   // Only the target must rest. Previously a board of four needed eight
@@ -283,6 +325,7 @@ export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = 
   const rest = recent.slice(-3);
   const score = (w: Word) => {
     const c = rec(w.id);
+    if (c.refresh === "shown") return 110;
     if (warmAnswers && c.right > 0 && c.streak) return 100 + c.box;
     if (!c.parked && c.box < 2 && !recent.includes(w.id)) return 95;
     if (c.wrong && !c.streak) return 90;
@@ -317,8 +360,17 @@ export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = 
   // Matching, memory and market games ask other options too.
   if (n > 1 && options.length > n) fill(open);
   fill(options);
+  if (out.length < n && ready.length < known.length) fill(known.filter(w => rec(w.id).refresh !== "retry"));
   fill(known);
   fill(fits);
+  // Session.round may draw the picture distractors separately, excluding
+  // the original target last. Ignore the 24-item artwork prefetch.
+  if (n <= 6) {
+    const ids = out.map(w => TWIN[w.id] ?? w.id);
+    const first = exclude.at(-1);
+    board = first && first === board[0] && !from.some(w => w.id === first) && board.length === n + 1 && ids.length === n && !ids.includes(first)
+      ? [first, ...ids] : ids;
+  }
   return out;
 }
 /** Where the child is on the A0 → C2 ladder. */

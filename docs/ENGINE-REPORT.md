@@ -1,5 +1,27 @@
 # Gentle start · engine check
 
+## Guessing and returns
+
+**False learned labels per 100 words tested.** Simulated answers only. Each row uses 50 matched decks of 100 pictured words against `fd9fe4da` and this change. The denominator includes words still being practised.
+
+Player | Before | After
+---|---:|---:
+Always guesses | 1.42 | 0.16
+Knows half and guesses the rest | 0.78 | 0.10
+Returns after 30 hours | 0.95 | 0.09
+Returns after 7 days | 5.83 | 0.24
+Returns after 60 days | 16.51 | 0.53
+
+`bun scripts/sim-guess.ts` fixes the answers independently of scheduling. Ten rounds use 2–6 choices. Break rows average three forgetting curves after four more questions per word, with no automatic relearning. The worst two-month result fell from 20.72 to 0.66. Even temporary false credit during the ten rounds fell from 10.10 to 4.56 for the guesser. Every credit for that player is still false.
+
+**Pace.** The player who knew all 100 earned all 100 on turn three in both versions. Easy choices alone earned zero, down from 100. Road and small-board successes count half toward proof. A correct unaided answer among four or more choices or in an exam is required. Raw totals and existing earned credit survive loading.
+
+The ten-minute player with occasional misses had unchanged day-30 modeled recall in all three curves (64, 74, 24 words at 80% or better, seed 7). The stricter badge count fell from 72/86/37 to 70/80/33. A miss can delay credit even when the child knows the word.
+
+**Return check.** At seven days, picture lessons bring back up to three old words, prioritizing retries and useful commands. Thirty hours does not trigger the lesson. In Chromium, forced misses on derecha got a picture immediately in Bandejas and Parejas, 19 and 27 seconds before the next answer. Run `RETURN_CHECK=1` with the browser inspector. This checks the picture flow with simulated audio completion. It does not verify every board, road or sentence task.
+
+## Earlier pacing experiment
+
 **Ten minutes a day.** The estimated words a beginner would still recall the next morning rose from **9 to 14 after a week** and **36 to 57 after a month**. These are simulations. A child has yet to test them.
 
 | Forgetting | Day 7 | Day 30 | Right by day 30 |
@@ -18,6 +40,8 @@ These counts require three unaided successes, two dates, two game types, a daily
 
 ## For Claude
 
+- `src/quest/engine.ts:491–503,545`. Pass the final number of playable choices as the optional fourth input to `record(id, correct, assisted, choices)`. Carry it with the active question when boards overlap. The store infers it from the drawn options today. Mission boards also supply their final list. A single-target action with no known count cannot supply hard proof.
+- `src/quest/paths/link.ts:122,142,158–162`. Pass 2 for road outcomes, including forced gates. Road context already caps their credit. Respect pending refreshers before forcing a target, especially on fixed boards. The store protects the score but cannot control every forced question.
 - `src/quest/paths/link.ts:111–112,145–148,157–162` and `road-game/camino/host.ts:162–167` on path-doors. Preserve the original road spelling in the host lookup and resolve the canonical ID in the link. Road 5 said “el escudo” but scored “escudo” without a stored meeting. The road plans have 119 spelling differences to check. Rebuild the generated file.
 - `src/quest/paths/link.ts:143–148` and `src/quest/data/roads-teach.json:1`. A portal can immediately repeat an object, e.g. olla on road 1. Share the last three targets with the host. Reuse familiar objects and teach “corre” before “Corre a los techos”. The opening road still gives too much at once.
 - `src/quest/Meet.tsx:146,217`. Skip marks the whole lesson seen. Save only completed presentations and show skipped targets before grading. `src/quest/gloss.ts:71–73` creates order-only IDs that lack a normal practice card. Map these to recorded curriculum entries.
