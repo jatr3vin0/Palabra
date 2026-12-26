@@ -44,7 +44,7 @@
 | comando | ✓ | | | | comando: own sounds, clean field |
 | meteoros | ✓ | | | | meteoros: own sounds, clean field |
 | rayo | ✓ | | | | rayo: own sounds, clean field |
-| serpiente | | | | | |
+| serpiente | ✓ | | | | serpiente: own sounds, clean field |
 | honda | | | | | |
 | arcoiris | | | | | |
 | carrera | | | | | |
@@ -120,3 +120,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **comando** Larger topmost placards, bounded homing step and cleared old bullets. Camera-correct impacts, terrain, sentry, weapon and armor cues. Solver fires at placard as ten ignores returned points. WebKit sideways 10 rescued la araña and after choosing moon for tierra lost one heart with earth still visible. First shot log silent. 28 contract cases, six clean inspections.
 - **meteoros** Fixed invisible word lottery on unlabeled escape pods. They now grant emergency warp without word credit. Stray bolts stop at crystals, larger plates sit over ship, deliberate action locks aim. Quieter cannons, three rock sizes, tow and saucer cues. WebKit 10 estrella gave two warps and shattered the field. 28 contract cases, six clean inspections.
 - **rayo** Enemies enter below the status strip. Destroyed ships no longer ram or fire in their last frame. Pulse kills count, edge bounce fixed, longer safe listening. Rising relay cues, turret, parry, medal and core sounds. WebKit 10 me duele triggered the relay, rank and charge rose to three. 28 contract cases, six clean inspections.
+- **serpiente** Larger fruit plates above snake, painted egg and pepper. Turns rustle in stereo. Timed portal, bank, theft, hatch, molt and exit sounds. Egg cannot shorten stronger slowdown. WebKit landscape 10 derecha gave two safety turns, tapped apple to steer, wrong abuelo lost one heart and both turns. 28 contract cases, six clean inspections.

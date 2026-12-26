@@ -132,7 +132,7 @@ export function orchard(c: GameCtx, radio = false) {
     const start = (moves + zone * 19 + level * 11) % 144;
     for (let j = 0; j < 144; j++) {
       const k = (j + start) % 144;
-      if (!free.includes(k) || spots.some((a) => distance(a, k) < 4) || [0, 11, 132, 143].includes(k)) continue;
+      if (!free.includes(k) || spots.some((a) => distance(a, k) < 4 || Math.hypot(X(a) - X(k), Y(a) - Y(k)) < 120) || [0, 11, 132, 143].includes(k)) continue;
       spots.push(k);
       if (spots.length === 3) break;
     }
@@ -246,8 +246,14 @@ export function orchard(c: GameCtx, radio = false) {
     ready = false;
     if (d !== prev) turns.push(d);
   }
+  let rustle = -Infinity;
   function advance() {
+    const prev = heading;
     heading = turns.shift() ?? heading;
+    if (heading !== prev && performance.now() - rustle > 155) {
+      rustle = performance.now();
+      c.sfx("tick", { vol: 0.32, pan: (X(body[0]) - 360) / 480, pitch: heading - 1 });
+    }
     let n = travel(body[0], heading),
       grow = n === food && (eaten < quota() || c.progress >= Math.floor((zone * c.goal) / 3));
     if (bank && (n < 0 || rocks.has(n) || bites(body, n, grow || extra > 0))) {
@@ -261,22 +267,23 @@ export function orchard(c: GameCtx, radio = false) {
           n = next;
           grow = n === food && (eaten < quota() || c.progress >= Math.floor((zone * c.goal) / 3));
           ride = 0.7;
-          c.fx.burst(X(body[0]), Y(body[0]), "#81eaff", 28);
           c.sfx("jump");
+          c.fx.burst(X(body[0]), Y(body[0]), "#81eaff", 28);
         }
       }
     }
     if (n < 0 || rocks.has(n) || bites(body, n, grow || extra > 0)) {
       dead = 1.1;
-      c.fx.burst(X(body[0]), Y(body[0]), "#f95969", 20);
       c.hurt(X(body[0]), Y(body[0]));
+      c.fx.burst(X(body[0]), Y(body[0]), "#f95969", 20);
       return;
     }
     if (distance(body[0], n) > 1) {
       ride = 0.75;
+      c.sfx("flip", { pan: (X(n) - 360) / 520 });
       c.fx.burst(X(n), Y(n), "#eb81ff", 24);
       c.fx.burst(X(body[0]), Y(body[0]), "#7fdbff", 18);
-      c.sfx("flip");
+
     }
     lastVisit[body[0]] = moves++;
     fresh++;
@@ -288,18 +295,22 @@ export function orchard(c: GameCtx, radio = false) {
     if (n === egg) {
       egg = -1;
       score += 500;
-      slow = 14;
+      c.sfx("magic");
+      slow = Math.max(14, slow);
     }
     if (n === chili) {
       chili = -1;
       heat = 10;
+      c.sfx("sizzle");
     }
     if (heat && --heat % 3 === 0 && body.length > 4) {
       body.pop();
       molt++;
+      c.sfx("cloth", { vol: 0.4 });
       score += 50;
     }
     if (egg >= 0 && --birth <= 0) {
+      c.sfx("woodbig");
       rival.push(egg);
       egg = -1;
     }
@@ -313,6 +324,7 @@ export function orchard(c: GameCtx, radio = false) {
         if (rival.length > 3) rival.pop();
         if (j === food) {
           stolen++;
+          c.sfx("swish");
           spawn();
         }
       }
@@ -329,7 +341,10 @@ export function orchard(c: GameCtx, radio = false) {
             !body.includes(b) &&
             distance(n, b) > distance(n, food),
         );
-      if (j !== undefined) food = j;
+      if (j !== undefined) {
+        food = j;
+        c.sfx("boing", { vol: 0.38 });
+      }
       mobile = false;
     }
 
@@ -349,8 +364,9 @@ export function orchard(c: GameCtx, radio = false) {
       c.fx.burst(X(n), Y(n), "#ffd45b", 9);
       if (eaten >= quota()) {
         clear = 1.15;
+        c.sfx("confetti");
         for (const a of body) c.fx.burst(X(a), Y(a), "#ffd54a", 12);
-        c.sfx("good");
+
         return;
       }
       eaten++;
@@ -510,19 +526,12 @@ export function orchard(c: GameCtx, radio = false) {
         msg(g, i % 12 ? "»" : "«", X(i), Y(i) - 2, 34, color);
       }
     if (egg >= 0) {
-      msg(g, "🥚", X(egg), Y(egg));
+      art(g, "eggsteel", X(egg), Y(egg), 42);
       ring(g, X(egg), Y(egg), 21, "#ffdb6d", birth / 21);
     }
-    if (chili >= 0) msg(g, "🌶️", X(chili), Y(chili));
+    if (chili >= 0) art(g, "pepper", X(chili), Y(chili), 43);
     for (const [i, a] of [...rival].entries()) if (!art(g, i ? "snakeviolet" : "snakeheadviolet", X(a), Y(a), i ? 38 : 46)) oval(g, X(a), Y(a), 17, 17, "#c294ff");
     for (let i = 0; i < bank; i++) msg(g, "↱", 315 + i * 46, 812, 36, "#63faff");
-    if (call)
-      call.options.forEach((w, i) => {
-        const x = X(spots[i]),
-          y = Y(spots[i]);
-        ring(g, x, y, 26, "#ffd476");
-        c.item(g, w, call!.mode, x, y, 68, { box: 70, hl: +(c.hintOn && w === call!.target) });
-      });
     const x = X(food),
       y = Y(food);
     g.save();
@@ -570,6 +579,13 @@ export function orchard(c: GameCtx, radio = false) {
           oval(g, x + dx * 10 + s * dy * 11, y + dy * 10 + s * dx * 11, 6, 6, "#0e3436");
         }
     }
+    if (call && !dead)
+      call.options.forEach((w, i) => {
+        const x = X(spots[i]),
+          y = Y(spots[i]);
+        ring(g, x, y, 55, "#ffd476");
+        c.item(g, w, call!.mode, x, y, 93, { box: 101, hl: +(c.hintOn && w === call!.target) });
+      });
     if (ready && !call) {
       for (let d = 0; d < 4; d++) {
         const n = travel(body[0], d);
