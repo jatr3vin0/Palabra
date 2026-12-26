@@ -168,7 +168,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
     id = window.setTimeout(() => say(0), 420); return () => { stop(); window.clearTimeout(id); };
   }, [phase]);
 
-  const big = wide ? Math.min(size.h * 0.62, size.w * 0.34) : Math.min(size.w * 0.66, size.h * 0.4), step = order.slice(0, order.indexOf(phase)).length;
+  const big = wide ? Math.min(size.h * 0.58, size.w * 0.34) : Math.min(size.w * 0.66, size.h * 0.4), step = order.slice(0, order.indexOf(phase)).length;
   const shelf = L.items.slice(0, phase === "see" ? i : L.items.length);
   const face = (w: Word, px: number) => picOf(w) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(17, px * Math.min(0.24, 1.5 / Math.max(5, english(w).length))) }}>{english(w)}</span>;
   return (

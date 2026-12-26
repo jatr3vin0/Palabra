@@ -683,8 +683,8 @@ export function QuestApp(): ReactNode {
               <StagePage name="daily" roomy bg={landOf(Math.min(39, route()))} rays party act={giftOfTheDay}>
                 <Says t={T.daily} />
                 <Row>
-                  <Tag><Art n="e-calendar" px={50} e="📅" />Día {daily.days}</Tag>
-                  <Tag><Art n="campfire" px={50} e="🔥" />{daily.weeks} {daily.weeks === 1 ? "semana" : "semanas"}</Tag>
+                  <Tag><Art n="e-calendar" px={50} e="📅" />{daily.days}</Tag>
+                  <Tag><Art n="campfire" px={50} e="🔥" />{daily.weeks}</Tag>
                   <Tag><Art n="coin" px={50} e="🪙" />+{daily.coins}</Tag>
                   {daily.chest && <Tag><CardBack px={40} />+1</Tag>}
                 </Row>
@@ -918,8 +918,8 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
   return (
     <Card list onClose={onClose} title={<><div className="text-[36px] font-extrabold text-slate-800">🎓 Mi camino</div><Gloss en="My path — from first words to fluent" /></>}>
       <div>
-        <div className="mt-3 grid grid-cols-7 gap-1.5">
-          {BANDS.map((b) => {
+        <div className="mt-3 grid grid-cols-5 gap-1.5">
+          {BANDS.filter((b) => now.share(b) !== null).map((b) => {
             const pct = now.share(b);
             return (
               <div key={b} className={`rounded-2xl px-1 py-2 text-center ${b === now.cefr ? "bg-amber-200 ring-4 ring-amber-400" : pct !== null ? "bg-emerald-50" : "bg-slate-100 opacity-70"}`}>

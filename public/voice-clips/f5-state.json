@@ -74785,6 +74785,390 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/7cdc85fd08bade5665f1b6dc0fa12461f31bf64b.mp3": {
+"text": "alce",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a8537cd4d7c1397a9fc3776dc531d522bcc53198.mp3": {
+"text": "dado",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/faed4059831307e7a7493c3239bff0d8a3c30793.mp3": {
+"text": "flan",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2f6f18a5814ba03065cf821f785174959c914852.mp3": {
+"text": "morsa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/41f8b9a353c31d7f9122e57d5f3e8d97b4888a79.mp3": {
+"text": "panal",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/85eb8b997cd25a61f1b6578e0b06efd87d10825e.mp3": {
+"text": "erizo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9d68fdbe0a0fa3c59929437424a235bea07740d9.mp3": {
+"text": "garza",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b757b00482a00d89343bbec0bc68dc3d39f9de6e.mp3": {
+"text": "koala",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cd81ea9a1fe3f15422272d8d1d8599a6e52c586b.mp3": {
+"text": "musgo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f50ab487e7e5dcc94b4ea224a9cb072fb0d6e3cc.mp3": {
+"text": "fleco",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/11183a35d59fbe6f94ca3f5743fd6a14b0ec18c0.mp3": {
+"text": "papaya",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/26d1af4c9dd0f4a56e8cdedbb33032bb685d61c7.mp3": {
+"text": "alpaca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/54258ee91b23cd6004898fa03242d5dc6552ffc9.mp3": {
+"text": "balero",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5fb467cc085367c5ee01b69453e7ebf711debbaa.mp3": {
+"text": "maguey",
+"status": "f5",
+"score": 0.91,
+"tries": 1
+},
+"narrator/649bd3fad17bbb13cbd8ca492cb1824d7b3e940d.mp3": {
+"text": "venado",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d2a6ee8e7160a1475411177b1c469d1d98d2807c.mp3": {
+"text": "trineo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e64d876ef9c12cd011157aac6361d9287c03f21e.mp3": {
+"text": "nutria",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fc32b3f68dd65ce3a3ae7197b1da70e313b9a67a.mp3": {
+"text": "fogata",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/09b5637b4e1f990ebb3a4090d4c8f4558d4e09b2.mp3": {
+"text": "crayola",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/29ae0831d61b48d0b0a985534c2a3acbb4a5bcc1.mp3": {
+"text": "raspado",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2a7d6ebf94b2e3fb4018f077d7d43b1a67ed366d.mp3": {
+"text": "helecho",
+"status": "f5",
+"score": 0.91,
+"tries": 2
+},
+"narrator/2fb710275f84964f0ecc22c30601570801e41bfb.mp3": {
+"text": "colador",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4099b95197940dae89feb3fe41649554d4671424.mp3": {
+"text": "mazapán",
+"status": "f5",
+"score": 0.88,
+"tries": 1
+},
+"narrator/526297d8da45171cf1002dbbbb24a660cc131df6.mp3": {
+"text": "tulipán",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5633c4e99ca301a9709aad94fc7de4a7d8ae7401.mp3": {
+"text": "charola",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5849545ae11926ad59c4a14388a165b58fc564dc.mp3": {
+"text": "gorrión",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5d0daea5c9bacfd42aa6f5020647aaba53b052b1.mp3": {
+"text": "quetzal",
+"status": "f5",
+"score": 0.86,
+"tries": 1
+},
+"narrator/8769cc3a0dcf5a355c927e040f3df475c4df6a99.mp3": {
+"text": "bisonte",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/30b3d84fcd9c8e69470fb3e19e3fb46988349b2e.mp3": {
+"text": "sope",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6561c1a38c38c54f24a0175950e174e031b85ed4.mp3": {
+"text": "tope",
+"status": "f5",
+"score": 0.86,
+"tries": 1
+},
+"narrator/87b8d0ee6ddbd3b8e9a38b4505a5523df3cb9334.mp3": {
+"text": "liga",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8cbfdc1ff95c62888a5bbeaee9276d4359689903.mp3": {
+"text": "mula",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9150fd5364c83c615e71bc5b52ebb6c086135bb4.mp3": {
+"text": "reja",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cd532d8c2128cc06df5b6ef8121d6882c1a99984.mp3": {
+"text": "tuba",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d8ca6ade5abe1cc4b4019ad90b6119b84bedf548.mp3": {
+"text": "tuna",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/eb76f40df0ec7d77b8e1af38f5c829b8c1bfd33a.mp3": {
+"text": "duna",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0cc491ddb741237371ade42ffca652610f828aaa.mp3": {
+"text": "potro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/232d3d54d3ddb7803aa79bc7053d6c2829a44800.mp3": {
+"text": "balsa",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/36c31af08ead607b8d74413eb5057611742778c1.mp3": {
+"text": "dedal",
+"status": "f5",
+"score": 0.91,
+"tries": 1
+},
+"narrator/37966a9b0d5a365655e9ce8b4359098382eae2e3.mp3": {
+"text": "tucán",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4fd876f7e7c926be8e0a60d7695f011fc7fa1b21.mp3": {
+"text": "combi",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6888ea1ebc76528b82757ca7589befe5aff820dd.mp3": {
+"text": "comal",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c770c598245a1eb9fb0ffbcec9a4024b61a9546a.mp3": {
+"text": "patín",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e96c7fcb097d9e6f9070f44d6f311ccd55013d23.mp3": {
+"text": "jarro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f75d3b890b6e30b68df3669224351609f2a133bb.mp3": {
+"text": "visor",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fa42fe55804f146c9d3e40a5959778fa3dfe62db.mp3": {
+"text": "telar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fac103a3f371ddfdcedf122dded860ea18bfc320.mp3": {
+"text": "mamey",
+"status": "f5",
+"score": 0.89,
+"tries": 1
+},
+"narrator/078331f5e55b3f28c7eeed0328f408630e966108.mp3": {
+"text": "cenote",
+"status": "f5",
+"score": 0.92,
+"tries": 1
+},
+"narrator/1920b754da0fc0d744e3481ff687309a42e3d3fe.mp3": {
+"text": "jícama",
+"status": "f5",
+"score": 0.91,
+"tries": 1
+},
+"narrator/2522ac441f6e3f08de3ea6fcbe9bde4d885427bb.mp3": {
+"text": "listón",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/354820bc5bf5fcaca71d4d2d524b197719f297de.mp3": {
+"text": "perico",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3fad4bc0fdd1ea01ea3f98038fb6359079fdfb1b.mp3": {
+"text": "chupón",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4677b17c85bc3395b65d5f90a885bb52b418aab7.mp3": {
+"text": "cajeta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4fa46e65b4a7378822d2e90e8c4e1c6f653f73b1.mp3": {
+"text": "petate",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6e0892e6ef565ce29ce4a899bde2874cc533924b.mp3": {
+"text": "tinaco",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7aef51f7db1d62e5211d93e1ea1553cb94b429e0.mp3": {
+"text": "tapete",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/80550504435252715f395999aca6f5d17522c830.mp3": {
+"text": "cráter",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/84a0c0b84ec69dda44a5475fa191cac0a0166221.mp3": {
+"text": "tripié",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/9977f4f8a9c9ccb72bd4ca98c835e52239627295.mp3": {
+"text": "sonaja",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9b144eac2a4f70ad5bb2f9a0d4928b13199bea7d.mp3": {
+"text": "metate",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9ef45b13c93f0683a63a0ce54df7183f1440bc13.mp3": {
+"text": "brocha",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/d56b12b29ca9edd5ef4a300429f1a735b2d19d45.mp3": {
+"text": "babero",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e6a47d4deb6f0997abb536e88c8987c4c7ea5929.mp3": {
+"text": "fólder",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0fa0c28a66f5953dfb3774548e70af8b3a3e32fc.mp3": {
+"text": "silbato",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }
