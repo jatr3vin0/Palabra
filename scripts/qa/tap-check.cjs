@@ -82,11 +82,11 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                   };
                   // One market wave announces several parcels. The coach replaces
                   // say during setup. Follow subsequent calls as phone-check does.
-                  if(id==="bandejas" || id==="frases" || id==="ahorcado" || id==="adivina"){
+                  if(id==="crucigrama" || id==="bandejas" || id==="frases" || id==="ahorcado" || id==="adivina"){
                     let dispatch=n.say;
                     Object.defineProperty(n,"say",{configurable:true,get(){return dispatch;},set(fn){
                       dispatch=function(line){
-                        if (id === "frases" || id === "ahorcado" || id === "adivina") W.sentence = line;
+                        if (id === "crucigrama" || id === "frases" || id === "ahorcado" || id === "adivina") W.sentence = line;
                         const parcel=W.cards?.find(w=>w.es===line);
                         if(parcel)W.t=parcel.id;
                         return fn.apply(this,arguments);
@@ -114,7 +114,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                     if (c && c.isConnected && !(id==="conecta" && m==="p2w")) {
                       const k = g.getTransform(),
                         bb = c.getBoundingClientRect();
-                      if (id === "adivina" || id === "deletrea") W.board = [
+                      if (id === "crucigrama" || id === "adivina" || id === "deletrea") W.board = [
                         bb.left + k.e * bb.width / c.width, bb.top + k.f * bb.height / c.height,
                         k.a * bb.width / c.width, k.d * bb.height / c.height,
                       ];
@@ -163,6 +163,36 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             await p.waitForTimeout(1700);
           }
           let taps = 0;
+          if (id === "crucigrama") {
+            // The picture is the clue. Spell the spoken suffix using the moving
+            // rack, including separate copies of repeated letters.
+            const heard = await p.evaluate(() => W.sentence);
+            if (!heard) throw Error("Missing crossword call");
+            const spelling = heard.toLocaleUpperCase("es").normalize("NFC")
+              .replace(/[ÁÉÍÓÚÜ]/g, ch => "AEIOUU"["ÁÉÍÓÚÜ".indexOf(ch)])
+              .replace(/[^A-ZÑ]/g, "").slice(-7);
+            for (const letter of spelling) {
+              await p.waitForTimeout(350);
+              // The red rim temporarily locks a key. Wait for that exact
+              // letter to cool, and still fail if no unused copy exists.
+              await p.waitForFunction(k => {
+                const copies = __quest.session().scene.dbg().tiles.filter(q => q.k === k && !q.on);
+                if (!copies.length) throw Error("Missing crossword tile " + k);
+                return copies.some(q => !q.hot);
+              }, letter, { timeout: 3000 });
+              const point = await p.evaluate(k => {
+                const tile = __quest.session().scene.dbg().tiles.find(q => q.k === k && !q.on && !q.hot);
+                if (!tile) return null;
+                const [x,y,sx,sy] = W.board;
+                return [x + sx * tile.x, y + sy * tile.y];
+              }, letter);
+              if (!point) throw Error("Missing crossword tile " + letter);
+              await p.touchscreen.tap(...point);
+              taps++;
+            }
+            await p.waitForTimeout(200);
+            if (!await p.evaluate(() => W.ans.length === 1 && W.ans[0])) throw Error("Beam did not land");
+          }
           if (id === "adivina") {
             // Use the spoken spelling, displayed letter and spinning indicator only.
             // Start a frozen dial by touching the clue, then stop each wheel in turn.
@@ -259,7 +289,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
               await p.waitForTimeout(110);
             }
           }
-          for (let k = 0; id !== "parejas" && id !== "deletrea" && id !== "frases" && id !== "ahorcado" && id !== "adivina" && k < (id === "simon" ? 10 : id==="bandejas"?7:5); k++) {
+          for (let k = 0; id !== "crucigrama" && id !== "parejas" && id !== "deletrea" && id !== "frases" && id !== "ahorcado" && id !== "adivina" && k < (id === "simon" ? 10 : id==="bandejas"?7:5); k++) {
             const o = await p.evaluate((id) => {
               // A Simón round contains several spoken answers. Follow speech in order,
               // never the private solution or the round's original target after each tap.

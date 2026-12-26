@@ -56,9 +56,10 @@
 | tuberias | ✓ | ✓ | | | tuberias: ten different levels, bank turtle shells through staggered pump valves |
 | excava | ✓ | ⚠ | | | excava: ten different levels, chase burrowers and blast open the lift |
 | hamburguesa | ✓ | ⚠ | | | hamburguesa: ten different levels, ride falling layers and ring the banquet bell |
-| crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
+| crucigrama | ⚠ | ⚠ | | | crucigrama: ten different levels, spell a bridge past the rising tide |
 
 ## For Claude
+- Crucigrama, same games/screen.ts:199,282–283 and games/coach.ts:158 strip overlap at 1/5/10. WebKit L5 upright also emitted a ResizeObserver notification after the win. Check Fit.tsx:9 and QuestApp.tsx:431. Cold WebKit L10 had no named boombig at the flag, see sound.ts:47–51,68–73.
 - Hamburguesa, games/coach.ts:261, games/radio.ts:18–23, src/lib/voice.ts:386–392. Cold WebKit L10 after unlock, one initial barco in the call log, same clip ended at 2681 and 3756 ms, both 0.672 s before the answer, no speaker tap. Check first-clip queue deduplication. At sound.ts:47–51,68–73 warm gong too. Both wins had the bell graphic but no named gong start.
 - Excava, src/lib/voice.ts:426–464 and sound.ts:47–51,68–73. Cold WebKit L10 uva showed playing, abort at time zero, playing, then exactly one 0.6 s completion. Check initial unlock on device. No named boombig start at final release in this capture either. Warm it alongside the kit.
 - Misiles, sound.ts:47–51,68–73. Cold WebKit L10 win, last station field and confetti present but no named boombig. Warm it with the kit. First espada (and queso in Arcoíris) had two time-zero playing events with an abort between and one completed clip. Inspect src/lib/voice.ts:426–464 for initial media readiness.
@@ -1548,3 +1549,25 @@ Second-order probe 2/40 to 40/40. Rapid picture and ingredient taps 1/40 to 40/4
 Two normal L10 sound traces. All 17 calls finished once in the first, 18 calls and 19 completions in the second. No overlap, but barco played twice before the answer. The gong was not confirmed in either. Logged both for the shared owner. Saw the last vaca above the bell with all 12 layers plated clear of controls.
 
 Final WebKit taps and atlas-adjusted phone 10/10 each. Viewed both phone sheets and all 12 expected normal-speed outcomes at 1, 5 and 10.
+
+### Crucigrama
+I tapped ASJOYAS after the initial L and landed on las joyas. Saw the 1/5/10 outcomes both ways. Vertical beams hit the bottom, single-letter words can have one button, and the same locations come in pairs. The first accelerated test never drew the scene before input so both phones used the wheel. Drew first and checked 702/893 rack coordinates. All ten landscape swipes then failed, passing over a key was treated as selecting it. Compared a moving maze, branching word paths and a tower under siege. Chose the siege to give careful spelling time to push back a visible threat without changing the engine word.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Volcano, fixed wheel with decoys even for one key|yes|30|3|
+|2|Lagoon, raft and rocking deck|yes|30|3|
+|3|Desert, windmill and continuous turn|yes|34|3|
+|4|Jungle, owl and pulsing tide with rotation|yes|33|3|
+|5|Cave giant, stationary rack with a warning before a lock|yes|39|3|
+|6|Snow, reverse wheel and longer freeze|yes|38|3|
+|7|Ruins, beetle and oscillating rack|yes|44|3|
+|8|Peaks, blue dragon, surging tide with steady turn|yes|44|3|
+|9|Space, comet, reversing drift and faster warnings|yes|46|3|
+|10|Castle, violet dragon, fire surge and a final flag|yes|45|3|
+
+Added a short settle or lift on the wide racks, immediate taps remain. Diagonal rack crossings still failed on the first fix. Removed the early commit on row changes. Drew the board before probing, verified two actual rows and three straight sets of 40/40 full tap and swipe clears including 55 s before play. Short and repeated-letter words now have decoys. Bounded the camera when changing beams, added a third-word shield, warning before a hot key and a retreating guard. The guard follows the hazard, it does not pick the letter. Some rounds run short at solver speed. Check spelling cadence and pressure with human delays next. Wind, glass, guard, jump, landing and final burst. 698/698 sampled buffer starts, all 16 L10 calls completed without overlap, no confirmed boombig. Saw bosque under the dragon.
+
+140/140 contracts. Reckless L1 and 10 had 3 and 8 scored misses and no wins. Viewed both ten sheets, 12 normal outcomes and all phone levels. WebKit phone with atlas substitution 10/10. Portrait inspections, NOPIC, stretch, src and FAST clear. All three landscape inspections still flag the shared confirmation. Stock taps originally produced none on the clue. Updated strategy to use the spoken spelling and displayed keys, requiring an actual correct answer. One S was unavailable in L10. Wait only for a red key to cool, fail if it is missing. L10 passed three immediate repeats.
+
+Updated WebKit tap strategy 10/10. Three more normal-speed L5 portrait losses and wins without the observer warning. The original phone sweep and normal outcomes included the build before the final camera clamp.
