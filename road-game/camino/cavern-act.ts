@@ -188,7 +188,7 @@ export function cavernAct(...args:Parameters<typeof scene>){
   }else if(s.room===2){
    if(s.art!=='key')icon('key',key)
    if(torch>=0)icon('fire',torch,0,'antorcha',.62)
-   icon('mask',ghost,0,s.art==='key'?'guardián':'duerme',s.art==='key'?1:.68)
+   icon('guard',ghost,0,s.art==='key'?'guardián':'duerme',s.art==='key'?1:.8)
    icon('fan',4,0,'aire')
    rect(5.16,0,1.68,.15,floorDown?'#191929':weak>0?'#eca464':'#a18a79')
    label(6,1,'frágil')

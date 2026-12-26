@@ -4988,19 +4988,48 @@ function rearHero(c                         ,s    ,x       ,y       ,k       ,t 
  if(ok&&s.slide<=0)dyePack(c,s)
  c.restore();return ok
 }
+/**
+ * WHICH WAY HE LOOKS, AND WHETHER HE WALKS. Every scene seen from the side asks here (owner, 26 Dec: "I'm clicking to go backwards, the girl still faces the front").
+ * He looks where his thumb sends him, or where he is really going when nobody touches the arrows; he walks only while his place changes. `who` = the scene's own state, `x` = his place, `t` = its clock.
+ */
+const steps=new WeakMap                                                              ()
+function stride(who       ,x       ,t       ,axis=0){
+ let k=steps.get(who);if(!k||t<k.t)steps.set(who,k={x,t,dir:k?.dir??1,vx:0,moved:-9})
+ const dt=t-k.t
+ if(dt>.004){
+  const v=(x-k.x)/dt,real=Math.abs(v)>.35&&Math.abs(x-k.x)<1.5 // a jump to another place is not a walk
+  if(real)k.moved=t
+  const to=axis?Math.sign(axis):real?Math.sign(v):0
+  if(to)k.dir=to
+  k.vx=axis||t-k.moved<.09?k.dir:0;k.x=x;k.t=t
+ }
+ return k
+}
+/** Turning round is a movement too: for a blink he is seen from the front, then he looks the other way (no picture that is only flipped over). */
+let looked=1,lookedAt=-9,turned=-9
+function turning(c                         ,t       ){
+ const m=c.getTransform(),to=m.a*m.d-m.b*m.c<0?-1:1
+ if(to!==looked){if(t-lookedAt<.2&&t>=lookedAt)turned=t;looked=to}
+ lookedAt=t;heroSpot.dir=to
+ return t>=turned&&t-turned<.085
+}
 /** Where the hero was drawn last, in canvas pixels: scene changes open and close around the player. */
 /** Where he was last painted. k: size up and down the screen; long: his own size, also when he swims or leans. */
-const heroSpot={x:0,y:0,k:1,long:1}
+const heroSpot={x:0,y:0,k:1,long:1,/** which way he looks: 1 right, -1 left, 0 from behind or in front */dir:0,/** does he run in the picture */run:false}
+/** The road waits while no thumb is on the glass (host.ts): then he stands, he does not freeze in the middle of a step. */
+const rest={on:false}
 function robe(c                         ,s    ,back=false){
  world('flush',c,'bodies') // everything drawn before him stands behind him: the floors used to be painted over his head
  const spot=c.getTransform();heroSpot.x=spot.e;heroSpot.y=spot.f;heroSpot.k=Math.abs(spot.d);heroSpot.long=Math.hypot(spot.c,spot.d)
  if(dress.paint){
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
-  const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
-  const low=back&&(s.slide>0||s.duck),said=s.done||s.delay>.75||low?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
+  const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!rest.on&&!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
+  const low=!!s.duck||back&&s.slide>0,said=s.done||s.delay>.75||low?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
   if(gesture.grip&&!free)gesture.shown++ // seen all the same: the game's own drawing shows it
   if(said&&free){c.save();if(back)c.scale(gesture.side,1);const ok=drawn(c,said,s.clock);c.restore();if(ok){gesture.shown++;return true}}
-  const f=pose??(low?9:view==='front'||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground?(v<-160?10:v<130?11:12):8)
+  heroSpot.dir=0;heroSpot.run=ground&&run&&pose===undefined&&!low
+  if(view==='side'&&turning(c,s.clock)&&free&&paint(c,{view:'front',f:0},s.clock))return true
+  const f=pose??(low?9:view==='front'&&!rest.on||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground&&view!=='front'?(v<-160?10:v<130?11:12):view==='front'?1:8)
   if(paint(c,f>=16?{view:'act',f:f-16}:{view,f},s.clock)){return true}
  }
  const sprite=s.hero?.sprite;
@@ -5651,6 +5680,16 @@ function world(kind       ,...args      ){
                             
                                                                                                                                              
                                                                                             
+                                                                                                                                       
+                                                                                                                                                                                                 
+                                                                                                                                                                        
+                                                                                                                                        
+                                                                                                                           
+                                                                                                                                                                                     
+                                                                                
+                                                                                                              
+                           
+                                                                                
                                                                                  
                                                                                        
                                                                                       
@@ -5698,6 +5737,8 @@ function seenSign(c                         ,s       ,x       ,y       ,size    
  n[0]++;if(hidden)n[1]++;signLog.seen.set(name,n)
 }
 const caption=(s       )=>signFilter?signFilter(s):s
+/** The painting of a sign's own word (0 = none): how much wider the board gets, for letters of this size. */
+const signRoom=(said       ,size       )=>signFilter&&painter?.knows(said)?Math.round(size*2.1):0
 /** Where the hero was last seen, in screen units (host.ts keeps it): signs of the screen step back when he comes near. */
 const heroBox={x:0,y:0,h:0}
 let statusSeen=1
@@ -9380,7 +9421,7 @@ function vista(c                         ,g                       ,W       ,H   
     band(a,a+.035,d,.93,'#62394b63')
    }
   }
-  if(i>132&&i<239){band(-.55,.55,d,1,shade);for(let edge of [-.76,.55])band(edge,edge+.21,d,1,sand)}
+  if(i>132&&i<239){if(!painted)band(-.55,.55,d,1,shade);for(let edge of [-.76,.55])band(edge,edge+.21,d,1,sand)}
   if(!painted||roof)for(let x of [-3.4,3.24])band(x,x+.16,d,1,roof?sand:green);
   if(!painted)for(let j=0;j<4;j++){
    const x=3.06*Math.sin(i*715+j*49);
@@ -9388,6 +9429,7 @@ function vista(c                         ,g                       ,W       ,H   
   }
   if(i>=606&&i<611){band(-3.5,3.5,d,1,water);if(s.effect==='bridge'||s.effect==='cross')band(-2.8,-.12,d,.9,timber)}
  }
+ if(painted&&s.level===0&&z>86&&z<243)painter .pit(c,'roof',-.55,.55,132-z,Math.min(239-z,46),z,project,H)
  if(painted)painter .mist(c,s.level,W,H,s.front?H*.46:sky+H*.06)
  world("flush",c,true)
  if(s.level<2&&!painted)lightRoad(c,W,H,sky+H*.053,wet)
@@ -10135,7 +10177,7 @@ function passage(main    ,signal                              ,finish         ){
  const gap=has('slide','pipe','glide','lift','vine','hook','ice');
  const slope=(x       )=>k==='slide'?clamp((6-x)*.8,0,3.6):k==='glide'&&x<4.5?4:0;
  const floor=(x       )=>gap&&x>(k==='slide'?6:4.5)&&x<10.8||k==='cart'&&(Math.abs(x-6)<.83||Math.abs(x-11)<.83)?-4:slope(x);
- const s={coins:0,x:1.5,y:slope(1.5),v:0,t:0,p:0,box:4,hit:0,held:false,grab:false,jumps:0,ground:true,run:0,boost:0,shot:0,won:0,fail:0,wall:0,frost:0,ride:false,charge:0,alpha:1,body:1,slam:false,launch:0,ledge:false};
+ const s={coins:0,x:1.5,y:slope(1.5),v:0,t:0,p:0,box:4,hit:0,held:false,grab:false,jumps:0,ground:true,run:0,boost:0,shot:0,won:0,fail:0,wall:0,frost:0,ride:false,charge:0,alpha:1,body:1,slam:false,launch:0,ledge:false,push:0};
  const reset={...s},variant=.48*Math.sin(main.level*2+index);
  const swing=()=>7.5+4*Math.sin(1.86*s.t);
  const altitude=()=>2.2+.8*Math.sin(s.t*2);
@@ -10226,7 +10268,7 @@ function passage(main    ,signal                              ,finish         ){
   if(main.done)return
   if(s.won){s.won-=dt;if(s.won<=0)finish();return}
   if(s.fail){s.fail-=dt;if(s.fail<=0)Object.assign(s,reset);return}
-  s.t+=dt;s.held=hold;
+  s.t+=dt;s.held=hold;s.push=axis;
   let v=axis*5.6;
   const near=(x       ,r=.8)=>Math.abs(s.x-x)<r;
   const prev=s.y,old=s.x;
@@ -10432,7 +10474,7 @@ function drawPassage(c                         ,g                           ,mai
  if(k==='glide')poly(red,s.x,-s.y-1.1,s.x-2,-s.y-.45,s.x-2.1,-s.y-1.5);
  if(k==='tail')for(let i=0;i<8;i++)oval(s.x-.12*i,-s.y-.52-i*.09+.24*Math.sin(t*18+i*.43),.23,.23,i%2?inked:'#db8553');
  c.save();c.globalAlpha=s.alpha;
- at(s.x,-s.y-(s.ride?.85:0),.015*s.body,()=>{if(!robe(c,{...main,clock:s.t,front:false,ground:s.ground,vx:1,v:s.v,pushed:has('statue','block')&&s.box>4,tugging:k==='root'&&s.charge,ladder:k==='bean'&&s.held,projectile:s.shot,echoes:[]}))draw('runner',t)});
+ at(s.x,-s.y-(s.ride?.85:0),.015*s.body,()=>{const go=stride(s,s.x,s.t,s.push);c.scale(go.dir,1);if(!robe(c,{...main,clock:s.t,front:false,ground:s.ground,vx:go.vx,v:s.v,pushed:has('statue','block')&&s.box>4,tugging:k==='root'&&s.charge,ladder:k==='bean'&&s.held,projectile:s.shot,echoes:[]}))draw('runner',t)});
  c.restore();
  world('flush',c,true)
  if(k==='torch'){const light=c.createRadialGradient(s.x,-1,1,s.x,-1,4.2+s.p*4);light.addColorStop(0,'#06042200');light.addColorStop(1,'#070822da');c.fillStyle=light;c.fillRect(0,-9,16,10)}
@@ -10455,7 +10497,7 @@ function pilgrimage(main    ,signal                           ,finish         ){
  const river=main.level===1
  const objects        =[]
  function add(z       ,x       ,k       ,label       ,art='crate',y=0){objects.push({z,x,k,label,art,y,used:false,timer:0})}
- const s={wellOpening:0,lean:0,logTime:0,crumbFlight:0,liftY:0,relic:false,momentum:0,dyed:0,deflect:0,flipped:0,waitFuse:false,fuse:0,t:0,z:0,x:0,vx:0,y:0,v:0,jumps:0,spin:0,cool:0,double:false,slam:false,dye:0,guide:0,waiting:false,slide:0,boost:0,check:0,bank:0,gold:0,deaths:0,cart:-30,tunnel:false,tx:1,feathers:0,elapsed:0,crumbs:0,freeze:0,gates:0,saved:0,grace:0,flash:'',ttl:0,tip:'',done:false,gem:false,roof:0,slow:0}
+ const s={wellOpening:0,push:0,lean:0,logTime:0,crumbFlight:0,liftY:0,relic:false,momentum:0,dyed:0,deflect:0,flipped:0,waitFuse:false,fuse:0,t:0,z:0,x:0,vx:0,y:0,v:0,jumps:0,spin:0,cool:0,double:false,slam:false,dye:0,guide:0,waiting:false,slide:0,boost:0,check:0,bank:0,gold:0,deaths:0,cart:-30,tunnel:false,tx:1,feathers:0,elapsed:0,crumbs:0,freeze:0,gates:0,saved:0,grace:0,flash:'',ttl:0,tip:'',done:false,gem:false,roof:0,slow:0}
  
  let featherShieldGranted=false
  const heard=new Set       ()
@@ -10482,16 +10524,16 @@ function pilgrimage(main    ,signal                           ,finish         ){
  if(river){
   add(8,-1.65,'gate','izquierda','flag')
   add(20,1.65,'gate','derecha','flag')
-  add(29,0,'launch','salta','hill')
+  add(29,0,'launch','salta','jumpramp')
   add(32,0,'branch','salta','log')
   add(35,-1.6,'pad','nenúfar','lily')
   add(42,0,'ducklow','agáchate','log')
   add(49,0,'sink','tronco','log')
   add(58,0,'sink','rápido','log')
   add(67,0,'save','refugio','house')
-  add(76,0,'pull','remolino','pool')
+  add(76,0,'pull','remolino','whirlpool')
   add(81,-2,'bankSide','orilla','flag')
-  add(91,0,'snap','¡cuidado!','')
+  add(91,0,'snap','¡cuidado!','snapper')
   add(100,0,'bread','pan','bread')
   add(107,0,'duck','pan','duck')
   add(114,0,'duck','pan','duck')
@@ -10506,13 +10548,13 @@ function pilgrimage(main    ,signal                           ,finish         ){
  add(9,0,'spin','gira','sign')
  for(const x of [-1.8,0,1.8])add(15,x,'wood','')
  add(22,0,'rock','desvía','boulder')
- add(29,0,'shell','alto','');add(29,-1.9,'shell','rebota','')
+ add(29,0,'shell','alto','turtle');add(29,-1.9,'shell','rebota','turtle')
  add(35.5,0,'roof','techo','star',rooftop.height)
- add(40,0,'bounce','rebota')
- add(43,0,'feather','pluma','dove',2)
- add(52,0,'bomb','explota')
- add(58,0,'iron','hierro');add(58,0,'stack','', 'crate',1.12)
- add(66,0,'bank','punto')
+ add(40,0,'bounce','rebota','bouncepad')
+ add(43,0,'feather','pluma','feather',2)
+ add(52,0,'bomb','explota','sparkBomb')
+ add(58,0,'iron','hierro','ironbox');add(58,0,'stack','', 'crate',1.12)
+ add(66,0,'bank','punto','checkpoint')
  add(76,0,'well','duro','well');add(76,-1.86,'pit','','pool')
  add(86,0,'wood','')
  add(94,0,'dye','rojo','redDye')
@@ -10521,19 +10563,19 @@ function pilgrimage(main    ,signal                           ,finish         ){
  add(110,0,'feather','pluma','feather')
  add(117,-1.5,'line','rojo','linen')
  add(117,1.5,'line','azul','linen')
- add(124,0,'bank','punto')
- add(131,0,'ramp','rápido','hill')
- add(131,-2,'mud','lento','mud')
+ add(124,0,'bank','punto','checkpoint')
+ add(131,0,'ramp','rápido','turbo')
+ add(131,-2,'mud','lento','mudsnail')
  add(138,0,'gap','¡salta!','')
- add(148,0,'feather','pluma','dove',1)
+ add(148,0,'feather','pluma','feather',1)
  add(155,0,'rock','gira','boulder')
- add(161,0,'ramp','rápido','hill')
+ add(161,0,'ramp','rápido','turbo')
  add(168,0,'gap','¡salta!','')
  add(180,0,'wood','')
  }
  const end=188
  const roofMarker=objects.find(o=>o.k==='roof')
- const left=()=>objects.filter(o=>!o.used&&o.art==='crate').length
+ const left=()=>objects.filter(o=>!o.used&&['wood','bank','stack','bounce','iron','bomb'].includes(o.k)).length
  let riverRocks=false
  function paddle(){
   if(s.z>69&&s.z<82){s.vx-=5;s.x=Math.max(-2.45,s.x-.32);return}
@@ -10660,6 +10702,7 @@ function pilgrimage(main    ,signal                           ,finish         ){
   if(river)return floatStep(dt,axis,action)
   if(s.tunnel){
    say('Salta al arco de salida. Entrada te devuelve al pozo.')
+   s.push=axis
    s.tx=clamp(s.tx+axis*4*dt,0,12)
    if(s.tx>5&&s.tx<7&&s.y<.4)s.tx=axis>=0?5:7
    if(s.tx<.25||s.tx>11.7){if(s.tx<1)for(const p of objects)if(p.k==='well'||p.k==='pit')p.used=false;
@@ -10820,25 +10863,30 @@ function paintRoad(c                         ,g                              ,ma
  sky.addColorStop(0,night?'#131732':'#588faf');sky.addColorStop(1,night?'#406877':'#fff0ca')
  c.fillStyle=sky;c.fillRect(0,0,w,h)
  const base=h*.77,u=Math.min(w/7.7,h/7.6),mid=w*.5
+ const tags           =[]
  function tag(str       ,x       ,y       ,color='#23304a'){
   if(!(str=caption(str)))return
-  let f=clamp(u*.29,12,18),width=str.length*f*.63+17
+  const f=clamp(u*.29,12,18),pic=signRoom(str,f),width=str.length*f*.63+17+pic
   x=clamp(x,width/2,w-width/2)
-  box(x-width/2,y-f,width,1.6*f,color,6);text(str,x,y+.14*f,f,'#ffefcd')
+  for(let i=0;i<4;i++){const on=tags.find(([p,q,r])=>Math.abs(p-x)<(r+width)/2+3&&Math.abs(q-y)<f*2.1);if(!on)break;y=on[1]-f*2.15} // two signs never lie on each other
+  tags.push([x,y,width])
+  box(x-width/2,y-f,width,1.6*f,color,6);text(str,x+pic/2,y+.14*f,f,'#ffefcd');if(pic)painter .word(c,str,x-width/2+pic/2+2,y-.2*f,f*2.5)
  }
  if(night){
-  const a=w/14,cellar=painter?.back(c,w,h,main.level,99,0,0)&&painter.slab(c,-u,base,w+2*u,h,u,main.level,0,99)
-  if(!cellar)for(let j=0;j<16;j++){box(a*j,base,a-2,h,'#19203c');line('#466074',3,a*j,base,a*j+a,base)}
+  // The well room is wider than an upright phone: the picture walks along with him, so both arches are seen whole.
+  const a=Math.max(w/14,u*.86),side=u*.75,room=14*a+2*side,look=clamp(a*(1+s.tx)+side-w/2,0,Math.max(0,room-w)),X=(v       )=>v*a+side-look+Math.max(0,w-room)/2
+  const cellar=painter?.back(c,w,h,main.level,99,look*.5,0)&&painter.slab(c,-u,base,w+2*u,h,u,main.level,look,99)
+  if(!cellar)for(let j=-1;j<16;j++){box(X(j),base,a-2,h,'#19203c');line('#466074',3,X(j),base,X(j)+a,base)}
   for(const j of [1,13]){
-   const door=j*a
+   const door=X(j)
    if(cellar){at(door,base,u*.0145,()=>draw('arch'));tag(j===1?'entrada':'salida',door,base-u*3);continue}
-   const middle=clamp(door,55,w-55)
    box(door-a*.8,base-u*2,a*1.6,u*2,'#0b122b',a*.6)
-   line('#879cb9',2,middle,base-u*2.75,door,base-u*2.1)
-   tag(j===1?'entrada':'salida',middle,base-u*3)
+   tag(j===1?'entrada':'salida',door,base-u*3)
   }
-  if(!cellar||!painter .slab(c,6*a,base-u*.4,2*a,.4*u,u,main.level,0,99))box(6*a,base-u*.4,2*a,.4*u,'#bc7954')
-  at(a*(1+s.tx),base-s.y*u,u*.014,()=>draw('runner',s.t));return
+  if(cellar)at(X(7),base+u*.05,u*.0135,()=>draw('boulder'));else box(X(6),base-u*.4,2*a,.4*u,'#bc7954')
+  const go=stride(s,s.tx,s.t,s.push),x=X(1+s.tx)
+  oval(x,base,u*.4,u*.09,'#0d0a2466')
+  at(x,base-s.y*u,u*.014,()=>{c.scale(go.dir,1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:go.vx,front:false,spin:s.spin}))draw('runner',s.t)});return
  }
  dawn(c,w,h,h*.22,s.z,river)
  if(world('road',c,w,h,g,true,{...ink(c),sign:caption,top:safeTop(w,h),veil:(color       ,on        ,much       )=>veil(c,w,h,color,on,much),hero:dress.paint?(x       ,y       ,k       ,t       ,wet        )=>rearHero(c,s,x,y,k,t,wet):null}))return
@@ -10878,6 +10926,7 @@ function paintRoad(c                         ,g                              ,ma
   }
   if(j%5===0)for(const l of [-4,4])at(mid+l*project(d),horizon+(deep/u)*project(d),project(d)*.015,()=>{if(river&&land){if(j%10===0){c.translate(l*24,0);draw('art:r-swamptree:270')}else draw('art:r-reedpond:150')}else if(river){oval(0,0,79,24,'#508552');for(let n=-2;n<=2;n++)line('#91b25d',6,n*17,0,n*20,-40-20*Math.cos(j+n))}else draw('house',s.t)})
  }
+ if(land&&!river)for(const o of [...objects].reverse())if(o.k==='gap'&&o.z-s.z<30&&o.z+4-s.z>-4)painter .pit(c,'roof',-3,3,o.z-s.z,o.z+4-s.z,s.z,(x,y,f)=>{const l=project(f);return{x:mid+x*l,y:horizon+(deep/u-y)*l,l}},h)
  if(land)painter .mist(c,main.level,w,h,horizon+(deep/u)*project(34));else lightRoad(c,w,h,horizon+(deep/u)*project(35),river)
  if(river&&s.z>50&&s.z<82){
   for(const [index,offset] of [0,.7,1.4].entries()){
@@ -10902,7 +10951,7 @@ function paintRoad(c                         ,g                              ,ma
  const notes                                =[]
  for(const o of [...objects].sort((a,b)=>b.z-a.z)){
   const d=o.z-s.z
-  if(o.used&&o.k==='shell'&&d>-2){at(mid+o.x*project(d),horizon+(deep/u)*project(d),project(d)*.012,()=>{c.scale(1,-.6);draw('shell',s.t)});continue}
+  if(o.used&&o.k==='shell'&&d>-2){at(mid+o.x*project(d),horizon+(deep/u)*project(d),project(d)*.012,()=>{c.scale(1,-.6);draw('turtle',s.t)});continue}
   if(o.k==='bomb'&&o.used&&d>-2&&o.timer&&s.t-o.timer<.5)at(mid+o.x*project(d),horizon+(deep/u)*project(d),.9,()=>draw('fire',s.t))
   if(o.used||d>25||d< -2)continue
   const a=project(d),x=mid+a*o.x,waterY=horizon+a*deep/u
@@ -10921,24 +10970,14 @@ function paintRoad(c                         ,g                              ,ma
   oval(x-a*.13,horizon+a*(deep/u),a*.56,a*.15,'#14203562')
   at(x,y,a*.013,()=>{
    
-   if(o.k==='gate'||o.k==='bankSide'){
-    const direction=Math.sign(o.x)
-    box(-5,-76,10,76,'#72432d',4)
-    box(-39,-96,78,42,'#0e6c61',7)
-    line('#fff3cd',5,-19*direction,-75,20*direction,-75)
-    poly('#fff3cd',24*direction,-75,9*direction,-87,9*direction,-63)
-   }else if(o.k==='stack')draw('crate');else if(o.k==='line'){
-    const paint=o.label==='rojo'?'#fc1035':'#185bff'
-    const wide=redSheetHalfWidth/.93
-    c.scale(wide,1)
-    box(-71,-184,142,84,paint,4);box(-71,-114,142,5,'#fff4ca')
-    line('#532533',5,-84,-186,84,-186)
-    for(const i of [-1,1])box(i*78-3,-186,6,186,'#674332')
-    box(-68,-8,136,11,paint)
-   }else if(o.k==='dye'){oval(0,0,82,25,'#ffebad');oval(0,0,75,21,'#ff0031')}
-   else if(o.k==='feather'){c.rotate(.54);oval(0,-52,18,45,'#fffde2');line('#f0ac34',4,0,0,0,-82)}
-   else if(o.k==='iron'){box(-34,-67,68,66,'#364352',5);box(-30,-63,60,58,'#91a2b6',4);line('#47546a',6,-25,-55,23,-10);line('#47546a',6,25,-55,-23,-10)}else if(o.k==='bomb'){draw('sparkBomb',s.t)}else if(o.k==='pull'){for(let n=0;n<5;n++)oval(Math.sin(n+s.t*5)*12,0,80-n*14,24-4*n,n%2?'#6bc4c9':'#1d596e')}else if(o.k==='shell'||o.k==='snap'){oval(0,-8,40,20,'#283c3c');oval(0,-19,32,21,'#73ae64');oval(32,-12,13,12,'#c9da6e');oval(36,-14,3,3,'#151e38');if(o.k==='snap'&&Math.sin(s.t*4)>0)poly('#ed5641',22,-10,54,-22,50,-3)}
-   else if(o.k==='ducklow'||o.k==='branch'){c.translate(0,o.k==='ducklow'?-72:0);c.scale(o.z>=150?1.9:3,1);draw('log',s.t)}else if(o.art)draw(o.art,s.t)
+   if(o.k==='gate'||o.k==='bankSide')draw(o.x>0?'east':'west',s.t)
+   else if(o.k==='line'){const k=.89*redSheetHalfWidth/.93;c.scale(k,k);draw(o.label==='rojo'?'clothred':'clothblue',s.t)} // as wide as the cloth that stops him
+   else if(o.k==='dye'){oval(0,2,92,28,'#7d0f1c');oval(0,0,84,23,'#d8202c');oval(-18,-6,40,8,'#f4606a');at(0,-6,.8,()=>draw('redDye',s.t))}
+   else if(o.k==='bank'){draw('crate',s.t);at(0,-58,.62,()=>draw('checkpoint',s.t))}
+   else if(o.k==='pull'){c.translate(0,34);const q=1.16+.03*Math.sin(s.t*3);c.scale(q,q);draw('whirlpool',s.t)}
+   else if(o.k==='snap'){const q=1+.05*Math.sin(s.t*4);c.scale(q,q);draw('snapper',s.t)}
+   else if(o.k==='ducklow'||o.k==='branch'){c.translate(0,o.k==='ducklow'?-72:0);const k=o.z>=150?.84:1.32;for(const side of [-1,1])at(side*110*k,0,k,()=>{c.scale(side,1);draw('longlog',s.t)})} // two long trunks end to end, never one stretched
+   else if(o.art)draw(o.art,s.t)
   })
   if(o.k!=='dye'&&o.k!=='line'&&o.label&&d>1&&d<10&&(o.k!=='duck'||d<6))notes.push([o.timer&&o.k==='bomb'?'¡Explota! '+Math.ceil(s.fuse):o.label,x,y-a*(o.k==='line'?2.35:1.45),o.label==='rojo'?'#a72727':o.label==='azul'?'#194282':'#22304a'])
  }
@@ -10952,7 +10991,10 @@ function paintRoad(c                         ,g                              ,ma
   if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,rafting:river,spin:s.spin,slide:s.slide},true))draw('boy',s.t)
   if(s.dye>0&&s.slide<=0&&s.spin<=0)at(0,-38,.5,()=>draw('redDye',s.t)) // the pot of red dye on his back: part of the task, so it must be seen
  })
- if(!river&&s.z>125)at(mid,y+u*.85+u*clamp((s.z-s.cart)*.065,0,2),u*.026,()=>draw('wagon',s.t))
+ if(!river&&s.z>125){ // the runaway cart comes from behind: it catches up beside him
+  const near=clamp((s.z-s.cart)*.12,0,2.4),k=s       ;k.beside=(k.beside??-1.7)+((s.x>.5?-1.7:s.x<-.5?1.7:k.beside<0?-1.7:1.7)-(k.beside??-1.7))*.07 // on the free side of the road: seen, and never over him
+  at(mid+k.beside*u+Math.sin(s.t*9)*u*.03,y+u*(.72+near),u*.019,()=>{c.rotate(.03*Math.sin(s.t*13));draw('wagon',s.t)})
+ }
  if(river)tag(s.logTime>0?'¡Tronco! '+s.logTime.toFixed(1)+' s':s.crumbs+' / 2 patos',mid,signFilter?signTop(w,h)+14:h*.056);else if(s.guide&&s.dye>0)tag('Rojo · '+Math.ceil(s.dyed)+' s',mid,signFilter?signTop(w,h)+14:h*.056)
  if(s.ttl>0)tag(s.flash,mid,signFilter?noteY+(river||s.guide&&s.dye>0?u*.5:0):h*.40,'#175852')
 }
@@ -10962,7 +11004,7 @@ function paintRoad(c                         ,g                              ,ma
 
 
 function ascent(main    ,emit                        ,finish         ){
- const s={paid:false,x:1,y:0,v:0,t:0,ledge:0,hold:0,power:3,coins:3,plate:false,soup:0,crumble:0,anchor:0,fall:0,rock:0,warning:0,chain:false,kick:0,aim:false,angle:0,flight:0,px:0,py:0,dx:0,dy:0,slide:false,distance:0,done:false,tip:'',stars:0,grace:0,soft:0,weight:0,force:0}
+ const s={push:0,paid:false,x:1,y:0,v:0,t:0,ledge:0,hold:0,power:3,coins:3,plate:false,soup:0,crumble:0,anchor:0,fall:0,rock:0,warning:0,chain:false,kick:0,aim:false,angle:0,flight:0,px:0,py:0,dx:0,dy:0,slide:false,distance:0,done:false,tip:'',stars:0,grace:0,soft:0,weight:0,force:0}
  const wagon=()=>6.3+Math.sin(s.t*2)*1.1
  const chain=()=>4+Math.sin(2*s.t)*1.6
  const windMarkers=[
@@ -11017,7 +11059,7 @@ function ascent(main    ,emit                        ,finish         ){
  }
  function step(dt       ,axis       ,held        ){
   if(s.done)return
-  s.t+=dt;s.grace-=dt;s.hold=held?s.hold+dt:0;if(s.aim&&held&&s.hold>.18)s.force=Math.min(1,(s.hold-.18)/.82)
+  s.t+=dt;s.push=axis;s.grace-=dt;s.hold=held?s.hold+dt:0;if(s.aim&&held&&s.hold>.18)s.force=Math.min(1,(s.hold-.18)/.82)
   if(s.slide){
    say('Frena con Acción. Salta las grietas y recoge los tres sellos.')
    s.distance+=dt*(held?3:6);s.x=clamp(s.x+axis*dt*5,0,8);s.v-=20*dt;s.y=Math.max(0,s.y+s.v*dt)
@@ -11092,11 +11134,16 @@ function paintAscent(c                         ,g                          ,main
  if(!land&&!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=0;i<9;i++){const x=i*w/8;poly(i%2?'#66637d':'#63586b',x-w*.25,h,x,h*(.23+.22*Math.sin(i*13)),x+w*.25,h)}
  const icon=(x       ,y       ,k       )=>at(X(x),Y(y),u*.012,()=>draw(k,s.t))
  if(s.slide){
-  if(!painter?.slab(c,-u,Y(0),w+2*u,h,u,main.level,s.distance*u))box(0,Y(0),w,h,'#d59452')
-  for(let j=0;j<3;j++){
+  const top=4.7,k=(y       )=>clamp((top-y)/top,0,2.2),S=(x       ,y       )=>w/2+(x-4)*u*k(y) // the slope runs away from us: far things are small and close together
+  const slope=painter?.lane(c,3,w,h,{l:S(1,top-.35),r:S(7,top-.35),y:Y(top-.35)},{l:S(1,-4),r:S(7,-4),y:Y(-4)},s.distance,Y(0),-.55*u,6)
+  if(!slope)box(0,Y(0),w,h,'#d59452')
+  for(let j=2;j>=0;j--){
    const y=(6+j*8-s.distance)*.55
-   if(y>0&&y<3)text('Frena',w*.22,Y(y)-12,16,'#ffefac');if(caption('¡Salta!')){box(0,Y(y),w,u,'#34283f');text('¡Salta!',w/2,Y(y)+20,14)}
-   if(!(s.stars&1<<j))icon(j%2?6:2,y,'coin')
+   if(y>top-.4||y<-5)continue
+   const q=slope?k(y):1
+   if(!painter?.rift(c,'lava',0,Y(y),w,u*.95*q,j*170))box(0,Y(y),w,u,'#34283f')
+   if(caption('¡Salta!')&&y>-.6)text('¡Salta!',w/2,Y(y)-6,18*Math.max(.7,q))
+   if(!(s.stars&1<<j))at(S(j%2?6:2,y),Y(y)-u*.1,u*.012*q,()=>draw('coin',s.t))
   }
  }else{
   const labels=['plato','firme','descansa','balancea','frágil','descansa','lanza']
@@ -11136,7 +11183,7 @@ function paintAscent(c                         ,g                          ,main
   if(s.aim)line('#ffd075',5,X(s.x),Y(s.y+.8),X(s.x+2*Math.cos(s.angle)),Y(s.y+.8+2*Math.sin(s.angle)))
   if(s.flight)icon(s.px,s.py,'plate')
  }
- at(X(s.x),Y(s.y),u*.014,()=>{if(!robe(c,{...main,clock:s.t,ground:s.ledge>=0,v:s.v,vx:1},false))draw('runner',s.t)})
+ at(X(s.x),Y(s.y),u*.014,()=>{const go=stride(s,s.x,s.t,s.aim||s.chain?0:s.push);c.scale(s.aim||s.slide?1:go.dir,1);if(!robe(c,{...main,clock:s.t,y:s.y,ground:s.slide?!s.y:s.ledge>=0,v:s.v,vx:s.slide?1:go.vx},!!s.slide))draw('runner',s.t)})
  if(s.plate&&!s.flight&&!s.slide)icon(s.x+.4,s.y+1,'plate')
  const board=s.slide?'Sellos '+s.stars.toString(2).replace(/0/g,'').length+' / 3 · '+Math.floor(s.distance)+' / 29':'Fuerza '+s.power+'   ·   Sopa '+s.soup+'   ·   Carga '+Math.min(100,Math.floor((s.aim?s.force:s.hold)*100))+'%'
  if(signFilter)status(c,w,h,board)
@@ -11148,7 +11195,7 @@ function paintAscent(c                         ,g                          ,main
 
 
 function hedgeRun(main    ,emit                        ,finish         ){
- const s={face:1,closed:0,deaths:0,returnPit:false,joining:false,x:0,y:0,v:0,t:0,left:90,pack:true,bag:0,track:0,spin:0,cut:false,mobs:0,plug:false,stone:false,notes:0,demo:0,played:-1,gold:0,gem:false,hp:3,round:0,side:1,clear:false,done:false,tip:'',shield:0,arm:false,hiss:0,clock:false,teeth:false,perfect:true,back:false,bridge:0}
+ const s={push:0,face:1,closed:0,deaths:0,returnPit:false,joining:false,x:0,y:0,v:0,t:0,left:90,pack:true,bag:0,track:0,spin:0,cut:false,mobs:0,plug:false,stone:false,notes:0,demo:0,played:-1,gold:0,gem:false,hp:3,round:0,side:1,clear:false,done:false,tip:'',shield:0,arm:false,hiss:0,clock:false,teeth:false,perfect:true,back:false,bridge:0}
  const tune=[1,3,2]
  const near=(x       )=>Math.abs(s.x-x)<.85
  const bossCue=()=>(s.side===1)!==(s.hp===2)?'¡Izquierda!':'¡Derecha!'
@@ -11199,7 +11246,7 @@ function hedgeRun(main    ,emit                        ,finish         ){
   if(s.notes===3||s.x<19)s.left-=dt*(s.x>11&&s.x<16?2:1)
   if(s.closed>0){s.closed-=dt;s.left=90;return}
   if(s.left<=0){s.closed=1.4;s.deaths++;s.round=s.hiss=s.y=s.v=s.spin=s.shield=0;s.side=1;s.returnPit=false;s.joining=false;emit('impact','Puerta cerrada · Vuelve al cruce');emit('bad');s.left=90;s.x=0;s.track=0;s.perfect=false;s.pack=true;s.gold=0;s.back=false;s.bridge=0;s.clock=false;s.notes=0;s.demo=0;s.played=-1;s.hp=3;s.arm=false;s.cut=false;s.clear=false;s.plug=false;s.bag=0;s.teeth=false;s.stone=false;s.mobs=0;return}
-  if(axis)s.face=Math.sign(axis)
+  s.push=axis;if(axis)s.face=Math.sign(axis)
   s.v-=20*dt;s.y=Math.max(0,s.y+s.v*dt)
   if(!s.track&&axis)s.track=Math.sign(axis)
   if(s.joining){
@@ -11311,7 +11358,7 @@ function paintHedge(c                         ,g                            ,mai
   if(s.bridge>0)box(X(12),floor,u*4*s.bridge,12,'#ffb94f');icon(30.5,'guard','×'+s.hp,1.6);oval(X(30.5+s.side*.6),floor-u*1.5,u*.3,u*.14,'#eec884');line('#fe9841',7,X(30.5),floor-u*1.6,X(30.5+s.side),floor-u*(1.6-.7*s.round))
  }
  if(s.closed>0)text('Puerta cerrada',w/2,h*.28,22,'#fff')
- at(X(s.x),floor-s.y*u,u*.014,()=>{c.scale(s.face,1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:1,front:false,spin:s.spin}))draw('runner',s.t)})
+ at(X(s.x),floor-s.y*u,u*.014,()=>{c.scale(s.face,1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:stride(s,s.x,s.t,s.push).vx,front:false,spin:s.spin}))draw('runner',s.t)})
  if(s.pack||s.stone)icon(s.x-.35,s.stone?'rock':'basket','',s.y+.5)
  const score=caption(Math.ceil(s.left)+' s   ·   '+s.notes+'/3 notas   ·   '+s.gold+' monedas');if(signFilter)status(c,w,h,Math.ceil(s.left)+' s'+(fast?' · prisa ×2':'')+' · '+s.notes+'/3 notas');else if(score){box(w*.1,h*.8,w*.8,34,'#232844',10);text(score,w/2,h*.8+22,14)}
 }
@@ -11376,19 +11423,19 @@ function brush(c                         ,w       ,h       ,g                   
  const tags           =[],said=new Map               ()
  const label=(x       ,y       ,str       ,color='#27233c')=>{
   if(!(str=caption(str)))return
-  const width=str.length*7.6+12,a=clamp(X(x),width/2,w-width/2)
+  const pic=signRoom(str,13),width=str.length*7.6+12+pic,a=clamp(X(x),width/2,w-width/2)
   const desired=Y(y)
   const avatar=(g.s       )
   const playerY=Y(avatar.y)
   const nearby=Math.abs(a-X(avatar.x))<width/2+u*.56&&desired>playerY-u*2.3&&desired<playerY+16
   let baseline=clamp(nearby?playerY-u*2.45:desired,signFilter?safeTop(w,h)+18:18,h*.755)
   // two tags never sit on each other: the later one moves up a line
-  const on=(y       )=>tags.find(([p,q,r])=>Math.abs(p-a)<(r+width)/2+3&&Math.abs(q-y)<24),top=signFilter?safeTop(w,h)+18:18,start=baseline
+  const on=(y       )=>tags.find(([p,q,r])=>Math.abs(p-a)<(r+width)/2+3&&Math.abs(q-y)<(pic?31:24)),top=signFilter?safeTop(w,h)+18:18,start=baseline
   if(signFilter&&said.has(str)&&!/\d/.test(str)&&Math.abs(a-said.get(str) )<width*2.2)return // the same word twice, side by side, is only noise
   for(let i=0;i<4;i++){const other=on(baseline);if(!other)break;baseline=other[1]-24}
   if(baseline<top){baseline=start;for(let i=0;i<4;i++){const other=on(baseline);if(!other)break;baseline=other[1]+24}} // no room above: it goes below, never behind the hearts and the words
   tags.push([a,baseline,width]);said.set(str,a)
-  const plate=()=>{if(caption(str)){box(a-width/2,baseline-15,width,22,color,6);text(str,a,baseline+1,13)}}
+  const plate=()=>{if(caption(str)){box(a-width/2,baseline-15,width,22,color,6);text(str,a+pic/2,baseline+1,13);if(pic)painter .word(c,str,a-width/2+pic/2+1,baseline-4,33)}}
   if(!world('caption',c,plate))plate()
  }
  function icon(k       ,x       ,y=0,str='',size=1){
@@ -11398,15 +11445,18 @@ function brush(c                         ,w       ,h       ,g                   
   if(signFilter&&/\p{L}{2}/u.test(str)&&(Math.abs(x-person.x)>2.4||Math.abs(y-person.y)>2.6))return
   if(str&&X(x)>=-u*.35&&X(x)<=w+u*.35&&Y(y)>0&&Y(y)<h+u*.4)label(x,y+1.25*size,str)
  }
- const rect=(x       ,y       ,b       ,d       ,color       )=>{if(b>=1.4&&d>=.15&&d<=1.2&&b>d*1.6&&painter?.slab(c,X(x),Y(y+d),b*u,d*u,u,g.main?.level??0,camera*u))return;box(X(x),Y(y+d),b*u,d*u,color,3);if(b>=.55&&d>=.15)world('platform',c,X(x),Y(y+d),b*u,d*u,u,color)}
+ const rect=(x       ,y       ,b       ,d       ,color       )=>{if(d>.1&&painter&&WET.has(color)&&painter.pool(c,X(x),Y(y+d),b*u,d*u,u,camera*u,s.t,'water'))return;if(b>=1.4&&d>=.15&&d<=1.2&&b>d*1.6&&painter?.slab(c,X(x),Y(y+d),b*u,d*u,u,g.main?.level??0,camera*u))return;box(X(x),Y(y+d),b*u,d*u,color,3);if(b>=.55&&d>=.15)world('platform',c,X(x),Y(y+d),b*u,d*u,u,color)}
  return {c,u,w,h,X,Y,label,icon,rect,at,box,text,line,draw,oval,poly,star}
 }
+/** Colours of water: a bar in one of them is a pool with waves, never a stone ledge (26 Dec: seven roads had water that looked like a bridge). */
+const WET=new Set('#166b89 #518b9c #438fac #438fa3 #357e9f #5ba8a7 #2b6688 #509baa #499eb6 #378db0 #213f5c #3178ab #327696 #559aa9 #317ea8 #37677f'.split(' '))
 function paintScene(c                         ,g                         ,main    ,w       ,h       ){
  const {s}=g,p=brush(c,w,h,g),{box,at,X,Y,u,draw,text}=p
  c.save()
  const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,s.sky);sky.addColorStop(1,'#f2c992');c.fillStyle=sky;c.fillRect(0,0,w,h)
  const land=painter?.back(c,w,h,main.level,s.room,(s.camera+s.room*6)*u*.25,clamp(s.y/12,0,1))
- if(!painter?.slab(c,-u,Y(0),w+u*2,h,u,main.level,(s.camera+s.room*6)*u,s.room)){box(0,Y(0),w,h,s.ground);box(0,Y(0),w,5,'#ecb870')}
+ const open=!!painter&&!!(s       ).lane // he runs towards us: the chapter paints its own ground, all of it
+ if(!open&&!painter?.slab(c,-u,Y(0),w+u*2,h,u,main.level,(s.camera+s.room*6)*u,s.room)){box(0,Y(0),w,h,s.ground);box(0,Y(0),w,5,'#ecb870')}
  if(!land&&!world('backdrop',c,w,h,main.level,s.x+s.room*6,[5,6,7,8,10,16,18,21,22,24,26,30,33,39].includes(main.level),true))scenery(p,main.level,s.t,s.x)
  ;(s       ).origin={u:X(s.x)/w,v:Y(s.y+.8)/h}
  ;(s       ).nearLabel=''
@@ -11818,7 +11868,7 @@ function twinsAct(...args                         ){
    if(hungFor)icon('picture',8,1.15,'cuadro',1.25)
    else{
     if(!s.art)icon('picture',picture,0,'cuadro')
-    icon('sign',8,0,'clavo')
+    icon('nail',8,0,'clavo')
    }
   }
  }
@@ -12027,7 +12077,7 @@ function bathAct(...args                         ){
    icon('fish',fish(),water()-.6+.3*Math.sin(s.t*6),fishWarning?'¡Baja!':'',1.5)
    if(fishDash>0)for(let i=0;i<4;i++)oval(X(fish()-dashDir*(.42+i*.19)),Y(water()+.1-i*.1),.1*u,.036*u,'#c6f9f1')
   }
-  icon('lily',1,0,'rana');label(5,1.4,'← corriente');if(near(3,.5))label(2,2,'burbujas');if(near(4,.48))label(4,water()+.6,'debajo')
+  icon('lily',1,0);icon('frog',1,.18,'rana');label(5,1.4,'← corriente');if(near(3,.5))label(2,2,'burbujas');if(near(4,.48))label(4,water()+.6,'debajo')
   for(const x of [3,6]){rect(x,1.85,.16,.64,'#7fcacc');rect(x,.05,.16,.3,'#7fcacc')}
   if(!s.room){rect(0,-.3,.66,water()+.3,'#ac8252');if(!shore)icon('coin',.4,water()+1.3);if(!low&&!high)icon('chest',8.8);if(high)rect(8.5,0,.8,1,'#445977')
    if(near(1))label(1,1.3,'nada');if(!s.art)icon('droplet',drop);if(!deep)icon('chest',5);icon('lever',7.6,0,high?'baja el agua':'sube el agua');icon('gate',9,3.4,high?(s.art?'abierta':'gota'):'cerrada')}
@@ -12036,8 +12086,8 @@ function bathAct(...args                         ){
    if(rain<3){rect(s.x-.33,s.y+.4,.66,.38,'#b57443');rect(s.x-.37,s.y+.7,.74,.12,'#ffda82')}
    icon('cloud',cloud(),5,'nube')
    if(rain<3&&!rainCaught)oval(X(rainX),Y(rainHeight()),u*.075,u*.125,'#8fe8ff')
-   if(!flipped)icon('shell',7,1,'gira')
-   if(shellRoll>0)at(X(7),Y(1.42),u*.011,()=>{c.rotate((.8-shellRoll)*5.4);draw('shell',s.t)})
+   if(!flipped)icon('turtle',7,1,'gira')
+   if(shellRoll>0)at(X(7),Y(1.42),u*.011,()=>{c.rotate((.8-shellRoll)*5.4);draw('turtle',s.t)})
    label(9,4,open?'verde':'espera',open?'#126744':'#9e1c33')
   }
   if(suit)oval(X(s.x),Y(s.y+.95),u*.4,u*.4,'#9bcc69')
@@ -12461,7 +12511,7 @@ function slumberAct(...args                         ){
    if(throwX>=0)icon('acorn',throwX,1)
    else if(!caught&&acorn>0)icon('acorn',5,acorn)
    if(washDown>0)icon('dust',3,.15,'',.66)
-   icon('mask',8,0,caught?'entrega':'salida')
+   icon(caught?'basket':'arch',8,0,caught?'entrega':'salida')
   }
   else{icon('chain',2,1,'sube',2);rect(1,1,.95,.2,'#98653b');rect(1,4,grip,.16,'#85efa4')
    icon('flag',5,4,gust()?'← viento':'viento →');icon('chain',4,3.8);icon('chain',5.3,3.8)
@@ -12995,6 +13045,7 @@ function sealsAct(...args                         ){
 
 
 
+
 const lanes=[2,8,5,2,8,2],names=['izquierda','derecha','centro','izquierda','derecha','izquierda']
 const reach=6
 const bridge=2
@@ -13031,6 +13082,7 @@ function nightAct(...args                         ){
  }
  g.logic=dt=>{
   s.pace=s.room===1&&stumble>0?0:mud&&s.room===0?.45:1
+  ;(s       ).lane=s.room===0
   s.score=s.room===2?'Manos '+hand+'/4':s.room===1?'Espera el paso':'Aceite '+Math.round(oil*100)+'% · cerca ×'+multi
   if(!s.room){
    const i=cell(),left=remaining(),phase=reach-left
@@ -13116,22 +13168,24 @@ function nightAct(...args                         ){
    if(hand===4){if(helped)main.hints=(main.hints||0)+1;if(dry&&oil===1)main.shield=(main.shield||0)+1;win()}
   }
  }
- g.paint=({icon,label,rect,poly,X,Y,line,oval,u})=>{
+ g.paint=({icon,label,rect,poly,X,Y,line,oval,u,c,w,h})=>{
   if(!s.room){
    const radius=lamp(),i=cell(),depth=(d       )=>-.72*d
-   poly('#6e5646',X(4.05),Y(4.4),X(5.95),Y(4.4),X(10.8),Y(-4.2),X(-.8),Y(-4.2))
+   if(!painter?.lane(c,20,w,h,{l:X(4.05),r:X(5.95),y:Y(4.4)},{l:X(-.8),r:X(10.8),y:Y(-4.2)},z,Y(0),.72*u,9))poly('#6e5646',X(4.05),Y(4.4),X(5.95),Y(4.4),X(10.8),Y(-4.2),X(-.8),Y(-4.2))
    const lampColor=oil<.72?'#d8a45c55':'#ffdf8a7a' // light lies ON the path: you see the stones through it
    const lightWidth=Math.min(4.7,2.15+radius*.7)
-   poly(lampColor,X(s.x-1.25),Y(0),X(s.x+1.25),Y(0),X(s.x+lightWidth),Y(depth(radius)),X(s.x-lightWidth),Y(depth(radius)))
-   for(let j=1;j<=Math.floor(radius+.001);j++){
+   if(painter){ // the lamp lights the ground before his feet
+    const far=u*(1.1+radius*.75),gx=X(s.x),gy=Y(depth(radius)*.45);c.save();c.translate(gx,gy);c.scale(1,.62);c.globalCompositeOperation='lighter';const l=c.createRadialGradient(0,0,far*.1,0,0,far);l.addColorStop(0,oil<.72?'#8a5a2a99':'#c9954caa');l.addColorStop(.55,oil<.72?'#5a3a1e55':'#80592d66');l.addColorStop(1,'#00000000');c.fillStyle=l;c.beginPath();c.arc(0,0,far,0,7);c.fill();c.restore()
+   }else poly(lampColor,X(s.x-1.25),Y(0),X(s.x+1.25),Y(0),X(s.x+lightWidth),Y(depth(radius)),X(s.x-lightWidth),Y(depth(radius)))
+   if(!painter)for(let j=1;j<=Math.floor(radius+.001);j++){
     const y=j-z%1
     line('#e3bd6766',1.5,X(s.x-1.5-y*.4),Y(depth(y)),X(s.x+1.5+y*.4),Y(depth(y)))
    }
    if(z<3.65){
-    icon('stone',5,depth(.8),'',.8)
+    icon('stepstone',5,depth(.8),'',.8)
     label(5,2.25,s.held?'lento · 3 piedras':'rápido · luz corta')
    }
-   rect(.12,-2.25,3.45,Math.max(.18,wave*2.8+Math.max(0,flood-18)*.27),wave>0?'#378db0':'#213f5c')
+   if(!painter||wave>0||flood>18)rect(.12,-2.25,3.45,Math.max(.18,wave*2.8+Math.max(0,flood-18)*.27),wave>0?'#378db0':'#213f5c')
    if(warns()||wave>0)icon('stone',3.5,.67)
    if(warns()){
     label(5,3.8,'¡Viene el agua! · Salta',Math.floor(flood*4)%2?'#713648':'#1e4061')
@@ -13148,7 +13202,7 @@ function nightAct(...args                         ){
     if(echoStone&&y>radius){
      const at=Math.min(4.8,radius+.42+(n-i)*.73)
      oval(X(lanes[n]),Y(depth(at)),u*.78,u*.14,'#f1d774')
-     icon('stone',lanes[n],depth(at),'',.63)
+     icon('stepstone',lanes[n],depth(at),'',.63)
     }
     if(y>radius)continue
     if(n===bridge){
@@ -13161,7 +13215,7 @@ function nightAct(...args                         ){
       }
       label(x,depth(y)+1.16,x===2?'uno':'dos')
      }
-    }else icon('stone',lanes[n],depth(y),n===1?'seco':names[n])
+    }else icon('stepstone',lanes[n],depth(y),n===1?'seco':names[n])
    }
    if(i===1&&z%reach<3){
     icon('mud',5,depth(Math.min(radius*.66,2.8-z%reach)))
@@ -13189,7 +13243,7 @@ function nightAct(...args                         ){
    for(let j=0;j<4-hand;j++){
     const y=1+j
     const x=(hand+j)%2?8:2
-    icon('stone',x,y,j?'':hand%2?'mano derecha':'mano izquierda',j?.68:1.1)
+    icon('rock',x,y,j?'':hand%2?'mano derecha':'mano izquierda',j?.68:1.1)
    }
   }
  }
@@ -13387,7 +13441,7 @@ function cavernAct(...args                         ){
   }else if(s.room===2){
    if(s.art!=='key')icon('key',key)
    if(torch>=0)icon('fire',torch,0,'antorcha',.62)
-   icon('mask',ghost,0,s.art==='key'?'guardián':'duerme',s.art==='key'?1:.68)
+   icon('guard',ghost,0,s.art==='key'?'guardián':'duerme',s.art==='key'?1:.8)
    icon('fan',4,0,'aire')
    rect(5.16,0,1.68,.15,floorDown?'#191929':weak>0?'#eca464':'#a18a79')
    label(6,1,'frágil')
@@ -13659,7 +13713,7 @@ function supperAct(...args                         ){
    if(fallen)for(let i=0;i<3;i++)icon('sack',5.28+i*.42,Math.max(0,fallen*2.6-i*.22),'',.58)
    rect(5.63,2.86,1.47,.18,'#78432b');label(6.37,4.01,'alto')
   }else if(s.room===1){
-   if(defender)icon('mask',5.63,0,'guardián')
+   if(defender)icon('guard',5.63,0,'guardián')
    if(!s.art)icon('ball',ball,by)
    icon('switch',5.08)
    rect(4.39,0,.19,2.62,'#a27155');rect(4.83,0,.19,2.62,'#a27155')
@@ -14942,7 +14996,7 @@ function brineAct(...args                         ){
      line('#594770',u*.075,X(crabX+sign*.27),Y(.22),X(crabX+sign*.54),Y(.47))
      oval(X(crabX+sign*.59),Y(.51),u*.13,u*.09,'#cc8297')
     }
-    icon(shell?'stone':'shell',crabX,bodyY,shell?(crabWarned?'se levanta':'concha'):'')
+    icon(shell?'seashell':'hermit',crabX,bodyY,shell?(crabWarned?'se levanta':'concha'):'')
     if(!hearts)icon('heart',6.2,1.85,'corazón',.78)
    }
    for(const x of crystalRows[s.room]){
@@ -15270,6 +15324,7 @@ function glowAct(...args                         ){
 
 
 
+
                                              
 const routes={
  short:{end:81,mud:[30.8,35.2],flood:3.4,events:[
@@ -15434,6 +15489,7 @@ function rushAct(...args                         ){
    note('El agua te alcanzó · Recupera el camino')
    if(result==='heart')emit('bad')
   }
+  ;(s       ).lane=true
   s.score=Math.max(0,Math.ceil(course.end-z))+' m · Agua '+Math.max(0,Math.floor(gap()))+' m · '+surface
   if(atDoor&&z>course.end-.33&&!near(5,Math.max(.31,1.12-closePct()*.82))){
    z=course.end-.31;speed=0
@@ -15451,21 +15507,23 @@ function rushAct(...args                         ){
   }
  }
 
- g.paint=({icon,rect,poly,X,Y,label,line,oval,u})=>{
+ g.paint=({icon,rect,poly,X,Y,label,line,oval,u,c,w,h,at,draw})=>{
   const depth=(distance       )=>-.51*distance
   const color=grade>0?'#a18d64':'#cfac7f'
-  poly(color,X(3.75),Y(4.65),X(6.25),Y(4.65),X(10.57),Y(-3.4),X(-.57),Y(-3.4))
-  for(let i=0;i<9;i++){
+  const painted=painter?.lane(c,29,w,h,{l:X(3.75),r:X(6.25),y:Y(4.65)},{l:X(-.57),r:X(10.57),y:Y(-3.4)},z,Y(0),.51*u,9)
+  if(!painted)poly(color,X(3.75),Y(4.65),X(6.25),Y(4.65),X(10.57),Y(-3.4),X(-.57),Y(-3.4))
+  if(!painted)for(let i=0;i<9;i++){
    const y=4.4-i*.96+(z%.96)*.75
    const width=2+(4.7-y)*1.11
    line('#6f765973',u*.034,X(5-width*.38),Y(y),X(5+width*.38),Y(y))
   }
-  const floodLevel=clamp(4.7-gap()*.27,.18,4.4)
+  const floodLevel=clamp(.3+gap()*.27,.3,4.4) // far behind him it stands small on the horizon, close behind him it towers over him (it was the other way round)
+  if(!painter?.wave(c,w,Y(floodLevel),u*(1.2+(4.4-floodLevel)*.62),s.t)){
   poly('#356886',X(.05),Y(5.9),X(9.96),Y(5.9),X(8.61),Y(floodLevel+.21),X(6.55),Y(floodLevel+.36),X(4.11),Y(floodLevel),X(1.2),Y(floodLevel+.11))
   for(let i=0;i<4;i++){
    const y=floodLevel+i*.24+.07*Math.sin(z*2+i*1.12)
    line(i===0?'#b9e4df':'#70aac0',u*.04,X(.57+i*.31),Y(y),X(9.5-i*.34),Y(y))
-  }
+  }}
   if(z<doorStart()){
    const rising=gradeAt(z+2.4)>.08
    label(.92,3.69,rising?'sube':'baja','#365d71')
@@ -15477,9 +15535,10 @@ function rushAct(...args                         ){
   }
   if(chosen&&z>course.mud[0]-4&&z<course.mud[1]+1){
    const y=depth(clamp(course.mud[0]-z,-1.9,3.85))
-   rect(.31,y,3.1,1.15,'#71573f')
+   if(painter){at(X(1.86),Y(y+.1),u*.021,()=>draw('mudsnail',s.t));for(let i=0;i<6;i++)at(X(4.3+i%3*.82),Y(y+.75-(i>2?.62:0)),u*.0075,()=>draw('slabstone',s.t));painter.rift(c,'earth',X(7.5),Y(y+.93),u*2.4,u*.95,300)}
+   else{rect(.31,y,3.1,1.15,'#71573f')
    rect(3.89,y,2.5,1.19,'#b6b2ab')
-   poly('#3e3b4a',X(7.64),Y(y+.85),X(9.78),Y(y+.93),X(10),Y(y-.06),X(7.49),Y(y-.03))
+   poly('#3e3b4a',X(7.64),Y(y+.85),X(9.78),Y(y+.93),X(10),Y(y-.06),X(7.49),Y(y-.03))}
    label(2.12,y+1.52,'lodo','#614b3c');label(5.16,y+1.52,'piedra','#514c50')
   }
   const target=course.events[mark]
@@ -15496,8 +15555,8 @@ function rushAct(...args                         ){
    if(d<3.71&&d>-1.5)switch(target.key){
     case 'crate':icon('crate',x,y,'tesoro',.97);break
     case 'pit':
-     poly('#313142',X(.24),Y(y+.11),X(9.76),Y(y+.11),X(9.9),Y(y-.55),X(.1),Y(y-.55))
-     line('#b0a385',u*.05,X(.24),Y(y+.10),X(9.76),Y(y+.10));label(5,y+1.15,'hoyo','#514759')
+     if(!painter?.rift(c,'earth',X(.1),Y(y+.11),u*9.8,u*.8,target.z*90)){poly('#313142',X(.24),Y(y+.11),X(9.76),Y(y+.11),X(9.9),Y(y-.55),X(.1),Y(y-.55))
+     line('#b0a385',u*.05,X(.24),Y(y+.10),X(9.76),Y(y+.10))};label(5,y+1.15,'hoyo','#514759')
      break
     case 'wagon':icon('wagon',cartX(),y,'carro',1.24);break
     case 'tree':icon('log',x,y,'árbol',1.44);break
@@ -16715,9 +16774,9 @@ function mirrorsAct(...args                         ){
    icon('mirror',4.17,1.56,'gira',.89)
    icon('crate',block,0)
    icon('switch',plate1,0,stoneLatch?'peso ✓':'peso',.73)
-   icon('pipe',8.25,0,'tumba',.92)
-   icon('pipe',9.56,0,visits?'entrada':'tesoro',.8)
-   if(!seal)icon('mask',8.19,.79,'sello',.69)
+   icon('tombdoor',8.25,0,'tumba',.92)
+   icon('tombdoor',9.56,0,visits?'entrada':'tesoro',.8)
+   if(!seal)icon('stamp',8.19,.79,'sello',.69)
    if(lit){
     const destination=beams34[angle]
     line('#e3af6599',u*.2,X(s.x),Y(.93),X(4.17),Y(1.82),X(destination[0]),Y(destination[1]))
@@ -16725,7 +16784,7 @@ function mirrorsAct(...args                         ){
     if(angle===2)oval(X(8.19),Y(1.04),u*.3,u*.29,seal?'#ecda9655':'#efbb7766')
    }
   }else if(s.room===1){
-   icon('pipe',1.08,0,'entrada',.75)
+   icon('tombdoor',1.08,0,'entrada',.75)
    icon(freed?'arch':'gate',3.32,0,freed?'libertad':'celda',.93)
    icon('neighbor',partner,0,freed?'':'prisionero',.81)
    if(freed)icon(partnerLamp?'lamp':'darkLamp',partner+.31,.51,'',.59)
@@ -16733,22 +16792,22 @@ function mirrorsAct(...args                         ){
    icon('switch',5.29,0,secondLatch?'peso ✓':'peso',.72)
    if(!secondLatch)icon('gate',6.19,0,'',.91)
    if(!slotOpen){rect(7.04,.54,.59,1.73,'#a7a09a');label(7.1,2.55,'pasa','#514e63')}
-   icon('pipe',8.22,0,'oro',.79);icon('pipe',9.35,0,'salida',.89)
+   icon('tombdoor',8.22,0,'oro',.79);icon('tombdoor',9.35,0,'salida',.89)
    if(rubble>0){
     rect(-.2,-.49,rubble+.2,.49,'#343249')
     for(let i=0;i<Math.floor(rubble)+1;i++)icon('stone',i+.4,-.36-(s.t%1)*.19,'',.6)
     label(rubble*.57,.98,'derrumbe','#4b4a68')
    }
   }else if(s.room===4){
-   icon('pipe',1.12,0,'entrada',.83);icon('pipe',9.16,0,'tumba',.83)
+   icon('tombdoor',1.12,0,'entrada',.83);icon('tombdoor',9.16,0,'tumba',.83)
    if(!cache){icon('chest',6.89,0,'tesoro',.93);icon('oil',7.25,.59,'aceite',.68)}
   }else{
-   icon('pipe',1.12,0,'tumba',.82)
+   icon('tombdoor',1.12,0,'tumba',.82)
    if(!greed)icon('chest',5.21,.09,'oro',1.05)
   }
   for(const x of lampSpots34[s.room]||[])icon(lit?'lamp':'darkLamp',x,0,lit?'apaga':'enciende',.76)
   for(const m of guardians.filter(m=>m.room===s.room)){
-   icon('mask',m.x,.12,m.awake?'guardián':'',.91)
+   icon('guard',m.x,.12,m.awake?'guardián':'',.91)
    if(m.awake)oval(X(m.x),Y(.57),u*.14,u*.09,'#ffd49f79')
   }
   if(echo>0){
@@ -16783,6 +16842,7 @@ function mirrorsAct(...args                         ){
   slotOpen,collapse,rubble,backtracks,greed,guardHits,trapHits,guardians:guardians.map(m=>({...m})),rise,dawn,flashes,ready,early,late,flashBloom,finished,climbers:climbers.slice()})
  return Object.assign(g,{tombState})
 }
+
 
 
 
@@ -16982,7 +17042,7 @@ function flatterAct(...args                         ){
    }
   }
  }
- g.paint=({icon,oval,X,Y,u,label,line,rect,poly})=>{
+ g.paint=({icon,oval,X,Y,u,label,line,rect,poly,c})=>{
   if(s.room<=1){
    const left=index===1?mirrors35[0]:'huellas'
    const right=index===1?mirrors35[1]:'seguro'
@@ -16997,7 +17057,7 @@ function flatterAct(...args                         ){
     line('#a77957',u*.034,X(x),Y(.23),X(x+.27),Y(.07))
    }
    icon('neighbor',companion,0,praise>0?'¡excelente!':praise<0?'excelente':'',.84)
-   icon('sign',5.04,0,'mapa',.63)
+   icon('map',5.04,0,'mapa',.8)
   }else if(s.room===5){
    const good=safeBranch()
    icon('gate',.85,0,'cerrado',.75)
@@ -17012,7 +17072,7 @@ function flatterAct(...args                         ){
     if(alert>0)label(pos,2.17,index===0?'¡cuidado!':'¡cae!','#884d54')
     if(trapOpen){
      if(index===0)for(const x of [pos-.32,pos,pos+.32])icon('thorn',x,0,'',.63)
-     else poly('#473348',X(pos-.59),Y(.01),X(pos+.59),Y(.01),X(pos+.65),Y(-.38),X(pos-.63),Y(-.38))
+     else if(!painter?.rift(c,'earth',X(pos-.62),Y(.02),u*1.24,u*.5,pos*70))poly('#473348',X(pos-.59),Y(.01),X(pos+.59),Y(.01),X(pos+.65),Y(-.38),X(pos-.63),Y(-.38))
     }
     icon(opened.has('falso'+index)?'spring':'chest',7.17,0,opened.has('falso'+index)?'resorte':'tesoro',1)
    }
@@ -17055,6 +17115,7 @@ function flatterAct(...args                         ){
   hangingHit,hangingClear,lean,leanDir,offers,accepted,refuseWait,blocked,bossMarks})
  return Object.assign(g,{flatterState})
 }
+
 
 
 
@@ -17266,7 +17327,7 @@ function dreamAct(...args                         ){
   s.score='Sueño '+Math.floor(sleep*100)+'% · Aire '+air.toFixed(1)
  }
 
- g.paint=({icon,rect,label,oval,X,Y,u,line,poly})=>{
+ g.paint=({icon,rect,label,oval,X,Y,u,line,poly,c})=>{
   if(s.room===2){
    rect(.11,-.19,9.78,.23,'#9170ae')
    for(let i=0;i<dreamBubbles36.length;i++){
@@ -17279,7 +17340,7 @@ function dreamAct(...args                         ){
    return
   }
   for(const [ranges,tint] of [[s.room?fogSoft36:soft36,'#a17866'],[s.room?fogHard36:hard36,'#665a69']]         ){
-   for(const [a,b] of ranges)rect(a,-1.41,b-a,1.4,tint)
+   for(const [a,b] of ranges)if(!painter?.face(c,tint==='#a17866'?'earth':'stone',X(a),Y(-.01),(b-a)*u,1.4*u,a*u,.62))rect(a,-1.41,b-a,1.4,tint)
   }
   for(const x of shafts36[s.room]){oval(X(x),Y(-.66),u*.21,u*.42,'#a8c2c897');icon('fan',x,-.43,'aire',.52)}
   label(s.room?4.44:5.02,-.37,'blanda','#704d50');label(s.room?6.09:6.55,-.37,'dura','#555364')
@@ -18582,7 +18643,7 @@ function village(main    ,emit                        ,finish         ){
  const items=[
   [2,'barrel','pesado'],[4,'pot','ligero'],[8,'jug','agua'],[14,'jar','espejo'],[22,'bread','pan']
  ].map(([x,k,label])=>({x:+x,k:String(k),label:String(label),taken:false}))
- const s={onRoof:false,mirrorCoins:0,stack:0,x:0,y:0,v:0,dir:1,t:0,gate:false,door:false,fire:[10],carry:'',ash:0,sideAsh:0,key:false,cellarKey:false,cellarChest:false,guardDelay:0,shadowDelay:0,ghost:9,charge:0,mirror:false,cellar:false,hp:2,arena:false,retry:false,queued:false,leaping:false,actionLabel:"",windup:0,ball:0,egg:true,stun:0,shot:'',shotTime:0,sx:0,dx:1,ride:0,gold:0,tip:'',ttl:0,msg:'',done:false,secret:false,high:false,loaf:false,ovenTime:0,flour:false,inv:0,started:false,flames:15}
+ const s={push:0,onRoof:false,mirrorCoins:0,stack:0,x:0,y:0,v:0,dir:1,t:0,gate:false,door:false,fire:[10],carry:'',ash:0,sideAsh:0,key:false,cellarKey:false,cellarChest:false,guardDelay:0,shadowDelay:0,ghost:9,charge:0,mirror:false,cellar:false,hp:2,arena:false,retry:false,queued:false,leaping:false,actionLabel:"",windup:0,ball:0,egg:true,stun:0,shot:'',shotTime:0,sx:0,dx:1,ride:0,gold:0,tip:'',ttl:0,msg:'',done:false,secret:false,high:false,loaf:false,ovenTime:0,flour:false,inv:0,started:false,flames:15}
  const near=(x       ,r=1)=>Math.abs(s.x-x)<r
  const vendor=()=>17+2*Math.sin(s.t*1.7)
  function note(str       ){s.msg=str;s.ttl=1.6;emit('coin')}
@@ -18701,6 +18762,7 @@ function village(main    ,emit                        ,finish         ){
   const tip=s.cellar?'Esquiva la sombra. Salta y pulsa Acción en la salida.':s.mirror?(s.secret?'Vuelve por la puerta de espejo.':'Busca el corazón y vuelve por la puerta de espejo.'):!s.gate?s.carry==='barrel'?'Mira a la derecha y lanza · Acción':s.carry?'Suelta la olla · Acción':'Toma el barril pesado · Acción':s.fire.length?s.carry==='jug'?'Apaga el fuego · Acción':'Recoge agua de la jarra · Acción':!s.door?s.carry==='key'?'Corre hasta la cerradura. Suelta la llave para frenar al guardia.':'Cava dos veces en la ceniza. Lleva la llave a la puerta.':'Ve a pie o salta con pan al tarro'
   if(!s.arena&&s.x<29&&s.tip!==tip){s.tip=tip;emit('speak',tip)}
   if(s.mirror)axis=-axis
+  s.push=axis
   if(axis)s.dir=axis>0?1:-1
   if(held&&!s.y)s.charge+=dt;else if(!held)s.charge=0
   s.x=clamp(s.x+axis*dt*(s.carry==='jug'?2.4:4.4),mode?10:s.arena?29:0,s.cellar?16:s.mirror?19:!s.gate?5.3:s.fire.length?11:!s.door?20.7:30.5)
@@ -18811,12 +18873,12 @@ function paintVillage(c                         ,g                           ,ma
  }
  else{
   for(const item of items)if(!item.taken)put(item.x,item.k,item.label)
-  if(!s.gate){put(6,'cracked','horno');box(X(6)-u*.52,base-u*.12,u*1.04,u*.12,'#562417')}
+  if(!s.gate){put(6,'oven','horno');box(X(6)-u*.52,base-u*.12,u*1.04,u*.12,'#562417')}
   for(const a of s.fire)put(a,'fire','fuego')
   const next=[10,9,8].find(x=>!s.fire.includes(x))
   if(s.gate&&s.fire.length&&next!==undefined){if(caption('fuego '+Math.ceil(s.flames)+' s')){const fy=Math.max(base-1.4*u-99,signFilter?safeTop(w,h)+6:0);box(X(next)-42,fy,84,21,'#84222d',6);text('fuego '+Math.ceil(s.flames)+' s',X(next),fy+15,12)}}
-  put(12,'mud','ceniza')
-  put(19.4,'mud','ceniza')
+  put(12,'dust','ceniza')
+  put(19.4,'dust','ceniza')
   if(!s.door)put(21,'door','llave')
   if(s.carry==='key'&&!s.guardDelay)put(s.ghost,'mask')
   if(s.carry!=='guard'&&s.shot!=='guard'){
@@ -18841,7 +18903,7 @@ function paintVillage(c                         ,g                           ,ma
    put(s.sx,s.shot,'',.7+lift)
   }
  }
- at(X(s.x),base-u*s.y,u*.014,()=>{c.scale(s.dir*(s.mirror?-1:1),s.charge>0&&!s.y?.7:1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:1},false))draw('runner',s.t)})
+ at(X(s.x),base-u*s.y,u*.014,()=>{c.scale(s.dir*(s.mirror?-1:1),1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y||s.onRoof,vx:stride(s,s.x,s.t,s.push).vx,duck:s.charge>.12&&!s.y},false))draw('runner',s.t)})
  if(s.carry)put(s.x,s.carry==='jar'?'mirror':s.carry,'',s.y+1.9)
  const banner=h*.29
  const warning=s.cellar&&s.shadowDelay?'Sombra en '+Math.ceil(s.shadowDelay)+' s':s.carry==='key'&&s.guardDelay?'Guardia en '+Math.ceil(s.guardDelay)+' s · Corre →':''

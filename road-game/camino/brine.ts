@@ -244,7 +244,7 @@ export function brineAct(...args:Parameters<typeof scene>){
      line('#594770',u*.075,X(crabX+sign*.27),Y(.22),X(crabX+sign*.54),Y(.47))
      oval(X(crabX+sign*.59),Y(.51),u*.13,u*.09,'#cc8297')
     }
-    icon(shell?'stone':'shell',crabX,bodyY,shell?(crabWarned?'se levanta':'concha'):'')
+    icon(shell?'seashell':'hermit',crabX,bodyY,shell?(crabWarned?'se levanta':'concha'):'')
     if(!hearts)icon('heart',6.2,1.85,'corazón',.78)
    }
    for(const x of crystalRows[s.room]){

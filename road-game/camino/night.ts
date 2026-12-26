@@ -1,4 +1,5 @@
 import {scene} from './scene.ts'
+import {painter} from './art.ts'
 import {clamp} from './route.ts'
 
 const lanes=[2,8,5,2,8,2],names=['izquierda','derecha','centro','izquierda','derecha','izquierda']
@@ -37,6 +38,7 @@ export function nightAct(...args:Parameters<typeof scene>){
  }
  g.logic=dt=>{
   s.pace=s.room===1&&stumble>0?0:mud&&s.room===0?.45:1
+  ;(s as any).lane=s.room===0
   s.score=s.room===2?'Manos '+hand+'/4':s.room===1?'Espera el paso':'Aceite '+Math.round(oil*100)+'% · cerca ×'+multi
   if(!s.room){
    const i=cell(),left=remaining(),phase=reach-left
@@ -122,22 +124,24 @@ export function nightAct(...args:Parameters<typeof scene>){
    if(hand===4){if(helped)main.hints=(main.hints||0)+1;if(dry&&oil===1)main.shield=(main.shield||0)+1;win()}
   }
  }
- g.paint=({icon,label,rect,poly,X,Y,line,oval,u})=>{
+ g.paint=({icon,label,rect,poly,X,Y,line,oval,u,c,w,h})=>{
   if(!s.room){
    const radius=lamp(),i=cell(),depth=(d:number)=>-.72*d
-   poly('#6e5646',X(4.05),Y(4.4),X(5.95),Y(4.4),X(10.8),Y(-4.2),X(-.8),Y(-4.2))
+   if(!painter?.lane(c,20,w,h,{l:X(4.05),r:X(5.95),y:Y(4.4)},{l:X(-.8),r:X(10.8),y:Y(-4.2)},z,Y(0),.72*u,9))poly('#6e5646',X(4.05),Y(4.4),X(5.95),Y(4.4),X(10.8),Y(-4.2),X(-.8),Y(-4.2))
    const lampColor=oil<.72?'#d8a45c55':'#ffdf8a7a' // light lies ON the path: you see the stones through it
    const lightWidth=Math.min(4.7,2.15+radius*.7)
-   poly(lampColor,X(s.x-1.25),Y(0),X(s.x+1.25),Y(0),X(s.x+lightWidth),Y(depth(radius)),X(s.x-lightWidth),Y(depth(radius)))
-   for(let j=1;j<=Math.floor(radius+.001);j++){
+   if(painter){ // the lamp lights the ground before his feet
+    const far=u*(1.1+radius*.75),gx=X(s.x),gy=Y(depth(radius)*.45);c.save();c.translate(gx,gy);c.scale(1,.62);c.globalCompositeOperation='lighter';const l=c.createRadialGradient(0,0,far*.1,0,0,far);l.addColorStop(0,oil<.72?'#8a5a2a99':'#c9954caa');l.addColorStop(.55,oil<.72?'#5a3a1e55':'#80592d66');l.addColorStop(1,'#00000000');c.fillStyle=l;c.beginPath();c.arc(0,0,far,0,7);c.fill();c.restore()
+   }else poly(lampColor,X(s.x-1.25),Y(0),X(s.x+1.25),Y(0),X(s.x+lightWidth),Y(depth(radius)),X(s.x-lightWidth),Y(depth(radius)))
+   if(!painter)for(let j=1;j<=Math.floor(radius+.001);j++){
     const y=j-z%1
     line('#e3bd6766',1.5,X(s.x-1.5-y*.4),Y(depth(y)),X(s.x+1.5+y*.4),Y(depth(y)))
    }
    if(z<3.65){
-    icon('stone',5,depth(.8),'',.8)
+    icon('stepstone',5,depth(.8),'',.8)
     label(5,2.25,s.held?'lento · 3 piedras':'rápido · luz corta')
    }
-   rect(.12,-2.25,3.45,Math.max(.18,wave*2.8+Math.max(0,flood-18)*.27),wave>0?'#378db0':'#213f5c')
+   if(!painter||wave>0||flood>18)rect(.12,-2.25,3.45,Math.max(.18,wave*2.8+Math.max(0,flood-18)*.27),wave>0?'#378db0':'#213f5c')
    if(warns()||wave>0)icon('stone',3.5,.67)
    if(warns()){
     label(5,3.8,'¡Viene el agua! · Salta',Math.floor(flood*4)%2?'#713648':'#1e4061')
@@ -154,7 +158,7 @@ export function nightAct(...args:Parameters<typeof scene>){
     if(echoStone&&y>radius){
      const at=Math.min(4.8,radius+.42+(n-i)*.73)
      oval(X(lanes[n]),Y(depth(at)),u*.78,u*.14,'#f1d774')
-     icon('stone',lanes[n],depth(at),'',.63)
+     icon('stepstone',lanes[n],depth(at),'',.63)
     }
     if(y>radius)continue
     if(n===bridge){
@@ -167,7 +171,7 @@ export function nightAct(...args:Parameters<typeof scene>){
       }
       label(x,depth(y)+1.16,x===2?'uno':'dos')
      }
-    }else icon('stone',lanes[n],depth(y),n===1?'seco':names[n])
+    }else icon('stepstone',lanes[n],depth(y),n===1?'seco':names[n])
    }
    if(i===1&&z%reach<3){
     icon('mud',5,depth(Math.min(radius*.66,2.8-z%reach)))
@@ -195,7 +199,7 @@ export function nightAct(...args:Parameters<typeof scene>){
    for(let j=0;j<4-hand;j++){
     const y=1+j
     const x=(hand+j)%2?8:2
-    icon('stone',x,y,j?'':hand%2?'mano derecha':'mano izquierda',j?.68:1.1)
+    icon('rock',x,y,j?'':hand%2?'mano derecha':'mano izquierda',j?.68:1.1)
    }
   }
  }

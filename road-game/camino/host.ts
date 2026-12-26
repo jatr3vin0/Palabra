@@ -17,7 +17,7 @@ import {burst,clearBursts,coinHome,paintBursts} from './feedback.ts'
 import {length} from './route.ts'
 import {touchInput,laneAxis} from './touch.ts'
 import {ink,world} from './art.ts'
-import {heroSpot,wear,gesture,gesturing,gestureStep} from './costume.ts'
+import {heroSpot,rest,wear,gesture,gesturing,gestureStep} from './costume.ts'
 import {TALL,emptySigns,signLog,heroBox} from './art.ts'
 import {portal,portalArrival} from './portal.ts'
 import type {PracticeHost} from './practice.ts'
@@ -376,8 +376,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    let move=thumb!==-1?(!manual||b.tunnel||s.well?lane:laneAxis(lane,b.x,b.vx)):target===null?axis:clamp((target-s.x)*3-s.vx*.07,-1,1);
    const laundry=dock&&extra&&'renderStage' in extra&&b.guide&&!b.tunnel
 
-   if(!script&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls() as any).s.v<=0&&!(controls() as any).s.y){target=null;acc=0;break}
-   seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s as any).halo>0&&(touched||seconds>12))(s as any).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
+   if(!script&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls() as any).s.v<=0&&!(controls() as any).s.y){target=null;acc=0;rest.on=true;break}
+   rest.on=false;seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s as any).halo>0&&(touched||seconds>12))(s as any).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
    if(script){play();if(!script)break}else controls().step(1/120,move,held)
    gestureStep(1/120,held)
    if(!s.done&&!(!extra&&stops.has(s.n))&&cut())break

@@ -1,4 +1,5 @@
 import {scene} from './scene.ts'
+import {painter} from './art.ts'
 import {clamp} from './route.ts'
 
 const mirrors35=['derecha','izquierda']
@@ -196,7 +197,7 @@ export function flatterAct(...args:Parameters<typeof scene>){
    }
   }
  }
- g.paint=({icon,oval,X,Y,u,label,line,rect,poly})=>{
+ g.paint=({icon,oval,X,Y,u,label,line,rect,poly,c})=>{
   if(s.room<=1){
    const left=index===1?mirrors35[0]:'huellas'
    const right=index===1?mirrors35[1]:'seguro'
@@ -211,7 +212,7 @@ export function flatterAct(...args:Parameters<typeof scene>){
     line('#a77957',u*.034,X(x),Y(.23),X(x+.27),Y(.07))
    }
    icon('neighbor',companion,0,praise>0?'¡excelente!':praise<0?'excelente':'',.84)
-   icon('sign',5.04,0,'mapa',.63)
+   icon('map',5.04,0,'mapa',.8)
   }else if(s.room===5){
    const good=safeBranch()
    icon('gate',.85,0,'cerrado',.75)
@@ -226,7 +227,7 @@ export function flatterAct(...args:Parameters<typeof scene>){
     if(alert>0)label(pos,2.17,index===0?'¡cuidado!':'¡cae!','#884d54')
     if(trapOpen){
      if(index===0)for(const x of [pos-.32,pos,pos+.32])icon('thorn',x,0,'',.63)
-     else poly('#473348',X(pos-.59),Y(.01),X(pos+.59),Y(.01),X(pos+.65),Y(-.38),X(pos-.63),Y(-.38))
+     else if(!painter?.rift(c,'earth',X(pos-.62),Y(.02),u*1.24,u*.5,pos*70))poly('#473348',X(pos-.59),Y(.01),X(pos+.59),Y(.01),X(pos+.65),Y(-.38),X(pos-.63),Y(-.38))
     }
     icon(opened.has('falso'+index)?'spring':'chest',7.17,0,opened.has('falso'+index)?'resorte':'tesoro',1)
    }

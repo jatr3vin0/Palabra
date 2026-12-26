@@ -224,7 +224,7 @@ export function supperAct(...args:Parameters<typeof scene>){
    if(fallen)for(let i=0;i<3;i++)icon('sack',5.28+i*.42,Math.max(0,fallen*2.6-i*.22),'',.58)
    rect(5.63,2.86,1.47,.18,'#78432b');label(6.37,4.01,'alto')
   }else if(s.room===1){
-   if(defender)icon('mask',5.63,0,'guardián')
+   if(defender)icon('guard',5.63,0,'guardián')
    if(!s.art)icon('ball',ball,by)
    icon('switch',5.08)
    rect(4.39,0,.19,2.62,'#a27155');rect(4.83,0,.19,2.62,'#a27155')

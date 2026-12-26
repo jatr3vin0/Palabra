@@ -133,11 +133,16 @@ export function paintAscent(c:CanvasRenderingContext2D,g:ReturnType<typeof ascen
  if(!land&&!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=0;i<9;i++){const x=i*w/8;poly(i%2?'#66637d':'#63586b',x-w*.25,h,x,h*(.23+.22*Math.sin(i*13)),x+w*.25,h)}
  const icon=(x:number,y:number,k:string)=>at(X(x),Y(y),u*.012,()=>draw(k,s.t))
  if(s.slide){
-  if(!painter?.slab(c,-u,Y(0),w+2*u,h,u,main.level,s.distance*u))box(0,Y(0),w,h,'#d59452')
-  for(let j=0;j<3;j++){
+  const top=4.7,k=(y:number)=>clamp((top-y)/top,0,2.2),S=(x:number,y:number)=>w/2+(x-4)*u*k(y) // the slope runs away from us: far things are small and close together
+  const slope=painter?.lane(c,3,w,h,{l:S(1,top-.35),r:S(7,top-.35),y:Y(top-.35)},{l:S(1,-4),r:S(7,-4),y:Y(-4)},s.distance,Y(0),-.55*u,6)
+  if(!slope)box(0,Y(0),w,h,'#d59452')
+  for(let j=2;j>=0;j--){
    const y=(6+j*8-s.distance)*.55
-   if(y>0&&y<3)text('Frena',w*.22,Y(y)-12,16,'#ffefac');if(caption('¡Salta!')){box(0,Y(y),w,u,'#34283f');text('¡Salta!',w/2,Y(y)+20,14)}
-   if(!(s.stars&1<<j))icon(j%2?6:2,y,'coin')
+   if(y>top-.4||y<-5)continue
+   const q=slope?k(y):1
+   if(!painter?.rift(c,'lava',0,Y(y),w,u*.95*q,j*170))box(0,Y(y),w,u,'#34283f')
+   if(caption('¡Salta!')&&y>-.6)text('¡Salta!',w/2,Y(y)-6,18*Math.max(.7,q))
+   if(!(s.stars&1<<j))at(S(j%2?6:2,y),Y(y)-u*.1,u*.012*q,()=>draw('coin',s.t))
   }
  }else{
   const labels=['plato','firme','descansa','balancea','frágil','descansa','lanza']
@@ -177,7 +182,7 @@ export function paintAscent(c:CanvasRenderingContext2D,g:ReturnType<typeof ascen
   if(s.aim)line('#ffd075',5,X(s.x),Y(s.y+.8),X(s.x+2*Math.cos(s.angle)),Y(s.y+.8+2*Math.sin(s.angle)))
   if(s.flight)icon(s.px,s.py,'plate')
  }
- at(X(s.x),Y(s.y),u*.014,()=>{const go=stride(s,s.x,s.t,s.aim||s.chain?0:s.push);c.scale(s.aim?1:go.dir,1);if(!robe(c,{...main,clock:s.t,ground:s.slide?!s.y:s.ledge>=0,v:s.v,vx:s.slide?1:go.vx},false))draw('runner',s.t)})
+ at(X(s.x),Y(s.y),u*.014,()=>{const go=stride(s,s.x,s.t,s.aim||s.chain?0:s.push);c.scale(s.aim||s.slide?1:go.dir,1);if(!robe(c,{...main,clock:s.t,y:s.y,ground:s.slide?!s.y:s.ledge>=0,v:s.v,vx:s.slide?1:go.vx},!!s.slide))draw('runner',s.t)})
  if(s.plate&&!s.flight&&!s.slide)icon(s.x+.4,s.y+1,'plate')
  const board=s.slide?'Sellos '+s.stars.toString(2).replace(/0/g,'').length+' / 3 · '+Math.floor(s.distance)+' / 29':'Fuerza '+s.power+'   ·   Sopa '+s.soup+'   ·   Carga '+Math.min(100,Math.floor((s.aim?s.force:s.hold)*100))+'%'
  if(signFilter)status(c,w,h,board)

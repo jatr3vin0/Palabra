@@ -1,5 +1,5 @@
 import {dawn,lightRoad} from './horizon.ts'
-import {caption,veil,safeTop,ink,signFilter,signTop,world,painter,headroom} from './art.ts'
+import {caption,veil,safeTop,ink,signFilter,signRoom,signTop,world,painter,headroom} from './art.ts'
 import {robe,rearHero,dress,stride} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
@@ -38,16 +38,16 @@ export function pilgrimage(main:any,signal:(k:string,data?:any)=>void,finish:()=
  if(river){
   add(8,-1.65,'gate','izquierda','flag')
   add(20,1.65,'gate','derecha','flag')
-  add(29,0,'launch','salta','hill')
+  add(29,0,'launch','salta','jumpramp')
   add(32,0,'branch','salta','log')
   add(35,-1.6,'pad','nenúfar','lily')
   add(42,0,'ducklow','agáchate','log')
   add(49,0,'sink','tronco','log')
   add(58,0,'sink','rápido','log')
   add(67,0,'save','refugio','house')
-  add(76,0,'pull','remolino','pool')
+  add(76,0,'pull','remolino','whirlpool')
   add(81,-2,'bankSide','orilla','flag')
-  add(91,0,'snap','¡cuidado!','')
+  add(91,0,'snap','¡cuidado!','snapper')
   add(100,0,'bread','pan','bread')
   add(107,0,'duck','pan','duck')
   add(114,0,'duck','pan','duck')
@@ -62,13 +62,13 @@ export function pilgrimage(main:any,signal:(k:string,data?:any)=>void,finish:()=
  add(9,0,'spin','gira','sign')
  for(const x of [-1.8,0,1.8])add(15,x,'wood','')
  add(22,0,'rock','desvía','boulder')
- add(29,0,'shell','alto','');add(29,-1.9,'shell','rebota','')
+ add(29,0,'shell','alto','turtle');add(29,-1.9,'shell','rebota','turtle')
  add(35.5,0,'roof','techo','star',rooftop.height)
- add(40,0,'bounce','rebota')
- add(43,0,'feather','pluma','dove',2)
- add(52,0,'bomb','explota')
- add(58,0,'iron','hierro');add(58,0,'stack','', 'crate',1.12)
- add(66,0,'bank','punto')
+ add(40,0,'bounce','rebota','bouncepad')
+ add(43,0,'feather','pluma','feather',2)
+ add(52,0,'bomb','explota','sparkBomb')
+ add(58,0,'iron','hierro','ironbox');add(58,0,'stack','', 'crate',1.12)
+ add(66,0,'bank','punto','checkpoint')
  add(76,0,'well','duro','well');add(76,-1.86,'pit','','pool')
  add(86,0,'wood','')
  add(94,0,'dye','rojo','redDye')
@@ -77,19 +77,19 @@ export function pilgrimage(main:any,signal:(k:string,data?:any)=>void,finish:()=
  add(110,0,'feather','pluma','feather')
  add(117,-1.5,'line','rojo','linen')
  add(117,1.5,'line','azul','linen')
- add(124,0,'bank','punto')
- add(131,0,'ramp','rápido','hill')
- add(131,-2,'mud','lento','mud')
+ add(124,0,'bank','punto','checkpoint')
+ add(131,0,'ramp','rápido','turbo')
+ add(131,-2,'mud','lento','mudsnail')
  add(138,0,'gap','¡salta!','')
- add(148,0,'feather','pluma','dove',1)
+ add(148,0,'feather','pluma','feather',1)
  add(155,0,'rock','gira','boulder')
- add(161,0,'ramp','rápido','hill')
+ add(161,0,'ramp','rápido','turbo')
  add(168,0,'gap','¡salta!','')
  add(180,0,'wood','')
  }
  const end=188
  const roofMarker=objects.find(o=>o.k==='roof')
- const left=()=>objects.filter(o=>!o.used&&o.art==='crate').length
+ const left=()=>objects.filter(o=>!o.used&&['wood','bank','stack','bounce','iron','bomb'].includes(o.k)).length
  let riverRocks=false
  function paddle(){
   if(s.z>69&&s.z<82){s.vx-=5;s.x=Math.max(-2.45,s.x-.32);return}
@@ -377,11 +377,14 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
  sky.addColorStop(0,night?'#131732':'#588faf');sky.addColorStop(1,night?'#406877':'#fff0ca')
  c.fillStyle=sky;c.fillRect(0,0,w,h)
  const base=h*.77,u=Math.min(w/7.7,h/7.6),mid=w*.5
+ const tags:number[][]=[]
  function tag(str:string,x:number,y:number,color='#23304a'){
   if(!(str=caption(str)))return
-  let f=clamp(u*.29,12,18),width=str.length*f*.63+17
+  const f=clamp(u*.29,12,18),pic=signRoom(str,f),width=str.length*f*.63+17+pic
   x=clamp(x,width/2,w-width/2)
-  box(x-width/2,y-f,width,1.6*f,color,6);text(str,x,y+.14*f,f,'#ffefcd')
+  for(let i=0;i<4;i++){const on=tags.find(([p,q,r])=>Math.abs(p-x)<(r+width)/2+3&&Math.abs(q-y)<f*2.1);if(!on)break;y=on[1]-f*2.15} // two signs never lie on each other
+  tags.push([x,y,width])
+  box(x-width/2,y-f,width,1.6*f,color,6);text(str,x+pic/2,y+.14*f,f,'#ffefcd');if(pic)painter!.word(c,str,x-width/2+pic/2+2,y-.2*f,f*2.5)
  }
  if(night){
   // The well room is wider than an upright phone: the picture walks along with him, so both arches are seen whole.
@@ -462,7 +465,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
  const notes:[string,number,number,string][]=[]
  for(const o of [...objects].sort((a,b)=>b.z-a.z)){
   const d=o.z-s.z
-  if(o.used&&o.k==='shell'&&d>-2){at(mid+o.x*project(d),horizon+(deep/u)*project(d),project(d)*.012,()=>{c.scale(1,-.6);draw('shell',s.t)});continue}
+  if(o.used&&o.k==='shell'&&d>-2){at(mid+o.x*project(d),horizon+(deep/u)*project(d),project(d)*.012,()=>{c.scale(1,-.6);draw('turtle',s.t)});continue}
   if(o.k==='bomb'&&o.used&&d>-2&&o.timer&&s.t-o.timer<.5)at(mid+o.x*project(d),horizon+(deep/u)*project(d),.9,()=>draw('fire',s.t))
   if(o.used||d>25||d< -2)continue
   const a=project(d),x=mid+a*o.x,waterY=horizon+a*deep/u
@@ -481,24 +484,14 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   oval(x-a*.13,horizon+a*(deep/u),a*.56,a*.15,'#14203562')
   at(x,y,a*.013,()=>{
    
-   if(o.k==='gate'||o.k==='bankSide'){
-    const direction=Math.sign(o.x)
-    box(-5,-76,10,76,'#72432d',4)
-    box(-39,-96,78,42,'#0e6c61',7)
-    line('#fff3cd',5,-19*direction,-75,20*direction,-75)
-    poly('#fff3cd',24*direction,-75,9*direction,-87,9*direction,-63)
-   }else if(o.k==='stack')draw('crate');else if(o.k==='line'){
-    const paint=o.label==='rojo'?'#fc1035':'#185bff'
-    const wide=redSheetHalfWidth/.93
-    c.scale(wide,1)
-    box(-71,-184,142,84,paint,4);box(-71,-114,142,5,'#fff4ca')
-    line('#532533',5,-84,-186,84,-186)
-    for(const i of [-1,1])box(i*78-3,-186,6,186,'#674332')
-    box(-68,-8,136,11,paint)
-   }else if(o.k==='dye'){oval(0,0,82,25,'#ffebad');oval(0,0,75,21,'#ff0031')}
-   else if(o.k==='feather'){c.rotate(.54);oval(0,-52,18,45,'#fffde2');line('#f0ac34',4,0,0,0,-82)}
-   else if(o.k==='iron'){box(-34,-67,68,66,'#364352',5);box(-30,-63,60,58,'#91a2b6',4);line('#47546a',6,-25,-55,23,-10);line('#47546a',6,25,-55,-23,-10)}else if(o.k==='bomb'){draw('sparkBomb',s.t)}else if(o.k==='pull'){for(let n=0;n<5;n++)oval(Math.sin(n+s.t*5)*12,0,80-n*14,24-4*n,n%2?'#6bc4c9':'#1d596e')}else if(o.k==='shell'||o.k==='snap'){oval(0,-8,40,20,'#283c3c');oval(0,-19,32,21,'#73ae64');oval(32,-12,13,12,'#c9da6e');oval(36,-14,3,3,'#151e38');if(o.k==='snap'&&Math.sin(s.t*4)>0)poly('#ed5641',22,-10,54,-22,50,-3)}
-   else if(o.k==='ducklow'||o.k==='branch'){c.translate(0,o.k==='ducklow'?-72:0);c.scale(o.z>=150?1.9:3,1);draw('log',s.t)}else if(o.art)draw(o.art,s.t)
+   if(o.k==='gate'||o.k==='bankSide')draw(o.x>0?'east':'west',s.t)
+   else if(o.k==='line'){const k=.89*redSheetHalfWidth/.93;c.scale(k,k);draw(o.label==='rojo'?'clothred':'clothblue',s.t)} // as wide as the cloth that stops him
+   else if(o.k==='dye'){oval(0,2,92,28,'#7d0f1c');oval(0,0,84,23,'#d8202c');oval(-18,-6,40,8,'#f4606a');at(0,-6,.8,()=>draw('redDye',s.t))}
+   else if(o.k==='bank'){draw('crate',s.t);at(0,-58,.62,()=>draw('checkpoint',s.t))}
+   else if(o.k==='pull'){c.translate(0,34);const q=1.16+.03*Math.sin(s.t*3);c.scale(q,q);draw('whirlpool',s.t)}
+   else if(o.k==='snap'){const q=1+.05*Math.sin(s.t*4);c.scale(q,q);draw('snapper',s.t)}
+   else if(o.k==='ducklow'||o.k==='branch'){c.translate(0,o.k==='ducklow'?-72:0);const k=o.z>=150?.84:1.32;for(const side of [-1,1])at(side*110*k,0,k,()=>{c.scale(side,1);draw('longlog',s.t)})} // two long trunks end to end, never one stretched
+   else if(o.art)draw(o.art,s.t)
   })
   if(o.k!=='dye'&&o.k!=='line'&&o.label&&d>1&&d<10&&(o.k!=='duck'||d<6))notes.push([o.timer&&o.k==='bomb'?'¡Explota! '+Math.ceil(s.fuse):o.label,x,y-a*(o.k==='line'?2.35:1.45),o.label==='rojo'?'#a72727':o.label==='azul'?'#194282':'#22304a'])
  }
@@ -512,7 +505,10 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
   if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,rafting:river,spin:s.spin,slide:s.slide},true))draw('boy',s.t)
   if(s.dye>0&&s.slide<=0&&s.spin<=0)at(0,-38,.5,()=>draw('redDye',s.t)) // the pot of red dye on his back: part of the task, so it must be seen
  })
- if(!river&&s.z>125)at(mid,y+u*.85+u*clamp((s.z-s.cart)*.065,0,2),u*.026,()=>draw('wagon',s.t))
+ if(!river&&s.z>125){ // the runaway cart comes from behind: it catches up beside him
+  const near=clamp((s.z-s.cart)*.12,0,2.4),k=s as any;k.beside=(k.beside??-1.7)+((s.x>.5?-1.7:s.x<-.5?1.7:k.beside<0?-1.7:1.7)-(k.beside??-1.7))*.07 // on the free side of the road: seen, and never over him
+  at(mid+k.beside*u+Math.sin(s.t*9)*u*.03,y+u*(.72+near),u*.019,()=>{c.rotate(.03*Math.sin(s.t*13));draw('wagon',s.t)})
+ }
  if(river)tag(s.logTime>0?'¡Tronco! '+s.logTime.toFixed(1)+' s':s.crumbs+' / 2 patos',mid,signFilter?signTop(w,h)+14:h*.056);else if(s.guide&&s.dye>0)tag('Rojo · '+Math.ceil(s.dyed)+' s',mid,signFilter?signTop(w,h)+14:h*.056)
  if(s.ttl>0)tag(s.flash,mid,signFilter?noteY+(river||s.guide&&s.dye>0?u*.5:0):h*.40,'#175852')
 }

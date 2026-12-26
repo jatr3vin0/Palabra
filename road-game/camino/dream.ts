@@ -1,4 +1,5 @@
 import {scene} from './scene.ts'
+import {painter} from './art.ts'
 import {clamp} from './route.ts'
 
 const soft36=[[1.65,2.48],[4.48,5.68],[7.48,8.08]]
@@ -208,7 +209,7 @@ export function dreamAct(...args:Parameters<typeof scene>){
   s.score='Sueño '+Math.floor(sleep*100)+'% · Aire '+air.toFixed(1)
  }
 
- g.paint=({icon,rect,label,oval,X,Y,u,line,poly})=>{
+ g.paint=({icon,rect,label,oval,X,Y,u,line,poly,c})=>{
   if(s.room===2){
    rect(.11,-.19,9.78,.23,'#9170ae')
    for(let i=0;i<dreamBubbles36.length;i++){
@@ -221,7 +222,7 @@ export function dreamAct(...args:Parameters<typeof scene>){
    return
   }
   for(const [ranges,tint] of [[s.room?fogSoft36:soft36,'#a17866'],[s.room?fogHard36:hard36,'#665a69']] as const){
-   for(const [a,b] of ranges)rect(a,-1.41,b-a,1.4,tint)
+   for(const [a,b] of ranges)if(!painter?.face(c,tint==='#a17866'?'earth':'stone',X(a),Y(-.01),(b-a)*u,1.4*u,a*u,.62))rect(a,-1.41,b-a,1.4,tint)
   }
   for(const x of shafts36[s.room]){oval(X(x),Y(-.66),u*.21,u*.42,'#a8c2c897');icon('fan',x,-.43,'aire',.52)}
   label(s.room?4.44:5.02,-.37,'blanda','#704d50');label(s.room?6.09:6.55,-.37,'dura','#555364')
