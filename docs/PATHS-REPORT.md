@@ -561,6 +561,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — 63 px upright and 74 sideways minimum. Brief cues. I would take the raft back for a second ride.
 - Open — Check the landing timing for slower thumbs. Next-day recall unknown.
 
+## 30 · El Prado del Atajo
+
+- Story — The confident map reader heads off the road. A fence is easy to cross until the shortcut floods.
+- Signature — A map maze, a rolling storm or floating fences. Choose the fences so the very first jump foreshadows the escape.
+- Curve — Chalk out the lie and jump to the messenger, double rails, run from the storm, tend the field, then water everywhere.
+- Big moment — Leap to five heard words as each loose rail straightens into a bridge out of the flood.
+- Surprise — The boy disappears below the fence and his map sails back alone.
+- Replay — Beat the rain to the second fence and hunt the three shards on the dry edge.
+- Before — The two strips of grass make the shortcut clear but dawn never breaks. 348s, 37 ear failures including instructions finishing behind the child.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
