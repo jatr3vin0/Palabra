@@ -574,12 +574,13 @@ export class Session implements GameCtx {
   hurt(x: number, y: number): void {
     if (this.over) return;
     this.combo = 0;
-    this.loseLife(x, y);
+    this.noisy = this.t;
+    this.loseLife(x, y, "ouch");
     this.pushHud();
   }
   private freeMiss = true;
-  private loseLife(x: number, y: number): void {
-    sfx("bad");
+  private loseLife(x: number, y: number, heard: GameSound = "bad"): void {
+    if (this.shield <= 0) sfx(heard); // the shield rings by itself: Guards.tsx
     if (this.shield > 0) {
       this.shield--;
       this.fx.burst(x, y, "#8fd8ff", 18); // the shield itself leaps out: Guards.tsx
@@ -622,7 +623,7 @@ export class Session implements GameCtx {
     if (win) {
       sfx("win");
       this.fx.confetti(DW);
-    }
+    } else sfx("lose", { delay: 0.25 });
   }
   /** Games with their own end rule (e.g. timer) call this. */
   end(win: boolean): void {

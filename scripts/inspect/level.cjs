@@ -11,7 +11,7 @@ if(T<-h*.25||T+h>innerHeight+h*.25||l<-w*.12||l+w>innerWidth+w*.12)bad='edge';el
 if(l<innerWidth&&l+w>0&&T<innerHeight&&T+h>0){const k=String(s).replace(/\d+/g,'#')+'@'+Math.round(Y/12)*12,o=M.get(k)||{n:0,b:0,w:'',h:Math.round(h)};o.n++;if(bad){o.b++;o.w=bad}M.set(k,o)}}}catch{}return f.apply(this,arguments)}});
 await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8150/');await p.waitForFunction(()=>window.__quest);
 for(const l of ls){await p.evaluate(([id,l])=>{const q=__quest,s=q.save();s.gender=l%2?'boy':'girl';s.muted=true;s.stage=l>5?6:2;q.closeAll();if(id==='aventura')q.pickLevel((l-1)%8,(l-1)%4);else q.play(id,undefined,undefined,l)},[id,l]);await p.waitForTimeout(process.env.W?+process.env.W:4200);
-for(let k=0;k<(process.env.N?+process.env.N:14);k++){await p.evaluate(()=>{const c=__quest.session();try{if(c&&!c.over)c.scene.solve?.()}catch{}});await p.waitForTimeout(170)}
+for(let k=0;k<(process.env.N?+process.env.N:14);k++){await p.evaluate(()=>{const c=__quest.session();try{if(c&&!c.over)(c.scene.listening?.()&&c.scene.resume(),c.scene.solve?.())}catch{}});await p.waitForTimeout(170)}
 const n=`${S}/lv/${id}_${o}_${l}.png`;f[L.indexOf(String(l))]=n;await p.screenshot({path:n});const cut=await p.evaluate(()=>{const r=[...window.__cut].filter(([k,o])=>o.b>25&&o.b>o.n*.4).map(([k,o])=>`${k} ${o.w} ${o.b}/${o.n} h${o.h}`);window.__cut.clear();return r});if(cut.length)console.log(`CUT ${id} ${o} ${l}: `+cut.join(' | '))}await c.close()};
 const n=3;await Promise.all([...Array(n).keys()].map(i=>part(L.map(Number).filter((_,j)=>j%n===i))));await b.close();
 execSync(`python3 ${S}/sheet.py ${S}/lv_${id}_${o}.png ${o==='l'?2:Math.min(5,L.length)} ${o==='l'?900:400} ${f.join(' ')}`)})()
