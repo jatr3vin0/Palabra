@@ -1,5 +1,5 @@
 import { stage } from "../stage";
-import { art, fill, floor, post, scene, who } from "./paint";
+import { art, chasm, fill, floor, post, scene, who } from "./paint";
 import { actor } from "./field";
 import { flying } from "../hero";
 import { navigate, chosen } from "./listening";
@@ -1114,6 +1114,12 @@ export const aventura: GameDef = mission({
           g.fill();
           txt(g, ["◆", "●", "▲"][i], x, y, { size: 22, color: "#152048" });
         };
+        // holes: before the ground, from the grass down to the end of the glass
+        {
+          const gap = (c: number) => c >= 0 && c < lev.W && T(c, GR) === AIR && T(c, GR + 1) === AIR, soil = theme === "castle" || theme === "cave" ? "dungeon" : "earth";
+          let c = Math.max(0, c0); while (c > 0 && gap(c) && gap(c - 1)) c--;
+          for (; c <= c1; c++) if (gap(c)) { const from = c; while (gap(c + 1)) c++; chasm(g, soil, from * TS - cam, (c + 1) * TS - cam, GROUND_Y, { ox: -cam, seed: from, glow: theme === "castle" || theme === "cave" }); }
+        }
         // tiles
         for (let c = c0; c <= c1; c++)
           for (let r = 0; r < ROWS; r++) {
@@ -1122,7 +1128,7 @@ export const aventura: GameDef = mission({
             const x = c * TS - cam,
               y = OY + r * TS - (bump[c * 100 + r] ? Math.sin(Math.min(1, bump[c * 100 + r]) * Math.PI) * 14 : 0);
             if (tt === GROUND) {
-              const topExposed = T(edge, r - 1) === AIR;
+              const topExposed = T(edge, r - 1) !== GROUND;
               if (floor(g, theme === "castle" || theme === "cave" ? "dungeon" : "earth", x, y, TS + 1, TS + 1, { ox: -cam, size: 330 })) {
                 if (topExposed) {
                   floor(g, SOIL, x, y, TS + 1, 22, { ox: -cam, size: 330 });
@@ -1522,7 +1528,8 @@ export const aventura: GameDef = mission({
         // player
         if (theme === "water") {
           g.fillStyle = "#21baff66";
-          g.fillRect(0, GROUND_Y - 100, 720, 400);
+          g.fillRect(stage.l - 10, GROUND_Y - 100, stage.r - stage.l + 20, 100);
+          g.fillStyle = "#21baff3d"; g.fillRect(stage.l - 10, GROUND_Y, stage.r - stage.l + 20, 300);
           const bx = 400 + Math.ceil((cam - 440) / 900) * 900 - cam;
           g.strokeStyle = "#fff";
           g.lineWidth = 4;

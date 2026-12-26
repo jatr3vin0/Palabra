@@ -752,3 +752,4 @@ objroad10|r-bouncepad|a round trampoline cushion on the ground with a thick red 
 objroad10|r-longlog|a very long straight tree trunk with rough brown bark, a few short branch stubs and green leaves, lying exactly level from left to right, front view, five times wider than high
 strip-water|wave-front|a gigantic flood wave that rolls straight towards the viewer, seen exactly from the front like a wall of water: on top a curling crest of thick white foam with splashes, under it a steep blue-green wall of water with foam streaks, getting darker towards the bottom
 strip-water|edge-lava|the broken edge of dark volcanic rock: on top jagged black-brown rock slabs, under them a steep cracked rock wall, at the very bottom glowing orange lava light in the cracks
+ter-lava|ter-lava|glowing molten lava flowing slowly: bright orange and yellow liquid with thin dark-red cooled crust plates drifting on it, even all over

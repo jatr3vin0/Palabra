@@ -5,7 +5,7 @@ import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
-import { line, oval, ring, runner, slab, retain, type G } from "./field";
+import { line, oval, ring, runner, slab, retain, walker, type G } from "./field";
 import { T } from "../spoken";
 
 export const excava: GameDef = {
@@ -682,11 +682,7 @@ export function mine(c: GameCtx, radio = false) {
       if (pumping) {
         line(g, x, y, X(hook?.pos ?? j), Y(hook?.pos ?? j), "#80fff5", 10);
       }
-      g.save();
-      g.translate(x, y + 27);
-      g.scale(0.64, 0.64);
-      runner(g, 0, 0, walking ? time : 0, "#20d3c7");
-      g.restore();
+      walker(g, x, y + 27, "burrow", { size: 0.66 });
       if (blink > 0 || helmet) ring(g, x, y, 32, blink > 0 ? "#c5fff2" : "#71c0c688");
       caption(g, arrows[face], x + [-30, 0, 0, 30][face], y + [0, -30, 30, 0][face], 24, "#fffa85");
     }

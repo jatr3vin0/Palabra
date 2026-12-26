@@ -3,7 +3,9 @@ import type { Dir, GameCtx, Scene, Session } from "../engine";
 import { screen } from "./screen";
 import { stage } from "../stage";
 import { mountPower, recharge } from "./surge";
-import { ring, slab, type G } from "./field";
+import { ring, runner, slab, type G } from "./field";
+import { art, fill } from "./paint";
+import { flying, POSES, running } from "../hero";
 
 type Pilot = "carriles" | "invasores" | "simon" | "zona";
 /** A thick arrow that never depends on the phone's font (the same one the paths use). */
@@ -134,7 +136,7 @@ function demo(g: G, id: Pilot, elapsed: number, preview?: Preview) {
   g.font = "bold 52px system-ui";
   g.fillStyle = "#f9dd83";
   g.fillText(
-    id === "simon" ? "🔊   ①  ②" : id === "zona" ? "🔊   ↔   ◎" : id === "invasores" ? "🔊   ↓   ⚡" : "↑     ↓     ↔",
+    id === "simon" ? "🔊   ①  ②" : id === "zona" ? "🔊   ↔   ◎" : id === "invasores" ? "🔊   ↔   ◎" : "",
     360,
     363,
   );
@@ -150,19 +152,20 @@ function demo(g: G, id: Pilot, elapsed: number, preview?: Preview) {
   } else {
     const ship = id === "invasores" || id === "zona";
     const x = 180 + Math.min(1, t * 1.8) * 350;
+    // The same painted things as in the game itself.
     if (ship) {
-      for (const u of [180, 355, 530]) slab(g, u - 62, 432, 124, 34, "#50e8cb");
-      ring(g, 530, 539, 65, "#ffe081", Math.max(0, t - 0.5) * 2);
-      g.fillText("↓", 530, 407);
+      const hit = t > 0.82;
+      [180, 355, 530].forEach((u, i) => { if (!art(g, id === "zona" ? "hoverer" : `alien${i + 1}`, u, 450, i === 2 && hit ? 104 : 84, { alpha: i === 2 && hit ? 0.35 : 1 })) slab(g, u - 62, 432, 124, 34, "#50e8cb"); });
+      ring(g, 530, 450, 56, "#ffe081", Math.max(0, t - 0.4) * 2.4);
+      if (t > 0.62 && !hit) slab(g, 526, 556 - ((t - 0.62) / 0.2) * 100, 8, 26, "#fff6a8", 4);
+      if (!art(g, id === "zona" ? "jetblue" : "shiphero", x, 580, 92)) g.fillText("🚀", x, 580);
     } else {
-      slab(g, 191, 548, 78, 36, "#e67a53");
-      slab(g, 357, 437, 101, 78, "#38bc95");
+      const X = 130 + t * 460, jump = Math.sin(Math.PI * Math.min(1, Math.max(0, (X - 175) / 150))), low = X > 375 && X < 520;
+      if (!fill(g, "log", 205, 570, 92, 32)) slab(g, 205, 570, 92, 32, "#e67a53");
+      if (!fill(g, "platwood", 392, 442, 116, 56)) slab(g, 392, 442, 116, 56, "#38bc95");
+      runner(g, X, 604 - 84 * jump, 0, "demo", { size: 1.05, face: 1, pose: jump > 0.02 ? flying(X < 235 ? -300 : X < 265 ? 0 : 300) : low ? POSES.crouch : running(elapsed) });
+      g.fillStyle = "#f9dd83"; g.fillText("↑", 251, 508); g.fillText("↓", 450, 415);
     }
-    g.fillText(
-      ship ? "🚀" : "🏃",
-      x,
-      ship ? 539 : 535 - 85 * Math.max(0, Math.sin(t * 11)) + (x > 350 && x < 465 ? 30 : 0),
-    );
   }
   g.fillStyle = "#72eed7";
   g.fillText("▶", 360, 650);

@@ -578,6 +578,7 @@ export function depot(c: GameCtx, radio = false) {
       stood = s.m;
       moved = c.t;
     }
+    if (c.held("left")) face = -1; else if (c.held("right")) face = 1; // (also in front of a wall)
     const go = c.t - moved < 0.26;
     // He looks where he goes: his back when he goes up, his face when he comes down, and he leans into a crate.
     const up = step < -1,

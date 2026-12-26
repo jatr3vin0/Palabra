@@ -106,7 +106,7 @@ const STAND: [HeroView, number][] = [["side", 8], ["act", 10], ["rear", 8], ["fr
  * WHERE HE LOOKS (owner, 26 Dec: "just flip it so the player looks like he's run the opposite way with the armor and with everything"). One rule for all games: the same drawings, mirrored, when the thumb sends him to the
  * left or when he moves to the left on the glass. A game that turns him itself (`face`, or a mirrored canvas) keeps its own rule. `key` tells one figure from another.
  */
-export const steer: { x: () => number } = { x: () => 0 }; // set by the engine: -1 left, 1 right, 0 nothing held
+export const steer: { x: () => number; /** the game waits for the first touch: he stands, he is not frozen in the middle of a step */ rest: boolean } = { x: () => 0, rest: false }; // set by the engine: -1 left, 1 right, 0 nothing held
 type Way = { x: number; y: number; at: number; dx: number; dy: number; face: number };
 const ways = new Map<string, Way>();
 export function heading(g: CanvasRenderingContext2D, x: number, y: number, key: string): Way {
@@ -116,22 +116,23 @@ export function heading(g: CanvasRenderingContext2D, x: number, y: number, key: 
 }
 /** For scripts/inspect/avatars.cjs: he runs one way and looks the other ("back"), measured on the glass whenever he is drawn from the side. */
 const seen = { x: 0, y: 0, face: 1, sum: 0, n: 0 };
-function watch(g: CanvasRenderingContext2D, p: HeroPose): void {
-  const n = (globalThis as unknown as { __people?: Record<string, number> }).__people; if (!n) return;
+function watch(g: CanvasRenderingContext2D, p: HeroPose, girl: boolean): void {
+  const n = (globalThis as unknown as { __people?: Record<string, number> }).__people; if (!n || (n.girl !== undefined && !!n.girl !== girl)) return; // (not his companion)
   const m = g.getTransform(), k = 720 / Math.max(1, g.canvas.width), x = m.e * k, dx = x - seen.x, face = m.a < 0 ? -1 : 1; seen.x = x; n.face = face; n.pose = p.view === "side" ? p.f : p.view === "act" ? 100 + p.f : p.view === "rear" ? 200 + p.f : 300 + p.f;
   if (Math.abs(dx) > 90 || p.view === "rear" || p.view === "front" || Math.abs(m.b) > Math.abs(m.a) * 0.3) { seen.sum = 0; return; }
-  seen.sum = Math.sign(dx) === Math.sign(seen.sum) || !dx ? seen.sum + dx : dx; if (Math.abs(seen.sum) < 14) return;
+  seen.sum = Math.sign(dx) === Math.sign(seen.sum) || !dx ? seen.sum + dx : dx; if (Math.abs(seen.sum) < 14 || Math.abs(dx) < 0.4) return; // (standing still is no way of running)
   n.moved = (n.moved ?? 0) + 1; if (Math.sign(seen.sum) !== face) n.back = (n.back ?? 0) + 1;
 }
 /** Draws the hero, feet at (0,0), facing right. False while the first picture is still loading (the caller then draws its fallback). */
 export function paintHero(g: CanvasRenderingContext2D, p: HeroPose, L: HeroLook, t: number): boolean {
   ahead(L);
+  if (steer.rest && p.f < 8 && p.view !== "act") p = { ...p, f: p.view === "front" ? 1 : 8 };
   if (!ANCHORS[p.view][p.f]) { count("nopose"); p = { ...p, f: STAND.find(([v]) => v === p.view)![1] }; }
   let cv = sheet(L, p.view);
   if (!cv) for (const [view, f] of STAND) { const o = shown.get(`${L.who}|${view}`); if (o) { cv = o; p = { view, f }; break; } }
   if (!cv) { count("waiting"); return false; }
   const A = ANCHORS[p.view][p.f];
-  count("hero"); watch(g, p);
+  count("hero"); watch(g, p, L.who === "girl");
   const cols = cv.width / C, X = (x: number) => (x - MID) * K, Y = (y: number) => (y - FOOT) * K, sword = L.gear.sword ?? 0, shield = L.gear.shield ?? 0;
   const thing = (name: string, x: number, y: number, size: number, rot: number, py = 0.5) => { const im = item(name); if (!im) return; g.save(); g.translate(x, y); g.rotate(rot); g.drawImage(im, -size / 2, -size * py, size, size); g.restore(); };
   const back = p.view === "rear" || p.wave !== undefined || (p.view === "act" && BUSY.has(p.f)) || A.H.length < 2;

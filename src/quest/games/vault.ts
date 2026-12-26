@@ -6,7 +6,7 @@ import { onSurge } from "./surge";
 import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { T } from "../spoken";
-import { line, oval, slab, runner, ring, retain, type G } from "./field";
+import { line, oval, slab, walker, ring, retain, type G } from "./field";
 export const bombas: GameDef = {
   id: "bombas",
   mechanic: "crate-maze",
@@ -680,11 +680,7 @@ export function vault(c: GameCtx, radio = false) {
     if (!retry) {
       const x = X(pos) + ((X(prev) - X(pos)) * walk) / 0.168,
         y = Y(pos) + ((Y(prev) - Y(pos)) * walk) / 0.168;
-      g.save();
-      g.translate(x, y + 28);
-      g.scale(0.68, 0.68);
-      runner(g, 0, 0, walk ? time : 0, "#20c6bd");
-      g.restore();
+      walker(g, x, y + 28, "vault", { size: 0.7 });
       if (blink > 0 || protect) ring(g, x, y, 33, protect ? "#fff17e" : "#acfaff");
     }
     if (charge && !retry) {

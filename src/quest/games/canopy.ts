@@ -752,7 +752,7 @@ export function canopy(c: GameCtx, radio = false) {
         if (!art(g, "capsule", a.x, a.y, 92, { wide: true, alpha: a.open ? 0.6 : 1 })) oval(g, a.x, a.y, 41, 22, a.open ? "#317663" : "#473987");
         label(g, symbols[a.k], a.x, a.y, 31);
       }
-    for (const p of pits) if (soil(g, biome === 3 ? "cave" : "river", p.x, floor + 34, p.end - p.x, 160, { size: 280, ox: -clock * 20 })) { g.fillStyle = biome === 3 ? "#ff7a2c" : "#d9fbffaa"; g.fillRect(p.x, floor + 32, p.end - p.x, 5); }
+    for (const p of pits) if (soil(g, biome === 3 ? "lava" : "river", p.x, floor + 12, p.end - p.x, 182, { size: 280, ox: -clock * 20 })) { g.fillStyle = biome === 3 ? "#ff7a2c" : "#d9fbffaa"; g.fillRect(p.x, floor + 10, p.end - p.x, 5); for (const [u, d] of [[p.x, 1], [p.end, -1]]) { const s = g.createLinearGradient(u, 0, u + d * 30, 0); s.addColorStop(0, "rgba(20,10,16,.6)"); s.addColorStop(1, "rgba(20,10,16,0)"); g.fillStyle = s; g.fillRect(Math.min(u, u + d * 30), floor, 30, 116); } } // (the cut earth throws its shadow on it)
     for (const p of pits)
       if (hero.x > p.x - 235 && hero.x < p.end + 180) {
         label(g, "!", p.x + 48, floor - 42, 40, "#ffcd44");
@@ -804,7 +804,7 @@ export function canopy(c: GameCtx, radio = false) {
         c.item(g, w, signal.mode, x, v, 75, { box: 90, hl: +(c.hintOn && signal.target === w) });
       }
     g.restore();
-    if (soil(g, "river", glass.l - 20, 868, glass.r - glass.l + 40, glass.b - 848, { size: 280, ox: -camera - clock * 20 })) { g.fillStyle = "#d9fbff88"; g.fillRect(glass.l - 20, 866, glass.r - glass.l + 40, 4); }
+    if (soil(g, biome === 3 ? "lava" : "river", glass.l - 20, 868, glass.r - glass.l + 40, glass.b - 848, { size: 280, ox: -camera - clock * 20 })) { g.fillStyle = biome === 3 ? "#ffd06a" : "#d9fbff88"; g.fillRect(glass.l - 20, 866, glass.r - glass.l + 40, 4); }
     else for (let x = first(40), j = 0; x < glass.r + 40; x += 40, j++) oval(g, x, 874 + Math.sin(clock * 5 + j) * 6, 38, 21, "#25b5c5");
     slab(g, 0, 160, 720, 59, "#123448", 0);
     label(g, "⚑ " + check + " / 3", 90, 190);

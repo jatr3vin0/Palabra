@@ -314,7 +314,7 @@ export function crossings(c: GameCtx) {
     // wheel
     slab(g, -20, 598, 760, 430, "#1a1020", 0);
     line(g, -20, 600, 740, 600, look.top, 5);
-    floor(g, ["cave", "river", "sunset", "meadow", "dungeon"][zone], glass.l - 40, 602, glass.r - glass.l + 80, glass.b - 560, { size: 300, dim: 0.5 });
+    floor(g, ["lava", "river", "sunset", "meadow", "dungeon"][zone], glass.l - 40, 602, glass.r - glass.l + 80, glass.b - 560, { size: 300, dim: zone ? 0.5 : 0.15 });
     oval(g, wheel.x, wheel.y + 6, 268, 190, "#00000066");
     oval(g, wheel.x, wheel.y, 262, 186, look.rock);
     g.save(); g.beginPath(); g.ellipse(wheel.x, wheel.y, 252, 178, 0, 0, 6.29); g.clip();

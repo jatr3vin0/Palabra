@@ -3,6 +3,7 @@
 import type { GameCtx, GameDef, Round, Dir } from "../engine";
 import { onStage, stageX, stageY } from "../stage";
 import { ringBoard } from "../draw";
+import { steer } from "../hero";
 type Token = Round["target"];
 type Badge = { word: Token; x: number; y: number; radius: number };
 type Intent = {
@@ -174,7 +175,9 @@ export function withListening(game: GameDef): GameDef {
       };
       scene.draw = (g) => {
         count = 0;
+        steer.rest = s.waiting && !c.over;
         draw.call(scene, g);
+        steer.rest = false;
         if (s.waiting && !board.has(game.id) && count > 1 && !c.over) {
           // Pulse all choices equally. Never disclose the answer.
           g.save();

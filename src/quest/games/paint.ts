@@ -119,6 +119,30 @@ export function floor(g: G, name: string, x: number, y: number, w: number, h: nu
   if (ok && o.dim) { g.fillStyle = `rgba(8,14,34,${o.dim})`; g.fillRect(x, y, w, h); }
   return ok;
 }
+/**
+ * A hole in the ground seen from the side (owner, 26 Dec: "this hole does not look like a hole. It just looks like a blank piece is missing a drawing"): the cut earth goes down on both sides with a crumbling edge,
+ * and between them it gets darker and darker. Never the scenery behind. `glow` = something burns at the bottom; `ox` = how far the ground has scrolled.
+ */
+export function chasm(g: G, name: string, x0: number, x1: number, top: number, o: { bottom?: number; ox?: number; size?: number; glow?: boolean; seed?: number } = {}): void {
+  const bottom = o.bottom ?? stage.b + 12, w = x1 - x0, q = squeeze(g), n = Math.max(4, Math.round((bottom - top) / 26)), seed = o.seed ?? 0;
+  const rock = (k: number) => Math.abs(Math.sin(seed * 12.9 + k * 78.2) * 43758.5) % 1, deep = (bottom - top) / n;
+  const shape = () => {
+    g.beginPath(); g.moveTo(x0 + 3 / q, top - 2);
+    for (let i = 1; i <= n; i++) g.lineTo(x0 + (3 + rock(i) * 13) / q, top + deep * i);
+    for (let i = n; i >= 1; i--) g.lineTo(x1 - (3 + rock(i + 50) * 13) / q, top + deep * i);
+    g.lineTo(x1 - 3 / q, top - 2); g.closePath();
+  };
+  g.save(); g.beginPath(); g.rect(x0 - 1, top, w + 2, bottom - top); g.clip();
+  if (!floor(g, name, x0 - 1, top, w + 2, bottom - top, { ox: o.ox, size: o.size ?? 330 })) { g.fillStyle = "#6b4524"; g.fillRect(x0 - 1, top, w + 2, bottom - top); }
+  shape(); g.clip();
+  floor(g, name, x0, top, w, bottom - top, { ox: (o.ox ?? 0) * 0.82, size: (o.size ?? 330) * 0.72 }); // the back wall, further away
+  const d = g.createLinearGradient(0, top, 0, bottom); d.addColorStop(0, "rgba(12,7,16,.52)"); d.addColorStop(0.3, "rgba(9,5,13,.82)"); d.addColorStop(0.62, "rgba(6,3,10,.97)"); d.addColorStop(1, "#050308"); g.fillStyle = d; g.fillRect(x0, top - 2, w, bottom - top + 4);
+  if (o.glow) { const f = g.createLinearGradient(0, bottom - (bottom - top) * 0.62, 0, bottom); f.addColorStop(0, "rgba(255,90,20,0)"); f.addColorStop(1, "rgba(255,110,24,.62)"); g.fillStyle = f; g.fillRect(x0, top, w, bottom - top); }
+  const side = Math.min(46 / q, w * 0.3);
+  for (const [a, b] of [[x0, x0 + side], [x1, x1 - side]]) { const s = g.createLinearGradient(a, 0, b, 0); s.addColorStop(0, "rgba(4,2,8,.75)"); s.addColorStop(1, "rgba(4,2,8,0)"); g.fillStyle = s; g.fillRect(Math.min(a, b), top - 2, side, bottom - top + 4); }
+  shape(); g.strokeStyle = "rgba(20,10,14,.85)"; g.lineWidth = 6; g.stroke(); // the broken edge
+  g.restore();
+}
 /** Painted ground that runs to the horizon (a runner's road): `at(y)` tells for a line of the glass how big things are there (k), where the middle is (x) and how far away it is (z). */
 export function plain(g: G, name: string, top: number, bottom: number, at: (y: number) => { k: number; x: number; z: number }, o: { size?: number; mood?: number } = {}): boolean {
   let ok = true;

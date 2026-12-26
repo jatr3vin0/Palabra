@@ -7,6 +7,7 @@ import { drawArt, drawGround } from "./art";
 import { drawCast } from "./cast";
 import { clamp, lerp, lin, PAL, person, pilgrimLook, rng, rr, txt } from "./draw";
 import { DW, type Pt, type Scene } from "./engine";
+import { heading } from "./hero";
 import { STATIONS, STATION_COUNT } from "./stations";
 import { stage } from "./stage";
 import { S, canTravelOn, stationProgress } from "./store";
@@ -173,7 +174,7 @@ export class MapScene implements Scene {
     }
     // the pilgrim
     const p = this.pilgrimPos();
-    person(g, p.x, p.y, 1.0, this.look(), this.t, { walk: p.walk, face: 1, glow: !this.travel });
+    person(g, p.x, p.y, 1.0, this.look(), this.t, { walk: p.walk, face: heading(g, p.x, p.y, "map").face, glow: !this.travel });
     // fog over the stations not reached yet
     const fogY = Math.min(nodeY(this.route + 1) - this.cam + 150, V);
     if (fogY > 0) {
