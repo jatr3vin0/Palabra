@@ -10,18 +10,18 @@ I checked **3,941 pictured cards**, **1,059 text-only cards** and **2,869 exampl
 |---|---:|---:|---:|---:|
 | Word or meaning | 21 | 54 | 0 | 75 |
 | Sentence | 30 | 115 | 0 | 145 |
-| Picture | 20 | 67 | 0 | 87 |
+| Picture | 20 | 70 | 0 | 90 |
 | Look-alike | 0 | 72 | 0 | 72 |
 | Artwork | 0 | 0 | 4 | 4 |
-| **Total** | **71** | **308** | **4** | **383** |
+| **Total** | **71** | **311** | **4** | **386** |
 
-The CSV lists 370 primary cards. Each look-alike row names the other word and counts the pair once. A card may have separate findings for different problems.
+The CSV lists 373 primary cards. Each look-alike row names the other word and counts the pair once. A card may have separate findings for different problems.
 
 ## Final picture-only review
 
-I compared **916 pictured cards** in positions 1–1,000, including inherited art. The other **84 cards** in that range are text only. I used two fresh mixed orders, positions 1–1,000 first and then 1,001–5,000. I viewed 12 large numbered pictures per sheet and recorded a first guess for each before opening that group’s key. I compared the art with the first English meaning in the vocabulary source and reopened suspected faults at full size. The guesses are my estimates of what an eight-year-old might say.
+I compared **1,102 pictured cards** in positions 1–1,250, including inherited art. The other **148 cards** in that range are text only. I used two fresh mixed orders, positions 1–1,000 first and then 1,001–5,000. I viewed 12 large numbered pictures per sheet and recorded a first guess for each before opening that group’s key. I compared the art with the first English meaning in the vocabulary source and reopened suspected faults at full size. The guesses are my estimates of what an eight-year-old might say.
 
-I added **17 picture findings** in those positions, 17 in the first 1,000 and 0 in the rest. Of the new findings, 4 teach something false and 13 are confusing.
+I added **20 picture findings** in those positions, 17 in the first 1,000 and 3 in the rest. Of the new findings, 4 teach something false and 16 are confusing.
 
 The old blind guess for *carro* was “cart,” which matches the game’s short English label. The source entry begins “car; cart.” The earlier report passed the image against the displayed meaning and failed to flag that it taught the secondary meaning. In the new pass the guess was “hay cart.” The existing *coche* image shows a passenger car.
 
@@ -5685,4 +5685,197 @@ Picture number · first guess · teaching position · answer · first English me
 914 · same · 859 · igual · equal<br>
 915 · want a cookie · 550 · querer · to want<br>
 916 · drink · 585 · bebo · I drink<br>
+</details>
+
+<details>
+<summary>1,001–5,000 · 186 guesses saved</summary>
+
+Picture number · first guess · teaching position · answer · first English meaning
+
+5 · low · 1040 · mínimo · minimum<br>
+13 · hurt foot · 1065 · le duele · it hurts him / her<br>
+35 · artist · 1008 · artista · artist<br>
+55 · listen · 1180 · escuchó · listened<br>
+133 · credit card · 1086 · crédito · credit<br>
+157 · fish with legs · 1166 · raro · strange<br>
+187 · plug in · 1124 · conectar · to connect<br>
+211 · merchant · 1155 · venta · sale<br>
+267 · bow · 1120 · respetar · to respect<br>
+271 · educated · 1160 · inteligente · intelligent<br>
+295 · sports · 1181 · deporte · sport<br>
+305 · sick · 1234 · enfermedad · illness<br>
+309 · favorite toy · 1125 · favorito · favorite<br>
+317 · blame · 1167 · culpa · guilt<br>
+320 · canal · 1139 · canal · canal<br>
+327 · folk dance · 1117 · tradicional · traditional<br>
+328 · enemies · 1249 · enemigo · enemy<br>
+341 · faces · 1087 · expresión · expression<br>
+346 · TV remote · 1044 · controlar · to control<br>
+348 · little girl · 1066 · prima · cousin<br>
+355 · temperature · 1088 · extremo · extreme<br>
+359 · play · 1046 · escena · scene<br>
+369 · neighbor · 1100 · habitante · inhabitant<br>
+378 · Japanese · 1142 · japonés · Japanese<br>
+383 · go out · 1178 · salió · went out<br>
+391 · body · 1058 · cuerpo · body<br>
+395 · knight · 1217 · atacar · to attack<br>
+417 · inside house · 1034 · interior · inside<br>
+445 · pull apart · 1053 · separar · to separate<br>
+469 · judge · 1176 · juez · judge<br>
+488 · celebrity · 1025 · famoso · famous<br>
+494 · steal · 1150 · robar · to steal<br>
+504 · price · 1022 · costar · to cost<br>
+508 · angel · 1082 · ángel · angel<br>
+509 · discount shoes · 1116 · oferta · offer<br>
+527 · throw away · 1220 · tirar · to throw<br>
+556 · high level · 1113 · máximo · maximum<br>
+569 · tourist · 1202 · extranjero · foreign<br>
+581 · lost · 1188 · perderse · to get lost<br>
+586 · car crash · 1165 · daño · damage<br>
+599 · growth · 1023 · aumentar · to increase<br>
+612 · pack lunch · 1015 · preparar · to prepare<br>
+621 · gas stove · 1101 · gas · gas<br>
+648 · treasure map · 1045 · destino · destiny<br>
+670 · choose · 1138 · comparar · to compare<br>
+672 · captain · 1140 · capitán · captain<br>
+679 · repeat · 1029 · repetir · to repeat<br>
+699 · family tree · 1059 · tío · uncle<br>
+709 · multicolored · 1061 · color · colour<br>
+734 · merchant · 1056 · vende · he / she sells<br>
+751 · backyard · 1226 · exterior · outside<br>
+763 · excellent · 1079 · excelente · excellent<br>
+765 · width · 1239 · amplio · wide<br>
+770 · train station · 1050 · estación · station<br>
+776 · finish puzzle · 1041 · completar · to complete<br>
+786 · unlock · 1002 · solución · solution<br>
+791 · blueprint · 1111 · plano · plan<br>
+830 · cool guy · 1017 · estilo · style<br>
+851 · cashier · 1241 · empleado · employee<br>
+865 · fingerprint · 1114 · identificar · to identify<br>
+874 · lawyer · 1244 · abogado · lawyer<br>
+879 · go downstairs · 1179 · bajó · went down<br>
+887 · neighbor brings cake · 1067 · vecina · neighbour<br>
+903 · teamwork · 1007 · unidad · unit<br>
+920 · doctor · 1052 · doctor · doctor<br>
+922 · actor · 1146 · actuar · to act<br>
+935 · kingdom · 1231 · reino · kingdom<br>
+944 · take off hat · 1172 · quitar · to remove<br>
+954 · car price · 1055 · costo · cost<br>
+961 · interview · 1039 · prensa · press<br>
+969 · storybook · 1200 · personaje · character (in a story)<br>
+982 · on top · 1144 · encima · on top<br>
+1040 · nature · 1093 · naturaleza · nature<br>
+1068 · walk with grandma · 1012 · acompañar · to accompany<br>
+1083 · stray dog · 1036 · abandonar · to abandon<br>
+1095 · fish · 1177 · paciente · patient<br>
+1098 · expensive · 1060 · caro · expensive<br>
+1120 · respect · 1024 · respeto · respect<br>
+1123 · heaven · 1073 · creación · creation<br>
+1139 · half · 1164 · mitad · half<br>
+1149 · phone rings · 1010 · llamada · call<br>
+1152 · cozy · 1224 · hogar · home<br>
+1159 · ice cream comparison · 1037 · doble · double<br>
+1160 · lemonade · 1115 · limonada · lemonade<br>
+1162 · refuse · 1211 · odio · hate<br>
+1195 · meet · 1212 · encuentro · meeting<br>
+1207 · flying elephant · 1102 · increíble · incredible<br>
+1259 · let go balloon · 1004 · alcanzar · to reach<br>
+1318 · taxes · 1243 · impuesto · tax<br>
+1322 · birthday card · 1089 · invitar · to invite<br>
+1374 · worried · 1197 · preocupar · to worry<br>
+1420 · like · 1026 · encantar · to delight<br>
+1470 · thinking gears · 1175 · mente · mind<br>
+1479 · push boulder · 1209 · esfuerzo · effort<br>
+1495 · read with surprise · 1033 · interesante · interesting<br>
+1535 · silence · 1084 · silencio · silence<br>
+1547 · bricklayer · 1021 · trabajador · worker<br>
+1551 · stop · 1227 · parar · to stop<br>
+1598 · organs · 1074 · interno · internal<br>
+1609 · school · 1163 · colegio · school<br>
+1629 · take a test · 1123 · examen · exam<br>
+1634 · vehicles · 1147 · vehículo · vehicle<br>
+1638 · point · 1151 · señalar · to point out<br>
+1640 · Saturn · 1122 · planeta · planet<br>
+1645 · thin ice · 1205 · riesgo · risk<br>
+1654 · speaker · 1130 · sonido · sound<br>
+1713 · injured · 1148 · sufrir · to suffer<br>
+1714 · entrance · 1030 · entrada · entrance<br>
+1750 · languages · 1143 · lenguaje · language<br>
+1776 · relax · 1221 · disfrutar · to enjoy<br>
+1777 · folk dance · 1145 · tradición · tradition<br>
+1805 · street festival · 1109 · festival · festival<br>
+1807 · river current · 1131 · corriente · current<br>
+1859 · meeting · 1207 · reunión · meeting<br>
+1877 · pay · 1174 · pago · payment<br>
+1895 · trophy · 1235 · copa · cup<br>
+1898 · proud · 1069 · orgulloso · proud<br>
+1916 · technology · 1020 · tecnología · technology<br>
+1940 · sign · 1237 · firmar · to sign<br>
+1942 · desk · 1001 · oficina · office<br>
+1963 · marching soldiers · 1009 · marcha · march<br>
+1977 · city · 1094 · urbano · urban<br>
+2002 · keepsakes · 1003 · recuerdo · memory<br>
+2004 · science · 1011 · ciencia · science<br>
+2013 · hurt knee · 1191 · doler · to hurt<br>
+2020 · house · 1199 · propiedad · property<br>
+2036 · champions · 1031 · victoria · victory<br>
+2042 · permission · 1141 · permiso · permission<br>
+2045 · presentation · 1194 · presentación · presentation<br>
+2051 · transportation · 1072 · transporte · transport<br>
+2062 · distance · 1076 · distancia · distance<br>
+2093 · road · 1189 · carretera · highway<br>
+2113 · house under construction · 1027 · construcción · construction<br>
+2150 · wake up · 1063 · nos levantamos · we get up<br>
+2168 · punch · 1225 · golpe · blow<br>
+2188 · unroll carpet · 1119 · extender · to extend<br>
+2202 · redheads · 1092 · generación · generation<br>
+2216 · soccer team · 1184 · equipo · team<br>
+2219 · study at night · 1232 · tarea · task<br>
+2258 · Christian · 1121 · cristiano · Christian<br>
+2273 · objects · 1016 · objeto · object<br>
+2289 · magnify · 1019 · detalle · detail<br>
+2302 · inn · 1190 · la posada · the inn<br>
+2315 · ten calendars · 1071 · década · decade<br>
+2337 · dig treasure · 1201 · descubrir · to discover<br>
+2359 · army · 1185 · ejército · army<br>
+2364 · railroad tracks · 1136 · vía · way<br>
+2413 · family tree · 1206 · familiar · family (adj.)<br>
+2432 · run around tree · 1032 · alrededor · around<br>
+2459 · visit grandma · 1038 · visitar · to visit<br>
+2467 · exit · 1238 · salida · exit<br>
+2489 · investigate · 1153 · investigar · to investigate<br>
+2499 · comb hair · 1064 · me peino · I comb my hair<br>
+2507 · dove · 1137 · espíritu · spirit<br>
+2531 · on phone · 1186 · llamó · called<br>
+2550 · one hundred · 1198 · ciento · hundred<br>
+2586 · cookie jar · 1247 · contener · to contain<br>
+2601 · gather · 1192 · reunir · to gather<br>
+2621 · fake smile · 1018 · falso · false<br>
+2639 · protect chick · 1091 · protección · protection<br>
+2676 · burglary · 1098 · crimen · crime<br>
+2677 · choose · 1204 · elegir · to choose<br>
+2683 · port · 1182 · puerto · port<br>
+2689 · groceries · 1214 · compra · purchase<br>
+2710 · chat · 1162 · conversación · conversation<br>
+2717 · throw · 1218 · lanzar · to throw<br>
+2751 · electricity · 1154 · eléctrico · electric<br>
+2757 · older lady · 1250 · señora · lady<br>
+2758 · win · 1183 · ganó · won<br>
+2768 · opposites · 1246 · contrario · opposite<br>
+2808 · stage king · 1090 · actor · actor<br>
+2821 · profile · 1107 · perfil · profile<br>
+2833 · lift elephant · 1035 · imposible · impossible<br>
+2836 · car crash · 1134 · accidente · accident<br>
+2860 · modern lamp · 1051 · moderno · modern<br>
+2874 · touch dog · 1006 · tocar · to touch<br>
+2927 · couple · 1195 · pareja · couple<br>
+2940 · put away toys · 1081 · ordenar · to tidy<br>
+2961 · correct · 1049 · correcto · correct<br>
+2970 · cut cake · 1135 · dividir · to divide<br>
+2976 · little boy · 1161 · perdido · lost<br>
+2989 · tip hats · 1242 · saludo · greeting<br>
+2990 · make a wish · 1170 · deseo · wish<br>
+2996 · fairy tale · 1096 · novela · novel<br>
+3001 · house frame · 1080 · estructura · structure<br>
+3004 · erase · 1075 · eliminar · to eliminate<br>
 </details>
