@@ -889,7 +889,10 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         }
       } else if (id === "escalada") {
         if (!state.death) {
-          const dest = state.landing(state.kit && !blind ? pick() : 1);
+          // Choose the painted lane and confirm the descent with the
+          // visible action button. Blind climbers camp each lane in turn.
+          const dest = state.landing(state.kit && !blind ? (pick() + state.offset) % choices : lane);
+          if (state.kit && !state.committed && state.age >= 4 && Math.abs(dest - state.aim) <= 22.5) input();
           if (state.ready || state.danger) controller ? button(0) : scene.act();
           if (Math.abs(dest - state.aim) > 22.5) {
             const d = dest > state.aim ? "right" : "left";
@@ -1146,7 +1149,7 @@ if (require.main === module)
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "conecta") cases.push({ id, level, test: "C", pack: "normal", lane: 2 });
-            if (id === "zona" || id === "carrera")
+            if (id === "zona" || id === "carrera" || id === "escalada")
               for (const lane of [0, 2]) cases.push({ id, level, test: "C", pack: "normal", lane });
             for (const test of ["C", "D", "E"]) cases.push({ id, level, test, pack: "normal" });
           }
