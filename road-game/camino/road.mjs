@@ -3277,7 +3277,7 @@ espera|Espera en silencio ante la Cruz. Deja caer la carga y camina hasta la luz
 
 const sleepers=scenePath(13,'La Hondonada de los Tres Durmientes','La Cruz','La Cruz y la Colina',`
 La raíz hueca|144
-3:23:2 25:44:3.8 48:69:2.3 73:88:4 93:112:2 118:140:3.5
+3:23:2 22:44:3.8 48:69:2.3 73:88:4 93:112:2 118:140:3.5
 17:0:pendulum 38:3.8:pendulum 69:0:pendulum 99:2:pendulum 121:0:pendulum
 vamos|Di «vamos» y guía al niño hasta la cuerda de salida.|Busca al niño de la izquierda.|8:0:child:take 13:0:guard:wrong 23:0:chain:climb:3.8 32:3.8:flag:serve
 calle|Entra en la calle de las casas y toca la puerta del fondo.|El sendero de pinos sale de la calle.|42:0:house:walk 48:0:pine:wrong 59:0:door:open
@@ -4390,7 +4390,7 @@ function platform(course         ,seed       ,send                              
  const tide=()=>Math.cos(s.clock*1.64+seed*.3);
  const cage=(x       )=>s.inn&&s.steady?1:s.stopper?0:(1+Math.sin(s.clock*1.8+(x===64?Math.PI:0)))*.5;
  const rakeX=(x       )=>x+(s.halt?0:6*Math.sin((s.paired?s.enemyTime:s.clock)*1.65+x+seed*.12));
- const swingX=(x       )=>x+(s.steady&&x===49?5:0)+Math.sin(s.clock*1.85+seed*.09+x)*((s.clean||s.steady)?2.1:5.3);
+ const swingX=(x       )=>x+(s.steady&&x===49?5:0)+Math.sin((s.paired?s.enemyTime:s.clock)*1.85+seed*.09+x)*((s.clean||s.steady)?2.1:5.3);
  const wrongButtons                      ={
   land:'Aterriza sobre la plataforma',jump:'Salta',bounce:'Salta y cae encima',
   bump:'Golpea desde abajo',paint:'Salta para marcar la luz',catch:'Salta encima',
@@ -4725,7 +4725,11 @@ function platform(course         ,seed       ,send                              
   if(axis)s.dir=Math.sign(axis);
   if(s.roofs&&!s.helmet)for(const p of items[s.room])if(p.art==='jet'&&tray(p.x)>.2&&near(p.x,0)&&s.ground){s.v=15;s.jumps=1;s.ground=false;send('water')}
   if(s.inn&&!s.halt)for(const p of items[s.room])if(p.art==="platter"&&near(p.x+6*tray(p.x),p.y,.68)&&s.ground){s.halt=2;if(contact('Charola caliente · Salta','Charola caliente/'+p.x)){s.v=6;s.vx=-5;s.ground=false;flash('¡Charola caliente!');send('buzz')}if(s.done)return}
-  if((s.roots||s.trial||s.tombs)&&!s.stun&&!s.ghost&&!hold)for(const p of items[s.room])if(p.art==='pendulum'&&near(swingX(p.x),p.y,.6)){
+  if((s.roots||s.trial||s.tombs)&&!s.stun&&!s.ghost&&(!hold||s.paired))for(const p of items[s.room])if(p.art==='pendulum'&&near(swingX(p.x),p.y,.6)){
+    if(s.paired){
+     if(!p.taken){p.taken=true;coin(1)}
+     continue
+    }
     s.stun=2.5;if(contact('Cadena · Mantén Acción','Cadena/'+p.x)){s.wind=.9;s.vx=-8;flash('Mantén Acción')}if(s.done)return
    }
    if(s.work&&!s.halt&&!s.stun)for(const p of items[s.room]){
@@ -4810,7 +4814,7 @@ function platform(course         ,seed       ,send                              
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -17893,9 +17897,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const guideChild=()=>light&&s.roots&&!s.n&&!extra
  const echoHill=()=>light&&s.hill&&!s.n&&!extra
  const cross=()=>light&&s.hill&&s.n===tasks.length-1&&!extra
  const zero=()=>light&&s.wall&&!s.n&&!extra
@@ -18308,6 +18313,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // (milk smashing the boxes, for instance) needs no second command.
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
+   if(guideChild()){
+    now.es=!s.phase?'':s.phase===1?'Sube por la cadena.':'Llévalo a la bandera.'
+    now.press=s.ladder?[]:s.phase===1&&Math.abs(s.x-23)<1.08?['down']:['right']
+   }
    if(echoHill()){
     now.es=s.phase?'Salta a la bandera.':'Salta dos veces con la niña.'
     const atJump=s.ground&&(s.phase?s.x>=13.3:s.y<1||Math.abs(s.x-8)<1)
@@ -18487,7 +18496,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -18501,6 +18510,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // who wants to go back can still steer with either thumb.
    // Glide to a safe takeoff point. A tap anywhere along the
    // approach can carry the pilgrim onto the waiting raft.
+   if(guideChild()&&!move)move=s.phase===1?clamp((23-s.x)*3-s.vx*.07,-1,1):1
    if(echoHill()&&!move){
     const landing=s.phase?19:8
     const waiting=s.ground&&!s.buffer&&(s.phase?s.y<3:s.y<1)
