@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- | --- |
 | conecta | ✓ | ✓ | | | conecta: ten different levels, power a city by rail |
 | parejas | ✓ | ✓ | | | parejas: ten different levels, dive for treasure with sonar |
-| bandejas | ✓ | | | | bandejas: own sounds, clean field |
+| bandejas | ✓ | ✓ | | | bandejas: ten different levels, run the market and ring the tip bell |
 | aviones | ✓ | | | | aviones: own sounds, clean field |
 | piedras | ✓ | | | | piedras: own sounds, clean field |
 | simon | ✓ | | | | simon: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- src/quest/engine.ts:162–166 and art.ts:16–23. On a loaded machine the Bandejas level 2 portrait ten sheet showed the words and trays but no speaker, boot, ice or meadow texture, plus two substitute people. All arrived in the second frame. Reproduce with a cold cache and concurrent browser checks. The cover has a timeout and quiet loads do not count. Log which visible assets are still pending when the cover opens and prioritize those requests. No shared changes here.
 
 - scripts/qa/phone-check.cjs:419 fetches pictos/s5.webp. Stock run aborts before opening a game because this retired picture returns 404 even with the manifest present. Select a published picture from the current index. For R2 phone results I ran a temporary copy outside the checkout pointing only this preflight at pictos/s1100.webp (HTTP 200 image/webp). All browser assertions unchanged.
 
@@ -189,3 +191,26 @@ I caught a negative sonar radius on the first build and made drawing and timing 
 Contract A times above. Both 70-case suites passed three times after the radius fix and on the final layout. No careless wins. Six field inspections, missing pictures and stretch clean. Viewed both ten sheets and checked their event logs for rapid repetition. The shell may still need a clearer introduction for first-time players who never touch it.
 
 Three ten-level WebKit phone passes with the noted preflight substitution. Reviewed all 40 final phone captures, normal-speed wins and losses both ways at 1, 5 and 10. Wins took 71, 88 and 118–120 seconds.
+
+### Bandejas
+
+I served viernes and pez upright and vamos sideways. Customers changed identity with each tip, equipment was hard to see, and every shift used the same counter. Holding the correct tray to 102% of its freshness duration and releasing left one of three hearts and zero credit across all ten levels in a WebKit simulation. Considered physically steering a trolley, throwing with momentum, or direct dispatch with a precision bonus. Chose direct dispatch because listeners can always tap a moving tray and experienced players can drag it to a tip bell.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Single orders at the street stall, three trays | Yes | 58 | 3 |
+| 2 | Field market, hay carts and multi-unit trolley orders | Yes | 67 | 3 |
+| 3 | Harbor, four trays bobbing against the tide and rush tips | Yes | 67 | 3 |
+| 4 | Brick market, moving tip bell | Yes | 69 | 3 |
+| 5 | Station, express plate runs and a departing train | Yes | 87 | 3 |
+| 6 | Frozen market, five trays sliding on two shelves | Yes | 86 | 3 |
+| 7 | Mine carts, double receipts after two in a row | Yes | 105 | 3 |
+| 8 | Night trucks, wider lower shelf and shorter rush cycles | Yes | 105 | 3 |
+| 9 | Lava counter, five trays on opposing compound paths | Yes | 102 | 3 |
+| 10 | Palace banquet, moving bell, marble service and a treasure procession | Yes | 106 | 3 |
+
+Stable guests now follow tickets. Tap for direct dispatch or drag onto the bell for extra coins. Late service breaks the streak and costs till money, with a clock warning. Waiting or lifting a correct order never costs a heart. Wrong orders go through the engine. Bigger equipment buttons, separate boot and ice effects, visible till balance and actual multiplier. Adjusted plates after seeing them float above the goods. Bell, plates, gears, till, sleigh, wave, fire, engine and procession cues. The accelerated WebKit sound sample found 471 non-silent buffer starts across the ten levels.
+
+Retested the old expiry boundary at all ten levels. Each correct tray now scores with three hearts. Dragged from the rendered tray center onto the counter at all ten levels, alternating orientations. All scored with a tip. Saw the wrong ice animation when buying boots during a streak freeze. Bound the burst to the purchase and verified three consecutive speed bursts on level 10, reaching 18/18 each time.
+
+Both 70-case contracts passed. WebKit taps and phone 10/10 each with the noted preflight substitution, all 40 phone frames reviewed. No reckless wins. Six field inspections, missing pictures and stretch clean. Both ten sheets reviewed, no FAST. The portrait cold-load issue above cleared on repeat. Reviewed wins and losses at normal speed upright and sideways on 1/5/10. Wins took 58, 87–89 and 107–108 seconds. First-timers may miss the precision bonus until their first drag.
