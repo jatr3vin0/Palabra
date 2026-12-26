@@ -16,9 +16,9 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  let gate=gates[0],turn=0,chain=0
  const two=()=>gate.options.length===2
  const laneOf=(index:number)=>two()?(index?1:-1):index-1
- const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5
+ const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6
  let sparks=0,heading=1
- const [glow,warm,deep]=gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -63,6 +63,10 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(shower){
+    if(setup.finale&&turn>=gates.length-5)sparks++
+    setup.lose('splash')
+   }
    if(gallery&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose(turn===gates.length-1?'bell':'grow')
@@ -130,7 +134,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -156,7 +160,39 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(gallery&&painter){
+  if(shower&&painter){
+   const clear=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.78):0
+   const rain=setup.finale?Math.max(0,sparks-(s.phase==='hit'&&s.right?1-portalEase(age/.38):0))/5:0
+   const haze=.69-rain*.45-clear*.2
+   c.save();c.translate(L,T)
+   painter.back(c,FW,FH,6,0,Math.sin(s.travel*.076)*65,.7)
+   c.fillStyle='rgba(37,31,49,'+haze+')';c.fillRect(0,0,FW,FH);c.restore()
+   if(rain>0){
+    const size=(400+clear*385)*Math.sqrt(rain)
+    c.save();c.translate(W/2,portalEye+size*.52)
+    c.globalAlpha=rain;painter.prop(c,'rainbow',size,size,s.t);c.restore()
+   }
+   // Swirls part down the middle. Keep the falling water behind
+   // the words and leave an open lane through the clouds.
+   for(let j=0;j<14;j++){
+    const f=(j*.357+s.travel*.041)%1,side=j%2?1:-1,r=80+f*f*285
+    const x=W/2+side*(128+f*f*FW*.58+rain*180)
+    if(x+r<L||x-r>L+FW)continue
+    c.save();c.translate(x,portalEye+130+f*240+75*Math.cos(s.t+j))
+    c.globalAlpha=Math.max(0,haze)*portalEase(f*4)
+    painter.prop(c,'dust',r,r,s.t);c.restore()
+   }
+   for(let j=0;j<9+rain*15;j++){
+    const x=L+FW*((j*.618+.08)%1),y=T+FH*((s.t*(.69+j%3*.1)+j*.414)%1)
+    c.save();c.translate(x,y);c.rotate(.11)
+    c.globalAlpha=(.56+.35*rain)*(1-clear)
+    painter.prop(c,'droplet',21+j%3*7,51,s.t);c.restore()
+   }
+   if(clear>0){
+    c.save();c.translate(W/2,portalEye+230)
+    painter.prop(c,'cast:servicial',clear*200,clear*258,s.t);c.restore()
+   }
+  }else if(gallery&&painter){
    const through=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.85):0
    const lit=setup.finale?Math.max(0,sparks-(s.phase==='hit'&&s.right?1-portalEase(age/.4):0)):0
    c.save();c.translate(L,T)
@@ -382,7 +418,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -456,6 +492,14 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  if(shower&&painter){
+   c.save();c.translate(hx,hy+70+bob)
+   for(let j=-2;j<=2;j++){
+    c.save();c.translate(26*j,12*Math.cos(8*s.t+j));c.rotate(j*.33)
+    painter.prop(c,'droplet',60,76,s.t);c.restore()
+   }
+   c.restore()
+  }
   if(gallery&&painter){
    c.save();c.translate(hx,hy+95+bob);c.rotate(s.lean*.32+.065*Math.sin(4*s.t))
    if(heading>0)c.scale(-1,1)

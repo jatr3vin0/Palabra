@@ -137,9 +137,9 @@ function portal(main    ,gates             ,setup            ,finish         ){
  let gate=gates[0],turn=0,chain=0
  const two=()=>gate.options.length===2
  const laneOf=(index       )=>two()?(index?1:-1):index-1
- const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5
+ const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6
  let sparks=0,heading=1
- const [glow,warm,deep]=gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -184,6 +184,10 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(shower){
+    if(setup.finale&&turn>=gates.length-5)sparks++
+    setup.lose('splash')
+   }
    if(gallery&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose(turn===gates.length-1?'bell':'grow')
@@ -251,7 +255,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -277,7 +281,39 @@ function portal(main    ,gates             ,setup            ,finish         ){
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(gallery&&painter){
+  if(shower&&painter){
+   const clear=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.78):0
+   const rain=setup.finale?Math.max(0,sparks-(s.phase==='hit'&&s.right?1-portalEase(age/.38):0))/5:0
+   const haze=.69-rain*.45-clear*.2
+   c.save();c.translate(L,T)
+   painter.back(c,FW,FH,6,0,Math.sin(s.travel*.076)*65,.7)
+   c.fillStyle='rgba(37,31,49,'+haze+')';c.fillRect(0,0,FW,FH);c.restore()
+   if(rain>0){
+    const size=(400+clear*385)*Math.sqrt(rain)
+    c.save();c.translate(W/2,portalEye+size*.52)
+    c.globalAlpha=rain;painter.prop(c,'rainbow',size,size,s.t);c.restore()
+   }
+   // Swirls part down the middle. Keep the falling water behind
+   // the words and leave an open lane through the clouds.
+   for(let j=0;j<14;j++){
+    const f=(j*.357+s.travel*.041)%1,side=j%2?1:-1,r=80+f*f*285
+    const x=W/2+side*(128+f*f*FW*.58+rain*180)
+    if(x+r<L||x-r>L+FW)continue
+    c.save();c.translate(x,portalEye+130+f*240+75*Math.cos(s.t+j))
+    c.globalAlpha=Math.max(0,haze)*portalEase(f*4)
+    painter.prop(c,'dust',r,r,s.t);c.restore()
+   }
+   for(let j=0;j<9+rain*15;j++){
+    const x=L+FW*((j*.618+.08)%1),y=T+FH*((s.t*(.69+j%3*.1)+j*.414)%1)
+    c.save();c.translate(x,y);c.rotate(.11)
+    c.globalAlpha=(.56+.35*rain)*(1-clear)
+    painter.prop(c,'droplet',21+j%3*7,51,s.t);c.restore()
+   }
+   if(clear>0){
+    c.save();c.translate(W/2,portalEye+230)
+    painter.prop(c,'cast:servicial',clear*200,clear*258,s.t);c.restore()
+   }
+  }else if(gallery&&painter){
    const through=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.85):0
    const lit=setup.finale?Math.max(0,sparks-(s.phase==='hit'&&s.right?1-portalEase(age/.4):0)):0
    c.save();c.translate(L,T)
@@ -503,7 +539,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -577,6 +613,14 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  if(shower&&painter){
+   c.save();c.translate(hx,hy+70+bob)
+   for(let j=-2;j<=2;j++){
+    c.save();c.translate(26*j,12*Math.cos(8*s.t+j));c.rotate(j*.33)
+    painter.prop(c,'droplet',60,76,s.t);c.restore()
+   }
+   c.restore()
+  }
   if(gallery&&painter){
    c.save();c.translate(hx,hy+95+bob);c.rotate(s.lean*.32+.065*Math.sin(4*s.t))
    if(heading>0)c.scale(-1,1)
@@ -4506,6 +4550,11 @@ function platform(course         ,seed       ,send                              
     if(result==='heart')send('impact',barrier)
    }
   }
+  // Jumping to the candle sign already chose its flame. Pick it up
+  // at the start of the run and let the child push the barrel.
+  if(s.paired&&s.dust&&!s.n&&op==='take'&&k==='fire'&&near(x,y,.88)){
+   down();send('autoPress');return
+  }
   if((course.id!==2||s.phase)&&solidActions.has(op)&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
    announced=contactKey;send('callout',task()[0]+' · Acción')
   }
@@ -4529,7 +4578,7 @@ function platform(course         ,seed       ,send                              
   if(s.ground&&s.y>=0&&!s.water&&floor(s.x-.35,s.y)===s.y&&floor(s.x+.35,s.y)===s.y)s.safe=[s.x,s.y];
   if(s.y< -2){miss(true,'Caída',true);return}
   if(s.chaser>=0&&s.chaseDelay>0)s.chaseDelay=Math.max(0,s.chaseDelay-dt)
-  else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:s.hill&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(climb||s.hill||s.dust||s.y<1.2)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
+  else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:(s.hill||s.dust)&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(climb||s.hill||s.dust||s.y<1.2)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
   if(op==="gavel"&&Math.abs(x-s.x)<1.4){s.chaser=-1;s.shock+=dt*s.stats.enemySlow;if(s.shock>1.66){s.shock=0;if(s.y>y+.7){s.v=13;s.steady=x===148;earn()}else if(contact('Onda · Salta al ver la señal')){flash('¡Salta cuando llegue la onda!');send('buzz')}return}}
   if(op==='waveJump'){
     if(!s.shock)s.shock=65;
@@ -5131,6 +5180,31 @@ function sideView(c                         ,g                            ,W    
    for(let n=0;n<10;n++)oval(x+(n*.6+Math.sin(n+t*.4))*size,Y(4+Math.cos(n*4+t*.75)*3),2,2,'#fff3d881')
   }
   still=false;
+  if(painted&&painter){
+   const fog=s.clean<=0
+   dimRoom('dust',fog,s.room===2||s.room===3?'#161d51':'#694128',s.room===2?.51:.29)
+   if(s.room===0&&X(9)>-size&&X(9)<W+size){
+    c.save();c.translate(X(9),Y(2));c.scale(-1,1)
+    painter.prop(c,'cast:servicial',size*1.8,size*2.4,t)
+    c.translate(-size*.54,0);c.rotate(.47+.26*Math.sin(t*3))
+    painter.prop(c,'broom',size*1.46,size*1.64,t);c.restore()
+   }
+   const cloud=lens.dim?.dust??0
+   // Dust in the window light falls away after water reaches the tiles.
+   for(let j=0;j<13;j++){
+    const x=(j*.384*W+W*90-cx*size*.37+Math.sin(t*.48+j)*size)%W
+    const y=(.24+.37*(.5+.5*Math.cos(j*3.7+t*.31)))*H
+    c.save();c.translate(x,y+size*(1-cloud))
+    c.globalAlpha=.16*cloud
+    if(cloud>.05)painter.prop(c,'dust',size*1.7,size*1.1,t)
+    if(s.clean>5&&s.room>1){
+     c.globalAlpha=.76*(1-cloud)
+     c.translate(0,((j*13+t*2.5)%5-2.5)*size)
+     painter.prop(c,'droplet',size*.3,size*.44,t)
+    }
+    c.restore()
+   }
+  }
   if(s.room===3&&!s.drained)box(0,Y(2),W,2*size,'#2f9bbbcd');
   if(s.room===4)at(X(117),Y(2),size*.022,()=>draw('door'))
  }else
@@ -17415,9 +17489,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const candle=()=>light&&s.dust&&s.n===0&&!extra
  const runway=()=>light&&s.court&&s.n===0&&!extra
  const courier=()=>light&&course.id===4&&s.n===0&&!extra
  if(light)seenStage=true
@@ -17822,6 +17897,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // (milk smashing the boxes, for instance) needs no second command.
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
+   if(candle()&&!s.phase){now.es='';now.press=[]}
    if(runway()){
     // The bell launches the plane almost immediately. Call the
     // destination while the child is approaching, not after takeoff.
@@ -17963,7 +18039,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -17972,7 +18048,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    let held=down||!!swipes.size
    if(dock&&held&&extra&&'renderStage' in extra&&!b.tunnel&&!b.y&&(b.z<=90||b.z>=117.1&&b.z<126||b.z>=151)&&b.cool<=0)extra.down()
    let move=thumb!==-1?(!manual||b.tunnel||s.well?lane:laneAxis(lane,b.x,b.vx)):target===null?axis:clamp((target-s.x)*3-s.vx*.07,-1,1);
-   if(runway()&&!move)move=1
+   if(!move&&(runway()||candle()&&!s.phase))move=1
    const laundry=dock&&extra&&'renderStage' in extra&&b.guide&&!b.tunnel
 
    // Carry the leap into the approach. Picking a sign already steers
