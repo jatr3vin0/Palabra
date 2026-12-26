@@ -1,15 +1,15 @@
 # Palabra word review
 
-**2,500 of 5,000 checked** · 2,116 pictures · 384 text-only cards · 1,635 available examples, including 220 pending corrections.
+**2,750 of 5,000 checked** · 2,347 pictures · 403 text-only cards · 1,773 available examples, including 226 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 371 faults on 364 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 439 faults on 428 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 51 | 316 | 4 |
+| 56 | 379 | 4 |
 
 
-Word or meaning 20 · Sentence 75 · Picture 32 · Look-alike 244 · Artwork 0
+Word or meaning 22 · Sentence 88 · Picture 34 · Look-alike 295 · Artwork 0
 
 ## Highest priority
 
@@ -2259,4 +2259,242 @@ Sheet # · first impression · teaching position
 198 · reporter · 2278<br>
 199 · tamarind · 2420<br>
 200 · puma · 2423<br>
+</details>
+
+<details>
+<summary>2501–2750 · 231 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · healthy · 2693<br>
+2 · tight · 2737<br>
+3 · mailman · 2660<br>
+4 · communion · 2546<br>
+5 · target · 2719<br>
+6 · printer · 2643<br>
+7 · route · 2741<br>
+8 · carry · 2518<br>
+9 · fried egg · 2645<br>
+10 · blond · 2618<br>
+11 · hole · 2608<br>
+12 · hollow · 2663<br>
+13 · preach · 2501<br>
+14 · hymn · 2626<br>
+15 · peace · 2624<br>
+16 · dark · 2649<br>
+17 · pass down · 2648<br>
+18 · far · 2530<br>
+19 · heavy · 2677<br>
+20 · fort · 2536<br>
+21 · firefighter · 2690<br>
+22 · whisky · 2551<br>
+23 · bay · 2597<br>
+24 · lookout · 2519<br>
+25 · ramp · 2733<br>
+26 · pour · 2734<br>
+27 · serve · 2714<br>
+28 · dentist · 2578<br>
+29 · squeeze · 2572<br>
+30 · sign · 2516<br>
+31 · mic · 2716<br>
+32 · wallet · 2642<br>
+33 · guilty · 2587<br>
+34 · wrap · 2616<br>
+35 · dice · 2727<br>
+36 · photo · 2749<br>
+37 · soda · 2684<br>
+38 · crash · 2622<br>
+39 · room · 2674<br>
+40 · intestines · 2705<br>
+41 · blocked · 2545<br>
+42 · stamp · 2740<br>
+43 · eighth · 2644<br>
+44 · climb · 2680<br>
+45 · cheap · 2619<br>
+46 · tanker · 2631<br>
+47 · sick · 2708<br>
+48 · observatory · 2564<br>
+49 · wine · 2739<br>
+50 · bread · 2710<br>
+51 · furniture · 2511<br>
+52 · flowers · 2535<br>
+53 · soccer ball · 2692<br>
+54 · cart · 2623<br>
+55 · steam · 2732<br>
+56 · look · 2632<br>
+57 · loyal · 2560<br>
+58 · vibrate · 2563<br>
+59 · tent · 2586<br>
+60 · yo-yo · 2661<br>
+61 · climb · 2686<br>
+62 · hawk · 2717<br>
+63 · lid · 2557<br>
+64 · extract · 2556<br>
+65 · explorer · 2571<br>
+66 · drought · 2502<br>
+67 · spill · 2533<br>
+68 · squeeze · 2606<br>
+69 · zombie · 2688<br>
+70 · acrobat · 2704<br>
+71 · plug · 2549<br>
+72 · sphere · 2585<br>
+73 · ten · 2650<br>
+74 · procession · 2582<br>
+75 · price · 2591<br>
+76 · nail · 2638<br>
+77 · medium · 2517<br>
+78 · space · 2628<br>
+79 · phone · 2600<br>
+80 · girl · 2691<br>
+81 · tie · 2630<br>
+82 · gorilla · 2552<br>
+83 · repair · 2504<br>
+84 · left · 2729<br>
+85 · highlight · 2689<br>
+86 · love · 2561<br>
+87 · earth · 2665<br>
+88 · strait · 2598<br>
+89 · boxer · 2746<br>
+90 · play · 2682<br>
+91 · dose · 2514<br>
+92 · fans · 2731<br>
+93 · win · 2678<br>
+94 · chimney · 2523<br>
+95 · palm · 2724<br>
+96 · car · 2713<br>
+97 · cylinder · 2542<br>
+98 · reflection · 2695<br>
+99 · stop · 2653<br>
+100 · wizard · 2658<br>
+101 · eraser · 2698<br>
+102 · third · 2604<br>
+103 · secret · 2669<br>
+104 · leather · 2687<br>
+105 · grow · 2673<br>
+106 · compass · 2694<br>
+107 · spiral · 2512<br>
+108 · gold · 2633<br>
+109 · drop · 2548<br>
+110 · mourning · 2555<br>
+111 · throw · 2529<br>
+112 · pine · 2654<br>
+113 · teen · 2541<br>
+114 · bet · 2635<br>
+115 · show · 2507<br>
+116 · tuna · 2525<br>
+117 · cover · 2696<br>
+118 · diabetes · 2509<br>
+119 · drag · 2589<br>
+120 · ticket · 2625<br>
+121 · lead · 2590<br>
+122 · ferry · 2703<br>
+123 · long · 2579<br>
+124 · dinner · 2620<br>
+125 · walk · 2569<br>
+126 · beard · 2621<br>
+127 · dictate · 2702<br>
+128 · lens · 2634<br>
+129 · annoy · 2697<br>
+130 · yogurt · 2581<br>
+131 · summit · 2664<br>
+132 · conquer · 2683<br>
+133 · boat · 2603<br>
+134 · farm · 2715<br>
+135 · tease · 2639<br>
+136 · advice · 2722<br>
+137 · office · 2513<br>
+138 · crash · 2596<br>
+139 · classroom · 2614<br>
+140 · eclipse · 2550<br>
+141 · register · 2531<br>
+142 · earthquake · 2636<br>
+143 · languages · 2672<br>
+144 · hurt · 2610<br>
+145 · extinguish · 2662<br>
+146 · rugby · 2510<br>
+147 · apartment · 2592<br>
+148 · censor · 2568<br>
+149 · anthem · 2521<br>
+150 · customs · 2735<br>
+151 · side · 2565<br>
+152 · sunrise · 2575<br>
+153 · motorcycle · 2615<br>
+154 · pool · 2706<br>
+155 · address · 2576<br>
+156 · on · 2595<br>
+157 · family tree · 2583<br>
+158 · comb · 2570<br>
+159 · harvest · 2503<br>
+160 · wood · 2676<br>
+161 · donate · 2671<br>
+162 · blouse · 2657<br>
+163 · balance · 2593<br>
+164 · man · 2544<br>
+165 · gym · 2750<br>
+166 · keyboard · 2748<br>
+167 · lick · 2701<br>
+168 · climb · 2567<br>
+169 · lagoon · 2526<br>
+170 · solve · 2675<br>
+171 · rosemary · 2558<br>
+172 · bulb · 2651<br>
+173 · leak · 2520<br>
+174 · twins · 2742<br>
+175 · plow · 2640<br>
+176 · peas · 2730<br>
+177 · flour · 2723<br>
+178 · water · 2584<br>
+179 · bake · 2609<br>
+180 · ghost · 2532<br>
+181 · abs · 2613<br>
+182 · argue · 2666<br>
+183 · coal · 2611<br>
+184 · win · 2655<br>
+185 · delicious · 2537<br>
+186 · video games · 2605<br>
+187 · fax · 2652<br>
+188 · tailor · 2711<br>
+189 · complain · 2594<br>
+190 · burst · 2738<br>
+191 · 50 · 2685<br>
+192 · 40 · 2726<br>
+193 · grave · 2540<br>
+194 · pregnant · 2599<br>
+195 · travel · 2538<br>
+196 · tractor · 2743<br>
+197 · push · 2553<br>
+198 · inherit · 2707<br>
+199 · investigate · 2637<br>
+200 · meditate · 2681<br>
+201 · bowl · 2736<br>
+202 · choir · 2562<br>
+203 · sunrise · 2744<br>
+204 · deceive · 2728<br>
+205 · widow · 2547<br>
+206 · graduate · 2612<br>
+207 · hug · 2539<br>
+208 · spa · 2617<br>
+209 · fleet · 2559<br>
+210 · discount · 2524<br>
+211 · reporter · 2712<br>
+212 · grandma · 2647<br>
+213 · dig · 2534<br>
+214 · ultrasound · 2659<br>
+215 · Buddha · 2528<br>
+216 · support · 2515<br>
+217 · runner · 2574<br>
+218 · stream · 2709<br>
+219 · us · 2656<br>
+220 · shiny · 2699<br>
+221 · evacuate · 2627<br>
+222 · yarn · 2566<br>
+223 · fire · 2721<br>
+224 · marry · 2725<br>
+225 · torch · 2580<br>
+226 · wrestle · 2506<br>
+227 · garage · 2527<br>
+228 · mother · 2700<br>
+229 · welcome · 2601<br>
+230 · eruption · 2646<br>
+231 · temptation · 2505<br>
 </details>
