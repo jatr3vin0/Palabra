@@ -3,7 +3,7 @@
 | 01 El Campo del Evangelista | ✓ | review | — | — | bc2ee536 | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
 | 02 El Pantano del Desánimo | ✓ | review | — | — | bad88632 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
 | 03 La Aldea de la Moralidad | ✓ | review | — | — | 69b80457 | 5·5·3·6·7·6 | 8·9·8·8·7·8 | 24/24 |
-| 04 El Monte Sinaí | ✓ | — | — | — | dc9c07a6 | — | — | 24/24 |
+| 04 El Monte Sinaí | ✓ | review | — | — | 38146911 | 4·4·3·6·6·6 | 8·9·8·8·7·8 | 24/24 |
 | 05 La Puerta Estrecha | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
 | 06 La Casa del Intérprete | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
 | 07 La Sala del Polvo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
@@ -128,10 +128,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Replay — Try the high wall and the chain instead of the lift. Look above the last crank for a shard.
 - Before — The jumps up the painted cliff are a good start. Repeated purple flights interrupt the climb and a separate ascent delays the plate. Three rock hits, two during speech. The 299.7 second run failed 29 timing checks.
 
+- Change — The lamps of azul catch the rocks. A single climb, a painted river and five final answers bring the guide into view. Signs bring the hero closer on every road.
+- Checks — Both 231-frame films show 24 signs, 32 gates, at least three hearings per word and 860 ms minimum from voice end to contact. Speech took 42% of 225 seconds. Six wild runs, both WebKit runs and 92 test scripts passed. Refilmed and reran both full views after moving Evangelist.
+- Questions 1–3 — Clear signs. All 18 guessing runs lost, all six matching runs won. The lamp shows a save. The choice correction stays in place.
+- 4–6 — Three hearings each, next day untested. The voice rests. The blue lamps belong, the soup cart less so.
+- 7–9 — The lamps travel up the cliff in the storm. The bell and the reunion make a real finish. The stepped river still looks too square.
+- 10–12 — The hero stays clear, reaching 92/81 px on the jump. Short lines. I would replay for the high wall.
+- Open — Check the timing of the dog rebound with new players. The scripted climb moves fast.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| False failures on guesses | 4 | The observer scored choices before seeing the bar. Wait for the reference, then score the independent guess against the learning record. All 24 reruns passed | road-fair, ROTATE also passed the jump, room change, flight and summit |
 | Falling rocks took hearts during speech | 4 | The three lamps catch the stone. Use the armor clock for falling rocks on every side road | paired, road-ear |
 | Actions vanished just as signs arrived | Side roads, seen on 3 | Let the hero finish the reach or wave as he approaches the pair. Clear old gestures on entry | paths, road-monkey |
 | A blank pause before the last five | Recall flights | A word was too recent to repeat. Steer through independent coin trails during the pause | road-film |
