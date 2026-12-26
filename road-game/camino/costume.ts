@@ -195,7 +195,12 @@ export function robe(c:CanvasRenderingContext2D,s:any,back=false){
    const f=progress>0?(land>0?12:start<.65?10:11):moving?RUNS[view][Math.floor(clock*13)%RUNS[view].length]:8
    heroSpot.x=px*k;heroSpot.y=py*k;heroSpot.k=heroSpot.long=sz*k;heroSpot.dir=view==='side'?dir:0;heroSpot.run=moving&&!progress
    c.save();c.setTransform(sz*k*(view==='side'?dir:1),0,0,sz*k,px*k,py*k)
-   const ok=paint(c,{view,f},clock)
+   // The hand that finished a task can still be reaching out when
+   // the next pair appears. Finish the gesture before take-off.
+   const reach=!progress&&clock<.34&&gesturePose(back)
+   const drawnReach=reach&&drawn(c,reach,clock)
+   if(drawnReach)gesture.shown++
+   const ok=drawnReach||paint(c,{view,f},clock)
    c.restore();return ok
   }
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true

@@ -84,6 +84,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  if(!course)throw new RangeError('stretch');
  const side=!('words' in course);
  const tasks='words' in course?course.words:course.sections.flatMap(z=>z.words);
+ Object.assign(gesture,{grip:"",age:9,side:1,shown:0,pressed:0})
  wear(cfg.hero.paint??null);setPainter(cfg.art??null)
  const context=canvas.getContext('2d')!,{box,text}=ink(context);
  const {host}=cfg,heard=new Set<string>(),ids=new Map<string,string>(),helped=new Set<string>(),touch=touchInput();
@@ -291,6 +292,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(!f.options.every(o=>o.ready?.()!==false))return
    speakFork()
   }
+  gestureStep(dt,false)
   f.age+=dt
   if(f.answer<0){
    // Sliding the direction pad across a boundary keeps the run going.
