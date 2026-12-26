@@ -26,7 +26,8 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  };
  const tray=(x:number)=>Math.cos(s.clock*2.25+x*.24);
  const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
- const fallY=(p:any)=>{const f=(s.clock+seed*.31+p.x)%4.2;return f<2.7?p.opt:p.opt-(p.opt-p.y)*((f-2.7)/1.5)**2};
+ const lampGuard=()=>s.paired&&s.level===3&&s.n>=3
+ const fallY=(p:any)=>{const f=(s.enemyTime+seed*.31+p.x)%4.2;return f<2.7?p.opt:p.opt-(p.opt-p.y)*((f-2.7)/1.5)**2};
  const items=course.sections.map((a,i)=>{
   const row=a.props.map(([x,y,art,opt])=>({x,y,art,opt,taken:false}));
   for(let x=2+(i+seed)%3;x<a.width;x+=3){
@@ -398,7 +399,13 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   }
   if(climb||s.hill||s.maul||s.cavern){
    if(hold&&s.ground)s.boost=Math.min(.8,s.boost+dt);else if(!s.buffer)s.boost=Math.max(0,s.boost-dt*3);
-   for(const p of items[s.room])if(p.art==='fall'&&!(s.cavern&&s.helmet)&&!s.stun&&s.y>=p.y-.3&&near(p.x,fallY(p),.72)&&fallY(p)<p.opt!-.1){s.stun=9;miss(true,course.id===3||peak||s.maul||s.cavern||s.abyss?'Roca que cae':'');return}
+   for(const p of items[s.room])if(p.art==='fall'&&!(s.cavern&&s.helmet)&&!s.stun&&s.y>=p.y-.3&&near(p.x,fallY(p),.72)&&fallY(p)<p.opt!-.1){
+    // At Sinai the three lanterns lit during azul now protect the
+    // switchbacks. Keep the rock out of the rest of this fall.
+    s.stun=9
+    if(lampGuard()){send('guarded');return}
+    miss(true,course.id===3||peak||s.maul||s.cavern||s.abyss?'Roca que cae':'');return
+   }
    if(!s.ground&&s.buffer&&(s.x<.6||s.x>zone().width-.6)){
     s.vx=s.x<1?7:-7;s.v=12;s.jumps=1;s.wall=.3;s.buffer=0;send('jump')
    }
@@ -594,5 +601,5 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(p.art==='sackMob'&&s.v<0&&(course.id!==2||!s.carry&&!(stunnedBag===p&&s.stun))){stunnedBag=p;s.stun=2;s.v=4;flash('Acción · Recoger')}
   }
  }
- return {s,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,down,reveal}
+ return {s,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,down,reveal}
 }

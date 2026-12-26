@@ -100,7 +100,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const heardLine=(line:string)=>!!host.voiced?.(line)
  const say=(line:string,how:Say='word',done?:()=>void)=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24][course.id]
+ const pace=[2.32,2.48,2.24,2.16][course.id]
  const light=pairs&&!!pace&&!!host.recall
  if(light)seenStage=true
  if(side)s.finishAfterFlight=light

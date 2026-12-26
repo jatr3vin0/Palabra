@@ -667,6 +667,16 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     }
   }else if(p.art==='fall'){
    const y=g.fallY(p);
+   if(g.lampGuard()){
+    const u=X(p.x),v=Y(p.y+2.1)
+    const pulse=size*(1.8+.14*Math.sin(4*t))
+    const light=c.createRadialGradient(u,v,0,u,v,pulse)
+    light.addColorStop(0,'#edffff');light.addColorStop(.4,'#56e6ffb5');light.addColorStop(1,'#176aff00')
+    c.save();c.globalCompositeOperation='lighter';c.fillStyle=light;c.fillRect(u-pulse,v-pulse,pulse*2,pulse*2);c.restore()
+    paint(p.x,p.y+1.5,'lamp',1.1)
+    if(!s.stun)paint(p.x,y,'rock',1.5)
+    continue
+   }
    oval(X(p.x),Y(p.y),size*.8,size*.12,'#170c2e');
    if(s.stun)text("◆",X(p.x),Y(p.y+1.7),size*.68,aqua);else if(y===p.opt)text('!',X(p.x),Y(p.y+1.8),size*(.9+.17*Math.sin(t*9)),'#ffb165');
    for(let i=0;i<3;i++)oval(X(p.x+.25*Math.sin(i+t)),Y(y-(t*3+i)%2),size*.063,size*.08,cream);

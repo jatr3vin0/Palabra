@@ -184,7 +184,7 @@ export function robe(c:CanvasRenderingContext2D,s:any,back=false){
    const mid=w/2,base=Math.max(y+Math.min(96,h*.26),h*(w>h?.77:.735))
    const advance=approach*(1-land)
    const feet=y0+(base-y0)*advance
-   const targetScale=Math.min(scale,Math.min(92,h*.25)/TALL)
+   const targetScale=Math.min(92,h*.25)/TALL*Math.min(1,s.body??1)
    const sz=scale+(targetScale-scale)*advance
    const px=x0+(mid-x0)*advance+(x-mid)*progress
    const py=feet+(y+TALL*sz-base)*progress*(2-progress)
@@ -197,6 +197,8 @@ export function robe(c:CanvasRenderingContext2D,s:any,back=false){
    c.save();c.setTransform(sz*k*(view==='side'?dir:1),0,0,sz*k,px*k,py*k)
    // The hand that finished a task can still be reaching out when
    // the next pair appears. Finish the gesture before take-off.
+   // Keep the helmet readable against dark stone and timber.
+   c.shadowColor='#ffe9a1';c.shadowBlur=5*k
    const reach=!progress&&clock<.34&&gesturePose(back)
    const drawnReach=reach&&drawn(c,reach,clock)
    if(drawnReach)gesture.shown++
