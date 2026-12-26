@@ -35,7 +35,7 @@
 | neon | ✓ | | | | neon: own sounds, clean field |
 | bloques | ✓ | | | | bloques: own sounds, clean field |
 | campanas | ✓ | | | | campanas: own sounds, clean field |
-| gemas | | | | | |
+| gemas | ✓ | | | | gemas: own sounds, clean field |
 | escuadron | | | | | |
 | comecocos | | | | | |
 | tunel | | | | | |
@@ -111,3 +111,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **neon** Before all ten levels flooded the mixer with tap sounds. Throttled gun bursts and separated five drone impacts, magnet and exit. Spent shots now leave the whole landscape stage and live shots can hit on its left. Reset wire after death and show all six charges. Tested WebKit landscape arriba and comunidad. 28 contract cases, six clean inspections.
 - **bloques** Larger pictures and action cue after choosing. Bridge extension no longer echoes a correct word. Distinct ratchet, drop, anvil, hydraulic and train cues. WebKit cuerpo plus down completed a row and moved the cart. Cold WebKit log empty, Chromium recorded the drop sequence. Openings 1 and 2 still mirror a symmetric gap. 28 contract cases, six clean inspections.
 - **campanas** Fixed defeated enemies still firing and hitting in the same frame. Enemies enter below the prompt, four protected seconds, larger pictures. Bell, echo, reflected notes, armor and owl volley cues. WebKit 10 van triggered triple fire. Compass for abrigo cost one heart. 28 contract cases, six clean inspections.
+- **gemas** Correct armed preview, bigger choices, stone impact at bolt arrival. Separate parry, volley and cascade sounds. Tower defeat no longer depends on an unused emergency save. WebKit el bastón 10 and tarde 1 hit the tower and advanced the countdown. 28 contract cases, six clean inspections.
