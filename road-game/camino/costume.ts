@@ -176,8 +176,8 @@ export function robe(c:CanvasRenderingContext2D,s:any,back=false){
  if(dress.paint){
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
   const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!rest.on&&!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
-  const low=!!s.duck||back&&s.slide>0,said=s.done||s.delay>.75||low?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
-  if(gesture.grip&&!free)gesture.shown++ // seen all the same: the game's own drawing shows it
+  const own=!!gesture.grip&&!['✋','⏬'].includes(gesture.grip),low=back&&s.slide>0||!!s.duck&&!own/* with the button he crouches here: seen; opening, lighting and healing keep their own picture */,said=s.done||s.delay>.75||low?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
+  if(gesture.grip&&(!free||low))gesture.shown++ // seen all the same: the game's own drawing shows it
   if(said&&free){c.save();if(back)c.scale(gesture.side,1);const ok=drawn(c,said,s.clock);c.restore();if(ok){gesture.shown++;return true}}
   heroSpot.dir=0;heroSpot.run=ground&&run&&pose===undefined&&!low
   if(view==='side'&&turning(c,s.clock)&&free&&paint(c,{view:'front',f:0},s.clock))return true
