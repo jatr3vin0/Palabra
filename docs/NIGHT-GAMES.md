@@ -20,7 +20,7 @@
 | adivina | ⚠ | ⚠ | | | adivina: ten different levels, brake the dials in the lantern light |
 | buscaminas | ✓ | ⚠ | | | buscaminas: ten different levels, follow the sonar to the last salvage chest |
 | calle | ✓ | ⚠ | | | calle: ten different levels, escort the frog convoy across two rivers |
-| deletrea | ✓ | | | | deletrea: own sounds, clean field |
+| deletrea | ✓ | ⚠ | | | deletrea: ten different levels, power the winch with each spelling |
 | piramide | ✓ | | | | piramide: own sounds, clean field |
 | pompas | ✓ | | | | pompas: own sounds, clean field |
 | vuelo | ✓ | | | | vuelo: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Deletrea, sound.ts:47–51,68–73. Fresh L10 WebKit win recorded no named harp, 15 gear and 15 coin starts for 16 hoists. Preload one-off sounds including harp and gear. All 16 voice files completed.
 
 - Calle, sound.ts:47–51,68–73. Win L10 in a fresh WebKit page. The frog parade produced nine drip starts and the cheer but no named thunder start. Include thunder, sleigh and whistle in the shared preload. All 16 Spanish calls played.
 
@@ -621,3 +623,28 @@ An earlier full WebKit L10 trace recorded all 16 clips to the end without overla
 The shortest-route armored player won 22/500 before changes. One trial still got through with 14 misses after scattering passengers. With buoys alone, one in 1,500 still won with three misses. Each bank now ends with a starred escort and all five docks reopened. The engine goal is unchanged. The relay needs two additional correct calls and an extra delivery for each passenger lost. I launched duermo from the middle bank and watched the nine-frog star parade and the result. The automated solver steering only every eighth frame lost a separate attempt in traffic.
 
 Final relay version passed 140 contracts, ten WebKit taps and ten phone checks with corrected atlas preflight. No wins in three sets of 500 blind armored runs. Six reckless losses. The new WebKit L10 win recorded 18/18 clips to completion without overlap, with all 80 concurrent samples ducked. Checked all 40 phone frames, both ten sheets and 12 normal-speed outcomes. No src, FAST, inspector, no-picture or stretch flags. An intermediate landscape ten run timed out before page initialization. The retry and final run both loaded.
+
+### Deletrea · Round two
+
+I queued el dragón at 90 ms intervals and spelled cesta sideways. Then I followed the opening gold key and lost a heart to o in tenemos. A default cursor looked like a hint. The scrolling rock ran through the bottom rack, each room looked like the same dark shed and the boost was two tiny arrows. Considered moving keys, timed typing and a tower climb with a winch that can build and spend pressure. Chose the winch to keep rapid typing and accented letters reliable while giving the player a reason to watch the lift.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+|1|Torch hall, five columns and one left winch over fire|yes|70|3|
+|2|Mine cart tracks, right lift, four columns and a heating tile|yes|73|3|
+|3|Waterworks, left steel cage over a flood, heat steps by two|yes|89|3|
+|4|Snow pass, right lift over water, six columns|yes|84|3|
+|5|Volcano crossing, swap lift every letter on a narrow rack|yes|101|3|
+|6|Jungle firefly, two-letter transfers and alternating terrain|yes|95|3|
+|7|Crystal cave, stationary lift, twin heating tiles across six columns|yes|114|3|
+|8|Battery lab, cross every third letter under paired heat|yes|108|3|
+|9|Cloud route, paired transfers over four columns with long heat skips|yes|127|3|
+|10|Palace, every letter switches sides, six columns, final vault key|yes|129|3|
+
+Removed the opening cursor until steering. Phone taps had been measuring a hidden canvas. Changed the strategy to follow the painted board transform and verified three spells before changing gameplay. The winch stores up to three units, then its lever can brake the stone. Short bursts of typing queue duplicate letters. Grouped spaces, kept the rock below the rack and cleared the trophy before it could obscure the next lever. A long L9 run reached only 15/16 before timeout. Reduced empty animation time on long climbs and repeated the 70 landscape cases three times successfully.
+
+Chain, lock, hydraulic, wood, gear and coin follow the lift. WebKit sampled 554 nonzero starts. All 16 L10 words played through without overlap, 16–156 ms to start. Eight concurrent switch sounds ducked. Missing cold effects reported above. I still want a finger test on the shallow sideways rack.
+
+140/140 contracts, ten WebKit tap and ten phone passes with the atlas and early text observer corrections described above. Six reckless losses. No src, FAST, inspector, no-picture or stretch flags. Two additional sets of 30 rapid-input trials included 634 letters with repeated keys and 1,530 letters in long prompts, checking idle safety and lever discharge. Reviewed both ten sheets and 40 phone captures.
+
+Normal-speed WebKit play at 1, 5 and 10 in both orientations gave six wins in 75–140 seconds and six losses in 16–18 seconds. Reviewed opening, ten seconds, spelling, mistake and both results.

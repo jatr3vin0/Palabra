@@ -114,7 +114,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                     if (c && c.isConnected && !(id==="conecta" && m==="p2w")) {
                       const k = g.getTransform(),
                         bb = c.getBoundingClientRect();
-                      if (id === "adivina") W.board = [
+                      if (id === "adivina" || id === "deletrea") W.board = [
                         bb.left + k.e * bb.width / c.width, bb.top + k.f * bb.height / c.height,
                         k.a * bb.width / c.width, k.d * bb.height / c.height,
                       ];
@@ -248,8 +248,11 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                 const letter=Array.from(W.cards.find(w=>w.id===W.t).es.replace(/\s/g,""))[filled];
                 const t=tiles.find(a=>!a.used&&a.ch===letter);
                 if(!t)throw Error("Missing unused key "+letter);
-                const b=document.querySelector("canvas").getBoundingClientRect();
-                return [b.left+b.width*t.x/720,b.top+b.height*t.y/1000];
+                // The first canvas is a hidden glow layer. Use the actual
+                // transform captured while the game paints its picture.
+                if(!W.board)return null;
+                const [x,y,sx,sy]=W.board;
+                return [x+t.x*sx,y+t.y*sy];
               });
               if(key==="done")break;
               if(key){await p.touchscreen.tap(...key);taps++;}
