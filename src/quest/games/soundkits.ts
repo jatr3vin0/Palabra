@@ -17,4 +17,5 @@ export const KITS: Record<string, Kit> = {
   ahorcado: { pop: "popbig", flip: "flap", tick: "drip", jump: "blow", win: "cheer", bad: "whip", hit: "splash" },
   laberinto: { pop: "key", flip: "gate", tick: "stepgrass", jump: "landstone", win: "win", bad: "lock", hit: "brick" },
   empuja: { pop: "wood", flip: "gate", tick: "block", jump: "hydraulic", win: "levelup", bad: "lock", hit: "metal" },
+  escalada: { pop: "land", flip: "swoop", tick: "stepstone", jump: "jump", win: "cheer", bad: "wind", hit: "plank" },
 };

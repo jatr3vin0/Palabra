@@ -12,7 +12,7 @@
 | ahorcado | ⚠ | | | | ahorcado: own sounds, clean field |
 | laberinto | ✓ | | | | laberinto: own sounds, clean field |
 | empuja | ✓ | | | | empuja: own sounds, clean field |
-| escalada | | | | | |
+| escalada | ✓ | | | | escalada: own sounds, clean field |
 | columnas | | | | | |
 | pildoras | | | | | |
 | carriles | | | | | |
@@ -82,3 +82,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **ahorcado** Removed first-letter giveaway and offscreen wrapping. Lit letters stay painted outside the beam and flights go behind choices. The crow and sinking wait for play. Distinct pops, crow, snap and lift cues. Manually spelled el cactus in level 10 WebKit landscape including both Cs from one tap. Contracts and portrait clean. Shared landscape confirmation strip flagged, see For Claude.
 - **laberinto** Wrong choices used to reveal the next target. Cleared stale movement on arrival and raised pictures off patrols. Added ground-specific steps, keys, gates, warnings and landing cues. Manually tried a miss, then pájaro and barro. Concurrent WebKit stalled, serial taps passed 1/5/10. 28 contract cases, six clean inspections.
 - **empuja** Landing arrows now execute charged pushes. Crates slide and stamp onto pads. Surface footsteps, hydraulic boosts, switches and undo cues replace generic ticks. WebKit manual play confirmed la flecha → crate → arrow moved two squares and docked. 28 contract cases, six clean inspections.
+- **escalada** Cleared stale word and wind on retry, grounded the ready pose and kept vortex pull off answer landings. Layered pictures over effects. Material steps, glider, springs, warp, bats and armor have distinct cues. WebKit wrong vestido cost one heart, then castillo launched the glider. Adjacent climates still look too alike for round two. 28 contract cases, six clean inspections.

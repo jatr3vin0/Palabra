@@ -156,7 +156,9 @@ export function ascent(c: GameCtx, radio = false) {
       c.setPrompt({ say: "", sub: "🪂" });
     } else {
       glide = 0;
-      gust = 1.8;
+      perfect = 0;
+      c.setPrompt({ say: "", sub: "↶" });
+      gust = 1.24;
       death = 1.24;
     }
     return ok;
@@ -165,14 +167,19 @@ export function ascent(c: GameCtx, radio = false) {
     if (a.crack) {
       a.gone = true;
       fragments++;
+      c.sfx("plank", { pan: x / 360 - 1 });
       c.fx.burst(x, screen(h), "#ffa977", 11);
       return;
     }
     if (a.n > top && Math.abs(x - pos(a, t)) < 32) {
-      if (++perfect % 4 === 0) armor = true;
+      if (++perfect % 4 === 0 && !armor && !kit) {
+        armor = true;
+        c.sfx("guard", { vol: 0.55 });
+      }
     } else perfect = 0;
     if (Math.floor(a.n / 15) * 15 > bandCall && a.n < 45) {
       bandCall = Math.floor(a.n / 15) * 15;
+      c.sfx("bell", { vol: 0.55 });
       if (radio) c.say(bandCall === 15 ? T.skyA : T.spaceA);
     }
     if (a.n > top && radio) {
@@ -190,7 +197,6 @@ export function ascent(c: GameCtx, radio = false) {
       if (c.progress >= c.goal) {
         c.fx.confetti(720);
         for (let i = 0; i < 5; i++) c.fx.burst(90 + i * 135, 420 + (i % 2) * 140, glow[climate], 42);
-        c.sfx("win");
       }
       c.finish(c.progress >= c.goal);
       return;
@@ -205,12 +211,10 @@ export function ascent(c: GameCtx, radio = false) {
     if (boost) {
       phase = kitBoost ? 3.6 : 1.5;
       boosts++;
-      c.sfx("jump");
-    } else c.sfx("pop");
-    if (a.crack) {
-      fragments++;
-      a.gone = true;
-      c.fx.burst(x, screen(h), "#e6c680", 10);
+      c.sfx(kitBoost ? "cloth" : jet ? "jet" : "boing", { vol: 0.55, pan: x / 360 - 1 });
+    } else {
+      const surface = a.amp ? "stepmetal" : climate === 4 || home === 15 ? "stepsnow" : climate === 2 ? "landstone" : "stepgrass";
+      c.sfx(surface, { vol: 0.5, pan: x / 360 - 1, pitch: Math.min(5, perfect) });
     }
     home = Math.max(home, Math.min(30, Math.floor(a.n / 15) * 15));
   }
@@ -228,6 +232,7 @@ export function ascent(c: GameCtx, radio = false) {
     t += dt;
     if (death) {
       death = Math.max(0, death - dt);
+      gust = Math.max(0, gust - dt);
       if (!death) {
         for (const pair of rows) for (const a of pair) if (a.n >= home) a.gone = false;
         cam = h = rows[home][0].h;
@@ -247,8 +252,8 @@ export function ascent(c: GameCtx, radio = false) {
       phase = Math.max(phase, 3);
       pulse = 1.9;
       c.extraCoins += 2;
+      c.sfx("coins");
       c.fx.burst(x, screen(h), glow[climate], 40);
-      c.sfx("good");
     }
     pulse = Math.max(0, pulse - dt);
     phase = Math.max(0, phase - dt);
@@ -262,14 +267,16 @@ export function ascent(c: GameCtx, radio = false) {
       x = (x + 720) % 720;
       aim = x;
       if (++wraps % 3 === 0) c.extraCoins++;
+      c.sfx(wraps % 3 ? "warp" : "coin", { vol: 0.45, pan: x / 360 - 1 });
     }
-    for (const n of [7, 22, 37]) {
+    if (!kit) for (const n of [7, 22, 37]) {
       const dx = 360 - x,
         r = Math.hypot(dx, rows[n][0].h - h);
       if (r < 174) {
         x += Math.sign(dx) * dt * (174 - r) * 1.6;
         if (!phase && r < 21) {
           if (armor) {
+            c.sfx("metal");
             armor = false;
             phase = 2;
           } else {
@@ -286,10 +293,6 @@ export function ascent(c: GameCtx, radio = false) {
       // intermediate platform while crossing to the tapped one.
       if (selected ? Math.abs(aim - x) > 32 : c.t - called < 4) return;
     }
-    if (gust > 0) {
-      gust -= dt;
-      x = clamp(x + dt * 284, 24, 696);
-    }
     const before = h;
     h += v * dt - (gravity * dt * dt) / 2;
     v -= gravity * dt;
@@ -305,16 +308,17 @@ export function ascent(c: GameCtx, radio = false) {
         const range = Math.hypot(h - y - 156, x - enemy(n));
         if (pulse > 1.47 && range < (1.9 - pulse) * 810 + 40) {
           sleeping.add(n);
+          c.sfx("flap", { pan: enemy(n) / 360 - 1 });
           c.fx.burst(enemy(n), screen(y) - 119, "#b2fcff", 15);
-          c.sfx("good");
         } else if (v < 0 && h > y + 156 && range < 57) {
           armor = true;
           sleeping.add(n);
           v = leap;
-          c.sfx("good");
+          c.sfx("squish");
           return;
         } else if (!phase && range < 58) {
           if (armor) {
+            c.sfx("metal");
             armor = false;
             phase = 2;
             continue;
@@ -432,16 +436,6 @@ export function ascent(c: GameCtx, radio = false) {
           if (!art(g, "bat", ex, ey + Math.sin(t * 9) * 5, 92, { rot: Math.sin(t * 5) * 0.12 })) oval(g, ex, ey, 37, 26, "#902d52");
         }
       }
-    if (kit) {
-      for (let i = 0; i < 3; i++) {
-        const a = rows[next][i],
-          w = kit.options[i],
-          u = a.x,
-          y = screen(a.h);
-        line(g, u, 300, u, y + 8, "#ffffffbb", 4);
-        c.item(g, w, w.emoji ? "w2p" : "w2e", u, 300, 96, { hl: +(c.hintOn && w === kit.target) });
-      }
-    }
     if (ready) {
       const u = pos(rows[home + 1][0], t),
         y = screen(rows[home + 1][0].h);
@@ -486,9 +480,19 @@ export function ascent(c: GameCtx, radio = false) {
     if (armor) ring(g, x, screen(h) - 37, 46, "#fc6");
     if (pulse > 1.47) ring(g, x, screen(h) - 37, (1.9 - pulse) * 810 + 40, "#c6fbff");
     if (gust > 0) txt(g, "→ → →", 360, 282, 46);
-    if (!death) runner(g, x, screen(h), t, "#19bab1", { at: x, vy: -v });
+    if (!death) runner(g, x, screen(h), t, "#19bab1", { at: x, vy: ready ? 0 : -v });
     slab(g, 22, 168, 150, 56, "#142e4b", 20);
     txt(g, "▲ " + top + "/" + summit, 97, 197, 28);
+    if (kit) {
+      for (let i = 0; i < 3; i++) {
+        const a = rows[next][i],
+          w = kit.options[i],
+          u = a.x,
+          y = screen(a.h);
+        line(g, u, 300, u, y + 8, "#ffffffbb", 4);
+        c.item(g, w, w.emoji ? "w2p" : "w2e", u, 300, 96, { hl: +(c.hintOn && w === kit.target) });
+      }
+    }
     if (death) txt(g, "↶  ⚑ " + home, 360, 527, 42);
   }
   onSurge(c, () => {
