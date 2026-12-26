@@ -629,7 +629,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    }
    if((op==='wait'||op==='release')&&Math.abs(s.vx)<.1||op==='pull'&&(s.hold>0||hold)){
     s.charge+=dt;
-    if(s.charge>=(arg??.38)){if(op==='release'){s.burden=false;s.released=s.clock}if(op==='pull')s.carry=k;if(op==='wait'&&goal()&&goals()[s.phase+1]?.[3]==='dash')s.race=goals()[s.phase+1][4]??3;earn();return}
+    if(s.charge>=(arg??.38)){if(op==='release'){s.burden=false;s.released=s.clock}if(op==='pull')s.carry=s.paired&&arg?'':k;if(op==='wait'&&goal()&&goals()[s.phase+1]?.[3]==='dash')s.race=goals()[s.phase+1][4]??3;earn();return}
    }else s.charge=0
   }else s.charge=0;
   if(op==='attract'&&Math.hypot(x-s.x,y-s.y)<2.8){coin(1);earn();return}

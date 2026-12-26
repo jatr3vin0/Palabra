@@ -395,10 +395,11 @@ for(const side of [-1,0,1]){
 // Isolate the treatment on the same safe ground, away from other hazards.
 let dressings=0
 for(const c of entries)if(!c.words)for(const room of c.sections)for(const task of room.words){
- for(const [, ,art,op,duration=.38] of task[3]){
+ for(const [, ,art,op,seconds] of task[3]){
   if(op!=='pull')continue
+  const duration=seconds??.38
   const course=structuredClone(entries.find(c=>c.id===25))
-  course.sections[0].words[0][3]=[[9,0,art,op,duration],[17,4,'bandage','take']]
+  course.sections[0].words[0][3]=[[9,0,art,op,seconds],[17,4,'bandage','take']]
   const marks=[],g=platform(course,1,k=>marks.push(k)),s=g.s
   Object.assign(s,{paired:true,engaged:true,x:9,y:0,ground:true,carry:'bandage'})
   g.down()
@@ -406,6 +407,7 @@ for(const c of entries)if(!c.words)for(const room of c.sections)for(const task o
   assert.equal(s.phase,0)
   for(let i=0;i<4;i++)g.step(1/120,0)
   assert.equal(s.phase,1,task[0])
+  assert.equal(s.carry,seconds?'':art)
   assert(!marks.includes('heartHit')&&!marks.includes('report'))
   dressings++
  }

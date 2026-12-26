@@ -5449,7 +5449,7 @@ function platform(course         ,seed       ,send                              
    }
    if((op==='wait'||op==='release')&&Math.abs(s.vx)<.1||op==='pull'&&(s.hold>0||hold)){
     s.charge+=dt;
-    if(s.charge>=(arg??.38)){if(op==='release'){s.burden=false;s.released=s.clock}if(op==='pull')s.carry=k;if(op==='wait'&&goal()&&goals()[s.phase+1]?.[3]==='dash')s.race=goals()[s.phase+1][4]??3;earn();return}
+    if(s.charge>=(arg??.38)){if(op==='release'){s.burden=false;s.released=s.clock}if(op==='pull')s.carry=s.paired&&arg?'':k;if(op==='wait'&&goal()&&goals()[s.phase+1]?.[3]==='dash')s.race=goals()[s.phase+1][4]??3;earn();return}
    }else s.charge=0
   }else s.charge=0;
   if(op==='attract'&&Math.hypot(x-s.x,y-s.y)<2.8){coin(1);earn();return}
@@ -6516,12 +6516,9 @@ function sideView(c                         ,g                            ,W    
  }else if(s.boat)paint(s.x,s.y-(s.vehicle==='raft'?.8:0),s.vehicle);
  if(s.boost&&!s.charge)box(X(s.x-1),Y(s.y+2),size*2*s.boost/.8,6,yellow);
  const [tx,ty,art,op,arg]=goal(),gx=riding?s.x:tx+s.pushed;
- if(s.paired&&op==='pull'&&arg&&s.charge&&painter){
-  const wind=s.charge/arg*Math.PI*4
-  c.save();c.translate(X(tx+.83*Math.cos(wind)),Y(ty+.91+.25*Math.sin(wind)))
-  c.rotate(.22*Math.sin(wind))
-  painter.prop(c,'bandage',size,size,t);c.restore()
- }
+ // Stand beside the patient so the robe never covers the dressing.
+ const treating=s.paired&&op==='pull'&&!!arg
+ const patient=tx+(s.tombs&&art==='mother'?-1:1)*1.54
  if(s.paired&&op==='gavel'&&painter&&X(tx)>-size*5&&X(tx)<W+size){
   const beat=Math.min(1,s.shock/1.32)
   c.save();c.translate(X(tx+3.35),Y(ty))
@@ -6610,7 +6607,7 @@ function sideView(c                         ,g                            ,W    
    const scale=objectiveScale(k,size*(s.level===2?.017:.015))
    // Preserve a visible silhouette when standing on a small pickup.
    const offset=s.level===2&&Math.abs(u-s.x)<.73&&Math.abs(floor-s.y)<1&&['arrowKey','squareKey','milk','egg','salt','leaves','relic','bread','soup','orange','wheat'].includes(k)?1.69:!lift&&!riding&&Math.abs(u-s.x)<.63&&Math.abs(floor-s.y)<.9&&['leaves','bread','coin','chain','seed','dust','key','apple'].includes(k)?1.74:0
-   at(X(u),Y(floor+lift+offset),riding?size*.02:scale,()=>draw(k,t))
+   at(X(treating&&m===op?patient:u),Y(floor+lift+offset),riding?size*.02:scale,()=>draw(k,t))
   }
   if(!s.trace&&alternatives.length)continue
   if(s.trace&&s.tombs&&['squareKey','arrowKey'].includes(k)&&caption('flecha')){if(caption(k==='arrowKey'?'flecha':'cuadrada')){box(X(u)-34,seen(Y(y+2.1))-14,68,21,shade,5);text(k==='arrowKey'?'flecha':'cuadrada',X(u),seen(Y(y+2.1)),13,cream)};continue}
@@ -6641,9 +6638,15 @@ function sideView(c                         ,g                            ,W    
  if(s.roots&&s.paired&&s.carry==='child'&&painter){
   c.save();c.translate(X(s.x-1.21*s.dir),Y(up+.08*Math.abs(Math.sin(t*11))))
   c.scale(s.dir,1);painter.prop(c,'cast:chico',size*1.2,size*1.58,t);c.restore()
- }else if(s.carry)paint(s.x,up+1.92,s.carry,.86);
+ }else if(s.carry&&!(treating&&s.charge))paint(s.x,up+1.92,s.carry,.86);
  if(s.charge)box(X(s.x-1),Y(up+2.35),size*2*Math.min(1,s.charge/(arg??.38)),6,yellow);
  world('flush',c,true)
+ if(treating&&s.charge&&painter){
+  const wind=s.charge/arg *Math.PI*4
+  c.save();c.translate(X(patient+.32*Math.cos(wind)),Y(ty+(art==='rabbit'?.39:.81)+.2*Math.sin(wind)))
+  c.rotate(.22*Math.sin(wind))
+  painter.prop(c,'bandage',size*.87,size*.87,t);c.restore()
+ }
  const dx=op==='toss'?arg :gx;
  if(!s.picking&&(s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),seen(Y(up+(s.carry?3:2.45))),27,cream);
  const px=X(gx),py=Y(aim)
