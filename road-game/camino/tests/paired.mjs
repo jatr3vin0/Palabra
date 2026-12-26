@@ -348,3 +348,19 @@ assert.equal(calls,7)
  assert(!marks.includes('heartHit')&&!marks.includes('report'))
  assert.equal(s.lives,hearts)
 }
+
+// The bread delivery ends beside a moving dish. One catch, even when
+// the child stops to listen under the tray for several passes.
+{
+ const marks=[],g=platform(entries.find(c=>c.id===22),1,k=>marks.push(k)),s=g.s
+ Object.assign(s,{paired:true,engaged:true,n:0,phase:2,x:34,y:3,ground:true,halo:0,carry:'bread'})
+ const hearts=s.lives
+ const dish=g.items[0].find(p=>p.art==='platter'&&p.x===37)
+ for(let i=0;i<600;i++)g.step(1/120,0)
+ assert(dish.taken)
+ const coins=s.coins
+ for(let i=0;i<1200;i++)g.step(1/120,0)
+ assert.equal(s.coins,coins)
+ assert.equal(s.lives,hearts)
+ assert(!marks.includes('heartHit')&&!marks.includes('report'))
+}

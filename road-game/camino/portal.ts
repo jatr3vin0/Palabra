@@ -20,6 +20,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12,hollow=setup.swift&&setup.id===13,peak=setup.swift&&setup.id===14,arbor=setup.swift&&setup.id===15,grim=setup.swift&&setup.id===16,lions=setup.swift&&setup.id===17,palace=setup.swift&&setup.id===18,valley=setup.swift&&setup.id===19,mist=setup.swift&&setup.id===20
  const palette=setup.swift&&[
   ['#affbff','#e4a2ff','#21164b'], // echo cave
+  ['#fff4c8','#ffbb51','#6d202c'], // supper
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -234,6 +235,33 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
      const aim=(sparks-3)*(wide?127:87)
      prop('gem',s.pick*212*(1-flight)+aim*flight,230-347*flight-96*beat,124,134,1,flight*7)
     }
+   }else if(setup.id===22){
+    land(22,setup.finale?4:0)
+    c.fillStyle='rgba(73,17,38,.34)';c.fillRect(L,T,FW,FH)
+    const foods=['bread','cheese','soup','apple','orange']
+    for(let j=0;j<12;j++){
+     const u=(s.travel*.032+j/12)%1,q=u*u
+     const dx=(j%2?1:-1)*(218+q*882),dy=-74+q*440+Math.sin(s.t*4+j)*37
+     const k=.55+q*1.35,a=Math.min(1,u*8,(1-u)*6)*(1-exit)
+     prop('plate',dx,dy+46*k,192*k,121*k,a,.24*Math.sin(s.t*4+j))
+     prop(foods[j%5],dx,dy,91*k,89*k,a,.28*Math.sin(j+3*s.t))
+    }
+    if(setup.finale){
+     const spread=wide?139:104
+     const people=['cast:fiel','cast:chico','cast:panadera','cast:hombre','cast:mujer']
+     for(let j=0;j<5;j++){
+      const seat=(j-2)*spread
+      const appear=Math.min(1,Math.max(0,score-j))
+      prop(people[j],seat,10+(1-appear)*77,121,j===1?138:203,appear,Math.sin(s.t*4+j)*.036,j>2)
+      prop('table',seat,85,spread*1.1,133)
+      if(j<sparks){
+       const f=hit&&j===sparks-1?flight:1
+       const dx=seat*f+s.pick*212*(1-f),dy=236*(1-f)-15*f-Math.sin(f*Math.PI)*186
+       prop('plate',dx,dy+23,129,79,1,(1-f)*3.14)
+       prop(foods[j],dx,dy,89,79,1,Math.sin(f*Math.PI)*1.1)
+      }
+     }
+    }else prop('cast:panadera',0,-25,171,207)
    }
   }else if(mist&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0
@@ -989,6 +1017,10 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  if(setup.swift&&setup.id===22&&painter){
+   c.save();c.translate(hx,hy+80+bob);c.rotate(s.lean*.25)
+   painter.prop(c,'plate',263,136,s.t);c.restore()
+  }
   if(mist&&painter){
    for(const side of [-1,1]){
     c.save();c.translate(hx+side*82,hy-24+bob+11*Math.sin(s.t*4+side));c.rotate(.21*s.lean)
