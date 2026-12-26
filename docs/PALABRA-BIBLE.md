@@ -84,6 +84,7 @@ TanStack Start + React 19 + Tailwind 4 + Bun + Vite 7. The quest is a **custom C
 | Great moments, map, castle, armory | `StagePage.tsx`, `ResultPage.tsx`, `WorldMap.tsx`, `palace.ts`, `Armory.tsx` + `armoryStage.ts`, `Guards.tsx`, `Bakery.tsx` |
 | Pictures | `pictos.ts` (word pictures), `art.ts` (things), `cast.ts` (story people), `hero.ts` + `skin.ts` + `stand.ts` (hero and armor), `roadart.ts` (roads), `emo.ts` (no phone emoji anywhere), `scripts/pics/`, `scripts/hero-art/`, `scripts/art/` |
 | Sounds | `sound.ts` + `data/sfx.json`, `games/soundkits.ts`, `paths/roadsound.ts`, `docs/SOUNDS.md` |
+| Music | `music.ts` (which place plays what, how loud), `public/music`, `scripts/music/pieces.txt` + `build.py`; inspector `scripts/inspect/music.cjs` |
 | Shared frame of the 55 games | `games/screen.ts` (upright / sideways), `coach.ts` + `radio.ts` (what the voice says), `padStart.ts`, `surge.ts`, `playHelp.ts`, `dock.ts` |
 | **Inspectors** (`scripts/inspect/`) | `games.cjs` (answers blank, covered, cut, tiny, mute), `ten.cjs` (photos of the ten levels), `peek.cjs` (answer shown before the player acts), `taught.ts` + `taught.cjs` (a beginner is never asked what he has not met), `bar.cjs` (all words through the word bar), `bare.cjs` (Spanish without help), `screens.cjs` (the 32 app screens), `paths.cjs` + `roadbar.cjs` (40 roads), `safari.py` (the same in Safari's engine), `avatars.cjs`, `armor.cjs`, `stretch.cjs`, `pictures.cjs`, `slow.cjs`, `level.cjs`, `album.sh` |
 | Voice pipeline | `scripts/voice.sh`, `gen-voice-clips.ts`, `scripts/voice-f5/*`, `voice-check.py`, `colab/palabra_voice.ipynb` |
@@ -293,6 +294,12 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 | 5f | **THE COMPLETE CHECK** (owner, 26 Dec: "make sure all 55 games, all 10 levels in it and all 40 paths are fully updated and bug free. That you didn't miss any. Don't guess but check everything"); list below, "THE COMPLETE CHECK" | every line of that list is ticked, each with its number (checked of how many), nothing assumed from a sample |
 | 6 | **Release:** web address, progress kept safe, real iPhone and Android, music, native-speaker check of 1,177 meanings, picture licence settled (see 5b), a few families | families finish stops 1–3 without help |
 | 7 | **Later (owner, 26 Dec): short story videos** that he will add himself, one for a stretch of the story; the game keeps a place for them (a story card can play a video) | not now; "right now, just focus on making the game very nice and modern feel with great graphics and art and bug free" |
+
+**Step 6, part a, the music: BUILT 26 Dec** (before the complete check, so that it is checked with everything else). 31 whole pieces by Kevin MacLeod (medieval, folk, harp, lute, strings; CC BY 4.0, the credit stands in the settings), chosen by the kind of place: every one of the 40 roads by its land, every one of the 55 games calm or lively, the map, villages, palace and armory, the Cross, the Celestial City; an exam is quiet.
+- The Spanish is always on top: 12 dB under the voice while playing, 23 dB under it while somebody speaks, back slowly after half a second; a little is taken out of the music where the voice lives.
+- No short loops: a piece ends, five seconds of quiet, then another one of the same place; a piece that was left goes on where it stopped. Leaving the app stops it at once. Its own button in the settings (Música: sí / no), apart from the sounds.
+- One piece is about 0.8 MB, only the last two stay open. No signal: the game goes on without music.
+- `music.cjs`: map, palace, armory, Cross, City, 55 of 55 games, 40 of 40 roads: 0 faults. To do: the owner hears it on the phone and says which pieces fit and which do not (one line each in `music.ts`).
 
 **Step 1 is built** (2026-12-24, in `path-link`): `src/quest/loop.ts` is the only place that decides "what is next" (`nextStep()`); `WorldMap.tsx` = the travel map; words met on a road join the pool at once (`store.pool()`), new words come in teaching order. A new player is on the first road two taps after opening. Test: `loop.cjs` (title → road → three games → next road → map, both ways).
 
