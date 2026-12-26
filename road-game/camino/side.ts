@@ -167,7 +167,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  function near(x:number,y:number,r=1.23){return Math.abs(s.x-x)<r&&Math.abs(s.y-y)<1.1}
  // Even a tap should clear a standard two-unit ledge. A long press
  // still gives the full arc, and releasing a boost still trims it.
- function releaseJump(){if(s.jumps&&s.v>4)s.v*=s.jumps===1&&s.v<=11.7?.88:.79}
+ function releaseJump(){if(s.jumps&&s.v>4)s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
  function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  function down(){
   if(s.done||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil)return;
@@ -219,7 +219,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     case 'route':if(s.dir>0)s.water=0;else s.highExit=true;break;
     case 'dive':s.carry=k;if(k==='chest')coin(9);break;
     case 'spout':if(s.y>.5){refused('Baja a la base del chorro');return}s.ladder=arg!;s.x=x;return;
-    case 'board':if(tide()<.08){refused('Espera la balsa');return}s.raftY=y;s.vehicle=k;s.boat=arg!;s.x=x;s.y=y;return;
+    case 'board':if(!s.paired&&tide()<.08){refused('Espera la balsa');return}if(s.paired)send('splash');s.raftY=y;s.vehicle=k;s.boat=arg!;s.x=x;s.y=y;return;
     case 'date':s.x=x;s.lift=true;s.ladder=arg!;return;
     case 'belt':s.belt=x;s.carry='';return;
     case 'freeze':s.frozen=true;break;
@@ -457,7 +457,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -532,6 +532,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if((x+s.pushed-arg!)*d>=0){if(k==='statue')s.steady=true;if(k==='barrel')s.clean=5;if(k==='crate')s.hatch=true;earn();return}
    }
   }
+  if(s.bath&&s.paired&&op==='board'&&s.ground&&near(x,y,.64)){down();return}
   // The landing bell and the plane are on the same runway. Running
   // through both after choosing avión is sufficient, even with no hand.
   if(s.court&&s.paired&&!s.n&&(op==='use'||op==='ferry')&&near(x,y,.58)){

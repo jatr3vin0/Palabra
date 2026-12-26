@@ -16,9 +16,9 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
  let gate=gates[0],turn=0,chain=0
  const two=()=>gate.options.length===2
  const laneOf=(index:number)=>two()?(index?1:-1):index-1
- const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8
+ const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8,bath=setup.swift&&setup.id===9
  let sparks=0,heading=1
- const [glow,warm,deep]=forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -63,6 +63,10 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(bath&&setup.finale&&turn>=gates.length-5){
+    sparks++
+    setup.lose(turn===gates.length-1?'bell':'splash')
+   }
    if(forge&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose(turn===gates.length-1?'bell':'grow')
@@ -142,7 +146,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -168,6 +172,34 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
+  if(bath&&painter){
+   const open=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.93):0
+   const lifted=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
+   c.save();c.translate(L,T);painter.back(c,FW,FH,9,0,Math.sin(s.t*.45)*92,.31)
+   c.fillStyle='rgba(8,36,69,'+(.58-.43*open)+')';c.fillRect(0,0,FW,FH);c.restore()
+   painter.pool(c,L,portalEye+56,FW,FH,128,Math.sin(s.t)*53,s.t,'water')
+   const mid=W/2,foot=portalEye+98
+   c.save();c.translate(mid,foot)
+   painter.prop(c,'fountain',290+open*145,220+open*145,s.t);c.restore()
+   // Ripples run out from the fountain. Each of the last words
+   // opens a new spout, lifting its own flower through the spray.
+   for(let j=0;j<5;j++){
+    const x=mid+([0,-1,1,-2,2][j])*149
+    const high=Math.min(1,Math.max(0,lifted-j))
+    const y=foot-35-(j===0?96:0)-high*(180+Math.sin(s.t*4+j)*33)-open*110
+    if(high>0||!j)painter.jet(c,x,foot,y,46+high*32,s.t)
+    if(j||high>0){
+     c.save();c.translate(x,y+14)
+     painter.prop(c,'lily',100+high*50,100,s.t);c.restore()
+    }
+   }
+   for(const side of [-1,1])for(let j=0;j<6;j++){
+    const f=(s.travel*.11+j/6)%1,x=mid+side*(290+f*f*540)
+    if(x<L-90||x>L+FW+90)continue
+    c.save();c.translate(x,foot+f*f*570);c.globalAlpha=Math.min(1,f*6,5*(1-f))
+    painter.prop(c,'lily',67+f*153,158,s.t);c.restore()
+   }
+  }
   if(forge&&painter){
    const open=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.91):0
    const fed=setup.finale?Math.max(0,sparks-(s.phase==='hit'&&s.right?1-portalEase(age/.42):0)):0
@@ -496,7 +528,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||forge||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -570,6 +602,11 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  if(bath&&painter){
+   painter.jet(c,hx,T+FH,hy+41+bob,114,s.t)
+   c.save();c.translate(hx,hy+85+bob);c.rotate(.12*s.lean)
+   painter.prop(c,'lily',235,147,s.t);c.restore()
+  }
   if(forge&&painter){
    c.save();c.translate(hx,hy+52+bob);c.rotate(.1*s.lean)
    painter.prop(c,'art:grate',169,65,s.t)
