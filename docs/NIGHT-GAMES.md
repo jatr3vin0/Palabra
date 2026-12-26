@@ -10,7 +10,7 @@
 | simon | ✓ | ✓ | | | simon: ten different levels, hold the bridge with an ordered drum reply |
 | frases | ⚠ | ⚠ | | | frases: ten different levels, ring the crossing bell to brace the next bridge |
 | ahorcado | ⚠ | ⚠ | | | ahorcado: ten different levels, spell the rescue and land the balloon on a moving deck |
-| laberinto | ✓ | | | | laberinto: own sounds, clean field |
+| laberinto | ✓ | ⚠ | | | laberinto: ten different levels, break the final seal |
 | empuja | ✓ | | | | empuja: own sounds, clean field |
 | escalada | ✓ | | | | escalada: own sounds, clean field |
 | columnas | ✓ | | | | columnas: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Laberinto level 10, engine.ts:354–360 and sound.ts:47–51,68–73. In a fresh WebKit context play to the third floor. Instrument session.sfx and AudioBufferSourceNode.start. All three crystal calls, the blast and the harp were requested. Only two shatters and neither special finish recording started on the first normal-speed run. On two warm replays all five started each time. Preload game-specific recordings as well as kit aliases after sounds.bin is ready. BIG also drops the volume and pan sent for shatter, so pass the options through.
 
 - Intermittent WebKit “ResizeObserver loop completed with undelivered notifications.” Ahorcado phone levels 5 and 6 around results, also level 1 sideways after the win. No observer in rope.ts. Check Fit.tsx:9, games/screen.ts:292 and QuestApp.tsx:431 with an observer trace while the results panel mounts. Compare sizes before writing dimensions back, and defer feedback into the next frame. Three instrumented runs did not reproduce so the exact callback is unconfirmed.
 
@@ -341,3 +343,28 @@ Manually popped T R E S, tapped the star as the plumb line crossed it and saw th
 Normal-speed WebKit voice traces after the first call at levels 1 and 10 showed 7/7 and 15/15 playing and ended, no voice overlap, 17–47 ms to playing. In the level 1 run all seven recorded pops during speech started with a 0.36 mixer gain target. Verified the reduced setting, not the perceived loudness on an iPhone. The first takeoff and landing were not logged in that run, consistent with the shared audio warmup issue. The kit adds wind, a release flap, wooden landing, sleigh bells over ice, water on boats and sparkle for a clean drop.
 
 Final 140/140 contracts, tap 10/10 spelling the call from painted letters, WebKit phone 10/10 with atlas preflight correction. Inspected all 40 phone pictures, 24 extra L5/6 captures, both ten sheets and both finales. No FAST, no stretch, no src diagnostics, no reckless wins. Three additional L10 inspections found no cut. Upright and no-picture inspections clean. All three sideways inspections flag the shared confirmation clipping. The normal-speed 1/5/10 WebKit wins and losses worked both ways but the L1 sideways win still logged a shared resize error. Earlier phone runs flagged the same error at 5 and 6. Three separate L5 replays passed, L6 passed twice then reproduced, then three instrumented L6 runs passed. Keep flagged. The quick driver beats the first two stages under a minute and can finish before the first bat comes close.
+
+### Laberinto · Break the final seal
+
+Before, reviewed both orientations at 1/5/10 through win and loss. I tapped puente and tres on the first floor, launched through a wall and had to infer what the tiny rings meant. Pairs of levels shared the same enemies, the top guard could jump across a corridor, and all 20 direct route runs reached quota before the final crystal sequence. The level 9 upright route lost a heart despite correct choices. Considered a chase back to the entrance, a rotating maze or breaking the last seal with a word after the crystal run. Chose the seal so the patrol race builds to the Spanish decision without forcing a return trip through old corridors.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Hedge garden, blinking sentries, no thorns | yes | 51 | 3 |
+| 2 | Meadow beetles, thorn alarm and paired cover | yes | 46 | 3 |
+| 3 | Cave bats hover at the center then swing out | yes | 60 | 3 |
+| 4 | Stone fort, crossing knights turn smoothly in two lanes | yes | 57 | 3 |
+| 5 | Ice ghosts reverse across the start lane, long first crystal crossing | yes | 67 | 3 |
+| 6 | River crabs sweep out of phase, first crystal at far left | yes | 67 | 3 |
+| 7 | Metal grid, robots and staggered alcoves, return across the hall | yes | 75 | 3 |
+| 8 | Rooftop snakes, alternating pillars and a right edge crystal | yes | 78 | 3 |
+| 9 | Blue dragon brick maze, split barricades, full left-to-right run | yes | 82 | 3 |
+| 10 | Gold citadel, red dragons, reversed full crossing and explosive escape | yes | 81 | 3 |
+
+Each successful breach launches the hero through the wall. A touched picture takes priority over a resting thumb. After the flood, three crystals shatter and expose the last three chests. The final word sends the hero straight through the door. A blind armored run won L4 with eight mistakes during development. A trap now shuts a visible bolt that costs one correct chest to reopen. Only the engine scores the answer. Moved the lock display after seeing the gold doorway hide it on my phone-sized run with viaje, patio, a deliberate mistake on persona and recovery with casa.
+
+Three repeat armored suites passed 210/210 and 500 blind attempts produced no wins. A forced mistake then recovery won 20/20 through all floors, one extra match each. One L9 recovery also lost a patrol heart. Direct WebKit routes won 20/20 without damage. Normal-speed wins and losses at 1/5/10 in both orientations before the last lock display adjustment. The first two rounds are short on direct routes. Later patrols share some movement patterns. L9 can take longer than L10 with different chest positions.
+
+Footsteps follow the floor material. Alarm whistle, shield, gate, crystal, explosion and harp follow their events. All 502 sampled buffer starts had signal in running WebKit contexts across ten levels. Normal-speed L10 logged 15/15 subsequent calls playing through, 25–115 ms to start and no voice overlap. The opening call was outside this trace. Cold starts still miss special sounds, see For Claude. Device loudness and pronunciation unverified.
+
+Final 140/140 contracts, 10/10 WebKit tap and 10/10 phone with atlas preflight correction. Rotating 75 ms after tapping a picture retained the correct selection and all three hearts at all ten levels. Viewed both ten sheets, all 40 phone shots, the two final choices and escapes, and the bolt after the display fix. Six clean inspections, no missing pictures in the text fallback check, no stretch, no FAST, no src diagnostics and no reckless wins. Flagged for first-play audio.
