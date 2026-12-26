@@ -47,6 +47,8 @@ export function warmSounds(): void {
     for (const e of ["touchend", "pointerup", "keydown"]) window.addEventListener(e, wake, { capture: true, passive: true });
   } catch { ac = null; }
 }
+/** The mixer itself (the music plays through it too: music.ts). */
+export const mixer = (): AudioContext | null => ac;
 /** Opens the recordings a game is about to need, so the first one is not late. */
 export function preload(names: string[]): void { for (const n of names) for (let i = 0; i < (TAKES[n]?.length ?? 0); i++) open(n, i); }
 function open(name: string, i: number): AudioBuffer | null {

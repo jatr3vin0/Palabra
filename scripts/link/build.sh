@@ -12,7 +12,7 @@ for b in json.load(open('public/voice-clips/manifest.json'))['clips'].values():
 P
 bunx vite build -c vite.quest.config.ts --base=./ --outDir "$WORK/site" > "$WORK/site.log" 2>&1 || { tail "$WORK/site.log"; exit 1; }
 mkdir -p $D/assets $D/v; cp $WORK/site/assets/quest-*.js $WORK/site/assets/quest-*.css $WORK/site/assets/road.gen-*.js $D/assets/; cp public/favicon.png $D/ 2>/dev/null || cp dist-preview/favicon.png $D/
-cp -r public/pictos public/hero public/sfx $D/; rm -f $D/hero/stage-*.webp
+cp -r public/pictos public/hero public/sfx public/music $D/; rm -f $D/hero/stage-*.webp
 python3 - $D <<'P'
 import json,re,os,sys,glob
 S=os.environ['WORK'];D=sys.argv[1]+'/';C='public/voice-clips/'

@@ -15,3 +15,6 @@ Each game's own sounds: `src/quest/games/soundkits.ts` and the `c.sfx("name")` c
 - *Checked by* `scripts/inspect/paths.cjs`: a line SOUNDS for every run, and a warning when no steps are heard or one sound repeats like a machine gun.
 
 **The app's own screens:** every button clicks (`QuestApp.tsx`), a card opens with a turned page (`Card.tsx`), steps on the map (earth) and in the palace (stone), the two lions growl at the gate.
+
+## The music
+31 pieces by Kevin MacLeod (incompetech.com), Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/): shortened, one channel, evened out in loudness, a little less between 1.5 and 4 kHz. The credit must stay in the settings page. List: `scripts/music/pieces.txt`; which place plays what and how loud: `src/quest/music.ts`; check: `scripts/inspect/music.cjs`.

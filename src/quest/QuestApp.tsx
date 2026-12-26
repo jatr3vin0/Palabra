@@ -41,6 +41,7 @@ import { canTravelOn, commit, cefrNow, metCount, currentUnit, ladder, markSeen, 
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
+import { music, musicOn, musicState, musicSwitch } from "./music";
 import { captions } from "./games/caption";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
 import { annotateSpeakable, sayTarget } from "./speakable";
@@ -235,7 +236,10 @@ export function QuestApp(): ReactNode {
   /** The "?" of the games (playHelp.ts): the game whose help page is open. */
   const [asking, setAsking] = useState<string | null>(null);
   useEffect(() => { const on = () => setAsking(document.body.dataset.palHelp ? (eng.current?.session?.def.id ?? null) : null); window.addEventListener("palabra:help", on); return () => window.removeEventListener("palabra:help", on); }, []);
-  const [meet, setMeet] = useState<{ lesson: Lesson; go: () => void; exit?: () => void } | null>(null);
+  const [meet, setMeet] = useState<{ lesson: Lesson; go: () => void; exit?: () => void; game?: string } | null>(null);
+  // The music follows the player: one piece for each kind of place (music.ts).
+  const place = screen === "boot" || screen === "title" ? "map" : pathRun ? `road:${pathRun.k}` : cross ? "cross" : celeste ? "city" : worldMap ? "game:aventura" : meet?.game ? `game:${meet.game}` : screen === "play" || screen === "result" ? `game:${curGame}` : screen === "palace" || shop || forge ? "palace" : screen === "village" ? "village" : "map";
+  useEffect(() => { music(place); }, [place]);
   const lost = useRef<string | null>(null); // the game he has just lost: the words that beat him are shown once more
   const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1, told = false) => {
     const e = eng.current, def = GAME_BY_ID[id];
@@ -245,7 +249,7 @@ export function QuestApp(): ReactNode {
     if (lesson) {
       setDialog(null); setPicker(false); setResult(null);
       if (lesson.how.length) { S().told = { ...S().told, [id]: (S().told?.[id] ?? 0) + 1 }; commit(); }
-      setMeet({ lesson, go: () => startGame(id, focus, mission, level, true) });
+      setMeet({ lesson, game: id, go: () => startGame(id, focus, mission, level, true) });
       return;
     }
     if (focus) { focusRef.current = focus; missionRef.current = mission ?? null; }
@@ -383,7 +387,7 @@ export function QuestApp(): ReactNode {
     if (S().gender) goHub();
     else { e.setScene(fullView(new TitleScene())); setScreen("title"); }
     (window as unknown as { __quest: unknown }).__quest = {
-      play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true), launch: startGame, hub: goHub, engine: e,
+      music: musicState, play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true), launch: startGame, hub: goHub, engine: e,
       session: () => e.session, solve: () => (e.session?.scene ?? e.scene)?.solve?.(), save: S,
       scene: () => e.scene, games: GAMES.map((g) => g.id), silenced: () => [...silenced], captions, tell: say, gear: giveGear, fresh: (at: number) => { resetAll(); resetEngage(); Object.assign(S(), { gender: "boy", route: at, cross: true, basics: at ? 1 : 0 }); for (let i = 0; i < at; i++) for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } commit(); }, known: (id: string) => !isNew(rec(id)), met: (line: string) => pieces(line).map((p) => [p.es, p.word ? (isNew(rec(p.word.id)) ? 0 : 1) : 2]), plates: platesNow, sounds: soundLog, words: ALL_WORDS, ready: () => e.ready,
       arrive: (i: number) => arrive(i), learn: (i: number) => { for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } hub.current?.refresh(); }, villages: VILLAGES, stations: STATIONS, route: () => route(), openStation: (i: number) => { hub.current?.setFrozen(true); setStation(i); atRef.current = i; }, travel: (k: number) => { startRoad(k); },
@@ -838,12 +842,13 @@ export function QuestApp(): ReactNode {
                     <button key={l} className={`${btn} ${S().immersion === i ? "bg-emerald-500 text-white" : "bg-white text-slate-700"} !text-[22px]`} onClick={() => { S().immersion = i as 0 | 1 | 2 | 3; commit(); re(); }}>{l}</button>
                   ))}
                 </div>
-                <div className="mt-4 flex justify-center gap-3">
+                <div className="mt-4 flex flex-wrap justify-center gap-3">
                   <button className={BTN2} onClick={() => { S().muted = !S().muted; commit(); re(); say(sayAs(S().muted ? "Sonidos: no" : "Sonidos: sí")); }}>{S().muted ? "🔇 Sonidos: no" : "🔊 Sonidos: sí"}</button>
+                  <button className={BTN2} onClick={() => { const on = musicSwitch(); commit(); re(); say(sayAs(on ? "Música: sí" : "Música: no")); }}>{musicOn() ? "🎵 Música: sí" : "🎵 Música: no"}</button>
                   <button className={BTN2} onClick={() => { S().pad = S().pad === "arrows" ? "stick" : "arrows"; commit(); re(); say(sayAs(S().pad === "arrows" ? "Mando: flechas" : "Mando: palanca")); }}>{S().pad === "arrows" ? "⬆️ Mando: flechas" : "🎮 Mando: palanca"}</button>
-                  <button className={BTN2} onClick={() => { S().slow = !S().slow; setClipRate(S().slow ? 0.8 : 1); commit(); re(); say("Hola"); }}>{S().slow ? "🐢 Voz lenta: sí" : "🐇 Voz lenta: no"}</button>
+                  <button className={BTN2} onClick={() => { S().slow = !S().slow; setClipRate(S().slow ? 0.8 : 1); commit(); re(); say("hola"); }}>{S().slow ? "🐢 Voz lenta: sí" : "🐇 Voz lenta: no"}</button>
                 </div>
-                <div data-en className="mt-4 text-center text-[14px] leading-tight text-slate-500">Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0)</div>
+                <div data-en className="mt-4 text-center text-[14px] leading-tight text-slate-500">Music: Kevin MacLeod (incompetech.com), CC BY 4.0, shortened and evened out. Sounds: Kenney (CC0), VCSL (CC0), Oculus Audio Pack 1 by Oculus VR, LLC (CC BY 4.0)</div>
                 <div className="mt-4 flex justify-center gap-3">
                   <EraseButton />
                   <button className={`${BTN2} !text-[22px]`} onClick={() => { setSettings(false); setParent(true); }}>👪 Padres</button>

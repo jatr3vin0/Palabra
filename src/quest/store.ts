@@ -40,6 +40,8 @@ export type Save = {
   last: Record<string, number>;
   immersion: 0 | 1 | 2 | 3; // 0 = English glosses shown … 3 = none
   muted: boolean;
+  /** the music; missing = on (music.ts) */
+  music?: boolean;
   y?: number; // last position on the road
   villages?: Record<string, string[]>; // words touched per village
   pn?: number; // plays begun, for the parts of a heart (bag.ts)

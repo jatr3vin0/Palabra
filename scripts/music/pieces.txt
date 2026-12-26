@@ -1,0 +1,33 @@
+# The music (all by Kevin MacLeod, incompetech.com, CC BY 4.0: the credit must stay in the settings page).
+# name | file | from (s) | length (s)      -> scripts/music/build.py -> public/music/<name>.mp3 ; which place plays which piece: src/quest/music.ts
+teller | teller-of-the-tales | 0 | 170
+folk | folk-round | 4 | 165
+thatched | thatched-villagers | 0 | 165
+pippin | pippin-the-hunchback | 0 | 165
+feast | master-of-the-feast | 0 | 165
+guild | minstrel-guild | 0 | 165
+lute | suonatore-di-liuto | 0 | 144
+queen | court-of-the-queen | 0 | 165
+vale | ascending-the-vale | 0 | 165
+canon | canon-in-d-major | 0 | 165
+thaxted | thaxted-holst | 0 | 153
+oldroad | old-road | 0 | 114
+skye | skye-cuillin | 0 | 165
+achaidh | achaidh-cheide | 0 | 134
+celtic | celtic-impulse | 0 | 158
+avalon | shores-of-avalon | 0 | 165
+shore | on-the-shore | 0 | 101
+enchanted | enchanted-valley | 0 | 165
+magic | magic-forest | 0 | 165
+midnight | midnight-tale | 0 | 162
+owl | night-of-the-owl | 0 | 165
+lament | lord-of-the-land | 0 | 165
+bazaar | mystery-bazaar | 0 | 158
+desert | ibn-al-noor | 0 | 165
+frost | frost-waltz | 0 | 135
+builder | the-builder | 0 | 118
+marty | marty-gots-a-plan | 0 | 165
+plant | professor-and-the-plant | 0 | 141
+gaslamp | gaslamp-funworks | 0 | 149
+weasel | scheming-weasel-slower-version | 0 | 111
+hero | call-to-adventure | 0 | 165

@@ -8,7 +8,7 @@ if command -v bunx >/dev/null 2>&1; then RUN="bunx"; else RUN="npx --no-install"
 if command -v bun >/dev/null 2>&1; then bun scripts/check-words.ts; else echo "(bun not found: skipping the word check)"; fi
 $RUN vite build -c vite.quest.config.ts
 mv dist-quest/quest.html dist-quest/index.html
-cp -r public/voice-clips public/icons public/hero public/pictos public/sfx public/favicon.png dist-quest/
+cp -r public/voice-clips public/icons public/hero public/pictos public/sfx public/music public/favicon.png dist-quest/
 # Cloudflare Pages: long cache for the hashed bundle and the (immutable, hash-named) voice clips; always-fresh html + manifest
 cat > dist-quest/_headers <<'H'
 /assets/*
