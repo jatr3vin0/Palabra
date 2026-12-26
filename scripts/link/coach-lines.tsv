@@ -1,0 +1,2117 @@
+¡Lo lograste! Sigue el camino.	fixed
+Una sala secreta.	fixed
+Vuelve a intentarlo.	fixed
+Un portal de luz. Escucha la palabra y entra por su puerta.	fixed
+Se abrió el suelo.	fixed
+Entras en el mundo del espejo.	fixed
+Sales del mundo del espejo.	fixed
+Bajas por el pozo.	fixed
+Sales del pozo.	fixed
+Anochece	fixed
+Cambia	fixed
+Difícil	fixed
+Enciende	fixed
+Apaga	fixed
+Espinas	fixed
+Gira a la derecha	fixed
+Gira a la izquierda	fixed
+La campana	fixed
+La isla se hunde	fixed
+La verdad está a la derecha	fixed
+Lanza	fixed
+Llena	fixed
+Pronto	fixed
+Rescata	fixed
+Rápido	fixed
+Se abre	fixed
+Se cierra	fixed
+Se hunde	fixed
+Se marchita	fixed
+Toda la fruta	fixed
+Tres panes	fixed
+El viajero está a salvo	fixed
+¡Agáchate!	fixed
+¡Ahora!	fixed
+¡Alto!	fixed
+¡Amanecer!	fixed
+¡Arriba!	fixed
+¡Avalancha!	fixed
+¡Cae!	fixed
+¡Cerramos!	fixed
+¡Cuidado!	fixed
+¡Cuidado, arriba!	fixed
+¡Despierta!	fixed
+¡Escucha!	fixed
+¡Eternidad!	fixed
+¡Fuera!	fixed
+¡Guardianes!	fixed
+¡La llave!	fixed
+¡Ya llueve!	fixed
+¡Mi bolsa!	fixed
+¡Orden!	fixed
+¡Permiso!	fixed
+¡Un pez!	fixed
+¡Pisa!	fixed
+¡Por aquí!	fixed
+¡Ruido!	fixed
+¡Se levanta!	fixed
+¡Se mueve!	fixed
+¡Sube rápido!	fixed
+¡Ven!	fixed
+¡Ve!	fixed
+¡Viene el agua!	fixed
+¡Vienen!	fixed
+¡Viento!	fixed
+¡Ya!	fixed
+¡Dardo!	fixed
+¡Carro por la izquierda!	fixed
+¡Carro por la derecha!	fixed
+¡Aquí!	fixed
+¡Allá!	fixed
+¡Excelente!	fixed
+Dos regalos.	fixed
+Un último regalo.	fixed
+¡Izquierda!	fixed
+¡Derecha!	fixed
+¡Fuego!	fixed
+¡Huevo!	fixed
+Baja por la gota.	rare <= Baja por la gota
+La planta se seca. Riega de nuevo.	rare <= Se marchita · Riega de nuevo.
+Cruza sin parar.	rare <= Cruza sin parar · Las hojas se marchitan.
+Recoge agua junto a la fuente.	rare <= Recoge agua junto a la fuente.
+Recoge el néctar.	rare <= Recoge néctar o descansa en el polen.
+Recoge las tijeras.	rare <= Recoge las tijeras.
+Vuelve a la escalera de la izquierda.	rare <= Terraza baja · Vuelve a la escalera de la izquierda.
+Salta sobre todos los cristales.	rare <= Difícil · Salta sobre cada grupo de nitro.
+Lleva o deja la carga.	rare <= Lleva o deja la carga · Acción
+¡Se mueve al temblar! Salta al otro lado.	rare <= ¡Se mueve al temblar! Salta al otro lado.
+Salta sobre el escarabajo.	rare <= Alto · Salta sobre el escarabajo
+Lleva o suelta la antorcha antes de tomar la llave.	rare <= Lleva o suelta la antorcha antes de tomar la llave.
+¡Cruza ahora!	rare <= ¡Cruza ahora!
+El león ruge. Protégete.	rare <= Rugido · Mantén Acción
+Ayuda al viajero.	rare <= ← Viajero · Acción
+Entra o espera.	rare <= Acción · dentro o espera
+Entra en el primer piso.	rare <= Piso primero · Acción
+Entra en el segundo piso.	rare <= Piso segundo · Acción
+Entra en el tercer piso.	rare <= Piso tercero · Acción
+Entra por la puerta.	rare <= Entra por la puerta · Acción
+Sube por dentro. Cuidado con la lámpara.	rare <= Sube por dentro. Cuidado con la lámpara.
+Recupera el corazón.	rare <= Recupera el corazón
+Entra bajo la campana.	rare <= Entra bajo la campana
+Toma la piedra blanda.	rare <= Toma la blanda · Acción
+Tienes sueño. La izquierda es la derecha.	rare <= Sueño · Izquierda y derecha se invierten.
+Sube con cuidado al vientre del gigante.	rare <= Sube con cuidado al vientre del gigante.
+Vuelve al polvo.	rare <= Vuelve al polvo · Acción
+Vuelve y empuja el barril.	rare <= Vuelve y empuja el barril
+Saca la raíz.	rare <= Mantén Acción · saca la raíz
+Vuelve al fuego.	rare <= Vuelve al fuego ←
+Tira de la cuerda para levantar los peldaños.	rare <= Tira de la cuerda para levantar los peldaños.
+Evita las espinas.	rare <= Izquierda · Evita las espinas.
+Regresar cuesta una vida.	rare <= Regresa cuesta una vida.
+No creas al cartel. Escucha la trampa.	rare <= No creas al cartel. Escucha la trampa.
+Corre. El suelo se cae detrás de ti.	rare <= Largo · Corre. La tierra cede detrás.
+Toma hielo.	rare <= Toma hielo · Acción
+Golpea el dieciocho de un salto.	rare <= Golpea el dieciocho de un salto.
+Golpea el doce de un salto.	rare <= Golpea el doce de un salto.
+Golpea el veinte de un salto.	rare <= Golpea el veinte de un salto.
+Recoge fruta. Déjala en la cesta antes de saltar el canal.	rare <= Recoge fruta. Déjala en la cesta antes de saltar el canal.
+Salta a la salida.	rare <= Salta a la salida →
+Hay un premio a la izquierda. La salida está a la derecha.	rare <= ← Gracia opcional · Salida →
+¡Izquierda! Esquiva y gira cuando ataque.	rare <= ¡Izquierda! Mira los pies. Esquiva y gira cuando ataque.
+¡Derecha! Esquiva y gira cuando ataque.	rare <= ¡Derecha! Mira los pies. Esquiva y gira cuando ataque.
+Izquierda para luchar. Derecha para saltar.	rare <= Izquierda para luchar. Derecha para saltar.
+Salta los dos pozos y las espinas.	rare <= Salta los dos pozos y las espinas.
+Repite la melodía o vuelve a las notas.	rare <= Repite con Acción o vuelve a las notas.
+Escucha el violín.	rare <= Escucha el violín.
+Repite la melodía.	rare <= Repite la melodía
+Cruza el puente.	rare <= Cruza el puente.
+¡Agárrate! A la derecha.	rare <= ¡Agarra! derecha
+¡Agárrate! A la izquierda.	rare <= ¡Agarra! izquierda
+¡Ya! Salta.	rare <= Ya · Salta.
+Esta no es la cumbre. Sigue subiendo.	rare <= Falsa cumbre · Recupera el paso.
+Atrapa la carta de casa.	rare <= Atrapa la carta de casa.
+Atrapa la carta de pan.	rare <= Atrapa la carta de pan.
+Atrapa la carta de llave.	rare <= Atrapa la carta de llave.
+Estás mareado. La izquierda es la derecha.	rare <= Mareo · Dirección invertida.
+Salta para soltar la balsa.	rare <= Rocas · Salta para soltar la balsa.
+Busca la llave redonda.	rare <= Busca la llave redonda.
+Busca la llave con la flecha.	rare <= Busca la llave flecha.
+Busca la llave cuadrada.	rare <= Busca la llave cuadrada.
+Lleva la llave redonda a la puerta.	rare <= Lleva la llave redonda a la puerta.
+Lleva la llave con la flecha a la puerta.	rare <= Lleva la llave flecha a la puerta.
+Lleva la llave cuadrada a la puerta.	rare <= Lleva la llave cuadrada a la puerta.
+Sigue recto hasta la compuerta.	rare <= Calma · Mantén el rumbo hasta la esclusa.
+Escucha para encontrar el camino.	rare <= Escucha para encontrar el camino.
+Busca la vasija oculta.	rare <= Entrada y tumba. Busca la vasija oculta.
+Si abres el cofre, los guardianes despiertan.	rare <= Oro · Abrir el cofre despierta a los guardianes.
+Caíste al agua. Sigue corriendo.	rare <= Agua bajo el árbol · Recupera el paso
+Hay confeti. Sigue recto.	rare <= ¡Confeti! Mantén el rumbo.
+Rebota para alcanzar al ladrón.	rare <= Rebota para alcanzar al ladrón.
+Cruza cuando esté abierto.	rare <= Cruza cuando esté abierto.
+Salta el rodillo de la izquierda.	rare <= Rodillo · izquierda · Salta y pulsa Acción
+Salta el rodillo de la derecha.	rare <= Rodillo · derecha · Salta y pulsa Acción
+Salta el rodillo del centro.	rare <= Rodillo · centro · Salta y pulsa Acción
+Avanza al segundo pato.	rare <= Avanza al segundo pato.
+Sigue hasta el géiser.	rare <= Sigue hasta el géiser.
+Camina en silencio por la alfombra.	rare <= Silencio · Rodea la galería por la alfombra.
+Recoge el mensaje en el último sello.	rare <= Recoge el mensaje en el último sello.
+Escucha y espera tu campana.	rare <= Escucha · Espera tu campana.
+Toca la primera campana.	rare <= Escucha · Campana 1 · Ahora.
+Abre el refugio del centro.	rare <= Centro · Pulsa Acción. Mantén para soltar el tesoro.
+Está en verde. Suelta el freno.	rare <= Verde · Suelta Acción.
+Toma el plato de sopa.	rare <= Toma el plato de sopa · Acción
+Apunta. Sin sopa, vuelve a la cocina.	rare <= Pulsa Acción para apuntar. Sin sopa, vuelve a la cocina.
+Suéltate al final de la cadena.	rare <= Toca en el extremo de la cadena para soltarte.
+La lámpara está encendida. Salta.	rare <= Lámpara encendida · Salta
+Enciende la lámpara.	rare <= Enciende la lámpara · Acción · 2 monedas
+Espera en la hierba.	rare <= Espera en la hierba
+Entrega la bellota a la derecha.	rare <= Entrega la bellota a la derecha · Acción
+Pon más panes en el ascensor.	rare <= Panes 1
+Toma fuerza y lanza hacia arriba.	rare <= Mantén Acción · Salta a alto.
+El huésped baja. Espera.	rare <= Espera · Baja el huésped
+Lanza la harina sobre la sopa.	rare <= Harina · Lanza sobre la sopa.
+Recoge pan.	rare <= Recoge pan · Acción
+Recoge sopa.	rare <= Recoge sopa · Acción
+Recoge agua.	rare <= Recoge agua · Acción
+Pisa la placa en el otro cuarto.	rare <= Pisa la placa · otro cuarto
+Vuelve a la lámpara.	rare <= ← Vuelve a la lámpara
+Inclina el cuadro a la derecha.	rare <= Inclina a la derecha →
+Suelta la olla.	rare <= Suelta la olla · Acción
+Suelta lo que llevas.	rare <= Suelta lo que llevas · Acción
+El huésped vigila.	rare <= Espera · El huésped vigila.
+Pasa por la derecha.	rare <= uno. Pasa por derecha.
+Pasa por el centro.	rare <= uno. Pasa por centro.
+Pasa por la izquierda.	rare <= dos. Pasa por izquierda.
+Lanza a la derecha.	rare <= uno · derecha
+Lanza a la izquierda.	rare <= tres · izquierda
+Lanza al centro.	rare <= tres · centro
+Espera la zona amarilla.	rare <= Espera la zona amarilla
+Se pasó la vasija.	rare <= Se pasó la vasija
+Suelta la vasija sobre la rejilla.	rare <= Suelta sobre la rejilla
+Espera la onda roja.	rare <= Espera la onda roja
+Espera la onda.	rare <= Espera la onda
+Espera la segunda onda.	rare <= Espera la segunda onda
+Espera la cabina.	rare <= Espera la cabina
+Espera la otra cabina.	rare <= Espera la otra cabina
+Espera al ascensor.	rare <= Espera al ascensor
+Espera la señal.	rare <= Espera la señal
+Retrocede a la izquierda.	rare <= Retrocede a la izquierda
+Vuelve a la clínica.	rare <= Vuelve a la clínica · Acción
+Ve a la escalera.	rare <= Escalera →
+Baja la palanca izquierda.	rare <= ← Palanca izquierda · Acción
+Usa la puerta alta.	rare <= Usa la puerta alta ←
+Recoge agua para el fuego.	rare <= Recoge agua para el fuego
+Sube a la fiesta por la cadena.	rare <= Sube a la fiesta por la cadena
+Está en rojo. Espera.	rare <= Rojo · Espera
+¡Salta la barrera!	rare <= ¡Salta la barrera!
+¡Salta ahora!	rare <= ¡Salta ahora!
+Lanza ahora.	rare <= Lanza ahora · Acción
+Usa la mano.	rare <= Usa Acción
+Salta dos veces.	rare <= Salta dos veces
+Abre el portón con la llave del dragón.	rare <= Abre el portón con la llave del dragón.
+Entra en la casa.	table <= Entra en la casa
+Pisa el color rojo.	table <= Pisa el tinte rojo
+Pasa bajo la sábana.	table <= Pasa bajo la sábana
+Cruza la última sábana.	table <= Cruza la última sábana
+Salta para decir hola.	table <= Salta para decir hola
+Di adiós con la mano.	table <= Pulsa Acción para despedirte
+Sal por la puerta.	table <= Sal por la puerta
+Bebe la leche.	table <= Bebe la leche
+Rompe las cajas.	table <= Rompe las cajas
+Salta al castillo.	table <= Salta al castillo
+Pisa la teja verde.	table <= Pisa la teja verde
+Pisa la otra teja.	table <= Pisa la otra teja
+Cruza el trigo.	table <= Cruza el trigo
+Sigue el surco.	table <= Sigue el surco
+Saluda con la mano.	table <= Pulsa Acción para saludar
+Recoge la olla.	table <= Recoge la olla
+Lleva la olla al fuego.	table <= Llévala al fuego
+Salta por la ventana.	table <= Salta por la ventana
+Salta para tomar la uva.	table <= Salta por la uva
+Pisa la uva en el barril.	table <= Písala en el barril
+Pisa el barro.	table <= Pisa el barro
+Deja otra huella.	table <= Deja otra huella
+Cruza el barro.	table <= Cruza el barro
+Salta hacia el norte.	table <= Salta al norte, hacia la N
+Sube la colina.	table <= Sube la colina
+Toma la bandera.	table <= Toma la bandera
+Entra en la ciudad.	table <= Entra en la ciudad
+Pisa el color amarillo.	table <= Pisa el tinte amarillo
+Pinta la señal.	table <= Pinta la señal
+Libera al pez.	table <= Libera al pez · Acción
+Devuelve el pez al agua.	table <= Devuelve el pez al agua
+Sigue a la paloma.	table <= Sigue la paloma
+Ve al nido.	table <= Ve al nido
+Salta para tomar la estrella.	table <= Salta por la estrella
+Cruza las espinas.	table <= Cruza las espinas
+Toma la corona.	table <= Toma la corona
+Saluda al rey.	table <= Pulsa Acción ante el rey
+Tira de la palanca.	table <= Pulsa Acción en la palanca
+Salta hasta el farol.	table <= Salta hasta el farol
+Sube las escaleras.	table <= Sube las escaleras
+Salta a la campana.	table <= Salta a la campana
+Saluda al guardia.	table <= Pulsa Acción junto al guardia
+Abre la cerca.	table <= Abre la cerca
+Llena el cubo de agua.	table <= Llena el cubo de agua
+Lleva el agua al pozo.	table <= Llévalo al pozo
+Apaga el fuego.	table <= Apaga el fuego
+Ve al lago.	table <= Ve al lago
+Salta a la primera piedra.	table <= Salta a la primera piedra
+Salta a la otra piedra.	table <= Salta a la otra piedra
+Toca la boya.	table <= Toca la boya
+Toma leche para el gato.	table <= Toma leche para el gato
+Salta sobre el gato.	table <= Salta sobre el gato
+Alcanza el pez.	table <= Alcanza el pez
+Recoge la sal.	table <= Recoge la sal
+Añade sal a la olla.	table <= Añade sal a la olla
+Recoge la sopa.	table <= Recoge la sopa
+Empuja la piedra a la derecha.	table <= Empuja la piedra a la derecha
+Enciende la luz.	table <= Enciende la luz
+Salta a la lámpara.	table <= Salta a la lámpara
+Cruza el desván.	table <= Cruza el desván
+Cruza el pantano.	table <= Cruza el pantano
+Salta al nenúfar.	table <= Salta al nenúfar
+Salta al otro nenúfar.	table <= Salta al otro nenúfar
+Llega a la orilla.	table <= Alcanza la orilla
+Di buenas tardes.	table <= Di buenas tardes
+Saluda con dos saltos.	table <= Saluda con dos saltos
+Pide pan, por favor.	table <= Pide pan por favor · Espera
+Corre a la placa.	table <= Corre a la placa
+Vuelve por el pan.	table <= Vuelve por el pan
+Empuja la silla.	table <= Empuja la silla
+Empuja la caja.	table <= Empuja la caja
+Sube a la trampilla.	table <= Sube a la trampilla
+Compra en la tienda.	table <= Compra en la tienda · 3 monedas
+Salta a la cesta.	table <= Salta a la cesta
+Salta sobre el saco.	table <= Salta sobre el saco
+Lanza el saco al blanco.	table <= Lanza el saco al blanco
+Recoge el huevo.	table <= Recoge el huevo
+Lleva el huevo sin saltar.	table <= Llévalo sin saltar
+Arranca el trigo.	table <= Arranca el trigo · Mantén Acción
+Lleva el trigo al molino.	table <= Llévalo al molino
+Despierta a la serpiente.	table <= Despierta a la serpiente
+Corre hasta la maceta.	table <= Huye hasta la maceta
+Ve al este por el tubo.	table <= Ve al este por el tubo
+Toca la letra E.	table <= Toca la E
+Recoge la naranja.	table <= Recoge la naranja
+Exprime la naranja en la jarra.	table <= Exprímela en la jarra
+Toma hierba para la vaca.	table <= Toma hierba para la vaca · Mantén Acción
+Dale hierba a la vaca.	table <= Alimenta a la vaca
+Recoge la leche.	table <= Recoge la leche
+Abre la puerta del sol.	table <= Abre la puerta del sol
+Cruza el arco.	table <= Cruza el arco
+Recoge la espada.	table <= Recoge la espada
+Toca el escudo.	table <= Toca el escudo
+Saca el barro.	table <= Saca el barro · Mantén Acción
+Seca la vasija al fuego.	table <= Seca la vasija al fuego
+Empuja la carga.	table <= Empuja la carga
+Toma la llave con la flecha.	table <= Toma la llave de flecha
+Abre el arco.	table <= Abre el arco
+La tienda vende imanes.	table <= La tienda vende imanes · Acción
+Atrae las monedas.	table <= Atrae las monedas
+Ponte el vestido.	table <= Ponte el vestido · Acción
+Cruza el hielo.	table <= Cruza el hielo
+Sigue estos colores. Toca el rojo.	table <= Sigue estos colores. Toca el rojo
+Enciende el farol.	table <= Enciende el farol · Acción
+Salta a la cadena.	table <= Salta a la cadena
+Mueve el cuerpo. Libera el globo.	table <= Mueve el cuerpo. Libera el globo · Acción
+Libera el otro globo.	table <= Rescata al otro · Acción
+Toma la venda para el ojo.	table <= Toma la venda para el ojo · Acción
+Salta la roca.	table <= Salta la roca
+Lleva la venda a la clínica.	table <= Lleva la venda a la clínica
+Sigue a tu tío.	table <= Sigue a tu tío
+Salta el tronco.	table <= Salta el tronco
+Salta el otro tronco.	table <= Salta el otro
+Ponte la falda.	table <= Ponte la falda · Acción
+Despierta al dragón malo.	table <= Despierta al dragón malo · Acción
+Salta la caja.	table <= Salta la caja
+Entra por la puerta sin saltar.	table <= Entra por la puerta sin saltar
+Elige el carro caro.	table <= Elige el carro caro · Acción
+Salta la valla.	table <= Salta la valla
+Elige el color azul.	table <= Elige el color azul
+Salta al primer farol.	table <= Salta al primer farol
+Salta al segundo farol.	table <= Salta al segundo
+Salta al tercer farol.	table <= Salta al tercero
+Pisa esa roca blanca.	table <= Pisa esa roca blanca
+Ponte el cinturón.	table <= Ajusta el cinturón · Acción
+Cruza el viento.	table <= Cruza el viento
+Recoge la bolsa.	table <= Recoge la bolsa · Acción
+Nos levantamos. Toca el verde.	table <= Nos levantamos. Activa el verde · Acción
+Salta los escalones.	table <= Salta los escalones
+Llega a la bandera.	table <= Llega a la bandera
+Llegas temprano. Descansa.	table <= Llegas temprano. Descansa · Acción
+Camina hacia el atardecer.	table <= Camina al atardecer
+Toma el desayuno.	table <= Toma el desayuno · Acción
+Rompe la caja.	table <= Rompe la caja
+Busca la pierna junto a la bota.	table <= Busca la pierna junto a la bota
+Cura la pierna.	table <= Cura la pierna · Mantén Acción
+Me peino con el peine.	table <= Me peino con el peine · Acción
+Ponte el casco.	table <= Ponte el casco · Acción
+Cruza las chispas.	table <= Cruza las chispas
+Toma pan para el enfermo.	table <= Toma pan para el enfermo · Acción
+Dale pan al enfermo.	table <= Dale pan
+Comparte con el vecino.	table <= Comparte con el vecino
+Alivia el dolor. Libera el globo.	table <= Alivia el dolor. Libera el globo · Acción
+Le duele el brazo. Toma la venda.	table <= Le duele el brazo. Toma la venda · Acción
+Salta la piedra.	table <= Salta la piedra
+Pide ayuda a tu prima.	table <= Pide ayuda a tu prima · Acción
+Corre hacia el sol.	table <= Corre al sol
+Sigue a la vecina.	table <= Sigue a la vecina
+Salta el arroyo.	table <= Salta el arroyo
+Recoge sus mantas.	table <= Recoge sus mantas · Acción
+Lanza las mantas al carro.	table <= Lanza al carro · Acción
+Reta al corredor orgulloso.	table <= Reta al corredor orgulloso
+Salta la carga.	table <= Salta la carga
+Escapa por los tejados hasta el pozo.	chapter 1
+Atrapa al primer duende y lánzalo al segundo.	bonus 1 <= Atrapa al primer duende con Acción. Lánzalo al segundo con otro toque.
+Cae sobre el resorte y alcanza la estrella.	bonus 1 <= Cae sobre el resorte para alcanzar la estrella.
+Golpea la caja desde abajo.	bonus 1 <= Salta y golpea la caja de la pregunta desde abajo.
+Haz crecer el tallo y sube.	bonus 1 <= Mantén Acción junto al tallo para hacerlo crecer y subir.
+Salta hasta la bandera.	bonus 1 <= Salta hasta la bandera y deslízate con Acción.
+Corre a los tejados.	path 1 <= Corre a los tejados ↑
+Gira para romper las cajas.	challenge 1 <= Mantén Gira para romper las cajas.
+Gira para desviar la roca.	challenge 1 <= Roca · Mantén Gira
+Salta sobre la tortuga y rebota hasta el tejado.	challenge 1 <= Salta sobre la tortuga y rebota hasta el tejado.
+Rebota y atrapa la pluma.	challenge 1 <= Rebota y atrapa la pluma.
+Gira o esquiva la bomba.	challenge 1 <= ¡Explota! Gira o esquiva.
+Salta y cae con fuerza sobre el hierro.	challenge 1 <= Hierro · Salta y pulsa Slam.
+Salta y cae con fuerza sobre la losa.	challenge 1 <= Gira en punto. Cae con fuerza sobre la losa dura.
+Salta al arco de salida.	challenge 1 <= Salta al arco de salida. Entrada te devuelve al pozo.
+Deslízate por debajo.	challenge 1 <= Rojo · Mantén Slide.
+Recoge la pluma del centro.	challenge 1 <= Centro · Recoge la pluma.
+Vuelve al centro y gira en la caja verde.	challenge 1 <= Vuelve al centro y gira en la caja verde.
+Corre y salta el hueco.	challenge 1 <= ¡Corre! Mantén Slide y salta al borde del hueco.
+Sigue adelante.	path 1 <= Avanza
+La corriente del pantano. Inclina la balsa y alimenta a los patos.	chapter 2
+Nada por los tres aros.	bonus 2 <= Nada por los tres aros. Toca para subir, mantén Acción para bajar.
+Acciona la válvula de la izquierda. Baja por la llave sumergida.	bonus 2 <= Acciona la válvula de la izquierda. Baja por la llave sumergida.
+Congela al duende, súbete encima y salta hasta la estrella.	bonus 2 <= Congela al duende con Acción, sube sobre él y salta hasta la estrella.
+Entra en el tubo.	bonus 2 <= Entra en el tubo con Acción para cruzar la sima.
+Engánchate y salta al otro lado.	bonus 2 <= En la línea dorada pulsa Acción para engancharte. Salta al otro lado.
+Salta por el corazón para ganar una vida.	bonus 2 <= Salta por el corazón para ganar una vida.
+Inclina la balsa hacia las banderas. Corriente rápida en el centro.	challenge 2 <= Inclina la balsa hacia las banderas. Corriente rápida en el centro.
+Salta por la rampa y aterriza a la izquierda.	challenge 2 <= Salta por la rampa y aterriza a la izquierda.
+Pasa por debajo.	challenge 2 <= Mantén Acción para pasar debajo.
+Los troncos se hunden. Avanza por el centro.	challenge 2 <= Los troncos se hunden. Avanza por el centro.
+Ve a la izquierda hasta la orilla.	challenge 2 <= Mantén la izquierda para llegar a la orilla.
+Tortuga. Rebota en el caparazón cerrado.	challenge 2 <= Tortuga · Rebota en el caparazón cerrado.
+Pan para los patos.	challenge 2 <= Pan para los patos.
+Dale pan al primer pato.	challenge 2 <= Dale pan al primer pato.
+Dale pan al segundo pato.	challenge 2 <= Dale pan al segundo pato.
+Busca el géiser. Vuela a la derecha por el tesoro.	challenge 2 <= Busca el géiser. Vuela a la derecha por el tesoro.
+Pasa por debajo o salta por encima.	challenge 2 <= Debajo con Acción, encima con un salto.
+Lanza pan a los patos.	path 2 <= Derecha → · Lanza pan a los patos
+Salta a la rama.	path 2 <= Recto · Salta a la rama
+Salta la cerca.	path 2 <= Derecha → · Salta la cerca
+Entra al corral.	path 2 <= Derecha → · Entra al corral
+Plántala en la isla.	path 2 <= Derecha → · Plántala en la isla
+Dáselo al ratón.	path 2 <= ← Izquierda · Dáselo al ratón
+Cruza el bosque.	path 2 <= ← Izquierda · Cruza el bosque
+Sigue a la sombra.	path 2 <= Derecha → · Sigue a la sombra
+Pasa bajo el pino.	path 2 <= Derecha → · Pasa bajo el pino
+Di hasta luego.	path 2 <= Derecha → · Di hasta luego · Acción
+Rodea la boya.	path 2 <= ← Izquierda · Rodea la boya
+Regresa al muelle.	path 2 <= Derecha → · Regresa al muelle
+Recoge pan para la mesa.	path 2 <= Recto · Recoge pan para la mesa
+Bucea para tomar la cesta.	path 2 <= Derecha → · Bucea por la cesta
+Salta al muelle.	path 2 <= ← Izquierda · Salta al muelle
+Llévala al puesto.	path 2 <= Derecha → · Llévala al puesto
+Frena en la boya.	path 2 <= ← Izquierda · Frena en la boya · Acción
+Salta para tomar la letra U.	path 2 <= Derecha → · Salta por la U
+Recoge la letra R.	path 2 <= Derecha → · Recoge la R
+Salta hacia la luz.	path 2 <= Derecha → · Salta hacia la luz
+Deja una huella.	path 2 <= ← Izquierda · Deja una huella
+Salta al nido.	path 2 <= ← Izquierda · Salta al nido
+Saca la semilla de flor.	path 2 <= Recto · Saca la semilla de flor · Acción
+Planta la semilla.	path 2 <= Derecha → · Planta la semilla
+Salta a la flor.	path 2 <= Recto · Salta a la flor
+Recoge la concha.	path 2 <= Recto · Recoge la concha · Acción
+Salta a la montaña.	path 2 <= Derecha → · Salta a la montaña
+Salta a la cima.	path 2 <= ← Izquierda · Salta a la cima
+Salta para espantar el mosquito.	path 2 <= Recto · Salta para espantar el mosquito
+Bucea para escapar.	path 2 <= Derecha → · Bucea para escapar
+Llama al tren.	path 2 <= ← Izquierda · Llama al tren · Acción
+Salta al tren.	path 2 <= Derecha → · Salta al tren
+El mercado está en llamas. Apaga el fuego y escapa con la llave.	chapter 3
+La plaza del agua	place 3
+Los hornos	place 3
+La balanza	place 3
+El mercado del espejo	place 3
+Las dos azoteas	place 3
+Abre el cofre.	bonus 3 <= Abre el cofre con Acción.
+Compra una vida en la tienda.	bonus 3 <= Compra una vida en la tienda con Acción por tres monedas.
+Mejora la espada y rompe el sello.	bonus 3 <= Usa Acción en el taller para mejorar la espada. Rompe el sello con Acción.
+Gana la carrera contra el león.	bonus 3 <= Gana la carrera al león. Salta la barrera.
+Monta y salta las dos vallas.	bonus 3 <= Monta con Acción y salta las dos vallas.
+Busca la salida secreta.	bonus 3 <= Busca la salida secreta por encima de la puerta. Usa Acción.
+Toma el barril pesado.	challenge 3 <= Toma el barril pesado · Acción
+Recoge agua de la jarra.	challenge 3 <= Recoge agua de la jarra · Acción
+Cava en la ceniza y busca la llave.	challenge 3 <= Cava dos veces en la ceniza. Lleva la llave a la puerta.
+Corre a la puerta con la llave.	challenge 3 <= Corre hasta la cerradura. Suelta la llave para frenar al guardia.
+Busca el corazón y vuelve por la puerta de espejo.	challenge 3 <= Busca el corazón y vuelve por la puerta de espejo.
+Vuelve por la puerta de espejo.	challenge 3 <= Vuelve por la puerta de espejo.
+Salta sobre el fuego.	challenge 3 <= Fuego · Pulsa ↑ para saltar
+Atrapa el huevo.	challenge 3 <= Huevo · Pulsa Atrapa
+El ascenso de la sopa. Lleva la sopa hasta arriba y ponla en el carro.	chapter 4
+La escalinata del perro	place 4
+El contrafuerte	place 4
+La chimenea del maíz	place 4
+La senda oculta	place 4
+El balcón del trueno	place 4
+Toma fuerza y salta muy alto.	bonus 4 <= Mantén Acción hasta llenar la barra y salta sin soltar.
+Salta entre las dos paredes. Toca de nuevo junto a cada pared.	bonus 4 <= Salta entre las dos paredes. Toca de nuevo junto a cada pared.
+Recoge el orbe y rompe el muro.	bonus 4 <= Recoge el orbe y usa Acción junto al muro agrietado.
+Corre delante de la roca.	bonus 4 <= Corre delante de la roca y salta la valla.
+Rompe ambos ladrillos con la cabeza.	bonus 4 <= Rompe ambos ladrillos con la cabeza.
+Salta desde la cornisa y flota con la capa.	bonus 4 <= Desde la cornisa salta y mantén Acción en el aire para flotar con la capa.
+Rebota sobre el perro.	path 4 <= Derecha → · Sube · Rebota sobre el perro
+Salta sobre el río.	path 4 <= Derecha → · Salta sobre el río
+Aterriza en el muelle.	path 4 <= Derecha → · Sube · Aterriza en el muelle
+Pinta el segundo de un salto.	path 4 <= ← Izquierda · Sube · Pinta el segundo de un salto
+Salta al último farol.	path 4 <= ← Izquierda · Sube · Salta al último farol
+Toca la campana.	path 4 <= ← Izquierda · Toca la campana · Acción
+Di buenas noches con dos saltos.	path 4 <= Derecha → · Di buenas noches con dos saltos
+Da las gracias al guía.	path 4 <= ← Izquierda · Da las gracias al guía · Espera
+Salta a la piedra.	path 4 <= Derecha → · Sube · Salta a la piedra
+Salta a la siguiente.	path 4 <= Derecha → · Sube · Salta a la siguiente
+Ve a la bandera.	path 4 <= Derecha → · Sube · Ve a la bandera
+Acércate a la moneda.	path 4 <= Derecha → · Sube · Acércate a la moneda
+Rompe la pared.	path 4 <= ← Izquierda · Sube · Rompe la pared · Acción
+Pisa la primera caja.	path 4 <= Derecha → · Pisa la primera caja
+Pisa la segunda caja.	path 4 <= Derecha → · Baja · Pisa la segunda caja
+Pisa la última caja.	path 4 <= Derecha → · Baja · Pisa la última caja
+Recoge el plato.	path 4 <= Derecha → · Sube · Recoge el plato · Acción
+Cae suave para no derramar la sopa. Evita las piedras.	challenge 4 <= Cae con Acción para no derramar la sopa. Evita las piedras.
+Apunta, toma fuerza y lanza.	challenge 4 <= Ajusta el ángulo. Mantén Acción para cargar, suelta y pulsa para lanzar.
+Frena, salta las grietas y recoge los tres sellos.	challenge 4 <= Frena con Acción. Salta las grietas y recoge los tres sellos.
+Llénalo de sopa.	path 4 <= ← Izquierda · Llénalo de sopa · Acción
+Lanza desde la raya.	path 4 <= ← Izquierda · Lanza desde la raya · Acción
+Rebota en el brote.	path 4 <= Derecha → · Sube · Rebota en el brote
+Rebota más alto.	path 4 <= Derecha → · Sube · Rebota más alto
+Rebota de nuevo.	path 4 <= Derecha → · Sube · Rebota de nuevo
+Salta al maíz.	path 4 <= Derecha → · Sube · Salta al maíz
+Empuja la roca a la izquierda.	path 4 <= ← Izquierda · Sube · Empuja la roca a la izquierda
+Salta a la primera palmera.	path 4 <= Derecha → · Sube · Salta a la primera palmera
+Salta a la segunda.	path 4 <= Derecha → · Sube · Salta a la segunda
+Salta a la última.	path 4 <= Derecha → · Sube · Salta a la última
+Salta a la estrella.	path 4 <= Derecha → · Sube · Salta a la estrella
+Añade el azul.	path 4 <= ← Izquierda · Baja · Añade el azul · Acción
+Salta al último.	path 4 <= ← Izquierda · Salta al último
+Trepa hacia el león.	path 4 <= ← Izquierda · Baja · Trepa hacia el león · Acción
+Despierta al león.	path 4 <= Derecha → · Despierta al león · Acción
+Salta a la caja.	path 4 <= Derecha → · Sube · Salta a la caja
+Salta a la otra caja.	path 4 <= Derecha → · Sube · Salta a la otra caja
+Escapa a la cueva.	path 4 <= Derecha → · Sube · Escapa a la cueva
+Salta al peldaño.	path 4 <= ← Izquierda · Sube · Salta al peldaño
+Salta al siguiente.	path 4 <= ← Izquierda · Sube · Salta al siguiente
+Toma el libro.	path 4 <= Derecha → · Sube · Toma el libro · Acción
+Entrégalo a la paloma.	path 4 <= Derecha → · Entrégalo a la paloma · Acción
+Llama al barco.	path 4 <= Derecha → · Llama al barco · Acción
+Sube al barco.	path 4 <= Derecha → · Sube al barco · Acción
+Ve al puerto.	path 4 <= Derecha → · Ve al puerto
+Salta sobre el pino.	path 4 <= ← Izquierda · Sube · Salta sobre el pino
+Salta al otro pino.	path 4 <= ← Izquierda · Sube · Salta al otro pino
+Recoge la estrella de la ayuda.	path 4 <= Derecha → · Sube · Recoge la estrella de la ayuda · Acción
+Rescata el primer globo.	path 4 <= Derecha → · Sube · Rescata el primer globo · Acción
+Rescata el segundo globo.	path 4 <= Derecha → · Sube · Rescata el segundo globo · Acción
+Sube en el ascensor.	path 4 <= ← Izquierda · Sube en el ascensor · Acción
+Pasa la bandera.	path 4 <= Derecha → · Pasa la bandera
+El seto del violín. Elige lucha o salto, deja la carga y repite la melodía.	chapter 5
+Enciende las dos antorchas.	bonus 5 <= Enciende las dos antorchas con Acción en la oscuridad.
+Hazte invisible y pasa entre los guardias.	bonus 5 <= Mantén Acción para pasar invisible entre los centinelas.
+Descubre la puerta escondida entre las hojas.	bonus 5 <= Descubre la puerta escondida tras la enredadera con Acción.
+Recoge la llave y abre la puerta.	bonus 5 <= Recoge la llave y abre la puerta con Acción.
+Esquiva los saltos del dragón. Cae tres veces sobre su lomo para ganar la gran llave.	bonus 5 <= Esquiva los saltos del dragón. Cae tres veces sobre su lomo para ganar la gran llave.
+Toma la gran llave y abre el portón.	bonus 5 <= Alcanza la gran llave y abre el portón con Acción.
+Dáselo a la paloma.	path 5 <= Derecha → · Dáselo a la paloma
+Salta al balcón.	path 5 <= Recto · Salta al balcón
+Toca la bandera.	path 5 <= ← Izquierda · Toca la bandera
+Protege a la oveja.	path 5 <= Derecha → · Protege a la oveja
+Salta a la oveja.	path 5 <= ← Izquierda · Salta a la oveja
+Entra en el corral.	path 5 <= Derecha → · Entra en el corral
+Gira cuando se abra.	challenge 5 <= Gira con Acción cuando se abra.
+Sigue a la izquierda hasta la curva.	challenge 5 <= Sigue a la izquierda hasta la curva.
+Los caminos se unen. Ve a la derecha.	challenge 5 <= Los caminos se unen. Suelta y gira a la derecha.
+Toma la piedra.	challenge 5 <= Toma la piedra · Acción
+Tapa la madriguera.	challenge 5 <= Tapa la madriguera · Acción
+Sigue hacia la puerta.	challenge 5 <= Sigue hacia la puerta
+Deja la carga ante la puerta estrecha.	challenge 5 <= Deja la carga con Acción ante la puerta estrecha.
+Salta en las notas. El violín repite la canción.	challenge 5 <= Salta en las notas. Acción junto al violín repite.
+Salta a la nota.	path 5 <= ← Izquierda · Salta a la nota
+Llévalo bajo la lluvia.	path 5 <= ← Izquierda · Llévalo bajo la lluvia
+Entrégalo a la vecina.	path 5 <= Derecha → · Entrégalo a la vecina
+Salta la primera red.	path 5 <= Derecha → · Salta la primera red
+Salta la segunda red.	path 5 <= Derecha → · Salta la segunda red
+Di disculpe.	path 5 <= Derecha → · Di disculpe · Acción
+Guía al niño hasta su madre.	path 5 <= ← Izquierda · Guía al niño hasta su madre
+Activa la placa.	path 5 <= Derecha → · Activa la placa · Acción
+Barre el polvo.	path 5 <= ← Izquierda · Barre · Acción
+Barre otra vez.	path 5 <= Derecha → · Barre otra vez · Acción
+Cura la herida.	path 5 <= Derecha → · Mantén Acción para curar
+Cruza el polvo.	path 5 <= ← Izquierda · Cruza el polvo
+Agáchate.	path 5 <= Derecha → · Agáchate · Acción
+Salta y golpea otra vez.	path 5 <= Derecha → · Salta y golpea otra vez · Acción
+Salta al girasol.	path 5 <= ← Izquierda · Salta al girasol
+Salta a la flor más alta.	path 5 <= ← Izquierda · Salta a la flor más alta
+Salta al panal.	path 5 <= Derecha → · Salta al panal
+Lleva la miel al nido.	path 5 <= ← Izquierda · Lleva la miel al nido
+Rompe la primera caja.	path 5 <= ← Izquierda · Rompe la primera caja
+Rompe la segunda caja.	path 5 <= ← Izquierda · Rompe la segunda caja
+Llévalo con su madre.	path 5 <= Derecha → · Llévalo con su madre
+Arrodíllate.	path 5 <= ← Izquierda · Arrodíllate · Acción
+Planea hacia la estrella.	path 5 <= Derecha → · Planea hacia la estrella
+Planea a la siguiente.	path 5 <= Derecha → · Planea a la siguiente
+Guía la luciérnaga.	path 5 <= ← Izquierda · Guía la luciérnaga
+Llévala al proyector.	path 5 <= ← Izquierda · Llévala al proyector
+Enciende la segunda.	path 5 <= Derecha → · Enciende la segunda · Acción
+Enciende la tercera.	path 5 <= ← Izquierda · Enciende la tercera · Acción
+Salta a la cerradura.	path 5 <= ← Izquierda · Salta a la cerradura
+Las seis salas. Activa el ascensor, rescata al músico y atrapa las cartas.	chapter 6
+Las tres puertas	place 6
+El balcón de las visitas	place 6
+El ascensor del reloj	place 6
+La ventana compartida	place 6
+El taller del amanecer	place 6
+Empuja la caja hasta el interruptor.	bonus 6 <= Empuja la caja hasta el interruptor.
+Tira de las dos palancas y abre la reja.	bonus 6 <= Tira de las dos palancas con Acción para abrir la reja.
+Monta en la plataforma móvil y salta al otro lado.	bonus 6 <= Monta en la plataforma móvil y salta al otro lado.
+Cae con fuerza sobre los dos botones.	bonus 6 <= En el aire pulsa Acción para pisar los dos interruptores.
+Toma la estrella y aplasta las tres torres.	bonus 6 <= Toma la estrella y aplasta las tres torres.
+Libera a los dos cautivos.	bonus 6 <= Libera a los dos cautivos con Acción para obtener su recompensa.
+Sube al avión.	path 6 <= Derecha → · Sube al avión · Acción
+Repara la cadena.	path 6 <= ← Izquierda · Repara la cadena · Acción
+Barre el último montón.	path 6 <= Derecha → · Barre el último montón · Acción
+Riega las plantas.	path 6 <= ← Izquierda · Riega las plantas · Acción
+Saluda de usted.	path 6 <= ← Izquierda · Saluda de usted · Acción
+Repite la reverencia.	path 6 <= Aquí · Repite la reverencia · Acción
+Empuja la caja a la placa.	challenge 6 <= Empuja la caja a la placa
+Salta al ave.	challenge 6 <= Salta al ave
+Espera a la derecha.	challenge 6 <= Espera a la derecha
+¡Sube!	challenge 6 <= ¡Sube! · Acción
+Elige una mecha.	challenge 6 <= Elige una mecha · Acción
+Lanza junto a la grieta.	challenge 6 <= Lanza junto a la grieta · Acción
+Abre la celda.	challenge 6 <= Abre la celda · Acción
+Abre la salida.	challenge 6 <= Abre la salida · Acción
+Todo está al revés. Ve al arco y gira contra las sombras.	challenge 6 <= Al revés. Ve al arco y gira con Acción contra las sombras.
+Sigue las monedas en la caída. Esquiva las vigas.	challenge 6 <= Sigue las monedas en la caída. Esquiva las vigas.
+Libera al músico.	path 6 <= ← Izquierda · Libera al músico · Acción
+Sube a la fiesta.	path 6 <= Derecha → · Sube a la fiesta · Acción
+Rebota en la campana.	path 6 <= Derecha → · Rebota en la campana
+Rebota en la otra campana.	path 6 <= Derecha → · Baja · Rebota en la otra
+Salta al globo.	path 6 <= Derecha → · Baja · Salta al globo
+Cruza bajo las tejas.	path 6 <= Derecha → · Cruza bajo las tejas
+Recoge el libro.	path 6 <= ← Izquierda · Recoge el libro · Acción
+Devuélvelo al estante.	path 6 <= ← Izquierda · Sube · Devuélvelo al estante · Acción
+Espera junto a la palanca.	path 6 <= Derecha → · Espera junto a la palanca
+Toma el murciélago.	path 6 <= Derecha → · Toma el murciélago · Acción
+Guíalo a las tablas.	path 6 <= Derecha → · Guíalo a las tablas · Acción
+Busca el anillo con el taburete.	path 6 <= ← Izquierda · Busca el anillo con el taburete · Acción
+Alcanza la palanca.	path 6 <= Derecha → · Alcanza la palanca · Acción
+Recoge el anillo.	path 6 <= ← Izquierda · Recoge el anillo · Acción
+Sella la tarjeta.	path 6 <= Derecha → · Estampa la tarjeta · Acción
+Pásala por la ranura.	path 6 <= ← Izquierda · Pásala por la ranura · Acción
+Sigue a la mariposa.	path 6 <= ← Izquierda · Baja · Sigue a la mariposa
+Dásela al conejo.	path 6 <= Derecha → · Dásela al conejo · Acción
+Di lo siento.	path 6 <= Derecha → · Di lo siento · Espera
+Lleva al niño con su padre.	path 6 <= ← Izquierda · Lleva al niño con su padre · Acción
+Tira de la cuerda.	path 6 <= Derecha → · Tira de la cuerda · Acción
+Reúne al niño con su padre.	path 6 <= Derecha → · Reúne al niño con su padre · Acción
+Haz música sobre el violín.	path 6 <= ← Izquierda · Haz música sobre el violín
+Rebota en el tambor.	path 6 <= ← Izquierda · Baja · Rebota en el tambor
+Comparte el pan con amor.	path 6 <= Derecha → · Comparte el pan con amor · Acción
+Libera el primer globo.	path 6 <= Derecha → · Libera el primer globo · Acción
+Libera el segundo globo.	path 6 <= Derecha → · Libera el segundo globo · Acción
+Entra en el taller.	path 6 <= ← Izquierda · Entra en el taller · Acción
+Coloca el último peldaño.	path 6 <= Derecha → · Coloca el último peldaño · Acción
+Salta a la bandera.	path 6 <= Derecha → · Sube · Salta a la bandera
+Colócala en el marco.	path 6 <= ← Izquierda · Colócala en el marco · Acción
+Descansa hasta la mañana.	path 6 <= ← Izquierda · Descansa hasta la mañana · Espera
+Cruza al amanecer.	path 6 <= Derecha → · Baja · Cruza al amanecer
+La llama entre el polvo. Despeja el polvo, camina con la vela y escapa del humo.	chapter 7
+Las vigas y el barril	place 7
+La galería de aire	place 7
+Los azulejos	place 7
+La rejilla del sótano	place 7
+La salida de sol	place 7
+Hazte pequeño y pasa por los dos túneles.	bonus 7 <= Mantén Acción para pasar por los dos túneles diminutos.
+Empuja la estatua hasta el pedestal.	bonus 7 <= Empuja la estatua hasta el pedestal.
+Toma el orbe y rompe la roca.	bonus 7 <= Toma el orbe violeta y usa Acción para despejar la roca.
+Sube al vagón y salta los dos huecos.	bonus 7 <= Sube con Acción a la vagoneta. Salta los dos cortes.
+Deslízate cuesta abajo y salta al final.	bonus 7 <= Deslízate cuesta abajo con Acción y salta al final.
+Entra en el remolino y toma el atajo.	bonus 7 <= Usa Acción junto al remolino para tomar el atajo.
+Tira del agua.	challenge 7 <= Mantén Acción · tira del agua
+Lanza agua.	challenge 7 <= Lanza agua · Acción
+Empuja el barril.	challenge 7 <= Empuja el barril
+Sal por la derecha.	challenge 7 <= Sal por la derecha
+Enciende la vela.	challenge 7 <= Enciende la vela · Acción
+Protege la vela y camina despacio.	challenge 7 <= Mantén Acción y camina →
+Salta a la letra S.	challenge 7 <= ← Salta a la S · Mantén Acción
+Salta a la letra A.	challenge 7 <= ← Salta a la A · Mantén Acción
+Salta a la letra L.	challenge 7 <= ← Salta a la L · Mantén Acción
+Sal por la izquierda.	challenge 7 <= Sal por la izquierda
+Empuja el barril a la derecha.	path 7 <= Derecha → · Empuja el barril a la derecha
+Despierta al dragón.	path 7 <= Derecha → · Sube · Despierta al dragón · Acción
+Salta a la primera caja.	path 7 <= Derecha → · Salta a la primera caja
+Salta a la segunda caja.	path 7 <= Derecha → · Salta a la segunda caja
+Escapa por la ventana.	path 7 <= Derecha → · Baja · Escapa por la ventana
+Cierra la ventana hasta mañana.	path 7 <= Derecha → · Baja · Cierra la ventana hasta mañana · Acción
+Despídete con dos saltos.	path 7 <= Derecha → · Sube · Despídete con dos saltos
+Pisa la placa.	path 7 <= ← Izquierda · Pisa la placa
+Toca la segunda tecla.	path 7 <= Derecha → · Toca la segunda tecla
+Toca la última tecla.	path 7 <= Derecha → · Baja · Toca la última tecla
+Enciende la luz contra el miedo.	path 7 <= Derecha → · Baja · Enciende la luz contra el miedo · Acción
+Espera junto al ratón.	path 7 <= Derecha → · Espera junto al ratón
+Devuélvelo al guía.	path 7 <= Derecha → · Sube · Devuélvelo al guía · Acción
+Busca al niño de la familia.	path 7 <= Derecha → · Baja · Busca al niño de la familia · Acción
+Reúnete con la madre.	path 7 <= Derecha → · Sube · Reúnete con la madre · Acción
+Llévalos a la mesa.	path 7 <= Derecha → · Baja · Llévalos a la mesa · Acción
+Lubrica el ventilador.	path 7 <= ← Izquierda · Baja · Lubrica el ventilador · Acción
+Cruza la puerta.	path 7 <= Derecha → · Cruza la puerta
+Toma la jarra.	path 7 <= Derecha → · Baja · Toma la jarra · Acción
+Moja el canal.	path 7 <= Derecha → · Moja el canal · Acción
+Rebota en el verde.	path 7 <= Derecha → · Sube · Rebota en el verde
+Rebota otra vez.	path 7 <= Derecha → · Baja · Rebota otra vez
+Riega el cactus.	path 7 <= Derecha → · Sube · Riega el cactus · Acción
+Rebota en la flor.	path 7 <= Derecha → · Rebota en la flor
+Atrae la primera joya.	path 7 <= ← Izquierda · Atrae la primera joya
+Atrae la segunda.	path 7 <= ← Izquierda · Atrae la segunda
+Atrae la última.	path 7 <= ← Izquierda · Atrae la última
+Sal por la ventana.	path 7 <= Derecha → · Sal por la ventana
+Abre el desagüe.	path 7 <= Derecha → · Abre el desagüe · Acción
+Abre el candado.	path 7 <= Derecha → · Abre el candado · Acción
+Derriba el muro.	path 7 <= Derecha → · Derriba el muro
+Rompe el otro muro.	path 7 <= Derecha → · Rompe el otro muro
+Rebota hacia el arcoíris.	path 7 <= Derecha → · Sube · Rebota hacia el arcoíris
+Pisa el primer color.	path 7 <= Derecha → · Baja · Pisa el primer color
+Salta al otro color.	path 7 <= Derecha → · Salta al otro color
+Cruza el túnel.	path 7 <= Derecha → · Cruza el túnel
+Ayuda a tu hermano.	path 7 <= Derecha → · Ayuda a tu hermano · Acción
+Llévala con su madre.	path 7 <= Derecha → · Sube · Llévala con su madre · Acción
+Toca la segunda nota.	path 7 <= Derecha → · Baja · Toca la segunda nota
+Toca la tercera nota.	path 7 <= Derecha → · Baja · Toca la tercera nota
+Salta hacia la paloma.	path 7 <= Derecha → · Sube · Salta hacia la paloma
+Lava el suelo.	path 7 <= Derecha → · Lava el suelo · Acción
+Recoge la foto.	path 7 <= ← Izquierda · Recoge la foto · Acción
+Entrega la foto.	path 7 <= Derecha → · Sube · Entrega la foto · Acción
+El cuadro de los dos cuartos. Cambia de tamaño, vence al gigante y endereza el cuadro.	chapter 8
+El cristal	place 8
+Las bandejas	place 8
+El contrapeso	place 8
+Los tabiques	place 8
+Las dos sillas	place 8
+Toca dos veces para llegar a la estrella.	bonus 8 <= Toca dos veces para llegar a la estrella.
+Agarra la liana y salta al otro lado.	bonus 8 <= Agarra la liana con Acción y salta cuando avance.
+Vuela entre los aros.	bonus 8 <= Mantén Acción y vuela con la cola de mapache entre los aros.
+Recoge las letras en orden y forma la palabra sol.	bonus 8 <= Recoge las letras en orden para formar SOL.
+Recoge el maná azul para ganar una vida.	bonus 8 <= Recoge el maná azul para ganar una vida.
+Salta y cae sobre los dos duendes.	bonus 8 <= Salta y cae sobre los dos duendes.
+Hazte grande.	challenge 8 <= Crece · Acción
+Hazte pequeño y pasa por debajo.	challenge 8 <= Solo pequeño por debajo · Salta
+Salta sobre el ratón.	challenge 8 <= Salta sobre el ratón →
+Quédate quieto cinco segundos.	challenge 8 <= Quédate quieto cinco segundos
+Pisa al gigante.	challenge 8 <= Pisa al gigante · Faltan 3
+Recoge el cuadro.	challenge 8 <= Recoge el cuadro · Acción
+Suelta el cuadro y mira.	challenge 8 <= Suelta para mirar · Acción
+Cuelga el cuadro.	challenge 8 <= Cuelga · Acción
+Inclina el cuadro a la izquierda.	challenge 8 <= Inclina a la izquierda ←
+¡Recto!	challenge 8 <= ¡Recto! · Acción
+Cuadro recto.	challenge 8 <= Cuadro recto
+Entra en la sala roja.	path 8 <= Derecha → · Entra en la sala roja · Acción
+Cuélgalo en el marco.	path 8 <= Derecha → · Sube · Cuélgalo en el marco · Acción
+Di «me llamo» al espejo.	path 8 <= Derecha → · Baja · Di «me llamo» al espejo · Acción
+Cambia de sala.	path 8 <= Derecha → · Cambia de sala · Acción
+Pisa la silla azul.	path 8 <= ← Izquierda · Sube · Pisa la silla azul
+Alimenta al conejo.	path 8 <= ← Izquierda · Sube · Alimenta al conejo · Acción
+Salta sobre la caja.	path 8 <= Derecha → · Salta sobre la caja
+Rompe la otra caja.	path 8 <= Derecha → · Rompe la otra caja
+Mira quién eres.	path 8 <= Derecha → · Sube · Mira quién eres · Espera
+Pide perdón.	path 8 <= Derecha → · Baja · Pide perdón · Acción
+Empuja la silla a la marca.	path 8 <= Derecha → · Empuja la silla a la marca
+Pasa a la sala fresca.	path 8 <= ← Izquierda · Baja · Pasa a la sala fresca · Acción
+Descansa en la silla.	path 8 <= ← Izquierda · Sube · Descansa en la silla
+Sube al coche.	path 8 <= Derecha → · Sube al coche · Acción
+Cruza la bandera.	path 8 <= Derecha → · Cruza la bandera
+Pasa al otro lado.	path 8 <= Derecha → · Baja · Pasa al otro lado · Acción
+Protege al niño.	path 8 <= Derecha → · Protege al niño
+Salta con la fe en el resorte.	path 8 <= Derecha → · Sube · Salta con la fe en el resorte
+Alcanza la estrella.	path 8 <= Derecha → · Alcanza la estrella
+Equilibra la bandeja.	path 8 <= Derecha → · Equilibra la bandeja · Acción
+Rebota en la bandera.	path 8 <= Derecha → · Rebota en la bandera
+Ve a la sala azul.	path 8 <= Derecha → · Baja · Ve a la sala azul · Acción
+Usa el buzón.	path 8 <= ← Izquierda · Usa el buzón · Acción
+Toma la luz de la esperanza.	path 8 <= Derecha → · Toma la luz de la esperanza · Acción
+Cruza los espinos.	path 8 <= Derecha → · Cruza los espinos
+Cruza bajo las ramas.	path 8 <= Derecha → · Cruza bajo las ramas
+Toma el café.	path 8 <= Derecha → · Toma el café · Acción
+Pasa a la sala roja.	path 8 <= Derecha → · Pasa a la sala roja · Acción
+Corre a la mesa.	path 8 <= Derecha → · Sube · Corre a la mesa
+Libera el globo.	path 8 <= Derecha → · Sube · Libera el globo · Acción
+Busca a tu hermana.	path 8 <= Derecha → · Baja · Busca a tu hermana · Acción
+Espérala junto a la silla.	path 8 <= ← Izquierda · Sube · Espérala junto a la silla
+Cura al caminante.	path 8 <= Derecha → · Sube · Cura al caminante · Acción
+Salta sobre el brote.	path 8 <= Derecha → · Sube · Salta sobre el brote
+Vuelve al principio.	path 8 <= Derecha → · Baja · Vuelve al principio · Acción
+Espera en la silla.	path 8 <= ← Izquierda · Espera en la silla
+Mira cómo era la sala.	path 8 <= Derecha → · Mira cómo era la sala · Acción
+Avanza en verde.	path 8 <= Derecha → · Avanza en verde
+Pisa la silla.	path 8 <= Derecha → · Pisa la silla
+El horno de las tres cifras. Lleva hielo, abre la válvula y salta a los números que escuches.	chapter 9
+Las chimeneas	place 9
+Los pasillos paralelos	place 9
+El torno de barro	place 9
+La cámara de hielo	place 9
+Las tres válvulas	place 9
+Pisa el tambor.	path 9 <= Derecha → · Sube · Pisa el tambor
+Entrégalo en la escuela.	path 9 <= Derecha → · Entrégalo en la escuela · Acción
+Salta dos veces con el estudiante.	path 9 <= Derecha → · Salta dos veces con el estudiante
+Ve a la mesa.	path 9 <= Derecha → · Ve a la mesa
+Marca el 14 de mayo.	path 9 <= Derecha → · Marca el 14 de mayo · Acción
+Ve al buzón.	path 9 <= Derecha → · Ve al buzón
+Ve con el vecino.	path 9 <= Derecha → · Ve con el vecino
+Fotografía la paloma.	path 9 <= Derecha → · Fotografía la paloma · Acción
+¿Tienes la vasija? Recógela.	path 9 <= Derecha → · ¿Tienes la vasija? Recógela · Acción
+Ponla en la cinta.	path 9 <= Derecha → · Ponla en la cinta · Acción
+Rebota en el primer tambor.	path 9 <= Derecha → · Sube · Rebota en el primer tambor
+Rebota en el segundo.	path 9 <= Derecha → · Baja · Rebota en el segundo
+Sube hacia el sol.	path 9 <= Derecha → · Sube hacia el sol
+Entra al hospital.	path 9 <= Derecha → · Entra al hospital · Acción
+Cura al paciente.	path 9 <= Derecha → · Sube · Cura al paciente · Acción
+Deja el cielo nublado con vapor.	path 9 <= Derecha → · Baja · Deja el cielo nublado con vapor · Acción
+Rebota en la nube.	path 9 <= Derecha → · Rebota en la nube
+Pisa la otra nube.	path 9 <= Derecha → · Sube · Pisa la otra nube
+Abre la válvula.	challenge 9 <= Mantén Acción en la válvula
+Resiste el viento.	challenge 9 <= Mantén Acción contra el viento
+Abre el agua.	challenge 9 <= Abre el agua · Acción
+Explota el barril.	challenge 9 <= Explota el barril · Acción
+¡Aléjate del barril!	challenge 9 <= ¡Aléjate del barril!
+El paso está abierto.	challenge 9 <= Paso abierto →
+Toma el atajo o salta por el oro.	challenge 9 <= Atajo · Acción o salta por el oro
+¡Huye a la derecha!	challenge 9 <= ¡Huye a la derecha!
+Sube a la chimenea.	path 9 <= Derecha → · Sube a la chimenea
+Ilumina el pasadizo oscuro.	path 9 <= Derecha → · Baja · Ilumina el pasadizo oscuro · Acción
+Enciende la antorcha.	path 9 <= Derecha → · Enciende la antorcha · Acción
+Frena en la placa.	path 9 <= Derecha → · Frena en la placa · Acción
+Cierra la primera válvula.	path 9 <= Derecha → · Sube · Cierra la primera válvula · Acción
+Abriga al bebé.	path 9 <= Derecha → · Baja · Abriga al bebé · Acción
+Cierra la segunda válvula.	path 9 <= Derecha → · Cierra la segunda válvula · Acción
+Cierra la tercera válvula.	path 9 <= Derecha → · Sube · Cierra la tercera válvula · Acción
+Salta dos veces con papá.	path 9 <= Derecha → · Salta dos veces con papá
+Llévala al nido.	path 9 <= Derecha → · Sube · Llévala al nido · Acción
+El estanque de la lluvia. Nada con fuerza y toma tres gotas. Cuida tu aire.	chapter 10
+La señal del muelle	place 10
+El nivel del agua	place 10
+Las dos burbujas	place 10
+La fuente circular	place 10
+Las esclusas del jardín	place 10
+Sube a la balsa.	path 10 <= Derecha → · Sube a la balsa · Acción
+Entrega la carta al cartero.	path 10 <= Derecha → · Entrega la carta al cartero · Acción
+Tres años. Enciende la primera vela.	path 10 <= Derecha → · Sube · Tres años. Enciende la primera vela · Acción
+Enciende la segunda vela.	path 10 <= Derecha → · Enciende la segunda vela · Acción
+Enciende la tercera vela.	path 10 <= Derecha → · Enciende la tercera vela · Acción
+Recoge la tarta.	path 10 <= Derecha → · Baja · Recoge la tarta · Acción
+Entrégala en el muelle.	path 10 <= ← Izquierda · Entrégala en el muelle · Acción
+Recoge el segundo pato.	path 10 <= Derecha → · Recoge el segundo pato · Acción
+Recoge la toalla.	path 10 <= Derecha → · Recoge la toalla · Acción
+Pisa la moneda.	path 10 <= Derecha → · Sube · Pisa la moneda
+Sube a la boya.	path 10 <= Derecha → · Sube a la boya · Acción
+Mira la hora en el reloj.	path 10 <= Derecha → · Mira la hora en el reloj · Acción
+Abre la compuerta.	path 10 <= Derecha → · Baja · Abre la compuerta · Acción
+Patina sobre el hielo.	path 10 <= Derecha → · Patina sobre el hielo · Acción
+Frena en la estufa.	path 10 <= Derecha → · Frena en la estufa · Acción
+Bucea por el túnel.	path 10 <= Derecha → · Bucea por el túnel · Acción
+Eres una rana. Nada con saltos.	challenge 10 <= Rana · Acción. Nada con saltos
+Ve a la palanca y suelta la gota.	challenge 10 <= Palanca → · Acción suelta la gota
+Sube el agua.	challenge 10 <= Sube el agua · Acción
+Nada hacia arriba, a la derecha.	challenge 10 <= Nada arriba a la derecha →
+Llueve. Nada bajo la nube.	challenge 10 <= Llueve · Nada bajo la nube
+Usa la tortuga o cruza en verde.	challenge 10 <= Tortuga · Acción o cruza en verde
+Nada hacia arriba y cruza en verde.	challenge 10 <= Nada arriba y cruza en verde
+Llueve. Bucea para tomar la gota.	path 10 <= Derecha → · Llueve. Bucea por la gota · Acción
+Sube a respirar.	path 10 <= Derecha → · Sube a respirar · Acción
+Llévalo al anciano.	path 10 <= Derecha → · Llévalo al anciano · Acción
+Congela la salida.	path 10 <= Derecha → · Sube · Congela la salida · Acción
+Sube la escalera.	path 10 <= Derecha → · Sube la escalera
+Enjuágalo en la fuente.	path 10 <= ← Izquierda · Sube · Enjuágalo en la fuente · Acción
+Cuélgalo en el tendedero.	path 10 <= Derecha → · Cuélgalo en el tendedero · Acción
+Activa el chorro.	path 10 <= Derecha → · Baja · Activa el chorro · Acción
+Deja pasar el tiempo bajo la palma.	path 10 <= Derecha → · Deja pasar el tiempo bajo la palma
+Vacía el estanque.	path 10 <= Derecha → · Baja · Vacía el estanque · Acción
+Rebota en el chorro.	path 10 <= Derecha → · Rebota en el chorro
+Bucea para tomar la hoja.	path 10 <= Derecha → · Bucea por la hoja · Acción
+Saluda a la oveja.	path 10 <= Derecha → · Saluda a la oveja · Acción
+¿Hay un cofre bajo el muelle?	path 10 <= Derecha → · Baja · ¿Hay un cofre bajo el muelle? · Acción
+Sube al muelle.	path 10 <= Derecha → · Sube al muelle · Acción
+Entrega la flor.	path 10 <= Derecha → · Entrega la flor · Acción
+Abre la puerta.	path 10 <= Derecha → · Baja · Abre la puerta · Acción
+Espera junto a la capilla.	path 10 <= Derecha → · Sube · Espera junto a la capilla
+El taller del rastrillo. Limpia el eje y regula la presión de la máquina.	chapter 11
+Los dientes de madera	place 11
+El altillo de las cestas	place 11
+La palanca del taller	place 11
+El tablón basculante	place 11
+El banco de piedra	place 11
+Sintoniza la pantalla.	path 11 <= Derecha → · Sube · Sintoniza la pantalla · Acción
+Cuélgala del gancho.	path 11 <= Derecha → · Sube · Cuélgala del gancho · Acción
+Rompe tres ladrillos. Salta debajo.	path 11 <= Derecha → · Baja · Rompe tres ladrillos. Salta debajo
+Golpea el segundo.	path 11 <= Derecha → · Golpea el segundo
+Golpea el tercero.	path 11 <= Derecha → · Golpea el tercero
+Desliza el paquete.	path 11 <= Derecha → · Desliza el paquete · Acción
+Recoge la pizarra.	path 11 <= Derecha → · Recoge la pizarra · Acción
+Entrégala al profesor.	path 11 <= Derecha → · Sube · Entrégala al profesor · Acción
+Imita sus dos saltos.	path 11 <= Derecha → · Baja · Imita sus dos saltos
+Balancéate en la cesta.	path 11 <= Derecha → · Balancéate en la cesta · Acción
+Cava y busca las monedas.	path 11 <= Derecha → · Excava por las monedas · Acción
+Abre la caja.	path 11 <= Derecha → · Sube · Abre la caja · Acción
+Sintoniza la radio al oír la señal.	path 11 <= Derecha → · Baja · Sintoniza la radio al oír la señal · Acción
+Rebota en la nota.	path 11 <= Derecha → · Sube · Rebota en la nota
+Usa el proyector.	path 11 <= Derecha → · Baja · Usa el proyector · Acción
+Recoge el diploma.	path 11 <= Derecha → · Sube · Recoge el diploma · Acción
+Llévalo a la universidad.	path 11 <= Derecha → · Sube · Llévalo a la universidad · Acción
+Recoge el tirador.	path 11 <= Derecha → · Sube · Recoge el tirador · Acción
+Rebota sobre la flor.	path 11 <= Derecha → · Sube · Rebota sobre la flor
+Espera a la policía.	path 11 <= Derecha → · Baja · Espera a la policía
+Corre al banco.	path 11 <= Derecha → · Baja · Corre al banco
+Enfríala en la fuente.	path 11 <= Derecha → · Baja · Enfríala en la fuente · Acción
+Lava el eje.	challenge 11 <= Lava el eje · Acción
+Empuja la estatua.	challenge 11 <= Empuja la estatua →
+Tira de la cadena y detén las púas.	challenge 11 <= Pausa las púas · Acción en la cadena
+Cruza ahora.	challenge 11 <= Cruza ahora →
+¡Suelta!	challenge 11 <= ¡Suelta Acción!
+Cruza hacia la derecha.	challenge 11 <= Cruza hacia la derecha
+Atrapa la llave o gira sin ella.	challenge 11 <= Atrapa la llave o gira sin ella
+Ve al engranaje.	challenge 11 <= Ve al engranaje →
+Da tres vueltas.	challenge 11 <= Mantén Acción · tres vueltas
+La salida está abierta.	challenge 11 <= Salida abierta
+Devuelve el cubo.	path 11 <= ← Izquierda · Baja · Devuelve el cubo · Acción
+Salta al engranaje.	path 11 <= Derecha → · Salta al engranaje
+Pisa la caja.	path 11 <= Derecha → · Sube · Pisa la caja
+Guarda las hojas.	path 11 <= Derecha → · Sube · Guarda las hojas · Acción
+Usa el cerebro. Primero azul.	path 11 <= Derecha → · Usa el cerebro. Primero azul · Acción
+Ahora rojo.	path 11 <= Derecha → · Baja · Ahora rojo · Acción
+Salta al verde.	path 11 <= Derecha → · Sube · Salta al verde
+Deslízate.	path 11 <= Derecha → · Deslízate · Acción
+Toma el mensaje.	path 11 <= Derecha → · Sube · Toma el mensaje · Acción
+Entrégalo al buzón.	path 11 <= Derecha → · Baja · Entrégalo al buzón · Acción
+Entrégasela.	path 11 <= Derecha → · Sube · Entrégasela · Acción
+Frena el rastrillo.	path 11 <= Derecha → · Frena el rastrillo · Acción
+Toca la estrella.	path 11 <= Derecha → · Baja · Toca la estrella · Acción
+Los rodillos de la muralla. Desvía los rodillos y cruza el muro antes del derrumbe.	chapter 12
+Salta al cero.	path 12 <= Derecha → · Salta al cero
+Toma el regalo del viernes.	path 12 <= Derecha → · Toma el regalo del viernes
+Entrégala al buzón.	path 12 <= Recto · Entrégala al buzón
+Forma diez. Toma cinco.	path 12 <= Derecha → · Forma diez. Toma cinco
+Suma otros cinco.	path 12 <= ← Izquierda · Suma otros cinco
+Salta para tomar la ropa.	path 12 <= ← Izquierda · Salta por la ropa
+Llévala al tendedero.	path 12 <= ← Izquierda · Llévala al tendedero
+Recoge la jarra.	path 12 <= ← Izquierda · Recoge la jarra
+Riega la flor.	path 12 <= ← Izquierda · Riega la flor
+Cruza el estanque.	path 12 <= Derecha → · Cruza el estanque
+Frena despacio.	path 12 <= ← Izquierda · Frena · Acción
+Lanza al carro. Salta.	path 12 <= ← Izquierda · Lanza al carro · Salta
+Lanza al baño. Salta.	path 12 <= Derecha → · Lanza al baño · Salta
+Prepárate para el rodillo.	challenge 12 <= Prepárate para el rodillo
+Los rodillos se desvían. Ve a la derecha.	challenge 12 <= Rodillos desviados · ve a la derecha
+Refugio a la derecha.	challenge 12 <= Refugio a la derecha
+Salta cuando llegue la grieta.	challenge 12 <= Cerca. Salta cuando llegue la grieta.
+Está lejos. Toma fuerza o usa la cuerda de la izquierda.	challenge 12 <= Lejos. Carga con Acción o toma la cuerda a la izquierda.
+Mantén el equilibrio en el centro.	challenge 12 <= Equilibrio. Corrige la inclinación sin salir del centro.
+¡Corre a la derecha! La muralla se derrumba.	challenge 12 <= ¡Corre a la derecha! La muralla se derrumba.
+Frena el rodillo.	path 12 <= ← Izquierda · Frena el rodillo · Acción
+Pisa el resorte.	path 12 <= Derecha → · Pisa el resorte
+Recoge la leña.	path 12 <= ← Izquierda · Recoge la leña
+Alimenta el fuego.	path 12 <= ← Izquierda · Alimenta el fuego
+¿Cómo llega la carta? Recógela.	path 12 <= Derecha → · ¿Cómo llega la carta? Recógela
+Llévala al buzón.	path 12 <= Derecha → · Llévala al buzón
+Forma veinte. Toma diez.	path 12 <= ← Izquierda · Forma veinte. Pulsa diez · Acción
+Suma diez.	path 12 <= Derecha → · Suma diez · Acción
+Adorna el pino.	path 12 <= ← Izquierda · Adorna el pino
+Cruza por la luna.	path 12 <= Derecha → · Cruza por la luna
+Tengo un billete. Recógelo.	path 12 <= ← Izquierda · Tengo un billete. Recógelo
+Sube al carro.	path 12 <= Derecha → · Sube al carro
+Salta la última.	path 12 <= Recto · Salta la última
+Escucha lo que dice el guardia.	path 12 <= Derecha → · Escucha lo que dice el guardia
+El peso y la gracia. Resiste el viento ante la Cruz. Descubre hasta dónde puedes saltar sin la carga.	chapter 13
+La primera pendiente	place 13
+El viñedo	place 13
+El viento del monte	place 13
+La hondonada	place 13
+El claro de la Cruz	place 13
+Salta dos veces con la niña.	path 13 <= Derecha → · Sube · Salta dos veces con la niña
+Obedece al guía. Espera.	path 13 <= Derecha → · Baja · Obedece al guía. Espera
+Llévalas al lagar.	path 13 <= Derecha → · Sube · Llévalas al lagar · Acción
+Entra por detrás.	path 13 <= Derecha → · Baja · Entra por detrás · Acción
+Abre el cerrojo.	path 13 <= Derecha → · Sube · Abre el cerrojo · Acción
+Jugamos con la cuerda.	path 13 <= Derecha → · Jugamos con la cuerda · Acción
+Rebota con el primer niño.	path 13 <= Derecha → · Rebota con el primer niño
+Rebota con el segundo.	path 13 <= Derecha → · Baja · Rebota con el segundo
+Llega al letrero.	path 13 <= Derecha → · Llega al letrero
+Sube muy alto con el viento.	path 13 <= Derecha → · Sube · Sube muy alto con el viento · Acción
+Salta a la nube.	path 13 <= Derecha → · Salta a la nube
+Huye de perdición.	path 13 <= Derecha → · Huye de perdición · Acción
+Entra en la gruta.	path 13 <= Derecha → · Entra en la gruta
+Marca el papel.	path 13 <= Derecha → · Marca el papel · Acción
+Envía la carta.	path 13 <= Derecha → · Envía la carta · Acción
+El pozo nunca se seca. Deslízate.	path 13 <= Derecha → · El pozo nunca se seca. Deslízate · Acción
+Saca agua.	path 13 <= Derecha → · Saca agua · Acción
+Llena la jarra.	path 13 <= Derecha → · Llena la jarra · Acción
+Vuelve al pozo.	path 13 <= ← Izquierda · Vuelve al pozo · Acción
+Riega la tierra.	path 13 <= Derecha → · Sube · Riega la tierra · Acción
+Entrégalo al niño.	path 13 <= Derecha → · Sube · Entrégalo al niño · Acción
+Repara el carro.	path 13 <= Derecha → · Sube · Repara el carro · Acción
+Toma nuestro premio.	path 13 <= Derecha → · Toma nuestro premio · Acción
+Libera el segundo.	path 13 <= Derecha → · Libera el segundo · Acción
+Para bailar, salta al tambor.	path 13 <= Derecha → · Sube · Para bailar salta al tambor
+Salta al tambor.	path 13 <= Derecha → · Salta al tambor
+Ve al puesto de uvas.	path 13 <= Derecha → · Baja · Ve al puesto de uvas · Acción
+Hazle cosquillas.	path 13 <= Derecha → · Sube · Hazle cosquillas · Acción
+Dobla junto al letrero.	path 13 <= Derecha → · Baja · Dobla junto al letrero
+Vuelve por el arco.	path 13 <= ← Izquierda · Baja · Vuelve por el arco
+Espera dos segundos sin moverte.	path 13 <= Derecha → · Espera dos segundos sin moverte
+Sube a la luz de la Cruz.	challenge 13 <= Sube a la luz de la Cruz →
+Espera en la luz.	challenge 13 <= Espera en la luz · Mantén Acción
+Entra en la luz del centro.	challenge 13 <= Entra en la luz del centro.
+Camina a la luz.	path 13 <= Derecha → · Camina a la luz
+El sueño de los tres. Muévete en silencio. Usa la polea y suéltate en el aire.	chapter 14
+La raíz hueca	place 14
+Las madrigueras	place 14
+El anclaje	place 14
+El mirador de las bellotas	place 14
+El claro de los tres	place 14
+Sube por la cadena.	path 14 <= Derecha → · Sube por la cadena · Acción
+Llévalo a la bandera.	path 14 <= Derecha → · Llévalo a la bandera · Acción
+Ponte delante de la carreta.	path 14 <= Derecha → · Ponte delante de la carreta
+Espera en el letrero.	path 14 <= Derecha → · Espera en el letrero
+Salta al banco.	path 14 <= Derecha → · Sube · Salta al banco
+Llena el vaso.	path 14 <= Derecha → · Sube · Llena el vaso · Acción
+Bebe bajo el pino.	path 14 <= Derecha → · Sube · Bebe bajo el pino · Acción
+Cruza la rama.	path 14 <= Derecha → · Baja · Cruza la rama
+Cruza la madriguera.	path 14 <= Derecha → · Cruza la madriguera · Acción
+Recoge la bellota.	path 14 <= ← Izquierda · Recoge la bellota · Acción
+Deja la cesta junto a la silla. Cruza.	path 14 <= Derecha → · Deja la cesta junto a la silla. Cruza · Acción
+Toma la cesta.	path 14 <= Derecha → · Sube · Toma la cesta · Acción
+Déjala junto a la silla.	path 14 <= Derecha → · Déjala junto a la silla · Acción
+Recoge la manta.	path 14 <= ← Izquierda · Baja · Recoge la manta · Acción
+Entrégala en la puerta.	path 14 <= Derecha → · Entrégala en la puerta · Acción
+Toma la otra rama.	path 14 <= Derecha → · Toma la otra rama · Acción
+Completa el nido.	path 14 <= Derecha → · Sube · Completa el nido · Acción
+Toca ahora el reloj.	path 14 <= Derecha → · Toca ahora el reloj · Acción
+Ponte la máscara.	path 14 <= Derecha → · Baja · Ponte la máscara · Acción
+Pasa sin ruido.	path 14 <= Derecha → · Pasa sin ruido · 9 s
+Alcanza la nota.	path 14 <= Derecha → · Baja · Alcanza la nota
+Devuélvela a la reina.	path 14 <= Derecha → · Devuélvela a la reina · Acción
+Llévalo al trono.	path 14 <= ← Izquierda · Baja · Llévalo al trono · Acción
+Equilibra el ancla.	path 14 <= Derecha → · Equilibra el ancla · Acción
+Salta a la flecha.	path 14 <= ← Izquierda · Sube · Salta a la flecha
+Toma la leche.	path 14 <= Derecha → · Toma la leche · Acción
+Entrégala al viajero.	path 14 <= Derecha → · Sube · Entrégala al viajero · Acción
+Ponlo en el atril.	path 14 <= Derecha → · Ponlo en el atril · Acción
+Espera la lectura.	path 14 <= Derecha → · Sube · Espera la lectura
+Toma el anillo de la esposa.	path 14 <= Derecha → · Baja · Toma el anillo de la esposa · Acción
+Entrega el anillo.	path 14 <= Derecha → · Entrega el anillo · Acción
+Saluda a los dos.	path 14 <= Derecha → · Saluda a los dos · Acción
+No despiertes al segundo tampoco. Usa la máscara.	path 14 <= Derecha → · No despiertes al segundo tampoco. Usa la máscara · Acción
+Alimenta a la ardilla.	path 14 <= Derecha → · Sube · Alimenta a la ardilla · Acción
+Abre el pasadizo.	path 14 <= Derecha → · Baja · Abre el pasadizo · Acción
+Llena la cesta.	path 14 <= Derecha → · Baja · Llena la cesta · Acción
+¡A correr! Huye del ratón.	path 14 <= Derecha → · Baja · ¡A correr! Huye del ratón · Acción
+Salta al tronco.	path 14 <= Derecha → · Sube · Salta al tronco
+Pisa el otro tronco.	path 14 <= Derecha → · Pisa el otro tronco
+Lanza el gancho arriba.	path 14 <= Derecha → · Sube · Lanza el gancho arriba · Acción
+Camina en silencio.	challenge 14 <= Mantén Acción y camina en silencio
+Quédate sobre la caja.	challenge 14 <= Quédate sobre la caja
+Salta a la llave.	challenge 14 <= Salta a la llave →
+Salta cuando caiga la bellota.	challenge 14 <= Mantén Acción · toca al caer la bellota
+Sube con la polea.	challenge 14 <= Mantén Acción para subir
+Salta y cuélgate.	challenge 14 <= Toca para colgarte
+Espera el balanceo.	challenge 14 <= Espera el balanceo
+Suéltate ahora.	challenge 14 <= Toca para soltarte
+Salta al banderín.	path 14 <= Derecha → · Salta al banderín
+Rebota en la joroba.	path 14 <= Derecha → · Sube · Rebota en la joroba
+Toca el letrero para caminar.	path 14 <= Derecha → · Toca el letrero para caminar · Acción
+Ve despacio al banco.	path 14 <= Derecha → · Ve despacio al banco
+Sigue su vuelo.	path 14 <= Derecha → · Sigue su vuelo
+Salta al pino.	path 14 <= Derecha → · Baja · Salta al pino
+Llena el pesebre.	path 14 <= Derecha → · Sube · Llena el pesebre · Acción
+La espiral del risco. Escala las paredes y cambia de vía en el tren.	chapter 15
+El primer cable	place 15
+La canal de piedra	place 15
+La chimenea de malla	place 15
+El tren del risco	place 15
+La terraza del refugio	place 15
+Rebota en la estrella.	path 15 <= Derecha → · Rebota en la estrella
+Pisa la flecha derecha.	path 15 <= Derecha → · Pisa la flecha derecha
+Riega el brote que crece.	path 15 <= ← Izquierda · Riega el brote que crece · Acción
+Trepa por el tallo.	path 15 <= ← Izquierda · Sube · Trepa por el tallo · Acción
+Cruza la roca.	path 15 <= Derecha → · Cruza la roca
+Pisa la última piedra.	path 15 <= Derecha → · Sube · Pisa la última piedra
+¿Dónde vive la paloma? Síguela.	path 15 <= ← Izquierda · ¿Dónde vive la paloma? Síguela
+Entra al palomar.	path 15 <= ← Izquierda · Sube · Entra al palomar · Acción
+Rebota sobre la estrella.	path 15 <= ← Izquierda · Sube · Rebota sobre la estrella
+Están arriba. Elige la cuerda o las rocas.	path 15 <= Derecha → · Están arriba. Elige la cuerda o las rocas · Acción
+Reúnete con los niños.	path 15 <= Derecha → · Reúnete con los niños
+Saluda al chico.	path 15 <= ← Izquierda · Saluda · Acción
+Pasa bajo la rama.	path 15 <= Derecha → · Pasa bajo la rama
+Sube a la flor.	path 15 <= Derecha → · Sube · Sube a la flor
+Espera a la gente.	path 15 <= ← Izquierda · Espera a la gente
+Corre al botón.	path 15 <= ← Izquierda · Sube · Corre al botón
+Toca el farol.	path 15 <= Derecha → · Toca el farol · Acción
+Entrégala al abrirse la ventana.	path 15 <= Derecha → · Sube · Entrégala al abrirse la ventana · Acción
+Espera la ventana.	path 15 <= Espera la ventana
+¡Entrega!	path 15 <= ¡Entrega! · Acción
+Deja dormir al guardia. Avanza en verde.	path 15 <= Derecha → · Sube · Deja dormir al guardia. Avanza en verde
+Pasa en verde.	path 15 <= ← Izquierda · Sube · Pasa en verde
+Sube al techo.	path 15 <= Derecha → · Sube al techo · Acción
+Pisa la bandera.	path 15 <= Derecha → · Pisa la bandera
+Recoge la alfombra.	path 15 <= Aquí · Sube · Recoge la alfombra · Acción
+Cae sobre la caja.	path 15 <= Derecha → · Cae sobre la caja
+Para saltar, usa el resorte.	path 15 <= ← Izquierda · Para saltar usa el resorte
+Toma el atajo.	challenge 15 <= Atajo · Acción
+Salta sobre la roca.	challenge 15 <= Salta sobre la roca →
+Entra al refugio.	challenge 15 <= Refugio · Mantén Acción
+Salta a la otra pared.	challenge 15 <= Toca para cambiar de pared
+Salta y cae en el resorte fuerte. Toca la campana del risco.	challenge 15 <= Salta y cae en el resorte fuerte. Toca la campana del risco.
+Toma la vía izquierda.	challenge 15 <= Vía izquierda
+Toma la vía derecha.	challenge 15 <= Vía derecha
+Moneda a la izquierda.	challenge 15 <= Moneda a la izquierda
+Moneda a la derecha.	challenge 15 <= Moneda a la derecha
+Aterriza en el puente.	path 15 <= ← Izquierda · Sube · Aterriza en el puente
+Tira de la campana del pueblo.	path 15 <= ← Izquierda · Sube · Tira de la campana del pueblo · Mantén Acción
+Abre la capilla.	path 15 <= ← Izquierda · Abre la capilla · Acción
+Dejan de llorar. Libera la primera estrella.	path 15 <= Derecha → · Sube · Dejan de llorar. Libera la primera estrella · Acción
+Libera la segunda estrella.	path 15 <= Derecha → · Sube · Libera la segunda estrella · Acción
+Ve con los niños.	path 15 <= Derecha → · Ve con los niños
+Mira abajo. Pisa la roca.	path 15 <= Derecha → · Sube · Mira abajo. Pisa la roca
+Baja a la piedra.	path 15 <= Derecha → · Baja · Baja a la piedra
+Cruza la otra piedra.	path 15 <= Derecha → · Sube · Cruza la otra piedra
+Salta al puente.	path 15 <= Derecha → · Sube · Salta al puente
+Llama al carro.	path 15 <= Derecha → · Sube · Llama al carro · Acción
+Sube al ascensor.	path 15 <= Derecha → · Sube · Sube al ascensor · Acción
+Estamos cruzando.	path 15 <= Cruzando
+Aterriza en la casa.	path 15 <= ← Izquierda · Aterriza en la casa
+Van al oeste. Sigue a los viajeros.	path 15 <= ← Izquierda · Sube · Van al oeste. Sigue a los viajeros
+Sube por la cuerda.	path 15 <= ← Izquierda · Sube por la cuerda · Acción
+Salta al oeste.	path 15 <= ← Izquierda · Salta al oeste
+Usa la capa para volar.	path 15 <= Derecha → · Sube · Usa la capa para volar · Acción
+Los tablones del cenador. Busca el camino alto y guarda impulso para el último salto.	chapter 16
+La pasarela rota	place 16
+La pared del patio	place 16
+El estudio de las cajas	place 16
+El balcón de regreso	place 16
+El banco del viajero	place 16
+Dásela a la paloma.	path 16 <= Derecha → · Sube · Dásela a la paloma · Acción
+Recoge la carta.	path 16 <= Derecha → · Recoge la carta · Acción
+Déjala sobre el banco.	path 16 <= Derecha → · Déjala sobre el banco · Acción
+Salta dos veces con la chica.	path 16 <= ← Izquierda · Sube · Salta dos veces con la chica
+Toma la cinta.	path 16 <= ← Izquierda · Toma la cinta · Acción
+Pasa entre los pinos.	path 16 <= ← Izquierda · Sube · Pasa entre los pinos
+Sube por el centro.	path 16 <= ← Izquierda · Sube por el centro · Acción
+Llega al otro pino.	path 16 <= ← Izquierda · Llega al otro pino
+Salta al suelo firme.	path 16 <= Derecha → · Sube · Salta al suelo firme
+Pisa la roca.	path 16 <= Derecha → · Pisa la roca
+Cae en la última piedra.	path 16 <= Derecha → · Cae en la última piedra
+Abre la ventana.	path 16 <= Derecha → · Abre la ventana · Acción
+Aterriza en el nido.	path 16 <= Derecha → · Aterriza en el nido
+Pasa por la luz.	path 16 <= ← Izquierda · Sube · Pasa por la luz
+Lleva el plato al carro.	path 16 <= Derecha → · Sube · Lleva el plato al carro · Acción
+Lanza desde la raya dorada.	path 16 <= Derecha → · Sube · Lanza desde la raya dorada · Acción
+Libera a la primera amiga.	path 16 <= ← Izquierda · Sube · Libera a la primera amiga · Acción
+Libera a la segunda.	path 16 <= ← Izquierda · Sube · Libera a la segunda · Acción
+Espera al adulto.	path 16 <= Derecha → · Sube · Espera al adulto
+Empuja la caja desde la izquierda.	path 16 <= Derecha → · Empuja la caja desde la izquierda
+Sube la cadena.	path 16 <= Derecha → · Sube la cadena · Acción
+Toma el saco para romper el muro.	path 16 <= ← Izquierda · Sube · Toma el saco para romper el muro · Acción
+Lanza antes del muro.	path 16 <= Derecha → · Lanza antes del muro · Acción
+Aprende el mensaje. Espera junto al libro.	path 16 <= Derecha → · Sube · Aprende el mensaje. Espera junto al libro
+Toma el papel.	path 16 <= Derecha → · Toma el papel · Acción
+Sella el mensaje.	path 16 <= Derecha → · Sube · Sella el mensaje · Acción
+Entrégalo.	path 16 <= ← Izquierda · Sube · Entrégalo · Acción
+Saca flores para la novia.	path 16 <= ← Izquierda · Sube · Saca flores para la novia · Mantén Acción
+Salta dos veces con la novia.	path 16 <= ← Izquierda · Sube · Salta dos veces con la novia
+Cree en la promesa. Toma la luz.	path 16 <= Derecha → · Sube · Cree en la promesa. Toma la luz · Acción
+Cae junto al farol.	path 16 <= Derecha → · Sube · Cae junto al farol
+Ve al atardecer.	path 16 <= Derecha → · Sube · Ve al atardecer
+Baja la rampa.	path 16 <= Derecha → · Sube · Baja la rampa · Acción
+¡Qué miedo! Despierta al dragón.	path 16 <= ← Izquierda · ¡Qué miedo! Despierta al dragón · Acción
+Cae sobre la pila.	path 16 <= Derecha → · Cae sobre la pila
+¿Cuántos huevos hay? Pisa uno.	path 16 <= ← Izquierda · ¿Cuántos huevos hay? Pisa uno
+Cuenta dos.	path 16 <= Derecha → · Cuenta dos
+Cuenta tres.	path 16 <= Derecha → · Cuenta tres
+Elige el tres.	path 16 <= Derecha → · Elige el tres · Acción
+Díselo a la paloma.	path 16 <= ← Izquierda · Sube · Díselo a la paloma · Acción
+Entra al mercado de la plaza.	path 16 <= ← Izquierda · Entra al mercado de la plaza · Acción
+Activa el reloj.	path 16 <= ← Izquierda · Sube · Activa el reloj · Acción
+Rebota en el burro.	path 16 <= Derecha → · Rebota en el burro
+Aterriza en el heno.	path 16 <= Derecha → · Sube · Aterriza en el heno
+Entrega la maleta.	path 16 <= Derecha → · Entrega la maleta · Acción
+¡Ven! Espera al viajero.	path 16 <= ← Izquierda · Sube · ¡Ven! Espera al viajero
+Cruza por arriba o baja a los tablones caídos.	challenge 16 <= Cruza por arriba de un salto o baja con Acción a los tablones caídos.
+Corre rápido, agáchate bajo la lluvia y agarra la liana.	challenge 16 <= Mantén un ritmo rápido. Agáchate bajo la lluvia. Acción agarra la liana.
+Descansa o sigue adelante. ¡Corre y salta al borde!	challenge 16 <= Descansa con Acción o sigue adelante. ¡Corre y salta al borde!
+Cruza por las piedras. Salta a la primera.	path 16 <= Derecha → · Sube · Cruza por las piedras. Salta a la primera
+Cae en la segunda.	path 16 <= Derecha → · Cae en la segunda
+Pisa la tercera.	path 16 <= Derecha → · Pisa la tercera
+Descansa en el banco.	path 16 <= Derecha → · Descansa en el banco
+Las campanas de Maul. Distrae al gigante con las campanas para soltar el pestillo.	chapter 17
+Los refugios	place 17
+El trampolín de guardia	place 17
+Dos contrapesos	place 17
+La cadena de Maul	place 17
+El puente libre	place 17
+Recoge el papel.	path 17 <= Derecha → · Recoge el papel · Acción
+Entrega la carta a la paloma.	path 17 <= Derecha → · Entrega la carta a la paloma · Acción
+El precio es cinco. Usa el imán.	path 17 <= Derecha → · Baja · El precio es cinco. Usa el imán · Acción
+Espera bajo las monedas.	path 17 <= Derecha → · Espera bajo las monedas
+Prepárate para saltar.	path 17 <= Prepárate para saltar
+Para subir, usa la escalera.	path 17 <= Derecha → · Para subir usa la escalera · Acción
+Cae en verde.	path 17 <= Derecha → · Cae en verde
+Sobre tu cabeza hay un globo. Libéralo.	path 17 <= Derecha → · Sube · Sobre tu cabeza hay un globo. Libéralo · Acción
+Toma el escudo.	path 17 <= Derecha → · Sube · Toma el escudo · Acción
+Recoge la señal.	path 17 <= Derecha → · Recoge la señal · Acción
+Cae en la bandera.	path 17 <= Derecha → · Cae en la bandera
+Para escuchar, salta bajo la campana.	path 17 <= Derecha → · Sube · Para escuchar salta bajo la campana
+Toma la llave.	challenge 17 <= Toma la llave · Acción
+Salta la barrera y huye.	challenge 17 <= Salta la barrera y huye
+Sigue la nota.	path 17 <= Derecha → · Sigue la nota
+Pasa siempre en verde.	path 17 <= Derecha → · Pasa siempre en verde
+Baja las dos palancas.	path 17 <= Derecha → · Baja las dos palancas · Acción
+Baja la palanca derecha.	path 17 <= Palanca derecha → · Acción
+Recoge trigo para vender.	path 17 <= ← Izquierda · Recoge trigo para vender · Mantén Acción
+Vende en el puesto.	path 17 <= Derecha → · Vende en el puesto · Acción
+Toma el imán.	path 17 <= Derecha → · Toma el imán · Acción
+Ve a la clínica.	path 17 <= Derecha → · Sube · Ve a la clínica
+Ayuda al niño.	path 17 <= Derecha → · Ayuda al niño · Acción
+Para usar el carro, acciona el freno.	path 17 <= Derecha → · Para usar el carro acciona el freno · Acción
+Cúralo hasta que esté sano.	path 17 <= Derecha → · Cúralo hasta que esté sano · Mantén Acción
+Retrocede al escudo.	path 17 <= ← Izquierda · Retrocede al escudo
+Lleva pan al leproso.	path 17 <= Derecha → · Baja · Lleva pan al leproso · Acción
+Comparte el pan.	path 17 <= Derecha → · Comparte el pan · Acción
+Ayuda al compañero.	path 17 <= Derecha → · Ayuda al compañero · Acción
+Rebota en el resorte.	path 17 <= Derecha → · Rebota en el resorte
+Cae sobre el cierre.	path 17 <= Derecha → · Cae sobre el cierre
+Ilumina la pregunta. Toma la luciérnaga.	path 17 <= Derecha → · Baja · Ilumina la pregunta. Toma la luciérnaga · Acción
+Ilumina el signo.	path 17 <= Derecha → · Ilumina el signo · Acción
+Recoge la llave.	path 17 <= Derecha → · Sube · Recoge la llave · Acción
+Salta dos veces con tu tía.	path 17 <= ← Izquierda · Salta dos veces con tu tía
+Descansa en el refugio.	path 17 <= ← Izquierda · Baja · Descansa en el refugio
+Espera a tu amigo.	path 17 <= Derecha → · Sube · Espera a tu amigo
+¡Qué buena idea! Enciende el farol.	path 17 <= Derecha → · ¡Qué buena idea! Enciende el farol · Acción
+Abre el escondite.	path 17 <= Derecha → · Abre el escondite · Acción
+Recoge la cesta.	path 17 <= Derecha → · Recoge la cesta · Acción
+Sé amable. Libera al viajero.	path 17 <= Derecha → · Sé amable. Libera al viajero · Acción
+Libera al compañero.	path 17 <= Derecha → · Libera al compañero · Acción
+Termina el juego. Rebota en el resorte.	path 17 <= Derecha → · Termina el juego. Rebota en el resorte
+El rescate entre leones. Enreda las cadenas y pon a salvo al viajero herido.	chapter 18
+Atrae las cinco monedas.	path 18 <= Derecha → · Atrae las cinco monedas
+Baja la cuesta en carro.	path 18 <= Derecha → · Baja la cuesta en carro · Acción
+Salta el segundo tronco.	path 18 <= ← Izquierda · Salta el segundo tronco
+Suelta el globo.	path 18 <= Derecha → · Suelta el globo · Acción
+Dale pan al paciente.	path 18 <= ← Izquierda · Dale pan al paciente
+Comparte con el niño.	path 18 <= ← Izquierda · Comparte con el niño
+Cruza bajo el sol.	path 18 <= Derecha → · Cruza bajo el sol
+Paga en la tienda.	path 18 <= Derecha → · Paga en la tienda · Acción
+Entra en el arco.	path 18 <= Derecha → · Entra en el arco
+Pasa sin saltar.	path 18 <= Derecha → · Pasa sin saltar
+Lleva agua al lavabo.	path 18 <= Derecha → · Lleva agua al lavabo
+Haz la cama.	path 18 <= ← Izquierda · Haz la cama · Acción
+Salta la roca. Descansa después.	path 18 <= ← Izquierda · Salta la roca. Descansa después
+Descansa bajo el pino.	path 18 <= Derecha → · Descansa bajo el pino · Acción
+Rompe la pila.	path 18 <= ← Izquierda · Rompe la pila
+Entrega la venda.	path 18 <= Derecha → · Entrega la venda
+Toma la carne o enreda las cadenas.	challenge 18 <= Toma carne · Acción o enreda las cadenas
+Lanza la carne.	challenge 18 <= Lanza la carne · Acción
+Corre antes de que vuelvan.	challenge 18 <= Corre antes de que vuelvan
+Echa el polvo en la marca.	challenge 18 <= Polvo · Acción en la marca
+¡A la puerta!	challenge 18 <= ¡A la puerta!
+Cura al viajero.	path 18 <= Recto · Cura al viajero · Mantén Acción
+Libera el otro.	path 18 <= Derecha → · Libera el otro · Acción
+Pide ayuda a tu primo.	path 18 <= Derecha → · Pide ayuda a tu primo · Acción
+Salta la otra valla.	path 18 <= Derecha → · Salta la otra valla
+Comparte con el guardia.	path 18 <= ← Izquierda · Comparte con el guardia
+Dale pan al niño.	path 18 <= ← Izquierda · Dale pan al niño
+Huye del león celoso.	path 18 <= ← Izquierda · Huye del león celoso
+El corazón del palacio. Protege el corazón hasta que abra el dispensario.	chapter 19
+El balcón de compras	place 19
+Las torres gemelas	place 19
+El salón de vitrales	place 19
+La sala del tope	place 19
+Las fuentes altas	place 19
+Sube en la cabina.	path 19 <= Derecha → · Sube en la cabina · Acción
+Estamos subiendo.	path 19 <= Subiendo
+Cruza la ventana.	path 19 <= Derecha → · Cruza la ventana
+Cierra la puerta.	path 19 <= Derecha → · Cierra la puerta · Acción
+Para bajar, salta a la roca.	path 19 <= Derecha → · Sube · Para bajar salta a la roca
+Cae sobre la piedra.	path 19 <= Derecha → · Baja · Cae sobre la piedra
+Llega a la flor.	path 19 <= Derecha → · Baja · Llega a la flor
+Mezcla con azul.	path 19 <= Derecha → · Mezcla con azul · Acción
+Pasa por el cartel.	path 19 <= Derecha → · Pasa por el cartel
+Para mirar, enciende la lámpara.	path 19 <= Derecha → · Para mirar enciende la lámpara · Acción
+Tira del tapiz.	path 19 <= Derecha → · Tira del tapiz · Mantén Acción
+Sube los escalones.	path 19 <= Derecha → · Sube los escalones · Acción
+Espera bajo el pino.	path 19 <= Derecha → · Espera bajo el pino
+Para abrir, mueve la palanca.	path 19 <= Derecha → · Para abrir mueve la palanca · Acción
+Levanta el brazo. Libera al primero.	path 19 <= Derecha → · Baja · Levanta el brazo. Libera al primero · Acción
+Libera al segundo.	path 19 <= Derecha → · Sube · Libera al segundo · Acción
+Toma el escudo o usa la cabina.	challenge 19 <= Escudo o cabina · Acción
+Cruza por fuera de un salto. ¡Viento!	challenge 19 <= Cruza por fuera de un salto. ¡Viento!
+Toma la llave junto al guardia.	challenge 19 <= Toma la llave junto al guardia · Acción
+Protégete del ave.	challenge 19 <= Mantén Acción contra el ave
+Toma el corazón.	path 19 <= Derecha → · Toma el corazón · Acción
+Entrega el corazón.	path 19 <= Derecha → · Entrega el corazón · Acción
+Ve con la enfermera.	path 19 <= Derecha → · Sube · Ve con la enfermera
+¿Te duele? Toma la venda.	path 19 <= Derecha → · ¿Te duele? Toma la venda · Acción
+Cura la rodilla.	path 19 <= Derecha → · Baja · Cura la rodilla · Mantén Acción
+Salta dos veces con ella.	path 19 <= Derecha → · Baja · Salta dos veces con ella
+Recoge la respuesta.	path 19 <= Derecha → · Recoge la respuesta · Acción
+Sella el papel.	path 19 <= Derecha → · Sube · Sella el papel · Acción
+Entrega a la paloma.	path 19 <= Derecha → · Entrega a la paloma · Acción
+Espera al vecino.	path 19 <= Derecha → · Sube · Espera al vecino
+Cae en la fuente.	path 19 <= Derecha → · Sube · Cae en la fuente
+Tiene sueño. Pasa en verde.	path 19 <= Derecha → · Sube · Tiene sueño. Pasa en verde
+Cruza en verde.	path 19 <= Derecha → · Sube · Cruza en verde
+Apolión cierra el paso. Rompe sus tres sellos.	chapter 20
+Elige un sello.	challenge 20 <= Elige un sello · Cura en el centro
+Salta los dardos.	challenge 20 <= hielo ¡Dardo!
+¡Ahora! Rompe el sello de hielo.	challenge 20 <= ¡Ahora! Pulsa Acción sobre hielo.
+¡Ahora! Rompe el sello de fuego.	challenge 20 <= ¡Ahora! Pulsa Acción sobre fuego.
+¡Ahora! Rompe el sello de viento.	challenge 20 <= ¡Ahora! Pulsa Acción sobre viento.
+¡Fuego! Ve a la izquierda.	path 20 <= Fuego · Ve a la izquierda
+Salta sobre el sello.	path 20 <= Salta sobre el sello · Derecha
+Salta la onda.	path 20 <= Onda · Salta
+Salta el otro arroyo.	path 20 <= Derecha → · Salta el otro
+La carrera de las sombras. Cuida al viajero y escapa del agua.	chapter 21
+¿Dónde?	challenge 21 <= Acción · ¿Dónde?
+¡Barro! Salta para salir.	challenge 21 <= ¡Barro! Salta para salir.
+Sube solo o ayuda al viajero.	challenge 21 <= Uno a solas · Dos juntos
+¡Viene el agua! Sube a la piedra.	challenge 21 <= ¡Viene el agua! Sube a la piedra.
+Espera bajo el árbol.	challenge 21 <= Espera bajo el árbol.
+Espera.	challenge 21 <= Espera…
+¡Ahora! Corre a la derecha.	challenge 21 <= ¡Ahora! Corre a la derecha.
+Sube la mano izquierda.	challenge 21 <= Mano izquierda. Toca para subir.
+Sube la mano derecha.	challenge 21 <= Mano derecha. Toca para subir.
+Cruza el agua.	path 21 <= Derecha → · Cruza el agua
+Atrapa la pelota.	path 21 <= Derecha → · Atrapa la pelota
+Salta a la isla.	path 21 <= Derecha → · Salta a la isla
+Ve al farol.	path 21 <= Derecha → · Ve al farol
+Busca al guardia.	path 21 <= ← Izquierda · Busca al guardia
+Cura a la niña.	path 21 <= Derecha → · Cura a la niña · Mantén Acción
+Haz deporte. Toca la bandera.	path 21 <= Derecha → · Haz deporte. Toca la bandera
+Salta al resorte.	path 21 <= ← Izquierda · Salta al resorte
+Cruza la piscina.	path 21 <= ← Izquierda · Cruza la piscina
+Ve al muelle.	path 21 <= Derecha → · Ve al muelle
+Salta a la roca.	path 21 <= ← Izquierda · Salta a la roca
+Llega a la palmera.	path 21 <= ← Izquierda · Llega a la palmera
+Rescata al equipo. Suelta el globo.	path 21 <= ← Izquierda · Rescata al equipo. Suelta el globo · Acción
+Libera al otro.	path 21 <= Derecha → · Libera al otro · Acción
+Cruza la ola.	path 21 <= ← Izquierda · Cruza la ola
+Sigue al pastor.	path 21 <= ← Izquierda · Sigue al pastor
+Salta la oveja.	path 21 <= Derecha → · Salta la oveja
+Salta la otra.	path 21 <= Derecha → · Salta la otra
+Gira la válvula.	path 21 <= ← Izquierda · Gira la válvula · Acción
+Llamó con dos campanadas. Salta.	path 21 <= ← Izquierda · Llamó con dos campanadas. Salta
+Toca la segunda al saltar.	path 21 <= Derecha → · Toca la segunda al saltar
+Ayuda al maestro.	path 21 <= Derecha → · Ayuda al maestro · Acción
+A veces sale vapor. Espera.	path 21 <= ← Izquierda · A veces sale vapor. Espera · Acción
+Pasa la salida de vapor.	path 21 <= Derecha → · Pasa la salida de vapor
+Busca el norte.	path 21 <= ← Izquierda · Busca el norte
+Llega al cartel.	path 21 <= Derecha → · Llega al cartel
+Corre rápido desde la roca.	path 21 <= Derecha → · Corre rápido desde la roca
+Llama al animal.	path 21 <= Derecha → · Llama al animal · Acción
+Enjuaga la boca.	path 21 <= Derecha → · Enjuaga · Mantén Acción
+Comparte con la madre.	path 21 <= ← Izquierda · Comparte con la madre
+La caverna de las piedras. Prueba cada piedra y abre la salida.	chapter 22
+La entrada húmeda	place 22
+Las capas de pizarra	place 22
+El obelisco	place 22
+La viga	place 22
+Las grietas de luz	place 22
+Volvió el viajero. Sube la cadena.	path 22 <= Derecha → · Baja · Volvió el viajero. Sube la cadena · Acción
+Toma el farol.	path 22 <= Derecha → · Toma el farol · Acción
+Dáselo al vecino.	path 22 <= ← Izquierda · Baja · Dáselo al vecino · Acción
+Toma la piedra ligera.	challenge 22 <= Toma la ligera · Acción
+Lanza la piedra.	challenge 22 <= Lanza · Acción
+Toma la piedra pesada.	challenge 22 <= Toma la pesada · Acción
+Sube por la enredadera.	challenge 22 <= Sube por la enredadera
+Baja a la galería.	challenge 22 <= Sin regreso · Baja a la galería
+Lleva la llave. Corre por el suelo frágil.	challenge 22 <= Lleva la llave. Corre por el suelo frágil.
+Suelta la llave y el guardián se duerme.	challenge 22 <= Suelta la llave para dormir al guardián.
+Sube a la repisa. Lanza a la placa y corre.	challenge 22 <= Sube a la repisa. Lanza a la placa y corre.
+Lanzó el saco. Recógelo.	path 22 <= Derecha → · Lanzó el saco. Recógelo · Acción
+Lanza antes de la grieta.	path 22 <= Derecha → · Lanza antes de la grieta · Acción
+Pasa bajo la roca.	path 22 <= Derecha → · Pasa bajo la roca
+Golpea el ladrillo al saltar.	path 22 <= Derecha → · Baja · Golpea el ladrillo al saltar
+Llegué al segundo piso. Sube.	path 22 <= Derecha → · Llegué al segundo piso. Sube · Acción
+Baja por la rampa.	path 22 <= Derecha → · Baja por la rampa · Acción
+Cura al conejo.	path 22 <= Derecha → · Sube · Cura al conejo · Mantén Acción
+Despierta al dragón enojado.	path 22 <= Derecha → · Baja · Despierta al dragón enojado · Acción
+Aterriza en el arco.	path 22 <= Derecha → · Aterriza en el arco
+El pueblo celebró. Salta a la campana.	path 22 <= Derecha → · El pueblo celebró. Salta a la campana
+Espera bajo la roca. Entonces avanza.	path 22 <= Derecha → · Sube · Espera bajo la roca. Entonces avanza
+Llegaron los viajeros. Sube.	path 22 <= Derecha → · Llegaron los viajeros. Sube · Acción
+Ve al vecino.	path 22 <= Derecha → · Ve al vecino
+Cae junto a la bandera.	path 22 <= Derecha → · Baja · Cae junto a la bandera
+Toma la red.	path 22 <= Derecha → · Toma la red · Acción
+Usa la semilla.	path 22 <= Aquí · Baja · Usa la semilla · Acción
+Lanza la red antes de la telaraña.	path 22 <= Derecha → · Lanza la red antes de la telaraña · Acción
+Trabajó en la estatua. Empújala.	path 22 <= Derecha → · Sube · Trabajó en la estatua. Empújala
+Baja la palanca.	path 22 <= Derecha → · Baja la palanca · Acción
+Cuestan cinco. Toma el imán.	path 22 <= Derecha → · Cuestan cinco. Toma el imán · Acción
+Paga al mercader.	path 22 <= Derecha → · Baja · Paga al mercader · Acción
+Tienen fiebre. Libera el globo.	path 22 <= Derecha → · Sube · Tienen fiebre. Libera el globo · Acción
+Suelta el segundo.	path 22 <= Derecha → · Suelta el segundo · Acción
+El viajero espera. Toma la piedra.	path 22 <= Derecha → · Baja · El viajero espera. Toma la piedra · Acción
+Espera al viajero.	path 22 <= Derecha → · Espera al viajero
+Sujeta la puerta.	path 22 <= Derecha → · Sube · Sujeta la puerta · Acción
+Para salir, entra en la casa.	path 22 <= Derecha → · Para salir entra en la casa · Acción
+Enciende el segundo.	path 22 <= Derecha → · Enciende el segundo · Acción
+Estás cansado. Cruza en verde.	path 22 <= Derecha → · Baja · Estás cansado. Cruza en verde
+El compañero salta. Imítalo dos veces.	path 22 <= Derecha → · El compañero salta. Imítalo dos veces
+Aterriza en la bolsa.	path 22 <= Derecha → · Sube · Aterriza en la bolsa
+Entrégala a la clínica.	path 22 <= Derecha → · Sube · Entrégala a la clínica · Acción
+Lleva la medicina al enfermo.	path 22 <= Derecha → · Lleva la medicina al enfermo · Acción
+Cúralo.	path 22 <= Derecha → · Cúralo · Mantén Acción
+Salta al amanecer.	path 22 <= Derecha → · Salta al amanecer
+La hora de la cena. Alcanza la cocina y sirve los pedidos antes del cierre.	chapter 23
+La mesa larga	place 23
+Los sacos de harina	place 23
+La cena suspendida	place 23
+La repisa del fuego	place 23
+Las mesas de Gayo	place 23
+Persigue al ratón egoísta.	path 23 <= Derecha → · Baja · Persigue al ratón egoísta · Acción
+Toma el queso.	path 23 <= Derecha → · Toma el queso · Acción
+Lanza antes de la red.	path 23 <= Derecha → · Lanza antes de la red · Acción
+Rebota como un jugador.	path 23 <= Derecha → · Sube · Rebota como un jugador
+Cae sobre la red.	path 23 <= Derecha → · Cae sobre la red
+Llegaste. Sube la cadena.	path 23 <= Derecha → · Baja · Llegaste. Sube la cadena · Acción
+El niño oró. Inclínate.	path 23 <= Derecha → · Sube · El niño oró. Inclínate · Acción
+Rebota en el saco.	path 23 <= Derecha → · Rebota en el saco
+Despierta al gigante.	path 23 <= Derecha → · Baja · Despierta al gigante · Acción
+Come la manzana.	path 23 <= Derecha → · Come la manzana · Acción
+Rompe la puerta.	path 23 <= Derecha → · Rompe la puerta
+Empuja y apila dos sacos.	challenge 23 <= Empuja y apila dos sacos.
+Pon tres panes en el ascensor.	challenge 23 <= Tres panes para el montacargas.
+Lleva el balón al botón.	challenge 23 <= Lleva el balón al pulsador.
+Salta la rueda y lanza alto.	challenge 23 <= Acción · Rueda. Salta y lanza alto.
+Sube por la escalera.	challenge 23 <= Sube por la escalera.
+Camina despacio sobre la viga.	challenge 23 <= Despacio · Mantén Acción sobre la viga.
+¡Vamos a cerrar! Corre a la salida.	challenge 23 <= ¡Cerramos! Salta al visitante y llega a la salida.
+Espera y luego avanza.	path 23 <= Derecha → · Baja · Espera y luego avanza
+Toma la luz del campeón.	path 23 <= Derecha → · Sube · Toma la luz del campeón · Acción
+Recoge la cena.	path 23 <= Derecha → · Recoge la cena · Acción
+Equilibra la placa.	path 23 <= Derecha → · Equilibra la placa · Acción
+Escucharon la campana. Toma el plato.	path 23 <= Derecha → · Sube · Escucharon la campana. Toma el plato · Acción
+Devuelve el plato.	path 23 <= ← Izquierda · Devuelve el plato · Acción
+Salta bajo la campana.	path 23 <= ← Izquierda · Salta bajo la campana
+Recoge el balón.	path 23 <= Derecha → · Recoge el balón · Acción
+Ponla en la placa.	path 23 <= Derecha → · Ponla en la placa · Acción
+Salta hacia la costa.	path 23 <= Derecha → · Salta hacia la costa
+Cae en la roca.	path 23 <= Derecha → · Cae en la roca
+Llega a la arena.	path 23 <= Derecha → · Baja · Llega a la arena
+Perdió un diente. Libera el globo.	path 23 <= Derecha → · Sube · Perdió un diente. Libera el globo · Acción
+Abre la trampilla.	path 23 <= Derecha → · Abre la trampilla · Acción
+Sube por la ruta alta.	path 23 <= Derecha → · Sube por la ruta alta · Acción
+Llega al mapa.	path 23 <= Derecha → · Llega al mapa
+Para buscar, usa la vela.	path 23 <= Derecha → · Para buscar usa la vela · Acción
+El gato es peligroso. Despiértalo.	path 23 <= Derecha → · Baja · El gato es peligroso. Despiértalo · Acción
+Salta al saco.	path 23 <= Derecha → · Sube · Salta al saco
+Llévala a la clínica.	path 23 <= Derecha → · Sube · Llévala a la clínica · Acción
+Lava el pie.	path 23 <= Derecha → · Lava el pie · Mantén Acción
+Rebota en la vaca.	path 23 <= Derecha → · Sube · Rebota en la vaca
+Recoge la comida.	path 23 <= Derecha → · Baja · Recoge la comida · Acción
+Ponla en la mesa.	path 23 <= Derecha → · Ponla en la mesa · Acción
+El desfile de la feria. Toma la bolsa y lánzala al aro. La gente te empuja.	chapter 24
+Recoge el correo.	path 24 <= ← Izquierda · Recoge el correo · Acción
+Cayó el premio. Salta a la piedra.	path 24 <= ← Izquierda · Cayó el premio. Salta a la piedra
+Por fin se abre. Cruza en verde.	path 24 <= ← Izquierda · Por fin se abre. Cruza en verde
+Rebota en el globo.	path 24 <= Derecha → · Rebota en el globo
+Llega al puesto.	path 24 <= Recto · Llega al puesto
+Busca el azul.	path 24 <= Recto · Busca el azul
+El niño gritó. Síguelo.	path 24 <= ← Izquierda · El niño gritó. Síguelo
+Haz sonar la otra.	path 24 <= Derecha → · Haz sonar la otra
+Respondió con una carta. Tómala.	path 24 <= ← Izquierda · Respondió con una carta. Tómala · Acción
+Salta al escalón.	path 24 <= ← Izquierda · Salta al escalón
+Pasa bajo el arco.	path 24 <= Derecha → · Pasa bajo el arco
+Esta calle es difícil.	challenge 24 <= Acción · Calle difícil
+Espera a que se abra y cruza la reja.	challenge 24 <= Difícil · Espera abierto y atraviesa la reja.
+Lanza al aro que gira.	challenge 24 <= Lanza con Acción. El aro gira y la gente empuja.
+Apunta al aro.	path 24 <= ← Izquierda · Apunta al aro · Acción
+Llama al pescador.	path 24 <= ← Izquierda · Llama al pescador · Acción
+Ve a la red.	path 24 <= Derecha → · Ve a la red
+Entrégala en la clínica.	path 24 <= ← Izquierda · Entrégala en la clínica
+Para viajar, toca la campana.	path 24 <= ← Izquierda · Para viajar toca la campana · Acción
+Busca la luz.	path 24 <= Derecha → · Busca la luz
+Evita el peligro. Despierta al dragón.	path 24 <= Derecha → · Evita el peligro. Despierta al dragón
+Entra sin saltar.	path 24 <= ← Izquierda · Entra sin saltar
+Ve despacio. Descansa.	path 24 <= ← Izquierda · Ve despacio. Descansa · Acción
+Ayuda al corredor.	path 24 <= Derecha → · Ayuda al corredor · Mantén Acción
+Comparte con la niña.	path 24 <= ← Izquierda · Comparte con la niña
+Toma la cuerda de la espalda.	path 24 <= ← Izquierda · Toma la cuerda de la espalda · Acción
+El peso del testimonio. Escolta al testigo, rescata a sus amigos y resiste el juicio.	chapter 25
+La escalinata	place 25
+Las tribunas	place 25
+Los tres golpes	place 25
+El pasaje del veredicto	place 25
+El médico espera. Ve a la clínica.	path 25 <= Derecha → · El médico espera. Ve a la clínica
+Libera un globo.	path 25 <= Derecha → · Libera un globo · Acción
+Activa el carro loco.	path 25 <= Derecha → · Baja · Activa el carro loco · Acción
+Cae en el saco.	path 25 <= Derecha → · Sube · Cae en el saco
+Llega al banco.	path 25 <= Derecha → · Llega al banco
+Balancéate en la liana.	path 25 <= Derecha → · Balancéate en la liana · Acción
+Cae en la nube.	path 25 <= Derecha → · Cae en la nube
+Empuja la estatua desde la izquierda.	path 25 <= Derecha → · Empuja la estatua desde la izquierda
+Paga cinco.	path 25 <= Derecha → · Sube · Paga cinco · Acción
+Toma el huevo.	path 25 <= Derecha → · Baja · Toma el huevo · Acción
+Ayuda al niño triste.	path 25 <= Derecha → · Ayuda al niño triste · Mantén Acción
+Llegaste pronto. Espera en la silla.	path 25 <= Derecha → · Llegaste pronto. Espera en la silla
+Comparte la alegría. Toma el pan.	path 25 <= Derecha → · Sube · Comparte la alegría. Toma el pan · Acción
+Salta la onda en la placa.	path 25 <= Derecha → · Salta la onda en la placa
+Rebota en los escalones.	path 25 <= Derecha → · Rebota en los escalones
+Visita al mercader rico.	path 25 <= Derecha → · Baja · Visita al mercader rico
+No seas cobarde. Activa al león.	path 25 <= Derecha → · No seas cobarde. Activa al león · Acción
+Cae en la caja.	path 25 <= Derecha → · Sube · Cae en la caja
+Salta la última onda.	path 25 <= Derecha → · Salta la última onda
+El testigo honesto señala el globo. Libéralo.	path 25 <= Derecha → · Baja · El testigo honesto señala el globo. Libéralo · Acción
+Busca al testigo y llámalo.	challenge 25 <= Busca al testigo. Acción · Ven.
+Acompaña al testigo hasta la puerta.	challenge 25 <= Acompaña al testigo hasta la puerta.
+¡Orden! El testigo espera.	challenge 25 <= ¡Orden! El testigo espera.
+Lanza la prueba a la palabra inocente.	challenge 25 <= El juez llama: inocente · Lanza la prueba.
+Lanza la prueba a la palabra culpable.	challenge 25 <= El juez llama: culpable · Lanza la prueba.
+Primero, el cautivo de la derecha.	challenge 25 <= Primero, el cautivo de la derecha.
+Pon el peso a la derecha y libera al segundo.	challenge 25 <= Contrapeso a la derecha · Libera al segundo.
+¡Ahora! Salta al banco.	challenge 25 <= ¡Ahora! Salta al banco.
+Busca la marca segura.	challenge 25 <= Espera · Busca la marca seguro.
+Salta la onda del suelo.	challenge 25 <= ¡Suelo! Salta la onda.
+Caen libros. Apártate del centro.	challenge 25 <= ¡Libros! Apártate del centro.
+Equilibra la balanza en el centro.	challenge 25 <= ¡Balanza! Equilibra el centro.
+Súbete a la balanza e inclínala.	challenge 25 <= Inclina la balanza · Acción en el platillo.
+Toma la llave grande.	path 25 <= Derecha → · Toma la llave grande · Acción
+El camino corto pasa por la piedra.	path 25 <= Derecha → · Baja · El camino corto pasa por la piedra
+El tejado del vecino. Lleva la medicina en silencio y cruza el tendedero.	chapter 26
+Las ventanas rojas	place 26
+Los toldos de lino	place 26
+Los balcones gemelos	place 26
+La galería del agua	place 26
+La última vuelta	place 26
+Toma la medicina.	challenge 26 <= Toma la medicina · Acción.
+Lleva la medicina. Mira dentro y fuera.	challenge 26 <= Lleva la medicina. Mira dentro y fuera.
+Busca la llave.	challenge 26 <= Primero · Busca la llave y el pestillo.
+Primero abre con la llave.	challenge 26 <= Abre con la llave primero.
+Camina despacio. El huésped duerme.	challenge 26 <= Despacio · El huésped duerme.
+Abre el balcón del tercer piso.	challenge 26 <= Balcón tercero. Abre hacia las cuerdas.
+¡Rápido! Agarra la cuerda.	challenge 26 <= Rápido · Agarra la cuerda.
+¡Rápido! Salta la sábana.	challenge 26 <= Rápido · Salta la sábana.
+¡Rápido! Agáchate bajo la sábana.	challenge 26 <= Rápido · Agáchate bajo la sábana.
+Cae una maceta. Refúgiate bajo el toldo.	challenge 26 <= Maceta · Refúgiate bajo el toldo.
+Agáchate y luego salta el hueco.	challenge 26 <= Agáchate con Acción. Salta el hueco.
+Para curar, abre la ventana.	path 26 <= Derecha → · Para curar abre la ventana · Acción
+Toma la venda.	path 26 <= Derecha → · Sube · Toma la venda · Acción
+Venda al herido.	path 26 <= Derecha → · Venda al herido · Mantén Acción
+Cruza el muro.	path 26 <= Derecha → · Sube · Cruza el muro
+Toca muchas veces la campana.	path 26 <= Derecha → · Baja · Toca muchas veces la campana · Acción
+Toca la segunda.	path 26 <= Derecha → · Toca la segunda · Acción
+Toca la tercera.	path 26 <= Derecha → · Toca la tercera · Acción
+Hay que decidir. Toma la carta.	path 26 <= Derecha → · Sube · Hay que decidir. Toma la carta · Acción
+Saluda al vecino.	path 26 <= Derecha → · Saluda al vecino · Acción
+¿Quién puede tener razón? Lee.	path 26 <= Derecha → · ¿Quién puede tener razón? Lee · Acción
+Sella la prueba.	path 26 <= Derecha → · Sella la prueba · Acción
+Come en el banquete.	path 26 <= Derecha → · Come en el banquete · Acción
+Para respirar, sube con el viento.	path 26 <= Derecha → · Sube · Para respirar sube con el viento · Acción
+Equilíbrate en el balcón.	path 26 <= Derecha → · Equilíbrate en el balcón · Acción
+Salta dos veces frente al vecino.	path 26 <= Derecha → · Salta dos veces frente al vecino
+Para pagar, toma el imán.	path 26 <= Derecha → · Baja · Para pagar toma el imán · Acción
+Recoge el dinero.	path 26 <= Derecha → · Baja · Recoge el dinero · Acción
+Sube al carro y salta las vías.	path 26 <= Derecha → · Sube al carro y salta las vías · Acción
+Toma el presente.	path 26 <= Derecha → · Sube · Toma el presente · Acción
+Dáselo a mamá.	path 26 <= Derecha → · Sube · Dáselo a mamá · Acción
+Llévala al hospital.	path 26 <= Derecha → · Llévala al hospital · Acción
+Saluda al niño.	path 26 <= Derecha → · Saluda al niño · Acción
+Practica la paciencia. Espera bajo la palma.	path 26 <= Derecha → · Practica la paciencia. Espera bajo la palma
+Puedes confiar. Ayuda al herido.	path 26 <= Derecha → · Sube · Puedes confiar. Ayuda al herido · Mantén Acción
+Devuelve el saludo.	path 26 <= Derecha → · Sube · Devuelve el saludo · Acción
+Para alegrarse, comparte el pan. Tómalo.	path 26 <= Derecha → · Para alegrarse comparte el pan. Tómalo · Acción
+Sirve al vecino.	path 26 <= Derecha → · Sirve al vecino · Acción
+Sirve a mamá.	path 26 <= Derecha → · Sirve a mamá · Acción
+Probablemente llegue hoy. Toma la carta.	path 26 <= Derecha → · Baja · Probablemente llegue hoy. Toma la carta · Acción
+Busca la verdad en el libro.	path 26 <= Derecha → · Baja · Busca la verdad en el libro · Acción
+Toma la prueba.	path 26 <= Derecha → · Toma la prueba · Acción
+Entrégalo en casa.	path 26 <= Derecha → · Entrégalo en casa · Acción
+Los rieles de Demas. Bombea la palanca en las rectas. Decide cuánta plata merece la pena cargar.	chapter 27
+Aterriza en la vía.	path 27 <= ← Izquierda · Aterriza en la vía
+Da pan al niño.	path 27 <= Derecha → · Da pan al niño
+La cuenta es cinco. Usa el imán.	path 27 <= ← Izquierda · La cuenta es cinco. Imán · Acción
+Recoge cinco monedas.	path 27 <= Derecha → · Recoge cinco monedas
+No seas tonto. Huye del carro.	path 27 <= Derecha → · No seas tonto. Huye del carro
+Salta las cajas.	path 27 <= ← Izquierda · Salta las cajas
+Da pan al minero.	path 27 <= Derecha → · Da pan al minero
+Derrite el hielo.	path 27 <= Derecha → · Derrite el hielo · Acción
+Rompe el cajón.	path 27 <= ← Izquierda · Rompe el cajón
+Cruza el fuego.	path 27 <= Derecha → · Cruza el fuego
+Salta las tablas.	path 27 <= ← Izquierda · Salta las tablas
+Entrégalo en la clínica.	path 27 <= ← Izquierda · Entrégalo en la clínica
+Salta la vía.	path 27 <= Derecha → · Salta la vía
+Salta la segunda.	path 27 <= Derecha → · Salta la segunda
+Elige el futuro. Centro paseo, derecha carrera.	path 27 <= Elige el futuro. Centro paseo, derecha carrera
+Bombea y recoge plata.	challenge 27 <= Recto · Bombea y recoge plata.
+Mueve la palanca a tiempo.	challenge 27 <= Izquierda · Palanca a tiempo.
+La vía izquierda está abierta.	challenge 27 <= Izquierda abierta.
+Frena antes de la curva.	challenge 27 <= Curva · Frena antes del giro.
+Deja plata a la izquierda.	challenge 27 <= Suelta plata a la izquierda.
+Salta el riel con buena velocidad.	challenge 27 <= Salta el riel con velocidad bien.
+Agáchate bajo el tronco.	challenge 27 <= ¡Agáchate! Mantén Acción bajo el tronco.
+Está en rojo. Frena y espera.	challenge 27 <= Rojo · Frena y espera a la derecha.
+Está en verde. Toma el atajo de la derecha.	challenge 27 <= Verde · Atajo a la derecha.
+Mueve la palanca del segundo cruce.	challenge 27 <= Derecha · Palanca del segundo cruce.
+Hay más plata a la izquierda. La salida está a la derecha.	challenge 27 <= Más plata a la izquierda · Salida a la derecha.
+Repara las ruedas.	challenge 27 <= Izquierda · Repara las ruedas.
+Inclínate para controlar la velocidad.	challenge 27 <= Descenso · Inclínate para controlar la velocidad.
+Última curva. Inclínate a la derecha.	challenge 27 <= Curva final · Inclínate a la derecha.
+Pasa la puerta.	path 27 <= ← Izquierda · Pasa la puerta
+Huye del enojo del dragón.	path 27 <= Derecha → · Huye del enojo del dragón
+Dáselo al guardia.	path 27 <= ← Izquierda · Dáselo al guardia
+Sube en ascensor.	path 27 <= Derecha → · Sube en ascensor · Acción
+Última piedra. Salta.	path 27 <= ← Izquierda · Última piedra. Salta
+Seguramente espera correo. Toma la carta.	path 27 <= ← Izquierda · Seguramente espera correo. Carta · Acción
+La fuerza sobre la sal. Calcula el frenado y detén el bloque sobre la placa.	chapter 28
+Cura al herido.	path 28 <= Derecha → · Cura al herido · Mantén Acción
+Cruza la ráfaga.	path 28 <= Derecha → · Cruza la ráfaga
+Huye del necio.	path 28 <= Derecha → · Huye del necio
+Salta el saco.	path 28 <= ← Izquierda · Salta el saco
+Para pensar, lee el libro.	path 28 <= ← Izquierda · Para pensar lee el libro · Acción
+Aplasta las uvas en la caja.	path 28 <= ← Izquierda · Aplasta las uvas en la caja
+Llena la botella.	path 28 <= ← Izquierda · Llena la botella · Acción
+Usa la fuerza. Empuja.	path 28 <= Recto · Usa la fuerza. Empuja · Acción
+Cruza la sal frágil y frena en la señal.	challenge 28 <= Cruza la sal frágil. Mantén Acción en Para.
+Empuja el bloque y detenlo sobre la placa.	challenge 28 <= Pulsa suave o mantén fuerte. Salta el bloque y detenlo en la placa.
+Salta los cristales y pisa la concha.	challenge 28 <= Salta el nitro. Pisa la concha. Busca el puente difícil.
+Salta al siguiente agarre. El fuerte dura más.	challenge 28 <= Salta al siguiente agarre. Seguro dura más que débil.
+Lleva la caja por el centro.	path 28 <= Recto · Lleva la caja por el centro
+Guárdalas en el cofre.	path 28 <= Derecha → · Guárdalas en el cofre · Acción
+Ve a la roca.	path 28 <= Derecha → · Ve a la roca
+Busca el atardecer.	path 28 <= ← Izquierda · Busca el atardecer
+Suelta un globo.	path 28 <= ← Izquierda · Suelta un globo · Acción
+Salta al arco.	path 28 <= Derecha → · Salta al arco
+Sin temer a la roca, huye.	path 28 <= Derecha → · Sin temer a la roca, huye
+Para no equivocarse, toma la luz.	path 28 <= Recto · Para no equivocarse toma la luz · Acción
+Sella la nota.	path 28 <= ← Izquierda · Sella la nota · Acción
+Entrégala en el castillo.	path 28 <= ← Izquierda · Entrégala en el castillo
+Aunque sople el viento, toma la carta.	path 28 <= ← Izquierda · Aunque sople el viento toma la carta · Acción
+La luz del huerto. Recoge las tres letras y protege la luciérnaga.	chapter 29
+El huerto	place 29
+La isla redonda	place 29
+Las cajas flotantes	place 29
+La rueda de retorno	place 29
+Los dos muelles	place 29
+Lee la regla. Espera en el cartel.	path 29 <= Derecha → · Lee la regla. Espera en el cartel
+Toma el aviso.	path 29 <= Derecha → · Toma el aviso · Acción
+Busca cada letra. Toma la luciérnaga.	path 29 <= Derecha → · Baja · Busca cada letra. Toma la luciérnaga · Acción
+Rema hacia los juncos y para en el huerto.	challenge 29 <= Rema hacia los juncos. Acción para amarrar en el huerto.
+Salta a las hojas y recoge las tres letras.	challenge 29 <= Salta a las hojas al subir. Recoge L, U y Z.
+Ya tienes la palabra luz. Llega a la orilla.	challenge 29 <= LUZ · Llega a la orilla.
+Salta por el tesoro o sigue al agua tranquila.	challenge 29 <= Sin regreso. Salta por el tesoro o sigue a la poza tranquila.
+Cruza la poza. El farol está al otro lado.	challenge 29 <= Cruza la poza. El farol está al otro lado.
+Cúbrela del viento. Guía la luciérnaga entre los juncos.	challenge 29 <= Cúbrela del viento. Guía la luciérnaga entre los juncos.
+Quédate cerca del farol. Salta cuando llegue el pez.	challenge 29 <= Mantén Acción cerca del farol. Salta cuando llegue el pez.
+Toma la letra L.	path 29 <= Derecha → · Toma la L · Acción
+Toma la letra U.	path 29 <= Derecha → · Toma la U · Acción
+Completa la palabra luz con la letra Z.	path 29 <= Derecha → · Completa LUZ con la Z · Acción
+Lee la frase. Espera en el libro.	path 29 <= Derecha → · Lee la frase. Espera en el libro
+Toma la hoja.	path 29 <= Derecha → · Toma la hoja · Acción
+Séllala.	path 29 <= Derecha → · Séllala · Acción
+Para sembrar, toma la semilla.	path 29 <= Derecha → · Sube · Para sembrar toma la semilla · Acción
+Plántala en la tierra.	path 29 <= Derecha → · Plántala en la tierra · Acción
+Cae sobre la flor.	path 29 <= Derecha → · Cae sobre la flor
+Sube y salta en verde.	path 29 <= Derecha → · Baja · Sube y salta en verde · Acción
+Corrige el error. Toma la tiza.	path 29 <= Derecha → · Corrige el error. Toma la tiza · Acción
+Corrige el papel.	path 29 <= Derecha → · Corrige el papel · Acción
+Envíalo con la paloma.	path 29 <= Derecha → · Envíalo con la paloma · Acción
+Salta dos veces frente al trabajador.	path 29 <= Derecha → · Salta dos veces frente al trabajador
+Guarda cinco en la bolsa.	path 29 <= Derecha → · Guarda cinco en la bolsa · Acción
+Pan para la limosna. Tómalo.	path 29 <= Derecha → · Sube · Pan para la limosna. Tómalo · Acción
+Dáselo al niño.	path 29 <= Derecha → · Dáselo al niño · Acción
+Para congregarse, espera al niño.	path 29 <= Derecha → · Para congregarse espera al niño
+Entrégala en el hospital.	path 29 <= Derecha → · Sube · Entrégala en el hospital · Acción
+Recoge el mapa del mundo.	path 29 <= Derecha → · Baja · Recoge el mapa del mundo · Acción
+Llama a la barca.	path 29 <= Derecha → · Baja · Llama a la barca · Acción
+Cruza en la balsa.	path 29 <= Derecha → · Cruza en la balsa · Acción
+Deja el mapa en la mesa.	path 29 <= Derecha → · Sube · Deja el mapa en la mesa · Acción
+Salta bajo la lengua de la campana.	path 29 <= Derecha → · Salta bajo la lengua de la campana
+Golpea la otra desde abajo.	path 29 <= Derecha → · Golpea la otra desde abajo
+Tras el relámpago, enciende el farol.	path 29 <= Derecha → · Sube · Tras el relámpago enciende el farol · Acción
+Abre el paso oculto.	path 29 <= Derecha → · Sube · Abre el paso oculto · Acción
+Gira la rueda.	path 29 <= Derecha → · Baja · Gira la rueda · Acción
+En la cocina, usa la olla.	path 29 <= Derecha → · Sube · En la cocina usa la olla · Acción
+Toma la sopa.	path 29 <= Derecha → · Toma la sopa · Acción
+La creación comienza con la semilla. Tómala.	path 29 <= Derecha → · Baja · La creación comienza con la semilla. Tómala · Acción
+Siembra la semilla.	path 29 <= Derecha → · Siembra · Acción
+Toma agua.	path 29 <= Derecha → · Toma agua · Acción
+Evita caer. Aterriza en la piedra.	path 29 <= Derecha → · Sube · Evita caer. Aterriza en la piedra
+Busca el papel. Toma la luciérnaga.	path 29 <= Derecha → · Busca el papel. Toma la luciérnaga · Acción
+Busca la razón. Espera en el libro.	path 29 <= Derecha → · Busca la razón. Espera en el libro
+El propósito es enviar la carta. Tómala.	path 29 <= Derecha → · El propósito es enviar la carta. Tómala · Acción
+Recoge la caja.	path 29 <= Derecha → · Recoge la caja · Acción
+Lanza desde la marca dorada.	path 29 <= Derecha → · Lanza desde la marca dorada · Acción
+A la carrera bajo la tormenta. Elige el atajo o el camino largo y escapa con el viajero.	chapter 30
+Envía la corrección a la paloma.	path 30 <= ← Izquierda · Envía la corrección a la paloma
+Evita el fracaso. Huye del dragón.	path 30 <= ← Izquierda · Evita el fracaso. Huye del dragón
+Busca la bandera.	path 30 <= Derecha → · Busca la bandera
+Entrega en la ranura.	path 30 <= ← Izquierda · Entrega en la ranura
+Semilla para la tierra.	path 30 <= ← Izquierda · Semilla para la tierra · Acción
+Salta la primera vía.	path 30 <= Derecha → · Salta la primera vía
+Escapa de la tormenta.	path 30 <= Derecha → · Escapa de la tormenta
+Toma el atajo o el camino largo.	challenge 30 <= Izquierda · Atajo. Centro y derecha · Camino largo.
+Corre al refugio. Mira las señales del camino.	challenge 30 <= Corre al refugio. Mira las señales del camino.
+El tesoro pesa y te frena.	challenge 30 <= Tesoro · Cargarlo te frena.
+¡Un hoyo! Salta.	challenge 30 <= ¡Hoyo! Salta.
+¡Un carro! Salta sobre el techo.	challenge 30 <= ¡Carro! Salta alto sobre el techo.
+¡Un árbol! Esquívalo.	challenge 30 <= ¡Árbol! Esquiva por un lado.
+¡Piden ayuda! Acércate.	challenge 30 <= ¡Ayuda! Acércate con Acción.
+¡Cae un rayo! Sal de ahí.	challenge 30 <= ¡Rayo! Sal de la zona quemada.
+Agáchate bajo las ramas.	challenge 30 <= ¡Agáchate! Mantén Acción bajo las ramas.
+Salta el carro.	path 30 <= ← Izquierda · Salta el carro
+Entra en casa sin saltar.	path 30 <= ← Izquierda · Entra en casa sin saltar
+Ayuda a la comunidad. Suelta un globo.	path 30 <= Derecha → · Ayuda a la comunidad. Suelta un globo · Acción
+Entrégalas en la clínica.	path 30 <= Derecha → · Entrégalas en la clínica
+Empieza la oración con el niño.	path 30 <= Derecha → · Empieza la oración con el niño · Acción
+Abre el libro.	path 30 <= Derecha → · Abre el libro · Acción
+Ve al pozo.	path 30 <= Derecha → · Ve al pozo
+Salta al brote.	path 30 <= ← Izquierda · Salta al brote
+Recoge trigo.	path 30 <= ← Izquierda · Recoge trigo · Acción
+Lánzala a las ramas.	path 30 <= Derecha → · Lánzala a las ramas · Acción
+Salta la escalera.	path 30 <= ← Izquierda · Salta la escalera
+Para arreglar la cerca, empuja.	path 30 <= Recto · Para arreglar la cerca empuja · Acción
+Lleva las tablas al centro.	path 30 <= Recto · Lleva las tablas al centro
+Entrega en el castillo.	path 30 <= ← Izquierda · Entrega en el castillo
+Para demostrar tu valor, toma el escudo.	path 30 <= ← Izquierda · Para demostrar tu valor toma el escudo · Acción
+La llave de la promesa. Controla la desesperación. Engaña a los guardias y empuja el muro.	chapter 31
+El rastrillo	place 31
+La galería de celdas	place 31
+La llave de la promesa	place 31
+El eco de Desesperación	place 31
+La cerradura central	place 31
+Empieza el trabajo. Empuja desde la izquierda.	path 31 <= Derecha → · Sube · Empieza el trabajo. Empuja desde la izquierda
+Ejercita la memoria. Espera en el libro.	path 31 <= Derecha → · Ejercita la memoria. Espera en el libro
+Forma la palabra sur. Toma la luciérnaga.	path 31 <= Derecha → · Forma la palabra SUR. Toma la luciérnaga · Acción
+Busca la letra S.	path 31 <= Derecha → · Busca la S · Acción
+Añade la letra U.	path 31 <= Derecha → · Añade la U · Acción
+Completa la palabra sur con la letra R.	path 31 <= Derecha → · Completa SUR con la R · Acción
+Para cantar, salta bajo la campana.	path 31 <= Derecha → · Sube · Para cantar salta bajo la campana
+Toma la nota.	path 31 <= Derecha → · Sube · Toma la nota · Acción
+Cruza el mar. Salta a la piedra.	path 31 <= Derecha → · Cruza el mar. Salta a la piedra
+Cae en la isla.	path 31 <= Derecha → · Baja · Cae en la isla
+Aterriza en la arena.	path 31 <= Derecha → · Aterriza en la arena
+Descubre el secreto. Enciende la luz.	path 31 <= Derecha → · Descubre el secreto. Enciende la luz · Acción
+Abre el paso.	path 31 <= Derecha → · Abre el paso · Acción
+Tu deber es rescatar. Lanza la estrella.	path 31 <= Derecha → · Baja · Tu deber es rescatar. Lanza la estrella · Acción
+Activa la palanca.	path 31 <= Derecha → · Activa la palanca · Acción
+Lleva la ofrenda. Toma la llave.	path 31 <= Derecha → · Sube · Lleva la ofrenda. Toma la llave
+Recoge la medicina.	path 31 <= Derecha → · Recoge la medicina · Acción
+Evita la lluvia. Salta a la piedra.	path 31 <= Derecha → · Evita la lluvia. Salta a la piedra
+Salta al tejado.	path 31 <= Derecha → · Salta al tejado
+Para oír, salta bajo la campana.	path 31 <= Derecha → · Para oír salta bajo la campana
+Golpea la segunda.	path 31 <= Derecha → · Golpea la segunda
+Abre con la llave.	path 31 <= Derecha → · Baja · Abre con la llave
+Haz crecer la planta. Toma agua.	path 31 <= Derecha → · Sube · Haz crecer la planta. Toma agua · Acción
+Trepa por el brote.	path 31 <= Derecha → · Trepa por el brote · Acción
+Aterriza en la bandera.	path 31 <= Derecha → · Aterriza en la bandera
+Entra en la habitación.	path 31 <= Derecha → · Baja · Entra en la habitación · Acción
+Para resolver el acertijo, toma la carta.	path 31 <= Derecha → · Para resolver el acertijo toma la carta · Acción
+Salta dos ondas en la placa.	path 31 <= Derecha → · Salta dos ondas en la placa
+Usa las escaleras o camina en silencio por la alfombra.	challenge 31 <= Linterna por las escaleras. Silencio por la alfombra.
+Busca la llave verdadera con la linterna.	challenge 31 <= Linterna · Busca la llave verdadera. Reposta en la luz.
+Empuja desde atrás sin hacer ruido.	challenge 31 <= Empuja desde atrás. Mantén Acción para hacer menos ruido.
+La llave verdadera abre la salida.	challenge 31 <= La llave verdadera abre la salida.
+Corre con la llave. Mira las puertas.	challenge 31 <= Corre con la llave. Mira las puertas.
+La salida está a la derecha.	challenge 31 <= Salida a la derecha.
+La salida está a la izquierda.	challenge 31 <= Salida a la izquierda.
+Salta por la salida de arriba.	challenge 31 <= Arriba · Salta por la salida.
+Corre al puente.	challenge 31 <= Salida · Corre al puente.
+Para romper el muro, toma el saco.	path 31 <= Derecha → · Para romper el muro toma el saco · Acción
+Toma la madera.	path 31 <= Derecha → · Toma la madera · Acción
+Lanza desde la marca.	path 31 <= Derecha → · Lanza desde la marca · Acción
+Para soportar el peso, toma la llave.	path 31 <= Derecha → · Sube · Para soportar el peso toma la llave
+Abre la cerradura.	path 31 <= Derecha → · Abre la cerradura
+Haz brotar una hoja. Toma la semilla.	path 31 <= Derecha → · Baja · Haz brotar una hoja. Toma la semilla · Acción
+Para afirmar tu fe, toma la luciérnaga.	path 31 <= Derecha → · Para afirmar tu fe toma la luciérnaga · Acción
+El último cordero. Guía a las ovejas, espanta al lobo y vuelve por el cordero.	chapter 32
+El redil	place 32
+La escalera de abrigo	place 32
+La canal nevada	place 32
+Los vientos altos	place 32
+La casa del pastor	place 32
+Guía tres ovejas al corral. Cuenta y cierra.	challenge 32 <= Guía tres ovejas al corral. Cuenta y cierra.
+Recoge el cordero en la cornisa.	challenge 32 <= Carga · Recoge el cordero en la cornisa.
+Deja el cordero dentro del corral.	challenge 32 <= Carga · Deja el cordero dentro del corral.
+Resbala por la nieve. Mantente detrás del rebaño.	challenge 32 <= Resbala por la nieve. Mantente detrás del rebaño.
+¡Avalancha! Guía el rebaño y salta la roca.	challenge 32 <= ¡Avalancha! Guía el rebaño y salta la roca.
+Cuenta cuatro ovejas y cierra.	challenge 32 <= Farol · Cuenta cuatro ovejas y cierra.
+El empleo es mover la caja. Empuja por la izquierda.	path 32 <= Derecha → · Sube · El empleo es mover la caja. Empuja por la izquierda
+Abre el portón.	path 32 <= Derecha → · Abre el portón · Acción
+Salta dos veces junto al siervo.	path 32 <= Derecha → · Sube · Salta dos veces junto al siervo
+Espera junto a la oveja.	path 32 <= ← Izquierda · Espera junto a la oveja
+Para la cosecha, toma la semilla.	path 32 <= Derecha → · Sube · Para la cosecha toma la semilla · Acción
+Cae en el trigo.	path 32 <= Derecha → · Sube · Cae en el trigo
+Para la reunión, espera al pastor.	path 32 <= Derecha → · Para la reunión espera al pastor
+Ve a la casa.	path 32 <= Derecha → · Baja · Ve a la casa
+Canta la alabanza. Salta bajo la campana.	path 32 <= Derecha → · Canta la alabanza. Salta bajo la campana
+Salta dos veces junto al vecino.	path 32 <= Derecha → · Sube · Salta dos veces junto al vecino
+Plántala.	path 32 <= ← Izquierda · Sube · Plántala · Acción
+Atraviesa el viento.	path 32 <= Derecha → · Sube · Atraviesa el viento
+Tu responsabilidad es la ropa. Tómala.	path 32 <= ← Izquierda · Sube · Tu responsabilidad es la ropa. Tómala · Acción
+Para servir, rescata con la estrella.	path 32 <= Derecha → · Sube · Para servir rescata con la estrella · Acción
+Haz el esfuerzo. Empuja desde la izquierda.	path 32 <= Derecha → · Sube · Haz el esfuerzo. Empuja desde la izquierda
+Pasa por la puerta.	path 32 <= Derecha → · Pasa por la puerta
+Espera al huésped.	path 32 <= Derecha → · Sube · Espera al huésped
+Abre la casa.	path 32 <= Derecha → · Baja · Abre la casa · Acción
+Ve al culto en la capilla.	path 32 <= ← Izquierda · Sube · Ve al culto en la capilla
+Salta dos veces junto al pastor.	path 32 <= ← Izquierda · Baja · Salta dos veces junto al pastor
+Sube al cielo con el viento.	path 32 <= Derecha → · Sube · Sube al cielo con el viento · Acción
+Imita el trueno. Salta bajo la campana.	path 32 <= Derecha → · Sube · Imita el trueno. Salta bajo la campana
+Activa el ascensor.	path 32 <= Derecha → · Sube · Activa el ascensor · Acción
+Para florecer, toma la semilla.	path 32 <= ← Izquierda · Para florecer toma la semilla · Acción
+Vuelve a intentar el salto. Pisa el resorte.	path 32 <= Derecha → · Vuelve a intentar el salto. Pisa el resorte
+Cae en el barco.	path 32 <= Derecha → · Baja · Cae en el barco
+Para no perder al rebaño, huye del león.	path 32 <= Derecha → · Para no perder al rebaño huye del león · Acción
+Alcanza la oveja.	path 32 <= Derecha → · Alcanza la oveja
+Busca el argumento. Toma la luciérnaga.	path 32 <= Derecha → · Busca el argumento. Toma la luciérnaga · Acción
+Lee el libro sin moverte.	path 32 <= Derecha → · Lee el libro sin moverte
+Lee la causa. Toma la hoja.	path 32 <= Derecha → · Lee la causa. Toma la hoja · Acción
+Entrégalo en la ranura.	path 32 <= Derecha → · Entrégalo en la ranura · Acción
+No puedes negar ayuda. Toma la carta.	path 32 <= Derecha → · No puedes negar ayuda. Toma la carta · Acción
+La carrera del reloj. Usa arena para frenar la caída y salta desde el minutero.	chapter 33
+Las grietas doradas	place 33
+La escalera partida	place 33
+Las sombras del canal	place 33
+Los pasamanos	place 33
+El último filo	place 33
+Para reconocer el sello, mira el escudo.	path 33 <= Derecha → · Sube · Para reconocer el sello mira el escudo · Acción
+Envíala con la paloma.	path 33 <= Derecha → · Envíala con la paloma · Acción
+Ilumina el farol.	path 33 <= Derecha → · Ilumina el farol · Acción
+Activa la rueda de la torre.	path 33 <= Derecha → · Activa la rueda de la torre · Acción
+Sube los peldaños.	path 33 <= ← Izquierda · Sube · Sube los peldaños · Acción
+Ilumina la mina.	path 33 <= ← Izquierda · Ilumina la mina · Acción
+Toma la bomba.	path 33 <= ← Izquierda · Toma la bomba · Acción
+Explota el muro.	path 33 <= Derecha → · Explota el muro · Acción
+Los celos despiertan al dragón. Huye.	path 33 <= Derecha → · Los celos despiertan al dragón. Huye · Acción
+Para estudiar, espera junto al libro.	path 33 <= Derecha → · Sube · Para estudiar espera junto al libro
+Recoge la hoja.	path 33 <= Derecha → · Recoge la hoja · Acción
+Sella la hoja.	path 33 <= Derecha → · Sube · Sella la hoja · Acción
+Cumple el compromiso. Lanza la estrella.	path 33 <= ← Izquierda · Cumple el compromiso. Lanza la estrella · Acción
+Para recoger plata, toma el imán.	path 33 <= Derecha → · Para recoger plata toma el imán · Acción
+Entra en el teatro.	path 33 <= Derecha → · Baja · Entra en el teatro · Acción
+Espera la eternidad bajo el reloj.	path 33 <= Derecha → · Baja · La eternidad. Espera bajo el reloj
+Mira la cornisa y usa la arena.	challenge 33 <= Lee la cornisa. Mantén Acción para usar arena.
+Sube al minutero. La aguja roja es peligrosa.	challenge 33 <= Sube al minutero. La aguja roja es peligrosa.
+Sigue el minutero. Salta a la bandera.	challenge 33 <= Sigue el minutero. Salta a la bandera.
+Es la cumbre verdadera. Sigue adelante.	challenge 33 <= Cumbre verdadera · Avanza.
+No pares. Llega antes que la sombra.	challenge 33 <= Sin parar · Llega antes de la sombra.
+El sol se detiene.	challenge 33 <= Eternidad · El sol se detiene.
+Tienes el derecho de pasar. Empuja a la derecha.	path 33 <= Derecha → · Sube · Tienes el derecho de pasar. Empuja a la derecha
+La riqueza viaja en carro. Sube.	path 33 <= Derecha → · Baja · La riqueza viaja en carro. Sube · Acción
+Salta dos veces con el rey.	path 33 <= Derecha → · Sube · Salta dos veces con el rey
+Llévala al trono.	path 33 <= Derecha → · Llévala al trono · Acción
+Recobra la confianza. Toma la venda.	path 33 <= Derecha → · Recobra la confianza. Toma la venda · Acción
+La traición soltó al león. Huye.	path 33 <= Derecha → · La traición soltó al león. Huye · Acción
+Ve al arco.	path 33 <= Derecha → · Ve al arco
+Muestra compasión. Toma pan.	path 33 <= ← Izquierda · Sube · Muestra compasión. Toma pan · Acción
+Sirve al niño.	path 33 <= ← Izquierda · Sirve al niño · Acción
+Para contar, toca la campana.	path 33 <= ← Izquierda · Para contar toca la campana · Acción
+Recoge el número dos.	path 33 <= ← Izquierda · Recoge el dos · Acción
+Envía el número a la paloma.	path 33 <= ← Izquierda · Envía el número a la paloma · Acción
+De hecho, hay luz. Toma la luciérnaga.	path 33 <= Derecha → · Sube · De hecho hay luz. Toma la luciérnaga · Acción
+En definitiva, toma la hoja.	path 33 <= Derecha → · En definitiva toma la hoja · Acción
+Ponla en la ranura.	path 33 <= ← Izquierda · Sube · Ponla en la ranura · Acción
+Para levantar la escalera, tira de la palanca.	path 33 <= ← Izquierda · Para levantar la escalera tira de la palanca · Acción
+Llega a la señal.	path 33 <= Derecha → · Llega a la señal
+La apariencia engaña. Enciende el farol.	path 33 <= Derecha → · La apariencia engaña. Enciende el farol · Acción
+Descubre el paso.	path 33 <= Derecha → · Sube · Descubre el paso · Acción
+Mira por el telescopio.	path 33 <= Derecha → · Mira por el telescopio · Acción
+La salida de las tumbas. Gira el espejo y confía en el prisionero para abrir la salida.	chapter 34
+La hilera de piedra	place 34
+La niebla baja	place 34
+Los corredores de luz	place 34
+El lazo del regreso	place 34
+El hito	place 34
+Para apoyar a los cautivos, lanza la estrella.	path 34 <= Derecha → · Sube · Para apoyar a los cautivos lanza la estrella · Acción
+Busca la evidencia en el cuadro.	path 34 <= Derecha → · Busca la evidencia en el cuadro · Acción
+Para sugerir una salida, toma la luciérnaga.	path 34 <= ← Izquierda · Para sugerir una salida toma la luciérnaga · Acción
+Tras arrepentirse, necesita una venda. Tómala.	path 34 <= Derecha → · Sube · Tras arrepentirse necesita una venda. Tómala · Acción
+Ayúdalo.	path 34 <= Derecha → · Ayúdalo · Mantén Acción
+Activa la luz siete segundos.	path 34 <= Derecha → · Baja · Activa la luz siete segundos · Acción
+Recoge la ley escrita.	path 34 <= Derecha → · Recoge la ley escrita · Acción
+Pon el sello.	path 34 <= Derecha → · Sube · Pon el sello · Acción
+Pon la hoja en el libro.	path 34 <= ← Izquierda · Pon la hoja en el libro · Acción
+Sirve con humildad. Toma pan.	path 34 <= ← Izquierda · Baja · Sirve con humildad. Toma pan · Acción
+Dale pan al vecino.	path 34 <= ← Izquierda · Sube · Dale pan al vecino · Acción
+El perdón libera. Lanza la estrella.	path 34 <= ← Izquierda · Baja · El perdón libera. Lanza la estrella · Acción
+Alivia la pobreza. Toma la cesta.	path 34 <= Derecha → · Sube · Alivia la pobreza. Toma la cesta · Acción
+Recoge el pan.	path 34 <= Derecha → · Recoge el pan · Acción
+En efecto, falta luz. Enciende el farol.	path 34 <= Derecha → · Sube · En efecto falta luz. Enciende el farol · Acción
+Toma la carta.	path 34 <= Derecha → · Toma la carta · Acción
+Envía con la paloma.	path 34 <= Derecha → · Sube · Envía con la paloma · Acción
+Gira el espejo para abrir el sello.	challenge 34 <= Gira el espejo para abrir el sello.
+Empuja la piedra a la placa de peso.	challenge 34 <= Empuja la piedra a la placa de peso.
+Salta sobre la piedra.	challenge 34 <= Salta sobre la piedra.
+Usa la entrada de la tumba.	challenge 34 <= Tumba · Usa la entrada.
+Abre la celda y da la libertad.	challenge 34 <= Libertad · Abre la celda.
+Pide ayuda a tu compañero.	challenge 34 <= Peso · Pide a tu compañero ayuda.
+Envía a tu compañero por la abertura.	challenge 34 <= Pasa · Envíalo por la abertura.
+Busca la plataforma de salida.	challenge 34 <= Salida · Busca la plataforma.
+Los guardianes suben. Espera la señal.	challenge 34 <= Suben los guardianes. Espera la señal.
+Libera al guardia.	path 34 <= Derecha → · Baja · Libera al guardia · Acción
+Equilibra la justicia. Empuja desde la izquierda.	path 34 <= Derecha → · Equilibra la justicia. Empuja desde la izquierda
+Mueve la palanca.	path 34 <= Derecha → · Sube · Mueve la palanca · Acción
+Vuelve al pueblo.	path 34 <= ← Izquierda · Vuelve al pueblo
+Salta dos veces con el vecino.	path 34 <= ← Izquierda · Sube · Salta dos veces con el vecino
+Salta dos veces con el niño.	path 34 <= ← Izquierda · Salta dos veces con el niño
+Para la viuda, toma agua del pozo.	path 34 <= ← Izquierda · Baja · Para la viuda toma agua del pozo · Acción
+Ayúdala.	path 34 <= ← Izquierda · Ayúdala · Mantén Acción
+En la soledad, espera bajo el pino.	path 34 <= Derecha → · Sube · En la soledad espera bajo el pino
+Alivia la decepción. Toma el pan.	path 34 <= Derecha → · Baja · Alivia la decepción. Toma el pan · Acción
+Te quiere traicionar. Huye del guardia.	path 34 <= Derecha → · Sube · Te quiere traicionar. Huye del guardia · Acción
+Salta a la pila.	path 34 <= Derecha → · Baja · Salta a la pila
+Muestra ternura. Lanza una estrella.	path 34 <= Derecha → · Muestra ternura. Lanza una estrella · Acción
+Así pues, toma la hoja.	path 34 <= Derecha → · Baja · Así pues toma la hoja · Acción
+La providencia da agua. Toma la jarra.	path 34 <= Derecha → · La providencia da agua. Toma la jarra · Acción
+Llénala en el pozo.	path 34 <= Derecha → · Baja · Llénala en el pozo · Acción
+Extrae la esencia.	path 34 <= Derecha → · Extrae la esencia · Mantén Acción
+Toma el frasco.	path 34 <= Derecha → · Toma el frasco · Acción
+Las huellas del adulador. Sigue las huellas, controla el cable y rechaza los regalos.	chapter 35
+Devuélvela a la paloma.	path 35 <= ← Izquierda · Devuélvela a la paloma
+Lee el libro.	path 35 <= Derecha → · Lee el libro
+Entrégalo en el castillo.	path 35 <= ← Izquierda · Entrégalo en el castillo
+Para preguntar, toma la luz.	path 35 <= Derecha → · Para preguntar toma la luz · Acción
+Habla con el vecino.	path 35 <= ← Izquierda · Habla con el vecino
+Muestra misericordia. Suelta el globo.	path 35 <= Derecha → · Muestra misericordia. Suelta el globo · Acción
+Muestra gratitud. Sigue al niño.	path 35 <= ← Izquierda · Muestra gratitud. Sigue al niño
+Salta la cuerda.	path 35 <= Derecha → · Salta la cuerda
+Activa la señal del juez.	path 35 <= Derecha → · Activa la señal del juez · Acción
+Busca al niño.	path 35 <= ← Izquierda · Busca al niño
+Vamos a trabajar. Empuja.	path 35 <= Recto · Vamos a trabajar. Empuja · Acción
+Lleva la piedra al centro.	path 35 <= Recto · Lleva la piedra al centro
+Huye de la angustia del gigante.	path 35 <= ← Izquierda · Huye de la angustia del gigante
+Entrégala al castillo.	path 35 <= ← Izquierda · Entrégala al castillo
+Mira las huellas y las ramas rotas.	challenge 35 <= Mira las huellas y las ramas rotas.
+El camino es seguro. Los cofres dicen la verdad.	challenge 35 <= Seguro · Los cofres dicen lo que guardan.
+Mira el espejo y ve a la derecha.	challenge 35 <= Espejo · Lee el cartel que dice derecha.
+El camino corto cuesta tres monedas. El largo cruza la cuesta.	challenge 35 <= Corto · Tres monedas. Largo · Cruza la cuesta.
+Bombea para mover el cable.	challenge 35 <= Bombea con toques para mover el cable.
+Frena un poco.	challenge 35 <= Frena · Mantén para reducir la velocidad.
+Inclínate a un lado para esquivar.	challenge 35 <= Inclínate a un lado para esquivar.
+Di: no, gracias. Rechaza el primer regalo.	challenge 35 <= No, gracias · Rechaza el primer regalo.
+Di: no, gracias. Rechaza los dos regalos.	challenge 35 <= No, gracias · Ofrece dos regalos.
+Di: no, gracias. Rechaza el último trato.	challenge 35 <= No, gracias · Rechaza el último trato.
+La salida está libre.	challenge 35 <= La salida está libre.
+Salta la cadena.	path 35 <= Recto · Salta la cadena
+Dado que hay correo, toma la carta.	path 35 <= ← Izquierda · Dado que hay correo toma la carta · Acción
+Pasa la puerta sin saltar.	path 35 <= Derecha → · Pasa la puerta sin saltar
+Bajo la tierra encantada. Cava bajo la caja y mantente despierto entre los enjambres.	chapter 36
+Deja la culpa atrás. Huye del dragón.	path 36 <= ← Izquierda · Deja la culpa atrás. Huye del dragón
+Pon otro sello.	path 36 <= ← Izquierda · Pon otro sello · Acción
+Entrega en la torre.	path 36 <= ← Izquierda · Entrega en la torre
+Muestra arrepentimiento. Libera al niño.	path 36 <= Derecha → · Muestra arrepentimiento. Libera al niño · Acción
+Baja el otro globo.	path 36 <= ← Izquierda · Baja el otro globo · Acción
+Salta en el resorte.	path 36 <= Derecha → · Salta en el resorte
+Corrige la injusticia. Empuja la estatua.	path 36 <= Recto · Corrige la injusticia. Empuja la estatua · Acción
+Sigue hasta la placa.	path 36 <= Recto · Sigue hasta la placa
+Cayó el puente. Por consiguiente, avisa.	path 36 <= Derecha → · Cayó el puente. Por consiguiente avisa · Acción
+Para advertir del peligro, salta a la campana.	path 36 <= ← Izquierda · Para advertir del peligro salta a la campana
+Salta a la otra.	path 36 <= Derecha → · Salta a la otra
+La envidia despierta al león. Corre.	path 36 <= Derecha → · La envidia despierta al león. Corre
+Busca el pino.	path 36 <= ← Izquierda · Busca el pino
+Para oprimir la placa, empuja la caja.	path 36 <= Recto · Para oprimir la placa empuja la caja · Acción
+Cava debajo de la caja.	challenge 36 <= Cava debajo de la caja para pulsar el interruptor.
+¡Despierta! Esquiva al gigante.	challenge 36 <= ¡Despierta! Esquiva al gigante.
+Hay niebla. Respira bajo la tierra.	challenge 36 <= Niebla · Busca hierba y respira bajo tierra.
+Llévala al centro.	path 36 <= Recto · Llévala al centro
+Para consolar al niño, baja el globo.	path 36 <= Derecha → · Para consolar al niño baja el globo · Acción
+Baja el segundo.	path 36 <= ← Izquierda · Baja el segundo · Acción
+Salta en el puente.	path 36 <= Derecha → · Salta en el puente
+Deja atrás el rencor. Huye del gigante.	path 36 <= Derecha → · Deja atrás el rencor. Huye del gigante
+Entra al túnel.	path 36 <= ← Izquierda · Entra al túnel
+Contempla el ocaso.	path 36 <= Derecha → · Contempla el ocaso
+Expresa tu voluntad por escrito.	path 36 <= Derecha → · Expresa tu voluntad por escrito · Acción
+El repique de la cumbre. Encadena tres rebotes y toca la campana en el aire.	chapter 37
+El primer rebote	place 37
+Las cuerdas gemelas	place 37
+Los dos impulsos	place 37
+La cortina de hojas	place 37
+La bajada del jardín	place 37
+Toma el mapa.	path 37 <= Derecha → · Toma el mapa · Acción
+Para cambiar de ruta, empuja la caja a la derecha.	path 37 <= Derecha → · Para cambiar de ruta empuja la caja a la derecha
+De memoria, busca la luciérnaga.	path 37 <= ← Izquierda · De memoria busca la luciérnaga · Acción
+Sube hacia la cumbre. Tira de la cadena.	path 37 <= ← Izquierda · Hacia la cumbre. Tira de la cadena · Mantén Acción
+Salta a la hamaca izquierda.	challenge 37 <= Salta a la hamaca izquierda.
+Espera el punto más bajo de la hamaca.	challenge 37 <= Espera el punto más bajo de la hamaca.
+Busca la hamaca nueva.	challenge 37 <= Derecha · Busca la hamaca nueva.
+Camina suave o espera al perezoso.	challenge 37 <= Suave · Mantén Acción o espera al perezoso.
+Sube rápido. Cruza antes de que bajen.	challenge 37 <= Sube rápido · Cruza antes de que bajen.
+Sube por las hamacas.	challenge 37 <= Sube por las hamacas, sin suelo.
+Hay viento. Mira la bandera.	challenge 37 <= Viento · Mira la bandera.
+Toca la campana de la cumbre.	challenge 37 <= Toca Campana para coronar la subida.
+Busca el resplandor de la luciérnaga.	path 37 <= Derecha → · Busca el resplandor de la luciérnaga · Acción
+Practica la virtud. Rescata la estrella.	path 37 <= Derecha → · Sube · Practica la virtud. Rescata la estrella · Acción
+Salva la otra estrella.	path 37 <= Derecha → · Salva la otra estrella · Acción
+Para construir, empuja la caja a la derecha.	path 37 <= Derecha → · Para construir empuja la caja a la derecha
+Para recibir el premio, toma el regalo.	path 37 <= ← Izquierda · Sube · Para recibir el premio toma el regalo · Acción
+Lánzalo al carro desde la derecha.	path 37 <= ← Izquierda · Lánzalo al carro desde la derecha · Acción
+Busca la plenitud. Protégete con la estrella.	path 37 <= ← Izquierda · Busca la plenitud. Protégete con la estrella · Acción
+La peregrinación empieza en la piedra.	path 37 <= Derecha → · La peregrinación empieza en la piedra
+Llega a la última piedra.	path 37 <= Derecha → · Llega a la última piedra
+Imita al profeta. Salta dos veces.	path 37 <= Derecha → · Imita al profeta. Salta dos veces
+Lee sin moverte un segundo.	path 37 <= Derecha → · Sube · Lee sin moverte un segundo
+Para ver nacer la flor, toma semillas.	path 37 <= ← Izquierda · Para ver nacer la flor toma semillas · Acción
+Plántalas en la tierra.	path 37 <= ← Izquierda · Sube · Plántalas en la tierra · Acción
+Para ensalzar la bandera, activa el engranaje.	path 37 <= ← Izquierda · Sube · Para ensalzar la bandera activa el engranaje · Acción
+Para aludir al bosque, toma hojas.	path 37 <= Derecha → · Sube · Para aludir al bosque toma hojas · Acción
+Toma papel.	path 37 <= Derecha → · Toma papel · Acción
+Para amonestar, salta bajo la campana.	path 37 <= Derecha → · Para amonestar salta bajo la campana
+Golpea la segunda al saltar.	path 37 <= Derecha → · Sube · Golpea la segunda al saltar
+Camina al ocaso.	path 37 <= ← Izquierda · Sube · Camina al ocaso
+Muestra clemencia. Toma la venda.	path 37 <= ← Izquierda · Muestra clemencia. Toma la venda · Acción
+Ayuda al herido.	path 37 <= ← Izquierda · Sube · Ayuda al herido · Mantén Acción
+Con entereza, empuja la estatua a la derecha.	path 37 <= Derecha → · Con entereza empuja la estatua a la derecha
+Practica el desprendimiento. Toma pan.	path 37 <= Derecha → · Practica el desprendimiento. Toma pan · Acción
+Deslízate cuesta abajo.	path 37 <= Derecha → · Deslízate cuesta abajo · Acción
+Para leer el periódico, toma la luciérnaga.	path 37 <= Derecha → · Para leer el periódico toma la luciérnaga · Acción
+Lee quieto un segundo.	path 37 <= Derecha → · Lee quieto un segundo
+Activa internet en la antena.	path 37 <= Derecha → · Activa internet en la antena · Acción
+Descubre la escalera.	path 37 <= Derecha → · Baja · Descubre la escalera · Acción
+Abre el arco de la derecha.	path 37 <= Derecha → · Abre el arco de la derecha · Acción
+La terraza viva. Riega los brotes, guía a la abeja y cruza con luz verde.	chapter 38
+Busca al vecino.	path 38 <= Derecha → · Busca al vecino
+Busca la flor.	path 38 <= ← Izquierda · Busca la flor
+Salta con perseverancia en el resorte.	path 38 <= ← Izquierda · Salta con perseverancia en el resorte
+Salta otra vez.	path 38 <= Derecha → · Salta otra vez
+No empujes en vano. Mueve la estatua.	path 38 <= Recto · No empujes en vano. Estatua · Acción
+Empuja hasta la placa.	path 38 <= Recto · Empuja hasta la placa
+Mira el ocaso.	path 38 <= ← Izquierda · Mira el ocaso
+Recoge la manzana.	path 38 <= Derecha → · Recoge la manzana
+Inicia el cántico. Salta a la campana.	path 38 <= Derecha → · Inicia el cántico. Salta a la campana
+Lee la piedra.	path 38 <= Derecha → · Lee la piedra
+Añade tinta.	path 38 <= ← Izquierda · Añade tinta · Acción
+Sin desistir, espera el verde.	path 38 <= ← Izquierda · Sin desistir espera el verde
+Para ponderar la carga, empuja la caja.	path 38 <= Recto · Para ponderar la carga empuja la caja · Acción
+Alza la bandera.	path 38 <= Derecha → · Alza la bandera
+Tras cavilar, toma la carta.	path 38 <= Derecha → · Tras cavilar toma la carta · Acción
+Activa la señal.	path 38 <= Derecha → · Activa la señal · Acción
+Huye de la soberbia del gigante.	path 38 <= Derecha → · Huye de la soberbia del gigante
+Cruza el arco sin saltar.	path 38 <= ← Izquierda · Cruza el arco sin saltar
+Busca el sosiego. Descansa.	path 38 <= Derecha → · Busca el sosiego. Descansa · Acción
+Riega un brote.	challenge 38 <= Riega un brote.
+Sube y da un paso a la derecha.	challenge 38 <= Mantén Sube y da un paso a la derecha.
+Gira el parasol. Elige sol o sombra.	challenge 38 <= Gira el parasol · Sol o sombra.
+La flor se cierra. Rebota en ella.	challenge 38 <= Se cierra · Rebota en el capullo.
+La flor se abre. Cae en los pétalos.	challenge 38 <= Se abre · Aterriza en los pétalos.
+Lleva la abeja hacia la flor cerrada.	challenge 38 <= Lleva la abeja hacia la flor cerrada.
+Pisa derecha hasta alinear el puente.	challenge 38 <= Pisa derecha hasta alinear el puente.
+Poda las espinas con las tijeras.	challenge 38 <= Poda las espinas con las tijeras.
+Enciende el farol y cruza mientras brille.	challenge 38 <= Enciende el farol y cruza mientras brille.
+Está en verde. Corre a la puerta.	challenge 38 <= Verde · Corre a la puerta.
+Corre al ritmo de las cuatro flores.	challenge 38 <= Corre al ritmo de las cuatro flores.
+Espera la luz verde.	path 38 <= ← Izquierda · Espera la luz verde
+Ve a la flor.	path 38 <= ← Izquierda · Ve a la flor
+Busca la moneda.	path 38 <= Derecha → · Busca la moneda
+Para leer la lista, toma la luciérnaga.	path 38 <= Derecha → · Para leer la lista toma la luciérnaga · Acción
+Entrega en el buzón.	path 38 <= Derecha → · Entrega en el buzón
+Manzana para el mono.	path 38 <= Derecha → · Manzana para el mono · Acción
+Busca el mirador.	path 38 <= ← Izquierda · Busca el mirador
+Las tres llaves del río. Reconoce las formas, tira de la cuerda y eleva la esclusa.	chapter 39
+Busca la siguiente llave.	challenge 39 <= Canal de retorno · Busca la siguiente llave.
+Descansa en la isla o rescata al viajero.	challenge 39 <= Isla · Descansa o rescata al viajero.
+Tira de la cuerda y no la sueltes.	challenge 39 <= Mantén Tira. Si sueltas, la corriente te arrastra.
+Lleva al viajero a la orilla.	challenge 39 <= Acción · Entrega al viajero.
+Sigue hacia la cascada.	challenge 39 <= Muelle · Sigue hacia la cascada.
+La izquierda es tranquila. La derecha es rápida.	challenge 39 <= Izquierda tranquila. Derecha rápida con tesoro.
+Esquiva la roca y busca el tesoro.	challenge 39 <= Derecha · Esquiva la roca y busca el tesoro.
+Abre con la palanca izquierda.	challenge 39 <= Abre · Palanca izquierda.
+Llena el canal con la válvula derecha.	challenge 39 <= Llena · Mantén la válvula derecha.
+Acciona la compuerta central.	challenge 39 <= Sube · Acciona la compuerta central.
+Sal por arriba, a la derecha.	challenge 39 <= Salida alta · Avanza a la derecha.
+Para enviar, toma la carta.	path 39 <= Derecha → · Para enviar toma la carta · Acción
+Hay que tener paciencia. Espera el verde.	path 39 <= ← Izquierda · Hay que tener paciencia. Espera el verde
+Para mover la caja, empuja.	path 39 <= Recto · Para mover la caja pulsa Acción
+Para no morir, huye de la tormenta.	path 39 <= Derecha → · Para no morir huye de la tormenta
+Activa el arco.	path 39 <= Derecha → · Activa el arco · Acción
+Para sopesar, empuja la estatua.	path 39 <= Recto · Para sopesar empuja la estatua · Acción
+Para crear vida, toma semillas.	path 39 <= ← Izquierda · Para crear vida toma semillas · Acción
+Alcanza la isla.	path 39 <= ← Izquierda · Alcanza la isla
+Lanza a las ramas.	path 39 <= Derecha → · Lanza a las ramas · Acción
+Navega con mesura. Sube a la balsa.	path 39 <= Derecha → · Navega con mesura. Balsa · Acción
+Espera el verde.	path 39 <= ← Izquierda · Espera el verde
+Llega a la roca.	path 39 <= ← Izquierda · Llega a la roca
+Mira el atardecer.	path 39 <= ← Izquierda · Mira el atardecer
+Huye del desasosiego de la tormenta.	path 39 <= ← Izquierda · Huye del desasosiego de la tormenta
+Alcanza la arena.	path 39 <= Derecha → · Alcanza la arena
+Reúne cinco monedas.	path 39 <= ← Izquierda · Reúne cinco monedas
+Dónalas al viajero.	path 39 <= ← Izquierda · Dónalas al viajero · Acción
+Llévala al sello.	path 39 <= Derecha → · Llévala al sello
+Toma la noticia.	path 39 <= Derecha → · Toma la noticia · Acción
+Los cinco sellos del mensaje. Protege el mensaje hasta la puerta de oro y entrégalo al rey.	chapter 40
+El pozo de marfil	place 40
+La galería de la espera	place 40
+La galería de los pasos	place 40
+La galería de la integridad	place 40
+La puerta del rey	place 40
+Para dar fruto, toma semillas.	path 40 <= Derecha → · Para dar fruto toma semillas · Acción
+Salta a la campana con júbilo.	path 40 <= Derecha → · Sube · Salta a la campana con júbilo
+Para leer la parábola, toma luz.	path 40 <= ← Izquierda · Para leer la parábola toma luz · Acción
+Entrégala en la ranura.	path 40 <= Derecha → · Entrégala en la ranura · Acción
+Huye de la insensatez. Despierta al león.	path 40 <= Derecha → · Huye de la insensatez. Despierta al león · Acción
+Aterriza en el saco.	path 40 <= Derecha → · Sube · Aterriza en el saco
+Llega al asiento.	path 40 <= Derecha → · Llega al asiento
+Con templanza, espera la cabina.	path 40 <= Derecha → · Con templanza espera la cabina · Acción
+El sacrificio empieza en la cabina.	path 40 <= Derecha → · El sacrificio empieza en la cabina · Acción
+Rescata el otro.	path 40 <= Derecha → · Baja · Rescata el otro · Acción
+Sin querer, cayó un muro. Toma el saco.	path 40 <= Derecha → · Baja · Sin querer cayó un muro. Toma el saco · Acción
+Lánzalo desde la izquierda.	path 40 <= Derecha → · Lánzalo desde la izquierda · Acción
+Imita al peregrino. Salta dos veces.	path 40 <= Derecha → · Imita al peregrino. Salta dos veces
+Cruza el arco a pie.	path 40 <= Derecha → · Cruza el arco a pie
+Sigue la senda. Salta a la piedra.	path 40 <= Derecha → · Sube · Sigue la senda. Salta a la piedra
+Aterriza en la roca.	path 40 <= Derecha → · Aterriza en la roca
+Salta a la última piedra.	path 40 <= Derecha → · Sube · Salta a la última piedra
+Busca la gloria. Toma la estrella.	path 40 <= Derecha → · Sube · Busca la gloria. Toma la estrella · Acción
+Para no menoscabar el puente, empuja la caja.	path 40 <= Derecha → · Para no menoscabar el puente empuja la caja
+Para fomentar el crecimiento, toma semillas.	path 40 <= Derecha → · Sube · Para fomentar el crecimiento toma semillas · Acción
+Siembra en la tierra.	path 40 <= Derecha → · Siembra en la tierra · Acción
+Hay que perseverar. Rebota en el resorte.	path 40 <= Derecha → · Hay que perseverar. Rebota en el resorte
+Aterriza en la piedra.	path 40 <= Derecha → · Baja · Aterriza en la piedra
+Para exhortar, salta a la campana.	path 40 <= Derecha → · Para exhortar salta a la campana
+Salta la onda roja.	path 40 <= Derecha → · Salta la onda roja
+Practica la austeridad. Toma pan.	path 40 <= Derecha → · Practica la austeridad. Toma pan · Acción
+Lánzala desde la franja dorada.	path 40 <= ← Izquierda · Lánzala desde la franja dorada · Acción
+Huye de la presunción. Despierta al dragón.	path 40 <= Derecha → · Baja · Huye de la presunción. Despierta al dragón · Acción
+Aterriza en la pila.	path 40 <= Derecha → · Aterriza en la pila
+Practica la generosidad. Toma pan.	path 40 <= Derecha → · Sube · Practica la generosidad. Toma pan · Acción
+Haz una reverencia.	path 40 <= Derecha → · Haz una reverencia · Acción
+Para leer el artículo, toma luz.	path 40 <= Derecha → · Para leer el artículo toma luz · Acción
+Lee sin moverte.	path 40 <= Derecha → · Lee sin moverte
+Recoge el mensaje.	path 40 <= Derecha → · Baja · Recoge el mensaje · Acción
+Recoge la llave cuadrada.	challenge 40 <= Recoge la llave cuadrada.
+Lleva la llave cuadrada al sello.	challenge 40 <= Lleva la llave cuadrada al sello.
+Enfría la llave en la fuente.	challenge 40 <= Mantén Enfría en la fuente.
+Salta en la hamaca señalada.	challenge 40 <= Salta en la hamaca señalada.
+Espera a la hamaca.	challenge 40 <= Espera a la hamaca.
+Lleva el mensaje al sello.	challenge 40 <= Lleva el mensaje al sello.
+Sigue la corriente y salta la roca.	challenge 40 <= Corriente · Avanza y salta la roca.
+Apaga el farol en el interruptor.	challenge 40 <= Apaga el farol en el interruptor.
+Cruza por la sombra.	challenge 40 <= Cruza por la sombra.
+Enciende el farol al salir.	challenge 40 <= Enciende el farol al salir.
+Sella con el farol encendido.	challenge 40 <= Sella con el farol encendido.
+Sigue las huellas. Ignora el cofre.	challenge 40 <= Sigue las huellas. Ignora el cofre.
+¡Hay viento! Busca la columna.	challenge 40 <= ¡Viento! · Busca la columna.
+Espera la cabina izquierda.	challenge 40 <= Espera la cabina izquierda.
+Espera a que se crucen las cabinas.	challenge 40 <= Espera a que se crucen las cabinas.
+Cambia de cabina. Salta a la derecha.	challenge 40 <= Cambia · Salta hacia la derecha.
+Sube en el ascensor derecho.	challenge 40 <= Sube en el ascensor derecho.
+Toca la segunda campana.	challenge 40 <= Escucha · Campana 2 · Ahora.
+Toca la tercera campana.	challenge 40 <= Escucha · Campana 3 · Ahora.
+Lleva la llave, el farol y el mensaje a la puerta dorada.	challenge 40 <= Puerta dorada · Trae la llave, el farol y el mensaje.
+Sigue por la escalera de luz.	challenge 40 <= Sigue por la escalera de luz.
+casa	challenge 40 <= Izquierda · casa
+puente	challenge 40 <= Derecha · puente
+luz	challenge 40 <= Centro · luz
+llave	challenge 40 <= Izquierda · llave
+mensaje	challenge 40 <= Derecha · mensaje
+Entrega el mensaje.	challenge 40 <= Entrega el mensaje.
+Entrega al rey.	path 40 <= Derecha → · Entrega al rey · Acción
+Cruza la puerta a pie.	path 40 <= Derecha → · Baja · Cruza la puerta a pie
+Aterriza en el amanecer.	path 40 <= Derecha → · Aterriza en el amanecer

@@ -18,6 +18,20 @@ WHAT: {rows[0][2]}, seen from straight above.
 
 STYLE: smooth stylized 3D like the attached picture, but calm: soft contrast, small details only, evenly spread over the whole picture, the same light and the same colour everywhere, because a road, houses and trees are put on top and the picture is mirrored and repeated on all sides.
 RULES: no path, no road, no river, no big object, no focus point, no horizon, no sky, no shadows from outside, no people, no animals, no letters, no frame, no vignette.""") or 0)
+    if n.startswith("strip-"):
+        sys.exit(print(f"""Make ONE image, landscape, highest resolution: exactly {len(rows)} long horizontal strips, one under the other, for a modern AAA family adventure game (Nintendo Switch / Pixar quality). Each strip shows the wall under the edge of a deep hole, seen straight from the front.
+
+STYLE: exactly the finish of the attached picture: smooth stylized 3D, distinct materials, soft light from above, rich colour.
+
+Rules:
+- The background between and around the strips is one flat colour, pure magenta (#FF00FF).
+- Every strip runs from the left edge of the picture to the right edge without a break, about a quarter of the picture high, with a wide empty magenta band between the strips.
+- In every strip the top line is level; below the top line the wall goes straight down and gets darker and darker, and its lowest part is plain black.
+- The same light and the same amount of detail along the whole length: no single eye-catching thing, because the strip is repeated sideways.
+- No letters, no people, no animals, no frame, no shadow on the magenta.
+
+The {len(rows)} strips, from top to bottom:
+""" + "\n".join(f"{i+1}. {r[2][0].upper()+r[2][1:]}." for i, r in enumerate(rows))) or 0)
     sys.exit(print(f"""Make ONE image, landscape, highest resolution: a sheet of {len(rows)} separate game things, 4 across and {len(rows)//4} down, for a modern AAA family adventure game (Nintendo Switch / Pixar quality).
 
 STYLE: exactly the finish of the attached picture: smooth stylized 3D, distinct materials, crisp studio light from the upper left, a cool-white rim light, soft deep shading, a clean dark outline, rich colour.

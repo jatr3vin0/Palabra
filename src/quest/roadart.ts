@@ -103,6 +103,35 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
   }
   return true;
 }
+/**
+ * A HOLE in a road that runs away from us (owner, 26 Dec: "this hole does not look like a hole"). One painter for every road: the wall on the far side seen from the front (broken tiles, earth or stones,
+ * scripts/art: strip-edges), both side walls, the dark below, and a broken rim. `a`..`b` across, `near`..`far` ahead; `z` = where he is, so that the breaks stay where they are.
+ */
+function pit(g: G, look: "roof" | "earth" | "stone", a: number, b: number, near: number, far: number, z: number, p: (x: number, y: number, d: number) => { x: number; y: number; l: number }, bottom: number): boolean {
+  const im = artPic(`art/edge-${look}`); if (!im) return false; if (far < -4 || near >= far) return true;
+  const W = 7, iw = im.naturalWidth, ih = im.naturalHeight, deep = (W * ih) / iw, up = deep * 0.05, rnd = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); }, from = Math.max(near, -4.5), wide = b - a, small = wide < 2;
+  const rim: { x: number; y: number; l: number }[] = [], nA = small ? 3 : 16, jx = Math.min(0.16, wide * 0.1);
+  for (let i = 0; i <= nA; i++) rim.push(p(a + (wide * i) / nA, 0, from - (i % nA ? rnd(i * 3.1 + a) * 0.34 : 0)));
+  const side = (x: number, s: number, back: boolean) => { const o: typeof rim = []; const v0 = Math.ceil((z + from) * 2), v1 = Math.min(Math.floor((z + far) * 2), v0 + 90); for (let v = v0; v <= v1; v++) o.push(p(x + s * rnd(v * 1.7 + s) * jx, 0, v / 2 - z)); return back ? o.reverse() : o; };
+  const right = side(b, 1, false), left = side(a, -1, true), F = p(a, 0, far), G2 = p(b, 0, far);
+  g.save(); g.beginPath(); for (const [i, q] of rim.entries()) if (i) g.lineTo(q.x, q.y); else g.moveTo(q.x, q.y);
+  for (const q of right) g.lineTo(q.x, q.y); g.lineTo(G2.x, G2.y - up * G2.l); g.lineTo(F.x, F.y - up * F.l); for (const q of left) g.lineTo(q.x, q.y); g.closePath();
+  g.save(); g.clip(); const top = F.y, low = Math.min(bottom, p(a, 0, from).y), deepest = g.createLinearGradient(0, top, 0, Math.max(top + 1, low)); deepest.addColorStop(0, "#1a1017"); deepest.addColorStop(0.5, "#0b070d"); deepest.addColorStop(1, "#050308"); g.fillStyle = deepest; g.fillRect(Math.min(F.x, rim[0].x) - 900, top - F.l, 4000, low - top + F.l * 2);
+  if (F.l * wide > 3) for (let x = Math.floor(a / W) * W; x < b; x += W) { const q = p(x, 0, far); g.drawImage(im, 0, 0, iw, ih, q.x, q.y - up * q.l, W * q.l + 0.6, deep * q.l); } // the far wall
+  for (const [x, s] of [[a - jx * 0.6, 1], [b + jx * 0.6, -1]] as const) for (let v = Math.floor(z + Math.min(far, from + 26)); v >= z + from - 1; v--) { // the two side walls, one step at a time
+    const e = Math.max(from - 0.4, v - z), f = Math.min(far, v + 1 - z); if (f <= e) continue; const A = p(x, 0, e), B = p(x, 0, f), D = p(x, -deep, e), C = p(x, -deep, f); if (Math.abs(B.y - A.y) < 0.3) continue;
+    const sw = iw / W, sx = (((v % W) + W) % W) * sw, q0 = e - (v - z), part = f - e, n = part > 0.5 && A.l > 60 ? 3 : 1;
+    for (let k = 0; k < n; k++) { const t0 = k / n, t1 = (k + 1) / n, P0 = p(x, 0, e + part * t0), P1 = p(x, 0, e + part * t1), P3 = p(x, -deep, e + part * t0), P2 = p(x, -deep, e + part * t1), w0 = (sw * part) / n;
+      g.save(); g.beginPath(); g.moveTo(P0.x, P0.y - up * P0.l); g.lineTo(P1.x, P1.y - up * P1.l); g.lineTo(P2.x, P2.y); g.lineTo(P3.x, P3.y); g.closePath(); g.clip();
+      g.transform((P1.x - P0.x) / w0, (P1.y - P0.y) / w0, ((P3.x - P0.x) / ih + (P2.x - P1.x) / ih) / 2, ((P3.y - P0.y) / ih + (P2.y - P1.y) / ih) / 2, P0.x, P0.y - up * P0.l); g.drawImage(im, sx + sw * (q0 + part * t0), 0, w0, ih, -0.6, 0, w0 + 1.2, ih * 1.04); g.restore(); }
+    g.beginPath(); g.moveTo(A.x, A.y - up * A.l); g.lineTo(B.x, B.y - up * B.l); g.lineTo(C.x, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fillStyle = s > 0 ? "rgba(8,4,16,.5)" : "rgba(8,4,16,.34)"; g.fill();
+  }
+  g.restore();
+  g.lineJoin = "round"; const l = p(a, 0, from).l; const line = (q: typeof rim, col: string, w: number, dy: number) => { if (q.length < 2) return; g.beginPath(); q.forEach((o, i) => (i ? g.lineTo(o.x, o.y + dy * o.l) : g.moveTo(o.x, o.y + dy * o.l))); g.strokeStyle = col; g.lineWidth = Math.max(0.8, w * l); g.stroke(); };
+  line(rim, "rgba(30,12,16,.85)", 0.055, 0); line(rim, "rgba(255,226,180,.75)", 0.03, 0.045); // the broken near edge catches the light
+  g.lineWidth = 1; for (const q of [right, left]) for (let i = 1; i < q.length; i++) { g.beginPath(); g.moveTo(q[i - 1].x, q[i - 1].y); g.lineTo(q[i].x, q[i].y); g.strokeStyle = "rgba(30,12,16,.8)"; g.lineWidth = Math.max(0.6, 0.05 * q[i].l); g.stroke(); }
+  g.restore(); return true;
+}
 /** The light of the place over the ground, and the haze where it meets the painted land. */
 function mist(g: G, road: number, w: number, h: number, y: number): void {
   const [, , light, haze] = RUN[road] ?? ["", "", "", "#fff"]; g.save();
@@ -215,8 +244,8 @@ export function warmRoad(road: number, most = 6000): Promise<void> {
   const all = [...first, ...(USED[road] ?? []).flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
   if (!run) all.push("art/r-ladder");
   for (const n of beside) all.push(`art/${n.split(":")[1]}`);
-  for (const n of run ? ["river", "roof", "marble", "wood", "earth", "meadow", "snow", "cave"] : ["river", "cave"]) artPic(`bg/ter-${n}`); for (const n of ["bg/cave", "art/platstone", "art/r-arch"]) artPic(n); // for later on the road: not waited for
+  for (const n of run ? ["river", "roof", "marble", "wood", "earth", "meadow", "snow", "cave"] : ["river", "cave"]) artPic(`bg/ter-${n}`); for (const n of ["bg/cave", "art/platstone", "art/r-arch", ...(run ? ["art/edge-roof", "art/edge-earth", "art/edge-stone"] : [])]) artPic(n); // for later on the road: not waited for
   return new Promise((done) => { const look = () => { const left = all.filter((p) => !artPic(p)).length; if (!left || Date.now() > end) done(); else setTimeout(look, 80); }; look(); });
 }
-export const roadPainter = { thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet };
+export const roadPainter = { thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit };
 export type RoadPainter = typeof roadPainter;

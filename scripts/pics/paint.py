@@ -3,7 +3,7 @@
 The key is never here: the cloud environment adds it to the request (Network secrets). Every call is written down with its cost in src-art/word-pics/ledger.jsonl,
 and nothing is painted once the total would pass BUDGET (owner put 20 dollars in, 25 Dec)."""
 import sys, os, json, base64, time, subprocess, urllib.request, urllib.error
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")); LED = f"{ROOT}/src-art/word-pics/ledger.jsonl"; BUDGET = 18.0
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")); LED = f"{ROOT}/src-art/word-pics/ledger.jsonl"; BUDGET = 19.7
 PRICE = {"gemini-nano-banana-2.1": 30, "gemini-nano-banana-3": 30, "gemini-3-pro-image": 120, "gemini-3.1-flash-image": 60}   # dollars per million picture tokens
 def opt(n, d=None): return sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 sheet, out = sys.argv[1], sys.argv[2]; model = opt("--model", "gemini-nano-banana-2.1"); size = opt("--size", "2K")

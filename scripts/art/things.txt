@@ -729,3 +729,26 @@ bg-r36|bg-r36|inside a huge green arbor: wooden trellis arches covered with vine
 bg-r37|bg-r37|a wide garden country in golden light: tulip fields, vineyards, white doves far away, and on the far horizon hill a tiny shining golden city
 bg-r38|bg-r38|a wide calm dark river at dusk, on the far bank a radiant golden city on a hill, its light lies on the water, stars above
 bg-r39|bg-r39|the inside of a radiant heavenly city: streets of gold, white pearl gates, crystal towers, trees with shining fruit, soft white light
+objroad9|r-turbo|a flat glowing speed-boost pad lying on the ground, seen from behind and a little above, wider than high: a dark steel frame, inside it three big bright yellow-orange arrow chevrons one behind the other, all pointing up and away from the viewer, electric-blue light strips on both sides
+objroad9|r-mudsnail|a wide puddle of thick sticky brown mud, seen a little from above, wider than high, with a slow funny snail with a big yellow spiral shell stuck in the middle of it, thick mud strings and bubbles
+objroad9|r-jumpramp|a sturdy wooden jump ramp seen straight from behind, rising away from the viewer, two bright yellow arrow stripes painted on its planks pointing up, iron edges
+objroad9|r-holeground|a big deep round hole in the ground, seen a little from above, wider than high: a crumbling edge of grass and earth, the inner wall with stones and roots gets darker and darker down to black
+objroad9|r-crack|a very wide jagged crack in dark volcanic rock ground, seen from the front and a little above, far wider than high: broken rock edges, steep inner walls, deep down glowing orange lava
+objroad9|r-bigwave|a gigantic foaming flood wave rolling straight towards the viewer, seen from the front, wide as a wall, blue-green water with a curling white crest, splashes and a few broken branches in it
+objroad9|r-tombdoor|the entrance of an old stone tomb: a low mossy stone arch with a dark opening and three steps going down, front view
+objroad9|r-turtle|a big friendly green turtle standing on the ground, exact side view looking to the right, with a high round shiny shell
+objroad9|r-ironbox|a very heavy gray iron crate with thick rivets and two crossed iron bands, front view
+objroad9|r-snapper|a grumpy snapping turtle in a small patch of blue water, its beak wide open, front view
+objroad9|r-clothred|a big bright red cloth hanging straight down like a curtain from a wooden beam on two wooden posts, the cloth reaches almost to the ground, front view, wider than high
+objroad9|r-clothblue|a big bright blue cloth hanging straight down like a curtain from a wooden beam on two wooden posts, the cloth reaches almost to the ground, front view, wider than high
+strip-edges|edge-roof|the broken edge of a tiled roof: on top a full row of curved orange-red clay roof tiles, a few of them cracked or missing, under them thick broken wooden beams and splintered planks hanging down
+strip-edges|edge-earth|the broken edge of a meadow path: on top a thin layer of green grass and brown soil, under it crumbling earth with stones and hanging roots
+strip-edges|edge-stone|the broken edge of an old paved stone floor: on top a row of broken gray paving stones, under them crumbling bricks and mortar
+objroad10|r-whirlpool|a big round whirlpool in blue-green water, seen from the front and a little above, wider than high: white foam spirals turning down into a dark deep funnel in the middle
+objroad10|r-hermit|a cheerful orange hermit crab that lives in a big spiral seashell, exact side view looking to the right, claws up
+objroad10|r-seashell|one big empty spiral seashell, cream and orange stripes, lying on its side
+objroad10|r-checkpoint|a checkpoint: a round stone base on the ground with a glowing golden ring on it and a short pole with a bright blue pennant with a white star, front view
+objroad10|r-bouncepad|a round trampoline cushion on the ground with a thick red rim, a tight yellow cloth and strong steel springs all around, front view and a little from above, wider than high
+objroad10|r-longlog|a very long straight tree trunk with rough brown bark, a few short branch stubs and green leaves, lying exactly level from left to right, front view, five times wider than high
+strip-water|wave-front|a gigantic flood wave that rolls straight towards the viewer, seen exactly from the front like a wall of water: on top a curling crest of thick white foam with splashes, under it a steep blue-green wall of water with foam streaks, getting darker towards the bottom
+strip-water|edge-lava|the broken edge of dark volcanic rock: on top jagged black-brown rock slabs, under them a steep cracked rock wall, at the very bottom glowing orange lava light in the cracks

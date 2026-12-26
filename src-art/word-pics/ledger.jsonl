@@ -397,3 +397,7 @@
 {"at": "2026-12-25 23:46", "sheet": "t11", "model": "gemini-nano-banana-2.1 batch", "size": "2K", "usd": 0.0327, "ok": true}
 {"at": "2026-12-26 00:08", "sheet": "p76", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.073, "ok": true}
 {"at": "2026-12-26 00:12", "sheet": "t12", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.073, "ok": true}
+{"at": "2026-12-26 01:47", "sheet": "objroad9", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0642, "ok": true}
+{"at": "2026-12-26 01:47", "sheet": "strip-edges", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0633, "ok": true}
+{"at": "2026-12-26 01:51", "sheet": "objroad10", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.062, "ok": true}
+{"at": "2026-12-26 01:51", "sheet": "strip-water", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0638, "ok": true}
