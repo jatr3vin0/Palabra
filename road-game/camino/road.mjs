@@ -138,9 +138,9 @@ function portal(main    ,gates             ,setup            ,finish         ){
  const two=()=>gate.options.length===2
  const laneOf=(index       )=>two()?(index?1:-1):index-1
  const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8,bath=setup.swift&&setup.id===9
- const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12,hollow=setup.swift&&setup.id===13,peak=setup.swift&&setup.id===14,arbor=setup.swift&&setup.id===15,grim=setup.swift&&setup.id===16,lions=setup.swift&&setup.id===17
+ const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12,hollow=setup.swift&&setup.id===13,peak=setup.swift&&setup.id===14,arbor=setup.swift&&setup.id===15,grim=setup.swift&&setup.id===16,lions=setup.swift&&setup.id===17,palace=setup.swift&&setup.id===18
  let sparks=0,heading=1
- const [glow,warm,deep]=lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -185,7 +185,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
-   if((peak||arbor||grim||lions)&&setup.finale&&turn>=gates.length-5){
+   if((peak||arbor||grim||lions||palace)&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose(turn===gates.length-1?'bell':'grow')
    }
@@ -288,7 +288,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||palace)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -314,7 +314,37 @@ function portal(main    ,gates             ,setup            ,finish         ){
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(lions&&painter){
+  if(palace&&painter){
+   const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0
+   const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.42):0)
+   const x=W/2,y=portalEye+102
+   c.save();c.translate(L,T)
+   painter.back(c,FW,FH*1.6,18,2,-s.x*56,1-score*.16)
+   c.fillStyle='rgba(44,12,57,'+(.5-.18*score/5)+')';c.fillRect(0,0,FW,FH)
+   if(exit){
+    c.globalAlpha=exit;painter.back(c,FW,FH,14,4,0,.8)
+   }
+   c.restore()
+   // Ascend with each answer. The gallery passes below the lift.
+   const floors=['helm','shield','boot','chest']
+   for(const side of [-1,1]){
+    for(let j=0;j<6;j++){
+     const f=(j/6+s.travel*.012+score*.047)%1
+     const dx=side*(FW>1100?476:261),dy=T-40+f*(FH+290)
+     c.save();c.translate(x+dx,dy+exit*FH)
+     painter.prop(c,'art:r-windowbig',210,266,s.t)
+     painter.prop(c,floors[(j+(side===1?2:0))%4],107,107,s.t);c.restore()
+    }
+   }
+   c.save();c.translate(x,y+exit*132)
+   const r=112+score*26+exit*172
+   const beam=c.createRadialGradient(0,-108,0,0,-108,r)
+   beam.addColorStop(0,'#fffef1');beam.addColorStop(.38,'#ffd46cbe');beam.addColorStop(1,'#f7852500')
+   c.fillStyle=beam;c.fillRect(-r,-108-r,r*2,r*2)
+   painter.prop(c,'arch',290+score*25,363+score*31,s.t)
+   if(setup.finale)painter.prop(c,'cast:discrecion',132+exit*88,190+exit*100,s.t)
+   c.restore()
+  }else if(lions&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.16):0
    const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.42):0)
    const x=W/2,y=portalEye+68
@@ -895,7 +925,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||palace||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -969,6 +999,10 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  if(palace&&painter){
+   c.save();c.translate(hx,hy+66+bob);c.rotate(s.lean*.12)
+   painter.prop(c,'lift',292,258,s.t);c.restore()
+  }
   if(peak&&painter){
    c.save();c.translate(hx,hy-94+bob);c.rotate(s.lean*.34+.055*Math.sin(s.t*3))
    painter.prop(c,'art:hangglider',319,131,s.t);c.restore()
@@ -5418,6 +5452,19 @@ function sideView(c                         ,g                            ,W    
    }
   }
   box(0,0,W,H,'#16112f84')
+  if(painter&&s.paired){
+   const [x,y,who]=([[18,6,'discrecion'],[35,3,'prudencia'],[18,3,'piedad'],[44,6,'caridad'],[125,6,'caridad']]         )[s.room]
+   if(x>cx-3&&x<cx+v+3){
+    c.save();c.translate(X(x),Y(y));c.scale(s.x<x?-1:1,1)
+    painter.prop(c,'cast:'+who,size*1.87,size*2.38,t);c.restore()
+   }
+   if(s.room===1||s.room===2||s.room===3){
+    const tint=s.room===1?'#853bba':s.room===2?'#ffb444':'#585ad5'
+    const light=c.createLinearGradient(0,0,0,H)
+    light.addColorStop(0,tint+'7a');light.addColorStop(.68,tint+'05');light.addColorStop(1,tint+'42')
+    c.fillStyle=light;c.fillRect(0,0,W,H)
+   }
+  }
  }else
  if(s.maul){
   const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#362447');sky.addColorStop(1,'#ed935e');paper(sky);
@@ -6098,6 +6145,13 @@ function sideView(c                         ,g                            ,W    
    if(s.stun)text("◆",X(p.x),Y(p.y+1.7),size*.68,aqua);else if(y===p.opt)text('!',X(p.x),Y(p.y+1.8),size*(.9+.17*Math.sin(t*9)),'#ffb165');
    for(let i=0;i<3;i++)oval(X(p.x+.25*Math.sin(i+t)),Y(y-(t*3+i)%2),size*.063,size*.08,cream);
    paint(p.x,y,'rock',1.5)
+  }else if(p.art==="cage"&&s.paired&&painter){
+   // Dock flush with the floor during the entire boarding window.
+   const top=p.opt ,ride=s.lift&&s.ladder&&s.x===p.x
+   const cy=ride?s.y:p.y+(top-p.y)*clamp((g.cage(p.x)-.23)/.65,0,1)
+   for(const d of [-1,1])line('#574858',2.5,X(p.x+d),Y(top+3),X(p.x+d),Y(cy+1.42))
+   c.save();c.translate(X(p.x),Y(cy-.64))
+   painter.prop(c,'lift',2.63*size,2.4*size,t);c.restore()
   }else if(p.art==="cage"){const top=p.opt ,cy=s.lift&&s.ladder&&s.x===p.x?s.y:p.y+(top-p.y)*g.cage(p.x);for(const d of [-1,1])line(yellow,2,X(p.x+d),Y(top+3),X(p.x+d),Y(cy));box(X(p.x-1.2),Y(cy),2.4*size,.34*size,yellow,5);box(X(p.x-1),Y(cy+2),size*2,size*2,"#ffc65142");
   }else if(p.art==='chain'||p.art==='lift'){
    line(brown,5,X(p.x),Y(p.y),X(p.x),Y(p.opt ));
@@ -6182,6 +6236,10 @@ function sideView(c                         ,g                            ,W    
  if(s.engaged)(s       ).marker={x:X(gx),y:Y(ty)}
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
+  if(m==='cage'&&s.paired&&painter){
+   if(!s.ladder)text('↑',X(x),seen(Y(y+2.2)),size*.76,cream)
+   continue
+  }
   if(s.roots&&s.paired&&painter&&m==='climb'&&k==='chain'){
    painter.ladder(c,X(x),Y(y),Y(y+(goal()[4]||4)),size*1.1)
    paint(x,y,'chain')
@@ -18659,7 +18717,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     now.press=near&&s.ground?['up']:[]
    }
    if(balcony()){
-    now.es=s.phase===1?'Espera bajo las monedas.':s.phase===2&&!s.ladder?'Sube en la cabina.':''
+    now.es=s.phase&&!s.ladder?'Sube en la cabina.':''
     now.press=s.ladder?[]:s.phase===2&&Math.abs(s.x-15)<1.05?['down']:['right']
    }
    if(watchful()){
@@ -18870,7 +18928,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(balcony()?(s.ladder?1.27:1.09):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;

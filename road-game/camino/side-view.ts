@@ -229,6 +229,19 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    }
   }
   box(0,0,W,H,'#16112f84')
+  if(painter&&s.paired){
+   const [x,y,who]=([[18,6,'discrecion'],[35,3,'prudencia'],[18,3,'piedad'],[44,6,'caridad'],[125,6,'caridad']] as const)[s.room]
+   if(x>cx-3&&x<cx+v+3){
+    c.save();c.translate(X(x),Y(y));c.scale(s.x<x?-1:1,1)
+    painter.prop(c,'cast:'+who,size*1.87,size*2.38,t);c.restore()
+   }
+   if(s.room===1||s.room===2||s.room===3){
+    const tint=s.room===1?'#853bba':s.room===2?'#ffb444':'#585ad5'
+    const light=c.createLinearGradient(0,0,0,H)
+    light.addColorStop(0,tint+'7a');light.addColorStop(.68,tint+'05');light.addColorStop(1,tint+'42')
+    c.fillStyle=light;c.fillRect(0,0,W,H)
+   }
+  }
  }else
  if(s.maul){
   const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#362447');sky.addColorStop(1,'#ed935e');paper(sky);
@@ -909,6 +922,13 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    if(s.stun)text("◆",X(p.x),Y(p.y+1.7),size*.68,aqua);else if(y===p.opt)text('!',X(p.x),Y(p.y+1.8),size*(.9+.17*Math.sin(t*9)),'#ffb165');
    for(let i=0;i<3;i++)oval(X(p.x+.25*Math.sin(i+t)),Y(y-(t*3+i)%2),size*.063,size*.08,cream);
    paint(p.x,y,'rock',1.5)
+  }else if(p.art==="cage"&&s.paired&&painter){
+   // Dock flush with the floor during the entire boarding window.
+   const top=p.opt!,ride=s.lift&&s.ladder&&s.x===p.x
+   const cy=ride?s.y:p.y+(top-p.y)*clamp((g.cage(p.x)-.23)/.65,0,1)
+   for(const d of [-1,1])line('#574858',2.5,X(p.x+d),Y(top+3),X(p.x+d),Y(cy+1.42))
+   c.save();c.translate(X(p.x),Y(cy-.64))
+   painter.prop(c,'lift',2.63*size,2.4*size,t);c.restore()
   }else if(p.art==="cage"){const top=p.opt!,cy=s.lift&&s.ladder&&s.x===p.x?s.y:p.y+(top-p.y)*g.cage(p.x);for(const d of [-1,1])line(yellow,2,X(p.x+d),Y(top+3),X(p.x+d),Y(cy));box(X(p.x-1.2),Y(cy),2.4*size,.34*size,yellow,5);box(X(p.x-1),Y(cy+2),size*2,size*2,"#ffc65142");
   }else if(p.art==='chain'||p.art==='lift'){
    line(brown,5,X(p.x),Y(p.y),X(p.x),Y(p.opt!));
@@ -993,6 +1013,10 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.engaged)(s as any).marker={x:X(gx),y:Y(ty)}
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
+  if(m==='cage'&&s.paired&&painter){
+   if(!s.ladder)text('↑',X(x),seen(Y(y+2.2)),size*.76,cream)
+   continue
+  }
   if(s.roots&&s.paired&&painter&&m==='climb'&&k==='chain'){
    painter.ladder(c,X(x),Y(y),Y(y+(goal()[4]||4)),size*1.1)
    paint(x,y,'chain')
