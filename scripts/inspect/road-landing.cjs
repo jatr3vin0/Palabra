@@ -88,6 +88,13 @@ const path=require('node:path')
     await p.waitForFunction(()=>__path.run.state().word==='la cadena'&&__path.run.state().picking,null,{timeout:10000})
     assert.deepEqual(await p.evaluate(()=>[answers.length,__path.run.state().lives]),[1,lives])
    }
+   if(k===13){
+    const rope=p.locator('button[aria-label="Acción"].pal-lit')
+    await rope.waitFor({timeout:10000})
+    await rope.tap()
+    await p.waitForFunction(()=>__path.run.state().word==='calle'&&__path.run.state().picking,null,{timeout:9000})
+    assert.equal(await p.evaluate(()=>answers.length),1)
+   }
    if(k===12){
     const jump=p.locator('button[aria-label="Saltar"].pal-lit')
     for(let i=0;i<4;i++){

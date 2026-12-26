@@ -289,6 +289,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — The full hero is clear of the controls. Short calls. I would go back for the bell above the cross.
 - Open — Watch the sack against the moving feet in the final comparison. Check next-day recall.
 
+## 14 · La Hondonada de los Tres Durmientes
+
+- Story — Pass the three sleepers without joining them. Guide a child out of the hollow.
+- Signature — A chase by owls, a stealth walk or a swinging lantern escort. Choose the lanterns. Catch their light on the ground and follow them into the air.
+- Curve — Call the child with vamos, climb the chain, slip through the root tunnel, swing from the hook and follow a butterfly.
+- Big moment — Five words kindle the hanging lights and lead the child past the moon gate.
+- Surprise — The child follows on foot and reappears through the mist.
+- Replay — Light the swinging lamps, duck into the burrow and return for the high shard.
+- Before — Beautiful willows but the chain hits before the instruction explains the defense. 299 s, 30–31 timing failures.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
