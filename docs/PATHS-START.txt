@@ -1,0 +1,10 @@
+Work in the repository jatr3vin0/Palabra. Your job is written down whole in the file docs/CODEX-PATHS.md on the branch codex-paths-app. Do this first:
+
+git fetch origin codex-paths codex-paths-app
+git checkout codex-paths-app
+
+Read docs/CODEX-PATHS.md from the first line to the last, then docs/ROAD-CHOICES.md, then begin with round one. Read the job file again every time your memory is shortened and before each new road.
+
+In short: Palabra is a game that teaches Mexican Spanish. The 40 roads ask for things nobody can guess (for "vende" you had to take a magnet and press a hand). Make every choice on all 40 roads fair: the right thing always shows the picture of the word that is asked. Then make each road clear and fun, one after the other, 1 to 40, then play them all like a real person and mend what you find.
+
+Work through all four rounds without stopping to ask me anything. Save and push after every road, only to the branches codex-paths and codex-paths-app. Do not touch the 55 games: another worker is busy with them. When you are done, tell me in simple words what is finished and what is not good yet.
