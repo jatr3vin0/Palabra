@@ -2,7 +2,7 @@
 |---|---|---|---|---|---|---|---|---:|
 | 01 El Campo del Evangelista | ✓ | review | — | — | bc2ee536 | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
 | 02 El Pantano del Desánimo | ✓ | review | — | — | bad88632 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
-| 03 La Aldea de la Moralidad | ✓ | — | — | — | dc9c07a6 | — | — | 24/24 |
+| 03 La Aldea de la Moralidad | ✓ | review | — | — | 69b80457 | 5·5·3·6·7·6 | 8·9·8·8·7·8 | 24/24 |
 | 04 El Monte Sinaí | ✓ | — | — | — | dc9c07a6 | — | — | 24/24 |
 | 05 La Puerta Estrecha | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
 | 06 La Casa del Intérprete | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
@@ -109,6 +109,14 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The market doubles in a glassy street. The two sides part to reveal the arch.
 - Replay — Find the high shard on the scale, then try the ladder above the mirrored shop.
 - Before — The rooftops and shop fronts look good. A long separate challenge after *fuego* repeats instructions. Speech covered two breaks, with 29 timing failures in 332 seconds.
+
+- Change — The village flows straight from water to fire. The shop windows open into a reflected street. Crates pay with a coin chime so the next command stays clear.
+- Checks — 226.6 seconds each way, 39% speech. Both 207-frame films had 24 decisions, 32 gates, at least three hearings each and 859 ms minimum from clip end to contact. Both full replays show the gestures. Six full wild runs passed. The 24 fairness checks and two WebKit runs preceded the last art changes. All 92 test scripts passed.
+- Questions 1–3 — The pair is clear. Guessing lost. The correction shows the other sign and keeps the earned step. The buttons for the next physical action take longer to read.
+- 4–6 — Every word comes back. Next-day recall is untested. Quiet around decisions, though the bucket instructions are close together. The shop and mill fit better than the cat jump.
+- 7–9 — The reflected shops part on the last five words. Bells and flying glass pay off the key. The street is more exciting than the crowded baker’s roof.
+- 10–12 — Whole and clear of the bar in the replay, but the 64 px pilgrim can blend into the houses. Short captions. I would replay to find the high route.
+- Open — Check the side-view pace without scripted controls and lift the hero out of the brown roofs on visual review.
 
 ## Bugs
 
