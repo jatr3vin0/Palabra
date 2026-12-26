@@ -17,7 +17,7 @@
 | 15 La Colina Dificultad | ✓ | review | — | — | cb210f0f | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 23/24 |
 | 16 El Cenador de la Colina | ✓ | review | — | — | 292a50bd | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 22/24 |
 | 17 El Paso del Gigante Grim | ✓ | review | — | — | e3512e65 | 4·4·3·6·7·5 | 9·9·8·8·8·8 | 22/25 |
-| 18 El Paso de los Leones Encadenados | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
+| 18 El Paso de los Leones Encadenados | ✓ | review | — | — | cf05cae6 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 21/25 |
 | 19 El Palacio Hermoso | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
 | 20 El Valle de la Humillación | ✓ | — | — | — | dc9c07a6 | — | — | 21/24 |
 | 21 El Valle de Sombra de Muerte | ✓ | — | — | — | dc9c07a6 | — | — | 24/25 |
@@ -366,11 +366,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The claws stop on either side of the traveller.
 - Replay — Three jump rewards by the chain, hospital and green tile. Chase the lit centre for a clean run.
 - Before — Moonlit road has lovely depth. Several hits including an attack before collecting the magnet. The jaws reached through the middle. 314 s with 30 listening issues.
+- After — The chains pull taut. A run through the lit centre reaches the merchant and pulls in all five coins. No loose lion chases the pilgrim. Watchful and the palace come into view.
+- Checks — 222–223 s, 33% speech, ≥859 ms in films. 105 reach probes, both touch approaches, six matches, 18 guessing losses, six wild runs, WebKit, turn, shared four and 92 scripts passed. Both films clear of cuts.
+- 1–3 — Matched by ear and picture. Guessing loses. A paw at the edge slows without pushing back. No hit on the way to a chosen object.
+- 4–6 — 25 words three or more times. Quiet between jumps. Pasa por el centro fits Watchful’s advice.
+- 7–9 — A pair of lions closes in around the lamp. The chains catch, Watchful steps forward in gold light. The middle stretch of paving repeats.
+- 10–12 — Hero clear upright and sideways. Short written pairs. I would replay the last crossing and the hospital jump.
+- Open — Paired tape recorded on seed 1 and verified across all 40. The recording driver expects a restart on deliberate misses in seed 2, which the app prevents. Normal tests passed.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Claws reached through the safe middle | 18 | Shorten the reach during an approach. Keep the centre safe and remove backwards movement in route.ts. | paired, 105 positions and two touch runs |
 | Wave and retreat sent the hero back | 17 | Hold the wave at contact and leave the retreat open in side.ts. | paired waits six seconds then clears both |
 | Hand and foot sounds too close | All accelerated roads | Space by elapsed time in host.ts. | road-ear checks rapid sounds |
 | Shard flash hid the next jump | All | Gold sparks skip the pilgrim and the glow has a clear centre in feedback.ts. | Road 17 at 5.7–6.6 s, ten frames a second |
