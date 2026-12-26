@@ -50,7 +50,7 @@
 | carrera | ✓ | ⚠ | | | carrera: ten different levels, draft and jump past twin jets on the cloud circuit |
 | misiles | ✓ | ⚠ | | | misiles: ten different levels, defend the grid and bring down the last raider |
 | modulo | ✓ | ✓ | | | modulo: ten different levels, tow through crossfire and breach the dragon core |
-| ciempies | ✓ | | | | ciempies: own sounds, clean field |
+| ciempies | ✓ | ✓ | | | ciempies: ten different levels, split spore beds and break the scorpion coil |
 | capsulas | ✓ | | | | capsulas: own sounds, clean field |
 | nieve | ✓ | | | | nieve: own sounds, clean field |
 | tuberias | ✓ | | | | tuberias: apply the mission speed once |
@@ -1412,3 +1412,26 @@ The ship now has a safe listening window of unlimited length. A deliberate shot 
 The violet dragon opens its core after the duel. I saw oeste with three final ports at 15/16. Completing the correct launch shatters the core. Ports remain fixed across the ten places, with changing firing patterns and module pickups. Three clean launches can repair a heart twice. Wall impacts use metal and guard, power on repairs, heavy blast at the core. WebKit voice trace 16/16 complete without overlap, 28–713 ms, one named boombig.
 
 140/140 contracts, 12/12 normal outcomes. 10/10 taps and 10/10 atlas-adjusted phones on WebKit. Reviewed both sheets and phone frames. Six inspections, NOPIC, stretch and FAST clear. No src type errors. 596/596 sampled audio starts with signal. The last dragon still needs the human-reaction pass.
+
+### Round 2 · ciempies
+
+Before, both phone orientations at 1/5/10. I lost sight of the cannon under the center pod. My first split left several keys marked. Only five fields, the same rows of caps, no clear reason why the last segment shrugged off fire. All ten died waiting 55 s before rotation. Compared a scrolling chase, a static tower defense and ten planted fuses. Chose the fuses so steering the split through a bed changes which segments a single word can take out.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Meadow, two broken mushroom rows and one chain|yes|43|3|
+|2|Desert, stepped cactus fuses make a poisoned chain dive|yes|41|3|
+|3|Snow pines and blue shield caches, warned beetles|yes|50|3|
+|4|Timber garden, cache and dive with a roaming scorpion|yes|48|3|
+|5|River diamond and silver beetle queen|yes|56|3|
+|6|Hedge cross, second chain at launch and seed drops|yes|56|3|
+|7|Crystal X, last head closes a bubble shield|yes|64|3|
+|8|Violet vault, beetles weave across both gun rows|yes|63|3|
+|9|Lava forks, woven attack through poisoned crystals|yes|71|3|
+|10|Green ramparts, gold chain and a scorpion inside a rotating ring|yes|71|3|
+
+The listening lane now shelters a stationary cannon. Steering into enemies after the opening still matters. Tap commits the round even if a thumb keeps moving. I caught the ring crossing the written meaning in a picture-free finale. Spaced the pods four columns apart, put the ring underneath and bounded the text. Only one fragment carries the key. Three correct widen the blast or patch a missing heart, at most two repairs. The last word waits for the last split and destroys the mother inside the coil. Shaker before a dive, power on repair, gong and boombig for the last encounter.
+
+In an extra steering probe, ramming the last enemy killed three landscape runs at level 10. It could drop into the gun lane in a step. Added a 720 ms windup. Replaying 72 times on 7/9/10 still lost three level 10 runs to contact, no false word selections. That probe deliberately chased the nearest head without dodging. The early fields still end quickly under expert control. Check beginner pace and late attrition again in round three.
+
+Final build 140/140 contracts, 12/12 normal outcomes, WebKit taps 10/10 and atlas-adjusted phones 10/10. Six clean inspections plus NOPIC, stretch and both ten sheets, all reviewed with phone frames. No src errors. Reckless 0/6 wins, blind armored steering 0/100. Occasional errors 20/30 to 27/30, losses on 9 and 10 after four wrong words. Idle 55 s, turn, tap 0/10 to 10/10 with all hearts. Saw oeste and the scorpion at 15/16. WebKit playback 16/16 complete, 71–751 ms, no overlap, 894/894 sampled starts with signal.
