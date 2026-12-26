@@ -18,7 +18,7 @@ import { WorldMap, Wins } from "./WorldMap";
 import { LEVELS, STATION_VILLAGE, levelBoost, reviewOnly, stationGames, stationLevelKey } from "./kits";
 import { STATIONS, STATION_COUNT, roadLevelFor, stationWords } from "./stations";
 import { VillageScene } from "./village";
-import { LEVELS_PER_WORLD, WORLDS, levelKey, levelName, sel } from "./games/platformer";
+import { LEVELS_PER_WORLD, WORLDS, levelKey, sel } from "./games/platformer";
 import { EXAMS, MISSIONS, OFFICIAL, missionLines, type Mission } from "./missions";
 import { examInfo } from "./games/exam";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
@@ -508,7 +508,33 @@ export function QuestApp(): ReactNode {
     .slice(0, 4);
   const onPath = screen === "play" && pathRun;
   const showHubControls = screen === "hub" && !walking && station == null && barrier == null && !shop && !path && !missionsOpen &&
-    !settings && !cross && !celeste && !meet && !daily && !world && !album && !parent && !league && !rest && !picker && !letter;
+    !settings && !cross && !celeste && !meet && !daily && !world && !worldMap && !album && !parent && !league && !rest && !picker && !letter;
+  // An early Play tap belongs to this page only, even if the player backs out mid-name.
+  const naming = useRef<{ play?: () => void } | null>(null);
+  const nameWorld = (text: string) => {
+    if (naming.current) return;
+    const cue: { play?: () => void } = {};
+    naming.current = cue;
+    say(text, () => {
+      if (naming.current !== cue) return;
+      naming.current = null;
+      cue.play?.();
+    });
+  };
+  const chooseLevel = (wi: number, ni: number) => {
+    const play = () => {
+      sel.world = wi; sel.level = ni; levelPicked.current = true;
+      setWorldMap(false); setNoNew(false); stopSpeaking(); startGame("aventura");
+    };
+    if (naming.current) naming.current.play ??= play;
+    else play();
+  };
+  const levelCount = WORLDS.length * LEVELS_PER_WORLD;
+  let nextAdventureLevel = 0;
+  while (worldMap && nextAdventureLevel < levelCount - 1 && (S().lv?.[levelKey(Math.floor(nextAdventureLevel / LEVELS_PER_WORLD), nextAdventureLevel % LEVELS_PER_WORLD)] ?? 0) > 0) nextAdventureLevel++;
+  useLayoutEffect(() => {
+    if (worldMap) box.current?.querySelector("[data-adventure] .pal-next")?.closest("section")?.scrollIntoView({ block: "center" });
+  }, [worldMap, wide, nextAdventureLevel]);
   const exitGame = () => { stopSpeaking(); goHub(); };
 
   return (
@@ -517,31 +543,33 @@ export function QuestApp(): ReactNode {
       {/* a path fills the whole screen; the board above it only carries messages meanwhile */}
       {/* AVENTURA, choose a level: real pixels, so every button is thumb-size upright and sideways. A world says its name when touched. */}
       {worldMap && (
-        <div data-page className="absolute inset-0 z-40 overflow-y-auto bg-[radial-gradient(circle_at_50%_0%,#1d3f8f,#070d2b)] px-3 pb-6 pt-3">
-          <div className="mx-auto max-w-[680px]">
-            <div className="flex items-center gap-3">
-              <button aria-label="Volver" className="h-[48px] w-[48px] shrink-0 rounded-2xl bg-white text-[22px] font-extrabold text-slate-800 shadow active:scale-95" onClick={() => { setWorldMap(false); hub.current?.setFrozen(false); if (screenRef.current === "result") goHub(); }}>✕</button>
-              <button className="min-h-[48px] flex-1 text-left text-[22px] font-black leading-tight text-white" onClick={() => say("Aventura del Peregrino")}>🍄 Aventura del Peregrino</button>
+        <div data-page data-adventure className="absolute inset-0 z-40 flex flex-col bg-gradient-to-b from-sky-900 to-indigo-950">
+            <div className="mx-auto flex w-full max-w-[704px] items-center gap-3 px-3 py-2">
+              <button aria-label="Volver" className="h-[48px] w-[48px] shrink-0 rounded-2xl bg-white text-[22px] font-extrabold text-slate-800 shadow active:scale-95" onClick={() => { naming.current = null; stopSpeaking(); setWorldMap(false); hub.current?.setFrozen(false); if (screenRef.current === "result") goHub(); }}>✕</button>
+              <button className="min-h-[48px] flex-1 text-left text-[22px] font-black leading-tight text-white" data-line="Aventura del Peregrino" onClick={() => nameWorld("Aventura del Peregrino")}>Aventura del Peregrino</button>
             </div>
-            <div className="mt-3 grid gap-3 landscape:grid-cols-2">
+            <div className="touch-pan-y overflow-y-auto px-3 pb-6">
+            <div className="mx-auto grid max-w-[680px] gap-3 landscape:grid-cols-2">
               {WORLDS.map((w, wi) => {
                 const prevDone = (wi === 0) || (S().lv?.[levelKey(wi - 1, LEVELS_PER_WORLD - 1)] ?? 0) > 0;
                 return (
-                  <div key={w.id} className={`rounded-3xl border border-white/15 bg-white/10 p-3 ${prevDone ? "" : "opacity-55"}`}>
-                    <button className="flex min-h-[44px] w-full items-center gap-2 text-left text-[19px] font-extrabold text-white" onClick={() => say(w.es)}><span className="text-[28px]">{w.icon}</span><span className="flex-1">{w.es}</span><span>{prevDone ? "🔊" : "🔒"}</span></button>
-                    <div className="mt-1 grid grid-cols-4 gap-2">
+                  <section key={w.id} className={`relative isolate overflow-hidden rounded-3xl border border-white/25 bg-sky-800 p-3 shadow-lg ${prevDone ? "" : "opacity-75"}`}>
+                    <img alt="" src={`${(window as unknown as { __HERO_BASE?: string }).__HERO_BASE || "/hero/"}bg/${w.id}.webp`} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+                    <button className="mb-10 flex min-h-[44px] items-center gap-2 rounded-full bg-indigo-950/80 px-3 text-[19px] font-extrabold text-white active:scale-95" data-line={w.es} onClick={() => nameWorld(w.es)}><Art n="r-speaker" px={28} />{w.es}</button>
+                    <div className="grid grid-cols-4 gap-2">
                       {Array.from({ length: LEVELS_PER_WORLD }).map((_, ni) => {
                         const st = S().lv?.[levelKey(wi, ni)] ?? 0;
                         const open = prevDone && (ni === 0 || (S().lv?.[levelKey(wi, ni - 1)] ?? 0) > 0);
+                        const index = wi * LEVELS_PER_WORLD + ni, next = index === nextAdventureLevel;
                         return (
-                          <button key={ni} disabled={!open} className={`min-h-[60px] rounded-2xl text-center shadow ${open ? "bg-white active:scale-95" : "bg-slate-300/70"}`} onClick={() => { sel.world = wi; sel.level = ni; levelPicked.current = true; setWorldMap(false); setNoNew(false); say(levelName(wi, ni)); startGame("aventura"); }}>
-                            <div className="text-[20px] font-extrabold leading-tight text-slate-800">{wi + 1}-{ni + 1}</div>
-                            <div className="text-[13px] leading-tight text-amber-500">{open ? "★".repeat(st) + "☆".repeat(3 - st) : "🔒"}</div>
+                          <button key={ni} data-adventure-level={index} disabled={!open} className={`flex min-h-[64px] flex-col items-center justify-center rounded-2xl font-black shadow active:scale-95 ${next ? "pal-next bg-emerald-700 text-white ring-4 ring-amber-200" : open ? "bg-white text-indigo-950" : "bg-indigo-950/75 text-sky-100"}`} onClick={() => chooseLevel(wi, ni)}>
+                            <span className="text-[20px] leading-tight">{wi + 1}-{ni + 1}</span>
+                            {!open ? <Art n="mdlock" px={24} /> : st ? <span className={`text-[16px] leading-tight ${next ? "text-amber-200" : "text-amber-700"}`}>{"★".repeat(st) + "☆".repeat(3 - st)}</span> : <span className="text-[20px] leading-tight text-amber-200">▶</span>}
                           </button>
                         );
                       })}
                     </div>
-                  </div>
+                  </section>
                 );
               })}
             </div>

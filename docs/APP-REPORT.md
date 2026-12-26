@@ -20,7 +20,7 @@ The default boy floated above two tiny choices. Choosing a pilgrim and closing b
 
 - WebKit fails keep.cjs “the phone is full” with a zero-length event diary, on both the original and revised build. At full capacity keep.ts has no diary space to reclaim. Chromium passes all 23. Check actual writing and recovery on a full iPhone.
 
-- The engine reserves two order slots per ordinary road lesson. Later cues such as desvía and alto still need just-in-time introductions in the road.
+- The engine reserves two order slots per ordinary road lesson. The first entry in roads-teach.json lists 16 orders and 25 words but omits both desvía and alto. Introduce later cues as they come up on the road.
 - On the third road the recorded controls repeatedly stalled at a ladder with “piedra”, and at a door with “agua” on reentry. Check the replay against the current physics. This does not establish a defect in manual play.
 - Immediate reload during music startup intermittently reported teller.mp3 access control in WebKit. Same test passed unchanged on repeat.
 - Eight baseline TypeScript errors are outside src in serve.ts and vercel-entry.ts (server build and Bun types).
@@ -47,7 +47,7 @@ The first approach always passes the chained lions. Leaving the gate early keeps
 
 ## Rewards and results
 
-A win rendered two pages at once. Now the chest comes first, then the result and next step. Its draw is saved on opening. Closing the game before or after that tap restores the same chest, then returns to the journey. Ten taps, two reload points, two browsers, both ways. The daily fixture made no announcement. The reward values are unchanged.
+A win rendered two pages at once. Now the chest comes first, then the result and next step. Its draw is saved on opening. Closing the game before or after that tap restores the same chest, then returns to the journey. Ten taps, two reload points, two browsers, both ways. The seeded daily fixture bypasses the normal welcome recording. The reward values are unchanged.
 
 ## Villages
 
@@ -83,3 +83,10 @@ The follow-up lesson now asks the same engine for its usual road cards after the
 The revised first five minutes reach the road at 39.5 / 39.2 seconds. All 239 plays finished without overlap or early stops in these runs. See app/first-five-p.html and first-five-l.html.
 
 Seven early stops in the hour were result totals. Short praise now finishes. Tap the coins for the number. Village wins point home and standalone adventure wins point to the next level.
+
+Adventure now opens at the first unfinished level, with eight painted landscapes. Tap a world to hear its name. Play waits for the last syllable. Back cancels the queued tap.
+
+## Still wanted
+
+- Pictures of the pilgrim dodging and stopping, plus a picture cue for each mission goal. The narrator already has “desvía” and “alto”.
+- Short recorded explanations for league rank, mission targets and progress totals. The first word of each lesson should have the voice to itself.

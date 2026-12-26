@@ -14,6 +14,7 @@ const tests={
   chest:['[aria-label=Abrir]','button:has-text("Genial")'],
   parent:[...('1234')].map(d=>'.pal-card button:text-is("'+d+'")').concat('[data-keep=page]'),
   villageWin:['[aria-label=Abrir]','button:has-text("Genial")'],
+  adventure:['[data-adventure] section:first-child > button:first-of-type','[data-adventure] .pal-next'],
   adventureWin:['[aria-label=Abrir]','button:has-text("Genial")'],
   win:['[aria-label=Abrir]','button:has-text("Genial")','[data-coins]'],lose:[],daily:[],album:['[data-album-prev]','[data-album-next]'],collection:['[data-collected]:first-of-type','[data-album-next]'],station:['[data-game].pal-next'],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:['[data-suggestion]:first-child'],celeste:[],visitor:[]
 }
@@ -61,6 +62,7 @@ async function main(){
       if(k==='arrival'){q.fresh(0);q.save().basics=1;q.path(0)}
       else if(k==='cards'){q.save().basics=1;q.setRoute(0);q.road(0)}
       else if(k==='station')q.openStation(2)
+      else if(k==='adventure')q.launch('aventura')
       else if(k==='adventureWin'){q.engage('village');q.pickLevel(0,0)}
       else if(k==='villageWin'){q.engage('village');q.play('parejas',undefined,undefined,2)}
       else if(['win','lose'].includes(k))q.play('parejas',undefined,undefined,2)
@@ -119,6 +121,10 @@ async function main(){
   const data=await p.evaluate(()=>({voices:vs,sounds:__quest.sounds,route:__quest.route(),phase:document.querySelector('[data-meet]')?.dataset.meet}))
   for(const v of data.voices)v.text=names[v.src]||v.src
   fs.writeFileSync(dir+'/film.json',JSON.stringify({t0,frames,...data}))
+  if(k==='adventure'){
+    assert.ok(data.voices.some(v=>v.text==='La Pradera'&&v.end&&v.end-v.at+100>=v.duration*1000),'play world name')
+    assert.ok(data.phase,'level opens its lesson')
+  }
   if(k==='title')assert.equal(data.phase,'basics')
   if(['win','lose','villageWin','adventureWin'].includes(k)){
     const cue=data.voices.find(v=>v.text===(k==='lose'?'¡Casi!':'¡Excelente!'))
