@@ -1,15 +1,15 @@
 # Palabra word review
 
-**1,750 of 5,000 checked** · 1,489 pictures · 261 text-only cards · 1,174 available examples, including 182 pending corrections.
+**2,000 of 5,000 checked** · 1,707 pictures · 293 text-only cards · 1,328 available examples, including 195 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 230 faults on 225 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 283 faults on 277 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 33 | 197 | 0 |
+| 41 | 242 | 0 |
 
 
-Word or meaning 12 · Sentence 54 · Picture 19 · Look-alike 145 · Artwork 0
+Word or meaning 14 · Sentence 65 · Picture 22 · Look-alike 182 · Artwork 0
 
 ## Highest priority
 
@@ -48,6 +48,14 @@ Word or meaning 12 · Sentence 54 · Picture 19 · Look-alike 145 · Artwork 0
 | 1645 | salón | 1 | The example teaches classroom, missing from the gloss. The empty hall has no desks. | Use “classroom” and the art from clase with the focus on the room. |
 | 1680 | actividad | 1 | “More room” changes tiempo to space. | We have more time for activities. |
 | 1702 | poesía | 1 | “She isn’t much of a poet” judges ability. The Spanish only says poetry isn’t her thing. | Poetry isn’t her thing. |
+| 1789 | pasta | 1 | Spaghetti and toothpaste are different senses of pasta. | Me gusta la pasta con tomate. / I like pasta with tomato sauce. |
+| 1817 | trampa | 1 | Bear traps became steel traps in English. | Use “El ratón vio la trampa. / The mouse saw the trap.” |
+| 1859 | respirar | 1 | Breath is a noun. The verb needs an e. | I can’t breathe through my nose. |
+| 1890 | educar | 1 | “To education” is ungrammatical. | Use “to educate.” |
+| 1904 | rabia | 1 | A furious face is paired with the disease rabies. | Use “rage, anger” for this picture. |
+| 1919 | manga | 1 | Izquierda is translated as right. | Súbete la manga izquierda. / Roll up your left sleeve. |
+| 1944 | entrenar | 1 | A racehorse became a horse being prepared for one race. | I’m training a racehorse. |
+| 1954 | crema | 1 | The finger scooping skin cream conflicts with cream for coffee. | Me pongo crema en las manos. / I put cream on my hands. |
 | 12 | hola | 2 | Hola and saluda both show the same boy waving hello. | Keep them out of the same picture choices. Teach saluda with the command in context. |
 | 22 | barro | 2 | Barro and pisa both show a brown boot in mud. | Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa. |
 | 70 | elige | 2 | Two stacked scenes shrink the check mark and the pointing hand to dots on a phone. | Crop to the top choice and enlarge it. |
@@ -57,14 +65,6 @@ Word or meaning 12 · Sentence 54 · Picture 19 · Look-alike 145 · Artwork 0
 | 164 | saluda | 2 | “Wave” requires a gesture that saluda does not specify. | Use “Say hello!” and “Say hello to your friend.” |
 | 186 | padre | 2 | Padre and papá both show a father carrying his son on his shoulders. Both answers fit. | Accept either picture or keep the two apart. |
 | 233 | ella | 2 | Two tiny scenes make ella look like a girl with a dog. The second scene adds a competing subject. | Crop to the top girl and arrow and enlarge both. |
-| 236 | fuera | 2 | Two nearly identical doghouses halve the size of the outside cue. | Use only the upper doghouse and dog, enlarged. |
-| 282 | yelmo | 2 | Yelmo and el casco are mirror-like silver helmets with red plumes. | Reserve this knight helmet for yelmo. Teach el casco separately. |
-| 290 | cámara | 2 | Foto and cámara both feature a large camera. The printed photo is tiny. | Crop foto to its printed portrait. Keep cámara. |
-| 311 | conejo | 2 | “A rabbit has long ears” changes plural to singular and grandes to long. | Rabbits have big ears. |
-| 324 | atrás | 2 | Atrás and adelante have the same up-right arrow. The distant figure looks like a destination. | Keep the boy facing right and move the arrow behind him pointing left. |
-| 329 | años | 2 | Años and año both show one cycle of four seasons. | Use the same calendar for both and test number in a sentence. |
-| 333 | hace frío | 2 | Hace frío and frío show the identical shivering child. | Keep the art and separate the two in picture rounds. |
-| 352 | taza | 2 | Taza and café are both steaming cups of coffee. | Remove the liquid and steam from taza. Keep its blue handle and saucer. |
 
 ## How I checked
 
@@ -1611,4 +1611,229 @@ Sheet # · first impression · teaching position
 171 · drop · 1581<br>
 172 · lab · 1511<br>
 173 · boy · 1690<br>
+</details>
+
+<details>
+<summary>1751–2000 · 218 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · tomato · 1761<br>
+2 · nightfall · 1821<br>
+3 · vegetables · 1984<br>
+4 · paw · 1844<br>
+5 · bouquet · 1822<br>
+6 · turn · 1911<br>
+7 · cave · 1974<br>
+8 · cupboard · 1885<br>
+9 · battery · 1843<br>
+10 · hurdle · 1939<br>
+11 · grandson · 1785<br>
+12 · echo · 1825<br>
+13 · alone · 1909<br>
+14 · excuse me · 1800<br>
+15 · sad · 1948<br>
+16 · give · 1980<br>
+17 · bird · 1797<br>
+18 · insult · 1880<br>
+19 · pipe · 1788<br>
+20 · scared · 1870<br>
+21 · open · 1815<br>
+22 · xylophone · 1931<br>
+23 · train · 1944<br>
+24 · selfish · 1889<br>
+25 · unknown · 1804<br>
+26 · hungry · 1853<br>
+27 · route · 1989<br>
+28 · lose · 2000<br>
+29 · save · 1921<br>
+30 · proud · 1802<br>
+31 · statue · 1971<br>
+32 · monster · 1991<br>
+33 · fair · 1764<br>
+34 · factory · 1903<br>
+35 · supermarket · 1876<br>
+36 · patience · 1864<br>
+37 · east · 1803<br>
+38 · smile · 1923<br>
+39 · too much · 1775<br>
+40 · mix · 1888<br>
+41 · cannon · 1914<br>
+42 · driver · 1839<br>
+43 · love · 1922<br>
+44 · think · 1952<br>
+45 · choose · 1855<br>
+46 · lightning · 1784<br>
+47 · wave · 1960<br>
+48 · kiss · 1794<br>
+49 · bullet · 1945<br>
+50 · trap · 1817<br>
+51 · wait · 1935<br>
+52 · whale · 1808<br>
+53 · breathe · 1859<br>
+54 · strike · 1993<br>
+55 · write · 1992<br>
+56 · crack · 1979<br>
+57 · firework · 1920<br>
+58 · sailors · 1791<br>
+59 · pray · 1879<br>
+60 · dictate · 1851<br>
+61 · different · 1830<br>
+62 · oil · 1906<br>
+63 · arrest · 1849<br>
+64 · robot · 1846<br>
+65 · shirt · 1956<br>
+66 · juice · 1908<br>
+67 · visit · 1995<br>
+68 · bishop · 1755<br>
+69 · slave · 1806<br>
+70 · catch · 1884<br>
+71 · medicine · 1813<br>
+72 · corner · 1832<br>
+73 · failure · 1827<br>
+74 · corn · 1835<br>
+75 · study · 1890<br>
+76 · jury · 1927<br>
+77 · rest · 1872<br>
+78 · pick · 1824<br>
+79 · guitar · 1932<br>
+80 · play · 1965<br>
+81 · delicious · 1861<br>
+82 · Bible · 1915<br>
+83 · measure · 1929<br>
+84 · plastic · 1925<br>
+85 · temptation · 1967<br>
+86 · poster · 1753<br>
+87 · walk · 1763<br>
+88 · lip · 1793<br>
+89 · village · 1938<br>
+90 · tribe · 1762<br>
+91 · failure · 1778<br>
+92 · notebook · 1978<br>
+93 · singer · 1850<br>
+94 · lie · 1838<br>
+95 · tape · 1881<br>
+96 · grain · 1820<br>
+97 · heavy · 1752<br>
+98 · artist · 1953<br>
+99 · cathedral · 1994<br>
+100 · throne · 1987<br>
+101 · blind · 1799<br>
+102 · happy · 1782<br>
+103 · court · 1997<br>
+104 · avenue · 1937<br>
+105 · draw · 1988<br>
+106 · sad rain · 1936<br>
+107 · fire · 1829<br>
+108 · pop · 1759<br>
+109 · seat · 1769<br>
+110 · hill · 1951<br>
+111 · angry · 1904<br>
+112 · tennis · 1950<br>
+113 · plant · 1796<br>
+114 · deck · 1910<br>
+115 · pasta · 1789<br>
+116 · nurse · 1852<br>
+117 · chemistry · 1801<br>
+118 · lead · 1934<br>
+119 · old · 1963<br>
+120 · terminal · 1942<br>
+121 · light · 1818<br>
+122 · stain · 1983<br>
+123 · laundry · 1754<br>
+124 · dead · 1962<br>
+125 · off · 1926<br>
+126 · ants · 1930<br>
+127 · parade · 1996<br>
+128 · sleeve · 1919<br>
+129 · barrier · 1875<br>
+130 · stop · 1751<br>
+131 · groom · 1776<br>
+132 · driver · 1887<br>
+133 · passenger · 1833<br>
+134 · suit · 1765<br>
+135 · miracle · 1969<br>
+136 · pray · 1873<br>
+137 · lots · 1981<br>
+138 · slice · 1814<br>
+139 · bye · 1826<br>
+140 · quiet · 1883<br>
+141 · cream · 1954<br>
+142 · hay · 1970<br>
+143 · handsome · 1805<br>
+144 · philosopher · 1812<br>
+145 · comedy · 1912<br>
+146 · clean · 1770<br>
+147 · blame · 1790<br>
+148 · target · 1976<br>
+149 · king · 1757<br>
+150 · devil · 1816<br>
+151 · landscape · 1943<br>
+152 · ants · 1973<br>
+153 · angle · 1986<br>
+154 · comma · 1916<br>
+155 · rich · 1795<br>
+156 · rest · 1990<br>
+157 · axle · 1968<br>
+158 · clap · 1866<br>
+159 · sixth · 1902<br>
+160 · grace · 1860<br>
+161 · cross · 1959<br>
+162 · feed · 1905<br>
+163 · clown · 1807<br>
+164 · talk · 1907<br>
+165 · rescue · 1811<br>
+166 · filter · 1895<br>
+167 · release · 1772<br>
+168 · alarm · 1898<br>
+169 · lead · 1828<br>
+170 · feast · 1858<br>
+171 · gas · 1896<br>
+172 · worker · 1798<br>
+173 · middle · 1946<br>
+174 · ticket · 1892<br>
+175 · erase · 1924<br>
+176 · teach · 1837<br>
+177 · wash feet · 1961<br>
+178 · scare · 1894<br>
+179 · block · 1955<br>
+180 · motorcycle · 1899<br>
+181 · jump · 1882<br>
+182 · pirate · 1917<br>
+183 · paradise · 1999<br>
+184 · birth · 1831<br>
+185 · ruins · 1900<br>
+186 · whistle · 1949<br>
+187 · wise · 1856<br>
+188 · taste · 1774<br>
+189 · hunt · 1964<br>
+190 · robe · 1862<br>
+191 · mess · 1848<br>
+192 · fight · 1940<br>
+193 · funny · 1878<br>
+194 · travel · 1869<br>
+195 · free · 1758<br>
+196 · sad · 1863<br>
+197 · computer · 1947<br>
+198 · smell · 1966<br>
+199 · column · 1783<br>
+200 · Bible · 1842<br>
+201 · shiny · 1874<br>
+202 · anvil · 1871<br>
+203 · pizza · 1786<br>
+204 · threat · 1809<br>
+205 · mix · 1958<br>
+206 · start · 1773<br>
+207 · package · 1766<br>
+208 · operator · 1957<br>
+209 · fall · 1865<br>
+210 · sing · 1877<br>
+211 · sad · 1918<br>
+212 · hands · 1985<br>
+213 · gather · 1779<br>
+214 · insult · 1891<br>
+215 · 100 · 1781<br>
+216 · family · 1893<br>
+217 · give · 1840<br>
+218 · conqueror · 1975<br>
 </details>
