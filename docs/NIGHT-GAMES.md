@@ -10,7 +10,7 @@
 | simon | ✓ | | | | simon: own sounds, clean field |
 | frases | ⚠ | | | | frases: own sounds, clean field |
 | ahorcado | ⚠ | | | | ahorcado: own sounds, clean field |
-| laberinto | | | | | |
+| laberinto | ✓ | | | | laberinto: own sounds, clean field |
 | empuja | | | | | |
 | escalada | | | | | |
 | columnas | | | | | |
@@ -80,3 +80,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **simon** Replaced crossing paths with a rotating quartet and removed the first-answer giveaway. Faces remain above effects throughout the call. Four drums and ogre responses replace generic notes. WebKit taps passed 1–10. Manually chose the fountain for lámpara, lost one heart, replayed cuerpo and recovered with the body picture. Cold-start audio issue above. 28 contract cases, six clean inspections.
 - **frases** Wagons stay on visible sidings and reverse instead of teleporting. Removed the pointer that gave the answer away. Airborne cars pass behind remaining choices. Couplers lock on arrival, the whistle marks takeoff and wheels thump on landing. Manually tried a wrong wagon and assembled two sentences. All 28 contracts, src and three upright inspections clean. Three landscape inspections flag the shared strip above. Both ten-level portrait sheets reviewed.
 - **ahorcado** Removed first-letter giveaway and offscreen wrapping. Lit letters stay painted outside the beam and flights go behind choices. The crow and sinking wait for play. Distinct pops, crow, snap and lift cues. Manually spelled el cactus in level 10 WebKit landscape including both Cs from one tap. Contracts and portrait clean. Shared landscape confirmation strip flagged, see For Claude.
+- **laberinto** Wrong choices used to reveal the next target. Cleared stale movement on arrival and raised pictures off patrols. Added ground-specific steps, keys, gates, warnings and landing cues. Manually tried a miss, then pájaro and barro. Concurrent WebKit stalled, serial taps passed 1/5/10. 28 contract cases, six clean inspections.
