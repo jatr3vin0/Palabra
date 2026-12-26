@@ -4667,7 +4667,7 @@ function platform(course         ,seed       ,send                              
  };
  const tray=(x       )=>Math.cos(s.clock*2.25+x*.24);
  const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
- const lampGuard=()=>s.paired&&s.level===3&&s.n>=3
+ const lampGuard=()=>s.paired&&(s.level===3&&s.n>=3||s.cavern&&s.n>=1)
  const fallY=(p    )=>{const f=(s.enemyTime+seed*.31+p.x)%4.2;return f<2.7?p.opt:p.opt-(p.opt-p.y)*((f-2.7)/1.5)**2};
  const items=course.sections.map((a,i)=>{
   const row=a.props.map(([x,y,art,opt])=>({x,y,art,opt,taken:false}));
@@ -4808,7 +4808,7 @@ function platform(course         ,seed       ,send                              
  function near(x       ,y       ,r=1.23){return Math.abs(s.x-x)<r&&Math.abs(s.y-y)<1.1}
  // Even a tap should clear a standard two-unit ledge. A long press
  // still gives the full arc, and releasing a boost still trims it.
- function releaseJump(){if(s.jumps&&s.v>4&&!((s.work||s.peak||s.maul)&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
+ function releaseJump(){if(s.jumps&&s.v>4&&!((s.work||s.peak||s.maul||s.cavern)&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
  function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  let requestedCage=-1
  function down(){
@@ -5031,6 +5031,7 @@ function platform(course         ,seed       ,send                              
    if(!s.stun&&(s.room!==2||s.promise))for(const p of items[s.room])if(p.art==='patrol'&&near(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,.65)){s.stun=2;if(contact('Guardia · Salta','Guardia/'+p.x)){s.vx=-8;s.v=5;s.ground=false;s.wind=.45;send('buzz')}if(s.done)return}
   }
   if(axis)s.dir=Math.sign(axis);
+  if(s.paired&&op==='toss'&&s.x>x&&Math.abs(s.x-arg )<1.4)s.dir=-1
   if(s.roofs&&!s.helmet)for(const p of items[s.room])if(p.art==='jet'&&tray(p.x)>.2&&near(p.x,0)&&s.ground){s.v=15;s.jumps=1;s.ground=false;send('water')}
   if(s.inn&&!s.halt)for(const p of items[s.room])if(p.art==="platter"&&near(p.x+6*tray(p.x),p.y,.68)&&s.ground){s.halt=2;if(contact('Charola caliente · Salta','Charola caliente/'+p.x)){s.v=6;s.vx=-5;s.ground=false;flash('¡Charola caliente!');send('buzz')}if(s.done)return}
   if((s.roots||s.trial||s.tombs)&&!s.stun&&!s.ghost&&(!hold||s.paired))for(const p of items[s.room])if(p.art==='pendulum'&&near(swingX(p.x),p.y,.6)){
@@ -5089,7 +5090,7 @@ function platform(course         ,seed       ,send                              
   if(s.buffer>0&&(s.coyote||s.jumps<2)){
    if(op==='echo'&&near(x,y)&&s.ground){s.echo++;flash(task()[0]+' '+s.echo+'/2');if(s.echo===2){s.echo=0;earn();return}}
    if(s.carry==='egg'){miss(false,'No saltes con el huevo',false,true);return}
-   s.v=s.boost>.56?19.7:s.coyote?(s.work&&s.paired&&!s.n&&s.phase?14.6:(s.peak&&!s.phase||s.maul)&&s.paired&&!s.n?13.5:11.7):10.6;s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
+   s.v=s.boost>.56?19.7:s.coyote?(s.cavern&&s.paired&&!s.n?14.45:s.work&&s.paired&&!s.n&&s.phase?14.6:(s.peak&&!s.phase||s.maul)&&s.paired&&!s.n?13.5:11.7):10.6;s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
   }
   const speed=s.city&&s.n!==5&&s.n!==19?4.04:s.trellis?4.52:s.abyss&&s.n!==4&&s.n!==17?5.17:s.mounts&&s.room!==3?4.62:s.prison?4.28:s.garden&&s.room!==2?3.76:s.trial&&s.room!==3&&s.room!==0?4.45:s.cavern&&s.room!==1?4.78:s.stroll?2.7:s.twins&&s.red?6.25:s.wind?2.7:s.carry==='egg'?3.2:s.mirror?6.35:5.65;
   if(s.cart){s.vx=7.5;const rail=s.rails.find(a=>Math.abs(s.x-a)<.38);if(rail!==undefined&&s.y<s.fromY+1){
@@ -5126,7 +5127,7 @@ function platform(course         ,seed       ,send                              
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&(s.palace&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -6235,7 +6236,7 @@ function sideView(c                         ,g                            ,W    
     const light=c.createRadialGradient(u,v,0,u,v,pulse)
     light.addColorStop(0,'#edffff');light.addColorStop(.4,'#56e6ffb5');light.addColorStop(1,'#176aff00')
     c.save();c.globalCompositeOperation='lighter';c.fillStyle=light;c.fillRect(u-pulse,v-pulse,pulse*2,pulse*2);c.restore()
-    paint(p.x,p.y+1.5,'lamp',1.1)
+    paint(p.x,p.y+1.5,s.cavern?'crystal':'lamp',1.1)
     if(!s.stun)paint(p.x,y,'rock',1.5)
     continue
    }
@@ -18425,9 +18426,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const echoThrow=()=>light&&s.cavern&&!s.n&&!extra
  const twilight=()=>light&&s.fog&&!s.n&&!extra
  const seller=()=>light&&s.valley&&!s.n&&!extra
  const sealFight=()=>light&&s.valley&&!!s.arena&&!extra
@@ -18862,6 +18864,11 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     const near=s.rails.some((x       )=>x>=s.x-.38&&x-s.x<4.8)
     now.press=near&&s.ground?['up']:[]
    }
+   if(echoThrow()){
+    const ready=s.phase&&Math.abs(s.x-25)<1.34&&s.ground&&!s.projectile
+    now.press=ready?['down']:!s.phase&&s.ground&&!s.y?['up']:[]
+    now.es=s.projectile?'':s.phase?'Lanza desde la raya.':s.y>=3?'':'Salta a la roca.'
+   }
    if(twilight()){
     now.es=s.phase?'':'Espera bajo el pino.'
     now.press=[]
@@ -18985,7 +18992,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<(light?.015:.12))return;spoken=key;still=quiet=0
-   if(light&&!extra&&!sealFight()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
+   if(light&&!extra&&!sealFight()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(wallTime()-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,wallTime());say(now.es,'task');return}
@@ -19100,7 +19107,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -19115,6 +19122,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // Glide to a safe takeoff point. A tap anywhere along the
    // approach can carry the pilgrim onto the waiting raft.
    if(sealFight()&&s.arena>=2&&!axis&&thumb===-1)move=clamp((game.seal()-s.x)*3-s.vx*.07,-1,1)
+   if(echoThrow()&&!move){
+    const aim=s.phase?25:s.ground&&!s.y&&!s.buffer?4.1:9
+    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
+   }
    if(balcony()&&!move)move=clamp((game.goal()[0]-s.x)*3-s.vx*.07,-1,1)
    if(light&&s.lions&&!extra&&target!==null&&!s.phase&&s.z-s.n*length<4.44&&thumb===-1&&!axis){
     move=clamp(-s.x*3-s.vx*.07,-1,1)

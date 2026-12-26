@@ -914,7 +914,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     const light=c.createRadialGradient(u,v,0,u,v,pulse)
     light.addColorStop(0,'#edffff');light.addColorStop(.4,'#56e6ffb5');light.addColorStop(1,'#176aff00')
     c.save();c.globalCompositeOperation='lighter';c.fillStyle=light;c.fillRect(u-pulse,v-pulse,pulse*2,pulse*2);c.restore()
-    paint(p.x,p.y+1.5,'lamp',1.1)
+    paint(p.x,p.y+1.5,s.cavern?'crystal':'lamp',1.1)
     if(!s.stun)paint(p.x,y,'rock',1.5)
     continue
    }

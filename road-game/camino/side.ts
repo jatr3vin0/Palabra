@@ -26,7 +26,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  };
  const tray=(x:number)=>Math.cos(s.clock*2.25+x*.24);
  const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
- const lampGuard=()=>s.paired&&s.level===3&&s.n>=3
+ const lampGuard=()=>s.paired&&(s.level===3&&s.n>=3||s.cavern&&s.n>=1)
  const fallY=(p:any)=>{const f=(s.enemyTime+seed*.31+p.x)%4.2;return f<2.7?p.opt:p.opt-(p.opt-p.y)*((f-2.7)/1.5)**2};
  const items=course.sections.map((a,i)=>{
   const row=a.props.map(([x,y,art,opt])=>({x,y,art,opt,taken:false}));
@@ -167,7 +167,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  function near(x:number,y:number,r=1.23){return Math.abs(s.x-x)<r&&Math.abs(s.y-y)<1.1}
  // Even a tap should clear a standard two-unit ledge. A long press
  // still gives the full arc, and releasing a boost still trims it.
- function releaseJump(){if(s.jumps&&s.v>4&&!((s.work||s.peak||s.maul)&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
+ function releaseJump(){if(s.jumps&&s.v>4&&!((s.work||s.peak||s.maul||s.cavern)&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
  function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  let requestedCage=-1
  function down(){
@@ -390,6 +390,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(!s.stun&&(s.room!==2||s.promise))for(const p of items[s.room])if(p.art==='patrol'&&near(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,.65)){s.stun=2;if(contact('Guardia · Salta','Guardia/'+p.x)){s.vx=-8;s.v=5;s.ground=false;s.wind=.45;send('buzz')}if(s.done)return}
   }
   if(axis)s.dir=Math.sign(axis);
+  if(s.paired&&op==='toss'&&s.x>x&&Math.abs(s.x-arg!)<1.4)s.dir=-1
   if(s.roofs&&!s.helmet)for(const p of items[s.room])if(p.art==='jet'&&tray(p.x)>.2&&near(p.x,0)&&s.ground){s.v=15;s.jumps=1;s.ground=false;send('water')}
   if(s.inn&&!s.halt)for(const p of items[s.room])if(p.art==="platter"&&near(p.x+6*tray(p.x),p.y,.68)&&s.ground){s.halt=2;if(contact('Charola caliente · Salta','Charola caliente/'+p.x)){s.v=6;s.vx=-5;s.ground=false;flash('¡Charola caliente!');send('buzz')}if(s.done)return}
   if((s.roots||s.trial||s.tombs)&&!s.stun&&!s.ghost&&(!hold||s.paired))for(const p of items[s.room])if(p.art==='pendulum'&&near(swingX(p.x),p.y,.6)){
@@ -448,7 +449,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.buffer>0&&(s.coyote||s.jumps<2)){
    if(op==='echo'&&near(x,y)&&s.ground){s.echo++;flash(task()[0]+' '+s.echo+'/2');if(s.echo===2){s.echo=0;earn();return}}
    if(s.carry==='egg'){miss(false,'No saltes con el huevo',false,true);return}
-   s.v=s.boost>.56?19.7:s.coyote?(s.work&&s.paired&&!s.n&&s.phase?14.6:(s.peak&&!s.phase||s.maul)&&s.paired&&!s.n?13.5:11.7):10.6;s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
+   s.v=s.boost>.56?19.7:s.coyote?(s.cavern&&s.paired&&!s.n?14.45:s.work&&s.paired&&!s.n&&s.phase?14.6:(s.peak&&!s.phase||s.maul)&&s.paired&&!s.n?13.5:11.7):10.6;s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
   }
   const speed=s.city&&s.n!==5&&s.n!==19?4.04:s.trellis?4.52:s.abyss&&s.n!==4&&s.n!==17?5.17:s.mounts&&s.room!==3?4.62:s.prison?4.28:s.garden&&s.room!==2?3.76:s.trial&&s.room!==3&&s.room!==0?4.45:s.cavern&&s.room!==1?4.78:s.stroll?2.7:s.twins&&s.red?6.25:s.wind?2.7:s.carry==='egg'?3.2:s.mirror?6.35:5.65;
   if(s.cart){s.vx=7.5;const rail=s.rails.find(a=>Math.abs(s.x-a)<.38);if(rail!==undefined&&s.y<s.fromY+1){
@@ -485,7 +486,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&(s.palace&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&((s.palace||s.cavern)&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
