@@ -5,7 +5,8 @@
  * Spanish text is fixed phrases (each gets a clip through the UI audit); numbers sit in their own elements so no sentence needs a clip per number.
  */
 import { Line } from "./Told";
-import { T } from "./spoken";
+import { T, sayAs } from "./spoken";
+import { speakSpanish } from "~/lib/voice";
 import { Fit } from "./Fit";
 import { Card } from "./Card";
 import { KeepPanel } from "./KeepPanel";
@@ -15,7 +16,7 @@ import { Art, GUEST, Pic } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
 import { S, route } from "./store";
-import { E, events, now, saveEngage, weekKey } from "./engage/state";
+import { E, events, flushEngage, now, saveEngage, weekKey } from "./engage/state";
 import { CFG } from "./engage/config";
 import { STATES, rarityOf, stateIndex } from "./engage/mastery";
 import { craft, goldenActive, type Grant } from "./engage/rewards";
@@ -270,16 +271,47 @@ export function playedTodayMin(): number {
 }
 export const limitReached = (): boolean => { const l = E().parent.limitMin; return !!l && playedTodayMin() >= l; };
 
+/** Confirmation opens away from the first tap and blocks the controls underneath. */
+export function EraseButton({ all = false }: { all?: boolean }) {
+  const prompt = useRef<HTMLDialogElement>(null), busy = useRef(false);
+  const question = all ? "¿Seguro? Borrar" : "¿Borrar todo el progreso?";
+  const [asking, ask] = useState(false);
+  useEffect(() => {
+    const d = prompt.current;
+    if (!d || d.open) return;
+    d.showModal();
+    speakSpanish(sayAs(question));
+    const timer = window.setTimeout(() => d.close(), 6000);
+    return () => window.clearTimeout(timer);
+  }, [asking, question]);
+  const accept = () => {
+    if (!prompt.current?.open || busy.current) return;
+    busy.current = true;
+    void erase(all).finally(() => location.reload());
+  };
+  if (!asking) return <button className={`${btn} !text-[20px] bg-rose-100 text-rose-700`} onClick={() => ask(true)}>{all ? "Borrar todo" : "Borrar progreso"}</button>;
+  return (
+    <dialog ref={prompt} onClose={() => ask(false)} className="fixed inset-x-0 bottom-auto top-[10vh] mx-auto my-0 max-w-[94vw] rounded-3xl bg-white p-4 shadow-2xl backdrop:bg-slate-950/80">
+      <div className="flex flex-col gap-4">
+        <button autoFocus className="min-h-14 rounded-2xl bg-emerald-600 px-6 font-extrabold text-white" onClick={() => prompt.current?.close()}>Volver</button>
+        <button className="min-h-14 rounded-2xl bg-rose-700 px-6 font-extrabold text-white" onClick={accept}>{question}</button>
+      </div>
+    </dialog>
+  );
+}
+
 // ---------------------------------------------------------------- parent panel (PIN-gated)
 export function ParentPanel({ onClose }: { onClose: () => void }) {
-  const e = E(), [authed, setAuthed] = useState(false), [pin, setPin] = useState(""), [msg, setMsg] = useState(""), [, force] = useState(0), [confirm, setConfirm] = useState(false), [keep, setKeep] = useState(false);
+  const e = E(), [authed, setAuthed] = useState(false), [pin, setPin] = useState(""), [msg, setMsg] = useState(""), [, force] = useState(0), [keep, setKeep] = useState(false);
   const has = !!e.parent.pin;
+  useEffect(() => { speakSpanish(has ? "Para padres" : "Crea un PIN"); }, []);
+
   const key = (d: string) => {
     const p = (pin + d).slice(0, 4); setPin(p); setMsg("");
     if (p.length < 4) return;
-    if (!has) { e.parent.pin = p; saveEngage(); setAuthed(true); setPin(""); }
+    if (!has) { e.parent.pin = p; flushEngage(); setAuthed(true); setPin(""); }
     else if (p === e.parent.pin) { setAuthed(true); setPin(""); }
-    else { setMsg("PIN incorrecto"); setPin(""); }
+    else { speakSpanish(sayAs("PIN incorrecto")); setMsg("PIN incorrecto"); setPin(""); }
   };
   if (!authed) {
     return (
@@ -315,8 +347,8 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
       <div className="mt-1 text-[18px] font-semibold text-slate-500">Sin liga, el juego sigue completo. Sin notificaciones, nunca.</div>
       <div className="mt-3 flex flex-wrap justify-center gap-2">
         <button data-keep="page" className={`${B2} !text-[22px]`} onClick={() => setKeep(true)}>🧳 Copias</button>
-        {!confirm ? <button className={`${B2} !text-[22px] !text-rose-700`} onClick={() => setConfirm(true)}>🗑 Borrar todo</button>
-          : <button className={`${btn} bg-rose-600 text-white !text-[22px]`} onClick={() => { void erase(true).finally(() => location.reload()); }}>¿Seguro? Borrar</button>}
+        <EraseButton />
+        <EraseButton all />
         <button className={B1} onClick={onClose}>Listo</button>
       </div>
     </Card>

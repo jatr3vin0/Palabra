@@ -9,7 +9,7 @@ const tests={
   world:['[data-place="4"]','[data-place="2"]','[aria-label="Volver"]'],
   shop:['[data-slot=sword]','[data-slot=helmet]','[data-slot=shield]'],
   full:['[data-slot=sword]','[data-slot=breastplate]'],
-  gate:[],palace:['[aria-label=Armadura]'],village:[],settings:[],
+  gate:[],palace:['[aria-label=Armadura]'],village:[],settings:['[data-voice-speed]','.pal-card button:has-text("Mando")','.pal-card button:has-text("Borrar progreso")','dialog button:has-text("Volver")'],
   chest:['[aria-label=Abrir]','button:has-text("Genial")'],
   parent:[...('1234')].map(d=>'.pal-card button:text-is("'+d+'")').concat('[data-keep=page]'),
   win:['[aria-label=Abrir]','button:has-text("Genial")'],lose:[],daily:[],album:[],station:[],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:[]

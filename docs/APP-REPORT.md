@@ -18,6 +18,8 @@ The default boy floated above two tiny choices. Choosing a pilgrim and closing b
 
 ## For Claude
 
+- WebKit fails keep.cjs “the phone is full” with a zero-length event diary, on both the original and revised build. At full capacity keep.ts has no diary space to reclaim. Chromium passes all 23. Check actual writing and recovery on a full iPhone.
+
 - The first road lesson supplies derecha, izquierda, salta, abre, casa, rojo and hola. At about 33–45 seconds the road already uses corre, gira and desvía. The engine omits road orders when basics are present. Schedule each new cue before its first use in the road.
 - Eight baseline TypeScript errors are outside src in serve.ts and vercel-entry.ts (server build and Bun types).
 
@@ -48,3 +50,7 @@ A win rendered two pages at once. Now the chest comes first, then the result and
 ## Villages
 
 The sideways entrance cut off the first row. A star now picks out one discovery. Taps immediately animate and save the object. Walking through mud no longer repeats its line every 1.4 seconds. Both engines tapped all 81 objects across nine villages, rotated, reloaded a partial search and checked the existing eight-coin award once per village.
+
+## Settings and parents
+
+Two taps in the same place erased 777 coins in a disposable profile. Confirmation now blocks the background, defaults to Back and expires. After a parent sets a PIN, both erase options require it. Both orientations and both browsers kept the save, rejected a wrong PIN and accepted the right one after turning the phone.
