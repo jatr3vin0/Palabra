@@ -179,7 +179,7 @@ function mist(g: G, road: number, w: number, h: number, y: number): void {
   const f = g.createLinearGradient(0, y - h * 0.05, 0, y + h * 0.13); f.addColorStop(0, `${haze}00`); f.addColorStop(0.3, `${haze}d8`); f.addColorStop(1, `${haze}00`); g.fillStyle = f; g.fillRect(0, y - h * 0.05, w, h * 0.18); g.restore();
 }
 /** Roads between two walls: [stones, how high, the cap's colour]. */
-const WALLS: Record<number, [stones: string, high: number, cap: string]> = { 11: ["brick", 0.95, "#cfc4ad"], 17: ["dungeon", 0.85, "#5f6fa6"] };
+const WALLS: Record<number, [stones: string, high: number, cap: string]> = { 11: ["brick", 1.32, "#f5d295"], 17: ["dungeon", 0.85, "#5f6fa6"] };
 const walled = (road: number): boolean => !!WALLS[road];
 /** A piece of the wall beside the road, 3 steps long, from `v` on; `z` = where he is. */
 function wall(g: G, road: number, side: number, v: number, z: number, p: (x: number, y: number, d: number) => { x: number; y: number; l: number }): void {
@@ -226,7 +226,15 @@ const EDGE: Record<number, (i: number, side: number) => Edge> = {
     if (i < 560) return tall ? ["art:r-goldtree:300", 5.7, 1.2] : ["art:sunflower:105", 4.25, .93];
     return tall ? ["art:r-nighttree:350", 5.9, 1.03] : every(i, 9) ? ["art:r-torchpost:72", 3.9, 1.3] : ["art:hedge:300", 4.6, 1];
   },
-  11: (i, s) => every(i, 18, s < 0 ? 0 : 9) ? ["art:oak:330", 6.2, 1.1] : every(i, 18, s < 0 ? 9 : 0) ? ["art:r-haystack:200", 5.7, 1] : null,
+  11: (i, side) => {
+    const tower = every(i, 24, side < 0 ? 0 : 12);
+    if (tower) return ["art:r-castle:384", 5.8, 1.32];
+    if (i < 140) return every(i, 9) ? ["art:oak:310", 6.2, 1.2] : null;
+    if (i < 280) return every(i, 9) ? ["art:r-hillflag:260", 5.4, 1.3] : null;
+    if (i < 420) return every(i, 6) ? ["art:boulder:170", 5.1, 1.26] : null;
+    if (i < 560) return every(i, 6) ? ["art:r-crackwall:165", 4.9, 1.22] : null;
+    return every(i, 9) ? ["art:r-torchpost:90", 4.55, 1.4] : null;
+  },
   17: (i, s) => every(i, 12) ? ["art:r-torchpost:70", 3.75, 1.35] : every(i, 12, s < 0 ? 3 : 9) ? ["art:r-willow:340", 5.9, 1.05] : null,
   19: (i, s) => every(i, 9) ? ["fire", 3.9, 1.5] : every(i, 9, s < 0 ? 3 : 6) ? ["art:deadtree:260", 5.2, 1.1] : ["art:redrock:260", 5.2, 1.1],
   20: (i, s) => every(i, 9) ? ["lamp", 3.9, 1.25] : every(i, 9, s < 0 ? 3 : 6) ? ["art:deadtree:260", 5.2, 1.15] : ["art:boulder:200", 5, 1.2],
@@ -318,6 +326,7 @@ export function warmRoad(road: number, most = 6000): Promise<void> {
   const [ledge, ground] = EARTH[road] ?? ["platgrass", "earth"], run = RUN[road], first = [`bg/${landOf(road)}`, ...(run ? [`bg/ter-${run[0]}`, `bg/ter-${run[1]}`] : [`bg/ter-${ground}`]), `art/${ledge}`, ...Object.values(ROOMS[road] ?? {}).map((n) => `bg/${n}`)];
   const all = ["road/signs", ...first, ...(USED[road] ?? []).flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
   if (!run) all.push("art/r-ladder"); if (road === 36 || road === 21) all.push("art/stalagmite"); if (road === 27) all.push("art/crystal"); for (const n of LANE[road] ?? []) if (/^[a-z]+$/.test(n)) all.push(`bg/ter-${n}`); if (LANE[road] || road === 29) all.push("art/edge-lava", "art/edge-earth", "art/wave-front");
+  if (road === 11) all.push("art/r-castle", "art/r-arch", "art/r-crackwall", "art/minecart", "art/bell", "cast/hipocresia");
   if (road === 10) all.push("cast/hombre", "art/r-hayrack", "art/r-haystack", "art/platwood", "art/dustpile", "art/coin", "road/corona", "road/cesta");
   if (road === 9) all.push("cast/mujer", "art/r-lily", "road/fuente");
   if (road === 8) for (const n of ["cast/interprete", "art/campfire", "art/grate", "art/r-oil", "art/brick", "art/r-drop", "road/cubeta", "road/fuego", "road/paloma"]) artPic(n);

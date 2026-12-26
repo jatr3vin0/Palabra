@@ -65,7 +65,7 @@ export function tell(es: string, how: Say = "word", done?: () => void, current?:
   if (how === "task" || how === "call") { // an instruction: said as this player can take it (gloss.ts), and shown piece by piece
     const n = told(es, wanted === es || (told(es).times > 0 && how === "task")); // told a second time (he seems stuck), or asked for: all of it
     // Different directions can reduce to the very same beginner clip.
-    if (!done && wanted !== es && !n.times && performance.now() - (said.get(n.told.say) ?? -Infinity) < 20000) return;
+    if (!done && wanted !== es && performance.now() - (said.get(n.told.say) ?? -Infinity) < 20000) return;
     for (const k of lines.keys()) if (k !== es) lines.delete(k);
     if (!n.times++) heardLine(n.told.show.filter((p) => !p.silent));
     wanted = ""; line = es; es = n.told.say;

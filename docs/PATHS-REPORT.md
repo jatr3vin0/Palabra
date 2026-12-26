@@ -255,6 +255,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero clear of bar and buttons. Short calls. I would return for the moving coins.
 - Open — Check the second jump with a young player and test recall tomorrow.
 
+## 12 · El Camino del Muro de la Salvación
+
+- Story — Take the walled way to the arch while the climbers try to come over the side. Ring the bell for the guard.
+- Signature — A battering ram, a race along the parapet or a runaway minecart. Ride the cart. Start by jumping to zero, take the raised path and learn to vault the barriers before the last dash.
+- Curve — One lit leap, then the high lane, rollers, springboard, sunset and the wagon.
+- Big moment — Ride through five broken stretches with the words, ringing the bell to open the arch.
+- Surprise — The wall races past while the arch grows large enough to swallow the cart.
+- Replay — Ride the left parapet for its shard and reach the chest on the sunny stretch.
+- Before — Sunny but almost empty with hedges the size of the wall. Three roller impacts, two hearts lost. 317–319 s and 28 timing failures.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
