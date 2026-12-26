@@ -10,4 +10,5 @@ export const KITS: Record<string, Kit> = {
   conecta: { pop: "zap", flip: "switch", tick: "metalsmall", jump: "field", win: "levelup", bad: "zapbig", hit: "tin" },
   parejas: { pop: "drip", flip: "card", tick: "chip", jump: "slide", win: "cheer", bad: "splash", hit: "bubbles" },
   bandejas: { pop: "chain", flip: "plate", tick: "block", jump: "gear", win: "cheer", bad: "shatter", hit: "tin" },
+  aviones: { pop: "boom", flip: "jet", tick: "metalsmall", jump: "swoop", win: "cheer", bad: "metal", hit: "tin" },
 };
