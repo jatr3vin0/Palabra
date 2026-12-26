@@ -86,7 +86,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const context=canvas.getContext('2d')!,{box,text}=ink(context);
  const {host}=cfg,heard=new Set<string>(),ids=new Map<string,string>(),helped=new Set<string>(),touch=touchInput();
  let view=cfg.view?{...cfg.view}:null
- const show=view?director(canvas,()=>view!,(es,done)=>say(es,'call',done),name=>host.sfx(name as SfxName),!!host.strip):null
+ const show=view?director(canvas,()=>view!,(es,done)=>say(es,'call',done),name=>host.sfx(name as SfxName),!!host.strip,course.id):null
  let frame=0,running=false,started=false,dead=false,previous=0,acc=0,seconds=0,scale=1;
  let left=false,right=false,jumping=false,down=false,target:number|null=null;
  let seenStage=false,extra:ReturnType<typeof passage>|ReturnType<typeof stages[number]>|null=null;
