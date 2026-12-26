@@ -64,10 +64,18 @@ exports.test=async(p,k,errs)=>{
   events.push([f*33,clip?'request':'dropped or shortened',es,kind])
  }
  const issues=[...errs],count=new Map(),last=new Map(),ended=new Map()
- let busy=0,active=null
+ let busy=0,active=null,lastHand=-Infinity,lastStep=-Infinity
  for(const row of events.sort((a,b)=>a[0]-b[0])){
   const [ms,event,name]=row
   console.log((ms/1000).toFixed(3),...row.slice(1))
+  if(event==='sound'&&name==='act'){
+   if(ms-lastHand<190)issues.push(['rapid hand',ms,ms-lastHand])
+   lastHand=ms
+  }
+  if(event==='sound'&&name==='step'){
+   if(ms-lastStep<110)issues.push(['rapid step',ms,ms-lastStep])
+   lastStep=ms
+  }
   if(event==='start'){
    if(ms-last.get(name)<20000)issues.push(['repeat',ms,name])
    count.set(name,(count.get(name)||0)+1);last.set(name,ms);active=row
