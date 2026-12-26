@@ -178,8 +178,12 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     painter.prop(c,'lamp',76,90,s.t);c.restore()
    }
    if(clear>0){
-    const size=128+clear*205
-    c.save();c.globalAlpha=clear;c.translate(W/2,portalEye+152)
+    // Bring the guide down below the progress marks, beside the
+    // pilgrim only after the final answer has landed.
+    const arrival=s.phase==='exit'?portalEase(age/.72):0
+    const size=128+clear*99+arrival*77
+    const offset=(s.pick>0?-1:1)*177*arrival
+    c.save();c.globalAlpha=clear;c.translate(W/2+offset,portalEye+246+arrival*208)
     painter.prop(c,'boulder',size*1.55,size*.55,s.t)
     c.translate(0,-size*.43)
     painter.prop(c,'cast:evangelista',size*.8,size,s.t);c.restore()
