@@ -493,6 +493,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero stays clear, 68 px minimum. Short bars. I would go back for the high shards.
 - Open — Compare the court palette beside the fair. Check overnight recall with a family.
 
+## 26 · La Casa de Mnasón
+
+- Story — An old disciple opens his home in Vanity. Bring a bandage up to a hurt neighbour. Carry his welcome along the rooftops.
+- Signature — A windmill, a bell rope or a window that lifts the pilgrim. Choose the window. It raises him to the first patient. Later ride a gust up to the shutters and cross the twin balconies.
+- Curve — A small lift and a bandage, a giant stride, three bells, a rail across the roofs, shade by the water, then a book and a welcome.
+- Big moment — Fly through the evening town. Each of the last five words brings a different face to a window.
+- Surprise — A street of strangers turns into a family of hosts. Flowers spill over the balconies.
+- Replay — Climb to the three roof shards. Find the fountain for a hint.
+- Before — 307 s. Lovely skyline. A long detour in the house before treating the first injury. Both opening instructions came too late. A tap let the bandage fall before the job was done.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |

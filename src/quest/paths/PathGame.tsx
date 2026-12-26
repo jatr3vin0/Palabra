@@ -133,9 +133,10 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   const press = (d: Dir) => {
     notifyUserGesture();
     eng.current?.dpadHeld.add(d);
-    // An entire tap can fall between PadScene updates. Start the jump
+    // An entire tap can fall between PadScene updates. Start either action
     // immediately. The path treats repeated true values as one press.
     if (d === "up") run.current?.input.setJump(true);
+    if (d === "down") run.current?.input.setDown(true);
   }, release = (d: Dir) => { eng.current?.dpadHeld.delete(d); };
   /** On the first three roads a hand shows the button that is wanted now: nobody has told a beginner what a pad is. */
   const hand = (on: boolean) => on && k < 3 && <span aria-hidden className="pal-hand pointer-events-none absolute -bottom-1 right-0 leading-none" style={{ fontSize: u * 0.42 }}>👆</span>;

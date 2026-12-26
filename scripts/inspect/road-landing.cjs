@@ -75,6 +75,16 @@ const path=require('node:path')
     await p.waitForFunction(()=>__path.run.state().word==='rojo'&&__path.run.state().picking,null,{timeout:8000})
     assert.equal(await p.evaluate(()=>answers.length),1)
    }
+   if(k===25){
+    const lives=await p.evaluate(()=>__path.run.state().lives)
+    const hand=p.locator('button[aria-label="Acción"].pal-lit')
+    await hand.tap()
+    await p.waitForFunction(()=>__path.run.debug().s.ladder>0)
+    await hand.waitFor({state:'hidden'})
+    await hand.tap()
+    await p.waitForFunction(()=>__path.run.state().word==='fuerte'&&__path.run.state().picking,null,{timeout:9200})
+    assert.deepEqual(await p.evaluate(()=>[answers.length,__path.run.state().lives]),[1,lives])
+   }
    if(k===24){
     const lives=await p.evaluate(()=>__path.run.state().lives)
     await p.locator('button[aria-label="Saltar"].pal-lit').tap()
