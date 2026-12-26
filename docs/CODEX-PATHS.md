@@ -4,7 +4,13 @@ Read this file whole before you touch anything, and **read it again every time y
 
 **You are the senior game developer of these 40 roads.** Not a repairman who ticks a list: you play, you see what is weak, you think of three ways, you build the best one, you play again. You have the freedom to change how a task is played, where things stand, what happens, the timing, the effects, the big scenes. You have no freedom in section 6 (the laws).
 
-**This is work for many hours: 40 roads, 976 tasks, in five rounds. Do not stop after some roads to report, do not stop when the tests pass, do not hurry to the end.** Quality first, then the next road. You are finished only when you are stopped, or when section 10 is done to its last line. If time is short, finished roads are worth more than started ones.
+**This is work for many hours: 40 roads, 976 tasks, in four rounds. Do not stop after some roads to report, do not stop when the tests pass, do not hurry to the end.** You are finished only when you are stopped, or when section 10 is done to its last line.
+
+**Where your time goes.** Nine tenths into what a child sees, hears and does. If something changes nothing on the glass, in the ear or under the thumb, do not do it.
+- **Not wanted:** tidying or rewriting code that works, a new engine or renderer, new menus, polishing the old pages and papers, long reports, tests for their own sake, all 80 test runs after a small change, changing a road part that is already good.
+- **Stuck?** After three tries at the same thing take the simpler way, write one line about it, go on.
+- **Finish what you start.** One finished road is worth more than three started ones. The first ten roads are what every player meets: give them the most.
+- **Shared before single:** what helps all 40 roads is built once in the shared code.
 
 ## 0. What this is, and why you are here
 
@@ -19,9 +25,12 @@ The owner played road 20 on his iPhone. The bar said *vende* (sells). On the roa
 | Seen from the side, the right thing is the FIRST one he meets, so he can take whatever comes and never listen (road 31: 6 of 6, road 22: 8 of 9, road 29: 6 of 7) | 192 of 295 choices |
 | The right thing always stands in the same place, so the second time he plays from memory. Only roads 3 and 5 change it (`fieldCourse()` in `field.ts`, a good model) | 38 of 40 roads |
 | The word is never asked on the road itself, he just walks through (roads 33 and 40: only 4 choices in 25 and 23 tasks) | 385 of 976 tasks |
+| Most words are said only once or twice on their road. Nobody learns a word from hearing it once | 573 of 1,099 words said on the roads (portals included) come once in a whole run |
+| The voice never rests: if every line were said to its end, somebody would be talking about 90 % of the time, a beginner hears 110 to 170 lines in 3 to 4 minutes | all roads |
+| Our test gives every recording a length of 0.02 seconds, so it never noticed; the real ones are about 1 to 3 seconds long (`HTMLMediaElement.prototype.play` and `h.speak` in `scripts/inspect/paths.cjs`) | all roads |
 | The same few actions all the time: press, take, touch, jump, land, serve are half of all 2,579 steps, while the exciting ones the roads can already do (`railRun`, `soar`, `grapple`, `swing`, `loop`, `float`, `chase`, `flood`, `giant`, `tiny`, `waveJump`) come once or a few times | all roads |
 
-Our test never saw any of this, because it replays a recorded solution. **A green test proves nothing about how it feels. Look with the eyes of someone who knows no Spanish.**
+Our test never saw any of this, because it replays a recorded solution. **A green test proves nothing about how it feels. Look with the eyes, and listen with the ears, of someone who knows no Spanish.**
 
 **What the owner likes:** big, clear, modern pictures; more pictures than writing; dramatic effects; things to do, not things to read; one glance and you know what to do; surprises. **What he dislikes:** being knocked back without knowing why, long lines, things that look alike, small figures, words covering the play, the same fault coming back in another road. "When we do an update, I don't want it to just update one level or one game, but every level, every game, and every path."
 
@@ -54,9 +63,11 @@ One engine decides for the whole game which words a player knows, forgets and ne
 
 - **A new word is presented first, then asked.** When its task begins the word is said, its picture leaps onto the bar and the world slows down for a breath (`teach()`, `LESSON` in `host.ts`). A word the player knows (`host.knows`) comes without its picture on the bar: he must recognise it by ear. The card on the road has its picture always.
 - **`host.report(id, true/false/null, assisted)`** tells the engine what happened. `null` = only shown. `true` or `false` = he had to decide by the word alone. So a task with a choice counts, a task without one does not (`chosen` in `host.ts`): when you add a choice to a task it must count from then on. Exactly one report for each decision. After a hint it is `assisted`. **A fall, a crash or a missed button is never a mistake with the word**: it may cost a heart, it must not be reported as wrong.
+- **DOES IT TEACH? Every word of the road is met at least three times:** (1) presented: heard with its picture, no danger; (2) used: he decides by it, in the same task or a little later; (3) again, after several other words: without its picture on the bar, at a later choice, at a portal or in the big moment. Words he got wrong come once more. After the road a beginner should know most of its words by ear: that is what the road is for.
+- **Less talk, better heard.** The word is what counts, so it gets the silence around it. An instruction he already follows by himself is not said again; what a picture shows needs no line. Aim: somebody talks less than half of the time, and the asked word is over at least 0.8 seconds before he must decide.
 - **Portals** (`gates()` in `link.ts`): a road is broken three or four times by a tunnel of light where the engine asks words it chooses itself: two of this road, one it wants back. Do not touch how words are chosen there. You may make the portals more exciting to look at.
 - **Armor helps on every road:** hearts, shield, hints, a second life, slower enemies, more coins (`config.help`, `armor.ts`). Whatever you add must respect it, above all `enemySlow`. Nothing may need armor to be won.
-- **The voice:** one line at a time, the word first (`tell()` in `link.ts`: word, task, call, near). Sounds and music always stay under it. Nothing important happens while the word is still being said. Never two lines in a hurry, never the same line three times in a row.
+- **The voice:** one line at a time, the word first (`tell()` in `link.ts`: word, task, call, near). Sounds and music always stay under it. Nothing important happens while the word is still being said. Never the same line twice within 20 seconds, unless he asks for it or stands still.
 - **The opening of a road** teaches the five instruction words that are heard on it most (*salta*, *cruza*, *toma* …). Say those words again when they are needed, so that he learns them by doing. If you change which lines a road says, list the road under "For Claude", so that its opening can be made anew.
 
 ## 3. ROUND ONE: the rule for all 40 roads at once (shared code, not road by road)
@@ -90,18 +101,19 @@ Start at road 1: the first ones are what a beginner meets first, they must be th
 
 **A. Play and look.** The whole road, upright and sideways, at the owner's phone size, picture by picture. Write down what is wrong, what is dull, what is beautiful.
 
-**B. Design.** Write five lines in the report before you build:
+**B. Design.** Write six short lines in the report before you build:
 - **The place and the story:** where are we in the book, who do we meet, what does the hero want here? What he does must belong to it (bring the bread to the hungry, light the lamp in the dark valley). If an action has nothing to do with word or story, choose a better one from those the roads already know (`Move` in `route.ts`, the `case` list in `side.ts`), or drop the extra step.
 - **The one thing only this road has.** Think of three ideas, take the best. No two roads may share it, and neighbours must feel different (after a quiet road a wild one). It is met early and easily, comes back harder in the middle, and is the key to the big moment.
-- **The curve:** easy beginning, something new in every section, a breath, then the big moment near the end (a chase, a fall, a storm, a monster of the book), then a reward that feels earned.
+- **The curve:** easy beginning, something new in every section, a breath, then the big moment, then a reward that feels earned.
+- **THE BIG MOMENT IS WON WITH THE WORDS.** A chase, a storm, a fall, a monster of the book, and what saves him is what he learned on this road: he hears a word and grabs, throws, jumps to its picture while everything is moving. Three to six words, the ones he knows least first (`gates(met)` in `link.ts` shows how to get them from the engine). So the most exciting minute of the road is also the one that makes the words stick, and it can never be won without Spanish. Build it once as shared code with room for 40 different scenes.
 - **The surprise:** one thing a child will tell his mother about.
 - **Why play it again:** the three shards, the secret room and a faster way are there: are they found, are they worth it?
 
-**C. Build it so that it feels good in the thumbs.** He answers the thumb at once; a jump pressed a little too early or too late still counts; landing, hitting, taking and breaking each have weight (a short stop, dust, a squash, a sound, the camera gives a little); nothing is longer than about 6 seconds without something to do; never the same action more than twice in a row; the camera shows what is coming in time. Difficulty climbs slowly: road 1 forgives nearly everything, road 40 is for someone who has learned.
+**C. Build it so that it feels good in the thumbs.** He answers the thumb at once; a jump pressed a little too early or too late still counts; landing, hitting, taking and breaking each have weight (a short stop, dust, a squash, a sound, the camera gives a little); nothing is longer than about 6 seconds without something to do; never the same action more than twice in a row; the camera shows what is coming in time. Difficulty climbs slowly: road 1 forgives nearly everything, road 40 is for someone who has learned. Look at the ten-frames-a-second film of the jump, the hit and the big moment: that is where you see whether it feels good.
 
 **D. Space.** The hero is big and never covered by words, cards or buttons; nothing he needs is under the thumbs; nothing overlaps; holes look like holes; people and things stand on the ground, look at him, and have the size they have in life.
 
-**E. Hunt bugs** (section 5), prove it (section 7), look at the new pictures beside the old ones: is it clearly better? If not, it is not finished. Write its lines in the report, commit, push, next road.
+**E. Hunt bugs** (section 5), prove it (section 7), watch the film and ask the twelve questions (section 7b), lay it beside the film from before: is it clearly better? If not, it is not finished. Write its lines in the report, commit, push, next road.
 
 The words of a road and their order stay as they are. A road takes 3 to 4 minutes, not longer.
 
@@ -131,7 +143,7 @@ Write `scripts/inspect/road-monkey.cjs`: wild thumbs (left, right, jump, hand bu
 
 ## 7. Build, look, prove
 
-On the first day write down what the checks say BEFORE you change anything (some may already be red), and photograph all 40 roads with `TOUR=16`: these are the "before" pictures.
+On the first day write down what the checks say BEFORE you change anything (some may already be red), then build the film tool of section 7b and film all 40 roads as they are now: these are the "before" pictures.
 
 ```
 bash scripts/build-paths.sh ../roads
@@ -143,36 +155,55 @@ The last line photographs road 20 (counted from 0: `19`) upright (`p`, 393×750;
 In the page: `__quest.closeAll()`, `__quest.path(19)` starts road 20, `__quest.save().gender = "girl"`, `__quest.learn(0)` = the words of the first stop are known, `__path.run.debug()` = inside the running road.
 The owner plays on an iPhone: test in WebKit too (Playwright; if you cannot install it, say so in the report).
 
-**After every road** (in the app folder; `K` = the road from 0):
+**After every road** (only this road; in the app folder; `K` = the road from 0):
 ```
 bunx tsc --noEmit -p . | grep "^src"                                          (must print nothing)
 node scripts/inspect/road-fair.cjs K p        and l                           (0 unfair choices; the one who does not listen loses)
 node scripts/inspect/road-monkey.cjs K p      and l                           (0 errors, 0 dead ends)
+node scripts/inspect/road-ear.cjs K                                           (section 7b)
+node scripts/inspect/road-film.cjs K p        and l                           (then the twelve questions)
 FRESH=1 PATHS=../roads node scripts/inspect/paths.cjs K p        and l         (whole road won; CUT 0, OLD FIGURE 0, EMPTY SIGN 0, ACTION NOT SEEN 0, hero never covered)
 ```
-and in `../roads/road-game/camino`: `npm test`. After a change in shared code: these for all 40 roads. Slow tests: two at the same time, not more.
+and in `../roads/road-game/camino`: `npm test`. After a change in shared code: first four roads (1, 3, 13, 20), and all 40 when a round is finished. Slow tests: two at the same time, not more. While you build, look at the few seconds you are working on, not at the whole road each time.
 **The engine:** a test plays one whole road and compares: every choice he made = exactly one report with the right word and the right yes or no; falls and missed buttons = none; hints = `assisted`; words only shown = `null`.
 **Recorded solutions:** `journeys/NN.mjs` (NN = road counted from 1) plays the road's journey, `node journeys/record.mjs` writes `journeys/controls.json` for all of them, `replays/<road from 0>.gz` holds the keys frame by frame, used by `paths.cjs` (which switches `s.engaged` off, also on roads 3 and 5: with new rules the recordings must be made and replayed under the rules the player really has). Look at how the three belong together before you change the first road. If you move things or change how something is done, the road's solution is made anew by a run that plays fairly.
 **Spoken lines:** after any change of a line `node coach-list.mjs` writes `COACH.json`, `node build.mjs --check-strings` checks `STRINGS.json`. No line without a recording that was not already missing before you began (save that list first).
 
-**Then look at the pictures yourself.** A passing test is not a good road.
+## 7b. Your eyes and your ears (the most important tools you have)
+
+You cannot hold a phone. These two tools are your eyes and ears; build them on the first day, they pay for themselves on every road.
+
+**`scripts/inspect/road-film.cjs K p|l`** makes ONE picture of a whole road, a film with subtitles: about 40 small frames in rows (every 4 to 5 seconds, and at each choice, action, hit and scene change one more), under each frame its time, what the voice says just then, which sound plays, what the thumbs do, hearts. With `FROM=… TO=…` the same for a few seconds, ten frames a second: there you see how a jump, a card, a hit, the big moment really move.
+**`scripts/inspect/road-ear.cjs K`** plays the road with the REAL length of every recording (the browser gives `duration`) through the real `tell()` queue, and prints a line of time: which line began, ended, was thrown away; every sound; every decision. It fails when: two voices at once; the asked word ends less than 0.8 seconds before he must decide; somebody talks more than half of the time; a line comes twice within 20 seconds; an instruction comes after the moment it was for; a sound that says something important lies on a word; a word of the road is met fewer than three times.
+
+**THE TWELVE QUESTIONS.** When a road is built and its tests are green, put the code away. Take the film (both ways) and the line of time, and answer as the owner, who is strict, and as a child of eight who knows no Spanish. A "no" or an "I think so" = the road is not finished.
+1. At every choice: do I know within half a second what I am to do, only from the picture and the word?
+2. Could I win without listening? (It must be no.)
+3. If I make a mistake, do I see at once what was wrong, and do I go on right there?
+4. Did I hear each word at least three times, and would I know it tomorrow?
+5. Is there silence around the words, or does somebody chatter all the time?
+6. Does every action fit the word or the story?
+7. What is the one thing only this road has? Would a child tell his mother about it?
+8. Is the big moment really big: movement, light, sound, danger, relief?
+9. Does every picture look like a new, expensive phone game: big, sharp, full of life, nothing empty, nothing flat, nothing that covers something else? Put it beside the best road.
+10. Is the hero big, whole, armed, and looking where he goes in every frame?
+11. Is anything written that is not said, or longer than one glance?
+12. Would I press "again"?
 
 ## 8. Save
 
-One commit per road in each branch it touches, pushed at once: "road 20: the market at sunset, chase of the thieves". The roads first (`codex-paths`), then the app with the freshly built `road.gen.mjs` (`codex-paths-app`), so that the two always fit together and nothing is lost if you are stopped. The build also rewrites `Camino.html` and `demo.html` (8 MB, the old version): do not commit them (`git checkout -- Camino.html demo.html`).
+One commit per road in each branch it touches, pushed at once: "road 20: the market at sunset, chase of the thieves". The roads first (`codex-paths`), then the app with the freshly built `road.gen.mjs` (`codex-paths-app`), so that the two always fit together and nothing is lost if you are stopped. With each finished road its two films go in as `docs/paths/<NN>-p.jpg` and `-l.jpg` (under 250 kB each): Claude and the owner look at them. The build also rewrites `Camino.html` and `demo.html` (8 MB, the old version): do not commit them (`git checkout -- Camino.html demo.html`).
 
-`docs/PATHS-REPORT.md` (on `codex-paths-app`) begins with one table of all 40 roads: rounds one to five ✓, last commit, and your honest marks from 1 to 10, before and after, for **clear · fair · fun · beautiful · smooth**. So you know where you are whatever happens to your memory. Below it for each road: the five lines of the design, what was wrong, what you changed, what you are still not happy with. Then "Bugs", "Lines wanted", "Pictures wanted", "For Claude". **Honest beats complete.** Never write "done" for something you did not see with your own eyes. A road that was good already: change little and say so.
+`docs/PATHS-REPORT.md` (on `codex-paths-app`) begins with one table of all 40 roads: rounds one to four ✓, last commit, and your honest marks from 1 to 10, before and after, for **clear · fair · teaches · fun · beautiful · smooth**. So you know where you are whatever happens to your memory. Below it for each road, fifteen lines at most: the six lines of the design, what was wrong, what you changed, what you are still not happy with. Then "Bugs", "Lines wanted", "Pictures wanted", "For Claude". **Honest beats complete.** Never write "done" for something you did not see with your own eyes. A road that was good already: change little and say so.
 
 ## 9. When round two is done: go on
 
-**ROUND THREE: play all 40 roads as a person.** A player who sees only the glass and hears the voice, reacts in 0.35 seconds, gets one word in five wrong and misses one jump in ten. Every road from 1 to 40, upright and sideways, boy and girl, without armor and with. Write down for each: won or lost, seconds, hearts left, longest time in which nothing happened, every place where he stood still not knowing what to do. A beginner must win road 1 with that play, and lose road 40 without armor now and then; in between it climbs evenly. Mend what you find.
+**ROUND THREE: play the whole journey as a person,** road 1 to 40 in a row, as one player who begins with nothing and learns. He sees only the glass and hears the voice (real lengths), reacts in 0.35 seconds, gets one word in five wrong, misses one jump in ten. Upright and sideways, boy and girl, once without armor and once with. Write down for each road: won or lost, seconds, hearts left, longest time in which nothing happened, every place where he stood still not knowing what to do, how many of its words he had right at the end. A beginner wins road 1 with that play and loses road 40 without armor now and then; in between it climbs evenly. Mend what you find.
 
-**ROUND FOUR: all 40 side by side.** One sheet of photos of each road, look at all 40 together. Which look alike? Which are the ten weakest? Work on them until they stand beside the best without shame. Every mark in the table under 8 is work that is left.
-
-**ROUND FIVE: the whole journey.** Play road 1 to 40 in a row as one player who begins with nothing and learns: does it climb, does it change, does it tell the story, is he ever bored? Mend the seams.
+**ROUND FOUR: the weakest ten.** Lay all 40 films side by side. Which look alike? Which would you skip? Ask the twelve questions again, with fresh eyes, as if somebody else had built them. Work on the ten weakest until they stand beside the best without shame, then look for the next weakest. Every mark in the table under 8 is work that is left.
 
 ## 10. The end: ready to go
 
 1. Build both from a fresh clone of your two branches and run section 7 on all 40 roads both ways, in Chromium and WebKit. All green, the numbers are in the report.
 2. The table is complete, the lists are written, nothing is unsaved.
-3. Last message to the owner, in simple words without technical terms: how many roads are finished in which rounds, what he will notice, the three roads he should play first, what is not good yet. Name the last commit of both branches.
+3. Last message to the owner, in simple words without technical terms: how many roads are finished in which rounds, what he will notice, the three roads he should play first, what is not good yet and why. Name the last commit of both branches.

@@ -5,11 +5,12 @@ git checkout codex-paths-app
 
 Read docs/CODEX-PATHS.md from the first line to the last, then docs/DESIGN-PATHS.md and docs/ROAD-CHOICES.md. Read the job file again every time your memory is shortened and before each new road.
 
-What I want, in this order:
-1. FAIR. The roads ask for things nobody can guess: for "vende" I had to take a magnet and press a hand, and it kept knocking me back. On all 40 roads the right thing must show the picture of the word I hear, and I must never be knocked back without knowing why.
-2. FUN. Then make every road, 1 to 40, a great level: its own idea, its own big moment, surprises, effects, controls that feel good. Look for what is weak yourself, think of three ways, build the best one. Improve whatever you can.
-3. FREE OF BUGS. Hunt them on purpose: wild thumbs, turning the phone, going back, losing, slow internet. A bug found on one road gets fixed on all 40.
-4. IN STEP WITH THE LEARNING ENGINE. New words are shown first and then asked, every answer is reported correctly, nobody can win without listening to the Spanish.
-5. READY TO GO. Play all 40 like a real person, upright and sideways, look at the pictures with your own eyes, and work on the weakest ones until they are as good as the best.
+The goal: a child who knows no Spanish plays a road, has so much fun that he wants the next one, and remembers its words tomorrow. All 40 roads, in this order of importance:
+1. FAIR. Today nobody can guess what the roads want: for "vende" I had to take a magnet and press a hand, and it kept knocking me back. The right thing must always show the picture of the word I hear, and I must never be knocked back without knowing why.
+2. IT TEACHES. Every word is shown first, then used, then comes back at the end. Nobody can win without listening. It works hand in hand with the learning engine.
+3. FUN AND BEAUTIFUL. Every road has its own idea, a surprise and one big moment that is won with the words he just learned. Improve whatever is weak: think of three ways, build the best one.
+4. NO BUGS. Hunt them on purpose. A bug found on one road gets fixed on all 40.
 
-Go through all five rounds without stopping to ask me anything. Save and push after every road, only to the branches codex-paths and codex-paths-app. Do not touch the 55 games: another worker is busy with them. When you are done, tell me in simple words what is finished and what is not good yet.
+A green test is not enough. After each road watch it as a film from beginning to end, upright and sideways, check second by second what is said and heard, and answer the twelve questions in the job file as I would: I am strict, and I want it to look and play like a real, modern, expensive game. If one answer is no, the road is not finished.
+
+Do not waste time on things a player never sees, hears or feels. Finish a road before you start the next one. Work through all four rounds without asking me anything. Save and push after every road, only to the branches codex-paths and codex-paths-app. Do not touch the 55 games: another worker is busy with them. When you are done, tell me in simple words what is finished and what is not good yet.
