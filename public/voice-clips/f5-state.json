@@ -76987,6 +76987,564 @@
 "status": "f5",
 "score": 1.0,
 "tries": 2
+},
+"narrator/8a5913026ec5ad7c8bafbfa29bdb1919fa83618d.mp3": {
+"text": "Copias",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8b9213b053ebc484a69465b633577f30dc9a69b7.mp3": {
+"text": "maneja",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/81dc7ff74896e68dfe7ce566bada51ecacbe0ae0.mp3": {
+"text": "Instalar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3ed1ba8008aaae31c24c94b0c4e2facbe1c2f084.mp3": {
+"text": "Con música",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/51b3c786f59a80bf95690cbf73fbc05121856a49.mp3": {
+"text": "Música: no",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6ac922ffcdbf2403b70b0bfd345243cc5c80243e.mp3": {
+"text": "Sin música",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e6993f3d21489bb9b7d0b03e6fa1759d45e2472a.mp3": {
+"text": "Música: sí",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3b6216afa939965d8eea75a0839057feeccfe099.mp3": {
+"text": "Abrir copia",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5fe21e2391f603ce5f3750f7f2a934eb2e39a46a.mp3": {
+"text": "Guardar copia",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1ae20c7f014dd274d67419f4cc200f1afd323ce5.mp3": {
+"text": "Copia guardada.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/46263b9ef6df9ed0b65dd1c5d7cae70f47512773.mp3": {
+"text": "Toca Compartir.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/46eec017227f3be496f1467ca3e1021685bc3d19.mp3": {
+"text": "Busca la salida.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/adfc6ae582d8b0b58b8addabaff3c0d325a9f2aa.mp3": {
+"text": "Cruza por arriba.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/037a43c1ddc9c86b2838a21a77c3d442bd1678cc.mp3": {
+"text": "Limpia la máquina.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/64d20a8a877eaf1393ed99d6fe7118b16c369f87.mp3": {
+"text": "Sube por el reloj.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8f3f2fdde598cd5bfa68aad49fb847a03d2ed849.mp3": {
+"text": "Busca tres letras.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7ed36ff835b4b6d509b9e11037d3b76c2b9bb8f6.mp3": {
+"text": "Cuida a las ovejas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f50906513f2349a77584743366bb06045f9ee00e.mp3": {
+"text": "Copias del progreso",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fe77467a32cf7c3d277e89c02c31d166130efb1c.mp3": {
+"text": "Protege el corazón.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3100bcf7b1cacc8a238e5504949af1c18282079f.mp3": {
+"text": "Toma el camino alto.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e22553cd72ebea3695adf52b3ba666cea7fcf349.mp3": {
+"text": "Sube por la montaña.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/016a7c9642f85582197b1937b97164af7e9df7de.mp3": {
+"text": "Corre por los techos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/05563c504de383b8e17bdb4a230b501eb502e58d.mp3": {
+"text": "Cruza la sal y frena.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0e7c7a171ca63f475d03b6b1a8ed281255d2a2e7.mp3": {
+"text": "¿Volver a esta copia?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/76a8732951983850d5b9b600c1fd2cbb89891b52.mp3": {
+"text": "Rema hasta el huerto.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/83d0c1eae143055b2365257d3416b13bffe1ff09.mp3": {
+"text": "Cava y no te duermas.",
+"status": "f5",
+"score": 0.98,
+"tries": 1
+},
+"narrator/b2d7bf84dd366812e57c995801f4c044ef202b43.mp3": {
+"text": "Forma la palabra sol.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0b6e68810a16b2f7914ec816837c263802c99236.mp3": {
+"text": "Toca Agregar a inicio.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/37d942e5d7de63dd66d1bf8c7e2eeeaff445fa19.mp3": {
+"text": "Lanza la bolsa al aro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8fee0f1a8d1714669cc51f345bfcc8c7ddc723ba.mp3": {
+"text": "Gira en la caja verde.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/24c35949bf039465234e0a59486d3ece6913317b.mp3": {
+"text": "Abre Palabra desde ahí.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/276727168795ac9c04849733ac6ad2b828fd4ac0.mp3": {
+"text": "Espera y cruza la reja.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5499c74eecc5137bf6d3ed5b6e5fc404994681f2.mp3": {
+"text": "Sube y toca la campana.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/72b50788dd7a761d538d4fc623764b0498db129e.mp3": {
+"text": "El muro se cae. ¡Corre!",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/78d1c3e0439e4ff5b1ee4ac0862069c8bad0bbbb.mp3": {
+"text": "Salta y toma el tesoro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ba2f3d0b8e431db4a5916c429a6402ff0aef8e84.mp3": {
+"text": "Nada y toma tres gotas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d9e97351901bd33c59199741a57ce42530384aa7.mp3": {
+"text": "Cruza los seis cuartos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/df89061d88042692b080e3b564d51505c8dbd231.mp3": {
+"text": "Lleva la sopa al carro.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7651668732a7c33d198d94e5195a7aea1b3c5b8a.mp3": {
+"text": "Lleva el mensaje al rey.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/463888c5ef7734d9abeafec4801ee8dcd519c3ee.mp3": {
+"text": "Ve a la Cruz. Hay viento.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/82c1bd614040c62d67e2ea56f08b9de24c2be5d0.mp3": {
+"text": "Pon la fruta en la cesta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c4d32f3e27621cec5146ec9acdfc6c4ee31e4fe7.mp3": {
+"text": "Pon el peso a la derecha.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d209a1faffd1c92cd19e78a5fc015cfe83e2e852.mp3": {
+"text": "Tira de las dos palancas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5bed1bf5b8b2ebc59f38740840d8b1c1bc855c66.mp3": {
+"text": "Busca el corazón y vuelve.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/93813bed6d3927cc5adfb4419f4eda4a4aff2305.mp3": {
+"text": "¡Silencio! Busca la llave.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a240c68e57389c7ff0989e286cb25d2e41fa753e.mp3": {
+"text": "Salta y flota con la capa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/dbeca1064455fbc5ff3f8dc0bc7da918dd2ceb9c.mp3": {
+"text": "Salta de una pared a otra.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f53f9400da57d10b04b22a136087b380ebefa039.mp3": {
+"text": "Cruza el agua en la balsa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f808202d10f50f69efd8da063f5cbd7cab06b992.mp3": {
+"text": "Escucha el número y salta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/31f93d8d1c6b1c49de121aad31b321ec1c5eaab4.mp3": {
+"text": "Salta y cae a la izquierda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/02785f2e0797882973a8022061bc56849f7b56ac.mp3": {
+"text": "Lleva la medicina al vecino.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f08bf44eff746050d9feeeeb73b161a37d38abf0.mp3": {
+"text": "Los tres duermen. ¡Silencio!",
+"status": "f5",
+"score": 0.98,
+"tries": 1
+},
+"narrator/fe8adb95a69a5907ad817ed9fcbf8137cf71cf63.mp3": {
+"text": "Empuja la caja a la derecha.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5afc180e5748527fe7275d628b6558c466f6ed7b.mp3": {
+"text": "Ese archivo no es de Palabra.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a1284edb372be80fa0d6021f31830c0140a0cf98.mp3": {
+"text": "Cuida la vela y sal del humo.",
+"status": "f5",
+"score": 0.96,
+"tries": 1
+},
+"narrator/ae26b6e649676ce78c5478b12907c591722e9b9c.mp3": {
+"text": "Lleva esta llave a la puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b1d2ff1fcd62782775c01866fd6393490c6dc5bc.mp3": {
+"text": "Cuida las plantas y la abeja.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/dbfc67c53abb480c69b71ef1fedbddc92c3fa6e3.mp3": {
+"text": "Sube a la plataforma y salta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1591f2acb0ce111ecb238987dff2a33858a150cf.mp3": {
+"text": "Lleva la balsa a las banderas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/47eb941b88afecd5f3cf1a6b01d6588720d56b78.mp3": {
+"text": "Lleva todo a la puerta dorada.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5458d7b34e0f8634a436e04af307205beff50ccd.mp3": {
+"text": "Busca las tres llaves del río.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/663f74641d9d9291bffc9579df6e05bec5e9e078.mp3": {
+"text": "Lo de ahora también se guarda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7432ae97420cfe376707494ff2bea25e9482a54d.mp3": {
+"text": "Empuja el bloque sobre la sal.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/dec83a020182440f09424fb6227d4c969783e313.mp3": {
+"text": "Salta sobre la tortuga y sube.",
+"status": "f5",
+"score": 0.98,
+"tries": 1
+},
+"narrator/fc1c7baca2fc32d43d20c2eff70a1ee83ddbfb7b.mp3": {
+"text": "Ayuda al viajero. ¡Hay leones!",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2396e2ca1947a5aaccc15278c7939a346b9f733b.mp3": {
+"text": "Salta y recoge los tres sellos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/87d7abba5f5aba9018165b63f3f6d9d759269aab.mp3": {
+"text": "Salta y recoge las tres letras.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c0a34489c5f7024178839247ff8183ccc7b7054a.mp3": {
+"text": "¡Es Apolión! Rompe tres sellos.",
+"status": "f5",
+"score": 0.96,
+"tries": 1
+},
+"narrator/21c84af3fca8ba216ff6a1b382d28158a12c6d19.mp3": {
+"text": "Busca al testigo y a sus amigos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2fa51bc79474e7dceb887030a1a92b3fbd2d5df2.mp3": {
+"text": "Cruza el jardín hasta la puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3c6f0613dfafc28d767cd8fab0794c744c4d0421.mp3": {
+"text": "¡Fuego! Apaga el fuego con agua.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/84f4ada4ffdf86294cd156683ca7c927eb06ab23.mp3": {
+"text": "¡Tormenta! Corre con el viajero.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/916c73fb0242e7173ec93e8dd317e4ab8a825494.mp3": {
+"text": "Corre, agáchate y toma la liana.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e2da28e5cf53017ea259e641b858378f6ad17bfd.mp3": {
+"text": "Está lejos. Toma fuerza y salta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0d9f492f0ab7791ab92458ead69d4fa3f30e75f3.mp3": {
+"text": "Salta tres veces sobre el dragón.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4afbe424e1f5a4d346123b49eb191c3ec40b27c5.mp3": {
+"text": "Maneja el carro sobre los rieles.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f42fff87c733a3a95a74f45c4247f7dfb843ed5e.mp3": {
+"text": "Ayuda al viajero. ¡Viene el agua!",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3757c8021540cc4c58f6b14aa85832b0d4d5a3d7.mp3": {
+"text": "Toca las campanas. Abre la puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f1d4f6cab7cb2eab0caec6f64b0100da54de6a5b.mp3": {
+"text": "Es hora de cenar. Lleva la comida.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/23f89fa00720f8f0f71d8be0d948eec9bccf50a4.mp3": {
+"text": "Suelta la antorcha y toma la llave.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bbf5b5b02a617ad84ee8fdd8344b3f23d082e780.mp3": {
+"text": "Salta al resorte y toca la campana.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d3b2fc8e564a5b3aa217784eed34ae282154ff30.mp3": {
+"text": "Lanza las piedras y abre la puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/dbbbaa7d997ae6471173b96dffa1d3de6edd909a.mp3": {
+"text": "El juego guarda una copia cada día.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3e6eddb59ef97da41be34a7990416f11644712a8.mp3": {
+"text": "Sigue las huellas. No tomes regalos.",
+"status": "f5",
+"score": 0.99,
+"tries": 1
+},
+"narrator/767e4160d483245d562f7c9c2e10f5a61e190635.mp3": {
+"text": "El camino corto cuesta tres monedas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ff1798a83c82856d518102adc0702ed2c62d00a0.mp3": {
+"text": "Todo está al revés. Gira en el arco.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f1b62654d952f6270823b6d7c56e5a111413c856.mp3": {
+"text": "Pon Palabra en tu pantalla de inicio.",
+"status": "f5",
+"score": 1.0,
+"tries": 7
+},
+"narrator/1e68b43009571b477c3ca004ee8cffb8b08dfecf.mp3": {
+"text": "Abre la válvula. Busca la llave abajo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/15e7755c6edace2e39e124b0c5ff45e0943d722f.mp3": {
+"text": "Congela al duende. Salta a la estrella.",
+"status": "f5",
+"score": 0.97,
+"tries": 1
+},
+"narrator/e2359b0f02a1b01a5aa8761578606074c94ab4fc.mp3": {
+"text": "Escucha la palabra. Entra por su puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/138af72d68a765ad34f87cc439fdb790bfeb3772.mp3": {
+"text": "Plata a la izquierda. Salida a la derecha.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/debc86edc29f49f1d773bd48cab226c14c78c94c.mp3": {
+"text": "Premio a la izquierda. Salida a la derecha.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/506beb5e47cd2c53a3cc21fb0d614deca408cc68.mp3": {
+"text": "Así juegas sin internet y tu progreso no se pierde.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }
