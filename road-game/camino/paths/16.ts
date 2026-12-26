@@ -1,5 +1,5 @@
 import {scenePath} from '../side-script.ts'
-export const maul=scenePath(16,'El Paso del Gigante Maul','El Cenador de la Colina','El Palacio y los Gigantes',`
+export const maul=scenePath(16,'El Paso del Gigante Grim','El Cenador de la Colina','El Palacio y los Gigantes',`
 Los refugios|158
 4:28:3 33:48:3 82:95:2 94:126:4 130:155:3
 19:0:shard 29:0:fall:7 90:0:fall:8 116:4:fall:10
@@ -27,13 +27,13 @@ siempre|Pasa siempre en verde y baja las dos palancas del puente en el orden que
 vender|Para vender el trigo llévalo al puesto. Recoge las cinco monedas de la venta.|La harina ya está vendida.|85:4:wheat:pull 102:3:shop:serve 112:3:magnet:take 118:3:coin:harvest
 boca|Al niño le duele la boca. Lleva el vendaje a la clínica y ayuda al niño.|No lleves azúcar a la clínica.|122:0:bandage:take 116:0:sugar:wrong 128:4:hospital:walk 138:4:child:serve
 
-La cadena de Maul|139
+La cadena del gigante|139
 4:15:3 54:69:2 90:110:2 115:136:4
 63:2:chest 121:4:lift:6
 usar|Para usar el carro activa el freno y salta los dos topes. Salta la onda al bajar.|Toca para saltar al llegar la onda roja.|7:0:lever 14:0:wagon:railRun:49 54:0:signal:waveJump
 sano|Mantén la mano sobre el viajero hasta que esté sano. Retrocede cuando baje el peso.|Mantén Acción para curarlo. Luego vuelve al escudo.|66:2:injured:pull:1.2 57:2:shield:retreat
 leproso|Comparte el pan con el leproso y su compañero. Salta sobre el resorte y cae sobre el cierre.|Golpea el cierre desde arriba.|71:0:bread:take 77:0:injured:serve 82:0:neighbor:serve 87:0:spring:bounce 95:2:pad:bossLatch
-pregunta|Hay una pregunta en el muro. Guía la luz hasta el signo y recoge la llave de Maul.|La luciérnaga ilumina la pregunta.|101:2:firefly:take 109:2:mystery:light 119:4:bigKey:take 130:4:lock:unlock
+pregunta|Hay una pregunta en el muro. Guía la luz hasta el signo y recoge la llave del gigante.|La luciérnaga ilumina la pregunta.|101:2:firefly:take 109:2:mystery:light 119:4:bigKey:take 130:4:lock:unlock
 tía|Tu tía te espera en el puente. Salta dos veces con ella y vuelve al refugio.|Busca a la mujer junto al banco.|123:4:mother:echo 106:2:chair:wait:.7
 
 El puente libre|148

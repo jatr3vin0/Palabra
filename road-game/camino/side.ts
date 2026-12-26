@@ -445,7 +445,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     s.charge+=dt;
     if(s.charge>=1){coin(5);earn()}return
   }
-  if(op==='bossLatch'&&near(x,y)&&s.y>y+.12&&s.v<0){s.counter=3;s.v=9;coin(10);flash('¡Maul suelta la llave!');earn();return}
+  if(op==='bossLatch'&&near(x,y)&&s.y>y+.12&&s.v<0){s.counter=3;s.v=9;coin(10);flash('¡El gigante suelta la llave!');earn();return}
   if(s.projectile){
    if(op==='toss'){s.throwX-=dt*12;s.throwY=y+.65+Math.sin(Math.PI*(s.throwX-x)/6)*1.8;if(s.throwX<x){s.projectile='';earn()}return}
    if(s.projectile==='star'||s.projectile==='sparkBomb'){s.throwY+=dt*8;if(s.throwY>y+3){s.projectile='';coin(3);earn()}return}

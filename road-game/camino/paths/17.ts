@@ -1,5 +1,5 @@
 import {depthPath} from '../depth-script.ts'
-export const lions=depthPath(17,'El Paso de los Leones Encadenados','El Paso del Gigante Maul','El Palacio y los Gigantes',['Tras la cerca','Los huecos de piedra','Dos rugidos','La isla de sombra','El último farol'],`
+export const lions=depthPath(17,'El Paso de los Leones Encadenados','El Paso del Gigante Grim','El Palacio y los Gigantes',['Tras la cerca','Los huecos de piedra','Dos rugidos','La isla de sombra','El último farol'],`
 mercader|El mercader vende imanes. Toma uno y atrae las cinco monedas.|El cartero lleva cartas.|8:-1.5:shop:press:magnet 8:1.5:mail:miss 19:1:coin:touch:five
 camisa|Ponte la camisa azul para cruzar las espinas.|El vestido no protege los brazos.|9:1.5:shirt:press:aura 9:-1.5:dress:miss 18:0:thorn:shield
 cuesta|Baja la cuesta en el carro y salta los dos troncos.|Usa el carro en la parte alta.|7:1.3:wagon:press:cart 14:0:log:jump 23:-1.2:log:jump

@@ -358,7 +358,7 @@ pictureSets[12]=["👧🏽 👦 👩", "👇 👉 👈", "🙋🍴 👥🍴 👉
 pictureSets[13]=["👥➡️ 👥🛑 👥🛏️", "🛣️ 🛤️ 🌊", "🧍➡️ 🧍⬅️ 🧍⬇️", "🙋🥛 🙋🍴 🙋😴", "🧑 👴 👶", "📥 📤 ↔️", "🧍🧍 🧍↔️🧍 🧍⬆️", "🔨🪵 👀🪵 🔥🪵", "⏱️👇 ⏱️➡️ ⏱️⬅️", "👆🔔 👀🔔 👂🔔", "👸 🤴 💂", "↪️ ↩️ ⬆️", "🍹 🍽️ 🛏️", "👓📖 ✍️📜 🎨🖼️", "👰 🤵 👧", "➖➖ ➕➕ ➖➕", "🌧️➡️☔ ☀️➡️☔ 🌧️➡️🔥", "🪔 🕯️ 🔦", "👥🤲 🙋🤲 👉🤲", "🏃 🚶 🧍", "🔼 🔽 ◀️", "🐪 🐴 🐂", "👣 🏃 🏊", "👣➡️ 👣🛑 👣↩️", "👶🌾 👶🛏️ 👶🪑"] // La Hondonada de los Tres Durmientes
 pictureSets[14]=["🙋🏠 👥🏠 👉🏠", "👆 ✊ 👏", "🌱🌳 🌳🪵 🌷🥀", "🦆💧 🦆🌳 🦆☁️", "🏡🙂 🙋🏡 👥🏡", "📍👥 📍🧍 👥🏃", "👦🏽 👧 👴", "🙋💤 🙋🍴 🙋📖", "🐜 🐘 🐋", "👥 👤 🚫", "👤👤 👤↔️👤 👤➡️", "👆✅ 👆🚫 👆❔", "💤 🏃 💃", "🛖⬆️ 🛖⬇️ 🛖🚪", "🧶🟫 🪟🪟 🪑🪑", "🧃 🍴 🛌", "🙋✅ 👉✅ 👥✅", "🦘 🏊 🚶", "🏘️ 🌳🌲 🏜️🌵", "😭 😂 😡", "🔽 🔼 ▶️", "🛻 🚲 🚂", "👥➡️ 🙋➡️ 👥🛑", "🐦☁️ 🐟🌊 🐎🌾"] // La Colina Dificultad
 pictureSets[15]=["👉💭 🙋💭 👥💭", "⏫ ⏬ ➡️", "👩🏽 👦 👴", "🌲🧍🌲 🧍🌲🌲 🌲🌲🧍", "🏠⬇️ 🏠⬆️ 🏠🚪", "🏛️⛲ 🏛️🛏️ 🏛️🍽️", "👤↔️👤 👥 🫂", "➕ ➖ ✖️", "🧍🎒 🎒⬇️ 🎒🔥", "🌺 🥀 🍂", "🧑‍🦱 👶 🧒", "👈 👉 👆", "🧱🧱 🪟🪟 🚪🚪", "🧑‍🎓 😴 🏃", "👩💍 👨💍 👧🎒", "🙏💭 🤔❓ 😠❌", "👤🚫 👥✅ 👤✅", "😱 😁 😠", "🔢❓ 📍❓ ⏰❓", "🏛️⛲ 🛣️🚘 🏖️🌊", "🫏 🐄 🐪", "🧳 🛏️ 🏠", "🤙 ✋ 👋", "🚸 🛑 ↩️"] // El Cenador de la Colina
-pictureSets[16]=["✏️ 📖 👂", "🏷️ 📏 ⏰", "🏷️🪙 🏷️💰 🏷️💎", "⬆️🪜 ⬇️🪜 ➡️🚪", "🧵 🪵 🧱", "👤 ✋ 🦶", "👞 👒 🧤", "🚪➡️ 🚪⬅️ 🚪🛑", "👇👗👗 👉👗👗 👇👗", "🙋⬆️ 🙋🛌 🙋🚿", "🎧 👀 🗣️", "🛌 🏃 🚿", "♾️ 🔁🚫 1️⃣", "💰⬅️🛍️ 💰➡️🛍️ 🎁🤲", "👄 👁️ 👂", "🔨🪵 📦🔨 🗑️🔨", "😄 🤒 🤕", "🤕🩹 💪😃 🧑‍⚕️🩺", "🙋‍♀️❓ 💬✅ 💬❌", "👩👧 👨👧 👴👧", "🧑‍🤝‍🧑 👤 🥊", "🧠💡 💭💤 💭❓", "👥🏠 🙋🏠 👉🏠", "🤗 😠 😒", "🎮 📖 🧹"] // El Paso del Gigante Maul
+pictureSets[16]=["✏️ 📖 👂", "🏷️ 📏 ⏰", "🏷️🪙 🏷️💰 🏷️💎", "⬆️🪜 ⬇️🪜 ➡️🚪", "🧵 🪵 🧱", "👤 ✋ 🦶", "👞 👒 🧤", "🚪➡️ 🚪⬅️ 🚪🛑", "👇👗👗 👉👗👗 👇👗", "🙋⬆️ 🙋🛌 🙋🚿", "🎧 👀 🗣️", "🛌 🏃 🚿", "♾️ 🔁🚫 1️⃣", "💰⬅️🛍️ 💰➡️🛍️ 🎁🤲", "👄 👁️ 👂", "🔨🪵 📦🔨 🗑️🔨", "😄 🤒 🤕", "🤕🩹 💪😃 🧑‍⚕️🩺", "🙋‍♀️❓ 💬✅ 💬❌", "👩👧 👨👧 👴👧", "🧑‍🤝‍🧑 👤 🥊", "🧠💡 💭💤 💭❓", "👥🏠 🙋🏠 👉🏠", "🤗 😠 😒", "🎮 📖 🧹"] // El Paso del Gigante Grim
 pictureSets[17]=["🧑‍💼💰 🧑‍🍳🍳 👨‍⚕️🩺", "👔 👖 🎩", "🏷️❓ 🕐❓ 📏❓", "👇👗 👉👗 👇👗👗", "🙂 👂 🦶", "🧑‍⚕️ 👮 👨‍🏫", "🎩 👟 🧤", "👴 👵 👶", "💰 📚 🎁", "👉🔸 👇🔸 👉🔸🔸", "👉🛏️⬆️ 🙋🛏️⬆️ 👉🛏️⬇️", "🧥 👕 👖", "🚿 😴 🍴", "🥱☀️ 😴🌙 🍽️🌙", "⏭️🕐 ⏮️🕐 👇🕐", "🌙🍝 ☀️🥞 🕛🥪", "🤚 🦶 👃", "🦶 ✋ 👄", "🙋😖 👉😖 👥😖", "👦👧 👧👧 👴👦", "👭 👬 👤", "🙋👟👟 👉👟👟 🙋👟", "👥👟👟 🙋👟👟 👉👟👟", "🎁🙂 🔒💰 😠🚫", "😒 🤗 😁"] // El Paso de los Leones Encadenados
 pictureSets[18]=["🙋🛍️ 🙋💤 🙋🏷️", "👕👖 🍎🍞 🔨🪓", "🚪🔒 🚪🔓 🚪🔑", "🛍️💳 🛍️🎁 🛍️🔥", "🔻 🔺 ▶️", "🟪 🟩 🟦", "👖 👕 👗", "👇 👉 👆", "🔭 👂 🗣️", "🧑🛏️⬆️ 🧑🛏️⬇️ 🧑🚿🚿", "🥇 🥈 🥉", "🙋👚 🙋🚿 🙋💤", "👥🤲🤲 🙋🤲 👉🤲", "🔓 🔒 🚫", "💪 👃 🦵", "🫀 🧠 🫁", "📲 📖 ✍️", "👉😖 🙋😖 👥😖", "👵 👴 👧", "💬✅ 💬❓ 💬🤷", "🏘️👨 🏘️👩 🏘️👧", "👉👟👟 🙋👟👟 👥👟👟", "😴💭 😳☀️ 😃☕", "🙏🌾 👑🦚 💰💎"] // El Palacio Hermoso
 pictureSets[19]=["🏪💰 🏪🔒 🏪🔥", "👗 👔 👖", "👇👟👟 👉👟👟 👇👟", "🧍 👁️ 🦶", "👁️ 👂 👃", "👨👧 👩👧 👴👧", "👗⬇️ 👖 👔", "😈 😇 🙂", "🏷️💎 🏷️🪙 🏷️✂️", "🎨 📏 ⏱️", "👉👗 👇👗 👉👗👗", "👖➰ 👖👟 👖🎩", "👥🛏️⬆️ 👥🛏️⬇️ 🙋🛏️⬆️", "🐓🌅 🌇🌙 🕛🌞", "🥞🌅 🍝🌙 🥪🕛", "🦵 💪 👂", "🙋🪮 🙋🚿 🙋🍴", "🤒 🥳 😎", "🤕 🥰 🤗", "🧑😖 🙋😖 👉😖", "👧👧 👦👦 👴👧", "🏘️👩 🏘️👨 🏘️👦", "🧑👟👟 🙋👟👟 👉👟👟", "👑🦚 🙏🌾 😢💧"] // El Valle de la Humillación
@@ -2742,7 +2742,7 @@ cruza|Cruza el último tramo por las piedras y descansa en el banco del cenador.
 `);
 
 
-const maul=scenePath(16,'El Paso del Gigante Maul','El Cenador de la Colina','El Palacio y los Gigantes',`
+const maul=scenePath(16,'El Paso del Gigante Grim','El Cenador de la Colina','El Palacio y los Gigantes',`
 Los refugios|158
 4:28:3 33:48:3 82:95:2 94:126:4 130:155:3
 19:0:shard 29:0:fall:7 90:0:fall:8 116:4:fall:10
@@ -2770,13 +2770,13 @@ siempre|Pasa siempre en verde y baja las dos palancas del puente en el orden que
 vender|Para vender el trigo llévalo al puesto. Recoge las cinco monedas de la venta.|La harina ya está vendida.|85:4:wheat:pull 102:3:shop:serve 112:3:magnet:take 118:3:coin:harvest
 boca|Al niño le duele la boca. Lleva el vendaje a la clínica y ayuda al niño.|No lleves azúcar a la clínica.|122:0:bandage:take 116:0:sugar:wrong 128:4:hospital:walk 138:4:child:serve
 
-La cadena de Maul|139
+La cadena del gigante|139
 4:15:3 54:69:2 90:110:2 115:136:4
 63:2:chest 121:4:lift:6
 usar|Para usar el carro activa el freno y salta los dos topes. Salta la onda al bajar.|Toca para saltar al llegar la onda roja.|7:0:lever 14:0:wagon:railRun:49 54:0:signal:waveJump
 sano|Mantén la mano sobre el viajero hasta que esté sano. Retrocede cuando baje el peso.|Mantén Acción para curarlo. Luego vuelve al escudo.|66:2:injured:pull:1.2 57:2:shield:retreat
 leproso|Comparte el pan con el leproso y su compañero. Salta sobre el resorte y cae sobre el cierre.|Golpea el cierre desde arriba.|71:0:bread:take 77:0:injured:serve 82:0:neighbor:serve 87:0:spring:bounce 95:2:pad:bossLatch
-pregunta|Hay una pregunta en el muro. Guía la luz hasta el signo y recoge la llave de Maul.|La luciérnaga ilumina la pregunta.|101:2:firefly:take 109:2:mystery:light 119:4:bigKey:take 130:4:lock:unlock
+pregunta|Hay una pregunta en el muro. Guía la luz hasta el signo y recoge la llave del gigante.|La luciérnaga ilumina la pregunta.|101:2:firefly:take 109:2:mystery:light 119:4:bigKey:take 130:4:lock:unlock
 tía|Tu tía te espera en el puente. Salta dos veces con ella y vuelve al refugio.|Busca a la mujer junto al banco.|123:4:mother:echo 106:2:chair:wait:.7
 
 El puente libre|148
@@ -2790,7 +2790,7 @@ juego|Termina el juego saltando en el resorte sobre el estanque para abrir el co
 `);
 
 
-const lions=depthPath(17,'El Paso de los Leones Encadenados','El Paso del Gigante Maul','El Palacio y los Gigantes',['Tras la cerca','Los huecos de piedra','Dos rugidos','La isla de sombra','El último farol'],`
+const lions=depthPath(17,'El Paso de los Leones Encadenados','El Paso del Gigante Grim','El Palacio y los Gigantes',['Tras la cerca','Los huecos de piedra','Dos rugidos','La isla de sombra','El último farol'],`
 mercader|El mercader vende imanes. Toma uno y atrae las cinco monedas.|El cartero lleva cartas.|8:-1.5:shop:press:magnet 8:1.5:mail:miss 19:1:coin:touch:five
 camisa|Ponte la camisa azul para cruzar las espinas.|El vestido no protege los brazos.|9:1.5:shirt:press:aura 9:-1.5:dress:miss 18:0:thorn:shield
 cuesta|Baja la cuesta en el carro y salta los dos troncos.|Usa el carro en la parte alta.|7:1.3:wagon:press:cart 14:0:log:jump 23:-1.2:log:jump
@@ -4115,7 +4115,7 @@ function platform(course         ,seed       ,send                              
     s.charge+=dt;
     if(s.charge>=1){coin(5);earn()}return
   }
-  if(op==='bossLatch'&&near(x,y)&&s.y>y+.12&&s.v<0){s.counter=3;s.v=9;coin(10);flash('¡Maul suelta la llave!');earn();return}
+  if(op==='bossLatch'&&near(x,y)&&s.y>y+.12&&s.v<0){s.counter=3;s.v=9;coin(10);flash('¡El gigante suelta la llave!');earn();return}
   if(s.projectile){
    if(op==='toss'){s.throwX-=dt*12;s.throwY=y+.65+Math.sin(Math.PI*(s.throwX-x)/6)*1.8;if(s.throwX<x){s.projectile='';earn()}return}
    if(s.projectile==='star'||s.projectile==='sparkBomb'){s.throwY+=dt*8;if(s.throwY>y+3){s.projectile='';coin(3);earn()}return}
@@ -8287,7 +8287,7 @@ function maulAct(...args                         ){
      }
     }
     if(cracks>=2&&Math.abs(maulX-6)<.38&&!lavaPaid){
-     burn=1.45;gain(1);lavaPaid=true;g.note('Maul cayó en la lava')
+     burn=1.45;gain(1);lavaPaid=true;g.note('El gigante cayó en la lava')
     }
     if(burn>0)cycle=0
     if(cycle<.42){
@@ -8314,7 +8314,7 @@ function maulAct(...args                         ){
    if(wake>0)wake=Math.max(0,wake-dt)
    else chase+=dt*1.7*main.stats.enemySlow
    if(!s.art&&s.strike>0&&near(chase,1)){chase-=2;emit('shatter','¡Atrás!')}
-   if(!wake&&chase>s.x){chase=-3;wake=2;hit(1);g.note('¡Huye de Maul!')}
+   if(!wake&&chase>s.x){chase=-3;wake=2;hit(1);g.note('¡Huye del gigante!')}
    if(near(6,.5)&&!s.y&&Math.sin(s.a*3)>0){
     s.x=5.45
     if(s.msg!=='Puerta cerrada · Salta')g.note('Puerta cerrada · Salta')
@@ -8326,7 +8326,7 @@ function maulAct(...args                         ){
  function noteDrop(){g.note('¡Frágil! Esquiva la lava')}
  g.paint=({icon,rect,label,X,Y,u,c})=>{
   if(s.room){for(let j=0;j<chase;j++)rect(j,-1,.98,1,'#271628');if(!wake)icon('maul',chase,0,'¡huye!',1.35);if(!s.art)icon('key',key,0,'pesado');icon('gate',6,Math.sin(s.a*3)>0?0:2);icon('gate',9);return}
-  icon('maul',maulX,burn>0?1.12:2,burn>0?'¡lava!':stun>0?'aturdido':'Maul',1.4)
+  icon('maul',maulX,burn>0?1.12:2,burn>0?'¡lava!':stun>0?'aturdido':'Grim',1.4)
   icon('bell',1,0,'primero');icon('bell',9,0,'segundo');icon('lever',5,0,stun>0?'Acción · '+Math.ceil(stun):'cerrado');icon('pillar',3,0,'columna');rect(2.25,-.45,1.5,.4,'#39203a');label(3,2,'abajo');if(focus!==5&&focus!==6)label(focus,1.5,'escucha')
   if(stun<=0){
    if(cycle<.42&&burn<=0){label(ringCenter,3.6,'¡Pisa!');icon('dust',ringCenter)}
@@ -14721,7 +14721,7 @@ const journeyGuide=[
  ],
  [
   "escuchar",
-  "Las campanas de Maul",
+  "Las campanas",
   "Distrae al gigante con las campanas para soltar el pestillo."
  ],
  [
