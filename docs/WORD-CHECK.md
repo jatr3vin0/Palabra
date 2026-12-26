@@ -1,15 +1,15 @@
 # Palabra word review
 
-**3,000 of 5,000 checked** · 2,571 pictures · 429 text-only cards · 1,914 available examples, including 235 pending corrections.
+**3,250 of 5,000 checked** · 2,777 pictures · 473 text-only cards · 2,037 available examples, including 241 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 501 faults on 488 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 555 faults on 539 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 57 | 440 | 4 |
+| 63 | 488 | 4 |
 
 
-Word or meaning 25 · Sentence 95 · Picture 40 · Look-alike 341 · Artwork 0
+Word or meaning 28 · Sentence 108 · Picture 45 · Look-alike 374 · Artwork 0
 
 ## Highest priority
 
@@ -2728,4 +2728,217 @@ Sheet # · first impression · teaching position
 222 · tilt · 2986<br>
 223 · cotton · 2947<br>
 224 · lie · 2888<br>
+</details>
+
+<details>
+<summary>3001–3250 · 206 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · 90 · 3177<br>
+2 · alien · 3143<br>
+3 · shot · 3140<br>
+4 · delay · 3090<br>
+5 · accessible · 3191<br>
+6 · skull · 3181<br>
+7 · mechanic · 3057<br>
+8 · help · 3200<br>
+9 · drown · 3075<br>
+10 · 70 · 3137<br>
+11 · patio · 3122<br>
+12 · game · 3063<br>
+13 · pump · 3093<br>
+14 · basket · 3224<br>
+15 · retire · 3162<br>
+16 · police car · 3193<br>
+17 · luck · 3132<br>
+18 · sardines · 3102<br>
+19 · warning · 3006<br>
+20 · roast · 3172<br>
+21 · 60 · 3011<br>
+22 · tower · 3035<br>
+23 · bet · 3131<br>
+24 · ark · 3190<br>
+25 · log · 3064<br>
+26 · shine · 3061<br>
+27 · turkey · 3218<br>
+28 · cabbage · 3073<br>
+29 · necklace · 3118<br>
+30 · demolish · 3005<br>
+31 · parentheses · 3206<br>
+32 · stable · 3184<br>
+33 · boil · 3186<br>
+34 · pond · 3065<br>
+35 · silo · 3117<br>
+36 · worry · 3161<br>
+37 · disappointed · 3240<br>
+38 · howl · 3126<br>
+39 · biography · 3100<br>
+40 · wash · 3235<br>
+41 · unicorn · 3202<br>
+42 · underground · 3167<br>
+43 · liver · 3129<br>
+44 · cathedral · 3084<br>
+45 · mushrooms · 3053<br>
+46 · rocket · 3002<br>
+47 · vampire · 3138<br>
+48 · sticker · 3199<br>
+49 · cactus · 3082<br>
+50 · therapy · 3020<br>
+51 · thorn · 3071<br>
+52 · taxi · 3060<br>
+53 · tender · 3242<br>
+54 · harmonica · 3180<br>
+55 · carry · 3203<br>
+56 · torso · 3127<br>
+57 · garlic · 3210<br>
+58 · path · 3214<br>
+59 · notebook · 3017<br>
+60 · camp · 3159<br>
+61 · pantry · 3086<br>
+62 · sandwich · 3114<br>
+63 · surprise · 3198<br>
+64 · filling · 3147<br>
+65 · kiosk · 3197<br>
+66 · brick · 3066<br>
+67 · blanket · 3157<br>
+68 · commandments · 3234<br>
+69 · layers · 3101<br>
+70 · gong · 3176<br>
+71 · ninth · 3076<br>
+72 · rescue · 3041<br>
+73 · family · 3238<br>
+74 · complain · 3216<br>
+75 · silver · 3040<br>
+76 · help · 3230<br>
+77 · highlight · 3163<br>
+78 · sloth · 3142<br>
+79 · prophet · 3008<br>
+80 · trophy · 3112<br>
+81 · vaccine · 3055<br>
+82 · bookstore · 3092<br>
+83 · eyebrow · 3150<br>
+84 · prey · 3018<br>
+85 · jacket · 3170<br>
+86 · inflate · 3185<br>
+87 · sea · 3074<br>
+88 · rock · 3028<br>
+89 · distracted · 3088<br>
+90 · fray · 3081<br>
+91 · judge · 3103<br>
+92 · fold · 3014<br>
+93 · bamboo · 3027<br>
+94 · sick · 3146<br>
+95 · guacamole · 3223<br>
+96 · dome · 3056<br>
+97 · soft · 3156<br>
+98 · belly · 3169<br>
+99 · altar · 3166<br>
+100 · past · 3068<br>
+101 · campsite · 3229<br>
+102 · retired · 3222<br>
+103 · slippers · 3173<br>
+104 · roast · 3149<br>
+105 · explore · 3204<br>
+106 · expired · 3208<br>
+107 · prescription · 3141<br>
+108 · barefoot · 3154<br>
+109 · elevator · 3182<br>
+110 · lighthouse · 3187<br>
+111 · kids · 3111<br>
+112 · sort · 3013<br>
+113 · care · 3046<br>
+114 · golden · 3001<br>
+115 · lamb · 3019<br>
+116 · fairy · 3195<br>
+117 · market · 3148<br>
+118 · ripe · 3135<br>
+119 · court · 3212<br>
+120 · knot · 3004<br>
+121 · aqueduct · 3099<br>
+122 · anxious · 3178<br>
+123 · parrot · 3151<br>
+124 · path · 3072<br>
+125 · password · 3094<br>
+126 · crib · 3015<br>
+127 · clean · 3228<br>
+128 · meteor · 3116<br>
+129 · cellar · 3031<br>
+130 · check · 3016<br>
+131 · worried · 3108<br>
+132 · bald · 3160<br>
+133 · baseball · 3215<br>
+134 · jelly · 3227<br>
+135 · miner · 3036<br>
+136 · surgeon · 3183<br>
+137 · awake · 3054<br>
+138 · muffin · 3106<br>
+139 · pollute · 3087<br>
+140 · cardboard · 3121<br>
+141 · cheetah · 3196<br>
+142 · condor · 3083<br>
+143 · betray · 3045<br>
+144 · talon · 3250<br>
+145 · cruise · 3007<br>
+146 · stir · 3188<br>
+147 · dock · 3003<br>
+148 · kilo · 3097<br>
+149 · fort · 3123<br>
+150 · scarf · 3158<br>
+151 · waiter · 3168<br>
+152 · pupil · 3030<br>
+153 · barefoot · 3077<br>
+154 · climb · 3207<br>
+155 · bedroom · 3022<br>
+156 · score · 3067<br>
+157 · ruby · 3171<br>
+158 · theater · 3043<br>
+159 · salmon · 3175<br>
+160 · plant · 3211<br>
+161 · merchant · 3153<br>
+162 · injured · 3134<br>
+163 · jealous · 3037<br>
+164 · underwater · 3110<br>
+165 · capitol · 3164<br>
+166 · mashed potatoes · 3070<br>
+167 · thermos · 3024<br>
+168 · objects · 3201<br>
+169 · box · 3109<br>
+170 · repair · 3226<br>
+171 · Bible · 3130<br>
+172 · carriage · 3217<br>
+173 · planetarium · 3107<br>
+174 · fish · 3052<br>
+175 · pin · 3124<br>
+176 · churros · 3194<br>
+177 · Colosseum · 3145<br>
+178 · bubble · 3155<br>
+179 · fans · 3213<br>
+180 · open · 3105<br>
+181 · forearm · 3115<br>
+182 · study · 3038<br>
+183 · mother · 3058<br>
+184 · flood · 3120<br>
+185 · help · 3119<br>
+186 · snowplow · 3174<br>
+187 · makeup · 3098<br>
+188 · late · 3249<br>
+189 · study · 3139<br>
+190 · betray · 3241<br>
+191 · splash · 3104<br>
+192 · tease · 3025<br>
+193 · store · 3095<br>
+194 · stink · 3021<br>
+195 · shy · 3219<br>
+196 · push · 3091<br>
+197 · panther · 3059<br>
+198 · car poster · 3205<br>
+199 · crosses · 3012<br>
+200 · quiet · 3221<br>
+201 · northwest · 3179<br>
+202 · farmer · 3062<br>
+203 · sad · 3233<br>
+204 · sorry · 3236<br>
+205 · board · 3248<br>
+206 · garden · 3144<br>
 </details>
