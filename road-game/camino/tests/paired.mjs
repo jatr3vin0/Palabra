@@ -261,3 +261,25 @@ for(const index of [0,1]){
  }
  assert.equal(tries,105)
 }
+
+// Ask for every required lift while it is upstairs, just once.
+let calls=0
+for(const c of entries)for(const [room,zone] of (c.words?[]:c.sections).entries()){
+ for(const [index,task] of zone.words.entries()){
+  const steps=task[3].filter(p=>!['wrong','falseBlock','other'].includes(p[3]))
+  const phase=steps.findIndex(p=>p[3]==='cage')
+  if(phase<0)continue
+  const g=platform(c,1,()=>{}),s=g.s
+  const [x,y,,,floor]=steps[phase]
+  Object.assign(s,{paired:true,engaged:true,room,index,phase,x,y,n:c.sections.slice(0,room).reduce((a,z)=>a+z.words.length,0)+index})
+  while(g.cage(x)<.95)s.clock+=.03
+  const lives=s.lives
+  g.down()
+  for(let i=0;i<850&&s.y!==floor;i++)g.step(1/120,0)
+  assert.equal(s.y,floor,c.name+' lift '+x)
+  assert.equal(s.deaths,0)
+  assert(s.lives>=lives)
+  calls++
+ }
+}
+assert.equal(calls,7)

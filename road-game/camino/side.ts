@@ -169,6 +169,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  // still gives the full arc, and releasing a boost still trims it.
  function releaseJump(){if(s.jumps&&s.v>4&&!((s.work||s.peak||s.maul)&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
  function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
+ let requestedCage=-1
  function down(){
   if(s.done||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil)return;
   const [x,y,k,op,arg]=goal();
@@ -203,7 +204,13 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     case 'soar':s.travel=arg!;s.depart=s.x;s.fromY=y;s.vehicle='cape';return;
     case 'shutter':s.hatch=true;break;
     case 'healHeart':{const before=s.lives++;if(s.lives>before)flash('¡Corazón! +1');break}
-    case 'cage':if(cage(x)>.23){refused('Espera la cabina');return}s.ladder=arg!;s.lift=true;s.x=x;return;
+    case 'cage':
+     if(cage(x)>.23){
+      if(s.paired){if(requestedCage!==x)send('bell');requestedCage=x}
+      else refused('Espera la cabina')
+      return
+     }
+     requestedCage=-1;s.ladder=arg!;s.lift=true;s.x=x;return;
     case 'take':s.carry=k;break;
     case 'slide':case 'swing':s.travel=arg!;s.depart=s.x;s.fromY=s.y;s.vehicle=op;return;
     case 'dig':if(!s.dug){s.dug=true;gem();coin(6)}break;
@@ -346,6 +353,11 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.boat){if(s.vehicle==='raft')s.y=s.raftY+.18*Math.sin(s.clock*5);if(s.vehicle==='plane')s.y=Math.sin((s.x-(s.court?10:60))/(s.court?32:20)*Math.PI)*3+(s.court?0:2);s.x=Math.min(s.x+dt*4.6,s.boat);if(s.x===s.boat){position(s.x,s.vehicle==='raft'?s.raftY:0);earn()}return}
   if(s.ladder){s.y=Math.min(s.y+(s.lift?2.6:4)*dt,s.ladder);if(s.y===s.ladder){position(s.x,s.y);if(s.court&&s.x===39)s.returnLift=4;if(['spout','date','cage','choice','fork','climb','float'].includes(goal()[3])&&goal()[0]===s.x)earn()}return}
   const [x,y,k,op,arg]=goal();
+  // One call summons the next car. Walking away cancels the call.
+  if(requestedCage>=0){
+   if(op!=='cage'||requestedCage!==x||!near(x,y))requestedCage=-1
+   else if(cage(x)<=.23){down();return}
+  }
   if(s.roots&&op==='sneak'&&!s.ghost){s.phase=goals().findIndex(b=>b[3]==='vanish');send('impact','Vuelve a la máscara');return}
   if((s.work||s.bath||s.dust||s.roots)&&op==='clock'&&near(x,y)&&s.clock%2<dt)send('bell')
   if(op==='rush'&&!s.wallTime){s.phase--;flash('Se cerró · vuelve a la palanca');if(s.twins)send('impact','Tiempo agotado');return}
@@ -473,7 +485,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&((s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&(s.palace&&op==='take'||(s.arbor||s.maul)&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -552,6 +564,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if((x+s.pushed-arg!)*d>=0){if(k==='statue')s.steady=true;if(k==='barrel')s.clean=5;if(k==='crate')s.hatch=true;earn();return}
    }
   }
+  if(s.palace&&s.paired&&!s.n&&!s.phase&&s.ground&&near(x,y,.64)){down();return}
   if((s.arbor||s.maul)&&s.paired&&!s.n&&s.ground&&near(x,y,.8)){down();return}
   if(s.peak&&s.paired&&!s.n&&!s.phase&&s.ground&&near(x,y,.65)){down();return}
   if(s.work&&s.paired&&!s.n&&s.ground&&near(x,y,.65)){
