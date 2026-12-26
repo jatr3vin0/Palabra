@@ -439,6 +439,11 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if(result==='heart')send('impact',barrier)
    }
   }
+  // Jumping to the candle sign already chose its flame. Pick it up
+  // at the start of the run and let the child push the barrel.
+  if(s.paired&&s.dust&&!s.n&&op==='take'&&k==='fire'&&near(x,y,.88)){
+   down();send('autoPress');return
+  }
   if((course.id!==2||s.phase)&&solidActions.has(op)&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
    announced=contactKey;send('callout',task()[0]+' · Acción')
   }
@@ -462,7 +467,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.ground&&s.y>=0&&!s.water&&floor(s.x-.35,s.y)===s.y&&floor(s.x+.35,s.y)===s.y)s.safe=[s.x,s.y];
   if(s.y< -2){miss(true,'Caída',true);return}
   if(s.chaser>=0&&s.chaseDelay>0)s.chaseDelay=Math.max(0,s.chaseDelay-dt)
-  else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:s.hill&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(climb||s.hill||s.dust||s.y<1.2)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
+  else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:(s.hill||s.dust)&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(climb||s.hill||s.dust||s.y<1.2)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
   if(op==="gavel"&&Math.abs(x-s.x)<1.4){s.chaser=-1;s.shock+=dt*s.stats.enemySlow;if(s.shock>1.66){s.shock=0;if(s.y>y+.7){s.v=13;s.steady=x===148;earn()}else if(contact('Onda · Salta al ver la señal')){flash('¡Salta cuando llegue la onda!');send('buzz')}return}}
   if(op==='waveJump'){
     if(!s.shock)s.shock=65;

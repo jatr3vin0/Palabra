@@ -452,6 +452,31 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    for(let n=0;n<10;n++)oval(x+(n*.6+Math.sin(n+t*.4))*size,Y(4+Math.cos(n*4+t*.75)*3),2,2,'#fff3d881')
   }
   still=false;
+  if(painted&&painter){
+   const fog=s.clean<=0
+   dimRoom('dust',fog,s.room===2||s.room===3?'#161d51':'#694128',s.room===2?.51:.29)
+   if(s.room===0&&X(9)>-size&&X(9)<W+size){
+    c.save();c.translate(X(9),Y(2));c.scale(-1,1)
+    painter.prop(c,'cast:servicial',size*1.8,size*2.4,t)
+    c.translate(-size*.54,0);c.rotate(.47+.26*Math.sin(t*3))
+    painter.prop(c,'broom',size*1.46,size*1.64,t);c.restore()
+   }
+   const cloud=lens.dim?.dust??0
+   // Dust in the window light falls away after water reaches the tiles.
+   for(let j=0;j<13;j++){
+    const x=(j*.384*W+W*90-cx*size*.37+Math.sin(t*.48+j)*size)%W
+    const y=(.24+.37*(.5+.5*Math.cos(j*3.7+t*.31)))*H
+    c.save();c.translate(x,y+size*(1-cloud))
+    c.globalAlpha=.16*cloud
+    if(cloud>.05)painter.prop(c,'dust',size*1.7,size*1.1,t)
+    if(s.clean>5&&s.room>1){
+     c.globalAlpha=.76*(1-cloud)
+     c.translate(0,((j*13+t*2.5)%5-2.5)*size)
+     painter.prop(c,'droplet',size*.3,size*.44,t)
+    }
+    c.restore()
+   }
+  }
   if(s.room===3&&!s.drained)box(0,Y(2),W,2*size,'#2f9bbbcd');
   if(s.room===4)at(X(117),Y(2),size*.022,()=>draw('door'))
  }else
