@@ -29,7 +29,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }
  // A throw can start ten units from the receiver. Keep both ends on screen.
  const throwing=move==='throw'||move==='toss'
- const zoom=throwing?Math.min(baseSize,W/(H>W?12.4:17)):baseSize,ms=performance.now(),old=lenses.get(s),lens:Lens=old&&old.room===s.room?old:{room:s.room,size:0,look:0,aim:0,ms}
+ const zoom=throwing?Math.min(baseSize,W/(H>W?12.1:17)):baseSize,ms=performance.now(),old=lenses.get(s),lens:Lens=old&&old.room===s.room?old:{room:s.room,size:0,look:0,aim:0,ms}
  const fresh=!lens.size,dt=Math.min(.05,Math.max(0,(ms-lens.ms)/1000)),ease=1-Math.exp(-dt*3.6);lens.ms=ms;lenses.set(s,lens)
  // Light and dark never switch in one frame: a lamp brightens the room in half a second.
  function dimRoom(k:string,on:boolean,color:string,deep:number){
