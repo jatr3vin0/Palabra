@@ -353,12 +353,12 @@ export type GameSound = "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump
 let kit: Kit = GENERAL;
 /** The recordings of the game that begins now (undefined: the general ones, for map, menus and roads). */
 export function useKit(id?: string): void { kit = { ...GENERAL, ...(id ? KITS[id] : undefined) }; warmSounds(); preload([...Object.values(kit), "note", "sparkle", "wrong", "thud"] as string[]); }
-const BIG: Record<string, () => boolean> = {
-  crash: () => sound("thud") , celebrate: () => sound("sparkle", { vol: 0.8 }), guard: () => sound("guard"), forge: () => sound("anvil"), coin: () => sound("coin"), roar: () => { sound("ogre", { pitch: -4, vol: 0.7, delay: 0.12 }); return sound("growl", { pitch: -6 }); }, warp: () => sound("warp"), shatter: () => sound("shatter"),
+const BIG: Record<string, (o?: SoundOpts) => boolean> = {
+  crash: (o) => sound("thud", { ...o }), celebrate: (o) => sound("sparkle", { vol: 0.8, ...o }), guard: (o) => sound("guard", { ...o }), forge: (o) => sound("anvil", { ...o }), coin: (o) => sound("coin", { ...o }), roar: () => { sound("ogre", { pitch: -4, vol: 0.7, delay: 0.12 }); return sound("growl", { pitch: -6 }); }, warp: (o) => sound("warp", { ...o }), shatter: (o) => sound("shatter", { ...o }),
 };
 export function sfx(k: string, o?: SoundOpts): void {
   if (S().muted) return;
-  if (k === "good" ? rightSound(1) : BIG[k] ? BIG[k]() : sound((kit as Record<string, string>)[k] ?? k, o)) return; // a recording; the old tones only until the file has arrived
+  if (k === "good" ? rightSound(1) : BIG[k] ? BIG[k](o) : sound((kit as Record<string, string>)[k] ?? k, o)) return; // a recording; the old tones only until the file has arrived
   if (k === "crash") {
     tone(160, .55, "sawtooth", .18, 0, -126);
     tone(91, .72, "sine", .31, .015, -59);

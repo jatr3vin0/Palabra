@@ -5,7 +5,6 @@ import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { line, slab, oval, ring, runner, type G } from "./field";
 export const empuja: GameDef = {
@@ -24,51 +23,52 @@ export const empuja: GameDef = {
 // Player, crates, pads, shutter and walls. Every third room tests temporary storage.
 const levels: number[][] = [
   [8, 17, 23, 19, 37, 9, 11, 22, 39],
-  [9, 24, 16, 19, 23, 38, 29, 32],
-  [8, 25, 30, 16, 23, 33, 9, 18, 22, 40],
-  [10, 18, 30, 38, 16, 32, 9, 25, 36],
   [15, 23, 30, 32, 9, 11, 38, 39, 40],
-  [17, 23, 31, 29, 15, 36, 11, 18, 19, 24],
   [9, 17, 25, 33, 25, 30, 22, 26, 40],
-  [10, 30, 18, 12, 25, 24, 15, 33],
+  [9, 24, 16, 19, 23, 38, 29, 32],
+  [10, 18, 30, 38, 16, 32, 9, 25, 36],
+  [19, 17, 25, 15, 16, 10, 22, 29, 39],
+  [9, 17, 31, 32, 36, 39, 11, 19, 26, 33, 37],
+  [24, 17, 23, 10, 40, 11, 12, 15, 25, 38],
   [19, 17, 31, 10, 22, 8, 11, 12, 18, 30],
   [19, 24, 32, 25, 23, 10, 8, 11, 12, 22, 39],
-  [10, 17, 31, 22, 31, 33, 9, 11, 25],
   [11, 16, 31, 22, 10, 36, 12, 39],
+  [37, 23, 17, 8, 15, 24, 11, 36, 40],
+  [40, 24, 16, 32, 16, 23, 30, 38],
+  [16, 18, 23, 40, 25, 33, 12, 26],
+  [26, 32, 16, 11, 40, 25, 29, 39],
+  [36, 32, 24, 38, 9, 12, 16, 40],
   [22, 24, 16, 17, 29, 8, 30, 32, 33],
   [15, 24, 32, 39, 36, 9, 19, 22],
+  [8, 16, 24, 39, 11, 18, 19, 30],
+  [9, 23, 31, 40, 18, 36, 17, 19],
+  [17, 24, 31, 9, 32, 38, 11, 25],
+  [10, 25, 24, 32, 24, 39, 12, 18],
   [10, 24, 23, 25, 23, 26, 16, 19, 38],
   [19, 30, 16, 38, 29, 25, 39, 40],
   [19, 30, 25, 38, 40, 12, 17, 32, 37],
-  [19, 32, 17, 24, 8, 40, 15, 25],
   [18, 25, 31, 10, 17, 32, 8, 9, 15, 36],
+  [8, 25, 30, 16, 23, 33, 9, 18, 22, 40],
   [26, 23, 25, 39, 8, 11, 10, 17],
-  [26, 32, 16, 11, 40, 25, 29, 39],
-  [32, 16, 18, 12, 11, 36, 8, 25],
-  [19, 17, 25, 15, 16, 10, 22, 29, 39],
-  [8, 16, 24, 39, 11, 18, 19, 30],
   [36, 25, 23, 22, 11, 29, 19, 24],
-  [36, 32, 24, 38, 9, 12, 16, 40],
   [31, 25, 24, 29, 24, 15, 9, 32],
-  [9, 17, 31, 32, 36, 39, 11, 19, 26, 33, 37],
-  [37, 23, 17, 8, 15, 24, 11, 36, 40],
-  [9, 23, 31, 40, 18, 36, 17, 19],
-  [40, 24, 16, 32, 16, 23, 30, 38],
-  [16, 18, 23, 40, 25, 33, 12, 26],
-  [17, 24, 31, 9, 32, 38, 11, 25],
   [17, 24, 31, 33, 12, 38, 15, 39, 40],
-  [10, 25, 24, 32, 24, 39, 12, 18],
-  [24, 17, 23, 10, 40, 11, 12, 15, 25, 38],
-  [25, 24, 31, 37, 8, 9, 11, 19],
-  [26, 25, 24, 17, 32, 15, 16, 19, 30, 40],
-  [26, 16, 17, 33, 17, 15, 8, 25, 32, 39],
   [12, 25, 31, 23, 8, 33, 17, 38],
+  [17, 23, 31, 29, 15, 36, 11, 18, 19, 24],
+  [10, 30, 18, 12, 25, 24, 15, 33],
+  [32, 16, 18, 12, 11, 36, 8, 25],
+  [19, 32, 17, 24, 8, 40, 15, 25],
+  [25, 24, 31, 37, 8, 9, 11, 19],
+  [26, 16, 17, 33, 17, 15, 8, 25, 32, 39],
+  [10, 17, 31, 22, 31, 33, 9, 11, 25],
+  [26, 25, 24, 17, 32, 15, 16, 19, 30, 40],
 ];
 const dirs: Dir[] = ["left", "up", "down", "right"],
   delta = [-1, -7, 7, 1];
 const X = (a: number) => 84 + 92 * (a % 7),
   Y = (a: number) => 252 + 92 * Math.floor(a / 7);
 type State = {
+  charge?: number;
   helper?: boolean;
   other?: number;
   heavy?: boolean;
@@ -110,12 +110,32 @@ export function depot(c: GameCtx, radio = false) {
   let call: Round | undefined,
     paid = false,
     miss = false;
-  const wanted = () => (call ? call.options.indexOf(call.target) : -1);
+  let offset = 0, previousSlot = -1, previousSide = -1, slotRun = 0, sideRun = 0;
+  const socketFor = (i: number) => (i + offset) % sockets.length;
+  const wanted = () => (call ? socketFor(call.options.indexOf(call.target)) : -1);
   const blocked = (a: number, open = s.open) => walls.has(a) || (!open && a === gate);
   let par = 0,
     medals: string[] = [],
     undos = 0;
-  const yard = Math.min(4, Math.floor((level - 1) / 2));
+  const yard = level - 1;
+  const twin = () => room === 4 && level >= 5;
+  const surfacesByYard = ["wood", "meadow", "cave", "desert", "snow", "river", "metal", "roof", "dungeon", "marble"];
+  const barriers = ["stoneblock", "hedge", "r-crackwall", "redrock", "ice", "icerock", "slab2", "brick", "bush", "starblock"];
+  const surface = () => (yard + 3 * room) % 10;
+  // First four lifts teach lining up, turning, working across a divider,
+  // and routing in reverse before the separated platforms appear.
+  const lifts = [
+    [23, 24, 31, 26, 33, 10, 11, 15, 40],
+    [17, 16, 24, 15, 38, 11, 12, 29, 33],
+    [24, 17, 31, 10, 38, 22, 18, 30, 26],
+    [32, 31, 17, 29, 19, 25, 9, 33, 37],
+  ];
+  const relay = level >= 8;
+  const lowerBox = [30, 31, 30, 32, 31, 32][level - 5];
+  const lowerPad = [32, 33, 33, 30, 29, 29][level - 5];
+  const ice = level === 7 ? 32 : level === 10 ? 30 : -1;
+  const partner = [40, 40, 40, 33, 40, 39][level - 5];
+  const upperStart = [8, 15, 16, 8, 15, 17][level - 5];
   const surfaces = ["#e5c59a", "#8ac9be", "#9db6df", "#d5a5cd", "#ecad81"];
   const names = ["mapa", "puente", "carga", "torre", "plumas"];
   function lab(v: State, d: number): State | null {
@@ -127,7 +147,7 @@ export function depot(c: GameCtx, radio = false) {
       walls.has(n) ||
       n === v.other ||
       (n === 18 && !v.b.includes(11)) ||
-      (n === 37 && v.b.includes(32)) ||
+      (n === 37 && v.b.includes(lowerPad)) ||
       (n === 15 && v.crack);
     if (stop(dest) || (v.m === 9 && d === 0) || (dest === 9 && d !== 3)) return null;
     const u = { ...v, b: v.b.slice(), m: dest };
@@ -136,7 +156,7 @@ export function depot(c: GameCtx, radio = false) {
       if (stop(n) || v.b.includes(n) || (j === 0 && v.heavy)) return null;
       if (j === 0) u.heavy = true;
       else if (!stop(n + delta[d]) && !v.b.includes(n + delta[d])) n += delta[d];
-      while ([31, 38].includes(n) && !stop(n + delta[d]) && !v.b.includes(n + delta[d])) n += delta[d];
+      while (n === ice && !stop(n + delta[d]) && !v.b.includes(n + delta[d])) n += delta[d];
       u.b[j] = n;
       u.pushes++;
     } else if (v.helper && pull === 1) {
@@ -144,7 +164,7 @@ export function depot(c: GameCtx, radio = false) {
       u.pushes++;
     }
     if (v.m === 15 || (j >= 0 && dest === 15)) u.crack = true;
-    if (dest === 19) {
+    if (!relay && dest === 19) {
       if (!v.b.includes(11) || v.other === 29 || u.b.includes(29)) return null;
       u.m = 29;
     }
@@ -172,25 +192,47 @@ export function depot(c: GameCtx, radio = false) {
   let fork = 1,
     read = 0,
     loading = 0;
-  // The three magnetic couplers occupy neighbouring tiles. The fourth
-  // side stays free, so the player can see a crate or an already lit dock.
+  // Leave the crate side open on the training yards. Later yards and
+  // repairs use all four directions, including the return connection.
   let sockets: number[] = [],
     energy = 0,
+    fuses = 0,
+    wired = 0,
     job: number[] = [],
     cable = -1,
     flash = 0,
     stride = 0;
   const quota = () => Math.floor(((room + 1) * c.goal) / 5);
   function dispatch() {
-    if (!radio || c.progress >= quota() || c.over || call) return;
-    sockets = [0, 1, 2, 3]
+    if (!radio || wired >= quota() || c.over || call) return;
+    // Save the final current for the loaded elevator. The worker has
+    // to dock both crates before that connection becomes available.
+    if (room === 4 && wired === c.goal - 1 && !filled(s.b)) return;
+    // Below row five the portrait up button and the landscape edge
+    // both intrude on the down socket. Reserve it even across rotation.
+    sockets = (s.m >= 35 ? [0, 1, 3] : [0, 1, 2, 3])
       .sort((a, b) => {
         const rank = (d: number) => (s.b.includes(s.m + delta[d]) ? 10 : 0) + ((d + loading + room + yard) % 4);
         return rank(a) - rank(b);
       })
-      .slice(0, 3);
-    call = c.round(3);
-    read = 3.2;
+      .slice(0, level >= 3 || fuses ? 4 : 3);
+    call = c.round(sockets.length);
+    sockets.length = call.options.length;
+    // Keep the connections in clockwise order. Rotate the whole set
+    // when camping on a direction or ordinal would score a third time.
+    // The radio still owns every word, option and target.
+    const clockwise = [0, 1, 3, 2];
+    sockets.sort((a, b) => clockwise[a] - clockwise[b]);
+    offset = 0;
+    while (offset < sockets.length - 1 &&
+        ((slotRun >= 2 && wanted() === previousSlot) ||
+         (sideRun >= 2 && sockets[wanted()] === previousSide))) offset++;
+    const slot = wanted();
+    slotRun = previousSlot === slot ? slotRun + 1 : 1;
+    sideRun = previousSide === sockets[slot] ? sideRun + 1 : 1;
+    previousSlot = slot;
+    previousSide = sockets[slot];
+    read = 3.4 * c.speed;
     stride = 0;
     job = [];
   }
@@ -204,28 +246,37 @@ export function depot(c: GameCtx, radio = false) {
     fork = i;
     if (!ok) {
       energy = 0;
+      fuses++;
       c.fx.burst(X(cable), Y(cable), "#ff6035", 28);
       dispatch();
       return;
     }
+    // A short blows a fuse even if armor absorbs the heart cost.
+    // A repair restores the powered push but cannot also feed the lift.
+    if (fuses) {
+      fuses--;
+      c.sfx("switch", { vol: 0.5 });
+      c.fx.burst(360, 182, "#64ffed", 16);
+    } else wired++;
     projected = undefined;
     energy = 1;
     loading++;
-    par++;
-    if (room < 4 && !s.open) {
+    if (room === 4 && filled(s.b)) c.sfx("hydraulic", { vol: 0.58 });
+    else if (!twin() && !s.open) {
       s.open = true;
       c.sfx("flip", { vol: 0.55 });
     } else c.sfx("power", { vol: 0.48 });
-    if (c.progress >= quota()) c.setPrompt({ say: "", sub: "▣ + ▣" });
+    if (wired >= quota()) c.setPrompt({ say: "", sub: "▣ + ▣" });
     c.fx.burst(X(s.m), Y(s.m), "#61fff2", 24);
     if (filled(s.b)) finishRoom();
   }
   function finishRoom() {
-    if (c.progress < quota() && radio) {
+    if (wired < quota() && radio) {
       dispatch();
       return;
     }
-    clear = 1.3;
+    clear = room === 4 ? 2.55 : 1.45;
+    if (room === 4) c.fx.confetti(c.W);
     c.sfx("bell", { vol: 0.62 });
     for (const dock of pads) c.fx.burst(X(dock), Y(dock), "#fcd65c", 30);
 
@@ -246,14 +297,14 @@ export function depot(c: GameCtx, radio = false) {
       c.sfx("brake");
       return;
     }
-    if (push || ++stride >= 3) dispatch();
+    if (push || ++stride >= 4) dispatch();
   }
   function filled(b: number[]) {
     return b.every((a) => pads.includes(a));
   }
   // Flood walkable cells. Each branch is one accessible push, never a pull.
-  function plan(priority = false, origin = s) {
-    if (room === 4) return labPlan();
+  function plan(origin = s) {
+    if (twin()) return labPlan();
     const q = [{ ...origin, path: [] as number[] }],
       seen = new Set<string>();
     for (let i = 0; i < q.length; i++) {
@@ -280,11 +331,10 @@ export function depot(c: GameCtx, radio = false) {
             n = a + delta[d],
             steps = walk.get(a - delta[d]);
           if (!steps || blocked(n, open) || b.includes(n)) continue;
-          if (priority && call && !open && n === pads[0] && j !== wanted()) continue;
           const next = b.slice();
           next[j] = n;
           q.push({
-            open: open || (j === wanted() && n === pads[0]),
+            open,
             m: a,
             b: next,
             path: [...path, ...steps, d],
@@ -298,12 +348,13 @@ export function depot(c: GameCtx, radio = false) {
     if (!retry) {
       miss = paid = false;
       loading = 0;
-      if (c.progress >= quota() && radio) c.setPrompt({ say: "", sub: "▣ + ▣" });
+      if (wired >= quota() && radio) c.setPrompt({ say: "", sub: "▣ + ▣" });
     }
 
     const [m, a, b, f, l, key, ...w] =
-      room === 4 ? [8, 10, 30, 11, 32, 18, 22, 23, 24, 25, 26] : levels[4 * (level - 1) + room];
-    s = { open: room < 4 && loading > 0, other: 40, m, b: [a, b], pushes: 0 };
+      twin() ? [upperStart, 10, lowerBox, 11, lowerPad, 18, 22, 23, 24, 25, 26]
+        : room === 4 ? lifts[yard] : levels[4 * yard + room];
+    s = { open: !twin() && loading > 0, other: twin() ? partner : undefined, m, b: [a, b], pushes: 0 };
     pads = [f, l];
     gate = key;
     walls.clear();
@@ -313,13 +364,17 @@ export function depot(c: GameCtx, radio = false) {
     stuck = false;
     clear = 0;
     pace = 0.45;
-    last = m;
+    last = stood = m;
+    moved = -9;
+    off = 0;
     energy = 0;
     flash = 0;
     job = [];
     stride = 0;
     dispatch();
-    par = (plan(true) ?? plan() ?? []).length + 3;
+    // All valid connections open the same shutter. Estimate from that
+    // state so a shuffled picture can never affect the move budget.
+    par = (plan({ ...s, open: !twin() && radio }) ?? []).length + 3;
     if (!retry) undos = 0;
     clock = 0;
   }
@@ -340,7 +395,7 @@ export function depot(c: GameCtx, radio = false) {
       if (blocked(dest) || s.b.includes(dest)) continue;
       const future = { ...s, m: tile, b: s.b.slice() };
       future.b[j] = dest;
-      for (const dir of plan(false, future) ?? []) {
+      for (const dir of plan(future) ?? []) {
         const next = dest + delta[i];
         if (dir !== i || pads.includes(dest) || blocked(next) || s.b.includes(next)) break;
         dest = next;
@@ -349,12 +404,12 @@ export function depot(c: GameCtx, radio = false) {
     }
     return stops[d];
   }
-  const steps = ["stepwood", "stepstone", "stepdirt", "stepgrass", "stepsnow"] as const;
+  const steps = ["stepwood", "stepgrass", "stepstone", "stepdirt", "stepsnow", "stepwater", "stepmetal", "stepwood", "stepstone", "stepstone"] as const;
   let footAt = 0, bumpAt = 0;
   function foot() {
     if (performance.now() < footAt) return;
     footAt = performance.now() + 135;
-    c.sfx(steps[(yard + room) % 5], { vol: 0.51, pan: (X(s.m) - 360) / 460 });
+    c.sfx(steps[surface()], { vol: 0.51, pan: (X(s.m) - 360) / 460 });
   }
   function bump() {
     if (performance.now() < bumpAt) return;
@@ -374,14 +429,19 @@ export function depot(c: GameCtx, radio = false) {
     }
     if (d === 5) {
       c.sfx("ratchet");
+      const saved = energy;
       load(true);
+      energy = saved;
       return;
     }
     if (d === 4) {
       if (history.length) {
         undos++;
         s = history.pop()!;
-        if (room < 4 && loading) s.open = true;
+        energy = s.charge ?? 0;
+        stood = s.m;
+        moved = -9;
+        if (!twin() && loading) s.open = true;
         projected = undefined;
         last = s.m;
         clock = 0;
@@ -390,20 +450,25 @@ export function depot(c: GameCtx, radio = false) {
       } else bump();
       return;
     }
-    if (room === 4) {
-      if (stuck || (d > 3 && d !== 6)) return;
+    if (twin()) {
+      if (stuck || (d > 3 && d !== 6)) { bump(); return; }
       const u = lab(s, d);
       if (!u) {
+        job = [];
         c.sfx("bad");
         return;
       }
-      history.push(s);
+      history.push({ ...s, charge: energy });
       last = s.m;
       s = u;
       clock = 0.12;
+      if (d === 6 || Math.abs(s.m - last) > 7) {
+        last = stood = s.m;
+        moved = -9;
+      }
       if (d === 6) {
         c.sfx("lever");
-        if (radio) c.say(T.switchD);
+        if (u.open && relay) stride = 3;
       } else {
         const prev = history[history.length - 1];
         if (u.crack && !prev.crack) c.sfx("shatter");
@@ -416,7 +481,7 @@ export function depot(c: GameCtx, radio = false) {
       afterMove(u.pushes > history[history.length - 1].pushes);
       return;
     }
-    if (stuck || d < 0 || d > 3) return;
+    if (stuck || d < 0 || d > 3) { bump(); return; }
     const n = s.m + delta[d],
       j = s.b.indexOf(n),
       end = n + delta[d];
@@ -427,7 +492,7 @@ export function depot(c: GameCtx, radio = false) {
       return;
     }
     const destination = j >= 0 && energy ? land(d) : end;
-    history.push(s);
+    history.push({ ...s, charge: energy });
     last = s.m;
     clock = 0.12;
     s = { open: s.open, m: n, b: s.b.slice(), pushes: s.pushes };
@@ -454,7 +519,7 @@ export function depot(c: GameCtx, radio = false) {
       const i = call?.options.indexOf(word) ?? -1;
       if (i >= 0) {
         read = reading(c, 0);
-        deliver(i);
+        deliver(socketFor(i));
       }
     },
   );
@@ -463,15 +528,33 @@ export function depot(c: GameCtx, radio = false) {
   function route(dest: number) {
     // A painted landing arrow is an action, not a request to walk
     // around the crate and stand on the pad.
-    if (room < 4 && energy && !stuck) {
+    if (!twin() && energy && !stuck) {
       for (let d = 0; d < 4; d++) if (land(d) === dest) {
         press(d);
         return;
       }
     }
-    if (room === 4) {
+    if (twin()) {
       if (dest === s.other) press(6);
       else if (delta.includes(dest - s.m)) press(delta.indexOf(dest - s.m));
+      else {
+        const path = [{ v: s, steps: [] as number[] }];
+        const seen = new Set([s.m]);
+        for (const p of path) {
+          for (let d = 0; d < 4; d++) {
+            const u = lab(p.v, d);
+            if (!u || seen.has(u.m) || u.pushes !== s.pushes) continue;
+            const steps = [...p.steps, d];
+            if (u.m === dest || (s.b.includes(dest) && delta.includes(dest - u.m))) {
+              job = steps;
+              return;
+            }
+            seen.add(u.m);
+            path.push({ v: u, steps });
+          }
+        }
+        bump();
+      }
       return;
     }
     const cells = [s.m],
@@ -501,6 +584,10 @@ export function depot(c: GameCtx, radio = false) {
     if (!call && !clock && !stuck && !clear && job.length) press(job.shift()!);
     if (read > 0) read = reading(c, read - dt);
     if (clear && !c.over) {
+      if (room === 4 && clear > 1.3 && clear - dt <= 1.3) {
+        c.sfx("coins", { vol: 0.55 });
+        for (const a of pads) c.fx.burst(X(a), Y(a) - 93, "#ffdc5a", 36);
+      }
       clear = Math.max(0, clear - dt);
       if (!clear) {
         if (history.length <= par) {
@@ -510,7 +597,7 @@ export function depot(c: GameCtx, radio = false) {
         }
         if (!undos) c.extraCoins++;
         if (off === 0) c.extraCoins++;
-        if (room === 4) c.finish(c.progress >= c.goal);
+        if (room === 4) c.finish(c.progress >= c.goal && wired >= c.goal);
         else {
           room++;
           load();
@@ -534,11 +621,14 @@ export function depot(c: GameCtx, radio = false) {
   const star = (g: G, x: number, y: number) => art(g, "plate", x, y, 88);
   function draw(g: G) {
     if (!floor(g, "dungeon", stage.l, stage.t, stage.r - stage.l, stage.b - stage.t, { size: 360, dim: 0.45 })) { g.fillStyle = "#172437"; g.fillRect(0, 0, 720, 1000); }
-    const painted = floor(g, ["wood", "castle", "desert", "meadow", "snow"][(yard + room) % 5], X(0), Y(0), 552, 552, { size: 330 });
-    const wall = (x: number, y: number) => boxed(g, "stoneblock", x - 47, y - 50, 94, 98);
-    msg(g, "▣ " + (room + 1) + " / 5", 119, 180);
-    msg(g, "→ " + history.length + " / " + par, 360, 180);
-    msg(g, "▤ " + s.pushes, 594, 180);
+    const painted = floor(g, surfacesByYard[surface()], X(0), Y(0), 552, 552, { size: 330 });
+    const wall = (x: number, y: number) => boxed(g, barriers[yard], x - 47, y - 50, 94, 98);
+    msg(g, "▣ " + (room + 1) + " / 5", 119, 180, 29);
+    if (fuses) {
+      art(g, "r-switch", 313, 179, 46);
+      msg(g, "× " + fuses, 385, 180, 32, "#ffbd88");
+    } else msg(g, "→ " + history.length + " / " + par, 360, 180);
+    msg(g, "◆ " + (Number(pads.includes(s.b[0])) + Number(pads.includes(s.b[1]))) + " / 2", 594, 180, 28);
     surround(g, X(0), X(6), 92, Y(0), Y(48), 92, (x, y) => {
       if (wall(x, y)) return;
       slab(g, x - 45, y - 44, 90, 90, "#1d3046", 8);
@@ -566,27 +656,27 @@ export function depot(c: GameCtx, radio = false) {
         }
       }
     }
-    if (room === 4) {
-      if (!s.lit) slab(g, 129, 574, 461, 180, "#1315268f");
-      for (const [i, w] of Object.entries({
-        9: "→",
-        11: "🔓",
-        15: s.crack ? "✕" : "⚠",
-        18: s.open ? "✓" : "🔒",
-        19: "↘",
-        29: "↖",
-        31: "❄",
-        32: "🔒",
-        36: "☀",
-        37: s.b.includes(32) ? "🔒" : "↑",
-        38: "❄",
-      }))
-        msg(g, w, X(+i), Y(+i) + 9, 30, "#122538");
-      msg(g, s.helper ? "👷" : "🧑‍🔧", X(s.other!), Y(s.other!), 34);
-      slab(g, 245, 753, 230, 72, "#216775");
-      msg(g, "↔", 360, 789, 30);
+    if (twin()) {
+      if (!s.lit) slab(g, 129, 574, 461, 180, "#13152655");
+      msg(g, "→", X(9), Y(9), 52, "#12546a");
+      art(g, s.crack ? "r-crackwall" : "r-switch", X(15), Y(15), 50);
+      if (s.open) art(g, "e-unlock", X(18), Y(18), 43);
+      if (!relay) {
+        art(g, "liftdisc", X(19), Y(19), 72);
+        art(g, "liftdisc", X(29), Y(29), 72);
+      }
+      if (ice >= 0) art(g, "ice", X(ice), Y(ice), 76);
+      art(g, "r-plate", X(36), Y(36), 65);
+      if (s.b.includes(lowerPad)) art(g, "lock", X(37), Y(37), 49);
+      if (s.helper) runner(g, X(s.other!), Y(s.other!) + 32, 0, "empuja", { size: 0.88, pose: { view: "side", f: 8 } });
+      else art(g, "robotguard", X(s.other!), Y(s.other!), 80);
+      if (!call && !clear) {
+        slab(g, 212, 760, 220, 90, "#216775", 17);
+        art(g, "robotguard", 269, 803, 70);
+        msg(g, "↔", 371, 803, 56);
+      }
     }
-    if (energy && !call && room < 4 && !clear) {
+    if (energy && !call && !twin() && !clear) {
       for (let d = 0; d < 4; d++) {
         const dest = land(d);
         if (dest < 0) continue;
@@ -602,20 +692,26 @@ export function depot(c: GameCtx, radio = false) {
       const x = X(a) + (X(before) - X(a)) * slide,
         y = Y(a) + (Y(before) - Y(a)) * slide,
         on = pads.includes(a);
-      if (art(g, "crate", x, y, 94)) { if (on) ring(g, x, y, 44, "#5dffb0"); }
+      const lift = room === 4 && clear ? Math.min(1, (2.55 - clear) / 1.4) : 0;
+      g.save();
+      g.translate(0, -lift * lift * 106);
+      if (lift) art(g, "lift", x, y + 15, 130);
+      if (art(g, twin() && !j ? "r-ironbox" : "crate", x, y, 94)) { if (on) ring(g, x, y, 44, "#5dffb0"); }
       else {
       slab(g, x - 43, y - 42, 86, 86, on ? "#156855" : "#875235", 10);
       slab(g, x - 39, y - 39, 78, 74, on ? "#50cc97" : "#ef9548", 8);
       for (const k of [-1, 1]) line(g, x - 31, y - 30 * k, x + 31, y + 30 * k, on ? "#72edb6" : "#ffc06b", 11);
       }
-      msg(g, room === 4 ? (j ? "🪶" : "▥") : on ? "✓" : energy ? "⚡" : "", x, y, 31, "#553427");
+      if (on) msg(g, "✓", x, y, 44, "#bcffb5");
+      else if (energy && !call) art(g, "bolt", x, y, 47);
+      g.restore();
     });
     const k = clock / 0.12,
       x = X(s.m) * (1 - k) + X(last) * k,
       y = Y(s.m) * (1 - k) + Y(last) * k;
     oval(g, x, y + 22, 33, 16, "#56392255");
     if (s.m !== stood) {
-      step = s.m - stood;
+      step = Math.floor(s.m / 7) === Math.floor(stood / 7) ? Math.sign(s.m - stood) : s.m - stood;
       if (step === 1 || step === -1) face = step;
       heavy = !!history.length && history[history.length - 1].pushes < s.pushes;
       stood = s.m;
@@ -627,7 +723,8 @@ export function depot(c: GameCtx, radio = false) {
     const up = step < -1,
       down = step > 1,
       frame = Math.floor(c.t * 9) % 4;
-    runner(g, x, y + 32, 0, "empuja", {
+    if (s.helper) art(g, "robotguard", x, y, 81);
+    else runner(g, x, y + 32, 0, "empuja", {
       size: 0.88,
       face,
       pose: !go ? { view: "side", f: 8 } : up ? { view: "rear", f: [0, 6, 3, 1][frame] } : down ? { view: "front", f: [0, 1, 3, 4][frame] } : heavy ? { view: "act", f: 6 } : { view: "side", f: [0, 2, 3, 6][frame] },
@@ -648,9 +745,9 @@ export function depot(c: GameCtx, radio = false) {
       g.restore();
     }
     if (call) {
-      for (let i = 0; i < 3; i++) {
+      for (let i = 0; i < sockets.length; i++) {
         const cell = s.m + delta[sockets[i]],
-          w = call.options[i],
+          w = call.options[(i + sockets.length - offset) % sockets.length],
           u = X(cell),
           v = Y(cell) + (sockets[i] === 1 ? -18 : 0);
         line(g, x + (u - x) * 0.42, y + (v - y) * 0.42, u, v, "#215d63", 7);
@@ -662,9 +759,12 @@ export function depot(c: GameCtx, radio = false) {
         slab(g, px - 57, 760, 114, 90, stuck && px === 124 ? "#da6138" : "#285776", 17);
         msg(g, px === 124 ? "↶" : "⟲", px, 801, 64);
       }
-      if (room !== 4) msg(g, stuck ? "←" : "▣ ➜ ◎", 320, 807, 38);
+      if (!twin()) msg(g, stuck ? "←" : "▣ ➜ ◎", 320, 807, 38);
     }
-    if (clear) msg(g, history.length <= par ? "★ ★ ★" : "✓", 360, 803, 43);
+    if (clear) {
+      const count = history.length <= par ? 3 : undos === 0 ? 2 : 1;
+      for (let i = 0; i < count; i++) art(g, "star", 360 + (i - (count - 1) / 2) * 68, 804, 61);
+    }
   }
   onSurge(c, () => {
     par += 5;
@@ -686,8 +786,8 @@ export function depot(c: GameCtx, radio = false) {
         if (col >= 1 && col <= 5 && row >= 1 && row <= 5) route(row * 7 + col);
         return;
       }
-      if (p.y > 745 && p.y < 854 && (p.x < 220 || p.x > 475)) press(p.x < 220 ? 4 : 5);
-      else if (room === 4 && p.y >= 747 && p.y < 850) press(6);
+      if (p.y >= 745 && p.y < 854 && (p.x < 205 || p.x > 446)) press(p.x < 205 ? 4 : 5);
+      else if (twin() && p.y >= 745 && p.y < 854) press(6);
     },
     destroy: remove,
     next: () => plan()?.[0],
@@ -697,11 +797,12 @@ export function depot(c: GameCtx, radio = false) {
         return;
       }
       job = [];
-      press(room === 4 && !stuck ? 6 : 4);
+      press(twin() && !stuck ? 6 : 4);
     },
     dbg: () => ({
       ...s,
-      sockets,
+      sockets, offset,
+      energy, wired, fuses,
       fork,
       read,
       clock,

@@ -25,6 +25,8 @@ const DUCK = 0.36; // how loud the sounds are while the narrator speaks
 
 /** Names a game asked for before the file was here: opened the moment it comes, so the first hit of a game is heard too. */
 const wanted = new Set<string>();
+/** Asked for while its recording was still being opened (30 to 100 ms the very first time): played the moment it is open, not lost. */
+const late = new Map<string, { at: number; o: SoundOpts }>();
 /** Fetches the file and opens the mixer; safe to call again and again. The first touch wakes it on a phone. */
 export function warmSounds(): void {
   if (typeof window === "undefined") return;
@@ -53,7 +55,7 @@ function open(name: string, i: number): AudioBuffer | null {
   if (got[i] !== undefined || !ac || !file) return got[i] ?? null;
   got[i] = null;
   const [from, len] = TAKES[name][i];
-  ac.decodeAudioData(file.slice(from, from + len)).then((b) => { got[i] = trim(b); }).catch(() => { delete got[i]; });
+  ac.decodeAudioData(file.slice(from, from + len)).then((b) => { got[i] = trim(b); const l = late.get(name); if (!l) return; late.delete(name); if (performance.now() - l.at < 280) sound(name, l.o); }).catch(() => { delete got[i]; });
   return null;
 }
 /** An mp3 begins with a breath of nothing (25 to 50 ms): away with it, or every hit comes late. */
@@ -72,7 +74,8 @@ export function sound(name: SoundName | string, o: SoundOpts = {}): boolean {
   warmSounds();
   const n = TAKES[name].length, k = ((turn.get(name) ?? Math.floor(Math.random() * n)) + 1) % n;
   const b = open(name, k) ?? ready.get(name)?.find((x) => x);
-  if (!b || !ac || !bus || ac.state !== "running") { if (ac && ac.state !== "running") void ac.resume(); return !!b; }
+  if (!ac || !bus || ac.state !== "running") { if (ac) void ac.resume(); return !!b; }
+  if (!b) { if (file) late.set(name, { at: now, o }); return !!file; }
   turn.set(name, k); lastAt.set(name, now); soundLog.push({ name, at: now }); if (soundLog.length > 400) soundLog.splice(0, 200);
   busy = busy.filter((t) => t > now); if (busy.length >= 10) return true;
   const src = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime + (o.delay ?? 0);

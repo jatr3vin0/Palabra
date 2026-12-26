@@ -438,7 +438,10 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       } else if (id === "empuja") {
         if (state.dock) {
           // The coupler is on the adjacent tile, so steer in its actual direction.
-          if (!state.read && frames % 10 === 0) input(["left","up","down","right"][state.sockets[blind?1:pick()]]);
+          // Blind play always takes the second connection. Map the chosen
+          // picture to its painted position for correct and wrong play.
+          const slot = blind ? 1 : (pick() + state.offset) % choices;
+          if (!state.read && frames % 10 === 0) input(["left","up","down","right"][state.sockets[slot]]);
         } else if (!state.clock && !state.clear) {
           const n = scene.next();
           if (n != null) input(["left", "up", "down", "right"][n]);

@@ -11,7 +11,7 @@
 | frases | ⚠ | ⚠ | | | frases: ten different levels, ring the crossing bell to brace the next bridge |
 | ahorcado | ⚠ | ⚠ | | | ahorcado: ten different levels, spell the rescue and land the balloon on a moving deck |
 | laberinto | ✓ | ⚠ | | | laberinto: ten different levels, break the final seal |
-| empuja | ✓ | | | | empuja: own sounds, clean field |
+| empuja | ✓ | ✓ | | | empuja: ten different levels, power the freight lift |
 | escalada | ✓ | | | | escalada: own sounds, clean field |
 | columnas | ✓ | | | | columnas: own sounds, clean field |
 | pildoras | ✓ | | | | pildoras: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Empuja, scripts/qa/phone-check.cjs:360–361. One WebKit L2 run under load reported SOUND 1/4 adiós. Three separate repeats passed. Direct playback started in 37 ms and ended normally. Capture the requested clip, playing, pause and error timestamps when this recurs. The observer checks a time window without matching the audio source. Cause unknown.
 
 - Laberinto level 10, engine.ts:354–360 and sound.ts:47–51,68–73. In a fresh WebKit context play to the third floor. Instrument session.sfx and AudioBufferSourceNode.start. All three crystal calls, the blast and the harp were requested. Only two shatters and neither special finish recording started on the first normal-speed run. On two warm replays all five started each time. Preload game-specific recordings as well as kit aliases after sounds.bin is ready. BIG also drops the volume and pan sent for shatter, so pass the options through.
 
@@ -368,3 +370,32 @@ Three repeat armored suites passed 210/210 and 500 blind attempts produced no wi
 Footsteps follow the floor material. Alarm whistle, shield, gate, crystal, explosion and harp follow their events. All 502 sampled buffer starts had signal in running WebKit contexts across ten levels. Normal-speed L10 logged 15/15 subsequent calls playing through, 25–115 ms to start and no voice overlap. The opening call was outside this trace. Cold starts still miss special sounds, see For Claude. Device loudness and pronunciation unverified.
 
 Final 140/140 contracts, 10/10 WebKit tap and 10/10 phone with atlas preflight correction. Rotating 75 ms after tapping a picture retained the correct selection and all three hearts at all ten levels. Viewed both ten sheets, all 40 phone shots, the two final choices and escapes, and the bolt after the display fix. Six clean inspections, no missing pictures in the text fallback check, no stretch, no FAST, no src diagnostics and no reckless wins. Flagged for first-play audio.
+
+### Empuja · Power the freight lift
+
+Played 1/5/10 in WebKit both ways to a win and loss. On a touch run, sano powered the horizontal slide but a two-cell shove made the worker face down. Undo restored positions without the earned charge. The move budget grew just for answering. Identical stone borders and a row of unfamiliar symbols made a new yard feel like a reset. Verified the exact same 8,9,10,17,18,29,30 finish path across all twenty routes. Considered a timed loading belt, crate sorting by colour and a freight lift with relay operators. Chose the lift so there is time to plan, a reason to keep both pads occupied and a physical result for the last Spanish call.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Timber depot, line up parallel eastbound loads | yes | 50 | 3 |
+| 2 | Hedge yard, west push then a southbound run | yes | 52 | 3 |
+| 3 | Cracked cave, four-way connections and opposing vertical berths | yes | 61 | 3 |
+| 4 | Red desert stacks, reverse the push on the upper lane | yes | 60 | 3 |
+| 5 | Frozen depot, iron switch crate and separated platforms with transfer discs | yes | 70 | 3 |
+| 6 | River yard, breakaway footing and a longer approach after transferring | yes | 68 | 3 |
+| 7 | Metal works, ice carries the lower crate one extra square | yes | 77 | 3 |
+| 8 | Roof yard, no transfer disc, switch to the lower robot for a reverse push | yes | 77 | 3 |
+| 9 | Bush maze, robot must come around the load from below | yes | 86 | 3 |
+| 10 | Gold vault, one-way entry, relay and reverse ice slide to the double lift | yes | 85 | 3 |
+
+Reordered the forty working rooms by measured movement. The last dispatch powers a visible freight lift only after both loads arrive. Replaced the worker and machinery symbols with paintings and made the robot selectable by touch. Floor taps in the split yard now route without pushing or dragging by accident. Fixed direction on horizontal slides. On WebKit the first crate moved from 17 to 19, undo restored 17 and the charge, tapping the arrow repeated the slide. A changing opening allowance of 11 or 35 moves turned out to depend on the hidden answer index. Calculate from the open shutter instead. Five randomized starts per level per orientation, one consistent allowance per layout in all 100 starts.
+
+Armored blind wins at 3 and 8 exposed the cost of mistakes. A missed connection now blows a fuse that needs a repair. One blind run still won at 4. Later yards and repair calls now use the fourth side of the worker too. Three full armored repeats passed 210/210. No wins in 500 additional blind trials. A single mistake then recovery produced one extra match and a win in 20/20 trials. Ten mid-tap rotations retained the answer and hearts. The first two stages are short for a solver and the late relay needs observation with new players.
+
+Surface steps, lever, switch, stamp, gate, hydraulic lift and coins. Removed the redundant voice prompt when switching workers. In development all 416 sampled buffer starts across ten levels showed nonzero signal. L10 normal speed recorded all 15 subsequent voice clips playing to completion with no overlap, 32–391 ms to start. An earlier L2 phone run missed adiós, see For Claude.
+
+A visual check caught a fourth connection over the up control at L4 and clipped at the bottom of sideways L8 even though the phone checks passed. The bottom row now offers only left, up and right, even across rotation. Replayed 20 full WebKit routes and measured 912 painted options. Minimum centre clearance from buttons or viewport edges was 45.85 px upright and 50.20 sideways. Looked at the L4 and L8 close-ups both ways.
+
+A second 500-trial batch on that layout caught an L1 blind win with eight lucky choices and no mistakes. Now rotate the pictures around the worker if one direction or one position in clockwise order would score a third time running. No change to word selection or scoring. Updated the contract driver's correct and wrong steering for that rotation. The blind driver still chooses the second socket. All 20 recovery runs and 912 clearance measurements repeated on this version.
+
+Final build passed 140 contracts plus three more armored suites and 500 blind trials. WebKit taps and phone 10/10 each with corrected atlas preflight. Inspected all 40 phone captures, both ten sheets and the lift. No FAST, stretch or src diagnostics. Six clean inspections and text fallback clean. Reckless L1 incurred wrong answers but stalled without losing every heart, L10 lost all three trials. No reckless wins. All twelve normal-speed WebKit outcomes at 1/5/10 matched expectations.
