@@ -4276,7 +4276,7 @@
 "text": "¿y usted?",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 5
 },
 "narrator/633de4c6b7b90590838281693b7ed31bc1351f2a.mp3": {
 "text": "el anillo",
@@ -5382,7 +5382,7 @@
 "text": "Soy un niño",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/870b15cef17cacac0d72ee732f5a3105534e83f6.mp3": {
 "text": "la rectitud",
@@ -5851,7 +5851,7 @@
 "text": "Soy una niña",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/f0f6b739eabd9c0242ac47f5ad67c726cad8008f.mp3": {
 "text": "El Laberinto",
@@ -9160,7 +9160,7 @@
 "text": "¡Muy bien! Ganaste 41 monedas.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/6d5f47e22a04f578b8e1acf4c99534073b35c9df.mp3": {
 "text": "¡Muy bien! Ganaste 14 monedas.",
@@ -40142,7 +40142,7 @@
 "text": "Ya no soy un nene.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/599f3c49cd11545b2b5e4bb11212a77de0a16a32.mp3": {
 "text": "Es un historiador.",
@@ -41264,7 +41264,7 @@
 "text": "Soy un hombre solitario.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/b8fbba310e04cbad21a049036877de3a1431a804.mp3": {
 "text": "Él me devolvió el golpe.",
@@ -44877,7 +44877,7 @@
 "text": "¿Hay un peluquero en el hotel?",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/0b44399bfc3c5ad40cec687a106f714c8457790c.mp3": {
 "text": "Pone la mesa para el desayuno.",
@@ -45519,7 +45519,7 @@
 "text": "Hay un televisor en el cuarto.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/bb3bd7e58e727952c6b73cf66c6a041f10e3ea3d.mp3": {
 "text": "Él es un héroe mal reconocido.",
@@ -49089,7 +49089,7 @@
 "text": "Hay un monstruo debajo de mi cama.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/4cfae2e05bd8416c28f249db93459f233a47acc5.mp3": {
 "text": "Esta escuela no tiene calefacción.",

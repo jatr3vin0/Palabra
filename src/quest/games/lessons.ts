@@ -5,7 +5,7 @@ export const lessons = {
   deletrea: ["Tap a ledge to leap to its letter. The runner carries it to the lock.", "Spell before the boulder catches you", "Wait out fire or tap ⤴ to leap over it. Early escapes earn relics."],
   frases: ["Tap the word wagons in the order you hear them.", "Hook the next word", "A full sentence makes the train leap. A wrong wagon derails, and the bridge keeps falling behind you."],
   parejas: ["Memorize the board before it turns over. Tap 👁 for a second look.", "Pair Spanish with its meaning", "A first look is free. Missing a card you already saw costs a heart, and so does a full red bar."],
-  conecta: ["Start at a gold word. Trace through adjacent tiles to its picture.", "Light every tile without crossing", "Follow arrow tiles. Tap a gold terminal again to reroute. Super shows a complete layout."],
+  conecta: ["Start at a gold word. Trace through adjacent tiles to its picture.", "Light every tile without crossing", "Follow arrow tiles. Tap a gold terminal again to reroute. Super stops the dark and greys out wrong pictures."],
   bandejas: ["Drag goods from both belts to the customer asking for them.", "Serve orders before patience runs out", "Tap an order to hear it. Four in a row freezes spoilage. Rush deliveries pay double."],
   bloques: ["Complete rows. Use the arrows to move, rotate and drop.", "Tap named bonus for slow fall", "Survive the drops with a row clear. Tap ⇄ to hold a piece."],
   columnas: ["Line up three gems horizontally, vertically or diagonally.", "Tap named bonus for slow fall", "Chain cascades. A stack that reaches the top costs a heart."],

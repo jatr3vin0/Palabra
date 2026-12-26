@@ -119,7 +119,7 @@ export function card(g: CanvasRenderingContext2D, x: number, y: number, w: numbe
 // WORD BOARDS AND THEIR RINGS. A ring that marks a choice is a circle around a picture; around a written word it follows the word's board, or it would run across the letters. The boards of this picture and of the last one, on the glass:
 type Board = { x: number; y: number; w: number; h: number };
 let boards: Board[] = [], older: Board[] = [];
-export const newFrame = (): void => { older = boards; boards = []; };
+export const newFrame = (): void => { older = boards; boards = []; shown = plates; plates = []; };
 function boardAt(g: CanvasRenderingContext2D, x: number, y: number): Board | undefined { const m = g.getTransform(), X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f, near = (b: Board) => Math.abs(b.x - X) < b.h && Math.abs(b.y - Y) < b.h * 0.6; return boards.find(near) ?? older.find(near); }
 function noteBoard(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number): void { const m = g.getTransform(); boards.push({ x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: (w / 2) * Math.hypot(m.a, m.b), h: (h / 2) * Math.hypot(m.c, m.d) }); }
 /** Strokes the ring (x, y, r) around the word board that lies there, in the colour and width already set; `frac` = how much of it. False: no word there, or the ring is wide enough: draw the circle. */
@@ -130,6 +130,15 @@ export function ringBoard(g: CanvasRenderingContext2D, x: number, y: number, r: 
   const w = b.w / ky + 7, h = b.h / ky + 7, k = Math.min(h, 24), round = 4 * (w + h) - 8 * k + 2 * Math.PI * k;
   g.save(); g.translate(x, y); g.scale(ky / kx, 1); if (frac < 1) g.setLineDash([Math.max(0, frac) * round, round]); rr(g, -w, -h, w * 2, h * 2, k); g.stroke(); g.restore(); return true;
 }
+/** What stands on an answer plate for a word without a picture: the first sense only ("weight; peso (coin)" -> "weight"); clash.ts sees to it that two answers never share one. */
+export const meaning = (en: string): string => en.split(/[,;(/]/)[0].replace(/\s+/g, " ").trim() || en;
+/** The answers drawn in the picture on the glass, for the inspector (scripts/inspect/games.cjs): none of them may be an empty plate (owner, 26 Dec: "Words are spoken but there's nothing"). */
+export type Plate = { x: number; y: number; w: number; h: number; pic: boolean; label: string };
+let plates: Plate[] = [], shown: Plate[] = [];
+export const platesNow = (): Plate[] => shown;
+function notePlate(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, pic: boolean, label: string): void { const m = g.getTransform(); if (g.globalAlpha > 0.6) plates.push({ x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, w: w * Math.hypot(m.a, m.b), h: h * Math.hypot(m.c, m.d), pic, label }); }
+/** An answer is written past the "only what can be heard" filter of the board (heard.ts, engine.ts): the English meaning has no clip, and an answer without letters can not be played. */
+const writer = (g: CanvasRenderingContext2D): ((t: string, x: number, y: number) => void) => (g as CanvasRenderingContext2D & { always?: (t: string, x: number, y: number) => void }).always ?? ((t, x, y) => g.fillText(t, x, y));
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */
 export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string; box?: number; bare?: boolean } = {}): void {
   if (mode === "w2p" && !picWanted(w.emoji)) mode = "p2w"; // its picture is still on the way: the written word, never an empty ball
@@ -154,9 +163,10 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     g.strokeStyle = o.hl ? "#ffd93d" : "rgba(255,255,255,.95)";
     g.stroke();
     emoji(g, w.emoji, x, y, size * (isOwn(w.emoji) ? 0.95 : 0.7));
+    notePlate(g, x, y, size * 0.76, size * 0.76, true, w.es);
   } else {
     // Text chip: Spanish (p2w / e2w) or the English meaning (w2e).
-    const label = mode === "w2e" ? w.en : w.es;
+    const label = mode === "w2e" ? meaning(w.en) : w.es;
     // A compact board cell has no room for the usual double-width word chip.
     if (o.box) {
       const width = o.box * L, high = o.box * (L === 1 ? 1 : 0.92);
@@ -188,7 +198,9 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
       g.textAlign = "center";
       g.textBaseline = "middle";
       g.fillStyle = "#112440";
-      for(let i=0;i<lines.length;i++) g.fillText(lines[i], x, y+(i-(lines.length-1)/2)*font*1.08);
+      const write = writer(g);
+      for (let i = 0; i < lines.length; i++) write(lines[i], x, y + (i - (lines.length - 1) / 2) * font * 1.08);
+      notePlate(g, x, y, Math.max(...lines.map((l) => g.measureText(l).width)), lines.length * font, false, label);
       g.restore();
       return;
     }
@@ -199,7 +211,7 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     const ww = Math.min(most, Math.max(size * 0.9, g.measureText(label).width + size * 0.45));
     noteBoard(g, x, y, ww, size * 0.68);
     card(g, x - ww / 2, y - size * 0.34, ww, size * 0.68, { fill: "#ffffff", fill2: o.tint ?? (mode === "w2e" ? "#ffeccf" : "#e6efff"), r: size * 0.3, glow: o.hl ? "#ffd93d" : undefined });
-    txt(g, label, x, y + 1, { size: fs, color: "#1f2a44" });
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#1f2a44"; writer(g)(label, x, y + 1); notePlate(g, x, y, g.measureText(label).width, fs, false, label);
   }
   g.restore();
 }

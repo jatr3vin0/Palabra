@@ -86,6 +86,13 @@ def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled wi
     t = re.sub(r"\b([Qq])u([eéiíEÉ])", lambda m: ("K" if m.group(1) == "Q" else "k") + m.group(2), t)   # F5 says "Qué" as "cu-é": spell it "ké" (voice input only)
     t = re.sub(r"(^|[.!?¡¿…:]\s*)Ll", r"\1Y", t)   # a line that begins with "Ll" came out as "L" ("Leva" for "Lleva", 45 of 57 failures of the 2,067 batch): spelled "Y" for the voice only
     return re.sub(r"ll", "y", t) if len(t.split()) == 1 else t
+_ACC = {"un": "ún", "una": "úna", "uno": "úno", "unos": "únos", "unas": "únas"}
+def apart(t, att):   # "soy una" ran together as "so-yuna", "¿y usted?" as "yusted" (owner, 26 Dec). For the voice only: an accent on the u, or a comma before it; turn about, until sounds.py hears no "yu"
+    def f(m):
+        y, gap, u = m.group(1), m.group(2), m.group(3); hay = y.lower().endswith("ay"); way = (att + (1 if hay or u.lower() not in _ACC else 0)) % 3
+        u2 = _ACC.get(u.lower(), u) if way != 1 else u; u2 = u2.capitalize() if u[0].isupper() else u2
+        return y + ("," if way and gap.isspace() else "") + gap + u2
+    return re.sub(r"(\b\w*[yY])([\s,.;:!¡¿?…»«\"—-]+)([uUúÚ][a-záéíóúñ]+)", f, t)
 def fold(s):  # sounds-alike folding for the check only (Latin-American Spanish: b/v, s/z/c, ll/y, silent h, qu/c/k are homophones, Whisper cannot tell them apart)
     s = re.sub(r"(?<=[aeou])y\b", "i", norm(s))   # "rey lete" is how "rehilete" sounds
     s = re.sub(r"ball\b", "bol", s).replace("ll", "y")   # Whisper writes "basketball" for basquetbol
@@ -224,7 +231,7 @@ for idx, (v, text, f) in enumerate(jobs):
             gen = max(0.7, alex_s * (1.10 + 0.18 * (att % 3)))
             w = dest + ".wav"
             _t = time.time()
-            say_text = say(txt).replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
+            say_text = apart(say(txt), att).replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
             with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
                 f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=say_text, file_wave=w, remove_silence=False,
                          seed=7 + a.seed_base + att * 11, nfe_step=a.nfe,

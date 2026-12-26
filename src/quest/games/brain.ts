@@ -431,7 +431,9 @@ export const conecta: GameDef = mission({
       paths: number[][] = [],
       live = -1,
       night = 0,
-      freeze = 0,
+      freeze = 0, // the dark stands still
+      show = 0, // the way of the cables that must be laid again (their answers are all known by then)
+      aid = 0, // ⚡: wrong pictures turn grey
       bonus = 0,
       board = 0,
       wait = 0,
@@ -470,6 +472,7 @@ export const conecta: GameDef = mission({
       ctx.say(w.es);
     }
     function start() {
+      show = 0; // whatever was shown belongs to the last board: a new board never starts with its answers drawn
       rd = ctx.round(board >= 2 ? 5 : 4, { speak: false });
       // A fifth decoy may never take the actual target off the playable board.
       if (rd.options.indexOf(rd.target) === 4) {
@@ -536,7 +539,7 @@ export const conecta: GameDef = mission({
     start();
     ctx.manualEnd = true;
     onSurge(ctx, () => {
-      freeze = 12;
+      freeze = aid = 12;
       night = 0;
     });
     function clear(i: number) {
@@ -632,17 +635,21 @@ export const conecta: GameDef = mission({
           // reopen only the cables that need rerouting and show the detour.
           for (let h = 0; h < 4; h++)
             if (paths[h].length !== route[h].length || paths[h].some((v, j) => v !== route[h][j])) clear(h);
-          freeze = 6;
+          freeze = show = 6;
           guide = paths.findIndex((p) => !p.length);
         }
       }
     }
+    /** A cable the game draws by itself: only the one asked for after 💡, or all of them when every answer is in and only the way is wrong. */
+    const given = (i: number): boolean => (ctx.hintOn && (i === request || request < 0)) || (show > 0 && request < 0);
+    /** ⚡ leaves two pictures to choose from: the right one and one wrong one. */
+    const grey = (i: number): boolean => aid > 0 && request >= 0 && i !== request && i !== [4, 3, 2, 1, 0].find((k) => k !== request && !paid[k] && (k < 4 || decoy >= 0));
     function cableLine(g: CanvasRenderingContext2D, a: number[]) {
       if (a.length < 2) return;
       for (let h = 0; h < a.length; h++) {
         const j = a[h],
           k = ends[j] < 0 ? j : a[h === 0 ? 1 : h - 1];
-        g.lineTo(X(j) + (X(k) - X(j)) * 0.44, Y(j) + (Y(k) - Y(j)) * 0.44);
+        g.lineTo(X(j) + (X(k) - X(j)) * 0.47, Y(j) + (Y(k) - Y(j)) * 0.47);
       }
     }
     function short(j: number, i: number) {
@@ -725,6 +732,8 @@ export const conecta: GameDef = mission({
         }
         surge -= dt;
         freeze -= dt;
+        show -= dt;
+        aid -= dt;
         if (tracing && freeze <= 0) night += (dt * ctx.calm) / (50 + rank * 5);
         if (night >= 1) {
           night = 0;
@@ -757,7 +766,7 @@ export const conecta: GameDef = mission({
             rr(g, x - unit * 0.46, y - unit * 0.46, unit * 0.92, unit * 0.92, 14);
             g.fill();
             const w = rd.options[4];
-            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * 0.9 });
+            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * 0.9, alpha: grey(4) ? 0.25 : 1 });
             continue;
           }
           if (owner[j] === -2) {
@@ -785,12 +794,12 @@ export const conecta: GameDef = mission({
             g.fill();
             }
             const w = rd.options[e % 4];
-            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * 0.86, bare: hasArt("tile") });
+            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * (e < 4 ? 0.74 : 0.86), bare: hasArt("tile"), alpha: e >= 4 && !paid[e - 4] && grey(e - 4) ? 0.25 : 1 });
           }
         }
         g.lineCap = "round"; // a cable has a round end, not a cut block
         for (let i = 0; i < 4; i++) {
-          const a = ctx.hintOn || freeze > 0 ? route[i] : paths[i];
+          const a = given(i) ? route[i] : paths[i];
           if (a.length > 1) {
             g.strokeStyle = "#060e23";
             g.lineWidth = widths[i] + 8;
@@ -798,13 +807,14 @@ export const conecta: GameDef = mission({
             cableLine(g, a);
             g.stroke();
           }
-          if (repair && !paths[i].length && !ctx.hintOn && freeze <= 0) {
+          if (repair && !paths[i].length && !given(i)) {
+            // a torn wire hangs from every picture: it shows where the cable ends, never which word it belongs to
             const wire = route[i];
-            g.strokeStyle = i < 2 ? "#fc754d" : "#466c84";
+            g.strokeStyle = "#466c84";
             g.lineWidth = 6;
             g.beginPath();
             for (let h = 1; h < wire.length - 1; h++) {
-              if (i < 2 && h === Math.floor(wire.length / 2)) g.moveTo(X(wire[h]), Y(wire[h]));
+              if (h < wire.length / 2) g.moveTo(X(wire[h]), Y(wire[h]));
               else g.lineTo(X(wire[h]), Y(wire[h]));
             }
             g.stroke();
@@ -866,7 +876,7 @@ export const conecta: GameDef = mission({
       replay() {
         if (request >= 0) ctx.say(rd.options[request].es);
       },
-      dbg: () => ({ cursor, request, live, route, paths, paid: Array.from(paid), wait, size, age: ctx.t - asked }),
+      dbg: () => ({ /** cables drawn by the game that give an answer away (must be 0 without 💡) */ leak: ctx.hintOn ? 0 : [0, 1, 2, 3].filter((i) => given(i) && !paid[i]).length, cursor, request, live, route, paths, paid: Array.from(paid), wait, size, age: ctx.t - asked }),
       down(p) {
         contact(cell(p.x, p.y));
       },

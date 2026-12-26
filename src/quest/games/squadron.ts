@@ -851,8 +851,7 @@ export function mission(c: GameCtx, radio = false) {
     if (rd && correction > 0) {
       slab(g, 118, 467, 484, 128, "#120d30ee", 25);
       c.item(g, rd.target, rd.target.emoji ? "w2p" : "w2e", 230, 531, 85);
-      label(g, rd.target.es, 440, 507, 34, "#ffdd75", 280);
-      label(g, rd.target.en, 440, 551, 26, "white", 280);
+      label(g, rd.target.es, 440, 531, 38, "#ffdd75", 280);
     }
     slab(g, 14, 176, 692, 51, "#100d2bea", 18);
     label(g, boss() ? "🛸" : "🌊 " + wave + " / " + waves, 110, 202, 25, "#9df6fc");

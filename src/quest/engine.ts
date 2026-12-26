@@ -176,6 +176,7 @@ export class Engine {
     this.g = canvas.getContext("2d", { alpha: false })!;
     // Inside a game, only text that can be heard is drawn (heard.ts).
     const write = this.g.fillText.bind(this.g), outline = this.g.strokeText.bind(this.g);
+    (this.g as CanvasRenderingContext2D & { always?: typeof write }).always = write; // an answer is always written (draw.ts, writer)
     this.g.fillText = (t, ...at) => { const s = this.session ? heardText(String(t)) : String(t); if (s) write(s, ...at); };
     this.g.strokeText = (t, ...at) => { const s = this.session ? heardText(String(t)) : String(t); if (s) outline(s, ...at); };
     const on = (el: EventTarget, ev: string, fn: (e: never) => void) => {

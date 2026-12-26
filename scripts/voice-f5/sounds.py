@@ -1,7 +1,7 @@
 """Does a clip SOUND right? Whisper checks the words, but it writes "gira" even when the voice says "jira" with an English j (owner, 24 Dec).
 Here the sounds themselves are heard (a phoneme model), laid next to the sounds Spanish spelling asks for, and every wrong consonant is named.
   faults(text, heard) -> [(letter, word, what was heard)]
-Only mistakes a listener notices: an English j for j/ge/gi, a Spaniard's th for c/z/s, an l for ll, a spoken h."""
+Only mistakes a listener notices: an English j for j/ge/gi, a Spaniard's th for c/z/s, an l for ll, a spoken h, a "yu" for a word that begins with u."""
 import re
 V = "aeiouáéíóúü"
 BAD_X = {"dʒ", "ʒ", "tʃ", "ʃ", "dʑ", "ʑ", "tɕ", "ɕ", "dz", "ʤ", "ʝ", "ɟ", "ts", "z", "dʒː", "tʃː"}
@@ -69,6 +69,12 @@ def skipped(text, heard):
         lost = sum(k not in got or cost(E[k][0], got[k]) > 1 for k in P)
         if len(P) >= 2 and lost >= .6 * len(P): o.append((name, lost, len(P)))
     return o
+def yus(text, heard):
+    """[word]: words that begin with u but are said "yu" because the word before ends in y ("soy una" -> "so-yuna", "¿y usted?" -> "yusted"; owner, 26 Dec: "it sounds like yuna")"""
+    asked = [m.group(1) for m in re.finditer(r"y[\s,.;:!¡¿?…»«\"—-]+(u[a-záéíóúñ]+|ú[a-záéíóúñ]+)", text.lower())]
+    if not asked: return []
+    said = len(re.findall(r"(?:^| )(?:j|ʝ|ɟ|dʒ|ʎ) ?[uʊ]", heard)); own = len(re.findall(r"(?:ll|(?<![a-z])hi|(?<=[aeiouáéíóú])y|(?<![a-záéíóúñ])y)[uú]|i[uú]", text.lower()))  # ayuda, lluvia, yugo, ciudad
+    return asked[:max(0, said - own)]
 def faults(text, heard):
     E, words, got = _match(text, heard); o = []
     for k, (s, letter, w) in enumerate(E):
@@ -77,7 +83,7 @@ def faults(text, heard):
         if s == "x" and h in BAD_X: o.append(("j", words[w], h))
         elif s == "s" and h.startswith("θ"): o.append(("s", words[w], h))
         elif s == "y" and letter == "ll" and h.startswith("l"): o.append(("ll", words[w], h))
-    return o
+    return o + [("y", w, "yu") for w in yus(text, heard)]
 
 class Ear:
     """facebook/wav2vec2-xlsr-53-espeak-cv-ft: writes down the sounds of a clip. About 0.5 s per clip on a CPU."""

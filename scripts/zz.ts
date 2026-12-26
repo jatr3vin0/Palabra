@@ -1,0 +1,5 @@
+import { questLines } from "../src/quest/corpus";
+import { ALL_WORDS, allSentences } from "../src/quest/words";
+const bad = /(?<![\p{L}])(duch\p{L}*|camiseta\p{L}*|vosotr\p{L}*|os|coge\p{L}*|cogí\p{L}*|coja\p{L}*|cogió|tejado\p{L}*|patatas?|móvil\p{L}*|ordenador\p{L}*|vale|dormitorio\p{L}*|alquil\p{L}*|aparc\p{L}*|apartamento\p{L}*|zumos?|gafas|jersey|bolígrafo\p{L}*|melocotón\p{L}*|judías|camarer\p{L}*|grifos?|bombillas?|cerillas?|aceras?|enfad\p{L}*|piscinas?|nevera|neumático\p{L}*|bañador\p{L}*|tarta\p{L}*|chaval\p{L}*|tenéis|sois|\p{L}+[áéi]is|coste|costes|penalti\p{L}*|hall|film|murcia|málaga|alicante|nicaragua|bocadillo\p{L}*|ascensor\p{L}*|chaqueta\p{L}*|carnet|cacahuete\p{L}*|vuestr\p{L}*|\p{L}+ad(?= (?:todas?|el|la|los|las))|bañera|móviles|gamba\p{L}*|conducir|sello|billete|ordenador)(?![\p{L}])/iu;
+const all = new Set<string>([...questLines(), ...allSentences(), ...ALL_WORDS.map((w) => w.es)]);
+console.log(all.size); const S = new Set(allSentences()); for (const l of [...all].sort()) if (bad.test(l)) console.log((S.has(l) ? "S " : "  ") + l);
