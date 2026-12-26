@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # The phone link (see README.md): the real game from the first road + the tester, in /home/user/lk.  PATHS=<checkout of path-doors> bash scripts/link/build.sh [folder]
-set -e; cd "$(dirname "$0")/../.."; export WORK=${WORK:-/tmp/palabra-link}; D=${1:-/home/user/lk}; : "${PATHS:?the folder of the path-doors checkout}"; mkdir -p "$WORK/v32"; rm -rf "$D" "$WORK/site"
+set -e; cd "$(dirname "$0")/../.."; export WORK=${WORK:-/tmp/palabra-link}; D=${1:-/home/user/lk}; : "${PATHS:?the folder of the path-doors checkout}"; mkdir -p "$WORK/v40"; rm -rf "$D" "$WORK/site"
 bun scripts/link/voice-order.ts > /dev/null
-# small copies of the voices (32 kbit), made once
-python3 - <<'P' | xargs -r -P 3 -n 40 bash -c 'for f in "$@"; do mkdir -p "$WORK/v32/$(dirname "$f")"; ffmpeg -nostdin -v error -y -i "public/voice-clips/$f" -ac 1 -ar 24000 -c:a libmp3lame -b:a 32k -write_xing 0 -id3v2_version 0 "$WORK/v32/$f"; done' _
+# small copies of the voices (40 kbit), made again when the recording is newer
+python3 - <<'P' | xargs -r -P 3 -n 40 bash -c 'for f in "$@"; do mkdir -p "$WORK/v40/$(dirname "$f")"; ffmpeg -nostdin -v error -y -i "public/voice-clips/$f" -ac 1 -ar 24000 -c:a libmp3lame -b:a 40k -write_xing 0 -id3v2_version 0 "$WORK/v40/$f"; done' _
 import json,os
 for b in json.load(open('public/voice-clips/manifest.json'))['clips'].values():
     for f in b.values():
-        if not os.path.exists(os.environ['WORK']+'/v32/'+f): print(f)
+        c=os.environ['WORK']+'/v40/'+f
+        if not os.path.exists(c) or os.path.getmtime(c)<os.path.getmtime('public/voice-clips/'+f): print(f)
 P
 bunx vite build -c vite.quest.config.ts --base=./ --outDir "$WORK/site" > "$WORK/site.log" 2>&1 || { tail "$WORK/site.log"; exit 1; }
 mkdir -p $D/assets $D/v; cp $WORK/site/assets/quest-*.js $WORK/site/assets/quest-*.css $WORK/site/assets/road.gen-*.js $D/assets/; cp public/favicon.png $D/ 2>/dev/null || cp dist-preview/favicon.png $D/
@@ -19,9 +20,9 @@ m=json.load(open(C+'manifest.json'))['clips'];rank=json.load(open(S+'/ranks.json
 live={t for t in rank}
 rows=[(rank.get(t,99) if v=='narrator' else 75,v,t,f) for v,b in m.items() for t,f in b.items()]
 print('narrator lines the game never says, left out:',sum(r[0]==99 for r in rows));rows=[r for r in rows if r[0]<99]
-rows.sort(key=lambda r:r[0]);packs=[];pr=[];buf=b'';idx=[];LIM=1_000_000;last=0
+rows.sort(key=lambda r:r[0]);packs=[];pr=[];buf=b'';idx=[];LIM=1_300_000;last=0
 for rk,v,t,f in rows:
-    b=open(S+'/v32/'+f,'rb').read()
+    b=open(S+'/v40/'+f,'rb').read()
     if buf and (len(buf)+len(b)>LIM or rk!=last and len(buf)>LIM*.6): packs.append(buf);buf=b''
     if not buf: pr.append(rk)
     idx.append([t,len(packs),len(b)]+([v] if v!='narrator' else []));buf+=b;last=rk

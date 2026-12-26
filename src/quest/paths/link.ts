@@ -9,6 +9,7 @@ import { emoji, SKINS } from "../draw";
 import { paintHero, warmHero, type HeroLook } from "../hero";
 import { roadPainter } from "../roadart";
 import { sfx } from "../engine";
+import { readyRoad, roadSound } from "./roadsound";
 import { onAnswer } from "../engage/bridge";
 import { heroStageOf } from "../herostage";
 import { playPerks } from "../bag";
@@ -105,6 +106,7 @@ export function tiles(line: string, max = 3, room = 9999, wide = false): { at: n
 
 export type Link = { pics: Record<string, string>; config: PathConfig; result(r: PathResult): Result; practiced: Map<string, Practiced> };
 export function linkPath(k: number, words: string[], leave: () => void): Link {
+  readyRoad(k);
   const own = words.map((es) => BY_ES.get(es)).filter((w): w is Word => !!w);
   const ownIds = new Set(own.map((w) => w.id));
   const practiced = new Map<string, Practiced>();
@@ -166,6 +168,7 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
       strip: true,
       voiced: hasClip,
       sfx,
+      heard: (kind, h) => roadSound(k, kind, h),
     },
   };
   return {

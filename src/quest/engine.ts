@@ -354,7 +354,7 @@ let kit: Kit = GENERAL;
 /** The recordings of the game that begins now (undefined: the general ones, for map, menus and roads). */
 export function useKit(id?: string): void { kit = { ...GENERAL, ...(id ? KITS[id] : undefined) }; warmSounds(); preload([...Object.values(kit), "note", "sparkle", "wrong", "thud"] as string[]); }
 const BIG: Record<string, () => boolean> = {
-  crash: () => sound("thud") , celebrate: () => sound("sparkle", { vol: 0.8 }), guard: () => sound("guard"), forge: () => sound("anvil"), coin: () => sound("coin"), warp: () => sound("warp"), shatter: () => sound("shatter"),
+  crash: () => sound("thud") , celebrate: () => sound("sparkle", { vol: 0.8 }), guard: () => sound("guard"), forge: () => sound("anvil"), coin: () => sound("coin"), roar: () => { sound("ogre", { pitch: -4, vol: 0.7, delay: 0.12 }); return sound("growl", { pitch: -6 }); }, warp: () => sound("warp"), shatter: () => sound("shatter"),
 };
 export function sfx(k: string, o?: SoundOpts): void {
   if (S().muted) return;

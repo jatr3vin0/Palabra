@@ -36,7 +36,7 @@ import { pieces } from "./gloss";
 import { canTravelOn, commit, metCount, currentUnit, ladder, markSeen, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, unlockedCount, weakWords, type Gear } from "./store";
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
-import { soundLog } from "./sound";
+import { sound, soundLog } from "./sound";
 import { captions } from "./games/caption";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
 import { annotateSpeakable, sayTarget } from "./speakable";
@@ -397,6 +397,11 @@ export function QuestApp(): ReactNode {
     return () => { e.stop(); eng.current = null; };
   }, [goHub, startGame]);
 
+  // Every button of the app's own screens clicks under the finger (games and roads have their own sounds).
+  useEffect(() => {
+    const click = (e: Event) => { const b = (e.target as Element | null)?.closest?.("button"); if (!b || screenRef.current === "play" || b.closest("[data-path],[data-meet]")) return; sound(b.matches("[data-close]") ? "close" : "tap", { vol: 0.5 }); };
+    window.addEventListener("pointerdown", click, { capture: true, passive: true }); return () => window.removeEventListener("pointerdown", click, { capture: true });
+  }, []);
   // EVERYTHING YOU CAN READ, YOU CAN HEAR: mark every visible Spanish text (tap = speak). See speakable.ts.
   useEffect(() => { if (box.current) annotateSpeakable(box.current); });
 

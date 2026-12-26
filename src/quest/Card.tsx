@@ -1,5 +1,6 @@
 /** @jsxImportSource ~/quest/paint */
 import { useEffect, useLayoutEffect, useReducer, useRef, type ReactNode } from "react";
+import { sound } from "./sound";
 
 /**
  * The one card every menu of the app sits on, upright and sideways.
@@ -9,6 +10,7 @@ import { useEffect, useLayoutEffect, useReducer, useRef, type ReactNode } from "
  */
 export function Card({ children, dark, list, onClose, title }: { children: ReactNode; dark?: boolean; list?: boolean; onClose?: () => void; title?: ReactNode }) {
   const card = useRef<HTMLDivElement>(null), flow = useRef<HTMLDivElement>(null);
+  useEffect(() => { sound("page", { vol: 0.6 }); }, []); // it opens with the turn of a page
   const [, again] = useReducer((n: number) => n + 1, 0);
   useEffect(() => { window.addEventListener("resize", again); return () => window.removeEventListener("resize", again); }, []);
   useLayoutEffect(() => {

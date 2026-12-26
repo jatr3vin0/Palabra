@@ -7,6 +7,7 @@
 import { drawCast } from "./cast";
 import { backdrop, clamp, cloud, emoji, hills, lerp, lin, NPC_LOOKS, PAL, person, pilgrimLook, rng, rr, txt, type Look } from "./draw";
 import { DH, DW, type Dir, type Pt, type Scene } from "./engine";
+import { walkSound } from "./sound";
 import { stage } from "./stage";
 import { S } from "./store";
 
@@ -270,6 +271,7 @@ export class HubScene implements Scene {
         if (Math.abs(dx) > 3) this.face = dx > 0 ? 1 : -1;
         this.walk = 1;
       } else this.walk = Math.max(0, this.walk - dt * 6);
+      walkSound(dt, this.walk > 0.9, "stepdirt");
     }
     if (this.py < this.limitY) { this.py = this.limitY; this.ty = Math.max(this.ty, this.limitY); }
     if (this.limitY > 0 && this.crossT < 0 && !this.frozen) {

@@ -12,6 +12,7 @@ import { drawCast } from "./cast";
 import { clamp, FX, person, pilgrimLook, txt } from "./draw";
 import { sfx, type Dir, type Pt, type Scene } from "./engine";
 import { heading, item, running } from "./hero";
+import { walkSound } from "./sound";
 import { T } from "./spoken";
 import { stage } from "./stage";
 import { S } from "./store";
@@ -71,7 +72,7 @@ export class PalaceScene implements Scene {
   dir(): void {}
   update(dt: number): void {
     this.t += dt; this.fx.update(dt);
-    if (this.arriving) { if (!artPic(stage.wide ? "bg/palgate-l" : "bg/palgate-p") && this.t < 4) return; this.at += dt; if (this.first && !this.roared && this.at > 1.75) { this.roared = true; sfx("roar"); this.hooks.say(T.lionP); } if (!this.arriving) this.hooks.inside(); return; }
+    if (this.arriving) { if (!artPic(stage.wide ? "bg/palgate-l" : "bg/palgate-p") && this.t < 4) return; this.at += dt; walkSound(dt, true, "stepstone"); if (this.first && !this.roared && this.at > 1.75) { this.roared = true; sfx("roar"); this.hooks.say(T.lionP); } if (!this.arriving) this.hooks.inside(); return; }
     this.lit = Math.max(0, this.lit - dt * 1.5); if (this.hop && (this.hop.t += dt) > 0.6) this.hop = null;
     for (const p of this.guests) { p.x += p.v * dt; if (p.x < 640 || p.x > LEN - 120) p.v = -p.v; }
     if ((this.strike += dt) > 1.3) { this.strike = 0; if (!this.frozen) this.fx.burst(820 - 84, 4, "#ffc14d", 9); }
@@ -80,6 +81,7 @@ export class PalaceScene implements Scene {
     if (vx || vy) { this.aim = null; this.tx = clamp(this.px + vx * 90, 60, LEN - 60); this.ty = clamp(this.py + vy * 90, NEAR, FAR); }
     const dx = this.tx - this.px, dy = this.ty - this.py, d = Math.hypot(dx, dy * 1.4);
     if (d > 5) { const v = Math.min(1, (360 * dt) / d); this.px += dx * v; this.py += dy * v; if (Math.abs(dx) > 4) this.face = dx > 0 ? 1 : -1; this.walk = 1; } else this.walk = Math.max(0, this.walk - dt * 6);
+    walkSound(dt, this.walk > 0.9, "stepstone");
     // a place opens when he walks up to it, once; it opens again after he has stepped away
     const at = PLACES.find((q) => Math.abs(q.x - this.px) < 100 && this.py < NEAR + 34);
     if (!at || (this.used && at.id !== this.used)) this.used = null;

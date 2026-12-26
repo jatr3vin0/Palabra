@@ -78,6 +78,12 @@ export function sound(name: SoundName | string, o: SoundOpts = {}): boolean {
   if (o.pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, o.pan)); src.connect(g).connect(p).connect(bus); } else src.connect(g).connect(bus);
   src.start(t); return true;
 }
+let walked = 0;
+/** Steps of a hero who walks in the app's own places (the road map, the palace): call it every frame. */
+export function walkSound(dt: number, on: boolean, ground: SoundName, vol = 0.34): void {
+  if (!on) { walked = 0.2; return; }
+  if ((walked += dt) > 0.3) { walked = 0; sound(ground, { vol }); }
+}
 /** A note of an instrument (note, harp, glock, bell, hand, kalimba), `midi` 60 = middle C: the take nearest to it, tuned. */
 export function playNote(midi: number, name: SoundName = "note", o: SoundOpts = {}): boolean {
   const takes = TAKES[name]; let i = 0;

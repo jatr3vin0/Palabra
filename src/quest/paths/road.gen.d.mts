@@ -16,6 +16,7 @@ export type PathHost = {
   /** is there a recording of this exact line? only such lines are written on the screen */ voiced?(es: string): boolean;
   /** the page shows the instructions itself, piece by piece with pictures: the chapter cards leave their sentence to it */ strip?: boolean;
   sfx(name: string): void;
+  heard?(kind: string, info?: { grip?: string; data?: unknown; side?: boolean }): void;
 };
 export type PathConfig = {
   stretch: number; seed: number; difficulty: number; beginner?: boolean; fromEs: string; toEs: string; toLandscape: string; isBoss: boolean;

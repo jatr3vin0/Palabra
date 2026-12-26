@@ -8008,7 +8008,7 @@
 "text": "leche: le… che. ¡leche!",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "villagerM/f5837610b16faa5f3c0cd3f916b6c9ff0026ebb4.mp3": {
 "text": "fruta: fru… ta. ¡fruta!",
@@ -13655,8 +13655,8 @@
 "narrator/090de05295c4e5d2cbc599b954f20b8eba30c861.mp3": {
 "text": "Examen A0: 41 preguntas. Escucha, lee y elige. Sin ayudas.",
 "status": "f5",
-"score": 0.98,
-"tries": 1
+"score": 0.94,
+"tries": 2
 },
 "narrator/25edcf9b261048291e2065dee827023bfd6beeca.mp3": {
 "text": "Examen A1: 50 preguntas. Escucha, lee y elige. Sin ayudas.",
@@ -14309,8 +14309,8 @@
 "narrator/87704d1a9909017c7c0ac2b2394d95560eeaa2d4.mp3": {
 "text": "¿Cómo se juega? Examen A0: 41 preguntas. Escucha, lee y elige. Sin ayudas.",
 "status": "f5",
-"score": 0.95,
-"tries": 4
+"score": 0.93,
+"tries": 5
 },
 "narrator/71f7ea3becf60faff5f1b323c1d5467a078130d1.mp3": {
 "text": "Servicial. Hay fantasmas en el laberinto. ¿Me ayudas a buscar las palabras?",
@@ -14466,7 +14466,7 @@
 "text": "Un hombre le habla: Evangelista. Deja esta ciudad hoy. Hay una puerta angosta. Pasa.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "villagerF/75aa1772f8ab2c73683419dd7603f13d0b5eabad.mp3": {
 "text": "¡Dios te bendiga! «En el principio creó Dios los cielos y la tierra.» ¡Hasta mañana!",
@@ -14477,8 +14477,8 @@
 "villain/25434b0d2a9d767f39f825b7c817f77f87a44542.mp3": {
 "text": "Al suroeste, unas piedras viejas se hunden. Debajo hay una espada, y corta el doble.",
 "status": "f5",
-"score": 0.99,
-"tries": 1
+"score": 1.0,
+"tries": 2
 },
 "villagerM/0927e9937f310dc1b5105826ce195b3536491adf.mp3": {
 "text": "¿Bombas? Hay una roca rota junto al cruce de caminos. ¡Bum primero, preguntas después!",
@@ -14610,7 +14610,7 @@
 "text": "Un ojo de piedra guarda la entrada. Solo una flecha lo despierta. ¿Sin arco? Hay uno en el templo.",
 "status": "f5",
 "score": 1.0,
-"tries": 6
+"tries": 4
 },
 "narrator/6075879a4551278b75a257d9043f8b13b3bbe4d6.mp3": {
 "text": "«Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.»",
@@ -19214,7 +19214,7 @@
 "text": "bicho",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/877e2d5ed7fe6f1fe490dffe64504a7422571a20.mp3": {
 "text": "actor",
@@ -20504,7 +20504,7 @@
 "text": "echar",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 1
 },
 "narrator/daa3810633a2fdaf6b7c5ed98f46cff5af72084a.mp3": {
 "text": "mundo",
@@ -22069,7 +22069,7 @@
 "narrator/3c195c8b50d98000cf80bda9b934547f04d7c959.mp3": {
 "text": "lancha",
 "status": "f5",
-"score": 1.0,
+"score": 0.91,
 "tries": 2
 },
 "narrator/3dd7c4b21599ccbe29a2eecd798d0e460b9aebce.mp3": {
@@ -23156,7 +23156,7 @@
 "text": "champú",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "narrator/7c166f7cdb9e1cf4866a6a75e9d3b8e447f6d7c2.mp3": {
 "text": "recreo",
@@ -24614,7 +24614,7 @@
 "text": "parche",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/d70a0e6e6bfb8c6a99557e339215e9e93b21b9e1.mp3": {
 "text": "reptil",
@@ -33835,7 +33835,7 @@
 "narrator/f1bf1a18f0470ae7648608f1d30e68748d21c16b.mp3": {
 "text": "sospecha",
 "status": "f5",
-"score": 0.93,
+"score": 1.0,
 "tries": 1
 },
 "narrator/f233843d2531cf108187b0d31cfff0be0d2dadbc.mp3": {
@@ -40166,7 +40166,7 @@
 "text": "¿Qué fecha es hoy?",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 6
 },
 "narrator/7c5a1e68f5c037625dfc7406a3315d4911616507.mp3": {
 "text": "Examen de nivel B2",
@@ -46467,7 +46467,7 @@
 "text": "Hay una ventana a tu izquierda.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/9160a8d567951d579697e07edd4114890ea59415.mp3": {
 "text": "Esta linterna se está apagando.",
@@ -48848,8 +48848,8 @@
 "narrator/169634091292ad6589658ed1c41aa4559e83a4e3.mp3": {
 "text": "Aún estoy un poco enojado contigo.",
 "status": "f5",
-"score": 0.95,
-"tries": 1
+"score": 1.0,
+"tries": 2
 },
 "narrator/1a8afdc5367f5c3158e55929c103201683db4578.mp3": {
 "text": "Conducimos a lo largo de la costa.",
@@ -49569,7 +49569,7 @@
 "text": "Ahora mismo estoy un poco ocupada.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/f20bc89c53635c8e6142ea27905f9bf4566f626c.mp3": {
 "text": "Deja más espacio entre las líneas.",
@@ -53422,7 +53422,7 @@
 "text": "Hay un manantial en el centro del pueblo.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4
 },
 "narrator/2550762e5468d42032012d187f1f90a22693298e.mp3": {
 "text": "Algunos niños están jugando en la hierba.",
@@ -54754,7 +54754,7 @@
 "text": "Hay una sutil diferencia entre las dos palabras.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 2
 },
 "narrator/7db53de00420ec26e66e782fce5c00fa5f6e1481.mp3": {
 "text": "Los frescos de la catedral son muy interesantes.",
@@ -57574,7 +57574,8 @@
 "text": "¡Agáchate!",
 "status": "f5",
 "score": 1.0,
-"tries": 2
+"tries": 5,
+"note": "same take as \"Agáchate.\""
 },
 "narrator/6a3091e32d538d7cd3b5ef92b654ba7adef7760b.mp3": {
 "text": "¡Tormenta!",
@@ -59614,7 +59615,7 @@
 "text": "Agáchate.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 5
 },
 "narrator/f852336ac23c0ed6122152a3aa0da23124c2c529.mp3": {
 "text": "¡Entrega!",
@@ -66405,8 +66406,8 @@
 "narrator/143954b41ff813c9e55d6137117cf6a752632b11.mp3": {
 "text": "Agáchate bajo el tronco.",
 "status": "f5",
-"score": 0.96,
-"tries": 1
+"score": 1.0,
+"tries": 4
 },
 "narrator/18842adc53681642ed27670b635eb6d8bbd052f5.mp3": {
 "text": "Aterriza en el amanecer.",
@@ -66471,8 +66472,8 @@
 "narrator/47e2b4125f6bdb5e6d74aa12281abfa6ffe1565e.mp3": {
 "text": "Agáchate bajo las ramas.",
 "status": "f5",
-"score": 0.96,
-"tries": 1
+"score": 1.0,
+"tries": 3
 },
 "narrator/48a2e8b9eeb67f243ce328f6ba07a8399746a01d.mp3": {
 "text": "Entra en el primer piso.",
@@ -67179,7 +67180,7 @@
 "narrator/4504ff1798e2116c3546c81aa52277441220d892.mp3": {
 "text": "¡Agárrate! A la izquierda.",
 "status": "f5",
-"score": 0.94,
+"score": 1.0,
 "tries": 1
 },
 "narrator/45537df2b8536110d74f705dc0101087d662c608.mp3": {
@@ -68854,7 +68855,7 @@
 "text": "Agáchate y luego salta el hueco.",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/8a5cd6639cb95ed3c18dfdc66ecbacca10b593c6.mp3": {
 "text": "La riqueza viaja en carro. Sube.",
@@ -69189,8 +69190,8 @@
 "narrator/e26ccf841c8be340c3b2ebfcebbaa256edd40ece.mp3": {
 "text": "¡Rápido! Agáchate bajo la sábana.",
 "status": "f5",
-"score": 0.97,
-"tries": 1
+"score": 1.0,
+"tries": 7
 },
 "narrator/ef4bae2fb956b4520de66922184f723379620438.mp3": {
 "text": "Comparte la alegría. Toma el pan.",
@@ -72724,7 +72725,7 @@
 "text": "cachar",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 3
 },
 "narrator/17af0efd8be6b24217e348b196594f710d016454.mp3": {
 "text": "chiflar",
@@ -73232,6 +73233,690 @@
 },
 "narrator/86e55cccf029f83154f0db800cf51bf75b4ee5a9.mp3": {
 "text": "Mi abuela prepara pollo con mole.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7984346217c5ae7e45548d2424fd7e53809c2239.mp3": {
+"text": "une",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5c8a132d9362a8fa1079301df5775c566e08b130.mp3": {
+"text": "toma",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/da33b95ebe5c5c66944e7ea5501f361ebb952a88.mp3": {
+"text": "pisa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/71268ae0d03b58c5ac46e93cfb16119d28c2dedf.mp3": {
+"text": "salta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fe129f126a94f5c2a81bcd3c02ee2fcc50f7e8fb.mp3": {
+"text": "mueve",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5050deb1a1ac8209f8da6ecb5e4dee110b76195a.mp3": {
+"text": "apunta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8afac1f899544b930766940436ba49d2fe4709af.mp3": {
+"text": "mandil",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bb8815674603f8fa71153c3ad5400a18fd5ba1e1.mp3": {
+"text": "quiero",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/76f4c415e8ef09c7d7cfe65ad43eab8f99ac95a1.mp3": {
+"text": "aventar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0f410ad9ecde7b6547c7602a1dd3f782f1a39a7c.mp3": {
+"text": "taquería",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3e6628d19d9d27916936c00137d47accea10d6a8.mp3": {
+"text": "agáchate",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d673e44863c7536ec1dd994d8cb8626f7d42ddb2.mp3": {
+"text": "lonchera",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bbf0744d0c4be4218ea69b1a26a4d66bd2ce0805.mp3": {
+"text": "Espera aquí.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4f189bc5c6b74840044a02978ec787cf0cc8d520.mp3": {
+"text": "Dilo otra vez.",
+"status": "f5",
+"score": 0.93,
+"tries": 1
+},
+"narrator/855f61aa015eb81c49fd99d20c5bdbc29c8cae61.mp3": {
+"text": "Sí, quiero agua.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/234b315dcad7e5d20bd9a2a7491be6fcaa17f37e.mp3": {
+"text": "Suelta la cuerda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/decd7f8a7611409287c75fd01f879ddabec2cced.mp3": {
+"text": "Camina a la casa.",
+"status": "f5",
+"score": 0.93,
+"tries": 1
+},
+"narrator/efc47c4cb821fe7c46a8b229d06447d090832771.mp3": {
+"text": "Empuja la puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d4535db317b58c69bf2230ae16deaf2de1a68913.mp3": {
+"text": "Dispara la flecha.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d9878a3aa891be41c14e9a6013d9c1f3ac93b9c4.mp3": {
+"text": "Ella es mi hermana.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5235a33ceab97a4d09e39c61a867387c77276096.mp3": {
+"text": "Te mereces una medalla.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/388841d497c728b51cf09f87f104f21af51bb9a3.mp3": {
+"text": "El portero detuvo el penal.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/68249afd55a17e66cfabe1b6a4b2d437f9358c3d.mp3": {
+"text": "La coraza cuida el corazón.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ad24a8e4499d03bdcb2222d85d7b13c10ff61f6c.mp3": {
+"text": "Llevo fruta en mi lonchera.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3e471206afcf1a05a7dcf6a75f4a06182431a7d9.mp3": {
+"text": "¿Dónde puedo rentar un disfraz?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/602a638ad52dd00fbb301e68c55993a771b08f54.mp3": {
+"text": "Mi abuela vive en un condominio.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8ee94d50c0143e368b2484a9faed007b279e77e1.mp3": {
+"text": "Me asignaron una recámara nueva.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/561e24479d8d128279ef8375cc8deed9403065e2.mp3": {
+"text": "¿Te molesta si hago una sugerencia?",
+"status": "f5",
+"score": 0.94,
+"tries": 1
+},
+"narrator/5093c8df075244551c148e5aaf37142d0231dcd6.mp3": {
+"text": "jala",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/0f59ccf76511f51472352329784c7b65adbf124d.mp3": {
+"text": "entra",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1636532a0e36b83f71f8ba11107c5ec50ba52c7e.mp3": {
+"text": "corre",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1aa3593bc1bf8c3303f15d618091adf94de21fd4.mp3": {
+"text": "yelmo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/93f54b0cac29f5d9c656e0358e10f7441589d4d0.mp3": {
+"text": "fuera",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bfafeec1009377d8aebbc5f42e5636caa2433f0f.mp3": {
+"text": "ejote",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/44f9061c38cff740bd6caa00428f364362537e73.mp3": {
+"text": "saluda",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/80a3edb1f39b5661ea443ad26da4cfccfc544d41.mp3": {
+"text": "rentar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c8652593c6a088a36053567edac2880d2a9cfcca.mp3": {
+"text": "escucha",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cac46164fe6096269ee1861c23d09e2c637ca981.mp3": {
+"text": "esquiva",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/de6b32254a0ccdccdd8bb830d1e65525a17f652c.mp3": {
+"text": "toronja",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/69a6646cf29fa152a9ae073e51e44e83d37f261c.mp3": {
+"text": "muy bien",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5c4803bb5768f143f6654548ba07c42d825ce656.mp3": {
+"text": "Mueve la mesa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/25b7e6ca48c256344eb7ff242841f656e4955ed7.mp3": {
+"text": "Baja la colina.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/451520616b0b3edaa946199140784ebf9ae0e6a7.mp3": {
+"text": "Pisa la piedra.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/03462196cd4f2c7614ed9a119bb2fee1de395452.mp3": {
+"text": "Toma la manzana.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2e9e8b11b4ada2f2c59a3aea3e9e6bfb7842fb63.mp3": {
+"text": "Sigue el camino.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cda92332aa868b962b3285b90de77b9513bcf16f.mp3": {
+"text": "Une los dos puntos.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f26fdd2408c72077e3736cbb76dd02a212748e07.mp3": {
+"text": "Apunta a la estrella.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8bb74f2fb230c0bbaf586284c8b79c5d82cdccd5.mp3": {
+"text": "Mi disfraz es de león.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f9f7e2c86e183185cfe9bfb3fee03d18a8749a4f.mp3": {
+"text": "Quiero agua, por favor.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d0d032f76de856682f4e937abdb6bc11116a8415.mp3": {
+"text": "No debes aventar piedras.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/030c843276a76cd611a12e1efc8616899431acb3.mp3": {
+"text": "¿Quién va a pagar la renta?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0700d155e0d2e3b9e2758080fa605096ccd8d532.mp3": {
+"text": "Me gusta la sopa de chícharo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d4ba1a125f5c3634d92c31947eba0c06da7f15b8.mp3": {
+"text": "La próxima vez me toca manejar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/de97d8fa93855ac66929c1184877a971f975bd95.mp3": {
+"text": "Comparto la recámara con mi hermana.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5cd81234af7612bcb53d8d4f586446158ffd4552.mp3": {
+"text": "Nuestro equipo llevaba playeras rojas.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9ef436b5acca437c0b240583d02182ec0703f325.mp3": {
+"text": "Excava, infla las criaturas, rescata al minero y vuelve al elevador.",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/9bae9917cc1437c33822ab7785f8ffb553ea8c13.mp3": {
+"text": "cava",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/181a2259282de7bfc4dce61505b0800465ae961b.mp3": {
+"text": "elige",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/56326e48b4ec3d203ef52f922050db5aa56aa8b5.mp3": {
+"text": "rompe",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/92dd90c1a238d4996ed54efd5240a59167236301.mp3": {
+"text": "vuela",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/951616a7d06fe995513b62e4264df77bd46b8c6a.mp3": {
+"text": "penal",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/36816ba92035d08762fc0106fc3efdfb1ed419b2.mp3": {
+"text": "recoge",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ba28959ee7010a34db9cfed0688906b6b22890b9.mp3": {
+"text": "atrapa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cfb13a483154d36754925d1848bdf1ed1bf40530.mp3": {
+"text": "golpea",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3b21bfe99654a16373b554c6337fccf46fcca4fa.mp3": {
+"text": "playera",
+"status": "f5",
+"score": 0.92,
+"tries": 1
+},
+"narrator/97e56c0a6635ebc1f4bf3b4471a937e0c70cab81.mp3": {
+"text": "recámara",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7f0d055f4a962dead81bdc9ee32dda6566136fb5.mp3": {
+"text": "apapachar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/49c60a10b56cb3c05dfd833b8b07bafba79149bb.mp3": {
+"text": "Jala la cuerda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5f3b6a2ac612d9dc3979350e5284a90edd16e8a4.mp3": {
+"text": "Corre a la casa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cef1766899fe5745ca65e6a679595d7dd61d8d66.mp3": {
+"text": "¡Muy bien, amigo!",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3dc751ee201abc229663a3268cb70c179cb2e292.mp3": {
+"text": "Gira a la derecha.",
+"status": "f5",
+"score": 0.94,
+"tries": 1
+},
+"narrator/752b7934a9d8440a3a3a588eb9bbe3712cdab876.mp3": {
+"text": "Saluda a tu amigo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7550b6d5745e479de09999c39da1e6a7d602873c.mp3": {
+"text": "Esquiva la piedra.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fbd6294a2e62294fdcb7980efc39361f1668be2d.mp3": {
+"text": "Escucha la música.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/79c5fc34c59236200bc84b4ae10393b40a493c21.mp3": {
+"text": "El perro está fuera.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d6ce37e099c911ee9dd03aae724ef041e7defa8f.mp3": {
+"text": "Lleva el agua a la casa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fcc6eb69531f42478faeb9de1021135b6a62302f.mp3": {
+"text": "Te estás contradiciendo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6947a51b1582fc5899fcd351f7946fab78457ec2.mp3": {
+"text": "El yelmo cuida la cabeza.",
+"status": "f5",
+"score": 0.96,
+"tries": 4
+},
+"narrator/09316a499115a51554bf8adf8516aa2d6f9d87f1.mp3": {
+"text": "Mi papá cocina con mandil.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/89d736515ea9eee75389699f2b32223e33a950ef.mp3": {
+"text": "Hoy cenamos en la taquería.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1e9b028f6f17537e0f68624390c0fcd430ee7df3.mp3": {
+"text": "La toronja es un poco amarga.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e46c22a733d27a9f05d4255179795dd3536c9d60.mp3": {
+"text": "Compramos ejotes en el mercado.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e1d82c03e72b41f3886710b2b13049e39df932db.mp3": {
+"text": "Mi papá sabe conducir un tractor.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/74f701835edda0a8a710fa005e138192e44f63ef.mp3": {
+"text": "El betabel pinta las manos de rojo.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7b9711fc646fd11ac992e2156415dae32b4252eb.mp3": {
+"text": "¿Cómo se juega? Excava, infla las criaturas, rescata al minero y vuelve al elevador.",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/29c4eeaed4721a5ff21d53bffc2a62cb56f2d3e6.mp3": {
+"text": "sí",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ce349ca7dcf0a2a0460398a8cbea5fe953f20bdd.mp3": {
+"text": "ella",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e0a343e5430e4a064f17b0d9f65602bca5285a8c.mp3": {
+"text": "sube",
+"status": "f5",
+"score": 0.86,
+"tries": 1
+},
+"narrator/bbbed3796e46532aebe94d043e8adb72a8266e19.mp3": {
+"text": "renta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c7cdada649a4d7a332ab09f6e517390aa91b5726.mp3": {
+"text": "busca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5d0362dfac76b63e7469648d931bdc288ade21ec.mp3": {
+"text": "empuja",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/96861eb587c6f7eeaeaef53f68effaad7b9ae502.mp3": {
+"text": "camina",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ba7a7f8f6f62da5c881b23180e0a8c61eba4c6e5.mp3": {
+"text": "coraza",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e050612f44a2e391f84e7094ef44b527b352ad6b.mp3": {
+"text": "suelta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/57f391a76595fafcb8397f10f1490e5f51035b9f.mp3": {
+"text": "betabel",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a1c2629fc884641bd78a877064f7b683a7cbd187.mp3": {
+"text": "dispara",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/58cc153eddc4226d0d05e3d1528f94df4a2872ee.mp3": {
+"text": "otra vez",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6601c45bf15ca249378e3d69f6e5d8c7dba0f0d8.mp3": {
+"text": "chícharo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e550d9a0645c3b3777f02781d26cbdbed97e059b.mp3": {
+"text": "condominio",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1de1c921a99b1bf18b2a8dff955e8966f407d0b1.mp3": {
+"text": "Mira la luna.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ea94927be373c2a05bf3a4fdf342716fee06103a.mp3": {
+"text": "Ven a mi casa.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/48c80792c41f9b3ce51d9561a996d9531e538601.mp3": {
+"text": "El pájaro vuela.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9cb6867a55ea60570b2662e7b04ecc4223fe28b4.mp3": {
+"text": "Elige una puerta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bbbf656e1070013b1dcae00822d1ab9b05c24bdd.mp3": {
+"text": "Recoge la moneda.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/beb473e838a861ae63f0beaff155c16d12498844.mp3": {
+"text": "Golpea el tambor.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9c1486ba589cce8e49c38510c817c57d39f33cae.mp3": {
+"text": "Cava en la tierra.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3e9272a6a9519fca7a4db83fe5551fd819688de6.mp3": {
+"text": "Vimos una comedia romántica.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8c78a06fe1c14859b47a56047153e24b687c6a30.mp3": {
+"text": "A menudo canto en la regadera.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/abaab22c12be1df2f29a10adbd5beb33a97db1de.mp3": {
+"text": "¿Quieres ir al teatro esta tarde?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a17312552b9870f814d42e0730dccbb556cb9bc2.mp3": {
+"text": "Puedes elegir el libro que quieras.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2b6115032edc3a036a915ac0cba77fde68e4b714.mp3": {
+"text": "Estoy buscando una casa para rentar.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4b72f0ec3ac3032b54ab8a06f166cc925b3852ac.mp3": {
+"text": "Come todas las galletas que quieras.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4bac8591ea2e751a1f55ffa4e2b2c9600e07988c.mp3": {
+"text": "¿Por qué te gustan tanto las ardillas?",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9f4fd903b474da3b4c13da91fae9e898103a128d.mp3": {
+"text": "A mi abuela le gusta apapachar a sus nietos.",
 "status": "f5",
 "score": 1.0,
 "tries": 1
