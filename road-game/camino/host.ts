@@ -99,9 +99,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const heardLine=(line:string)=>!!host.voiced?.(line)
  const say=(line:string,how:Say='word',done?:()=>void)=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48][course.id]
+ const pace=[2.32,2.48,1.34][course.id]
  const light=pairs&&!!pace&&!!host.recall
  if(light)seenStage=true
+ if(side)s.finishAfterFlight=light
  s.paired=pairs
  // Keep the two introductory roads forgiving without letting coin
  // pickups pay for guessing every sign. Falls are still recoverable.
@@ -132,7 +133,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   const flight=host.recall!(order.map(i=>words[i]),false)
   const final=host.recall!(words.slice(-5),true)
   const missed=host.recall!([...missedWords].filter(w=>!words.slice(-5).includes(w)),true)
-  enterFlight([...flight,...missed,...final],true)
+  if(!enterFlight([...flight,...missed,...final],true)&&side)game.finish()
  }
  function openGateway(){
   stops.delete(s.n)
@@ -158,6 +159,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
    arriving=!finale;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
+   if(finale&&side){game.finish();return}
    if(finale&&view){
     // Keep the earned sunrise through touchdown, even on a quick exit.
     flash=1
@@ -166,7 +168,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     melting=1;meltFrom=performance.now()
     if(!side)target=s.x
    }
-   if(view&&side&&heardLine(game.zone().name)){sceneName=game.zone().name;sceneTime=2.6;say(sceneName,'call')}
+   if(view&&side&&!light&&heardLine(game.zone().name)){sceneName=game.zone().name;sceneTime=2.6;say(sceneName,'call')}
    if(!pairs)say(game.task()[0])
   })
   return true
@@ -499,18 +501,18 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   // Show the thumb cue immediately. A short automatic follow-through
   // (milk smashing the boxes, for instance) needs no second command.
   if(light&&!extra){
-   const move=game.goal()?.move
+   const move=side?game.goal()?.[3]:game.goal()?.move
    const automaticBread=course.id===1&&s.n===0&&!s.phase
    // Announce the throw as soon as the bread is in hand. Only light
    // its button at throwing distance, after the child has heard it.
-   if(!move||automaticBread||returning||s.phase>0&&!now.press.length&&move!=='toss')now.es=''
+   if(!move||automaticBread||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss')now.es=''
   }
   lastCue=now
   const b=controls().s as any,label=String(b.nearLabel||'').toLowerCase()
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<.12)return;spoken=key;still=quiet=0
-   if(light&&!extra&&(returning||!game.goal()||s.n>=5&&!now.press.length))return
+   if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(seconds-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,seconds);say(now.es,'task');return}
@@ -629,7 +631,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
 
    // Carry the leap into the approach. Picking a sign already steers
    // the pilgrim: a new press is only needed to change course.
-   const coasting=light&&!extra&&target!==null
+   const coasting=light&&!side&&!extra&&target!==null
    if(!script&&!coasting&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls() as any).s.v<=0&&!(controls() as any).s.y){target=null;acc=0;rest.on=true;break}
    rest.on=false;seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s as any).halo>0&&(touched||seconds>12))(s as any).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
    if(script){play();if(!script)break}else controls().step(1/120,move,held)
