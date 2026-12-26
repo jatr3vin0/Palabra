@@ -480,7 +480,12 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
     if(f===2&&i%2===1)at(x+size*2.2,y-size*2.46,size*.009,()=>draw('lamp'));
    }
   }
-  still=false;if(painted)dimRoom('court',!s.lit,'#1b0f33',.3);
+  still=false
+  if(painted){
+   // Warm hall, blue balcony, clock tower, green garden light and dawn.
+   const shade=['#612342','#192e63','#2d154b','#126458','#f18424'][s.room]
+   dimRoom('court',!s.lit||s.room===4,shade,s.room===4?.16:.24)
+  }
   for(const [x,y,bit] of [[24,0,1],[49,0,2],[34,4,4],[39,8,8],[24,4,16],[57,0,32]]){
    at(X(x),Y(y),size*.017,()=>draw(s.locks&bit?'arch':'door'));
    if(s.locks&bit&&s.dir<0)text('← ↓',X(x),seen(Y(y+2.65)),size*.68,cream);
@@ -711,7 +716,12 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   for(let i=0;i<v*2;i++)oval(i*size*.5,Y(s.water+.05*Math.sin(i+t*4)),.37*size,.085*size,'#d9fffc');
   for(let j=0;j<22;j++)oval(j*73%W,Y((t+j*.17)%3),2,2,cream)
  }
- if(s.boat)paint(s.x,s.y-(s.vehicle==='raft'?.8:0),s.vehicle);
+ if(s.boat&&s.court&&painted&&painter){
+  const angle=(s.x-10)*Math.PI/32
+  c.save();c.translate(X(s.x),Y(s.y)+size*.96)
+  c.rotate(-Math.cos(angle)*.29);c.scale(-1,1)
+  painter.prop(c,'plane',size*3.35,size*1.6,t);c.restore()
+ }else if(s.boat)paint(s.x,s.y-(s.vehicle==='raft'?.8:0),s.vehicle);
  if(s.boost&&!s.charge)box(X(s.x-1),Y(s.y+2),size*2*s.boost/.8,6,yellow);
  const [tx,ty,art,op,arg]=goal(),gx=riding?s.x:tx+s.pushed;
  if(op==="loop"){const ready=s.x>tx+(arg!-tx)*.87;paint(arg!,ty,"dock",2);if(s.loop){paint(s.x,s.y-.51,"raft",1.7);text(ready?"¡Salta!":"Espera",X(s.x),seen(Y(s.y+2.4)),19,ready?"#91ff94":cream)}}

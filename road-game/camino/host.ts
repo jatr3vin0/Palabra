@@ -100,7 +100,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const heardLine=(line:string)=>!!host.voiced?.(line)
  const say=(line:string,how:Say='word',done?:()=>void)=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
  const courier=()=>light&&course.id===4&&s.n===0&&!extra
@@ -506,6 +506,11 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   // (milk smashing the boxes, for instance) needs no second command.
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
+   if(s.court&&s.n===0){
+    // The bell launches the plane almost immediately. Call the
+    // destination while the child is approaching, not after takeoff.
+    now.es=s.boat||move==='walk'?'':'Sube al avión.'
+   }
    if(courier()){
     now.grip='✋'
     if(move==='deliver')now.es='Dáselo a la paloma.'
@@ -528,7 +533,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<.12)return;spoken=key;still=quiet=0
-   if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length))return
+   if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!(s.court&&s.n===0)))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(seconds-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,seconds);say(now.es,'task');return}
