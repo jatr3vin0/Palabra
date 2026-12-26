@@ -38,7 +38,7 @@
 | gemas | ✓ | ⚠ | | | gemas: ten different levels, breach the tower and free the doves |
 | escuadron | ✓ | ⚠ | | | escuadron: ten different levels, recruit the carrier escort and strike the core |
 | comecocos | ✓ | ⚠ | | | comecocos: ten different levels, bite into side chambers and reverse the hunt |
-| tunel | ✓ | | | | tunel: own sounds, clean field |
+| tunel | ✓ | ⚠ | | | tunel: ten different levels, drill through ten cores and escape the spike ring |
 | selva | ✓ | | | | selva: own sounds, clean field |
 | flipper | ✓ | | | | flipper: own sounds, clean field |
 | comando | ✓ | | | | comando: own sounds, clean field |
@@ -59,6 +59,7 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Túnel, sound.ts:47–51,68–73. WebKit cold L10 reached the core blast and exit. No named boombig or warp starts. Include those in warmup. The stock inspector at L1 sideways also missed a clipped lower answer before my fix. Check the physical radius against the viewport bottom, not only the center.
 - Comecocos L5, sound.ts:47–51,68–73. Lose a heart then take three correct pictures. WebKit showed the heart flying and the HUD refill, but no named bell start in the cold run. Include bell in warmup.
 - Comecocos L10. At 15/16 on hermano I chose the scene of two children instead of the boy with an arrow beside a grey sibling. Confirmed the latter is pictos-atlas.json hermano [1202,5]. Consider separating these pictures for beginners or enlarging the arrow at atlas scale. The redirection to the selected picture and loss of one heart were correct.
 - Escuadrón L10, sound.ts:47–51,68–73. In a fresh WebKit win there was no named gong buffer start at boss entry. Repeated missions in a single page started gong from L2. Please include the arrival sound in the warmup.
@@ -1110,3 +1111,28 @@ Cold WebKit victory logged 16 complete word playbacks, no overlap, 38–375 ms t
 An additional planner run with one intentional mistake every five calls won 12/30 and lost every run from L5 up. Added a single recovery per board on a three-word streak after damage. Watched cruza carry the heart up the ice maze and lives rise from two to three. The new bell request did not produce a named playback in that cold test (sound.ts:47–51). Retest with the same mistakes won 30/30, with one heart at L10. Planner runs use the maze graph and are separate from round three. Real-time wins and losses on 1/5/10 both ways reviewed before the recovery addition. Final reckless retest cost 16 crash hearts in six runs with no wins.
 
 Post-recovery blind replay 0/500 wins, zero accidental answers. WebKit taps and phone each 10/10 with atlas preflight correction. Reviewed all 40 screens and both refreshed sheets.
+
+### Túnel · round two
+
+Five repeated profiles over the same blue sky. A tap on cinturón drilled well, but the stationary ship kept firing during listening. Bug tracking alone accidentally scored in nine of 100 armored trials. Worse, on levels 1, 3, 4 and 5 an action at the exit with an unused burst restarted the wave two levels higher without a fresh goal. Considered a timed race, linking pairs of ports and a core siege. Chose the siege because diving down the named rail should visibly dismantle the obstacle in the center, then give the player a clean exit.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Circular asteroid, straight climbers and an open exit|yes|67|3|
+|2|Open mountain V, crystal and splitting jets|yes|63|3|
+|3|Mine shaft with square edges and electric warnings|yes|74|3|
+|4|Triangular ruins mix splitting, shocks and lane changes|yes|70|3|
+|5|Crab in a deep reef with spike builders|yes|80|3|
+|6|Diamond space station and bending rails|yes|76|3|
+|7|Open planetary horseshoe with sweeper lanes|yes|85|3|
+|8|Four-lobed circuit and alternating exit spikes|yes|81|3|
+|9|Six volcanic lobes and paired spike growth|yes|89|3|
+|10|Five-point night spiral and violet guardian, final drill clears the swarm|yes|85|3|
+
+Tap to lock, or steer and press the burst button on the chosen rail. Steering alone cannot claim a port. The strategy uses the same action and keeps the original blind chase. No accidental answers in 100 armored retests. Repeated directions initially skipped rails before arrival. Fixed the turn threshold, then 420/420 contract cases in three successive pairs. Final layout build 140/140, no src diagnostics or inspector, stretch, NOPIC or FAST flags. Reviewed the two final sheets and wins and losses at 1/5/10 both ways. Six reckless runs cost ten crash hearts, no wins. Two three-word recovery opportunities allowed 30/30 planner wins with a miss every five calls.
+
+Pressing during descent now clears the selected spike. Replayed all ten exits, same enemy count before and after pressing. In WebKit I selected camino at 15/16 and saw the violet dragon burst, the red spikes rise and my rail stay green. Two 35-second waits with rotation preserved both taps and all three hearts on all levels during development. The inspector missed a bottom clip in landscape. Shifted the sockets inward, docked the ship alongside and tapped por favor at the bottom. A separate 741×323 WebKit check of 565 three-plate frames across all levels measured at least 12.9 px margin and 26 px between plates.
+
+WebKit logged 808/808 nonzero buffers in running contexts. Cold win had 16/16 complete word playbacks without overlap (28–414 ms start delay under load). Servo, glass, field, zapbig and thunder started. Core explosion and exit warp flagged above.
+
+WebKit tap and phone each 10/10 with atlas preflight correction. Reviewed all 40 phone shots.

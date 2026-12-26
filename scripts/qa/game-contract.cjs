@@ -689,8 +689,11 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
             to = Math.round(b.a);
           }
         }
-        if (charges && !dive && bugs.some((m) => m.d > 0.78)) input();
-        if (live && !blind && wait > 1.28) to = ports[pick()];
+        if (charges && !dive && (!live || blind) && bugs.some((m) => m.d > 0.78)) input();
+        if (live && !blind && wait > 1.28) {
+          to = ports[pick()];
+          if (state.target === to && state.tapped < 0 && Math.abs(diff(to)) < 0.15 && wait >= 3.7) input();
+        }
         if (dive) to = spikes.findIndex((s) => !s);
         if (Math.abs(diff(to)) > 0.42) input(diff(to) > 0 ? "right" : "left");
       } else if (id === "ciempies") {
