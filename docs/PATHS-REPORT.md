@@ -4,7 +4,7 @@
 | 02 El Pantano del Desánimo | ✓ | review | — | — | bad88632 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
 | 03 La Aldea de la Moralidad | ✓ | review | — | — | 69b80457 | 5·5·3·6·7·6 | 8·9·8·8·7·8 | 24/24 |
 | 04 El Monte Sinaí | ✓ | review | — | — | 38146911 | 4·4·3·6·6·6 | 8·9·8·8·7·8 | 24/24 |
-| 05 La Puerta Estrecha | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
+| 05 La Puerta Estrecha | ✓ | review | — | — | 12d6283b | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
 | 06 La Casa del Intérprete | ✓ | — | — | — | dc9c07a6 | — | — | 25/25 |
 | 07 La Sala del Polvo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
 | 08 El Cuarto de Pasión y Paciencia | ✓ | — | — | — | dc9c07a6 | — | — | 21/24 |
@@ -145,6 +145,13 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The little light from the projector has friends. They guide the pilgrim home to the narrow gate.
 - Replay — Try the low tunnel and the upper path across the garden wall. Go back for the shard between the two springs.
 - Before — Beautiful gardens, but the same long brown strip runs through all five. A crossing shot costs a heart after the alarm and two crashes drown the coach. 315.9 seconds with 29 timing failures.
+- After — One jump delivers the map. Each drum beats on landing. The shield stops the volley. The garden changes from spring green to gold to night.
+- Checks — Both films and timelines, 225–226 s, 38% speech, 25 decisions and 33 gates. Six matches, 18 guessing losses and six wild runs in the first pass. Retested touch delivery in both browsers and orientations after simplifying it.
+- 1–3 — The two signs agree with the bar. Guessing loses. Mistakes show the correction in place.
+- 4–6 — All 25 heard at least three times. Short calls leave room for the drums and the rescue. Tomorrow needs a child test.
+- 7–9 — Flying with the fireflies as the gate lights up is the part I would tell someone about. Five gardens finally look different.
+- 10–12 — Clear hero and short calls. I would return for the upper wall and try to keep the shield.
+- Open — The gate still fades briefly back to the path before the prize.
 
 ## Bugs
 
