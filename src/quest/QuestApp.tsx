@@ -103,6 +103,7 @@ export function QuestApp(): ReactNode {
   const [dpadOn, setDpadOn] = useState(false);
   const [missionsOpen, setMissionsOpen] = useState(false);
   const [worldMap, setWorldMap] = useState(false);
+  const [walking, setWalking] = useState(false);
   const [world, setWorld] = useState(false); // the map of the whole journey
   const levelPicked = useRef(false);
   const roadRef = useRef<number | null>(null);
@@ -136,13 +137,13 @@ export function QuestApp(): ReactNode {
 
   // ---------------------------------------------------------------- engine
   /** The pilgrim has just reached station i: story beats of the journey. */
-  const arrive = useCallback((i: number) => {
+  const arrive = useCallback((i: number, announced = false) => {
     atRef.current = i;
     hub.current?.refresh();
     const st = STATIONS[i];
     if (st.id === "cruz" && S().stage < 1) { const sv = S(); sv.stage = Math.max(sv.stage, 1) as 1; commit(); setCross("story"); sayAll([T.cross, T.crossArmor]); re(); }
     else if (i === STATION_COUNT - 1) { setCeleste(true); say(T.celeste); }
-    else say(st.es);
+    else if (!announced) say(st.es);
     if (toGames.current) { toGames.current = false; hub.current?.setFrozen(true); setStation(i); } // a trip taken for the games there: they open on arrival
   }, []);
 
@@ -167,6 +168,7 @@ export function QuestApp(): ReactNode {
     const pt = pendingTravel.current; pendingTravel.current = null;
     const h: MapScene = new MapScene(
       {
+        moving: setWalking,
         station: (i) => { h.setFrozen(true); setStation(i); atRef.current = i; say(STATIONS[i].es); },
         road: (k) => { h.setFrozen(true); setBarrier(k); say(canTravelOn(k) ? T.roadReady : T.roadClosed); if (LIVE_PATHS.has(k)) loadPaths().catch(() => {}); },
         locked: () => say(T.stationLocked),
@@ -177,8 +179,22 @@ export function QuestApp(): ReactNode {
     );
     hub.current = h;
     e.setScene(fullView(h));
-    if (pt) { h.centerOn(pt.from); h.setFrozen(true); window.setTimeout(() => h.travelTo(pt.to, () => { h.setFrozen(false); arrive(pt.to); }), 700); }
-    else h.centerOn(h.at);
+    if (pt) {
+      h.centerOn(pt.from); h.setFrozen(true);
+      const name = STATIONS[pt.to];
+      const announce = name.id !== "cruz" && pt.to < STATION_COUNT - 1;
+      let landed = false, heard = !announce, finished = false;
+      const finish = () => {
+        if (finished || !landed || !heard || h !== hub.current) return;
+        finished = true;
+        window.clearTimeout(fallback);
+        setWalking(false); h.setFrozen(false); arrive(pt.to, announce);
+      };
+      const spoken = () => { heard = true; finish(); };
+      const fallback = window.setTimeout(spoken, 8000); // allow progress even if the network hangs
+      h.travelTo(pt.to, () => { landed = true; setWalking(true); finish(); });
+      if (announce) say(name.es, spoken);
+    } else { setWalking(false); h.centerOn(h.at); }
     setScreen("hub");
     setPrompt(null);
     setHud(null);
@@ -483,7 +499,7 @@ export function QuestApp(): ReactNode {
     .sort((a, b) => (s.last[a.id] ?? 0) - (s.last[b.id] ?? 0))
     .slice(0, 4);
   const onPath = screen === "play" && pathRun;
-  const showHubControls = screen === "hub" && station == null && barrier == null && !shop && !path && !missionsOpen &&
+  const showHubControls = screen === "hub" && !walking && station == null && barrier == null && !shop && !path && !missionsOpen &&
     !settings && !cross && !celeste && !meet && !daily && !world && !album && !parent && !league && !rest && !picker && !letter;
   const exitGame = () => { stopSpeaking(); goHub(); };
 

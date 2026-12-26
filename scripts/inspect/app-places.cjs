@@ -9,6 +9,7 @@ const tests={
   world:['[data-place="4"]','[data-place="2"]','[aria-label="Volver"]'],
   shop:['[data-slot=sword]','[data-slot=helmet]','[data-slot=shield]'],
   full:['[data-slot=sword]','[data-slot=breastplate]'],
+  arrival:['[aria-label=Abrir]','button:has-text("Genial")','[data-stage=result] .pal-next','.pal-next'],
   gate:[],palace:['[aria-label=Armadura]'],village:[],settings:['[data-voice-speed]','.pal-card button:has-text("Mando")','.pal-card button:has-text("Borrar progreso")','dialog button:has-text("Volver")'],
   chest:['[aria-label=Abrir]','button:has-text("Genial")'],
   parent:[...('1234')].map(d=>'.pal-card button:text-is("'+d+'")').concat('[data-keep=page]'),
@@ -55,11 +56,17 @@ async function main(){
     await p.waitForTimeout(350)
     await p.evaluate(k=>{
       const q=__quest
-      if(k==='cards'){q.save().basics=1;q.setRoute(0);q.road(0)}
+      if(k==='arrival'){q.fresh(0);q.save().basics=1;q.path(0)}
+      else if(k==='cards'){q.save().basics=1;q.setRoute(0);q.road(0)}
       else if(k==='station')q.openStation(2)
       else if(['win','lose'].includes(k))q.play('parejas',undefined,undefined,2)
       else if(k!=='road')q.engage(k==='full'?'shop':k==='collection'?'album':k)
     },k)
+    if(k==='arrival'){
+      await p.waitForFunction(()=>window.__path?.win)
+      await p.evaluate(()=>__path.win())
+      await p.locator('[data-stage=chest]').waitFor()
+    }
     if(['win','lose'].includes(k)){
       await p.waitForFunction(()=>__quest.ready()&&__quest.session())
       await p.evaluate(win=>{

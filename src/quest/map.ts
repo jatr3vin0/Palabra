@@ -28,7 +28,7 @@ const zoom = () => (stage.wide ? 1.42 : 1);
 /** How much of the road the glass shows, along it: upright the road climbs the screen, sideways it runs from left to right. */
 const reach = () => (stage.wide ? (stage.r - stage.l) / zoom() : stage.b);
 
-export type MapHooks = { station(i: number): void; road(k: number): void; locked(i: number): void; palace(): void };
+export type MapHooks = { moving(on: boolean): void; station(i: number): void; road(k: number): void; locked(i: number): void; palace(): void };
 
 /** What grows and stands beside the road in each land (paintings, art.ts), with its height. */
 export const DECOR: Record<string, Array<[string, number]>> = {
@@ -85,7 +85,7 @@ export class MapScene implements Scene {
   refresh(): void { this.prog = STATIONS.map((_, i) => { const p = stationProgress(i); return [p.learned, p.total] as [number, number]; }); this.progT = this.t; }
   centerOn(i: number): void { this.cam = this.aim(nodeY(i)); }
   /** Walk the pilgrim along the road from station `from` to `to`, then call done. */
-  travelTo(to: number, done: () => void): void { this.walking = false; this.snapTo = -1; this.travel = { from: Math.round(this.u), to, t: 0, done }; }
+  travelTo(to: number, done: () => void): void { this.hooks.moving(true); this.walking = false; this.snapTo = -1; this.travel = { from: Math.round(this.u), to, t: 0, done }; }
   /** The Palace Beautiful, beside the furthest stop, on the side with more room. */
   castle(): Pt { const y = nodeY(this.route); if (!stage.wide) return this.spot(y + 30, pathX(y) < 360 ? 305 : -305); const p = this.spot(y); return { x: p.x - 150, y: Math.min(stage.b - 26, p.y + 268) }; }
   stationAt(p: Pt): number {
@@ -137,7 +137,7 @@ export class MapScene implements Scene {
     if (tr) {
       tr.t += dt / Math.min(3, 0.7 + 0.45 * Math.abs(tr.to - tr.from));
       this.cam += (this.aim(lerp(nodeY(tr.from), nodeY(tr.to), clamp(tr.t, 0, 1))) - this.cam) * Math.min(1, dt * 4);
-      if (tr.t >= 1) { this.at = tr.to; this.u = tr.to; this.travel = null; tr.done(); }
+      if (tr.t >= 1) { this.at = tr.to; this.u = tr.to; this.travel = null; this.hooks.moving(false); tr.done(); }
     }
   }
   private pilgrimPos(): { x: number; y: number; walk: number } {
