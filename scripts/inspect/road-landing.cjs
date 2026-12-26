@@ -88,6 +88,14 @@ const path=require('node:path')
     await p.waitForFunction(()=>__path.run.state().word==='la cadena'&&__path.run.state().picking,null,{timeout:10000})
     assert.deepEqual(await p.evaluate(()=>[answers.length,__path.run.state().lives]),[1,lives])
    }
+   if(k===7){
+    // No hold and no hand press. Follow the one lit jump button.
+    const jump=p.locator('button[aria-label="Saltar"].pal-lit')
+    await jump.waitFor({timeout:9000})
+    await jump.tap()
+    await p.waitForFunction(()=>__path.run.state().word==='me llamo'&&__path.run.state().picking,null,{timeout:7000})
+    assert.equal(await p.evaluate(()=>answers.length),1)
+   }
    if(k===1){
     const throwBread=p.locator('button[aria-label="Acción"].pal-lit')
     await throwBread.waitFor({timeout:8000})

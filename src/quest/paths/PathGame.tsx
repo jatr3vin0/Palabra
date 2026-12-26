@@ -130,7 +130,13 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   const playing = !!st && !st.portal && !st.cards && !st.busy && !paused, pads = !!st && !st.cards && !paused; // the buttons stay in place through a change of scene, and a thumb that is held down keeps holding
   const act = pads && st.portal ? "✋" : st?.grip || "✋";
 
-  const press = (d: Dir) => { notifyUserGesture(); eng.current?.dpadHeld.add(d); }, release = (d: Dir) => { eng.current?.dpadHeld.delete(d); };
+  const press = (d: Dir) => {
+    notifyUserGesture();
+    eng.current?.dpadHeld.add(d);
+    // An entire tap can fall between PadScene updates. Start the jump
+    // immediately. The path treats repeated true values as one press.
+    if (d === "up") run.current?.input.setJump(true);
+  }, release = (d: Dir) => { eng.current?.dpadHeld.delete(d); };
   /** On the first three roads a hand shows the button that is wanted now: nobody has told a beginner what a pad is. */
   const hand = (on: boolean) => on && k < 3 && <span aria-hidden className="pal-hand pointer-events-none absolute -bottom-1 right-0 leading-none" style={{ fontSize: u * 0.42 }}>👆</span>;
   const button = (d: Dir, name: string, look: string, on: boolean, wideBy: number, face: ReactNode) => (
