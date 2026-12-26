@@ -8,7 +8,7 @@
 | aviones | ✓ | ✓ | ✓ | | aviones: lead the flagship and rescue a lost pilot |
 | piedras | ✓ | ✓ | ✓ | | piedras: light the next raft prize and bank a rescue |
 | simon | ✓ | ✓ | ✓ | | simon: show buffered beats and reward a clean comeback phrase |
-| frases | ⚠ | ⚠ | | | frases: ten different levels, ring the crossing bell to brace the next bridge |
+| frases | ⚠ | ⚠ | ✓ | | frases: distinguish the crossing bell from stored protection |
 | ahorcado | ⚠ | ⚠ | | | ahorcado: ten different levels, spell the rescue and land the balloon on a moving deck |
 | laberinto | ✓ | ⚠ | | | laberinto: ten different levels, break the final seal |
 | empuja | ✓ | ✓ | | | empuja: ten different levels, power the freight lift |
@@ -1652,3 +1652,7 @@ Picking pictures alone lost at 5/8, 4/12 and 5/16. The first raft needs a clear 
 ### simon
 
 A third miss ended the palace at 12/16. A complete phrase of three or more after a loss now restores one heart once. A blue rim counts buffered strikes without revealing their correctness. Replayed the spoken sequence from say events after the hand signal, tapping the current drum centers. This avoids a stale last caption being read twice. L1/5/10 wins 46/66/92 s with 3/2/1 hearts and 1/2/3 errors. Both sheets, no FAST, 28 contracts passed.
+
+### frases
+
+The small bell under the train looked tappable once collected. In fact tapping it stalled the first replay. Changed the stored bonus to a shield, leaving only the moving bell to tap. Repeated the first phrase with the speaker, followed say calls by touching the painted car text in sentence order, and intentionally started every fifth phrase incorrectly. Collected the bell during the crossing. WebKit L1/5/10 wins 47/70/79 s with 3/2/1 hearts, 1/2/3 mistakes. A new phrase can be free on first exposure.

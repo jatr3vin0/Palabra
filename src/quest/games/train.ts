@@ -445,7 +445,7 @@ export const frases: GameDef = mission({
           if (c.hintOn && i === filled && !wait) text(g, words[i], x, rail - 18 - width() * 0.23, Math.min(26, width() * 0.26), "#ffe37a");
         }
         g.restore();
-        if (shield && !wait) art(g, "bell", 118, rail + 52, 82);
+        if (shield && !wait) art(g, "shieldball", 118, rail + 41, 64);
         if (speed > 3) for (let i = 0; i < 9; i++) line(g, ((i * 173 + t * 1500) % 900) - 120, 150 + i * 34, ((i * 173 + t * 1500) % 900) - 10, 150 + i * 34, "#ffffff66", 4);
         // Yard
         if (!floor(g, YARDS[level - 1], stage.l, 590, stage.r - stage.l, stage.b - 590, { size: 380, dim: 0.16 })) slab(g, -20, 590, 760, 430, look.yard, 0);
