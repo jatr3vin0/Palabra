@@ -2,10 +2,11 @@
  * Persistent state for the quest world:
  *  - MASTERY: one per-word record shared by EVERY game. Armor perks never touch it.
  *  - SAVE: the pilgrim (look, coins, gear), story stage, per-game stars.
- * localStorage only; corrupt data falls back to fresh state, never a crash.
+ * Written and kept safe by keep.ts: what is damaged comes back from a copy before the game starts.
  */
 import { ALL_WORDS, BY_ID, MUNDO, TWIN, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
 import { clash } from "./clash";
+import { put } from "./keep";
 export { clash } from "./clash";
 import { GAP, load, MASTERED_BOX, isNew, newCard, newPerTen, plan as srsPlan, review, stageOf as cardStage, type Card } from "./srs";
 import { STATION_COUNT, stationWords, unlockedWords, STATIONS } from "./stations";
@@ -67,13 +68,7 @@ function read<T>(k: string, fresh: () => T): T {
     return fresh();
   }
 }
-function write(k: string, v: unknown): void {
-  try {
-    localStorage.setItem(k, JSON.stringify(v));
-  } catch {
-    /* private mode / full — progress just won't persist */
-  }
-}
+const write = (k: string, v: unknown): void => { put(k, v); }; // keep.ts makes room and keeps the copies
 
 // ---------------- mastery ----------------
 /** Cards are written to storage at most once per 600 ms (and when the page is hidden/closed): with 5,000 words the whole map is ~0.5 MB, too heavy to re-serialise on every answer. */
@@ -293,6 +288,8 @@ export function S(): Save {
   }
   return save;
 }
+/** Something came back from a copy (keep.ts): read it all again. */
+export function rereadStore(): void { save = null; mastery = null; }
 export function commit(): void {
   write(SK, S());
 }

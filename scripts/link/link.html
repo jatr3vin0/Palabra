@@ -72,7 +72,7 @@ const get=(k,d)=>{try{return JSON.parse(L.getItem(k))??d}catch{return d}},put=(k
 const swap=want=>{if(!L)return;const cur=get('pv-mode','tester');if(cur===want)return;const keys=Object.keys(L).filter(k=>!k.startsWith('pv-')),old={};for(const k of keys)old[k]=L.getItem(k);put('pv-'+cur,old);for(const k of keys)L.removeItem(k);for(const[k,v]of Object.entries(get('pv-'+want,{})))L.setItem(k,v);put('pv-mode',want)};
 let mode='';
 const load=m=>new Promise(ok=>{if(mode){ok(mode===m);return}mode=m;swap(m);const s=document.createElement('script');s.type='module';s.crossOrigin='';s.src='./assets/@@JS';document.body.append(s);const t=setInterval(()=>{if(window.__quest){clearInterval(t);ok(true)}},60)});
-const journey=async fresh=>{if(fresh&&L){swap(mode||get('pv-mode','tester'));if(get('pv-mode','tester')==='journey'){for(const k of Object.keys(L))if(!k.startsWith('pv-'))L.removeItem(k)}else L.removeItem('pv-journey')}put('pv-started',1);
+const journey=async fresh=>{if(fresh&&L){swap(mode||get('pv-mode','tester'));if(get('pv-mode','tester')==='journey'){for(const k of Object.keys(L))if(!k.startsWith('pv-'))L.removeItem(k);L.setItem('palabra.quest.erased','1')}else put('pv-journey',{'palabra.quest.erased':'1'})}put('pv-started',1);
  if(mode==='tester'){put('pv-go',1);location.reload();return}
  $('ps').textContent='Opening…';await load('journey');$('pm').hidden=true};
 let sure=0;$('pn').onclick=()=>{if(get('pv-started',0)&&Date.now()>sure){sure=Date.now()+5000;$('pn').textContent='Tap again to erase this journey and start over';setTimeout(()=>{if(!mode)$('pn').textContent='Start over from the first road'},5000);return}journey(true)};$('pc').onclick=()=>journey(false);

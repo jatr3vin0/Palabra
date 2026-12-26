@@ -6,12 +6,14 @@
  */
 import { Fit } from "./Fit";
 import { Card } from "./Card";
+import { KeepPanel } from "./KeepPanel";
+import { erase } from "./keep";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Art, GUEST, Pic } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
-import { S, resetAll, route } from "./store";
-import { E, events, flushEngage, flushEvents, now, resetEngage, saveEngage, weekKey } from "./engage/state";
+import { S, route } from "./store";
+import { E, events, now, saveEngage, weekKey } from "./engage/state";
 import { CFG } from "./engage/config";
 import { STATES, rarityOf, stateIndex } from "./engage/mastery";
 import { craft, goldenActive, type Grant } from "./engage/rewards";
@@ -267,7 +269,7 @@ export const limitReached = (): boolean => { const l = E().parent.limitMin; retu
 
 // ---------------------------------------------------------------- parent panel (PIN-gated)
 export function ParentPanel({ onClose }: { onClose: () => void }) {
-  const e = E(), [authed, setAuthed] = useState(false), [pin, setPin] = useState(""), [msg, setMsg] = useState(""), [, force] = useState(0), [confirm, setConfirm] = useState(false);
+  const e = E(), [authed, setAuthed] = useState(false), [pin, setPin] = useState(""), [msg, setMsg] = useState(""), [, force] = useState(0), [confirm, setConfirm] = useState(false), [keep, setKeep] = useState(false);
   const has = !!e.parent.pin;
   const key = (d: string) => {
     const p = (pin + d).slice(0, 4); setPin(p); setMsg("");
@@ -280,7 +282,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
     return (
       <Card>
         <div className="text-center"><div className="text-[56px]">👪</div><div className="text-[34px] font-extrabold text-slate-800">{has ? "Para padres" : "Crea un PIN"}</div>
-          <Gl en={has ? "For parents" : "Create a PIN"} className="!text-center" />
+          
           <div className="my-3 text-[44px] font-extrabold tracking-[0.4em] text-slate-700">{"●".repeat(pin.length)}{"○".repeat(4 - pin.length)}</div>
           {msg && <div className="text-[22px] font-bold text-rose-600">{msg}</div>}
           <div className="mx-auto grid w-[260px] grid-cols-3 gap-2">{["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"].map((d, i) => d === "" ? <div key={i} /> : (
@@ -289,33 +291,29 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
       </Card>
     );
   }
+  if (keep) return <KeepPanel onClose={() => setKeep(false)} />;
   const wk = weekKey(), learned = e.weekMastered.week === wk ? e.weekMastered.ids : [];
   let sec = 0; const since = now() - 7 * 864e5; for (const ev of events()) if (ev.k === "session-end" && ev.t >= since && typeof ev.c === "number") sec += ev.c;
   const T = (on: boolean, f: () => void) => <button className={`${btn} ${on ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-600"} !px-5 !py-1`} onClick={() => { f(); saveEngage(); force((x) => x + 1); }}>{on ? "Sí" : "No"}</button>;
-  const download = () => {
-    flushEngage(); flushEvents();
-    const blob = new Blob([JSON.stringify({ engage: E(), events: events(), mastery: JSON.parse(localStorage.getItem("palabra.quest.mastery.v1") ?? "{}") }, null, 1)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "palabra-datos.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  };
   return (
     <Card>
-      <div className="text-center"><div className="text-[40px] font-extrabold text-slate-800">👪 Para padres</div><Gl en="For parents" className="!text-center" /></div>
-      <div className="mt-3 rounded-2xl bg-slate-50 p-3"><div className="text-[24px] font-extrabold text-slate-800">Esta semana<Gl en="This week" /></div>
+      <div className="text-center"><div className="text-[40px] font-extrabold text-slate-800">👪 Para padres</div></div>
+      <div className="mt-3 rounded-2xl bg-slate-50 p-3"><div className="text-[24px] font-extrabold text-slate-800">Esta semana</div>
         <div className="text-[22px] font-semibold text-slate-700">🕒 <span className="tabular-nums">{Math.round(sec / 60)}</span> min · 🥾 <span className="tabular-nums">{Math.round(e.milesTotal)}</span> · 🎴 <span className="tabular-nums">{Object.values(e.words).filter((x) => x.col).length}</span> · 📅 <span className="tabular-nums">{e.days}</span> · 🔥 <span className="tabular-nums">{e.ws.n}</span></div>
-        <div className="mt-1 text-[20px] font-bold text-slate-600">Palabras nuevas que ya conoce<Gl en="New words now known" /></div>
+        <div className="mt-1 text-[20px] font-bold text-slate-600">Palabras nuevas que ya conoce</div>
         <div className="mt-1 flex max-h-[150px] flex-wrap gap-1 overflow-y-auto">{learned.length ? learned.map((id) => { const w = BY_ID[id]; return w ? <span data-own key={id} className="rounded-full bg-emerald-100 px-3 py-0.5 text-[20px] font-bold text-emerald-800">{w.es}{S().immersion < 2 ? <span data-en className="ml-1 text-[14px] opacity-70">{w.en}</span> : null}</span> : null; }) : <span className="text-[20px] text-slate-400">—</span>}</div>
-        <div className="mt-2 text-[20px] font-bold text-indigo-700">Usen estas palabras hoy en casa.<Gl en="Use these words at home today." /></div></div>
+        <div className="mt-2 text-[20px] font-bold text-indigo-700">Usen estas palabras hoy en casa.</div></div>
       <div className="mt-3 grid grid-cols-[1fr_auto] items-center gap-2 text-[24px] font-bold text-slate-700">
-        <div>Liga y rivales<Gl en="League and rivals" /></div>{T(e.parent.competition, () => { e.parent.competition = !e.parent.competition; })}
-        <div>Peregrinos fantasma<Gl en="Ghost pilgrims" /></div>{T(e.parent.ghosts, () => { e.parent.ghosts = !e.parent.ghosts; })}
-        <div>Límite diario<Gl en="Daily limit" /></div>
+        <div>Liga y rivales</div>{T(e.parent.competition, () => { e.parent.competition = !e.parent.competition; })}
+        <div>Peregrinos fantasma</div>{T(e.parent.ghosts, () => { e.parent.ghosts = !e.parent.ghosts; })}
+        <div>Límite diario</div>
         <button className={`${btn} bg-slate-100 text-slate-700 !px-4 !py-1`} onClick={() => { const o = [null, 20, 30, 45, 60], i = o.indexOf(e.parent.limitMin); e.parent.limitMin = o[(i + 1) % o.length]; saveEngage(); force((x) => x + 1); }}>{e.parent.limitMin ? `${e.parent.limitMin} min` : "—"}</button>
       </div>
-      <div className="mt-1 text-[18px] font-semibold text-slate-500">Sin liga, el juego sigue completo. Sin notificaciones, nunca.<Gl en="Without the league the game is still complete. No notifications, ever." /></div>
+      <div className="mt-1 text-[18px] font-semibold text-slate-500">Sin liga, el juego sigue completo. Sin notificaciones, nunca.</div>
       <div className="mt-3 flex flex-wrap justify-center gap-2">
-        <button className={`${B2} !text-[22px]`} onClick={download}>⬇ Datos</button>
+        <button data-keep="page" className={`${B2} !text-[22px]`} onClick={() => setKeep(true)}>💾 Copias</button>
         {!confirm ? <button className={`${B2} !text-[22px] !text-rose-700`} onClick={() => setConfirm(true)}>🗑 Borrar todo</button>
-          : <button className={`${btn} bg-rose-600 text-white !text-[22px]`} onClick={() => { resetAll(); resetEngage(); location.reload(); }}>¿Seguro? Borrar</button>}
+          : <button className={`${btn} bg-rose-600 text-white !text-[22px]`} onClick={() => { void erase(true).finally(() => location.reload()); }}>¿Seguro? Borrar</button>}
         <button className={B1} onClick={onClose}>Listo</button>
       </div>
     </Card>

@@ -2,6 +2,7 @@
  * Persistent state of the engagement layer: local-first (no account, nothing leaves the device), one key, tolerant of corrupt data.
  * Plus the append-only event log (counts and ids only — never free text, never location).
  */
+import { put } from "../keep";
 import { CFG } from "./config";
 
 export type WordX = {
@@ -83,8 +84,10 @@ export function saveEngage(): void {
 }
 export function flushEngage(): void {
   if (timer) { clearTimeout(timer); timer = null; }
-  try { if (st && typeof localStorage !== "undefined") localStorage.setItem(KEY, JSON.stringify(st)); } catch { /* full / private mode */ }
+  if (st) put(KEY, st);
 }
+/** Something came back from a copy (keep.ts): read it all again. */
+export function rereadEngage(): void { st = null; log.length = 0; loaded = false; }
 export function resetEngage(): void { st = fresh(); log.length = 0; flushEngage(); try { localStorage.removeItem(EV); } catch { /* */ } }
 if (typeof window !== "undefined") {
   window.addEventListener("pagehide", () => { flushEngage(); flushEvents(); });
@@ -125,5 +128,5 @@ export function track(k: string, a?: string, b?: string | number, c?: number): v
 }
 export function flushEvents(): void {
   if (evTimer) { clearTimeout(evTimer); evTimer = null; }
-  try { if (typeof localStorage !== "undefined") localStorage.setItem(EV, JSON.stringify(log)); } catch { /* */ }
+  put(EV, log);
 }

@@ -37,10 +37,11 @@ import { say, Told } from "./Told";
 import { emoReady } from "./emo";
 import { isNew } from "./srs";
 import { pieces } from "./gloss";
-import { canTravelOn, commit, cefrNow, metCount, currentUnit, ladder, markSeen, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, unlockedCount, weakWords, type Gear } from "./store";
+import { canTravelOn, commit, flushMastery, cefrNow, metCount, currentUnit, ladder, markSeen, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, unlockedCount, weakWords, type Gear } from "./store";
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
+import { copyNow, erase, stay } from "./keep";
 import { music, musicOn, musicState, musicSwitch } from "./music";
 import { captions } from "./games/caption";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
@@ -240,6 +241,7 @@ export function QuestApp(): ReactNode {
   // The music follows the player: one piece for each kind of place (music.ts).
   const place = screen === "boot" || screen === "title" ? "map" : pathRun ? `road:${pathRun.k}` : cross ? "cross" : celeste ? "city" : worldMap ? "game:aventura" : meet?.game ? `game:${meet.game}` : screen === "play" || screen === "result" ? `game:${curGame}` : screen === "palace" || shop || forge ? "palace" : screen === "village" ? "village" : "map";
   useEffect(() => { music(place); }, [place]);
+  useEffect(() => { if (screen === "result") stay(); }, [screen]); // there is something to lose now
   const lost = useRef<string | null>(null); // the game he has just lost: the words that beat him are shown once more
   const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1, told = false) => {
     const e = eng.current, def = GAME_BY_ID[id];
@@ -387,7 +389,7 @@ export function QuestApp(): ReactNode {
     if (S().gender) goHub();
     else { e.setScene(fullView(new TitleScene())); setScreen("title"); }
     (window as unknown as { __quest: unknown }).__quest = {
-      music: musicState, play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true), launch: startGame, hub: goHub, engine: e,
+      music: musicState, copyNow: () => { commit(); flushMastery(); return copyNow(); }, play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true), launch: startGame, hub: goHub, engine: e,
       session: () => e.session, solve: () => (e.session?.scene ?? e.scene)?.solve?.(), save: S,
       scene: () => e.scene, games: GAMES.map((g) => g.id), silenced: () => [...silenced], captions, tell: say, gear: giveGear, fresh: (at: number) => { resetAll(); resetEngage(); Object.assign(S(), { gender: "boy", route: at, cross: true, basics: at ? 1 : 0 }); for (let i = 0; i < at; i++) for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } commit(); }, known: (id: string) => !isNew(rec(id)), met: (line: string) => pieces(line).map((p) => [p.es, p.word ? (isNew(rec(p.word.id)) ? 0 : 1) : 2]), plates: platesNow, sounds: soundLog, words: ALL_WORDS, ready: () => e.ready,
       arrive: (i: number) => arrive(i), learn: (i: number) => { for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } hub.current?.refresh(); }, villages: VILLAGES, stations: STATIONS, route: () => route(), openStation: (i: number) => { hub.current?.setFrozen(true); setStation(i); atRef.current = i; }, travel: (k: number) => { startRoad(k); },
@@ -867,7 +869,7 @@ export function QuestApp(): ReactNode {
 function EraseButton() {
   const [sure, setSure] = useState(false);
   useEffect(() => { if (!sure) return; const h = window.setTimeout(() => setSure(false), 6000); return () => window.clearTimeout(h); }, [sure]);
-  return <button className={`${btn} !text-[20px] ${sure ? "bg-rose-600 text-white" : "bg-rose-100 text-rose-700"}`} onClick={() => { if (!sure) { setSure(true); say("¿Borrar todo el progreso?"); return; } resetAll(); resetEngage(); window.location.reload(); }}>{sure ? "¿Borrar todo el progreso?" : "Borrar progreso"}</button>;
+  return <button className={`${btn} !text-[20px] ${sure ? "bg-rose-600 text-white" : "bg-rose-100 text-rose-700"}`} onClick={() => { if (!sure) { setSure(true); say("¿Borrar todo el progreso?"); return; } void erase().finally(() => window.location.reload()); }}>{sure ? "¿Borrar todo el progreso?" : "Borrar progreso"}</button>;
 }
 /** The painted icon of one armor piece at a tier (falls back to the piece\'s emoji). */
 /** The painted portrait of the hero at his current stage (falls back to the drawn hero while art is missing). */
