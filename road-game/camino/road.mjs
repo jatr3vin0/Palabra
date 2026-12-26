@@ -320,8 +320,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
     c.save();c.translate(x,foot+f*f*570);c.globalAlpha=Math.min(1,f*6,5*(1-f))
     painter.prop(c,'lily',67+f*153,158,s.t);c.restore()
    }
-  }
-  if(forge&&painter){
+  }else if(forge&&painter){
    const open=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/.91):0
    const fed=setup.finale?Math.max(0,sparks-(s.phase==='hit'&&s.right?1-portalEase(age/.42):0)):0
    c.save();c.translate(L,T);painter.back(c,FW,FH,8,0,Math.sin(s.t*.42)*72,.35)
