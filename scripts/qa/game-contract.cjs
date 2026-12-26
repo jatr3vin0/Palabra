@@ -418,7 +418,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           if (pits.some(b => hero.x >= b.x && hero.x <= b.end))
             throw Error("Supply stop over pit");
           hold(0, 0);
-          if (!read) input(focus === (blind ? 0 : pick()) ? undefined : "up");
+          if (!read) input(focus === (blind ? (floor ?? 0) : (pick() + state.shift) % choices) ? undefined : "up");
         } else if (zone) {
           const delta = (zone === 1 ? ledgeX : 150 + 210 * ((room + level) % 3)) - px;
           hold(
@@ -1166,6 +1166,7 @@ if (require.main === module)
             // Keep the existing blind probes and camp each thermal or winch floor.
             if (id === "justa" || id === "invasores" || id === "neon" || id === "campanas" || id === "escuadron")
               for (const floor of [0, 1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
+            if (id === "selva") for (const floor of [1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "conecta") cases.push({ id, level, test: "C", pack: "normal", lane: 2 });

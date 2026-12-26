@@ -39,7 +39,7 @@
 | escuadron | ✓ | ⚠ | | | escuadron: ten different levels, recruit the carrier escort and strike the core |
 | comecocos | ✓ | ⚠ | | | comecocos: ten different levels, bite into side chambers and reverse the hunt |
 | tunel | ✓ | ⚠ | | | tunel: ten different levels, drill through ten cores and escape the spike ring |
-| selva | ✓ | | | | selva: own sounds, clean field |
+| selva | ✓ | ⚠ | | | selva: ten different levels, break the guardian shield with a drone convoy |
 | flipper | ✓ | | | | flipper: own sounds, clean field |
 | comando | ✓ | | | | comando: own sounds, clean field |
 | meteoros | ✓ | | | | meteoros: own sounds, clean field |
@@ -59,6 +59,7 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Selva L10, src/quest/data/pictos-atlas.json (single line). For ganó I picked the child on a podium, lost a heart and was shown the runner crossing the tape. Avoid this pairing. sound.ts:47–51,68–73, two cold WebKit wins lacked named jet, zapbig, boombig and stepgrass starts. Preload the kit and special effects before play.
 - Túnel, sound.ts:47–51,68–73. WebKit cold L10 reached the core blast and exit. No named boombig or warp starts. Include those in warmup. The stock inspector at L1 sideways also missed a clipped lower answer before my fix. Check the physical radius against the viewport bottom, not only the center.
 - Comecocos L5, sound.ts:47–51,68–73. Lose a heart then take three correct pictures. WebKit showed the heart flying and the HUD refill, but no named bell start in the cold run. Include bell in warmup.
 - Comecocos L10. At 15/16 on hermano I chose the scene of two children instead of the boy with an arrow beside a grey sibling. Confirmed the latter is pictos-atlas.json hermano [1202,5]. Consider separating these pictures for beginners or enlarging the arrow at atlas scale. The redirection to the selected picture and loss of one heart were correct.
@@ -1136,3 +1137,24 @@ Pressing during descent now clears the selected spike. Replayed all ten exits, s
 WebKit logged 808/808 nonzero buffers in running contexts. Cold win had 16/16 complete word playbacks without overlap (28–414 ms start delay under load). Servo, glass, field, zapbig and thunder started. Core explosion and exit warp flagged above.
 
 WebKit tap and phone each 10/10 with atlas preflight correction. Reviewed all 40 phone shots.
+
+### Selva · round two
+
+Tapping falda recruited a drone and then left me firing into a crate with no movement cue. Every pair of starts repeats the scenery and the same two jumps. The last robot can die before its first volley while the flag still says 2/3. A blind armored player pressing for the bottom crate won 15/100. Considered escorting a wagon, rebuilding fallen bridges and a convoy that combines its fire against a shielded guardian. Chose the convoy. The drones already change flight height by word and should deliver the last shot together.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Jungle waterfall, reduced first patrol and a single opening gap|yes|93|3|
+|2|Camp timber, wasps and beetle, second gap and beam|yes|88|2|
+|3|Ruins, stone terraces and bat patrols|yes|91|3|
+|4|Sunset owls, brick road, offset central climb|yes|86|3|
+|5|Lagoon jellyfish and crab siege|yes|88|3|
+|6|Snowy peaks, jet patrols and blue dragon|yes|84|3|
+|7|Lava ledges and weaving bats|yes|88|3|
+|8|Mine, metal catwalks and split volleys|yes|83|3|
+|9|Night owls, timber ramps and violet dragon|yes|85|3|
+|10|Flower fields over lava, alien patrol and combined jet strike|yes|85|3|
+
+Directional cues, changing patrols and jumps, staggered drones and a protected last pickup. The camera now keeps the guardian clear of the choices. I tapped da at L10 and van at L5, saw the convoy strike and the flag reach 3/3. Delayed the score until the explosion clears. Rotating a third identical target position cut blind wins to 0/300. Two limited repairs for three clean pickups after damage raised periodic-error wins from 9 to 30/30. Revisit the forgiving late stages with human reaction delays.
+
+180/180 contracts, six field checks, no-picture, stretch, reckless and both ten sheets checked. WebKit taps and phone 10/10 each with corrected atlas preflight. Reviewed 40 phone frames and 12 normal-speed outcomes before final score timing adjustment. Cold L10 replay completed 25/25 voice calls without overlap, up to 956 ms latency. Special effects requested but missing starts flagged above.
