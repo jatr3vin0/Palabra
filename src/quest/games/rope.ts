@@ -1,7 +1,7 @@
 // El Ahorcado Amable: a friend hangs from balloons above a crocodile. Pop the letters of the word to
 // lift them; a letter that is not in the word costs a balloon and drops them toward the jaws.
 import { art, fill, scene, who } from "./paint";
-import { rows as glass, shaped } from "../stage";
+import { rows as glass, shaped, stage } from "../stage";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -55,7 +55,7 @@ export function rescue(c: GameCtx) {
     code = "",
     used = new Set<string>(),
     balloons: Balloon[] = [],
-    cols = 5,
+    warned = false,
     done = 0,
     wait = 0,
     complete = false,
@@ -69,7 +69,7 @@ export function rescue(c: GameCtx) {
     red = 0,
     shake = 0,
     calm = 0,
-    pops = 0,
+    nextPop = 0,
     streak = 0;
   let crow: { x: number; y: number; vx: number; vy: number; hit: number } | undefined,
     crowIn = 5;
@@ -77,7 +77,8 @@ export function rescue(c: GameCtx) {
   const boss = () => done === c.goal - 1;
   const shown = (i: number) => !alphabet.includes(code[i]) || used.has(code[i]);
   const unfinished = () => Array.from(code).findIndex((_, i) => !shown(i));
-  const rows = () => Math.ceil(balloons.length / cols);
+  const columns = () => Math.max(5, Math.ceil(balloons.length / (stage.wide ? 2 : 3)));
+  const rows = () => Math.ceil(balloons.length / columns());
   function begin() {
     used = new Set();
     complete = false;
@@ -89,11 +90,12 @@ export function rescue(c: GameCtx) {
     c.setPrompt({ say: w.es, sub: "♫" });
     c.say(w.es);
     const need = [...new Set(Array.from(code).filter((k) => alphabet.includes(k)))],
-      size = Math.max(level > 6 ? 15 : 10, Math.ceil((need.length + 3) / cols) * cols); // full rows
+      size = Math.max(level > 6 ? 15 : 10, Math.ceil((need.length + 3) / 5) * 5); // full rows
     // Likely letters make better decoys than Q, X or W.
     const extra = shuffle(Array.from("AEIOURSNTLCDMPBGVFH").filter((k) => !need.includes(k))).slice(0, size - need.length);
     balloons = shuffle([...need, ...extra]).map((k, i) => ({ k, hue: (i * 3 + done) % 7, pop: 0, bad: false }));
-    glass.now = [130, rows() > 2 ? 780 + (rows() - 1) * (rows() > 3 ? 98 : 118) : 960];
+    glass.now = [130, 985];
+    warned = false;
     cursor = 0;
     pace = 0;
     lift = 0.74;
@@ -101,15 +103,17 @@ export function rescue(c: GameCtx) {
   }
   begin();
   function spot(i: number): Pt {
-    const row = Math.floor(i / cols),
-      col = i % cols,
-      gap = rows() > 3 ? 98 : rows() > 2 ? 118 : 164,
-      y = (rows() > 2 ? 704 : 716) + row * gap;
-    let x = 76 + col * 142;
-    if (zone === 1 || zone === 4) x = ((((x + (row % 2 ? -1 : 1) * t * (16 + level * 2.4)) % 710) + 710) % 710) + 5;
-    if (zone === 2) x += Math.sin(t * 1.5 + row) * 42;
-    if (zone === 3) x += Math.sin(t * 1.1 + i * 2) * 16;
-    return { x, y: y + Math.sin(t * 2 + i * 1.7) * 8 + (zone === 3 ? Math.cos(t * 1.1 + i * 2) * 20 : 0) };
+    // Keep the same letters and their order when rotating. Drift within
+    // the space left around each row instead of wrapping across an edge.
+    const cols = columns(), row = Math.floor(i / cols), col = i % cols;
+    const n = Math.min(cols, balloons.length - row * cols);
+    const gap = Math.min(138, 694 / n);
+    const home = 360 + (col - (n - 1) / 2) * gap;
+    const sway = zone === 1 || zone === 4 ? Math.sin(t * (0.7 + level * 0.05) + row * Math.PI)
+      : zone === 2 ? Math.sin(t * 1.5 + row) : zone === 3 ? Math.sin(t * 1.1 + row) : 0;
+    const amp = stage.wide ? 22 : Math.min(20, 350 - (n - 1) * gap / 2 - 55);
+    const y = rows() === 2 ? 726 + row * 170 : 699 + row * 119;
+    return { x: home + sway * amp, y: y + Math.sin(t * 2 + i * 1.7) * (zone === 3 ? 8 : 4) };
   }
   // A lighthouse sweeps the night levels; letters outside the beam are dim.
   const beam = () => 360 + 330 * Math.sin(t * 0.9);
@@ -122,12 +126,17 @@ export function rescue(c: GameCtx) {
     wait = win ? 2.1 : 2.2;
     crow = undefined;
     if (win) {
-      if (lift > 0.75) c.extraCoins += 2;
+      if (lift > 0.75) {
+        c.extraCoins += 2;
+        c.sfx("coins", { vol: 0.5 });
+      }
+      c.sfx("jump", { vol: 0.58 });
       done++;
       lift = 1;
       c.fx.burst(300, 300, "#fff7c1", 36);
       if (done >= c.goal) c.fx.confetti(c.W);
     } else {
+      c.sfx("splash");
       snap = 1.2;
       red = 0.9;
       shake = 0.6;
@@ -140,7 +149,10 @@ export function rescue(c: GameCtx) {
     const p = spot(i);
     b.pop = 0.001;
     used.add(b.k);
-    pops++;
+    if (performance.now() >= nextPop) {
+      c.sfx("pop", { vol: 0.52, pan: (p.x - 360) / 520 });
+      nextPop = performance.now() + 132;
+    }
     bits.add(p.x, p.y, colors[b.hue], 9, 0.9, 0.7);
     if (code.includes(b.k)) {
       streak++;
@@ -150,7 +162,6 @@ export function rescue(c: GameCtx) {
         c.extraCoins++;
         c.fx.popup(p.x, p.y - 40, "✦ +1", "#ffe37a");
       }
-      c.sfx("pop");
       if (unfinished() < 0) resolve(true);
     } else {
       b.bad = true;
@@ -159,7 +170,7 @@ export function rescue(c: GameCtx) {
       snap = 0.5;
       red = 0.45;
       shake = 0.35;
-      c.sfx("bad");
+      if (lift > 0) c.sfx("wood", { vol: 0.64 });
       bits.add(basket().x, basket().y - 90, "#ff6b6b", 9);
       if (lift <= 0) resolve(false);
     }
@@ -188,15 +199,20 @@ export function rescue(c: GameCtx) {
       }
       return;
     }
-    if (calm <= 0) lift -= dt / ((40 - level * 1.7) * (boss() ? 0.7 : 1));
-    if (zone >= 3 && calm <= 0) {
+    if (!warned && lift < 0.35) {
+      warned = true;
+      c.sfx("growl", { vol: 0.54 });
+    }
+    if (calm <= 0 && used.size) lift -= dt * c.calm / ((40 - level * 1.7) * (boss() ? 0.7 : 1));
+    if (zone >= 3 && calm <= 0 && used.size) {
       if (!crow && (crowIn -= dt) <= 0) {
         crowIn = 8 - level * 0.2;
         const s = Math.random() < 0.5 ? -1 : 1;
+        c.sfx("flip", { vol: 0.56, pan: s * 0.65 });
         crow = { x: s < 0 ? -40 : 760, y: 210 + Math.random() * 60, vx: -s * 105, vy: 0, hit: 0 };
       }
       if (crow) {
-        crow.x += crow.vx * dt;
+        crow.x += crow.vx * dt * c.calm;
         crow.y += crow.vy * dt;
         if (crow.hit) {
           crow.vy += 900 * dt;
@@ -344,7 +360,7 @@ export function rescue(c: GameCtx) {
     line(g, 128, 226, 128, 180, "#6b452b", 6);
     slab(g, 58, 214, 140, 140, "#6b452b", 18);
     slab(g, 65, 221, 126, 126, "#fff6dc", 14);
-    c.item(g, w, w.emoji ? "w2p" : "w2e", 128, 284, 92);
+    c.item(g, w, w.emoji ? "w2p" : "w2e", 128, 284, 108, { box: 121 });
     // word
     const word = Array.from(answer),
       cell = Math.min(72, 690 / word.length),
@@ -360,6 +376,12 @@ export function rescue(c: GameCtx) {
       else if (c.hintOn && unfinished() === i) text(g, k, x, 600, cell * 0.6, "#e8a63f", "#fff6dc");
       else line(g, x - cell * 0.22, 618, x + cell * 0.22, 618, "#c9b88a", 5);
     });
+    for (const f of flights)
+      if (f.age < 0.4) {
+        const q = f.age / 0.4;
+        text(g, f.k, f.x + (left + f.to * cell - f.x) * q, f.y + (600 - f.y) * q - Math.sin(q * Math.PI) * 60, 58, "#ffe37a");
+      }
+    bits.draw(g);
     // balloons
     balloons.forEach((b, i) => {
       if (b.pop) return;
@@ -367,33 +389,21 @@ export function rescue(c: GameCtx) {
         dim = zone === 4 && Math.abs(p.x - beam()) > 170 && !wait;
       line(g, p.x, p.y + 56, p.x + Math.sin(t * 3 + i) * 8, p.y + 84, "#ffffff88", 3);
       shaped(g, p.x, p.y, () => {
-      const ball = !dim && art(g, "ball" + ["red", "yellow", "green", "blue", "violet"][b.hue % 5], p.x, p.y, 118);
+      const ball = art(g, "ball" + ["red", "yellow", "green", "blue", "violet"][b.hue % 5], p.x, p.y, stage.wide ? 144 : Math.min(108, 700 / columns()), { alpha: dim ? 0.58 : 1 });
       if (!ball) oval(g, p.x + 3, p.y + 6, 55, 58, "#00000033");
       if (!ball) oval(g, p.x, p.y, 54, 57, dim ? "#33406a" : colors[b.hue]);
       poly(g, dim ? "#33406a" : ["#c43a30", "#e0a322", "#35a03a", "#58a8e0", "#7d43c0"][b.hue % 5], p.x - 9, p.y + 68, p.x + 9, p.y + 68, p.x, p.y + 54);
       if (!dim && !ball) oval(g, p.x - 18, p.y - 24, 13, 17, "#ffffff77");
-      text(g, b.k, p.x, p.y + 3, 54, dim ? "#7d8bbd" : "#ffffff", dim ? "#1b2447" : "#3a2030");
+      text(g, b.k, p.x, p.y + 3, 54, dim ? "#e4edff" : "#ffffff", dim ? "#1b2447" : "#3a2030");
       }, 1.08);
       if (keyed && i === cursor) ring(g, p.x, p.y, 66, "#ffffff");
     });
-    for (const f of flights)
-      if (f.age < 0.4) {
-        const q = f.age / 0.4;
-        text(g, f.k, f.x + (left + f.to * cell - f.x) * q, f.y + (600 - f.y) * q - Math.sin(q * Math.PI) * 60, 58, "#ffe37a");
-      }
-    bits.draw(g);
-    if (!pops && !keyed && !wait) {
-      // Point at any balloon of the first word: the picture and the voice name it.
-      const i = balloons.findIndex((b) => code.startsWith(b.k)),
-        p = spot(Math.max(0, i));
-      text(g, "👆", p.x + 26, p.y + 62 + Math.sin(c.t * 6) * 9, 54);
-    }
     dread(g, Math.max(red * 0.8, !wait && lift < 0.3 ? 0.3 + 0.12 * Math.sin(t * 9) : 0));
     g.restore();
   }
   function step(d: Dir) {
     keyed = true;
-    const n = balloons.length;
+    const n = balloons.length, cols = columns();
     if (d === "left" || d === "right") cursor = (cursor + (d === "right" ? 1 : n - 1)) % n;
     else {
       const j = cursor + (d === "down" ? cols : -cols);
@@ -420,14 +430,14 @@ export function rescue(c: GameCtx) {
         crow.vy = -240;
         c.extraCoins++;
         c.fx.popup(crow.x, crow.y - 30, "✦ +1", "#ffe37a");
-        c.sfx("pop");
+        c.sfx("coin");
         return;
       }
       let best = -1,
         d = 74;
       balloons.forEach((b, i) => {
         const q = spot(i),
-          e = Math.hypot(q.x - p.x, q.y - p.y);
+          e = Math.hypot(q.x - p.x, (q.y - p.y) * (stage.wide ? 0.48 : 1));
         if (!b.pop && e < d) {
           d = e;
           best = i;
@@ -451,7 +461,7 @@ export function rescue(c: GameCtx) {
       popped: balloons.map((b) => !!b.pop),
       spots: balloons.map((_, i) => spot(i)),
       code,
-      cols,
+      cols: columns(),
       cursor,
       pace,
       lift,
