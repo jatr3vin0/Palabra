@@ -627,16 +627,20 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (Math.abs(gate - 148) < 127) dest = centre + (gateY > centre ? -105 : 105);
         if (bolts.some((b) => b.bad && b.x > x && b.x < x + 106 && Math.abs(b.y - dest) < 41))
           dest += dest < centre ? 72 : -72;
-        if (couriers.length && approach > 2.8) dest = blind ? couriers[0].y + 76 : couriers[pick()].y;
+        if (couriers.length && approach > 2.8) {
+          dest = blind ? couriers[0].y + 76 : couriers[pick()].y;
+          // Align the hull, then press the same dash key as the player.
+          if (!blind && Math.abs(y - dest) < 34) input();
+        }
         if (Math.abs(tx - 140) > 9) input(tx > 140 ? "left" : "right");
         if (Math.abs(ty - dest) > 9) input(ty > dest ? "up" : "down");
-        if (
+        if ((!couriers.length || blind) && (
           (bank === 2 && !state.missile) ||
           (bank === 3 && !state.spread) ||
           (bank === 4 && !state.beam) ||
           (bank === 5 && state.escort < 2) ||
           bank === 6
-        )
+        ))
           input();
       } else if (id === "modulo") {
         const { tx, ty, x, y, stage, total, age, gap, flight, open, live, listen, phase } = state;

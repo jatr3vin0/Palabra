@@ -51,7 +51,7 @@
 | misiles | ✓ | ⚠ | | | misiles: ten different levels, defend the grid and bring down the last raider |
 | modulo | ✓ | ✓ | | | modulo: ten different levels, tow through crossfire and breach the dragon core |
 | ciempies | ✓ | ✓ | | | ciempies: ten different levels, split spore beds and break the scorpion coil |
-| capsulas | ✓ | | | | capsulas: own sounds, clean field |
+| capsulas | ✓ | ✓ | | | capsulas: ten different levels, dash through the convoy and lead the reactor shot |
 | nieve | ✓ | | | | nieve: own sounds, clean field |
 | tuberias | ✓ | | | | tuberias: apply the mission speed once |
 | excava | ✓ | | | | excava: own sounds, clean field |
@@ -1435,3 +1435,26 @@ The listening lane now shelters a stationary cannon. Steering into enemies after
 In an extra steering probe, ramming the last enemy killed three landscape runs at level 10. It could drop into the gun lane in a step. Added a 720 ms windup. Replaying 72 times on 7/9/10 still lost three level 10 runs to contact, no false word selections. That probe deliberately chased the nearest head without dodging. The early fields still end quickly under expert control. Check beginner pace and late attrition again in round three.
 
 Final build 140/140 contracts, 12/12 normal outcomes, WebKit taps 10/10 and atlas-adjusted phones 10/10. Six clean inspections plus NOPIC, stretch and both ten sheets, all reviewed with phone frames. No src errors. Reckless 0/6 wins, blind armored steering 0/100. Occasional errors 20/30 to 27/30, losses on 9 and 10 after four wrong words. Idle 55 s, turn, tap 0/10 to 10/10 with all hearts. Saw oeste and the scorpion at 15/16. WebKit playback 16/16 complete, 71–751 ms, no overlap, 894/894 sampled starts with signal.
+
+### Round 2 · capsulas
+
+Before 1/5/10 both ways. A stationary ship answered by accident on every level, including a blind armored win at 1. Pairs of tunnels looked identical and the alien could stay locked while words floated off the left. I could tap norte and la niebla but the gear tray lay on a vent. Compared catching timed drops, a fixed aiming turret and deliberate dashes between moving squadrons. Chose dashes to keep the whole tunnel flyable and make the ghost wing's return fire feed the last attack.
+
+A tap now chooses one fixed courier. With the pad the rocket points along the current lane and action launches. In the contract I kept the blind steering and equipment inputs, and added an explicit launch after alignment for the other strategies. The convoy no longer runs off with an unanswered word. A correct dash clears the hostile hoops, powers the wing up to four guns and gives the afterimage double damage against the reactor. Mistakes break the gun streak and cost the engine penalty. A three-word run can repair a heart twice. On the last approach the player shoots through the guard, then launches into the final word. Cleared stray gear at the boss after spotting it behind the compass in a capture of luna.
+
+The directional bot missed a touch problem. Repeated direct taps on the boss aimed where it had been by the time the bullets arrived. The touch-only probe lost every run at 5/9/10, 42 wins in 60 attempts overall. I added lead based on travel time and a short sight line, then saw 60/60 on the same route. Glass on the shield breach, power on repair and a heavy explosion on release.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Space, two chambers and hoverer|yes|69|3|
+|2|Planet, opposite wave flight and wasp|yes|65|3|
+|3|Snow, shield hoops and ice dragon|yes|68|3|
+|4|Station, chevron waves and robot|yes|75|3|
+|5|Deep water, pulsing formation and orbiting jellyfish guard|yes|76|3|
+|6|Mine, braking crab squadrons|yes|73|3|
+|7|Jungle, bat screen and wide mothership volleys|yes|81|3|
+|8|Cyber corridor, four sectors and braking warship escorts|yes|82|3|
+|9|Volcano, weaving pulse plus flank fire|yes|88|3|
+|10|Palace, violet dragon inside eight orbiting rocks, last dash through the broken shield|yes|87|3|
+
+140/140 contracts, 12/12 normal outcomes, 10/10 WebKit taps and 10/10 atlas-adjusted phones. Six inspections, NOPIC, stretch, FAST and src clear. Reviewed both sheets, phone frames and cesta in front of the final dragon. 60/60 direct touch repeats on the last build. Blind armored wins 1/100 to 0/100, waiting 55 s then rotating and tapping preserved the word and hearts 10/10. Reckless lost 6/6. Occasional mistakes 12/30 to 30/30. WebKit 16/16 calls complete without overlap, 21–340 ms, 638/638 effect starts with signal. Perfect runs all have full health, check if the late fields need sharper attacks under human timing.
