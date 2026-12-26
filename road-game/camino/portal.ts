@@ -392,7 +392,11 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
      const pole=(j-2)*(wide?216:127)
      const dx=s.pick*213*(1-plant)+pole*plant
      const dy=(1-plant)*264+plant*(63-25*Math.abs(j-2))-Math.sin(plant*Math.PI)*168
-     prop('art:r-hillflag',dx,dy,wide?161:119,144,plant>0?1:0,.25*wind*gust, gust<0)
+     if(plant){
+      c.save();c.translate(x+dx,y+dy)
+      c.rotate(.19*wind*gust);c.scale(Math.tanh((wind*gust+calm)*3),1)
+      painter.prop(c,'flag',wide?119:95,130,s.t);c.restore()
+     }
     }
    }
   }else if(mist&&painter){

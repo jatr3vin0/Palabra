@@ -496,8 +496,8 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   for(let i=Math.floor(z/12)*12;i<z+34;i+=12){
    const side=i%24?1:-1
    place(side*2.98,0,i+6-z,1,()=>{
-    c.save();c.rotate(.21*wind);if(wind<0)c.scale(-1,1)
-    painter!.prop(c,'art:r-hillflag',192,212,t);c.restore()
+    c.save();c.rotate(.13*wind);c.scale(Math.tanh(wind*2.6),1)
+    painter!.prop(c,'flag',134,165,t);c.restore()
    })
   }
   for(let j=0;j<6;j++){

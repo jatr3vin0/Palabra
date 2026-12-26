@@ -513,7 +513,11 @@ function portal(main    ,gates             ,setup            ,finish         ){
      const pole=(j-2)*(wide?216:127)
      const dx=s.pick*213*(1-plant)+pole*plant
      const dy=(1-plant)*264+plant*(63-25*Math.abs(j-2))-Math.sin(plant*Math.PI)*168
-     prop('art:r-hillflag',dx,dy,wide?161:119,144,plant>0?1:0,.25*wind*gust, gust<0)
+     if(plant){
+      c.save();c.translate(x+dx,y+dy)
+      c.rotate(.19*wind*gust);c.scale(Math.tanh((wind*gust+calm)*3),1)
+      painter.prop(c,'flag',wide?119:95,130,s.t);c.restore()
+     }
     }
    }
   }else if(mist&&painter){
@@ -7278,8 +7282,8 @@ function vista(c                         ,g                       ,W       ,H   
   for(let i=Math.floor(z/12)*12;i<z+34;i+=12){
    const side=i%24?1:-1
    place(side*2.98,0,i+6-z,1,()=>{
-    c.save();c.rotate(.21*wind);if(wind<0)c.scale(-1,1)
-    painter .prop(c,'art:r-hillflag',192,212,t);c.restore()
+    c.save();c.rotate(.13*wind);c.scale(Math.tanh(wind*2.6),1)
+    painter .prop(c,'flag',134,165,t);c.restore()
    })
   }
   for(let j=0;j<6;j++){
