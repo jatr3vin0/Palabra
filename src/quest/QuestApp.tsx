@@ -19,8 +19,8 @@ import { LEVELS, STATION_VILLAGE, levelBoost, reviewOnly, stationGames, stationL
 import { STATIONS, STATION_COUNT, roadLevelFor, stationWords } from "./stations";
 import { VillageScene } from "./village";
 import { LEVELS_PER_WORLD, WORLDS, levelKey, sel } from "./games/platformer";
-import { EXAMS, MISSIONS, OFFICIAL, missionLines, type Mission } from "./missions";
-import { examInfo } from "./games/exam";
+import type { Mission } from "./missions";
+import { MissionsPanel } from "./MissionsPanel";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
 import { Armory } from "./Armory";
@@ -666,7 +666,7 @@ export function QuestApp(): ReactNode {
                     🎓 {cefrNow().cefr} · 📚 {metCount()}
                   </button>
                   <div className="flex-1" />
-                  {shows("missions") && <button aria-label="Misiones" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setMissionsOpen(true); hub.current?.setFrozen(true); say(T.missions); }}>🎯</button>}
+                  {shows("missions") && <button aria-label="Misiones" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setMissionsOpen(true); hub.current?.setFrozen(true); }}>🎯</button>}
                   <button aria-label="Armadura" className={`${BTN2} relative !rounded-full grid place-items-center !p-1 !text-[30px] ${upgradable().length ? "animate-pulse ring-4 ring-amber-300" : "ring-2 ring-amber-300"}`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say(T.armor); }}><HeroPic face className="h-[72px] w-[72px] rounded-full" />{upgradable().length ? <span className="absolute -right-1 -top-2 rounded-full bg-amber-400 px-1.5 text-[16px] font-extrabold text-amber-950">⬆</span> : null}</button>
                   <button aria-label="Ajustes" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setSettings(true); speakSpanish("Ajustes"); hub.current?.setFrozen(true); }}>⚙️</button>
                 </div>
@@ -907,46 +907,13 @@ export function QuestApp(): ReactNode {
             )}
 
             {/* ------------------------------------------------ SHOP */}
-            {missionsOpen && (
-              <Card list onClose={() => { setMissionsOpen(false); hub.current?.setFrozen(false); }} title={<><div className="text-[36px] font-extrabold text-slate-800">🎯 Misiones</div><Gloss en="Missions — the same games, different words" /></>}>
-                <div>
-                  <div className="mt-3 text-[24px] font-extrabold text-slate-700">🎓 Exámenes oficiales</div>
-                  <div className="mt-1 grid grid-cols-1 gap-2 [[data-wide]_&]:grid-cols-3">
-                    {OFFICIAL.map((m) => (
-                      <button key={m.id} className={`rounded-2xl p-3 text-left shadow ${(S().exams ?? []).includes(m.exam!) ? "bg-emerald-100" : "bg-amber-100"}`} onClick={() => { setMissionsOpen(false); setNoNew(false); say(m.es); startGame(m.game, [], m); focusRef.current = null; missionRef.current = m; }}>
-                        <div className="text-[28px] font-extrabold text-slate-800">{(S().exams ?? []).includes(m.exam!) ? "✅" : "🎓"} {m.es}</div>
-                        <div className="text-[16px] font-semibold text-slate-600">{`${examInfo(m.exam!).n} preguntas · ${examInfo(m.exam!).pass} para aprobar`} · sin ayudas ni armadura</div>
-                        <Gloss en={`${examInfo(m.exam!).n} questions, ${examInfo(m.exam!).pass} to pass, no help and no armor`} className="!text-[15px]" />
-                      </button>
-                    ))}
-                  </div>
-                  <div className="mt-4 text-[22px] font-extrabold text-slate-700">📝 Repasos <span className="text-[15px] font-bold text-slate-500">(práctica, no dan insignia)</span></div>
-                  <div className="mt-1 grid grid-cols-2 gap-2 [[data-wide]_&]:grid-cols-4">
-                    {EXAMS.map((m) => (
-                      <button key={m.id} className="rounded-2xl bg-amber-50 p-3 text-left shadow" onClick={() => { setMissionsOpen(false); setNoNew(false); say(m.es); startGame(m.game, m.pack!.words, m); }}>
-                        <div className="text-[26px] font-extrabold text-slate-800">📝 {m.es}</div>
-                        <div className="text-[16px] font-semibold text-slate-500">{m.pack!.words.length} palabras · {S().mstars?.[m.id] ? "★".repeat(S().mstars![m.id]) : "sin jugar"}</div>
-                        <Gloss en={`${m.pack!.words.length} words${S().mstars?.[m.id] ? "" : ", not played yet"}`} className="!text-[15px]" />
-                      </button>
-                    ))}
-                  </div>
-                  <div className="mt-4 text-[24px] font-extrabold text-slate-700">🎮 {MISSIONS.length} misiones <span className="text-[16px] font-bold text-slate-500">(un juego + un tema)</span></div>
-                  <div className="mt-1 grid grid-cols-2 gap-2 [[data-wide]_&]:grid-cols-4">
-                    {MISSIONS.map((m) => {
-                      const g = GAME_BY_ID[m.game];
-                      const st = S().mstars?.[m.id] ?? 0;
-                      return (
-                        <button key={m.id} className="rounded-2xl bg-slate-50 p-2 text-left shadow active:scale-95" onClick={() => { setMissionsOpen(false); setNoNew(false); sayAll(missionLines(m)); startGame(m.game, m.pack?.words ?? [], m); if (!m.pack) focusRef.current = null; missionRef.current = m; }}>
-                          <div className="flex items-center gap-2"><Art n={`icon-${g.id}`} px={52} e={g.icon} /><span className="min-w-0 flex-1 text-[19px] font-extrabold leading-tight text-slate-800">{m.es}{m.en !== m.es && <Gloss en={m.en} className="!text-[15px]" />}</span></div>
-                          <div className="text-[18px] text-amber-400">{"★".repeat(st)}<span className="text-slate-300">{"★".repeat(3 - st)}</span></div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div className="mt-4 flex justify-center"><button className={BTN1} onClick={() => { setMissionsOpen(false); hub.current?.setFrozen(false); }}>Listo</button></div>
-                </div>
-              </Card>
-            )}
+            {missionsOpen && <MissionsPanel wide={wide} onClose={() => { setMissionsOpen(false); hub.current?.setFrozen(false); }}
+              onGo={m => {
+                setMissionsOpen(false); setNoNew(false);
+                startGame(m.game, m.pack?.words ?? [], m);
+                if (!m.pack) focusRef.current = null;
+                missionRef.current = m;
+              }} />}
             {world && screen === "hub" && <WorldMap at={hub.current?.at ?? route()} wide={wide} say={say} onGo={travel} onNext={() => { setWorld(false); doNext(nextStep()); }} onPalace={() => { setWorld(false); enterPalace(); }} onClose={() => { setWorld(false); hub.current?.setFrozen(false); }} hero={<HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} />}
             {path && <Camino onClose={() => { setPath(false); hub.current?.setFrozen(false); }} say={say} />}
             {shop && <Armory key={shop === true ? "hall" : shop} smith={screen === "palace" || route() < PALACE_STOP} first={shop === true ? undefined : shop} wide={wide} say={say} onClose={() => { setShop(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); re(); }} onPalace={() => { if (route() >= PALACE_STOP) { setShop(false); enterPalace("forge"); } }} />}
