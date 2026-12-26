@@ -54,11 +54,12 @@
 | capsulas | ✓ | ✓ | | | capsulas: ten different levels, dash through the convoy and lead the reactor shot |
 | nieve | ✓ | ✓ | | | nieve: ten different levels, chase a marked patrol and kick off the avalanche |
 | tuberias | ✓ | ✓ | | | tuberias: ten different levels, bank turtle shells through staggered pump valves |
-| excava | ✓ | | | | excava: own sounds, clean field |
+| excava | ✓ | ⚠ | | | excava: ten different levels, chase burrowers and blast open the lift |
 | hamburguesa | ✓ | | | | hamburguesa: own sounds, clean field |
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Excava, src/lib/voice.ts:426–464 and sound.ts:47–51,68–73. Cold WebKit L10 uva showed playing, abort at time zero, playing, then exactly one 0.6 s completion. Check initial unlock on device. No named boombig start at final release in this capture either. Warm it alongside the kit.
 - Misiles, sound.ts:47–51,68–73. Cold WebKit L10 win, last station field and confetti present but no named boombig. Warm it with the kit. First espada (and queso in Arcoíris) had two time-zero playing events with an abort between and one completed clip. Inspect src/lib/voice.ts:426–464 for initial media readiness.
 - Carrera, engine.ts:249 and stage.ts:17–21. Repeated accelerated landscape WebKit launches without waiting for resize, calling scene.draw directly, produced canvas area warnings. Restoring the engine scale in the probe cleared the failed cases. No evidence of this in real-time play.
 - Carrera, src/lib/voice.ts:426–464. L10 WebKit cold win under load had a 1304 ms delay from the last call to playback. Check buffering on device before deciding whether to warm one more clip.
@@ -1500,3 +1501,25 @@ Before at 1/5/10 both ways. For vamos I tapped the left turtle and the player ju
 Both the sign and turtle now track a specific carrier. The directional jump buffers a landing press. After two successful drains on one outlet, the next delivery needs another. I changed the blind strategy to follow the physically leftmost turtle after lane assignments change. Blind armored wins 27/100 to zero. On WebKit, alternating body and picture runs went from 20/40 clears to 40/40, 480 correct kicks, no wrong selections. Wait 55 s then rotate and tap 10/10. Regular mistakes 12/30 to 30/30 with two possible repairs for three correct. Reckless lost all six, including four fire hits. The top guard gets thrown off by the last jet. Blocks ring on a bubble deflection, repair plays power, the last release plays boombig. The upper guard is largely scenery. Reassess the jet's steering reward and late pressure in round three.
 
 140/140 contracts, 12/12 normal outcomes, WebKit 10/10 tap and 10/10 atlas-adjusted phone levels. Both sheets and phone frames reviewed. Six inspections, NOPIC, stretch, FAST and src clear. Saw adiós in the dragon room. All 16 calls completed without overlap. First call started after 973 ms, the rest after 37–206 ms. 612/612 sampled sound starts with signal.
+
+### Excava
+Before, 1/5/10 both ways. I tapped fiel then el anillo and got both. After that the gold ring on the miner competed with the cyan hose target and the exit stayed locked. A distant enemy tap walked one square. At 10 the same shaft and red creatures returned and the last answer still left chores. Armored left-only play won 18/100. Compared flooding the bottom, rotating the whole mine and digging distinct fault networks with a last demolition charge. Picked the networks so the player can read where the boulders will run and still steer the hose.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Earth, starter shaft and one sleeping sentry|yes|75|3|
+|2|Sand, crab and twin vertical drops|yes|74|3|
+|3|Meadow, beetle and long shelves|yes|73|3|
+|4|Brick, cross shafts meet shelves|yes|82|3|
+|5|Crystal ring, giant and perimeter chase|yes|89|3|
+|6|Snow, blue dragon and diagonal steps|yes|87|3|
+|7|Timber, three chutes and a fourth descent|yes|92|3|
+|8|Metal, switchback galleries|yes|92|3|
+|9|Dungeon, diagonal and shelf mesh|yes|98|3|
+|10|Lava funnel, rescue then detonate the lift guard|yes|97|3|
+
+Tapped usted, ojo, then the distant creature, miner and lift. The hose now follows a tapped animal until it can latch. Two conflicting arrows showed up in that playthrough. Removed the central one and verified the remaining arrow points up under the lift. Terrain changes where falling stones run. Charges avoid the miner and player, a third consecutive successful charge needs a different shaft and blind QA still seeks the physical left shaft. A three-chain can repair twice. At 10 the rescue precedes the last charge. Saw río with the dragon at the lift. More work for round three on tension after the second repair, as clean runs didn't lose hearts. The last dragon is a seal on the exit and has no independent attack.
+
+Blind armored wins 18/100 to 0/100. Periodic mistakes 12/30 to 30/30 wins. Full tap-only runs 40/40. 55 s then rotation and tap 10/10. Reckless lost hearts at both ends with no wins. WebKit tap and atlas-adjusted phone 10/10 each. Viewed phone screens. Hydraulic hose, ratchet, bell, gate, repair power and boombig release. All 536 sampled buffer starts had signal. All 16 L10 calls ended without overlap, cold audio flags above.
+
+140/140 contracts. Viewed 12/12 normal outcomes, before and after sheets both ways. Six inspections, NOPIC, stretch, src and FAST clean on the last build. Phone and normal runs preceded the final arrow and scenery opacity adjustment.

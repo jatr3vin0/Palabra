@@ -369,7 +369,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         const p = scene.plan(state.target < 0 ? -1 : blind ? (floor ?? -1) : pick());
         hold(p?.ax ?? 0, p?.down ? 1 : 0, p?.up && frames % 2 === 0);
       } else if (id === "excava") {
-        const d = scene.plan(state.kit ? state.bins[blind ? 0 : pick()] : -1);
+        const d = scene.plan(state.kit ? blind ? state.bins.find(j => j % 9 === 0) : state.bins[pick()] : -1);
         if (d != null) {
           input(["left", "up", "down", "right"][d % 4]);
           if (d >= 4) input();
