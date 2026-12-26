@@ -1,15 +1,15 @@
 # Palabra word review
 
-**4,500 of 5,000 checked** · 3,709 pictures · 791 text-only cards · 2,584 available examples, including 292 pending corrections.
+**4,750 of 5,000 checked** · 3,753 pictures · 997 text-only cards · 2,669 available examples, including 301 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 745 faults on 724 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 771 faults on 749 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 88 | 653 | 4 |
+| 88 | 679 | 4 |
 
 
-Word or meaning 53 · Sentence 143 · Picture 71 · Look-alike 478 · Artwork 0
+Word or meaning 63 · Sentence 148 · Picture 72 · Look-alike 488 · Artwork 0
 
 ## Highest priority
 
@@ -3908,4 +3908,55 @@ Sheet # · first impression · teaching position
 195 · clogged · 4354<br>
 196 · excavator · 4493<br>
 197 · annoyed · 4489<br>
+</details>
+
+<details>
+<summary>4501–4750 · 44 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · wake · 4552<br>
+2 · signs · 4519<br>
+3 · carols · 4516<br>
+4 · flight attendant · 4507<br>
+5 · freezing · 4563<br>
+6 · name · 4595<br>
+7 · anthill · 4561<br>
+8 · gardening · 4503<br>
+9 · alarm · 4551<br>
+10 · handball · 4518<br>
+11 · eggplant · 4540<br>
+12 · coop · 4534<br>
+13 · ginger · 4501<br>
+14 · stamp · 4537<br>
+15 · rivals · 4523<br>
+16 · name · 4687<br>
+17 · plane · 4504<br>
+18 · web · 4508<br>
+19 · lizard · 4522<br>
+20 · appliances · 4592<br>
+21 · parachute · 4560<br>
+22 · freezer · 4554<br>
+23 · laundromat · 4511<br>
+24 · 400 · 4515<br>
+25 · swallow · 4531<br>
+26 · wipers · 4512<br>
+27 · windows · 4505<br>
+28 · oval · 4581<br>
+29 · Christmas · 4529<br>
+30 · shuttle · 4612<br>
+31 · cold · 4555<br>
+32 · charity · 4526<br>
+33 · news · 4527<br>
+34 · river mouth · 4543<br>
+35 · go · 4596<br>
+36 · favorite · 4509<br>
+37 · horseshoe · 4536<br>
+38 · brave · 4533<br>
+39 · cold cuts · 4513<br>
+40 · weather · 4688<br>
+41 · car body · 4553<br>
+42 · raincoat · 4514<br>
+43 · 22 · 4502<br>
+44 · traffic cop · 4597<br>
 </details>
