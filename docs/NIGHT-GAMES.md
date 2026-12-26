@@ -36,7 +36,7 @@
 | bloques | ✓ | ⚠ | | | bloques: ten different levels, weld a bridge and send the convoy across |
 | campanas | ✓ | ⚠ | | | campanas: ten different levels, break the owl crystals with reflected volleys |
 | gemas | ✓ | ⚠ | | | gemas: ten different levels, breach the tower and free the doves |
-| escuadron | ✓ | | | | escuadron: own sounds, clean field |
+| escuadron | ✓ | ⚠ | | | escuadron: ten different levels, recruit the carrier escort and strike the core |
 | comecocos | ✓ | | | | comecocos: own sounds, clean field |
 | tunel | ✓ | | | | tunel: own sounds, clean field |
 | selva | ✓ | | | | selva: own sounds, clean field |
@@ -59,6 +59,7 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+- Escuadrón L10, sound.ts:47–51,68–73. In a fresh WebKit win there was no named gong buffer start at boss entry. Repeated missions in a single page started gong from L2. Please include the arrival sound in the warmup.
 - Replayed both L10 finales twice per WebKit page at accelerated speed. The second Gemas victory started gate and flap and the second Campanas started harp. None of those three had a named start on the first victory. Key and gong still missing by name on replay. Verify preloading and the simultaneous source limit in sound.ts:47–51,68–76.
 - Gemas L10, sound.ts:47–51,68–73. WebKit cold win included the guard sound and 18 complete word calls. No named key, gate or flap starts on the release. Please warm the finale takes.
 - Campanas L10, sound.ts:47–51,68–73. Cold WebKit victory recorded all 16 complete word calls and the cheer, but no named gong, harp or swoop buffer starts. Include the entrance and finale takes in shared warmup.
@@ -1055,3 +1056,28 @@ WebKit rotation failed before the fix and passed three times after. Rotated piec
 Extra check using strong placements and one wrong word every five calls won 6/30 before recovery, failing every level after 2. The third and sixth wall breaks now each restore one missing heart. Watched the loss on caliente and the first heart rise from the ice wall. Same strategy won 30/30 after, most with one heart left. Fixed-position retest still 0/300. These use a planner, separate from the round three player test.
 
 WebKit taps and phone 10/10 each with atlas preflight correction. Saw both final sheets and all 40 phone shots. Saw real-time wins and losses on 1/5/10 both ways before adding heart recovery. Extra 90 reckless runs at 1/5/10 after recovery had zero wins.
+
+### Escuadrón · round two
+
+The blind probe waited at x=240, safely between cargo lanes. Moving to x=360 won 4/10 armored games without choosing. My el dulce pickup fired a beam through the upper HUD. A captured fighter changes into a miniature boss in the last wave because its painting follows the enemy phase. Ten starts repeat the same swarm across just three places. Considered protecting a convoy, diving into a moving tunnel and capturing an escort to crack a carrier. Kept the escort. Its crossfire and the last coordinated strike should show what every recruit contributes.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Alien ranks over open space|yes|80|3|
+|2|Jet V over the peaks|yes|76|3|
+|3|Staggered jungle insect files and a warning rail|yes|86|3|
+|4|Staggered V around a planetary mothership|yes|82|3|
+|5|Red dragon and rotating volcanic rings|yes|91|3|
+|6|Sunset biplanes fan out on a diagonal|yes|87|3|
+|7|Station batteries split and close in five waves|yes|96|3|
+|8|Owls trade altitude ahead of a blue dragon|yes|93|3|
+|9|Cyber fleet changes formation each wave|yes|100|3|
+|10|Vineyard twin spirals, violet dragon and the final converging shot|yes|96|3|
+
+Steering alone no longer claims cargo. Tap a picture to intercept, or line up and lock with the thumb button or gamepad. A third consecutive same-lane target rotates the whole rack. Kept the old blind test and added three fixed lanes. No armored wins in 150 additional fixed-lane trials. Escort fighters keep their identities. The laser stops below the HUD. I tapped libro at 15/16, saw three beams converge on the dragon, then the blast.
+
+The first build stalled when a wave timer overshot zero. Clamped the transition at the source. Three straight 200/200 contract runs after the fix. Real-time wins and losses on 1/5/10 both ways, including rerunning the three affected pairs. Waiting 35 seconds, rotating, answering and waiting 35 more left all three hearts and both answers counted on all ten levels. Six reckless losses. No src diagnostics, inspector, stretch, picture fallback or FAST flags. Saw both ten-level sheets. Perfect runs still had all hearts, so revisit pressure in round three.
+
+Audio probes found 788/788 nonzero Web Audio buffers in running contexts. Cold L10 win had 16/16 completed word calls with no overlap, 28–85 ms to playback. Swoop, warp, boombig and jet started. No named gong on that cold run, see For Claude. No confirmation of the rail cues in the fast clear. This checks playback events, not perceived volume or pronunciation.
+
+WebKit taps 10/10 and phone 10/10 with the atlas preflight correction. Reviewed all 40 phone shots.

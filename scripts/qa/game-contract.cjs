@@ -775,12 +775,15 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (hazard) x = ship.x + (ship.x > 360 ? -130 : 130);
         if (railClock < 1.6 && railX && Math.abs(x - railX) < 85) x = railX + (railX > 360 ? -115 : 115);
         if (state.target >= 0 && correction <= 0 && approach > 1.5) {
-          x = blind ? 240 : 120 + 240 * pick();
-          y = 728;
+          // Keep the between-lane drift probe and also commit each fixed station.
+          const station = blind ? floor : (pick() + state.shift) % choices;
+          x = station === undefined ? 240 : 120 + 240 * station;
+          y = 701;
+          if (station !== undefined && state.targetLane < 0 && approach >= 4 && Math.abs(tx - x) < 22) input();
         }
         if (Math.abs(x - tx) > 15) input(x > tx ? "right" : "left");
         if (Math.abs(y - ty) > 15) input(y > ty ? "down" : "up");
-        if (state.focus >= 4 && hazard) input();
+        if (state.target < 0 && state.focus >= 4 && hazard) input();
       } else if (id === "frases") {
         const { age, words, tiles, cursor, filled, wait, cooling } = state;
         if (wait <= 0 && cooling <= 0 && frames % 4 === 0) {
@@ -1158,7 +1161,7 @@ if (require.main === module)
           if (process.env.LEVELS === "1-10" || [1, 5, 10].includes(level)) {
             for (const pack of ["long", "short", "text"]) cases.push({ id, level, test: "B", pack });
             // Keep the existing blind probes and camp each thermal or winch floor.
-            if (id === "justa" || id === "invasores" || id === "neon" || id === "campanas")
+            if (id === "justa" || id === "invasores" || id === "neon" || id === "campanas" || id === "escuadron")
               for (const floor of [0, 1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
