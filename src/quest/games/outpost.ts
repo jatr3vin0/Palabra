@@ -153,6 +153,7 @@ export function outpost(c: GameCtx, radio = false) {
     if (!call) {
       cooldown -= dt;
       if (cooldown > 0) return;
+      tracked = undefined;
       call = c.round(3, { speak: false });
       c.setPrompt({ say: call.target.es, es: call.target.es });
       replay();
@@ -232,6 +233,7 @@ export function outpost(c: GameCtx, radio = false) {
     cooldown = ok ? 0 : 1.2;
   }
   function setup() {
+    tracked = undefined;
     call = undefined;
     cooldown = 0;
     charge = 0;
@@ -270,6 +272,7 @@ export function outpost(c: GameCtx, radio = false) {
           cover.push({ id: i, x: depot(i) + j * 21, y: 735 + k * 21, live: true });
         }
   }
+  let tracked: Drone | undefined;
   let queuedShot = false;
   setup();
   function shoot() {
@@ -389,11 +392,18 @@ export function outpost(c: GameCtx, radio = false) {
     heat = Math.max(0, heat - dt);
     shield = Math.max(0, shield - dt);
     const key = Number(c.held("right")) - Number(c.held("left"));
+    if (tracked) {
+      if (key || !charge || !fleet.includes(tracked)) tracked = undefined;
+      else aim = clamp(X(tracked), 32, 688);
+    }
     stepping = key ? stepping + dt : 0;
     if (key && !call && stepping > 0.095) aim = clamp(aim + dt * 590 * key, 32, 688);
     x += clamp(aim - x, -dt * 995, dt * 995);
 
-    if (!call && (down || c.held("up") || (queuedShot && !heat && !bolt))) shoot();
+    if (tracked && Math.abs(x - aim) < 16 && !heat) {
+      shoot();
+      tracked = undefined;
+    } else if (!tracked && !call && (down || c.held("up") || (queuedShot && !heat && !bolt))) shoot();
     if (clock > 4) bounty += dt * 125;
     if (bounty > 815) bounty = -250;
     tempo += dt;
@@ -597,6 +607,7 @@ export function outpost(c: GameCtx, radio = false) {
     for (let i = 0; i < n && !c.over; i++) tick((dt * c.speed) / n);
   }
   function steer(p: Pt) {
+    tracked = undefined;
     if (call) {
       docking = true;
       const i = clamp(Math.round((p.x - depot(0)) / 227), 0, 2);
@@ -720,6 +731,17 @@ export function outpost(c: GameCtx, radio = false) {
           v = call ? Math.min(Y(a), 480 + a.row * 26) : Y(a),
           col = ["#ff7599", "#a595ff", "#64e6d8"][a.row];
         const beat = Math.sin(clock * 9 + a.col) * 9;
+        if (charge && !call && !beam && !wait) {
+          const offset = Math.abs(u - x);
+          if (a === tracked || offset < 25 || Math.abs(offset - spread(v)) < 36) {
+            const radius = a === tracked ? 42 + 4 * Math.sin(clock * 9) : 33;
+            for (const side of [-1, 1]) {
+              const edge = u + side * radius;
+              line(g, edge, v - 15, edge, v + 15, "#a6fff0", 5);
+              for (const sign of [-1, 1]) line(g, edge, v + sign * 15, edge - side * 9, v + sign * 15, "#a6fff0", 4);
+            }
+          }
+        }
         if (a.shell) ring(g, u, v, 34, light);
         if (a === signal && !call) {
           ring(g, u, v, 39 + warning * 13, "#ff9b32");
@@ -825,6 +847,18 @@ export function outpost(c: GameCtx, radio = false) {
     },
     down(p: Pt) {
       steer(p);
+      if (!call && charge && !collapse && !wait) {
+        let best = 50;
+        for (const a of fleet) {
+          const distance = Math.hypot(X(a) - p.x, Y(a) - p.y);
+          if (distance < best) { tracked = a; best = distance; }
+        }
+        if (tracked) {
+          down = true;
+          cue("tick", aim, .38);
+          return;
+        }
+      }
       down = true;
       // Dragging between bays is movement, not a press on the fire button.
       if (!call) {
@@ -838,6 +872,7 @@ export function outpost(c: GameCtx, radio = false) {
     act: shoot,
     replay,
     dir(d: Dir) {
+      tracked = undefined;
       if (call && d !== "up") docking = true;
       if (d === "up") shoot();
       else if (d !== "down") {

@@ -31,7 +31,7 @@
 | zona | ⚠ | ⚠ | | | zona: ten different levels, escort the squadron and break the flagship with the last word |
 | aventura | ✓ | ⚠ | | | aventura: ten different levels, ride the cache trail into the dragon duel |
 | barriles | ✓ | ⚠ | | | barriles: ten different levels, reverse the barrels and hammer through the rescue lock |
-| invasores | ⚠ | ⚠ | | | invasores: ten different levels, crack the escort shells and link three prism cannons |
+| invasores | ⚠ | ⚠ | | ⚠ | invasores: track a tapped attacker and show the beam footprint |
 | neon | ✓ | ⚠ | | | neon: ten different levels, thread the live wire through moving beacons |
 | bloques | ✓ | ⚠ | | | bloques: ten different levels, weld a bridge and send the convoy across |
 | campanas | ✓ | ⚠ | | | campanas: ten different levels, break the owl crystals with reflected volleys |
@@ -1704,3 +1704,7 @@ Considered longer holds, a slower giant and a two-stage handle. Chose the handle
 ### bombas
 
 Considered a longer fuse, a blast preview and a reachable refuge. Chose boots on the nearest free tile outside all live blast arms. Tap there to run. The red cross used to show danger alone. Both new sheets retain the cross and the picture rows, the escape marker is small and only visible while threatened. Moving guards can still close the route. 28 contracts, no FAST. Two three-page WebKit runs stalled with GPU process crashes in GradientRendererCG. Serial WebKit 1/5/10 passed with 2/3/3 answers. No gradient code in vault.ts. Previously observed 1/500 lucky armored win remains possible.
+
+### invasores
+
+Considered a wider beam, a slower last attacker and tapping a moving attacker to intercept. Chose intercept. Steering cancels it. Before, three thin rays left you estimating contact. Both after sheets still mostly catch the shared demo and active volley. An extra WebKit L10 close-up showed the aim brackets around vulnerable rows. Separate far-drone presses at 1/5/10 moved the ship and fired once each. 37 contracts passed, no FAST. Concurrent WebKit GPU crashes also here. Serial 1/5/10 taps passed. Shared start panel remains.
