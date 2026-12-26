@@ -1,15 +1,15 @@
 # Palabra word review
 
-**1,250 of 5,000 checked** · 1,102 pictures · 148 text-only cards · 840 available examples, including 154 pending corrections.
+**1,500 of 5,000 checked** · 1,316 pictures · 184 text-only cards · 1,016 available examples, including 173 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 145 faults on 142 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 182 faults on 179 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 22 | 123 | 0 |
+| 29 | 153 | 0 |
 
 
-Word or meaning 6 · Sentence 37 · Picture 17 · Look-alike 85 · Artwork 0
+Word or meaning 10 · Sentence 48 · Picture 19 · Look-alike 105 · Artwork 0
 
 ## Highest priority
 
@@ -37,6 +37,13 @@ Word or meaning 6 · Sentence 37 · Picture 17 · Look-alike 85 · Artwork 0
 | 1078 | tratar | 1 | Siguiera tratando means keep trying. “Try harder” changes the instruction. | She told him to keep trying. |
 | 1198 | ciento | 1 | The grid has eight rows of ten under the number 100. That makes 80. | Add two rows of ten and move 100 clear of the grid. |
 | 1245 | estudio | 1 | Estudio means “I study” here. The gloss gives only nouns. | El estudio tiene una ventana. / The studio has a window. |
+| 1316 | ilegal | 1 | Parar means stop here. The English says park. | Es ilegal estacionar el carro ahí. / It’s illegal to park the car there. |
+| 1353 | equivocar | 1 | For making a mistake yourself the form needs se. | Use equivocarse. / To make a mistake. |
+| 1382 | celular | 1 | Deje without the accent is the wrong form for “I left.” | Dejé mi celular en casa. / I left my cell phone at home. |
+| 1401 | insistir | 1 | Insistir takes en before the clause. | Ella insistió en que yo fuera. / She insisted that I go. |
+| 1416 | tráfico | 1 | Traffic rules and traffic signs are different. | You must obey traffic signs. |
+| 1440 | costa | 1 | The arrow ends offshore in the blue water. | Shorten it to land on the coastline. |
+| 1475 | virus | 1 | Only the plural “viruses” is offered for un virus. | Give “virus” first and “viruses” for los virus. |
 | 12 | hola | 2 | Hola and saluda both show the same boy waving hello. | Keep them out of the same picture choices. Teach saluda with the command in context. |
 | 22 | barro | 2 | Barro and pisa both show a brown boot in mud. | Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa. |
 | 70 | elige | 2 | Two stacked scenes shrink the check mark and the pointing hand to dots on a phone. | Crop to the top choice and enlarge it. |
@@ -58,13 +65,6 @@ Word or meaning 6 · Sentence 37 · Picture 17 · Look-alike 85 · Artwork 0
 | 387 | cine | 2 | Cine and película both show red seats and a cowboy on screen. | Crop película to the screen. Keep the seats in cine. |
 | 429 | correr | 2 | Correr and corre share the same running boy. | Separate the command and infinitive in picture choices. |
 | 430 | caminar | 2 | Caminar and camina show the same walking boy. | Separate the command and infinitive in picture choices. |
-| 431 | saltar | 2 | Saltar and salta show the same jump over a puddle. | Separate the command and infinitive in picture choices. |
-| 470 | escalera | 2 | The example uses stairs while the art shows a ladder. | Sube por la escalera de mano. / Climb up the ladder. |
-| 486 | cuánto | 2 | Countable candies suggest cuántos. The example asks a price. | Replace the jar with the gift from regalo and put the question mark on a price tag. |
-| 494 | maestro | 2 | Maestro and profesor both show a teacher pointing at a chalkboard. | Accept either or keep them apart. |
-| 495 | alumno | 2 | Alumno and estudiante both show a pupil with backpack and books. | Accept either or keep them apart. |
-| 508 | sobre | 2 | The arrow points to the cat’s tail instead of the relation to the box. | Move the tip to where the paws touch the top. |
-| 513 | come | 2 | come and comer share the same sandwich picture. | Keep the art and separate these answers in picture rounds. |
 
 ## How I checked
 
@@ -1210,4 +1210,225 @@ Sheet # · first impression · teaching position
 184 · transport · 1072<br>
 185 · touch · 1006<br>
 186 · weird · 1166<br>
+</details>
+
+<details>
+<summary>1251–1500 · 214 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · care · 1272<br>
+2 · squeeze · 1297<br>
+3 · refuse · 1318<br>
+4 · sour · 1499<br>
+5 · nurse · 1425<br>
+6 · here · 1305<br>
+7 · grow · 1402<br>
+8 · machine · 1404<br>
+9 · exercise · 1350<br>
+10 · border · 1328<br>
+11 · traffic · 1416<br>
+12 · cord · 1386<br>
+13 · page · 1355<br>
+14 · install · 1322<br>
+15 · waiter · 1451<br>
+16 · selfish · 1428<br>
+17 · galaxy · 1383<br>
+18 · party · 1303<br>
+19 · tools · 1364<br>
+20 · drive · 1344<br>
+21 · argue · 1359<br>
+22 · fever · 1310<br>
+23 · prisoner · 1365<br>
+24 · medal · 1469<br>
+25 · defend · 1472<br>
+26 · solar · 1292<br>
+27 · record · 1326<br>
+28 · flight · 1375<br>
+29 · storm · 1460<br>
+30 · speech · 1450<br>
+31 · scientist · 1270<br>
+32 · shout · 1390<br>
+33 · explore · 1418<br>
+34 · diet · 1482<br>
+35 · size · 1336<br>
+36 · signature · 1330<br>
+37 · lost glove · 1353<br>
+38 · butterfly · 1373<br>
+39 · miss · 1412<br>
+40 · genie · 1481<br>
+41 · bar · 1357<br>
+42 · climber · 1312<br>
+43 · adventure · 1456<br>
+44 · repair · 1367<br>
+45 · magician · 1408<br>
+46 · arrive · 1302<br>
+47 · feelings · 1393<br>
+48 · music · 1333<br>
+49 · catch · 1306<br>
+50 · award · 1424<br>
+51 · photo · 1449<br>
+52 · communicate · 1371<br>
+53 · customer · 1252<br>
+54 · germs · 1475<br>
+55 · height · 1291<br>
+56 · gymnast · 1464<br>
+57 · cost · 1308<br>
+58 · cook · 1329<br>
+59 · temple · 1446<br>
+60 · count · 1496<br>
+61 · throw · 1300<br>
+62 · dial · 1271<br>
+63 · palm · 1455<br>
+64 · talk · 1403<br>
+65 · wedding · 1389<br>
+66 · feed · 1278<br>
+67 · phone · 1382<br>
+68 · tourists · 1394<br>
+69 · different · 1488<br>
+70 · wake · 1439<br>
+71 · writer · 1294<br>
+72 · here · 1431<br>
+73 · target · 1315<br>
+74 · owner · 1283<br>
+75 · church · 1293<br>
+76 · instruments · 1411<br>
+77 · design · 1258<br>
+78 · poison · 1317<br>
+79 · garage · 1385<br>
+80 · neighborhood · 1444<br>
+81 · exhausted · 1387<br>
+82 · field · 1254<br>
+83 · interview · 1288<br>
+84 · start · 1273<br>
+85 · cross · 1284<br>
+86 · danger · 1443<br>
+87 · goal · 1429<br>
+88 · speed · 1400<br>
+89 · pay · 1381<br>
+90 · goal · 1433<br>
+91 · village · 1314<br>
+92 · destroy · 1280<br>
+93 · feelings · 1320<br>
+94 · stop · 1316<br>
+95 · return · 1423<br>
+96 · album · 1492<br>
+97 · land · 1341<br>
+98 · soccer · 1430<br>
+99 · flood · 1406<br>
+100 · grow · 1338<br>
+101 · apple · 1419<br>
+102 · route · 1442<br>
+103 · drive · 1345<br>
+104 · connect · 1363<br>
+105 · file · 1327<br>
+106 · rivals · 1480<br>
+107 · pilot · 1426<br>
+108 · volume · 1366<br>
+109 · screen · 1414<br>
+110 · add · 1361<br>
+111 · bow · 1470<br>
+112 · pray · 1432<br>
+113 · want · 1401<br>
+114 · rosary · 1494<br>
+115 · escape · 1276<br>
+116 · flowers · 1342<br>
+117 · lend · 1319<br>
+118 · ring · 1395<br>
+119 · hide · 1422<br>
+120 · take · 1354<br>
+121 · beautiful · 1259<br>
+122 · fight · 1434<br>
+123 · after · 1435<br>
+124 · piece · 1281<br>
+125 · return · 1299<br>
+126 · prison · 1295<br>
+127 · speech · 1286<br>
+128 · choose · 1380<br>
+129 · broke · 1352<br>
+130 · straight · 1467<br>
+131 · rescue · 1335<br>
+132 · soldiers · 1452<br>
+133 · advance · 1360<br>
+134 · food · 1399<br>
+135 · enter · 1301<br>
+136 · cross · 1392<br>
+137 · champion · 1436<br>
+138 · party · 1362<br>
+139 · money · 1261<br>
+140 · faint · 1337<br>
+141 · Roman · 1398<br>
+142 · suitcase · 1441<br>
+143 · birthday · 1500<br>
+144 · finger · 1409<br>
+145 · peek · 1462<br>
+146 · houses · 1368<br>
+147 · kilo · 1489<br>
+148 · jobs · 1253<br>
+149 · interview · 1321<br>
+150 · hammer · 1307<br>
+151 · start · 1377<br>
+152 · sea · 1440<br>
+153 · find · 1374<br>
+154 · change · 1420<br>
+155 · Italian · 1351<br>
+156 · roll · 1461<br>
+157 · fight · 1405<br>
+158 · German · 1282<br>
+159 · pick up · 1348<br>
+160 · general · 1413<br>
+161 · unknown · 1274<br>
+162 · sling · 1438<br>
+163 · produce · 1447<br>
+164 · no smoking · 1397<br>
+165 · put down · 1323<br>
+166 · explain · 1415<br>
+167 · burden · 1391<br>
+168 · arrest · 1262<br>
+169 · increase · 1257<br>
+170 · hear · 1497<br>
+171 · protest · 1384<br>
+172 · story · 1437<br>
+173 · blocks · 1495<br>
+174 · lock · 1269<br>
+175 · sports · 1454<br>
+176 · cattle · 1445<br>
+177 · protect · 1290<br>
+178 · signs · 1285<br>
+179 · lunch · 1309<br>
+180 · soup · 1474<br>
+181 · invent · 1453<br>
+182 · Mary · 1379<br>
+183 · big · 1260<br>
+184 · compete · 1490<br>
+185 · circle · 1346<br>
+186 · pin · 1332<br>
+187 · think · 1369<br>
+188 · collection · 1417<br>
+189 · film · 1486<br>
+190 · story · 1331<br>
+191 · hero · 1325<br>
+192 · hiker · 1311<br>
+193 · spend · 1265<br>
+194 · annoy · 1349<br>
+195 · two ways · 1343<br>
+196 · concert · 1334<br>
+197 · steep · 1396<br>
+198 · temperature · 1421<br>
+199 · appointment · 1264<br>
+200 · free · 1287<br>
+201 · understand · 1313<br>
+202 · shake · 1372<br>
+203 · magic · 1473<br>
+204 · winner · 1376<br>
+205 · taxi · 1477<br>
+206 · column · 1410<br>
+207 · mine · 1457<br>
+208 · pressure · 1465<br>
+209 · vacation · 1370<br>
+210 · evolution · 1458<br>
+211 · poet · 1296<br>
+212 · metal · 1407<br>
+213 · deep · 1358<br>
+214 · hair · 1256<br>
 </details>
