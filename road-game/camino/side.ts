@@ -167,7 +167,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  function near(x:number,y:number,r=1.23){return Math.abs(s.x-x)<r&&Math.abs(s.y-y)<1.1}
  // Even a tap should clear a standard two-unit ledge. A long press
  // still gives the full arc, and releasing a boost still trims it.
- function releaseJump(){if(s.jumps&&s.v>4&&!(s.work&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
+ function releaseJump(){if(s.jumps&&s.v>4&&!((s.work||s.peak)&&s.paired&&!s.n))s.v*=s.jumps===1&&s.v<=11.7?.9:.79}
  function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  function down(){
   if(s.done||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil)return;
@@ -436,10 +436,14 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.buffer>0&&(s.coyote||s.jumps<2)){
    if(op==='echo'&&near(x,y)&&s.ground){s.echo++;flash(task()[0]+' '+s.echo+'/2');if(s.echo===2){s.echo=0;earn();return}}
    if(s.carry==='egg'){miss(false,'No saltes con el huevo',false,true);return}
-   s.v=s.boost>.56?19.7:s.coyote?(s.work&&s.paired&&!s.n&&s.phase?14.6:11.7):10.6;s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
+   s.v=s.boost>.56?19.7:s.coyote?(s.work&&s.paired&&!s.n&&s.phase?14.6:s.peak&&s.paired&&!s.n&&!s.phase?13.5:11.7):10.6;s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
   }
   const speed=s.city&&s.n!==5&&s.n!==19?4.04:s.trellis?4.52:s.abyss&&s.n!==4&&s.n!==17?5.17:s.mounts&&s.room!==3?4.62:s.prison?4.28:s.garden&&s.room!==2?3.76:s.trial&&s.room!==3&&s.room!==0?4.45:s.cavern&&s.room!==1?4.78:s.stroll?2.7:s.twins&&s.red?6.25:s.wind?2.7:s.carry==='egg'?3.2:s.mirror?6.35:5.65;
-  if(s.cart){s.vx=7.5;const rail=s.rails.find(a=>Math.abs(s.x-a)<.38);if(rail!==undefined&&s.y<s.fromY+1){if(resolveHeartHit(s,send)==='ended')return;send('impact','Barrera · Salta antes');position(s.depart,s.fromY);flash('¡Salta antes de la barrera!');return}
+  if(s.cart){s.vx=7.5;const rail=s.rails.find(a=>Math.abs(s.x-a)<.38);if(rail!==undefined&&s.y<s.fromY+1){
+    // Let the springs compress against the pole. The cart releases
+    // as soon as the jump clears it, without losing the first hurdle.
+    if(s.paired)s.vx=0
+    else{if(resolveHeartHit(s,send)==='ended')return;send('impact','Barrera · Salta antes');position(s.depart,s.fromY);flash('¡Salta antes de la barrera!');return}}
     if(s.x>=s.cart){position(s.cart,s.fromY);s.cart=0;earn();return}}
   else if(!s.wall)s.vx+=clamp(axis*speed-s.vx,-dt*(s.frozen?12:46),dt*(s.frozen?12:46));
   const priorX=s.x
@@ -469,7 +473,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -544,6 +548,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if((x+s.pushed-arg!)*d>=0){if(k==='statue')s.steady=true;if(k==='barrel')s.clean=5;if(k==='crate')s.hatch=true;earn();return}
    }
   }
+  if(s.peak&&s.paired&&!s.n&&!s.phase&&s.ground&&near(x,y,.65)){down();return}
   if(s.work&&s.paired&&!s.n&&s.ground&&near(x,y,.65)){
    down();return
   }

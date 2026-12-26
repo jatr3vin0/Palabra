@@ -180,3 +180,31 @@ for(const seed of [1,7,23])for(const held of [1,4,16,60]){
  }
  assert.equal(s.n,1,'lily '+seed+' / '+held)
 }
+
+// Miss both barriers on every rail run. The wagon must wait where
+// the pole stands. One fresh tap clears it, with no second grade.
+let trips=0
+for(const c of entries)for(const [room,zone] of (c.words?[]:c.sections).entries()){
+ for(const [index,task] of zone.words.entries()){
+  const steps=task[3].filter(p=>!['wrong','falseBlock','other'].includes(p[3]))
+  const phase=steps.findIndex(p=>p[3]==='railRun')
+  if(phase<0)continue
+  const grades=[],g=platform(c,1,(kind,p)=>{if(kind==='report')grades.push(p)}),s=g.s
+  const [x,y]=steps[phase]
+  Object.assign(s,{paired:true,engaged:true,room,index,phase,x,y,n:c.sections.slice(0,room).reduce((a,z)=>a+z.words.length,0)+index})
+  g.down()
+  const lives=s.lives
+  assert(s.cart)
+  for(const rail of s.rails){
+   for(let i=0;i<510;i++)g.step(1/120,0)
+   assert(Math.abs(s.x-rail)<.4,c.name+' pole '+rail+' x='+s.x)
+   assert.equal(s.lives,lives)
+   assert.equal(grades.length,0)
+   g.jump()
+  }
+  for(let i=0;i<420&&s.cart;i++)g.step(1/120,0)
+  assert(!s.cart,c.name)
+  trips++
+ }
+}
+assert.equal(trips,9)
