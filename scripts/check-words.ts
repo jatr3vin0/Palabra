@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
  * A first-time learner — possibly a child who cannot read yet — must be able to see the picture and hear the word (see docs/VOICE.md).
  * Run: bun scripts/check-words.ts   (build-static.sh / build-preview.sh run it)
  */
-import { ALL_WORDS, NUMBERS, PHRASES } from "../src/quest/words";
+import { SPELLED, ALL_WORDS, NUMBERS, PHRASES } from "../src/quest/words";
 import { VILLAGES } from "../src/quest/villageData";
 import man from "../public/voice-clips/manifest.json";
 
@@ -25,7 +25,7 @@ for (const w of [...ALL_WORDS, ...NUMBERS]) {
 for (const p of PHRASES) if (!clips.has(p.es)) bad.push(`no spoken clip for phrase: "${p.es}"`);
 for (const v of VILLAGES) for (const o of v.objs) {
   // (the object itself is drawn in the village; its WORD must also have a picture — checked above through ALL_WORDS)
-  if (!ALL_WORDS.some((w) => w.es.toLowerCase() === o.es.toLowerCase() && w.emoji) && !o.emoji) bad.push(`village object without a picture word: "${o.es}" in ${v.id}`);
+  if (!SPELLED.get(o.es.toLowerCase())?.emoji && !o.emoji) bad.push(`village object without a picture word: "${o.es}" in ${v.id}`);
   if (!clips.has(o.es) || !clips.has(o.say)) bad.push(`village object not fully spoken: "${o.es}"`);
 }
 const dup = new Map<string, string[]>();

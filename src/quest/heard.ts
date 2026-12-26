@@ -9,6 +9,8 @@ import { speakable } from "./speakable";
 const known = new Map<string, string>();
 export const silenced = new Set<string>();
 
+/** The meaning beside a word that is being explained (games/caption.ts) may stand there although nobody says it. */
+export const allow = (s: string): void => void known.set(s, s);
 export function heardText(raw: string): string {
   if (!/\p{L}{2}/u.test(raw)) return raw;
   const old = known.get(raw);

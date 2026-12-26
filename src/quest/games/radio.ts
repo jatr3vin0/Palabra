@@ -1,6 +1,7 @@
 // One voice for every game: the shared player in ~/lib/voice, whose single audio element is unlocked by the first tap (iPhone refuses
 // a fresh one) and still sounds with the ringer switched off. This only decides the ORDER: a called word is never pushed out by chatter.
 import { speakSpanish, stopSpeaking } from "~/lib/voice";
+import { told } from "./caption";
 type Request = { text: string; target: boolean };
 export function gameRadio() {
   let live = true,
@@ -8,6 +9,7 @@ export function gameRadio() {
     next: Request | undefined;
   function start(r: Request) {
     playing = r;
+    if (!r.target) told(r.text);
     speakSpanish(r.text, undefined, () => {
       if (!live || playing !== r) return;
       playing = undefined;

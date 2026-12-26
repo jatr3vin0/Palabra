@@ -4,10 +4,10 @@
  *  - SAVE: the pilgrim (look, coins, gear), story stage, per-game stars.
  * localStorage only; corrupt data falls back to fresh state, never a crash.
  */
-import { ALL_WORDS, BY_ID, MUNDO, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
+import { ALL_WORDS, BY_ID, MUNDO, TWIN, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
 import { clash } from "./clash";
 export { clash } from "./clash";
-import { GAP, MASTERED_BOX, isNew, newCard, newPerTen, plan as srsPlan, review, stageOf as cardStage, type Card } from "./srs";
+import { GAP, load, MASTERED_BOX, isNew, newCard, newPerTen, plan as srsPlan, review, stageOf as cardStage, type Card } from "./srs";
 import { STATION_COUNT, stationWords, unlockedWords, STATIONS } from "./stations";
 import { warm as warmUp } from "./engage/director";
 
@@ -34,6 +34,8 @@ export type Save = {
   lv?: Record<string, number>; // platformer levels cleared: "world-level" → best stars
   stars: Record<string, number>; // best stars per game id (0-3)
   plays: Record<string, number>;
+  basics?: number; // his thumbs have tried out right, left, jump and open (Meet.tsx)
+  heard?: Record<string, number>; // how often each piece of a spoken instruction came by (gloss.ts): its help fades
   told?: Record<string, number>; // how many times a game's spoken how-to was heard (the first two starts)
   last: Record<string, number>;
   immersion: 0 | 1 | 2 | 3; // 0 = English glosses shown … 3 = none
@@ -88,11 +90,14 @@ if (typeof window !== "undefined") {
 }
 let mastery: Record<string, Rec> | null = null;
 function M(): Record<string, Rec> {
-  return (mastery ??= read<Record<string, Rec>>(MK, () => ({})));
+  if (mastery) return mastery;
+  mastery = read<Record<string, Rec>>(MK, () => ({}));
+  for (const t in TWIN) if (mastery[t]) { const a = mastery[TWIN[t]]; if (!a || a.box < mastery[t].box) mastery[TWIN[t]] = mastery[t]; delete mastery[t]; } // one word, one card
+  return mastery;
 }
 /** The card for a word. Cards saved by the old Leitner system (no `due`) are migrated on the fly. */
 export function rec(id: string): Rec {
-  const r = M()[id] as (Partial<Card> & { box: number; right: number; wrong: number; last: number; s?: number }) | undefined;
+  const r = M()[TWIN[id] ?? id] as (Partial<Card> & { box: number; right: number; wrong: number; last: number; s?: number }) | undefined;
   if (!r) return newCard();
   if (r.due === undefined) {
     const box = r.box <= 1 ? r.box : r.box === 2 ? 2 : r.box === 3 ? 4 : 5; // old boxes 0..5 → new 0..7
@@ -103,13 +108,13 @@ export function rec(id: string): Rec {
 /** Record one answer. `assisted` (a hint was used) never changes anything. */
 export function record(id: string, correct: boolean, assisted = false): void {
   if (assisted) return;
-  const m = M();
+  const m = M(); id = TWIN[id] ?? id;
   m[id] = review(rec(id), correct, Date.now());
   saveMastery();
 }
 /** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */
 export function markSeen(id: string): void {
-  const m = M();
+  const m = M(); id = TWIN[id] ?? id;
   if (m[id]) return;
   m[id] = { ...newCard(), s: 1, last: Date.now() };
   saveMastery();
@@ -133,13 +138,13 @@ export function introQueue(): Word[] {
   return (intro = out);
 }
 /** The next few words the child has never met (picturable ones first), for the "palabras nuevas" lesson card before a game. */
-export function teachSet(n = 4): Word[] {
+export function teachSet(n = 4, must = 0): Word[] {
   // same pacing guards as plan(): a pile of unlearned/overdue words, or a review-only stop, means practise instead of meeting more
   if (noNew) return [];
   const now = Date.now(), seenCards = pool().map((w) => rec(w.id)).filter((c) => !isNew(c));
-  const room = newPerTen(seenCards.filter((c) => c.box <= 1).length, seenCards.filter((c) => now >= c.due).length, 10);
-  if (room === 0) return [];
-  n = Math.min(n, room + 1);
+  const room = newPerTen(load(seenCards), seenCards.filter((c) => now >= c.due).length, 10);
+  if (room === 0 && !must) return [];
+  n = Math.min(n, Math.max(room + 1, must)); // `must`: a board needs so many words he knows
   const fresh = introQueue().filter((w) => stageOf(w.id) === 0 && w.es.length <= 18);
   const pics = fresh.filter((w) => w.emoji);
   const out: Word[] = [];
@@ -232,13 +237,16 @@ let noNew = false;
 /** Review-only stops (the Arbour, Beulah…): the engine asks only words already learned. */
 export function setNoNew(v: boolean): void { noNew = v; }
 export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = []): Word[] {
-  const cand = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22);
-  const byId = new Map(cand.map((w) => [w.id, w]));
-  const ids = srsPlan({ n: Math.min(cand.length, n * 3), now: Date.now(), cards: rec, pool: cand.map((w) => w.id), current: introQueue().map((w) => w.id).filter((id) => byId.has(id)), maxNew: noNew ? 0 : 3, warm: warmUp() });
+  const long = from.some((w) => /[.!?]$/.test(w.es)) ? 40 : 22, fits = from.filter((w) => w.es.length <= long), known = (ws: Word[]) => ws.filter((w) => !isNew(rec(w.id)));
+  let cand = fits.filter((w) => !exclude.includes(w.id));
+  for (let k = 1; k < exclude.length && known(cand).length < Math.max(2, n); k++) { const rest = exclude.slice(k); cand = fits.filter((w) => !rest.includes(w.id)); } // few words met yet: rather one of them again soon than a stranger; only the last one never comes twice in a row
+  // New words are presented BEFORE a game (lesson.ts). During play nothing unknown is asked, unless he has met nothing at all to play with.
+  const byId = new Map(cand.map((w) => [w.id, w])), met = new Set(known(cand).map((w) => w.id)), only = met.size >= 2;
+  const ids = srsPlan({ n: Math.min(cand.length, n * 3), now: Date.now(), cards: rec, pool: cand.map((w) => w.id), current: introQueue().map((w) => w.id).filter((id) => byId.has(id)), maxNew: noNew || only ? 0 : 3, warm: warmUp() });
   const out: Word[] = [];
   for (const id of ids) { const w = byId.get(id)!; if (out.length < n && !out.some((o) => clash(o, w))) out.push(w); }
   // top up with random distinct words (distractors) if the plan did not yield enough
-  const rest = cand.filter((w) => !out.includes(w)).sort(() => Math.random() - 0.5);
+  const rest = cand.filter((w) => !out.includes(w)).map((w) => ({ w, k: Math.random() + (met.has(w.id) ? 0 : 1) })).sort((a, b) => a.k - b.k).map((x) => x.w); // wrong answers too are words he has met, as far as there are any
   for (const w of rest) { if (out.length >= n) break; if (!out.some((o) => clash(o, w))) out.push(w); }
   return out;
 }

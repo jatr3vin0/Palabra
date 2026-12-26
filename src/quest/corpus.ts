@@ -5,6 +5,7 @@ import exams from "./data/exams.json";
 import { HERO_STAGES, stageLine } from "./herostage";
 import { allSentences, ALL_WORDS, NUMBERS, PHRASES, UNITS } from "./words";
 import { VILLAGES } from "./villageData";
+import { LEADS } from "./gloss";
 import { STATIONS } from "./stations";
 import { ALL_MISSIONS, missionLines } from "./missions";
 import { LEVELS_PER_WORLD, WORLDS, levelName } from "./games/platformer";
@@ -24,6 +25,7 @@ export function questLines(): string[] {
   for (const l of pathLines as string[]) out.add(l); // the 40 El Camino paths (copied by scripts/build-paths.sh)
   for (const l of uiLines as string[]) out.add(l); // every visible UI text (collected by scripts/ui-audit.cjs)
   for (const w of [...ALL_WORDS, ...NUMBERS]) out.add(w.es);
+  for (const l of LEADS) out.add(l); // the order alone, for a beginner (gloss.ts, ladder)
   // engagement layer: visitors, hooks, ghost pilgrims, titles, states (docs/DESIGN-ENGAGEMENT.md)
   for (const v of Object.values(VIS)) { out.add(v.es); out.add(v.line); out.add(`${v.es}. ${v.line}`); out.add(v.go); }
   for (const h of Object.values(HOOK)) out.add(h[1]);

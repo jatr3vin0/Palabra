@@ -1544,13 +1544,13 @@ const avatar                                                              ={pain
 let signFilter                          =null
 function setSigns(f                          ){signFilter=f}
 /** Where a score badge may start on a full screen: just under the mission bar, so it never lies on the hearts or the words. */
-const signTop=(w       ,h       )=>signFilter&&h>w?Math.max(h*.2,154):h*.24
+const signTop=(w       ,h       )=>signFilter&&h>w?Math.max(h*.2,174):h*.24
 /** The hero's size against the scene: the painter draws him 150 units tall. Owner, 24 Dec: "very small avatar" (it was .75). Every scene uses this one number. */
 const SIZE=.92
 /** How tall he stands, in drawing units (host.ts reports it, the inspector measures it). */
 const TALL=150*SIZE
 /** Where the picture is free: below the hearts, and upright also below the words. The hero's head and what he carries never go above it (owner, 24 Dec: "covered by words a couple of times"). */
-const safeTop=(w       ,h       )=>signFilter?h>w?151:82:h*.08
+const safeTop=(w       ,h       )=>signFilter?h>w?170:82:h*.08
 /** The highest his feet may be drawn so that all of him stays in the free part. A scene pans down by the difference: `floor=Math.max(floor,s.y*u+headroom(w,h,u))`. */
 const headroom=(w       ,h       ,u       ,scale=.014)=>safeTop(w,h)+TALL*scale*u
 /** Sun or moon of a side view: a soft light that keeps its size while the camera zooms (it used to be a grey ball that grew). */
@@ -1576,7 +1576,7 @@ function seenSign(c                         ,s       ,x       ,y       ,size    
  const m=c.getTransform(),k=c.canvas.width/Math.max(1,c.canvas.clientWidth),px=(m.a*x+m.c*y+m.e)/k,py=(m.b*x+m.d*y+m.f)/k,top=py-size*.78*Math.abs(m.d)/k,name=s.replace(/\d+/g,'#'),b=signLog.bar
  if(px<0||px>c.canvas.clientWidth||py<0||top>c.canvas.clientHeight||c.globalAlpha<.3)return
  const n=signLog.seen.get(name)??[0,0],hidden=top<(b&&px>b.left&&px<b.right?b.bottom:c.canvas.clientHeight>c.canvas.clientWidth?74:70)
- n[0]++;if(hidden)n[1]++;signLog.seen.set(name,n)
+ n[0]++;if(hidden){n[1]++;n[2]=Math.round(top);n[3]=Math.round(px)}signLog.seen.set(name,n)
 }
 const caption=(s       )=>signFilter?signFilter(s):s
 /** The painting of a sign's own word (0 = none): how much wider the board gets, for letters of this size. */
@@ -6425,7 +6425,7 @@ function paintRoad(c                         ,g                              ,ma
   if(!(str=caption(str)))return
   const f=clamp(u*.29,12,18),pic=signRoom(str,f),width=str.length*f*.63+17+pic
   x=clamp(x,width/2,w-width/2)
-  for(let i=0;i<4;i++){const on=tags.find(([p,q,r])=>Math.abs(p-x)<(r+width)/2+3&&Math.abs(q-y)<f*2.1);if(!on)break;y=on[1]-f*2.15} // two signs never lie on each other
+  for(let i=0;i<4;i++){const on=tags.find(([p,q,r])=>Math.abs(p-x)<(r+width)/2+3&&Math.abs(q-y)<f*2.1);if(!on)break;y=on[1]+(signFilter&&on[1]-f*3.2<safeTop(w,h)?1:-1)*f*2.15} // two signs never lie on each other, and never behind the word bar
   tags.push([x,y,width])
   box(x-width/2,y-f,width,1.6*f,color,6);text(str,x+pic/2,y+.14*f,f,'#ffefcd');if(pic)painter .word(c,str,x-width/2+pic/2+2,y-.2*f,f*2.5)
  }
@@ -16645,7 +16645,7 @@ function coachLines(ids         ,calls                          ,tips           
                                                                     
 const irisClose=.42,irisOpen=.5,irisPause=.12
 const irisEase=(n       )=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*x)}
-function director(canvas                  ,view                        ,say                                ,sfx                    ){
+function director(canvas                  ,view                        ,say                                ,sfx                    ,/** the page itself writes the sentence, as a strip of pictures */strip=false){
  let act         =null
  const spot=()=>{const {w}=view(),k=w/canvas.width;return {x:heroSpot.x*k,y:heroSpot.y*k,k:heroSpot.k*k}}
  const inside=(p                             )=>{const {w,h}=view();return {x:Math.min(w*.9,Math.max(w*.1,p.x)),y:Math.min(h*.85,Math.max(h*.2,p.y-50*p.k))}}
@@ -16661,7 +16661,7 @@ function director(canvas                  ,view                        ,say     
  }
  /** Chapter cards leave when the sentence has been heard; a tap skips the rest. */
  function tap(){if(act?.kind==='iris'&&act.chapter&&act.t>irisClose+.55&&!act.opened)act.heard=true}
- function stay(a    ){return a.kind==='iris'&&!!a.chapter&&!a.opened&&a.t>=irisClose+irisPause&&(!a.heard||a.t<irisClose+1.5)&&a.t<irisClose+9}
+ function stay(a    ){return a.kind==='iris'&&!!a.chapter&&!a.opened&&a.t>=irisClose+irisPause&&(!a.heard||a.t<irisClose+(strip?2.8:1.5))&&a.t<irisClose+9}
  function step(dt       ){
   if(!act)return false
   if(act.kind==='glide'){act.t+=dt;if(act.t>=act.time)act=null;return true}
@@ -16706,24 +16706,25 @@ function director(canvas                  ,view                        ,say     
   return parts[parts.length-1]
  }
  function card(c                         ,ch        ,t       ,w       ,h       ){
-  const wide=w>h,glow=ch.good?'#ffd25a':'#35e8ff',cy=h*(wide?.325:.4),n=ch.art.length,size=Math.min(wide?h*.32:w*.21,w/(n+.8)*.8)
+  const wide=w>h,glow=ch.good?'#ffd25a':'#35e8ff',cy=h*(wide?.325:.4),n=strip&&ch.art.length<2?0:ch.art.length,size=Math.min(wide?h*.32:w*.21,w/(n+.8)*.8)
   c.save();c.globalAlpha=irisEase(t/.25)
   const bg=c.createRadialGradient(w/2,cy,10,w/2,cy,Math.max(w,h)*.75);bg.addColorStop(0,ch.good?'#5a3a12':'#1c3f8f');bg.addColorStop(.6,'#0d1450');bg.addColorStop(1,'#050820');c.fillStyle=bg;c.fillRect(0,0,w,h)
   c.save();c.translate(w/2,cy);c.rotate(t*.12);c.fillStyle=glow;c.globalAlpha*=.1;for(let i=0;i<14;i++){c.rotate(6.283/14);c.beginPath();c.moveTo(0,0);c.lineTo(-w*.09,-Math.max(w,h));c.lineTo(w*.09,-Math.max(w,h));c.fill()}c.restore()
   c.textAlign='center';c.textBaseline='middle'
-  for(const [i,art] of ch.art.entries()){
+  for(const [i,art] of ch.art.slice(0,n).entries()){
    const k=Math.min(1,Math.max(0,(t-.12-i*.2)/.3)),pop=k<=0?0:1+Math.sin(k*Math.PI)*.35*(1-k)-Math.pow(1-k,3),x=w/2+(i-(n-1)/2)*size*1.32
    if(pop<=0)continue
    c.save();c.translate(x,cy+Math.sin(t*2.6+i)*4);c.scale(pop,pop);c.fillStyle='#ffffff18';c.strokeStyle=glow;c.lineWidth=3;c.shadowColor=glow;c.shadowBlur=22;c.beginPath();c.roundRect(-size*.6,-size*.6,size*1.2,size*1.2,size*.3);c.fill();c.stroke();c.shadowBlur=0
    c.fillStyle='#ffffff';c.font=size*.74+'px "Apple Color Emoji","Noto Color Emoji",system-ui';c.fillText(art,0,size*.04);c.restore()
   }
+  if(strip){c.restore();return}
   const font=Math.min(wide?h*.085:w*.068,34),rows         =[''];c.font='900 '+font+'px system-ui'
   for(const word of spokenPart(ch.es,t).split(' ')){const row=rows.length-1;if(c.measureText(rows[row]+word).width>w*.86)rows.push(word+' ');else rows[row]+=word+' '}
   c.lineWidth=7;c.lineJoin='round';c.strokeStyle='#050820'
   for(const [i,row] of rows.entries()){const y=cy+size*.6+font*(wide?1.1:1.5)+i*font*1.25;c.strokeText(row.trim(),w/2,y);c.fillStyle='#ffffff';c.fillText(row.trim(),w/2,y)}
   c.restore()
  }
- return {iris,glide,tap,step,draw,busy:()=>!!act,act:()=>act&&{kind:act.kind,t:act.t,card:act.kind==='iris'&&!!act.chapter,opened:act.kind==='iris'&&act.opened},reset(){act=null}}
+ return {iris,glide,tap,step,draw,busy:()=>!!act,act:()=>act&&{kind:act.kind,t:act.t,card:act.kind==='iris'&&!!act.chapter,es:act.kind==='iris'&&!act.opened&&act.t>irisClose&&act.chapter?act.chapter.es:'',art:act.kind==='iris'&&act.chapter?act.chapter.art.length:0,opened:act.kind==='iris'&&act.opened},reset(){act=null}}
 }
 
 
@@ -16767,7 +16768,8 @@ function director(canvas                  ,view                        ,say     
                                                            
                                                                                                          
                                                                                                   
-                                   
+                                 
+                                                                                                                                                
                                                                                              
                  
                                                                                                                           
@@ -16813,7 +16815,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const context=canvas.getContext('2d') ,{box,text}=ink(context);
  const {host}=cfg,heard=new Set        (),ids=new Map               (),helped=new Set        (),touch=touchInput();
  let view=cfg.view?{...cfg.view}:null
- const show=view?director(canvas,()=>view ,(es,done)=>say(es,'call',done),name=>host.sfx(name           )):null
+ const show=view?director(canvas,()=>view ,(es,done)=>say(es,'call',done),name=>host.sfx(name           ),!!host.strip):null
  let frame=0,running=false,started=false,dead=false,previous=0,acc=0,seconds=0,scale=1;
  let left=false,right=false,jumping=false,down=false,target            =null;
  let seenStage=false,extra                                                                  =null;
@@ -17158,9 +17160,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   again(){if(!running||study.open)return;if(gateway){gateway.call();return}if(!extra)say(game.task()[0]);if(lastCue.es)say(lastCue.es,'task')},
   steer(v){if(!running||study.open)return;if(show?.busy())return;if(gateway){if(v!==null)gateway.pointer(120+240*(v+1),700,false);return}if(v===null)thumb=-1;else{thumb=-2;lane=v;target=null}},
   state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),heroH:TALL*hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,portal:!!gateway,waiting:arriving,cards:study.open,row,
-   word:extra?'':game.task()[0],known:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&lesson.fresh&&seconds-lesson.at<LESSON,line:lastCue.es,press:lastCue.press.join(' '),grip:lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
+   word:extra?'':game.task()[0],known:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&lesson.fresh&&seconds-lesson.at<LESSON,line:lastCue.es,card:show?.act()?.es||'',cardArt:show?.act()?.art||0,press:lastCue.press.join(' '),grip:lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
   solvePortal:()=>gateway?gateway.solve():null,
-  debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main           ,stage           ){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v        ){blind=v},emptySigns:()=>[...emptySigns],hiddenSigns:(bar                                               )=>{signLog.watch=true;if(bar!==undefined)signLog.bar=bar;return [...signLog.seen].filter(([t,n])=>n[0]>=12&&n[1]>n[0]*.4).map(([t,n])=>t+' ('+Math.round(100*n[1]/n[0])+'% of '+n[0]+' frames)')},gesture:()=>gesture,heroLong:()=>TALL*heroSpot.long*(view?view.w/canvas.width:1)})}
+  debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main           ,stage           ){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v        ){blind=v},emptySigns:()=>[...emptySigns],hiddenSigns:(bar                                               )=>{signLog.watch=true;if(bar!==undefined)signLog.bar=bar;return [...signLog.seen].filter(([t,n])=>n[0]>=12&&n[1]>n[0]*.4).map(([t,n])=>t+' ('+Math.round(100*n[1]/n[0])+'% of '+n[0]+' frames, at '+n[3]+','+n[2]+')')},gesture:()=>gesture,heroLong:()=>TALL*heroSpot.long*(view?view.w/canvas.width:1)})}
 }
 
 function costume(){} function loadPilgrim(){return Promise.resolve()}

@@ -1886,12 +1886,12 @@
    },
    {
     "type": "hear-choose",
-    "es": "alquilar",
+    "es": "rentar",
     "en": "to rent",
-    "say": "Estoy buscando una casa para alquilar.",
+    "say": "Estoy buscando una casa para rentar.",
     "sentenceEn": "I am looking for a house to rent.",
     "options": [
-     "alquilar",
+     "rentar",
      "alerta",
      "tragar"
     ],
@@ -1964,13 +1964,13 @@
    },
    {
     "type": "hear-choose",
-    "es": "apartamento",
-    "en": "apartment",
-    "say": "Ella está buscando un apartamento grande.",
-    "sentenceEn": "She is looking for a large apartment.",
+    "es": "condominio",
+    "en": "condo, apartment building",
+    "say": "Mi abuela vive en un condominio.",
+    "sentenceEn": "My grandmother lives in a condo.",
     "options": [
      "confundir",
-     "apartamento",
+     "condominio",
      "consagrar"
     ],
     "unit": "s21"
@@ -2472,8 +2472,8 @@
     "type": "hear-choose",
     "es": "comedia",
     "en": "comedy",
-    "say": "Alquilamos una comedia romántica.",
-    "sentenceEn": "We rented a romantic comedy.",
+    "say": "Vimos una comedia romántica.",
+    "sentenceEn": "We watched a romantic comedy.",
     "options": [
      "salvavidas",
      "sutil",

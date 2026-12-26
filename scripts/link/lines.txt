@@ -1,0 +1,37 @@
+# WHOLE LINES whose English cannot be put together word by word. piece=English@word of the 5,000 (its picture), cut where a child can follow. Read by scripts/link/gloss.py.
+En la granja=on the farm@granja
+¡Sube=rises@sube | el agua!=the water@agua
+La llave=the key@llave | azul=blue@azul
+La llave=the key@llave | roja=red@rojo
+El cofre=the chest@cofre | de oro=of gold@oro
+El león=the lion@león | está atado.=is chained up
+Es una buena vista=what a good view@vista | desde aquí.=from here@aquí
+la biblioteca.=the library@biblioteca | La biblioteca=the library@biblioteca | tiene=has@tener | muchos libros.=many books@libro
+Es la hora=it is time@hora | de la cena.=for supper@cena
+Es hora=it is time@hora | de descansar.=to rest@descansar
+Va a nacer=it is about to hatch@huevo
+Detrás=behind@detrás | del pingüino=the penguin
+Isla=island@isla | de juguetes=of toys@juguete
+Isla=island@isla | de monstruos=of monsters@monstruo
+Isla=island@isla | de insectos=of insects@insecto
+Las papas fritas=the French fries@papa
+¡Ya viene=here comes@ven | el agua!=the water@agua
+¡Cuatro=four@cuatro | a la vez!=at once
+Al pie de la Cruz,=at the foot of the cross@cruz | tu carga=your burden@carga | cayó.=fell off@caer | Ahora llevas=now you wear@ahora | un manto blanco.=a white cloak@manto
+Ahora puedes=now you can@ahora | comprar armadura=buy armor@armadura | con tus monedas.=with your coins@moneda
+Con las monedas=with the coins@moneda | comprarás armadura.=you will buy armor@armadura | Primero=first@primero | llega a la Cruz.=get to the cross@cruz
+Casi.=almost | Practica=practise | un poco más=a little more | y vuelve a intentarlo.=and try again@otra vez
+¡Encontraste=you found@busca | todas las palabras=all the words@palabra | de la aldea!=of the village@pueblo | Muy bien.=very good@bien
+¡Un cofre del tesoro!=a treasure chest@cofre | Ganaste=you won | quince monedas más.=fifteen more coins@moneda
+¡Aprobaste=you passed | el examen!=the exam@examen | Muy bien,=very good@bien | peregrino.=pilgrim@peregrino
+El camino=the road@camino | está cerrado.=is closed | Juega=play@jugar | primero=first@primero | con la gente de aquí.=with the people here@gente
+El camino=the road@camino | sigue.=goes on@sigue | ¡Corre=run@corre | y salta=and jump@salta | hasta la bandera!=to the flag@la bandera
+¡El camino=the road@camino | está abierto!=is open@abierto | Sigue adelante,=keep going@adelante | peregrino.=pilgrim@peregrino
+Todavía no llegaste=you are not there yet | aquí.=here@aquí | Sigue=follow@sigue | el camino.=the road@camino
+¡Qué bueno verte=how good to see you | otra vez!=again@otra vez | Aquí tienes=here you have@aquí | un regalo.=a gift@regalo
+Bienvenido,=welcome | peregrino.=pilgrim@peregrino | Tu camino=your road@camino | empieza=begins | aquí.=here@aquí
+Cambio tinta=I trade ink | por cartas.=for cards@carta
+¿Por dónde se va?=which way is it?
+Hoy hay=today there is@hoy | una palabra dorada=a golden word@palabra | escondida.=hidden
+Traigo una carta=I bring a letter@carta | para ti.=for you
+La cámara de hielo=the ice room@hielo

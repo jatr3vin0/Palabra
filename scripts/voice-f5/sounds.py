@@ -95,5 +95,37 @@ class Ear:
     def hear(self, path):
         import soundfile as sf, torchaudio.functional as AF
         x, sr = sf.read(path); x = self.torch.tensor(x.mean(1) if x.ndim > 1 else x, dtype=self.torch.float32); x = AF.resample(x, sr, 16000); x = (x - x.mean()) / (x.std() + 1e-7)
-        with self.torch.no_grad(): q = self.model(x[None].to(self.dev)).logits[0].argmax(-1).tolist()
-        return " ".join(self.names[i] for j, i in enumerate(q) if i != self.pad and (j == 0 or q[j - 1] != i))
+        with self.torch.no_grad(): self.P = self.model(x[None].to(self.dev)).logits[0].softmax(-1).cpu()
+        q = self.P.argmax(-1).tolist(); self.at = [j for j, i in enumerate(q) if i != self.pad and (j == 0 or q[j - 1] != i)]
+        return " ".join(self.names[q[j]] for j in self.at)
+    def places(self, text, heard):
+        """after hear(): the seconds at which every "ch" of the line was said (for crisp.py)"""
+        two = ("aɪ", "eɪ", "oɪ", "aʊ", "eʊ", "oʊ", "ɔɪ"); H, F = [], []
+        for p, j in zip(heard.split(), self.at):
+            for c in ([p[0], p[1]] if p in two else [p]): H.append(c); F.append(j)
+        E, words, got = _match(text, heard); o = []; k = 0
+        for c in sorted(got):
+            while k < len(H) and H[k] != got[c]: k += 1
+            if k >= len(H): break
+            if E[c][0] == "tʃ": o.append(F[k] * .02 + .0125)
+            k += 1
+        if E and E[0][0] == "tʃ" and 0 not in got: o.append(.05)   # so weak that the ear left it out
+        return o
+    def soft(self, text, heard):
+        """after hear(): [(letter, word, heard)] for every "ch" that sounds like "sh" and every hard g that is only breathed ("ahashate" for "agáchate"; owner, 26 Dec). How sure the ear is counts, not only what it writes."""
+        two = ("aɪ", "eɪ", "oɪ", "aʊ", "eʊ", "oʊ", "ɔɪ"); H, F = [], []
+        for p, j in zip(heard.split(), self.at):
+            for c in ([p[0], p[1]] if p in two else [p]): H.append(c); F.append(j)
+        group = lambda *a: [i for i, n in self.names.items() if n.startswith(a)]
+        CH, SH, G, X = group("tʃ", "tɕ", "ts"), group("ʃ", "ɕ", "s", "ʂ", "ʒ"), group("ɡ", "ɣ", "g"), group("h", "x", "χ", "ɦ", "ħ", "ç")
+        E, words, got = _match(text, heard); o = []; k = 0
+        for c in sorted(got):
+            while k < len(H) and H[k] != got[c]: k += 1
+            if k >= len(H): break
+            kind, letter, w = E[c]
+            if kind in ("tʃ", "g"):
+                Q = self.P[max(0, F[k] - 3):F[k] + 4]; yes, no = (float(Q[:, g].sum(1).max()) for g in ((CH, SH) if kind == "tʃ" else (G, X)))
+                if yes < (.45 if kind == "tʃ" else .1) or yes < 2 * no and H[k][0] in "ʃɕxhχɦħç": o.append((letter, words[w], got[c]))
+            k += 1
+        seen = {c for c in got}
+        return o + [("ch", words[w], "-") for c, (kind, _, w) in enumerate(E) if kind == "tʃ" and c not in seen]

@@ -1,0 +1,221 @@
+/** @jsxImportSource ~/quest/paint */
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { hasClip, notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
+import { drawArt, drawBg, drawGround } from "./art";
+import { myLook } from "./Armory";
+import { sfx } from "./engine";
+import { Fit } from "./Fit";
+import { GAME_BY_ID } from "./games";
+import { paintHero, POSES, running, warmHero, type HeroPose } from "./hero";
+import type { Lesson } from "./lesson";
+import { Art, Pic } from "./PicView";
+import { help, pieces } from "./gloss";
+import { Strip } from "./Strip";
+import { pictureOf, sentenceOf, type Word } from "./words";
+import { rec, route, S } from "./store";
+
+/**
+ * THE STANDARD MEETING, before every game, every level and every road: (1) the very first time his own thumbs try out right, left, jump and open; (2) every new word large, with its
+ * picture (an order is acted out by his own hero), spoken, its English small below; a touch moves it onto the shelf; (3) one quick round of "which one is it?"; (4) how this game is
+ * played, in pictures. Nobody has to read; ⏭ is always there for whoever knows it already.
+ */
+type Pose = { p: HeroPose; x: number; y: number; face: number; /** a thing beside him */ thing?: [name: string, x: number, y: number, size: number] };
+const S2 = (t: number, len: number) => (t % len) / len, idle: Pose = { p: POSES.idle, x: 0, y: 0, face: 1 };
+/** What an order looks like when his own hero does it (seconds → pose; he is 150 units tall). */
+const ACT: Record<string, (t: number) => Pose> = {
+  derecha: (t) => { const k = S2(t, 1.9); return k < 0.82 ? { p: running(t), x: -95 + (k / 0.82) * 190, y: 0, face: 1 } : { ...idle, x: 95 }; },
+  izquierda: (t) => { const k = S2(t, 1.9); return k < 0.82 ? { p: running(t), x: 95 - (k / 0.82) * 190, y: 0, face: -1 } : { ...idle, x: -95, face: -1 }; },
+  salta: (t) => { const k = S2(t, 1.5); if (k < 0.2) return idle; if (k < 0.3) return { ...idle, p: POSES.crouch }; if (k > 0.86) return { ...idle, p: POSES.land }; const j = (k - 0.3) / 0.56; return { p: j < 0.38 ? POSES.rise : j < 0.6 ? POSES.top : POSES.fall, x: 0, y: -4 * 92 * j * (1 - j), face: 1 }; },
+  corre: (t) => ({ p: running(t), x: Math.sin(t * 1.2) * 14, y: 0, face: 1 }),
+  agáchate: (t) => (S2(t, 1.6) < 0.35 ? idle : { ...idle, p: POSES.crouch }),
+  saluda: (t) => ({ ...idle, p: { ...POSES.wave, wave: S2(t, 1.8) * 1.8 } }),
+  empuja: (t) => { const k = S2(t, 2) * 90 - 60; return { p: POSES.push, x: k - 40, y: 0, face: 1, thing: ["crate", k + 42, 0, 84] }; },
+  jala: (t) => { const k = 40 - S2(t, 2) * 90; return { p: POSES.pull, x: k - 40, y: 0, face: 1, thing: ["crate", k + 44, 0, 84] }; },
+  cava: (t) => (S2(t, 0.9) < 0.5 ? { ...idle, p: POSES.dig } : { ...idle, p: POSES.lift }),
+  lanza: (t) => { const k = S2(t, 1.5); return k < 0.35 ? { ...idle, p: POSES.lift } : { ...idle, p: POSES.throw, thing: ["rock", 30 + (k - 0.35) * 260, -70 - 4 * 60 * (k - 0.35) * (1 - k), 34] }; },
+  sube: (t) => { const k = S2(t, 1.8); return { p: Math.floor(t * 5) % 2 ? POSES.climbA : POSES.climbB, x: 0, y: -k * 84, face: 1, thing: ["ladder", 6, 14, 250] }; },
+  baja: (t) => { const k = 1 - S2(t, 1.8); return { p: Math.floor(t * 5) % 2 ? POSES.climbA : POSES.climbB, x: 0, y: -k * 84, face: 1, thing: ["ladder", 6, 14, 250] }; },
+  gira: (t) => ({ ...idle, p: [POSES.idle, { view: "front", f: 1 } as HeroPose, POSES.idle, { view: "rear", f: 8 } as HeroPose][Math.floor(t * 9) % 4], face: Math.floor(t * 9) % 4 === 2 ? -1 : 1 }),
+};
+const CSS = `.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 7px #ffffffaa,0 0 34px 8px #ffe27a;filter:brightness(1.35)}}
+.meet-lit{animation:meet-lit 1s ease-in-out infinite}@keyframes meet-lit{0%,100%{background:#ffd54a33}50%{background:#ffd54ae6;color:#10204f}}
+.meet-in{animation:meet-in .5s cubic-bezier(.2,1.5,.4,1) both}@keyframes meet-in{0%{transform:scale(.3) rotate(-8deg);opacity:0}}
+.meet-off{animation:meet-off .34s ease-in both}@keyframes meet-off{to{transform:translateY(46vh) scale(.12);opacity:.2}}
+.meet-hand{animation:meet-hand .9s ease-in-out infinite alternate}@keyframes meet-hand{to{transform:translate(-6px,-12px) scale(1.12)}}
+.meet-no{animation:meet-no .4s ease both}@keyframes meet-no{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.meet-yes{animation:meet-yes .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes meet-yes{40%{transform:scale(1.16)}}`;
+const glass = "border-2 border-cyan-100/70 bg-[#0b1747]/65 text-white shadow-[0_0_18px_rgba(80,220,255,.35)]";
+/** Says it and tells when it is over; a phone that cannot speak yet never holds the lesson up. */
+function speak(t: string, then?: () => void): () => void {
+  let over = false; const end = () => { if (over) return; over = true; window.clearTimeout(id); then?.(); }, id = window.setTimeout(end, 5200);
+  stopSpeaking(); speakSpanish(t, undefined, end); return () => { over = true; window.clearTimeout(id); };
+}
+const english = (w: Word) => w.en.split(/[;(]/)[0].trim(), picOf = (w: Word) => w.emoji || pictureOf(w.es);
+
+/** These need room beside or above him; in the others he stands large. */
+const WIDE = new Set(["derecha", "izquierda", "salta", "lanza", "empuja", "jala", "sube", "baja"]);
+/** The hero acts an order out. */
+function Demo({ es, px }: { es: string; px: number }) {
+  const cv = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const L = myLook(), t0 = performance.now(); let raf = 0; warmHero(L);
+    const draw = () => {
+      raf = requestAnimationFrame(draw); const c = cv.current; if (!c) return;
+      const d = Math.min(2, devicePixelRatio || 1), n = Math.round(px * d); if (c.width !== n) c.width = c.height = n;
+      const g = c.getContext("2d")!, k = n / (WIDE.has(es) ? 290 : 214), t = (performance.now() - t0) / 1000, a = ACT[es](t);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, n, n); g.setTransform(k, 0, 0, k, n / 2, n * 0.86);
+      g.fillStyle = "rgba(40,60,120,.14)"; g.beginPath(); g.ellipse(a.x, 3, 46, 9, 0, 0, 7); g.fill();
+      if (a.thing) drawArt(g, a.thing[0], a.thing[1], a.thing[2], a.thing[3], { at: a.thing[0] === "rock" ? 0.5 : 1 });
+      g.save(); g.translate(a.x, a.y); if (a.face < 0) g.scale(-1, 1); paintHero(g, a.p, L, t); g.restore();
+    };
+    draw(); return () => cancelAnimationFrame(raf);
+  }, [es, px]);
+  return <canvas ref={cv} style={{ width: px, height: px }} />;
+}
+
+/** A step that is walked to a place (the others happen where he stands). */
+const goal = (act: string) => act === "derecha" || act === "izquierda";
+const Arrow = ({ turn, px }: { turn: number; px: number }) => <svg width={px} height={px} viewBox="0 0 48 48" style={{ transform: `rotate(${turn}deg)` }}><path d="M24 6 42 26H31v16H17V26H6z" fill="currentColor" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" /></svg>;
+/** The first minute of all: his own thumbs, the real buttons, one order after the other. */
+function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number; onDone: () => void }) {
+  const cv = useRef<HTMLCanvasElement>(null), wide = w > h, [n, setN] = useState(0), [won, setWon] = useState(false), word = list[n];
+  const g0 = useRef({ x: 0, y: 0, v: 0, face: 1, run: 0, opened: 0, chest: 0, spark: [] as { x: number; y: number; vx: number; vy: number; t: number }[], n: 0, won: false, hold: 0 }), hit = useRef(() => {});
+  hit.current = () => { if (g0.current.won) return; g0.current.won = true; setWon(true); sfx("good"); window.setTimeout(() => { if (n + 1 >= list.length) { onDone(); return; } g0.current.n = n + 1; g0.current.won = false; setWon(false); setN(n + 1); }, n + 1 >= list.length ? 1500 : 850); };
+  useEffect(() => { let stop = speak(word.es); const id = window.setInterval(() => { if (!g0.current.won) stop = speak(word.es); }, 5000); return () => { stop(); window.clearInterval(id); }; }, [word]);
+  useEffect(() => {
+    const L = myLook(); warmHero(L); let raf = 0, last = performance.now();
+    const down = (e: KeyboardEvent, on: boolean) => { const s = g0.current; if (e.key === "ArrowRight" || e.key === "ArrowLeft") s.hold = on ? (e.key === "ArrowRight" ? 1 : -1) : 0; if (on && (e.key === "ArrowUp" || e.key === " ")) jump(); if (on && (e.key === "ArrowDown" || e.key === "Enter")) open(); };
+    const kd = (e: KeyboardEvent) => down(e, true), ku = (e: KeyboardEvent) => down(e, false); window.addEventListener("keydown", kd); window.addEventListener("keyup", ku);
+    const draw = (now: number) => {
+      raf = requestAnimationFrame(draw); const c = cv.current, s = g0.current; if (!c) return;
+      const dt = Math.min(0.05, (now - last) / 1000), d = Math.min(2, devicePixelRatio || 1); last = now;
+      if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+      const g = c.getContext("2d")!, floor = h * (wide ? 0.63 : 0.7), k = (wide ? h * 0.42 : h * 0.24) / 150, far = Math.min(w / 2 - 62 * k, 250), act = list[s.n].es, t = now / 1000;
+      if (s.hold && !(s.won && s.y >= 0)) { s.x = Math.max(-far, Math.min(far, s.x + s.hold * dt * 250)); s.face = s.hold; s.run += dt; }
+      const home = !s.hold && !s.won && !goal(act) && Math.abs(s.x) > far * (wide ? 0.12 : 0.45) && s.y >= 0; if (home) { s.face = s.x > 0 ? -1 : 1; s.x += s.face * dt * 190; s.run += dt; }
+      if (s.v || s.y < 0) { s.v += 1500 * dt; s.y = Math.min(0, s.y + s.v * dt); if (s.y === 0) s.v = 0; }
+      const aim = act === "derecha" ? far : act === "izquierda" ? -far : act === "salta" ? s.x : null;
+      if (!s.won && ((act === "derecha" && s.x > far - 34 * k) || (act === "izquierda" && s.x < -far + 34 * k) || (act === "salta" && s.y < -70 * k))) { for (let i = 0; i < 16; i++) s.spark.push({ x: s.x, y: s.y - 90 * k, vx: Math.cos(i) * 160, vy: Math.sin(i * 2.4) * 160 - 60, t: 0 }); hit.current(); }
+      g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
+      if (!drawBg(g, "g1", 0, 0, w, h)) { g.fillStyle = "#8fd3ff"; g.fillRect(0, 0, w, h); }
+      g.save(); g.beginPath(); g.ellipse(w / 2, floor + h * 0.62, w * 1.1, h * 0.64, 0, 0, 7); g.clip(); if (!drawGround(g, "meadow", 0, floor - 20, w, h - floor + 20, { size: 260 })) { g.fillStyle = "#79c257"; g.fillRect(0, floor - 20, w, h); } g.restore();
+      g.save(); g.translate(w / 2, floor + 16);
+      if (aim != null && !s.won) { const y = act === "salta" ? -(150 + 62) * k : -60 * k + Math.sin(t * 3) * 5; g.save(); g.shadowColor = "#ffe27a"; g.shadowBlur = 26; drawArt(g, "star", aim, y, 64 * k); g.restore(); }
+      if (act === "abre" && !home) { if (!s.chest) { s.face = s.x > 0 ? -1 : 1; s.chest = s.x + s.face * 92 * k; } drawArt(g, s.opened ? "chestopen" : "chest", s.chest, 4, 84 * k * (1 + (s.opened ? 0 : Math.sin(t * 6) * 0.03)), { at: 1 }); }
+      g.fillStyle = "rgba(20,50,30,.22)"; g.beginPath(); g.ellipse(s.x, 2, 40 * k, 8 * k, 0, 0, 7); g.fill();
+      const pose = s.y < 0 ? (s.v < -160 ? POSES.rise : s.v < 130 ? POSES.top : POSES.fall) : act === "abre" && s.opened && t - s.opened < 0.9 ? POSES.point : s.won ? POSES.cheer : s.hold || home ? running(s.run) : POSES.idle;
+      g.save(); g.translate(s.x, s.y); g.scale(k * s.face, k); paintHero(g, pose, L, t); g.restore();
+      for (const q of s.spark) { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 420 * dt; const a = 1 - q.t / 0.8; if (a > 0) drawArt(g, act === "abre" ? "coin" : "star", q.x, q.y, 26 * k, { alpha: a }); }
+      s.spark = s.spark.filter((q) => q.t < 0.8); g.restore();
+    };
+    raf = requestAnimationFrame(draw); return () => { cancelAnimationFrame(raf); window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); };
+  }, [w, h]);
+  const jump = () => { const s = g0.current; if (s.y >= 0 && !s.v) { s.v = -(wide ? h * 0.42 : h * 0.24) * 3.6; sfx("jump"); } };
+  const open = () => { const s = g0.current; if (list[s.n].es !== "abre" || s.won) return; s.opened = performance.now() / 1000; for (let i = 0; i < 18; i++) s.spark.push({ x: s.chest, y: -50, vx: Math.cos(i * 1.7) * 130, vy: -140 - (i % 5) * 50, t: 0 }); sfx("coin"); hit.current(); };
+  const u = wide ? Math.max(76, Math.min(104, h * 0.29)) : Math.max(72, Math.min(112, (w - 34) * 0.235)), tall = wide ? u : Math.min(u * 1.24, h * 0.155), lit = (x: string) => (!won && word.es === x ? "pal-lit" : "");
+  const side = (d: number) => (e: React.PointerEvent) => { e.preventDefault(); notifyUserGesture(); (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); g0.current.hold = d; }, lift = () => { g0.current.hold = 0; };
+  const cell = (d: number, name: string) => <div role="button" aria-label={name} className={`flex h-full flex-1 items-center justify-center ${lit(name) && "meet-lit"} ${d > 0 ? "border-l-2 border-cyan-100/35" : ""}`} onPointerDown={side(d)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}><Arrow turn={d * 90} px={u * 0.46} /></div>;
+  const key = (name: string, look: string, by: number, go: () => void, face: ReactNode) => <button aria-label={name} className={`flex touch-none select-none items-center justify-center rounded-[28px] border-2 ${look} ${lit(name)} active:scale-95`} style={{ width: u * by, height: tall, fontSize: u * 0.46 }} onPointerDown={(e) => { e.preventDefault(); notifyUserGesture(); go(); }}>{face}</button>;
+  return (
+    <div data-meet="basics" data-now={word.es} className="absolute inset-0">
+      <canvas ref={cv} className="absolute inset-0" style={{ width: w, height: h }} />
+      <button key={word.es} className={`meet-in absolute flex items-center gap-3 rounded-[28px] px-5 py-2 ${glass}`} style={wide ? (word.es === "derecha" ? { top: 10, left: 66 } : { top: 10, right: 76 }) /* never over the hero or his star */ : { top: 78, left: "50%", translate: "-50% 0" }} onClick={() => { notifyUserGesture(); speak(word.es); }}>
+        <Pic e={picOf(word)} px={wide ? 58 : 84} />
+        <span className="text-left"><span data-own className="block whitespace-nowrap text-[34px] font-black leading-none">{word.es}</span>{S().immersion < 2 && <span data-en className="block whitespace-nowrap text-[19px] font-bold text-cyan-100">{english(word)}</span>}</span>
+      </button>
+      <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between" style={{ padding: wide ? "0 14px 12px" : "0 8px 14px" }}>
+        <div className={`flex touch-none select-none overflow-hidden rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}>{cell(-1, "izquierda")}{cell(1, "derecha")}</div>
+        <div className="flex" style={{ gap: wide ? 12 : 8 }}>
+          {key("abre", "border-amber-50 bg-amber-400/90", 1, open, "✋")}
+          {key("salta", "border-emerald-50 bg-emerald-400/90 text-[#06281f]", 1.08, jump, <Arrow turn={0} px={u * 0.54} />)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type Phase = "basics" | "see" | "find" | "how";
+export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onMet: (ws: Word[]) => void; onDone: () => void; onExit: () => void }) {
+  const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 393, h: 750 }), wide = size.w > size.h, en = S().immersion < 2;
+  useLayoutEffect(() => { const b = box.current!, f = () => setSize({ w: b.clientWidth, h: b.clientHeight }); f(); const o = new ResizeObserver(f); o.observe(b); return () => o.disconnect(); }, []);
+  const quiz = useMemo(() => (L.items.length > 1 ? [...L.items].sort(() => Math.random() - 0.5).slice(0, 3) : []), [L]);
+  const order = useMemo(() => (["basics", "see", "find", "how"] as Phase[]).filter((p) => (p === "basics" ? L.basics.length : p === "see" ? L.items.length : p === "find" ? quiz.length : L.how.length)), [L, quiz]);
+  const [phase, setPhase] = useState<Phase>(order[0]), [i, setI] = useState(0), [spoken, setSpoken] = useState(false), [off, setOff] = useState(false), [miss, setMiss] = useState<string | null>(null), [slips, setSlips] = useState(0), [hit, setHit] = useState(false), [lit, setLit] = useState(-1);
+  const live = useRef(true), done = useRef(false);
+  useEffect(() => { live.current = true; return () => { live.current = false; stopSpeaking(); }; }, []);
+  const finish = () => { if (done.current) return; done.current = true; stopSpeaking(); onMet([...L.basics, ...L.items]); onDone(); };
+  const next = (from: Phase) => { if (!live.current) return; if (from === "basics") { S().basics = 1; } const at = order.indexOf(from) + 1; if (at >= order.length) { finish(); return; } setI(0); setPhase(order[at]); };
+  // (2) one new word at a time: said, then the hand asks for a touch; who only watches is taken on as well
+  const item = L.items[Math.min(i, L.items.length - 1)];
+  /** From the fourth stop on he also hears the word in a sentence. */
+  const sx = item && route() >= 3 ? sentenceOf(item.id) : undefined, use = item && /^ph-/.test(item.id) ? item : sx && sx.es.length <= 44 && hasClip(sx.es) ? sx : undefined; // (a sentence of the sentence game shows its own pieces)
+  const take = () => { if (off || phase !== "see") return; sfx("pop"); setOff(true); window.setTimeout(() => { if (!live.current) return; setOff(false); if (i + 1 < L.items.length) setI(i + 1); else next("see"); }, 330); };
+  const taker = useRef(take); taker.current = take;
+  useEffect(() => { if (phase !== "see") return; setSpoken(false); let auto = 0, stopIt = () => {}; const stop = speak(item.es, () => { setSpoken(true); auto = window.setTimeout(() => { stopIt = speak(use?.es ?? item.es, () => { auto = window.setTimeout(() => taker.current(), 2400); }); }, use ? 500 : 2600); }); return () => { stop(); stopIt(); window.clearTimeout(auto); }; }, [phase, i]);
+  // (3) which one is it?
+  const ask = quiz[Math.min(i, quiz.length - 1)];
+  useEffect(() => { if (phase !== "find") return; setSlips(0); setHit(false); const id = window.setTimeout(() => speak(ask.es), 260); return () => window.clearTimeout(id); }, [phase, i]);
+  const pick = (w: Word) => {
+    if (hit) return; notifyUserGesture();
+    if (w.id !== ask.id) { sfx("bad"); setMiss(w.id); setSlips(slips + 1); window.setTimeout(() => setMiss(null), 420); speak(ask.es); return; }
+    sfx("good"); setHit(true); window.setTimeout(() => { if (!live.current) return; if (i + 1 < quiz.length) setI(i + 1); else next("find"); }, 800);
+  };
+  // (4) how it is played: one picture after the other lights up with its word; later on the whole sentence
+  const def = GAME_BY_ID[L.id], whole = route() >= 8;
+  useEffect(() => {
+    if (phase !== "how") return; let stop = () => {}, id = 0; setLit(-1);
+    const say = (k: number) => { if (!live.current) return; if (k >= L.how.length) { setLit(99); id = window.setTimeout(() => (whole && def ? (stop = speak(def.howto.es, () => { id = window.setTimeout(finish, 500); })) : finish()), whole ? 250 : 900); return; } setLit(k); stop = speak(L.how[k].es, () => { id = window.setTimeout(() => say(k + 1), 240); }); };
+    id = window.setTimeout(() => say(0), 420); return () => { stop(); window.clearTimeout(id); };
+  }, [phase]);
+
+  const big = wide ? Math.min(size.h * 0.62, size.w * 0.34) : Math.min(size.w * 0.66, size.h * 0.4), step = order.slice(0, order.indexOf(phase)).length;
+  const shelf = L.items.slice(0, phase === "see" ? i : L.items.length);
+  const face = (w: Word, px: number) => picOf(w) ? <Pic e={picOf(w)} px={px} /> : <span className="flex items-center justify-center text-center font-black leading-tight text-indigo-700" style={{ width: px, height: px, fontSize: Math.max(17, px * Math.min(0.24, 1.5 / Math.max(5, english(w).length))) }}>{english(w)}</span>;
+  return (
+    <div ref={box} data-meet={phase} data-now={phase === "see" ? item?.es : phase === "find" ? ask?.es : ""} className="absolute inset-0 z-50 overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
+      <style>{CSS}</style>
+      {phase === "basics" && <FirstSteps list={L.basics} w={size.w} h={size.h} onDone={() => next("basics")} />}
+      {phase === "see" && item && (
+        <button key={item.id} data-word={item.es} className={`absolute inset-0 flex items-center justify-center ${wide ? "flex-row gap-[4vw] pb-[8vh]" : "flex-col gap-3 pb-[13vh]"} ${off ? "meet-off" : "meet-in"}`} onClick={() => { notifyUserGesture(); take(); }}>
+          <span className="relative flex items-center justify-center rounded-[36px] bg-white shadow-[0_0_60px_rgba(120,220,255,.55)]" style={{ width: big * 1.12, height: big * 1.12 }}>
+            {ACT[item.es] ? <Demo es={item.es} px={big} /> : face(item, big)}
+            {ACT[item.es] && picOf(item) && <span className="absolute left-2 top-2 rounded-2xl bg-sky-100 p-1"><Pic e={picOf(item)} px={big * 0.26} /></span>}
+            {spoken && <span className="meet-hand absolute -bottom-3 -right-2 text-[52px]" aria-hidden>👆</span>}
+          </span>
+          <span className={wide ? "max-w-[46vw] text-left" : "w-[88vw] text-center"}>
+            <Fit text={item.es} max={wide ? 58 : 62} className="font-black leading-none text-white" />
+            {en && <span data-en className="mt-1 block text-[26px] font-bold text-cyan-200">{english(item)}</span>}
+            {use && <span className={`mt-3 flex rounded-[22px] bg-[#0b1747]/60 px-3 py-2 ${wide ? "" : "justify-center"}`}><Strip tiles={pieces(use.es).map((p) => ({ ...p, help: p.word?.id === item.id ? 1 : help(p) }))} wide={false} gold={item.es} size={0.86} /></span>}
+          </span>
+        </button>
+      )}
+      {phase === "find" && ask && (
+        <div key={ask.id} className={`meet-in absolute inset-0 flex items-center justify-center ${wide ? "flex-col gap-3" : "flex-col gap-6 pb-[8vh]"}`}>
+          <button className={`flex items-center gap-3 rounded-[26px] px-6 ${wide ? "py-1" : "py-3"} ${glass}`} onClick={() => { notifyUserGesture(); speak(ask.es); }}><span className="text-[34px]">🔊</span><span className="whitespace-nowrap text-[clamp(28px,9vmin,44px)] font-black leading-none">{ask.es}</span></button>
+          <div className="flex flex-wrap items-center justify-center gap-3" style={{ maxWidth: wide ? "100%" : "94vw" }}>
+            {L.items.map((w) => { const px = wide ? Math.min(size.h * 0.54, ((size.w - 60) / L.items.length - 12) / 1.12) : Math.min(size.w * 0.38, size.h * 0.21); return (
+              <button key={w.id} data-find={w.es} className={`flex items-center justify-center rounded-[28px] shadow-xl ${hit && w.id === ask.id ? "meet-yes bg-emerald-200 ring-[6px] ring-emerald-400" : miss === w.id ? "meet-no bg-rose-200" : slips && w.id === ask.id ? "pal-lit bg-white" : "bg-white active:scale-95"}`} style={{ width: px * 1.12, height: px * 1.12 }} onClick={() => pick(w)}>{face(w, px)}</button>); })}
+          </div>
+        </div>
+      )}
+      {phase === "how" && def && (
+        <button aria-label="Jugar" className={`absolute inset-0 flex items-center justify-center ${wide ? "flex-row gap-[3vw] px-[3vw]" : "flex-col gap-6 px-[4vw]"}`} onClick={() => { notifyUserGesture(); finish(); }}>
+          <span className="leading-none drop-shadow-[0_0_36px_rgba(80,220,255,.65)]"><Art n={`icon-${L.id}`} px={wide ? "38vmin" : "40vmin"} e={def.icon} /></span>
+          <span className={`grid gap-2 ${!wide && L.how.length === 4 ? "grid-cols-2" : ""}`} style={wide || L.how.length !== 4 ? { gridTemplateColumns: `repeat(${L.how.length},auto)` } : undefined}>
+            {L.how.map((w, k) => { const px = wide ? Math.min(size.h * 0.32, size.w * 0.1) : L.how.length === 4 ? size.w * 0.25 : size.w * 0.22; return (
+              <span key={w.id} data-how={w.es} className={`flex flex-col items-center rounded-[22px] px-2 pb-1 pt-2 transition-all duration-200 ${lit === k ? "scale-110 bg-amber-100 ring-4 ring-amber-300" : k < lit ? "bg-white" : "bg-white/70"}`}>
+                <Pic e={picOf(w)} px={px} /><span className="whitespace-nowrap font-black leading-tight text-slate-900" style={{ fontSize: Math.min(23, (px * 1.9) / Math.max(4, w.es.length)) }}>{w.es}</span>
+                {en && rec(w.id).box < 3 && <span data-en className="whitespace-nowrap font-bold leading-tight text-slate-500" style={{ fontSize: Math.min(15, (px * 1.9) / Math.max(6, english(w).length)) }}>{english(w)}</span>}
+              </span>); })}
+          </span>
+          <span className="flex h-[clamp(76px,20vmin,110px)] w-[clamp(76px,20vmin,110px)] shrink-0 items-center justify-center rounded-[34%] border-4 border-emerald-100 bg-emerald-500 text-[clamp(34px,9vmin,52px)] text-white shadow-[0_0_44px_rgba(16,201,138,.7)]">▶</span>
+        </button>
+      )}
+      {/* what he has met so far, and the way on for whoever knows it */}
+      {phase === "see" && <div className="pointer-events-none absolute bottom-[2.5vh] left-0 right-0 flex justify-center gap-2">{L.items.map((w, k) => <span key={w.id} className={`flex h-[54px] w-[54px] items-center justify-center rounded-2xl ${k < shelf.length ? "bg-white" : "border-2 border-dashed border-cyan-100/50"}`}>{k < shelf.length ? face(w, 46) : null}</span>)}</div>}
+      <button aria-label="Salir" className={`absolute left-2 top-[26px] flex h-[46px] w-[46px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { stopSpeaking(); onExit(); }}>✕</button>
+      <button aria-label="Saltar la lección" data-skip className={`absolute right-2 top-[26px] flex h-[46px] w-[58px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { notifyUserGesture(); if (phase === "basics") { S().basics = 1; } finish(); }}>⏭</button>
+      <div className={`pointer-events-none absolute flex gap-2 ${wide ? "left-[25px] top-[88px] flex-col items-center" : "left-1/2 top-[42px] -translate-x-1/2"}`}>{order.length > 1 && order.map((p, k) => <span key={p} className={`rounded-full ${k === step ? "bg-amber-300" : k < step ? "bg-emerald-300" : "bg-white/35"}`} style={{ [wide ? "height" : "width"]: k === step ? 30 : 12, [wide ? "width" : "height"]: 12 }} />)}</div>
+    </div>
+  );
+}

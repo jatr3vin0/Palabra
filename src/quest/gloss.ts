@@ -1,0 +1,112 @@
+/**
+ * WHAT AN INSTRUCTION SAYS, IN PICTURES (owner, 26 Dec: "entra por la casa: show a picture of a house and then a picture for entra, but then also say entra, go in").
+ * A spoken line is cut into its pieces, "Entra" + "en la casa", and every piece knows its picture and its English (data/gloss.json, made by scripts/link/gloss.py from
+ * a list written by hand). The help fades by itself: the first three times a piece comes by, picture + Spanish + English; then picture + Spanish; then Spanish alone.
+ * For a beginner a line with too much that is new is not spoken whole: he hears the order ("¡Salta!") and sees the rest as pictures. One rule for the 40 roads and the 55 games.
+ */
+import raw from "./data/gloss.json";
+import { commit, rec, route, S } from "./store";
+import { ALL_WORDS, SPELLED, type Word } from "./words";
+
+type Entry = [en: string, word: string, order?: 1, plain?: string];
+const G = (raw as unknown as { w: Record<string, Entry> }).w;
+/** Whole lines, cut by hand (scripts/link/lines.txt). */
+const LINE = (raw as unknown as { line: Record<string, [es: string, en: string, word?: string][]> }).line;
+/** Pieces whose English is not the sum of their words (scripts/link/pieces.txt). */
+const PIECE = (raw as unknown as { piece: Record<string, string> }).piece;
+/** The orders a line can begin with; each has a recording of its own. */
+export const LEADS = (raw as unknown as { lead: string[] }).lead;
+const BY_ES = SPELLED, key = (t: string) => t.toLowerCase().replace(/[^\p{L}\d]/gu, "");
+const PHRASES = new Map(ALL_WORDS.filter((w) => / /.test(w.es) && !/^(el|la|los|las) /i.test(w.es)).map((w) => [w.es.toLowerCase().replace(/[¡!¿?.,]/g, ""), w]));
+/** Small words that belong to the piece they stand before. */
+const JOIN = new Set("el la los las lo un una unos unas y e o u a al de del en por para con sin sobre bajo hasta hacia desde entre ante tras contra que si como su sus tu mi se te le me nos ti no ya más muy cada esta este estos esa otro otra otros primer primera segunda tercer tercera dos tres".split(" "));
+
+/** A word of the 5,000 that no instruction uses (example sentences). */
+const BARE = new Map(ALL_WORDS.map((w) => [w.es.toLowerCase().replace(/^(el|la|los|las) /, ""), w])), own = (k: string): Entry | undefined => { const w = BARE.get(k); return w && [w.en.split(/[;,/(]/)[0].replace(/^the /, "").trim(), w.es]; };
+const JOINS = new Set(["frente a", "frente al", "por encima", "por debajo", "dado que", "lo que", "hay que"]);
+const SALT: Entry = ["salt", "sal"], FOLLOW: Entry = ["follow", "sigue", 1], FOR: Entry = ["for", ""];
+/** The same letters, another meaning: "añade sal" / "sal por la puerta", "sigue recto" / "sigue la senda", "para tomar" / "para el ojo". */
+function sense(k: string, before: string, after: string): Entry | undefined {
+  if (k === "sal" && /^(añade|la|de|con)$/.test(before)) return SALT;
+  if (k === "sigue" && after && !/^(adelante|recto|hasta|hacia|por|a la (izquierda|derecha))\b/.test(after)) return FOLLOW;
+  if (k === "para" && !(G[after.split(" ")[0]]?.[0] ?? "").startsWith("to ")) return FOR;
+  if (k === "baja" && /\b(globo|palanca|palancas|segundo)\b/.test(after)) return ["lower", "baja", 1];
+  if (k === "sube" && /^(la|el) (agua|cadena|mano)\b/.test(after)) return ["raise", "sube", 1];
+  if (k === "llega" && /^(a|al)\b/.test(after)) return ["get", G.llega?.[1] ?? "", 1];
+  if (k === "gira" && /^(el|la) /.test(after)) return ["turn", "gira", 1];
+  if (k === "pasa" && /^(la|el) /.test(after)) return ["go past", "pasar", 1];
+  const g = G[k] ?? own(k);
+  return g?.[2] && /^(el|la|los|las|un|una|su|tu|mi|a|de|con|por|sin)$/.test(before) ? [g[0], g[1]] : g; // "la planta" is no order
+}
+/** One lands, bounces and climbs ON a thing. */
+const ON = /^(aterriza|rebota|salta|sube|súbete|pon|ponla|ponlo|cae|monta|pisa|camina|apoya|coloca|colócala)$/;
+/** "Ayuda al vecino" = help THE neighbour: Spanish says "a" before a person, English does not. */
+const WHOM = /^(sigue|rescata|ayuda|reta|cura|acompaña|persigue|escucha|protege|despierta|espera|distrae|mira|busca|vence|derriba|detén|deja|evita|imita|alimenta|libera|engaña|atrae|salva|visita|llama|cuida|abriga|guía|espanta|engaña|despiertan|despiertes|escolta|esquiva|pisa|soltó|obedece|consolar|perder|apoyar|temer|reúne|paga|alivia|abraza|libera|defiende|perdona|cubre|vigila|une)$/;
+/** One runs away FROM a thing and fills WITH it. */
+const FROM = /^(huye|escapa|sal|sale|sales|aléjate|vuelve|regresa|apártate|saca|baja|cúbrela|cúbrelo|cubre|protégela|protégelo)$/, WITH = /^(llena|llénalo|llénala)$/, /** "Tira de la palanca" = pull the lever */ PULL = /^(tira|jala|tiran|disfruta)$/, HANG = /^(cuelga|cuélgala|cuélgalo)$/;
+const prep = (k: string, before: string): string | undefined =>
+  (k === "de" || k === "del") && PULL.test(before) ? (k === "del" ? "the" : "") : (k === "de" || k === "del") && HANG.test(before) ? (k === "del" ? "on the" : "on") :
+  (k === "de" || k === "del") && (FROM.test(before) || WITH.test(before)) ? (FROM.test(before) ? "from" : "with") + (k === "del" ? " the" : "") :
+  k === "en" && ON.test(before) || k === "sobre" && /^(quédate|déjala|deja|pon|ponla|ponlo|cuelga|coloca|rebota|aterriza|cae)$/.test(before) ? "on" : WHOM.test(before) ? (k === "a" ? "" : k === "al" ? "the" : undefined) : undefined;
+
+export type Piece = { /** as it is written in the line */ es: string; en: string; pic: string; word?: Word; order: boolean; key: string };
+/** jump → jumping, ride → riding, run → running */
+const ing = (v: string): string => { const [a, ...rest] = v.split(" "); const g = /ie$/.test(a) ? a.slice(0, -2) + "ying" : /[^eyo]e$/.test(a) ? a.slice(0, -1) + "ing" : /^[^aeiou]*[aeiou][bdgklmnprt]$/.test(a) ? a + a[a.length - 1] + "ing" : a + "ing"; return [g, ...rest].join(" "); };
+/** Word by word is not yet English: "sin saltar" = without jumping, "al salir" = when leaving, "con ella" = with her. */
+const HIM: Record<string, string> = { he: "him", she: "her", I: "me", they: "them", we: "us" };
+const english = (t: string): string => t.replace(/\bto to\b/g, "to").replace(/must to /, "must ").replace(/\bto the to (dawn|dusk)\b/, "at $1").replace(/\b(without|before of|after of|of) to ([a-z]+(?: [a-z]+)*)/, (_, p, v) => `${p.replace(/ of$/, "")} ${ing(v)}`)
+  .replace(/\bto the to ([a-z]+(?: [a-z]+)*)/, (_, v) => `when ${ing(v)}`).replace(/\b(with|for|to|of|at|without|on|behind) (he|she|I|they|we)$/, (_, p, w) => `${p} ${HIM[w]}`).replace(/\bin house\b/, "at home").replace(/\bfrom down\b/, "from below").replace(/\bfrom up\b/, "from above")
+  .replace(/\ba ([aeiou])/g, "an $1").replace(/\ban (uni|use|one)/g, "a $1").trim();
+const cache = new Map<string, Piece[]>();
+export function pieces(line: string): Piece[] {
+  const have = cache.get(line); if (have) return have;
+  if (LINE[line]) { const ps = LINE[line].map(([es, en, w]): Piece => { const word = w ? BY_ES.get(w.toLowerCase()) : undefined, k = key(es); return { es, en, pic: word?.emoji ?? "", word, order: !!G[k]?.[2], key: k }; }); cache.set(line, ps); return ps; }
+  const out: Piece[] = [], toks = line.split(/\s+/).filter(Boolean);
+  let es: string[] = [], en: string[] = [];
+  const close = (k: string, word: Word | undefined, order: boolean, next = "") => {
+    const e = PIECE[es.join(" ").toLowerCase().replace(/[^\p{L}\d ]/gu, "").trim()]?.replace(next && !JOIN.has(next) && !G[next]?.[2] ? / one$/ : /$^/, "") ?? english(en.filter(Boolean).join(" "));
+    out.push({ es: es.join(" "), en: e, pic: word?.emoji ?? "", word, order, key: k }); es = []; en = [];
+  };
+  for (let i = 0; i < toks.length; i++) {
+    let hit = 0;
+    for (const n of [3, 2]) { const w = PHRASES.get(toks.slice(i, i + n).map(key).join(" ")); if (w && i + n <= toks.length) { es.push(...toks.slice(i, i + n)); en.push(w.en.split(/[;,/(]/)[0].trim()); close(key(w.es), w, false); hit = n; break; } }
+    const two = `${key(toks[i])} ${key(toks[i + 1] ?? "")}`;
+    if (!hit && G[two] && !/[.!?,…]$/.test(toks[i])) { es.push(toks[i], toks[i + 1]); en.push(G[two][0]); hit = 2; if (!JOINS.has(two) || /[.!?,…]$/.test(toks[i + 1])) close(two, G[two][1] ? BY_ES.get(G[two][1].toLowerCase()) : undefined, false); }
+    if (hit) { i += hit - 1; continue; }
+    const t = toks[i], k = key(t), stop = /[.!?,…]$/.test(t), after = stop ? "" : `${key(toks[i + 1] ?? "")} ${key(toks[i + 2] ?? "")} ${key(toks[i + 3] ?? "")}`.trim(), g = sense(k, i ? key(toks[i - 1]) : "", after);
+    es.push(t); if (g) en.push(prep(k, out[out.length - 1]?.key ?? "") ?? g[0]);
+    if (JOIN.has(k) && !stop && i < toks.length - 1) continue;
+    close(k, g?.[1] ? BY_ES.get(g[1].toLowerCase()) : undefined, !!g?.[2], after.split(" ")[0]);
+  }
+  if (es.length) close(key(es[es.length - 1]), undefined, false);
+  if (cache.size > 400) cache.clear();
+  cache.set(line, out); return out;
+}
+
+/** How often a piece has come by: kept with the save, up to 9. */
+const met = (): Record<string, number> => (S().heard ??= {});
+/** 2 = picture + Spanish + English, 1 = picture + Spanish, 0 = Spanish alone. */
+export function help(p: Piece): 0 | 1 | 2 {
+  if (!G[p.key] && !p.word && !p.en) return 0;
+  const c = p.word ? rec(p.word.id) : null, n = met()[p.key] ?? 0;
+  if (c && c.box >= 4) return 0;
+  return n < 3 && !(c && c.box >= 2) ? 2 : n < 9 ? 1 : 0;
+}
+/** The line has been spoken: every piece of it comes one step nearer to standing alone. */
+export function heardLine(ps: Piece[]): void {
+  const m = met(); let changed = false;
+  for (const p of ps) if (G[p.key] || p.word || p.en) { const n = m[p.key] ?? 0; if (n < 9) { m[p.key] = n + 1; changed = true; } }
+  if (changed) commit();
+}
+/** How much that is new one spoken line may bring: one thing at the first two stops, two up to the fifth, three up to the tenth, then everything. */
+export const budget = (at = route()): number => (at < 2 ? 1 : at < 5 ? 2 : at < 10 ? 3 : 99);
+export type Told = { /** what the voice says */ say: string; /** everything of the line, in pieces; the ones that are not spoken are only pictures */ show: (Piece & { silent?: boolean })[]; whole: boolean };
+/** What a line becomes for this player. `voiced` = is there a recording of it. `whole` = he asked for all of it (a tap). */
+export function ladder(line: string, voiced: (t: string) => boolean, whole = false): Told {
+  const ps = pieces(line), fresh = ps.filter((p) => help(p) === 2).length;
+  if (whole || fresh <= budget() || ps.length < 2) return { say: line, show: ps, whole: true };
+  const at = ps.findIndex((p) => p.order), g = at < 0 ? undefined : G[ps[at].key], say = g?.[3] ?? ps[at]?.key;
+  if (!say || !voiced(say)) return { say: line, show: ps, whole: true };
+  const w = BY_ES.get((G[say]?.[1] ?? "").toLowerCase()) ?? ps[at].word, lead: Piece = { es: `¡${say[0].toUpperCase()}${say.slice(1)}!`, en: G[say]?.[0] ?? ps[at].en, pic: w?.emoji ?? "", word: w, order: true, key: say };
+  return { say, show: ps.flatMap((p, i): Told["show"] => (i === at ? [lead] : p.pic && p.pic !== lead.pic ? [{ ...p, silent: true }] : [])), whole: false };
+}

@@ -1,0 +1,21 @@
+# THE FIRST WORDS, BY HAND (owner, 26 Dec: "be very thorough on how to introduce at least the first 500 words ... very basic, and also teach the basics of the game").
+# stop | the words that play the game and the basics, in the order they are taught. {road} = the words the road that leaves this stop shows (docs: Acciones-976.csv), in the order of the road.
+1|derecha, izquierda, salta, corre, toca, escucha, mira, sí, no, {road}
+2|agáchate, gira, sube, baja, muy bien, moneda, cinturón, coraza, {road}
+3|abre, entra, elige, toma, empuja, corazón, vida, busca, {road}
+4|espera, mueve, cruza, sigue, rompe, atrapa, cuidado, escudo, {road}
+5|pisa, golpea, recoge, lleva, ayuda, arriba, abajo, rápido, lento, {road}
+6|vuela, suelta, une, saluda, aquí, grande, pequeño, {road}
+7|camina, jala, cava, apunta, dispara, esquiva, ven, zapato, premio, {road}
+8|yo, tú, él, ella, quiero, dentro, fuera, juego, ganar, {road}
+9|uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, yelmo, {road}
+10|otra vez, listo, adelante, atrás, palabra, letra, número, {road}
+11|once, doce, trece, catorce, quince, lunes, martes, miércoles, jueves, viernes, sábado, domingo, {road}
+12|dieciséis, diecisiete, dieciocho, diecinueve, veinte, {road}
+13|cerca, lejos, sobre, debajo, entre, {road}
+14|bien, mal, amigo, amiga, casa, {road}
+15|{road}
+16|{road}, {road:17}
+18|{road}
+19|{road}
+20|{road}

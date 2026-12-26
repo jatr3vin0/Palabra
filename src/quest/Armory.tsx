@@ -8,7 +8,8 @@ import { standing } from "./stand";
 import { heroStageOf, stageLine } from "./herostage";
 import { Art, PieceIcon } from "./PicView";
 import { pieceLine, upgradeLine } from "./spoken";
-import { route, S, type Gear } from "./store";
+import { markSeen, route, S, type Gear } from "./store";
+import { armorWord } from "./lesson";
 
 /**
  * THE ARMORY (owner, 26 Dec: his figure covers the whole page, the armor is put on him, nearly no words).
@@ -57,7 +58,7 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
     return () => cancelAnimationFrame(raf);
   }, []);
   useLayoutEffect(() => { stage.pick = busy ? null : pick; stage.since = stage.t; }, [pick, busy]);
-  const touch = (g: Gear, quiet = false) => { setFresh(null); setPick(g); const t = tierOf(g), d = PIECE_BY_ID[g]; if (!quiet) say(t ? pieceLine(d.es, MATERIALS[t - 1].es) : d.es); };
+  const touch = (g: Gear, quiet = false) => { const w = quiet ? undefined : armorWord(g); if (w) markSeen(w.id); /* picture, name and its English stand there */ setFresh(null); setPick(g); const t = tierOf(g), d = PIECE_BY_ID[g]; if (!quiet) say(t ? pieceLine(d.es, MATERIALS[t - 1].es) : d.es); };
   const forge = (g: Gear) => {
     const c = check(g);
     if (!c.ok) return say(WHY[c.reason!]);

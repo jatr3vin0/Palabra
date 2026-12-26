@@ -131,11 +131,15 @@ def missing_words(heard, text):
 _NUMW = {fold(x) for x in ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento doscientos trescientos cuatrocientos quinientos mil veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve").split()}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sounds import Ear, faults, skipped
+import crisp
 ear = None if a.no_sounds else Ear(a.device)
+def listen(mp3, text):   # a "ch" begins at once, or it is heard as "sh" (owner, 26 Dec: "ahashate")
+    snd = ear.hear(mp3)
+    return ear.hear(mp3) if "ch" in text.lower() and crisp.fix(mp3, ear.places(text, snd)) else snd
 def check(mp3, text):
     sc, heard = check_words(mp3, text)
     if ear and sc >= 0.5:   # the right words can still have a wrong sound: Whisper writes "gira" for "djira"
-        snd = ear.hear(mp3); bad = faults(speak(text), snd)
+        snd = listen(mp3, speak(text)); bad = faults(speak(text), snd) + ear.soft(speak(text), snd)
         gone = [w for w, lost, n in skipped(speak(text), snd) if lost >= 4 or lost == n >= 3] if len(text.split()) > 2 else []
         if gone: return min(sc, 0.5), heard + "  [skipped: " + ", ".join(gone) + "]"
         if bad: return min(sc, 0.5), heard + "  [sounds: " + ", ".join(f"{w} {l}={h}" for l, w, h in bad) + "]"
@@ -183,7 +187,7 @@ def lone_word(text, dest, alex_s, neighbours):
         if 0.25 <= d <= 2.6:
             sc = word_scores(dest + ".try.mp3", cands); other = max(v for k, v in sc.items() if k != text); margin = sc[text] - other
             heard = max(sc, key=sc.get)
-            bad = faults(text, ear.hear(dest + ".try.mp3")) if ear else []
+            snd = listen(dest + ".try.mp3", text) if ear else ""; bad = faults(text, snd) + ear.soft(text, snd) if ear else []
             if bad: margin = min(margin, 0.4); heard += " [sounds: " + ", ".join(f"{l}={h}" for l, _, h in bad) + "]"
             if margin > best[0]: best = (margin, f"{heard} ({margin:+.1f})"); os.replace(dest + ".try.mp3", dest)
             else: os.remove(dest + ".try.mp3")

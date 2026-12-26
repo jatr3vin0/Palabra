@@ -1,0 +1,47 @@
+# THE COMMAND WORDS (owner, 26 Dec: "those instructions need to be taught first, well before apple"). They play the game, so they are real words of the engine: a picture, a recording, a stop, repeated like all others.
+# word|English|picture of this word (id; own:<name> = a drawing of its own)|example|English of the example
+salta|jump!|saltar|Salta sobre la piedra.|Jump over the stone.
+corre|run!|correr|Corre a la casa.|Run to the house.
+sube|go up!|subir|Sube la colina.|Go up the hill.
+agáchate|duck!|own:agachate|Agáchate bajo el tronco.|Duck under the log.
+escucha|listen!|escuchar|Escucha la música.|Listen to the music.
+busca|look for it!|buscar|Busca la llave.|Look for the key.
+toma|take it!|tomar|Toma la manzana.|Take the apple.
+recoge|pick it up!|recoger|Recoge la moneda.|Pick up the coin.
+une|join them!|unir|Une los dos puntos.|Join the two dots.
+rompe|break it!|romper|Rompe la caja.|Break the box.
+suelta|let go!|soltar|Suelta la cuerda.|Let go of the rope.
+entra|go in!|entrar|Entra en la casa.|Go into the house.
+vuela|fly!|volar|El pájaro vuela.|The bird flies.
+pisa|step on it!|pisar|Pisa la piedra.|Step on the stone.
+atrapa|catch it!|atrapar|Atrapa la pelota.|Catch the ball.
+empuja|push!|empujar|Empuja la puerta.|Push the door.
+jala|pull!|jalar|Jala la cuerda.|Pull the rope.
+dispara|shoot!|disparar|Dispara la flecha.|Shoot the arrow.
+esquiva|dodge!|esquivar|Esquiva la piedra.|Dodge the stone.
+camina|walk!|caminar|Camina a la casa.|Walk to the house.
+saluda|wave hello!|own:saluda|Saluda a tu amigo.|Wave to your friend.
+sí|yes|own:si|Sí, quiero agua.|Yes, I want water.
+muy bien|very good!|own:muybien|¡Muy bien, amigo!|Very good, my friend!
+ella|she|own:ella|Ella es mi hermana.|She is my sister.
+fuera|outside|own:fuera|El perro está fuera.|The dog is outside.
+coraza|breastplate|own:coraza|La coraza cuida el corazón.|The breastplate protects the heart.
+yelmo|helmet|own:yelmo|El yelmo cuida la cabeza.|The helmet protects the head.
+otra vez|again|repetir|Dilo otra vez.|Say it again.
+# words that were there with another sense
+baja|go down!|bajar|Baja la colina.|Go down the hill.
+gira|spin! turn!|own:gira|Gira a la derecha.|Turn right.
+toca|touch!|toca|Toca la puerta.|Touch the door.
+mira|look!|mira|Mira la luna.|Look at the moon.
+espera|wait!|espera|Espera aquí.|Wait here.
+abre|open!|abre|Abre la puerta.|Open the door.
+cruza|cross!|cruza|Cruza el puente.|Cross the bridge.
+sigue|keep going!|sigue|Sigue el camino.|Follow the path.
+lleva|carry it!|lleva|Lleva el agua a la casa.|Carry the water to the house.
+ven|come here!|ven|Ven a mi casa.|Come to my house.
+mueve|move it!|own:mueve|Mueve la mesa.|Move the table.
+cava|dig!|cavar|Cava en la tierra.|Dig in the ground.
+apunta|aim!|apuntar|Apunta a la estrella.|Aim at the star.
+golpea|hit it!|own:golpea|Golpea el tambor.|Hit the drum.
+quiero|I want|own:quiero|Quiero agua, por favor.|I want water, please.
+elige|choose!|own:elige|Elige una puerta.|Choose a door.

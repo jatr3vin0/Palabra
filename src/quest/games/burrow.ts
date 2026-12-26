@@ -16,7 +16,7 @@ export const excava: GameDef = {
   theme: "desert",
   goal: 8,
   howto: {
-    es: "Excava, infla las criaturas, rescata al minero y vuelve al ascensor.",
+    es: "Excava, infla las criaturas, rescata al minero y vuelve al elevador.",
     en: "Dig, inflate creatures, rescue the miner and return to the lift.",
   },
   make: (c) => guided(c, "excava", () => mine(c, true)),

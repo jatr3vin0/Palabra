@@ -205,3 +205,32 @@ mecánica|mecánica|mechanic (woman); mechanical
 pesquero|pesquero|fishing boat
 repartidor|repartidor|delivery person
 lavadero|lavadero|washing place, laundry sink
+# Third reading, 26 Dec (owner: "I know they don't say ducha, that's from Spain"): words and city names of Spain give their place to Mexican ones
+regadera|toronja|grapefruit|La toronja es un poco amarga.|The grapefruit is a little bitter.
+ducha|regadera|shower|A menudo canto en la regadera.|I often sing in the shower.
+camiseta|playera|T-shirt|Nuestro equipo llevaba playeras rojas.|Our team wore red T-shirts.
+dormitorio|recámara|bedroom|Comparto la recámara con mi hermana.|I share the bedroom with my sister.
+alquilar|rentar|to rent|¿Dónde puedo rentar un disfraz?|Where can I rent a costume?
+alquiler|renta|rent (money)|¿Quién va a pagar la renta?|Who is going to pay the rent?
+apartamento|condominio|condo, apartment building|Mi abuela vive en un condominio.|My grandmother lives in a condo.
+coste|mandil|apron|Mi papá cocina con mandil.|My dad cooks with an apron on.
+hall|lonchera|lunch box|Llevo fruta en mi lonchera.|I carry fruit in my lunch box.
+film|taquería|taco shop|Hoy cenamos en la taquería.|Tonight we are having dinner at the taco shop.
+penalti|penal|penalty kick|El portero detuvo el penal.|The goalkeeper stopped the penalty kick.
+murcia|chícharo|pea|Me gusta la sopa de chícharo.|I like pea soup.
+málaga|ejote|green bean|Compramos ejotes en el mercado.|We bought green beans at the market.
+alicante|betabel|beet|El betabel pinta las manos de rojo.|Beets dye your hands red.
+nicaragua|apapachar|to cuddle|A mi abuela le gusta apapachar a sus nietos.|My grandmother loves to cuddle her grandchildren.
+coca|aventar|to throw, to toss|No debes aventar piedras.|You must not throw stones.
+próximo|próximo|next, near|La próxima vez me toca manejar.|Next time it is my turn to drive.
+conducir|conducir|to drive, to lead|Mi papá sabe conducir un tractor.|My dad can drive a tractor.
+disfraz|disfraz|costume, disguise|Mi disfraz es de león.|My costume is a lion.
+elegir|elegir|to choose|Puedes elegir el libro que quieras.|You can choose any book you want.
+medalla|medalla|medal|Te mereces una medalla.|You deserve a medal.
+contradecir|contradecir|to contradict|Te estás contradiciendo.|You are contradicting yourself.
+teatro|teatro|theatre|¿Quieres ir al teatro esta tarde?|Do you want to go to the theater this afternoon?
+sugerencia|sugerencia|suggestion|¿Te molesta si hago una sugerencia?|Do you mind if I make a suggestion?
+galleta|galleta|cookie, biscuit|Come todas las galletas que quieras.|Eat all the cookies you want.
+ardilla|ardilla|squirrel|¿Por qué te gustan tanto las ardillas?|Why do you like squirrels so much?
+comedia|comedia|comedy|Vimos una comedia romántica.|We watched a romantic comedy.
+asignar|asignar|to assign|Me asignaron una recámara nueva.|They gave me a new bedroom.

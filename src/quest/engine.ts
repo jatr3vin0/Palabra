@@ -23,6 +23,7 @@ import { GENERAL, KITS, type Kit } from "./games/soundkits";
 import { markSeen, clash, pickWords, pool, record, S, stageOf } from "./store";
 import type { Word } from "./words";
 import { heardText } from "./heard";
+import { hushCaption, onBoard, told } from "./games/caption";
 import { onAnswer } from "./engage/bridge";
 import { notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
 
@@ -435,7 +436,7 @@ export class Session implements GameCtx {
     this.coinBonus = def.exam ? 1 : p.coinBonus;
     this.goal = def.goal + (def.exam ? 0 : Math.min(def.goal, Math.floor((level - 1) / 2) * 2)); // higher levels: a few more rounds…
     if (!def.exam) this.speed = Math.min(1.8, this.speed * (1 + 0.06 * (level - 1))); // …and faster
-    engine.session = this;
+    engine.session = this; hushCaption();
     useKit(def.id); this.bursts();
     engine.swipe = !!def.swipe;
     engine.repeatKeys = !!def.repeat;
@@ -472,6 +473,7 @@ export class Session implements GameCtx {
     this.fx.burst = (x, y, color, n) => { burst.call(this.fx, x, y, color, n); if (!this.over && this.t - this.noisy > 0.06) { this.noisy = this.t; sfx("hit"); } };
   }
   say(text: string): void {
+    if (text !== this.cur?.es) told(text);
     speakSpanish(text);
   }
   setPrompt(p: Prompt): void {
@@ -507,7 +509,7 @@ export class Session implements GameCtx {
     else if (allPic) mode = st <= 2 || r01 < PICTURES ? "w2p" : "p2w"; // now and then picture → written word, so reading grows too; English never: the picture says it
     else mode = st <= 1 ? "w2e" : r01 < 0.5 ? "w2e" : "e2w";
     if (!allPic && (mode === "w2p" || mode === "p2w")) mode = mode === "w2p" ? "w2e" : "e2w";
-    this.cur = target;
+    this.cur = target; onBoard(ws.map((w) => w.es), n === 1); // (one at a time out of many: the others stay on the board)
     this.recent.push(target.id);
     this.curStage = st;
     this.assisted = false;

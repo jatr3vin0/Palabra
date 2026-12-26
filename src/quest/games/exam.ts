@@ -7,7 +7,7 @@
 import { backdrop, card, emoji, shuffle, txt } from "../draw";
 import type { GameDef } from "../engine";
 import exams from "../data/exams.json";
-import { ALL_WORDS } from "../words";
+import { SPELLED } from "../words";
 import { EXAM_TASKS } from "../spoken";
 
 type Item = {
@@ -44,7 +44,7 @@ function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
       let correct = "";
       const told = new Set<string>();
       const optsOf = (it: Item) => it.options ?? it.choices ?? [];
-      const wordFor = (es?: string) => { const w = es ? ALL_WORDS.find((x) => x.es.toLowerCase() === es.toLowerCase()) : undefined; return w; };
+      const wordFor = (es?: string) => { const w = es ? SPELLED.get(es) ?? SPELLED.get(es.toLowerCase()) : undefined; return w; };
       const start = () => {
         const it = ex.items[i];
         correct = it.type === "reading-item" ? it.answer! : it.es!;

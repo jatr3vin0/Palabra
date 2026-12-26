@@ -132,7 +132,7 @@ function Reward({ g }: { g: Grant }) {
     return w ? (
       <div className={`flex items-center gap-3 rounded-3xl px-5 py-3 shadow-xl ${RAR[g.rarity]}`}>
         <Pic e={w.emoji} px={64} />
-        <div className="text-left leading-tight"><div className="text-[36px] font-extrabold">{w.es}</div><Gl en={w.en} /><div className="text-[20px] font-bold">{RAR_ES[g.rarity]}</div></div>
+        <div className="text-left leading-tight"><div data-own className="text-[36px] font-extrabold">{w.es}</div><Gl en={w.en} /><div className="text-[20px] font-bold">{RAR_ES[g.rarity]}</div></div>
         {g.dup && <div className="text-[24px] font-extrabold">🪶 +1</div>}
       </div>
     ) : null;
@@ -327,7 +327,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
       <div className="mt-3 rounded-2xl bg-slate-50 p-3"><div className="text-[24px] font-extrabold text-slate-800">Esta semana<Gl en="This week" /></div>
         <div className="text-[22px] font-semibold text-slate-700">🕒 <span className="tabular-nums">{Math.round(sec / 60)}</span> min · 🥾 <span className="tabular-nums">{Math.round(e.milesTotal)}</span> · 🎴 <span className="tabular-nums">{Object.values(e.words).filter((x) => x.col).length}</span> · 📅 <span className="tabular-nums">{e.days}</span> · 🔥 <span className="tabular-nums">{e.ws.n}</span></div>
         <div className="mt-1 text-[20px] font-bold text-slate-600">Palabras nuevas que ya conoce<Gl en="New words now known" /></div>
-        <div className="mt-1 flex max-h-[150px] flex-wrap gap-1 overflow-y-auto">{learned.length ? learned.map((id) => { const w = BY_ID[id]; return w ? <span key={id} className="rounded-full bg-emerald-100 px-3 py-0.5 text-[20px] font-bold text-emerald-800">{w.es}{S().immersion < 2 ? <span data-en className="ml-1 text-[14px] opacity-70">{w.en}</span> : null}</span> : null; }) : <span className="text-[20px] text-slate-400">—</span>}</div>
+        <div className="mt-1 flex max-h-[150px] flex-wrap gap-1 overflow-y-auto">{learned.length ? learned.map((id) => { const w = BY_ID[id]; return w ? <span data-own key={id} className="rounded-full bg-emerald-100 px-3 py-0.5 text-[20px] font-bold text-emerald-800">{w.es}{S().immersion < 2 ? <span data-en className="ml-1 text-[14px] opacity-70">{w.en}</span> : null}</span> : null; }) : <span className="text-[20px] text-slate-400">—</span>}</div>
         <div className="mt-2 text-[20px] font-bold text-indigo-700">Usen estas palabras hoy en casa.<Gl en="Use these words at home today." /></div></div>
       <div className="mt-3 grid grid-cols-[1fr_auto] items-center gap-2 text-[24px] font-bold text-slate-700">
         <div>Liga y rivales<Gl en="League and rivals" /></div>{T(e.parent.competition, () => { e.parent.competition = !e.parent.competition; })}

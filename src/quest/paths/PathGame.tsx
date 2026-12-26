@@ -1,34 +1,23 @@
 /** @jsxImportSource ~/quest/paint */
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Dir, Engine, Result, Scene } from "../engine";
 import { STATIONS } from "../stations";
-import { glyphs, Pic } from "../PicView";
-import { isPic } from "../pictos";
+import { Art, Pic } from "../PicView";
 import { Guards } from "../Guards";
 import { notifyUserGesture, stopSpeaking } from "~/lib/voice";
-import { hush, linkPath, loadPaths, subtitle, type Link } from "./link";
+import { broad, hush, linkPath, loadPaths, tiles, wantAll, type Link, says } from "./link";
+import { Strip } from "../Strip";
 import { warmRoad } from "../roadart";
+import { SPELLED } from "../words";
+import { rec } from "../store";
+import type { Tile } from "./link";
 import type { PathRun, PathState } from "./road.gen.mjs";
 
-/** How far a new word's picture leaps out: three small pictures side by side grow less, so none of them leaves the screen. */
 /** How far a new picture leaps out of the words bar. Upright it may cover the speaker, never the edge of the phone; sideways the hero runs just below, so it never leaves the bar. */
-const grow = (e: string, wide: boolean) => wide ? 1.18 : isPic(e) || glyphs(e) < 2 ? 2 : 1.65;
 
-/** One line, as large as its box allows: it is measured, so no word is ever cut off or pushed out of the bar. */
-function OneLine({ children, max, className = "" }: { children: string; max: number; className?: string }) {
-  const box = useRef<HTMLSpanElement>(null);
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const fit = () => { el.style.fontSize = `${max}px`; const over = el.scrollWidth / Math.max(1, el.clientWidth); if (over > 1) el.style.fontSize = `${Math.floor((max / over) * 10 - 1) / 10}px`; };
-    fit();
-    const watch = new ResizeObserver(fit); // the key and the hint light come and go beside it
-    if (el.parentElement) watch.observe(el.parentElement);
-    return () => watch.disconnect();
-  }, [children, max]);
-  return <span ref={box} data-oneline className={`-my-[.22em] block overflow-hidden whitespace-nowrap py-[.22em] ${className}`}>{children}</span>;
-}
-
+/** So many pieces of a line at a time. */
+const MAX = 3;
+const BY_ES = SPELLED, WALK = BY_ES.get("camina");
 /** Keyboard, gamepad and on-screen buttons already meet in the engine: this empty scene hands them to the path every frame. */
 class PadScene implements Scene {
   constructor(private e: Engine, private run: PathRun) {}
@@ -67,9 +56,17 @@ const Arrow = ({ turn, px }: { turn: number; px: number }) => (
 export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: React.RefObject<Engine | null>; onDone: (r: Result) => void; onExit: () => void; onFail: () => void }) {
   const chipBox = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), run = useRef<PathRun | null>(null);
-  const [st, setSt] = useState<PathState | null>(null);
+  const [st, setSt] = useState<(PathState & { part?: number }) | null>(null);
   const [paused, setPaused] = useState(false);
   const [size, setSize] = useState({ w: 393, h: 750 });
+  /** A line in groups that fit in readable letters on this very screen (the word that is learned stands in front, unless the line says it). */
+  const front = (word: string): Tile[] => { const w = BY_ES.get(word); return word ? [{ es: word, en: w?.en.split(/[;,(]/)[0].trim() ?? "", pic: w?.emoji ?? "", word: w, order: false, key: word, help: w && rec(w.id).box < 2 ? 2 : 1 }] : []; };
+  const cut = useRef<(line: string, word: string, card: boolean) => { at: number; of: Tile[][]; lead: Tile[] }>(() => ({ at: 0, of: [], lead: [] }));
+  cut.current = (line, word, card) => {
+    const wide = size.w > size.h, room = (card ? size.w * 0.86 : wide ? size.w - 360 : size.w - 92) / 0.86, own = front(word); // letters shrink by a seventh at most
+    const inside = own.length > 0 && tiles(line, 99).of.some((g) => g.some((t) => says(t, word))), lead = inside ? [] : own;
+    return { ...tiles(line, MAX, room - lead.reduce((k, t) => k + broad(t, wide), 0), wide), lead };
+  };
   const pics = useRef<Record<string, string>>({});
   const cb = useRef({ onDone, onExit, onFail });
   cb.current = { onDone, onExit, onFail };
@@ -106,10 +103,10 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
       eng.current.setScene(new PadScene(eng.current, g));
       g.start();
       if (document.hidden) { g.pause(); setPaused(true); }
-      const poll = () => setSt((o) => { const { heroX: x, heroY: y, heroK: k, heroH: h, ...rest } = g.state(), n = { ...rest, line: subtitle(rest.line) } as PathState;
+      const poll = () => setSt((o) => { const { heroX: x, heroY: y, heroK: k, heroH: h, ...rest } = g.state(), card = g.state().card, part = cut.current(card || rest.line, card ? "" : rest.word, !!card).at, n = { ...rest, part } as PathState & { part: number };
         const c = chipBox.current?.getBoundingClientRect(), v = chipBox.current?.closest("[data-path]")?.getBoundingClientRect();
         if (c && v) chipBox.current!.style.opacity = c.bottom - v.top > 80 && x + 34 * k > c.left - v.left && x - 34 * k < c.right - v.left && y > c.top - v.top && y - h < c.bottom - v.top ? ".3" : ""; // the camera keeps the hero below the words (safeTop in the roads' art.ts); if a scene cannot, the words step back
-        return o && (Object.keys(n) as (keyof PathState)[]).every((x) => o[x] === n[x]) ? o : n; });
+        return o && (Object.keys(n) as (keyof typeof n)[]).every((x) => o[x] === n[x]) ? o : n; });
       poll();
       timer = window.setInterval(poll, 100);
       (window as unknown as { __path: unknown }).__path = { run: g, link, win: () => { const own = l.config.host.nextWords(99); for (const w of own) l.config.host.report(w.id, true, false); cb.current.onDone(l.result({ win: true, stars: 3, coins: 60, shards: 3, deaths: 0, seconds: 90, wordsHeard: own.map((w) => w.es) })); } }; // QA: finish the road through the real result code
@@ -135,9 +132,11 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   const act = pads && st.portal ? "✋" : st?.grip || "✋";
 
   const press = (d: Dir) => { notifyUserGesture(); eng.current?.dpadHeld.add(d); }, release = (d: Dir) => { eng.current?.dpadHeld.delete(d); };
+  /** On the first three roads a hand shows the button that is wanted now: nobody has told a beginner what a pad is. */
+  const hand = (on: boolean) => on && k < 3 && <span aria-hidden className="pal-hand pointer-events-none absolute -bottom-1 right-0 leading-none" style={{ fontSize: u * 0.42 }}>👆</span>;
   const button = (d: Dir, name: string, look: string, on: boolean, wideBy: number, face: ReactNode) => (
-    <button aria-label={name} className={`pal-pad pointer-events-auto flex touch-none select-none items-center justify-center rounded-[28px] border-2 leading-none transition-transform active:scale-95 ${look} ${on ? "pal-lit" : ""}`} style={{ width: u * wideBy, height: tall, fontSize: u * 0.46 }}
-      onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); press(d); }} onPointerUp={() => release(d)} onPointerCancel={() => release(d)} onLostPointerCapture={() => release(d)} onContextMenu={(e) => e.preventDefault()}>{face}</button>
+    <button aria-label={name} className={`pal-pad pointer-events-auto relative flex touch-none select-none items-center justify-center rounded-[28px] border-2 leading-none transition-transform active:scale-95 ${look} ${on ? "pal-lit" : ""}`} style={{ width: u * wideBy, height: tall, fontSize: u * 0.46 }}
+      onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); press(d); }} onPointerUp={() => release(d)} onPointerCancel={() => release(d)} onLostPointerCapture={() => release(d)} onContextMenu={(e) => e.preventDefault()}>{face}{hand(on)}</button>
   );
   /** One pad under the left thumb: slide from side to side without lifting it. Path 1 has a middle: straight on. */
   const zones = st?.steer && !st.portal ? 3 : 2;
@@ -154,38 +153,35 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   const gate = !!st?.portal;
   useEffect(() => { if (zone !== null) lift(); }, [pads, gate]); // a portal and the word cards start with a fresh touch
   const cell = (i: number, name: string, on: boolean, face: ReactNode) => (
-    <div key={i} aria-label={name} role="img" className={`flex h-full flex-1 items-center justify-center ${zone === i ? "bg-cyan-300/45" : ""} ${on ? "pal-lit" : ""} ${i ? "border-l-2 border-cyan-100/35" : ""}`}>{face}</div>
+    <div key={i} aria-label={name} role="img" className={`relative flex h-full flex-1 items-center justify-center ${zone === i ? "bg-cyan-300/45" : ""} ${on ? "pal-lit" : ""} ${i ? "border-l-2 border-cyan-100/35" : ""}`}>{face}{hand(on)}</div>
   );
   const word = st?.word ?? "", line = st?.line ?? "", chip = playing && (word || line);
   const small = `pointer-events-auto flex h-[46px] min-w-[46px] shrink-0 items-center justify-center rounded-2xl px-2 text-[22px] font-black leading-none active:scale-95 ${glass}`;
-  const again = () => { notifyUserGesture(); run.current?.again(); };
+  const again = () => { notifyUserGesture(); wantAll(line); run.current?.again(); };
   /** What to do now: always spoken; a tap says it again. Sideways it lives in the free middle of the top row, upright just under it, so the road itself stays free. */
-  const wd = wide ? 20 : 27, lines = wide ? 14 : 17;
+  const strip = cut.current(line, word, false), lead = strip.lead, group = strip.of[Math.min(strip.of.length - 1, st?.part ?? 0)] ?? [];
+  const row = [...lead, ...group], alone = row.length === 1; // one thing to show: large, the picture beside its word
   const words = chip && (
     <button ref={chipBox} aria-label="Escuchar otra vez" onClick={again} data-coach={`${word}|${line}`}
-      className={`pointer-events-auto flex items-center text-left transition-opacity duration-150 active:scale-[.98] ${glass} ${wide ? "h-[46px] min-w-0 flex-1 gap-2 rounded-2xl px-2" : "absolute left-2 right-2 top-[78px] min-h-[58px] gap-2.5 rounded-[22px] px-3 py-1.5"}`}>
-      <span className={`flex shrink-0 items-center justify-center rounded-full bg-cyan-400/90 text-[#07204a] ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[42px] w-[42px] text-[20px]"}`}>🔊</span>
-      {word && st.known && pics.current[word] && <span key={word} className={`shrink-0 leading-none ${st.fresh ? "pal-teach" : ""}`} style={{ "--grow": grow(pics.current[word], wide) } as CSSProperties}><Pic e={pics.current[word]} px={wide ? 36 : 44} /></span>}
-      <span className="min-w-0 flex-1 leading-[1.08]">
-        {word && <OneLine className="font-black" max={wd}>{word}</OneLine>}
-        {line && <OneLine className={`font-bold ${word ? "text-cyan-100" : ""}`} max={word ? lines : wide ? 18 : 20}>{line}</OneLine>}
-      </span>
+      className={`pointer-events-auto flex items-center text-left transition-opacity duration-150 active:scale-[.98] ${glass} ${wide ? "h-[50px] min-w-0 flex-1 gap-2 rounded-2xl px-2" : "absolute left-2 right-2 top-[76px] min-h-[58px] gap-2.5 rounded-[22px] px-2.5 py-1"}`}>
+      <span className={`flex shrink-0 items-center justify-center rounded-full bg-cyan-400/90 text-[#07204a] ${wide ? "h-[34px] w-[34px] text-[17px]" : "h-[40px] w-[40px] text-[19px]"}`}>🔊</span>
+      <Strip tiles={row} wide={wide || alone} size={alone && !wide ? 1.4 : 1} gold={word} rule={group.length ? lead.length : 0} hide={!st.known} fresh={!!st.fresh} />
     </button>
   );
 
   return (
     <div ref={root} data-path={k + 1} className="pointer-events-auto absolute inset-0 overflow-hidden bg-[#070a2c]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
-      <style>{`.pal-teach{position:relative;z-index:5;transform-origin:100% 0;animation:pal-teach 2.2s cubic-bezier(.3,1.5,.5,1) both}@keyframes pal-teach{0%{transform:scale(.2) rotate(-14deg);opacity:0}14%{transform:scale(calc(var(--grow)*1.08)) rotate(4deg);opacity:1}22%,66%{transform:scale(var(--grow));filter:drop-shadow(0 0 14px #ffe27a) drop-shadow(0 3px 4px #0008)}100%{transform:none;filter:none}}.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0,inset 0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 5px #fff8,0 0 34px 6px #ffe27aaa,inset 0 0 22px #fff7;filter:brightness(1.35)}}@media (prefers-reduced-motion:reduce){.pal-teach{animation:none}.pal-lit{animation:none;box-shadow:0 0 0 4px #fff}}`}</style>
+      <style>{`.pal-hand{z-index:6;animation:pal-hand .55s ease-in-out infinite alternate}@keyframes pal-hand{to{transform:translate(-5px,-10px) scale(1.12)}}.pal-teach{position:relative;z-index:5;animation:pal-teach 2.2s cubic-bezier(.3,1.3,.5,1) both}@keyframes pal-teach{0%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}14%{opacity:1}14%,66%{transform:translate(var(--dx),var(--dy)) scale(var(--grow));filter:drop-shadow(0 0 14px #ffe27a) drop-shadow(0 3px 4px #0008)}100%{transform:none;filter:none}}.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0,inset 0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 5px #fff8,0 0 34px 6px #ffe27aaa,inset 0 0 22px #fff7;filter:brightness(1.35)}}@media (prefers-reduced-motion:reduce){.pal-teach{animation:none}.pal-lit{animation:none;box-shadow:0 0 0 4px #fff}}`}</style>
       <canvas ref={cv} className="absolute inset-0 block h-full w-full" style={{ touchAction: "none" }} />
 
       {/* the stretch as a line of light: from one stop to the next, a diamond for every portal */}
       <div className="pointer-events-none absolute left-3 right-3 top-[6px] flex h-[16px] items-center gap-2">
-        <span className="text-[15px] leading-none">{from.icon}</span>
+        <Art n={`st${k + 1}`} px={22} e={from.icon} />
         <div className="relative h-[7px] flex-1 rounded-full bg-[#0a1240]/60 ring-1 ring-white/30">
           <div className="h-full rounded-full bg-gradient-to-r from-cyan-300 to-amber-300 shadow-[0_0_10px_rgba(90,230,255,.9)] transition-all duration-500" style={{ width: share(st?.task ?? 0) }} />
           {st?.portals.map((n) => <div key={n} className={`absolute top-1/2 h-[12px] w-[12px] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[3px] border-2 ${(st.task >= n && !st.portal) || st.task > n ? "border-white bg-amber-300" : "border-cyan-200 bg-[#0a1240]"}`} style={{ left: share(n) }} />)}
         </div>
-        <span className="text-[15px] leading-none">{to.icon}</span>
+        <Art n={`st${Math.min(k + 2, STATIONS.length)}`} px={22} e={to.icon} />
       </div>
       <div className="pointer-events-none absolute left-2 right-2 top-[26px] flex items-center" data-toprow style={{ gap: wide ? 8 : 5, zoom: wide ? 1 : Math.min(1, size.w / 393) }}>
         <button aria-label="Salir" className={small} onClick={onExit}>✕</button>
@@ -201,13 +197,16 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
       </div>
 
       {!wide && words}
+      {st?.card && (() => { const c = cut.current(st.card, "", true), of = c.of[Math.min(c.of.length - 1, st.part ?? 0)] ?? []; return (
+        <div key={st.card} data-chapter={st.card} className="pointer-events-none absolute left-[4%] right-[4%] flex justify-center text-center" style={{ top: st.cardArt > 1 ? (wide ? "60%" : "54%") : wide ? "34%" : "36%" }}><Strip tiles={of} wide={false} size={wide ? 1.75 : 1.6} /></div>
+      ); })()}
 
       {pads && (
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex items-end justify-between transition-opacity duration-200" style={{ opacity: st.busy ? 0.55 : 1, padding: wide ? "0 14px 12px" : "0 8px 14px" }}>
           <div className={`pal-pad pointer-events-auto flex touch-none select-none overflow-hidden rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}
             onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); slide(e, true); }} onPointerMove={(e) => slide(e, false)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}>
             {cell(0, "Izquierda", lit("left") || !!st.waiting, <Arrow turn={-90} px={u * 0.46} />)}
-            {zones === 3 && cell(1, "Adelante", !lit("left") && !lit("right"), <span style={{ fontSize: u * 0.42 }}>👣</span>)}
+            {zones === 3 && cell(1, "Adelante", !lit("left") && !lit("right"), WALK?.emoji ? <Pic e={WALK.emoji} px={Math.round(u * 0.52)} /> : <span style={{ fontSize: u * 0.42 }}>👣</span>)}
             {cell(zones - 1, "Derecha", lit("right") || !!st.waiting, <Arrow turn={90} px={u * 0.46} />)}
           </div>
           {!st.portal && (
@@ -221,7 +220,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
       {!st && (
         <div className="absolute inset-0 flex items-center justify-center" role="status" aria-label="Cargando">
           <div className="absolute h-[150px] w-[150px] animate-spin rounded-full border-[6px] border-cyan-300/20 border-t-cyan-300 shadow-[0_0_40px_rgba(80,220,255,.45)]" />
-          <div className="text-[70px]">{to.icon}</div>
+          <div className="flex justify-center"><Art n={`st${Math.min(k + 2, STATIONS.length)}`} px={92} e={to.icon} /></div>
         </div>
       )}
       {paused && (

@@ -1,3 +1,4 @@
+import { drawCaption, tickCaption } from "./caption";
 import type { Scene } from "../engine";
 import { onStage, plainStage, rows, stage } from "../stage";
 type G = CanvasRenderingContext2D;
@@ -212,7 +213,8 @@ const WIDE: Record<string, [number?, number?, number?, number?]> = {
   serpiente: [150, 785], simon: [125, 940], tuberias: [165, 850], tunel: [150, 800], vuelo: [160, 960], zona: [165, 960],
 };
 export function screen<S extends Scene>(scene: S, id = ""): S {
-  if (!mobile()) return scene;
+  const tick = scene.update; scene.update = (dt) => { tickCaption(dt); tick(dt); };
+  if (!mobile()) { const paint = scene.draw; scene.draw = (g) => { const m = g.getTransform(); paint(g); g.save(); g.setTransform(m); drawCaption(g, 380); g.restore(); }; return scene; }
   const draw = scene.draw,
     dispose = scene.destroy;
   let surface: G | undefined, frame: HTMLElement | undefined, cleanup: (() => void) | undefined;
@@ -237,6 +239,8 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
  body.testing:has(.pal-display) #toolbar button{pointer-events:auto;background:#07152780;color:#fff;border:1px solid #b6fcff54;border-radius:24px;font-size:13px;min-height:38px;padding:0 12px;text-shadow:0 1px 3px #00152a}
  body.testing:has(.pal-display) #playing{visibility:hidden}
  body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Salir"]){left:var(--h1-l);top:var(--h1-t);right:auto;width:calc(var(--h1-w) - var(--dock,0)*var(--h1-d));transform:scale(var(--h1-x),var(--h1-y));transform-origin:0 0}
+ /* sideways the word and its English stand side by side, so the bar never grows down over the strip with the ✓ */
+ @media (min-aspect-ratio:1/1){body[data-screen=play] .pal-display>canvas+div>div>button[aria-label="Escuchar"]~.min-w-0{display:flex;align-items:baseline;gap:.4em;min-height:0}body[data-screen=play] .pal-display>canvas+div>div>button[aria-label="Escuchar"]~.min-w-0>*{flex:0 1 auto;min-width:0}body[data-screen=play] .pal-display>canvas+div>div>button[aria-label="Escuchar"]~.min-w-0>[data-en]{flex-shrink:3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
  body[data-screen=play] .pal-display>canvas+div>div:has(>button[aria-label="Escuchar"]){left:var(--h2-l);top:var(--h2-t);right:auto;width:calc(var(--h2-w) - var(--dock,0)*var(--h2-d));transform:scale(var(--h2-x),var(--h2-y));transform-origin:0 0}
  .pal-display .pal-toast{left:var(--t-l);top:var(--t-t);translate:none;scale:none;transform:scale(var(--t-x),var(--t-y)) translateX(var(--t-a));transform-origin:0 0}
  @media(orientation:portrait){
@@ -322,7 +326,9 @@ export function screen<S extends Scene>(scene: S, id = ""): S {
     if (g.canvas.height !== h) g.canvas.height = h;
     surface ??= drawingSurface(g);
     onStage(surface);
+    const at = g.getTransform();
     draw(surface);
+    g.save(); g.setTransform(at); drawCaption(g, stage.wide ? innerWidth * 0.52 : innerWidth - 16); g.restore();
   };
   scene.destroy = () => {
     cleanup?.();

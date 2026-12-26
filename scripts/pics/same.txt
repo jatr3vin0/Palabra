@@ -66,7 +66,6 @@ boda|casamiento
 pelear|pelea
 conductor|chofer
 trabajo|trabajar,labor
-vestíbulo|hall
 cuarto|habitación
 aldea|poblado,villa
 platicar|conversar

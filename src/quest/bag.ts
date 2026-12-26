@@ -7,9 +7,9 @@ import { S, commit } from "./store";
 
 export type Food = { id: "pan" | "miel" | "queso"; say: string; en: string; icon: string; cost: number; gives: "lives" | "hints" | "shield"; pic: string };
 export const FOODS: Food[] = [
-  { id: "pan", say: "El pan", en: "The bread", icon: "🍞", cost: 10, gives: "lives", pic: "pwheart" },
-  { id: "miel", say: "miel", en: "honey", icon: "🍯", cost: 10, gives: "hints", pic: "pwhint" },
-  { id: "queso", say: "El queso", en: "The cheese", icon: "🧀", cost: 15, gives: "shield", pic: "pwguard" },
+  { id: "pan", say: "El pan", en: "the bread", icon: "🍞", cost: 10, gives: "lives", pic: "pwheart" },
+  { id: "miel", say: "miel", en: "the honey", icon: "🍯", cost: 10, gives: "hints", pic: "pwhint" },
+  { id: "queso", say: "El queso", en: "the cheese", icon: "🧀", cost: 15, gives: "shield", pic: "pwguard" },
 ];
 export const inBag = (id: Food["id"]): boolean => (S().bag ?? []).includes(id);
 export function buyFood(f: Food): boolean {

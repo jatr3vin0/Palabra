@@ -15,8 +15,9 @@ import { playPerks } from "../bag";
 import { clash, commit, markSeen, pickWords, pool, rec, record, S, stageOf } from "../store";
 import { isNew } from "../srs";
 import { picReady } from "../pictos";
-import { ALL_WORDS, type Word } from "../words";
+import { ALL_WORDS, SPELLED, type Word } from "../words";
 import type { Practiced, Result } from "../engine";
+import { heardLine, help, ladder, pieces, type Piece, type Told } from "../gloss";
 import { hasClip, speakSpanish } from "~/lib/voice";
 import type { PathConfig, PathResult, PortalGate, Say } from "./road.gen.mjs";
 
@@ -32,12 +33,12 @@ export function loadPaths(): Promise<Paths> {
   return (loading ??= import("./road.gen.mjs").catch((e) => { loading = null; throw e; }));
 }
 
-const BY_ES = new Map(ALL_WORDS.map((w) => [w.es, w]));
+const BY_ES = SPELLED;
 /** Says a recorded line; stays silent when there is no clip ("hola" tells whether the clip list has arrived yet). */
 export function sayClip(t: string): void { if (hasClip(t) || !hasClip("hola")) speakSpanish(t); }
 
 // ---- one voice, one line at a time. voice.ts keeps a single waiting line, and a path often has two to say (the word, then what to do with it).
-type Line = { es: string; how: Say; done?: () => void };
+type Line = { es: string; how: Say; done?: () => void; line?: string };
 let waiting: Line[] = [], talking: Line | null = null, since = 0;
 /** Forget everything still waiting to be said (leaving the path, or the app went to the background). */
 export function hush(): void { waiting = []; talking = null; }
@@ -45,43 +46,62 @@ function next(): void {
   const l = waiting.shift();
   if (!l) return;
   talking = l; since = Date.now();
-  speakSpanish(l.es, undefined, () => { if (talking !== l) return; talking = null; l.done?.(); next(); });
+  speakSpanish(l.es, undefined, () => { if (talking !== l) return; talking = null; if (l.line) heardLast = l.line; l.done?.(); next(); });
 }
 /** word: the word being played · task: what to do now (the newest one wins) · call: urgent, everything waiting is dropped · near: only when nobody speaks */
 export function tell(es: string, how: Say = "word", done?: () => void): void {
   if (!hasClip(es)) { if (!hasClip("hola")) sayClip(es); done?.(); return; }
   if (talking && Date.now() - since > 9000) talking = null; // a clip that never reported its end must not silence the path
-  if (how === "near" && (talking || waiting.length)) return;
+  if (how === "near" && (talking || waiting.length || pieces(es).some((p) => help(p) === 2))) return; // a loose name of a thing nobody has shown yet only confuses
+  let line: string | undefined;
+  if (how === "task" || how === "call") { // an instruction: said as this player can take it (gloss.ts), and shown piece by piece
+    const n = told(es, wanted === es || (told(es).times > 0 && how === "task")); // told a second time (he seems stuck), or asked for: all of it
+    for (const k of lines.keys()) if (k !== es) lines.delete(k);
+    if (!n.times++) heardLine(n.told.show.filter((p) => !p.silent));
+    wanted = ""; line = es; es = n.told.say;
+  }
   if (how !== "near" && talking?.es === es && !done) return;
   if (how === "call") waiting = waiting.filter((l) => l.done);
   else waiting = waiting.filter((l) => l.done || l.how === "call" || (how === "task" && l.how === "word"));
-  waiting.push({ es, how, done });
+  waiting.push({ es, how, done, line });
   if (!talking) next();
 }
 
-/** A sentence too long for one line of the bar breaks in two, like the subtitles of a film: at the comma or the "y" nearest its middle. */
-const halves = (x: string): string[] => {
-  if (x.length <= 36) return [x];
-  const find = (re: RegExp) => [...x.matchAll(re)].map((m) => m.index + (m[0] === ", " ? 1 : 0)).filter((i) => i >= 10 && x.length - i >= 10);
-  const joints = find(/, | (?=(?:y|e|o|para|hasta|cuando|antes|con|sin) )/g), cuts = joints.length ? joints : find(/ (?=(?:sobre|hacia|desde|entre|ante|frente|por|en|al|del|de) )/g);
-  if (!cuts.length) return [x];
-  const at = cuts.reduce((o, i) => (Math.abs(i - x.length / 2) < Math.abs(o - x.length / 2) ? i : o));
-  return [...halves(x.slice(0, at).trim()), ...halves(x.slice(at).trim())];
-};
-/** Long lines are written like the subtitles of a film: the sentence the voice is on, never the whole paragraph. */
-export function subtitle(line: string): string {
-  if (line.length <= 36) return line;
-  const parts = (line.match(/[^.!?]+[.!?]+/g) ?? [line]).map((x) => x.trim()).reduce<string[]>((o, x) => (o.length && o[o.length - 1].length + x.length < 34 ? [...o.slice(0, -1), `${o[o.length - 1]} ${x}`] : [...o, x]), []).flatMap(halves);
-  const plain = (x: string) => x.toLowerCase().replace(/[^\p{L}\d]/gu, "");
-  if (parts.length < 2) return line;
-  if (!talking) return heardLast === plain(line) ? parts[parts.length - 1] : parts[0];
-  if (plain(talking.es) !== plain(line)) return parts[0];
-  heardLast = plain(line);
-  let at = ((Date.now() - since) / 1000) * 14.5; // the narrator says about 14 to 15 letters a second
-  for (const p of parts) { if (at < p.length) return p; at -= p.length; }
-  return parts[parts.length - 1];
+// ---- the line on the screen: pieces with pictures, never a paragraph (Strip.tsx draws them)
+type Now = { told: Told; help: Map<string, 0 | 1 | 2>; times: number };
+const lines = new Map<string, Now>();
+let wanted = "", heardLast = "";
+/** He touches the line: now he hears all of it and sees what every piece means. */
+export function wantAll(line: string): void { if (line) { wanted = line; told(line, true); } }
+function told(line: string, whole = false): Now {
+  const have = lines.get(line);
+  if (have && (!whole || have.told.whole && [...have.help.values()].every((h) => h === 2))) return have;
+  const t = ladder(line, hasClip, whole), n: Now = { told: t, help: new Map(t.show.map((p) => [p.key, whole ? 2 : help(p)])), times: have?.times ?? 0 };
+  lines.set(line, n); return n;
 }
-let heardLast = "";
+export type Tile = Piece & { silent?: boolean; help: 0 | 1 | 2 };
+/** At most `max` pieces at a time, a new group at the end of a sentence; which one is on: the voice says about 14 to 15 letters a second. */
+export const broad = (t: { es: string; en: string; pic: string; help?: number; silent?: boolean }, wide: boolean): number => { const say = t.silent ? 0 : Math.max(t.es.length * 10.2, t.help === 2 ? t.en.length * 6.9 : 0); return wide ? (t.pic ? 39 : 0) + say + 9 : Math.max(t.pic ? 42 : 0, say) + 10; };
+/** Does this tile say the word that is being learned? Also when the line writes it with a capital ("Están arriba"). */
+export const says = (t: Tile, word: string): boolean => !!word && (t.word?.es === word || ` ${t.es.toLowerCase().replace(/[^\p{L}\d ]/gu, "")} `.includes(` ${word.toLowerCase()} `));
+/** `room` = the pixels there are: what does not fit in readable letters comes in the next group, never smaller. */
+export function tiles(line: string, max = 3, room = 9999, wide = false): { at: number; of: Tile[][] } {
+  if (!line) return { at: 0, of: [] };
+  const n = told(line), of: Tile[][] = [];
+  if (!n.told.whole) return { at: 0, of: [n.told.show.slice(0, max + 1).map((p) => ({ ...p, help: p.silent ? 0 : 2 }))] };
+  let size = 0, px = 0;
+  for (const p of n.told.show) {
+    const g = of[of.length - 1], end = !!g && /[.!?]$/.test(g[g.length - 1].es), left = g?.length ?? 0, t: Tile = { ...p, help: n.help.get(p.key) ?? 0 }, b = broad(t, wide);
+    if (!g || left >= max || size + p.es.length > 30 || px + b > room || (end && (left >= 2 || size > 14))) { of.push([]); size = px = 0; }
+    of[of.length - 1].push(t); size += p.es.length + 1; px += b;
+  }
+  let at = 0;
+  if (of.length > 1) {
+    if (talking?.line === line) { let t = ((Date.now() - since) / 1000) * 14.5; for (; at < of.length - 1; at++) { const long = of[at].reduce((k, p) => k + p.es.length + 1, 0); if (t < long) break; t -= long; } }
+    else if (heardLast === line) at = of.length - 1;
+  }
+  return { at, of };
+}
 
 export type Link = { pics: Record<string, string>; config: PathConfig; result(r: PathResult): Result; practiced: Map<string, Practiced> };
 export function linkPath(k: number, words: string[], leave: () => void): Link {
@@ -143,6 +163,7 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
       leave,
       firstGate: () => { if (s.gates) return false; s.gates = 1; commit(); return true; },
       speak: tell,
+      strip: true,
       voiced: hasClip,
       sfx,
     },

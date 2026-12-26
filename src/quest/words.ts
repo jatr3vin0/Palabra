@@ -68,7 +68,7 @@ export const CATS: Record<string, { es: string; en: string; emoji: string }> = {
 };
 
 /** Simple present-tense sentences: [id, es, en]. */
-export const PHRASES: Array<{ id: string; es: string; en: string }> = [
+export let PHRASES: Array<{ id: string; es: string; en: string; emoji?: string }> = [
   { id: "ph-dios-amor", es: "Dios es amor", en: "God is love" },
   { id: "ph-casa-blanca", es: "Mi casa es blanca", en: "My house is white" },
   { id: "ph-tengo-pan", es: "Yo tengo pan", en: "I have bread" },
@@ -80,6 +80,8 @@ export const PHRASES: Array<{ id: string; es: string; en: string }> = [
   { id: "ph-peregrino", es: "Yo soy un peregrino", en: "I am a pilgrim" },
   { id: "ph-camino-largo", es: "El camino es largo", en: "The road is long" },
 ];
+/** The sentences for the next game: the ones this player can understand already (lesson.ts). */
+export const setPhrases = (ps: typeof PHRASES): void => { PHRASES = ps; };
 
 type PackWordRaw = { id?: string; es: string; en: string };
 const fromPacks: Word[] = [];
@@ -151,17 +153,35 @@ export function shortGloss(en: string, max = 26): string {
 }
 /** Pictures that do not say their word: not shown (the word is asked with its meaning) until a new drawing enters the atlas. */
 const UNCLEAR = new Set((unclear as string).split("\n"));
-export const ALL_WORDS: Word[] = (v5 as V5[]).map((r) => {
+const LISTED: Word[] = (v5 as V5[]).map((r) => {
   const o = OLD_BY_ES.get(r.es.toLowerCase());
   const a = AT[r.id];
-  const enFull = r.es === "este" ? "east" : o?.en ?? r.en, en = shortGloss(enFull); // "este" is taught as the direction, next to norte / sur / oeste
+  const enFull = r.es === "este" ? "east" : /!$/.test(r.en) ? r.en : o?.en ?? r.en, /* an order is explained as an order: "abre" = "open!" */
+    en = shortGloss(enFull); // "este" is taught as the direction, next to norte / sur / oeste
   const em = o?.emoji || r.emoji || "";
   return { id: o?.id ?? r.id, es: o?.es ?? r.es, en, ...(en !== enFull ? { enLong: enFull } : {}), say: o?.say, emoji: a ? `pic:${a[0]}:${a[1]}` : UNCLEAR.has(`${o?.es ?? r.es}|${em}`) ? "" : em, cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
+});
+/**
+ * TWINS: "la llave" (stop 3) and "llave" (stop 5) are one word, not two. The first one stays; the other keeps only its spelling and its old card (store.ts), so nobody is taught the
+ * same word twice. These four look alike but mean two things: perdón / el perdón, pueblo / el pueblo (the people), deber / el deber, la fuente (spring) / fuente (fountain).
+ */
+const TWO = new Set(["perdón", "pueblo", "deber", "fuente"]), first = new Map<string, Word>();
+export const TWIN: Record<string, string> = {};
+/** Every spelling of the list, with and without its article → the word. */
+export const SPELLED = new Map<string, Word>();
+export const ALL_WORDS: Word[] = LISTED.filter((w) => {
+  const k = w.es.toLowerCase().replace(/^(el|la|los|las) /, ""), a = TWO.has(k) ? undefined : first.get(k);
+  SPELLED.set(w.es, a ?? w); if (!SPELLED.has(w.es.toLowerCase())) SPELLED.set(w.es.toLowerCase(), a ?? w);
+  if (!a) { first.set(k, w); return true; }
+  TWIN[w.id] = a.id; if (!a.emoji) a.emoji = w.emoji;
+  return false;
 });
 const PLAIN = new Map<string, string>(), plain = (es: string): string => es.toLowerCase().replace(/^(el|la|los|las|un|una) /, "").replace(/[¡!¿?.]/g, "").trim();
 for (const w of ALL_WORDS) if (w.emoji && (!PLAIN.has(plain(w.es)) || isOwn(w.emoji))) PLAIN.set(plain(w.es), w.emoji);
 /** The picture of a Spanish word wherever it is written (villages, phrases): the same painting as in the games. */
 export const pictureOf = (es: string, old = ""): string => PLAIN.get(plain(es)) ?? old;
+const PHRASE_PIC: Record<string, string> = { "ph-dios-amor": "amor", "ph-casa-blanca": "casa", "ph-tengo-pan": "pan", "ph-luz-buena": "luz", "ph-me-llamo": "me llamo", "ph-buenos-dias": "buenos días", "ph-tengo-agua": "agua", "ph-gracias-dios": "gracias", "ph-peregrino": "peregrino", "ph-camino-largo": "camino" };
+for (const p of PHRASES) p.emoji ??= pictureOf(PHRASE_PIC[p.id] ?? "");
 /** One sense-checked example sentence per word (Tatoeba, CC BY 2.0 FR), spoken by the F5 voice; shown when a word is first met. */
 const SENT = new Map<string, { es: string; en: string }>();
 for (const r of v5 as V5[]) { const sx = (sentencesBest as Record<string, { es: string; en: string }>)[r.id]; if (sx) SENT.set(OLD_BY_ES.get(r.es.toLowerCase())?.id ?? r.id, sx); }
@@ -177,6 +197,7 @@ export const UNIT_BY_ID: Record<string, Unit> = Object.fromEntries(UNITS.map((u)
 /** Bands the product promises; only the ones with authored units are playable today. */
 export const BANDS = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"] as const;
 export const BY_ID: Record<string, Word> = Object.fromEntries([...ALL_WORDS, ...NUMBERS].map((w) => [w.id, w]));
+for (const [t, id] of Object.entries(TWIN)) BY_ID[t] ??= BY_ID[id];
 
 /** The practice words that belong to a village (matched by Spanish or by picture, since duplicates were merged). */
 export function wordsForVillage(id: string): Word[] {
@@ -184,7 +205,7 @@ export function wordsForVillage(id: string): Word[] {
   if (!v) return [];
   const out: Word[] = [];
   for (const o of v.objs) {
-    const w = ALL_WORDS.find((x) => x.es.toLowerCase() === o.es.toLowerCase()) ?? (o.emoji ? ALL_WORDS.find((x) => x.emoji === o.emoji) : undefined);
+    const w = SPELLED.get(o.es.toLowerCase()) ?? (o.emoji ? ALL_WORDS.find((x) => x.emoji === o.emoji) : undefined);
     if (w && !out.includes(w)) out.push(w);
   }
   return out;

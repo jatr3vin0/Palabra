@@ -548,3 +548,18 @@
 {"at": "2026-12-26 04:23", "sheet": "hats-open-T-7", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0638, "ok": true}
 {"at": "2026-12-26 04:24", "sheet": "hats-open-P-7", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0693, "ok": true}
 {"at": "2026-12-26 04:24", "sheet": "hats-open-T-8", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0676, "ok": true}
+{"at": "2026-12-26 04:36", "sheet": "st15-whole", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0564, "ok": true}
+{"at": "2026-12-26 04:50", "sheet": "nw1", "model": "gemini-nano-banana-2.1 batch", "size": "2K", "usd": 0.0294, "ok": true}
+{"at": "2026-12-26 04:50", "sheet": "nw2", "model": "gemini-nano-banana-2.1 batch", "size": "2K", "usd": 0.0342, "ok": true}
+{"at": "2026-12-26 04:50", "sheet": "nw3", "model": "gemini-nano-banana-2.1 batch", "size": "2K", "usd": 0.0309, "ok": true}
+{"at": "2026-12-26 04:50", "sheet": "nw4", "model": "gemini-nano-banana-2.1 batch", "size": "2K", "usd": 0.0342, "ok": true}
+{"at": "2026-12-26 04:53", "sheet": "g90", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0663, "ok": true}
+{"at": "2026-12-26 05:32", "sheet": "g91", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0648, "ok": true}
+{"at": "2026-12-26 05:33", "sheet": "g92", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0642, "ok": true}
+{"at": "2026-12-26 06:27", "sheet": "g94", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0679, "ok": true}
+{"at": "2026-12-26 06:27", "sheet": "g95", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.069, "ok": true}
+{"at": "2026-12-26 06:27", "sheet": "g93", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0729, "ok": true}
+{"at": "2026-12-26 06:37", "sheet": "fist-girl", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.057, "ok": true}
+{"at": "2026-12-26 06:37", "sheet": "fist-boy", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0664, "ok": true}
+{"at": "2026-12-26 06:40", "sheet": "bare-boy", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0568, "ok": true}
+{"at": "2026-12-26 06:40", "sheet": "bare-girl", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0578, "ok": true}

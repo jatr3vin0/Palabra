@@ -77,9 +77,11 @@ export const MIX = { new: 0.30, practice: 0.30, trouble: 0.25, recap: 0.15 } as 
  * Leftover slots (a bucket was short) go to trouble, practice, recap, then new, then exposure on the weakest not-yet-due words.
  * `pool` = every word unlocked so far, `current` = the words to introduce next (the station being played, then any earlier words not yet shown).
  */
+/** How much is still on the learner's plate: a word he cannot do yet counts whole, one he has done right twice and that only waits for its ten minutes counts a third. */
+export const load = (cards: Card[]): number => cards.reduce((k, c) => k + (c.box === 0 ? 1 : c.box === 1 ? 1 / 3 : 0), 0);
 /** How many NEW words per 10 questions the pacing guards allow: 0 while ≥14 words are still in box ≤1 or the due pile is > 3 rounds; 1 for a big pile. Shared by plan() and the teach card. */
 export function newPerTen(active: number, backlog: number, n: number, maxNew = 3): number {
-  return backlog > n * 3 || active >= 14 ? 0 : backlog > n * 1.5 ? 1 : Math.max(1, maxNew - Math.floor(active / 5));
+  return maxNew <= 0 ? 0 : backlog > n * 3 || active >= 14 ? 0 : backlog > n * 1.5 ? 1 : Math.max(1, maxNew - Math.floor(active / 5));
 }
 export function plan(o: PlanOptions): string[] {
   const rnd = o.rnd ?? Math.random, ex = new Set(o.exclude ?? []), cur = new Set(o.current);
@@ -92,7 +94,7 @@ export function plan(o: PlanOptions): string[] {
   const take = (ids: string[], k: number) => { for (const id of ids) { if (k <= 0) break; if (!out.includes(id)) { out.push(id); k--; } } };
   const left = () => o.n - out.length;
   // PACING: new words keep flowing unless too many are still being learned (consolidate first) or a pile of reviews is overdue.
-  const perTen = newPerTen(scored.filter((x) => x.c.box <= 1).length, due.length, o.n, o.maxNew ?? 3);
+  const perTen = newPerTen(load(scored.map((x) => x.c)), due.length, o.n, o.maxNew ?? 3);
   const allowNew = perTen === 0 ? 0 : Math.min(news.length, perTen * Math.ceil(o.n / 10));
   const q = { new: Math.min(allowNew, Math.max(1, Math.round(o.n * MIX.new))), practice: Math.round(o.n * MIX.practice), trouble: Math.round(o.n * MIX.trouble), recap: 0 };
   q.recap = Math.max(0, o.n - q.new - q.practice - q.trouble);

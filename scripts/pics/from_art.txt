@@ -220,7 +220,6 @@ w-canasta|canasta
 w-celular|celular
 w-cocinero|cocinero
 w-conejo|conejo
-w-ducha|ducha
 w-durazno|durazno
 w-edificio|edificio
 w-elefante|elefante

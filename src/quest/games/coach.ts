@@ -3,6 +3,7 @@ import { stage } from "../stage";
 import { playHelp } from "./playHelp";
 import { onInterrupt } from "./interrupt";
 import { gameRadio } from "./radio";
+import { captionOn } from "./caption";
 import { mountPower, recharge, drawSurge } from "./surge";
 import { rewards } from "./rewards";
 import type { GameCtx, Round, Scene, Session } from "../engine";
@@ -152,7 +153,7 @@ function drawWave(g: G, w: Wave, reduced: boolean) {
  */
 function strip(g: G, s: Coach, reduced: boolean) {
   const card = s.card, prize = s.prize && s.chain > 1 ? s.prize : undefined;
-  if (!card && !prize) return;
+  if ((!card && !prize) || captionOn()) return;
   const m = g.getTransform(), k = stage.noteK, tone = colors[card?.tone ?? "gain"], gold = s.chain > 2, ink = gold ? "#ffe379" : "#79ffea", t = prize?.age ?? 9;
   g.save();
   g.translate(stage.noteX, stage.note);
