@@ -41,7 +41,7 @@ exports.install=({policy,seed})=>{
  const randomIndex=n=>Math.floor(((rand=Math.imul(rand,22695477)+1>>>0)/4294967296)*n)
  window.beforeGlass=()=>{sheets.length=written.length=0}
  window.readGlass=(picking,portal)=>{
-  if(!picking){age=0;chosen=false}
+  if(!picking){age=0;chosen=false;window.steered=false}
   const word=window.heard_?.findLast(e=>e[1]==='word')?.[2]
   const cards=sheets.filter(z=>z.width>.04&&z.x>0&&z.x<1&&z.y>0&&z.y<1).sort((a,b)=>a.x-b.x)
   if(portal){
@@ -82,7 +82,7 @@ exports.install=({policy,seed})=>{
   if(policy==='random')i=randomIndex(2)
   const press=i?run.input.setRight:run.input.setLeft
   attempt=[word,i,pair[i].key===key]
-  chosen=true
+  chosen=true;window.steered=true
   press(true);press(false)
  }
 }
@@ -90,7 +90,9 @@ exports.test=async(p,k,o,policy,errs)=>{
  await p.evaluate(()=>{window.eyes=false;window.fastGlass=true;window.inspectTurn=true})
  let end
  for(let i=0;i<240&&!end;i++){
-  if(await p.evaluate(()=>__path.run.state().picking))await p.waitForTimeout(115)
+  // Let the live strip update once. Time spent waiting for the bar is
+  // not part of the player's reaction time.
+  if(await p.evaluate(()=>__path.run.state().picking&&!window.steered&&document.querySelector('[data-coach]')?.dataset.coach!==__path.run.state().word+'|'))await p.waitForTimeout(110)
   end=await p.evaluate(()=>{go(90,33);const d=__path.run.debug();return window.unmatched||d.s.done||!d.playing()})
  }
  const r=await p.evaluate(()=>{
@@ -100,7 +102,7 @@ exports.test=async(p,k,o,policy,errs)=>{
   return {f:F,won:d.s.done&&s.lives>0,lives:s.lives,n:s.task,total:s.tasks,word:s.word,gateErrors:gateOutcomes.filter(e=>!e[2]),missing:words.filter(w=>!decisions.some(([,es])=>es===w.es)).map(w=>w.es),decisions:decisions.length,reports:graded.length,mismatch,wrong:graded.filter(e=>e[2]===false).length,unmatched:window.unmatched}
  })
  if(process.env.TRACE)console.log(await p.evaluate(()=>[reports.filter(a=>a[2]!==null&&!decisions.some(b=>b[0]===a[0])).slice(0,3),decisions,window.gateOutcomes,window.gatesSeen,window.hits,__path.run.debug().s.lastMiss,noise.filter(a=>/wrong|heart|impact/i.test(a[1])).slice(-10)]))
- const ok=!errs.length&&!r.unmatched&&r.reports===r.decisions&&(policy==='match'?r.won&&!r.gateErrors.length&&r.decisions===r.total&&!r.mismatch.length&&!r.wrong:r.wrong>0&&(k<2||!r.won&&r.lives<=0))
+ const ok=!errs.length&&!r.unmatched&&r.reports===r.decisions&&(policy==='match'?r.won&&!r.gateErrors.length&&!r.missing.length&&r.decisions===r.total&&!r.mismatch.length&&!r.wrong:r.wrong>0&&(k<2||!r.won&&r.lives<=0))
  console.log(k+1,o,process.env.SEED,policy,ok?'PASS':'FAIL',ok?[r.decisions,r.wrong,r.lives]:JSON.stringify([r,errs.slice(0,2)]))
  if(!ok){await p.screenshot({path:(process.env.OUT||'.')+'/fail-'+[k,o,policy,process.env.SEED,r.n].join('-')+'.png'});process.exitCode=1}
 }

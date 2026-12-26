@@ -43,7 +43,7 @@ await p.evaluate(([rows,clip])=>{const h=__path.link.config.host,s=h.speak;windo
    const po=portal();if(!window.readGlass&&po&&po.s.phase==='fly')po.pointer(120+240*(po.solve()+1),700,false);const wait=run.state().waiting&&!run.state().picking;if(wait!==!!window.thumb_){window.thumb_=wait;dispatchEvent(new KeyboardEvent(wait?'keydown':'keyup',{key:'ArrowRight'}))} // after a portal the path waits for the player: a thumb goes down and stays down
    const before=s.n,hearts=s.lives;if(window.quick)run.debug().blind(F%5>0);if(window.readGlass){
     window.beforeGlass()
-    if(window.fastGlass)run.debug().blind(!run.state().picking&&!po)
+    if(window.fastGlass)run.debug().blind((!run.state().picking||!!window.steered)&&!po)
     else if(run.state().picking)run.debug().blind(false)
    }
    window.advanceVoice?.();frames_(1,dt);taskNow()

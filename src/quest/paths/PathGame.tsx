@@ -150,7 +150,7 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   };
   const lift = () => { setZone(null); release("left"); release("right"); run.current?.steer(null); };
   const gate = !!st?.portal;
-  useEffect(() => { if (zone !== null) lift(); }, [pads, gate, st?.picking]); // a portal and the word cards start with a fresh touch
+  useEffect(() => { if (zone !== null) lift(); }, [pads, gate, zones]); // release only when the pad changes shape
   const cell = (i: number, name: string, on: boolean, face: ReactNode) => (
     <div key={i} aria-label={name} role="img" className={`relative flex h-full flex-1 items-center justify-center ${zone === i ? "bg-cyan-300/45" : ""} ${on ? "pal-lit" : ""} ${i ? "border-l-2 border-cyan-100/35" : ""}`}>{face}{hand(on)}</div>
   );

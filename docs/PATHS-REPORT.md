@@ -1,47 +1,47 @@
 | Road | 1 | 2 | 3 | 4 | Last shared source | Before | After | Paintings / tasks |
 |---|---|---|---|---|---|---|---|---:|
-| 01 El Campo del Evangelista | open | — | — | — | d57c148a | — | — | 25/25 |
-| 02 El Pantano del Desánimo | open | — | — | — | d57c148a | — | — | 25/25 |
-| 03 La Aldea de la Moralidad | open | — | — | — | d57c148a | — | — | 24/24 |
-| 04 El Monte Sinaí | open | — | — | — | d57c148a | — | — | 24/24 |
-| 05 La Puerta Estrecha | open | — | — | — | d57c148a | — | — | 25/25 |
-| 06 La Casa del Intérprete | open | — | — | — | d57c148a | — | — | 25/25 |
-| 07 La Sala del Polvo | open | — | — | — | d57c148a | — | — | 23/24 |
-| 08 El Cuarto de Pasión y Paciencia | open | — | — | — | d57c148a | — | — | 21/24 |
-| 09 El Fuego tras el Muro | open | — | — | — | d57c148a | — | — | 23/25 |
-| 10 El Baño del Jardín | open | — | — | — | d57c148a | — | — | 23/25 |
-| 11 El Cuarto del Hombre del Rastrillo | open | — | — | — | d57c148a | — | — | 23/24 |
-| 12 El Camino del Muro de la Salvación | open | — | — | — | d57c148a | — | — | 22/24 |
-| 13 La Cruz | open | — | — | — | d57c148a | — | — | 20/25 |
-| 14 La Hondonada de los Tres Durmientes | open | — | — | — | d57c148a | — | — | 21/25 |
-| 15 La Colina Dificultad | open | — | — | — | d57c148a | — | — | 23/24 |
-| 16 El Cenador de la Colina | open | — | — | — | d57c148a | — | — | 22/24 |
-| 17 El Paso del Gigante Grim | open | — | — | — | d57c148a | — | — | 22/25 |
-| 18 El Paso de los Leones Encadenados | open | — | — | — | d57c148a | — | — | 21/25 |
-| 19 El Palacio Hermoso | open | — | — | — | d57c148a | — | — | 22/24 |
-| 20 El Valle de la Humillación | open | — | — | — | d57c148a | — | — | 21/24 |
-| 21 El Valle de Sombra de Muerte | open | — | — | — | d57c148a | — | — | 24/25 |
-| 22 La Cueva a la Salida del Valle | open | — | — | — | d57c148a | — | — | 23/25 |
-| 23 La Posada de Gayo | open | — | — | — | d57c148a | — | — | 23/24 |
-| 24 La Feria de la Vanidad | open | — | — | — | d57c148a | — | — | 22/24 |
-| 25 El Tribunal de la Feria | open | — | — | — | d57c148a | — | — | 21/25 |
-| 26 La Casa de Mnasón | open | — | — | — | d57c148a | — | — | 20/25 |
-| 27 La Mina de Plata de Demas | open | — | — | — | d57c148a | — | — | 22/24 |
-| 28 El Pilar de Sal | open | — | — | — | d57c148a | — | — | 22/24 |
-| 29 El Río de Dios | open | — | — | — | d57c148a | — | — | 22/25 |
-| 30 El Prado del Atajo | open | — | — | — | d57c148a | — | — | 22/25 |
-| 31 El Castillo de la Desesperación | open | — | — | — | d57c148a | — | — | 20/24 |
-| 32 Los Montes Deleitables | open | — | — | — | d57c148a | — | — | 20/24 |
-| 33 El Precipicio del Error | open | — | — | — | d57c148a | — | — | 15/25 |
-| 34 Las Tumbas del Monte Cautela | open | — | — | — | d57c148a | — | — | 14/25 |
-| 35 La Encrucijada del Adulador | open | — | — | — | d57c148a | — | — | 20/24 |
-| 36 La Tierra Encantada | open | — | — | — | d57c148a | — | — | 14/24 |
-| 37 El Cenador del Perezoso | open | — | — | — | d57c148a | — | — | 12/24 |
-| 38 Los Jardines de Beulah | open | — | — | — | d57c148a | — | — | 12/24 |
-| 39 El Río de la Muerte | open | — | — | — | d57c148a | — | — | 13/23 |
-| 40 La Ciudad Celestial | open | — | — | — | d57c148a | — | — | 7/23 |
+| 01 El Campo del Evangelista | open | — | — | — | 11b60746 | — | — | 25/25 |
+| 02 El Pantano del Desánimo | open | — | — | — | 11b60746 | — | — | 25/25 |
+| 03 La Aldea de la Moralidad | open | — | — | — | 11b60746 | — | — | 24/24 |
+| 04 El Monte Sinaí | open | — | — | — | 11b60746 | — | — | 24/24 |
+| 05 La Puerta Estrecha | open | — | — | — | 11b60746 | — | — | 25/25 |
+| 06 La Casa del Intérprete | open | — | — | — | 11b60746 | — | — | 25/25 |
+| 07 La Sala del Polvo | open | — | — | — | 11b60746 | — | — | 23/24 |
+| 08 El Cuarto de Pasión y Paciencia | open | — | — | — | 11b60746 | — | — | 21/24 |
+| 09 El Fuego tras el Muro | open | — | — | — | 11b60746 | — | — | 23/25 |
+| 10 El Baño del Jardín | open | — | — | — | 11b60746 | — | — | 23/25 |
+| 11 El Cuarto del Hombre del Rastrillo | open | — | — | — | 11b60746 | — | — | 23/24 |
+| 12 El Camino del Muro de la Salvación | open | — | — | — | 11b60746 | — | — | 22/24 |
+| 13 La Cruz | open | — | — | — | 11b60746 | — | — | 20/25 |
+| 14 La Hondonada de los Tres Durmientes | open | — | — | — | 11b60746 | — | — | 21/25 |
+| 15 La Colina Dificultad | open | — | — | — | 11b60746 | — | — | 23/24 |
+| 16 El Cenador de la Colina | open | — | — | — | 11b60746 | — | — | 22/24 |
+| 17 El Paso del Gigante Grim | open | — | — | — | 11b60746 | — | — | 22/25 |
+| 18 El Paso de los Leones Encadenados | open | — | — | — | 11b60746 | — | — | 21/25 |
+| 19 El Palacio Hermoso | open | — | — | — | 11b60746 | — | — | 22/24 |
+| 20 El Valle de la Humillación | open | — | — | — | 11b60746 | — | — | 21/24 |
+| 21 El Valle de Sombra de Muerte | open | — | — | — | 11b60746 | — | — | 24/25 |
+| 22 La Cueva a la Salida del Valle | open | — | — | — | 11b60746 | — | — | 23/25 |
+| 23 La Posada de Gayo | open | — | — | — | 11b60746 | — | — | 23/24 |
+| 24 La Feria de la Vanidad | open | — | — | — | 11b60746 | — | — | 22/24 |
+| 25 El Tribunal de la Feria | open | — | — | — | 11b60746 | — | — | 21/25 |
+| 26 La Casa de Mnasón | open | — | — | — | 11b60746 | — | — | 20/25 |
+| 27 La Mina de Plata de Demas | open | — | — | — | 11b60746 | — | — | 22/24 |
+| 28 El Pilar de Sal | open | — | — | — | 11b60746 | — | — | 22/24 |
+| 29 El Río de Dios | open | — | — | — | 11b60746 | — | — | 22/25 |
+| 30 El Prado del Atajo | open | — | — | — | 11b60746 | — | — | 22/25 |
+| 31 El Castillo de la Desesperación | open | — | — | — | 11b60746 | — | — | 20/24 |
+| 32 Los Montes Deleitables | open | — | — | — | 11b60746 | — | — | 20/24 |
+| 33 El Precipicio del Error | open | — | — | — | 11b60746 | — | — | 15/25 |
+| 34 Las Tumbas del Monte Cautela | open | — | — | — | 11b60746 | — | — | 14/25 |
+| 35 La Encrucijada del Adulador | open | — | — | — | 11b60746 | — | — | 20/24 |
+| 36 La Tierra Encantada | open | — | — | — | 11b60746 | — | — | 14/24 |
+| 37 El Cenador del Perezoso | open | — | — | — | 11b60746 | — | — | 12/24 |
+| 38 Los Jardines de Beulah | open | — | — | — | 11b60746 | — | — | 12/24 |
+| 39 El Río de la Muerte | open | — | — | — | 11b60746 | — | — | 13/23 |
+| 40 La Ciudad Celestial | open | — | — | — | 11b60746 | — | — | 7/23 |
 
-The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. No road has passed the twelve questions. This is a shared development checkpoint. The app bundle uses codex-paths at d57c148a. No individual road redesign has started.
+The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. No road has passed the twelve questions. This is a shared development checkpoint. The app bundle uses codex-paths at 11b60746. No individual road redesign has started.
 
 ## What the player sees
 
@@ -73,6 +73,7 @@ Roads 1, 3, 13, 20 and 40 passed all ten matching runs in Chromium, seed 7, both
 | Waiting exhausted the boost before its gate | Running roads | Preserve the earned boost through the next move | paired |
 | New cards lost the word bar | 11 and 19 | A chapter opened in the same frame. Keep the chapter and card separate | road-fair |
 | Early taps vanished or idling filled the voice queue | All | Hold the last tap until the end of speech plus 0.81 s. Arm the idle repeat once per recording | road-vende |
+| The left landing brushed the thumb pad in landscape | All | Move signs inwards, keep the jump apex beneath the sign and preserve held steering | road-film, road-vende |
 | Portal flash lingered while frames were skipped | All | Drive the fade by elapsed time | road-film |
 | Unlimited reward hearts let a player guess through the whole road | Reproduced on 40 | Limit refills after wrong words on 3–40 to the starting hearts plus two, with shields intact. Falls can still heal | paired, road-fair |
 | A failed picture or a late voice allowed blind portal guesses | All | Wait for both. Skip failed sheets without grading. Honor a shield on the last heart | portal-delay |
