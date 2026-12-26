@@ -6,7 +6,7 @@
 | 04 El Monte Sinaí | ✓ | review | — | — | 38146911 | 4·4·3·6·6·6 | 8·9·8·8·7·8 | 24/24 |
 | 05 La Puerta Estrecha | ✓ | review | — | — | 12d6283b | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 25/25 |
 | 06 La Casa del Intérprete | ✓ | review | — | — | 282ab1fa | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
-| 07 La Sala del Polvo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
+| 07 La Sala del Polvo | ✓ | review | — | — | 0e170305 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
 | 08 El Cuarto de Pasión y Paciencia | ✓ | — | — | — | dc9c07a6 | — | — | 21/24 |
 | 09 El Fuego tras el Muro | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
 | 10 El Baño del Jardín | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
@@ -179,11 +179,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — A rainbow appears indoors in the spray.
 - Replay — Take the upper beam in the air gallery, drain the cellar and wash the hidden tile.
 - Before — The sunbeams are lovely. An unrelated spelling diversion interrupts the first candle. Dust is hard to see against the brown walls. Both runs take 321 seconds. All 24 words need another hearing.
+- After — Carry fire straight from the choice. The barrel leaves a clear strip. Light the candle on landing. The indoor rain reveals Servicial under the rainbow.
+- Checks — Six matches, 18 guessing losses, six wild runs, two WebKit matches, rotation, both films and 92 test runs. Reran browser checks after the replay changed during a run.
+- 1–3 — Both signs for soy are readable even in flight. Guessing loses. The middle waits. Mistakes reveal the right sign.
+- 4–6 — Three or more hearings of each word, 24 choices, 32 gates. Speech 45% of 230–232 seconds. The water settles the dust. Tomorrow remains untested.
+- 7–9 — Changing size is playful. The rain and rainbow make a striking finish. The patterned wall repeats on the long beams.
+- 10–12 — Clear of the controls from tiny to giant. Short lines. I would replay for the high beam.
+- Open — All 25 wind timings now work through the chase. A fixed movement recording still overshoots later platforms when gusts change. Test a player who adjusts jumps there.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Gusts spoiled the run-up | 7 | Shield the barrel push and dragon chase from sudden wind braking. A running jump now lights the candle. | paired and paired-replay, 25 wind phases |
 | Heart lost just past the plane | 6 | The recording held Action through a crate. Moving it earlier blocked the return trip. Removed it and let either direction choice start the crossing automatically. | paired, road-landing |
 | Second bell call started on landing | 6 and shared coach | Cue consecutive rebounds with the button. Discard an instruction still waiting when the action has passed. | road-ear checks task and step at playback |
 | Written signs skipped in later flights | Shared recall | Fly left or right to two written signs. Wait safely in the middle and repeat the word. | portal-delay, road-fair |
