@@ -1,0 +1,76 @@
+// Start with no vocabulary. Steer only with the actual pad, including on
+// the first written pair of the last road. Observe the jump before grading.
+const {chromium,webkit}=require('playwright')
+const assert=require('node:assert/strict')
+const path=require('node:path')
+;(async()=>{
+ const browser=await (process.env.BROWSER==='webkit'?webkit:chromium).launch()
+ try{
+  for(const k of [19,39])for(const [o,width,height] of [['p',393,750],['l',741,323]]){
+   const p=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width,height}})
+   p.setDefaultTimeout(15000)
+   const errors=[]
+   p.on('pageerror',e=>errors.push(e.message))
+   await p.addInitScript(()=>{
+    const proto=CanvasRenderingContext2D.prototype,draw=proto.drawImage,write=proto.fillText
+    window.targets=[]
+    function remember(c,key,x,y){
+     if(!c.canvas.closest('[data-path]'))return
+     const pt=c.getTransform().transformPoint(new DOMPoint(x,y)),b=c.canvas.getBoundingClientRect()
+     targets.push({key,x:pt.x*b.width/c.canvas.width+b.x,y:pt.y*b.height/c.canvas.height+b.y})
+     if(targets.length>2)targets.shift()
+    }
+    proto.fillText=function(t,x,y,w){
+     if(w>0&&this.textAlign==='center'&&this.textBaseline==='middle')remember(this,t,x,y)
+     return write.apply(this,arguments)
+    }
+    proto.drawImage=function(im,...args){
+     if(args.length===8&&/pictos\/s\d+\.webp/.test(im.src)){
+      const [x,y,w,h,u,v,W,H]=args
+      if(W*Math.hypot(this.getTransform().a,this.getTransform().b)*innerWidth/this.canvas.width>65)
+       remember(this,[im.src,x/w,y/h],u+W/2,v+H/2)
+     }
+     return draw.call(this,im,...args)
+    }
+   })
+   await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8123/')
+   await p.waitForFunction(()=>window.__quest)
+   await p.evaluate(k=>{__quest.closeAll();__quest.save().route=k;__quest.path(k)},k)
+   await p.waitForFunction(()=>targets.length===2&&document.querySelector('[data-coach] [data-en]'))
+   await p.waitForTimeout(650)
+   const pair=await p.evaluate(()=>{
+    const bar=document.querySelector('[data-coach]'),word=bar.querySelector('[data-own]').textContent
+    const tile=bar.querySelector('[role=img][style*=background]'),pic=tile&&getComputedStyle(tile)
+    const match=targets.map(({key})=>pic?pic.backgroundImage.includes(key[0])&&key[1]===Math.round(-parseFloat(pic.backgroundPositionX)/parseFloat(pic.width))&&key[2]===Math.round(-parseFloat(pic.backgroundPositionY)/parseFloat(pic.height)):key===word)
+    const h=__path.link.config.host,report=h.report
+    window.answers=[];window.samples=[]
+    h.report=(...a)=>{if(a[1]!==null)answers.push(a);report(...a)}
+    return {targets,match,word,en:bar.querySelector('[data-en]').textContent}
+   })
+   assert.equal(pair.match.filter(Boolean).length,1,JSON.stringify(pair))
+   assert(pair.en)
+   assert(pair.targets.every(t=>typeof t.key===(k===39?'string':'object')))
+   const index=pair.match.indexOf(true),goal=pair.targets[index]
+   const pad=p.locator('.pal-pad').first(),rect=await pad.boundingBox()
+   if(process.env.OUT)await p.screenshot({path:path.join(process.env.OUT,'steer-'+(k+1)+'-'+o+'.png')})
+   await p.evaluate(()=>{
+    const watch=()=>{
+     const s=__path.run.state()
+     samples.push([s.heroX,s.heroY,s.heroH])
+     if(s.picking&&!answers.length)requestAnimationFrame(watch)
+    }
+    watch()
+   })
+   await p.touchscreen.tap(rect.x+rect.width*(index?.75:.25),rect.y+rect.height/2)
+   await p.waitForFunction(()=>answers.length)
+   const seen=await p.evaluate(()=>({samples,answers}))
+   assert.deepEqual(seen.answers,[[pair.word,true,false]])
+   const hit=seen.samples.find(([x,y,h])=>Math.abs(x-goal.x)<24&&Math.abs(y-h-goal.y)<65)
+   assert(hit,'the hero must physically reach the chosen sign')
+   assert(seen.samples.every(([x,y,h])=>x-h*.25>rect.x+rect.width||y<rect.y),'thumb pad over the jump')
+   assert.deepEqual(errors,[])
+   console.log(k+1,o,pair.word,'jump',index,hit.map(Math.round))
+   await p.close()
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

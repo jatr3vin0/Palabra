@@ -150,7 +150,7 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
   const pair = (es: string, other: string, met: string[]): PortalGate["options"] => {
     const target = BY_ES.get(es);
     if (!target) return [];
-    if (!isPic(target.emoji)) return written(target);
+    if (!isPic(target.emoji)) return written({ ...target, es });
     const different = (w?: Word): w is Word => !!w && isPic(w.emoji) && w.emoji !== target.emoji && !clash(target, w);
     const prop = BY_ES.get(roadWord(other) || other.replace(/^@/, ""));
     const past = met.map(t => BY_ES.get(t)).filter(different);

@@ -10,13 +10,20 @@ module.exports=async (page,k,o,dir,errors)=>{
   window.eyes=false
   let last=-10,key='',next=from,heard=0,sounds=0,cardAt=-1
   const list=window.film=[],w=innerWidth>innerHeight?256:136,h=Math.round(w*innerHeight/innerWidth)
+  window.addGlass=async url=>{
+   const image=new Image()
+   image.src=url
+   await image.decode()
+   list.at(-1).getContext('2d').drawImage(image,0,0,w,h)
+  }
   window.sample=()=>{
    d.blind(true)
    for(let i=0;i<150;i++){
     if(window.loadingDuration)return 'audio'
     let end=go(1,33)||((d.s.done||!d.playing())?'end':''),t=F*.033,s=__path.run.state()
     const state=[s.task,d.s.phase,s.portal,s.scene,s.lives,window.pressed_,s.busy,s.picking].join('/')
-    if(end||t>=to)return end||'range'
+    if(end==='unmatched'||t>=to)return end||'range'
+    if(end&&list.length&&t-last<.1)return end
     if(s.picking&&!window.barReady){return 'bar'}
     if(!s.picking){window.barReady=false;cardAt=-1}
     if(s.picking&&!detail){
@@ -25,9 +32,9 @@ module.exports=async (page,k,o,dir,errors)=>{
      if(cardAt<0)cardAt=t
      if(t-cardAt<.72||!(window.heard_||[]).some(a=>a[2]===s.word&&a[1]==='word'))continue
     }
-    if(t<from||t<next&&(detail||key===state||t-last<.28))continue
+    if(!end&&(t<from||t<next&&(detail||key===state||t-last<.28)))continue
     key=state;last=t;next=detail?next+.1:t+4.5
-    d.blind(false);end=go(1,33);d.blind(true)
+    if(!end){d.blind(false);end=go(1,33);d.blind(true)}
     const tile=document.createElement('canvas');tile.width=w;tile.height=h+48
     const g=tile.getContext('2d');g.fillStyle='#131626';g.fillRect(0,0,w,h+48);g.drawImage(c,0,0,w,h)
     g.font='bold 11px sans-serif';g.fillStyle='#ffd372'
@@ -38,7 +45,7 @@ module.exports=async (page,k,o,dir,errors)=>{
     g.fillStyle='white';g.fillText(lines.join(' / '),3,h+28,w-6)
     g.fillStyle='#94e6ff';g.fillText([window.motion,...new Set(noise.slice(sounds).map(a=>a[1]).filter(a=>!['report','speak'].includes(a)))].join(' '),3,h+42,w-6)
     heard=timeline.length;sounds=noise.length;list.push(tile)
-    if(end)return end
+    return end?'last':'glass'
    }
   }
   window.sheet=()=>{
@@ -57,6 +64,14 @@ module.exports=async (page,k,o,dir,errors)=>{
  let end
  for(let i=0;!end&&i<1200;i++){
   end=await page.evaluate(()=>sample())
+  if(end==='glass'||end==='last'){
+   // The canvas alone omits the speaker, English, hearts and the two thumb pads.
+   // Let the real 100 ms HUD poll settle while physics and clip time stay frozen.
+   await page.waitForTimeout(110)
+   const shot=await page.screenshot({type:'jpeg',quality:88,scale:'css'})
+   await page.evaluate(url=>addGlass(url),'data:image/jpeg;base64,'+shot.toString('base64'))
+   end=end==='last'?'end':null
+  }
   if(end==='audio'){
    await page.evaluate(async()=>{await window.loadingDuration;window.loadingDuration=null})
    end=null
@@ -70,5 +85,5 @@ module.exports=async (page,k,o,dir,errors)=>{
  const {jpg,...summary}=await page.evaluate(()=>({jpg:sheet(),frames:film.length,time:F*.033,done:__path.run.debug().s.done,task:__path.run.state().task}))
  fs.writeFileSync(file+'.jpg',Buffer.from(jpg.split(',')[1],'base64'))
  console.log(file,end,summary,errors.slice(0,2))
- if(!summary.frames||end==='unmatched'||!detail&&!summary.done||errors.length)process.exitCode=1
+ if(!summary.frames||!['range','end'].includes(end)||!detail&&!summary.done||errors.length)process.exitCode=1
 }
