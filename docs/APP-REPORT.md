@@ -27,7 +27,7 @@ The default boy floated above two tiny choices. Choosing a pilgrim and closing b
 
 ## First controls
 
-A quick tap stalled at the first star for over 6.5 seconds before the fix. Each lit arrow now completes its own move. The star stays below the top edge when turned sideways. A lesson with new items cannot be skipped for credit. A separate rotation test taps once per command and leaves during the first card.
+A quick tap stalled at the first star for over 6.5 seconds before the fix. Each lit arrow now completes its own move. The star stays below the top edge when turned sideways. On the original build, skipping at “derecha” credited all seven words. Credit now follows each completed control or spoken card. Leaving during the next card and reloading brings it back before the quiz. Skipping the final instructions adds no words. Checked both ways in both browsers.
 
 ## New words
 

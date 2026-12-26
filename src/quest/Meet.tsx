@@ -78,7 +78,7 @@ function Demo({ es, px }: { es: string; px: number }) {
 const goal = (act: string) => act === "derecha" || act === "izquierda";
 const Arrow = ({ turn, px }: { turn: number; px: number }) => <svg width={px} height={px} viewBox="0 0 48 48" style={{ transform: `rotate(${turn}deg)` }}><path d="M24 6 42 26H31v16H17V26H6z" fill="currentColor" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" /></svg>;
 /** The first minute of all: his own thumbs, the real buttons, one order after the other. */
-function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number; onDone: () => void }) {
+function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number; onStep: (word: Word, last: boolean) => void }) {
   const cv = useRef<HTMLCanvasElement>(null), wide = w > h, [n, setN] = useState(0), [won, setWon] = useState(false), word = list[n];
   const g0 = useRef({ x: 0, y: 0, v: 0, face: 1, run: 0, opened: 0, chest: 0, spark: [] as { x: number; y: number; vx: number; vy: number; t: number }[], n: 0, won: false, hold: 0, target: 0 }), hit = useRef(() => {});
   const advance = useRef(0);
@@ -88,7 +88,8 @@ function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number
     if (s.won) return;
     s.won = true; s.hold = s.target = 0; setWon(true); sfx("good");
     advance.current = window.setTimeout(() => {
-      if (n + 1 >= list.length) { onDone(); return; }
+      onStep(word, n + 1 >= list.length);
+      if (n + 1 >= list.length) return;
       s.n = n + 1; s.won = false; setWon(false); setN(n + 1);
     }, n + 1 >= list.length ? 1100 : 800);
   };
@@ -157,7 +158,7 @@ function FirstSteps({ list, w, h, onDone }: { list: Word[]; w: number; h: number
 }
 
 type Phase = "basics" | "see" | "find" | "how";
-export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onMet: (ws: Word[]) => void; onDone: () => void; onExit: () => void }) {
+export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onMet: (word: Word) => void; onDone: () => void; onExit: () => void }) {
   const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 393, h: 750 }), wide = size.w > size.h, en = S().immersion < 2;
   useLayoutEffect(() => { const b = box.current!, f = () => setSize({ w: b.clientWidth, h: b.clientHeight }); f(); const o = new ResizeObserver(f); o.observe(b); return () => o.disconnect(); }, []);
   useEffect(() => { warmPics([...L.basics, ...L.items, ...L.how].map(picOf)); }, [L]);
@@ -166,8 +167,23 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const [phase, setPhase] = useState<Phase>(order[0]), [i, setI] = useState(0), [spoken, setSpoken] = useState(false), [off, setOff] = useState(false), [miss, setMiss] = useState<string | null>(null), [slips, setSlips] = useState(0), [hit, setHit] = useState(false), [lit, setLit] = useState(-1);
   const live = useRef(true), done = useRef(false);
   useEffect(() => { live.current = true; return () => { live.current = false; stopSpeaking(); }; }, []);
-  const finish = () => { if (done.current) return; done.current = true; stopSpeaking(); onMet([...L.basics, ...L.items]); onDone(); };
-  const next = (from: Phase) => { if (!live.current) return; if (from === "basics") { S().basics = 1; } const at = order.indexOf(from) + 1; if (at >= order.length) { finish(); return; } setI(0); setPhase(order[at]); };
+  // Completing or skipping a screen cannot grant credit. Only its own presentation can.
+  const shown = useRef(new Set<string>());
+  const introduce = (word: Word) => {
+    if (!live.current || done.current || shown.current.has(word.id)) return;
+    shown.current.add(word.id);
+    onMet(word);
+  };
+  const exit = () => {
+    if (done.current) return;
+    done.current = true; stopSpeaking(); onExit();
+  };
+  const finish = () => {
+    if (!live.current || done.current) return;
+    if (![...L.basics, ...L.items].every(w => shown.current.has(w.id))) { exit(); return; }
+    done.current = true; stopSpeaking(); onDone();
+  };
+  const next = (from: Phase) => { if (!live.current || done.current) return; const at = order.indexOf(from) + 1; if (at >= order.length) { finish(); return; } setI(0); setPhase(order[at]); };
   // (2) one new word at a time: said, then the hand asks for a touch; who only watches is taken on as well
   const item = L.items[Math.min(i, L.items.length - 1)];
   /** From the fourth stop on he also hears the word in a sentence. */
@@ -197,6 +213,8 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
         auto = window.setTimeout(read, 75); return;
       }
       stop = speak(item.es, () => {
+        if (!live.current || done.current) return;
+        introduce(item);
         setSpoken(true);
         heard.current = true;
         if (queued.current) { taker.current(); return; }
@@ -261,7 +279,11 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   return (
     <div ref={box} data-page data-meet={phase} data-now={phase === "see" ? item?.es : phase === "find" ? ask?.es : ""} className="absolute inset-0 z-50 overflow-hidden bg-[radial-gradient(circle_at_50%_36%,#2450a8,#0d1450_60%,#070d2b)]" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       <style>{CSS}</style>
-      {phase === "basics" && <FirstSteps list={L.basics} w={size.w} h={size.h} onDone={() => next("basics")} />}
+      {phase === "basics" && <FirstSteps list={L.basics} w={size.w} h={size.h} onStep={(word, last) => {
+        if (last) S().basics = 1;
+        introduce(word);
+        if (last) next("basics");
+      }} />}
       {phase === "see" && item && (
         <button key={item.id} data-word={item.es} className={`absolute inset-0 flex items-center justify-center ${wide ? "flex-row gap-[4vw] pb-[8vh]" : "flex-col gap-3 pb-[13vh]"} ${off ? "meet-off" : "meet-in"}`} onClick={() => { notifyUserGesture(); take(); }}>
           <span className="relative flex items-center justify-center transition-transform active:scale-95 rounded-[36px] bg-white shadow-[0_0_60px_rgba(120,220,255,.55)]" style={{ width: big * 1.12, height: big * 1.12 }}>
@@ -300,8 +322,8 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
       )}
       {/* what he has met so far, and the way on for whoever knows it */}
       {phase === "see" && <div className="pointer-events-none absolute bottom-[2.5vh] left-0 right-0 flex justify-center gap-2" style={{scale: Math.min(1, (size.w - 20) / (62 * L.items.length))}}>{L.items.map((w, k) => <span key={w.id} className={`flex h-[54px] w-[54px] items-center justify-center rounded-2xl ${k < shelf.length ? "bg-white" : "border-2 border-dashed border-cyan-100/50"}`}>{k < shelf.length ? face(w, 46) : null}</span>)}</div>}
-      <button aria-label="Salir" className={`absolute left-2 top-[26px] flex h-[46px] w-[46px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { stopSpeaking(); onExit(); }}>✕</button>
-      {!L.basics.length && !L.items.length && <button aria-label="Saltar la lección" data-skip className={`absolute right-2 top-[26px] flex h-[46px] w-[58px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { notifyUserGesture(); finish(); }}>⏭</button>}
+      <button aria-label="Salir" className={`absolute left-2 top-[26px] flex h-[46px] w-[46px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={exit}>✕</button>
+      {phase === "how" && <button aria-label="Saltar la lección" data-skip className={`absolute right-2 top-[26px] flex h-[46px] w-[58px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { notifyUserGesture(); finish(); }}>⏭</button>}
       <div className={`pointer-events-none absolute flex gap-2 ${wide ? "left-[25px] top-[88px] flex-col items-center" : "left-1/2 top-[42px] -translate-x-1/2"}`}>{order.length > 1 && order.map((p, k) => <span key={p} className={`rounded-full ${k === step ? "bg-amber-300" : k < step ? "bg-emerald-300" : "bg-white/35"}`} style={{ [wide ? "height" : "width"]: k === step ? 30 : 12, [wide ? "width" : "height"]: 12 }} />)}</div>
     </div>
   );
