@@ -123,6 +123,8 @@ export function garden(c: GameCtx, radio = false) {
     read = 3.2 * c.speed;
     tools[keys] = chests[call.options.indexOf(call.target)];
   }
+  const fullHearts = c.lives;
+  let repairedFloor = 0, repair = 0;
   function open(a: number) {
     if (!call || !chests.includes(a)) return !radio;
     const ok = a === tools[keys];
@@ -131,6 +133,13 @@ export function garden(c: GameCtx, radio = false) {
     from = me;
     queued = -1;
     cool = 0;
+    // Clearing a jam can save one heart per upper floor.
+    if (ok && bolts === 1 && floor >= 2 && repairedFloor !== floor && c.lives < fullHearts) {
+      repairedFloor = floor;
+      repair = 1;
+      c.lives++;
+      c.sfx("power", { vol: 0.52 });
+    }
     c.answer(ok, X(a), Y(a));
     call = undefined;
     if (ok) {
@@ -318,6 +327,7 @@ export function garden(c: GameCtx, radio = false) {
       trail = n;
       for (let u = n - 11; u > vault; u -= 11) walls.delete(u);
       keys++;
+      if (keys === 2) c.setPrompt({ say: "", sub: floor === 3 ? "◆ ◆ ◆" : "↑" });
       flight = 0.55;
       cool = 0;
       queued = -1;
@@ -344,6 +354,7 @@ export function garden(c: GameCtx, radio = false) {
     if (c.over) return;
     if (impact > 0) { impact -= dt; return; }
     dt *= c.speed;
+    repair = Math.max(0, repair - dt / c.speed);
     pulse = Math.max(0, pulse - dt);
     if (read > 0) {
       read = reading(c, read - dt);
@@ -518,6 +529,7 @@ export function garden(c: GameCtx, radio = false) {
     g.fillStyle = "#0b1c22ed";
     g.fillRect(glass.l - 20, 150, glass.r - glass.l + 40, 49);
     label(g, "◆ " + floor + " / 3", 112, 180, 22);
+    if (repair > 0) art(g, "pwheart", 360, 176, 41);
     if (bolts) {
       art(g, "lock", 196, 177, 42);
       label(g, "× " + bolts, 253, 179, 32, "#ffcd84");
@@ -529,9 +541,11 @@ export function garden(c: GameCtx, radio = false) {
       art(g, duel === 0 ? "gemblue" : duel === 1 ? "gemviolet" : "gemorange", X(arenas[duel]), Y(arenas[duel]), 54);
       ring(g, X(arenas[duel]), Y(arenas[duel]), 30, "#ff6565", 1 - lunging / 4.8);
     }
-    for (let j = 0; j < keys; j++) label(g, "↑", X(gates[j]), Y(gates[j]), 37, "#72ebaf");
+    if (keys < 2) for (let j = 0; j < keys; j++) label(g, "↑", X(gates[j]), Y(gates[j]), 37, "#72ebaf");
     if (keys === 2 && !call && !flight && !cleared) {
-      ring(g, X(destination()), Y(destination()), 32 + 4 * Math.sin(c.t * 7), "#ffda6a");
+      const u = X(destination()), v = Y(destination());
+      ring(g, u, v, 44 + 6 * Math.sin(c.t * 7), "#ffda6a");
+      if (!wait && beacon < 0) label(g, "⇧", u, v + 78 + 7 * Math.sin(c.t * 6), 48, "#ffdc57");
     }
     if (!art(g, level === 10 || victory >= 0 ? "doorgold" : keys < 2 ? "r-lockgate" : "exitdoor", X(exit), Y(exit) + 32, 74, { at: 1 })) label(g, "⚑", X(exit), Y(exit), 46, "#89f8e4");
     for (const r of patrols) {
@@ -586,7 +600,8 @@ export function garden(c: GameCtx, radio = false) {
       step(1);
     },
     down(p: Pt) {
-      if (keys === 2 && !call && Math.hypot(p.x - X(destination()), p.y - Y(destination())) < 55) {
+      if (keys === 2 && !call && !wait && Math.abs(p.x - X(destination())) < 55 &&
+          p.y >= Y(destination()) - 55 && p.y <= Y(destination()) + 110) {
         beacon = destination();
         return;
       }

@@ -10,7 +10,7 @@
 | simon | ✓ | ✓ | ✓ | | simon: show buffered beats and reward a clean comeback phrase |
 | frases | ⚠ | ⚠ | ✓ | | frases: distinguish the crossing bell from stored protection |
 | ahorcado | ⚠ | ⚠ | ✓ | | ahorcado: signal the landing window and show the spare buoy |
-| laberinto | ✓ | ⚠ | | | laberinto: ten different levels, break the final seal |
+| laberinto | ✓ | ⚠ | ✓ | | laberinto: show the next exit and let a repaired lock restore health |
 | empuja | ✓ | ✓ | | | empuja: ten different levels, power the freight lift |
 | escalada | ✓ | ⚠ | | | escalada: ten different levels, catch the summit current |
 | columnas | ✓ | ⚠ | | | columnas: ten different levels, split the light |
@@ -1660,3 +1660,7 @@ The small bell under the train looked tappable once collected. In fact tapping i
 ### ahorcado
 
 The star grew without showing when to drop. Added a moving chevron at the precision threshold and showed the spare lifting off the boat. Two deliberately bad letters on every fifth word. Untimed release won L1 and L5 but lost L10 at 12/16 after three misses. Replayed the speaker, tapped the drawn letters, then tapped the enlarged star. Won 56/91/122 s with three hearts each. Extra lines absorbed the mistakes, so no word was lost. Different word draws between runs. Both sheets inspected, no FAST, 28 contracts passed.
+
+### laberinto
+
+After two keys the stale spoken word stayed up and the exit ring sat under the door. Waiting here lost patrol hearts. Cleared that word, removed competing arrows, extended the tap area over the new gold pointer and allowed the last jammed bolt on floors two and three to restore a heart once per floor. L10 still lost to a patrol at 19/16 with four errors when checking the pointer every 1.2 s. Responding to the visible pointer at 0.4 s intervals won L1/5/10 in 44/56/68 s with 3/2/1 hearts and 2/3/4 errors. The extra correct choices pay for jams. Both sheets inspected, no FAST and 28 contracts passed.
