@@ -58,10 +58,11 @@ async function film() {
           document.querySelector('.pal-title')?btns.find(x=>x.matches('.pal-title button')&&(q.save().gender||document.querySelector('.pal-title .pal-next')?x.innerText.includes('Empezar'):x.innerText.includes('niña'))) :
           document.querySelector('[data-stage=result] .pal-next')||document.querySelector('.pal-next')
         const r=target?.getBoundingClientRect()
-        return {now:performance.now(),stage, road:+road||0,ready:!!window.__path?.run?.debug, game:game&&q.ready()?window.count_:0,
+        const visible=r&&target.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+        return {now:performance.now(),stage, road:+road||0,ready:!!window.__path?.run?.debug&&window.__path!==window.lastPath, game:game&&q.ready()?window.count_:0,
           screen:m?[m.dataset.meet,m.dataset.now].join(' '):stage||road&&'road '+road||game&&c.def.id||document.body.dataset.screen,
           label:target?.ariaLabel||target?.dataset.word||target?.dataset.find||target?.innerText.split('\n')[0],
-          point:r&&[r.x+r.width/2,r.y+r.height/2], events:actions.splice(0),sounds:q.sounds.slice(-40),
+          point:visible&&[r.x+r.width/2,r.y+r.height/2], events:actions.splice(0),sounds:q.sounds.slice(-40),
           word:game?c.cur?.es:'',route:q.route(),wins:Object.values(q.save().stops||{}).reduce((a,b)=>a+b,0)}
       })
       for(const e of s.sounds)sounds.set(e.at+e.name,e)
@@ -71,6 +72,7 @@ async function film() {
       if(s.road&&s.ready&&s.road!==path){
         const k=s.road-1, rows=JSON.parse(z.gunzipSync(read('replays/'+k+'.gz'))), extra=JSON.parse(read('journeys/controls.json'))[k]
         await p.evaluate(([rows,extra])=>{
+          window.lastPath=__path
           const run=__path.run,d=run.debug()
           // Observe discrete jumps/actions as the game's replay consumes them.
           const watch=a=>{a.map=f=>{const list=Array.prototype.map.call(a,f);list.shift=function(){
@@ -110,7 +112,7 @@ async function film() {
         },{solve,word:s.word})
         if(tap){
           await p.mouse.move(...s.point);await p.mouse.down()
-          const hold=/derecha|izquierda/.test(s.label)?1150:92
+          const hold=s.screen.startsWith('basics')&&/derecha|izquierda/.test(s.label)&&!process.env.QUICK?1150:92
           setTimeout(()=>p.mouse.up().catch(()=>{}),hold)
         }
         await p.screenshot({path:dir+'/'+file,quality:65,timeout:8000})
@@ -127,6 +129,9 @@ async function film() {
       }
       if(fs.existsSync(dir+'/tap.json')){
         const [x,y]=JSON.parse(fs.readFileSync(dir+'/tap.json'));fs.renameSync(dir+'/tap.json',dir+'/tap-'+shot+'.json')
+        const file=(++shot)+'.jpg'
+        await p.screenshot({path:dir+'/'+file,quality:65,timeout:8000})
+        frames.push({file,at:await p.evaluate(()=>performance.now()),screen:s.screen})
         await p.touchscreen.tap(x,y);frames.at(-1).tap='touch '+x+','+y
       }
       if(age>180000&&!s.game&&!s.road){await save();throw Error('stalled '+id)}

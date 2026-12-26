@@ -48,7 +48,17 @@ for n in range(0,len(cards),48):
         dest=out.parent/name;atlas.save(dest,quality=q)
         if dest.stat().st_size<250000:break
     assert dest.stat().st_size<250000
-dest=out.with_suffix('.html');dest.write_text('\n'.join(body))
+dest=out.with_suffix('.html')
+page='\n'.join(body)
+if len(page.encode())>=250000:
+    import gzip,base64
+    data=base64.b64encode(gzip.compress(''.join(body[1:]).encode(),mtime=0)).decode()
+    page=body[0]+"""<script type=module>
+const data=Uint8Array.from(atob('"""+data+"""'),c=>c.charCodeAt(0))
+const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))
+document.body.insertAdjacentHTML('beforeend',await new Response(stream).text())
+</script>"""
+dest.write_text(page)
 assert dest.stat().st_size<250000
 print(len(cards),'frames,',len(d['voices']),'playbacks, overlaps',overlaps,'cuts',cuts)
 `})

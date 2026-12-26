@@ -2,6 +2,16 @@
 
 Open a film's HTML file locally with its WebP sheets beside it. Each caption covers the time until the next frame. “Solve” is the game's own helper. Road inputs come from recorded runs. These are browser checks, not a child's playtest.
 
+## Before · upright / sideways seconds
+
+See app/before-p.html and before-l.html. All 2,851 frames opened in WebKit. No overlapping media among 878 plays. Every early stop is marked “cut” (20 / 12). Boredom and confusion below are risks inferred from the films.
+
+- 0–3 both. Read two similar buttons and a title. 3–13 / 3–15. Guess how long to hold the arrows. The star clips sideways.
+- Card runs start at 13, 431, 449, 560, 683, 1182, 1269 / 15, 445, 543, 667, 897, 1393, 1480. Wait to hear, read a gloss, guess similar gestures, then pick from small pictures. Fast taps truncate names.
+- Roads 26–430 and 698–1110 / 27–436 and 912–1321. Orders before lessons, repeated long stretches and abrupt switches to word gates. The sideways driver reused a stale road at 680–896 and reentered with the same save. Exclude that delay.
+- Game introductions at 462, 573, 642, 1112, 1190, 1282 / 458, 557, 625, 1324, 1401, 1493. Read or infer the green arrow. Six rounds of 36–85s. Tiny targets in planes and stones, sequence recall in Simon, reading needed in phrases and letters.
+- Results at 430, 533, 641, 683, 1110, 1180, 1268, 1373 / 436, 529, 625, 666, 1321, 1392, 1479, 1579. Crowded grid, competing buttons, chest underneath. Taps intended for the chest hit replay or the game picker. Extra taps recovered the same player.
+
 ## Opening
 
 The default boy floated above two tiny choices. Choosing a pilgrim and closing before Start skipped the title on return. Now either full-size pilgrim can be tapped, the choice comes to life and saving waits for Start. The welcome was immediately interrupted by derecha. The first instruction now has the voice to itself. The phone still needs a gesture before it can speak.
