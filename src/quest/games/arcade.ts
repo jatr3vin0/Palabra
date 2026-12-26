@@ -4,7 +4,7 @@ import { navigate } from "./listening";
 import { mission, tier, onSurge } from "./review";
 import { actor, slab, line, oval, type G, ring } from "./field";
 import { backdrop, txt } from "../draw";
-import type { GameDef, Round } from "../engine";
+import type { GameDef, GameCtx, Round } from "../engine";
 
 export { vuelo } from "./glide";
 
@@ -178,8 +178,22 @@ export const carrera: GameDef = mission({
     const rivalPaint = "#ee4272";
     let turboButton: HTMLButtonElement | null = null;
     let shown = -1;
+    const soundAt = new Map<string, number>();
+    function cue(key: Parameters<GameCtx["sfx"]>[0], vol = 0.46, ms = 160) {
+      const now = performance.now();
+      if (now - (soundAt.get(key) ?? -Infinity) < ms) return;
+      soundAt.set(key, now);
+      ctx.sfx(key, { pan: (x - 360) / 460, vol });
+    }
+    let queued = false;
     function ignite() {
-      if (!nitro || blast > 0 || finish > 0) return;
+      if (finish > 0) return;
+      if (!nitro || blast > 0) {
+        queued = true;
+        cue("tick");
+        return;
+      }
+      queued = false;
       blast = 2.2 + slip;
       if (picked >= 0) aim = picked;
       nitro--;
@@ -208,6 +222,7 @@ export const carrera: GameDef = mission({
     navigate(ctx, (word) => {
       const lane = rd.options.indexOf(word);
       if (lane < 0) return;
+      if (picked !== lane) cue("servo", 0.35);
       picked = lane;
       if (barY >= 750 || blast > 0) aim = lane;
       else if (approach > 0.46 && barY < 620) aim = block;
@@ -270,10 +285,11 @@ export const carrera: GameDef = mission({
 
     const stage = () => (ctx.level - 1 + Math.floor(distance / (ctx.goal * 180))) % 4;
     const bend = (Y: number) => Math.sin(road / 480 - Y / (circuit === 1 ? 210 : 390)) * (circuit === 1 ? 42 : 32);
+    const fuelLine = () => 349 + (y - 349) * 0.69;
     const vehicleX = () =>
       lane(block) +
       (second < 0 && split % 3 === 1 ? Math.min(1, Math.max(0, (barY - 540) / 130)) * 210 * (block === 2 ? -1 : 1) : 0);
-    const note = (s: string) => ctx.fx.popup(x, 699, s, "#ffef98");
+    const note = (s: string) => ctx.fx.popup(x, 764, s, "#ffef98");
     ctx.manualEnd = true;
     let finish = 0;
     return {
@@ -284,20 +300,23 @@ export const carrera: GameDef = mission({
           if ((finish -= dt) <= 0) ctx.finish(ctx.progress >= ctx.goal);
           return;
         }
+        if (queued && nitro && blast <= 0) ignite();
         tilt += (Math.max(-1, Math.min(1, (lane(aim) - x) / 95)) - tilt) * Math.min(1, dt * 13);
         skid = Math.max(0, skid - dt);
+        if (pass > 1.15 && pass - dt * 2 <= 1.15) cue("swoop", 0.5);
         pass = Math.max(0, pass - dt * 2);
         if (approach > 0 && Math.abs(x - lane(block)) < 84) {
           const was = slip;
           slip = Math.min(1, slip + dt * 1.55);
           if (was < 1 && slip === 1) {
-            ctx.sfx("good");
+            cue("engine", 0.43);
             ctx.fx.burst(x, 775, paint, 13);
           }
         }
         // Rolling approach: preview all lanes and steer before traffic can hit.
         if (approach > 0) {
           approach = Math.max(0, approach - dt);
+          if (approach === 0) cue("engine", 0.5);
           road += dt * 180;
           x += Math.max(-dt * 625, Math.min(dt * 625, lane(aim) - x));
           return;
@@ -356,13 +375,14 @@ export const carrera: GameDef = mission({
         y += step;
         barY += step;
         const dx = Math.abs(x - vehicleX());
+        if (barY >= 850 && barY - step < 850) cue(second >= 0 ? "train" : "swish", 0.35);
         if (barY >= 704 && barY - step < 704 && slip > 0.85 && (dx > 84 || blast > 0)) {
           // Pull out of the tow before contact to pass cleanly.
           boost = Math.max(boost, 1.35);
           clock += 0.55;
           ctx.extraCoins++;
+          cue("pop");
           ctx.fx.burst(x, 790, paint, 18);
-          ctx.sfx("pop");
         }
         if (barY >= 622 && barY - step < 622) {
           if (sprint === 1 && x < 250) {
@@ -374,6 +394,7 @@ export const carrera: GameDef = mission({
             if (speed >= 1) {
               air = 1.35;
               jump = 1.35;
+              cue("swoop");
               note("⤴");
             } else {
               clock -= 1.5;
@@ -383,11 +404,13 @@ export const carrera: GameDef = mission({
         }
         if (split % 5 === 3 && barY >= 670 && barY - step < 670 && Math.abs(x - 360) < 58) {
           spin = 0.32;
+          cue("brake");
           note("🛢");
         }
         if (patrol > 0 && barY >= 735 && barY - step < 735) {
           if (dx > 130) {
             patrol--;
+            cue("coin");
             ctx.extraCoins++;
           } else {
             clock -= 0.6;
@@ -396,13 +419,14 @@ export const carrera: GameDef = mission({
         }
         if (!warning && barY > 520 && split % 3 === 1 && second < 0) {
           warning = true;
-          ctx.sfx("tick");
+          cue("ratchet");
           note("⚠");
         }
         if (barY < 708 && dx < 75) {
           draft += dt;
           if (draft > 0.62 && boost <= 0) {
             boost = 1.3;
+            cue("engine");
             note("💨");
             draft = 0;
           }
@@ -419,16 +443,24 @@ export const carrera: GameDef = mission({
               guard = 1.4;
             } else {
               spin = 0.3;
+              cue("metal");
               note("✶");
             }
             ctx.fx.burst(x, 757, "#ff682e", 36);
           } else if (gapX < 165) {
             near++;
+            cue("swish");
             boost = 1.4;
             clock += 1;
             note("★ ×" + near);
             ctx.extraCoins++;
           }
+        }
+        // A last-second touch must finish its lane change before fuel contact.
+        if (y >= 785 && picked >= 0 && Math.abs(x - lane(picked)) >= 75) {
+          y = 784;
+          aim = picked;
+          return;
         }
         if (y >= 785) {
           const i = Math.round((x - 150) / 210);
@@ -444,21 +476,21 @@ export const carrera: GameDef = mission({
               overtakes++;
               boost = 2 + slip * 0.6;
               guard = 0.85;
-              ctx.sfx("good");
+
               for (const offset of [-50, 50]) ctx.fx.burst(x + offset, 741, paint, 26);
               fuel = Math.min(100, fuel + 19);
               air = 0.45;
               if (ctx.progress % 2 === 0) {
                 clock += 10;
                 note("◷ +10");
-                ctx.sfx("win");
+                cue("clock");
               }
             } else {
               boost = 0;
               skid = 1.2;
               nitro = 0;
               blast = 0;
-              ctx.sfx("bad");
+              queued = false;
               ctx.fx.burst(x, 778, "#ff7042", 55);
               spin = 0.47;
               near = 0;
@@ -470,6 +502,7 @@ export const carrera: GameDef = mission({
             if (won) {
               ctx.extraCoins += 5; // beating the rival is the bonus, reaching the flag is the win
               if (!best || time < best.time) laps.set(ctx.goal, { time, trail });
+              cue("confetti");
               ctx.fx.confetti(720);
             }
             note(won ? "🥇" : "🥈");
@@ -582,8 +615,10 @@ export const carrera: GameDef = mission({
               line(g, leader + 37, yy, leader, yy - 21, col, 7);
             }
           }
+          // The front bumper meets fuel before the body of the car can hide it.
+          const fuelY = fuelLine();
           if (picked >= 0) {
-            const dest = lane(picked) + bend(y);
+            const dest = lane(picked) + bend(fuelY);
             const safe = lane(aim) + bend(744);
             g.save();
             g.strokeStyle = paint;
@@ -592,31 +627,22 @@ export const carrera: GameDef = mission({
             g.lineDashOffset = -scroll * 0.23;
             g.beginPath();
             g.moveTo(x + bend(800), 781);
-            g.bezierCurveTo(safe, 700, safe, barY - 98, dest, y);
+            g.bezierCurveTo(safe, 700, safe, barY - 98, dest, fuelY);
             g.stroke();
             g.restore();
           }
           if (approach > 0) line(g, 80, 264, 80 + (560 * approach) / 1.55, 264, "#ffdf75", 6);
-          for (let i = 0; i < 3; i++) {
-            const X = lane(i) + bend(y),
-              w = rd.options[i];
-            if (!w) continue;
-            oval(g, X + 5, y + 11, 71, 68, "#0006");
-            oval(g, X, y, 68, 68, ctx.hintOn && w === rd.target ? "#ffdc67" : "#22baba");
-            oval(g, X, y, 60, 60, "#fff");
-            ctx.item(g, w, rd.mode, X, y, 86, { box: 115 });
-          }
           const vx = vehicleX() + bend(barY);
           if (barY < 750 || Math.abs(x - vehicleX()) > 99) car(g, vx, barY, rivalPaint);
           else if (guard > 0) car(g, vx + (x < 360 ? 143 : -143), barY, rivalPaint);
-          if (split % 3 === 1 && second < 0 && Math.sin(road / 20) > 0)
+          if (split % 3 === 1 && second < 0 && Math.sin(road / 43) > 0)
             oval(g, vx + (block === 2 ? -39 : 39), barY + 53, 11, 11, "#ffb21b");
           if (second >= 0 && (barY < 750 || Math.abs(x - lane(second)) > 99))
             car(g, lane(second) + bend(barY), barY, "#a3b4ce");
         }
         if (patrol > 0) {
           car(g, 363 + 140 * Math.sin(road / 320), 973, "#e5e9f3");
-          slab(g, 328 + 140 * Math.sin(road / 320), 911, 70, 15, Math.sin(road / 20) > 0 ? "#2972ff" : "#ff2529", 4);
+          slab(g, 328 + 140 * Math.sin(road / 320), 911, 70, 15, Math.sin(road / 43) > 0 ? "#2972ff" : "#ff2529", 4);
         }
         if (pass > 0 && gap > 0) {
           // The rival falls back visibly as the fuel ignites.
@@ -664,14 +690,23 @@ export const carrera: GameDef = mission({
           g.translate(-x, -800);
         }
         if (boost > 0)
-          for (let k = -1; k <= 1; k += 2) oval(g, x + k * 23, 898, 12, 45 + 9 * Math.sin(road), "#7ef8ff");
+          for (let k = -1; k <= 1; k += 2) oval(g, x + k * 23, 898, 12, 45 + 9 * Math.sin(road / 46), "#7ef8ff");
         car(g, x, 800, guard > 0 ? "#51fae4" : "#ffc642");
         if (slip > 0) line(g, x - 47, 881, x - 47 + 94 * slip, 881, slip >= 1 ? "#ffde50" : paint, 9);
         g.restore();
-        if (nitro) txt(g, "⚡ ×" + nitro + "   »", 360, 746, {
-          size: 21,
-          color: "#fff",
-        });
+        if (gap <= 0 && finish <= 0) {
+          const fuelY = fuelLine();
+          for (let i = 0; i < 3; i++) {
+            const X = lane(i) + bend(fuelY),
+              w = rd.options[i];
+            if (!w) continue;
+            oval(g, X + 5, fuelY + 11, 71, 68, "#0006");
+            oval(g, X, fuelY, 68, 68, ctx.hintOn && w === rd.target ? "#ffdc67" : "#22baba");
+            oval(g, X, fuelY, 60, 60, "#fff");
+            ctx.item(g, w, rd.mode, X, fuelY, 99, { box: 115 });
+          }
+        }
+        if (queued) ring(g, 622, 224, 25, paint);
         line(g, 230, 915, 230 + (260 * ctx.progress) / ctx.goal, 915, "#ffcf64", 9);
         line(g, 230, 930, 230 + 260 * rival, 930, "#fb5859", 9);
       },
@@ -683,13 +718,11 @@ export const carrera: GameDef = mission({
         if (ctx.ptr.down) aim = Math.min(2, Math.max(0, Math.floor(p.x / 240)));
       },
       act() {
-        if (nitro) ignite();
-        else ctx.sfx("tick");
+        ignite();
       },
       dir(d) {
         if (d === "up") {
-          if (nitro) ignite();
-          else ctx.sfx("tick");
+          ignite();
         }
         if (d === "left" || d === "right") picked = -1;
         if (d === "left") aim = Math.max(0, aim - 1);
@@ -707,6 +740,7 @@ export const carrera: GameDef = mission({
           else if (split % 3 === 1) i = block === 0 ? 2 : 0;
           else if (i === block) i = (block + 1) % 3;
         }
+        aim = i;
         return { x: lane(i), y: 800 };
       },
     };

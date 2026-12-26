@@ -52,4 +52,5 @@ export const KITS: Record<string, Kit> = {
   serpiente: { pop: "chop", flip: "warp", tick: "bushes", jump: "guard", win: "cheer", bad: "thud", hit: "wood" },
   honda: { pop: "brick", flip: "bow", tick: "stepdirt", jump: "whoosh", win: "cheer", bad: "thunder", hit: "stone" },
   arcoiris: { pop: "harp", flip: "swoop", tick: "triangle", jump: "jump", win: "cheer", bad: "splash", hit: "shatter" },
+  carrera: { pop: "whoosh", flip: "lever", tick: "switch", jump: "jet", win: "cheer", bad: "brake", hit: "boom" },
 };
