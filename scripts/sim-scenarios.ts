@@ -10,7 +10,7 @@ function rng(seed: number) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5
 type Mem = { S: number; t: number; known: boolean };
 type Opt = { perDay: number; days: number; first?: number; spaced?: number; fail?: number; guess?: number; skipDays?: [number, number]; startUnlocked?: number; label: string };
 function run(o: Opt) {
-  const R = rng(7), cards: Card[] = Array.from({ length: WORDS }, newCard), mem: Mem[] = Array.from({ length: WORDS }, () => ({ S: 0.5, t: 0, known: false }));
+  const schedule = rng(101), R = rng(7), cards: Card[] = Array.from({ length: WORDS }, newCard), mem: Mem[] = Array.from({ length: WORDS }, () => ({ S: 0.5, t: 0, known: false }));
   const ids = Array.from({ length: WORDS }, (_, i) => String(i));
   const first = o.first ?? 0.5, spaced = o.spaced ?? 2.4, fail = o.fail ?? 0.5;
   let unlocked = o.startUnlocked ?? STATION, newRounds = 0, rounds = 0, minRound = 0;
@@ -22,7 +22,7 @@ function run(o: Opt) {
       const now = (day + 0.2 + b * 0.05) * 86400e3;
       const cur = Math.min(unlocked, WORDS), stationStart = Math.floor((cur - 1) / STATION) * STATION;
       const pool = ids.slice(0, cur), current = ids.slice(stationStart, cur).concat(ids.slice(0, stationStart).filter((x) => isNew(cards[+x])));
-      const pick = plan({ n: 10, now, cards: (id) => cards[+id], pool, current, maxNew: 3, exclude: batchLast });
+      const pick = plan({ n: 10, now, cards: (id) => cards[+id], pool, current, rnd: schedule, maxNew: 3, exclude: batchLast });
       if (process.env.DBG && day >= +process.env.DBG && day < +process.env.DBG + 1) console.log('day', day, 'b', b, 'pick', pick.join(','), 'unlocked', unlocked, 'seen', cards.filter((c) => !isNew(c)).length);
       batchLast = pick.slice(-4); rounds++; if (pick.some((id) => isNew(cards[+id]))) newRounds++;
       minRound = Math.min(minRound || 99, pick.length);
@@ -54,4 +54,8 @@ const scenarios: Record<string, Opt> = {
   flood: { label: "F. 1,500 words already unlocked, nothing learned, 40/day (a tapper who skipped ahead)", perDay: 40, days: 120, startUnlocked: 1500 },
 };
 const pick = process.argv[2];
+if (pick === "journey") {
+  const { journey } = await import("./sim-journey");
+  journey(+process.argv[3] || 365, +process.argv[4] || 7);
+}
 for (const [k, o] of Object.entries(scenarios)) if (!pick || pick === k) run(o);

@@ -11,7 +11,7 @@ const PROFILE = process.argv[4] === "weak" ? { first: 0.4, s1: 0.8, massed: 1.2,
 function rng(seed: number) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 type Mem = { S: number; t: number; known: boolean };
 function run(policy: "engine" | "random", seed = 1) {
-  const R = rng(seed), cards: Card[] = Array.from({ length: WORDS }, newCard), mem: Mem[] = Array.from({ length: WORDS }, () => ({ S: 0.5, t: 0, known: false }));
+  const schedule = rng(101), R = rng(seed), cards: Card[] = Array.from({ length: WORDS }, newCard), mem: Mem[] = Array.from({ length: WORDS }, () => ({ S: 0.5, t: 0, known: false }));
   const out: Array<Record<string, number>> = []; let prompts = 0, fails = 0;
   const ids = Array.from({ length: WORDS }, (_, i) => String(i));
   let unlocked = STATION; // words of stations unlocked so far; the next station opens when the current one is mostly learned
@@ -22,7 +22,7 @@ function run(policy: "engine" | "random", seed = 1) {
       const cur = Math.min(unlocked, WORDS), stationStart = Math.floor((cur - 1) / STATION) * STATION;
       const pool = ids.slice(0, cur), current = ids.slice(stationStart, cur).concat(ids.slice(0, stationStart).filter((x) => isNew(cards[+x])));  // the station being played, then backfill
       const pick = policy === "engine"
-        ? plan({ n: 10, now, cards: (id) => cards[+id], pool, current, maxNew: 3, exclude: batchLast })
+        ? plan({ n: 10, now, cards: (id) => cards[+id], pool, current, rnd: schedule, maxNew: 3, exclude: batchLast })
         : Array.from({ length: 10 }, () => { const seen = pool.filter((id) => !isNew(cards[+id])); const news = current.filter((id) => isNew(cards[+id])); return R() < 0.25 && news.length ? news[0] : seen.length ? seen[Math.floor(R() * seen.length)] : news[0]; });
       batchLast = pick.slice(-4);
       for (const id of pick) {
@@ -45,7 +45,15 @@ function run(policy: "engine" | "random", seed = 1) {
   }
   return out;
 }
-for (const policy of ["engine", "random"] as const) {
+if (import.meta.main) for (const policy of ["engine", "random"] as const) {
   console.log(`\n=== ${policy === "engine" ? "NEW ENGINE (spaced, failed words return)" : "BASELINE (random known words, no scheduling)"} — ${PER_DAY} prompts/day ===`);
   console.table(run(policy));
 }
+
+// Independent test of unaided recall, before any help from the choices.
+export const curves = {
+  exponential: (age: number) => Math.exp(-age),
+  power: (age: number) => 1 / (1 + age),
+  harsh: (age: number) => Math.exp(-1.8 * Math.sqrt(age)),
+};
+export { rng };
