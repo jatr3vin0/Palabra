@@ -11,7 +11,7 @@
 | frases | ⚠ | ⚠ | ✓ | | frases: distinguish the crossing bell from stored protection |
 | ahorcado | ⚠ | ⚠ | ✓ | | ahorcado: signal the landing window and show the spare buoy |
 | laberinto | ✓ | ⚠ | ✓ | | laberinto: show the next exit and let a repaired lock restore health |
-| empuja | ✓ | ✓ | | | empuja: ten different levels, power the freight lift |
+| empuja | ✓ | ✓ | ⚠ | | empuja: route a star tap behind the crate and spend medals on repairs |
 | escalada | ✓ | ⚠ | | | escalada: ten different levels, catch the summit current |
 | columnas | ✓ | ⚠ | | | columnas: ten different levels, split the light |
 | pildoras | ✓ | ⚠ | | | pildoras: ten different levels, trace the cure through anchored colonies |
@@ -1664,3 +1664,7 @@ The star grew without showing when to drop. Added a moving chevron at the precis
 ### laberinto
 
 After two keys the stale spoken word stayed up and the exit ring sat under the door. Waiting here lost patrol hearts. Cleared that word, removed competing arrows, extended the tap area over the new gold pointer and allowed the last jammed bolt on floors two and three to restore a heart once per floor. L10 still lost to a patrol at 19/16 with four errors when checking the pointer every 1.2 s. Responding to the visible pointer at 0.4 s intervals won L1/5/10 in 44/56/68 s with 3/2/1 hearts and 2/3/4 errors. The extra correct choices pay for jams. Both sheets inspected, no FAST and 28 contracts passed.
+
+### empuja
+
+The worker walked onto the empty goal, leaving the cargo behind. A tap on an unambiguous star now walks behind its aligned load and pushes once. The player still chooses the alignment and can undo. Cleared stale word during movement. Four clean connections cash an earned par medal for one missing heart. Screenshot routes with the first and every fifth subsequent connection wrong reached room two at 1/5/10 with 1/2/2 errors. These are partial human-style plays. A separate full simulation with the route planner and every fifth word wrong won in 67/95/119 s with 2/2/3 hearts. Both sheets inspected, no FAST, 28 contracts passed. Still hard to judge a blocked approach on gold floors.
