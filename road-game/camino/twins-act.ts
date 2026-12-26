@@ -92,7 +92,7 @@ export function twinsAct(...args:Parameters<typeof scene>){
    if(hungFor)icon('picture',8,1.15,'cuadro',1.25)
    else{
     if(!s.art)icon('picture',picture,0,'cuadro')
-    icon('sign',8,0,'clavo')
+    icon('nail',8,0,'clavo')
    }
   }
  }

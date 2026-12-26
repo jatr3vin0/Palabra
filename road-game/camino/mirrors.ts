@@ -223,9 +223,9 @@ export function mirrorsAct(...args:Parameters<typeof scene>){
    icon('mirror',4.17,1.56,'gira',.89)
    icon('crate',block,0)
    icon('switch',plate1,0,stoneLatch?'peso ✓':'peso',.73)
-   icon('pipe',8.25,0,'tumba',.92)
-   icon('pipe',9.56,0,visits?'entrada':'tesoro',.8)
-   if(!seal)icon('mask',8.19,.79,'sello',.69)
+   icon('tombdoor',8.25,0,'tumba',.92)
+   icon('tombdoor',9.56,0,visits?'entrada':'tesoro',.8)
+   if(!seal)icon('stamp',8.19,.79,'sello',.69)
    if(lit){
     const destination=beams34[angle]
     line('#e3af6599',u*.2,X(s.x),Y(.93),X(4.17),Y(1.82),X(destination[0]),Y(destination[1]))
@@ -233,7 +233,7 @@ export function mirrorsAct(...args:Parameters<typeof scene>){
     if(angle===2)oval(X(8.19),Y(1.04),u*.3,u*.29,seal?'#ecda9655':'#efbb7766')
    }
   }else if(s.room===1){
-   icon('pipe',1.08,0,'entrada',.75)
+   icon('tombdoor',1.08,0,'entrada',.75)
    icon(freed?'arch':'gate',3.32,0,freed?'libertad':'celda',.93)
    icon('neighbor',partner,0,freed?'':'prisionero',.81)
    if(freed)icon(partnerLamp?'lamp':'darkLamp',partner+.31,.51,'',.59)
@@ -241,22 +241,22 @@ export function mirrorsAct(...args:Parameters<typeof scene>){
    icon('switch',5.29,0,secondLatch?'peso ✓':'peso',.72)
    if(!secondLatch)icon('gate',6.19,0,'',.91)
    if(!slotOpen){rect(7.04,.54,.59,1.73,'#a7a09a');label(7.1,2.55,'pasa','#514e63')}
-   icon('pipe',8.22,0,'oro',.79);icon('pipe',9.35,0,'salida',.89)
+   icon('tombdoor',8.22,0,'oro',.79);icon('tombdoor',9.35,0,'salida',.89)
    if(rubble>0){
     rect(-.2,-.49,rubble+.2,.49,'#343249')
     for(let i=0;i<Math.floor(rubble)+1;i++)icon('stone',i+.4,-.36-(s.t%1)*.19,'',.6)
     label(rubble*.57,.98,'derrumbe','#4b4a68')
    }
   }else if(s.room===4){
-   icon('pipe',1.12,0,'entrada',.83);icon('pipe',9.16,0,'tumba',.83)
+   icon('tombdoor',1.12,0,'entrada',.83);icon('tombdoor',9.16,0,'tumba',.83)
    if(!cache){icon('chest',6.89,0,'tesoro',.93);icon('oil',7.25,.59,'aceite',.68)}
   }else{
-   icon('pipe',1.12,0,'tumba',.82)
+   icon('tombdoor',1.12,0,'tumba',.82)
    if(!greed)icon('chest',5.21,.09,'oro',1.05)
   }
   for(const x of lampSpots34[s.room]||[])icon(lit?'lamp':'darkLamp',x,0,lit?'apaga':'enciende',.76)
   for(const m of guardians.filter(m=>m.room===s.room)){
-   icon('mask',m.x,.12,m.awake?'guardián':'',.91)
+   icon('guard',m.x,.12,m.awake?'guardián':'',.91)
    if(m.awake)oval(X(m.x),Y(.57),u*.14,u*.09,'#ffd49f79')
   }
   if(echo>0){

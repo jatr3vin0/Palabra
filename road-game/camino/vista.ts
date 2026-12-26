@@ -177,7 +177,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
     band(a,a+.035,d,.93,'#62394b63')
    }
   }
-  if(i>132&&i<239){band(-.55,.55,d,1,shade);for(let edge of [-.76,.55])band(edge,edge+.21,d,1,sand)}
+  if(i>132&&i<239){if(!painted)band(-.55,.55,d,1,shade);for(let edge of [-.76,.55])band(edge,edge+.21,d,1,sand)}
   if(!painted||roof)for(let x of [-3.4,3.24])band(x,x+.16,d,1,roof?sand:green);
   if(!painted)for(let j=0;j<4;j++){
    const x=3.06*Math.sin(i*715+j*49);
@@ -185,6 +185,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   }
   if(i>=606&&i<611){band(-3.5,3.5,d,1,water);if(s.effect==='bridge'||s.effect==='cross')band(-2.8,-.12,d,.9,timber)}
  }
+ if(painted&&s.level===0&&z>86&&z<243)painter!.pit(c,'roof',-.55,.55,132-z,Math.min(239-z,46),z,project,H)
  if(painted)painter!.mist(c,s.level,W,H,s.front?H*.46:sky+H*.06)
  world("flush",c,true)
  if(s.level<2&&!painted)lightRoad(c,W,H,sky+H*.053,wet)

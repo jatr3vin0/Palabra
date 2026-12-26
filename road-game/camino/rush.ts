@@ -1,5 +1,6 @@
 import {awardHeartPrize} from './heart-prizes.ts'
 import {scene} from './scene.ts'
+import {painter} from './art.ts'
 import {clamp} from './route.ts'
 
 type Hazard = {key:string;z:number;x?:number}
@@ -166,6 +167,7 @@ export function rushAct(...args:Parameters<typeof scene>){
    note('El agua te alcanzó · Recupera el camino')
    if(result==='heart')emit('bad')
   }
+  ;(s as any).lane=true
   s.score=Math.max(0,Math.ceil(course.end-z))+' m · Agua '+Math.max(0,Math.floor(gap()))+' m · '+surface
   if(atDoor&&z>course.end-.33&&!near(5,Math.max(.31,1.12-closePct()*.82))){
    z=course.end-.31;speed=0
@@ -183,21 +185,23 @@ export function rushAct(...args:Parameters<typeof scene>){
   }
  }
 
- g.paint=({icon,rect,poly,X,Y,label,line,oval,u})=>{
+ g.paint=({icon,rect,poly,X,Y,label,line,oval,u,c,w,h,at,draw})=>{
   const depth=(distance:number)=>-.51*distance
   const color=grade>0?'#a18d64':'#cfac7f'
-  poly(color,X(3.75),Y(4.65),X(6.25),Y(4.65),X(10.57),Y(-3.4),X(-.57),Y(-3.4))
-  for(let i=0;i<9;i++){
+  const painted=painter?.lane(c,29,w,h,{l:X(3.75),r:X(6.25),y:Y(4.65)},{l:X(-.57),r:X(10.57),y:Y(-3.4)},z,Y(0),.51*u,9)
+  if(!painted)poly(color,X(3.75),Y(4.65),X(6.25),Y(4.65),X(10.57),Y(-3.4),X(-.57),Y(-3.4))
+  if(!painted)for(let i=0;i<9;i++){
    const y=4.4-i*.96+(z%.96)*.75
    const width=2+(4.7-y)*1.11
    line('#6f765973',u*.034,X(5-width*.38),Y(y),X(5+width*.38),Y(y))
   }
-  const floodLevel=clamp(4.7-gap()*.27,.18,4.4)
+  const floodLevel=clamp(.3+gap()*.27,.3,4.4) // far behind him it stands small on the horizon, close behind him it towers over him (it was the other way round)
+  if(!painter?.wave(c,w,Y(floodLevel),u*(1.2+(4.4-floodLevel)*.62),s.t)){
   poly('#356886',X(.05),Y(5.9),X(9.96),Y(5.9),X(8.61),Y(floodLevel+.21),X(6.55),Y(floodLevel+.36),X(4.11),Y(floodLevel),X(1.2),Y(floodLevel+.11))
   for(let i=0;i<4;i++){
    const y=floodLevel+i*.24+.07*Math.sin(z*2+i*1.12)
    line(i===0?'#b9e4df':'#70aac0',u*.04,X(.57+i*.31),Y(y),X(9.5-i*.34),Y(y))
-  }
+  }}
   if(z<doorStart()){
    const rising=gradeAt(z+2.4)>.08
    label(.92,3.69,rising?'sube':'baja','#365d71')
@@ -209,9 +213,10 @@ export function rushAct(...args:Parameters<typeof scene>){
   }
   if(chosen&&z>course.mud[0]-4&&z<course.mud[1]+1){
    const y=depth(clamp(course.mud[0]-z,-1.9,3.85))
-   rect(.31,y,3.1,1.15,'#71573f')
+   if(painter){at(X(1.86),Y(y+.1),u*.021,()=>draw('mudsnail',s.t));for(let i=0;i<6;i++)at(X(4.3+i%3*.82),Y(y+.75-(i>2?.62:0)),u*.0075,()=>draw('slabstone',s.t));painter.rift(c,'earth',X(7.5),Y(y+.93),u*2.4,u*.95,300)}
+   else{rect(.31,y,3.1,1.15,'#71573f')
    rect(3.89,y,2.5,1.19,'#b6b2ab')
-   poly('#3e3b4a',X(7.64),Y(y+.85),X(9.78),Y(y+.93),X(10),Y(y-.06),X(7.49),Y(y-.03))
+   poly('#3e3b4a',X(7.64),Y(y+.85),X(9.78),Y(y+.93),X(10),Y(y-.06),X(7.49),Y(y-.03))}
    label(2.12,y+1.52,'lodo','#614b3c');label(5.16,y+1.52,'piedra','#514c50')
   }
   const target=course.events[mark]
@@ -228,8 +233,8 @@ export function rushAct(...args:Parameters<typeof scene>){
    if(d<3.71&&d>-1.5)switch(target.key){
     case 'crate':icon('crate',x,y,'tesoro',.97);break
     case 'pit':
-     poly('#313142',X(.24),Y(y+.11),X(9.76),Y(y+.11),X(9.9),Y(y-.55),X(.1),Y(y-.55))
-     line('#b0a385',u*.05,X(.24),Y(y+.10),X(9.76),Y(y+.10));label(5,y+1.15,'hoyo','#514759')
+     if(!painter?.rift(c,'earth',X(.1),Y(y+.11),u*9.8,u*.8,target.z*90)){poly('#313142',X(.24),Y(y+.11),X(9.76),Y(y+.11),X(9.9),Y(y-.55),X(.1),Y(y-.55))
+     line('#b0a385',u*.05,X(.24),Y(y+.10),X(9.76),Y(y+.10))};label(5,y+1.15,'hoyo','#514759')
      break
     case 'wagon':icon('wagon',cartX(),y,'carro',1.24);break
     case 'tree':icon('log',x,y,'árbol',1.44);break

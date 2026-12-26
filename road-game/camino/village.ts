@@ -236,12 +236,12 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
  }
  else{
   for(const item of items)if(!item.taken)put(item.x,item.k,item.label)
-  if(!s.gate){put(6,'cracked','horno');box(X(6)-u*.52,base-u*.12,u*1.04,u*.12,'#562417')}
+  if(!s.gate){put(6,'oven','horno');box(X(6)-u*.52,base-u*.12,u*1.04,u*.12,'#562417')}
   for(const a of s.fire)put(a,'fire','fuego')
   const next=[10,9,8].find(x=>!s.fire.includes(x))
   if(s.gate&&s.fire.length&&next!==undefined){if(caption('fuego '+Math.ceil(s.flames)+' s')){const fy=Math.max(base-1.4*u-99,signFilter?safeTop(w,h)+6:0);box(X(next)-42,fy,84,21,'#84222d',6);text('fuego '+Math.ceil(s.flames)+' s',X(next),fy+15,12)}}
-  put(12,'mud','ceniza')
-  put(19.4,'mud','ceniza')
+  put(12,'dust','ceniza')
+  put(19.4,'dust','ceniza')
   if(!s.door)put(21,'door','llave')
   if(s.carry==='key'&&!s.guardDelay)put(s.ghost,'mask')
   if(s.carry!=='guard'&&s.shot!=='guard'){

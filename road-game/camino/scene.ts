@@ -1,4 +1,4 @@
-import {caption,status,signFilter,ink,signTop,world,headroom,safeTop,painter} from './art.ts'
+import {caption,status,signFilter,ink,signTop,world,headroom,safeTop,painter,signRoom} from './art.ts'
 import {robe} from './costume.ts'
 import {resolveHeartHit,wrongAnswer} from './armor.ts'
 import {clamp} from './route.ts'
@@ -58,19 +58,19 @@ function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,
  const tags:number[][]=[],said=new Map<string,number>()
  const label=(x:number,y:number,str:string,color='#27233c')=>{
   if(!(str=caption(str)))return
-  const width=str.length*7.6+12,a=clamp(X(x),width/2,w-width/2)
+  const pic=signRoom(str,13),width=str.length*7.6+12+pic,a=clamp(X(x),width/2,w-width/2)
   const desired=Y(y)
   const avatar=(g.s as any)
   const playerY=Y(avatar.y)
   const nearby=Math.abs(a-X(avatar.x))<width/2+u*.56&&desired>playerY-u*2.3&&desired<playerY+16
   let baseline=clamp(nearby?playerY-u*2.45:desired,signFilter?safeTop(w,h)+18:18,h*.755)
   // two tags never sit on each other: the later one moves up a line
-  const on=(y:number)=>tags.find(([p,q,r])=>Math.abs(p-a)<(r+width)/2+3&&Math.abs(q-y)<24),top=signFilter?safeTop(w,h)+18:18,start=baseline
+  const on=(y:number)=>tags.find(([p,q,r])=>Math.abs(p-a)<(r+width)/2+3&&Math.abs(q-y)<(pic?31:24)),top=signFilter?safeTop(w,h)+18:18,start=baseline
   if(signFilter&&said.has(str)&&!/\d/.test(str)&&Math.abs(a-said.get(str)!)<width*2.2)return // the same word twice, side by side, is only noise
   for(let i=0;i<4;i++){const other=on(baseline);if(!other)break;baseline=other[1]-24}
   if(baseline<top){baseline=start;for(let i=0;i<4;i++){const other=on(baseline);if(!other)break;baseline=other[1]+24}} // no room above: it goes below, never behind the hearts and the words
   tags.push([a,baseline,width]);said.set(str,a)
-  const plate=()=>{if(caption(str)){box(a-width/2,baseline-15,width,22,color,6);text(str,a,baseline+1,13)}}
+  const plate=()=>{if(caption(str)){box(a-width/2,baseline-15,width,22,color,6);text(str,a+pic/2,baseline+1,13);if(pic)painter!.word(c,str,a-width/2+pic/2+1,baseline-4,33)}}
   if(!world('caption',c,plate))plate()
  }
  function icon(k:string,x:number,y=0,str='',size=1){
@@ -80,15 +80,18 @@ function brush(c:CanvasRenderingContext2D,w:number,h:number,g:{s:{camera:number,
   if(signFilter&&/\p{L}{2}/u.test(str)&&(Math.abs(x-person.x)>2.4||Math.abs(y-person.y)>2.6))return
   if(str&&X(x)>=-u*.35&&X(x)<=w+u*.35&&Y(y)>0&&Y(y)<h+u*.4)label(x,y+1.25*size,str)
  }
- const rect=(x:number,y:number,b:number,d:number,color:string)=>{if(b>=1.4&&d>=.15&&d<=1.2&&b>d*1.6&&painter?.slab(c,X(x),Y(y+d),b*u,d*u,u,g.main?.level??0,camera*u))return;box(X(x),Y(y+d),b*u,d*u,color,3);if(b>=.55&&d>=.15)world('platform',c,X(x),Y(y+d),b*u,d*u,u,color)}
+ const rect=(x:number,y:number,b:number,d:number,color:string)=>{if(d>.1&&painter&&WET.has(color)&&painter.pool(c,X(x),Y(y+d),b*u,d*u,u,camera*u,s.t,'water'))return;if(b>=1.4&&d>=.15&&d<=1.2&&b>d*1.6&&painter?.slab(c,X(x),Y(y+d),b*u,d*u,u,g.main?.level??0,camera*u))return;box(X(x),Y(y+d),b*u,d*u,color,3);if(b>=.55&&d>=.15)world('platform',c,X(x),Y(y+d),b*u,d*u,u,color)}
  return {c,u,w,h,X,Y,label,icon,rect,at,box,text,line,draw,oval,poly,star}
 }
+/** Colours of water: a bar in one of them is a pool with waves, never a stone ledge (26 Dec: seven roads had water that looked like a bridge). */
+const WET=new Set('#166b89 #518b9c #438fac #438fa3 #357e9f #5ba8a7 #2b6688 #509baa #499eb6 #378db0 #213f5c #3178ab #327696 #559aa9 #317ea8 #37677f'.split(' '))
 export function paintScene(c:CanvasRenderingContext2D,g:ReturnType<typeof scene>,main:any,w:number,h:number){
  const {s}=g,p=brush(c,w,h,g),{box,at,X,Y,u,draw,text}=p
  c.save()
  const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,s.sky);sky.addColorStop(1,'#f2c992');c.fillStyle=sky;c.fillRect(0,0,w,h)
  const land=painter?.back(c,w,h,main.level,s.room,(s.camera+s.room*6)*u*.25,clamp(s.y/12,0,1))
- if(!painter?.slab(c,-u,Y(0),w+u*2,h,u,main.level,(s.camera+s.room*6)*u,s.room)){box(0,Y(0),w,h,s.ground);box(0,Y(0),w,5,'#ecb870')}
+ const open=!!painter&&!!(s as any).lane // he runs towards us: the chapter paints its own ground, all of it
+ if(!open&&!painter?.slab(c,-u,Y(0),w+u*2,h,u,main.level,(s.camera+s.room*6)*u,s.room)){box(0,Y(0),w,h,s.ground);box(0,Y(0),w,5,'#ecb870')}
  if(!land&&!world('backdrop',c,w,h,main.level,s.x+s.room*6,[5,6,7,8,10,16,18,21,22,24,26,30,33,39].includes(main.level),true))scenery(p,main.level,s.t,s.x)
  ;(s as any).origin={u:X(s.x)/w,v:Y(s.y+.8)/h}
  ;(s as any).nearLabel=''

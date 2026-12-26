@@ -168,18 +168,20 @@ function turning(c:CanvasRenderingContext2D,t:number){
 /** Where the hero was drawn last, in canvas pixels: scene changes open and close around the player. */
 /** Where he was last painted. k: size up and down the screen; long: his own size, also when he swims or leans. */
 export const heroSpot={x:0,y:0,k:1,long:1,/** which way he looks: 1 right, -1 left, 0 from behind or in front */dir:0,/** does he run in the picture */run:false}
+/** The road waits while no thumb is on the glass (host.ts): then he stands, he does not freeze in the middle of a step. */
+export const rest={on:false}
 export function robe(c:CanvasRenderingContext2D,s:any,back=false){
  world('flush',c,'bodies') // everything drawn before him stands behind him: the floors used to be painted over his head
  const spot=c.getTransform();heroSpot.x=spot.e;heroSpot.y=spot.f;heroSpot.k=Math.abs(spot.d);heroSpot.long=Math.hypot(spot.c,spot.d)
  if(dress.paint){
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
-  const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
+  const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!rest.on&&!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
   const low=!!s.duck||back&&s.slide>0,said=s.done||s.delay>.75||low?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
   if(gesture.grip&&!free)gesture.shown++ // seen all the same: the game's own drawing shows it
   if(said&&free){c.save();if(back)c.scale(gesture.side,1);const ok=drawn(c,said,s.clock);c.restore();if(ok){gesture.shown++;return true}}
   heroSpot.dir=0;heroSpot.run=ground&&run&&pose===undefined&&!low
   if(view==='side'&&turning(c,s.clock)&&free&&paint(c,{view:'front',f:0},s.clock))return true
-  const f=pose??(low?9:view==='front'||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground?(v<-160?10:v<130?11:12):8)
+  const f=pose??(low?9:view==='front'&&!rest.on||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground&&view!=='front'?(v<-160?10:v<130?11:12):view==='front'?1:8)
   if(paint(c,f>=16?{view:'act',f:f-16}:{view,f},s.clock)){return true}
  }
  const sprite=s.hero?.sprite;

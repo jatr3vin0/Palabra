@@ -16,6 +16,14 @@ export interface Painter{
  solid(c:CanvasRenderingContext2D,road:number,col:string,u:number,x:number,y:number):boolean
  /** A hole in a road that runs away from us: far wall, side walls, darkness, broken rim. Drawn after the ground, before the things. */
  pit(c:CanvasRenderingContext2D,look:'roof'|'earth'|'stone',a:number,b:number,near:number,far:number,z:number,p:(x:number,y:number,d:number)=>{x:number,y:number,l:number},bottom:number):boolean
+ /** A cut through the ground seen from the front; a crack or pit across the way; the ground of a chapter in which he runs towards us; a flood that rolls towards us. */
+ face(c:CanvasRenderingContext2D,look:'roof'|'earth'|'stone'|'lava',x:number,y:number,w:number,h:number,ox?:number,part?:number):boolean
+ rift(c:CanvasRenderingContext2D,look:'roof'|'earth'|'stone'|'lava',x:number,y:number,w:number,h:number,ox?:number):boolean
+ lane(c:CanvasRenderingContext2D,road:number,w:number,h:number,top:{l:number,r:number,y:number},low:{l:number,r:number,y:number},z:number,foot:number,per:number,wide:number):boolean
+ wave(c:CanvasRenderingContext2D,w:number,y:number,high:number,t:number):boolean
+ /** Has a sign that says this a painting of its word, ready to be drawn? And the painting itself, centred. */
+ knows(said:string):boolean
+ word(c:CanvasRenderingContext2D,said:string,x:number,y:number,size:number):void
  ladder(c:CanvasRenderingContext2D,x:number,y0:number,y1:number,w:number):boolean
  jet(c:CanvasRenderingContext2D,x:number,y0:number,y1:number,w:number,t:number):boolean
  edge(road:number,i:number,side:number):null|[thing:string,x:number,size:number]|false
@@ -63,6 +71,8 @@ function seenSign(c:CanvasRenderingContext2D,s:string,x:number,y:number,size:num
  n[0]++;if(hidden)n[1]++;signLog.seen.set(name,n)
 }
 export const caption=(s:string)=>signFilter?signFilter(s):s
+/** The painting of a sign's own word (0 = none): how much wider the board gets, for letters of this size. */
+export const signRoom=(said:string,size:number)=>signFilter&&painter?.knows(said)?Math.round(size*2.1):0
 /** Where the hero was last seen, in screen units (host.ts keeps it): signs of the screen step back when he comes near. */
 export const heroBox={x:0,y:0,h:0}
 let statusSeen=1

@@ -88,7 +88,7 @@ export function slumberAct(...args:Parameters<typeof scene>){
    if(throwX>=0)icon('acorn',throwX,1)
    else if(!caught&&acorn>0)icon('acorn',5,acorn)
    if(washDown>0)icon('dust',3,.15,'',.66)
-   icon('mask',8,0,caught?'entrega':'salida')
+   icon(caught?'basket':'arch',8,0,caught?'entrega':'salida')
   }
   else{icon('chain',2,1,'sube',2);rect(1,1,.95,.2,'#98653b');rect(1,4,grip,.16,'#85efa4')
    icon('flag',5,4,gust()?'← viento':'viento →');icon('chain',4,3.8);icon('chain',5.3,3.8)
