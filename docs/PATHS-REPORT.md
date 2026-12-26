@@ -82,6 +82,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — The hero stays whole in the checked gameplay, 92 px upright and 72 px sideways on the ground. The flying hero is smaller. No long reading in the films. I would replay for the well and shards.
 - Open — Keep this on the visual review list. Check new-player difficulty without the recorded controls in round three.
 
+## 02 · El Pantano del Desánimo
+
+- Story — Pliable turns back in the mire. The burdened pilgrim needs Help to reach firm ground.
+- Signature — Duck race, stepping stones or a drifting raft. Choose the raft so the same sideways slide works on the logs and the rapids.
+- Curve — Feed the ducks, catch the first ferry, dive, then ride the faster current out of the mud.
+- Big moment — Steer to the last five pictures by ear while the flood rises and Help draws near.
+- Surprise — The little duck from the first crossing braves the rapids with you.
+- Replay — Try the upstream hollow and take the floating shard on the fast line.
+- Before — The first rescue interrupted the bread for the ducks with fifteen more spoken cues. Four pink tunnels felt detached from the marsh. The original 333.6 s timing run had 28 failures.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
