@@ -1007,7 +1007,7 @@ function puzzle(v: Variant): GameDef {
       function challenge() {
         if (pid || special) return;
         special = true;
-        ctx.sfx("win");
+        ctx.sfx(steel ? "gong" : "win");
         if (v.linked) {
           const chief = grid.flat().find((c) => c?.kind === "virus");
           if (chief) chief.armor = 2;
@@ -1069,9 +1069,9 @@ function puzzle(v: Variant): GameDef {
       const port = (i: number) => 138 + 163 * i;
       let lastShift = -Infinity;
       function slide() {
-        if ((!prism && !lab) || !piece || ctx.t - lastShift < 0.14) return;
+        if ((!prism && !lab && !steel) || !piece || ctx.t - lastShift < 0.14) return;
         lastShift = ctx.t;
-        ctx.sfx(lab ? "slide" : "chip", { vol: 0.35, pan: 2 * piece.c / (C - 1) - 1 });
+        ctx.sfx(steel ? "ratchet" : lab ? "slide" : "chip", { vol: 0.35, pan: 2 * piece.c / (C - 1) - 1 });
       }
       let rail = 1,
         called = 0;
@@ -1116,7 +1116,7 @@ function puzzle(v: Variant): GameDef {
         ) {
           {
             convoy = 1.6;
-            ctx.sfx(prism || lab ? "confetti" : "win");
+            ctx.sfx(steel ? "train" : prism || lab ? "confetti" : "win");
             ctx.fx.confetti(720);
             return;
           }
@@ -1330,6 +1330,7 @@ function puzzle(v: Variant): GameDef {
           }
         }
         if (steel && charged && slam) {
+          ctx.sfx("pop", { vol: 0.6, pan: 2 * p.c / (C - 1) - 1 });
           hammer = 0.38;
           blastRow = p.r;
           // Crush the last open rivet only on rows actually crossed by this beam.
@@ -1342,7 +1343,6 @@ function puzzle(v: Variant): GameDef {
             weld--;
             ctx.fx.burst(BX + (hole + 0.5) * cs, BY + (r + 0.5) * cs, girder, 23);
           }
-          ctx.sfx("pop");
         }
         slam = false;
         if (special && v.id === "columnas") {
@@ -1430,7 +1430,7 @@ function puzzle(v: Variant): GameDef {
         ctx.fx.burst(BX + (p.c + 0.5) * cs, BY + (p.r + 0.5) * cs, "#ffad53", 13);
         phase = "pop";
         popT = steel ? 0.18 : 0.32;
-        if (!prism && !lab) ctx.sfx("tick");
+        if (!prism && !lab && (!steel || !hammer)) ctx.sfx("tick");
       };
       const hardDrop = () => {
         if (!piece || phase !== "place") return;
@@ -1440,7 +1440,7 @@ function puzzle(v: Variant): GameDef {
         slam = true;
         dropping = 1;
         startX = -1;
-        ctx.sfx("pop");
+        ctx.sfx(steel ? "jump" : "pop");
       };
       const move = (dc: number) => {
         if (!dropping && piece && phase === "place" && fits(grid, piece.cells, piece.c + dc, piece.r, C, R)) {
@@ -1450,6 +1450,10 @@ function puzzle(v: Variant): GameDef {
       };
       const turn = (silent = false) => {
         if (jam > 0 || !piece || dropping || phase !== "place") return;
+        if (steel && piece.norot) {
+          if (!silent) ctx.sfx("block", { vol: 0.35 });
+          return;
+        }
         const t = rotCells(piece);
         for (const k of [0, -1, 1, -2, 2])
           if (fits(grid, t.cells, t.c + k, t.r, C, R)) {
@@ -1476,13 +1480,13 @@ function puzzle(v: Variant): GameDef {
           }
           if (steel) {
             deck += rows;
+            ctx.sfx(deck >= spans && deck - rows < spans ? "bell" : "hydraulic", { vol: 0.62, pitch: Math.min(6, rows * 2) });
             flash = 0.5;
             for (let r = 0; r < R; r++)
               if (m[r][0]) {
                 ctx.fx.burst(360, BY + (r + 0.5) * cs, girder, 38);
                 ctx.fx.burst(100 + 520 * Math.min(1, deck / spans), 201, "#fff198", 20);
               }
-            ctx.sfx("good");
           }
           let bonus = 0;
           for (let r = 0; r < R; r++)
@@ -1564,7 +1568,7 @@ function puzzle(v: Variant): GameDef {
           popT = 0.3;
           phase = "pop";
           if (lab) ctx.sfx("popbig", { pitch: Math.min(chainDepth, 6) });
-          else if (!prism) ctx.sfx("pop");
+          else if (!prism && !steel) ctx.sfx("pop");
           return;
         }
         if (v.rowShift && !dig && charged && pid % 5 === 0 && !chainDepth) {
@@ -1580,7 +1584,7 @@ function puzzle(v: Variant): GameDef {
         panic = grid[2].some(Boolean);
         if (panic) {
           slow = 3;
-          ctx.sfx(prism ? "gong" : lab ? "clock" : "tick");
+          ctx.sfx(prism ? "gong" : lab || steel ? "clock" : "tick");
         }
         if (v.linked) {
           if (pid % 4 === 0 && charged) sweep();
@@ -1644,6 +1648,7 @@ function puzzle(v: Variant): GameDef {
         charged = rd.options[i] === rd.target;
         ctx.answer(charged, port(i), 782, rd.target);
         if (charged) {
+          if (steel) ctx.setPrompt({ say: "", sub: "↻   ↓" });
           if (dig) {
             let row = R - 1;
             while (row >= 0 && !grid[row].some((a) => a?.kind === "junk")) row--;
@@ -1952,7 +1957,7 @@ function puzzle(v: Variant): GameDef {
               const w = rd.options[i],
                 x = port(i);
               card(g, x - 68, 715, 136, 134, { fill: i === rail ? "#ffe6a1" : "#447194", fill2: "#102039", r: 30 });
-              ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, 95, { hl: +(ctx.hintOn && w === rd.target) });
+              ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, steel ? 108 : 95, { hl: +(ctx.hintOn && w === rd.target) });
               if (i === rail) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
             }
           } else if (siege && piece) {
