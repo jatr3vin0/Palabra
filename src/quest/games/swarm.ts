@@ -33,6 +33,77 @@ function msg(g: G, t: string, x: number, y: number, size = 27, col = "#e7ffff") 
 export function swarm(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const region = Math.min(9, level - 1);
+  const terrain = ["cyber", "lagoon", "peaks", "ruins", "lab", "cave", "volcano", "waterworks", "space", "station"][
+    region
+  ];
+  // Alternating long and short legs let the pilot cut across an incoming pack.
+  const route = [
+    [0, 2, 4, 6],
+    [1, 5, 3, 7],
+    [0, 3, 6, 1, 4, 7, 2, 5],
+    [0, 4, 2, 6, 3, 7],
+    [7, 1, 5, 3, 0, 4],
+    [2, 5, 0, 3, 6, 1, 4, 7],
+    [0, 5, 2, 7, 4, 1, 6, 3],
+    [7, 3, 5, 1, 6, 2, 4, 0],
+    [1, 4, 7, 2, 6, 3, 0, 5],
+    [2, 6, 0, 4, 7, 3, 5, 1],
+  ][region];
+  const anchors = [
+    [112, 267],
+    [360, 259],
+    [608, 267],
+    [602, 453],
+    [608, 638],
+    [360, 641],
+    [112, 638],
+    [118, 453],
+  ];
+  const emitter = [
+    "e-bulb",
+    "gemblue",
+    "icerock",
+    "gemgreen",
+    "e-battery",
+    "crystal",
+    "redrock",
+    "bolt",
+    "gemviolet",
+    "e-battery",
+  ][region];
+  const swarmArt = [
+    "germpurple",
+    "jellyfish",
+    "bat",
+    "e-beetle",
+    "robot1",
+    "e-ghost",
+    "r-sparkbomb",
+    "crab",
+    "alien2a",
+    "robotguard",
+  ][region];
+  const common = ["germpurple", "germyellow", "jellyfish", "germgreen", "germblue"];
+  const relay = { x: 360, y: 450 };
+  // Bad links heat the cable. Completing a route cools it, even in armor.
+  let heat = 0;
+  function protection() {
+    const hud = (c as GameCtx & { hud?: () => { shield: number; revive: number } }).hud?.();
+    return c.lives + (hud?.shield ?? 0) + (hud?.revive ?? 0);
+  }
+  let legs = 0,
+    cursor = 0,
+    pulseTime = 0,
+    recoil = 0,
+    autoFly = false,
+    tracking = false,
+    impactX = 0,
+    impactY = 0,
+    retreat = 0,
+    charged = 0;
+  const point = { x: 0, y: 0 };
+  const guardian = level === 5 || level >= 10;
   const heard = new Map<string, number>();
   function cue(name: Parameters<GameCtx["sfx"]>[0], X: number, vol = 0.45) {
     const now = performance.now();
@@ -102,7 +173,7 @@ export function swarm(c: GameCtx, radio = false) {
       const a = wells[i],
         weight = strength[i];
       const h = Math.hypot(a.x - x, a.y - y);
-      if (h < 189) {
+      if (chosen(c) && h < 189) {
         x += (a.x - x) * dt * 0.25 * weight;
         y += (a.y - y) * dt * 0.25 * weight;
       }
@@ -120,6 +191,60 @@ export function swarm(c: GameCtx, radio = false) {
   }
   const sector = Math.min(4, Math.floor((level - 1) / 2));
   const neon = ["#44ffdc", "#ff8cea", "#febe53", "#84aaff", "#f7ff67"][sector];
+  function relayPosition() {
+    const a = anchors[route[cursor]];
+    relay.x = a[0] + (level >= 6 ? Math.cos(t * 2.2) * 32 : 0);
+    relay.y = a[1] + (level >= 8 ? Math.sin(t * 2.4) * 26 : 0);
+  }
+  function startCircuit() {
+    legs = level === 2 ? 5 : level <= 4 ? 4 : 3;
+    cursor = (cursor + 1) % route.length;
+    relayPosition();
+    if (Math.hypot(relay.x - x, relay.y - y) < 180) {
+      cursor = (cursor + 1) % route.length;
+      relayPosition();
+    }
+    electric = magnet = 2.8;
+    immune = 1.6;
+    cue("jump", x, 0.5);
+    for (let j = 0; j < 2 + sector; j++) spawn((j + named) % 2);
+  }
+  function link() {
+    if (!legs) return;
+    relayPosition();
+    if (Math.hypot(relay.x - x, relay.y - y) > 54) return;
+    charged++;
+    legs--;
+    autoFly = false;
+    mx = my = 0;
+    pulseTime = 0.52;
+    impactX = relay.x;
+    impactY = relay.y;
+    recoil = 0.05;
+    rx = relay.x;
+    ry = relay.y;
+    ripple = 0.4;
+    score += mult * 65;
+    cue(legs ? "flip" : "power", relay.x, 0.55);
+    c.fx.burst(relay.x, relay.y, neon, legs ? 14 : 30);
+    electric = magnet = 2.1;
+    for (const f of foes) arc(f);
+    if (legs) {
+      cursor = (cursor + 1) % route.length;
+      relayPosition();
+      spawn((named + legs) % 3);
+    } else {
+      if (heat > 0) {
+        heat = Math.max(0, heat - 10);
+        cue("glass", relay.x, 0.35);
+      }
+      next = t + 0.6;
+      if (guardian) {
+        cue("metal", 360);
+        c.fx.burst(360, 448, neon, 24);
+      }
+    }
+  }
   const gate = { x: level % 2 ? 610 : 110, y: 279 };
   // Sample by distance so a quick dash still leaves a continuous live wire.
   const wire = Array.from({ length: 64 }, () => ({ x, y }));
@@ -179,7 +304,7 @@ export function swarm(c: GameCtx, radio = false) {
   const remove = controls(c, "neon", ["↑", "↓"]);
   let beam = 0,
     selected = -1;
-  let limit = c.goal * 6 + 10;
+  let limit = 25;
   function spawn(kind: number) {
     const side = (id * 7 + level) % 4,
       q = (id * 139 + level * 29) % 493;
@@ -194,7 +319,7 @@ export function swarm(c: GameCtx, radio = false) {
       hp: kind === 2 ? 4 : 1,
       x: side === 0 ? stage.l + 32 : side === 1 ? stage.r - 32 : stage.l + 96 + (q * (stage.r - stage.l)) / 720,
       y: side === 2 ? 225 : side === 3 ? 695 : 211 + q,
-      age: -0.8,
+      age: -Math.max(0.85, 0.7 * c.speed),
     });
   }
   const wells = [0, 1, 2].map((i) => ({ x: 129 + 231 * i, y: 445 + 132 * Math.sin(level * 1.4 + i * 2.09) }));
@@ -203,8 +328,9 @@ export function swarm(c: GameCtx, radio = false) {
     warm = 0;
   function siphon(dt: number) {
     if (!radio) return;
-    if (!call && t >= next && c.progress < c.goal) {
+    if (!call && !legs && t >= next && c.progress < c.goal) {
       call = c.round(3);
+      autoFly = false;
       shots.length = 0;
       warm = 4;
       lock = -1;
@@ -219,7 +345,7 @@ export function swarm(c: GameCtx, radio = false) {
       }
     }
     if (!call) return;
-    warm = Math.max(0, warm - dt);
+    warm = Math.max(0, warm - dt / c.speed);
     const choice = chosen(c);
     const i = wells.findIndex(
       (w, k) => (!choice || call!.options[k] === choice) && Math.hypot(w.x - x, w.y - y) < (choice ? 65 : 38),
@@ -236,12 +362,13 @@ export function swarm(c: GameCtx, radio = false) {
       const ok = call.target === call.options[i];
       selected = i;
       beam = 0.45;
+      const before = protection();
       c.answer(ok, u.x, u.y);
       c.setPrompt({ say: "", sub: ok ? "⚡" : "↶" });
       mx = my = 0;
       call = undefined;
       warm = 0;
-      next = t + 1.22;
+      next = t + 1.35;
       if (ok) {
         named++;
         unlocked = c.progress >= c.goal;
@@ -249,16 +376,39 @@ export function swarm(c: GameCtx, radio = false) {
         charges = Math.min(6, charges + 2);
         electric = 2.7 + Math.min(1.5, mult * 0.09);
         magnet = electric;
-        panic();
+        burst = 0.6;
         for (const f of foes) arc(f);
+        if (c.combo > 0 && c.combo % 4 === 0 && c.lives < 3) {
+          c.lives++;
+          cue("sparkle", x);
+          c.fx.burst(x, y, "#6cff91", 30);
+        }
         if (unlocked) {
           electric = 5;
           immune = 5;
           cue("open", gate.x);
-        } else for (let j = 0; j < 2 + sector; j++) spawn((j + named) % 2);
+          if (guardian) {
+            retreat = 1.2;
+            cue("thunder", 360);
+            c.fx.burst(360, 448, neon, 65);
+          }
+          recoil = 0.075;
+          foes.length = shots.length = 0;
+        } else startCircuit();
 
         score += 500;
       } else {
+        if (protection() < before) {
+          heat += 40;
+          charges = 0;
+          recoil = 0.06;
+          cue("fire", x);
+          if (heat >= 100 && !c.over) {
+            for (let j = 0; j < length; j += 6) c.fx.burst(wire[j].x, wire[j].y, "#ff7631", 12);
+            cue("boombig", x);
+            c.finish(false);
+          }
+        }
         overload = 0.8;
         electric = 0;
         immune = 1.4;
@@ -274,6 +424,12 @@ export function swarm(c: GameCtx, radio = false) {
     }
   }
   function tick(dt: number) {
+    if (recoil > 0) {
+      recoil -= dt / c.speed;
+      return;
+    }
+    retreat = Math.max(0, retreat - dt);
+    pulseTime = Math.max(0, pulseTime - dt);
     if (dead) {
       dead = Math.max(0, dead - dt);
       if (!dead) {
@@ -304,7 +460,7 @@ export function swarm(c: GameCtx, radio = false) {
     beam -= dt;
     immune = Math.max(0, immune - dt);
     burst = Math.max(0, burst - dt);
-    if (unlocked && Math.hypot(x - gate.x, y - gate.y) < 51) {
+    if (unlocked && !retreat && Math.hypot(x - gate.x, y - gate.y) < 51) {
       won = true;
       exit = 0.85;
       cue("warp", gate.x, 0.7);
@@ -312,12 +468,14 @@ export function swarm(c: GameCtx, radio = false) {
       foes.length = shots.length = 0;
       return;
     }
-    if (t > limit) {
-      limit = t + 25;
+    if (call || unlocked || !legs) limit = 25;
+    else limit -= dt;
+    if (limit <= 0) {
+      limit = 25;
       c.hurt(x, y);
       return;
     }
-    if (spawnT <= 0) {
+    if (!unlocked && spawnT <= 0) {
       spawnT = 0.94 - 0.17 * Math.min(2, Math.floor(t / 15)) - level * 0.015;
       spawn(t > 13 && id % 9 === 0 ? 2 : id % 3 === 2 ? 1 : 0);
       if (t > 30 || sector === 4) spawn(1);
@@ -326,11 +484,21 @@ export function swarm(c: GameCtx, radio = false) {
     const u = +c.held("right") - +c.held("left"),
       v = +c.held("down") - +c.held("up");
     const norm = Math.hypot(u, v);
+    if (norm) tracking = autoFly = false;
+    if (autoFly && !call) {
+      const dest = unlocked ? gate : tracking && legs ? relay : point;
+      pad(0, dest.x - x, dest.y - y);
+      if (Math.hypot(dest.x - x, dest.y - y) < 9) {
+        autoFly = false;
+        mx = my = 0;
+      }
+    }
     const dash = !!chosen(c) || (unlocked && (!!mx || !!my));
     const speed = dash ? 990 : electric > 0 ? 382 : 305;
     x += (norm && !dash ? u / norm : mx) * dt * speed;
     y += (norm && !dash ? v / norm : my) * dt * speed;
     trace();
+    link();
     let distToThreat = Infinity;
     for (const f of foes) {
       const d = Math.hypot(f.x - x, f.y - y);
@@ -376,7 +544,7 @@ export function swarm(c: GameCtx, radio = false) {
         nx = (x - f.x) / dist,
         ny = (y - f.y) / dist;
       if (f.kind === 2) {
-        if (dist < 254) {
+        if (!call && !(autoFly && tracking) && dist < 254) {
           x -= nx * dt * 97;
           y -= ny * dt * 97;
         }
@@ -405,7 +573,14 @@ export function swarm(c: GameCtx, radio = false) {
             break;
           }
         }
-      if (f.hp && dist < (f.kind === 2 ? 51 : 35) && !immune && warm <= 0) {
+      if (
+        f.hp &&
+        dist < (f.kind === 2 ? 51 : 35) &&
+        !immune &&
+        (!call || ((norm || mx || my) && !chosen(c))) &&
+        t >= 5 &&
+        warm <= 0
+      ) {
         f.hp = 0;
         restored = Math.ceil(mult / 2);
         returnTime = 6;
@@ -441,6 +616,10 @@ export function swarm(c: GameCtx, radio = false) {
         v += 1.75 * (y - f.y);
       }
     }
+    if (legs) {
+      u = relay.x - x;
+      v = relay.y - y;
+    }
     if (unlocked) {
       u = gate.x - x;
       v = gate.y - y;
@@ -465,22 +644,30 @@ export function swarm(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#090d25";
     g.fillRect(0, 0, 720, 1000);
-    const painted = scene(g, "cyber", [0, 3, 2, 1, 4][Math.min(4, Math.floor((c.level - 1) / 2))], { bottom: 1000 });
+    const painted = scene(g, terrain, 0, { bottom: 1000 });
+    g.fillStyle = "#050a2a76";
+    g.fillRect(stage.l, 0, stage.r - stage.l, 1000);
     for (let u = first(48); u <= stage.r; u += 48) line(g, u, 202, u, 722, painted ? "#7a86ff2e" : "#222344", 2);
     for (let i = 0; i < 12; i++) line(g, 0, 202 + i * 47, 720, 202 + i * 47, painted ? "#7a86ff2e" : "#222344", 2);
     if (ripple > 0)
       for (let j = 0; j < 12; j++) {
         const b = 202 + 47 * j;
         for (let a = first(48); a < stage.r; a += 48) {
-          const
-            d = Math.hypot(a - rx, b - ry);
+          const d = Math.hypot(a - rx, b - ry);
           line(g, a, b, a + 48, b + ripple * 33 * Math.sin(d * 0.035 + ripple * 11), "#6155b766", 3);
         }
       }
+    if (guardian && !unlocked && !call) {
+      const u = 360 + Math.sin(t * 2) * 36;
+      art(g, level === 5 ? "robotguard" : "bossalien", u, 448, 140, { rot: Math.sin(t * 4) * 0.09, alpha: 0.84 });
+      ring(g, u, 448, 92, neon, 1 - c.progress / c.goal);
+    }
     if (call)
       for (let i = 0; i < 3; i++)
         ring(g, wells[i].x, wells[i].y, strength[i] * (37 + 9 * Math.sin(t * 6)), "#5dd9ff77");
-    for (const a of gems) if (!art(g, a.bonus ? "star" : "gemgreen", a.x, a.y, a.bonus ? 34 : 24)) oval(g, a.x, a.y, 7, 8, a.bonus ? "#ffd450" : "#49ffad");
+    for (const a of gems)
+      if (!art(g, a.bonus ? "star" : "gemgreen", a.x, a.y, a.bonus ? 34 : 24))
+        oval(g, a.x, a.y, 7, 8, a.bonus ? "#ffd450" : "#49ffad");
     if (magnet > 0) ring(g, x, y, 61, "#6fffa6");
     if (unlocked) {
       for (let j = 0; j < 5; j++) {
@@ -524,7 +711,15 @@ export function swarm(c: GameCtx, radio = false) {
       }
       g.save();
       g.translate(f.x, f.y);
-      if (art(g, ["germpurple", "germyellow", "jellyfish", "germgreen", "germblue"][f.kind], 0, 0, f.kind === 2 ? 74 : 56, { rot: Math.sin(f.age * 5) * 0.2 })) { if (f.kind === 4) ring(g, 0, 0, 36, col, (f.age % 2) / 2); g.restore(); continue; }
+      if (
+        art(g, f.kind === 0 ? swarmArt : common[f.kind], 0, 0, f.kind === 2 ? 74 : 56, {
+          rot: Math.sin(f.age * 5) * 0.2,
+        })
+      ) {
+        if (f.kind === 4) ring(g, 0, 0, 36, col, (f.age % 2) / 2);
+        g.restore();
+        continue;
+      }
       g.rotate(f.age * 2);
       if (f.kind === 2) {
         ring(g, 0, 0, 31, col);
@@ -543,6 +738,28 @@ export function swarm(c: GameCtx, radio = false) {
     }
 
     for (const s of shots) line(g, s.x, s.y, s.x - s.vx * 0.028, s.y - s.vy * 0.028, "#7fffe3", 7);
+    if (pulseTime > 0 && !call) {
+      ring(g, impactX, impactY, 26 + (0.52 - pulseTime) * 218, neon);
+      if (!legs && guardian) line(g, impactX, impactY, 360, 448, neon, pulseTime * 41);
+    }
+    if (retreat > 0) {
+      const size = retreat / 1.2;
+      line(g, x, y, 360, 448, neon, 16 * size);
+      art(g, level === 5 ? "robotguard" : "bossalien", 360, 448, 190 * size, { rot: (1 - size) * 6 });
+      ring(g, 360, 448, 60 + (1 - size) * 340, "#ffe991");
+    }
+    if (legs) {
+      const h = relay.x,
+        k = relay.y;
+      line(g, x, y, h, k, neon + "86", 6);
+      for (let j = 0; j < 3; j++) {
+        const a = (t * 0.65 + j / 3) % 1;
+        oval(g, x + (h - x) * a, y + (k - y) * a, 7, 7, "#ffffff");
+      }
+      ring(g, h, k, 57 + 5 * Math.sin(t * 6), neon);
+      art(g, emitter, h, k, 80, { rot: Math.sin(t * 4) * 0.16 });
+      for (let i = 0; i < legs; i++) oval(g, h + (i - (legs - 1) / 2) * 19, k + 71, 6, 6, neon);
+    }
     if (!dead && !won) {
       if (call)
         for (const w of wells) {
@@ -576,12 +793,20 @@ export function swarm(c: GameCtx, radio = false) {
         c.item(g, w, call!.mode, p.x, p.y, 110, { hl: +(c.hintOn && w === call!.target) });
       });
     msg(g, "◆ " + named + "/" + c.goal, 95, 186, 23);
-    msg(g, Math.ceil(limit - t) + " s", 360, 186, 26, "#77ffd6");
+    if (legs && limit < 8) msg(g, Math.ceil(limit) + " s", 360, 186, 26, "#ff9563");
     msg(g, score + " ×" + mult, 592, 186, 23);
     if (!painted) slab(g, 0, 729, 720, 271, "#0e1733");
-    else { g.fillStyle = "#0b1030a8"; g.fillRect(stage.l - 20, 729, stage.r - stage.l + 40, 320); }
+    else {
+      g.fillStyle = "#0b1030a8";
+      g.fillRect(stage.l - 20, 729, stage.r - stage.l + 40, 320);
+    }
     for (let i = 0; i < 6; i++) oval(g, 290 + 28 * i, 766, 9, 9, i < charges ? neon : "#314068");
     if (electric > 0) line(g, 249, 735, 249 + Math.min(222, electric * 80), 735, neon, 9);
+    if (heat > 0) {
+      art(g, "r-sparkbomb", 139, 758, 50);
+      ring(g, 139, 758, 31, "#ff633c", Math.min(1, heat / 100));
+      if (heat >= 60 && !call) ring(g, x, y, 48 + 3 * Math.sin(t * 7), "#ff643c", heat / 100);
+    }
   }
   onSurge(c, () => {
     charges = Math.min(7, charges + 2);
@@ -595,28 +820,44 @@ export function swarm(c: GameCtx, radio = false) {
     destroy: remove,
     dir(d: "up" | "down" | "left" | "right") {
       mx = my = 0;
+      autoFly = false;
       if (c.held(d)) return;
       x = clamp(x + (d === "left" ? -12 : d === "right" ? 12 : 0), stage.l + 24, stage.r - 24);
       y = clamp(y + (d === "up" ? -12 : d === "down" ? 12 : 0), 224, 691);
     },
     down(p: Pt) {
       if (unlocked) {
+        autoFly = true;
         pad(0, gate.x - x, gate.y - y);
         return;
       }
       if (p.y >= 729) panic();
-      else pad(0, p.x - x, p.y - y);
+      else {
+        autoFly = !call;
+        tracking = !!legs && Math.hypot(p.x - relay.x, p.y - relay.y) < 96;
+        point.x = p.x;
+        point.y = p.y;
+        pad(0, p.x - x, p.y - y);
+      }
     },
     move(p: Pt) {
-      if (c.ptr.down) pad(0, p.x - x, p.y - y);
+      if (c.ptr.down) {
+        tracking = !!legs && Math.hypot(p.x - relay.x, p.y - relay.y) < 96;
+        point.x = p.x;
+        point.y = p.y;
+        pad(0, p.x - x, p.y - y);
+      }
     },
     up() {
-      if (unlocked) return;
+      if (unlocked || autoFly) return;
       mx = my = 0;
     },
     dbg: () => ({
       x,
       wells,
+      relay: legs ? relay : undefined,
+      charged,
+      heat,
       gate,
       warm,
       live: !!call,

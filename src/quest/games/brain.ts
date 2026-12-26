@@ -34,10 +34,15 @@ export const parejas: GameDef = mission({
     const deck = top + Math.ceil(2 * pairs / cols) * dy;
     rows.now = [174, deck + 151];
     type Cd = {
-      w: Word; pic: boolean; x: number; y: number; met: boolean;
+      w: Word; pic: boolean; phrase: boolean; x: number; y: number; met: boolean;
       open: number; done: boolean; flash: number; reveal: number; tool: string;
     };
     let board = 0, rival = 0, ice = 0, eyes = 1, run = 0, flips = 0;
+    // On deeper dives a visible mismatch floods half the tank. A second
+    // costs a heart. Six uninterrupted rescues patch the leak.
+    // Count lost air in sixths. Two blind misses and the next wave
+    // warn of the same danger even if the cards were never seen.
+    let leak = 0, flood = 0;
     const pulseDuration = 1.55;
     let sonar = 0, ox = 0, oy = 0, sinking = 0, warning = 0;
     let preview = 0, closing = 0, lock = 0, first: Cd | null = null;
@@ -62,7 +67,7 @@ export const parejas: GameDef = mission({
           level >= 3 && slot === 2 ? "turtle" :
           level >= 2 && slot === 1 ? "r-seashell" : "";
         return {
-          ...c, tool, met: false, x: 360 + (i % cols - (cols - 1) / 2) * pitch - W / 2,
+          ...c, phrase: /\s/.test(c.pic ? c.w.en : c.w.es), tool, met: false, x: 360 + (i % cols - (cols - 1) / 2) * pitch - W / 2,
           y: top + Math.floor(i / cols) * dy, open: 0, done: false, flash: 0, reveal: 0,
         };
       });
@@ -105,6 +110,7 @@ export const parejas: GameDef = mission({
         }
         return;
       }
+      const visible = Math.max(preview, closing) > 0.82 || c.reveal > 0.5;
       if (preview > 0) {
         // One full breath to find the second card even after an early tap.
         closing = Math.max(preview < 0.82 ? preview : 0.82 + 1.6 * ctx.speed, closing);
@@ -115,7 +121,7 @@ export const parejas: GameDef = mission({
         ice = 8;
         ctx.sfx("glass", { vol: 0.48 });
       } else if (c.tool === "turtle") {
-        rival = Math.max(0, rival - 0.24);
+        rival = Math.max(leak / 6, rival - 0.24);
         ctx.sfx("bubbles", { vol: 0.42 });
       } else if (c.tool === "r-seashell") {
         for (const a of cards) if (!a.done && a !== c && (a.x === c.x || a.y === c.y)) a.flash = 2;
@@ -139,7 +145,11 @@ export const parejas: GameDef = mission({
         first = null;
         recovered++;
         run++;
-        rival = Math.max(0, rival - 0.13);
+        if (leak && run === 6) {
+          leak = 0;
+          ctx.sfx("bubbles", { vol: 0.45 });
+        }
+        rival = Math.max(leak / 6, rival - 0.13);
         if (rival < 1) warning = 0;
         if (a.tool === "key" || c.tool === "key") {
           opened = true;
@@ -168,12 +178,25 @@ export const parejas: GameDef = mission({
         lock = 1.34 * ctx.speed;
         run = 0;
         sinking = 0.85;
-        // A first look is a fair guess: it only feeds the red bar. Missing a card you already turned over costs a heart.
-        if ((a.met && c.met) || cards.some((q) => q !== a && q.w.id === a.w.id && q.met)) {
+        // A blind flip can still be a first look, even in deep water.
+        const deepMiss = level >= 6 && visible;
+        if ((deepMiss && leak >= 3) || (a.met && c.met) || cards.some((q) => q !== a && q.w.id === a.w.id && q.met)) {
+          if (leak) rival = Math.max(0, rival - leak / 6);
+          leak = 0;
           rival += 0.1;
           ctx.answer(false, c.x + W / 2, c.y + H / 2, a.w);
         } else {
-          rival += 0.2;
+          if (level >= 6) {
+            leak = Math.min(6, leak + (deepMiss ? 3 : 2));
+            rival = Math.max(rival, leak / 6);
+            if (leak === 6) {
+              // Resolve the wave during the mismatch animation. No new
+              // prompt or listening timer runs while the wave breaks.
+              flood = 0.9 * ctx.speed;
+              lock = Math.max(lock, flood / ctx.calm + 0.1 * ctx.speed);
+              ctx.sfx("wave", { vol: 0.48 });
+            }
+          } else rival += 0.2;
           a.flash = c.flash = 0.9;
           ctx.sfx("bad");
           ctx.fx.burst(c.x + W / 2, c.y + H / 2, "#ff6a4a", 20);
@@ -186,11 +209,6 @@ export const parejas: GameDef = mission({
         shellTap = Math.max(0, shellTap - dt);
         sonar = Math.max(0, sonar - dt);
         sinking = Math.max(0, sinking - dt);
-        if (treasure > 0) {
-          const old = treasure;
-          treasure = Math.max(0, treasure - dt / ctx.speed);
-          if (old > 1.36 && treasure <= 1.36) ctx.sfx("sparkle", { vol: 0.5 });
-        }
         if (Math.max(preview, closing) > 0.82 && Math.max(preview, closing) <= dt + 0.82) ctx.sfx("slide", { vol: 0.45 });
         preview -= dt;
         closing = Math.max(0, closing - dt);
@@ -199,6 +217,11 @@ export const parejas: GameDef = mission({
           if (cards.includes(card)) flip(card);
         }
         ice -= dt;
+        if (flood > 0 && (flood -= dt * ctx.calm) <= 0) {
+          leak = warning = 0;
+          rival = 0.25;
+          ctx.hurt(360, deck + 74);
+        }
         if (preview <= 0 && ice <= 0 && !first && flips && lock <= 0) {
           rival += (dt * ctx.calm) / (75 - 10 * rank);
           if (rival >= 1) {
@@ -208,11 +231,22 @@ export const parejas: GameDef = mission({
             } else if ((warning -= dt * ctx.calm) <= 0) {
               warning = 0;
               ctx.hurt(360, deck + 74);
+              leak = 0;
               rival = 0.25;
             }
           } else warning = 0;
         }
-        if (lock > 0 && (lock -= dt) <= 0 && !first) {
+        // A queued second flip can start the chest in this very tick.
+        // Drive the overlay from the same countdown as the deal so that
+        // the first-touch pause never freezes a gem over the new cards.
+        const locked = lock > 0;
+        lock = Math.max(0, lock - dt);
+        if (treasure > 0) {
+          const old = treasure;
+          treasure = lock / ctx.speed;
+          if (old > 1.36 && treasure <= 1.36) ctx.sfx("sparkle", { vol: 0.5 });
+        }
+        if (locked && !lock && !first) {
           for (const c of cards) if (!c.done) c.open = 0;
           if (recovered === cards.length / 2 && !ctx.over) {
             buffered.length = 0;
@@ -261,6 +295,7 @@ export const parejas: GameDef = mission({
         g.fillRect(124, base + 31, 362, 16);
         g.fillStyle = ice > 0 ? "#92dfff" : "#57f3bd";
         g.fillRect(124, base + 31, 362 * Math.max(0, 1 - rival), 16);
+        if (leak) art(g, "r-bigwave", 486 - 362 * leak / 6, base + 38, flood > 0 ? 78 : 41, { rot: 0.12 * Math.sin(t * 4) });
         card(g, 522, base - 65, 168, 130, { fill: eyes ? "#0da6ad" : "#536885", fill2: "#102946", shadow: 0, r: 27 });
         art(g, "r-seashell", 573, base, shellTap > 0 ? 56 : 68, { rot: eyes ? Math.sin(t * 3) * 0.13 : 0 });
         txt(g, "×" + eyes, 644, base, { size: 39, color: "#e5ffff" });
@@ -295,7 +330,7 @@ export const parejas: GameDef = mission({
               fill: "#fffef9", fill2: c.done ? "#99e5cd" : c.pic ? "#d3ecff" : "#ffefd6",
               r: 22, shadow: 0, border: c === first ? "#ffbd36" : c.done ? "#39d1a0" : "#fff",
             });
-            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, { box: W - 12, bare: true });
+            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, { box: stage.wide && c.phrase ? Math.min(W - 12, H * 0.82) : W - 12, bare: true });
           } else {
             card(g, -W / 2, -H / 2, W, H, { fill: "#193f69", fill2: "#041b36", border: "#e6c188", r: 22, shadow: 0 });
             if (c.tool) {
@@ -320,7 +355,7 @@ export const parejas: GameDef = mission({
         if (treasure > 0) {
           const last = ctx.progress >= ctx.goal;
           const total = last ? 3.35 : level === 5 || level === 10 ? 2.4 : 1.9;
-          const f = clamp((total - treasure - 0.35) * 1.9, 0, 1);
+          const f = Math.min(clamp((total - treasure - 0.35) * 1.9, 0, 1), treasure / 0.28);
           if (!f) return;
           const y = (stage.free + stage.b) * 0.5;
           g.save();
@@ -412,16 +447,21 @@ export const conecta: GameDef = mission({
       // Five streets fit the short side of a phone. Grow eastward so a
       // rotation only changes the pitch, never a wire or a cell index.
       streets = level === 1 ? 4 : 5,
-      unit = 700 / size,
       N = size * streets;
+    // Keep circuit IDs stable on rotation, project the longer axis down
+    // the glass in portrait so even the palace has five wide columns.
+    const turned = () => size > streets && level > 1 && !stage.wide;
+    const columns = () => turned() ? streets : size;
+    const rows = () => turned() ? size : streets;
     const top = () => stage.wide ? stage.free : 286;
-    const pitch = () => stage.wide ? (stage.b - stage.free) / streets : 624 / streets;
-    const X = (i: number) => 10 + ((i % size) + 0.5) * unit,
-      Y = (i: number) => top() + (Math.floor(i / size) + 0.5) * pitch();
-    const cell = (x: number, y: number) =>
-      x < 10 || x >= 710 || y < top() || y >= top() + streets * pitch()
-        ? -1
-        : Math.floor((x - 10) / unit) + size * Math.floor((y - top()) / pitch());
+    const pitch = () => (stage.wide ? stage.b - stage.free : 624) / rows();
+    const X = (i: number) => 10 + ((turned() ? Math.floor(i / size) : i % size) + 0.5) * 700 / columns(),
+      Y = (i: number) => top() + ((turned() ? i % size : Math.floor(i / size)) + 0.5) * pitch();
+    function cell(x: number, y: number) {
+      const col = Math.floor((x - 10) * columns() / 700), row = Math.floor((y - top()) / pitch());
+      if (col < 0 || col >= columns() || row < 0 || row >= rows()) return -1;
+      return turned() ? col * size + row : row * size + col;
+    }
     let nextSound = 0;
     function wireSound(j: number, sound: "flip" | "tick" | "pop" | "close", pitch = 0) {
       if (ctx.t < nextSound) return;
@@ -472,6 +512,9 @@ export const conecta: GameDef = mission({
     }
     const stops = new Set<number>(), visited = new Set<number>();
     let keyed = false, touched = -1, fault = -1, trip = 0, express = 0, celebration = 0, buffered = -1;
+    // Four clean connections after a blackout can restore a damaged district.
+    const fullLives = ctx.lives;
+    let clean = 0, restored = 0, heldFor = 0, heldEnd = -1;
     const festival = level === 5 || level === 10;
     const finalBoard = () => board * links >= ctx.goal;
     const district = Math.min(4, Math.floor((level - 1) / 2));
@@ -484,7 +527,7 @@ export const conecta: GameDef = mission({
     const sameRow = (a: number, b: number) => Math.floor(a / size) === Math.floor(b / size);
     function announce() {
       tracing = false;
-      armed = -1;
+      fault = heldEnd = armed = -1;
       asked = ctx.t;
       if (request < 0) {
         ctx.setPrompt({ say: "", sub: "⚡" });
@@ -685,6 +728,13 @@ export const conecta: GameDef = mission({
           }
           if (load >= 4 && surge > 0 && cut) night += 0.12;
           surge = 2;
+          if (++clean >= 4 && ctx.lives < fullLives && restored < Math.ceil(ctx.goal / 8)) {
+            ctx.lives++;
+            restored++;
+            clean = 0;
+            ctx.sfx("power", { vol: 0.52 });
+            ctx.fx.burst(X(j), Y(j), "#63ffca", 22);
+          }
           ctx.answer(true, X(j), Y(j), rd.options[i]);
           pulse = i;
           train = 1.55;
@@ -741,6 +791,8 @@ export const conecta: GameDef = mission({
     function short(j: number, i: number) {
       if (paid[i] || trip > 0) return;
       trip = 0.68 * ctx.speed;
+      clean = 0;
+      heldEnd = -1;
       fault = j;
       express = 0;
       ctx.answer(false, X(j), Y(j), rd.options[i]);
@@ -824,12 +876,20 @@ export const conecta: GameDef = mission({
         }
       }
       if (live === k) {
+        if (ctx.ptr.down) {
+          heldFor = 0;
+          heldEnd = j;
+        }
         armed = k;
         cursor = last(paths[k]);
       }
     }
     return {
       update(dt) {
+        // Hold the destination to wind the train round bends. Moving off
+        // the station immediately hands control back to free tracing.
+        if (heldEnd >= 0 && ctx.ptr.down && armed === live && live >= 0 &&
+            (heldFor += dt) >= 0.36 * ctx.speed) contact(heldEnd);
         trip = Math.max(0, trip - dt);
         if (!trip && buffered >= 0) {
           const j = buffered;
@@ -862,10 +922,11 @@ export const conecta: GameDef = mission({
         const city = scene(g, land, 0, { bottom: stage.b });
         if (!city) { g.fillStyle = "#0b162e"; g.fillRect(0, 0, 720, 1000); }
         const lit = count / (N - barriers.size);
-        const dy = pitch(), roof = top() - 6, side = Math.min(unit, dy);
-        const plate = stage.wide ? dy * 0.74 : side * 0.84;
+        const unit = 700 / columns(), dy = pitch(), roof = top() - 6, side = Math.min(unit, dy);
+        const room = stage.wide ? side : Math.min(unit, dy * 1.27);
+        const plate = stage.wide ? dy * 0.74 : room * 0.84;
         if (!stage.wide) village(g, roof, lit);
-        const paved = ground(g, surface, 10, top(), 700, dy * streets, { size: 420, ox: level === 2 || level === 8 ? ctx.t * 11 : 0, dim: 0.19 });
+        const paved = ground(g, surface, 10, top(), 700, dy * rows(), { size: 420, ox: level === 2 || level === 8 ? ctx.t * 11 : 0, dim: 0.19 });
         for (let j = 0; j < N; j++) {
           const x = X(j),
             y = Y(j),
@@ -893,11 +954,11 @@ export const conecta: GameDef = mission({
           }
           if (j === decoy) {
             const w = rd.options[4];
-            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, plate, { box: Math.min(unit, dy) * 0.86, alpha: grey(4) ? 0.25 : 1 });
+            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, plate, { box: room * 0.91, alpha: grey(4) ? 0.25 : 1 });
             continue;
           }
           if (owner[j] === -2) {
-            if (art(g, skyline, x, y, side * 0.77)) continue;
+            if (fill(g, skyline, x - unit * 0.42, y - dy * 0.4, unit * 0.84, dy * 0.8)) continue;
             g.fillStyle = "#748392";
             g.fillRect(x - 25, y - 26, 50, 48);
             g.fillStyle = "#0e2134";
@@ -905,7 +966,8 @@ export const conecta: GameDef = mission({
             continue;
           }
           if (valves.has(j)) {
-            const d = j - valves.get(j)!;
+            const step = j - valves.get(j)!;
+            const d = turned() ? Math.abs(step) === 1 ? step * size : step / size : step;
             txt(g, d === 1 ? "→" : d === -1 ? "←" : d > 0 ? "↓" : "↑", x, y, { size: side * 0.55, color: "#ffed98", stroke: "#40221a", sw: 5 });
           }
           if (e >= 0) {
@@ -921,12 +983,12 @@ export const conecta: GameDef = mission({
             g.fill();
             }
             if (e >= 4 && paid[e - 4] && request >= 0 && (pulse !== e - 4 || train <= 0)) {
-              art(g, skyline, x, y, side * 0.73);
+              fill(g, skyline, x - unit * 0.4, y - dy * 0.38, unit * 0.8, dy * 0.76);
               art(g, "lamp", x + unit * 0.27, y + dy * 0.22, side * 0.35);
               continue;
             }
             const w = rd.options[e % 4];
-            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, plate, { box: Math.min(unit, dy) * (e < 4 ? 0.74 : 0.86), bare: e < 4 && hasArt("tile"), alpha: e >= 4 && !paid[e - 4] && grey(e - 4) ? 0.25 : 1 });
+            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, plate, { box: room * (e < 4 ? 0.79 : 0.91), bare: e < 4 && hasArt("tile"), alpha: e >= 4 && !paid[e - 4] && grey(e - 4) ? 0.25 : 1 });
           }
         }
         g.lineCap = "round"; // a cable has a round end, not a cut block
@@ -977,8 +1039,8 @@ export const conecta: GameDef = mission({
             }
           }
         }
-        if (trip > 0) {
-          g.strokeStyle = "#ff7141";
+        if (fault >= 0) {
+          g.strokeStyle = trip > 0 ? "#ff7141" : "#ed4836";
           g.lineWidth = 7;
           rr(g, X(fault) - unit * 0.45, Y(fault) - dy * 0.46, unit * 0.9, dy * 0.92, 14);
           g.stroke();
@@ -1005,6 +1067,14 @@ export const conecta: GameDef = mission({
           g.beginPath();
           g.arc(X(v), Y(v), 14 + Math.sin(ctx.t * 7) * 4, 0, 7);
           g.stroke();
+          // Show the next turn only after the destination was chosen.
+          const nextCell = route[live][paths[live].length];
+          if (nextCell != null) {
+            const dx = X(nextCell) - X(v), dy = Y(nextCell) - Y(v);
+            const phase = 0.24 + 0.14 * Math.sin(ctx.t * 6);
+            txt(g, dx ? dx > 0 ? "→" : "←" : dy > 0 ? "↓" : "↑",
+              X(v) + phase * dx, Y(v) + phase * dy, { size: side * 0.43, color: "#ffffff", stroke: "#142343", sw: 5 });
+          }
         }
         if (keyed) {
           g.lineWidth = 4;
@@ -1045,7 +1115,9 @@ export const conecta: GameDef = mission({
       },
       dir(d) {
         keyed = true;
-        const j = cursor + { up: -size, down: size, left: -1, right: 1 }[d];
+        const j = cursor + (turned()
+          ? { up: -1, down: 1, left: -size, right: size }
+          : { up: -size, down: size, left: -1, right: 1 })[d];
         if (j < 0 || j >= N || Math.abs((j % size) - (cursor % size)) > 1) return;
         cursor = j;
         if (live >= 0) trace(cursor);
@@ -1060,7 +1132,7 @@ export const conecta: GameDef = mission({
       replay() {
         if (request >= 0) ctx.say(rd.options[request].es);
       },
-      dbg: () => ({ /** cables drawn by the game that give an answer away (must be 0 without 💡) */ leak: ctx.hintOn ? 0 : [0, 1, 2, 3].filter((i) => given(i) && !paid[i]).length, cursor, request, live, route, paths, paid: Array.from(paid), wait, size, age: ctx.t - asked }),
+      dbg: () => ({ /** cables drawn by the game that give an answer away (must be 0 without 💡) */ leak: ctx.hintOn ? 0 : [0, 1, 2, 3].filter((i) => given(i) && !paid[i]).length, cursor, request, live, route, paths, paid: Array.from(paid), wait, size, turned: turned(), age: ctx.t - asked }),
       down(p) {
         keyed = false;
         touched = cell(p.x, p.y);
@@ -1070,6 +1142,7 @@ export const conecta: GameDef = mission({
         if (ctx.ptr.down && live >= 0) {
           const j = cell(p.x, p.y),
             k = last(paths[live]);
+          if (j !== heldEnd) heldEnd = -1;
           if (j >= 0 && j !== k && (j % size === k % size || Math.floor(j / size) === Math.floor(k / size))) {
             const inc = (j % size === k % size ? size : 1) * Math.sign(j - k);
             for (let h = k + inc; h !== j + inc && live >= 0; h += inc) {
@@ -1081,6 +1154,7 @@ export const conecta: GameDef = mission({
       },
       up(p) {
         const j = cell(p.x, p.y);
+        heldEnd = -1;
         if (j !== touched) trace(j);
         touched = -1;
       },
@@ -1680,6 +1754,9 @@ export const bandejas: GameDef = mission({
       originY = 0,
       cart = 0,
       misfire = 0;
+    const maxHearts = ctx.lives;
+    // Each two full markets fund one recovery from their receipts.
+    let takings = 0, rebate = 0;
     let speed = 1,
       counter = 0,
       day = 0;
@@ -1796,6 +1873,7 @@ export const bandejas: GameDef = mission({
       if (tip) receipt += 2;
       if (level >= 7 && chain >= 2) receipt *= 2;
       counter += receipt;
+      takings += receipt;
       if (--qty[i] === 0) {
         conveyor = -1;
         tip = false;
@@ -1804,6 +1882,14 @@ export const bandejas: GameDef = mission({
           ctx.extraCoins += 5;
           ctx.fx.confetti(720);
           ctx.sfx("coins", { vol: 0.65 });
+        }
+        if ((ctx.progress + 1) % 6 === 0) {
+          if (takings >= 18 && ctx.lives < maxHearts && ctx.progress + 1 < ctx.goal) {
+            ctx.lives++;
+            rebate = 1.1 * ctx.speed;
+            ctx.sfx("power", { vol: 0.58 });
+          }
+          takings = 0;
         }
         ctx.answer(true, 120 + i * 240, 385, wave.options[i]);
         const waiting = [0, 1, 2].filter((k) => qty[k] > 0);
@@ -1829,6 +1915,7 @@ export const bandejas: GameDef = mission({
     }
     return {
       update(dt) {
+        rebate = Math.max(0, rebate - dt);
         perk = Math.max(0, perk - dt);
         misfire = Math.max(0, misfire - dt);
         const rolling = cart > 0;
@@ -1976,10 +2063,17 @@ export const bandejas: GameDef = mission({
             txt(g, i ? "9" : "15", x0 + 144, baseline, { size: wide ? 49 : 33 });
           }
         }
-        art(g, inspector ? "r-manastar" : "coin", 242, baseline, wide ? 93 : 48);
-        txt(g, String(counter), 319, baseline, { size: wide ? 50 : 34 });
+        if (rebate <= 0) {
+          art(g, inspector ? "r-manastar" : "coin", 242, baseline, wide ? 93 : 48);
+          txt(g, String(counter), 319, baseline, { size: wide ? 50 : 34 });
+        }
         art(g, hot ? "pbfire" : vehicle, 410, baseline, wide ? 86 : 45);
         txt(g, "×" + (hot ? 2 : 1) * (chain >= 4 ? 2 : 1) * (level >= 7 && chain >= 2 ? 2 : 1), 481, baseline, { size: wide ? 40 : 28 });
+        if (rebate > 0) {
+          const u = rebate / (1.1 * ctx.speed);
+          art(g, "e-sparkles", 287, baseline, 106 + 24 * Math.sin(u * Math.PI), { alpha: u });
+          txt(g, "+1", 288, baseline - (1 - u) * 31, { size: 56, color: "#fffbd2", stroke: "#ae1939", sw: 6 });
+        }
         if (perk > 0) {
           const f = 1 - perk;
           for (let i = 0; i < 7; i++) {
@@ -2070,6 +2164,12 @@ export const bandejas: GameDef = mission({
         }
         const j = order.findIndex((_, k) => Math.abs(x[k] - p.x) < 107 && Math.abs(y[k] - p.y) < 94);
         if (j < 0) return;
+        // Quantity is automatic. Do not charge the tail of a multi-tap
+        // against a new ticket while the original tray is still in flight.
+        if (arm > 0 && (served === j || (misfire > 0 && missed === j))) {
+          queueClick();
+          return;
+        }
         if (arm > 0 || conveyor >= 0) {
           if (conveyor < 0) { nextTray = j; dropAt = -1; }
           queueClick();

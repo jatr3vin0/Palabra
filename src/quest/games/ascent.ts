@@ -164,9 +164,17 @@ export function ascent(c: GameCtx, radio = false) {
     offset = index === lastLane && repeats >= 2 ? 1 + (n + level) % 2 : 0;
     called = c.t;
   }
+  const hearts = c.lives;
+  let camp = 0, resupply = 0;
   function tool(a: Pad) {
     if (!kit || a.n !== next) return false;
     const ok = kit.options[(rows[next].indexOf(a) + 3 - offset) % 3] === kit.target;
+    if (ok && home > camp && c.lives < hearts) {
+      camp = home;
+      resupply = 1;
+      c.lives++;
+      c.sfx("power", { vol: 0.55 });
+    }
     c.answer(ok, x, screen(h));
     c.fx.burst(x, screen(h), ok ? "#fff356" : "#ff4931", ok ? 40 + c.combo * 3 : 66);
     kit = undefined;
@@ -268,6 +276,7 @@ export function ascent(c: GameCtx, radio = false) {
   }
   function tick(dt: number) {
     t += dt;
+    resupply = Math.max(0, resupply - dt / c.speed);
     if (finale) {
       if (finale > 1.2 && finale - dt <= 1.2) {
         c.sfx("harp", { vol: 0.6 });
@@ -506,6 +515,14 @@ export function ascent(c: GameCtx, radio = false) {
       }
       ring(g, u, y + 12, 44 + 6 * Math.sin(t * 6), "#ffea89");
     }
+    // A wind marker leads a moving ledge. Hide it for every word choice.
+    if (!kit && !death && !finale) {
+      const u = ready ? pos(rows[home + 1][0], t) : landing(0);
+      const y = ready ? screen(rows[home + 1][0].h) - 47 : Math.max(286, screen(h) - 181);
+      txt(g, "⇣", u, y, 56, "#193054");
+      txt(g, "⇣", u, y - 4, 52, "#ffed80");
+    }
+    if (resupply > 0) art(g, "pwheart", 209, 194, 53);
     if (glide && !death && !kit) {
       if (!caught) {
         ring(g, ringX, screen(ringH) - 42, 46 + 6 * Math.sin(t * 9), glow[climate]);

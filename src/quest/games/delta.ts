@@ -23,6 +23,19 @@ export const zona: GameDef = {
 type Relay = { x: number; m: number; off: boolean; verdict?: "✓" | "✕"; shot: number };
 type Flyer = Pt & { vx: number; vy: number; hard: boolean; phase: number };
 const length = 2400;
+// Bank, channel, landmarks, blockade, channel radius and bend.
+const routes = [
+  ["meadow","river","treetop","housetop","tank",58,162],
+  ["desert","earth","cactus","redrock","cannon",86,90],
+  ["snow","water","snowpine","icerock","hoverer",45,200],
+  ["clouds","sunset","balloons","hangglider","beeplane",116,70],
+  ["water","river","warship","boulder","warship",135,36],
+  ["roof","brick","housetop","treetop","robotguard",65,52],
+  ["cave","lava","crystal","redrock","robot2",78,150],
+  ["metal","asphalt","tank","cannon","mothship1",120,0],
+  ["lava","earth","deadtree","boulder","bossalien",50,175],
+  ["night","clouds","alien2a","crystal","alien3a",98,118],
+] as const;
 // Each route shifts the relay lanes independently of the scrolling river.
 const paths = [
   [0, 0, 0],
@@ -67,6 +80,10 @@ export function delta(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1,
     speed = 132;
+  const [land, water, first, second, flagship, radius, bend] = routes[level - 1];
+  const split = level === 2 || level === 4 || level >= 8;
+  const wedge = level === 3 || level === 4 || level >= 6;
+  let called = false, releasing = false, freeze = 0, kick = 0, repair = 0;
   const heard = new Map<string, number>();
   function cue(name: Parameters<GameCtx["sfx"]>[0], x: number, vol = 0.45) {
     const now = performance.now();
@@ -99,7 +116,7 @@ export function delta(c: GameCtx, radio = false) {
     hy = 0,
     hidden = 0;
   const mapY = (m: number) => scroll - m + 180;
-  const river = (m: number) => 360 + 162 * Math.sin(m * 0.005 + sector) + 95 * Math.sin(m * 0.002 + level);
+  const river = (m: number) => 360 + bend * Math.sin(m * 0.005 + sector) + bend * .56 * Math.sin(m * 0.002 + level);
   let signal: Round | undefined,
     askedAt = 0,
     nextSignal = 0,
@@ -115,13 +132,14 @@ export function delta(c: GameCtx, radio = false) {
     bank = 0,
     salvo = 0,
     silent = false,
-    nextRaid = 0,
     bonus = false,
     clean = true,
     span = 0;
   const drift = () =>
     !signal && sector === 1 && Math.abs(plane.x - river(scroll - plane.y + 372)) < 65 ? 44 * Math.sin(scroll / 140) : 0;
   const quota = () => Math.ceil(((sector + 1) * c.goal) / 3);
+  // Breaking the outer hull reveals one last live relay on the flagship.
+  const approach = () => quota() - Number(sector === 2 && guard > 0);
   const armed = () => c.t - askedAt >= 1.2;
   let lastLane = -1,
     consecutive = 0;
@@ -141,7 +159,7 @@ export function delta(c: GameCtx, radio = false) {
     drones.length = sparks.length = pulses.length = 0;
     pending = false;
     askedAt = c.t;
-    nextRaid = c.t + 7;
+    flash = 0;
     c.setPrompt({ say: signal.target.es, es: signal.target.es });
     c.say(signal.target.es);
     const route = paths[(level - 1 + sector + cleared) % paths.length];
@@ -155,6 +173,8 @@ export function delta(c: GameCtx, radio = false) {
     const ok = signal.options[relays.indexOf(a)] === signal.target;
     c.answer(ok, a.x, mapY(a.m), signal.target);
     c.fx.burst(a.x, mapY(a.m), ok ? "#7fffea" : "#ff5837", ok ? 39 + c.combo * 4 : 66);
+    freeze = .06;
+    kick = .24;
     if (ok) {
       const lane = relays.indexOf(a);
       consecutive = lane === lastLane ? consecutive + 1 : 1;
@@ -166,13 +186,25 @@ export function delta(c: GameCtx, radio = false) {
       disrupt = 3.5;
       wings = Math.min(2, wings + 1);
       salvo = 2.8;
+      if (++repair >= 3 && c.lives < ((c as GameCtx & { maxLives?: number }).maxLives ?? 3)) {
+        repair = 0;
+        c.lives++;
+        cue("power", plane.x);
+        effect(c, "guard", plane.x, plane.y);
+      }
+      if (c.progress >= c.goal) {
+        dest.x = 360;
+        cue("boombig", a.x, .8);
+        for (const tower of relays) c.fx.burst(tower.x, mapY(tower.m), "#ffe471", 40);
+      }
     } else {
+      repair = 0;
       shield = 0;
       wings = 0;
       salvo = 0;
       disrupt = -1.9;
     }
-    c.setPrompt({ say: "", sub: ok ? "⚡" : "✕" });
+    c.setPrompt({ say: "" });
     // Keep the answer legible through the blast. Neutral towers never get a checkmark.
     for (const tower of relays) {
       tower.off = true;
@@ -182,7 +214,7 @@ export function delta(c: GameCtx, radio = false) {
     blink = Math.max(blink, 1.2);
     signal = undefined;
     lock = undefined;
-    if (c.progress < quota()) {
+    if (c.progress < approach()) {
       nextSignal = c.t + 3.2;
       group(1.6);
     } else nextSignal = c.t + 1;
@@ -195,7 +227,9 @@ export function delta(c: GameCtx, radio = false) {
   function reset() {
     scroll = 0;
     guard = sector + 1 + Number(level >= 7 && sector === 2);
-    cycle = span = 0;
+    cycle = span = missile = cool = 0;
+    lock = undefined;
+    called = releasing = false;
     pending = silent = bonus = false;
     salvo = hold = bank = 0;
     clean = true;
@@ -257,12 +291,17 @@ export function delta(c: GameCtx, radio = false) {
     }
     if (guard && scroll > 1930 && cycle >= 1.2 && Math.hypot(hx - 360, hy - 410) < 86) {
       guard--;
+      cycle = 0;
+      freeze = .065;
+      kick = .34;
       blink = 1;
       cue(guard ? "anvil" : "boombig", 360, 0.7);
       c.fx.burst(360, 410, "#ffe58d", guard ? 32 : 72);
       if (!guard) {
         cue("coins", 360);
         salvo = 3.6;
+        nextSignal = c.t + .85;
+        drones.length = sparks.length = 0;
         c.extraCoins += wings;
         for (let j = -1; j <= 1; j++) c.fx.burst(360 + j * 135, 410 + Math.abs(j) * 32, "#ff6739", 32);
       }
@@ -280,10 +319,12 @@ export function delta(c: GameCtx, radio = false) {
   }
   // Bullets are absorbed by the shield ring. Ramming a plane or a pillar costs a heart at once.
   function hit(ram = false) {
-    if (away || pass || (signal && lock) || blink > 0 || c.over) return;
+    if ((level === 1 && c.t < 5) || away || pass || signal || blink > 0 || c.over) return;
     clean = false;
+    freeze = .06;
+    kick = .28;
     blink = 1.5;
-    if (shield && !ram) {
+    if (shield && (!ram || salvo > 0)) {
       shield--;
       effect(c, "guard", plane.x, plane.y);
       cue("glass", plane.x);
@@ -298,11 +339,11 @@ export function delta(c: GameCtx, radio = false) {
       n = 3 + Number(level >= 5) + Number(level >= 9);
     for (let j = 0; j < n; j++)
       drones.push({
-        x: level >= 7 && wave % 2 ? 90 + j * 133 : 360 - dir * (232 - j * 84),
-        y: level >= 3 && wave % 2 === 0 ? 170 - 65 * Math.abs(j - 1) : 144 - j * 58,
-        vx: level >= 5 && j % 2 ? -dir * 68 : dir * (40 + sector * 10),
+        x: level === 5 ? 125 + 155 * j : level >= 7 && wave % 2 ? 90 + j * 133 : 360 - dir * (232 - j * 84),
+        y: wedge ? 170 - 75 * Math.abs(j - Math.floor(n / 2)) : 144 - j * 58,
+        vx: split && j % 2 ? -dir * 88 : dir * (40 + sector * 10),
         vy: (132 + sector * 20) * rush,
-        hard: j === 0 && wave % 3 === 1,
+        hard: level >= 3 && j === 0 && wave % 3 === 1,
         phase: j * 1.1 + wave,
       });
     cue("jet", 360 - dir * 232);
@@ -310,6 +351,8 @@ export function delta(c: GameCtx, radio = false) {
   }
   function tick(dt: number) {
     if (c.over) return;
+    if (freeze > 0) { freeze -= dt; return; }
+    kick = Math.max(0, kick - dt);
     dt *= c.speed;
     time += dt;
     cool -= dt;
@@ -341,7 +384,7 @@ export function delta(c: GameCtx, radio = false) {
       }
       return;
     }
-    if (!signal && c.progress < quota() && c.t >= nextSignal) {
+    if (!signal && c.progress < approach() && c.t >= nextSignal) {
       silent = false;
       scan();
     }
@@ -355,19 +398,21 @@ export function delta(c: GameCtx, radio = false) {
         for (let j = -1; j <= 1; j += 2)
           sparks.push({ x: 360 + j * 78, y: 410, vx: j * 55, vy: 195, phase: 0, hard: false });
       }
-      if (cycle >= 1.2 && cycle - dt < 1.2 && radio) c.say(T.nowBomb);
+      if (cycle >= 1.2 && !called && radio) {
+        called = true;
+        c.say(T.nowBomb);
+      }
       if (cycle > 4.2) {
         cycle = 0;
         hit();
       }
     } else if (signal) {
-      // The squadron keeps attacking during the approach. Hover in range
-      // until the player releases a bomb, even if the route is nearly over.
+      // Keep the bridge moving toward the reticle, then hold indefinitely.
       const travel = Math.min(dt * speed, Math.max(0, 585 - mapY(relays[0].m)));
       const advance = Math.min(travel, Math.max(0, 1880 - scroll));
       scroll += advance;
       for (const tower of relays) tower.m -= travel - advance;
-    } else if (c.progress >= quota()) scroll += dt * speed;
+    } else if (c.progress >= approach()) scroll += dt * speed;
     else scroll = Math.max(scroll, Math.min(1880, scroll + dt * speed));
     if (signal && lock) {
       dest.x = clamp(lock.x - drift(), 45, 675);
@@ -391,13 +436,13 @@ export function delta(c: GameCtx, radio = false) {
         a.shot = 1;
       }
     const wall = mapY(740);
-    if (!signal && Math.abs(wall - plane.y) < 40) {
+    if (!signal && Math.abs(wall - plane.y) < 40 && c.t >= nextSignal - .9) {
       if (Math.abs(plane.x - 360) < 109 && !bonus) {
         bonus = true;
         cue("coin", plane.x);
         score += 5;
         c.extraCoins++;
-      } else if (Math.abs(Math.abs(plane.x - 360) - 192) < 57) hit(true);
+      } else if (level >= 3 && Math.abs(Math.abs(plane.x - 360) - 192) < 57) hit(true);
     }
     disrupt = Math.sign(disrupt) * Math.max(0, Math.abs(disrupt) - dt);
 
@@ -417,7 +462,7 @@ export function delta(c: GameCtx, radio = false) {
       dy = Number(c.held("down")) - Number(c.held("up"));
     hold = dx ? hold + dt : 0;
     if (dx && !lock && !signal && hold > 0.17) dest.x = clamp(plane.x + dx * 116, 45, 675);
-    if (pending && guard && scroll > 1930) dest.x = 360;
+    if ((pending && guard && scroll > 1930) || (!guard && !signal && scroll > 1930)) dest.x = 360;
     bank += (clamp((dest.x - plane.x) / 170, -1, 1) - bank) * Math.min(1, dt * 11);
     if (signal) dest.y = 777;
     else if (guard && scroll > 1930) dest.y = 602;
@@ -429,19 +474,14 @@ export function delta(c: GameCtx, radio = false) {
     plane.y += clamp(dest.y - plane.y, -dt * 575, dt * 575);
     // Shielded blockade cores only respond to a bomb. Stop the gun stream
     // on approach so it cannot appear to fire straight through the core.
-    if (signal || (guard && scroll > 1930)) pulses.length = 0;
+    if (signal || scroll > 1930) pulses.length = 0;
     else if (shoot <= 0) {
       cue(salvo ? "zapbig" : "zap", plane.x, 0.3);
       pulses.push({ x: plane.x, y: plane.y - 36 });
       for (let i = 0; i < wings; i++) pulses.push({ x: wingX(i), y: plane.y - 12 });
       shoot = salvo > 0 ? 0.106 : 0.17;
     }
-    // Time to read, then the squadron comes for a pilot who will not choose.
-    if (signal && !lock && c.t > nextRaid) {
-      nextRaid = c.t + 5;
-      group();
-    }
-    if (!signal && c.progress >= quota() && scroll > 72 + wave * 457 && scroll < 1910) group();
+    if (!signal && c.progress >= approach() && scroll > 72 + wave * 457 && scroll < 1910) group();
     for (const b of pulses) {
       b.y -= dt * 650;
       for (const a of drones)
@@ -458,11 +498,15 @@ export function delta(c: GameCtx, radio = false) {
     }
     retain(pulses, (b) => b.y > 195);
     for (const a of drones) {
-      a.x += dt * (a.vx + 85 * Math.sin(time * 2.4 + a.phase));
+      // Convoys follow the channel, rooftop raiders reverse, orbital fighters spiral.
+      if (level === 5) a.x += dt * 68 * Math.cos(time * 1.6 + wave);
+      else if (level === 6) a.x += dt * a.vx * (a.y < 395 ? 1.8 : -2.2);
+      else if (level === 10) a.x += dt * 235 * Math.cos(time * 2.7 + a.phase);
+      else a.x += dt * (a.vx + (level === 1 ? 0 : 85) * Math.sin(time * 2.4 + a.phase));
       a.y += dt * a.vy;
-      if (level >= 9 && a.y >= 310 && a.y - dt * a.vy < 310) {
+      if (level >= 7 && a.y >= 310 && a.y - dt * a.vy < 310) {
         cue("whip", a.x, 0.35);
-        sparks.push({ x: a.x, y: a.y, vx: (plane.x - a.x) * 0.29, vy: 206, phase: 0, hard: false });
+        sparks.push({ x: a.x, y: a.y, vx: (plane.x - a.x) * (level >= 9 ? .29 : 0), vy: 206, phase: 0, hard: false });
       }
       if (Math.hypot(plane.x - a.x, plane.y - a.y) < 51) {
         hit(true);
@@ -530,9 +574,11 @@ export function delta(c: GameCtx, radio = false) {
     return clamp(plane.x + (i === 0 ? -1 : 1) * (80 + 9 * Math.cos(time * 4)) + bank * 25, 24, 696);
   }
   function draw(g: G) {
+    g.save();
+    if (kick > 0 && !signal) g.translate(kick * 16 * Math.sin(time * 69), kick * 13 * Math.cos(time * 61));
     g.fillStyle = terrain[(level - 1 + sector * 3) % terrain.length];
     g.fillRect(0, -200, 720, 1700);
-    const land = (level - 1 + sector * 3) % 5, painted = floor(g, ["meadow", "earth", "snow", "sunset", "cave"][land], stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40, { size: 360, oy: -scroll });
+    const painted = floor(g, land, stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40, { size: 360, oy: -scroll });
     for (let i = 0; !painted && i < more(160); i++) {
       const x = across(i * 227),
         y = (i * 101 + scroll) % 1400;
@@ -542,20 +588,23 @@ export function delta(c: GameCtx, radio = false) {
     for (let i = 0; i < 2; i++) {
       g.beginPath();
       for (let y = 100; y <= 1400; y += 16) g.lineTo(river(scroll - y + 180), y);
-      g.strokeStyle = i ? "#218496" : ["#e4c984", "#c99a5c", "#ffffff", "#e8b47a", "#8f93b8"][land];
-      g.lineWidth = i ? 102 : 124;
+      g.strokeStyle = i ? "#218496" : ["#e4c984", "#c99a5c", "#ffffff", "#e8b47a", "#8f93b8"][Math.min(4, level - 1)];
+      g.lineWidth = i ? radius * 2 : radius * 2 + 22;
       g.stroke();
     }
     if (painted) {
       g.save(); g.beginPath();
-      for (let y = 100; y <= 1400; y += 16) g.lineTo(river(scroll - y + 180) - 51, y);
-      for (let y = 1396; y >= 100; y -= 16) g.lineTo(river(scroll - y + 180) + 51, y);
+      for (let y = 100; y <= 1400; y += 16) g.lineTo(river(scroll - y + 180) - radius, y);
+      for (let y = 1396; y >= 100; y -= 16) g.lineTo(river(scroll - y + 180) + radius, y);
       g.closePath(); g.clip();
-      floor(g, "river", stage.l - 20, 100, stage.r - stage.l + 40, stage.b - 80, { size: 300, oy: -scroll * 1.12 });
+      floor(g, water, stage.l - 20, 100, stage.r - stage.l + 40, stage.b - 80, { size: 300, oy: -scroll * 1.12 });
       g.restore();
       for (let i = 0; i < more(26); i++) {
         const x = across(i * 227), y = ((i * 211 + scroll) % 1400) - 130;
-        if (Math.abs(x - river(scroll - y + 180)) > 126) { const thing = [["treetop", "treetop", "housetop"], ["boulder", "housetop", "boulder"], ["boulder", "housetop", "boulder"], ["housetop", "boulder", "treetop"], ["boulder", "crystal", "boulder"]][land][i % 3]; art(g, thing, x, y, [104, 84, 118][i % 3], { rot: thing === "treetop" || thing === "boulder" ? i : 0 }); }
+        if (Math.abs(x - river(scroll - y + 180)) > radius + 58) {
+          const thing = i % 3 ? first : second;
+          art(g, thing, x, y, i % 3 ? 108 : 128, { rot: thing === "treetop" || thing === "boulder" ? i : 0 });
+        }
       }
     }
     for (const a of ruins) {
@@ -575,8 +624,10 @@ export function delta(c: GameCtx, radio = false) {
     for (const a of relays) line(g, river(a.m), mapY(a.m), a.x, mapY(a.m), "#c1af79", 32);
     if (span > 0) for (const x of [0, 720 - span]) slab(g, x, 220, span, 780, "#352d49");
 
+    if (!guard && sector === 2 && scroll > 1930 && c.progress < c.goal)
+      art(g, flagship, 360, mapY(relays[0].m), 415, { wide: true });
     if (guard && scroll > 1930) {
-      const tint = cycle >= 1.2 ? "#6affd8" : "#ff9662", saucer = art(g, "mothship1", 360 + Math.cos(time * 4) * 8, 400, 330, { wide: true });
+      const tint = cycle >= 1.2 ? "#6affd8" : "#ff9662", saucer = art(g, flagship, 360 + Math.cos(time * 4) * 8, 400, 270 + sector * 38, { wide: true });
       if (!saucer) for (const sign of [-1, 1]) {
         const x = 360 + sign * (105 + Math.cos(time * 4) * 20);
         slab(g, x - 49, 358, 98, 115, "#13162c", 22);
@@ -586,7 +637,7 @@ export function delta(c: GameCtx, radio = false) {
       }
       if (saucer) oval(g, 360, 410, 52, 52, "#282548cc"); else oval(g, 360, 410, 89, 79, "#282548");
       ring(g, 360, 410, 60, cycle >= 1.2 ? "#75ffae" : "#ff6c66");
-      say(g, pending ? "⌛" : cycle >= 1.2 ? "◎" : "×", 360, 410, 56, tint);
+      say(g, pending ? "◷" : cycle >= 1.2 ? "◎" : "×", 360, 410, 56, tint);
       for (let j = 0; j < guard; j++) slab(g, 360 - guard * 23 + j * 46, 309, 38, 17, tint, 6);
     }
     // The answer towers stand in the same lanes, so the pillars sink while a word is up.
@@ -600,7 +651,7 @@ export function delta(c: GameCtx, radio = false) {
     }
     if (!signal && mapY(740) > 260)
       for (const d of [-1, 1]) line(g, 360, mapY(740) - 28, 360 + d * 30, mapY(740) + 5, "#8fffe7", 9);
-    if (scroll > 1950) {
+    if (!signal && scroll > 1950) {
       const col = cleared >= 2 ? "#84ffdb" : "#ff9a76";
       g.fillStyle = "#14214a88";
       g.fillRect(235, 215, 250, 785);
@@ -617,7 +668,7 @@ export function delta(c: GameCtx, radio = false) {
         oval(g, a.x, a.y, 42, 25, "#293450");
         ring(g, a.x, a.y, 31, "#cfb8ff");
         line(g, a.x - 16, a.y, a.x + 16, a.y, "#fff", 7);
-      } else if (!art(g, "jetred", a.x, a.y, 92, { rot: Math.PI })) ship(g, a.x, a.y, "#f66657", -1);
+      } else if (!art(g, level === 5 ? "warship" : level >= 8 ? "alien1a" : "jetred", a.x, a.y, 92, { rot: level === 5 || level >= 8 ? 0 : Math.PI })) ship(g, a.x, a.y, "#f66657", -1);
     for (const a of sparks) {
       oval(g, a.x, a.y, 14, 14, "#ff7f3a");
       oval(g, a.x, a.y, 7, 7, "#fff7a5");
@@ -695,14 +746,13 @@ export function delta(c: GameCtx, radio = false) {
       if (!art(g, "jetblue", 0, 0, 122)) ship(g, 0, 0, "#44daeb");
       g.restore();
     }
+    g.restore();
     slab(g, 0, 160, 720, 62, "#142740", 0);
     say(g, "◆ " + (sector + 1) + " / 3", 91, 191);
     say(g, "▣ " + c.progress + " / " + quota(), 281, 191, 26, c.progress >= quota() ? "#75ffe1" : "#ffe68a");
     slab(g, 393, 183, 287, 15, "#475679");
     slab(g, 393, 183, (287 * scroll) / length, 15, "#78ffdf");
 
-    if (disrupt && !signal && !(guard && scroll > 1930))
-      say(g, disrupt > 0 ? "⚡" : "✕", 360, 264, 26, disrupt > 0 ? "#afffdb" : "#ffcb93");
     if (pass || away) {
       if (pass) {
         for (let j = -1; j <= 1; j += 2) {
@@ -731,13 +781,15 @@ export function delta(c: GameCtx, radio = false) {
       if (c.ptr.down && !lock) steer(p);
     },
     down(p: Pt) {
+      releasing = !signal && !(guard && scroll > 1930);
       const a = signal && relays.find((r) => Math.abs(r.x - p.x) < 80 && Math.abs(mapY(r.m) - p.y) < 130);
       if (a) commit(a);
       else if (!signal && guard && scroll > 1930 && Math.abs(p.x - 360) < 180 && Math.abs(p.y - 410) < 130) mark();
       else if (!lock) steer(p);
     },
     up() {
-      if (!signal) mark();
+      if (releasing && !signal && !(guard && scroll > 1930)) mark();
+      releasing = false;
     },
     act: mark,
     replay() {

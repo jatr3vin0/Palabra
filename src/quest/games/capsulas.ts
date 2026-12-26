@@ -63,7 +63,7 @@ function label(g: G, s: string, x: number, y: number, size = 24, color = "#effaf
 export function flight(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = clamp((c as GameCtx & { level?: number }).level ?? 1, 1, 10);
-  const sections = level >= 8 ? 5 : level >= 4 ? 4 : 3,
+  const sections = level >= 8 ? 4 : level >= 4 ? 3 : 2,
     END = SPAN * sections;
   const speed = 123,
     coreMax = 40 + level * 3;
@@ -121,7 +121,28 @@ export function flight(c: GameCtx, radio = false) {
     c.sfx(name, { pan: clamp((at - 360) / 390, -1, 1), vol });
     return true;
   }
-  let deflect = 0, shieldHeard = false;
+  const land = ["space","planet","snow","station","deep","mine","jungle","cyber","volcano","palace"][level-1];
+  const lining = ["cave","desert","snow","metal","water","earth","meadow","asphalt","lava","castle"][level-1];
+  const guardian = ["hoverer","wasp1","dragonblue","robot1","jellyfish","crab","mothship1","warship","dragonred","dragonviolet"][level-1];
+  let deflect = 0, shieldHeard = false, control = 0, combos = 0, repairs = 0, stop = 0;
+  function aligned() {
+    return clamp(Math.round((y-couriers[1].y)/154)+1,0,2);
+  }
+  function dashTo(i:number) {
+    if(!delivery || targetLane>=0 || i<0) return;
+    targetLane=i;
+    dash=0;
+    drag=undefined;
+    c.sfx("jump");
+  }
+  function releaseCore() {
+    victory = 0.01;
+    bolts.length = 0;
+    effect(c,"blast",590,bossY());
+    c.sfx("boombig");
+    c.fx.burst(590,bossY(),"#ff9a42",54);
+    for(let i=0;i<5;i++) c.fx.burst(130+110*i,350+(i%2)*250,"#8afffd",18);
+  }
   function manifest(dt: number) {
     deflect -= dt;
     wingTime -= dt;
@@ -131,7 +152,11 @@ export function flight(c: GameCtx, radio = false) {
     if (!delivery) {
       dispatch -= dt;
       if (dispatch > 0 || c.progress >= c.goal) return;
+      // The last convoy only launches from the broken reactor.
+      if (c.progress===c.goal-1 && core>0) return;
+      if (distance<END && distance < END*c.progress/(c.goal-1)) return;
       delivery = c.round(3);
+      control=0;
       shieldHeard = false;
       retain(bolts, (b) => b.bad);
       approach = 0;
@@ -140,27 +165,33 @@ export function flight(c: GameCtx, radio = false) {
     }
     approach += dt;
     if (targetLane >= 0) dash = Math.min(1, dash + dt * 1.48);
-    // Move both ends of the interception. Keyboard and pad pilots can
-    // still fly up to any of the three couriers in the normal approach.
-    const flightX = 572 - Math.max(0, approach - 3.2) * 187;
+    // A courier waits until its picture is tapped or the pilot fires along its lane.
+    const flightX = core<=0 ? 435 : 563;
     const useDash = targetLane >= 0;
-    const convoyX = useDash ? flightX + (x - flightX) * dash * dash : flightX;
+    const convoyX = useDash ? flightX + (x-flightX)*dash*dash : flightX;
+    const mid = core<=0 ? 518 : clamp(centre(distance + flightX), 483, 544);
     for (let i = 0; i < 3; i++) {
       const p = couriers[i];
       p.x = convoyX;
-      const mid = clamp(centre(distance + p.x), 482, 553);
-      p.y = mid + (i - 1) * 145;
+      p.y = mid + (i - 1) * 154;
       if (useDash && i === targetLane) {
         x += clamp(p.x - x, -dt * 390, dt * 390);
         y += clamp(p.y - y, -dt * 890, dt * 890);
         tx = x;
         ty = y;
       }
-      if (useDash ? targetLane !== i || dash < 0.82 : approach < 3.2) continue;
+      if (!useDash || targetLane !== i || dash < 0.82) continue;
       if (Math.hypot(x - p.x, y - p.y) >= 61) continue;
       const ok = delivery.options[i] === delivery.target;
-      c.answer(ok, x, y);
-      if (ok && c.progress >= c.goal) {
+      c.answer(ok, x, y, delivery.target);
+      stop=0.06;
+      combos = ok ? combos+1 : 0;
+      if (combos>=3 && repairs<2 && c.lives<((c as GameCtx & {maxLives?:number}).maxLives ?? 3)) {
+        c.lives++; repairs++; combos=0;
+        c.sfx("power");
+        c.fx.burst(x,y,"#ff91a6",12);
+      }
+      if (ok && c.progress >= c.goal-1) {
         locked = true;
         cracks++;
       }
@@ -201,13 +232,11 @@ export function flight(c: GameCtx, radio = false) {
       targetLane = -1;
       dash = 0;
       delivery = undefined;
-      dispatch = useDash ? 2.45 : 1.18;
+      dispatch = 2.45;
+      if(ok && core<=0 && c.progress>=c.goal) releaseCore();
       return;
     }
-    if (couriers[delivery.options.length - 1].x < -92) {
-      delivery = undefined;
-      dispatch = 1.7;
-    }
+
   }
   let heat = 0,
     bank = 0,
@@ -267,7 +296,8 @@ export function flight(c: GameCtx, radio = false) {
   function gateY(n: number) {
     return centre(gateX(n)) + Math.sin(t * (1 + n * 0.26) + n) * 47;
   }
-  const bossY = () => 562 + Math.sin(cycle * 0.96) * 136;
+  let sight = 0;
+  const bossY = (lead=0) => 562 + Math.sin((cycle+lead*c.calm) * 0.96) * 136;
   const exposed = () => cycle % 5.2 > 1.45 && cycle > 2;
   function steer(X: number, Y: number) {
     // The hull, not the old portrait camera, sets the left and right limits.
@@ -300,7 +330,7 @@ export function flight(c: GameCtx, radio = false) {
   }
   // Bullets wear down one armor bar. Ramming a ship smashes full armor, and costs a heart without it.
   function harm(ram = false) {
-    if (immune > 0 || (delivery && approach < 3.2) || targetLane >= 0 || respawn > 0 || victory || c.over) return;
+    if (t < 5*c.speed || immune > 0 || (delivery && (approach < 4*c.speed || control<=0)) || targetLane >= 0 || respawn > 0 || victory || c.over) return;
     clean = false;
     streak = 0;
     immune = 2.1;
@@ -319,7 +349,6 @@ export function flight(c: GameCtx, radio = false) {
     respawn = 1.05;
   }
   function resume() {
-    delivery = undefined;
     targetLane = -1;
     trailFire = returning = dash = 0;
     dispatch = 0.22;
@@ -327,7 +356,7 @@ export function flight(c: GameCtx, radio = false) {
     saved = escort;
     velocity = 0;
     beam = missile = locked = false;
-    locked = c.progress >= c.goal;
+    locked = c.progress >= c.goal-1;
     boost = 0;
     distance = checkpoint;
     tx = x = 140;
@@ -347,7 +376,8 @@ export function flight(c: GameCtx, radio = false) {
       p.y = y;
     }
     if (distance === END) {
-      core = coreMax;
+      cells.length = 0;
+      if (core>0) core = Math.min(coreMax,core+6);
       cycle = storm = 0;
     }
   }
@@ -356,11 +386,11 @@ export function flight(c: GameCtx, radio = false) {
   }
   function spawn() {
     const section = Math.floor(distance / SPAN),
-      kind = (pack + level + section) % 4;
+      kind = level===1 ? 0 : pack===0 ? [0,1,2,1,3,2,1,3,2,3][level-1] : (pack + level + section) % 4;
     cue("servo", 710);
     const n = kind === 2 ? 1 : 3 + (pack % 2);
     for (let j = 0; j < n; j++) {
-      const X = 760 + 73 * j,
+      const X = 760 + (level>=4 ? 96*Math.abs(j-1) : 73*j),
         origin = kind === 2 ? (pack % 2 ? -1 : 1) * 0.78 : (j - (n - 1) / 2) * 0.38;
       enemies.push({
         x: X,
@@ -369,7 +399,7 @@ export function flight(c: GameCtx, radio = false) {
         mark: kind === 2 ? Math.floor(pack / 4) % 2 : undefined,
         hp: kind === 2 ? 5 : 1,
         kind,
-        phase: band === 1 ? (j % 2) * Math.PI : j * 0.74,
+        phase: level===2 || level===4 || level>=8 ? (j % 2)*Math.PI : j*0.74,
         fire: j === 0 ? 1.35 : 4.3,
         flash: 0,
       });
@@ -377,8 +407,9 @@ export function flight(c: GameCtx, radio = false) {
     pack++;
   }
   function attack(dt: number) {
-    cycle += dt;
-    storm -= dt;
+    if(core<=0) return;
+    cycle += dt*c.calm;
+    storm -= dt*c.calm;
     if (cycle < 1.5 || storm > 0) return;
     c.sfx("thunder", { vol: 0.5 });
     const fan = (core < coreMax * 0.5 ? 2 : 1) + Number(band >= 3);
@@ -393,6 +424,9 @@ export function flight(c: GameCtx, radio = false) {
   }
   function tick(dt: number) {
     if (c.over) return;
+    if(stop>0){stop-=dt;return;}
+    sight-=dt;
+    control-=dt;
     dt *= c.speed;
     t += dt;
     trailFire = Math.max(0, trailFire - dt);
@@ -423,12 +457,12 @@ export function flight(c: GameCtx, radio = false) {
       local = distance % SPAN;
     if (j < sections && local + x > 880 && local + x < 1110 && warning !== j) {
       warning = j;
-      if (radio && !delivery) {
+      if (radio && !delivery && dispatch > 1.8*c.speed) {
         c.say(j % 2 ? T.jetDown : T.jetUp);
         effect(c, "guide", 0, 0, j % 2 ? "⚠  Dive below the vent" : "⚠  Climb above the vent");
       }
     }
-    if (radio && !delivery && distance < END && distance > 500 && Math.floor(t / 10) !== lastCall && dispatch > 1.4) {
+    if (radio && !delivery && distance < END && distance > 500 && Math.floor(t / 10) !== lastCall && dispatch > 1.95*c.speed && warning!==j) {
       lastCall = Math.floor(t / 10);
       called = 1 + ((lastCall + level - 1) % 6);
       c.say(slots[called - 1]);
@@ -436,7 +470,7 @@ export function flight(c: GameCtx, radio = false) {
     }
     if (velocity >= 2 && slow <= 0 && radio && !delivery && dispatch < 1.6) {
       slow = 8;
-      c.say(T.slotSlow);
+      if(dispatch>1.4*c.speed) c.say(T.slotSlow);
       effect(c, "guide", 0, 0, "Match cargo to slow your ship");
     }
     const step = (505 + velocity * 88) * dt;
@@ -445,7 +479,8 @@ export function flight(c: GameCtx, radio = false) {
     tx = clamp(tx, rim, 720 - rim);
     const ax = axes(c).x || +c.held("right") - +c.held("left"),
       ay = axes(c).y || +c.held("down") - +c.held("up");
-    if (ax || ay) {
+    if ((ax || ay) && targetLane<0) {
+      control=0.22;
       const stride = step / Math.max(1, Math.hypot(ax, ay));
       steer(x + (ax * stride) / Math.sqrt(axes(c).wide), y + ay * stride);
     }
@@ -458,6 +493,9 @@ export function flight(c: GameCtx, radio = false) {
       tail = (tail + 1) % trail.length;
       trail[tail].x = x;
       trail[tail].y = y;
+    }
+    if (delivery && targetLane<0) {
+      tx = Math.min(tx,couriers[0].x-108);
     }
     const shift = Math.min(dt * speed * (boost > 0 ? 1.17 : 1), END - distance);
     distance += shift;
@@ -473,8 +511,8 @@ export function flight(c: GameCtx, radio = false) {
       armor = 2;
       c.fx.popup(360, 418, "◆ " + (checkpoint / SPAN + 1), "#76ffda");
       if (checkpoint === END) {
-        locked = c.progress >= c.goal;
-        enemies.length = bolts.length = 0;
+        locked = c.progress >= c.goal-1;
+        enemies.length = bolts.length = cells.length = 0;
         steer(x, y);
       }
     }
@@ -500,8 +538,8 @@ export function flight(c: GameCtx, radio = false) {
       if (Math.hypot((wx - gateX(n)) * axes(c).wide, y - gateY(n)) < 57) harm();
     }
     if (respawn <= 0) manifest(dt);
-    if (c.over) return;
-    const hold = distance === END && !locked && Math.abs(y - bossY()) > 90;
+    if (c.over || victory) return;
+    const hold = core<=0 || (distance === END && !locked && Math.abs(y - bossY()) > 90);
     if (heat <= 0 && !hold) {
       heat = boost > 0 ? 0.078 : beam ? 0.102 : 0.168;
       if (missile && launch <= 0 && distance < END) {
@@ -545,11 +583,13 @@ export function flight(c: GameCtx, radio = false) {
     retain(cells, (a) => a.x > stage.l - 40);
     for (const e of enemies) {
       e.flash -= dt;
-      e.phase += dt;
+      e.phase += dt*c.calm;
       e.fire -= dt;
       e.x -= shift + dt * (e.kind === 2 ? 0 : e.kind === 1 ? 131 : 64);
       const local = distance + e.x;
       e.y = centre(local) + e.origin * half(local) + (e.kind === 2 ? 0 : Math.sin(e.phase * 2.35) * 47);
+      if (level===5 || level===9) e.y+=48*Math.sin(e.phase*3+e.origin*4);
+      if (level===6 || level>=8) e.x+=dt*45*Math.sin(e.phase*4);
       if (e.kind === 3) e.y += (y - e.y) * clamp((410 - e.x) / 360, 0, 0.45);
       if (e.x < 660 && e.x > 115 && e.fire <= 0) {
         cue("fire", e.x);
@@ -564,8 +604,9 @@ export function flight(c: GameCtx, radio = false) {
       }
     }
     for (const b of bolts) {
-      b.x += b.dx * dt;
-      b.y += b.dy * dt;
+      const fly=dt*(b.bad?c.calm:1);
+      b.x += b.dx * fly;
+      b.y += b.dy * fly;
       if (b.wall) {
         const a = distance + b.x;
         b.y = centre(a) + b.wall * half(a) * 0.78;
@@ -602,17 +643,18 @@ export function flight(c: GameCtx, radio = false) {
         continue;
       }
 
-      if (distance === END && b.x > 549 && Math.abs(b.y - bossY()) < 109) {
+      if (distance === END && core>0 && b.x > 549 && Math.abs(b.y - bossY()) < 109) {
         if ((!radio || locked) && exposed() && Math.abs(b.y - bossY()) < 46) {
           cue("metal", 608);
-          core--;
+          core=Math.max(0,core-(b.echo ? 2 : 1));
           flash = 0.1;
           if (core <= 0) {
-            effect(c, "blast", 608, bossY());
-            effect(c, "gain", x, y, "✓  Core destroyed");
-            c.fx.burst(608, bossY(), "#ff9a42", 54);
-            victory = 0.01;
-            c.sfx("boombig");
+            c.sfx("glass");
+            c.fx.burst(590,bossY(),"#acfaff",28);
+            bolts.length=0;
+            dispatch=0.45;
+            stop=0.075;
+            if(!radio) releaseCore();
             break;
           }
         }
@@ -646,16 +688,7 @@ export function flight(c: GameCtx, radio = false) {
     retain(enemies, (e) => e.hp > 0 && e.x > stage.l - 55);
     retain(bolts, (b) => b.x >= stage.l - 12 && b.x < stage.r + 30 && b.y > 205 && b.y < 900);
   }
-  navigate(c, (word) => {
-    const i = delivery?.options.indexOf(word) ?? -1;
-    if (i < 0) return;
-    if (targetLane < 0) {
-      targetLane = i;
-      dash = 0;
-      drag = undefined;
-      c.sfx("jump");
-    }
-  });
+  navigate(c, (word) => dashTo(delivery?.options.indexOf(word) ?? -1));
   function draw(g: G) {
     if (!art) {
       art = [0, 1, 2, 3, 4].map(sprite);
@@ -665,7 +698,7 @@ export function flight(c: GameCtx, radio = false) {
 
     const view = axes(c).wide;
     g.fillStyle = "#0a0d2a"; g.fillRect(stage.l - 4, stage.t - 4, stage.r - stage.l + 8, 184 - stage.t); // behind the hearts and the words: always painted, or old pictures stay there
-    const deep = scene(g, ["space", "planet", "cave", "volcano", "space"][band], 0, { top: 178, scroll: -distance * 0.06 });
+    const deep = scene(g, land, 0, { top: 178, scroll: -distance * 0.06 });
     if (!deep) g.drawImage(sky!, 0, 0, 720, 1100);
     else { g.fillStyle = "#0a0d2a5c"; g.fillRect(stage.l, 178, stage.r - stage.l, stage.b - 178); }
     for (let i = 0; i < more(deep ? 26 : 73); i++) {
@@ -685,8 +718,8 @@ export function flight(c: GameCtx, radio = false) {
       g.lineTo(till - distance, edge);
       g.closePath();
       g.clip();
-      solid = floor(g, ["cave", "metal", "dungeon", "earth", "castle"][band], stage.l, 178, stage.r - stage.l, edge - 178 || stage.b - 178, { size: 270, ox: -distance, mood: [3, 0, 0, 1, 4][band] });
-      if (sign < 0) solid = floor(g, ["cave", "metal", "dungeon", "earth", "castle"][band], stage.l, 178, stage.r - stage.l, 560, { size: 270, ox: -distance, mood: [3, 0, 0, 1, 4][band] });
+      solid = floor(g, lining, stage.l, 178, stage.r - stage.l, edge - 178 || stage.b - 178, { size: 270, ox: -distance, mood: [3, 0, 0, 1, 4][band] });
+      if (sign < 0) solid = floor(g, lining, stage.l, 178, stage.r - stage.l, 560, { size: 270, ox: -distance, mood: [3, 0, 0, 1, 4][band] });
       if (solid) for (let wx = from; wx <= till; wx += 17) { // a dark edge under the rim, then the lit rim itself
         line(g, wx - distance, rim(wx) + sign * 13, wx + 17 - distance, rim(wx + 17) + sign * 13, "#0a0c2466", 24);
         line(g, wx - distance, rim(wx), wx + 17 - distance, rim(wx + 17), ["#c99bff", "#9fe6ff", "#7fe9c8", "#ffb45e", "#a9b8ff"][band], 6);
@@ -783,7 +816,7 @@ export function flight(c: GameCtx, radio = false) {
       g.restore();
     }
     for (const e of enemies) {
-      if (thing(g, ["hoverer", "wasp1", "alien2a", "alien3b"][e.kind] ?? "hoverer", e.x, e.y + Math.sin(t * 5 + e.origin) * 3, 78)) {
+      if (thing(g, e.kind===2 ? "alien2a" : ["hoverer","wasp1","alien1a","robot2","jellyfish","crab","bat","alien3b","wasp1","alien1b"][level-1], e.x, e.y + Math.sin(t * 5 + e.origin) * 3, 78)) {
         if (e.flash > 0) thing(g, "e-boom", e.x, e.y, 60);
         continue;
       }
@@ -802,14 +835,26 @@ export function flight(c: GameCtx, radio = false) {
       g.save();
       g.translate(X, Y);
       g.scale(1 / view, 1);
-      const beast = thing(g, "bossalien", 0, 0, 300);
+      const beast = thing(g, guardian, 0, 0, core<=0 ? 184 : 242, {rot:0.12*Math.sin(3*t)});
+      if (level>=5 && core>0) for(let i=0;i<level-2;i++) {
+        const a = i*Math.PI*2/(level-2)+cycle;
+        thing(g,"asteroid",115*Math.cos(a),115*Math.sin(a),34+12*core/coreMax);
+      }
       g.rotate(Math.PI / 2);
       if (!beast) g.drawImage(art[4], -145, -145, 290, 290);
       g.restore();
+      if (sight>0 && !delivery) {
+        line(g,x+42,ty,X-65,ty,"#91f9ff80",3);
+        ring(g,X-22,ty,34,"#91f9ff",4);
+      }
+      if (core<=0) {
+        ring(g,X,Y,94+10*Math.sin(5*t),"#fff6cb",6);
+      } else {
       if (exposed() || !thing(g, "robotguard", X - 22, Y, 112)) oval(g, X - 22, Y, 43, 43, flash > 0 ? "white" : exposed() ? "#ffc94b" : "#331e4f");
       ring(g, X - 22, Y, 43, exposed() ? "#fff6cb" : "#ee5285");
       if (!exposed()) for (let j = -2; j <= 2; j++) line(g, X - 68, Y + j * 17, X + 16, Y + j * 17, "#9f87c6", 11);
-      if (!locked) label(g, "🔒", 502, Y, 44);
+      if (!locked) thing(g,"e-warn",502,Y,44);
+      }
       slab(g, 132, 259, 456, 16, "#261e49");
       slab(g, 132, 259, (456 * core) / coreMax, 16, "#ff6477");
     }
@@ -905,6 +950,10 @@ export function flight(c: GameCtx, radio = false) {
       for (let i = 0; i < delivery.options.length; i++) {
         const p = couriers[i],
           hint = +(showRoute(c, delivery) && delivery.options[i] === delivery.target);
+        if (targetLane<0 && i===aligned()) {
+          line(g,x+22,y,p.x-68,p.y,"#9effff66",4);
+          thing(g,"e-rocket",p.x-89,p.y,38,{rot:0.76});
+        }
         if (i === targetLane) {
           line(g, x, y, p.x, p.y, "#ffd63e77", 32);
           line(g, x, y, p.x, p.y, "#fff9ab", 7);
@@ -924,7 +973,7 @@ export function flight(c: GameCtx, radio = false) {
         if (deflect > 0) ring(g, p.x, p.y, 74 - 65 * deflect, "#acffff", deflect * 21);
         ring(g, p.x, p.y, 55, hint ? "#ffcd57" : "#43e9d3");
         ring(g, p.x, p.y, 62 + 5 * Math.sin(6 * t), "#8bfff0aa", 0.75);
-        c.item(g, delivery.options[i], delivery.mode, p.x, p.y, 96, { hl: hint });
+        c.item(g, delivery.options[i], delivery.mode, p.x, p.y, 96, { hl: hint, box: 114 });
       }
     }
     slab(g, 0, 171, 720, 69, "#0b0e26");
@@ -938,7 +987,7 @@ export function flight(c: GameCtx, radio = false) {
     }
     if (!delivery && (recovery > 0 || slow > 0))
       label(g, recovery > 0 ? "↺ " + saved + " · " + recovery.toFixed(1) : T.slotSlow, 350, 277, 29, "#ffdb72");
-    if (bank) {
+    if (bank && !delivery) {
       glass(g, 275, 790, 170, 77, "#0f214bf0", 24);
       label(g, gear[bank - 1] + "  " + slots[bank - 1], 360, 827, 27, "#ffeeba", 152);
     }
@@ -959,8 +1008,7 @@ export function flight(c: GameCtx, radio = false) {
     for (const b of bolts)
       if (b.bad && b.x > x && b.x < x + 106 && Math.abs(b.y - Y) < 41) Y += Y < centre(distance + x) ? 72 : -72;
     if (delivery) {
-      const p = couriers[delivery.options.indexOf(delivery.target)];
-      if (approach > 2.2) Y = p.y;
+      if (approach > 2.2) {dashTo(delivery.options.indexOf(delivery.target));return;}
     }
     // Go around a ship that is about to be rammed. Wait for it to pass before lining up a courier.
     const threat = enemies.find((e) => e.hp > 0 && e.x > x - 45 && e.x < x + 210 && Math.abs(e.y - Y) < 66);
@@ -991,13 +1039,24 @@ export function flight(c: GameCtx, radio = false) {
   return {
     destroy: remove,
     dir(d: string) {
+      if(targetLane>=0)return;
+      control=0.22;
       steer(tx + (d === "right" ? 18 : d === "left" ? -18 : 0), ty + (d === "up" ? -18 : d === "down" ? 18 : 0));
     },
     update: tick,
     draw,
     solve: pilot,
     down(p: Pt) {
-      if (bank && p.y >= 785 && p.y <= 875 && Math.abs(p.x - 360) < 90) {
+      if(targetLane>=0)return;
+      control=0.22;
+      if (distance === END && !delivery && p.x>490 && Math.abs(p.y-bossY())<151) {
+        // Aim at the crossing, since the reactor travels farther than its
+        // own radius while a volley is in flight. Still dodge the return fire.
+        sight = 0.45;
+        steer(150,bossY((549-x-26)/735+0.12));
+        return;
+      }
+      if (!delivery && bank && p.y >= 785 && p.y <= 875 && Math.abs(p.x - 360) < 90) {
         equip();
         return;
       }
@@ -1013,7 +1072,11 @@ export function flight(c: GameCtx, radio = false) {
     up() {
       drag = undefined;
     },
-    act: equip,
+    act() {
+      if(delivery) dashTo(aligned());
+      else if(bank) equip();
+      else {heat=0;trailFire=Math.max(trailFire,0.35);cue("servo",x);}
+    },
     dbg: () => ({
       x,
       tx,

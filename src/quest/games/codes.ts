@@ -236,14 +236,23 @@ export function codes(c: GameCtx) {
     c.sfx("lever", { vol: 0.5 });
     lever = 1;
     next = 0.55;
+    // The brake catches the visible glyphs. Only a separate pull tests the lock.
+    if (dials.some(d => d.spin)) {
+      for (const d of dials) if (d.spin) {
+        d.at = visible(d);
+        d.view = d.at;
+        d.tick = 0;
+        d.spin = false;
+      }
+      jam = 0.54;
+      c.sfx("lock", { vol: 0.48 });
+      return;
+    }
     tries++;
-    // Pulling while a wheel still spins jams the lock: no lucky letters.
-    const jammed = dials.some((d) => d.spin);
-    if (jammed) jam = 0.54;
     const result = grade(secret, dials.map((d) => d.opts[d.at]).join(""));
     result.forEach((r, i) => {
       const d = dials[i];
-      if (d.fixed || jammed) return;
+      if (d.fixed) return;
       d.mark = r;
       if (r === 2) {
         d.fixed = true;
@@ -386,12 +395,12 @@ export function codes(c: GameCtx) {
     g.fillRect(x - w / 2, dy - half, w, 2 * half);
     g.restore();
     if (!d.fixed && !wait) {
-      const edge = jam && d.spin ? "#ff4b34" : look.trim;
+      const edge = jam ? "#80dbff" : look.trim;
       for (const side of [-1, 1]) {
         const a = x + side * (w / 2 + 3);
         poly(g, edge, a, dy - 12, a - side * 11, dy, a, dy + 12);
       }
-      if (jam && d.spin) ring(g, x, dy, w * 0.5 + jam * 18, "#ff6034");
+      if (jam) ring(g, x, dy, w * 0.5 + jam * 18, "#80dbff");
       if (glow && charged === i) ring(g, x, dy - half + 12, 14 + 18 * glow, "#fff4a0");
     }
     if (split && !d.fixed && !wait) {
@@ -496,12 +505,16 @@ export function codes(c: GameCtx) {
     const ready = !wait && dials.every((d) => !d.spin),
       pullY = Math.sin(Math.min(1, lever) * Math.PI) * 66;
     slab(g, 190, 838, 340, 112, "#00000066", 34);
-    slab(g, 194, 832, 332, 108, ready ? "#c0392f" : "#6b4a4a", 32);
+    slab(g, 194, 832, 332, 108, ready ? "#148260" : wait ? "#6b4a4a" : "#265494", 32);
     slab(g, 330, 846, 60, 80, "#2b1a20", 20);
     line(g, 360, 886, 360, 838 + pullY - 20, "#c9d4e8", 14);
     oval(g, 360, 822 + pullY, 27, 27, ready ? "#ffd23c" : "#a08a5a");
     oval(g, 352, 813 + pullY, 8, 8, "#ffffffaa");
-    for (const k of [-1, 1]) poly(g, "#ffffff99", 360 + k * 96 - 16, 876, 360 + k * 96 + 16, 876, 360 + k * 96, 900);
+    if (!wait) for (const k of [-1, 1]) {
+      const x = 360 + k * 96;
+      if (ready) art(g, "key", x, 884 + 6 * Math.sin(t * 5), 74);
+      else for (const side of [-1, 1]) slab(g, x + side * 12 - 7, 860, 14, 48, "#efffff", 4);
+    }
     bits.draw(g);
     dread(g, Math.max(red * 0.7, !wait && shownGuard > 0.68 ? 0.28 + 0.12 * Math.sin(t * 9) : 0));
     g.restore();

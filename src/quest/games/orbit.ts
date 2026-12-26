@@ -47,6 +47,18 @@ function text(g: G, t: string, x: number, y: number, size = 26, col = "#fff7ce")
 export function orbit(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const [land, mineral, raider, impact] = ([
+    ["space","asteroid","hoverer","brick"],
+    ["peaks","icerock","jetwhite","glass"],
+    ["planet","crystal","alien1a","glock"],
+    ["mine","ironball","jetred","metal"],
+    ["deep","gemblue","mothship1","bubbles"],
+    ["sunset","gemorange","beeplane","block"],
+    ["volcano","redrock","alien3a","boom"],
+    ["station","spaceshield","shipviolet","zapbig"],
+    ["night","gemviolet","alien2a","sleigh"],
+    ["cyber","r-manastar","bossalien","anvil"],
+  ] as const)[level - 1];
   const ship: Body = { x: 360, y: H / 2, vx: 0, vy: 0 },
     rocks: Rock[] = [],
     shots: Bolt[] = [];
@@ -67,7 +79,12 @@ export function orbit(c: GameCtx, radio = false) {
     cross = 0,
     raids = 0,
     saucer = 0,
-    hostile = 0;
+    hostile = 0,
+    captured = 0, needed = 0, finale = 0, freeze = 0, mend = 0,
+    repairs = 0, chain = 0, spent = 0,
+    guard = false, entry = 0, fireIn = 0, guardX = 360, guardY = H/2;
+  const fullLives = c.lives;
+  const quota = () => Math.ceil(wave * c.goal / 3);
   let call: Round | undefined,
     delay = 1.65,
     warm = 0,
@@ -136,8 +153,45 @@ export function orbit(c: GameCtx, radio = false) {
   function bearing(p: Pt) {
     return Math.atan2(p.y - ship.y, p.x - ship.x);
   }
+  // At the end of each belt the carrier launches its last two mines.
+  // Break the armor with normal flight, then collapse it at the beacon.
+  function siege(dt: number) {
+    if (!guard) {
+      guard = true;
+      entry = 1;
+      fireIn = 2.4;
+      guardX = ship.x < 360 ? 558 : 162;
+      guardY = H/2;
+      needed = Math.max(needed,captured+wave+1);
+      cue("engine",guardX,0.6);
+      for (const side of [-1,1]) {
+        rocks.push({x:guardX, y:guardY+side*64, vx:(360-guardX)*0.28,
+          vy:side*84, size:2, phase:side*wave});
+      }
+    }
+    entry = Math.max(0,entry-dt);
+    guardY = H/2 + 28*Math.sin(t*1.8);
+    if (call || level === 1) return;
+    fireIn -= dt;
+    if (fireIn <= 0) {
+      fireIn = 2.7;
+      const a = Math.atan2(ship.y-guardY,ship.x-guardX);
+      const spread = level >= 9 ? 2 : level >= 5 ? 1 : 0;
+      for (let j=-spread; j<=spread; j++) {
+        shots.push({x:guardX,y:guardY,vx:152*Math.cos(a+j*0.42),vy:152*Math.sin(a+j*0.42),
+          hostile:true,wrapped:false,life:2.1});
+      }
+      cue("swoop",guardX,0.52);
+    }
+  }
   function salvage(dt: number) {
-    if (!radio || c.progress >= Math.ceil((wave * c.goal) / 3)) return;
+    if (!radio || c.progress >= quota()) return;
+    // Break real debris before the last lock. The tractor cannot mine a
+    // sealed belt by tapping through calls. Its last charge folds the field.
+    if (c.progress === quota()-1) {
+      siege(dt);
+      if (!call && (entry || (captured < needed && rocks.length))) return;
+    }
     if (!call) {
       delay -= dt;
       if (delay > 0) return;
@@ -145,7 +199,7 @@ export function orbit(c: GameCtx, radio = false) {
       chosen = -1;
       active = call = c.round(3);
       retain(shots, (s) => s.hostile);
-      warm = 3.8;
+      warm = 3.8 * c.speed;
       const r = rocks.find((v) => !v.family && v.size === 2) ?? rocks.find((v) => !v.family);
       if (r) r.family = call;
       lock = 0;
@@ -172,21 +226,11 @@ export function orbit(c: GameCtx, radio = false) {
       desired = bearing(crystals[i]);
       if (Math.abs(gap(desired - angle, 2 * pi)) > 0.22) return;
     }
-    if (i < 0 || warm > 0) return;
-    // Aiming at a rock in front of a mineral is a shot at the rock, not an answer.
-    if (chosen < 0) {
-      const reach = Math.hypot(crystals[i].x - ship.x, crystals[i].y - ship.y);
-      const dx = Math.cos(angle), dy = Math.sin(angle);
-      for (const r of rocks) {
-        const along = (r.x - ship.x) * dx + (r.y - ship.y) * dy;
-        if (along > 0 && along < reach && Math.abs((r.y - ship.y) * dx - (r.x - ship.x) * dy) < radius(r) + 8) {
-          lock = 0;
-          return;
-        }
-      }
-    }
+    // Steering and automatic fire never submit a word. Commit with a tap
+    // or the action button once the sight rests on a beacon.
+    if (chosen < 0 || i < 0) return;
     lock += dt;
-    if (lock < (chosen >= 0 ? 0.28 : 0.9)) return;
+    if (lock < 0.28) return;
     const w = call.target,
       ok = call.options[i] === w;
     c.answer(ok, ship.x, ship.y + top);
@@ -196,6 +240,11 @@ export function orbit(c: GameCtx, radio = false) {
     delay = ok ? 2.85 : 1.35;
     if (ok) {
       warp += 2;
+      if (++chain === 3 && c.lives < fullLives && repairs < 2) {
+        c.lives++;
+        mend = 1.4;
+        repairs++;
+      }
       immune = 2.5;
       jam = 5;
       repel(crystals[i]);
@@ -203,8 +252,19 @@ export function orbit(c: GameCtx, radio = false) {
       shards = 4 + Math.min(c.combo, 4);
       volley = 0;
       c.fx.burst(sx, sy + top, tint, 32);
+      if (c.progress >= quota()) {
+        finale = 1.45;
+        freeze = 0.06;
+        spent = rocks.length;
+        guard = false;
+        shots.length = 0;
+        tow = wreck = undefined;
+        saucer = 0;
+        cue("warp",sx,0.65);
+      }
     } else {
       dead = 1.2;
+      chain = 0;
       gravity = shards = 0;
       warp = Math.max(0, warp - 1);
       c.fx.burst(ship.x, top + ship.y, "#ff8036", 42);
@@ -235,15 +295,32 @@ export function orbit(c: GameCtx, radio = false) {
     saucer = 0;
     hostile = 5;
     warp = 3;
-    const count = 3 + wave + Number(level >= 6);
+    const count = 2 + wave + Math.floor(level / 4);
+    captured = 0;
+    guard = false;
+    needed = Math.min(count * 5, 5 + wave*2 + level);
+    delay = 1.65;
+    hostile = level === 1 ? 1e4 : level === 5 || level >= 8 ? 2.2 : 5;
     for (let i = 0; i < count; i++) {
       const a = (i * 2 * pi) / count + wave * 0.32 + level * 0.28,
         b = a + pi + 0.35 * Math.sin(i * 7 + wave) + (zone === 1 ? (i % 2 ? 1 : -1) * 0.85 : 0);
+      const side = i%2 ? 1 : -1;
+      const lane = (i+0.5)/count;
+      let x = 360 + Math.cos(a)*294, y = H/2 + Math.sin(a)*(H/2-55);
+      let vx = Math.cos(b)*(44+i*6), vy = Math.sin(b)*(44+i*6);
+      switch(level) {
+        case 2: x = 360+side*242; y=lane*H; vx=-side*58; vy=side*12; break;
+        case 3: x=720*lane; y=H/2+side*202; vx=side*65; vy=-side*20; break;
+        case 4: x=360+side*205; y=H*(1-lane); vx=-side*35; vy=side*90; break;
+        case 5: vx=-98*Math.sin(a); vy=76*Math.cos(a); break;
+        case 6: x=720*lane; y=75+110*Math.abs(lane-0.5); vy=60+8*i; vx=0; break;
+        case 7: x=360+side*255; y=lane*H; vx=-side*95; vy=-42; break;
+        case 8: x=720*lane; y=H/2+side*195; vx=side*96; vy=-side*65; break;
+        case 9: vx=-side*90*Math.sin(a); vy=side*90*Math.cos(a); break;
+        case 10: vx=-128*Math.sin(a); vy=102*Math.cos(a); break;
+      }
       rocks.push({
-        x: 360 + Math.cos(a) * 294,
-        y: H / 2 + Math.sin(a) * (H / 2 - 55),
-        vx: Math.cos(b) * (44 + i * 6),
-        vy: Math.sin(b) * (44 + i * 6),
+        x, y, vx, vy,
         size: 2,
         phase: i,
       });
@@ -252,7 +329,7 @@ export function orbit(c: GameCtx, radio = false) {
   }
   spawn();
   function jump() {
-    if (warp && !dead && !clear) {
+    if (warp && !dead && !clear && !finale) {
       warp--;
       const beacon = rocks.find((r) => r.family && r.family === active);
       restart();
@@ -267,8 +344,8 @@ export function orbit(c: GameCtx, radio = false) {
     } else if (!warp) cue("switch");
   }
   function hurt() {
-    // A new word grants a moment to read. After that the rocks are as solid as ever.
-    if (immune || dead || clear || (call && (warm > 0 || chosen >= 0))) return;
+    // Listening is safe. Between calls the pilot must avoid impacts.
+    if (immune || dead || clear || call || t < 5 * c.speed) return;
     dead = 1.2;
     if (active) {
       wreck = { ...ship, vx: ship.vx * 0.2 + 12, vy: ship.vy * 0.2, ttl: 12 };
@@ -280,7 +357,8 @@ export function orbit(c: GameCtx, radio = false) {
     const r = rocks[i];
     rocks.splice(i, 1);
     hits++;
-    cue(r.size === 2 ? "boom" : r.size === 1 ? "pop" : "brick", r.x, r.size === 2 ? 0.65 : 0.43);
+    captured++;
+    cue(r.size === 2 ? "boom" : r.size === 1 ? "pop" : impact, r.x, r.size === 2 ? 0.65 : 0.43);
     c.fx.burst(r.x, top + r.y, "#eecc98", 9);
     if (r.family) {
       if (active === r.family) jam = 5;
@@ -331,6 +409,28 @@ export function orbit(c: GameCtx, radio = false) {
   }
   function tick(dt: number) {
     t += dt;
+    mend = Math.max(0,mend-dt);
+    if (finale > 0) {
+      finale = Math.max(0,finale-dt);
+      spin += dt*7;
+      const f = Math.min(1,dt*5);
+      guardX += (sx-guardX)*f;
+      guardY += (sy-guardY)*f;
+      for (const r of rocks) {
+        r.x += (sx-r.x)*f;
+        r.y += (sy-r.y)*f;
+      }
+      if (!finale) {
+        c.extraCoins += Math.min(5,spent);
+        c.fx.burst(sx,sy+top,tint,58);
+        cue(wave===3 ? "boombig" : "boom",sx,0.8);
+        rocks.length = 0;
+        gravity = shards = 0;
+        clear = 1.5;
+        if (wave===3) c.fx.confetti(720);
+      }
+      return;
+    }
     if (clear) {
       clear = Math.max(0, clear - dt);
       if (!clear) {
@@ -371,7 +471,7 @@ export function orbit(c: GameCtx, radio = false) {
       if (r.family && (r.x + r.vx * dt < stage.l || r.x + r.vx * dt >= stage.r || r.y + r.vy * dt < 0 || r.y + r.vy * dt >= H))
         r.beamed = true;
     salvage(dt);
-    if (dead) return;
+    if (dead || finale) return;
     if (shooting) fire();
     spin += dt * 6;
     if (gravity > 0) {
@@ -401,6 +501,7 @@ export function orbit(c: GameCtx, radio = false) {
     }
     for (const r of rocks) {
       move(r, dt);
+      if (level === 6 && r.size > 0) r.x = across(r.x + dt*55*Math.cos(t*2+r.phase));
       if (zone === 4 && r.size === 0) {
         const a = t * 2 + r.phase;
         r.x = across(r.x + dt * 48 * Math.sin(a));
@@ -410,7 +511,7 @@ export function orbit(c: GameCtx, radio = false) {
     }
     if (dead) return;
     hostile -= dt;
-    if (hostile <= 0) {
+    if (hostile <= 0 && !guard) {
       hostile = zone >= 2 ? 5.2 : 6.8;
       saucer = 4.4;
       raids++;
@@ -493,7 +594,7 @@ export function orbit(c: GameCtx, radio = false) {
         }
     }
     retain(shots, (s) => s.life > 0);
-    if (!rocks.length && (!radio || c.progress >= Math.ceil((wave * c.goal) / 3))) {
+    if (!rocks.length && (!radio || c.progress >= quota())) {
       clear = 1.5;
       cue("confetti", 360, 0.72);
       for (let j = 0; j < 7; j++) c.fx.burst(100 + j * 86, top + H / 2 + Math.sin(j * 2) * 130, tint, 30);
@@ -501,6 +602,7 @@ export function orbit(c: GameCtx, radio = false) {
     }
   }
   function update(dt: number) {
+    if (freeze>0) { freeze -= dt; return; }
     const n = Math.ceil(dt * c.speed * 112);
     for (let i = 0; i < n && !c.over; i++) tick((c.speed * dt) / n);
   }
@@ -508,7 +610,7 @@ export function orbit(c: GameCtx, radio = false) {
     desired = Math.atan2(p.y - top - ship.y, p.x - ship.x);
   }
   function solve() {
-    if (dead || clear || c.over) return;
+    if (dead || clear || finale || c.over) return;
     let best = Infinity,
       turn = angle,
       threat = false;
@@ -529,7 +631,11 @@ export function orbit(c: GameCtx, radio = false) {
       jump();
       return;
     }
-    desired = call && warm < 1.4 ? bearing(crystals[call.options.indexOf(call.target)]) : turn;
+    if (call && warm < 1.4) {
+      const i = call.options.indexOf(call.target);
+      desired = bearing(crystals[i]);
+      if (selected === i) chosen = i;
+    } else desired = turn;
     shooting = true;
   }
   function down(p: Pt) {
@@ -551,15 +657,18 @@ export function orbit(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = ["#0c1831", "#21102e", "#2f2135", "#0b2d3c", "#381629"][zone];
     g.fillRect(0, 0, 720, 1000);
-    const painted = scene(g, zone % 2 ? "planet" : "space", [0, 0, 3, 4, 1][zone], { scroll: -t * 4 });
+    const painted = scene(g, land, [0, 0, 3, 0, 1][zone], { scroll: -t * 4 });
+    g.fillStyle = "#05082055";
+    g.fillRect(stage.l,top-50,wide(),H+150);
     text(g, "◆ " + wave + " / 3", 101, 183);
-    text(g, "● " + rocks.length, 358, 183);
-    text(g, "✦ " + hits, 610, 183);
+    art(g,mineral,285,183,36);
+    text(g, Math.min(captured,needed)+" / "+needed,378,183);
+    art(g,raider,610,184,51);
 
     g.save();
     g.translate(0, top);
     g.beginPath();
-    g.rect(0, 0, 720, H);
+    g.rect(stage.l, 0, wide(), H);
     g.clip();
     for (let i = 0; i < (painted ? 0 : more(76)); i++) oval(g, across(i * 149), (i * 321 + t * 4) % H, 2, 2, "#a3ceff88");
     if (gravity > 0) {
@@ -580,7 +689,7 @@ export function orbit(c: GameCtx, radio = false) {
           g.save();
           g.translate(x, y);
           g.rotate(t * 0.5 + r.phase);
-          if (art(g, "asteroid", 0, 0, rad * 2.1)) { g.restore(); if (r.family) ring(g, x, y, rad * 0.72, "#80ffcf"); continue; }
+          if (art(g, mineral, 0, 0, rad * 2.1)) { g.restore(); if (r.family) ring(g, x, y, rad * 0.72, "#80ffcf"); continue; }
           g.beginPath();
           for (let l = 0; l < 11; l++) {
             const a = (l * 2 * pi) / 11,
@@ -601,8 +710,20 @@ export function orbit(c: GameCtx, radio = false) {
           if (r.family) ring(g, x, y, rad * 0.72, "#80ffcf");
         }
     }
+    if (guard) {
+      const rad = 54 + 6*wave;
+      art(g,raider,guardX,guardY,rad*1.72,{rot:Math.sin(t*3)*0.13});
+      if (!call) {
+        ring(g,guardX,guardY,rad+entry*40,tint,Math.min(1,(needed-captured)/(wave+1)));
+        if (level>1 && fireIn < 1.4) line(g,guardX,guardY,ship.x,ship.y,"#ff947488",4);
+      }
+      for(let j=0;j<Math.min(6,captured);j++){
+        const a=t*2+j*pi/3;
+        art(g,mineral,guardX+rad*Math.cos(a),guardY+rad*Math.sin(a),25,{rot:a});
+      }
+    }
     if (saucer > 0) {
-      if (!art(g, raids % 2 ? "mothship1" : "hoverer", 720 - saucer * 160, 96, 62, { rot: Math.sin(t * 5) * 0.1 })) oval(g, 720 - saucer * 160, 99, raids % 2 ? 37 : 24, 10, "#dc62ac");
+      if (!art(g, raider, 720 - saucer * 160, 96, 62, { rot: Math.sin(t * 5) * 0.1 })) oval(g, 720 - saucer * 160, 99, raids % 2 ? 37 : 24, 10, "#dc62ac");
     }
     for (const s of shots) oval(g, s.x, s.y, s.hostile ? 10 : 5, s.hostile ? 10 : 5, s.hostile ? "#ff6691" : "#99fef6");
     if (tow && !loose) line(g, tow.x, tow.y, tow.x + 102, 96, "#90fff7", 4);
@@ -636,13 +757,24 @@ export function orbit(c: GameCtx, radio = false) {
       }
       g.restore();
     }
+    if (finale) {
+      const f = finale/1.45;
+      line(g,ship.x,ship.y,sx,sy,tint,5+f*8);
+      art(g,raider,guardX,guardY,Math.max(4,(wave===3?175:124)*f),{rot:(1-f)*4});
+      ring(g,guardX,guardY,120*f,tint);
+      for(let j=0;j<6;j++) {
+        const a=spin+j*pi/3;
+        art(g,mineral,guardX+96*f*Math.cos(a),guardY+96*f*Math.sin(a),32*f+4,{rot:a});
+      }
+    }
+    if (mend) art(g,"pwheart",ship.x,clamp(ship.y-90,42,H-42),52);
     if (call)
       call.options.forEach((w, i) => {
         const p = crystals[i];
-        ring(g, p.x, p.y, 61, "#ffce61", 1 - Math.max(0, warm) / 3.8);
+        ring(g, p.x, p.y, 61, "#ffce61", 1 - Math.max(0, warm) / (3.8*c.speed));
         if (i === selected || i === chosen) {
           line(g, ship.x, ship.y, p.x, p.y, "#7affe677", 6);
-          ring(g, p.x, p.y, 59, "#ffdf67", lock / (chosen >= 0 ? 0.28 : 0.9));
+          ring(g,p.x,p.y,59,"#ffdf67",chosen>=0 ? lock/0.28 : 1);
         }
         c.item(g, w, call!.mode, p.x, p.y, 98, { hl: +(c.hintOn && w === call!.target) });
       });
@@ -697,7 +829,7 @@ export function orbit(c: GameCtx, radio = false) {
       warm,
       lock,
       immune,
-      live: !!call,
+      live: !!call, selected, chosen, finale, captured, needed, guard,
       clear,
       bolts: shots,
       angle,

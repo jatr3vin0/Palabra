@@ -50,6 +50,21 @@ export function canopy(c: GameCtx, radio = false) {
   }
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const biome = Math.floor((level - 1) / 2);
+  const [backdrop, groundSkin, ledgeSkin, pool, scout, sentry, guardian, drone] = [
+    ["jungle","meadow","platgrass","river","hoverer","robot2","robotguard","e-beetle"],
+    ["camp","wood","platwood","water","wasp1","robot1","e-beetle","beeplane"],
+    ["ruins","castle","platstone","river","bat","robotguard","statue","shipviolet"],
+    ["sunset","brick","platwood","water","owlred1","robot2","bossalien","jetred"],
+    ["lagoon","wood","platgrass","water","jellyfish","crab","crab","jetblue"],
+    ["peaks","snow","platsnow","clouds","jetwhite","robot1","dragonblue","jetred"],
+    ["volcano","cave","platlava","lava","bat","robot2","dragonred","shipviolet"],
+    ["mine","metal","platstone","lava","hoverer","robotguard","mothship1","jetblue"],
+    ["night","cave","platwood","river","owlred1","e-beetle","dragonviolet","beeplane"],
+    ["r37","meadow","platstone","lava","alien3a","robot1","dragonred","jetwhite"],
+  ][level-1];
+  const fullLives = c.lives;
+  let shift = 0, lastSlot = -1, repeats = 0, repairs = 0, heart = 0;
+  let salute = 0, idle = 0, footstep = 0;
   const jungle = [
     ["#23536a", "#438780", "#245e59", "#15443f"],
     ["#453463", "#686299", "#404888", "#293562"],
@@ -121,6 +136,7 @@ export function canopy(c: GameCtx, radio = false) {
     prone -= dt;
     flash -= dt;
     const dir = +c.held("right") - +c.held("left") || hold || (step > 0 ? tap : 0);
+    if (dir) hero.face = dir;
     px = clamp(px + dir * dt * 354, 65, 655);
     if (zone === 1) {
       if (leap > 0 && climb === foot * 130) {
@@ -187,9 +203,14 @@ export function canopy(c: GameCtx, radio = false) {
       }
     }
   }
-  const ledge = (i: number) => (i === 0 ? 360 : i % 2 ? 235 : 485);
+  const ledge = (i: number) => {
+    if (!i) return 360;
+    const span = 78 + level * 5;
+    const side = level % 2 ? 1 : -1;
+    return 360 + side * (i%2 ? -span : span) * (level >= 4 && i%3 === 0 ? 0.35 : 1);
+  };
   function special(g: G) {
-    if (!scene(g, zone === 1 ? "lagoon" : "station", zone === 1 ? 2 : 0, { bottom: 881 })) slab(g, 0, 219, 720, 662, zone === 1 ? "#174c6a" : "#161730");
+    if (!scene(g, zone === 1 ? backdrop : level >= 8 ? "cyber" : "station", zone === 1 ? 2 : 0, { bottom: 881 })) slab(g, 0, 219, 720, 662, zone === 1 ? "#174c6a" : "#161730");
     if (zone === 1) {
       for (let i = 0; i < 16; i++)
         line(
@@ -204,11 +225,15 @@ export function canopy(c: GameCtx, radio = false) {
       for (let i = foot; i <= 6; i++) {
         const y = 755 + foot * 130 - i * 130;
         if (y < 260) continue;
-        if (!fill(g, "platgrass", ledge(i) - 134, y - 7, 268, 62, { alpha: i === foot && age > 3 ? 0.65 : 1 })) slab(g, ledge(i) - 132, y, 264, 24, i === foot && age > 3 ? "#ff7067" : "#72cca6");
+        if (!fill(g, ledgeSkin, ledge(i) - 134, y - 7, 268, 62, { alpha: i === foot && age > 3 ? 0.65 : 1 })) slab(g, ledge(i) - 132, y, 264, 24, i === foot && age > 3 ? "#ff7067" : "#72cca6");
         if (i === foot + 1) label(g, "↑", ledge(i), y - 42, 54);
       }
       oval(g, 360, 232 + (age % 2) * 327, 14, 14, "#ff9756");
-      runner(g, px, 755 + foot * 130 - climb, clock, "#ffb15d", { at: px, vy: -vy });
+      g.save();
+      g.translate(px,755 + foot * 130 - climb);
+      g.scale(hero.face,1);
+      runner(g, 0, 0, clock, "#ffb15d", { at: px, vy: -vy });
+      g.restore();
     } else {
       for (let j = 0; j < 7; j++) {
         const u = (j + (age % 1)) / 7;
@@ -218,7 +243,7 @@ export function canopy(c: GameCtx, radio = false) {
       }
       label(g, symbols[(room + level) % 3] + "   " + core + "/4", 360, 279, 46);
       for (let i = 0; i < 3; i++) {
-        if (art(g, "robotguard", 150 + i * 210, 440, 168)) oval(g, 150 + i * 210, 450, 38, 38, "#2a1c4ed0"); else oval(g, 150 + i * 210, 450, 64, 64, "#614498");
+        if (art(g, sentry, 150 + i * 210, 440, 168)) oval(g, 150 + i * 210, 450, 38, 38, "#2a1c4ed0"); else oval(g, 150 + i * 210, 450, 64, 64, "#614498");
         label(g, symbols[i], 150 + i * 210, 450, 50);
       }
       if (age > 1.25 && age < 2.32) {
@@ -237,18 +262,22 @@ export function canopy(c: GameCtx, radio = false) {
   for (let j = 0; j < 3; j++) {
     const base = section * j,
       shift = ((j + level) % 4) * 43;
-    for (const pos of [base + 712 + shift, base + 1680 - shift]) {
+    const spans = level === 1 && !j ? [base+840] :
+      level % 2 ? [base + 712 + shift, base + 1680 - shift] : [base + 665 + shift, base + 1810 - shift];
+    for (const pos of spans) {
       land.push({ x: prev, end: pos, y: floor });
-      prev = pos + 119 + j * 14 + (level % 3) * 8;
+      prev = pos + 97 + j * 10 + level * 4;
       pits.push({ x: pos, end: prev, y: floor });
-      land.push({ x: pos - 260, end: pos + 64, y: floor - 144 });
-      land.push({ x: prev - 35, end: prev + 172, y: floor - 269 });
-      stars.push({ x: prev + 60, y: floor - 308 });
+      const rise = 96 + (level+j)%4 * 18;
+      land.push({ x: pos - (level%2 ? 260 : 176), end: pos + 64, y: floor - rise });
+      land.push({ x: prev - 35, end: prev + 172, y: floor - rise - 124 });
+      stars.push({ x: prev + 60, y: floor - rise - 163 });
     }
-    gates.push({ x: base + 1240, time: -1, done: false });
+    if (level > 1 || j) gates.push({ x: base + 1240, time: -1, done: false });
     logs.push({ x: base + 405, y: floor }, { x: base + 2040, y: floor });
     for (let i = 0; i < 6; i++) {
       const x = base + [578, 922, 1072, 1473, 1852, 2217][i];
+      if (level === 1 && !j && i < 2) continue;
       const kind = (i + j + level) % 3;
       clouds.push({ home: x, x, y: floor - 46 - kind * 92, hp: kind === 0 ? 3 : 2, kind, timer: 1.8 + (i % 3) * 0.6 });
     }
@@ -263,7 +292,8 @@ export function canopy(c: GameCtx, radio = false) {
       if (trigger >= pit.x - 65 && trigger < pit.end + 37) {
         trigger = trigger < (pit.x + pit.end) / 2 ? pit.x - 66 : pit.end + 38;
       }
-    caches.push(trigger + 407);
+    // Hold one payload for the last joint assault, after the first warning.
+    caches.push(i === c.goal - 1 ? end - 60 : trigger + 407);
   }
   let signal: Round | undefined,
     box = 0,
@@ -272,9 +302,15 @@ export function canopy(c: GameCtx, radio = false) {
   let focus = 0;
   function supplies() {
     if (!radio || signal || box >= caches.length || c.progress >= c.goal) return;
+    if (box === caches.length - 1) {
+      if (boss.stage < 1 || boss.hp > 1 || hero.x < end - 465) return;
+      // Keep the final radio between the convoy and the guardian, also after a miss.
+      caches[box] = hero.x + 124;
+    }
     if (caches[box] - hero.x < 407) {
       pulses.length = 0;
       signal = c.round(3);
+      shift = repeats >= 2 && signal.options.indexOf(signal.target) === lastSlot ? 1 + box % 2 : 0;
       read = 3.2;
       focus = 0;
       aimedCrate = false;
@@ -284,13 +320,25 @@ export function canopy(c: GameCtx, radio = false) {
     if (!signal || reveal || read || retry || c.over) return;
     const x = caches[box] - camera,
       y = packY(i);
-    const ok = signal.options[i] === signal.target;
+    const ok = signal.options[(i+3-shift)%3] === signal.target;
+    if (ok && c.combo === 2 && repairs < 2 && c.lives < fullLives) {
+      c.lives++;
+      heart = 1;
+      repairs++;
+    }
     c.answer(ok, x, y);
     coat = ok;
     rapid = ok ? 8 : 0;
     if (ok) {
       signal = undefined;
+      repeats = lastSlot === i ? repeats+1 : 1;
+      lastSlot = i;
       formation = i;
+      if (c.progress >= c.goal) {
+        salute = 1.15;
+        drops.length = pulses.length = 0;
+        cue("jet", hero.x-camera,0.65);
+      }
       convoy = Math.min(3, convoy + 1);
       battery = 0.05;
       boost = 0.68;
@@ -342,10 +390,10 @@ export function canopy(c: GameCtx, radio = false) {
     drops.length = pulses.length = 0;
   }
   function command(d: Dir) {
-    if (signal && (d === "up" || d === "down")) {
+    if (signal) {
       aimedCrate = true;
       cue("servo", caches[box] - camera);
-      focus = (focus + (d === "up" ? 1 : 2)) % 3;
+      focus = (focus + (d === "up" || d === "right" ? 1 : 2)) % 3;
       return;
     }
     if (d === "up") {
@@ -383,6 +431,15 @@ export function canopy(c: GameCtx, radio = false) {
     if (boost > 0 && pits.some((p) => hero.x >= p.x - 64 && hero.x < p.end)) boost = 0;
     const d = Number(c.held("right")) - Number(c.held("left")) || hold || (step > 0 ? tap : boost > 0 ? 1 : 0);
     if (d) hero.face = d;
+    idle = d ? 0 : idle + dt;
+    if (d && ground > 0 && !hero.duck && !leap) {
+      footstep += dt;
+      if (footstep >= 0.32) {
+        cue(groundSkin === "snow" ? "stepsnow" : groundSkin === "wood" ? "stepwood" :
+          groundSkin === "meadow" ? "stepgrass" : "stepstone", hero.x-camera,0.3);
+        footstep = 0;
+      }
+    }
     hero.duck = ground > 0 && (prone > 0 || c.held("down"));
     if (leap > 0 && ground > 0) {
       ground = leap = 0;
@@ -390,7 +447,7 @@ export function canopy(c: GameCtx, radio = false) {
       hero.v = -730;
       c.sfx("pop");
     }
-    hero.x = clamp(hero.x + d * (hero.duck ? 85 : 238) * dt, 38, end - 114);
+    hero.x = clamp(hero.x + d * (hero.duck ? 85 : 238) * dt, 38, end - 340);
     if (signal) hero.x = clamp(hero.x, caches[box] - 409, caches[box] - 117);
     const old = hero.y;
     hero.v += dt * 1390;
@@ -418,8 +475,9 @@ export function canopy(c: GameCtx, radio = false) {
       damage(true);
       return;
     }
-    camera = clamp(hero.x - 208, 0, end - 540);
-    const next = Math.min(3, Math.floor(hero.x / section));
+    const pan = clamp((hero.x - (end - 670)) / 205, 0, 1);
+    camera = clamp(hero.x - 208 + pan * 78, 0, end - 533);
+    const next = Math.min(2, Math.floor(hero.x / section));
     if (next > check) {
       check = next;
       coat = true;
@@ -453,9 +511,30 @@ export function canopy(c: GameCtx, radio = false) {
   function droneHeight(i: number) {
     return formation === 0 ? i * 23 : formation === 1 ? Math.sin(clock * 7 + i * 1.5) * 36 : 104 - i * 34;
   }
+  function finishTower() {
+    check = 3;
+    boss.hp = 0;
+    cue("boombig", boss.x-camera, 0.95);
+    records.push(score + (refund ? 0 : 2500));
+    records.sort((a, b) => b - a);
+    records.length = Math.min(records.length, 3);
+    clear = 2.8;
+    for (let i = 0; i < 5; i++) c.fx.burst(boss.x - camera - 30 + i * 12, boss.y - i * 62, "#ffae34", 20);
+    c.fx.burst(boss.x - camera, boss.y, "#afffe5", 32);
+  }
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (heart > 0) {
+      if (heart > 0.65 && heart-dt <= 0.65) cue("bell");
+      heart = Math.max(0,heart-dt);
+    }
+    if (salute > 0) {
+      salute = Math.max(0,salute-dt);
+      if (salute < 0.58 && salute+dt >= 0.58) cue("zapbig",boss.x-camera,0.74);
+      if (!salute) finishTower();
+      return;
+    }
     if (reveal > 0) {
       reveal = Math.max(0, reveal - dt);
       if (!reveal) {
@@ -560,7 +639,7 @@ export function canopy(c: GameCtx, radio = false) {
       }
       if (Math.abs(hero.x - a.x) < 44 && Math.abs(hero.y - 44 - a.y) < 45) damage();
     }
-    if (hero.x > boss.x - 560) {
+    if (hero.x > boss.x - 560 && (!radio || boss.stage === 0 || boss.hp > 1)) {
       boss.timer -= dt;
       if (radio && boss.timer < 0.92 && called !== boss.stage) {
         called = boss.stage;
@@ -594,7 +673,7 @@ export function canopy(c: GameCtx, radio = false) {
           }
           break;
         }
-      if ((!radio || c.progress >= c.goal) && a.x >= boss.x - 50 && Math.abs(a.y - boss.y) < 57 && boss.hp > 0) {
+      if ((!radio || (c.progress >= c.goal - 1 && boss.hp > 1)) && a.x >= boss.x - 50 && Math.abs(a.y - boss.y) < 57 && boss.hp > 0) {
         if (boss.timer < 0.48) {
           a.y = 0;
           cue("metalsmall", boss.x - camera);
@@ -606,17 +685,16 @@ export function canopy(c: GameCtx, radio = false) {
           continue;
         }
         boss.hp--;
+        if (radio && boss.hp === 1) {
+          drops.length = 0;
+          cue("gate", boss.x-camera);
+        }
         cue(boss.hp ? "anvil" : "boombig", boss.x - camera, boss.hp ? 0.52 : 0.95);
         score += 110;
         a.y = 0;
         c.fx.burst(boss.x - camera - 34, boss.y, "#ffe085", 4);
         if (!boss.hp) {
-          records.push(score + (refund ? 0 : 2500));
-          records.sort((a, b) => b - a);
-          records.length = Math.min(records.length, 3);
-          clear = 2.8;
-          for (let i = 0; i < 5; i++) c.fx.burst(boss.x - camera - 30 + i * 12, boss.y - i * 62, "#ffae34", 20);
-          c.fx.burst(boss.x - camera, boss.y, "#afffe5", 32);
+          finishTower();
         }
       }
     }
@@ -635,7 +713,7 @@ export function canopy(c: GameCtx, radio = false) {
   function pilot() {
     if (clear || retry || read) return;
     if (signal) {
-      openCrate(signal.options.indexOf(signal.target));
+      openCrate((signal.options.indexOf(signal.target)+shift)%3);
       return;
     }
     if (zone) {
@@ -676,7 +754,7 @@ export function canopy(c: GameCtx, radio = false) {
     c,
     (word) => {
       const i = signal?.options.indexOf(word) ?? -1;
-      if (i >= 0) openCrate(i);
+      if (i >= 0) openCrate((i+shift)%3);
     },
     () => {
       read = reading(c, 0);
@@ -685,7 +763,7 @@ export function canopy(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = jungle[0];
     g.fillRect(0, 0, 720, 1000);
-    const painted = scene(g, ["jungle", "ruins", "lagoon", "volcano", "jungle"][biome], biome === 4 ? 4 : 0, { scroll: camera * 0.12, bottom: 900 });
+    const painted = scene(g, backdrop, 0, { scroll: camera * 0.12, bottom: 900 });
     if (!painted) oval(g, 515 - biome * 74, 353, 104, 104, biome % 2 ? "#aadfff" : "#ffdb8e");
     for (let k = 0; !painted && k < 3; k++)
       for (let i = 0; i < 9 + Math.ceil(extra() / 121); i++) {
@@ -708,13 +786,15 @@ export function canopy(c: GameCtx, radio = false) {
         const w = a.end - a.x;
         if (a.y === floor) {
           if (soil(g, "earth", a.x, a.y, w, 220, { size: 300 })) {
-            soil(g, biome === 3 ? "cave" : biome === 1 ? "castle" : "meadow", a.x, a.y - 5, w, 24, { size: 300 });
+            soil(g, groundSkin, a.x, a.y - 5, w, 24, { size: 300 });
             g.fillStyle = "#00000042"; g.fillRect(a.x, a.y + 19, w, 6);
             continue;
           }
         } else {
           const parts = Math.max(1, Math.round(w / 190));
-          if ([...Array(parts)].every((_, i) => fill(g, biome === 3 ? "platlava" : biome === 1 ? "platstone" : "platgrass", a.x + (i * w) / parts - 1, a.y - 8, w / parts + 2, 58))) continue;
+          let paintedAll = true;
+          for (let i = 0; i < parts; i++) if (!fill(g, ledgeSkin, a.x + (i*w)/parts - 1, a.y - 8, w/parts + 2, 58)) paintedAll = false;
+          if (paintedAll) continue;
         }
         slab(g, a.x, a.y, w, a.y === floor ? 170 : 39, "#53384a");
         slab(g, a.x, a.y - 5, w, 20, "#58c980");
@@ -747,7 +827,7 @@ export function canopy(c: GameCtx, radio = false) {
       if (a.hp > 0 && a.x >= camera - behind - 45 + glass.l && a.x <= camera + 720 * view + 50 - behind + extra()) {
         const x = a.x,
           v = a.y;
-        if (art(g, a.kind ? "hoverer" : "robot2", x, a.kind ? v : v + 46, a.kind ? 74 : 98, { at: a.kind ? 0.5 : 1, flip: !a.kind })) continue;
+        if (art(g, a.kind ? scout : sentry, x, a.kind ? v : v + 46, a.kind ? 74 : 98, { at: a.kind ? 0.5 : 1, flip: !a.kind })) continue;
         oval(g, x, v, 37, 29, a.kind ? "#764fa5" : "#c55763");
         for (const k of [-1, 1]) oval(g, x + k * 26, v - 12, 18, 19, "#a993cd");
         slab(g, x - 27, v - 8, 54, 18, "#241b40");
@@ -756,7 +836,7 @@ export function canopy(c: GameCtx, radio = false) {
     if (boss.hp > 0) {
       const x = boss.x,
         v = boss.y;
-      if (art(g, "robotguard", x + 10, v - 62, 300)) {
+      if (art(g, guardian, x, v - 62, 267)) {
         ring(g, x, v, 66, "#8dffea", boss.hp / (24 + level * 2));
         oval(g, x, v, 26, 26, "#ffc557"); oval(g, x, v, 13, 13, "#fff3b0");
       } else {
@@ -766,13 +846,13 @@ export function canopy(c: GameCtx, radio = false) {
       oval(g, x, v, 37, 37, "#ffc557");
       ring(g, x, v, 66, "#8dffea", boss.hp / (24 + level * 2));
       }
-      if (boss.timer < 0.8)
+      if (boss.timer < 0.8 && !signal && !salute && (boss.hp > 1 || !boss.stage))
         label(
           g,
-          radio ? (boss.stage % 2 ? T.canopyLow : T.canopyJump) : boss.stage % 2 ? "↓" : "↑",
+          boss.stage % 2 ? "↓" : "↑",
           x,
           v - 260,
-          radio ? 31 : 49,
+          49,
         );
     }
     for (const a of pods)
@@ -780,7 +860,7 @@ export function canopy(c: GameCtx, radio = false) {
         if (!art(g, "capsule", a.x, a.y, 92, { wide: true, alpha: a.open ? 0.6 : 1 })) oval(g, a.x, a.y, 41, 22, a.open ? "#317663" : "#473987");
         label(g, symbols[a.k], a.x, a.y, 31);
       }
-    for (const p of pits) if (soil(g, biome === 3 ? "lava" : "river", p.x, floor + 12, p.end - p.x, 182, { size: 280, ox: -clock * 20 })) { g.fillStyle = biome === 3 ? "#ff7a2c" : "#d9fbffaa"; g.fillRect(p.x, floor + 10, p.end - p.x, 5); for (const [u, d] of [[p.x, 1], [p.end, -1]]) { const s = g.createLinearGradient(u, 0, u + d * 30, 0); s.addColorStop(0, "rgba(20,10,16,.6)"); s.addColorStop(1, "rgba(20,10,16,0)"); g.fillStyle = s; g.fillRect(Math.min(u, u + d * 30), floor, 30, 116); } } // (the cut earth throws its shadow on it)
+    for (const p of pits) if (soil(g, pool, p.x, floor + 12, p.end - p.x, 182, { size: 280, ox: -clock * 20 })) { g.fillStyle = biome === 3 ? "#ff7a2c" : "#d9fbffaa"; g.fillRect(p.x, floor + 10, p.end - p.x, 5); for (const [u, d] of [[p.x, 1], [p.end, -1]]) { const s = g.createLinearGradient(u, 0, u + d * 30, 0); s.addColorStop(0, "rgba(20,10,16,.6)"); s.addColorStop(1, "rgba(20,10,16,0)"); g.fillStyle = s; g.fillRect(Math.min(u, u + d * 30), floor, 30, 116); } } // (the cut earth throws its shadow on it)
     for (const p of pits)
       if (hero.x > p.x - 235 && hero.x < p.end + 180) {
         label(g, "!", p.x + 48, floor - 42, 40, "#ffcd44");
@@ -792,7 +872,12 @@ export function canopy(c: GameCtx, radio = false) {
       for (let i = 0; i < convoy; i++) {
         const x = hero.x + 42 + i * 39,
           v = hero.y - 112 - droneHeight(i);
-        if (art(g, "e-beetle", x, v, 50, { rot: Math.PI / 2 + 0.1 * Math.sin(clock * 9 + i) })) continue;
+        if (salute > 0) {
+          const f = Math.min(1,(1.15-salute)*1.8);
+          line(g,x,v,x+(boss.x-x)*f,v+(boss.y-v)*f,"#67d9ff77",28);
+          line(g,x,v,x+(boss.x-x)*f,v+(boss.y-v)*f,"#fff8ae",8);
+        }
+        if (art(g, drone, x, v, 58, { rot: Math.PI / 2 + 0.1 * Math.sin(clock * 9 + i) })) continue;
         for (const side of [-1, 1]) {
           oval(g, x + side * 18, v + 6, 10, 8, "#ffc444");
           oval(g, x + side * 19, v - 9, 16, 3 + Math.cos(clock * 32) * 2, "#baffff");
@@ -811,10 +896,14 @@ export function canopy(c: GameCtx, radio = false) {
       oval(g, a.x, a.y, 15, 15, "#f97242");
       oval(g, a.x, a.y, 8, 8, "#ffea94");
     }
+    if (!retry && !signal && !clear && !salute && idle > 0.6 && hero.x < end - 470) {
+      const edge = pits.some(p => hero.x > p.x-112 && hero.x < p.x);
+      label(g,edge ? "↑" : "→", hero.x + 94 + 8*Math.sin(clock*5),hero.y-53,58,"#fff6bb");
+    }
     if (!retry) {
       g.save();
       g.translate(hero.x, hero.y);
-      g.scale(hero.face * 0.86, hero.duck ? 0.5 : 0.86);
+      g.scale(hero.face * 0.86, 0.86);
       runner(g, 0, 0, step > 0 || boost > 0 || hold || c.held("left") || c.held("right") ? clock : 0, "#fca746", { vy: hero.v, pose: hero.duck ? POSES.crouch : undefined });
       slab(g, 6, -65, 40, 15, "#89f6f2");
       g.restore();
@@ -825,7 +914,7 @@ export function canopy(c: GameCtx, radio = false) {
       for (let i = 0; i < signal.options.length; i++) {
         const x = caches[box],
           v = packY(i),
-          w = signal.options[i];
+          w = signal.options[(i+3-shift)%3];
         if (reveal && w !== signal.target) continue;
         if (reveal || (aimedCrate && i === focus)) ring(g, x, v, 65, reveal ? "#78ffbe" : "#ffcf57");
         slab(g, x - 55, v - 54, 110, 108, "#197f80");
@@ -833,17 +922,19 @@ export function canopy(c: GameCtx, radio = false) {
         c.item(g, w, signal.mode, x, v, 98, { box: 105, hl: +(c.hintOn && signal.target === w) });
       }
     g.restore();
-    if (soil(g, biome === 3 ? "lava" : "river", glass.l - 20, 868, glass.r - glass.l + 40, glass.b - 848, { size: 280, ox: -camera - clock * 20 })) { g.fillStyle = biome === 3 ? "#ffd06a" : "#d9fbff88"; g.fillRect(glass.l - 20, 866, glass.r - glass.l + 40, 4); }
+    if (soil(g, pool, glass.l - 20, 868, glass.r - glass.l + 40, glass.b - 848, { size: 280, ox: -camera - clock * 20 })) { g.fillStyle = biome === 3 ? "#ffd06a" : "#d9fbff88"; g.fillRect(glass.l - 20, 866, glass.r - glass.l + 40, 4); }
     else for (let x = first(40), j = 0; x < glass.r + 40; x += 40, j++) oval(g, x, 874 + Math.sin(clock * 5 + j) * 6, 38, 21, "#25b5c5");
     slab(g, 0, 160, 720, 59, "#123448", 0);
     label(g, "⚑ " + check + " / 3", 90, 190);
     slab(g, 189, 183, 328, 14, "#406572");
-    slab(g, 189, 183, (328 * hero.x) / end, 14, "#83eac3");
+    slab(g, 189, 183, clear ? 328 : (328 * hero.x) / end, 14, "#83eac3");
     label(g, rapid > 0 ? "✦ " + Math.ceil(rapid) : "◉ " + hits, 613, 190);
     if (zone) special(g);
+    if (heart > 0 && !signal) art(g, "pwheart", 112+130*heart, 231+355*heart, 50+32*Math.sin(heart*Math.PI));
 
-    if (clear) label(g, String(score), 360, 550, 37);
-    if (clear || retry) {
+    // Let the detonation clear before showing the score.
+    if (clear && clear < 1.42) label(g, String(score), 360, 550, 37);
+    if ((clear && clear < 1.42) || retry) {
       slab(g, 108, 430, 504, 86, "#162943");
       label(g, clear ? "★ ✓ ★" : "⚑", 360, 474, 34);
     }
@@ -929,6 +1020,7 @@ export function canopy(c: GameCtx, radio = false) {
       land,
       coat,
       signal,
+      shift,
       box,
       caches,
     }),

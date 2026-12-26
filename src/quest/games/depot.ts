@@ -236,10 +236,21 @@ export function depot(c: GameCtx, radio = false) {
     stride = 0;
     job = [];
   }
+  const maxHearts = c.lives;
+  let clean = 0, redeemed = 0, repair = 0;
   function deliver(i: number) {
     if (!call || i < 0) return;
     cable = s.m + delta[sockets[i]];
     const ok = i === wanted();
+    // Cash one earned lift medal only after four clean connections.
+    clean = ok ? clean + 1 : 0;
+    if (clean >= 4 && redeemed < medals.length && c.lives < maxHearts) {
+      redeemed++;
+      clean = 0;
+      repair = 1;
+      c.lives++;
+      c.sfx("power", { vol: 0.55 });
+    }
     c.answer(ok, X(cable), Y(cable));
     call = undefined;
     flash = 0.75;
@@ -266,7 +277,7 @@ export function depot(c: GameCtx, radio = false) {
       s.open = true;
       c.sfx("flip", { vol: 0.55 });
     } else c.sfx("power", { vol: 0.48 });
-    if (wired >= quota()) c.setPrompt({ say: "", sub: "▣ + ▣" });
+    c.setPrompt({ say: "", sub: "▣ + ▣" });
     c.fx.burst(X(s.m), Y(s.m), "#61fff2", 24);
     if (filled(s.b)) finishRoom();
   }
@@ -557,6 +568,25 @@ export function depot(c: GameCtx, radio = false) {
       }
       return;
     }
+    // A star aligned with exactly one crate requests a push from behind.
+    // Never pick between two possible loads or steer through another box.
+    let push = -1;
+    if (pads.includes(dest) && !s.b.includes(dest) && !stuck) {
+      for (let d = 0; d < 4; d++) {
+        const step = delta[d];
+        let box = dest - step;
+        while (!blocked(box) && !s.b.includes(box)) box -= step;
+        if (!s.b.includes(box) || blocked(box - step) || s.b.includes(box - step)) continue;
+        if (push >= 0) { push = -1; break; }
+        push = d;
+      }
+      if (push >= 0) {
+        const step = delta[push];
+        while (!s.b.includes(dest)) dest -= step;
+        dest -= step;
+        if (dest === s.m) return press(push);
+      }
+    }
     const cells = [s.m],
       paths = new Map<number, number[]>([[s.m, []]]);
     for (const a of cells)
@@ -566,6 +596,7 @@ export function depot(c: GameCtx, radio = false) {
         const path = [...paths.get(a)!, d];
         if (b === dest) {
           if (s.b.includes(b) && path.length > 1) path.pop();
+          if (push >= 0) path.push(push);
           job = path;
           return;
         }
@@ -580,6 +611,7 @@ export function depot(c: GameCtx, radio = false) {
     dt *= c.speed;
     clock = Math.max(0, clock - dt);
     pace -= dt;
+    repair = Math.max(0, repair - dt / c.speed);
     flash = Math.max(0, flash - dt);
     if (!call && !clock && !stuck && !clear && job.length) press(job.shift()!);
     if (read > 0) read = reading(c, read - dt);
@@ -761,6 +793,7 @@ export function depot(c: GameCtx, radio = false) {
       }
       if (!twin()) msg(g, stuck ? "←" : "▣ ➜ ◎", 320, 807, 38);
     }
+    if (repair > 0) art(g, "pwheart", 467, 180, 41);
     if (clear) {
       const count = history.length <= par ? 3 : undos === 0 ? 2 : 1;
       for (let i = 0; i < count; i++) art(g, "star", 360 + (i - (count - 1) / 2) * 68, 804, 61);

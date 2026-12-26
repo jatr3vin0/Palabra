@@ -523,12 +523,24 @@ export const burbujas: GameDef = mission({
       ctx.sfx("pop");
     };
 
+    const capacity = ctx.lives;
+    let heartUntil = 0, repairs = 0;
     const select = (i: number) => {
       if (phase !== "aim" || charge || ctx.over || miss || finale) return;
       charge = Number(rd.options[slotOf(i)] === rd.target);
       if (charge) {
         repeated = last === i ? repeated + 1 : 1;
         last = i;
+        // Two shells per load. Six successful breaks and six loads earn one repair.
+        if (!opening) {
+          ctx.setPrompt({ say: "" });
+          if (ctx.lives < capacity && repairs < 2 && Math.min(hits, ctx.progress + 1) >= 6 * (repairs + 1)) {
+            repairs++;
+            ctx.lives++;
+            heartUntil = ctx.t + 1;
+            ctx.sfx("magic", { vol: 0.52 });
+          }
+        }
       }
       ctx.answer(!!charge, cardX(i), CY, rd.target);
       ctx.fx.burst(cardX(i), CY, charge ? "#5effeb" : "#ff7844", charge ? 38 + ctx.combo * 3 : 63);
@@ -684,6 +696,9 @@ export const burbujas: GameDef = mission({
         if (!finale && grid[anchorRow]?.[target] != null) {
           const x = cx(anchorRow, target),
             y = cy(anchorRow);
+          if (charge && phase === "aim") {
+            ring(g, x, y, 43 + 16 * Math.sin(3 * ctx.t) ** 2, "#fff3a3", 5);
+          }
           ring(g, x, y, 32, "#112041", 9);
           ring(g, x, y, 32, ink, 5);
           ring(g, x, y, 36 + 4 * Math.sin(7 * ctx.t), "#ffffd7", 3);
@@ -776,6 +791,7 @@ export const burbujas: GameDef = mission({
             });
             ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, CY, 108, { box: 155, hl: +(ctx.hintOn && w === rd.target) });
           }
+        if (heartUntil > ctx.t) art(g, "pwheart", 360, 790 + 85 * (heartUntil - ctx.t), 95);
         if (charge && !seals) {
           const power = Math.floor((shots - Number(phase === "fly")) / 2) % 3;
           txt(g, power === 0 ? "✹" : power === 1 ? "❄" : "◈", 564, 819, {

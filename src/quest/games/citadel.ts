@@ -1,5 +1,5 @@
 // CONTRACT fixed: [] swappable: [beam lenses]
-import { art, floor } from "./paint";
+import { art, scene } from "./paint";
 import { stage } from "../stage";
 import { navigate } from "./listening";
 import { controls } from "./padStart";
@@ -36,6 +36,19 @@ export function siege(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const l = (c as GameCtx & { level?: number }).level ?? 1,
     arrival = 28 + Math.floor(l / 3) * 2;
+  // Each route visits its relays in order, from the player's lens toward the deck.
+  const [sky, wing, captain, rail, path] = ([
+    ["station","jetwhite","robot1","cubeteal",[0,3,4,7,8]],
+    ["snow","jetblue","robot2","icerock",[0,2,4,7,9]],
+    ["desert","jetred","warship","cubegold",[1,0,5,4,9,8]],
+    ["ruins","hoverer","robotguard","crystal",[0,2,3,6,7,9]],
+    ["volcano","alien3a","mothship1","redrock",[0,5,8,9,4,1,6]],
+    ["lagoon","alien1b","alien2b","gemblue",[1,3,5,7,9,6,2]],
+    ["peaks","shipviolet","alien1a","cubeviolet",[0,3,6,9,8,5,2,1]],
+    ["lab","robot2","spaceshield","ironball",[0,1,2,3,7,6,9,8]],
+    ["planet","alien2a","alien3b","gemviolet",[1,0,2,5,4,7,9,8,3]],
+    ["cyber","alien3b","bossalien","r-manastar",[0,3,4,7,8,9,6,5,2,1]],
+  ] as const)[l - 1];
   const foes: Foe[] = [],
     bolts: Bolt[] = [],
     shots: Bolt[] = [],
@@ -73,14 +86,19 @@ export function siege(c: GameCtx, radio = false) {
   const current = () => (core() ? 2 : hp[l % 2] ? l % 2 : 1 - (l % 2));
   const vulnerable = (a: Foe) => !a.ground || beam === !!a.badge;
   const sector = Math.min(4, Math.floor((l - 1) / 2));
-  const metal = ["#3c3464", "#1d486e", "#694443", "#37515a", "#472969"][sector];
   const glow = ["#68eeff", "#73ffaf", "#ffc952", "#ff7dc6", "#ffe672"][sector];
   let capture = 0,
     tapped = -1,
     pending = false,
     short = 0,
     finish = 0;
-  const nodes = Array.from({ length: 6 }, (_, j) => ({ x: (l + j) % 2 ? 38 : 682, y: 760 - j * 100 }));
+  const nodes = [{ x: 360, y: 465 }, ...path.map(n => ({
+    x: n % 2 ? 683 : 37, y: 681 - Math.floor(n / 2) * 104,
+  }))];
+  let focus = 1, freeze = 0, strike = -1;
+  const capacity = c.lives;
+  let linked = 0, repairs = 0, restored = 0;
+  const hop = 0.69 / path.length;
   const lastCue = new Map<string, number>();
   function cue(key: Parameters<GameCtx["sfx"]>[0], at: number, vol = 0.44, pitch = 0, gap = 145) {
     const now = performance.now();
@@ -90,6 +108,7 @@ export function siege(c: GameCtx, radio = false) {
   }
   function rebound(u: number) {
     capture = 1.27;
+    strike = t >= arrival ? current() : -1;
     nodes[0].x = u;
     nodes[0].y = 465;
   }
@@ -97,12 +116,12 @@ export function siege(c: GameCtx, radio = false) {
     if (capture <= 0) return;
     capture -= dt;
     for (let i = 1; i < nodes.length; i++) {
-      if (capture > 1.27 - i * 0.12) break;
+      if (capture > 1.27 - i * hop) break;
       const a = nodes[i - 1],
         b = nodes[i],
         u = b.x - a.x,
         v = b.y - a.y;
-      if (capture + dt > 1.27 - i * 0.12) cue(i % 2 ? "zap" : "glock", b.x, 0.44, i * 2);
+      if (capture + dt > 1.27 - i * hop) cue(i % 2 ? "zap" : "glock", b.x, 0.44, i * 2);
       for (const f of foes) {
         if (f.hp <= 0) continue;
         const q = clamp(((f.x - a.x) * u + (f.y - a.y) * v) / (u * u + v * v), 0, 1);
@@ -113,11 +132,30 @@ export function siege(c: GameCtx, radio = false) {
         c.fx.burst(f.x, f.y, glow, 15);
         if (f.ground) medals.push({ kind: 1, i: 0, x: f.x, y: f.y });
       }
-      for (const f of bolts) if (f.x > 0 && f.x < 720 && Math.abs(a.y + ((f.x - a.x) * v) / u - f.y) < 27) f.y = 1200;
+      for (const f of bolts) {
+        const q = clamp(((f.x - a.x) * u + (f.y - a.y) * v) / (u*u + v*v), 0, 1);
+        if (Math.hypot(a.x + q*u - f.x, a.y + q*v - f.y) < 27) f.y = 1200;
+      }
+    }
+    if (strike >= 0 && capture <= 0.53 && capture + dt > 0.53) {
+      const final = c.progress >= c.goal;
+      hp[strike] = final ? 0 : Math.max(strike === 2 ? 1 : 0, hp[strike] - 14 - rank * 3);
+      c.fx.burst(pos(strike), 308, glow, final ? 58 : 22);
+      cue(hp[strike] ? "anvil" : "boom", pos(strike), 0.76);
+      freeze = 0.048;
+      if (final) {
+        hp.fill(0);
+        finish = 1.55;
+        shots.length = bolts.length = foes.length = 0;
+        c.fx.confetti(720);
+      }
     }
   }
+  function fireLock() {
+    if (!crate) return switchGun();
+    if (tapped < 0) focusLens(crate.options[focus]);
+  }
   function switchGun() {
-    tapped = -1;
     beam = !beam;
     cue("flip", x);
   }
@@ -150,7 +188,7 @@ export function siege(c: GameCtx, radio = false) {
   }
   // Bullets wear down the armor bars. Ramming an enemy costs a heart at once.
   function hurt(ram = false) {
-    if (immune > 0 || (crate && (age < 3.8 || tapped >= 0))) return;
+    if (immune > 0 || crate || t < 5 * c.speed || finish > 0) return;
     immune = 1.6;
 
     rank = Math.max(0, rank - 1);
@@ -182,7 +220,9 @@ export function siege(c: GameCtx, radio = false) {
   function cargo(dt: number) {
     if (!radio) return;
     if (!crate && t >= next && c.progress < c.goal) {
+      if (c.progress === c.goal - 1 && t < arrival) return;
       crate = c.round(3);
+      focus = x < 240 ? 0 : x > 480 ? 2 : 1;
       age = 0;
       tapped = -1;
       shots.length = 0;
@@ -191,16 +231,26 @@ export function siege(c: GameCtx, radio = false) {
     }
     if (!crate) return;
     age += dt;
-    if (tapped >= 0) steer({ x: lens(tapped), y: 720 });
-    const i = crate.options.findIndex((_, i) => (tapped < 0 || tapped === i) && Math.abs(x - lens(i)) < 54);
-    if (!beam || i < 0 || i !== locked || (tapped < 0 && age < 3.8)) lock = 0;
-    else lock += dt;
+    if (tapped < 0) return;
+    const i = tapped;
+    steer({ x: lens(i), y: 705 });
+    if (Math.abs(x - lens(i)) > 40) return;
     locked = i;
-    if (lock < (tapped >= 0 ? 0.13 : 0.48)) return;
+    lock += dt;
+    if (lock < 0.14) return;
     tapped = -1;
     const ok = crate.options[i] === crate.target;
     c.answer(ok, lens(i), 465);
+    freeze = 0.048;
+    if (ok && c.progress >= c.goal) t = Math.max(arrival, t);
     if (ok) {
+      if (++linked === 4 && repairs < 2 && c.lives < capacity) {
+        // A rebuilt circuit can patch the ship twice per sortie.
+        c.lives++;
+        repairs++;
+        restored = 1.35;
+        cue("power",x);
+      }
       rebound(lens(i));
       rank = 2;
       charges++;
@@ -209,32 +259,42 @@ export function siege(c: GameCtx, radio = false) {
       for (const b of bolts) if (Math.abs(x - b.x) < 110) b.y = 1200;
     } else {
       rank = 0;
+      linked = 0;
       short = 0.75;
       immune = 1.15;
       c.fx.burst(x, y, "#ff4869", 24);
       aim(lens(i), 268, 0);
     }
     crate = undefined;
-    next = t + 1.4;
+    next = t + (ok ? 2.95 : 1.9) * Math.max(1,c.speed);
   }
   function update(dt: number) {
     if (c.over) return;
+    if (freeze > 0) { freeze -= dt; return; }
     dt *= c.speed;
     if (finish > 0) {
       finish -= dt;
+      capture = Math.max(0, capture - dt);
+      if (finish < 1.05 && finish + dt >= 1.05) {
+        c.fx.burst(360, 308, glow, 52);
+        cue("confetti", 360);
+      }
       if (finish <= 0) c.finish(c.progress >= c.goal);
       return;
     }
     t += dt;
+    restored = Math.max(0,restored-dt);
     short -= dt;
     chain(dt);
+    if (finish > 0) return;
     if (pending && charges && flash <= 0) pulse();
     immune -= dt;
     flash -= dt;
     gun -= dt;
     const u = +c.held("right") - +c.held("left"),
       v = +c.held("down") - +c.held("up");
-    if (u || v) steer({ x: x + u * 567 * dt, y: y + v * 567 * dt });
+    if (!crate && (u || v)) steer({ x: x + u * 567 * dt, y: y + v * 567 * dt });
+    if (crate && tapped < 0) steer({ x: lens(focus), y: 705 });
     const r = Math.min(1, (dt * 840) / Math.max(1, Math.hypot(tx - x, ty - y)));
     x += (tx - x) * r;
     y += (ty - y) * r;
@@ -268,20 +328,20 @@ export function siege(c: GameCtx, radio = false) {
     if (t < arrival - 3 && t > wave * 3.45 + 0.6) {
       const a = (wave * 3 + l) % 5;
       foes.push({ x: 88 + a * 135, y: 121, hp: 6, badge: wave % 2, ground: true, vx: 0, delay: 1.4 });
-      for (let i = 0; i < 3 + (l > 5 ? 1 : 0); i++)
+      for (let i = 0; i < (l === 1 ? 1 : l > 5 ? 4 : 3); i++)
         foes.push({
           x: 92 + i * 164,
           y: 141 - i * 69,
           hp: 2,
           ground: false,
-          vx: 90 * (wave % 2 ? 1 : -1),
+          vx: (l === 1 ? 0 : l === 2 || l === 4 ? 52 : 90) * ((wave + (l >= 3 ? i : 0)) % 2 ? 1 : -1),
           delay: 2 + i * 0.2,
         });
       if (sector >= 1 && wave % 2 === 0)
         foes.push({ x: a < 2 ? 643 : 77, y: 73, hp: 4, badge: 1 - (wave % 2), ground: true, vx: 0, delay: 1.85 });
       wave++;
     }
-    if (t >= arrival && (attack -= dt) <= 0) {
+    if (t >= arrival && (attack -= dt * c.calm) <= 0) {
       attack = core() ? 0.84 : 1.17;
       salvo++;
       cue(salvo % 2 ? "fire" : "swoop", 360, 0.61);
@@ -295,7 +355,7 @@ export function siege(c: GameCtx, radio = false) {
     }
     for (const a of foes) {
       if (a.hp <= 0) continue;
-      a.y += dt * (a.ground ? 116 : 187);
+      a.y += dt * c.calm * (a.ground ? 116 : l === 6 || l >= 9 ? 182 + 70*Math.sin(t*3) : 187);
       a.x += dt * (a.vx + (sector >= 2 && !a.ground ? 115 * Math.sin(a.y * 0.025) : 0));
       if (a.x < 39 || a.x > 681) {
         a.x = clamp(a.x, 39, 681);
@@ -309,14 +369,14 @@ export function siege(c: GameCtx, radio = false) {
       }
       if (!a.ground && Math.hypot(x - a.x, y - a.y) < 46) hurt(true);
     }
-    if (gun <= 0) {
+    if (gun <= 0 && short <= 0) {
       cue(beam ? "zapbig" : "blow", x, 0.31, rank, 290);
       gun = beam ? 0.068 : 0.16;
       const n = beam ? 0 : 2 + rank;
       for (let j = -n; j <= n; j++) shots.push({ x, y: y - 22, vx: j * 232, vy: -992 });
     }
     for (const s of shots) {
-      if (crate && s.y <= 534 && s.y > 398 && crate.options.some((_, i) => Math.abs(s.x - lens(i)) < 65)) {
+      if (crate && s.y <= 567 && s.y > 398 && (Math.abs(s.x-lens(0)) < 85 || Math.abs(s.x-lens(1)) < 85 || Math.abs(s.x-lens(2)) < 85)) {
         s.y = -99;
         continue;
       }
@@ -346,7 +406,7 @@ export function siege(c: GameCtx, radio = false) {
       if (t >= arrival && Math.abs(s.y - 308) < 37)
         for (let j = 0; j < 3; j++) {
           if (!hp[j] || (radio && j !== current()) || (j === 2 && !core()) || Math.abs(s.x - pos(j)) > 39) continue;
-          if (radio && j === 2 && c.progress < c.goal) {
+          if (radio && j === 2) {
             s.y = 0;
             continue;
           }
@@ -372,8 +432,8 @@ export function siege(c: GameCtx, radio = false) {
         fairy -= 1.2;
         continue;
       }
-      s.x += dt * s.vx;
-      s.y += dt * s.vy;
+      s.x += dt * c.calm * s.vx;
+      s.y += dt * c.calm * s.vy;
       if (crate && Math.abs(s.y - 465) < 67 && crate.options.some((_, j) => Math.abs(s.x - lens(j)) < 66)) {
         s.y = 1200;
         continue;
@@ -390,10 +450,10 @@ export function siege(c: GameCtx, radio = false) {
   function solve() {
     if (c.over) return;
     if (crate && age > 1.35) {
-      if (!beam) switchGun();
-      steer({ x: lens(crate.options.indexOf(crate.target)), y: 720 });
+      focusLens(crate.target);
       return;
     }
+    if (crate) return;
     if (t >= arrival !== beam) switchGun();
     const k = current();
     let dest =
@@ -409,9 +469,9 @@ export function siege(c: GameCtx, radio = false) {
   }
   function focusLens(word: Round["target"]) {
     const i = crate?.options.indexOf(word) ?? -1;
-    if (i < 0) return;
+    if (i < 0 || tapped >= 0) return;
     if (!beam) switchGun();
-    tapped = i;
+    focus = tapped = i;
     steer({ x: lens(i), y: 720 });
   }
   // Commit at pointer-down too. A same-frame pulse consumes the navigation intent.
@@ -419,39 +479,35 @@ export function siege(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#221c46";
     g.fillRect(0, 0, 720, 1000);
-    const W = stage.r - stage.l + 40, painted = floor(g, "metal", stage.l - 20, stage.t - 20, W, stage.b - stage.t + 40, { size: 300, oy: -t * 116 });
-    if (painted) { g.fillStyle = metal; g.globalAlpha = 0.42; g.fillRect(stage.l - 20, stage.t - 20, W, stage.b - stage.t + 40); g.globalAlpha = 1; }
-    if (painted) for (let i = 0; i < 6; i++) for (const j of [-1, 1]) {
-      const h = ((i * 226 + t * 116) % 1356) - 170;
-      for (let u = j < 0 ? 44 : 676; u > stage.l - 90 && u < stage.r + 90; u += j * 170) art(g, i % 2 ? "cubeviolet" : ["cubeteal", "cubeblue", "cubegold", "cubered", "cubeteal"][sector], u, h + (Math.abs(u - 360) > 400 ? 113 : 0), 96);
+    scene(g, sky, 0, {rise: 0.5 + 0.46 * Math.sin(t * 0.095)});
+    g.fillStyle = "#0b103365";
+    g.fillRect(stage.l,stage.t,stage.r-stage.l,stage.b-stage.t);
+    for (let i = 0; i < 6; i++) for (let j = -1; j <= 1; j += 2) {
+      const h = ((i * 210 + t * 116) % 1260) - 160;
+      for (let u = j < 0 ? 25 : 695; u > stage.l - 75 && u < stage.r + 75; u += j * 230)
+        art(g, rail, u, h, 83, {alpha: 0.68});
     }
-    for (let i = 0; !painted && i < 13; i++) {
-      const h = ((i * 89 + t * 116) % 1157) - 100,
-        a = 360 + 100 * Math.sin(i * (3 - sector * 0.5));
-      slab(g, a - 180, h, 360, 86, metal, 12);
-      for (const j of [-1, 1]) {
-        slab(g, a + j * 186 - 18, h, 36, 86, "#7f618b", 6);
-        line(g, a + j * 185, h + 10, a + j * 185, h + 65, "#ffad74", 5);
-        for (let u = j < 0 ? 2 : 652; u > stage.l - 70 && u < stage.r; u += j * 70) slab(g, u, h, 64, 76, u < 0 || u > 660 ? "#46335e" : "#654878", 9);
-      }
+    if (strike >= 0 && capture > 0 && capture < 0.54) {
+      const end = nodes[nodes.length-1];
+      line(g,end.x,end.y,pos(strike),308,glow,27);
+      line(g,end.x,end.y,pos(strike),308,"#fff",8);
     }
     for (let j = 1; j < nodes.length; j++) {
       const b = nodes[j],
         a = nodes[j - 1],
-        live = capture > 0 && capture <= 1.27 - j * 0.12;
+        live = capture > 0 && capture <= 1.27 - j * hop;
       if (live) {
         line(g, a.x, a.y, b.x, b.y, glow + "66", 28);
         line(g, a.x, a.y, b.x, b.y, glow, 14);
         line(g, a.x, a.y, b.x, b.y, "#fff", 5);
         ring(g, b.x, b.y, 42 + 10 * Math.cos(capture * 20), glow);
       }
-      slab(g, b.x - 27, b.y - 30, 54, 60, "#141639", 14);
-      oval(g, b.x, b.y, 18, 18, live ? glow : "#7c7593");
-      line(g, b.x, b.y, b.x + (b.x < 360 ? 32 : -32), b.y - 8, live ? "white" : glow, 11);
+      art(g,"cannon",b.x,b.y,65,{rot:b.x < 360 ? Math.PI/2 : -Math.PI/2});
+      if (live) ring(g,b.x,b.y,32,glow);
     }
     if (short > 0) ring(g, x, y, short * 245, "#ff4368");
     if (finish > 0)
-      for (let k = 0; k < 4; k++) ring(g, pos(2), 308, (1.06 - finish) * 471 + 30 * k, k % 2 ? glow : "#fff");
+      for (let k = 0; k < 4; k++) ring(g, pos(2), 308, (1.56 - finish) * 471 + 30 * k, k % 2 ? glow : "#fff");
     if (town)
       sites.forEach((s, i) => {
         if (blocks[i]) {
@@ -479,27 +535,27 @@ export function siege(c: GameCtx, radio = false) {
         line(g, a.x, a.y, a.x + 55 * Math.cos(d), a.y + 55 * Math.sin(d), "#ffad64", 16);
         }
         label(g, a.badge ? "↑" : "↗", a.x, a.y - 48, 26, vulnerable(a) ? "#afffca" : "#ff9861");
-      } else if (art(g, sector % 2 ? "hoverer" : "shipviolet", a.x, a.y, 74, { rot: sector % 2 ? 0 : Math.PI })) continue;
+      } else if (art(g, wing, a.x, a.y, 74, { rot: l < 4 || l === 7 ? Math.PI : 0 })) continue;
       else for (const j of [-1, 1]) line(g, a.x, a.y + 20, a.x + j * 33, a.y - 17, "#fa6988", 17);
       oval(g, a.x, a.y, 10, 10, "#fff3ae");
     }
     g.restore();
-    if (t >= arrival) {
+    if (t >= arrival && !finish) {
       if (!art(g, "platsteel", pos(0) + 157, 316, 470, { wide: true })) slab(g, pos(0) - 54, 237, 422, 125, "#877ab3", 48);
       for (let i = 0; i < 3; i++) {
         if (!hp[i]) continue;
         const a = i === 2 && !core() ? pos(0) + 157 : pos(i);
         const shut = i === 2 && !core();
-        if (art(g, i === 2 ? "bossalien" : "robotguard", a, 300, i === 2 ? 150 : 118, { alpha: shut ? 0.6 : 1 })) {
+        if (art(g, i === 2 ? captain : "robotguard", a, 300, i === 2 ? 150 : 118, { alpha: shut ? 0.6 : 1 })) {
           ring(g, a, 308, i === 2 ? 74 : 62, "#fff", hp[i] / (i === 2 ? 54 + l * 2 : 25 + l));
-          if (i === 2 && (shut || c.progress < c.goal)) label(g, "🔒", a, 350, 36);
+          if (i === 2 && (shut || c.progress < c.goal)) art(g,"lock",a,345,38);
           if (i === current()) ring(g, a, 308, i === 2 ? 84 : 72, "#afffca");
           continue;
         }
         oval(g, a, 308, 56, 56, "#17162f");
         oval(g, a, 308, 34, 34, shut ? "#615a94" : "#ff528b");
         ring(g, a, 308, 44, "#fff", hp[i] / (i === 2 ? 54 + l * 2 : 25 + l));
-        label(g, i === 2 && (!core() || c.progress < c.goal) ? "🔒" : "✦", a, 310, 36);
+        if (i === 2) art(g,"lock",a,310,38);
         if (i === current()) ring(g, a, 308, 53, "#afffca");
       }
     }
@@ -515,22 +571,23 @@ export function siege(c: GameCtx, radio = false) {
     oval(g, x, y, 18, 43, "#9953ee");
     oval(g, x, y - 11, 10, 20, "#c0fffa");
     }
-    if (immune > 0) ring(g, x, y, 61, "#9bfffb");
+    if (restored) art(g,"pwheart",x,y-92,52);
+    if (immune > 0 || crate) ring(g, x, y, 61, "#9bfffb");
     if (flash > 0) ring(g, x, y, (0.8 - flash) * 1140, "#fff", 1);
     slab(g, 12, 160, 696, 53, "#130f30", 17);
     for (let j = 0; j < 3; j++) slab(g, 59 + j * 40, 178, 34, 18, j < hull ? glow : "#40446e", 6);
-    label(g, "⚡ " + (rank + 1), 360, 188);
+    label(g, (beam ? "↑" : "↗") + " ×" + (rank + 1), 360, 188);
     label(g, t >= arrival ? "✦ " + hp.filter(Boolean).length : "⚑ " + Math.ceil(arrival - t), 605, 188);
     if (crate)
       crate.options.forEach((w, i) => {
         const a = lens(i);
-        if (locked === i && beam) line(g, x, y, a, 465, "#66fff4", 14);
-        ring(g, a, 465, 62, locked === i && beam ? glow : "#ffdb79");
+        if (tapped === i) line(g, x, y - 42, a, 533, "#66fff4", 14);
+        ring(g, a, 465, 62, focus === i ? glow : "#ffdb79");
         if (locked === i && beam) ring(g, a, 465, 71, "white", Math.min(1, lock / (tapped >= 0 ? 0.13 : 0.48)));
         c.item(g, w, crate!.mode, a, 465, 96, { hl: +(c.hintOn && crate!.target === w) });
-        label(g, "↑", a, 547, 34, beam ? "#75fff9" : "#ffad61");
+        if (focus === i) label(g, "↑", a, 552 + Math.sin(t*7)*6, 40, "#fff");
       });
-    label(g, (beam ? "↑" : "↗") + "  ◎ " + charges, 360, 846, 28);
+    label(g, "◎ " + charges, 360, 834, 28);
   }
   onSurge(c, () => {
     charges++;
@@ -542,7 +599,12 @@ export function siege(c: GameCtx, radio = false) {
     dir(d: string) {
       if (d === "up") switchGun();
       else if (d === "down") pulse();
-      else {
+      else if (crate) {
+        if (tapped < 0) {
+          focus = (focus + (d === "left" ? 2 : 1)) % 3;
+          cue("servo",lens(focus));
+        }
+      } else {
         tapped = -1;
         steer({ x: tx + (d === "left" ? -27 : 27), y: ty });
       }
@@ -550,16 +612,19 @@ export function siege(c: GameCtx, radio = false) {
     draw,
     update,
     solve,
-    act: switchGun,
+    act: fireLock,
     down(p: Pt) {
-      tapped = -1;
+      if (crate) {
+        if (tapped < 0) focus = p.x < 240 ? 0 : p.x > 480 ? 2 : 1;
+        return;
+      }
       if (p.y > 846) {
         if (p.x < 360) switchGun();
         else pulse();
       } else steer(p);
     },
     move(p: Pt) {
-      if (c.ptr.down && p.y < 846) steer(p);
+      if (c.ptr.down && !crate && p.y < 846) steer(p);
     },
     dbg: () => ({
       t,
@@ -580,7 +645,7 @@ export function siege(c: GameCtx, radio = false) {
       bolts,
       arrival,
       age,
-      live: !!crate,
+      live: !!crate, focus, tapped,
       lenses: [lens(0), lens(1), lens(2)],
       k: current(),
       boss: pos(current()),

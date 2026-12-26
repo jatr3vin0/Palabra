@@ -42,16 +42,25 @@ type Bug = {
 };
 export function descent(c: GameCtx, radio = false) {
   c.manualEnd = true;
-  let l = (c as GameCtx & { level?: number }).level ?? 1,
-    shape = (l - 1) % 5,
-    n = [12, 13, 16, 15, 12][shape],
-    open = shape === 1,
-    full = 35 + l * 2;
+  const l = c.level ?? 1, shape = l - 1;
+  const [land, core, invader, color, n] = ([
+    ["space","asteroid","alien1a","#58f5ff",12],
+    ["peaks","crystal","jetblue","#98ffb3",13],
+    ["mine","e-battery","e-beetle","#ffd574",16],
+    ["ruins","e-ufo","alien2a","#ff90c9",15],
+    ["deep","crab","jellyfish","#59e0ff",12],
+    ["station","mothship1","shipviolet","#ffd069",16],
+    ["planet","bossalien","alien3a","#ff99e0",15],
+    ["cyber","dragonblue","jetwhite","#81ffc0",16],
+    ["volcano","dragonred","jetred","#ffac60",18],
+    ["night","dragonviolet","bat","#e5acff",15],
+  ] as const)[shape];
+  const open = l === 2 || l === 7, full = 35 + l * 2;
+  const initialLives = c.lives;
+  let recoil = 0, impact = 0, active = false, repairs = 0, heart = 0;
   const remove = controls(c, "tunel", ["✹"]);
   let split = 0,
-    used = false,
     lap = 0,
-    warp = false,
     shield = false,
     chain = 0;
 
@@ -71,8 +80,6 @@ export function descent(c: GameCtx, radio = false) {
     flash = 0,
     kills = 0,
     drag = false;
-  const palette = ["#58f5ff", "#98ffb3", "#ffd574", "#ff90c9", "#ad9aff"];
-  const color = palette[shape];
   let rush = 0,
     rail = 0,
     tapped = -1,
@@ -100,7 +107,19 @@ export function descent(c: GameCtx, radio = false) {
     }
     if (rush <= 0.5 && rush + dt > 0.5) {
       spikes[wrap(rail + 1)] = spikes[wrap(rail - 1)] = 0;
-      c.sfx("jump");
+      recoil = 0.52;
+      impact = 0.055;
+      if (c.progress === c.goal) {
+        cue("boombig", 0.85);
+        for (const m of bugs) {
+          if (!m.alive) continue;
+          const p = point(m.a,m.d);
+          c.fx.burst(p.x,p.y,color,18);
+          m.alive = false;
+          kills++;
+        }
+        spikes.fill(0);
+      } else c.sfx("jump");
       c.fx.burst(360, 515, color, 24);
     }
   }
@@ -112,6 +131,21 @@ export function descent(c: GameCtx, radio = false) {
       b = angle(a) + (l >= 6 ? (1 - d) * 0.57 : 0);
     let x = Math.sin(b),
       y = -Math.cos(b);
+    if (l === 6) {
+      const scale = 0.96 / (Math.abs(x)+Math.abs(y));
+      x *= scale;
+      y *= scale;
+    }
+    if (l >= 8) {
+      const petals = l === 8 ? 4 : l === 9 ? 6 : 5;
+      const scale = 0.837 + 0.15 * Math.cos(petals*b);
+      x *= scale;
+      y *= scale;
+    }
+    if (l === 7) {
+      const arc = 4.5 * (a/(n-1)-0.5);
+      return { x:360+r*Math.sin(arc), y:490+r*Math.cos(arc) };
+    }
     if (open) {
       x = (2 * a) / (n - 1) - 1;
       y = 0.83 - 1.68 * Math.abs(x);
@@ -132,7 +166,15 @@ export function descent(c: GameCtx, radio = false) {
     if (shape === 4) y *= 0.6 + 0.72 * Math.abs(x);
     return { x: 360 + r * x, y: 522 + r * y };
   };
+  // The landscape viewport ends at 800. Reserve space for the full round
+  // picture, whose physical height follows the wider horizontal scale.
+  function socket(i: number) {
+    const pos = point(i, 0.82);
+    if (stage.wide) pos.y = clamp(pos.y, 316, stage.b - 116);
+    return pos;
+  }
   function turn(p: Pt) {
+    active = true;
     tapped = -1;
     let best = Infinity;
     for (let i = 0; i < n; i++) {
@@ -145,21 +187,10 @@ export function descent(c: GameCtx, radio = false) {
     }
   }
   function burst() {
-    if (dive && !used && l < 9 && !warp) {
-      cue("jet", 0.8);
-      warp = true;
-      l += 2;
-      shape = (l - 1) % 5;
-      n = [12, 13, 16, 15, 12][shape];
-      open = shape === 1;
-      full = 35 + l * 2;
-      spikes.length = n;
-      spikes.fill(0);
-      rays.length = 0;
-      lane = target = age = spawn = dive = 0;
-      vent = undefined;
-      charges = 1;
-
+    active = true;
+    if (vent && ports.includes(target)) {
+      tapped = target;
+      cue("servo", 0.42, point(target, 1).x);
       return;
     }
     if (dive) {
@@ -174,7 +205,6 @@ export function descent(c: GameCtx, radio = false) {
       return;
     }
     queued = false;
-    used = true;
     charges--;
     flash = 0.56;
     cue("thunder", 0.72);
@@ -184,7 +214,7 @@ export function descent(c: GameCtx, radio = false) {
     }
   }
   function damage() {
-    if (immune > 0 || (vent && (wait < 3.7 || tapped >= 0))) return;
+    if (immune > 0 || c.t < 5 || (vent && (!active || wait < 3.7 || tapped >= 0))) return;
     chain = 0;
     if (shield) {
       shield = false;
@@ -210,6 +240,7 @@ export function descent(c: GameCtx, radio = false) {
   function coolant(dt: number, k: number) {
     if (!radio) return;
     if (!vent && age > next && c.progress < c.goal) {
+      active = false;
       vent = c.round(3);
       rays.length = 0;
       wait = 0;
@@ -227,16 +258,21 @@ export function descent(c: GameCtx, radio = false) {
     }
     if (!vent) return;
     wait += dt;
-    if (k !== last || (tapped < 0 ? wait < 3.7 : tapped !== k || Math.abs(diff(lane, k)) > 0.1) || !ports.includes(k))
+    if (k !== last || tapped !== k || Math.abs(diff(lane, k)) > 0.1 || !ports.includes(k))
       hold = 0;
     else hold += dt;
     last = k;
-    if (hold < (tapped >= 0 ? 0.105 : 0.42)) return;
+    if (hold < 0.105) return;
     tapped = -1;
     const w = vent.target,
       ok = w === vent.options[ports.indexOf(k)];
-    const p = point(k, 0.82);
-    c.answer(ok, p.x, p.y);
+    const p = socket(k);
+    if (ok && c.combo === 2 && repairs < 2 && c.lives < initialLives) {
+      repairs++;
+      heart = 1;
+      c.lives++;
+    }
+    c.answer(ok, p.x, p.y, w);
     if (ok) {
       rush = 1;
       rail = k;
@@ -255,15 +291,21 @@ export function descent(c: GameCtx, radio = false) {
       charges = 0;
     }
     vent = undefined;
-    next = age + 2.05;
+    next = age + 2.45;
   }
   function update(dt: number) {
     if (c.over) return;
+    if (impact > 0) { impact -= dt; return; }
     dt *= c.speed;
+    recoil = Math.max(0, recoil-dt);
+    if (heart > 0) {
+      if (heart > 0.65 && heart-dt <= 0.65) cue("bell",0.42);
+      heart = Math.max(0,heart-dt);
+    }
     t += dt;
     broken -= dt;
     if (rush > 0) drill(dt);
-    if (queued && charges && bugs.some((m) => m.d > 0.45)) burst();
+    if (!vent && queued && charges && bugs.some((m) => m.d > 0.45)) burst();
     cooldown -= dt;
     split -= dt;
     const prev = lane;
@@ -275,6 +317,7 @@ export function descent(c: GameCtx, radio = false) {
     flash -= dt;
     cool -= dt;
     const v = +c.held("right") - +c.held("left");
+    if (v) active = true;
     if (tapped < 0 && v && Math.abs(diff(target, lane)) < 0.11) target = wrap(Math.round(lane) + v);
     const pace = dt * (tapped >= 0 ? 22 : 10);
     lane = wrap(lane + clamp(diff(target, lane), -pace, pace));
@@ -298,16 +341,19 @@ export function descent(c: GameCtx, radio = false) {
     }
     age += dt;
     coolant(dt, k);
+    // The climbers hold just inside the throat until the pilot commits.
+    if (vent && !active && tapped < 0) return;
     const waveLimit = radio ? Math.ceil((full * (c.progress + 1)) / c.goal) : full;
-    if (spawn < Math.min(full, waveLimit) && age > 1.18 + spawn * (1 - 0.024 * l) && cooldown <= 0) {
+    if (c.progress < c.goal && spawn < Math.min(full, waveLimit) && age > 1.18 + spawn * (1 - 0.024 * l) && cooldown <= 0) {
       cooldown = 0.92 - 0.022 * l;
       const a = (spawn * 5 + Math.floor(spawn / 3) * 2 + l) % n;
       bugs.push({
         a,
         d: 0.04,
         v: 0.174 + 0.008 * l + (spawn % 3) * 0.019,
-        kind: l >= 8 && spawn % 6 === 0 ? 2 : spawn % 4,
-        flip: spawn % 4 === 0 || (l >= 6 && spawn % 7 === 1) ? (spawn % 3 ? 1 : -1) : 0,
+        kind: l === 1 ? 0 : l === 2 ? 1 : l === 3 ? 2 :
+          l === 4 ? 1 + spawn % 2 : l === 5 ? 3 : l >= 8 && spawn % 6 === 0 ? 2 : spawn % 4,
+        flip: (l >= 4 && spawn % 4 === 0) || (l >= 6 && spawn % 7 === 1) ? (spawn % 3 ? 1 : -1) : 0,
         alive: true,
       });
 
@@ -387,7 +433,12 @@ export function descent(c: GameCtx, radio = false) {
     }
     retain(bugs, (m) => m.alive);
     retain(rays, (s) => s.alive && s.d > 0);
-    if (spawn === full && !bugs.length && (!radio || c.progress >= c.goal)) {
+    if (!bugs.length && (radio ? c.progress >= c.goal && rush <= 0 : spawn === full)) {
+      for (let i = 0; i < n; i++) {
+        if (l >= 2 && (i + l) % (l >= 8 ? 2 : 3) === 0) spikes[i] = 0.51;
+      }
+      spikes[rail] = 0;
+      rays.length = 0;
       dive = 0.01;
       c.sfx("flip");
 
@@ -400,7 +451,7 @@ export function descent(c: GameCtx, radio = false) {
       return;
     }
     if (vent && wait > 1.25) {
-      target = ports[vent.options.indexOf(vent.target)];
+      pin(vent.target);
       return;
     }
     let best = -99;
@@ -427,7 +478,7 @@ export function descent(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#0a0c27";
     g.fillRect(0, 0, 720, 1000);
-    const painted = scene(g, "space", [0, 3, 2, 1, 4][Math.min(4, Math.floor((l - 1) / 2))]);
+    const painted = scene(g, land, 0, {scroll: -t*5});
     if (painted) { g.fillStyle = "#070a2499"; g.fillRect(stage.l - 20, 0, stage.r - stage.l + 40, 1000); }
     if (stage.wide && !painted) for (let i = 0; i < 120; i++) oval(g, across(i * 211), 150 + ((i * 97) % 700), 2 + (i % 2), 2, "#9fb4ff66");
     const halo = g.createRadialGradient(360, 522, 9, 360, 522, 334);
@@ -468,6 +519,12 @@ export function descent(c: GameCtx, radio = false) {
 
       if (dive) oval(g, b.x, b.y, 16, 16, spikes[i] ? "#ff5575" : "#44ebad");
     }
+    if (!dive && (c.progress < c.goal || rush > 0.5)) {
+      const size = (l === 5 || l === 10 ? 113 : 84) - 36*recoil;
+      art(g, core, 360 + recoil*8*Math.sin(32*t), 522, size, {rot: Math.sin(t*2)*0.15});
+      ring(g,360,522,53+8*recoil,color,1-c.progress/c.goal);
+    }
+    if (heart > 0) art(g,"pwheart",360-232*(1-heart),220+300*heart,50+30*Math.sin(heart*Math.PI));
     for (const m of bugs) {
       const a = point(m.a, m.d),
         w = 10 + m.d * 15;
@@ -478,7 +535,7 @@ export function descent(c: GameCtx, radio = false) {
         label(g, m.kind === 2 ? "⚡" : "▲", b.x, b.y, 23);
       }
       if (m.kind === 1) ring(g, a.x, a.y, w + 5, "#ffa036");
-      if (art(g, m.kind === 2 ? "jellyfish" : `alien${m.kind === 1 ? 3 : 2}${t % 0.6 < 0.3 ? "a" : "b"}`, a.x, a.y, w * 2.7)) continue;
+      if (art(g, m.kind === 2 ? "jellyfish" : invader, a.x, a.y, w * 2.7, {rot:Math.sin(t*5+m.a)*0.18})) continue;
       for (const j of [-1, 1]) {
         line(g, a.x, a.y, a.x + j * w, a.y - w * 0.73, "#ff9275", 8);
         line(g, a.x, a.y, a.x + j * w, a.y + w * 0.73, "#fa4e94", 8);
@@ -492,11 +549,26 @@ export function descent(c: GameCtx, radio = false) {
       }
     if (flash > 0) ring(g, 360, 510, flash * 560, "#a6ffff");
     const p = point(lane, Math.max(0, 1 - dive / 3.3));
+    if (stage.wide) p.y = clamp(p.y, 254, stage.b - 54);
     if (vent) {
       // The small central sections of the lobed and triangular tubes compress
       // a normal lane. Render a short outrigger so the ship never hides the icon.
       for (const port of ports) {
-        const a = point(port, 0.82);
+        const a = socket(port);
+        if (stage.wide) {
+          // Dock beside a vertical port when the rim has no room behind it.
+          const dy = (p.y - a.y) * 0.56;
+          if (Math.abs(dy) < 83) {
+            const clearance = Math.sqrt(83*83 - dy*dy);
+            if (Math.abs(p.x - a.x) < clearance) {
+              const side = a.x < 144 ? 1 : a.x > 576 ? -1 : p.x < a.x ? -1 : 1;
+              const x = a.x + side * clearance;
+              line(g,p.x,p.y,x,p.y,color,4);
+              p.x = x;
+            }
+          }
+          continue;
+        }
         const d = Math.hypot(p.x - a.x, p.y - a.y);
         if (d >= 100) continue;
         const X = clamp(a.x + ((p.x - a.x) * 100) / Math.max(1, d), 39, 681);
@@ -527,12 +599,12 @@ export function descent(c: GameCtx, radio = false) {
     g.restore();
     if (vent && !dive)
       vent.options.forEach((w, i) => {
-        const a = point(ports[i], 0.82);
+        const a = socket(ports[i]);
         const muzzle = point(ports[i], 0.54);
         oval(g, muzzle.x, muzzle.y, 9, 9, "#ffee91");
         c.item(g, w, vent!.mode, a.x, a.y, 102, { hl: +(c.hintOn && w === vent!.target) });
         ring(g, a.x, a.y, 60, "#ffbd76", Math.min(1, wait / 3.7));
-        if (ports[i] === last && hold > 0) ring(g, a.x, a.y, 65, "#63fff8", hold / 0.42);
+        if (ports[i] === target) ring(g, a.x, a.y, 63 + Math.sin(t*6)*3, "#ffe264");
       });
     slab(g, 0, 149, 720, 51, "#141737", 12);
     label(g, "✦  " + kills + "   ◈ " + c.progress + " / " + c.goal, 182, 176);
@@ -551,8 +623,10 @@ export function descent(c: GameCtx, radio = false) {
     dir(d: string) {
       if (d === "up") burst();
       if (d === "right" || d === "left") {
+        active = true;
         tapped = -1;
-        target = wrap(Math.round(lane) + (d === "right" ? 1 : -1));
+        // Repeated key events on approach must not skip the rail before arrival.
+        target = wrap(d === "right" ? Math.floor(lane + 0.1) + 1 : Math.ceil(lane - 0.1) - 1);
       }
     },
     down(p: Pt) {
@@ -568,7 +642,7 @@ export function descent(c: GameCtx, radio = false) {
       shape,
       split,
       shield,
-      warp,
+      tapped,
       lane,
       charges,
       kills,

@@ -52,6 +52,10 @@ export function frost(c: GameCtx, radio = false) {
   const remove = controls(c, "nieve", ["↑", "↓"]);
   let read = 0;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const land = ["snow","camp","cave","mine","peaks","castle","jungle","station","volcano","palace"][level-1];
+  const terrain = ["platsnow","platwood","platstone","platwood","platcloud","platstone","platgrass","platsteel","platlava","platbrass"][level-1];
+  const guard = ["penguin","r-wolf","bat","horned1","snowman","pbknight","owlred1","robot1","horned3","horned2"][level-1];
+  const cuts = [[1,-1,1],[2,2,2],[-2,2,-2],[3,-1,3],[0,3,-3],[-3,-2,2],[1,3,-2],[-1,-3,3],[3,-3,0],[-3,1,3]][level-1];
   const zone = Math.floor((level - 1) / 2);
   const sky = ["#162544", "#103d51", "#241849", "#432548", "#411627"][zone];
   const ridge = ["#274872", "#266779", "#543d83", "#713960", "#802b43"][zone];
@@ -87,6 +91,9 @@ export function frost(c: GameCtx, radio = false) {
     shield = false,
     falls = 0;
   const stages = 5;
+  let chase:Foe|undefined, stop=0, combo=0, repairs=0;
+  const finalCall=()=>round===stages && c.progress===c.goal-1;
+  const emergency = () => finalCall() && foes.length===0;
   let supply: Round | undefined,
     boost = 0,
     voice = 0,
@@ -110,10 +117,11 @@ export function frost(c: GameCtx, radio = false) {
   }
   // Spread supplies across the ledge. A pilot camping one post must move
   // to a different picture after two deliveries, even across stage changes.
-  let lastPost = -1, run = 0;
+  let lastPost = -1, run = 0, post = -1;
   function stock(r: number) {
     if (!radio || supply || c.progress >= quota()) return;
     locked = -1;
+    chase=undefined;
     kick = false;
     supply = c.round(3);
     read = 3.2;
@@ -122,14 +130,13 @@ export function frost(c: GameCtx, radio = false) {
     const bar = ice[r];
     boxes.length = 0;
     for (const x of [bar.left + 78, (bar.left + bar.right) / 2, bar.right - 78]) boxes.push({ x, y: bar.y - 36 });
-    let post = supply.options.indexOf(supply.target);
+    post = supply.options.indexOf(supply.target);
     if (post === lastPost && run >= 2) {
       const other = (post + 1 + Math.floor(Math.random() * 2)) % 3;
       [boxes[post], boxes[other]] = [boxes[other], boxes[post]];
       post = other;
     }
-    run = post === lastPost ? run + 1 : 1;
-    lastPost = post;
+    // Count successful deliveries only. A miss cannot replenish a mined-out post.
     voice = 2;
   }
   function grab() {
@@ -140,13 +147,27 @@ export function frost(c: GameCtx, radio = false) {
       const w = supply.target,
         ok = w === supply.options[i];
       locked = -1;
-      c.answer(ok, b.x, screenY(b.y - 55));
+      c.answer(ok, b.x, screenY(b.y - 55), w);
+      stop=0.055;
+      combo=ok ? combo+1 : 0;
       if (ok) {
+        run=post===lastPost ? run+1 : 1;
+        lastPost=post;
+        if(combo>=3 && repairs<2 && c.lives<((c as GameCtx & {maxLives?: number}).maxLives ?? 3)){
+          c.lives++; combo=0; repairs++;
+          c.sfx("power");
+          c.fx.burst(hero.x,screenY(hero.y-32),"#ff839b",12);
+        }
+        if(c.progress===c.goal) {
+          c.sfx("thunder",{vol:0.6});
+          for(const ledge of ice) c.fx.burst(360,screenY(ledge.y-32),"#c6ffff",28);
+          for(let i=1;i<=3;i++) rolls.push({x:360,y:ice[i].y,dx:i%2?504:-504,dy:0,life:2,hits:3,marked:false});
+        }
         boost = 10;
         gust = 1.1;
         gustY = ice[shelf].y - 32;
         for (const a of foes)
-          if (a.ice === ice[shelf] && !a.gone) {
+          if ((a.ice === ice[shelf] || (combo>=3 && a.ice===ice[shelf-1])) && !a.gone) {
             a.snow = a.max;
             a.thaw = 6;
             c.fx.burst(a.x, screenY(gustY), "#72ddff", 14);
@@ -167,6 +188,7 @@ export function frost(c: GameCtx, radio = false) {
     }
   }
   function start() {
+    chase=undefined;
     hero.x = 360;
     hero.y = floor;
     hero.vx = hero.vy = 0;
@@ -182,20 +204,20 @@ export function frost(c: GameCtx, radio = false) {
     start();
     ice.length = foes.length = snow.length = shots.length = rolls.length = loot.length = 0;
     for (let i = 0; i < 4; i++) {
-      const edge = (i + round + level) % 2,
-        cut = i ? 112 + ((3 * i + level + round) % 4) * 34 : 0;
-      const bar = { left: 15 + (edge ? cut : 0), right: 705 - (edge ? 0 : cut), y: floor - i * 159 };
+      const side=i ? cuts[(i+round-2)%3]*(round%2 ? 1 : -1) : 0;
+      const cut=Math.abs(side)*68;
+      const bar={left:15+(side>0 ? cut:0), right:705-(side<0 ? cut:0), y:floor-i*159};
       ice.push(bar);
-      const n = i === 0 ? 2 : i === 3 || i === (round % 2) + 1 || level >= 6 ? 2 : 1;
+      const n = level===1 && round===1 ? 1 : i === 0 ? 2 : i === 3 || i === (round % 2) + 1 || level >= 6 ? 2 : 1;
       for (let j = 0; j < n; j++) {
-        const boss = i === 3 && !j && (round === stages || round === 3);
+        const boss = i === 3 && !j && (round === stages || round === 3 || (round===1 && (level===5 || level===10)));
         foes.push({
-          x: bar.left + (bar.right - bar.left) * (n === 1 ? 0.5 : j ? 0.83 : 0.17),
+          x: bar.left + (bar.right - bar.left) * (n === 1 ? (i ? 0.5 : 0.15) : j ? 0.83 : 0.17),
           ice: bar,
           dir: j ? -1 : 1,
           snow: 0,
           max: boss ? 6 : 3,
-          hp: boss ? 3 : 1,
+          hp: boss ? (level===10 && round===stages ? 4 : round===1 ? 2 : 3) : 1,
           attack: (level + round) % 3,
           angry: zone >= 2 && i === zone - 1 && !j,
           mark: i === 2 && !j,
@@ -218,7 +240,7 @@ export function frost(c: GameCtx, radio = false) {
   }
   setup();
   function damage() {
-    if (blink > 0 || clear || retry || c.over) return;
+    if (clock<5*c.speed || blink > 0 || clear || retry || c.over) return;
     blink = 1.6;
     if (shield) {
       shield = false;
@@ -230,6 +252,7 @@ export function frost(c: GameCtx, radio = false) {
     retry = 0.85;
   }
   function launch(a: Foe) {
+    stop=0.05;
     if ((a.hp ?? 1) > 1) {
       a.hp!--;
       a.snow = 0;
@@ -296,10 +319,10 @@ export function frost(c: GameCtx, radio = false) {
           a.gone = true;
           b.hits++;
           c.extraCoins += b.hits;
-          if (b.hits >= 2 && radio && !supply) c.say(b.hits >= 3 ? T.snowThree : T.chargeTwo);
+          if (b.hits >= 2 && radio && !supply && voice<=0) { c.say(b.hits >= 3 ? T.snowThree : T.chargeTwo); voice=1.8*c.speed; }
           if (b.hits >= 1) {
             potion = { x: a.x, y: a.ice.y - 32, kind: b.marked ? 3 : (round + launches) % 4, ttl: 6 };
-            if (radio && !supply && b.hits === 1) c.say(colors[potion.kind]);
+            if (radio && !supply && b.hits === 1 && voice<=0) { c.say(colors[potion.kind]); voice=1.8*c.speed; }
           }
           chain = Math.max(chain, b.hits);
           loot.push({ x: a.x, y: a.ice.y - 30 });
@@ -313,6 +336,7 @@ export function frost(c: GameCtx, radio = false) {
   }
   function update(dt: number) {
     if (c.over) return;
+    if(stop>0){stop-=dt;return;}
     dt *= c.speed;
     if (read > 0) {
       read = reading(c, read - dt);
@@ -341,6 +365,22 @@ export function frost(c: GameCtx, radio = false) {
         start();
       }
       return;
+    }
+    if (chase && !supply) {
+      if(chase.gone || !foes.includes(chase)) chase=undefined;
+      else {
+        const dy=chase.ice.y-hero.y, dx=chase.x-hero.x;
+        const cross=Math.abs(dy)>45;
+        const aim=cross ? 360-hero.x : dx;
+        if(Math.abs(aim)> (cross ? 28 : 104)) steer(aim<0?"left":"right");
+        else walking=0;
+        if(cross && ground>0 && Math.abs(aim)<104) steer(dy<0?"up":"down");
+        if(!cross) {
+          hero.dir=dx<0?-1:1;
+          if(chase.snow>=chase.max && throwTime<=0) {launch(chase);throwTime=0.26;}
+          else if(Math.abs(dx)<292 && throwTime<=0) fire();
+        }
+      }
     }
     walking -= dt;
     if ((duration -= dt) <= 0) power = -1;
@@ -401,11 +441,11 @@ export function frost(c: GameCtx, radio = false) {
         boost = 6;
         c.sfx("gate");
         c.fx.popup(360, screenY(hero.y - 80), "+5", "#fff");
-        if (radio && !supply) c.say(T.gateF);
+        if (radio && !supply && voice<=0) {c.say(T.gateF);voice=1.8*c.speed;}
       }
     }
-    if (!supply && !ride && voice <= 0 && c.progress < quota()) {
-      stock(shelf === 1 ? 2 : 1);
+    if (!supply && !ride && voice <= 0 && c.progress < quota() && (!finalCall() || !foes.length)) {
+      stock(emergency()?2:shelf===1?2:1);
       if (supply) return;
     }
     if ((firing || kick) && !supply) fire();
@@ -441,20 +481,26 @@ export function frost(c: GameCtx, radio = false) {
         }
       }
       if (a.snow >= a.max) continue;
+      if (supply && a.ice===ice[shelf]) continue;
       // Creatures slow down while a word is up, but they still walk and still bite.
-      a.x += (supply ? 0.45 : 1) * dt * a.dir * (a.snow ? 22 : (a.angry ? 120 : 70) + level * 4 + round * 6);
+      const surge=(level===3||level===4||level>=8) && Math.sin(clock*2.3+a.ice.y)>0.6;
+      const stride=surge?1.42:1;
+      a.x += stride*c.calm*(supply ? 0.45 : 1) * dt * a.dir * (a.snow ? 22 : (a.angry ? 120 : 70) + level * 4 + round * 6);
       if (a.x > a.ice.right - 33) a.dir = -1;
       if (a.x < a.ice.left + 33) a.dir = 1;
       if (!a.snow && Math.abs(hero.y - a.ice.y) < 51 && Math.abs(hero.x - a.x) < 42 && !(supply && locked >= 0)) damage();
       if (supply) continue;
-      if (a.max > 3 && a.timer > 1 && a.timer - dt <= 1 && !a.snow && radio) c.say(weather[a.attack ?? 0]);
-      if (a.max > 3 && !a.snow && (a.timer -= dt) <= 0) {
+      if (a.max > 3 && a.timer > 1 && a.timer - dt*c.calm <= 1 && !a.snow && radio && voice<=0) { c.say(weather[a.attack ?? 0]); voice=1.8*c.speed; }
+      if (a.max > 3 && !a.snow && (a.timer -= dt*c.calm) <= 0) {
         c.sfx(!a.attack ? "whoosh" : a.attack === 2 ? "growl" : "wind", { vol: 0.55 });
         if (!a.attack) {
           a.dir = hero.x > a.x ? 1 : -1;
           a.x = clamp(a.x + a.dir * 110, a.ice.left + 40, a.ice.right - 40);
         } else if (a.attack === 2 && foes.length < 8) foes.push({ ...a, hp: 1, max: 3, dir: -a.dir });
-        else shots.push({ x: a.x, y: a.ice.y - 26, speed: hero.x > a.x ? 161 : -161, life: 3 });
+        else {
+          shots.push({ x:a.x, y:a.ice.y-26, speed:hero.x>a.x?161:-161,life:3 });
+          if(level>=8) shots.push({x:a.x,y:a.ice.y-26,speed:hero.x>a.x?-114:114,life:3});
+        }
         a.attack = ((a.attack ?? 0) + 1) % 3;
         a.timer = 2.9;
       }
@@ -462,7 +508,7 @@ export function frost(c: GameCtx, radio = false) {
     for (const p of shots) {
       p.x += dt * p.speed;
       p.life -= dt;
-      p.y += dt * 167;
+      p.y += dt * 167*c.calm;
       if (foes.some((a) => a.snow === a.max && Math.hypot(p.x - a.x, p.y - a.ice.y + 33) < 42)) {
         p.life = 0;
         if (++saves % 2 === 0) shield = true;
@@ -556,7 +602,7 @@ export function frost(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    const painted = scene(g, zone === 4 ? "peaks" : "snow", [0, 4, 3, 1, 2][zone]);
+    const painted = scene(g, land, [0, 4, 3, 1, 2][zone]);
     for (let i = 0; !painted && i < more(11); i++) {
       const x = across(i * 149);
       g.fillStyle = i % 2 ? "#203b62" : ridge;
@@ -573,13 +619,15 @@ export function frost(c: GameCtx, radio = false) {
     g.scale(1, 0.77);
     for (const a of ice) {
       const parts = Math.max(1, Math.round((a.right - a.left) / 190)), w = (a.right - a.left) / parts;
-      if ([...Array(parts)].every((_, i) => fill(g, "platsnow", a.left + i * w - 1, a.y - 12, w + 2, 62))) continue;
+      let full=true;
+      for(let i=0;i<parts;i++) if(!fill(g,terrain,a.left+i*w-1,a.y-12,w+2,62)) full=false;
+      if(full) continue;
       slab(g, a.left, a.y, a.right - a.left, 23, "#417ec3");
       for (let x = a.left + 19; x < a.right - 9; x += 53)
         line(g, x, a.y, x, a.y + 23 + Math.abs(Math.sin(x) * 22), "#639cdb", 9);
       slab(g, a.left, a.y - 6, a.right - a.left, 15, "#dafaff");
     }
-    if (potion) drawText(g, "🧪", potion.x, potion.y, 34);
+    if(potion) art(g,"e-flask",potion.x,potion.y,52);
     if (power >= 0) slab(g, 16, 229, duration * 50, 9, ["#fc535c", "#58a8ff", "#ffdb55", "#58ffaa"][power], 4);
     if (gust > 0) {
       g.save();
@@ -591,14 +639,16 @@ export function frost(c: GameCtx, radio = false) {
       }
       g.restore();
     }
-    if (!gate && rolls.length) drawText(g, "🚪", 360, rolls[0].y - 79, 32);
+    if (!gate && rolls.length) art(g,"doorgold",360,rolls[0].y-55,94);
     if (boost > 0) drawText(g, "❄ ×2", 359, 258, 26, "#ffec8a");
     for (const p of loot) drawText(g, "✦", p.x, p.y, 41, "#ffde6d");
     for (const a of foes) {
       const x = a.x,
         y = a.ice.y - 33;
+      if(supply && a.ice===ice[shelf]) continue;
       oval(g, x, y + 23, 30, 9, "#162243");
-      const pic = a.max > 3 ? who(g, a.timer < 0.8 ? "ogro-7" : "ogro-1", x, y + 34, 136, clock, { flip: a.dir < 0 } as never) : art(g, a.angry ? "horned3" : a.mark ? "horned2" : "horned1", x, y + 34, 82, { at: 1, flip: a.dir < 0 });
+      if(chase===a) ring(g,x,y,46,"#ffdf75",4);
+      const pic = a.max>3 && (level===5 || level===10) ? art(g,level===5?"dragonblue":"dragonviolet",x,y+34,125,{at:1,flip:a.dir<0}) : a.max > 3 ? who(g, a.timer < 0.8 ? "ogro-7" : "ogro-1", x, y + 34, 136, clock, { flip: a.dir < 0 } as never) : art(g, a.angry ? "horned3" : a.mark ? "horned2" : guard, x, y + 34, 82, { at: 1, flip: a.dir < 0 });
       const fur = a.max > 3 ? "#a473f6" : a.angry ? "#ff8b29" : a.mark ? "#4476b8" : "#d84b61";
       if (!pic) {
       for (const k of [-1, 1]) {
@@ -648,11 +698,12 @@ export function frost(c: GameCtx, radio = false) {
       g.restore();
       if (shield || blink > 0) ring(g, hero.x, hero.y - 36, 43, shield ? "#ffc853" : "#bafeff99");
     }
+    if (supply && emergency()) art(g,"icerock",360,ice[3].y-48,106);
     if (supply)
       for (let i = 0; i < supply.options.length; i++) {
         const b = boxes[i],
           w = supply.options[i];
-        slab(g, b.x - 40, b.y - 86, 80, 73, "#28578c");
+        art(g,"ice",b.x,b.y-46,99);
         line(g, b.x, b.y - 12, b.x, b.y + 25, "#ffcf73", 4);
         c.item(g, w, supply.mode, b.x, b.y - 51, 96, { box: 100, hl: +(c.hintOn && w === supply.target) });
       }
@@ -676,12 +727,14 @@ export function frost(c: GameCtx, radio = false) {
     update,
     solve: pilot,
     dir(d: Dir) {
+      chase=undefined;
       locked = -1;
       steer(d);
     },
     plan,
     act: fire,
     down(p: Pt) {
+      chase=undefined;
       if (supply) {
         locked = -1;
         steer(p.x > hero.x ? "right" : "left");
@@ -693,6 +746,12 @@ export function frost(c: GameCtx, radio = false) {
           launch(a);
           return;
         }
+      let nearest=63;
+      for(const a of foes) {
+        const delta=Math.hypot(p.x-a.x,p.y-screenY(a.ice.y-33));
+        if(!a.gone && delta<nearest) {nearest=delta;chase=a;}
+      }
+      if(chase) {hero.dir=chase.x<hero.x?-1:1;return;}
       if (p.y < 880) {
         hero.dir = p.x > hero.x ? 1 : -1;
         fire();

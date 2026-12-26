@@ -1,4 +1,4 @@
-import { surround, stage } from "../stage";
+import { stage } from "../stage";
 import { art, fill, floor } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
@@ -43,9 +43,33 @@ export function chase(c: GameCtx, radio = false) {
     roads: number[][] = [],
     dist: number[][] = [];
   const hunters: Hunter[] = [];
-  const zone = Math.min(4, Math.floor((level - 1) / 2));
-  const walls = ["#437ee0", "#099b86", "#cf763d", "#ac53da", "#e14b78"];
-  const passages = [[6], [2, 10], [4, 8], [2, 6, 10], [2, 4, 8, 10]][zone];
+  // Six cross streets. Each digit marks a bridge through that wall (a = ten).
+  // The return trip rotates the lanes and mirrors the bridge pattern.
+  const bridges = [
+    ["2468a", "48", "48", "48", "48", "2468a"],
+    ["28a", "48", "26a", "26a", "48", "248"],
+    ["6", "48", "2a", "2a", "48", "6"],
+    ["246", "48", "68a", "246", "48", "68a"],
+    ["2a", "48", "6", "6", "48", "2a"],
+    ["28", "4", "6a", "26", "8", "4a"],
+    ["24a", "8", "46", "68", "4", "28a"],
+    ["6", "48", "28", "4a", "48", "6"],
+    ["2a", "8", "46", "68", "4", "2a"],
+    ["26", "8", "4a", "28", "4", "6a"],
+  ][level - 1];
+  const passages = [[6], [2,10], [4,8], [2,4,8,10], [6], [2,8], [4,10], [2,6,10], [2,4,6,8,10], [4,6,8]][level-1];
+  const lands = [
+    ["meadow","hedge"], ["desert","cubegold"], ["dungeon","stoneblock"],
+    ["water","cubeteal"], ["snow","ice"], ["wood","brick"],
+    ["cave","cubeviolet"], ["metal","slab1"], ["night","slab2"], ["lava","redrock"],
+  ];
+  const alcoves: number[] = [];
+  const gap = (u: number, v: number) => Math.hypot(X(u)-X(v),Y(u)-Y(v));
+  const vertical = () => (level + map) % 2 !== 0;
+  const guardian = level === 5 ? "dragonblue" : level === 10 ? "dragonred" : "";
+  const initialLives = c.lives;
+  let recovered = false, heart = 0, heartX = 0, heartY = 0;
+  let finishing = false, impact = 0, roar = 0;
   let source = -1,
     wave = 0,
     radius = 0;
@@ -78,21 +102,21 @@ export function chase(c: GameCtx, radio = false) {
   let lastBite = -Infinity, lastHunter = -Infinity;
   const pan = () => (X(a) - 360) / 440;
   function reset() {
+    finishing = false;
     source = -1;
     a = from = start;
     want = d = -1;
     elapsed = enemyT = fright = 0;
     grace = 2;
     dead = false;
-    hunters.splice(0, hunters.length, ...[6, 84, 0, 12].map((a) => ({ a, from: a, retreat: 0 })));
+    hunters.splice(0, hunters.length, ...[6, 84, 0, 12].slice(0, Math.min(4, 1 + Math.floor(level/2) + map - 1)).map((a) => ({ a, from: a, retreat: 0 })));
   }
   function open(n: number) {
     if (n < 0 || n >= N * N) return false;
-    const x = n % N,
-      r = Math.floor(n / N);
-    if (r % 2 === 0 || x === 0 || x === 12) return true;
-    if (x === 6) return r !== 3 && r !== 9;
-    return x % 2 === 0 && (x + r + map + level) % 3 !== 0;
+    const x = vertical() ? Math.floor(n / N) : n % N;
+    const r = vertical() ? n % N : Math.floor(n / N);
+    return r % 2 === 0 || x === 0 || x === 12 ||
+      bridges[r >> 1].includes((map === 1 ? x : 12 - x).toString(16));
   }
   let call: Round | undefined,
     fruit: number[] = [],
@@ -102,10 +126,10 @@ export function chase(c: GameCtx, radio = false) {
     if (!radio || call || c.progress >= Math.ceil((c.goal * map) / 2)) return;
     delay -= dt;
     if (delay > 0) return;
-    const options = [30, 34, 54, 62, 108, 112, 132, 140, 80, 88, 28, 36, 56, 60, 106, 114, 82, 86, 32, 136];
+    // Never put a word on a through route. Players turn into an alcove to bite.
     fruit = [];
-    for (const b of options.sort((m, n) => dist[a][m] - dist[a][n])) {
-      if ((bonus > 0 && dist[110][b] < 2) || dist[a][b] < 4 || !open(b) || fruit.some((u) => dist[u][b] < 5 || Math.hypot(X(u) - X(b), Y(u) - Y(b)) < 125)) continue;
+    for (const b of alcoves.sort((m,n) => gap(a,m)-gap(a,n))) {
+      if (gap(a,b)<130 || gap(110,b)<75 || fruit.some(u => gap(u,b)<125)) continue;
       fruit.push(b);
       if (fruit.length === 3) break;
     }
@@ -116,21 +140,37 @@ export function chase(c: GameCtx, radio = false) {
     call = c.round(3);
     read = 3.2;
     want = -1;
+    elapsed = 0;
+    from = a;
   }
-  // A first-timer meets one thing at a time: at level 1 the ghosts sleep until the first answer, 20 seconds at most.
   let answered = false;
-  const asleep = () => radio && level === 1 && map === 1 && !answered && t < 20;
-  function collect() {
-    if (!call || !fruit.includes(a)) return;
+  const asleep = () => radio && map === 1 && (t < 5 || (!answered && t < 9));
+  function collect(slot: number) {
+    if (!call) return;
     answered = true;
     const w = call.target,
-      ok = call.options[fruit.indexOf(a)] === w;
-    c.answer(ok, X(a), Y(a));
+      ok = call.options[slot] === w;
+    const bite = fruit[slot];
+    // One comeback per maze, earned by the third consecutive word after a miss.
+    if (ok && !recovered && streak === 2 && c.lives < initialLives) {
+      recovered = true;
+      c.lives++;
+      heart = 1;
+      heartX = X(bite);
+      heartY = Y(bite);
+    }
+    c.answer(ok, X(bite), Y(bite), w);
+    impact = 0.064;
     if (ok) {
       source = a;
       wave = 0;
-      radius = c.progress >= Math.ceil((c.goal * map) / 2) ? 9 : 4 + Math.min(3, streak);
-      fright = 8;
+      finishing = c.progress >= Math.ceil((c.goal * map) / 2);
+      radius = finishing ? 36 : 4 + Math.min(3, streak);
+      if (finishing) c.sfx(level === 10 ? "thunder" : "warp", { vol: 0.65 });
+      else c.sfx("swish", { vol: 0.38, pan: pan() });
+      // A shorter reversal late in the journey leaves a chase between calls.
+      fright = 6.3 - 0.27 * level;
+      if (guardian && !finishing) roar = 0.6;
       chain = 0;
       points += 500;
       streak++;
@@ -147,9 +187,15 @@ export function chase(c: GameCtx, radio = false) {
     ((delay = 1.25), (read = 0));
     reset();
     bonus = appear = 0;
+    recovered = false;
     perfect = true;
     runner = 0;
 
+    alcoves.length = 0;
+    for (const row of [3,9,5,7]) for (const col of [2,6,10,4,8]) {
+      const cell = vertical() ? col*N+row : row*N+col;
+      if (!open(cell)) alcoves.push(cell);
+    }
     dots.clear();
     stars.clear();
     t = 0;
@@ -178,10 +224,18 @@ export function chase(c: GameCtx, radio = false) {
   }
   setup();
   function catchUp() {
-    if (wait || grace > 0 || asleep()) return;
+    if (wait || (grace > 0 && !fright) || asleep() || finishing) return;
     for (const h of hunters) {
       if (h.retreat || h.a !== a) continue;
       if (fright) {
+        if (guardian && h === hunters[0]) {
+          // Repel the guardian to the opposite edge. Only the full wave can banish it.
+          h.from = h.a = a < 84 ? 168 : 0;
+          h.pause = false;
+          c.sfx("warp", { pan: pan(), vol: 0.44 });
+          c.fx.burst(X(a), Y(a), "#78ffda", 22);
+          continue;
+        }
         const k = Math.min(chain++, 3);
         points += 200 * 2 ** k;
         if (performance.now() - lastHunter > 140) {
@@ -206,6 +260,16 @@ export function chase(c: GameCtx, radio = false) {
     }
   }
   function move() {
+    if (call && want >= 0) {
+      const slot = fruit.indexOf(a + delta[want]);
+      if (slot >= 0) {
+        from = a;
+        d = want;
+        want = -1;
+        collect(slot);
+        return;
+      }
+    }
     if (want >= 0 && roads[a][want] >= 0) {
       d = want;
       want = -1;
@@ -239,12 +303,11 @@ export function chase(c: GameCtx, radio = false) {
     if (bonus > 0 && a === 110) {
       bonus = 0;
       points += 600;
-      fright = Math.max(fright, 3);
+      grace = Math.max(grace, 3);
       c.sfx("sparkle", { pan: pan() });
     }
-    collect();
     if (stars.delete(a)) {
-      fright = Math.max(fright, 3.7, 6.5 - 0.18 * level - map * 0.35);
+      grace = Math.max(grace, 3.6 - 0.12 * level);
       chain = 0;
       c.sfx("jump");
     }
@@ -261,7 +324,19 @@ export function chase(c: GameCtx, radio = false) {
   }
   function pulse(dt: number) {
     if (source < 0) return;
-    wave += dt * 7;
+    wave += dt * (finishing ? 11 : 7);
+    if (finishing) for (const h of hunters) {
+      if (h.retreat || dist[source][h.a] > wave) continue;
+      h.retreat = 3.4;
+      h.eye = h.a;
+      if (guardian && h === hunters[0]) {
+        c.fx.burst(X(h.a), Y(h.a), "#ffce59", 48);
+        c.sfx("boombig", {vol: 0.66});
+        impact = 0.07;
+      }
+      c.fx.burst(X(h.a), Y(h.a), "#8effee", 24);
+      c.sfx("pop", {vol: 0.45, pan: (X(h.a)-360)/440});
+    }
     for (const n of dots) {
       if (dist[source][n] > Math.min(radius, wave)) continue;
       dots.delete(n);
@@ -308,7 +383,12 @@ export function chase(c: GameCtx, radio = false) {
   }
   function update(dt: number) {
     if (c.over) return;
+    if (impact > 0) { impact -= dt; return; }
     dt *= c.speed;
+    if (heart > 0) {
+      if (heart > 0.6 && heart - dt <= 0.6) c.sfx("bell", {vol: 0.45});
+      heart = Math.max(0, heart - dt);
+    }
     if (wait) {
       wait = Math.max(0, wait - dt);
       if (!wait) {
@@ -327,9 +407,14 @@ export function chase(c: GameCtx, radio = false) {
       return;
     }
     t += dt;
+    roar = Math.max(0, roar - dt);
     bonus -= dt;
     if (source >= 0) {
       pulse(dt);
+      if (finishing) {
+        if (wave > 4 && hunters.every(h => h.retreat > 0)) complete();
+        return;
+      }
       if (complete()) return;
     }
     if (appear < 2 && !call && t > 8 + appear * 14) {
@@ -370,20 +455,27 @@ export function chase(c: GameCtx, radio = false) {
     const turn = plan(goal);
     if (turn) input(dirs.indexOf(turn));
   }
-  // Ordinary maze distances can run through a different fruit. Recompute the
-  // route for the selected destination with the other two choices blocked.
+  // Reuse the route field for a bite from either approach.
   const route = new Int16Array(169),
     queue = new Int16Array(169);
   function plan(goal: number) {
     if (wait || c.over) return;
     if (call && goal >= 0) {
       route.fill(999);
-      route[goal] = 0;
-      queue[0] = goal;
-      for (let i = 0, end = 1; i < end; i++) {
+      // A plate is in a wall. One final directional press bites it from the lane.
+      const bite = delta.indexOf(goal - a);
+      if (bite >= 0) return dirs[bite];
+      let end = 0;
+      for (const offset of delta) {
+        const u = goal + offset;
+        if (!open(u)) continue;
+        route[u] = 1;
+        queue[end++] = u;
+      }
+      for (let i = 0; i < end; i++) {
         const u = queue[i];
         for (const b of roads[u])
-          if (b >= 0 && route[b] === 999 && !fruit.includes(b)) {
+          if (b >= 0 && route[b] === 999) {
             queue[end++] = b;
             route[b] = route[u] + 1;
           }
@@ -412,8 +504,8 @@ export function chase(c: GameCtx, radio = false) {
         if (b !== goal && fruit.includes(b)) cost += 1200;
       }
       if (b === from) cost += 2;
-      if (stars.has(b)) cost -= 16;
-      if (fright < 0.8 && grace < 0.6 && !stars.has(b)) {
+      if (stars.has(b) && goal < 0) cost -= 16;
+      if (!asleep() && fright < 0.8 && grace < 0.6 && !stars.has(b)) {
         const danger = hunters.filter((h) => !h.retreat).map((h) => dist[b][h.a]);
         if (Math.min(...danger) < 5) {
           const star = Math.min(...Array.from(stars, (k) => dist[b][k]));
@@ -425,7 +517,7 @@ export function chase(c: GameCtx, radio = false) {
           cost += Math.max(0, 5 - escape(b, a, 1)) * 11;
         }
       }
-      if (fright < 0.65 && grace < 0.5 && !stars.has(b) && b !== goal)
+      if (!asleep() && fright < 0.65 && grace < 0.5 && !stars.has(b) && b !== goal)
         for (const h of hunters)
           if (!h.retreat) {
             const away = dist[b][h.a];
@@ -438,27 +530,24 @@ export function chase(c: GameCtx, radio = false) {
     }
     return dirs[turn];
   }
+  const counts = [0, 0, 0, 0];
   function draw(g: G) {
     g.fillStyle = "#0d132c";
     g.fillRect(0, 0, 720, 1000);
-    const land = [["meadow", "hedge"], ["dungeon", "stoneblock"], ["snow", "ice"], ["night", "slab2"], ["castle", "slab1"]][(zone + map - 1) % 5];
+    const land = lands[(level - 1 + (map === 1 ? 0 : 3)) % lands.length];
     floor(g, land[0], stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40, { size: 340, dim: 0.42 });
     slab(g, X(0) - 26, 189, X(N - 1) - X(0) + 52, 38, "#0d132cd9", 14);
     label(g, "⚑ " + map + " / 2", 96, 209, 22);
     label(g, String(points).padStart(6, "0"), 360, 209, 22, "#ffd271");
     label(g, "● " + dots.size, 618, 209, 22);
-    const counts = [0, 0, 0, 0];
+    counts.fill(0);
     for (const h of hunters) counts[quadrant(h.a)]++;
     const safe = counts.indexOf(Math.min(...counts));
-    surround(g, X(0) - 26, X(N - 1) + 26, 50, Y(0), Y(168), 40, (x, y) => {
-      if (fill(g, land[1], x - 25, y - 22, 50, 46)) return;
-      slab(g, x - 24, y - 21, 48, 42, walls[(zone + map - 1) % 5], 10);
-      slab(g, x - 19, y - 19, 38, 38, "#192555", 8);
-    }, 0.45);
+    slab(g, 31, 232, 658, 533, "#04132eb0", 24);
     for (let n = 0; n < 169; n++) {
       if (!roads[n].length) {
         if (!fill(g, land[1], X(n) - 26, Y(n) - 23, 53, 48)) {
-          slab(g, X(n) - 24, Y(n) - 21, 48, 42, walls[(zone + map - 1) % 5], 10);
+          slab(g, X(n) - 24, Y(n) - 21, 48, 42, "#437ee0", 10);
           slab(g, X(n) - 19, Y(n) - 19, 38, 38, "#192555", 8);
         }
       } else if (stars.has(n)) { if (!art(g, "star", X(n), Y(n), 46 + 4 * Math.sin(c.t * 5))) label(g, "★", X(n), Y(n), 42, "#ffde61"); }
@@ -485,6 +574,7 @@ export function chase(c: GameCtx, radio = false) {
     }
     for (let i = 0; i < hunters.length; i++) {
       const h = hunters[i];
+      if (finishing && h.retreat) continue;
       if (h.retreat) {
         const k = Math.min(1, (3.4 - h.retreat) / 1.9),
           q = h.eye ?? 84;
@@ -495,9 +585,15 @@ export function chase(c: GameCtx, radio = false) {
       if (asleep()) g.globalAlpha = 0.62;
       // The game is paused during the listening preview. Keep all cards readable.
       if (call && fruit.some((v) => Math.min(dist[h.a][v], dist[h.from][v]) <= 1)) g.globalAlpha = 0.17;
-      const color = fright ? (fright < 1 && Math.sin(t * 13) > 0 ? "white" : "#5195ef") : palette[i];
+      if (guardian && i === 0) {
+        if (fright) ring(g, 0, 0, 30 + 4*Math.sin(t*6), "#78ffda");
+        art(g, guardian, 0, h.a < N || h.from < N ? 7 : 0, 68 - roar * 22, { flip: X(h.a) < X(h.from), rot: Math.sin(t*5)*0.09 });
+        g.restore();
+        continue;
+      }
+      const color = fright ? (fright < 1 && Math.sin(t * 12) > 0 ? "white" : "#5195ef") : palette[i];
       if (fright) ring(g, 0, 0, 24 + Math.sin(t * 9) * 3, "#65fff3");
-      if (!(fright && fright < 1 && Math.sin(t * 13) > 0) && art(g, fright ? "germscared" : "germ" + ["yellow", "purple", "blue", "green"][i % 4], 0, -3, 56, { rot: Math.sin(t * 7 + i) * 0.14 })) { g.restore(); continue; }
+      if (!(fright && fright < 1 && Math.sin(t * 12) > 0) && art(g, fright ? "germscared" : "germ" + ["yellow", "purple", "blue", "green"][i % 4], 0, -3, 56, { rot: Math.sin(t * 7 + i) * 0.14 })) { g.restore(); continue; }
       g.save();
       g.rotate(t * (fright ? -4 : 2));
       for (let j = 0; j < 6; j++) {
@@ -511,7 +607,8 @@ export function chase(c: GameCtx, radio = false) {
       g.restore();
     }
     render(a, from, elapsed / rate);
-    if (grace) ring(g, 0, 0, 23, "#78ffda");
+    if (grace) ring(g, 0, 0, 26 + 2*Math.sin(t*6), "#78ffda");
+    if (impact > 0) g.translate(3*Math.sin(impact*100), -3);
     if (dead) label(g, "✹", 0, 0, 53);
     else {
       if (d >= 0) g.rotate([0, -Math.PI / 2, Math.PI / 2, 0][d]);
@@ -519,12 +616,28 @@ export function chase(c: GameCtx, radio = false) {
       oval(g, 0, 0, 20, 18, "#86f6b2");
     }
     g.restore();
+    // A directional bite can be made from any adjoining open lane.
+    if (call) for (const v of fruit) {
+      for (const step of delta) {
+        if (!open(v + step)) continue;
+        const k = 63 + 3 * Math.sin(c.t * 5);
+        const dx = step === 1 ? 1 : step === -1 ? -1 : 0;
+        const dy = step === N ? 1 : step === -N ? -1 : 0;
+        const x = X(v) + k*dx, y = Y(v) + k*dy;
+        for (const side of [-1,1]) line(g,x,y,x + 8*dx + side*7*dy,y + 8*dy + side*7*dx,"#98fff2",4);
+      }
+    }
     if (call)
       call.options.forEach((w, i) =>
         c.item(g, w, call!.mode, X(fruit[i]), Y(fruit[i]), 95, { box: 99, hl: +(c.hintOn && w === call!.target) }),
       );
-    if (fright) {
-      line(g, 241, 181, 241 + fright * 29, 181, "#6cdbff", 6);
+    if (heart > 0) {
+      const u = 1 - heart;
+      art(g, "pwheart", heartX + (104 - heartX) * u,
+        heartY + (225 - heartY) * u, 44 + 42 * Math.sin(u * Math.PI));
+    }
+    if (fright || grace) {
+      line(g, 241, 181, 241 + (fright || grace) * 29, 181, fright ? "#6cdbff" : "#78ffda", 6);
     }
   }
   onSurge(c, () => {

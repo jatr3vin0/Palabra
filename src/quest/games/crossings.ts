@@ -1,6 +1,6 @@
 // Crucigrama: climb out of the volcano on crossing words. Swipe through the letter wheel to spell the
 // word you hear; it slams into place as the next beam of the tower and you jump up before the lava comes.
-import { fill, floor, scene } from "./paint";
+import { art, fill, floor, scene } from "./paint";
 import { flying, POSES } from "../hero";
 import { shaped, stage as glass } from "../stage";
 import { onSurge } from "./surge";
@@ -36,9 +36,14 @@ const unit = 54,
 export function crossings(c: GameCtx) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1,
-    zone = Math.min(4, Math.floor((level - 1) / 2)),
+    map = Math.min(9, level - 1),
+    zone = [0,1,2,3,4,1,3,2,4,0][map],
+    ridge = ["volcano","lagoon","desert","jungle","cave","snow","ruins","peaks","space","castle"][map],
+    deck = ["wood","river","sunset","meadow","dungeon","snow","brick","marble","metal","lava"][map],
+    guard = ["torch","raft","r-windmill","owlred1","giant3","penguin","e-beetle","dragonblue","e-comet","dragonviolet"][map],
     look = LOOK[zone],
     bits = debris();
+  let hover = -1, dwell = 0, chain = 0, recoil = 0, ward = false, warning = -1, fuse = 0;
   let call: Round,
     need = "", // letters still to trace
     given = 0, // letters already filled in at the start of a long word
@@ -99,7 +104,7 @@ export function crossings(c: GameCtx) {
     tiles = shuffle([
       ...Array.from(need, (k) => ({ k, pop: 0, hot: 0 })),
       ...shuffle(Array.from("AEOSRNLTIMDCPB").filter((k) => !need.includes(k)))
-        .slice(0, Math.min(8 - need.length, Math.floor((level + 1) / 3)))
+        .slice(0, Math.min(8 - need.length, Math.max(3 - need.length, new Set(need).size === 1 ? 1 : 0, Math.floor((level + 1) / 3))))
         .map((k) => ({ k, pop: 0, hot: 0 })),
     ]);
     trace = [];
@@ -113,9 +118,18 @@ export function crossings(c: GameCtx) {
     given = Math.max(0, code.length - 7);
     need = code.slice(given);
     started = false;
+    hover = warning = -1;
+    dwell = fuse = 0;
+    ember = level >= 9 ? 1.45 : 2.5;
     dragging = false;
     place(code, code);
-    if (!round) cam.x = (code.length - 1) / 2;
+    // Keep the live beam readable immediately, even after a long crossing.
+    // Let the camera ease only through the spare room around its ends.
+    const b = last(), mid = cell(b, (code.length - 1) / 2);
+    const dx = Math.max(0, 5.55 - (b.flat ? code.length : 1) / 2);
+    const dy = Math.max(0, 2.9 - (b.flat ? 1 : code.length) / 2);
+    cam.x = round ? Math.max(mid.x - dx, Math.min(mid.x + dx, cam.x)) : mid.x;
+    cam.y = Math.max(mid.y - dy, Math.min(mid.y + dy, cam.y));
     deal();
     lava = Math.min(lava, 0.12);
     success = false;
@@ -124,7 +138,9 @@ export function crossings(c: GameCtx) {
     finger = undefined;
   }
   setup();
-  const spin = () => (zone === 1 || zone >= 3 ? turn : 0);
+  const spin = () => level === 1 || level === 5 ? 0 :
+    level === 2 ? Math.sin(turn) * 0.36 : level === 6 ? -turn :
+    level === 7 ? Math.sin(turn * 2) * 0.64 : turn;
   const reachR = () => (tiles.length > 6 ? 139 : 131);
   function spot(i: number): Pt {
     // Two opposed racks leave a full thumb of height per key on a short phone.
@@ -145,7 +161,8 @@ export function crossings(c: GameCtx) {
     c.answer(win, 360, 380);
     c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
     success = win;
-    wait = win ? (round + 1 >= c.goal ? 3 : 1.45) : 1.9;
+    wait = win ? (round + 1 >= c.goal ? 3 : 1.95) : 1.9;
+    warning = hover = -1;
     trace = [];
     dragging = false;
     if (win) {
@@ -158,6 +175,15 @@ export function crossings(c: GameCtx) {
       if (lava < 0.4) c.extraCoins += 2;
       c.sfx("jump", { vol: 0.46 });
       round++;
+      recoil = 1;
+      if (++chain % 3 === 0) {
+        ward = true;
+        c.sfx("guard", { vol: 0.5 });
+      }
+      if (level === 10 && round === c.goal) {
+        c.fx.burst(629, 236, "#ffe76b", 48);
+        c.sfx("boombig");
+      }
       shake = 0.3;
       jump = 0;
       hero.fx = hero.x;
@@ -165,6 +191,7 @@ export function crossings(c: GameCtx) {
       lava = 0.06;
       if (round >= c.goal) c.fx.confetti(c.W);
     } else {
+      chain = 0;
       red = 1;
       shake = 0.6;
       beams.pop();
@@ -199,7 +226,12 @@ export function crossings(c: GameCtx) {
     if (trace.length < need.length) return;
     if (trace.map((j) => tiles[j].k).join("") === need) return finish(true);
     // Full length and not the word: the lava jumps.
-    lava += 0.34;
+    chain = 0;
+    if (ward) {
+      ward = false;
+      lava += 0.14;
+      c.sfx("glass", { vol: 0.52 });
+    } else lava += 0.34;
     red = 0.6;
     shake = 0.4;
     next = 0.55;
@@ -211,13 +243,22 @@ export function crossings(c: GameCtx) {
   }
   function update(dt: number) {
     if (c.over) return;
+    // The two rows are collinear. Crossing a key is not a selection until
+    // the finger settles there or lifts. Diagonal passes can cross either row.
+    if (dragging && hover >= 0 && (dwell += dt) >= 0.065) {
+      const i = hover;
+      hover = -1;
+      add(i);
+    }
     dt *= c.speed;
+    recoil = Math.max(0, recoil - dt * 1.25);
     t += dt;
     next = Math.max(0, next - dt);
     red = Math.max(0, red - dt);
     shake = Math.max(0, shake - dt);
     hold = Math.max(0, hold - dt);
-    if (started && !dragging) turn += dt * (0.14 + level * 0.02) * (zone === 4 ? Math.sin(t * 0.3) * 1.6 : 1);
+    if (started && !dragging && !wait && hold <= 0)
+      turn += dt * c.calm * (0.14 + level * 0.02) * (level >= 9 ? Math.sin(t * 0.75) * 1.6 : 1);
     if (jump < 1 && jump + dt * 1.8 >= 1) c.sfx("landstone", { vol: 0.54 });
     jump = Math.min(1, jump + dt * 1.8);
     bits.update(dt);
@@ -245,15 +286,28 @@ export function crossings(c: GameCtx) {
       return;
     }
     if (!started) return;
-    if (hold <= 0) lava += dt / (44 - level * 1.8);
+    if (hold <= 0) {
+      const surge = level === 4 || level >= 8 ? 1 + Math.sin(t * 2) * 0.8 : 1;
+      lava += dt * c.calm * surge / (44 - level * 1.8);
+    }
     // Sparks cover one letter of the wheel for a moment. They never touch a letter in use.
-    if (zone >= 2 && zone !== 3 && hold <= 0 && (ember -= dt) <= 0) {
-      ember = 5.5 - level * 0.2;
-      const free = tiles.map((_, i) => i).filter((i) => !trace.includes(i));
-      if (free.length) {
-        const i = free[Math.floor(Math.random() * free.length)];
-        tiles[i].hot = 1.5;
-        sound("sizzle", i);
+    if (level >= 5 && hold <= 0 && !dragging) {
+      if (warning >= 0) {
+        if ((fuse -= dt * c.calm) <= 0) {
+          if (!trace.includes(warning)) {
+            tiles[warning].hot = level === 6 ? 1.65 : 1.25;
+            sound("sizzle", warning);
+          }
+          warning = -1;
+        }
+      } else if ((ember -= dt * c.calm) <= 0) {
+        ember = 5.5 - level * 0.2;
+        const free = tiles.map((_, i) => i).filter(i => !trace.includes(i));
+        if (free.length > 1) {
+          warning = free[Math.floor(Math.random() * free.length)];
+          fuse = Math.max(1, 0.75 * c.speed);
+          c.sfx("wind", { vol: 0.33 });
+        }
       }
     }
     if (lava >= 1) finish(false);
@@ -276,7 +330,7 @@ export function crossings(c: GameCtx) {
     g.save();
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 15, Math.cos(t * 83) * shake * 11);
     sky(g, ...look.sky);
-    const painted = scene(g, ["volcano", "lagoon", "desert", "jungle", "cave"][zone], 0, { bottom: 640 });
+    const painted = scene(g, ridge, 0, { bottom: 640 });
     const deep = cam.y * unit * 0.4;
     // crater walls slide past as you climb
     for (let i = -1; !painted && i < 6; i++) {
@@ -301,6 +355,15 @@ export function crossings(c: GameCtx) {
     g.fillStyle = look.hot;
     g.fillRect(-20, y + 4, 760, 620);
     for (let i = 0; i < 9; i++) oval(g, (i * 91 + t * 24) % 760, y + 24 + (i % 3) * 26, 26, 6, look.top + "aa");
+    // The sentinel gains ground with the tide and retreats with each completed beam.
+    const lastBlow = wait && success && round === c.goal;
+    const gx = 629 + 17 * Math.sin(t * 1.8) + recoil * 52;
+    const gy = 232 + 13 * Math.sin(t * 2.8) + shownLava * 107;
+    if (!lastBlow) {
+      art(g, guard, gx, gy, (level === 5 || level === 10 ? 139 : 88) * (1 - 0.35 * recoil));
+      if (level >= 5) ring(g, gx, gy, 64, look.top, Math.max(0, 1 - round / c.goal));
+    } else art(g, "r-hillflag", 626, 229, 124);
+    if (ward) art(g, "bigshield", 180, 211, 62);
     g.save();
     g.translate(360, 372);
     g.scale(scale, scale);
@@ -335,11 +398,7 @@ export function crossings(c: GameCtx) {
     const top = 372 + (Math.max(glass.free, 166) - 372) / scale + 125;
     const feet = Math.max(top, (jump < 1 ? hy : z.y - 26) - (win ? Math.abs(Math.sin(t * 7)) * 30 : 0));
     if (jump >= 1 || success) runner(g, Math.min(659, Math.max(61, jump < 1 ? hx : z.x)), feet, 0, "#18bbb6", { pose: win ? POSES.cheer : jump < 1 ? flying(f < 0.4 ? -300 : f < 0.65 ? 0 : 300) : undefined, face: z.x < a.x - 4 ? -1 : 1 });
-    if (win) {
-      const p = { x: z.x, y: feet + 26 };
-      line(g, p.x + 44, p.y - 26, p.x + 44, p.y - 130, "#e9e3d2", 6);
-      poly(g, "#ff5f5f", p.x + 46, p.y - 130, p.x + 104, p.y - 112 + Math.sin(t * 6) * 5, p.x + 46, p.y - 92);
-    }
+
     g.restore();
     g.restore();
     // picture
@@ -354,12 +413,12 @@ export function crossings(c: GameCtx) {
     floor(g, ["lava", "river", "sunset", "meadow", "dungeon"][zone], glass.l - 40, 602, glass.r - glass.l + 80, glass.b - 560, { size: 300, dim: zone ? 0.5 : 0.15 });
     if (glass.wide) {
       slab(g, 106, 605, 508, 386, look.rock, 72);
-      floor(g, "wood", 123, 619, 474, 356, { size: 300, dim: 0.33 });
+      floor(g, deck, 123, 619, 474, 356, { size: 300, dim: 0.33 });
     } else {
     oval(g, wheel.x, wheel.y + 6, 268, 190, "#00000066");
     oval(g, wheel.x, wheel.y, 262, 186, look.rock);
     g.save(); g.beginPath(); g.ellipse(wheel.x, wheel.y, 252, 178, 0, 0, 6.29); g.clip();
-    if (!floor(g, "wood", wheel.x - 256, wheel.y - 182, 512, 364, { size: 300, dim: 0.28 })) oval(g, wheel.x, wheel.y, 250, 176, "#ffffff14");
+    if (!floor(g, deck, wheel.x - 256, wheel.y - 182, 512, 364, { size: 300, dim: 0.28 })) oval(g, wheel.x, wheel.y, 250, 176, "#ffffff14");
     g.restore();
     }
     const pts = trace.map(spot);
@@ -376,8 +435,10 @@ export function crossings(c: GameCtx) {
       oval(g, p.x, p.y + 5, s, s * 0.96, "#00000077");
       oval(g, p.x, p.y, s, s * 0.96, on ? look.top : "#fff3d4");
       text(g, q.k, p.x, p.y + 2, s * 1.05, on ? "#7a2a1a" : "#4a2f5a", "#ffffff");
+      if (i === warning) ring(g, p.x, p.y, s + 4, "#ffb221", Math.min(1, fuse));
       if (q.hot > 0) ring(g, p.x, p.y, s - 4, "#ff551c", q.hot / 1.5);
       }, glass.wide ? 1.03 : 1.15);
+      if (c.hintOn && !on && q.k === need[trace.length]) ring(g, p.x, p.y, s + 6, "#59ffd4");
       if (keyed && i === cursor) ring(g, p.x, p.y, s + 9, "#ffffff");
     });
 
@@ -419,6 +480,7 @@ export function crossings(c: GameCtx) {
     solve,
     down(p: Pt) {
       keyed = false;
+      hover = -1;
       const i = near(p, glass.wide ? 97 : 78);
       if (i < 0) {
         if (p.y > 600) trace = [];
@@ -433,14 +495,21 @@ export function crossings(c: GameCtx) {
       if (!dragging) return;
       finger = p;
       // Small enough that sliding from one letter to the next but one never catches the letter between.
-      const i = near(p, 40);
-      if (i >= 0 && i !== trace[trace.length - 1]) add(i);
+      const i = near(p, glass.wide ? 86 : 40);
+      if (glass.wide) {
+        if (hover !== i) {
+          hover = i;
+          dwell = 0;
+        }
+      } else if (i >= 0 && i !== trace[trace.length - 1]) add(i);
     },
     up(p: Pt) {
       // Tapping letters one by one works too. A tap on the last letter takes it back; a short swipe is dropped for free.
       if (dragging) {
         const i = near(p, glass.wide ? 97 : 78);
         if (!fresh && i === trace[trace.length - 1] && i >= 0) undo();
+        else if (glass.wide && i >= 0 && i === hover) add(i);
+        hover = -1;
       }
       dragging = false;
       finger = undefined;

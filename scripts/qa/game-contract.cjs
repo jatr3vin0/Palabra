@@ -296,7 +296,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           act = false;
         if (!read && wait <= 0 && !saved) {
           const goal = c.progress >= c.goal ? { L: 4, x: 639 }
-            : blind && floor ? prizes.find(q => q.L === floor)
+            // The introductory scaffold has three live floors. Keep the
+            // fourth camper moving toward the highest available winch.
+            : blind && floor ? prizes.find(q => q.L === Math.min(prizes.length, floor))
             : prizes[blind ? 0 : pick()];
           if (clim) ay = lad < goal.L ? -1 : 1;
           else if (L !== goal.L) {
@@ -341,7 +343,8 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (state.read || state.wait > 0) hold(0, 0);
         else if (state.bonusTime > 0) hold(state.coins & 1 ? 1 : -1, 0);
         else {
-          const t = state.foes[blind ? 0 : pick()];
+          // The valve order now changes. Blind play still camps the physical left pipe.
+          const t = blind ? state.foes.reduce((a,b)=>a.x<b.x?a:b) : state.foes[pick()];
           const dx = t.x - state.x,
             near = Math.abs(dx) < 45;
           const danger = state.flame > state.x && state.flame - state.x < Math.max(65, (198 + state.v) * 0.33);
@@ -349,32 +352,34 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           hold(Math.abs(dx) > 17 ? Math.sign(dx) : 0, jump ? -1 : 0);
         }
       } else if (id === "comando") {
-        if (!state.fin) {
+        if (!state.fin && !state.read) {
           const jump = state.boss
             ? state.warning < 0.36
             : (state.sentry > state.x && state.sentry - state.x < 89) ||
               (state.boltY > 850 && state.bolt > state.x && state.bolt - state.x < 117);
           if (!state.vy && jump) input("up");
-          if (!state.boss && state.focus !== (blind ? 0 : pick())) input("right");
+          if (!state.boss && state.rb.length && state.focus !== (blind ? 0 : (pick() + state.shift) % choices)) input("right");
           else if (!state.read && state.wait <= 0 && state.cool <= 0) input();
         }
       } else if (id === "piramide") {
         const d = scene.plan(state.target < 0 ? -1 : state.marks[blind ? 0 : pick()]);
         if (d != null && d >= 0) input(["left", "up", "down", "right"][d]);
       } else if (id === "justa") {
-        const p = scene.plan(state.target < 0 || blind ? -1 : pick());
+        // Keep the no-answer flight and also try camping each of the three thermals.
+        const p = scene.plan(state.target < 0 ? -1 : blind ? (floor ?? -1) : pick());
         hold(p?.ax ?? 0, p?.down ? 1 : 0, p?.up && frames % 2 === 0);
       } else if (id === "excava") {
-        const d = scene.plan(state.kit ? state.bins[blind ? 0 : pick()] : -1);
+        const d = scene.plan(state.kit ? blind ? state.bins.find(j => j % 9 === 0) : state.bins[pick()] : -1);
         if (d != null) {
           input(["left", "up", "down", "right"][d % 4]);
           if (d >= 4) input();
         }
       } else if (id === "hamburguesa") {
-        const d = scene.plan(state.call ? (blind ? 0 : pick()) : -1);
+        const d = scene.plan(state.call ? (blind ? 0 : state.plates[pick()]) : -1);
         if (d != null) input(["left", "up", "down", "right"][d]);
       } else if (id === "arcoiris") {
-        const p = scene.plan(state.cache && !blind ? pick() : 0);
+        // Read the rotated rack for word play. Blind play camps the physical left.
+        const p = scene.plan(state.cache && !blind ? (pick() + state.shift) % 3 : 0);
         hold(p?.dx ?? 0, p?.dy ?? 0, !!p?.cast);
       } else if (id === "pompas") {
         const p = scene.plan(state.signal && !blind ? pick() : 0);
@@ -415,7 +420,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           if (pits.some(b => hero.x >= b.x && hero.x <= b.end))
             throw Error("Supply stop over pit");
           hold(0, 0);
-          if (!read) input(focus === (blind ? 0 : pick()) ? undefined : "up");
+          if (!read) input(focus === (blind ? (floor ?? 0) : (pick() + state.shift) % choices) ? undefined : "up");
         } else if (zone) {
           const delta = (zone === 1 ? ledgeX : 150 + 210 * ((room + level) % 3)) - px;
           hold(
@@ -503,7 +508,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         const flip = () => input(state.side ? "right" : "left");
         if (state.ready) input();
         else if (state.mode === "roll" && !state.burn) {
-          const hit = state.boss ? state.lock === 0 : blind ? state.u > 0.5 : state.want >= 0 && state.lock === pick();
+          const hit = blind ? state.u > 0.5 : state.want >= 0 && state.lock === (pick() + state.shift) % 3;
           if ((hit && (blind || state.clear)) || state.u > 0.96) flip();
         }
       } else if (id === "misiles") {
@@ -624,16 +629,20 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (Math.abs(gate - 148) < 127) dest = centre + (gateY > centre ? -105 : 105);
         if (bolts.some((b) => b.bad && b.x > x && b.x < x + 106 && Math.abs(b.y - dest) < 41))
           dest += dest < centre ? 72 : -72;
-        if (couriers.length && approach > 2.8) dest = blind ? couriers[0].y + 76 : couriers[pick()].y;
+        if (couriers.length && approach > 2.8) {
+          dest = blind ? couriers[0].y + 76 : couriers[pick()].y;
+          // Align the hull, then press the same dash key as the player.
+          if (!blind && Math.abs(y - dest) < 34) input();
+        }
         if (Math.abs(tx - 140) > 9) input(tx > 140 ? "left" : "right");
         if (Math.abs(ty - dest) > 9) input(ty > dest ? "up" : "down");
-        if (
+        if ((!couriers.length || blind) && (
           (bank === 2 && !state.missile) ||
           (bank === 3 && !state.spread) ||
           (bank === 4 && !state.beam) ||
           (bank === 5 && state.escort < 2) ||
           bank === 6
-        )
+        ))
           input();
       } else if (id === "modulo") {
         const { tx, ty, x, y, stage, total, age, gap, flight, open, live, listen, phase } = state;
@@ -647,18 +656,27 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         else if (!flight && (boss ? !phase && open <= 0 : live && !blind && listen > 3.2 && Math.abs(dest - y) < 18))
           input();
       } else if (id === "campanas") {
-        const { tx, t, end, cloud, bell, bx, turns, cycle, sparks, read, live, x, y } = state;
-        let dest = t >= end ? 360 + 213 * Math.sin((t - end + 0.36) * 1.4) : 360 + 232 * Math.sin(t * 1.1);
+        const { tx, t, cloud, bell, bx, turns, cycle, sparks, read, live, x, y, shift, tapped, focused } = state;
+        let dest = 360 + 232 * Math.sin(t * 1.1);
         if (cloud || bell) {
           dest = bx;
-          if (bell && live && !blind && turns % 3 !== pick() && cycle <= 0 && read > 1) input("up");
+          // Follow every bell. Also test bombing without choosing and committing each fixed face.
+          if (live && tapped < 0 && cycle <= 0 && read > 1) {
+            const station = blind ? floor : (pick() + shift) % 3;
+            if (station !== undefined && (!focused || turns % 3 !== station)) input("up");
+            else if (read > 4) input("down");
+          }
         } else if (sparks.some((b) => Math.hypot(b.x - x, b.y - y) < 90)) dest = x + (x > 360 ? -135 : 135);
         if (Math.abs(tx - dest) > 15) input(dest > tx ? "right" : "left");
-        if (frames % 137 === 0) input("down");
+        if (frames % 137 === 0 && (!live || (blind && floor === undefined))) input("down");
       } else if (id === "rayo") {
-        const { x, y, t, tx, k, live, age, beam, boss, arrival, lenses, charges, bolts } = state;
-        const lock = live && age > 1.35 && !blind;
-        if (beam !== (lock || t >= arrival)) input("up");
+        const { x, y, t, tx, k, live, age, beam, boss, arrival, charges, bolts } = state;
+        // Align the visible lens cursor, then explicitly fire. Steering never submits.
+        if (live && !blind && age > 3.3 && state.tapped < 0) {
+          if (state.focus === pick()) input();
+          else input((state.focus + 1) % 3 === pick() ? "right" : "left");
+        }
+        if ((!live || blind) && beam !== (t >= arrival)) input("up");
         let dest =
           t >= arrival
             ? boss + Math.cos((t - arrival) * (k === 2 ? 1.24 : 0.75)) * (k === 2 ? 52 : 33)
@@ -667,8 +685,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           if (charges && t >= arrival) input("down");
           else dest = x + (x > 365 ? -133 : 133);
         }
-        if (lock) dest = lenses[pick()];
-        if (Math.abs(dest - tx) > 14) input(dest > tx ? "right" : "left");
+        if ((!live || blind) && Math.abs(dest - tx) > 14) input(dest > tx ? "right" : "left");
       } else if (id === "tunel") {
         const { live, wait, lane, ports, n, open, spikes, dive, bugs, charges } = state;
         const diff = (a) => (open ? a - lane : ((a - lane + 1.5 * n) % n) - n / 2);
@@ -681,8 +698,11 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
             to = Math.round(b.a);
           }
         }
-        if (charges && !dive && bugs.some((m) => m.d > 0.78)) input();
-        if (live && !blind && wait > 1.28) to = ports[pick()];
+        if (charges && !dive && (!live || blind) && bugs.some((m) => m.d > 0.78)) input();
+        if (live && !blind && wait > 1.28) {
+          to = ports[pick()];
+          if (state.target === to && state.tapped < 0 && Math.abs(diff(to)) < 0.15 && wait >= 3.7) input();
+        }
         if (dive) to = spikes.findIndex((s) => !s);
         if (Math.abs(diff(to)) > 0.42) input(diff(to) > 0 ? "right" : "left");
       } else if (id === "ciempies") {
@@ -733,8 +753,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           const p = crystals[pick()];
           aim = Math.atan2(p.y - ship.y, p.x - ship.x);
         }
-        if (!clear && !dead) {
-          if (
+        if (!clear && !dead && !state.finale) {
+          if (!blind && live && warm < 1.6 && state.selected === pick() && state.chosen < 0) input();
+          else if (
             immune < 0.3 &&
             warp &&
             (rocks.some((r) => distance(r) < [19, 35, 57][r.size] + 58) ||
@@ -747,9 +768,11 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         const { x, y, wells, gate, live, unlocked, targets, immune, t } = state;
         const dest = unlocked
           ? gate
-          : live && !blind
-            ? wells[pick()]
-            : { x: 360 + 200 * Math.cos(t), y: 430 + 120 * Math.sin(t) };
+          : state.relay
+            ? state.relay
+            : live && (!blind || floor !== undefined)
+              ? wells[blind ? floor : pick()]
+              : { x: 360 + 200 * Math.cos(t), y: 430 + 120 * Math.sin(t) };
         if (targets.some((f) => f.age > 0 && Math.hypot(f.x - x, f.y - y) < 105) && !immune) input();
         if (frames % 3 === 0) {
           if (Math.abs(x - dest.x) > 8) input(dest.x > x ? "right" : "left");
@@ -765,12 +788,15 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (hazard) x = ship.x + (ship.x > 360 ? -130 : 130);
         if (railClock < 1.6 && railX && Math.abs(x - railX) < 85) x = railX + (railX > 360 ? -115 : 115);
         if (state.target >= 0 && correction <= 0 && approach > 1.5) {
-          x = blind ? 240 : 120 + 240 * pick();
-          y = 728;
+          // Keep the between-lane drift probe and also commit each fixed station.
+          const station = blind ? floor : (pick() + state.shift) % choices;
+          x = station === undefined ? 240 : 120 + 240 * station;
+          y = 701;
+          if (station !== undefined && state.targetLane < 0 && approach >= 4 && Math.abs(tx - x) < 22) input();
         }
         if (Math.abs(x - tx) > 15) input(x > tx ? "right" : "left");
         if (Math.abs(y - ty) > 15) input(y > ty ? "down" : "up");
-        if (state.focus >= 4 && hazard) input();
+        if (state.target < 0 && state.focus >= 4 && hazard) input();
       } else if (id === "frases") {
         const { age, words, tiles, cursor, filled, wait, cooling } = state;
         if (wait <= 0 && cooling <= 0 && frames % 4 === 0) {
@@ -822,17 +848,11 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           const k = live >= 0 ? live : blind ? (lane === 2 ? paid.findLastIndex((x) => !x) : paid.findIndex((x) => !x)) : wrong ? (request + 1) % route.length : request;
           if (k >= 0) {
             const j = route[k][live < 0 ? 0 : paths[k].length];
-            input(
-              cursor % size !== j % size
-                ? cursor % size < j % size
-                  ? "right"
-                  : "left"
-                : cursor !== j
-                  ? cursor < j
-                    ? "down"
-                    : "up"
-                  : null,
-            );
+            // The long street runs down the screen when the phone turns.
+            const across = cursor % size !== j % size;
+            const vertical = state.turned ? across : !across;
+            const forward = across ? cursor % size < j % size : cursor < j;
+            input(cursor === j ? null : vertical ? (forward ? "down" : "up") : (forward ? "right" : "left"));
           }
         }
       } else if (id === "crucigrama") {
@@ -1018,7 +1038,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       } else if (id === "invasores") {
         if (state.loading) {
           // Keep firing and weaving between the depots when ignoring calls.
-          const aim = blind ? 245 + 24 * Math.sin(frames / 23) : 133 + 227 * pick();
+          const aim = blind
+            ? floor === undefined ? 245 + 24 * Math.sin(frames / 23) : 133 + 227 * floor
+            : 133 + 227 * pick();
           if (controller) {
             if (Math.abs(aim - state.x) > 32 && Math.abs(state.aim - state.x) < 5)
               dir(aim > state.x ? "right" : "left");
@@ -1073,7 +1095,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         c.fx.update(1 / 60);
       }
     }
-    if (id === "invasores" && blind) {
+    if (id === "invasores" && blind && floor === undefined) {
       if (speech.length < 2 || speech.some((s, i) => i && Math.abs(s.time - speech[i - 1].time - 6) > 0.05))
         throw Error("Expected unanswered reminders every six seconds");
     }
@@ -1145,11 +1167,14 @@ if (require.main === module)
           // Full release sweep also exercises stress, blind, wrong and gamepad play between milestones.
           if (process.env.LEVELS === "1-10" || [1, 5, 10].includes(level)) {
             for (const pack of ["long", "short", "text"]) cases.push({ id, level, test: "B", pack });
-            // Keep the shuffled first-option probe and also camp each physical winch floor.
+            // Keep the existing blind probes and camp each thermal or winch floor.
+            if (id === "justa" || id === "invasores" || id === "neon" || id === "campanas" || id === "escuadron")
+              for (const floor of [0, 1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
+            if (id === "selva") for (const floor of [1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "conecta") cases.push({ id, level, test: "C", pack: "normal", lane: 2 });
-            if (id === "zona" || id === "carrera" || id === "escalada" || id === "columnas" || id === "pildoras")
+            if (id === "zona" || id === "carrera" || id === "escalada" || id === "bloques" || id === "columnas" || id === "pildoras" || id === "gemas")
               for (const lane of [0, 2]) cases.push({ id, level, test: "C", pack: "normal", lane });
             for (const test of ["C", "D", "E"]) cases.push({ id, level, test, pack: "normal" });
           }

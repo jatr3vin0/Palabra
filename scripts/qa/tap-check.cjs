@@ -82,11 +82,11 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                   };
                   // One market wave announces several parcels. The coach replaces
                   // say during setup. Follow subsequent calls as phone-check does.
-                  if(id==="bandejas" || id==="frases" || id==="ahorcado" || id==="adivina"){
+                  if(id==="crucigrama" || id==="bandejas" || id==="frases" || id==="ahorcado" || id==="adivina"){
                     let dispatch=n.say;
                     Object.defineProperty(n,"say",{configurable:true,get(){return dispatch;},set(fn){
                       dispatch=function(line){
-                        if (id === "frases" || id === "ahorcado" || id === "adivina") W.sentence = line;
+                        if (id === "crucigrama" || id === "frases" || id === "ahorcado" || id === "adivina") W.sentence = line;
                         const parcel=W.cards?.find(w=>w.es===line);
                         if(parcel)W.t=parcel.id;
                         return fn.apply(this,arguments);
@@ -114,7 +114,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                     if (c && c.isConnected && !(id==="conecta" && m==="p2w")) {
                       const k = g.getTransform(),
                         bb = c.getBoundingClientRect();
-                      if (id === "adivina" || id === "deletrea") W.board = [
+                      if (id === "crucigrama" || id === "adivina" || id === "deletrea") W.board = [
                         bb.left + k.e * bb.width / c.width, bb.top + k.f * bb.height / c.height,
                         k.a * bb.width / c.width, k.d * bb.height / c.height,
                       ];
@@ -136,7 +136,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             { id, level },
           );
           await p.waitForTimeout(id==="parejas"?1550:5500);
-          if (id === "columnas" || id === "pildoras") {
+          if (id === "columnas" || id === "pildoras" || id === "bloques" || id === "gemas") {
             // Rotate the suspended piece before answering. A rotation must
             // never spend the center picture, even if it happens to match.
             await p.locator('#arcade-controls [data-dir="up"]').tap();
@@ -163,6 +163,36 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             await p.waitForTimeout(1700);
           }
           let taps = 0;
+          if (id === "crucigrama") {
+            // The picture is the clue. Spell the spoken suffix using the moving
+            // rack, including separate copies of repeated letters.
+            const heard = await p.evaluate(() => W.sentence);
+            if (!heard) throw Error("Missing crossword call");
+            const spelling = heard.toLocaleUpperCase("es").normalize("NFC")
+              .replace(/[ÁÉÍÓÚÜ]/g, ch => "AEIOUU"["ÁÉÍÓÚÜ".indexOf(ch)])
+              .replace(/[^A-ZÑ]/g, "").slice(-7);
+            for (const letter of spelling) {
+              await p.waitForTimeout(350);
+              // The red rim temporarily locks a key. Wait for that exact
+              // letter to cool, and still fail if no unused copy exists.
+              await p.waitForFunction(k => {
+                const copies = __quest.session().scene.dbg().tiles.filter(q => q.k === k && !q.on);
+                if (!copies.length) throw Error("Missing crossword tile " + k);
+                return copies.some(q => !q.hot);
+              }, letter, { timeout: 3000 });
+              const point = await p.evaluate(k => {
+                const tile = __quest.session().scene.dbg().tiles.find(q => q.k === k && !q.on && !q.hot);
+                if (!tile) return null;
+                const [x,y,sx,sy] = W.board;
+                return [x + sx * tile.x, y + sy * tile.y];
+              }, letter);
+              if (!point) throw Error("Missing crossword tile " + letter);
+              await p.touchscreen.tap(...point);
+              taps++;
+            }
+            await p.waitForTimeout(200);
+            if (!await p.evaluate(() => W.ans.length === 1 && W.ans[0])) throw Error("Beam did not land");
+          }
           if (id === "adivina") {
             // Use the spoken spelling, displayed letter and spinning indicator only.
             // Start a frozen dial by touching the clue, then stop each wheel in turn.
@@ -259,17 +289,17 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
               await p.waitForTimeout(110);
             }
           }
-          for (let k = 0; id !== "parejas" && id !== "deletrea" && id !== "frases" && id !== "ahorcado" && id !== "adivina" && k < (id === "simon" ? 10 : id==="bandejas"?7:5); k++) {
+          for (let k = 0; id !== "crucigrama" && id !== "parejas" && id !== "deletrea" && id !== "frases" && id !== "ahorcado" && id !== "adivina" && k < (id === "simon" ? 10 : id==="bandejas"?7:5); k++) {
             const o = await p.evaluate((id) => {
               // A Simón round contains several spoken answers. Follow speech in order,
               // never the private solution or the round's original target after each tap.
               if (id === "simon" && __quest.session().scene.dbg().phase !== "echo") return null;
               // Drive the next two pieces home using the visible down button.
-              if ((id === "columnas" || id === "pildoras") && W.index > 0) {
+              if ((id === "columnas" || id === "pildoras" || id === "bloques" || id === "gemas") && W.index > 0) {
                 const b = document.querySelector('#arcade-controls [data-dir="down"]').getBoundingClientRect();
                 return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
               }
-              if ((id === "bloques" || id === "gemas") && W.index > 0) return {x:353,y:619};
+              if (id === "gemas" && W.index > 0) return {x:353,y:619};
               if(id==="bandejas" && __quest.session().scene.dbg().arm>0)return null;
               const z = W.pos[id === "simon" ? W.sequence[W.index] : W.t];
               return z &&

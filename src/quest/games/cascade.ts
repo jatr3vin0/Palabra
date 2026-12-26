@@ -1,3 +1,4 @@
+// CONTRACT fixed: [] swappable: [three suspended sling targets]
 // La Honda de David: Goliath walks up a canyon. Boulders with pictures hang over the pass.
 // Drop the named one on him, piece by piece his armor goes, then one shot at the forehead ends it.
 import { drawArt } from "../art";
@@ -21,7 +22,7 @@ export const honda: GameDef = {
   },
   make: (c) => guided(c, "honda", () => canyon(c)),
 };
-type Stone = { fx: number; fy: number; x: number; y: number; age: number; gold: boolean };
+type Stone = { aimed: number; fx: number; fy: number; x: number; y: number; age: number; gold: boolean };
 type Chip = Pt & { vx: number; vy: number; life: number; size: number; color: string; spin: number };
 type Phase = "play" | "drop" | "throw" | "final" | "fall";
 const FLIGHT = 0.42,
@@ -173,6 +174,23 @@ export function canyon(c: GameCtx) {
     zone = Math.min(4, Math.floor((level - 1) / 2)),
     [sky, haze, rock, deep, path] = SKIES[zone],
     march = 27 - level * 1.15; // seconds from the far end of the pass to David
+  // Material, swing, lift and impact belong to the pass, never the answer.
+  const [pass, material, swing, lift, impact] = ([
+    ["g16","boulder",0,0,"brick"],
+    ["meadow","rock",0,36,"wood"],
+    ["snow","icerock",42,0,"glass"],
+    ["ruins","stoneblock",35,36,"stone"],
+    ["desert","redrock",13,18,"boom"],
+    ["peaks","crystal",36,25,"glock"],
+    ["castle","ironball",23,0,"metal"],
+    ["mine","cubegold",38,19,"anvil"],
+    ["night","gemviolet",42,22,"shatter"],
+    ["volcano","gemorange",46,32,"boom"],
+  ] as const)[level-1];
+  const guarded = zone === 3 || level === 10;
+  let breached = false, committed = false, freeze = 0, queued = -1;
+  const fullLives = c.lives;
+  let lastTurn = -Infinity, repairs = 0, mend = 0;
   let phase: Phase = "play",
     phaseT = 0,
     t = 0,
@@ -209,14 +227,15 @@ export function canyon(c: GameCtx) {
     gx = () => 360 + Math.sin(step * 0.5) * (10 + near * 16) + (phase === "final" ? Math.sin(t * 2.1) * 58 : 0);
   const brow = (): Pt => ({ x: gx(), y: feet() - size() * 0.94 });
   function rockAt(i: number, when = t): Pt {
-    const swing = zone === 0 ? 0 : zone === 2 ? 12 : 26 + zone * 5;
+    const beat = when * (0.86 + level * 0.05) + i * 2.1;
+    const high = i === 1 ? 282 : 329;
     return {
-      x: 128 + i * 232 + Math.sin(when * (0.9 + level * 0.05) + i * 2.1) * swing,
-      y: (i === 1 ? 296 : 338) + heights[i] + (zone ? Math.abs(Math.sin(when * 1.3 + i)) * 5 : 0),
+      x: 128 + i * 232 + Math.sin(beat) * swing,
+      y: high + heights[i] + lift * (i === 1 ? 0.55 : 1) * Math.sin(beat * 1.6),
     };
   }
   const shieldX = (when = t) => 360 + 262 * Math.sin(when * (0.62 + level * 0.03));
-  const covered = (i: number, when = t) => zone === 3 && Math.abs(shieldX(when) - rockAt(i, when).x) < 74;
+  const covered = (i: number, when = t) => guarded && !gold && Math.abs(shieldX(when) - rockAt(i, when).x) < 74;
   function threatAt(extra = 0): Pt {
     const f = clamp((threat!.age + extra) / threat!.time, 0, 1);
     return { x: gx() + 60 + (330 - gx() - 60) * f, y: feet() - size() * 0.8 + (800 - feet() + size() * 0.8) * f - Math.sin(f * Math.PI) * 60 };
@@ -225,9 +244,11 @@ export function canyon(c: GameCtx) {
   function next() {
     reserved = -1;
     keyed = false;
+    queued = lane = -1;
+    committed = false;
     phase = "play";
     phaseT = 0;
-    if (c.progress >= c.goal) {
+    if (!breached && c.progress === c.goal-1) {
       phase = "final";
       shown = undefined;
       near = Math.min(near, 0.3);
@@ -241,10 +262,10 @@ export function canyon(c: GameCtx) {
     call = shown = c.round(3);
     calls++;
     hot = -1;
-    read = 3.8;
-    for (let i = 0; i < 3; i++) heights[i] = Math.round(Math.random() * 34 - 17);
-    if (zone === 2 || zone === 4) wind = (Math.random() < 0.5 ? -1 : 1) * (38 + level * 4 + Math.random() * 30);
-    if (zone === 4 && calls % 2 === 0) threat = { age: -0.7, time: 3.9 };
+    read = (level <= 2 ? 4.4 : 3.85) * Math.max(1, c.speed);
+    for (let i = 0; i < 3; i++) heights[i] = Math.round(Math.random() * 18 - 9);
+    if (zone === 2 || level >= 8) wind = (Math.random() < 0.5 ? -1 : 1) * (38 + level * 4 + Math.random() * 30);
+    if ((level === 5 && calls % 3 === 0) || (zone === 4 && calls % 2 === 0)) threat = { age: -0.7, time: 3.9 };
   }
   next();
   function chipsAt(x: number, y: number, color: string, n: number, force = 1) {
@@ -258,16 +279,17 @@ export function canyon(c: GameCtx) {
     const p = pull!;
     return { x: clamp(360 - p.dx * 2.7, 24, 696), y: clamp(760 - Math.max(0, p.dy) * p.gain, 215, 760) };
   };
-  function shoot(p: Pt) {
+  function shoot(p: Pt, aimed = -1) {
     if (stone || cool > 0 || c.over || phase === "fall" || phase === "drop" || phase === "throw") return;
-    stone = { fx: HAND.x, fy: HAND.y, x: clamp(p.x + wind, 0, 720), y: p.y, age: 0, gold };
+    committed = true;
+    stone = { aimed, fx: HAND.x, fy: HAND.y, x: clamp(p.x + wind, 0, 720), y: p.y, age: 0, gold };
     read = 0;
     c.sfx("flip", { pan: (stone.x - 360) / 540, vol: 0.55 });
   }
   function land(s: Stone) {
     stone = undefined;
     cool = 0.18;
-    if (threat && threat.age > 0) {
+    if (s.y > 405 && threat && threat.age > 0) {
       const p = threatAt();
       if (Math.hypot(p.x - s.x, p.y - s.y) < 74) {
         threat = undefined;
@@ -282,12 +304,15 @@ export function canyon(c: GameCtx) {
     if (phase === "final") {
       const b = brow();
       if (Math.hypot(b.x - s.x, b.y - s.y) < 34 + size() * 0.09) {
-        phase = "fall";
-        fall = 0;
-        flash = 0.5;
-        shake = 0.7;
+        // The duel breaks his visor. Return the last spoken boulder to finish.
+        breached = true;
+        near = 0.32;
+        gold = true;
+        flash = 0.45;
+        shake = 0.42;
         c.sfx("gong");
-        c.fx.burst(b.x, b.y, "#fff3a6", 60);
+        c.fx.burst(b.x, b.y, "#fff3a6", 36);
+        next();
         return;
       }
     } else if (call) {
@@ -302,7 +327,14 @@ export function canyon(c: GameCtx) {
         }
       }
       if (best >= 0) {
+        // A shield can cross into the path during the last fractional frame.
+        // Keep the selected rock until a clear flight, never grade its neighbor.
+        if (s.aimed >= 0 && best !== s.aimed) {
+          reserved = s.aimed;
+          return;
+        }
         if (covered(best)) {
+          if (s.aimed >= 0) reserved = s.aimed;
           c.sfx("guard");
           c.fx.burst(s.x, s.y + 40, "#ffd98a", 18);
 
@@ -338,6 +370,7 @@ export function canyon(c: GameCtx) {
       ok = call!.options[i] === call!.target;
     reserved = -1;
     hot = i;
+    freeze = 0.05;
     c.answer(ok, p.x, p.y);
     call = undefined;
     threat = undefined;
@@ -347,7 +380,15 @@ export function canyon(c: GameCtx) {
       chain++;
       push = s.gold ? 0.5 : 0.3;
       gold = !s.gold && chain % 2 === 0;
-      if (s.gold) c.extraCoins++;
+      if (s.gold) {
+        c.extraCoins++;
+        if (c.lives < fullLives && repairs < 2) {
+          repairs++;
+          c.lives++;
+          mend = 1.4;
+          c.sfx("power");
+        }
+      }
     } else {
       phase = "throw";
       chain = 0;
@@ -366,9 +407,11 @@ export function canyon(c: GameCtx) {
   }
   function update(dt: number) {
     if (c.over && phase !== "fall") return;
+    if (freeze > 0) { freeze -= dt; return; }
     dt *= c.speed;
     read = reading(c, read - dt);
     t += dt;
+    mend = Math.max(0,mend-dt);
     cool = Math.max(0, cool - dt);
     dizzy = Math.max(0, dizzy - dt);
     flash = Math.max(0, flash - dt);
@@ -395,7 +438,18 @@ export function canyon(c: GameCtx) {
         const y = feet() - size() * 0.7;
         chipsAt(gx(), y, rock, 16);
         chipsAt(gx(), y, "#e0a043", 9, 1.3);
-        c.sfx("pop");
+        c.sfx(impact,{pan:(rockAt(hot).x-360)/520});
+        if (c.progress >= c.goal) {
+          phase = "fall";
+          fall = 0;
+          shake = 0.72;
+          flash = 0.55;
+          push = 0;
+          shown = undefined;
+          c.fx.burst(gx(),y,"#ffe48a",57);
+          c.sfx("giant");
+          return;
+        }
         c.fx.burst(gx(), y, "#ffcf7a", 34);
         flash = 0.28;
         shake = 0.4;
@@ -434,14 +488,19 @@ export function canyon(c: GameCtx) {
     }
     // Wait for a moving shield to clear the chosen boulder. A free pull
     // always takes precedence and retains its own wind and trajectory.
-    if (reserved >= 0 && call && !stone && !pull && cool <= 0 && !covered(reserved, t + FLIGHT)) {
-      const p = rockAt(reserved, t + FLIGHT);
+    if (reserved >= 0 && call && !stone && !pull && cool <= 0 && !covered(reserved, t + FLIGHT) && !covered(reserved, t + FLIGHT + 0.048)) {
+      const selected = reserved, p = rockAt(selected, t + FLIGHT);
       reserved = -1;
-      shoot({ x: p.x - wind, y: p.y });
+      shoot({ x: p.x - wind, y: p.y }, selected);
+    }
+    if (queued >= 0 && !stone && cool <= 0 && call) {
+      reserved = queued;
+      queued = -1;
     }
     if (threat && read <= 0) {
-      threat.age += dt;
-      if (threat.age >= 0 && threat.age - dt < 0) c.sfx("whoosh");
+      threat.age += dt*c.calm;
+      if (threat.age >= 0 && threat.age - dt*c.calm < 0) c.sfx("whoosh");
+      if (!committed && threat.age >= threat.time * 0.55) threat.age = threat.time * 0.55;
       if (threat.age >= threat.time) {
         threat = undefined;
         red = 1;
@@ -458,7 +517,8 @@ export function canyon(c: GameCtx) {
       shake = Math.max(shake, 0.08 + near * 0.1);
       c.sfx("tick", { vol: 0.32 + near * 0.31, pitch: -4 });
     }
-    near += dt / (phase === "final" ? 8.5 : march);
+    near += dt*c.calm / (phase === "final" ? 8.5 : march);
+    if (!committed || c.t < 5 || reserved >= 0) near = Math.min(near,0.46);
     if (near >= 1) slam();
   }
   const power = () => (pull ? clamp((Math.max(0, pull.dy) * pull.gain) / 430, 0, 1) : 0);
@@ -469,13 +529,32 @@ export function canyon(c: GameCtx) {
     return { x: p.x - wind, y: p.y };
   }
   function act() {
-    if (phase === "play" || phase === "final") { reserved = -1; shoot(lead(lane)); }
+    if (phase === "final") return shoot(lead(1));
+    if (!call || phase !== "play") return;
+    if (stone || cool > 0) {
+      if (lane >= 0) queued = lane;
+      return;
+    }
+    // Without a direction, strike the breastplate or intercept a projectile.
+    // A fresh boulder requires a fresh aim, including after a golden hit.
+    if (threat && threat.age > 0.25) return shoot(lead(1));
+    if (lane < 0) return shoot({x:gx()-wind,y:feet()-size()*0.26});
+    reserved = lane;
+    read = reading(c,0);
   }
   function dir(d: Dir) {
     if (d === "up") return act();
-    if (d === "down") return;
+    if (d === "down") {
+      if (phase === "final") return act();
+      if (!stone && call && cool <= 0) shoot({x:gx()-wind,y:feet()-size()*0.26});
+      return;
+    }
     keyed = true;
-    lane = (lane + (d === "right" ? 1 : 2)) % 3;
+    lane = lane < 0 ? (d === "right" ? 0 : 2) : (lane + (d === "right" ? 1 : 2)) % 3;
+    if (performance.now()-lastTurn > 150) {
+      c.sfx("lever", {vol:0.32,pan:(lane-1)*0.55});
+      lastTurn = performance.now();
+    }
   }
   function solve() {
     if (stone || cool > 0 || (phase !== "play" && phase !== "final")) return;
@@ -484,7 +563,7 @@ export function canyon(c: GameCtx) {
     act();
   }
   function scenery(g: G) {
-    if (scene(g, "g16", zone)) return;
+    if (scene(g, pass, level===1 ? 0 : zone)) return;
     const s = g.createLinearGradient(0, 120, 0, 600);
     s.addColorStop(0, sky);
     s.addColorStop(1, haze);
@@ -531,12 +610,12 @@ export function canyon(c: GameCtx) {
       p.y += (feet() - size() * 0.75 - p.y) * q - Math.sin(f * Math.PI) * 40;
       if (f >= 1) return;
     } else if (phase === "throw" && hot === i) return;
-    if (zone && !falling) line(g, p.x + (360 - p.x) * 0.04, 150, p.x, p.y - 55, "#5b3a26", 7);
+    if (level > 1 && !falling) line(g, p.x + (360 - p.x) * 0.04, 150, p.x, p.y - 55, "#5b3a26", 7);
     g.save();
     actor(g, p.x, p.y);
     g.translate(p.x, p.y);
     if (falling) g.rotate(phaseT * 6 * (i - 1 || 1));
-    if (!drawArt(g, "boulder", 0, 0, 142)) {
+    if (!drawArt(g, material, 0, 0, 142)) {
     poly(g, deep, -70, 14, -58, -44, -18, -72, 34, -68, 68, -30, 72, 26, 40, 66, -26, 70, -60, 48);
     poly(g, zone === 4 ? "#8b83a8" : "#b58d72", -63, 10, -52, -41, -17, -65, 31, -62, 61, -28, 64, 21, 36, 56, -24, 60, -54, 42);
     poly(g, "#ffffff2e", -52, -41, -17, -65, 31, -62, 8, -38, -34, -24);
@@ -580,8 +659,8 @@ export function canyon(c: GameCtx) {
       ring(g, b.x, b.y, r + Math.sin(t * 9) * 5, "#fff27a");
       oval(g, b.x, b.y - 4, 9, 9, "#ff4a34");
     }
-    if (phase !== "final" && phase !== "fall") for (let i = 0; i < 3; i++) boulder(g, i);
-    if (zone === 3 && phase === "play") {
+
+    if (guarded && phase === "play" && !gold) {
       const x = shieldX();
       line(g, 0, 459, 720, 459, "#5b3a26", 6);
       g.save();
@@ -601,7 +680,7 @@ export function canyon(c: GameCtx) {
           y = 250 + ((i * 67) % 400);
         line(g, x, y, x - k * (40 + Math.abs(wind) * 0.5), y, "#ffffff66", 3);
       }
-      text(g, (k > 0 ? "→" : "←").repeat(Math.abs(wind) > 72 ? 2 : 1), 360, 222, 38, "#ffffff");
+      text(g, (k > 0 ? "→" : "←").repeat(Math.abs(wind) > 72 ? 2 : 1), 538, 192, 34, "#ffffff");
     }
     if (threat && threat.age > 0) {
       const p = threatAt(),
@@ -638,6 +717,7 @@ export function canyon(c: GameCtx) {
       slab(g, -a.size / 2, -a.size / 2, a.size, a.size * 0.8, a.color, 3);
       g.restore();
     }
+    if (shown && phase !== "fall") for (let i = 0; i < 3; i++) boulder(g,i);
     // aim
     const aim = pull && pull.dy > 14 ? drag() : undefined;
     if (aim && !stone && (phase === "play" || phase === "final")) {
@@ -681,6 +761,7 @@ export function canyon(c: GameCtx) {
       g.globalAlpha = 1;
     }
     g.restore();
+    if (mend) art(g,"pwheart",470,828,62);
     // armor left on the giant
     if (phase !== "fall")
       for (let i = 0; i < 5; i++) {
@@ -703,7 +784,7 @@ export function canyon(c: GameCtx) {
     dir,
     down(p: Pt) {
       if (phase === "fall") return;
-      reserved = -1;
+      reserved = queued = -1;
       // The pull starts wherever the thumb lands. Low on the screen there is less room, so it counts for more.
       pull = { x: p.x, y: p.y, dx: 0, dy: 0, gain: Math.max(2.9, 545 / Math.max(48, 925 - p.y)) };
       keyed = false;
@@ -725,14 +806,16 @@ export function canyon(c: GameCtx) {
         pulls++;
         cool = 0;
         shoot(aim);
-      } else if (!far && !stone && (phase === "play" || phase === "final")) {
+      } else if (!far && (phase === "play" || phase === "final")) {
         if (phase === "final" && Math.hypot(p.x - brow().x, p.y - brow().y) < 100) return act();
         if (call) {
           for (let i = 0; i < 3; i++) {
             const a = rockAt(i);
             if (Math.hypot(p.x - a.x, p.y - a.y) > 78) continue;
             keyed = true;
-            lane = reserved = i;
+            lane = i;
+            if (stone || cool > 0) queued = i;
+            else reserved = i;
             read = reading(c, 0);
             return;
           }
