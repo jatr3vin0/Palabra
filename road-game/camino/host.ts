@@ -493,6 +493,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!extra&&!near())now.press=now.press.filter(p=>p==='left'||p==='right'||p==='up'&&/Salta/.test(now.es))
   if(pairs&&!extra&&!side){
    const b=game.goal()
+   if(course.id===1&&b?.move==='toss'&&b.z+s.n*length-s.z<=5&&!now.press.includes('down'))now.press.push('down')
    if(b?.move==='press'&&game.task()[3].some((p:any)=>p.move==='miss'&&p.z===b.z))now.press=now.press.filter(p=>p!=='down')
   }
   // Show the thumb cue immediately. A short automatic follow-through
@@ -626,7 +627,11 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(!script&&!coasting&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls() as any).s.v<=0&&!(controls() as any).s.y){target=null;acc=0;rest.on=true;break}
    rest.on=false;seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s as any).halo>0&&(touched||seconds>12))(s as any).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
    if(script){play();if(!script)break}else controls().step(1/120,move,held)
-   if(coasting&&s.phase>0&&game.goal())target=null
+   if(coasting&&s.phase>0&&game.goal()){
+    // The current carries the bread to the ducks. Let the child make
+    // the throw when the Action button lights, without a second steer.
+    target=course.id===1&&game.goal().move==='toss'?game.goal().x:null
+   }
    if(light&&!finalFlight&&s.awarded===tasks.length)break
    gestureStep(1/120,held)
    if(view)footsteps(1/120)
