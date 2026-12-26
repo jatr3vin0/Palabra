@@ -146,6 +146,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   ['#fff4c8','#ffbb51','#6d202c'], // trial
   ['#fffcc4','#ff865d','#452754'], // windows
   ['#cdfdff','#56daff','#172555'], // silver
+  ['#befaff','#ff8a45','#22306c'], // salt
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -489,6 +490,30 @@ function portal(main    ,gates             ,setup            ,finish         ){
     if(hit)for(let j=0;j<6;j++){
      const dx=s.pick*209*(1-flight)+(sparks-3)*(wide?156:105)*flight
      prop('gust',dx+96*beat*Math.cos(j+flight*4),255-402*flight+22*j,105,97,beat,flight*3+j)
+    }
+   }else if(setup.id===27){
+    land(27,0)
+    const calm=setup.finale?Math.min(1,score*.14+.5*exit):0
+    c.fillStyle='rgba(42,42,107,'+(.55-.33*calm)+')';c.fillRect(L,T,FW,FH)
+    const gust=Math.sin(s.t*2.31)
+    for(let side of [-1,1])for(let j=0;j<6;j++){
+     const u=(s.travel*.027+j/6)%1,q=u*u
+     prop('snow',side*(284+718*q),33+520*q,190+510*q,131+365*q,Math.min(1,u*7,(1-u)*6))
+    }
+    const wind=1-calm
+    prop('art:r-salt',0,8,wide?244:292,wide?271:379,.38+calm)
+    prop('cast:esperanza',wide?197:133,25,148,217,.4+calm,0,true)
+    for(let j=0;j<13;j++){
+     const u=(j/13+s.t*.21)%1
+     const dx=(u-.5)*(FW+542)
+     prop('cloud',dx,30-53*(j%5)+21*Math.sin(7*u+j),386,181,wind*(.54+.18*gust),-.17)
+    }
+    for(let j=0;j<5;j++){
+     const plant=setup.finale?Math.min(1,Math.max(0,score-j)):0
+     const pole=(j-2)*(wide?216:127)
+     const dx=s.pick*213*(1-plant)+pole*plant
+     const dy=(1-plant)*264+plant*(63-25*Math.abs(j-2))-Math.sin(plant*Math.PI)*168
+     prop('art:r-hillflag',dx,dy,wide?161:119,144,plant>0?1:0,.25*wind*gust, gust<0)
     }
    }
   }else if(mist&&painter){
@@ -2063,7 +2088,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
  const raftX=(i       ,d       )=>Math.sin(s.clock*1.56+i+(i>=10&&i<15&&d>=3?Math.PI:0))*1.78;
  const petal=()=>.5+.5*Math.sin(s.clock*2+s.n);
  const rain=()=>.5+.5*Math.cos(s.clock*1.63);
- const wind=()=>Math.sin(s.clock*2.31+s.n)*1.23;
+ const wind=()=>Math.sin((s.paired?s.enemyTime:s.clock)*2.31+s.n)*1.23;
  const seal=()=>[1.4,-1.4,0][s.counters]??0;
  const prides=s.lions?course.words.flatMap((_,i)=>(i>=10&&i<15||i>19?[1,-1]:[i%2?1:-1]).map((side,j)=>({z:i*28+4+j*8,side,spent:false}))):[];
  const paw=(p                       )=>Math.sin(s.enemyTime*2.26+p.side*1.86+p.z*.38+seed*.05);
@@ -7247,6 +7272,27 @@ function vista(c                         ,g                       ,W       ,H   
    if(s.shot)place(s.aim,1+Math.sin((1.4-s.shot)*2),4*(1.4-s.shot),.67,()=>draw('stone'))
  }
  if(s.pushing)place(s.x,0,1.5,1.2,()=>draw(s.crossing&&s.n===12||s.flowers&&s.n===4||s.woods&&s.n===7?'statue':s.ravine?'rock':s.meadow?'boards':'crate'));
+ if(s.saltRoad&&s.paired&&painter){
+  const wind=g.wind()
+  // Lean the painted pennants with the same gust that moves his feet.
+  for(let i=Math.floor(z/12)*12;i<z+34;i+=12){
+   const side=i%24?1:-1
+   place(side*2.98,0,i+6-z,1,()=>{
+    c.save();c.rotate(.21*wind);if(wind<0)c.scale(-1,1)
+    painter .prop(c,'art:r-hillflag',192,212,t);c.restore()
+   })
+  }
+  for(let j=0;j<6;j++){
+   const d=(z%length)
+   if(d>=14)break
+   const u=(s.enemyTime*.89+j/6)%1
+   place((u-.5)*8*Math.sign(wind),.08+Math.sin(u*Math.PI)*.37,3+j*2,1,()=>{
+    c.save();c.globalAlpha=.54*Math.sin(u*Math.PI)*Math.abs(wind)
+    painter .prop(c,'cloud',116,51,t);c.restore()
+   })
+  }
+  if(!s.n)place(-2.74,0,22-z,1,()=>painter .prop(c,'cast:esperanza',116,171,t))
+ }
  if(s.saltRoad&&s.hunt&&!s.huntDelay)place(0,0,-1.45,1,()=>draw(s.n===20?'boulder':'maul'));
  if(s.crossing||s.flowers||s.lions||s.valley||s.fog||s.mine||s.ravine||s.saltRoad){
   if(s.lions&&s.paired&&painter){
@@ -7347,7 +7393,10 @@ function vista(c                         ,g                       ,W       ,H   
   const d=s.n*length+b.z-z;
   if((!current||b.z<current.z)&&(!['house','castle','gate','city','linen','wave','woman','neighbor','tree','bridge','redDye','blueDye'].includes(b.art)||d< -1.8))continue
   const active=b.z===current?.z&&b===current;
-  place(b.x,0,d,1,()=>{
+  // Leave room to see both the hand and the person receiving help.
+  const patient=active&&s.paired&&b.move==='heal'&&painter
+  const beside=patient?clamp(1-d/4,0,1)*clamp(1.08-Math.abs(s.x-b.x),0,1)*(b.x>0?-1:1):0
+  place(b.x+beside,0,d,1,()=>{
    if(!maze&&d<-.2&&Math.abs(b.x-s.x)<1)c.globalAlpha*=clamp((d+1.8)/3,.08,.75)
    oval(0,0,76,19,'#563c4336');
    if(active&&s.trace){c.strokeStyle='#ffeaa9';c.lineWidth=4;c.beginPath();c.ellipse(0,0,84,26,0,0,6.29);c.stroke()}
@@ -7359,6 +7408,11 @@ function vista(c                         ,g                       ,W       ,H   
    const board=(str       ,y       ,size       ,fill=shade)=>{const say=caption(str);if(!say)return;c.font='800 '+size+'px system-ui';const wide=Math.max(size*1.5,c.measureText(say).width+size*.7);c.beginPath();c.roundRect(-wide/2,y-size*1.02,wide,size*1.4,size*.32);c.fillStyle=fill;c.globalAlpha=.86;c.fill();c.globalAlpha=1;text(str,0,y,size,cream)}
    if(active&&(s.flowers||s.crossing)&&b.move==='green')board(s.clock%4<2.45?'Pasa':'Espera',-148,40,s.clock%4<2.45?'#075540':'#891b32')
    if(active&&(s.lions||s.valley||s.fog||s.fair||s.saltRoad||s.meadow||s.ravine||s.woods||s.flowers||s.crossing)&&b.move==='heal'){
+    if(patient&&s.held>0){
+     const f=clamp(s.held/.34,0,1)
+     c.save();c.translate(-beside*100*(1-f),-47-76*Math.sin(f*Math.PI))
+     painter .prop(c,s.carry==='jug'?'jug':'bandage',66,66,t);c.restore()
+    }
     box(-70,-184,140,18,shade,5);box(-67,-181,134*clamp(s.held/.34,0,1),12,'#60ffd4',4)
    }
    if(active&&s.crossing&&b.move==='toss')board('Acción',-196,42);else if(active&&b.move==='toss')text(s.lions||s.valley||s.fair||s.meadow||s.crossing?'Acción':'↑',0,-140,45,cream);
@@ -7392,7 +7446,7 @@ function vista(c                         ,g                       ,W       ,H   
    if(s.level<2){c.scale(1.04,1.04);c.shadowColor='#1d101e88';c.shadowBlur=5;c.shadowOffsetX=-3}
    c.rotate(s.vx*.032);if(!robe(c,duck?{...s,duck}:s,true))draw('boy',t);
    if(s.cart)at(0,21,1.2,()=>draw('wagon'));
-   if(s.carry)at(0,5-TALL,.72,()=>draw(s.carry==='yellow'?'yellowDye':s.carry==='paint'?'redDye':s.carry,t));
+   if(s.carry&&!(s.paired&&current?.move==='heal'&&s.held))at(0,5-TALL,.72,()=>draw(s.carry==='yellow'?'yellowDye':s.carry==='paint'?'redDye':s.carry,t));
    if(s.fx>1)for(let i=0;i<8;i++){const a=i*2.4,r=(1.5-s.fx)*190;star(Math.cos(a)*r,-45+Math.sin(a)*r,7,cream)}
   })
  });
@@ -18747,9 +18801,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const saltSlide=()=>light&&s.saltRoad&&!extra&&!s.n
  const updraft=()=>light&&s.mine&&!extra&&!s.n
  const siding=()=>light&&s.mine&&!extra&&s.n>=5&&s.n<=9&&s.z-s.n*length<4.6
  const windowLift=()=>light&&s.roofs&&!s.n&&!extra
@@ -19307,6 +19362,11 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     :move==='slam'&&game.task()[3].slice(0,s.phase).some((b    )=>b.move==='slam'))
    if(!move||automaticBread||secondBeat||returning||!side&&s.phase>0&&!now.press.length&&move!=='toss'&&!courier()&&!zero()&&!watchful()&&!seller()&&!fetchBalloon())now.es=''
   }
+  if(saltSlide()){
+   const patient=game.goal()?.move==='heal'
+   now.press=patient&&s.z>=16.77&&Math.abs(s.x-1.5)<.94&&s.held<=.34&&!s.brake?['down']:[]
+   now.es=patient?'Cura al herido.':''
+  }
   if(updraft()){
    now.press=!s.phase&&s.z>=6.48&&!s.y?['up']:[]
    now.es=s.phase?'':'Salta la vía.'
@@ -19332,7 +19392,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // following them, don't narrate a move that will end mid-sentence.
   // Give the full instruction on hesitation. Set pieces have their
   // own approach time and get the call up front.
-  if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&s.n>0&&!soaring()&&!cross()&&!(s.maul&&game.goal()?.[3]==='waveJump')){
+  if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&s.n>0&&!soaring()&&!cross()&&!(s.maul&&game.goal()?.[3]==='waveJump')){
    const key=s.n+'|'+s.phase+'|'+now.es
    if(pendingCue!==key||Math.abs(s.x-pendingX)+Math.abs(s.y-pendingY)+Math.abs((s.z||0)-pendingZ)>.28){
     pendingCue=key;pendingAt=wallTime();pendingX=s.x;pendingY=s.y;pendingZ=s.z||0
@@ -19344,7 +19404,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<(light?.015:.12))return;spoken=key;still=quiet=0
-   if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!supper()&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
+   if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!supper()&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(wallTime()-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,wallTime());say(now.es,'task');return}
@@ -19459,7 +19519,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -19530,7 +19590,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     // The current carries the bread to the ducks. Let the child make
     // the throw when the Action button lights, without a second steer.
     const followDove=courier()&&game.goal().move==='deliver'
-    target=updraft()||fetchBalloon()||twilight()||zero()||seller()||watchful()||followDove||course.id===1&&game.goal().move==='toss'?game.goal().x:null
+    target=saltSlide()||updraft()||fetchBalloon()||twilight()||zero()||seller()||watchful()||followDove||course.id===1&&game.goal().move==='toss'?game.goal().x:null
    }
    if(light&&!finalFlight&&s.awarded===tasks.length)break
    gestureStep(1/120,held)

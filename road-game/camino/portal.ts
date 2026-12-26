@@ -25,6 +25,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#fff4c8','#ffbb51','#6d202c'], // trial
   ['#fffcc4','#ff865d','#452754'], // windows
   ['#cdfdff','#56daff','#172555'], // silver
+  ['#befaff','#ff8a45','#22306c'], // salt
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -368,6 +369,30 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     if(hit)for(let j=0;j<6;j++){
      const dx=s.pick*209*(1-flight)+(sparks-3)*(wide?156:105)*flight
      prop('gust',dx+96*beat*Math.cos(j+flight*4),255-402*flight+22*j,105,97,beat,flight*3+j)
+    }
+   }else if(setup.id===27){
+    land(27,0)
+    const calm=setup.finale?Math.min(1,score*.14+.5*exit):0
+    c.fillStyle='rgba(42,42,107,'+(.55-.33*calm)+')';c.fillRect(L,T,FW,FH)
+    const gust=Math.sin(s.t*2.31)
+    for(let side of [-1,1])for(let j=0;j<6;j++){
+     const u=(s.travel*.027+j/6)%1,q=u*u
+     prop('snow',side*(284+718*q),33+520*q,190+510*q,131+365*q,Math.min(1,u*7,(1-u)*6))
+    }
+    const wind=1-calm
+    prop('art:r-salt',0,8,wide?244:292,wide?271:379,.38+calm)
+    prop('cast:esperanza',wide?197:133,25,148,217,.4+calm,0,true)
+    for(let j=0;j<13;j++){
+     const u=(j/13+s.t*.21)%1
+     const dx=(u-.5)*(FW+542)
+     prop('cloud',dx,30-53*(j%5)+21*Math.sin(7*u+j),386,181,wind*(.54+.18*gust),-.17)
+    }
+    for(let j=0;j<5;j++){
+     const plant=setup.finale?Math.min(1,Math.max(0,score-j)):0
+     const pole=(j-2)*(wide?216:127)
+     const dx=s.pick*213*(1-plant)+pole*plant
+     const dy=(1-plant)*264+plant*(63-25*Math.abs(j-2))-Math.sin(plant*Math.PI)*168
+     prop('art:r-hillflag',dx,dy,wide?161:119,144,plant>0?1:0,.25*wind*gust, gust<0)
     }
    }
   }else if(mist&&painter){

@@ -26,7 +26,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  const raftX=(i:number,d:number)=>Math.sin(s.clock*1.56+i+(i>=10&&i<15&&d>=3?Math.PI:0))*1.78;
  const petal=()=>.5+.5*Math.sin(s.clock*2+s.n);
  const rain=()=>.5+.5*Math.cos(s.clock*1.63);
- const wind=()=>Math.sin(s.clock*2.31+s.n)*1.23;
+ const wind=()=>Math.sin((s.paired?s.enemyTime:s.clock)*2.31+s.n)*1.23;
  const seal=()=>[1.4,-1.4,0][s.counters]??0;
  const prides=s.lions?course.words.flatMap((_,i)=>(i>=10&&i<15||i>19?[1,-1]:[i%2?1:-1]).map((side,j)=>({z:i*28+4+j*8,side,spent:false}))):[];
  const paw=(p:{z:number,side:number})=>Math.sin(s.enemyTime*2.26+p.side*1.86+p.z*.38+seed*.05);

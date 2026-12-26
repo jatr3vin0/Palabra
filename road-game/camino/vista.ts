@@ -490,6 +490,27 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    if(s.shot)place(s.aim,1+Math.sin((1.4-s.shot)*2),4*(1.4-s.shot),.67,()=>draw('stone'))
  }
  if(s.pushing)place(s.x,0,1.5,1.2,()=>draw(s.crossing&&s.n===12||s.flowers&&s.n===4||s.woods&&s.n===7?'statue':s.ravine?'rock':s.meadow?'boards':'crate'));
+ if(s.saltRoad&&s.paired&&painter){
+  const wind=g.wind()
+  // Lean the painted pennants with the same gust that moves his feet.
+  for(let i=Math.floor(z/12)*12;i<z+34;i+=12){
+   const side=i%24?1:-1
+   place(side*2.98,0,i+6-z,1,()=>{
+    c.save();c.rotate(.21*wind);if(wind<0)c.scale(-1,1)
+    painter!.prop(c,'art:r-hillflag',192,212,t);c.restore()
+   })
+  }
+  for(let j=0;j<6;j++){
+   const d=(z%length)
+   if(d>=14)break
+   const u=(s.enemyTime*.89+j/6)%1
+   place((u-.5)*8*Math.sign(wind),.08+Math.sin(u*Math.PI)*.37,3+j*2,1,()=>{
+    c.save();c.globalAlpha=.54*Math.sin(u*Math.PI)*Math.abs(wind)
+    painter!.prop(c,'cloud',116,51,t);c.restore()
+   })
+  }
+  if(!s.n)place(-2.74,0,22-z,1,()=>painter!.prop(c,'cast:esperanza',116,171,t))
+ }
  if(s.saltRoad&&s.hunt&&!s.huntDelay)place(0,0,-1.45,1,()=>draw(s.n===20?'boulder':'maul'));
  if(s.crossing||s.flowers||s.lions||s.valley||s.fog||s.mine||s.ravine||s.saltRoad){
   if(s.lions&&s.paired&&painter){
@@ -590,7 +611,10 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   const d=s.n*length+b.z-z;
   if((!current||b.z<current.z)&&(!['house','castle','gate','city','linen','wave','woman','neighbor','tree','bridge','redDye','blueDye'].includes(b.art)||d< -1.8))continue
   const active=b.z===current?.z&&b===current;
-  place(b.x,0,d,1,()=>{
+  // Leave room to see both the hand and the person receiving help.
+  const patient=active&&s.paired&&b.move==='heal'&&painter
+  const beside=patient?clamp(1-d/4,0,1)*clamp(1.08-Math.abs(s.x-b.x),0,1)*(b.x>0?-1:1):0
+  place(b.x+beside,0,d,1,()=>{
    if(!maze&&d<-.2&&Math.abs(b.x-s.x)<1)c.globalAlpha*=clamp((d+1.8)/3,.08,.75)
    oval(0,0,76,19,'#563c4336');
    if(active&&s.trace){c.strokeStyle='#ffeaa9';c.lineWidth=4;c.beginPath();c.ellipse(0,0,84,26,0,0,6.29);c.stroke()}
@@ -602,6 +626,11 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    const board=(str:string,y:number,size:number,fill=shade)=>{const say=caption(str);if(!say)return;c.font='800 '+size+'px system-ui';const wide=Math.max(size*1.5,c.measureText(say).width+size*.7);c.beginPath();c.roundRect(-wide/2,y-size*1.02,wide,size*1.4,size*.32);c.fillStyle=fill;c.globalAlpha=.86;c.fill();c.globalAlpha=1;text(str,0,y,size,cream)}
    if(active&&(s.flowers||s.crossing)&&b.move==='green')board(s.clock%4<2.45?'Pasa':'Espera',-148,40,s.clock%4<2.45?'#075540':'#891b32')
    if(active&&(s.lions||s.valley||s.fog||s.fair||s.saltRoad||s.meadow||s.ravine||s.woods||s.flowers||s.crossing)&&b.move==='heal'){
+    if(patient&&s.held>0){
+     const f=clamp(s.held/.34,0,1)
+     c.save();c.translate(-beside*100*(1-f),-47-76*Math.sin(f*Math.PI))
+     painter!.prop(c,s.carry==='jug'?'jug':'bandage',66,66,t);c.restore()
+    }
     box(-70,-184,140,18,shade,5);box(-67,-181,134*clamp(s.held/.34,0,1),12,'#60ffd4',4)
    }
    if(active&&s.crossing&&b.move==='toss')board('Acción',-196,42);else if(active&&b.move==='toss')text(s.lions||s.valley||s.fair||s.meadow||s.crossing?'Acción':'↑',0,-140,45,cream);
@@ -635,7 +664,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    if(s.level<2){c.scale(1.04,1.04);c.shadowColor='#1d101e88';c.shadowBlur=5;c.shadowOffsetX=-3}
    c.rotate(s.vx*.032);if(!robe(c,duck?{...s,duck}:s,true))draw('boy',t);
    if(s.cart)at(0,21,1.2,()=>draw('wagon'));
-   if(s.carry)at(0,5-TALL,.72,()=>draw(s.carry==='yellow'?'yellowDye':s.carry==='paint'?'redDye':s.carry,t));
+   if(s.carry&&!(s.paired&&current?.move==='heal'&&s.held))at(0,5-TALL,.72,()=>draw(s.carry==='yellow'?'yellowDye':s.carry==='paint'?'redDye':s.carry,t));
    if(s.fx>1)for(let i=0;i<8;i++){const a=i*2.4,r=(1.5-s.fx)*190;star(Math.cos(a)*r,-45+Math.sin(a)*r,7,cream)}
   })
  });
