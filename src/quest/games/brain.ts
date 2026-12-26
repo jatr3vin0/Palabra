@@ -1116,17 +1116,31 @@ export const deletrea: GameDef = mission({
       word: string[] = [],
       filled = 0,
       tiles: Tile[] = [],
-      wr = 0,
+      focus = false,
       wait = 0,
       reveal = false;
     const rank = tier(ctx);
-    const shaft = Math.min(4, Math.floor(((ctx as typeof ctx & { level: number }).level - 1) / 2));
+    const level = ctx.level;
+    const shaft = Math.min(4, Math.floor((level - 1) / 2));
+    const [world, shelf, prize] = [
+      ["g8", "ram", "e-hook"], ["mine", "platwood", "gemblue"],
+      ["waterworks", "platsteel", "r-buoy"], ["peaks", "platsnow", "ice"],
+      ["volcano", "platlava", "gemred"], ["jungle", "platgrass", "r-firefly"],
+      ["cave", "platstone", "crystal"], ["lab", "platsteel", "e-battery"],
+      ["planet", "platcloud", "r-manastar"], ["palace", "platbrass", "key"],
+    ][level - 1];
+    const columns = [5,4,5,6,4,5,6,5,4,6][level-1];
+    const spaces = new Set<number>();
+    let keyboard = 96, pressure = 0, brake = 0, snap = 0, earned = 0;
+    let progressY = 0;
+    const transfer = [0,0,0,0,1,2,0,3,2,1][level-1];
+    const boostX = () => side() === 121 ? 599 : 121;
     const ink = ["#ffcb68", "#65e7ff", "#cba6ff", "#abff96", "#ff7174"][shaft];
     const suit = uniform();
     let step = 0,
       lift = 0,
       crack = 0;
-    const side = () => (shaft === 2 || shaft === 4 ? (filled % 2 ? 599 : 121) : 121);
+    const side = () => (transfer ? Math.floor(filled / transfer) % 2 : Number(level === 2 || level === 4)) ? 599 : 121;
     const height = () => 430 - (123 * filled) / word.length;
     const queue: Tile[] = [];
     const hot = (tile: Tile) =>
@@ -1150,15 +1164,37 @@ export const deletrea: GameDef = mission({
       stone = 0,
       veil = 0,
       boost = 0,
-      relics = 0,
       guard = 0;
     onSurge(ctx, () => {
       boost = 7;
       stone = 0;
     });
 
+    // Pressure belongs to the winch. Spend it on a risky key or keep it
+    // through the next word. It never submits a letter for the player.
+    function release() {
+      if (boostJump > 0 || wait > 0) return;
+      leap = true;
+      light = 3;
+      boostJump = 4;
+      if (pressure >= 3) {
+        pressure = 0;
+        brake = 4;
+        stone = Math.max(0, stone - 0.35);
+        ctx.fx.burst(boostX(), 344, ink, 22);
+        ctx.sfx(flooded ? "wave" : "hydraulic", { vol: 0.62 });
+      } else ctx.sfx("jump");
+    }
     function selectTile(tile: Tile) {
-      if (tile.used || wait > 0 || tile === target || reveal) return;
+      if (wait > 0 || reveal) return;
+      // With repeated letters a second tap on the same key can use the
+      // next matching physical tile while the first is still travelling.
+      if (tile === target || queue.includes(tile)) {
+        const spare = tiles.find(q => !q.used && q !== target && q.ch === tile.ch && !queue.includes(q));
+        if (!spare) return;
+        tile = spare;
+      }
+      if (tile.used) return;
       if (target || cooling > 0) {
         if (!queue.includes(tile)) {
           queue.push(tile);
@@ -1184,19 +1220,30 @@ export const deletrea: GameDef = mission({
       rd = ctx.round(3, { speak: false });
       called = ctx.t;
       cursor = 0;
+      focus = false;
+      // The listening pause can hold the first frame for a long time.
+      // Retire the previous win before drawing the new switch.
+      earned = snap = 0;
       ctx.setPrompt({ say: rd.target.es, sub: "♫" });
       ctx.say(rd.target.es);
       mimic = undefined;
       finalRoom = ctx.progress === ctx.goal - 1;
       word = Array.from(rd.target.es.replace(/\s/g, ""));
-      flooded = shaft === 1 || (ctx.progress + rank) % 4 === 2;
+      flooded = level === 3 || level === 4 || (level >= 6 && (ctx.progress + rank) % 3 === 0);
+      spaces.clear();
+      let letters = 0;
+      for (const ch of rd.target.es) {
+        if (/\s/.test(ch)) spaces.add(letters);
+        else letters++;
+      }
       trap = 0;
       flame = 0;
       light = 0;
       stone = 0;
       queue.length = 0;
       lift = step = crack = 0;
-      runner = 121;
+      filled = 0;
+      runner = side();
       feet = 430;
       guard = 0;
       const keys = word.slice();
@@ -1207,11 +1254,10 @@ export const deletrea: GameDef = mission({
         }
       // Repeated or single letters still need a distinct, selectable wrong tile.
       if (keys.every((k) => k === keys[0])) keys.push(keys[0] === "a" ? "e" : "a");
-      filled = 0;
-      wr = 0;
+
       reveal = false;
-      const per = Math.min(keys.length, Math.max(5, Math.ceil(keys.length / 3))),
-        rows = Math.ceil(word.length / per);
+      const per = Math.min(keys.length, Math.max(columns, Math.ceil(keys.length / 3)));
+      keyboard = Math.min(96, Math.floor(676 / per) - 3);
       tiles = shuffle(keys.map((ch, i) => ({ ch, i }))).map((o, k) => {
         const row = Math.floor(k / per),
           inRow = Math.min(per, keys.length - row * per),
@@ -1219,12 +1265,12 @@ export const deletrea: GameDef = mission({
         return {
           ch: o.ch,
           x: 360 + (col - (inRow - 1) / 2) * Math.min(112, 676 / per),
-          y: 636 + row * 110,
+          y: 624 + row * 103,
           used: false,
           shake: 0,
         };
       });
-      void rows;
+
     };
     spawn();
     const tap = (t: Tile) => {
@@ -1240,24 +1286,29 @@ export const deletrea: GameDef = mission({
         ctx.sfx("pop", { vol: 0.5, pitch: filled % 6, pan: runner / 360 - 1 });
         ctx.fx.burst(runner, feet, ink, 12);
         if (filled % 3 === 0) {
+          pressure = Math.min(3, pressure + 1);
+          boostJump = Math.max(0, boostJump - 1);
           light = 2.5;
           stone = Math.max(0, stone - 0.13);
           ctx.sfx("jump");
         }
         if (filled >= word.length) {
-          flooded = shaft === 1 || (ctx.progress + rank) % 4 === 2;
+          pressure = Math.min(3, pressure + 1);
           glow = ctx.combo >= 2;
-          if (guard > 0) {
+          if (brake > 0) {
             ctx.extraCoins += 2;
-            ctx.fx.burst(61 + stone * 508, 830, "#fff2a2", 24);
+            ctx.fx.burst(boostX(), 340, "#fff2a2", 24);
           }
           ctx.answer(true, 360, 495);
           lift = 1.2;
           ctx.sfx("gear", { vol: 0.52 });
-          if (finalRoom) ctx.fx.confetti(720);
+          earned = 1.1;
+          if (finalRoom) {
+            ctx.fx.confetti(720);
+            ctx.sfx("harp", { vol: 0.62 });
+          }
           ctx.setPrompt({ say: "", es: rd.target.es });
           if (stone < 0.55) {
-            relics++;
             ctx.sfx("coin", { vol: 0.48, delay: 0.15 });
             ctx.extraCoins++;
             ctx.fx.burst(360, 345, ink, 35);
@@ -1270,7 +1321,7 @@ export const deletrea: GameDef = mission({
 
         stone = 0.1;
         t.shake = 0.4;
-        wr++;
+        pressure = Math.max(0, pressure - 1);
         ctx.answer(false, t.x, t.y);
         cooling = 0.6;
         wait = 1.7;
@@ -1283,6 +1334,11 @@ export const deletrea: GameDef = mission({
     };
     return {
       update(dt) {
+        earned = Math.max(0, earned - dt);
+        brake = Math.max(0, brake - dt);
+        snap = Math.max(0, snap - dt);
+        const climb = Math.min(1, (ctx.progress + (wait > 0 ? 0 : filled / word.length)) / ctx.goal);
+        progressY += (climb - progressY) * Math.min(1, dt * 4);
         cooling -= dt;
         step = Math.max(0, step - dt);
         lift = Math.max(0, lift - dt);
@@ -1295,7 +1351,7 @@ export const deletrea: GameDef = mission({
         if (guard <= 0) mimic = undefined;
         light -= dt;
         boostJump -= dt;
-        if (wait <= 0 && boost <= 0 && filled > 0) {
+        if (wait <= 0 && boost <= 0 && brake <= 0 && filled > 0 && level > 1) {
           trap += dt;
           if (trap >= 3.8) {
             trap = 0;
@@ -1305,10 +1361,12 @@ export const deletrea: GameDef = mission({
         }
         veil -= dt;
         boost -= dt;
-        if (wait <= 0 && boost <= 0 && filled > 0) {
+        if (wait <= 0 && boost <= 0 && brake <= 0 && filled > 0) {
           if (ctx.t - called >= 4)
             stone += (dt * ctx.calm * (guard > 0 ? 1.6 : 1)) / (17 + Math.max(0, word.length - 7) * 1.6 - rank * 2);
           if (stone >= 1) {
+            snap = 0.68;
+            ctx.fx.burst(side(), height(), "#ff7654", 30);
             ctx.sfx("boom");
             ctx.hurt(side(), height() - 50);
             stone = 0;
@@ -1322,7 +1380,7 @@ export const deletrea: GameDef = mission({
         if (target) {
           const u = (travel = Math.min(
             1,
-            travel + dt * Math.max(1.65, word.length / 9) * (boost > 0 ? 4 : flooded ? 2.1 : cargo ? 2.55 : 3.3),
+            travel + dt * Math.min(4, Math.max(1.65, word.length / 5.6)) * (boost > 0 || brake > 0 ? 4 : flooded ? 2.4 : cargo ? 2.55 : 3.3),
           ));
           runner = from + ((cargo ? side() : target.x) - from) * u;
           feet =
@@ -1355,9 +1413,12 @@ export const deletrea: GameDef = mission({
         }
       },
       draw(g) {
-        scenery(g, ctx.t);
+        if (!scene(g, world, 0, { rise: progressY })) scenery(g, ctx.t);
+        g.fillStyle = "#0d122b59";
+        g.fillRect(stage.l, stage.t, stage.r - stage.l, stage.b - stage.t);
         if (!hasArt("lift")) { g.fillStyle = "#100d28cc"; g.fillRect(0, 143, 720, 857); }
         for (const x of [121, 599]) {
+          if (x !== side()) continue;
           actor(g, x, 310);
           g.fillStyle = ink;
           g.fillRect(x - 3, 187, 6, 248);
@@ -1409,7 +1470,9 @@ export const deletrea: GameDef = mission({
           }
         }
         card(g, 210, 215, 300, 230, { fill: "#ffffff", fill2: "#e8efff", r: 40 });
-        ctx.item(g, rd.target, rd.target.emoji ? "w2p" : "w2e", 360, 330, 142, { box: 280 });
+        if (earned > 0) {
+          art(g, finalRoom ? "chestopen" : prize, 360, 328, 134 + 22 * Math.sin(earned * 3));
+        } else ctx.item(g, rd.target, rd.target.emoji ? "w2p" : "w2e", 360, 330, 142, { box: 280 });
         g.fillStyle = "#291832";
         g.fillRect(0, 898, 720, 102);
         g.fillStyle = flooded ? "#09bcde" : "#ff6228";
@@ -1419,15 +1482,15 @@ export const deletrea: GameDef = mission({
           const h = 20 + stone * 49 + 14 * Math.sin(i * 3 + ctx.t * 6);
           g.fillRect(30 * i, 998 - h, 31, h);
         }
-        if (mimic) txt(g, "✹", 52, 409, { size: 39, color: "#ff8b65" });
+
         if (finalRoom) {
           g.strokeStyle = ink;
           g.lineWidth = 6;
           rr(g, 202, 207, 316, 246, 46);
           g.stroke();
         }
-        const bx = 38 + 640 * stone;
-        const rock = art(g, "boulder", bx, 914, 96, { rot: stone * 26 });
+        const bx = 51 + 597 * stone;
+        const rock = art(g, "boulder", bx, 927, 68, { rot: stone * 26 });
         if (!rock) { g.fillStyle = "#331d21";
         g.beginPath();
         g.arc(bx, 924, 35, 0, 6.29);
@@ -1439,21 +1502,27 @@ export const deletrea: GameDef = mission({
         g.lineWidth = 7;
         g.strokeRect(-18, -18, 36, 36);
         g.restore(); }
-        txt(g, "✦ " + relics, 585, 936, { size: 30, color: ink });
+        if (snap > 0) art(g, "e-boom", 650, 914, 94 * snap / 0.68);
+        if (stone > 0.72) {
+          g.fillStyle = "#ff6940";
+          g.fillRect(bx, 963, 654 - bx, 7);
+        }
         g.strokeStyle = "#32d6c5";
         g.lineWidth = 10;
         g.beginPath();
-        g.arc(360, 332, 101, -1.57, (6.28 * filled) / word.length - 1.57);
+        const m = g.getTransform();
+        g.ellipse(360, 332, 101 * Math.min(1, m.d / m.a), 101, 0, -1.57, (6.28 * filled) / word.length - 1.57);
         g.stroke();
         // Retract the old rack before the next word arrives.
         g.save();
         if (wait > 0) g.globalAlpha = Math.min(1, wait / 0.38);
         else if (ctx.progress) g.globalAlpha = Math.min(1, 0.35 + (ctx.t - called) * 3);
-        const gap = 5,
-          sw = Math.min(76, 690 / word.length - gap),
-          tot = word.length * (sw + gap) - gap;
+        const gap = 5, room = 684 - spaces.size * 15,
+          sw = Math.min(76, room / word.length - gap),
+          tot = word.length * (sw + gap) - gap + spaces.size * 15;
+        let x = 360 - tot / 2;
         word.forEach((ch, i) => {
-          const x = 360 - tot / 2 + i * (sw + gap);
+          if (spaces.has(i)) x += 15;
           card(g, x, 467, sw, 96, {
             fill: i < filled ? "#d6f5dc" : "#ffffff",
             fill2: i < filled ? "#8fdca0" : "#dbe5f7",
@@ -1462,16 +1531,11 @@ export const deletrea: GameDef = mission({
           });
           if (i < filled || reveal)
             txt(g, ch, x + sw / 2, 516, { size: Math.min(58, sw), color: reveal ? "#c0392b" : "#1f6b3a" });
+          x += sw + gap;
         });
         const next = tiles.find((t) => !t.used && t.ch === word[filled]);
-        g.strokeStyle = "#bc8746";
-        g.lineWidth = 7;
-        g.beginPath();
-        g.moveTo(0, 622);
-        g.quadraticCurveTo(360, cargo ? 777 : 702, 720, 622);
-        g.stroke();
         for (const t of tiles) {
-          if (!fill(g, "ram", t.x - 54, t.y + 42, 108, 24)) {
+          if (!fill(g, shelf, t.x - keyboard / 2 - 3, t.y + 35, keyboard + 6, 16)) {
           g.fillStyle = "#5b3631";
           g.fillRect(t.x - 50, t.y + 44, 100, 19);
           g.fillStyle = "#ce8654";
@@ -1479,8 +1543,8 @@ export const deletrea: GameDef = mission({
           }
           if (t.used || t === cargo) continue;
           const sx = t.shake > 0 ? Math.sin(t.shake * 60) * 8 : 0;
-          const lamp = (ctx.hintOn && t === next) || tiles[cursor] === t;
-          if (lamp || !fill(g, "tile", t.x - 48 + sx, t.y - 48, 96, 96)) card(g, t.x - 46 + sx, t.y - 46, 92, 92, {
+          const lamp = (ctx.hintOn && t === next) || (focus && tiles[cursor] === t);
+          if (lamp || !fill(g, "tile", t.x - keyboard / 2 + sx, t.y - 48, keyboard, 96)) card(g, t.x - keyboard / 2 + sx, t.y - 46, keyboard, 92, {
             fill: "#ffe9a8",
             fill2: "#ffc94d",
             r: 22,
@@ -1488,13 +1552,13 @@ export const deletrea: GameDef = mission({
           });
           if (hot(t) && trap > 1.8 && boost <= 0) {
             g.fillStyle = trap < 2.65 ? "#ffdc68" : "#ff6325";
-            g.fillRect(t.x - 45, t.y + 35, 90, 9);
+            g.fillRect(t.x - keyboard * 0.45, t.y + 35, keyboard * 0.9, 9);
           }
-          txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
+          txt(g, t.ch, t.x + sx, t.y + 3, { size: Math.min(60, keyboard * 0.78), color: "#5a3a00" });
           if (queue.includes(t)) {
             g.strokeStyle = ink;
             g.lineWidth = 6;
-            rr(g, t.x - 46, t.y - 46, 92, 92, 22);
+            rr(g, t.x - keyboard / 2, t.y - 46, keyboard, 92, 22);
             g.stroke();
           }
           if (veil > 4 && !glow) {
@@ -1503,10 +1567,18 @@ export const deletrea: GameDef = mission({
           }
         }
         g.restore();
-        txt(g, boostJump <= 0 ? "⇈" : String(Math.ceil(boostJump)), 675, 361, {
-          size: 42,
-          color: light > 0 ? "#fff" : ink,
-        });
+        const bx2 = boostX(), by = 332;
+        card(g, bx2 - 59, by - 63, 118, 126, { fill: brake > 0 ? "#23a392" : "#122642", fill2: "#142036", r: 29 });
+        art(g, boostJump > 0 ? "e-hook" : "lever", bx2, by - 9, 72, { alpha: boostJump > 0 && !earned ? 0.65 : 1 });
+        for (let i = 0; i < 3; i++) {
+          g.fillStyle = i < pressure ? "#ffe17a" : "#536283";
+          g.fillRect(bx2 - 42 + 30 * i, by + 37, 25, 10);
+        }
+        if (boostJump > 0) {
+          g.fillStyle = ink;
+          g.fillRect(bx2 - 52, by + 75, 104 * (1 - boostJump / 4), 7);
+        }
+        if (finalRoom && earned > 0) art(g, "key", bx2, 416, 68);
         if (mimic) {
           const hop = Math.abs(Math.sin(ctx.t * 15)) * 10;
           card(g, 45 - 28, 415 - 63 - hop, 56, 54, { fill: "#ff8760", fill2: "#bc3437", r: 9 });
@@ -1518,14 +1590,10 @@ export const deletrea: GameDef = mission({
       },
       dir(d) {
         if (d === "up") {
-          if (boostJump <= 0) {
-            leap = true;
-            light = 3;
-            boostJump = 4;
-            ctx.sfx("jump");
-          }
+          release();
           return;
         }
+        focus = true;
         if (d === "down") {
           selectTile(tiles[cursor]);
           return;
@@ -1533,6 +1601,7 @@ export const deletrea: GameDef = mission({
         cursor = (cursor + (d === "left" ? -1 : 1) + tiles.length) % tiles.length;
       },
       act() {
+        focus = true;
         selectTile(tiles[cursor]);
       },
       replay() {
@@ -1549,6 +1618,7 @@ export const deletrea: GameDef = mission({
         trap,
         flame,
         light,
+        pressure, brake, stone, boostJump,
         age: ctx.t - called,
       }),
       down(p) {
@@ -1560,14 +1630,12 @@ export const deletrea: GameDef = mission({
           ctx.sfx("coin");
           return;
         }
-        if (p.y < 470 && p.x > 507 && boostJump <= 0) {
-          leap = true;
-          light = 3;
-          boostJump = 4;
-          ctx.sfx("jump");
+        focus = false;
+        if (Math.abs(p.x - boostX()) <= 75 && Math.abs(p.y - 332) < 80) {
+          release();
           return;
         }
-        const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 46 && Math.abs(p.y - q.y) < 46);
+        const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) <= keyboard / 2 + 1 && Math.abs(p.y - q.y) <= 49);
         if (t) selectTile(t);
       },
       solve() {

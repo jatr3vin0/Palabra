@@ -82,11 +82,11 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                   };
                   // One market wave announces several parcels. The coach replaces
                   // say during setup. Follow subsequent calls as phone-check does.
-                  if(id==="bandejas" || id==="frases" || id==="ahorcado"){
+                  if(id==="bandejas" || id==="frases" || id==="ahorcado" || id==="adivina"){
                     let dispatch=n.say;
                     Object.defineProperty(n,"say",{configurable:true,get(){return dispatch;},set(fn){
                       dispatch=function(line){
-                        if (id === "frases" || id === "ahorcado") W.sentence = line;
+                        if (id === "frases" || id === "ahorcado" || id === "adivina") W.sentence = line;
                         const parcel=W.cards?.find(w=>w.es===line);
                         if(parcel)W.t=parcel.id;
                         return fn.apply(this,arguments);
@@ -114,6 +114,10 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                     if (c && c.isConnected && !(id==="conecta" && m==="p2w")) {
                       const k = g.getTransform(),
                         bb = c.getBoundingClientRect();
+                      if (id === "adivina" || id === "deletrea") W.board = [
+                        bb.left + k.e * bb.width / c.width, bb.top + k.f * bb.height / c.height,
+                        k.a * bb.width / c.width, k.d * bb.height / c.height,
+                      ];
                       W.pos[w.id] = {
                         x: bb.left + ((k.a * x + k.c * y + k.e) * bb.width) / c.width,
                         y: bb.top + ((k.b * x + k.d * y + k.f) * bb.height) / c.height,
@@ -132,8 +136,8 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             { id, level },
           );
           await p.waitForTimeout(id==="parejas"?1550:5500);
-          if (id === "columnas") {
-            // Rotate the suspended prism before answering. A rotation must
+          if (id === "columnas" || id === "pildoras") {
+            // Rotate the suspended piece before answering. A rotation must
             // never spend the center picture, even if it happens to match.
             await p.locator('#arcade-controls [data-dir="up"]').tap();
             if (await p.evaluate(() => W.ans.length)) throw Error("Rotation submitted an answer");
@@ -159,6 +163,37 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             await p.waitForTimeout(1700);
           }
           let taps = 0;
+          if (id === "adivina") {
+            // Use the spoken spelling, displayed letter and spinning indicator only.
+            // Start a frozen dial by touching the clue, then stop each wheel in turn.
+            const heard = await p.evaluate(() => W.sentence);
+            if (!heard) throw Error("Missing vault call");
+            const spelling = heard.toUpperCase().normalize("NFC")
+              .replace(/[ÁÉÍÓÚÜ]/g, ch => "AEIOUU"["ÁÉÍÓÚÜ".indexOf(ch)]).replace(/[^A-ZÑ]/g,"");
+            const press = async (x,y) => {
+              const [left,top,sx,sy] = await p.evaluate(()=>W.board);
+              await p.touchscreen.tap(left + sx*x,top + sy*y);
+              taps++;
+            };
+            await press(98,284);
+            for (let n=0;n<320;n++) {
+              await p.waitForTimeout(90);
+              const dials=await p.evaluate(()=>__quest.session().scene.dbg().dials.map(({letter,x,y,spin})=>({letter,x,y,spin})));
+              if (dials.length !== spelling.length) throw Error("Spelling length changed");
+              const i=dials.findIndex((d,i)=>d.spin || d.letter!==spelling[i]);
+              if (i<0) {
+                await press(360,880);
+                break;
+              }
+              const d=dials[i];
+              if (!d.spin || d.letter===spelling[i]) {
+                await press(d.x,d.y);
+                await p.waitForTimeout(170);
+              }
+            }
+            await p.waitForTimeout(250);
+            if (!await p.evaluate(()=>W.ans.length===1&&W.ans[0])) throw Error("Vault did not open");
+          }
           if (id === "ahorcado") {
             // Tap each distinct balloon once, preserving Ñ as a separate consonant.
             const heard = await p.evaluate(() => W.sentence);
@@ -213,25 +248,28 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                 const letter=Array.from(W.cards.find(w=>w.id===W.t).es.replace(/\s/g,""))[filled];
                 const t=tiles.find(a=>!a.used&&a.ch===letter);
                 if(!t)throw Error("Missing unused key "+letter);
-                const b=document.querySelector("canvas").getBoundingClientRect();
-                return [b.left+b.width*t.x/720,b.top+b.height*t.y/1000];
+                // The first canvas is a hidden glow layer. Use the actual
+                // transform captured while the game paints its picture.
+                if(!W.board)return null;
+                const [x,y,sx,sy]=W.board;
+                return [x+t.x*sx,y+t.y*sy];
               });
               if(key==="done")break;
               if(key){await p.touchscreen.tap(...key);taps++;}
               await p.waitForTimeout(110);
             }
           }
-          for (let k = 0; id !== "parejas" && id !== "deletrea" && id !== "frases" && id !== "ahorcado" && k < (id === "simon" ? 10 : id==="bandejas"?7:5); k++) {
+          for (let k = 0; id !== "parejas" && id !== "deletrea" && id !== "frases" && id !== "ahorcado" && id !== "adivina" && k < (id === "simon" ? 10 : id==="bandejas"?7:5); k++) {
             const o = await p.evaluate((id) => {
               // A Simón round contains several spoken answers. Follow speech in order,
               // never the private solution or the round's original target after each tap.
               if (id === "simon" && __quest.session().scene.dbg().phase !== "echo") return null;
               // Drive the next two pieces home using the visible down button.
-              if (id === "columnas" && W.index > 0) {
+              if ((id === "columnas" || id === "pildoras") && W.index > 0) {
                 const b = document.querySelector('#arcade-controls [data-dir="down"]').getBoundingClientRect();
                 return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
               }
-              if ((id === "bloques" || id === "pildoras" || id === "gemas") && W.index > 0) return {x:353,y:619};
+              if ((id === "bloques" || id === "gemas") && W.index > 0) return {x:353,y:619};
               if(id==="bandejas" && __quest.session().scene.dbg().arm>0)return null;
               const z = W.pos[id === "simon" ? W.sequence[W.index] : W.t];
               return z &&

@@ -481,10 +481,10 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           const d = state.deduction;
           const flag = state.started && !state.scanning && d < 0;
           let dest = !state.started
-            ? 14
+            ? state.lead
             : state.scanning
               ? state.report
-                ? state.markers[blind ? 0 : pick()]
+                ? state.markers[blind ? 0 : (pick() + state.shift) % 3]
                 : -1
               : Math.abs(d) - 1;
           const i = state.cursor;
@@ -913,7 +913,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (state.phase === "aim" && state.reload <= 0 && frames % 3 === 0) {
           let turn = 0;
           if (!state.charge) {
-            turn = (blind ? 1 : pick()) - state.rail;
+            turn = (blind ? 1 : (pick() + state.shift) % 3) - state.rail;
             if (!turn && state.age < 4) turn = null;
           } else {
             const shot = state.plan();
@@ -1001,7 +1001,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       } else if (id === "carriles") {
         const event = state.event;
         if (event?.kind === "turn") {
-          const lane = blind ? 0 : pick() - 1;
+          const lane = blind ? 0 : (pick() + state.shift) % 3 - 1;
           if (state.aim !== lane) {
             const d = lane > state.aim ? "right" : "left";
             if (controller) dir(d);
@@ -1149,7 +1149,7 @@ if (require.main === module)
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "conecta") cases.push({ id, level, test: "C", pack: "normal", lane: 2 });
-            if (id === "zona" || id === "carrera" || id === "escalada" || id === "columnas")
+            if (id === "zona" || id === "carrera" || id === "escalada" || id === "columnas" || id === "pildoras")
               for (const lane of [0, 2]) cases.push({ id, level, test: "C", pack: "normal", lane });
             for (const test of ["C", "D", "E"]) cases.push({ id, level, test, pack: "normal" });
           }

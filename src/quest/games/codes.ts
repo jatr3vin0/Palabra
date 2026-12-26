@@ -1,7 +1,7 @@
 // Clave de colores: crack the vaults of Doubting Castle. Spell the word you hear on the letter dials
 // and pull the lever before the giant and his lantern arrive. Green dials lock, yellow belong elsewhere.
 import { stage } from "../stage";
-import { art, floor, who } from "./paint";
+import { art, floor, scene, who } from "./paint";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -61,6 +61,15 @@ export function codes(c: GameCtx) {
     zone = Math.min(4, Math.floor((level - 1) / 2)),
     look = LOOK[zone],
     bits = debris();
+  const [hall, trophy] = [
+    ["castle", "key"], ["g8", "lamp"], ["r06", "bookpile"], ["r07", "candles"],
+    ["r26", "crystal"], ["r22", "e-scroll"], ["armory", "bigshield"],
+    ["r08", "torch"], ["r30", "celldoor"], ["palace", "chestopen"],
+  ][level - 1];
+  let engaged = false, glow = 0, charged = -1, jam = 0, pending = false;
+  let taken = 0;
+  const visible = (d: Dial) => (Math.round(d.view) % d.opts.length + d.opts.length) % d.opts.length;
+  const reverse = (i: number) => level >= 4 && (i + Number(level >= 8)) % 2 === 1;
   let call: Round,
     secret = "",
     dials: Dial[] = [],
@@ -83,15 +92,20 @@ export function codes(c: GameCtx) {
     lastTick = -1,
     lastStep = 0,
     opening = 0;
-  const centers: number[] = [], widths: number[] = [];
+  const centers: number[] = [], widths: number[] = [], rows: number[] = [];
+  let split = 0;
   function click(i: number) {
     if (c.t - lastTick < (slot ? 0.42 : 0.14)) return;
     lastTick = c.t;
     c.sfx("tick", { vol: 0.42, pitch: i % 4, pan: centers[i] / 360 - 1 });
   }
   const boss = () => round === c.goal - 1,
-    dark = () => zone === 2 || zone === 4;
+    dark = () => level === 2 || level >= 5;
   function setup() {
+    taken = 0;
+    pending = engaged = false;
+    jam = glow = 0;
+    grab = undefined;
     call = c.round(1, { speak: false });
     const w = call.target;
     secret = plain(w.es);
@@ -102,7 +116,8 @@ export function codes(c: GameCtx) {
       live = Math.min(n, level < 5 ? 3 : 4),
       open = new Set(shuffle([...Array(n).keys()]).slice(0, live)),
       size = 4 + Math.floor(level / 5);
-    slot = zone === 1 || zone === 4 || (zone === 3 && round % 2 === 1);
+    slot = zone === 1 || zone === 4 || (level === 6 && boss()) ||
+      (zone === 3 && (round % 2 === (level === 7 ? 1 : 0) || boss()));
     dials = Array.from(secret, (k, i) => {
       if (!open.has(i)) return { opts: [k], at: 0, view: 0, fixed: true, mark: 2, spin: false, tick: 0 };
       const near = "AEIOU".includes(k) ? "AEIOU" : "RSNTLCDMPBGVFJ";
@@ -117,15 +132,36 @@ export function codes(c: GameCtx) {
       dials.findIndex((d) => !d.fixed),
     );
     // Keep these widths until the next vault, so locking one wheel never shifts another.
-    const unit = Math.min(116, 676 / Math.max(1, n));
-    const wheel = Math.max(unit, 96);
-    const fixed = (676 - wheel * live) / Math.max(1, n - live);
-    let edge = n <= 5 ? 360 - unit * n / 2 : 22;
-    for (let i = 0; i < n; i++) {
-      widths[i] = dials[i].fixed ? Math.min(116, fixed) : wheel;
-      centers[i] = edge + widths[i] / 2;
-      edge += widths[i];
+    split = n > 8 ? Math.ceil(n / 2) : 0;
+    if (split) {
+      let distance = Infinity;
+      for (const part of w.es.matchAll(/\s+/g)) {
+        const cut = plain(w.es.slice(0, part.index)).length;
+        const delta = Math.abs(cut - n / 2);
+        if (cut >= 3 && n - cut >= 3 && Math.max(cut,n-cut) <= 11 && delta < distance) {
+          distance = delta;
+          split = cut;
+        }
+      }
     }
+    function place(start: number, end: number, y: number) {
+      let moving = 0;
+      for (let i = start; i < end; i++) if (!dials[i].fixed) moving++;
+      const count = end - start;
+      const wheel = Math.max(96, Math.min(116, 676 / count));
+      const fixed = Math.min(116, (676 - wheel * moving) / Math.max(1, count - moving));
+      let edge = 360 - (wheel * moving + fixed * (count - moving)) / 2;
+      for (let i = start; i < end; i++) {
+        rows[i] = y;
+        widths[i] = dials[i].fixed ? fixed : wheel;
+        centers[i] = edge + widths[i] / 2;
+        edge += widths[i];
+      }
+    }
+    if (split) {
+      place(0, split, 520);
+      place(split, n, 680);
+    } else place(0, n, dy);
     opening = 0;
     guard = 0;
     tries = 0;
@@ -134,16 +170,32 @@ export function codes(c: GameCtx) {
     dealt = c.t;
     lever = 0;
   }
+  let grab: { i: number; y: number; moved: boolean } | undefined;
   setup();
   const dx = (i: number) => centers[i];
-  const beam = () => 360 + 300 * Math.sin(t * 1.05);
+  const beam = () => 360 + 286 * Math.sin(t * (level > 7 ? 1.33 : 0.95)) * (level % 2 ? 1 : -1);
   const lit = (x: number) => !dark() || wait > 0 || Math.abs(x - beam()) < 150;
   function turn(i: number, d: number) {
     const q = dials[i];
     if (wait || !q || q.fixed || c.over) return;
+    // A lit handle buys a short reprieve once per wheel, independent of the letter.
+    if (dark() && lit(dx(i)) && !(taken & (1 << i))) {
+      taken |= 1 << i;
+      charged = i;
+      glow = 0.65;
+      guard = Math.max(0, guard - 0.12);
+      hold = Math.max(hold, 1.5);
+      c.sfx("sparkle", { vol: 0.36, pan: dx(i) / 360 - 1 });
+    }
+    engaged = true;
     cursor = i;
     q.mark = 0;
     if (slot) {
+      if (q.spin) {
+        // Stop on the glyph that is actually crossing the index line.
+        q.at = visible(q);
+        q.tick = 0;
+      }
       q.spin = !q.spin;
       c.sfx(q.spin ? "flip" : "pop");
       return;
@@ -153,7 +205,7 @@ export function codes(c: GameCtx) {
   }
   function finish(win: boolean) {
     const w = call.target;
-    c.answer(win, 360, 420);
+    c.answer(win, 360, 420, w);
     c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
     success = win;
     wait = win ? (boss() ? 2.8 : 2) : 2;
@@ -173,13 +225,21 @@ export function codes(c: GameCtx) {
   }
   function pull() {
     // A pull meant for the last door must not test the new one.
-    if (wait || next > 0 || c.over || c.t - dealt < 0.35) return;
+    if (wait || next > 0 || c.over) return;
+    if (c.t - dealt < 0.35) {
+      pending = true;
+      lever = 0.88;
+      return;
+    }
+    engaged = true;
+    pending = false;
     c.sfx("lever", { vol: 0.5 });
     lever = 1;
     next = 0.55;
     tries++;
     // Pulling while a wheel still spins jams the lock: no lucky letters.
     const jammed = dials.some((d) => d.spin);
+    if (jammed) jam = 0.54;
     const result = grade(secret, dials.map((d) => d.opts[d.at]).join(""));
     result.forEach((r, i) => {
       const d = dials[i];
@@ -188,7 +248,7 @@ export function codes(c: GameCtx) {
       if (r === 2) {
         d.fixed = true;
         d.spin = false;
-        c.fx.burst(dx(i), dy, "#6ff0b0", 14);
+        c.fx.burst(dx(i), rows[i], "#6ff0b0", 14);
       }
     });
     if (dials.every((d) => d.fixed)) return finish(true);
@@ -208,9 +268,12 @@ export function codes(c: GameCtx) {
       c.sfx("door", { vol: 0.58 });
       if (tries === 1) c.sfx("coins", { delay: 0.25, vol: 0.48 });
     }
-    if (!wait && !hold && t - lastStep > 1.35 - shownGuard * 0.7) {
+    if (pending && c.t - dealt >= 0.35) pull();
+    glow = Math.max(0, glow - dt);
+    jam = Math.max(0, jam - dt);
+    if (engaged && !wait && !hold && t - lastStep > 1.35 - shownGuard * 0.7) {
       lastStep = t;
-      c.sfx("stepstone", { vol: 0.3 + shownGuard * 0.3, pan: 0.8 * (1 - shownGuard) });
+      c.sfx(level === 2 || level === 6 ? "stepwood" : "stepstone", { vol: 0.3 + shownGuard * 0.3, pan: 0.8 * (1 - shownGuard) });
     }
     next = Math.max(0, next - dt);
     red = Math.max(0, red - dt);
@@ -224,13 +287,14 @@ export function codes(c: GameCtx) {
       if (d.spin && !wait && (d.tick += dt) > (hold > 0 ? 1.4 : Math.max(0.5, 1.02 - level * 0.05))) {
         click(i);
         d.tick = 0;
-        d.at = (d.at + 1) % d.opts.length;
+        d.at = (d.at + (reverse(i) ? d.opts.length - 1 : 1)) % d.opts.length;
       }
       // roll the shortest way round
       const n = d.opts.length;
       let gap = (((d.at - d.view) % n) + n) % n;
       if (gap > n / 2) gap -= n;
       d.view += gap * Math.min(1, dt * 14);
+      if (Math.abs(gap) < 0.001) d.view = d.at;
     }
     if (wait) {
       if (success && round < c.goal && wait > 0.55 && wait - dt <= 0.55) c.sfx("close", { vol: 0.45 });
@@ -240,7 +304,7 @@ export function codes(c: GameCtx) {
       else setup();
       return;
     }
-    if (hold <= 0) guard += dt * c.calm / ((46 - level * 1.8) * (boss() ? 0.75 : 1));
+    if (engaged && hold <= 0 && c.t - dealt >= 4) guard += dt * c.calm / ((46 - level * 1.8) * (boss() ? 0.75 : 1));
     if (guard >= 1) finish(false);
   }
   const wanted = (i: number) => dials[i].opts.indexOf(secret[i]);
@@ -250,7 +314,7 @@ export function codes(c: GameCtx) {
     if (i < 0) return pull();
     const d = dials[i];
     if (slot) {
-      if (d.spin ? d.at === wanted(i) : true) turn(i, 1);
+      if (d.spin ? visible(d) === wanted(i) : true) turn(i, 1);
       return;
     }
     turn(i, 1);
@@ -261,7 +325,10 @@ export function codes(c: GameCtx) {
       x = 637 - shownGuard * 277,
       y = 398,
       step = Math.sin(t * (4 + shownGuard * 4));
-    if (who(g, "carcelero", x, y + 2, 250 * s, t, { face: -1, walk: 0.4 + shownGuard * 0.6 })) return;
+    const walking = engaged && !wait && !hold;
+    const retreat = success ? Math.min(1, (round >= c.goal ? 2.8 : 2) - wait) : 0;
+    if (who(g, "carcelero", x + 205 * retreat, y + 2, 250 * s, t,
+      { face: success ? 1 : -1, walk: walking || success ? 0.4 + shownGuard * 0.6 : 0 })) return;
     g.save();
     actor(g, x, y);
     g.translate(x, y - Math.abs(step) * 5);
@@ -287,55 +354,76 @@ export function codes(c: GameCtx) {
     g.restore();
   }
   function dialFace(g: G, d: Dial, i: number) {
+    const dy = rows[i], half = split ? 67 : 134;
     const w = widths[i] * 0.9,
       x = dx(i),
-      h = 96,
+      h = split ? 71 : 96,
       on = lit(x),
       n = d.opts.length;
-    slab(g, x - w / 2 - 5, dy - 139, w + 10, 278, "#00000066", 16);
+    slab(g, x - w / 2 - 5, dy - half - 5, w + 10, half * 2 + 10, "#00000066", 16);
     g.save();
     g.beginPath();
-    g.rect(x - w / 2, dy - 134, w, 268);
+    g.rect(x - w / 2, dy - half, w, 2 * half);
     g.clip();
-    const base = d.fixed ? "#2fae7c" : d.mark === 1 ? "#e8b32a" : on ? look.dial : "#2b3148";
-    slab(g, x - w / 2, dy - 134, w, 268, base, 12);
-    if (d.fixed) text(g, secret[i], x, dy + 3, Math.min(70, w * 0.8), "#ffffff", "#0f5a40");
+    const base = d.fixed ? "#2fae7c" : d.mark === 1 ? "#e8b32a" : on ? look.dial : "#adb8d2";
+    slab(g, x - w / 2, dy - half, w, 2 * half, base, 12);
+    if (d.fixed) text(g, secret[i], x, dy + 3, Math.min(split ? 54 : 70, w * 0.85), "#ffffff", "#0f5a40");
     else
       for (let k = -2; k <= 2; k++) {
         const j = Math.round(d.view) + k,
           off = (j - d.view) * h;
-        if (Math.abs(off) > 150) continue;
-        g.globalAlpha = on ? 1 - Math.min(0.75, Math.abs(off) / 150) : 0.16;
-        text(g, d.opts[((j % n) + n) % n], x, dy + off + 3, Math.min(70, w * 0.8) * (1 - Math.abs(off) / 420), "#4a2f5a", "#ffffff");
+        if (Math.abs(off) > half + 24) continue;
+        g.globalAlpha = 1 - Math.min(0.76, Math.abs(off) / (split ? 84 : 144));
+        text(g, d.opts[((j % n) + n) % n], x, dy + off + 3, Math.min(split ? 54 : 70, w * 0.85) * (1 - Math.abs(off) / 420), "#4a2f5a", "#ffffff");
         g.globalAlpha = 1;
       }
-    const s = g.createLinearGradient(0, dy - 134, 0, dy + 134);
+    const s = g.createLinearGradient(0, dy - half, 0, dy + half);
     s.addColorStop(0, "#000000aa");
     s.addColorStop(0.3, "#00000000");
     s.addColorStop(0.7, "#00000000");
     s.addColorStop(1, "#000000aa");
     g.fillStyle = s;
-    g.fillRect(x - w / 2, dy - 134, w, 268);
+    g.fillRect(x - w / 2, dy - half, w, 2 * half);
     g.restore();
-    if (!d.fixed && !slot && !wait)
+    if (!d.fixed && !wait) {
+      const edge = jam && d.spin ? "#ff4b34" : look.trim;
+      for (const side of [-1, 1]) {
+        const a = x + side * (w / 2 + 3);
+        poly(g, edge, a, dy - 12, a - side * 11, dy, a, dy + 12);
+      }
+      if (jam && d.spin) ring(g, x, dy, w * 0.5 + jam * 18, "#ff6034");
+      if (glow && charged === i) ring(g, x, dy - half + 12, 14 + 18 * glow, "#fff4a0");
+    }
+    if (split && !d.fixed && !wait) {
+      if (slot) oval(g, x + w * 0.32, dy + 52, 9, 9, d.spin ? "#ff6034" : "#5ffab0");
+      else for (const side of [-1, 1])
+        poly(g, look.trim, x - 11, dy + side * 44, x + 11, dy + side * 44, x, dy + side * 58);
+    }
+    if (!split && !d.fixed && !slot && !wait)
       for (const k of [-1, 1]) poly(g, look.trim, x - 15, dy + k * 150, x + 15, dy + k * 150, x, dy + k * 168);
-    if (!d.fixed && slot && !wait) {
+    if (!split && !d.fixed && slot && !wait) {
       oval(g, x, dy + 162, 15, 15, d.spin ? "#ff6a4a" : "#6ff0b0");
-      if (d.spin) slab(g, x - 5, dy + 157, 10, 10, "#fff", 2);
+      if (d.spin) {
+        for (const side of [-1, 1]) slab(g, x + side * 5 - 2, dy + 155, 4, 14, "#fff", 2);
+      }
     }
     if (keyed && i === cursor && !wait) ring(g, x, dy, w * 0.62, "#ffffff");
-    if (c.hintOn && !d.fixed) text(g, secret[i], x, dy - 172, 32, "#ffe37a");
+    if (c.hintOn && !d.fixed) text(g, secret[i], split ? x - 0.3 * w : x, dy - (split ? 45 : 172), 32, "#ffe37a");
   }
   function draw(g: G) {
     g.save();
-    const painted = floor(g, "dungeon", stage.l, stage.t, stage.r - stage.l, stage.b - stage.t, { size: 330, mood: [0, 0, 3, 1, 4][zone], dim: 0.12 });
+    const painted = scene(g, hall, zone, { scroll: -shownGuard * 20 }) || floor(g, "dungeon", stage.l, stage.t, stage.r - stage.l, stage.b - stage.t, { size: 330, mood: [0, 0, 3, 1, 4][zone], dim: 0.12 });
     if (!painted) sky(g, ...look.wall);
     if (!painted) for (let r = 0; r < 16; r++)
       for (let k = 0; k < 6; k++) slab(g, -40 + k * 138 + (r % 2) * 69, 118 + r * 56, 130, 49, r % 3 === k % 3 ? "#ffffff0d" : "#0000001f", 8);
     if (shake > 0) g.translate(Math.sin(t * 71) * shake * 14, Math.cos(t * 83) * shake * 10);
+    slab(g, stage.l, stage.t, stage.r - stage.l, stage.b - stage.t, "#08082152", 0);
     // corridor
     slab(g, -20, 396, 760, 26, "#00000055", 0);
-    for (const x of [250, 520]) {
+    if (dark() && !wait) {
+      const x = clamp(beam(), 218, 650);
+      art(g, "lamp", x, 243 + Math.sin(t * 3) * 7, 100, { alpha: 0.94 });
+    } else for (const x of [285, 495]) {
       if (!art(g, "torch", x, 268, 118, { at: 1 })) {
       line(g, x, 250, x, 214, "#6b452b", 9);
       oval(g, x, 205 + Math.sin(t * 13 + x) * 3, 13, 20, "#ff9a3c");
@@ -343,13 +431,16 @@ export function codes(c: GameCtx) {
       }
       oval(g, x, 206, 60, 60, "#ffb04a18");
     }
+    const bars = Math.max(0, 3 - Math.floor(guard / 0.36));
+    if (!wait) for (let j = 0; j < 3; j++)
+      art(g, j < bars ? "key" : "lockdoor", 312 + 50 * j, 368, 41);
     giant(g);
     const heroX = 226 + (success ? ((round >= c.goal ? 2.8 : 2) - wait) * 20 : 0);
     runner(g, heroX, 398, t, "#18bbb6", {at: heroX, face: 1});
     const w = call.target;
-    slab(g, 28, 214, 140, 140, "#6b452b", 18);
-    slab(g, 35, 221, 126, 126, "#fff6dc", 14);
-    c.item(g, w, w.emoji ? "w2p" : "w2e", 98, 284, 92);
+    slab(g, 14, 208, 168, 152, "#6b452b", 18);
+    slab(g, 21, 215, 154, 138, "#fff6dc", 14);
+    c.item(g, w, w.emoji ? "w2p" : "w2e", 98, 284, 92, { box: 151 });
     // vault
     const final = round >= c.goal;
     const travel = success ? Math.min(1, ((final ? 2.8 : 2) - wait - 0.35) / 0.75, final ? 1 : wait / 0.55) : 0;
@@ -363,7 +454,10 @@ export function codes(c: GameCtx) {
         poly(g, "#ffd23c88", 360, 600, 360 + Math.cos(a) * 330, 600 + Math.sin(a) * 140, 360 + Math.cos(a + 0.16) * 330, 600 + Math.sin(a + 0.16) * 140);
       }
       for (let i = 0; i < 26; i++) oval(g, 80 + ((i * 97) % 560), 732 - (i % 5) * 13, 16, 11, i % 2 ? "#ffc93c" : "#e8a020");
-      if (round >= c.goal) art(g, "key", 360, 590, 150);
+      art(g, round >= c.goal ? trophy : "key", 360, 596 - 12 * Math.sin(t * 4), round >= c.goal ? 226 : 126);
+      if (final && level === 10) {
+        for (const side of [-1, 1]) art(g, "key", 360 + side * 184, 590, 112);
+      }
     }
     g.save();
     if (open > 0) {
@@ -412,10 +506,9 @@ export function codes(c: GameCtx) {
     dread(g, Math.max(red * 0.7, !wait && shownGuard > 0.68 ? 0.28 + 0.12 * Math.sin(t * 9) : 0));
     g.restore();
   }
-  let grab: { i: number; y: number; moved: boolean } | undefined;
   const at = (p: Pt) => {
     if (Math.abs(p.y - dy) >= 185) return -1;
-    return dials.findIndex((_, i) => Math.abs(p.x - centers[i]) <= widths[i] / 2);
+    return dials.findIndex((_, i) => (!split || Math.abs(p.y - rows[i]) < 80) && Math.abs(p.x - centers[i]) <= widths[i] / 2);
   };
   onSurge(c, () => {
     hold = 14;
@@ -442,7 +535,7 @@ export function codes(c: GameCtx) {
       grab.moved = true;
     },
     up(p: Pt) {
-      if (grab && !grab.moved) turn(grab.i, p.y < dy - 20 ? -1 : 1);
+      if (grab && !grab.moved) turn(grab.i, p.y < rows[grab.i] - 20 ? -1 : 1);
       grab = undefined;
     },
     dir(d: Dir) {
@@ -469,6 +562,7 @@ export function codes(c: GameCtx) {
       const k = plain(e.key),
         d = dials[cursor];
       if (!k || !d || d.fixed || !letters.includes(k)) return;
+      engaged = true;
       const j = d.opts.indexOf(k);
       if (j >= 0) d.at = j;
       if (j >= 0) click(cursor);
@@ -477,7 +571,7 @@ export function codes(c: GameCtx) {
     },
     dbg: () => ({
       secret,
-      dials: dials.map((d, i) => ({ at: d.at, want: wanted(i), fixed: d.fixed, spin: d.spin, x: dx(i) })),
+      dials: dials.map((d, i) => ({ at: d.spin ? visible(d) : d.at, letter: d.opts[visible(d)], want: wanted(i), fixed: d.fixed, spin: d.spin, x: dx(i), y: rows[i] })),
       cursor,
       slot,
       guard,

@@ -14,15 +14,15 @@
 | empuja | ✓ | ✓ | | | empuja: ten different levels, power the freight lift |
 | escalada | ✓ | ⚠ | | | escalada: ten different levels, catch the summit current |
 | columnas | ✓ | ⚠ | | | columnas: ten different levels, split the light |
-| pildoras | ✓ | | | | pildoras: own sounds, clean field |
-| carriles | ✓ | | | | carriles: own sounds, clean field |
-| burbujas | ✓ | | | | burbujas: own sounds, clean field |
-| adivina | ⚠ | | | | adivina: own sounds, clean field |
-| buscaminas | ✓ | | | | buscaminas: own sounds, clean field |
-| calle | ✓ | | | | calle: own sounds, clean field |
-| deletrea | ✓ | | | | deletrea: own sounds, clean field |
-| piramide | ✓ | | | | piramide: own sounds, clean field |
-| pompas | ✓ | | | | pompas: own sounds, clean field |
+| pildoras | ✓ | ⚠ | | | pildoras: ten different levels, trace the cure through anchored colonies |
+| carriles | ✓ | ⚠ | | | carriles: ten different levels, surf the sluices to the palace |
+| burbujas | ✓ | ⚠ | | | burbujas: ten different levels, break the reef supports and open the treasure |
+| adivina | ⚠ | ⚠ | | | adivina: ten different levels, brake the dials in the lantern light |
+| buscaminas | ✓ | ⚠ | | | buscaminas: ten different levels, follow the sonar to the last salvage chest |
+| calle | ✓ | ⚠ | | | calle: ten different levels, escort the frog convoy across two rivers |
+| deletrea | ✓ | ⚠ | | | deletrea: ten different levels, power the winch with each spelling |
+| piramide | ✓ | ⚠ | | | piramide: ten different levels, charge the prism and chase its light |
+| pompas | ✓ | ⚠ | | | pompas: ten different levels, ride the current and pop the moon shield |
 | vuelo | ✓ | | | | vuelo: own sounds, clean field |
 | bombas | ✓ | | | | bombas: own sounds, clean field |
 | defensor | ✓ | | | | defensor: own sounds, clean field |
@@ -59,6 +59,24 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Pompas, sound.ts:47–51,68–73. L10 fresh WebKit recorded 16 waves for 17 launches, five confetti starts for six clears and no named boom when the alien fled. Include wave, boom and confetti in the shared preload after the sound bank arrives.
+
+- Pirámide, sound.ts:47–51,68–73. Cold WebKit L10 recorded two gongs in three clears, 15 zaps in 16 cascades, no named bell or confetti. Fresh L1 recovery trace also missed the first named crash and shatter. Include the one-off effects in the preload after sounds.bin arrives. All 16 calls completed.
+
+- Deletrea, sound.ts:47–51,68–73. Fresh L10 WebKit win recorded no named harp, 15 gear and 15 coin starts for 16 hoists. Preload one-off sounds including harp and gear. All 16 voice files completed.
+
+- Calle, sound.ts:47–51,68–73. Win L10 in a fresh WebKit page. The frog parade produced nine drip starts and the cheer but no named thunder start. Include thunder, sleigh and whistle in the shared preload. All 16 Spanish calls played.
+
+- Buscaminas, sound.ts:47–51,68–73. On a fresh WebKit page, finish the fourth field at L10. The extraction gate had no matching buffer start. Three of four levelup sounds and fifteen of sixteen sonar bells started by name. Include these in shared preload. All 16 words completed.
+
+- Adivina, WebKit L5 portrait. The same ResizeObserver warning noted for Ahorcado fired after a win. Check the result-panel observers there. Landscape at L1, 5 and 10 still hides 60–80% of confirmation text around x540 y66, including santuario and rojo. The letter wheels and clues were clear. Check the shared status strip layout in screen.ts and coach.ts.
+
+- Burbujas L10, sound.ts:47–51,68–73. In a fresh WebKit page shoot all four supports. Only two chain samples started and there was no key source on the last release. Same pattern in the interactive tap test. Include chain, key and metal in the shared preload fix.
+
+- Carriles, sound.ts:47–51,68–73. On a fresh WebKit level 10 win, the last answer played two notes and sparkle but the requested gong was missing from the source log. Include gate and gong in the shared one-off preload fix. The three media AbortErrors at startup were silent unlock attempts before the first word.
+
+- Píldoras, src/lib/voice.ts:426–464. WebKit phone L4 reported SOUND 1/4 desierto, the first word. A separate normal-speed L10 with per-element media listeners missed sagrado. The initial play rejected with NotSupportedError after 135 ms. Both retries rejected in the same millisecond before the media error event. Direct WebKit playback of sagrado, desierto and bastar succeeded three times each with the same files. Try reloading a failed source after verifying the HTTP status and content type, log el.error and readyState, and retry only while the word is still current. Trigger unknown.
 
 - Columnas L10, src/lib/voice.ts:426–464. A fresh WebKit run logged three play attempts within 77 ms on bastar and no playing event until barrio 5.7 seconds later. All four once-listeners fired on barrio, which can make a request-based overlap counter look like four voices. Direct playback of the manifest file started at 98 ms and ended at 1218 ms. Check clip-retry and clip-end-silent against the actual file on each playing event. No evidence that the file is corrupt.
 
@@ -459,3 +477,234 @@ All 180 contracts passed. Blind center 0/500. WebKit taps and phone 10/10 each w
 Glass landings, moving harp rays, glockenspiel chains, sparkle on spectrum discharge and bell at the trophy. All 508 sampled sources had signal and running contexts in accelerated WebKit. The initial normal-speed trace missed bastar, see For Claude.
 
 With a single observer per media element the next L10 run completed all 17 subsequent calls on the matching manifest files, 14–40 ms to start, no overlaps. The opening clip also started and ended before the first tracked call. All 15 glass cues during speech were ducked to 0.36. Other falling games passed all 84 cases again on this build.
+
+### Píldoras · Trace a cure through a colony
+
+WebKit 1/5/10 both ways and a manual colina drop showed ten copies of the lab. Treating a neighbor dropped an untouched germ, the last ward silently replaced the same pair and rotate submitted the center answer on saco. Blind center won 45/500 with armor. Considered a gravity flip, racing a spreading infection and linked field hospitals. Chose field hospitals with anchored colonies so rotating each half to send the cure around a corner stays predictable.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+| 1 | Lab, central four and exposed contact | yes | 63 | 3 |
+| 2 | Camp, separated outer patients | yes | 61 | 3 |
+| 3 | Waterworks, stepped intake on two heights | yes | 83 | 3 |
+| 4 | Library, high inner beds and offset flanks | yes | 76 | 3 |
+| 5 | Jungle, first protected cell and deeper core nodes | yes | 93 | 3 |
+| 6 | Canyon, staggered bridge over a second row | yes | 95 | 3 |
+| 7 | Mountain, two high shoulders and low center | yes | 114 | 3 |
+| 8 | White terraces, two protected strains and center opening | yes | 122 | 3 |
+| 9 | Orbital clinic, double banks with isolated pockets | yes | 119 | 3 |
+| 10 | Hall, armored high wings, square nodes and at least three final charges | yes | 128 | 3 |
+
+Anchored the colonies. Capsule halves still fall when their partner dissolves. A chain charges diagonal treatment and the landing shows nearby contacts. The third clean ward exposes a finite segmented shield. Treat each cluster to release the next spoken charge. The last word sends the strain flying and restores a beating heart. The rotation and correction protections from Columnas now apply here. WebKit L5 vestido, rotate then drop, took ten infections down to six. A second drop on the left exposed the next picture under the fading impact. Delayed refill to let the ring clear.
+
+Before replacing automatic cures I used correct words without aiming. All 50 attempts at 1–5 won. Rinses now clear old medicine only. The manual power can still treat one cell. Two of thirty L10 runs initially left only one segment. Reserved three, then replayed thirty each at L5 and L10 with a deliberate wrong final choice and double input. All 60 recovered with one life spent, and L10 had three shield hits every time. The data generator split shared drawing references after the added art. Grouped the painting keys ahead of variant definitions so it now finds all four sets.
+
+180 contracts passed, 0/500 armored center-only wins, 0/100 wins answering correctly without aiming, six reckless losses. The minimum interval between a landing and the next call was 833 ms across 130 transitions. WebKit taps 10/10. Phone with corrected atlas preflight 9/10, then three L4 repeats passed after missed desierto. Reviewed both ten sheets, 40 phone images, shield and heart in both orientations and all twelve normal-speed runs. No inspector, text fallback, stretch, FAST or src issues. All 90 default sibling contracts passed.
+
+Clinking plate, bubble clusters, metal shell, serum, rinse, gong and final cheer. Accelerated WebKit probes found signal and running contexts for all 524 source starts. First L10 trace missed one of 18 calls, see For Claude.
+
+The repeated L10 trace completed all 18 matching files without overlap. Starts were 16–148 ms after the observed call or initial launch. Seventeen plate cues under speech were ducked to 0.36. Checked the twelve additional L4 frames.
+
+### Carriles · Round two
+
+The first word arrived just before a beam. I tapped the picture, saw the lock, then lost a heart while looking back down. The alignment check covered the head, two neighbouring rivers looked alike and the final door ran into an ordinary stretch of water. Considered racing a rival, branching canals and a sequence of surf skills. Chose surf skills so a new player can practice one movement at a time while an experienced one can bank the wave for a hard passage.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+| 1 | Lagoon, follow the coins past crocodiles | yes | 68 | 3 |
+| 2 | Jungle, jump the first log | yes | 64 | 3 |
+| 3 | Ruins, duck the first beam | yes | 73 | 3 |
+| 4 | Waterworks, reverse the order of vault and duck | yes | 69 | 3 |
+| 5 | Peaks, two ice channels around a jump and moon doors | yes | 77 | 3 |
+| 6 | Crystal cave, thorns then a low beam | yes | 73 | 3 |
+| 7 | Volcano, double vault into a slide | yes | 80 | 3 |
+| 8 | Canyon, weave through fire between duck and leap | yes | 76 | 3 |
+| 9 | Night, four sequences including consecutive slaloms | yes | 82 | 3 |
+| 10 | Palace locks, sun gates and waves part for the castle | yes | 78 | 3 |
+
+Moved the check to the side, removed competing narration and buffered the wave. Tapping any picture banks a route that handles hazards while steering for coins remains optional. The D-pad player can still steer, duck and vault manually. I took tía through the crocodiles with all hearts. Held the opposite direction during a picture tap in WebKit on each level. All ten first gates scored without damage.
+
+A fully armored rider always choosing center won 97/500. After two successful turns to the same lane the next correct exit has to be elsewhere. Only the physical arrangement changes. The test player maps to that visible order while blind play still takes center. Repeated blind wins 0/500. Six reckless losses, 140 contract passes, WebKit taps and phone 10/10 each with corrected atlas preflight. Reviewed 40 phone frames and normal wins and losses both ways at 1, 5 and 10. Inspector, no-picture, stretch and src checks clean.
+
+Water strokes, slides, wave, gate and gong. 505/505 sampled sources running with signal. WebKit L10 completed 16/16 exact voice files without overlap, 32–123 ms to begin and gain 0.36 on all 28 overlapping effects. Missing cold gong flagged above. The finish banner cut through the star and the palace background dropped out. Removed the banner and kept the painted hall. Rechecked both finishes at 5 and 10 in both orientations.
+
+Both ten sheets reviewed, no FAST. All 140 contracts passed again after the finish art fix. The shared demo still teaches jumps before the L1 slalom.
+
+### Burbujas · Round two
+
+A mercader load and two taps removed both stars. But the cannon hid its color under the picture, all ten levels had the same coral, and the L10 miss covered the next picture. 50/50 perfect-language runs won firing straight up. Considered moving reefs, timed color quotas and breaking supports to release a treasure. Chose the supports because a child can follow the existing star and still discover a faster bank shot without a timer chasing the voice.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+| 1 | Deep reef, open central arch and one shell support | yes | 77 | 3 |
+| 2 | Lagoon, tapered pyramid and hermit crab | yes | 76 | 3 |
+| 3 | Ruins, separated hanging teeth around the anchor | yes | 89 | 3 |
+| 4 | Waterworks, stepped diagonal and two break points | yes | 88 | 3 |
+| 5 | Open sea, whale, broad split V and cross-channel release | yes | 101 | 3 |
+| 6 | Cavern, diamond split around a crystal | yes | 98 | 3 |
+| 7 | Courtyard pool, offset columns and crosscurrent | yes | 113 | 3 |
+| 8 | Jellyfish cavern, three fingers and third chain | yes | 110 | 3 |
+| 9 | Island, twin suspended pods with thin necks | yes | 119 | 3 |
+| 10 | Palace, battlements, four alternating chains and a castle in the chest | yes | 123 | 3 |
+
+Split the loaded picture from the colored ball, held the next call through a miss and froze descent during flight. Used the same five-unit integration for the guide and shot. Two WebKit sweeps at mixed 30/60/90/120 Hz matched all 504 predicted sockets including 242 bank shots. Stored the final word for the chest even if the reef needs extra shots. The cannon must hit the hanging stars. Straight up went from 50/50 wins to 0/50. Rotated visible loaders after two same-port successes. The contract player follows that arrangement. Center-only armored wins fell from 22/500 to 0/500.
+
+Manually missed the chest, then hit right, left, right, left and chose the market for compro. All three hearts and 20/20. Ran three recovery trials per level, four misses and a wrong final word. All 30 won with one heart. Removed a duplicate prize and faded debris behind the chains. Saw the final word and open chest in both orientations. 140/140 contracts on both revisions, six reckless losses, WebKit tap and phone with corrected atlas preflight 10/10 each. Reviewed both ten sheets, 40 phone frames and L10 normal wins and losses. No src, inspector, no-picture, stretch or FAST findings.
+
+Reviewed L1 and L5 runs both ways. Twelve real-time outcomes as expected. All 589 sampled starts had signal and a running context. The repeat L10 trace captured the first word too, 20/20 completed with no overlap, 17–154 ms latency and 15 drips under voice at 0.36. Chain and key cold starts flagged above.
+
+### Adivina · Round two
+
+At L10 I stopped the dark left wheel on D, pulled while others spun and saw the guard lunge. No explanation of the jam. The initial frozen wheel could only stop on a wrong letter, all ten corridors looked alike and the fastest player finished L1 in 24 seconds. Considered a patrol route, hidden codes and a moving light to steal time. Chose the light because it rewards watching the giant while leaving every letter readable.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+| 1 | Castle approach, hand wheels and three keys | yes | 24 | 3 |
+| 2 | Tower, moving lantern buys time on each fresh wheel | yes | 23 | 3 |
+| 3 | Reading room, brake rolling letters at the index | yes | 74 | 3 |
+| 4 | Archive, adjacent wheels counter-rotate | yes | 54 | 3 |
+| 5 | Crystal chamber, four live positions and roaming light | yes | 33 | 3 |
+| 6 | Inn, reversed sweep and a rolling final lock | yes | 34 | 3 |
+| 7 | Armory, hand and moving locks alternate | yes | 74 | 3 |
+| 8 | Forge, starts in motion with opposite gearing | yes | 71 | 3 |
+| 9 | Prison, every lock spins under a quicker light | yes | 99 | 3 |
+| 10 | Palace, reversed sweep and treasure behind the last combination | yes | 105 | 3 |
+
+Brighter unlit letters, center pointers, red jam feedback, queued early lever and one reprieve per illuminated handle. Stop on the displayed letter, including mid-roll. Wrong pulls spend guard distance. The third failed pull can cost a life. The guard moves only after engagement. In WebKit I opened diciembre on the first pull. Tested a 55-second wait on the first and second words at every level. The second wait preserved all three lives, then failed pulls cost one life on each level.
+
+The ten sheets exposed cramped fixed letters. Two rows now keep active wheels wide. A long no-picture clue crossed the left edge. Constrained text to its plaque and rechecked all ten long-word screenshots. With 350 ms per move and 1.8 s to listen, the long-word run measured 56, 54, 85, 88, 94, 93, 124, 133, 154 and 149 s. All ten wins, 252 spinning stops without a mismatch. This timed probe uses known answers. Manual locks remain quicker than spinning ones, especially the drop from 4 to 5. Recheck in round three.
+
+Tap strategy now follows the spoken spelling and displayed glyph and operates the real lever. Previously it just tapped the clue and could report no answers. Normal L10 completed 16/16 voice files with no overlap. All 38 overlapping effects showed gain 0.36. All 764 sampled starts had signal. Ratchets, footsteps on wood or stone, sparkle, lever, door and coins. Shared confirmation and observer issues above.
+
+140 contracts passed after the clue adjustment. WebKit taps 10/10 and phone 10/10 with corrected atlas preflight. Two sets of 40 phone frames and both ten sheets checked. All twelve split-layout normal outcomes as expected. No src, FAST, upright inspector, no-picture or stretch issues. Six reckless losses.
+
+### Buscaminas · Round two
+
+After paciente and ojo I found a chest, then put a flag over a confirmed safe 2. It hid the clue and a normal dig did nothing. The mode switch was below the landscape glass and the same daily pattern ended every dive. Considered moving mines, hidden channels and four expeditions with a final salvage signal. Chose salvage so numbers remain trustworthy and a mined route ends in a spoken choice.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+|1|Shell undersea, short square sweep|Yes|54|3|
+|2|Buoy in timber, follow the horizontal channel|Yes|51|3|
+|3|Anchor in the ruins, vertical reach|Yes|59|3|
+|4|Ice shards, diagonal beams with nearby cross|Yes|56|3|
+|5|Whale rescue at sea, two-step diamond|Yes|64|3|
+|6|Turtle in hedges, short compass beams|Yes|60|3|
+|7|Star cave, diagonal rays with distant side returns|Yes|67|3|
+|8|Key mine, tall search corridor|Yes|65|3|
+|9|Night lantern, broad horizontal sector|Yes|73|3|
+|10|Palace ruby, full diagonal and axial rays|Yes|69|3|
+
+The prize marks the opening. Each subsequent field changes the scan shape. Spend a pulse to cascade from a safe echo. Flags cannot bury confirmed returns. The daily field varies by level and date. The fourth dig site now ends with a locked chest and a final spoken signal. On WebKit I missed hielo and recovered with ve. In the next version I selected creó to see the ruby emerge. Moved the landscape switch and counters apart after the lightning key hid the counts. Shortened the rows after the portrait up button clipped bottom tiles at L2/5/6/8/9. Removed a phantom fourth circle and a duplicate chest in the finale.
+
+An independent numbers-only solver cleared 8,640 fields, including 441 where the generator reduced mine count. The armored first-position player won 95/500 before, 0/500 after rotating the picture layout after two successes at a site. Contract follows the visible beacon and physical order. Bell for scan, drip on refused flag, field for cascade, gate and levelup for recovery. WebKit recorded 316 nonempty effect starts in a running context over ten stages and 16/16 complete nonoverlapping words in a separate L10 win. Cold effect omissions above. First four optimal runs are short and puzzle difficulty still varies by draw.
+
+140/140 contracts. Ten WebKit tap and ten phone passes with atlas preflight correction. Three independent layout runs checked 2,160 plates against screen and controls with no overlaps. 30/30 deliberate final misses cost a heart and recovered. Six reckless trials never won. Both ten sheets, all 40 final phone captures and twelve real-time outcomes checked. No src errors, inspector, stretch, no-picture or FAST flags.
+
+### Calle · Round two
+
+I lost ven on the left dock. Five targets crowded the opening, the frog blended into the bank and the return after a miss put me in the snake lane. All ten crossings looked like the same road. Considered a chase, a timed slalom or a rescue relay. Chose two relays because each spoken destination can actually save a passenger, with a safe bank for planning and a timing reward for launching.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+|1|Meadow islands, two road lanes, three opening docks|Yes|58|3|
+|2|Brick road refuge, first diving turtles|Yes|60|3|
+|3|Desert boardwalk, freight truck and snake bank|Yes|72|3|
+|4|Marble crossing, stone rafts with a moving snake|Yes|64|3|
+|5|Snow rescue, ice rafts and a surfacing crocodile|Yes|74|3|
+|6|Marsh, cracked timber and a safe final island|Yes|67|3|
+|7|Underground steel floats, crystal verge and headlights|Yes|76|3|
+|8|Rooftop convoy, brass floats, truck in first lane|Yes|80|3|
+|9|Night rain and diving turtles between cracked logs|Yes|89|3|
+|10|Two truck lanes, cloud crossing, star parade|Yes|83|3|
+
+The gold launch earns a shield. A bad delivery sends a passenger back and loses a buoy. Four lost buoys sink the ferry even with armor, and reaching the next bank renews them. Checked the wave and loss screen on an armored L5 run with seven hearts left. A clear launch ring, warning ripples, reversed turtle heading and protected waiting after a mistake make danger easier to read. Kept free hopping as well as assisted routes.
+
+After a guided crash on peleó, aligned route prediction and traffic to a fixed clock and reused the route search buffers. The same crash was intermittent and did not reproduce in the isolated old simulation. In WebKit I delivered hija with all hearts. Standalone simulation on the new build passed 360 routes over three paces with variable 10–50 ms frames, 5,040 deliveries. Another 30 recovered after one deliberate mistake and waits of 57.6 game seconds on each bank. Early runs remain short for an expert.
+
+An earlier full WebKit L10 trace recorded all 16 clips to the end without overlap. All 72 concurrent footsteps, splashes and bubbles started with ducking at 0.36. 652 nonzero effect starts across ten sampled stages. Cold thunder still missing on the parade. The buoy rule can end a run before all armor is spent, worth checking with new players.
+
+The shortest-route armored player won 22/500 before changes. One trial still got through with 14 misses after scattering passengers. With buoys alone, one in 1,500 still won with three misses. Each bank now ends with a starred escort and all five docks reopened. The engine goal is unchanged. The relay needs two additional correct calls and an extra delivery for each passenger lost. I launched duermo from the middle bank and watched the nine-frog star parade and the result. The automated solver steering only every eighth frame lost a separate attempt in traffic.
+
+Final relay version passed 140 contracts, ten WebKit taps and ten phone checks with corrected atlas preflight. No wins in three sets of 500 blind armored runs. Six reckless losses. The new WebKit L10 win recorded 18/18 clips to completion without overlap, with all 80 concurrent samples ducked. Checked all 40 phone frames, both ten sheets and 12 normal-speed outcomes. No src, FAST, inspector, no-picture or stretch flags. An intermediate landscape ten run timed out before page initialization. The retry and final run both loaded.
+
+### Deletrea · Round two
+
+I queued el dragón at 90 ms intervals and spelled cesta sideways. Then I followed the opening gold key and lost a heart to o in tenemos. A default cursor looked like a hint. The scrolling rock ran through the bottom rack, each room looked like the same dark shed and the boost was two tiny arrows. Considered moving keys, timed typing and a tower climb with a winch that can build and spend pressure. Chose the winch to keep rapid typing and accented letters reliable while giving the player a reason to watch the lift.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+|1|Torch hall, five columns and one left winch over fire|yes|70|3|
+|2|Mine cart tracks, right lift, four columns and a heating tile|yes|73|3|
+|3|Waterworks, left steel cage over a flood, heat steps by two|yes|89|3|
+|4|Snow pass, right lift over water, six columns|yes|84|3|
+|5|Volcano crossing, swap lift every letter on a narrow rack|yes|101|3|
+|6|Jungle firefly, two-letter transfers and alternating terrain|yes|95|3|
+|7|Crystal cave, stationary lift, twin heating tiles across six columns|yes|114|3|
+|8|Battery lab, cross every third letter under paired heat|yes|108|3|
+|9|Cloud route, paired transfers over four columns with long heat skips|yes|127|3|
+|10|Palace, every letter switches sides, six columns, final vault key|yes|129|3|
+
+Removed the opening cursor until steering. Phone taps had been measuring a hidden canvas. Changed the strategy to follow the painted board transform and verified three spells before changing gameplay. The winch stores up to three units, then its lever can brake the stone. Short bursts of typing queue duplicate letters. Grouped spaces, kept the rock below the rack and cleared the trophy before it could obscure the next lever. A long L9 run reached only 15/16 before timeout. Reduced empty animation time on long climbs and repeated the 70 landscape cases three times successfully.
+
+Chain, lock, hydraulic, wood, gear and coin follow the lift. WebKit sampled 554 nonzero starts. All 16 L10 words played through without overlap, 16–156 ms to start. Eight concurrent switch sounds ducked. Missing cold effects reported above. I still want a finger test on the shallow sideways rack.
+
+140/140 contracts, ten WebKit tap and ten phone passes with the atlas and early text observer corrections described above. Six reckless losses. No src, FAST, inspector, no-picture or stretch flags. Two additional sets of 30 rapid-input trials included 634 letters with repeated keys and 1,530 letters in long prompts, checking idle safety and lever discharge. Reviewed both ten sheets and 40 phone captures.
+
+Normal-speed WebKit play at 1, 5 and 10 in both orientations gave six wins in 75–140 seconds and six losses in 16–18 seconds. Reviewed opening, ten seconds, spelling, mistake and both results.
+
+### Pirámide · Round two
+
+Two manual hops on the opening rings and the diamond brought up mercader. Tapping it sent me seven hops over the summit through a red ball's spawn. A blocked route could drop the tap. An egg warning was at the foot of the stairs even though it spawned at the top. I had no clue why a fully gold floor sometimes kept running or why a green ball took the gold away. An armored climber blindly taking the left picture won 43/500. Considered shifting blocks mid-hop, racing a rival painter, or charging a prism to flood each terrace in gold. Chose the prism because it rewards deliberate routes and keeps every landing trustworthy.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+|1|Jungle triangle, three runes, two charged hops and rolling balls|yes|81|3|
+|2|Crystal mine, layered blocks, chase a spare light one step and get a third charged hop|yes|82|3|
+|3|Violet ruins, four pictures, fragile blocks and green twins stealing gold|yes|90|3|
+|4|Ice ridge, six rows from the start and two-step light chase with charged wings|yes|97|3|
+|5|Lagoon dragon, tide sweeps across a whole row, return gems to clear the attack|yes|100|3|
+|6|Desert, side volleys from the edge and a second pattern of double blocks|yes|110|3|
+|7|Cave, three peaks, five runes, three-hop chase and hatching pursuer|yes|95|3|
+|8|Volcano, pursuit combined with flanking shots and molten lateral rays|yes|89|3|
+|9|Stellar crossing, early hatch with three charged steps and lateral rays|yes|101|3|
+|10|Planet, fire gems at the violet dragon, last hatch pursues as a dragon, gold wave and coins|yes|102|3|
+
+Landing a call charges the visible sockets, gilds crossed paths and freezes pursuers. Players can tap the spare gem or use the diamond between calls. Armor mitigates damage but misses drain a socket down to two repairs owed. Each of the two shorter peaks needs one extra keystone. The last charge lights remaining tiles, with more coins for painting them yourself. Held movement cannot postpone a call. Routes look for safe steps and resume the same chosen climb after a hit. Warnings point at the correct spawns. Removed chatter from hunters and lifts.
+
+The first light rule still let an armored left-only run win on L3 with six misses. After adding keystones I caught the unchanged choice count playing se levantan and chasing the gem to the blue dragon. Now the extra WebKit probe asserts the actual count on every call. Thirty runs with 20 seconds idle and 396 picture taps reached the top undamaged. Thirty more recovered from an intentional second-call error. The automated routes may be too safe for advanced players. Check that against human reaction delays in round three. Never assume chance wins are impossible.
+
+The original gold wave could trigger ten separate brick sounds from a corner. Batched it by distance and stepped up the harp once per band. Normal L10 recorded at most six harp starts in any second. All 16 calls played through without overlap, 17–114 ms to start, zap ducked to 0.36. 580/580 sampled sources had signal. Shared cold effects above. I played ven to dismiss the dragon, moved its clipped wing inward and played el bastón on the last terrace to verify clearance. Reviewed both outcomes and first ten seconds on six normal-speed WebKit runs each way across 1, 5 and 10, wins in 87–111 seconds. The audio timing and final wing adjustment were checked separately.
+
+A tougher supplemental run missed every fifth call starting on the third. All 30 bare players lost, including all three level-one attempts. Three clean calls now return a lost heart and mend one cracked socket on this peak. I saw the heart travel up on el piano and disappear before vestido. The recovery run then won 29/30, losing once on L10 to two wrong calls and a crash. These are outcome probes with deliberate misses, separate from the zero-error contracts. The test drives the route automatically, so the human pacing assessment still belongs in round three.
+
+Real-time L1 with a deliberate first miss ended in a three-heart win. All 11 calls completed, 22–118 ms to start and no overlapping voice. All seven concurrent movement effects ducked. The fresh named crash was absent from the buffer trace. After recovery was added, two sets of 500 armored runs produced no wins by either taking the leftmost picture or pressing diamond every 350 ms. An additional 500 rightmost probes before recovery produced no wins. No src diagnostics, six reckless losses, 140 contract passes, all six inspections, no-picture, stretch and two ten sheets clean. One earlier landscape ten run timed out at page startup and was repeated.
+
+Final build passed ten WebKit taps and ten phone checks with the atlas preflight correction. Reviewed all 40 phone captures and repeated all 12 normal-speed outcomes after adding recovery. Six wins in 84–101 seconds and six losses.
+
+### Pompas · Round two
+
+I bubbled cara in the middle and rode up through two ledges. Then tapped the last pink creature on the floor twice. I kept shooting sideways and was stranded two floors too high. The centered gold line resembled a solution, the first shot could cross into a call, and the same pink herd lived on all ten worlds. An armored run reached the end with 13 wrong calls. Considered rising water, rotating cannons or a migrating shoal with elemental chain reactions. Chose the shoal so thumb steering, a jump and a directed bubble stay useful anywhere in the room.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---|---|
+|1|Moonlit hillside, four rooms, pink swimmers, alternating banks, one vertical spout|yes|74|3|
+|2|Lagoon frogs, wooden terraces, twin sideways star bubbles|yes|71|3|
+|3|Crab reef, five rooms, four targets, tide reversals|yes|78|3|
+|4|Short snow steps with broad cutouts, higher jumps and double fountains|yes|80|3|
+|5|Crystal jellyfish terraces, six swimmers, three shell layers and crosscurrents|yes|88|3|
+|6|Waterworks, brass ledges, patrolling eyes, double fountains in reversing wind|yes|84|3|
+|7|Jungle turtles, six rooms, five targets, second firing ledge|yes|95|3|
+|8|Pink sky fleet, cloud staircase, frost jumps and triple spray|yes|88|3|
+|9|Lava, seven winged swimmers, split stairs and four armor layers|yes|95|3|
+|10|Orbital squid patrol, alien mothership, star bubbles and final capture wave|yes|87|3|
+
+An enemy tap now steers, jumps or drops and blows at the right height. Trapped swimmers show through their bubbles. The aim line waits for input. Each call powers a column and earns light toward the room. If the hunt ends early another pair arrives under grace. Catching colored bubbles strips the shell down to its core. The final call sends the boss flying, sweeps up the whole school and starts a shield and coin shower. I manually selected trabajo, saw the current rise and the next call voy, then tapped the rightmost shoe for the last zapato in a separate L10 run. Darkened bright snow and sky and enlarged the swimmers after viewing the ten sheets.
+
+102/500 blind armored wins originally, including one L1 with 13 wrong calls. Charge alone left one win in 500 with 16 errors. A miss now also punctures one of five air bubbles. Three consecutive calls repair one and can return a heart. Air exhaustion ends the hunt even in armor. Zero wins in the next 500 blind trials. All 30 additional runs with a miss every fifth call recovered. Ten WebKit touch simulations waited 20 seconds then took 130 picture taps and 576 hunting taps, down from 792 hunting taps before. No missed or misdirected picture taps in this sample.
+
+Tested the landings, bubble bursts, wind, shield, element hits and star shower through the WebKit audio graph. 520/520 sampled starts had signal. All 17 L10 calls played to completion without overlap, 27–140 ms to start. Named first-use effects still missing on a cold launch, see above.
+
+Across ten levels, 90 held firing trials left the opening call unanswered and all hearts intact. The final gameplay passed 140 contract cases. Six reckless losses, no src, FAST, inspector, no-picture or stretch flags. Reviewed all 12 outcomes at normal speed on 1, 5 and 10, in both directions. Wins took 77–91 seconds. Moving threats still need a physical thumb check on the short landscape screen.
+
+Reviewed all 40 phone frames and both ten sheets on the last contrast pass. Ten WebKit tap passes and ten phone passes with corrected atlas preflight.
