@@ -10,18 +10,18 @@ I checked **3,941 pictured cards**, **1,059 text-only cards** and **2,869 exampl
 |---|---:|---:|---:|---:|
 | Word or meaning | 21 | 54 | 0 | 75 |
 | Sentence | 30 | 115 | 0 | 145 |
-| Picture | 16 | 57 | 0 | 73 |
+| Picture | 18 | 58 | 0 | 76 |
 | Look-alike | 0 | 72 | 0 | 72 |
 | Artwork | 0 | 0 | 4 | 4 |
-| **Total** | **67** | **298** | **4** | **369** |
+| **Total** | **69** | **299** | **4** | **372** |
 
-The CSV lists 356 primary cards. Each look-alike row names the other word and counts the pair once. A card may have separate findings for different problems.
+The CSV lists 359 primary cards. Each look-alike row names the other word and counts the pair once. A card may have separate findings for different problems.
 
 ## Final picture-only review
 
-I compared **248 pictured cards** in positions 1–250, including inherited art. The other **2 cards** in that range are text only. I used two fresh mixed orders, positions 1–1,000 first and then 1,001–5,000. I viewed 12 large numbered pictures per sheet and recorded a first guess for each before opening that group’s key. I compared the art with the first English meaning in the vocabulary source and reopened suspected faults at full size. The guesses are my estimates of what an eight-year-old might say.
+I compared **488 pictured cards** in positions 1–500, including inherited art. The other **12 cards** in that range are text only. I used two fresh mixed orders, positions 1–1,000 first and then 1,001–5,000. I viewed 12 large numbered pictures per sheet and recorded a first guess for each before opening that group’s key. I compared the art with the first English meaning in the vocabulary source and reopened suspected faults at full size. The guesses are my estimates of what an eight-year-old might say.
 
-I added **3 picture findings** in those positions, 3 in the first 1,000 and 0 in the rest. Of the new findings, 0 teach something false and 3 are confusing.
+I added **6 picture findings** in those positions, 6 in the first 1,000 and 0 in the rest. Of the new findings, 2 teach something false and 4 are confusing.
 
 ## 50 worst first
 
@@ -4761,96 +4761,194 @@ Sheet # · first impression · teaching position
 ## Saved guesses from the final picture review
 
 <details>
-<summary>1–1,000 · 248 guesses saved</summary>
+<summary>1–1,000 · 488 guesses saved</summary>
 
 Picture number · first guess · teaching position · answer · first English meaning
 
+1 · paper · 490 · papel · paper<br>
 2 · heaven · 190 · creó · he created<br>
 3 · sun · 95 · sol · sun<br>
+4 · lemon · 406 · limón · lemon<br>
 6 · south · 57 · sur · south<br>
+7 · cold · 338 · frío · cold<br>
 9 · chain · 169 · la cadena · the chain<br>
+12 · August · 446 · agosto · August<br>
+13 · police officer · 390 · policía · police officer<br>
+14 · sock · 368 · calcetín · sock<br>
+15 · October · 345 · octubre · October<br>
 16 · hotel · 172 · hotel · hotel<br>
+17 · May · 444 · mayo · May<br>
 18 · night · 212 · noche · night<br>
 19 · basket · 54 · cesta · basket<br>
+21 · cookie · 411 · galleta · cookie<br>
 22 · ice · 56 · hielo · ice<br>
 25 · west · 110 · oeste · west<br>
+30 · Monday · 378 · lunes · Monday<br>
+31 · flag · 251 · la bandera · the flag<br>
+34 · snowman · 445 · nieve · snow<br>
 35 · fog · 32 · la niebla · the fog<br>
 37 · sunrise · 192 · mañana · morning<br>
+38 · December · 450 · diciembre · December<br>
 40 · gift · 141 · muchas gracias · thank you very much<br>
+41 · helmet · 282 · yelmo · helmet<br>
+45 · June · 293 · junio · June<br>
 48 · go upstairs · 37 · sube · go up!<br>
 49 · corn · 118 · maíz · corn<br>
+50 · angry · 425 · enojado · angry<br>
 51 · pull · 194 · jala · pull!<br>
 53 · scared · 208 · el miedo · the fear<br>
+55 · one · 272 · uno · one<br>
 56 · book · 125 · libro · book<br>
+59 · onion · 405 · cebolla · onion<br>
+60 · face · 350 · cara · face<br>
 61 · family · 210 · familia · family<br>
+62 · September · 298 · septiembre · September<br>
+66 · boy · 262 · niño · boy<br>
 67 · coin · 40 · moneda · coin<br>
+68 · who · 346 · quién · who<br>
 69 · green · 16 · verde · green<br>
+70 · skirt · 367 · falda · skirt<br>
 71 · airplane · 168 · avión · airplane<br>
+73 · eighteen · 297 · dieciocho · eighteen<br>
 74 · bed · 114 · cama · bed<br>
 77 · crown · 30 · corona · crown<br>
+78 · towel · 462 · toalla · towel<br>
 80 · trophy · 201 · premio · prize<br>
 81 · right · 1 · derecha · right<br>
+82 · Tuesday · 379 · martes · Tuesday<br>
+87 · full · 422 · lleno · full<br>
 88 · map · 138 · el mapa · the map<br>
+90 · sunny · 443 · hace sol · the sun is out<br>
+92 · watermelon · 408 · sandía · watermelon<br>
 94 · rainbow · 220 · el arcoíris · the rainbow<br>
 95 · pot · 19 · olla · pot<br>
 97 · see you later · 51 · hasta luego · see you later<br>
 100 · lock · 218 · el candado · the padlock<br>
 104 · want ice cream · 234 · quiero · I want<br>
+105 · island · 481 · isla · island<br>
 110 · let go · 162 · suelta · let go!<br>
 111 · go inside · 69 · entra · go in!<br>
+112 · meat · 402 · carne · meat<br>
 113 · bee · 154 · la abeja · the bee<br>
+116 · movie theater · 387 · cine · cinema<br>
+120 · sad · 307 · triste · sad<br>
+121 · Sunday · 331 · domingo · Sunday<br>
 123 · look · 7 · mira · look!<br>
+124 · student · 495 · alumno · student<br>
 125 · egg · 89 · huevo · egg<br>
+126 · short · 420 · corto · short<br>
 129 · dragon · 203 · el dragón · the dragon<br>
+131 · bananas · 304 · plátano · banana<br>
+133 · rain · 479 · lluvia · rain<br>
 134 · olive oil · 211 · el aceite · the oil<br>
+138 · thumbs up · 257 · bueno · good<br>
 139 · big · 166 · grande · big<br>
+140 · market · 472 · mercado · market<br>
+141 · coat · 369 · abrigo · coat<br>
+142 · happy · 306 · feliz · happy<br>
+143 · fork · 460 · tenedor · fork<br>
 145 · hill · 24 · colina · hill<br>
+146 · bottle · 464 · botella · bottle<br>
 147 · bathroom · 178 · baño · bathroom<br>
+148 · floor · 458 · suelo · floor<br>
 150 · cave · 58 · cueva · cave<br>
+152 · eleven · 292 · once · eleven<br>
+155 · late · 365 · tarde · late<br>
+156 · donkey · 398 · burro · donkey<br>
 157 · light bulb · 82 · luz · light<br>
+158 · glass · 353 · vaso · glass (drinking)<br>
 160 · sunny · 189 · día · day<br>
+162 · class · 496 · clase · class<br>
 163 · wake up · 50 · buenos días · good morning<br>
 165 · give · 112 · gracias · thank you<br>
+167 · queen · 500 · reina · queen<br>
+168 · TV · 382 · televisión · television<br>
+169 · neighborhood · 471 · calle · street<br>
 170 · red · 11 · rojo · red<br>
+171 · wet · 341 · mojado · wet<br>
 172 · guard · 34 · el guardia · the guard<br>
+173 · swim · 436 · nadar · to swim<br>
+174 · letter · 252 · carta · letter<br>
+175 · seventeen · 439 · diecisiete · seventeen<br>
 176 · board game · 237 · juego · game<br>
 177 · house · 10 · casa · house<br>
+178 · girl · 263 · niña · girl<br>
 179 · say sorry · 245 · perdón · sorry / pardon me<br>
 180 · second floor · 250 · piso · floor<br>
 181 · castle · 15 · castillo · castle<br>
+185 · pencil · 489 · lápiz · pencil<br>
+187 · calendar · 288 · fecha · date<br>
 190 · tulip · 62 · flor · flower<br>
 194 · balloon · 216 · el globo · the balloon<br>
 196 · east · 92 · este · east<br>
 198 · pebble · 81 · piedra · stone<br>
+200 · school · 285 · escuela · school<br>
 201 · moon · 124 · luna · moon<br>
+203 · bus · 476 · autobús · bus<br>
 207 · throw · 198 · esquiva · dodge!<br>
+209 · eye · 266 · ojo · eye<br>
 210 · cheese · 48 · queso · cheese<br>
+211 · foot · 268 · pie · foot<br>
 212 · sir · 173 · usted · you<br>
+219 · seven · 278 · siete · seven<br>
 220 · no · 9 · no · no<br>
+222 · which door · 302 · cuál · which<br>
+223 · hand · 264 · mano · hand<br>
 224 · grapes · 21 · uva · grape<br>
+225 · ocean · 480 · mar · sea<br>
+226 · run · 429 · correr · to run<br>
+230 · man · 261 · hombre · man<br>
 231 · win · 238 · ganar · to win<br>
+232 · armchair · 469 · sillón · armchair<br>
+233 · twelve · 334 · doce · twelve<br>
+234 · sing · 432 · cantar · to sing<br>
+238 · cry · 434 · llorar · to cry<br>
+240 · twenty · 440 · veinte · twenty<br>
+241 · read · 361 · leer · to read<br>
 245 · location · 165 · aquí · here<br>
+250 · living room · 456 · sala · living room<br>
 254 · sword · 96 · espada · sword<br>
+255 · three · 274 · tres · three<br>
+256 · tall · 417 · alto · tall<br>
+257 · windy · 287 · hace viento · it is windy<br>
 259 · star · 29 · estrella · star<br>
+262 · drought · 447 · seco · dry<br>
 264 · dress · 145 · el vestido · the dress<br>
 267 · bread · 43 · pan · bread<br>
+270 · thumbs down · 413 · malo · bad<br>
+271 · Friday · 381 · viernes · Friday<br>
+273 · clock · 332 · hora · hour<br>
 275 · plant · 47 · planta · plant<br>
 280 · pour · 76 · agua · water<br>
+281 · zero · 441 · cero · zero<br>
+283 · copycat parrot · 321 · otra vez · again<br>
 286 · bird singing · 61 · pájaro · bird<br>
+287 · music box · 414 · bonito · pretty<br>
 292 · white · 46 · blanco · white<br>
+294 · seasons · 329 · años · years<br>
+295 · teacher · 494 · maestro · teacher<br>
 301 · milk · 14 · leche · milk<br>
 303 · jump · 3 · salta · jump!<br>
 305 · sleep at night · 111 · buenas noches · good evening / good night<br>
+309 · thirteen · 376 · trece · thirteen<br>
 311 · cane · 213 · el bastón · the walking stick<br>
 312 · horse · 60 · caballo · horse<br>
+315 · doctor · 497 · médico · doctor<br>
+316 · college · 388 · universidad · university<br>
 317 · please · 85 · por favor · please<br>
 318 · heavy sack · 97 · la carga · the burden<br>
+319 · bike · 478 · bicicleta · bicycle<br>
 323 · sword fight · 248 · la batalla · the battle<br>
 327 · photo · 191 · imagen · image<br>
+329 · jump · 431 · saltar · to jump<br>
+330 · scared of the dark · 299 · oscuro · dark<br>
 331 · piano · 206 · el piano · the piano<br>
+333 · five · 276 · cinco · five<br>
 334 · pedestal · 121 · santuario · sanctuary<br>
 336 · city · 25 · ciudad · city<br>
 337 · duck under · 35 · agáchate · duck!<br>
+338 · sleep · 271 · dormir · to sleep<br>
+340 · eat · 269 · comer · to eat<br>
 345 · take an apple · 71 · toma · take it!<br>
 346 · candle · 202 · la vela · the candle<br>
 348 · library · 177 · la biblioteca · the library<br>
@@ -4858,101 +4956,206 @@ Picture number · first guess · teaching position · answer · first English me
 352 · salt · 80 · sal · salt<br>
 353 · mom · 148 · madre · mother<br>
 358 · bridge · 31 · puente · bridge<br>
+360 · roof · 457 · techo · ceiling<br>
 361 · excuse me · 147 · disculpe · excuse me<br>
 362 · dust · 149 · el polvo · the dust<br>
 364 · she · 233 · ella · she<br>
+365 · kitchen · 455 · cocina · kitchen<br>
 366 · wind · 139 · el viento · the wind<br>
 367 · sunshine · 157 · Dios · God<br>
+368 · soup · 355 · sopa · soup<br>
 369 · carrot · 184 · la zanahoria · the carrot<br>
 370 · armor · 42 · coraza · breastplate<br>
+372 · explorer · 322 · listo · ready<br>
 373 · me · 230 · yo · I<br>
 374 · fire · 77 · fuego · fire<br>
+375 · Thursday · 380 · jueves · Thursday<br>
 379 · drum · 131 · golpea · hit it!<br>
+381 · write · 428 · escribir · to write<br>
+382 · mouth · 267 · boca · mouth<br>
 384 · mud · 130 · pisa · step on it!<br>
 385 · baby · 229 · bebé · baby<br>
 387 · yes · 8 · sí · yes<br>
+388 · woman · 363 · mujer · woman<br>
 389 · cat · 79 · gato · cat<br>
+390 · radio · 386 · radio · radio<br>
 392 · carry · 133 · lleva · carry it!<br>
 394 · cow · 94 · vaca · cow<br>
 396 · north · 23 · norte · north<br>
+397 · birthday cake · 410 · pastel · cake<br>
+398 · soap · 461 · jabón · soap<br>
+403 · April · 389 · abril · April<br>
 405 · catch butterfly · 104 · atrapa · catch it!<br>
 406 · candy · 243 · el dulce · the candy<br>
+407 · nose · 317 · nariz · nose<br>
+408 · grandpa · 315 · abuelo · grandfather<br>
+409 · bear · 372 · oso · bear<br>
+410 · hat · 310 · sombrero · hat<br>
+411 · umbrella · 336 · llueve · it is raining<br>
 415 · sailboat · 126 · barco · boat<br>
 416 · blue · 109 · azul · blue<br>
+417 · storm · 484 · tormenta · storm<br>
+418 · tomato · 403 · tomate · tomato<br>
 420 · rock · 119 · roca · rock<br>
+421 · elephant · 375 · elefante · elephant<br>
+422 · coffee · 255 · café · coffee<br>
+425 · mirror · 463 · espejo · mirror<br>
 426 · wait · 99 · espera · wait!<br>
+427 · pig · 313 · cerdo · pig<br>
 428 · you · 231 · tú · you<br>
 431 · touch dog · 5 · toca · touch!<br>
+432 · six · 277 · seis · six<br>
 435 · ladder · 135 · abajo · down<br>
 436 · walk · 102 · sigue · keep going!<br>
+437 · two · 273 · dos · two<br>
 439 · run · 4 · corre · run!<br>
+441 · open door · 358 · abrir · to open<br>
 442 · shepherd · 140 · el pastor · the shepherd<br>
 443 · door · 53 · puerta · door<br>
+446 · say · 453 · dice · says<br>
+449 · surprise · 362 · qué · what<br>
+452 · hot · 384 · hace calor · it is hot<br>
+453 · drink · 270 · beber · to drink<br>
 454 · shoe · 200 · zapato · shoe<br>
 455 · lake · 78 · lago · lake<br>
 456 · river · 108 · río · river<br>
 458 · butterfly · 183 · la mariposa · the butterfly<br>
 459 · fly · 161 · vuela · fly!<br>
 461 · take a picture · 225 · foto · photo<br>
+464 · strong ant · 427 · fuerte · strong<br>
 465 · mountain · 64 · montaña · mountain<br>
 466 · her · 228 · hermana · sister<br>
 468 · lion · 123 · león · lion<br>
 470 · look under the rug · 75 · busca · look for it!<br>
+471 · March · 335 · marzo · March<br>
 474 · shield · 106 · escudo · shield<br>
+477 · ladder · 470 · escalera · stairs<br>
 479 · wish on a star · 196 · apunta · aim!<br>
+480 · clothes · 366 · ropa · clothes<br>
 481 · movie theater · 159 · película · movie<br>
+484 · new car · 416 · nuevo · new<br>
+487 · walk · 430 · caminar · to walk<br>
+488 · hospital · 294 · hospital · hospital<br>
+492 · science teacher · 383 · profesor · teacher<br>
 493 · my name · 240 · me llamo · my name is<br>
 494 · forest · 49 · bosque · forest<br>
+496 · July · 340 · julio · July<br>
+499 · four · 275 · cuatro · four<br>
+503 · ice cream · 409 · helado · ice cream<br>
 504 · helmet · 176 · el casco · the helmet<br>
 508 · grass · 242 · la hierba · the grass<br>
+509 · peace · 303 · paz · peace<br>
+512 · coffee · 352 · taza · cup<br>
 513 · cactus · 214 · el cactus · the cactus<br>
 514 · park · 127 · parque · park<br>
+520 · cook · 437 · cocinar · to cook<br>
+527 · old car · 337 · viejo · old<br>
+531 · plant growing · 253 · la esperanza · the hope<br>
+535 · village · 474 · pueblo · town<br>
+536 · mouse · 314 · ratón · mouse<br>
 538 · go downstairs · 38 · baja · go down!<br>
 539 · fast · 137 · lento · slow<br>
+540 · spoon · 354 · cuchara · spoon<br>
+543 · potato · 404 · papa · potato<br>
+550 · leaf · 482 · hoja · leaf<br>
+555 · slice · 459 · cuchillo · knife<br>
 556 · beside · 236 · fuera · outside<br>
 560 · window · 20 · ventana · window<br>
 561 · son · 156 · hijo · son<br>
 566 · food · 155 · comida · food<br>
+567 · animals · 483 · animal · animal<br>
+568 · ten · 281 · diez · ten<br>
+569 · short · 418 · bajo · low<br>
 572 · telescope · 224 · vio · he saw<br>
+574 · cap · 370 · gorra · cap<br>
 575 · cloud · 144 · la nube · the cloud<br>
+576 · sick · 426 · enfermo · sick<br>
 577 · tree · 44 · árbol · tree<br>
 579 · belt · 41 · cinturón · belt<br>
+580 · go away · 323 · adelante · forward<br>
+581 · hen · 400 · gallina · hen<br>
+583 · empty box · 423 · vacío · empty<br>
 584 · heart · 73 · corazón · heart<br>
+585 · eight · 279 · ocho · eight<br>
 588 · orange · 93 · naranja · orange<br>
 594 · chick · 167 · pequeño · small<br>
+595 · sixteen · 393 · dieciséis · sixteen<br>
 596 · put together · 163 · une · join them!<br>
+597 · November · 394 · noviembre · November<br>
+600 · healthy · 296 · salud · health<br>
 604 · fish · 27 · pez · fish<br>
+605 · cooked fish · 401 · pescado · fish<br>
 608 · daughter · 222 · hija · daughter<br>
+609 · garden · 283 · jardín · garden<br>
+612 · rooster · 399 · gallo · rooster<br>
 613 · credit card · 182 · tarjeta · card<br>
+614 · what time · 451 · cuándo · when<br>
 615 · walk · 193 · camina · walk!<br>
+617 · church · 473 · iglesia · church<br>
+618 · dirty · 421 · sucio · dirty<br>
 620 · slippery · 105 · cuidado · careful<br>
 623 · dad · 227 · papá · dad<br>
+624 · frog · 373 · rana · frog<br>
+625 · roast chicken · 305 · pollo · chicken<br>
+629 · numbers · 327 · número · number<br>
+630 · tired · 424 · cansado · tired<br>
+635 · farmer · 498 · granjero · farmer<br>
 636 · field · 17 · campo · field<br>
+641 · truck · 477 · camión · truck<br>
 643 · sorry · 185 · lo siento · I am sorry<br>
+645 · pray · 349 · ora · prays<br>
 646 · hug · 188 · amor · love<br>
+647 · hot · 391 · caliente · hot<br>
+648 · fifteen · 339 · quince · fifteen<br>
 649 · honey · 116 · miel · honey<br>
 651 · music · 187 · música · music<br>
 652 · bell · 33 · la campana · the bell<br>
+657 · cold · 333 · hace frío · it is cold<br>
 658 · airport · 241 · aeropuerto · airport<br>
 661 · cross the street · 101 · cruza · cross!<br>
+663 · winter · 300 · invierno · winter<br>
+665 · letter A · 326 · letra · letter (of the alphabet)<br>
 666 · desert · 120 · desierto · desert<br>
+667 · February · 442 · febrero · February<br>
 668 · mask · 151 · la máscara · the mask<br>
 670 · daytime · 84 · buenas tardes · good afternoon<br>
+672 · hair · 351 · cabello · hair<br>
 673 · snake · 91 · serpiente · snake<br>
+674 · buy bread · 454 · comprar · to buy<br>
+679 · long · 419 · largo · long<br>
+680 · crate · 465 · caja · box<br>
 681 · baby under a tree · 74 · vida · life<br>
+683 · arm · 319 · brazo · arm<br>
+685 · monkey · 371 · mono · monkey<br>
 686 · help up · 128 · la ayuda · the help<br>
+687 · scissors · 493 · tijeras · scissors<br>
 688 · mosquito · 65 · el mosquito · the mosquito<br>
+690 · king · 499 · rey · king<br>
+691 · close door · 359 · cerrar · to close<br>
+696 · fridge · 467 · refrigerador · refrigerator<br>
+701 · beach · 342 · verano · summer<br>
 703 · wheat · 90 · trigo · wheat<br>
 706 · telescope · 207 · el telescopio · the telescope<br>
+711 · rice · 356 · arroz · rice<br>
+713 · dance · 433 · bailar · to dance<br>
 714 · fruit · 55 · fruta · fruit<br>
 715 · picture frame · 239 · el cuadro · the painting<br>
+716 · duck · 312 · pato · duck<br>
+717 · hay cart · 475 · carro · car<br>
 721 · jail · 174 · la celda · the cell<br>
+723 · wash hands · 438 · lavar · to wash<br>
+724 · cloudy · 295 · nublado · cloudy<br>
+725 · plant a seed · 258 · tierra · earth<br>
+726 · turtle · 374 · tortuga · turtle<br>
 728 · fountain · 171 · la fuente · the spring<br>
+729 · apple · 254 · la manzana · the apple<br>
+730 · backpack · 491 · mochila · backpack<br>
 731 · broken plate · 103 · rompe · break it!<br>
 732 · lamp · 142 · la lámpara · the lamp<br>
 734 · scared of the dark · 160 · tinieblas · darkness<br>
 737 · table · 52 · mesa · table<br>
 739 · dad · 186 · padre · father<br>
+741 · shirt · 308 · camisa · shirt<br>
 742 · clouds · 158 · cielo · sky<br>
 743 · arrow · 129 · la flecha · the arrow<br>
 745 · open the door · 68 · abre · open!<br>
@@ -4962,47 +5165,84 @@ Picture number · first guess · teaching position · answer · first English me
 751 · thank you · 209 · de nada · you're welcome<br>
 752 · shake hands · 18 · mucho gusto · pleased to meet you<br>
 756 · come here · 199 · ven · come here!<br>
+757 · ugly monster · 415 · feo · ugly<br>
 759 · cheetah · 136 · rápido · fast<br>
+760 · nineteen · 344 · diecinueve · nineteen<br>
 761 · sunflower · 153 · el girasol · the sunflower<br>
 766 · violin · 143 · el violín · the violin<br>
 767 · bat · 179 · el murciélago · the bat<br>
+769 · sugar · 412 · azúcar · sugar<br>
+771 · go away · 324 · atrás · behind<br>
 772 · spider · 146 · la araña · the spider<br>
 773 · inside · 235 · dentro · inside<br>
 775 · pray · 249 · la fe · the faith<br>
+777 · head · 265 · cabeza · head<br>
 778 · left · 2 · izquierda · left<br>
 779 · mail · 181 · correo · mail<br>
 780 · hello · 12 · hola · hello<br>
+781 · laugh · 435 · reír · to laugh<br>
+782 · word · 325 · palabra · word<br>
 785 · broom · 170 · la escoba · the broom<br>
+787 · autumn · 396 · otoño · autumn<br>
+792 · play catch · 360 · jugar · to play<br>
 794 · climb · 134 · arriba · up<br>
+797 · rose · 488 · rosa · rose<br>
+800 · phone · 289 · teléfono · telephone<br>
 801 · sing · 223 · canción · song<br>
+804 · trash · 466 · basura · trash<br>
+805 · gray · 487 · gris · gray<br>
+807 · how many · 486 · cuánto · how much<br>
 808 · wall · 115 · pared · wall (inside)<br>
 809 · sweat · 246 · el sudor · the sweat<br>
+811 · spring · 448 · primavera · spring<br>
 812 · ring · 180 · el anillo · the ring<br>
+814 · where · 301 · dónde · where<br>
+816 · ear · 318 · oreja · ear<br>
+818 · camera · 290 · cámara · camera<br>
+820 · present · 256 · regalo · gift<br>
 821 · archery · 197 · dispara · shoot!<br>
+822 · fourteen · 377 · catorce · fourteen<br>
+826 · leg · 320 · pierna · leg<br>
+827 · orange juice · 357 · jugo · juice<br>
 828 · him · 221 · hermano · brother<br>
+829 · brain · 395 · cerebro · brain<br>
 830 · purple · 122 · morado · purple<br>
+831 · jeans · 309 · pantalón · trousers<br>
 832 · train · 66 · tren · train<br>
 833 · sack · 88 · saco · sack<br>
+840 · weather · 343 · tiempo · weather<br>
+842 · student · 286 · estudiante · student<br>
 845 · see you tomorrow · 204 · hasta mañana · see you tomorrow<br>
 846 · spin · 36 · gira · spin! turn!<br>
 847 · dig · 195 · cava · dig!<br>
+849 · January · 385 · enero · January<br>
 852 · plate · 117 · plato · plate<br>
+853 · clean shirt · 392 · limpio · clean<br>
 854 · path · 113 · camino · path<br>
+855 · strawberry · 407 · fresa · strawberry<br>
 856 · pick up · 132 · recoge · pick it up!<br>
 861 · push · 72 · empuja · push!<br>
 862 · swamp · 83 · pantano · swamp<br>
+863 · Spanish from Spain · 328 · español · Spanish<br>
 865 · beach · 63 · playa · beach<br>
 866 · kiss · 226 · mamá · mom<br>
+867 · stove · 468 · estufa · stove<br>
 868 · key · 98 · la llave · the key<br>
+873 · like · 348 · me gusta · I like<br>
 874 · dove · 28 · paloma · dove<br>
 876 · car · 247 · coche · car<br>
 879 · sheep · 45 · oveja · sheep<br>
 881 · win · 39 · muy bien · very good!<br>
+884 · rabbit · 311 · conejo · rabbit<br>
+885 · nine · 280 · nueve · nine<br>
+887 · feather · 492 · pluma · feather<br>
 888 · dog · 107 · perro · dog<br>
 889 · chair · 86 · silla · chair<br>
 890 · yellow · 26 · amarillo · yellow<br>
 892 · mud · 22 · barro · mud<br>
+893 · today · 364 · hoy · today<br>
 895 · alarm clock · 217 · el reloj · the clock<br>
+897 · knit · 316 · abuela · grandmother<br>
 898 · wave · 164 · saluda · wave hello!<br>
 900 · drum · 152 · el tambor · the drum<br>
 902 · black · 59 · negro · black<br>
