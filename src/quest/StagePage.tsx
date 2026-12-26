@@ -68,7 +68,7 @@ export const starsAct = (stars: number, win: boolean): Act => ({ g, w, h, y, mid
 
 /** AT THE CROSS (the heart of the book): he comes with the burden, kneels, it falls from his back in a flash of light, rolls down and into the open tomb, "and I saw it no more"; he stands up in the white robe. */
 export const crossAct = (sack: string): Act => ({ g, W, H, w, mid, foot, t, k, L, hero, once, spot, wide }) => {
-  const X = mid - w * (wide ? 0.04 : 0.02), rags: Look = { ...L, stage: 0, gear: {} }; if (t < 0.3) warmHero(rags, ["side", "act"]);
+  const X = mid - w * (wide ? 0.2 : 0.17) /* beside the cross: his raised sword never lies on it */, rags: Look = { ...L, stage: 0, gear: {} }; if (t < 0.3) warmHero(rags, ["side", "act"]);
   const FALL = 2.1, a = t - FALL, [tx, ty] = spot(0.135, 0.815);
   if (a > 0.15) { // the burden: off his back, down the slope, into the tomb
     const f = Math.min(1, (a - 0.15) / 1.9), e = f * f * (3 - 2 * f), bx = X - 26 * k + (tx - X + 26 * k) * e, by = foot - 92 * k + (ty - foot + 92 * k) * Math.min(1, f * 2.2) - Math.abs(Math.sin(f * 9)) * 12 * k * (1 - f), sz = 62 * k * (1 - 0.45 * e);
