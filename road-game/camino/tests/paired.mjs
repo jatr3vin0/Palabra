@@ -225,3 +225,19 @@ assert.equal(trips,9)
  assert.equal(s.lives,hearts)
  assert.equal(grades.length,0)
 }
+
+// Grim cannot throw a child back after a late jump or retreat.
+for(const index of [0,1]){
+ const g=platform(entries.find(c=>c.id===16),1,()=>{}),{s}=g
+ const x=index?64:52
+ Object.assign(s,{paired:true,engaged:true,room:3,n:15+index,index,phase:index?1:2,x,y:index?2:0,ground:true})
+ const lives=s.lives
+ for(let i=0;i<720;i++)g.step(1/120,0)
+ assert.equal(s.x,x)
+ assert.equal(s.lives,lives)
+ assert.equal(s.n,15+index)
+ if(!index)g.jump()
+ for(let i=0;i<270&&s.n===15+index;i++)g.step(1/120,index?-1:0)
+ assert.equal(s.n,16+index)
+ assert.equal(s.deaths,0)
+}
