@@ -358,9 +358,24 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(s.n===24)place(0,0,700-z,1.3,()=>{draw('dock');draw('house')})
  }
  if(s.valley){
+  if(painter&&s.paired&&s.n<15){
+   const d=s.n*length+3.5-z,age=t-s.parryAt
+   if(s.n===0&&!s.picking){
+    place(2.14,0,12-z,1,()=>painter!.prop(c,'shop',265,220,t))
+    place(2.47,0,10-z,1,()=>painter!.prop(c,'cast:mercader',118,162,t))
+   }
+   if(!s.picking&&(age<1.3||d>-.3)){
+    const block=clamp(1-age/1.3,0,1)
+    place(s.x+.55,s.y+.25,.05,1,()=>{
+     c.rotate(-.16-.39*block)
+     painter!.prop(c,'shield',72+34*block,84+34*block,t)
+    })
+   }
+   if(age<1.3)place(s.x+age*2.1,1+age*2,age*8,1.17,()=>draw('fire',t))
+  }
   if(s.n<15)for(let i=s.n;i<Math.min(15,s.n+2);i++){
    const d=i*28+3.5-z;
-   if(d>-.5)place(Math.sin(s.enemyTime+i)*1.65,0,d,1.5,()=>draw('fire',t))
+   if(d>-.5&&!(s.paired&&i===s.n&&t-s.parryAt<1.3))place(Math.sin(s.enemyTime+i)*1.65,0,d,1.5,()=>draw('fire',t))
   }
   if(s.counters<3&&s.n>=15&&s.arena){
    const a=s.arena;
@@ -370,10 +385,16 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
 
      const d=6-4*a;
      if(s.counters===0)for(const x of [0,1.8])place(x,0,d,1.8,()=>draw('fire',t))
-     else place(0,s.counters===2?.84:0,d,1,()=>{box(-312,-31,624,32,red);box(-312,-36,624,10,sand)})
+     else if(painter&&s.paired){
+      for(let i=-3;i<=3;i++)place(i*.94,s.counters===2?1.19:0,d,1,()=>painter!.prop(c,'fire',94,96,t))
+     }else place(0,s.counters===2?.84:0,d,1,()=>{box(-312,-31,624,32,red);box(-312,-36,624,10,sand)})
     }else{
 
-     place(g.seal(),0,0,1,()=>{oval(0,0,97,22,sand);star(0,-9,32,red)})
+     if(painter&&s.paired)place(g.seal(),0,.34,1,()=>{
+      c.save();c.scale(1,.57);c.shadowColor='#fff7a1';c.shadowBlur=18
+      painter!.prop(c,'crest',171,133,t);c.restore()
+     })
+     else place(g.seal(),0,0,1,()=>{oval(0,0,97,22,sand);star(0,-9,32,red)})
     }
    }
   }
