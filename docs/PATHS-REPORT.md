@@ -136,6 +136,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — The hero stays clear, reaching 92/81 px on the jump. Short lines. I would replay for the high wall.
 - Open — Check the timing of the dog rebound with new players. The scripted climb moves fast.
 
+## 05 · La Puerta Estrecha
+
+- Story — Reach the wicket gate. Good-will draws the pilgrim in from the castle’s arrows.
+- Signature — A flock to herd, a hedge maze or a shield that catches the fireflies. Choose the shield so the early rescue matters at the gate.
+- Curve — Deliver the map, save the sheep, block the first volley, find the child, light the dark stairs, then fly low through the hedges.
+- Big moment — Hear five words to fill the shield with fireflies and light the gate. The final key brings Good-will out.
+- Surprise — The little light from the projector has friends. They guide the pilgrim home to the narrow gate.
+- Replay — Try the low tunnel and the upper path across the garden wall. Go back for the shard between the two springs.
+- Before — Beautiful gardens, but the same long brown strip runs through all five. A crossing shot costs a heart after the alarm and two crashes drown the coach. 315.9 seconds with 29 timing failures.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
