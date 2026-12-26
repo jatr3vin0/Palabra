@@ -14,7 +14,13 @@ export function Strip({ tiles, wide, gold = "", hide = false, size = 1, fresh, r
     const b = box.current, r = row.current;
     if (!b || !r) return;
     const fit = () => {
-      r.style.zoom = "1"; const over = r.offsetWidth / Math.max(1, b.clientWidth), z = over > 1 ? Math.floor(100 / over - 1) / 100 : 1; r.style.zoom = String(z); // offsetWidth: a picture on its way out does not count
+      const ens = [...r.querySelectorAll<HTMLElement>("[data-en]")], full = (wide ? 12.5 : 13.5) * size; let z = 1;
+      for (const e of ens) e.style.fontSize = `${full}px`;
+      for (let turn = 0; turn < 2; turn++) { // a long line is made smaller until it fits, but its English never gets smaller than 10.6 px
+        r.style.zoom = "1"; const over = r.offsetWidth / Math.max(1, b.clientWidth); z = over > 1 ? Math.floor(100 / over - 1) / 100 : 1; r.style.zoom = String(z); // offsetWidth: a picture on its way out does not count
+        if (full * z >= 10.6 || !ens.length) break;
+        for (const e of ens) e.style.fontSize = `${10.6 / z}px`;
+      }
       // A new word's picture is shown large for two seconds, in the free end of the bar: never on a word (owner: nothing may be covered). No free room: it only pops in its place.
       const pic = r.querySelector<HTMLElement>(".pal-teach"), bar = b.closest<HTMLElement>("[data-coach]") ?? b;
       if (!pic) return;

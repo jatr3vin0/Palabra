@@ -1,5 +1,5 @@
 /** @jsxImportSource ~/quest/paint */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { hasClip, speakSpanish } from "~/lib/voice";
 import { heardLine, help, pieces } from "./gloss";
 import { Strip } from "./Strip";
@@ -43,20 +43,31 @@ export function Told({ quiet }: { /** a game, a road or a lesson is on: they exp
   useEffect(() => {
     let id = 0, soon = 0, n = 0;
     show = (t) => {
-      window.clearTimeout(soon); window.clearTimeout(id); setNow(null);
+      window.clearTimeout(soon); window.clearTimeout(id); setNow(null); const pages = document.querySelectorAll("[data-page]").length;
       soon = window.setTimeout(() => { // the panel that belongs to the line is on the glass by now
         const ps = pieces(t), tiles = ps.map((p) => ({ ...p, help: help(p) }));
-        if (still.current || !hasClip(t) || !tiles.some((x) => x.help === 2) || written(t)) return;
+        if (still.current || document.querySelectorAll("[data-page]").length > pages || !hasClip(t) || !tiles.some((x) => x.help === 2) || written(t)) return;
         heardLine(ps); setNow({ t, tiles, n: ++n }); id = window.setTimeout(() => setNow(null), 1700 + t.length * 75);
       }, 140);
     };
     return () => { show = () => {}; window.clearTimeout(id); window.clearTimeout(soon); };
   }, []);
   useEffect(() => { if (quiet) setNow(null); }, [quiet]);
+  // It never lies on a button: the lowest free place above the buttons that can be pressed right now.
+  const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const e = box.current; if (!e) return; e.style.transform = "translateX(-50%)";
+    const b = e.getBoundingClientRect(), lids = [...document.querySelectorAll<HTMLElement>("button,[data-lid]")].map((x) => ({ x, q: x.getBoundingClientRect() })).filter(({ x, q }) => { if (!q.width || q.bottom < 0 || q.top > innerHeight) return false; const t = document.elementFromPoint(q.x + q.width / 2, Math.min(innerHeight - 1, q.y + q.height / 2)); return !!t && (x.contains(t) || t.contains(x)); }).map(({ x, q }) => ({ q, k: x.dataset.place !== undefined ? 0.02 : 1 })); // the places of the big map may lie under it for a moment
+    const on = (up: number) => lids.reduce((n, { q, k }) => n + k * Math.max(0, Math.min(b.right, q.right) - Math.max(b.left, q.left)) * Math.max(0, Math.min(b.bottom - up, q.bottom) - Math.max(b.top - up, q.top)), 0);
+    let best = 0, least = on(0); for (let up = 6; up < innerHeight * 0.62 && least > 0; up += 6) { const n = on(up); if (n < least) { least = n; best = up; } }
+    e.style.transform = `translate(-50%, ${-best}px)`;
+    const pages = document.querySelectorAll("[data-page]").length, id = window.setInterval(() => { if (document.querySelectorAll("[data-page]").length > pages) setNow(null); }, 150); // a page opens: it belonged to the one before
+    return () => window.clearInterval(id);
+  }, [now]);
   if (!now || quiet) return null;
   const wide = innerWidth > innerHeight, rows = rowsOf(now.tiles, wide);
   return (
-    <div key={now.n} data-told={now.t} className="pointer-events-none fixed left-1/2 z-[70] flex max-w-[96vw] -translate-x-1/2 flex-col items-center gap-1 rounded-[22px] border-2 border-cyan-100/70 bg-[#0b1747]/90 px-4 py-2 shadow-[0_6px_30px_rgba(0,0,0,.45)]" style={{ bottom: "max(10px, env(safe-area-inset-bottom))", fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
+    <div ref={box} key={now.n} data-told={now.t} className="pointer-events-none fixed left-1/2 z-[70] flex max-w-[96vw] flex-col items-center gap-1 rounded-[22px] border-2 border-cyan-100/70 bg-[#0b1747]/90 px-4 py-2 shadow-[0_6px_30px_rgba(0,0,0,.45)]" style={{ bottom: "max(10px, env(safe-area-inset-bottom))", fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
       {rows.map((r, i) => <span key={i} className="flex max-w-full justify-center" style={{ width: "max-content", maxWidth: "calc(96vw - 36px)" }}><Strip tiles={r} wide={wide} size={wide ? 0.9 : 0.86} /></span>)}
     </div>
   );

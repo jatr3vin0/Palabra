@@ -4,6 +4,7 @@ import { upgradable } from "./armor";
 import { GAME_BY_ID } from "./games";
 import { stationGames } from "./kits";
 import { winsAt } from "./loop";
+import { artSrc } from "./art";
 import { Art } from "./PicView";
 import { T } from "./spoken";
 import { canTravelOn, route } from "./store";
@@ -17,16 +18,18 @@ import { STATION_COUNT, STATIONS } from "./stations";
 export function WorldMap({ at, wide, say, onGo, onPalace, onClose, hero }: { at: number; wide: boolean; say: (t: string) => void; onGo: (i: number, run: boolean) => void; onPalace: () => void; onClose: () => void; hero: React.ReactNode }) {
   const [pick, setPick] = useState(at), here = useRef<HTMLButtonElement>(null), rt = route();
   useEffect(() => { here.current?.scrollIntoView({ block: "center" }); }, []);
-  const cols = wide ? 8 : 4, W = wide ? 1380 : 700, sx = W / cols, sy = 186, rows = Math.ceil(STATION_COUNT / cols), R = 58;
+  const cols = wide ? 8 : 4, W = wide ? 1380 : 700, sx = W / cols, sy = wide ? 186 : 214, rows = Math.ceil(STATION_COUNT / cols), R = 58;
   const pos = (i: number) => { const r = Math.floor(i / cols), c = i % cols; return { x: sx * ((r % 2 ? cols - 1 - c : c) + 0.5), y: sy * (r + 0.5) + (c % 2 ? 8 : -20) }; };
   const st = STATIONS[pick], open = pick <= rt, ready = canTravelOn(rt), can = upgradable().length > 0;
   return (
     <div data-page className="pointer-events-auto absolute inset-0 z-30 flex flex-col bg-gradient-to-b from-sky-900 to-emerald-950">
       <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+        <div className="relative" style={{ background: `url("${artSrc(wide ? "worldmapwide" : "worldmap").replace("/art/", "/bg/")}") center / 100% 100% no-repeat` }}>
+        {/* mist over the land he has not reached */}
+        <div className="absolute inset-x-0 bottom-0" style={{ top: (Math.floor(rt / cols) + 0.55) * sy, background: `linear-gradient(180deg, rgba(70,84,140,0), rgba(70,84,140,.34) ${sy * 0.9}px, rgba(58,70,126,.38))` }} />
         <div className="relative mx-auto" style={{ width: W, height: rows * sy }}>
-          {Array.from({ length: rows }).map((_, r) => <div key={r} className="absolute inset-x-[-400px]" style={{ top: r * sy, height: sy, background: LAND[r % LAND.length] }} />)}
           <svg className="absolute inset-0" width={W} height={rows * sy} aria-hidden>
-            {STATIONS.slice(1).map((_, k) => { const a = pos(k), b = pos(k + 1), done = k < rt; return <line key={k} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={done ? "#e8c98f" : "rgba(255,255,255,.25)"} strokeWidth={done ? 26 : 12} strokeLinecap="round" strokeDasharray={done ? undefined : "2 24"} />; })}
+            {STATIONS.slice(1).map((_, k) => { const a = pos(k), b = pos(k + 1), done = k < rt; return <line key={k} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={done ? "#f3d9a4" : "rgba(255,255,255,.55)"} strokeWidth={done ? 26 : 12} strokeLinecap="round" strokeDasharray={done ? undefined : "2 24"} />; })}
           </svg>
           {STATIONS.slice(1).map((_, k) => { const a = pos(k), b = pos(k + 1), done = k < rt, go = k === rt && ready, z = go ? 74 : 46, down = Math.abs(a.x - b.x) < 9, aside = down && !go ? (a.x < W / 2 ? 46 : -46) : 0; return <span key={k} data-road={done ? "done" : go ? "next" : "shut"} className={`absolute ${go ? "animate-bounce drop-shadow-[0_0_12px_#86efac]" : done ? "" : "opacity-75"}`} style={{ left: (a.x + b.x) / 2 - z / 2 + aside, top: (a.y + b.y) / 2 - z / 2 }}><Art n={done || go ? "mdrun" : "mdlock"} px={z} e={done || go ? "🏃" : "🔒"} /></span>; })}
           {STATIONS.map((s, i) => {
@@ -43,8 +46,9 @@ export function WorldMap({ at, wide, say, onGo, onPalace, onClose, hero }: { at:
             );
           })}
         </div>
+        </div>
       </div>
-      <div className="flex shrink-0 flex-wrap items-center gap-3 rounded-t-[32px] bg-white/97 p-4">
+      <div data-lid className="flex shrink-0 flex-wrap items-center gap-3 rounded-t-[32px] bg-white/97 p-4">
         <span className={open ? "" : "brightness-50 grayscale"}><Art n={`st${pick + 1}`} px={104} e={st.icon} /></span>
         <div className="min-w-0 flex-1 basis-[260px]">
           <button className="min-h-[82px] text-left text-[29px] font-extrabold leading-tight text-indigo-700" onClick={() => say(st.es)}>{st.es}</button>
@@ -65,7 +69,6 @@ export function WorldMap({ at, wide, say, onGo, onPalace, onClose, hero }: { at:
   );
 }
 /** The country the road crosses, one strip of land per row. */
-const LAND = ["linear-gradient(#5b2a3c,#7a3f3a)", "linear-gradient(#7a3f3a,#3f7a4f)", "linear-gradient(#3f7a4f,#2f7f7a)", "linear-gradient(#2f7f7a,#33508a)", "linear-gradient(#33508a,#3a3166)", "linear-gradient(#3a3166,#6a4a2e)", "linear-gradient(#6a4a2e,#3f7d63)", "linear-gradient(#3f7d63,#3f86b5)", "linear-gradient(#3f86b5,#e0a93a)"];
 const B = "min-h-[88px] min-w-[88px] rounded-3xl px-5 text-[28px] font-extrabold active:translate-y-[3px]";
 
 /** Three lamps: one lights with each game won at a stop. */
