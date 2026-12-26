@@ -170,6 +170,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero whole, small upright at 64 px. Brief captions. I would replay to catch the shard above the lift.
 - Open — The lift and chest come quickly together. Check a new player can follow both.
 
+## 07 · La Sala del Polvo
+
+- Story — Sweeping raises more dust. Water settles it. Help Servicial make the room fit for visitors.
+- Signature — A broom race, a wind organ or a rain shower steered by ear. Take the shower. The first barrel clears the air briefly, then water does the job properly.
+- Curve — Light the candle, escape the dragon, hop along piano keys, find the water and change size in the cellar.
+- Big moment — Ride an updraft. Five words bring the drops down, clearing a cloud at a time and letting the sun through.
+- Surprise — A rainbow appears indoors in the spray.
+- Replay — Take the upper beam in the air gallery, drain the cellar and wash the hidden tile.
+- Before — The sunbeams are lovely. An unrelated spelling diversion interrupts the first candle. Dust is hard to see against the brown walls. Both runs take 321 seconds. All 24 words need another hearing.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |

@@ -9,7 +9,7 @@ exports.install=names=>{
   const d=window.__path?.run?.debug()
   return !d||d.stage()?null:[d.s.n,d.s.phase,d.s.done].join('/')
  }
- window.rememberTask=es=>tasks.set(es,step())
+ window.rememberTask=(es,how)=>how==='task'?tasks.set(es,step()):tasks.delete(es)
  let active=null
  window.advanceVoice=()=>{
   if(active&&performance.now()>=active.end){
@@ -58,7 +58,7 @@ exports.test=async(p,k,errs)=>{
  const {timeline,noise,heard,words,decisions,gates,duration}=data
  const events=[...timeline.map(([ms,...a])=>[ms-1000,...a]),...noise.filter(a=>!['report','speak'].includes(a[1])).map(([f,...a])=>[f*33,'sound',...a]),...[...decisions,...gates].map(([f,w,...a])=>[f*33,'decision',w,...a])]
  const starts=events.filter(a=>a[1]==='start').map(a=>[...a])
- for(const [f,kind,es] of heard){
+ for(const [f,kind,es] of [...heard].reverse()){
   const clip=starts.find(a=>a[0]>=f*33-40&&a[2]===es&&!a[3])
   if(clip)clip[3]=true
   events.push([f*33,clip?'request':'dropped or shortened',es,kind])
