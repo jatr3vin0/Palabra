@@ -34,7 +34,7 @@ export function maulAct(...args:Parameters<typeof scene>){
      }
     }
     if(cracks>=2&&Math.abs(maulX-6)<.38&&!lavaPaid){
-     burn=1.45;gain(1);lavaPaid=true;g.note('Maul cayó en la lava')
+     burn=1.45;gain(1);lavaPaid=true;g.note('El gigante cayó en la lava')
     }
     if(burn>0)cycle=0
     if(cycle<.42){
@@ -61,7 +61,7 @@ export function maulAct(...args:Parameters<typeof scene>){
    if(wake>0)wake=Math.max(0,wake-dt)
    else chase+=dt*1.7*main.stats.enemySlow
    if(!s.art&&s.strike>0&&near(chase,1)){chase-=2;emit('shatter','¡Atrás!')}
-   if(!wake&&chase>s.x){chase=-3;wake=2;hit(1);g.note('¡Huye de Maul!')}
+   if(!wake&&chase>s.x){chase=-3;wake=2;hit(1);g.note('¡Huye del gigante!')}
    if(near(6,.5)&&!s.y&&Math.sin(s.a*3)>0){
     s.x=5.45
     if(s.msg!=='Puerta cerrada · Salta')g.note('Puerta cerrada · Salta')
@@ -73,7 +73,7 @@ export function maulAct(...args:Parameters<typeof scene>){
  function noteDrop(){g.note('¡Frágil! Esquiva la lava')}
  g.paint=({icon,rect,label,X,Y,u,c})=>{
   if(s.room){for(let j=0;j<chase;j++)rect(j,-1,.98,1,'#271628');if(!wake)icon('maul',chase,0,'¡huye!',1.35);if(!s.art)icon('key',key,0,'pesado');icon('gate',6,Math.sin(s.a*3)>0?0:2);icon('gate',9);return}
-  icon('maul',maulX,burn>0?1.12:2,burn>0?'¡lava!':stun>0?'aturdido':'Maul',1.4)
+  icon('maul',maulX,burn>0?1.12:2,burn>0?'¡lava!':stun>0?'aturdido':'Grim',1.4)
   icon('bell',1,0,'primero');icon('bell',9,0,'segundo');icon('lever',5,0,stun>0?'Acción · '+Math.ceil(stun):'cerrado');icon('pillar',3,0,'columna');rect(2.25,-.45,1.5,.4,'#39203a');label(3,2,'abajo');if(focus!==5&&focus!==6)label(focus,1.5,'escucha')
   if(stun<=0){
    if(cycle<.42&&burn<=0){label(ringCenter,3.6,'¡Pisa!');icon('dust',ringCenter)}

@@ -125,7 +125,7 @@ const lessonTips=[
  "Move quietly in the grass. Lower the crate to raise the key. Time your release on the rope.",
  "Choose a route, then tap to leap between the walls. Watch for soot and listen for the next track.",
  "Jump for the upper planks or drop to the lower path with Acción. Save momentum for the edge.",
- "Use Acción at the bells to distract Maul. Pull the middle latch while he looks away.",
+ "Use Acción at the bells to distract the giant. Pull the middle latch while he looks away.",
  "Lure the lions together to cross their chains. Use Acción to pick up the wounded traveler.",
  "Choose protection and call the lift. Press Acción at the third floor. Keep the heart safe.",
  "Stand still in the light to heal your leg. Press Acción to choose a seal. Dodge the darts and wait for ¡Ahora! before striking.",

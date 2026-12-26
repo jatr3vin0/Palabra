@@ -230,7 +230,7 @@ export function atlas(target:HTMLElement,entries:{world:string,name:string,id:nu
    }
   };
   el('hut').textContent='Paso fijo';
-  el('hut').onclick=()=>journal.stars[16]?atlas(target,entries,k===1?17:16):note('Supera a Maul para abrir el paso.');
+  el('hut').onclick=()=>journal.stars[16]?atlas(target,entries,k===1?17:16):note('Supera al gigante para abrir el paso.');
   const node=el('land');
   const animate=()=>{
    if(target.hidden||animationMarker!==marker)return;

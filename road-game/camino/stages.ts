@@ -246,7 +246,7 @@ export const journeyGuide=[
  ],
  [
   "escuchar",
-  "Las campanas de Maul",
+  "Las campanas",
   "Distrae al gigante con las campanas para soltar el pestillo."
  ],
  [
