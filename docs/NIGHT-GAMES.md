@@ -33,7 +33,7 @@
 | barriles | ✓ | ⚠ | | | barriles: ten different levels, reverse the barrels and hammer through the rescue lock |
 | invasores | ⚠ | ⚠ | | | invasores: ten different levels, crack the escort shells and link three prism cannons |
 | neon | ✓ | ⚠ | | | neon: ten different levels, thread the live wire through moving beacons |
-| bloques | ✓ | | | | bloques: own sounds, clean field |
+| bloques | ✓ | ⚠ | | | bloques: ten different levels, weld a bridge and send the convoy across |
 | campanas | ✓ | | | | campanas: own sounds, clean field |
 | gemas | ✓ | | | | gemas: own sounds, clean field |
 | escuadron | ✓ | | | | escuadron: own sounds, clean field |
@@ -983,3 +983,24 @@ Removed passive suction. The four-second grace period uses real time. Reckless s
 Always choosing the middle with armor originally won 21/100. A paid error now empties the pulse bank and heats the wire, completing routes cools it. Full overload collapses the circuit. Retest 0/100. Kept the original orbit test and added all three fixed choices. All 30 probes with a miss every fifth call after two successes still won. On new saves at 1, 5 and 10, the free miss left the wire cold and the next raised heat by 40. Three routes later it was 10 and the fourth correct dock restored the missing heart.
 
 Contracts 200/200, WebKit taps and phone 10/10 each with the atlas preflight correction. Source types, six inspections, no-picture, sound rate and stretch clean. Viewed both sheets and all 40 phone captures. WebKit real-time win and loss at 1, 5 and 10 in both orientations before the final heat change. Measured 714/714 running nonzero sources and all 16 L10 calls finished without overlap. Glock on contact, power at circuit completion, fire on short, warp at escape. Cold first-use sound gaps above.
+
+### Bloques · round two
+
+I pressed rotate under el sudor and lost a heart to the globe with the middle arrow. Reproduced in the new WebKit regression before editing. A tiny wagon crossed an almost invisible line, with nothing left to build after a few rows. Same castle and square in all ten. Considered hoisting a tower, breaking a dam and building a working convoy bridge. Kept the bridge. A completed row lays the deck, a charge hangs the cables and the last word sends the convoy across. Armored center play won 8/60 before the change.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Meadow wagon and square socket|yes|62|3|
+|2|Minecart and four-wide trench|yes|62|3|
+|3|Lagoon T notch|yes|73|3|
+|4|Mountain ledge with offset trench and undercuts|yes|73|3|
+|5|Castle dragon and brass L|yes|83|3|
+|6|Waterworks J|yes|82|3|
+|7|Snow S|yes|92|3|
+|8|Lava Z|yes|93|3|
+|9|Gantry and four-deep T works|yes|104|3|
+|10|Palace, five-deep L and dragon convoy|yes|102|3|
+
+Rotation now waits for an explicit choice. Correct charges earn suspension cables. Rows weld spans and a four streak can splice two gaps and recover a heart. The final charge launches the crossing when the deck is ready. Playing the finale caught a second bridge and dragon behind it. Rechecked the isolated crossing. A fixed middle socket won 0/60 after moving repeated sockets. Rotation regression passed three times, with three hearts retained after turning mid-question on all ten levels.
+
+180/180 contracts. WebKit taps and phone 10/10 each using the atlas correction. Six reckless losses. Clean source types, six inspections, no-picture, stretch and sound rates. Saw both sheets, 40 phone captures and real-time WebKit wins and losses in both orientations at 1/5/10. Hydraulic lift, weld anvil and train departure. 542/542 measured sources active, all 18 L10 calls finished without overlap. First start took 984 ms. Shared cold audio issue remains.

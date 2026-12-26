@@ -36,6 +36,7 @@ type Variant = {
   colors: string[];
   linked?: boolean;
   rowShift?: boolean;
+  crossingArt?: { freight:string[]; surface:string[]; guardians:string[]; hammer:string; screw:string };
   make(): Piece;
   find(g: Grid, C: number, R: number): boolean[][] | null;
   seed?(g: Grid, ctx: GameCtx): void;
@@ -173,6 +174,13 @@ const VARIANTS: Variant[] = [
     cs: 42,
     colors: TCOL,
     rowShift: true,
+    crossingArt: {
+      freight: ["wagon","minecart","truck","cart","wagon","truck","cart","minecart","truck","wagon"],
+      surface: ["platwood","platsteel","platstone","platcloud","platbrass","platsteel","platsnow","platlava","platsteel","platbrass"],
+      guardians: ["dragonblue", "dragonred"],
+      hammer: "mkhammer",
+      screw: "e-screw",
+    },
     make() {
       const i = ri(TETRO.length);
       return { cells: TETRO[i].o.map(([dc, dr]) => ({ dc, dr, cell: { k: i } })), c: 3, r: 0, norot: TETRO[i].norot };
@@ -622,9 +630,10 @@ function puzzle(v: Variant): GameDef {
     dpad: false,
     make(ctx: GameCtx) {
       const scenery = setPiece(v.id as "bloques" | "columnas" | "pildoras" | "gemas", Math.min(4, Math.floor(((ctx as GameCtx & { level: number }).level - 1) / 2)));
+      const crossing = ["meadow","mine","lagoon","peaks","castle","waterworks","snow","volcano","site","r38"][ctx.level - 1];
       const prismLand = ["cave", "mine", "deep", "r35", "volcano", "snow", "r16", "station", "space", "palace"][ctx.level - 1];
       const wardLand = ["lab", "camp", "waterworks", "r07", "jungle", "r34", "r31", "r27", "cyber", "r18"][ctx.level - 1];
-      const painted = () => v.linked ? !!artPic(`bg/${wardLand}`) : v.id === "columnas" ? !!artPic(`bg/${prismLand}`) : !!artPic(`bg/${{ bloques: "castle", columnas: "cave", pildoras: "lab", gemas: "mine" }[v.id as "bloques"]}`);
+      const painted = () => v.rowShift ? !!artPic(`bg/${crossing}`) : v.linked ? !!artPic(`bg/${wardLand}`) : v.id === "columnas" ? !!artPic(`bg/${prismLand}`) : !!artPic(`bg/${{ bloques: "castle", columnas: "cave", pildoras: "lab", gemas: "mine" }[v.id as "bloques"]}`);
       /** 0..3 = right, down, left, up: where the other half of this pill is. */
       const half = (r: number, c: number): number | undefined => {
         const a = grid[r]?.[c]; if (!lab || !a || a.kind || a.pid == null) return undefined;
@@ -887,7 +896,57 @@ function puzzle(v: Variant): GameDef {
           }
         }
       }
-      const spans = 3 + site;
+      const spans = 4 + site;
+      const kit = v.crossingArt;
+      const freight = kit?.freight[level-1] ?? puzzleArt.bridge;
+      const surface = kit?.surface[level-1] ?? puzzleArt.wall;
+      const guardian = level === 5 || level === 10;
+      const starter = [1,0,2,0,5,6,3,4,2,5][level-1];
+      // One excavation for each crossing. The top cut accepts the first
+      // girder, sometimes only after shifting it along the crane rail.
+      const trench = [
+        ["11100111"], ["10000111"], ["11000111","11101111"],
+        ["11110000","10111011"], ["11000111","11110111","10011001"],
+        ["11100011","11101111","00111100"],
+        ["11100111","11001111","10011001"],
+        ["10011111","11001111","11100011","10111101"],
+        ["11110001","11111011","01100110","11011011"],
+        ["10001111","11101111","00111100","11011011","10100101"]
+      ][level-1];
+      let rivet = 0, braced = false, freeze = 0, crossingTime = 0;
+      const crossingLength = 2.8;
+      function crossingFinale(g:CanvasRenderingContext2D) {
+        const k = Math.min(1, crossingTime/crossingLength);
+        const road = 538;
+        g.fillStyle="#07132a47";
+        g.fillRect(-1500,0,3720,1000);
+        g.strokeStyle=girder;
+        g.lineWidth=8;
+        g.beginPath();
+        for(let i=0;i<=60;i++) g.lineTo(50+620*i/60,286+122*Math.sin(i*Math.PI/60));
+        g.stroke();
+        for(const x of [50,670]) {
+          g.fillStyle=girder;
+          g.fillRect(x-7,267,14,road+98-267);
+          art(g, kit!.screw, x, 273, 41);
+        }
+        for (let j=0; j<8; j++) {
+          const x = 40 + j*80;
+          const rise = Math.max(0,1-k*5+j*0.11);
+          fill(g,surface,x,road+rise*194,81,42);
+        }
+        for (let i=0;i<ctx.goal;i++) {
+          const x=50+620*i/(ctx.goal-1);
+          const y=286+122*Math.sin(i*Math.PI/(ctx.goal-1));
+          g.fillStyle=girder;
+          g.fillRect(x-2,y,4,road-y);
+        }
+        if (guardian && k<0.82) art(g, kit!.guardians[Number(level===10)], 538+450*Math.max(0,k-0.34),407-300*k,155,{rot:-k});
+        for(let i=0;i<(guardian?3:2);i++) {
+          const x=100+Math.max(0,(k-0.25)*710)-i*160;
+          if(x>=80 && x<=640)art(g,freight,x,road-3,78,{at:1});
+        }
+      }
       let slam = false,
         hammer = 0,
         flash = 0,
@@ -917,12 +976,20 @@ function puzzle(v: Variant): GameDef {
           const x = 100 + width * j;
           g.fillStyle = j < deck ? girder : "#374c67";
           g.fillRect(x, y, width - 3, 13);
+          if (j < deck) fill(g,surface,x,y,width,22);
           g.fillStyle = j < deck ? "#fff" : "#667e99";
           g.fillRect(x, y, width - 3, 3);
           g.fillRect(x, y + 14, 4, 5);
         }
-        const cab = convoy ? 40 + 650 * (1 - convoy / 1.6) : 50 + Math.min(1, deck / spans) * 520;
-        if (!art(g, puzzleArt.bridge, cab, y + 2, 44, { at: 1 })) for (const x of [-12, 11]) {
+        for(let i=0;i<ctx.goal;i++){
+          const x=100+520*(i+0.5)/ctx.goal;
+          const top=156+140*(x-94)*(626-x)/(532*532);
+          g.fillStyle=i<ctx.progress ? girder : "#ffffff44";
+          g.fillRect(x-2,top,4,y-top);
+        }
+        if(guardian) art(g,kit!.guardians[Number(level===10)],653,179+5*Math.sin(ctx.t*3),63);
+        const cab = 50 + Math.min(1, deck / spans,ctx.progress/ctx.goal) * 515;
+        if (!art(g, freight, cab, y + 2, 54, { at: 1 })) for (const x of [-12, 11]) {
           g.fillStyle = "#fff";
           g.beginPath();
           g.arc(cab + x, y - 4, 5, 0, 6.3);
@@ -1129,7 +1196,7 @@ function puzzle(v: Variant): GameDef {
         return { cells, c: 3, r: 1, norot: TETRO[k].norot };
       }
       nextP = steel
-        ? { cells: TETRO[1].o.map(([dc, dr]) => ({ dc, dr, cell: { k: 1 } })), c: 3, r: 1, norot: true }
+        ? { cells: TETRO[starter].o.map(([dc, dr]) => ({ dc, dr, cell: { k: starter } })), c: 3, r: 1, norot: TETRO[starter].norot }
         : generate();
       const queue = [generate(), generate()];
       const take = () => {
@@ -1166,7 +1233,7 @@ function puzzle(v: Variant): GameDef {
         charged = false;
         called = ctx.t;
         rd = ctx.round(3);
-        if (prism || lab) {
+        if (prism || lab || steel) {
           railFocus = false;
           // A charge powers two drops. After two in the same socket,
           // route the next charge elsewhere, even if a mistake intervenes.
@@ -1241,7 +1308,8 @@ function puzzle(v: Variant): GameDef {
         }
         // Reserve the last spoken charge until the player has built the
         // required cascades. Keep the prism live for any extra drops.
-        const buildCrown = prism && !special && ctx.progress === ctx.goal - 1 && lights < resonance;
+        const buildCrown = !special && ctx.progress === ctx.goal - 1 &&
+          ((prism && lights < resonance) || (steel && deck < spans));
         const reserve = level === 10 ? 3 : 2;
         const needTreatment = lab && !special && (core ? infection > 0 : ctx.progress >= ctx.goal - reserve);
         if (!pid || (charged && !buildCrown && !needTreatment && (core || pid % 2 === 0) && ctx.progress < ctx.goal)) {
@@ -1254,12 +1322,8 @@ function puzzle(v: Variant): GameDef {
       };
       if (!lab) v.seed?.(grid, ctx);
       if (steel) {
-        // A square fits the marked split. Later sites leave offset trenches underneath.
-        const gaps = [[3], [3, 3], [1, 3, 3], [5, 2, 3], [3, 0, 6, 3]][site];
-        for (let i = 0; i < gaps.length; i++) {
-          const gap = level % 2 === 0 ? C - 2 - gaps[i] : gaps[i];
-          for (let x = 0; x < C; x++) if (x !== gap && x !== gap + 1) grid[R - 1 - i][x] = { k: (i + site + 5) % 7 };
-        }
+        for (let i=0;i<trench.length;i++)
+          for(let x=0;x<C;x++) if(trench[i][x]==="1") grid[R-trench.length+i][x]={ k:(i+level+3)%7 };
       }
       if (prism) {
         // The first piece always projects one legal ray. Mirror the mine,
@@ -1347,7 +1411,7 @@ function puzzle(v: Variant): GameDef {
         const p = take();
         piece = p;
         if (siege && charged) p.cells[1].cell.kind = "crash";
-        if ((lab || prism || siege) && !fits(grid, p.cells, p.c, p.r, C, R)) {
+        if ((lab || prism || siege || steel) && !fits(grid, p.cells, p.c, p.r, C, R)) {
           // Check both sides before declaring a top-out. The piece stays vertical.
           const center = p.c;
           for (let radius = 1; radius < C; radius++) {
@@ -1444,9 +1508,24 @@ function puzzle(v: Variant): GameDef {
         if (steel && charged && slam) {
           ctx.sfx("pop", { vol: 0.6, pan: 2 * p.c / (C - 1) - 1 });
           hammer = 0.38;
+          freeze = 0.055;
           blastRow = p.r;
           // Crush the last open rivet only on rows actually crossed by this beam.
           let weld = 1 + Number(ctx.combo >= 3);
+          // A fourth consecutive delivery fits a double-width splice on
+          // the next hard drop. Spend it only on a reachable seam.
+          if(braced && !special) {
+            for(let r=R-1;r>=0;r--){
+              const row=grid[r],hole=row.indexOf(null);
+              if(hole<0 || row.lastIndexOf(null)!==hole+1 || !row.some(a=>a?.pid===pid)) continue;
+              row[hole]={k:1,pid};
+              row[hole+1]={k:1,pid};
+              ctx.sfx("metal");
+              ctx.fx.burst(BX+(hole+1)*cs,BY+(r+0.5)*cs,girder,26);
+              braced=false;
+              break;
+            }
+          }
           for (let r = R - 1; r >= 0 && weld; r--) {
             const row = grid[r],
               hole = row.indexOf(null);
@@ -1569,6 +1648,7 @@ function puzzle(v: Variant): GameDef {
       const turn = (silent = false) => {
         if (jam > 0 || !piece || dropping || phase !== "place") return;
         if (steel && piece.norot) {
+          rivet = 0.4;
           if (!silent) ctx.sfx("block", { vol: 0.35 });
           return;
         }
@@ -1792,7 +1872,7 @@ function puzzle(v: Variant): GameDef {
         charged = rd.options[(i + 3 - railShift) % 3] === rd.target;
         ctx.answer(charged, port(i), 782, rd.target);
         if (charged) {
-          if (prism || lab) {
+          if (prism || lab || steel) {
             run = previousPort === i ? run + 1 : 1;
             previousPort = i;
             ctx.setPrompt({ say: "", sub: "↻   ↓" });
@@ -1815,7 +1895,22 @@ function puzzle(v: Variant): GameDef {
               return;
             }
           }
-          if (steel) ctx.setPrompt({ say: "", sub: "↻   ↓" });
+          if (steel && !special) {
+            rivet = 0.55;
+            if (ctx.combo > 0 && ctx.combo % 4 === 0) {
+              braced = true;
+              ctx.sfx("anvil", {vol:0.5});
+              if (ctx.lives<3) ctx.lives++;
+            }
+            if (ctx.progress >= ctx.goal && deck >= spans) {
+              ctx.setPrompt({say:""});
+              piece = null;
+              convoy = crossingLength;
+              ctx.sfx("train");
+              ctx.fx.confetti(720);
+              return;
+            }
+          }
           if (dig) {
             let row = R - 1;
             while (row >= 0 && !grid[row].some((a) => a?.kind === "junk")) row--;
@@ -1837,7 +1932,12 @@ function puzzle(v: Variant): GameDef {
           ctx.fx.burst(port(i), 782, "#ff5119", 58);
           // Let the correction land before the next round. Its red
           // feedback has priority over a quick success for 1.6 seconds.
-          if (prism || lab) rejected = 1.36;
+          if (steel) {
+            braced=false;
+            ctx.sfx("metal",{pan:(i-1)*0.66,vol:0.55});
+            ctx.fx.burst(100+520*ctx.progress/ctx.goal,196,"#ff884b",24);
+          }
+          if (prism || lab || steel) rejected = 1.36;
           else if (!ctx.over) load();
         }
       }
@@ -1846,6 +1946,19 @@ function puzzle(v: Variant): GameDef {
       return {
         update(dt) {
           if (ctx.over) return;
+          if (steel) {
+            rivet=Math.max(0,rivet-dt);
+            if (freeze>0) {freeze=Math.max(0,freeze-dt/ctx.speed);return;}
+            if (convoy && !special) {
+              crossingTime+=dt/ctx.speed;
+              if (crossingTime>=0.98 && crossingTime-dt/ctx.speed<0.98) {
+                ctx.fx.burst(510,389,girder,50);
+                ctx.sfx(guardian?"swoop":"bell");
+              }
+              if(crossingTime>=crossingLength) ctx.finish(ctx.progress>=ctx.goal && deck>=spans);
+              return;
+            }
+          }
           if (rejected) {
             rejected = Math.max(0, rejected - dt / ctx.speed);
             if (!rejected) load();
@@ -1944,9 +2057,12 @@ function puzzle(v: Variant): GameDef {
           }
         },
         draw(g) {
-          if (lab) {
+          if (steel) {
+            if (!scene(g, crossing)) scenery(g, ctx.t);
+          } else if (lab) {
             if (!scene(g, wardLand)) scenery(g, ctx.t);
           } else if (!prism || !scene(g, prismLand)) scenery(g, ctx.t);
+          if (steel && convoy && !special) { crossingFinale(g); return; }
           if (painted() && !siege) { g.fillStyle = "#0a10288c"; for (const [x, w, h] of [[34, 116, lab ? 480 : 260], [548, 144, 470]]) { rr(g, x, 226, w, h, 22); g.fill(); } }
           if (steel) bridge(g);
           if (prism && !coronation) grotto(g);
@@ -1983,7 +2099,7 @@ function puzzle(v: Variant): GameDef {
                   BX + c * cs,
                   BY + boardRow(r) * cs,
                   cs,
-                  a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * (prism || lab ? 14 : 30)) : alpha,
+                  a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * (prism || lab || steel ? 14 : 30)) : alpha,
                   half(r, c),
                 );
                 if (a.ice) {
@@ -2095,8 +2211,10 @@ function puzzle(v: Variant): GameDef {
           }
           const nx = 619;
           if (steel) {
+            if(!rejected) art(g,kit!.hammer,93,555+12*Math.sin(ctx.t*6)*rivet,78+30*rivet,{rot:-rivet});
+            if(braced) art(g,surface,93,631,35);
             txt(g, "✦ " + score, 618, 590, { size: 26, color: girder });
-            txt(g, "▰ " + rowsCleared, 618, 650, { size: 26, color: "#fff" });
+            txt(g, special ? "▰ " + rowsCleared : Math.min(deck,spans) + "/" + spans, 618, 650, { size: 26, color: "#fff" });
             if (!pid && !special) txt(g, "≡ 40", 627, 505, { size: 26, color: "#a9bcd1" });
           } else if (prism) {
             txt(g, "✦ " + score, 610, 620, { size: 28, color: "#fff" });
@@ -2148,7 +2266,7 @@ function puzzle(v: Variant): GameDef {
               }
           }
           if (v.rowShift && !pid && !special) {
-            txt(g, "⛏", 91, 437, { size: 36, color: "#b2c3db" });
+            art(g,kit!.hammer,91,437,56);
           }
           if (v.rowShift && pid >= ctx.goal * 2 && !clears)
             txt(g, "▰ 1", 95, 430, { size: 30, color: "#fff", stroke: "#112245", sw: 4 });
@@ -2160,13 +2278,16 @@ function puzzle(v: Variant): GameDef {
           }
           if (coronation) { grotto(g); return; }
           if (v.id === "columnas") txt(g, "↺", 92, 447, { size: 58, color: "#fff", stroke: "#122341", sw: 5 });
+          if (steel && rejected) {
+            art(g,kit!.screw,92,530+100*(1-rejected/1.36),75,{rot:rejected*6});
+          }
           if (!charged && phase === "place") {
             for (let i = 0; i < 3; i++) {
               const w = rd.options[(i + 3 - railShift) % 3],
                 x = port(i);
-              card(g, x - 68, 715, 136, 134, { fill: i === rail && (!(prism || lab) || railFocus) ? "#ffe6a1" : "#447194", fill2: "#102039", r: 30 });
+              card(g, x - 68, 715, 136, 134, { fill: i === rail && (!(prism || lab || steel) || railFocus) ? "#ffe6a1" : "#447194", fill2: "#102039", r: 30 });
               ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, 108, { hl: +((ctx.hintOn || rejected > 0) && w === rd.target) });
-              if (i === rail && (!(prism || lab) || (railFocus && !rejected))) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
+              if (i === rail && (!(prism || lab || steel) || (railFocus && !rejected))) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
             }
           } else if (siege && piece) {
             const k = piece.cells[1].cell.k;
@@ -2261,7 +2382,7 @@ function puzzle(v: Variant): GameDef {
         dir(d) {
           if (!charged) {
             if (rejected) return;
-            if ((prism || lab) && d === "up") return turn();
+            if ((prism || lab || steel) && d === "up") return turn();
             railFocus = true;
             if (d === "left" || d === "right") rail = Math.max(0, Math.min(2, rail + (d === "left" ? -1 : 1)));
             else release(rail);
@@ -2278,7 +2399,7 @@ function puzzle(v: Variant): GameDef {
           target: rd.target.es,
           pid,
           charged,
-          rail, railShift, lights, resonance, rejected, ward, infection, core, barrier, shell, serum,
+          rail, railShift, deck, spans, braced, convoy, lights, resonance, rejected, ward, infection, core, barrier, shell, serum,
           age: ctx.t - called,
           jam,
           dropping,
