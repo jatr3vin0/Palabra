@@ -12,7 +12,7 @@
 | 10 El Baño del Jardín | ✓ | review | — | — | dba31034 | 4·4·3·6·7·6 | 9·9·8·8·8·8 | 23/25 |
 | 11 El Cuarto del Hombre del Rastrillo | ✓ | review | — | — | b510e975 | 4·3·3·5·7·5 | 9·9·8·8·8·8 | 23/24 |
 | 12 El Camino del Muro de la Salvación | ✓ | review | — | — | 3c0b3f1f | 4·4·3·5·5·5 | 9·9·8·8·8·8 | 22/24 |
-| 13 La Cruz | ✓ | — | — | — | dc9c07a6 | — | — | 20/25 |
+| 13 La Cruz | ✓ | review | — | — | c5031686 | 5·5·4·6·7·6 | 9·9·8·8·8·8 | 20/25 |
 | 14 La Hondonada de los Tres Durmientes | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
 | 15 La Colina Dificultad | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
 | 16 El Cenador de la Colina | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
@@ -281,6 +281,13 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — Espera is won by standing still. The burden rolls away into the tomb.
 - Replay — Look for the high vineyard shard and ring the bell over the cave.
 - Before — Green hills, lively drums, but the backpack shoots off the edge and the light fills only a corner. 299 s and 30 timing failures.
+- After — The girl bounces beside the pilgrim. The jump button lights at each takeoff. Two still seconds free the burden. Fly to the Shining Ones.
+- Checks — 224–225 s, 41% voice. Six matching wins, 18 blind losses, both WebKit and touch checks, rotation, six wild runs, three other shared roads and 92 equipment cases passed. Types unchanged.
+- 1–3 — The girl shows the jump. A short tap works. Guessing failed. The path waits on a missed leap.
+- 4–6 — At least three hearings for 25 words, 33 gate decisions, shortest gap 860 ms. Espera becomes the action that changes everything.
+- 7–9 — The close-up shows the sack fall and roll to the dark doorway. The light opens across the hills with three figures, though the gifts look small sideways.
+- 10–12 — The full hero is clear of the controls. Short calls. I would go back for the bell above the cross.
+- Open — Watch the sack against the moving feet in the final comparison. Check next-day recall.
 
 ## Bugs
 
