@@ -97,6 +97,11 @@ const browser=process.env.BROWSER==='webkit'?webkit:chromium
    assert.deepEqual(r.answers,[['vende',mode!=='wrong',mode==='hint'||mode==='known']])
    assert.equal(r.lives,mode==='wrong'?2:3)
    assert.equal(r.task,0)
+   // Finish the actual sale from that same gesture. No magnet hunt,
+   // manual action or second price for the original mistake.
+   await p.waitForFunction(()=>__path.run.state().word==='vestido'&&__path.run.state().picking)
+   assert.deepEqual(await p.evaluate(()=>[answers,__path.run.state().lives]),[r.answers,r.lives])
+   assert.deepEqual(errs,[])
    await p.close()
   }
  }finally{await b.close()}

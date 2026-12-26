@@ -391,6 +391,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — No overlap with the bar or pad. Cues short. I would replay for the hidden upper shard.
 - Open — Films 1–18 label the parked task in the gold caption during flight. The white speech line and actual game are separate. Refilm with corrected labels at final verification.
 
+## 20 · El Valle de la Humillación
+
+- Story — Walk out of the market into Apollyon’s valley. Protect the injured, face him at the three seals and drive him off.
+- Signature — A race across coals, a wing chase or a shield that sends fire back. Take the shield. It catches the first spark on the run from vende to the shop.
+- Curve — Meet the seller, gather the coins, jump the cave logs, light the lamps, heal and break three seals. A breath at the ridge.
+- Big moment — Fly through the valley between burning walls. Send five blasts of light back at Apollyon by steering into the words.
+- Surprise — The fire goes backwards and the valley turns green again.
+- Replay — Jump for the chain and pool shards and try each seal without waiting for help.
+- Before — Dramatic sunset. The moving fire hit as early as 3 s after a correct vende. 323 s with 26 listening issues. The seals gave little time to react.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
