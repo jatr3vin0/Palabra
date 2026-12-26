@@ -578,6 +578,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — 88 px upright, 67 sideways or taller. One short call to jump. I would race the water again.
 - Open — The boy vanishes quickly. Next-day recall unknown.
 
+## 31 · El Castillo de la Desesperación
+
+- Story — Escape Giant Despair with the key called Promise.
+- Signature — A hiding game, a ticking maze or a castle full of moving locks. Choose the locks. Weight on a plate lifts iron at the entrance. The giant shakes the next three plates.
+- Curve — Push a crate, throw the lever, ring the bells, find the key. Jump one tremor and then two. Pause at the pool.
+- Big moment — Each word turns the bright key and frees another chain. Five turns let daylight through.
+- Surprise — Pulling the first lever traps the guards behind their own bars.
+- Replay — Look underneath the opening shelf and hunt the shard above the last lock.
+- Before — Strong lamplight. 369 s. Patrols struck five times, including while listening. The old detour sent the hero backwards twice.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
