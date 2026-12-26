@@ -517,10 +517,10 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    if(s.effect==='breeze'&&s.fx)c.rotate((1.5-s.fx)*4.18);
    if(s.mask)oval(0,-51,66,70,'#fff19988');
    if(s.cloak)poly(red,-16,-84,18,-85,77,-17+8*Math.sin(t*8),-13,-12);
-   if((maze||s.wall||s.valley||s.lions)&&s.brake)c.scale(1,.63);
+   const duck=(maze||s.wall||s.valley||s.lions)&&s.brake>0;if(duck&&!dress.paint)c.scale(1,.63);
    if(s.tiny)c.scale(.5,.5);if(s.hit)c.rotate(.2*Math.sin(t*35));
    if(s.level<2){c.scale(1.04,1.04);c.shadowColor='#1d101e88';c.shadowBlur=5;c.shadowOffsetX=-3}
-   c.rotate(s.vx*.032);if(!robe(c,s,true))draw('boy',t);
+   c.rotate(s.vx*.032);if(!robe(c,duck?{...s,duck}:s,true))draw('boy',t);
    if(s.cart)at(0,21,1.2,()=>draw('wagon'));
    if(s.carry)at(0,5-TALL,.72,()=>draw(s.carry==='yellow'?'yellowDye':s.carry==='paint'?'redDye':s.carry,t));
    if(s.fx>1)for(let i=0;i<8;i++){const a=i*2.4,r=(1.5-s.fx)*190;star(Math.cos(a)*r,-45+Math.sin(a)*r,7,cream)}

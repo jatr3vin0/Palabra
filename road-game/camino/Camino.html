@@ -4970,6 +4970,11 @@ function action(s    )                 {
 }
 /** Called once when a road starts. */
 function wear(p                   ){dress.paint=p;avatar.paint=p?(c,t)=>paint(c,{view:'side',f:RUNS.side[Math.floor(t*9.9)%6]},t):null}
+/** Dye carried on the back (red or yellow): part of the task, so it must be seen. */
+function dyePack(c                         ,s    ){
+ const dye=s.dye>0||s.carry==='paint'?'#d8232f':s.carry==='yellow'?'#ffcf1f':'';if(!dye)return
+ c.fillStyle='#2b1a24';c.beginPath();c.roundRect(-19,-73,38,31,11);c.fill();c.fillStyle=dye;c.beginPath();c.roundRect(-16,-70,32,25,9);c.fill();c.fillStyle='#ffffff55';c.beginPath();c.roundRect(-12,-67,24,6,3);c.fill()
+}
 /** The two 3D roads: the hero stands in the scene, seen from behind. `k` = canvas pixels for one unit of the scene. */
 function rearHero(c                         ,s    ,x       ,y       ,k       ,t       ,wet        ){
  if(!dress.paint)return false
@@ -4980,9 +4985,7 @@ function rearHero(c                         ,s    ,x       ,y       ,k       ,t 
  const said=s.done?undefined:gesturePose(true),own=s.slide>0||s.slam||wet&&s.dive>0 // sliding, diving and falling with all his weight have their own drawings
  if(said&&own)gesture.shown++;else if(said){c.save();c.scale(gesture.side,1);const ok=drawn(c,said,t);c.restore();if(ok){gesture.shown++;c.restore();return true}}
  const ok=paint(c,{view:'rear',f},t)
- // Dye carried on the back (red or yellow): part of the task, so it must be seen.
- const dye=s.dye>0||s.carry==='paint'?'#d8232f':s.carry==='yellow'?'#ffcf1f':''
- if(ok&&dye&&s.slide<=0){c.fillStyle='#2b1a24';c.beginPath();c.roundRect(-19,-73,38,31,11);c.fill();c.fillStyle=dye;c.beginPath();c.roundRect(-16,-70,32,25,9);c.fill();c.fillStyle='#ffffff55';c.beginPath();c.roundRect(-12,-67,24,6,3);c.fill()}
+ if(ok&&s.slide<=0)dyePack(c,s)
  c.restore();return ok
 }
 /** Where the hero was drawn last, in canvas pixels: scene changes open and close around the player. */
@@ -4994,11 +4997,11 @@ function robe(c                         ,s    ,back=false){
  if(dress.paint){
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
   const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
-  const said=s.done||s.delay>.75?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
+  const low=back&&(s.slide>0||s.duck),said=s.done||s.delay>.75||low?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
   if(gesture.grip&&!free)gesture.shown++ // seen all the same: the game's own drawing shows it
   if(said&&free){c.save();if(back)c.scale(gesture.side,1);const ok=drawn(c,said,s.clock);c.restore();if(ok){gesture.shown++;return true}}
-  const f=pose??(view==='front'||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground?(v<-160?10:v<130?11:12):8)
-  if(paint(c,f>=16?{view:'act',f:f-16}:{view,f},s.clock))return true
+  const f=pose??(low?9:view==='front'||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground?(v<-160?10:v<130?11:12):8)
+  if(paint(c,f>=16?{view:'act',f:f-16}:{view,f},s.clock)){return true}
  }
  const sprite=s.hero?.sprite;
  if(sprite?.naturalWidth&&!back){const w=108*sprite.naturalWidth/sprite.naturalHeight;c.save();c.rotate(.038*Math.sin(s.clock*12));c.drawImage(sprite,-w/2,-108+2*Math.cos(s.clock*14),w,108);c.restore();return true}
@@ -9717,10 +9720,10 @@ function vista(c                         ,g                       ,W       ,H   
    if(s.effect==='breeze'&&s.fx)c.rotate((1.5-s.fx)*4.18);
    if(s.mask)oval(0,-51,66,70,'#fff19988');
    if(s.cloak)poly(red,-16,-84,18,-85,77,-17+8*Math.sin(t*8),-13,-12);
-   if((maze||s.wall||s.valley||s.lions)&&s.brake)c.scale(1,.63);
+   const duck=(maze||s.wall||s.valley||s.lions)&&s.brake>0;if(duck&&!dress.paint)c.scale(1,.63);
    if(s.tiny)c.scale(.5,.5);if(s.hit)c.rotate(.2*Math.sin(t*35));
    if(s.level<2){c.scale(1.04,1.04);c.shadowColor='#1d101e88';c.shadowBlur=5;c.shadowOffsetX=-3}
-   c.rotate(s.vx*.032);if(!robe(c,s,true))draw('boy',t);
+   c.rotate(s.vx*.032);if(!robe(c,duck?{...s,duck}:s,true))draw('boy',t);
    if(s.cart)at(0,21,1.2,()=>draw('wagon'));
    if(s.carry)at(0,5-TALL,.72,()=>draw(s.carry==='yellow'?'yellowDye':s.carry==='paint'?'redDye':s.carry,t));
    if(s.fx>1)for(let i=0;i<8;i++){const a=i*2.4,r=(1.5-s.fx)*190;star(Math.cos(a)*r,-45+Math.sin(a)*r,7,cream)}
@@ -10945,9 +10948,9 @@ function paintRoad(c                         ,g                              ,ma
  for(const [str,tx,ty,col] of notes)if(ty-u*.3>safeTop(w,h)&&!(Math.abs(tx-x)<u*.8&&ty>high-u*.3&&ty<high+u*2.1)&&!(s.ttl>0&&ty<noteY+u*.55))tag(str,tx,ty,col)
  at(x,y-avatarLift*u,u*.012,()=>{
   if(river){c.rotate(s.vx*.035);at(0,land?16:12,land?1.15:.7,()=>draw('raft',s.t));c.translate(0,-21);c.scale(.83,.83)}
-  if(s.dye>0){oval(0,-40,38,52,'#c23a3a99')}
-  if(s.slide>0)c.scale(1,.55)
-  if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,rafting:river,spin:s.spin},true))draw('boy',s.t)
+  if(s.slide>0&&!dress.paint)c.scale(1,.55)
+  if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,rafting:river,spin:s.spin,slide:s.slide},true))draw('boy',s.t)
+  if(s.dye>0&&s.slide<=0&&s.spin<=0)at(0,-38,.5,()=>draw('redDye',s.t)) // the pot of red dye on his back: part of the task, so it must be seen
  })
  if(!river&&s.z>125)at(mid,y+u*.85+u*clamp((s.z-s.cart)*.065,0,2),u*.026,()=>draw('wagon',s.t))
  if(river)tag(s.logTime>0?'¡Tronco! '+s.logTime.toFixed(1)+' s':s.crumbs+' / 2 patos',mid,signFilter?signTop(w,h)+14:h*.056);else if(s.guide&&s.dye>0)tag('Rojo · '+Math.ceil(s.dyed)+' s',mid,signFilter?signTop(w,h)+14:h*.056)

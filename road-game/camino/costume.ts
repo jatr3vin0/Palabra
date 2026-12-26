@@ -122,6 +122,11 @@ function action(s:any):number|undefined{
 }
 /** Called once when a road starts. */
 export function wear(p:typeof dress.paint){dress.paint=p;avatar.paint=p?(c,t)=>paint(c,{view:'side',f:RUNS.side[Math.floor(t*9.9)%6]},t):null}
+/** Dye carried on the back (red or yellow): part of the task, so it must be seen. */
+function dyePack(c:CanvasRenderingContext2D,s:any){
+ const dye=s.dye>0||s.carry==='paint'?'#d8232f':s.carry==='yellow'?'#ffcf1f':'';if(!dye)return
+ c.fillStyle='#2b1a24';c.beginPath();c.roundRect(-19,-73,38,31,11);c.fill();c.fillStyle=dye;c.beginPath();c.roundRect(-16,-70,32,25,9);c.fill();c.fillStyle='#ffffff55';c.beginPath();c.roundRect(-12,-67,24,6,3);c.fill()
+}
 /** The two 3D roads: the hero stands in the scene, seen from behind. `k` = canvas pixels for one unit of the scene. */
 export function rearHero(c:CanvasRenderingContext2D,s:any,x:number,y:number,k:number,t:number,wet:boolean){
  if(!dress.paint)return false
@@ -132,9 +137,7 @@ export function rearHero(c:CanvasRenderingContext2D,s:any,x:number,y:number,k:nu
  const said=s.done?undefined:gesturePose(true),own=s.slide>0||s.slam||wet&&s.dive>0 // sliding, diving and falling with all his weight have their own drawings
  if(said&&own)gesture.shown++;else if(said){c.save();c.scale(gesture.side,1);const ok=drawn(c,said,t);c.restore();if(ok){gesture.shown++;c.restore();return true}}
  const ok=paint(c,{view:'rear',f},t)
- // Dye carried on the back (red or yellow): part of the task, so it must be seen.
- const dye=s.dye>0||s.carry==='paint'?'#d8232f':s.carry==='yellow'?'#ffcf1f':''
- if(ok&&dye&&s.slide<=0){c.fillStyle='#2b1a24';c.beginPath();c.roundRect(-19,-73,38,31,11);c.fill();c.fillStyle=dye;c.beginPath();c.roundRect(-16,-70,32,25,9);c.fill();c.fillStyle='#ffffff55';c.beginPath();c.roundRect(-12,-67,24,6,3);c.fill()}
+ if(ok&&s.slide<=0)dyePack(c,s)
  c.restore();return ok
 }
 /** Where the hero was drawn last, in canvas pixels: scene changes open and close around the player. */
@@ -146,11 +149,11 @@ export function robe(c:CanvasRenderingContext2D,s:any,back=false){
  if(dress.paint){
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
   const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
-  const said=s.done||s.delay>.75?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
+  const low=back&&(s.slide>0||s.duck),said=s.done||s.delay>.75||low?undefined:gesturePose(back),free=pose===undefined||pose===31&&waving() // what the game itself shows (pulling, climbing, carrying) comes first
   if(gesture.grip&&!free)gesture.shown++ // seen all the same: the game's own drawing shows it
   if(said&&free){c.save();if(back)c.scale(gesture.side,1);const ok=drawn(c,said,s.clock);c.restore();if(ok){gesture.shown++;return true}}
-  const f=pose??(view==='front'||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground?(v<-160?10:v<130?11:12):8)
-  if(paint(c,f>=16?{view:'act',f:f-16}:{view,f},s.clock))return true
+  const f=pose??(low?9:view==='front'||(ground&&run)?frames[Math.floor(s.clock*frames.length*1.65)%frames.length]:!ground?(v<-160?10:v<130?11:12):8)
+  if(paint(c,f>=16?{view:'act',f:f-16}:{view,f},s.clock)){return true}
  }
  const sprite=s.hero?.sprite;
  if(sprite?.naturalWidth&&!back){const w=108*sprite.naturalWidth/sprite.naturalHeight;c.save();c.rotate(.038*Math.sin(s.clock*12));c.drawImage(sprite,-w/2,-108+2*Math.cos(s.clock*14),w,108);c.restore();return true}
