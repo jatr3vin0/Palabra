@@ -84,6 +84,8 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Final mistake cut off its own correction | All | Reveal the correct sign and replay the word before spending the last heart | road-vende last |
+| Flash hid successful flight landings | All | Focus the burst on the gate and lift its picture above the hero | road-film, portal-delay |
 | Hidden sentence and a second hand press | Both road types, especially 20 | Choose by the painted word, then handle the paired press on contact | road-vende, paired |
 | Wrong target or a skipped word | All | Preserve spoken spelling for the bar and use the canonical learning id for grading | road-fair |
 | A fall or missed throw erased progress | Side roads | Restore safe footing, held item and task phase | paired, paired-replay |

@@ -8,7 +8,7 @@ const browser=process.env.BROWSER==='webkit'?webkit:chromium
 ;(async()=>{
  const b=await browser.launch()
  try{
-  for(const wide of [false,true])for(const mode of (process.env.MODES||'right,wrong,hint,quick,idle,known,slow').split(',')){
+  for(const wide of [false,true])for(const mode of (process.env.MODES||'right,wrong,last,hint,quick,idle,known,slow').split(',')){
    const p=await b.newPage({serviceWorkers:mode==='slow'?'block':'allow',hasTouch:true,isMobile:true,viewport:wide?{width:741,height:323}:{width:393,height:750}})
    p.setDefaultTimeout(12000)
    const errs=[]
@@ -63,6 +63,7 @@ const browser=process.env.BROWSER==='webkit'?webkit:chromium
     window.answers=[]
     h.report=(...a)=>{if(a[1]!==null)answers.push(a);r(...a)}
    })
+   if(mode==='last')await p.evaluate(()=>{__path.run.debug().s.lives=1})
    if(mode==='hint')await p.locator('[aria-label=Pista]').tap()
    await p.waitForTimeout(mode==='quick'?410:mode==='idle'?6200:2050)
    assert.deepEqual(await p.evaluate(()=>answers),[])
@@ -71,13 +72,24 @@ const browser=process.env.BROWSER==='webkit'?webkit:chromium
     const same=a=>st.backgroundImage.includes(a.url)&&a.x===Math.round(-parseFloat(st.backgroundPositionX)/parseFloat(st.width))&&a.y===Math.round(-parseFloat(st.backgroundPositionY)/parseFloat(st.height))
     if(painted.filter(same).length!==1)return null
     return painted.find(a=>same(a)!==wrong)
-   },mode==='wrong')
+   },mode==='wrong'||mode==='last')
    if(!spot)console.error(await p.evaluate(()=>[painted,document.querySelector('[data-coach] [role=img][style*=background]').style.cssText]))
    assert(spot,'one visible match')
    if(process.env.OUT&&mode==='right')await p.screenshot({path:path.join(process.env.OUT,'vende-'+(wide?'l':'p')+'.png')})
    await p.touchscreen.tap(spot.px,spot.py)
    if(mode==='quick')assert.deepEqual(await p.evaluate(()=>answers),[])
    await p.waitForFunction(()=>answers.length>0)
+   if(mode==='last'){
+    await p.waitForTimeout(400)
+    assert.deepEqual(await p.evaluate(()=>[__path.run.state().picking,__path.run.debug().s.done,answers]),[true,false,[['vende',false,false]]])
+    if(process.env.OUT)await p.screenshot({path:path.join(process.env.OUT,'last-'+(wide?'l':'p')+'.png')})
+    await p.waitForFunction(()=>__path.run.debug().s.done)
+    assert.equal(await p.evaluate(()=>__path.run.state().lives),0)
+    assert.deepEqual(errs,[])
+    console.log(wide?'l':'p',mode,'correction before loss')
+    await p.close()
+    continue
+   }
    await p.waitForFunction(()=>__path.run.debug().s.phase>=1)
    const r=await p.evaluate(()=>({answers,lives:__path.run.state().lives,task:__path.run.state().task,phase:__path.run.debug().s.phase}))
    console.log(wide?'l':'p',mode,JSON.stringify(r),errs)
