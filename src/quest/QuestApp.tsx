@@ -7,7 +7,7 @@ import { artPic } from "./art";
 import { TitleScene } from "./hub";
 import { Card } from "./Card";
 import { GLASS_CSS, fitGlass, fullView, uiView } from "./full";
-import { MapScene } from "./map";
+import { MapScene, PALACE_STOP } from "./map";
 import { countWin, nextStep, shows, winsAt, type Next } from "./loop";
 import { Guards } from "./Guards";
 import { paintHero, POSES, warmHero } from "./hero";
@@ -320,6 +320,7 @@ export function QuestApp(): ReactNode {
   /** The map of the whole journey: walk to any reached place, or run the road that leads there. */
   const travel = useCallback((i: number, run: boolean) => {
     const h = hub.current;
+    if (i < 0 || i >= STATION_COUNT || i > route() + (run && canTravelOn(route()) ? 1 : 0)) return;
     setWorld(false);
     if (!h) return;
     h.setFrozen(true);
@@ -666,7 +667,7 @@ export function QuestApp(): ReactNode {
                 <ResultPage wide={wide} key={`${result.gameId}${result.said}`} r={result} said={result.said} summary={summary} say={say} doors={doors}
                   main={next ? <NextButton go={doNext} /> : !result.win ? big("Otra vez", "e-rewind", "🔁", again) : onRoad ? big("¡Seguir el camino!", "gateopen", "🛤️", back) : null}
                   extra={<>
-                    {!result.chest && upgradable().length > 0 && <button data-upgrade className="pointer-events-auto flex min-h-[88px] animate-pulse items-center gap-2 rounded-3xl bg-amber-300 px-4 text-[24px] font-extrabold text-amber-950 shadow-[0_5px_0_#b7791f]" onClick={() => enterPalace("forge")}><Art n="mkhammer" px={62} e="🔨" />{upgradable().slice(0, 2).map((g) => <PieceIcon key={g} piece={g} tier={tierOf(g) + 1} size={58} />)}<Art n="pbcastle" px={72} e="🏰" /></button>}
+                    {!result.chest && upgradable().length > 0 && <button data-upgrade className="pointer-events-auto flex min-h-[88px] animate-pulse items-center gap-2 rounded-3xl bg-amber-300 px-4 text-[24px] font-extrabold text-amber-950 shadow-[0_5px_0_#b7791f]" onClick={() => route() >= PALACE_STOP ? enterPalace("forge") : setShop(true)}><Art n="mkhammer" px={62} e="🔨" />{upgradable().slice(0, 2).map((g) => <PieceIcon key={g} piece={g} tier={tierOf(g) + 1} size={58} />)}<Art n="pbcastle" px={72} e="🏰" /></button>}
                     {visitor && !visitorOpen && chestQ.length === 0 && <button aria-label={VIS[visitor].es} className="pointer-events-auto grid h-[92px] w-[92px] animate-bounce place-items-center rounded-full bg-indigo-500 shadow-[0_5px_0_rgba(0,0,0,.35)] ring-4 ring-white" onClick={() => setVisitorOpen(true)}><Visitor id={visitor} px={72} /></button>}
                   </>} />
               );
@@ -832,9 +833,9 @@ export function QuestApp(): ReactNode {
                 </div>
               </Card>
             )}
-            {world && screen === "hub" && <WorldMap at={hub.current?.at ?? route()} wide={wide} say={say} onGo={travel} onPalace={() => { setWorld(false); enterPalace(); }} onClose={() => { setWorld(false); hub.current?.setFrozen(false); }} hero={<HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} />}
+            {world && screen === "hub" && <WorldMap at={hub.current?.at ?? route()} wide={wide} say={say} onGo={travel} onNext={() => { setWorld(false); doNext(nextStep()); }} onPalace={() => { setWorld(false); enterPalace(); }} onClose={() => { setWorld(false); hub.current?.setFrozen(false); }} hero={<HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} />}
             {path && <Camino onClose={() => { setPath(false); hub.current?.setFrozen(false); }} say={say} />}
-            {shop && <Armory key={shop === true ? "hall" : shop} smith={screen === "palace"} first={shop === true ? undefined : shop} wide={wide} say={say} onClose={() => { setShop(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); re(); }} onPalace={() => { setShop(false); enterPalace("forge"); }} />}
+            {shop && <Armory key={shop === true ? "hall" : shop} smith={screen === "palace" || route() < PALACE_STOP} first={shop === true ? undefined : shop} wide={wide} say={say} onClose={() => { setShop(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); re(); }} onPalace={() => { if (route() >= PALACE_STOP) { setShop(false); enterPalace("forge"); } }} />}
             {bakery && <Bakery say={(t, then) => speakSpanish(t, undefined, then)} onClose={() => { setBakery(false); palace.current?.setFrozen(false); re(); }} />}
             {forge && <Armory gift={forge} wide={wide} say={say} onClose={() => { setForge(null); re(); }} onPalace={() => {}} />}
             {settings && (

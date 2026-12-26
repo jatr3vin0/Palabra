@@ -119,7 +119,7 @@ export function Armory({ smith, gift, wide, say, onClose, onPalace, first }: { s
                 {s.stage < 1 ? (
                   <button className="pointer-events-auto flex min-h-[104px] items-center gap-3 rounded-3xl bg-white/10 px-4" onClick={() => say(WHY.cross)}><Art n="st1" px={76} e="🏙️" />{bar(route() / CROSS)}<Art n="st14" px={86} e="✝️" /></button>
                 ) : (
-                  <button data-forge className={`pointer-events-auto flex min-h-[104px] items-center justify-center gap-4 rounded-3xl text-[34px] font-extrabold active:translate-y-[3px] ${can.length ? "animate-pulse bg-amber-400 text-amber-950 shadow-[0_6px_0_#b7791f]" : "bg-white/15"}`} onClick={() => { if (smith && can.length) touch(can[0]); else onPalace(); }}>
+                  <button data-forge className={`pointer-events-auto flex min-h-[104px] items-center justify-center gap-4 rounded-3xl text-[34px] font-extrabold active:translate-y-[3px] ${can.length ? "animate-pulse bg-amber-400 text-amber-950 shadow-[0_6px_0_#b7791f]" : "bg-white/15"}`} onClick={() => { if (smith) touch(can[0] ?? "sword"); else onPalace(); }}>
                     <Art n="mkhammer" px={78} e="🔨" />{can.slice(0, 4).map((g) => <PieceIcon key={g} piece={g} tier={tierOf(g) + 1} size={66} />)}{!smith && <Art n="pbcastle" px={92} e="🏰" />}
                   </button>
                 )}

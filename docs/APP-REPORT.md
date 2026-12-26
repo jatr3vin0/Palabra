@@ -18,3 +18,7 @@ A quick tap stalled at the first star for over 6.5 seconds before the fix. Each 
 ## New words
 
 “Gira” vanished before the recording ended under repeated taps. Cards now wait for their painting, accept an early tap once and finish the recording before advancing. A quick answer also waits for the question. Delayed picture sheets and seven rapid taps passed in Chromium and WebKit, both ways.
+
+## Journey
+
+Kept the winding landscape over a list or carousel. The top row tracks 40 roads. Selecting a distant place still offers the current game or road. The castle appears at Palacio after Leones. Existing upgrades between the Cross and the palace are still available in the armor view. Turning the phone recenters the selected stop.

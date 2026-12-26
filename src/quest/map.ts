@@ -15,6 +15,7 @@ import { S, canTravelOn, stationProgress } from "./store";
 import { nextStep, winsAt } from "./loop";
 import { upgradable } from "./armor";
 
+export const PALACE_STOP = STATIONS.findIndex(s => s.id === "palacio");
 export const STEP = 290;
 export const MAP_H = STATION_COUNT * STEP + 560;
 export const nodeY = (i: number) => MAP_H - 340 - i * STEP;
@@ -107,7 +108,7 @@ export class MapScene implements Scene {
   up(p: Pt): void {
     const d = this.drag; this.drag = null;
     if (!d || d.moved || this.frozen || this.travel) return;
-    if (this.route > 0) { const m = this.castle(); if (Math.hypot(m.x - p.x, m.y - 60 - p.y) < 105) { this.hooks.palace(); return; } }
+    if (this.route >= PALACE_STOP) { const m = this.castle(); if (Math.hypot(m.x - p.x, m.y - 60 - p.y) < 105) { this.hooks.palace(); return; } }
     const g = this.gateAt(p); if (g >= 0) { if (g <= this.route) this.hooks.road(g); else this.hooks.locked(g + 1); return; }
     const i = this.stationAt(p);
     if (i < 0) return;
@@ -170,7 +171,7 @@ export class MapScene implements Scene {
     strokeRoad(Math.max(y0, ry), y1, 1, false);
     strokeRoad(y0, Math.min(y1, ry), 0.5, true);
     // scenery + gates + stations, back (top of screen) to front
-    const keep = this.route > 0 ? this.castle() : null; this.findLids(g);
+    const keep = this.route >= PALACE_STOP ? this.castle() : null; this.findLids(g);
     for (let i = STATION_COUNT - 1; i >= 0; i--) {
       const ny = nodeY(i), sy = ny - this.cam;
       if (sy < -200 || sy > V + 260) continue;

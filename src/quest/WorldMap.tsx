@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { upgradable } from "./armor";
 import { GAME_BY_ID } from "./games";
 import { stationGames } from "./kits";
-import { winsAt } from "./loop";
+import { PALACE_STOP } from "./map";
+import { nextStep, winsAt } from "./loop";
 import { artSrc } from "./art";
 import { Art } from "./PicView";
 import { T } from "./spoken";
@@ -15,54 +16,74 @@ import { STATION_COUNT, STATIONS } from "./stations";
  * Between two places lies their road with its medal: green boot = walked (tap a place and 🏃 runs the road that leads there), lock = not yet. A place opens only when its road has been walked,
  * and that road opens when the three lamps of the place before it burn. A closed place can be touched too: the panel shows, in pictures, exactly what is missing, and the button goes and does it.
  */
-export function WorldMap({ at, wide, say, onGo, onPalace, onClose, hero }: { at: number; wide: boolean; say: (t: string) => void; onGo: (i: number, run: boolean) => void; onPalace: () => void; onClose: () => void; hero: React.ReactNode }) {
-  const [pick, setPick] = useState(at), here = useRef<HTMLButtonElement>(null), rt = route();
-  useEffect(() => { here.current?.scrollIntoView({ block: "center" }); }, []);
-  const cols = wide ? 8 : 4, W = wide ? 1380 : 700, sx = W / cols, sy = wide ? 186 : 214, rows = Math.ceil(STATION_COUNT / cols), R = 58;
+export function WorldMap({ at, wide, say, onGo, onNext, onPalace, onClose, hero }: { at: number; wide: boolean; say: (t: string) => void; onGo: (i: number, run: boolean) => void; onNext: () => void; onPalace: () => void; onClose: () => void; hero: React.ReactNode }) {
+  const [pick, setPick] = useState(at), rt = route();
+  const land = useRef<HTMLDivElement>(null);
+  const center = (i: number) => {
+    const el = land.current;
+    if (el) el.scrollTop = Math.max(0, pos(i).y - el.clientHeight / 2);
+  };
+  useEffect(() => { center(pick); }, [wide]);
+  const cols = wide ? 7 : 4, W = wide ? 1200 : 700, sx = W / cols, sy = wide ? 190 : 220, rows = Math.ceil(STATION_COUNT / cols), R = 55;
   const pos = (i: number) => { const r = Math.floor(i / cols), c = i % cols; return { x: sx * ((r % 2 ? cols - 1 - c : c) + 0.5), y: sy * (r + 0.5) + (c % 2 ? 8 : -20) }; };
   const st = STATIONS[pick], open = pick <= rt, ready = canTravelOn(rt), can = upgradable().length > 0;
+  const next = nextStep(), game = next.kind === "game" ? GAME_BY_ID[next.game] : null;
+  const choose = (i: number) => { setPick(i); say(i <= rt ? STATIONS[i].es : T.stationLocked); };
   return (
     <div data-page className="pointer-events-auto absolute inset-0 z-30 flex flex-col bg-gradient-to-b from-sky-900 to-emerald-950">
-      <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
-        <div className="relative" style={{ background: `url("${artSrc(wide ? "worldmapwide" : "worldmap").replace("/art/", "/bg/")}") center / 100% 100% no-repeat` }}>
+      <div data-lid className="flex shrink-0 items-center gap-4 bg-[#071936]/95 px-4 py-2 text-white">
+        <button aria-label={STATIONS[at].es} className="h-[88px] w-[88px] shrink-0" onClick={() => { choose(at); center(at); }}>{hero}</button>
+        <button aria-label={STATIONS[rt].es} data-progress={rt} className="flex min-h-[88px] min-w-0 flex-1 items-center gap-4" onClick={() => { choose(rt); center(rt); }}>
+          <span className="text-[30px] font-black tabular-nums text-amber-200">{rt} / {STATION_COUNT - 1}</span>
+          <span className="relative flex min-w-0 flex-1 gap-[2px]">{STATIONS.slice(1).map((s,i) =>
+            <span key={s.id} className={`h-[22px] flex-1 rounded-full ${i < rt ? "bg-amber-300" : "bg-white/25"} ${i===rt ? "animate-pulse !bg-emerald-300" : ""}`} />)}</span>
+          <Art n={`st${STATION_COUNT}`} px={76} />
+        </button>
+        <button aria-label="Volver" className={`${B} bg-white/15`} onClick={onClose}>✕</button>
+      </div>
+      <div ref={land} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
+        <div className="relative" style={{ background: `url("${artSrc(wide ? "worldmapwide" : "worldmap").replace("/art/", "/bg/")}") center / cover no-repeat` }}>
         {/* mist over the land he has not reached */}
         <div className="absolute inset-x-0 bottom-0" style={{ top: (Math.floor(rt / cols) + 0.55) * sy, background: `linear-gradient(180deg, rgba(70,84,140,0), rgba(70,84,140,.34) ${sy * 0.9}px, rgba(58,70,126,.38))` }} />
         <div className="relative mx-auto" style={{ width: W, height: rows * sy }}>
           <svg className="absolute inset-0" width={W} height={rows * sy} aria-hidden>
-            {STATIONS.slice(1).map((_, k) => { const a = pos(k), b = pos(k + 1), done = k < rt; return <line key={k} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={done ? "#f3d9a4" : "rgba(255,255,255,.55)"} strokeWidth={done ? 26 : 12} strokeLinecap="round" strokeDasharray={done ? undefined : "2 24"} />; })}
+            {STATIONS.slice(1).map((_, k) => { const a = pos(k), b = pos(k + 1), done = k < rt; return <line key={k} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={done ? "#ffda76" : k === rt ? "#7dffcd" : "rgba(255,255,255,.65)"} strokeWidth={done ? 24 : 14} strokeLinecap="round" strokeDasharray={done ? undefined : "2 24"} />; })}
           </svg>
-          {STATIONS.slice(1).map((_, k) => { const a = pos(k), b = pos(k + 1), done = k < rt, go = k === rt && ready, z = go ? 74 : 46, down = Math.abs(a.x - b.x) < 9, aside = down && !go ? (a.x < W / 2 ? 46 : -46) : 0; return <span key={k} data-road={done ? "done" : go ? "next" : "shut"} className={`absolute ${go ? "animate-bounce drop-shadow-[0_0_12px_#86efac]" : done ? "" : "opacity-75"}`} style={{ left: (a.x + b.x) / 2 - z / 2 + aside, top: (a.y + b.y) / 2 - z / 2 }}><Art n={done || go ? "mdrun" : "mdlock"} px={z} e={done || go ? "🏃" : "🔒"} /></span>; })}
+          {STATIONS.slice(1).map((_, k) => { const a = pos(k), b = pos(k + 1), done = k < rt, go = k === rt && ready, z = go ? 56 : 40, down = Math.abs(a.x - b.x) < 9, aside = down && !go ? (a.x < W / 2 ? 46 : -46) : 0; return <span key={k} data-road={done ? "done" : go ? "next" : "shut"} className={`absolute ${go ? "animate-bounce drop-shadow-[0_0_12px_#86efac]" : done ? "" : "opacity-75"}`} style={{ left: (a.x + b.x) / 2 - z / 2 + aside, top: (a.y + b.y) / 2 - z / 2 }}><Art n={done || go ? "mdrun" : "mdlock"} px={z} /></span>; })}
           {STATIONS.map((s, i) => {
             const p = pos(i), seen = i <= rt, on = i === pick;
             return (
-              <button key={s.id} ref={i === at ? here : undefined} aria-label={s.es} data-place={i} onClick={() => { setPick(i); say(seen ? s.es : T.stationLocked); }}
+              <button key={s.id} aria-label={s.es} data-place={i} aria-pressed={on} onClick={() => choose(i)}
                 className={`absolute grid place-items-center rounded-full leading-none transition active:scale-95 ${on ? "bg-amber-300 shadow-[0_0_26px_#fde68a] ring-8 ring-white" : seen ? "bg-white shadow-lg ring-4 ring-amber-300" : "bg-slate-900/60 ring-4 ring-white/10"}`}
                 style={{ left: p.x - R, top: p.y - R, width: R * 2, height: R * 2 }}>
-                <span className={seen ? "" : "opacity-60 brightness-50 grayscale"}><Art n={`st${i + 1}`} px={100} e={s.icon} /></span>
+                <span className={seen ? "" : i===rt+1 ? "opacity-90" : "opacity-65 grayscale"}><Art n={`st${i + 1}`} px={98} /></span>
                 {seen && i > 0 && i < STATION_COUNT - 1 && <span className="absolute -bottom-6 rounded-full bg-slate-900/75 px-2 py-1"><Wins n={winsAt(i)} size={20} /></span>}
-                {i === at && <span className="absolute -right-6 -top-6 h-[74px] w-[74px]">{hero}</span>}
-                {i === rt && rt > 0 && i !== at && <span className="absolute -right-5 -top-5"><Art n="pbcastle" px={66} e="🏰" /></span>}
+                {i === at && <span className="absolute z-10 -right-3 -top-8 h-[66px] w-[66px]">{hero}</span>}
+                {i === rt && <span className="pointer-events-none absolute -inset-2 animate-pulse rounded-full ring-[7px] ring-emerald-300" />}
+
               </button>
             );
           })}
         </div>
         </div>
       </div>
-      <div data-lid className="flex shrink-0 flex-wrap items-center gap-3 rounded-t-[32px] bg-white/97 p-4">
-        <span className={open ? "" : "brightness-50 grayscale"}><Art n={`st${pick + 1}`} px={104} e={st.icon} /></span>
-        <div className="min-w-0 flex-1 basis-[260px]">
-          <button className="min-h-[82px] text-left text-[29px] font-extrabold leading-tight text-indigo-700" onClick={() => say(st.es)}>{st.es}</button>
-          {open ? <div className="flex items-center gap-2 text-[34px]">{stationGames(st).map((g) => <Art key={g} n={`icon-${g}`} px={50} e={GAME_BY_ID[g]?.icon} />)}{pick > 0 && pick < STATION_COUNT - 1 && <Wins n={winsAt(pick)} size={26} />}</div>
-            : <div data-missing className="flex items-center gap-2 text-[30px] font-extrabold text-slate-500">{rt > 0 && <Wins n={ready ? 3 : winsAt(rt)} size={28} />}<span>▶</span><Art n={ready ? "mdrun" : "mdlock"} px={56} e="🏃" /><span>▶</span><Art n={`st${pick + 1}`} px={56} e={st.icon} /></div>}
-        </div>
-        <div className="flex flex-1 basis-[420px] justify-end gap-3">
-          {rt > 0 && <button aria-label={T.palaceP} className={`${B} relative bg-orange-100 !px-2 shadow-[0_5px_0_#c2773a]`} onClick={onPalace}><Art n="pbcastle" px={78} e="🏰" />{can && <span className="absolute -right-2 -top-3 animate-bounce"><Art n="mkhammer" px={44} e="🔨" /></span>}</button>}
-          {open ? <>
-            <button className={`${B} bg-amber-400 text-amber-950 shadow-[0_5px_0_#b7791f]`} onClick={() => onGo(pick, false)}>🎮 ¡Vamos!</button>
-            {pick > 0 && <button aria-label="¡Correr!" className={`${B} bg-emerald-500 !px-3 text-white shadow-[0_5px_0_#047857]`} onClick={() => onGo(pick, true)}><Art n="mdrun" px={72} e="🏃" /></button>}
-          </> : ready ? <button className={`${B} animate-pulse bg-emerald-500 text-white shadow-[0_5px_0_#047857]`} onClick={() => onGo(rt + 1, true)}>🏃 ¡Correr!</button>
-            : <button className={`${B} animate-pulse bg-amber-400 text-amber-950 shadow-[0_5px_0_#b7791f]`} onClick={() => onGo(rt, false)}>🎮 ¡Vamos!</button>}
-          <button aria-label="Volver" className={`${B} bg-slate-200 text-slate-700`} onClick={onClose}>✕</button>
+      <div data-lid className="flex shrink-0 flex-wrap items-center gap-3 rounded-t-[32px] bg-[#071936] p-4 text-white">
+        <button className="flex min-h-[92px] min-w-0 flex-1 basis-[405px] items-center gap-3 text-left text-[28px] font-black leading-tight" onClick={() => say(st.es)}>
+          <Art n={`st${pick+1}`} px={94} />
+          <span className="min-w-0">{st.es}</span>
+          {!open && <span data-missing><Art n="mdlock" px={58} /></span>}
+        </button>
+        {rt >= PALACE_STOP && <button aria-label={T.palaceP} className={`${B} relative bg-orange-100 !px-2`} onClick={onPalace}><Art n="pbcastle" px={78} />{can && <span className="absolute -right-2 -top-3 animate-bounce"><Art n="mkhammer" px={44} /></span>}</button>}
+        <div className="flex min-w-0 flex-1 basis-full items-center justify-center gap-3 [[data-wide]_&]:basis-[600px]">
+          {open && pick > 0 && <button aria-label="¡Correr!" className={`${B} bg-white/15 !px-2`} onClick={() => onGo(pick,true)}><Art n="mdrun" px={72} /></button>}
+          {open && <button aria-label="¡Vamos!" className={`${B} flex items-center justify-center bg-white/15 !px-3`} onClick={() => onGo(pick,false)}>
+            {stationGames(st).map(g=><Art key={g} n={`icon-${g}`} px={48} />)}
+          </button>}
+          {next.kind !== "end" && <button data-map-next={next.kind} aria-label={game?.name.es ?? "¡Correr!"} className={`${B} pal-next flex min-w-0 flex-1 items-center justify-center gap-3 !px-2 text-[34px] text-slate-950 ${game ? "bg-amber-300" : "bg-emerald-300"}`} onClick={onNext}>
+            <Art n={game ? `icon-${game.id}` : "gateopen"} px={78} />
+            {game ? <Wins n={winsAt(rt)} size={28} /> : <Art n={`st${rt+2}`} px={76} />}
+            <span>▶</span>
+          </button>}
         </div>
       </div>
     </div>
