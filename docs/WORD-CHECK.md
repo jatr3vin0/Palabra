@@ -1,15 +1,15 @@
 # Palabra word review
 
-**3,250 of 5,000 checked** · 2,777 pictures · 473 text-only cards · 2,037 available examples, including 241 pending corrections.
+**3,500 of 5,000 checked** · 3,003 pictures · 497 text-only cards · 2,157 available examples, including 254 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 555 faults on 539 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 606 faults on 589 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 63 | 488 | 4 |
+| 69 | 533 | 4 |
 
 
-Word or meaning 28 · Sentence 108 · Picture 45 · Look-alike 374 · Artwork 0
+Word or meaning 29 · Sentence 116 · Picture 54 · Look-alike 407 · Artwork 0
 
 ## Highest priority
 
@@ -2941,4 +2941,237 @@ Sheet # · first impression · teaching position
 204 · sorry · 3236<br>
 205 · board · 3248<br>
 206 · garden · 3144<br>
+</details>
+
+<details>
+<summary>3251–3500 · 226 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · soldier · 3256<br>
+2 · stick · 3400<br>
+3 · ice · 3335<br>
+4 · sandal · 3350<br>
+5 · closet · 3251<br>
+6 · cold · 3396<br>
+7 · clean · 3299<br>
+8 · dew · 3382<br>
+9 · oyster · 3257<br>
+10 · bellhop · 3342<br>
+11 · knight · 3253<br>
+12 · snail · 3385<br>
+13 · cheek · 3276<br>
+14 · obelisk · 3348<br>
+15 · whisk · 3472<br>
+16 · tape · 3364<br>
+17 · subtract · 3380<br>
+18 · nativity · 3305<br>
+19 · scales · 3449<br>
+20 · shield · 3440<br>
+21 · maze · 3414<br>
+22 · grasshopper · 3378<br>
+23 · silent · 3311<br>
+24 · mariachi · 3360<br>
+25 · baptism · 3379<br>
+26 · tent · 3369<br>
+27 · orchard · 3451<br>
+28 · nap · 3340<br>
+29 · corner · 3476<br>
+30 · care · 3438<br>
+31 · breakfast · 3362<br>
+32 · karate · 3470<br>
+33 · braid · 3453<br>
+34 · pool · 3345<br>
+35 · zebra · 3336<br>
+36 · thanks · 3415<br>
+37 · scanner · 3425<br>
+38 · refuse · 3431<br>
+39 · spray · 3337<br>
+40 · museum · 3434<br>
+41 · cashier · 3320<br>
+42 · grill · 3481<br>
+43 · draw · 3292<br>
+44 · driver · 3279<br>
+45 · copilot · 3388<br>
+46 · decorate · 3404<br>
+47 · hoop · 3413<br>
+48 · route · 3296<br>
+49 · shoes · 3467<br>
+50 · sweater · 3375<br>
+51 · meringue · 3406<br>
+52 · bark · 3499<br>
+53 · folder · 3260<br>
+54 · tray · 3450<br>
+55 · thick · 3334<br>
+56 · height · 3261<br>
+57 · charge · 3422<br>
+58 · banker · 3463<br>
+59 · internet · 3363<br>
+60 · frost · 3477<br>
+61 · sheet · 3351<br>
+62 · enroll · 3268<br>
+63 · microscope · 3500<br>
+64 · pick · 3492<br>
+65 · cut · 3330<br>
+66 · movie camera · 3376<br>
+67 · herd · 3491<br>
+68 · vet · 3347<br>
+69 · harp · 3294<br>
+70 · pharmacist · 3420<br>
+71 · check · 3291<br>
+72 · invest · 3259<br>
+73 · gold · 3437<br>
+74 · lasso · 3495<br>
+75 · drive · 3373<br>
+76 · stars · 3486<br>
+77 · objects · 3306<br>
+78 · plain · 3423<br>
+79 · Mexican · 3371<br>
+80 · paella · 3418<br>
+81 · prism · 3262<br>
+82 · containers · 3480<br>
+83 · dance · 3498<br>
+84 · wipe · 3343<br>
+85 · mermaid · 3367<br>
+86 · lock · 3267<br>
+87 · talk · 3314<br>
+88 · rancher · 3326<br>
+89 · train · 3339<br>
+90 · back · 3366<br>
+91 · iron · 3312<br>
+92 · start · 3447<br>
+93 · ankle · 3297<br>
+94 · park · 3409<br>
+95 · calculator · 3293<br>
+96 · locker room · 3275<br>
+97 · captain · 3255<br>
+98 · pentagon · 3386<br>
+99 · pediatrician · 3488<br>
+100 · diaper · 3357<br>
+101 · retina · 3308<br>
+102 · accelerate · 3403<br>
+103 · heartbreak · 3395<br>
+104 · mourning · 3475<br>
+105 · subtract · 3419<br>
+106 · land · 3338<br>
+107 · chasm · 3394<br>
+108 · palace · 3436<br>
+109 · comfort · 3441<br>
+110 · cheetah · 3494<br>
+111 · sigh · 3393<br>
+112 · astronomer · 3304<br>
+113 · archer · 3354<br>
+114 · pollution · 3286<br>
+115 · snow · 3405<br>
+116 · incense · 3458<br>
+117 · lottery · 3355<br>
+118 · spicy · 3416<br>
+119 · hide · 3411<br>
+120 · promise · 3442<br>
+121 · cry · 3269<br>
+122 · leopard · 3254<br>
+123 · toad · 3483<br>
+124 · neighbors · 3384<br>
+125 · canvas · 3361<br>
+126 · simulator · 3280<br>
+127 · parking · 3448<br>
+128 · director · 3485<br>
+129 · porch · 3372<br>
+130 · alone · 3313<br>
+131 · pocket · 3258<br>
+132 · cook · 3398<br>
+133 · stem · 3497<br>
+134 · isolated · 3265<br>
+135 · complain · 3417<br>
+136 · cough · 3309<br>
+137 · doorbell · 3307<br>
+138 · kick · 3365<br>
+139 · board · 3391<br>
+140 · constellation · 3295<br>
+141 · café · 3473<br>
+142 · puppy · 3408<br>
+143 · stamp · 3464<br>
+144 · recess · 3452<br>
+145 · lunch · 3333<br>
+146 · boiler · 3407<br>
+147 · ornament · 3288<br>
+148 · choice · 3433<br>
+149 · mattress · 3374<br>
+150 · hyena · 3327<br>
+151 · mosque · 3368<br>
+152 · faint · 3399<br>
+153 · farm · 3389<br>
+154 · makeup · 3321<br>
+155 · loot · 3353<br>
+156 · bee · 3270<br>
+157 · cocoa · 3430<br>
+158 · worm · 3323<br>
+159 · pose · 3471<br>
+160 · cage · 3274<br>
+161 · ride · 3421<br>
+162 · explore · 3358<br>
+163 · print · 3359<br>
+164 · scorpion · 3278<br>
+165 · walnut · 3300<br>
+166 · city · 3439<br>
+167 · predict · 3346<br>
+168 · mustache · 3290<br>
+169 · help · 3465<br>
+170 · neck · 3489<br>
+171 · tired · 3427<br>
+172 · color · 3352<br>
+173 · left-handed · 3390<br>
+174 · spill · 3462<br>
+175 · vault · 3410<br>
+176 · text · 3392<br>
+177 · basket · 3484<br>
+178 · armor · 3428<br>
+179 · grinder · 3332<br>
+180 · corral · 3272<br>
+181 · slave · 3435<br>
+182 · iguana · 3324<br>
+183 · savanna · 3454<br>
+184 · southeast · 3287<br>
+185 · burrito · 3370<br>
+186 · chess · 3283<br>
+187 · bath · 3456<br>
+188 · purple · 3479<br>
+189 · buffalo · 3252<br>
+190 · knit · 3426<br>
+191 · erase · 3282<br>
+192 · on · 3381<br>
+193 · crush · 3328<br>
+194 · mountains · 3383<br>
+195 · candy · 3325<br>
+196 · no smoking · 3478<br>
+197 · sow · 3356<br>
+198 · sailor · 3310<br>
+199 · fishing · 3285<br>
+200 · fall · 3284<br>
+201 · pipes · 3459<br>
+202 · trade · 3377<br>
+203 · stain · 3266<br>
+204 · percussion · 3387<br>
+205 · temperature · 3468<br>
+206 · legumes · 3316<br>
+207 · sweat · 3301<br>
+208 · crow · 3289<br>
+209 · fertilize · 3412<br>
+210 · rabbit · 3264<br>
+211 · quesadilla · 3302<br>
+212 · swear · 3271<br>
+213 · tea · 3469<br>
+214 · pawn · 3455<br>
+215 · joint · 3331<br>
+216 · welcome · 3444<br>
+217 · belly · 3490<br>
+218 · headphones · 3466<br>
+219 · swing · 3263<br>
+220 · kidney · 3317<br>
+221 · luggage · 3460<br>
+222 · tangerine · 3474<br>
+223 · clay · 3303<br>
+224 · blow · 3397<br>
+225 · caviar · 3401<br>
+226 · southeast · 3319<br>
 </details>
