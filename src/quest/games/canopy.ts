@@ -40,7 +40,14 @@ function label(g: G, t: string, x: number, y: number, size = 26, color = "#fff")
 export function canopy(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const remove = controls(c, "selva", ["↑", "↓"]);
-  let read = 0;
+  let read = 0, reveal = 0, aimedCrate = false;
+  const sounds = new Map<string, number>();
+  function cue(key: Parameters<GameCtx["sfx"]>[0], x = 360, vol = 0.46, gap = 140) {
+    const now = performance.now();
+    if (now - (sounds.get(key) ?? -Infinity) < gap) return;
+    sounds.set(key, now);
+    c.sfx(key, { pan: clamp((x - 360) / 520, -1, 1), vol });
+  }
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const biome = Math.floor((level - 1) / 2);
   const jungle = [
@@ -129,6 +136,7 @@ export function canopy(c: GameCtx, radio = false) {
           if (prev >= i * 130 && climb <= i * 130 && Math.abs(px - ledge(i)) < 132 && (i !== foot || age < 4.6)) {
             if (i > foot) {
               age = 0;
+              cue("landwood", px);
               score += 300;
             }
             climb = i * 130;
@@ -158,10 +166,10 @@ export function canopy(c: GameCtx, radio = false) {
         if (Math.abs(px - 150 - index * 210) < 66) {
           if (index === (room + level) % 3) {
             core++;
-            c.sfx("tick");
+            cue("metal", px);
           } else if (++fired % 4 === 0) {
             damage();
-            c.sfx("bad");
+            cue("ratchet", px);
           }
         }
       }
@@ -169,7 +177,7 @@ export function canopy(c: GameCtx, radio = false) {
         core = age = 0;
         room++;
         score += 650;
-        c.sfx("good");
+        cue("gate", px);
         if (room === 3) {
           zone = 0;
           blink = 3;
@@ -269,35 +277,36 @@ export function canopy(c: GameCtx, radio = false) {
       signal = c.round(3);
       read = 3.2;
       focus = 0;
+      aimedCrate = false;
     }
   }
   function openCrate(i: number) {
-    if (!signal || read || retry || c.over) return;
+    if (!signal || reveal || read || retry || c.over) return;
     const x = caches[box] - camera,
       y = packY(i);
     const ok = signal.options[i] === signal.target;
-    signal = undefined;
     c.answer(ok, x, y);
     coat = ok;
     rapid = ok ? 8 : 0;
     if (ok) {
+      signal = undefined;
       formation = i;
       convoy = Math.min(3, convoy + 1);
       battery = 0.05;
       boost = 0.68;
       step = hold = 0;
-      c.sfx("win");
       heat = overheat = 0;
       blink = Math.max(1.5, blink);
       c.fx.burst(x, y, "#80faff", 24);
       if (c.progress >= Math.floor(((box + 1) * c.goal) / caches.length)) box++;
     }
     if (!ok) {
+      reveal = 1.25;
       convoy = 0;
       blink = 2;
       c.fx.burst(x, y, "#ff732e", 28);
     }
-    if (!c.over) supplies();
+    if (ok && !c.over) supplies();
   }
   function damage(pit = false) {
     if (retry || clear || c.over || (!pit && blink > 0)) return;
@@ -305,14 +314,14 @@ export function canopy(c: GameCtx, radio = false) {
       coat = false;
       blink = 1.6;
       effect(c, "guard", hero.x - camera, hero.y - 40);
-      c.sfx("bad");
+      cue("guard", hero.x - camera);
       return;
     }
     if (score >= 10000 && !refund) {
       if (pit) respawn();
       refund = true;
       effect(c, "guard", hero.x - camera, Math.min(815, hero.y - 32));
-      c.sfx("win");
+      cue("power", hero.x - camera);
       blink = 3;
       return;
     }
@@ -334,6 +343,8 @@ export function canopy(c: GameCtx, radio = false) {
   }
   function command(d: Dir) {
     if (signal && (d === "up" || d === "down")) {
+      aimedCrate = true;
+      cue("servo", caches[box] - camera);
       focus = (focus + (d === "up" ? 1 : 2)) % 3;
       return;
     }
@@ -356,6 +367,7 @@ export function canopy(c: GameCtx, radio = false) {
     const v = hero.duck ? 0 : aim;
     const x = hero.x + hero.face * 22,
       y = hero.y - (hero.duck ? 21 : 52);
+    cue(rapid > 0 ? "zap" : "blow", x - camera, 0.34, 230);
     pulses.push({ x, y, dx: Math.abs(v) === 2 ? 0 : hero.face * (gun === 1 ? 978 : 643), dy: v * 485 });
     if (rapid > 0) pulses.push({ x, y, dx: hero.face * 643, dy: v ? 0 : -320 });
     if (gun === 0 && rapid <= 0) for (const dy of [-207, 207]) pulses.push({ x, y, dx: hero.face * 643, dy });
@@ -386,6 +398,7 @@ export function canopy(c: GameCtx, radio = false) {
     if (hero.v >= 0)
       for (const a of land)
         if ((a.y === floor || fall <= 0) && hero.x >= a.x && hero.x <= a.end && old <= a.y && hero.y >= a.y) {
+          if (hero.v > 130) cue(a.y === floor ? "land" : "landwood", hero.x - camera);
           hero.y = a.y;
           hero.v = 0;
           ground = 0.1;
@@ -393,6 +406,7 @@ export function canopy(c: GameCtx, radio = false) {
     for (const b of pits)
       if (hero.x >= b.x && hero.x <= b.end && hero.y >= floor && old <= floor && hero.v >= 0) {
         const bridge = b as Platform & { expires?: number };
+        if (!bridge.expires) cue("creak", hero.x - camera);
         bridge.expires ??= clock + 0.4;
         if (clock < bridge.expires) {
           hero.y = floor;
@@ -409,7 +423,7 @@ export function canopy(c: GameCtx, radio = false) {
     if (next > check) {
       check = next;
       coat = true;
-      c.sfx("good");
+      cue("bell");
       blink = 1.5;
     }
     for (const a of stars)
@@ -417,7 +431,7 @@ export function canopy(c: GameCtx, radio = false) {
         a.y = 0;
         rapid = 6;
         c.extraCoins++;
-        c.sfx("good");
+        cue("coin", hero.x - camera);
       }
   }
   function sweep(a: Beacon, dt: number) {
@@ -432,6 +446,7 @@ export function canopy(c: GameCtx, radio = false) {
     if (a.time <= 0) {
       a.done = true;
       dodged++;
+      cue("field", a.x - camera);
       c.fx.burst(a.x - camera, floor - 62, "#94ffe9", 9);
     }
   }
@@ -441,6 +456,14 @@ export function canopy(c: GameCtx, radio = false) {
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (reveal > 0) {
+      reveal = Math.max(0, reveal - dt);
+      if (!reveal) {
+        signal = undefined;
+        supplies();
+      }
+      return;
+    }
     if (read > 0) {
       read = reading(c, read - dt);
       return;
@@ -484,6 +507,7 @@ export function canopy(c: GameCtx, radio = false) {
     supplies();
     if (signal) return;
     if (convoy && rapid > 0 && battery <= 0) {
+      cue("whip", hero.x - camera, 0.35);
       battery = formation === 2 ? 0.56 : 0.41;
       for (let i = 0; i < convoy; i++) {
         const x = hero.x + 42 + i * 39,
@@ -512,8 +536,8 @@ export function canopy(c: GameCtx, radio = false) {
             if (gun === check % 4) {
               coat = true;
               blink = 3;
-              c.sfx("good");
-            }
+              cue("power");
+            } else cue("lever");
           }
         }
       }
@@ -527,6 +551,7 @@ export function canopy(c: GameCtx, radio = false) {
       if (a.kind) a.x = a.home + Math.cos(clock * 2 + a.home) * 90;
       a.timer -= dt;
       if (a.timer <= 0) {
+        cue("swoop", a.x - camera, 0.36);
         const theta = Math.atan2(hero.y - 44 - a.y, hero.x - a.x);
         drops.push({ x: a.x, y: a.y, dx: Math.cos(theta) * 207, dy: Math.sin(theta) * 207 });
         if (biome >= 3 && a.kind === 1)
@@ -542,6 +567,7 @@ export function canopy(c: GameCtx, radio = false) {
         c.say(boss.stage % 2 ? T.canopyLow : T.canopyJump);
       }
       if (boss.timer <= 0) {
+        cue("fire", boss.x - camera, 0.7);
         const low = boss.stage % 2 === 0;
         drops.push({ x: boss.x - 30, y: floor - (low ? 18 : 67), dx: -267, dy: 0 });
         boss.timer = boss.hp > 12 ? 1.65 : 1.18;
@@ -559,17 +585,19 @@ export function canopy(c: GameCtx, radio = false) {
         if (f.hp > 0 && Math.hypot(a.x - f.x, a.y - f.y) < 45) {
           a.y = 0;
           f.hp -= gun === 2 ? 2 : 1;
+          if (f.hp > 0) cue("tin", f.x - camera);
           if (f.hp <= 0) {
             score += 800;
             hits++;
+            cue(f.kind === 2 ? "glass" : f.kind ? "boom" : "popbig", f.x - camera);
             c.fx.burst(f.x - camera, f.y, "#8dffce", 12);
-            c.sfx("tick");
           }
           break;
         }
       if ((!radio || c.progress >= c.goal) && a.x >= boss.x - 50 && Math.abs(a.y - boss.y) < 57 && boss.hp > 0) {
         if (boss.timer < 0.48) {
           a.y = 0;
+          cue("metalsmall", boss.x - camera);
           heat += 0.42;
           if (heat >= 1) {
             overheat = 0.65;
@@ -578,6 +606,7 @@ export function canopy(c: GameCtx, radio = false) {
           continue;
         }
         boss.hp--;
+        cue(boss.hp ? "anvil" : "boombig", boss.x - camera, boss.hp ? 0.52 : 0.95);
         score += 110;
         a.y = 0;
         c.fx.burst(boss.x - camera - 34, boss.y, "#ffe085", 4);
@@ -586,7 +615,6 @@ export function canopy(c: GameCtx, radio = false) {
           records.sort((a, b) => b - a);
           records.length = Math.min(records.length, 3);
           clear = 2.8;
-          c.sfx("win");
           for (let i = 0; i < 5; i++) c.fx.burst(boss.x - camera - 30 + i * 12, boss.y - i * 62, "#ffae34", 20);
           c.fx.burst(boss.x - camera, boss.y, "#afffe5", 32);
         }
@@ -787,7 +815,7 @@ export function canopy(c: GameCtx, radio = false) {
       g.save();
       g.translate(hero.x, hero.y);
       g.scale(hero.face * 0.86, hero.duck ? 0.5 : 0.86);
-      runner(g, 0, 0, step > 0 || hold || c.held("left") || c.held("right") ? clock : 0, "#fca746", { vy: hero.v, pose: hero.duck ? POSES.crouch : undefined });
+      runner(g, 0, 0, step > 0 || boost > 0 || hold || c.held("left") || c.held("right") ? clock : 0, "#fca746", { vy: hero.v, pose: hero.duck ? POSES.crouch : undefined });
       slab(g, 6, -65, 40, 15, "#89f6f2");
       g.restore();
       if (blink > 0 || coat)
@@ -798,10 +826,11 @@ export function canopy(c: GameCtx, radio = false) {
         const x = caches[box],
           v = packY(i),
           w = signal.options[i];
-        if (i === focus) ring(g, x, v, 61, "#ffcf57");
-        slab(g, x - 41, v - 39, 82, 78, "#197f80");
-        line(g, x - 37, v - 37, x + 37, v - 37, "#f5cb5b", 6);
-        c.item(g, w, signal.mode, x, v, 75, { box: 90, hl: +(c.hintOn && signal.target === w) });
+        if (reveal && w !== signal.target) continue;
+        if (reveal || (aimedCrate && i === focus)) ring(g, x, v, 65, reveal ? "#78ffbe" : "#ffcf57");
+        slab(g, x - 55, v - 54, 110, 108, "#197f80");
+        line(g, x - 49, v - 52, x + 49, v - 52, "#f5cb5b", 6);
+        c.item(g, w, signal.mode, x, v, 98, { box: 105, hl: +(c.hintOn && signal.target === w) });
       }
     g.restore();
     if (soil(g, biome === 3 ? "lava" : "river", glass.l - 20, 868, glass.r - glass.l + 40, glass.b - 848, { size: 280, ox: -camera - clock * 20 })) { g.fillStyle = biome === 3 ? "#ffd06a" : "#d9fbff88"; g.fillRect(glass.l - 20, 866, glass.r - glass.l + 40, 4); }
