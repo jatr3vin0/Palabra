@@ -1069,9 +1069,9 @@ function puzzle(v: Variant): GameDef {
       const port = (i: number) => 138 + 163 * i;
       let lastShift = -Infinity;
       function slide() {
-        if (!prism || !piece || ctx.t - lastShift < 0.14) return;
+        if ((!prism && !lab) || !piece || ctx.t - lastShift < 0.14) return;
         lastShift = ctx.t;
-        ctx.sfx("chip", { vol: 0.35, pan: 2 * piece.c / (C - 1) - 1 });
+        ctx.sfx(lab ? "slide" : "chip", { vol: 0.35, pan: 2 * piece.c / (C - 1) - 1 });
       }
       let rail = 1,
         called = 0;
@@ -1090,13 +1090,14 @@ function puzzle(v: Variant): GameDef {
           const col = 1 + ((pid + site) % 5);
           for (let i = 0; i < 2; i++) grid[R - 2][col + i] = { kind: "virus", k: nextP.cells[i].cell.k };
           infection = 2;
+          ctx.sfx("drip", { vol: 0.45 });
         }
         if (lab && !special && !countVirus() && ward < 3) {
           for (const row of grid) row.fill(null);
           outbreak();
           if (pid) {
+            ctx.sfx("bell");
             ctx.fx.confetti(720);
-            ctx.sfx("win");
           }
         }
         if (
@@ -1115,7 +1116,7 @@ function puzzle(v: Variant): GameDef {
         ) {
           {
             convoy = 1.6;
-            ctx.sfx(prism ? "confetti" : "win");
+            ctx.sfx(prism || lab ? "confetti" : "win");
             ctx.fx.confetti(720);
             return;
           }
@@ -1203,12 +1204,18 @@ function puzzle(v: Variant): GameDef {
           for (const row of grid) for (let x = 0; x < C; x++) if (row[x]?.k === k) row[x] = null;
         }
         if (v.id === "pildoras") {
-          cure: for (const row of grid)
+          // The intervention belongs at the cleared cell, even under reversed gravity.
+          for (let y = 0; y < R; y++)
             for (let x = 0; x < C; x++)
-              if (row[x]?.kind === "virus") {
-                row[x] = null;
-                break cure;
+              if (grid[y][x]?.kind === "virus") {
+                grid[y][x] = null;
+                infection = countVirus();
+                ctx.sfx("magic", { vol: 0.55, pan: 2 * x / (C - 1) - 1 });
+                ctx.fx.burst(BX + (x + 0.5) * cs, BY + (boardRow(y) + 0.5) * cs, vitals, 20);
+                settle(v, grid);
+                return;
               }
+          return;
         }
         if (v.id === "bloques") grid[R - 1].fill(null);
         if (v.id === "columnas") {
@@ -1281,6 +1288,7 @@ function puzzle(v: Variant): GameDef {
           if (y >= 0 && y < R && x >= 0 && x < C)
             grid[y][x] = { ...q.cell, pid, family: charged ? rd.target.cat : undefined };
         }
+        if (lab) ctx.sfx("tick", { vol: 0.42, pan: 2 * p.c / (C - 1) - 1 });
         if (lab && charged) {
           let n = 0;
           for (const q of p.cells) {
@@ -1301,8 +1309,8 @@ function puzzle(v: Variant): GameDef {
             if (fever >= 3) {
               slow = 5;
               fever = 0;
-              ctx.sfx("win");
-            } else ctx.sfx("good");
+              ctx.sfx("power", { vol: 0.65 });
+            } else ctx.sfx("bubbles", { vol: 0.58, pitch: n * 2 });
             settle(v, grid);
           }
         }
@@ -1358,6 +1366,8 @@ function puzzle(v: Variant): GameDef {
           for (let r = R - 1; r >= R - 4; r--)
             if (!grid[r][x]) {
               grid[r][x] = { kind: "virus", k: ri(3) };
+              infection++;
+              ctx.sfx("squish", { vol: 0.5 });
               break;
             }
         }
@@ -1420,7 +1430,7 @@ function puzzle(v: Variant): GameDef {
         ctx.fx.burst(BX + (p.c + 0.5) * cs, BY + (p.r + 0.5) * cs, "#ffad53", 13);
         phase = "pop";
         popT = steel ? 0.18 : 0.32;
-        if (!prism) ctx.sfx("tick");
+        if (!prism && !lab) ctx.sfx("tick");
       };
       const hardDrop = () => {
         if (!piece || phase !== "place") return;
@@ -1553,7 +1563,8 @@ function puzzle(v: Variant): GameDef {
           ctx.fx.burst(360, 530, "#55ffcf", 32);
           popT = 0.3;
           phase = "pop";
-          if (!prism) ctx.sfx("pop");
+          if (lab) ctx.sfx("popbig", { pitch: Math.min(chainDepth, 6) });
+          else if (!prism) ctx.sfx("pop");
           return;
         }
         if (v.rowShift && !dig && charged && pid % 5 === 0 && !chainDepth) {
@@ -1569,7 +1580,7 @@ function puzzle(v: Variant): GameDef {
         panic = grid[2].some(Boolean);
         if (panic) {
           slow = 3;
-          ctx.sfx(prism ? "gong" : "tick");
+          ctx.sfx(prism ? "gong" : lab ? "clock" : "tick");
         }
         if (v.linked) {
           if (pid % 4 === 0 && charged) sweep();
@@ -1717,6 +1728,7 @@ function puzzle(v: Variant): GameDef {
               removeMarked(v, grid, m);
               settle(v, grid);
             }
+            if (lab) infection = countVirus();
             afterPop();
             return;
           }
@@ -1891,7 +1903,7 @@ function puzzle(v: Variant): GameDef {
             else drawCell(g, v, { k: Math.floor((120 - roundTime) / 20) % 5 }, 596, 482, 46);
             if (matched) txt(g, "×" + combo, 620, 680, { size: 27, color: "#ffe796" });
           } else if (lab) {
-            if (!pid || special) txt(g, special ? "∞" : "✹ +", 625, 503, { size: 35, color: vitals });
+            if (special) txt(g, "∞", 625, 503, { size: 35, color: vitals });
             drawCell(g, v, { k: 0, kind: "virus" }, 550, 577, 44);
             txt(g, "× " + infection, 640, 598, { size: 36, color: "#fff" });
             txt(g, "✦ " + score, 618, 671, { size: 28, color: vitals });
@@ -1912,7 +1924,7 @@ function puzzle(v: Variant): GameDef {
           if (hold) for (const q of hold.cells) drawCell(g, v, q.cell, 74 + q.dc * 21, 310 + q.dr * 21, 21);
           if (v.linked) {
             txt(g, special ? (inverted ? "↑ " + Math.ceil(reverseFor) : "∞") : "◒ " + (ctx.goal * 3 + extraDoses - pid), 95, 430, {
-              size: 22,
+              size: 29,
               color: "#fff",
               stroke: "#112245",
               sw: 4,
