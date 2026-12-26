@@ -26,7 +26,7 @@ export function Art({ n, px, e = "", cast = false }: { n: string; px: number | s
   if (bad === n || !(cast ? inCast(n) : hasArt(n))) return <span className="inline-flex items-center justify-center leading-none" style={{ ...box, fontSize: typeof px === "number" ? px * 0.72 : px }}>{e}</span>;
   return <img alt="" draggable={false} src={cast ? castSrc(n) : artSrc(n)} style={{ ...box, objectFit: "contain", filter: "drop-shadow(0 3px 4px rgba(20,30,60,.3))" }} onError={() => setBad(n)} />;
 }
-const GUEST: Record<VisitorId, [string, boolean]> = { mercader: ["mercader", true], tormenta: ["st31", false], perdido: ["temeroso", true], dorada: ["star", false], mensajero: ["pregonero", true] };
+export const GUEST: Record<VisitorId, [string, boolean]> = { mercader: ["mercader", true], tormenta: ["st31", false], perdido: ["temeroso", true], dorada: ["star", false], mensajero: ["pregonero", true] };
 /** Who comes to visit after a game. */
 export const Visitor = ({ id, px }: { id: VisitorId; px: number }) => <Art n={GUEST[id][0]} cast={GUEST[id][1]} px={px} e={VIS[id].icon} />;
 /** One piece of armor as a picture, at a tier. */

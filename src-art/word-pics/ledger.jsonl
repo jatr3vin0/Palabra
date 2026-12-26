@@ -582,3 +582,5 @@
 {"at": "2026-12-26 09:33", "sheet": "v16", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0677, "ok": true}
 {"at": "2026-12-26 09:48", "sheet": "bg-worldmap-wide", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0617, "ok": true}
 {"at": "2026-12-26 09:48", "sheet": "bg-worldmap", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.0622, "ok": true}
+{"at": "2026-12-26 10:07", "sheet": "bg-cross", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.065, "ok": true}
+{"at": "2026-12-26 10:07", "sheet": "bg-city", "model": "gemini-nano-banana-2.1", "size": "2K", "usd": 0.059, "ok": true}

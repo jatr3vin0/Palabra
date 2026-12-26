@@ -23,16 +23,16 @@ const written = (t: string): boolean => {
 
 /** Long lines in rows of a few pieces, never tiny. */
 function rowsOf(tiles: Tile[], wide: boolean): Tile[][] {
-  const max = wide ? 6 : 4, rows: Tile[][] = [];
-  for (const x of tiles) { const r = rows[rows.length - 1]; if (!r || r.length >= max || r.reduce((s, q) => s + Math.max(q.es.length, q.help === 2 ? q.en.length * 0.75 : 0) + 2, 0) + x.es.length > (wide ? 58 : 34)) rows.push([x]); else r.push(x); }
+  const max = wide ? 6 : 4, rows: Tile[][] = [], long = tiles.length > max;
+  for (const x of tiles) { const r = rows[rows.length - 1]; if (!r || (long && !wide && r.length > 1 && /[.!?]$/.test(r[r.length - 1].es)) || r.length >= max || r.reduce((s, q) => s + Math.max(q.es.length, q.help === 2 ? q.en.length * 0.75 : 0) + 2, 0) + x.es.length > (wide ? 58 : 34)) rows.push([x]); else r.push(x); }
   return rows;
 }
 /** A spoken line that has its place on a card (the result): the same pieces, and they stay. Sizes in the card's own pixels. */
-export function Line({ t }: { t: string }) {
+export function Line({ t, wide = false }: { t: string; /** a broad place: more in one row */ wide?: boolean }) {
   const [tiles] = useState(() => { const ps = pieces(t), out = ps.map((p) => ({ ...p, help: help(p) })); heardLine(ps); return out; });
   return (
     <button data-line={t} onClick={() => speakSpanish(t)} className="pointer-events-auto mx-auto my-1 flex max-w-full flex-col items-center gap-1 rounded-[30px] bg-[#0b1747] px-5 py-2">
-      {rowsOf(tiles, false).map((r, i) => <span key={i} className="flex justify-center" style={{ width: "max-content", maxWidth: 560 }}><Strip tiles={r} wide={false} size={1.55} /></span>)}
+      {rowsOf(tiles, wide).map((r, i) => <span key={i} className="flex justify-center" style={{ width: "max-content", maxWidth: wide ? "min(780px, var(--line, 780px))" : 600 }}><Strip tiles={r} wide={false} size={wide ? 1.4 : 1.55} /></span>)}
     </button>
   );
 }

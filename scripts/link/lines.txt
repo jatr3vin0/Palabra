@@ -35,3 +35,44 @@ Cambio tinta=I trade ink | por cartas.=for cards@carta
 Hoy hay=today there is@hoy | una palabra dorada=a golden word@palabra | escondida.=hidden
 Traigo una carta=I bring a letter@carta | para ti.=for you
 La cámara de hielo=the ice room@hielo
+# ---- found by reading every line the app and the games say (26 Dec, second reading)
+Al final=at the end
+¡A cazar!=let's hunt!
+Se dispersan=they scatter
+¡Por poco!=that was close!
+La manzana=the apple@manzana | que corre=that runs@corre
+En medio=in the middle
+Se hunde=it is sinking
+Te sigue=it follows you
+¡Más rápido!=faster!@rápido
+El picante=the spicy one
+El pepinillo=the pickle
+¡Cuatro capas!=four layers!
+¡Tres capas!=three layers!
+¡Dos capas!=two layers!
+¡Queda uno!=one is left!
+¡Quedan dos!=two are left!
+El rojo=the red one@rojo
+El embudo=the funnel
+La uve=the V shape
+¡Tres seguidos!=three in a row!
+Sal=salt@sal
+¡Se cae!=it is falling!
+¡Se derrite!=it is melting!
+¡Más alcance!=it reaches farther!
+Rosa=pink
+caballero=knight@caballero
+¡Hora dorada!=golden hour!
+El Mercader.=the merchant@mercader | Cambio tinta=I trade ink | por cartas.=for cards
+El Peregrino Perdido.=the lost pilgrim@peregrino | ¿Por dónde=which way | se va?=do I go?
+El Mensajero.=the messenger | Traigo=I bring | una carta=a letter@carta | para ti.=for you
+cartas=cards | para completar=to complete | la colección=the collection
+puntos=points | para pasar=to pass | a tu rival=your rival
+Ahora puedes=now you can | comprar armadura=buy armor@armadura | con tus monedas.=with your coins@moneda
+Al pie de la Cruz,=at the foot of the cross@cruz | tu carga=your burden@saco | cayó.=fell off | Ahora llevas=now you wear | un manto blanco.=a white robe
+Es hora de descansar=it is time to rest@descansar
+Descansaste bien.=you rested well | ¡Bienvenido de vuelta!=welcome back!
+Empezamos=we begin | una racha nueva.=a new streak | ¡Tus cartas=your cards | y millas=and miles | siguen contigo!=stay with you
+¡Cerca!=close!@cerca
+Verde,=green@verde | luego oro=then gold@oro
+Empuja=push@empuja | cada caja=each box@caja | a su dibujo=to its picture@dibujo

@@ -7,17 +7,20 @@
 import { Fit } from "./Fit";
 import { Card } from "./Card";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Art, Pic, Visitor } from "./PicView";
+import { Art, GUEST, Pic } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
-import { S, resetAll } from "./store";
+import { S, resetAll, route } from "./store";
 import { E, events, flushEngage, flushEvents, now, resetEngage, saveEngage, weekKey } from "./engage/state";
 import { CFG } from "./engage/config";
 import { STATES, rarityOf, stateIndex } from "./engage/mastery";
-import { craft, goldenActive, milesToChest, type Grant } from "./engage/rewards";
-import { setProgress, type Summary } from "./engage/director";
-import { HOOK, RAR_ES, STATE_ES, VIS } from "./engage/lines";
+import { craft, goldenActive, type Grant } from "./engage/rewards";
+import { setProgress } from "./engage/director";
+import { RAR_ES, STATE_ES, VIS } from "./engage/lines";
 import { subscribe } from "./engage/bridge";
+import { POSES } from "./hero";
+import { landOf } from "./roadart";
+import { Aside, Go, restAct, Row, Says, StagePage, Tag, withAct } from "./StagePage";
 import { TITLES, setShelf, view } from "./engage/league";
 import { stationWords } from "./stations";
 import { THEME, type VisitorId } from "./engage/surprise";
@@ -104,26 +107,15 @@ export function ChestReveal({ grant, onOpen, onClose }: { grant: Extract<Grant, 
   const [shake, setShake] = useState(true);
   useEffect(() => { const h = window.setTimeout(() => setShake(false), 5000); return () => window.clearTimeout(h); }, []);
   const open = () => { if (!contents) setContents(onOpen()); };
+  const act = useMemo(() => withAct({ art: contents ? "chestopen" : "chest" }, contents ? undefined : POSES.point), [contents]);
   return (
-    <Card dark>
-      <div className="text-center text-white">
-        {!contents ? (
-          <>
-            <div className="text-[40px] font-extrabold">{grant.kind === "camp" ? "¡Cofre del campamento!" : "¡Un cofre!"}</div>
-            <button aria-label="Abrir" className="mx-auto my-5 block" onClick={open}><span className={`block ${shake ? "pal-rattle" : ""}`}><Art n="chest" px={210} e="🎁" /></span></button>
-            <div className="text-[26px] font-bold">Tócalo para abrirlo</div>
-          </>
-        ) : (
-          <>
-            <div className="flex items-center justify-center gap-3 text-[44px] font-extrabold"><Art n="chestopen" px={120} e="🎁" />¡Mira!</div>
-            <div className="mt-3 flex flex-col items-center gap-3">
-              {contents.map((g, i) => <Reward key={i} g={g} />)}
-            </div>
-            <div className="mt-4"><button className={B1} onClick={() => onClose(contents)}>¡Genial! ▶</button></div>
-          </>
-        )}
-      </div>
-    </Card>
+    <StagePage name="chest" roomy bg={landOf(Math.min(39, route()))} rays party={!!contents} act={act} over={!contents && <button aria-label="Abrir" className={`absolute bottom-0 left-1/2 h-[62%] w-[46%] ${shake ? "pal-rattle" : ""}`} onClick={open} />}>
+      {!contents ? (
+        <><div className="text-center text-[38px] font-extrabold leading-tight">{grant.kind === "camp" ? "¡Cofre del campamento!" : "¡Un cofre!"}</div><Row><Go amber es="Abrir" art="key" e="🗝️" go={open} /></Row></>
+      ) : (
+        <><div className="flex flex-wrap items-center justify-center gap-3">{contents.map((g, i) => <Reward key={i} g={g} />)}</div><Row><Go es="¡Genial!" go={() => onClose(contents)} /></Row></>
+      )}
+    </StagePage>
   );
 }
 function Reward({ g }: { g: Grant }) {
@@ -140,20 +132,6 @@ function Reward({ g }: { g: Grant }) {
   const rewards: Record<string, [string, string]> = { gear: ["🛡️", "¡Una pieza de armadura!"], golden: ["✨", "¡Momento dorado!"], ink: ["🪶", "Tinta"], craft: ["🎴", "Carta creada"], miles: ["🥾", "Millas"] };
   const [ic, es] = rewards[g.type] ?? ["🎁", "Regalo"];
   return <div className="rounded-3xl bg-white/90 px-6 py-3 text-[32px] font-extrabold text-indigo-900 shadow-xl">{ic} {es}{"n" in g ? <span> +{g.n}</span> : null}</div>;
-}
-
-// ---------------------------------------------------------------- exit hook + camp bar (result screen)
-export function ExitHook({ summary }: { summary: Summary }) {
-  const h = summary.nextHook, [ic, es] = HOOK[h.type], bar = CFG.miles.campBar, fill = Math.min(100, Math.round(((bar - milesToChest()) / bar) * 100));
-  return (
-    <div className="mx-auto mt-3 w-full rounded-3xl bg-indigo-50 p-3 text-center">
-      <div className="flex items-center justify-center gap-3 text-[30px] font-extrabold text-indigo-800"><span>{ic}</span><span className="rounded-xl bg-white px-3 tabular-nums shadow">{h.n}</span><span className="text-[24px]">{es}</span></div>
-      <div className="mx-auto mt-2 h-[16px] w-[82%] overflow-hidden rounded-full bg-white shadow-inner"><div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-orange-400" style={{ width: `${fill}%` }} /></div>
-      <div className="mt-1 text-[18px] font-bold text-slate-500">🥾 {Math.round(E().miles)} / {bar}</div>
-      {summary.nearMiss != null && summary.nearMiss > 0 && <div className="mt-1 text-[24px] font-extrabold text-orange-600">¡Casi! <span className="tabular-nums">{summary.nearMiss}</span> <span className="text-[20px]">más</span></div>}
-      {summary.rankChange != null && summary.rankChange > 0 && <div className="mt-1 text-[24px] font-extrabold text-emerald-700">⬆ ¡Subiste! <span className="tabular-nums">+{summary.rankChange}</span></div>}
-    </div>
-  );
 }
 
 // ---------------------------------------------------------------- album
@@ -250,35 +228,33 @@ export function themedWords(kind: "tormenta" | "perdido", all: { id: string; en:
 export function VisitorPanel({ id, onGo, onClose, say }: { id: VisitorId; onGo: () => void; onClose: () => void; say: (t: string) => void }) {
   const v = VIS[id];
   useEffect(() => { const h = window.setTimeout(() => say(`${v.es}. ${v.line}`), 300); return () => window.clearTimeout(h); }, [id, say, v]);
+  const act = useMemo(() => withAct(GUEST[id][1] ? { cast: GUEST[id][0] } : { art: GUEST[id][0] }), [id]);
   return (
-    <Card dark>
-      <div className="text-center text-white"><div className="flex justify-center"><Visitor id={id} px={230} /></div><div className="text-[40px] font-extrabold">{v.es}</div>
-        <div className="mt-1 text-[30px] font-bold">{v.line}</div><Gl en={v.en} className="!text-center !text-indigo-200" />
-        <div className="mt-4 flex justify-center gap-3"><button className={B1} onClick={onGo}>{v.go}</button><button className={B2} onClick={onClose}>Luego</button></div></div>
-    </Card>
+    <StagePage name="guest" roomy bg={landOf(Math.min(39, route()))} act={act}>
+      <Says t={`${v.es}. ${v.line}`} />
+      <Row><Go es={v.go} go={onGo} /><Aside es="Luego" go={onClose} /></Row>
+    </StagePage>
   );
 }
+const LETTER = withAct({ cast: "pregonero" });
 export function Letter({ onClose }: { onClose: () => void }) {
   const v = view(), e = E();
   return (
-    <Card>
-      <div className="text-center"><div className="text-[80px]">✉️</div>
-        {v.rival && <div className="text-[28px] font-extrabold text-indigo-800">{v.rival.name} <span className="tabular-nums">{v.rival.gap}</span> <span className="text-[20px]">{v.rival.ahead ? "puntos adelante" : "puntos atrás"}</span></div>}
-        <div className="mt-2 text-[26px] font-bold text-slate-700">Esta semana: <span className="tabular-nums">{e.weekPts.pts}</span> <span className="text-[20px]">puntos</span></div>
-        <div className="mt-1 text-[26px] font-bold text-slate-700">🥾 <span className="tabular-nums">{Math.round(e.milesTotal)}</span> <span className="text-[20px]">millas</span></div>
-        <div className="mt-4"><button className={B1} onClick={onClose}>¡Gracias! ▶</button></div></div>
-    </Card>
+    <StagePage name="letter" roomy bg={landOf(Math.min(39, route()))} act={LETTER}>
+      {v.rival && <div className="text-center text-[30px] font-extrabold">{v.rival.name} <span className="tabular-nums">{v.rival.gap}</span> <span className="text-[22px]">{v.rival.ahead ? "puntos adelante" : "puntos atrás"}</span></div>}
+      <Row><Tag><Art n="star" px={50} e="⭐" />{e.weekPts.pts}</Tag><Tag>🥾 {Math.round(e.milesTotal)}</Tag></Row>
+      <Row><Go es="¡Gracias!" go={onClose} /></Row>
+    </StagePage>
   );
 }
 
 // ---------------------------------------------------------------- rest (parent session limit)
 export function RestPanel({ onParent, onClose }: { onParent: () => void; onClose: () => void }) {
   return (
-    <Card dark>
-      <div className="text-center text-white"><div className="text-[96px]">🏕️</div><div className="text-[40px] font-extrabold">Es hora de descansar</div><Gl en="Time to rest" className="!text-center !text-indigo-200" />
-        <div className="mt-2 text-[24px] font-semibold">Tu progreso está guardado.</div><Gl en="Your progress is saved." className="!text-center !text-indigo-200" />
-        <div className="mt-4 flex justify-center gap-3"><button className={B1} onClick={onClose}>Descansar</button><button className={B2} onClick={onParent}>👪</button></div></div>
-    </Card>
+    <StagePage name="rest" roomy bg="camp" light="none" act={restAct}>
+      <Says t="Es hora de descansar" /><div className="text-center text-[24px] font-semibold text-cyan-100">Tu progreso está guardado.</div>
+      <Row><Go es="Descansar" art="e-tent" e="⛺" go={onClose} /><Aside e="👪" label="Para padres" go={onParent} /></Row>
+    </StagePage>
   );
 }
 /** Minutes played today, from the event log (session-end carries seconds). */
