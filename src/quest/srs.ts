@@ -13,6 +13,11 @@ export type Card = {
   right: number; wrong: number; // lifetime counts
   lapses: number; // times it fell back after being learned
   streak: number; // consecutive correct answers
+  parked?: boolean; // shown, waiting for a place in practice
+  firstDay?: number; // first unaided success, local calendar day
+  firstGame?: string;
+  otherDay?: boolean;
+  otherGame?: boolean;
   s?: number; // 1 once it has been shown (picture + sound) but never asked
 };
 const MIN = 60e3, DAY = 86400e3;
@@ -32,7 +37,7 @@ export function review(card: Card, correct: boolean, now: number, assisted = fal
     if (c.box === 0) {
       // learning / relearning: two right in a row (within the session) to graduate to box 1
       if (c.streak >= 2) { c.box = 1; c.due = now + GAP[1]; } else c.due = now + GAP[0];
-    } else if (now >= c.due - GAP[c.box] * 0.2) {
+    } else if (now >= c.due - (card.streak ? GAP[c.box] * 0.2 : 0)) {
       // answered when due (or nearly): promote. Answering EARLY (massed practice) does not promote — spacing is what builds memory.
       c.box = Math.min(7, c.box + 1); c.due = now + GAP[c.box];
     }
@@ -40,7 +45,7 @@ export function review(card: Card, correct: boolean, now: number, assisted = fal
     c.wrong++; c.streak = 0;
     if (c.box >= 1) c.lapses++;
     c.box = Math.max(0, c.box - 2);
-    c.due = now + (c.box === 0 ? GAP[0] : GAP[c.box] / 4);
+    c.due = now + GAP[0];
   }
   return c;
 }
@@ -120,4 +125,19 @@ export function plan(o: PlanOptions): string[] {
   const weak = scored.filter((x) => !out.includes(x.id)).sort((a, b) => a.c.last - b.c.last || a.c.box - b.c.box);   // longest-unasked first: sorting by weakness made a few words repeat all session
   take(weak.map((x) => x.id), left());                   // exposure on not-yet-due words
   return out.slice(0, o.n);
+}
+
+
+/** A legacy daily card keeps its credit. A new one needs evidence of transfer. */
+export const learned = (c: Card): boolean => c.box >= 2 &&
+  (c.firstDay === undefined || (c.right >= 3 && !!c.otherDay && !!c.otherGame));
+
+/** A road names many objects. Only a small group is practised between roads. */
+export function roomForPractice(cards: Card[], now: number): number {
+  const active = cards.filter(c => !c.parked && !isNew(c) && c.box < 2);
+  const struggling = active.filter(c => c.streak === 0 && c.wrong > 0).length;
+  const cap = active.some(c => c.wrong >= c.right && c.wrong > 0) ? 5
+    : active.length >= 5 && active.every(c => c.streak >= 2) ? 8 : 6;
+  if (struggling || cards.filter(c => c.box >= 2 && c.due <= now).length >= 8) return 0;
+  return Math.max(0, cap - active.length);
 }

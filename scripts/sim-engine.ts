@@ -1,0 +1,101 @@
+// Regression checks for the real store, including saves made before due dates.
+import assert from "node:assert/strict";
+import { GAMES } from "../src/quest/games";
+import { lessonFor, readyPhrases } from "../src/quest/lesson";
+import { GAP, isNew, learned, newCard, review } from "../src/quest/srs";
+import { ALL_WORDS } from "../src/quest/words";
+import * as st from "../src/quest/store";
+
+let clock = Date.UTC(2026, 0, 10, 17);
+Date.now = () => clock;
+const storage = new Map<string,string>();
+Object.assign(globalThis, { localStorage: {
+  getItem: (k: string) => storage.get(k) ?? null,
+  setItem: (k: string,v: string) => storage.set(k,v), removeItem: (k: string) => storage.delete(k)
+}});
+const mk = "palabra.quest.mastery.v1", sk = "palabra.quest.save.v1";
+const [a,b,c] = ALL_WORDS.map(w => w.id);
+const old = {
+  [a]: { box: 4, right: 15, wrong: 2, last: clock - 1e6 },
+  [b]: { ...newCard(), box: 2, right: 4, wrong: 1, lapses: 1, last: clock, due: clock + GAP[2] },
+  retired: { box: 1, right: 2, wrong: 0, last: 42 }
+};
+const save = { v: 1, route: 10, coins: 203, stops: { ciudad: 3 }, stars: { simon: 2 }, owned: ["belt"] };
+storage.set(mk, JSON.stringify(old)); storage.set(sk, JSON.stringify(save)); st.rereadStore();
+assert.equal(st.learnedCount(), 2);
+assert.equal(st.strongCount(), 1);
+assert.equal(st.rec(a).right, 15);
+assert.equal(st.rec(a).wrong, 2);
+assert.equal(st.rec(a).due, old[a].last + GAP[5]);
+assert.deepEqual(st.rec(b),old[b]);
+assert.equal(st.S().gear?.belt,1);
+st.beginPractice("simon",false); st.markSeen(c); st.record(c,false); st.flushMastery(); st.commit(); st.rereadStore();
+const saved = JSON.parse(storage.get(mk)!);
+for (const k of Object.keys(old)) assert.deepEqual(saved[k],old[k]);
+for (const [k,v] of Object.entries(save)) assert.deepEqual(JSON.parse(storage.get(sk)!)[k],v);
+assert.equal(st.rec(c).wrong,1);
+assert.equal(st.learnedCount(),2);
+
+st.resetAll(); st.beginPractice("simon",false);
+st.markSeen(a); st.record(a,true);
+assert.equal(st.learnedCount(),0);
+st.record(a,true); clock += GAP[1]; st.record(a,true);
+assert.equal(st.rec(a).box,2); assert.equal(st.learnedCount(),0);
+clock += GAP[2]; st.record(a,true); assert.equal(st.learnedCount(),0);
+st.beginPractice("piedras",false);
+const before = {...st.rec(a)};
+st.record(a,true,true); st.record(a,false,true); assert.deepEqual(st.rec(a),before);
+assert.equal(st.learnedCount(),0); st.record(a,true); assert.equal(st.learnedCount(),1);
+st.flushMastery(); st.rereadStore(); assert(learned(st.rec(a)));
+let card = st.rec(a);
+for (let box = 4; box <= 7; box++) {
+  clock = card.due; card = review(card,true,clock);
+  assert.equal(card.box,box); assert.equal(card.due-clock,GAP[box]);
+}
+card = review(card,false,clock);
+assert.equal(card.due-clock,60000); assert.equal(review(card,true,clock+1).box,5);
+
+st.resetAll(); st.beginPractice("camino-1",true);
+const words = st.pool().slice(0,25);
+for (const w of words) st.markSeen(w.id);
+for (let i=0; i<3; i++) st.record(words[17].id,true);
+assert(words.every(w => st.rec(w.id).parked)); assert.equal(st.learnedCount(),0);
+st.beginPractice("simon",false);
+const next = () => st.pickWords(4,words)[0].id;
+clock += 120000;
+// The road target rests for other answers, then its partial success comes first.
+const history: string[] = [];
+for (let i=0; i<60; i++) {
+  const id = next();
+  assert(!history.slice(-3).includes(id));
+  history.push(id); st.record(id,false); clock += 6000;
+}
+assert(history.slice(0,6).includes(words[17].id));
+assert(new Set(history).size <= 6);
+assert.equal(st.teachSet().length,0);
+assert(st.canTravelOn(0));
+st.S().stops = { "campo-evangelista": 3 };
+assert(st.canTravelOn(1));
+for (const id of new Set(history)) { st.record(id,true); st.record(id,true); }
+clock += 31*GAP[2]; st.beginPractice("piedras",false);
+assert.equal(st.teachSet().length,0);
+for(let i=0;i<4;i++) { const id = next(); assert(st.rec(id).right>0); st.record(id,true); }
+
+let boards = 0;
+for (const game of GAMES) for (let level=1; level<=10; level++) {
+  st.resetAll();
+  if (game.id === "frases") readyPhrases(() => true);
+  const l = lessonFor(game.id);
+  assert(l,game.id);
+  assert(l.items.length <= 6);
+  for (const w of l.items) st.markSeen(w.id);
+  if (game.id === "frases") continue; // separate sentence pool
+  const n = game.id === "parejas" ? 3+Math.floor((level-1)/3) : game.id === "conecta" || game.id === "bandejas" ? 5 : 3;
+  const board = st.pickWords(n);
+  assert.equal(board.length,n);
+  assert(!isNew(st.rec(board[0].id)),game.id);
+  if (["parejas","conecta","bandejas"].includes(game.id)) assert(board.every(w => !isNew(st.rec(w.id))), game.id);
+  for (const [i,w] of board.entries()) assert(!board.slice(0,i).some(o => st.clash(w,o)));
+  boards++;
+}
+console.log("Passed save migration, proof, hints, spacing, road, retry, journey and return checks;", boards, "fresh word boards");

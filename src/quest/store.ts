@@ -8,9 +8,8 @@ import { ALL_WORDS, BY_ID, MUNDO, TWIN, UNIT_BY_ID, UNITS, type Unit, type Word 
 import { clash } from "./clash";
 import { put } from "./keep";
 export { clash } from "./clash";
-import { GAP, load, MASTERED_BOX, isNew, newCard, newPerTen, plan as srsPlan, review, stageOf as cardStage, type Card } from "./srs";
+import { GAP, learned, MASTERED_BOX, isNew, newCard, priority, roomForPractice, review, stageOf as cardStage, type Card } from "./srs";
 import { STATION_COUNT, stationWords, unlockedWords, STATIONS } from "./stations";
-import { warm as warmUp } from "./engage/director";
 
 export type Rec = Card; // one card per word (src/quest/srs.ts) — shared by EVERY game; armor perks never touch it
 export type Gear = "belt" | "breastplate" | "shoes" | "shield" | "helmet" | "sword";
@@ -100,20 +99,46 @@ export function rec(id: string): Rec {
     const box = r.box <= 1 ? r.box : r.box === 2 ? 2 : r.box === 3 ? 4 : 5; // old boxes 0..5 → new 0..7
     return { box, due: (r.last || 0) + GAP[box], last: r.last, right: r.right, wrong: r.wrong, lapses: 0, streak: Math.min(2, r.right), s: r.s };
   }
+  if (r.s && r.parked === undefined && !r.right && !r.wrong) return { ...r as Card, parked: true };
   return r as Card;
+}
+// The lesson is opened once before each game, including games with no new items.
+let activity = "", road = false, recent: string[] = [], warmAnswers = 0;
+export function beginPractice(id: string, onRoad: boolean): void {
+  activity = onRoad ? "camino" : id;
+  road = onRoad;
+  const last = Object.values(M()).reduce((t,c) => Math.max(t, c.last || 0), 0);
+  if (last && Date.now() - last >= 7 * 86400e3) warmAnswers = 4;
+  if (!last) { recent = []; warmAnswers = 0; }
 }
 /** Record one answer. `assisted` (a hint was used) never changes anything. */
 export function record(id: string, correct: boolean, assisted = false): void {
   if (assisted) return;
   const m = M(); id = TWIN[id] ?? id;
-  m[id] = review(rec(id), correct, Date.now());
+  const before = rec(id), now = Date.now();
+  const c = review(before, correct, now);
+  if (road && (before.parked || isNew(before))) {
+    // Keep the evidence from the road, including errors. Recognition there alone
+    // cannot graduate an object, even if two portals repeat it.
+    c.box = 0; c.parked = true;
+  } else c.parked = false;
+  if (correct && !(before.firstDay === undefined && before.box >= 2)) {
+    const d = new Date(now), day = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    c.firstDay ??= day;
+    if (activity) c.firstGame ??= activity;
+    if (day !== c.firstDay) c.otherDay = true;
+    if (activity && activity !== c.firstGame) c.otherGame = true;
+  }
+  m[id] = c;
+  recent = [...recent.slice(-19), id];
+  if (warmAnswers) warmAnswers--;
   saveMastery();
 }
 /** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */
 export function markSeen(id: string): void {
   const m = M(); id = TWIN[id] ?? id;
   if (m[id]) return;
-  m[id] = { ...newCard(), s: 1, last: Date.now() };
+  m[id] = { ...newCard(), s: 1, parked: true, last: Date.now() };
   saveMastery();
 }
 /**
@@ -136,12 +161,12 @@ export function introQueue(): Word[] {
 }
 /** The next few words the child has never met (picturable ones first), for the "palabras nuevas" lesson card before a game. */
 export function teachSet(n = 4, must = 0): Word[] {
-  // same pacing guards as plan(): a pile of unlearned/overdue words, or a review-only stop, means practise instead of meeting more
+  // Fill unused places from encounters first. Only teach extra words when a board needs them.
   if (noNew) return [];
-  const now = Date.now(), seenCards = pool().map((w) => rec(w.id)).filter((c) => !isNew(c));
-  const room = newPerTen(load(seenCards), seenCards.filter((c) => now >= c.due).length, 10);
+  const seenCards = pool().map((w) => rec(w.id)).filter((c) => !isNew(c));
+  const room = warmAnswers ? 0 : Math.max(0, roomForPractice(seenCards, Date.now()) - seenCards.filter(c => c.parked).length);
   if (room === 0 && !must) return [];
-  n = Math.min(n, Math.max(room + 1, must)); // `must`: a board needs so many words he knows
+  n = Math.min(n, Math.max(Math.min(4, room), must)); // `must`: a board needs so many words he knows
   const fresh = introQueue().filter((w) => stageOf(w.id) === 0 && w.es.length <= 18);
   const pics = fresh.filter((w) => w.emoji);
   const out: Word[] = [];
@@ -167,9 +192,9 @@ export function claimDaily(): { streak: number; coins: number; chest: boolean } 
   commit();
   return { streak: sv.streak, coins, chest };
 }
-/** Words learned (reached the daily-review boxes): what the HUD, the armor goals and the map count. */
+/** Words learned (daily review plus transfer evidence on new saves): what the HUD, the armor goals and the map count. */
 export function learnedCount(): number {
-  return Object.keys(M()).filter((id) => BY_ID[id] && rec(id).box >= 2).length; // ids from an older word list are ignored
+  return Object.keys(M()).filter((id) => BY_ID[id] && learned(rec(id))).length; // ids from an older word list are ignored
 }
 /** Words the player has met and answered right at least once: the number that grows with every road and every game (HUD). */
 export function metCount(): number {
@@ -177,7 +202,7 @@ export function metCount(): number {
 }
 /** Words truly mastered: answered correctly when due on several separate days over weeks. */
 export function strongCount(): number {
-  return Object.keys(M()).filter((id) => BY_ID[id] && rec(id).box >= MASTERED_BOX).length;
+  return Object.keys(M()).filter((id) => BY_ID[id] && learned(rec(id)) && rec(id).box >= MASTERED_BOX).length;
 }
 /** Kept for old call sites: = learnedCount(). */
 export const masteredCount = learnedCount;
@@ -227,31 +252,80 @@ export function weakWords(n = 8): Word[] {
 }
 /**
  * The next words to ask (most urgent first) for ONE question round, chosen by the learning engine (src/quest/srs.ts): due and failed words
- * before anything else, new words paced in, nothing asked before it is due. Options never repeat a Spanish word OR an English meaning or picture
+ * before early practice, new words paced in. Options never repeat a Spanish word OR an English meaning or picture
  * (so no two answers can both be right); very long phrases are left to the sentence games. The FIRST word is the target.
  */
 let noNew = false;
 /** Review-only stops (the Arbour, Beulah…): the engine asks only words already learned. */
 export function setNoNew(v: boolean): void { noNew = v; }
 export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = []): Word[] {
-  const long = from.some((w) => /[.!?]$/.test(w.es)) ? 40 : 22, fits = from.filter((w) => w.es.length <= long), known = (ws: Word[]) => ws.filter((w) => !isNew(rec(w.id)));
-  let cand = fits.filter((w) => !exclude.includes(w.id));
-  for (let k = 1; k < exclude.length && known(cand).length < Math.max(2, n); k++) { const rest = exclude.slice(k); cand = fits.filter((w) => !rest.includes(w.id)); } // few words met yet: rather one of them again soon than a stranger; only the last one never comes twice in a row
-  // New words are presented BEFORE a game (lesson.ts). During play nothing unknown is asked, unless he has met nothing at all to play with.
-  const byId = new Map(cand.map((w) => [w.id, w])), met = new Set(known(cand).map((w) => w.id)), only = met.size >= 2;
-  const ids = srsPlan({ n: Math.min(cand.length, n * 3), now: Date.now(), cards: rec, pool: cand.map((w) => w.id), current: introQueue().map((w) => w.id).filter((id) => byId.has(id)), maxNew: noNew || only ? 0 : 3, warm: warmUp() });
+  const long = from.some(w => /[.!?]$/.test(w.es)) ? 40 : 22;
+  const fits = from.filter(w => w.es.length <= long);
+  const known = fits.filter(w => !isNew(rec(w.id)));
+  const now = Date.now(), skip = new Set(exclude);
+  const active = known.filter(w => !rec(w.id).parked);
+  // Compute capacity BEFORE recent targets are excluded. Otherwise every
+  // exclusion makes room for another new word on a small board.
+  const room = warmAnswers ? 0 : roomForPractice(Object.keys(M()).filter(id => BY_ID[id]).map(rec), now);
+  const waiting = known.filter(w => rec(w.id).parked);
+  const rank = (w: Word) => {
+    const c = rec(w.id);
+    return c.right > 0 ? 0 : c.wrong ? 1 : /^ord-/.test(w.id) ? 2 : 3;
+  };
+  waiting.sort((a,b) => rank(a) - rank(b) || rec(a.id).last - rec(b.id).last);
+  // The opening hand must be large enough for a miss to rest. Once there
+  // are five playable words, misses freeze admissions, even across games.
+  const slots = warmAnswers && active.length ? 0 : Math.max(room, 5 - active.length);
+  const group = [...active, ...waiting.slice(0, slots)];
+  const options = group.length ? group : known.length ? known : fits;
+  // Only the target must rest. Previously a board of four needed eight
+  // words in work to keep the last four out, and could silently ask a stranger.
+  const rest = recent.slice(-3);
+  const score = (w: Word) => {
+    const c = rec(w.id);
+    if (warmAnswers && c.right > 0 && c.streak) return 100 + c.box;
+    if (!c.parked && c.box < 2 && !recent.includes(w.id)) return 95;
+    if (c.wrong && !c.streak) return 90;
+    if (!c.parked && c.due <= now) return 50 + priority(c, now, 0);
+    if (c.parked) return 40;
+    return c.box === 0 ? 30 : 0;
+  };
+  const best = (ws: Word[]) => {
+    let winner: Word | undefined, high = -1;
+    for (const w of ws) {
+      const s = score(w);
+      if (s > high || (s === high && winner && rec(w.id).last < rec(winner.id).last)) {
+        winner = w; high = s;
+      }
+    }
+    return winner;
+  };
+  const open = options.filter(w => !skip.has(w.id) && !rest.includes(w.id));
+  const target = best(open) ?? best(options.filter(w => !rest.includes(w.id))) ??
+    [...options].sort((a,b) => rest.lastIndexOf(a.id) - rest.lastIndexOf(b.id))[0];
   const out: Word[] = [];
-  for (const id of ids) { const w = byId.get(id)!; if (out.length < n && !out.some((o) => clash(o, w))) out.push(w); }
-  // top up with random distinct words (distractors) if the plan did not yield enough
-  const rest = cand.filter((w) => !out.includes(w)).map((w) => ({ w, k: Math.random() + (met.has(w.id) ? 0 : 1) })).sort((a, b) => a.k - b.k).map((x) => x.w); // wrong answers too are words he has met, as far as there are any
-  for (const w of rest) { if (out.length >= n) break; if (!out.some((o) => clash(o, w))) out.push(w); }
+  if (!target || n <= 0) return out;
+  out.push(target);
+  const fill = (ws: Word[]) => {
+    if (out.length >= n) return;
+    const start = Math.floor(Math.random() * ws.length);
+    for (let i = 0; i < ws.length && out.length < n; i++) {
+      const w = ws[(start+i) % ws.length];
+      if (!out.some(o => clash(o,w))) out.push(w);
+    }
+  };
+  // Matching, memory and market games ask other options too.
+  if (n > 1 && options.length > n) fill(open);
+  fill(options);
+  fill(known);
+  fill(fits);
   return out;
 }
 /** Where the child is on the A0 → C2 ladder. */
 export function ladder(): { cefr: string; unit: Unit; done: number; total: number }[] {
   return UNITS.map((u) => {
     const ws = ALL_WORDS.filter((w) => w.u === u.id);
-    return { cefr: u.cefr, unit: u, done: ws.filter((w) => rec(w.id).box >= 2).length, total: ws.length };
+    return { cefr: u.cefr, unit: u, done: ws.filter((w) => learned(rec(w.id))).length, total: ws.length };
   });
 }
 /**
