@@ -23,7 +23,7 @@
 | deletrea | ✓ | ⚠ | | | deletrea: ten different levels, power the winch with each spelling |
 | piramide | ✓ | ⚠ | | | piramide: ten different levels, charge the prism and chase its light |
 | pompas | ✓ | ⚠ | | | pompas: ten different levels, ride the current and pop the moon shield |
-| vuelo | ✓ | | | | vuelo: own sounds, clean field |
+| vuelo | ✓ | ⚠ | | | vuelo: ten different levels, guide the flock through shifting arches and drive the dragon away |
 | bombas | ✓ | | | | bombas: own sounds, clean field |
 | defensor | ✓ | | | | defensor: own sounds, clean field |
 | justa | ✓ | | | | justa: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Vuelo, sound.ts:47–51,68–73. L10 WebKit cold launch, fly through every call. Recorded 15 named thunder starts for 16 dragon strikes, one bell across two checkpoints and no named confetti on arrival. Include those three effects in the shared preload. All 16 spoken words completed.
 
 - Pompas, sound.ts:47–51,68–73. L10 fresh WebKit recorded 16 waves for 17 launches, five confetti starts for six clears and no named boom when the alien fled. Include wave, boom and confetti in the shared preload after the sound bank arrives.
 
@@ -708,3 +710,28 @@ Tested the landings, bubble bursts, wind, shield, element hits and star shower t
 Across ten levels, 90 held firing trials left the opening call unanswered and all hearts intact. The final gameplay passed 140 contract cases. Six reckless losses, no src, FAST, inspector, no-picture or stretch flags. Reviewed all 12 outcomes at normal speed on 1, 5 and 10, in both directions. Wins took 77–91 seconds. Moving threats still need a physical thumb check on the short landscape screen.
 
 Reviewed all 40 phone frames and both ten sheets on the last contrast pass. Ten WebKit tap passes and ten phone passes with corrected atlas preflight.
+
+### 22 · Vuelo, round two
+
+Before, played both ways on 1, 5 and 10. The scenery repeated in pairs, the same green pipes turned into stone, and even the storm at the end repeated. On the phone I flew into a gold ring, then tapped the bulb for luz. The dove followed, but the tiny horizontal strip and sudden rewind gave no sense of how far a mistake would throw me back. The last question left empty flying time where you could still die. Blind center flight won 29 of 500 armored tests. Considered racing a rival, escorting a larger and larger flock, or diving through a tunnel. Chose the escort because finding companions can change which dangers you can cross with a single tap.
+
+|Level|What is new in it|Won by the test player|Seconds|Hearts left|
+|---|---|---|---|---|
+|1|Meadow, gentle fixed arches and companion rings, protected launch|yes|90|3|
+|2|Lagoon stairs, rising thermals|yes|86|3|
+|3|Sunset, floating arches, rhythm opens the gap in the middle sector|yes|91|3|
+|4|Waterfalls, moving gaps with alternating down and up drafts|yes|89|3|
+|5|Snow peaks, two high then two low, feather volleys chase a blue dragon|yes|95|3|
+|6|Ice field, closing and opening snow shutters and a five-step ascent|yes|93|3|
+|7|Ruins, crow rescues shield the flock, wider next passage, moving zigzag|yes|100|3|
+|8|Volcano, pulsing fire narrows the gap on a low-high route|yes|98|3|
+|9|Night, fire and snow, wind reversals, drifting pillars and crow rescues|yes|105|3|
+|10|Golden city, high amplitude climb and dive, violet dragon chased off by the last call|yes|104|3|
+
+Flap freely or tap into the current through a hoop. A picture tap now steers a continuous climb or dive even from a fast fall. Flight banks each rescue. A wrong turn loses a flight feather and the engine applies its normal penalty. Losing all three feathers grounds the flock even with armor. Four good calls in a row mend a feather and can restore one heart. The last spoken passage is always the finish. The first revision could ask twice on the same arch, now the checkpoint advances at contact. I saw a wing crowd a picture and the finish counter stick at 35, separated the dragon and corrected the counter. Replayed the last gate, tapped the room for cuarto, saw 36/36, the dragon tumble and the birds spread into formation over the flag.
+
+No wins in 500 new armored center flights. All 30 trials with one word in five deliberately missed recovered. Both ten sheets viewed, 140/140 contracts, six reckless losses, no source errors, FAST, stretch, regular or missing-picture inspection findings.
+
+Three further armored sweeps of 70 cases instrumented the arch at each correct answer. All 210 passed with no rescored arches and no wins short of arch 36. Wind, fire, sleigh, flock, power, flap, bell and thunder observed in the audio graph. All 423 sampled starts had signal. On L10, 16/16 word clips finished, 17–71 ms to start, no overlap and the effects bus at 0.36 under speech. Cold effects remain flagged above.
+
+Reviewed 40 phone frames (atlas preflight correction), ten WebKit tap passes, repeated 1/4/7 twice more with no misroutes. In all ten rotation trials a 35-second simulation paused at the call without losing a heart. After rotating, tapping the picture gave one point with no error. Reviewed normal-speed wins and losses in both orientations on 1/5/10 (90/95/104 seconds to win). The higher levels still need a physical thumb test, especially the snow silhouette against the white background.
