@@ -56,7 +56,7 @@ async function film() {
         const target=m ? m.dataset.meet==='basics'?m.querySelector('[aria-label="'+m.dataset.now+'"]'):m.dataset.meet==='see'?m.querySelector('[data-word]'):m.dataset.meet==='find'?m.querySelector('[data-find="'+m.dataset.now+'"]'):null :
           stage==='chest'&&!document.querySelector('[data-stage=result]')?btns.find(x=>x.ariaLabel==='Abrir'||x.innerText.includes('Genial')) :
           document.querySelector('.pal-title')?btns.find(x=>x.matches('.pal-title button')&&(q.save().gender||document.querySelector('.pal-title .pal-next')?x.innerText.includes('Empezar'):x.innerText.includes('niña'))) :
-          document.querySelector('.pal-next')
+          document.querySelector('[data-stage=result] .pal-next')||document.querySelector('.pal-next')
         const r=target?.getBoundingClientRect()
         return {now:performance.now(),stage, road:+road||0,ready:!!window.__path?.run?.debug, game:game&&q.ready()?window.count_:0,
           screen:m?[m.dataset.meet,m.dataset.now].join(' '):stage||road&&'road '+road||game&&c.def.id||document.body.dataset.screen,

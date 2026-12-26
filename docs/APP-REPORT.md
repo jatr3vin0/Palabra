@@ -14,3 +14,7 @@ The default boy floated above two tiny choices. Choosing a pilgrim and closing b
 ## First controls
 
 A quick tap stalled at the first star for over 6.5 seconds before the fix. Each lit arrow now completes its own move. The star stays below the top edge when turned sideways. A lesson with new items cannot be skipped for credit. A separate rotation test taps once per command and leaves during the first card.
+
+## New words
+
+“Gira” vanished before the recording ended under repeated taps. Cards now wait for their painting, accept an early tap once and finish the recording before advancing. A quick answer also waits for the question. Delayed picture sheets and seven rapid taps passed in Chromium and WebKit, both ways.

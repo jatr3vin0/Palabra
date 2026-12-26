@@ -5,6 +5,7 @@ const viewport=o==='p'?{width:393,height:750}:{width:741,height:323}
 const tests={
   title:['.pal-title button:has-text("Soy un niño")','[aria-label="Color 4"]','.pal-title button:has-text("Empezar")'],
   steps:['.pal-title button:has-text("Soy una niña")','.pal-title button:has-text("Empezar")',...['derecha','izquierda','salta','abre'].map(w=>'[data-meet] [aria-label="'+w+'"]')],
+  cards:['[data-word]','[data-word]','[data-word]'],
   world:['[data-place="4"]','[data-place="2"]','[aria-label="Volver"]'],
   shop:['[data-slot=sword]','[data-slot=helmet]','[data-slot=shield]'],
   full:['[data-slot=sword]','[data-slot=breastplate]'],
@@ -44,7 +45,8 @@ async function main(){
     await p.waitForTimeout(350)
     await p.evaluate(k=>{
       const q=__quest
-      if(k==='station')q.openStation(2)
+      if(k==='cards'){q.save().basics=1;q.setRoute(0);q.road(0)}
+      else if(k==='station')q.openStation(2)
       else if(['win','lose'].includes(k))q.play('parejas',undefined,undefined,2)
       else if(k!=='road')q.engage(k==='full'?'shop':k)
     },k)

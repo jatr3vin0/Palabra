@@ -7,6 +7,7 @@ import { sfx } from "./engine";
 import { Fit } from "./Fit";
 import { GAME_BY_ID } from "./games";
 import { paintHero, POSES, running, warmHero, type HeroPose } from "./hero";
+import { picReady, warmPics } from "./pictos";
 import type { Lesson } from "./lesson";
 import { Art, Pic } from "./PicView";
 import { help, pieces } from "./gloss";
@@ -159,6 +160,7 @@ type Phase = "basics" | "see" | "find" | "how";
 export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onMet: (ws: Word[]) => void; onDone: () => void; onExit: () => void }) {
   const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 393, h: 750 }), wide = size.w > size.h, en = S().immersion < 2;
   useLayoutEffect(() => { const b = box.current!, f = () => setSize({ w: b.clientWidth, h: b.clientHeight }); f(); const o = new ResizeObserver(f); o.observe(b); return () => o.disconnect(); }, []);
+  useEffect(() => { warmPics([...L.basics, ...L.items, ...L.how].map(picOf)); }, [L]);
   const quiz = useMemo(() => (L.items.length > 1 ? [...L.items].sort(() => Math.random() - 0.5).slice(0, 3) : []), [L]);
   const order = useMemo(() => (["basics", "see", "find", "how"] as Phase[]).filter((p) => (p === "basics" ? L.basics.length : p === "see" ? L.items.length : p === "find" ? quiz.length : L.how.length)), [L, quiz]);
   const [phase, setPhase] = useState<Phase>(order[0]), [i, setI] = useState(0), [spoken, setSpoken] = useState(false), [off, setOff] = useState(false), [miss, setMiss] = useState<string | null>(null), [slips, setSlips] = useState(0), [hit, setHit] = useState(false), [lit, setLit] = useState(-1);
@@ -170,16 +172,80 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
   const item = L.items[Math.min(i, L.items.length - 1)];
   /** From the fourth stop on he also hears the word in a sentence. */
   const sx = item && route() >= 3 ? sentenceOf(item.id) : undefined, use = item && /^ph-/.test(item.id) ? item : sx && sx.es.length <= 44 && hasClip(sx.es) ? sx : undefined; // (a sentence of the sentence game shows its own pieces)
-  const take = () => { if (off || phase !== "see") return; sfx("pop"); setOff(true); window.setTimeout(() => { if (!live.current) return; setOff(false); if (i + 1 < L.items.length) setI(i + 1); else next("see"); }, 330); };
+  // A tap during the recording counts once, when the word has finished.
+  const heard = useRef(false), queued = useRef(false), leaving = useRef(false);
+  const take = () => {
+    if (leaving.current || phase !== "see") return;
+    if (!heard.current) { queued.current = true; return; }
+    leaving.current = true;
+    sfx("pop"); setOff(true);
+    window.setTimeout(() => {
+      if (!live.current) return;
+      setOff(false);
+      if (i + 1 < L.items.length) setI(i + 1); else next("see");
+    }, 330);
+  };
   const taker = useRef(take); taker.current = take;
-  useEffect(() => { if (phase !== "see") return; setSpoken(false); let auto = 0, stopIt = () => {}; const stop = speak(item.es, () => { setSpoken(true); auto = window.setTimeout(() => { stopIt = speak(use?.es ?? item.es, () => { auto = window.setTimeout(() => taker.current(), 2400); }); }, use ? 500 : 2600); }); return () => { stop(); stopIt(); window.clearTimeout(auto); }; }, [phase, i]);
+  useLayoutEffect(() => {
+    if (phase !== "see") return;
+    heard.current = queued.current = leaving.current = false;
+    setSpoken(false);
+    let auto = 0, stop = () => {};
+    const start = performance.now();
+    const read = () => {
+      if (!picReady(picOf(item)) && performance.now() - start < 6000) {
+        auto = window.setTimeout(read, 75); return;
+      }
+      stop = speak(item.es, () => {
+        setSpoken(true);
+        heard.current = true;
+        if (queued.current) { taker.current(); return; }
+        auto = window.setTimeout(() => {
+          if (leaving.current) return;
+          heard.current = false;
+          stop = speak(use?.es ?? item.es, () => {
+            heard.current = true;
+            if (queued.current) taker.current();
+            else auto = window.setTimeout(() => taker.current(), 1300);
+          });
+        }, use ? 500 : 1450);
+      });
+    };
+    auto = window.setTimeout(read, 140);
+    return () => { stop(); window.clearTimeout(auto); };
+  }, [phase, i]);
   // (3) which one is it?
   const ask = quiz[Math.min(i, quiz.length - 1)];
-  useEffect(() => { if (phase !== "find") return; setSlips(0); setHit(false); const id = window.setTimeout(() => speak(ask.es), 260); return () => window.clearTimeout(id); }, [phase, i]);
+  const pending = useRef<Word | null>(null);
+  useLayoutEffect(() => {
+    if (phase !== "find") return;
+    pending.current = null; heard.current = false;
+    setSlips(0); setHit(false);
+    let stop = () => {};
+    const id = window.setTimeout(() => {
+      stop = speak(ask.es, () => {
+        heard.current = true;
+        if (pending.current) choose.current(pending.current);
+      });
+    }, 220);
+    return () => { window.clearTimeout(id); stop(); };
+  }, [phase, i]);
   const pick = (w: Word) => {
     if (hit) return; notifyUserGesture();
-    if (w.id !== ask.id) { sfx("bad"); setMiss(w.id); setSlips(slips + 1); window.setTimeout(() => setMiss(null), 420); speak(ask.es); return; }
+    if (!heard.current) { pending.current ??= w; return; }
+    if (w.id !== ask.id) { sfx("bad"); setMiss(w.id); setSlips(slips + 1); window.setTimeout(() => setMiss(null), 420); repeat(); return; }
     sfx("good"); setHit(true); window.setTimeout(() => { if (!live.current) return; if (i + 1 < quiz.length) setI(i + 1); else next("find"); }, 800);
+  };
+  const choose = useRef(pick); choose.current = pick;
+  const repeat = () => {
+    if (!heard.current || hit) return;
+    heard.current = false;
+    pending.current = null;
+    speak(ask.es, () => {
+      if (!live.current) return;
+      heard.current = true;
+      if (pending.current) choose.current(pending.current);
+    });
   };
   // (4) how it is played: one picture after the other lights up with its word; later on the whole sentence
   const def = GAME_BY_ID[L.id], whole = route() >= 8;
@@ -198,12 +264,12 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
       {phase === "basics" && <FirstSteps list={L.basics} w={size.w} h={size.h} onDone={() => next("basics")} />}
       {phase === "see" && item && (
         <button key={item.id} data-word={item.es} className={`absolute inset-0 flex items-center justify-center ${wide ? "flex-row gap-[4vw] pb-[8vh]" : "flex-col gap-3 pb-[13vh]"} ${off ? "meet-off" : "meet-in"}`} onClick={() => { notifyUserGesture(); take(); }}>
-          <span className="relative flex items-center justify-center rounded-[36px] bg-white shadow-[0_0_60px_rgba(120,220,255,.55)]" style={{ width: big * 1.12, height: big * 1.12 }}>
+          <span className="relative flex items-center justify-center transition-transform active:scale-95 rounded-[36px] bg-white shadow-[0_0_60px_rgba(120,220,255,.55)]" style={{ width: big * 1.12, height: big * 1.12 }}>
             {ACT[item.es] ? <Demo es={item.es} px={big} /> : face(item, big)}
             {ACT[item.es] && picOf(item) && <span className="absolute left-2 top-2 rounded-2xl bg-sky-100 p-1"><Pic e={picOf(item)} px={big * 0.26} /></span>}
             {spoken && <span className="meet-hand absolute -bottom-3 -right-2 text-[52px]" aria-hidden>👆</span>}
           </span>
-          <span className={wide ? "max-w-[46vw] text-left" : "w-[88vw] text-center"}>
+          <span className={wide ? "w-[43vw] text-left" : "w-[88vw] text-center"}>
             <Fit own text={item.es} max={wide ? 58 : 62} className="font-black leading-none text-white" />
             {en && <span data-en className="mt-1 block text-[26px] font-bold text-cyan-200">{english(item)}</span>}
             {use && <span className={`mt-3 flex flex-col rounded-[22px] bg-[#0b1747]/60 px-3 py-2 ${wide ? "" : "items-center text-center"}`}><span className={`flex w-full ${wide ? "" : "justify-center"}`}><Strip tiles={pieces(use.es).map((p) => ({ ...p, help: p.word?.id === item.id ? 1 : (Math.min(1, help(p)) as 0 | 1) }))} wide={false} gold={item.es} size={0.86} /></span>{en && use.en && <span data-en className="mt-1 text-[15px] font-bold leading-tight text-cyan-200">{use.en}</span>}</span>}
@@ -212,9 +278,9 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
       )}
       {phase === "find" && ask && (
         <div key={ask.id} className={`meet-in absolute inset-0 flex items-center justify-center ${wide ? "flex-col gap-3" : "flex-col gap-6 pb-[8vh]"}`}>
-          <button className={`flex items-center gap-3 rounded-[26px] px-6 ${wide ? "py-1" : "py-3"} ${glass}`} onClick={() => { notifyUserGesture(); speak(ask.es); }}><span className="text-[34px]">🔊</span><span className="whitespace-nowrap text-[clamp(28px,9vmin,44px)] font-black leading-none">{ask.es}</span></button>
+          <button className={`flex items-center gap-3 rounded-[26px] px-6 ${wide ? "py-1" : "py-3"} ${glass}`} onClick={() => { notifyUserGesture(); repeat(); }}><span className="text-[34px]">🔊</span><span className="font-black leading-none" style={{ fontSize: Math.max(18, Math.min(44, (size.w - 150) * 1.65 / ask.es.length)) }}>{ask.es}</span></button>
           <div className="flex flex-wrap items-center justify-center gap-3" style={{ maxWidth: wide ? "100%" : "94vw" }}>
-            {L.items.map((w) => { const px = wide ? Math.min(size.h * 0.54, ((size.w - 60) / L.items.length - 12) / 1.12) : Math.min(size.w * 0.38, size.h * 0.21); return (
+            {L.items.map((w) => { const px = wide ? Math.min(size.h * 0.54, ((size.w - 60) / L.items.length - 12) / 1.12) : Math.min(size.w * 0.38, (size.h * 0.66 / Math.ceil(L.items.length / 2) - 12) / 1.12); return (
               <button key={w.id} data-find={w.es} className={`flex items-center justify-center rounded-[28px] shadow-xl ${hit && w.id === ask.id ? "meet-yes bg-emerald-200 ring-[6px] ring-emerald-400" : miss === w.id ? "meet-no bg-rose-200" : slips && w.id === ask.id ? "pal-lit bg-white" : "bg-white active:scale-95"}`} style={{ width: px * 1.12, height: px * 1.12 }} onClick={() => pick(w)}>{face(w, px)}</button>); })}
           </div>
         </div>
@@ -233,7 +299,7 @@ export function Meet({ lesson: L, onMet, onDone, onExit }: { lesson: Lesson; onM
         </button>
       )}
       {/* what he has met so far, and the way on for whoever knows it */}
-      {phase === "see" && <div className="pointer-events-none absolute bottom-[2.5vh] left-0 right-0 flex justify-center gap-2">{L.items.map((w, k) => <span key={w.id} className={`flex h-[54px] w-[54px] items-center justify-center rounded-2xl ${k < shelf.length ? "bg-white" : "border-2 border-dashed border-cyan-100/50"}`}>{k < shelf.length ? face(w, 46) : null}</span>)}</div>}
+      {phase === "see" && <div className="pointer-events-none absolute bottom-[2.5vh] left-0 right-0 flex justify-center gap-2" style={{scale: Math.min(1, (size.w - 20) / (62 * L.items.length))}}>{L.items.map((w, k) => <span key={w.id} className={`flex h-[54px] w-[54px] items-center justify-center rounded-2xl ${k < shelf.length ? "bg-white" : "border-2 border-dashed border-cyan-100/50"}`}>{k < shelf.length ? face(w, 46) : null}</span>)}</div>}
       <button aria-label="Salir" className={`absolute left-2 top-[26px] flex h-[46px] w-[46px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { stopSpeaking(); onExit(); }}>✕</button>
       {!L.basics.length && !L.items.length && <button aria-label="Saltar la lección" data-skip className={`absolute right-2 top-[26px] flex h-[46px] w-[58px] items-center justify-center rounded-2xl text-[22px] font-black ${glass}`} onClick={() => { notifyUserGesture(); finish(); }}>⏭</button>}
       <div className={`pointer-events-none absolute flex gap-2 ${wide ? "left-[25px] top-[88px] flex-col items-center" : "left-1/2 top-[42px] -translate-x-1/2"}`}>{order.length > 1 && order.map((p, k) => <span key={p} className={`rounded-full ${k === step ? "bg-amber-300" : k < step ? "bg-emerald-300" : "bg-white/35"}`} style={{ [wide ? "height" : "width"]: k === step ? 30 : 12, [wide ? "width" : "height"]: 12 }} />)}</div>
