@@ -520,7 +520,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(light&&!extra){
    const move=side?game.goal()?.[3]:game.goal()?.move
    if(lily()){
-    now.es=s.boat?'':move==='serve'?'Entrega la carta al cartero.':'Sube a la balsa.'
+    now.es=s.boat||move==='serve'?'Entrega la carta al cartero.':'Sube a la balsa.'
     now.press=s.boat?[]:move==='board'&&!s.y&&s.x>6?['up']:['right']
    }
    if(seedRun()&&!s.phase){now.es='';now.press=['right']}
@@ -567,7 +567,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<.12)return;spoken=key;still=quiet=0
-   if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!runway()))return
+   if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!runway()&&!lily()))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(seconds-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,seconds);say(now.es,'task');return}
