@@ -135,8 +135,8 @@ const portalEase=(n       )=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*
 /** `gates`: asked one after the other in the same flight; every next one comes faster and pays more. */
 function portal(main    ,gates             ,setup            ,finish         ){
  let gate=gates[0],turn=0,chain=0
- const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2
- const [glow,warm,deep]=market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3
+ const [glow,warm,deep]=summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -181,6 +181,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(summit&&setup.finale&&turn>=gates.length-5)setup.lose(turn===gates.length-1?'bell':'grow')
    if(river)setup.lose('splash')
    if(market&&setup.finale&&turn>=gates.length-5)setup.lose('bell')
    setup.sfx('shatter');s.speed=3.4
@@ -236,7 +237,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=(river&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -262,7 +263,49 @@ function portal(main    ,gates             ,setup            ,finish         ){
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(market&&painter){
+  if(summit&&painter){
+   // Climb the face of Sinai. The three lit lanterns reappear in
+   // the updraft. Each answer pushes the scree further to the sides.
+   const hit=s.phase==='hit'&&s.right?portalEase(age/.34):s.phase==='exit'?1:0
+   const clear=setup.finale?portalEase((finishRun+hit)/5):0
+   const climb=Math.min(1,(turn+hit)/gates.length)
+   const storm=setup.finale?1:main.n<14?.28:main.n<19?.52:.8
+   const lift=climb*FH*.42
+   c.save();c.translate(L,T-FH*.42+lift)
+   painter.back(c,FW,FH*1.42,3,0,Math.sin(s.t*.52)*63,climb)
+   c.restore()
+   const mist=c.createLinearGradient(0,T,0,T+FH)
+   mist.addColorStop(0,'rgba(31,20,70,'+(.3+storm*.35-clear*.56)+')')
+   mist.addColorStop(.46,'rgba(32,35,80,'+(.58-clear*.41)+')')
+   mist.addColorStop(1,'#130c33ed');c.fillStyle=mist;c.fillRect(L,T,FW,FH)
+   for(let j=0;j<11;j++){
+    const dir=j%2?1:-1
+    const d=(j*.391+s.travel*(.009+storm*.005)*(main.stats.enemySlow??1))%1
+    const size=72+218*d*d
+    const x=W/2+dir*(163+(j%4)*83+190*d*d+clear*480+hit*65)
+    const y=T-10+d*(FH+size)
+    if(x+size<L||x-size>L+FW)continue
+    c.save();c.translate(x,y);c.rotate(dir*(d*3+j));c.translate(0,size*.5)
+    painter.prop(c,'boulder',size,size,s.t);c.restore()
+   }
+   for(let i=0;i<3;i++){
+    const a=i*2.094+s.t*1.25
+    const x=W/2+Math.cos(a)*(259+clear*195),y=portalEye+Math.sin(a)*79
+    const r=97+Math.sin(a)*19+hit*78
+    const flame=c.createRadialGradient(x,y,1,x,y,r)
+    flame.addColorStop(0,'#e9ffff');flame.addColorStop(.26,'#4ecfffaf');flame.addColorStop(1,'#385eff00')
+    c.save();c.globalCompositeOperation='lighter';c.fillStyle=flame;c.fillRect(x-r,y-r,2*r,2*r)
+    c.globalCompositeOperation='source-over';c.translate(x,y+39)
+    painter.prop(c,'lamp',76,90,s.t);c.restore()
+   }
+   if(clear>0){
+    const size=128+clear*205
+    c.save();c.globalAlpha=clear;c.translate(W/2,portalEye+152)
+    painter.prop(c,'boulder',size*1.55,size*.55,s.t)
+    c.translate(0,-size*.43)
+    painter.prop(c,'cast:evangelista',size*.8,size,s.t);c.restore()
+   }
+  }else if(market&&painter){
    const horizon=portalEye+54
    const clear=setup.finale?portalEase((finishRun+(s.phase==='hit'&&s.right?portalEase(age/.4):s.phase==='exit'?1:0))/5):0
    const scroll=Math.sin(s.travel*.08)*65
@@ -373,7 +416,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -1035,7 +1078,7 @@ function robe(c                         ,s    ,back=false){
    const mid=w/2,base=Math.max(y+Math.min(96,h*.26),h*(w>h?.77:.735))
    const advance=approach*(1-land)
    const feet=y0+(base-y0)*advance
-   const targetScale=Math.min(scale,Math.min(92,h*.25)/TALL)
+   const targetScale=Math.min(92,h*.25)/TALL*Math.min(1,s.body??1)
    const sz=scale+(targetScale-scale)*advance
    const px=x0+(mid-x0)*advance+(x-mid)*progress
    const py=feet+(y+TALL*sz-base)*progress*(2-progress)
@@ -1048,6 +1091,8 @@ function robe(c                         ,s    ,back=false){
    c.save();c.setTransform(sz*k*(view==='side'?dir:1),0,0,sz*k,px*k,py*k)
    // The hand that finished a task can still be reaching out when
    // the next pair appears. Finish the gesture before take-off.
+   // Keep the helmet readable against dark stone and timber.
+   c.shadowColor='#ffe9a1';c.shadowBlur=5*k
    const reach=!progress&&clock<.34&&gesturePose(back)
    const drawnReach=reach&&drawn(c,reach,clock)
    if(drawnReach)gesture.shown++
@@ -3918,7 +3963,8 @@ function platform(course         ,seed       ,send                              
  };
  const tray=(x       )=>Math.cos(s.clock*2.25+x*.24);
  const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
- const fallY=(p    )=>{const f=(s.clock+seed*.31+p.x)%4.2;return f<2.7?p.opt:p.opt-(p.opt-p.y)*((f-2.7)/1.5)**2};
+ const lampGuard=()=>s.paired&&s.level===3&&s.n>=3
+ const fallY=(p    )=>{const f=(s.enemyTime+seed*.31+p.x)%4.2;return f<2.7?p.opt:p.opt-(p.opt-p.y)*((f-2.7)/1.5)**2};
  const items=course.sections.map((a,i)=>{
   const row=a.props.map(([x,y,art,opt])=>({x,y,art,opt,taken:false}));
   for(let x=2+(i+seed)%3;x<a.width;x+=3){
@@ -4290,7 +4336,13 @@ function platform(course         ,seed       ,send                              
   }
   if(climb||s.hill||s.maul||s.cavern){
    if(hold&&s.ground)s.boost=Math.min(.8,s.boost+dt);else if(!s.buffer)s.boost=Math.max(0,s.boost-dt*3);
-   for(const p of items[s.room])if(p.art==='fall'&&!(s.cavern&&s.helmet)&&!s.stun&&s.y>=p.y-.3&&near(p.x,fallY(p),.72)&&fallY(p)<p.opt -.1){s.stun=9;miss(true,course.id===3||peak||s.maul||s.cavern||s.abyss?'Roca que cae':'');return}
+   for(const p of items[s.room])if(p.art==='fall'&&!(s.cavern&&s.helmet)&&!s.stun&&s.y>=p.y-.3&&near(p.x,fallY(p),.72)&&fallY(p)<p.opt -.1){
+    // At Sinai the three lanterns lit during azul now protect the
+    // switchbacks. Keep the rock out of the rest of this fall.
+    s.stun=9
+    if(lampGuard()){send('guarded');return}
+    miss(true,course.id===3||peak||s.maul||s.cavern||s.abyss?'Roca que cae':'');return
+   }
    if(!s.ground&&s.buffer&&(s.x<.6||s.x>zone().width-.6)){
     s.vx=s.x<1?7:-7;s.v=12;s.jumps=1;s.wall=.3;s.buffer=0;send('jump')
    }
@@ -4486,7 +4538,7 @@ function platform(course         ,seed       ,send                              
    if(p.art==='sackMob'&&s.v<0&&(course.id!==2||!s.carry&&!(stunnedBag===p&&s.stun))){stunnedBag=p;s.stun=2;s.v=4;flash('Acción · Recoger')}
   }
  }
- return {s,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,down,reveal}
+ return {s,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,down,reveal}
 }
 
 
@@ -5158,6 +5210,16 @@ function sideView(c                         ,g                            ,W    
     }
   }else if(p.art==='fall'){
    const y=g.fallY(p);
+   if(g.lampGuard()){
+    const u=X(p.x),v=Y(p.y+2.1)
+    const pulse=size*(1.8+.14*Math.sin(4*t))
+    const light=c.createRadialGradient(u,v,0,u,v,pulse)
+    light.addColorStop(0,'#edffff');light.addColorStop(.4,'#56e6ffb5');light.addColorStop(1,'#176aff00')
+    c.save();c.globalCompositeOperation='lighter';c.fillStyle=light;c.fillRect(u-pulse,v-pulse,pulse*2,pulse*2);c.restore()
+    paint(p.x,p.y+1.5,'lamp',1.1)
+    if(!s.stun)paint(p.x,y,'rock',1.5)
+    continue
+   }
    oval(X(p.x),Y(p.y),size*.8,size*.12,'#170c2e');
    if(s.stun)text("◆",X(p.x),Y(p.y+1.7),size*.68,aqua);else if(y===p.opt)text('!',X(p.x),Y(p.y+1.8),size*(.9+.17*Math.sin(t*9)),'#ffb165');
    for(let i=0;i<3;i++)oval(X(p.x+.25*Math.sin(i+t)),Y(y-(t*3+i)%2),size*.063,size*.08,cream);
@@ -17176,7 +17238,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const heardLine=(line       )=>!!host.voiced?.(line)
  const say=(line       ,how    ='word',done          )=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24][course.id]
+ const pace=[2.32,2.48,2.24,2.16][course.id]
  const light=pairs&&!!pace&&!!host.recall
  if(light)seenStage=true
  if(side)s.finishAfterFlight=light
