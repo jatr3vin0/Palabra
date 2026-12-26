@@ -76,3 +76,6 @@ Empezamos=we begin | una racha nueva.=a new streak | ¡Tus cartas=your cards | y
 ¡Cerca!=close!@cerca
 Verde,=green@verde | luego oro=then gold@oro
 Empuja=push@empuja | cada caja=each box@caja | a su dibujo=to its picture@dibujo
+Es hora=it is time@hora | de cenar.=for dinner@la cena | Lleva=carry@lleva | la comida.=the food@comida
+¡Es=it is | Apolión!=Apollyon | Rompe=break@rompe | tres sellos.=three seals@sello
+Una sala=a room@sala | secreta.=secret@secreto

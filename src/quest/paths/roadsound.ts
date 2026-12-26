@@ -13,11 +13,11 @@ type Hit = [SoundName, SoundOpts?];
 const STEP: Record<string, SoundName> = { brick: "stepstone", marble: "stepstone", cave: "stepstone", dungeon: "stepstone", sunset: "stepstone", desert: "stepdirt", roof: "stepstone", platstone: "stepstone", wood: "stepwood", platwood: "stepwood", platsteel: "stepmetal", platbrass: "stepmetal", metal: "stepmetal", platgrass: "stepgrass", meadow: "stepgrass", snow: "stepsnow", platsnow: "stepsnow", river: "stepwater" };
 const LAND: Partial<Record<SoundName, SoundName>> = { stepstone: "landstone", stepwood: "landwood" };
 const ACT: Record<string, Hit> = {
-  "🔑": ["key"], "🗝️": ["key"], "💡": ["fire", { vol: 0.5 }], "🩹": ["cloth"], "👋": ["swish", { vol: 0.7 }], "🤝": ["clap", { vol: 0.5 }], "🙇": ["cloth"], "⛏️": ["stone"], "🕹️": ["lever"], "💪": ["drag", { vol: 0.8 }], "💥": ["punch"],
+  "🔑": ["key"], "🗝️": ["key"], "💡": ["fire", { vol: 0.5 }], "🩹": ["cloth"], "👋": ["swish", { vol: 0.7 }], "🤝": ["clap", { vol: 0.5 }], "🙇": ["cloth"], "⛏️": ["stone"], "🕹️": ["lever"], "🫸": ["drag", { vol: 0.8 }], "💥": ["punch"],
   "🐴": ["horse", { vol: 0.7 }], "⏬": ["cloth", { pitch: -3 }], "🌀": ["whoosh"], "🌪️": ["whoosh", { pitch: -4 }], "🍞": ["bag"], "💧": ["bubbles", { vol: 0.7 }], "🎯": ["bow"], "⭐": ["boing", { vol: 0.8 }], "🪙": ["coin"], "🕳️": ["swoop"], "✋": ["swish", { vol: 0.45 }],
 };
 /** The scenes say "wood" for every handle, box and tool: the picture on the button knows which one it was. */
-const TOOL: Record<string, Hit> = { "🔑": ["lock"], "🗝️": ["lock"], "💡": ["switch"], "🩹": ["cloth"], "⛏️": ["stone"], "🕹️": ["ratchet"], "💪": ["woodbig"], "💥": ["woodbig"], "🍞": ["bag"], "💧": ["drip"], "🎯": ["whip", { vol: 0.6 }], "🪙": ["coins"], "🐴": ["horse", { vol: 0.6 }] };
+const TOOL: Record<string, Hit> = { "🔑": ["lock"], "🗝️": ["lock"], "💡": ["switch"], "🩹": ["cloth"], "⛏️": ["stone"], "🕹️": ["ratchet"], "🫸": ["woodbig"], "💥": ["woodbig"], "🍞": ["bag"], "💧": ["drip"], "🎯": ["whip", { vol: 0.6 }], "🪙": ["coins"], "🐴": ["horse", { vol: 0.6 }] };
 const KIND: Record<string, Hit[]> = {
   bell: [["bell"]], coin: [["coin"]], gem: [["sparkle"], ["glass", { vol: 0.35 }]], pop: [["pop"]], splash: [["splash"]], water: [["splash", { vol: 0.7 }]], blast: [["boom"]], impact: [["thud"], ["ouch", { delay: 0.06, vol: 0.7 }]], shatter: [["brick"]], crumble: [["brick", { pitch: -3 }]],
   hiss: [["sizzle", { vol: 0.6 }]], guarded: [["guard"]], thunder: [["thunder"]], throw: [["whoosh"]], note: [["tick"]], milestone: [["levelup", { vol: 0.8 }]], lose: [["lose"]], light: [["fire", { vol: 0.5 }]], grow: [["magic", { vol: 0.7 }]], door: [["door"]], lift: [["gear"]], well: [["warp"]], defused: [["switch"], ["sparkle", { delay: 0.1 }]],

@@ -510,7 +510,7 @@ export function QuestApp(): ReactNode {
       )}
       {/* HOW TO PLAY, heard before the first plays: fills the whole phone, upright and sideways */}
       {meet && <Meet key={meet.lesson.id + meet.lesson.items.map((w) => w.id).join()} lesson={meet.lesson} onExit={() => { setMeet(null); (meet.exit ?? goHub)(); }}
-        onMet={(ws) => { for (const w of ws) if (stageOf(w.id) === 0) { markSeen(w.id); if (/[ ]/.test(w.es) && /^ph-/.test(w.id)) continue; onAnswer(w.id, true, { game: meet.lesson.id, meet: true }); } commit(); }}
+        onMet={(ws) => { for (const w of ws) if (stageOf(w.id) === 0) { markSeen(w.id); if (/^ord-/.test(w.id) || (/[ ]/.test(w.es) && /^ph-/.test(w.id))) continue; onAnswer(w.id, true, { game: meet.lesson.id, meet: true }); } commit(); }}
         onDone={() => { setMeet(null); meet.go(); }} />}
       {asking && screen === "play" && <Help id={asking} onDone={() => { delete document.body.dataset.palHelp; setAsking(null); }} />}
       <Told quiet={screen === "play" || !!onPath || !!meet} />

@@ -13,7 +13,7 @@ const G = (raw as unknown as { w: Record<string, Entry> }).w;
 /** Whole lines, cut by hand (scripts/link/lines.txt). */
 const LINE = (raw as unknown as { line: Record<string, [es: string, en: string, word?: string][]> }).line;
 /** Pieces whose English is not the sum of their words (scripts/link/pieces.txt). */
-const PIECE = (raw as unknown as { piece: Record<string, string> }).piece;
+const PIECE = (raw as unknown as { piece: Record<string, string> }).piece, SHOWN = (raw as unknown as { shown: Record<string, string> }).shown;
 /** The orders a line can begin with; each has a recording of its own. */
 export const LEADS = (raw as unknown as { lead: string[] }).lead;
 const BY_ES = SPELLED, key = (t: string) => t.toLowerCase().replace(/[^\p{L}\d]/gu, "");
@@ -36,7 +36,7 @@ function sense(k: string, before: string, after: string): Entry | undefined {
   if (k === "gira" && /^(el|la) /.test(after)) return ["turn", "gira", 1];
   if (k === "pasa" && /^(la|el) /.test(after)) return ["go past", "pasar", 1];
   const g = G[k] ?? own(k);
-  return g?.[2] && /^(el|la|los|las|un|una|su|tu|mi|a|de|con|por|sin)$/.test(before) ? [g[0], g[1]] : g; // "la planta" is no order
+  return g?.[2] && /^(el|la|los|las|un|una|su|tu|mi|a|al|de|del|con|por|sin)$/.test(before) ? [g[0], own(k)?.[1] ?? g[1]] : g; // "la planta" is no order, "la lanza" is the spear
 }
 /** One lands, bounces and climbs ON a thing. */
 const ON = /^(aterriza|rebota|salta|sube|súbete|pon|ponla|ponlo|cae|monta|pisa|camina|apoya|coloca|colócala)$/;
@@ -57,28 +57,36 @@ const HIM: Record<string, string> = { he: "him", she: "her", I: "me", they: "the
 const english = (t: string): string => t.replace(/\bto to\b/g, "to").replace(/must to /, "must ").replace(/\bto the to (dawn|dusk)\b/, "at $1").replace(/\b(without|before of|after of|of) to ([a-z]+(?: [a-z]+)*)/, (_, p, v) => `${p.replace(/ of$/, "")} ${ing(v)}`)
   .replace(/\bto the to ([a-z]+(?: [a-z]+)*)/, (_, v) => `when ${ing(v)}`).replace(/\b(with|for|to|of|at|without|on|behind) (he|she|I|they|we)$/, (_, p, w) => `${p} ${HIM[w]}`).replace(/\bin house\b/, "at home").replace(/\bfrom down\b/, "from below").replace(/\bfrom up\b/, "from above")
   .replace(/\ba ([aeiou])/g, "an $1").replace(/\ban (uni|use|one)/g, "a $1").trim();
+/** The word a piece stands for and its picture; "pic:…" = only a picture (scripts/pics/orders.txt). */
+const look = (w: string | undefined): [Word | undefined, string] => { if (w?.startsWith("pic:")) return [undefined, w]; const word = w ? BY_ES.get(w.toLowerCase()) : undefined; return [word, word?.emoji ?? ""]; };
+/** An order as it is spoken: the word of the list when that is what it means ("salta" = jump!), else a word of its own: "lanza" is throw here and never the spear, "come" is eat, not eats. */
+export function orderWord(f: string): Word | undefined {
+  const g = G[f], w = BY_ES.get(f); if (!g?.[2] || (w && /!/.test(w.en))) return w;
+  const [, pic] = look(g[1]); return pic ? { id: `ord-${f}`, es: f, en: `${g[0]}!`, emoji: pic, cat: "orden" } : w;
+}
 const cache = new Map<string, Piece[]>();
 export function pieces(line: string): Piece[] {
   const have = cache.get(line); if (have) return have;
-  if (LINE[line]) { const ps = LINE[line].map(([es, en, w]): Piece => { const word = w ? BY_ES.get(w.toLowerCase()) : undefined, k = key(es); return { es, en, pic: word?.emoji ?? "", word, order: !!G[k]?.[2], key: k }; }); cache.set(line, ps); return ps; }
+  if (LINE[line]) { const ps = LINE[line].map(([es, en, w]): Piece => { const [word, pic] = look(w), k = key(es); return { es, en, pic, word, order: !!G[k]?.[2], key: k }; }); cache.set(line, ps); return ps; }
   const out: Piece[] = [], toks = line.split(/\s+/).filter(Boolean);
   let es: string[] = [], en: string[] = [];
-  const close = (k: string, word: Word | undefined, order: boolean, next = "") => {
-    const e = PIECE[es.join(" ").toLowerCase().replace(/[^\p{L}\d ]/gu, "").trim()]?.replace(next && !JOIN.has(next) && !G[next]?.[2] ? / one$/ : /$^/, "") ?? english(en.filter(Boolean).join(" "));
-    out.push({ es: es.join(" "), en: e, pic: word?.emoji ?? "", word, order, key: k }); es = []; en = [];
+  const close = (k: string, [word, pic]: [Word | undefined, string], order: boolean, next = "") => {
+    const said = es.join(" ").toLowerCase().replace(/[^\p{L}\d ]/gu, "").trim(); if (SHOWN[said]) [word, pic] = look(SHOWN[said]);
+    const e = PIECE[said]?.replace(next && !JOIN.has(next) && !G[next]?.[2] ? / one$/ : /$^/, "") ?? english(en.filter(Boolean).join(" "));
+    out.push({ es: es.join(" "), en: e, pic, word, order, key: k }); es = []; en = [];
   };
   for (let i = 0; i < toks.length; i++) {
     let hit = 0;
-    for (const n of [3, 2]) { const w = PHRASES.get(toks.slice(i, i + n).map(key).join(" ")); if (w && i + n <= toks.length) { es.push(...toks.slice(i, i + n)); en.push(w.en.split(/[;,/(]/)[0].trim()); close(key(w.es), w, false); hit = n; break; } }
+    for (const n of [3, 2]) { const w = PHRASES.get(toks.slice(i, i + n).map(key).join(" ")); if (w && i + n <= toks.length) { es.push(...toks.slice(i, i + n)); en.push(w.en.split(/[;,/(]/)[0].trim()); close(key(w.es), [w, w.emoji ?? ""], false); hit = n; break; } }
     const two = `${key(toks[i])} ${key(toks[i + 1] ?? "")}`;
-    if (!hit && G[two] && !/[.!?,…]$/.test(toks[i])) { es.push(toks[i], toks[i + 1]); en.push(G[two][0]); hit = 2; if (!JOINS.has(two) || /[.!?,…]$/.test(toks[i + 1])) close(two, G[two][1] ? BY_ES.get(G[two][1].toLowerCase()) : undefined, false); }
+    if (!hit && G[two] && !/[.!?,…]$/.test(toks[i])) { es.push(toks[i], toks[i + 1]); en.push(G[two][0]); hit = 2; if (!JOINS.has(two) || /[.!?,…]$/.test(toks[i + 1])) close(two, look(G[two][1]), false); }
     if (hit) { i += hit - 1; continue; }
     const t = toks[i], k = key(t), stop = /[.!?,…]$/.test(t), after = stop ? "" : `${key(toks[i + 1] ?? "")} ${key(toks[i + 2] ?? "")} ${key(toks[i + 3] ?? "")}`.trim(), g = sense(k, i ? key(toks[i - 1]) : "", after);
     es.push(t); if (g) en.push(prep(k, out[out.length - 1]?.key ?? "") ?? g[0]);
     if (JOIN.has(k) && !stop && i < toks.length - 1) continue;
-    close(k, g?.[1] ? BY_ES.get(g[1].toLowerCase()) : undefined, !!g?.[2], after.split(" ")[0]);
+    close(k, look(g?.[1]), !!g?.[2], after.split(" ")[0]);
   }
-  if (es.length) close(key(es[es.length - 1]), undefined, false);
+  if (es.length) close(key(es[es.length - 1]), [undefined, ""], false);
   if (cache.size > 400) cache.clear();
   cache.set(line, out); return out;
 }

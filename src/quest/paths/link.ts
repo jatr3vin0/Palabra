@@ -7,6 +7,7 @@
  */
 import { emoji, SKINS } from "../draw";
 import { paintHero, warmHero, type HeroLook } from "../hero";
+import { paintStanding, standing } from "../stand";
 import { roadPainter } from "../roadart";
 import { sfx } from "../engine";
 import { readyRoad, roadSound } from "./roadsound";
@@ -147,11 +148,11 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
     return [...just, gate()].filter((g): g is PortalGate => !!g);
   };
   const p = playPerks(), s = S(), look: HeroLook = { who: s.gender ?? "boy", skin: SKINS[s.skin] ?? SKINS[1], stage: s.stage, gear: (s.gear ?? {}) as Record<string, number> };
-  warmHero(look);
+  warmHero(look); standing(look);
   const config: PathConfig = {
     stretch: k, seed: (globalThis as { __pathSeed?: number }).__pathSeed ?? 1 + Math.floor(Math.random() * 25), difficulty: 1, fromEs: "", toEs: "", toLandscape: "", isBoss: false,
     help: { lives: p.lives, shield: p.shield, revive: p.revive, hints: p.hints, enemySlow: Math.max(0.7, Math.min(1, p.slow)), coinBonus: p.coinBonus },
-    hero: { stage: heroStageOf(s.stage, (s.gear ?? {}) as Record<string, number>) - 1, gender: s.gender ?? "boy", paint: (c, p, t) => paintHero(c, p, look, t) }, art: roadPainter,
+    hero: { stage: heroStageOf(s.stage, (s.gear ?? {}) as Record<string, number>) - 1, gender: s.gender ?? "boy", paint: (c, p, t) => (!!p.stand && !!standing(look) && paintStanding(c, look)) || paintHero(c, p, look, t) }, art: roadPainter,
     host: {
       nextWords: () => own.map((w) => ({ id: w.id, es: w.es, en: w.en, emoji: w.emoji })),
       report: (id, outcome, assisted) => {

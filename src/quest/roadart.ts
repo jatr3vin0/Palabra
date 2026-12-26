@@ -316,5 +316,11 @@ export function warmRoad(road: number, most = 6000): Promise<void> {
 }
 /** What he walks on: from behind the road itself, from the side the ledge. The sounds use it (paths/roadsound.ts). */
 export const groundOf = (road: number, side: boolean): string => (side ? EARTH[road]?.[0] ?? "platgrass" : RUN[road]?.[1] ?? EARTH[road]?.[1] ?? "earth");
-export const roadPainter = { thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit, face, rift, shaft, spike, lane, wave, knows, word };
+/** A thing (or somebody) by itself, its foot at (0, 0), as big as fits into w x h: the chapter cards. */
+function prop(g: G, k: string, w: number, h: number, t: number): boolean {
+  const a = THINGS[k], [kind, name] = k.split(":"), who = kind === "cast" ? CAST[name] : undefined, size = who ? who : name ? (artJson as unknown as Record<string, [number, number]>)[name] : a && [a[4], a[5]]; if (!size) return false;
+  const s = Math.min(w / size[0], h / size[1]); g.save(); g.fillStyle = "rgba(5,10,36,.4)"; g.beginPath(); g.ellipse(0, 0, size[0] * s * 0.42, size[0] * s * 0.09, 0, 0, 6.283); g.fill(); g.scale(s, s);
+  if (!name) g.translate(-(a[2] + a[4] / 2), -(a[3] + a[5])); const ok = who ? drawCast(g, name, 0, 0, 1, t, { tall: 420, face: 1, shadow: false }) : thing(g, name ? `${k}:${size[0]}` : k, t); g.restore(); return ok;
+}
+export const roadPainter = { prop, thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit, face, rift, shaft, spike, lane, wave, knows, word };
 export type RoadPainter = typeof roadPainter;

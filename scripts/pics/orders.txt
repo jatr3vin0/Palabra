@@ -1,0 +1,41 @@
+# PICTURES OF ORDERS AND THINGS OF THE ROADS THAT ARE NOT WORDS OF THE 5,000 (rebota, el resorte, la placa...): name|source. The line number is the cell: only add at the end.
+# source: t20:<n> = the n-th picture of src-art/word-pics/t20.jpg, art:<name> = public/hero/art. Built by scripts/pics/orders.py -> public/pictos/s5200.webp, s5201.webp ... Used as ~name in gloss.txt, emo.txt, roads.txt.
+rebota|t20:1
+pasa|t20:2
+aterriza|t20:3
+dos veces|t20:4
+cuenta|t20:5
+bucea|t20:6
+copo|t20:7
+tarjeta|t20:8
+banco|t20:9
+capa|t20:10
+usa|t20:11
+ponte|t20:12
+resorte|art:r-springbox
+placa|art:plate
+válvula|art:r-valve
+compuerta|art:r-lockgate
+boya|art:r-buoy
+bomba|art:bomb
+vasija|art:e-vase
+letrero|art:signpost
+tablas|art:r-boards
+liana|art:ropevine
+grieta|art:r-crackwall
+nenúfar|art:lilypad
+ranura|art:r-slot
+cristales|art:crystal
+bellota|art:r-acorn
+interruptor|art:r-switch
+bloque|art:crate
+inclínate|art:e-bow
+palanca|art:lever
+botón|art:r-plate
+farol|art:lamp
+arco|art:r-arch
+concha|art:r-seashell
+cerca|art:r-fence
+escalones|art:r-stairs
+hueco|art:r-holeground
+cola|art:snaketail

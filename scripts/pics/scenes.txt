@@ -3533,3 +3533,15 @@ v16|orangután|one orange-haired orangutan with very long arms sitting on the gr
 v16|la salvación|the boy up to his chest in dark deep water stretches one arm up; a big strong hand of golden light holds his hand tight and pulls him up, he smiles
 v16|snorkel|the face of the boy under water with a diving mask, breathing through a bright orange snorkel tube that comes out of the water, one yellow arrow points at the orange tube
 v16|estropajo|one rough round green scouring pad of tangled fibres (no yellow sponge) with foam, scrubbing a black dirty pan
+t20|~rebota|the boy high in the air with both arms up, bouncing off a round red trampoline below him, two short yellow bounce arcs between his feet and the trampoline
+t20|~pasa|the boy walking from left to right through a small brown wooden arch, one fat yellow arrow on the ground goes through the arch with him
+t20|~aterriza|the boy just landing on both feet with bent knees and arms spread wide, a fat yellow arrow pointing down beside him, little dust puffs at his shoes
+t20|~dos veces|a huge glossy golden 2 with a fat glossy golden multiplication sign after it, side by side
+t20|~cuenta|the boy counting on his raised fingers with his other hand, a small glossy red 1, a small blue 2 and a small green 3 floating in a row above the fingers
+t20|~bucea|the girl diving down head first under water with stretched arms, inside a clean round bubble of blue water with a few air bubbles
+t20|~copo|one single big snowflake crystal with six thick matching arms, thick, glossy, ice blue and white, seen straight from the front
+t20|~tarjeta|one standing folded greeting card of thick cream paper, a big red flower painted on its front, no writing
+t20|~banco|one simple wooden park bench with a back rest and dark iron legs, seen a little from the side
+t20|~capa|one long flowing royal blue cape with a golden clasp at the neck, floating open as in the wind, nobody wears it
+t20|~usa|a big hand turning a screwdriver in a big silver screw, one curved yellow arrow around the screwdriver
+t20|~ponte|the boy putting on an orange jacket, one arm already in its sleeve, the other arm on its way into the other sleeve, a curved yellow arrow beside it

@@ -698,7 +698,7 @@ function outfitMenu(id       ){
  loadPilgrim(JSON.parse(document.getElementById('sheets') .textContent )).then(()=>{dressed=true}).catch(()=>{menu.hidden=true})
 }
 /** One drawing of the hero. `wave`: seconds since the arm went up (the open hand swings). */
-                                                                         
+                                                                                                                                                     
 /** The app's own painted hero (all six armor pieces, boy or girl): when it is there it draws every road's hero. False = still loading. */
 const dress                                                                     ={paint:null}
 /** Paints it. While the picture is still on its way nothing is drawn: a hero who changes his face is worse than one who appears. The old drawn figure never steps in (it did after 4 s on a slow phone, and stayed for the whole road). */
@@ -770,7 +770,7 @@ const GESTURES                                                                  
  '👋':{long:1.25,pose:age=>({view:'side',f:15,wave:age})},
  '🤝':{long:.8,pose:()=>({view:'act',f:5})},'🙇':{long:.8,pose:()=>({view:'act',f:15})},
  '🩹':{holds:true,pose:()=>({view:'act',f:0})},'⛏️':{pose:age=>({view:'act',f:age%.44<.2?0:1})},'🕹️':{holds:true,pose:()=>({view:'act',f:7})},
- '💪':{holds:true,pose:()=>({view:'act',f:6})},'💥':{pose:()=>({view:'act',f:6})},'💡':{pose:()=>({view:'act',f:12})},'🐴':{pose:()=>({view:'act',f:3})},
+ '🫸':{holds:true,pose:()=>({view:'act',f:6})},'💥':{pose:()=>({view:'act',f:6})},'💡':{pose:()=>({view:'act',f:12})},'🐴':{pose:()=>({view:'act',f:3})},
  '⏬':{holds:true,pose:(_,back)=>back?{view:'rear',f:9}:{view:'side',f:9}},'🌀':{pose:()=>({view:'act',f:4})}
 }
 const REACH={pose:()     =>({view:'act',f:5})} // everything else is done with the hand: take, give, open, throw, pour, touch
@@ -1508,6 +1508,8 @@ function world(kind       ,...args      ){
 }
 /** The app's painter (src/quest/roadart.ts there): the land, the ground, the ledges and every thing as one painted world, side view and road view alike. With it the 3D layer rests. */
                          
+                                                                         
+                                                                             
                                                             
                                                                                                              
                                                                                                 
@@ -16515,6 +16517,43 @@ const coachRare         =["Baja por la gota","→ Baja por la gota","← Baja po
 /** Short warnings called out in the big challenges. */
 const coachCalls         =["Anochece","Cambia","Difícil","Enciende","Apaga","Espinas","Gira a la derecha","Gira a la izquierda","La campana","La isla se hunde","La verdad está a la derecha","Lanza","Llena","Pronto","Rescata","Rápido","Se abre","Se cierra","Se hunde","Se marchita","Toda la fruta","Tres panes","El viajero está a salvo","¡Agáchate!","¡Ahora!","¡Alto!","¡Amanecer!","¡Arriba!","¡Avalancha!","¡Cae!","¡Cerramos!","¡Cuidado!","¡Cuidado, arriba!","¡Despierta!","¡Escucha!","¡Eternidad!","¡Fuera!","¡Guardianes!","¡La llave!","¡Ya llueve!","¡Mi bolsa!","¡Orden!","¡Permiso!","¡Un pez!","¡Pisa!","¡Por aquí!","¡Ruido!","¡Se levanta!","¡Se mueve!","¡Sube rápido!","¡Ven!","¡Ve!","¡Viene el agua!","¡Vienen!","¡Viento!","¡Ya!","¡Dardo!","¡Carro por la izquierda!","¡Carro por la derecha!","¡Aquí!","¡Allá!","¡Excelente!","Dos regalos.","Un último regalo.","¡Izquierda!","¡Derecha!","¡Fuego!","¡Huevo!"]
 
+/** The long ones made short (nothing on a road is longer than eight words): key = the full line, value = what is said and shown. */
+const coachShort                      ={
+ "Esquiva los saltos del dragón. Cae tres veces sobre su lomo para ganar la gran llave.":"Salta tres veces sobre el dragón.",
+ "Hay más plata a la izquierda. La salida está a la derecha.":"Plata a la izquierda. Salida a la derecha.",
+ "Hay un premio a la izquierda. La salida está a la derecha.":"Premio a la izquierda. Salida a la derecha.",
+ "Lleva la llave, el farol y el mensaje a la puerta dorada.":"Lleva todo a la puerta dorada.",
+ "Todo está al revés. Ve al arco y gira contra las sombras.":"Todo está al revés. Gira en el arco.",
+ "Salta entre las dos paredes. Toca de nuevo junto a cada pared.":"Salta de una pared a otra.",
+ "Salta y cae en el resorte fuerte. Toca la campana del risco.":"Salta al resorte y toca la campana.",
+ "Inclina la balsa hacia las banderas. Corriente rápida en el centro.":"Lleva la balsa a las banderas.",
+ "Está lejos. Toma fuerza o usa la cuerda de la izquierda.":"Está lejos. Toma fuerza y salta.",
+ "El camino corto cuesta tres monedas. El largo cruza la cuesta.":"El camino corto cuesta tres monedas.",
+ "Acciona la válvula de la izquierda. Baja por la llave sumergida.":"Abre la válvula. Busca la llave abajo.",
+ "Recoge fruta. Déjala en la cesta antes de saltar el canal.":"Pon la fruta en la cesta.",
+ "Lleva o suelta la antorcha antes de tomar la llave.":"Suelta la antorcha y toma la llave.",
+ "Corre rápido, agáchate bajo la lluvia y agarra la liana.":"Corre, agáchate y toma la liana.",
+ "Para cambiar de ruta, empuja la caja a la derecha.":"Empuja la caja a la derecha.",
+ "Pon el peso a la derecha y libera al segundo.":"Pon el peso a la derecha.",
+ "Monta en la plataforma móvil y salta al otro lado.":"Sube a la plataforma y salta.",
+ "Usa las escaleras o camina en silencio por la alfombra.":"Camina en silencio por la alfombra.",
+ "Congela al duende, súbete encima y salta hasta la estrella.":"Congela al duende. Salta a la estrella.",
+ "Recoge las letras en orden y forma la palabra sol.":"Forma la palabra sol.",
+ "Busca el corazón y vuelve por la puerta de espejo.":"Busca el corazón y vuelve.",
+ "Frena, salta las grietas y recoge los tres sellos.":"Salta y recoge los tres sellos.",
+ "Lleva la llave con la flecha a la puerta.":"Lleva esta llave a la puerta.",
+ "Rema hacia los juncos y para en el huerto.":"Rema hasta el huerto.",
+ "Tira de las dos palancas y abre la reja.":"Tira de las dos palancas.",
+ "Vuelve al centro y gira en la caja verde.":"Gira en la caja verde.",
+ "Salta por la rampa y aterriza a la izquierda.":"Salta y cae a la izquierda.",
+ "Cruza por arriba o baja a los tablones caídos.":"Cruza por arriba.",
+ "Salta sobre la tortuga y rebota hasta el techo.":"Salta sobre la tortuga y sube.",
+ "Salta desde la cornisa y flota con la capa.":"Salta y flota con la capa.",
+ "Salta a las hojas y recoge las tres letras.":"Salta y recoge las tres letras.",
+ "Cruza la sal frágil y frena en la señal.":"Cruza la sal y frena.",
+ "Salta por el tesoro o sigue al agua tranquila.":"Salta y toma el tesoro.",
+ "Espera a que se abra y cruza la reja.":"Espera y cruza la reja."
+}
 
 
 // THE COACH: what to do now, as one short sentence that is always SPOKEN, and the button that does it.
@@ -16543,19 +16582,57 @@ const coachSaid                      ={
  'Recoge el orbe y usa Acción junto al muro agrietado':'Recoge el orbe y rompe el muro.','Corre delante de la roca y salta la valla':'Corre delante de la roca.','Toma el orbe violeta y usa Acción para despejar la roca':'Toma el orbe y rompe la roca.','En la línea dorada pulsa Acción para engancharte. Salta al otro lado':'Engánchate y salta al otro lado.'
 }
 /** Chapters: the big challenge of a path, announced before the scene changes. */
-const chapters                                        ={
- 0:{es:'Escapa por los techos hasta el pozo.',art:['🏃','🏠','🕳️']},
- 2:{es:'El mercado está en llamas. Apaga el fuego y escapa con la llave.',art:['🔥','💧','🗝️']},
- 19:{es:'Apolión cierra el paso. Rompe sus tres sellos.',art:['🐉','🔥','❄️','🌪️']}
-}
+/** One easy sentence at the start of each road's big scene. At most seven words: a beginner hears it before he has to act. */
+const chapters                                                                                                                                                                                              =[
+ {es:'Corre por los techos.',art:['🏃','🏠','🕳️'],by:'chimney,art:housetop'},
+ {es:'Cruza el agua en la balsa.',art:['🛶','🌊','🦆'],by:'raft,duck'},
+ {es:'¡Fuego! Apaga el fuego con agua.',art:['🔥','💧','🗝️'],by:'fire,jar'},
+ {es:'Lleva la sopa al carro.',art:['🍲','🪜','🛒'],by:'soup,wagon'},
+ {es:'Cruza el jardín hasta la puerta.',art:['🌿','🎻','🚪'],by:'violin,arch'},
+ {es:'Cruza los seis cuartos.',art:['🚪','🎻','🃏'],by:'arch,violin'},
+ {es:'Cuida la vela y sal del humo.',art:['🕯️','💨','🚪'],by:'candle,arch'},
+ {es:'Pisa al gigante.',art:['🖼️','🐭','👹'],by:'picture,maul!!'},
+ {es:'Escucha el número y salta.',art:['👂','🧊','🎯'],by:'oven,ice'},
+ {es:'Nada y toma tres gotas.',art:['🐸','💧','🫧'],by:'frog,droplet'},
+ {es:'Limpia la máquina.',art:['⚙️','🧹','💪'],by:'gear,broom'},
+ {es:'El muro se cae. ¡Corre!',art:['🧱','💥','🏃'],by:'art:r-crackwall,boulder'},
+ {es:'Ve a la Cruz. Hay viento.',art:['✝️','💨','🎒'],by:'cross!'},
+ {es:'Los tres duermen. ¡Silencio!',art:['🛏️','🌙','👣'],by:'bed,moon'},
+ {es:'Sube por la montaña.',art:['🧗','⛰️','🚂'],by:'art:loco,mount'},
+ {es:'Toma el camino alto.',art:['🪜','🌉','🏃'],by:'vine,art:bridge'},
+ {es:'Toca las campanas. Abre la puerta.',art:['🔔','👹','🚪'],by:'bell,maul!!'},
+ {es:'Ayuda al viajero. ¡Hay leones!',art:['🦁','⛓️','🩹'],by:'lion,injured!'},
+ {es:'Protege el corazón.',art:['❤️','🛡️','💂'],by:'heart,guard!'},
+ {es:'¡Es Apolión! Rompe tres sellos.',art:['🐉','🔥','❄️','⚔️'],by:'apollyon!!!'},
+ {es:'Ayuda al viajero. ¡Viene el agua!',art:['👻','🌊','🏃'],by:'art:r-bigwave,injured!'},
+ {es:'Lanza las piedras y abre la puerta.',art:['🪨','🎯','🚪'],by:'rock,boulder'},
+ {es:'Es hora de cenar. Lleva la comida.',art:['🍞','🍲','🍽️'],by:'bread,soup'},
+ {es:'Lanza la bolsa al aro.',art:['💰','🎯','🎪'],by:'bag,target'},
+ {es:'Busca al testigo y a sus amigos.',art:['⚖️','👪','🚪'],by:'art:w-balanza,cast:fiel!'},
+ {es:'Lleva la medicina al vecino.',art:['💊','🏠','🤲'],by:'medicine,house'},
+ {es:'Maneja el carro sobre los rieles.',art:['🛤️','🪙','⚠️'],by:'art:minecart,coin'},
+ {es:'Empuja el bloque sobre la sal.',art:['🧂','📦','💪'],by:'salt,crate'},
+ {es:'Busca tres letras.',art:['L','U','Z'],by:'firefly,leaves'},
+ {es:'¡Tormenta! Corre con el viajero.',art:['⛈️','🏃','🏠'],by:'storm,house'},
+ {es:'¡Silencio! Busca la llave.',art:['💂','🗝️','🧱'],by:'key,guard!'},
+ {es:'Cuida a las ovejas.',art:['🐑','🔔','⛰️'],by:'sheep,wolf'},
+ {es:'Sube por el reloj.',art:['🕰️','⏳','🧗'],by:'clock,art:e-hourglass'},
+ {es:'Busca la salida.',art:['🪞','🪨','🚪'],by:'mirror,tombdoor'},
+ {es:'Sigue las huellas. No tomes regalos.',art:['👣','🎁','⚠️'],by:'gift,art:w-huella'},
+ {es:'Cava y no te duermas.',art:['⛏️','📦','👀'],by:'art:w-pico,crate'},
+ {es:'Sube y toca la campana.',art:['🌳','🔔','⛰️'],by:'bell,vine'},
+ {es:'Cuida las plantas y la abeja.',art:['🌱','💧','🐝'],by:'bee,plant'},
+ {es:'Busca las tres llaves del río.',art:['🗝️','🌊','🔒'],by:'squareKey,art:r-lockgate'},
+ {es:'Lleva el mensaje al rey.',art:['📜','🔑','👑'],by:'mail,king!'}
+]
 /** Doors inside a level: why the picture changes. */
 const passages                               ={cellar:['Se abrió el suelo.',''],mirror:['Entras en el mundo del espejo.','Sales del mundo del espejo.'],tunnel:['Bajas por el pozo.','Sales del pozo.']}
-const coachTalk={won:'¡Lo lograste! Sigue el camino.',secret:'Una sala secreta.',again:'Vuelve a intentarlo.',portal:'Un portal de luz. Escucha la palabra y entra por su puerta.'}
-const chapter=(id       )=>{const es=journeyGuide[id][1]+'. '+journeyGuide[id][2];return chapters[id]??{es:coachFixed[es]??es,art:['⭐']}}
+const coachTalk={won:'¡Lo lograste! Sigue el camino.',secret:'Una sala secreta.',again:'Vuelve a intentarlo.',portal:'Escucha la palabra. Entra por su puerta.'}
+const chapter=(id       )=>chapters[id]
 
 const coachGrips                  =[
  [/dale la mano|mucho gusto/i,'🤝'],[/inclín|reverencia|arrodíll|saluda al rey|de usted/i,'🙇'],
- [/lanza|al blanco/i,'🎯'],[/agua|cubeta|apaga|riega/i,'💧'],[/gira|caja verde/i,'🌀'],[/deslíza|agách/i,'⏬'],[/hierro|losa|rompe/i,'💥'],[/enciende|luz/i,'💡'],[/llave|abre|arco/i,'🔑'],[/empuja/i,'💪'],[/cava/i,'⛏️'],[/cura|venda/i,'🩹'],
+ [/lanza|al blanco/i,'🎯'],[/agua|cubeta|apaga|riega/i,'💧'],[/gira|caja verde/i,'🌀'],[/deslíza|agách/i,'⏬'],[/hierro|losa|rompe/i,'💥'],[/enciende|luz/i,'💡'],[/llave|abre|arco/i,'🔑'],[/empuja/i,'🫸'],[/cava/i,'⛏️'],[/cura|venda/i,'🩹'],
  [/\bdi\b|saluda|despíd|adiós|reta|\bllamar? al? /i,'👋'],[/compra|vende|elige/i,'🪙'],[/monta/i,'🐴'],[/palanca|tira/i,'🕹️'],[/pan\b/i,'🍞']
 ]
 /** Words that are said with a wave: the button shows it also where one has to choose (it says nothing about which one is right). */
@@ -16585,7 +16662,7 @@ function cue(raw       ,word='')    {
  if(/Salta|Rebota|salta el hueco|dos saltos/.test(es)||/^¡Salta|Pulsa ↑/.test(raw))press.push('up')
  if(/Gira|Slide|Slam|Deslíz|Agách/.test(all)&&!/Salta el hueco|salta el hueco/.test(es))press.push(/Gira|Slam/.test(all)?'down':'hold')
  if(/Acción|Pulsa Atrapa|Pulsa Lanza|Cava/.test(raw)&&!press.includes('hold')&&!press.includes('down'))press.push(/Mantén/.test(raw)?'hold':'down')
- return {es,press:[...new Set(press)],grip:gripFor(es)}
+ return {es:coachShort[es]??es,press:[...new Set(press)],grip:gripFor(es)}
 }
 
 // ---- small signs inside the scenes -----------------------------------------------------------------
@@ -16635,17 +16712,18 @@ function coachLines(ids         ,calls                          ,tips           
 }
 
 
+
 // THE DIRECTOR: one place for every change of scene. The player must always know where the hero went and why:
 //  - iris:   the picture closes around the hero and opens around the hero in the new place (doors, rooms, the well, the mirror)
-//  - card:   the same, with a chapter in the middle: big pictures and ONE spoken sentence (the big challenge, a secret room)
+//  - card:   the same, with a chapter in the middle: the place itself, the hero big in front of it and ONE short spoken sentence (the big challenge, a secret room)
 //  - glide:  the hero is carried back to the safe point in a bubble of light, and the camera travels along (falls and hits)
 // The level stands still while the director works.
-                                                          
+                                                                     
                                                                                                                                 
                                                                     
 const irisClose=.42,irisOpen=.5,irisPause=.12
 const irisEase=(n       )=>{const x=Math.min(1,Math.max(0,n));return x*x*(3-2*x)}
-function director(canvas                  ,view                        ,say                                ,sfx                    ,/** the page itself writes the sentence, as a strip of pictures */strip=false){
+function director(canvas                  ,view                        ,say                                ,sfx                    ,/** the page itself writes the sentence, as a strip of pictures */strip=false,/** 0-based road, for its painting */road=0){
  let act         =null
  const spot=()=>{const {w}=view(),k=w/canvas.width;return {x:heroSpot.x*k,y:heroSpot.y*k,k:heroSpot.k*k}}
  const inside=(p                             )=>{const {w,h}=view();return {x:Math.min(w*.9,Math.max(w*.1,p.x)),y:Math.min(h*.85,Math.max(h*.2,p.y-50*p.k))}}
@@ -16705,7 +16783,27 @@ function director(canvas                  ,view                        ,say     
   for(const p of parts){if(at<p.length)return p;at-=p.length}
   return parts[parts.length-1]
  }
+ /** In the app: the road's own painting, drifting slowly, and the player's hero in his armor. The page writes the sentence under him. */
+ function place(c                         ,ch        ,t       ,w       ,h       ){
+  if(!strip||!painter)return false
+  c.save();c.globalAlpha=irisEase(t/.25)
+  if(!painter.back(c,w,h,road,0,t*9,.35)){c.restore();return false}
+  const feet=h*(w>h?.545:.52),k=Math.min(h*(w>h?.42:.34),w*.62)/150,rise=1-Math.pow(1-Math.min(1,t/.35),3),dark=c.createLinearGradient(0,0,0,h)
+  dark.addColorStop(0,'#07103a66');dark.addColorStop(.3,'#07103a1c');dark.addColorStop(.55,'#07103a55');dark.addColorStop(1,'#07103ad0');c.fillStyle=dark;c.fillRect(0,0,w,h)
+  c.translate(w/2,feet-60*k);const glow=c.createRadialGradient(0,0,4,0,0,130*k);glow.addColorStop(0,ch.good?'#ffe08acc':'#c9f6ff99');glow.addColorStop(1,ch.good?'#ffd25a00':'#35e8ff00');c.fillStyle=glow;c.fillRect(-140*k,-140*k,280*k,280*k)
+  if(ch.good){c.save();c.rotate(t*.25);c.globalAlpha*=.3;c.fillStyle='#ffe9a8';for(let i=0;i<12;i++){c.rotate(6.283/12);c.beginPath();c.moveTo(0,0);c.lineTo(-16*k,-170*k);c.lineTo(16*k,-170*k);c.fill()}c.restore()}
+  c.translate(0,60*k)
+  const side=w>h?w*.2:w*.325
+  for(const [i,name] of (ch.by??'').split(',').entries())if(name){
+   const big=name.split('!').length-1,p=Math.min(1,Math.max(0,(t-.3-i*.22)/.32)),pop=p<=0?0:1+Math.sin(p*Math.PI)*.22*(1-p)-Math.pow(1-p,3);if(pop<=0)continue
+   c.save();c.translate((i?1:-1)*side*[1,1,.92,.5][big],0);c.scale(pop,pop);painter.prop(c,name.replace(/!/g,''),w*(w>h?.2:.31)*[1,1,1.35,2.2][big],Math.min([84,146,190,250][big]*k,feet*.93),t);c.restore()
+  }
+  c.fillStyle='#050a2466';c.beginPath();c.ellipse(0,0,46*k,9*k,0,0,6.283);c.fill()
+  c.scale(k*(.8+.2*rise),k*(.8+.2*rise));dress.paint?.(c,ch.good?{view:'side',f:15,wave:t}:{view:'front',f:1,stand:true},t);c.restore()
+  return true
+ }
  function card(c                         ,ch        ,t       ,w       ,h       ){
+  if(place(c,ch,t,w,h))return
   const wide=w>h,glow=ch.good?'#ffd25a':'#35e8ff',cy=h*(wide?.325:.4),n=strip&&ch.art.length<2?0:ch.art.length,size=Math.min(wide?h*.32:w*.21,w/(n+.8)*.8)
   c.save();c.globalAlpha=irisEase(t/.25)
   const bg=c.createRadialGradient(w/2,cy,10,w/2,cy,Math.max(w,h)*.75);bg.addColorStop(0,ch.good?'#5a3a12':'#1c3f8f');bg.addColorStop(.6,'#0d1450');bg.addColorStop(1,'#050820');c.fillStyle=bg;c.fillRect(0,0,w,h)
@@ -16815,7 +16913,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const context=canvas.getContext('2d') ,{box,text}=ink(context);
  const {host}=cfg,heard=new Set        (),ids=new Map               (),helped=new Set        (),touch=touchInput();
  let view=cfg.view?{...cfg.view}:null
- const show=view?director(canvas,()=>view ,(es,done)=>say(es,'call',done),name=>host.sfx(name           ),!!host.strip):null
+ const show=view?director(canvas,()=>view ,(es,done)=>say(es,'call',done),name=>host.sfx(name           ),!!host.strip,course.id):null
  let frame=0,running=false,started=false,dead=false,previous=0,acc=0,seconds=0,scale=1;
  let left=false,right=false,jumping=false,down=false,target            =null;
  let seenStage=false,extra                                                                  =null;

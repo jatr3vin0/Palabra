@@ -1,7 +1,7 @@
 # emoji = Spanish word whose own painting shows exactly this thing, or art:<name> (public/hero/art). Read by scripts/art/emo.py -> src/quest/data/emo.json; drawn wherever a game or a road writes the emoji (src/quest/emo.ts).
 ⚡=art:bolt
 🔥=fuego
-❄️=nieve
+❄️=~copo
 🔒=art:lock
 🔐=art:lock
 🛡️=escudo
@@ -49,7 +49,7 @@
 ✝️=cruz
 ☂️=paraguas
 👾=art:germpurple
-🎯=art:icon-zona
+🎯=diana
 🐛=art:e-caterpillar
 ☠️=art:skull
 🦂=art:e-scorpion
@@ -134,7 +134,8 @@
 🤚=art:e-stop
 👋=art:e-wave
 🤝=art:e-shake
-💪=fuerte
+💪=fuerza
+🫸=empuja
 🙇=art:e-bow
 🩹=art:e-plaster
 🐴=caballo
@@ -147,7 +148,7 @@
 🖼️=cuadro
 🌉=puente
 🧊=hielo
-🪵=madera
+🪵=art:log
 🪜=escalera
 🍃=hoja
 ⏳=art:e-hourglass
@@ -164,7 +165,7 @@
 🛶=art:e-canoe
 🛟=art:e-lifering
 🏝️=isla
-🪔=lámpara
+🪔=art:lamp
 👣=huella
 🎒=mochila
 ⚽=pelota
@@ -175,7 +176,7 @@
 🎁=regalo
 🪞=espejo
 🌱=planta
-🌰=semilla
+🌰=art:r-acorn
 🛒=art:e-trolley
 🌵=art:cactus
 🐜=hormiga
@@ -197,13 +198,13 @@
 🫕=olla
 🍳=cocinar
 🪟=ventana
-🍊=naranja
+🍊=mandarina
 🏢=edificio
 🌲=art:pine
 🏕️=art:e-camp
 ⛺=art:e-camp
 🌫️=niebla
-🌨️=nieve
+🌨️=~copo
 ⛈️=tormenta
 🌩️=tormenta
 👨‍🍳=cocinero
@@ -375,7 +376,7 @@
 🏅=art:e-gold
 🎖️=art:e-gold
 🐆=art:e-leopard
-🪳=mosca
+🪳=cucaracha
 ⚓=art:e-anchor
 🔩=art:e-screw
 🎠=feria

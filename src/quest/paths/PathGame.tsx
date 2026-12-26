@@ -203,11 +203,11 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
       {!wide && words}
       {wide && <div data-more className="pointer-events-none absolute right-2 top-[80px] flex flex-col items-end gap-1.5">{more}</div>}
       {st?.card && (() => { const c = cut.current(st.card, "", true), of = c.of[Math.min(c.of.length - 1, st.part ?? 0)] ?? []; return (
-        <div key={st.card} data-chapter={st.card} className="pointer-events-none absolute left-[4%] right-[4%] flex justify-center text-center" style={{ top: st.cardArt > 1 ? (wide ? "60%" : "54%") : wide ? "34%" : "36%" }}><Strip tiles={of} wide={false} size={wide ? 1.75 : 1.6} /></div>
+        <div key={st.card} data-chapter={st.card} className="pointer-events-none absolute left-[4%] right-[4%] flex justify-center text-center" style={{ top: wide ? "57.5%" : "55%" }}><div className="max-w-full rounded-[26px] bg-[#07123a]/80 px-4 py-2 ring-2 ring-white/25"><Strip tiles={of} wide={false} size={wide ? 1.45 : 1.5} /></div></div>
       ); })()}
 
       {pads && (
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex items-end justify-between transition-opacity duration-200" style={{ opacity: st.busy ? 0.55 : 1, padding: wide ? "0 14px 12px" : "0 8px 14px" }}>
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex items-end justify-between transition-opacity duration-200" style={{ opacity: st.card ? 0 : st.busy ? 0.55 : 1, padding: wide ? "0 14px 12px" : "0 8px 14px" }}>
           <div className={`pal-pad pointer-events-auto flex touch-none select-none overflow-hidden rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}
             onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); slide(e, true); }} onPointerMove={(e) => slide(e, false)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}>
             {cell(0, "Izquierda", lit("left") || !!st.waiting, <Arrow turn={-90} px={u * 0.46} />)}
