@@ -336,7 +336,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
    if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    if(s.cart)s.x=clamp(s.x+.82*dt*Math.sin(s.z*.3),-2.56,2.56);
-   if(s.n<5||s.cart){
+   if(!s.paired&&(s.n<5||s.cart)){
     const angle=s.enemyTime*1.76+s.n;
     if(Math.abs(Math.cos(angle))<.17&&!s.quiet){send('gem');s.quiet=1}
     if(dist>3&&dist<4&&Math.abs(s.x-1.94*Math.sin(angle))<.78&&!s.y&&!s.hit){s.hit=.6;if(contact(s.cart?'Pelota · Salta':'Puesto móvil · Salta')){s.slow=1.6;s.v=4;send('buzz')}if(s.done)return}
@@ -459,7 +459,8 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   // Reaching the prop after answering is a single action. No simulated
   // button press (which would also brake, slam or launch a projectile).
   const b=goal(),d=s.z-s.n*length
-  const auto=s.paired&&b?.move==='press'&&task()[3].some(p=>p.move==='miss'&&p.z===b.z)
+  const fetched=s.fair&&!s.n&&s.phase===2&&b?.art==='balloon'
+  const auto=s.paired&&b?.move==='press'&&(fetched||task()[3].some(p=>p.move==='miss'&&p.z===b.z))
   if(auto&&d>=b.z-1.2&&Math.abs(s.x-b.x)<1)hold=true
   for(const p of pickups){
    const px=wet&&(p.art==='buoyShard'||p.art==='raft')?ferry(Math.floor(p.z/28),p.z%28,s.clock):p.x;
@@ -535,7 +536,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   if(b&&b.z-d<6&&b.z-d>0&&s.phase>0&&(s as any).called!==b){
    ;(s as any).called=b
    const cue=({press:'Pulsa Acción',jump:'Salta',duck:'Agáchate',dive:'Bucea',toss:'Lanza',slam:'Salta y baja',heal:'Mantén Acción'} as Record<string,string>)[b.move]
-   if(cue)send('callout',cue)
+   if(cue&&!auto)send('callout',cue)
   }
   // The first marsh task is a safe lesson. Players can line up and retry a throw here.
   if(!s.engaged&&wet&&!s.n&&b&&d>=b.z-.24&&(!s.shot&&b.move==='toss'||Math.abs((b.move==='toss'?s.aim:s.x)-b.x)>=1)){

@@ -403,7 +403,25 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(s.n===9)for(const b of task()[3])if(b.after==='painted'&&b.z<z%28)place(b.x,0,b.z-z%28,1,()=>oval(0,-50,40,40,'#42c7fa'));
  }
  if(s.fair){
-   if(s.z%28<4.5&&(s.n<5||s.cart))place(1.94*Math.sin(s.enemyTime*1.76+s.n),0,4-z%28,1.36,()=>draw(s.cart?'ball':'shop',t));
+   if(s.paired){
+    const d=z%length
+    // A stand rolls away from the centre as the player approaches.
+    // Leave the two paths equally clear before the choice.
+    if(d<6&&(s.n<5||s.cart))for(const side of [-1,1]){
+     const out=clamp((d-1)/3,0,1)
+     const dx=2.32+1.91*out+.23*Math.sin(s.enemyTime*1.76)
+     place(dx*side,s.cart?1.15*Math.abs(Math.sin(s.enemyTime*4)):0,4-d,1.08,()=>draw(s.cart?'ball':'shop',t))
+    }
+    if((s.n||s.phase)&&!s.picking){
+     const fetch=!s.n&&s.phase>=2?clamp(1-Math.abs(d-21)/4,0,1):0
+     const dx=s.x+1.05
+     place(dx*(1-fetch)+1.4*fetch,.14*Math.abs(Math.sin(t*9))+1.63*fetch,.32+fetch*1.22,.86,()=>draw('dog',t))
+     if(s.effect==='free'&&s.fx){
+      const f=1.5-s.fx
+      place(s.x+1.08+.23*Math.sin(f*4),.73+f*2.48,.8,1.34,()=>draw('balloon',t))
+     }
+    }
+   }else if(s.z%28<4.5&&(s.n<5||s.cart))place(1.94*Math.sin(s.enemyTime*1.76+s.n),0,4-z%28,1.36,()=>draw(s.cart?'ball':'shop',t));
    if(s.shot)place(s.aim,1+Math.sin((1.4-s.shot)*2),4*(1.4-s.shot),.77,()=>draw('ball'));
    if(s.hunt&&!s.huntDelay)place(s.x,0,-1.4,1,()=>draw('dragon'));
  }
