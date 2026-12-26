@@ -100,6 +100,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const say=(line:string,how:Say='word',done?:()=>void)=>{const clip=heardLine(line)?line:clipFor(bank,line);if(clip)host.speak(clip,how,done);else done?.()}
  const pairs=!!view&&!!host.pair
  s.paired=pairs
+ // Like the first two field courses, allow two earned hearts on top of
+ // the starting kit. The introductory roads keep their unlimited refills.
+ if(pairs&&course.id>=2)s.answerHearts=s.lives+2
  if(pairs||fieldMode(course.id))s.engaged=true
  let cards:ReturnType<typeof recognition>|undefined
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
