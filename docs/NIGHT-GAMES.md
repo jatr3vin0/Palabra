@@ -28,7 +28,7 @@
 | defensor | ✓ | | | | defensor: own sounds, clean field |
 | justa | ✓ | | | | justa: own sounds, clean field |
 | ladrillos | ✓ | | | | ladrillos: own sounds, clean field |
-| zona | | | | | |
+| zona | ⚠ | | | | zona: own sounds, clean field |
 | aventura | | | | | |
 | barriles | | | | | |
 | invasores | | | | | |
@@ -59,6 +59,8 @@
 | crucigrama | | | | | |
 
 ## For Claude
+
+- Zona, games/padStart.ts:192,206–207,221–224. Run LEVEL=1 node scripts/inspect/games.cjs p 0/1 10 zona and save canvas at frame 103. Reproduced visually in portrait L1 and landscape L10. The translucent demo of three saucers covers the lower half of each first answer as the game starts underneath. Finish fading before updating the game. Also check the first press during the fade.
 
 - Adivina landscape 741×323 also reproduces the shared two-line confirmation overlap at levels 1, 5 and 10 (por favor, olla, pantano at 540,66). See screen.ts and coach.ts below. The generated gameart.json also picks up sound names like bell that match art names in other games. Consider excluding sound calls in scripts/art/gameart.py.
 
@@ -100,3 +102,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **defensor** Revived an actual lost traveler when paying a heart. Larger fixed picture rail with matching port numbers, no idle redocking. WebKit missed cara, waited at the same port, rescued compañero with two hearts. L5 long pack lost to ramming during the approach. Extended visible protection through the four-second listening window, then three consecutive contract passes. Stereo flybys, bolts, pickup and enemy impacts. 28 contract cases, six clean inspections.
 - **justa** Larger nests, four-second look, flame painted at the actual strike including wrapped edges. WebKit L5 tela launched, won a duel and collected one egg. Cold WebKit sound log empty on that play. Chromium logs distinguish egg coins from answers, wings, landings, crumbling ledges and strikes. 28 contract cases, six clean inspections.
 - **ladrillos** WebKit camisa tap missed the moving door and shutters hid pictures. Predictive picture taps now steer the return, locks leave art visible, aim dots return after a lost ball. WebKit años and dos scored at 8. Tap checks 1/7/8/10 recorded 11 correct, zero wrong. Split paddle, wall, brick, lock, prize and giant cues. FAST clusters gone. 28 contract cases, six clean inspections.
+- **zona** Gun stream stops for live word towers. Larger pictures, clear reticle, missile tracks the chosen tower at the edge of the canyon. Distinct wing guns, drone, blockade, shield and treasure sounds. WebKit L10 uva scored with three hearts. 34 contract passes. All six inspections flag 9.1% coverage during shared demo fade, no other findings. See For Claude.
