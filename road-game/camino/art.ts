@@ -8,7 +8,7 @@ export interface Painter{
  back(c:CanvasRenderingContext2D,w:number,h:number,road:number,room:number,scroll:number,rise:number):boolean
  far(c:CanvasRenderingContext2D,w:number,y:number,road:number,room:number,scroll:number):boolean
  slab(c:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,u:number,road:number,ox:number,room?:number):boolean
- pool(c:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,u:number,ox:number,t:number,kind:'water'|'mud'|'lava'):boolean
+ pool(c:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,u:number,ox:number,t:number,kind:'water'|'mud'|'lava',road?:number):boolean
  band(c:CanvasRenderingContext2D,road:number,col:string,a:number,b:number,d:number,h:number,z:number,p:(x:number,d:number)=>{x:number,y:number,l:number},bottom:number,whole?:number):boolean
  mist(c:CanvasRenderingContext2D,road:number,w:number,h:number,y:number):void
  walled(road:number):boolean
