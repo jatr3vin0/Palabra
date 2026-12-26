@@ -1,5 +1,4 @@
-import {journeyGuide} from './stages.ts'
-import {coachFixed} from './coach-lines.ts'
+import {coachFixed,coachShort} from './coach-lines.ts'
 // THE COACH: what to do now, as one short sentence that is always SPOKEN, and the button that does it.
 // Rule of the house: nothing is written on the screen that the player cannot hear. Many players cannot read Spanish yet.
 // The levels keep their own notes ("Hierro · Salta y pulsa Slam."); this file turns them into clean spoken Spanish.
@@ -26,19 +25,57 @@ const coachSaid:Record<string,string>={
  'Recoge el orbe y usa Acción junto al muro agrietado':'Recoge el orbe y rompe el muro.','Corre delante de la roca y salta la valla':'Corre delante de la roca.','Toma el orbe violeta y usa Acción para despejar la roca':'Toma el orbe y rompe la roca.','En la línea dorada pulsa Acción para engancharte. Salta al otro lado':'Engánchate y salta al otro lado.'
 }
 /** Chapters: the big challenge of a path, announced before the scene changes. */
-export const chapters:Record<number,{es:string,art:string[]}>={
- 0:{es:'Escapa por los techos hasta el pozo.',art:['🏃','🏠','🕳️']},
- 2:{es:'El mercado está en llamas. Apaga el fuego y escapa con la llave.',art:['🔥','💧','🗝️']},
- 19:{es:'Apolión cierra el paso. Rompe sus tres sellos.',art:['🐉','🔥','❄️','🌪️']}
-}
+/** One easy sentence at the start of each road's big scene. At most seven words: a beginner hears it before he has to act. */
+export const chapters:{es:string,art:string[],/** what stands beside the hero: things of the roads, ! = as tall as he is, !! = taller, !!! = a monster behind him; cast:fiel = somebody of the story */by:string}[]=[
+ {es:'Corre por los techos.',art:['🏃','🏠','🕳️'],by:'chimney,art:housetop'},
+ {es:'Cruza el agua en la balsa.',art:['🛶','🌊','🦆'],by:'raft,duck'},
+ {es:'¡Fuego! Apaga el fuego con agua.',art:['🔥','💧','🗝️'],by:'fire,jar'},
+ {es:'Lleva la sopa al carro.',art:['🍲','🪜','🛒'],by:'soup,wagon'},
+ {es:'Cruza el jardín hasta la puerta.',art:['🌿','🎻','🚪'],by:'violin,arch'},
+ {es:'Cruza los seis cuartos.',art:['🚪','🎻','🃏'],by:'arch,violin'},
+ {es:'Cuida la vela y sal del humo.',art:['🕯️','💨','🚪'],by:'candle,arch'},
+ {es:'Pisa al gigante.',art:['🖼️','🐭','👹'],by:'picture,maul!!'},
+ {es:'Escucha el número y salta.',art:['👂','🧊','🎯'],by:'oven,ice'},
+ {es:'Nada y toma tres gotas.',art:['🐸','💧','🫧'],by:'frog,droplet'},
+ {es:'Limpia la máquina.',art:['⚙️','🧹','💪'],by:'gear,broom'},
+ {es:'El muro se cae. ¡Corre!',art:['🧱','💥','🏃'],by:'art:r-crackwall,boulder'},
+ {es:'Ve a la Cruz. Hay viento.',art:['✝️','💨','🎒'],by:'cross!'},
+ {es:'Los tres duermen. ¡Silencio!',art:['🛏️','🌙','👣'],by:'bed,moon'},
+ {es:'Sube por la montaña.',art:['🧗','⛰️','🚂'],by:'art:loco,mount'},
+ {es:'Toma el camino alto.',art:['🪜','🌉','🏃'],by:'vine,art:bridge'},
+ {es:'Toca las campanas. Abre la puerta.',art:['🔔','👹','🚪'],by:'bell,maul!!'},
+ {es:'Ayuda al viajero. ¡Hay leones!',art:['🦁','⛓️','🩹'],by:'lion,injured!'},
+ {es:'Protege el corazón.',art:['❤️','🛡️','💂'],by:'heart,guard!'},
+ {es:'¡Es Apolión! Rompe tres sellos.',art:['🐉','🔥','❄️','⚔️'],by:'apollyon!!!'},
+ {es:'Ayuda al viajero. ¡Viene el agua!',art:['👻','🌊','🏃'],by:'art:r-bigwave,injured!'},
+ {es:'Lanza las piedras y abre la puerta.',art:['🪨','🎯','🚪'],by:'rock,boulder'},
+ {es:'Es hora de cenar. Lleva la comida.',art:['🍞','🍲','🍽️'],by:'bread,soup'},
+ {es:'Lanza la bolsa al aro.',art:['💰','🎯','🎪'],by:'bag,target'},
+ {es:'Busca al testigo y a sus amigos.',art:['⚖️','👪','🚪'],by:'art:w-balanza,cast:fiel!'},
+ {es:'Lleva la medicina al vecino.',art:['💊','🏠','🤲'],by:'medicine,house'},
+ {es:'Maneja el carro sobre los rieles.',art:['🛤️','🪙','⚠️'],by:'art:minecart,coin'},
+ {es:'Empuja el bloque sobre la sal.',art:['🧂','📦','💪'],by:'salt,crate'},
+ {es:'Busca tres letras.',art:['L','U','Z'],by:'firefly,leaves'},
+ {es:'¡Tormenta! Corre con el viajero.',art:['⛈️','🏃','🏠'],by:'storm,house'},
+ {es:'¡Silencio! Busca la llave.',art:['💂','🗝️','🧱'],by:'key,guard!'},
+ {es:'Cuida a las ovejas.',art:['🐑','🔔','⛰️'],by:'sheep,wolf'},
+ {es:'Sube por el reloj.',art:['🕰️','⏳','🧗'],by:'clock,art:e-hourglass'},
+ {es:'Busca la salida.',art:['🪞','🪨','🚪'],by:'mirror,tombdoor'},
+ {es:'Sigue las huellas. No tomes regalos.',art:['👣','🎁','⚠️'],by:'gift,art:w-huella'},
+ {es:'Cava y no te duermas.',art:['⛏️','📦','👀'],by:'art:w-pico,crate'},
+ {es:'Sube y toca la campana.',art:['🌳','🔔','⛰️'],by:'bell,vine'},
+ {es:'Cuida las plantas y la abeja.',art:['🌱','💧','🐝'],by:'bee,plant'},
+ {es:'Busca las tres llaves del río.',art:['🗝️','🌊','🔒'],by:'squareKey,art:r-lockgate'},
+ {es:'Lleva el mensaje al rey.',art:['📜','🔑','👑'],by:'mail,king!'}
+]
 /** Doors inside a level: why the picture changes. */
 export const passages:Record<string,[string,string]>={cellar:['Se abrió el suelo.',''],mirror:['Entras en el mundo del espejo.','Sales del mundo del espejo.'],tunnel:['Bajas por el pozo.','Sales del pozo.']}
-export const coachTalk={won:'¡Lo lograste! Sigue el camino.',secret:'Una sala secreta.',again:'Vuelve a intentarlo.',portal:'Un portal de luz. Escucha la palabra y entra por su puerta.'}
-export const chapter=(id:number)=>{const es=journeyGuide[id][1]+'. '+journeyGuide[id][2];return chapters[id]??{es:coachFixed[es]??es,art:['⭐']}}
+export const coachTalk={won:'¡Lo lograste! Sigue el camino.',secret:'Una sala secreta.',again:'Vuelve a intentarlo.',portal:'Escucha la palabra. Entra por su puerta.'}
+export const chapter=(id:number)=>chapters[id]
 
 const coachGrips:[RegExp,string][]=[
  [/dale la mano|mucho gusto/i,'🤝'],[/inclín|reverencia|arrodíll|saluda al rey|de usted/i,'🙇'],
- [/lanza|al blanco/i,'🎯'],[/agua|cubeta|apaga|riega/i,'💧'],[/gira|caja verde/i,'🌀'],[/deslíza|agách/i,'⏬'],[/hierro|losa|rompe/i,'💥'],[/enciende|luz/i,'💡'],[/llave|abre|arco/i,'🔑'],[/empuja/i,'💪'],[/cava/i,'⛏️'],[/cura|venda/i,'🩹'],
+ [/lanza|al blanco/i,'🎯'],[/agua|cubeta|apaga|riega/i,'💧'],[/gira|caja verde/i,'🌀'],[/deslíza|agách/i,'⏬'],[/hierro|losa|rompe/i,'💥'],[/enciende|luz/i,'💡'],[/llave|abre|arco/i,'🔑'],[/empuja/i,'🫸'],[/cava/i,'⛏️'],[/cura|venda/i,'🩹'],
  [/\bdi\b|saluda|despíd|adiós|reta|\bllamar? al? /i,'👋'],[/compra|vende|elige/i,'🪙'],[/monta/i,'🐴'],[/palanca|tira/i,'🕹️'],[/pan\b/i,'🍞']
 ]
 /** Words that are said with a wave: the button shows it also where one has to choose (it says nothing about which one is right). */
@@ -68,7 +105,7 @@ export function cue(raw:string,word=''):Cue{
  if(/Salta|Rebota|salta el hueco|dos saltos/.test(es)||/^¡Salta|Pulsa ↑/.test(raw))press.push('up')
  if(/Gira|Slide|Slam|Deslíz|Agách/.test(all)&&!/Salta el hueco|salta el hueco/.test(es))press.push(/Gira|Slam/.test(all)?'down':'hold')
  if(/Acción|Pulsa Atrapa|Pulsa Lanza|Cava/.test(raw)&&!press.includes('hold')&&!press.includes('down'))press.push(/Mantén/.test(raw)?'hold':'down')
- return {es,press:[...new Set(press)],grip:gripFor(es)}
+ return {es:coachShort[es]??es,press:[...new Set(press)],grip:gripFor(es)}
 }
 
 // ---- small signs inside the scenes -----------------------------------------------------------------

@@ -4,6 +4,8 @@ export function world(kind:string,...args:any[]){
 }
 /** The app's painter (src/quest/roadart.ts there): the land, the ground, the ledges and every thing as one painted world, side view and road view alike. With it the 3D layer rests. */
 export interface Painter{
+ /** a thing or somebody, its foot at (0,0), as big as fits into w x h */
+ prop(c:CanvasRenderingContext2D,k:string,w:number,h:number,t:number):boolean
  thing(c:CanvasRenderingContext2D,k:string,t:number):boolean
  back(c:CanvasRenderingContext2D,w:number,h:number,road:number,room:number,scroll:number,rise:number):boolean
  far(c:CanvasRenderingContext2D,w:number,y:number,road:number,room:number,scroll:number):boolean

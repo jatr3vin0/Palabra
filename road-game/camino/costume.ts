@@ -12,7 +12,7 @@ export function outfitMenu(id:number){
  loadPilgrim(JSON.parse(document.getElementById('sheets')!.textContent!)).then(()=>{dressed=true}).catch(()=>{menu.hidden=true})
 }
 /** One drawing of the hero. `wave`: seconds since the arm went up (the open hand swings). */
-export type Pose={view:'side'|'act'|'rear'|'front',f:number,wave?:number}
+export type Pose={view:'side'|'act'|'rear'|'front',f:number,wave?:number,/** the big painting of him standing still (chapter cards) */stand?:boolean}
 /** The app's own painted hero (all six armor pieces, boy or girl): when it is there it draws every road's hero. False = still loading. */
 export const dress:{paint:null|((c:CanvasRenderingContext2D,p:Pose,t:number)=>boolean)}={paint:null}
 /** Paints it. While the picture is still on its way nothing is drawn: a hero who changes his face is worse than one who appears. The old drawn figure never steps in (it did after 4 s on a slow phone, and stayed for the whole road). */
@@ -84,7 +84,7 @@ const GESTURES:Record<string,{long?:number,holds?:boolean,pose:(age:number,back:
  '👋':{long:1.25,pose:age=>({view:'side',f:15,wave:age})},
  '🤝':{long:.8,pose:()=>({view:'act',f:5})},'🙇':{long:.8,pose:()=>({view:'act',f:15})},
  '🩹':{holds:true,pose:()=>({view:'act',f:0})},'⛏️':{pose:age=>({view:'act',f:age%.44<.2?0:1})},'🕹️':{holds:true,pose:()=>({view:'act',f:7})},
- '💪':{holds:true,pose:()=>({view:'act',f:6})},'💥':{pose:()=>({view:'act',f:6})},'💡':{pose:()=>({view:'act',f:12})},'🐴':{pose:()=>({view:'act',f:3})},
+ '🫸':{holds:true,pose:()=>({view:'act',f:6})},'💥':{pose:()=>({view:'act',f:6})},'💡':{pose:()=>({view:'act',f:12})},'🐴':{pose:()=>({view:'act',f:3})},
  '⏬':{holds:true,pose:(_,back)=>back?{view:'rear',f:9}:{view:'side',f:9}},'🌀':{pose:()=>({view:'act',f:4})}
 }
 const REACH={pose:():Pose=>({view:'act',f:5})} // everything else is done with the hand: take, give, open, throw, pour, touch
