@@ -8,6 +8,10 @@ bajo_2,bajo,short,"The arrow marks a short man. “Low, under” and the cat und
 comprar,comprar,buy,“Did you decide to buy” leaves the purchase open. Compraste says it happened.,1,Which shoes did you end up buying?,454,Sentence
 sala,sala,living room,“Classroom” conflicts with the living room and sofa.,1,Some kids came into the living room.,456,Sentence
 reina,reina,queen,Meeting the queen adds an introduction that haber visto does not imply.,1,I remember seeing the queen.,500,Sentence
+vecino,vecino,neighbor,Ser amigo means being a friend. Being friendly is different.,1,Sé amable con tus vecinos. / Be friendly to your neighbors.,526,Sentence
+sentar,sentar,sit,The girl seats herself. Sentar alone normally means seating someone else.,1,"Teach sentarse, “to sit down.”",598,Word or meaning
+ayer,ayer,today,“Too hot” adds excess to muy caliente.,1,The water was very hot yesterday.,615,Sentence
+cuerno,cuerno,bull head,The arrow lands on the bull’s hair between the horns.,1,Move the arrowhead onto one horn and fade the forehead.,678,Picture
 hola,hola,hello,Hola and saluda both show the same boy waving hello.,2,Keep them out of the same picture choices. Teach saluda with the command in context.,12,Look-alike
 barro,barro,mud,Barro and pisa both show a brown boot in mud.,2,Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa.,22,Look-alike
 elige,elige,choose,Two stacked scenes shrink the check mark and the pointing hand to dots on a phone.,2,Crop to the top choice and enlarge it.,70,Picture
@@ -22,6 +26,7 @@ yelmo,yelmo,helmet,Yelmo and el casco are mirror-like silver helmets with red pl
 camara,cámara,camera,Foto and cámara both feature a large camera. The printed photo is tiny.,2,Crop foto to its printed portrait. Keep cámara.,290,Look-alike
 conejo,conejo,rabbit,“A rabbit has long ears” changes plural to singular and grandes to long.,2,Rabbits have big ears.,311,Sentence
 atras,atrás,far,Atrás and adelante have the same up-right arrow. The distant figure looks like a destination.,2,Keep the boy facing right and move the arrow behind him pointing left.,324,Look-alike
+anos,años,seasons,Años and año both show one cycle of four seasons.,2,Use the same calendar for both and test number in a sentence.,329,Look-alike
 hace_frio,hace frío,cold,Hace frío and frío show the identical shivering child.,2,Keep the art and separate the two in picture rounds.,333,Look-alike
 taza,taza,coffee,Taza and café are both steaming cups of coffee.,2,Remove the liquid and steam from taza. Keep its blue handle and saucer.,352,Look-alike
 abrir,abrir,open,Abrir and abre use the same girl opening the door.,2,Keep the art. Test the command separately from the infinitive.,358,Look-alike
@@ -33,3 +38,39 @@ escalera,escalera,ladder,The example uses stairs while the art shows a ladder.,2
 cuanto,cuánto,how many,Countable candies suggest cuántos. The example asks a price.,2,Replace the jar with the gift from regalo and put the question mark on a price tag.,486,Picture
 maestro,maestro,teach,Maestro and profesor both show a teacher pointing at a chalkboard.,2,Accept either or keep them apart.,494,Look-alike
 alumno,alumno,student,Alumno and estudiante both show a pupil with backpack and books.,2,Accept either or keep them apart.,495,Look-alike
+sobre,sobre,tail,The arrow points to the cat’s tail instead of the relation to the box.,2,Move the tip to where the paws touch the top.,508,Picture
+come,come,eat,come and comer share the same sandwich picture.,2,Keep the art and separate these answers in picture rounds.,513,Look-alike
+jugamos,jugamos,play,jugamos and jugar share the same ball toss picture.,2,Keep the art and separate these answers in picture rounds.,515,Look-alike
+recto,recto,straight,“Sigue recto esta calle” mixes two ways of giving directions.,2,Sigue recto por esta calle. / Go straight along this street.,516,Sentence
+escribe,escribe,write,escribe and escribir share the same writing hand picture.,2,Keep the art and separate these answers in picture rounds.,519,Look-alike
+ver,ver,look,ver and vio share the same spyglass picture.,2,Keep the art and separate these answers in picture rounds.,542,Look-alike
+venir,venir,come,venir and ven share the same puppy picture.,2,Keep the art and separate these answers in picture rounds.,547,Look-alike
+querer,querer,cookie please,Te quiero expresses love while the girl wants a cookie.,2,Quiero una galleta. / I want a cookie.,550,Sentence
+trabajar,trabajar,jobs,trabajar and trabajo share the same three workers picture.,2,Keep the art and separate these answers in picture rounds.,555,Look-alike
+esperar,esperar,wait,esperar and espera share the same hourglass picture.,2,Keep the art and separate these answers in picture rounds.,556,Look-alike
+entrar,entrar,enter,entrar and entra share the same doorway picture.,2,Keep the art and separate these answers in picture rounds.,559,Look-alike
+subir,subir,up,subir and sube share the same staircase picture.,2,Keep the art and separate these answers in picture rounds.,560,Look-alike
+bajar,bajar,down,bajar and baja share the same descending boy picture.,2,Keep the art and separate these answers in picture rounds.,561,Look-alike
+buscar,buscar,search,buscar and busca share the same rug search picture.,2,Keep the art and separate these answers in picture rounds.,562,Look-alike
+llevar,llevar,carry,llevar and lleva share the same crate picture.,2,Keep the art and separate these answers in picture rounds.,565,Look-alike
+tomar,tomar,take,tomar and toma share the same apple picture.,2,Keep the art and separate these answers in picture rounds.,567,Look-alike
+mirar,mirar,look,mirar and mira share the same pointing boy picture.,2,Keep the art and separate these answers in picture rounds.,574,Look-alike
+escuchar,escuchar,listen,escuchar and escucha share the same listening girl picture.,2,Keep the art and separate these answers in picture rounds.,575,Look-alike
+ensenar,enseñar,plant,Both people are planting. The lesson about teaching Spanish has no clear teacher in the scene.,2,Use the teacher demonstrating at the board from clase.,577,Picture
+contestar,contestar,correct,The girl answers in class. The example uses the telephone sense.,2,La niña contesta la pregunta. / The girl answers the question.,579,Sentence
+bebe,bebe,drink,bebe and beber share the same water glass picture.,2,Keep the art and separate these answers in picture rounds.,589,Look-alike
+lee,lee,read,lee and leer share the same reading girl picture.,2,Keep the art and separate these answers in picture rounds.,590,Look-alike
+romper,romper,break,romper and rompe share the same broken plate picture.,2,Keep the art and separate these answers in picture rounds.,602,Look-alike
+volar,volar,fly,volar and vuela share the same flying dove picture.,2,Keep the art and separate these answers in picture rounds.,607,Look-alike
+orar,orar,pray,orar and ora share the same bedside prayer picture.,2,Keep the art and separate these answers in picture rounds.,610,Look-alike
+ayer,ayer,today,The arrow marks a sunlit day without identifying today. It looks like hoy.,2,Put the circle from hoy on the middle page and point to the previous page.,615,Picture
+ultimo,último,first,The bright duckling is leftmost and nearest. The direction of the line is hard to see.,2,Reuse the podium from segundo with the arrow and color on third place.,630,Picture
+delgado,delgado,thin,delgado and flaco share the same thin man picture.,2,Keep the art and separate these answers in picture rounds.,633,Look-alike
+facil,fácil,light,A floating feather suggests light weight. The book example means easy to understand.,2,Reuse the math scene from difícil with one simple sum and the smile from feliz.,634,Picture
+pobre,pobre,poor,Su pobre perro expresses pity. The picture shows lack of money.,2,La familia es pobre. / The family is poor.,639,Sentence
+contento,contento,happy,contento and feliz share the same smiling girl picture.,2,Keep the art and separate these answers in picture rounds.,648,Look-alike
+vive,vive,visit,vive and vivir share the same house visit picture.,2,Keep the art and separate these answers in picture rounds.,661,Look-alike
+duermo,duermo,sleep,duermo and dormir share the same sleeping boy picture.,2,Keep the art and separate these answers in picture rounds.,664,Look-alike
+cuarto,cuarto,room,The room illustrates cuarto as a place. The time expression uses a quarter.,2,El cuarto tiene una ventana. / The room has a window.,730,Sentence
+quieres,quieres,please,quieres and querer share the same cookie picture.,2,Keep the art and separate these answers in picture rounds.,738,Look-alike
+aprende,aprende,learn,aprende and aprender share the same book and light bulb picture.,2,Keep the art and separate these answers in picture rounds.,744,Look-alike

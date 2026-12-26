@@ -1,15 +1,15 @@
 # Palabra word review
 
-**500 of 5,000 checked** · 488 pictures · 12 text-only cards · 319 available examples, including 64 pending corrections.
+**750 of 5,000 checked** · 723 pictures · 27 text-only cards · 497 available examples, including 112 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 34 faults on 34 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 75 faults on 74 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 9 | 25 | 0 |
+| 13 | 62 | 0 |
 
 
-Word or meaning 3 · Sentence 10 · Picture 5 · Look-alike 16 · Artwork 0
+Word or meaning 4 · Sentence 17 · Picture 11 · Look-alike 43 · Artwork 0
 
 ## Highest priority
 
@@ -24,6 +24,10 @@ Word or meaning 3 · Sentence 10 · Picture 5 · Look-alike 16 · Artwork 0
 | 454 | comprar | 1 | “Did you decide to buy” leaves the purchase open. Compraste says it happened. | Which shoes did you end up buying? |
 | 456 | sala | 1 | “Classroom” conflicts with the living room and sofa. | Some kids came into the living room. |
 | 500 | reina | 1 | Meeting the queen adds an introduction that haber visto does not imply. | I remember seeing the queen. |
+| 526 | vecino | 1 | Ser amigo means being a friend. Being friendly is different. | Sé amable con tus vecinos. / Be friendly to your neighbors. |
+| 598 | sentar | 1 | The girl seats herself. Sentar alone normally means seating someone else. | Teach sentarse, “to sit down.” |
+| 615 | ayer | 1 | “Too hot” adds excess to muy caliente. | The water was very hot yesterday. |
+| 678 | cuerno | 1 | The arrow lands on the bull’s hair between the horns. | Move the arrowhead onto one horn and fade the forehead. |
 | 12 | hola | 2 | Hola and saluda both show the same boy waving hello. | Keep them out of the same picture choices. Teach saluda with the command in context. |
 | 22 | barro | 2 | Barro and pisa both show a brown boot in mud. | Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa. |
 | 70 | elige | 2 | Two stacked scenes shrink the check mark and the pointing hand to dots on a phone. | Crop to the top choice and enlarge it. |
@@ -38,6 +42,7 @@ Word or meaning 3 · Sentence 10 · Picture 5 · Look-alike 16 · Artwork 0
 | 290 | cámara | 2 | Foto and cámara both feature a large camera. The printed photo is tiny. | Crop foto to its printed portrait. Keep cámara. |
 | 311 | conejo | 2 | “A rabbit has long ears” changes plural to singular and grandes to long. | Rabbits have big ears. |
 | 324 | atrás | 2 | Atrás and adelante have the same up-right arrow. The distant figure looks like a destination. | Keep the boy facing right and move the arrow behind him pointing left. |
+| 329 | años | 2 | Años and año both show one cycle of four seasons. | Use the same calendar for both and test number in a sentence. |
 | 333 | hace frío | 2 | Hace frío and frío show the identical shivering child. | Keep the art and separate the two in picture rounds. |
 | 352 | taza | 2 | Taza and café are both steaming cups of coffee. | Remove the liquid and steam from taza. Keep its blue handle and saucer. |
 | 358 | abrir | 2 | Abrir and abre use the same girl opening the door. | Keep the art. Test the command separately from the infinitive. |
@@ -49,12 +54,23 @@ Word or meaning 3 · Sentence 10 · Picture 5 · Look-alike 16 · Artwork 0
 | 486 | cuánto | 2 | Countable candies suggest cuántos. The example asks a price. | Replace the jar with the gift from regalo and put the question mark on a price tag. |
 | 494 | maestro | 2 | Maestro and profesor both show a teacher pointing at a chalkboard. | Accept either or keep them apart. |
 | 495 | alumno | 2 | Alumno and estudiante both show a pupil with backpack and books. | Accept either or keep them apart. |
+| 508 | sobre | 2 | The arrow points to the cat’s tail instead of the relation to the box. | Move the tip to where the paws touch the top. |
+| 513 | come | 2 | come and comer share the same sandwich picture. | Keep the art and separate these answers in picture rounds. |
+| 515 | jugamos | 2 | jugamos and jugar share the same ball toss picture. | Keep the art and separate these answers in picture rounds. |
+| 516 | recto | 2 | “Sigue recto esta calle” mixes two ways of giving directions. | Sigue recto por esta calle. / Go straight along this street. |
+| 519 | escribe | 2 | escribe and escribir share the same writing hand picture. | Keep the art and separate these answers in picture rounds. |
+| 542 | ver | 2 | ver and vio share the same spyglass picture. | Keep the art and separate these answers in picture rounds. |
+| 547 | venir | 2 | venir and ven share the same puppy picture. | Keep the art and separate these answers in picture rounds. |
+| 550 | querer | 2 | Te quiero expresses love while the girl wants a cookie. | Quiero una galleta. / I want a cookie. |
+| 555 | trabajar | 2 | trabajar and trabajo share the same three workers picture. | Keep the art and separate these answers in picture rounds. |
+| 556 | esperar | 2 | esperar and espera share the same hourglass picture. | Keep the art and separate these answers in picture rounds. |
+| 559 | entrar | 2 | entrar and entra share the same doorway picture. | Keep the art and separate these answers in picture rounds. |
 
 ## How I checked
 
 I used the game’s ALL_WORDS order at `802e6f61`. It combines 183 duplicate entries, leaving 5,000. CSV IDs come from vocab5000. I used the final picture and English chosen by words.ts, including inherited pictures and curriculum overrides. I matched pending examples by Spanish spelling. A blank example or text-only card is outside the corresponding check.
 
-I saved guesses from numbered, shuffled sheets before matching them to the answers. These are my estimates of what a child might say. I compared small versions side by side and reopened suspected problems large. I reviewed positions 1–500 twice. Pairs flag possible confusion if offered together. The game may already separate some of them.
+I saved guesses from numbered, shuffled sheets before matching them to the answers. These are my estimates of what a child might say. I compared small versions side by side and reopened suspected problems large. I reviewed positions 1–750 twice. Pairs flag possible confusion if offered together. The game may already separate some of them.
 
 ## Blind notes
 
@@ -559,4 +575,246 @@ Sheet # · first impression · teaching position
 238 · long · 419<br>
 239 · 19 · 344<br>
 240 · ready · 322<br>
+</details>
+
+<details>
+<summary>501–750 · 235 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · brave · 641<br>
+2 · more · 621<br>
+3 · small · 665<br>
+4 · glasses · 715<br>
+5 · under · 509<br>
+6 · learn · 744<br>
+7 · lift · 599<br>
+8 · jobs · 555<br>
+9 · wind · 689<br>
+10 · today · 615<br>
+11 · thin · 633<br>
+12 · earth · 692<br>
+13 · plaza · 749<br>
+14 · beans · 702<br>
+15 · bull · 675<br>
+16 · soft · 637<br>
+17 · soda · 710<br>
+18 · ball · 733<br>
+19 · back · 537<br>
+20 · fish · 649<br>
+21 · little food · 624<br>
+22 · Mexican · 737<br>
+23 · rich · 638<br>
+24 · hear · 543<br>
+25 · call · 573<br>
+26 · fight · 608<br>
+27 · bone · 532<br>
+28 · shadow · 691<br>
+29 · idea · 580<br>
+30 · leave · 558<br>
+31 · search · 562<br>
+32 · promise · 643<br>
+33 · first · 630<br>
+34 · hammer · 722<br>
+35 · walk · 520<br>
+36 · yes · 581<br>
+37 · axe · 726<br>
+38 · trumpet · 736<br>
+39 · wake · 597<br>
+40 · travel · 606<br>
+41 · toothache · 530<br>
+42 · turn · 524<br>
+43 · sand · 688<br>
+44 · relax · 609<br>
+45 · lots · 623<br>
+46 · eat · 511<br>
+47 · second · 629<br>
+48 · knee · 535<br>
+49 · grow · 660<br>
+50 · happy · 648<br>
+51 · boy · 663<br>
+52 · hatch · 571<br>
+53 · pineapple · 697<br>
+54 · young · 586<br>
+55 · mango · 698<br>
+56 · prince · 501<br>
+57 · cucumber · 701<br>
+58 · hard · 636<br>
+59 · wheel · 728<br>
+60 · learn · 576<br>
+61 · blood · 531<br>
+62 · scarf · 713<br>
+63 · adult · 742<br>
+64 · dolphin · 656<br>
+65 · pray · 610<br>
+66 · wine · 711<br>
+67 · wall · 743<br>
+68 · dream · 645<br>
+69 · butter · 704<br>
+70 · thread · 721<br>
+71 · pinch · 541<br>
+72 · play · 515<br>
+73 · confused · 635<br>
+74 · dog · 566<br>
+75 · pocket · 718<br>
+76 · nails · 723<br>
+77 · between · 510<br>
+78 · nobody · 747<br>
+79 · hot pepper · 708<br>
+80 · guitar · 735<br>
+81 · plant · 577<br>
+82 · listen · 575<br>
+83 · far · 507<br>
+84 · farm · 682<br>
+85 · toys · 732<br>
+86 · sit · 598<br>
+87 · motor · 729<br>
+88 · owl · 677<br>
+89 · week · 611<br>
+90 · take · 567<br>
+91 · write · 519<br>
+92 · whale · 657<br>
+93 · enter · 559<br>
+94 · arrive · 557<br>
+95 · break · 602<br>
+96 · go · 583<br>
+97 · chocolate · 709<br>
+98 · thief · 504<br>
+99 · dinner · 694<br>
+100 · mountains · 724<br>
+101 · crocodile · 672<br>
+102 · put · 568<br>
+103 · war · 642<br>
+104 · wing · 680<br>
+105 · train dog · 512<br>
+106 · friends · 505<br>
+107 · butterfly · 617<br>
+108 · shark · 671<br>
+109 · neck · 539<br>
+110 · tongue · 540<br>
+111 · home · 658<br>
+112 · thirsty · 647<br>
+113 · fat · 631<br>
+114 · cookie please · 550<br>
+115 · pretty · 741<br>
+116 · visit · 569<br>
+117 · lie · 644<br>
+118 · money · 527<br>
+119 · tail · 508<br>
+120 · pear · 695<br>
+121 · travel · 750<br>
+122 · family · 666<br>
+123 · fox · 652<br>
+124 · draw · 605<br>
+125 · bride · 591<br>
+126 · come · 547<br>
+127 · question · 578<br>
+128 · fly · 607<br>
+129 · love · 745<br>
+130 · go · 670<br>
+131 · smoke · 690<br>
+132 · go · 546<br>
+133 · look · 574<br>
+134 · straight · 516<br>
+135 · sleep · 664<br>
+136 · thin · 632<br>
+137 · seeds · 687<br>
+138 · swap · 627<br>
+139 · tiger · 650<br>
+140 · read · 590<br>
+141 · shoulder · 536<br>
+142 · pillow · 731<br>
+143 · medicine · 529<br>
+144 · eat · 513<br>
+145 · jungle · 683<br>
+146 · how many · 748<br>
+147 · carry · 565<br>
+148 · correct · 579<br>
+149 · caterpillar · 618<br>
+150 · cut · 603<br>
+151 · near · 506<br>
+152 · calendar · 612<br>
+153 · think · 553<br>
+154 · visit · 661<br>
+155 · line · 679<br>
+156 · camel · 595<br>
+157 · princess · 502<br>
+158 · soldier · 503<br>
+159 · in front · 584<br>
+160 · fly · 654<br>
+161 · valley · 684<br>
+162 · breakfast · 693<br>
+163 · coconut · 699<br>
+164 · manger · 596<br>
+165 · help · 554<br>
+166 · my ball · 669<br>
+167 · roots · 686<br>
+168 · tooth · 533<br>
+169 · wolf · 651<br>
+170 · lettuce · 700<br>
+171 · look · 542<br>
+172 · minute · 614<br>
+173 · pepper · 703<br>
+174 · balloons · 594<br>
+175 · ham · 705<br>
+176 · goat · 676<br>
+177 · eagle · 653<br>
+178 · doll · 734<br>
+179 · lose · 564<br>
+180 · early · 619<br>
+181 · peach · 696<br>
+182 · stomach · 538<br>
+183 · branch · 685<br>
+184 · that · 659<br>
+185 · grave · 570<br>
+186 · tortilla · 706<br>
+187 · wait · 556<br>
+188 · button · 717<br>
+189 · down · 561<br>
+190 · seller · 600<br>
+191 · drink · 585<br>
+192 · love · 523<br>
+193 · needle · 720<br>
+194 · rug · 668<br>
+195 · less · 622<br>
+196 · light · 634<br>
+197 · found · 563<br>
+198 · beside · 587<br>
+199 · girl · 739<br>
+200 · poor · 639<br>
+201 · umbrella · 716<br>
+202 · taco · 707<br>
+203 · ant · 655<br>
+204 · talk · 544<br>
+205 · glove · 712<br>
+206 · room · 730<br>
+207 · give · 548<br>
+208 · up · 560<br>
+209 · bull head · 678<br>
+210 · friends · 525<br>
+211 · fabric · 719<br>
+212 · choose · 667<br>
+213 · year · 613<br>
+214 · please · 738<br>
+215 · drink · 589<br>
+216 · pay · 601<br>
+217 · squirrel · 674<br>
+218 · all · 625<br>
+219 · love · 572<br>
+220 · giraffe · 673<br>
+221 · courtyard · 740<br>
+222 · paint · 604<br>
+223 · behind · 514<br>
+224 · bag · 714<br>
+225 · neighbor · 526<br>
+226 · no · 582<br>
+227 · finger · 534<br>
+228 · nothing · 626<br>
+229 · nest · 681<br>
+230 · hungry · 646<br>
+231 · jobs · 528<br>
+232 · first · 628<br>
+233 · rope · 727<br>
+234 · exit · 640<br>
+235 · shovel · 725<br>
 </details>
