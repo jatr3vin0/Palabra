@@ -24,7 +24,7 @@
 | 22 La Cueva a la Salida del Valle | ✓ | review | — | — | ea73724f | 4·3·4·6·7·5 | 9·9·8·8·8·8 | 23/25 |
 | 23 La Posada de Gayo | ✓ | review | — | — | 5e234600 | 4·3·4·5·7·5 | 9·9·8·9·8·8 | 23/24 |
 | 24 La Feria de la Vanidad | ✓ | review | — | — | cd806192 | 3·3·4·6·6·5 | 9·9·8·9·8·8 | 22/24 |
-| 25 El Tribunal de la Feria | ✓ | — | — | — | dc9c07a6 | — | — | 21/25 |
+| 25 El Tribunal de la Feria | ✓ | review | — | — | 44bcfe7d | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 21/25 |
 | 26 La Casa de Mnasón | ✓ | — | — | — | dc9c07a6 | — | — | 20/25 |
 | 27 La Mina de Plata de Demas | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
 | 28 El Pilar de Sal | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
@@ -485,11 +485,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The papers scatter into white doves above the court.
 - Replay — Try the passage beneath the stairs and reach for shards above the benches.
 - Before — 329 s. Grand chamber, same balloon rescue as the fair. A separate throwing challenge hit during its own instruction. The original hammer repeated until the jump was timed exactly.
+- After — 228–229 s. Jump over a trail of stars. The last ripple waits for late thumbs. Medicine arrives just after the delivery line. The hammer strikes above the last five choices.
+- Checks — 92 scripts, 6 matching wins, 18 guessing losses after the article fix, 6 wild runs, rotation, WebKit and both touch runs. Two films and close views of the jump and release.
+- 1–3 — The doctor stands out. Guessing runs ran out of hearts. A missed jump leaves the star at his feet.
+- 4–6 — All 25 heard at least three times. Speech 28%. The judge and gallery fit. Some food errands still feel incidental.
+- 7–9 — The hammer lifts him over the court. Five scrolls become birds. The hammer against the ornate gold scales could be bolder.
+- 10–12 — Hero stays clear, 68 px minimum. Short bars. I would go back for the high shards.
+- Open — Compare the court palette beside the fair. Check overnight recall with a family.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Missed la fiebre returned as fiebre with the same learning id | 25 and other article variants | link.ts preserves the spoken form on a gate retry without changing the engine draw | road-fair seed 23 left, road-landing forced gate retry |
 | Hand lit in wrong lane but did nothing at ayer | running roads | Bind a nearby tap to one press and line up without holding the brake. First attempt delayed el guardia on 1. | paired from three lanes, 976 tasks, wild seed 23 and road 1 |
 | Travelling stall or ball hit a correct choice | 24 | Move both outside the lane in vista.ts and match contact in route.ts. | road-ear, road-landing |
 | Trays struck the same delivery repeatedly | 23 | side.ts collects a dish once and respects enemy slowdown. Draw the whole sweep. | paired, road-landing, road-ear |
