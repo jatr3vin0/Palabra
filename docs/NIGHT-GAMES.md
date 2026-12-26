@@ -2,7 +2,7 @@
 
 | Game | R1 | R2 | R3 | R4 | Last commit subject |
 | --- | --- | --- | --- | --- | --- |
-| conecta | ✓ | | | | conecta: own sounds, clean field |
+| conecta | ✓ | ✓ | | | conecta: ten different levels, power a city by rail |
 | parejas | ✓ | | | | parejas: own sounds, clean field |
 | bandejas | ✓ | | | | bandejas: own sounds, clean field |
 | aviones | ✓ | | | | aviones: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- scripts/qa/phone-check.cjs:419 fetches pictos/s5.webp. Stock run aborts before opening a game because this retired picture returns 404 even with the manifest present. Select a published picture from the current index. For R2 phone results I ran a temporary copy outside the checkout pointing only this preflight at pictos/s1100.webp (HTTP 200 image/webp). All browser assertions unchanged.
 
 - Crucigrama also reproduces games/screen.ts:199,282–283 and games/coach.ts:158 confirmation overlap. WebKit landscape la venda and oficina cover the green strip. Inspector also caught mucho gusto at 192,138 in portrait. Check both orientations when sizing the shared strip.
 
@@ -137,3 +139,26 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **excava** Matched stride to digging, walking and carrying. Pump respects tapped direction. Reused pathfinding buffers, extended quake warnings, enlarged bins. Added rock, tunnel, pump and rescue cues. WebKit L10 silla triggered marked faults and warning rocks. 28 contract cases, six clean inspections.
 - **hamburguesa** Separated chopping, climbing, pepper and plates from answer sounds. Spaced optional speech away from tickets. Painted snack bonuses, larger pictures and stationary-only chute focus. WebKit L6 siete scored and the stack cascaded. Ten sheet FAST cleared. Regenerated art preload, which also indexes quoted sound names matching art. 28 contract cases, six clean inspections.
 - **crucigrama** Removed the answer-tracing hand and duplicate partial strings. Lava waits for a letter and stays behind the word. Wheel pauses for a drag. Two larger rows fit landscape. Letter, undo, landing and ember sounds. WebKit me llamo, la venda and L10 oficina scored. 28 contract passes, ten sheet clear of FAST. Four of six inspections flagged shared confirmation overlap only, see For Claude.
+
+## Round two
+
+### Conecta
+
+Before changing it I played the first two calls by touch and inspected WebKit play through wins and losses in both orientations at 1, 5 and 10. A release could carry a tap round an extra bend. The yellow cursor impersonated the starting point. A celebration hid the next picture, and the same green pavement and skyline survived through level 10. Three wrong presses could end the game almost together. I considered a timed chase, moving endpoints, and fixed street maps with working relay stations. I chose stations because the child can listen and plan without a moving target. Route power across ten settlements and watch a light train revive the town.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Light the town with three horizontal feeds | Yes | 64 | 3 |
+| 2 | Four vertical feeds between lagoon docks | Yes | 61 | 3 |
+| 3 | Windmill spiral with one-way entries | Yes | 81 | 3 |
+| 4 | Waterworks relays power the next stretch | Yes | 82 | 3 |
+| 5 | Folded castle streets, clean-board reward and royal arrival | Yes | 82 | 3 |
+| 6 | Mine sidings and a spare picture | Yes | 82 | 3 |
+| 7 | Snow repairs with paired directional switches | Yes | 103 | 3 |
+| 8 | Two battery stops on volcanic loops | Yes | 103 | 3 |
+| 9 | Night city with three-switch turns | Yes | 102 | 3 |
+| 10 | Split switches and a train into the golden gate | Yes | 103 | 3 |
+
+One tap now reaches one bend, with express power from batteries. Tap again to keep laying track. The train and town show earned progress. A short breaker delay buffers the next choice. Removed the idle cursor. A legitimate hand-drawn detour could block the next line. Reproduced the detour in WebKit, rotated, then verified automatic rerouting preserved all three credits with zero mistakes. Checked 1,094 grid edges on 43 boards. Switches, charge, train and festival bell follow their events. Neither ten sheet reported FAST.
+
+Times above use contract A. Portrait and armored landscape passed 80 cases each. The deliberate wrong player now cycles over the actual route count because level 1 has three lines. WebKit taps and phone checks passed 10/10 each. No careless wins. Both inspector sets, no-picture and stretch clean. Reviewed both ten sheets, WebKit phone captures (preflight substitution above), normal-speed victories and defeats both ways at 1/5/10 and the final train crossing. The first board can still be solved by repeating taps once the correct destination is known. Check how often people choose to trace instead in R3.

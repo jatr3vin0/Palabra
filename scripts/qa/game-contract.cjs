@@ -815,7 +815,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       } else if (id === "conecta") {
         const { cursor, request, live, route, paths, paid, wait, size, age } = state;
         if (wait <= 0 && frames % 3 === 0 && age >= 4) {
-          const k = live >= 0 ? live : blind ? (lane === 2 ? paid.findLastIndex((x) => !x) : paid.findIndex((x) => !x)) : wrong ? (request + 1) % 4 : request;
+          const k = live >= 0 ? live : blind ? (lane === 2 ? paid.findLastIndex((x) => !x) : paid.findIndex((x) => !x)) : wrong ? (request + 1) % route.length : request;
           if (k >= 0) {
             const j = route[k][live < 0 ? 0 : paths[k].length];
             input(
