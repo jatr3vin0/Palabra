@@ -241,3 +241,23 @@ for(const index of [0,1]){
  assert.equal(s.n,16+index)
  assert.equal(s.deaths,0)
 }
+
+// Even at full reach, a tethered lion cannot touch the centre or
+// interrupt a run to a first target. Check each side of every pass.
+{
+ const lions=entries.find(c=>c.id===17)
+ let tries=0
+ for(const p of run(lions,1,()=>{}).prides){
+  for(const x of [0,p.side*.75,p.side*1.62]){
+   const g=run(lions,1,()=>{}),{s}=g,n=Math.floor(p.z/length),phase=p.z%length===4?0:1
+   Object.assign(s,{n,phase,paired:true,engaged:true,halo:0,quiet:0,x,z:p.z,mask:0})
+   while(g.paw(p)<.98)s.enemyTime+=.02
+   const lives=s.lives
+   g.step(1/120,0)
+   assert(s.z>=p.z,'knocked back '+n)
+   assert.equal(s.lives,lives-Number(phase===1&&Math.abs(x)>1.22&&!['shield','smash'].includes(g.goal()?.move)),'lion at '+p.z+' x='+x)
+   tries++
+  }
+ }
+ assert.equal(tries,105)
+}

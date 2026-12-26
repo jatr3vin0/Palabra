@@ -389,11 +389,14 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    const high=s.n>=10&&s.n<15&&Math.abs(s.x)<.7||s.n>=15&&dist>12&&dist<19&&s.x<-.85;
    s.loft=high?.78:0;
    for(const p of prides){
+    // Watchful promises a safe centre. The first lion of each
+    // pair also stops short of the run into the chosen object.
+    if(s.paired&&(s.x*p.side<1.22||!s.phase&&p.z%length===4))continue
     if(Math.abs(p.z-s.z)>.5||p.spent||high||s.y>.44||s.x*p.side<-.34||paw(p)<.54)continue;
     p.spent=true;
     if(s.quiet||s.mask){flash('¡A salvo!');s.quiet=0}
     else if(contact('León · Salta o cambia de lado',p.z)){
-     s.hit=.45;s.slow=1.3;s.z-=1.5;if(!s.engaged)s.coins=Math.max(0,s.coins-2);flash(s.engaged?'Espera en el hueco':'Espera en el hueco · −2');send('buzz')
+     s.hit=.45;s.slow=1.3;if(!s.paired)s.z-=1.5;if(!s.engaged)s.coins=Math.max(0,s.coins-2);flash(s.engaged?'Espera en el hueco':'Espera en el hueco · −2');send('buzz')
     }
     if(s.done)return
    }
