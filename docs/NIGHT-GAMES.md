@@ -7,7 +7,7 @@
 | bandejas | ✓ | ✓ | ⚠ | | bandejas: protect outgoing deliveries and earn hearts from market sales |
 | aviones | ✓ | ✓ | ✓ | | aviones: lead the flagship and rescue a lost pilot |
 | piedras | ✓ | ✓ | ✓ | | piedras: light the next raft prize and bank a rescue |
-| simon | ✓ | ✓ | | | simon: ten different levels, hold the bridge with an ordered drum reply |
+| simon | ✓ | ✓ | ✓ | | simon: show buffered beats and reward a clean comeback phrase |
 | frases | ⚠ | ⚠ | | | frases: ten different levels, ring the crossing bell to brace the next bridge |
 | ahorcado | ⚠ | ⚠ | | | ahorcado: ten different levels, spell the rescue and land the balloon on a moving deck |
 | laberinto | ✓ | ⚠ | | | laberinto: ten different levels, break the final seal |
@@ -1648,3 +1648,7 @@ A fifth-choice miss run lost all three hearts by rescue 12 on L10. After the las
 ### piedras
 
 Picking pictures alone lost at 5/8, 4/12 and 5/16. The first raft needs a clear invitation to steer. Added a pulse and dotted wake to the closest prize only after takeoff. Six pickups and a shield can restore one lost heart on the next correct landing, synchronized with the HUD. Tapped the closest painted prize between words. L1/5/10 wins in 77/99/109 s, 3/2/1 hearts, 1/2/3 misses. Reviewed both sheets, no FAST, 28 contracts passed.
+
+### simon
+
+A third miss ended the palace at 12/16. A complete phrase of three or more after a loss now restores one heart once. A blue rim counts buffered strikes without revealing their correctness. Replayed the spoken sequence from say events after the hand signal, tapping the current drum centers. This avoids a stale last caption being read twice. L1/5/10 wins 46/66/92 s with 3/2/1 hearts and 1/2/3 errors. Both sheets, no FAST, 28 contracts passed.

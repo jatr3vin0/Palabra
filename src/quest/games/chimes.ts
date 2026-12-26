@@ -84,6 +84,8 @@ export function chimes(c: GameCtx) {
     ["ruins", "brick", "platstone", "gemviolet"],
     ["palace", "marble", "platbrass", "gemyellow"],
   ][level - 1];
+  const startingHearts = c.lives;
+  let encore = 0, restored = false;
   let ward = false, wardFlash = 0, cadence = 0, hitPause = 0;
   const seats = [0, 1, 2, 3];
   const early: number[] = [];
@@ -176,6 +178,13 @@ export function chimes(c: GameCtx) {
     const ok = round.options[i] === word;
     // The clash is at the bridge. Keep the correction there while
     // the struck drum reacts below and the next pictures stay readable.
+    // A complete three-beat phrase after a miss brings the drummer back.
+    if (ok && index + 1 === seq.length && seq.length >= 3 && !restored && c.lives < startingHearts) {
+      restored = true;
+      encore = 1;
+      c.lives++;
+      c.sfx("power", { vol: 0.5 });
+    }
     c.answer(ok, 360, 433, word);
     flash = i;
     failed = !ok;
@@ -229,6 +238,7 @@ export function chimes(c: GameCtx) {
       hitPause -= dt;
       return;
     }
+    encore = Math.max(0, encore - dt);
     wardFlash = Math.max(0, wardFlash - dt);
     glow = Math.max(0, glow - dt);
     t += dt;
@@ -398,6 +408,7 @@ export function chimes(c: GameCtx) {
     if (phase === "echo" && beat > 0.52) {
       ring(g, ogreX() - 36, 336, 88 - (beat - 0.52) * 51, "#ff905b");
     }
+    if (encore > 0) art(g, "pwheart", heroX(), 242 + 25 * encore, 50 + Math.sin(encore * Math.PI) * 18);
     if (ward || wardFlash) art(g, "shieldball", heroX(), 347, 182, { alpha: 0.46 + wardFlash * 0.56 });
     if (fall > 0.45) {
       art(g, "e-boom", 609, 360, 255, { alpha: Math.max(0, 1.3 - fall) });
@@ -459,6 +470,7 @@ export function chimes(c: GameCtx) {
         heard = j < spoken;
       oval(g, u, 493, 16, 14, "#00000077");
       oval(g, u, 493, on || heard ? 14 : 9, on || heard ? 12 : 8, on ? "#48ebba" : heard ? "#ffce74" : "#8a86a8");
+      if (!on && j < index + early.length) ring(g, u, 493, 18, "#83d9ff");
       if (phase === "echo" && j === index) ring(g, u, 493, 19, "#fff9d2");
     }
     dread(g, Math.max(red * 0.75, phase === "echo" && shove < -0.62 ? 0.28 + 0.12 * Math.sin(t * 9) : 0));
