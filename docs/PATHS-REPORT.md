@@ -8,7 +8,7 @@
 | 06 La Casa del Intérprete | ✓ | review | — | — | 282ab1fa | 4·4·3·6·6·6 | 9·9·8·8·7·8 | 25/25 |
 | 07 La Sala del Polvo | ✓ | review | — | — | 0e170305 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/24 |
 | 08 El Cuarto de Pasión y Paciencia | ✓ | review | — | — | 755802d3 | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 21/24 |
-| 09 El Fuego tras el Muro | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
+| 09 El Fuego tras el Muro | ✓ | review | — | — | 1e5cb3ba | 4·4·3·6·6·6 | 9·9·8·8·8·8 | 23/25 |
 | 10 El Baño del Jardín | ✓ | — | — | — | dc9c07a6 | — | — | 23/25 |
 | 11 El Cuarto del Hombre del Rastrillo | ✓ | — | — | — | dc9c07a6 | — | — | 23/24 |
 | 12 El Camino del Muro de la Salvación | ✓ | — | — | — | dc9c07a6 | — | — | 22/24 |
@@ -213,11 +213,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The wall opens. There is a second side to the hearth.
 - Replay — Look below the first grate, stop the belt and reach the upper shelf in the ice room.
 - Before — Dramatic first view but little variation down the chimneys. Four hits from fire, two during speech. Both runs took 305 s with 31 timing failures.
+- After — The seed comes with jardín. Heat floats the pilgrim above the grates. Behind the wall, oil feeds the flame as the dove appears.
+- Checks — Both runs 221–222 s, 41% voice, no timing failures. Six matches won, 18 blind runs lost, six wild runs, WebKit, rotation, four shared checks and 92 plain/equipped cases passed. Types unchanged.
+- 1–3 — The seed follows the garden picture. Day and written signs are distinct. Guessing lost. Wrong signs give way to the right one in place.
+- 4–6 — 25 words heard at least three times including sábado and tienes, 33 gate decisions. Smallest pause 859 ms. Plant, bounce and ride the heat.
+- 7–9 — Water never puts the fire out. The furnace fills the passage after paz. The wall opening is clearer than the little oil drops.
+- 10–12 — The hero stays clear of the bar and the controls. Short labels. I would return to find the upper shelf.
+- Open — Try larger drops in the final comparison. Check next-day recognition with a child.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Heat cost hearts during speech | 9 | Four grates threw the hero. They now lift him on warm air without losing a heart. | road-ear, paired-replay |
 | Quick taps missed a shelf | Side roads | A tap peaked at 1.78 units on a two-unit jump. Start on touch and retain more lift on early release. | paired, road-landing |
 | Gusts spoiled the run-up | 7 | Shield the barrel push and dragon chase from sudden wind braking. A running jump now lights the candle. | paired and paired-replay, 25 wind phases |
 | Heart lost just past the plane | 6 | The recording held Action through a crate. Moving it earlier blocked the return trip. Removed it and let either direction choice start the crossing automatically. | paired, road-landing |
