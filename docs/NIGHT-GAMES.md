@@ -41,7 +41,7 @@
 | tunel | ✓ | | | | tunel: own sounds, clean field |
 | selva | ✓ | | | | selva: own sounds, clean field |
 | flipper | ✓ | | | | flipper: own sounds, clean field |
-| comando | | | | | |
+| comando | ✓ | | | | comando: own sounds, clean field |
 | meteoros | | | | | |
 | rayo | | | | | |
 | serpiente | | | | | |
@@ -117,3 +117,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **tunel** Avoid spawning an answer at the resting steering destination. Extended safe listening to 3.7 game seconds. Cards above ship and shockwave. Separate rail, split, spike and enemy sounds. WebKit triangle stayed at three hearts through 5.75 s idle then tela triggered drill. 28 contract cases, six clean inspections.
 - **selva** Wrong supply now holds the correct picture before the next order. Larger crates, no preselected gold ring until steering, animated convoy boost. Terrain, weapons, gates, enemy variants and boss armor cues replace premature victory sounds. WebKit missed lejos then recovered on nublado. 28 contract cases, six clean inspections.
 - **flipper** Picture reserves timed shot with neutral bank on missed window. Distinct plunger, pivots, bumpers, coins, dragon and deflection audio. Raised visibility by separating tail, dots and larger doors. Background fades in after frame 51 cut, three clean repeats. WebKit 7 lleva scored and car for llueve cost a heart. Cold sound log only showed rim on first shot, see mixer note. 28 contract cases, six clean inspections.
+- **comando** Larger topmost placards, bounded homing step and cleared old bullets. Camera-correct impacts, terrain, sentry, weapon and armor cues. Solver fires at placard as ten ignores returned points. WebKit sideways 10 rescued la araña and after choosing moon for tierra lost one heart with earth still visible. First shot log silent. 28 contract cases, six clean inspections.

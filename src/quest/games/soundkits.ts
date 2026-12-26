@@ -46,4 +46,5 @@ export const KITS: Record<string, Kit> = {
   tunel: { pop: "squish", flip: "warp", tick: "switch", jump: "zapbig", win: "levelup", bad: "shatter", hit: "metal" },
   selva: { pop: "jump", flip: "open", tick: "clave", jump: "flap", win: "cheer", bad: "woodbig", hit: "punch" },
   flipper: { pop: "cowbell", flip: "lever", tick: "switch", jump: "boing", win: "cheer", bad: "fire", hit: "metal" },
+  comando: { pop: "zap", flip: "lever", tick: "switch", jump: "jump", win: "cheer", bad: "boom", hit: "metal" },
 };
