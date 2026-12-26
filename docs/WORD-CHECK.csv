@@ -77,7 +77,7 @@ manteca,manteca,grease,The example translates manteca as butter. The card teache
 tornillo,tornillo,screw,Derecha and “left” give opposite instructions.,1,"Para aflojar un tornillo común, gíralo a la izquierda. / To loosen a standard screw, turn it to the left.",3718,Sentence
 carcajada,carcajada,laugh,“Laughing” suggests a verb. Carcajada names a burst of laughter.,1,Use “a loud laugh.”,3840,Word or meaning
 quemadura,quemadura,burn,The picture shows a cooking burn. English adds sun exposure absent from the Spanish.,1,My burn hurts.,3898,Sentence
-silaba,sílaba,syllable,"Three train cars group mariposa as MA, RI, POSA. The word has four syllables.",1,"Use four equal cars labeled MA, RI, PO and SA.",3966,Picture
+silaba,sílaba,syllable,Three cars for four syllables. M and A are split across faces while PO and SA share a car.,1,"Use four equal cars labeled MA, RI, PO and SA.",3966,Picture
 cuchilla,cuchilla,razor,The arrow points to the dark handle of a razor. The blade is silver.,1,Move the arrowhead onto the long silver edge.,3991,Picture
 trompa,trompa,tusk,The arrow points at the tusk below the trunk.,1,Move it to the raised tip of the trunk. Translate the example as “The elephant has a long trunk.”,4034,Picture
 recluso,recluso,prisoner,Torta usually suggests a sandwich in Mexico. English specifies cake.,1,El recluso pidió un pedazo de pastel. / The prisoner asked for a piece of cake.,4173,Sentence
@@ -87,6 +87,9 @@ capucha,capucha,hood,“Open the hood” suggests a car. Quítate tells the chil
 ambicioso,ambicioso,Text only,No me dijiste means “you didn’t tell me.” English replaces it with “I didn’t know.”,1,You didn’t tell me you were so ambitious.,4438,Sentence
 paracaidas,paracaídas,parachute,A single parachute has only the plural English label.,1,Use “parachute” for el paracaídas.,4464,Word or meaning
 salvavidas,salvavidas,life ring,"The picture shows a life ring. Neither “life jacket” nor “lifeguard” names it, and the sentence uses lifeboats.",1,Teach “life ring” and use Me lanzaron un salvavidas. / They threw me a life ring.,4465,Word or meaning
+dado,dado,die,Two visible faces of a standard die both show five dots.,1,Remove the center dot from the top to leave four. Keep five and three on the sides.,4829,Picture
+bunuelo,buñuelo,fritter,“Fried sugar disk” suggests the disk is made of sugar. A buñuelo is fried dough.,1,"Use “thin, sugar-coated fritter” and “We eat a sugar-coated fritter at Christmas.”",4922,Word or meaning
+malabarista,malabarista,juggle,The juggler has seven balls. The example specifies five.,1,El malabarista hace malabares con siete pelotas. / The juggler juggles seven balls.,4996,Sentence
 hola,hola,hello,Hola and saluda both show the same boy waving hello.,2,Keep them out of the same picture choices. Teach saluda with the command in context.,12,Look-alike
 barro,barro,mud,Barro and pisa both show a brown boot in mud.,2,Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa.,22,Look-alike
 elige,elige,choose,Two stacked scenes shrink the check mark and the pointing hand to dots on a phone.,2,Crop to the top choice and enlarge it.,70,Picture
@@ -704,7 +707,7 @@ arqueologo,arqueólogo,archaeologist,arqueólogo shares the picture for arqueolo
 botana,botana,snacks,“Everyone on the table” can put the people on the table.,2,There are snacks on the table for everyone.,4169,Sentence
 fotocopia,fotocopia,copier,The machine dominates the tiny paper. Children may learn fotocopiadora.,2,Show the original and the matching copy side by side in front of this machine.,4203,Picture
 da,da,give,da shares the picture for dar. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,4212,Look-alike
-cisterna,cisterna,tank,"The rooftop tank is normally called a tinaco in Mexico. For regional usage, ask a native speaker.",2,Use tinaco for this tank or show the cisterna below ground in the cutaway from sótano.,4215,Word or meaning
+cisterna,cisterna,tank,"The rooftop tank is normally called a tinaco in Mexico. For regional usage, ask a native speaker.",2,Reserve this rooftop view for tinaco (#4913) or show the cisterna below ground in the cutaway from sótano.,4215,Word or meaning
 apresar,apresar,arrest,"apresar shares the picture for arrestar, captura. Both readings fit the same scene.",2,Keep the art. Separate these options in picture rounds.,4218,Look-alike
 intermitente,intermitente,headlight,Both headlights glow. The arrow reads as headlight instead of a turn signal.,2,Light a separate amber lamp on only one side of this car and point to it.,4230,Picture
 diabolico,diabólico,devil,diabólico shares the picture for diablo. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,4231,Look-alike
@@ -766,6 +769,17 @@ nacionalidad,nacionalidad,Text only,El cámara is an unusual term for a camera o
 intendente,intendente,Text only,"“City manager” misses the familiar Mexican school role of intendente. For regional scope, ask a native speaker.",2,Add “custodian” for the school context.,4719,Word or meaning
 yacer,yacer,Text only,“To lie” can be understood as telling a falsehood.,2,"Use “to lie down, to lie in a place” and distinguish mentir.",4745,Word or meaning
 escocia,escocia,Text only,Both country names are lowercase on the card despite correct capitals in the example.,2,Use Escocia / Scotland.,4749,Word or meaning
+patronal,patronal,Text only,“Employer” alone suggests a person. Patronal often modifies a noun or names an employers’ group.,2,Use “employers’” as in cuota patronal or “employers’ association” for la patronal.,4762,Word or meaning
+privacidad,privacidad,Text only,No te metas en su privacidad is awkward for respecting someone’s privacy.,2,Respeta su privacidad. / Respect her privacy.,4776,Sentence
+dar_la_mano,dar la mano,help,“To lend a hand” is normally echar una mano. The default handshake reading of dar la mano is missing.,2,Use echar una mano for the rescue pictured. Teach dar la mano as “to shake hands” or “to give someone your hand.”,4805,Word or meaning
+echar_de_menos,echar de menos,miss,echar de menos shares the picture for extrañar. Both readings fit the same scene.,2,Keep the art. Separate these options in picture rounds.,4813,Look-alike
+trineo,trineo,sled,“Goes down the snow” lacks a slope in English.,2,El trineo baja por la colina nevada. / The sled goes down the snowy hill.,4837,Sentence
+biberon,biberón,bottle,“The baby drinks its bottle” can sound as if the bottle itself is swallowed.,2,The baby drinks from a bottle.,4886,Sentence
+tinaco,tinaco,tank,Tinaco and cisterna both show black rooftop water tanks.,2,Keep this one for tinaco. Show cisterna below ground in the house cutaway from sótano.,4913,Look-alike
+liston,listón,bow,Listón and moño both show red ribbons tied in bows. At phone size the loops are the main cue.,2,Keep moño. Untie the existing listón into a single long strip.,4927,Look-alike
+liga,liga,scroll,The rolled document dominates. The red rubber band looks like string.,2,Reuse the hands stretching the rubber band from estirar and point to the band.,4933,Picture
+cerrojo,cerrojo,bolt,“Close the bolt” is awkward for securing a door.,2,Echa el cerrojo. / Bolt the door.,4938,Sentence
+estalactita,estalactita,stalactite,“Hangs from the cave” omits the surface the child needs to identify.,2,La estalactita cuelga del techo de la cueva. / The stalactite hangs from the cave ceiling.,4959,Sentence
 latin,latín,Rome,The language is lowercase in English.,3,Capitalize Latin.,2216,Word or meaning
 islam,islam,Islam,The name of a religion is lowercase in English.,3,Use Islam.,2253,Word or meaning
 vaticano,vaticano,Vatican,The place shown is a proper name in both languages.,3,Use Vaticano and Vatican.,2289,Word or meaning

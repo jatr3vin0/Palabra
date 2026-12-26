@@ -1,15 +1,15 @@
 # Palabra word review
 
-**4,750 of 5,000 checked** · 3,753 pictures · 997 text-only cards · 2,669 available examples, including 301 pending corrections.
+**5,000 of 5,000 checked** · 3,941 pictures · 1,059 text-only cards · 2,869 available examples, including 304 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 771 faults on 749 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 785 faults on 763 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 88 | 679 | 4 |
+| 91 | 690 | 4 |
 
 
-Word or meaning 63 · Sentence 148 · Picture 72 · Look-alike 488 · Artwork 0
+Word or meaning 66 · Sentence 154 · Picture 74 · Look-alike 491 · Artwork 0
 
 ## Highest priority
 
@@ -3959,4 +3959,199 @@ Sheet # · first impression · teaching position
 42 · raincoat · 4514<br>
 43 · 22 · 4502<br>
 44 · traffic cop · 4597<br>
+</details>
+
+<details>
+<summary>4751–5000 · 188 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · spyglass · 4948<br>
+2 · heron · 4981<br>
+3 · flip-flops · 4830<br>
+4 · paraglide · 4945<br>
+5 · juggle · 4996<br>
+6 · stew · 4900<br>
+7 · grater · 4904<br>
+8 · cookie · 4923<br>
+9 · duster · 4895<br>
+10 · tank · 4913<br>
+11 · peeler · 4907<br>
+12 · brush · 4853<br>
+13 · avalanche · 4958<br>
+14 · guava · 4840<br>
+15 · chocolate · 4899<br>
+16 · rug · 4856<br>
+17 · tortilla basket · 4903<br>
+18 · jicama · 4916<br>
+19 · canyon · 4951<br>
+20 · screwdriver · 4854<br>
+21 · mixer · 4905<br>
+22 · fill · 4803<br>
+23 · hinge · 4937<br>
+24 · suspenders · 4883<br>
+25 · saxophone · 4873<br>
+26 · nightgown · 4882<br>
+27 · tambourine · 4875<br>
+28 · canteen · 4911<br>
+29 · stalactite · 4959<br>
+30 · raccoon · 4859<br>
+31 · rolling pin · 4908<br>
+32 · snow cone · 4828<br>
+33 · meadow · 4956<br>
+34 · bolillo · 4843<br>
+35 · scroll · 4933<br>
+36 · bolt · 4938<br>
+37 · moss · 4963<br>
+38 · die · 4829<br>
+39 · sparrow · 4983<br>
+40 · sink · 4834<br>
+41 · mat · 4893<br>
+42 · binoculars · 4946<br>
+43 · skate · 4877<br>
+44 · mosquito net · 4950<br>
+45 · walker · 4891<br>
+46 · comet · 4961<br>
+47 · bison · 4977<br>
+48 · cilantro · 4914<br>
+49 · chameleon · 4861<br>
+50 · balero · 4835<br>
+51 · ostrich · 4827<br>
+52 · armadillo · 4973<br>
+53 · dragonfly · 4987<br>
+54 · rake · 4934<br>
+55 · strainer · 4833<br>
+56 · dump truck · 4942<br>
+57 · belfry · 4991<br>
+58 · trapeze · 4997<br>
+59 · rocking chair · 4832<br>
+60 · koala · 4826<br>
+61 · agave · 4965<br>
+62 · can opener · 4851<br>
+63 · seesaw · 4836<br>
+64 · centipede · 4986<br>
+65 · headband · 4884<br>
+66 · tadpoles · 4869<br>
+67 · whistle · 4855<br>
+68 · mule · 4864<br>
+69 · ladle · 4852<br>
+70 · sprinkler · 4936<br>
+71 · geyser · 4954<br>
+72 · trunk · 4941<br>
+73 · papaya · 4824<br>
+74 · metate · 4902<br>
+75 · gate · 4939<br>
+76 · stethoscope · 4994<br>
+77 · laces · 4885<br>
+78 · bottle · 4886<br>
+79 · ray · 4984<br>
+80 · tuba · 4874<br>
+81 · parakeet · 4857<br>
+82 · llama · 4978<br>
+83 · popcorn · 4818<br>
+84 · worm · 4868<br>
+85 · porcupine · 4972<br>
+86 · mamey · 4918<br>
+87 · gazebo · 4990<br>
+88 · caramel · 4924<br>
+89 · opener · 4909<br>
+90 · sope · 4920<br>
+91 · orangutan · 4865<br>
+92 · opossum · 4974<br>
+93 · penguin · 4819<br>
+94 · toucan · 4858<br>
+95 · hamster · 4862<br>
+96 · help · 4805<br>
+97 · hedgehog · 4985<br>
+98 · ivy · 4964<br>
+99 · moose · 4976<br>
+100 · scooter · 4850<br>
+101 · tripod · 4947<br>
+102 · fern · 4962<br>
+103 · sharpener · 4929<br>
+104 · esquites · 4842<br>
+105 · marzipan · 4971<br>
+106 · scrubber · 4896<br>
+107 · goggles · 4878<br>
+108 · dragon fruit · 4970<br>
+109 · tricycle · 4822<br>
+110 · flan · 4825<br>
+111 · ladybug · 4866<br>
+112 · stroller · 4889<br>
+113 · tulip · 4966<br>
+114 · prickly pear · 4919<br>
+115 · van · 4848<br>
+116 · crater · 4953<br>
+117 · mower · 4935<br>
+118 · walrus · 4979<br>
+119 · marigold · 4967<br>
+120 · speed bump · 4940<br>
+121 · clay · 4930<br>
+122 · bougainvillea · 4968<br>
+123 · snorkel · 4879<br>
+124 · tennis racket · 4876<br>
+125 · enchiladas · 4845<br>
+126 · honeycomb · 4989<br>
+127 · griddle · 4901<br>
+128 · clarinet · 4871<br>
+129 · folder · 4932<br>
+130 · loom · 4995<br>
+131 · face to face · 4806<br>
+132 · firefly · 4867<br>
+133 · bangs · 4838<br>
+134 · cenote · 4952<br>
+135 · chayote · 4915<br>
+136 · trombone · 4872<br>
+137 · carousel · 4831<br>
+138 · rattle · 4890<br>
+139 · pelican · 4980<br>
+140 · climb · 4804<br>
+141 · whirlpool · 4960<br>
+142 · tomatillos · 4917<br>
+143 · yarn · 4925<br>
+144 · chilaquiles · 4846<br>
+145 · burrow · 4988<br>
+146 · coat rack · 4898<br>
+147 · gordita · 4844<br>
+148 · umbrella · 4880<br>
+149 · saddle · 4993<br>
+150 · excavator · 4849<br>
+151 · candle · 4992<br>
+152 · fritter · 4922<br>
+153 · toaster · 4906<br>
+154 · raft · 4943<br>
+155 · quetzal · 4982<br>
+156 · comforter · 4892<br>
+157 · dustpan · 4894<br>
+158 · lava · 4847<br>
+159 · watercolor · 4931<br>
+160 · sled · 4837<br>
+161 · thimble · 4926<br>
+162 · plumber · 4999<br>
+163 · jacaranda · 4969<br>
+164 · ponytail · 4839<br>
+165 · foal · 4863<br>
+166 · scarecrow · 4841<br>
+167 · skunk · 4860<br>
+168 · clothesline · 4897<br>
+169 · lumberjack · 5000<br>
+170 · dune · 4955<br>
+171 · glacier · 4957<br>
+172 · otter · 4975<br>
+173 · hippo · 4820<br>
+174 · crayon · 4823<br>
+175 · dish rack · 4910<br>
+176 · pork rind · 4921<br>
+177 · miss · 4813<br>
+178 · stapler · 4928<br>
+179 · water jug · 4912<br>
+180 · sweeper · 4998<br>
+181 · skateboard · 4821<br>
+182 · bib · 4888<br>
+183 · overalls · 4881<br>
+184 · pacifier · 4887<br>
+185 · bow · 4927<br>
+186 · accordion · 4870<br>
+187 · trajinera · 4944<br>
+188 · blimp · 4949<br>
 </details>
