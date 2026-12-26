@@ -5,7 +5,7 @@
 | conecta | ✓ | ✓ | | | conecta: ten different levels, power a city by rail |
 | parejas | ✓ | ✓ | | | parejas: ten different levels, dive for treasure with sonar |
 | bandejas | ✓ | ✓ | | | bandejas: ten different levels, run the market and ring the tip bell |
-| aviones | ✓ | | | | aviones: own sounds, clean field |
+| aviones | ✓ | ✓ | | | aviones: ten different levels, bank into the rescue and strike the fleet |
 | piedras | ✓ | | | | piedras: own sounds, clean field |
 | simon | ✓ | | | | simon: own sounds, clean field |
 | frases | ⚠ | | | | frases: own sounds, clean field |
@@ -214,3 +214,26 @@ Stable guests now follow tickets. Tap for direct dispatch or drag onto the bell 
 Retested the old expiry boundary at all ten levels. Each correct tray now scores with three hearts. Dragged from the rendered tray center onto the counter at all ten levels, alternating orientations. All scored with a tip. Saw the wrong ice animation when buying boots during a streak freeze. Bound the burst to the purchase and verified three consecutive speed bursts on level 10, reaching 18/18 each time.
 
 Both 70-case contracts passed. WebKit taps and phone 10/10 each with the noted preflight substitution, all 40 phone frames reviewed. No reckless wins. Six field inspections, missing pictures and stretch clean. Both ten sheets reviewed, no FAST. The portrait cold-load issue above cleared on repeat. Reviewed wins and losses at normal speed upright and sideways on 1/5/10. Wins took 58, 87–89 and 107–108 seconds. First-timers may miss the precision bonus until their first drag.
+
+### Aviones · rescue, counterstrike, carrier landing
+
+Before edits I watched both orientations at 1/5/10 through the normal-speed win and loss runs and tried a picture rescue. Three problems stood out. The rescue burst sounded and looked like a crash under my jet. The same diagonal ships and two islands repeated. Holding the other direction during a picture tap left the pilot at the opposite edge with zero progress on all ten levels. A defeated flyer could even fire in its last frame. I considered moving the supplies, making a precision landing course, or changing patrols and counterstrikes. Chose patrols because keeping the parachutes steady lets a beginner listen while the enemy changes the flight plan.
+
+| Level | What is new in it | Won by the test player | Seconds | Hearts left |
+|---|---|---|---:|---:|
+| 1 | Single ship, island patrol in lanes, three-shot command plane | Yes | 63 | 3 |
+| 2 | Rock channel and mirrored crossing pairs | Yes | 61 | 3 |
+| 3 | Ice field, folding wings and ship fire | Yes | 74 | 3 |
+| 4 | Thawing strait, weaving crosses and alternating salvos | Yes | 72 | 3 |
+| 5 | Cloud raid, looping yellow planes and saucer flagship | Yes | 85 | 3 |
+| 6 | Canyon flight with sharp lane breaks | Yes | 83 | 3 |
+| 7 | Volcano convoy, serpentine dives and drifting salvos | Yes | 95 | 3 |
+| 8 | Islands above the clouds, sliding wing wall | Yes | 94 | 3 |
+| 9 | Lava gauntlet cycles through seven earlier patterns | Yes | 105 | 3 |
+| 10 | Orbital spiral, flagship adds wingmen and seven-shot fan at half hull, spoken landing and flyby | Yes | 104 | 3 |
+
+A held direction now yields to the tapped parachute until contact. Three consecutive ten-level WebKit checks scored 1/1 with no lost hearts after ten seconds of listening and an opposing hold. Glance time holds at higher speeds. The forward rocket trail, blue shield, jet cue and returning escorts separate a rescue from red smoke and a metal impact. A strike now earns formation credit and ends the fallen plane's attacks. Loops recharge when empty. Flagship warns before firing. Found the pilot behind a landing option in the first finale capture. Banked the squadron alongside before opening the bays and rechecked both views. Changed the patrol saucers so the flagship reads separately.
+
+Normal-speed WebKit driver wins and losses reviewed both ways at 1/5/10, wins in 62, 85 and 103–104 seconds before the last landing adjustment. On the revised build I tapped gritó correctly, deliberately missed limpio and recovered on cielo with two hearts. Both 70-case contracts passed. No reckless wins. Six field checks, missing art and stretch clean. Both ten sheets reviewed without FAST. Sampled 821 running, non-silent WebKit buffer starts across the ten levels in the first revision. Level 3 briefly showed fallback scenery on the first loaded sheet, then the ice arrived. See shared preload note. Perfect steering still finishes with full hearts. Revisit danger with human reaction time in round three.
+
+WebKit multi-page workers stalled. Repeated with independent browsers, one page at a time per browser. 10/10 taps and 10/10 phone checks with the noted atlas preflight substitution. Reviewed all 40 phone frames. Additional final-bay test waited ten seconds, tapped the painted target against an opposing hold and finished with endWin true at every level.
