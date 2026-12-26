@@ -29,7 +29,7 @@
 | 27 La Mina de Plata de Demas | ✓ | review | — | — | 24999a91 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
 | 28 El Pilar de Sal | ✓ | review | — | — | 4e906b0d | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
 | 29 El Río de Dios | ✓ | review | — | — | 8650214d | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
-| 30 El Prado del Atajo | ✓ | — | — | — | dc9c07a6 | — | — | 22/25 |
+| 30 El Prado del Atajo | ✓ | review | — | — | c9c91bd1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
 | 31 El Castillo de la Desesperación | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
 | 32 Los Montes Deleitables | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
 | 33 El Precipicio del Error | ✓ | — | — | — | dc9c07a6 | — | — | 15/25 |
@@ -570,11 +570,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The boy disappears below the fence and his map sails back alone.
 - Replay — Beat the rain to the second fence and hunt the three shards on the dry edge.
 - Before — The two strips of grass make the shortcut clear but dawn never breaks. 348s, 37 ear failures including instructions finishing behind the child.
+- After — 225–227 s. Follow the chalk to a real painted fence. The map flips out of the hole and five answers lock the boards into place as the storm clears.
+- Checks — 92 scripts, 6 matching wins, 18 guessing losses, 6 wild runs, WebKit, rotation and a late touch. Rechecked the 8 other road files using rail or pen.
+- 1–3 — Two clear signs. Guessing lost. Waited 2.4 s after the jump lit in WebKit and cleared it in one tap with the same hearts and only one word graded.
+- 4–6 — Three or more hearings, 29% speech. The messenger, chase and flood work together. The balloon release feels less connected.
+- 7–9 — The map flies off alone. Five landings build a bridge in the flood. The rails rush past, the light returns and the castle looms over it.
+- 10–12 — 88 px upright, 67 sideways or taller. One short call to jump. I would race the water again.
+- Open — The boy vanishes quickly. Next-day recall unknown.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Fence looked like a boy near a house | 2, 5, 15, 16, 18, 20, 27, 30, 36 reference rail or pen | Both used the other sense of cerca. Map the objects to r-fence in roads.txt. | road-landing, first fence at 5 s, matching replays |
 | Waiting by the sign cost a heart and a missed dock meant another lap | 29 | Replace thorns with an apple, start on the bank and hold at the dock | paired, road-landing, new tapes |
 | Upright throws shrank the hero to 61 px | 16, 17, 19, 29 | Narrow the throw view slightly. Minimum now 63 px on those runs | paths fails undersized throws, reran 16, 17, 19, 22, 29 |
 | White track blended into white terrain and wind cues were missing | 28 | Blue edge shading, painted pennants and the same clock for gusts and flags | full and close films, road-landing |
