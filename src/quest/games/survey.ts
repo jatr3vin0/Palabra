@@ -1,3 +1,4 @@
+import { shuffle } from "./rope";
 import { surround } from "../stage";
 import { art, fill, scene } from "./paint";
 import { navigate, reading } from "./listening";
@@ -127,7 +128,7 @@ export function survey(c: GameCtx, radio = false) {
       )
         echo[j] = 1;
     }
-    c.sfx("flip");
+    c.sfx("flip", { vol: 0.5, pan: X(i) / 360 - 1 });
   }
   const visible = new Uint8Array(N);
   let clue = new Int8Array(N),
@@ -182,34 +183,31 @@ export function survey(c: GameCtx, radio = false) {
     markers: number[] = [],
     delay = 0,
     received = 0;
-  let read = 0;
+  let read = 0, lastDig = -1;
   const scanning = () => radio && c.progress < Math.floor(((board + 1) * c.goal) / boards);
   function broadcast() {
     if (!radio || !started || report || delay > 0 || !scanning()) return;
-    let candidate = -1,
-      priority = -1;
-    const hazards: number[] = [];
-    for (let i = 0; i < N; i++)
-      if (!visible[i]) {
-        if (clue[i] === -1) hazards.push(i);
-        else {
-          const value =
-            (echo[i] ? 0 : 40) + near[i].reduce((n, p) => n + Number(!visible[p]), 0) + Number(clue[i] > 0) * 10;
-          if (value > priority) {
-            priority = value;
-            candidate = i;
-          }
-        }
-      }
-    if (hazards.length < 2 || candidate < 0) return;
-    hazards.push(...hazards.splice(0, (received + board + attempt) % hazards.length));
+    // Three equally useful survey sites. A known mine or a familiar
+    // coordinate must never identify the answer on a new transmission.
+    const sites: number[] = [];
+    for (let i = 0; i < N; i++) if (!visible[i] && clue[i] >= 0) sites.push(i);
+    shuffle(sites);
+    markers = [];
+    for (const i of sites) {
+      if (markers.every(j => !near[i].includes(j))) markers.push(i);
+      if (markers.length === 3) break;
+    }
+    for (const i of sites) {
+      if (markers.length === 3) break;
+      if (!markers.includes(i)) markers.push(i);
+    }
+    shuffle(markers);
     read = 3.2;
     report = c.round(3);
-    markers = report.options.map((w) => (w === report!.target ? candidate : hazards.pop()!));
   }
   function surveyTile(i: number) {
-    if (!report || !markers.includes(i)) return;
-    const ok = clue[i] >= 0;
+    if (!report || !markers.includes(i)) return false;
+    const ok = report.options[markers.indexOf(i)] === report.target;
     c.answer(ok, X(i), Y(i));
     if (ok) {
       left += 18;
@@ -219,10 +217,10 @@ export function survey(c: GameCtx, radio = false) {
     } else {
       perfect = false;
       c.fx.burst(X(i), Y(i), "#ff6c3d", 32);
-      c.sfx("bad");
     }
     report = undefined;
-    delay = 0.4;
+    delay = 0.65;
+    return ok;
   }
   function setup() {
     attempt++;
@@ -252,8 +250,8 @@ export function survey(c: GameCtx, radio = false) {
     perfect = false;
     fail = i;
     retry = 2.2;
-    c.fx.burst(X(i), Y(i), "#ff693e", 38);
     c.hurt(X(i), Y(i));
+    c.fx.burst(X(i), Y(i), "#ff693e", 38);
   }
   function flag(i: number) {
     if (clear || retry || c.over || visible[i] === 1) return;
@@ -267,7 +265,7 @@ export function survey(c: GameCtx, radio = false) {
       visible[i] = 2;
       flags++;
     }
-    c.sfx("tick");
+    c.sfx(visible[i] === 2 ? "stamp" : "paper", { vol: 0.48, pan: X(i) / 360 - 1 });
   }
   function reveal(i: number) {
     if (clear || retry || c.over) return;
@@ -277,15 +275,14 @@ export function survey(c: GameCtx, radio = false) {
         return;
       }
       read = reading(c, 0);
-      surveyTile(i);
-      if (clue[i] < 0) return;
+      if (!surveyTile(i)) return;
     }
     if (visible[i] === 2) {
       if (i === chest) {
         chest = -1;
         left += 15;
         c.extraCoins += 3;
-        c.sfx("good");
+        c.sfx("coins");
         c.fx.popup(X(i), Y(i), T.treasureS, "#fc6");
       }
       return;
@@ -313,6 +310,7 @@ export function survey(c: GameCtx, radio = false) {
       for (const j of near[i]) if (visible[j] === 2) marked++;
       if (marked === clue[i] && near[i].some((j) => !visible[j])) {
         chords++;
+        c.sfx("chain", { vol: 0.52 });
         left += 2;
         if (radio) c.say(T.openS);
       }
@@ -324,6 +322,7 @@ export function survey(c: GameCtx, radio = false) {
         visible[i] = 2;
         flags++;
         mist = 5;
+        c.sfx("blow");
         if (radio) c.say(T.smokeS);
         return;
       }
@@ -337,8 +336,8 @@ export function survey(c: GameCtx, radio = false) {
     if (charged && opened && delay <= 0) {
       sonar--;
       chain++;
+      c.sfx("field", { vol: 0.54 });
       c.fx.burst(X(i), Y(i), "#62ffff", 22);
-      c.sfx("good");
       // A charged return opens adjacent zeroes that were already identified
       // as safe, then cascades through their normal numbered frontier.
       for (const j of near[i]) if (echo[j] && !visible[j] && clue[j] === 0) safe += spread(clue, visible, j);
@@ -354,14 +353,17 @@ export function survey(c: GameCtx, radio = false) {
       delay = 2;
     }
 
-    c.sfx("flip");
+    if (delay <= 0 && !charged && c.t - lastDig >= 0.14) {
+      lastDig = c.t;
+      c.sfx(opened > 1 ? "wave" : "pop", { vol: 0.42, pan: X(i) / 360 - 1 });
+    }
     if (safe === N - count) {
       clear = 2;
       if (flags === count) carry = 20;
       if (perfect && mist <= 0) c.extraCoins++;
       if (chords > 2) c.extraCoins += 2;
       for (const k of [0, 5, 30, 35, i]) c.fx.burst(X(k), Y(k), "#8af6ca", 28);
-      c.sfx("good");
+      c.sfx("levelup");
       if (left > 90) c.extraCoins++;
     }
   }
@@ -374,7 +376,7 @@ export function survey(c: GameCtx, radio = false) {
     else if (d === "down" && cursor < 30) cursor += 6;
     else if (d === "left" && cursor % 6) cursor--;
     else if (d === "right" && cursor % 6 < 5) cursor++;
-    else if (d === "down" && cursor >= 30) {
+    else if (!scanning() && d === "down" && cursor >= 30) {
       mark = !mark;
       c.sfx("tick");
     }
@@ -424,7 +426,7 @@ export function survey(c: GameCtx, radio = false) {
       hold = -1;
     }
     if (started) {
-      if (!scanning()) left -= dt;
+      if (!scanning()) left -= dt * c.calm;
       delay -= dt;
       broadcast();
       if (left <= 0) lose(cursor);
@@ -515,11 +517,11 @@ export function survey(c: GameCtx, radio = false) {
       }
       if (mist > 0 && near[smoke].includes(i) && open) slab(g, x - 45, y - 40, 90, 80, "#848ba5f9");
       if (clear && board === 3 && letter.includes(i)) label(g, "L", x, y, 28, "#fc8");
+      if (i === cursor || i === fail) ring(g, x, y, 46, i === fail ? "#ff6153" : "#d3ffe5");
       if (report && !visible[i] && !retry && !clear) {
         const w = report.options[markers.indexOf(i)];
-        if (w) c.item(g, w, report.mode, x, y, 78, { box: 98, hl: +(c.hintOn && w === report.target) });
+        if (w) c.item(g, w, report.mode, x, y, 84, { box: 98, hl: +(c.hintOn && w === report.target) });
       }
-      if (i === cursor || i === fail) ring(g, x, y, 44, i === fail ? "#ff6153" : "#d3ffe5");
     }
     if (!scanning()) {
       slab(g, 390, 808, 82, 86, mark ? "#93712d" : "#236b7a", 18);

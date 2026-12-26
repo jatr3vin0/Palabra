@@ -18,7 +18,7 @@
 | carriles | ✓ | | | | carriles: own sounds, clean field |
 | burbujas | ✓ | | | | burbujas: own sounds, clean field |
 | adivina | ⚠ | | | | adivina: own sounds, clean field |
-| buscaminas | | | | | |
+| buscaminas | ✓ | | | | buscaminas: own sounds, clean field |
 | calle | | | | | |
 | deletrea | | | | | |
 | piramide | | | | | |
@@ -90,3 +90,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **carriles** Eased level 10 camera cuts in both orientations. Kept pictures above the rider, removed duplicate answer sounds and stale prompt, added material impacts, coin and landing cues. WebKit early duck hit the beam because coins consumed it. Replayed the same timing after buffering through coins and passed me peino with all three hearts. 28 contract cases, six clean inspections.
 - **burbujas** Preserved edge bubbles on descent by shifting lattice parity. Count only newly detached bubbles. Larger choices, stereo banks, freeze, gear, cascade and guard cues. WebKit primavera dropped a center shot on the guide. Split aiming from firing after a contract error. The strategy uses the same aim and still presses controls. Three consecutive contract passes. 28 contract cases, six clean inspections.
 - **adivina** Manual WebKit el cuadro opened on the first pull. Fixed unreachable first-try coins and the answer pointer leak. Preserved wide active wheels, fixed edge gaps during shake and eased vault closing. Ratchet, stone footsteps, lever, coin and door cues. Generated key preload. Contracts and portrait clean. Shared landscape confirmation strip flagged, see For Claude.
+- **buscaminas** Separated radio choices from mines. Three spaced safe sites are shuffled independently of the answer. Only the correct word opens its site. Added sonar, flag, smoke, excavation and chest cues. WebKit level 10 compass for silla cost a heart without opening a tile. Oficina revealed a 2 and added 18 seconds. The four survey boards need distinct opening silhouettes. 28 contract cases, six clean inspections.
