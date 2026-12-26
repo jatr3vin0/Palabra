@@ -473,7 +473,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&(s.arbor&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -548,6 +548,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if((x+s.pushed-arg!)*d>=0){if(k==='statue')s.steady=true;if(k==='barrel')s.clean=5;if(k==='crate')s.hatch=true;earn();return}
    }
   }
+  if(s.arbor&&s.paired&&!s.n&&s.ground&&near(x,y,.8)){down();return}
   if(s.peak&&s.paired&&!s.n&&!s.phase&&s.ground&&near(x,y,.65)){down();return}
   if(s.work&&s.paired&&!s.n&&s.ground&&near(x,y,.65)){
    down();return
@@ -563,7 +564,13 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(op==='sneak'&&s.ghost){earn();return}
    if(op==='rush'&&s.ground&&s.wallTime||op==='traffic'&&s.clock%4<2.45){earn();return}
    if(op==='crush'&&s.body>1||op==='crawl'&&s.body<1){coin(3);earn();return}
-   if(op==='guard'&&s.helmet){s.helmet=false;coin(2);earn();return}
+   if(op==='guard'&&s.helmet){
+    // The whole hedge belongs to the crossing, including its far edge.
+    if(k==='thorn')for(const p of items[s.room]){
+     if(!p.taken&&p.art===k&&p.y===y&&Math.abs(p.x-x)<=3){p.taken=true;coin(1)}
+    }
+    s.helmet=false;coin(2);earn();return
+   }
    if(op==='paint'&&s.v!==0){earn();return}
    if(op==='smash'&&s.v<0&&['honey','candy','bread','fish','meal','apple','soup','meat','coffee','juice'].includes(s.carry)){s.v=10;coin(2);earn();return}
    if(op==='dash'){s.race=0;earn();return}

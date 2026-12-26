@@ -208,3 +208,20 @@ for(const c of entries)for(const [room,zone] of (c.words?[]:c.sections).entries(
  }
 }
 assert.equal(trips,9)
+
+// Receiving the light clears both ends of the same hedge. Walk
+// straight through the far tuft, where the old shield ran out.
+{
+ const grades=[],g=platform(entries.find(c=>c.id===15),1,(k,p)=>{if(k==='report')grades.push(p)})
+ const {s}=g
+ Object.assign(s,{engaged:true,paired:true,room:3,n:15,index:0,x:9,y:4,ground:true})
+ const hearts=s.lives
+ g.down()
+ assert(s.helmet)
+ for(let i=0;i<500&&s.x<26;i++)g.step(1/120,1)
+ assert(s.x>=26)
+ assert(!s.helmet)
+ assert(g.items[3].filter(p=>p.art==='thorn').every(p=>p.taken))
+ assert.equal(s.lives,hearts)
+ assert.equal(grades.length,0)
+}

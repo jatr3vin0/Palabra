@@ -4885,7 +4885,7 @@ function platform(course         ,seed       ,send                              
   if(s.dust&&s.paired&&!s.n&&op==='light'&&s.carry==='fire'&&s.ground&&near(x,y,.64)){
    down();send('autoPress');return
   }
-  const pictureRun=s.paired&&!s.n&&(s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
+  const pictureRun=s.paired&&!s.n&&(s.arbor&&(op==='take'||op==='bird')||s.forge&&op==='take'||s.peak&&op==='open'||s.roots&&(op==='take'||op==='serve')||s.work&&op==='use'||s.bath&&(op==='take'||op==='serve')||s.twins&&(op==='take'||op==='swap'||op==='serve'))
   if(pictureRun&&op==='serve'&&s.ground&&near(x,y,.56)&&Math.abs(priorX-x)<.56){
    down();send('autoPress');return
   }
@@ -4960,6 +4960,7 @@ function platform(course         ,seed       ,send                              
     if((x+s.pushed-arg )*d>=0){if(k==='statue')s.steady=true;if(k==='barrel')s.clean=5;if(k==='crate')s.hatch=true;earn();return}
    }
   }
+  if(s.arbor&&s.paired&&!s.n&&s.ground&&near(x,y,.8)){down();return}
   if(s.peak&&s.paired&&!s.n&&!s.phase&&s.ground&&near(x,y,.65)){down();return}
   if(s.work&&s.paired&&!s.n&&s.ground&&near(x,y,.65)){
    down();return
@@ -4975,7 +4976,13 @@ function platform(course         ,seed       ,send                              
    if(op==='sneak'&&s.ghost){earn();return}
    if(op==='rush'&&s.ground&&s.wallTime||op==='traffic'&&s.clock%4<2.45){earn();return}
    if(op==='crush'&&s.body>1||op==='crawl'&&s.body<1){coin(3);earn();return}
-   if(op==='guard'&&s.helmet){s.helmet=false;coin(2);earn();return}
+   if(op==='guard'&&s.helmet){
+    // The whole hedge belongs to the crossing, including its far edge.
+    if(k==='thorn')for(const p of items[s.room]){
+     if(!p.taken&&p.art===k&&p.y===y&&Math.abs(p.x-x)<=3){p.taken=true;coin(1)}
+    }
+    s.helmet=false;coin(2);earn();return
+   }
    if(op==='paint'&&s.v!==0){earn();return}
    if(op==='smash'&&s.v<0&&['honey','candy','bread','fish','meal','apple','soup','meat','coffee','juice'].includes(s.carry)){s.v=10;coin(2);earn();return}
    if(op==='dash'){s.race=0;earn();return}
@@ -18020,9 +18027,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.62][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const letterRun=()=>light&&s.arbor&&!s.n&&!extra
  const soaring=()=>light&&s.peak&&s.n===tasks.length-1&&!extra
  const roofLift=()=>light&&s.peak&&!s.n&&!extra
  const guideChild=()=>light&&s.roots&&!s.n&&!extra
@@ -18442,6 +18450,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     const near=s.rails.some((x       )=>x>=s.x-.38&&x-s.x<4.8)
     now.press=near&&s.ground?['up']:[]
    }
+   if(letterRun()){
+    now.es=s.phase?'Dásela a la paloma.':''
+    now.press=s.ground&&(s.y<1||s.y<3&&s.x>10||s.phase&&s.y<5&&s.x>16)?['up']:['right']
+   }
    if(soaring()){
     now.es=s.travel||s.phase?'Entra al refugio.':'Usa la capa para volar.'
     if(!s.phase&&!s.travel&&!now.press.length)now.press=['right']
@@ -18633,7 +18645,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -18647,6 +18659,11 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // who wants to go back can still steer with either thumb.
    // Glide to a safe takeoff point. A tap anywhere along the
    // approach can carry the pilgrim onto the waiting raft.
+   if(letterRun()&&!move){
+    const wait=s.ground&&!s.buffer
+    const aim=s.phase?(wait&&s.y<5?16.6:Math.max(18.6,game.goal()[0])):wait&&s.y<3?10.9:14
+    move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
+   }
    if(roofLift()&&!move){
     const aim=s.phase?(s.ground&&!s.buffer?17.65:20):(!s.y&&!s.buffer?5:9)
     move=clamp((aim-s.x)*3-s.vx*.07,-1,1)
