@@ -333,8 +333,12 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(s.cart&&Math.abs(axis)<.02)s.x+=(Math.round(s.x/1.6)*1.6-s.x)*dt*3;
    if(s.racing)s.elapsed+=dt;
    if(s.n>=5&&s.n<=9&&dist>2&&dist<5){
-    if(!s.quiet){send('gem');s.quiet=2}
-    if(Math.abs(dist-4)<.5&&Math.abs(s.x-3*Math.sin(s.enemyTime*2))<.75&&!s.y&&!s.brake&&!s.hit){s.hit=.68;if(contact('Vagón · Frena o salta')){s.slow=2;send('buzz')}if(s.done)return}
+    // A quiet brake lets the freight cross. Steering around it or
+    // jumping clears the siding straight away, even on the last heart.
+    if(s.paired){
+     if(Math.abs(dist-4)<.5&&Math.abs(s.x-3*Math.sin(s.enemyTime*2))<.95&&!s.y&&s.v<=0)return
+    }else if(!s.quiet){send('gem');s.quiet=2}
+    if(!s.paired&&Math.abs(dist-4)<.5&&Math.abs(s.x-3*Math.sin(s.enemyTime*2))<.75&&!s.y&&!s.brake&&!s.hit){s.hit=.68;if(contact('Vagón · Frena o salta')){s.slow=2;send('buzz')}if(s.done)return}
    }
    const red=goal()?.move==='eitherRail'&&dist>6.5&&s.clock%4>=2.45;
    if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}

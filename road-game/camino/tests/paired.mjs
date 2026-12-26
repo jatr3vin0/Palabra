@@ -413,3 +413,18 @@ for(const c of entries)if(!c.words)for(const room of c.sections)for(const task o
  }
 }
 assert(dressings>=27)
+
+// Brake in place as freight passes. Jumping clears the same crossing.
+for(const jump of [false,true]){
+ const marks=[],g=run(entries.find(c=>c.id===26),1,k=>marks.push(k)),s=g.s
+ const z=5*length+3.6
+ Object.assign(s,{paired:true,engaged:true,n:5,z,x:0,enemyTime:0,halo:0})
+ const hearts=s.lives
+ g.step(1/120,0)
+ assert.equal(s.z,z)
+ if(jump)g.jump()
+ for(let i=0;i<120;i++)g.step(1/120,0)
+ assert(s.z>z+1)
+ assert.equal(s.lives,hearts)
+ assert(!marks.includes('heartHit')&&!marks.includes('report'))
+}

@@ -426,7 +426,25 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    if(s.hunt&&!s.huntDelay)place(s.x,0,-1.4,1,()=>draw('dragon'));
  }
  if(s.mine){
-  if(s.n>=5&&s.n<=9)place(3*Math.sin(s.enemyTime*2),0,4-z%28,1.25,()=>draw('wagon'));
+  if(s.paired&&painter){
+   if(!s.n)place(-2.42,0,12-z,1,()=>painter!.prop(c,'cast:mundano',141,212,t))
+   const crossing=s.n>=5&&s.n<=9
+   if(crossing)place(3*Math.sin(s.enemyTime*2),0,4-z%28,1,()=>{
+    c.save();if(Math.cos(s.enemyTime*2)<0)c.scale(-1,1)
+    painter!.prop(c,'crystal',101,153,t)
+    painter!.prop(c,'art:minecart',178,122,t);c.restore()
+   })
+   if(!s.n||crossing){
+    const d=(!s.n?9:4)-z%28
+    for(let j=0;j<5;j++){
+     const u=(s.enemyTime*1.6+j/5)%1
+     place((!s.n?1.6:s.x)+Math.cos(j*1.25+u*3)*.81,.14+u*2.25,d+.55,1,()=>{
+      c.save();c.globalAlpha=.82*Math.sin(u*Math.PI)
+      painter!.prop(c,'gust',72+u*24,74,t);c.restore()
+     })
+    }
+   }
+  }else if(s.n>=5&&s.n<=9)place(3*Math.sin(s.enemyTime*2),0,4-z%28,1.25,()=>draw('wagon'));
   if(s.racing)for(const d of [-1,1])place(2.3*d,0,429+(4.7+d*.23)*s.elapsed-z,1,()=>{draw('wagon');at(0,-58,.64,()=>draw('clock'))});
   if(s.hoist){place(s.x,0,0,1,()=>draw('lift'));for(let d of [-1,1])line(cream,2,W*.5+d*scale,0,W*.5+d*scale,H)}
   if(goal()?.move==='eitherRail')place(0,0,9-z%28,1,()=>draw('rail'));

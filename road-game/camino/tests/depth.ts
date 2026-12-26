@@ -26,7 +26,7 @@ export function drive(course){
    let x=b?.x??0;
    if(s.arena){x=s.arena<2?-1.6:g.seal();if((s.arena>2&&!s.crossed||s.counters===1&&s.arena>1.22&&s.arena<1.52)&&!s.y)g.jump();g.step(1/120,clamp((x-s.x)*3-s.vx*.07,-1,1),s.counters===2&&s.arena<2);continue}
    if(fail)x=x>=0?-2.5:2.5;
-   const movingHazard=s.fair&&(s.n<5||s.cart)||s.mine&&s.racing
+   const movingHazard=s.fair&&(s.n<5||s.cart)||s.mine&&(s.racing||s.paired&&s.n>=5&&s.n<=9)
    const lionApproach=s.lions&&(d>=2.6&&d<3.8||d>=10.6&&d<11.8)
    if((movingHazard&&d>=2.55&&d<3.75||lionApproach)&&!s.y&&!s.jumps)g.jump();
    if(b&&!fail&&(seed!==2||!s.paired||Math.abs(s.x-b.x)<.7)&&last!==id&&b.z-d<(b.move==='jump'?(s.cart?2.3:1.52):b.move==='toss'?1.6:.91)){
