@@ -46,7 +46,7 @@
 | rayo | ✓ | ⚠ | | | rayo: ten different levels, wire the trench guns into a flagship strike |
 | serpiente | ✓ | ⚠ | | | serpiente: ten different levels, bank wall rides and open the orchard with the last word |
 | honda | ✓ | ⚠ | | | honda: ten different levels, break the visor and return the last boulder |
-| arcoiris | ✓ | | | | arcoiris: own sounds, clean field |
+| arcoiris | ✓ | ⚠ | | | arcoiris: ten different levels, ride a fragile prism to break the dragon guard |
 | carrera | ✓ | | | | carrera: own sounds, clean field |
 | misiles | ✓ | | | | misiles: own sounds, clean field |
 | modulo | ✓ | | | | modulo: own sounds, clean field |
@@ -1310,3 +1310,30 @@ The first shield sweep missed two of 720 directed taps. The last fractional fram
 
 Final build 140/140 contracts, zero answers in 100 armored blind runs, 30/30 wins with every fifth answer wrong, five reckless losses and one stall. Both sheets and 40 phone frames reviewed, 12/12 expected normal-speed outcomes. Six inspections, NOPIC, stretch and FAST clear. WebKit tap 10/10. Voice retest completed 16/16 with no overlap, 20–663 ms. WebKit phone with atlas preflight correction passed 9/10 initially, L2 observer error above.
 Three isolated L2 reruns passed with 8/8 each. The original observer failure remains open.
+
+### arcoiris · round two
+
+Before, WebKit 1/5/10 both ways. I tapped the left gift picture for gracias, rode up, then tapped the arrow. The next crab could hide behind the height strip. Same claws on every mountain, a downward symbol at the guardian with no clear target, and the tide sometimes hundreds of units below. One armored left-only run won 8/8 after 12 errors. Considered sliding the islands, racing a second climber or changing the creatures that own each ascent. Chose the creatures so the landing stays where the child aimed, with a fragile prism to defend against repeated misses.
+
+|Level|What is new|Won|Seconds|Hearts|
+|---|---|---|---|---|
+|1|Lagoon, quiet crossing and crab patrols without falling rocks|yes|84|3|
+|2|Jungle timber, leaping frogs|yes|80|3|
+|3|Sunset stone, wasps accelerate and coast|yes|83|3|
+|4|Ruins, frogs alternate with wasps|yes|83|3|
+|5|Cloud ascent, owls and an early rock warning before a blue dragon|yes|89|3|
+|6|Snow ledges, diving bats and ice fall|yes|87|3|
+|7|Brass mine, slow armored turtles and glass hits|yes|89|3|
+|8|Lava bridges, wasps and falling fire|yes|89|3|
+|9|Night steel, turtle, frog, wasp and bat relay|yes|92|3|
+|10|Palace, alternating dragons, last word carries you into the violet dragon|yes|90|3|
+
+The three facets under the prompt now crack on paid mistakes even with armor. A streak of three repairs a facet and can restore a heart. A free introduction does no damage. Armored left-only wins went from 16/100 to 3/100 when armor protected the prism too, then 0/100. With one deliberate miss every five, recovery took the climber from 12/30 to 30/30 wins. Facets are a separate loss condition. Lucky guesses cannot be ruled out.
+
+I tapped abrigo, the arrow and de nada to cross three palace gaps. Captured the violet dragon alive above the final three choices on ledge 7 at 15/16. Landing breaks enemies with glass, pop or boom and a 60 ms stop. Direct guardian tap casts and drops the bridge. Removed the competing color and speed calls. Jump grace now lasts 110 ms off the ledge. Ten waits of 55 seconds, rotations and taps preserved the lives and scored once each. The NOPIC cut at frame 273 was a waterfall snapping into position on landing. Camera tracking cleared three consecutive repeats.
+
+WebKit recorded 429/429 starts with signal in the samples. A cold L10 run completed all 16 matching clips. For queso, WebKit emitted playing twice at time zero on a single play attempt, with an abort in between and only one ending. No human listening judgment. The tide can still get very far below an efficient climber.
+
+Open for R3. In an additional 500 armored left-only trials, two L1 runs got all eight required correct pictures with three and four errors. The bridge still allows a lucky finish. Do not reject a valid answer just because it appears in the same slot. Reassess prism recharge in the player round. Second L10 voice trace matched 16/16 without overlap. First playing event at 1.4 s from page clock origin, later starts 28–205 ms from call.
+
+Final camera build. 140/140 contracts. WebKit taps and atlas-adjusted phone 10/10 each, all 40 frames reviewed. Normal-speed WebKit 12/12 expected outcomes. Six inspections, NOPIC, stretch and FAST clear. Both ten sheets inspected. Six reckless losses. No src type errors.
