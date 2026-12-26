@@ -175,7 +175,8 @@ export function nightAct(...args:Parameters<typeof scene>){
    }
    if(i===1&&z%reach<3){
     icon('mud',5,depth(Math.min(radius*.66,2.8-z%reach)))
-    rect(7.38,depth(radius),1.24,-depth(radius),'#5d5544')
+    rect(7.38,depth(radius),1.24,-depth(radius),'#896645') // dry boards beside the mud
+    for(let plank=0;plank<4;plank++){const board=depth(radius*(plank+.5)/4);line('#5a3a22',2,X(7.42),Y(board),X(8.58),Y(board))}
     label(8,.44,'seco')
    }
    if(oilDrop>=z)icon('lamp',4.1,depth(oilDrop-z),'aceite',.55)

@@ -5679,7 +5679,7 @@ function world(kind       ,...args      ){
                                                                                                              
                                                                                                 
                                                                                                                          
-                                                                                                                                   
+                                                                                                                                                
                                                                                                                                                                                              
                                                                              
                             
@@ -11423,7 +11423,7 @@ function scene(main    ,emit                        ,finish         ){
 function brush(c                         ,w       ,h       ,g                                       ){
  const {s}=g,pen=ink(c),{at,text,line,draw,oval,star}=pen,road=g.main?.level??0
  // Painted: a big wall or slope of a chapter gets the stones or planks of its road under its own colour (a small sign or a see-through light stays as it is).
- const box=(x       ,y       ,b       ,d       ,f       ,r=0)=>{if(painter&&/^#[0-9a-f]{6}$/i.test(f)&&b>u*.8&&d>u*.8){c.beginPath();c.roundRect(x,y,b,d,r);if(painter.solid(c,road,f,u,x,y))return}pen.box(x,y,b,d,f,r)}
+ const box=(x       ,y       ,b       ,d       ,f       ,r=0)=>{if(painter&&/^#[0-9a-f]{6}$/i.test(f)&&b>u*.5&&d>u*.5){c.beginPath();c.roundRect(x,y,b,d,r);if(painter.solid(c,road,f,u,x,y))return}pen.box(x,y,b,d,f,r)}
  const poly=(f       ,...v         )=>{if(painter&&v.length===6&&SPIKE.has(f)){const ys=[v[1],v[3],v[5]],base=v[1],tip=ys.find(q=>Math.abs(q-base)>1)??base,l=Math.min(v[0],v[2],v[4]),r=Math.max(v[0],v[2],v[4]);if(painter.spike(c,(l+r)/2,base,r-l,Math.abs(tip-base),tip>base,f==='#f22650'))return}if(painter&&f==='#ffa3af')return;if(painter&&/^#[0-9a-f]{6}$/i.test(f)&&v.length>=8){const xs=v.filter((_,i)=>!(i&1)),ys=v.filter((_,i)=>i&1),w=Math.max(...xs)-Math.min(...xs),d=Math.max(...ys)-Math.min(...ys);if(w>u*1.5&&d>u*1.5){c.beginPath();for(let i=0;i<v.length;i+=2)c.lineTo(v[i],v[i+1]);c.closePath();if(painter.solid(c,road,f,u,v[0],v[1]))return}}pen.poly(f,...v)}
  const u=Math.min(w/10.5,h/8.9),person=g.s       
  const edge=signFilter&&w>h?.16:.39,camera=clamp(s.camera,person.x-w*edge/u,person.x+w*edge/u)
@@ -11444,7 +11444,7 @@ function brush(c                         ,w       ,h       ,g                   
   for(let i=0;i<4;i++){const other=on(baseline);if(!other)break;baseline=other[1]-24}
   if(baseline<top){baseline=start;for(let i=0;i<4;i++){const other=on(baseline);if(!other)break;baseline=other[1]+24}} // no room above: it goes below, never behind the hearts and the words
   tags.push([a,baseline,width]);said.set(str,a)
-  const plate=()=>{if(caption(str)){box(a-width/2,baseline-15,width,22,color,6);text(str,a+pic/2,baseline+1,13);if(pic)painter .word(c,str,a-width/2+pic/2+1,baseline-4,33)}}
+  const plate=()=>{if(caption(str)){pen.box(a-width/2,baseline-15,width,22,color,6);text(str,a+pic/2,baseline+1,13);if(pic)painter .word(c,str,a-width/2+pic/2+1,baseline-4,33)}}
   if(!world('caption',c,plate))plate()
  }
  function icon(k       ,x       ,y=0,str='',size=1){
@@ -11454,7 +11454,7 @@ function brush(c                         ,w       ,h       ,g                   
   if(signFilter&&/\p{L}{2}/u.test(str)&&(Math.abs(x-person.x)>2.4||Math.abs(y-person.y)>2.6))return
   if(str&&X(x)>=-u*.35&&X(x)<=w+u*.35&&Y(y)>0&&Y(y)<h+u*.4)label(x,y+1.25*size,str)
  }
- const rect=(x       ,y       ,b       ,d       ,color       )=>{if(painter&&PIT.has(color)&&painter.shaft(c,road,X(x),Y(y+d),b*u,Math.max(d,2.6)*u,u,camera*u))return;if(d>.1&&painter&&WET.has(color)&&painter.pool(c,X(x),Y(y+d),b*u,d*u,u,camera*u,s.t,'water'))return;if(b>=1.4&&d>=.15&&d<=1.2&&b>d*1.6&&painter?.slab(c,X(x),Y(y+d),b*u,d*u,u,g.main?.level??0,camera*u))return;box(X(x),Y(y+d),b*u,d*u,color,3);if(b>=.55&&d>=.15)world('platform',c,X(x),Y(y+d),b*u,d*u,u,color)}
+ const rect=(x       ,y       ,b       ,d       ,color       )=>{if(painter&&PIT.has(color)&&painter.shaft(c,road,X(x),Y(y+d),b*u,Math.max(d,2.6)*u,u,camera*u))return;if(d>.1&&painter&&WET.has(color)&&painter.pool(c,X(x),Y(y+d),b*u,d*u,u,camera*u,s.t,'water',road))return;if(b>=1.4&&d>=.15&&d<=1.2&&b>d*1.6&&painter?.slab(c,X(x),Y(y+d),b*u,d*u,u,g.main?.level??0,camera*u))return;box(X(x),Y(y+d),b*u,d*u,color,3);if(b>=.55&&d>=.15)world('platform',c,X(x),Y(y+d),b*u,d*u,u,color)}
  return {c,u,w,h,X,Y,label,icon,rect,at,box,text,line,draw,oval,poly,star}
 }
 /** Colours of water: a bar in one of them is a pool with waves, never a stone ledge (26 Dec: seven roads had water that looked like a bridge). */
@@ -13229,7 +13229,8 @@ function nightAct(...args                         ){
    }
    if(i===1&&z%reach<3){
     icon('mud',5,depth(Math.min(radius*.66,2.8-z%reach)))
-    rect(7.38,depth(radius),1.24,-depth(radius),'#5d5544')
+    rect(7.38,depth(radius),1.24,-depth(radius),'#896645') // dry boards beside the mud
+    for(let plank=0;plank<4;plank++){const board=depth(radius*(plank+.5)/4);line('#5a3a22',2,X(7.42),Y(board),X(8.58),Y(board))}
     label(8,.44,'seco')
    }
    if(oilDrop>=z)icon('lamp',4.1,depth(oilDrop-z),'aceite',.55)
