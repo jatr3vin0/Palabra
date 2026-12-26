@@ -19,7 +19,7 @@ The owner played road 20 on his iPhone. The bar said *vende* (sells). On the roa
 | Seen from the side, the right thing is the FIRST one he meets, so he can take whatever comes and never listen (road 31: 6 of 6, road 22: 8 of 9, road 29: 6 of 7) | 192 of 295 choices |
 | The right thing always stands in the same place, so the second time he plays from memory. Only roads 3 and 5 change it (`fieldCourse()` in `field.ts`, a good model) | 38 of 40 roads |
 | The word is never asked on the road itself, he just walks through (roads 33 and 40: only 4 choices in 25 and 23 tasks) | 385 of 976 tasks |
-| The same few actions all the time: press, take, touch, jump, land, serve are about two thirds of everything, while the exciting ones the roads can already do (`railRun`, `soar`, `grapple`, `swing`, `loop`, `float`, `chase`, `flood`, `giant`, `tiny`, `waveJump`) come once or a few times | all roads |
+| The same few actions all the time: press, take, touch, jump, land, serve are half of all 2,579 steps, while the exciting ones the roads can already do (`railRun`, `soar`, `grapple`, `swing`, `loop`, `float`, `chase`, `flood`, `giant`, `tiny`, `waveJump`) come once or a few times | all roads |
 
 Our test never saw any of this, because it replays a recorded solution. **A green test proves nothing about how it feels. Look with the eyes of someone who knows no Spanish.**
 
