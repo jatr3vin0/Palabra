@@ -1065,7 +1065,14 @@ function puzzle(v: Variant): GameDef {
         ctx.sfx("flip");
       };
       // Three feed rails. Steer the suspended piece to its matching socket, then release.
-      const port = (i: number) => 194 + 166 * i;
+      // Leave the bottom-right rotate control a full gutter, including the card rim.
+      const port = (i: number) => 138 + 163 * i;
+      let lastShift = -Infinity;
+      function slide() {
+        if (!prism || !piece || ctx.t - lastShift < 0.14) return;
+        lastShift = ctx.t;
+        ctx.sfx("chip", { vol: 0.35, pan: 2 * piece.c / (C - 1) - 1 });
+      }
       let rail = 1,
         called = 0;
       function load() {
@@ -1108,7 +1115,7 @@ function puzzle(v: Variant): GameDef {
         ) {
           {
             convoy = 1.6;
-            ctx.sfx("win");
+            ctx.sfx(prism ? "confetti" : "win");
             ctx.fx.confetti(720);
             return;
           }
@@ -1311,7 +1318,7 @@ function puzzle(v: Variant): GameDef {
             rayY = y;
             rayColor = k;
             glow = 0.68;
-            ctx.sfx("good");
+            ctx.sfx("harp", { vol: 0.6, pan: d * 0.55 });
           }
         }
         if (steel && charged && slam) {
@@ -1336,7 +1343,7 @@ function puzzle(v: Variant): GameDef {
               const a = grid[r][x];
               if (a?.fuse && a.fuse <= pid) {
                 grid[r].fill(null);
-                ctx.sfx("pop");
+                ctx.sfx("boom");
                 ctx.fx.burst(BX + x * cs, BY + r * cs, "#ffb822", 35);
               }
             }
@@ -1409,10 +1416,11 @@ function puzzle(v: Variant): GameDef {
         }
         piece = null;
         if (pending) sweep();
+        if (prism) ctx.sfx("tick", { vol: 0.5, pan: 2 * p.c / (C - 1) - 1 });
         ctx.fx.burst(BX + (p.c + 0.5) * cs, BY + (p.r + 0.5) * cs, "#ffad53", 13);
         phase = "pop";
         popT = steel ? 0.18 : 0.32;
-        ctx.sfx("tick");
+        if (!prism) ctx.sfx("tick");
       };
       const hardDrop = () => {
         if (!piece || phase !== "place") return;
@@ -1425,17 +1433,19 @@ function puzzle(v: Variant): GameDef {
         ctx.sfx("pop");
       };
       const move = (dc: number) => {
-        if (!dropping && piece && phase === "place" && fits(grid, piece.cells, piece.c + dc, piece.r, C, R))
+        if (!dropping && piece && phase === "place" && fits(grid, piece.cells, piece.c + dc, piece.r, C, R)) {
           piece.c += dc;
+          slide();
+        }
       };
-      const turn = () => {
+      const turn = (silent = false) => {
         if (jam > 0 || !piece || dropping || phase !== "place") return;
         const t = rotCells(piece);
         for (const k of [0, -1, 1, -2, 2])
           if (fits(grid, t.cells, t.c + k, t.r, C, R)) {
             spin = dropRow(piece) - piece.r <= 1;
             piece = { ...t, c: t.c + k };
-            ctx.sfx("flip");
+            if (!silent) ctx.sfx("flip", prism ? { vol: 0.52, pitch: t.cells[0].cell.k } : undefined);
             return;
           }
       };
@@ -1446,13 +1456,13 @@ function puzzle(v: Variant): GameDef {
           const rows = m.filter((row) => row.some(Boolean)).length;
           rowsCleared += rows;
           if (prism) {
+            ctx.sfx(lights + 1 === resonance ? "bell" : "glock", { pitch: Math.min(10, chainDepth * 3), vol: 0.75 });
             lights++;
             matched = true;
             for (let r = 0; r < R; r++)
               for (let c = 0; c < C; c++)
                 if (m[r][c]) ctx.fx.burst(BX + (c + 0.5) * cs, BY + (r + 0.5) * cs, GEM[grid[r][c]!.k], 12);
             ctx.fx.burst(360 + (Math.min(lights, resonance) - 1 - resonance / 2) * 55 + 22, 192, "#fffa95", 20);
-            if (chainDepth) ctx.sfx("win");
           }
           if (steel) {
             deck += rows;
@@ -1543,7 +1553,7 @@ function puzzle(v: Variant): GameDef {
           ctx.fx.burst(360, 530, "#55ffcf", 32);
           popT = 0.3;
           phase = "pop";
-          ctx.sfx("pop");
+          if (!prism) ctx.sfx("pop");
           return;
         }
         if (v.rowShift && !dig && charged && pid % 5 === 0 && !chainDepth) {
@@ -1559,7 +1569,7 @@ function puzzle(v: Variant): GameDef {
         panic = grid[2].some(Boolean);
         if (panic) {
           slow = 3;
-          ctx.sfx("tick");
+          ctx.sfx(prism ? "gong" : "tick");
         }
         if (v.linked) {
           if (pid % 4 === 0 && charged) sweep();
@@ -1877,7 +1887,7 @@ function puzzle(v: Variant): GameDef {
             if (!pid && !special) txt(g, "≡ 40", 627, 505, { size: 26, color: "#a9bcd1" });
           } else if (prism) {
             txt(g, "✦ " + score, 610, 620, { size: 28, color: "#fff" });
-            if (!pid || special) txt(g, "◷ " + Math.ceil(roundTime), 620, 500, { size: 26, color: "#ffe39b" });
+            if (special) txt(g, "◷ " + Math.ceil(roundTime), 620, 500, { size: 26, color: "#ffe39b" });
             else drawCell(g, v, { k: Math.floor((120 - roundTime) / 20) % 5 }, 596, 482, 46);
             if (matched) txt(g, "×" + combo, 620, 680, { size: 27, color: "#ffe796" });
           } else if (lab) {
@@ -1979,7 +1989,7 @@ function puzzle(v: Variant): GameDef {
             return;
           }
           if (prism && !charged && p.x < 160 && p.y >= 380 && p.y < 510) {
-            for (let i = 1; i < piece.cells.length; i++) turn();
+            for (let i = 1; i < piece.cells.length; i++) turn(i > 1);
             return;
           }
           if (!charged) {
@@ -1987,7 +1997,7 @@ function puzzle(v: Variant): GameDef {
             return;
           }
           if (v.id === "columnas" && p.x < 160 && p.y >= 380 && p.y < 510) {
-            for (let j = 1; j < piece.cells.length; j++) turn();
+            for (let j = 1; j < piece.cells.length; j++) turn(j > 1);
             return;
           }
           if (p.x < 165 && p.y < 373) {
@@ -2005,8 +2015,10 @@ function puzzle(v: Variant): GameDef {
           if (dragged) {
             const mean = piece.cells.reduce((a, q) => a + q.dc, 0) / piece.cells.length;
             const want = Math.round((p.x - BX) / cs - 0.5 - mean);
+            const from = piece.c;
             while (piece.c < want && fits(grid, piece.cells, piece.c + 1, piece.r, C, R)) piece.c++;
             while (piece.c > want && fits(grid, piece.cells, piece.c - 1, piece.r, C, R)) piece.c--;
+            if (piece.c !== from) slide();
           }
         },
         up() {
@@ -2045,8 +2057,10 @@ function puzzle(v: Variant): GameDef {
           filled: grid.flat().filter(Boolean).length,
         }),
         solve() {
-          if (piece && !dropping && !charged && ctx.progress < ctx.goal)
-            return ctx.t - called >= 4 ? { x: port(rd.options.indexOf(rd.target)), y: 782 } : undefined;
+          if (piece && !dropping && !charged) {
+            if (ctx.t - called >= 4) release(rd.options.indexOf(rd.target));
+            return;
+          }
           if (phase === "place" && piece && !dropping) {
             if (jam > 0) return;
             const m = bestMove();

@@ -13,7 +13,7 @@
 | laberinto | ✓ | | | | laberinto: own sounds, clean field |
 | empuja | ✓ | | | | empuja: own sounds, clean field |
 | escalada | ✓ | | | | escalada: own sounds, clean field |
-| columnas | | | | | |
+| columnas | ✓ | | | | columnas: own sounds, clean field |
 | pildoras | | | | | |
 | carriles | | | | | |
 | burbujas | | | | | |
@@ -83,3 +83,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **laberinto** Wrong choices used to reveal the next target. Cleared stale movement on arrival and raised pictures off patrols. Added ground-specific steps, keys, gates, warnings and landing cues. Manually tried a miss, then pájaro and barro. Concurrent WebKit stalled, serial taps passed 1/5/10. 28 contract cases, six clean inspections.
 - **empuja** Landing arrows now execute charged pushes. Crates slide and stamp onto pads. Surface footsteps, hydraulic boosts, switches and undo cues replace generic ticks. WebKit manual play confirmed la flecha → crate → arrow moved two squares and docked. 28 contract cases, six clean inspections.
 - **escalada** Cleared stale word and wind on retry, grounded the ready pose and kept vortex pull off answer landings. Layered pictures over effects. Material steps, glider, springs, warp, bats and armor have distinct cues. WebKit wrong vestido cost one heart, then castillo launched the glider. Adjacent climates still look too alike for round two. 28 contract cases, six clean inspections.
+- **columnas** Moved the shared puzzle rail clear of rotation. Solver now releases after four seconds through the same function as a tap, since ten ignores returned coordinates. Glass landings, harp refraction and rising chain chimes. Removed false timer and duplicate swoops. WebKit confirmed rightmost amarillo then a hard drop. All ten still share one cave, a round two priority. 28 contract cases, six clean inspections.
