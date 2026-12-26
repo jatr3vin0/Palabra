@@ -402,7 +402,7 @@ export function QuestApp(): ReactNode {
         if (id === "exit") { stopSpeaking(); goHub(); return; }
         if (id === "view") { say(T.viewP); return; }
         sc.setFrozen(true);
-        if (id === "forge") { say(T.armorP); setShop(upgradable()[0] ?? true); } else if (id === "food") { say(T.supperP); setBakery(true); } else { setAlbum(true); }
+        if (id === "forge") { say(T.armorP); setShop(upgradable()[0] ?? true); } else if (id === "food") { setBakery(true); } else { setAlbum(true); }
       },
     }, first ? undefined : to, first);
     sc.held = (d: Dir) => e.held(d);
@@ -920,7 +920,7 @@ export function QuestApp(): ReactNode {
             {world && screen === "hub" && <WorldMap at={hub.current?.at ?? route()} wide={wide} say={say} onGo={travel} onNext={() => { setWorld(false); doNext(nextStep()); }} onPalace={() => { setWorld(false); enterPalace(); }} onClose={() => { setWorld(false); hub.current?.setFrozen(false); }} hero={<HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} />}
             {path && <ProgressPanel wide={wide} hero={<HeroPic face className="h-full w-full rounded-full" />} play={journeyPlay(() => setPath(false))} onClose={() => { setPath(false); hub.current?.setFrozen(false); }} />}
             {shop && <Armory key={shop === true ? "hall" : shop} smith={screen === "palace" || route() < PALACE_STOP} first={shop === true ? undefined : shop} wide={wide} say={say} onClose={() => { setShop(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); re(); }} onPalace={() => { if (route() >= PALACE_STOP) { setShop(false); enterPalace("forge"); } }} />}
-            {bakery && <Bakery say={(t, then) => speakSpanish(t, undefined, then)} onClose={() => { setBakery(false); palace.current?.setFrozen(false); re(); }} />}
+            {bakery && <Bakery wide={wide} say={(t, then) => speakSpanish(t, undefined, then)} onClose={() => { setBakery(false); palace.current?.setFrozen(false); re(); }} />}
             {forge && <Armory gift={forge} wide={wide} say={say} onClose={() => { setForge(null); re(); }} onPalace={() => {}} />}
             {settings && (
               <Card>

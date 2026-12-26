@@ -104,3 +104,5 @@ Adventure now opens at the first unfinished level, with eight painted landscapes
 ## Three more changes after reviewing the films
 
 [Album](app/compare-album.webp) · [Collected cards](app/compare-collection.webp). A shelf, a single-card carousel and an enlarged card with a page of choices were the options. The last keeps the other pictures in sight. Replaced the empty white list with a chest, a spoken ink demonstration and Play. Checked eight quick craft taps, a reload, a rotation and the longest word. The price stayed at ten ink.
+
+[Bakery](app/compare-bakery.webp). Tried the idea of a menu, a recipe and a supper tray. The tray puts Charity behind the food in the palace kitchen. Tap a food to hear it. Pay with its coin button. A check appears in the basket. In both browsers an empty purse and repeat taps were safe. All three cost 35 together. After a reload the first game got one extra heart, hint and shield. The second got none.

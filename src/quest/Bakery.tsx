@@ -1,29 +1,53 @@
 /** @jsxImportSource ~/quest/paint */
-import { useReducer } from "react";
+import { useState } from "react";
 import { FOODS, buyFood, inBag } from "./bag";
-import { Card } from "./Card";
-import { Art } from "./PicView";
+import { JourneyPanel } from "./JourneyPanel";
+import { Art, Pic } from "./PicView";
 import { sfx } from "./engine";
 import { S } from "./store";
 
-/** The supper table of the palace, kept by Charity: three foods as big pictures, each with the gem it lends to the next game or road. A food in the bag shows ✅. */
-export function Bakery({ say, onClose }: { say: (t: string, then?: () => void) => void; onClose: () => void }) {
-  const [, re] = useReducer((n: number) => n + 1, 0), s = S();
+/** Charity's supper table. The food says its name. Only the separate coin button buys it. */
+export function Bakery({ wide, say, onClose }: { wide: boolean; say: (t: string, then?: () => void) => void; onClose: () => void }) {
+  const [tapped, setTapped] = useState({ id: "", n: 0, short: false });
+  const mark = (id: string, short = false) => setTapped(x => ({ id, short, n: x.n + 1 }));
+  const s = S();
   return (
-    <Card list onClose={onClose} title={<div className="flex items-center gap-3"><Art n="caridad" cast px={104} /><span className="whitespace-nowrap rounded-full bg-amber-100 px-5 py-2 text-[30px] font-extrabold text-amber-900">🪙 {s.coins}</span></div>}>
-      <div className="mt-2 grid grid-cols-3 gap-3">
-        {FOODS.map((f) => { const own = inBag(f.id), poor = s.coins < f.cost; return (
-          <div key={f.id} data-food={f.id} className={`flex flex-col items-center gap-2 rounded-[26px] p-3 ${own ? "bg-emerald-100 ring-4 ring-emerald-300" : "bg-amber-50"}`}>
-            <button aria-label={f.say} className="pointer-events-auto text-[112px] leading-none active:scale-95" onClick={() => say(f.say)}>{f.icon}</button>
-            <div className="flex items-center gap-1 text-[38px] font-extrabold text-slate-800">+1 <Art n={f.pic} px={58} /></div>
-            {s.immersion < 2 && <div data-en className="text-[18px] font-semibold text-slate-500">{f.en}</div>}
-            {own ? <div className="grid h-[88px] place-items-center text-[52px]">✅</div> : (
-              <button data-buy={f.id} className={`pointer-events-auto h-[88px] w-full rounded-3xl text-[32px] font-extrabold active:translate-y-[3px] ${poor ? "bg-slate-200 text-slate-500" : "bg-amber-400 text-amber-950 shadow-[0_5px_0_#b7791f]"}`}
-                onClick={() => { if (poor) return say("Te faltan monedas."); if (buyFood(f)) { sfx("coin"); say(f.say, () => say("¡Gracias!")); re(); } }}>🪙 {f.cost}</button>
-            )}
-          </div>); })}
+    <JourneyPanel page="bakery" scene="kitchen" line="la cena" emblem={<Art n="mkbasket" px={66} />} onClose={onClose}
+      tools={<div key={tapped.n} data-wallet className={`ml-auto flex items-center gap-3 rounded-full px-6 py-2 text-[40px] shadow-xl ${tapped.short ? "pal-rattle bg-rose-700" : "bg-amber-950/90"}`}><Art n="coin" px={60} />{s.coins}</div>}
+      action={<button data-packed aria-label="Listo" onClick={onClose} className="pal-next flex min-h-[112px] items-center gap-4 rounded-full border-4 border-emerald-100 bg-emerald-600 px-8 text-[58px] shadow-[0_8px_0_#064e3b] active:translate-y-1">
+        <Art n="mkbasket" px={92} />
+        {FOODS.map(f => <span key={f.id+inBag(f.id)} className={inBag(f.id) ? "[animation:palabra-pop_.55s_ease-out]" : "opacity-30 grayscale"}><Pic e={f.icon} px={79} /></span>)}
+        <span>✓</span>
+      </button>}>
+      <div className="flex h-full flex-col items-center justify-center gap-6 [[data-wide]_&]:flex-row">
+        <div className="relative -mb-9 min-h-0 w-full flex-1 overflow-hidden [[data-wide]_&]:mb-0 [[data-wide]_&]:h-full">
+          {wide && <div className="absolute inset-x-[22%] bottom-0 h-9 rounded-[100%] bg-amber-950/70 blur-md" />}
+          <div className="absolute inset-x-0 top-4 flex h-[139%] justify-center [animation:pal-bob_3s_ease-in-out_infinite] [[data-wide]_&]:top-0 [[data-wide]_&]:h-full">
+            <Art n="caridad" cast px="100%" />
+          </div>
+        </div>
+        <div className="relative grid w-full shrink-0 grid-cols-3 gap-4 rounded-[44px] border-[7px] border-amber-800 bg-amber-950/90 p-4 shadow-2xl [[data-wide]_&]:w-[72%]">
+          {FOODS.map(f => {
+            const own = inBag(f.id), poor = s.coins < f.cost;
+            return (
+              <div key={f.id} data-food={f.id} className={`flex min-w-0 flex-col items-center gap-2 rounded-[30px] p-2 ${own ? "bg-emerald-100 ring-4 ring-emerald-400" : "bg-amber-50"}`}>
+                <button data-line={f.say} aria-label={f.say} className="relative flex w-full flex-col items-center justify-center gap-2 py-3 text-[39px] leading-none text-amber-950 active:scale-95 [[data-wide]_&]:flex-row"
+                  onClick={()=>{mark(f.id);say(f.say)}}>
+                  <span key={tapped.id===f.id?tapped.n:0} className={tapped.id===f.id ? "[animation:palabra-pop_.42s_ease-out]" : ""}><Pic e={f.icon} px={wide?149:178} /></span>
+                  <span className="flex items-center [[data-wide]_&]:flex-col">+1<Art n={f.pic} px={wide?78:88} /></span>
+                </button>
+                {own ? <div className="flex h-[98px] items-center text-[61px] text-emerald-700 [animation:palabra-pop_.4s_ease-out]"><Art n="mkbasket" px={78} />✓</div> :
+                  <button data-buy={f.id} className={`flex h-[98px] w-full items-center justify-center gap-2 rounded-3xl text-[42px] active:translate-y-1 ${poor ? "bg-slate-200 text-slate-600" : "bg-amber-400 text-amber-950 shadow-[0_5px_0_#b7791f]"}`}
+                    onClick={() => {
+                      mark(f.id, poor);
+                      if (poor) return say("Te faltan monedas.");
+                      if (buyFood(f)) { sfx("coin"); say(f.say, () => say("¡Gracias!")); }
+                    }}><Art n="coin" px={60} />{f.cost}</button>}
+              </div>
+            );
+          })}
+        </div>
       </div>
-      <div className="mt-4 flex items-center justify-center gap-4 rounded-3xl bg-slate-100 p-3"><Art n="mkbasket" px={96} e="🧺" />{FOODS.map((f) => <span key={f.id} className={`text-[58px] ${inBag(f.id) ? "" : "opacity-20 grayscale"}`}>{f.icon}</span>)}<span className="text-[44px] text-slate-500">▶</span><span className="text-[54px]">🎮</span><span className="text-[54px]">🏃</span></div>
-    </Card>
+    </JourneyPanel>
   );
 }
