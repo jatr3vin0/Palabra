@@ -1,7 +1,8 @@
 /**
  * THE JOURNEY MAP: one winding road through all 41 stations (data/stations.json), bottom → top. Drag to scroll, tap a reached station to open its
- * card, tap the gate between two stations to run the stretch that opens the next one. The pilgrim stands at the furthest station reached.
- * Stations ahead are fogged. Each station shows a progress ring (words learned) and its best stars.
+ * card, tap the medal between two stations to run the road that opens the next one. The pilgrim stands at the furthest station reached.
+ * It is read without a word (owner, 26 Dec): three lamps under a place = the three games to win there; the medal on every road = green boot (run it, or run it again) or lock (not yet);
+ * a bouncing arrow over the one thing that is next; what is not reached is dim and fogged. The Palace Beautiful stands beside the place he has reached.
  */
 import { drawArt, drawGround } from "./art";
 import { drawCast } from "./cast";
@@ -11,6 +12,8 @@ import { heading } from "./hero";
 import { STATIONS, STATION_COUNT } from "./stations";
 import { stage } from "./stage";
 import { S, canTravelOn, stationProgress } from "./store";
+import { nextStep, winsAt } from "./loop";
+import { upgradable } from "./armor";
 
 export const STEP = 290;
 export const MAP_H = STATION_COUNT * STEP + 560;
@@ -19,10 +22,12 @@ export const pathX = (y: number) => 360 + Math.sin((MAP_H - y) / STEP * 1.15) * 
 export const nodeX = (i: number) => pathX(nodeY(i));
 export const gateY = (k: number) => (nodeY(k) + nodeY(k + 1)) / 2;
 
+/** Sideways there is more room along the road than across it: the places stand further apart. */
+const zoom = () => (stage.wide ? 1.42 : 1);
 /** How much of the road the glass shows, along it: upright the road climbs the screen, sideways it runs from left to right. */
-const reach = () => (stage.wide ? stage.r - stage.l : stage.b);
+const reach = () => (stage.wide ? (stage.r - stage.l) / zoom() : stage.b);
 
-export type MapHooks = { station(i: number): void; road(k: number): void; locked(i: number): void };
+export type MapHooks = { station(i: number): void; road(k: number): void; locked(i: number): void; palace(): void };
 
 /** What grows and stands beside the road in each land (paintings, art.ts), with its height. */
 export const DECOR: Record<string, Array<[string, number]>> = {
@@ -62,7 +67,7 @@ export class MapScene implements Scene {
   /** A point of the road (wy) on the glass; `off` = that far beside the road. */
   private spot(wy: number, off = 0): Pt {
     const along = wy - this.cam, sway = pathX(wy) - 360 + off;
-    return stage.wide ? { x: stage.r - along, y: stage.b * 0.5 + sway * 0.68 } : { x: 360 + sway, y: along };
+    return stage.wide ? { x: stage.r - along * zoom(), y: stage.b * 0.5 + sway * 0.68 } : { x: 360 + sway, y: along };
   }
   setFrozen(f: boolean): void { this.frozen = f; this.drag = null; this.stick = 0; this.walking = false; this.snapTo = -1; }
   /** The on-screen joystick scrolls the road (vertical axis, analog). */
@@ -77,24 +82,29 @@ export class MapScene implements Scene {
   centerOn(i: number): void { this.cam = this.aim(nodeY(i)); }
   /** Walk the pilgrim along the road from station `from` to `to`, then call done. */
   travelTo(to: number, done: () => void): void { this.walking = false; this.snapTo = -1; this.travel = { from: Math.round(this.u), to, t: 0, done }; }
+  /** The Palace Beautiful, beside the furthest stop, on the side with more room. */
+  castle(): Pt { const y = nodeY(this.route); if (!stage.wide) return this.spot(y + 30, pathX(y) < 360 ? 305 : -305); const p = this.spot(y); return { x: p.x - 150, y: Math.min(stage.b - 26, p.y + 268) }; }
   stationAt(p: Pt): number {
     for (let i = 0; i < STATION_COUNT; i++) { const q = this.spot(nodeY(i)); if (Math.hypot(q.x - p.x, q.y - p.y) < 78) return i; }
     return -1;
   }
+  /** Where the medal of road k stands: upright beside the road, clear of the lamps under the place above it. */
+  gateSpot(k: number): Pt { const q = this.spot(gateY(k)); if (!stage.wide && !(k === this.route && canTravelOn(k))) q.x += q.x < 360 ? 74 : -74; return q; }
   gateAt(p: Pt): number {
-    for (let k = 0; k < STATION_COUNT - 1; k++) { const q = this.spot(gateY(k)); if (Math.hypot(q.x - p.x, q.y - p.y) < 58) return k; }
+    for (let k = 0; k < STATION_COUNT - 1; k++) { const q = this.gateSpot(k); if (Math.hypot(q.x - p.x, q.y - p.y) < 58) return k; }
     return -1;
   }
   down(p: Pt): void { if (!this.frozen) this.drag = { y: stage.wide ? -p.x : p.y, cam: this.cam, moved: false }; }
   move(p: Pt): void {
     const d = this.drag; if (!d || this.frozen) return;
-    const by = (stage.wide ? -p.x : p.y) - d.y;
-    if (Math.abs(by) > 12) d.moved = true;
+    const by = ((stage.wide ? -p.x : p.y) - d.y) / zoom();
+    if (Math.abs(by) > 9) d.moved = true;
     if (d.moved) this.cam = clamp(d.cam - by, 0, MAP_H - reach());
   }
   up(p: Pt): void {
     const d = this.drag; this.drag = null;
     if (!d || d.moved || this.frozen || this.travel) return;
+    if (this.route > 0) { const m = this.castle(); if (Math.hypot(m.x - p.x, m.y - 60 - p.y) < 105) { this.hooks.palace(); return; } }
     const g = this.gateAt(p); if (g >= 0) { if (g <= this.route) this.hooks.road(g); else this.hooks.locked(g + 1); return; }
     const i = this.stationAt(p);
     if (i < 0) return;
@@ -133,11 +143,11 @@ export class MapScene implements Scene {
     const p = this.spot(nodeY(this.at)); return { x: p.x - 142, y: p.y + 66, walk: 0 };
   }
   draw(g: CanvasRenderingContext2D): void {
-    const H = stage.b, L = stage.l, R = stage.r, W = R - L, V = reach(), wide = stage.wide;
+    const H = stage.b, L = stage.l, R = stage.r, W = R - L, V = reach(), wide = stage.wide, Z = zoom();
     // the ground of every land the road runs through, painted, seen from above; two lands melt into each other at the gate between their stops
     const land = (n: string, lo: number, hi: number) => { // from `lo` to `hi` along the glass
-      const [x, y, w, h] = wide ? [R - hi, 0, hi - lo, H] : [L, lo, W, hi - lo];
-      if (!drawGround(g, n, x, y, w, h, wide ? { ox: this.cam } : { oy: -this.cam })) { g.fillStyle = PAL[n].ground; g.fillRect(x, y, w, h); }
+      const [x, y, w, h] = wide ? [R - hi * Z, 0, (hi - lo) * Z, H] : [L, lo, W, hi - lo];
+      if (!drawGround(g, n, x, y, w, h, wide ? { ox: this.cam * Z } : { oy: -this.cam })) { g.fillStyle = PAL[n].ground; g.fillRect(x, y, w, h); }
     };
     for (let i = STATION_COUNT - 1; i >= 0; i--) {
       const lo = (i === STATION_COUNT - 1 ? -9e3 : gateY(i)) - this.cam, hi = (i ? gateY(i - 1) : 9e6) - this.cam, a = Math.max(0, lo), b = Math.min(V, hi), n = STATIONS[i].pal;
@@ -157,6 +167,7 @@ export class MapScene implements Scene {
     strokeRoad(Math.max(y0, ry), y1, 1, false);
     strokeRoad(y0, Math.min(y1, ry), 0.5, true);
     // scenery + gates + stations, back (top of screen) to front
+    const keep = this.route > 0 ? this.castle() : null;
     for (let i = STATION_COUNT - 1; i >= 0; i--) {
       const ny = nodeY(i), sy = ny - this.cam;
       if (sy < -200 || sy > V + 260) continue;
@@ -164,11 +175,14 @@ export class MapScene implements Scene {
       for (let k = 0; k < 7; k++) {
         const side = k % 2 ? 1 : -1, dy = ((k + 0.5) / 7 - 0.5 + (r() - 0.5) * 0.1) * STEP, [e, h] = dec[Math.floor(r() * dec.length)], off = 205 + r() * 130, p = this.spot(ny + dy, side * off), z = h * (0.85 + r() * 0.3), f = r() < 0.5;
         if (Math.abs(dy) < 74 && off < 250) continue; // room for the landmark and for whoever stands there
+        if ([i - 1, i, i + 1].some((j) => { if (j < 0 || j >= STATION_COUNT) return false; const q = this.spot(nodeY(j)); return Math.abs(p.x - q.x) < 190 && p.y > q.y + 20 && p.y < q.y + 300; })) continue; // never over a name or its lamps
+        if (keep && i >= this.route - 1 && i <= this.route + 1 && Math.abs(p.x - keep.x) < 150 && p.y > keep.y - 60 && p.y < keep.y + 190) continue; // and for the palace
         things.push({ y: p.y, f: () => { g.fillStyle = "rgba(10,20,20,.22)"; g.beginPath(); g.ellipse(p.x, p.y, z * 0.36, z * 0.1, 0, 0, 6.283); g.fill(); drawArt(g, e, p.x, p.y + z * 0.04, z, { at: 1, flip: f }); } });
       }
       const q = this.spot(ny);
       things.push({ y: q.y + 40, f: () => this.drawStation(g, i) });
       if (WHO[i]) { const wx = q.x + 142, wy = q.y + 66; if (i <= this.route) things.push({ y: wy, f: () => drawCast(g, WHO[i], wx, wy, 0.78, this.t + i, { face: -1, glad: i === this.at && !this.travel ? 0.18 : 0 }) }); }
+      if (keep && i === this.route) things.push({ y: keep.y, f: () => this.drawCastle(g, keep) });
       things.sort((a, b) => a.y - b.y).forEach((o) => o.f());
       if (i < STATION_COUNT - 1) this.drawGate(g, i);
     }
@@ -179,21 +193,39 @@ export class MapScene implements Scene {
     const fogY = Math.min(nodeY(this.route + 1) - this.cam + 150, V);
     if (fogY > 0) {
       const fog: Array<[number, string]> = [[0, "rgba(14,20,52,.82)"], [0.8, "rgba(20,28,70,.62)"], [1, wide ? "rgba(30,40,90,0)" : "rgba(30,40,90,.2)"]];
-      if (wide) { g.fillStyle = lin(g, R, 0, R - fogY, 0, fog); g.fillRect(R - fogY, 0, fogY, H); } else { g.fillStyle = lin(g, 0, 0, 0, fogY, fog); g.fillRect(L, 0, W, fogY); }
+      if (wide) { g.fillStyle = lin(g, R, 0, R - fogY * Z, 0, fog); g.fillRect(R - fogY * Z, 0, fogY * Z, H); } else { g.fillStyle = lin(g, 0, 0, 0, fogY, fog); g.fillRect(L, 0, W, fogY); }
     }
     const big = Math.max(W, H), v = g.createRadialGradient(DW / 2, H / 2, big * 0.38, DW / 2, H / 2, big * 0.76); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(10,20,50,.25)");
     g.fillStyle = v; g.fillRect(L, 0, W, H);
   }
+  private drawCastle(g: CanvasRenderingContext2D, p: Pt): void {
+    const can = upgradable().length > 0, z = stage.wide ? 166 : 196;
+    g.fillStyle = "rgba(10,20,20,.25)"; g.beginPath(); g.ellipse(p.x, p.y - 8, z * 0.55, z * 0.13, 0, 0, 6.283); g.fill();
+    if (can) { const r = 120 + Math.sin(this.t * 4) * 8, q = g.createRadialGradient(p.x, p.y - 70, 20, p.x, p.y - 70, r); q.addColorStop(0, "rgba(255,215,90,.8)"); q.addColorStop(1, "rgba(255,215,90,0)"); g.fillStyle = q; g.fillRect(p.x - r, p.y - 70 - r, r * 2, r * 2); }
+    drawArt(g, "pbcastle", p.x, p.y + 6, z, { at: 1 });
+    if (can) drawArt(g, "mkhammer", p.x + (stage.wide ? -78 : 78), p.y - 34 - Math.abs(Math.sin(this.t * 3.4)) * 14, 70);
+  }
+  /** The golden arrow over the one thing that comes next. */
+  private arrow(g: CanvasRenderingContext2D, x: number, y: number, turn = 0): void {
+    g.save(); g.translate(x, y); g.rotate(turn); g.translate(0, -Math.abs(Math.sin(this.t * 3.6)) * 20); g.beginPath(); g.moveTo(0, 34); g.lineTo(-36, -6); g.lineTo(-15, -6); g.lineTo(-15, -38); g.lineTo(15, -38); g.lineTo(15, -6); g.lineTo(36, -6); g.closePath();
+    g.lineJoin = "round"; g.lineWidth = 14; g.strokeStyle = "rgba(60,30,0,.45)"; g.stroke(); g.lineWidth = 9; g.strokeStyle = "#fff"; g.stroke(); g.fillStyle = lin(g, 0, -38, 0, 34, [[0, "#ffe27a"], [1, "#ff9f1c"]]); g.fill(); g.restore();
+  }
+  private lamps(g: CanvasRenderingContext2D, n: number, y: number, r = 11): void {
+    rr(g, -r * 5, y - r * 1.7, r * 10, r * 3.4, r * 1.7); g.fillStyle = "rgba(20,28,60,.72)"; g.fill();
+    for (let k = 0; k < 3; k++) { const x = (k - 1) * r * 3; if (k < n) { const q = g.createRadialGradient(x, y, 1, x, y, r * 2.2); q.addColorStop(0, "rgba(255,226,120,.95)"); q.addColorStop(1, "rgba(255,200,60,0)"); g.fillStyle = q; g.fillRect(x - r * 2.2, y - r * 2.2, r * 4.4, r * 4.4); } g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fillStyle = k < n ? "#ffd84d" : "rgba(255,255,255,.18)"; g.fill(); g.lineWidth = 3; g.strokeStyle = k < n ? "#fff3c4" : "rgba(255,255,255,.55)"; g.stroke(); }
+  }
+  /** The road between two places: its medal says what one can do with it. */
   private drawGate(g: CanvasRenderingContext2D, k: number): void {
-    const gy = gateY(k), { x, y: sy } = this.spot(gy);
-    if (gy - this.cam < -60 || gy - this.cam > reach() + 60) return;
-    const cleared = k < this.route, open = k === this.route, ready = open && canTravelOn(k);
-    g.save(); g.translate(x, sy + (stage.wide ? 0 : 24)); // upright, clear of the name above it
-    if (cleared) drawArt(g, "gateopen", 0, 0, 78);
-    else {
-      if (ready) { const k = 1 + Math.sin(this.t * 5) * 0.08, gr = g.createRadialGradient(0, 0, 10, 0, 0, 84 * k); gr.addColorStop(0, "rgba(126,240,168,.85)"); gr.addColorStop(1, "rgba(126,240,168,0)"); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 84 * k, 0, 6.283); g.fill(); g.scale(k, k); }
-      drawArt(g, ready ? "gateopen" : "gate", 0, 0, 96);
-    }
+    const gy = gateY(k), { x, y: sy } = this.gateSpot(k);
+    if (gy - this.cam < -90 || gy - this.cam > reach() + 90) return;
+    const done = k < this.route, open = k === this.route, ready = open && canTravelOn(k), stars = S().stars[`camino-${k + 1}`] ?? 0;
+    g.save(); g.translate(x, sy + (stage.wide ? 0 : open && !ready ? 6 : 24)); // upright, clear of the name above it
+    if (open && !ready) drawArt(g, "gate", 0, 0, 90); // the road is really shut until the three lamps burn
+    if (ready) { const r = 104 + Math.sin(this.t * 5) * 9, q = g.createRadialGradient(0, 0, 10, 0, 0, r); q.addColorStop(0, "rgba(126,240,168,.95)"); q.addColorStop(1, "rgba(126,240,168,0)"); g.fillStyle = q; g.fillRect(-r, -r, r * 2, r * 2); }
+    const z = ready ? 108 + Math.sin(this.t * 5) * 6 : done ? 68 : open ? 52 : 58;
+    drawArt(g, done || ready ? "mdrun" : "mdlock", 0, open && !ready ? -14 : 0, z, { alpha: done || open ? 1 : 0.8 });
+    if (done && stars) txt(g, "★".repeat(stars), 0, 44, { size: 21, color: "#ffc41a", stroke: "#5b3a00", sw: 4 });
+    if (ready) this.arrow(g, 0, -92);
     g.restore();
   }
   private drawStation(g: CanvasRenderingContext2D, i: number): void {
@@ -208,16 +240,15 @@ export class MapScene implements Scene {
     g.fillStyle = cur ? "#ffd93d" : reached ? "#f4ecd6" : "#6f7490"; g.beginPath(); g.ellipse(0, 38, RX, RY, 0, 0, 6.283); g.fill();
     if (reached && tot > 0) { g.lineWidth = 9; g.strokeStyle = "rgba(60,40,10,.25)"; g.beginPath(); g.ellipse(0, 38, RX - 5, RY - 5, 0, 0, 6.283); g.stroke(); g.strokeStyle = l >= tot ? "#2fc27d" : "#ff9f1c"; g.beginPath(); g.ellipse(0, 38, RX - 5, RY - 5, 0, Math.PI / 2, Math.PI / 2 + (l / tot) * 6.283); g.stroke(); }
     drawArt(g, `st${i + 1}`, 0, -14, 176, { wide: true, alpha: reached ? 1 : 0.55 });
-    if (!reached) drawArt(g, "gate", 0, 22, 84);
     // name plate
     let fs = 21; g.font = `800 ${fs}px sans-serif`; const maxW = 330;
     const wd = g.measureText(st.es).width; if (wd > maxW - 30) { fs = Math.max(14, Math.floor(fs * (maxW - 30) / wd)); }
     g.font = `800 ${fs}px sans-serif`; const w = Math.min(maxW, g.measureText(st.es).width + 30);
     rr(g, -w / 2, 86, w, 34, 17); g.fillStyle = reached ? "rgba(255,255,255,.95)" : "rgba(210,215,235,.8)"; g.fill();
     txt(g, st.es, 0, 104, { size: fs, color: reached ? "#25305a" : "#5a6080" });
-    const stars = S().cleared?.[st.id] ?? 0;
     if (reached) txt(g, `${i + 1}`, -88, -58, { size: 20, color: "#fff", stroke: "rgba(25,35,80,.9)", sw: 5 });
-    if (stars > 0) txt(g, "★".repeat(stars), 0, 136, { size: 20, color: "#ffc41a", stroke: "#fff", sw: 4 });
+    if (reached && i > 0 && i < STATION_COUNT - 1) this.lamps(g, winsAt(i), 142);
+    const n = nextStep(); if (n.kind === "game" && n.i === i && !this.travel) this.arrow(g, 92, -84, 0.8); // from the side: straight above him lies the next road
     g.restore();
   }
   solve(): (Pt & { to?: Pt }) | void {

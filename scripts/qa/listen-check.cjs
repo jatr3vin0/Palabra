@@ -89,7 +89,7 @@ async function probe({ id, level, late, arrival, pulse, recover=false }) {
   ].includes(id);
   for (let frame = 0; frame < 60 * 35 && !s.over; frame++) {
     s.tick(1 / 60);
-    scene.update(1 / 60);
+    scene.update(1 / 60); engine.dpadHeld.seen();
     s.fx.update(1 / 60);
     if (frame % 6 === 0) {
       draw();
@@ -134,7 +134,7 @@ async function probe({ id, level, late, arrival, pulse, recover=false }) {
     // study the correction. Movement must not inflict a second penalty.
     const remaining=s.lives;
     for(let frame=0;frame<300 && !s.over;frame++){
-      s.tick(1/60);scene.update(1/60);s.fx.update(1/60);
+      s.tick(1/60);scene.update(1/60);engine.dpadHeld.seen();s.fx.update(1/60);
     }
     return {id,level,recover,answers,damage,pass:tap && answers.length===1 && answers[0]===false && damage===0 && remaining===s.lives};
   }

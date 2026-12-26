@@ -17,7 +17,7 @@ async function reckless({ id, level, seed, secs, idle }) {
     if (!idle && n % 30 === 0) { if (dir) e.dpadHeld.delete(dir); dir = dirs[Math.floor(rnd() * 4)]; scene.dir?.(dir); e.dpadHeld.add(dir); if (rnd() < 0.3) scene.act?.(); }
     if (scene.listening?.()) { frozen++; scene.resume?.(); }
     open ? wordT++ : freeT++;
-    const h = hurts; c.t += 1 / 60; scene.update(1 / 60); if (hurts > h && first < 0) first = n / 60;
+    const h = hurts; c.t += 1 / 60; scene.update(1 / 60); e.dpadHeld.seen(); e.keys.seen(); if (hurts > h && first < 0) first = n / 60;
     if (n % 60 === 0) scene.draw(e.g);
   }
   if (dir) e.dpadHeld.delete(dir);

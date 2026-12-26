@@ -2814,3 +2814,412 @@ t12|docena|an open egg box with twelve eggs, two rows of six, in front the numbe
 t12|década|a pile of ten thick yearly calendars, one on top of the other, beside it the number 10 in thick green 3D digits
 t12|siglo|a very old smiling man with a long white beard sits before a birthday cake, on the cake the number 100 made of candles
 t12|minuto|a round stop watch with one red hand, a thin yellow arrow goes once all around its face back to the top, on the face the number 60
+# 26 Dec: the words that had no picture yet
+q01|hasta mañana|at dusk the boy waves goodbye to the girl who walks away; a thought cloud above him shows the same two children meeting again under a big yellow sun
+q01|antes|left: a green caterpillar on a leaf in full colour with a big yellow arrow pointing down at it; right: the finished butterfly, all pale gray
+q01|después,luego|left: a green caterpillar on a leaf, all pale gray; right: the finished orange butterfly in full colour with a big yellow arrow pointing down at it
+q01|domesticar|the boy holds out an apple on his flat hand to a wild brown horse, the horse bows its head gently to him
+q01|casi|a round red and white archery target, one arrow sticks just a finger's width beside the red middle, not in it
+q01|preciso,exacto|a round red and white archery target seen straight from the front, one arrow sticks exactly in the red middle
+q01|sentimiento,emoción|the girl's face four times in a round ring: laughing, crying, angry with red cheeks, and frightened
+q01|terreno|an empty square piece of brown earth with a low wooden fence around it, nothing built on it, four little red flags at its corners
+q01|entero|a whole round pizza in full colour, beside it a pale gray pizza with half of its slices missing
+q01|cristiano|a friendly young man with a small wooden cross on a cord around his neck holds a brown Bible to his chest
+q01|índice|one hand with the forefinger stretched up; the hand is pale gray, only the forefinger is in full skin colour, a yellow arrow points at it
+q01|encuentro|two old friends come from both sides, arms wide open, happy to meet in the middle, a yellow arrow under each of them points to the middle
+q02|pariente,familiar|a green family tree: on its branches round golden frames with the portraits of a grandfather, a grandmother, a mother, a father and two children
+q02|mínimo|a tall glass tube with red liquid only a finger high at the very bottom, a big yellow arrow points at the low level
+q02|máximo|a tall glass tube filled with red liquid up to the very top, a big yellow arrow points at the high level
+q02|japonés|a smiling man in a dark blue kimono with a paper fan, beside him a small white flag with one red circle
+q02|italiano|a smiling man with a black moustache holds a plate of spaghetti, beside him a small flag with three upright stripes green, white and red
+q02|imposible|the small boy tries with all his strength to lift a huge elephant, he sweats, the elephant does not move at all
+q02|estructura|the bare steel frame of a house: only beams and columns, no walls and no roof
+q02|dirigir|an orchestra conductor in a black tailcoat swings a white baton with both arms raised, three little violins look up at him
+q02|pista,rastro|the boy with a big magnifying glass follows a line of muddy shoe prints on the ground
+q02|vergüenza,avergonzar|the boy with bright red cheeks hides his face behind both hands and peeks through his fingers
+q02|cierre|a big golden zipper on blue cloth, half open, half closed
+q02|adolescente,adolescencia|three figures in a row, small, middle, big: a little child in gray, a teenager with headphones and a hoodie in full colour, a grown man in gray; a yellow arrow points at the teenager
+q03|voluntario|four children in a row, three are gray, the girl in full colour takes one step forward and raises her hand high
+q03|tensión|a blue blood pressure cuff around an upper arm, with a round gauge with a needle and a rubber bulb
+q03|intercambio,intercambiar|the boy gives a red apple to the girl while the girl gives a banana to the boy, two curved yellow arrows form a circle between them
+q03|postura|the girl stands very straight and balances a book on her head; beside her a gray child stands with a bent back
+q03|aniversario|an old couple in love cuts a white cake with two golden rings on top
+q03|niñez,infancia|three very small children sit on the floor and play with wooden blocks, a toy train and a teddy bear
+q03|agenda|a small closed brown leather appointment book with a ribbon, an elastic band and a pen in its loop
+q03|alegrar|the girl makes a crying little boy laugh with a funny sock puppet, he still has a tear and already smiles
+q03|herido|the boy with a bandage around his head and his arm in a white sling, a plaster on his cheek
+q03|labio|a big smiling mouth with full red lips, closed, nothing else of the face, a yellow arrow points at the lower lip
+q03|salvaje|a wild black horse rears up on its hind legs, mane flying, nostrils wide, no saddle and no rope
+q03|escenario|an empty wooden stage with three steps, two big black loudspeakers, a microphone on a stand in the middle, nobody on it
+q04|ignorar|the girl talks to the boy and waves both hands, he turns his back to her with closed eyes, his nose up and his arms folded
+q04|encajar,caber|a hand pushes a red square block exactly into the square hole of a wooden toy box, beside it a round hole
+q04|transformar|a green frog on the left turns into a prince with a crown on the right, a golden sparkling arrow leads from one to the other
+q04|perseguir|a brown dog runs at full speed behind a frightened orange cat that flees
+q04|pendiente|a very steep road down a hill seen from the side, a red ball rolls down, a yellow arrow runs along the slope
+q04|broma|the boy giggles behind his hand while he puts a big rubber spider on the shoulder of his sleeping father
+q04|amenazar,amenaza|a big angry boy with a red shirt shows his fist to a small frightened boy
+q04|brillar,brillante,brillo|a silver teapot polished until it shines with bright white sparkles, beside it the same teapot dull gray and dusty
+q04|ciclo|four pictures in a ring joined by four curved green arrows: a seed, a sprout, a flower, an apple
+q04|montón|a big heap of red and yellow autumn leaves, a rake leans on it
+q04|curioso|the boy kneels and looks with one eye through the big key hole of a wooden door
+q04|onda|a drop falls into still blue water, round rings spread out from it
+q05|superficie|a glass tank of blue water cut open at the side, with fish below; a big yellow arrow points at the top line where water and air meet
+q05|solar|a dark blue solar panel on a small roof, a big yellow sun shines on it
+q05|competir|two boys arm wrestle at a small table, both faces red with effort, elbows on the table
+q05|rival|two football captains, one in red and one in blue, stand nose to nose and stare at each other angrily
+q05|palma|an open hand seen from the inside; the fingers are pale gray, only the palm in the middle is in warm skin colour, a yellow arrow points at it
+q05|hierro|a heavy black iron anvil with a big hammer lying on it
+q05|acero|a shiny steel beam hangs from the hook of a crane
+q05|cobre|a coil of shiny orange-brown copper wire and two copper pipes
+q05|oro|a pyramid of three shiny gold bars
+q05|plata|a pyramid of three shiny silver bars
+q05|ligero,liviano|the boy lifts a giant white feather, bigger than himself, easily with one finger
+q05|atrapar|the girl brings a butterfly net down over a yellow butterfly, the butterfly is inside the net
+q06|emigrar,emigrante,inmigrante|a family with suitcases and bundles walks up to a big ship and looks back once more at a small house on a hill
+q06|guapo|a very handsome young man with perfect hair smiles into a hand mirror, one white sparkle on his teeth
+q06|aislar,aislamiento|one little red figure sits alone under a closed glass dome, five blue figures stand together far outside
+q06|reemplazar,sustituir|a hand takes a black burnt light bulb out of a lamp while another hand brings a new yellow bulb, two curved yellow arrows between them
+q06|líquido|three glass flasks with red, blue and yellow liquid, the middle one tips over and pours out a splash
+q06|solidaridad|six hands of different skin colours lie on top of each other in the middle, a circle of arms
+q06|huelga|four workers with helmets sit with folded arms in front of a closed factory gate, blank white signs in their hands
+q06|descargar,descarga|a tablet with a big blue screen, on it one thick white arrow points down into an open tray
+q06|circuito|a simple electric circuit: a battery, two red wires in a loop and a small light bulb that shines yellow
+q06|expulsar,expulsión|a football referee in black shows a red card with a stretched arm, a player walks away with hanging head
+q06|corregir,corrección|a red pen in a hand draws a big red check mark and a red cross on a page of a school notebook with blue scribble lines
+q06|soltar|the boy has just opened his hand and a red balloon with its string flies away, he looks up after it
+q07|invitado|a man in a good jacket with flowers and a cake box stands in the open house door, a woman inside welcomes him with open arms
+q07|héroe|the boy as a hero: a red cape blows in the wind, fists on his hips, chest out, chin up
+q07|esclavo,la esclavitud|a thin tired man with iron chains on both wrists carries a heavy stone on his shoulder
+q07|castigar,castigo,el castigo|the boy sits on a small stool with his face to the corner of the room, his father behind him points at him with a strict finger
+q07|nave,espacial|a white space ship with two wings and blue engines flies past a planet with a ring and three stars
+q07|sabor|a tongue sticks out of a smiling mouth, around it a lemon, a red chili, a candy and a salty pretzel
+q07|lujo|a very long shiny white limousine with golden wheels, a chauffeur opens its door
+q07|uniforme|three pupils in a row in exactly the same school uniform: white shirt, dark blue jacket, red tie
+q07|instalar|a technician on a ladder screws a round satellite dish to the wall of a house
+q07|instrumento|a guitar, a golden trumpet, a drum and a violin stand together
+q07|poeta|a man with a scarf and a white feather pen writes on a sheet under a big yellow moon, a small red heart over his head
+q07|volumen|a round black volume knob with a white dot, beside it five green bars that grow from short to tall and a loudspeaker
+q08|punta|a sharp pencil, all pale gray, only its pointed tip is in full colour, a yellow arrow points at the tip
+q08|colección|a flat wooden case with nine different sea shells in three neat rows
+q08|acusar|a woman points with a stretched finger at the boy, he lifts both hands, a broken vase lies on the floor between them
+q08|galería|a long white room with five colourful framed paintings on its walls and one bench in the middle
+q08|museo|a hall with a big dinosaur skeleton behind a red rope, beside it an old vase on a stand
+q08|cría|a mother cat in gray lies on the floor, her three little orange kittens beside her in full colour, a yellow arrow points at the kittens
+q08|encerrar|a farmer pushes a strong wooden gate shut, behind the bars stands a gray wolf, a big padlock hangs on the gate
+q08|detectar|a man with headphones moves a metal detector over the sand, a gold coin lies just under the sand
+q08|votante|a woman drops a folded white paper into the slot of a big ballot box
+q08|rendirse|a tired knight kneels, his sword on the ground, and holds up a white flag
+q08|tejido|a wooden loom with a half finished cloth in red, yellow and blue stripes, the threads run to the top
+q08|truco|a hand holds four playing cards, a fifth card with a red heart hides in the sleeve
+q09|rechazar|the girl turns her face away with closed eyes and pushes a plate of green broccoli away with a flat hand
+q09|señor|a gentleman with a gray suit, a hat and a moustache, one hand on his walking stick, friendly
+q09|la traición,traicionar,traidor|a smiling man in a dark coat shakes the hand of a knight and hides a dagger behind his back
+q09|reconciliar|two children who had a quarrel hook their little fingers together, tears still on their cheeks, both smile again
+q09|angustia,la angustia,ansioso|a worried woman bites her finger nails, wide eyes, a dark scribbled cloud hangs over her head
+q09|idioma,lenguaje|three children talk, each speech bubble holds a flag: the flag of Mexico, the flag of France, the flag of Great Britain
+q09|cocina|a cosy kitchen: a stove with a pot on it, a sink, copper pans on hooks and a shelf with plates, nobody in it
+q09|recibir|the boy stands in his open door and takes a big brown package from the postman with both hands
+q09|enviar,envío|the girl lets a white envelope with two little wings fly off her hand, a dotted yellow line leads to a small far house
+q09|revista|a glossy magazine, half rolled open, a smiling woman's photo on its cover, coloured pictures inside, no letters
+q09|funda|a phone slides halfway into a soft blue protective case, a yellow arrow shows the way in
+q09|acostar|a father tucks his little son into bed and pulls the blanket up to his chin, a night lamp shines
+q10|longitud|a long green train with four wagons seen from the side, under it one long yellow double arrow from its first to its last end
+q10|invasión,invadir|a long army of black ants marches over a red checked picnic blanket and climbs onto the cake
+q10|extraer|a dentist pulls a big white tooth out of a mouth with silver pliers, a yellow arrow points out
+q10|ficha|a little pile of round game tokens in red, blue, yellow and green beside a corner of a board game
+q10|cruce|a crossroads seen from above: two gray roads with white lines cross each other in the middle of green grass
+q10|crudo|left: a raw chicken, pale and uncooked, in full colour on a board; right: the same chicken roasted, all pale gray; a yellow arrow points at the raw one
+q10|romero|one fresh sprig of rosemary with many thin green needles and tiny blue flowers
+q10|relajar|a woman lies in a big armchair with cucumber slices on her eyes, feet in a small tub of water, totally relaxed
+q10|confusión,confuso|the boy scratches his head with spiral eyes, three signposts around him point in three different directions
+q10|resaltar|a fat yellow marker pen draws a bright yellow stripe over one line of a page, the other lines are thin gray bars
+q10|fuga|a gray water pipe with a crack, water sprays out in a fan, a small puddle under it
+q10|luto,duelo|a woman in a black dress with a black veil holds one white flower and lowers her head
+q11|estrecho|a cat squeezes through a very narrow gap between two high brick walls, a yellow arrow on each side presses inwards
+q11|adelantar|a red car overtakes a slow blue car on a road, a curved yellow arrow runs past the blue car
+q11|infección,infectar|a swollen red finger with a small cut, three little green germs with angry faces sit on it
+q11|incómodo|a big man squeezes himself into a tiny child's chair, knees up at his ears, with an unhappy face
+q11|cardenal|a church cardinal in a bright red robe, a red cape and a red cap, hands folded
+q11|calmar,tranquilizar|a mother rocks a baby in her arms and strokes its head, the baby stops crying and smiles, one tear left
+q11|restaurar,restauración|a hand with a fine brush cleans an old painting: its left half is brown and dirty, its right half shines in fresh colours
+q11|engaño,engañar|a gray wolf wears a white sheep skin over its head and back and grins, one tooth shows
+q11|gemelo|two identical boys side by side with the same face, the same red shirt and the same blue trousers, arms over each other's shoulders
+q11|inauguración|a woman cuts a wide red ribbon with giant scissors in front of the door of a new white building
+q11|goma,borrador|a white and blue eraser rubs out a pencil line on paper, little crumbs beside it
+q11|portero|a goalkeeper with big gloves flies sideways through the air in front of the goal net and catches the ball
+q12|alquilar,alquiler|a hand gives a house key with a tag to another hand that gives three gold coins, a small house stands behind them
+q12|inclinar|a white round tower that leans strongly to one side, a curved yellow arrow shows how it tips
+q12|fachada|the front of a yellow Mexican colonial house with a carved door, two windows with iron bars and a balcony, seen straight from the front
+q12|envidia,envidiar,la envidia|the boy with a tiny ice cream looks sideways with a sour face at the girl who has a giant ice cream
+q12|imitar|a monkey stands beside the boy and copies him: both scratch their head with the same hand and lift the same leg
+q12|agrupar|red, blue and yellow balls sorted into three round baskets, all reds together, all blues together, all yellows together
+q12|filtrar,filtro|dirty brown water drips through a paper filter in a funnel and falls as clear blue water into a glass
+q12|jubilación,jubilado,jubilar,retirado|a gray haired worker hangs his yellow helmet on a hook and leaves happily with a fishing rod over his shoulder
+q12|ausente|four school desks in a row, happy pupils sit at three of them in gray, one desk is empty in full colour, a yellow arrow points at the empty chair
+q12|bodega|a wine cellar with a round brick ceiling and big wooden barrels on both sides, a small lantern
+q12|plaga|a thick swarm of green locusts eats the leaves of a corn field
+q12|aliviar,alivio|the boy has just taken off a tight shoe, wiggles his toes and sighs with a big happy smile, eyes closed
+q13|quejarse,reclamación,reclamo|an angry guest at a table points at a big fly in his soup, the waiter lifts both hands
+q13|cartón|a torn piece of brown cardboard, the wavy inside layer is well visible at its edge
+q13|remover|a wooden spoon stirs a pot of red soup, a round yellow arrow shows the stirring
+q13|pausa|one big round blue button with two thick white upright bars on it
+q13|blando|a finger sinks deep into a very soft white pillow, beside it a hard gray stone
+q13|afición,aficionado|three sports fans with painted faces, green scarves and a horn cheer with arms up
+q13|cojo|a small brown dog hops on three legs and holds up its fourth paw, which has a white bandage
+q13|retroceder|a red car drives backwards out of a garage, a big yellow arrow behind the car points backwards
+q13|tímido|a little girl with red cheeks hides half behind her mother's leg and looks out with one eye
+q13|predecir|a fortune teller with a head scarf holds her hands around a blue crystal ball, a small sun and a small cloud show inside it
+q13|subtítulo|a television with a film scene of a ship; at the bottom of the screen a white line of text made of plain gray bars, a yellow arrow points at that line
+q13|coral|a big branch of orange coral on the sea floor with two small yellow fish beside it
+q14|relleno|a round chocolate cut in half, thick golden caramel flows out of its middle, a yellow arrow points at the caramel
+q14|banquero|a man in a dark suit with a red tie stands behind a counter and counts a stack of green bank notes, a small safe beside him
+q14|bóveda|a giant round steel door of a bank vault stands open, gold bars and coins shine inside
+q14|calentamiento|the girl in sports clothes stretches one leg on a low bench and leans over it, before a race
+q14|recipiente|three empty containers side by side: a glass jar, a wooden bowl and a clear plastic box with a blue lid
+q14|abismo,el abismo|a very deep dark gorge between two high rock cliffs, a tiny stone falls into the dark
+q14|cooperar|the boy and the girl carry one long heavy wooden bench together, one at each end
+q14|evacuación,evacuar|people walk in a calm line out of the door of a house, a red alarm light over the door, a big green arrow points outside
+q14|desbordar|a white bathtub flows over, water runs down on all sides and a rubber duck slides out
+q14|recreo|a school yard with a school bell, children jump rope, play ball and swing
+q14|helada|three green leaves covered with white frost and ice crystals
+q14|flotar|a glass tank of water: a cork and a toy boat swim on top of the water in full colour, a gray stone lies at the bottom
+q15|artesanía|hand-made Mexican things together: a painted clay pot, a woven basket and a colourful wooden bird
+q15|lácteo|a bottle of milk, a piece of cheese, a small pot of yogurt and a piece of butter together
+q15|posar|the girl stands with one hand on her hip and her chin up in front of a camera on a tripod
+q15|estatura|the boy stands with his back against a wall with a measuring scale of plain lines, a flat hand rests on top of his head
+q15|vegetariano|a plate full of colourful vegetables in front, beside it a steak with a big red cross over it
+q15|vibrar|a phone jumps on the table, zigzag lines on both sides show that it shakes
+q15|ecología,ecológico|two hands hold a small planet Earth with fresh green leaves growing out of it
+q15|monje,franciscano|a friendly monk in a brown robe with a white rope belt, hands in his sleeves
+q15|raya|a white T-shirt with five blue stripes, a yellow arrow points at one stripe
+q15|izar|the boy pulls a rope and a green flag goes up a pole, a yellow arrow points up
+q15|enfriar,enfriamiento|a bottle stands up to its neck in a silver bucket full of ice cubes, small drops on the glass
+q15|injusto,injusticia,la injusticia|two children at a table: one has three big pieces of cake, the other sits sadly before an empty plate
+q16|ordenada|an open wardrobe with neatly folded shirts in even piles and shoes in a straight row
+q16|desorden,caos|a child's room in complete mess: clothes, books, toys and shoes lie everywhere, a sock hangs on the lamp
+q16|ración|a round cake in gray, one single slice of it on a small plate in full colour, a yellow arrow points at the slice
+q16|propina|three coins lie on a little white plate beside an empty coffee cup
+q16|bulto|a big round bundle of brown cloth tied with a thick rope
+q16|mayordomo|a butler in black tailcoat with white gloves carries a silver tray on one hand, a white cloth over his arm
+q16|grada|an empty stand of a small stadium: four long rows of blue seats that rise like stairs
+q16|suero|a clear bag of liquid hangs on a metal stand, a thin tube leads down to the arm of a man in a hospital bed
+q16|voltear|a pancake flies up out of a pan and turns over in the air, a curved yellow arrow over it
+q16|contagiar|the boy sneezes, small green germs fly from him to the girl beside him
+q16|engordar|left a thin orange cat, right the same cat very fat, a yellow arrow leads from thin to fat
+q16|ágil|an acrobat in a blue suit jumps through a high hoop in a somersault
+q17|desfilar,desfile|a marching band in red uniforms walks in a row with a big drum, a trumpet and a flag
+q17|silueta|the solid black outline shape of a girl with a long braid seen from the side, on a round yellow disc
+q17|desmontar|a red bicycle taken apart: two wheels, the frame, the saddle, the handlebar and a wrench lie neatly side by side
+q17|banquillo|three football players in blue sit on a long bench at the side of the field and wait
+q17|confección|a sewing machine with blue cloth, beside it a half finished blue dress on a dressmaker's dummy
+q17|desembarcar|passengers with suitcases walk down a gangway from a white ship to the dock, a yellow arrow points down
+q17|encierro|three brown bulls run down a narrow old street behind two men in white clothes with red scarves
+q17|óleo|three open tubes of oil paint, a wooden palette with thick colours and a brush
+q17|geología|a piece of the ground cut open: grass on top, under it layers of brown, orange and gray stone with a fossil shell, a small hammer beside it
+q17|boceto|a sheet of paper with a half finished pencil sketch of a horse, only thin gray lines, a pencil lies on it
+q17|nómada|a family with two loaded camels and a folded tent walks across golden sand dunes
+q17|levadura|a bowl of dough that has risen high over its edge, a yellow arrow points up, a small cube of yeast beside it
+q18|elevador|an elevator with open silver doors, a lit cabin inside, two round buttons beside it with an up and a down triangle
+q18|merienda|a glass of milk, three cookies and a sliced apple on a small wooden tray
+q18|palco|a golden theatre box with a red curtain, a lady and a gentleman sit in it with opera glasses
+q18|simulador|the boy sits in a mock cockpit with a steering wheel, three curved screens in front of him show a runway
+q18|servilleta|a folded white cloth napkin in a silver ring
+q18|aflojar|a wrench loosens a big nut on a bolt, a curved yellow arrow turns to the left
+q18|agrandar|a small blue star on the left, the same star very big on the right, four yellow arrows point outwards from the big one
+q18|caducidad,expirar|an old open milk carton with green mould and two flies, a calendar page with a red cross beside it
+q18|filete|a raw salmon fillet with skin on a wooden board with a slice of lemon
+q18|señalización|four road signs on posts: a red triangle with a curve, a blue disc with an arrow, a yellow diamond with a deer, a round red one with a bar
+q18|churro|a paper cone full of long ridged golden churros with sugar, beside it a cup of hot chocolate
+q18|atascar|a kitchen sink full of dirty water that does not run off, a red rubber plunger stands beside it
+q19|prehistoria|cave people with furs sit at a fire in front of a cave, behind them a big mammoth
+q19|pegajoso|a hand pulls away from a jar of honey, long sticky golden threads hang between the fingers and the jar
+q19|bitácora|an old thick ship's log book with a brass anchor on its cover, a compass and a feather pen lie on it
+q19|combinar|a drop of blue paint and a drop of yellow paint run together and make green in the middle
+q19|síntoma|the boy with a thermometer in his mouth, red spots on his face and a running nose
+q19|transferencia|gold coins fly in an arc from one phone to another phone, a yellow arrow over them
+q19|tira|three long paper strips, red, yellow and blue, lie side by side
+q19|banca|a wooden park bench with iron legs under a small tree, nobody on it
+q19|programar|a laptop whose screen shows coloured blocks in rows like a building kit, a small white robot beside it lifts its arm
+q19|tribu|people in woven clothes sit in a ring around a fire between three round huts with straw roofs
+q19|reflejo|a small cat looks into a big mirror and sees itself
+q19|obstáculo|a runner stops in front of a thick tree trunk that lies across his path
+q20|suelto|a brown shoe with untied loose laces that lie on the ground, a yellow arrow points at the laces
+q20|núcleo|the planet Earth with a quarter cut out: layers inside and a glowing yellow ball in the very middle, a yellow arrow points at the middle ball
+q20|arruinar|a bottle of black ink has fallen over and runs across a beautiful painted picture of flowers
+q20|refugio|a small open wooden hut in the mountains in heavy rain, a family sits dry and safe inside
+q20|retrato|a painted portrait of a woman in a golden frame on an easel
+q20|arrastrar|the boy pulls a heavy brown sack over the ground with a rope, a long drag mark behind it
+q20|tubo|a squeezed white and blue toothpaste tube, a little paste comes out
+q20|espectador|a man seen from behind sits in a cinema seat with popcorn and looks at a big bright screen
+q20|estreno|the entrance of a cinema at night with a red carpet, golden posts with ropes and two spotlights
+q20|comedia|one golden theatre mask with a big laughing mouth
+q20|tragedia|one blue theatre mask with a crying face and a tear
+q20|petrolero|a very long red and black oil tanker ship on the sea, pipes on its flat deck
+q21|interrumpir|the girl and an old man talk, the boy pushes in between them with a raised hand and an open mouth, the two look at him annoyed
+q21|sospecha,sospechar|the girl with narrow eyes looks at a cat; the cat looks innocent but has a yellow feather in its mouth, an empty bird cage behind them
+q21|grano|a hand holds a small heap of golden wheat grains, some fall down
+q21|criatura|a small round teal fluffy creature with big eyes, two little horns and tiny feet
+q21|ferrocarril|railway tracks with wooden sleepers run through green hills to the horizon, no train
+q21|laguna|a shallow turquoise lagoon with white sand banks and three palm trees, seen from above
+q21|paraíso|a wonderful garden with a waterfall, trees full of fruit, a deer and a lion lying peacefully side by side
+q21|curva|a gray road with white lines that makes one sharp bend to the right, a curved yellow arrow on it
+q21|fragmento|a broken blue vase: the pieces lie in gray, one single piece is in full colour, a yellow arrow points at it
+q21|flota|five white sailing ships sail side by side on the sea
+q21|ángulo|two wooden sticks that meet in one point and stand open, a yellow curved line between them marks the opening
+q21|tercio|a round pie cut into three equal pieces, two are pale gray, one is in full colour, a yellow arrow points at it
+q22|elegante|a man in a black tuxedo with a bow tie, white gloves and a top hat, one hand on his lapel
+q22|convento|a nun in a black and white habit walks through a quiet stone courtyard with round arches and a well
+q22|satélite|a satellite with two long blue solar panels flies over the curve of planet Earth
+q22|contraste|a square, its left half black with a white ball, its right half white with a black ball
+q22|estrés|a woman at a desk between two high piles of paper, three phones ring, her hair stands up, steam comes out of her ears
+q22|bárbaro|a wild barbarian with a red beard, fur clothes, a horned helmet and a big axe over his shoulder
+q22|lente|one thick round black camera lens with shining blue glass
+q22|retraso,demora|a man with a suitcase stands alone on a platform and looks impatiently at his watch, the rails are empty, a snail creeps along the platform
+q22|rollo|a thick roll of white paper, its end hangs down
+q22|filósofo,filosofía|an old Greek thinker with a white beard and a white toga sits on a stone, his chin on his hand
+q22|hueco|a thick tree trunk that is empty inside, a small owl looks out of the hole
+q22|párrafo|a page with three blocks of plain gray lines, the middle block is marked with a yellow frame, a yellow arrow points at it
+q23|rancho|the wooden gate of a ranch with a horseshoe on top, two brown horses behind a fence, a cactus
+q23|ceniza|a small heap of gray ash with a few black burnt wood bits, a burnt match beside it
+q23|veterano|an old soldier with gray hair in uniform with four medals on his chest salutes
+q23|aliento|the boy in a scarf and a woolly hat breathes out a white cloud into the cold air
+q23|espía|a man in a beige trench coat with a black hat and dark glasses looks over the top of an open newspaper
+q23|luchador|a Mexican lucha libre wrestler with a red and silver mask, a cape and golden boots, fists on his hips
+q23|ingrediente|a bag of flour, three eggs, a piece of butter, sugar and a glass of milk stand around an empty bowl
+q23|ruptura|a man and a woman walk away from each other, between them a big red heart broken in two halves
+q23|subterráneo|the ground cut open: a street with houses on top, below it a tunnel with a yellow metro train, a yellow arrow points at the tunnel
+q23|auxilio,socorro|the boy on a tiny island with one palm tree waves both arms and shouts to a far ship
+q23|absorber|a yellow sponge soaks up a puddle of blue water, small yellow arrows point from the puddle into the sponge
+q23|observador|a man lies behind a bush and looks through big binoculars at a bird on a branch
+q24|sorteo|a hand takes one yellow ball out of a round glass drum full of coloured balls
+q24|prado|a wide green meadow with many white and yellow flowers, two sheep eat grass
+q24|profeta,el profeta|an old man with a long gray beard, a rough robe and a staff, one arm raised to the sky, a rolled scroll in his other hand
+q24|reportero|a woman with a microphone speaks to us in the street, a man with a big camera on his shoulder films her
+q24|marea|a wooden pier post in the sea with a wet dark mark high above the water line, a yellow double arrow shows how the water goes up and down
+q24|manuscrito|old yellow pages full of handwritten wavy brown lines, a feather and an ink pot on them
+q24|viña|long rows of green vines with bunches of dark blue grapes on a hill
+q24|maratón|many runners of all ages run together down a city street, a table with cups of water at the side
+q24|compositor|a man with wild gray hair sits at a piano and writes black notes on a sheet of music with a feather
+q24|discípulo|a teacher in a robe sits on a stone and speaks, six young people sit on the ground around him and listen
+q24|ídolo|a golden statue of a calf with red jewel eyes on a stone altar
+q24|poco a poco|three glass jars in a row under a dripping tap: the first with a little water, the second half full, the third full
+q25|paso a paso|the boy climbs a long staircase, one foot after the other, a footprint on every step behind him
+q25|de repente|a clown puppet on a spring jumps out of a box, the girl jumps back with wide eyes and open mouth
+q25|dar la mano|the girl on a rock reaches down and pulls the boy up by his hand
+q25|la peregrinación|a long line of pilgrims with staffs and hats walks up a winding road to a small far church on a hill
+q25|la avaricia,la codicia|a greedy old man hugs a big heap of gold coins with both arms and looks around suspiciously
+q25|maduro,madurez|three tomatoes in a row: a green one and an orange one in gray tones, the last one fully red in full colour, a yellow arrow points at the red one
+q25|fijar|a thumb pins a blank yellow paper to a cork board with a red thumb tack
+q25|eje|two wooden wheels joined by one straight iron rod; the wheels are pale gray, the rod is in full colour, a yellow arrow points at it
+q25|cuarentena|the boy with a mask sits in his room behind a closed window and lays his hand on the glass, the girl outside waves to him
+q25|notario|a man with glasses at a desk presses a big wooden stamp on a document with a red seal
+q25|rehabilitación|a girl with a bandaged leg learns to walk between two wooden bars, a nurse helps her
+q25|censura|a sheet of paper whose lines are covered with thick black bars, a black marker lies on it
+q26|arrepentirse,el arrepentimiento|the boy kneels with bowed head, one hand on his heart and a tear on his cheek, a broken window behind him
+q26|la compasión,la misericordia|the girl kneels and carefully puts a tiny bandage on the wing of a hurt bird, her eyes are wet
+q26|la ternura|a mother cat licks the head of her tiny kitten, both with closed eyes
+q26|la decepción|the boy has opened a big gift box, it is empty, he looks into it with hanging shoulders
+q26|la conciencia|the boy looks unsure, a tiny white angel sits on one shoulder and a tiny red devil on the other, both whisper to him
+q26|advertir|an old man stretches out his arm and holds the boy back from a frozen lake with cracks in the ice
+q26|negar|the boy shakes his head and his hands, no no, but cookie crumbs are all around his mouth and an open cookie jar stands behind him
+q26|hipócrita|a man holds a smiling white mask in front of his angry face, his real face is seen at the side
+q26|rogar|the boy kneels with folded hands and begs with big eyes
+q26|ojalá|the girl presses her eyes shut, holds up both hands with crossed fingers and hopes, a small shooting star over her
+q26|reproducir|one big round green button with a white triangle pointing to the right
+q26|azar|two white dice with black dots roll out of a hand
+q27|exportar|a crane loads coloured containers onto a big ship, a yellow arrow leads from the ship to a globe
+q27|insistir|a little boy pulls at his mother's sleeve with one hand and points at a toy car in a shop window with the other, stubborn
+q27|el huérfano,huérfano|a small boy with a worn teddy bear sits all alone on the stone steps of a big old house
+q27|humanidad|people of many countries, children and old people, stand hand in hand in a ring around planet Earth
+q27|comunidad,la comunidad|six neighbours, young and old, plant a garden together between their small houses
+q27|fabricar,fabricante,fabricación|a factory belt with three toy cars, two orange robot arms put the wheels on
+q27|gerente|a woman in a gray suit with a tablet shows three workers with her hand what to do
+q27|cuidado|a yellow folding floor sign with a small black figure that slips, a wet puddle on the floor
+q27|inicio,comienzo|three runners crouch at a white starting line, a man beside them holds a starting pistol up in the air
+q27|energía|a big green battery with a bright yellow lightning flash in front of it
+q27|vivienda|a neat row: a small house, a tall block of flats and a wooden cabin side by side
+q27|corriente,fluir|a fast blue river between green banks carries a little paper boat, three white arrows in the water show where it flows
+q28|generación|a grandmother, a mother and a little daughter stand hand in hand, all three with the same red hair
+q28|deportivo|a sports bag with a football, white running shoes, a tennis racket and a water bottle
+q28|personaje|an open story book, out of it step a pirate, a princess and a small dragon
+q28|escena|on a theatre stage two actors in old costumes play: a man kneels before a woman on a balcony of painted wood
+q28|identificar|a big magnifying glass over a blue fingerprint
+q28|interno|a see-through boy shape in pale blue, inside it the heart, the lungs and the stomach are seen in colour
+q28|tradición,tradicional|a couple dances a Mexican folk dance: she swings a wide colourful skirt, he wears a sombrero and white clothes
+q28|elegido|a row of five gray wooden pawns, one is golden and a hand lifts it out of the row
+q28|comunicar|the boy and the girl talk through two tin cans joined by one long tight string
+q28|licencia|a plastic driver's licence card with the photo of a woman and a small red car printed on it
+q28|ritmo|two hands beat on two bongo drums, yellow arcs show the beat
+q28|arrancar|a hand turns a car key in the lock beside a steering wheel
+q29|fresco|a crisp green lettuce and two red apples, just washed, with clear water drops on them
+q29|marina|two sailors in white uniforms with round white caps stand on the deck of a gray navy ship
+q29|sólido|a stone cube, an ice cube and a wooden cube stand on top of each other
+q29|barra|a gymnast hangs from a long high metal bar, a yellow arrow points at the bar
+q29|parecido|a father and his son look at each other, both with the same red curly hair, big ears and freckles
+q29|inútil|the girl stands in the rain under a black umbrella full of big holes, water runs over her face
+q29|vigilancia|a white security camera on a wall looks down at a street, a thin blue cone shows what it sees
+q29|gesto|three hands in a row: a thumb up, two fingers as a V, and a flat hand that says stop
+q29|gabinete|a wooden cabinet with two glass doors, plates and cups stand inside
+q29|excesivo,exceso|an ice cream cone with nine scoops that leans over and is about to fall, the boy under it is frightened
+q29|heredar,herencia|the old wrinkled hand of a grandfather lays a golden pocket watch into a child's hand
+q29|guiar|a guide dog with a harness leads a blind man with dark glasses safely across a street
+q30|complicado|a huge tangle of many coloured cables, the boy holds two ends and does not know what to do
+q30|enfermería|a small white room with a bed, a cabinet with a red cross on it and a nurse who rolls up a bandage
+q30|botín|a thief's big sack stands open: golden candlesticks, pearls, rings and coins stick out, a black eye mask beside it
+q30|confidencial|a brown folder tied with a cord, closed with a red wax seal and a small padlock
+q30|marfil|two long curved white tusks, behind them the gray outline of an elephant
+q30|viudo|an old man in a black suit sits alone and looks at a framed photo of his wife, a white rose beside it
+q30|desigual|a wobbly table whose four legs all have different lengths, a ball rolls off it
+q30|deslizar|the boy slides down a snowy hill on a round red sled
+q30|trazo|one thick red brush stroke on white paper, the brush rests at its end
+q30|cristalino|a clear brook, every coloured stone and two fish on its ground can be seen through the water
+q30|fobia|a big strong man stands trembling on a chair, on the floor sits one tiny gray mouse
+q30|chato|the round face of a pug dog with a very flat nose, a yellow arrow points at the nose
+q31|aclamar|a cheering crowd carries a football player on its shoulders, arms up, confetti in the air
+q31|bloqueo|a road closed by a red and white barrier and a heap of rocks, a line of cars waits in front of it
+q31|disputa|two dogs growl and pull at the two ends of one rope
+q31|maquinaria|a yellow excavator, a yellow bulldozer and a road roller stand side by side
+q31|despedida,despedir|a woman leans out of a train window and waves a white handkerchief, a man on the platform waves back
+q31|recta|one perfectly straight thick blue line in full colour, below it a wavy line in pale gray, a yellow arrow points at the straight one
+q31|brecha|a stone wall with a big broken gap in its middle, light falls through the gap
+q31|variado|a box with nine chocolates, each one with another shape and another colour
+q31|icono|six colourful rounded square buttons like on a phone: a camera, a music note, a sun, a letter envelope, a map pin and a heart
+q31|el resplandor|bright golden sun rays break through dark clouds and light up a hill
+q31|pardo|a big thick splash of brown paint
+q31|celeste|a big thick splash of light sky-blue paint
+q32|delta|a blue river seen from high above that splits into many small arms and runs into the sea, green land between them
+q32|extrañar,echar de menos|the girl sits at a window in the evening and holds a framed photo of her grandmother to her heart, one tear
+q32|madrugada|a dark blue street at the end of the night, a baker with a white cap already works in his lit window, a thin moon, all other windows are dark
+q32|proteína|two eggs, a piece of fish, a bowl of beans and a chicken leg on one tray
+q32|mercancía|a wooden trade cart loaded with sacks, clay jars, rolls of cloth and boxes to sell
+q32|ganancia|three stacks of gold coins in a row, small, middle and tall, a green arrow climbs over them
+q32|hércules|a very strong ancient Greek hero with a lion skin over his shoulders and a wooden club
+q32|mercurio|shiny silver drops of liquid metal, one big and four small round ones, on a dark plate
+q32|recorte|scissors cut a photo of a sailing ship out of a newspaper page of gray lines, along a dotted line
+q32|hábil|a juggler keeps five coloured balls in the air and balances a plate on a stick on his nose
+q32|molesto|a mosquito buzzes around the ear of the boy who lies in bed awake, annoyed, a pillow over his head
+q32|admirar,admiración|the girl and the boy look up with wide shining eyes and open mouths at a big colourful firework
+t13|lunes|a hanging week calendar with seven boxes in a row headed L M M J V S D, only the first box L is bright yellow with a sleepy boy with a school bag in front of it, the others are pale gray
+t13|martes|a hanging week calendar with seven boxes in a row headed L M M J V S D, only the second box is bright yellow, the others are pale gray
+t13|miércoles|a hanging week calendar with seven boxes in a row headed L M M J V S D, only the third box is bright yellow, the others are pale gray
+t13|jueves|a hanging week calendar with seven boxes in a row headed L M M J V S D, only the fourth box J is bright yellow, the others are pale gray
+t13|viernes|a hanging week calendar with seven boxes in a row headed L M M J V S D, only the fifth box V is bright yellow, the others are pale gray
+t13|sábado|a hanging week calendar with seven boxes in a row headed L M M J V S D, only the sixth box S is bright yellow, the others are pale gray
+t13|domingo|a hanging week calendar with seven boxes in a row headed L M M J V S D, only the seventh box D is bright yellow, the others are pale gray
+t13|contar|the girl counts five red apples with her finger, above the apples stand the numbers 1 2 3 4 5
+t13|positivo|a round green button with a big white plus sign
+t13|negativo|a round red button with a big white minus sign
+t13|infinito|a big golden infinity sign, a figure eight lying on its side
+t13|matemática|a green school board with 2 + 3 = 5 written on it in chalk, a triangle and a ruler beside it
+t14|marcador|a football stadium scoreboard with a big 3 and a big 1, a small ball between them
+t14|descuento|a round red price sticker that shows -50%
+t14|tonelada|a gigantic black iron weight with 1000 kg on it, it presses a dent into the ground, the tiny boy stands beside it
+t14|centímetro|a wooden ruler with the numbers 0 1 2 3 4, the piece from 0 to 1 is bright yellow, a ladybug sits exactly on it
+t14|numerar|a hand with a brush paints numbers on three wooden boxes: 1 and 2 are done, it is just painting 3
+t14|palabra|three wooden toy letter blocks that stand side by side and make SOL, a small sun over them
+t14|puntual|the girl walks in through the school door smiling, the big clock over the door shows exactly 8:00
+t14|desconocido,extraño|a man in a long coat whose face is only a dark shadow, a white question mark on the shadow
+t14|aviso|a sheet of paper pinned to a wooden post, on it one big red exclamation mark
+t14|cobrar|a shop assistant at a till holds out her open hand, the till shows 10, the boy puts a bank note into her hand
+t14|sílaba|three toy wagons in a row that carry the parts MA RI PO, a fourth wagon carries SA, a small butterfly flies over them
+t14|acento|a big blue letter á, the letter is pale blue and only the little stroke above it is bright yellow with a yellow arrow pointing at it

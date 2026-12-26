@@ -754,17 +754,49 @@ strip-water|wave-front|a gigantic flood wave that rolls straight towards the vie
 strip-water|edge-lava|the broken edge of dark volcanic rock: on top jagged black-brown rock slabs, under them a steep cracked rock wall, at the very bottom glowing orange lava light in the cracks
 ter-lava|ter-lava|glowing molten lava flowing slowly: bright orange and yellow liquid with thin dark-red cooled crust plates drifting on it, even all over
 # THE MARKET AND THE ARMORY (step 5g, 26 Dec)
-objmkt1|mkforge|a blacksmith's open market booth seen from the front: thick timber posts, a roof of red and cream striped cloth, inside a brick forge with orange glowing coals, hammers and tongs hang in a row, one shiny shield on the back wall
-objmkt1|mkfood|a baker's open market booth seen from the front: timber posts, a roof of green and cream striped cloth, on the counter round breads, honey jars, a basket of red apples and a wheel of cheese
-objmkt1|mkcards|a travelling merchant's open market booth seen from the front: timber posts, a roof of deep blue and gold striped cloth, on the counter rolled scrolls, ink bottles, small framed pictures and a brass scale
-objmkt1|mkfountain|a round stone fountain with three basins and clear blue water
-objmkt1|mkarch|a tall wooden entrance arch hung with small lanterns and coloured triangular pennants, nothing written on it
+objmkt1|mkforge|a blacksmith's open market booth seen from the front: thick timber posts, a roof of red and cream striped cloth, inside a brick forge with orange glowing coals, hammers and tongs hang in a row, one shiny shield on the back wall|big
+objmkt1|mkfood|a baker's open market booth seen from the front: timber posts, a roof of green and cream striped cloth, on the counter round breads, honey jars, a basket of red apples and a wheel of cheese|big
+objmkt1|mkcards|a travelling merchant's open market booth seen from the front: timber posts, a roof of deep blue and gold striped cloth, on the counter rolled scrolls, ink bottles, small framed pictures and a brass scale|big
+objmkt1|mkfountain|a round stone fountain with three basins and clear blue water|big
+objmkt1|mkarch|a tall wooden entrance arch hung with small lanterns and coloured triangular pennants, nothing written on it|big
 objmkt1|mklantern|a tall wrought iron street lantern with a warm yellow light and a hanging flower basket
 objmkt1|mkcrates|a pile of wooden crates, a grain sack and a basket of vegetables
-objmkt1|mkwagon|a covered wooden travel wagon with a round cream canvas roof and big wheels, seen from the side
+objmkt1|mkwagon|a covered wooden travel wagon with a round cream canvas roof and big wheels, seen from the side|big
 objmkt1|mkmarket|a tiny travelling market: three striped tents in red, green and blue with pennants around a little fountain, on a small round piece of ground
 objmkt1|mkanvil|a black iron anvil on a tree stump, a glowing orange hot sword blade and a heavy hammer lie on it
 objmkt1|mkstand|a low round stone pedestal with three steps and a golden rim, empty on top, seen slightly from above
 objmkt1|mkpouch|an open brown leather pouch with a drawstring and a brass buckle
 bg-armory|bg-armory|the inside of a grand old stone armory hall at night: tall pointed arches, high up in the middle a round window through which one soft warm beam of light falls down onto an empty polished stone floor, deep blue shadows and warm gold light, racks with shields, helmets and spears stand dim along the far side walls, two small torches on the pillars; the middle is empty and rather dark, because a big bright hero stands there
 bg-market|bg-market|a lively old market street of a small storybook town in golden late afternoon light: timber houses with flower windows and warm lamps, lines of small coloured pennants between the roofs, far away on a hill a small shining golden city; the lower third of the picture is a wide, completely empty street of smooth pale cobblestones that runs level from the left edge to the right edge
+objmkt2|mdrun|a round medal: thick golden rim, bright green enamel, in the middle a white winged running boot in relief
+objmkt2|mdlock|a round medal: dark iron rim, gray stone face, in the middle a big golden padlock in relief
+objmkt2|mdstar|a round medal: thick golden rim, deep blue enamel, in the middle one big golden star in relief
+objmkt2|pwheart|a big glossy red heart made of crystal, set in a thin golden rim
+objmkt2|pwhint|a big glowing yellow light bulb with a golden screw base
+objmkt2|pwslow|a cute green turtle with a big round shell, walking, seen from the side
+objmkt2|pwguard|a small round sky blue crystal shield with a golden rim and a white tick mark in relief
+objmkt2|pwrise|a golden phoenix feather with orange and red tips, standing upright
+objmkt2|pwcoins|a pile of shiny gold coins with one coin standing upright on top
+objmkt2|mkhammer|a heavy blacksmith's hammer with a wooden handle and golden bands, held diagonally
+objmkt2|mkframe|an empty square picture slot: thick dark blue steel frame with golden corners, flat dark blue inside
+objmkt2|mkbasket|a small woven basket with a blue and white checked cloth, empty, ready to be filled
+# THE PALACE BEAUTIFUL in place of the market (step 5g; owner, 26 Dec: "Make the marketplace look like an awesome castle"). From Bunyan's own text: two chained lions, Watchful's lodge with the bell, the four maidens, supper, the study with old records, the armory, the wonders (Moses' rod, Jael's hammer and nail, Gideon's pitchers, trumpets and lamps, David's sling), the Delectable Mountains seen from the top of the house.
+objpal1|pbgate|the great gate of a palace seen from inside the hall: a tall pointed gothic arch of cream stone with golden ornaments and a small round stained glass window above it, both heavy oak doors stand wide open, through the opening one sees a sunny road that winds between green hills|huge
+objpal1|pbarmory|a splendid armory niche: a wide pointed gothic arch of cream stone with slim columns and golden ornaments, in front of deep red velvet hang a shining silver breastplate, a winged silver helmet, a round golden shield and two crossed swords; before it a low stone hearth with glowing orange coals and a black anvil|huge
+objpal1|pbwindow|a wide palace balcony: three tall pointed arches of cream stone with golden ornaments, a stone balustrade with climbing white roses, and behind the arches a bright golden sunrise over far green mountains with vineyards and waterfalls, a tiny shining golden city on the farthest peak|huge
+objpal1|pbtable|a long festive supper table seen from the front: a white tablecloth with a golden hem down to the floor, on it silver candlesticks with burning candles, round loaves of bread, a bowl of dark grapes, a honey pot and a wheel of cheese; behind the table two high carved oak chairs|huge
+objpal1|pbstudy|a tall carved oak bookcase in the form of a pointed arch, full of thick old leather books and rolled parchment scrolls, before it a reading desk with one huge open old book with golden edges and empty pages, a burning candle beside it|huge
+objpal1|pbwonders|a long display bench of cream stone under a low pointed arch lined with dark blue velvet, on it stand in a row: a gnarled wooden shepherd's staff, a leather sling with five smooth round stones, a clay jug with a burning torch in it, a curved ram's horn trumpet, and a wooden hammer with one long iron tent nail|huge
+objpal2|pblion|a big proud male lion with a full golden-brown mane sits calmly, seen from the side, looking to the right, mouth closed, around the neck a broad iron collar with an iron ring|big
+objpal2|pblionr|the same big male lion with the same iron collar and iron ring stands on all four legs, seen from the side, facing right, and roars with a wide open mouth, the mane flying|big
+objpal2|pbpost|a short thick round stone post with a heavy iron ring and a few links of iron chain hanging from it
+objpal2|pbcastle|the Palace Beautiful as a tiny landmark: a stately castle like a cathedral of cream stone with many slim towers, blue and golden pointed roofs, a big round stained glass window, a wide open gate with warm light inside and a small sitting stone lion on each side, on a small round green hill with a few steps|big
+objpal2|pbcandle|a very tall standing golden candelabra with seven burning candles
+objpal2|pbknight|an empty polished suit of silver knight's armor with a blue plume stands upright on a small round stone base and holds a tall spear
+objpal2|pbvase|a large blue and white vase full of white lilies and red roses
+objpal2|pbbell|a shiny golden bell hangs in a small arched stone frame with a red pull rope
+objpal2|pbbanner|a long narrow hanging banner of royal blue cloth with a golden lion on it, golden fringe at the pointed lower end, on a golden pole
+objpal2|pbdove|a white dove flying to the right with spread wings
+objpal2|pbharp|a tall golden harp with carved ornaments
+objpal2|pbfire|a grand fireplace of cream stone with carved columns and a warm crackling wood fire inside
+bg-palace|bg-palace|the inside of a glorious, very high royal hall like a cathedral: rows of tall pointed gothic arches of cream stone with golden ornaments, high stained glass windows in blue, red and gold through which soft slanting beams of warm light fall, long royal blue banners, far behind more arches in golden haze; the lower third of the picture is a wide, completely empty floor of polished pale marble with a soft reflection that runs level from the left edge to the right edge

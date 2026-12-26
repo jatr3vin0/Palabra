@@ -17,6 +17,8 @@ export function fitGlass(shell: HTMLElement, vw: number, vh: number, s: number):
   set("--uw", v.w + "px"); set("--uh", v.h + "px"); set("--uz", String(v.u / s));
 }
 export const GLASS_CSS = `
+ .pal-rattle{animation:pal-rattle 1.1s ease-in-out infinite}@keyframes pal-rattle{0%,46%,100%{transform:none}54%{transform:translateY(-14px) rotate(-6deg)}64%{transform:translateY(-16px) rotate(6deg)}74%{transform:translateY(-8px) rotate(-4deg)}84%{transform:rotate(3deg)}}
+ .pal-fed{animation:pal-fed 2.2s ease-in-out both}@keyframes pal-fed{0%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.12)}24%,72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-240px) scale(.4)}}
  .pal-save{animation:pal-save 1s ease-out both;box-shadow:inset 0 0 90px 18px rgba(110,205,255,.85)}.pal-save-gold{box-shadow:inset 0 0 90px 18px rgba(255,214,90,.9)}.pal-save img{animation:pal-leap 1s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 0 22px rgba(150,225,255,.95))}.pal-save-gold img{filter:drop-shadow(0 0 22px rgba(255,220,110,.95))}@keyframes pal-save{0%,55%{opacity:1}100%{opacity:0}}@keyframes pal-leap{0%{transform:scale(.25) rotate(-14deg)}30%{transform:scale(1.12) rotate(4deg)}55%{transform:scale(1)}100%{transform:scale(1.05)}}
  .pal-next{animation:pal-next 1.5s ease-in-out infinite}@keyframes pal-next{50%{box-shadow:0 0 0 10px rgba(255,236,160,.75),0 0 44px 10px rgba(255,220,120,.9)}}.pal-next>:last-child{animation:pal-nudge .75s ease-in-out infinite alternate}@keyframes pal-nudge{to{transform:translateX(9px)}}
  [data-wide] .pal-title{left:46%!important;padding-top:26px;padding-bottom:26px}

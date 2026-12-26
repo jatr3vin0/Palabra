@@ -24,6 +24,8 @@ export function warmArt(paths: string[]): void {
   pump();
 }
 export const hasArt = (name: string): boolean => !!ART[name];
+/** Width and height of a painting (only their ratio counts). */
+export const artSize = (name: string): [number, number] => ART[name] ?? [1, 1];
 /** For the pages (DOM): the address of a painting. */
 export const artSrc = (name: string): string => `${base()}art/${name}.webp`;
 type Lay = { /** 0 = (x, y) is the top, .5 the middle, 1 the foot */ at?: number; rot?: number; flip?: boolean; alpha?: number; /** measure by width instead of height */ wide?: boolean };

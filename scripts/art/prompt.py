@@ -32,7 +32,7 @@ Rules:
 
 The {len(rows)} strips, from top to bottom:
 """ + "\n".join(f"{i+1}. {r[2][0].upper()+r[2][1:]}." for i, r in enumerate(rows))) or 0)
-    sys.exit(print(f"""Make ONE image, landscape, highest resolution: a sheet of {len(rows)} separate game things, 4 across and {len(rows)//4} down, for a modern AAA family adventure game (Nintendo Switch / Pixar quality).
+    sys.exit(print(f"""Make ONE image, landscape, highest resolution: a sheet of {len(rows)} separate game things, {3 if len(rows) == 6 else 4} across and {len(rows)//(3 if len(rows) == 6 else 4)} down, for a modern AAA family adventure game (Nintendo Switch / Pixar quality).
 
 STYLE: exactly the finish of the attached picture: smooth stylized 3D, distinct materials, crisp studio light from the upper left, a cool-white rim light, soft deep shading, a clean dark outline, rich colour.
 

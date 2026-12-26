@@ -16,6 +16,7 @@ import gameArt from "./data/gameart.json";
 import { stage } from "./stage";
 import { FX, shuffle, type Look } from "./draw";
 import { drawItem, newFrame } from "./draw";
+import { playPerks } from "./bag";
 import { perks } from "./armor";
 import { markSeen, clash, pickWords, pool, record, S, stageOf } from "./store";
 import type { Word } from "./words";
@@ -354,6 +355,11 @@ export function sfx(k: string): void {
     tone(196,.5,"sine",.18,0,196);
   } else if (k === "guard") { // steel takes the blow
     [1320, 1980, 2790].forEach((f, i) => tone(f, .5 - i * .1, "triangle", .1 - i * .02, i * .012)); tone(240, .16, "square", .07, 0, -120);
+  } else if (k === "forge") { // hammer on glowing steel
+    [1760, 2640, 3520, 4700].forEach((f, i) => tone(f, .62 - i * .12, "triangle", .11 - i * .02, i * .008, -40)); tone(150, .14, "square", .13, 0, -70);
+  } else if (k === "roar") { // a lion: a deep rough growl that swells and falls
+    [[62, .02], [83, .0], [124, .05], [171, .1]].forEach(([f, at], i) => { tone(f, .5, "sawtooth", .16 - i * .03, at, f * .7); tone(f * 1.7, .85, "sawtooth", .15 - i * .03, at + .42, -f * 1.1); }); tone(46, 1.2, "square", .1, 0, -12);
+  } else if (k === "coin") { tone(988, .08, "square", .06); tone(1319, .3, "square", .06, .08);
   } else if (k === "warp") {
     tone(110, .95, "sawtooth", .05, 0, 760); tone(220, .95, "sine", .16, 0, 1100);
     for (let i = 0; i < 6; i++) tone(880 + i * 190, .22, "sine", .045, .25 + i * .09, 240);
@@ -408,7 +414,7 @@ export class Session implements GameCtx {
   private practiced = new Map<string, Practiced>();
 
   constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null, public level = 1) {
-    const p = perks();
+    const p = def.exam ? perks() : playPerks();
     this.speed = this.calm = def.exam ? 1 : p.slow;
     this.lives = this.maxLives = def.exam ? 3 : p.lives;
     this.hintsLeft = def.exam ? 0 : p.hints;

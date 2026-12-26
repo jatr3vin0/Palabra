@@ -5,7 +5,7 @@
 The same budget as paint.py; the money of an open order is set aside, so two orders can never pass the limit together."""
 import sys, os, json, base64, time, subprocess, glob, urllib.request, urllib.error, io
 from PIL import Image
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")); LED = f"{ROOT}/src-art/word-pics/ledger.jsonl"; API = "https://generativelanguage.googleapis.com/v1beta/"; MODEL = "gemini-nano-banana-2.1"; BUDGET = 19.7; EACH = .037
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")); LED = f"{ROOT}/src-art/word-pics/ledger.jsonl"; API = "https://generativelanguage.googleapis.com/v1beta/"; MODEL = "gemini-nano-banana-2.1"; BUDGET = 29.7; EACH = .037
 def call(url, body=None):
     try: return json.loads(urllib.request.urlopen(urllib.request.Request(API + url, json.dumps(body).encode() if body is not None else None, {"Content-Type": "application/json"}), timeout=280).read())
     except urllib.error.HTTPError as e: sys.exit(f"HTTP {e.code} {e.read().decode()[:600]}")

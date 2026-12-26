@@ -25,7 +25,7 @@ function pic(path: string): Promise<HTMLImageElement | null> {
   return p;
 }
 const items = new Map<string, HTMLImageElement | null>();
-function item(name: string): HTMLImageElement | null {
+export function item(name: string): HTMLImageElement | null {
   if (!items.has(name)) { items.set(name, null); void pic(`items/${name}.webp`).then((im) => { if (im) items.set(name, im); else items.delete(name); }); }
   return items.get(name) ?? null;
 }

@@ -66,10 +66,12 @@ export const tierOf = (g: Gear): number => S().gear?.[g] ?? 0;
 export const costOf = (g: Gear, tier: number): number => Math.round((BASE_COST[tier - 1] * PIECE_BY_ID[g].factor) / 5) * 5;
 export const goalNeed = (g: Gear, tier: number): number => PIECE_BY_ID[g].goal.need[tier - 1];
 
+/** What lies between two whole steps (the owner's rule: whatever is paid for must be seen to help): a tier that adds no whole heart adds a part of one, and a part comes in as a whole one in that share of the games (bag.ts). */
+const PART: Partial<Record<Gear, Table>> = { breastplate: [0, 0.25, 0.5, 0, 0.5, 0, 0.5, 0], belt: [0, 0.5, 0, 0.5, 0, 0.5, 0, 0], shield: [0, 0.5, 0, 0.5, 0, 0.5, 0, 0], helmet: [0, 0.25, 0.5, 0, 0.25, 0.5, 0, 0.5] };
 export type Perks = { lives: number; hints: number; slow: number; shield: number; revive: number; coinBonus: number };
 /** Play help only. Reads the tiers; never touches mastery, and exams ignore it (see GameDef.exam). */
-export function perks(): Perks {
-  const t = (g: Gear) => tierOf(g);
+export function perks(better?: Gear): Perks { // `better` = as if this piece were one tier higher (the armory shows what he would win)
+  const t = (g: Gear) => Math.min(MAX_TIER, tierOf(g) + (g === better ? 1 : 0));
   const at = (tab: Table, g: Gear, none: number) => (t(g) > 0 ? tab[t(g) - 1] : none);
   return {
     lives: 3 + at(LIVES, "breastplate", 0),
@@ -81,6 +83,11 @@ export function perks(): Perks {
   };
 }
 
+/** The same with the parts: 5.5 lives = one more heart in every second game. */
+export function finePerks(better?: Gear): Perks {
+  const p = perks(better), part = (g: Gear) => { const t = Math.min(MAX_TIER, tierOf(g) + (g === better ? 1 : 0)); return t ? PART[g]![t - 1] : 0; };
+  p.lives += part("breastplate"); p.hints += part("belt"); p.shield += part("shield"); p.revive += part("helmet"); return p;
+}
 export type Check = { ok: boolean; reason: "max" | "cross" | "goal" | "coins" | null; cost: number; have: number; need: number };
 /** Can this piece go up one tier right now? (the goal AND the coins) */
 export function check(g: Gear): Check {

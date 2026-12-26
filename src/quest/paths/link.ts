@@ -11,7 +11,7 @@ import { roadPainter } from "../roadart";
 import { sfx } from "../engine";
 import { onAnswer } from "../engage/bridge";
 import { heroStageOf } from "../herostage";
-import { perks } from "../armor";
+import { playPerks } from "../bag";
 import { clash, commit, markSeen, pickWords, pool, rec, record, S, stageOf } from "../store";
 import { isNew } from "../srs";
 import { picReady } from "../pictos";
@@ -124,7 +124,7 @@ export function linkPath(k: number, words: string[], leave: () => void): Link {
       .map((w) => ({ w, k: rec(w.id).box + Math.random() * 0.9 })).sort((a, b) => a.k - b.k).slice(0, 2).map((x) => gate(x.w));
     return [...just, gate()].filter((g): g is PortalGate => !!g);
   };
-  const p = perks(), s = S(), look: HeroLook = { who: s.gender ?? "boy", skin: SKINS[s.skin] ?? SKINS[1], stage: s.stage, gear: (s.gear ?? {}) as Record<string, number> };
+  const p = playPerks(), s = S(), look: HeroLook = { who: s.gender ?? "boy", skin: SKINS[s.skin] ?? SKINS[1], stage: s.stage, gear: (s.gear ?? {}) as Record<string, number> };
   warmHero(look);
   const config: PathConfig = {
     stretch: k, seed: (globalThis as { __pathSeed?: number }).__pathSeed ?? 1 + Math.floor(Math.random() * 25), difficulty: 1, fromEs: "", toEs: "", toLandscape: "", isBoss: false,

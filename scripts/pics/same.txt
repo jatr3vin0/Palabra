@@ -42,10 +42,6 @@ cruza|cruzar
 mira|mirar
 vio|ver
 creó|crear
-me lavo|lavarse
-me peino|peinarse
-me levanto|levantarse
-me acuesto|acostarse
 me despierto|despertarse
 ora|orar
 escoge|escoger,elegir
@@ -53,9 +49,259 @@ señala|señalar
 encontrar|hallar
 acabar|terminar
 comenzar|empezar
-coche|auto
 pequeña|pequeño
 prometer|la promesa
 allí|ahí
-muerte|la muerte
 aterrizar|aterrizaje
+feliz|contento,alegre
+esposo|marido
+chico|muchacho
+cara|rostro
+hermoso|bello,precioso
+colina|cerro
+bebé|nene,infante
+atleta|deportista
+morado|morada
+boda|casamiento
+pelear|pelea
+conductor|chofer
+trabajo|trabajar,labor
+vestíbulo|hall
+cuarto|habitación
+aldea|poblado,villa
+platicar|conversar
+dirección|domicilio
+hombre|varón
+limpio|limpia
+grueso|gruesa
+barato|barata
+roto|rota
+pasado|pasada
+izquierda|izquierdo
+bajo|baja
+masticar|mascar
+arrestar|apresar,captura
+gracioso|cómico
+silencio|silencioso,silenciar
+amanecer|alba
+mojado|húmedo
+granja|finca
+curar|sanar
+descansar|reposar
+recordar|acordarse
+rezar|rezo
+lanzar|arrojar
+salida|partida
+volver|regresar,regreso,retorno
+llegar|llegada
+saltar|salto
+cantar|canto
+cazar|caza
+visitar|visitante
+abrir|apertura
+chocar|choque
+ascender|subida,ascenso
+jugar|jugada
+teléfono|telefónico
+lado|lateral
+noche|nocturno
+solo|solitario,a solas
+anciano|vejez
+temblar|temblor
+llamada|llamado
+equivocar|equivocarse
+aplaudir|aplauso
+explicar|explicación
+aumentar|aumento
+mezclar|mezcla
+copiar|copia
+robar|robo
+protestar|protesta
+calcular|cálculo
+aprender|aprendizaje
+enseñar|enseñanza
+educación|educar
+pensar|pensamiento
+vender|venta
+pagar|paga
+respeto|respetar
+derrota|derrotar
+rescatar|rescate
+mentira|mentir,mentiroso
+difunto|fallecido
+muerte|morir,fallecer
+insultar|insulto
+inventar|invento
+descubrir|descubrimiento
+explorar|exploración
+agradecer|agradecimiento,la gratitud
+confesión|confesar
+tranquilo|sereno,la serenidad,el sosiego
+hambre|hambriento
+cansado|cansancio
+rápido|veloz,deprisa,rapidez
+conducir|conducción
+sano|saludable
+barrer|barrido
+doble|duplicar
+reparar|arreglo
+bondad|bondadoso
+generoso|la generosidad
+humilde|la humildad
+fiel|leal,la lealtad,la fidelidad
+obedece|obedecer,obediente
+florecer|florar
+divertido|divertirse
+preocupar|preocuparse
+iluminar|iluminado
+tormenta|temporal
+ruta|recorrido,trayecto,itinerario
+tráfico|circulación
+correo|correspondencia
+sostener|sujetar
+favorito|predilecto
+oficina|despacho
+fertilizante|abono
+disfrutar|gozar
+explotar|estallar
+transporte|transportar
+tienda|establecimiento
+mercader|mercante,comerciante
+el siervo|criado,servidor
+insecto|bicho
+misa|el culto
+reunir|congregarse,juntar
+creó|la creación,creación
+el guardia|guarda,guardián
+compañero|acompañante
+campo|rural
+ciudad|urbano
+costa|costero
+mar|marítimo
+bosque|forestal
+el pobre|pobre
+joven|juventud
+gente|el pueblo
+sendero|la senda
+caluroso|cálido
+equilibrio|equilibrar,equilibrado
+verdura|vegetal
+castaña|castaño
+vino|tinto
+micrófono|micro
+duda|dudar
+archivar|archivo
+leer|lector
+prestar|préstamo
+música|musical
+suerte|fortuna,afortunado
+kilogramo|kilo
+química|químico
+conectar|conexión
+tapar|cubierto
+pregunta|preguntar
+cambio|cambiar
+aburrido|aburrir,aburrimiento
+girar|giro
+columna|pilar
+proyector|proyectar
+lejos|lejano
+delgado|flaco
+comprar|comprador
+premio|premiar
+igual|idéntico
+contaminación|contaminar
+valiente|intrépido,atrevido,coraje
+medir|medición
+desastre|catástrofe
+oferta|rebaja
+dictar|dictado
+diablo|diabólico
+hundir|hundimiento
+etiqueta|etiquetar
+profundo|hondura
+caer|caído
+medicina|remedio
+enorme|inmenso
+sufrir|sufrimiento
+investigar|averiguar
+dibujante|ilustrar
+clima|climático
+impresora|imprimir
+acelerador|acelerar
+monstruo|bestia
+escribir|redactar
+rey|soberano
+caricia|cariño,afecto
+desmayo|inconsciente
+almacenar|almacenamiento
+jurar|juramento
+la alegría|el júbilo
+himno|el cántico
+diseñar|diseño
+niño|infantil
+pensar|reflexión
+vecino|habitante
+ordenar|ordenada
+defensa|defender,defensor
+cruzar|atravesar
+viajar|recorrer
+rico|la riqueza,riqueza
+este|oriente
+pobre|el pobre
+jefe|patrón
+arqueólogo|arqueología
+apretar|presionar
+la paciencia|tener paciencia
+la alegría|felicidad
+quinto|quinta
+noticiero|noticia,actualidad
+disculpe|disculpa
+orgulloso|orgullo,la soberbia,arrogante
+loco|locura
+enemigo|enemistad
+perdonar|el perdón
+celoso|los celos
+sabio|la sabiduría,sabiduría
+confiar|la confianza,confianza
+amable|amigable,simpático
+agradecer|gratitud
+salvar|la salvación
+bienvenido|acoger
+quitar|retirar
+resolver|solucionar
+líder|liderar,dirigente,gobernante
+control|controlar
+raro|peculiar
+consejo|aconsejar
+desechar|descartar
+discutir|debatir
+fracaso|fallar
+apoyo|apoyar,soporte,respaldo,respaldar
+ancho|amplio
+desempleado|desempleo
+largo|extenso
+elegir|optar
+diálogo|dialogar
+vivir|residir,habitar
+costar|costo,coste
+precio|importe
+acercar|aproximar
+conquistador|conquista,conquistar
+psicólogo|psicología
+mucho|muchísimo
+oferta|rebajar
+derribar|tumbar
+parar|paro
+sufrir|padecer
+mostrar|demostrar
+movimiento|mover,moverse
+delicioso|exquisito
+premio|recompensa
+mirada|vistazo
+quieres|querer
+la tristeza|la aflicción
+perezoso|flojo
+minero|mina,minería
+ropa|prenda
+mío|mi

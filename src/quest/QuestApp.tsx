@@ -2,7 +2,7 @@
 import { Fit } from "./Fit";
 import { silenced } from "./heard";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
+import { DH, DW, Engine, Session, sfx, type Dir, type Hud, type Prompt, type Result } from "./engine";
 import { TitleScene } from "./hub";
 import { Card } from "./Card";
 import { GLASS_CSS, fitGlass, fullView, uiView } from "./full";
@@ -19,13 +19,16 @@ import { EXAMS, MISSIONS, OFFICIAL, missionLines, type Mission } from "./mission
 import { examInfo } from "./games/exam";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
-import { Art, Pic, Visitor } from "./PicView";
+import { Armory } from "./Armory";
+import { FOODS, inBag, justEaten, type Food } from "./bag";
+import { PalaceScene, type Place } from "./palace";
+import { Bakery } from "./Bakery";
+import { Art, Pic, PieceIcon, Visitor } from "./PicView";
 import { ALL_WORDS, BANDS, pictureOf, sentenceOf, wordsForVillage, type Word } from "./words";
 const SHOOTERS = new Set(["invasores", "selva", "zona", "misiles", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"]);
-import { T, chestLine, pieceLine, sayAs, touchLine, upgradeLine, winLine } from "./spoken";
+import { T, chestLine, sayAs, touchLine, winLine } from "./spoken";
 import { canTravelOn, commit, metCount, currentUnit, ladder, markSeen, record, resetAll, route, S, setNoNew, stationProgress, teachSet, unlockedCount, weakWords, type Gear } from "./store";
-import { HERO_STAGES, heroStageOf, stageLine } from "./herostage";
-import { MATERIALS, MAX_TIER, PIECES, PIECE_BY_ID, check, costOf, gift, goalNeed, perks, setBonus, tierOf, upgradable, upgrade } from "./armor";
+import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, } from "./draw";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
 import { annotateSpeakable, sayTarget } from "./speakable";
@@ -41,7 +44,7 @@ import { LIVE_PATHS, loadPaths, pathId, pathOf } from "./paths/link";
 import { PathGame } from "./paths/PathGame";
 
 const FRIENDLY = ["parejas", "conecta", "carriles", "piedras", "bandejas"];
-type Screen = "boot" | "title" | "hub" | "play" | "result" | "village";
+type Screen = "boot" | "title" | "hub" | "play" | "result" | "village" | "palace";
 const say = (t: string) => speakSpanish(t);
 /** Several recordings, one after the other. */
 const sayAll = ([t, ...rest]: string[]): void => speakSpanish(t, undefined, rest.length ? () => sayAll(rest) : undefined);
@@ -73,7 +76,7 @@ export function QuestApp(): ReactNode {
   const [station, setStation] = useState<number | null>(null);
   const [cross, setCross] = useState<"fall" | "story" | null>(null);
   const [celeste, setCeleste] = useState(false);
-  const [shop, setShop] = useState(false);
+  const [shop, setShop] = useState<boolean | Gear>(false); // the armory page; a piece = opened with that piece tried on
   const [path, setPath] = useState(false);
   const [settings, setSettings] = useState(false);
   const [picker, setPicker] = useState(false);
@@ -111,7 +114,12 @@ export function QuestApp(): ReactNode {
   const focusRef = useRef<Word[] | null>(null);
   const returnVillage = useRef<string | null>(null);
   const enterVillageRef = useRef<(id: string) => void>(() => {});
+  const enterPalaceRef = useRef<(to?: Place) => void>(() => {});
   const toGames = useRef(false);
+  const palace = useRef<PalaceScene | null>(null);
+  const [bakery, setBakery] = useState(false), [inside, setInside] = useState(false); // inside the palace: he walks by himself up to its gate
+  const [fed, setFed] = useState<Food[]>([]); // the food from the palace gives its strength: seen once as the play begins
+  useEffect(() => { if (screen !== "play") return; const f = justEaten(); if (!f.length) return; setFed(f); sfx("good"); const t = window.setTimeout(() => setFed([]), 2200); return () => window.clearTimeout(t); }, [screen, pathRun]);
 
   // ---------------------------------------------------------------- engine
   /** The pilgrim has just reached station i: story beats of the journey. */
@@ -149,6 +157,7 @@ export function QuestApp(): ReactNode {
         station: (i) => { h.setFrozen(true); setStation(i); atRef.current = i; say(STATIONS[i].es); },
         road: (k) => { h.setFrozen(true); setBarrier(k); say(canTravelOn(k) ? T.roadReady : T.roadClosed); if (LIVE_PATHS.has(k)) loadPaths().catch(() => {}); },
         locked: () => say(T.stationLocked),
+        palace: () => enterPalaceRef.current(),
       },
       rt,
       pt ? pt.from : Math.min(atRef.current ?? rt, rt),
@@ -329,6 +338,34 @@ export function QuestApp(): ReactNode {
   }, []);
   enterVillageRef.current = enterVillage;
 
+  /** THE PALACE BEAUTIFUL: the hero comes to the gate between the lions and walks through the hall; `to` = he goes straight to one place (the armory, when the armor page sent him). */
+  const enterPalace = useCallback((to?: Place) => {
+    const e = eng.current;
+    if (!e) return;
+    focusRef.current = null; missionRef.current = null; roadRef.current = null;
+    e.session = null; e.swipe = false;
+    const first = !S().palace;
+    setInside(!!to);
+    const sc: PalaceScene = new PalaceScene({
+      say, inside: () => setInside(true),
+      open: (id) => {
+        if (id === "exit") { stopSpeaking(); goHub(); return; }
+        if (id === "view") { say(T.viewP); return; }
+        sc.setFrozen(true);
+        if (id === "forge") { say(T.armorP); setShop(upgradable()[0] ?? true); } else if (id === "food") { say(T.supperP); setBakery(true); } else { say(T.studyP); setAlbum(true); }
+      },
+    }, to, first);
+    if (first && !to) { S().palace = 1; commit(); }
+    sc.held = (d: Dir) => e.held(d);
+    palace.current = sc;
+    e.setScene(fullView(sc));
+    setScreen("palace");
+    setStation(null); setBarrier(null); setWorld(false); setTeach(null); setDialog(null); setPrompt(null); setHud(null); setResult(null); setPicker(false); setPathRun(null);
+    setDpadOn(true);
+    say(T.palaceP);
+  }, [goHub]);
+  enterPalaceRef.current = enterPalace;
+
   useEffect(() => {
     setClipRate(S().slow ? 0.8 : 1);
     warmVoice(); // loads the pre-generated voice-clip manifest (and arms the device-voice fallback)
@@ -347,7 +384,7 @@ export function QuestApp(): ReactNode {
       unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().route = 40; hub.current?.setRoute(40); },
       engage: (k: string, v?: string) => {   // QA hook (scripts/ui-audit.cjs): open each engagement screen
         if (k === "album") setAlbum(true); else if (k === "league") setLeague(true); else if (k === "parent") setParent(true); else if (k === "rest") setRest(true);
-        else if (k === "village") enterVillage(VILLAGES[0].id); else if (k === "nochest") setChestQ([]); else if (k === "shop") setShop(true); else if (k === "camino") setPath(true); else if (k === "missions") setMissionsOpen(true); else if (k === "settings") setSettings(true); else if (k === "picker") setPicker(true);
+        else if (k === "village") enterVillage(VILLAGES[0].id); else if (k === "nochest") setChestQ([]); else if (k === "shop") setShop((v as Gear) ?? true); else if (k === "palace") { enterPalaceRef.current(v as Place); if (!v) palace.current?.skip(); } else if (k === "gate") { S().palace = undefined; enterPalaceRef.current(); } else if (k === "bakery") setBakery(true); else if (k === "camino") setPath(true); else if (k === "missions") setMissionsOpen(true); else if (k === "settings") setSettings(true); else if (k === "picker") setPicker(true);
         else if (k === "forge") setForge({ piece: PIECES[0].id, tier: 2 }); else if (k === "cross") setCross("story"); else if (k === "celeste") setCeleste(true); else if (k === "barrier") setBarrier(0);
         else if (k === "world") setWorld(true); else if (k === "teach") setTeach({ words: stationWords(0).slice(0, 4), game: "parejas" });
         else if (k === "letter") setLetter(true); else if (k === "daily") setDaily({ days: 3, coins: 20, chest: true, rested: true, weeks: 3, weekReset: false });
@@ -355,7 +392,7 @@ export function QuestApp(): ReactNode {
         else if (k === "card") showGrant([{ type: "card", id: v ?? "casa", dup: false, rarity: "golden" } as never]);
         else if (k === "visitor") { setScreen("result"); setVisitor((v ?? "mercader") as VisitorId); setVisitorOpen(true); }
       },
-      road: (k: number) => startRoad(k), path: (k: number) => startPath(k), closeAll: () => { introRef.current = null; setIntro(null); setSettings(false); setShop(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setTeach(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); setAlbum(false); setLeague(false); setParent(false); setRest(false); setChestQ([]); setVisitorOpen(false); setLetter(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => playWithLesson(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
+      road: (k: number) => startRoad(k), path: (k: number) => startPath(k), closeAll: () => { introRef.current = null; setIntro(null); setSettings(false); setShop(false); setBakery(false); palace.current?.setFrozen(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setTeach(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); setAlbum(false); setLeague(false); setParent(false); setRest(false); setChestQ([]); setVisitorOpen(false); setLetter(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => playWithLesson(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
     };
     return () => { e.stop(); eng.current = null; };
   }, [goHub, startGame]);
@@ -514,6 +551,20 @@ export function QuestApp(): ReactNode {
               </>
             )}
 
+            {/* ------------------------------------------------ PALACE BEAUTIFUL */}
+            {screen === "palace" && !shop && !bakery && !album && (
+              <>
+                {inside && S().pad !== "arrows" && <StickPad eng={eng} rep={false} />}
+                <div className="absolute left-3 right-3 top-3 flex items-center gap-3">
+                  <button aria-label="El mapa" className={`${BTN2} !rounded-full !p-2 !text-[40px] ring-4 ring-amber-300`} onClick={() => { stopSpeaking(); goHub(); }}>🗺️</button>
+                  <Pill>🪙 {s.coins}</Pill>
+                  <div className="flex-1" />
+                  {(s.bag ?? []).length > 0 && <span className="flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[34px] shadow"><Art n="mkbasket" px={54} e="🧺" />{FOODS.filter((f) => inBag(f.id)).map((f) => <span key={f.id}>{f.icon}</span>)}</span>}
+                  <button aria-label="Armadura" className={`${BTN2} relative !rounded-full grid place-items-center !p-1 ring-2 ring-amber-300`} onClick={() => { palace.current?.setFrozen(true); setShop(true); say(T.armor); }}><HeroPic face className="h-[72px] w-[72px] rounded-full" /></button>
+                </div>
+              </>
+            )}
+
             {/* ------------------------------------------------ HUB HUD */}
             {screen === "hub" && station == null && barrier == null && !shop && !path && !missionsOpen && !settings && !cross && !celeste && !teach && !daily && !world && (
               <Joystick size={132} className="bottom-[78px] left-3" onChange={(x, y) => hub.current?.setStick(wide ? -x : y)} />
@@ -542,6 +593,8 @@ export function QuestApp(): ReactNode {
                 )}
               </>
             )}
+
+            {fed.length > 0 && <div data-fed className="pal-fed pointer-events-none absolute inset-x-0 top-[38%] z-40 flex justify-center gap-4">{fed.map((f) => <div key={f.id} className="flex items-center gap-2 rounded-[30px] bg-white/95 px-5 py-3 text-[64px] font-extrabold text-emerald-700 shadow-2xl ring-8 ring-amber-300">{f.icon}<span className="text-[44px]">+1</span><Art n={f.pic} px={72} /></div>)}</div>}
 
             {/* ------------------------------------------------ PLAY HUD */}
             {screen === "play" && !pathRun && (
@@ -580,7 +633,7 @@ export function QuestApp(): ReactNode {
             {/* ------------------------------------------------ RESULT */}
             {screen === "play" && !onPath && <Toasts items={toasts} />}
             {screen === "play" && <GoldenRibbon />}
-            {album && <AlbumPanel route={route()} say={say} onClose={() => { setAlbum(false); hub.current?.setFrozen(false); }} />}
+            {album && <AlbumPanel route={route()} say={say} onClose={() => { setAlbum(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); }} />}
             {league && <LeaguePanel say={say} onClose={() => { setLeague(false); hub.current?.setFrozen(false); }} />}
             {parent && <ParentPanel onClose={() => { setParent(false); hub.current?.setFrozen(false); }} />}
             {rest && <RestPanel onParent={() => { setRest(false); setParent(true); }} onClose={() => setRest(false)} />}
@@ -600,7 +653,7 @@ export function QuestApp(): ReactNode {
                   <div className="my-2 text-[54px] tracking-widest text-amber-400 drop-shadow">{"★".repeat(result.stars)}<span className="text-slate-300">{"★".repeat(3 - result.stars)}</span></div>
                   <div className="mx-auto w-fit rounded-2xl bg-amber-100 px-6 py-2 text-[30px] font-extrabold text-amber-700">+{result.coins} 🪙 {result.coins === 1 ? "moneda" : "monedas"}</div>
                   {result.chest && <div className="mx-auto mt-2 w-fit rounded-2xl bg-fuchsia-100 px-4 py-2 text-[24px] font-extrabold text-fuchsia-700">🎁 {result.chest.es}</div>}
-                  {!result.chest && upgradable().length > 0 && <div className="mx-auto mt-2 w-fit rounded-2xl bg-amber-100 px-4 py-1 text-[20px] font-extrabold text-amber-800">⬆ ¡Puedes mejorar tu {PIECE_BY_ID[upgradable()[0]].es}! 🛡️</div>}
+                  {!result.chest && upgradable().length > 0 && <button data-upgrade className="pointer-events-auto mx-auto mt-2 flex min-h-[88px] w-fit animate-pulse items-center gap-3 rounded-3xl bg-amber-300 px-5 text-[24px] font-extrabold text-amber-950 shadow-[0_5px_0_#b7791f]" onClick={() => enterPalace("forge")}><Art n="mkhammer" px={62} e="🔨" />{upgradable().slice(0, 3).map((g) => <PieceIcon key={g} piece={g} tier={tierOf(g) + 1} size={58} />)}<Art n="pbcastle" px={76} e="🏰" /></button>}
                   <div className="mt-2 text-[22px] font-semibold text-slate-600">
                     {s.stage < 1 ? "Con las monedas comprarás armadura. Primero llega a la Cruz." : "Con las monedas compras armadura en 🛡️."}
                   </div>
@@ -805,10 +858,8 @@ export function QuestApp(): ReactNode {
 
             {/* ------------------------------------------------ SHOP */}
             {missionsOpen && (
-              <Card list onClose={() => { setMissionsOpen(false); hub.current?.setFrozen(false); }}>
+              <Card list onClose={() => { setMissionsOpen(false); hub.current?.setFrozen(false); }} title={<><div className="text-[36px] font-extrabold text-slate-800">🎯 Misiones</div><Gloss en="Missions — the same games, different words" /></>}>
                 <div>
-                  <div className="text-[36px] font-extrabold text-slate-800">🎯 Misiones</div>
-                  <Gloss en="Missions — the same games, different words" />
                   <div className="mt-3 text-[24px] font-extrabold text-slate-700">🎓 Exámenes oficiales</div>
                   <div className="mt-1 grid grid-cols-1 gap-2 [[data-wide]_&]:grid-cols-3">
                     {OFFICIAL.map((m) => (
@@ -844,24 +895,11 @@ export function QuestApp(): ReactNode {
                 </div>
               </Card>
             )}
-            {world && screen === "hub" && <WorldMap at={hub.current?.at ?? route()} wide={wide} say={say} onGo={travel} onClose={() => { setWorld(false); hub.current?.setFrozen(false); }} hero={<HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} />}
+            {world && screen === "hub" && <WorldMap at={hub.current?.at ?? route()} wide={wide} say={say} onGo={travel} onPalace={() => { setWorld(false); enterPalace(); }} onClose={() => { setWorld(false); hub.current?.setFrozen(false); }} hero={<HeroPic face className="h-full w-full rounded-full ring-4 ring-amber-300" />} />}
             {path && <Camino onClose={() => { setPath(false); hub.current?.setFrozen(false); }} say={say} />}
-            {shop && <Armory onClose={() => { setShop(false); hub.current?.setFrozen(false); re(); }} re={re} onForge={(piece, tier) => setForge({ piece, tier })} />}
-            {forge && (
-              <Card dark>
-                <div className="text-center">
-                  <div className="text-[34px] font-extrabold text-amber-300">{forge.chest ? "🎁 ¡Cofre del tesoro!" : "⚒️ ¡Mejora!"}</div>
-                  <Gloss en={forge.chest ? "Treasure chest! A free upgrade!" : "Upgrade!"} className="!text-center !text-slate-300" />
-                  <div className="relative my-2 flex justify-center pb-5"><HeroPic className="[[data-wide]_&]:w-[190px] w-[230px] rounded-2xl shadow-xl ring-4 ring-amber-300" /><div className="absolute bottom-2 right-6 rounded-3xl bg-slate-900/80 p-2 ring-4 ring-amber-300"><PieceIcon piece={forge.piece} tier={forge.tier} size={96} /></div></div>
-                  <div className="text-[20px] font-extrabold text-amber-200">Etapa {heroNow().n}/10 · {HERO_STAGES[heroNow().n - 1].es}</div>
-                  <div className="text-[30px] font-extrabold text-white">{PIECE_BY_ID[forge.piece].emoji} {PIECE_BY_ID[forge.piece].es}</div>
-                  <div className="text-[26px] font-extrabold text-amber-300">{MATERIALS[forge.tier - 1].emoji} {MATERIALS[forge.tier - 1].name} <span className="text-[18px] text-slate-300">({forge.tier}/{MAX_TIER})</span></div>
-                  <div className="mt-1 text-[22px] font-bold text-emerald-300">{PIECE_BY_ID[forge.piece].perk(forge.tier).es}</div>
-                  <Gloss en={PIECE_BY_ID[forge.piece].perk(forge.tier).en} className="!text-center !text-slate-300" />
-                  <div className="mt-4"><button className={BTN1} onClick={() => setForge(null)}>¡Genial! ▶</button></div>
-                </div>
-              </Card>
-            )}
+            {shop && <Armory key={shop === true ? "hall" : shop} smith={screen === "palace"} first={shop === true ? undefined : shop} wide={wide} say={say} onClose={() => { setShop(false); hub.current?.setFrozen(false); palace.current?.setFrozen(false); re(); }} onPalace={() => { setShop(false); enterPalace("forge"); }} />}
+            {bakery && <Bakery say={(t, then) => speakSpanish(t, undefined, then)} onClose={() => { setBakery(false); palace.current?.setFrozen(false); re(); }} />}
+            {forge && <Armory gift={forge} wide={wide} say={say} onClose={() => { setForge(null); re(); }} onPalace={() => {}} />}
             {settings && (
               <Card>
                 <div className="text-center text-[38px] font-extrabold text-slate-800">Ajustes ⚙️</div>
@@ -897,15 +935,7 @@ function EraseButton() {
   useEffect(() => { if (!sure) return; const h = window.setTimeout(() => setSure(false), 6000); return () => window.clearTimeout(h); }, [sure]);
   return <button className={`${btn} !text-[20px] ${sure ? "bg-rose-600 text-white" : "bg-rose-100 text-rose-700"}`} onClick={() => { if (!sure) { setSure(true); say("¿Borrar todo el progreso?"); return; } resetAll(); resetEngage(); window.location.reload(); }}>{sure ? "¿Borrar todo el progreso?" : "Borrar progreso"}</button>;
 }
-const heroBase = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
-const heroNow = () => ({ n: heroStageOf(S().stage, (S().gear ?? {}) as Record<string, number>), who: S().gender === "girl" ? "girl" : "boy" });
 /** The painted icon of one armor piece at a tier (falls back to the piece\'s emoji). */
-function PieceIcon({ piece, tier, size = 64, dim = false }: { piece: Gear; tier: number; size?: number; dim?: boolean }) {
-  const [bad, setBad] = useState(false);
-  if (bad) return <span style={{ fontSize: size * 0.7, lineHeight: 1 }}>{PIECE_BY_ID[piece].emoji}</span>;
-  const glow = tier >= 8 ? "drop-shadow(0 0 9px rgba(255,214,90,.95))" : tier >= 7 ? "drop-shadow(0 0 4px rgba(255,214,90,.6))" : "none";
-  return <img alt="" width={size} height={size} src={`${heroBase()}items/${piece}-${Math.max(1, tier)}.webp`} style={{ width: size, height: size, objectFit: "contain", filter: dim ? "grayscale(1) brightness(.55) opacity(.7)" : glow }} onError={() => setBad(true)} />;
-}
 /** The painted portrait of the hero at his current stage (falls back to the drawn hero while art is missing). */
 /** The one big button that always knows what comes next: a game of this stop (with its three lamps) or the road onward. */
 function NextButton({ go }: { go: (n: Next) => void }) {
@@ -921,7 +951,6 @@ function NextButton({ go }: { go: (n: Next) => void }) {
   );
 }
 /** The stop where the burden falls and the armor begins. */
-const CROSS = STATIONS.findIndex((x) => x.id === "cruz");
 /** The player's own hero, dressed exactly as on the road (hero.ts). `face` = the round portrait. */
 /** The two great moments of the story are a picture first: the pilgrim as he is now, before the Cross (his burden falls and rolls down the hill) or before the City. */
 function moment(g: CanvasRenderingContext2D, W: number, H: number, scene: "cross" | "city", t: number, hero: () => void): void {
@@ -982,10 +1011,8 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
   const unlocked = unlockedCount();
   const firstIdx = (id: string) => ALL_WORDS.findIndex((w) => w.u === id);
   return (
-    <Card list onClose={onClose}>
+    <Card list onClose={onClose} title={<><div className="text-[36px] font-extrabold text-slate-800">🎓 Mi camino</div><Gloss en="My path — from first words to fluent" /></>}>
       <div>
-        <div className="text-[36px] font-extrabold text-slate-800">🎓 Mi camino</div>
-        <Gloss en="My path — from first words to fluent" />
         <div className="mt-3 grid grid-cols-7 gap-1.5">
           {BANDS.map((b) => {
             const us = rows.filter((r) => r.cefr === b);
@@ -1160,75 +1187,5 @@ function PlatformPad({ eng }: { eng: React.RefObject<Engine | null> }) {
       <div className="absolute bottom-4 left-3 flex gap-3"><B d="left" label="◀" c="h-[88px] w-[88px] text-[40px]" /><B d="right" label="▶" c="h-[88px] w-[88px] text-[40px]" /></div>
       <div className="absolute bottom-4 right-3"><B d="up" label="SALTO" c="h-[112px] w-[112px] bg-amber-300/90 text-[22px]" /></div>
     </>
-  );
-}
-
-function Armory({ onClose, re, onForge }: { onClose: () => void; re: () => void; onForge: (piece: Gear, tier: number) => void }) {
-  const s = S();
-  const p = perks();
-  const set = setBonus();
-  return (
-    <Card list onClose={onClose}>
-      <div>
-        <div className="flex items-center gap-3">
-          <div className="text-[30px] font-extrabold leading-tight text-slate-800">🛡️ La Armadura de Dios</div>
-          <div className="flex-1" />
-          <Pill>🪙 {s.coins}</Pill>
-        </div>
-        <Gloss en="The Armor of God — Ephesians 6. Upgrade every piece from wood to glorious gold!" />
-        <div className="mt-2 flex items-center gap-4">
-          <button className="w-[168px] shrink-0 text-center" onClick={() => say(stageLine(heroNow().n))}>
-            <HeroPic className="w-full rounded-2xl shadow-lg ring-4 ring-amber-300" />
-            <div className="mt-1 text-[16px] font-extrabold leading-tight text-slate-800">Etapa {heroNow().n}/10</div>
-            <div className="text-[15px] font-bold leading-tight text-amber-700">{HERO_STAGES[heroNow().n - 1].es}</div>
-          </button>
-          <div className="text-[21px] font-bold text-slate-700">
-            <div>❤️ Vidas: {p.lives}</div>
-            <div>💡 Pistas: {p.hints}</div>
-            <div>🔰 Errores perdonados: {p.shield}</div>
-            <div>⛑️ Segundas oportunidades: {p.revive}</div>
-            <div>🪙 Monedas: ×{p.coinBonus.toFixed(2).replace(/0$/, "")}</div>
-            <div className="mt-1 text-[16px] font-medium text-slate-500">La armadura ayuda a jugar. Nunca cambia lo que aprendes ni los exámenes.</div>
-          </div>
-        </div>
-        {set > 0 && <div className="mt-1 rounded-2xl bg-amber-100 p-2 text-center text-[20px] font-extrabold text-amber-800">✨ ¡Armadura completa! Nivel mínimo {set}: {MATERIALS[set - 1].name} ✨</div>}
-        {s.stage < 1 && <div className="mt-2 rounded-2xl bg-amber-100 p-3 text-[22px] font-bold text-amber-800">Primero llega a la Cruz. 🧎 <Gloss en="First reach the Cross." /><div className="mt-2 flex items-center gap-2">🏙️<div className="h-4 flex-1 overflow-hidden rounded-full bg-amber-200"><div className="h-full rounded-full bg-amber-500" style={{ width: `${Math.min(100, (100 * (s.route ?? 0)) / CROSS)}%` }} /></div>✝️ {Math.min(CROSS, s.route ?? 0)}/{CROSS}</div></div>}
-        <div className="mt-3 grid grid-cols-1 gap-2 [[data-wide]_&]:grid-cols-2">
-          {PIECES.map((d) => {
-            const tier = tierOf(d.id), c = check(d.id), next = tier + 1;
-            const pct = c.need ? Math.min(100, Math.round((c.have / c.need) * 100)) : 100;
-            return (
-              <div key={d.id} className={`rounded-2xl p-3 ${c.ok ? "bg-amber-50 ring-4 ring-amber-300" : "bg-slate-100"}`}>
-                <button className="flex min-h-[88px] w-full items-center gap-3 text-left" onClick={() => say(tier ? pieceLine(d.es, MATERIALS[tier - 1].es) : d.es)}>
-                  <PieceIcon piece={d.id} tier={tier || 1} size={62} dim={!tier} />
-                  <div className="min-w-0 flex-1 leading-tight">
-                    <div className="text-[23px] font-extrabold text-slate-800">{d.es}</div>
-                    <div className="text-[18px] font-bold text-teal-700">{tier ? `${MATERIALS[tier - 1].emoji} ${MATERIALS[tier - 1].name} · ${d.perk(tier).es}` : "Todavía no la tienes"}</div>
-                    {s.immersion < 2 && <div data-en className="text-[14px] text-slate-500">{d.en} · {tier ? d.perk(tier).en : "not yet yours"} · {d.verse}</div>}
-                  </div>
-                </button>
-                <div className="mt-1 flex gap-1">{Array.from({ length: MAX_TIER }).map((_, k) => <div key={k} className={`h-2.5 flex-1 rounded-full ${k < tier ? (k === MAX_TIER - 1 ? "bg-amber-400" : "bg-emerald-400") : "bg-slate-300"}`} />)}</div>
-                {c.reason === "max" ? (
-                  <div className="mt-2 text-center text-[20px] font-extrabold text-amber-600">👑 ¡Nivel máximo! Armadura gloriosa.</div>
-                ) : (
-                  <div className="mt-2">
-                    <div className="flex items-center gap-2 text-[17px] font-bold text-slate-700"><PieceIcon piece={d.id} tier={next} size={44} /><span>Siguiente: {MATERIALS[next - 1].emoji} {MATERIALS[next - 1].name} → <span className="text-teal-700">{d.perk(next).es}</span></span></div>
-                    <div className="mt-1 flex items-center gap-2 text-[16px] font-semibold text-slate-600">
-                      <span>{d.goal.icon} {d.goal.es}: {Math.min(c.have, c.need)}/{goalNeed(d.id, next)}</span>
-                      <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-300"><div className="h-full rounded-full bg-sky-400" style={{ width: `${pct}%` }} /></div>
-                    </div>
-                    <div className="mt-2 flex items-center gap-2">
-                      <button disabled={!c.ok} className={`${btn} !px-4 !py-2 !text-[20px] ${c.ok ? "bg-amber-400 text-amber-950" : "bg-slate-300 text-slate-500"} disabled:opacity-70`} onClick={() => { const t = upgrade(d.id); if (t) { say(upgradeLine(d.es, MATERIALS[t - 1].es)); onForge(d.id, t); re(); } }}>⬆ Mejorar 🪙 {costOf(d.id, next)}</button>
-                      <div className="text-[15px] font-semibold text-slate-500">{c.reason === "cross" ? "Primero llega a la Cruz" : c.reason === "goal" ? "Cumple la meta ⭐" : c.reason === "coins" ? `Te faltan ${c.cost - s.coins} monedas` : "¡Lista para mejorar!"}</div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-        <div className="mt-4 text-center"><button className={BTN1} onClick={onClose}>Listo</button></div>
-      </div>
-    </Card>
   );
 }

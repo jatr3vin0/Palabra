@@ -1,10 +1,14 @@
 /** @jsxImportSource ~/quest/paint */
 import { useState } from "react";
 import { artSrc, hasArt } from "./art";
+import { PIECE_BY_ID } from "./armor";
 import { castSrc, inCast } from "./cast";
 import { VIS } from "./engage/lines";
 import type { VisitorId } from "./engage/surprise";
 import { isPic, picStyle } from "./pictos";
+import type { Gear } from "./store";
+
+const heroBase = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
 
 const cut = new Intl.Segmenter("es", { granularity: "grapheme" });
 /** How many drawings an emoji picture has ("🧍🩹" = 2). */
@@ -25,3 +29,10 @@ export function Art({ n, px, e = "", cast = false }: { n: string; px: number | s
 const GUEST: Record<VisitorId, [string, boolean]> = { mercader: ["mercader", true], tormenta: ["st31", false], perdido: ["temeroso", true], dorada: ["star", false], mensajero: ["pregonero", true] };
 /** Who comes to visit after a game. */
 export const Visitor = ({ id, px }: { id: VisitorId; px: number }) => <Art n={GUEST[id][0]} cast={GUEST[id][1]} px={px} e={VIS[id].icon} />;
+/** One piece of armor as a picture, at a tier. */
+export function PieceIcon({ piece, tier, size = 64, dim = false }: { piece: Gear; tier: number; size?: number; dim?: boolean }) {
+  const [bad, setBad] = useState(false);
+  if (bad) return <span style={{ fontSize: size * 0.7, lineHeight: 1 }}>{PIECE_BY_ID[piece].emoji}</span>;
+  const glow = tier >= 8 ? "drop-shadow(0 0 9px rgba(255,214,90,.95))" : tier >= 7 ? "drop-shadow(0 0 4px rgba(255,214,90,.6))" : "none";
+  return <img alt="" width={size} height={size} src={`${heroBase()}items/${piece}-${Math.max(1, tier)}.webp`} style={{ width: size, height: size, objectFit: "contain", transform: piece === "sword" ? "rotate(38deg) scale(1.3)" : undefined, filter: dim ? "grayscale(1) brightness(.55) opacity(.7)" : glow }} onError={() => setBad(true)} />;
+}

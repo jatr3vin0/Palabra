@@ -7,7 +7,7 @@
 import { Fit } from "./Fit";
 import { Card } from "./Card";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pic, Visitor } from "./PicView";
+import { Art, Pic, Visitor } from "./PicView";
 import { BY_ID } from "./words";
 import { STATIONS } from "./stations";
 import { S, resetAll } from "./store";
@@ -110,12 +110,12 @@ export function ChestReveal({ grant, onOpen, onClose }: { grant: Extract<Grant, 
         {!contents ? (
           <>
             <div className="text-[40px] font-extrabold">{grant.kind === "camp" ? "¡Cofre del campamento!" : "¡Un cofre!"}</div>
-            <button aria-label="Abrir" className={`mx-auto my-4 block text-[120px] ${shake ? "animate-bounce" : ""}`} onClick={open}>🎁</button>
+            <button aria-label="Abrir" className="mx-auto my-5 block" onClick={open}><span className={`block ${shake ? "pal-rattle" : ""}`}><Art n="chest" px={210} e="🎁" /></span></button>
             <div className="text-[26px] font-bold">Tócalo para abrirlo</div>
           </>
         ) : (
           <>
-            <div className="text-[44px] font-extrabold">¡Mira!</div>
+            <div className="flex items-center justify-center gap-3 text-[44px] font-extrabold"><Art n="chestopen" px={120} e="🎁" />¡Mira!</div>
             <div className="mt-3 flex flex-col items-center gap-3">
               {contents.map((g, i) => <Reward key={i} g={g} />)}
             </div>
@@ -164,10 +164,9 @@ export function AlbumPanel({ route, onClose, say }: { route: number; onClose: ()
   const cards = Object.values(e.words).filter((x) => x.col).length;
   const doCraft = (id: string) => { const g = craft(id); if (g) { force((x) => x + 1); say(BY_ID[id]?.es ?? ""); } };
   return (
-    <Card list onClose={onClose}>
-      <div className="flex items-center gap-3"><div className="text-[44px]">📖</div><div className="flex-1"><div className="text-[36px] font-extrabold text-slate-800">Mi álbum</div><Gl en="My album" /></div>
+    <Card list onClose={onClose} title={<div className="flex items-center gap-3"><div className="text-[44px]">📖</div><div className="flex-1"><div className="text-[36px] font-extrabold text-slate-800">Mi álbum</div><Gl en="My album" /></div>
         <div className="rounded-2xl bg-fuchsia-100 px-3 py-1 text-[26px] font-extrabold text-fuchsia-700"><CardBack px={30} /> {cards}</div>
-        <div className="rounded-2xl bg-indigo-100 px-3 py-1 text-[26px] font-extrabold text-indigo-700">🪶 {e.ink}</div></div>
+        <div className="rounded-2xl bg-indigo-100 px-3 py-1 text-[26px] font-extrabold text-indigo-700">🪶 {e.ink}</div></div>}>
       <div className="mt-2 flex items-center gap-2">
         <button className={`${B2} !px-4 !py-1`} disabled={st <= 0} onClick={() => setSt(st - 1)}>◀</button>
         <div className="flex-1 text-center"><div className="text-[26px] font-extrabold text-slate-800">{STATIONS[st].es}</div><div className="text-[20px] font-bold text-slate-500">{prog.have}/{prog.total} · {STATIONS[st].band}</div></div>

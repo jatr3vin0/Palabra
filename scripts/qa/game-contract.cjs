@@ -225,7 +225,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     } else if (controller && (id === "aventura" || id === "escalada" || id === "burbujas" || falling)) button(9);
     else if (controller) {
       const before = JSON.stringify(debug());
-      scene.update(0.25);
+      scene.update(0.25); engine.dpadHeld.seen();
       if (before !== JSON.stringify(debug())) throw Error("Controller ready state missing");
       button(9);
       scene.update(0.3);
@@ -1058,7 +1058,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       if (realtime) await new Promise(requestAnimationFrame);
       else {
         c.tick(1 / 60);
-        scene.update(1 / 60);
+        scene.update(1 / 60); engine.dpadHeld.seen(); engine.keys.seen();
         c.fx.update(1 / 60);
       }
     }
@@ -1101,16 +1101,18 @@ if (require.main === module)
     const browser = await chromium.launch();
     try {
       const page = await browser.newPage({
-        viewport: { width: 430, height: 900 },
+        // VIEW=p upright, VIEW=l sideways: the owner's real phone inside the Claude app (393x750, 741x323)
+        viewport: { p: { width: 393, height: 750 }, l: { width: 741, height: 323 } }[process.env.VIEW] || { width: 430, height: 900 },
       });
       const errors = [];
       page.on("pageerror", (err) => errors.push(err.message));
       await page.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/");
       await page.waitForFunction(() => window.__quest);
-      await page.evaluate(() => {
+      // GENDER=girl plays as the girl, ARMOR=1 with the full armor
+      await page.evaluate(([g, armor]) => {
         const q = window.__quest;
         if (q.games.length !== 55 || new Set(q.games).size !== 55) throw Error("Roster mismatch");
-        Object.assign(q.save(), { gender: "boy", stage: 2, muted: true });
+        Object.assign(q.save(), { gender: g || "boy", stage: 2, muted: true }, armor ? { gear: Object.fromEntries(["belt", "shoes", "breastplate", "shield", "helmet", "sword"].map((k) => [k, 8])) } : {});
         q.closeAll();
         q.play("carriles");
         cancelAnimationFrame(q.engine.raf);
@@ -1124,7 +1126,7 @@ if (require.main === module)
           text: bank.filter((w) => !w.emoji).slice(0, 25),
         };
         for (const pool of Object.values(window.packs)) if (pool.length < 5) throw Error("Undersized fixture");
-      });
+      }, [process.env.GENDER, !!process.env.ARMOR]);
       const cases = [];
       for (const id of games) {
         for (let level = 1; level <= 10; level++) {
