@@ -12,6 +12,11 @@ vecino,vecino,neighbor,Ser amigo means being a friend. Being friendly is differe
 sentar,sentar,sit,The girl seats herself. Sentar alone normally means seating someone else.,1,"Teach sentarse, “to sit down.”",598,Word or meaning
 ayer,ayer,today,“Too hot” adds excess to muy caliente.,1,The water was very hot yesterday.,615,Sentence
 cuerno,cuerno,bull head,The arrow lands on the bull’s hair between the horns.,1,Move the arrowhead onto one horn and fade the forehead.,678,Picture
+resultado,resultado,add,The apples show one plus one plus one leading to a group of four.,1,Remove one apple from the result and show three separate apples.,815,Picture
+ser,ser,Text only,"“Permanent” gives a false rule. Age and occupations can change, and location can persist.",1,Use “to be (identity or trait)” and introduce examples.,817,Word or meaning
+casi,casi,target,The arrow hits the bullseye. That shows success instead of almost getting there.,1,Move the arrowhead just short of the target and leave a visible gap.,851,Picture
+titulo,título,graduate,The diploma teaches a degree while the example asks for a book title.,1,Use libro with an arrow to the title line on the cover.,881,Word or meaning
+llamado,llamado,ring,A ringing phone suggests llamada. The example uses llamado to introduce a name.,1,Reuse nombre with a readable Juan badge.,969,Picture
 hola,hola,hello,Hola and saluda both show the same boy waving hello.,2,Keep them out of the same picture choices. Teach saluda with the command in context.,12,Look-alike
 barro,barro,mud,Barro and pisa both show a brown boot in mud.,2,Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa.,22,Look-alike
 elige,elige,choose,Two stacked scenes shrink the check mark and the pointing hand to dots on a phone.,2,Crop to the top choice and enlarge it.,70,Picture
@@ -64,7 +69,7 @@ romper,romper,break,romper and rompe share the same broken plate picture.,2,Keep
 volar,volar,fly,volar and vuela share the same flying dove picture.,2,Keep the art and separate these answers in picture rounds.,607,Look-alike
 orar,orar,pray,orar and ora share the same bedside prayer picture.,2,Keep the art and separate these answers in picture rounds.,610,Look-alike
 ayer,ayer,today,The arrow marks a sunlit day without identifying today. It looks like hoy.,2,Put the circle from hoy on the middle page and point to the previous page.,615,Picture
-ultimo,último,first,The bright duckling is leftmost and nearest. The direction of the line is hard to see.,2,Reuse the podium from segundo with the arrow and color on third place.,630,Picture
+ultimo,último,first,The bright duckling is leftmost and nearest. The direction of the line is hard to see.,2,Use tercero only as a template. Highlight the last duckling and add a clear arrow showing the direction of travel.,630,Picture
 delgado,delgado,thin,delgado and flaco share the same thin man picture.,2,Keep the art and separate these answers in picture rounds.,633,Look-alike
 facil,fácil,light,A floating feather suggests light weight. The book example means easy to understand.,2,Reuse the math scene from difícil with one simple sum and the smile from feliz.,634,Picture
 pobre,pobre,poor,Su pobre perro expresses pity. The picture shows lack of money.,2,La familia es pobre. / The family is poor.,639,Sentence
@@ -74,3 +79,35 @@ duermo,duermo,sleep,duermo and dormir share the same sleeping boy picture.,2,Kee
 cuarto,cuarto,room,The room illustrates cuarto as a place. The time expression uses a quarter.,2,El cuarto tiene una ventana. / The room has a window.,730,Sentence
 quieres,quieres,please,quieres and querer share the same cookie picture.,2,Keep the art and separate these answers in picture rounds.,738,Look-alike
 aprende,aprende,learn,aprende and aprender share the same book and light bulb picture.,2,Keep the art and separate these answers in picture rounds.,744,Look-alike
+leproso,leproso,poor,A barefoot man begging links leprosy to poverty. Bandages cannot identify the disease.,2,Use text only and describe a person with leprosy.,758,Picture
+pregunta,pregunta,ask,pregunta and preguntar share the same question mark picture.,2,Keep the art and separate these answers in picture rounds.,759,Look-alike
+mi,mi,mine,mi and mío share the same hugged ball picture.,2,Keep the art and separate these answers in picture rounds.,773,Look-alike
+decir,decir,talk,decir and dice share the same speech bubble picture.,2,Keep the art and separate these answers in picture rounds.,786,Look-alike
+seguir,seguir,follow,seguir and sigue share the same walk picture.,2,Keep the art and separate these answers in picture rounds.,791,Look-alike
+gustar,gustar,like,gustar and me gusta share the same ice cream picture.,2,Keep the art and separate these answers in picture rounds.,803,Look-alike
+orden,orden,tools,"Tools in order, a command and a restaurant order teach three meanings at once.",2,Keep the tools and use “Todo está en orden. / Everything is in order.”,808,Sentence
+historia,historia,story,The fairy tale depicts a story. The example uses history.,2,Te voy a contar una historia. / I’m going to tell you a story.,816,Sentence
+unir,unir,join,unir and une share the same puzzle picture.,2,Keep the art and separate these answers in picture rounds.,824,Look-alike
+mercader,mercader,merchant,mercader and vender share the same market vendor picture.,2,Keep the art and separate these answers in picture rounds.,833,Look-alike
+me_duele,me duele,pain,me duele and dolor share the same sore cheek picture.,2,Keep the art and separate these answers in picture rounds.,839,Look-alike
+educacion,educación,help,A child studying illustrates education. The sentence switches to manners.,2,La educación es importante. / Education is important.,846,Sentence
+control,control,remote,A TV remote and a fire out of control use different senses. Fuego is singular.,2,Use “remote control” and “Pásame el control de la tele. / Pass me the TV remote.”,850,Sentence
+opinion,opinión,disagree,The adjective after son needs plural agreement here.,2,Dos opiniones son mejores que una. / Two opinions are better than one.,852,Sentence
+continuar,continuar,follow,continuar and seguir share the same walk picture.,2,Keep the art and separate these answers in picture rounds.,853,Look-alike
+ahi,ahí,there,ahí and allí share the same distant house picture.,2,Keep the art and separate these answers in picture rounds.,856,Look-alike
+direccion,dirección,send,An envelope going to a house shows a postal address. “Email” needs electrónico here.,2,Esta es mi dirección. / This is my address.,874,Sentence
+muerte,muerte,grave,muerte and morir share the same grave picture.,2,Keep the art and separate these answers in picture rounds.,883,Look-alike
+metro,metro,subway,A subway train illustrates metro. The table example teaches a meter of length.,2,Voy en metro. / I take the subway.,886,Sentence
+valor,valor,brave,Facing a bear suggests courage. The example is about worth.,2,Tuvo el valor de hablar. / He had the courage to speak.,910,Sentence
+olvidar,olvidar,forget,Olvidar and dejar both show a boy leaving a backpack on a bench.,2,Keep dejar. Give olvidar a thought bubble showing the bag and a startled face.,926,Look-alike
+fuente,fuente,fountain,fuente and la fuente share the same fountain picture.,2,Keep the art and separate these answers in picture rounds.,929,Look-alike
+fuente,fuente,fountain,The jet illustrates a fountain. The example uses a figurative source.,2,Hay una fuente en la plaza. / There’s a fountain in the square.,929,Sentence
+compro,compro,buy,compro and comprar share the same bread purchase picture.,2,Keep the art and separate these answers in picture rounds.,941,Look-alike
+purpura,púrpura,purple,púrpura and morado share the same purple splash picture.,2,Keep the art and separate these answers in picture rounds.,942,Look-alike
+me_visto,me visto,dress,me visto and vestir share the same sweater picture.,2,Keep the art and separate these answers in picture rounds.,945,Look-alike
+espacio,espacio,space,Planets show outer space. The example asks for spacing between lines.,2,El cohete viaja por el espacio. / The rocket travels through space.,958,Sentence
+distinto,distinto,different,distinto and diferente share the same red ball picture.,2,Keep the art and separate these answers in picture rounds.,963,Look-alike
+alla,allá,there,allá and allí share the same distant house picture.,2,Keep the art and separate these answers in picture rounds.,968,Look-alike
+responder,responder,answer,responder and contestar share the same raised hand picture.,2,Keep the art and separate these answers in picture rounds.,976,Look-alike
+echar,echar,throw away,The arrow puts a banana peel in a recycling bin.,2,Keep the throwing gesture. Swap in the bin from basura without a recycling symbol.,986,Picture
+carrera,carrera,race,“Fue ahora” jars with the ongoing race and the expression is contrarreloj.,2,Ahora era una carrera contrarreloj. / It was now a race against time.,994,Sentence

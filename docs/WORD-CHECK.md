@@ -1,15 +1,15 @@
 # Palabra word review
 
-**750 of 5,000 checked** · 723 pictures · 27 text-only cards · 497 available examples, including 112 pending corrections.
+**1,000 of 5,000 checked** · 916 pictures · 84 text-only cards · 658 available examples, including 140 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 75 faults on 74 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 112 faults on 110 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 13 | 62 | 0 |
+| 18 | 94 | 0 |
 
 
-Word or meaning 4 · Sentence 17 · Picture 11 · Look-alike 43 · Artwork 0
+Word or meaning 6 · Sentence 28 · Picture 16 · Look-alike 62 · Artwork 0
 
 ## Highest priority
 
@@ -28,6 +28,11 @@ Word or meaning 4 · Sentence 17 · Picture 11 · Look-alike 43 · Artwork 0
 | 598 | sentar | 1 | The girl seats herself. Sentar alone normally means seating someone else. | Teach sentarse, “to sit down.” |
 | 615 | ayer | 1 | “Too hot” adds excess to muy caliente. | The water was very hot yesterday. |
 | 678 | cuerno | 1 | The arrow lands on the bull’s hair between the horns. | Move the arrowhead onto one horn and fade the forehead. |
+| 815 | resultado | 1 | The apples show one plus one plus one leading to a group of four. | Remove one apple from the result and show three separate apples. |
+| 817 | ser | 1 | “Permanent” gives a false rule. Age and occupations can change, and location can persist. | Use “to be (identity or trait)” and introduce examples. |
+| 851 | casi | 1 | The arrow hits the bullseye. That shows success instead of almost getting there. | Move the arrowhead just short of the target and leave a visible gap. |
+| 881 | título | 1 | The diploma teaches a degree while the example asks for a book title. | Use libro with an arrow to the title line on the cover. |
+| 969 | llamado | 1 | A ringing phone suggests llamada. The example uses llamado to introduce a name. | Reuse nombre with a readable Juan badge. |
 | 12 | hola | 2 | Hola and saluda both show the same boy waving hello. | Keep them out of the same picture choices. Teach saluda with the command in context. |
 | 22 | barro | 2 | Barro and pisa both show a brown boot in mud. | Keep barro. Put the boot from la bota on piedra with a downward arrow for pisa. |
 | 70 | elige | 2 | Two stacked scenes shrink the check mark and the pointing hand to dots on a phone. | Crop to the top choice and enlarge it. |
@@ -60,17 +65,12 @@ Word or meaning 4 · Sentence 17 · Picture 11 · Look-alike 43 · Artwork 0
 | 516 | recto | 2 | “Sigue recto esta calle” mixes two ways of giving directions. | Sigue recto por esta calle. / Go straight along this street. |
 | 519 | escribe | 2 | escribe and escribir share the same writing hand picture. | Keep the art and separate these answers in picture rounds. |
 | 542 | ver | 2 | ver and vio share the same spyglass picture. | Keep the art and separate these answers in picture rounds. |
-| 547 | venir | 2 | venir and ven share the same puppy picture. | Keep the art and separate these answers in picture rounds. |
-| 550 | querer | 2 | Te quiero expresses love while the girl wants a cookie. | Quiero una galleta. / I want a cookie. |
-| 555 | trabajar | 2 | trabajar and trabajo share the same three workers picture. | Keep the art and separate these answers in picture rounds. |
-| 556 | esperar | 2 | esperar and espera share the same hourglass picture. | Keep the art and separate these answers in picture rounds. |
-| 559 | entrar | 2 | entrar and entra share the same doorway picture. | Keep the art and separate these answers in picture rounds. |
 
 ## How I checked
 
 I used the game’s ALL_WORDS order at `802e6f61`. It combines 183 duplicate entries, leaving 5,000. CSV IDs come from vocab5000. I used the final picture and English chosen by words.ts, including inherited pictures and curriculum overrides. I matched pending examples by Spanish spelling. A blank example or text-only card is outside the corresponding check.
 
-I saved guesses from numbered, shuffled sheets before matching them to the answers. These are my estimates of what a child might say. I compared small versions side by side and reopened suspected problems large. I reviewed positions 1–750 twice. Pairs flag possible confusion if offered together. The game may already separate some of them.
+I saved guesses from numbered, shuffled sheets before matching them to the answers. These are my estimates of what a child might say. I compared small versions side by side and reopened suspected problems large. I reviewed positions 1–1,000 twice. Pairs flag possible confusion if offered together. The game may already separate some of them.
 
 ## Blind notes
 
@@ -817,4 +817,204 @@ Sheet # · first impression · teaching position
 233 · rope · 727<br>
 234 · exit · 640<br>
 235 · shovel · 725<br>
+</details>
+
+<details>
+<summary>751–1000 · 193 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · justice · 870<br>
+2 · third · 964<br>
+3 · win · 997<br>
+4 · gentleman · 858<br>
+5 · kill · 916<br>
+6 · wash · 837<br>
+7 · strict · 877<br>
+8 · send · 874<br>
+9 · transform · 921<br>
+10 · go back · 831<br>
+11 · shake hands · 809<br>
+12 · there · 856<br>
+13 · visit · 989<br>
+14 · half · 801<br>
+15 · equal · 859<br>
+16 · different · 828<br>
+17 · shapes · 795<br>
+18 · free · 971<br>
+19 · heavy · 956<br>
+20 · buy car · 752<br>
+21 · buy · 941<br>
+22 · old · 940<br>
+23 · plan · 823<br>
+24 · idea · 761<br>
+25 · dress · 945<br>
+26 · imagine · 900<br>
+27 · talk · 786<br>
+28 · forehead · 807<br>
+29 · story · 816<br>
+30 · teacher · 862<br>
+31 · great · 892<br>
+32 · band · 959<br>
+33 · ring · 969<br>
+34 · flame · 957<br>
+35 · organize · 902<br>
+36 · light · 793<br>
+37 · free · 905<br>
+38 · race · 994<br>
+39 · follow · 853<br>
+40 · purple · 942<br>
+41 · huge · 933<br>
+42 · writer · 845<br>
+43 · healthy · 757<br>
+44 · strong · 882<br>
+45 · fountain · 929<br>
+46 · birthday · 764<br>
+47 · friends · 890<br>
+48 · slice · 783<br>
+49 · measure · 911<br>
+50 · power · 990<br>
+51 · pack · 992<br>
+52 · materials · 895<br>
+53 · different · 963<br>
+54 · puppies · 842<br>
+55 · show · 865<br>
+56 · older · 805<br>
+57 · throne · 800<br>
+58 · weigh · 907<br>
+59 · boss · 934<br>
+60 · ruins · 979<br>
+61 · merchant · 833<br>
+62 · construction · 860<br>
+63 · cut · 866<br>
+64 · target · 851<br>
+65 · play · 946<br>
+66 · team · 787<br>
+67 · justice · 980<br>
+68 · ship · 953<br>
+69 · up · 867<br>
+70 · add · 815<br>
+71 · pair · 884<br>
+72 · help · 932<br>
+73 · forget · 926<br>
+74 · take out · 898<br>
+75 · there · 968<br>
+76 · center · 798<br>
+77 · each · 794<br>
+78 · bounce · 854<br>
+79 · subway · 886<br>
+80 · party · 880<br>
+81 · remote · 850<br>
+82 · closed · 983<br>
+83 · poor · 758<br>
+84 · bus stop · 962<br>
+85 · woman · 760<br>
+86 · English · 920<br>
+87 · butterfly · 930<br>
+88 · art · 848<br>
+89 · science · 915<br>
+90 · graduate · 881<br>
+91 · country · 792<br>
+92 · winner · 906<br>
+93 · different · 806<br>
+94 · trade · 855<br>
+95 · diary · 974<br>
+96 · smaller · 996<br>
+97 · step · 878<br>
+98 · stay · 811<br>
+99 · lap · 955<br>
+100 · age · 951<br>
+101 · tools · 808<br>
+102 · prefer · 999<br>
+103 · get up · 754<br>
+104 · wash feet · 950<br>
+105 · 1000 · 864<br>
+106 · alone · 788<br>
+107 · dead · 967<br>
+108 · correct · 948<br>
+109 · base · 813<br>
+110 · remember · 899<br>
+111 · side · 832<br>
+112 · dress · 879<br>
+113 · both · 904<br>
+114 · wise · 936<br>
+115 · million · 799<br>
+116 · answer · 976<br>
+117 · mistake · 984<br>
+118 · finish · 873<br>
+119 · future · 826<br>
+120 · reach · 901<br>
+121 · throw away · 986<br>
+122 · there · 771<br>
+123 · price · 751<br>
+124 · together · 857<br>
+125 · wake · 838<br>
+126 · thirst · 814<br>
+127 · goal · 847<br>
+128 · stall · 893<br>
+129 · follow · 791<br>
+130 · lost · 925<br>
+131 · space · 958<br>
+132 · fair · 988<br>
+133 · forgot · 790<br>
+134 · pain · 839<br>
+135 · go right · 875<br>
+136 · ship in bottle · 869<br>
+137 · dot · 821<br>
+138 · news · 896<br>
+139 · talk · 797<br>
+140 · order · 827<br>
+141 · avoid · 960<br>
+142 · agreement · 829<br>
+143 · share · 843<br>
+144 · good grade · 849<br>
+145 · study · 977<br>
+146 · problem · 789<br>
+147 · line · 812<br>
+148 · person · 785<br>
+149 · jealous · 844<br>
+150 · help · 846<br>
+151 · bill · 796<br>
+152 · magic · 918<br>
+153 · make bed · 755<br>
+154 · look out · 939<br>
+155 · special · 825<br>
+156 · start · 888<br>
+157 · hurt · 947<br>
+158 · fight · 995<br>
+159 · teach · 927<br>
+160 · sad · 965<br>
+161 · younger · 938<br>
+162 · most · 908<br>
+163 · push · 802<br>
+164 · knock · 810<br>
+165 · child · 840<br>
+166 · lead · 991<br>
+167 · apartments · 914<br>
+168 · brave · 910<br>
+169 · disagree · 852<br>
+170 · grave · 883<br>
+171 · missing · 876<br>
+172 · our house · 762<br>
+173 · community · 935<br>
+174 · wake up · 836<br>
+175 · wake him · 944<br>
+176 · offer · 912<br>
+177 · works · 993<br>
+178 · writing · 885<br>
+179 · push chair · 954<br>
+180 · luck · 937<br>
+181 · mine · 773<br>
+182 · bottom · 952<br>
+183 · join · 824<br>
+184 · name · 822<br>
+185 · safe · 923<br>
+186 · like · 803<br>
+187 · next · 887<br>
+188 · help · 763<br>
+189 · holy · 804<br>
+190 · shout · 922<br>
+191 · factory · 830<br>
+192 · defend · 987<br>
+193 · ask · 759<br>
 </details>
