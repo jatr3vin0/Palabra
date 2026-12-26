@@ -111,6 +111,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const soaring=()=>light&&s.peak&&s.n===tasks.length-1&&!extra
  const roofLift=()=>light&&s.peak&&!s.n&&!extra
  const guideChild=()=>light&&s.roots&&!s.n&&!extra
  const echoHill=()=>light&&s.hill&&!s.n&&!extra
@@ -529,6 +530,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     const near=s.rails.some((x:number)=>x>=s.x-.38&&x-s.x<4.8)
     now.press=near&&s.ground?['up']:[]
    }
+   if(soaring()){
+    now.es=s.travel||s.phase?'Entra al refugio.':'Usa la capa para volar.'
+    if(!s.phase&&!s.travel&&!now.press.length)now.press=['right']
+   }
    if(roofLift()){
     now.es=s.phase?'Rebota en la estrella.':''
     now.press=s.ground&&(s.phase?s.x>16:s.y<1)?['up']:['right']
@@ -602,7 +607,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<.12)return;spoken=key;still=quiet=0
-   if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!runway()&&!lily()))return
+   if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!runway()&&!lily()&&!soaring()))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(wallTime()-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,wallTime());say(now.es,'task');return}
@@ -716,7 +721,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:light&&side&&s.peak&&s.travel&&!extra?1.17:guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;

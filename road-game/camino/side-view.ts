@@ -274,6 +274,14 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }else
  if(s.peak){
   const cave=s.room===2;
+  if(painted&&s.paired&&painter){
+   if(!s.room){
+    c.save();c.translate(X(3),Y(0));painter.prop(c,'fountain',size*2,size*1.8,t);c.restore()
+   }
+   if(s.room===4){
+    c.save();c.translate(X(36),Y(20));painter.prop(c,'cast:temeroso',size*2,size*2.5,t);c.restore()
+   }
+  }
   const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,cave?'#191d34':'#237ea5');sky.addColorStop(1,cave?'#995446':'#ffdeac');paper(sky);
   if(cave){
    for(let i=0;i<25;i++)for(let j=0;j<7;j++)box(X(j*5-i%2*2),Y(i*2),size*5-2,size*2-2,'#312c42a6',8);
@@ -917,7 +925,10 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   paint(s.x,s.y,'lift',1.5);
   if(s.pair===1){paint(s.mounts?37:49,36-s.y,'lift',1.5);text(Math.abs(s.y-18)<.65?'¡Ahora!':'Espera',X(51),seen(Y(21)),signFilter?26:18,cream)}
  }
- if(s.travel&&s.vehicle==='cape')poly('#ac293e',X(s.x),Y(s.y+1),X(s.x-2.4),Y(s.y+1.3+.27*Math.sin(10*t)),X(s.x-1.4),Y(s.y+.24));
+ if(s.peak&&s.paired&&painter&&((!s.n&&!s.phase&&!s.ground)||s.travel&&s.vehicle==='cape')){
+  c.save();c.translate(X(s.x),Y(s.y+1.77));c.rotate(.09*Math.sin(t*3))
+  painter.prop(c,'art:hangglider',size*4.5,size*1.97,t);c.restore()
+ }else if(s.travel&&s.vehicle==='cape')poly('#ac293e',X(s.x),Y(s.y+1),X(s.x-2.4),Y(s.y+1.3+.27*Math.sin(10*t)),X(s.x-1.4),Y(s.y+.24));
  if(op==='toss')box(X(arg!-1),Y(ty)-4,2*size,6,yellow);
  if(s.level===3&&s.room===4)paint(33,18.2,'rock');
  if(op==='push'){paint(arg!,ty,'pad');if(art==='chair')paint(arg!,ty+1.1,'hatch')}

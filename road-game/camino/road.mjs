@@ -138,9 +138,9 @@ function portal(main    ,gates             ,setup            ,finish         ){
  const two=()=>gate.options.length===2
  const laneOf=(index       )=>two()?(index?1:-1):index-1
  const river=setup.swift&&setup.id===1,market=setup.swift&&setup.id===2,summit=setup.swift&&setup.id===3,garden=setup.swift&&setup.id===4,gallery=setup.swift&&setup.id===5,shower=setup.swift&&setup.id===6,toys=setup.swift&&setup.id===7,forge=setup.swift&&setup.id===8,bath=setup.swift&&setup.id===9
- const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12,hollow=setup.swift&&setup.id===13
+ const workshop=setup.swift&&setup.id===10,rampart=setup.swift&&setup.id===11,hill=setup.swift&&setup.id===12,hollow=setup.swift&&setup.id===13,peak=setup.swift&&setup.id===14
  let sparks=0,heading=1
- const [glow,warm,deep]=hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
+ const [glow,warm,deep]=peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length]
  let learn=0,flight=1
  const pace=()=>{
   if(setup.swift){
@@ -185,6 +185,10 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(peak&&setup.finale&&turn>=gates.length-5){
+    sparks++
+    setup.lose(turn===gates.length-1?'bell':'grow')
+   }
    if(hollow&&setup.finale&&turn>=gates.length-5){
     sparks++
     setup.lose(turn===gates.length-1?'bell':'gem')
@@ -284,7 +288,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
-   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
+   if(age>=((river||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak)&&setup.finale&&!s.last?1.22:.5)){go('over');if(s.last)wrongAnswer(main,setup.lose,gate.es);finish()}
   }
  }
  /** The portal is drawn 720 wide; on other screens the tunnel simply goes on past the edges, and it comes closer on a wide one. */
@@ -310,7 +314,29 @@ function portal(main    ,gates             ,setup            ,finish         ){
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
   const finishRun=turn-gates.length+5
-  if(hollow&&painter){
+  if(peak&&painter){
+   const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.2):0
+   const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
+   const x=W/2,y=portalEye+38
+   c.save();c.translate(L,T)
+   painter.back(c,FW,FH*1.26,14,4,-s.x*56,.12+score*.17)
+   c.fillStyle='rgba(23,39,82,'+(.42-.35*exit)+')';c.fillRect(0,0,FW,FH);c.restore()
+   // Climb through cloud banks. The refuge is on the last ledge.
+   if(setup.finale){
+    const size=100+score*32+exit*340
+    c.save();c.translate(x,y+exit*186);c.globalAlpha=Math.min(1,score*.4)
+    painter.prop(c,'art:r-hillflag',size*1.9,size,s.t)
+    c.translate(0,-size*.31);painter.prop(c,'house',size,size*.8,s.t);c.restore()
+   }
+   for(let j=0;j<14;j++){
+    const side=j%2?1:-1,f=(j/14+s.travel*.034+exit*.17)%1,q=f*f
+    const dx=146+q*585+52*Math.sin(j*4.1+s.t+side),w=151+q*476
+    if(dx-w/2>FW/2)continue
+    c.save();c.translate(x+side*dx,y+q*555+64*Math.sin(3*j)+score*21)
+    c.globalAlpha=Math.min(.86,f*7,6*(1-f))
+    painter.prop(c,j%4===0?'art:r-hillflag':'cloud',w,w*.61,s.t);c.restore()
+   }
+  }else if(hollow&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.19):0
    const score=sparks-(s.phase==='hit'&&s.right&&setup.finale&&finishRun>=0?1-portalEase(age/.4):0)
    const x=W/2,y=portalEye+86
@@ -778,7 +804,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||setup.finale?-1:count;i>=0;i--){
+  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -852,6 +878,10 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [hx,hy]=portalAt(s.x*portalLane,portalFloor,portalHero),bob=Math.sin(s.t*7)*5
   c.globalCompositeOperation='lighter';const halo=c.createRadialGradient(hx,hy-60,8,hx,hy-60,150);halo.addColorStop(0,(s.phase==='hit'&&!s.right?'#ff4a5e':glow)+'88');halo.addColorStop(1,glow+'00');c.fillStyle=halo;c.fillRect(hx-150,hy-210,300,300)
   c.globalAlpha=.5;c.fillStyle=warm;c.beginPath();c.ellipse(hx,hy+6,58,13,0,0,6.283);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'
+  if(peak&&painter){
+   c.save();c.translate(hx,hy-94+bob);c.rotate(s.lean*.34+.055*Math.sin(s.t*3))
+   painter.prop(c,'art:hangglider',319,131,s.t);c.restore()
+  }
   if(rampart&&painter){
    c.save();c.translate(hx,hy+137+bob);c.rotate(.16*s.lean+.025*Math.sin(s.t*26))
    painter.prop(c,'art:minecart',216,178,s.t);c.restore()
@@ -5312,6 +5342,14 @@ function sideView(c                         ,g                            ,W    
  }else
  if(s.peak){
   const cave=s.room===2;
+  if(painted&&s.paired&&painter){
+   if(!s.room){
+    c.save();c.translate(X(3),Y(0));painter.prop(c,'fountain',size*2,size*1.8,t);c.restore()
+   }
+   if(s.room===4){
+    c.save();c.translate(X(36),Y(20));painter.prop(c,'cast:temeroso',size*2,size*2.5,t);c.restore()
+   }
+  }
   const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,cave?'#191d34':'#237ea5');sky.addColorStop(1,cave?'#995446':'#ffdeac');paper(sky);
   if(cave){
    for(let i=0;i<25;i++)for(let j=0;j<7;j++)box(X(j*5-i%2*2),Y(i*2),size*5-2,size*2-2,'#312c42a6',8);
@@ -5955,7 +5993,10 @@ function sideView(c                         ,g                            ,W    
   paint(s.x,s.y,'lift',1.5);
   if(s.pair===1){paint(s.mounts?37:49,36-s.y,'lift',1.5);text(Math.abs(s.y-18)<.65?'¡Ahora!':'Espera',X(51),seen(Y(21)),signFilter?26:18,cream)}
  }
- if(s.travel&&s.vehicle==='cape')poly('#ac293e',X(s.x),Y(s.y+1),X(s.x-2.4),Y(s.y+1.3+.27*Math.sin(10*t)),X(s.x-1.4),Y(s.y+.24));
+ if(s.peak&&s.paired&&painter&&((!s.n&&!s.phase&&!s.ground)||s.travel&&s.vehicle==='cape')){
+  c.save();c.translate(X(s.x),Y(s.y+1.77));c.rotate(.09*Math.sin(t*3))
+  painter.prop(c,'art:hangglider',size*4.5,size*1.97,t);c.restore()
+ }else if(s.travel&&s.vehicle==='cape')poly('#ac293e',X(s.x),Y(s.y+1),X(s.x-2.4),Y(s.y+1.3+.27*Math.sin(10*t)),X(s.x-1.4),Y(s.y+.24));
  if(op==='toss')box(X(arg -1),Y(ty)-4,2*size,6,yellow);
  if(s.level===3&&s.room===4)paint(33,18.2,'rock');
  if(op==='push'){paint(arg ,ty,'pad');if(art==='chair')paint(arg ,ty+1.1,'hatch')}
@@ -17973,6 +18014,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
+ const soaring=()=>light&&s.peak&&s.n===tasks.length-1&&!extra
  const roofLift=()=>light&&s.peak&&!s.n&&!extra
  const guideChild=()=>light&&s.roots&&!s.n&&!extra
  const echoHill=()=>light&&s.hill&&!s.n&&!extra
@@ -18391,6 +18433,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     const near=s.rails.some((x       )=>x>=s.x-.38&&x-s.x<4.8)
     now.press=near&&s.ground?['up']:[]
    }
+   if(soaring()){
+    now.es=s.travel||s.phase?'Entra al refugio.':'Usa la capa para volar.'
+    if(!s.phase&&!s.travel&&!now.press.length)now.press=['right']
+   }
    if(roofLift()){
     now.es=s.phase?'Rebota en la estrella.':''
     now.press=s.ground&&(s.phase?s.x>16:s.y<1)?['up']:['right']
@@ -18464,7 +18510,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<.12)return;spoken=key;still=quiet=0
-   if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!runway()&&!lily()))return
+   if(light&&!extra&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!runway()&&!lily()&&!soaring()))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(wallTime()-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,wallTime());say(now.es,'task');return}
@@ -18578,7 +18624,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:light&&side&&s.peak&&s.travel&&!extra?1.17:guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
