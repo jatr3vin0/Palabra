@@ -54,3 +54,7 @@ The sideways entrance cut off the first row. A star now picks out one discovery.
 ## Settings and parents
 
 Two taps in the same place erased 777 coins in a disposable profile. Confirmation now blocks the background, defaults to Back and expires. After a parent sets a PIN, both erase options require it. Both orientations and both browsers kept the save, rejected a wrong PIN and accepted the right one after turning the phone.
+
+## Album
+
+The album now starts at the most recent stop with collected cards. Tap a picture to hear it. Empty sets show the chest instead of thirty blank slots. Tested the longest word, 2,500 and 5,000 known words, both orientations, leaving and returning, and closing mid-game. The save survives. An unfinished round starts over.

@@ -142,9 +142,19 @@ function Reward({ g }: { g: Grant }) {
 
 // ---------------------------------------------------------------- album
 export function AlbumPanel({ route, onClose, say }: { route: number; onClose: () => void; say: (t: string) => void }) {
-  const [st, setSt] = useState(Math.min(route, STATIONS.length - 1));
+  const last = Math.min(route, STATIONS.length - 1);
+  const [st, setSt] = useState(() => {
+    for (let i = last; i >= 0; i--) if (setProgress(i).have) return i;
+    return last;
+  });
+  const [listening, listen] = useState("");
+  const turn = (i: number) => { listen(""); setSt(i); speakSpanish(STATIONS[i].es); };
   const [, force] = useState(0);
   const e = E(), words = useMemo(() => stationWords(st), [st]), prog = setProgress(st);
+  const canCraft = e.ink >= CFG.ink.inkPerCard;
+  const empty = !prog.have && !canCraft;
+  // Keep the original slot under the finger when a card is made.
+  const slots = useMemo(() => words.slice().sort((a, b) => Number(!!e.words[b.id]?.col) - Number(!!e.words[a.id]?.col)), [words, e]);
   const cards = Object.values(e.words).filter((x) => x.col).length;
   const doCraft = (id: string) => { const g = craft(id); if (g) { force((x) => x + 1); say(BY_ID[id]?.es ?? ""); } };
   return (
@@ -152,23 +162,43 @@ export function AlbumPanel({ route, onClose, say }: { route: number; onClose: ()
         <div className="rounded-2xl bg-fuchsia-100 px-3 py-1 text-[26px] font-extrabold text-fuchsia-700"><CardBack px={30} /> {cards}</div>
         <div className="rounded-2xl bg-indigo-100 px-3 py-1 text-[26px] font-extrabold text-indigo-700">🪶 {e.ink}</div></div>}>
       <div className="mt-2 flex items-center gap-2">
-        <button className={`${B2} !px-4 !py-1`} disabled={st <= 0} onClick={() => setSt(st - 1)}>◀</button>
+        <button className={`${B2} !px-4 !py-1`} disabled={st <= 0} data-album-prev onClick={() => turn(st - 1)}>◀</button>
         <div className="flex-1 text-center"><div className="text-[26px] font-extrabold text-slate-800">{STATIONS[st].es}</div><div className="text-[20px] font-bold text-slate-500">{prog.have}/{prog.total} · {STATIONS[st].band}</div></div>
-        <button className={`${B2} !px-4 !py-1`} disabled={st >= route} onClick={() => setSt(st + 1)}>▶</button>
+        <button className={`${B2} !px-4 !py-1`} data-album-next disabled={st >= last} onClick={() => turn(st + 1)}>▶</button>
       </div>
-      <div className="mt-3 grid grid-cols-5 gap-2 [[data-wide]_&]:grid-cols-10">
-        {words.map((w) => {
-          const x = e.words[w.id], got = !!x?.col, si = stateIndex(w.id), r = rarityOf(w.id), can = !got && r === "common" && e.ink >= CFG.ink.inkPerCard;
-          return got ? (
-            <button key={w.id} onClick={() => say(w.es)} className={`flex min-h-[92px] flex-col items-center rounded-xl p-1 shadow ${RAR[r]}`}><Pic e={w.emoji} px={34} /><Fit own text={w.es} max={15} min={10} className="w-full text-center font-extrabold" /><div className="text-[14px]">{STATE_ICON[si]}</div></button>
-          ) : (
-            <button key={w.id} disabled={!can} onClick={() => doCraft(w.id)} aria-label="Carta vacía" className={`flex h-[92px] flex-col items-center justify-center rounded-xl bg-slate-200 text-slate-400 ${can ? "ring-2 ring-indigo-400" : ""}`}><div className="text-[26px] opacity-60">?</div>{can && <div className="text-[13px] font-bold text-indigo-600">🪶 10</div>}</button>
-          );
-        })}
+      <div className={empty ? "[[data-wide]_&]:grid [[data-wide]_&]:grid-cols-2 [[data-wide]_&]:items-center [[data-wide]_&]:gap-6" : ""}>
+        {empty ? (
+          <div className="relative my-4 flex items-center justify-center overflow-hidden rounded-[36px] bg-gradient-to-b from-indigo-950 via-blue-900 to-cyan-700 py-4 shadow-inner">
+            <span className="-rotate-12"><CardBack px={110} /></span>
+            <span className="pal-rattle drop-shadow-xl"><Art n="chestopen" px={210} /></span>
+            <span className="rotate-12"><CardBack px={110} /></span>
+          </div>
+        ) : (
+        <div key={st} className="my-3 grid grid-cols-3 gap-3 [[data-wide]_&]:grid-cols-6">
+          {slots.map((w) => {
+            const got = !!e.words[w.id]?.col, r = rarityOf(w.id);
+            if (!got && (!canCraft || r !== "common")) return null;
+            return got ? (
+              <button data-collected key={w.id} onClick={() => { listen(w.id); say(w.es); }} className={`relative flex min-h-[186px] min-w-0 flex-col items-center justify-center rounded-3xl p-2 shadow-md active:scale-95 ${RAR[r]} ${listening === w.id ? "ring-4 ring-cyan-500" : ""}`}>
+                <span className="absolute right-2 top-1 text-[24px]">{STATE_ICON[stateIndex(w.id)]}</span>
+                <Pic e={w.emoji} px={96} />
+                <Fit own text={w.es} max={28} min={18} className="w-full text-center font-extrabold" />
+                {S().immersion < 2 && <span data-en className="w-full"><Fit text={w.en.split(/[;(]/)[0].trim()} max={21} min={16} className="text-center font-bold" /></span>}
+              </button>
+            ) : (
+              <button key={w.id} onClick={() => doCraft(w.id)} aria-label="Carta vacía" className="flex min-h-[186px] flex-col items-center justify-center gap-2 rounded-3xl bg-indigo-100 text-[24px] font-bold text-indigo-800 ring-2 ring-indigo-400">
+                <CardBack px={88} /><span>🪶 {CFG.ink.inkPerCard}</span>
+              </button>
+            );
+          })}
+        </div>
+        )}
+        <div>
+        <div className="mt-2 text-center text-[18px] font-semibold text-slate-500">{e.ink >= CFG.ink.inkPerCard ? "Toca una carta vacía para crearla con tinta." : "Las cartas repetidas se vuelven tinta."}</div>
+        <Gl en={e.ink >= CFG.ink.inkPerCard ? "Tap an empty card to craft it with ink." : "Duplicate cards turn into ink."} className="!text-center" />
+        <div className="mt-3 text-center"><button className={B1} onClick={onClose}>Volver</button></div>
+        </div>
       </div>
-      <div className="mt-2 text-center text-[18px] font-semibold text-slate-500">{e.ink >= CFG.ink.inkPerCard ? "Toca una carta vacía para crearla con tinta." : "Las cartas repetidas se vuelven tinta."}</div>
-      <Gl en={e.ink >= CFG.ink.inkPerCard ? "Tap an empty card to craft it with ink." : "Duplicate cards turn into ink."} className="!text-center" />
-      <div className="mt-3 text-center"><button className={B1} onClick={onClose}>Volver</button></div>
     </Card>
   );
 }

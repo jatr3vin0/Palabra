@@ -12,7 +12,7 @@ const tests={
   gate:[],palace:['[aria-label=Armadura]'],village:[],settings:['[data-voice-speed]','.pal-card button:has-text("Mando")','.pal-card button:has-text("Borrar progreso")','dialog button:has-text("Volver")'],
   chest:['[aria-label=Abrir]','button:has-text("Genial")'],
   parent:[...('1234')].map(d=>'.pal-card button:text-is("'+d+'")').concat('[data-keep=page]'),
-  win:['[aria-label=Abrir]','button:has-text("Genial")'],lose:[],daily:[],album:[],station:[],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:[]
+  win:['[aria-label=Abrir]','button:has-text("Genial")'],lose:[],daily:[],album:['[data-album-prev]','[data-album-next]'],collection:['[data-collected]:first-of-type','[data-album-next]'],station:[],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:[]
 }
 async function main(){
  const b=await ({chromium,webkit})[engine].launch(),errors=[]
@@ -36,6 +36,16 @@ async function main(){
   })
   await p.goto(process.env.QUEST_URL||'http://127.0.0.1:8150/')
   await p.waitForFunction(()=>window.__quest)
+  if(k==='collection'){
+    const ids=await p.evaluate(()=>__quest.words.slice(0,8).map(w=>w.id))
+    await p.addInitScript(ids=>{
+      const words=Object.fromEntries(ids.map(id=>[id,{col:1,g:[],h:[]}]))
+      localStorage.setItem('palabra.quest.engage.v1',JSON.stringify({v:1,words}))
+    },ids)
+    await p.waitForLoadState("networkidle")
+    await p.reload()
+    await p.waitForFunction(()=>window.__quest)
+  }
   if(!['title','steps'].includes(k)){
     await p.evaluate(([k,o])=>{
       const q=__quest,s=q.save(); s.gender=o==='l'?'girl':'boy';s.stage=1;s.coins=k==='shop'?0:340
@@ -48,7 +58,7 @@ async function main(){
       if(k==='cards'){q.save().basics=1;q.setRoute(0);q.road(0)}
       else if(k==='station')q.openStation(2)
       else if(['win','lose'].includes(k))q.play('parejas',undefined,undefined,2)
-      else if(k!=='road')q.engage(k==='full'?'shop':k)
+      else if(k!=='road')q.engage(k==='full'?'shop':k==='collection'?'album':k)
     },k)
     if(['win','lose'].includes(k)){
       await p.waitForFunction(()=>__quest.ready()&&__quest.session())
