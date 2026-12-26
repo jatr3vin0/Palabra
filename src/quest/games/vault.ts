@@ -22,7 +22,7 @@ export const bombas: GameDef = {
 };
 const N = 81,
   X = (p: number) => 72 + 72 * (p % 9),
-  Y = (p: number) => 257 + 61 * Math.floor(p / 9);
+  Y = (p: number) => 269 + 59.5 * Math.floor(p / 9);
 const dirs: Dir[] = ["left", "up", "down", "right"];
 function adj(p: number, d: number) {
   if (
@@ -51,7 +51,29 @@ export function vault(c: GameCtx, radio = false) {
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const sector = Math.min(4, Math.floor((level - 1) / 2));
   const tones = ["#32305a", "#15505c", "#5b365e", "#214775", "#632e43"];
-  let charge = 0;
+  // A second room changes the lanes as well as the material. Each cut
+  // removes a pillar, so it can never seal the route back to the entrance.
+  const courses = [
+    ["castle", "meadow", "stoneblock", "horned2", "stepgrass", 1, [12,14,30,32,48,50]],
+    ["wood", "roof", "cubeteal", "frog", "stepwood", 2, [10,28,46,64]],
+    ["desert", "earth", "redrock", "crab", "stepdirt", 3, [28,30,32,34]],
+    ["river", "water", "cubeteal", "turtle", "stepwater", 4, [10,28,46,30,32,34]],
+    ["snow", "clouds", "icerock", "snowman", "stepsnow", 5, [12,32,48,68]],
+    ["brick", "cave", "brick", "bat", "stepstone", 2, [14,30,48]],
+    ["night", "asphalt", "cubeviolet", "eye1", "stepstone", 4, [10,16,64,70]],
+    ["metal", "dungeon", "cubeblue", "alien1a", "stepmetal", 3, [28,52]],
+    ["lava", "sunset", "cubered", "horned1", "stepstone", 5, [12,46,68]],
+    ["marble", "night", "cubegold", "alien3a", "stepmetal", 5, [30,50]],
+  ] as const;
+  const [outer, inner, pillar, sentry, stepSound, bend, cuts] = courses[level - 1];
+  const frost = level === 5 || level >= 9;
+  const relay = level === 4 || level === 8 || level >= 9;
+  const boss = level === 5 ? "snowman" : level === 10 ? "bossalien" : "";
+  const maxLives = c.lives;
+  let charge = 0, heat = 0, reserve = 0, frozen = 0, shock = 0, vent = 0;
+  let escaping = false, aim = -1, crown = -1;
+  let lesson: Round | undefined, lessonAt = -1, lessonTime = 0, surge = 0;
+  const seams = new Uint8Array(N);
   const wall = new Uint8Array(N),
     glow = new Float32Array(N),
     prize = new Uint8Array(N);
@@ -105,7 +127,7 @@ export function vault(c: GameCtx, radio = false) {
   let read = 0;
   const quota = () => Math.floor((c.goal * stage) / stages);
   function deliver() {
-    if (!radio || c.progress >= quota() || seeds.length || c.over) return;
+    if (!radio || c.progress >= quota() || seeds.length || c.over || glow.some(t => t > 0 && t <= .48)) return;
     slots = [];
     const n = paths(pos, true);
     // Only offer crates that can each be reached without walking over another.
@@ -121,10 +143,15 @@ export function vault(c: GameCtx, radio = false) {
     const candidates = Array.from(q.slice(1, n)).sort((a, b) => cost(a) - cost(b));
     // A locally good choice can cut off both remaining pockets. Try another
     // branch instead of leaving the board without a call.
+    // Four routes past the first vault. In a tight pocket, prefer three
+    // independent paths over trapping one pickup behind another.
+    let places = level === 1 && stage === 1 ? 3 : 4;
     function place(start: number): boolean {
       for (let index = start; index < candidates.length; index++) {
         const p = candidates[index];
-        if (p === exit || prize[p] || glow[p] || slots.some((a) => Math.hypot(X(a) - X(p), Y(a) - Y(p)) < 145))
+        // Leave the exit row for movement. On the shorter phone layouts
+        // the edge of a circular pickup there can touch the action pad.
+        if (p >= 72 || prize[p] || glow[p] || slots.some((a) => Math.hypot(X(a) - X(p), Y(a) - Y(p)) < 145))
           continue;
         slots.push(p);
         let valid = true;
@@ -135,14 +162,20 @@ export function vault(c: GameCtx, radio = false) {
             break;
           }
         }
-        if (valid && (slots.length === 3 || place(index + 1))) return true;
+        if (valid && (slots.length === places || place(index + 1))) return true;
         slots.pop();
       }
       return false;
     }
-    if (place(0)) {
-      call = c.round(3);
+    let fit = place(0);
+    if (!fit && places > 3) {
+      places = 3;
+      fit = place(0);
+    }
+    if (fit) {
+      call = c.round(places);
       read = 3.2;
+      aim = -1;
     } else slots = [];
   }
   function collect() {
@@ -152,29 +185,67 @@ export function vault(c: GameCtx, radio = false) {
     const w = call.target,
       ok = w === call.options[i];
     c.answer(ok, X(pos), Y(pos));
+    shock = .055;
     protect = ok;
     if (ok) capacity = 2;
     if (ok) {
+      surge = .85;
       kick = true;
-      charge = 1 + ((sector + stage - 1) % 5);
+      if (charge) reserve = 1;
+      charge = stage === 1 ? bend : 1 + (bend % 5);
+      if (frost) {
+        frozen = 2.05;
+        cue("sleigh", pos);
+      }
+      // A streak cools the powder magazine. Armor alone cannot keep it
+      // from blowing if the player always runs to the nearest picture.
+      if (heat && c.combo === 4) {
+        heat--;
+        if (c.lives < maxLives) c.lives++;
+        cue("splash", pos);
+      }
+      if (c.progress >= quota()) {
+        if (wall[exit]) {
+          wall[exit] = 0;
+          cue("gate", exit, .65);
+          c.fx.burst(X(exit), Y(exit), "#ffd963", 38);
+        }
+        if (boss && crown >= 0) {
+          cue("zapbig", crown);
+          c.fx.burst(X(crown), Y(crown), "#7cffff", 42);
+          crown = -1;
+        }
+      }
       flash = 1.55;
       for (const m of masks) m.delay = Math.max(m.delay, 1.1);
       left += 9;
       c.fx.burst(X(pos), Y(pos), "#8af8fb", 12);
     }
     if (!ok) {
-      charge = 0;
+      charge = reserve = 0;
+      heat++;
+      vent = .85;
+      lesson = call;
+      lessonAt = slots[call.options.indexOf(call.target)];
+      lessonTime = 1.25;
+      if (heat >= 3 && !c.over) {
+        c.fx.burst(530, 191, "#ff5e28", 65);
+        c.finish(false);
+      }
       blink = Math.max(blink, 1.75);
       c.fx.burst(X(pos), Y(pos), "#ff653a", 35);
     }
     call = undefined;
     slots = [];
     tool++;
-    wait = 3;
+    wait = 2.6;
   }
   function setup() {
     stage++;
-    charge = 0;
+    charge = reserve = frozen = 0;
+    escaping = false;
+    aim = crown = -1;
+    seams.fill(0);
     remote = kick = glove = trap = false;
     ringStep = 10;
     perfect = true;
@@ -210,8 +281,17 @@ export function vault(c: GameCtx, radio = false) {
     prize[27] = 2;
     wall[36] = 2;
     wall[40] = 2;
+    for (const p of cuts) wall[stage === 1 ? p : 80 - p] = 0;
+    // Split the top and bottom approaches differently on the return trip.
+    if (stage === 2) for (const p of [4, 76]) wall[p] = 2;
+    if (level === 2 || level === 4 || level >= 8) glove = true;
+    if (level === 3 || level === 4 || level >= 9) range = 3;
+    if (level === 6 || level >= 9) kick = true;
+    if (level === 7 || level >= 9) remote = true;
+    if (relay) for (const p of [3,27,42,40]) seams[p] = 1;
+    if (boss) crown = 40;
     const start = [8, exit === 80 ? 72 : 80, 44, 56];
-    for (let i = 0; i < 2 + Number(stage === 2) + Number(level >= 6); i++) {
+    for (let i = 0; i < 1 + Number(level > 1) + Number(stage === 2) + Number(level >= 6); i++) {
       const p = start[i];
       wall[p] = 0;
       masks.push({ pos: p, prev: p, delay: 1 + i * 0.5, slide: 0, kind: i % 3, gone: false });
@@ -247,7 +327,7 @@ export function vault(c: GameCtx, radio = false) {
       }
     }
   }
-  const surfaces = ["stepstone", "stepdirt", "stepsnow", "stepstone", "stepmetal"] as const;
+
   const pickups = ["", "campfire", "bomb", "lever"];
   const heard: Record<string, number> = {};
   function cue(name: Parameters<GameCtx["sfx"]>[0], tile: number, vol = 0.46) {
@@ -289,7 +369,8 @@ export function vault(c: GameCtx, radio = false) {
       return;
     }
     seeds.push({ pos, wait: 1.85, size: range, bend: charge });
-    charge = 0;
+    if (reserve) reserve--;
+    else charge = 0;
     cue("tick", pos);
   }
   function burst(a: Seed, n = 1) {
@@ -299,6 +380,7 @@ export function vault(c: GameCtx, radio = false) {
       if (radio && !call) c.say(numbers[Math.min(10, n)]);
     }
     a.wait = -1;
+    shock = .065;
     cue(a.bend || n > 1 ? "boombig" : "pop", a.pos, 0.8);
     c.fx.burst(X(a.pos), Y(a.pos), a.bend ? "#55fff5" : "#ff9852", a.bend ? 38 : 19);
     rays(
@@ -310,6 +392,27 @@ export function vault(c: GameCtx, radio = false) {
           wall[i] = 0;
           broke++;
           cue("plank", i);
+          if (seams[i]) {
+            // These safes discharge away from the miner. The discharge
+            // breaks neighboring boxes but is never an untelegraphed hit.
+            seams[i] = 0;
+            cue("zap", i, .55);
+            for (let d = 0; d < 4; d++) {
+              const j = adj(i, d);
+              if (j < 0 || wall[j] !== 2 || j === exit || j === crown) continue;
+              wall[j] = 0;
+              broke++;
+              c.fx.burst(X(j), Y(j), "#7ceeff", 20);
+            }
+          }
+          if (i === crown) {
+            // The armored keeper retreats to the sealed door. The last
+            // spoken charge breaks the seal even if you never hit its nest.
+            crown = exit;
+            cue("zapbig", i);
+            protect = true;
+            c.fx.burst(X(i), Y(i), "#ffeb8b", 39);
+          }
           if (i === 42) remote = true;
           if (a.kicked && i === (stage === 1 ? 3 : 27)) {
             protect = true;
@@ -379,16 +482,20 @@ export function vault(c: GameCtx, radio = false) {
       s.pos = adj(t, d);
       s.delay = 0.1;
     }
-    if (blocked(t)) return;
+    if (blocked(t)) {
+      if (tap === d && t >= 0) cue("block", t, .34);
+      return;
+    }
     trail.unshift(pos);
     trail.length = Math.min(6, trail.length);
     prev = pos;
     pos = t;
     walk = 0.168;
-    cue(surfaces[(sector + stage - 1) % 5], pos, 0.36);
+    cue(stepSound, pos, 0.36);
   }
   function update(dt: number) {
     if (c.over) return;
+    if (shock > 0) { shock = Math.max(0, shock - dt); return; }
     dt *= c.speed;
     if (read > 0) {
       read = reading(c, read - dt);
@@ -398,6 +505,11 @@ export function vault(c: GameCtx, radio = false) {
     blink -= dt;
     wait -= dt;
     flash -= dt;
+    surge = Math.max(0, surge - dt);
+    lessonTime = Math.max(0, lessonTime - dt);
+    if (!lessonTime) lesson = undefined;
+    vent = Math.max(0, vent - dt);
+    frozen = Math.max(0, frozen - dt);
     if (clear) {
       clear -= dt;
       if (clear <= 0) {
@@ -414,12 +526,12 @@ export function vault(c: GameCtx, radio = false) {
         blink = 2.8;
         pos = prev = 0;
         walk = 0;
-        tap = hold = -1;
+        tap = hold = aim = -1;
         left = Math.max(left, 20);
       }
       return;
     }
-    left -= dt;
+    left -= dt * c.calm;
     if (left <= ringStep && ringStep > 0) {
       if (radio && !call) c.say(numbers[ringStep]);
       for (const i of [9 - ringStep + 1, 72 + ringStep - 2])
@@ -470,11 +582,18 @@ export function vault(c: GameCtx, radio = false) {
         if (perfect) c.extraCoins += 3;
         if (left >= 40) c.extraCoins++;
         clear = 1.4;
+        if (stage === stages) c.fx.confetti(720);
         for (const k of [18, 26, 54, 62, exit]) c.fx.burst(X(k), Y(k), "#ffdb48", 25);
         cue("door", exit, 0.66);
         return;
       }
       const key = dirs.findIndex((d) => c.held(d));
+      if (aim >= 0 && (aim === pos || call || key >= 0)) aim = -1;
+      if (aim >= 0) {
+        paths(pos, true, aim);
+        if (step[aim] >= 0) tap = step[aim];
+        else { aim = -1; cue("block", pos); }
+      }
       move(key >= 0 ? key : tap >= 0 ? tap : hold);
       tap = -1;
     }
@@ -495,7 +614,7 @@ export function vault(c: GameCtx, radio = false) {
         continue;
       }
       a.slide = Math.max(0, a.slide - dt * 3.6);
-      a.delay -= dt;
+      if (!frozen) a.delay -= dt * c.calm;
       if (a.delay <= 0) {
         paths(a.pos);
         const lure = seeds.find(
@@ -521,9 +640,14 @@ export function vault(c: GameCtx, radio = false) {
         }
         a.delay = (a.kind ? 0.64 : 0.87) - level * 0.016;
       }
-      if (a.pos === pos && a.slide < 0.45) hit();
+      if (!frozen && a.pos === pos && a.slide < 0.45) hit();
     }
     retain(masks, (a) => !a.gone);
+    if (!escaping && unlocked() && !wall[exit]) {
+      escaping = true;
+      cue("lock", exit, .6);
+      c.fx.burst(X(exit), Y(exit), "#aaffdd", 22);
+    }
   }
   setup();
   navigate(
@@ -584,7 +708,7 @@ export function vault(c: GameCtx, radio = false) {
     }
     // Let the previous blast clear before deciding that the route needs another bomb.
     if (call && glow.some((value) => value > 0 && value <= 0.48)) return;
-    if (!masks.length && !wall[exit] && step[exit] >= 0) {
+    if (unlocked() && !wall[exit] && step[exit] >= 0) {
       return step[exit] < 4 ? step[exit] : undefined;
     }
     let best = Infinity,
@@ -615,9 +739,11 @@ export function vault(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#171734";
     g.fillRect(0, 0, 720, 1000);
-    const painted = floor(g, ["castle", "earth", "snow", "dungeon", "metal"][(sector + stage - 1) % 5], glass.l - 20, glass.t - 20, glass.r - glass.l + 40, glass.b - glass.t + 40, { size: 300 });
+    const painted = floor(g, stage === 1 ? outer : inner, glass.l - 20, glass.t - 20, glass.r - glass.l + 40, glass.b - glass.t + 40, { size: level === 9 ? 570 : 300, dim: level === 9 ? .58 : .23 });
+    g.save();
+    if (shock && !call) g.translate(5 * Math.sin(shock * 98), 0);
     surround(g, X(0), X(8), 72, Y(0), Y(80), 61, (x, y, k) => {
-      if (fill(g, "stoneblock", x - 36, y - 31, 72, 62)) return;
+      if (fill(g, pillar, x - 36, y - 31, 72, 62)) return;
       slab(g, x - 33, y - 29, 66, 59, "#555b89");
       slab(g, x - 30, y - 27, 60, 45, "#8491bf");
       if (k % 5 === 0) slab(g, x - 17, y - 21, 34, 26, "#ffd66c");
@@ -628,7 +754,7 @@ export function vault(c: GameCtx, radio = false) {
         y = Y(i);
       if (!painted) slab(g, x - 35, y - 30, 70, 60, i % 2 ? tones[(sector + stage - 1) % 5] : "#242342", 8);
       else if (i % 2) { g.fillStyle = "#00000018"; g.fillRect(x - 36, y - 30.5, 72, 61); }
-      if (wall[i] === 1 && fill(g, "stoneblock", x - 36, y - 31, 72, 62)) {
+      if (wall[i] === 1 && fill(g, pillar, x - 36, y - 31, 72, 62)) {
         // a stone nobody can blow up
       } else if (wall[i] === 1) {
         slab(g, x - 33, y - 29, 66, 59, "#555b89");
@@ -650,6 +776,18 @@ export function vault(c: GameCtx, radio = false) {
         if (!painted) label(g, unlocked() ? "➜" : "▥", x, y, 36);
       } else if (prize[i]) art(g, pickups[prize[i]], x, y, 54);
       if (i === 36 && wall[i]) label(g, "⚠", x, y, 21);
+      if (wall[i] === 2 && seams[i]) art(g, "bolt", x + 19, y - 12, 32);
+      if (i === crown) {
+        const energy = quota() - Math.floor(c.goal * (stage - 1) / stages);
+        ring(g, x, y, 36, "#ffcd55", (quota() - c.progress) / energy);
+        art(g, boss, x, y + 28, 63, { at: 1, rot: Math.sin(c.t * 4) * .12 });
+      }
+      if (i === exit && escaping) {
+        for (let j = 0; j < 3; j++) {
+          const t = (c.t * .8 + j / 3) % 1;
+          art(g, "e-sparkles", x + 26 * Math.sin(j * 2), y - t * 48, 28, { alpha: 1 - t });
+        }
+      }
       if (glow[i]) {
         if (art(g, "e-boom", x, y, 80 + Math.sin(time * 28) * 6)) continue;
         oval(g, x, y, 35, 30, "#ff6330");
@@ -684,7 +822,8 @@ export function vault(c: GameCtx, radio = false) {
       const x = X(a.pos) + (X(a.prev) - X(a.pos)) * a.slide,
         y = Y(a.pos) + (Y(a.prev) - Y(a.pos)) * a.slide;
       if (a.kind === 2) ring(g, x, y, 28, "#ff916b");
-      if (art(g, a.kind ? "horned3" : "horned2", x, y + 30, 72, { at: 1, flip: X(a.prev) > X(a.pos) })) continue;
+      if (frozen) ring(g, x, y, 35, "#8bfcff");
+      if (art(g, a.kind && level <= 2 ? "horned3" : sentry, x, y + 30, 64, { at: 1, flip: X(a.prev) > X(a.pos) })) continue;
       oval(g, x, y, 30, 27, a.kind ? "#ee9841" : "#cb508b");
       slab(g, x - 25, y - 12, 50, 21, "#40224e");
       for (const k of [-1, 1]) oval(g, x + k * 10, y - 2, 6, 7, "#ffefa7");
@@ -692,8 +831,14 @@ export function vault(c: GameCtx, radio = false) {
     if (!retry) {
       const x = X(pos) + ((X(prev) - X(pos)) * walk) / 0.168,
         y = Y(pos) + ((Y(prev) - Y(pos)) * walk) / 0.168;
-      walker(g, x, y + 28, "vault", { size: 0.7 });
+      walker(g, x, y + 30, "vault", { size: .62 });
       if (blink > 0 || protect) ring(g, x, y, 33, protect ? "#fff17e" : "#acfaff");
+    }
+    if (surge > 0 && !call && !retry) {
+      const t = 1 - surge / .85;
+      const to = crown < 0 ? exit : crown;
+      const x = X(pos) + t * (X(to) - X(pos)), y = Y(pos) + t * (Y(to) - Y(pos));
+      art(g, "bolt", x, y - 38 * Math.sin(t * Math.PI), 49, { rot: t * 5 });
     }
     if (charge && !retry) {
       const x = X(pos),
@@ -710,6 +855,12 @@ export function vault(c: GameCtx, radio = false) {
       oval(g, x + 22, y - 19, 16, 16, "#9b1641");
       label(g, String(Math.ceil(s.wait)), x + 22, y - 19, 24);
     }
+    g.restore();
+    if (lesson && !call && !retry && !clear) {
+      const x = X(lessonAt), y = Y(lessonAt);
+      ring(g, x, y, 47, "#8effbf");
+      c.item(g, lesson.target, lesson.mode, x, y, 80, { box: 92, hl: 1 });
+    }
     if (call)
       for (let i = 0; i < call.options.length; i++) {
         const x = X(slots[i]),
@@ -723,16 +874,24 @@ export function vault(c: GameCtx, radio = false) {
     if (remote) art(g, "lever", 173, 189, 37);
     if (glove) art(g, "e-handup", 211, 189, 36);
     if (kick) art(g, "e-boots", 249, 189, 38);
-    label(g, "◉ " + masks.length, 322, 191);
+    art(g, sentry, 299, 190, 36);
+    label(g, String(masks.length), 340, 191);
+    if (reserve) art(g, "bomb", 374, 190, 32);
+    art(g, "bomb", 389, 188, 42 + (charge ? Math.sin(c.t * 6) * 4 : 0));
+    for (let i = 0; i < 3; i++) {
+      const x = 505 + i * 25;
+      if (heat > i) art(g, "campfire", x, 189, vent > 0 ? 39 : 31);
+      else ring(g, x, 189, 8, "#8298b8");
+    }
     label(
       g,
       (charge ? ["", "↱", "↰", "↔", "↕", "✥"][charge] : "✦") + " " + range,
-      435,
+      454,
       191,
       flash > 0 ? 32 : 26,
       charge ? "#66fff1" : "#ffffff",
     );
-    label(g, Math.ceil(left) + " s", 621, 191, 26, left < 10 ? "#ff8051" : "#ffdd92");
+    label(g, Math.ceil(left) + " s", 642, 191, 26, left < 10 ? "#ff8051" : "#ffdd92");
     if (retry || clear) {
       slab(g, 138, 445, 444, 84, "#171642");
       label(g, clear ? "✦ ✓ ✦" : "↶", 360, 487, 32);
@@ -750,6 +909,7 @@ export function vault(c: GameCtx, radio = false) {
     plan,
     act: plant,
     dir(d: Dir) {
+      aim = -1;
       tap = dirs.indexOf(d);
     },
     down(p: Pt) {
@@ -757,7 +917,13 @@ export function vault(c: GameCtx, radio = false) {
       else {
         const dx = p.x - X(pos),
           dy = p.y - Y(pos);
-        if (Math.hypot(dx, dy) < 48) plant();
+        const col = Math.round((p.x - X(0)) / 72), row = Math.round((p.y - Y(0)) / 59.5);
+        const cell = col + row * 9;
+        if (Math.hypot(dx, dy) < 41) plant();
+        else if (!call && col >= 0 && col < 9 && row >= 0 && row < 9 && !blocked(cell)) {
+          aim = cell;
+          hold = tap = -1;
+        }
         else tap = hold = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 3) : dy < 0 ? 1 : 2;
       }
     },
@@ -782,6 +948,7 @@ export function vault(c: GameCtx, radio = false) {
       slots,
       protect,
       linked,
+      glow, heat, reserve, frozen, aim,
       range,
       capacity,
       blink,

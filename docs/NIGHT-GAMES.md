@@ -24,7 +24,7 @@
 | piramide | ✓ | ⚠ | | | piramide: ten different levels, charge the prism and chase its light |
 | pompas | ✓ | ⚠ | | | pompas: ten different levels, ride the current and pop the moon shield |
 | vuelo | ✓ | ⚠ | | | vuelo: ten different levels, guide the flock through shifting arches and drive the dragon away |
-| bombas | ✓ | | | | bombas: own sounds, clean field |
+| bombas | ✓ | ⚠ | | | bombas: ten different levels, bank bent blasts and breach the keeper’s vault |
 | defensor | ✓ | | | | defensor: own sounds, clean field |
 | justa | ✓ | | | | justa: own sounds, clean field |
 | ladrillos | ✓ | | | | ladrillos: own sounds, clean field |
@@ -59,6 +59,8 @@
 | crucigrama | ⚠ | | | | crucigrama: own sounds, clean field |
 
 ## For Claude
+
+- Bombas, sound.ts:47–51,68–73. Cold WebKit L10 win logged 15 named sleigh starts across 16 freezes, one lock and one door across two rooms and no named finale confetti. Preload these one-shot samples. All 16 words completed without overlap.
 
 - Vuelo, sound.ts:47–51,68–73. L10 WebKit cold launch, fly through every call. Recorded 15 named thunder starts for 16 dragon strikes, one bell across two checkpoints and no named confetti on arrival. Include those three effects in the shared preload. All 16 spoken words completed.
 
@@ -735,3 +737,31 @@ No wins in 500 new armored center flights. All 30 trials with one word in five d
 Three further armored sweeps of 70 cases instrumented the arch at each correct answer. All 210 passed with no rescored arches and no wins short of arch 36. Wind, fire, sleigh, flock, power, flap, bell and thunder observed in the audio graph. All 423 sampled starts had signal. On L10, 16/16 word clips finished, 17–71 ms to start, no overlap and the effects bus at 0.36 under speech. Cold effects remain flagged above.
 
 Reviewed 40 phone frames (atlas preflight correction), ten WebKit tap passes, repeated 1/4/7 twice more with no misroutes. In all ten rotation trials a 35-second simulation paused at the call without losing a heart. After rotating, tapping the picture gave one point with no error. Reviewed normal-speed wins and losses in both orientations on 1/5/10 (90/95/104 seconds to win). The higher levels still need a physical thumb test, especially the snow silhouette against the white background.
+
+### 23 · Bombas, round two
+
+In WebKit I walked to the thumbs-down for malo and placed a bomb. The next call froze the previous blast on screen. I had to infer that the yellow sparkle planted a bomb. The helmet disappeared into the top strip at spawn and the stone grid, guards and prize crates barely changed even at ten. In landscape I tapped the bright picture for Dios, but after that the exit and the bomb were still competing for attention. Considered a race against a spreading fire, escorting a miner and vaults whose tools change which corners the blast can turn. Chose the vaults because setting a trap and escaping your own fuse is the most satisfying part.
+
+|Level|What is new in it|Won by the test player|Seconds|Hearts left|
+|---|---|---|---|---|
+|1|Courtyard, open center, single guard first, clockwise blasts|yes|101|3|
+|2|Timber deck, open side lane, frogs, toss with glove, reverse corners|yes|91|3|
+|3|Sand, rock spires, crab sentries, long horizontal forks|yes|99|3|
+|4|River junction, turtles, long throws and lightning safes that break adjacent crates|yes|106|3|
+|5|Frozen sky vault, snow keeper, ice stun and double turns|yes|100|3|
+|6|Brick cavern, bats, narrow central cut, kick from the start|yes|105|3|
+|7|Night watch, four corner pockets and remote ignition|yes|108|3|
+|8|Steel depot, alien patrol, opposite side cuts, remote and relay crates|yes|107|3|
+|9|Lava, three staggered bypasses, freeze and relay with a full tool belt|yes|118|3|
+|10|Marble vault into night, armored keeper retreats to the door, two diagonal cuts and all tools|yes|109|3|
+
+Altered the lanes again in the second chamber. Touch an open tile to run there between words. A correct pickup banks a second charge if one is already loaded. The last call breaks the exit crate and removes the keeper, but guards must still be lured and blasted. A miss drops the charge, heats the magazine and reveals the correct picture briefly. Three uncooled mistakes end the run. Four good calls can cool it and return a heart. I tapped the elephant for grande, planted a branching charge, ran to a safe tile, watched the keeper retreat and waited for the blast to clear. Chose a wrong picture for castillo and saw the heart drop and the castle outlined in gold.
+
+88/500 blind wins before changes. Even with the heat rule I saw two in 259 trials. Introduced a fourth approach after the first courtyard where four separate routes fit. Chips in the last row could touch Acción. Reserved the exit row and measured all 72 remaining positions against controls at six phone sizes (432 positions, zero intersections). Rechecked artwork and changed the timber barriers and lava contrast.
+
+Final revision passed both 70-case sweeps, ten WebKit taps, ten phone checks with the atlas correction and six reckless losses. Reviewed all 40 phone captures. On all ten levels waited 35 simulated seconds then rotated and tapped, starting with a fresh browser state, no wrong answers or lost hearts. A separate 60-run simulation observed 1,034 bombs, 543 charged, no prompts during recent blasts or options behind walls or guards. All 30 recovery simulations with every fifth word wrong from the third recovered. No source errors. The pilot still plays very cleanly and the second room needs a human timing check.
+
+Viewed the normal-speed wins and losses in both orientations on 1/5/10, wins in 98–112 s. All 16 final voice calls finished without overlap, 218 ms from launch for the first, 14–83 ms for the rest. Steps, fuses, blast, wood, electric discharge and guard sounds reached the WebKit audio graph. Earlier audio sweep across the ten levels sampled 514/514 starts with signal. First-use misses above. No inspector, missing-picture, stretch or FAST flags.
+
+Open finding for round three. One of 500 final armored blind runs won (L1, first available slot, 8 correct guesses in 10 calls, 170 s). All eight were scored through the engine. No scoring bypass, but the extended blind check failed. I did not give the game foreknowledge of where the child will go, change the goal, or take away earned answers. Test a second independent use of each recovered word in the escape route. Concurrent WebKit pages also timed out taking extra end screenshots on 4/7. Repeated separately.
+Three consecutive independent WebKit phone passes each at 4, 7 and 9 after excluding the exit row.
