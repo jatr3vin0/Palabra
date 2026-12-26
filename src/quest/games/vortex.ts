@@ -78,6 +78,13 @@ export function descent(c: GameCtx, radio = false) {
     tapped = -1,
     broken = 0,
     queued = false;
+  const played = new Map<string, number>();
+  function cue(sound: Parameters<GameCtx["sfx"]>[0], vol: number, x = 360, ms = 140) {
+    const now = performance.now();
+    if (now - (played.get(sound) ?? -Infinity) < ms) return;
+    played.set(sound, now);
+    c.sfx(sound, { pan: clamp((x - 360) / 390, -1, 1), vol });
+  }
   function drill(dt: number) {
     rush -= dt;
     const depth = Math.abs(rush * 2 - 1);
@@ -88,8 +95,8 @@ export function descent(c: GameCtx, radio = false) {
       m.alive = false;
       kills++;
       chain++;
+      cue("pop", 0.5, p.x);
       c.fx.burst(p.x, p.y, color, 12);
-      c.sfx("pop");
     }
     if (rush <= 0.5 && rush + dt > 0.5) {
       spikes[wrap(rail + 1)] = spikes[wrap(rail - 1)] = 0;
@@ -139,6 +146,7 @@ export function descent(c: GameCtx, radio = false) {
   }
   function burst() {
     if (dive && !used && l < 9 && !warp) {
+      cue("jet", 0.8);
       warp = true;
       l += 2;
       shape = (l - 1) % 5;
@@ -157,33 +165,33 @@ export function descent(c: GameCtx, radio = false) {
     if (dive) {
       spikes[wrap(Math.round(lane))] = 0;
       flash = 0.45;
-      c.sfx("tick");
+      cue("tick", 0.4);
       return;
     }
     if (!charges) {
       queued = true;
-      c.sfx("tick");
+      cue("tick", 0.4);
       return;
     }
     queued = false;
     used = true;
     charges--;
     flash = 0.56;
-    c.sfx("jump");
+    cue("thunder", 0.72);
     for (const m of bugs) {
       if (m.alive) kills++;
       m.alive = false;
     }
   }
   function damage() {
-    if (immune > 0 || (vent && (wait < 1.2 || tapped >= 0))) return;
+    if (immune > 0 || (vent && (wait < 3.7 || tapped >= 0))) return;
     chain = 0;
     if (shield) {
       shield = false;
       immune = 1;
       const q = point(lane, 1);
       effect(c, "guard", q.x, q.y);
-      c.sfx("bad");
+      cue("guard", 0.66, q.x);
       return;
     }
     immune = 1.8;
@@ -207,12 +215,19 @@ export function descent(c: GameCtx, radio = false) {
       wait = 0;
       tapped = -1;
       hold = 0;
-      const start = (spawn + l + c.progress) % n;
+      // Never offer a port under a parked ship. Waiting to hear a word
+      // cannot select one, even when the current steering target is in transit.
+      let start = (spawn + l + c.progress) % n;
+      for (let step = 0; step < n; step++) {
+        const resting = wrap(Math.round(target));
+        if (![0, Math.floor(n / 3), Math.floor(2 * n / 3)].some(offset => (start + offset) % n === resting)) break;
+        start = (start + 1) % n;
+      }
       for (let i = 0; i < 3; i++) ports[i] = (start + Math.floor((i * n) / 3)) % n;
     }
     if (!vent) return;
     wait += dt;
-    if (k !== last || (tapped < 0 ? wait < 3.2 : tapped !== k || Math.abs(diff(lane, k)) > 0.1) || !ports.includes(k))
+    if (k !== last || (tapped < 0 ? wait < 3.7 : tapped !== k || Math.abs(diff(lane, k)) > 0.1) || !ports.includes(k))
       hold = 0;
     else hold += dt;
     last = k;
@@ -226,7 +241,6 @@ export function descent(c: GameCtx, radio = false) {
       rush = 1;
       rail = k;
       shield = true;
-      c.sfx("flip");
       split = 14;
       charges = Math.max(charges, 1);
       spikes[k] = 0;
@@ -304,6 +318,7 @@ export function descent(c: GameCtx, radio = false) {
     }
     if (cool <= 0) {
       cool = 0.159;
+      if (!vent) cue(split > 0 ? "zap" : "blow", 0.33, point(k, 1).x, 280);
       for (const offset of split > 0 ? [-1, 0, 1] : [0]) {
         const a = wrap(k + offset);
         // Occupied lanes fire from an inner turret, beyond the picture.
@@ -320,12 +335,14 @@ export function descent(c: GameCtx, radio = false) {
           m.timer = (m.timer ?? 0) + dt;
 
           if (m.timer > 1.55) {
+            if (m.timer - dt <= 1.55) cue(m.kind === 2 ? "field" : "ratchet", 0.51, point(m.a, 1).x);
             if (l >= 9 && m.kind === 3) spikes[wrap(m.a + 1)] = Math.max(spikes[wrap(m.a + 1)], 0.42);
             if (m.kind === 2 && k === m.a && m.timer < 1.98) damage();
             if (m.kind === 3) spikes[m.a] = Math.max(spikes[m.a], m.d * 0.82);
           }
         }
         if (m.d > 0.54 && m.flip) {
+          cue("swish", 0.35, point(m.a, m.d).x);
           m.a = wrap(m.a + m.flip);
           m.flip = 0;
         }
@@ -358,11 +375,12 @@ export function descent(c: GameCtx, radio = false) {
             for (const j of [-1, 1]) bugs.push({ a: wrap(m.a + j), d: m.d * 0.68, v: 0.21, alive: true, flip: 0 });
           if (++chain % 10 === 0) shield = true;
           kills++;
-          c.fx.burst(p.x, p.y, "#ffab84", 6);
-          c.sfx("pop");
+          cue(m.kind === 1 ? "bubbles" : m.kind === 2 ? "glass" : m.kind === 3 ? "tin" : "pop", 0.48, p.x);
+          c.fx.burst(p.x, p.y, "#ffab84", 9);
           break;
         }
       if (s.alive && spikes[s.a] && s.d < spikes[s.a]) {
+        cue("metalsmall", 0.38, point(s.a, s.d).x);
         spikes[s.a] = Math.max(0, spikes[s.a] - 0.14);
         s.alive = false;
       }
@@ -402,6 +420,7 @@ export function descent(c: GameCtx, radio = false) {
   function pin(word: Round["target"]) {
     const i = vent?.options.indexOf(word) ?? -1;
     if (i < 0) return;
+    if (tapped !== ports[i]) cue("servo", 0.45, point(ports[i], 1).x);
     target = tapped = ports[i];
   }
   navigate(c, pin, pin);
@@ -471,15 +490,6 @@ export function descent(c: GameCtx, radio = false) {
         const a = point(s.a, s.d);
         oval(g, a.x, a.y, 6, 6, "#fffba5");
       }
-    if (vent && !dive)
-      vent.options.forEach((w, i) => {
-        const a = point(ports[i], 0.82);
-        const muzzle = point(ports[i], 0.54);
-        oval(g, muzzle.x, muzzle.y, 9, 9, "#ffee91");
-        c.item(g, w, vent!.mode, a.x, a.y, 92, { hl: +(c.hintOn && w === vent!.target) });
-        ring(g, a.x, a.y, 57, "#ffbd76", Math.min(1, wait / 3.2));
-        if (ports[i] === last && hold > 0) ring(g, a.x, a.y, 62, "#63fff8", hold / 0.42);
-      });
     if (flash > 0) ring(g, 360, 510, flash * 560, "#a6ffff");
     const p = point(lane, Math.max(0, 1 - dive / 3.3));
     if (vent) {
@@ -515,6 +525,15 @@ export function descent(c: GameCtx, radio = false) {
     }
     if (immune > 0 || shield) ring(g, 0, 0, vent ? 35 : 42, "#fff");
     g.restore();
+    if (vent && !dive)
+      vent.options.forEach((w, i) => {
+        const a = point(ports[i], 0.82);
+        const muzzle = point(ports[i], 0.54);
+        oval(g, muzzle.x, muzzle.y, 9, 9, "#ffee91");
+        c.item(g, w, vent!.mode, a.x, a.y, 102, { hl: +(c.hintOn && w === vent!.target) });
+        ring(g, a.x, a.y, 60, "#ffbd76", Math.min(1, wait / 3.7));
+        if (ports[i] === last && hold > 0) ring(g, a.x, a.y, 65, "#63fff8", hold / 0.42);
+      });
     slab(g, 0, 149, 720, 51, "#141737", 12);
     label(g, "✦  " + kills + "   ◈ " + c.progress + " / " + c.goal, 182, 176);
     label(g, "✹ " + charges + "   ×" + chain, 540, 176);

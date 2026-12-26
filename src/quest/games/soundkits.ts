@@ -43,4 +43,5 @@ export const KITS: Record<string, Kit> = {
   gemas: { pop: "shatter", flip: "chip", tick: "glass", jump: "swoop", win: "cheer", bad: "boom", hit: "stone" },
   escuadron: { pop: "boom", flip: "field", tick: "servo", jump: "warp", win: "cheer", bad: "boombig", hit: "metal" },
   comecocos: { pop: "popbig", flip: "warp", tick: "soft", jump: "magic", win: "cheer", bad: "squish", hit: "thud" },
+  tunel: { pop: "squish", flip: "warp", tick: "switch", jump: "zapbig", win: "levelup", bad: "shatter", hit: "metal" },
 };
