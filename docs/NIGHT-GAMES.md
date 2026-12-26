@@ -12,7 +12,7 @@
 | ahorcado | ⚠ | ⚠ | ✓ | | ahorcado: signal the landing window and show the spare buoy |
 | laberinto | ✓ | ⚠ | ✓ | | laberinto: show the next exit and let a repaired lock restore health |
 | empuja | ✓ | ✓ | ⚠ | | empuja: route a star tap behind the crate and spend medals on repairs |
-| escalada | ✓ | ⚠ | | | escalada: ten different levels, catch the summit current |
+| escalada | ✓ | ⚠ | ✓ | | escalada: mark the wind drift and restock at climbing camps |
 | columnas | ✓ | ⚠ | | | columnas: ten different levels, split the light |
 | pildoras | ✓ | ⚠ | | | pildoras: ten different levels, trace the cure through anchored colonies |
 | carriles | ✓ | ⚠ | | | carriles: ten different levels, surf the sluices to the palace |
@@ -1668,3 +1668,7 @@ After two keys the stale spoken word stayed up and the exit ring sat under the d
 ### empuja
 
 The worker walked onto the empty goal, leaving the cargo behind. A tap on an unambiguous star now walks behind its aligned load and pushes once. The player still chooses the alignment and can undo. Cleared stale word during movement. Four clean connections cash an earned par medal for one missing heart. Screenshot routes with the first and every fifth subsequent connection wrong reached room two at 1/5/10 with 1/2/2 errors. These are partial human-style plays. A separate full simulation with the route planner and every fifth word wrong won in 67/95/119 s with 2/2/3 hearts. Both sheets inspected, no FAST, 28 contracts passed. Still hard to judge a blocked approach on gold floors.
+
+### escalada
+
+A player waiting for a picture never left camp. Wind marker leads the next platform, including its lateral travel, and disappears during word calls. The first correct supply after a higher camp can repair one heart. Touching the rendered marker, then choosing the word picture with every fifth wrong won 1/5/10 in 59/61/75 s with 3/3/2 hearts. Both sheets, no FAST, 34 contracts passed.
