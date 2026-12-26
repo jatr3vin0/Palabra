@@ -14,7 +14,7 @@ export type PathHost = {
   /** the whole portal: several gates in one flight. `met` = the road's words played since the last portal */ gates?(met: string[]): PortalGate[];
   firstGate?(): boolean;
   leave?(): void;
-  speak(es: string, how?: Say, done?: () => void): void;
+  speak(es: string, how?: Say, done?: () => void, current?: () => boolean): void;
   /** is there a recording of this exact line? only such lines are written on the screen */ voiced?(es: string): boolean;
   /** the page shows the instructions itself, piece by piece with pictures: the chapter cards leave their sentence to it */ strip?: boolean;
   sfx(name: string): void;

@@ -43,12 +43,13 @@ if (soccer) BY_ES.set("fútbol", soccer);
 export function sayClip(t: string): void { if (hasClip(t) || !hasClip("hola")) speakSpanish(t); }
 
 // ---- one voice, one line at a time. voice.ts keeps a single waiting line, and a path often has two to say (the word, then what to do with it).
-type Line = { es: string; how: Say; done?: () => void; line?: string };
+type Line = { es: string; how: Say; done?: () => void; current?: () => boolean; line?: string };
 const said = new Map<string, number>();
 let waiting: Line[] = [], talking: Line | null = null, since = 0;
 /** Forget everything still waiting to be said (leaving the path, or the app went to the background). */
 export function hush(): void { said.clear(); waiting = []; talking = null; }
 function next(): void {
+  while (waiting[0]?.current?.() === false) waiting.shift();
   const l = waiting.shift();
   if (!l) return;
   said.set(l.es, performance.now());
@@ -56,7 +57,7 @@ function next(): void {
   speakSpanish(l.es, undefined, () => { if (talking !== l) return; talking = null; if (l.line) heardLast = l.line; l.done?.(); next(); });
 }
 /** word: the word being played · task: what to do now (the newest one wins) · call: urgent, everything waiting is dropped · near: only when nobody speaks */
-export function tell(es: string, how: Say = "word", done?: () => void): void {
+export function tell(es: string, how: Say = "word", done?: () => void, current?: () => boolean): void {
   if (!hasClip(es)) { if (!hasClip("hola")) sayClip(es); done?.(); return; }
   if (talking && Date.now() - since > 9000) talking = null; // a clip that never reported its end must not silence the path
   if (how === "near" && (talking || waiting.length || pieces(es).some((p) => help(p) === 2))) return; // a loose name of a thing nobody has shown yet only confuses
@@ -72,7 +73,7 @@ export function tell(es: string, how: Say = "word", done?: () => void): void {
   if (how !== "near" && talking?.es === es && !done) return;
   if (how === "call") waiting = waiting.filter((l) => l.done);
   else waiting = waiting.filter((l) => l.done || l.how === "call" || (how === "task" && l.how === "word"));
-  waiting.push({ es, how, done, line });
+  waiting.push({ es, how, done, current, line });
   if (!talking) next();
 }
 

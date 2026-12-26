@@ -4,6 +4,12 @@ if(require.main===module){process.env.EAR='1';process.env.FRESH='1';require('./p
 exports.install=names=>{
  const play=HTMLMediaElement.prototype.play
  window.timeline=[]
+ const tasks=new Map()
+ function step(){
+  const d=window.__path?.run?.debug()
+  return !d||d.stage()?null:[d.s.n,d.s.phase,d.s.done].join('/')
+ }
+ window.rememberTask=es=>tasks.set(es,step())
  let active=null
  window.advanceVoice=()=>{
   if(active&&performance.now()>=active.end){
@@ -18,6 +24,9 @@ exports.install=names=>{
   const start=performance.now()
   if(active)timeline.push([start,'overlap',active.name,name])
   const a=active={el:this,name,end:Infinity}
+  const requested=tasks.get(name)
+  if(requested&&requested!==step())timeline.push([start,'late instruction',name,requested,step()])
+  tasks.delete(name)
   timeline.push([start,'start',name])
   this.dispatchEvent(new Event('playing'))
   const meta=new Audio()
@@ -66,7 +75,7 @@ exports.test=async(p,k,errs)=>{
    if(active)busy+=ms-active[0]
    ended.set(name,ms);active=null
   }else if(event==='decision'&&(!(ended.has(name))||ms-ended.get(name)<800||active?.[2]===name))issues.push(['too soon',ms,name])
-  else if(event==='overlap'||event==='sound'&&active&&['bad','win','wrongAnswer','heartHit','shatter'].includes(name))issues.push(row)
+  else if(event==='late instruction'||event==='overlap'||event==='sound'&&active&&['bad','win','wrongAnswer','heartHit','shatter'].includes(name))issues.push(row)
  }
  if(active)busy+=duration-active[0]
  for(const word of words)if((count.get(word)||0)<3)issues.push(['under 3',word,count.get(word)||0])
