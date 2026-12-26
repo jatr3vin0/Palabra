@@ -315,6 +315,14 @@ export const aventura: GameDef = mission({
     const lev = build(world, n, tier(ctx));
     const theme = WORLDS[world % WORLDS.length].id;
     const pal = PAL[theme];
+    let stride = 0, bubblesAt = 0;
+    const sounds = new Map<string, number>();
+    function cue(name: Parameters<typeof ctx.sfx>[0], vol = 0.45, pan = 0) {
+      const now = performance.now();
+      if (now - (sounds.get(name) ?? -Infinity) < 135) return;
+      sounds.set(name, now);
+      ctx.sfx(name, { vol, pan: clamp(pan, -1, 1) });
+    }
     ctx.goal = lev.gates.length;
     ctx.manualEnd = true;
     const HW = 18,
@@ -446,7 +454,7 @@ export const aventura: GameDef = mission({
       if (i === 0) ctx.lives++;
       else if (i === 1) chart = true;
       else reserve = "escudo";
-      ctx.sfx("good");
+      cue("bag");
       call(offerings[i]);
     }
     let pace = 0,
@@ -479,6 +487,7 @@ export const aventura: GameDef = mission({
       if (P.on && T(Math.floor(P.x / TS), Math.round((P.y - OY) / TS)) === STONE) {
         slide = 0.9;
         pace = 2;
+        cue("slide");
         call("resbala");
         return;
       }
@@ -487,17 +496,19 @@ export const aventura: GameDef = mission({
         throwX = P.x;
         throwY = P.y - 54;
         throwV = P.face * 810;
-        ctx.sfx("pop");
+        cue("whoosh");
         return;
       }
       if (guardian && Math.abs(P.x - lair) < 300) {
         held = true;
+        cue("key");
         call("llave");
         return;
       }
       for (const box of caches)
         if (!box.taken && Math.abs(P.x - box.x) < 90) {
           box.taken = held = true;
+          cue("open");
           call("ligero");
           return;
         }
@@ -508,6 +519,7 @@ export const aventura: GameDef = mission({
       }
       if (reserve) {
         P.inv = 6;
+        cue("guard");
         call(reserve);
         reserve = "";
         return;
@@ -517,7 +529,7 @@ export const aventura: GameDef = mission({
         ctx.extraCoins -= 5;
         ctx.lives++;
         call("pan +1");
-        ctx.sfx("good");
+        cue("power");
       }
     };
     let destination: number | undefined;
@@ -538,10 +550,12 @@ export const aventura: GameDef = mission({
         wind = gi + 1;
         launch = 0;
         if (chosen(ctx)) sprint = runway + 356;
+        cue(g.type === "bichos" ? "squish" : g.type === "puertas" ? "door" : "brick");
         ctx.fx.burst(P.x - cam, P.y - 54, colors[gi % 3], 36);
         points += 250;
         P.inv = Math.max(P.inv, 2.4);
         ctx.answer(true, sx - cam, sy);
+        ctx.setPrompt({ say: "", sub: "➜" });
         solve(g, sx, sy);
         wait = 0.3;
         gi = Math.min(gi + 1, lev.gates.length);
@@ -550,6 +564,7 @@ export const aventura: GameDef = mission({
         sprint = wind = 0;
         gear = "";
         ctx.answer(false, sx - cam, sy, undefined);
+        ctx.fx.burst(sx - cam, sy, "#ff6534", 30);
         g.miss++;
         if (!ctx.over) activate(g);
         P.inv = 1.2;
@@ -579,7 +594,7 @@ export const aventura: GameDef = mission({
       if (ctx.over || P.win > 0) return;
       if (wet && !P.on) {
         P.vy = -700;
-        ctx.sfx("jump");
+        cue("splash");
         return;
       }
       // ↑ at a door enters it
@@ -608,7 +623,7 @@ export const aventura: GameDef = mission({
         setT(c, r, USED);
         coinsGot++;
         ctx.extraCoins++;
-        ctx.sfx("good");
+        cue("coin");
         ctx.fx.burst(c * TS + 32 - cam, OY + r * TS, "#ffd93d", 8);
         ctx.fx.popup(c * TS + 32 - cam, OY + r * TS - 20, "+1", "#ffe27a");
       } else if (t === BRICK) {
@@ -684,7 +699,7 @@ export const aventura: GameDef = mission({
           launch = 1;
           P.buf = 0.15;
           impulse = 0.6;
-          ctx.sfx("jump");
+          cue("wind");
           ctx.fx.burst(P.x - cam, P.y - 15, "#79ffff", 30);
         }
         if (chosen(ctx) && destination !== undefined) {
@@ -765,7 +780,7 @@ export const aventura: GameDef = mission({
               pocket |= 1 << j;
               ctx.extraCoins++;
               coinsGot++;
-              ctx.sfx("good");
+              cue("coin");
             }
           if (vault <= 0 || pocket === 127) {
             vault = 0;
@@ -809,7 +824,11 @@ export const aventura: GameDef = mission({
           }
           if (Math.abs((P.x % 900) - 400) < 32) {
             air = 7;
-            ctx.fx.burst(P.x - cam, P.y - 50, "#68f3ff", 2);
+            if (elapsed >= bubblesAt) {
+              bubblesAt = elapsed + 0.42;
+              cue("bubbles", 0.32);
+              ctx.fx.burst(P.x - cam, P.y - 50, "#68f3ff", 2);
+            }
           }
         } else air = 7;
         if (throwV) {
@@ -818,6 +837,7 @@ export const aventura: GameDef = mission({
             if (!e.dead && e.kind !== "wbug" && Math.abs(e.x - throwX) < 42 && Math.abs(e.y - throwY) < 100) {
               e.dead = 0.001;
               points += 200;
+              cue("punch");
               ctx.fx.burst(e.x - cam, e.y - 40, "#ffb735", 36);
             }
           if (Math.abs(throwX - P.x) > 820) throwV = 0;
@@ -825,10 +845,11 @@ export const aventura: GameDef = mission({
         if (guardian && P.x > lair - 300) {
           P.x = Math.min(P.x, lair);
           if (dodges < 3) {
-            if (!attack) rock = P.x;
+            if (!attack) { rock = P.x; cue("giant", 0.55, 0.6); }
             attack += dt;
             if (botOn && attack > 0.74 && P.on) P.buf = 0.12;
             if (attack > 1.23) {
+              cue("bigdrum", 0.65);
               if (P.on && (dodges === 1 || Math.abs(P.x - rock) < 54) && !P.inv) hurt();
               else dodges++;
               attack = 0;
@@ -841,7 +862,7 @@ export const aventura: GameDef = mission({
               points += 1500;
               ctx.fx.burst(lair + 105 - cam, 630, "#ffad38", 85);
               call("¡llave!");
-              ctx.sfx("win");
+              cue("giantfall", 0.75);
             }
           }
         }
@@ -869,6 +890,7 @@ export const aventura: GameDef = mission({
         }
         P.x = nx;
         // ---- move Y
+        const grounded = P.on;
         const py0 = P.y;
         let ny = P.y + P.vy * dt;
         if (P.vy >= 0) {
@@ -937,6 +959,15 @@ export const aventura: GameDef = mission({
           }
         }
         P.y = ny;
+        if (!P.on) stride = 0;
+        else if (!grounded) {
+          cue(slam ? "bigdrum" : wet ? "splash" : ny < GROUND_Y ? "landwood" : "land");
+          stride = 0;
+        } else if ((stride += Math.abs(P.vx) * dt) >= 85) {
+          stride %= 85;
+          cue(wet ? "stepwater" : ny < GROUND_Y ? "stepwood" : theme === "snow" ? "stepsnow" :
+            theme === "desert" ? "stepdirt" : theme === "castle" || theme === "cave" ? "stepstone" : "stepgrass", 0.32);
+        }
         if (P.on && slam)
           for (const box of caches)
             if (Math.abs(box.x - P.x) < 88 && !stash.has(box.x)) {
@@ -945,6 +976,7 @@ export const aventura: GameDef = mission({
               secret = box.x;
               vault = 4;
               pocket = 0;
+              cue("magic");
               call("secreto");
             }
         if (P.on && slam) {
@@ -963,7 +995,7 @@ export const aventura: GameDef = mission({
             check = cp;
             points += 500;
             call("¡llegaste!");
-            ctx.sfx("good");
+            cue("bell");
             reserve = "escudo";
           }
         // ---- coins
@@ -972,7 +1004,7 @@ export const aventura: GameDef = mission({
             k.got = true;
             coinsGot++;
             ctx.extraCoins++;
-            ctx.sfx("good");
+            cue("coin");
             ctx.fx.burst(k.x - cam, k.y, "#ffd93d", 6);
           }
         // ---- enemies
@@ -1007,6 +1039,7 @@ export const aventura: GameDef = mission({
             if (e.kind !== "wbug" && (slide > 0 || (e.kind === "piranha" && gear === "antorcha"))) {
               e.dead = 0.001;
               points += 220;
+              cue(e.kind === "piranha" ? "sizzle" : "punch");
               ctx.fx.burst(e.x - cam, ey, "#ff7734", 32);
               continue;
             }
@@ -1017,7 +1050,6 @@ export const aventura: GameDef = mission({
               if (chain === 8) ctx.lives++;
               P.vy = gear === "botas" ? -880 : -720;
               P.on = false;
-              ctx.sfx("pop");
               if (e.kind === "wbug") {
                 const gg = lev.gates[e.gate ?? -1];
                 if (gg && gg.active && !gg.solved && gg.type === "bichos") {
@@ -1028,6 +1060,7 @@ export const aventura: GameDef = mission({
                 }
               } else {
                 e.dead = 0.001;
+                cue(e.kind === "flyer" ? "flap" : "squish");
                 ctx.fx.burst(e.x - cam, ey - 20, "#c9a46a", 10);
                 ctx.fx.popup(e.x - cam, ey - 50, "×" + chain, "#fff");
               }
@@ -1050,7 +1083,7 @@ export const aventura: GameDef = mission({
           ctx.extraCoins += Math.floor(points / 1000);
           call("¡llegaste! +" + points);
           P.win = 0.001;
-          ctx.sfx("win");
+          cue("confetti", 0.65);
           ctx.fx.confetti(720);
         }
         const target = clamp(P.x - 300 + P.vx * 0.12, 0, Math.max(0, lev.W * TS - 720));

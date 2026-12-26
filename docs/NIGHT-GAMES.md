@@ -29,7 +29,7 @@
 | justa | ✓ | | | | justa: own sounds, clean field |
 | ladrillos | ✓ | | | | ladrillos: own sounds, clean field |
 | zona | ⚠ | | | | zona: own sounds, clean field |
-| aventura | | | | | |
+| aventura | ✓ | | | | aventura: own sounds, clean field |
 | barriles | | | | | |
 | invasores | | | | | |
 | neon | | | | | |
@@ -103,3 +103,4 @@ Checks use the local static build and Chromium. Each R1 tick requires visual ten
 - **justa** Larger nests, four-second look, flame painted at the actual strike including wrapped edges. WebKit L5 tela launched, won a duel and collected one egg. Cold WebKit sound log empty on that play. Chromium logs distinguish egg coins from answers, wings, landings, crumbling ledges and strikes. 28 contract cases, six clean inspections.
 - **ladrillos** WebKit camisa tap missed the moving door and shutters hid pictures. Predictive picture taps now steer the return, locks leave art visible, aim dots return after a lost ball. WebKit años and dos scored at 8. Tap checks 1/7/8/10 recorded 11 correct, zero wrong. Split paddle, wall, brick, lock, prize and giant cues. FAST clusters gone. 28 contract cases, six clean inspections.
 - **zona** Gun stream stops for live word towers. Larger pictures, clear reticle, missile tracks the chosen tower at the edge of the canyon. Distinct wing guns, drone, blockade, shield and treasure sounds. WebKit L10 uva scored with three hearts. 34 contract passes. All six inspections flag 9.1% coverage during shared demo fade, no other findings. See For Claude.
+- **aventura** WebKit oficina had six repeated note events in the recent log. Separated ground, lift, egg, brick, key, checkpoint and guardian cues from Spanish. Alfombra triggered the arc, grass steps, glock and landing. Retired stale prompt. Map and platformer inspected together. Inspector opens world 1 stage 1 irrespective of LEVEL. ten uses eight worlds and repeats the first two pairs at 9 and 10, so these are not ten unique stages. 28 contract cases, six clean inspections.
