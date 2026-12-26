@@ -1,15 +1,15 @@
 # Palabra word review
 
-**4,000 of 5,000 checked** · 3,343 pictures · 657 text-only cards · 2,388 available examples, including 276 pending corrections.
+**4,250 of 5,000 checked** · 3,512 pictures · 738 text-only cards · 2,485 available examples, including 284 pending corrections.
 
-[All findings and fixes](WORD-CHECK.csv) · 676 faults on 656 cards. Each confusing pair counts once.
+[All findings and fixes](WORD-CHECK.csv) · 709 faults on 689 cards. Each confusing pair counts once.
 
 | 1 · False | 2 · Confusing | 3 · Art |
 |---:|---:|---:|
-| 80 | 592 | 4 |
+| 83 | 622 | 4 |
 
 
-Word or meaning 42 · Sentence 129 · Picture 63 · Look-alike 442 · Artwork 0
+Word or meaning 46 · Sentence 135 · Picture 68 · Look-alike 460 · Artwork 0
 
 ## Highest priority
 
@@ -3528,4 +3528,180 @@ Sheet # · first impression · teaching position
 155 · throw · 3802<br>
 156 · tomb · 3962<br>
 157 · garage · 3848<br>
+</details>
+
+<details>
+<summary>4001–4250 · 169 pictures in shuffled order</summary>
+
+Sheet # · first impression · teaching position
+
+1 · trailer · 4244<br>
+2 · yeast · 4227<br>
+3 · snake · 4079<br>
+4 · pendant · 4202<br>
+5 · wheelbarrow · 4157<br>
+6 · skate · 4080<br>
+7 · dive · 4001<br>
+8 · chest · 4026<br>
+9 · carriage · 4176<br>
+10 · peppers · 4146<br>
+11 · plants · 4015<br>
+12 · path · 4066<br>
+13 · tusk · 4034<br>
+14 · devil · 4231<br>
+15 · 25 · 4128<br>
+16 · barn · 4247<br>
+17 · concha · 4197<br>
+18 · cake · 4187<br>
+19 · gas station · 4124<br>
+20 · pomegranate · 4062<br>
+21 · mop · 4006<br>
+22 · crocodile · 4180<br>
+23 · calf · 4144<br>
+24 · bounce · 4106<br>
+25 · pantry · 4189<br>
+26 · loosen · 4249<br>
+27 · bull run · 4049<br>
+28 · lose weight · 4064<br>
+29 · chalet · 4179<br>
+30 · assemble · 4054<br>
+31 · cherries · 4078<br>
+32 · tank · 4215<br>
+33 · copier · 4203<br>
+34 · prisoner · 4173<br>
+35 · push · 4019<br>
+36 · hose · 4163<br>
+37 · climb · 4226<br>
+38 · dirty · 4242<br>
+39 · jam · 4014<br>
+40 · sloth · 4043<br>
+41 · line · 4071<br>
+42 · polish · 4143<br>
+43 · banner · 4210<br>
+44 · sad · 4109<br>
+45 · cherry tree · 4170<br>
+46 · nose · 4046<br>
+47 · plug · 4041<br>
+48 · syrup · 4190<br>
+49 · bandage · 4030<br>
+50 · tie · 4016<br>
+51 · carry · 4148<br>
+52 · butcher · 4057<br>
+53 · proud · 4096<br>
+54 · sharpen · 4185<br>
+55 · greedy · 4119<br>
+56 · row · 4145<br>
+57 · comb · 4158<br>
+58 · scared · 4162<br>
+59 · walnut tree · 4065<br>
+60 · mustard · 4007<br>
+61 · bench · 4067<br>
+62 · trim · 4201<br>
+63 · hut · 4122<br>
+64 · grapefruit · 4018<br>
+65 · mask · 4223<br>
+66 · news · 4121<br>
+67 · blow · 4193<br>
+68 · hammock · 4129<br>
+69 · creation · 4112<br>
+70 · grave · 4050<br>
+71 · trash truck · 4031<br>
+72 · helm · 4039<br>
+73 · overpass · 4009<br>
+74 · boar · 4225<br>
+75 · spa · 4035<br>
+76 · archaeologist · 4159<br>
+77 · beaver · 4206<br>
+78 · shipyard · 4214<br>
+79 · give · 4212<br>
+80 · scroll · 4168<br>
+81 · mess · 4126<br>
+82 · orchid · 4239<br>
+83 · counter · 4023<br>
+84 · keeper · 4133<br>
+85 · foyer · 4027<br>
+86 · scratch · 4074<br>
+87 · phoenix · 4052<br>
+88 · trunk · 4235<br>
+89 · flat tire · 4233<br>
+90 · chocolates · 4073<br>
+91 · sand · 4012<br>
+92 · wreck · 4127<br>
+93 · chaos · 4013<br>
+94 · curl · 4250<br>
+95 · curl hair · 4140<br>
+96 · tower · 4032<br>
+97 · pregnancy · 4130<br>
+98 · display · 4200<br>
+99 · wait · 4105<br>
+100 · mop · 4142<br>
+101 · cliff · 4161<br>
+102 · wheat · 4156<br>
+103 · page · 4120<br>
+104 · fig · 4248<br>
+105 · millet · 4137<br>
+106 · 500 · 4219<br>
+107 · armpit · 4069<br>
+108 · arrest · 4218<br>
+109 · bud · 4222<br>
+110 · silver · 4166<br>
+111 · announcer · 4094<br>
+112 · moat · 4205<br>
+113 · lobster · 4134<br>
+114 · snacks · 4169<br>
+115 · magazine · 4101<br>
+116 · dart · 4005<br>
+117 · chew · 4152<br>
+118 · crumbs · 4025<br>
+119 · blind · 4131<br>
+120 · sketch · 4011<br>
+121 · bolt · 4207<br>
+122 · penalty · 4002<br>
+123 · bus · 4213<br>
+124 · bark · 4017<br>
+125 · vegetables · 4240<br>
+126 · fish · 4098<br>
+127 · sole · 4042<br>
+128 · isthmus · 4077<br>
+129 · navel · 4008<br>
+130 · ice cream · 4060<br>
+131 · washer · 4224<br>
+132 · handle · 4051<br>
+133 · demolish · 4154<br>
+134 · list · 4100<br>
+135 · chalice · 4164<br>
+136 · rock · 4209<br>
+137 · stretcher · 4192<br>
+138 · axolotl · 4151<br>
+139 · calf · 4037<br>
+140 · anthem · 4087<br>
+141 · pot · 4186<br>
+142 · grow · 4056<br>
+143 · puzzle · 4102<br>
+144 · headlight · 4230<br>
+145 · greed · 4099<br>
+146 · honey · 4010<br>
+147 · barefoot · 4147<br>
+148 · pull · 4139<br>
+149 · roundabout · 4199<br>
+150 · scar · 4138<br>
+151 · tile · 4174<br>
+152 · send · 4104<br>
+153 · magnify · 4241<br>
+154 · celebrate · 4220<br>
+155 · hare · 4053<br>
+156 · opener · 4196<br>
+157 · sewing · 4188<br>
+158 · horchata · 4028<br>
+159 · move · 4171<br>
+160 · lonely · 4086<br>
+161 · prune · 4234<br>
+162 · box · 4068<br>
+163 · model · 4061<br>
+164 · 100 · 4117<br>
+165 · punch · 4184<br>
+166 · surprise · 4082<br>
+167 · eat · 4141<br>
+168 · hive · 4232<br>
+169 · tennis · 4236<br>
 </details>
