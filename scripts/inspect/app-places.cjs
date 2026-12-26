@@ -12,7 +12,7 @@ const tests={
   gate:[],palace:['[aria-label=Armadura]'],village:[],settings:[],
   chest:['[aria-label=Abrir]','button:has-text("Genial")'],
   parent:[...('1234')].map(d=>'.pal-card button:text-is("'+d+'")').concat('[data-keep=page]'),
-  win:[],lose:[],daily:[],album:[],station:[],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:[]
+  win:['[aria-label=Abrir]','button:has-text("Genial")'],lose:[],daily:[],album:[],station:[],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:[]
 }
 async function main(){
  const b=await ({chromium,webkit})[engine].launch(),errors=[]
@@ -52,9 +52,16 @@ async function main(){
     },k)
     if(['win','lose'].includes(k)){
       await p.waitForFunction(()=>__quest.ready()&&__quest.session())
-      await p.evaluate(w=>__quest.session().finish(w),k==='win')
+      await p.evaluate(win=>{
+        const c=__quest.session()
+        for(const w of __quest.words.filter(w=>['casa','hola','rojo','salta','pan','abre','derecha','izquierda'].includes(w.es))){
+          c.practiced.set(w.id,{...w,right:1,wrong:w.es==='abre'?1:0})
+        }
+        if(win)c.progress=c.goal
+        c.finish(win)
+      },k==='win')
       await p.waitForFunction(()=>document.body.dataset.screen==='result')
-      await p.evaluate(()=>__quest.engage('nochest'))
+      await p.locator(k==='win'?'[data-stage=chest]':'[data-stage=result]').waitFor()
     }
   }
   const t0=await p.evaluate(()=>performance.now()),frames=[]
@@ -78,6 +85,7 @@ async function main(){
   for(const v of data.voices)v.text=names[v.src]||v.src
   fs.writeFileSync(dir+'/film.json',JSON.stringify({t0,frames,...data}))
   if(k==='title')assert.equal(data.phase,'basics')
+  if(['win','lose'].includes(k))assert.equal(await p.locator('[data-stage=result]').count(),1)
   if(k==='world')assert.equal(data.route,3)
   console.log(k,frames.length,data.voices.length)
   await p.close()

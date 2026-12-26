@@ -40,3 +40,7 @@ Alternating two outfits showed an open hand through the sword. One tap now holds
 ## Palace
 
 The first approach always passes the chained lions. Leaving the gate early keeps that scene for next time. The sideways caption moved off the chains. The pilgrim walks past the bell toward the armory.
+
+## Rewards and results
+
+A win rendered two pages at once. Now the chest comes first, then the result and next step. Its draw is saved on opening. Closing the game before or after that tap restores the same chest, then returns to the journey. Ten taps, two reload points, two browsers, both ways. The daily fixture made no announcement. The reward values are unchanged.

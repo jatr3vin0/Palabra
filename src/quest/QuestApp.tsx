@@ -28,7 +28,7 @@ import { FOODS, inBag, justEaten, type Food } from "./bag";
 import { PalaceScene, type Place } from "./palace";
 import { Bakery } from "./Bakery";
 import { Art, Pic, PieceIcon, Visitor } from "./PicView";
-import { ALL_WORDS, BANDS, pictureOf, wordsForVillage, type Word } from "./words";
+import { ALL_WORDS, BY_ID, BANDS, pictureOf, wordsForVillage, type Word } from "./words";
 const SHOOTERS = new Set(["invasores", "selva", "zona", "misiles", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"]);
 import { T, chestLine, sayAs, touchLine, winLine } from "./spoken";
 import { Help } from "./Help";
@@ -53,7 +53,7 @@ import { beginGame, finishGame, setGames, showGrant, onAnswer } from "./engage/b
 import { VIS } from "./engage/lines";
 import { visit as dailyVisit } from "./engage/daily";
 import { goldenActive, openGrantedChest, type Summary } from "./engage/director";
-import { E as engageState, resetEngage, saveEngage } from "./engage/state";
+import { E as engageState, resetEngage, saveEngage, flushEngage } from "./engage/state";
 import type { Grant } from "./engage/rewards";
 import type { VisitorId } from "./engage/surprise";
 import { LIVE_PATHS, loadPaths, pathId, pathOf } from "./paths/link";
@@ -211,14 +211,17 @@ export function QuestApp(): ReactNode {
     if (id === "aventura" && r.win) { const lk = levelKey(sel.world, sel.level), lv = (s.lv ??= {}); lv[lk] = Math.max(lv[lk] ?? 0, Math.max(1, r.stars)); }
     // 🎁 the engagement layer decides every reward: miles, the first-clear / personal-best chest, the exit hook (docs/DESIGN-ENGAGEMENT.md)
     let chest: { es: string; en: string } | undefined;
-    let pendingSay = "";
     const lvl = id === "aventura" ? sel.world * LEVELS_PER_WORLD + sel.level + 1 : (pathOf(id) ?? (lr?.level ?? 1) - 1) + 1;
     const fin = finishGame({ game: id, level: lvl, win: r.win, stars: r.stars, score: r.score, goal: r.goal, progress: r.progress });
     setSummary(fin.summary);
     const chests = fin.summary.rewards.filter((g): g is Extract<Grant, { type: "chest" }> => g.type === "chest");   // first-clear / personal-best / full camp bar (each opened with the cue-then-reveal screen)
-    if (chests.length) { setChestQ(chests); pendingSay = T.chestFound; }
+    if (chests.length) {
+      engageState().pendingChests = chests;
+      flushEngage();
+      setChestQ(chests);
+    }
     commit();
-    const m = missionRef.current, said = m?.official ? (r.win ? T.examPass : T.examFail) : pendingSay || (r.win ? winLine(r.coins) : T.lose);
+    const m = missionRef.current, said = m?.official ? (r.win ? T.examPass : T.examFail) : (r.win ? winLine(r.coins) : T.lose);
     setResult({ ...r, gameId: id, first, chest, said });
     setScreen("result");
     setPrompt(null);
@@ -232,7 +235,7 @@ export function QuestApp(): ReactNode {
       }
       commit();
     }
-    say(said);
+    say(chests.length ? T.chestFound : said);
   }, []);
 
   /** THE STANDARD MEETING before every game, level and road (lesson.ts, Meet.tsx): new words and orders first, each with its picture, then the play. */
@@ -391,7 +394,10 @@ export function QuestApp(): ReactNode {
     eng.current = e;
     e.setScale(0.6);
     e.start();
-    if (S().gender) goHub();
+    const pending = engageState().pendingChests;
+    if (S().gender && Array.isArray(pending) && pending.length) {
+      setChestQ(pending); setScreen("result");
+    } else if (S().gender) goHub();
     else { e.setScene(fullView(new TitleScene())); setScreen("title"); }
     (window as unknown as { __quest: unknown }).__quest = {
       music: musicState, copyNow: () => { commit(); flushMastery(); return copyNow(); }, play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true), launch: startGame, hub: goHub, engine: e,
@@ -646,15 +652,35 @@ export function QuestApp(): ReactNode {
             {league && <LeaguePanel say={say} onClose={() => { setLeague(false); hub.current?.setFrozen(false); }} />}
             {parent && <ParentPanel onClose={() => { setParent(false); hub.current?.setFrozen(false); }} />}
             {rest && <RestPanel onParent={() => { setRest(false); setParent(true); }} onClose={() => setRest(false)} />}
-            {screen === "result" && chestQ.length > 0 && (
-              <ChestReveal key={chestQ.length} grant={chestQ[0]} onOpen={() => { const c = openGrantedChest(chestQ[0]); say(T.chestOpen); return c; }}
-                onClose={(contents) => { if (contents.some((g) => g.type === "gear")) giveGear(); setChestQ((q) => q.slice(1)); }} />
+            {screen === "result" && chestQ.length > 0 && !meet && !forge && (
+              <ChestReveal key={chestQ.length} grant={chestQ[0]} revealed={engageState().revealed}
+                onOpen={() => {
+                  const state = engageState();
+                  const contents = state.revealed = openGrantedChest(chestQ[0]);
+                  flushEngage();
+                  const card = contents.find((g) => g.type === "card");
+                  const word = card && BY_ID[card.id];
+                  if (word) speakSpanish(word.es);
+                  else say(T.chestOpen);
+                  return contents;
+                }}
+                onClose={(contents) => {
+                  const state = engageState(), remaining = chestQ.slice(1);
+                  delete state.revealed;
+                  state.pendingChests = remaining;
+                  setChestQ(remaining);
+                  if (!remaining.length && !result) goHub();
+                  if (contents.some((g) => g.type === "gear")) giveGear();
+                  else if (remaining.length) say(T.chestFound);
+                  else if (result) say(result.said);
+                  flushEngage();
+                }} />
             )}
             {screen === "result" && chestQ.length === 0 && visitorOpen && visitor && (
               <VisitorPanel id={visitor} say={say} onClose={() => setVisitorOpen(false)} onGo={() => visitorGo(visitor)} />
             )}
             {letter && <Letter onClose={() => setLetter(false)} />}
-            {screen === "result" && result && (() => {
+            {screen === "result" && result && !chestQ.length && !visitorOpen && !letter && !meet && !forge && !picker && !shop && (() => {
               const onRoad = roadRef.current != null, adv = result.gameId === "aventura" && !onRoad, again = () => { const k = pathOf(result.gameId); if (k != null) startPath(k); else startGame(result.gameId, undefined, undefined, eng.current?.session?.level ?? 1); };
               const next = result.win && !onRoad && !missionRef.current && !returnVillage.current, back = () => (returnVillage.current ? enterVillage(returnVillage.current) : goHub());
               const big = (es: string, art: string, e: string, go: () => void) => <button className={`${btn} pal-next flex items-center gap-3 !rounded-[30px] bg-emerald-500 !px-6 !py-2 text-white ring-4 ring-white`} onClick={go}><Art n={art} px={72} e={e} /><span className="text-[30px]">{es}</span><span className="text-[34px]">▶</span></button>;
