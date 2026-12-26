@@ -60,6 +60,14 @@
 
 ## For Claude
 
+- **Closing sweep**. Prioritize the nine unanswered landscape cases in five games below. Check real tap locations first. Then fix the shared tutorial and confirmation strip. Check portrait text scaling in Simón, Zona and Invasores. Full counts and the 55 rows are at the end.
+
+- Final handoff on game build `58dfb7ac`. Start with the red rows at the end, then the intermittent issues here. A green final sample does not cancel a prior failure.
+- **Honda L2, original WebKit phone result** was `{"id":"honda","level":2,"ok":false,"bad":["ERROR ResizeObserver loop completed with undelivered notifications."],"rounds":8,"right":8,"noclip":0}`. Three isolated retries and one more in this closing pass each scored 8/8 without the notification. No observer in the game. I left shared resize code alone. See the three layout sites below. The separate shield timing fix passed three batches of 720 shots and does not resolve this layout fault.
+- **Phone preflight** in `scripts/qa/phone-check.cjs:419–425` still fails with `Preview is missing the voice manifest or picture atlas`. Its fixed `pictos/s5.webp` is absent. For the extra Honda check I used a temporary copy changing only that URL to the existing `pictos/s1100.webp`. Please select the sample from the live atlas manifest. The stock check is still red.
+- **WebKit GPU** during concurrent touch checks in Bombas and Invasores. Three pages in the same browser stalled with macOS GPU crash reports in `WebCore::GradientRendererCG::makeGradientBySampling`. Serial retries passed at 1/5/10. The final sweep isolates each page in its own browser. Check on an iPhone before releasing. These logs alone do not identify the canvas call responsible.
+- **Types** on this build. No `src/` diagnostics. 27 elsewhere in qa-tmp/dialogue-miss-audit.ts, qa-tmp/serve-qa-deny.ts, qa-tmp/solve.ts, scripts/link/voice-order.ts, scripts/sim-srs.ts, serve.ts and vercel-entry.ts. Bun unavailable here, used the local TypeScript and Vite binaries.
+
 - Parejas L8, portrait. `src/quest/draw.ts:134` splits on any slash. With `tiene` in `src/quest/data/vocab5000.json` line 1 the meaning "he / she has" became just "he" on the answer card. Keep the shared verb with its alternatives or use a complete first gloss. Affects every game using meaning().
 
 - Conecta R3, L7 portrait. In `src/quest/data/pics.txt` line 294 the blue embrace for *el consuelo* read as a sofa to me. I chose an adult with a child twice instead and lost. Suggest a close-up of one person consoling another, with faces and arms recognizable at 50 px.
@@ -154,6 +162,11 @@
 - The project type check reports errors outside src, including qa-tmp/dialogue-miss-audit.ts:6 (top-level await in a script). Run node_modules/.bin/tsc --noEmit -p . and check the project includes and script module settings separately.
 
 ## Pictures wanted
+
+- **Conecta** Show a consoling hand on a shoulder and the tearful face for *el consuelo*. At tile size the current embrace resembles furniture.
+- **Comecocos** A clear sibling pair with the brother highlighted for *hermano*. Avoid the near-identical two-children distractor.
+- **Selva** Show a runner breaking the finish tape for *ganó*, with the other runners visibly behind. A second victory scene on a podium in the same choice makes either answer plausible.
+- **Empuja** A freight star with a dark recessed rim that stands out from the gold floor and shows when a crate is centered.
 
 - **hamburguesa** A steaming cup of black coffee on a saucer for El café. The nearest existing pot (e-teapot) is ambiguous.
 
@@ -1716,3 +1729,82 @@ Considered larger pins, extra drains and powering the rescue bank from the chose
 ### arcoiris
 
 Considered taxing repeated casts, rotating the physical rack and shortening the recovery streak. Chose rotation. After two successes at one position the next required slot must move. Updated the strategy to follow the displayed position. Blind still takes physical left. Armored L1 left-only 2/500 wins before, 0/500 after. Kept the three pictures clear and added a temporary gold destination to the rainbow in transit. Both orientations show the route, easiest to see at 3 and 10. A comet replaces the fireplace at 8/10. 28 contracts and three serial WebKit tests passed. No FAST.
+
+
+## Closing check on 58dfb7ac
+
+One last pass after the 55 round-two entries, 15 learner reviews and five targeted changes. No further round. The first table records historical checks. The closing table records the last build only. A warning in an earlier review remains useful even if a later sample passed.
+
+**42 of 55 games** passed every closing column. Thirteen had flags. No score or gamepad failures. The 3,296 passing cases include 1,100 correct wins across 550 game-level pairs, 990 stress wins, 546 blind and 330 deliberately wrong runs with no wins, and 330 full gamepad wins. These samples cannot rule out a lucky guess. Bombas previously had one in 500. WebKit taps passed 165/165 upright and 156/165 sideways. Layout passed 313/330 game-level checks. Aventura's additional level menu was clean in six samples. Stretch passed 106/110 game-orientation groups.
+
+### Every closing flag
+
+- **WebKit, landscape**. No answer registered for Parejas 1 and 10 (two taps each), Carriles 1 and 5 (three each), Defensor 1/5/10 (no subsequent picture tap after the rescue input), Flipper 1 and Carrera 1 (five each). No wrong grade in the tap sweep. All nine stay red, including Flipper where the stock test tolerates no answer. Parejas maps a 720×1000 rectangle onto the canvas and Defensor starts with a fixed rescue point. Those assumptions may miss a shifted board. Confirm both by hand before attributing the misses to controls. For the others inspect the time from tap to contact and whether the vehicle or ball reaches the chosen target.
+- **Demo over pictures**. Zona upright 1/5/10 and sideways 5/10, 9.1% of samples. Invasores sideways 1, 16.7%. Shared padStart panel, described above.
+- **Clipped confirmation**. Landscape at (540,66) in Frases, Adivina and Crucigrama 1/5/10, Ahorcado 5 and 10. Inspect the shared success strip with a two-line meaning.
+- **Stretch**. Portrait Simón, Zona and Invasores reported text at 1.18× width, 99 px wide, on 1/5/10. Aventura L1 reported a 22 px coin at 0.58–1.00×. The cosine in platformer.ts:1406–1407 deliberately turns the coin edge-on. Kept this flag in the count. No landscape stretch flags.
+- **Outside the columns**. Original Honda L2 observer notification, broken phone preflight, parallel WebKit GPU stalls, cold audio, ambiguous pictures and non-source type errors remain recorded under For Claude. No physical iPhone or human listening was used. Sound checks measured events, playback and signal. The learner plays include simulated input. Empuja's screenshot-led routes only reached room two. The full wins there used a route planner.
+
+### How to read the last table
+
+Each pair is **upright boy without armor + sideways girl with full armor**. Bold fractions are shortfalls. Contract A ran 1–10, B–E ran 1/5/10 plus game-specific blind cases. The other columns cover 1/5/10. Stretch groups those three levels into one result per orientation. Layout used the 10-second inspector. Tap used isolated WebKit browsers. These two configurations do not cover every combination of armor, orientation and character.
+
+Temporary copies outside the repo set the inspector profiles, selected Aventura by world and level using four levels per world, and moved portrait-only launch taps for Buscaminas, Vuelo, Escalada and Defensor into the landscape viewport. The landscape launch points were (340,120), (370,210), the up button and (257,185) respectively. No failed row was replaced with a retry. The contract and inspector assertions stayed in place.
+
+| Game | Contract cases passed | Tap levels passed | Layout levels passed | Stretch groups passed |
+|---|---:|---:|---:|---:|
+| conecta | 31 + 31 | 3 + 3 | 3 + 3 | 1 + 1 |
+| parejas | 28 + 28 | 3 + **1/3** | 3 + 3 | 1 + 1 |
+| bandejas | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| aviones | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| piedras | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| simon | 28 + 28 | 3 + 3 | 3 + 3 | **0/1** + 1 |
+| frases | 28 + 28 | 3 + 3 | 3 + **0/3** | 1 + 1 |
+| ahorcado | 28 + 28 | 3 + 3 | 3 + **1/3** | 1 + 1 |
+| laberinto | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| empuja | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| escalada | 34 + 34 | 3 + 3 | 3 + 3 | 1 + 1 |
+| columnas | 34 + 34 | 3 + 3 | 3 + 3 | 1 + 1 |
+| pildoras | 34 + 34 | 3 + 3 | 3 + 3 | 1 + 1 |
+| carriles | 28 + 28 | 3 + **1/3** | 3 + 3 | 1 + 1 |
+| burbujas | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| adivina | 28 + 28 | 3 + 3 | 3 + **0/3** | 1 + 1 |
+| buscaminas | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| calle | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| deletrea | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| piramide | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| pompas | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| vuelo | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| bombas | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| defensor | 28 + 28 | 3 + **0/3** | 3 + 3 | 1 + 1 |
+| justa | 37 + 37 | 3 + 3 | 3 + 3 | 1 + 1 |
+| ladrillos | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| zona | 34 + 34 | 3 + 3 | **0/3** + **1/3** | **0/1** + 1 |
+| aventura | 28 + 28 | 3 + 3 | 3 + 3 | **0/1** + 1 |
+| barriles | 40 + 40 | 3 + 3 | 3 + 3 | 1 + 1 |
+| invasores | 37 + 37 | 3 + 3 | 3 + **2/3** | **0/1** + 1 |
+| neon | 37 + 37 | 3 + 3 | 3 + 3 | 1 + 1 |
+| bloques | 34 + 34 | 3 + 3 | 3 + 3 | 1 + 1 |
+| campanas | 37 + 37 | 3 + 3 | 3 + 3 | 1 + 1 |
+| gemas | 34 + 34 | 3 + 3 | 3 + 3 | 1 + 1 |
+| escuadron | 37 + 37 | 3 + 3 | 3 + 3 | 1 + 1 |
+| comecocos | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| tunel | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| selva | 34 + 34 | 3 + 3 | 3 + 3 | 1 + 1 |
+| flipper | 28 + 28 | 3 + **2/3** | 3 + 3 | 1 + 1 |
+| comando | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| meteoros | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| rayo | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| serpiente | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| honda | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| arcoiris | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| carrera | 34 + 34 | 3 + **2/3** | 3 + 3 | 1 + 1 |
+| misiles | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| modulo | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| ciempies | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| capsulas | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| nieve | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| tuberias | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| excava | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| hamburguesa | 28 + 28 | 3 + 3 | 3 + 3 | 1 + 1 |
+| crucigrama | 28 + 28 | 3 + 3 | 3 + **0/3** | 1 + 1 |
