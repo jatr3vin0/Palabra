@@ -58,3 +58,7 @@ Two taps in the same place erased 777 coins in a disposable profile. Confirmatio
 ## Album
 
 The album now starts at the most recent stop with collected cards. Tap a picture to hear it. Empty sets show the chest instead of thirty blank slots. Tested the longest word, 2,500 and 5,000 known words, both orientations, leaving and returning, and closing mid-game. The save survives. An unfinished round starts over.
+
+## Stops
+
+Three paintings replace the wall of locks. Green points to the next game or the open road. Tap the rewind control for earlier levels. Checked all 41 stops at 0, 1, 2 and 3 wins in both browsers and both orientations. The first sideways run caught the map controls over the station header. Both now clear those controls while a page is open.

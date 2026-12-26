@@ -12,7 +12,7 @@ const tests={
   gate:[],palace:['[aria-label=Armadura]'],village:[],settings:['[data-voice-speed]','.pal-card button:has-text("Mando")','.pal-card button:has-text("Borrar progreso")','dialog button:has-text("Volver")'],
   chest:['[aria-label=Abrir]','button:has-text("Genial")'],
   parent:[...('1234')].map(d=>'.pal-card button:text-is("'+d+'")').concat('[data-keep=page]'),
-  win:['[aria-label=Abrir]','button:has-text("Genial")'],lose:[],daily:[],album:['[data-album-prev]','[data-album-next]'],collection:['[data-collected]:first-of-type','[data-album-next]'],station:[],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:[]
+  win:['[aria-label=Abrir]','button:has-text("Genial")'],lose:[],daily:[],album:['[data-album-prev]','[data-album-next]'],collection:['[data-collected]:first-of-type','[data-album-next]'],station:['[data-game].pal-next'],road:[],cross:[],forge:[],bakery:[],letter:[],rest:[],missions:[],league:[],camino:[],picker:[]
 }
 async function main(){
  const b=await ({chromium,webkit})[engine].launch(),errors=[]
@@ -50,7 +50,7 @@ async function main(){
     await p.evaluate(([k,o])=>{
       const q=__quest,s=q.save(); s.gender=o==='l'?'girl':'boy';s.stage=1;s.coins=k==='shop'?0:340
       if(k==='full')s.gear={sword:8,shield:8,helmet:8,shoes:8,belt:8,breastplate:8}
-      q.setRoute(3);q.closeAll();q.hub()
+      q.setRoute(k==='station'?2:3);q.closeAll();q.hub()
     },[k,o])
     await p.waitForTimeout(350)
     await p.evaluate(k=>{

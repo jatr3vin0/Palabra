@@ -8,7 +8,7 @@ import { TitleScene } from "./hub";
 import { Card } from "./Card";
 import { GLASS_CSS, fitGlass, fullView, uiView } from "./full";
 import { MapScene, PALACE_STOP } from "./map";
-import { countWin, nextStep, shows, winsAt, type Next } from "./loop";
+import { countWin, nextLevel, nextStep, shows, winsAt, type Next } from "./loop";
 import { Guards } from "./Guards";
 import { paintHero, POSES, warmHero } from "./hero";
 import { ResultPage, type Door } from "./ResultPage";
@@ -483,6 +483,8 @@ export function QuestApp(): ReactNode {
     .sort((a, b) => (s.last[a.id] ?? 0) - (s.last[b.id] ?? 0))
     .slice(0, 4);
   const onPath = screen === "play" && pathRun;
+  const showHubControls = screen === "hub" && station == null && barrier == null && !shop && !path && !missionsOpen &&
+    !settings && !cross && !celeste && !meet && !daily && !world && !album && !parent && !league && !rest && !picker && !letter;
   const exitGame = () => { stopSpeaking(); goHub(); };
 
   return (
@@ -589,10 +591,10 @@ export function QuestApp(): ReactNode {
             )}
 
             {/* ------------------------------------------------ HUB HUD */}
-            {screen === "hub" && station == null && barrier == null && !shop && !path && !missionsOpen && !settings && !cross && !celeste && !meet && !daily && !world && (
+            {showHubControls && (
               <Joystick size={132} className="bottom-[78px] left-3" onChange={(x, y) => hub.current?.setStick(wide ? -x : y)} />
             )}
-            {screen === "hub" && (
+            {showHubControls && (
               <>
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <Pill>🪙 {s.coins}</Pill>
@@ -611,9 +613,7 @@ export function QuestApp(): ReactNode {
                   <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-amber-700 shadow" title="millas">🥾 {Math.round(engageState().miles)}</div>
                   {engageState().ws.n > 0 && <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-red-600 shadow" title="semanas">🔥 {engageState().ws.n}</div>}
                 </div>
-                {station == null && barrier == null && !shop && !path && !missionsOpen && !settings && !cross && !celeste && !world && (
-                  <div className="absolute bottom-4 left-[170px] right-3 flex justify-end [[data-wide]_&]:justify-center"><NextButton go={doNext} /></div>
-                )}
+                <div className="absolute bottom-4 left-[170px] right-3 flex justify-end [[data-wide]_&]:justify-center"><NextButton go={doNext} /></div>
               </>
             )}
 
@@ -764,6 +764,7 @@ export function QuestApp(): ReactNode {
               const i = station, st = STATIONS[i], pr = stationProgress(i), games = stationGames(st), vil = STATION_VILLAGE[st.id];
               const close = () => { setStation(null); hub.current?.setFrozen(false); stopSpeaking(); };
               const go = (game: string, level: number) => playAt(i, game, level);
+              const next = nextStep(), ready = canTravelOn(i);
               return (
                 <div className="absolute inset-x-3 bottom-3 z-20 max-h-[96%] overflow-y-auto rounded-[28px] bg-white/97 p-4 shadow-2xl">
                   <div className="flex items-center gap-3">
@@ -784,26 +785,38 @@ export function QuestApp(): ReactNode {
                   <div className="mt-2 grid gap-2 [[data-wide]_&]:grid-flow-col [[data-wide]_&]:auto-cols-fr">
                     {games.map((gid) => {
                       const gd = GAME_BY_ID[gid]; if (!gd) return null;
+                      const level = nextLevel(i, gid), active = next.kind === "game" && next.i === i && gid === next.game;
+                      const stars = (lv: number) => S().cleared?.[stationLevelKey(st.id, gid, lv)] ?? 0;
+                      const replay = Array.from({ length: LEVELS }, (_, k) => k + 1).filter((lv) => lv !== level && (lv === 1 || stars(lv - 1)));
                       return (
-                        <div key={gid} className="rounded-2xl bg-slate-50 p-2">
-                          <div className="flex items-center gap-2 text-[22px] font-extrabold text-slate-800"><Art n={`icon-${gid}`} px={48} e={gd.icon} /><span className="min-w-0 leading-tight"><span className="block truncate">{gd.name.es}</span><Gloss en={gd.name.en} className="truncate !text-[17px]" /></span></div>
-                          <div className="mt-1 grid grid-cols-5 gap-1.5">
-                            {Array.from({ length: LEVELS }).map((_, n) => {
-                              const lv = n + 1, stars = S().cleared?.[stationLevelKey(st.id, gid, lv)] ?? 0, open = lv === 1 || (S().cleared?.[stationLevelKey(st.id, gid, lv - 1)] ?? 0) > 0;
-                              return (
-                                <button key={lv} disabled={!open} aria-label={`Nivel ${lv}`} className={`pointer-events-auto h-[88px] rounded-xl text-[30px] font-extrabold shadow ${open ? "bg-white text-slate-800 active:scale-95" : "bg-slate-200 text-slate-400"}`} onClick={() => go(gid, lv)}>
-                                  {open ? lv : "🔒"}<div className="-mt-1 text-[18px] leading-none text-amber-400">{stars ? "★".repeat(stars) : ""}</div>
-                                </button>
-                              );
-                            })}
-                          </div>
+                        <div key={gid} className="min-w-0 rounded-3xl bg-indigo-50 p-2">
+                          <button data-game={gid} data-level={level} className={`pointer-events-auto flex w-full items-center gap-3 rounded-3xl p-3 shadow-md active:scale-95 [[data-wide]_&]:flex-col ${active ? "pal-next bg-emerald-600 text-white" : "bg-white text-indigo-950"}`} onClick={() => go(gid, level)}>
+                            <Art n={`icon-${gid}`} px={126} e={gd.icon} />
+                            <span className="min-w-0 flex-1 [[data-wide]_&]:w-full">
+                              <Fit text={gd.name.es} max={31} min={21} className="font-extrabold leading-tight" />
+                              {S().immersion < 2 && <span data-en className="block"><Fit text={gd.name.en} max={21} min={16} className="font-semibold leading-tight" /></span>}
+                            </span>
+                            <span className={`rounded-full px-5 py-1 text-[26px] font-extrabold ${active ? "bg-amber-300 text-indigo-950" : "bg-indigo-100"}`}>{level}/{LEVELS} ▶</span>
+                          </button>
+                          {replay.length > 0 && (
+                            <details className="pointer-events-auto mt-2">
+                              <summary className="flex min-h-[88px] cursor-pointer items-center justify-center gap-3 rounded-2xl bg-white text-[24px] font-extrabold text-indigo-900" onClick={() => speakSpanish("Otra vez")}>
+                                <Art n="e-rewind" px={52} /> Otra vez
+                              </summary>
+                              <div className="mt-2 grid grid-cols-5 gap-2 [[data-wide]_&]:grid-cols-4">
+                                {replay.map((lv) => <button key={lv} aria-label={`Nivel ${lv}`} className="min-h-[88px] rounded-xl bg-white text-[28px] font-black text-indigo-950 shadow active:scale-95" onClick={() => go(gid, lv)}>
+                                  {lv}<div className="text-[20px] leading-none text-amber-500">{"★".repeat(stars(lv))}</div>
+                                </button>)}
+                              </div>
+                            </details>
+                          )}
                         </div>
                       );
                     })}
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {vil && <button className={BTN2} onClick={() => { close(); enterVillage(vil); }}>🏘️ Explorar</button>}
-                    {i < STATION_COUNT - 1 && <button className={`${btn} bg-emerald-500 text-white`} onClick={() => { setStation(null); setBarrier(i); say(canTravelOn(i) ? T.roadReady : T.roadClosed); }}>🏃 Camino</button>}
+                    {i < STATION_COUNT - 1 && <button className={ready ? BTN1 + " pal-next" : BTN2} onClick={() => { setStation(null); setBarrier(i); say(canTravelOn(i) ? T.roadReady : T.roadClosed); }}>{ready ? "🏃" : "🔒"} Camino</button>}
                     <button className={BTN2} onClick={close}>Volver</button>
                   </div>
                 </div>
