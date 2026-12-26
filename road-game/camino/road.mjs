@@ -299,8 +299,12 @@ function portal(main    ,gates             ,setup            ,finish         ){
     painter.prop(c,'lamp',76,90,s.t);c.restore()
    }
    if(clear>0){
-    const size=128+clear*205
-    c.save();c.globalAlpha=clear;c.translate(W/2,portalEye+152)
+    // Bring the guide down below the progress marks, beside the
+    // pilgrim only after the final answer has landed.
+    const arrival=s.phase==='exit'?portalEase(age/.72):0
+    const size=128+clear*99+arrival*77
+    const offset=(s.pick>0?-1:1)*177*arrival
+    c.save();c.globalAlpha=clear;c.translate(W/2+offset,portalEye+246+arrival*208)
     painter.prop(c,'boulder',size*1.55,size*.55,s.t)
     c.translate(0,-size*.43)
     painter.prop(c,'cast:evangelista',size*.8,size,s.t);c.restore()
@@ -5050,8 +5054,12 @@ function sideView(c                         ,g                            ,W    
    poly('#1b203a',x,y,x+d*8*size,y+size,x+d*9*size,y-size*4,x,y-4*size,x-d*size*.25,y-size*2)
   }
   still=false;
-  if(s.room===0)for(let i=0;i<6;i++){
+  // The cascade belongs to the river below the three lanterns.
+  // The other mountain paths share this camera but have no river here.
+  if(s.level===3&&s.room===0)for(let i=0;i<6;i++){
    const x=X(19+2*i),y=Y(6.4+i);
+   if(x>W||x+size*2.4<0||y>H||y+size*12<0)continue
+   if(painter?.pool(c,x,y,size*2.4,12*size,size,cx*size,t*2.8,'water'))continue
    box(x,y,size*2.4,H,'#367ca7');line('#8ee8ea',3,x,y,x+size*2.4,y);
    for(let j=0;j<4;j++)box(x+size*(.2+j*.48),y+size*((t*3+j)%3),2,size,'#66dce3')
   }
