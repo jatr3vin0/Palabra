@@ -71,6 +71,8 @@ Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves a
 
 - B7 fixed. The two white dates still passed the picture filter. On 11 the first two calendars now face ordinary objects. Exclude lookalike calendar and dial pairs from the whole road, tunnels and final landings. B1 follow-up uses actual previous answers, so marking a preview seen cannot spend the free try. All 976 store cases and the four shared matches passed.
 
+- B8 fixed. The breakable near *adulto* waited for impact. It now pulses the amber hold control ahead of contact. Rings mark the pushing side and destination. B4 checks now also recover 11, 13, 14, 17, 19, 22, 23, 25, 26 and 29 by following the controls from below. On 16 the fresh sideways run stalled at the first tunnel at 70 s. Moving the arches closer on all roads restored that run (273 s) and 01 (202 s), 118/118 decisions accounted for.
+
 ### Round three · Eight journeys before the independent review
 
 All 320 road visits finished. Of 18,958 decisions, 3,725 were intentional misses. The 18,958 grades agreed, with no unrecognized requests or console errors. The player skipped 961 of 9,576 jumps. On the last attempt at each target, 7,010 of 7,808 were right. This measures immediate recognition, not next-day recall.
