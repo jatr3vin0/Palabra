@@ -536,3 +536,17 @@ assert(rescues>=14)
  for(let i=0;i<420&&!s.n;i++)g.step(1/120,Math.sign(g.goal()[0]-s.x))
  assert.equal(s.n,1,'one tap to the bird')
 }
+
+// A first hand after the word pair is still a hand. A child holding
+// the other direction can take the statue at "en vano" with one tap.
+for(const held of [true,false])for(const dir of [-1,1]){
+ const g=run(entries.find(c=>c.id===37),1,()=>{}),s=g.s
+ s.paired=s.engaged=true
+ s.n=4;s.phase=0;s.z=length*4+7.15;s.x=dir*2.56
+ const lives=s.lives
+ assert.equal(g.goal().art,'statue')
+ if(!held)g.down()
+ for(let i=0;i<240&&!s.phase;i++)g.step(1/120,dir,held)
+ assert.ok(s.pushing,'reach statue from '+dir)
+ assert.equal(s.lives,lives)
+}
