@@ -1,5 +1,5 @@
 import {response} from './effects.ts'
-import {robe} from './costume.ts';
+import {robe,waving} from './costume.ts';
 import {caption,status,signFilter,safeTop,TALL,skyLight,ink,world,objectiveScale,painter} from './art.ts';
 import {platform} from './side.ts';
 import {clamp} from './route.ts';
@@ -215,7 +215,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    for(let i=0;i<5;i++)box(X(60),Y(12-2*i),6*size,1.87*size,'#686080',6)
   }
   if(s.room===1)for(let j=0;j<40;j++)line(brown,size*.32,X(43+j*.5),Y(9*(1-(j/40)**2)),X(43+(j+1)*.5),Y(9*(1-((j+1)/40)**2)));
-  if(s.room===3&&!s.steady){c.beginPath();c.rect(X(89),Y(7.7),size*4,size*.7);if(!painter?.solid(c,g.main?.level??0,'#8a5a3a',size,X(89),Y(7.7)))box(X(89),Y(7.7),size*4,size*.7,brown)}
+  if(s.room===3&&!s.steady){c.beginPath();c.rect(X(89),Y(7.7),size*4,size*.7);if(!painter?.solid(c,s.level,'#8a5a3a',size,X(89),Y(7.7)))box(X(89),Y(7.7),size*4,size*.7,brown)}
  }else
  if(s.palace){
   box(0,0,W,H,'#413654');

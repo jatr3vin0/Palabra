@@ -404,7 +404,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
  }
  dawn(c,w,h,h*.22,s.z,river)
  if(world('road',c,w,h,g,true,{...ink(c),sign:caption,top:safeTop(w,h),veil:(color:string,on:boolean,much:number)=>veil(c,w,h,color,on,much),hero:dress.paint?(x:number,y:number,k:number,t:number,wet:boolean)=>rearHero(c,s,x,y,k,t,wet):null}))return
- const horizon=h*(painter&&h>w?.25:.16),rise=Math.max(0,headroom(w,h,u,.012)-(h*.81-(s.y+(river?s.liftY:0))*u)),deep=h*.81-horizon+rise,land=!!painter?.far(c,w,horizon+deep*.155,main.level,s.room||0,s.x*w*.02)
+ const horizon=h*(painter&&h>w?.25:.16),rise=Math.max(0,headroom(w,h,u,.012)-(h*.81-(s.y+(river?s.liftY:0))*u)),deep=h*.81-horizon+rise,land=!!painter?.far(c,w,horizon+deep*.155,main.level,0,s.x*w*.02)
  if(!land){
  oval(.73*w,horizon*.8,u*.68,u*.68,'#ffdda0')
  for(let i=0;i<16;i++){

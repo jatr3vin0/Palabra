@@ -16,7 +16,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(maze){const dawn=c.createLinearGradient(0,0,0,H*.4);dawn.addColorStop(0,'#9b5371');dawn.addColorStop(.8,'#ffc37c');c.fillStyle=dawn;c.fillRect(0,0,W,H*.45)}
  if(wet){const mist=c.createLinearGradient(0,0,0,sky*2);mist.addColorStop(0,'#406885');mist.addColorStop(1,'#c9e9dd');c.fillStyle=mist;c.fillRect(0,0,W,sky*2)}
  const bend=(d:number)=>Math.sin(d*.063)*1.2+Math.sin(d*.13)*.52;
- const painted=land&&!s.well&&painter!.far(c,W,s.front?H*.47:sky+H*.075,s.level,s.room||0,(bend(z+30)-bend(z))*W*.05+s.x*W*.012)
+ const painted=land&&!s.well&&painter!.far(c,W,s.front?H*.47:sky+H*.075,s.level,0,(bend(z+30)-bend(z))*W*.05+s.x*W*.012)
  // out of the mine: the green land grows out of the dark, no cut
  if(painted&&s.mine&&z>560){c.save();c.globalAlpha=clamp((z-560)/24,0,1);painter!.far(c,W,sky+H*.075,s.level,98,0);c.restore()}
  if(!painted){

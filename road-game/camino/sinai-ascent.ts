@@ -11,8 +11,11 @@ export function ascent(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
   {bottom:8.65,height:9.55,strength:1.25,phase:Math.PI/2}
  ]
  function wind(height=s.y){
-  const band=windMarkers.findLast(marker=>height>=marker.bottom)
-  return band?Math.sin(2*s.t+band.phase)*band.strength:0
+  for(let i=windMarkers.length-1;i>=0;i--){
+   const band=windMarkers[i]
+   if(height>=band.bottom)return Math.sin(2*s.t+band.phase)*band.strength
+  }
+  return 0
  }
  const platforms=()=>[
   [4,0,8],[2,1.8-s.weight,2.6],[4,3.6+s.weight,3],[5.8,5.4,2.7],[4,7.2,3],[2.2,9,2.8],[4,10.8,3.2]]

@@ -6806,7 +6806,7 @@ function sideView(c                         ,g                            ,W    
    for(let i=0;i<5;i++)box(X(60),Y(12-2*i),6*size,1.87*size,'#686080',6)
   }
   if(s.room===1)for(let j=0;j<40;j++)line(brown,size*.32,X(43+j*.5),Y(9*(1-(j/40)**2)),X(43+(j+1)*.5),Y(9*(1-((j+1)/40)**2)));
-  if(s.room===3&&!s.steady){c.beginPath();c.rect(X(89),Y(7.7),size*4,size*.7);if(!painter?.solid(c,g.main?.level??0,'#8a5a3a',size,X(89),Y(7.7)))box(X(89),Y(7.7),size*4,size*.7,brown)}
+  if(s.room===3&&!s.steady){c.beginPath();c.rect(X(89),Y(7.7),size*4,size*.7);if(!painter?.solid(c,s.level,'#8a5a3a',size,X(89),Y(7.7)))box(X(89),Y(7.7),size*4,size*.7,brown)}
  }else
  if(s.palace){
   box(0,0,W,H,'#413654');
@@ -8127,7 +8127,7 @@ function vista(c                         ,g                       ,W       ,H   
  if(maze){const dawn=c.createLinearGradient(0,0,0,H*.4);dawn.addColorStop(0,'#9b5371');dawn.addColorStop(.8,'#ffc37c');c.fillStyle=dawn;c.fillRect(0,0,W,H*.45)}
  if(wet){const mist=c.createLinearGradient(0,0,0,sky*2);mist.addColorStop(0,'#406885');mist.addColorStop(1,'#c9e9dd');c.fillStyle=mist;c.fillRect(0,0,W,sky*2)}
  const bend=(d       )=>Math.sin(d*.063)*1.2+Math.sin(d*.13)*.52;
- const painted=land&&!s.well&&painter .far(c,W,s.front?H*.47:sky+H*.075,s.level,s.room||0,(bend(z+30)-bend(z))*W*.05+s.x*W*.012)
+ const painted=land&&!s.well&&painter .far(c,W,s.front?H*.47:sky+H*.075,s.level,0,(bend(z+30)-bend(z))*W*.05+s.x*W*.012)
  // out of the mine: the green land grows out of the dark, no cut
  if(painted&&s.mine&&z>560){c.save();c.globalAlpha=clamp((z-560)/24,0,1);painter .far(c,W,sky+H*.075,s.level,98,0);c.restore()}
  if(!painted){
@@ -9896,7 +9896,7 @@ function paintRoad(c                         ,g                              ,ma
  }
  dawn(c,w,h,h*.22,s.z,river)
  if(world('road',c,w,h,g,true,{...ink(c),sign:caption,top:safeTop(w,h),veil:(color       ,on        ,much       )=>veil(c,w,h,color,on,much),hero:dress.paint?(x       ,y       ,k       ,t       ,wet        )=>rearHero(c,s,x,y,k,t,wet):null}))return
- const horizon=h*(painter&&h>w?.25:.16),rise=Math.max(0,headroom(w,h,u,.012)-(h*.81-(s.y+(river?s.liftY:0))*u)),deep=h*.81-horizon+rise,land=!!painter?.far(c,w,horizon+deep*.155,main.level,s.room||0,s.x*w*.02)
+ const horizon=h*(painter&&h>w?.25:.16),rise=Math.max(0,headroom(w,h,u,.012)-(h*.81-(s.y+(river?s.liftY:0))*u)),deep=h*.81-horizon+rise,land=!!painter?.far(c,w,horizon+deep*.155,main.level,0,s.x*w*.02)
  if(!land){
  oval(.73*w,horizon*.8,u*.68,u*.68,'#ffdda0')
  for(let i=0;i<16;i++){
@@ -10018,8 +10018,11 @@ function ascent(main    ,emit                        ,finish         ){
   {bottom:8.65,height:9.55,strength:1.25,phase:Math.PI/2}
  ]
  function wind(height=s.y){
-  const band=windMarkers.findLast(marker=>height>=marker.bottom)
-  return band?Math.sin(2*s.t+band.phase)*band.strength:0
+  for(let i=windMarkers.length-1;i>=0;i--){
+   const band=windMarkers[i]
+   if(height>=band.bottom)return Math.sin(2*s.t+band.phase)*band.strength
+  }
+  return 0
  }
  const platforms=()=>[
   [4,0,8],[2,1.8-s.weight,2.6],[4,3.6+s.weight,3],[5.8,5.4,2.7],[4,7.2,3],[2.2,9,2.8],[4,10.8,3.2]]
@@ -15317,7 +15320,7 @@ function hourAct(...args                         ){
    ropeDir=s.x<7.02?1:-1
    ropeX=clamp(s.x+ropeDir*.71,.62,8.81)
    ropeTime=ropeSpent?0:.62
-   ropeTarget=ropeDir>0?rocks33.findIndex(p=>p.x>ropeX+.06):rocks33.findLastIndex(p=>p.x<ropeX-.06)
+   ropeTarget=ropeDir>0?rocks33.findIndex(p=>p.x>ropeX+.06):rocks33.reduce((last,p,i)=>p.x<ropeX-.06?i:last,-1)
    if(ropeTarget<0)ropeTarget=ropeDir>0?4:0
    if(ropeTime>0&&!warnedRope){
     warnedRope=true;note('¡Agarra! '+ropeCaption());emit('callout','¡Agarra! '+ropeCaption())
@@ -20945,7 +20948,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
 
  function scenery(c                         ,w       ,h       ){
   c.save();c.beginPath();c.rect(0,0,w,h);c.clip();world("begin",c,w,h,course.id)
-  if(extra&&'renderStage' in extra)extra.renderStage(c,w,h);else if(extra&&'targets' in extra)extra.draw(c,w,h);else if(extra&&'k' in extra)drawPassage(c,extra,s,w,h);else if(side)sideView(c,game,w,h);else vista(c,game,w,h)
+  if(extra&&'renderStage' in extra)extra.renderStage(c,w,h);else if(extra&&'targets' in extra)extra.draw(c,w,h);else if(extra&&'k' in extra&&'index' in extra)drawPassage(c,extra,s,w,h);else if(side)sideView(c,game,w,h);else vista(c,game,w,h)
   world("flush",c);c.restore()
  }
  // ---- full frame: scene changes, the coach and the small signs ----------------------------------

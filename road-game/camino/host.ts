@@ -661,7 +661,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
 
  function scenery(c:CanvasRenderingContext2D,w:number,h:number){
   c.save();c.beginPath();c.rect(0,0,w,h);c.clip();world("begin",c,w,h,course.id)
-  if(extra&&'renderStage' in extra)extra.renderStage(c,w,h);else if(extra&&'targets' in extra)extra.draw(c,w,h);else if(extra&&'k' in extra)drawPassage(c,extra,s,w,h);else if(side)sideView(c,game,w,h);else vista(c,game,w,h)
+  if(extra&&'renderStage' in extra)extra.renderStage(c,w,h);else if(extra&&'targets' in extra)extra.draw(c,w,h);else if(extra&&'k' in extra&&'index' in extra)drawPassage(c,extra,s,w,h);else if(side)sideView(c,game,w,h);else vista(c,game,w,h)
   world("flush",c);c.restore()
  }
  // ---- full frame: scene changes, the coach and the small signs ----------------------------------

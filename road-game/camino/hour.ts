@@ -51,7 +51,7 @@ export function hourAct(...args:Parameters<typeof scene>){
    ropeDir=s.x<7.02?1:-1
    ropeX=clamp(s.x+ropeDir*.71,.62,8.81)
    ropeTime=ropeSpent?0:.62
-   ropeTarget=ropeDir>0?rocks33.findIndex(p=>p.x>ropeX+.06):rocks33.findLastIndex(p=>p.x<ropeX-.06)
+   ropeTarget=ropeDir>0?rocks33.findIndex(p=>p.x>ropeX+.06):rocks33.reduce((last,p,i)=>p.x<ropeX-.06?i:last,-1)
    if(ropeTarget<0)ropeTarget=ropeDir>0?4:0
    if(ropeTime>0&&!warnedRope){
     warnedRope=true;note('¡Agarra! '+ropeCaption());emit('callout','¡Agarra! '+ropeCaption())
