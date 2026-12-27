@@ -72,6 +72,11 @@ The owner's new rhythm replaces the old three-hearings target. The earlier round
 | 18 | 16 | 146.03 | 6.57 / 6.60 | 17.52–18.64 |
 | 19 | 16 | 145.79 | 6.60 | 18.02–18.64 |
 | 20 | 16 | 146.03 | 6.60 / 6.57 | 16.80–18.71 |
+| 21 | 16 | 146.65 | 6.57 / 6.60 | 18.02–18.64 |
+| 22 | 16 | 145.79 | 6.57 / 6.60 | 17.46–18.88 |
+| 23 | 16 | 145.79 | 6.57 / 6.60 | 16.63–19.17 |
+| 24 | 16 | 145.99 | 6.60 | 17.23–18.74 |
+| 25 | 16 | 145.79 | 6.63 | 16.86–19.17 |
 <!-- timing -->
 
 The first three were filmed twice. I would replay the feather jumps and dove release, the raft slalom with ducklings and the cart splashing over the bank. The long blank roof stretches needed that second pass. On 04 the dog launches you up the cliff. On 05 the orchard gives way to the opening shutters.
@@ -81,6 +86,8 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 11–15 · Calendar choices face different objects. The bell, vineyard, moonlit fountain and climb now flow back from the middle flight without a white flash on all roads. Basket and grapes pulse at the chain on 13. Water drops lead toward the jug on 14.
 
 16–20 · The hold warning precedes the block. Boots and cloth follow the recovery arcs on 17 and 19. The chain guards and the fires turning to flowers on 20 read well in motion. The torch rows on 17 still repeat.
+
+21–25 · C4 fixed. I still saw the hospital under the drapes. A sick witness now sits up at the delivery and the scales settle. The star in the cave compresses beneath a shaft of light. The brighter edge helps in fog and at the inn. The market is still busy.
 
 ## Earlier check before the action rhythm
 
