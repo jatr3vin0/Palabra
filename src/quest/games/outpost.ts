@@ -843,7 +843,9 @@ export function outpost(c: GameCtx, radio = false) {
     update,
     solve,
     move(p: Pt) {
-      if (down) steer(p);
+      // The next delivery disarms continuous fire. It must not release
+      // the finger that is still steering across the change of wave.
+      if (c.ptr.down) steer(p);
     },
     down(p: Pt) {
       steer(p);
@@ -865,6 +867,13 @@ export function outpost(c: GameCtx, radio = false) {
         shoot();
         if (charge && Math.abs(x - aim) > 60) queuedShot = true;
       }
+    },
+    cancel() {
+      down = queuedShot = docking = false;
+      tracked = undefined;
+      selected = -1;
+      hover = 0;
+      aim = x;
     },
     up() {
       down = false;
