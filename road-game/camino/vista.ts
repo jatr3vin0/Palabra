@@ -324,6 +324,23 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   else place(side*4.1,0,v-z,1.25,()=>draw('wheat'))
  }
  for(const p of pickups)if(!p.taken&&p.art!=='ramp'){
+  if(p.art==='feather'||p.art==='duckling'){
+   if(!painter||!s.paired||s.picking||p.z-z<.12)continue
+   const duck=p.art==='duckling'
+   place(g.flockX(p),p.h+.095*Math.sin(5*t+p.z),p.z-z,1,()=>{
+    c.save()
+    if(duck){
+     for(let j=1;j<=3;j++)oval(-j*18,-2+j*2,14,4,'#a8f8ffff')
+     if(Math.cos(t*1.9+p.z)<0)c.scale(-1,1)
+    }else{
+     c.rotate(.43*Math.sin(t*3+p.z))
+     c.shadowColor='#fff388';c.shadowBlur=9
+    }
+    painter!.prop(c,duck?'duck':'feather',duck?85:48,duck?71:55,t)
+    c.restore()
+   })
+   continue
+  }
   if(p.art==='roller'){
    if(s.paired&&painter){
     if(!s.quiet)place(2.5*Math.sin(s.enemyTime*2.8+p.z+s.seed*.3),.05,p.z-z,1,()=>{
@@ -349,6 +366,24 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   place(pos,p.h-(log?logSink(p.z,t)*.3:0),p.z-z,1,()=>draw(p.art.endsWith('Gem')?'shard':p.art,t));
   if(p.art==='raft'&&p.z>=280)place(-pos,0,p.z+3-z,1,()=>draw('raft',t));
   if(log&&logSink(p.z,t)>.38)place(pos,0,p.z-z,1,()=>{for(let j=-2;j<=2;j++)oval(31*j,-12-9*Math.sin(t*9+j),8,4,'#c3f4ee')})
+ }
+ if(s.paired&&painter&&s.level<2&&s.flock&&!s.picking){
+  const age=t-s.catchAt
+  if(wet){
+   for(let j=0;j<Math.min(4,s.flock);j++){
+    const side=j%2?-1:1
+    place(s.x+side*(.81+j*.19),.09+.06*Math.sin(6*t+j),.74+(j>>1)*1.22,.57,()=>{
+     c.scale(side,1);painter!.prop(c,'duck',88,72,t)
+    })
+   }
+  }else if(age<1.45){
+   for(let j=0;j<Math.min(4,s.flock);j++){
+    const side=j%2?-1:1
+    place(s.x+side*(.65+age*(1+j*.5)),1.15+age*1.1+s.y,1+age*4+j*.57,.65,()=>{
+     c.scale(side,1);painter!.prop(c,'dove',104,73+19*Math.sin(17*t+j),t)
+    })
+   }
+  }
  }
  if(wet){
   if(s.shot&&s.carry==='bread'){const f=1-s.shot/1.4;place(s.aim,1+3*Math.sin(f*Math.PI),f*6,.77,()=>draw('bread'))}

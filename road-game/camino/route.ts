@@ -19,7 +19,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  const wet=course.id===1;
  const maze=course.id===4;
  const wall=course.id===11;
- const s={parryAt:-9,sample:"",sampleUntil:0,picking:false,paired:false,engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
+ const s={flock:0,catchAt:-10,parryAt:-9,sample:"",sampleUntil:0,picking:false,paired:false,engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
   shards:0,deaths:0,done:false,carry:'',effect:'',fx:0,slow:0,mask:0,loft:0,hop:0,awarded:0,pickedCoins:0,secret:0,workshop:false,well:false,planks:0,
   recall:false,notice:'',note:0,reported:[] as (boolean|null)[],footprints:[] as number[][]};
  limitHearts(s,send,course.id===4?2:Infinity)
@@ -35,6 +35,19 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   const right=0,sign=(Math.imul(i+seed,2654435761)>>>8)&1?1:-1;
   for(let j=0;j<4;j++)pickups.push({z:i*length+1.1+j*1.5,x:sign*(3-j)*.46+right*j/3,art:'coin',h:.35,taken:false});
  }
+ // Optional skill trails. Leap through the high feathers over the town,
+ // then weave across the current to gather the ducklings on the next road.
+ if(course.id<2)for(let i=0;i<course.words.length;i++){
+  const x=(((i+seed)*7)%3-1)*1.5
+  if(!wet){
+   const leap=course.words[i][3].find(p=>p.move==='jump')
+   if(leap||i%2===0){
+    const d=leap?leap.z-1.3:6.5
+    for(let j=-1;j<=1;j++)pickups.push({z:i*length+d+j*1.3,x:leap?.x??x,art:'feather',h:j?1.32:1.84,taken:false})
+   }
+  }else if(i>0&&i%2===0)pickups.push({z:i*length+5.5,x,art:'duckling',h:.14,taken:false})
+ }
+ const flockX=(p:typeof pickups[number])=>p.art==='duckling'?p.x+(.32+.035*s.n)*Math.sin(s.clock*1.9+p.z):p.x
  const total=pickups.filter(p=>p.art==='coin').length;
  let solidContact:(typeof pickups)[number]|undefined
  function task(){return course.words[s.n]}
@@ -485,7 +498,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   if(b&&reaching===b)hold=true
   if(auto&&d>=b.z-1.2&&Math.abs(s.x-b.x)<1)hold=true
   for(const p of pickups){
-   const px=wet&&(p.art==='buoyShard'||p.art==='raft')?ferry(Math.floor(p.z/28),p.z%28,s.clock):p.x;
+   const px=wet&&(p.art==='buoyShard'||p.art==='raft')?ferry(Math.floor(p.z/28),p.z%28,s.clock):flockX(p);
    if(!p.taken&&p.art==='roller'&&Math.abs(p.z-s.z)<.54&&Math.abs(s.x)<2&&s.y<.65&&!s.quiet&&Math.abs(s.x-Math.sin((s.paired?s.enemyTime:s.clock)*2.8+p.z+seed*.3)*2.5)<1.05){
     p.taken=true
     // A low marble roller carries the cart up the parapet. Keep
@@ -517,6 +530,13 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
     case 'raft':if(!wet||!s.boat)continue;collect(1);flash('¡A bordo! +1');break
     case 'log':if(s.y<.25&&logSink(p.z,s.clock)>.6){s.dive=.64;s.slow=.9;send('water')}else collect(1);break;
     case 'debris':if(s.y<.45&&!s.mount){if(!contact('Restos · Salta para evitarlos',p.z))return;s.slow=1.3}else collect(2);break;
+    case 'feather':case 'duckling':
+     if(!s.paired||Math.abs(s.y+.49-p.h)>.75)continue
+     s.flock++;s.catchAt=s.clock
+     if(wet)send('splash')
+     else if(s.flock%3===0)send('gem')
+     collect(wet?3:s.flock%3===0?2:1)
+     break
     case 'coin':if(s.y>1.15)continue;s.pickedCoins++;collect(1);break;
     case 'crate':case 'stump':if(s.y>1.1)continue;
      if(s.y<.2&&!s.brake&&!hold&&!s.slam&&!s.mask){
@@ -652,5 +672,5 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(s.n===course.words.length-1||s.timeTrial&&s.n===18){s.done=true;settleCoins(s);send('win');return}
    s.ferry=false;s.tiny=false;s.pushing=false;s.wave=0;s.cart=false;s.n++;s.inPocket=false;s.hunt=s.sprint=s.held=0;s.phase=0;s.drained=s.mount=false;s.shot=s.dive=0;s.workshop=false;s.mask=0;s.footprints=[];reveal()
  }
- return {s,courseWords:course.words,bypass,raftX,petal,rain,wind,seal,prides,paw,hint,pickups,task,goal,step,jump,down,reveal,total};
+ return {s,flockX,courseWords:course.words,bypass,raftX,petal,rain,wind,seal,prides,paw,hint,pickups,task,goal,step,jump,down,reveal,total};
 }

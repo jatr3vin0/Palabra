@@ -8,7 +8,7 @@ export type Zone={name:string,width:number,spawn:number[],shelves:number[][],pit
 export type SidePath={id:number,name:string,start:string,world:string,sections:Zone[]};
 export function platform(course:SidePath,seed:number,send:(event:string,data?:any)=>void,armor:ArmorInput={}){
  const peak=course.id===14,climb=course.id===3||course.id===31||course.id===32||course.id===36||peak||course.id===15;
- const s={sample:"",sampleUntil:0,picking:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[] as Echo[],level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map<number,number>(),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[] as Point[],lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
+ const s={rescueAt:-10,rescueX:0,sample:"",sampleUntil:0,picking:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[] as Echo[],level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map<number,number>(),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[] as Point[],lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
   coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[] as (boolean|null)[],
   pushed:0,charge:0,chaseDelay:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
   awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
@@ -115,6 +115,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     const u=x-bank*.22*i
     if(u<.5||u>zone().width-.5||floor(u,y)!==y||floor(u-bank*.45,y)!==y)break
     dry=u
+   }
+   if(course.id===2&&!s.room&&s.rescueAt<0){
+    s.rescueAt=s.clock;s.rescueX=s.x
+    send('splash')
    }
    position(dry,y);s.delay=.35;s.chaser=-1
    send('impact',reason);return

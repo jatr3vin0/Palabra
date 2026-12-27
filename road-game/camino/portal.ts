@@ -10,7 +10,7 @@ export type PortalSetup={id:number,swift?:boolean,finale?:boolean,arrange?:(at:n
 // Each correct landing drives the scene above it. Pads come towards the
 // pilgrim, with the same size, movement and light in every lane.
 const finishPads:[string,string,number][]=[
- ['stepstone','vault',95],['longlog','surf',37],['jug','pour',58],['steps','vault',114],['spring','strike',126],
+ ['redTile','vault',95],['longlog','surf',37],['jug','pour',58],['steps','vault',114],['spring','strike',126],
  ['film','glide',45],['jarDust','pour',52],['chest','strike',72],['oil','pour',82],['sluice','surf',62],
  ['crate','haul',82],['brick','strike',94],['sunrise','rise',103],['bell','swing',78],['slabstone','vault',122],
  ['vine','swing',91],['crest','strike',122],['lock','haul',72],['window','rise',75],['ironbox','strike',138],
@@ -51,7 +51,10 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#fff5ac','#66d8ff','#141647'], // the crossing
   ['#fff5af','#ffc54b','#552364'], // Celestial City
  ][setup.id-21]
- let sparks=0,heading=1
+ const rooftops:number[]=[]
+ let earned=0,heading=1
+ const steps=Math.min(5,gates.length)
+ const earnedSteps=(n:number)=>Math.round(5*Math.min(n,steps)/steps)
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
  let learn=0,flight=1
  const escape=!!(setup.swift&&setup.finale)
@@ -98,48 +101,52 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(setup.id===0&&setup.finale&&turn>=gates.length-5){
+    rooftops.push(s.pick)
+    setup.lose(turn===gates.length-1?'bell':'gem')
+   }
    if((peak||arbor||grim||lions||palace||valley||mist||palette)&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(setup.id===35||turn===gates.length-1?'bell':setup.id===37?'splash':'grow')
    }
    if(hollow&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'gem')
    }
    if(hill&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'grow')
    }
    if(rampart&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose('bell')
    }
    if(workshop&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'gem')
    }
    if(bath&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'splash')
    }
    if(forge&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'grow')
    }
    if(toys&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'gem')
    }
    if(shower){
-    if(setup.finale&&turn>=gates.length-5)sparks++
+    if(setup.finale&&turn>=gates.length-5)earned++
     setup.lose('splash')
    }
    if(gallery&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'grow')
    }
    if(garden&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'effect':'grow',turn===gates.length-1?'unlock':undefined)
    }
    if(summit&&setup.finale&&turn>=gates.length-5)setup.lose(turn===gates.length-1?'bell':'grow')
@@ -238,7 +245,8 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   const sky=c.createRadialGradient(W/2,portalEye,6,W/2,portalEye,760)
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
-  const finishRun=turn-gates.length+5
+  const sparks=earnedSteps(earned)
+  const finishRun=gates.length<5?earnedSteps(turn):turn-gates.length+5
   if(palette&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0
    const hit=!!setup.finale&&finishRun>=0&&s.phase==='hit'&&s.right
@@ -1370,6 +1378,12 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    }
    if(rapids){
     const docking=s.phase==='exit'?portalEase(age/.88):0
+    for(let i=0;i<chain&&i<3;i++){
+     const f=i===chain-1&&s.phase==='hit'?portalEase(age/.39):1
+     c.save();c.translate(W/2+102+(i-1)*126,portalEye-58+57*i+420*(1-f))
+     c.rotate((1-f)*1.18+.05*Math.sin(4*s.t+i))
+     painter.prop(c,'longlog',182,86,s.t);c.restore()
+    }
     const size=85+110*rapids+95*docking
     const beside=s.pick*portalLane*portalFocus/portalHero+(s.pick===1?-128:128)
     c.save();c.translate(W/2+214+(beside-214)*docking,portalEye+35+286*docking)
@@ -1377,15 +1391,28 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     c.translate(0,-size*.22);c.scale(docking&&s.pick===1?1:-1,1)
     painter.prop(c,'cast:ayuda',size*.77,size,s.t);c.restore()
    }
-  }else if(setup.finale&&painter){
+  }else if(setup.swift&&setup.id===0&&painter){
    // We break out above the roofs. Use the actual road landscape, with
    // the sky opening and the horizon dropping as the last five lights land.
    const won=s.phase==='hit'&&s.right?portalEase(age/.4):s.phase==='exit'?1:0
-   const dawn=portalEase((turn-gates.length+5+won)/5)
+   const dawn=setup.finale?portalEase((rooftops.length-(s.phase==='hit'&&s.right?1-won:0))/Math.min(5,gates.length)):0
+   const dusk=main.n<12?'#123f71a6':main.n<17?'#532765aa':'#733023a3'
    c.save();c.translate(L,T)
    painter.back(c,FW,FH,setup.id,0,Math.sin(s.t*.19)*44,dawn)
-   c.fillStyle='rgba(40,14,62,'+(.64-.52*dawn)+')';c.fillRect(0,0,FW,FH)
+   c.fillStyle=setup.finale?'rgba(40,14,62,'+(.64-.52*dawn)+')':dusk;c.fillRect(0,0,FW,FH)
    c.restore()
+   // The line of rooftops remembers where he landed. Only a correct
+   // jump adds a tile. The bird follows those turns back into the dawn.
+   const roof=(lane:number,i:number)=>[W/2+lane*(54+i*18),230+i*32]
+   for(const [i,lane] of rooftops.entries()){
+    const [x,y]=roof(lane,i)
+    const flight=i===rooftops.length-1&&s.phase==='hit'?won:1
+    c.save();c.translate(x+(lane*215+W/2-x)*(1-flight),y+(784-y)*(1-flight))
+    c.rotate((1-flight)*lane*.63)
+    c.shadowColor='#ffdc70';c.shadowBlur=20
+    painter.prop(c,'redTile',129+i*14,76+i*7,s.t)
+    c.restore()
+   }
    const r=170+160*dawn+14*Math.sin(s.t*5)
    if(dawn){
     c.save();c.translate(W/2,portalEye);c.rotate(s.t*.13);c.globalCompositeOperation='lighter'
@@ -1406,14 +1433,15 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
     c.rotate((i%2?1:-1)*.08)
     painter.prop(c,'house',74*u,82*u,s.t);c.restore()
    }
-   c.save();c.translate(W/2+120*Math.sin(s.t*1.2),portalEye-20+20*Math.sin(s.t*2.5))
+   const perch=rooftops.length?roof(rooftops.at(-1)!,rooftops.length-1):[W/2+120*Math.sin(s.t*1.2),337]
+   c.save();c.translate(perch[0],perch[1]-47+13*Math.sin(s.t*3)-(s.phase==='exit'?age*222:0))
    painter.prop(c,'dove',98,98,s.t);c.restore()
   }
   // stained glass walls and pointed arches of light
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||palace||valley||mist||palette||setup.finale?-1:count;i>=0;i--){
+  for(let i=setup.swift&&setup.id===0||river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||palace||valley||mist||palette||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -1726,7 +1754,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    if(setup.shot){c.save();c.beginPath();c.rect(L,T,FW,FH);c.arc(W/2,portalEye,r,Math.PI*2,0,true);c.clip();c.translate(W/2,portalEye);c.scale(1+e*.9,1+e*.9);c.rotate(e*.22);c.translate(-W/2,-portalEye);c.fillStyle='#0a0826';c.fillRect(-2000,-1600,5000,5000);c.drawImage(setup.shot,-last.ox,-last.oy,last.W,last.H);c.restore()}
    c.globalCompositeOperation='lighter';neon('#ffffff',10*(1-e)+2,1,()=>{c.beginPath();c.arc(W/2,portalEye,Math.max(1,r),0,6.283)});neon(glow,22*(1-e)+3,1,()=>{c.beginPath();c.arc(W/2,portalEye,Math.max(1,r*.94),0,6.283)});c.globalCompositeOperation='source-over'
   }
-  if(!setup.finale&&(s.phase==='exit'||s.phase==='over')){const e=s.phase==='over'?1:portalEase(age/.5);const g=c.createRadialGradient(W/2,portalEye,0,W/2,portalEye,60+e*Math.max(900,FW));g.addColorStop(0,'#ffffff');g.addColorStop(.75,'#ffffff');g.addColorStop(1,'#ffffff00');c.globalAlpha=e;c.fillStyle=g;c.fillRect(L,T,FW,FH);c.globalAlpha=1}
+  if(!setup.finale&&(s.phase==='exit'||s.phase==='over')){const e=s.phase==='over'?1:portalEase(age/(setup.swift?.31:.5));const g=c.createRadialGradient(W/2,portalEye,0,W/2,portalEye,60+e*Math.max(1100,FW));g.addColorStop(0,'#ffffff');g.addColorStop(.75,'#ffffff');g.addColorStop(1,'#ffffff00');c.globalAlpha=e;c.fillStyle=g;c.fillRect(L,T,FW,FH);c.globalAlpha=1}
   c.restore()
  }
  setup.sfx('warp')

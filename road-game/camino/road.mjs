@@ -145,7 +145,7 @@ function pathHeartPrize(wallet            ,section       ,index       ,count    
 // Each correct landing drives the scene above it. Pads come towards the
 // pilgrim, with the same size, movement and light in every lane.
 const finishPads                         =[
- ['stepstone','vault',95],['longlog','surf',37],['jug','pour',58],['steps','vault',114],['spring','strike',126],
+ ['redTile','vault',95],['longlog','surf',37],['jug','pour',58],['steps','vault',114],['spring','strike',126],
  ['film','glide',45],['jarDust','pour',52],['chest','strike',72],['oil','pour',82],['sluice','surf',62],
  ['crate','haul',82],['brick','strike',94],['sunrise','rise',103],['bell','swing',78],['slabstone','vault',122],
  ['vine','swing',91],['crest','strike',122],['lock','haul',72],['window','rise',75],['ironbox','strike',138],
@@ -186,7 +186,10 @@ function portal(main    ,gates             ,setup            ,finish         ){
   ['#fff5ac','#66d8ff','#141647'], // the crossing
   ['#fff5af','#ffc54b','#552364'], // Celestial City
  ][setup.id-21]
- let sparks=0,heading=1
+ const rooftops         =[]
+ let earned=0,heading=1
+ const steps=Math.min(5,gates.length)
+ const earnedSteps=(n       )=>Math.round(5*Math.min(n,steps)/steps)
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
  let learn=0,flight=1
  const escape=!!(setup.swift&&setup.finale)
@@ -233,48 +236,52 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const [cx,cy]=portalAt(s.lane*portalLane,.95,portalHero)
   for(let i=0;i<34;i++){const a=rnd()*6.283,v=180+rnd()*620;shards.push({x:cx+Math.cos(a)*60,y:cy+Math.sin(a)*90,u:Math.cos(a)*v,v:Math.sin(a)*v-160,a:rnd()*6,w:8+rnd()*22,r:(rnd()-.5)*14,c:s.right?(i%3?glow:'#ffffff'):(i%3?'#ff4a5e':'#ffb0a0')})}
   if(s.right){
+   if(setup.id===0&&setup.finale&&turn>=gates.length-5){
+    rooftops.push(s.pick)
+    setup.lose(turn===gates.length-1?'bell':'gem')
+   }
    if((peak||arbor||grim||lions||palace||valley||mist||palette)&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(setup.id===35||turn===gates.length-1?'bell':setup.id===37?'splash':'grow')
    }
    if(hollow&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'gem')
    }
    if(hill&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'grow')
    }
    if(rampart&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose('bell')
    }
    if(workshop&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'gem')
    }
    if(bath&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'splash')
    }
    if(forge&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'grow')
    }
    if(toys&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'gem')
    }
    if(shower){
-    if(setup.finale&&turn>=gates.length-5)sparks++
+    if(setup.finale&&turn>=gates.length-5)earned++
     setup.lose('splash')
    }
    if(gallery&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'bell':'grow')
    }
    if(garden&&setup.finale&&turn>=gates.length-5){
-    sparks++
+    earned++
     setup.lose(turn===gates.length-1?'effect':'grow',turn===gates.length-1?'unlock':undefined)
    }
    if(summit&&setup.finale&&turn>=gates.length-5)setup.lose(turn===gates.length-1?'bell':'grow')
@@ -373,7 +380,8 @@ function portal(main    ,gates             ,setup            ,finish         ){
   const sky=c.createRadialGradient(W/2,portalEye,6,W/2,portalEye,760)
   sky.addColorStop(0,'#ffffff');sky.addColorStop(.05,glow);sky.addColorStop(.2,s.phase==='hit'&&!s.right?'#7a1238':deep);sky.addColorStop(.6,deep);sky.addColorStop(1,'#04030f')
   c.fillStyle=sky;c.fillRect(L,T,FW,FH)
-  const finishRun=turn-gates.length+5
+  const sparks=earnedSteps(earned)
+  const finishRun=gates.length<5?earnedSteps(turn):turn-gates.length+5
   if(palette&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0
    const hit=!!setup.finale&&finishRun>=0&&s.phase==='hit'&&s.right
@@ -1505,6 +1513,12 @@ function portal(main    ,gates             ,setup            ,finish         ){
    }
    if(rapids){
     const docking=s.phase==='exit'?portalEase(age/.88):0
+    for(let i=0;i<chain&&i<3;i++){
+     const f=i===chain-1&&s.phase==='hit'?portalEase(age/.39):1
+     c.save();c.translate(W/2+102+(i-1)*126,portalEye-58+57*i+420*(1-f))
+     c.rotate((1-f)*1.18+.05*Math.sin(4*s.t+i))
+     painter.prop(c,'longlog',182,86,s.t);c.restore()
+    }
     const size=85+110*rapids+95*docking
     const beside=s.pick*portalLane*portalFocus/portalHero+(s.pick===1?-128:128)
     c.save();c.translate(W/2+214+(beside-214)*docking,portalEye+35+286*docking)
@@ -1512,15 +1526,28 @@ function portal(main    ,gates             ,setup            ,finish         ){
     c.translate(0,-size*.22);c.scale(docking&&s.pick===1?1:-1,1)
     painter.prop(c,'cast:ayuda',size*.77,size,s.t);c.restore()
    }
-  }else if(setup.finale&&painter){
+  }else if(setup.swift&&setup.id===0&&painter){
    // We break out above the roofs. Use the actual road landscape, with
    // the sky opening and the horizon dropping as the last five lights land.
    const won=s.phase==='hit'&&s.right?portalEase(age/.4):s.phase==='exit'?1:0
-   const dawn=portalEase((turn-gates.length+5+won)/5)
+   const dawn=setup.finale?portalEase((rooftops.length-(s.phase==='hit'&&s.right?1-won:0))/Math.min(5,gates.length)):0
+   const dusk=main.n<12?'#123f71a6':main.n<17?'#532765aa':'#733023a3'
    c.save();c.translate(L,T)
    painter.back(c,FW,FH,setup.id,0,Math.sin(s.t*.19)*44,dawn)
-   c.fillStyle='rgba(40,14,62,'+(.64-.52*dawn)+')';c.fillRect(0,0,FW,FH)
+   c.fillStyle=setup.finale?'rgba(40,14,62,'+(.64-.52*dawn)+')':dusk;c.fillRect(0,0,FW,FH)
    c.restore()
+   // The line of rooftops remembers where he landed. Only a correct
+   // jump adds a tile. The bird follows those turns back into the dawn.
+   const roof=(lane       ,i       )=>[W/2+lane*(54+i*18),230+i*32]
+   for(const [i,lane] of rooftops.entries()){
+    const [x,y]=roof(lane,i)
+    const flight=i===rooftops.length-1&&s.phase==='hit'?won:1
+    c.save();c.translate(x+(lane*215+W/2-x)*(1-flight),y+(784-y)*(1-flight))
+    c.rotate((1-flight)*lane*.63)
+    c.shadowColor='#ffdc70';c.shadowBlur=20
+    painter.prop(c,'redTile',129+i*14,76+i*7,s.t)
+    c.restore()
+   }
    const r=170+160*dawn+14*Math.sin(s.t*5)
    if(dawn){
     c.save();c.translate(W/2,portalEye);c.rotate(s.t*.13);c.globalCompositeOperation='lighter'
@@ -1541,14 +1568,15 @@ function portal(main    ,gates             ,setup            ,finish         ){
     c.rotate((i%2?1:-1)*.08)
     painter.prop(c,'house',74*u,82*u,s.t);c.restore()
    }
-   c.save();c.translate(W/2+120*Math.sin(s.t*1.2),portalEye-20+20*Math.sin(s.t*2.5))
+   const perch=rooftops.length?roof(rooftops.at(-1) ,rooftops.length-1):[W/2+120*Math.sin(s.t*1.2),337]
+   c.save();c.translate(perch[0],perch[1]-47+13*Math.sin(s.t*3)-(s.phase==='exit'?age*222:0))
    painter.prop(c,'dove',98,98,s.t);c.restore()
   }
   // stained glass walls and pointed arches of light
   const gap=1.45,count=11,shift=s.travel%gap,order=Math.floor(s.travel/gap)
   const wide=2.55,spring=-.75,apex=-2.75
   c.globalCompositeOperation='lighter'
-  for(let i=river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||palace||valley||mist||palette||setup.finale?-1:count;i>=0;i--){
+  for(let i=setup.swift&&setup.id===0||river||market||summit||garden||gallery||shower||toys||forge||bath||workshop||rampart||hill||hollow||peak||arbor||grim||lions||palace||valley||mist||palette||setup.finale?-1:count;i>=0;i--){
    const z=i*gap-shift+.72,far=z+gap;if(z<.3)continue
    const fade=Math.min(1,(count*gap-z)/6)*Math.min(1,z/1.1),k=i+order
    for(const side of [-1,1]){
@@ -1861,7 +1889,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
    if(setup.shot){c.save();c.beginPath();c.rect(L,T,FW,FH);c.arc(W/2,portalEye,r,Math.PI*2,0,true);c.clip();c.translate(W/2,portalEye);c.scale(1+e*.9,1+e*.9);c.rotate(e*.22);c.translate(-W/2,-portalEye);c.fillStyle='#0a0826';c.fillRect(-2000,-1600,5000,5000);c.drawImage(setup.shot,-last.ox,-last.oy,last.W,last.H);c.restore()}
    c.globalCompositeOperation='lighter';neon('#ffffff',10*(1-e)+2,1,()=>{c.beginPath();c.arc(W/2,portalEye,Math.max(1,r),0,6.283)});neon(glow,22*(1-e)+3,1,()=>{c.beginPath();c.arc(W/2,portalEye,Math.max(1,r*.94),0,6.283)});c.globalCompositeOperation='source-over'
   }
-  if(!setup.finale&&(s.phase==='exit'||s.phase==='over')){const e=s.phase==='over'?1:portalEase(age/.5);const g=c.createRadialGradient(W/2,portalEye,0,W/2,portalEye,60+e*Math.max(900,FW));g.addColorStop(0,'#ffffff');g.addColorStop(.75,'#ffffff');g.addColorStop(1,'#ffffff00');c.globalAlpha=e;c.fillStyle=g;c.fillRect(L,T,FW,FH);c.globalAlpha=1}
+  if(!setup.finale&&(s.phase==='exit'||s.phase==='over')){const e=s.phase==='over'?1:portalEase(age/(setup.swift?.31:.5));const g=c.createRadialGradient(W/2,portalEye,0,W/2,portalEye,60+e*Math.max(1100,FW));g.addColorStop(0,'#ffffff');g.addColorStop(.75,'#ffffff');g.addColorStop(1,'#ffffff00');c.globalAlpha=e;c.fillStyle=g;c.fillRect(L,T,FW,FH);c.globalAlpha=1}
   c.restore()
  }
  setup.sfx('warp')
@@ -2533,7 +2561,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
  const wet=course.id===1;
  const maze=course.id===4;
  const wall=course.id===11;
- const s={parryAt:-9,sample:"",sampleUntil:0,picking:false,paired:false,engaged:false,stopReason:'',echoes:[]          ,wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
+ const s={flock:0,catchAt:-10,parryAt:-9,sample:"",sampleUntil:0,picking:false,paired:false,engaged:false,stopReason:'',echoes:[]          ,wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
   shards:0,deaths:0,done:false,carry:'',effect:'',fx:0,slow:0,mask:0,loft:0,hop:0,awarded:0,pickedCoins:0,secret:0,workshop:false,well:false,planks:0,
   recall:false,notice:'',note:0,reported:[]                    ,footprints:[]              };
  limitHearts(s,send,course.id===4?2:Infinity)
@@ -2549,6 +2577,19 @@ function run(course       ,seed       ,send      ,armor           ={}){
   const right=0,sign=(Math.imul(i+seed,2654435761)>>>8)&1?1:-1;
   for(let j=0;j<4;j++)pickups.push({z:i*length+1.1+j*1.5,x:sign*(3-j)*.46+right*j/3,art:'coin',h:.35,taken:false});
  }
+ // Optional skill trails. Leap through the high feathers over the town,
+ // then weave across the current to gather the ducklings on the next road.
+ if(course.id<2)for(let i=0;i<course.words.length;i++){
+  const x=(((i+seed)*7)%3-1)*1.5
+  if(!wet){
+   const leap=course.words[i][3].find(p=>p.move==='jump')
+   if(leap||i%2===0){
+    const d=leap?leap.z-1.3:6.5
+    for(let j=-1;j<=1;j++)pickups.push({z:i*length+d+j*1.3,x:leap?.x??x,art:'feather',h:j?1.32:1.84,taken:false})
+   }
+  }else if(i>0&&i%2===0)pickups.push({z:i*length+5.5,x,art:'duckling',h:.14,taken:false})
+ }
+ const flockX=(p                       )=>p.art==='duckling'?p.x+(.32+.035*s.n)*Math.sin(s.clock*1.9+p.z):p.x
  const total=pickups.filter(p=>p.art==='coin').length;
  let solidContact                                   
  function task(){return course.words[s.n]}
@@ -2999,7 +3040,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
   if(b&&reaching===b)hold=true
   if(auto&&d>=b.z-1.2&&Math.abs(s.x-b.x)<1)hold=true
   for(const p of pickups){
-   const px=wet&&(p.art==='buoyShard'||p.art==='raft')?ferry(Math.floor(p.z/28),p.z%28,s.clock):p.x;
+   const px=wet&&(p.art==='buoyShard'||p.art==='raft')?ferry(Math.floor(p.z/28),p.z%28,s.clock):flockX(p);
    if(!p.taken&&p.art==='roller'&&Math.abs(p.z-s.z)<.54&&Math.abs(s.x)<2&&s.y<.65&&!s.quiet&&Math.abs(s.x-Math.sin((s.paired?s.enemyTime:s.clock)*2.8+p.z+seed*.3)*2.5)<1.05){
     p.taken=true
     // A low marble roller carries the cart up the parapet. Keep
@@ -3031,6 +3072,13 @@ function run(course       ,seed       ,send      ,armor           ={}){
     case 'raft':if(!wet||!s.boat)continue;collect(1);flash('¡A bordo! +1');break
     case 'log':if(s.y<.25&&logSink(p.z,s.clock)>.6){s.dive=.64;s.slow=.9;send('water')}else collect(1);break;
     case 'debris':if(s.y<.45&&!s.mount){if(!contact('Restos · Salta para evitarlos',p.z))return;s.slow=1.3}else collect(2);break;
+    case 'feather':case 'duckling':
+     if(!s.paired||Math.abs(s.y+.49-p.h)>.75)continue
+     s.flock++;s.catchAt=s.clock
+     if(wet)send('splash')
+     else if(s.flock%3===0)send('gem')
+     collect(wet?3:s.flock%3===0?2:1)
+     break
     case 'coin':if(s.y>1.15)continue;s.pickedCoins++;collect(1);break;
     case 'crate':case 'stump':if(s.y>1.1)continue;
      if(s.y<.2&&!s.brake&&!hold&&!s.slam&&!s.mask){
@@ -3166,7 +3214,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
    if(s.n===course.words.length-1||s.timeTrial&&s.n===18){s.done=true;settleCoins(s);send('win');return}
    s.ferry=false;s.tiny=false;s.pushing=false;s.wave=0;s.cart=false;s.n++;s.inPocket=false;s.hunt=s.sprint=s.held=0;s.phase=0;s.drained=s.mount=false;s.shot=s.dive=0;s.workshop=false;s.mask=0;s.footprints=[];reveal()
  }
- return {s,courseWords:course.words,bypass,raftX,petal,rain,wind,seal,prides,paw,hint,pickups,task,goal,step,jump,down,reveal,total};
+ return {s,flockX,courseWords:course.words,bypass,raftX,petal,rain,wind,seal,prides,paw,hint,pickups,task,goal,step,jump,down,reveal,total};
 }
 
                                                                      
@@ -5348,7 +5396,7 @@ mensaje|Sella el mensaje, entrégalo al rey y cruza a pie la puerta de luz.|Llev
                                                                                        
 function platform(course         ,seed       ,send                               ,armor           ={}){
  const peak=course.id===14,climb=course.id===3||course.id===31||course.id===32||course.id===36||peak||course.id===15;
- const s={sample:"",sampleUntil:0,picking:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[]          ,level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map               (),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[]           ,lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
+ const s={rescueAt:-10,rescueX:0,sample:"",sampleUntil:0,picking:false,paired:false,finishAfterFlight:false,engaged:false,ghost:0,echoes:[]          ,level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map               (),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[]           ,lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
   coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[]                    ,
   pushed:0,charge:0,chaseDelay:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
   awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
@@ -5455,6 +5503,10 @@ function platform(course         ,seed       ,send                              
     const u=x-bank*.22*i
     if(u<.5||u>zone().width-.5||floor(u,y)!==y||floor(u-bank*.45,y)!==y)break
     dry=u
+   }
+   if(course.id===2&&!s.room&&s.rescueAt<0){
+    s.rescueAt=s.clock;s.rescueX=s.x
+    send('splash')
    }
    position(dry,y);s.delay=.35;s.chaser=-1
    send('impact',reason);return
@@ -7526,6 +7578,15 @@ function sideView(c                         ,g                            ,W    
   c.rotate(-.31-.64*Math.sin(drop*Math.PI))
   painter.prop(c,'paper',size*1.48,size*1.24,t);c.restore()
  }
+ if(s.level===2&&s.paired&&painter&&!s.room){
+  const age=s.clock-s.rescueAt
+  if(age<1){
+   const u=1-Math.pow(1-Math.min(1,age/.35),3)
+   const x=s.rescueX+(s.x-s.rescueX)*u-Math.max(0,age-.42)*10
+   c.save();c.translate(X(x),Y(s.y-.7+.3*Math.sin(u*Math.PI)))
+   c.rotate(.14*(1-u));painter.prop(c,'wagon',size*3.25,size*1.88,t);c.restore()
+  }
+ }
  const up=s.y+(s.cart?.36:0) // in a cart he stands a little higher, and what he carries goes up with him
  at(X(s.x),Y(up),size*.014*s.body,()=>{if(doze)c.rotate(.36*doze*s.dir);if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow&&!waving())c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
  if(s.cart){world('flush',c,true);at(X(s.x),Y(s.y),size*.0165,()=>{c.scale(s.dir,1);draw('wagon',t)})} // he stands IN the cart: its side is in front of his legs, and it jumps with him
@@ -7940,6 +8001,23 @@ function vista(c                         ,g                       ,W       ,H   
   else place(side*4.1,0,v-z,1.25,()=>draw('wheat'))
  }
  for(const p of pickups)if(!p.taken&&p.art!=='ramp'){
+  if(p.art==='feather'||p.art==='duckling'){
+   if(!painter||!s.paired||s.picking||p.z-z<.12)continue
+   const duck=p.art==='duckling'
+   place(g.flockX(p),p.h+.095*Math.sin(5*t+p.z),p.z-z,1,()=>{
+    c.save()
+    if(duck){
+     for(let j=1;j<=3;j++)oval(-j*18,-2+j*2,14,4,'#a8f8ffff')
+     if(Math.cos(t*1.9+p.z)<0)c.scale(-1,1)
+    }else{
+     c.rotate(.43*Math.sin(t*3+p.z))
+     c.shadowColor='#fff388';c.shadowBlur=9
+    }
+    painter .prop(c,duck?'duck':'feather',duck?85:48,duck?71:55,t)
+    c.restore()
+   })
+   continue
+  }
   if(p.art==='roller'){
    if(s.paired&&painter){
     if(!s.quiet)place(2.5*Math.sin(s.enemyTime*2.8+p.z+s.seed*.3),.05,p.z-z,1,()=>{
@@ -7965,6 +8043,24 @@ function vista(c                         ,g                       ,W       ,H   
   place(pos,p.h-(log?logSink(p.z,t)*.3:0),p.z-z,1,()=>draw(p.art.endsWith('Gem')?'shard':p.art,t));
   if(p.art==='raft'&&p.z>=280)place(-pos,0,p.z+3-z,1,()=>draw('raft',t));
   if(log&&logSink(p.z,t)>.38)place(pos,0,p.z-z,1,()=>{for(let j=-2;j<=2;j++)oval(31*j,-12-9*Math.sin(t*9+j),8,4,'#c3f4ee')})
+ }
+ if(s.paired&&painter&&s.level<2&&s.flock&&!s.picking){
+  const age=t-s.catchAt
+  if(wet){
+   for(let j=0;j<Math.min(4,s.flock);j++){
+    const side=j%2?-1:1
+    place(s.x+side*(.81+j*.19),.09+.06*Math.sin(6*t+j),.74+(j>>1)*1.22,.57,()=>{
+     c.scale(side,1);painter .prop(c,'duck',88,72,t)
+    })
+   }
+  }else if(age<1.45){
+   for(let j=0;j<Math.min(4,s.flock);j++){
+    const side=j%2?-1:1
+    place(s.x+side*(.65+age*(1+j*.5)),1.15+age*1.1+s.y,1+age*4+j*.57,.65,()=>{
+     c.scale(side,1);painter .prop(c,'dove',104,73+19*Math.sin(17*t+j),t)
+    })
+   }
+  }
  }
  if(wet){
   if(s.shot&&s.carry==='bread'){const f=1-s.shot/1.4;place(s.aim,1+3*Math.sin(f*Math.PI),f*6,.77,()=>draw('bread'))}
@@ -19666,7 +19762,7 @@ function director(canvas                  ,view                        ,say     
                                                                                                                                   
                 
                                                            
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
                                                                                                   
                                  
                                                                                                                                                 
@@ -19726,6 +19822,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const bank=voiceBank(entries)
  const heardLine=(line       )=>!!host.voiced?.(line)
  const say=(line       ,how    ='word',done          )=>{
+  if(host.runs&&(!fork||how!=='word')){done?.();return}
   const clip=heardLine(line)?line:clipFor(bank,line)
   if(!clip){done?.();return}
   // The child may finish the action while a previous clip is playing.
@@ -19738,9 +19835,24 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73,2.49,2.55,2.67,2.56,2.62,2.73,2.53,2.52,2.74][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const deck=light?host.nextWords(tasks.length).map(w=>w.es):[]
- const starter=light&&course.id<5&&deck.length>0&&deck.length<tasks.length
+ const runs=host.runs
+ const rhythm=!!runs
+ const turns=runs?.map(group=>group.slice())??[]
+ const runCount=turns.length
+ const lessonIds=host.nextWords(tasks.length)
+ if(rhythm)for(const w of lessonIds)ids.set(w.es,w.id)
+ let playTime=0,turnWords         =[],exitHits=0
+ const interval=course.id===3?17.8:18
+ // Match each course's native distance to eight stretches of action.
+ const actionRate=[
+  1,1.06,1.21,1.052,1.136,1.271,1.193,1.184,1.068,1.064,
+  1.088,1.14,1.056,1.128,1.027,1.431,1.113,1.179,.988,1.271,
+  1.228,1.2,1.144,1.237,1.157,1.052,1.315,1.273,1.216,1.332,
+  1.34,1.355,1.342,1.395,1.259,1.313,1.362,1.365,1.436,1.427
+ ][course.id]??1
+ const starter=!rhythm&&light&&course.id<5&&deck.length>0&&deck.length<tasks.length
  const plan=tasks.map((task,n)=>starter?deck[n%deck.length]:task[0])
- const targetWord=()=>plan[s.n]??game.task()[0]
+ const targetWord=()=>rhythm?(fork?lesson.es:''):plan[s.n]??game.task()[0]
  const heardCount=new Map               ()
  function countWord(w       ){heardCount.set(w,(heardCount.get(w)??0)+1)}
  const count=(w       )=>heardCount.get(w)??0
@@ -19796,12 +19908,16 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  s.paired=pairs
  // Keep the two introductory roads forgiving without letting coin
  // pickups pay for guessing every sign. Falls are still recoverable.
- const credit=refillByEar(s,course.id,pairs)
+ // Coins still heal physical hits. On short sets the visible hearts
+ // themselves are the budget for mistakes. No hidden accuracy test.
+ const refill=refillByEar(s,course.id,pairs)
+ if(rhythm)s.answerHearts=s.lives
+ const credit=()=>{if(!rhythm)refill()}
  if(pairs||fieldMode(course.id))s.engaged=true
  let cards                                         
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
- const stops=new Set(starter?[8,12,16,20,23]:light?[8,12,16,tasks.length-6,tasks.length-3,tasks.length-1]:host.gate||host.gates?portalStops(course,journeyGuide[course.id]):[])
- const marks=[...stops]
+ const stops=new Set(rhythm?[]:starter?[8,12,16,20,23]:light?[8,12,16,tasks.length-6,tasks.length-3,tasks.length-1]:host.gate||host.gates?portalStops(course,journeyGuide[course.id]):[])
+ const marks=rhythm?Array.from({length:runCount},(_,i)=>Math.round((i+1)*tasks.length/runCount)):[...stops]
  let asked=0,gateway                               =null,arrival=0,arriving=false,warm=0,streak=0,easing=1,flash=1
  // The first moments in a new place are safe: nobody loses a heart to something they could not see coming.
  const shelter=(time       )=>{const own=s                  ;own.halo=Math.max(own.halo??0,time)}
@@ -19819,6 +19935,11 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  function cooldown(es       ){return light?Math.max(0,20.2+(spokenAt.get(identity(es))??-99)-wallTime()):0}
  function recallFlight(){
   finalFlight=true
+  if(rhythm){
+   const group=turns.shift()
+   if(!group||!enterFlight(host.recall (group,false),true))endAttempt()
+   return
+  }
   // The last five words were previewed in the middle of the road.
   // Their next appearance was a safe physical try. Now win the escape.
   const review=deck.filter(w=>count(w)<3||missedWords.has(w))
@@ -19827,6 +19948,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   const extra=host.recall (older,true).slice(0,Math.max(0,5-needed.length))
   const final=[...needed,...extra]
   if(!enterFlight(final,true)&&side)game.finish()
+ }
+ function endAttempt(){
+  if(s.done)return
+  s.lives=0;s.done=true;notify('lose')
  }
  function openGateway(){
   stops.delete(s.n)
@@ -19859,6 +19984,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   function watch(g           ){
    const reply=g.answer
    g.answer=right=>{
+    if(rhythm){heard.add(g.es);if(finale&&right)exitHits++}
     countWord(g.es);remember(g.id??identity(g.es))
     streak=right?streak+1:0
     if(!right)missedWords.add(g.es)
@@ -19871,12 +19997,18 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // Keep the five closing moves together. At each landing choose an
   // eligible target, never one of the preceding three decisions.
   function reserve(at       ){
+   if(rhythm){
+    if(!finale||gates.length>=3)return
+    const spare=deck.find(w=>!gates.some(g=>g.es===w)&&shownHere.has(w)&&count(w)<3&&!recent.includes(identity(w))&&!cooldown(w))
+    const next=spare&&host.recall ([spare],false)[0]
+    return next?watch(next):undefined
+   }
    const pool=deck.filter(w=>shownHere.has(w)&&!upcoming(w)&&!cooldown(w)&&!recent.includes(identity(w))&&!gates.slice(at).some(g=>g.es===w))
    const next=pool.length?host.recall ([pool[0]],false)[0]:undefined
    return next&&watch(next)
   }
   function arrange(at       ){
-   if(!light)return
+   if(!light||rhythm)return
    const tail=finale?gates.length-5:gates.length
    const end=at<tail?tail:gates.length
    let best=-1,wait=Infinity
@@ -19893,10 +20025,14 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    if(best>at)gates.splice(at,0,...gates.splice(best,1))
   }
   arrange(0)
-  gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,arrange,reserve:light?reserve:undefined,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(identity(es),wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name           ),lose:notify},()=>{
+  gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,arrange,reserve:light?reserve:undefined,intro:!rhythm&&first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(identity(es),wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name           ),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
-   arriving=!finale;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
+   if(rhythm){
+    playTime=0
+    if(finale&&(exitHits<2||!s.lives)){endAttempt();return}
+   }
+   arriving=!rhythm&&!finale;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
    if(finale&&side){game.finish();return}
    if(finale&&view){
     // Keep the earned sunrise through touchdown, even on a quick exit.
@@ -19954,6 +20090,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   const f=fork 
   f.answer=f.age;f.ok=f.options[f.pending].right
   const id=ids.get(lesson.es)
+  if(rhythm){
+   heard.add(lesson.es)
+  }
   countWord(lesson.es);remember(id??lesson.es)
   if(id!==undefined){
    if(lesson.fresh)host.practice?.(id,f.ok,f.hint)
@@ -20054,6 +20193,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(f.last){wrongAnswer(s,notify,lesson.es);return}
   fork=null;s.picking=false;s.flight=null;clear();s.trace=0;lesson.at=seconds-LESSON
   arriving=false;warm=0;shelter(.9)
+  if(rhythm){
+   if(!turnWords.length)playTime=0
+   return
+  }
   const runLesson=starter&&course.id===0&&s.n===1
   const glimpse=light&&!starter&&s.n>=5&&s.n<10
   const es=runLesson?'corre':glimpse?plan[plan.length-10+s.n]:
@@ -20072,7 +20215,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  }
  function teach(){
   if(s.done||extra||gateway||stops.has(s.n)||lesson.n===s.n)return
-  const es=targetWord()
+  if(rhythm){lesson.n=s.n;return}
+  ask(targetWord())
+ }
+ function ask(es       ){
   returning=undefined
   lesson.fresh=es!==lesson.es&&!shownHere.has(es)&&!host.knows?.(es)
   lesson.n=s.n;lesson.es=es;lesson.at=seconds
@@ -20083,7 +20229,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    if(options.length===2){
     clear()
     s.picking=true
-    const prop=side?game.goal()[2]:points.find((p    )=>p.move!=='miss'&&p.z===wrong?.z)?.art??game.goal()?.art
+    const prop=rhythm?'':side?game.goal()[2]:points.find((p    )=>p.move!=='miss'&&p.z===wrong?.z)?.art??game.goal()?.art
     fork={options,art:options[0].label||game.task()[0]===es&&literal[course.id]?.includes(s.n)?'':prop,age:0,reading:0,readyAt:Infinity,repeat:Infinity,pending:-1,launch:-1,answer:-1,ok:false,hint:false}
    }
   }
@@ -20091,7 +20237,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(!fork)say(es)
  }
  const chooses=()=>chosen.has(s.n)
- const LESSON=2.4,breath=()=>{const age=seconds-lesson.at;return lesson.fresh&&!extra&&age<LESSON?1-.45*Math.sin(Math.PI*clamp(age/LESSON,0,1)):1}
+ const LESSON=2.4,breath=()=>{if(rhythm)return 1;const age=seconds-lesson.at;return lesson.fresh&&!extra&&age<LESSON?1-.45*Math.sin(Math.PI*clamp(age/LESSON,0,1)):1}
  const study=view?{open:false,hide(){},blocking(){teach();return !!fork}}:fieldMode(course.id)?{open:false,hide(){},blocking(){
   if(!seenStage&&game.task()[0]===journeyGuide[course.id][0])return false
   return fieldLesson(game,say)
@@ -20111,7 +20257,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(kind==='report'){
    const [n,value,skill]=data,es=tasks[n][0];
    if(!ids.size)for(const word of host.nextWords(tasks.length))if(!ids.has(word.es))ids.set(word.es,word.id)
-   if(value===null){s.trace=0;heard.add(plan[n]??es)}
+   if(value===null){s.trace=0;if(!rhythm)heard.add(plan[n]??es)}
    // A fall or a crash is not a Spanish mistake: it costs a heart, never the word.
    const id=ids.get(es)
    // Without cards a finished task proves the word only when the player had to choose by it.
@@ -20160,7 +20306,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(up)wasUp+=dt;else{if(wasUp>.16)host.heard('land',{side:heroSpot.dir!==0});wasUp=0}
   if(!up&&heroSpot.run&&!h.delay&&!s.done&&!show?.busy()&&!gateway){if((stepped+=dt)>.29&&wallTime()>=footAt){stepped=0;footAt=wallTime()+.15;host.heard('step',{side:heroSpot.dir!==0})}}else stepped=.2
  }
- function act(){gesturing(lastCue.grip,toward());if(onFoot())game.padDown();else controls().down()}
+ function act(){gesturing(lastCue.grip||'✋',toward());if(onFoot())game.padDown();else controls().down()}
  const input={
   setLeft(v        ){if(running&&!study.open){if(v&&!left&&fork)choose(0);left=v}},setRight(v        ){if(running&&!study.open){if(v&&!right&&fork)choose(1);right=v}},
   setJump(v        ){if(!running||study.open||fork)return;if(v&&!jumping){if(onFoot())game.padJump();else controls().jump()}else if(!v&&jumping&&!extra){if(side){if(!onFoot())game.releaseJump()}else if(s.jumps&&s.v>4)s.v*=.79}jumping=v},
@@ -20528,6 +20674,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(roofLift()||letterRun()||echoHill()||balcony()||warning()||guideChild()||tune()||lily()||hanging()||cross()){
    now.press=now.press.filter(p=>p!=='right'&&p!=='left')
   }
+  if(rhythm){now.es='';lastCue=now;return}
   lastCue=now
   const b=controls().s       ,label=String(b.nearLabel||'').toLowerCase()
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
@@ -20634,6 +20781,17 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // question holds the physics clock. Never cover the first jump.
   if(view&&flash<.6)flash+=Math.max(0,ms-previous)/1000
   if(show?.busy()){const dt=clamp((ms-previous)/1000,0,.05);previous=ms;acc=0;show.step(dt);paint();if(!show.busy()){before=place();shelter(1)}frame=requestAnimationFrame(tick);return}
+  if(rhythm&&turnWords.length&&!fork&&!gateway&&!s.done)ask(turnWords.shift() )
+  if(rhythm&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&turns.length>1&&playTime>=interval
+    &&((side?s.ground&&!s.travel:!s.y)||playTime>=19.15)&&!s.delay){
+   const group=turns.shift() 
+   if(turns.length===3&&group.every(w=>shownHere.has(w))&&deck.length>=4){
+    enterFlight(host.recall (group,false),false)
+   }else{
+    turnWords=group
+    ask(turnWords.shift() )
+   }
+  }
   if(light&&!finalFlight&&!extra&&!gateway&&s.awarded===tasks.length&&!s.done)recallFlight()
   if(!gateway&&!extra&&stops.has(s.n)&&!s.done)openGateway()
   if(gateway){
@@ -20654,7 +20812,8 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(welcome()?(s.phase===1?(s.echo?1.13:.92):1.86):lifeline()?(game.goal()?.art==="azureRope"?1.14:1.86):orchard()?(game.goal()?.after==="splash"?1.05:1.97):canopy()?(s.phase===2?(s.ground?.67:1.04):1.99):owlSong()&&game.goal()?.art==="bell"?(s.n?1.4:1.16):owlSong()?1.94:netLeap()&&game.goal()?.art==="net"?(!s.n?1.03:1.42):netLeap()?1.91:firstLift()?(s.projectile?.86:s.phase?1.72:1.02):cliffMail()?(s.phase===2?.78:1.43):lookout()?(s.phase?1.26:1.02):spelling()?(s.phase===4?.41:.63):crank()?(s.phase?1.08:1.87):tremor()&&s.shock?.82:fenceRun()?(game.goal()?.move==="jump"?1.04:1.67):lambFerry()?(s.loop?1.57:s.phase===1?1.12:1.68):saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(!s.phase?.42:s.boat?1.64:.97):seedRun()?1.26:hanging()?(!s.phase?.31:s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?(s.phase?.98:.82):drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  if(rhythm&&!extra&&flash>=.6)playTime+=clamp((ms-previous)/1000,0,.05)
+  acc+=clamp((ms-previous)/1000,0,.085)*(rhythm&&!extra?actionRate:welcome()?(s.phase===1?(s.echo?1.13:.92):1.86):lifeline()?(game.goal()?.art==="azureRope"?1.14:1.86):orchard()?(game.goal()?.after==="splash"?1.05:1.97):canopy()?(s.phase===2?(s.ground?.67:1.04):1.99):owlSong()&&game.goal()?.art==="bell"?(s.n?1.4:1.16):owlSong()?1.94:netLeap()&&game.goal()?.art==="net"?(!s.n?1.03:1.42):netLeap()?1.91:firstLift()?(s.projectile?.86:s.phase?1.72:1.02):cliffMail()?(s.phase===2?.78:1.43):lookout()?(s.phase?1.26:1.02):spelling()?(s.phase===4?.41:.63):crank()?(s.phase?1.08:1.87):tremor()&&s.shock?.82:fenceRun()?(game.goal()?.move==="jump"?1.04:1.67):lambFerry()?(s.loop?1.57:s.phase===1?1.12:1.68):saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(!s.phase?.42:s.boat?1.64:.97):seedRun()?1.26:hanging()?(!s.phase?.31:s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?(s.phase?.98:.82):drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -20726,7 +20885,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    // Carry the leap into the approach. Picking a sign already steers
    // the pilgrim: a new press is only needed to change course.
    const coasting=light&&!side&&!extra&&target!==null
-   if(!script&&!coasting&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls()       ).s.v<=0&&!(controls()       ).s.y){target=null;acc=0;rest.on=true;break}
+   if(!rhythm&&!script&&!coasting&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls()       ).s.v<=0&&!(controls()       ).s.y){target=null;acc=0;rest.on=true;break}
    rest.on=false;seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s       ).halo>0&&(touched||seconds>12))(s       ).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
    if(light&&!side&&!extra&&course.id>=2&&!s.arena&&(game.goal()?.move==='toss'||watchful()&&s.phase&&game.goal())){
     // Catch the throwing line when steering towards it so the
@@ -20805,9 +20964,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   again(){if(!running||study.open)return;if(fork){if(fork.age&&fork.launch<0)speakFork();return}if(gateway){gateway.call();return}if(returning){speakReturn(returning);return}if(!extra)say(targetWord());if(lastCue.es)say(lastCue.es,'task')},
   steer(v){if(!running||study.open||show?.busy())return;if(gateway){if(v!==null)gateway.pointer(120+240*(v+1),700,false);return}if(fork){if(v)choose(v>0?1:0);return}if(v===null)thumb=-1;else{thumb=-2;lane=v;target=null}},
   state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),heroH:TALL*hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,picking:!!fork,portal:!!gateway,twoLanes:!!gateway?.two(),waiting:arriving&&!fork,cards:study.open,row,
-   word:extra?'':returning?.es??targetWord(),known:returning?true:fork?lesson.fresh||fork.hint||fork.answer>=0:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&!returning&&lesson.fresh&&(fork?fork.age<1.2:seconds-lesson.at<LESSON),line:fork||returning?'':lastCue.es,card:show?.act()?.es||'',cardArt:show?.act()?.art||0,press:fork?'':lastCue.press.join(' '),grip:fork?'':lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:!fork&&available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
+   word:extra?'':returning?.es??targetWord(),known:returning?true:fork?lesson.fresh||fork.hint||fork.answer>=0:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&!returning&&lesson.fresh&&(fork?fork.age<1.2:seconds-lesson.at<LESSON),line:rhythm||fork||returning?'':lastCue.es,card:show?.act()?.es||'',cardArt:show?.act()?.art||0,press:fork?'':lastCue.press.join(' '),grip:fork?'':lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:!fork&&available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
   solvePortal:()=>gateway?gateway.solve():null,
-  debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main           ,stage           ){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v        ){blind=v},emptySigns:()=>[...emptySigns],hiddenSigns:(bar                                               )=>{signLog.watch=true;if(bar!==undefined)signLog.bar=bar;return [...signLog.seen].filter(([t,n])=>n[0]>=12&&n[1]>n[0]*.4).map(([t,n])=>t+' ('+Math.round(100*n[1]/n[0])+'% of '+n[0]+' frames, at '+n[3]+','+n[2]+')')},gesture:()=>gesture,heroLong:()=>TALL*heroSpot.long*(view?view.w/canvas.width:1)})}
+  debug:()=>({game,s,cards,targetWord,playTime:()=>playTime,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main           ,stage           ){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v        ){blind=v},emptySigns:()=>[...emptySigns],hiddenSigns:(bar                                               )=>{signLog.watch=true;if(bar!==undefined)signLog.bar=bar;return [...signLog.seen].filter(([t,n])=>n[0]>=12&&n[1]>n[0]*.4).map(([t,n])=>t+' ('+Math.round(100*n[1]/n[0])+'% of '+n[0]+' frames, at '+n[3]+','+n[2]+')')},gesture:()=>gesture,heroLong:()=>TALL*heroSpot.long*(view?view.w/canvas.width:1)})}
 }
 
 function costume(){} function loadPilgrim(){return Promise.resolve()}

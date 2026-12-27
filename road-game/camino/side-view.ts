@@ -1282,6 +1282,15 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   c.rotate(-.31-.64*Math.sin(drop*Math.PI))
   painter.prop(c,'paper',size*1.48,size*1.24,t);c.restore()
  }
+ if(s.level===2&&s.paired&&painter&&!s.room){
+  const age=s.clock-s.rescueAt
+  if(age<1){
+   const u=1-Math.pow(1-Math.min(1,age/.35),3)
+   const x=s.rescueX+(s.x-s.rescueX)*u-Math.max(0,age-.42)*10
+   c.save();c.translate(X(x),Y(s.y-.7+.3*Math.sin(u*Math.PI)))
+   c.rotate(.14*(1-u));painter.prop(c,'wagon',size*3.25,size*1.88,t);c.restore()
+  }
+ }
  const up=s.y+(s.cart?.36:0) // in a cart he stands a little higher, and what he carries goes up with him
  at(X(s.x),Y(up),size*.014*s.body,()=>{if(doze)c.rotate(.36*doze*s.dir);if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow&&!waving())c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
  if(s.cart){world('flush',c,true);at(X(s.x),Y(s.y),size*.0165,()=>{c.scale(s.dir,1);draw('wagon',t)})} // he stands IN the cart: its side is in front of his legs, and it jumps with him
