@@ -68,6 +68,10 @@ The owner's new rhythm replaces the old three-hearings target. The earlier round
 | 13 | 16 | 145.83 | 6.57 / 6.60 | 17.32–18.98 |
 | 14 | 16 | 145.83 | 6.60 | 18.02–18.74 |
 | 15 | 16 | 145.79 | 6.57 | 16.00–19.80 |
+| 17 | 16 | 145.93 | 6.63 / 6.60 | 18.02–18.74 |
+| 18 | 16 | 146.03 | 6.57 / 6.60 | 17.52–18.64 |
+| 19 | 16 | 145.79 | 6.60 | 18.02–18.64 |
+| 20 | 16 | 146.03 | 6.60 / 6.57 | 16.80–18.71 |
 <!-- timing -->
 
 The first three were filmed twice. I would replay the feather jumps and dove release, the raft slalom with ducklings and the cart splashing over the bank. The long blank roof stretches needed that second pass. On 04 the dog launches you up the cliff. On 05 the orchard gives way to the opening shutters.
@@ -75,6 +79,8 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 06–10 · The workroom silhouette is clearer. Shutters swing shut on 07 and feathers travel up to the double jump. The red and blue halves, furnace updraft and rising pool still read well. The white flash after the middle flight needs a gentler return.
 
 11–15 · Calendar choices face different objects. The bell, vineyard, moonlit fountain and climb now flow back from the middle flight without a white flash on all roads. Basket and grapes pulse at the chain on 13. Water drops lead toward the jug on 14.
+
+16–20 · The hold warning precedes the block. Boots and cloth follow the recovery arcs on 17 and 19. The chain guards and the fires turning to flowers on 20 read well in motion. The torch rows on 17 still repeat.
 
 ## Earlier check before the action rhythm
 
