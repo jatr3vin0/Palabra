@@ -1183,6 +1183,23 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   c.shadowColor='#ffb319';c.shadowBlur=9;c.lineWidth=5;c.strokeStyle='#9b5018';c.stroke()
   c.lineWidth=2.7;c.strokeStyle='#fff7a1';c.stroke();c.restore()
  }
+ if(painter&&s.paired&&!s.picking&&!hop){
+  const block=g.breakAhead()
+  if(block){
+   const x=X(block.x),y=seen(Y(block.y+2.05)),r=size*(.48+.05*Math.sin(t*9))
+   oval(x,y,r,r,'#682f19')
+   oval(x,y,r*.9,r*.9,'#ffa928')
+   c.save();c.beginPath();c.arc(x,y,r,t*4,t*4+4.75)
+   c.strokeStyle='#fffae2';c.lineWidth=3;c.stroke();c.restore()
+   text('↓',x,y,size*.74,shade)
+  }
+  if(op==='push'){
+   const dir=Math.sign(arg!-tx),back=gx-1.1*dir
+   rim(back,ty,.64)
+   rim(arg!,ty,1.08+.1*Math.sin(t*5))
+   if(Math.abs(back-s.x)>1.1)text(dir>0?'→':'←',X(back),seen(Y(ty+.57)),size*.86,cream)
+  }
+ }
  if(hop&&painter){
   rim(hop.from,hop.base,.78+.09*Math.sin(t*6))
   rim(hop.x,hop.y,.78)

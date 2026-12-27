@@ -1633,11 +1633,16 @@ function portal(main    ,gates             ,setup            ,finish         ){
    }
   }
   if(!escape&&(s.phase==='fly'||s.phase==='hit'&&age<.5)){
-   const z=s.phase==='fly'?gateZ():portalHero*Math.max(.35,1-age*1.3),born=s.phase==='fly'?portalEase(s.f/.45):1,u=portalFocus/z
+   // Keep the very first flight readable even while waiting for a thumb.
+   // The signs approach the pilot, but never shrink back to the horizon.
+   const flying=s.phase==='fly',z=flying?gateZ():portalHero*Math.max(.35,1-age*1.3)
+   const born=flying?portalEase(s.f/.3):1,u=flying?166+18*progress:portalFocus/z
    for(let j=0;j<gate.options.length;j++){
     const i=laneOf(j),option=gate.options[j]
     if(s.phase==='hit'&&i===s.pick)continue
-    const on=i===s.lane,[x,base]=portalAt(i*portalLane,portalFloor,z),k=(on?1.05:.97)*u,w=k*.98,h=k*1.42*born,top=base-h
+    const on=s.touched&&i===s.lane,x=360+i*portalLane*u
+    const base=flying?580+progress*91:portalEye+portalFloor*u-128
+    const w=u*.98,h=u*1.35*born,top=base-h
     c.save();if(s.phase==='hit')c.globalAlpha=Math.max(0,1-age*2.4)
     c.globalCompositeOperation='lighter'
     const beam=c.createLinearGradient(0,top-h*1.3,0,base);beam.addColorStop(0,glow+'00');beam.addColorStop(1,(on?warm:glow)+(on?'66':'30'));c.fillStyle=beam;c.fillRect(x-w/2,top-h*1.3,w,h*2.3)
@@ -6189,6 +6194,16 @@ function platform(course         ,seed       ,send                              
  function jumpGuide(){
   return guide&&guide.n===s.n&&guide.phase===s.phase&&!s.picking?guide:undefined
  }
+ // The same obstacle drives the advance warning on the box and on the thumb.
+ function breakAhead(){
+  if(!s.paired||!s.ground||s.picking||s.travel||s.delay)return
+  const [x,,,op,end]=goal()
+  if(op==='push'&&s.pushed>0)return
+  const d=Math.sign((op==='push'?end :x)-s.x)
+  return items[s.room].find(p=>!p.taken&&['crate','brick','cracked','stack'].includes(p.art)
+   &&Math.abs(p.y-s.y)<.6&&(p.x-s.x)*d>.1&&(p.x-s.x)*d<6
+   &&(op==='push'||Math.abs(p.x-s.x)<Math.abs(x-s.x)+.4))
+ }
  function padCues(){
   if(s.belt)return s.belt>=goal()[4] -1.5?['down']:[]
   if(s.ladder||s.travel||s.boat||s.projectile||s.delay)return []
@@ -6208,7 +6223,7 @@ function platform(course         ,seed       ,send                              
   else if(down)keys.push('down')
   return keys
  }
- return {s,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
+ return {s,breakAhead,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }
 
 
@@ -7395,6 +7410,23 @@ function sideView(c                         ,g                            ,W    
   c.save();c.beginPath();c.ellipse(X(x),Y(y),size*r,size*r*.29,0,0,Math.PI*2)
   c.shadowColor='#ffb319';c.shadowBlur=9;c.lineWidth=5;c.strokeStyle='#9b5018';c.stroke()
   c.lineWidth=2.7;c.strokeStyle='#fff7a1';c.stroke();c.restore()
+ }
+ if(painter&&s.paired&&!s.picking&&!hop){
+  const block=g.breakAhead()
+  if(block){
+   const x=X(block.x),y=seen(Y(block.y+2.05)),r=size*(.48+.05*Math.sin(t*9))
+   oval(x,y,r,r,'#682f19')
+   oval(x,y,r*.9,r*.9,'#ffa928')
+   c.save();c.beginPath();c.arc(x,y,r,t*4,t*4+4.75)
+   c.strokeStyle='#fffae2';c.lineWidth=3;c.stroke();c.restore()
+   text('↓',x,y,size*.74,shade)
+  }
+  if(op==='push'){
+   const dir=Math.sign(arg -tx),back=gx-1.1*dir
+   rim(back,ty,.64)
+   rim(arg ,ty,1.08+.1*Math.sin(t*5))
+   if(Math.abs(back-s.x)>1.1)text(dir>0?'→':'←',X(back),seen(Y(ty+.57)),size*.86,cream)
+  }
  }
  if(hop&&painter){
   rim(hop.from,hop.base,.78+.09*Math.sin(t*6))
@@ -20467,6 +20499,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   }
   if(onFoot()&&!((hammer()||tremor())&&Math.abs(game.goal()[0]-s.x)<1.2&&Math.abs(game.goal()[1]-s.y)<.95)){
    now.press=game.padCues()
+   if(game.breakAhead()&&!game.jumpGuide()){
+    now.press.push('hold')
+    now.grip=''
+   }
    if(game.jumpGuide()&&!(game.goal()[3]==='bounce'&&now.press.includes('up'))){now.es='';now.grip=''}
    if(game.goal()[3]==='bounce'&&!s.ground)now.es=''
   }

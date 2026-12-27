@@ -633,16 +633,26 @@ for(const id of [0,2,4,20,39]){
 
 // Rejoin a missed landing from below, without chasing an inaccessible
 // action. Test the drawing coordinates and follow the same illuminated pad.
-for(const [level,word,phase,x,y] of [[3,'camino',3,28,0],[6,'hasta mañana',1,92,0],[30,'idioma',0,36,0],[32,'plata',2,55,20],[33,'la evidencia',1,71,3]]){
+for(const [level,word,phase,x,y,carry] of [[3,'camino',3,28,0],[6,'hasta mañana',1,92,0],[30,'idioma',0,36,0],[32,'plata',2,55,20],[33,'la evidencia',1,71,3],
+ [10,'enero',1,108,0],
+ [12,'debajo',1,37,0,'grape'],
+ [13,'bebo',2,124,0,'jug'],
+ [16,'zapato',2,65,0],
+ [18,'pantalón',1,53,0,'pants'],
+ [21,'entró',1,109,0],
+ [22,'peleó',1,126,0,'shield'],
+ [24,'la fiebre',1,99,0,'water'],
+ [25,'el abrigo',1,93,0,'coat'],
+ [28,'el salario',2,122,0,'magnet']]){
  const c=entries.find(e=>e.id===level),g=platform(c,1,()=>{}),s=g.s
  s.room=c.sections.findIndex(r=>r.words.some(t=>t[0]===word))
  s.index=g.zone().words.findIndex(t=>t[0]===word)
  s.n=c.sections.slice(0,s.room).reduce((a,r)=>a+r.words.length,0)+s.index
- Object.assign(s,{x,y,phase,paired:true,engaged:true,ground:true,delay:0})
+ Object.assign(s,{x,y,phase,carry:carry||'',helmet:['pants','shield','coat'].includes(carry),paired:true,engaged:true,ground:true,delay:0})
  const n=s.n
  assert(!g.padCues().includes('down'),word)
  const guide=g.jumpGuide()
- assert(guide&&guide.base===y&&guide.y>y&&guide.y-y<=4.45,word)
+ assert(guide&&guide.base===y&&guide.y>y&&guide.y-y<=(word==='enero'?4.6:4.45),word)
  if(word==='camino')assert(guide.y<8.4)
  let last='',since=0
  for(let i=0;i<2400&&s.n===n&&s.phase===phase;i++){
@@ -675,4 +685,17 @@ for(const [level,word,phase,x,y] of [[3,'camino',3,28,0],[6,'hasta mañana',1,92
  g.padJump()
  for(let i=0;i<22;i++)g.step(1/120,1)
  assert(s.x>44.7&&s.y>0)
+}
+
+// The obstacle on the way to the second plate needs warning before impact.
+// The crate he is meant to push must not invite a strike.
+{
+ const c=entries.find(e=>e.id===15),g=platform(c,1,()=>{}),s=g.s
+ s.room=c.sections.findIndex(r=>r.words.some(t=>t[0]==='adulto'))
+ s.index=g.zone().words.findIndex(t=>t[0]==='adulto')
+ Object.assign(s,{x:13,y:3,phase:1,paired:true,engaged:true,ground:true,delay:0})
+ assert.equal(g.breakAhead()?.x,18)
+ Object.assign(s,{x:27,phase:2})
+ assert.equal(g.breakAhead(),undefined)
+ assert(g.padCues().includes('right'))
 }

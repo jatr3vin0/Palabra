@@ -888,6 +888,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   }
   if(onFoot()&&!((hammer()||tremor())&&Math.abs(game.goal()[0]-s.x)<1.2&&Math.abs(game.goal()[1]-s.y)<.95)){
    now.press=game.padCues()
+   if(game.breakAhead()&&!game.jumpGuide()){
+    now.press.push('hold')
+    now.grip=''
+   }
    if(game.jumpGuide()&&!(game.goal()[3]==='bounce'&&now.press.includes('up'))){now.es='';now.grip=''}
    if(game.goal()[3]==='bounce'&&!s.ground)now.es=''
   }

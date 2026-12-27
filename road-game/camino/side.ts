@@ -870,6 +870,16 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  function jumpGuide(){
   return guide&&guide.n===s.n&&guide.phase===s.phase&&!s.picking?guide:undefined
  }
+ // The same obstacle drives the advance warning on the box and on the thumb.
+ function breakAhead(){
+  if(!s.paired||!s.ground||s.picking||s.travel||s.delay)return
+  const [x,,,op,end]=goal()
+  if(op==='push'&&s.pushed>0)return
+  const d=Math.sign((op==='push'?end!:x)-s.x)
+  return items[s.room].find(p=>!p.taken&&['crate','brick','cracked','stack'].includes(p.art)
+   &&Math.abs(p.y-s.y)<.6&&(p.x-s.x)*d>.1&&(p.x-s.x)*d<6
+   &&(op==='push'||Math.abs(p.x-s.x)<Math.abs(x-s.x)+.4))
+ }
  function padCues(){
   if(s.belt)return s.belt>=goal()[4]!-1.5?['down']:[]
   if(s.ladder||s.travel||s.boat||s.projectile||s.delay)return []
@@ -889,5 +899,5 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   else if(down)keys.push('down')
   return keys
  }
- return {s,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
+ return {s,breakAhead,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }

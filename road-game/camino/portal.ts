@@ -1498,11 +1498,16 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
    }
   }
   if(!escape&&(s.phase==='fly'||s.phase==='hit'&&age<.5)){
-   const z=s.phase==='fly'?gateZ():portalHero*Math.max(.35,1-age*1.3),born=s.phase==='fly'?portalEase(s.f/.45):1,u=portalFocus/z
+   // Keep the very first flight readable even while waiting for a thumb.
+   // The signs approach the pilot, but never shrink back to the horizon.
+   const flying=s.phase==='fly',z=flying?gateZ():portalHero*Math.max(.35,1-age*1.3)
+   const born=flying?portalEase(s.f/.3):1,u=flying?166+18*progress:portalFocus/z
    for(let j=0;j<gate.options.length;j++){
     const i=laneOf(j),option=gate.options[j]
     if(s.phase==='hit'&&i===s.pick)continue
-    const on=i===s.lane,[x,base]=portalAt(i*portalLane,portalFloor,z),k=(on?1.05:.97)*u,w=k*.98,h=k*1.42*born,top=base-h
+    const on=s.touched&&i===s.lane,x=360+i*portalLane*u
+    const base=flying?580+progress*91:portalEye+portalFloor*u-128
+    const w=u*.98,h=u*1.35*born,top=base-h
     c.save();if(s.phase==='hit')c.globalAlpha=Math.max(0,1-age*2.4)
     c.globalCompositeOperation='lighter'
     const beam=c.createLinearGradient(0,top-h*1.3,0,base);beam.addColorStop(0,glow+'00');beam.addColorStop(1,(on?warm:glow)+(on?'66':'30'));c.fillStyle=beam;c.fillRect(x-w/2,top-h*1.3,w,h*2.3)
