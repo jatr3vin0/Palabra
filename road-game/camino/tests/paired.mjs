@@ -61,7 +61,7 @@ console.log('Paired choices:',presses,'hands-free actions,',boosts,'delayed boos
 // A late course used to give away more hearts than it asked questions.
 // Even a reward after EVERY miss cannot cancel a vocabulary loss. Falls
 // can still be healed. Starting armor adds to this allowance as usual.
-import {limitHearts,wrongAnswer,resolveHeartHit} from '../armor.ts'
+import {limitHearts,wrongAnswer,resolveHeartHit,refillByEar} from '../armor.ts'
 for(const start of [3,7]){
  const wallet={lives:start,coins:0,shield:0,answerHearts:start+2}
  const emit=()=>{}
@@ -570,4 +570,27 @@ for(const held of [true,false])for(const dir of [-1,1]){
   g.step(1/120,1)
  }
  assert.equal(g.goal()[3],'bird')
+}
+
+// Keep walking straight from the sign. The fish belongs to the
+// word the child already chose, even with no second steering input.
+{
+ const path=entries[0],g=run(path,1,()=>{}),s=g.s
+ const n=path.words.findIndex(t=>t[0]==='pez')
+ Object.assign(s,{engaged:true,paired:true,n,z:n*length+7,x:0})
+ for(let i=0;i<360&&!s.phase;i++)g.step(1/120,Math.max(-1,Math.min(1,-s.x*5)),false)
+ assert.equal(s.phase,1)
+ assert.equal(s.lives,3)
+}
+for(const id of [0,2,4,20,39]){
+ const w={lives:3,coins:0,shield:0},emit=()=>{}
+ limitHearts(w,emit,2)
+ const correct=refillByEar(w,id,true)
+ for(let i=0;i<12;i++){
+  assert.equal(wrongAnswer(w,emit,'pez'),false)
+  for(let n=0;n<4;n++){correct();w.lives++}
+ }
+ assert(w.lives>0)
+ for(let n=0;n<10&&!w.done;n++){wrongAnswer(w,emit,'pez');w.lives++}
+ assert(w.done)
 }

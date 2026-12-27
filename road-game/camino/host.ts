@@ -1,4 +1,4 @@
-import {spendProtection,wrongAnswer} from './armor.ts'
+import {spendProtection,wrongAnswer,refillByEar} from './armor.ts'
 import type {PortalOption,PortalGate} from './portal.ts'
 import {pathCall} from './feedback.ts'
 import {actionClip,clipFor,voiceBank} from './speech.ts'
@@ -160,7 +160,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  s.paired=pairs
  // Keep the two introductory roads forgiving without letting coin
  // pickups pay for guessing every sign. Falls are still recoverable.
- if(pairs)s.answerHearts=s.lives+(course.id<2?5:2)
+ const credit=refillByEar(s,course.id,pairs)
  if(pairs||fieldMode(course.id))s.engaged=true
  let cards:ReturnType<typeof recognition>|undefined
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
@@ -208,7 +208,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   let shot:HTMLCanvasElement|null=null
   try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d')!.drawImage(canvas,0,0)}catch{shot=null}
   const first=!!host.firstGate?.()
-  for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;if(!right)missedWords.add(g.es);reply(right)}}
+  for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;if(!right)missedWords.add(g.es);else credit();reply(right)}}
   gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(es,wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name as SfxName),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
@@ -280,7 +280,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    else if(s.lives===1)f.last=true
    else wrongAnswer(s,notify,lesson.es)
    say(lesson.es)
-  }else host.sfx('flip')
+  }else{if(!f.hint)credit();host.sfx('flip')}
  }
  function placeSigns(w:number,h:number){
   const wide=w>h,size=Math.min(106,w*.265,h*.29)
@@ -786,6 +786,13 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     pendingCue=key;pendingAt=wallTime();pendingX=s.x;pendingY=s.y;pendingZ=s.z||0
    }
    if(wallTime()-pendingAt<1.15)now.es=''
+  }
+  // After landing, point the walking pad at the prop. Lighting the
+  // middle lane for a side pickup used to steer a child off course.
+  if(light&&!extra&&course.id<2&&game.goal()){
+   const x=game.goal().x
+   now.press=now.press.filter(p=>p!=='left'&&p!=='right')
+   if(Math.abs(x)>.83)now.press.push(x<0?'left':'right')
   }
   lastCue=now
   const b=controls().s as any,label=String(b.nearLabel||'').toLowerCase()

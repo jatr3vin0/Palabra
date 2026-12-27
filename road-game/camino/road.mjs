@@ -51,6 +51,20 @@ function resolveHeartHit(s            ,emit                              ,fall=f
  }
  return takeHeart(s,emit)
 }
+// Coins alone cannot keep a guesser alive. A learner who can identify
+// four out of five words earns the right to refill a lost heart again.
+// The tunnels still award the heart visibly, and armor adds its own saves.
+function refillByEar(s            ,id       ,paired        ){
+ const cap=s.lives+(id<2?5:2)
+ if(paired)s.answerHearts=cap
+ const need=id<10?4:4+1.5*(id-9)/30
+ let correct=0
+ return ()=>{
+  if(!paired||s.done||s.answerHearts===undefined||++correct<need)return
+  correct-=need
+  s.answerHearts=Math.min(cap,s.answerHearts+1)
+ }
+}
 function wrongAnswer(s            ,emit                              ,word       ){
  if(s.done)return true
  // Only a vocabulary mistake reduces the maximum refill. A later
@@ -82,8 +96,8 @@ function limitHearts(s                                                 ,emit    
  // Five hearts at most, or as many as the breastplate gives (up to seven).
  const most=Math.max(5,s.lives);let hearts=s.lives
  Object.defineProperty(s,'lives',{enumerable:true,get:()=>hearts,set(value       ){
-  const next=Math.max(0,Math.min(most,s.answerHearts??Infinity,value,hearts+remaining))
-  remaining-=Math.max(0,next-hearts)
+  const next=Math.max(0,Math.min(most,s.answerHearts??Infinity,value,s.answerHearts===undefined?hearts+remaining:Infinity))
+  if(s.answerHearts===undefined)remaining-=Math.max(0,next-hearts)
   hearts=next
   if(value>hearts){
    const gold=5*(value-hearts)
@@ -2660,7 +2674,11 @@ function run(course       ,seed       ,send      ,armor           ={}){
   if(s.paired&&!s.picking){
    const step=goal()
    if(step!==reaching)reaching=undefined
-   if(step?.move==='press'&&step.z-dist<=1.8&&hold&&Math.abs(s.x-step.x)>=.9)reaching=step
+   if(step?.move==='press'&&step.z-dist<=1.8&&Math.abs(s.x-step.x)>=.9){
+    // The original hand at a word choice is automatic, even if the
+    // player still holds straight ahead after landing on the sign.
+    if(hold||task()[3].some(p=>p.move==='miss'&&p.z===step.z))reaching=step
+   }
    if(reaching)axis=clamp((reaching.x-s.x)*3-s.vx*.07,-1,1)
   }else reaching=undefined
   s.vx+=clamp(axis*(swim?3.5:5.15)-s.vx,-dt*accel,dt*accel);
@@ -19492,7 +19510,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  s.paired=pairs
  // Keep the two introductory roads forgiving without letting coin
  // pickups pay for guessing every sign. Falls are still recoverable.
- if(pairs)s.answerHearts=s.lives+(course.id<2?5:2)
+ const credit=refillByEar(s,course.id,pairs)
  if(pairs||fieldMode(course.id))s.engaged=true
  let cards                                         
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
@@ -19540,7 +19558,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   let shot                       =null
   try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d') .drawImage(canvas,0,0)}catch{shot=null}
   const first=!!host.firstGate?.()
-  for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;if(!right)missedWords.add(g.es);reply(right)}}
+  for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;if(!right)missedWords.add(g.es);else credit();reply(right)}}
   gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(es,wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name           ),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
@@ -19612,7 +19630,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    else if(s.lives===1)f.last=true
    else wrongAnswer(s,notify,lesson.es)
    say(lesson.es)
-  }else host.sfx('flip')
+  }else{if(!f.hint)credit();host.sfx('flip')}
  }
  function placeSigns(w       ,h       ){
   const wide=w>h,size=Math.min(106,w*.265,h*.29)
@@ -20118,6 +20136,13 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     pendingCue=key;pendingAt=wallTime();pendingX=s.x;pendingY=s.y;pendingZ=s.z||0
    }
    if(wallTime()-pendingAt<1.15)now.es=''
+  }
+  // After landing, point the walking pad at the prop. Lighting the
+  // middle lane for a side pickup used to steer a child off course.
+  if(light&&!extra&&course.id<2&&game.goal()){
+   const x=game.goal().x
+   now.press=now.press.filter(p=>p!=='left'&&p!=='right')
+   if(Math.abs(x)>.83)now.press.push(x<0?'left':'right')
   }
   lastCue=now
   const b=controls().s       ,label=String(b.nearLabel||'').toLowerCase()

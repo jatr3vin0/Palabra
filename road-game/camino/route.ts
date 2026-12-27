@@ -258,7 +258,11 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   if(s.paired&&!s.picking){
    const step=goal()
    if(step!==reaching)reaching=undefined
-   if(step?.move==='press'&&step.z-dist<=1.8&&hold&&Math.abs(s.x-step.x)>=.9)reaching=step
+   if(step?.move==='press'&&step.z-dist<=1.8&&Math.abs(s.x-step.x)>=.9){
+    // The original hand at a word choice is automatic, even if the
+    // player still holds straight ahead after landing on the sign.
+    if(hold||task()[3].some(p=>p.move==='miss'&&p.z===step.z))reaching=step
+   }
    if(reaching)axis=clamp((reaching.x-s.x)*3-s.vx*.07,-1,1)
   }else reaching=undefined
   s.vx+=clamp(axis*(swim?3.5:5.15)-s.vx,-dt*accel,dt*accel);
