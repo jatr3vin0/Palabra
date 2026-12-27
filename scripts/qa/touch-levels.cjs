@@ -257,7 +257,7 @@ async function play({ id, level, view }) {
         if (s.ride && s.lane !== s.pearl && gap > 120) tap(pos(140 + 220 * s.pearl, 640));
       } else if (id === "carriles") {
         const a = s.event;
-        if (a?.kind === "turn") {
+        if (s.fork) {
           if (gap > 480 && s.locked == null) tap(pic());
         } else if (a && gap > 120) {
           if (a.kind === "gap" || a.kind === "coin") {
@@ -976,6 +976,7 @@ async function worker(browser) {
       await p.evaluate(observe, { ...spec, gender: "boy" });
       await p.waitForFunction(() => !__quest.engine.gate && __quest.session().t > 0);
       result = await p.evaluate(play, spec);
+      if (result.done) await p.waitForTimeout(850);
     } catch (e) {
       result = { pass: false, reason: e.message.split("\n")[0] };
     }

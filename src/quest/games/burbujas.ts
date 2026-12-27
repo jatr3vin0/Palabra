@@ -759,7 +759,9 @@ export const burbujas: GameDef = mission({
             if (!seals) for (let j = 0; j < 2; j++) ring(g, 446 + j * 39, 697, 10, j < 2 - (shots % 2) ? ink : "#384461", 9);
           }
         }
-        if (reload > 0 && !opening) {
+        // A listening pause stops the reload clock. The three cards are already
+        // playable, so never ask the player to wait on a frozen cannon ring.
+        if (charge && reload > 0 && !opening) {
           g.strokeStyle = queued ? "#fff" : "#62ffc9";
           g.lineWidth = 7;
           g.beginPath();
