@@ -1152,7 +1152,11 @@ export const conecta: GameDef = mission({
         if (ctx.ptr.down && live >= 0) {
           const j = cell(p.x, p.y),
             k = last(paths[live]);
-          if (j !== heldEnd) heldEnd = -1;
+          // The destination is still held. Tiny movements inside its cell
+          // must not draw a straight shortcut from the last bend through
+          // another picture. Only leaving the cell starts free tracing.
+          if (heldEnd >= 0 && j === heldEnd) return;
+          heldEnd = -1;
           if (j >= 0 && j !== k && (j % size === k % size || Math.floor(j / size) === Math.floor(k / size))) {
             const inc = (j % size === k % size ? size : 1) * Math.sign(j - k);
             for (let h = k + inc; h !== j + inc && live >= 0; h += inc) {
