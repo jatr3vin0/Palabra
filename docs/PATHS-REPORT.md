@@ -28,7 +28,7 @@
 | 26 La Casa de Mnasón | ✓ | review | — | — | 96792113 | 4·3·3·6·7·5 | 9·9·8·8·8·8 | 20/25 |
 | 27 La Mina de Plata de Demas | ✓ | review | — | — | 24999a91 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/24 |
 | 28 El Pilar de Sal | ✓ | review | — | — | 4e906b0d | 3·3·3·5·4·5 | 9·9·8·8·8·8 | 22/24 |
-| 29 El Río de Dios | ✓ | review | — | — | 8650214d | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
+| 29 El Río de Dios | ✓ | review | — | — | 28a3cd4e | 4·2·3·5·7·4 | 9·9·8·9·8·8 | 22/25 |
 | 30 El Prado del Atajo | ✓ | review | — | — | c9c91bd1 | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 22/25 |
 | 31 El Castillo de la Desesperación | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
 | 32 Los Montes Deleitables | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
@@ -553,10 +553,10 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The little flock hops up around the shepherd when the raft arrives.
 - Replay — Ride the widest part of the bend to pick up river shards and look for the lamp hint.
 - Before — 335 s. Beautiful orchard. The rule sign stopped him next to thorns that took a heart. A missed landing sent the raft back for another lap.
-- After — 226–227 s. Start on the bank. The boat takes you and a lamb to the apple tree. Hop early or let the boat wait. Five final landings gather the flock.
+- After — 231–233 s. LUZ now sounds one tile at a time. Start on the bank. The boat takes you and a lamb to the apple tree. Hop early or let the boat wait. Five final landings gather the flock.
 - Checks — 92 scripts, 6 matching wins, 18 guessing losses, 6 wild runs, early and minute-late landings, real pad in both orientations. Rechecked films, timing, WebKit and rotation after framing throws.
 - 1–3 — Cuidado leads to a helmet. One lit jump. No guessing wins. Miss the dock and try again right there.
-- 4–6 — At least three hearings each. 29% speech. The quiet river and care for lambs fit. Stamping paper is less convincing.
+- 4–6 — At least three hearings each. 30–31% speech. The quiet river and care for lambs fit. Stamping paper is less convincing.
 - 7–9 — Sharing a raft with a lamb feels special. Five little leaps are a gentle finish. The fruit trees glow over the moving water.
 - 10–12 — 63 px upright and 74 sideways minimum. Brief cues. I would take the raft back for a second ride.
 - Open — Check the landing timing for slower thumbs. Next-day recall unknown.
