@@ -612,6 +612,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — At least 63 px upright, 75 sideways. Quick instructions. I would return to look for more lambs.
 - Open — The telescope is small next to the shepherd. Check the transfer high on the mountain with slower thumbs. Recall tomorrow unknown.
 
+## 33 · El Precipicio del Error
+
+- Story — From Mount Error, Watchful shows the danger of a wrong step. Carry the sealed warning across a broken ledge.
+- Signature — A balance rope, gliding with the dove or a cliff breaking beneath you. Choose the cliff. Learn the leap over a net before racing a dragon on the high path.
+- Curve — A short gap, a tower and a mine. Pause at the clock. Cross the shrinking ledges, race the lion and warn the next pilgrim.
+- Big moment — Five leaps plant warning flags on the broken ridge as pieces fall away.
+- Surprise — Each flag releases a dove. The flock rises over Watchful at the end.
+- Replay — Go under the first ledge for the shard. Catch the mine cart and find the telescope at the last turn.
+- Before — 348 s. Fine canyon light. The first delivery felt like flat errands. A rock landed on the player pushing the statue.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
