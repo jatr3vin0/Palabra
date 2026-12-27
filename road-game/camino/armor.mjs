@@ -37,10 +37,12 @@ export function spendProtection(s     ,reason                 ){
  if(s[key]<=0)return false;
  s[key]--;s.saveType=key;s.saveFx=1.8;return true
 }
-                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                           
 export function resolveHeartHit(s            ,emit                              ,fall=false){
  if(s.done)return 'ended'
- if((s.halo??0)>0){emit('guarded');return 'heart'}
+ if((s.halo??0)>0||!fall&&(s.clock??0)<(s.recoverUntil??0)){emit('guarded');return 'heart'}
+ // Physical hits share a recovery window. Word decisions use wrongAnswer.
+ if(s.paired&&s.clock!==undefined)s.recoverUntil=s.clock+1.4
  const protection=fall&&(s.revive??0)>0?'revive':s.shield>0?'shield':null
  if(protection){
   s[protection]=(s[protection]??0)-1

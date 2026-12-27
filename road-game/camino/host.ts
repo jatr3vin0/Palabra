@@ -1032,7 +1032,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   else if(kind==='coin')burst('coin','',at)
   else if(kind==='report'&&data[1]===true)burst('win','',at)
   else if(kind==='gem')burst('gold','',at)
-  else if(kind==='pop'||kind==='wood')burst('bump','',at)
+  else if(kind==='pop')burst('bump','',{...at,v:clamp(hero.y*k/h,.15,.85)})
+  else if(kind==='wood'&&data?.box)burst('bump','',{...at,v:clamp((hero.y-(data.above?105:8)*hero.k)*k/h,.12,.87)})
   else if(kind==='good'||kind==='bell')burst('contact','',at)
  }
  const shown=(text:string)=>sign(text,line=>heardLine(line)||heardLine(line.toLowerCase()))
@@ -1246,7 +1247,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(arriving){context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);portalArrival(context,arrival,course.id)}
   context.restore();frame=requestAnimationFrame(tick)
  }
- return {input,pause,resume,start(){if(dead||started)return;started=true;shelter(6);resume();game.reveal();if(!view&&fieldMode(course.id))study.blocking()},
+ return {input,pause,resume,start(){if(dead||started)return;started=true;shelter(rhythm?10*actionRate:6);resume();game.reveal();if(!view&&fieldMode(course.id))study.blocking()},
   destroy(){if(dead)return;pause();dead=true;abort.abort();canvas.style.touchAction=oldStyle},
   setScale(value){if(value>0)scale=value;clear()},
   frame(w,h){if(view){view.w=w;view.h=h;clear()}},

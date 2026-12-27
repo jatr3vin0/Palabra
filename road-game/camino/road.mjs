@@ -38,10 +38,12 @@ function spendProtection(s     ,reason                 ){
  if(s[key]<=0)return false;
  s[key]--;s.saveType=key;s.saveFx=1.8;return true
 }
-                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                           
 function resolveHeartHit(s            ,emit                              ,fall=false){
  if(s.done)return 'ended'
- if((s.halo??0)>0){emit('guarded');return 'heart'}
+ if((s.halo??0)>0||!fall&&(s.clock??0)<(s.recoverUntil??0)){emit('guarded');return 'heart'}
+ // Physical hits share a recovery window. Word decisions use wrongAnswer.
+ if(s.paired&&s.clock!==undefined)s.recoverUntil=s.clock+1.4
  const protection=fall&&(s.revive??0)>0?'revive':s.shield>0?'shield':null
  if(protection){
   s[protection]=(s[protection]??0)-1
@@ -139,7 +141,7 @@ function encounters(s       ,send                              ,award           
  function breakOpen(p       ,value       ){
   if(p.taken||s.picking||s.done)return
   p.taken=true
-  send('wood')
+  send('wood',{box:true,above:p.art==='bonusBrick'&&s.v>0})
   prize(value)
  }
  function rebound(){
@@ -157,7 +159,7 @@ function encounters(s       ,send                              ,award           
  function enemy(p       ,feet       ,old       ,close        ){
   if(p.taken||s.picking||s.done)return
   const dy=s.y-feet,top=rear?.73:.93
-  if(!close||dy>top+.22||dy<-.48)return
+  if(!close||dy<-.48)return
   // Descending *onto* a head is different from brushing past on the way up.
   if(dy>top)return
   if((s.v<0&&old-feet>=top-.16)||s.slam&&old>feet+.18||(s.body??1)>1.5){
@@ -168,7 +170,10 @@ function encounters(s       ,send                              ,award           
    award(3+Math.min(3,chain++));lastCatch=s.clock
    return
   }
-  if(s.v>0&&dy>.35||s.clock<s.recoverUntil||(s.halo??0)>0)return
+  if(s.v>0&&dy>.35)return
+  // A protected child sees the shield knock the monster away.
+  if((s.halo??0)>0){p.taken=true;send('guarded');return}
+  if(s.clock<s.recoverUntil)return
   // A collision spends this hazard. Backtracking never costs a second hit.
   p.taken=true
   floor()
@@ -176,7 +181,7 @@ function encounters(s       ,send                              ,award           
  }
  function hurt(){
   if(s.picking||s.done||s.clock<s.recoverUntil||(s.halo??0)>0)return
-  if(resolveHeartHit(s,send)!=='ended')s.recoverUntil=s.clock+1.4
+  resolveHeartHit(s,send)
  }
  return {floor,prize,breakOpen,bumped,rebound,enemy,hurt}
 }
@@ -207,7 +212,7 @@ function sideSites(a     ,index       ){
   if(p)sites.push({x:p.x,y:p.y+(high?2.65:0),art})
  }
  if(!a.props.some(p=>p[2]==='sackMob'))add(index%2?'bug':'sackMob')
- add('brick',true)
+ add('bonusBrick',true)
  if(!a.props.some(p=>p[2]==='crate')&&index%2===0)add('crate')
  return sites
 }
@@ -2732,12 +2737,12 @@ function run(course       ,seed       ,send      ,armor           ={}){
   // A high block is optional. Run under it or jump to knock out its gold.
   for(let i=3;i<course.words.length-1;i+=2){
    const side=((i+course.id*2)%4===1?1:-1)
-   const art=['bug','brick','crate'][(i>>1)%3]
+   const art=['bug','bonusBrick','crate'][(i>>1)%3]
    const dist=[4,6,8,10,14,17,21].find(d=>!course.words[i][3].some(b=>Math.abs(b.z-d)<3)
     &&!prides.some(p=>Math.abs(p.z-i*length-d)<2.5)
     &&!pickups.some(p=>p.art!=='coin'&&Math.abs(p.z-i*length-d)<2))
    if(!dist)continue
-   const p={z:i*length+dist,x:side*1.93,art,h:art==='brick'?2.14:0,taken:false}
+   const p={z:i*length+dist,x:side*1.93,art,h:art==='bonusBrick'?2.14:0,taken:false}
    if(art==='crate')bonusBoxes.add(p)
    pickups.push(p)
   }
@@ -3253,7 +3258,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
      collect(wet?3:s.flock%3===0?2:1)
      break
     case 'coin':if(s.y>1.15)continue;s.pickedCoins++;combat.prize(1);break;
-    case 'brick':
+    case 'bonusBrick':
      if(!combat.bumped(p,p.h,priorY,1.45)&&s.y+1.45>=p.h&&s.v>0)combat.breakOpen(p,3)
      continue
     case 'crate':case 'stump':if(s.y>1.1)continue;
@@ -5639,7 +5644,7 @@ function platform(course         ,seed       ,send                              
   }
  }
  const combat=encounters(s,send,coin,false)
- const boxes=new Set(['crate','brick','stack','cracked'])
+ const boxes=new Set(['crate','brick','bonusBrick','stack','cracked'])
  const added=new Set        ()
  const pushStart=new Map               ()
  let ready=false
@@ -21303,7 +21308,8 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   else if(kind==='coin')burst('coin','',at)
   else if(kind==='report'&&data[1]===true)burst('win','',at)
   else if(kind==='gem')burst('gold','',at)
-  else if(kind==='pop'||kind==='wood')burst('bump','',at)
+  else if(kind==='pop')burst('bump','',{...at,v:clamp(hero.y*k/h,.15,.85)})
+  else if(kind==='wood'&&data?.box)burst('bump','',{...at,v:clamp((hero.y-(data.above?105:8)*hero.k)*k/h,.12,.87)})
   else if(kind==='good'||kind==='bell')burst('contact','',at)
  }
  const shown=(text       )=>sign(text,line=>heardLine(line)||heardLine(line.toLowerCase()))
@@ -21517,7 +21523,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(arriving){context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);portalArrival(context,arrival,course.id)}
   context.restore();frame=requestAnimationFrame(tick)
  }
- return {input,pause,resume,start(){if(dead||started)return;started=true;shelter(6);resume();game.reveal();if(!view&&fieldMode(course.id))study.blocking()},
+ return {input,pause,resume,start(){if(dead||started)return;started=true;shelter(rhythm?10*actionRate:6);resume();game.reveal();if(!view&&fieldMode(course.id))study.blocking()},
   destroy(){if(dead)return;pause();dead=true;abort.abort();canvas.style.touchAction=oldStyle},
   setScale(value){if(value>0)scale=value;clear()},
   frame(w,h){if(view){view.w=w;view.h=h;clear()}},

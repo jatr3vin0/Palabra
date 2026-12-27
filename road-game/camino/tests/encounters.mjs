@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {entries} from '../courses.ts'
 import {platform} from '../side.ts'
 import {run,length} from '../route.ts'
+import {resolveHeartHit,wrongAnswer} from '../armor.ts'
 import {encounters} from '../encounters.ts'
 
 const dt=1/120
@@ -28,10 +29,10 @@ for(const c of entries){
   }
   return {events,g,s,all,place}
  }
- for(const mode of ['stomp','high','hit','shield','last','dodge','bump','break','collect']){
+ for(const mode of ['stomp','high','hit','protected','shield','last','dodge','bump','break','collect']){
   const {g,s,all,events,place}=start()
   const why=c.name+' '+mode
-  const p=all.find(p=>!p.taken&&(mode==='break'?p.art==='crate':mode==='bump'?p.art==='brick'&&(rear||p.opt===0):mode==='collect'?p.art==='coin':p.art==='bug'||p.art==='sackMob'))
+  const p=all.find(p=>!p.taken&&(mode==='break'?p.art==='crate':mode==='bump'?p.art==='bonusBrick':mode==='collect'?p.art==='coin':p.art==='bug'||p.art==='sackMob'))
   assert(p,why)
   const bounce=['stomp','high'].includes(mode)
   const dy=mode==='bump'?-(rear?1.48:1.87):bounce?(rear?.76:.96):mode==='collect'?(rear?-.35:-.65):mode==='dodge'?2:0
@@ -39,6 +40,7 @@ for(const c of entries){
   if(mode==='collect'&&!rear){s.y=g.floor(s.x,p.y);s.ground=true}
   if(mode==='high')s.jumpHeld=true
   if(mode==='shield')s.shield=1
+  if(mode==='protected')s.halo=1
   if(mode==='last')s.lives=1
   const {lives,coins,clock}=s
   s.picking=true
@@ -54,6 +56,7 @@ for(const c of entries){
   }else if(mode==='bump'||mode==='break')assert(events.includes('wood')&&s.coins>coins,why)
   else if(mode==='collect')assert(s.coins>coins,why)
   else if(mode==='last')assert(s.done&&s.lives===0&&events.includes('lose'),why)
+  else if(mode==='protected')assert(p.taken&&events.includes('guarded')&&s.lives===lives,why)
   else if(mode==='shield')assert(s.shield===0&&events.includes('guarded'),why)
   else if(mode==='hit')assert.equal(s.lives,lives-1,why)
   if(!['hit','last'].includes(mode))assert(s.lives>=lives,why)
@@ -80,7 +83,11 @@ for(const rear of [false,true]){
  const other={taken:false}
  tools.enemy({taken:false},0,0,true);tools.enemy(other,0,0,true)
  assert.equal(s.lives,2)
+ resolveHeartHit(s,()=>{})
+ assert.equal(s.lives,2,'different hazard during recovery')
  s.clock+=1.5;tools.enemy(other,0,0,true)
  assert.equal(s.lives,1)
+ wrongAnswer(s,()=>{},'agua')
+ assert.equal(s.lives,0,'protection must not allow guessing')
 }
 console.log(checks,'contact checks on',entries.length,'roads, plus both combo and recovery sequences')

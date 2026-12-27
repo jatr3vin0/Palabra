@@ -30,7 +30,7 @@ export function encounters(s:Player,send:(kind:string,data?:any)=>void,award:(am
  function breakOpen(p:Patrol,value:number){
   if(p.taken||s.picking||s.done)return
   p.taken=true
-  send('wood')
+  send('wood',{box:true,above:p.art==='bonusBrick'&&s.v>0})
   prize(value)
  }
  function rebound(){
@@ -48,7 +48,7 @@ export function encounters(s:Player,send:(kind:string,data?:any)=>void,award:(am
  function enemy(p:Patrol,feet:number,old:number,close:boolean){
   if(p.taken||s.picking||s.done)return
   const dy=s.y-feet,top=rear?.73:.93
-  if(!close||dy>top+.22||dy<-.48)return
+  if(!close||dy<-.48)return
   // Descending *onto* a head is different from brushing past on the way up.
   if(dy>top)return
   if((s.v<0&&old-feet>=top-.16)||s.slam&&old>feet+.18||(s.body??1)>1.5){
@@ -59,7 +59,10 @@ export function encounters(s:Player,send:(kind:string,data?:any)=>void,award:(am
    award(3+Math.min(3,chain++));lastCatch=s.clock
    return
   }
-  if(s.v>0&&dy>.35||s.clock<s.recoverUntil||(s.halo??0)>0)return
+  if(s.v>0&&dy>.35)return
+  // A protected child sees the shield knock the monster away.
+  if((s.halo??0)>0){p.taken=true;send('guarded');return}
+  if(s.clock<s.recoverUntil)return
   // A collision spends this hazard. Backtracking never costs a second hit.
   p.taken=true
   floor()
@@ -67,7 +70,7 @@ export function encounters(s:Player,send:(kind:string,data?:any)=>void,award:(am
  }
  function hurt(){
   if(s.picking||s.done||s.clock<s.recoverUntil||(s.halo??0)>0)return
-  if(resolveHeartHit(s,send)!=='ended')s.recoverUntil=s.clock+1.4
+  resolveHeartHit(s,send)
  }
  return {floor,prize,breakOpen,bumped,rebound,enemy,hurt}
 }
@@ -98,7 +101,7 @@ export function sideSites(a:Zone,index:number){
   if(p)sites.push({x:p.x,y:p.y+(high?2.65:0),art})
  }
  if(!a.props.some(p=>p[2]==='sackMob'))add(index%2?'bug':'sackMob')
- add('brick',true)
+ add('bonusBrick',true)
  if(!a.props.some(p=>p[2]==='crate')&&index%2===0)add('crate')
  return sites
 }

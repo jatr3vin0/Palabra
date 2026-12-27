@@ -56,12 +56,12 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   // A high block is optional. Run under it or jump to knock out its gold.
   for(let i=3;i<course.words.length-1;i+=2){
    const side=((i+course.id*2)%4===1?1:-1)
-   const art=['bug','brick','crate'][(i>>1)%3]
+   const art=['bug','bonusBrick','crate'][(i>>1)%3]
    const dist=[4,6,8,10,14,17,21].find(d=>!course.words[i][3].some(b=>Math.abs(b.z-d)<3)
     &&!prides.some(p=>Math.abs(p.z-i*length-d)<2.5)
     &&!pickups.some(p=>p.art!=='coin'&&Math.abs(p.z-i*length-d)<2))
    if(!dist)continue
-   const p={z:i*length+dist,x:side*1.93,art,h:art==='brick'?2.14:0,taken:false}
+   const p={z:i*length+dist,x:side*1.93,art,h:art==='bonusBrick'?2.14:0,taken:false}
    if(art==='crate')bonusBoxes.add(p)
    pickups.push(p)
   }
@@ -577,7 +577,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
      collect(wet?3:s.flock%3===0?2:1)
      break
     case 'coin':if(s.y>1.15)continue;s.pickedCoins++;combat.prize(1);break;
-    case 'brick':
+    case 'bonusBrick':
      if(!combat.bumped(p,p.h,priorY,1.45)&&s.y+1.45>=p.h&&s.v>0)combat.breakOpen(p,3)
      continue
     case 'crate':case 'stump':if(s.y>1.1)continue;

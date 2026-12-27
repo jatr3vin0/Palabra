@@ -61,7 +61,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   }
  }
  const combat=encounters(s,send,coin,false)
- const boxes=new Set(['crate','brick','stack','cracked'])
+ const boxes=new Set(['crate','brick','bonusBrick','stack','cracked'])
  const added=new Set<object>()
  const pushStart=new Map<object,number>()
  let ready=false
