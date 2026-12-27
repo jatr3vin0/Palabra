@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {passage} from '../passage.ts'
+import {passage,treasureHunt} from '../passage.ts'
 import {trails,tips} from '../trails.ts'
 const counts={};
 for(const k of Object.keys(tips)){
@@ -56,3 +56,24 @@ for(const level of trails.keys()){
  }
 }
 console.log(Object.keys(counts).length,'mechanics,',trails.length,'routes')
+
+// A key room cannot take a heart or give the same prize twice. Leave after
+// the first catch, then return and follow the same buttons a child sees.
+for(const level of trails.keys())for(const enemySlow of [1,.7]){
+ const main={level,coins:0,lives:3,stats:{enemySlow},trailStep:0}
+ let done=0,reentered=false
+ const enter=()=>treasureHunt(main,()=>{},()=>{done++})
+ let room=enter()
+ for(let i=0;i<300&&!done;i++){
+  const cues=room.guide()
+  if(cues.includes('up'))room.jump()
+  if(cues.includes('down'))room.down()
+  for(let t=0;t<12&&!done;t++)room.step(1/120,Number(cues.includes('right'))-Number(cues.includes('left')),false)
+  if(!reentered&&main.coins===1){
+   room=enter();reentered=true
+   assert.equal(room.targets().length,1)
+  }
+ }
+ assert.deepEqual([done,reentered,main.trailStep,main.coins,main.lives],[1,true,6,18,3],String(level))
+}
+console.log('80 treasure hunts, partial exit and re-entry')

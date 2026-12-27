@@ -11,7 +11,7 @@ import {platform} from './side.ts'
 import {run,clamp} from './route.ts'
 import {sideView} from './side-view.ts'
 import {vista} from './vista.ts'
-import {passage,drawPassage} from './passage.ts'
+import {passage,drawPassage,treasureHunt} from './passage.ts'
 import {cue,chapter,passages,coachTalk,sign,type Press} from './coach.ts'
 import {director} from './director.ts'
 import {setSigns,setPainter,type Painter} from './art.ts'
@@ -92,7 +92,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const show=view?director(canvas,()=>view!,(es,done)=>say(es,'call',done),name=>host.sfx(name as SfxName),!!host.strip,course.id):null
  let frame=0,running=false,started=false,dead=false,previous=0,acc=0,seconds=0,scale=1;
  let left=false,right=false,jumping=false,down=false,target:number|null=null;
- let seenStage=false,extra:ReturnType<typeof passage>|ReturnType<typeof stages[number]>|null=null;
+ let seenStage=false,extra:ReturnType<typeof passage>|ReturnType<typeof treasureHunt>|ReturnType<typeof stages[number]>|null=null;
  const kit={crossStoryComplete:true,help:cfg.help};
  const game:any='words' in course?run(course,cfg.seed,notify,kit):platform(course,cfg.seed,notify,kit);
  const s=game.s;s.hero=cfg.hero;
@@ -582,6 +582,12 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  function pause(){returning=undefined;if(fork&&fork.launch<0)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
  function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age&&(fork.launch<0||fork.readyAt===Infinity))speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
  function detour(){
+  if(rhythm&&view){
+   clear();lastCue=cue('');acc=0;show?.iris(null)
+   extra=extra||s.trailStep===6?null:treasureHunt(s,notify,detour)
+   if(!extra)shelter(.9)
+   return
+  }
   if(show&&!show.busy()){const inside=!!extra||s.trailStep===6;show.iris(inside||s.trailStep?null:{es:coachTalk.secret,art:['🗝️','⭐']})}
   clear();extra=extra||s.trailStep===6?null:passage(s,notify,()=>{extra=null;if(s.trailStep<6)detour();else{clear();say(game.task()[0])}});
   if(!view)say(extra?.tip||game.task()[0]);else if(!extra)say(game.task()[0])
@@ -649,7 +655,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
 
  function scenery(c:CanvasRenderingContext2D,w:number,h:number){
   c.save();c.beginPath();c.rect(0,0,w,h);c.clip();world("begin",c,w,h,course.id)
-  if(extra&&'renderStage' in extra)extra.renderStage(c,w,h);else if(extra&&'k' in extra)drawPassage(c,extra,s,w,h);else if(side)sideView(c,game,w,h);else vista(c,game,w,h)
+  if(extra&&'renderStage' in extra)extra.renderStage(c,w,h);else if(extra&&'targets' in extra)extra.draw(c,w,h);else if(extra&&'k' in extra)drawPassage(c,extra,s,w,h);else if(side)sideView(c,game,w,h);else vista(c,game,w,h)
   world("flush",c);c.restore()
  }
  // ---- full frame: scene changes, the coach and the small signs ----------------------------------
@@ -695,6 +701,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  function coaching(dt:number){
   if(s.done||show?.busy()||gateway||study.open||fork)return
   if(returning&&wallTime()>=returning.until){returning=undefined;host.stripChanged?.()}
+  if(extra&&'targets' in extra){lastCue={es:'',press:extra.guide(),grip:''};return}
   const word=extra?'':targetWord(),now=cue(extra?extra.tip||'':pathCall(game,side,course.id),word)
   if(!extra&&!near())now.press=now.press.filter(p=>p==='left'||p==='right'||p==='up'&&/Salta/.test(now.es))
   if(pairs&&!extra&&!side){
@@ -1088,7 +1095,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   // question holds the physics clock. Never cover the first jump.
   if(view&&flash<.6)flash+=Math.max(0,ms-previous)/1000
   if(show?.busy()){const dt=clamp((ms-previous)/1000,0,.05);previous=ms;acc=0;show.step(dt);paint();if(!show.busy()){before=place();shelter(1)}frame=requestAnimationFrame(tick);return}
-  if(rhythm&&turnWords.length&&!fork&&!gateway&&!s.done)ask(turnWords.shift()!)
+  if(rhythm&&!extra&&turnWords.length&&!fork&&!gateway&&!s.done)ask(turnWords.shift()!)
   const ready=rhythm&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&playTime>=interval
     &&((side?s.ground&&!s.travel:!s.y)||playTime>=19.15)&&!s.delay
   if(ready&&turns.length===1&&playTime<19.3)lateReview()
@@ -1224,7 +1231,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
     const followDove=courier()&&game.goal().move==='deliver'
     target=lifeline()||orchard()||owlSong()||netLeap()||fenceRun()||saltSlide()||updraft()||fetchBalloon()||twilight()||zero()||seller()||watchful()||followDove||course.id===1&&game.goal().move==='toss'?game.goal().x:null
    }
-   if(light&&!finalFlight&&s.awarded===tasks.length)break
+   if(light&&!extra&&!finalFlight&&s.awarded===tasks.length)break
    gestureStep(1/120,held)
    if(view)footsteps(1/120)
    if(!s.done&&!(!extra&&stops.has(s.n))&&cut())break

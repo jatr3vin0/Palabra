@@ -3255,6 +3255,7 @@ function world(kind       ,...args      ){
 }
 /** The app's painter (src/quest/roadart.ts there): the land, the ground, the ledges and every thing as one painted world, side view and road view alike. With it the 3D layer rests. */
                          
+                              
                                                                          
                                                                              
                                                             
@@ -9100,6 +9101,127 @@ function drawPassage(c                         ,g                           ,mai
  if(s.fail)box(0,-9,16,10,'#f63c3440');
  if(s.won){pic(k==='boss'?'bigKey':'star',s.x,s.y+2);text(k==='shop'?' +1 ♥':k==='rescue'?'+6':k==='chest'?'+9':'+3',8,-4,1.4,cream)}
  c.restore()
+}
+
+// App key rooms. Three pairs of treasures, then open the chest. A mask on
+// the road keeps a half-finished hunt intact across exits and re-entry.
+function treasureHunt(main    ,signal                    ,finish         ){
+ const id=main.level
+ const art=painter?.treasure?.(id)??'star'
+ const s={x:1.3,y:0,v:0,t:0,push:0,ground:true,held:false,won:0,buffer:0,glow:0}
+ const treasure=()=>main.bonusCoins||0
+ const wave=()=>[0,1,2].find(n=>(treasure()&(3<<(2*n)))!==(3<<(2*n)))??3
+ const chest=5.5
+ const targets=()=>{
+  const n=wave()
+  if(n===3)return []
+  const phase=s.t*(1.5+n*.33+id*.012)*main.stats.enemySlow
+  return [0,1].flatMap(i=>{
+   const bit=1<<(n*2+i)
+   if(treasure()&bit)return []
+   const a=phase+id+i*Math.PI
+   const high=n===2||i===(id+n+1)%2
+   let x=(i?8.7:3.1)+(n===0?.38:.96)*Math.sin(a)
+   let y=(high?2.95:1.05)+.27*Math.cos(a)
+   switch((id+n)%4){
+    case 1:y+=.42*Math.sin(a*2);break // flutter
+    case 2:x+=.54*Math.cos(a);y+=.42*Math.sin(a);break // orbit
+    case 3:y+=.56*(Math.abs(Math.sin(a))-.5);break // bounce
+   }
+   return [{bit,x,y,high}]
+  })
+ }
+ function give(n       ){
+  if(Math.floor((main.coins+n)/30)>Math.floor(main.coins/30))main.lives++
+  main.coins+=n
+ }
+ function down(){
+  if(s.won||main.done)return
+  if(wave()===3&&Math.abs(s.x-chest)<1.25&&s.y<1.2){
+   main.trailStep=6;s.won=1.6;give(12);signal('gem')
+  }else s.glow=.38
+ }
+ function jump(){if(!s.won)s.buffer=.16}
+ function step(dt       ,axis       ,held        ){
+  s.t+=dt
+  if(s.won){s.won-=dt;if(s.won<=0)finish();return}
+  s.held=held;s.push=axis;s.glow=Math.max(0,s.glow-dt)
+  if(s.ground&&s.buffer>0){s.v=10.6;s.buffer=0;signal('jump')}
+  s.buffer=Math.max(0,s.buffer-dt)
+  s.x=clamp(s.x+axis*dt*5.2,.85,10.15)
+  s.v-=dt*23;s.y=Math.max(0,s.y+s.v*dt);s.ground=!s.y
+  if(s.ground)s.v=0
+  for(const o of targets()){
+   const dx=Math.abs(o.x-s.x),dy=Math.abs(o.y-s.y-1)
+   if(dx<(held||s.glow?1.55:.93)&&dy<1.12){
+    main.bonusCoins=treasure()|o.bit;give(1);signal('coin')
+   }
+  }
+  if(held&&wave()===3)down()
+ }
+ function guide(){
+  const press                               =[]
+  if(s.won)return press
+  const nearest=targets().sort((a,b)=>Math.abs(a.x-s.x)-Math.abs(b.x-s.x))[0]
+  const dx=(nearest?.x??chest)-s.x
+  if(Math.abs(dx)>(nearest?.high?.6:1))press.push(dx>0?'right':'left')
+  if(nearest?.high&&Math.abs(dx)<2.6&&s.ground)press.push('up')
+  if(!nearest&&Math.abs(dx)<=1&&s.ground)press.push('down')
+  return press
+ }
+ function draw(c                         ,w       ,h       ){
+  const tall=h>w,base=h*(tall?.754:.657),u=Math.min(w/10.6,(base-(tall?108:74))/4.65)
+  const px=(x       )=>x*w/11,py=(y       )=>base-y*u,t=s.t
+  const prize=(name       ,x       ,y       ,size       )=>{
+   c.save();c.translate(x,y+size*.49);painter .prop(c,name,size,size,t);c.restore()
+  }
+  function light(x       ,y       ,r       ,colour       ){
+   const g=c.createRadialGradient(x,y,0,x,y,r)
+   g.addColorStop(0,colour);g.addColorStop(1,'#fff3a000')
+   c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+  }
+  painter .back(c,w,h,id,main.room||0,Math.sin(t*.3)*u*.4,0)
+  painter .slab(c,-u,base,w+2*u,h-base+u,u,id,0)
+  const x=px(s.x),y=py(s.y),cx=px(chest),ready=wave()===3
+  // Six jewels light up over the chest, two for each sweep.
+  const size=Math.min(u*.71,27),row=tall?Math.max(104,base-u*7):47
+  c.save();c.beginPath();c.roundRect(cx-size*3.94,row-size*.74,size*7.88,size*1.5,size);c.fillStyle='#0a183bc9';c.fill()
+  for(let i=0;i<6;i++){
+   c.globalAlpha=treasure()&(1<<i)?1:.32
+   prize('star',cx+size*((i-2.5)*1.09+(Math.floor(i/2)-1)*.32),row,size)
+  }
+  c.restore()
+  if(ready)light(cx,py(1),u*(2.45+.26*Math.sin(t*6)),'#fffba5')
+  prize('chest',cx,py(ready?.91:.62),u*(ready?1.95:1.31))
+  if(ready&&!s.won)prize('bigKey',cx,py(2.73+.14*Math.sin(t*5)),u*1.35)
+  const {at,star}=ink(c)
+  for(const o of targets()){
+   const tx=px(o.x),ty=py(o.y)
+   light(tx,ty,u*1.24,'#fffac9')
+   for(let j=0;j<5;j++){
+    const a=t*1.8+j*1.257
+    star(tx+Math.cos(a)*u*.92,ty+Math.sin(a)*u*.89,u*(.08+.048*Math.cos(t*6+j)),'#fff7aa')
+   }
+   prize(art,tx,ty,u*1.54)
+  }
+  if(s.held||s.glow)light(x,y-u,u*1.75,'#85ffffbc')
+  at(x,y,u*.015,()=>{
+   const go=stride(s,s.x,t,s.push)
+   c.scale(go.dir,1)
+   robe(c,{hero:main.hero,clock:t,front:false,ground:s.ground,vx:go.vx,v:s.v,echoes:[]})
+  })
+  if(s.won){
+   const age=1.6-s.won
+   c.save();c.globalAlpha=Math.min(1,s.won*3)
+   for(let i=0;i<12;i++){
+    const f=clamp((age-i*.043)/.96,0,1)
+    if(f>0&&f<1)prize('coin',cx+(w*.41*f)+Math.sin(i*5)*u*4*Math.sin(f*Math.PI),py(1)*(1-f)+50*f-u*2.36*Math.sin(Math.PI*f),u*.8)
+   }
+   prize('crown',cx,py(2.9+.42*Math.sin(age*3)),u*1.7)
+   c.restore()
+  }
+ }
+ return {s,step,down,jump,guide,draw,targets,k:'treasure',tip:'',trail:trails[id]}
 }
 
 
@@ -19988,7 +20110,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const show=view?director(canvas,()=>view ,(es,done)=>say(es,'call',done),name=>host.sfx(name           ),!!host.strip,course.id):null
  let frame=0,running=false,started=false,dead=false,previous=0,acc=0,seconds=0,scale=1;
  let left=false,right=false,jumping=false,down=false,target            =null;
- let seenStage=false,extra                                                                  =null;
+ let seenStage=false,extra                                                                                                  =null;
  const kit={crossStoryComplete:true,help:cfg.help};
  const game    ='words' in course?run(course,cfg.seed,notify,kit):platform(course,cfg.seed,notify,kit);
  const s=game.s;s.hero=cfg.hero;
@@ -20478,6 +20600,12 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  function pause(){returning=undefined;if(fork&&fork.launch<0)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
  function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age&&(fork.launch<0||fork.readyAt===Infinity))speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
  function detour(){
+  if(rhythm&&view){
+   clear();lastCue=cue('');acc=0;show?.iris(null)
+   extra=extra||s.trailStep===6?null:treasureHunt(s,notify,detour)
+   if(!extra)shelter(.9)
+   return
+  }
   if(show&&!show.busy()){const inside=!!extra||s.trailStep===6;show.iris(inside||s.trailStep?null:{es:coachTalk.secret,art:['🗝️','⭐']})}
   clear();extra=extra||s.trailStep===6?null:passage(s,notify,()=>{extra=null;if(s.trailStep<6)detour();else{clear();say(game.task()[0])}});
   if(!view)say(extra?.tip||game.task()[0]);else if(!extra)say(game.task()[0])
@@ -20545,7 +20673,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
 
  function scenery(c                         ,w       ,h       ){
   c.save();c.beginPath();c.rect(0,0,w,h);c.clip();world("begin",c,w,h,course.id)
-  if(extra&&'renderStage' in extra)extra.renderStage(c,w,h);else if(extra&&'k' in extra)drawPassage(c,extra,s,w,h);else if(side)sideView(c,game,w,h);else vista(c,game,w,h)
+  if(extra&&'renderStage' in extra)extra.renderStage(c,w,h);else if(extra&&'targets' in extra)extra.draw(c,w,h);else if(extra&&'k' in extra)drawPassage(c,extra,s,w,h);else if(side)sideView(c,game,w,h);else vista(c,game,w,h)
   world("flush",c);c.restore()
  }
  // ---- full frame: scene changes, the coach and the small signs ----------------------------------
@@ -20591,6 +20719,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  function coaching(dt       ){
   if(s.done||show?.busy()||gateway||study.open||fork)return
   if(returning&&wallTime()>=returning.until){returning=undefined;host.stripChanged?.()}
+  if(extra&&'targets' in extra){lastCue={es:'',press:extra.guide(),grip:''};return}
   const word=extra?'':targetWord(),now=cue(extra?extra.tip||'':pathCall(game,side,course.id),word)
   if(!extra&&!near())now.press=now.press.filter(p=>p==='left'||p==='right'||p==='up'&&/Salta/.test(now.es))
   if(pairs&&!extra&&!side){
@@ -20984,7 +21113,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // question holds the physics clock. Never cover the first jump.
   if(view&&flash<.6)flash+=Math.max(0,ms-previous)/1000
   if(show?.busy()){const dt=clamp((ms-previous)/1000,0,.05);previous=ms;acc=0;show.step(dt);paint();if(!show.busy()){before=place();shelter(1)}frame=requestAnimationFrame(tick);return}
-  if(rhythm&&turnWords.length&&!fork&&!gateway&&!s.done)ask(turnWords.shift() )
+  if(rhythm&&!extra&&turnWords.length&&!fork&&!gateway&&!s.done)ask(turnWords.shift() )
   const ready=rhythm&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&playTime>=interval
     &&((side?s.ground&&!s.travel:!s.y)||playTime>=19.15)&&!s.delay
   if(ready&&turns.length===1&&playTime<19.3)lateReview()
@@ -21120,7 +21249,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     const followDove=courier()&&game.goal().move==='deliver'
     target=lifeline()||orchard()||owlSong()||netLeap()||fenceRun()||saltSlide()||updraft()||fetchBalloon()||twilight()||zero()||seller()||watchful()||followDove||course.id===1&&game.goal().move==='toss'?game.goal().x:null
    }
-   if(light&&!finalFlight&&s.awarded===tasks.length)break
+   if(light&&!extra&&!finalFlight&&s.awarded===tasks.length)break
    gestureStep(1/120,held)
    if(view)footsteps(1/120)
    if(!s.done&&!(!extra&&stops.has(s.n))&&cut())break
