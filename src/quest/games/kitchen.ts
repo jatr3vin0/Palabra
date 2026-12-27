@@ -65,6 +65,10 @@ function label(g: G, t: string, x: number, y: number, size = 24, col = "#fff4cf"
   g.font = "900 " + size + "px system-ui";
   g.fillText(t, x, y);
 }
+// Fill the space between the orders and the bottom controls with the
+// five working shelves. The plate shelf stays below the last ladder.
+const viewY = () => stage.wide ? .68 : .81;
+const kitchenY = (y:number) => 170 + viewY() * y;
 export function kitchen(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const remove = controls(c, "hamburguesa", ["↑", "↓"]);
@@ -292,7 +296,7 @@ export function kitchen(c: GameCtx, radio = false) {
       if (boots && l.stack !== smash && !call) {
         boots--;
         l.mask = 7;
-        c.fx.burst(px(player), 170 + 0.68 * py(player), "#ffbd4c", 13);
+        c.fx.burst(px(player), kitchenY(py(player)), "#ffbd4c", 13);
       }
       if (l.mask === 7) {
         if (l.row < 4 && (c.held("down") || held === 2 || (shift === 2 && l.stack === 1 || recipe(l) === "lettuce" && !call))) {
@@ -318,7 +322,7 @@ export function kitchen(c: GameCtx, radio = false) {
       for (const a of foes)
         if (!a.rest && Math.abs(px(a) - X(center(l))) < 78 && Math.abs(py(a) - l.y) < 30) {
           cue("squish", px(a));
-          c.fx.burst(px(a), 170 + 0.68 * l.y, "#fa4e3d", 25);
+          c.fx.burst(px(a), kitchenY(l.y), "#fa4e3d", 25);
           crush++;
           a.at = a.old = 52 + center(l);
           a.phase = 0;
@@ -334,7 +338,7 @@ export function kitchen(c: GameCtx, radio = false) {
         below.depth = (l.depth ?? 1) + 1;
         drop(below, l.fall);
         announce([T.k2, T.k3, T.k4][Math.min(2, below.depth - 2)]);
-        c.fx.popup(X(center(l)), 170 + 0.68 * l.y - 35, "× " + below.depth, "#ffe45c");
+        c.fx.popup(X(center(l)), kitchenY(l.y) - 35, "× " + below.depth, "#ffe45c");
         combo++;
         cue("pot", X(center(l)));
       }
@@ -345,7 +349,7 @@ export function kitchen(c: GameCtx, radio = false) {
         l.fall = 0;
         if (!radio) pepper = Math.min(5, pepper + 1);
         cue("plate", X(center(l)));
-        c.fx.burst(X(center(l)), 170 + 0.68 * l.y, "#fbc05a", 9);
+        c.fx.burst(X(center(l)), kitchenY(l.y), "#fbc05a", 9);
       }
     }
   }
@@ -485,7 +489,7 @@ export function kitchen(c: GameCtx, radio = false) {
         continue;
       }
       if (shield <= 0 && r < 39) {
-        c.hurt(px(player), 170 + 0.68 * (py(player) - 36));
+        c.hurt(px(player), kitchenY(py(player) - 36));
         retry = 1;
         break;
       }
@@ -550,7 +554,7 @@ export function kitchen(c: GameCtx, radio = false) {
     if (painted) { g.fillStyle = "#1a10265e"; g.fillRect(stage.l - 20, stage.t - 20, stage.r - stage.l + 40, stage.b - stage.t + 40); }
     g.save();
     g.translate(0, 170);
-    g.scale(1, 0.68);
+    g.scale(1, viewY());
     for (let i = 0; i < 5; i++) {
       const y = Y(i * width);
       if (painted && [0, 1, 2].every((j) => fill(g, beam, 14 + j * 230, y - 6, 233, 44))) {
@@ -659,7 +663,7 @@ export function kitchen(c: GameCtx, radio = false) {
       }
       g.save();
       g.translate(x, y);
-      g.scale(0.66 * player.face, 0.81);
+      g.scale((stage.wide ? .66 : .96) * player.face,stage.wide ? .81 : 1.02);
       runner(g, 0, 0, player.phase ? time : 0, "#19bba3");
       for (let i = -1; i <= 1; i++) oval(g, 4 + i * 11, -108 - (i ? 0 : 5), 11, 10, "#fff9e8");
       slab(g, -9, -105, 26, 9, "#fff9e8", 3);
@@ -678,7 +682,7 @@ export function kitchen(c: GameCtx, radio = false) {
       for (const l of layers)
         if (l.row < base && !l.fall) {
           const x = X(center(l)),
-            y = 170 + 0.68 * l.y;
+            y = kitchenY(l.y);
           ring(g, x, y - 11, 23 + 4 * Math.sin(c.t * 7), "#ffdc64");
           break;
         }
@@ -704,7 +708,7 @@ export function kitchen(c: GameCtx, radio = false) {
     if (p.y >= 864) action();
     else if (p.y >= 318) {
       const col = clamp(Math.round((p.x - 48) / 52), 0, 12);
-      const row = clamp(Math.round(((p.y - 170) / 0.68 - 270) / pitch), 0, 4);
+      const row = clamp(Math.round(((p.y - 170) / viewY() - 270) / pitch), 0, 4);
       const activeSweep = sweep, prior = destination;
       sweep = -1;
       destination = row * width + col;

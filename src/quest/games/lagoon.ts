@@ -57,7 +57,14 @@ export function lagoon(c: GameCtx, radio = false) {
   const zone = Math.floor((level - 1) / 2);
   const sky = ["#0c1136", "#123c54", "#291047", "#163c3a", "#48172d"][zone];
   const deck = ["#77eee7", "#ffcb73", "#a09fff", "#a0fa74", "#ff8059"][zone];
-  const screenY = (y: number) => 206 + 0.65 * y;
+  // Follow the active floor with a closer vertical view. The nozzle row
+  // stays pinned. Paint, impact positions and touch all use this same camera.
+  // Pull back just enough during aiming to include the high pearl as
+  // well as the starting ledge, then ease in for the chase.
+  let chase = 0;
+  const scaleY = () => stage.wide ? .65 : .68 + .08 * chase;
+  const offsetY = () => stage.wide ? 206 : 188 + chase * (18 - Math.min(93, Math.max(0,hero.y-310)*.17));
+  const screenY = (y: number) => offsetY() + scaleY() * y;
   let geyser = 0,
     queued = false;
   const bars: Bar[] = [],
@@ -483,6 +490,7 @@ export function lagoon(c: GameCtx, radio = false) {
     if (c.over) return;
     if (shock > 0) { shock = Math.max(0, shock - dt); return; }
     dt *= c.speed;
+    chase += ((signal ? 0 : 1) - chase) * Math.min(1, dt * 10);
     const danger = dt * c.calm;
     if (rescue > 0) {
       if (rescue > 0.66 && rescue - dt <= 0.66) cue("bell", hero.x);
@@ -714,8 +722,8 @@ export function lagoon(c: GameCtx, radio = false) {
     g.beginPath();
     g.rect(0, signal ? 325 : 201, 720, signal ? 457 : 581);
     g.clip();
-    g.translate(0, 206);
-    g.scale(1, 0.65);
+    g.translate(0, offsetY());
+    g.scale(1, scaleY());
     if (!painted) oval(g, wind < 0 ? 604 : 116, 307, 72, 72, "#5c65b8");
     if (!painted) oval(g, wind < 0 ? 582 : 94, 286, 62, 62, "#191d51");
     for (let i = 0; i < more(70); i++)
@@ -730,7 +738,7 @@ export function lagoon(c: GameCtx, radio = false) {
     for (const a of bars) {
       const parts = Math.max(1, Math.round((a.right - a.left) / 190)), w = (a.right - a.left) / parts;
       let painted = true;
-      for (let i = 0; i < parts; i++) if (!fill(g, platform, a.left + i * w - 1, a.y - 5, w + 2, 56)) painted = false;
+      for (let i = 0; i < parts; i++) if (!fill(g, platform, a.left + i * w - 1, a.y - 5, w + 2, stage.wide ? 56 : 40)) painted = false;
       if (painted) continue;
       slab(g, a.left, a.y, a.right - a.left, 23, "#36488f");
       slab(g, a.left, a.y, a.right - a.left, 8, deck);
@@ -843,11 +851,12 @@ export function lagoon(c: GameCtx, radio = false) {
     if (!retry) {
       g.save();
       g.translate(hero.x, hero.y);
-      g.scale(hero.face * 0.82, 1.05);
+      const zoom = stage.wide ? 1.05 : Math.min(1.25, Math.max(.86, (screenY(hero.y)-(signal ? 325 : 201))/(113*scaleY())));
+      g.scale(hero.face * (stage.wide ? .82 : zoom), zoom);
       runner(g, 0, 0, Math.abs(hero.vx) > 10 ? clock : 0, "#24d2ce", { at: hero.x, face: 1, vy: hero.vy });
       ring(g, 31, -47, 10, "#fbbe5f");
       g.restore();
-      if (blink > 0 || armor) ring(g, hero.x, hero.y - 36, 43, armor ? "#ffeb84" : "#bafaff77");
+      if (blink > 0 || armor) ring(g, hero.x, hero.y - 52*zoom, 58*zoom, armor ? "#ffeb84" : "#bafaff77");
     }
     g.restore();
     slab(g, 0, 161, 720, 44, "#181538", 0);
@@ -870,7 +879,7 @@ export function lagoon(c: GameCtx, radio = false) {
         const x = nozzle(i);
         ring(g, x, 268, 56, aim && Math.abs(x - hero.x) < 61 ? "#fc5" : "#9ff");
         if (aim && Math.abs(x - hero.x) < 61) line(g, x, 324, hero.x, screenY(hero.y - 56), "#ffc63588", 4);
-        c.item(g, w, signal!.mode, x, 268, 86, { box: 102, hl: +(c.hintOn && w === signal!.target) });
+        c.item(g, w, signal!.mode, x, 268, 99, { box: 102, hl: +(c.hintOn && w === signal!.target) });
       });
     if (clear) {
       const t = Math.min(1, (2.4 - clear) / 1.6);

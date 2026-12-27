@@ -1,4 +1,4 @@
-import { across, more } from "../stage";
+import { across, more, stage } from "../stage";
 import { art, fill, scene, who } from "./paint";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
@@ -59,7 +59,9 @@ export function frost(c: GameCtx, radio = false) {
   const zone = Math.floor((level - 1) / 2);
   const sky = ["#162544", "#103d51", "#241849", "#432548", "#411627"][zone];
   const ridge = ["#274872", "#266779", "#543d83", "#713960", "#802b43"][zone];
-  const screenY = (y: number) => 119 + 0.77 * y;
+  const scaleY = () => stage.wide ? .77 : .89;
+  const offsetY = () => stage.wide ? 119 : 65;
+  const screenY = (y: number) => offsetY()+scaleY()*y;
   const size = (b: Ball) => 39 + Math.min(24, 7 * b.hits);
   let gust = 0,
     gustY = 0,
@@ -615,8 +617,8 @@ export function frost(c: GameCtx, radio = false) {
     for (let i = 0; i < more(110); i++)
       oval(g, across(i * 273 + 12 * Math.sin(clock + i)), 200 + ((i * 97 + clock * 48) % 669), 2, 2, "#cceaffaa");
     g.save();
-    g.translate(0, 119);
-    g.scale(1, 0.77);
+    g.translate(0, offsetY());
+    g.scale(1, scaleY());
     for (const a of ice) {
       const parts = Math.max(1, Math.round((a.right - a.left) / 190)), w = (a.right - a.left) / parts;
       let full=true;
@@ -693,10 +695,11 @@ export function frost(c: GameCtx, radio = false) {
     if (!retry) {
       g.save();
       g.translate(hero.x, hero.y);
-      g.scale(0.83 * hero.dir, 0.83);
+      const zoom = stage.wide ? .83 : 1.18;
+      g.scale(zoom * hero.dir, zoom);
       runner(g, 0, 0, Math.abs(hero.vx) > 40 ? clock : 0, "#eeaf3f", { vy: hero.vy });
       g.restore();
-      if (shield || blink > 0) ring(g, hero.x, hero.y - 36, 43, shield ? "#ffc853" : "#bafeff99");
+      if (shield || blink > 0) ring(g, hero.x, hero.y - 53*zoom, 58*zoom, shield ? "#ffc853" : "#bafeff99");
     }
     if (supply && emergency()) art(g,"icerock",360,ice[3].y-48,106);
     if (supply)
