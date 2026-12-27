@@ -32,6 +32,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#fff8df','#ffc23d','#265486'], // the shepherds’ glass
   ['#fff4d1','#ffb836','#481939'], // warning flags
   ['#ffefb9','#ffb73f','#111540'], // lights on Mount Caution
+  ['#fff3bb','#ff8d3f','#612635'], // ravine
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -558,6 +559,28 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
      if(up>0)prop('star',dx+(s.pick*184-dx)*(1-flight),feet+252*(1-flight)-99*up,125,115,up,flight*6)
      c.restore()
     }
+   }else if(setup.id===34){
+    land(34,0)
+    for(let i=0;i<12;i++){
+     const side=i%2?1:-1,u=(i/12+s.travel*.024)%1,k=.48+u*u*1.93
+     const dx=side*(278+u*u*794),feet=72+u*u*383,a=Math.min(1,8*u,7*(1-u))
+     prop('art:redrock',dx,feet,299*k,411*k,a,side*.09,side<0)
+     prop('boulder',dx-side*64*k,feet+23,133*k,136*k,a)
+    }
+    const rescue=setup.finale?Math.min(1,score/5):0
+    const lift=47*Math.sin(exit*Math.PI),cx=wide?191:134
+    prop('cast:esperanza',-cx,54-lift,134+61*exit,193+92*exit,1,0,true)
+    if(setup.finale){
+     prop('cast:resplandeciente',cx,-42+94*rescue+12*Math.sin(s.t*3),173+54*rescue,196+53*rescue,.55+.45*rescue)
+     prop('net',-cx,79+125*exit,203,201,1-rescue*.72-exit,-.2-rescue)
+     for(let i=0;i<5;i++){
+      const loose=Math.min(1,Math.max(0,score-i)),cut=hit&&i===sparks-1?beat:0
+      const dx=-cx+(i-2)*37,fall=309*loose*loose
+      prop('scarletRope',dx+cut*87,-178+fall,49,246,1-loose,(i-2)*.09+loose*2)
+      prop('star',dx+(cx-dx)*(1-loose),-63-69*cut,89,89,cut,cut*4)
+      prop('dove',dx+(i-2)*67*loose,-81-121*cut-168*exit+Math.sin(s.t*4+i)*18,87,73,loose,cut*.42,i<2)
+     }
+    }else prop('dove',cx,-76+Math.sin(s.t*5)*29,118,104)
    }
   }else if(mist&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0

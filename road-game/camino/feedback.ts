@@ -599,7 +599,7 @@ const game34Calls=[["Para apoyar a los cautivos lanza la estrella", "Libera el o
  ["Así pues toma la hoja", "Séllala", "Ponla en la ranura"],
  ["La providencia da agua. Toma la jarra", "Llénala en el pozo", "Llévala a la clínica", "Sirve al niño"],
  ["Extrae la esencia · Mantén Acción", "Toma el frasco", "Dáselo a la paloma"]]
-const game35Calls=[["Para rechazar el oro toma la carta · Acción", "Devuélvela a la paloma"],
+const game35Calls=[["Para rechazar el oro toma la carta · Acción", "Salta la primera red", "Devuélvela a la paloma"],
  ["Busca la conclusión. Luciérnaga · Acción", "Enciende la luz · Acción", "Lee el libro"],
  ["Escucha a la conciencia. Nota · Acción", "Sella el papel · Acción", "Entrégalo en el castillo"],
  ["Busca el cuadro del museo", "Entra sin saltar", "Salta a la estrella"],
@@ -610,7 +610,7 @@ const game35Calls=[["Para rechazar el oro toma la carta · Acción", "Devuélvel
  ["Entra en el palacio", "Salta a la estrella"],
  ["Busca oro. Imán · Acción", "Recoge cinco monedas"],
  ["Muestra misericordia. Suelta el globo · Acción", "Salta al resorte", "Libera el otro · Acción"],
- ["Muestra gratitud. Sigue al niño", "Salta la cuerda", "Salta la segunda"],
+ ["Muestra gratitud. Sigue al niño", "Salta la primera red", "Salta la segunda red"],
  ["Activa la señal del juez · Acción", "Corre a la estatua"],
  ["Busca el ladrillo del edificio", "Entra sin saltar", "Salta a la estrella"],
  ["Para defender al niño toma luz · Acción", "Cruza las espinas", "Busca al niño"],

@@ -153,6 +153,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   ['#fff8df','#ffc23d','#265486'], // the shepherds’ glass
   ['#fff4d1','#ffb836','#481939'], // warning flags
   ['#ffefb9','#ffb73f','#111540'], // lights on Mount Caution
+  ['#fff3bb','#ff8d3f','#612635'], // ravine
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -679,6 +680,28 @@ function portal(main    ,gates             ,setup            ,finish         ){
      if(up>0)prop('star',dx+(s.pick*184-dx)*(1-flight),feet+252*(1-flight)-99*up,125,115,up,flight*6)
      c.restore()
     }
+   }else if(setup.id===34){
+    land(34,0)
+    for(let i=0;i<12;i++){
+     const side=i%2?1:-1,u=(i/12+s.travel*.024)%1,k=.48+u*u*1.93
+     const dx=side*(278+u*u*794),feet=72+u*u*383,a=Math.min(1,8*u,7*(1-u))
+     prop('art:redrock',dx,feet,299*k,411*k,a,side*.09,side<0)
+     prop('boulder',dx-side*64*k,feet+23,133*k,136*k,a)
+    }
+    const rescue=setup.finale?Math.min(1,score/5):0
+    const lift=47*Math.sin(exit*Math.PI),cx=wide?191:134
+    prop('cast:esperanza',-cx,54-lift,134+61*exit,193+92*exit,1,0,true)
+    if(setup.finale){
+     prop('cast:resplandeciente',cx,-42+94*rescue+12*Math.sin(s.t*3),173+54*rescue,196+53*rescue,.55+.45*rescue)
+     prop('net',-cx,79+125*exit,203,201,1-rescue*.72-exit,-.2-rescue)
+     for(let i=0;i<5;i++){
+      const loose=Math.min(1,Math.max(0,score-i)),cut=hit&&i===sparks-1?beat:0
+      const dx=-cx+(i-2)*37,fall=309*loose*loose
+      prop('scarletRope',dx+cut*87,-178+fall,49,246,1-loose,(i-2)*.09+loose*2)
+      prop('star',dx+(cx-dx)*(1-loose),-63-69*cut,89,89,cut,cut*4)
+      prop('dove',dx+(i-2)*67*loose,-81-121*cut-168*exit+Math.sin(s.t*4+i)*18,87,73,loose,cut*.42,i<2)
+     }
+    }else prop('dove',cx,-76+Math.sin(s.t*5)*29,118,104)
    }
   }else if(mist&&painter){
    const exit=setup.finale&&s.phase==='exit'&&!s.last?portalEase(age/1.18):0
@@ -2536,7 +2559,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
    const b=goal();
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.7&&(s.brake||hold))s.held+=dt;
    if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
-   if((s.n>=5&&s.n<=9||s.n>=20)&&dist>=3&&dist<4&&s.x<1&&!s.y&&!s.brake&&!hold&&!s.hit){if(!contact('Red · Pulsa Acción'))return;s.snare=1.65;s.hit=2.3;send('buzz')}
+   if(!s.paired&&(s.n>=5&&s.n<=9||s.n>=20)&&dist>=3&&dist<4&&s.x<1&&!s.y&&!s.brake&&!hold&&!s.hit){if(!contact('Red · Pulsa Acción'))return;s.snare=1.65;s.hit=2.3;send('buzz')}
    if(s.snare){s.snare=hold||s.brake?0:Math.max(0,s.snare-dt);return}
    if(s.n>=10&&s.n<15&&dist>2&&dist<3&&Math.abs(s.x)<1&&!s.y&&!s.brake&&!hold){s.v=8;s.jumps=1}
    if(s.n===17&&s.x<-.8&&dist>3&&dist<5&&!s.y){if(!s.slow)flash('Barro · Salta');s.slow=2.5;s.hit=.3}
@@ -4852,7 +4875,7 @@ la esencia|Extrae la esencia de la flor y pásasela al ave que cruza el mirador.
 
 
 const ravine=depthPath(34,'La Encrucijada del Adulador','Las Tumbas del Monte Cautela','El Castillo y los Montes',['Dos sendas','La trampa','El tabique','Las imágenes','El puente estrecho'],`
-rechazar|Para rechazar la oferta devuelve la carta con el ave blanca.|No aceptes las monedas.|8:1.6:mail:press:mail 8:-1.6:coin:miss 20:-1.6:dove:deliver
+rechazar|Para rechazar la oferta devuelve la carta con el ave blanca.|No aceptes las monedas.|8:1.6:mail:press:mail 8:-1.6:coin:miss 15:0:net:jump 23:-1.6:dove:deliver
 la conclusión|La conclusión aparece bajo la luz. Guía la luciérnaga hasta el libro.|Busca el insecto luminoso.|8:-1.6:firefly:press:torch 8:1.6:bee:miss 16:0:lamp:press:torch 23:1.6:book
 la conciencia|Escucha la conciencia. Recupera el mensaje perdido y séllalo en la torre.|La nota no está en la bolsa.|8:1.6:paper:press:paper 8:-1.6:bag:miss 15:0:stamp:press 23:-1.6:castle:deliver
 museo|Entra por el salón de cuadros del museo y salta para alcanzar la estrella del arco.|La escuela tiene un pizarrón.|8:-1.6:picture 8:1.6:board:miss 15:0:door:door 22:1.6:star:jump:treasure
@@ -4863,7 +4886,7 @@ la esclavitud|Libera al viajero de la esclavitud. Toma la llave grande y abre el
 palacio|Busca el palacio detrás de la red. Entra en el arco y salta a la estrella.|La cabaña es la otra entrada.|8:1.6:castle:door 8:-1.6:house:miss 18:0:star:jump:coins
 oro|Atrapa cinco monedas de oro con el imán antes de pasar la red.|No recojas el cristal de plata.|8:-1.6:magnet:press:magnet 8:1.6:crystal:miss 19:1.6:coin:touch:five
 la misericordia|Practica la misericordia. Rescata al primer viajero y cruza para liberar al segundo.|Rebota sobre la división.|7:1.5:balloon:press:free 14:0:spring:jump:bounce 22:-1.5:balloon:press:free
-la gratitud|Expresa la gratitud siguiendo los dos saltos del niño sobre la cuerda.|Salta después del niño.|7:-1.6:child 15:0:chain:jump 22:1.6:chain:jump
+la gratitud|Expresa la gratitud siguiendo los dos saltos del niño sobre la cuerda.|Salta después del niño.|7:-1.6:child 15:0:net:jump 22:1.6:net:jump
 el juez|El juez sostiene la palanca. Corre hasta el botón con la balanza.|Busca la placa junto a la estatua.|8:1.6:guard:press:dash 18:0:statue:dash 18:-1.6:chest:miss
 edificio|Entra en el edificio de ladrillo y activa la estrella de salida.|El techo de madera es falso.|8:-1.6:brick 8:1.6:boards:miss 15:0:door:door 23:1.6:star:jump:coins
 defender|Para defender a tu compañero toma la luz y cruza las espinas hasta él.|Elige el farol encendido.|8:1.6:lamp:press:aura 8:-1.6:darkLamp:miss 16:0:thorn:shield 23:-1.6:child
@@ -4872,7 +4895,7 @@ el consuelo|Lleva el consuelo de la cobija al enfermo que espera en la clínica.
 reconciliar|Para reconciliar a los viajeros cura primero al herido. Evita el espejo.|Sigue el dibujo del vendaje.|8:1.6:bandage:press:bandage 8:-1.6:mirror:miss 19:-1.6:injured:heal
 la angustia|Deja atrás la angustia. Huye del gigante y salta la carga del puente.|No te detengas junto al saco.|8:-1.6:maul:touch:pursuit 15:0:sack:jump 23:1.6:flag:touch:free
 no obstante|El mapa está roto. No obstante queda una nota. Recógela y séllala.|Escoge la hoja sin romper.|8:1.6:paper:press:paper 8:-1.6:map:miss 16:0:stamp:press 23:-1.6:castle:deliver
-regresar|Para regresar sigue la señal norte y sube por el cable de la derecha.|El sur lleva otra vez a la red.|8:1.6:north 8:-1.6:south:miss 16:1.6:chain:jump:wind 23:0:arch
+regresar|Para regresar sigue la señal norte y sube por el cable de la derecha.|El sur lleva otra vez a la red.|8:1.6:north 8:-1.6:south:miss 16:1.6:net:jump:wind 23:0:arch
 dado que|Dado que el puente se cierra, entrega la carta a la paloma antes de la curva.|No uses al cuervo.|8:-1.6:mail:press:mail 19:1.6:dove:deliver 19:-1.6:crow:miss
 ahora bien|Ahora bien, falta luz. Guía la luciérnaga hasta el último farol del puente.|La mariposa busca flores.|8:1.6:firefly:press:torch 8:-1.6:butterfly:miss 20:-1.6:darkLamp:press:torch
 empezar|Para empezar la próxima jornada toca la campana alta y cruza la puerta.|Salta justo bajo la campana.|9:-1.6:bell:jump:ring:1.4 9:1.6:clock:miss 20:1.6:gate:door
@@ -7591,7 +7614,11 @@ function vista(c                         ,g                       ,W       ,H   
  if(s.meadow&&s.shot)place(s.aim,1+2*Math.sin((1.4-s.shot)*2),4*(1.4-s.shot),.7,()=>draw(s.carry));
  if(s.meadow&&s.hunt&&!s.huntDelay)place(0,0,-1.2,1.34,()=>draw(task()[3][0].art));
  if(s.ravine){
-   if(s.n>=5&&s.n<=9||s.n>=20){
+   if(s.paired&&painter&&(!s.n||s.n===11||s.n===20)){
+    place(-2.5,0,16-z%28,1,()=>painter .prop(c,'cast:esperanza',123,177,t))
+    place(2.57,.27+.12*Math.sin(t*4),17-z%28,1,()=>painter .prop(c,'cast:resplandeciente',141,186,t))
+   }
+   if(!s.paired&&(s.n>=5&&s.n<=9||s.n>=20)){
     const d=3.5-z%28;
     place(-1,clamp(d-.2,0,2),d,1.7,()=>draw('net'));
     place(1.6,0,d,1,()=>text('↑',0,-25,64,cream));
@@ -17831,7 +17858,7 @@ const game34Calls=[["Para apoyar a los cautivos lanza la estrella", "Libera el o
  ["Así pues toma la hoja", "Séllala", "Ponla en la ranura"],
  ["La providencia da agua. Toma la jarra", "Llénala en el pozo", "Llévala a la clínica", "Sirve al niño"],
  ["Extrae la esencia · Mantén Acción", "Toma el frasco", "Dáselo a la paloma"]]
-const game35Calls=[["Para rechazar el oro toma la carta · Acción", "Devuélvela a la paloma"],
+const game35Calls=[["Para rechazar el oro toma la carta · Acción", "Salta la primera red", "Devuélvela a la paloma"],
  ["Busca la conclusión. Luciérnaga · Acción", "Enciende la luz · Acción", "Lee el libro"],
  ["Escucha a la conciencia. Nota · Acción", "Sella el papel · Acción", "Entrégalo en el castillo"],
  ["Busca el cuadro del museo", "Entra sin saltar", "Salta a la estrella"],
@@ -17842,7 +17869,7 @@ const game35Calls=[["Para rechazar el oro toma la carta · Acción", "Devuélvel
  ["Entra en el palacio", "Salta a la estrella"],
  ["Busca oro. Imán · Acción", "Recoge cinco monedas"],
  ["Muestra misericordia. Suelta el globo · Acción", "Salta al resorte", "Libera el otro · Acción"],
- ["Muestra gratitud. Sigue al niño", "Salta la cuerda", "Salta la segunda"],
+ ["Muestra gratitud. Sigue al niño", "Salta la primera red", "Salta la segunda red"],
  ["Activa la señal del juez · Acción", "Corre a la estatua"],
  ["Busca el ladrillo del edificio", "Entra sin saltar", "Salta a la estrella"],
  ["Para defender al niño toma luz · Acción", "Cruza las espinas", "Busca al niño"],
@@ -19157,12 +19184,13 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73,2.49,2.55,2.67][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73,2.49,2.55,2.67,2.56][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
  const spelling=()=>light&&side&&!extra&&game.goal()?.[3]==='spell'
  const starLift=()=>light&&side&&!extra&&game.goal()?.[3]==='rescue'
  const firstLift=()=>starLift()&&s.tombs&&!s.n
+ const netLeap=()=>light&&s.ravine&&!extra&&(!s.n||s.n===11||s.n===20)
  const cliffMail=()=>light&&s.abyss&&!extra&&!s.n
  const lookout=()=>light&&s.mounts&&!extra&&!s.n
  const crank=()=>light&&s.prison&&!extra&&!s.n
@@ -19738,6 +19766,11 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    now.press=s.projectile?[]:Math.abs(x-s.x)<.84&&Math.abs(y-s.y)<.9?['down']:now.press.filter(p=>p!=='down')
    if(firstLift())now.es=s.phase?'Libera el otro globo.':'Libera el primer globo.'
   }
+  if(netLeap()){
+   const b=game.goal(),net=b?.art==='net'
+   now.press=net&&b.z+s.n*length-s.z<1.95&&!s.y?['up']:[]
+   now.es=net?(!s.n?'Salta la primera red.':s.n===11&&s.phase===2?'Salta la segunda red.':''):''
+  }
   if(cliffMail()){
    now.press=s.phase===2&&s.ground&&s.x>=17.12?['up']:[]
    now.es=s.phase===2?'Salta a la piedra.':''
@@ -19793,7 +19826,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // following them, don't narrate a move that will end mid-sentence.
   // Give the full instruction on hesitation. Set pieces have their
   // own approach time and get the call up front.
-  if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&!lambFerry()&&!fenceRun()&&!crank()&&!tremor()&&!spelling()&&!lookout()&&!cliffMail()&&!firstLift()&&s.n>0&&!soaring()&&!cross()&&!(s.maul&&game.goal()?.[3]==='waveJump')){
+  if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&!lambFerry()&&!fenceRun()&&!crank()&&!tremor()&&!spelling()&&!lookout()&&!cliffMail()&&!firstLift()&&!netLeap()&&s.n>0&&!soaring()&&!cross()&&!(s.maul&&game.goal()?.[3]==='waveJump')){
    const key=s.n+'|'+s.phase+'|'+now.es
    if(pendingCue!==key||Math.abs(s.x-pendingX)+Math.abs(s.y-pendingY)+Math.abs((s.z||0)-pendingZ)>.28){
     pendingCue=key;pendingAt=wallTime();pendingX=s.x;pendingY=s.y;pendingZ=s.z||0
@@ -19805,7 +19838,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<(light?.015:.12))return;spoken=key;still=quiet=0
-   if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&!lambFerry()&&!fenceRun()&&!crank()&&!tremor()&&!spelling()&&!lookout()&&!cliffMail()&&!firstLift()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!supper()&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
+   if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&!lambFerry()&&!fenceRun()&&!crank()&&!tremor()&&!spelling()&&!lookout()&&!cliffMail()&&!firstLift()&&!netLeap()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!supper()&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(wallTime()-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,wallTime());say(now.es,'task');return}
@@ -19920,7 +19953,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(firstLift()?(s.projectile?.86:s.phase?1.72:1.02):cliffMail()?(s.phase===2?.78:1.43):lookout()?(s.phase?1.26:1.02):spelling()?(s.phase===4?.41:.63):crank()?(s.phase?1.08:1.87):tremor()&&s.shock?.82:fenceRun()?(game.goal()?.move==="jump"?1.04:1.67):lambFerry()?(s.loop?1.57:s.phase===1?1.12:1.68):saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(netLeap()&&game.goal()?.art==="net"?(!s.n?1.03:1.42):netLeap()?1.91:firstLift()?(s.projectile?.86:s.phase?1.72:1.02):cliffMail()?(s.phase===2?.78:1.43):lookout()?(s.phase?1.26:1.02):spelling()?(s.phase===4?.41:.63):crank()?(s.phase?1.08:1.87):tremor()&&s.shock?.82:fenceRun()?(game.goal()?.move==="jump"?1.04:1.67):lambFerry()?(s.loop?1.57:s.phase===1?1.12:1.68):saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -19998,7 +20031,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     // The current carries the bread to the ducks. Let the child make
     // the throw when the Action button lights, without a second steer.
     const followDove=courier()&&game.goal().move==='deliver'
-    target=fenceRun()||saltSlide()||updraft()||fetchBalloon()||twilight()||zero()||seller()||watchful()||followDove||course.id===1&&game.goal().move==='toss'?game.goal().x:null
+    target=netLeap()||fenceRun()||saltSlide()||updraft()||fetchBalloon()||twilight()||zero()||seller()||watchful()||followDove||course.id===1&&game.goal().move==='toss'?game.goal().x:null
    }
    if(light&&!finalFlight&&s.awarded===tasks.length)break
    gestureStep(1/120,held)

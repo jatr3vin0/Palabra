@@ -465,7 +465,11 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(s.meadow&&s.shot)place(s.aim,1+2*Math.sin((1.4-s.shot)*2),4*(1.4-s.shot),.7,()=>draw(s.carry));
  if(s.meadow&&s.hunt&&!s.huntDelay)place(0,0,-1.2,1.34,()=>draw(task()[3][0].art));
  if(s.ravine){
-   if(s.n>=5&&s.n<=9||s.n>=20){
+   if(s.paired&&painter&&(!s.n||s.n===11||s.n===20)){
+    place(-2.5,0,16-z%28,1,()=>painter!.prop(c,'cast:esperanza',123,177,t))
+    place(2.57,.27+.12*Math.sin(t*4),17-z%28,1,()=>painter!.prop(c,'cast:resplandeciente',141,186,t))
+   }
+   if(!s.paired&&(s.n>=5&&s.n<=9||s.n>=20)){
     const d=3.5-z%28;
     place(-1,clamp(d-.2,0,2),d,1.7,()=>draw('net'));
     place(1.6,0,d,1,()=>text('↑',0,-25,64,cream));
