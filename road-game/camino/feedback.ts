@@ -671,7 +671,7 @@ const game37Calls=[["Elige el sentido hacia el este", "Toma el mapa", "Dáselo a
  ["Practica el desprendimiento. Toma pan", "Comparte con el niño", "Dale pan al vecino", "Deslízate cuesta abajo"],
  ["Para leer el periódico toma la luciérnaga", "Enciende el farol", "Lee quieto un segundo"],
  ["Activa internet en la antena", "Descubre la escalera", "Abre el arco de la derecha"]]
-const game38Calls=[["La paradoja está en la hoja sellada · Acción", "Envíala con la paloma"],
+const game38Calls=[["La paradoja está en la hoja sellada · Acción", "Riega la flor", "Envíala con la paloma"],
  ["De repente suena la campana. Salta", "Busca al vecino"],
  ["Huye del vicio. Evita el cofre", "Salta la caja", "Busca la flor"],
  ["Salta con perseverancia en el resorte", "Salta otra vez", "Alcanza la bandera"],

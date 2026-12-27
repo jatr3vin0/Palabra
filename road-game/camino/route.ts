@@ -279,7 +279,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    const stage=s.n>=10&&s.n<15,left=dist>2.5&&dist<5.3&&s.x<1.22;
    if(left&&stage&&!s.y)s.x=clamp(s.x+2.1*dt*Math.cos(s.clock*Math.PI/3),-2.56,2.56);
-   if(left&&!stage&&!s.y&&petal()<.27&&!s.hit){s.slow=.94;s.hit=.72;s.v=5;send('water');flash('Flor cerrada · Salta')}
+   if(!s.paired&&left&&!stage&&!s.y&&petal()<.27&&!s.hit){s.slow=.94;s.hit=.72;s.v=5;send('water');flash('Flor cerrada · Salta')}
    if(left&&s.n>=5&&s.n<10&&s.x<-.8&&!s.y){s.v=8;s.jumps=1}
    const stop=hold&&dist<2.8||goal()?.move==='green'&&s.clock%4>=2.45&&goal()!.z-dist<2;
    if(stop)s.stopReason=hold&&dist<2.8?'Suelta Acción · Release to move':'Espera la luz verde · Wait for green'

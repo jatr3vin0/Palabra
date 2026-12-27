@@ -156,6 +156,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   ['#fff3bb','#ff8d3f','#612635'], // ravine
   ['#ffeaba','#74eade','#211c56'], // enchanted wood
   ['#f9faad','#c6ed6a','#43336f'], // trellis
+  ['#fffdd6','#f5be44','#00736f'], // Beulah
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -205,7 +206,7 @@ function portal(main    ,gates             ,setup            ,finish         ){
   if(s.right){
    if((peak||arbor||grim||lions||palace||valley||mist||palette)&&setup.finale&&turn>=gates.length-5){
     sparks++
-    setup.lose(setup.id===35||turn===gates.length-1?'bell':'grow')
+    setup.lose(setup.id===35||turn===gates.length-1?'bell':setup.id===37?'splash':'grow')
    }
    if(hollow&&setup.finale&&turn>=gates.length-5){
     sparks++
@@ -745,6 +746,30 @@ function portal(main    ,gates             ,setup            ,finish         ){
      prop('art:r-vine',dx,top,114,289,.91,.14*Math.sin(s.t+j))
      prop('grape',dx,top+75-58*leap,73+55*ripe,83+77*ripe,.37+.63*ripe,leap*.5)
      prop('leaves',dx+47+leap*90,top+37+leap*182,81,96,ripe,leap*5)
+    }
+   }else if(setup.id===37){
+    land(37,0)
+    painter.pool(c,L,y-12,FW,FH,96,s.travel*9,s.t,'water',37)
+    const breeze=Math.sin(s.t*2)
+    for(let i=0;i<10;i++){
+     const u=(s.travel*.019+i/10)%1,q=u*u,side=i%2?1:-1
+     const k=.66+q*1.45,dx=(273+771*q)*side,feet=q*453
+     const a=Math.min(1,u*7,(1-u)*9)
+     prop('art:r-goldtree',dx,feet,267*k,343*k,a,.03*breeze)
+     prop('art:tulips',dx-side*51*k,feet+46,213*k,145*k,a)
+     prop('lily',dx-side*112*k,feet+146,114*k,93*k,a)
+    }
+    const lift=score*19+exit*44
+    prop('cast:vecino',0,23-lift,163,193)
+    prop('art:lilypad',0,56-lift,186,88)
+    if(setup.finale)for(let i=0;i<5;i++){
+     const grow=Math.min(1,Math.max(0,score-i)),rain=i===sparks-1?beat:0
+     const dx=(i-2)*(wide?147:119),base=112-21*Math.abs(i-2)+breeze*6
+     const height=58+122*grow+70*exit
+     prop('art:lilypad',dx,base+27,151,74)
+     prop(i%2?'sunflower':'art:jungleflower',dx,base,height,height,1,.06*Math.sin(i+s.t)+rain*.22)
+     if(rain>0)for(let j=-2;j<=2;j++)prop('art:r-drop',dx+39*j*rain,base-height-117*rain+19*Math.abs(j),37,52,rain,.27*j)
+     prop('art:butterfly'+(Math.sin(18*s.t+i)>0?'1':'2'),dx+31*Math.cos(s.t*2+i),base-height-55*rain-76*exit+12*Math.sin(s.t*4+i),82,78,grow,.22*breeze,i<2)
     }
    }
   }else if(mist&&painter){
@@ -1535,6 +1560,11 @@ function portal(main    ,gates             ,setup            ,finish         ){
   if(setup.swift&&setup.id===36&&painter){
    c.save();c.translate(hx,hy+84+bob);c.rotate(.12*s.lean)
    painter.prop(c,'vine',254,168,s.t)
+   c.restore()
+  }
+  if(setup.swift&&setup.id===37&&painter){
+   c.save();c.translate(hx,hy+62+bob);c.rotate(.09*s.lean)
+   painter.prop(c,'art:lilypad',278,123,s.t)
    c.restore()
   }
   if(mist&&painter){
@@ -2586,7 +2616,7 @@ function run(course       ,seed       ,send      ,armor           ={}){
    if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    const stage=s.n>=10&&s.n<15,left=dist>2.5&&dist<5.3&&s.x<1.22;
    if(left&&stage&&!s.y)s.x=clamp(s.x+2.1*dt*Math.cos(s.clock*Math.PI/3),-2.56,2.56);
-   if(left&&!stage&&!s.y&&petal()<.27&&!s.hit){s.slow=.94;s.hit=.72;s.v=5;send('water');flash('Flor cerrada · Salta')}
+   if(!s.paired&&left&&!stage&&!s.y&&petal()<.27&&!s.hit){s.slow=.94;s.hit=.72;s.v=5;send('water');flash('Flor cerrada · Salta')}
    if(left&&s.n>=5&&s.n<10&&s.x<-.8&&!s.y){s.v=8;s.jumps=1}
    const stop=hold&&dist<2.8||goal()?.move==='green'&&s.clock%4>=2.45&&goal() .z-dist<2;
    if(stop)s.stopReason=hold&&dist<2.8?'Suelta Acción · Release to move':'Espera la luz verde · Wait for green'
@@ -5028,7 +5058,7 @@ internet|Sin internet el mapa está oscuro. Enciende la señal y descubre la esc
 
 
 const beulah=depthPath(37,'Los Jardines de Beulah','El Cenador del Perezoso','La Última Jornada',['La primera flor','El huerto alto','Las terrazas giratorias','Los puentes vivos','La curva del río'],`
-la paradoja|La paradoja está escrita en dos hojas. Envía la que tiene el sello del jardín.|Busca la hoja marcada.|8:1.6:sealed:press:paper 8:-1.6:paper:miss 19:-1.6:dove:deliver
+la paradoja|La paradoja está escrita en dos hojas. Envía la que tiene el sello del jardín.|Busca la hoja marcada.|8:1.6:sealed:press:paper 8:-1.6:paper:miss 15:0:flower:press:splash 23:-1.6:dove:deliver
 de repente|De repente sonó la alarma. Salta bajo la campana para responder al jardinero.|Toca la campana sobre el arco.|9:-1.6:bell:jump:ring:1.5 9:1.6:drum:miss 19:1.6:neighbor
 el vicio|Escapa del vicio que te persigue y salta la carga para llegar a las flores.|No pares a recoger el tesoro.|7:1.6:snake:touch:pursuit 7:-1.6:chest:miss 15:0:crate:jump 23:-1.6:flower:touch:free
 la perseverancia|Demuestra la perseverancia encadenando dos saltos de resorte sobre el estanque.|Salta en el centro del resorte.|8:-1.6:spring:jump:bounce 17:0:spring:jump:bounce 24:1.6:flag
@@ -5047,7 +5077,7 @@ pregonar|Para pregonar la llegada salta bajo la campana y activa la señal del p
 la sensatez|Demuestra la sensatez de esperar en la sombra hasta que baje el sol.|Elige el banco de la izquierda.|9:-1.6:chair:press:rest 9:1.6:spring:miss 20:0:sunset
 la soberbia|La soberbia te persigue. Salta sobre el carro y cruza al otro jardín.|No te detengas en el puente.|8:1.6:maul:touch:pursuit 15:0:wagon:jump 23:-1.6:arch:door:free
 la rectitud|Sigue la rectitud del poste vertical. Salta para subir por la cuerda al banderín.|Usa la cuerda que sube recta.|8:0:chain:jump:wind 8:1.6:slope:miss 19:-1.6:flag
-el sosiego|Recobra el sosiego. Frena en el banco y cruza solo con el verde.|No te adelantes a la señal.|8:1.6:chair:press:rest 17:0:signal:green 24:-1.6:flower
+el sosiego|Recobra el sosiego. Frena en el banco y cruza solo con el verde.|No te adelantes a la señal.|8:1.6:chair:press:rest 17:0:signal:green 24:-1.6:flower:press:splash
 la codicia|Evita la codicia. Toma cinco monedas con el imán y deja el resto en la caja.|Escoge el imán en lugar del saco.|8:-1.6:magnet:press:magnet 8:1.6:sack:miss 16:0:coin:touch:five 23:1.6:chest:press
 lista|Guía la luz al farol para leer la lista de viajeros.|Busca el papel junto a la lámpara.|8:1.6:firefly:press:torch 15:0:lamp:press:torch 23:-1.6:paper 23:1.6:map:miss
 revista|Recupera la revista de la mesa. Pon el sello en la portada y deposítala en el buzón.|Busca la publicación encuadernada.|8:-1.6:book:press:book 8:1.6:paper:miss 15:0:stamp:press 23:1.6:slot:deliver
@@ -7723,7 +7753,31 @@ function vista(c                         ,g                       ,W       ,H   
   if(s.hunt&&!s.huntDelay)place(0,0,-1.4,1.15,()=>draw(task()[3][0].art))
  }
  if(s.flowers){
-  if(s.n>=10&&s.n<15){
+  if(s.paired&&painter){
+   const d=4-z%28
+   for(let j=0;j<3;j++)place(.41-1.47*j,0,d,1,()=>{
+    painter .prop(c,'art:lilypad',188,132,t)
+    painter .prop(c,'lily',115,79,t)
+   })
+   if(!s.n||s.n===19){
+    const bloom=s.effect==='splash'?clamp((1.5-s.fx)*1.18,0,1):0
+    const bed=(!s.n?15:24)-z%28
+    place(-2.49,0,bed+4,1,()=>painter .prop(c,'cast:vecino',146,177,t))
+    for(const side of [-1,1]){
+     place(side*1.87,0,bed+2,1,()=>{
+      painter .prop(c,'sunflower',67+110*bloom,82+158*bloom,t)
+      if(bloom>0){
+       c.save();c.translate(16*side,-170-84*bloom);c.rotate(.25*Math.sin(t*12))
+       painter .prop(c,'art:butterfly'+(Math.sin(t*28)>0?'1':'2'),92,80,t);c.restore()
+      }
+     })
+     if(s.effect==='splash'&&s.fx>0)for(let j=0;j<4;j++){
+      const u=(1.5-s.fx+j*.21)%1
+      place(s.x*(1-u)+side*u*1.83,.82+1.24*Math.sin(u*Math.PI),1+u,1,()=>painter .prop(c,'art:r-drop',34,48,t))
+     }
+    }
+   }
+  }else if(s.n>=10&&s.n<15){
    for(let j=0;j<2;j++)place(-1.7+j*1.9,0,4-z%28,1,()=>{
     oval(0,0,113,39,timber);const dx=93*Math.cos(t*Math.PI/3+j*Math.PI);line(sand,12,-dx,0,dx,0);text(String(3-Math.floor(t%3)),0,-60,49,cream)
    })
@@ -7815,7 +7869,7 @@ function vista(c                         ,g                       ,W       ,H   
  if(s.fx&&s.effect==='spin')place(0,0,5-z%1,1,()=>{box(-6,-136,12,136,timber);at(0,-136,1,()=>{c.rotate(t*5);for(let i=0;i<4;i++){c.rotate(Math.PI/2);poly(green,0,0,65,-24,65,5)}})});
  if(s.fx&&['wave','shake','leave','bow'].includes(s.effect))place(2.45,0,2,1,()=>draw('wave',t));
  if(s.fx&&s.effect==='mark')place(-1.8,0,1,1,()=>draw('mark',t));
- if(s.fx&&s.effect==='splash')place(1,0,1,1,()=>{for(let n=-3;n<=3;n++)oval(13*n,-44*Math.abs(Math.cos(n+t*4)),6,8,water)});
+ if(s.fx&&s.effect==='splash'&&!(painter&&s.paired&&s.flowers))place(1,0,1,1,()=>{for(let n=-3;n<=3;n++)oval(13*n,-44*Math.abs(Math.cos(n+t*4)),6,8,water)});
  if(s.fx&&s.effect==='ring')for(let i=1;i<5;i++){const r=(1.5-s.fx)*140+i*12;c.strokeStyle='#ffebb791';c.lineWidth=3;c.beginPath();c.arc(W/2,H*.48,r*u,0,Math.PI*2);c.stroke()}
  if(s.level===0&&s.n===22&&s.phase===0){const f=c.createLinearGradient(0,sky*.8,0,sky+H*.42);f.addColorStop(0,'#e5f3f500');f.addColorStop(.3,'#e5f3f5b8');f.addColorStop(.75,'#e5f3f588');f.addColorStop(1,'#e5f3f500');c.fillStyle=f;c.fillRect(0,0,W,H)}
  if(s.level===0&&s.n===24)place(0,0,700-z,1.6,()=>{draw('arch');star(0,-180,31,sand)});
@@ -7872,7 +7926,11 @@ function vista(c                         ,g                       ,W       ,H   
    if(active&&s.trace){c.strokeStyle='#ffeaa9';c.lineWidth=4;c.beginPath();c.ellipse(0,0,84,26,0,0,6.29);c.stroke()}
    const image=b.art==='linen'&&b.after==='redLine'?'redLine':b.art;
    const unit=Math.max(.001,project(b.x,0,d).l/100)
-   if(s.paired&&s.woods&&image==='bell'&&painter){
+   if(s.paired&&s.flowers&&b.after==='splash'&&painter){
+    painter.prop(c,'flower',138,135,t)
+    c.translate(50,-63);c.rotate(-.48)
+    painter.prop(c,'jug',79,88,t)
+   }else if(s.paired&&s.woods&&image==='bell'&&painter){
     c.translate(0,-b.height*100);c.rotate(.18*Math.sin(t*4))
     painter.prop(c,'bell',129,131,t)
    }else if(s.paired&&s.ravine&&image==='net'&&painter){
@@ -18030,7 +18088,7 @@ const game37Calls=[["Elige el sentido hacia el este", "Toma el mapa", "Dáselo a
  ["Practica el desprendimiento. Toma pan", "Comparte con el niño", "Dale pan al vecino", "Deslízate cuesta abajo"],
  ["Para leer el periódico toma la luciérnaga", "Enciende el farol", "Lee quieto un segundo"],
  ["Activa internet en la antena", "Descubre la escalera", "Abre el arco de la derecha"]]
-const game38Calls=[["La paradoja está en la hoja sellada · Acción", "Envíala con la paloma"],
+const game38Calls=[["La paradoja está en la hoja sellada · Acción", "Riega la flor", "Envíala con la paloma"],
  ["De repente suena la campana. Salta", "Busca al vecino"],
  ["Huye del vicio. Evita el cofre", "Salta la caja", "Busca la flor"],
  ["Salta con perseverancia en el resorte", "Salta otra vez", "Alcanza la bandera"],
@@ -19284,12 +19342,13 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   host.speak(clip,how,done,current)
  }
  const pairs=!!view&&!!host.pair
- const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73,2.49,2.55,2.67,2.56,2.62,2.73][course.id]
+ const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73,2.49,2.55,2.67,2.56,2.62,2.73,2.53][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
  const spelling=()=>light&&side&&!extra&&game.goal()?.[3]==='spell'
  const starLift=()=>light&&side&&!extra&&game.goal()?.[3]==='rescue'
  const firstLift=()=>starLift()&&s.tombs&&!s.n
+ const orchard=()=>light&&s.flowers&&!extra&&(!s.n||s.n===19)
  const canopy=()=>light&&s.trellis&&!extra&&!s.n
  const owlSong=()=>light&&s.woods&&!extra&&(!s.n||s.n===10)
  const netLeap=()=>light&&s.ravine&&!extra&&(!s.n||s.n===11||s.n===20)
@@ -19868,6 +19927,12 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    now.press=s.projectile?[]:Math.abs(x-s.x)<.84&&Math.abs(y-s.y)<.9?['down']:now.press.filter(p=>p!=='down')
    if(firstLift())now.es=s.phase?'Libera el otro globo.':'Libera el primer globo.'
   }
+  if(orchard()){
+   const b=game.goal(),watering=b?.after==='splash'
+   if(watering)now.grip='💧'
+   now.press=watering&&b.z+s.n*length-s.z<=1.02?['down']:[]
+   now.es=watering?'Riega la flor.':''
+  }
   if(canopy()){
    now.press=s.sag?['up']:[]
    now.es=s.phase===2&&s.y===4?'Rebota más alto.':''
@@ -19937,7 +20002,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   // following them, don't narrate a move that will end mid-sentence.
   // Give the full instruction on hesitation. Set pieces have their
   // own approach time and get the call up front.
-  if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&!lambFerry()&&!fenceRun()&&!crank()&&!tremor()&&!spelling()&&!lookout()&&!cliffMail()&&!firstLift()&&!netLeap()&&!owlSong()&&!canopy()&&s.n>0&&!soaring()&&!cross()&&!(s.maul&&game.goal()?.[3]==='waveJump')){
+  if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&!lambFerry()&&!fenceRun()&&!crank()&&!tremor()&&!spelling()&&!lookout()&&!cliffMail()&&!firstLift()&&!netLeap()&&!owlSong()&&!canopy()&&!orchard()&&s.n>0&&!soaring()&&!cross()&&!(s.maul&&game.goal()?.[3]==='waveJump')){
    const key=s.n+'|'+s.phase+'|'+now.es
    if(pendingCue!==key||Math.abs(s.x-pendingX)+Math.abs(s.y-pendingY)+Math.abs((s.z||0)-pendingZ)>.28){
     pendingCue=key;pendingAt=wallTime();pendingX=s.x;pendingY=s.y;pendingZ=s.z||0
@@ -19949,7 +20014,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(!pairs&&label&&label!==nearSaid){nearSaid=label;if(heardLine(label)&&!now.es.toLowerCase().includes(label))say(label,'near')}
   const key=word+'|'+now.es
   if(key!==spoken){still+=dt;if(still<(light?.015:.12))return;spoken=key;still=quiet=0
-   if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&!lambFerry()&&!fenceRun()&&!crank()&&!tremor()&&!spelling()&&!lookout()&&!cliffMail()&&!firstLift()&&!netLeap()&&!owlSong()&&!canopy()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!supper()&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
+   if(light&&!extra&&!sealFight()&&!hammer()&&!trialJump()&&!windowLift()&&!updraft()&&!saltSlide()&&!lambFerry()&&!fenceRun()&&!crank()&&!tremor()&&!spelling()&&!lookout()&&!cliffMail()&&!firstLift()&&!netLeap()&&!owlSong()&&!canopy()&&!orchard()&&(returning||!game.goal()||(s.n>=5||side)&&!now.press.length&&!supper()&&!echoThrow()&&!runway()&&!lily()&&!soaring()&&!(side&&s.maul&&game.goal()?.[3]==='waveJump')))return
    if(!now.es||now.es==='Sigue adelante.'&&plain++>1)return
    if(wallTime()-(toldAt.get(now.es)??-99)<20)return
    toldAt.set(now.es,wallTime());say(now.es,'task');return}
@@ -20064,7 +20129,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    arrival+=clamp((ms-previous)/1000,0,.05)
    if(!hold&&arrival>.45&&(left||right||jumping||down||thumb!==-1||touch.driving()))arriving=false // never while the screen is still white
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
-  acc+=clamp((ms-previous)/1000,0,.085)*(canopy()?(s.phase===2?(s.ground?.67:1.04):1.99):owlSong()&&game.goal()?.art==="bell"?(s.n?1.4:1.16):owlSong()?1.94:netLeap()&&game.goal()?.art==="net"?(!s.n?1.03:1.42):netLeap()?1.91:firstLift()?(s.projectile?.86:s.phase?1.72:1.02):cliffMail()?(s.phase===2?.78:1.43):lookout()?(s.phase?1.26:1.02):spelling()?(s.phase===4?.41:.63):crank()?(s.phase?1.08:1.87):tremor()&&s.shock?.82:fenceRun()?(game.goal()?.move==="jump"?1.04:1.67):lambFerry()?(s.loop?1.57:s.phase===1?1.12:1.68):saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  acc+=clamp((ms-previous)/1000,0,.085)*(orchard()?(game.goal()?.after==="splash"?1.05:1.97):canopy()?(s.phase===2?(s.ground?.67:1.04):1.99):owlSong()&&game.goal()?.art==="bell"?(s.n?1.4:1.16):owlSong()?1.94:netLeap()&&game.goal()?.art==="net"?(!s.n?1.03:1.42):netLeap()?1.91:firstLift()?(s.projectile?.86:s.phase?1.72:1.02):cliffMail()?(s.phase===2?.78:1.43):lookout()?(s.phase?1.26:1.02):spelling()?(s.phase===4?.41:.63):crank()?(s.phase?1.08:1.87):tremor()&&s.shock?.82:fenceRun()?(game.goal()?.move==="jump"?1.04:1.67):lambFerry()?(s.loop?1.57:s.phase===1?1.12:1.68):saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(s.boat?1.64:.97):seedRun()?1.26:hanging()?(s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?.98:drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
@@ -20143,7 +20208,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     // The current carries the bread to the ducks. Let the child make
     // the throw when the Action button lights, without a second steer.
     const followDove=courier()&&game.goal().move==='deliver'
-    target=owlSong()||netLeap()||fenceRun()||saltSlide()||updraft()||fetchBalloon()||twilight()||zero()||seller()||watchful()||followDove||course.id===1&&game.goal().move==='toss'?game.goal().x:null
+    target=orchard()||owlSong()||netLeap()||fenceRun()||saltSlide()||updraft()||fetchBalloon()||twilight()||zero()||seller()||watchful()||followDove||course.id===1&&game.goal().move==='toss'?game.goal().x:null
    }
    if(light&&!finalFlight&&s.awarded===tasks.length)break
    gestureStep(1/120,held)

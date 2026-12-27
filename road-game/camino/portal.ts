@@ -35,6 +35,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   ['#fff3bb','#ff8d3f','#612635'], // ravine
   ['#ffeaba','#74eade','#211c56'], // enchanted wood
   ['#f9faad','#c6ed6a','#43336f'], // trellis
+  ['#fffdd6','#f5be44','#00736f'], // Beulah
  ][setup.id-21]
  let sparks=0,heading=1
  const [glow,warm,deep]=palette|| (mist?['#ffffd5','#ffb451','#132443']:valley?['#ffe7ac','#ffab64','#4c1638']:palace?['#ffe297','#f4cfff','#62245e']:lions?['#ffedaa','#80eaff','#152748']:grim?['#ffda7d','#ff8054','#3c204b']:arbor?['#fff2b0','#ff9d59','#222144']:peak?['#b4f9ff','#ffe88e','#274767']:hollow?['#8cfff9','#ffce72','#192449']:hill?['#ffefa9','#ffc36d','#393972']:rampart?['#80eaff','#ffcf5e','#252559']:workshop?['#ffca74','#abfaff','#39253f']:bath?['#7bfff1','#ffbdea','#064769']:forge?['#ff8e45','#ffec8c','#4c223b']:toys?['#61edff','#ffcb69','#202e62']:shower?['#59eaff','#ffc665','#073254']:gallery?['#86d6ff','#ffcb57','#452450']:garden?['#74ffc5','#ffe26e','#132d43']:summit?['#86eaff','#fff69b','#241852']:market?['#71eeff','#ffd368','#22193e']:river?['#84f7dc','#ffdf76','#064340']:setup.finale?['#ffdc73','#fff9d8','#4e225b']:portalHues[setup.id%portalHues.length])
@@ -84,7 +85,7 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   if(s.right){
    if((peak||arbor||grim||lions||palace||valley||mist||palette)&&setup.finale&&turn>=gates.length-5){
     sparks++
-    setup.lose(setup.id===35||turn===gates.length-1?'bell':'grow')
+    setup.lose(setup.id===35||turn===gates.length-1?'bell':setup.id===37?'splash':'grow')
    }
    if(hollow&&setup.finale&&turn>=gates.length-5){
     sparks++
@@ -624,6 +625,30 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
      prop('art:r-vine',dx,top,114,289,.91,.14*Math.sin(s.t+j))
      prop('grape',dx,top+75-58*leap,73+55*ripe,83+77*ripe,.37+.63*ripe,leap*.5)
      prop('leaves',dx+47+leap*90,top+37+leap*182,81,96,ripe,leap*5)
+    }
+   }else if(setup.id===37){
+    land(37,0)
+    painter.pool(c,L,y-12,FW,FH,96,s.travel*9,s.t,'water',37)
+    const breeze=Math.sin(s.t*2)
+    for(let i=0;i<10;i++){
+     const u=(s.travel*.019+i/10)%1,q=u*u,side=i%2?1:-1
+     const k=.66+q*1.45,dx=(273+771*q)*side,feet=q*453
+     const a=Math.min(1,u*7,(1-u)*9)
+     prop('art:r-goldtree',dx,feet,267*k,343*k,a,.03*breeze)
+     prop('art:tulips',dx-side*51*k,feet+46,213*k,145*k,a)
+     prop('lily',dx-side*112*k,feet+146,114*k,93*k,a)
+    }
+    const lift=score*19+exit*44
+    prop('cast:vecino',0,23-lift,163,193)
+    prop('art:lilypad',0,56-lift,186,88)
+    if(setup.finale)for(let i=0;i<5;i++){
+     const grow=Math.min(1,Math.max(0,score-i)),rain=i===sparks-1?beat:0
+     const dx=(i-2)*(wide?147:119),base=112-21*Math.abs(i-2)+breeze*6
+     const height=58+122*grow+70*exit
+     prop('art:lilypad',dx,base+27,151,74)
+     prop(i%2?'sunflower':'art:jungleflower',dx,base,height,height,1,.06*Math.sin(i+s.t)+rain*.22)
+     if(rain>0)for(let j=-2;j<=2;j++)prop('art:r-drop',dx+39*j*rain,base-height-117*rain+19*Math.abs(j),37,52,rain,.27*j)
+     prop('art:butterfly'+(Math.sin(18*s.t+i)>0?'1':'2'),dx+31*Math.cos(s.t*2+i),base-height-55*rain-76*exit+12*Math.sin(s.t*4+i),82,78,grow,.22*breeze,i<2)
     }
    }
   }else if(mist&&painter){
@@ -1414,6 +1439,11 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   if(setup.swift&&setup.id===36&&painter){
    c.save();c.translate(hx,hy+84+bob);c.rotate(.12*s.lean)
    painter.prop(c,'vine',254,168,s.t)
+   c.restore()
+  }
+  if(setup.swift&&setup.id===37&&painter){
+   c.save();c.translate(hx,hy+62+bob);c.rotate(.09*s.lean)
+   painter.prop(c,'art:lilypad',278,123,s.t)
    c.restore()
   }
   if(mist&&painter){

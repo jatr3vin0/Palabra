@@ -507,7 +507,31 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(s.hunt&&!s.huntDelay)place(0,0,-1.4,1.15,()=>draw(task()[3][0].art))
  }
  if(s.flowers){
-  if(s.n>=10&&s.n<15){
+  if(s.paired&&painter){
+   const d=4-z%28
+   for(let j=0;j<3;j++)place(.41-1.47*j,0,d,1,()=>{
+    painter!.prop(c,'art:lilypad',188,132,t)
+    painter!.prop(c,'lily',115,79,t)
+   })
+   if(!s.n||s.n===19){
+    const bloom=s.effect==='splash'?clamp((1.5-s.fx)*1.18,0,1):0
+    const bed=(!s.n?15:24)-z%28
+    place(-2.49,0,bed+4,1,()=>painter!.prop(c,'cast:vecino',146,177,t))
+    for(const side of [-1,1]){
+     place(side*1.87,0,bed+2,1,()=>{
+      painter!.prop(c,'sunflower',67+110*bloom,82+158*bloom,t)
+      if(bloom>0){
+       c.save();c.translate(16*side,-170-84*bloom);c.rotate(.25*Math.sin(t*12))
+       painter!.prop(c,'art:butterfly'+(Math.sin(t*28)>0?'1':'2'),92,80,t);c.restore()
+      }
+     })
+     if(s.effect==='splash'&&s.fx>0)for(let j=0;j<4;j++){
+      const u=(1.5-s.fx+j*.21)%1
+      place(s.x*(1-u)+side*u*1.83,.82+1.24*Math.sin(u*Math.PI),1+u,1,()=>painter!.prop(c,'art:r-drop',34,48,t))
+     }
+    }
+   }
+  }else if(s.n>=10&&s.n<15){
    for(let j=0;j<2;j++)place(-1.7+j*1.9,0,4-z%28,1,()=>{
     oval(0,0,113,39,timber);const dx=93*Math.cos(t*Math.PI/3+j*Math.PI);line(sand,12,-dx,0,dx,0);text(String(3-Math.floor(t%3)),0,-60,49,cream)
    })
@@ -599,7 +623,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(s.fx&&s.effect==='spin')place(0,0,5-z%1,1,()=>{box(-6,-136,12,136,timber);at(0,-136,1,()=>{c.rotate(t*5);for(let i=0;i<4;i++){c.rotate(Math.PI/2);poly(green,0,0,65,-24,65,5)}})});
  if(s.fx&&['wave','shake','leave','bow'].includes(s.effect))place(2.45,0,2,1,()=>draw('wave',t));
  if(s.fx&&s.effect==='mark')place(-1.8,0,1,1,()=>draw('mark',t));
- if(s.fx&&s.effect==='splash')place(1,0,1,1,()=>{for(let n=-3;n<=3;n++)oval(13*n,-44*Math.abs(Math.cos(n+t*4)),6,8,water)});
+ if(s.fx&&s.effect==='splash'&&!(painter&&s.paired&&s.flowers))place(1,0,1,1,()=>{for(let n=-3;n<=3;n++)oval(13*n,-44*Math.abs(Math.cos(n+t*4)),6,8,water)});
  if(s.fx&&s.effect==='ring')for(let i=1;i<5;i++){const r=(1.5-s.fx)*140+i*12;c.strokeStyle='#ffebb791';c.lineWidth=3;c.beginPath();c.arc(W/2,H*.48,r*u,0,Math.PI*2);c.stroke()}
  if(s.level===0&&s.n===22&&s.phase===0){const f=c.createLinearGradient(0,sky*.8,0,sky+H*.42);f.addColorStop(0,'#e5f3f500');f.addColorStop(.3,'#e5f3f5b8');f.addColorStop(.75,'#e5f3f588');f.addColorStop(1,'#e5f3f500');c.fillStyle=f;c.fillRect(0,0,W,H)}
  if(s.level===0&&s.n===24)place(0,0,700-z,1.6,()=>{draw('arch');star(0,-180,31,sand)});
@@ -656,7 +680,11 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    if(active&&s.trace){c.strokeStyle='#ffeaa9';c.lineWidth=4;c.beginPath();c.ellipse(0,0,84,26,0,0,6.29);c.stroke()}
    const image=b.art==='linen'&&b.after==='redLine'?'redLine':b.art;
    const unit=Math.max(.001,project(b.x,0,d).l/100)
-   if(s.paired&&s.woods&&image==='bell'&&painter){
+   if(s.paired&&s.flowers&&b.after==='splash'&&painter){
+    painter.prop(c,'flower',138,135,t)
+    c.translate(50,-63);c.rotate(-.48)
+    painter.prop(c,'jug',79,88,t)
+   }else if(s.paired&&s.woods&&image==='bell'&&painter){
     c.translate(0,-b.height*100);c.rotate(.18*Math.sin(t*4))
     painter.prop(c,'bell',129,131,t)
    }else if(s.paired&&s.ravine&&image==='net'&&painter){
