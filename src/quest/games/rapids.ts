@@ -451,6 +451,13 @@ export function rapids(c: GameCtx) {
         jump();
       } else if (ride) lane = pearl(upcoming());
     },
+    // Paddle continuously between landing rows. The word launch still
+    // requires a deliberate selection, even if this finger stays down.
+    move(p: Pt) {
+      if (!c.ptr.down) return;
+      if (ride) steer(nearest(p, upcoming()));
+      else if (flight) queued = nearest(p, rock + 2);
+    },
     down(p: Pt) {
       if (flight) queued = nearest(p, rock + 2);
       else if (ride) steer(nearest(p, upcoming()));
