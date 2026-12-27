@@ -100,9 +100,9 @@ function band(g: G, road: number, col: string, a: number, b: number, d: number, 
     const l = (A.l + D.l) / 2, sy = (A.y - D.y) / (f - e), x = (o.x + q.x) / 2, up = sy > 0 ? 0.8 : -0.8; if (!sy) continue;
     pat.setTransform(new DOMMatrix([l * T, 0, 0, -sy * T, x, A.y + sy * (((z + e) % (1280 * T)))])); // the painting is nailed to the road: it comes nearer as he runs
     g.beginPath(); g.moveTo(A.x, A.y + up); g.lineTo(B.x, B.y + up); g.lineTo(C.x, C.y); g.lineTo(D.x, D.y); g.closePath(); g.fillStyle = pat; g.fill();
-    if (road === 27 && w > 2 && w < 10) {
-      g.globalAlpha = w > 3 ? 0.49 : 0.22;
-      g.fillStyle = w > 3 ? "#363779" : "#22c7ed";
+    if (road === 27 && w > 2) {
+      g.globalAlpha = w > 10 ? 0.27 : w > 3 ? 0.64 : 0.32;
+      g.fillStyle = w > 10 ? "#473070" : w > 3 ? "#29205c" : "#2786b4";
       g.fill(); g.globalAlpha = 1;
     }
     if (says) { g.globalAlpha = 0.6; g.fillStyle = col; g.fill(); g.globalAlpha = 1; }
@@ -245,7 +245,7 @@ const EDGE: Record<number, (i: number, side: number) => Edge> = {
   20: (i, s) => every(i, 9) ? ["lamp", 3.9, 1.25] : every(i, 9, s < 0 ? 3 : 6) ? ["art:deadtree:260", 5.2, 1.15] : ["art:boulder:200", 5, 1.2],
   23: (i, s) => every(i, 12, s < 0 ? 0 : 6) ? ["art:r-booth:250", 5.2, 1.15] : every(i, 12, s < 0 ? 6 : 0) ? ["art:e-tent:270", 5.6, 1.2] : every(i, 12, 3) ? ["balloon", 3.9, 1.1] : ["lamp", 3.8, 1.1],
   26: (i, s) => i > 585 ? ["art:oak:330", 5.4, 1.1] : every(i, 9) ? ["art:r-torchpost:70", 3.75, 1.35] : every(i, 9, s < 0 ? 3 : 6) ? ["crystal", 3.9, 1.5] : ["art:boulder:220", 4.9, 1.3],
-  27: (i, s) => every(i, 9, s < 0 ? 0 : 3) ? ["art:r-salt:150", 4.8, 1.5] : every(i, 9, 6) ? ["art:r-snowheap:150", 4.4, 1.2] : null,
+  27: (i, s) => every(i, 15, s < 0 ? 0 : 6) ? ["art:r-salt:150", 4.9, 1.1] : every(i, 12, 3) ? ["art:r-snowheap:150", 4.6, 0.8] : null,
   29: (i, s) => every(i, 12, s < 0 ? 0 : 6) ? ["art:oak:330", 5.8, 1] : ["art:r-fence:260", 4.5, 1.05],
   34: (i, s) => every(i, 9, s < 0 ? 0 : 3) ? ["art:redrock:320", 5.6, 1.3] : every(i, 9, 6) ? ["art:cactus:90", 4.2, 1.4] : ["art:r-sandheap:120", 4.2, 1],
   35: (i, s) => every(i, 6, s < 0 ? 0 : 3) ? ["art:r-nighttree:380", 5.5, 1.15] : every(i, 9, 3) ? ["art:mushroom:110", 3.9, 1] : ["art:bush:140", 4.1, 1],

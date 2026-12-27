@@ -77,6 +77,11 @@ The owner's new rhythm replaces the old three-hearings target. The earlier round
 | 23 | 16 | 145.79 | 6.57 / 6.60 | 16.63–19.17 |
 | 24 | 16 | 145.99 | 6.60 | 17.23–18.74 |
 | 25 | 16 | 145.79 | 6.63 | 16.86–19.17 |
+| 26 | 16 | 145.79 | 6.60 | 18.02–18.64 |
+| 27 | 16 | 146.09 | 6.57 / 6.60 | 17.66–18.64 |
+| 28 | 16 | 146.09 | 6.60 / 6.57 | 17.16–18.64 |
+| 29 | 16 | 145.76 | 6.60 | 18.02–18.64 |
+| 30 | 16 | 146.12 | 6.63 / 6.60 | 17.49–18.64 |
 <!-- timing -->
 
 The first three were filmed twice. I would replay the feather jumps and dove release, the raft slalom with ducklings and the cart splashing over the bank. The long blank roof stretches needed that second pass. On 04 the dog launches you up the cliff. On 05 the orchard gives way to the opening shutters.
@@ -88,6 +93,8 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 16–20 · The hold warning precedes the block. Boots and cloth follow the recovery arcs on 17 and 19. The chain guards and the fires turning to flowers on 20 read well in motion. The torch rows on 17 still repeat.
 
 21–25 · C4 fixed. I still saw the hospital under the drapes. A sick witness now sits up at the delivery and the scales settle. The star in the cave compresses beneath a shaft of light. The brighter edge helps in fog and at the inn. The market is still busy.
+
+26–30 · A curling feather trail leads back to the roof. C5 fixed for contrast and depth on 28. The crystal grows on approach and sheds facets on landing. The straight track still repeats. On 29 five coins lead into the bag, then the flooded canal gives 30 a change of pace.
 
 ## Earlier check before the action rhythm
 
