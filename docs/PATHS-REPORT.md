@@ -663,6 +663,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero clear at 91/69 px minimum. Short jump calls. I would come back to try both jumps without waiting.
 - Open — The birds are small in landscape.
 
+## 36 · La Tierra Encantada
+
+- Story — Hopeful and the pilgrim keep each other awake with words. Wake their companions and carry the map out of the forest.
+- Signature — A tunnel under the roots, a moonlit swing or waking the wood with bells. Take the bells. Ring one by hand, then leap between two in the thick fog.
+- Curve — Send the map, scatter the swarm, outrun the shadows, make two bells sing, help the child, rest under the trees.
+- Big moment — Words wake five owls in the bell trees. Each bird takes wing at the sound.
+- Surprise — A whole flock follows Hopeful out into daylight.
+- Replay — Dig under the roots for coins. Take the high springs to the shards.
+- Before — Strong blue forest. A narrow, bare central path and a separate giant attack. Four swarm impacts, two hearts during speech including the giant. 316 s.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
