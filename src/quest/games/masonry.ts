@@ -774,6 +774,15 @@ export function masonry(c: GameCtx) {
     if (free < 0.1) dread(g, Math.max(red * 0.7, b.vy > 0 && b.y > 700 && Math.abs(b.x - x) > w ? 0.22 : 0));
     g.restore();
   }
+  // A corner return can require the beam centre 30 units outside the board.
+  // Leave the middle under the finger. In the last fifth of either side,
+  // progressively extend the reach, leaving room for the thumb at the bezel.
+  function paddleX(px: number) {
+    const edge = Math.min(px, 720 - px);
+    if (edge >= 144) return px;
+    const centre = 144 - (144 - Math.max(18, edge)) * (174 / 126);
+    return px < 360 ? centre : 720 - centre;
+  }
   function point(p: Pt) {
     angle = p.y < py - 70 ? Math.atan2(p.x - b.x, py - 28 - p.y) : (p.x - 360) / 260;
     angle = clamp(angle, -reach, reach);
@@ -810,12 +819,12 @@ export function masonry(c: GameCtx) {
       }
       holding = true;
       if (ready) point(p);
-      else goto = p.x;
+      else goto = paddleX(p.x);
     },
     move(p: Pt) {
       if (!holding) return;
       if (ready) point(p);
-      else goto = p.x;
+      else goto = paddleX(p.x);
     },
     cancel() { holding = false; },
     up(p: Pt) {
