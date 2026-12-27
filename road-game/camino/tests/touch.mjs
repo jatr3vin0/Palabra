@@ -12,3 +12,16 @@ for(let width of [360,844]){
  t.begin(5,width-5,20,400,1);t.reset();assert.equal(t.direction(620,width),0)
 }
 console.log('Touch steering, tap, multi-pointer jump, drag, down, reset passed')
+
+// A finger resting on the painting is not a steering command. Dragging
+// right on the left half of the screen must still move right.
+for(const x of [48,280]){
+ t.begin(6,x,140,0,0,true)
+ assert.equal(t.direction(3000,393),0)
+ for(const dx of [8,24,0,-21]){
+  t.move(6,x+dx,140,393,false)
+  assert.equal(t.direction(3200,393),Math.abs(dx)>14?Math.sign(dx):0)
+ }
+ t.cancel(6)
+ assert.equal(t.direction(3400,393),0)
+}

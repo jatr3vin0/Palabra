@@ -622,6 +622,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   setDown(v:boolean){if(!running||study.open||fork)return;if(v&&!down)act();down=v}
  };
  const abort=new AbortController(),options={signal:abort.signal},oldStyle=canvas.style.touchAction;
+ window.addEventListener('blur',clear,options)
  canvas.style.touchAction='none';
  const pos=(e:PointerEvent)=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)/scale,(e.clientY-r.top)/scale]};
  const high=dock||!!cfg.pads // the bonus-room button sits in the top strip when buttons cover the bottom corner
@@ -639,7 +640,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    return
   }
   if(arrival>.45)arriving=false
-  if(view){touch.begin(e.pointerId,x,y,performance.now(),s.x);return}
+  if(view){touch.begin(e.pointerId,x,y,performance.now(),s.x,side||!!extra&&'targets' in extra);return}
   if(row&&y>=890){
    if(x<360){thumb=e.pointerId;lane=steerLane(x);target=null}
    else if(x<540)controls().jump()

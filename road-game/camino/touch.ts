@@ -1,9 +1,9 @@
 // Native Pointer Events. A short tap never also changes direction.
 export function touchInput(){
- const touches=new Map<number,{x:number,y:number,start:number,dir:number,mode:string,origin:number}>();
+ const touches=new Map<number,{x:number,y:number,start:number,dir:number,mode:string,origin:number,dragOnly:boolean}>();
  let axis=0;
- function begin(id:number,x:number,y:number,ms:number,origin:number){
-  touches.set(id,{x,y,start:ms,dir:0,mode:'pending',origin})
+ function begin(id:number,x:number,y:number,ms:number,origin:number,dragOnly=false){
+  touches.set(id,{x,y,start:ms,dir:0,mode:'pending',origin,dragOnly})
  }
  function move(id:number,x:number,y:number,width:number,depth:boolean){
   const p=touches.get(id);
@@ -11,6 +11,11 @@ export function touchInput(){
   const dx=x-p.x,dy=y-p.y;
   if(p.mode==='action')return;
   if(dy>32&&dy>Math.abs(dx)*.84){p.mode='action';p.dir=0;return 'action'}
+  if(p.dragOnly){
+   if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)){p.mode='hold';p.dir=Math.sign(dx)}
+   else if(p.mode==='hold')p.dir=0
+   return
+  }
   if(Math.abs(dx)>10){
    p.mode=depth?'drag':'hold';
    p.dir=depth?0:(x>width/2?1:-1);
@@ -20,7 +25,7 @@ export function touchInput(){
  function direction(ms:number,width:number,center=false){
   axis=0;
   for(const p of touches.values()){
-   if(p.mode==='pending'&&ms-p.start>=130){p.mode='hold';p.dir=center&&Math.abs(p.x-width*.5)<width*.16?0:p.x<width*.5?-1:1}
+   if(!p.dragOnly&&p.mode==='pending'&&ms-p.start>=130){p.mode='hold';p.dir=center&&Math.abs(p.x-width*.5)<width*.16?0:p.x<width*.5?-1:1}
    if(!axis&&p.mode==='hold')axis=p.dir
   }
   return axis
