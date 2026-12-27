@@ -239,7 +239,7 @@ export function descent(c: GameCtx, radio = false) {
   const ports = [0, 4, 8];
   function coolant(dt: number, k: number) {
     if (!radio) return;
-    if (!vent && age > next && c.progress < c.goal) {
+    if (!c.cruising && !vent && age > next && c.progress < c.goal) {
       active = false;
       vent = c.round(3);
       rays.length = 0;

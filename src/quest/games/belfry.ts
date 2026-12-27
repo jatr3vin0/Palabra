@@ -315,7 +315,7 @@ export function chime(c: GameCtx, radio = false) {
     read += dt;
     if (chainTTL < 0) chain = 0;
 
-    if (t >= end && !cloud && !bell && stun <= 0 && t >= next && !finishHit) {
+    if (!c.cruising && t >= end && !cloud && !bell && stun <= 0 && t >= next && !finishHit) {
       owlet = true;
       bell = true;
       by = 470;
@@ -336,7 +336,7 @@ export function chime(c: GameCtx, radio = false) {
     const r = Math.min(1, (dt * 866) / Math.max(1, Math.hypot(tx - x, ty - y)));
     x += (tx - x) * r;
     y += (ty - y) * r;
-    if (t >= next && !cloud && !bell && t < end - 2) {
+    if (!c.cruising && t >= next && !cloud && !bell && t < end - 2) {
       cloud = true;
       by = 382;
       bx = [360, 164, 543, 288, 488][count++ % 5];

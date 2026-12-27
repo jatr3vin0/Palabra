@@ -67,7 +67,7 @@ export function ferry(c: GameCtx, radio = false) {
   const capacity = Math.ceil(c.goal / 2);
   // Each shore's lead frog brings the rescue party home. Its run has
   // all five berths open and lit headlamps even on the daylight leg.
-  const berthCount = () => (bank === 1 ? capacity : c.goal - capacity) + 1;
+  const berthCount = () => bank === 1 ? capacity : c.goal - capacity;
   const escort = () => convoy === berthCount() - 1;
   const delivered = () => bank === 2 && convoy >= berthCount() && c.progress >= c.goal;
   let sheltered = false, scattering = 0, surge = 0, fanfare = false, scattered = 0;
@@ -157,6 +157,10 @@ export function ferry(c: GameCtx, radio = false) {
   function requested() {
     return call ? stops[call.options.indexOf(call.target)] : -1;
   }
+  function announce() {
+    call = c.round(stops.length);
+    stops.length = call.options.length;
+  }
   function launch() {
     p = from = { x: 360, r: 9 };
     route = -1;
@@ -181,8 +185,7 @@ export function ferry(c: GameCtx, radio = false) {
       stops = [1, 2, 3];
     }
     sheltered = false;
-    call = radio ? c.round(stops.length) : undefined;
-    if (call) stops.length = call.options.length;
+    if (radio && !c.cruising && !call) announce();
     fly = stops[Math.floor(Math.random() * stops.length)];
     cool = 0;
     queued = undefined;
@@ -233,6 +236,7 @@ export function ferry(c: GameCtx, radio = false) {
     cool = 0.23;
     hops++;
     if (!p.r) {
+      if (radio && !call) { p = from; return; }
       const bay = Math.round((p.x - 72) / 144);
       if (bay === croc(t) && bay >= 0) {
         die(T.takenF);
@@ -265,7 +269,7 @@ export function ferry(c: GameCtx, radio = false) {
           if (!afloat) c.sfx("wave");
           if (convoy) {
             scattered = 1;
-            convoy -= scattered;
+            // Keep every earned berth. The lost float is the penalty.
             scattering = 1.2;
           }
           c.fx.burst(p.x, Y(0), "#ff8349", 38);
@@ -312,6 +316,7 @@ export function ferry(c: GameCtx, radio = false) {
     dt *= c.speed;
     surge = Math.max(0, surge - dt);
     scattering = Math.max(0, scattering - dt);
+    if (radio && !call && !delay && !c.cruising && !berthed) announce();
     if (route >= 0 && !cool && !delay && !berthed) {
       if (p.r === 4 && !sailing) {
         if (!early) {

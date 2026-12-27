@@ -340,8 +340,8 @@ export function table(c: GameCtx) {
     if (gone && mode !== "won" && (gone.age += dt) > (gone.ok ? 1.15 : 0.9)) {
       gone = undefined;
       call = undefined;
-      next();
     }
+    if (!call && !c.cruising && mode !== "won") next();
     if (level >= 9 && mode !== "ready" && mode !== "won") {
       if ((ember -= dt) <= 0) {
         ember = 6.5;

@@ -140,6 +140,7 @@ export function kitchen(c: GameCtx, radio = false) {
     c.say(line);
   }
   function ticket() {
+    if (c.cruising) { wait = 0; return; }
     if (!radio || c.progress >= quota()) return;
     plates = [0, 1, 2];
     pending = false;
@@ -418,7 +419,7 @@ export function kitchen(c: GameCtx, radio = false) {
       player.riding = undefined;
       press();
     }
-    if (radio && !call && wait >= 0) {
+    if (!c.cruising && radio && !call && wait >= 0) {
       wait -= dt;
       if (wait < 0) {
         if (finishOrder() && layers.some(l => l.row < base)) wait = 0;

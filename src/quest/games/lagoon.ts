@@ -135,7 +135,7 @@ export function lagoon(c: GameCtx, radio = false) {
   // Air feeds the launcher. One clean triple repairs a puncture.
   let air = 5, moonfall = 0;
   let aim = false, pursuit: Critter | undefined, charge = 0, shock = 0, rescue = 0, backlash = 0;
-  const need = () => quota() - Math.floor(((room - 1) * c.goal) / rooms) + Number(room === rooms);
+  const need = () => quota() - Math.floor(((room - 1) * c.goal) / rooms);
   const lit = () => charge >= need() && c.progress >= quota();
   const frost = level === 4 || level === 8;
   const tide = level === 3 || level >= 5;
@@ -156,7 +156,7 @@ export function lagoon(c: GameCtx, radio = false) {
   const quota = () => Math.floor((room * c.goal) / rooms);
   const nozzle = (i: number) => lanes[i];
   function refill() {
-    if (!radio || signal || c.over || age < 0.96 || lit()) return;
+    if (c.cruising || !radio || signal || c.over || age < 0.96 || lit()) return;
     queued = false;
     if (hero.y < 277) hero.y = 277;
     signal = c.round(width);
@@ -239,7 +239,7 @@ export function lagoon(c: GameCtx, radio = false) {
         rescue = 1;
       }
       c.answer(ok, nozzle(i), 268);
-      charge = ok ? charge + 1 : Math.max(-2, charge - 1);
+      if (ok) charge++;
       shock = ok ? 0.05 : 0.06;
       signal = undefined;
       wave = ok ? 1.35 : 0;

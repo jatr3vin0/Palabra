@@ -98,12 +98,16 @@ export function garden(c: GameCtx, radio = false) {
   let chests: number[] = [],
     read = 0;
   const quota = () => finalSeal() ? c.goal : Math.min(c.goal - 1, Math.floor((((floor - 1) * 2 + keys + 1) * c.goal) / 6));
+  let waitingForChests = false;
+  const placements: number[] = [];
   function reveal() {
+    waitingForChests = false;
     wrong = -1;
     alarm = 0;
     call = undefined;
     chests = [];
     if (!radio || (keys >= 2 && !finalSeal())) return;
+    if (c.cruising) { waitingForChests = true; return; }
     const r = finalSeal() ? 2 : 8 - keys * 4;
     const candidates = [
       [0, 5, 10],
@@ -123,6 +127,13 @@ export function garden(c: GameCtx, radio = false) {
     }
     if (!(level % 2)) chests.reverse();
     call = c.round(3);
+    // Mix two of each position per six chests. Camping one side can
+    // otherwise clear an entire maze on a lucky run of shuffled boards.
+    if (!placements.length) placements.push(0, 1, 2, 0, 1, 2);
+    const slot = placements.splice(Math.floor(Math.random() * placements.length), 1)[0];
+    const { options, target } = call;
+    const at = options.indexOf(target);
+    [options[at], options[slot]] = [options[slot], target];
     read = 3.2 * c.speed;
     tools[keys] = chests[call.options.indexOf(call.target)];
   }
@@ -146,12 +157,12 @@ export function garden(c: GameCtx, radio = false) {
     c.answer(ok, X(a), Y(a));
     call = undefined;
     if (ok) {
+      sealed++;
       if (bolts) {
         bolts--;
         c.sfx("lock", { vol: 0.55 });
         c.fx.burst(230, 181, "#81ffff", 14);
       } else {
-        sealed++;
         c.sfx("pop", { vol: 0.46 });
       }
       shield = 6;
@@ -160,8 +171,7 @@ export function garden(c: GameCtx, radio = false) {
       water = Math.max(0, water - 1);
       c.fx.burst(X(a), Y(a), "#ffe14f", 25);
     }
-    // A trap closes a bolt. The next matching chest frees that bolt
-    // before it can open a new passage. SRS credit remains untouched.
+    // A jam costs protection. Clearing it still advances the visible goal.
     if (!ok && !c.over) bolts++;
     if (ok && sealed >= quota() && c.progress >= quota()) return true;
     if (c.over) return false;
@@ -357,6 +367,7 @@ export function garden(c: GameCtx, radio = false) {
     if (c.over) return;
     if (impact > 0) { impact -= dt; return; }
     dt *= c.speed;
+    if (waitingForChests && !c.cruising) reveal();
     repair = Math.max(0, repair - dt / c.speed);
     pulse = Math.max(0, pulse - dt);
     if (read > 0) {

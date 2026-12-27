@@ -329,6 +329,11 @@ export const carrera: GameDef = mission({
     const curve = [15, 24, 42, 38, 29, 34, 14, 36, 42, 41][level - 1];
     const bend = (Y: number) => Math.sin(road / 480 - Y / (circuit === 1 ? 210 : 390)) * curve;
     const fuelLine = () => 349 + (y - 349) * 0.69;
+    // Between fuel calls weave through the same race. A clean pass earns
+    // coins. Contact spoils that pass without draining the next fuel leg.
+    let convoyY = 0, convoy = 0;
+    const traffic = () => lane((level + convoy + split) % 3);
+    const prize = () => lane((level + convoy + split + 1 + convoy % 2) % 3);
     const vehicleX = () =>
       lane(block) +
       (second < 0 && split % 3 === 1 ? Math.min(1, Math.max(0, (barY - 540) / 130)) * 210 * (block === 2 ? -1 : 1) : 0);
@@ -369,7 +374,7 @@ export const carrera: GameDef = mission({
         blast = Math.max(0, blast - dt);
         trail[Math.floor(time * 15)] = Math.round(x);
         jump -= dt;
-        clock -= dt;
+        if (!ctx.cruising) clock -= dt;
         spin -= dt;
         guard -= dt;
         boost -= dt;
@@ -391,11 +396,30 @@ export const carrera: GameDef = mission({
         const speed = (spin > 0 ? 0.52 : boost > 0 ? 1.28 : 1);
         road += dt * 420 * speed;
         distance += dt * 210 * speed;
-        fuel -= dt * (boost > 0 ? 1.5 : 3.7);
+        if (!ctx.cruising) fuel -= dt * (boost > 0 ? 1.5 : 3.7);
         behind += dt * (1.025 - speed - 0.09 * behind);
         rival = Math.min(1, (split + Math.max(0, (y - 195) / 590) + behind / 4) / ctx.goal);
         const step = dt * (107 + ctx.level * 1.6) * Math.min(1.12, speed);
         if (gap > 0) {
+          if (ctx.cruising) {
+            const old = convoyY;
+            convoyY += dt * (290 + level * 8) * speed;
+            if (old < 760 && convoyY >= 760) {
+              if (Math.abs(x - prize()) < 88) {
+                cue("coin");
+                ctx.extraCoins++;
+                boost = 1;
+                ctx.fx.burst(x, 740, "#ffda49", 24);
+              } else if (Math.abs(x - traffic()) < 88 && blast <= 0) {
+                cue("brake");
+                spin = .45;
+                skid = .8;
+                ctx.fx.burst(x, 740, "#ff784a", 24);
+              }
+            }
+            if (convoyY > 1000) { convoy++; convoyY = 200; }
+            return;
+          }
           gap -= dt;
           if (gap <= 0) {
             const round = ctx.round(3);
@@ -508,7 +532,9 @@ export const carrera: GameDef = mission({
         if (y >= 785) {
           const i = Math.round((x - 150) / 210);
 
-          if (Math.abs(x - lane(i)) < 75) {
+          // A lane change at the line cannot throw away an ungraded word.
+          if (Math.abs(x - lane(i)) >= 75) { y = 785; return; }
+          {
             const ok = rd.options[i] === rd.target;
             ctx.answer(ok, x, 800);
             impact = 0.055;
@@ -562,6 +588,9 @@ export const carrera: GameDef = mission({
             if (!won) cue("bell");
             for (let j = 0; j < 3; j++) ctx.fx.burst(138 + j * 220, 446 - (j % 2) * 89, paint, 27);
           }
+          picked = -1;
+          convoyY = 180;
+          convoy = 0;
           gap = 0.8;
         }
       },
@@ -704,6 +733,12 @@ export const carrera: GameDef = mission({
         if (patrol > 0) {
           const chase = vehicleX() + bend(barY);
           if (barY < 750) slab(g, chase - 35, barY + 29, 70, 15, Math.sin(ctx.t * 10) > 0 ? "#2972ff" : "#ff2529", 4);
+        }
+        if (gap > 0 && ctx.cruising && convoyY > 285) {
+          const arc = bend(convoyY);
+          car(g, traffic() + arc, convoyY, rivalPaint);
+          if (convoyY < 760 && !art(g, "coin", prize() + arc, convoyY, 76))
+            oval(g, prize() + arc, convoyY, 33, 33, "#ffda49");
         }
         if (pass > 0 && gap > 0) {
           // The rival falls back visibly as the fuel ignites.

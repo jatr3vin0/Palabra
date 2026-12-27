@@ -99,8 +99,8 @@ export function jade(c: GameCtx, runes = false) {
     ["planet", "cubeviolet", "gemyellow"],
   ][level - 1];
   let power = 0, impact = 0, recoil = 0, facing = 1, rise = 0;
-  // On the shorter two-peak routes each summit needs its own keystone.
-  const cells = () => quota() - Math.floor(((board - 1) * c.goal) / boards) + Number(boards === 2);
+  // Board shares must add up to the announced goal, including after repairs.
+  const cells = () => quota() - Math.floor(((board - 1) * c.goal) / boards);
   const cascade = level === 5 || level === 8 || level >= 9;
   const wing = level === 2 || level === 4 || level === 6 || level >= 9;
   // Between spoken calls, chase the spare light along the stairs.
@@ -204,13 +204,13 @@ export function jade(c: GameCtx, runes = false) {
     route = -1;
     if (ok) {
       power++;
-      if (rescue && repair && power < cells()) {
-        power++;
-        repair = false;
-      }
       impact = 0.046;
       refract(at, true);
       charges = wing ? 3 : 2;
+      if (rescue && repair && power < cells()) {
+        charges++;
+        repair = false;
+      }
       freeze = 2.6 - 0.18 * zone;
       shield = 1;
       c.fx.burst(p.x, p.y, "#baffff", 15);
@@ -230,7 +230,7 @@ export function jade(c: GameCtx, runes = false) {
     } else {
       c.fx.burst(p.x, p.y, "#ff7042", 44);
       repair = true;
-      power = Math.max(-2, power - 1);
+      freeze = 0;
       recoil = 0.46;
       impact = 0.056;
       charges = 0;
@@ -537,7 +537,7 @@ export function jade(c: GameCtx, runes = false) {
     }
     // Resolve pending words on the landing, before a held direction
     // can launch another jump and starve the next announcement.
-    if (runes && !spell && power < cells() && (delay -= dt) <= 0 && !jump && !fall) {
+    if (!c.cruising && runes && !spell && c.progress < quota() && (delay -= dt) <= 0 && !jump && !fall) {
       queued = -1;
       reveal();
       return;

@@ -1,3 +1,4 @@
+import { pace } from "./playHelp";
 import { vista } from "./distance";
 import { stage } from "../stage";
 import { along, art, fill, floor } from "./paint";
@@ -111,6 +112,7 @@ export function rapids(c: GameCtx) {
   let lastLanding = -1, sameBank = 0, shift = 0;
   const column = (index: number) => (index + shift) % 3;
   function ask() {
+    if (c.cruising) return;
     lane = 1;
     call = c.round(3);
     // A channel closes after two successful launches there. Rotate the
@@ -211,6 +213,7 @@ export function rapids(c: GameCtx) {
       }
       return;
     }
+    if (!ride && !call && !flight && !c.cruising) ask();
     if (flight) {
       flight = Math.min(1, flight + dt / 0.66);
       x = startX + (point(rock + 1, lane) - startX) * flight;
@@ -263,7 +266,8 @@ export function rapids(c: GameCtx) {
       const pull = slow ? 460 : 690;
       paddle = clamp((point(row, lane) - x) / 90, -1, 1);
       x += clamp(point(row, lane) - x, -dt * pull, dt * pull);
-      const advance = dt / beat();
+      const elapsed = dt / (c.speed * pace());
+      const advance = Math.min(dt / beat(), (3 - ride) * elapsed / (c.playLeft + elapsed));
       // A surface cue precedes the bite or impact. Pan to the obstacle.
       if (danger(row) >= 0 && ride < before + 0.28 && ride + advance >= before + 0.28) {
         const hazard = obstacle(row);

@@ -211,7 +211,7 @@ export function crossing(c: GameCtx, radio = false) {
   }
   // Bullets wear down the armor bars. Ramming an enemy costs a heart at once.
   function hurt(ram = false) {
-    if (t < 4.1 * c.speed || immune || spin || sortie > 0 || (drop && (read < look || chosen(c)))) return;
+    if (t < 4.1 * c.speed || immune || spin || sortie > 0 || (drop && (read < look || chosen(c) || !flying))) return;
     stop = 0.046;
     shock = 0.19;
     immune = 1.75;
@@ -234,6 +234,7 @@ export function crossing(c: GameCtx, radio = false) {
     }
     c.fx.burst(x, y, "#ff9155", 14);
   }
+  let flying = false;
   let drop: Round | undefined,
     next = 1.6,
     dy = 0,
@@ -242,7 +243,8 @@ export function crossing(c: GameCtx, radio = false) {
   let rescueChain = 0, recovered = false, rescueHeart = 0;
   function supplies(dt: number) {
     if (!radio) return;
-    if (!drop && t >= next && c.progress < c.goal - 1) {
+    if (!c.cruising && !drop && t >= next && c.progress < c.goal - 1) {
+      flying = false;
       drop = c.round(3);
       c.sfx("flap", { vol: 0.46 });
       dy = 378;
@@ -252,11 +254,14 @@ export function crossing(c: GameCtx, radio = false) {
     if (!drop) return;
     read += dt;
     const selected = chosen(c);
+    if (selected || c.held("left") || c.held("right") || c.held("up") || c.held("down")) flying = true;
     if (selected) dy += clamp(534 - dy, -dt * 440, dt * 440);
     else if (read >= look) dy = Math.min(650, dy + dt * 194);
-    if (!selected && (read < look || spin)) return;
+    if (!selected && (!flying || read < look || spin)) return;
     for (let i = 0; i < 3; i++) {
       if (selected && selected !== drop.options[i]) continue;
+      // Dragging to the far canopy must not collect one en route.
+      if (!selected && c.ptr.down && Math.abs(tx - (125 + 235 * i)) > 70) continue;
       if (Math.hypot(x - (125 + 235 * i), y - dy) > 60) continue;
       const w = drop.target,
         ok = drop.options[i] === w;
@@ -359,7 +364,7 @@ export function crossing(c: GameCtx, radio = false) {
     if ((u || v) && !chosen(c)) steer({ x: x + dt * 565 * u, y: y + dt * 565 * v });
     // Bank alongside the arriving carrier before opening any of its bays.
     // Keep the plane and its wingmen off all three pictures during the call.
-    if (landing && !deck) {
+    if (landing && !deck && !c.cruising) {
       tx = 199;
       ty = 613;
     }
@@ -367,14 +372,17 @@ export function crossing(c: GameCtx, radio = false) {
     x += (tx - x) * f;
     y += (ty - y) * f;
     if (landing) {
+      if (c.cruising) return;
       landing += dt;
       const i = Math.round((y - 474) / 141);
       if (!deck && landing > 0.68) {
+        flying = false;
         deck = c.round(3);
         c.sfx("hydraulic", { vol: 0.6 });
       }
+      if (deck && (u || v)) flying = true;
       if (
-        (chosen(c) || landing > look + 0.68) &&
+        (chosen(c) || (flying && landing > look + 0.68)) &&
         (!chosen(c) || deck?.options[i] === chosen(c)) &&
         i >= 0 &&
         i < 3 &&
@@ -404,10 +412,6 @@ export function crossing(c: GameCtx, radio = false) {
           deckHits++;
           landing = 0.01;
         }
-      } else if (landing > 13 * Math.max(1, c.speed) && !chosen(c)) {
-        c.hurt(x, y);
-        landing = 0.01;
-        aligned = 0;
       }
       return;
     }
@@ -554,11 +558,13 @@ export function crossing(c: GameCtx, radio = false) {
   function solve() {
     if (c.over) return;
     if (landing) {
+      flying = true;
       steer({ x: carrier(), y: deck ? offset(deck) : 615 });
       return;
     }
     if (sweep > 0 && sweep < y && y - sweep < 312) loop();
     if (drop && read > 1.56) {
+      flying = true;
       steer({ x: 125 + 235 * drop.options.indexOf(drop.target), y: 661 });
       return;
     }
@@ -639,8 +645,10 @@ export function crossing(c: GameCtx, radio = false) {
           slab(g, u - 66, h - 64, 132, 128, "#37986a", 23);
           if (bay === i) ring(g, u, h, 64, "#fffb84", Math.min(1, aligned / 1.1));
         });
-      if (!win) text(g, String(Math.ceil(13 - landing / Math.max(1, c.speed))), u, 285, 37);
-      else for (const d of [-1, 1]) {
+      if (!win) {
+        const y = 306 + 6 * Math.sin(landing * 4);
+        for (const d of [-1,1]) line(g, u + d * 22, y - 13, u, y + 7, "#fff9c8", 8);
+      } else for (const d of [-1, 1]) {
         const h = win / c.speed * 780;
         plane(g, u + d * 147, h, 0.77, "#fff", d * 0.4, "shiphero");
         art(g, "e-sparkles", u + d * 147, h + 114, 114);
@@ -715,6 +723,7 @@ export function crossing(c: GameCtx, radio = false) {
   return {
     destroy: remove,
     dir(d: string) {
+      flying = true;
       steer({
         x: tx + (d === "left" ? -24 : d === "right" ? 24 : 0),
         y: ty + (d === "up" ? -24 : d === "down" ? 24 : 0),
@@ -725,13 +734,17 @@ export function crossing(c: GameCtx, radio = false) {
     solve,
     down(p: Pt) {
       // Start steering immediately. Only a short, stationary tap rolls.
+      flying = true;
       pressedAt = c.t;
       rollTap = !landing && p.y > 785 ? p : undefined;
       steer({ x: p.x, y: p.y - 48 });
     },
     move(p: Pt) {
       if (rollTap && Math.hypot(p.x-rollTap.x, p.y-rollTap.y) > 20) rollTap = undefined;
-      if (c.ptr.down) steer({ x: p.x, y: p.y - 48 });
+      if (c.ptr.down) {
+        flying = true;
+        steer({ x: p.x, y: p.y - 48 });
+      }
     },
     up() {
       if (rollTap && c.t - pressedAt < 0.32) loop();

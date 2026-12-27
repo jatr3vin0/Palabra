@@ -307,7 +307,11 @@ export function canopy(c: GameCtx, radio = false) {
       // Keep the final radio between the convoy and the guardian, also after a miss.
       caches[box] = hero.x + 124;
     }
-    if (caches[box] - hero.x < 407) {
+    if (!c.cruising && caches[box] - hero.x < 407) {
+      // A sprint may carry the player beyond the authored trigger. Keep
+      // running to solid ground and put the cache ahead, never behind.
+      if (pits.some(p => hero.x >= p.x - 65 && hero.x < p.end + 37)) return;
+      if (box < caches.length - 1) caches[box] = hero.x + 399;
       pulses.length = 0;
       signal = c.round(3);
       shift = repeats >= 2 && signal.options.indexOf(signal.target) === lastSlot ? 1 + box % 2 : 0;

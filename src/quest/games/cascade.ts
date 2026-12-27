@@ -259,6 +259,7 @@ export function canyon(c: GameCtx) {
       c.sfx("giant");
       return;
     }
+    if (c.cruising) { shown = undefined; read = 0; return; }
     call = shown = c.round(3);
     calls++;
     hot = -1;
@@ -406,6 +407,12 @@ export function canyon(c: GameCtx) {
     c.hurt(360, 850);
   }
   function update(dt: number) {
+    if (phase === "play" && !call && !c.over) {
+      // Intercept real projectiles. Never let an ungraded shot land on
+      // the next set of word stones.
+      if (c.cruising && !threat && c.playLeft > 1) threat = { age: -.45, time: 2.4 };
+      else if (!c.cruising && !stone && !pull) { threat = undefined; next(); }
+    }
     if (c.over && phase !== "fall") return;
     if (freeze > 0) { freeze -= dt; return; }
     dt *= c.speed;
@@ -529,7 +536,7 @@ export function canyon(c: GameCtx) {
     return { x: p.x - wind, y: p.y };
   }
   function act() {
-    if (phase === "final") return shoot(lead(1));
+    if (phase === "final" || (phase === "play" && !call && threat)) return shoot(lead(1));
     if (!call || phase !== "play") return;
     if (stone || cool > 0) {
       if (lane >= 0) queued = lane;
@@ -546,7 +553,7 @@ export function canyon(c: GameCtx) {
     if (d === "up") return act();
     if (d === "down") {
       if (phase === "final") return act();
-      if (!stone && call && cool <= 0) shoot({x:gx()-wind,y:feet()-size()*0.26});
+      if (!stone && (call || c.cruising) && cool <= 0) shoot({x:gx()-wind,y:feet()-size()*0.26});
       return;
     }
     keyed = true;
@@ -821,6 +828,8 @@ export function canyon(c: GameCtx) {
             return;
           }
         }
+        if (threat && Math.hypot(p.x - threatAt().x, p.y - threatAt().y) < 86)
+          return shoot({ x: threatAt(FLIGHT).x - wind, y: threatAt(FLIGHT).y });
         if (p.y < 420 && call) return;
         shoot(p);
       }

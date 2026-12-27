@@ -384,7 +384,7 @@ export function delta(c: GameCtx, radio = false) {
       }
       return;
     }
-    if (!signal && c.progress < approach() && c.t >= nextSignal) {
+    if (!c.cruising && !signal && c.progress < approach() && c.t >= nextSignal) {
       silent = false;
       scan();
     }

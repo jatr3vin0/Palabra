@@ -216,10 +216,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     setPrompt.call(c, p);
   };
   c.say = function (text) {
-    if (c.deferCall?.(text, () => {
-      const word = current?.options.find(w => w.es === text);
-      radio.send(text, active && current?.target.es === text, !!word && !rec(word.id).right && !rec(word.id).wrong);
-    })) return;
+    if (c.deferCall?.(text)) return;
     // A radio message must not replace a queued target on the voice player's single pending slot.
     if (protectedFor > 0) {
       if (text !== current?.target.es) deferred = text;

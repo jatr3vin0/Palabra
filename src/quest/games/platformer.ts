@@ -268,6 +268,13 @@ export function build(world: number, n: number, rank = 0): Level {
       const p = pool();
       chunk(course ? course[obstacle++ % course.length] : p[Math.floor(rnd() * p.length)]);
     }
+    // A longer coin run between groups. Keep the arena clear until its
+    // pictures appear so a fast runner cannot land on top of a closed block.
+    if (s && s % 3 === 0) {
+      chunk("flat");
+      chunk(d % 2 ? "pipe" : "walkers");
+      chunk("flat");
+    }
     // the Spanish gate: a flat arena closed by a barrier that opens when the word is right
     floor(3);
     const type = d === 0 ? "bloques" : gateTypes[(s + n + world) % 3],
@@ -606,7 +613,7 @@ export const aventura: GameDef = mission({
         ctx.answer(false, sx - cam, sy, undefined);
         ctx.fx.burst(sx - cam, sy, "#ff6534", 30);
         g.miss++;
-        if (!ctx.over) activate(g);
+        if (!ctx.over) { g.active = false; g.rd = null; }
         P.inv = 1.2;
         g.shake[i] = 0.5;
       }
@@ -639,6 +646,15 @@ export const aventura: GameDef = mission({
       }
       // ↑ at a door enters it
       const g = lev.gates[gi];
+      // A boosted jump can land on top of a word block. A deliberate
+      // jump from its centre should activate it just like a head bump.
+      if (g?.active && !g.solved && g.type === "bloques" && P.on && Math.abs(P.y - (GROUND_Y - 4 * TS)) < 3) {
+        const col = Math.floor(P.x / TS);
+        if (T(col, GR - 4) === WBLOCK && Math.abs(P.x - (col + .5) * TS) <= TS / 3 && ctx.t - calledAt >= 1) {
+          bumpTile(col, GR - 4);
+          return;
+        }
+      }
       if (g && g.active && !g.solved && g.type === "puertas" && P.on) {
         for (let i = 0; i < 3; i++)
           if (Math.abs(P.x - doorX(g, i)) < 46) {
@@ -701,7 +717,7 @@ export const aventura: GameDef = mission({
         banner = Math.max(0, banner - dt);
         // ---- gates wake up when they come into view
         const g = lev.gates[gi];
-        if (g && !g.active && P.x + 160 > g.c0 * TS && P.on) activate(g);
+        if (!ctx.cruising && g && !g.active && P.x + 160 > g.c0 * TS && P.on) activate(g);
         for (const k in bump) {
           bump[k] += dt * 4;
           if (bump[k] > 1) delete bump[k];
@@ -856,7 +872,7 @@ export const aventura: GameDef = mission({
         }
         // The approach is a sheltered place to listen, including on the water and desert maps.
         const shelter = g?.active && P.x >= (g.c0 - 3) * TS && P.x < g.barrierCol * TS;
-        if (g && !g.solved) P.x = Math.min(P.x, g.barrierCol * TS - HW);
+        if (g && !g.solved) P.x = Math.min(P.x, (g.active || g.miss ? g.barrierCol : g.c0 + 1) * TS - HW);
         if (P.on) chain = 0;
         pace = clamp(pace + (ax && ax === P.face ? dt : -3 * dt), 0, 2);
         wet = !shelter && theme === "water" && P.y > GROUND_Y - 20 && pace < 2;

@@ -97,8 +97,6 @@ export function mine(c: GameCtx, radio = false) {
     crushed = 0,
     pumping = false,
     nozzle = 0;
-  const stats = c as GameCtx & { score?: number };
-  const points = (v: number) => (stats.score = (stats.score ?? 0) + v);
   let carrying = false,
     falls = 0,
     food = 0,
@@ -134,6 +132,7 @@ export function mine(c: GameCtx, radio = false) {
   }
   const quota = () => Math.floor((depth * c.goal) / stages);
   function stock() {
+    if (c.cruising) return;
     if (!radio || c.progress >= quota()) {
       kit = undefined;
       return;
@@ -346,7 +345,7 @@ export function mine(c: GameCtx, radio = false) {
       c.sfx("plank");
       for (const b of beasts) if (b.pos === prev) b.delay = 2.5;
     }
-    if (!ground[n]) points(1 + Math.floor(n / (W * 3)));
+    if (!ground[n]) c.arcadePoints(1 + Math.floor(n / (W * 3)));
     if (!ground[n]) {
       ground[n] = 1;
       cue("stepdirt", n);
@@ -392,7 +391,7 @@ export function mine(c: GameCtx, radio = false) {
   }
   function capture(b: Beast, stone = false) {
     b.gone = true;
-    points(20 * (1 + Math.floor(b.pos / (W * 3))));
+    c.arcadePoints(20 * (1 + Math.floor(b.pos / (W * 3))));
     if (!stone && b === tank) {
       hose += 2;
       warn(T.tankExc);
@@ -454,7 +453,7 @@ export function mine(c: GameCtx, radio = false) {
           if (!b.gone && b.pos === under && a.fall > S * 0.38) {
             capture(b, true);
             a.combo = (a.combo ?? 0) + 1;
-            points(50 * a.combo);
+            c.arcadePoints(50 * a.combo);
             if (a === treasure) gem = under;
           }
         if (a.fall >= S) {
@@ -490,7 +489,7 @@ export function mine(c: GameCtx, radio = false) {
     }
     if (food > 0 && pos === at(4, 4)) {
       food = 0;
-      points(200);
+      c.arcadePoints(200);
       helmet = 1;
       c.sfx("power");
     }
@@ -527,7 +526,7 @@ export function mine(c: GameCtx, radio = false) {
     if (!walking) {
       const final = depth === stages && level === 10;
       const rescued = saved && !carrying && !beasts.length;
-      if (!kit && !bonus && c.progress < quota() && supply >= 1 && !pumping &&
+      if (!c.cruising && !kit && !bonus && c.progress < quota() && !pumping &&
           (!final || c.progress < c.goal - 1 || rescued)) {
         stock();
         return;

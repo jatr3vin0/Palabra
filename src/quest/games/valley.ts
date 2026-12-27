@@ -560,7 +560,7 @@ export function patrol(c: GameCtx, radio = false) {
     bonus -= dt;
     landing -= dt;
     if (people.some((p) => p.status === "aboard")) {
-      if (radio && !dispatch && jump <= 0) {
+      if (!c.cruising && radio && !dispatch && jump <= 0) {
         dispatch = c.round(3);
         lift = .36;
         y = clamp(y, 552, Math.min(729, land(x) - 24));
@@ -575,6 +575,7 @@ export function patrol(c: GameCtx, radio = false) {
       // A flight plan can pass a different port before reaching its destination.
       const port = routeIndex >= 0 ? dispatch?.options[routeIndex] : chosen(c);
       if (
+        (!radio || dispatch) &&
         (!port || dispatch?.options[i] === port) &&
         jump <= 0 &&
         (routeIndex >= 0 || (steering && landing <= 0)) &&

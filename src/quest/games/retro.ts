@@ -1,3 +1,4 @@
+import { pace } from "./playHelp";
 import { climbing } from "../hero";
 import { art, caged, fill, floor, scene, who } from "./paint";
 import { first, stage } from "../stage";
@@ -271,7 +272,7 @@ export const barriles: GameDef = mission({
           if ((rescue += dt) > 1.4) ctx.finish(ctx.progress >= ctx.goal);
           return;
         }
-        if ((clock -= dt) <= 0) {
+        if (!ctx.cruising && (clock -= dt) <= 0) {
           // Out of time costs a heart and buys another stretch. It never ends a run that still has hearts.
           clock = 40;
           P.inv = 2;
@@ -374,7 +375,7 @@ export const barriles: GameDef = mission({
         }
         for (let i = barrels.length - 1; i >= 0; i--) if (barrels[i].L < 0) barrels.splice(i, 1);
         if (wait > 0) {
-          wait -= dt;
+          wait = ctx.cruising ? Math.max(.001, wait - dt) : wait - dt;
           if (wait <= 0) {
             spawn();
             return;
@@ -957,7 +958,10 @@ export const tuberias: GameDef = mission({
               ctx.extraCoins++;
               cue("coin", P.x);
             }
-          if (bonusTime <= 0 || coins === 255) {
+          if (ctx.cruising) {
+            bonusTime = ctx.playLeft * ctx.speed * pace();
+            if (coins === 255) coins = 0;
+          } else if (bonusTime <= 0 || coins === 255) {
             bonusTime = 0;
             P.inv = 2;
             spawn();
@@ -1019,8 +1023,8 @@ export const tuberias: GameDef = mission({
               ctx.finish(true);
               return;
             }
-            if (phase % 5 === 0) {
-              bonusTime = 6;
+            if (ctx.cruising || phase % 5 === 0) {
+              bonusTime = ctx.cruising ? ctx.playLeft * ctx.speed * pace() : 6;
               coins = 0;
               P.y = GROUND;
               P.vy = 0;
@@ -1838,6 +1842,7 @@ export const comando: GameDef = mission({
         P.inv = Math.max(0, P.inv - dt);
         for (const e of rb) if (e.dead > 0) e.dead += dt;
         if (ctx.over) return;
+        if (ctx.cruising && wait > 0) wait = Math.max(wait, dt + .001);
         if (wait > 0 && (wait -= dt) <= 0 && (breach || ctx.progress < ctx.goal-1)) spawn();
         const ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0);
         if (

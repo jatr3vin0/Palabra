@@ -151,7 +151,7 @@ export function flight(c: GameCtx, radio = false) {
     if (!radio) return;
     if (!delivery) {
       dispatch -= dt;
-      if (dispatch > 0 || c.progress >= c.goal) return;
+      if (c.cruising || dispatch > 0 || c.progress >= c.goal) return;
       // The last convoy only launches from the broken reactor.
       if (c.progress===c.goal-1 && core>0) return;
       if (distance<END && distance < END*c.progress/(c.goal-1)) return;

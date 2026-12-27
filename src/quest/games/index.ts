@@ -1,4 +1,4 @@
-import { freeRun } from "./runs";
+import { actionGames } from "./runs";
 import { withListening } from "./listening";
 import { flipper } from "./table";
 import { adivina, crucigrama } from "./letters";
@@ -34,6 +34,6 @@ export const GAMES: GameDef[] = [
   // Mission packs depend on array position. Append to preserve existing assignments.
   justa, piramide, excava, hamburguesa, pompas, arcoiris, nieve,
   selva, zona, misiles, bombas, buscaminas, adivina, crucigrama, flipper,
-].map(game => withListening({...game, freeRun: freeRun(game.id)}));
+].map(game => withListening({...game, action: actionGames.has(game.id)}));
 export const GAME_BY_ID: Record<string, GameDef> = Object.fromEntries([...GAMES, ...EXAM_GAMES].map((g) => [g.id, g]));
 export { EXAM_GAMES };

@@ -178,7 +178,7 @@ export function roost(c: GameCtx, radio = false) {
   const crownY = () => 365 + Math.sin(time * 2.1) * 35;
   const nest = (i: number) => 360 + (i - 1) * nestSpacing;
   function mark() {
-    if (!radio || wind || c.progress >= Math.floor((wave * c.goal) / waves) || respawn > 0) return;
+    if (c.cruising || !radio || wind || c.progress >= Math.floor((wave * c.goal) / waves) || respawn > 0) return;
     if (launch > 0 || swoop > 0 || age < 1.35 || lastDive) return;
     // The last thermal is reserved for the decisive dive.
     if (showdown() && (rivals.length || eggs.length)) return;

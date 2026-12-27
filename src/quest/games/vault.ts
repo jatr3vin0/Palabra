@@ -560,7 +560,7 @@ export function vault(c: GameCtx, radio = false) {
     }
     walk = Math.max(0, walk - dt);
     if (!walk) {
-      if (!call && wait <= 0) {
+      if (!c.cruising && !call && wait <= 0) {
         deliver();
         if (call) return;
       }

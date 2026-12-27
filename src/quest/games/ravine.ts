@@ -2,6 +2,7 @@ import { effect } from "./coach";
 import { stage } from "../stage";
 import { art, fill, plain, scene } from "./paint";
 import { navigate } from "./listening";
+import { pace } from "./playHelp";
 import { padStart } from "./padStart";
 import { onSurge } from "./surge";
 
@@ -102,7 +103,7 @@ export function ravine(c: GameCtx, radio = false) {
     let side = (j + level) % 2 ? -1 : 1;
     for (let i = 0; i < 5; i++) {
       const kind = type[route[i]];
-      track.push({ kind, z: 248 + track.length * span, lane: side });
+      track.push({ kind, z: track.length ? track[track.length - 1].z + span : 248, lane: side });
       if (kind === "gap" || (kind === "coin" && level > 1)) side *= -1;
     }
   }
@@ -138,7 +139,7 @@ export function ravine(c: GameCtx, radio = false) {
     holdTime = 0;
   const band = () => Math.min(2, Math.floor((turns * 3) / stages));
   function route() {
-    if (!radio || call || c.progress >= c.goal) return;
+    if (c.cruising || !radio || call || c.progress >= c.goal) return;
     const fork = track[turns * 5 + 4];
     if (!fork || fork.z - z > 480) return;
     call = c.round(3, { speak: false });
@@ -256,6 +257,12 @@ export function ravine(c: GameCtx, radio = false) {
       }
       bendTarget = a.lane;
       turns++;
+      if (c.cruising) {
+        // Space the next four hazards along the extended reach.
+        const extra = (c.playLeft * pace() * c.speed + 5) * 115 - 5 * span;
+        for (let k = next; k < track.length; k++) track[k].z += Math.min(1,(k-next+1)/5)*extra;
+        finish = track[track.length-1].z + 220;
+      }
       if (clean && ok) {
         coins += 2;
       }
@@ -376,7 +383,8 @@ export function ravine(c: GameCtx, radio = false) {
     lane += clamp(aim - lane, -dt * rate, dt * rate);
     // A committed route can require a full two-lane crossing after a stun.
     if (locked !== undefined && event?.kind === "gap" && event.z - z < 23 && Math.abs(lane - event.lane) > 0.3) return;
-    z += dt * speed() * (turbo > 0 || smash > 0 ? 1.14 : 1);
+    const travel = dt * speed() * (turbo > 0 || smash > 0 ? 1.14 : 1);
+    z += travel;
     route();
     if (jump && jump <= dt) c.sfx(reach === 3 ? "fire" : "splash", { vol: 0.42, pan: lane * 0.7 });
     jump = Math.max(0, jump - dt);

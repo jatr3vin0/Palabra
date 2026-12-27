@@ -224,7 +224,7 @@ export function passage(c: GameCtx, radio = false) {
   function surge(dt: number) {
     if (!radio || stage >= total || unlocked) return;
     if (!call) {
-      if (age < 0.65) return;
+      if (c.cruising || age < 0.65) return;
       call = c.round(3);
       orbs.length = 0;
       dock();

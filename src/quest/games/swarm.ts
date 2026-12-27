@@ -328,7 +328,7 @@ export function swarm(c: GameCtx, radio = false) {
     warm = 0;
   function siphon(dt: number) {
     if (!radio) return;
-    if (!call && !legs && t >= next && c.progress < c.goal) {
+    if (!c.cruising && !call && !legs && t >= next && c.progress < c.goal) {
       call = c.round(3);
       autoFly = false;
       shots.length = 0;

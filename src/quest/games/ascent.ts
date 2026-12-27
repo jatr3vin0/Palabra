@@ -60,7 +60,8 @@ export function ascent(c: GameCtx, radio = false) {
   for (let band = 0; radio && band < 3; band++) {
     const count = Math.ceil(((band + 1) * c.goal) / 3) - Math.ceil((band * c.goal) / 3);
     for (let i = 0; i < count; i++) {
-      const landing = [2, 4, 6, 9, 11, 13][Math.floor((6 * i) / count)];
+      const landing = c.goal === 8 ? (band === 0 ? [2,4,6] : band === 1 ? [4,6,8] : [7,15])[i]
+        : [2, 4, 6, 9, 11, 13][Math.floor((6 * i) / count)];
       ledges.add(band === 2 && i === count - 1 ? summit : 15 * band + landing);
     }
   }
@@ -245,7 +246,10 @@ export function ascent(c: GameCtx, radio = false) {
       trampoline = a.n % 15 === 6;
     const boost = kitBoost || jet || a.spring || trampoline;
     v = jet ? (a.n < 15 ? 1275 : 1280) : trampoline ? 1280 : boost ? 1190 : leap;
-    if (!kit && ledges.has(a.n + 1) && !earned.has(a.n + 1)) offer(a.n + 1);
+    if (!kit && ledges.has(a.n + 1) && !earned.has(a.n + 1)) {
+      if (c.cruising) v = leap;
+      else offer(a.n + 1);
+    }
     // A spring just below a supply ledge must not launch past the choices.
     if (kit || (ledges.has(a.n + 2) && !earned.has(a.n + 2))) v = leap;
     if (boost) {
@@ -385,6 +389,7 @@ export function ascent(c: GameCtx, radio = false) {
           return;
         }
       }
+      if (!kit && n > top && ledges.has(top + 1) && !earned.has(top + 1)) continue;
       if (kit && n > next) continue;
       if (v >= 0 || before < y || h > y) continue;
       for (const a of pair)
@@ -395,6 +400,8 @@ export function ascent(c: GameCtx, radio = false) {
     }
   }
   function update(dt: number) {
+    // Long, low-gravity leaps between camps. A spring still covers two pads.
+    if (c.cruising) dt *= .84 / c.speed;
     const count = Math.ceil(c.speed * dt * 100);
     for (let i = 0; i < count && !c.over; i++) tick((dt * c.speed) / count);
   }
@@ -417,6 +424,7 @@ export function ascent(c: GameCtx, radio = false) {
     for (let n = summit; n >= 0; n--) {
       const pair = rows[n],
         y = pair[0].h;
+      if (n > top && ledges.has(top + 1) && !earned.has(top + 1)) continue;
       if (y > peak) continue;
       const time = (v + Math.sqrt(Math.max(0, v * v + 2 * gravity * (h - y)))) / gravity;
       if (time <= 0) continue;

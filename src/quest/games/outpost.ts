@@ -152,7 +152,7 @@ export function outpost(c: GameCtx, radio = false) {
     if (!radio || charge || c.progress >= quota()) return;
     if (!call) {
       cooldown -= dt;
-      if (cooldown > 0) return;
+      if (c.cruising || cooldown > 0) return;
       tracked = undefined;
       call = c.round(3, { speak: false });
       c.setPrompt({ say: call.target.es, es: call.target.es });

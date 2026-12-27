@@ -121,7 +121,7 @@ export function frost(c: GameCtx, radio = false) {
   // to a different picture after two deliveries, even across stage changes.
   let lastPost = -1, run = 0, post = -1;
   function stock(r: number) {
-    if (!radio || supply || c.progress >= quota()) return;
+    if (c.cruising || !radio || supply || c.progress >= quota()) return;
     locked = -1;
     chase=undefined;
     kick = false;

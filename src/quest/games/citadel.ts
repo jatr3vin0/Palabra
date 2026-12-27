@@ -219,7 +219,7 @@ export function siege(c: GameCtx, radio = false) {
   let locked = -1;
   function cargo(dt: number) {
     if (!radio) return;
-    if (!crate && t >= next && c.progress < c.goal) {
+    if (!c.cruising && !crate && t >= next && c.progress < c.goal) {
       if (c.progress === c.goal - 1 && t < arrival) return;
       crate = c.round(3);
       focus = x < 240 ? 0 : x > 480 ? 2 : 1;

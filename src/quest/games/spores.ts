@@ -109,8 +109,7 @@ export function garden(c: GameCtx, radio = false) {
     blight = 0,
     finale = 0;
   const exploding = new Float32Array(182);
-  const gardenStats = c as GameCtx & { score?: number; maxLives?: number };
-  const score = (n: number) => (gardenStats.score = (gardenStats.score ?? 0) + n);
+  const gardenStats = c as GameCtx & { maxLives?: number };
   function emerge() {
     wave++;
     solo = false;
@@ -253,7 +252,7 @@ export function garden(c: GameCtx, radio = false) {
   const quota = () => Math.ceil((wave * c.goal) / total);
   function bloom(dt: number) {
     if (!radio) return;
-    if (!call && t >= next && c.progress < quota()) {
+    if (!c.cruising && !call && t >= next && c.progress < quota()) {
       if (wave === total && c.progress === c.goal-1 && chains.length) return;
       if (!queen && wave === total && c.progress === c.goal-1) {
         queen = true;
@@ -448,7 +447,7 @@ export function garden(c: GameCtx, radio = false) {
           s.y = 0;
           if (a.match) {
             const bonus = Math.abs(y - a.y) < 58 ? 60 : 10;
-            score(bonus);
+            c.arcadePoints(bonus);
             c.extraCoins++;
             c.fx.popup(x, screenY(y - 65), "+" + bonus, "#ffdf87");
           }
@@ -488,7 +487,7 @@ export function garden(c: GameCtx, radio = false) {
       for (let j = 0; j < caps.length; j++)
         if (caps[j] && caps[j] < 3) {
           caps[j] = 3;
-          score(3);
+          c.arcadePoints(3);
         }
       if (clean) {
         rapid = 6;

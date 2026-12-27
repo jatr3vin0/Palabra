@@ -461,6 +461,7 @@ export function masonry(c: GameCtx) {
       return;
     }
     if (shut && (shut.age += dt) > 0.9) shut = undefined;
+    if (c.cruising && wait > 0) wait = Math.max(wait, dt + .001);
     if (wait > 0 && (wait -= dt) <= 0) {
       call = undefined;
       next();

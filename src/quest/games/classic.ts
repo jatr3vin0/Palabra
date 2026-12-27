@@ -123,7 +123,7 @@ export function chase(c: GameCtx, radio = false) {
     delay = 1.25,
     read = 0;
   function drop(dt: number) {
-    if (!radio || call || c.progress >= Math.ceil((c.goal * map) / 2)) return;
+    if (c.cruising || !radio || call || c.progress >= Math.ceil((c.goal * map) / 2)) return;
     delay -= dt;
     if (delay > 0) return;
     // Never put a word on a through route. Players turn into an alcove to bite.

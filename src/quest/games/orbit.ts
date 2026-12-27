@@ -194,7 +194,7 @@ export function orbit(c: GameCtx, radio = false) {
     }
     if (!call) {
       delay -= dt;
-      if (delay > 0) return;
+      if (c.cruising || delay > 0) return;
       place();
       chosen = -1;
       active = call = c.round(3);

@@ -16,7 +16,6 @@ const arrow = (turn: number) =>
 const signs: Record<string, number | undefined> = { "↑": 0, "↓": 180, "↗": 45, "↙": -135, "⤒": 0, "↥": 0 };
 
 export function controls(c: GameCtx, id: string, actions?: readonly [string, string?]) {
-  if(c.ungraded) return () => {};
   const engine = (c as Session).engine;
   const root = document.createElement("div");
   root.id = "arcade-controls";

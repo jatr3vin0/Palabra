@@ -143,7 +143,7 @@ export function prism(c: GameCtx, radio = false) {
     cue(k < 2 ? "stepgrass" : k === 2 ? "stepsnow" : k === 3 ? "landstone" : "soft");
   };
   function gems(i: number) {
-    if (!radio || cache || c.progress >= quota()) return;
+    if (c.cruising || !radio || cache || c.progress >= quota()) return;
     shelf = i;
     read = 3.8;
     climb = -1;

@@ -210,7 +210,7 @@ export function withListening(game: GameDef): GameDef {
         }
       };
       scene.update = (dt) => {
-        if (active && !s.acted && !s.reading && (count >= 3 || board.has(game.id))) s.waiting = true;
+        if (game.id !== "aviones" && active && !s.acted && !s.reading && (count >= 3 || board.has(game.id))) s.waiting = true;
         if (s.waiting && !c.over) {
           if (!c.held("left") && !c.held("right") && !c.held("up") && !c.held("down")) return;
           s.waiting = false;

@@ -601,7 +601,7 @@ export function mission(c: GameCtx, radio = false) {
     }
     // Save the last lock for the exposed core. Shots alone cannot finish it.
     const exposed = boss() && units.length && units[0].hp <= armorFloor() + 0.001;
-    if (radio && !rd && !strike && !transition && respawn <= 0 && charge < c.goal && !challenge() &&
+    if (!c.cruising && radio && !rd && !strike && !transition && respawn <= 0 && charge < c.goal && !challenge() &&
         (charge < c.goal - 1 || exposed) && (next -= dt) <= 0) pickup();
     if (strike > 0) return;
     if (transition > 0) {

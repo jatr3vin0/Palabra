@@ -128,7 +128,7 @@ export function orchard(c: GameCtx, radio = false) {
     return exits;
   }
   function drop() {
-    if (!radio || call || c.progress >= Math.floor((zone * c.goal) / 3) || rest > 0) return;
+    if (c.cruising || !radio || call || c.progress >= Math.floor((zone * c.goal) / 3) || rest > 0) return;
     if (zone === 3 && c.progress === c.goal - 1 && eaten < quota()) return;
     const free = Array.from({ length: 144 }, (_, i) => i).filter(
       (i) =>

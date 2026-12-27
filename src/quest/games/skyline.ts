@@ -116,11 +116,24 @@ export function skyline(c: GameCtx, radio = false) {
     soundAt.set(key, now);
     c.sfx(key, { pan: clamp((x - 360) / 480, -1, 1), vol, pitch });
   }
+  let lastSupplyWave = 0;
   function supply() {
-    if (!radio || call || c.over || c.progress >= quota()) return;
+    if (c.cruising || !radio || call || c.over || c.progress >= quota()) return;
     if (boss() && (sent !== count || stars.length || plane > 360)) return;
     targeted = false;
     call = c.round(3);
+    // The closest loaded battery already covers the incoming missile.
+    // Each new wave needs supplies at a different site. Do not let firing
+    // at the nearest threat double as choosing the correct picture.
+    pads = [0, 1, 2];
+    if (wave !== lastSupplyWave) {
+      lastSupplyWave = wave;
+      const covered = track(-1)?.pad ?? chosen;
+      if (call.options[covered] === call.target) {
+        const other = (covered + 1 + Math.floor(Math.random()*2)) % 3;
+        [pads[other], pads[covered]] = [pads[covered], pads[other]];
+      }
+    }
     read = 3.8;
   }
   function activate() {
@@ -455,6 +468,7 @@ export function skyline(c: GameCtx, radio = false) {
     }
   }
   function track(index: number) {
+    if (index >= 0) index = pads[index];
     if (finale) return;
     if (boss() && call) return { pad: index < 0 ? chosen : index, x: 360, y: 355 };
     for (const a of stars) {
@@ -486,7 +500,7 @@ export function skyline(c: GameCtx, radio = false) {
       }
     }
     else if (d === "up") {
-      const p = targeted ? aim : track(chosen);
+      const p = targeted ? aim : track(pads.indexOf(chosen));
       send(p ?? aim);
     }
   }
@@ -494,12 +508,12 @@ export function skyline(c: GameCtx, radio = false) {
     if (i < 0 || !call) return;
     read = reading(c, 0);
     choose(i);
-    send(targeted ? aim : (track(i) ?? { x: 360, y: 368 }));
+    send(targeted ? aim : (track(pads.indexOf(i)) ?? { x: 360, y: 368 }));
   }
   navigate(
     c,
     () => {},
-    (word) => launch(call?.options.indexOf(word) ?? -1),
+    (word) => launch(pads[call?.options.indexOf(word) ?? -1] ?? -1),
   );
   function draw(g: G) {
     g.fillStyle = ["#171631", "#172d47", "#36224c", "#27183c", "#400f2b"][Math.min(4, Math.floor((level - 1) / 2))];
@@ -561,7 +575,7 @@ export function skyline(c: GameCtx, radio = false) {
       ring(g, f.x, f.y, f.r, f.station >= 0 ? colors[f.station] : f.secondary ? "#ffe496" : "#79ffec");
       if (f.station >= 0) ring(g, f.x, f.y, f.r * 0.85, "#ffffffaa");
     }
-    const mark = track(chosen);
+    const mark = track(pads.indexOf(chosen));
     if (mark && !targeted) {
       aim.x = clamp(mark.x, 25, 695);
       aim.y = clamp(mark.y, 240, 635);
@@ -576,7 +590,7 @@ export function skyline(c: GameCtx, radio = false) {
     for (let j = 0; j < 3; j++) {
       const x = center(j);
       glass(g, x - 98, 691, 196, 114, j === chosen ? "#196676" : "#33345c");
-      const w = call?.options[j];
+      const w = call?.options[pads.indexOf(j)];
       if (w && call) c.item(g, w, call.mode, x - 24, 746, 94, { box: 98, hl: +(c.hintOn && call.target === w) });
       // Keep city health inside the pad, above the right thumb.
       label(g, "×" + ammo[j], x + 59, 728, 26);

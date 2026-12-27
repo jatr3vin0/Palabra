@@ -144,7 +144,7 @@ export function glide(c: GameCtx, radio = false) {
     if (!radio) return;
     // Scoring occurs at the lip. For the rest of this arch we are already
     // past the checkpoint and must not request another word.
-    if (!call && passed >= home && passages.has(passed)) {
+    if (!c.cruising && !call && passed >= home && passages.has(passed)) {
       call = c.round(3);
       approach = Math.max(0, dx - 8) / Math.max(3.4, 3.8 * c.speed);
       queued = false;
@@ -179,6 +179,15 @@ export function glide(c: GameCtx, radio = false) {
       }
       // Bank each rescue. The flock launches from this arch after a crash.
       home = passed + 1;
+      if (c.cruising) {
+        let end = home;
+        while (end < total && !passages.has(end)) end++;
+        const span = end - 1 - passed;
+        if (span > 0) {
+          const extra = Math.max(0, c.playLeft * .8 * c.speed * (speed() + 13) - (gates[end-1].x - z));
+          for (let j = home; j < total; j++) gates[j].x += extra * Math.min(1, (j-passed)/span);
+        }
+      }
       join();
       trailTime = 1.8;
       shield = true;
@@ -275,6 +284,10 @@ export function glide(c: GameCtx, radio = false) {
       return;
     }
     if (ready) return;
+    // On a retry, fly the approach again from the last safe arch.
+    if (c.cruising && passages.has(passed) && passed === home && !call) {
+      for (let j = passed; j < total; j++) gates[j].x += dt * speed();
+    }
     air += dt;
     if (tide) for (let i = passed; i < Math.min(total, passed + 9); i++) {
       const a = gates[i];
@@ -292,6 +305,8 @@ export function glide(c: GameCtx, radio = false) {
       beat = Math.floor(air / 0.6);
       c.sfx("tick", { vol: 0.38, pitch: beat % 4 === 0 ? 3 : 0 });
     }
+    // Fly through the intervening arches at a steady rate. Never move one
+    // arch through its neighbours or drift past an unopened choice.
     z += dt * (call ? approach : speed());
     lock = Math.max(0, lock - dt);
     if (call && chosen(c)) {
@@ -549,7 +564,6 @@ export function glide(c: GameCtx, radio = false) {
     if (dead || returning) {
       g.save();
       g.globalAlpha = dead ? Math.max(0, 1 - dead / 0.55) : returning / 0.4;
-      if (c.ungraded) g.globalAlpha *= .35;
       g.fillStyle = sky;
       g.fillRect(stage.l, stage.t, stage.r - stage.l, stage.b - stage.t);
       g.restore();

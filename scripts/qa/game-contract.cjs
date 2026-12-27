@@ -89,12 +89,16 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     choices = 0,
     rounds = 0,
     options;
+  const schedule = [], calls = [], hitTimes = [];
+  let interval = 0, playTime = 0, protectedState;
   const shown = new Set(), found = new Set();
   let heard = [];
   let freeAt = 0, longestPlay = 0, asking = false;
   proto.round = function (...args) {
+    if (this.cruising) throw Error("Question during play interval "+this.progress+" "+this.playLeft);
     const r = round.apply(this, args);
-    if (!asking) longestPlay = Math.max(longestPlay, this.t + (this.playSeconds||0) - freeAt);
+    schedule.push(+(this.t).toFixed(2));
+    if (!asking) longestPlay = Math.max(longestPlay, this.t - freeAt);
     asking = true;
     if (
       (!fresh && this.curStage === 0) ||
@@ -142,6 +146,14 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     const c = q.session(),
       scene = c.scene;
     if (c.level !== level || c.def.id !== id || c.goal < 8) throw Error("Incorrect launch");
+    if (lesson) {
+      if (!c.taught?.length || c.taught.some(w => !shown.has(w.es))) throw Error("Lesson bank contains a stranger");
+      const item = c.item;
+      c.item = function(g,w,...rest) {
+        if (!shown.has(w.es)) throw Error("Untaught picture "+w.es);
+        return item.call(this,g,w,...rest);
+      };
+    }
     const debug = () => scene.dbg();
     const draw = () => scene.draw(engine.g);
     draw();
@@ -157,6 +169,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     c.say = function (text) {
       if (id === "invasores" && (resolved || text !== this.cur.es)) throw Error("Stale callout " + text);
       speech.push({ time: this.t, text });
+      if (text === this.cur?.es) calls.push([+(this.t).toFixed(2),this.progress,rounds]);
       if (id === "simon") {
         const pad = options.findIndex((w) => w.es === text);
         if (pad < 0) throw Error("Unrecognized call " + text);
@@ -188,8 +201,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       if (!Number.isInteger(offered) || offered < 1) throw Error("Missing choice count " + id + " level " + level);
       evidence.push(offered);
       resolved = true;
+      hitTimes.push(+(this.t).toFixed(2));
       answer.apply(this, args);
-      freeAt = this.t + (this.playSeconds||0);
+      freeAt = this.t;
       asking = false;
       if (!args[0]) {
         if (fresh && unseen) {
@@ -277,7 +291,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     let snakeMove = -1;
     const blind = test === "C",
       wrong = test === "D";
-    const pick = () => (wrong ? (target + 1) % choices : target);
+    const pick = () => (wrong || (test === "recover" && c.progress === 2 && !c.wrong) ? (target + 1) % choices : target);
     // Keep the 300-second deadline on both 60 Hz and 120 Hz displays.
     const deadline = performance.now() + 300_000;
     for (; !c.over && (realtime ? performance.now() < deadline : frames < 60 * 300); frames++) {
@@ -291,25 +305,20 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         c.advanceCorrection(1/60);
         continue;
       }
-      if (scene.runDraw) {
-        const frozen = [c.t,c.progress,c.lives,c.correct,c.wrong,c.score,c.over,rounds];
-        if (captureRun && c.playSeconds >= 3) return {free:c.playSeconds};
-        if (frames % 23 === 0) {
-          const move = frames % 46 === 0 ? "left":"right";
-          if(controller) {dir(move);button(0);}
-          else {scene.dir?.(move);scene.act?.();}
+      if (scene.runDraw || scene !== c.scene) throw Error("World swapped during level");
+      if (protectedState && (c.lives < protectedState.lives || c.progress !== protectedState.progress ||
+          c.correct !== protectedState.correct || c.wrong !== protectedState.wrong ||
+          c.score !== protectedState.score || (c.cruising && rounds !== protectedState.rounds)))
+        throw Error("Free play changed Spanish credit or cost a heart "+JSON.stringify([protectedState,c.lives,c.score,c.progress,c.correct,c.wrong,c.playLeft,c.t,rounds]));
+      if (c.cruising) {
+        if (c.displayed) throw Error("Question during active play "+c.displayed);
+        if (!protectedState) {
+          protectedState = { lives:c.lives, progress:c.progress, correct:c.correct, wrong:c.wrong, score:c.score, rounds };
+          interval = c.t;
         }
-        if (realtime) await new Promise(requestAnimationFrame);
-        else {
-          c.tick(1/60);
-          scene.update(1/60);
-          c.fx.update(1/60);
-          if ([c.t,c.progress,c.lives,c.correct,c.wrong,c.score,c.over,rounds].some((x,i)=>x!==frozen[i])) throw Error("Free play changed the lesson or hearts");
-          longestPlay = Math.max(longestPlay,c.t + c.playSeconds - freeAt);
-          if(frames%100===0)draw();
-        }
-        continue;
-      }
+        if (captureRun && c.t - interval >= 3) { draw(); return {free:c.t - interval}; }
+        if (!realtime) playTime += 1/60;
+      } else protectedState = undefined;
       // A separate pointer test takes over at the first announcement.
       if (test === "approach" && rounds > 0) {
         engine.dpadHeld.clear();
@@ -591,7 +600,10 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         }
       } else if (id === "laberinto") {
         if (!state.cool && !state.wait && state.read <= 0) {
-          const d = scene.plan(state.chests[blind ? 0 : pick()]);
+          // Chests balance the positions after dealing. Follow the actual
+          // displayed order for play, and camp a fixed slot for blind runs.
+          if (!blind && state.chests.length) target = options.indexOf(c.cur);
+          const d = scene.plan(state.chests[blind ? (floor ?? 0) : pick()]);
           if (d) input(d);
         }
       } else if (id === "calle") {
@@ -1179,8 +1191,18 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
         if (word?.right !== right || word.wrong !== wrong) throw Error("Incorrect result history: " + es);
       }
     }
+    if (c.def.action && c.endWin) {
+      if (rounds !== c.correct+c.wrong || c.correct !== c.goal)
+        throw Error("Extra or missing question "+JSON.stringify([id,level,rounds,c.correct,c.wrong,c.goal]));
+      for (let i=3; i<schedule.length; i+=3)
+        if (schedule[i]-hitTimes[i-1] < 10) throw Error("Interrupted play "+id+" "+level+" "+i);
+      if (id === "aviones" && (c.goal !== 8 || calls.length !== rounds))
+        throw Error("Pacific call count "+JSON.stringify([rounds,calls]));
+    }
     const win = c.endWin === true;
-    const pass = controller
+    const pass = test === "recover"
+      ? win && c.over && c.progress === c.goal && c.wrong === 1 && penalties === 1
+      : controller
       ? actions > 0 && win && c.over && c.progress >= c.goal && c.wrong === 0
       : blind
         ? !win && rounds > 0 && frames > 0
@@ -1196,10 +1218,10 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       wrong: c.wrong,
       penalties,
       rounds,
-      ...(lesson && {shown:[...shown]}),
-      bonus: +(c.playSeconds||0).toFixed(2),
+      ...(lesson && {shown:[...shown],schedule,hitTimes,calls}),
+      bonus: +playTime.toFixed(2),
       longestPlay: +longestPlay.toFixed(2),
-      qpm: +(60 * rounds / (c.t + (c.playSeconds||0))).toFixed(2),
+      qpm: +(60 * rounds / (c.t)).toFixed(2),
       evidence,
       seconds: Math.round(realtime ? c.t : frames / 60),
       ...(!pass && { state: debug() }),
@@ -1255,6 +1277,7 @@ if (require.main === module)
             // Keep the existing blind probes and camp each thermal or winch floor.
             if (id === "justa" || id === "invasores" || id === "neon" || id === "campanas" || id === "escuadron")
               for (const floor of [0, 1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
+            if (id === "laberinto") for (const floor of [1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "selva") for (const floor of [1, 2]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "barriles")
               for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
