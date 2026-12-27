@@ -2391,6 +2391,8 @@ function turning(c                         ,t       ){
 const heroSpot={x:0,y:0,k:1,long:1,/** which way he looks: 1 right, -1 left, 0 from behind or in front */dir:0,/** does he run in the picture */run:false}
 /** The road waits while no thumb is on the glass (host.ts): then he stands, he does not freeze in the middle of a step. */
 const rest={on:false}
+// Preserve the outline against timber, mist, spray and backlit arches.
+const rimLight=new Set([4,5,14,17,18,20,21,22,28,33,34,35,36])
 function robe(c                         ,s    ,back=false){
  world('flush',c,'bodies') // everything drawn before him stands behind him: the floors used to be painted over his head
  const spot=c.getTransform();heroSpot.x=spot.e;heroSpot.y=spot.f;heroSpot.k=Math.abs(spot.d);heroSpot.long=Math.hypot(spot.c,spot.d)
@@ -2425,6 +2427,20 @@ function robe(c                         ,s    ,back=false){
    if(drawnReach)gesture.shown++
    const ok=drawnReach||paint(c,{view,f},clock)
    c.restore();return ok
+  }
+  if(rimLight.has(s.level)){
+   c.save()
+   const tone=c.createRadialGradient(0,-53,13,0,-53,87)
+   tone.addColorStop(0,'#170d368f');tone.addColorStop(1,'#170d3600')
+   c.fillStyle=tone;c.fillRect(-87,-140,174,174)
+   if((back?!s.y:s.ground)&&!s.cart&&!s.water&&!s.travel){
+    c.beginPath();c.ellipse(0,0,40,9,0,0,Math.PI*2)
+    c.fillStyle='#1d0e30a1';c.fill()
+   }
+   c.restore()
+   c.shadowColor=s.level===21?'#fffbea':'#ffe39d'
+   c.shadowOffsetX=0;c.shadowOffsetY=-Math.min(3,heroSpot.long*2)
+   c.shadowBlur=Math.max(3,Math.min(12,heroSpot.long*8))
   }
   if(s.spin>0&&!s.done&&twirl(c,s.spin,back,s.clock))return true
   const view=s.front?'front':back?'rear':'side',ground=back?!s.y:s.ground,run=!rest.on&&!s.rafting&&!s.cart&&(back||Math.abs(s.vx)>.12),v=-s.v*40,pose=view==='side'?action(s):view==='rear'&&s.done?15:undefined,frames=RUNS[view]
