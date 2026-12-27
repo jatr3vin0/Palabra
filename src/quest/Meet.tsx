@@ -39,7 +39,7 @@ const ACT: Record<string, (t: number) => Pose> = {
   gira: (t) => ({ ...idle, p: [POSES.idle, { view: "front", f: 1 } as HeroPose, POSES.idle, { view: "rear", f: 8 } as HeroPose][Math.floor(t * 9) % 4], face: Math.floor(t * 9) % 4 === 2 ? -1 : 1 }),
 };
 const CSS = `.pal-lit{animation:pal-lit 1s ease-in-out infinite}@keyframes pal-lit{0%,100%{box-shadow:0 0 0 0 #fff0;filter:brightness(1)}50%{box-shadow:0 0 0 7px #ffffffaa,0 0 34px 8px #ffe27a;filter:brightness(1.35)}}
-.meet-lit{animation:meet-lit 1s ease-in-out infinite}@keyframes meet-lit{0%,100%{background:#ffd54a33}50%{background:#ffd54ae6;color:#10204f}}
+.meet-lit{animation:meet-lit 1s ease-in-out infinite}@keyframes meet-lit{0%,100%{background:#ffc538;color:#10204f}50%{background:#ffe47c;color:#10204f;box-shadow:0 0 0 4px #fff,0 0 20px #ffc538}}
 .meet-in{animation:meet-in .5s cubic-bezier(.2,1.5,.4,1) both}@keyframes meet-in{0%{transform:scale(.3) rotate(-8deg);opacity:0}}
 .meet-off{animation:meet-off .34s ease-in both}@keyframes meet-off{to{transform:translateY(46vh) scale(.12);opacity:.2}}
 .meet-hand{animation:meet-hand .9s ease-in-out infinite alternate}@keyframes meet-hand{to{transform:translate(-6px,-12px) scale(1.12)}}
@@ -83,6 +83,8 @@ const Arrow = ({ turn, px }: { turn: number; px: number }) => <svg width={px} he
 function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number; onStep: (word: Word, last: boolean) => void }) {
   const cv = useRef<HTMLCanvasElement>(null), wide = w > h, [n, setN] = useState(0), [won, setWon] = useState(false), word = list[n];
   const g0 = useRef({ x: 0, y: 0, v: 0, face: 1, run: 0, opened: 0, chest: 0, spark: [] as { x: number; y: number; vx: number; vy: number; t: number }[], n: 0, won: false, hold: 0, target: 0 }), hit = useRef(() => {});
+  const unit = h * (wide ? 0.42 : 0.24) / 150;
+  const objective = useRef({ x: 0, y: 0, radius: 0, step: -1 });
   const advance = useRef(0), listening = useRef(true), afterVoice = useRef<(() => void) | null>(null);
   useEffect(() => () => window.clearTimeout(advance.current), []);
   hit.current = () => {
@@ -118,37 +120,58 @@ function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number
   }, [word]);
   useEffect(() => {
     const L = myLook(); warmHero(L); let raf = 0, last = performance.now();
+    const release = () => { g0.current.hold = 0; };
+    window.addEventListener("blur", release);
     const down = (e: KeyboardEvent, on: boolean) => { const s = g0.current; if (e.key === "ArrowRight" || e.key === "ArrowLeft") s.hold = on ? (e.key === "ArrowRight" ? 1 : -1) : 0; if (on && (e.key === "ArrowUp" || e.key === " ")) jump(); if (on && (e.key === "ArrowDown" || e.key === "Enter")) open(); };
     const kd = (e: KeyboardEvent) => down(e, true), ku = (e: KeyboardEvent) => down(e, false); window.addEventListener("keydown", kd); window.addEventListener("keyup", ku);
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw); const c = cv.current, s = g0.current; if (!c) return;
       const dt = Math.min(0.05, (now - last) / 1000), d = Math.min(2, devicePixelRatio || 1); last = now;
       if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
-      const g = c.getContext("2d")!, floor = h * (wide ? 0.63 : 0.7), k = (wide ? h * 0.42 : h * 0.24) / 150, far = Math.min(w / 2 - 62 * k, 250), act = list[s.n].es, t = now / 1000;
+      const g = c.getContext("2d")!, floor = h * (wide ? 0.63 : 0.7), k = unit, far = Math.max(1, Math.min(w / 2 - 62 * k, 250)), act = list[s.n].es, t = now / 1000;
       // A short tap on the lit arrow runs all the way to its star, even between two slow frames.
       const move = s.target || s.hold;
       s.x = Math.max(-far, Math.min(far, s.x));
       if (move && !s.won) { s.x = Math.max(-far, Math.min(far, s.x + move * dt * Math.max(270, far * 2))); s.face = move; s.run += dt; }
       const home = !s.hold && !s.won && !goal(act) && Math.abs(s.x) > far * (wide ? 0.12 : 0.45) && s.y >= 0; if (home) { s.face = s.x > 0 ? -1 : 1; s.x += s.face * dt * 190; s.run += dt; }
-      if (s.v || s.y < 0) { s.v += 1500 * dt; s.y = Math.min(0, s.y + s.v * dt); if (s.y === 0) s.v = 0; }
+      if (s.v || s.y < 0) { s.y = Math.min(0, s.y + s.v * dt + 800 * dt * dt); s.v += 1600 * dt; if (s.y === 0) s.v = 0; }
       const aim = act === "derecha" ? far : act === "izquierda" ? -far : act === "salta" ? s.x : null;
-      if (!s.won && ((act === "derecha" && s.x > far - 34 * k) || (act === "izquierda" && s.x < -far + 34 * k) || (act === "salta" && s.y < -70 * k))) { for (let i = 0; i < 16; i++) s.spark.push({ x: s.x, y: s.y - 90 * k, vx: Math.cos(i) * 160, vy: Math.sin(i * 2.4) * 160 - 60, t: 0 }); hit.current(); }
+      if (!s.won && ((act === "derecha" && s.x > far - 34 * k) || (act === "izquierda" && s.x < -far + 34 * k) || (act === "salta" && s.y < -70))) { for (let i = 0; i < 16; i++) s.spark.push({ x: s.x, y: s.y * k - 90 * k, vx: Math.cos(i) * 160, vy: Math.sin(i * 2.4) * 160 - 60, t: 0 }); hit.current(); }
       g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
       if (!drawBg(g, "g1", 0, 0, w, h)) { g.fillStyle = "#8fd3ff"; g.fillRect(0, 0, w, h); }
       g.save(); g.beginPath(); g.ellipse(w / 2, floor + h * 0.62, w * 1.1, h * 0.64, 0, 0, 7); g.clip(); if (!drawGround(g, "meadow", 0, floor - 20, w, h - floor + 20, { size: 260 })) { g.fillStyle = "#79c257"; g.fillRect(0, floor - 20, w, h); } g.restore();
       g.save(); g.translate(w / 2, floor + 16);
-      if (aim != null && !s.won) { const y = act === "salta" ? Math.max(-212 * k, 38 * k - floor - 16) : -60 * k + Math.sin(t * 3) * 5; g.save(); g.shadowColor = "#ffe27a"; g.shadowBlur = 26; drawArt(g, "star", aim, y, 64 * k); g.restore(); }
-      if (act === "abre" && !home) { if (!s.chest) { s.face = s.x > 0 ? -1 : 1; s.chest = s.x + s.face * 92 * k; } drawArt(g, s.opened ? "chestopen" : "chest", s.chest, 4, 84 * k * (1 + (s.opened ? 0 : Math.sin(t * 6) * 0.03)), { at: 1 }); }
+      const mark = objective.current;
+      mark.step = -1;
+      if (aim != null && !s.won) { const y = act === "salta" ? Math.max(-212 * k, 8 + 32 * k - floor - 16) : -60 * k + Math.sin(t * 3) * 5; mark.x = w / 2 + aim; mark.y = floor + 16 + y; mark.radius = Math.max(32, 40 * k); mark.step = s.n;
+        g.save(); g.shadowColor = "#ffe27a"; g.shadowBlur = 26; drawArt(g, "star", aim, y, 64 * k); g.restore(); }
+      if (act === "abre" && !home) { if (!s.opened) s.face = s.x > 0 ? -1 : 1;
+        s.chest = s.x + s.face * 92 * k;
+        mark.x = w / 2 + s.chest; mark.y = floor + 20 - 42 * k; mark.radius = Math.max(36, 58 * k); mark.step = s.n;
+        drawArt(g, s.opened ? "chestopen" : "chest", s.chest, 4, 84 * k * (1 + (s.opened ? 0 : Math.sin(t * 6) * 0.03)), { at: 1 }); }
       g.fillStyle = "rgba(20,50,30,.22)"; g.beginPath(); g.ellipse(s.x, 2, 40 * k, 8 * k, 0, 0, 7); g.fill();
       const pose = s.y < 0 ? (s.v < -160 ? POSES.rise : s.v < 130 ? POSES.top : POSES.fall) : act === "abre" && s.opened && t - s.opened < 0.9 ? POSES.point : s.won ? POSES.cheer : move || home ? running(s.run) : POSES.idle;
-      g.save(); g.translate(s.x, s.y); g.scale(k * s.face, k); paintHero(g, pose, L, t); g.restore();
+      g.save(); g.translate(s.x, s.y * k); g.scale(k * s.face, k); paintHero(g, pose, L, t); g.restore();
       for (const q of s.spark) { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += 420 * dt; const a = 1 - q.t / 0.8; if (a > 0) drawArt(g, act === "abre" ? "coin" : "star", q.x, q.y, 26 * k, { alpha: a }); }
       s.spark = s.spark.filter((q) => q.t < 0.8); g.restore();
     };
-    raf = requestAnimationFrame(draw); return () => { cancelAnimationFrame(raf); window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); };
+    raf = requestAnimationFrame(draw); return () => { cancelAnimationFrame(raf); release(); window.removeEventListener("blur", release); window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); };
   }, [w, h]);
-  const jump = () => { const s = g0.current; if (!s.won && s.y >= 0 && !s.v) { s.v = -(wide ? h * 0.42 : h * 0.24) * 3.6; sfx("jump"); } };
-  const open = () => { const s = g0.current; if (list[s.n].es !== "abre" || s.won) return; s.opened = performance.now() / 1000; for (let i = 0; i < 18; i++) s.spark.push({ x: s.chest, y: -50, vx: Math.cos(i * 1.7) * 130, vy: -140 - (i % 5) * 50, t: 0 }); sfx("coin"); hit.current(); };
+  const jump = () => { const s = g0.current; if (!s.won && s.y >= 0 && !s.v) { // Vertical motion is in hero units. Even a short landscape viewport reaches the star.
+      s.v = -540; sfx("jump"); } };
+  const open = () => { const s = g0.current; if (s.won) return; if (list[s.n].es !== "abre") { replay.current(); return; } s.opened = performance.now() / 1000; for (let i = 0; i < 18; i++) s.spark.push({ x: s.chest, y: -50, vx: Math.cos(i * 1.7) * 130, vy: -140 - (i % 5) * 50, t: 0 }); sfx("coin"); hit.current(); };
+  // Use the same moving centers for painting and tapping, including after rotation.
+  const reach = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    e.preventDefault(); notifyUserGesture();
+    const rect = e.currentTarget.getBoundingClientRect(), s = g0.current, m = objective.current;
+    if (s.won || s.n !== m.step) return;
+    const x = (e.clientX - rect.left) * w / rect.width, y = (e.clientY - rect.top) * h / rect.height;
+    if (Math.hypot(x - m.x, y - m.y) > m.radius) { replay.current(); return; }
+    const act = list[s.n].es;
+    if (goal(act)) s.target = act === "derecha" ? 1 : -1;
+    else if (act === "salta") jump();
+    else if (act === "abre") open();
+  };
   const hand = (name: string) => !won && word.es === name && <span aria-hidden className="meet-hand pointer-events-none absolute -top-10 right-1 z-10 text-[38px]">👆</span>;
   const u = wide ? Math.max(76, Math.min(104, h * 0.29)) : Math.max(72, Math.min(112, (w - 34) * 0.235)), tall = wide ? u : Math.min(u * 1.24, h * 0.155), lit = (x: string) => (!won && word.es === x ? "pal-lit" : "");
   const side = (d: number) => (e: React.PointerEvent) => {
@@ -159,11 +182,11 @@ function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number
     if (word.es === (d > 0 ? "derecha" : "izquierda")) s.target = d;
     else s.hold = d;
   }, lift = () => { g0.current.hold = 0; };
-  const cell = (d: number, name: string) => <div role="button" aria-label={name} className={`relative flex h-full flex-1 items-center justify-center first:rounded-l-[26px] last:rounded-r-[26px] ${lit(name) && "meet-lit"} ${d > 0 ? "border-l-2 border-cyan-100/35" : ""}`} onPointerDown={side(d)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}><Arrow turn={d * 90} px={u * 0.46} />{hand(name)}</div>;
+  const cell = (d: number, name: string) => <div role="button" aria-label={name} className={`relative flex h-full flex-1 active:scale-95 items-center justify-center first:rounded-l-[26px] last:rounded-r-[26px] ${lit(name) && "meet-lit"} ${d > 0 ? "border-l-2 border-cyan-100/35" : ""}`} onPointerDown={side(d)} onPointerUp={lift} onPointerCancel={lift} onLostPointerCapture={lift} onContextMenu={(e) => e.preventDefault()}><Arrow turn={d * 90} px={u * 0.46} />{hand(name)}</div>;
   const key = (name: string, look: string, by: number, go: () => void, face: ReactNode) => <button aria-label={name} className={`relative flex touch-none select-none items-center justify-center rounded-[28px] border-2 ${look} ${lit(name)} active:scale-95`} style={{ width: u * by, height: tall, fontSize: u * 0.46 }} onPointerDown={(e) => { e.preventDefault(); notifyUserGesture(); go(); }}>{face}{hand(name)}</button>;
   return (
     <div data-meet="basics" data-now={word.es} className="absolute inset-0">
-      <canvas ref={cv} className="absolute inset-0" style={{ width: w, height: h }} />
+      <canvas ref={cv} className="absolute inset-0 touch-none" onPointerDown={reach} style={{ width: w, height: h }} />
       <button key={word.es} className={`meet-in absolute flex items-center gap-3 rounded-[28px] px-5 py-2 ${glass}`} style={wide ? (word.es === "derecha" ? { top: 10, left: 66 } : { top: 10, right: 76 }) /* never over the hero or his star */ : { top: 78, left: "50%", translate: "-50% 0" }} onClick={() => { notifyUserGesture(); replay.current(); }}>
         <Pic e={picOf(word)} px={wide ? 58 : 84} />
         <span className="text-left"><span data-own className="block whitespace-nowrap text-[34px] font-black leading-none">{word.es}</span>{S().immersion < 2 && <span data-en className="block whitespace-nowrap text-[19px] font-bold text-cyan-100">{english(word)}</span>}</span>
@@ -171,7 +194,7 @@ function FirstSteps({ list, w, h, onStep }: { list: Word[]; w: number; h: number
       <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between" style={{ padding: wide ? "0 14px 12px" : "0 8px 14px" }}>
         <div className={`flex touch-none select-none rounded-[28px] ${glass}`} style={{ width: u * 2.06, height: tall }}>{cell(-1, "izquierda")}{cell(1, "derecha")}</div>
         <div className="flex" style={{ gap: wide ? 12 : 8 }}>
-          {key("abre", "border-amber-50 bg-amber-400/90", 1, open, "✋")}
+          {key("abre", word.es === "abre" ? "border-amber-50 bg-amber-400/90" : glass, 1, open, "✋")}
           {key("salta", "border-emerald-50 bg-emerald-400/90 text-[#06281f]", 1.08, jump, <Arrow turn={0} px={u * 0.54} />)}
         </div>
       </div>
