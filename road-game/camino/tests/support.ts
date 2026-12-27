@@ -1,7 +1,8 @@
 import {platform as playSide} from '../side.ts';
 import {run as playDepth} from '../route.ts';
 const armor=process.env.TEST_ARMOR==='full'?{crossStoryComplete:true,help:{lives:7,hints:8,shield:5,revive:3,enemySlow:.7,coinBonus:2}}:{};
-export const platform=(a,b,c)=>record(playSide(a,b,c,armor),b);
+export const standaloneSide=(a,b,c)=>playSide(a,b,c,armor);
+export const platform=(a,b,c)=>record(standaloneSide(a,b,c),b);
 export const run=(a,b,c)=>record(playDepth(a,b,c,armor),b);
 export {length,clamp} from '../route.ts';
 import {writeFileSync,existsSync} from 'node:fs'

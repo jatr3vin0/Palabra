@@ -1,4 +1,4 @@
-import {platform} from './support.ts';
+import {platform,standaloneSide} from './support.ts';
 import {market} from '../paths/02.ts';
 import {clamp} from '../route.ts';
 import {readFileSync} from 'node:fs';
@@ -54,12 +54,19 @@ function play(seed){
 }
 for(let i=1;i<=25;i++)play(i)
 for(let i=0;i<course.sections.length;i++)for(const [n,word] of course.sections[i].words.entries()){
- const g=platform(course,1,()=>{}),s=g.s;s.room=i;s.index=n;
+ // Only the standalone game grades wrong props. In the app the sign
+ // already graded the answer, so the same prop must not charge twice.
+ const g=standaloneSide(course,1,()=>{}),s=g.s;s.room=i;s.index=n;
  for(const [x,y,k,op] of word[3])if(op==='wrong'){
   const lives=s.lives
   s.x=x;s.y=y;g.down()
   assert.equal(s.reported.at(-1),false,k)
   assert.equal(s.lives,lives-1,k)
   assert.equal(s.phase,0)
+  const app=standaloneSide(course,1,()=>{})
+  Object.assign(app.s,{room:i,index:n,x,y,engaged:true,paired:true})
+  app.down()
+  assert(!app.s.reported.includes(false),k)
+  assert.equal(app.s.lives,lives,k)
  }
 }
