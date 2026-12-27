@@ -541,6 +541,26 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(s.hunt&&!s.huntDelay)place(0,0,-1.4,1.26,()=>draw(task()[3][0].art))
  }
  if(s.crossing){
+   if(s.paired&&painter){
+    if(!s.n||s.n===8){
+     const u=s.effect==='ride'?clamp((1.5-s.fx)/1.06,0,1):0
+     const d=(!s.n?15:19)-z%28
+     const dock=d+8-5*u
+     place(1.92,0,dock,1,()=>{
+      painter!.prop(c,'dock',281,154,t)
+      c.translate(0,-65);painter!.prop(c,'cast:esperanza',121,169,t)
+     })
+     if(s.n===8)place(0,0,d,1.7,()=>draw('arch'))
+    }
+    if(s.n>=5&&s.n<20&&s.n!==8&&!s.picking){
+     place(s.x+1.57,-.21,1.17,1,()=>{
+      painter!.prop(c,'raft',174,119,t)
+      c.translate(0,-66+6*Math.sin(5*t))
+      c.scale(-1,1)
+      painter!.prop(c,'cast:esperanza',108,143,t)
+     })
+    }
+   }
    for(let i=Math.max(5,s.n);i<=Math.min(s.n+1,19);i++){
     for(const d of [1,4])place(g.raftX(i,d),0,28*i+d-z,1.65,()=>draw('raft'));
     place(0,.15*Math.sin(t*3.2),28*i+13-z,1.5,()=>draw('stone'))
@@ -680,7 +700,10 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    if(active&&s.trace){c.strokeStyle='#ffeaa9';c.lineWidth=4;c.beginPath();c.ellipse(0,0,84,26,0,0,6.29);c.stroke()}
    const image=b.art==='linen'&&b.after==='redLine'?'redLine':b.art;
    const unit=Math.max(.001,project(b.x,0,d).l/100)
-   if(s.paired&&s.flowers&&b.after==='splash'&&painter){
+   if(s.paired&&s.crossing&&b.art==='azureRope'&&painter){
+    c.translate(-54,0);c.rotate(.18+.1*Math.sin(t*3))
+    painter.prop(c,'azureRope',91,225,t);painter.prop(c,'buoy',111,107,t)
+   }else if(s.paired&&s.flowers&&b.after==='splash'&&painter){
     painter.prop(c,'flower',138,135,t)
     c.translate(50,-63);c.rotate(-.48)
     painter.prop(c,'jug',79,88,t)

@@ -695,7 +695,7 @@ const game38Calls=[["La paradoja está en la hoja sellada · Acción", "Riega la
  ["Para leer la lista toma la luciérnaga · Acción", "Enciende el farol · Acción", "Lee la hoja"],
  ["Toma la revista · Acción", "Pon el sello · Acción", "Entrega en el buzón"],
  ["Manzana para el mono · Acción", "Rebota sobre el mono", "Busca el mirador"]]
-const game39Calls=[["Para terminar elige la llave cuadrada · Acción", "Salta la escalera", "Abre el candado"],
+const game39Calls=[["Para terminar elige la llave cuadrada · Acción", "Tira de la cuerda", "Abre el candado"],
  ["Descansa con prudencia bajo la palmera · Acción", "Mira el ocaso"],
  ["Para enviar toma la carta · Acción", "Dásela a la paloma"],
  ["Hay que tener paciencia. Espera el verde", "Sube a la balsa · Acción"],
@@ -703,7 +703,7 @@ const game39Calls=[["Para terminar elige la llave cuadrada · Acción", "Salta l
  ["Para no morir huye de la tormenta", "Salta a la piedra", "Enciende el farol · Acción"],
  ["Descansa un minuto junto al reloj · Acción", "Contempla el ocaso"],
  ["La renuncia al tesoro salva al niño · Acción", "Libera el otro globo · Acción"],
- ["Para hacer caso salta a la cadena izquierda", "Activa el arco · Acción"],
+ ["Para hacer caso salta a la cadena izquierda", "Tira de la cuerda"],
  ["Medicina para la aflicción · Acción", "Salta la roca", "Entrega en la clínica"],
  ["Ilumina el salmo. Luciérnaga · Acción", "Enciende el farol · Acción", "Lee el libro"],
  ["Para esclarecer el camino toma luz · Acción", "Salta los escalones"],
