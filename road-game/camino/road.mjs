@@ -20406,7 +20406,15 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const lessonIds=host.nextWords(tasks.length)
  if(rhythm)for(const w of lessonIds)ids.set(w.es,w.id)
  let playTime=0,turnWords         =[],exitHits=0
- const interval=course.id===3?17.8:18
+ // Aim at the safe landings beside the long climbs, ferry and jump
+ // sequences. Never open a pair while the child is still airborne.
+ const landings                        ={
+  3:[17.8,17.8,16.6,17.8,17.8,17.8,17.8],
+  9:[18.6,18.6,18.6,18.6,18,17.2,17.5],
+  14:[19.5,19,19,19,18,17,17],
+  22:[17.1]
+ }
+ const interval=()=>landings[course.id]?.[runCount-turns.length]??18
  let added=0
  // A learner may spend longer on a climb than a clean run. Keep the
  // last pair for the exit. Each extra pair must be old, spaced and
@@ -21405,7 +21413,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(view&&flash<.6)flash+=Math.max(0,ms-previous)/1000
   if(show?.busy()){const dt=clamp((ms-previous)/1000,0,.05);previous=ms;acc=0;show.step(dt);paint();if(!show.busy()){before=place();shelter(1)}frame=requestAnimationFrame(tick);return}
   if(rhythm&&!extra&&turnWords.length&&!fork&&!gateway&&!s.done)ask(turnWords.shift() )
-  const ready=rhythm&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&playTime>=interval
+  const ready=rhythm&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&playTime>=interval()
     &&(side?landed():!s.y||playTime>=19.15)&&!s.delay
   if(ready&&turns.length===1&&playTime<19.3)lateReview()
   if(ready&&turns.length>1){
@@ -21442,7 +21450,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   }else if(easing<1&&!hold)easing=Math.min(1,easing+clamp((ms-previous)/1000,0,.05)*1.1)
   if(light&&side&&!extra&&!hold&&!s.done&&game.goal())checkProgress(clamp((ms-previous)/1000,0,.05))
   if(rhythm&&!extra&&flash>=.6)playTime+=clamp((ms-previous)/1000,0,.05)
-  acc+=clamp((ms-previous)/1000,0,.085)*(rhythm&&!extra?actionRate:welcome()?(s.phase===1?(s.echo?1.13:.92):1.86):lifeline()?(game.goal()?.art==="azureRope"?1.14:1.86):orchard()?(game.goal()?.after==="splash"?1.05:1.97):canopy()?(s.phase===2?(s.ground?.67:1.04):1.99):owlSong()&&game.goal()?.art==="bell"?(s.n?1.4:1.16):owlSong()?1.94:netLeap()&&game.goal()?.art==="net"?(!s.n?1.03:1.42):netLeap()?1.91:firstLift()?(s.projectile?.86:s.phase?1.72:1.02):cliffMail()?(s.phase===2?.78:1.43):lookout()?(s.phase?1.26:1.02):spelling()?(s.phase===4?.41:.63):crank()?(s.phase?1.08:1.87):tremor()&&s.shock?.82:fenceRun()?(game.goal()?.move==="jump"?1.04:1.67):lambFerry()?(s.loop?1.57:s.phase===1?1.12:1.68):saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(!s.phase?.42:s.boat?1.64:.97):seedRun()?1.26:hanging()?(!s.phase?.31:s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?(s.phase?.98:.82):drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
+  // Slow the last double jump and lift on the peak so the final
+  // flight doesn't arrive on the heels of the last pair.
+  const pace=course.id===14&&turns.length===1?actionRate*.84:actionRate
+  acc+=clamp((ms-previous)/1000,0,.085)*(rhythm&&!extra?pace:welcome()?(s.phase===1?(s.echo?1.13:.92):1.86):lifeline()?(game.goal()?.art==="azureRope"?1.14:1.86):orchard()?(game.goal()?.after==="splash"?1.05:1.97):canopy()?(s.phase===2?(s.ground?.67:1.04):1.99):owlSong()&&game.goal()?.art==="bell"?(s.n?1.4:1.16):owlSong()?1.94:netLeap()&&game.goal()?.art==="net"?(!s.n?1.03:1.42):netLeap()?1.91:firstLift()?(s.projectile?.86:s.phase?1.72:1.02):cliffMail()?(s.phase===2?.78:1.43):lookout()?(s.phase?1.26:1.02):spelling()?(s.phase===4?.41:.63):crank()?(s.phase?1.08:1.87):tremor()&&s.shock?.82:fenceRun()?(game.goal()?.move==="jump"?1.04:1.67):lambFerry()?(s.loop?1.57:s.phase===1?1.12:1.68):saltSlide()?(s.phase===1?1.11:1.64):updraft()?(s.phase?1.91:1.15):siding()?.92:windowLift()?(!s.phase?.64:s.phase===1?1.84:1.13):hammer()&&s.shock?.74:trialJump()?(s.phase===2?1.02:1.61):fetchBalloon()?(s.phase===1?1.09:1.52):supper()?(s.boat?1.67:1.39):echoThrow()?(s.projectile?.72:s.phase?1.68:1.02):light&&s.fog&&!extra&&s.n>=15&&s.n<20&&s.z-s.n*length<4.1?.91:twilight()?(s.phase?1.76:1.14):seller()?(s.phase?1.42:1.17):sealFight()?(s.arena<2?(s.counters===2?.74:.59):1.1):balcony()?(s.ladder?1.27:.91):watchful()?(s.z<4.44?.68:1.15):warning()?1.04:light&&s.maul&&!extra&&game.goal()?.[3]==='waveJump'?.61:light&&s.maul&&!extra&&game.goal()?.[3]==='retreat'?.92:letterRun()?1.14:light&&s.arbor&&s.n===23&&s.phase===4?.94:light&&side&&s.cart&&!extra?1.04:roofLift()?1.08:soaring()?(s.travel?1.17:s.phase?1.42:.88):guideChild()?1.12:echoHill()?.75:cross()&&(s.charge||!s.burden)?1:zero()&&s.phase===1?1.21:tune()?(s.phase&&s.x<21?1.44:.83):lily()?(!s.phase?.42:s.boat?1.64:.97):seedRun()?1.26:hanging()?(!s.phase?.31:s.phase===2?1.57:.71):candle()?1.61:runway()&&!s.boat&&s.phase<2?(s.phase?.98:.82):drum()&&!s.phase?.69:courier()&&s.phase===1?1.14:light&&!extra?pace:cfg.beginner===false?1:.64)*(arriving||hold?0:(.35+.65*easing)*breath());previous=ms;if(hold)acc=0
   const manual=course.id<2&&(!extra||'renderStage' in extra)
   let axis=touch.direction(ms,view?.w??720,manual)||Number(right)-Number(left);
   if(axis)target=null;
