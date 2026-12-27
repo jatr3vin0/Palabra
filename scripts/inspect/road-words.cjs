@@ -48,6 +48,22 @@ try {
   assert.notEqual(lanes[0],lanes[1])
  }
 } finally { Math.random=draw }
+// In a mixed flight left and right are shared lanes, even though
+// a painted landing has an extra option in the middle.
+const end=pathWords(39).slice(0,6)
+for(const es of end)markSeen(SPELLED.get(es).id)
+try {
+ for(const value of [.01,.99])for(const group of [end.slice(2,4),end.slice(2,4).reverse()]){
+  Math.random=()=>value
+  const h=linkPath(39,end,()=>{},pathWords).config.host
+  const lanes=h.recall(group,false).map(g=>{
+   const i=g.options.findIndex(v=>v.right)
+   return g.options.length===2?i*2:i
+  })
+  assert.equal(lanes.length,2)
+  assert.notEqual(lanes[0],lanes[1])
+ }
+} finally { Math.random=draw }
 for(let n=2;n<=10;n++)for(const k of [0,1,2]){
  const names=first.slice(0,n)
  const groups=questionRuns(k,names), q=groups.flat()

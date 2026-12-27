@@ -113,6 +113,8 @@ The first three were filmed twice. I would replay the feather jumps and dove rel
 
 ### Touch follow-up
 
+- On 40 a collected shield plus four right-hand landings allowed a right-only WebKit win. In a mixed flight reserve the written side first, then draw the painted landing from the other two lanes. The regression failed before the change and passes for both orders and both extreme random draws.
+
 - Found one hard cut on 10 landscape in both browsers. The pool now recedes over 0.4 s. Compared both cut frames with the new ten-frame-per-second film. A held throw on 18 sent 35 pops in one second. A single throw now keeps its arc and can correct its aim on all seven throwing roads. Focused reruns gave zero cuts and one pop. Both checks now fail on recurrence.
 
 - WebKit on 03 and 13 showed a long wait before a word. A separate cold-picture test reproduced a stall for the unused prop. Warm the contrasts during play and prefer a ready picture. Fail if a sign waits over three seconds for speech. The longest bursts on replay fell from 54.98 to 5.71 s and 50.33 to 6.57 s on the virtual clock.

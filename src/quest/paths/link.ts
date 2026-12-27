@@ -315,10 +315,14 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     if (weakest) queue.sort((a,b) => rank(a) - rank(b));
     // Each flight makes the child steer. Randomize the first landing,
     // then draw a different lane for the next painted landing.
-    const lanes = [0, 1, 2];
+    // Written signs use the outer two lanes. Reserve that side before
+    // placing the painted target, whichever of the two comes first.
+    const mixed = queue.length === 2 && isPic(queue[0].emoji) !== isPic(queue[1].emoji);
+    const ink = mixed ? side() : -1;
+    const lanes = [0, 1, 2].filter(lane => lane !== ink * 2);
     return queue.flatMap(target => {
       if (!isPic(target.emoji)) {
-        const options = written(target, side);
+        const options = written(target, mixed ? () => ink : side);
         return options.length === 2 ? [{id: target.id, es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}] : [];
       }
       const choices = [target];
