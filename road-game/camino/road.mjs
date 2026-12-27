@@ -2632,10 +2632,18 @@ function run(course       ,seed       ,send      ,armor           ={}){
   if(s.delay||s.done)return;
   if(submitDecoy())return
   if(wet&&s.dive){s.dive=0;s.v=4;send('jump');return}
-  if((wall||s.crossing||s.meadow||s.fair||s.lions||s.valley)&&goal()?.move==='toss'&&s.carry){s.shot=1.4;s.aim=s.x;if(wall||s.lions||s.valley||s.meadow||s.crossing)send('pop');return}
-  if(wet&&s.carry==='bread'&&goal()?.move==='toss'){
-   if(s.engaged&&goal() .z-(s.z-s.n*length)>5){flash('Acércate para lanzar');return}
-   s.shot=1.4;s.aim=s.x;send('pop');return}
+  if(s.carry&&(wall||s.crossing||s.meadow||s.fair||s.lions||s.valley||wet&&s.carry==='bread')&&goal()?.move==='toss'){
+   const target=goal() 
+   if(wet&&s.engaged&&target.z-(s.z-s.n*length)>5){flash('Acércate para lanzar');return}
+   // A held button may correct a wide throw, never restart the arc.
+   if(s.engaged&&s.shot>0){
+    if(Math.abs(s.aim-target.x)>=1)s.aim=s.x
+    return
+   }
+   s.shot=1.4;s.aim=s.x
+   if(!s.fair)send('pop')
+   return
+  }
   if(s.jumps<2){s.v=s.jumps?6.7:7.3;s.jumps++;s.slam=false;s.grace=.14;send('jump')}
   else s.buffer=.1;
  }
@@ -6331,7 +6339,7 @@ function platform(course         ,seed       ,send                              
 
 // THE CAMERA MOVES, IT NEVER CUTS. The zoom and the look-ahead follow the current target, and a new target used to change both in
 // a single frame: the player touched the milk and stood in another picture. Now both glide to their new value.
-                                                                                                             
+                                                                                                                           
 const lenses=new WeakMap             ()
 function sideView(c                         ,g                            ,W       ,H       ){
  const {s,zone,task,goal,items}=g,pen=ink(c);
@@ -7363,10 +7371,17 @@ function sideView(c                         ,g                            ,W    
   c.restore()
  }
  if(s.ladder&&s.lift&&s.forge)paint(s.x,s.y,'lift');
- if(s.water){
-  box(0,Y(s.water),W,H,'#158bb89c');
-  for(let i=0;i<v*2;i++)oval(i*size*.5,Y(s.water+.05*Math.sin(i+t*4)),.37*size,.085*size,'#d9fffc');
-  for(let j=0;j<22;j++)oval(j*73%W,Y((t+j*.17)%3),2,2,cream)
+ // The valve changes collision immediately. Let the visible waterline
+ // travel to the new height instead of cutting away the entire pool.
+ const was=lens.water??s.water
+ const level=lens.water=was+clamp(s.water-was,-dt*7.5,dt*7.5)
+ if(level>0){
+  c.save()
+  if(s.bath)c.globalAlpha*=Math.min(1,level/.8)
+  box(0,Y(level),W,H,'#158bb89c')
+  for(let i=0;i<v*2;i++)oval(i*size*.5,Y(level+.05*Math.sin(i+t*4)),.37*size,.085*size,'#d9fffc')
+  for(let j=0;j<22;j++)oval(j*73%W,Y((t+j*.17)%3*level/3),2,2,cream)
+  c.restore()
  }
  if(s.boat&&s.court&&painted&&painter){
   const angle=(s.x-10)*Math.PI/32

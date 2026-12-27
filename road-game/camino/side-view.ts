@@ -5,7 +5,7 @@ import {platform} from './side.ts';
 import {clamp} from './route.ts';
 // THE CAMERA MOVES, IT NEVER CUTS. The zoom and the look-ahead follow the current target, and a new target used to change both in
 // a single frame: the player touched the milk and stood in another picture. Now both glide to their new value.
-type Lens={room:number,size:number,look:number,aim:number,ms:number,giant?:number,dim?:Record<string,number>}
+type Lens={room:number,size:number,look:number,aim:number,ms:number,water?:number,giant?:number,dim?:Record<string,number>}
 const lenses=new WeakMap<object,Lens>()
 export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform>,W:number,H:number){
  const {s,zone,task,goal,items}=g,pen=ink(c);
@@ -1037,10 +1037,17 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   c.restore()
  }
  if(s.ladder&&s.lift&&s.forge)paint(s.x,s.y,'lift');
- if(s.water){
-  box(0,Y(s.water),W,H,'#158bb89c');
-  for(let i=0;i<v*2;i++)oval(i*size*.5,Y(s.water+.05*Math.sin(i+t*4)),.37*size,.085*size,'#d9fffc');
-  for(let j=0;j<22;j++)oval(j*73%W,Y((t+j*.17)%3),2,2,cream)
+ // The valve changes collision immediately. Let the visible waterline
+ // travel to the new height instead of cutting away the entire pool.
+ const was=lens.water??s.water
+ const level=lens.water=was+clamp(s.water-was,-dt*7.5,dt*7.5)
+ if(level>0){
+  c.save()
+  if(s.bath)c.globalAlpha*=Math.min(1,level/.8)
+  box(0,Y(level),W,H,'#158bb89c')
+  for(let i=0;i<v*2;i++)oval(i*size*.5,Y(level+.05*Math.sin(i+t*4)),.37*size,.085*size,'#d9fffc')
+  for(let j=0;j<22;j++)oval(j*73%W,Y((t+j*.17)%3*level/3),2,2,cream)
+  c.restore()
  }
  if(s.boat&&s.court&&painted&&painter){
   const angle=(s.x-10)*Math.PI/32

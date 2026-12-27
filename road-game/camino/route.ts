@@ -66,10 +66,18 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   if(s.delay||s.done)return;
   if(submitDecoy())return
   if(wet&&s.dive){s.dive=0;s.v=4;send('jump');return}
-  if((wall||s.crossing||s.meadow||s.fair||s.lions||s.valley)&&goal()?.move==='toss'&&s.carry){s.shot=1.4;s.aim=s.x;if(wall||s.lions||s.valley||s.meadow||s.crossing)send('pop');return}
-  if(wet&&s.carry==='bread'&&goal()?.move==='toss'){
-   if(s.engaged&&goal()!.z-(s.z-s.n*length)>5){flash('Acércate para lanzar');return}
-   s.shot=1.4;s.aim=s.x;send('pop');return}
+  if(s.carry&&(wall||s.crossing||s.meadow||s.fair||s.lions||s.valley||wet&&s.carry==='bread')&&goal()?.move==='toss'){
+   const target=goal()!
+   if(wet&&s.engaged&&target.z-(s.z-s.n*length)>5){flash('Acércate para lanzar');return}
+   // A held button may correct a wide throw, never restart the arc.
+   if(s.engaged&&s.shot>0){
+    if(Math.abs(s.aim-target.x)>=1)s.aim=s.x
+    return
+   }
+   s.shot=1.4;s.aim=s.x
+   if(!s.fair)send('pop')
+   return
+  }
   if(s.jumps<2){s.v=s.jumps?6.7:7.3;s.jumps++;s.slam=false;s.grace=.14;send('jump')}
   else s.buffer=.1;
  }

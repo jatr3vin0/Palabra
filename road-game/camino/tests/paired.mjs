@@ -3,6 +3,27 @@ import {entries} from '../courses.ts'
 import {run,length} from '../route.ts'
 import {platform} from '../side.ts'
 
+// A held throw used to pin the parcel to the sender and restart its
+// sound every physics tick. Keep the arc and allow a correction in flight.
+for(const course of entries){
+ if(!course.words)continue
+ for(const [n,[,,,beats]] of course.words.entries()){
+  const goals=beats.filter(b=>b.move!=='miss'),phase=goals.findIndex(b=>b.move==='toss')
+  if(phase<0)continue
+  const events=[],game=run(structuredClone(course),1,event=>events.push(event)),{s}=game
+  const b=goals[phase]
+  Object.assign(s,{engaged:true,paired:true,n,phase,z:n*length+b.z-3,carry:course.id===1?'bread':'mail',x:b.x+1.5})
+  game.jump()
+  assert(s.shot>0,course.name)
+  s.shot=1.2
+  s.x=b.x
+  for(let tick=0;tick<35;tick++)game.down()
+  assert.equal(s.aim,b.x,course.name)
+  assert.equal(s.shot,1.2,course.name)
+  assert(events.filter(e=>e==='pop').length<=1,course.name)
+ }
+}
+
 let presses=0,boosts=0,sides=0
 for(const source of entries){
  const course=structuredClone(source)
