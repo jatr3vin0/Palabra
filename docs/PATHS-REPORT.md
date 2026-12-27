@@ -36,7 +36,7 @@
 | 34 Las Tumbas del Monte Cautela | ✓ | review | — | — | 239433bb | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
 | 35 La Encrucijada del Adulador | ✓ | review | — | — | 1d3f0fea | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
 | 36 La Tierra Encantada | ✓ | review | — | — | 010b7621 | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
-| 37 El Cenador del Perezoso | ✓ | — | — | — | dc9c07a6 | — | — | 12/24 |
+| 37 El Cenador del Perezoso | ✓ | review | — | — | b30db060 | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
 | 38 Los Jardines de Beulah | ✓ | — | — | — | dc9c07a6 | — | — | 12/24 |
 | 39 El Río de la Muerte | ✓ | — | — | — | dc9c07a6 | — | — | 13/23 |
 | 40 La Ciudad Celestial | ✓ | — | — | — | dc9c07a6 | — | — | 7/23 |
@@ -689,11 +689,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The resting place turns into a giant slingshot.
 - Replay — Drop to ground level under the map for a shard, then climb back up. Look behind the leaves for another.
 - Before — Beautiful foliage. The hammock was a thin line, its high bounce lasted 230 ms. Speech ran past six actions. 343–344 s.
+- After — Wove the hammock out of the vine art. The first waits for Jump. The dove stays within reach and the last five answers send the swing up again.
+- Checks — 225 s, 30% voice, 24 words ×3+, 858 ms minimum. 6 wins, 18 guessing losses, 6 wild, touch, WebKit, turns, 4 shared, 92 source pass. Same server errors.
+- 1–3 — Large printed pair. Guessers lost. Sign correction at the fork. Held Right for a minute and still reached the dove on one tap.
+- 4–6 — Bounce cue ends 263 ms before liftoff. Room to listen in the arbour. Check recall of the long written words tomorrow.
+- 7–9 — Pendulum of grapes above a flying hammock. The leafy setting is dense. Bright purple clusters still stand out.
+- 10–12 — Hero clear at 63/75 px minimum. Short spoken cues. Worth another run to take the lower route.
+- Open — Hard to see the sleeper among the leaves on a small screen.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| High bounce available only for 230 ms | 37 | Wait for the first jump. Keep the height on short taps. | paired.mjs, road-landing |
 | Swarm hits during speech | 36 | Moved bees to the sides and made them flee from the chime. | road-ear, road-landing, full run |
 | Nets cost five hearts at the start of a stretch | 35 | Replaced the blind contacts with visible jump targets. | road-landing with a 950 ms wait, road-ear |
 | Running past rescue stars or tapping repeatedly restarted the shot | 14 side roads | Wait at the star. Keep the first flight. Draw the traveller and tether below the bar. | paired.mjs, paired-replay, road-landing |
