@@ -796,7 +796,16 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   }
   // Use the nearest reachable shelf on a tall climb.
   if(s.ground)ledge=undefined
-  if(y>s.y+8.65&&s.ground){
+  if(y>s.y+4.45&&s.ground&&!s.water){
+   // From below a stack of floors the destination may be out of view.
+   // Take the nearest usable shelf in the direction of the climb first.
+   const towards=s.x+clamp(x-s.x,-2.6,2.6)
+   const lower=shelves().filter(([a,b,h])=>h>s.y+.94&&h<=s.y+4.4&&h<y-.6&&b-a>1.5&&a<s.x+14&&b>s.x-14)
+     .map(([a,b,h])=>[clamp(towards,a+.65,b-.65),h])
+     .sort(([a,h],[b,j])=>Math.abs(a-towards)-Math.abs(b-towards)+(j-h)*.32)[0]
+   if(lower)ledge=[...lower,s.n,s.phase]
+  }
+  if(!ledge&&y>s.y+8.65&&s.ground){
    const step=shelves().filter(([a,b,h])=>h>s.y+.8&&h<=s.y+7.5&&h<y&&b-a>1)
     .sort(([a,b,h],[u,v,z])=>Math.max(0,a-s.x,s.x-b)-h*.42-(Math.max(0,u-s.x,s.x-v)-z*.42))[0]
    if(step)ledge=[clamp(s.x,step[0]+.9,step[1]-.9),step[2],s.n,s.phase]
@@ -812,7 +821,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   const close=gap<1.06&&Math.abs(y-s.y)<.96
   const run=op==='push'&&x===end
   const hand=close&&(s.ground||!!s.water)&&!hop&&op!=='push'&&!['wait','land','walk','dash','rush','sneak','release','traffic','crush','crawl','guard','attract','harvest','waveJump','retreat','quake','gavel'].includes(op)
-  return {dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up,down:drop||hand||inStride(x,y,op),run}
+  return {x,y,dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up,down:drop||hand||inStride(x,y,op),run}
  }
  let brakeUntil=0,lastStop='',padLift=0
  function padJump(){
@@ -821,7 +830,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.garden&&s.water&&s.stroke)s.v=Math.max(s.v,Math.min(21,Math.sqrt(48*Math.max(0,y-s.y+.45))))
   // Hold a high jump for a tall ledge. The thumb should not have
   // to press twice in the fraction of a second before the apex.
-  if(s.ground&&s.buffer)padLift=Math.min(21,Math.max(Math.abs(footing().dx)>4.5?17:0,Math.sqrt(48*Math.max(0,y-s.y+.44))))
+  if(s.ground&&s.buffer){
+   const step=footing()
+   padLift=Math.min(21,Math.max(Math.abs(step.dx)>4.5?17:0,Math.sqrt(48*Math.max(0,step.y-s.y+.44))))
+  }
  }
  function padAxis(axis:number){
   if(s.ladder||s.travel||s.cart||s.boat||s.loop||s.pair||s.projectile||s.delay)return axis
@@ -838,15 +850,29 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(lastStop===key&&s.clock<brakeUntil&&Math.abs(dx)<1.15)return clamp(dx*2-s.vx*.07,-1,1)
   return axis
  }
+ // Use exactly the same takeoff for the strip, pad, arrow and camera.
+ let guide:{from:number,base:number,x:number,y:number,n:number,phase:number}|undefined
+ function jumpGuide(){
+  return guide&&guide.n===s.n&&guide.phase===s.phase&&!s.picking?guide:undefined
+ }
  function padCues(){
   if(s.belt)return s.belt>=goal()[4]!-1.5?['down']:[]
   if(s.ladder||s.travel||s.boat||s.projectile||s.delay)return []
-  const {dx,up,down,run}=footing()
+  const {dx,up,down,run,x,y}=footing()
+  if(s.ground){
+   guide=undefined
+   if(!s.water&&y>s.y+.94){
+    let from=s.x
+    const d=Math.sign(dx)
+    while(Math.abs(x-from)>3.8&&floor(from+d*.55,s.y)===s.y)from+=d*.25
+    guide={from,base:s.y,x:from+clamp(x-from,-4.6,4.6),y,n:s.n,phase:s.phase}
+   }
+  }
   const keys:string[]=[]
   if(Math.abs(dx)>.72||run)keys.push(dx<0?'left':'right')
   if(up)keys.push('up')
   else if(down)keys.push('down')
   return keys
  }
- return {s,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
+ return {s,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }

@@ -630,3 +630,30 @@ for(const id of [0,2,4,20,39]){
  assert.equal(s.phase,1)
  assert.equal(s.carry,'water')
 }
+
+// Rejoin a missed landing from below, without chasing an inaccessible
+// action. Test the drawing coordinates and follow the same illuminated pad.
+for(const [level,word,phase,x,y] of [[3,'camino',3,28,0],[6,'hasta mañana',1,92,0],[30,'idioma',0,36,0],[32,'plata',2,55,20],[33,'la evidencia',1,71,3]]){
+ const c=entries.find(e=>e.id===level),g=platform(c,1,()=>{}),s=g.s
+ s.room=c.sections.findIndex(r=>r.words.some(t=>t[0]===word))
+ s.index=g.zone().words.findIndex(t=>t[0]===word)
+ s.n=c.sections.slice(0,s.room).reduce((a,r)=>a+r.words.length,0)+s.index
+ Object.assign(s,{x,y,phase,paired:true,engaged:true,ground:true,delay:0})
+ const n=s.n
+ assert(!g.padCues().includes('down'),word)
+ const guide=g.jumpGuide()
+ assert(guide&&guide.base===y&&guide.y>y&&guide.y-y<=4.45,word)
+ if(word==='camino')assert(guide.y<8.4)
+ let last='',since=0
+ for(let i=0;i<2400&&s.n===n&&s.phase===phase;i++){
+  const keys=g.padCues(),key=keys.join()
+  if(last!==key){since=i;last=key}
+  if(i-since>=42&&(i-since-42)%96===0){
+   if(keys.includes('up'))g.padJump()
+   if(keys.includes('down'))g.padDown()
+  }
+  const dir=i-since>=42?+keys.includes('right')- +keys.includes('left'):0
+  g.step(1/120,g.padAxis(dir),keys.includes('down')&&i-since>=42)
+ }
+ assert(s.lives&& (s.n!==n||s.phase!==phase),word+' '+[s.x,s.y,s.phase,s.lives])
+}

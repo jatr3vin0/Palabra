@@ -825,7 +825,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(light&&!extra&&!side&&!s.y&&game.pickups.some((p:any)=>!p.taken&&p.z>=s.z-.54&&p.z<=s.z+3.4&&Math.abs(p.x-s.x)<.8&&['chest','stump','crate'].includes(p.art))){
    if(!now.press.includes('down'))now.press.push('down')
   }
-  if(onFoot()&&!((hammer()||tremor())&&Math.abs(game.goal()[0]-s.x)<1.2&&Math.abs(game.goal()[1]-s.y)<.95))now.press=game.padCues()
+  if(onFoot()&&!((hammer()||tremor())&&Math.abs(game.goal()[0]-s.x)<1.2&&Math.abs(game.goal()[1]-s.y)<.95)){
+   now.press=game.padCues()
+   if(game.jumpGuide()){now.es='';now.grip=''}
+  }
   if(light&&side&&s.pair)now.press=s.pair===1?['up']:[]
   // Do not ask the player to steer past the landing while in the air.
   // Each of these flights already carries the jump to a fixed mark.

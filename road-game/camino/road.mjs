@@ -6044,7 +6044,16 @@ function platform(course         ,seed       ,send                              
   }
   // Use the nearest reachable shelf on a tall climb.
   if(s.ground)ledge=undefined
-  if(y>s.y+8.65&&s.ground){
+  if(y>s.y+4.45&&s.ground&&!s.water){
+   // From below a stack of floors the destination may be out of view.
+   // Take the nearest usable shelf in the direction of the climb first.
+   const towards=s.x+clamp(x-s.x,-2.6,2.6)
+   const lower=shelves().filter(([a,b,h])=>h>s.y+.94&&h<=s.y+4.4&&h<y-.6&&b-a>1.5&&a<s.x+14&&b>s.x-14)
+     .map(([a,b,h])=>[clamp(towards,a+.65,b-.65),h])
+     .sort(([a,h],[b,j])=>Math.abs(a-towards)-Math.abs(b-towards)+(j-h)*.32)[0]
+   if(lower)ledge=[...lower,s.n,s.phase]
+  }
+  if(!ledge&&y>s.y+8.65&&s.ground){
    const step=shelves().filter(([a,b,h])=>h>s.y+.8&&h<=s.y+7.5&&h<y&&b-a>1)
     .sort(([a,b,h],[u,v,z])=>Math.max(0,a-s.x,s.x-b)-h*.42-(Math.max(0,u-s.x,s.x-v)-z*.42))[0]
    if(step)ledge=[clamp(s.x,step[0]+.9,step[1]-.9),step[2],s.n,s.phase]
@@ -6060,7 +6069,7 @@ function platform(course         ,seed       ,send                              
   const close=gap<1.06&&Math.abs(y-s.y)<.96
   const run=op==='push'&&x===end
   const hand=close&&(s.ground||!!s.water)&&!hop&&op!=='push'&&!['wait','land','walk','dash','rush','sneak','release','traffic','crush','crawl','guard','attract','harvest','waveJump','retreat','quake','gavel'].includes(op)
-  return {dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up,down:drop||hand||inStride(x,y,op),run}
+  return {x,y,dx,edge:edge||!!crate&&near(crate.x,crate.y,1.32),up,down:drop||hand||inStride(x,y,op),run}
  }
  let brakeUntil=0,lastStop='',padLift=0
  function padJump(){
@@ -6069,7 +6078,10 @@ function platform(course         ,seed       ,send                              
   if(s.garden&&s.water&&s.stroke)s.v=Math.max(s.v,Math.min(21,Math.sqrt(48*Math.max(0,y-s.y+.45))))
   // Hold a high jump for a tall ledge. The thumb should not have
   // to press twice in the fraction of a second before the apex.
-  if(s.ground&&s.buffer)padLift=Math.min(21,Math.max(Math.abs(footing().dx)>4.5?17:0,Math.sqrt(48*Math.max(0,y-s.y+.44))))
+  if(s.ground&&s.buffer){
+   const step=footing()
+   padLift=Math.min(21,Math.max(Math.abs(step.dx)>4.5?17:0,Math.sqrt(48*Math.max(0,step.y-s.y+.44))))
+  }
  }
  function padAxis(axis       ){
   if(s.ladder||s.travel||s.cart||s.boat||s.loop||s.pair||s.projectile||s.delay)return axis
@@ -6086,17 +6098,31 @@ function platform(course         ,seed       ,send                              
   if(lastStop===key&&s.clock<brakeUntil&&Math.abs(dx)<1.15)return clamp(dx*2-s.vx*.07,-1,1)
   return axis
  }
+ // Use exactly the same takeoff for the strip, pad, arrow and camera.
+ let guide                                                                            
+ function jumpGuide(){
+  return guide&&guide.n===s.n&&guide.phase===s.phase&&!s.picking?guide:undefined
+ }
  function padCues(){
   if(s.belt)return s.belt>=goal()[4] -1.5?['down']:[]
   if(s.ladder||s.travel||s.boat||s.projectile||s.delay)return []
-  const {dx,up,down,run}=footing()
+  const {dx,up,down,run,x,y}=footing()
+  if(s.ground){
+   guide=undefined
+   if(!s.water&&y>s.y+.94){
+    let from=s.x
+    const d=Math.sign(dx)
+    while(Math.abs(x-from)>3.8&&floor(from+d*.55,s.y)===s.y)from+=d*.25
+    guide={from,base:s.y,x:from+clamp(x-from,-4.6,4.6),y,n:s.n,phase:s.phase}
+   }
+  }
   const keys         =[]
   if(Math.abs(dx)>.72||run)keys.push(dx<0?'left':'right')
   if(up)keys.push('up')
   else if(down)keys.push('down')
   return keys
  }
- return {s,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
+ return {s,jumpGuide,padCues,padAxis,padJump,padDown,finish,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,lampGuard,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,releaseJump,down,reveal}
 }
 
 
@@ -6116,6 +6142,8 @@ function sideView(c                         ,g                            ,W    
  const box=quiet(pen.box),line=quiet(pen.line),oval=quiet(pen.oval),draw=quiet(pen.draw),at=quiet(pen.at),text=quiet(pen.text),star=quiet(pen.star),poly=quiet(pen.poly),sunlight=quiet(skyLight)
  const paper=(f                      )=>{if(!still){c.fillStyle=f;c.fillRect(0,0,W,H)}}
  let [goalX,goalY,,move]=goal()
+ const hop=s.paired&&g.jumpGuide()
+ if(hop){goalX=hop.x;goalY=hop.y}
  if(!s.paired&&s.level===2&&!s.phase&&!s.trace){
   const other=task()[3].find(p=>p[3]==='wrong') ;
   goalX=(goalX+other[0])/2;goalY=(goalY+other[1])/2
@@ -7276,7 +7304,24 @@ function sideView(c                         ,g                            ,W    
  // Use the live goal (moving catches, changed lever, refill, alternate ladder).
  const alternatives=task()[3].filter(([,,,m])=>((m==='other'||!s.paired&&m==='wrong')&&!s.phase)||m==='falseBlock'&&op==='bump'&&art!=='brick')
  ;(s       ).origin={u:X(s.x)/W,v:Y(s.y+.9)/H}
- if(s.engaged)(s       ).marker={x:X(gx),y:Y(ty)}
+ if(s.engaged)(s       ).marker=hop?{x:X(hop.from),y:Y(hop.base)}:{x:X(gx),y:Y(ty)}
+ const rim=(x       ,y       ,r       )=>{
+  c.save();c.beginPath();c.ellipse(X(x),Y(y),size*r,size*r*.29,0,0,Math.PI*2)
+  c.shadowColor='#ffb319';c.shadowBlur=9;c.lineWidth=5;c.strokeStyle='#9b5018';c.stroke()
+  c.lineWidth=2.7;c.strokeStyle='#fff7a1';c.stroke();c.restore()
+ }
+ if(hop&&painter){
+  rim(hop.from,hop.base,.78+.09*Math.sin(t*6))
+  rim(hop.x,hop.y,.78)
+  // A small traveling arc, independent of the player's choice of sign.
+  for(let i=0;i<4;i++){
+   const f=(t*.97+i/4)%1
+   const x=X(hop.from+(hop.x-hop.from)*f),y=Y(hop.base+(hop.y-hop.base)*f+Math.sin(f*Math.PI)*1.36+.24)
+   if(y<top+10||x<0||x>W||Math.abs(x-X(s.x))<size*.62&&y>Y(s.y+2.1))continue
+   c.save();c.globalAlpha=Math.sin(f*Math.PI)*.88;c.translate(x,y)
+   painter.prop(c,'coin',size*.44,size*.44,t);c.restore()
+  }
+ }
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
   if(m==='rescue'&&s.paired){
@@ -7302,6 +7347,7 @@ function sideView(c                         ,g                            ,W    
   }
   if(s.hill&&s.paired&&m==='release'&&painter)continue
   if(s.paired&&painter&&m==='echo'){
+   if(!hop)for(let i=s.echo;i<2;i++)rim(x+(i-.5)*.92,y,.4+.06*Math.sin(t*6))
    const right=x<cx+v-3,sign=right?1:-1
    const leap=s.echo?clamp(s.y-y,0,2.6):Math.max(0,Math.sin(t*5))*1.17
    c.save();c.translate(X(x+sign*1.64),Y(y+leap))
@@ -7326,7 +7372,7 @@ function sideView(c                         ,g                            ,W    
    const offset=s.level===2&&Math.abs(u-s.x)<.73&&Math.abs(floor-s.y)<1&&['arrowKey','squareKey','milk','egg','salt','leaves','relic','bread','soup','orange','wheat'].includes(k)?1.69:!lift&&!riding&&Math.abs(u-s.x)<.63&&Math.abs(floor-s.y)<.9&&['leaves','bread','coin','chain','seed','dust','key','apple'].includes(k)?1.74:0
    at(X(treating&&m===op?patient:u),Y(floor+lift+offset),riding?size*.02:scale,()=>draw(k,t))
   }
-  if(!s.trace&&alternatives.length)continue
+  if(hop||!s.trace&&alternatives.length)continue
   if(s.trace&&s.tombs&&['squareKey','arrowKey'].includes(k)&&caption('flecha')){if(caption(k==='arrowKey'?'flecha':'cuadrada')){box(X(u)-34,seen(Y(y+2.1))-14,68,21,shade,5);text(k==='arrowKey'?'flecha':'cuadrada',X(u),seen(Y(y+2.1)),13,cream)};continue}
   const symbol=s.maul&&['waveJump','bossLatch','bounce'].includes(m)?'↑':s.maul&&m==='retreat'?'←':s.maul&&m==='harvest'?'●':['wrong','falseBlock','other'].includes(m)?'×':m==='echo'?'↑↑':m==='dash'||m==='wait'?'●':m==='wrong'||!['land','jump','catch','bounce','walk','push','paint','smash','attract','bump','falseBlock'].includes(m)?'↓':m==='push'?(arg <tx?'←':'→'):'↑';
   text(symbol,X(u),seen(Y(y+(m==='bump'||m==='falseBlock'?3.5:2.3)+.13*Math.sin(t*6))),size*.76,s.climb?cream:shade)
@@ -7366,15 +7412,16 @@ function sideView(c                         ,g                            ,W    
  }
  const dx=op==='toss'?arg :gx;
  if(!s.picking&&(s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),seen(Y(up+(s.carry?3:2.45))),27,cream);
- const px=X(gx),py=Y(aim)
- if(!s.picking&&(s.trace||!alternatives.length)&&!s.belt&&(px<8||px>W-8||py<size||py>H-5)){
-  const dir=Math.atan2(py-H*.5,px-W*.5)
-  const edgeX=clamp(px,24,W-24),edgeY=clamp(py,H*.18,H*.82)
+ const px=hop?X(hop.from):X(gx),py=hop?Y(hop.base+.4):Y(aim)
+ const underPad=hop&&W>H&&py>H*.63&&(px<W*.3||px>W*.7)
+ if(!s.picking&&(s.trace||!alternatives.length)&&!s.belt&&(underPad||px<8||px>W-8||py<size||py>H-5)){
+  const dir=hop?Math.atan2(py-Y(s.y+.4),px-X(s.x)):Math.atan2(py-H*.5,px-W*.5)
+  const edgeX=clamp(px,30,W-30),edgeY=clamp(py,Math.max(top+22,H*.18),H*(hop?.56:.82))
   oval(edgeX,edgeY,20,20,'#102636ed')
   c.save();c.translate(edgeX,edgeY);c.rotate(dir)
   poly('#ffe199',12,0,-7,-9,-3,0,-7,9);c.restore()
  }
- if(!s.picking&&s.trace){
+ if(!s.picking&&!hop&&s.trace){
   c.save();c.setLineDash([8,7]);line('#ffe35d',4,X(s.x),Y(s.y+.6),clamp(X(dx),19,W-19),clamp(Y(ty+.5),H*.22,H*.78));c.restore();
   star(clamp(X(dx),19,W-19),clamp(Y(ty+.5),H*.22,H*.78),12,yellow)
  }
@@ -20271,7 +20318,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(light&&!extra&&!side&&!s.y&&game.pickups.some((p    )=>!p.taken&&p.z>=s.z-.54&&p.z<=s.z+3.4&&Math.abs(p.x-s.x)<.8&&['chest','stump','crate'].includes(p.art))){
    if(!now.press.includes('down'))now.press.push('down')
   }
-  if(onFoot()&&!((hammer()||tremor())&&Math.abs(game.goal()[0]-s.x)<1.2&&Math.abs(game.goal()[1]-s.y)<.95))now.press=game.padCues()
+  if(onFoot()&&!((hammer()||tremor())&&Math.abs(game.goal()[0]-s.x)<1.2&&Math.abs(game.goal()[1]-s.y)<.95)){
+   now.press=game.padCues()
+   if(game.jumpGuide()){now.es='';now.grip=''}
+  }
   if(light&&side&&s.pair)now.press=s.pair===1?['up']:[]
   // Do not ask the player to steer past the landing while in the air.
   // Each of these flights already carries the jump to a fixed mark.
