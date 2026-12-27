@@ -39,7 +39,7 @@ export interface RoadConfig {
   /** The app's painter: the land, the ground and every thing as paintings (art.ts, Painter). Without it the road draws itself. */
   art?: Painter;
   words?: Array<{ es: string; en: string; emoji: string }>;
-  host: PracticeHost & { practice?(id:string,ok:boolean,assisted:boolean):void; recall?(words:string[],weakest:boolean):PortalGate[];pair?(es:string,other:string,met:string[]):PortalOption[]; speak(es: string, how?: Say, done?: () => void, current?: () => boolean): void; sfx(name: SfxName): void; /** everything that is seen and should be heard: the page plays its own recordings (steps, tools, what broke) instead of the few general sounds */ heard?(kind: string, info?: { grip?: string; data?: unknown; side?: boolean }): void;
+  host: PracticeHost & { stripChanged?():void; practice?(id:string,ok:boolean,assisted:boolean):void; recall?(words:string[],weakest:boolean):PortalGate[];pair?(es:string,other:string,met:string[]):PortalOption[]; speak(es: string, how?: Say, done?: () => void, current?: () => boolean): void; sfx(name: SfxName): void; /** everything that is seen and should be heard: the page plays its own recordings (steps, tools, what broke) instead of the few general sounds */ heard?(kind: string, info?: { grip?: string; data?: unknown; side?: boolean }): void;
     /** Is there a recording of this exact line? Full-frame paths only write what can be heard. */
     voiced?(es: string): boolean;
     /** the page shows the instructions itself, piece by piece with pictures: the chapter cards leave their sentence to it */ strip?: boolean };
@@ -425,9 +425,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    const es=tasks[s.n-5][0]
    const option=host.pair!(es,'',[...shownHere]).find(o=>o.right)
    if(option){
-    returning={option,at:wallTime()}
-    spokenAt.set(identity(es),wallTime())
-    say(es)
+    returning={option,es,at:wallTime(),until:wallTime()+9}
+    host.stripChanged?.()
+    speakReturn(returning)
    }
   }
   if(!side&&game.goal())target=game.goal().x
@@ -435,6 +435,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  function teach(){
   if(s.done||extra||gateway||stops.has(s.n)||lesson.n===s.n)return
   const es=game.task()[0]
+  returning=undefined
   lesson.fresh=es!==lesson.es&&!shownHere.has(es)&&!host.knows?.(es)
   lesson.n=s.n;lesson.es=es;lesson.at=seconds
   if(pairs){
@@ -496,7 +497,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const dock=course.id===0,row=dock&&!view
  const steerLane=(x:number)=>x<120?-1:x<240?0:1
  function clear(){thumb=-1;lane=0;left=right=down=jumping=false;target=null;touch.reset();swipes.clear()}
- function pause(){if(fork&&fork.launch<0)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
+ function pause(){returning=undefined;if(fork&&fork.launch<0)fork.pending=-1;running=false;study.hide();cancelAnimationFrame(frame);clear()}
  function resume(){if(!started||running||dead||s.done)return;running=true;if(fork?.age&&fork.launch<0)speakFork();if(gateway)gateway.call();previous=performance.now();frame=requestAnimationFrame(tick)}
  function detour(){
   if(show&&!show.busy()){const inside=!!extra||s.trailStep===6;show.iris(inside||s.trailStep?null:{es:coachTalk.secret,art:['🗝️','⭐']})}
@@ -611,7 +612,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  /** One instruction at a time, always spoken: when it changes, and again when the player seems stuck. */
  function coaching(dt:number){
   if(s.done||show?.busy()||gateway||study.open||fork)return
-  if(returning&&wallTime()-returning.at>=1.24)returning=undefined
+  if(returning&&wallTime()>=returning.until){returning=undefined;host.stripChanged?.()}
   const word=extra?'':game.task()[0],now=cue(extra?extra.tip||'':pathCall(game,side,course.id),word)
   if(!extra&&!near())now.press=now.press.filter(p=>p==='left'||p==='right'||p==='up'&&/Salta/.test(now.es))
   if(pairs&&!extra&&!side){
@@ -937,11 +938,17 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   }
  }
  let blind=false // test hook: skip the drawing to reach a later moment quickly
- let returning:{option:PortalOption,at:number}|undefined
+ type Echo={option:PortalOption,es:string,at:number,until:number}
+ let returning:Echo|undefined
+ function speakReturn(e:Echo){
+  spokenAt.set(identity(e.es),wallTime())
+  e.until=wallTime()+9
+  say(e.es,'word',()=>{e.until=Math.max(e.at+1.24,wallTime())})
+ }
  function ribbon(c:CanvasRenderingContext2D,w:number,h:number){
   if(!returning)return
   const t=(wallTime()-returning.at)/1.24
-  if(t>=1){returning=undefined;return}
+  if(t>=1)return
   const river=course.id===1
   const x=w*.5+(river?-1:1)*Math.sin(t*Math.PI)*Math.min(w*.27,142),y=h*(.32+.27*t),size=Math.min(h*.18,78)
   c.save();c.globalAlpha=Math.min(1,t*8,(1-t)*6)
@@ -1152,10 +1159,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   hint(){
    if(fork){if(running&&fork.age&&fork.launch<0&&!fork.hint&&game.hint()){fork.pending=-1;fork.hint=true;speakFork()}return}
    if(running&&!extra&&!show?.busy()&&!study.open)game.hint()},
-  again(){if(!running||study.open)return;if(fork){if(fork.age&&fork.launch<0)speakFork();return}if(gateway){gateway.call();return}if(!extra)say(game.task()[0]);if(lastCue.es)say(lastCue.es,'task')},
+  again(){if(!running||study.open)return;if(fork){if(fork.age&&fork.launch<0)speakFork();return}if(gateway){gateway.call();return}if(returning){speakReturn(returning);return}if(!extra)say(game.task()[0]);if(lastCue.es)say(lastCue.es,'task')},
   steer(v){if(!running||study.open||show?.busy())return;if(gateway){if(v!==null)gateway.pointer(120+240*(v+1),700,false);return}if(fork){if(v)choose(v>0?1:0);return}if(v===null)thumb=-1;else{thumb=-2;lane=v;target=null}},
   state:()=>({heroX:Math.round(hero.x*(view?view.w/canvas.width:1)),heroY:Math.round(hero.y*(view?view.w/canvas.width:1)),heroK:hero.k*(view?view.w/canvas.width:1),heroH:TALL*hero.k*(view?view.w/canvas.width:1),shield:s.shield+(s.pathShield||0),revive:s.revive,lives:s.lives,maxLives:Math.max(s.stats.lives,s.lives),progress:s.awarded/tasks.length,coins:s.coins-(s.spent||0),shards:s.shards,task:s.n,tasks:tasks.length,portals:marks,picking:!!fork,portal:!!gateway,twoLanes:!!gateway?.two(),waiting:arriving&&!fork,cards:study.open,row,
-   word:extra?'':game.task()[0],known:fork?lesson.fresh||fork.hint||fork.answer>=0:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&lesson.fresh&&(fork?fork.age<1.2:seconds-lesson.at<LESSON),line:fork?'':lastCue.es,card:show?.act()?.es||'',cardArt:show?.act()?.art||0,press:fork?'':lastCue.press.join(' '),grip:fork?'':lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:!fork&&available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
+   word:extra?'':returning?.es??game.task()[0],known:returning?true:fork?lesson.fresh||fork.hint||fork.answer>=0:!!extra||s.phase>0||!!s.trace||!!view&&(!chooses()||lesson.fresh&&seconds-lesson.at<LESSON+1.2),fresh:!extra&&!returning&&lesson.fresh&&(fork?fork.age<1.2:seconds-lesson.at<LESSON),line:fork||returning?'':lastCue.es,card:show?.act()?.es||'',cardArt:show?.act()?.art||0,press:fork?'':lastCue.press.join(' '),grip:fork?'':lastCue.grip,busy:!!show?.busy(),scene:extra?'k' in extra?'secret':'chapter':'',steer:course.id<2&&!(extra&&!('renderStage' in extra)),secret:!fork&&available()&&!show?.busy(),inside:!!extra,hints:extra?0:s.hints}),
   solvePortal:()=>gateway?gateway.solve():null,
   debug:()=>({game,s,cards,stage:()=>extra,portal:()=>gateway,director:show,cue:()=>lastCue,script(main:number[][],stage:number[][]){script={main:main.map(r=>[...r]),stage:stage.map(r=>[...r])}},playing:()=>!!script,blind(v:boolean){blind=v},emptySigns:()=>[...emptySigns],hiddenSigns:(bar?:{left:number,right:number,bottom:number}|null)=>{signLog.watch=true;if(bar!==undefined)signLog.bar=bar;return [...signLog.seen].filter(([t,n])=>n[0]>=12&&n[1]>n[0]*.4).map(([t,n])=>t+' ('+Math.round(100*n[1]/n[0])+'% of '+n[0]+' frames, at '+n[3]+','+n[2]+')')},gesture:()=>gesture,heroLong:()=>TALL*heroSpot.long*(view?view.w/canvas.width:1)})}
 }
