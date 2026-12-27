@@ -1,3 +1,4 @@
+import { vista } from "./distance";
 import { stage } from "../stage";
 import { along, art, fill, floor } from "./paint";
 import { navigate, reading } from "./listening";
@@ -46,13 +47,14 @@ export function rapids(c: GameCtx) {
     ["water", "sunset", "ice", "r-goldtree", "r-palm", "crystal"],
     ["river", "castle", "stepstone", "r-goldtree", "r-sungate", "flowers"],
   ][level - 1];
+  const upstream = vista(["lagoon","jungle","sunset","r03","peaks","cave","desert","night","sunset","castle"][level-1], grow[1], grow[0], .46);
   // A crossing is one named launch and three steering beats. The last
   // crossing is just the leap to the crown above the falls.
   const finish = (c.goal - 1) * 4;
   const v = 758, step = 160;
   // Clear even the tall helmet at the middle launch. Ease the extra
   // separation away in flight so raft contact still lands at v.
-  const launchGap = 53;
+  const launchGap = 119;
   const launchY = v - step - launchGap;
   let complete = 0, stop = 0, shake = 0, paddle = 0, queued = -1;
   const color = ["#0b6980", "#1f6958", "#294477", "#773758", "#251849"][zone];
@@ -291,10 +293,19 @@ export function rapids(c: GameCtx) {
     g.fillRect(0, 0, 720, 1000);
     const drift = view * step + now * 34, wide = stage.r - stage.l + 60;
     const painted = floor(g, water, stage.l - 30, stage.t - 30, wide, stage.b - stage.t + 60, { size: 420, oy: drift, mood: zone });
-    for (let i = 0; i < (painted ? 30 : 76); i++) {
+    for (let i = 0; i < (painted ? 10 : 76); i++) {
       const u = (i * 173) % 730,
         y = 210 + ((i * 91 + view * step + now * (40 + (i % 5) * 12)) % 810);
       line(g, u, y, u + 3, y + 14 + (i % 5) * 6, foam + "4a", 4);
+    }
+    if (painted && rock < finish) {
+      upstream(g, 171, 217, now, true);
+      // A quiet far bank. Keep birds above the first row, clear of the jump.
+      if (call && !flight) {
+        const driftX = ((now * 46 + level * 71) % 940) - 110;
+        for (let j=0;j<3;j++)
+          art(g, Math.sin(now*7+j)>0 ? "dove1" : "dove2", driftX-j*40, 251+j*16+8*Math.sin(now*2+j), 26-j*3, {alpha:.84});
+      }
     }
     // The banks: painted land with rocks, reeds and bushes that travel with the river.
     const shore = painted && [stage.l - 30, 700].every((u, side) => floor(g, land, u, stage.t - 30, side ? stage.r + 30 - 700 : 20 - u, stage.b - stage.t + 60, { size: 420, oy: view * step }));
@@ -342,7 +353,7 @@ export function rapids(c: GameCtx) {
           const w = call.options[(k + 3 - shift) % 3];
           // A lane cursor is not a gold "correct" halo. Keep it beneath the picture.
           if (lane === k && flight < 0.1) {
-            const top = y + 77 + Math.sin(now * 6) * 4;
+            const top = y + 82 + Math.sin(now * 6) * 4;
             for (const d of [-1, 1]) {
               line(g, u + d * 24, top + 18, u, top, "#08355a", 16);
               line(g, u + d * 24, top + 18, u, top, "#acffff", 8);
@@ -350,7 +361,7 @@ export function rapids(c: GameCtx) {
           }
           // Takeoff commits the choice. Fold the badges back into the
           // stones as the runner crosses them. Keep the chosen rim lit.
-          if (flight < 0.1) c.item(g, w, call.mode, u, y, 102, { box: 124, hl: +(c.hintOn && w === call.target) });
+          if (flight < 0.1) c.item(g, w, call.mode, u, y, 117, { box: 126, hl: +(c.hintOn && w === call.target) });
         } else if (y < v) {
           // The upstream course becomes interactive after takeoff. Separate it
           // visually from the three landing stones until the player commits.
@@ -405,10 +416,11 @@ export function rapids(c: GameCtx) {
       for (const d of [-1, 1])
         for (const j of [-1, 1]) line(g, x + d * 92, v - 44 + j * 16, x + d * 111, v - 44, "#fff", 7);
     }
-    if (!wet) runner(g, x, v - 108 * Math.sin(Math.PI * flight) - (ride ? lift : 0), 0, "#18bbb6", { vy: flight ? (flight - 0.5) * 900 : 0 });
+    if (!wet) runner(g, x, v - 108 * Math.sin(Math.PI * flight) - (ride ? lift : 0), 0, "#18bbb6", { size: ride ? 1.16 : 1.35, vy: flight ? (flight - 0.5) * 900 : 0 });
     else for (let i = 1; i <= 4; i++) ring(g, splashX, v, 15 * i + 60 * (1.25 - wet), foam);
     const edge = 989 - (90 * rock) / finish;
-    for (let i = 0; i < 20; i++) oval(g, i * 39, edge + Math.sin(now * 6 + i) * 15, 42, 54, foam);
+    if (!along(g, "wave-front", 360, edge - 44 + 9 * Math.sin(now * 3), 830, 156))
+      for (let i = 0; i < 20; i++) oval(g, i * 39, edge + Math.sin(now * 6 + i) * 15, 42, 54, foam);
     g.restore();
     slab(g, 30, 157, 660, 52, "#102841", 18);
     label(g, "⚑ " + c.progress + " / " + c.goal, 135, 183);

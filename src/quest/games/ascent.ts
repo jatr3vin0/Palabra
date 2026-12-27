@@ -44,6 +44,7 @@ export function ascent(c: GameCtx, radio = false) {
     ["jungle", "r35", "r39"], ["site", "station", "cyber"],
     ["snow", "r31", "r33"], ["palace", "r18", "palgate-p"],
   ][level - 1];
+  const fringe = ["sunflower","reeds","r-goldtree","deadtree","cactus","redrock","r-palm","r-torchpost","snowpine","crystal"][level-1];
   const surface = ["platgrass","platwood","platcloud","platstone","platstone","platsteel","platgrass","platsteel","platsnow","platcloud"][level - 1];
   const enemies = ["bat","e-kite","owlred1","bat","beeplane","e-comet","owlred2","beeplane","e-comet","bat"];
   const vortices = [7,22,37], sentries = [10,25,40];
@@ -433,14 +434,14 @@ export function ascent(c: GameCtx, radio = false) {
   });
   function draw(g: G) {
     const band = Math.min(2, Math.floor(home / 15));
+    // Every flag lifts the climb into a new land.
+    const painted = scene(g, lands[band], climate === 1 || climate === 4 || band === 2 ? climate : 0, { rise: clamp((home + (top - home) * 0.5) / 45 * 3 - band, 0, 1) });
+    if (!painted) {
     const grad = g.createLinearGradient(0, 0, 0, 1000);
     grad.addColorStop(0, band === 0 ? skies[climate] : band === 1 ? "#76508b" : "#131e51");
     grad.addColorStop(1, ["#ffdeac", "#ffba86", "#6ca4c9"][band]);
     g.fillStyle = grad;
     g.fillRect(0, 0, 720, 1000);
-    // Every flag lifts the climb into a new land: hills, the peaks above the clouds, the stars.
-    const painted = scene(g, lands[band], climate === 1 || climate === 4 || band === 2 ? climate : 0, { rise: clamp((home + (top - home) * 0.5) / 45 * 3 - band, 0, 1) });
-    if (!painted) {
     const sunX = climate % 2 ? 135 : 572;
     oval(g, sunX, 324, 85, 85, glow[climate] + "55");
     oval(g, sunX, 324, 66, 66, glow[climate]);
@@ -458,7 +459,17 @@ export function ascent(c: GameCtx, radio = false) {
       oval(g, u + 14, y - 19, 47, 28, "#fff3");
     }
     }
-    for (let i = 0; painted && i < 6; i++) {
+    if (painted) {
+      // The foreground falls away faster than the cloud shelf.
+      const foot = 922 + cam * .76;
+      if (foot < 1260) for (const side of [0,1]) {
+        art(g, fringe, side ? 696 : 20, foot, side ? 260 : 191, {at:1,flip:!!side,rot:.045*Math.sin(t*2+side)});
+        art(g, band ? "rock" : "bush", side ? 631 : 85, foot+28, 124, {at:1,flip:!!side});
+      }
+      const u = (t*58 + level*133) % 980-130;
+      art(g, band===2 ? "r-firefly" : Math.sin(t*8)>0 ? "dove1" : "dove2", u, 426+52*Math.sin(.87*t), 47, {alpha:.64});
+    }
+    for (let i = 0; painted && i < 3; i++) {
       const y = ((i * 247 + cam * 0.45) % 1300) - 120;
       art(g, "cloudy", ((i * 211 + 16 * t) % 980) - 130, y, 60 + (i % 3) * 22, { alpha: 0.4 });
     }
@@ -562,7 +573,7 @@ export function ascent(c: GameCtx, radio = false) {
       art(g, level === 10 ? "r-sungate" : "e-finish", 360, 323, 160 * rise);
       for (let i = 0; i < 5; i++) art(g, "star", 360 + (i - 2) * 94 * rise, 262 - 84 * rise + 14 * (i - 2) ** 2, 58);
     }
-    if (!death) runner(g, x, screen(h), t, "#19bab1", { at: x, vy: ready ? 0 : -v });
+    if (!death) runner(g, x, screen(h), t, "#19bab1", { at: x, size: 1.34, vy: ready ? 0 : -v });
     slab(g, 22, 168, 150, 56, "#142e4b", 20);
     txt(g, "▲ " + top + "/" + summit, 97, 197, 28);
     if (kit) {
@@ -573,7 +584,7 @@ export function ascent(c: GameCtx, radio = false) {
           y = screen(a.h);
         line(g, u, 300, u, y + 8, "#ffffffbb", 4);
         if (Math.abs(u - aim) < 50) ring(g, u, y + 9, 45, "#ffed84");
-        c.item(g, w, w.emoji ? "w2p" : "w2e", u, 300, 96, { hl: +(c.hintOn && w === kit.target) });
+        c.item(g, w, w.emoji ? "w2p" : "w2e", u, 300, 111, { hl: +(c.hintOn && w === kit.target) });
       }
     }
     if (death) txt(g, "↶  ⚑ " + home, 360, 527, 42);
