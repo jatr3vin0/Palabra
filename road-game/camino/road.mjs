@@ -560,13 +560,25 @@ function portal(main    ,gates             ,setup            ,finish         ){
      prop('snow',side*(284+718*q),33+520*q,190+510*q,131+365*q,Math.min(1,u*7,(1-u)*6))
     }
     const wind=1-calm
-    prop('art:r-salt',0,8,wide?244:292,wide?271:379,.38+calm)
+    // One tall crystal advances from the edge of the salt flats.
+    // Keep the landing signs over its shaded face.
+    const near=setup.finale?1:.57
+    c.save();c.filter='hue-rotate(48deg) saturate(1.6)'
+    prop('crystal',-116,112,336*near,487*near,.94)
+    c.restore()
+    prop('art:r-salt',-75,48,207*near,312*near,.76)
+    if(hit)for(const side of [-1,1])for(let j=0;j<3;j++){
+     prop('gem',-117+side*flight*(149+j*61),-162+flight*288-beat*(76+46*j),63,78,1-flight,side*flight*5)
+    }
     prop('cast:esperanza',wide?197:133,25,148,217,.4+calm,0,true)
     for(let j=0;j<13;j++){
      const u=(j/13+s.t*.21)%1
      const dx=(u-.5)*(FW+542)
      prop('cloud',dx,30-53*(j%5)+21*Math.sin(7*u+j),386,181,wind*(.54+.18*gust),-.17)
     }
+    const dusk=c.createLinearGradient(0,y-25,0,y+354)
+    dusk.addColorStop(0,'#19123e00');dusk.addColorStop(.66,'#241049b0');dusk.addColorStop(1,'#2d1b5a27')
+    c.fillStyle=dusk;c.fillRect(L,y-25,FW,379)
     for(let j=0;j<5;j++){
      const plant=setup.finale?Math.min(1,Math.max(0,score-j)):0
      const pole=(j-2)*(wide?216:127)
@@ -7522,6 +7534,24 @@ function sideView(c                         ,g                            ,W    
  }
  if(s.paired&&painter&&!s.picking){
   const [gx,gy,k,m]=goal()
+  if(s.level===28&&k==='bag'&&X(gx)>-size&&X(gx)<W+7*size){
+   for(let j=0;j<5;j++){
+    const f=((t*.67+j*.127)%1)
+    c.save();c.translate(X(gx-7+7*f),Y(4.6+Math.sin(f*Math.PI)*1.76))
+    c.globalAlpha=Math.min(1,8*f,8*(1-f));painter.prop(c,'coin',size*.55,size*.55,t);c.restore()
+   }
+  }
+  if(s.roofs&&k==='gust'&&m==='guard'){
+   const end=hop?.from??gx,base=hop?.base??gy
+   for(let j=0;j<5;j++){
+    const f=(t*.65+j/5)%1
+    const u=X(end+(s.x-end)*(1-f))
+    if(u<0||u>W)continue
+    c.save();c.translate(u,Y(base+1.21+Math.sin(f*8)*.62))
+    c.rotate(5*f);c.globalAlpha=Math.sin(f*Math.PI)*.85
+    painter.prop(c,'feather',size*.65,size*.79,t);c.restore()
+   }
+  }
   if(s.level===12&&k==='barrel'&&m==='serve'&&X(19)>-3*size&&X(19)<W+size){
    const f=(t*.46)%1,up=Math.min(1,f*1.24)
    rim(19,0,.82+.18*Math.sin(t*5))
@@ -7561,7 +7591,7 @@ function sideView(c                         ,g                            ,W    
    if(y<top+10||x<0||x>W||Math.abs(x-X(s.x))<size*.62&&y>Y(s.y+2.1))continue
    c.save();c.globalAlpha=Math.sin(f*Math.PI)*.88;c.translate(x,y)
    const boot=s.maul&&goal()[2]==='shield'
-   const token=boot?'boot':s.palace&&move==='guard'?'pants':(s.level===13&&move==='drink'||s.trial&&goal()[2]==='hospital')?'droplet':'coin'
+   const token=s.inn&&goal()[2]==='gust'?'shield':boot?'boot':s.palace&&move==='guard'?'pants':(s.level===13&&move==='drink'||s.trial&&goal()[2]==='hospital')?'droplet':'coin'
    const width=size*(boot||token==='pants'?.65:.44)
    if(boot){c.rotate((i%2?1:-1)*.21);c.scale(hop.x<hop.from?-1:1,1)}
    painter.prop(c,token,width,width,t);c.restore()
@@ -8358,6 +8388,12 @@ function vista(c                         ,g                       ,W       ,H   
  if(s.pushing)place(s.x,0,1.5,1.2,()=>draw(s.crossing&&s.n===12||s.flowers&&s.n===4||s.woods&&s.n===7?'statue':s.ravine?'rock':s.meadow?'boards':'crate'));
  if(s.saltRoad&&s.paired&&painter){
   const wind=g.wind()
+  const near=.54+Math.min(1,s.n/23)
+  const ridge=Math.ceil((z-17)/96)*96+15
+  place(-3.35,0,ridge-z,near,()=>{
+   c.save();c.filter='hue-rotate(48deg) saturate(1.6)'
+   painter .prop(c,'crystal',181,331,t);c.restore()
+  })
   // Lean the painted pennants with the same gust that moves his feet.
   for(let i=Math.floor(z/12)*12;i<z+34;i+=12){
    const side=i%24?1:-1

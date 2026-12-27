@@ -1226,6 +1226,24 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  }
  if(s.paired&&painter&&!s.picking){
   const [gx,gy,k,m]=goal()
+  if(s.level===28&&k==='bag'&&X(gx)>-size&&X(gx)<W+7*size){
+   for(let j=0;j<5;j++){
+    const f=((t*.67+j*.127)%1)
+    c.save();c.translate(X(gx-7+7*f),Y(4.6+Math.sin(f*Math.PI)*1.76))
+    c.globalAlpha=Math.min(1,8*f,8*(1-f));painter.prop(c,'coin',size*.55,size*.55,t);c.restore()
+   }
+  }
+  if(s.roofs&&k==='gust'&&m==='guard'){
+   const end=hop?.from??gx,base=hop?.base??gy
+   for(let j=0;j<5;j++){
+    const f=(t*.65+j/5)%1
+    const u=X(end+(s.x-end)*(1-f))
+    if(u<0||u>W)continue
+    c.save();c.translate(u,Y(base+1.21+Math.sin(f*8)*.62))
+    c.rotate(5*f);c.globalAlpha=Math.sin(f*Math.PI)*.85
+    painter.prop(c,'feather',size*.65,size*.79,t);c.restore()
+   }
+  }
   if(s.level===12&&k==='barrel'&&m==='serve'&&X(19)>-3*size&&X(19)<W+size){
    const f=(t*.46)%1,up=Math.min(1,f*1.24)
    rim(19,0,.82+.18*Math.sin(t*5))
@@ -1265,7 +1283,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    if(y<top+10||x<0||x>W||Math.abs(x-X(s.x))<size*.62&&y>Y(s.y+2.1))continue
    c.save();c.globalAlpha=Math.sin(f*Math.PI)*.88;c.translate(x,y)
    const boot=s.maul&&goal()[2]==='shield'
-   const token=boot?'boot':s.palace&&move==='guard'?'pants':(s.level===13&&move==='drink'||s.trial&&goal()[2]==='hospital')?'droplet':'coin'
+   const token=s.inn&&goal()[2]==='gust'?'shield':boot?'boot':s.palace&&move==='guard'?'pants':(s.level===13&&move==='drink'||s.trial&&goal()[2]==='hospital')?'droplet':'coin'
    const width=size*(boot||token==='pants'?.65:.44)
    if(boot){c.rotate((i%2?1:-1)*.21);c.scale(hop.x<hop.from?-1:1,1)}
    painter.prop(c,token,width,width,t);c.restore()

@@ -425,13 +425,25 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
      prop('snow',side*(284+718*q),33+520*q,190+510*q,131+365*q,Math.min(1,u*7,(1-u)*6))
     }
     const wind=1-calm
-    prop('art:r-salt',0,8,wide?244:292,wide?271:379,.38+calm)
+    // One tall crystal advances from the edge of the salt flats.
+    // Keep the landing signs over its shaded face.
+    const near=setup.finale?1:.57
+    c.save();c.filter='hue-rotate(48deg) saturate(1.6)'
+    prop('crystal',-116,112,336*near,487*near,.94)
+    c.restore()
+    prop('art:r-salt',-75,48,207*near,312*near,.76)
+    if(hit)for(const side of [-1,1])for(let j=0;j<3;j++){
+     prop('gem',-117+side*flight*(149+j*61),-162+flight*288-beat*(76+46*j),63,78,1-flight,side*flight*5)
+    }
     prop('cast:esperanza',wide?197:133,25,148,217,.4+calm,0,true)
     for(let j=0;j<13;j++){
      const u=(j/13+s.t*.21)%1
      const dx=(u-.5)*(FW+542)
      prop('cloud',dx,30-53*(j%5)+21*Math.sin(7*u+j),386,181,wind*(.54+.18*gust),-.17)
     }
+    const dusk=c.createLinearGradient(0,y-25,0,y+354)
+    dusk.addColorStop(0,'#19123e00');dusk.addColorStop(.66,'#241049b0');dusk.addColorStop(1,'#2d1b5a27')
+    c.fillStyle=dusk;c.fillRect(L,y-25,FW,379)
     for(let j=0;j<5;j++){
      const plant=setup.finale?Math.min(1,Math.max(0,score-j)):0
      const pole=(j-2)*(wide?216:127)

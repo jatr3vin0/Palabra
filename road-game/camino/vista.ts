@@ -607,6 +607,12 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
  if(s.pushing)place(s.x,0,1.5,1.2,()=>draw(s.crossing&&s.n===12||s.flowers&&s.n===4||s.woods&&s.n===7?'statue':s.ravine?'rock':s.meadow?'boards':'crate'));
  if(s.saltRoad&&s.paired&&painter){
   const wind=g.wind()
+  const near=.54+Math.min(1,s.n/23)
+  const ridge=Math.ceil((z-17)/96)*96+15
+  place(-3.35,0,ridge-z,near,()=>{
+   c.save();c.filter='hue-rotate(48deg) saturate(1.6)'
+   painter!.prop(c,'crystal',181,331,t);c.restore()
+  })
   // Lean the painted pennants with the same gust that moves his feet.
   for(let i=Math.floor(z/12)*12;i<z+34;i+=12){
    const side=i%24?1:-1
