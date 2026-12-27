@@ -13,7 +13,7 @@ async function check(b,id) {
       q.closeAll();
       q.play(id,undefined,undefined,1);
     },id);
-    await p.waitForFunction(()=>__quest.engine.gate?.open && !document.querySelector("[data-page]"));
+    await p.waitForFunction(()=>__quest.session() && (!__quest.engine.gate || __quest.engine.gate.open) && !document.querySelector("[data-page]"));
     await p.evaluate(()=>{
       const e=__quest.engine, scene=e.scene;
       window.log={downs:0,ups:0,cancels:0};

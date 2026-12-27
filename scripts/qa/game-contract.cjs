@@ -143,9 +143,15 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       return ask.apply(this, args);
     };
     const answer = c.answer;
+    const evidence = [];
     c.answer = function (...args) {
       const hp = this.lives + this.shield + this.revive;
       const unseen = this.curStage === 0;
+      // A fixed board can have fewer live choices than it had when drawn.
+      // One last remaining match is legitimate. Missing evidence is not.
+      const offered = args[5] ?? this.boards.get(args[3] ?? this.cur)?.options.length;
+      if (!Number.isInteger(offered) || offered < 1) throw Error("Missing choice count " + id + " level " + level);
+      evidence.push(offered);
       resolved = true;
       answer.apply(this, args);
       if (!args[0]) {
@@ -1116,6 +1122,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       wrong: c.wrong,
       penalties,
       rounds,
+      evidence,
       seconds: Math.round(realtime ? c.t : frames / 60),
       ...(!pass && { state: debug() }),
     };
