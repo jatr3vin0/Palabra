@@ -38,6 +38,7 @@ const PAINT = ["#e2574c", "#2f9fd0", "#3fae6a", "#c77ae0", "#e08a2e", "#d64f8a"]
 type Wagon = {
   s: string;
   picture: string;
+  labelX: number;
   x: number;
   y: number;
   row: number;
@@ -149,7 +150,7 @@ export const frases: GameDef = mission({
         return icon;
       };
       tiles = shuffle(cars).map((s, i) => ({
-        s, picture: picture(s),
+        s, picture: picture(s), labelX: 0,
         x: 0,
         y: 0,
         row: Math.floor(i / 2),
@@ -239,6 +240,7 @@ export const frases: GameDef = mission({
     function wagon(g: G, q: Wagon, x: number, y: number, w: number, dim = false) {
       const h = Math.min(92, w * 0.46),
         k = w / 200;
+      q.labelX = x;
       if (fill(g, "wagon", x - w * 0.55, y - h * 1.62, w * 1.1, h * 1.72)) { // the word stands on its side board
         if (dim) { g.save(); g.globalAlpha *= 0.6; slab(g, x - w * 0.5, y - h * 1.6, w, h * 1.55, "#0c1430", 8); g.restore(); }
         slab(g, x - w * 0.485, y - h * 1.58, w * 0.97, 9 * k + 3, dim ? "#20263f" : q.color, 4);
@@ -253,7 +255,8 @@ export const frases: GameDef = mission({
         g.font = "900 40px system-ui";
         const room = w * 0.82 - badge;
         const size = Math.min(46 * Math.max(0.62, k), (room * 40) / Math.max(1, g.measureText(q.s).width));
-        text(g, q.s, x + badge / 2, center, size, dim ? "#dbe2ff" : "#4a2430", dim ? "#1a2038" : "#ffffff");
+        q.labelX = x + badge / 2;
+        text(g, q.s, q.labelX, center, size, dim ? "#dbe2ff" : "#4a2430", dim ? "#1a2038" : "#ffffff");
         return;
       }
       for (const j of [-1, 1]) {
@@ -571,7 +574,7 @@ export const frases: GameDef = mission({
         const q = tiles.find((a) => !a.used && a.s === words[filled]);
         if (q && cooling <= 0 && wait <= 0) hook(q);
       },
-      dbg: () => ({ cursor, words, tiles: tiles.map((q) => ({ s: q.s, used: q.used, x: q.x, y: q.y - labelOffset })), filled, wait, cooling, danger, round, age: c.t - called }),
+      dbg: () => ({ cursor, words, tiles: tiles.map((q) => ({ s: q.s, used: q.used, x: q.labelX, y: q.y - labelOffset })), filled, wait, cooling, danger, round, age: c.t - called }),
     };
   },
 });

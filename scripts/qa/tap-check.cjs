@@ -319,8 +319,40 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
                 : null;
             }, id);
             if (o) {
+              if (id === "carriles") await p.evaluate(() => {
+                // navigate() captures a card on pointerdown. Its follow
+                // callback commits steering in the next update, not in the
+                // pointer handler. Inspect that exact update.
+                window.forkTouch = null;
+                document.addEventListener("pointerdown", ev => {
+                  const c = __quest.session(), scene = c.scene, tick = scene.update;
+                  const lane = (W.opts.indexOf(W.t) + scene.dbg().shift) % 3 - 1;
+                  const t = c.t;
+                  scene.update = function (...args) {
+                    scene.update = tick;
+                    tick.apply(this, args);
+                    const {locked, z} = scene.dbg();
+                    window.forkTouch = {lane, locked, t, z, node: ev.target.tagName};
+                  };
+                }, { once: true });
+              });
               await p.touchscreen.tap(o.x, o.y);
               taps++;
+              if (id === "carriles") {
+                // The fork is up to 480 river units ahead. One touch must
+                // commit now and carry through the fork without a second tap.
+                // A throttled renderer advances at most 50 ms per frame.
+                const touch = await (await p.waitForFunction(() => window.forkTouch, null, { timeout: 1500 })).jsonValue();
+                if (touch.locked !== touch.lane) throw Error("Uncommitted " + JSON.stringify(touch));
+                const started = touch.t;
+                await p.waitForFunction(t => {
+                  const c = __quest.session();
+                  return W.ans.length || c.over || (c.t - t) * c.speed > 5.5;
+                }, started, { timeout: 18000 });
+                if (await p.evaluate(() => W.ans.length !== 1))
+                  throw Error("Expected one answer from one committed fork touch");
+                break;
+              }
             }
             await p.waitForTimeout(id === "simon" ? 1200 : 2200);
           }
