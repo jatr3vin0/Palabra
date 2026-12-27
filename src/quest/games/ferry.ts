@@ -182,6 +182,7 @@ export function ferry(c: GameCtx, radio = false) {
     }
     sheltered = false;
     call = radio ? c.round(stops.length) : undefined;
+    if (call) stops.length = call.options.length;
     fly = stops[Math.floor(Math.random() * stops.length)];
     cool = 0;
     queued = undefined;

@@ -62,7 +62,7 @@ const roster = [
 const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
 if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
 
-async function play({ id, level, test, pack, lane = 1, floor, realtime = false, replay = false, fresh = false }) {
+async function play({ id, level, test, pack, lane = 1, floor, realtime = false, replay = false, fresh = false, lesson = false }) {
   const q = window.__quest;
   const engine = q.engine;
   const pad = {
@@ -89,8 +89,12 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     choices = 0,
     rounds = 0,
     options;
+  const shown = new Set(), found = new Set();
   let heard = [];
+  let freeAt = 0, longestPlay = 0, asking = false;
   proto.round = function (...args) {
+    if (!asking) longestPlay = Math.max(longestPlay, this.t - freeAt);
+    asking = true;
     const r = round.apply(this, args);
     if (
       (!fresh && this.curStage === 0) ||
@@ -98,6 +102,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       (pool && !pool.includes(r.target))
     )
       throw Error("Invalid learned fixture or options");
+    if (lesson && [r.target,...r.options].some(w=>!shown.has(w.es))) throw Error("Untaught round "+JSON.stringify([r.options.map(w=>w.es),...shown]));
     options = r.options;
     heard = [];
     target = r.options.indexOf(r.target);
@@ -106,7 +111,27 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     return r;
   };
   try {
-    if (replay) {
+    if (lesson) {
+      q.fresh(0);
+      q.setRoute(level < 6 ? 0 : 39);
+      q.save().muted=true;
+      window.study=true;
+      const old=q.session();
+      if(id==="aventura") q.pickLevel(Math.floor((level-1)/4),(level-1)%4,undefined,false);
+      else q.launch(id,undefined,undefined,level);
+      const until=performance.now()+13000;
+      while(q.session()===old && performance.now()<until) {
+        await new Promise(r=>setTimeout(r,300));
+        const card=document.querySelector("[data-word]");
+        if(card){shown.add(card.dataset.word);card.click();}
+        const ask=document.querySelector("[data-now]")?.dataset.now;
+        const pick=[...document.querySelectorAll("[data-find]")].find(b=>b.dataset.find===ask);
+        if(pick){found.add(ask);pick.click();}
+        document.querySelector("[data-skip]")?.click();
+      }
+      window.study=false;
+      if(!shown.size || shown.size>4 || found.size!==shown.size || q.session()===old) throw Error("Lesson failed "+JSON.stringify([[...shown],[...found]]));
+    } else if (replay) {
       const prev = q.session();
       const retry = [...document.querySelectorAll("button")].find((b) => b.textContent.includes("Otra vez"));
       if (!retry) throw Error("Missing replay");
@@ -145,6 +170,7 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
     const answer = c.answer;
     const evidence = [];
     c.answer = function (...args) {
+      if (lesson && !shown.has((args[3] ?? this.cur)?.es)) throw Error("Untaught answer");
       const hp = this.lives + this.shield + this.revive;
       const unseen = this.curStage === 0;
       // A fixed board can have fewer live choices than it had when drawn.
@@ -154,6 +180,8 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       evidence.push(offered);
       resolved = true;
       answer.apply(this, args);
+      freeAt = this.t;
+      asking = false;
       if (!args[0]) {
         if (fresh && unseen) {
           if (hp !== this.lives + this.shield + this.revive) throw Error("First meeting cost a life");
@@ -1122,6 +1150,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
       wrong: c.wrong,
       penalties,
       rounds,
+      ...(lesson && {shown:[...shown]}),
+      longestPlay: +longestPlay.toFixed(2),
+      qpm: +(60 * rounds / c.t).toFixed(2),
       evidence,
       seconds: Math.round(realtime ? c.t : frames / 60),
       ...(!pass && { state: debug() }),

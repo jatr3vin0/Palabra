@@ -34,7 +34,7 @@ import { ALL_WORDS, BY_ID, pictureOf, wordsForVillage, type Word } from "./words
 const SHOOTERS = new Set(["invasores", "selva", "zona", "misiles", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"]);
 import { T, chestLine, touchLine } from "./spoken";
 import { Help } from "./Help";
-import { armorWord, lessonFor, readyPhrases, type Lesson } from "./lesson";
+import { armorWord, distinct, lessonBank, roadVocabulary, lessonFor, readyPhrases, type Lesson } from "./lesson";
 import { uiEn } from "./ui-en";
 import { JourneyPanel, PlayPicture } from "./JourneyPanel";
 import { Meet, SentenceCard } from "./Meet";
@@ -42,7 +42,7 @@ import { say, Told } from "./Told";
 import { emoReady } from "./emo";
 import { isNew } from "./srs";
 import { pieces } from "./gloss";
-import { canTravelOn, commit, flushMastery, cefrNow, metCount, markSeen, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, type Gear } from "./store";
+import { canTravelOn, commit, flushMastery, cefrNow, metCount, introduceForm, startRoadBank, rec, record, resetAll, route, S, setNoNew, stageOf, stationProgress, type Gear } from "./store";
 import { MATERIALS, MAX_TIER, PIECES, gift, tierOf, upgradable } from "./armor";
 import { pilgrimLook, SKINS, platesNow } from "./draw";
 import { sound, soundLog } from "./sound";
@@ -277,7 +277,7 @@ export function QuestApp(): ReactNode {
   useEffect(() => { music(place); }, [place]);
   useEffect(() => { if (screen === "result") stay(); }, [screen]); // there is something to lose now
   const lost = useRef<string | null>(null); // the game he has just lost: the words that beat him are shown once more
-  const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1, told = false) => {
+  const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1, told = false, fixture = false) => {
     const e = eng.current, def = GAME_BY_ID[id];
     if (!e || !def) return;
     if (id === "frases") readyPhrases();
@@ -304,7 +304,7 @@ export function QuestApp(): ReactNode {
       prompt: (p) => setPrompt(p),
       hud: (h) => setHud(h),
       finish: (r) => settle(id, r),
-    }, focusRef.current, level);
+    }, focusRef.current, level, def.exam || fixture ? undefined : lessonBank(id, focusRef.current));
   }, [openSession, settle]);
 
   /** A game of a stop, at a level. */
@@ -325,9 +325,7 @@ export function QuestApp(): ReactNode {
     if (lesson) {
       roadRef.current = k; setBarrier(null); setDialog(null); setPicker(false); setResult(null);
       loadPaths().catch(() => {});
-      // The first lesson reserves the order slots for controls. After they're learned,
-      // ask the engine once for the normal road lesson, just as on a return visit.
-      setMeet({ lesson, go: () => startPath(k, !lesson.basics.length || !S().basics) });
+      setMeet({ lesson, go: () => startPath(k, true) });
       return;
     }
     commit();
@@ -337,6 +335,7 @@ export function QuestApp(): ReactNode {
     e.session = null; e.swipe = false; e.setScene(null);
     setCurGame(pathId(k));
     setScreen("play");
+    startRoadBank(roadVocabulary(k));
     openSession(pathId(k), false);
     setPathRun((o) => ({ k, n: (o?.n ?? 0) + 1 }));
   }, [openSession]);
@@ -453,16 +452,21 @@ export function QuestApp(): ReactNode {
     } else if (S().gender) goHub();
     else { e.setScene(fullView(new TitleScene())); setScreen("title"); }
     (window as unknown as { __quest: unknown }).__quest = {
-      music: musicState, copyNow: () => { commit(); flushMastery(); return copyNow(); }, play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true), launch: startGame, hub: goHub, engine: e,
+      music: musicState, copyNow: () => { commit(); flushMastery(); return copyNow(); }, play: (id: string, focus?: Word[], mission?: Mission, level?: number) => startGame(id, focus, mission, level, true, true), launch: startGame, hub: goHub, engine: e,
       session: () => e.session, solve: () => (e.session?.scene ?? e.scene)?.solve?.(), save: S,
       scene: () => e.scene, games: GAMES.map((g) => g.id), silenced: () => [...silenced], captions, tell: say, gear: giveGear, fresh: (at: number) => { resetAll(); resetEngage(); Object.assign(S(), { gender: "boy", route: at, cross: true, basics: at ? 1 : 0 }); for (let i = 0; i < at; i++) for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } commit(); }, known: (id: string) => !isNew(rec(id)), met: (line: string) => pieces(line).map((p) => [p.es, p.word ? (isNew(rec(p.word.id)) ? 0 : 1) : 2]), plates: platesNow, sounds: soundLog, words: ALL_WORDS, ready: () => e.ready,
       arrive: (i: number) => arrive(i), learn: (i: number) => { for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } hub.current?.refresh(); }, villages: VILLAGES, stations: STATIONS, route: () => route(), openStation: (i: number) => { hub.current?.setFrozen(true); setStation(i); }, travel: (k: number) => { startRoad(k); },
-      pickLevel: (w: number, n: number, focus?: Word[], told = true) => { sel.world = w; sel.level = n; levelPicked.current = true; setWorldMap(false); startGame("aventura", focus, undefined, w * LEVELS_PER_WORLD + n + 1, told); },
+      pickLevel: (w: number, n: number, focus?: Word[], told = true) => { sel.world = w; sel.level = n; levelPicked.current = true; setWorldMap(false); startGame("aventura", focus, undefined, w * LEVELS_PER_WORLD + n + 1, told, told); },
       unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().route = 40; hub.current?.setRoute(40); },
       engage: (k: string, v?: string) => {   // QA hook (scripts/ui-audit.cjs): open each engagement screen
         if (k === "album") setAlbum(true); else if (k === "league") setLeague(true); else if (k === "parent") setParent(true); else if (k === "rest") setRest(true);
         else if (k === "village") enterVillage(v ?? VILLAGES[0].id); else if (k === "nochest") setChestQ([]); else if (k === "shop") setShop((v as Gear) ?? true); else if (k === "palace") { enterPalaceRef.current(v as Place); if (!v) palace.current?.skip(); } else if (k === "gate") { S().palace = undefined; enterPalaceRef.current(); } else if (k === "bakery") setBakery(true); else if (k === "camino") setPath(true); else if (k === "missions") setMissionsOpen(true); else if (k === "settings") setSettings(true); else if (k === "picker") setPicker(true);
         else if (k === "forge") setForge({ piece: PIECES[0].id, tier: 2 }); else if (k === "cross") setCross("story"); else if (k === "celeste") setCeleste(true); else if (k === "barrier") setBarrier(0);
+        else if (k === "practice") {
+          const items = distinct(ALL_WORDS, 7);
+          introduceForm(items.pop()!);
+          setMeet({lesson: {id: "practice", basics: [], items: items.slice(0, Number(v)), again: false, how: []}, go: () => {}});
+        }
         else if (k === "world") setWorld(true); else if (k === "teach") { const l = lessonFor("parejas"); if (l) setMeet({ lesson: l, go: () => {} }); }
         else if (k === "letter") setLetter(true); else if (k === "daily") setDaily({ days: 3, coins: 20, chest: true, rested: true, weeks: 3, weekReset: false });
         else if (k === "chest") { setScreen("result"); setChestQ([{ type: "chest", kind: v === "camp" ? "camp" : "milestone", reason: "qa" }]); }
@@ -612,8 +616,9 @@ export function QuestApp(): ReactNode {
       {/* HOW TO PLAY, heard before the first plays: fills the whole phone, upright and sideways */}
       {meet && <Meet key={meet.lesson.id + meet.lesson.items.map((w) => w.id).join()} lesson={meet.lesson} onExit={() => { setMeet(null); (meet.exit ?? goHub)(); }}
         onMet={(w) => {
-          if (stageOf(w.id) === 0) {
-            markSeen(w.id);
+          const first = stageOf(w.id) === 0;
+          introduceForm(w);
+          if (first) {
             if (!/^ord-/.test(w.id) && !(/[ ]/.test(w.es) && /^ph-/.test(w.id))) onAnswer(w.id, true, { game: meet.lesson.id, meet: true });
           }
           commit();

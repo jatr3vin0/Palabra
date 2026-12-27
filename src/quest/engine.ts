@@ -459,7 +459,7 @@ export class Session implements GameCtx {
   private done = false;
   private practiced = new Map<string, Practiced>();
 
-  constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null, public level = 1) {
+  constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null, public level = 1, private readonly taught?: Word[]) {
     const p = def.exam ? perks() : playPerks();
     this.speed = this.calm = def.exam ? 1 : p.slow;
     this.lives = this.maxLives = def.exam ? 3 : p.lives;
@@ -484,6 +484,7 @@ export class Session implements GameCtx {
   }
   /** The words in play: a village's words when the child came from one, otherwise everything unlocked. */
   pool(): Word[] {
+    if (this.taught) return this.taught;
     return this.focus && this.focus.length >= 5 ? this.focus : pool();
   }
   picPool(): Word[] {
@@ -516,7 +517,8 @@ export class Session implements GameCtx {
   round(n: number, o: { mode?: Mode; speak?: boolean; from?: Word[] } = {}): Round {
     // The last few targets rest, so one word is never asked every other question (a missed word still returns soon after).
     const avoid = this.recent.slice(-4);
-    const all = o.from ?? this.pool(), now = all.filter((w) => !w.emoji || picHere(w.emoji)); // a word whose picture is still on its way waits a little, unless it would be missed
+    const subset = o.from && this.taught ? o.from.filter(w => this.taught!.some(t => t.id === w.id && t.es === w.es)) : o.from;
+    const all = subset && (subset.length >= n || !this.taught) ? subset : this.pool(), now = all.filter((w) => !w.emoji || picHere(w.emoji)); // a word whose picture is still on its way waits a little, unless it would be missed
     const src = now.filter((w) => w.emoji).length >= n + 6 ? now : all;
     const pics = src.filter((w) => w.emoji);
     const asked = o.mode === "w2p" || o.mode === "p2w";

@@ -13,6 +13,8 @@ export type Card = {
   right: number; wrong: number; // lifetime counts
   lapses: number; // times it fell back after being learned
   streak: number; // consecutive correct answers
+  lesson?: string[]; // Exact spoken forms introduced before play, including orders sharing an infinitive.
+  practiceChoices?: number;
   ear?: boolean; // identified by hearing it without a hint
   printMisses?: number;
   parked?: boolean; // shown, waiting for a place in practice

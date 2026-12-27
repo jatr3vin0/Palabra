@@ -24,7 +24,7 @@ export const parejas: GameDef = mission({
   goal: 12,
   theme: "sunset",
   make(ctx) {
-    const level = ctx.level, rank = tier(ctx), pairs = 3 + rank;
+    const level = ctx.level, rank = tier(ctx), pairs = Math.min(3 + rank, ctx.pool().length);
     const land = ["lagoon", "water", "sea", "r09", "ruins", "snow", "cave", "waterworks", "r33", "deep"][level - 1];
     const relic = ["r-seashell", "e-anchor", "turtle", "e-lifering", "key", "icerock", "crystal", "r-bigwave", "jellyfish", "chest"][level - 1];
     const gems = ["gemblue", "gemgreen", "gemviolet", "gemorange", "gemred", "gemyellow"];
@@ -1751,7 +1751,7 @@ export const bandejas: GameDef = mission({
     const land = ["r02", "r37", "water", "r39", "station", "snow", "mine", "cyber", "volcano", "palace"][level - 1];
     const surface = ["wood", "meadow", "river", "brick", "metal", "snow", "cave", "night", "lava", "marble"][level - 1];
     const vehicle = ["cart", "r-hayrack", "r-sailwhite", "r-windmill", "loco", "snowpine", "minecart", "truck", "r-torchpost", "r-sungate"][level - 1];
-    const stock = level < 3 ? 3 : level < 6 ? 4 : 5;
+    const stock = Math.min(ctx.pool().length, level < 3 ? 3 : level < 6 ? 4 : 5);
     const timer = [1, 1, 1];
     ctx.goal = Math.ceil(ctx.goal / 3) * 3;
     ctx.manualEnd = true;

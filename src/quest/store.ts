@@ -105,6 +105,14 @@ export function rec(id: string): Rec {
 // The lesson is opened once before each game, including games with no new items.
 let activity = "", road = false, recent: string[] = [], warmAnswers = 0;
 let board: string[] = [];
+// Bound when the path actually starts, never while the cards are being read.
+// A path with its own fixed portals can use this same list for the whole run.
+let roadBank: readonly Word[] | null = null;
+export function startRoadBank(words: Word[]): void {
+  roadBank = words.filter(introduced);
+}
+export function roadChoices(): readonly Word[] { return roadBank ?? []; }
+
 /** Games with multiple targets can supply the final, possibly reshuffled board. */
 export function noteBoard(options: Word[]): void {
   board = options.map(w => TWIN[w.id] ?? w.id);
@@ -112,6 +120,7 @@ export function noteBoard(options: Word[]): void {
 export function beginPractice(id: string, onRoad: boolean): void {
   activity = onRoad ? "camino" : id;
   road = onRoad;
+  roadBank = null;
   board = [];
   const last = Object.values(M()).reduce((t,c) => Math.max(t, c.last || 0), 0);
   if (last && Date.now() - last >= 7 * 86400e3) {
@@ -181,11 +190,35 @@ export function record(id: string, correct: boolean, assisted = false, choices?:
   saveMastery();
 }
 /** A clean first listen-and-find can unlock type without grading the lesson. */
+export function practiceChoice(id: string, choices: number, clean: boolean): void {
+  const m = M(), key = TWIN[id] ?? id;
+  if (!m[key]) return;
+  m[key] = { ...rec(key), practiceChoices: choices };
+  if (clean && choices >= 2) recognized(id);
+  else saveMastery();
+}
 export function recognized(id: string): void {
   const m = M(), key = TWIN[id] ?? id;
   if (!m[key]) return;
   m[key] = { ...rec(key), ear: true, printMisses: 0 };
   saveMastery();
+}
+// Scoring, captions and in-game previews must never create this evidence.
+export function introduced(w: {id: string; es: string}): boolean {
+  return !!M()[TWIN[w.id] ?? w.id]?.lesson?.includes(w.es);
+}
+export function introduceForm(w: Word): void {
+  markSeen(w.id);
+  if (introduced(w)) return;
+  const c = rec(w.id);
+  M()[TWIN[w.id] ?? w.id] = { ...c, lesson: [...(c.lesson ?? []), w.es] };
+  saveMastery();
+}
+export function lessonRoom(): number {
+  if (noNew || warmAnswers) return 0;
+  const cards = Object.keys(M()).filter(k => BY_ID[k]).map(rec);
+  if (cards.some(c => c.refresh)) return 0;
+  return Math.max(0, roomForPractice(cards, Date.now()) - cards.filter(c => c.parked).length);
 }
 export const byEar = (id: string) => rec(id).ear === true;
 /** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */
@@ -320,6 +353,10 @@ let noNew = false;
 /** Review-only stops (the Arbour, Beulah…): the engine asks only words already learned. */
 export function setNoNew(v: boolean): void { noNew = v; }
 export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = []): Word[] {
+  if (road && roadBank) {
+    const eligible = from.filter(w => roadBank!.some(t => t.id === w.id && t.es === w.es));
+    from = eligible.length >= n ? eligible : [...roadBank];
+  }
   const long = from.some(w => /[.!?]$/.test(w.es)) ? 40 : 22;
   const fits = from.filter(w => w.es.length <= long);
   const known = fits.filter(w => !isNew(rec(w.id)));

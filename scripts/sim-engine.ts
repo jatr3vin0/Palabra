@@ -1,7 +1,7 @@
 // Regression checks for the real store, including saves made before due dates.
 import assert from "node:assert/strict";
 import { GAMES } from "../src/quest/games";
-import { lessonFor, readyPhrases } from "../src/quest/lesson";
+import { distinct, roadVocabulary, lessonBank, lessonFor, readyPhrases } from "../src/quest/lesson";
 import { GAP, isNew, learned, newCard, review } from "../src/quest/srs";
 import { ALL_WORDS } from "../src/quest/words";
 import * as st from "../src/quest/store";
@@ -88,11 +88,21 @@ for (const game of GAMES) for (let level=1; level<=10; level++) {
   if (game.id === "frases") readyPhrases(() => true);
   const l = lessonFor(game.id);
   assert(l,game.id);
-  assert(l.items.length <= 6);
-  for (const w of l.items) st.markSeen(w.id);
+  assert(l.items.length <= 4);
+  for (const w of l.items) st.introduceForm(w);
+  const opening = lessonBank(game.id);
+  assert.equal(opening.length,4,game.id);
+  assert(opening.every(w=>l.items.some(o=>o.es===w.es)),game.id);
+  assert.equal(st.pickWords(4,opening).length,4,game.id);
   if (game.id === "frases") continue; // separate sentence pool
   const n = game.id === "parejas" ? 3+Math.floor((level-1)/3) : game.id === "conecta" || game.id === "bandejas" ? 5 : 3;
-  const board = st.pickWords(n);
+  // Also check the full-size later board after a second lesson.
+  if (n>4) {
+    const more = lessonFor(game.id);
+    assert(more && more.items.length<=4);
+    for (const w of more.items) st.introduceForm(w);
+  }
+  const board = st.pickWords(n,lessonBank(game.id));
   assert.equal(board.length,n);
   assert(!isNew(st.rec(board[0].id)),game.id);
   if (["parejas","conecta","bandejas"].includes(game.id)) assert(board.every(w => !isNew(st.rec(w.id))), game.id);
@@ -131,10 +141,12 @@ for (const w of words.slice(0,12)) st.record(w.id,true,false,2);
 assert(!st.rec(b).refresh); assert.equal(st.rec(b).challenge,false);
 st.beginPractice("examen_a0",false); st.record(b,true,false,2);
 assert.equal(st.rec(b).challenge,true); assert(learned(st.rec(b)));
+for(const w of words.slice(0,12)) st.introduceForm(w);
 for (const gap of [7,60]) {
   clock += gap*GAP[2];
+  // This is the returning-player case. Their first lesson preceded the gap.
   const lesson = lessonFor("simon")!;
-  assert(lesson.again); assert.equal(lesson.items.length,3);
+  assert(lesson.again); assert.equal(lesson.items.length,4); // all four Simón pads must now be reintroduced
   assert(lesson.items.every(w=>w.emoji && !isNew(st.rec(w.id)) && st.stageOf(w.id)===0));
   for (const w of lesson.items) st.markSeen(w.id);
   const first = st.pickWords(4)[0];
@@ -172,3 +184,20 @@ st.beginPractice("examen_a0",false);
 st.record(a,true,false,4,true);
 assert(!st.byEar(a));
 console.log("Passed listening before reading, three misses, persistence and exam isolation");
+
+// Only check the shared path selector here. Private portal layouts need a separate play-through.
+for (let k=0;k<40;k++) {
+  st.resetAll(); st.S().route=k; if(k) st.S().basics=1;
+  const l=lessonFor("camino-"+(k+1),{road:k})!;
+  const shown=[...l.basics,...l.items];
+  assert(shown.length<=6 && shown.length>=2,"path "+k);
+  assert.equal(distinct(shown,6).length,shown.length,"path clash "+k);
+  shown.forEach(st.introduceForm);
+  st.startRoadBank(roadVocabulary(k));
+  for (let i=0;i<10;i++) {
+    const board=st.pickWords(3);
+    assert.equal(board.length,3);
+    for(const w of board) assert(shown.some(t=>t.es===w.es),"unknown path choice "+k);
+  }
+}
+console.log("Passed 40 path lesson budgets and shared draws");
