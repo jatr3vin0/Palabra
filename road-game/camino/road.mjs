@@ -3255,7 +3255,7 @@ function world(kind       ,...args      ){
 }
 /** The app's painter (src/quest/roadart.ts there): the land, the ground, the ledges and every thing as one painted world, side view and road view alike. With it the 3D layer rests. */
                          
-                              
+                                           
                                                                          
                                                                              
                                                             
@@ -9107,7 +9107,7 @@ function drawPassage(c                         ,g                           ,mai
 // the road keeps a half-finished hunt intact across exits and re-entry.
 function treasureHunt(main    ,signal                    ,finish         ){
  const id=main.level
- const art=painter?.treasure?.(id)??'star'
+ const prizes=[0,1,2].map(n=>painter?.treasure?.(id,n)??'star')
  const s={x:1.3,y:0,v:0,t:0,push:0,ground:true,held:false,won:0,buffer:0,glow:0}
  const treasure=()=>main.bonusCoins||0
  const wave=()=>[0,1,2].find(n=>(treasure()&(3<<(2*n)))!==(3<<(2*n)))??3
@@ -9202,7 +9202,7 @@ function treasureHunt(main    ,signal                    ,finish         ){
     const a=t*1.8+j*1.257
     star(tx+Math.cos(a)*u*.92,ty+Math.sin(a)*u*.89,u*(.08+.048*Math.cos(t*6+j)),'#fff7aa')
    }
-   prize(art,tx,ty,u*1.54)
+   prize(prizes[wave()],tx,ty,u*1.54)
   }
   if(s.held||s.glow)light(x,y-u,u*1.75,'#85ffffbc')
   at(x,y,u*.015,()=>{
