@@ -620,7 +620,13 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(s.dive||under){s.v=-5;s.y=Math.max(0,s.y-5*dt)}
    else if(s.stroke){s.v-=10*dt;s.y+=s.v*dt}
    else{s.y=Math.min(s.water,s.y+dt*3.5);s.v=0}
-  }else{s.v-=24*dt;s.y+=s.v*dt}
+  }else{
+   s.v-=24*dt
+   // Open the coat on the way down. Releasing the hand restores a
+   // normal fall, so the next roof is reachable with a short tap too.
+   if(s.paired&&s.roofs&&s.helmet&&op==='guard'&&k==='gust'&&hold&&s.v< -1.9)s.v=-1.9
+   s.y+=s.v*dt
+  }
   const base=s.water?(s.dive||s.y<s.water-.1?0:Math.max(s.water,floor(s.x,old))):floor(s.x,old);
   s.ground=s.v<=0&&s.y<=base;
   if(s.ground){s.y=base;s.v=s.jumps=0}

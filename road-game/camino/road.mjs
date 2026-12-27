@@ -6032,7 +6032,13 @@ function platform(course         ,seed       ,send                              
    if(s.dive||under){s.v=-5;s.y=Math.max(0,s.y-5*dt)}
    else if(s.stroke){s.v-=10*dt;s.y+=s.v*dt}
    else{s.y=Math.min(s.water,s.y+dt*3.5);s.v=0}
-  }else{s.v-=24*dt;s.y+=s.v*dt}
+  }else{
+   s.v-=24*dt
+   // Open the coat on the way down. Releasing the hand restores a
+   // normal fall, so the next roof is reachable with a short tap too.
+   if(s.paired&&s.roofs&&s.helmet&&op==='guard'&&k==='gust'&&hold&&s.v< -1.9)s.v=-1.9
+   s.y+=s.v*dt
+  }
   const base=s.water?(s.dive||s.y<s.water-.1?0:Math.max(s.water,floor(s.x,old))):floor(s.x,old);
   s.ground=s.v<=0&&s.y<=base;
   if(s.ground){s.y=base;s.v=s.jumps=0}
@@ -7726,6 +7732,12 @@ function sideView(c                         ,g                            ,W    
    c.save();c.translate(X(x),Y(s.y-.7+.3*Math.sin(u*Math.PI)))
    c.rotate(.14*(1-u));painter.prop(c,'wagon',size*3.25,size*1.88,t);c.restore()
   }
+ }
+ if(s.roofs&&s.paired&&s.helmet&&art==='gust'&&painter){
+  const open=!s.ground&&s.v<0
+  c.save();c.translate(X(s.x-s.dir*.47),Y(s.y+.52));c.scale(s.dir,1)
+  c.rotate(open?-1.08:.15*Math.sin(7*t))
+  painter.prop(c,'coat',size*(open?2.24:1.09),size*1.71,t);c.restore()
  }
  const up=s.y+(s.cart?.36:0) // in a cart he stands a little higher, and what he carries goes up with him
  at(X(s.x),Y(up),size*.014*s.body,()=>{if(doze)c.rotate(.36*doze*s.dir);if(s.water&&s.y<2.8)c.rotate(s.dir*.98);if(s.travel&&s.vehicle==='slide')c.rotate(.53);if(s.bow&&!waving())c.rotate(s.dir*.49);c.scale(s.dir*(s.ground?1:1-.005*Math.abs(s.v)),1+.005*Math.abs(s.v));if(s.ghost)c.globalAlpha=.45;if(!robe(c,s))draw('runner',s.ground&&Math.abs(s.vx)>.1?t:0)});
@@ -19989,6 +20001,16 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  if(rhythm)for(const w of lessonIds)ids.set(w.es,w.id)
  let playTime=0,turnWords         =[],exitHits=0
  const interval=course.id===3?17.8:18
+ let added=0
+ // A learner may spend longer on a climb than a clean run. Keep the
+ // last pair for the exit. Each extra pair must be old, spaced and
+ // already tried. Leave a slot for a missed landing.
+ function lateReview(){
+  if(turns.length!==1||added>=2||tasks.length-s.awarded<(side?3:4)||deck.length<7)return
+  const pair=deck.filter(w=>shownHere.has(w)&&count(w)<3&&!recent.includes(identity(w))&&!turns[0].includes(w)&&!cooldown(w))
+   .sort((a,b)=>Number(missedWords.has(b))-Number(missedWords.has(a))||count(a)-count(b)).slice(0,2)
+  if(pair.length===2){turns.unshift(pair);added++}
+ }
  // Match each course's native distance to eight stretches of action.
  const actionRate=[
   1,1.06,1.21,1.052,1.136,1.271,1.193,1.184,1.068,1.064,
@@ -20058,7 +20080,15 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  // themselves are the budget for mistakes. No hidden accuracy test.
  const refill=refillByEar(s,course.id,pairs)
  if(rhythm)s.answerHearts=s.lives
- const credit=()=>{if(!rhythm)refill()}
+ let heardRight=0
+ const credit=()=>{
+  if(!rhythm){refill();return}
+  // Longer sets with review words can earn back one mistake.
+  const reward=++heardRight===(course.id<30?6:9)||(course.id<5&&added===2&&heardRight===12)
+  if(reward&&runCount===8&&deck.length>6&&s.answerHearts<s.stats.lives){
+   s.answerHearts++;s.lives++;host.sfx('good')
+  }
+ }
  if(pairs||fieldMode(course.id))s.engaged=true
  let cards                                         
  // Portals: one word from the host's own list at every section change (see portal.ts). The path itself stands still meanwhile.
@@ -20179,7 +20209,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     if(finale&&(exitHits<2||!s.lives)){endAttempt();return}
    }
    arriving=!rhythm&&!finale;flash=warm=0;arrival=0;easing=0;before=place();shelter(1.6)
-   if(finale&&side){game.finish();return}
+   if(finale&&side){
+    if(s.awarded===tasks.length){game.finish();return}
+    s.finishAfterFlight=false
+   }
    if(view&&(finale||rhythm)){
     // Dissolve the last painted frame over the road, including the mid-flight return.
     if(finale)flash=1
@@ -20800,6 +20833,15 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     if(b.move==='toss')now.press=Math.abs(s.x-b.x)<1?[...keys,'down']:keys
    }
   }
+  // Special actions used to replace the direction cue entirely.
+  // Show the missing lane even on the first obstacle or after a turn.
+  if(rhythm&&!side&&!extra&&course.id>=2&&!s.arena&&game.goal()){
+   const b=game.goal(),dx=b.x-s.x
+   if(b.z+s.n*length-s.z<4.6&&Math.abs(dx)>.84&&!(b.move==='eitherRail'&&Math.abs(s.x)<.68)){
+    now.press=now.press.filter(p=>p!=='left'&&p!=='right')
+    now.press.push(dx<0?'left':'right')
+   }
+  }
   // Chests and breakable props can stand beyond the last task.
   // Signal the hand on approach and keep it lit while blocked.
   if(light&&!extra&&!side&&!s.y&&game.pickups.some((p    )=>!p.taken&&p.z>=s.z-.54&&p.z<=s.z+3.4&&Math.abs(p.x-s.x)<.8&&['chest','stump','crate'].includes(p.art))){
@@ -20928,8 +20970,10 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(view&&flash<.6)flash+=Math.max(0,ms-previous)/1000
   if(show?.busy()){const dt=clamp((ms-previous)/1000,0,.05);previous=ms;acc=0;show.step(dt);paint();if(!show.busy()){before=place();shelter(1)}frame=requestAnimationFrame(tick);return}
   if(rhythm&&turnWords.length&&!fork&&!gateway&&!s.done)ask(turnWords.shift() )
-  if(rhythm&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&turns.length>1&&playTime>=interval
-    &&((side?s.ground&&!s.travel:!s.y)||playTime>=19.15)&&!s.delay){
+  const ready=rhythm&&!extra&&!gateway&&!fork&&!s.done&&s.awarded<tasks.length&&playTime>=interval
+    &&((side?s.ground&&!s.travel:!s.y)||playTime>=19.15)&&!s.delay
+  if(ready&&turns.length===1&&playTime<19.3)lateReview()
+  if(ready&&turns.length>1){
    const group=turns.shift() 
    if(turns.length===3&&group.every(w=>shownHere.has(w))&&deck.length>=4){
     enterFlight(host.recall (group,false),false)
@@ -20938,6 +20982,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     ask(turnWords.shift() )
    }
   }
+  // A slow climb must not force a long wait for the last questions.
+  // The remaining physical obstacles are still played to the finish.
+  if(ready&&!fork&&!gateway&&turns.length===1&&playTime>=19.25)recallFlight()
   if(light&&!finalFlight&&!extra&&!gateway&&s.awarded===tasks.length&&!s.done)recallFlight()
   if(!gateway&&!extra&&stops.has(s.n)&&!s.done)openGateway()
   if(gateway){
@@ -21039,9 +21086,14 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
     const dx=game.goal().x-s.x
     if(Math.abs(dx)<1.05&&(!move||move*dx>0))move=clamp(dx*3-s.vx*.07,-1,1)
    }
+   // Give a late release a small catch at the target, as for a throw.
+   if(rhythm&&!side&&!extra&&course.id>=2&&!s.arena&&game.goal()){
+    const b=game.goal(),dx=b.x-s.x
+    if(b.z+s.n*length-s.z<3.6&&Math.abs(dx)<.9&&move*dx>0)move=clamp(dx*3-s.vx*.07,-1,1)
+   }
    // The two drumheads trade sides. Carry the rebound across even
    // when a player releases the arrow between the two jumps.
-   if(drum()&&s.phase&&thumb===-1&&!axis)move=clamp((game.goal().x-s.x)*3-s.vx*.07,-1,1)
+   if(drum()&&thumb===-1&&!axis)move=clamp((game.goal().x-s.x)*3-s.vx*.07,-1,1)
    // Tapes store the resolved physics axis for each step. Running a
    // second idle thumb over it also brakes the hero at every ledge.
    if(script){play();if(!script)break}
