@@ -57,6 +57,7 @@ Round two · All 80 films reviewed. Seed 7 with recorded movement, fresh saves a
 - Spelling mismatch already gone in this build. The road form is kept for the voice and the canonical ID for both presentation and grading. The dictionary comparison now finds 120 differences including *fútbol*. In-memory link and store check with road-words passed all 976 presentations, 976 safe tries and 1,952 scored outcomes. A pending refresher at stage zero is taught safely. Road outcomes now pass the engine’s two-choice credit.
 - B4 fixed. Deliberately dropped below *camino*. The old arrow pointed up at the flag. The new one points left above the thumb, then rings and rising coins show where to jump. The camera and controls share that step. The object order waits. Two rings count down partner jumps. Recovery tests from below passed on 04, 07, 31, 33 and 34, as did their five landscape learner runs.
 - Stopped recordings on 03, 04, 07, 31, 33 and 34 already gone in 2a7cba99. The idle pad was braking a second time during recorded input. The earlier 34 failures became 80/80 complete timed runs (207.31–235.55 s). Manual recovery is a separate concern.
+- Last three and B2 fixed. Reproduced the waiting coins. Compare canonical IDs, retain blocked questions for a later section and choose a ready word after every landing. The landscape learner heard *mucho gusto* at one gate only, with no six-second cue gaps. All four shared roads passed both hearing and matching checks.
 
 ### Round three · Eight journeys before the independent review
 

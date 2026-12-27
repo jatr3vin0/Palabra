@@ -173,7 +173,7 @@ async function trip(){
     const last=new Map([...reports.filter(a=>a[2]!==null).map(([f,id,ok])=>[f,words.find(w=>w.id===id)?.es,ok]),...gateOutcomes].sort((a,b)=>a[0]-b[0]).map(([,w,ok])=>[w,ok]))
     // Capture a diagnostic only after the last input.
     const {s,game}=run.debug(),where=[s.n,s.phase,s.x,s.y,s.z,game.goal(),s.stopReason]
-    return {...stopWalk(),where,lessons,charges,gateLessons,timeline,noise,gateOutcomes,reports,seconds:F/20,lives:run.state().lives,at:run.state().task,right:words.filter(w=>last.get(w.es)).length,total:words.length,help:link.config.help}
+    return {...stopWalk(),where,lessons,repeats,charges,gateLessons,timeline,noise,gateOutcomes,reports,seconds:F/20,lives:run.state().lives,at:run.state().task,right:words.filter(w=>last.get(w.es)).length,total:words.length,help:link.config.help}
    })
    const memory=await p.evaluate(()=>sessionStorage.getItem('word-images'))
    fs.writeFileSync(path.join(out,id+'-'+(k+1)+'.save'),JSON.stringify({memory,storage:await p.context().storageState()}))

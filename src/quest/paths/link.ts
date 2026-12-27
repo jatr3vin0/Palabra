@@ -222,7 +222,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
       .map(({ w }) => ({ right: w === target, ready: () => picWanted(w.emoji), failed: () => picReady(w.emoji) && !picWanted(w.emoji), paint: (c: CanvasRenderingContext2D, x: number, y: number, size: number) => emoji(c, w.emoji, x, y, size, false) }));
     // a word of this road was shown a moment ago: it is asked, not shown again, and it is a real answer
     const fresh = !own && stage === 0;
-    return { es: target.es, fresh, written: stage >= 2, options, answer: (ok) => { if (ok) missed.delete(target.id); else missed.add(target.id); answered(target, ok, fresh); } };
+    return { id: target.id, es: target.es, fresh, written: stage >= 2, options, answer: (ok) => { if (ok) missed.delete(target.id); else missed.add(target.id); answered(target, ok, fresh); } };
   };
  /** A whole portal: first two words the road has just shown (the least known first), then one the engine wants back. */
   const gates = (met: string[]): PortalGate[] => {
@@ -244,7 +244,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
     return queue.flatMap(target => {
       if (!isPic(target.emoji)) {
         const options = written(target);
-        return options.length === 2 ? [{es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}] : [];
+        return options.length === 2 ? [{id: target.id, es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}] : [];
       }
       const choices = [target];
       for (const w of [...seen, ...familiar].map(w => ({w, draw: Math.random()})).sort((a,b) => a.draw-b.draw).map(e => e.w)) {
@@ -256,7 +256,7 @@ export function linkPath(k: number, words: string[], leave: () => void, pathWord
         right: w.id === target.id, ready: () => picWanted(w.emoji), failed: () => picReady(w.emoji) && !picWanted(w.emoji),
         paint: (c: CanvasRenderingContext2D,x: number,y: number,size: number) => drawPic(c,w.emoji,x,y,size),
       }));
-      return [{es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}];
+      return [{id: target.id, es: target.es, fresh: false, written: false, options, answer: (ok: boolean) => answered(target,ok,false)}];
     });
   };
   const p = playPerks(), s = S(), look: HeroLook = { who: s.gender ?? "boy", skin: SKINS[s.skin] ?? SKINS[1], stage: s.stage, gear: (s.gear ?? {}) as Record<string, number> };

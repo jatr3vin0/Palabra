@@ -10,14 +10,17 @@ if(require.main===module){
 exports.install=({policy,seed})=>{
  const run=__path.run,host=__path.link.config.host
  const choices=window.decisions=[],reports=window.reports=[],memory=new Map()
- window.gateOutcomes=[];window.lessons=[];window.gateLessons=[];window.charges=[]
+ window.sequence=[];window.repeats=[];window.gateOutcomes=[];window.lessons=[];window.gateLessons=[];window.charges=[]
  // Gates and signs send their sounds directly, outside the footsteps
  // and action events. Keep those sounds in the film and the voice check.
  const sfx=host.sfx
  host.sfx=name=>{noise.push([F,name]);return sfx(name)}
  for(const method of ['gates','recall']){
   const make=host[method]
-  if(make)host[method]=(...args)=>make(...args).map(g=>({...g,answer(ok){window.gateOutcomes.push([F,g.es,ok]);if(g.fresh){gateLessons.push(F);if(!ok)checkFree(g.es)}g.answer(ok)}}))
+  if(make)host[method]=(...args)=>make(...args).map(g=>({...g,answer(ok){const id=g.id||g.es
+   if(sequence.slice(-3).includes(id))repeats.push([F,g.es,sequence.slice(-3)])
+   sequence.push(id)
+   window.gateOutcomes.push([F,g.es,ok]);if(g.fresh){gateLessons.push(F);if(!ok)checkFree(g.es)}g.answer(ok)}}))
  }
  const wallet=()=>{const {lives,shield,answerHearts}=run.debug().s;return [lives,shield,answerHearts].join('/')}
  // The virtual clock can run several seconds in one microtask. Take
@@ -30,13 +33,14 @@ exports.install=({policy,seed})=>{
  host.practice=(id,ok,hint)=>{
   if(!ok)checkFree(id)
   if(attempt){choices.push([F,...attempt]);attempt=null}
-  lessons.push([F,id,ok,hint])
+  sequence.push(id);lessons.push([F,id,ok,hint])
   practice(id,ok,hint)
  }
  const report=host.report
  let attempt
  host.report=(...a)=>{
   if(a[1]!==null&&attempt){choices.push([F,...attempt]);attempt=null}
+  if(a[1]!==null)sequence.push(a[0])
   reports.push([F,...a]);report(...a)
  }
  const sig=(url,x,y)=>[url.match(/s(\d+)\.webp/)?.[1],Math.round(x),Math.round(y)].join('/')
@@ -171,14 +175,14 @@ exports.test=async(p,k,o,policy,errs)=>{
    scores.set(es,pair)
   }
   const delta=[...scores].filter(([,v])=>v[0]||v[1])
-  return {delta,charges,missingShow,f:F,won:d.s.done&&s.lives>0,lives:s.lives,n:s.task,total:s.tasks,word:s.word,gateErrors:gateOutcomes.filter(e=>!e[2]),missing:words.filter(w=>!decisions.some(([,es])=>es===w.es)).map(w=>w.es),decisions:decisions.length,reports:contacts.length,mismatch,wrong:gateOutcomes.filter(e=>!e[2]).length+graded.filter(e=>e[2]===false).length,unmatched:window.unmatched}
+  return {delta,repeats,charges,missingShow,f:F,won:d.s.done&&s.lives>0,lives:s.lives,n:s.task,total:s.tasks,word:s.word,gateErrors:gateOutcomes.filter(e=>!e[2]),missing:words.filter(w=>!decisions.some(([,es])=>es===w.es)).map(w=>w.es),decisions:decisions.length,reports:contacts.length,mismatch,wrong:gateOutcomes.filter(e=>!e[2]).length+graded.filter(e=>e[2]===false).length,unmatched:window.unmatched}
  })
  if(process.env.TRACE)console.log(await p.evaluate(()=>[reports.filter(a=>a[2]!==null&&!decisions.some(b=>b[0]===a[0])).slice(0,3),decisions,window.gateOutcomes,window.gatesSeen,window.hits,__path.run.debug().s.lastMiss,noise.filter(a=>/wrong|heart|impact/i.test(a[1])).slice(-10)]))
  if(rotate){
   console.log('ROTATE',turns.join(','))
   for(const turn of ['jump','portal','finale'])if(!turns.includes(turn))errs.push('missed rotation at '+turn)
  }
- const ok=!r.charges.length&&!r.missingShow.length&&!r.mismatch.length&&!r.delta.length&&!errs.length&&!r.unmatched&&r.reports===r.decisions&&(policy==='match'?r.won&&!r.gateErrors.length&&!r.missing.length&&r.decisions===r.total&&!r.wrong:r.wrong>0&&(k<2||!r.won&&r.lives<=0))
+ const ok=!r.repeats.length&&!r.charges.length&&!r.missingShow.length&&!r.mismatch.length&&!r.delta.length&&!errs.length&&!r.unmatched&&r.reports===r.decisions&&(policy==='match'?r.won&&!r.gateErrors.length&&!r.missing.length&&r.decisions===r.total&&!r.wrong:r.wrong>0&&(k<2||!r.won&&r.lives<=0))
  console.log(k+1,o,process.env.SEED,policy,ok?'PASS':'FAIL',ok?[r.decisions,r.wrong,r.lives]:JSON.stringify([r,errs.slice(0,2)]))
  if(!ok){await p.screenshot({path:(process.env.OUT||'.')+'/fail-'+[k,o,policy,process.env.SEED,r.n].join('-')+'.png'});process.exitCode=1}
 }
