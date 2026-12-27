@@ -4,6 +4,7 @@
  */
 import { setClock, E, resetEngage, dayKey } from "../src/quest/engage/state";
 import { setRng, openChest, maybeDrop, rollGoldenHour, addMiles, craft } from "../src/quest/engage/rewards";
+import { STATIONS, stationWords } from "../src/quest/stations";
 import { init, startSession, reportWordUse, reportMilestone, endSession, setProgress } from "../src/quest/engage/director";
 import { use, derive, stateIndex, blank } from "../src/quest/engage/mastery";
 import { earn, view, ensureLeague } from "../src/quest/engage/league";
@@ -88,7 +89,11 @@ const fresh = () => { resetEngage(); setRng(rngSeed(1)); t = new Date(2026, 11, 
 // 16 — camp bar: a typical session fills 60–90 % of it
 { fresh(); const per = 10 * CFG.miles.perCorrect + CFG.miles.perWin + 3 * CFG.miles.perStar, three = per * 3; ok(three >= CFG.miles.campBar * 0.6 && three <= CFG.miles.campBar * 1.0, "3 wins ≈ 60–100 % of the camp bar", `${three}/${CFG.miles.campBar}`); }
 // 17 — sets
-{ fresh(); const p = setProgress(1); ok(p.total > 100 && p.have === 0, "a station's set starts empty (silhouettes)", `${p.have}/${p.total}`); }
+{ fresh(); const sets = STATIONS.map((_, i) => setProgress(i));
+  ok(sets.every((s,i) => s.have === 0 && s.total === stationWords(i).length && (s.total === 0) === [17,39].includes(i + 1)), "every station starts with the exact empty set");
+  ok(sets[1].total === 33, "opening practice set has its 33 entries");
+  const p = sets.reduce((a,b) => a.total > b.total ? a : b);
+  ok(p.total > 100 && p.have === 0, "a station's set starts empty (silhouettes)", `${p.have}/${p.total}`); }
 // 18 — warm-up: during the first minute no overdue/trouble word ambushes the player (when confident words exist); afterwards they come back
 { const cards: Record<string, ReturnType<typeof newCard>> = {}, pool = ids.slice(0, 60); let T0 = 0;
   for (const id of pool.slice(0, 30)) { let c = newCard(); for (let i = 0; i < 6; i++) { T0 += 1; c = review(c, true, T0 * 864e5 * 3); } cards[id] = c; }       // confident words (box ≥ 2)
