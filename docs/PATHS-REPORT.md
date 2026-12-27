@@ -941,6 +941,9 @@ The sketches, five-word endings and twelve answers below date from before the ow
 - The iPhone speaker worked on a normal WebKit tap. Pausing the real *derecha* recording mid-play reproduced a delayed replay beyond the 1.9 s test limit. A deliberate tap can now release a stalled word. Repeated taps coalesce and a replay still works during the leap. The speaker lights while the voice is active. The exact cause on the owner's phone is unconfirmed.
 - WebKit decoded 976/976 road entries and 4,994/5,000 bank entries with no silent files. *Derecha* is 696 ms, −21 dB RMS. This tests signal and delivery, not the pronunciation of every recording.
 
+- The key on road 1 put the child next to a small plant without showing how to pull it. The other 39 used the same hidden instruction system. The app now has a six-star hunt in every room. Run and jump through three moving pairs, then open the chest with the hand. The return arrow keeps the catches. Completion pays 6 + 12 coins once and returns automatically. No word or heart is at stake. The old standalone routes remain available in their original player.
+- The floor is higher in the key rooms and their controls are shorter. In WebKit the gap is 50 CSS pixels at 338 × 582 and 22 at 741 × 323. Two pointers changing directions used to let the first release cancel the second. The latest finger owns the pad now. All 80 room simulations passed (normal and slower enemies, including re-entry).
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |

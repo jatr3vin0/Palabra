@@ -330,6 +330,14 @@ function word(g: G, said: string, x: number, y: number, size: number): void { co
 export function warmRoad(road: number, most = 6000): Promise<void> {
   const [ledge, ground] = EARTH[road] ?? ["platgrass", "earth"], run = RUN[road], first = [`bg/${landOf(road)}`, ...(run ? [`bg/ter-${run[0]}`, `bg/ter-${run[1]}`] : [`bg/ter-${ground}`]), `art/${ledge}`, ...Object.values(ROOMS[road] ?? {}).map((n) => `bg/${n}`)];
   const all = ["road/signs", ...first, ...(USED[road] ?? []).flatMap((k) => { const a = THINGS[k]; return a ? [`${a[0]}/${a[1]}`] : k === "signal" ? ["art/r-signalred", "art/r-signalgreen"] : []; })], beside = run ? new Set(Array.from({ length: 236 }, (_, i) => [-1, 1].map((d) => (EDGE[road]?.(i * 3, d) || [""])[0])).flat().filter((n) => n.startsWith("art:"))) : [], end = Date.now() + most;
+  // The key can be opened on a runner as well as on a platform road.
+  const prize = treasure(road);
+  for (const k of ["chest", "star", "bigKey", "crown", "coin", prize]) {
+    const a = THINGS[k];
+    if (a) artPic(`${a[0]}/${a[1]}`);
+  }
+  if (prize.startsWith("art:")) artPic("art/" + prize.slice(4));
+  artPic(`bg/ter-${ground}`);
   if (!run) all.push("art/r-ladder"); if (road === 36 || road === 21) all.push("art/stalagmite"); if (road === 27) all.push("art/crystal"); for (const n of LANE[road] ?? []) if (/^[a-z]+$/.test(n)) all.push(`bg/ter-${n}`); if (LANE[road] || road === 29) all.push("art/edge-lava", "art/edge-earth", "art/wave-front");
   if ([4,17,19,20,23,27,29,34,35,38].includes(road)) all.push("road/venda", "art/r-jug");
   if ([16,18,21,22,24,25,30,32,33,36].includes(road)) all.push("road/venda");
@@ -401,5 +409,6 @@ export function revealProp(g: G, k: string, size: number): boolean {
   g.restore();
   return ok;
 }
-export const roadPainter = { prop, thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit, face, rift, shaft, spike, lane, wave, knows, word };
+const treasure = (road: number) => "apple fish coin crystal firefly bread feather star shield art:r-drop gem balloon star carrot key grape shield lamp crown dragon fish crystal bread balloon key apple gem moon grape sheep shield feather dove lamp bell butterfly flower heart dove crown".split(" ")[road];
+export const roadPainter = { treasure, prop, thing, back, far, slab, pool, band, mist, edge, walled, wall, solid, ladder, jet, pit, face, rift, shaft, spike, lane, wave, knows, word };
 export type RoadPainter = typeof roadPainter;

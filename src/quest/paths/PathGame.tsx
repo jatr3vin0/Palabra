@@ -134,7 +134,9 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   const from = STATIONS[k], to = STATIONS[Math.min(k + 1, STATIONS.length - 1)];
   const wide = size.w > size.h, share = (n: number) => `${(n / Math.max(1, st?.tasks ?? 1)) * 100}%`;
   // Thumb-sized: a fifth of the phone's width each, all of the ground under the hero's feet.
-  const u = wide ? Math.max(76, Math.min(104, size.h * 0.29)) : Math.max(72, Math.min(112, (size.w - 34) * 0.235)), tall = wide ? u : Math.min(u * 1.24, size.h * 0.155);
+  const u = wide ? Math.max(76, Math.min(104, size.h * 0.29)) : Math.max(72, Math.min(112, (size.w - 34) * 0.235)), tall = st?.scene === "secret"
+    ? Math.max(56, Math.min(u * (wide ? .84 : 1.1), size.h * (wide ? .239 : .135)))
+    : wide ? u : Math.min(u * 1.24, size.h * 0.155);
   const lit = (p: string) => !!st && !st.portal && st.press.split(" ").includes(p), hold = lit("hold");
   const playing = !!st && !st.portal && !st.cards && !st.busy && !paused, pads = !!st && !st.cards && !paused; // the buttons stay in place through a change of scene, and a thumb that is held down keeps holding
   const act = pads && st.portal ? "✋" : st?.grip || "✋";
@@ -156,8 +158,10 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
   /** One pad under the left thumb: slide from side to side without lifting it. Path 1 has a middle: straight on. */
   const zones = st?.portal ? (st.twoLanes ? 2 : 3) : st?.steer && !st.picking ? 3 : 2;
   const [zone, setZone] = useState<number | null>(null);
+  const steering = useRef<number | null>(null);
   const slide = (e: React.PointerEvent<HTMLDivElement>, down: boolean) => {
-    if (!down && zone === null) return;
+    if (down) steering.current = e.pointerId;
+    else if (steering.current !== e.pointerId) return;
     const r = e.currentTarget.getBoundingClientRect(), z = Math.max(0, Math.min(zones - 1, Math.floor(((e.clientX - r.left) / r.width) * zones)));
     if (z === zone && !down) return;
     setZone(z);
@@ -165,7 +169,9 @@ export function PathGame({ k, eng, onDone, onExit, onFail }: { k: number; eng: R
     else if (zones === 3) run.current?.steer(z - 1);
     else { release(z ? "left" : "right"); press(z ? "right" : "left"); }
   };
-  const lift = () => { setZone(null); release("left"); release("right"); run.current?.steer(null); };
+  const lift = (e?: React.PointerEvent<HTMLDivElement>) => {
+    if (e && steering.current !== e.pointerId) return;
+    steering.current = null; setZone(null); release("left"); release("right"); run.current?.steer(null); };
   const gate = !!st?.portal;
   useEffect(() => { if (zone !== null) lift(); }, [pads, gate, zones]); // release only when the pad changes shape
   const cell = (i: number, name: string, on: boolean, face: ReactNode) => (
