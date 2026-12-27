@@ -7534,6 +7534,22 @@ function sideView(c                         ,g                            ,W    
  }
  if(s.paired&&painter&&!s.picking){
   const [gx,gy,k,m]=goal()
+  if(s.tombs&&!s.room&&s.n===2&&k==='paper'&&X(gx)<W+3*size){
+   // The messenger waits above the note, then follows its delivery route.
+   const reach=clamp((s.x-71)/4,0,1)
+   c.save();c.translate(X(gx+1.1+reach*3),Y(8.38+.27*Math.sin(t*5)))
+   painter.prop(c,'dove',size*1.38,size*1.15,t);c.restore()
+   rim(gx,gy,.92+.12*Math.sin(t*6))
+  }
+  if(s.prison&&['book','paper','stamp'].includes(k)&&!hop){
+   rim(gx,gy,1.08+.14*Math.cos(t*6))
+   for(let j=0;j<3;j++){
+    const f=(t*.8+j/3)%1
+    c.save();c.globalAlpha=Math.sin(Math.PI*f)
+    c.translate(X(gx+.87*Math.sin(j*4+f)),Y(gy+.33+1.84*f))
+    painter.prop(c,'star',size*.31,size*.31,t);c.restore()
+   }
+  }
   if(s.level===28&&k==='bag'&&X(gx)>-size&&X(gx)<W+7*size){
    for(let j=0;j<5;j++){
     const f=((t*.67+j*.127)%1)
@@ -7599,6 +7615,14 @@ function sideView(c                         ,g                            ,W    
  }
  if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
  else if(!s.picking)for(const [x,y,k,m] of [...alternatives,goal()]){
+  if(s.tombs&&m==='bird'&&s.paired&&painter){
+   rim(x,y,.97)
+   c.save();c.translate(X(x),Y(y+1.66+.2*Math.cos(6*t)))
+   c.scale(Math.cos(2*t)<0?-1:1,1)
+   painter.prop(c,'dove',size*1.53,size*1.34,t)
+   c.restore()
+   continue
+  }
   if(s.trial&&s.paired&&k==='hospital'&&m==='serve'&&painter){
    rim(x,y,.81+.1*Math.sin(t*6))
    paint(x-.62,y+.24,'jug',1.12)
