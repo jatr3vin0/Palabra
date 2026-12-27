@@ -91,6 +91,8 @@ async function play({ id, level, view }) {
     return p && now - p.at < 120 ? [p.x, p.y] : null;
   };
 
+  let crossing,
+    testedCarry = false;
   let snakeMove = -1,
     lastPower = 0;
   const lift = () => {
@@ -220,7 +222,6 @@ async function play({ id, level, view }) {
           "laberinto",
           "misiles",
           "empuja",
-          "defensor",
           "carrera",
           "invasores",
           "zona",
@@ -354,13 +355,20 @@ async function play({ id, level, view }) {
           else tap(pos(360, 377));
         }
       } else if (id === "ladrillos") {
-        if (s.ready && (s.want >= 0 || s.boss) && gap > 150) {
-          const a = s.angleTo(s.boss ? 0 : pick());
-          tap(pos(s.b.x + Math.tan(a) * 90, 704));
-        } else if (!s.ready && s.landing && gap > 70) {
+        if (s.ready) {
+          lift();
+          if (gap > 220) {
+            if (s.boss) tap(pos(s.b.x + Math.tan(s.angleTo(0)) * 90, 704));
+            else if (s.want >= 0) tap(pic());
+          }
+        } else if (s.landing) {
           const i = s.boss ? 0 : s.want >= 0 ? pick() : -1;
-          tap(pos(s.steer(i >= 0 && s.shuttered[i] ? -1 : i), 662));
-        }
+          const x = s.steer(i >= 0 && s.shuttered[i] ? -1 : i);
+          // The finger must remain inside the screen even on corner returns.
+          const edge = Math.min(x, 720 - x);
+          const px = edge >= 144 ? x : 144 - ((144 - edge) * 126) / 174;
+          guide(edge < 144 && x > 360 ? 720 - px : px, 662);
+        } else lift();
       } else if (id === "vuelo") {
         if (s.feather) {
           if (scene.listening?.() || gap > 1200) targetTap();
@@ -593,7 +601,25 @@ async function play({ id, level, view }) {
           nearby.find((a) => a.mode === "lifting") ??
           nearby.find((a) => a.mode === "seeking") ??
           nearby[0];
-        if (burst && nearby.some((a) => Math.abs(diff(a.x)) < 360)) input();
+        // Keep the steering finger down as a rescue turns into a delivery.
+        // Reverse thrust before choosing the port. An old contact must work
+        // just like a fresh touch while the word is on screen.
+        if (s.target >= 0) {
+          if (!testedCarry && contacts.has(31)) {
+            crossing ??= { at: c.t, dir: vx > 0 ? -1 : 1 };
+            guide(360 + crossing.dir * 171, 664);
+            if (c.t - crossing.at < 0.73) continue;
+            if (crossing.dir * vx < 100) throw Error("Steering lost on pickup: " + vx);
+            testedCarry = true;
+          }
+          targetTap();
+          continue;
+        }
+        if (burst && gap > 560 && nearby.some((a) => Math.abs(diff(a.x)) < 325)) {
+          lift();
+          input();
+          continue;
+        }
         let dx = 0,
           dy = 0,
           turn = 0;
@@ -622,7 +648,7 @@ async function play({ id, level, view }) {
           v = dy - vy * 0.08;
         const ax = Math.abs(h) > 14 ? Math.sign(h) : turn && turn !== face ? turn : 0;
         const ay = Math.abs(v) > 9 ? Math.sign(v) : 0;
-        hold(ax, ay);
+        guide(360 + ax * 149, Math.max(320, Math.min(790, y + 52 + ay * 120)));
       } else if (id === "aviones") {
         const { t, tx, ty, x, y, drop, read, finalTime, landing, carrier, deck, sweep, flyers, rain } =
           state;
@@ -927,6 +953,7 @@ async function play({ id, level, view }) {
   delays.sort((a, b) => a - b);
   return {
     pass,
+    ...(id === "defensor" ? { testedCarry } : {}),
     reason,
     done: c.done,
     win: c.endWin,

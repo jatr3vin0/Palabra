@@ -276,7 +276,8 @@ export function patrol(c: GameCtx, radio = false) {
     aimY = clamp(dy, -1, 1);
     if (Math.abs(aimX) > 0.09) face = Math.sign(aimX);
   }
-  let pointer: Pt | undefined,
+  let touchStart: Pt | undefined,
+    pointer: Pt | undefined,
     releaseAt = 0;
   function stick(p: Pt) {
     fly(((p.x - 360) * axes(c).wide) / 128, (p.y - 52 - y) / 106);
@@ -564,6 +565,9 @@ export function patrol(c: GameCtx, radio = false) {
         dispatch = c.round(3);
         lift = .36;
         y = clamp(y, 552, Math.min(729, land(x) - 24));
+        // Stop drifting while listening, but keep ownership of the finger.
+        // A deliberate move after the pickup resumes manual steering.
+        if (pointer) touchStart = pointer;
         pointer = undefined;
         aimX = aimY = 0;
         retain(rays, (r) => r.enemy);
@@ -979,6 +983,7 @@ export function patrol(c: GameCtx, radio = false) {
     solve: pilot,
     act: pulse,
     down(p: Pt) {
+      touchStart = p.y < 817 ? p : undefined;
       if (track(p)) return;
       if (p.y >= 817 && p.x < 360) warp();
       else if (p.y >= 817) pulse();
@@ -989,9 +994,16 @@ export function patrol(c: GameCtx, radio = false) {
       }
     },
     move(p: Pt) {
-      if (pointer && c.ptr.down) pointer = p;
+      if (!touchStart || !c.ptr.down) return;
+      if (!pointer) {
+        if (Math.hypot(p.x - touchStart.x, p.y - touchStart.y) < 12) return;
+        rescue = chase = undefined;
+        releaseAt = 0;
+      }
+      pointer = p;
     },
     up() {
+      touchStart = undefined;
       if (pointer) {
         pointer = undefined;
         releaseAt = time + 0.1;
