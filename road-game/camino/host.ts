@@ -111,7 +111,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73,2.49,2.55,2.67,2.56,2.62,2.73,2.53,2.52,2.74][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
- const onFoot=()=>light&&side&&!extra&&(s.n>0||course.id===2||course.id===3)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump','gavel','quake','retreat','railRun'].includes(game.goal()?.[3])
+ const onFoot=()=>light&&side&&!extra&&(s.n>0||course.id===2||course.id===3||s.forge)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump','gavel','quake','retreat','railRun'].includes(game.goal()?.[3])
  const spelling=()=>light&&side&&!extra&&game.goal()?.[3]==='spell'
  const starLift=()=>light&&side&&!extra&&game.goal()?.[3]==='rescue'
  const firstLift=()=>starLift()&&s.tombs&&!s.n

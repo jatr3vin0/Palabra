@@ -5602,7 +5602,8 @@ function platform(course         ,seed       ,send                              
    s.y=s.vehicle==='cape'?s.fromY-4*f+Math.sin(f*Math.PI)*1.5:swing?s.fromY+2*f+Math.sin(f*Math.PI)*2:s.fromY*(1-f*f);
    if(f>=1){s.travel=0;position(s.x,s.y);earn()}return
   }
-  if(s.belt){s.belt+=dt*4;if(s.belt>30){miss(false,'Se pasó la vasija',false,true)};return}
+  // Let the pot settle over the grate. The player still releases it.
+  if(s.belt){s.belt=s.paired?Math.min(goal()[4] ,s.belt+dt*4):s.belt+dt*4;if(s.belt>30){miss(false,'Se pasó la vasija',false,true)};return}
   if(s.boat&&s.inn&&s.vehicle==='plate'){
    const f=clamp((s.x-10)/(s.boat-10),0,1)
    s.y=3*f+Math.sin(f*Math.PI)*2.25
@@ -5815,6 +5816,9 @@ function platform(course         ,seed       ,send                              
   }
   if(s.cavern&&s.room===2&&s.y<8.8&&s.body>.55&&s.x>60&&s.x<66){s.x=s.vx>0?60:66;flash('Usa la semilla o sube a la columna')}
   const old=s.y;
+  if(s.paired&&s.bath&&s.water&&hold&&y===0&&near(x,y)&&s.y<.35&&(op==='drain'||op==='dive')){
+   down();return
+  }
   if(s.water&&s.y<=s.water+.05){
    if(hold)s.dive=.3;
    const under=s.room===2&&((s.x>19&&s.x<43)||(s.x>57&&s.x<73));
@@ -6023,12 +6027,12 @@ function platform(course         ,seed       ,send                              
   }
   if(ledge&&ledge[2]===s.n&&ledge[3]===s.phase)[x,y]=ledge
   const dx=x-s.x,d=Math.sign(dx),gap=Math.abs(dx)
-  const edge=s.ground&&gap>.72&&(y>s.y+.6&&floor(s.x+d*.85,s.y)<s.y-.4||floor(s.x+d*1.1,s.y)<-1||floor(s.x+d*.82,s.y)<s.y-.3&&floor(s.x+d*2.4,s.y)<-1)
+  const edge=!(s.bath&&s.water)&&s.ground&&gap>.72&&(y>s.y+.6&&floor(s.x+d*.85,s.y)<s.y-.4||floor(s.x+d*1.1,s.y)<-1||floor(s.x+d*.82,s.y)<s.y-.3&&floor(s.x+d*2.4,s.y)<-1)
   const high=y-s.y>.94&&gap<4.6
   const hop=['bounce','catch','bump','smash','paint','bossLatch','echo'].includes(op)
   const crate=op!=='push'&&s.ground&&items[s.room].find(p=>!p.taken&&['crate','brick','cracked','stack'].includes(p.art)&&Math.abs(s.y-p.y)<.6&&(p.x-s.x)*d>0&&(p.x-s.x)*d<Math.min(4.9,gap+.4))
   const up=s.ground&&(edge||!!crate||high||hop&&s.y-y<.94&&gap<(op==='smash'?2.1:.82)&&!s.echo||op==='echo'&&s.echo===1)
-  const drop=s.ground&&s.y-y>.94&&gap<.88
+  const drop=(s.ground||s.bath&&!!s.water)&&s.y-y>.94&&gap<.88
   const close=gap<1.06&&Math.abs(y-s.y)<.96
   const run=op==='push'&&x===end
   const hand=close&&(s.ground||!!s.water)&&!hop&&op!=='push'&&!['wait','land','walk','dash','rush','sneak','release','traffic','crush','crawl','guard','attract','harvest','waveJump','retreat','quake','gavel'].includes(op)
@@ -6058,6 +6062,7 @@ function platform(course         ,seed       ,send                              
   return axis
  }
  function padCues(){
+  if(s.belt)return s.belt>=goal()[4] -1.5?['down']:[]
   if(s.ladder||s.travel||s.boat||s.projectile||s.delay)return []
   const {dx,up,down,run}=footing()
   const keys         =[]
@@ -19527,7 +19532,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73,2.49,2.55,2.67,2.56,2.62,2.73,2.53,2.52,2.74][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
- const onFoot=()=>light&&side&&!extra&&(s.n>0||course.id===2||course.id===3)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump','gavel','quake','retreat','railRun'].includes(game.goal()?.[3])
+ const onFoot=()=>light&&side&&!extra&&(s.n>0||course.id===2||course.id===3||s.forge)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump','gavel','quake','retreat','railRun'].includes(game.goal()?.[3])
  const spelling=()=>light&&side&&!extra&&game.goal()?.[3]==='spell'
  const starLift=()=>light&&side&&!extra&&game.goal()?.[3]==='rescue'
  const firstLift=()=>starLift()&&s.tombs&&!s.n
