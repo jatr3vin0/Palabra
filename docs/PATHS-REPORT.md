@@ -38,7 +38,7 @@
 | 36 La Tierra Encantada | ✓ | review | — | — | 010b7621 | 4·2·3·5·6·4 | 9·9·8·9·9·8 | 14/24 |
 | 37 El Cenador del Perezoso | ✓ | review | — | — | b30db060 | 4·3·4·6·6·5 | 9·9·8·9·8·8 | 12/24 |
 | 38 Los Jardines de Beulah | ✓ | review | — | — | c7a4c943 | 4·3·3·5·6·5 | 9·9·8·8·8·8 | 12/24 |
-| 39 El Río de la Muerte | ✓ | — | — | — | dc9c07a6 | — | — | 13/23 |
+| 39 El Río de la Muerte | ✓ | review | — | — | 688c0e15 | 3·3·3·5·6·4 | 9·9·8·9·8·9 | 13/23 |
 | 40 La Ciudad Celestial | ✓ | — | — | — | dc9c07a6 | — | — | 7/23 |
 
 The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Dashes mean unreviewed. Round one covers shared choices. No road has yet passed the twelve questions. Round two reviews are provisional until the journey and comparison runs.
@@ -723,6 +723,13 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The wall of water opens and the golden city fills the sky.
 - Replay — Take the raft early for a smoother crossing, find the shards at the arch, island and last stone.
 - Before — Splendid city on the horizon. The first answer led to nearly 30 s of unrelated orders and the hero looked alone in the deep. 352–353 s.
+- After — A hand pulls the dock within reach. Hopeful travels alongside and stays with the hero as the waves part. The old key interlude no longer interrupts terminar.
+- Checks — 226–228 s, 26% voice, 23 words ×3+, 859 ms minimum. 6 wins, 18 guessing losses, 6 wild, touch, WebKit, turns, 4 shared, 92 source pass. Same server errors.
+- 1–3 — One steer, a rope and a lit hand. Blind players lost. Right sign lights on a miss, late taps still pull the dock.
+- 4–6 — Wide gaps between words. Both lifeline calls precede the pull. The passage fits the book. Recall tomorrow still needs testing.
+- 7–9 — Riding out the storm together makes the city feel earned. Breaking waves and five lamps mark the way in.
+- 10–12 — Hero clear at 91/69 px minimum. Short calls. I would try taking the first raft all the way through.
+- Open — Hopeful can go beyond the right edge on the narrowest stretch.
 
 ## Bugs
 
