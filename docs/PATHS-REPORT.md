@@ -680,6 +680,16 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - 10–12 — Hero clear at 91/69 px minimum. Short cues. I would go back to find the root tunnel.
 - Open — The first owl can be hard to spot before the chime.
 
+## 37 · El Cenador del Perezoso
+
+- Story — Heedless sleeps in the shade. The pilgrim must keep going, deliver the map and get past the arbour.
+- Signature — Part a leaf curtain, follow a messenger bird or spring from a hammock. Take the hammock. It bends and waits, comes back among vines and launches the last flight.
+- Curve — Run with the map, leap to the bird, climb the trellis, push the crates, watch the sleepers, slide down the slope.
+- Big moment — Five words lift the pilgrim through the canopy, past dangling vines and growing bunches of grapes.
+- Surprise — The resting place turns into a giant slingshot.
+- Replay — Drop to ground level under the map for a shard, then climb back up. Look behind the leaves for another.
+- Before — Beautiful foliage. The hammock was a thin line, its high bounce lasted 230 ms. Speech ran past six actions. 343–344 s.
+
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
