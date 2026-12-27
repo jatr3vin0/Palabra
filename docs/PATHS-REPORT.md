@@ -34,7 +34,7 @@
 | 32 Los Montes Deleitables | ✓ | review | — | — | d84b08ca | 3·2·3·6·7·3 | 9·9·8·9·8·8 | 20/24 |
 | 33 El Precipicio del Error | ✓ | review | — | — | af1315de | 3·2·3·5·6·4 | 9·9·8·8·8·8 | 15/25 |
 | 34 Las Tumbas del Monte Cautela | ✓ | review | — | — | 239433bb | 3·2·3·5·6·4 | 9·9·8·9·8·8 | 14/25 |
-| 35 La Encrucijada del Adulador | ✓ | — | — | — | dc9c07a6 | — | — | 20/24 |
+| 35 La Encrucijada del Adulador | ✓ | review | — | — | 1d3f0fea | 4·2·3·5·6·5 | 9·9·8·8·8·9 | 20/24 |
 | 36 La Tierra Encantada | ✓ | — | — | — | dc9c07a6 | — | — | 14/24 |
 | 37 El Cenador del Perezoso | ✓ | — | — | — | dc9c07a6 | — | — | 12/24 |
 | 38 Los Jardines de Beulah | ✓ | — | — | — | dc9c07a6 | — | — | 12/24 |
@@ -655,11 +655,19 @@ Four real direction-pad runs passed, on *vende* and *el dilema* both ways. The h
 - Surprise — The trapped flock bursts out over the canyon with him.
 - Replay — Ride the faster low side or take the high path for treasure. Look for the hidden turn.
 - Before — Strong split of light and shade, but five collisions with nets almost underneath the hero, an unrelated interlude, 327 s, 31/34 timing flags.
+- After — Moved the tripwires out of the landing. The first net vanished behind the runner, so I widened the mesh and put a red cord at each edge. He can wait there.
+- Checks — 223–225 s, 29% voice, 24 words ×3+, 863 ms minimum. 6 wins, 18 guessing losses, 6 wild, touch, WebKit, turns, 4 shared, 92 source pass. Same server errors.
+- 1–3 — Clear pair and one steer. Guessing lost. Right card lights after the miss. Late jump still clears the net with no penalty.
+- 4–6 — Room to hear each word, then act on the instruction. The letter goes back with the dove. Next-day recall unmeasured.
+- 7–9 — Two nets and a rescue among passing red spires. The ropes drop and the birds escape. Better depth than the old empty canyon.
+- 10–12 — Hero clear at 91/69 px minimum. Short jump calls. I would come back to try both jumps without waiting.
+- Open — The birds are small in landscape.
 
 ## Bugs
 
 | Symptom | Where | Cause and change | Regression check |
 |---|---|---|---|
+| Nets cost five hearts at the start of a stretch | 35 | Replaced the blind contacts with visible jump targets. | road-landing with a 950 ms wait, road-ear |
 | Running past rescue stars or tapping repeatedly restarted the shot | 14 side roads | Wait at the star. Keep the first flight. Draw the traveller and tether below the bar. | paired.mjs, paired-replay, road-landing |
 | A rock hit while pushing the statue | 33 | The seal from reconocer catches rocks with the same protection as the lamps on 4. | road-ear, paired replay |
 | Rolling snow hit during actions and speech | 32 | Let the child rescue a lamb once per snowball. Use enemy time and draw the full approach. | paired minute wait, road-ear |
