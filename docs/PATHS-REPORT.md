@@ -47,6 +47,14 @@ The six marks are clarity, fairness, teaching, fun, beauty and smoothness. Paint
 
 Play starts immediately. Collect, jump and use the props even when their words are outside the lesson. Only a word the engine already marked as met can be a target. Leap or fly to a painting, written sign or calendar. A new learner gets a safe try with picture and English. A miss shows and says the right answer. Only the decisions enter the result.
 
+## Manual platform controls · 27 December
+
+The Sinai phone photos exposed two separate faults. With no input, the live game walked from x=2 to 3.44. Opening a word moved the drawing 81 pixels right and 65 down on a 393 × 650 screen. Both orientations reproduced the float.
+
+- On all 25 side roads, let go to stop walking. Jump momentum and rides are physical, and the 15 rear-view roads keep their steering. A direction held into a question cannot choose, and holding an answer cannot walk or choose again. A question waits for landing. When space is tight the floor moves with the hero.
+- The gold trail above a jump and the moving coins leading to the bag were scenery. Removed both. Loose coins are real pickups in small groups. After five seconds without progress a dotted blue arrow shows the way to the takeoff or the jump. Hand and danger cues still work.
+- The original road 4 browser probe failed upright and sideways. The new control check passed 50/50 in Chromium, and both held-choice cases passed. The source test also walks, releases and reverses on every platform road. Tests that formerly relied on auto-walking now explicitly hold the same direction through a jump or hand action. Broader replay and WebKit checks in progress.
+
 ## Phone audit · 27 December
 
 Built the two branches from fresh local clones at `0cc557a7` and `5cf851fd`. The rebuilt road bundle matched. See “Phone follow-up” above Bugs for the speaker, key room and review changes.
