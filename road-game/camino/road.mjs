@@ -20019,7 +20019,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    }
    if(watchful()){
     now.es=s.phase?'Atrae las cinco monedas.':'Pasa por el centro.'
-    now.press=s.phase?['right']:[]
+    now.press=!s.phase?[]:s.x<.48?['right']:s.x>1.6?['left']:[]
    }
    if(warning()){
     now.es=s.phase===1?'Recoge el papel.':s.phase===2?'Entrega la carta a la paloma.':''
@@ -20436,7 +20436,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
    const coasting=light&&!side&&!extra&&target!==null
    if(!script&&!coasting&&manual&&thumb===-1&&!touch.driving()&&!left&&!right&&(dock&&!laundry||!down&&!swipes.size)&&!s.delay&&(!extra||extra.tip)&&(controls()       ).s.v<=0&&!(controls()       ).s.y){target=null;acc=0;rest.on=true;break}
    rest.on=false;seconds+=1/120;acc-=1/120;touched||=!!script||left||right||jumping||down||thumb!==-1||target!==null;if((s       ).halo>0&&(touched||seconds>12))(s       ).halo-=1/120;stageTime=extra&&!('k' in extra)?stageTime+1/120:0
-   if(light&&!side&&!extra&&course.id>=2&&!s.arena&&game.goal()?.move==='toss'){
+   if(light&&!side&&!extra&&course.id>=2&&!s.arena&&(game.goal()?.move==='toss'||watchful()&&s.phase&&game.goal())){
     // Catch the throwing line when steering towards it so the
     // thumb can release and throw without overshooting the cart.
     const dx=game.goal().x-s.x
