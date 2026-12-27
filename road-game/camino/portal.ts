@@ -184,7 +184,12 @@ export function portal(main:any,gates:PortalGate[],setup:PortalSetup,finish:()=>
   }else if(s.phase==='hit'){
    if(!s.right&&age>=.3&&age-dt<.3)call()
    if(age>.35)s.speed+=((s.right?1.8:1)-s.speed)*Math.min(1,dt*3)
-   if(turn+1<gates.length&&!s.last){if(age>=(s.right?setup.swift?.435:.95:2.3))onward()}
+   if(turn+1<gates.length&&!s.last){
+    // Let the corrected word finish, with a short beat to see the
+    // right sign. A short word need not occupy a full sentence.
+    const ready=s.right?age>=(setup.swift?.435:.95):setup.swift?age>=1.24&&s.t>=spokenAt+.26:age>=2.3
+    if(ready)onward()
+   }
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8

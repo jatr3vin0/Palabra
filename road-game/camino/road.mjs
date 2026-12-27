@@ -319,7 +319,12 @@ function portal(main    ,gates             ,setup            ,finish         ){
   }else if(s.phase==='hit'){
    if(!s.right&&age>=.3&&age-dt<.3)call()
    if(age>.35)s.speed+=((s.right?1.8:1)-s.speed)*Math.min(1,dt*3)
-   if(turn+1<gates.length&&!s.last){if(age>=(s.right?setup.swift?.435:.95:2.3))onward()}
+   if(turn+1<gates.length&&!s.last){
+    // Let the corrected word finish, with a short beat to see the
+    // right sign. A short word need not occupy a full sentence.
+    const ready=s.right?age>=(setup.swift?.435:.95):setup.swift?age>=1.24&&s.t>=spokenAt+.26:age>=2.3
+    if(ready)onward()
+   }
    else if(age>=(s.right?setup.swift?.62:1.75:2.6))go('exit')
   }else if(s.phase==='exit'){
    s.speed=2+age*8
@@ -19532,7 +19537,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
  const pace=[2.32,2.48,2.24,2.16,2.31,2.51,2.39,2.4,2.43,2.36,2.42,2.45,2.42,2.48,2.48,2.75,2.58,2.41,2.32,2.52,2.62,2.46,2.4,2.51,2.45,2.46,2.59,2.63,2.59,2.66,2.73,2.49,2.55,2.67,2.56,2.62,2.73,2.53,2.52,2.74][course.id]
  const light=pairs&&!!pace&&!!host.recall
  const drum=()=>light&&course.id===4&&!extra&&game.goal()?.art==='drum'
- const onFoot=()=>light&&side&&!extra&&!cross()&&(s.n>0||course.id===2||course.id===3||s.forge)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump','gavel','quake','retreat'].includes(game.goal()?.[3])
+ const onFoot=()=>light&&side&&!extra&&!cross()&&(s.n>0||course.id===2||course.id===3||s.forge)&&!s.cart&&!s.loop&&!s.pair&&!['spell','waveJump','retreat'].includes(game.goal()?.[3])
  const spelling=()=>light&&side&&!extra&&game.goal()?.[3]==='spell'
  const starLift=()=>light&&side&&!extra&&game.goal()?.[3]==='rescue'
  const firstLift=()=>starLift()&&s.tombs&&!s.n
@@ -19608,7 +19613,9 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   const order=[-11,-10,-9,-8,-5,-4,-3,-2,-7,-1,-6].map(offset=>words.length+offset)
   const flight=host.recall (order.map(i=>words[i]),false)
   const final=host.recall (words.slice(-5),true)
-  const missed=host.recall ([...missedWords].filter(w=>!words.slice(-5).includes(w)),true)
+  // Each outstanding miss gets a return. The last eleven already
+  // fly past at the end. Do not duplicate them inside the same flight.
+  const missed=host.recall ([...missedWords].filter(w=>!flight.some(g=>g.es===w)),true)
   if(!enterFlight([...flight,...missed,...final],true)&&side)game.finish()
  }
  function openGateway(){
@@ -19630,7 +19637,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   let shot                       =null
   try{shot=document.createElement('canvas');shot.width=canvas.width;shot.height=canvas.height;shot.getContext('2d') .drawImage(canvas,0,0)}catch{shot=null}
   const first=!!host.firstGate?.()
-  for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;if(!right)missedWords.add(g.es);else credit();reply(right)}}
+  for(const g of gates){const reply=g.answer;g.answer=right=>{streak=right?streak+1:0;if(!right)missedWords.add(g.es);else{missedWords.delete(g.es);credit()}reply(right)}}
   gateway=portal(s,gates,{id:course.id,first,swift:light,finale,wait:cooldown,intro:first&&view&&heardLine(coachTalk.portal)?coachTalk.portal:'',streak,maxLives:s.stats.lives,shot,say:(es,done)=>{spokenAt.set(es,wallTime());host.speak(es,'word',done)},sfx:name=>host.sfx(name           ),lose:notify},()=>{
    gateway=null;cards?.rest();clear();acc=0
    if(dead||s.done)return
@@ -20235,7 +20242,7 @@ function createRoadGame(canvas                  ,cfg           ,onDone          
   if(light&&!extra&&!side&&!s.y&&game.pickups.some((p    )=>!p.taken&&p.z>=s.z-.54&&p.z<=s.z+3.4&&Math.abs(p.x-s.x)<.8&&['chest','stump','crate'].includes(p.art))){
    if(!now.press.includes('down'))now.press.push('down')
   }
-  if(onFoot())now.press=game.padCues()
+  if(onFoot()&&!((hammer()||tremor())&&Math.abs(game.goal()[0]-s.x)<1.2&&Math.abs(game.goal()[1]-s.y)<.95))now.press=game.padCues()
   if(light&&side&&s.pair)now.press=s.pair===1?['up']:[]
   // Do not ask the player to steer past the landing while in the air.
   // Each of these flights already carries the jump to a fixed mark.
